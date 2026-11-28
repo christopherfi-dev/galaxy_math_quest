@@ -97,7 +97,7 @@ Open `http://localhost:8080/teacher.html`. The server check says what is missing
 | `checks/world_server_test.js` | (from 0.1, unchanged) the API: a cadet, a second device, a stranger, the teacher, the AI reply check. 40 checks. |
 | `checks/world_online_test.js` | (from 0.1, unchanged) the game against the server in a browser |
 | `checks/server_class_test.js` | 14 pretend cadets, two devices each, all at once (PHP with 8 workers); then the card board and about 20 battles at once while every device keeps saving |
-| `checks/server_game_test.js` | the game as it is today against 0.2: two devices, leaving and coming back, the teacher clearing a game and bringing it back |
+| `checks/server_game_test.js` | the game, before the wiring (105 to 107) or after it (108 on), against the server: two devices, leaving and coming back, the teacher clearing a game while an iPad is open, and bringing it back |
 | `checks/server_desk_test.js` | the Commander's Desk in a browser, at three screen sizes, including a data folder anyone could read |
 | `checks/server_zip_test.js` | the steps in `READ_ME_FIRST.md`, done on the zip itself |
 | `checks/server_php_check.py` | every PHP file parses, and uses nothing newer than PHP 7.4 (a search; there is no PHP 7.4 here); every page's script parses, with no `?.` or `??` |
