@@ -40,7 +40,7 @@
 declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0');
 
-const VERSION = '0.3.3';
+const VERSION = '0.3.4';
 $CONFIG = file_exists(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
 if (!is_array($CONFIG)) $CONFIG = [];
 $DATA = rtrim((string)($CONFIG['data_dir'] ?? (__DIR__ . '/data')), '/');
@@ -222,13 +222,19 @@ function summary(?array $state): ?array {
     if (is_array($last)) { $p = ($last['mood'] ?? 0) >= 600; $e = ($last['actual'] ?? 0) >= 1650; $ending = $p && $e ? 'Voltara shines' : ($p ? 'Happy, but short of power' : ($e ? 'Power, but not happy' : 'Worse off')); }
     $t = is_array($state['trade'] ?? null) ? $state['trade'] : null; $kinds = ['common' => 0, 'rare' => 0, 'epic' => 0, 'part' => 0, 'upgrade' => 0];
     foreach (cardsOf($state) as $c) { $k = cardKind($c); if (isset($kinds[$k])) $kinds[$k]++; }
+    /* the asteroid belt (version 107): S.belt.lvl, 1 to 14 (the game's BELT_LV), and S.belt.pass, how many belts passed at each level */
+    $belt = is_array($state['belt'] ?? null) ? $state['belt'] : null; $beltLvl = $belt ? max(1, min(14, (int)($belt['lvl'] ?? 1))) : 0; $belts = 0;
+    if ($belt && is_array($belt['pass'] ?? null)) foreach ($belt['pass'] as $v) $belts += is_numeric($v) ? max(0, (int)$v) : 0;
+    /* the battle ration (version 105): S.bat = { used, bought }; every cadet starts with 3 (the game's BAT_START) */
+    $bat = is_array($state['bat'] ?? null) ? $state['bat'] : null; $batUsed = $bat ? max(0, (int)($bat['used'] ?? 0)) : 0;
     return ['where' => (string)($state['mode'] ?? ''), 'room' => (string)($state['room'] ?? ''), 'tasks' => min(15, $done), 'parts' => is_array($state['parts'] ?? null) ? min(5, count($state['parts'])) : 0,
         'cards' => count(cardsOf($state)), 'card_kinds' => $kinds, 'secrets' => is_array($state['secrets'] ?? null) ? count($state['secrets']) : 0,
         'voltara_day' => $v ? (int)($v['day'] ?? 0) : 0, 'voltara' => $ending, 'gems' => $t ? (int)($t['gems'] ?? 0) : 0, 'trade_best' => $t ? (int)($t['best'] ?? 0) : 0,
-        'hazards' => is_array($state['flu'] ?? null) ? max(0, min(4, (int)($state['flu']['lvl'] ?? 1) - 1)) : 0];
+        'hazards' => is_array($state['flu'] ?? null) ? max(0, min(4, (int)($state['flu']['lvl'] ?? 1) - 1)) : 0,
+        'belt' => $beltLvl, 'belts' => $belts, 'battles_used' => $batUsed, 'battles_left' => max(0, 3 + ($bat ? (int)($bat['bought'] ?? 0) : 0) - $batUsed)];
 }
 /* A rough size of a game, only to notice when a save makes a game go back (a new game by mistake, or an old iPad). */
-function progress(?array $state): int { $m = summary($state); if (!$m) return 0; return $m['tasks'] * 5 + $m['parts'] * 5 + $m['cards'] + $m['secrets'] + $m['voltara_day'] + (int)floor($m['trade_best'] / 1000); }
+function progress(?array $state): int { $m = summary($state); if (!$m) return 0; return $m['tasks'] * 5 + $m['parts'] * 5 + $m['cards'] + $m['secrets'] + $m['voltara_day'] + (int)floor($m['trade_best'] / 1000) + $m['belts'] + $m['battles_used']; }
 function backup(array &$s, ?array $state, string $why): void {
     if (!is_array($state) || progress($state) === 0) return;
     $b = is_array($s['backups'] ?? null) ? $s['backups'] : [];
