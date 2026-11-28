@@ -26,10 +26,11 @@ execFileSync('php', [path.join(WEB, 'tools', 'set-teacher-password.php'), 'orbit
       await p.goto(`${ORIGIN}/${page}`); await p.waitForTimeout(1200); return p; };
     const login = async (p, name) => { await p.fill('#lc', CODE); await p.fill('#ln', name); await p.fill('#lp', '1357'); await p.click('#try'); await p.waitForTimeout(2200); };
     const state = p => p.evaluate(() => ({ on: NET.on, login: !!(widget && widget.kind === 'login'), name: $('netname').textContent }));
-    // 1. today's game
-    const A = await dev('today.html'); ok((await A.evaluate(() => NET.found)), 'today\'s game finds the server on the other site');
-    await login(A, 'Nova'); const a = await state(A);
-    ok(!a.on && a.login, 'today\'s game cannot stay logged in from another site: after log-in it asks who is flying again', a);
+    // 1. today's game (only while the game file does not carry the changes yet: from version 108 it does)
+    if (!wired.already) { const A = await dev('today.html'); ok((await A.evaluate(() => NET.found)), 'today\'s game finds the server on the other site');
+      await login(A, 'Nova'); const a = await state(A);
+      ok(!a.on && a.login, 'today\'s game cannot stay logged in from another site: after log-in it asks who is flying again', a); }
+    else console.log('  NOTE the game file carries the changes already: part 1 (the game without them) is skipped');
     // 2. the wired game
     const B = await dev('wired.html'); await login(B, 'Orbit'); let s2 = await state(B);
     ok(s2.on && !s2.login && s2.name === 'Orbit', 'the wired game stays logged in from another site (the token)', s2);
