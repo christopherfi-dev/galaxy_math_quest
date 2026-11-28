@@ -55,6 +55,7 @@
   - The leader's card is passed on only after the leader has picked. The follower's card is passed on only after both have picked.
   - The other child's hand never leaves the server as choices. But each iPad must hold both decks to run the battle (lockstep), so a child with the know-how could look inside their iPad. **[pick: accept it for Grade 3; the result is still checked on the Desk]**
 - **The result** (section 3.5): both iPads must agree, and the record plays again on the Desk to the same end.
+- **The count and the cards are the server's, not the saved game's.** For live battles the server counts each battle from its own battle files, and moves cards by its own record of who holds which card. It never takes them from a saved game. Why it matters: a battle already open stays open above the box "Your game is open on another iPad", and that iPad saves nothing more (the main thread's `checks/moved_box_test.js`, 28 November). Today the practice-battle count is read from the saved game, so that iPad's last practice battle is not counted. Nothing else is lost today, because a practice win earns nothing yet. Live battles lose nothing.
 
 ## 6. Time limits, and a dropped connection
 
