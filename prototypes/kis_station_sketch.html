@@ -341,7 +341,7 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 107</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 108</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -559,7 +559,7 @@ function fresh() {
    would find nothing and start again. The second copy lives with the tab and is there at once. The newer good copy wins. */
 function load() { let best = null; for (const store of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[store].getItem(KEY)); if (j && j.seen && ROOMS[j.room] && (!best || (j.t || 0) > (best.t || 0))) best = j; } catch (e) {} } return best || fresh(); }
 function save() { let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
-  try { S.t = Date.now(); if (c) { if (sub) { c.at = 'map'; c.sub = [sub, c.x, c.y]; } else delete c.sub; } j = JSON.stringify(S); } catch (e) { return; } finally { if (sub) c.at = sub; } try { localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage.setItem(KEY, j); } catch (e) {} if (typeof NET !== 'undefined' && NET.on) netPush(); }
+  try { S.t = Date.now(); if (c) { if (sub) { c.at = 'map'; c.sub = [sub, c.x, c.y]; } else delete c.sub; } j = JSON.stringify(S); } catch (e) { return; } finally { if (sub) c.at = sub; } try { localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage.setItem(KEY, j); } catch (e) {} if (typeof NET !== 'undefined' && (NET.on || NET.moved)) netPush(); }
 function rnd(n) { S.seed = (S.seed * 1664525 + 1013904223) % 4294967296; return Math.floor(S.seed / 4294967296 * n); }
 const pick = a => a[rnd(a.length)];
 const $ = id => document.getElementById(id);
@@ -1024,7 +1024,7 @@ function nearObj() { const c = Object.keys(OBJ).filter(i => OBJ[i].room === S.ro
 function askWhat(out, draft, text) { $('cmd').value = draft; mark(); out(text + ' Tap a thing.'); }
 function act(raw) { CHIPN = '';
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
-  if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle')) return;
+  if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
   if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust)$/.test(text)) return readNudge();
   if (/^teacher (voltara|station|space|chronosia|xylophora|stardust|lengthar)$/.test(text)) { $('cmd').value = ''; return text.endsWith('lengthar') ? goLengthar() : text.endsWith('voltara') ? goVoltara() : text.endsWith('space') ? goSpace() : text.endsWith('chronosia') ? goChronosia() : text.endsWith('xylophora') ? goXylophora() : text.endsWith('stardust') ? goStardust() : goStation(); }
   $('cmd').value = ''; mark();
@@ -1546,16 +1546,53 @@ function closeToy() { widget = null; document.body.classList.remove('market'); $
    With a server: a cadet logs in, and their game follows them to any device. The teacher's codes are checked by the server.
    A new ship name waits for the teacher. A line the game does not understand can be answered by the AI, inside the constraint file.
    The page still marks the maths. Moving that to the server is the next big step. */
-const NET = { api: '', found: false, on: false, name: '', ai: false, tm: 0, names: 'approve' }, NETKEY = 'gmq-net-cadet';
-async function netCall(body) { try { const r = await fetch(NET.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) }); const j = await r.json(); j.status = r.status; return j; } catch (e) { return null; } }
+const NET = { api: '', found: false, on: false, name: '', ai: false, tm: 0, names: 'approve', rev: 0, seen: {} }, NETKEY = 'gmq-net-cadet', NETREV = 'gmq-net-rev';
+/* [server 0.3] the server counts each cadet's saves (rev). This device remembers the count it last had, so it knows when the server's game is newer. */
+function netRevOf(name) { try { const d = JSON.parse(localStorage.getItem(NETREV) || 'null'); return d && d.name === name ? d.rev : -1; } catch (e) { return -1; } }
+function netRevSet(name, rev) { NET.rev = rev || 0; try { localStorage.setItem(NETREV, JSON.stringify({ name, rev: NET.rev })); } catch (e) {} }
+function netMark() { const a = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }      /* a card's own mark (not rnd(): the game's own dice stay as they are) */
+/* start the page again with the server's game (a new device, a newer game, or "Bring it here") */
+function netTake(r, note) { try { sessionStorage.setItem(NETKEY, r.name || NET.name); if (note) sessionStorage.setItem('gmq-net-note', note);
+    [localStorage, sessionStorage].forEach(st => { if (r.state) { r.state.ship = (r.ship && r.ship.name) || r.state.ship || ''; r.state.t = Date.now(); st.setItem(KEY, JSON.stringify(r.state)); } else st.removeItem(KEY); }); } catch (e) {}
+  netRevSet(r.name || NET.name, r.rev); return location.reload(); }
+/* [server 0.3.3] the first log-in keeps this iPad's own game, with the cards earned on the station [Marc, 28 November]. Nothing is removed
+   before the server has answered. A game belongs to one cadet in a class (the server knows it by packSeed). */
+async function netFirst(r) {
+  let g = null; try { g = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  const has = x => !!x && ((x.cards || []).length > 0 || Object.keys(x.done || {}).length > 0 || (x.secrets || []).length > 0);
+  if (has(g) && r.first) {                                       /* a new cadet: this iPad's game becomes their first save */
+    (g.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); });
+    const x = await netCall({ action: 'save', state: g, rev: 0, caps: ['rev', 'cards'] });
+    if (!x) return netLogin('The server did not answer. Try again.');
+    if (x.ok) { try { sessionStorage.setItem(NETKEY, r.name); localStorage.setItem(KEY, JSON.stringify(g)); sessionStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} netRevSet(r.name, x.rev); return location.reload(); }
+    if (x.claimed) return netTake(r, x.error);                    /* this iPad's game is another cadet's: start empty, and say why */
+  } else if (has(g) && r.state && g.packSeed !== r.state.packSeed) {
+    await netCall({ action: 'save', state: g, rev: 0 });          /* a different game on this iPad: the server keeps it as a copy the teacher can bring back */
+  }
+  return netTake(r); }
+/* news from battles while the cadet was away: said once, in the log */
+function netNews(list) { let any = false; (list || []).forEach(n => { const k = n.at + n.say; if (NET.seen[k]) return; NET.seen[k] = 1; any = true; say(n.say); }); if (any) netCall({ action: 'news_seen' }); }
+/* the cadet logged in on another device after this one: this one stops saving, and offers to bring the game back */
+function netMoved() { NET.on = false; NET.moved = true; clearTimeout(NET.tm); $('netstate').textContent = 'not saving here'; widget = { kind: 'moved' };
+  toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Your game is open on another iPad.</h3><p class="q">You logged in there after this iPad, so this iPad has stopped saving. To play here, bring your game to this iPad.</p>
+    <div class="field"><button class="btn" type="button" id="try">Bring it here</button></div><div class="msg bad" id="msg" role="status"></div>`);
+  $('try').onclick = async () => { const r = await netCall({ action: 'claim' }); if (!r || !r.ok) { $('msg').textContent = (r && r.error) || 'The server did not answer. Try again.'; return; } netTake(r); }; }
+async function netCall(body) { try { const h = { 'Content-Type': 'application/json' }; let tk = ''; try { tk = localStorage.getItem('gmq-net-session') || ''; } catch (e) {} if (tk) h['X-GMQ-Session'] = tk;      /* [server 0.3.3] the log-in token, for a page on another site (wiring note 1h) */
+    const r = await fetch(NET.api, { method: 'POST', headers: h, credentials: 'same-origin', body: JSON.stringify(body) }); const j = await r.json();
+    j.http = r.status; if (j.status === undefined) j.status = r.status;      /* the server's own status ('refused', 'waiting', 'ok') is kept: it was written over by 200, so a ship name the server refused read as taken */
+    try { if (j.session) localStorage.setItem('gmq-net-session', j.session); if (r.status === 401 || body.action === 'logout') localStorage.removeItem('gmq-net-session'); } catch (e) {}
+    return j; } catch (e) { return null; } }
 async function netStart() { if (!/^https?:$/.test(location.protocol)) return; const meta = document.querySelector('meta[name="gmq-api"]'); if (!meta && !/play\.html$/.test(location.pathname)) return;        /* the sketch's own link never looks for a server */
   NET.api = (meta && meta.content) || 'api/gmq-world-api.php';
   const r = await netCall({ action: 'load' }); if (!r || (r.status !== 401 && !r.ok)) return;                 /* no server here: play on this device only */
   NET.found = true; document.body.classList.add('online'); if (/[?&]teacher\b/.test(location.search)) document.body.classList.add('teacher'); if (r.status === 401) return netLogin(); netAdopt(r); }
-function netAdopt(r) { let mine = false; try { mine = sessionStorage.getItem(NETKEY) === r.name; } catch (e) {}
+function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); mine = sessionStorage.getItem(NETKEY) === r.name && (had < 0 || had >= (r.rev || 0)); } catch (e) {}      /* [server 0.3] keep this device's game only if it is at least as new as the server's */
   if (!mine) {                                                   /* this device may hold another cadet's game, or none. Take the server's, then start the page again with it. */
-    try { sessionStorage.setItem(NETKEY, r.name); [localStorage, sessionStorage].forEach(st => { if (r.state) { r.state.ship = (r.ship && r.ship.name) || ''; r.state.t = Date.now(); st.setItem(KEY, JSON.stringify(r.state)); } else st.removeItem(KEY); }); } catch (e) {} return location.reload(); }
-  NET.on = true; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; if (widget && widget.kind === 'login') closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = ''; if (!r.state) netPush(); }
+    return netFirst(r); }
+  NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
+  let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
+  try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
+  netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
 function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) say(`Your Commander said yes. The name ${nm} is painted on your hull.`); }
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
 function netLogin(msg) { widget = { kind: 'login' };
@@ -1563,11 +1600,14 @@ function netLogin(msg) { widget = { kind: 'login' };
     <div class="field codes"><label class="code"><span class="note">class code</span><input id="lc" maxlength="8" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label class="code"><span class="note">your first name</span><input id="ln" maxlength="16" autocomplete="off" spellcheck="false"></label>
     <label class="code"><span class="note">secret number, 4 digits</span><input id="lp" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn" type="button" id="try">Start</button></div>
     <p class="note">New here? Choose any 4-digit number. Remember it. It is your key.</p><div class="msg bad" id="msg" role="status">${msg || ''}</div>`);
-  const go = async () => { const m = $('msg'), name = $('ln').value, pin = $('lp').value; if (rude(name, true)) { m.textContent = 'Please use your own name.'; return; } m.textContent = '';
+  const go = async () => { const m = $('msg'), name = $('ln').value, pin = $('lp').value; m.textContent = '';      /* [server 0.3.1] the server checks the name: whole words only, so real names such as Siriporn, Pornthip or Poo are not refused */
     const r = await netCall({ action: 'join', class: $('lc').value, name, pin }); if (!r) { m.textContent = 'The server did not answer. Try again.'; return; } if (!r.ok) { m.textContent = r.error || 'That did not work.'; $('lp').value = ''; return; } netAdopt(r); };
   $('try').onclick = go; ['lc', 'ln', 'lp'].forEach(id => $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); $('lp').oninput = () => $('lp').value = $('lp').value.replace(/[^0-9]/g, '').slice(0, 4); }
-function netPush(now) { if (!NET.on) return; clearTimeout(NET.tm); const send = async () => { $('netstate').textContent = 'saving…'; const r = await netCall({ action: 'save', state: S });
-    if (r && r.ok) { $('netstate').textContent = 'saved'; netShip(r.ship); } else if (r && r.status === 401) { NET.on = false; $('netbar').hidden = true; netLogin('Please log in again.'); } else $('netstate').textContent = 'not saved yet: no connection'; };
+function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind === 'moved')) netMoved(); return; } clearTimeout(NET.tm); const send = async () => { $('netstate').textContent = 'saving…'; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); }); const r = await netCall({ action: 'save', state: S, rev: NET.rev, caps: ['rev', 'cards'] });
+    if (r && r.ok) { $('netstate').textContent = 'saved'; netRevSet(NET.name, r.rev); if (r.cards) { S.cards = r.cards; save(); drawCards(); if (typeof cardsSoon === 'function') cardsSoon(); } netShip(r.ship); netNews(r.news); }
+    else if (r && r.status === 409 && r.moved) netMoved();
+    else if (r && r.status === 409 && r.newer) { NET.on = false; netCall({ action: 'load' }).then(x => { if (x && x.ok) netTake(x, 'Your Commander changed your game.'); }); }
+    else if (r && r.status === 401) { NET.on = false; $('netbar').hidden = true; netLogin('Please log in again.'); } else $('netstate').textContent = 'not saved yet: no connection'; };
   if (now) send(); else NET.tm = setTimeout(send, 3000); }
 function netCode(task, code, pass, wrong) { netCall({ action: 'code', task, code: String(code) }).then(r => { if (!r) return wrong('The server did not answer. Try again.'); if (r.status === 429) return wrong(r.error); if (r.ok && r.right) return pass(); wrong(); }); }
 function netName(nm, tell) { netCall({ action: 'name', ship: nm }).then(r => { if (!r || !r.ok) return tell('The paint will not dry. Try again in a moment.'); if (r.status === 'refused') return tell('The paint will not stick. Pick a kind name.');
@@ -7726,7 +7766,7 @@ function thingAt(tx, ty) { for (const id in OBJ) { const o = OBJ[id]; if (objOn(
 function tileOf(e) { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / ts + cam.x), Math.floor((e.clientY - r.top) / ts + cam.y)]; }
 cv.addEventListener('pointermove', e => { if (S.mode !== 'station') return; const [x, y] = tileOf(e); hover = thingAt(x, y); });
 cv.addEventListener('pointerdown', e => {
-  if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle')) return;
+  if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
   if (S.mode === 'intro') return nextBeat();
   if (S.mode === 'arrive') return;
   if (S.mode === 'space') return tapSpace(e);
