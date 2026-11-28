@@ -341,7 +341,7 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 106</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 107</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -383,7 +383,7 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
     <p><label class="note"><input type="checkbox" id="flyOn" checked> The fly-in: a short flight down to Voltara when a cadet lands (the full one the first time, two seconds after that). It skips itself on an iPad that cannot draw it, or that asks for less motion.</label></p>
     <p><label class="note"><input type="checkbox" id="wordsOn"> Word buttons always shown. Off: the doing words, the directions and the places open with the Actions button, or when a cadet taps the typing box.</label></p>
     <p><label class="note"><input type="checkbox" id="wsideOn"> Words beside the picture (a try-out). On an iPad held sideways, the game's answers sit in the side panel, under the typing box, and the picture takes the full height. Held upright, or on a phone, nothing changes.</label></p>
-    <p><label class="note"><input type="checkbox" id="hazOn" checked> Space hazards: quick sums against the clock on flights between galaxies</label></p>
+    <p><label class="note"><input type="checkbox" id="hazOn" checked> For the teacher: the asteroid belt. On, every flight to a galaxy passes through 10 quick questions in 2 minutes, at the level the cadet is ready for (to Galaxy Numerix, adding within 20 at most). The way home to the station is always clear. Off, on this iPad only: flights skip the belt.</label> <span class="note" id="beltNow"></span></p>
     <p><label class="note"><input type="checkbox" id="realOn"> Station: real-life tasks, with your codes. Off: the four are played on screen. For a whole class, add ?real to the end of the link.</label></p>
     <p><label class="note"><input type="checkbox" id="cardsOn" checked> Reading cards: new words come up over the picture and wait for OK</label></p>
     <p><button class="btn quiet" type="button" id="bank">Show the skills bank</button> <button class="btn quiet" type="button" id="tovolt">Go straight to Voltara</button> <button class="btn quiet" type="button" id="reset">Start again</button> <button class="btn quiet" type="button" id="replay">Watch the opening again</button></p>
@@ -763,7 +763,7 @@ function hereWords() { if (!S || widget || S.mode === 'intro' || S.mode === 'arr
   if (S.mode === 'len') return lHere();
   if (S.mode === 'star') return sHere();
   if (S.mode === 'world') return wThings(wKit(WORLD().at)).map(t => [t.words[t.words.length - 1].indexOf(' ') > 0 ? t.words[0] : t.words[0], t.label]);
-  return S.at === 'numerix' && !SP.to ? [['land', 'land on Voltara'], ['trade', 'trade beacon'], ['practice', 'quick sums']].concat(tradeOpen() && (has('blantern') || (S.lant || {}).glass) && !has('stone') && !has('lantern') ? [['trade glow stone', 'glow stones']] : []).concat(worldsOpen().length ? [['land small worlds', 'small worlds']] : []).concat(Object.keys(GAL).filter(g => g !== 'numerix').map(g => ['fly to ' + g, GAL[g].name])) : (S.at === 'metrica' && !SP.to ? [['land', 'land on Chronosia'], ['land xylophora', 'land on Xylophora'], ['land lengthar', 'land on Lengthar']] : S.at === 'databa' && !SP.to ? [['dock', 'dock with the mission ship']] : S.at === 'station' && !SP.to ? [['dock', 'dock at the station']] : []).concat(Object.keys(GAL).filter(g => SP.to || g !== S.at).map(g => ['fly to ' + g, GAL[g].name])); }
+  return S.at === 'numerix' && !SP.to ? [['land', 'land on Voltara'], ['trade', 'trade beacon'], ['practice', 'belt practice']].concat(tradeOpen() && (has('blantern') || (S.lant || {}).glass) && !has('stone') && !has('lantern') ? [['trade glow stone', 'glow stones']] : []).concat(worldsOpen().length ? [['land small worlds', 'small worlds']] : []).concat(Object.keys(GAL).filter(g => g !== 'numerix').map(g => ['fly to ' + g, GAL[g].name])) : (S.at === 'metrica' && !SP.to ? [['land', 'land on Chronosia'], ['land xylophora', 'land on Xylophora'], ['land lengthar', 'land on Lengthar']] : S.at === 'databa' && !SP.to ? [['dock', 'dock with the mission ship']] : S.at === 'station' && !SP.to ? [['dock', 'dock at the station']] : []).concat(Object.keys(GAL).filter(g => SP.to || g !== S.at).map(g => ['fly to ' + g, GAL[g].name])); }
 /* ways to go, as words to tap [Source: Marc, 2026-11-19: "Can you also add West East north and south as buttons to tap?"] */
 function dirWords() { if (!S || widget) return []; return S.mode === 'station' ? ['north', 'south', 'east', 'west'] : S.mode === 'len' ? ['west', 'east'].filter(d => LSC[LEN().sc][d[0]]) : S.mode === 'planet' || S.mode === 'world' ? ['west', 'east'] : (S.mode === 'chrono' && C().at === 'map') || S.mode === 'xylo' || (S.mode === 'star' && SD().at === 'map') ? ['north', 'south', 'east', 'west'] : []; }
 function drawDirs() { const el = $('dirs'); let d = []; try { d = dirWords(); } catch (e) {} const sig = d.join(); if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.hidden = !d.length; el.innerHTML = '<span class="lab">Go</span>' + d.map(x => `<button class="word dir" type="button" data-d="${x}">${x}</button>`).join(''); el.querySelectorAll('button').forEach(b => b.onclick = () => act('go ' + b.dataset.d)); }
@@ -908,7 +908,7 @@ const PORNBAD = ['porno', 'pornos', 'porns', 'pornhub', 'pornstar', 'porny', 'po
 function nameSafe(w) { return w.length > 5 && /porn/.test(w) && PORNBAD.indexOf(w) < 0 ? w.replace(/porn/g, 'pxrn') : w; }
 /* the game repeats only words it knows. Numbers are fine. Anything else is shown as … */
 let KNOWN = null;
-function knownWords() { if (KNOWN) return KNOWN; const k = new Set('the a an my at to by in into under of around up please on with and it this that north south east west left right back out teacher ship rocket name land yes no board sign street places place trade beacon routes route trader traders gems space fly galaxy planet hint help touch poke shake dig creature animal alien rock post stall flag seed star east west hazard practice practise sums sum asteroid asteroids worm worms wind wormhole hole tree down'.split(' ')); Object.keys(SOFT).forEach(g => SOFT[g].forEach(x => k.add(x)));
+function knownWords() { if (KNOWN) return KNOWN; const k = new Set('the a an my at to by in into under of around up please on with and it this that north south east west left right back out teacher ship rocket name land yes no board sign street places place trade beacon routes route trader traders gems space fly galaxy planet hint help touch poke shake dig creature animal alien rock post stall flag seed star east west hazard practice practise sums sum asteroid asteroids belt worm worms wind wormhole hole tree down'.split(' ')); Object.keys(SOFT).forEach(g => SOFT[g].forEach(x => k.add(x)));
   { const addc = t => String(t || '').toLowerCase().split(/[^a-z0-9]+/).forEach(x => { if (x) k.add(x); }); Object.keys(CPL).forEach(p => { addc(CPL[p].name); CPL[p].words.forEach(addc); }); Object.keys(CSC).forEach(p => { addc(CSC[p].name); CSC[p].things.forEach(t => { addc(t.label); t.words.forEach(addc); }); }); Object.keys(CVB).forEach(v => CVB[v].forEach(addc)); Object.keys(CDIR).forEach(addc); Object.keys(FINDS).forEach(p => FINDS[p].forEach(f => { addc(f.name); f.words.forEach(addc); })); XT.forEach(t => { addc(t.label); t.words.forEach(addc); }); Object.keys(XVB).forEach(v => XVB[v].forEach(addc)); 'xylophora pioneer architect manager innovator colonist panel panels square squares floor floors roof roofs wall walls'.split(' ').forEach(addc); ST.forEach(t => { addc(t.label); t.words.forEach(addc); }); Object.keys(SVB).forEach(v => SVB[v].forEach(addc)); 'stardust dock mission degrees litres packs month months energy corridor airlock greenhouse quarters storage'.split(' ').forEach(addc); 'chronosia fruit timetweak taste metrica bridge river mist wisp wisps swap rat rats mud fight credit credits quarter quarters nudge stabilizer quake seventh'.split(' ').forEach(addc); }
   LT.forEach(t => { t.words.forEach(x => k.add(x)); t.label.toLowerCase().split(/[^a-z]+/).forEach(x => x && k.add(x)); }); Object.keys(LSC).forEach(q => LSC[q].name.toLowerCase().split(/[^a-z]+/).forEach(x => x && k.add(x))); 'lengthar measuronian measuronians measure fix mend feed face fight talk ask speak use look go walk east west fly leave hint help'.split(' ').forEach(x => k.add(x));
   Object.keys(ITEM_WORDS).forEach(i => ITEM_WORDS[i].forEach(x => k.add(x))); Object.keys(ITEMS).forEach(i => ITEMS[i].toLowerCase().split(' ').forEach(x => k.add(x)));
@@ -1509,7 +1509,7 @@ function drawCards(freshIdx) {
   $('cards').innerHTML = `<h3>Your cards: ${S.cards.length}</h3>` + (S.cards.length ? '<p><button class="btn" type="button" id="cardbook">Open my card book</button> <span class="note">Read each card, and see what it does.</span></p>' : '') + (S.cards.length ? `<div class="cardrow">${S.cards.map((c, i) => `<div class="card ${c.r}${i === freshIdx ? ' fresh' : ''}"><span class="pic">${CARD_ART[c.n] || CARD_ART['Laser Cannon']}</span><span class="r">${CARDNAME[c.r] || c.r}</span><span class="n">${esc(c.n)}</span></div>`).join('')}</div>`
     : '<p class="note">No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.</p>');
   const q4 = S.q4 || 0; if (q4) { const d = document.createElement('div'), whole = Math.floor(q4 / 4); d.className = 'credits';
-    d.innerHTML = `<h3>Practice credits: ${fmtQ(q4)} <span class="note">= ${q4 / 4} = ${q4} quarter${q4 === 1 ? '' : 's'}</span></h3><p class="pies" aria-hidden="true">${whole ? `<span class="note">${whole} whole${whole > 1 ? 's' : ''}</span>` : ''}${qPie(q4 % 4 || (whole ? 4 : 0))}</p><p class="note">Each time wisp or band of mud rats you beat is worth ¼ (0.25). 4 quarters make 1 whole credit. Cards are not swapped. Only credits are turned in.</p><div class="field">` +
+    d.innerHTML = `<h3>Practice credits: ${fmtQ(q4)} <span class="note">= ${q4 / 4} = ${q4} quarter${q4 === 1 ? '' : 's'}</span></h3><p class="pies" aria-hidden="true">${whole ? `<span class="note">${whole} whole${whole > 1 ? 's' : ''}</span>` : ''}${qPie(q4 % 4 || (whole ? 4 : 0))}</p><p class="note">Each asteroid belt you get through, and each time wisp or band of mud rats you beat, is worth ¼ (0.25). 4 quarters make 1 whole credit. Cards are not swapped. Only credits are turned in.</p><div class="field">` +
       ['common', 'rare', 'gold'].map(r => { const need = QCOST[r] * 4 - q4; return need <= 0 ? `<button class="btn quiet" type="button" data-to="${r}">Turn in ${QCOST[r]} ${QCOST[r] > 1 ? 'credits' : 'credit'} for ${aCard(r)}</button>` : `<span class="note">${aCard(r).replace(/^a/, 'A')} costs ${QCOST[r]}. You need ${fmtQ(need)} more.</span>`; }).join('') + '</div>'; $('cards').appendChild(d);
     d.querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.sure) return creditBuy(b.dataset.to); const t = b.textContent; b.dataset.sure = '1'; b.textContent = 'Are you sure? Tap again'; setTimeout(() => { if (document.body.contains(b)) { delete b.dataset.sure; b.textContent = t; } }, 4000); }); }
   { const cb = $('cardbook'); if (cb) cb.onclick = cardsBook; }
@@ -2320,7 +2320,7 @@ function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 const ol = w => { cx.strokeStyle = INK; cx.lineWidth = w || 2; cx.stroke(); };
 const circ = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, 7); };
-function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? 'Deep Space' : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : 'like: push crate'; } }
+function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : 'like: push crate'; } }
 function tState(c) { if (c.t === 'void') return 0; if (!S.poster && c.rooms.length && c.rooms.every(r => ROOMS[r].secret) && c !== G[14][15]) return 0;   /* the dark passage is not drawn at all, so its shape gives nothing away */ if (!c.rooms.some(r => S.seen.includes(r))) return c.rooms.some(r => !ROOMS[r].secret) ? 1 : 0; return c.rooms.includes(S.room) ? 3 : 2; }
 
 function drawFloor(x, y) {
@@ -2679,6 +2679,7 @@ function voltaraBall(X, Y, R) {         // Voltara from orbit: a lit sphere with
   for (const [d, ph, r2, c] of [[1.45, 0, .09, '#e8e0ff'], [1.75, 2.6, .055, '#ffd9c4']]) { const an = (calm ? 0 : tNow * .15) + ph, mx = X + Math.cos(an) * R * d, my = Y + Math.sin(an) * R * d * .35; if (Math.sin(an) < 0 && Math.hypot(mx - X, my - Y) < R) continue; cx.fillStyle = c; circ(mx, my, R * r2); cx.fill(); ol(1.5); cx.fillStyle = 'rgba(8,4,40,.5)'; cx.beginPath(); cx.arc(mx, my, R * r2, -.6, 2.5); cx.fill(); }
 }
 function drawSpace(dt) {
+  if (widget && widget.kind === 'haz') return drawBelt(dt);      /* [v107] the asteroid belt fills the picture */
   if (widget && widget.kind === 'market') return GMQTrade.frame(dt);
   if (widget && widget.kind === 'trade') return drawTrade(dt);
   spaceBack(1);
@@ -2692,7 +2693,7 @@ function drawSpace(dt) {
     if (vw >= 520 || S.at === id || SP.to === id) { cx.font = `${Math.max(12, vw * .017)}px "Andika", sans-serif`; const tw2 = cx.measureText(g.line).width + 12; cx.fillStyle = 'rgba(6,9,18,.7)'; rr(X - tw2 / 2, ly + 15, tw2, 20, 6); cx.fill(); cx.fillStyle = '#dfe6f0'; cx.textAlign = 'center'; cx.fillText(g.line, X, ly + 29); } }
   for (const gh of GHOSTS) { const [gx, gy, dir] = ghostPos(gh); rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' }); cx.font = `700 ${Math.max(11, vw * .015)}px "Chakra Petch", sans-serif`; cx.fillStyle = '#c4cfdf'; cx.textAlign = 'center'; cx.fillText(gh.n, gx * vw, gy * vh - R * .3); }
   if (SP.to) { const T = GAL[SP.to], dx = T.x - SP.x, dy = T.y - SP.y, d = Math.hypot(dx, dy), step = .2 * dt; SP.ang = Math.atan2(dy * vh, dx * vw); TRAIL.push([SP.x, SP.y, 1]);
-    if (d <= step + .075) { const id = SP.to; SP.to = null; S.at = id; save(); beep(520, .15); if (id === 'metrica') wordsSet(true);      /* [v99] Metrica's planets are landed on by name: show the names */
+    if (d <= step + .075) { const id = SP.to; SP.to = null; S.at = id; delete S.fly; save(); beep(520, .15); if (id === 'metrica') wordsSet(true);      /* [v99] Metrica's planets are landed on by name: show the names */
       say(id === 'numerix' ? 'Galaxy Numerix. One planet shines here: Voltara. A trade beacon floats beside it. Tap the planet to land. Or tap the beacon to trade.' : id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : `${GAL[id].name}. ${GAL[id].line} ${{ metrica: 'Planets Chronosia, Xylophora and Lengthar are open. Tap a planet\'s name to land.', geometrica: 'One planet waits here: Zephyron. It is not built yet.', databa: 'A mission ship floats here: Operation Stardust. Tap the galaxy again to dock. Or type: dock.' }[id] || ''}`); }
     else { SP.x += dx / d * step; SP.y += dy / d * step; } }
   cx.globalCompositeOperation = 'lighter'; for (const t of TRAIL) { t[2] -= dt * .9; cx.fillStyle = `rgba(255,190,90,${Math.max(0, t[2]) * .7})`; circ(t[0] * vw, t[1] * vh, R * .05 * (1.4 - t[2])); cx.fill(); } cx.globalCompositeOperation = 'source-over'; while (TRAIL.length && TRAIL[0][2] <= 0) TRAIL.shift();
@@ -2704,7 +2705,8 @@ function drawSpace(dt) {
       { const bx = vw * .2, by = vh * .26, z = m * .05, open = tradeOpen(), blink = open && Math.sin(tNow * 5) > 0; cx.fillStyle = '#5f7aa8'; cx.fillRect(bx - z * 1.7, by - z * .22, z * 1.1, z * .44); cx.fillRect(bx + z * .6, by - z * .22, z * 1.1, z * .44); cx.fillStyle = '#c4cfdf'; rr(bx - z * .5, by - z * .5, z, z, z * .2); cx.fill(); ol(2); cx.fillStyle = blink ? '#ffe58a' : open ? '#a8862f' : '#39415c'; circ(bx, by - z * .78, z * .2); cx.fill(); if (blink) { cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,229,138,.35)'; circ(bx, by - z * .78, z * .6); cx.fill(); cx.globalCompositeOperation = 'source-over'; } pill(open ? 'Trade beacon' : 'Trade beacon (silent)', bx, by + z * 1.25); } } }
 }
 /* SPACE HAZARDS: quick sums on the way. [Source: Marc, 2026-11-18: asteroids, space worms, solar winds, a wormhole; four addition levels; a speed to hit; tens first; a record for each player]
-   [Proposal: the times, which card, and that a flight always goes on.] Checked by checks/space_hazards_test.js. */
+   Since version 107 the flights between galaxies meet the asteroid belt below, not these four. HAZ, FLU() and fluQ stay: the mud rats and the time wisps
+   use them for their addition sums, and FLU() keeps the old record (the server's Commander's Desk reads its level). */
 const HAZ = [null,
   { name: 'Asteroid field', icon: '☄️', skill: 'Add within 10', secs: 40, story: 'Rocks tumble all around your ship. Blast a path before they close in!', tip: ['Start at the bigger number. Count on.', '6 + 3: say 6, then 7, 8, 9.'] },
   { name: 'Space worms', icon: '🐛', skill: 'Add within 20', secs: 50, story: 'A giant space worm is behind you. It is hungry. Stay ahead of it!', tip: ['Make ten first.', '8 + 5: 8 + 2 = 10. There are 3 left. 10 + 3 = 13.'] },
@@ -2712,37 +2714,135 @@ const HAZ = [null,
   { name: 'Wormhole pull', icon: '🌀', skill: 'Add 2-digit numbers, with regrouping', secs: 110, story: 'A wormhole has opened. It pulls your ship back. Fight the pull!', tip: ['Tens first. Then ones. Then add.', '47 + 38: 40 + 30 = 70. Then 7 + 8 = 15. Then 70 + 15 = 85.'] }];
 const HAZ_N = 10;
 function FLU() { if (!S.flu) S.flu = { lvl: 1, best: {}, tries: {}, pass: {} }; return S.flu; }
+/* BELT-RULES-BEGIN.  The number rules of the asteroid belt (version 107). checks/belt_check.js reads this block out of the file and runs it in plain node,
+   on 20,000 seeds for each level. Nothing in it touches the page, the picture or the save: a record is passed in. */
 function fluQ(lvl, r) { r = r || Math.random; const n = (a, b) => a + Math.floor(r() * (b - a + 1)); let a, b;
   if (lvl === 1) { a = n(1, 9); b = n(1, 10 - a); }
   else if (lvl === 2) { a = n(2, 10); b = n(Math.max(1, 11 - a), 10); }
   else if (lvl === 3) { const ta = n(1, 8), tb = n(1, 9 - ta), oa = n(0, 9), ob = n(0, 9 - oa); a = ta * 10 + oa; b = tb * 10 + ob; }
   else { const oa = n(1, 9), ob = n(10 - oa, 9), ta = n(1, 7), tb = n(1, 8 - ta); a = ta * 10 + oa; b = tb * 10 + ob; }
   return [a, b]; }
+/* THE ASTEROID BELT.  [Source: Marc, 28 November: "for the asteroid belt for flying around space, it doesn't make any sense as students can just bypass it.
+   Each time they wanna go to someplace they should have to do these 10 questions whether it's a addition or subtraction or multiplication or division,
+   but the game should keep track of which ones they've done and what they might be ready for. And they should have like a two minute limit if they can't
+   and they can't go to the planet. And the earlier planets like VOLTARA should be maybe easier like simple edition. And things like that should also be
+   worth like 1/4 of a card or 0.25"]   Grade 3 [AERO]: 3.OA.7 multiply and divide within 100 fluently; 3.NBT.2 add and subtract fluently (here within 100).
+   THE LEVELS, one row each. Levels 1 to 4 are the four space hazards of version 31, unchanged (fluQ). Then taking away, then times and division facts:
+   times 2, 5 and 10 first; each division row is the inverse of the times facts the row before it met.
+   MOVING:  two passes at the child's own level move the child up one level. Two fails in a row at the child's own level move the child down one.
+            A belt below the child's level (the way to Voltara, a practice run of an old level, an easier try) moves nothing.
+   THE WAY TO VOLTARA:  the flight to Galaxy Numerix asks at most level 2 (adding within 20), whatever the child's level [Source: Marc].
+   AN EASIER TRY:  two fails in a row on the same trip (from here to there): the next try is one level easier [Proposal, the main thread's pick].
+   [Proposal: the steps after level 4 and their tips; two passes up and two fails down; an epic card for a first pass of levels 4, 7 and 13, a rare card for the others.]
+   No sum written in a level's tip, nor one of its fact family (6 × 5 = 30: 5 × 6, 30 ÷ 5, 30 ÷ 6), is asked in that level's set (ex): the first screen never shows an answer. */
+const BELT_SECS = 120, BELT_N = 10, BELT_EASY = { numerix: 2 }, BELT_GOLD = [4, 7, 13];
+const BELT_SIGN = { '+': '+', '-': '−', 'x': '×', '/': '÷' }, BELT_NODE = { '+': 'NUM.ADD.1', '-': 'NUM.SUB.1', 'x': 'NUM.MULT.3', '/': 'NUM.DIV.3' };
+const BELT_LV = [null,
+  /*  1 */ { name: 'Add within 10', make: ['add', 1], sk: 'NUM.FACT.1', tip: ['Start at the bigger number. Count on.', '6 + 3: say 6, then 7, 8, 9. So 6 + 3 = 9.'], ex: ['+3,6'] },
+  /*  2 */ { name: 'Add within 20', make: ['add', 2], sk: 'NUM.FACT.1', tip: ['Make ten first.', '8 + 5: 8 + 2 = 10. There are 3 left. 10 + 3 = 13.'], ex: ['+5,8', '+3,10', '+2,8'] },
+  /*  3 */ { name: 'Add 2-digit numbers, no regrouping', make: ['add', 3], sk: 'NUM.ADD.1', tip: ['Tens first. Then ones. Then add.', '34 + 25: 30 + 20 = 50. Then 4 + 5 = 9. Then 50 + 9 = 59.'], ex: ['+25,34', '+20,30'] },
+  /*  4 */ { name: 'Add 2-digit numbers, with regrouping', make: ['add', 4], sk: 'NUM.ADD.1', tip: ['Tens first. Then ones. Then add.', '47 + 38: 40 + 30 = 70. Then 7 + 8 = 15. Then 70 + 15 = 85.'], ex: ['+38,47', '+30,40', '+15,70'] },
+  /*  5 */ { name: 'Take away within 20', make: ['sub20'], sk: 'NUM.FACT.1', tip: ['Take away down to ten first.', '13 − 5: 13 − 3 = 10. There are 2 more to take away. 10 − 2 = 8.'], ex: ['-13,5', '-13,8', '-13,3', '-13,10'] },
+  /*  6 */ { name: 'Take away 2-digit numbers, no regrouping', make: ['sub', 0], sk: 'NUM.SUB.1', tip: ['Tens first. Then ones.', '68 − 23: 60 − 20 = 40. Then 8 − 3 = 5. Then 40 + 5 = 45.'], ex: ['-68,23', '-68,45', '-60,20', '-60,40'] },
+  /*  7 */ { name: 'Take away 2-digit numbers, with regrouping', make: ['sub', 1], sk: 'NUM.SUB.1', tip: ['Take away the tens. Then the ones, in two jumps.', '52 − 27: 52 − 20 = 32. Then 32 − 2 = 30, and 30 − 5 = 25.'], ex: ['-52,27', '-52,25', '-30,25'] },
+  /*  8 */ { name: 'Times 2, 5 and 10', make: ['mul', [2, 5, 10]], sk: 'NUM.MULT.3', tip: ['Times 2 is a double. Times 5 is half of times 10.', '6 × 5: 6 × 10 = 60. Half of 60 is 30.'], ex: ['x5,6', 'x6,10'] },
+  /*  9 */ { name: 'Divide by 2, 5 and 10', make: ['div', [2, 5, 10]], sk: 'NUM.DIV.3', tip: ['Think of the times fact.', '35 ÷ 5: what times 5 makes 35? 7 × 5 = 35. So 35 ÷ 5 = 7.'], ex: ['/35,5', '/35,7'] },
+  /* 10 */ { name: 'Times 3 and 4', make: ['mul', [3, 4]], sk: 'NUM.MULT.3', tip: ['Times 4: double, then double again.', '6 × 4: double 6 is 6 + 6 = 12. Double 12 is 12 + 12 = 24.'], ex: ['x4,6'] },
+  /* 11 */ { name: 'Divide by 3 and 4', make: ['div', [3, 4]], sk: 'NUM.DIV.3', tip: ['Think of the times fact.', '28 ÷ 4: what times 4 makes 28? 7 × 4 = 28. So 28 ÷ 4 = 7.'], ex: ['/28,4', '/28,7'] },
+  /* 12 */ { name: 'Times 6, 7, 8 and 9', make: ['mul', [6, 7, 8, 9]], sk: 'NUM.MULT.3', tip: ['Use a fact you know.', '6 × 9: 6 × 10 = 60. Take away one 6: 60 − 6 = 54.'], ex: ['x6,9', 'x6,10'] },
+  /* 13 */ { name: 'Divide by 6, 7, 8 and 9', make: ['div', [6, 7, 8, 9]], sk: 'NUM.DIV.3', tip: ['Think of the times fact.', '56 ÷ 8: what times 8 makes 56? 7 × 8 = 56. So 56 ÷ 8 = 7.'], ex: ['/56,8', '/56,7'] },
+  /* 14 */ { name: 'All four, mixed', make: ['mix'], sk: null, tip: ['Read the sign first: +, −, × or ÷.', '7 × 8: 7 × 4 = 28. Double 28 is 56.'], ex: ['x7,8', 'x4,7', '/56,7', '/56,8', '/28,4', '/28,7'] }];      /* 2 adding, 2 taking away, 3 times, 3 division in each set; the skill is each question's own (BELT_NODE) */
+const BELT_TOP = BELT_LV.length - 1;
+function beltKey(q) { return q.op === '+' || q.op === 'x' ? q.op + Math.min(q.a, q.b) + ',' + Math.max(q.a, q.b) : q.op + q.a + ',' + q.b; }      /* 3 + 6 and 6 + 3 are the same question */
+function beltQ(lvl, r, make) { r = r || Math.random; const n = (a, b) => a + Math.floor(r() * (b - a + 1)), pk = l => l[Math.floor(r() * l.length)], m = make || BELT_LV[lvl].make;
+  if (m[0] === 'add') { const q = fluQ(m[1], r); return { a: q[0], b: q[1], op: '+', ans: q[0] + q[1] }; }
+  if (m[0] === 'sub20') { const q = fluQ(2, r), x = q[r() < .5 ? 0 : 1]; return { a: q[0] + q[1], b: x, op: '-', ans: q[0] + q[1] - x }; }      /* the facts of adding within 20, turned round */
+  if (m[0] === 'sub') { const ta = n(2, 9), tb = n(1, ta - 1), oa = m[1] ? n(0, 8) : n(0, 9), ob = m[1] ? n(oa + 1, 9) : n(0, oa), a = ta * 10 + oa, b = tb * 10 + ob; return { a, b, op: '-', ans: a - b }; }
+  if (m[0] === 'mul') { const k = pk(m[1]), f = m[2] ? n(2, 10) : n(1, 10), sw = r() < .5; return { a: sw ? f : k, b: sw ? k : f, op: 'x', ans: k * f }; }
+  if (m[0] === 'div') { const k = pk(m[1]), f = m[2] ? n(2, 10) : n(1, 10); return { a: k * f, b: k, op: '/', ans: f }; }
+  return null; }
+function beltSet(lvl, r) { r = r || Math.random; const lv = BELT_LV[lvl], qs = [], seen = {}; (lv.ex || []).forEach(k => { seen[k] = 1; });
+  let plan = null; if (lv.make[0] === 'mix') { const all = [2, 3, 4, 5, 6, 7, 8, 9, 10]; plan = [['add', 4], ['add', 4], ['sub', 1], ['sub', 1], ['mul', all, 1], ['mul', all, 1], ['mul', all, 1], ['div', all, 1], ['div', all, 1], ['div', all, 1]];
+    for (let i = plan.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = plan[i]; plan[i] = plan[j]; plan[j] = t; } }
+  let guard = 0; while (qs.length < BELT_N && guard++ < 2000) { const q = beltQ(lvl, r, plan ? plan[qs.length] : null), k = beltKey(q); if (seen[k]) continue; seen[k] = 1; qs.push(q); } return qs; }
+function beltRec(o) { o = o || {}; ['pass', 'fail', 'best', 'tries'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; });      /* fills in what an older record lacks */
+  o.lvl = Math.max(1, Math.min(BELT_TOP, Math.floor(+o.lvl || 1))); o.up = +o.up || 0; o.down = +o.down || 0; if (o.trip && typeof o.trip.k !== 'string') o.trip = null; if (!o.trip) o.trip = null; return o; }
+function beltLvl(rec, dest, trip) { let L = rec.lvl, cap = false; const c = dest ? BELT_EASY[dest] : 0; if (c && L > c) { L = c; cap = true; }
+  const same = !!trip && !!rec.trip && rec.trip.k === trip, drop = same ? Math.floor(rec.trip.f / 2) : 0, L2 = Math.max(1, L - drop); return { L: L2, cap, easier: same && rec.trip.L > L2 }; }      /* easier: than the last try on this trip */
+function beltAfter(rec, L, ok, trip) { const own = L === rec.lvl; let up = false, down = false;
+  if (ok) { rec.trip = null; if (own) { rec.down = 0; rec.up = Math.min(2, rec.up + 1); if (rec.up >= 2 && rec.lvl < BELT_TOP) { rec.lvl++; rec.up = 0; up = true; } } }
+  else { if (trip) { if (!rec.trip || rec.trip.k !== trip) rec.trip = { k: trip, f: 0 }; rec.trip.f++; rec.trip.L = L; }
+    if (own) { rec.down++; if (rec.down >= 2 && rec.lvl > 1) { rec.lvl--; rec.up = 0; rec.down = 0; down = true; if (trip && rec.trip) rec.trip.f = 0; } } }      /* the level itself is now one easier: this trip adds no second step */
+  return { up, down }; }
+/* BELT-RULES-END */
 function fluRound(lvl, r) { const qs = [], seen = {}; let guard = 0; while (qs.length < HAZ_N && guard++ < 999) { const q = fluQ(lvl, r), key = Math.min(q[0], q[1]) + '+' + Math.max(q[0], q[1]); if (seen[key]) continue; seen[key] = 1; qs.push(q); } return qs; }
-function startHaz(lvl, dest) { const h = HAZ[lvl], f = FLU(); widget = { kind: 'haz', lvl, dest };
-  toy(`<p class="eyebrow">Space hazard · level ${lvl} of 4 · ${h.skill}</p><h3>${h.icon} ${h.name}</h3><p>${h.story}</p><div class="tipbox"><p><b>A quick way:</b> ${h.tip[0]}</p><p>${h.tip[1]}</p></div>
-    <p class="q">Answer ${HAZ_N} sums in ${h.secs} seconds.${f.best[lvl] ? ` Your best: ${f.best[lvl]} seconds.` : ''}</p><div class="field"><button class="btn" type="button" id="hzgo">Go!</button><button class="btn quiet" type="button" id="leave">Fly around it</button></div>`);
-  $('hzgo').onclick = hazGo; $('leave').onclick = () => hazOut('You fly the long way around. It is slow, but safe. The hazard will be back.'); }
-function hazOut(text) { const w = widget, d = w && w.dest; if (w && w.tick) clearInterval(w.tick); closeToy(); if (d) hazFly(d); save(); say(text + (d ? ` You fly on to ${GAL[d].name}.` : '')); }
-function hazGo() { const w = widget, h = HAZ[w.lvl]; w.qs = fluRound(w.lvl); w.i = 0; w.miss = 0; w.times = []; w.t0 = w.tq = Date.now();
-  toy(`<p class="eyebrow">${h.icon} ${h.name} · <span id="hzn">sum 1 of ${HAZ_N}</span></p><div class="race" aria-hidden="true"><span class="rend">🏁</span><span id="hzb" style="left:-4%">${h.icon}</span><span id="hzs" style="left:8%">🚀</span></div>
-    <div class="hsum" id="hzq"><span id="hzt"></span><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"></div><div class="msg" id="msg" role="status"></div><div class="field"><button class="btn quiet" type="button" id="leave">Fly around it</button></div>`);
-  $('leave').onclick = () => hazOut('You turn away and fly the long way around. The hazard will be back.');
-  const a = $('ans'); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 2); const q = w.qs[w.i], want = String(q[0] + q[1]); if (a.value.length < want.length) return;
-    if (a.value === want) { skTally(addNode(w.lvl), true, 'space hazard', `${q[0]} + ${q[1]}`, !w.tr); w.tr = 0; beep(700 + w.i * 40, .06); w.times.push([Date.now() - w.tq, q]); w.tq = Date.now(); w.i++; if (w.i >= HAZ_N) return hazEnd(true); hazShow(); }
-    else { skTally(addNode(w.lvl), false, 'space hazard', `${q[0]} + ${q[1]}`, !w.tr); w.tr = 1; w.miss++; beep(140, .15, 'square'); const box = $('hzq'); box.classList.remove('no'); void box.offsetWidth; box.classList.add('no'); $('msg').className = 'msg bad'; $('msg').textContent = 'Not that. Try again.'; a.value = ''; } };
-  w.tick = setInterval(() => { if (widget !== w) return clearInterval(w.tick); const t = (Date.now() - w.t0) / 1000, b = $('hzb'); if (b) b.style.left = Math.min(92, -4 + 96 * t / h.secs) + '%'; if (t >= h.secs) hazEnd(false); }, 100);
+const galName = id => id === 'station' ? 'the KIS Station' : GAL[id].name;
+function BELT() { if (!S.belt || typeof S.belt !== 'object') { const f = S.flu; S.belt = { lvl: f && f.lvl > 1 ? Math.min(5, f.lvl) : 1 }; } return beltRec(S.belt); }      /* an older game starts where its addition hazards left off */
+const beltSay = q => `${q.a} ${BELT_SIGN[q.op]} ${q.b}`, beltNode = (lvl, q) => BELT_LV[lvl].sk || BELT_NODE[q.op];
+function beltNow() { const el = $('beltNow'); if (!el || !S) return; const b = BELT(); el.textContent = `This cadet: level ${b.lvl} of ${BELT_TOP} (${BELT_LV[b.lvl].name.toLowerCase()}). Passes at this level: ${b.up} of 2 to move up. Fails in a row: ${b.down} of 2 to move down.`; }      /* in the Teacher section */
+/* The belt's first screen: the story (the first time only), what to do, the quick way. The picture shows the belt, the ship and the way ahead (drawBelt). */
+function startHaz(lvl, dest, how) { how = how || {}; const b = BELT(), lv = BELT_LV[lvl], from = S.at; if (!widget) closeToy();
+  widget = { kind: 'haz', lvl, dest: dest || null, from, trip: dest ? from + '>' + dest : null, secs: BELT_SECS, i: 0 };
+  toy(`<p class="eyebrow">☄️ Asteroid belt · level ${lvl} · ${lv.name}</p><h3>${dest ? 'The way to ' + GAL[dest].name : 'A practice run'}</h3>` +
+    (b.told ? '' : '<p>An asteroid belt rings every galaxy, all the way round. The only way in is through it.</p>') +
+    (how.cap ? `<p>The belt around ${GAL[dest].name} is thin. Its questions are quick ones.</p>` : '') + (how.easier ? '<p>This try is one step easier.</p>' : '') +
+    `<p>Ten right answers take your ship through. The rocks close in, so you have 2 minutes.</p><div class="tipbox"><p><b>A quick way:</b> ${lv.tip[0]}</p><p>${lv.tip[1]}</p></div>` +
+    (b.best[lvl] ? `<p class="note">Your best at this level: ${b.best[lvl]} seconds.</p>` : '') +
+    `<div class="field"><button class="btn" type="button" id="hzgo">Go!</button><button class="btn quiet" type="button" id="leave">Turn back</button></div>`);
+  $('hzgo').onclick = hazGo; $('leave').onclick = () => hazOut(dest ? `You turn back. Your ship waits at ${galName(from)}.` : 'You leave the practice run.'); }
+function hazOut(text, go) { const w = widget, d = go && w && w.dest; if (w && w.tick) clearInterval(w.tick); if (w && w.outro) clearTimeout(w.outro); closeToy(); if (d) hazFly(d); save(); drawStatus(); say(text); }
+function hazGo() { const w = widget, b = BELT(); if (!w || w.kind !== 'haz' || w.t0) return; b.told = 1; w.qs = beltSet(w.lvl); w.i = 0; w.miss = 0; w.times = []; w.t0 = w.tq = Date.now(); save();
+  toy(`<p class="eyebrow">☄️ Asteroid belt · <span id="hzn">1 of ${BELT_N}</span></p><div class="hsum" id="hzq"><span id="hzt"></span><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"></div><div class="msg" id="msg" role="status"></div><div class="field"><button class="btn quiet" type="button" id="leave">Turn back</button></div>`);
+  $('leave').onclick = () => hazEnd(false, 'back');
+  const a = $('ans'); a.oninput = () => { if (w.done) { a.value = ''; return; } a.value = a.value.replace(/[^0-9]/g, '').slice(0, 3); const q = w.qs[w.i], want = String(q.ans); if (a.value.length < want.length) return;
+    if (a.value === want) { skTally(beltNode(w.lvl, q), true, 'asteroid belt', beltSay(q), !w.tr); w.tr = 0; beep(700 + w.i * 40, .06); w.times.push([Date.now() - w.tq, q]); w.tq = Date.now(); w.i++; if (w.i >= BELT_N) return hazEnd(true); hazShow(); }
+    else { skTally(beltNode(w.lvl, q), false, 'asteroid belt', beltSay(q), !w.tr); w.tr = 1; w.miss++; w.shake = .35; beep(140, .15, 'square'); const box = $('hzq'); box.classList.remove('no'); void box.offsetWidth; box.classList.add('no'); $('msg').className = 'msg bad'; $('msg').textContent = 'Not that. Try again.'; a.value = ''; } };
+  w.tick = setInterval(() => { if (widget !== w) return clearInterval(w.tick); if (!w.done && (Date.now() - w.t0) / 1000 >= w.secs) hazEnd(false, 'time'); }, 100);
   hazShow(); }
-function hazShow() { const w = widget, q = w.qs[w.i], a = $('ans'); $('hzt').textContent = `${q[0]} + ${q[1]} =`; $('hzn').textContent = `sum ${w.i + 1} of ${HAZ_N}`; $('hzs').style.left = (8 + 80 * w.i / HAZ_N) + '%'; $('msg').textContent = ''; a.value = ''; a.setAttribute('maxlength', '2'); a.focus({ preventScroll: true }); }
-function hazEnd(ok) { const w = widget, h = HAZ[w.lvl], f = FLU(), secs = Math.max(1, Math.round((Date.now() - w.t0) / 1000)); clearInterval(w.tick);
-  const slow = w.times.slice().sort((x, y) => y[0] - x[0])[0], slowSay = slow ? `, slowest: ${slow[1][0]} + ${slow[1][1]}` : ''; f.tries[w.lvl] = (f.tries[w.lvl] || 0) + 1; let text;
-  if (ok) { const first = !f.pass[w.lvl], better = !first && secs < f.best[w.lvl]; f.pass[w.lvl] = 1; if (!f.best[w.lvl] || secs < f.best[w.lvl]) f.best[w.lvl] = secs; if (f.lvl === w.lvl) f.lvl = w.lvl + 1;
-    S.log.push({ what: `Space hazard ${w.lvl}: ${h.name}`, skill: h.skill, result: `passed: ${HAZ_N} sums in ${secs} s (goal ${h.secs} s), ${w.miss} slips${slowSay}`, tries: f.tries[w.lvl], need: 1 });
-    chime(); if (first) card(w.lvl === 4 ? 'gold' : 'rare'); else if (better) card();
-    text = `You made it through the ${h.name.toLowerCase()}! ${HAZ_N} sums in ${secs} seconds.` + (first ? ` You earn ${w.lvl === 4 ? 'an epic' : 'a rare'} card.` + (w.lvl < 4 ? ` Next time: ${HAZ[w.lvl + 1].name.toLowerCase()}.` : ' You have beaten every hazard on the star map!') : better ? ' A new best! You earn a card.' : ` Your best is ${f.best[w.lvl]} seconds.`); }
-  else { S.log.push({ what: `Space hazard ${w.lvl}: ${h.name}`, skill: h.skill, result: `not yet: ${w.i} of ${HAZ_N} sums in ${h.secs} s, ${w.miss} slips${slowSay}`, tries: f.tries[w.lvl], need: 1 }); beep(140, .3, 'square');
-    text = `Too slow this time. You did ${w.i} of ${HAZ_N}. The ${h.name.toLowerCase()} bumps your ship, and you creep out the side. Remember: ${h.tip[0]} You can try again on your next flight.`; }
-  hazOut(text); drawStatus(); }
+function hazShow() { const w = widget, q = w.qs[w.i], a = $('ans'); $('hzt').textContent = beltSay(q) + ' ='; $('hzn').textContent = `${w.i + 1} of ${BELT_N}`; $('msg').textContent = ''; a.value = ''; a.setAttribute('maxlength', '3'); a.focus({ preventScroll: true }); }
+/* The end of a belt. Everything is recorded and saved at once; the picture then plays the end for a moment (through, or the rocks closing), and the words come after. */
+function hazEnd(ok, why) { const w = widget; if (!w || w.kind !== 'haz' || w.done || !w.t0) return; clearInterval(w.tick);
+  const b = BELT(), f = FLU(), L = w.lvl, lv = BELT_LV[L], el = (Date.now() - w.t0) / 1000, secs = Math.max(1, Math.round(el)), n = w.i;
+  const slow = w.times.slice().sort((x, y) => y[0] - x[0])[0], slowSay = slow ? `, slowest: ${beltSay(slow[1])}` : '', slips = `${w.miss} slip${w.miss === 1 ? '' : 's'}`, what = `Asteroid belt, level ${L}: ` + (w.dest ? 'to ' + GAL[w.dest].name : 'practice');
+  w.fEnd = why === 'time' ? 1 : Math.min(1, el / w.secs); w.done = { ok, why: why || '', t: tNow }; b.tries[L] = (b.tries[L] || 0) + 1; if (L <= 4) f.tries[L] = (f.tries[L] || 0) + 1; let text;
+  if (ok) { const first = !b.pass[L] && !(L <= 4 && f.pass[L]), better = !first && !!b.best[L] && secs < b.best[L], gold = BELT_GOLD.indexOf(L) >= 0;
+    b.pass[L] = (b.pass[L] || 0) + 1; if (!b.best[L] || secs < b.best[L]) b.best[L] = secs; if (L <= 4) { f.pass[L] = 1; if (!f.best[L] || secs < f.best[L]) f.best[L] = secs; }
+    const ch = beltAfter(b, L, true, w.trip); f.lvl = Math.max(f.lvl || 1, Math.min(5, b.lvl));      /* the mud rats and the time wisps follow the addition levels passed */
+    S.log.push({ what, skill: lv.name, result: `through: ${BELT_N} answers in ${secs} s (limit ${w.secs} s), ${slips}${slowSay}`, tries: b.tries[L], need: 1 });
+    chime(); if (first) card(gold ? 'gold' : 'rare');
+    text = `Through the asteroid belt, in ${secs} seconds!` + (first ? ` You earn ${gold ? 'an epic' : 'a rare'} card.` : better ? ' A new best!' : '') + (ch.up ? ` You are ready for level ${b.lvl}: ${BELT_LV[b.lvl].name.toLowerCase()}.` : ''); creditWin(); text += ` You earn ¼ of a credit (0.25). You have ${fmtQ(S.q4)} ${qWord(S.q4)}.`;      /* creditWin() adds the quarter; its last sentence (what a credit buys) is left out here, to keep the words short */
+    if (w.dest) { S.fly = w.dest; S.at = null; text += ` You fly on to ${GAL[w.dest].name}.`; } }      /* saved now: a game closed in the next moment still arrives */
+  else { b.fail[L] = (b.fail[L] || 0) + 1; beltAfter(b, L, false, w.trip);
+    S.log.push({ what, skill: lv.name, result: `${why === 'back' ? 'turned back' : 'not yet'}: ${n} of ${BELT_N} in ${secs} s (limit ${w.secs} s), ${slips}${slowSay}`, tries: b.tries[L], need: 1 }); beep(140, .3, 'square');
+    const next = w.dest ? beltLvl(b, w.dest, w.trip) : null, easier = !!next && next.L < L;
+    text = (why === 'back' ? (w.dest ? `You turn back to ${galName(w.from)}.` : 'You turn back.') : 'The rocks close in.' + (w.dest ? ` Your ship is pushed back to ${galName(w.from)}.` : '')) + ` You got ${n} of ${BELT_N}.` +
+      (why === 'back' ? '' : ` Remember: ${lv.tip[0].charAt(0).toLowerCase() + lv.tip[0].slice(1)}`) + (easier ? ' Next try, the questions are a step easier.' : ''); }
+  save(); drawStatus();
+  const a = $('ans'); if (a) { a.disabled = true; a.blur(); } padHide(); const lb = $('leave'); if (lb) { lb.disabled = true; lb.hidden = true; } const hq = $('hzq'); if (hq) hq.style.opacity = '.45';      /* the end plays out: nothing left to tap */
+  const m = $('msg'); if (m) { m.className = 'msg ' + (ok ? 'good' : 'bad'); m.textContent = ok ? 'Through!' : why === 'back' ? 'You turn back.' : 'The rocks close in!'; }
+  w.outro = setTimeout(() => { if (widget === w) hazOut(text, ok); }, calm ? 300 : ok ? 1300 : 1700); }
+/* THE PICTURE OF THE BELT.  [Source: Marc, 2026-11-21: "Whatever you're doing takes up the full screen."] [Proposal: the drawing.]
+   The ship flies right, along a lane through the rocks, toward the galaxy it is going to. Ten lights mark the way: each right answer takes the ship to the next.
+   The time is shown as the rocks closing in on the lane, not as a clock. A small number of seconds sits in the corner, for the teacher. */
+function beltHash(a, b) { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
+function drawBelt(dt) { const w = widget, m = Math.min(vw, vh), cy = vh * .52, T = w.secs || BELT_SECS, el = w.t0 ? (Date.now() - w.t0) / 1000 : 0;
+  const f = w.done ? (w.fEnd || 0) : Math.min(1, el / T), hh = m * (.24 - .25 * f), at = i => vw * (.1 + .8 * i / BELT_N), L = Math.min(m * .17, vw * .12), crushed = !!w.done && w.done.why === 'time';      /* the lane narrows from both sides; at the end the rocks meet over it */
+  spaceBack(1);
+  if (w.dest) galaxyArt(w.dest, vw * 1.02, cy, m * .22);
+  for (let i = 1; i <= BELT_N; i++) { const on = i <= (w.i || 0); cx.fillStyle = on ? '#6fd08a' : 'rgba(200,215,240,.4)'; circ(at(i), cy, Math.max(3, m * .011)); cx.fill(); }
+  if (w.sx == null) w.sx = at(0);
+  const held = crushed && tNow - w.done.t < .7, tgt = w.done ? (w.done.ok ? vw * 1.2 : held ? w.sx : vw * .02) : at(w.i || 0); w.sx += (tgt - w.sx) * Math.min(1, dt * (w.done ? 2.4 : 6)); w.shake = Math.max(0, (w.shake || 0) - dt);      /* caught: the ship shakes a moment, then is pushed back */
+  const jig = calm ? 0 : (w.shake > 0 ? Math.sin(tNow * 70) * m * .012 : 0) + (held ? Math.sin(tNow * 50) * m * .01 : 0), ship = () => rocket(w.sx + jig, cy, L, 0, { flame: !w.done || w.done.ok });
+  if (crushed) ship();      /* while it runs, the ship is drawn over the rocks, so it is always seen; caught, the rocks are over it */
+  const x0 = vw * .18, x1 = vw * .82, cs = m * .09, nc = Math.max(4, Math.round((x1 - x0) / cs)), step = (x1 - x0) / nc;
+  for (let c = 0; c < nc; c++) for (const sg of [-1, 1]) { let y = hh;
+    for (let j = 0; j < 14; j++) { const r = m * (.034 + .026 * beltHash(c, j * 2 + (sg > 0 ? 1 : 0))), X = x0 + (c + .5) * step + (beltHash(c + 9, j + (sg > 0 ? 40 : 0)) - .5) * step * .55, bob = calm ? 0 : Math.sin(tNow * .9 + c * 1.7 + j) * m * .006;
+      const Y = cy + sg * (y + r) + bob; rockAt(X, Y, r, c * 31 + j * 7 + (sg > 0 ? 3 : 0)); y += r * 1.55; if (y > vh * .6 + r) break; } }
+  if (!crushed) ship();
+  if (f > .7 && !w.done) { const a = (f - .7) * 1.2 * (.6 + .4 * Math.sin(tNow * 8)); cx.strokeStyle = `rgba(255,90,70,${a})`; cx.lineWidth = Math.max(2, m * .008); cx.beginPath(); cx.moveTo(x0, cy - hh); cx.lineTo(x1, cy - hh); cx.moveTo(x0, cy + hh); cx.lineTo(x1, cy + hh); cx.stroke(); }
+  { const t = w.dest ? '→ ' + GAL[w.dest].name : 'Practice run'; cx.font = `700 ${Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`; const tw = cx.measureText(t).width + 14; pill(t, vw - tw / 2 - 10, 26); }
+  if (w.t0 && !w.done) { cx.font = '600 12px "Chakra Petch", sans-serif'; cx.fillStyle = 'rgba(210,222,245,.6)'; cx.textAlign = 'right'; cx.textBaseline = 'alphabetic'; cx.fillText(Math.max(0, Math.ceil(T - el)) + ' s', vw - 10, vh - 10); }
+}
 /* doing words the game knows of, but has no use for. A cadet who tries one gets an answer, not "use a verb". [Source: Marc, 2026-11-18: "cut down the tree"] */
 const SOFT = { tool: ['cut', 'chop', 'saw', 'slice', 'trim'], rough: ['kick', 'hit', 'punch', 'break', 'smash', 'burn', 'destroy', 'crush', 'stomp', 'hurt', 'throw', 'bite'],
   gentle: ['climb', 'smell', 'sniff', 'shake', 'hug', 'jump', 'sit', 'lift', 'water', 'plant', 'paint', 'ride', 'lick', 'taste', 'listen', 'knock', 'wave', 'dig', 'pet', 'stroke', 'tickle', 'sing', 'dance', 'sleep', 'hide', 'draw', 'write', 'build', 'clean', 'wash', 'swim', 'drink', 'roll', 'carry', 'bury', 'scratch', 'blow', 'pull', 'eat', 'feed', 'fix'] };
@@ -2762,11 +2862,14 @@ function flyTo(id, out) {
   if (S.vFirst && id !== 'numerix' && id !== 'station') return out('Voltara is waiting for you. Fly to Galaxy Numerix first, and land on Planet Voltara.');      /* [Marc, 2026-11-21, agreed] Voltara first, then free */
   if (id === 'station' && S.at === 'station' && !SP.to) return dockStation(out);
   if (id === S.at && !SP.to) return out('You are here already.');
-  const hz = HAZON.on && !widget && FLU().lvl <= 4 ? FLU().lvl : 0;
-  if (hz) { out(`You set off for ${GAL[id].name}. But something is in the way!`); return startHaz(hz, id); }
-  if (!widget) closeToy(); hazFly(id); out(`You fly to ${GAL[id].name}.`);
+  if (HAZON.on && id !== 'station') {      /* [v107] the asteroid belt rings every galaxy: there is no way round it [Source: Marc, 28 November]. The way home to the station is always clear [Proposal] */
+    if (widget) return out('Finish this first.');
+    if (SP.to || !S.at) return out(`Your ship is on its way to ${galName(SP.to || id)}. Wait until it gets there.`);
+    const k = beltLvl(BELT(), id, S.at + '>' + id); out(`You set off for ${GAL[id].name}. An asteroid belt is in the way!`); return startHaz(k.L, id, k); }
+  const home = HAZON.on && id === 'station' && !BELT().home; if (home) BELT().home = 1;
+  if (!widget) closeToy(); hazFly(id); out(`You fly to ${galName(id)}.` + (home ? ' The station keeps the way home clear of rocks.' : ''));
 }
-function hazFly(id) { SP.to = id; S.at = null; beep(200, .4, 'sawtooth'); }
+function hazFly(id) { SP.to = id; S.at = null; S.fly = id; beep(200, .4, 'sawtooth'); }      /* [v107] S.fly: where the ship is going, so a game closed on the way opens there (the belt is already behind it) */
 /* ===== GMQ FLY-IN: start =====
    The arrival at Planet Voltara. One entry point:  GMQFlyin.play(canvas, opts, done)
      canvas  a canvas of its own, laid over the game's picture (the game's own canvas is 2D and cannot be shared)
@@ -3211,8 +3314,9 @@ window.addEventListener('resize', () => { if (FLY && FLY.redraw) FLY.redraw(); }
 function land() { if (!widget) closeToy(); delete S.vFirst; S.mode = 'planet'; V().sc = 'meadow'; PL.x = .13; PL.to = null; PL.fade = 1; save(); drawStatus(); if (flyIn()) return true; beep(300, .3); return false; }
 const landSay = (t, out) => { if (land()) { FLYSAY = t; return out('You fly down to Planet Voltara. Tap the picture to skip.'); } return out(t); };
 function actSpace(text, out) {
-  if (widget && widget.kind === 'haz') { out('You are in a space hazard. Answer the sums, or tap Fly around it.'); const an = $('ans'); if (an) setTimeout(() => { if (document.body.contains(an)) an.focus({ preventScroll: true }); }, 30); return; }
-  if (/\b(hazard|hazards|practice|practise|sums|asteroid|asteroids|worm|worms|wormhole)\b/.test(text)) { if (widget || SP.to) return out('Finish this first.'); const f = FLU(), top = Math.min(4, f.lvl), want = +(text.match(/\b[1-4]\b/) || [0])[0]; out('You steer into a practice hazard.'); return startHaz(want && want <= top ? want : top, null); }
+  if (widget && widget.kind === 'haz') { out(widget.t0 ? 'You are in the asteroid belt. Answer the questions, or tap Turn back.' : 'An asteroid belt is in the way. Tap Go!, or Turn back.'); const an = $('ans'); if (an) setTimeout(() => { if (document.body.contains(an)) an.focus({ preventScroll: true }); }, 30); return; }
+  if (/\b(hazard|hazards|practice|practise|sums|asteroid|asteroids|belt|worm|worms|wormhole)\b/.test(text) && !/\b(battle|battles|fight)\b/.test(text)) { if (widget || SP.to) return out('Finish this first.');      /* [v107] a practice run of the belt: the child's own level, or an old one ("practice 3") */
+    const top = BELT().lvl, want = +(text.match(/\b\d{1,2}\b/) || [0])[0]; out('You steer into the asteroid belt, for practice.'); return startHaz(want && want <= top ? want : top, null); }
   const tk = text.split(/\s+/), id = Object.keys(GAL).find(g => tk.some(t => t.length > 2 && GAL[g].name.toLowerCase().split(' ').some(w => w !== 'galaxy' && w.startsWith(t))));
   if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board'].some(t => tk.includes(t))) return landStar();
   if (S.at === 'station' && !SP.to && ['dock', 'land', 'enter', 'inside', 'home'].some(t => tk.includes(t))) return dockStation(out);      /* [v98] the station's dock */
@@ -4846,6 +4950,8 @@ function batTap() { const n = 15 - tasksDone();
   batPanel(); return 'The training screen lights up.'; }
 /* where quarters come from today: only the ways the teacher has switched on */
 function batEarn() { const w = WISPON.on, r = RATON.on;
+  if (HAZON.on) { const ways = ['Get through an asteroid belt in space'].concat(w ? ['catch a time wisp on Chronosia'] : [], r ? ['beat a band of mud rats on Voltara'] : []), last = ways.pop();      /* [v107] */
+    return (ways.length ? ways.join(', ') + ', or ' + last : last) + '. Each one gives ¼ of a credit.'; }
   return w && r ? 'Catch a time wisp on Chronosia, or beat a band of mud rats on Voltara. Each one gives ¼ of a credit.' : w ? 'Catch a time wisp on Chronosia. Each one gives ¼ of a credit.'
     : r ? 'Beat a band of mud rats on Voltara. Each band gives ¼ of a credit.' : 'Ask your teacher how to earn practice credits.'; }
 function batNeed(q4) { const need = BAT_COST - q4, qs = k => `${k} quarter${k === 1 ? '' : 's'}`;
@@ -5829,7 +5935,7 @@ const WISPON = { on: getKeep('gmq-wisps') !== 'off' }; let CWISP = [], CWNEXT = 
    [Proposal: which game question goes with which of his skills (SK_COVER), and the three time skills, which are not on his number map.] */
 const SKMAP = {"ver":"num-2.0","threads":{"REL":"Equality and Relational Reasoning","FACT":"Addition/Subtraction Facts and Number Relationships","PV":"Place Value and Whole-Number Magnitude","EST":"Estimation and Reasonableness","ADD":"Addition","SUB":"Subtraction","MULT":"Multiplication","DIV":"Division","PROB":"Problem Representation and Multi-Step Reasoning","PAT":"Arithmetic Patterns","FRAC":"Fractions as Numbers"},"nodes":{"NUM.REL.1":["REL","Equality Means Same Value"],"NUM.REL.2":["REL","Build Equivalent Equations"],"NUM.REL.3":["REL","Unknowns in Different Positions"],"NUM.FACT.1":["FACT","Addition and Subtraction Facts Within 20"],"NUM.FACT.2":["FACT","Use Known Facts to Derive New Facts"],"NUM.FACT.3":["FACT","Group Addends Strategically"],"NUM.PV.1":["PV","Represent Numbers to 1,000"],"NUM.PV.2":["PV","Compose, Decompose, and Rename Numbers"],"NUM.PV.3":["PV","Compare and Order to 1,000"],"NUM.PV.4":["PV","Whole-Number Magnitude on a Number Line"],"NUM.PV.5":["PV","10 or 100 More or Less"],"NUM.PV.6":["PV","Round to the Nearest 10"],"NUM.PV.7":["PV","Round to the Nearest 100"],"NUM.EST.1":["EST","Estimate and Check Reasonableness"],"NUM.ADD.1":["ADD","Add Within 100"],"NUM.ADD.2":["ADD","Add Within 1,000 Using Place Value"],"NUM.SUB.1":["SUB","Subtract Within 100"],"NUM.SUB.2":["SUB","Understand What Subtraction Can Mean"],"NUM.SUB.3":["SUB","Subtract Within 1,000 Using Place Value"],"NUM.MULT.1":["MULT","Understand Multiplication Situations"],"NUM.MULT.2":["MULT","Use Properties and Known Facts to Multiply"],"NUM.MULT.3":["MULT","Multiplication Fluency Within 100"],"NUM.MULT.4":["MULT","Multiply by Multiples of 10"],"NUM.DIV.1":["DIV","Understand Division Situations"],"NUM.DIV.2":["DIV","Connect Division to Unknown Factors"],"NUM.DIV.3":["DIV","Division Fluency Within 100"],"NUM.PROB.1":["PROB","Represent and Solve Addition/Subtraction Problems"],"NUM.PROB.2":["PROB","Represent and Solve Multiplication/Division Problems"],"NUM.PROB.3":["PROB","Solve Two-Step Addition/Subtraction Problems"],"NUM.PROB.4":["PROB","Solve and Check Two-Step Problems"],"NUM.PAT.1":["PAT","Explain Arithmetic Patterns"],"NUM.FRAC.1":["FRAC","Understand Unit Fractions"],"NUM.FRAC.2":["FRAC","Build Fractions from Unit Fractions"],"NUM.FRAC.3":["FRAC","Fractions on the Number Line"],"NUM.FRAC.4":["FRAC","Equivalent Fractions"],"NUM.FRAC.5":["FRAC","Whole Numbers as Fractions"],"NUM.FRAC.6":["FRAC","Compare Fractions by Size"]}};
 const SKGAP = { 'TIME.LATER': 'Find a later time', 'TIME.BETWEEN': 'Minutes between two times', 'TIME.READ': 'Read a clock to 5 minutes' };
-const SK_COVER = { 'NUM.FACT.1': 'sums within 20: space hazards, time wisps, mud rats', 'NUM.ADD.1': '2-digit sums: space hazards, time wisps, mud rats', 'NUM.PV.6': 'number locks on the small worlds', 'NUM.PV.7': 'number locks on the small worlds', 'NUM.ADD.2': 'number locks on the small worlds', 'NUM.SUB.3': 'number locks on the small worlds' };
+const SK_COVER = { 'NUM.FACT.1': 'facts within 20: the asteroid belt, time wisps, mud rats', 'NUM.ADD.1': '2-digit sums: the asteroid belt, time wisps, mud rats', 'NUM.SUB.1': '2-digit take-aways: the asteroid belt', 'NUM.MULT.3': 'times facts: the asteroid belt', 'NUM.DIV.3': 'division facts: the asteroid belt', 'NUM.PV.6': 'number locks on the small worlds', 'NUM.PV.7': 'number locks on the small worlds', 'NUM.ADD.2': 'number locks on the small worlds', 'NUM.SUB.3': 'number locks on the small worlds' };
 const addNode = lvl => lvl <= 2 ? 'NUM.FACT.1' : 'NUM.ADD.1', evDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function skTally(id, ok, src, q, first) { if (!id) return; const ev = S.ev || (S.ev = []); ev.push([evDay(), id, src || '', ok ? 1 : 0, first === false ? 0 : 1, String(q || '').slice(0, 60)]); if (ev.length > 1500) ev.splice(0, ev.length - 1500); }
 function evCounts() { const by = {}; (S.ev || []).forEach(r => { const e = by[r[1]] || (by[r[1]] = { right: 0, wrong: 0, later: 0, days: {}, last: '', where: {} }); if (r[4]) e[r[3] ? 'right' : 'wrong']++; else e.later++; e.days[r[0]] = 1; if (r[0] > e.last) e.last = r[0]; e.where[r[2]] = 1; }); return by; }
@@ -5861,7 +5967,7 @@ function wispEnd(win, text) { const w = widget.wisp, c = C(); CWISP = CWISP.filt
 const QCOST = { common: 1, rare: 12, gold: 24 };
 function fmtQ(n) { const w = Math.floor(n / 4), f = ['', '¼', '½', '¾'][n % 4]; return w && f ? w + f : f || String(w); }
 const qWord = n => n <= 4 ? 'credit' : 'credits';
-function creditWin() { S.q4 = (S.q4 || 0) + 1; setTimeout(() => drawCards(), 0); return `You earn ¼ of a credit (0.25). You have ${fmtQ(S.q4)} ${qWord(S.q4)}. 1 whole credit buys a common card.`; }
+function creditWin() { S.q4 = (S.q4 || 0) + 1; setTimeout(() => drawCards(), 0); return `You earn ¼ of a credit (0.25). You have ${fmtQ(S.q4)} ${qWord(S.q4)}. 1 whole credit buys a practice battle, or a common card.`; }      /* [v107] since version 105 a credit also buys a battle at the Launch Bay */
 function creditBuy(r) { const cost = QCOST[r] * 4; if ((S.q4 || 0) < cost) return; S.q4 -= cost; S.cards.push(GMQCards.record(GMQCards.pick(rnd(2147483647), r, S.cards), 'For practice credits, turned in.')); setTimeout(cardsSoon, 0); S.log.push({ what: 'Practice credits turned in', skill: `${QCOST[r]} credit${QCOST[r] > 1 ? 's' : ''} = ${cost} quarters`, result: `1 ${CARDNAME[r] || r} card` }); save(); chime(); drawCards(S.cards.length - 1); drawStatus(); say(`You turn in ${QCOST[r]} ${QCOST[r] > 1 ? 'credits' : 'credit'} for a ${r} card. You have ${fmtQ(S.q4)} ${qWord(S.q4)} left.`, null, 'credits turned in'); }
 function qPie(k) { let s2 = '<svg viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="' + k + ' of 4 quarters"><circle cx="22" cy="22" r="20" fill="#16223c" stroke="#ffd25e" stroke-width="2"/>'; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 - Math.PI / 2, b = a + Math.PI / 2; if (i < k) s2 += `<path d="M22 22 L${22 + 20 * Math.cos(a)} ${22 + 20 * Math.sin(a)} A20 20 0 0 1 ${22 + 20 * Math.cos(b)} ${22 + 20 * Math.sin(b)} Z" fill="#ffd25e"/>`; } return s2 + '<path d="M22 2 V42 M2 22 H42" stroke="#0b1322" stroke-width="2"/></svg>'; }
 /* [Source] the seventh quake follows the two rules in Marc's table: each quake lasts 5 minutes longer, and each calm lasts 30 minutes. Worked out here from the table, not typed in. */
@@ -7648,6 +7754,7 @@ cv.addEventListener('pointerdown', e => {
    START
    ===================================================================== */
 S = load(); if (S.c && Array.isArray(S.c.sub)) { const [w, x, y] = S.c.sub; if (S.mode === 'chrono' && S.c.at === 'map' && S.c.x === x && S.c.y === y && CSC[w]) S.c.at = w; delete S.c.sub; }
+if (S.mode === 'space') { if (!S.at || !GAL[S.at]) S.at = S.fly && GAL[S.fly] ? S.fly : 'station'; const g = GAL[S.at], o = S.at === 'station' ? 0 : 1; SP.x = g.x + .06 * o; SP.y = g.y + .04 * o; } delete S.fly;      /* [v107] the ship is drawn where the game says it is (it was drawn at the station). A game closed on the way arrives: its belt was passed. A game closed inside a belt opens where the ship set off */
 setTimeout(cardsStart, 900);      /* [v102] the pack seed, old cards swapped once, a waiting card shown */
 if (S.c && S.c.fk && Array.isArray(S.inv)) { const k = S.c.fk; if (k.tin && !k.guard && !S.inv.includes('clkey')) S.inv.push('clkey'); } build(); if (S.mode === 'station' && darkDeep(S.x, S.y)) { S.x = 15; S.y = 13; S.room = 'dock'; save(); } P.x = S.x; P.y = S.y; if (S.bot) { BOT.x = S.x; BOT.y = S.y; }
 function sayGo() { let v = $('cmd').value; if (CHIPN && v.replace(/\s+/g, ' ').trim().toLowerCase() === CHIPN) v = 'look ' + v; act(v); if (KB.touch && !KB.big && !$('kb').hidden) { $('cmd').blur(); kbHide(); } }
@@ -7688,7 +7795,7 @@ $('cmd').addEventListener('input', () => { CHIPN = ''; });
 $('cmd').addEventListener('input', mark);
 $('reset').onclick = () => askRestart($('reset'));
 netStart();
-drawEvidence(); document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => drawEvidence()));
+drawEvidence(); beltNow(); document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { drawEvidence(); beltNow(); }));
 $('ratsOn').checked = RATON.on; $('ratsOn').onchange = () => { RATON.on = $('ratsOn').checked; setKeep('gmq-rats', RATON.on ? 'on' : 'off'); RATS.due = 0; };
 $('wispOn').checked = WISPON.on; $('wispOn').onchange = () => { WISPON.on = $('wispOn').checked; setKeep('gmq-wisps', WISPON.on ? 'on' : 'off'); if (!WISPON.on) CWISP = []; };
 $('bookOn').checked = BOOKON.on; $('bookOn').onchange = () => { BOOKON.on = $('bookOn').checked; setKeep('gmq-book', BOOKON.on ? 'on' : 'off'); };
