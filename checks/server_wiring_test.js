@@ -8,6 +8,7 @@
 //   5. the teacher clears the game, then brings back a copy: the open device takes each, and says "Your Commander changed your game."
 //   6. a classmate's challenge: the card that left leaves the book, the card that came arrives, and the news is said once
 //   7. pictures of the "another iPad" box at iPad and phone size; no page errors
+//   8. real names at the log in; 9. the first log-in keeps the iPad's game (a second cadet cannot take it; another iPad's game is kept as a copy)
 // Run: node checks/server_wiring_test.js       Pictures go to $SHOTS (default: the system's temp folder, gmq_server_shots/)
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gmqwire-')), WEB = path.join(TMP, 'web'), DATA = path.join(TMP, 'data'), PORT = 9600 + Math.floor(Math.random() * 90), URL = `http://127.0.0.1:${PORT}`;
@@ -94,6 +95,19 @@ const api = () => { let c = ''; return async body => { const r = await fetch(URL
       const got = await A.evaluate(u => S.cards.find(c => c.u === u), ch.you.stake.u); ok(got && got.unseen === 1 && /Your deck won it from Blue Fox/.test(got.why || ''), 'a card won by Nova\'s deck arrives in the book, with why and unseen', got); }
     else ok(false, 'a second challenge starts', ch.error);
     ok(((await T({ action: 't_class', class: CODE })).cadets.find(c => c.name === 'Nova') || {}).summary.cards === (await st(A)).cards.length, 'the iPad\'s book and the server\'s agree');
+    // ---- 9. the first log-in keeps this iPad's game (wiring note 1g)
+    const holds = async (p, seed, n) => p.evaluate(([seed, n]) => { S.cards = Array.from({ length: n }, (_, i) => ({ id: 'A0' + (1 + i % 9), r: 'common', n: 'Card ' + i, why: 'For a station task.' })); S.done = { calib: true, grid: true }; S.packSeed = seed; save(); }, [seed, n]);
+    const E = await dev(1180, 745); await holds(E, 777001, 12); await login(E, 'Juno', '4321'); await E.waitForTimeout(1500);
+    let e = await E.evaluate(() => ({ on: NET.on, name: $('netname').textContent, cards: S.cards.length, seed: S.packSeed }));
+    ok(e.on && e.name === 'Juno' && e.cards === 12 && e.seed === 777001, 'a new cadet logs in and keeps the 12 cards this iPad already held', e);
+    const jr = ((await T({ action: 't_class', class: CODE })).cadets.find(c => c.name === 'Juno') || {}); ok(jr.summary && jr.summary.cards === 12 && jr.first_from, 'the server has them, and the Desk says the game came from the iPad', jr.summary);
+    const F = await dev(1180, 745); await holds(F, 777001, 12); await login(F, 'Lumen', '4321'); await F.waitForTimeout(1500);
+    e = await F.evaluate(() => ({ on: NET.on, cards: S.cards.length, said: lines.map(l => l.text || '').join(' | ') }));
+    ok(e.on && e.cards === 0 && /belongs to another cadet/.test(e.said), 'a second cadet cannot take the same game: they start empty, and are told why', e);
+    const G = await dev(1180, 745); await holds(G, 888002, 20); await login(G, 'Juno', '4321'); await G.waitForTimeout(1500);
+    e = await G.evaluate(() => ({ on: NET.on, cards: S.cards.length, seed: S.packSeed }));
+    ok(e.on && e.cards === 12 && e.seed === 777001, 'on another iPad, a cadet who has a game gets their own game from the server', e);
+    const cp = (await T({ action: 't_backups', class: CODE, id: 'juno' })).backups; ok(cp.some(b => b.summary.cards === 20), 'and the different game that iPad held is kept as a copy the teacher can bring back', cp.map(b => b.summary.cards));
     // ---- 8. real names at the log in (the page no longer refuses them itself; the server checks whole words)
     const C = await dev(1180, 745); await login(C, 'Poop Head', '1111'); ok(/own name/.test(await C.textContent('#msg')), 'a curse is still refused at the log in', await C.textContent('#msg'));
     await login(C, 'Siriporn', '1111'); ok(await C.evaluate(() => NET.on && $('netname').textContent === 'Siriporn'), 'a child named Siriporn can log in (the old check refused her)', await C.textContent('#msg').catch(() => ''));
