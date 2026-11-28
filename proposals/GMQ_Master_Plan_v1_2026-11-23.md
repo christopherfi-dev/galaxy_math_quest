@@ -1,6 +1,6 @@
 # Galaxy Math Quest: the whole plan
 
-**Date:** 23 November 2026 (brought up to date on 28 November, version 104). **For:** Marc, and every thread.
+**Date:** 23 November 2026 (brought up to date on 28 November: version 105 live; 106 to 108 ready). **For:** Marc, and every thread.
 **What this is:** one list of everything:
 - what is built
 - who is doing what
@@ -81,6 +81,23 @@ Everything is **[Proposal]** unless it says [Source].
 | 96 | The black cave and the lantern: the broken lantern, the Nomad glassmaker, soft sand on Xylophora, sand weighed in grams, a glow stone from a trader, the tide table, the gear door and the epic card, the workshop and its stair. |
 | 95 | The Voltara fly-in: a short flight down when a cadet lands, the full one the first time. A tap skips it. A Teacher switch turns it off. |
 | 94 | Chronosia's story, stages 1 and 2: the call for help on landing; the Keeper's and the Watcher's reasons; the clocks before the quake; the day turns when the quake is held; the crack fades only when the night trips stop too; the case without dates. |
+
+## 3a0. Next, from 28 November [Source: Marc, 28 November; the main thread is the conductor: `HANDOFF_Main_Thread_2026-11-28.md`]
+
+**What the children told Marc:** they loved the cards and the battle, wanted to battle each other, and wandered on Stardust. So:
+
+| Thread | Now | Then |
+|---|---|---|
+| **Main** (conductor; owns the game file and both links) | Version 105 live (the battle at the Launch Bay). Ready, waiting for Marc's push: 106 (cards kept after Start again), 107 (the asteroid belt as he decided), 108 (the server's game changes). | The menu button (Marc picks A or B: `proposals/pictures_menu_2026-11-28/`); earning battles by his rule; wiring each piece below as it lands. |
+| **Stardust story** (new, 28 November) | `proposals/GMQ_Stardust_Story_v1_2026-11-28.md` and its scope note: Tally Station, 16 rooms (the map is frozen), 15 jobs, 24 secrets in trails. | Marc's decisions; then a Stardust builder thread builds it with the painted rooms. |
+| **Painted rooms** (new, 28 November) | Test page `docs/rooms/`, style guide, prompt book; Marc makes the pictures in Gemini (`proposals/pictures_stardust_2026-11-28/`). | Check each batch; walk maps; the piece `GMQRooms` for the game. |
+| **Music** (new, 28 November) | `docs/music/`: richer music, two worlds in two styles. | All worlds in Marc's pick; then the main thread wires it in. |
+| **Server** | 0.3.3; the test folder at 105; live battles planned with the battle thread; its game changes are in 108. | Marc uploads the test folder; live battles. |
+| **Battle** | Station Guard; `inProgress()`; the battle's side of live battles. | Live battles with the server thread. |
+| **Cards, trade, fly-in** | Done; they wait. | |
+| **Big world (Algora), visual design** | Wait for the children's trial and Marc's decisions. | |
+
+**Every decision waiting on Marc:** `MORNING_2026-11-29.md` (the ten that unblock work) and `proposals/GMQ_Decisions_All_2026-11-28.md` (all 63, with picks).
 
 ## 3a. Next, from 26 November [Source: Marc: "I need a conductor... We need the cards planned out... it pops up... So we need to be moving forward always."]
 
