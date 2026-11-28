@@ -56,7 +56,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
     const bat = () => p.evaluate(() => ({ used: (S.bat || {}).used || 0, bought: (S.bat || {}).bought || 0, left: batLeft(), q4: S.q4 || 0, half: GMQBattleOwn.inProgress() }));
     try {
       await p.evaluate(() => { skipIntro(); S.storyTold = true; }); await p.waitForFunction(() => S.packSeed > 0, null, { timeout: 5000 });
-      ok(await p.evaluate(() => typeof GMQBattleOwn === 'object' && /105/.test($('t_ver').textContent)), 'version 105, with the battle piece');
+      ok(await p.evaluate(() => typeof GMQBattleOwn === 'object' && +(($('t_ver').textContent.match(/\d+/) || [0])[0]) >= 105), 'version 105 or later, with the battle piece');
       // ---- before the 15 station tasks: 12 done (the Navigation part fitted, so the Launch Bay is open)
       await p.evaluate(() => { PARTS.forEach(pt => tasksOf(pt).forEach(t => { S.done[t[0]] = pt !== 'Power'; })); S.parts = PARTS.filter(pt => pt !== 'Power'); save(); }); await toLaunch();
       ok(await p.evaluate(() => hereWords().some(x => x[1] === 'training screen')), 'the Here row offers "training screen"');
@@ -149,7 +149,10 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       // ---- an old save, without S.bat, opens with 3 left; Start again forgets a half-finished battle
       await p.evaluate(() => { delete S.bat; save(); }); await p.reload(); await p.waitForTimeout(600); ok((await bat()).left === 3, 'an old save opens with 3 left');
       ok(!!(await bat()).half, 'a battle half-way (the one left open above), before Start again');
-      await p.evaluate(() => restart()); ok(!(await bat()).half && (await bat()).left === 3, 'Start again: a new cadet, 3 left, no battle half-way');
+      // [v106] Start again keeps the cards, the credits and the battle count; only the Teacher's "clear the cards too" (restart(true)) is a new cadet
+      await p.evaluate(() => { S.bat = { used: 2, bought: 0 }; S.q4 = 3; save(); }); const nCards = await p.evaluate(() => S.cards.length);
+      await p.evaluate(() => restart()); const kept = await bat(); ok(!kept.half && kept.left === 1 && kept.q4 === 3 && (await p.evaluate(() => S.cards.length)) === nCards, 'Start again: the cards, the credits and the battle count stay; no battle half-way');
+      await p.evaluate(() => restart(true)); ok((await bat()).left === 3 && (await bat()).q4 === 0 && (await p.evaluate(() => S.cards.length)) === 0, 'a new cadet (restart(true)): no cards, 3 battles, no credits');
     } catch (e) { bad.push(`${name}: stopped: ${String(e.message).split('\n')[0]}`); }
     await ctx.close(); }
   await b.close(); srv.close(); if (errs.length) bad.push('script errors: ' + [...new Set(errs)].slice(0, 5).join(' | '));

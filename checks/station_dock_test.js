@@ -46,9 +46,10 @@ const { chromium } = require('playwright'); const path = require('path');
       expect(await say('dock'), /You dock at the KIS Station/, 'an old save docks'); ok(await p.evaluate(() => S.mode === 'station' && S.launched), 'and is marked launched');
       // [v98] "Play again" under the Mission report asks first (the plan's decision 11, Marc: "Yes")
       await p.evaluate(() => { S.mode = 'space'; S.at = 'station'; S.ended = true; save(); showEnding(); }); await p.waitForTimeout(200); const cards = await p.evaluate(() => S.cards.length);
-      await p.locator('#again').click(); await p.waitForTimeout(150); expect(await p.locator('#report').innerText(), /Are you sure\? You will lose your ship, your cards and your planets\./, 'Play again asks first');
+      await p.locator('#again').click(); await p.waitForTimeout(150); expect(await p.locator('#report').innerText(), /Are you sure\? You will lose your ship and your planets\. Your cards stay with you\./, 'Play again asks first');
       ok(await p.evaluate(n => S.cards.length === n && S.mode === 'space', cards), 'asking changes nothing'); await p.locator('[data-no]').click(); await p.waitForTimeout(150); ok(await p.evaluate(n => S.cards.length === n && !document.querySelector('.askreset') && !$('again').hidden, cards), '"No, keep my game" keeps it');
-      await p.locator('#again').click(); await p.waitForTimeout(150); await p.locator('[data-yes]').click(); await p.waitForTimeout(400); ok(await p.evaluate(() => S.cards.length === 0 && S.mode !== 'space'), '"Yes, start again" starts a new game');
+      await p.locator('#again').click(); await p.waitForTimeout(150); await p.locator('[data-yes]').click(); await p.waitForTimeout(400); ok(await p.evaluate(n => S.cards.length === n && S.mode !== 'space' && !S.done.locker, cards), '"Yes, start again" starts a new game, and the cards stay (v106)');
+      ok(await p.evaluate(() => !document.querySelector('#report [data-all]')), 'Play again has no "clear the cards too" (only the Teacher\'s button)');
     } catch (e) { bad.push(`${name}: stopped: ${String(e.message).split('\n')[0]}`); }
     await ctx.close(); }
   await b.close(); if (errs.length) bad.push('script errors: ' + [...new Set(errs)].slice(0, 5).join(' | '));

@@ -341,7 +341,7 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 105</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 106</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -870,7 +870,7 @@ function syncParts() { S.parts = PARTS.filter(p => tasksOf(p).every(t => S.done[
 function taskDone(id, w) { S.done[id] = true; const t = TASKS.find(t => t[0] === id); if (!t) return ''; S.slog = S.slog || {}; if (SLOG[id]) S.slog[id] = SLOG[id](w); const had = S.parts.includes(t[1]); syncParts(); const n = tasksOf(t[1]).filter(x => S.done[x[0]]).length;
   if (n === 3 && !had) pvSoon(t[1]);
   return n === 3 && !had ? ` That is all three ${t[1]} tasks. The ${t[1]} part is fitted to your ship! Now choose which ${t[1]}.` + (t[1] === 'Navigation' ? ' The Launch Bay door unlocks, and your route to Voltara is loaded into the launch console.' : '') + ` The radio crackles. A little more of Voltara's message comes through: ${VMSG[Math.min(4, S.parts.length - 1)]}` + whole() : ` ${n} of 3 ${t[1]} tasks done.`; }
-function taskWon(id, skill, tries, miss, text) { const w0 = widget; closeToy(); const tail = taskDone(id, w0); S.log.push({ what: TASKS.find(t => t[0] === id)[2], skill, result: miss ? `${miss} to fix` : 'No mistakes ✓', tries, need: tries }); save(); drawStatus(); chime(); stationCard(id); say(text + ' You earn a card.' + tail); }
+function taskWon(id, skill, tries, miss, text) { const w0 = widget; closeToy(); const tail = taskDone(id, w0); S.log.push({ what: TASKS.find(t => t[0] === id)[2], skill, result: miss ? `${miss} to fix` : 'No mistakes ✓', tries, need: tries }); save(); drawStatus(); chime(); const got = stationCard(id); say(text + (got ? ' You earn a card.' : ' Its card is already in your card book.') + tail); }
 const missing = () => PARTS.filter(p => !S.parts.includes(p));
 /* the next thing worth trying. A stuck child can always ask. */
 function hint() {
@@ -1715,9 +1715,9 @@ function win() {
   if (w.kind === 'locker') return openLocker();
   const nm = { battle: ['Asteroid Field', 'Multiply'], fuel: ['Fuel Calculation', 'Subtract 2-digit numbers'], shells: ['Gumblefish Shells', 'Add 2-digit numbers'], grid: ['Energy Grid', 'Multiply and divide'], blocks: ['Emergency Power', 'Place value'] }[w.kind];
   S.log.push({ what: nm[0], skill: nm[1], tries: w.tries, need: w.need }); const tail = taskDone(w.kind, w);
-  save(); drawStatus(); chime(); stationCard(w.kind);
-  say({ battle: 'The rocks are gone. The shield knows what is coming, and glows green. You earn a card.', fuel: 'You reach Voltara with fuel to spare. The gauge turns green. You earn a card.', shells: 'The Gumblefish has all its shells. It spins with joy. You earn a card.',
-    grid: 'The grid hums. Every section is full. The shield will stay up. You earn a card.', blocks: 'Mission Control knows what is left. Life support stays on. You earn a card.' }[w.kind] + tail);
+  save(); drawStatus(); chime(); const got = stationCard(w.kind);
+  say(({ battle: 'The rocks are gone. The shield knows what is coming, and glows green. You earn a card.', fuel: 'You reach Voltara with fuel to spare. The gauge turns green. You earn a card.', shells: 'The Gumblefish has all its shells. It spins with joy. You earn a card.',
+    grid: 'The grid hums. Every section is full. The shield will stay up. You earn a card.', blocks: 'Mission Control knows what is left. Life support stays on. You earn a card.' }[w.kind]).replace(' You earn a card.', got ? ' You earn a card.' : ' Its card is already in your card book.') + tail);
 }
 const whole = () => missing().length ? '' : ' Your ship has all five parts! Go to the Launch Bay and launch.';
 /* ENGINE CORE: count what you find. From Marc's 1-1 Alien Artifacts: four colours make a four-number code, and the lock has a temper. */
@@ -2291,11 +2291,14 @@ function showEnding() {
 }
 /* [Marc, 2026-11-25: "Yes" to "Are you sure?" before starting again; the plan's decision 11] One tap used to wipe a whole game. Now two buttons ask first. */
 function askRestart(btn) { if (!btn || btn.dataset.asking) return; btn.dataset.asking = '1'; const box = document.createElement('span'); box.className = 'askreset'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Are you sure?');
-  box.innerHTML = ' <b>Are you sure?</b> You will lose your ship, your cards and your planets. <button class="btn" type="button" data-yes>Yes, start again</button> <button class="btn quiet" type="button" data-no>No, keep my game</button>';
+  box.innerHTML = ' <b>Are you sure?</b> You will lose your ship and your planets. Your cards stay with you. <button class="btn" type="button" data-yes>Yes, start again</button> <button class="btn quiet" type="button" data-no>No, keep my game</button>' +
+    (btn.id === 'reset' ? ' <button class="btn quiet" type="button" data-all>For a new cadet: clear the cards too</button>' : '');      /* [v106] Marc, 28 November: "They should be able to keep the cards". Only the Teacher's button can clear them, for an iPad handed to another cadet. */
   btn.hidden = true; btn.after(box); const done = () => { box.remove(); btn.hidden = false; delete btn.dataset.asking; };
-  box.querySelector('[data-yes]').onclick = () => { done(); restart(); }; box.querySelector('[data-no]').onclick = () => { done(); beep(500, .05); }; }
-function restart() { readOk(true); closeToy(); try { localStorage.removeItem(BAT_KEY); } catch (e) {}      /* [v105] a new cadet does not go on with the last cadet's practice battle */
-  $('report').hidden = true; S = fresh(); save(); build(); zapD = null; P.x = S.x; P.y = S.y; P.route = []; BOT.x = 9; BOT.y = 11; SP.x = GAL.station.x; SP.y = GAL.station.y; SP.to = null; SP.zoom = 0; PL.x = .1; PL.to = null; lines = []; drawStatus(); drawBag(); drawCards(); drawStars(); say('Earth needs your help!'); introPanel(); }
+  box.querySelector('[data-yes]').onclick = () => { done(); restart(); }; box.querySelector('[data-no]').onclick = () => { done(); beep(500, .05); };
+  const all = box.querySelector('[data-all]'); if (all) all.onclick = () => { if (!all.dataset.sure) { all.dataset.sure = '1'; all.textContent = 'Clear the cards too? Tap again'; return; } done(); restart(true); }; }
+function restart(all) { readOk(true); closeToy(); try { localStorage.removeItem(BAT_KEY); } catch (e) {}      /* [v105] a new cadet does not go on with the last cadet's practice battle */
+  const keep = all ? null : { cards: S.cards || [], packSeed: S.packSeed, cardsMoved: S.cardsMoved, q4: S.q4, bat: S.bat };      /* [v106] the cards, the credits and the practice battles stay; restart(true) is a new cadet */
+  $('report').hidden = true; S = fresh(); if (keep) { S.cards = keep.cards; if (keep.packSeed) S.packSeed = keep.packSeed; if (keep.cardsMoved) S.cardsMoved = keep.cardsMoved; if (keep.q4) S.q4 = keep.q4; if (keep.bat) S.bat = keep.bat; } save(); build(); zapD = null; P.x = S.x; P.y = S.y; P.route = []; BOT.x = 9; BOT.y = 11; SP.x = GAL.station.x; SP.y = GAL.station.y; SP.to = null; SP.zoom = 0; PL.x = .1; PL.to = null; lines = []; drawStatus(); drawBag(); drawCards(); drawStars(); say('Earth needs your help!'); introPanel(); }
 
 /* =====================================================================
    DRAWING THE STATION
@@ -4803,9 +4806,10 @@ function cardsSoon() { if (window.GMQ_NO_CARDPOP) return; let n = 0; const tm = 
     GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); });
   }, 400); }
 const BAY = { Shield: 'Shield Bay', 'Engine Core': 'Engine Bay', Weapons: 'Weapons Bay', Navigation: 'Navigation Bay', Power: 'Power Bay' };
-function stationCard(id) { const t = TASKS.find(x => x[0] === id); if (!t) return card(); const why = `For the ${t[2]} task, in the ${BAY[t[1]]}.`;
-  const c = GMQCards.record(GMQCards.starterNext(rnd(2147483647), S.cards, 15 - tasksDone() + 1, S.packSeed), why, { st: 1 });
-  S.cards.push(c); save(); drawCards(S.cards.length - 1); cardsSoon(); }
+function stationCard(id) { const t = TASKS.find(x => x[0] === id); if (!t) { card(); return true; } const why = `For the ${t[2]} task, in the ${BAY[t[1]]}.`;
+  if (S.cards.some(c => c && c.st && (c.task === id || c.why === why))) return false;      /* [v106] played again after Start again: its card is already in the book */
+  const c = GMQCards.record(GMQCards.starterNext(rnd(2147483647), S.cards, 15 - tasksDone() + 1, S.packSeed), why, { st: 1, task: id });
+  S.cards.push(c); save(); drawCards(S.cards.length - 1); cardsSoon(); return true; }
 function cardsBook() { if (widget) return; menuOpen(null); widget = { kind: 'cards' }; GMQCards.book(CARDS_HOST, S.cards, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); }); }
 /* once, when the game opens: a pack seed that never changes; old cards (no id) swapped for new ones of the same kind; then any card still waiting is shown */
 function cardsStart() { try { if (!S.packSeed) { S.packSeed = rnd(2147483646) + 1; save(); }
