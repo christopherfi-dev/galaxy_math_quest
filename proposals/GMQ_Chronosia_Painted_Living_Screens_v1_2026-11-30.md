@@ -115,6 +115,8 @@ Attach the Docking Bay and `CT1_new_chat` (as for every sheet). Save as `KX8.png
 
 ### 3e. Each screen's own set
 
+**Replaced on 30 November by section 11** (Marc's KX8 has nine usable pieces, not twelve).
+
 This is a first pick for the whole valley. Each screen's exact places are set when its walk map is made, by the rules above. The set is unique on every screen, and neighbours share at most one piece (checked in code over the board's 27 links).
 
 | Screen | Left side | Right side | Front corners |
@@ -196,3 +198,41 @@ The test page already has it on its three screens: striped clouds drifting, a bi
 - **Checked:** `rooms_test.js` ALL PASSED after one fix (the river tap on the pool screen sent the cadet into a gap 30 units thin between the pool and the bank, too thin to walk; its stand point moved). A play-through (Landing Field → Still Pool → Rapids and back, the pool's words, the stones' words, the dead end, closing and reopening): ALL PASSED. Pictures at iPad sideways, iPad upright and phone.
 - **Not done:** crossing the stones (the story thread's task); KC2, KC3, KA1, KB4 and KP2 (across the river or further away; their screens' neighbours are not on the page yet).
 - **Seen, not changed:** walking through a way out leaves the desk's words empty until the child taps something. That was so before; the builder may want a short line on arrival.
+
+## 10. Batch 4 measured (30 November)
+
+- **Keep all ten; no redo.** KC4 (the stripes are now the right way up; the sky was twice as saturated as the others, 93 against 47, so `KC4_softsky.webp` softens only the stripes, by code, to 47.6); KD4 (the post is out in the water, the dial is blank; the river was not widened, so the words must say why the boat is out of reach); KN2 (the ways out are right; six door clocks have painted hands, which the game covers); KN3 (the fence's middle gap must be a tap that stops at the edge); KP5; KP6 (three papers show faint lines, which the game covers); KP7; KP8 (eight upright stripes); KX1 (the egg nest shows 3 eggs while Task 5 shares 24: the game shows its own eggs during the task); KX8 (made from the main thread's box; it cuts out cleanly; the berry bush and the hollow log go unused; the twisted tree's knothole will be painted over).
+
+## 11. Marc's KX8 in the game (30 November)
+
+- **Marc ran the main thread's simpler box** [Source: the main thread, 29 November]: a pine, a birch, a twisted tree, a weeping tree, a bush with pink flowers, a berry bush, reeds, wildflowers, a boulder, stacked rocks, a hollow log.
+- **Cut by code:** `checks/rooms_kx8_cut.py` writes `docs/rooms/img/kx8_*.webp`. It trims the pink fringe along every cut edge only, so the purple flowers keep their colour. It also paints over the twisted tree's knothole with bark from beside it; on Chronosia a hollow in a tree is a find.
+- **Left out:** the berry bush (berries look like fruit, a find here) and the hollow log (a hole).
+- **On the test page now,** in place of the stand-ins, on all five Chronosia screens. `checks/rooms_dress_test.js` passes: nothing covers a tap or a way out, and the cadet is never hidden. Two fixes were needed: the boulder at 90 cm stood over the burrow's tap area (now 75 cm), and the pine is wider than the stand-in (the Rapids' water tap now stops at 1720 across).
+- **Found by eye, not by the check:** the Still Pool and Tower Square first had the same two trees. The check only compares screens joined by a way out, so the pool now has a different set.
+
+**The pick for every outdoor screen, with the nine pieces** (checked in code: every set is its own, and screens joined by a way out share at most one piece):
+
+| Screen | Left side | Right side | Front corners |
+|---|---|---|---|
+| KA1 | pine | twisted | boulder |
+| KA2 | — | birch | pinkbush |
+| KA3 | weeping | pine | flowers |
+| KA4 | birch | twisted | boulder |
+| KN3 | pine | — | flowers |
+| KB1 | — | weeping | rocks |
+| KB2 | birch | twisted | flowers ×2, held still |
+| KB3 | twisted | pine | rocks |
+| KB4 | weeping | birch | pinkbush ×2 |
+| KN2 | — | — | pinkbush |
+| KC1 | weeping | — | reeds ×2 |
+| KC2 | birch | pine | reeds |
+| KC3 | twisted | weeping | boulder |
+| KC4 | birch | — | reeds |
+| KD1 | birch | weeping | rocks |
+| KD2 | pine | weeping | flowers, boulder |
+| KD3 | pinkbush | twisted | rocks |
+| KD4 | pine | pinkbush | reeds |
+| KN1 | — | pine | boulder, rocks |
+
+- **Pictures:** `proposals/pictures_chronosia_painted_2026-11-29/kx8_marc_on_test_page.webp` (five screens, and the Landing Field with the pieces off).

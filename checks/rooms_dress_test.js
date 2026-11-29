@@ -69,9 +69,9 @@ const KEY = 'gmqRoomsTest_chrono_v1';
 
   // Reduce Motion: nothing sways
   const pr = await b.newPage({ viewport: { width: 1180, height: 745 }, reducedMotion: 'reduce' }); await pr.goto(URL); await pr.waitForTimeout(500);
-  const anim = await pr.evaluate(() => [...document.querySelectorAll('.dress svg')].filter(s => getComputedStyle(s).animationName !== 'none').length);
+  const anim = await pr.evaluate(() => [...document.querySelectorAll('.dress img')].filter(s => getComputedStyle(s).animationName !== 'none').length);
   ok(anim === 0, `Reduce Motion: nothing sways (${anim} swaying)`); await pr.close();
-  const anim2 = await p.evaluate(() => [...document.querySelectorAll('.room:not([style*="none"]) .dress svg')].filter(s => getComputedStyle(s).animationName !== 'none').length);
+  const anim2 = await p.evaluate(() => [...document.querySelectorAll('.room:not([style*="none"]) .dress img')].filter(s => getComputedStyle(s).animationName !== 'none').length);
   ok(anim2 >= 1, `normal motion: ${anim2} pieces sway on the first screen`);
 
   // pictures: each room, on and off, at three sizes
