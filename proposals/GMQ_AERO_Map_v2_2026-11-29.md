@@ -16,7 +16,7 @@
 ## 1. The short version
 
 1. **23 of the 25 standards are practised on the class link today.** On 19 November it was 10. [Source: the tracker]
-2. **Two have nothing live:** 3.OA.5 (properties of multiplying) and 3.G.1 (kinds of shapes). A built skill for shapes is in the game, unused.
+2. **Two have nothing live:** 3.OA.5 (properties of multiplying) and 3.G.1 (kinds of shapes). A built skill that names shapes is in the game, unused. It covers only part of 3.G.1.
 3. **Three are met only once,** in one task each: area as squares (3.MD.5, 3.MD.6) and cutting a shape into equal parts (3.G.2). Two more are met only twice: the unknown number (3.OA.4) and division as an unknown factor (3.OA.6).
 4. **Four are practised again and again:** add and subtract within 1,000, rounding, times facts and time.
 5. **Two-step problems (3.OA.8) are the game's strength.** They appear in 14 tasks, many at the deepest level (DOK 3).
@@ -82,7 +82,7 @@
 
 | Standard | In short | Rows live | Where in the game | How much | Quick practice | DOK | What is missing inside it |
 |---|---|---|---|---|---|---|---|
-| 3.G.1 | kinds of shapes; quadrilaterals | **0** | — | **none** | no | — | All of it. The skills bank has "Name harder shapes" (`shape_more`), built and tested, asked of no child. |
+| 3.G.1 | kinds of shapes; quadrilaterals | **0** | — | **none** | no | — | All of it. The skills bank's "Name harder shapes" (`shape_more`) asks a child to name a pentagon, hexagon, octagon, trapezoid or rhombus. That is naming (2.G.1) and only part of 3.G.1. 3.G.1 asks for kinds: a square is a rectangle and a rhombus, and all three are quadrilaterals. |
 | 3.G.2 | cut a shape into equal parts | 1 | the herder's field (Xylophora) | **once** | no | 2 | — |
 
 **Count:** none 2 (3.OA.5, 3.G.1); once 3 (3.MD.5, 3.MD.6, 3.G.2); a few 14; many 6 (3.OA.3, 3.OA.7, 3.OA.8, 3.OA.9, 3.NBT.2, 3.MD.1). Version 1 (19 November, version 37) counted strong 4, light or once 6, nothing 15.
@@ -214,16 +214,16 @@ Each is a suggestion. Each names the place whose story fits, and what it costs.
 
 | # | Standard | Where it fits the story | What it costs |
 |---|---|---|---|
-| G1 | **3.G.1, kinds of shapes** | **(a)** Xylophora: the colonists sort the pieces of skin for buildings (squares, rhombuses, rectangles, and four-sided shapes that are none of them). **(b)** Zephyron, when Geometrica is built: the city's landing pads by shape. **(c)** For now: the bank's `shape_basic` and `shape_more` as locks on finds. | (a) A new job: a picture of real shapes to sort. About the size of the herder's field. (b) Waits for Zephyron's design. (c) Smallest: the questions are built and tested. The finds kit takes new lock kinds. |
+| G1 | **3.G.1, kinds of shapes** | **(a)** Xylophora: the colonists sort the pieces of skin for buildings (squares, rhombuses, rectangles, and four-sided shapes that are none of them). **(b)** Zephyron, when Geometrica is built: the city's landing pads by shape. **(c)** For now: the skills bank's `shape_basic` and `shape_more` (see G10 for the wiring). | (a) A new job: a picture of real shapes to sort. About the size of the herder's field. It is the only option that covers all of 3.G.1. (b) Waits for Zephyron's design. (c) Smallest, but it covers naming only (2.G.1 and part of 3.G.1). |
 | G2 | **3.OA.5, properties of ×** | **(a)** Xylophora's skin: it is already two rectangles. One more question: "The cutters measured 8 × 5 and 8 × 2. Is that the same as 8 × 7?" That is 3.MD.7c too. **(b)** Algora's Terrace Hills (designed, not built). | (a) One question and a picture, in a built quest. Small. (b) A region of the big world. Large. |
-| G3 | **3.MD.1, a clock to the minute** | The Clockwork Cougar's third clock, and the portal log's clocks, at any minute (3:47). | Small: the number rule changes; the clock drawing already has a minute hand. The wisps' "read a clock" could do the same at higher levels. |
+| G3 | **3.MD.1, a clock to the minute** | **(a)** The Clockwork Cougar's third clock, and the portal log's clocks, at any minute (3:47). **(b)** The skills bank's `clock_minute` (any minute from 1 to 59, with a taught way in: "the long hand is just past 7…"), given by the Keeper or a wisp on Chronosia (see G10). | (a) Small: the number rule changes; the clock drawing already has a minute hand. (b) Small to medium: see G10. (b) teaches when a child slips; (a) does not. |
 | G4 | **3.MD.3, a picture graph with a key** | Stardust's plan already has four (J1, J2, J6, J15). | In the Stardust plan. Nothing new. |
 | G5 | **3.OA.8, an equation with a letter** | Voltara's "Is there enough?": "2,220 − 1,650 = n. What is n?" Or the trade fuel. | Small: words on a step that exists. |
 | G6 | **3.MD.2, kilograms** | Stardust's food packing (J9, planned): packs in kilograms. Or the trade market's cargo. | In a planned job: a choice of unit. |
 | G7 | **3.NF.3, comparing fractions with the same top number** | Lengthar's rod: "Which is longer, ⅓ m or ¼ m?" | Small: one more tap on a built step. |
 | G8 | **3.OA.7 met early** | So that × comes before Xylophora. Options: let a child start belt practice at a level they choose (a "practice" run already exists); or put times locks on the way. | Your rule decides this ("easier near Voltara", 28 November). I would not change the belt without your word. |
 | G9 | **Once-only standards (3.MD.5, 3.MD.6, 3.G.2, 3.NF)** | Quick practice on Metrica, as the time wisps are on Chronosia: a Lengthar or Xylophora wisp with the bank's area and fraction skills. | Medium: a new kind of wisp. The questions exist in the bank. |
-| G10 | **The skills bank (72 skills, unused)** | Wherever its strand fits: shapes on Geometrica, money on Trade, pictographs on Stardust. | A decision first; then the main thread wires it place by place. |
+| G10 | **The skills bank (72 skills, unused)** | Wherever its strand fits: clocks on Chronosia, shapes on Xylophora (until Geometrica is built), money on Trade, pictographs on Stardust. | **What wiring costs, for each place** [read from the code]:<br>1. One call. `startSkill(rule, giver, where)` exists and runs the whole flow (ask; one more try after a miss; teach in small steps after a second miss; then three right in a row). Nothing calls it today.<br>2. The story words. Each skill has three lines, for the station, Voltara and space only. A new place needs its own lines, or the child reads about the station on Chronosia.<br>3. The picture. The bank draws its picture in the box beside the question (`picrow`). Your rule says the task fills the picture area. Check it there first; it may need moving, as other tasks were.<br>4. A test, as for every new task.<br>Small for one skill in one place. It grows with each place. |
 
 ---
 
@@ -243,9 +243,9 @@ Each is a suggestion. Each names the place whose story fits, and what it costs.
 ## 8. Decisions for you, each with my pick
 
 1. **Two of the game's labels.** Alien Species says 3.MD.3 and Target Practice says 3.NBT.2. Change them to 2.MD.10 and 2.OA.3? **My pick: yes.** The practice record should not credit Grade 3 for Grade 2 work.
-2. **Shapes (3.G.1).** G1 (a), (b) or (c)? **My pick: (c) now, (a) next.** (c) costs least, and a shapes job on Xylophora fits its builders.
+2. **Shapes (3.G.1).** G1 (a), (b) or (c)? **My pick: (c) now, (a) next.** (c) costs least but covers naming only. A shapes job on Xylophora (a) fits its builders and covers all of 3.G.1.
 3. **Properties (3.OA.5).** G2 (a) or (b)? **My pick: (a).** It is one question in a built quest, and it is also 3.MD.7c.
-4. **Clocks to the minute (G3).** **My pick: yes,** on the Cougar's third clock first.
+4. **Clocks to the minute (G3).** (a) the Cougar's clocks, or (b) the bank's `clock_minute` on Chronosia? **My pick: (b),** because it teaches a child who slips. (a) too, if both are cheap enough.
 5. **24-hour time on Chronosia.** Keep it as a stretch, or make it 12-hour? **My pick: keep it, and name it a stretch.** It is in the story (the impossible clocks). AERO does not ask for it.
 6. **× before area (G8).** Advise only, or lock? **My pick: advise only,** through the teacher's tracker. Then decide after watching the class.
 7. **The 2023 strand plan.** Use it as the map of the galaxies, with AERO as the checklist? **My pick: yes.** Five of its quests are not Grade 3, and four Grade 3 standards are missing from it.

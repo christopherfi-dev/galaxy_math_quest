@@ -457,7 +457,7 @@ BANK = {"count_on": "2.NBT.2 (below)", "count_back": "2.NBT.2 (below)", "add_1di
         "clock_five": "2.MD.7 (below)", "clock_minute": "3.MD.1", "clock_elapsed": "3.MD.1", "time_forward": "3.MD.1",
         "perimeter_rect": "3.MD.8", "area_rect": "3.MD.7", "area_count": "3.MD.6", "area_tile": "3.MD.5, 3.MD.7",
         "area_expr": "3.MD.7", "perim_labeled": "3.MD.8", "shape_sides": "2.G.1 (below)", "shape_basic": "2.G.1 (below)",
-        "shape_more": "3.G.1", "coord_what": "5.G.1 (above)", "coord_read": "5.G.1 (above)", "coord_plot": "5.G.1 (above)",
+        "shape_more": "2.G.1 (below), 3.G.1 (part: names only)", "coord_what": "5.G.1 (above)", "coord_read": "5.G.1 (above)", "coord_plot": "5.G.1 (above)",
         "sym_line": "4.G.3 (above)", "sym_count": "4.G.3 (above)", "picto_read": "2.MD.10 (below)",
         "bar_build": "2.MD.10 (below)", "bar_build_multi": "3.MD.3", "bar_read": "2.MD.10 (below)",
         "picto_addsub": "2.MD.10 (below)", "bar_addsub": "2.MD.10 or 3.MD.3", "bar_multi": "3.MD.3",

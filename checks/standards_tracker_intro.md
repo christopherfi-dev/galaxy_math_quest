@@ -48,7 +48,7 @@
    - **Alien Species** says 3.MD.3. Its graph has one square for each alien, and that is 2.MD.10. 3.MD.3 asks for a scaled graph, as Stardust's wall chart has.
    - **Target Practice** says 3.NBT.2 (add within 1,000). Its totals stay under 41.
 8. **Number locks on the 20 small worlds add and take away only multiples of 10.** So the ones are never regrouped. That is an easier form of 3.NBT.2.
-9. **A ready bank of 72 skills sits unused** (section 12). It includes Grade 3 skills nothing else in the game asks: shapes (3.G.1), clocks to the minute (3.MD.1), pictographs with a key and graphs in jumps (3.MD.3). It also has money. It was built and tested in November and filed under Marc's 2023 strands. Its own words: "No one is asked them now. They are ready for the planets."
+9. **A ready bank of 72 skills sits unused** (section 12). It includes skills nothing else in the game asks: naming shapes (2.G.1, part of 3.G.1), clocks to the minute (3.MD.1), pictographs with a key and graphs in jumps (3.MD.3). It also has money. It was built and tested in November and filed under Marc's 2023 strands. Its own words: "No one is asked them now. They are ready for the planets."
 
 ## What I could not check
 
