@@ -361,7 +361,7 @@ Each job passes the story test [Source: the master plan, section 5b]: **need** (
   - **The hidden total:** the health list is per person, per month. The child still works out five people × three months for each group. That is the maths.
   - **Energy points** are gone. Food groups are easier to picture.
 - **Still a guess:** how many groups. Six groups × two crates may be too long again ("a bit too long", 16 November [Source]). Three or four groups may be enough: decision 13.
-- **The trip out:** only the Chief and the cadet. Before she was shut in, the Chief had started readying the *Stardust* to follow the crew: she packed food for two for the trip out. The crates are for five on the way home. **A gap:** how long the trip out takes is not set; the builder and you decide (decision 17).
+- **The trip out:** only the Chief and the cadet. Before she was shut in, the Chief had started readying the *Stardust* to follow the crew: she packed food for two for the trip out. The crates are for five on the way home. **The trip out takes 6 months** [Source: Marc, 29 November].
 
 ### Job 5. The tanks (kept) [Source: your three tanks]
 
