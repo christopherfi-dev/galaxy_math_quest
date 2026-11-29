@@ -235,3 +235,26 @@ Marc made CT1 (the Landing Field) twice: in a **new** Gemini chat (`CT1_new_chat
 **Check for each Chronosia picture, updated:** the sky's edge between 33% and 40%; the open ground ending between 44% and 50%; a path or gap for each way out; nothing tall in the middle; plain ground at the bottom.
 
 CT2 (Tower Square) and CT3 (Cave Mouth) come next from the new chat. They test the hard cases: a tall building with a door at the back, and a cave to walk into.
+
+---
+
+## 12. CT2 and CT3 measured; the outdoor rule finished (29 November)
+
+Both from the new chat, with "clear, separate coloured stripes, like a flag". Pictures: `CT2_CT3_measured_lines.webp`, `CT2_CT3_cadet.webp`.
+
+| | CT2 Tower Square | CT3 Cave Mouth |
+|---|---|---|
+| The sky ends | about 37% | about 37% |
+| Stripes | clearer than CT1 | clearer than CT1 |
+| The back of the walking ground | about 60% (the tower's foot; the square is cobbled from there down) | about 50% (the cave's foot at 47%) |
+| The door / the cave mouth | tall door, 40% to 60%: taller than a cadet standing there (16%) | big, enterable |
+| Clock face, flat rock | blank face; | flat rock empty, warm stones beside it |
+| **Ways out** | **fails:** low stone walls and bushes close the left and right sides; only the back and the bottom are open | **fails:** the river runs down the left side, so there is no way west |
+
+**The outdoor rule, finished** [Proposal]:
+- The sky ends **33% to 40%** down (all three CTs: 35% to 37%).
+- The back of the walking ground can sit **anywhere from 46% to 60%** down; each picture's walk map is drawn from what it shows.
+- **The cadet's size depends only on how far down its feet are,** the same on every outdoor screen: 12% of the picture's height at 50% down, 27% at 88%. In CT2 and CT3 it stands right beside the tower door and the cave mouth.
+- **Every prompt now says, in words, that nothing may block a way out** ("no wall, no fence, no river, no bushes across a way out"), because Gemini closed ways out in two of three tests. The river screens (row C) put the river low across the picture with a strip of plain bank below it, so the side paths run along the bank at about 60%.
+
+**The prompt book is written:** `proposals/GMQ_Chronosia_Prompts_v1_2026-11-29.md`, 42 pictures in 4 sittings, made by `checks/rooms_chronosia_promptbook.py` from one table. CT2 and CT3 are kept as the start of Tower Square and the Cave Mouth, each with one "Try again" line (sitting 1, first).
