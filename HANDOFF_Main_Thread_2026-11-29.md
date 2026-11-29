@@ -96,7 +96,7 @@ About 40 minutes. List `checks/*_test.js`, split into two halves, run each half 
 
 ## 7. The three Chronosia test pictures (in hand when you start, maybe)
 
-**Update, end of 29 November:** CT1 came in from two Gemini chats (both saved in `proposals/pictures_chronosia_painted_2026-11-29/`). Pick given to Marc: the **new** chat for all of Chronosia (attach the Docking Bay and `CT1_new_chat` before each picture); the old chat for Stardust's redos only. CT2 and CT3 are still to come, from the new chat.
+**Update, end of 29 November:** CT1 came in from two Gemini chats (both saved in `proposals/pictures_chronosia_painted_2026-11-29/`). Pick given to Marc: the **new** chat for all of Chronosia (attach the Docking Bay and `CT1_new_chat` before each picture); the old chat for Stardust's redos only. CT2 and CT3 came in too (`CT2_new_chat.webp`, `CT3_new_chat.webp`), and the painted rooms thread is writing the full Chronosia prompt book (step 4), then the test page (step 5). Marc may ask it directly for each sitting's prompts.
 
 Marc said he would give CT1 to CT3 to Gemini and send them; the old thread meant to look at them and decide, then hand off. If they arrived after the handoff: find them in his Drive folder (section 6, item 7), check each against the outdoor rule (section 8 of `proposals/GMQ_Chronosia_Painted_v1_2026-11-29.md`: the sky's horizon about 30% down; the back of the walking ground between 40% and 48%; open ground in the middle; CT2's clock face blank; CT3's flat rock empty), save them as WebP in `proposals/pictures_chronosia_painted_2026-11-29/`, and send them to the painted rooms thread. It then writes the Chronosia prompt book (step 4) and a test page with the screens (step 5).
 
