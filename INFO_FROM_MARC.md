@@ -1125,3 +1125,9 @@ These are Marc's words, tidied. They are not on the form above.
   - Done: **ship upgrades last** in the piece (default). The record carries `start.upgrades`. The upgrade cards say "Level 2 in every battle. HP +4 and AP +3 for your Engine Core." The game must stop passing `upgrades: 'card'`; the Desk must rebuild with `'lasting'` (sent to both threads). Wiring note, section 14.
   - Live battles: the split of work and the messages proposed to the server thread.
   - **Waiting on Marc:** the size (200, 250 or 300); which card he remembered; which "new step" epics may be built; the starter's epic and rare from plain cards only.
+- **The battle thread, 29 November: live battles, the battle's side, built (from Marc's "go" above).** Built to the server thread's API; tested with a stand-in for its server.
+  - Done: two iPads run the same battle from one numbered list of moves; the second runs it turned round, so each child sees their own ship at the bottom and every word from their side. Proved on 3,000 battles: after every move the two are exact mirrors, down to the dice. Battles on one iPad did not change (the engine test's numbers are the same).
+  - Done: the screens: "A live battle with Cadet Arjun"; "Cadet Arjun is choosing a card." with a shrinking bar; "Time is up: the computer chose for you."; "Cadet Arjun is away: the computer flies their ship."; the result from each child's side; "Please reload the game" when the cards differ.
+  - Found and fixed while testing: time running out while a child placed a hit broke the page.
+  - Not yet: the real server (the server thread); choosing ahead when both children place a hit at once; live battles with own cards.
+  - **For Marc:** in the battle the classmate's ship is still "the enemy" (their name is on the first screen and in the waiting lines). Keep it, or show the classmate's ship name?
