@@ -37,7 +37,7 @@ const { chromium } = require('playwright'); const path = require('path');
     ev = await p.evaluate(() => S.ev.filter(e => e[1] === 'TIME.24H')); ok(ev.length === 7 && ev[6][3] === 1 && /timetable/.test(ev[6][5]), 'the plan, right first time: one count, right');
     expect(await p.evaluate(() => JSON.stringify(S.log.filter(l => /timetable/.test(l.what)).pop())), /24-hour time \(a stretch\)/, 'the plan\'s log names the stretch');
     // the practice record's table
-    const gap = await p.evaluate(() => { closeToy(); return SKGAP['TIME.24H']; }); expect(gap, /^A stretch: 24-hour time \(not in AERO Grade 3\)$/, 'the practice record\'s row');
+    const gap = await p.evaluate(() => { closeToy(); return SKGAP['TIME.24H']; }); expect(gap, /^A stretch: 24-hour time \(not in this year's AERO standards\)$/, 'the practice record\'s row');
     await ctx.close();
   }
   await b.close(); if (errs.length) bad.push('page errors: ' + errs.join(' | '));
