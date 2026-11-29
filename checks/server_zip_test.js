@@ -1,7 +1,7 @@
 // Marc's steps (engines/gmq-world/READ_ME_FIRST.md), done on this machine with the zip itself. It never touches Marc's site.
 // Step 2: unzip in a pretend web root (/var/www/html, as the steps of 28 November say). Step 3: a data folder beside it. Step 4: copy config.sample.php and make the two changes
-// exactly as the steps say. Step 5: the server check. Step 6: the setup word. Step 7: a class. Step 8: a made-up cadet plays,
-// and the game arrives on a second device. Also: the zip holds no settings file, no saved games, and no key.
+// exactly as the steps say. Step 5: the server check. Step 6: the setup word. Step 7: a class. Step 8: made-up cadets play every try of step 8 (8.1 to 8.6) on the game in the zip,
+// as the steps word them for version 108 on (the box "Your game is open on another iPad", Bring it here, the Desk's buttons). Also: the zip holds no settings file, no saved games, and no key.
 // Run: node checks/server_zip_test.js      (build the zip first: sh engines/gmq-world/build_test_folder.sh)
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'), ZIP = path.join(ROOT, 'engines', 'gmq-world', 'GMQ_Server_Test_Folder.zip');
@@ -55,6 +55,39 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     await login(ipad, 'Nova', '1357'); await ipad.evaluate(() => { skipIntro(); S.secrets.push('wrench'); save(); netPush(true); }); await ipad.waitForTimeout(800);
     ok((await ipad.textContent('#netstate')) === 'saved', 'step 8.1: the game is saved to the server');
     const phone = await dev(390, 760); await login(phone, 'Nova', '1357'); ok(await phone.evaluate(() => S.secrets.includes('wrench')), 'step 8.1: the game arrives on the phone');
+    // step 8.2 to 8.6, played as the steps say, on the game in the zip (version 108 on: the server's 11 changes are in it)
+    p.on('dialog', d => d.type() === 'prompt' ? d.accept('2468') : d.accept());      /* the Desk asks before it clears, brings back, or gives a new number */
+    const act = async q => { await q.evaluate(() => { save(); netPush(true); }); await q.waitForTimeout(900); };      /* "do something": every move saves */
+    const say = async (q, t) => { await q.fill('#cmd', t); await q.press('#cmd', 'Enter'); await q.waitForTimeout(700); return q.evaluate(() => lines.length ? lines[lines.length - 1].text || '' : ''); };
+    const desk = () => p.evaluate(c => call({ action: 't_class', class: c }), CODE), row = async id => ((await desk()).cadets || []).find(c => c.id === id) || {};
+    await phone.evaluate(() => { S.secrets.push('fruit'); }); await act(phone);
+    await ipad.evaluate(() => { S.secrets.push('older'); }); await act(ipad);
+    const box = await ipad.evaluate(() => ({ kind: widget && widget.kind, text: $('toy').innerText, bar: $('netstate').textContent }));
+    ok(box.kind === 'moved' && /Your game is open on another iPad/.test(box.text) && /Bring it here/.test(box.text) && box.bar === 'not saving here', 'step 8.2: the iPad says "Your game is open on another iPad" and stops saving', box);
+    ok((await row('nova')).summary.secrets === 2, 'step 8.2: the iPad did not write its older game over the phone\'s');
+    await ipad.click('#try'); await ipad.waitForTimeout(2000);
+    ok(await ipad.evaluate(() => S.secrets.includes('fruit') && !(widget && widget.kind === 'moved')), 'step 8.2: "Bring it here" brings the game to the iPad, with what was done on the phone');
+    await act(phone); ok(await phone.evaluate(() => widget && widget.kind === 'moved'), 'step 8.2: now the phone says the same, as soon as something is done on it');
+    const asked = await say(ipad, 'name ship Comet'); ok(/Comet/.test(asked) && /Commander/.test(asked), 'step 8.3: the name waits for the Commander', asked);
+    await p.click('#refresh'); await p.waitForTimeout(800); await p.click('button[data-a="yes"]'); await p.waitForTimeout(800);
+    await act(ipad); const hull = await ipad.evaluate(() => ({ ship: S.ship, said: lines.map(l => l.text || '').join(' | ') }));
+    ok(hull.ship === 'Comet' && /The name Comet is painted on your hull/.test(hull.said), 'step 8.3: Approve, then a move on the iPad: the name is on the hull', hull.ship);
+    await phone.click('#netout'); await phone.waitForTimeout(1500); await login(phone, 'Orbit', '8642');
+    ok(await phone.evaluate(() => NET.on && NET.name === 'Orbit' && !S.secrets.length), 'step 8.4: on the phone, Log out (from the box), then log in as Orbit: a new game');
+    await phone.evaluate(() => { skipIntro(); S.secrets.push('moon'); }); await act(phone);
+    await p.click('#refresh'); await p.waitForTimeout(800); const deskText = await p.textContent('body'); ok(/Nova/.test(deskText) && /Orbit/.test(deskText), 'step 8.4: both cadets show on the Desk');
+    await p.click('button[data-a="game"][data-n="Orbit"]'); await p.waitForTimeout(900); ok(!(await row('orbit')).summary, 'step 8.5: Clear game clears Orbit\'s game');
+    await p.click('#refresh'); await p.waitForTimeout(800); await p.click('button[data-a="copies"][data-n="Orbit"]'); await p.waitForTimeout(900);
+    await p.locator('div.row', { hasText: 'before you cleared it' }).locator('button').first().click(); await p.waitForTimeout(900);
+    ok(((await row('orbit')).summary || {}).secrets === 1, 'step 8.5: Older copies, Bring this back: the game is back on the server');
+    await act(phone); await phone.waitForTimeout(2500);
+    const back = await phone.evaluate(() => ({ moon: S.secrets.includes('moon'), note: lines.some(l => /Your Commander changed your game/.test(l.text || '')) }));      /* the game says it among its first lines; on a phone it comes after the room's own message bubble */
+    ok(back.moon && back.note, 'step 8.5: a move on Orbit\'s phone: it says "Your Commander changed your game.", and the game is back', back);
+    await ipad.click('#netout'); await ipad.waitForTimeout(1500);
+    for (let i = 0; i < 5; i++) await login(ipad, 'Nova', '0000');
+    await login(ipad, 'Nova', '1357'); const lockMsg = await ipad.textContent('#msg'); ok(/Too many wrong tries/.test(lockMsg), 'step 8.6: five wrong numbers lock Nova: even the right number is refused', lockMsg);
+    await p.click('button[data-a="number"][data-id="nova"]'); await p.waitForTimeout(900); await login(ipad, 'Nova', '2468');
+    ok(await ipad.evaluate(() => NET.on && S.secrets.includes('fruit') && S.ship === 'Comet'), 'step 8.6: "New secret number" on the Desk lets Nova in again, with the game');
     const data = fs.readdirSync(DATA); ok(data.includes('students') && data.includes('sessions') && data.includes('teacher.json'), 'the saved games, log ins and the teacher password are all in the data folder', data);
     ok(!fs.existsSync(path.join(api, 'data')), 'nothing was saved inside the web folder');
   } finally { if (b) await b.close(); if (srv) srv.kill(); fs.rmSync(TMP, { recursive: true, force: true }); }

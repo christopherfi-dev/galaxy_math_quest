@@ -9,7 +9,7 @@ Everything here is **[Proposal]**. Nothing on your site changes until you upload
 
 - **A new folder on your site,** `/var/www/html/gmq-test`, in its own place under the web root. Nothing else on your site changes; it never touches your Math Skills engine or its settings. The class link on GitHub Pages does not change.
 - **Inside it:**
-  - the game, as `play.html`
+  - the game, as `play.html` (version 108, the class link's copy of 29 November)
   - the Commander's Desk, as `teacher.html`
   - the server, in `api/`
 - **What you can try:**
@@ -114,11 +114,17 @@ On an iPad, open `.../gmq-test/play.html`. Log in with the class code, a made-up
 Try each of these. Note what works.
 
 1. **The game follows the cadet.** Play for a minute. Then, on a phone, log in as Nova with the same number. Your game is there.
-2. **An older iPad cannot spoil the newer game.** Play a little on the phone. Go back to the iPad and do something. The iPad's bar says "not saved yet". That is right for now. The game has moved to the phone, and the iPad cannot write its older game over it. To bring the game back to the iPad, press "Log out", then log in again. (The words will be clearer once the main thread wires in the new server.)
-3. **A ship name waits for you.** Type `name ship Comet`. On the Desk, press Refresh, then Approve. The name is on the hull at the game's next save.
-4. **A second cadet.** On another device, log in as **Orbit**. Both cadets show on the Desk.
-5. **A copy to bring back.** On the Desk, press "Clear game" for Orbit. Then press "Older copies", then "Bring this back". Log out and in as Orbit: the game is back.
-6. **A lock.** Type five wrong numbers for Nova. Nova is locked for ten minutes. "New secret number" on the Desk lets Nova in again.
+2. **Only the newest device saves.** Play a little on the phone. Go back to the iPad and do something (walk to another room).
+   - The iPad says "Your game is open on another iPad", and stops saving. So its older game cannot spoil the newer one.
+   - Press **Bring it here**. The game comes to the iPad, with what you did on the phone.
+   - Now the phone says the same, as soon as you do something on it.
+3. **A ship name waits for you.** On the iPad, type `name ship Comet`. On the Desk, press Refresh, then Approve. Do something on the iPad: it says "The name Comet is painted on your hull."
+4. **A second cadet.** On the phone, press **Log out** (it works with the box showing). Log in as **Orbit**, with another 4-digit number. Orbit starts a new game. Play a little. On the Desk, press Refresh: both cadets show.
+5. **A copy to bring back.**
+   - On the Desk, press "Clear game" for Orbit. Then press "Older copies", then "Bring this back".
+   - Do something on the phone. The page opens again with the game you brought back, and says "Your Commander changed your game." On a phone, Mission Control's message comes first; read on.
+   - If you look at the phone between clearing and bringing back, it has started a new game. That is right: you cleared it.
+6. **A lock.** On the iPad, press Log out. Type five wrong numbers for Nova. Now even the right number is refused: Nova is locked for ten minutes. On the Desk, press "New secret number" for Nova and type a new one. Nova can log in with it, and the game is there.
 
 ## Step 9 (if you like). Two pretend cadets battle each other's decks
 
