@@ -183,7 +183,7 @@ The test page already has it on its three screens: striped clouds drifting, a bi
 ## 8. Tests
 
 - `node checks/rooms_dress_test.js`: **ALL PASSED** (the seven rules on all three test screens, Reduce Motion, no errors, pictures at iPad sideways, iPad upright and phone sideways, the cost).
-- `node checks/rooms_test.js` and `node checks/rooms_life_test.js`: see the note at the end of `GMQ_Chronosia_Painted_v1_2026-11-29.md` (section 14) for the result of this run.
+- `node checks/rooms_test.js`: **ALL PASSED** (walk maps, play-through, the Chronosia walk and clock, no errors). `node checks/rooms_life_test.js`: **ALL PASSED**.
 - `python3 -I checks/rooms_gemini_batches_test.py`: **PASS** (with FRESH_FRAME on and KX8 added).
 - **Not done:** walk maps for batch 3's kept screens; looking at the page on a real iPad.
 - **Shortcut I took:** the side-tree comparison in section 2 is a grey-level difference on shrunken pictures, not a judgment by eye on each one. I looked at 10 of the 17 by eye; they agree.
