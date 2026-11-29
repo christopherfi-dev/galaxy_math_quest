@@ -20,6 +20,7 @@ button{font-family:inherit}
 .sb{font-size:13px;font-weight:700;border-radius:8px;border:1px solid #3a4874;background:#1c2748;color:#e8ecf5;padding:7px 10px;cursor:pointer;white-space:nowrap}
 .sb.on{border-color:#4ade80}
 .sb.off{color:#8f9bbd;text-decoration:line-through}
+#lclock{flex:0 0 auto;height:7px;margin:0 10px 3px;border-radius:4px;background:#1c2748;overflow:hidden}#lclock i{display:block;height:100%;width:100%;border-radius:4px;background:#4ade80;transition:width .25s linear}#lclock.theirs i{background:#93a4d6}
 #msg{flex:0 0 auto;font-size:20px;line-height:1.2;font-weight:800;height:50px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px}
 #stagewrap{flex:1 1 auto;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:#070b18}
 #sky,#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -141,6 +142,7 @@ button{font-family:inherit}
     <div id="btns"><button class="sb" id="bsound" type="button">Sound on</button><button class="sb" id="bhelp" type="button">How</button><button class="sb" id="brules" type="button">Rules</button><button class="sb" id="blog" type="button">Log</button><button class="sb" id="bnew" type="button">New</button></div>
   </div>
   <div id="msg"></div>
+  <div id="lclock" style="display:none"><i></i></div>
   <div id="stagewrap"><svg id="sky" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"></svg><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg></div>
   <div id="tray"></div>
 </div>
@@ -417,10 +419,12 @@ function card(id){return CARD[id];}
 
 /* decks: [ids0, ids1] for a battle with a child's own cards (made by ownDeck and foeDeck below); null for the practice battle, where each deck holds the whole set.
    lvl2: [[part names], [part names]] made Level 2 before the battle starts, if Marc rules that an upgrade lasts (the plan's decision 1). */
-function newBattle(opts,kinds0,kinds1,seed,decks,lvl2){
+/* mirror (a live battle, Marc 29 November): this iPad's child is the second seat. Side 0 is still "you", so every word and picture is from their side;
+   S.ord = [1, 0] says which side each seat is, and every step that handles both sides in turn takes them in seat order. So both iPads stay exact mirrors. */
+function newBattle(opts,kinds0,kinds1,seed,decks,lvl2,mirror){
  var o=defaults(),k;for(k in opts){if(opts.hasOwnProperty(k))o[k]=opts[k];}
- var S={v:1,opts:o,seed:(seed%2147483646)+1,round:1,leader:0,P:[],log:[],over:null,cur:null};
- [kinds0,kinds1].forEach(function(kinds,i){
+ var S={v:1,opts:o,seed:(seed%2147483646)+1,round:1,leader:0,P:[null,null],log:[],over:null,cur:null,ord:mirror?[1,0]:[0,1]},KS=[kinds0,kinds1];
+ S.ord.forEach(function(i){var kinds=KS[i];
   /* a part is a kind (a part card of the set), or a part with its own numbers: { name, hp, ap, kind } (the ship a child repaired at the station, for example) */
   var parts=PARTS.map(function(pn,j){var d=(kinds[j]&&typeof kinds[j]==='object')?kinds[j]:DATA.parts.filter(function(x){return x.part===pn&&x.kind===kinds[j];})[0];return {part:pn,kind:d.kind||'own',name:d.name,max:d.hp,hp:d.hp,ap:d.ap,lvl:1};});
   var ids=[],spy=[],g;
@@ -433,10 +437,10 @@ function newBattle(opts,kinds0,kinds1,seed,decks,lvl2){
   }
   if(lvl2&&lvl2[i]){DATA.upgrades.forEach(function(u){var p=null;parts.forEach(function(q){if(q.part===u.part)p=q;});if(p&&p.lvl<2&&lvl2[i].indexOf(u.part)>=0){p.lvl=2;p.max+=u.ops[0].hp;p.hp+=u.ops[0].hp;p.ap+=u.ops[0].ap;}});}
   var pl={parts:parts,shield:100,deck:shuffle(S,ids),hand:[],thrown:0};
-  S.P.push(pl);
+  S.P[i]=pl;
  });
  S.P.forEach(function(pl){draw(S,pl);});
- S.leader=rand(S)<0.5?0:1;   /* who leads round 1 is random; after that they take turns */
+ S.leader=S.ord[rand(S)<0.5?0:1];   /* who leads round 1 is random (a seat); after that they take turns */
  return S;
 }
 function part(pl,name){for(var i=0;i<pl.parts.length;i++){if(pl.parts[i].part===name)return pl.parts[i];}return null;}
@@ -498,12 +502,12 @@ function swapBoth(S,want){var h=[canSwap(S,0),canSwap(S,1)];for(var i=0;i<2;i++)
 
 /* the ordered steps of a round, after both cards are final */
 function steps(S){
- var a=[{k:'guard'}],i,j;
- var first=turnOrder(S)?S.leader:0,who=[first,1-first];
+ var a=[{k:'guard'}],i,j,q,ord=S.ord||[0,1];
+ var first=turnOrder(S)?S.leader:ord[0],who=[first,1-first];
  for(i=0;i<2;i++){if(isSpy(S.cur.card[who[i]]))a.push({k:'spy',a:who[i]});}
- for(i=0;i<2;i++){var ops=CARD[S.cur.card[i]].ops;for(j=0;j<ops.length;j++){if(!/^(atk_|block|spy|guard)/.test(ops[j].op))a.push({k:'own',a:i,o:j});}}
+ for(q=0;q<2;q++){i=ord[q];var ops=CARD[S.cur.card[i]].ops;for(j=0;j<ops.length;j++){if(!/^(atk_|block|spy|guard)/.test(ops[j].op))a.push({k:'own',a:i,o:j});}}
  /* the hit on the player who answered lands first, when attacks land in turn order */
- a.push({k:'attack'});if(turnOrder(S)){a.push({k:'land',d:1-S.leader});a.push({k:'land',d:S.leader});}else{a.push({k:'land',d:1});a.push({k:'land',d:0});}a.push({k:'end'});
+ a.push({k:'attack'});if(turnOrder(S)){a.push({k:'land',d:1-S.leader});a.push({k:'land',d:S.leader});}else{a.push({k:'land',d:ord[1]});a.push({k:'land',d:ord[0]});}a.push({k:'end'});
  return a;
 }
 function hit(S,side,idx,n){var p=S.P[side].parts[idx],before=p.hp;p.hp=Math.max(0,p.hp-n);if(before>0&&p.hp===0)lose(S,side,p.part);return {before:before,after:p.hp};}
@@ -655,7 +659,7 @@ function run0(S,st,ch){
   return R;
  }
  if(st.k==='end'){
-  for(i=0;i<2;i++){
+  for(var q2=0;q2<2;q2++){i=(S.ord||[0,1])[q2];
    me=S.P[i];
    /* the played card goes to the bottom of its player's deck */
    var id=me.hand.splice(cur.pick[i],1)[0];me.deck.push(id);
@@ -743,6 +747,61 @@ function foeDeck(deck,seed){
 /* The practice deck (Marc, 29 November): the same 20 cards for everyone, practice_deck in cards.json. Both sides fly it, with five Standard parts. */
 function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]).filter(function(id){return !!CARD[id]&&CARD[id].type!=='upgrade';});}
 
+/* ---------- a live battle between two children (Marc, 29 November: "practice against each other") ----------
+   The server keeps one numbered list of moves. Both iPads start the same battle (the second one turned round) and apply the same list, so both stay the same.
+   A move: { n, round, seat, kind: 'card' | 'choice', value } or { n, round, seat, timeout: true } (time is up: the computer makes that one choice, from the battle's own dice).
+   Seats are the server's (0 invited, 1 accepted); sides are this iPad's (0 is always this child). */
+function seatOf(S,side){return (S.ord||[0,1])[0]===side?0:1;}
+function sideOf(S,seat){return (S.ord||[0,1])[seat];}
+function liveStart(S){S.lv={n:0,pick:[-1,-1],q:null,qi:0,bad:0,cpu:[0,0]};return S;}
+/* what the battle waits for now: { n, round, seat, side, kind, req, st }, or null when it is over */
+function liveWait(S){
+ var L=S.lv;if(!L||S.over)return null;
+ if(!L.q){var s=L.pick[S.leader]<0?S.leader:1-S.leader;return {n:L.n+1,round:S.round,seat:seatOf(S,s),side:s,kind:'card'};}
+ var st=L.q[L.qi],req=need(S,st);return {n:L.n+1,round:S.round,seat:seatOf(S,req.who),side:req.who,kind:'choice',req:req,st:st};
+}
+function liveRun(S,st,ch,out){var R=run(S,st,ch);if(S.cur){S.cur.lines=S.cur.lines.concat(R.lines);}out.push({st:st,R:R});}
+/* run every step that needs nobody's choice, up to the next choice or the end of the round */
+function liveDone(S){var L=S.lv;if(L.q&&L.qi>=L.q.length){L.q=null;L.qi=0;L.pick=[-1,-1];}}
+function liveOn(S,out){
+ var L=S.lv;
+ while(L.q&&L.qi<L.q.length){var st=L.q[L.qi];if(need(S,st))return;L.qi++;liveRun(S,st,null,out);}
+ liveDone(S);
+}
+/* the same, one step at a time (the page shows each step before the next): { st, R }, or null when a choice is next or the round is over */
+function liveStep(S){
+ var L=S.lv,out=[];if(!L||!L.q){return null;}
+ if(L.qi>=L.q.length){liveDone(S);return null;}
+ var st=L.q[L.qi];if(need(S,st))return null;
+ L.qi++;liveRun(S,st,null,out);liveDone(S);return out[0];
+}
+/* apply the next move. Answers { ok, out: [{ st, R }] the steps run (for the pictures), started: true when both cards are down, cpu: true when the computer chose }.
+   one: run only the move itself; the page then calls liveStep for each step after it. */
+function liveApply(S,m,one){
+ var w=liveWait(S),out=[],res={ok:false,out:out,started:false,cpu:false};
+ if(!w||!m||+m.n!==w.n||+m.seat!==w.seat){S.lv.bad++;return res;}
+ var tm=!!m.timeout,v=m.value;
+ if(w.kind==='card'){
+  var other=1-w.side,seen=S.lv.pick[other]>=0?S.P[other].hand[S.lv.pick[other]]:null,h=tm?null:+v;
+  if(tm||m.kind!=='card'||h!==Math.floor(h)||h<0||h>=S.P[w.side].hand.length){if(!tm)S.lv.bad++;h=cpuPick(S,w.side,seen);res.cpu=true;S.lv.cpu[w.seat]++;}
+  S.lv.pick[w.side]=h;S.lv.n++;
+  if(S.lv.pick[0]>=0&&S.lv.pick[1]>=0){startRound(S,S.lv.pick[0],S.lv.pick[1]);S.lv.q=steps(S);S.lv.qi=0;res.started=true;if(!one)liveOn(S,out);}
+ }
+ else{
+  var ch=tm?null:v;
+  if(tm||m.kind!=='choice'||validate(S,w.req,ch)){if(!tm)S.lv.bad++;ch=cpuChoose(S,w.req);res.cpu=true;S.lv.cpu[w.seat]++;}
+  S.lv.qi++;S.lv.n++;liveRun(S,w.st,ch,out);if(one)liveDone(S);else liveOn(S,out);
+ }
+ res.ok=true;return res;
+}
+/* play a live battle again from its start and the server's list (for the teacher's Desk). start: { seed, opts, kinds: [seat 0, seat 1], decks: [...], lvl2: [...] } */
+function replayLive(start,moves){
+ var S;try{S=newBattle(start.opts||{},start.kinds[0],start.kinds[1],start.seed||1,start.decks,start.lvl2||[[],[]]);}catch(e){return {over:null,broken:true,lv:{bad:1}};}
+ liveStart(S);
+ try{(Array.isArray(moves)?moves:[]).slice().sort(function(a,b){return a.n-b.n;}).forEach(function(m){if(!S.over)liveApply(S,m);});}catch(e){S.broken=true;S.lv.bad++;}
+ return S;
+}
+
 /* ---------- the computer player: simple and honest. It sees its own hand and the table, never the other hand. ---------- */
 var VALUE={'Weapons System':5,'Power Module':3,'Engine Core':2,'Navigation':2,'Shield Generator':1};
 /* when a block card can put the shield back up, the Shield Generator is worth keeping */
@@ -816,7 +875,7 @@ function autoRound(S){
  steps(S).forEach(function(st){var req=need(S,st),ch=req?cpuChoose(S,req):null;var R=run(S,st,ch);if(S.cur)S.cur.lines=S.cur.lines.concat(R.lines);});
 }
 return {PARTS:PARTS,SHORT:SHORT,SWITCHES:SWITCHES,defaults:defaults,load:load,card:card,newBattle:newBattle,startRound:startRound,canSwap:canSwap,doSwap:doSwap,swapBoth:swapBoth,steps:steps,need:need,validate:validate,run:run,
- cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
+ cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
 })();
 /* ENGINE-END */
 
@@ -961,18 +1020,19 @@ var el=function(id){return document.getElementById(id);};
 /* A battle with a child's own cards. The game sets GMQ_OWN before this page runs (see docs/battle/own.html):
    {cards:[card ids], parts:[ship part ids], seed:n, upgrades:'lasting' (the default, Marc 29 November)|'card' (the old way), back:'words on the way out'}. Without it, this is Marc's practice battle.
    deck:'practice' (Marc, 29 November): both sides fly the practice deck, the same 20 cards, with five Standard parts; the child's own cards, parts and upgrades are not used. */
-var OWN=window.GMQ_OWN||null,PRACTICE=!!(OWN&&OWN.deck==='practice');
+var OWN=window.GMQ_OWN||null,LIVE=OWN&&OWN.live?OWN.live:null,PRACTICE=!!(OWN&&(OWN.deck==='practice'||LIVE));   /* LIVE: a live battle against a classmate on another iPad (Marc, 29 November: the practice deck first) */
 function tell(m){try{if(OWN&&window.parent&&window.parent!==window)window.parent.postMessage(m,'*');}catch(e){}}
-var RIVAL=OWN&&OWN.rival&&!PRACTICE?OWN.rival:null,BID=RIVAL?'rival:'+(RIVAL.battle||''):(PRACTICE?'practice-deck':'practice'),PKEY='gmq_battle_prefs_v1';   /* a battle against a classmate's saved deck (the server's battle_start) */
-var KEY=OWN?(RIVAL?'gmq_battle_rival_v1':(PRACTICE?'gmq_battle_pdeck_v1':'gmq_battle_own_v1')):'gmq_battle_v5',FAST=/[?&]fast/.test(location.search);
+var RIVAL=OWN&&OWN.rival&&!PRACTICE&&!LIVE?OWN.rival:null,BID=RIVAL?'rival:'+(RIVAL.battle||''):(PRACTICE?'practice-deck':'practice'),PKEY='gmq_battle_prefs_v1';   /* a battle against a classmate's saved deck (the server's battle_start) */
+var KEY=OWN?(RIVAL?'gmq_battle_rival_v1':(PRACTICE?'gmq_battle_pdeck_v1':'gmq_battle_own_v1')):'gmq_battle_v5',FAST=/[?&]fast/.test(location.search)||!!(OWN&&OWN.fast);
 var KINDKEYS=['standard','guardian','striker','lucky'];
 var U={S:null,opts:B.defaults(),phase:'setup',sel:-1,cpuLead:-1,kinds:['standard','standard','standard','standard','standard'],foeMode:'same',anim:false,finale:false,pick:null,req:null,alloc:null,seed:0,L:null,tray:null};
 var RULE={'Weapons System':'cannot attack','Engine Core':'lose 1 card','Navigation':'lose 1 card','Shield Generator':'cannot defend','Power Module':'cannot heal'};
 var KCOL=['#7ed957','#b388ff','#ffd23f'],KNAME=['COMMON','RARE','EPIC'],KWORD=['common','rare','epic'];
 var SLOT=[0,4,2,1,3];   /* from the back of the ship to the front: Engine, Power, Shield Generator, Navigation, Weapons */
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify({S:U.S,opts:U.opts,kinds:U.kinds,foeMode:U.foeMode,own:U.own||null,bid:BID}));if(OWN&&!PRACTICE)localStorage.setItem(PKEY,JSON.stringify({spy:U.spy||null,kinds:U.kinds}));}catch(e){}}
-function loadSaved(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.opts){var df=B.defaults(),kk;for(kk in df){if(d.opts[kk]===undefined)d.opts[kk]=df[kk];}if(d.S&&d.S.opts){for(kk in df){if(d.S.opts[kk]===undefined){d.S=null;break;}}}U.opts=OWN?B.defaults():d.opts;U.kinds=d.kinds||U.kinds;U.foeMode=d.foeMode||'same';U.own=d.own||null;if(OWN&&d.bid!==BID)d.S=null;   /* a saved battle goes on only if it is the same battle */
+function save(){if(LIVE)return;   /* a live battle is kept by the server: its list of moves */
+ try{localStorage.setItem(KEY,JSON.stringify({S:U.S,opts:U.opts,kinds:U.kinds,foeMode:U.foeMode,own:U.own||null,bid:BID}));if(OWN&&!PRACTICE)localStorage.setItem(PKEY,JSON.stringify({spy:U.spy||null,kinds:U.kinds}));}catch(e){}}
+function loadSaved(){if(LIVE)return false;try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.opts){var df=B.defaults(),kk;for(kk in df){if(d.opts[kk]===undefined)d.opts[kk]=df[kk];}if(d.S&&d.S.opts){for(kk in df){if(d.S.opts[kk]===undefined){d.S=null;break;}}}U.opts=OWN?B.defaults():d.opts;U.kinds=d.kinds||U.kinds;U.foeMode=d.foeMode||'same';U.own=d.own||null;if(OWN&&d.bid!==BID)d.S=null;   /* a saved battle goes on only if it is the same battle */
   if(d.S&&!d.S.over){d.S.cur=null;U.S=d.S;return true;}}}catch(e){}return false;}
 /* the child's choices (which Spy flies, which part cards) are kept for every battle with their own cards */
 function loadPrefs(){if(!OWN||PRACTICE)return;   /* the practice deck never reads or changes the child's own choices (their Spy, their part cards) */try{var p=JSON.parse(localStorage.getItem(PKEY)||'null');if(p){U.spy=p.spy||null;if(p.kinds&&p.kinds.length===5)U.kinds=p.kinds;}}catch(e){}}
@@ -1292,6 +1352,7 @@ function startPick(){
  render();
 }
 function playCard(){
+ if(LIVE)return livePlay();
  var S=U.S,h=U.sel,c;if(h<0||U.phase!=='pick')return;
  if(S.opts.guard==='lead'){c=S.leader===1?U.cpuLead:B.cpuPick(S,1,S.P[0].hand[h]);}else{c=B.cpuPick(S,1,null);}
  U.phase='resolve';U.sel=-1;U.cpuLead=-1;U.tray=null;
@@ -1329,11 +1390,12 @@ function endRound(){
  var S=U.S;U.pick=null;U.req=null;U.alloc=null;
  if(S.over){U.phase='over';save();say(S.over.why);U.anim=true;tray('<div class="row"></div>');
   finale().then(function(){U.anim=false;
-  if(OWN){var res={winner:S.over.winner,rounds:S.log.length,result:resultWord(S.over.winner),log:logText(),record:S.start?{start:S.start,rec:S.rec}:null};tell({gmqBattle:'over',winner:res.winner,rounds:res.rounds,result:res.result,log:res.log,record:res.record});
-   tray('<div class="row">'+(RIVAL||OWN.again===false?'':'<button class="btn go" id="again" type="button">Battle again</button>')+'<button class="btn'+(RIVAL||OWN.again===false?' go':'')+'" id="goback" type="button">'+esc(OWN.back||'Back')+'</button><button class="btn" id="seelog" type="button">See the log</button></div>',function(){if(el('again'))el('again').addEventListener('click',openSetup);el('goback').addEventListener('click',function(){tell({gmqBattle:'close',winner:res.winner,rounds:res.rounds,result:res.result,log:res.log,record:res.record});});el('seelog').addEventListener('click',openLog);});}
+  if(OWN){var res={winner:LIVE?(S.over.winner<0?-1:B.seatOf(S,S.over.winner)):S.over.winner,rounds:S.log.length,result:resultWord(S.over.winner),log:logText(),record:LIVE?{start:S.start,moves:LV.list.slice()}:(S.start?{start:S.start,rec:S.rec}:null)};   /* live: the winner by seat, as the server counts; the result from this child's side */tell({gmqBattle:'over',winner:res.winner,rounds:res.rounds,result:res.result,log:res.log,record:res.record});
+   tray('<div class="row">'+(RIVAL||LIVE||OWN.again===false?'':'<button class="btn go" id="again" type="button">Battle again</button>')+'<button class="btn'+(RIVAL||LIVE||OWN.again===false?' go':'')+'" id="goback" type="button">'+esc(OWN.back||'Back')+'</button><button class="btn" id="seelog" type="button">See the log</button></div>',function(){if(el('again'))el('again').addEventListener('click',openSetup);el('goback').addEventListener('click',function(){tell({gmqBattle:'close',winner:res.winner,rounds:res.rounds,result:res.result,log:res.log,record:res.record});});el('seelog').addEventListener('click',openLog);});}
   else tray('<div class="row"><button class="btn go" id="again" type="button">New battle</button><button class="btn" id="seelog" type="button">See the log</button></div>',function(){el('again').addEventListener('click',openSetup);el('seelog').addEventListener('click',openLog);});
   render();snd(S.over.winner===0?'win':'lose');if(S.over.winner===0){var bn=el('banner'),bb=bn?bn.getBBox():null;if(bb){[0.15,0.5,0.85].forEach(function(f,i){setTimeout(function(){debris({x:bb.x+bb.width*f,y:bb.y+bb.height/2},14,'#ffd84a');},i*220);});}}});return;}
  U.phase='roundend';save();
+ if(LIVE){LV.hold=true;tray('<div class="row"><button class="btn go" id="nextr" type="button">Next round</button></div>',function(){el('nextr').addEventListener('click',liveNext);});render();LV.auto=setTimeout(liveNext,FAST?0:2600);livePost();return;}   /* live: the next round comes by itself, so neither child waits for the other's tap */
  tray('<div class="row"><button class="btn go" id="nextr" type="button">Next round</button></div>',function(){el('nextr').addEventListener('click',startPick);});
  render();
 }
@@ -1537,6 +1599,7 @@ function drawRival(){
 }
 /* the practice deck (Marc, 29 November): its own words on the first screen */
 function drawPractice(){
+ if(LIVE)return drawLive();
  el('otitle').textContent='A practice battle with the practice deck';
  el('ostory').textContent='Another crew from the KIS Station has asked for a practice battle. Both ships fly the practice deck and five Standard parts, so nobody has better cards. In this training run their ship is "the enemy". No ship is really harmed. You win when all five of the enemy\u2019s parts are at 0.';
  el('ostake').style.display='none';el('ogo').textContent='Start the battle';
@@ -1580,6 +1643,7 @@ function openDeck(){
 }
 function closeDeck(){show('odeckv',false);el('ogrid').innerHTML='';}
 function ownBattle(seed){
+ if(LIVE)return liveBegin();
  var mine=PRACTICE?null:shipOf(OWN.ship);if(mine)U.kinds=mine.slice();
  if(PRACTICE)U.kinds=['standard','standard','standard','standard','standard'];   /* all five parts Standard, for both ships (Marc, 29 November) */
  var P=ownPlan(),foe,fk=U.kinds.slice(),fl=P.lvl2;
@@ -1592,6 +1656,113 @@ function ownBattle(seed){
  if(RIVAL&&RIVAL.kind==='challenge')tell({gmqBattle:'accept',battle:RIVAL.battle||''});   /* now it counts: the game tells the server (battle_accept) */
  save();startPick();
 }
+/* ---------- a live battle against a classmate (Marc, 29 November: "practice against each other"; live battles: go) ----------
+   The game hands in the server's answers (GMQBattleOwn.receive); this page sends its child's moves (host.send) and never touches the network itself.
+   Both iPads run the same battle from the same numbered list of moves; on the second seat's iPad it runs turned round, so this child is always side 0. */
+var LV=LIVE?{buf:{},list:[],begun:false,sent:0,asked:0,clock:null,away:[false,false],hold:false,auto:0,rounds:0,stopped:false}:null;
+function liveName(){var n=(LIVE.names||[])[1-LIVE.seat];return (n&&n.cadet)?String(n.cadet).slice(0,30):'Your classmate';}
+function liveShip(i){var n=(LIVE.names||[])[i];return (n&&n.ship)?String(n.ship).slice(0,30):'';}
+function liveHeld(){var n=0;while(LV.buf[n+1])n++;return n;}
+/* what this iPad tells the game for its next poll: how many moves it holds, and the move its battle waits for (null while it moves or is over) */
+function livePost(){if(!LV)return;var S=U.S,w=(LV.begun&&!U.anim&&!LV.hold&&S&&!S.over&&!LV.stopped)?B.liveWait(S):null;tell({gmqBattle:'state',seen:liveHeld(),wait:w?{n:w.n,round:w.round,seat:w.seat}:null});}
+function drawLive(){
+ var nm=liveName(),sh=liveShip(1-LIVE.seat);
+ el('otitle').textContent='A live battle with '+nm;
+ el('ostory').textContent=nm+' is in the Launch Bay too, on another iPad. You each fly your own ship and make your own choices. Both ships fly the practice deck and five Standard parts. You have '+(LIVE.seconds||60)+' seconds for each choice; if time runs out, the computer chooses for you. If you leave, the computer flies your ship to the end. You win when all five of the other ship’s parts are at 0.';
+ el('ostake').style.display='none';el('ogo').textContent='Start the battle';el('oback').textContent='Leave';
+ el('oenemy').textContent=nm+'’s ship'+(sh?' ('+sh+')':'')+' has the same '+B.practiceDeck().length+' cards and the same five Standard parts. In the battle it is called "the enemy".';
+ if(LIVE.cards_version&&DATA.version&&LIVE.cards_version!==DATA.version){   /* the two iPads must hold the same cards */
+  el('otitle').textContent='Please reload the game';el('ostory').textContent='The cards have changed since this game was opened. Close the game, open it again, and go back to the Launch Bay.';
+  el('ogo').style.display='none';el('oback').textContent='Back';LV.stopped=true;
+ }
+}
+function liveBegin(){
+ if(LV.stopped)return;
+ var pd=B.practiceDeck(),STD5=['standard','standard','standard','standard','standard'];
+ U.opts=B.defaults();U.kinds=STD5.slice();
+ U.S=B.liveStart(B.newBattle(U.opts,STD5,STD5,LIVE.seed||1,[pd.slice(),pd.slice()],[[],[]],LIVE.seat===1));
+ U.S.start={seed:LIVE.seed||1,deck:'practice',cards_version:DATA.version||'',seats:LIVE.names||[],battle:LIVE.battle||''};
+ show('ownsetup',false);LV.begun=true;U.phase='wait';
+ /* moves already agreed (the game was closed, or the child came back): played again at once, without the pictures */
+ var m;while(!U.S.over&&(m=LV.buf[U.S.lv.n+1])){B.liveApply(U.S,m);LV.list.push(m);}
+ LV.rounds=U.S.log.length;
+ if(U.S.over){endRound();return;}
+ render();liveDrain();
+}
+function liveAnswer(a){
+ if(!LV||!a)return;
+ (a.moves||[]).forEach(function(m){if(m&&+m.n>0&&!LV.buf[+m.n])LV.buf[+m.n]=m;});
+ LV.clock=a.clock?{n:+a.clock.n,seat:+a.clock.seat,left:+a.clock.left_ms||0,at:Date.now()}:null;
+ LV.away=a.away||[false,false];
+ if(a.status==='broken'){liveStop('This battle went wrong. It does not count, and you get your battle back.','broken');return;}
+ if(LV.begun)liveDrain();
+ if(a.status==='over'&&LV.begun&&U.S&&!U.S.over&&!liveHeld()){liveStop('This battle has ended before the last round. Nothing moves.','ended');return;}
+ livePost();
+}
+function liveStop(t,why){LV.stopped=true;U.anim=false;say(t);tray('<div class="row"><button class="btn go" id="goback" type="button">'+esc(OWN.back||'Back')+'</button></div>',function(){el('goback').addEventListener('click',function(){tell({gmqBattle:'close',winner:null,rounds:U.S?U.S.log.length:0,why:why});});});livePost();}
+function liveLeave(){if(LV)LV.stopped=true;tell({gmqBattle:'leave'});tell({gmqBattle:'close',winner:U.S&&U.S.over?(U.S.over.winner<0?-1:B.seatOf(U.S,U.S.over.winner)):null,rounds:U.S?U.S.log.length:0,why:LIVE&&LV&&!LV.begun&&LV.stopped&&el('ogo').style.display==='none'?'reload':'left'});}
+function liveNext(){if(!LV.hold)return;clearTimeout(LV.auto);LV.hold=false;U.tray=null;liveDrain();}
+/* the next move from the server's list: apply it, then show each step it brings, one at a time */
+function liveDrain(){
+ if(!LV||!LV.begun||LV.stopped||U.anim||LV.hold||!U.S||U.S.over){livePost();return;}
+ var S=U.S,m=LV.buf[S.lv.n+1];
+ if(!m){liveTurn();return;}
+ var w=B.liveWait(S),mine=w.seat===LIVE.seat,res=B.liveApply(S,m,true);
+ if(!res.ok){liveStop('This battle went wrong. It does not count, and you get your battle back.','broken');return;}
+ LV.list.push(m);U.anim=true;U.tray=null;U.pick=null;U.req=null;U.alloc=null;U.phase='resolve';U.sel=-1;LV.done=null;el('pop').className='';   /* a move can come while this child is still choosing (time ran out): drop that choice */
+ var chain=wait(0);
+ if(res.cpu)chain=chain.then(function(){say(m.timeout?(mine?'Time is up: the computer chose for you.':(LV.away[m.seat]?liveName()+' is away: the computer flies their ship.':liveName()+' ran out of time: the computer chose.')):'The computer chose.');drawTray();return wait(1300);});
+ if(w.kind==='card'&&res.started){chain=chain.then(function(){U.phase='resolve';U.cpuLead=-1;say(S.leader===0?'Your order: '+B.card(S.cur.card[0]).name+'. '+liveName()+' answers: '+B.card(S.cur.card[1]).name+'.':liveName()+' went first: '+B.card(S.cur.card[1]).name+'. You answer with '+B.card(S.cur.card[0]).name+'.');render();return wait(900);});}
+ else if(w.kind==='choice'&&res.out[0]){chain=chain.then(function(){U.phase='resolve';drawTray();return animate(res.out[0].st,res.out[0].R).then(function(){render();});});}
+ chain.then(liveSteps);
+}
+function liveSteps(){
+ var S=U.S,x=B.liveStep(S);
+ if(x){animate(x.st,x.R).then(function(){render();liveSteps();});return;}
+ U.anim=false;
+ if(S.over||S.log.length>LV.rounds){LV.rounds=S.log.length;endRound();return;}
+ liveDrain();
+}
+function liveVerb(req){return req.type==='targets'?' is choosing where the Spy hits.':(req.type==='amounts'?(req.verb==='split'?' is placing the hit on their ship.':' is sharing out HP on their ship.'):(req.type==='move'?' is moving HP on their ship.':' is choosing a part.'));}
+/* nothing new from the server: is it this child's turn, or the classmate's? */
+function liveTurn(){
+ var S=U.S,w=B.liveWait(S);livePost();if(!w)return;
+ if(w.seat===LIVE.seat){
+  if(LV.sent===w.n)return;   /* sent; waiting for it to come back from the server */
+  if(LV.asked===w.n)return;
+  LV.asked=w.n;U.anim=false;
+  if(w.kind==='card'){
+   U.phase='pick';U.sel=-1;U.pick=null;U.req=null;U.alloc=null;U.tray=null;U.cpuLead=S.lv.pick[1]>=0?S.lv.pick[1]:-1;
+   if(U.cpuLead>=0){var fl=plain(1,S.P[1].hand[U.cpuLead]);say(liveName()+' goes first: '+B.card(S.P[1].hand[U.cpuLead]).name+'.'+(fl.isA&&fl.atk>0?' Its attack is now '+fl.atk+'.':'')+' Choose your order to answer it.');}
+   else say('You go first. Choose an order for your ship.');
+   render();
+  }
+  else{LV.done=function(ch){liveSend(w,'choice',ch);};askChoice(w.st,w.req,LV.done);}
+  return;
+ }
+ U.phase=w.kind==='card'?'theirs':'resolve';U.tray=null;
+ var t=w.kind==='card'?(S.lv.pick[0]>=0?'You chose '+B.card(S.P[0].hand[S.lv.pick[0]]).name+'. '+liveName()+' is choosing a card to answer.':liveName()+' goes first, and is choosing a card.'):liveName()+liveVerb(w.req);
+ if(LV.away[1-LIVE.seat])t+=' '+liveName()+' is away: the computer flies their ship.';
+ say(t);render();
+}
+function liveSend(w,kind,value){
+ LV.sent=w.n;LV.done=null;U.phase='sent';U.pick=null;U.req=null;U.alloc=null;U.tray=null;U.sel=-1;
+ say(kind==='card'?'You chose '+B.card(U.S.P[0].hand[value]).name+'.':'Done.');render();
+ tell({gmqBattle:'send',move:{n:w.n,round:w.round,seat:LIVE.seat,kind:kind,value:value}});livePost();
+}
+function livePlay(){var S=U.S,h=U.sel,w=B.liveWait(S);if(h<0||U.phase!=='pick'||!w||w.seat!==LIVE.seat||w.kind!=='card')return;U.cpuLead=-1;liveSend(w,'card',h);}
+/* the shrinking bar: this child's time (green) or the classmate's (grey-blue) */
+function liveClock(){
+ var c=LV&&LV.clock,bar=el('lclock');
+ if(!c||!LV.begun||!U.S||U.S.over||LV.stopped){bar.style.display='none';return;}
+ var left=Math.max(0,c.left-(Date.now()-c.at)),pct=Math.min(1,left/((LIVE.seconds||60)*1000));
+ bar.style.display='';bar.className=c.seat===LIVE.seat?'':'theirs';bar.firstChild.style.width=(pct*100).toFixed(1)+'%';
+ el('round').textContent='Round '+shownRound()+' · '+Math.ceil(left/1000)+' s';
+}
+if(LIVE){(LIVE.moves||[]).forEach(function(m){if(m&&+m.n>0)LV.buf[+m.n]=m;});
+ window.addEventListener('message',function(e){if(e.source!==window.parent||!e.data||e.data.gmqLive!=='answer')return;liveAnswer(e.data.answer);});
+ setInterval(liveClock,250);}
+
 /* what happened, in words, for the teacher (the server keeps under 20,000 letters) */
 function logText(){var S=U.S,o=[];if(!S)return '';S.log.forEach(function(L){o.push('Round '+L.round+'. You: '+B.card(L.card[0]).name+'. The enemy: '+B.card(L.card[1]).name+'. '+L.lines.join(' '));});if(S.over)o.push(S.over.why);var t=o.join('\n');return t.length>19000?t.slice(0,19000):t;}
 function resultWord(w){return w===0?'won':(w===1?'lost':'tie');}
@@ -1626,16 +1797,16 @@ el('lclose2').addEventListener('click',function(){show('logv',false);});
 el('bhelp').addEventListener('click',function(){var ht=el('hturn');if(ht)ht.textContent=(U.opts.bothFall==='turn'&&U.opts.guard==='lead')?'The attack of the player who went first lands first. A ship that loses its last part does not strike back.':'Both attacks land together. Going second does not make your attack later: it lets you answer the card you have seen. If both ships lose their last part in the same round, nobody wins.';show('help',true);});
 el('hclose').addEventListener('click',function(){show('help',false);});
 el('hclose2').addEventListener('click',function(){show('help',false);});
-el('bnew').addEventListener('click',function(){if(OWN){if(!U.S||U.S.over||window.confirm('Leave the battle? It is saved. You can finish it later.')){save();tell({gmqBattle:'close',winner:U.S&&U.S.over?U.S.over.winner:null,rounds:U.S?U.S.log.length:0,saved:!!(U.S&&!U.S.over),result:U.S&&U.S.over?resultWord(U.S.over.winner):null,log:U.S&&U.S.over?logText():''});}return;}if(!U.S||U.S.over||window.confirm('Leave this battle and start a new one?')){openSetup();}});
+el('bnew').addEventListener('click',function(){if(LIVE){if(!U.S||U.S.over||window.confirm('Leave the battle? The computer will fly your ship to the end, and the battle counts.'))liveLeave();return;}if(OWN){if(!U.S||U.S.over||window.confirm('Leave the battle? It is saved. You can finish it later.')){save();tell({gmqBattle:'close',winner:U.S&&U.S.over?U.S.over.winner:null,rounds:U.S?U.S.log.length:0,saved:!!(U.S&&!U.S.over),result:U.S&&U.S.over?resultWord(U.S.over.winner):null,log:U.S&&U.S.over?logText():''});}return;}if(!U.S||U.S.over||window.confirm('Leave this battle and start a new one?')){openSetup();}});
 el('ogo').addEventListener('click',newBattle);
 el('olook').addEventListener('click',openDeck);el('oclose').addEventListener('click',closeDeck);el('oclose2').addEventListener('click',closeDeck);
-el('oback').addEventListener('click',function(){tell({gmqBattle:'close',winner:null,rounds:0,saved:false,why:RIVAL&&RIVAL.kind==='challenge'?'backed out':'left'});});
+el('oback').addEventListener('click',function(){if(LIVE){liveLeave();return;}tell({gmqBattle:'close',winner:null,rounds:0,saved:false,why:RIVAL&&RIVAL.kind==='challenge'?'backed out':'left'});});
 if(OWN){el('brules').style.display='none';el('bnew').textContent='Leave';el('oback').textContent=OWN.back||'Back';loadPrefs();}   /* in the game, the battle plays Marc's rules: no switches */
 window.addEventListener('resize',function(){if(!U.anim)render();});
 el('bsound').addEventListener('click',function(){SND.on=!SND.on;try{localStorage.setItem(SKEY,SND.on?'on':'off');}catch(e){}drawSound();if(SND.on)snd('tap');});
 ['touchend','click'].forEach(function(ev){document.addEventListener(ev,function(){if(SND.on&&!FAST){try{audio();}catch(e){}}},true);});
 drawSound();
-window.GMQB={SND:SND,snd:snd,U:U,B:B,idle:function(){return !U.anim;},setSeed:function(n){U.seed=n;},plain:plain,theirs:theirs,wrap:wrap,endRound:endRound,own:OWN};
+window.GMQB={SND:SND,snd:snd,U:U,B:B,idle:function(){return !U.anim;},LV:LV,liveAnswer:liveAnswer,setSeed:function(n){U.seed=n;},plain:plain,theirs:theirs,wrap:wrap,endRound:endRound,own:OWN};
 if(loadSaved()){show('setup',false);startPick();}else{openSetup();}
 
 })();
