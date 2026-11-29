@@ -134,6 +134,7 @@ body.wfold #verbs, body.wfold #dirs, body.wfold #nouns { display: none !importan
 .art text { font-family: var(--display); font-weight: 700; fill: var(--ink); }
 .q { font-weight: 700; font-size: 1.18rem; }
 .field { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.field.shipnames { flex-direction: column; align-items: stretch; } .btn.shipname { font-size: 1.25rem; padding: 14px 16px; white-space: nowrap; text-align: center; }      /* [v112] the ship-name picker: three big buttons, one name each */
 .field input { width: 6.5em; font: inherit; font-size: 1.35rem; font-weight: 700; text-align: center; padding: 8px; border: 2px solid var(--ink); border-radius: 10px; background: var(--bg); color: var(--ink); font-variant-numeric: tabular-nums; }
 .race { position: relative; height: 44px; border-radius: 22px; background: linear-gradient(90deg, #131c33, #1d2c52); border: 1px solid var(--line, #33476a); overflow: hidden; }
 .race span { position: absolute; top: 50%; font-size: 26px; line-height: 1; transform: translate(-50%, -50%); transition: left .25s linear; } .race .rend { right: 8px; left: auto; transform: translateY(-50%); font-size: 20px; }
@@ -823,11 +824,11 @@ function drawStatus() { setTimeout(drawMenu, 0); fitSoon();
   $('status').innerHTML = `<span class="chip${secCount() ? ' on' : ''}">Secrets ${secCount()} of ${TOTAL_SECRETS}</span>` +
     `<span class="chip${S.parts.length ? ' on' : ''}">Parts ${S.parts.length} of 5</span><span class="chip${tasksDone() ? ' on' : ''}">Tasks ${tasksDone()} of 15</span>${S.v ? `<span class="chip on">Mission ${STEPS.filter(x => vDone(x[0])).length} of ${STEPS.length}</span>` : ''}<span class="chip${S.cards.length ? ' on' : ''}">Cards ${S.cards.length}</span>${S.market && S.market.log && S.market.log.length ? `<span class="chip on">Gems ${num(S.market.gems)}</span>` : ''}${S.q4 ? `<span class="chip on">Credits ${fmtQ(S.q4)}</span>` : ''}${S.c ? `<span class="chip${Object.keys(S.c.done).length ? ' on' : ''}">Chronosia ${Object.keys(CQ).filter(q => S.c.done[q]).length} of ${Object.keys(CQ).length}</span>` : ''}${S.xy ? `<span class="chip${xCount() ? ' on' : ''}">Xylophora ${xCount()} of 5</span>` : ''}${S.sd ? `<span class="chip${sCount() ? ' on' : ''}">Stardust ${sCount()} of 5</span>` : ''}${S.w && S.w.seen.length ? `<span class="chip${S.w.finds.length ? ' on' : ''}">Star seeds ${S.w.finds.length} of 20</span>` : ''}`;
   drawMission();
-  $('partsbox').innerHTML = `<h3>Your ship: ${S.parts.length} of 5 parts fitted</h3><p class="note">Each part needs three tasks. Each task gives a card. ${REALON.on ? 'Purple tasks are done in real life, with your teacher.' : 'Every task is played here.'}</p>` +
+  $('partsbox').innerHTML = `<p class="shipline">Your ship's name: <b>${S.ship ? esc(S.ship) : 'none yet'}</b> <button class="btn quiet" type="button" data-shipname="1">${S.ship ? 'Change the name' : 'Name my ship'}</button></p><h3>Your ship: ${S.parts.length} of 5 parts fitted</h3><p class="note">Each part needs three tasks. Each task gives a card. ${REALON.on ? 'Purple tasks are done in real life, with your teacher.' : 'Every task is played here.'}</p>` +
     (S.parts.length ? `<div class="vmsg"><b>Voltara's message so far</b>${VMSG.slice(0, S.parts.length).map(m => `<p class="note">${m}</p>`).join('')}${S.parts.length < 5 ? '<p class="note"><i>Fit more parts to hear more.</i></p>' : ''}</div>` : '') +
     homeHtml() + (S.slog && Object.keys(S.slog).length ? `<div class="slog"><b>Ship's log</b><ul>${TASKS.filter(t => S.slog[t[0]]).map(t => `<li>${esc(S.slog[t[0]])}</li>`).join('')}</ul></div>` : '') +
     PARTS.map(p => `<div class="const"><span class="cn">${p}${S.parts.includes(p) ? ' ✓' : ''}</span>${tasksOf(p).map(t => `<span class="star ${S.done[t[0]] ? 'lit' : 'off'}${isReal(t) ? ' real' : ''}"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></svg>${t[2]}</span>`).join('')}${pvLine(p)}</div>`).join('');
-  $('partsbox').querySelectorAll('[data-pv]').forEach(b => b.onclick = () => pvChoose(b.dataset.pv)); $('partsbox').querySelectorAll('[data-rh]').forEach(b => b.onclick = () => { if (!widget) reportHome(b.dataset.rh); }); $('partsbox').querySelectorAll('[data-judge]').forEach(b => b.onclick = () => { if (!widget) startJudge(); });
+  $('partsbox').querySelectorAll('[data-pv]').forEach(b => b.onclick = () => pvChoose(b.dataset.pv)); $('partsbox').querySelectorAll('[data-shipname]').forEach(b => b.onclick = () => { if (!widget) shipPicker('menu'); }); $('partsbox').querySelectorAll('[data-rh]').forEach(b => b.onclick = () => { if (!widget) reportHome(b.dataset.rh); }); $('partsbox').querySelectorAll('[data-judge]').forEach(b => b.onclick = () => { if (!widget) startJudge(); });
 }
 /* A TAPPED WORD GOES INTO THE BOX.
    [Source: Marc, 2026-11-19, feeding the Gumblefish: "I keep thinking I can just tap that word to add instead of typing. But it just talks about them. And then I can't easily tap the word into the blank."]
@@ -1060,11 +1061,12 @@ function act(raw) { CHIPN = '';
   if (verb === 'close') return out('It is fine as it is.');
   if (verb === 'name') {
     const isBot = rest.some(t => OBJ.robot.words.includes(t)), nm = rest.filter(t => !['ship', 'rocket', ...OBJ.robot.words, 'it'].includes(t)).join(' ').slice(0, 12).replace(/\b\w/g, c => c.toUpperCase());
-    if (!nm) return out('Name what? Like: name ship Comet.');
     if (rude(nm, true) || rude(rest.join(' '), true)) return out('The paint will not stick. Pick a kind name.');
-    if (isBot) { if (!S.bot) return out('The robot is broken. Fix it first.'); S.botName = nm; save(); return out(`The robot beeps twice. Its name is ${nm} now.`); }
-    if (NET.on) return netName(nm, out);
-    S.ship = nm; save(); return out(`You paint the name on the hull: ${nm}. It will stay there.`);
+    if (isBot) { if (!nm) return out('Name what? Like: name robot Bolt.'); if (!S.bot) return out('The robot is broken. Fix it first.'); S.botName = nm; save(); return out(`The robot beeps twice. Its name is ${nm} now.`); }
+    /* [v112] a ship's name comes from the list: typed and on the list, it is painted; otherwise the picker opens (the name was cut to 12 letters, and the server refused it as unkind) */
+    const full = shipFind(rest.filter(t => !['ship', 'rocket', 'it', 'my', 'the'].includes(t)).join(' '));
+    if (full) { out(''); shipTake(full); return; }      /* the typed line first, then the paint */
+    setTimeout(() => shipPicker('typed', nm ? 'Ship names come from a list. Pick one of these, or tap "Show me three more".' : ''), 0); return out(nm ? 'Ship names come from a list.' : 'Pick a name for your ship.');
   }
   if (verb === 'go') {
     const d = DIRS[rest[0]];
@@ -1593,8 +1595,8 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
   NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
-  netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); setTimeout(() => { try { liveResume(); } catch (e) {} }, 600); }
-function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) say(`Your Commander said yes. The name ${nm} is painted on your hull.`); }
+  netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); setTimeout(async () => { try { await liveResume(); } catch (e) {} if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
+function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) say(`The name ${nm} is painted on your hull.`); }
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
 function netLogin(msg) { widget = { kind: 'login' };
   toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Who is flying today?</h3><p class="q">Log in, and your own game comes with you.</p>
@@ -1611,7 +1613,7 @@ function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind 
     else if (r && r.status === 401) { NET.on = false; $('netbar').hidden = true; netLogin('Please log in again.'); } else $('netstate').textContent = 'not saved yet: no connection'; };
   if (now) send(); else NET.tm = setTimeout(send, 3000); }
 function netCode(task, code, pass, wrong) { netCall({ action: 'code', task, code: String(code) }).then(r => { if (!r) return wrong('The server did not answer. Try again.'); if (r.status === 429) return wrong(r.error); if (r.ok && r.right) return pass(); wrong(); }); }
-function netName(nm, tell) { netCall({ action: 'name', ship: nm }).then(r => { if (!r || !r.ok) return tell('The paint will not dry. Try again in a moment.'); if (r.status === 'refused') return tell('The paint will not stick. Pick a kind name.');
+function netName(nm, tell) { netCall({ action: 'name', ship: nm }).then(r => { if (!r || !r.ok) return tell('The paint will not dry. Try again in a moment.'); if (r.status === 'refused') { tell(r.say || 'Ship names come from a list.'); return setTimeout(() => shipPicker('typed', '', r.offers), 0); }
     if (r.status === 'ok') { S.ship = r.ship.name; save(); return tell(`You paint the name on the hull: ${r.ship.name}. It will stay there.`); } S.wantShip = r.ship.wants; save(); tell(`You ask for the name ${r.ship.wants}. Your Commander will look at it. It goes on the hull when they say yes.`); }); }
 /* what the AI is told about this moment: only what the game itself knows to be here */
 function worldSlice() { const bag = S.inv.map(i => ITEMS[i] || i).join(', ') || 'nothing';
@@ -5060,6 +5062,55 @@ function batDone(r) { r = r || {}; if (r.why === 'finished') batEnded(r); BATRUN
   snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); const n = batLeft();
   say(r.why === 'finished' ? `You are back in the Launch Bay. ${batWords(n)}` : batHalf() ? 'You leave the battle. It is saved. Tap the training screen to go on with it.' : `You step back from the training screen. ${batWords(n)}`); }
 /* =====================================================================
+   SHIP NAMES, PICKED FROM A LIST (version 112).  [Source: Marc, 29 November, decision 3: "We can give the random choices for their ship name"; a generator
+   "that give them a TON of names to choose from"; in class, classmates see "Cadet Mikayla"; outside the class, only ship names.]
+   The list is the server's (engines/gmq-world/server/api/shipnames.json), copied here between the GMQ SHIPNAMES lines, so the class link without a server
+   carries the same list and the same rule: one word from each list, not a pair in never, not two words that start with the same four letters.
+   checks/ship_picker_test.js checks the copy. Three names at a time, "Show me three more". On the server, ship_offer and ship_pick (a name a classmate
+   took a moment ago comes back with three others). The picture shows the task: the ship, with the name on its hull. The desk holds the three buttons. */
+/* ===== GMQ SHIPNAMES: start ===== */
+const SHIPNAMES = {"version":1,"first":["Swift","Brave","Bright","Bold","Calm","Clever","Cosmic","Daring","Eager","Gentle","Glad","Glowing","Golden","Grand","Happy","Hopeful","Jolly","Kind","Lively","Lucky","Merry","Mighty","Nimble","Noble","Peaceful","Plucky","Proud","Quick","Quiet","Radiant","Ready","Rapid","Shining","Silver","Sparkling","Speedy","Steady","Sunny","Trusty","Twinkling","Valiant","Vivid","Warm","Wise","Zippy","Cheerful","Curious","Dazzling","Friendly","Gallant","Keen","Loyal","Sturdy","Stellar","Starry","Lunar","Solar","Breezy","Fearless","Super"],"second":["Comet","Nebula","Rocket","Meteor","Orbit","Pulsar","Quasar","Planet","Moon","Aurora","Eclipse","Asteroid","Satellite","Lander","Rover","Orbiter","Beacon","Lantern","Horizon","Zenith","Spark","Flare","Glimmer","Halo","Prism","Crystal","Starling","Falcon","Hawk","Kestrel","Osprey","Heron","Sparrow","Owl","Dolphin","Otter","Panda","Tiger","Lion","Fox","Wren","Finch","Lark","Dragonfly","Phoenix","Griffin","Dragon","Galaxy","Cosmos","Starlight","Moonbeam","Sunbeam","Rainbow","Breeze","Pioneer","Explorer","Navigator","Glider","Shuttle","Nova"],"never":["Silver Fox","Lunar Lander","Bright Spark","Silver Hawk","Lunar Moon","Lunar Moonbeam","Solar Sunbeam","Super Galaxy"]};
+/* ===== GMQ SHIPNAMES: end ===== */
+const shipPairOk = (a, b) => a.slice(0, 4).toLowerCase() !== b.slice(0, 4).toLowerCase() && SHIPNAMES.never.map(x => x.toLowerCase()).indexOf((a + ' ' + b).toLowerCase()) < 0;
+/* the list's own spelling of a typed name, or '' when it is not on the list ("swift  comet", "SwiftComet") */
+function shipFind(typed) { const t = String(typed || '').toLowerCase().replace(/[^a-z]/g, ''); if (!t) return '';
+  for (const a of SHIPNAMES.first) { if (t.indexOf(a.toLowerCase()) !== 0) continue; for (const b of SHIPNAMES.second) if ((a + b).toLowerCase() === t && shipPairOk(a, b)) return a + ' ' + b; } return ''; }
+/* three names on the list, no word twice among them, not the name the ship has now (Math.random: the game's own dice stay as they are) */
+function shipOffer(n) { const f = SHIPNAMES.first, s = SHIPNAMES.second, out = [], ua = {}, ub = {}; n = n || 3;
+  for (let i = 0; i < 400 && out.length < n; i++) { const a = f[Math.floor(Math.random() * f.length)], b = s[Math.floor(Math.random() * s.length)];
+    if (ua[a] || ub[b] || !shipPairOk(a, b) || (a + ' ' + b) === S.ship) continue; out.push(a + ' ' + b); ua[a] = 1; ub[b] = 1; } return out; }
+/* the ship in the picture, with its name on the hull (or a blank plate) */
+function shipArt(nm) { const t = nm ? esc(nm) : '?', fs = nm ? Math.min(46, 560 / Math.max(8, nm.length) * 1.1) : 54;
+  return `<svg class="picsvg" data-big="1" viewBox="0 0 800 420" role="img" aria-label="Your ship${nm ? ', the ' + t : ''}"><defs><linearGradient id="shg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6ea"/><stop offset="1" stop-color="#7d8ca6"/></linearGradient></defs>`
+    + `<rect width="800" height="420" rx="18" fill="#0b1226"/>` + [[60, 50], [180, 330], [700, 70], [620, 360], [420, 40], [90, 250], [760, 230]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#fff" opacity=".7"/>`).join('')
+    + `<path d="M120 230 L40 200 L60 230 L40 260 Z" fill="#ff9a3c"/><path d="M130 230 L80 214 L92 230 L80 246 Z" fill="#ffd27a"/>`
+    + `<path d="M210 150 L170 70 L250 70 L310 150 Z" fill="#6d7d99" stroke="#1e2a44" stroke-width="5"/><path d="M210 310 L170 390 L250 390 L310 310 Z" fill="#6d7d99" stroke="#1e2a44" stroke-width="5"/>`
+    + `<path d="M130 160 Q130 150 145 150 L560 150 Q700 150 750 230 Q700 310 560 310 L145 310 Q130 310 130 300 Z" fill="url(#shg)" stroke="#1e2a44" stroke-width="6"/>`
+    + `<path d="M560 168 Q660 172 712 226 L560 226 Z" fill="#3b78c4" stroke="#1e2a44" stroke-width="5"/>`
+    + `<rect x="170" y="196" width="370" height="78" rx="12" fill="${nm ? '#f4f7fb' : 'none'}" stroke="${nm ? '#1e2a44' : '#3a4a68'}" stroke-width="4" ${nm ? '' : 'stroke-dasharray="14 10"'}/>`
+    + `<text x="355" y="${235 + fs * .36}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="800" fill="${nm ? '#13213f' : '#5a6b8a'}" font-family="Chakra Petch, sans-serif">${t}</text></svg>`; }
+/* the picker. why: 'report' (after the ship report), 'menu' (My ship), 'typed' (name ship ..., not on the list), 'login' (the first log-in on the server) */
+const SHIPPICK = { offers: [], why: '', then: null };
+async function shipPicker(why, note, offers, then) { if (widget && !['report', 'shippick', 'trainer'].includes(widget.kind)) return; SHIPPICK.why = why; SHIPPICK.then = then || null;
+  if (offers && offers.length) SHIPPICK.offers = offers.slice(0, 3);
+  else if (NET.on) { const r = await netCall({ action: 'ship_offer' }); SHIPPICK.offers = r && r.ok && r.names && r.names.length ? r.names.slice(0, 3) : shipOffer(); }
+  else SHIPPICK.offers = shipOffer();
+  shipPickDraw(note || ''); }
+function shipPickDraw(note) { widget = { kind: 'shippick' };
+  toy(`<p class="eyebrow">Your ship</p><h3>Pick a name for your ship.</h3>${shipArt(S.ship || '')}<p class="q">${S.ship ? `Your ship is called the ${esc(S.ship)}. Tap a new name to paint it on, or keep the old one.` : 'Tap a name to paint it on your hull.'}</p>`
+    + `<div class="field shipnames">${SHIPPICK.offers.map((n, i) => `<button class="btn shipname" type="button" data-ship="${i}">${esc(n)}</button>`).join('')}</div>`
+    + `<div class="field"><button class="btn quiet" type="button" id="shipmore">Show me three more</button><button class="btn quiet" type="button" id="leave">${S.ship ? 'Keep my name' : 'Later'}</button></div><div class="msg" id="msg" role="status">${esc(note)}</div>`);
+  document.querySelectorAll('#toy [data-ship]').forEach(b => b.onclick = () => shipTake(SHIPPICK.offers[+b.dataset.ship], b));
+  $('shipmore').onclick = () => { beep(520, .04); shipPicker(SHIPPICK.why, '', null, SHIPPICK.then); };
+  $('leave').onclick = () => { const then = SHIPPICK.then; closeToy(); if (then) then(''); else say(S.ship ? `Your ship keeps its name: ${S.ship}.` : 'You can name your ship later, from My ship.'); }; }
+async function shipTake(nm, btn) { if (!nm || SHIPPICK.busy) return; SHIPPICK.busy = true; if (btn) btn.disabled = true;
+  try { if (NET.on) { const r = await netCall({ action: 'ship_pick', name: nm });
+      if (!r) { if (btn) btn.disabled = false; if ($('msg') && widget && widget.kind === 'shippick') $('msg').textContent = 'The server did not answer. Try again.'; else say('The server did not answer. Try again.'); return; }
+      if (!r.ok) return shipPicker(SHIPPICK.why, r.error || 'A classmate flies a ship with that name. Pick another one.', r.offers, SHIPPICK.then);
+      nm = (r.ship && r.ship.name) || nm; }
+    S.ship = nm; S.wantShip = ''; save(); chime(); drawStatus(); const then = SHIPPICK.then; closeToy(); const line = `You paint the name on the hull: ${nm}.`; if (then) then(line); else say(line); }
+  finally { SHIPPICK.busy = false; } }
+/* =====================================================================
    THE BATTLE ROOM: a live battle with a classmate (version 112).  [Source: Marc, 29 November, decision 1: live battles go, the practice deck first; 1 minute to choose;
    a child who leaves: the computer flies their ship; a live battle uses one battle from the same count. Decision 3: in class, "Cadet Mia (Swift Comet)".]
    Only with the server (0.4.0 or later). The server keeps the room, the invites, the order of the moves, the clock and the count; the battle itself runs in the
@@ -5897,11 +5948,10 @@ function shipReport() {
     <p class="story">A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up.</p>
     <p class="note">Yours is the only ship that can be fixed. Five parts are missing. Mission Control gives you each one when your crew is ready for the flight to Voltara.</p>
     <ul class="parts">${PART_SKILL.map(([n, k]) => `<li><b>${n}</b><span class="bad">MISSING</span><span class="note">${k}</span></li>`).join('')}</ul>
-    <form class="field name" id="nameform"><label for="shipname">What is your ship called?</label><input id="shipname" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Name my ship</button><button class="btn quiet" type="button" id="later">Later</button></form><div class="msg" id="msg" role="status"></div>`);
-  const done = nm => { if (nm && NET.on) { closeToy(); save(); return netName(nm, t => say(t + ' Welcome to your journey, cadet. The universe awaits.')); } if (nm) S.ship = nm; closeToy(); save(); say(`${nm ? 'You paint ' + nm + ' on the hull. ' : ''}Welcome to your journey, cadet. The universe awaits.`); };
-  $('nameform').addEventListener('submit', e => { e.preventDefault(); const raw = $('shipname').value, nm = raw.replace(/[^a-zA-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12).replace(/\b\w/g, c => c.toUpperCase());
-    if (rude(raw, true) || rude(nm, true)) { $('shipname').value = ''; $('msg').className = 'msg bad'; $('msg').textContent = 'The paint will not stick. Pick a kind name.'; beep(140, .2, 'square'); return; } done(nm); });
-  $('later').onclick = () => done('');
+    <div class="field">${S.ship ? '' : '<button class="btn" type="button" id="pickname">Pick a name for my ship</button>'}<button class="btn${S.ship ? '' : ' quiet'}" type="button" id="later">${S.ship ? 'OK' : 'Later'}</button></div><div class="msg" id="msg" role="status"></div>`);      /* [v112] names from the list: the picker, no typing (Marc, 29 November, decision 3) */
+  const welcome = line => say(`${line ? line + ' ' : ''}Welcome to your journey, cadet. The universe awaits.`);
+  if ($('pickname')) $('pickname').onclick = () => shipPicker('report', '', null, welcome);
+  $('later').onclick = () => { closeToy(); save(); welcome(''); };
 }
 function earth(X, Y, R, sick) {
   cx.globalCompositeOperation = 'lighter'; const gl = cx.createRadialGradient(X, Y, R * .92, X, Y, R * 1.35); gl.addColorStop(0, sick ? 'rgba(200,170,120,.5)' : 'rgba(120,180,255,.6)'); gl.addColorStop(1, 'rgba(120,180,255,0)'); cx.fillStyle = gl; circ(X, Y, R * 1.35); cx.fill(); cx.globalCompositeOperation = 'source-over';

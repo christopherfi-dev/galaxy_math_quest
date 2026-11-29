@@ -36,16 +36,18 @@ const GOOD_CMD = ['push it', 'push crate', 'look at glass', 'use wrench on hatch
   if (said.rude.length) bad.push('words in the game\'s own text that the check refuses: ' + said.rude.join(' | ')); console.log(`${said.n} different words from the game's own text checked, ${said.rude.length} refused.`);
   const shownAnywhere = async word => p.evaluate(w => document.body.innerText.toLowerCase().includes(w) || ($('cmd').value || '').toLowerCase().includes(w), word);
   const last = () => p.evaluate(() => lines[lines.length - 1].text || ''), echo = () => p.evaluate(() => { const y = lines.filter(l => l.you); return y.length ? y[y.length - 1].you : ''; });
-  // 2. the ship-name box at the start
-  await p.evaluate(() => { skipIntro(); S.ship = ''; save(); shipReport(); }); await p.waitForTimeout(300); const hasForm = await p.locator('#shipname').count();
-  if (!hasForm) bad.push('could not reach the ship-name box');
-  else { for (const nm of ['Poop', 'sh1t', 'F U C K', 'Sh It', 'Butt Head']) { await p.fill('#shipname', nm); await p.click('#nameform button[type=submit]'); await p.waitForTimeout(120); const st = await p.evaluate(() => ({ ship: S.ship, msg: $('msg') ? $('msg').textContent : '', box: $('shipname') ? $('shipname').value : 'gone' })); if (st.ship || !/kind name/.test(st.msg) || st.box) bad.push(`the name box took "${nm}": ` + JSON.stringify(st)); }
-    await p.fill('#shipname', 'star comet'); await p.click('#nameform button[type=submit]'); await p.waitForTimeout(200); if ((await p.evaluate(() => S.ship)) !== 'Star Comet') bad.push('the name box refused a good name'); }
+  // 2. the ship's name at the start: [v112] picked from the list, no typing (Marc, 29 November, decision 3): every name offered passes the check
+  await p.evaluate(() => { skipIntro(); S.ship = ''; save(); shipReport(); }); await p.waitForTimeout(300);
+  if (!(await p.locator('#pickname').count())) bad.push('could not reach "Pick a name for my ship"');
+  else { await p.click('#pickname'); await p.waitForTimeout(300); const names = []; for (let k = 0; k < 20; k++) { names.push(...await p.evaluate(() => SHIPPICK.offers)); await p.click('#shipmore'); await p.waitForTimeout(60); }
+    const bads = await p.evaluate(ns => ns.filter(n => rude(n, true)), names); if (bads.length) bad.push('the picker offered names the check refuses: ' + bads.join(', '));
+    await p.click('#toy [data-ship="0"]'); await p.waitForTimeout(200); }
+  const named = await p.evaluate(() => S.ship); if (!named) bad.push('the picker did not paint a name');
   // 3. typed commands on the station
   const say = async t => { await p.fill('#cmd', t); await p.press('#cmd', 'Enter'); await p.waitForTimeout(250); };
   await p.evaluate(() => { skipIntro(); S.mode = 'station'; closeToy(); }); await p.waitForTimeout(200);
-  for (const t of ['name ship poop', 'name ship Sh1t', 'name ship f u c k', 'name ship butt head', 'name ship sh it']) { await say(t); const st = await p.evaluate(() => S.ship); if (st !== 'Star Comet') bad.push(`"${t}" changed the ship name to ${st}`); if (!/Kind words only|kind name/.test(await last())) bad.push(`"${t}" got: ${await last()}`); }
-  await say('name ship Blue Comet'); if ((await p.evaluate(() => S.ship)) !== 'Blue Comet') bad.push('a good name was refused: ' + await last()); if (!/^name ship( …| blue| comet)+$/.test(await echo())) bad.push('the echo of a naming command should hold only known words: ' + await echo());
+  for (const t of ['name ship poop', 'name ship Sh1t', 'name ship f u c k', 'name ship butt head', 'name ship sh it']) { await say(t); const st = await p.evaluate(() => S.ship); if (st !== named) bad.push(`"${t}" changed the ship name to ${st}`); if (!/Kind words only|kind name/.test(await last())) bad.push(`"${t}" got: ${await last()}`); }
+  await say('name ship swift comet'); if ((await p.evaluate(() => S.ship)) !== 'Swift Comet') bad.push('a good name was refused: ' + await last()); if (!/^name ship( …| swift| comet)+$/.test(await echo())) bad.push('the echo of a naming command should hold only known words: ' + await echo());
   for (const t of ['fuck', 'you are stupid', 'look shit', 'push poop crate', 'a s s']) { await say(t); const e = await echo(), l = await last(); if (e !== '…' || !/Kind words only/.test(l)) bad.push(`"${t}" was echoed as "${e}" and answered "${l}"`); for (const w of t.split(' ').filter(x => x.length > 2 && !['look', 'push', 'crate', 'you', 'are'].includes(x))) if (await shownAnywhere(w)) bad.push(`the word "${w}" is on the screen after typing "${t}"`); }
   await say('push xyzzy crate'); if ((await echo()) !== 'push … crate') bad.push('an unknown word should show as …: ' + await echo());
   await say('zzgrk blorp'); if ((await echo()) !== '…') bad.push('unknown words should show as one …: ' + await echo());
