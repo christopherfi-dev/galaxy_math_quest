@@ -199,3 +199,9 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - **Battle thread, 29 November:** `battle_own_test.js`: the start screen shows no deck card (only the five ship parts, and the Spy row when there is more than one Spy); "Look at my deck" opens the deck on its own screen and Back closes it; in the battle only the hand of 5, no list of the deck.
 - **Test folder zip at version 108 (29 November, the server thread):** rebuilt with the class link's 108 and the battle thread's newest battle piece. `server_zip_test.js` now plays every try of step 8 (8.1 to 8.6) on the game in the zip, as `READ_ME_FIRST.md` words them for the wired game: the box "Your game is open on another iPad" and Bring it here; the ship name; Log out from the box; Clear game and Bring this back; the lock and New secret number. All 16 server checks pass (the 14 `server_*`, plus `world_server_test.js` and `world_online_test.js`).
 - **Battle thread, 29 November:** `battle_engine_test.js` checks Marc's "played cards go to the bottom of the deck" on 400 battles with 15-card decks, every round.
+
+## The standards tracker (the standards thread, 29 November)
+
+| File | What it checks |
+|---|---|
+| `standards_tracker_check.py` | The tracker (`proposals/GMQ_Tracker_v1_2026-11-29.csv`): every row's code name is found in the game, the Algora page or its design note; every test it names exists; every Grade 3 code is one of the 25. It prints how many live, test-page and planned rows each standard has. Run `standards_tracker_build.py` first after changing a row. |
