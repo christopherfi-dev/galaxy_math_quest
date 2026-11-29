@@ -249,6 +249,42 @@ Your tests came as 2730 × 1536 PNG; batch 1 came as 1344 × 756 JPEG, a quarter
 - **So:** save each picture on its own with Gemini's download button, then zip them yourself (section 6).
 - **What 1344 means:** fine on phones and iPads at 1×; on iPads at 2× the picture is stretched by about a third, so the outlines are a little soft. Usable. Batch 1 does not need to be made again for this. (If you still have batch 1 open in Gemini, downloading R11 and R15 dark one at a time would give the full size.)
 
+## 6d. Batch 2: the redo list (9 pictures, about 15 minutes)
+
+Checked by this thread on 29 November. The rest of batch 2 is kept; section 8 of `GMQ_Painted_Rooms_v1_2026-11-28.md` says why for each.
+Before each one, **attach the picture named**, then paste the line. Save it with the same code (the new one replaces the old).
+
+1. **R05 Greenhouse, dark** (attach `R05-dark`). The plants must change when watered, so they come as cut-outs (C5).
+```
+Try again. Keep everything exactly the same, but the three plant beds hold only dark soil, with no plants at all, and take away the flower pots and the hose on the floor. Change nothing else. No text, letters or numbers.
+```
+2. **R05 Greenhouse, lit:** straight after, paste the Lit line (section 4).
+3. **R13 Sick Bay, dark** (attach `R13-dark`). The child takes the first-aid kit, so it is a cut-out and the cupboard must be empty.
+```
+Try again. Keep everything exactly the same, but the open wall cupboard has empty shelves: no first-aid box, no bottles, nothing inside. Change nothing else. No text, letters or numbers.
+```
+4. **R13 Sick Bay, lit:** straight after, paste the Lit line.
+5. **R08 Engine Room, lit** (attach `R08-dark`): paste the Lit line.
+6. **R01 Observatory, lit, door open** (attach `R01-lit`). The power opens the sealed door in the story.
+```
+Try again. Keep everything exactly the same, but the striped door in the right wall now stands wide open, showing a dim room with radio equipment beyond. Change nothing else. No text, letters or numbers.
+```
+7. **R02 Listening Room, lit, door open** (attach `R02-lit`).
+```
+Try again. Keep everything exactly the same, but the striped door in the left wall now stands wide open, showing a dim round room under a glass dome of stars beyond. Change nothing else. No text, letters or numbers.
+```
+8. **R14 Food Storage, lit, door open** (attach `R14-lit`).
+```
+Try again. Keep everything exactly the same, but the striped cargo door in the right wall now stands wide open, showing a dim docking bay beyond. Change nothing else. No text, letters or numbers.
+```
+9. **C4b The Supply Chief with her walking stick** (attach `C4`). She walks with the child once she has the stick.
+```
+Draw this same woman again, on the same plain, flat, bright magenta background, four times, spread out and not touching: from the front, from the back, from the left side and from the right side, each time leaning on a wooden walking stick, with a white bandage round her left ankle above the boot. No clipboard. The same size as before. No shadows on the background. No text, letters or numbers.
+```
+
+**If a door will not open after two tries** (6 to 8), stop: the game can draw the open doorway itself. It looks a little flatter, but it works.
+**Still to make from before:** CV1 to CV8, C3b, C5, C6, C7, D3x, R15x (14 pictures). With the redo list: 23 pictures, about 40 minutes.
+
 ## 7. What to check in every room (the short list)
 
 1. The ways out are on the walls the box says.
