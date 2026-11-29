@@ -169,3 +169,33 @@ In the same hand-drawn cartoon style as the attached picture, draw an OUTDOOR sc
 *Check:* the cave mouth stands on the back line and is clearly enterable; the flat rock is empty (the cougar is a cut-out); the ground is open.
 
 **What I do with them:** check each against the rule above, draw its walk map, and put CT1 to CT3 on a test page with the cadet walking between them (that is step 5, early). If Gemini will not keep the horizon near 30%, the rule moves to fit what it does, not the other way round: every picture gets its own measured lines anyway.
+
+---
+
+## 9. Step 3: life in the scenes (29 November)
+
+**Try it:** https://christopherfi-dev.github.io/galaxy_math_quest/rooms/chronosia.html (a stand-in picture drawn by this thread, until Marc's Gemini screens come). The piece is `GMQLife`, between `GMQ LIFE: start` and `GMQ LIFE: end` in `docs/rooms/chronosia.html`. Pictures: `proposals/pictures_chronosia_painted_2026-11-29/life_*.webp`. All [Proposal].
+
+**What moves** (each screen lists its own; a screen's life is data, not new code):
+
+| Thing | Where | How | Why |
+|---|---|---|---|
+| **A bird** | the sky band only | one bird, now and then (every 15 to 30 seconds), crossing in about 12 seconds. **About one in three flies backwards:** it travels one way, tail first, wings beating backwards. | Marc's idea [Source: "Maybe it's flying backwards?"]; a quiet sign that time is wrong here |
+| **Striped clouds** | the sky | three clouds, drifting slowly, each striped like the sky | Chronosia's striped sky [Source] |
+| **Leaves that fall upwards** | under the side trees | two leaves a tree, rising from the ground to the branches, fading in and out | time running backwards, calm |
+| **A pendulum** | on a wall clock (here, above the door) | swings once a second | a clock world; the Tower Square's real clock gets one |
+| **A far Temporal Tortoise** | the far band, on the hills | creeps across, very slowly | your creature [Source], seen far off |
+| **Time wisps** | the walking ground | two, drifting gently; **tap one to catch it** [Built: catching wisps] | already part of Chronosia |
+
+**Rules the page keeps** (and `checks/rooms_life_test.js` checks):
+- **Nothing moving ever covers a thing a child must tap** (here, the door). Each moving thing keeps to its band, and a bird's path stays above the top of every tap box. The check samples every moving thing for 30 seconds, and sends 500 birds: none crosses the door. **It caught two faults while I built it:** the pendulum first hung into the door's tap area, and a low bird could fly across it. Both fixed.
+- **Few at once:** 12 moving things on this screen, most of them small.
+- **Calm and off:** a switch (on, calm, off). Calm moves only the clouds, slowly. **An iPad set to "Reduce Motion" starts in calm.** In the game, this would be one setting for the teacher or the child.
+- **Stops when hidden:** nothing moves while the page is out of sight.
+- **Moving things never block a tap:** none of them takes taps, except the wisps, which are meant to be caught.
+
+**Cost** (measured in Chromium; **not an iPad**): the page's own work is 0.1 ms a frame (slowest 0.3 ms); with the computer's CPU slowed four times, as a rough stand-in for an old iPad, 0.1 ms (slowest 1.1 ms), and frames stayed at 60 a second. Everything moves by `transform` only (the cheapest way a browser can move a thing). The real cost on an iPad is the drawing of the pictures themselves, which only an iPad can show.
+
+**Gemini's part:** the game draws these stand-ins today. In the prompt book (step 4), each becomes a cut-out on magenta: a bird with its wings up and down (two pictures in one sheet), a striped cloud, a leaf, the tortoise from four sides, a wall clock with its pendulum apart.
+
+**For the story thread:** whether the backwards bird is a clue to something (and what a child learns by noticing it) is the story's. Today it is only a sign that time is wrong here.

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chronosia Life Test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root { --bg: #0b1422; --panel: #132035; --ink: #e8eef8; --muted: #a9b9d0; --line: #33476a; --accent: #6db3ff; --accent-ink: #08121f;
+  --body: 'Andika', 'Trebuchet MS', sans-serif; --display: 'Chakra Petch', 'Trebuchet MS', sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--body); }
+body { display: flex; flex-direction: column; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+#top { padding: 6px 12px; font: 500 .95rem var(--display); color: var(--muted); } #top b { color: var(--ink); }
+#main { flex: 1; display: flex; min-height: 0; gap: 10px; padding: 0 10px 10px; } #main.tall { flex-direction: column; }
+#wrap { position: relative; flex: none; overflow: hidden; border-radius: 10px; background: #050a12; }
+#stage { position: absolute; left: 0; top: 0; width: 2000px; height: 1125px; transform-origin: 0 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+#bg { position: absolute; left: 0; top: 0; width: 2000px; height: 1125px; }
+.mv { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.wisp { pointer-events: auto; }
+#bar { position: absolute; left: 0; right: 0; bottom: 0; height: 125px; background: linear-gradient(rgba(5,10,18,0), rgba(5,10,18,.55)); border-top: 4px dashed rgba(109,179,255,.45);
+  font: 700 30px var(--display); color: rgba(232,238,248,.75); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; pointer-events: none; }
+#taps rect { fill: none; stroke: #ffe14d; stroke-width: 5; stroke-dasharray: 14 10; }
+#desk { flex: 1; min-width: 240px; min-height: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+#desk > * { flex-shrink: 0; }
+#say { font-size: 1.05rem; line-height: 1.45; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .85rem; color: var(--muted); }
+button { font: 700 .9rem var(--body); color: var(--ink); background: #1c2c46; border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; min-height: 40px; cursor: pointer; }
+button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+#note { font-size: .82rem; color: var(--muted); line-height: 1.4; margin-top: auto; }
+</style>
+</head>
+<body>
+<div id="top"><b>Chronosia: life in the scene</b> · a stand-in picture until Marc's Gemini screens come</div>
+<div id="main">
+  <div id="wrap"><div id="stage">
+    <img id="bg" alt="">
+    <svg id="taps" class="mv" width="2000" height="1125" viewBox="0 0 2000 1125" style="display:none"></svg>
+    <div id="bar">the game's bar goes here</div>
+  </div></div>
+  <div id="desk">
+    <div id="say">Watch the sky. A bird comes by now and then. Sometimes it flies backwards. The leaves under the trees fall upwards. Tap a glowing wisp to catch it.</div>
+    <div class="row">Life: <button data-life="on">on</button><button data-life="calm">calm (clouds only)</button><button data-life="off">off</button></div>
+    <div class="row"><button id="birdNow">Send a bird now</button><button id="showTaps">Show the tap areas</button></div>
+    <div class="row" id="count"></div>
+    <div id="note">A test page for step 3 of the Chronosia plan. The picture is a stand-in drawn by this thread. Every moving thing is drawn by the game today; Gemini's cut-outs replace them later (the bird, the clouds, the leaves, the tortoise). Nothing moving ever covers the door, the one thing here a child must tap. A phone or iPad set to "reduce motion" gets the calm setting.</div>
+  </div>
+</div>
+<script>
+/* GMQ LIFE: start */
+var GMQLife = (function () {
+  'use strict';
+  var W = 2000, H = 1125;
+  var webp = (function () { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })();
+  // A screen's life is data: what moves, and the boxes it must never cover. [Proposal]
+  var SCENE = {
+    bg: 'img/chrono_standin',
+    sky: [60, 300],                       // the bands from the outdoor camera rule (30% horizon)
+    far: [320, 360],                      // the far tortoise walks along this line
+    taps: [[1390, 270, 1510, 500, 'door']],   // must-tap boxes: nothing moving may cover them
+    leafTrees: [[120, 420, 690], [1880, 430, 710]],   // x, canopy y, ground y
+    pendulum: [1450, 140],                // a little clock on the wall above the door (it swings clear of the door: the check found the first place too low)
+    wispBand: [560, 960]
+  };
+  var els = {}, view = { scale: 1 }, mode = 'on', items = [], workTimes = [], frameTimes = [], caught = 0;
+  var rnd = Math.random;
+
+  function el(svg, w, h, cls) {
+    var d = document.createElement('div'); d.className = 'mv ' + (cls || '');
+    d.style.width = w + 'px'; d.style.height = h + 'px'; d.innerHTML = svg; els.stage.insertBefore(d, els.bar); return d;
+  }
+  function place(d, x, y, sx, r, o) {
+    d.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (sx === -1 ? ' scaleX(-1)' : '') + (r ? ' rotate(' + r.toFixed(1) + 'deg)' : '');
+    if (o != null) d.style.opacity = o.toFixed(2);
+  }
+  // ---- the things (drawn by the game now; Gemini cut-outs later) ----
+  var BIRD = ['<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 22 Q22 4 40 20 Q58 4 76 22" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>',
+              '<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 14 Q22 34 40 20 Q58 34 76 14" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>'];
+  function cloudSVG(w) {
+    var c = ['#fff7ee', '#ffe3ea', '#efe4ff'];
+    return '<svg viewBox="0 0 220 90" width="' + w + '" height="' + (w * 90 / 220) + '"><defs><clipPath id="cc' + w + '"><path d="M20 80 Q0 80 8 60 Q4 36 34 38 Q44 10 80 18 Q104 0 130 20 Q170 10 178 40 Q216 40 210 66 Q214 82 190 82Z"/></clipPath></defs>' +
+      '<g clip-path="url(#cc' + w + ')"><rect width="220" height="30" fill="' + c[0] + '"/><rect y="30" width="220" height="28" fill="' + c[1] + '"/><rect y="58" width="220" height="40" fill="' + c[2] + '"/></g></svg>';
+  }
+  var LEAF = '<svg viewBox="0 0 30 20" width="30" height="20"><path d="M2 10 Q15 -4 28 10 Q15 24 2 10Z" fill="#d9a03a" stroke="#7a5418" stroke-width="2"/></svg>';
+  var TORT = '<svg viewBox="0 0 60 34" width="60" height="34"><ellipse cx="30" cy="20" rx="20" ry="13" fill="#7a8a5a" stroke="#3d4a2a" stroke-width="3"/><circle cx="30" cy="20" r="6" fill="none" stroke="#3d4a2a" stroke-width="2"/><circle cx="53" cy="22" r="6" fill="#9aa870"/><rect x="14" y="29" width="6" height="5" fill="#9aa870"/><rect x="38" y="29" width="6" height="5" fill="#9aa870"/></svg>';
+  var PEND = '<svg viewBox="0 0 60 120" width="60" height="120"><line x1="30" y1="10" x2="30" y2="95" stroke="#6b4a1a" stroke-width="4"/><circle cx="30" cy="100" r="14" fill="#e8b84a" stroke="#6b4a1a" stroke-width="4"/></svg>';
+  var WISP = '<svg viewBox="0 0 60 60" width="60" height="60"><circle cx="30" cy="30" r="26" fill="rgba(160,255,230,.25)"/><circle cx="30" cy="30" r="12" fill="#c8fff0"/></svg>';
+
+  function build() {
+    items = [];
+    // clouds: three, slow, always (calm keeps them)
+    [[0, 70, 260, 9], [800, 150, 200, 7], [1500, 40, 300, 11]].forEach(function (c) {
+      items.push({ kind: 'cloud', d: el(cloudSVG(c[2]), c[2], c[2] * 90 / 220), x: c[0], y: c[1], w: c[2], v: c[3], calm: true });
+    });
+    // one bird, sent now and then
+    var bird = { kind: 'bird', d: el(BIRD[0], 80, 40), x: -200, y: 120, on: false, next: 2, f: 0 };
+    bird.d.style.display = 'none'; items.push(bird);
+    // the far tortoise
+    items.push({ kind: 'tort', d: el(TORT, 60, 34), x: 300, y: SCENE.far[0], v: 3 });
+    // leaves that fall upwards, two under each side tree
+    SCENE.leafTrees.forEach(function (t, k) { for (var i = 0; i < 2; i++) items.push({ kind: 'leaf', d: el(LEAF, 30, 20), tree: t, t: i * 0.5 + k * 0.25 }); });
+    // the pendulum
+    items.push({ kind: 'pend', d: el(PEND, 60, 120), x: SCENE.pendulum[0] - 30, y: SCENE.pendulum[1] });
+    // two wisps a child can catch
+    for (var i = 0; i < 2; i++) newWisp();
+  }
+  function newWisp() {
+    var w = { kind: 'wisp', d: el(WISP, 60, 60, 'wisp'), ph: rnd() * 6 };
+    do { w.x = 250 + rnd() * 1500; w.y = SCENE.wispBand[0] + rnd() * (SCENE.wispBand[1] - SCENE.wispBand[0] - 60); } while (hitsTap(w.x - 40, w.y - 40, 140, 140));
+    w.x0 = w.x; w.y0 = w.y;
+    w.d.addEventListener('click', function (e) { e.stopPropagation(); catchWisp(w); });
+    items.push(w);
+  }
+  function catchWisp(w) {
+    caught++; w.d.remove(); items.splice(items.indexOf(w), 1); drawCount();
+    els.say.textContent = 'You catch a time wisp. It hums in your hand.';
+    setTimeout(function () { if (mode === 'on') newWisp(); }, 4000);
+  }
+  function hitsTap(x, y, w, h) {
+    return SCENE.taps.some(function (b) { return x < b[2] && x + w > b[0] && y < b[3] && y + h > b[1]; });
+  }
+  function boxOf(it) {          // where a moving thing is now (for the never-cover check)
+    var r = it.d.getBoundingClientRect(), s = els.stage.getBoundingClientRect(), k = view.scale;
+    return [(r.left - s.left) / k, (r.top - s.top) / k, r.width / k, r.height / k];
+  }
+  function sendBird(back) {
+    var b = items.filter(function (i) { return i.kind === 'bird'; })[0];
+    b.on = true; b.back = back != null ? back : rnd() < 0.3;        // about one bird in three flies backwards
+    b.dir = rnd() < 0.5 ? 1 : -1; b.x = b.dir > 0 ? -100 : W + 20;
+    var top = Math.min.apply(null, [SCENE.sky[1]].concat(SCENE.taps.map(function (t) { return t[1]; }))) - 50;   // a bird's whole path stays above every tap box
+    b.y = SCENE.sky[0] + rnd() * Math.max(0, top - SCENE.sky[0]);
+    b.d.style.display = '';
+  }
+
+  var last = 0;
+  function tick(now) {
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    if (document.hidden || mode === 'off') { requestAnimationFrame(tick); return; }
+    var w0 = performance.now(), t = now / 1000;
+    items.forEach(function (it) {
+      if (mode === 'calm' && !it.calm) { if (it.d.style.visibility !== 'hidden') it.d.style.visibility = 'hidden'; return; }
+      if (it.d.style.visibility === 'hidden') it.d.style.visibility = '';
+      if (it.kind === 'cloud') { it.x += it.v * dt * (mode === 'calm' ? 0.6 : 1); if (it.x > W) it.x = -it.w; place(it.d, it.x, it.y); }
+      else if (it.kind === 'bird') {
+        if (!it.on) { it.next -= dt; if (it.next <= 0) { sendBird(); it.next = 15 + rnd() * 15; } return; }
+        it.x += it.dir * 170 * dt; it.f += dt;
+        var flap = Math.floor(it.f * (it.back ? 5 : 7)) % 2;
+        if (flap !== it.flap) { it.flap = flap; it.d.innerHTML = BIRD[it.back ? 1 - flap : flap]; }
+        // flying backwards: it travels one way and faces the other, tail first
+        var face = it.back ? -it.dir : it.dir;
+        place(it.d, it.x, it.y + Math.sin(it.f * 3) * 6, face > 0 ? 1 : -1);
+        if (it.x < -220 || it.x > W + 220) { it.on = false; it.d.style.display = 'none'; }
+      }
+      else if (it.kind === 'tort') { it.x += it.v * dt; if (it.x > W) it.x = -60; place(it.d, it.x, it.y); }
+      else if (it.kind === 'leaf') {
+        it.t += dt / 7; if (it.t > 1) it.t -= 1;
+        var tr = it.tree, p = it.t, y = tr[2] - (tr[2] - tr[1]) * p;      // from the ground up to the branches: time running backwards
+        var x = tr[0] + Math.sin(p * 9 + tr[0]) * 40;
+        place(it.d, x, y, 1, Math.sin(p * 12) * 40, Math.min(1, Math.min(p, 1 - p) * 6));
+      }
+      else if (it.kind === 'pend') { place(it.d, it.x, it.y, 1, Math.sin(t * Math.PI) * 18); it.d.style.transformOrigin = '30px 10px'; }
+      else if (it.kind === 'wisp') { place(it.d, it.x0 + Math.sin(t * 0.7 + it.ph) * 30, it.y0 + Math.cos(t * 0.9 + it.ph) * 18); }
+    });
+    workTimes.push(performance.now() - w0); frameTimes.push(dt * 1000);
+    if (workTimes.length > 3000) { workTimes.shift(); frameTimes.shift(); }
+    requestAnimationFrame(tick);
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll('[data-life]').forEach(function (b) { b.classList.toggle('on', b.dataset.life === m); });
+    items.forEach(function (it) { it.d.style.visibility = m === 'off' || (m === 'calm' && !it.calm) ? 'hidden' : ''; });
+    drawCount();
+  }
+  function drawCount() {
+    var moving = items.filter(function (i) { return i.d.style.visibility !== 'hidden' && i.d.style.display !== 'none'; }).length;
+    els.count.textContent = 'Moving now: ' + moving + ' things. Wisps caught: ' + caught + '.';
+  }
+  function layout() {
+    var vw = window.innerWidth, vh = window.innerHeight - els.top.offsetHeight - 10, tall = vw < vh * 1.15;
+    els.main.classList.toggle('tall', tall);
+    var w = Math.floor(tall ? Math.min(vw - 20, vh * 0.62 * 16 / 9) : Math.min(vw - 30 - Math.max(240, Math.min(320, vw * 0.22)), vh * 16 / 9));
+    view.scale = w / W; els.wrap.style.width = w + 'px'; els.wrap.style.height = Math.round(w * H / W) + 'px';
+    els.stage.style.transform = 'scale(' + view.scale + ')';
+    var big = view.scale * (window.devicePixelRatio || 1) > 0.62;
+    els.bg.src = SCENE.bg + '_' + (big ? 2360 : 1180) + (webp ? '.webp' : '.jpg');
+  }
+  function init() {
+    ['stage', 'wrap', 'main', 'top', 'bar', 'bg', 'say', 'count', 'taps'].forEach(function (id) { els[id] = document.getElementById(id); });
+    layout(); build();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setMode(reduce ? 'calm' : 'on');
+    document.querySelectorAll('[data-life]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.life); }); });
+    document.getElementById('birdNow').addEventListener('click', function () { sendBird(); drawCount(); });
+    document.getElementById('showTaps').addEventListener('click', function () {
+      els.taps.innerHTML = SCENE.taps.map(function (b) { return '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + (b[2] - b[0]) + '" height="' + (b[3] - b[1]) + '"/>'; }).join('');
+      els.taps.style.display = els.taps.style.display === 'none' ? '' : 'none';
+    });
+    document.getElementById('stage').addEventListener('click', function (e) {
+      var r = els.stage.getBoundingClientRect(), x = (e.clientX - r.left) / view.scale, y = (e.clientY - r.top) / view.scale;
+      if (SCENE.taps.some(function (b) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]; })) els.say.textContent = 'The door. (In the game, the cadet walks there and goes in.)';
+    });
+    window.addEventListener('resize', layout);
+    setInterval(drawCount, 1000);
+    requestAnimationFrame(tick);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  return { SCENE: SCENE, get items() { return items; }, boxOf: boxOf, hitsTap: hitsTap, sendBird: sendBird, setMode: setMode,
+    workTimes: workTimes, frameTimes: frameTimes, get caught() { return caught; } };
+})();
+/* GMQ LIFE: end */
+</script>
+</body>
+</html>
