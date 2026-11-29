@@ -116,3 +116,18 @@ Seven pictures from the main thread's list. The 9-point check is in the style gu
 | R06 slippers, R12 pipe at the front right | **no redo** | small; nothing depends on them |
 
 **Walk maps:** not drawn yet for batch 2. I will draw them when Stardust is built, after the redos. They need about 20 to 30 minutes a room. Things to block: the telescope platform (R01), the central computer and desk (R03), the card table (R07), the galley table (R10), the bed (R13), the crates (R14).
+
+## 9. "The dark rooms don't look that dark?" Three options to see (29 November)
+
+[Source: Marc, 29 November: "The dark rooms don't look that dark? ... an extra secret that you can see once the lights come on? ... Or does it look different in actual game?"] All three are **[Proposal]**. Try them on the test page: the **test switches** in the side panel, and "Lights on/off (anywhere)". Pictures: `proposals/pictures_painted_rooms_2026-11-28/dark_options/`.
+
+| Option | What the child sees | Cost to build in Stardust | Cost on the page (measured, Chromium) |
+|---|---|---|---|
+| **A0, as painted** (now) | Gemini's dark picture; everything can be seen | nothing | nothing |
+| **A1 darker / A2 darkest** | the game darkens the room further (A1 42%, A2 62%), except the lamps' warm cones and a soft glow round the cadet. Things far from a lamp are hard to see until the cadet walks near. Dim, never black. | per room: mark where the lamps are (about 5 minutes); no new pictures | one small picture (500 × 281) redrawn when the cadet moves: 0.1 ms each time (slowest 3.9 ms, once); frames stayed at 60 a second |
+| **B, seen only in the light** (placeholder: boot prints across the Entry Hall floor, leading to the right-hand doorway) | the prints fade in when the power comes on. Tap them, and the game says what they are | per thing: drawn by the game on the floor or a wall, in the room's perspective, about 15 to 30 minutes; or one extra Gemini picture | nothing measurable: it fades with the lights |
+| **C, seen only in the dark** (placeholder: glowing arrows on the Hangar floor pointing at a wheel block, and a glowing handprint on the back wall) | the glow paint shows only with the lights off, so a child has a reason to switch them off again. With A on, it also lights up the dark around it | the same as B | the same as B |
+
+**What I would pick:** **A1 with B and C.** A1 gives the dark a reason to matter (walk near to see) without hiding the way. A2 hides small things well (the robot nearly vanishes), but a child might miss things to tap. B and C are cheap and give the light switch a purpose both ways, as on the KIS Station.
+
+**Watch:** A changes how hard secrets are to find, so it changes the story thread's secrets. Which secrets go where is the story thread's, after Marc picks. Not seen on an iPad: the darkening is a plain picture laid on top (no filters), so it should be cheap there too, but only an iPad can say.

@@ -152,6 +152,26 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
   for (const [tag, vp] of sizes) meas[tag] = await play(vp, tag, { shots: true });
   console.log('\nMEASURES (Chromium on Linux, not an iPad):');
   for (const k in meas) { const m = meas[k]; console.log(`  ${k}: first load ${(m.loadBytes / 1024).toFixed(0)} KB; JS heap ${m.heapMB.toFixed(1)} MB; frame while walking: median ${m.med.toFixed(1)} ms, 95th ${m.p95.toFixed(1)} ms (${m.n} frames); the page's own work in a frame: median ${m.work[Math.floor(m.work.length/2)].toFixed(2)} ms, slowest ${m.work[m.work.length-1].toFixed(2)} ms`); }
+  // the dark: options A, B and C (switches on the page)
+  {
+    const p = await browser.newPage({ viewport: { width: 1180, height: 745 } });
+    await p.goto(URL + '?seed=7'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(600);
+    const op = () => p.evaluate(() => getComputedStyle(document.getElementById('dark')).opacity);
+    ok((await op()) === '0', 'dark A0 (as painted): no extra darkness');
+    await p.click('#tests [data-a="a2"]'); await p.waitForTimeout(1600);
+    ok((await op()) === '1', 'dark A2: the darkness layer is on in a dark room');
+    await p.click('#lightsBtn'); await p.waitForTimeout(1600);
+    ok((await op()) === '0', 'dark A2: the darkness lifts when the lights come on');
+    const vis = (sel) => p.evaluate((sel) => { const e = document.querySelector(sel); return e ? +getComputedStyle(e).opacity : -1; }, sel);
+    ok((await vis('[data-room="entry"] .onlyLit')) === 1 && (await vis('[data-room="hangar"] .onlyDark')) === 0, 'B shows with the lights on; C hides');
+    await p.click('#lightsBtn'); await p.waitForTimeout(1600);
+    ok((await vis('[data-room="entry"] .onlyLit')) === 0 && (await vis('[data-room="hangar"] .onlyDark')) === 1, 'B hides in the dark; C glows');
+    await p.click('#tests [data-t="showC"]');
+    ok(await p.evaluate(() => document.getElementById('stage').classList.contains('noC')), 'the C switch turns the glow paint off');
+    await p.reload(); await p.waitForTimeout(600);
+    ok(await p.evaluate(() => GMQRooms.state.darkOpt === 'a2' && GMQRooms.state.showC === false), 'the switches are remembered after reopening');
+    await p.close();
+  }
   // a 2x screen picks the big pictures
   {
     const ctx = await browser.newContext({ viewport: { width: 1180, height: 745 }, deviceScaleFactor: 2 });
