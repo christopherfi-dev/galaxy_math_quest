@@ -138,10 +138,11 @@ Open the Desk (`/gmq-test/teacher.html`), log in, and open your class.
 - After the log-in, the top of the screen says "Flying as Mia", with **Log out**.
 - Then the story opens: "Earth Needs Your Help!", 7 short screens, with **Next**, **Read to me** and **Skip**.
 - Then the child stands in the **Arrival Dock** of the station, at the start of the game.
-- **Where the battle room is:** written here when game 112 is final. (In 110 and 111 the Launch Bay door stays locked until the ship's Navigation part is fitted, so a new cadet cannot walk in. The builder is making the battle room reachable from the start.)
+- **Where the battle room is (game 112)** [the builder's words; checked here when 112 is final]: walk north to the **Launch Bay** (north of the Navigation Bay, which is right of the Arrival Dock). Tap the **training screen**. Tap **Battle a classmate**. Typing `battle` also walks the child there.
+  - In 112 the Launch Bay door is open from the start. (In 110 and 111 it stayed locked until the ship's Navigation part was fitted.) Launching the ship still needs all five parts.
 
 ### If you chose option 2 (battles only), say:
-"Today on the server we only battle. Your quests stay on the class link. On the server you will see the story again from the start: press **Skip**. Then go to the battle room. Your class link game is safe. Nothing there changes."
+"Today on the server we only battle. Your quests stay on the class link. On the server you will see the story again from the start: press **Skip**. Walk to the Launch Bay, tap the training screen, then **Battle a classmate**. Your class link game is safe. Nothing there changes."
 
 ### If you chose option 1 (a fresh start), say:
 "From today we play on the server. Your game starts again at the beginning, on the station. Your old game is still on the class link, but from now on we use this one. Your game will follow you to any iPad."
@@ -183,7 +184,7 @@ Use two iPads (or an iPad and a phone). Made-up names only.
 2. On iPad 2, log in as **Orbit**.
 3. Check the version: the small words at the end of the row of buttons marked "More" say **Sketch version 112**. If they show an older number, reload the page.
 4. Both: pick a ship name from the three offered.
-5. Both: open the battle room (where: see section 3).
+5. Both: walk to the Launch Bay, tap the training screen, then **Battle a classmate** (or type `battle`).
 6. On iPad 1, press **Invite** beside Orbit. On iPad 2, press **Yes**.
 7. Play to the end. Both iPads should show the same winner.
 8. On the Desk, press Refresh. The "Live battles" list shows it.
