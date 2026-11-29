@@ -150,7 +150,7 @@ function fight(b) {
   if (typeof GMQBattleOwn === 'undefined') { $('battlemsg').textContent = 'The battle is missing from this folder.'; return; }
   BATTLE = b; var refused = null; $('resume').hidden = true;
   GMQBattleOwn.open({ accept: function () { call({ action: 'battle_accept', battle: b.battle }).then(function (r) { if (!r.ok) { refused = r.error; GMQBattleOwn.close(); } }); } },
-    { cards: b.you.deck.concat(b.you.parts || []), seed: b.seed, upgrades: 'card', back: 'Back to the test page',
+    { cards: b.you.deck.concat(b.you.parts || []), seed: b.seed, back: 'Back to the test page',
       rival: { name: b.rival.name, cards: b.rival.deck.concat(b.rival.parts || []), kind: b.kind, rule: b.rule, stake: { mine: b.you.stake, theirs: b.rival.stake }, battle: b.battle, seed: b.seed, minutes: b.minutes } },     /* rule: 'swap' or 'away-safe' (the battle's words do not use it yet) */
     function (res) {
       if (refused) { $('battlemsg').textContent = refused; BATTLE = null; return drawRivals(); }

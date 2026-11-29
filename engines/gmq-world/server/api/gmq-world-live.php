@@ -11,7 +11,7 @@
      iPads let the computer make that one choice (the computer rolls dice, so the two iPads must do it at the same step).
    - Away: a seat that has not polled for 20 seconds, or that left. Its choices time out at once, so the other child never waits a minute each.
    - Out of step: two iPads that report different seats or rounds for one step. The battle stops and does not count: both get their battle back.
-   - The end: both iPads report the winner. The same: over. Different: disputed (the Desk shows it). One iPad only, the other away a minute: that one.
+   - The end: both iPads report the winner (0, 1, or -1 for a tie). The same: over. Different: disputed (the Desk shows it). One iPad only, the other away a minute: that one.
    - Nothing is at stake: the practice deck, always friendly. Not finished in 30 minutes: unfinished.
    Files: data/live/CLASS/room.json (who is here, invites), data/live/CLASS/b-ID.json (one battle), data/live/CLASS/log-YYYY-MM.jsonl (the Desk). */
 
@@ -183,7 +183,7 @@ function liveAction(string $action, array $in, string $code, string $id, array $
     }
     if ($action === 'live_end') {
         $r = is_array($in['result'] ?? null) ? $in['result'] : []; $win = $r['winner'] ?? null;
-        if (!in_array($win, [0, 1, null], true)) fail('A winner is 0, 1 or nobody (null).');
+        if (!in_array($win, [0, 1, -1, null], true)) fail('A winner is 0, 1, -1 for a tie, or null when it is not known.');      // [battle thread, 29 November] a tie is a tie (Marc's rule)
         $rec = $r['rec'] ?? null; if ($rec !== null) { $j = jencode($rec); if ($j === false || strlen($j) > 300000) $rec = null; }
         out(liveGet($code, $id, $bid, true, static function (array &$b, int $seat) use ($code, $win, $r, $rec, $now) {
             $b['seen'][$seat] = $now;
