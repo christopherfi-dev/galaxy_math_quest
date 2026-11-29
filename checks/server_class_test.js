@@ -33,7 +33,7 @@ function client(label) { let cookie = ''; return async body => {
   return { status: r.status, j }; }; }
 
 /* Made-up names only. Letters only, as the server keeps them. */
-const SHIPS = ['Red Kite', 'Blue Fox', 'Sun Moth', 'Iron Owl', 'Gold Bee', 'Sky Whale', 'Mint Rover', 'Star Seed', 'Dust Hawk', 'Moon Crab', 'Ice Lark', 'Fern Ray', 'Tin Wolf', 'Opal Jet'];   /* made-up ship names; none holds a cadet's name */
+const SHIPS = ['Swift Falcon', 'Kind Fox', 'Calm Moon', 'Wise Owl', 'Glad Lark', 'Keen Hawk', 'Quick Wren', 'Proud Lion', 'Warm Halo', 'Bold Heron', 'Lucky Otter', 'Merry Finch', 'Tin Wolf', 'Opal Jet'];   /* [server 0.4] the first 12 are on the ship name list; the last two are not, so those two cadets end with no ship name */
 const NAMES = ['Nova', 'Orbit', 'Pixel', 'Comet', 'Zephyr', 'Quill', 'Juno', 'Rocket', 'Vega', 'Astra', 'Bolt', 'Cosmo', 'Lumen', 'Tycho'];
 const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446, choice: 728 };
 const pad = 'x'.repeat(18000);                     /* a late game is a few thousand characters; this one is bigger, to be safe */
@@ -61,7 +61,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const jobs = [];
       jobs.push((async () => { for (let lv = 1; lv <= 25; lv++) { const x = await k.B({ action: 'save', state: game(k.name, lv) }); if (x.status === 401) wrongLogout++; ok(x.j.ok, `${k.name}: save ${lv} is kept`, x.status + ' ' + x.j.error); await sleep(20 + (i * 7) % 40); } })());
       jobs.push((async () => { for (const t of Object.keys(CODES)) { const x = await k.A({ action: 'code', task: t, code: String(CODES[t]) });     /* the other iPad: a different log in, writing the same cadet's file */ if (x.status === 401) wrongLogout++; ok(x.j.right === true, `${k.name}: the code for ${t} passes`, x.status + ' ' + x.j.error); await sleep(35); } })());
-      jobs.push((async () => { await sleep(60); const x = await k.B({ action: 'name', ship: SHIPS[i] }); if (x.status === 401) wrongLogout++; ok(x.j.ok, `${k.name}: asks for a ship name`, x.status); })());
+      jobs.push((async () => { await sleep(60); const x = await k.B({ action: 'name', ship: SHIPS[i] }); if (x.status === 401) wrongLogout++; ok(x.j.ok && (i < 12 ? x.j.status === 'ok' : x.j.status === 'refused' && x.j.offers.length === 3), `${k.name}: a ship name from the list is painted at once; one not on the list gets three to pick from`, x.j); })());
       jobs.push((async () => { for (let n = 0; n < 12; n++) { await sleep(25); const x = await k.A({ action: 'load' }); if (x.status === 401) wrongLogout++; } })());      /* iPad A opens the game while B is saving it */
       jobs.push((async () => { for (let n = 0; n < 6; n++) { await sleep(70); const x = await teacher({ action: 't_class', class: CODE }); ok(x.j.ok && (x.j.cadets || []).length === 14, 'the teacher\'s class view shows all 14 cadets while the class plays', x.status + ' ' + (x.j.cadets || []).length); } })());
       await Promise.all(jobs);
@@ -71,9 +71,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok(rows.length === 14, 'the teacher sees 14 cadets', rows.length);
     let lostCodes = 0, lostNames = 0, lostSaves = 0;
     for (const k of kids) { const row = rows.find(x => x.name === k.name) || {};
-      if ((row.codes_ok || []).length !== 5) lostCodes++; if (!row.ship || row.ship.wants !== SHIPS[kids.indexOf(k)]) lostNames++; if (!row.summary || row.summary.tasks !== 15) lostSaves++; }
+      if ((row.codes_ok || []).length !== 5) lostCodes++; if (!row.ship || row.ship.name !== (kids.indexOf(k) < 12 ? SHIPS[kids.indexOf(k)] : '')) lostNames++; if (!row.summary || row.summary.tasks !== 15) lostSaves++; }
     ok(lostCodes === 0, 'no passed real-life code is lost when a save lands at the same moment', lostCodes + ' of 14 cadets lost a code');
-    ok(lostNames === 0, 'no ship name request is lost when a save lands at the same moment', lostNames + ' of 14 cadets lost their name request');
+    ok(lostNames === 0, 'no ship name is lost when a save lands at the same moment', lostNames + ' of 14 cadets lost their ship name');
     ok(lostSaves === 0, 'the last save is the one kept', lostSaves + ' of 14 cadets');
 
     // ---- 3. the old iPad (A) wakes up and sends its old game
@@ -115,15 +115,14 @@ async function cardsPart(kids, teacher, CODE) {
   // off until the teacher turns it on
   ok((await kids[0].B({ action: 'board' })).j.off === true, 'the class card board is off until the teacher turns it on');
   ok((await kids[0].B({ action: 'rivals' })).status === 403, 'battles are off until the teacher turns them on');
-  // the teacher approves 12 of the 14 ship names; two cadets have none
-  for (const k of kids.slice(0, 12)) await teacher({ action: 't_name', class: CODE, id: k.name.toLowerCase(), ok: true });
-  ok((await teacher({ action: 't_set', class: CODE, board: true, battles: 'swap' })).j.ok, 'the teacher turns on the board and challenge battles');
+  // 12 of the 14 cadets have a ship name; two have none. This part checks the setting "ship name only" (for outside the class, later); the in-class default, "Cadet Mia (Swift Comet)", is checked at the end
+  ok((await teacher({ action: 't_set', class: CODE, board: true, battles: 'swap', show: 'ship' })).j.ok, 'the teacher turns on the board and challenge battles (classmates shown by ship name only)');
 
   // ---- the class card board
   const board = (await kids[0].B({ action: 'board' })).j; const bj = JSON.stringify(board);
   ok(board.ok && board.classmates === 13, 'the board counts 13 classmates (not the cadet who looks)', board.classmates);
   ok(NAMES.every(n => bj.indexOf(n) < 0), 'the board never shows a first name, only ship names', NAMES.filter(n => bj.indexOf(n) >= 0));
-  ok(bj.indexOf(SHIPS[12]) < 0 && bj.indexOf(SHIPS[13]) < 0, 'a ship name the teacher has not approved is not shown');
+  ok(bj.indexOf(SHIPS[12]) < 0 && bj.indexOf(SHIPS[13]) < 0, 'a name that is not on the list is never shown');
   const truth = {}; kids.slice(1).forEach(k => new Set(k.st.cards.map(c => c.n)).forEach(n => { truth[n] = (truth[n] || 0) + 1; }));
   ok(board.cards.length === Object.keys(truth).length && board.cards.every(c => c.found_by === truth[c.key]), 'the board counts each card once for each classmate who has it', board.cards.slice(0, 3));
 
@@ -242,6 +241,13 @@ async function cardsPart(kids, teacher, CODE) {
   await teacher({ action: 't_reset', class: CODE, id: gone.name.toLowerCase(), what: 'remove' });
   if (st.j.ok) { const e3 = await t3.B({ action: 'battle_end', battle: st.j.battle, result: 'won' }); ok(e3.j.ok && !e3.j.moved, 'the battle ends with nothing moved', e3.j); }
   const left = (await teacher({ action: 't_class', class: CODE })).j.cadets; ok(left.length === 13 && left.every(r => r.name), 'the removed cadet stays removed', left.map(r => r.name));
+  // [server 0.4] in class, the default: classmates are shown as "Cadet Mia (Swift Comet)" [Source: Marc, 29 November]; a cadet with no ship name as "Cadet Mia"
+  await teacher({ action: 't_set', class: CODE, show: 'cadet' }); const bc = JSON.stringify((await kids[0].B({ action: 'board' })).j), rc = (await kids[0].B({ action: 'rivals' })).j.rivals || [];
+  ok(bc.indexOf(`Cadet ${NAMES[1]} (${SHIPS[1]})`) >= 0, 'in class, the board shows "Cadet" and the first name, with the ship name', bc.slice(0, 300));
+  ok(rc.some(r => r.name === `Cadet ${NAMES[1]} (${SHIPS[1]})`) && rc.some(r => r.name === `Cadet ${NAMES[13]}`), 'in class, a classmate with no ship name can be battled too, shown as "Cadet" and the first name', rc.map(r => r.name));
+  const offer = (await kids[0].B({ action: 'ship_offer' })).j; offer.names = offer.names || []; ok(offer.ok && offer.names.length === 3 && offer.names.every(n => !SHIPS.slice(0, 12).includes(n)), 'three ship names are offered, never one a classmate flies', offer);
+  const took = await kids[13].B({ action: 'ship_pick', name: SHIPS[0] }); ok(took.status === 409 && took.j.offers.length === 3, 'a name a classmate flies cannot be picked: three others are offered', took.j);
+  const mine = await kids[13].B({ action: 'ship_pick', name: (offer.names[0] || '').toLowerCase().replace(' ', '') }); ok(mine.j.ok && mine.j.ship.name === offer.names[0], 'a name from the list is painted at once, however it is typed', mine.j);
   // nothing private is sent
   const everything = JSON.stringify([board, riv, (await kids[0].B({ action: 'load' })).j]); ok(everything.indexOf('pin_hash') < 0 && everything.indexOf('login') < 0 && everything.indexOf('ledger') < 0, 'no secret number, log in mark or ledger is ever sent to a cadet');
 }

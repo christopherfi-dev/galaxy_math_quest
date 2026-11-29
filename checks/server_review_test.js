@@ -28,7 +28,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore', env: Object.assign({}, process.env, { PHP_CLI_SERVER_WORKERS: '8' }) }); await sleep(1000);
   try {
     const T = client(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
-    await T({ action: 't_set', class: CODE, names: 'auto', battles: 'swap' });
+    await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', battles: 'swap' });
     const kid = async (name, pin) => { const c = client(); const j = await c({ action: 'join', class: CODE, name, pin: pin || '1357' }); c.j = j; return c; };
     // 1. {} stays {}
     const A = await kid('Nova'); let r = await A({ action: 'save', state: { mode: 'station', done: {}, skill: {}, c: { done: {}, prog: {} }, grid: { 0: 'a', 1: 'b' }, cards: [], log: [] } });
@@ -47,7 +47,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await T({ action: 't_set', class: CODE, allow: 'Porn, Fuk' }); ok((await kid('Porn', '2468')).j.ok && (await kid('Fuk', '2468')).j.ok, 'a real name the teacher allows can log in (Porn, Fuk)');
     ok((await T({ action: 't_class', class: CODE })).class.allow === 'Porn, Fuk', 'the Desk shows the names allowed');
     const SH = await kid('Pimchanok', '2468'); const said = async ship => JSON.parse((await SH({ action: 'name', ship })).text).status;      /* the server's own status, not the web status */
-    ok((await said('Siriporn')) !== 'refused' && (await said('Fucked Up')) === 'refused', 'ship names: Siriporn is allowed, a curse is not');
+    ok((await said('Fucked Up')) === 'refused' && (await said('Siriporn')) === 'refused' && (await said('glad  lark')) === 'ok', '[0.4] ship names: only a name from the list is painted (any case, any spaces); a curse never is');
     // odd input made by hand gets a plain answer, never an empty page
     for (const body of [{ action: 'save', state: { mode: {}, cards: [] }, caps: [{}] }, { action: 'code', task: 'calib', code: {} }]) { const x = await SH(body); ok(x.text.length > 0 && /"ok":false/.test(x.text), 'odd input gets a plain answer', [body, x.status, x.text.slice(0, 80)]); }
     // 3. a game refused after a clear is kept
@@ -62,11 +62,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     bk = (await T({ action: 't_backups', class: CODE, id: 'pixel' })).backups; ok(bk.some(b => b.why === 'before the game went back' && b.summary.tasks === 12), 'the 12-task copy is still there after a smaller game went back too', bk.map(b => b.why + ':' + b.summary.tasks));
     // 5. no card in two books after a copy is brought back
     const P = await kid('Vega'), Q = await kid('Juno'), R = await kid('Lumen');
-    for (const [c, u] of [[P, 'vegacard01'], [Q, 'junocard01'], [R, 'lumencard1']]) { await c({ action: 'name', ship: 'Ship ' + u.slice(0, 4) }); await c({ action: 'save', state: { mode: 'station', done: { a: true }, cards: [{ r: 'rare', n: 'Void Vortex', u }] } }); await c({ action: 'deck', open: true }); }
+    for (const [c, u] of [[P, 'vegacard01'], [Q, 'junocard01'], [R, 'lumencard1']]) { await c({ action: 'name', ship: ({ vega: 'Warm Halo', juno: 'Bold Heron', lume: 'Lucky Otter' })[u.slice(0, 4)] }); await c({ action: 'save', state: { mode: 'station', done: { a: true }, cards: [{ r: 'rare', n: 'Void Vortex', u }] } }); await c({ action: 'deck', open: true }); }
     await T({ action: 't_reset', class: CODE, id: 'juno', what: 'game' });          // a copy of Juno's game, with junocard01, is kept
     await Q({ action: 'logout' }); const Q2 = await kid('Juno'); await Q2({ action: 'save', state: { mode: 'station', done: { a: true }, cards: [{ r: 'rare', n: 'Void Vortex', u: 'junocard01' }] } }); await Q2({ action: 'deck', open: true });
     const handle = async (c, ship) => ((await c({ action: 'rivals' })).rivals || []).find(x => x.name === ship);
-    let h = await handle(P, 'Ship Juno'); let b1 = await P({ action: 'battle_start', rival: h.rival, kind: 'challenge' }); await P({ action: 'battle_accept', battle: b1.battle }); await P({ action: 'battle_end', battle: b1.battle, result: 'won' });
+    let h = await handle(P, 'Bold Heron'); let b1 = await P({ action: 'battle_start', rival: h.rival, kind: 'challenge' }); await P({ action: 'battle_accept', battle: b1.battle }); await P({ action: 'battle_end', battle: b1.battle, result: 'won' });
     bk = (await T({ action: 't_backups', class: CODE, id: 'juno' })).backups; const n = bk.findIndex(b => b.why === 'before you cleared it'); await T({ action: 't_restore', class: CODE, id: 'juno', n });
     const book = async c => (((await c({ action: 'load' })).state || {}).cards || []).map(x => x.u);
     ok(!(await book(Q2)).includes('junocard01') && (await book(P)).includes('junocard01'), 'after a copy is brought back, the card Juno lost stays with Vega', [await book(Q2), await book(P)]);
@@ -75,14 +75,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     r = await client()({ action: 't_login', password: 'orbit-teacher-77' }); ok(r.status === 429, '30 wrong passwords sent at once still lock the door (only five were tried)', r.status);
     const tj = JSON.parse(fs.readFileSync(path.join(DATA, 'teacher.json'), 'utf8')); tj.locked_until = 0; tj.tries = 0; fs.writeFileSync(path.join(DATA, 'teacher.json'), JSON.stringify(tj));      /* the teacher waits ten minutes */
     // 7. a log cut in the middle of a letter
-    h = await handle(R, 'Ship Vega'); b1 = await R({ action: 'battle_start', rival: h.rival, kind: 'friendly' }); await R({ action: 'battle_end', battle: b1.battle, result: 'tie', log: 'a' + '—'.repeat(9000) });
+    h = await handle(R, 'Warm Halo'); b1 = await R({ action: 'battle_start', rival: h.rival, kind: 'friendly' }); await R({ action: 'battle_end', battle: b1.battle, result: 'tie', log: 'a' + '—'.repeat(9000) });
     const T2 = client(); const tl = await T2({ action: 't_login', password: 'orbit-teacher-77' }); ok(tl.ok, 'after the lock, the teacher logs in again', tl); r = await T2({ action: 't_battles', class: CODE });
     ok(r.ok && r.done.length >= 2 && r.text.length > 0, 'a long log in letters of more than one byte does not empty the teacher\'s battle list', [r.status, r.text.length]);
     // 8. a code that starts with 0
     await T2({ action: 't_set', class: CODE, codes: { calib: '0420' } }); ok((await P({ action: 'code', task: 'calib', code: '0420' })).right === true && (await P({ action: 'code', task: 'calib', code: '420' })).right === true, 'a code that starts with 0 can be passed, typed with or without the 0');
     ok((await P({ action: 'code', task: 'calib', code: '421' })).right === false, 'and a wrong one is still wrong');
     // 9. a battle ended after its time
-    fs.writeFileSync(EXTRA, JSON.stringify({ battle_minutes: 0.05 })); h = await handle(R, 'Ship Vega'); b1 = await R({ action: 'battle_start', rival: h.rival, kind: 'challenge' });
+    fs.writeFileSync(EXTRA, JSON.stringify({ battle_minutes: 0.05 })); h = await handle(R, 'Warm Halo'); b1 = await R({ action: 'battle_start', rival: h.rival, kind: 'challenge' });
     await R({ action: 'battle_accept', battle: b1.battle }); await sleep(4600); const before = [await book(R), await book(P)].join('|');
     r = await R({ action: 'battle_end', battle: b1.battle, result: 'won' }); fs.writeFileSync(EXTRA, '{}');
     ok(r.ok && JSON.parse(r.text).status === 'too late' && !r.moved && [await book(R), await book(P)].join('|') === before, 'a battle ended after its time moves nothing, and says so', r);
