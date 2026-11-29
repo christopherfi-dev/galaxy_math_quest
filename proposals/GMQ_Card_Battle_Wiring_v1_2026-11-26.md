@@ -155,3 +155,16 @@ The server cannot tell who won a challenge: the page says so, and a child with t
 - **`again: false`.** Pass it in `opts`: the end of a battle then offers no "Battle again", so every battle starts from the game and the game can count it. Without it, the piece offers "Battle again" as before.
 - **`GMQBattleOwn.inProgress()`**: is a practice battle saved half-way on this iPad? It answers `{ round, rounds }` or `null`. `GMQBattleOwn.inProgress(battleId)` asks the same about a classmate's battle. Use it in place of reading `gmq_battle_own_v1` yourself: the battle saves itself at the start of each round, and a finished battle answers `null`.
 - **Counting a battle** (the main thread's pick: a battle counts only when it finishes): count it in `done` when `result.why === 'finished'`. A child who left half-way (`why: 'left'`, `saved: true`) started it while they still had a battle. [pick] Let them finish it even if none are left now; it counts when it finishes. `inProgress()` tells the game when to offer "Finish your battle".
+
+---
+
+## 12. Added 29 November: the deck is hidden
+
+[Source: Marc, 29 November: "the students don't need to be able to see all their cards... It's like a drawing from a deck. Each student has her own deck, but they can't choose your order of the cards to come out." And: "Maybe they can say look at deck if they want to like choose a card to offer it up for a challenge or something."]
+
+- **The start screen shows no deck.** In its place: "Your deck: 15 cards, shuffled. You hold 5. When you play a card, you draw the next one from your deck." Then, only when it applies, one line each: the borrowed cards ("You have 4 cards of your own, so you borrow 11 from the station for this battle."), lasting upgrades, two copies of one Spy.
+- **"Look at my deck"**: a small button. It opens every card on a screen of its own, with Back. Tap a card to read it large. Nothing on the start screen depends on it.
+- **The Spy for this battle** (the child chooses): a row with only the child's Spy cards, shown only when they have more than one. The one chosen is lit; tap another to choose it. [pick: this row, rather than inside "Look at my deck", because choosing a Spy is a decision a child makes before every battle]
+- **In the battle:** the hand of 5 only. No list of the deck anywhere (the own-cards test checks it at the three sizes). The draw was already random: a seeded shuffle; nobody chooses the order.
+- **Later, not now:** "look at deck to choose a card to offer for a challenge" belongs with the challenge screens, when live battles are built (they wait on Marc's decisions). Today a challenge's stake is picked at random by the server, as Marc ruled on 23 November.
+- **For the main thread:** copy the GMQ BATTLE block again. No new option; nothing in the game's call changes.

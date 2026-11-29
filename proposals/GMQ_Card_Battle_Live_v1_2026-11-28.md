@@ -118,3 +118,9 @@ The server thread leads the note (`proposals/GMQ_Server_Live_Battle_v1_2026-11-2
 - `GMQBattleOwn.receive(move)`: the game hands in each move from the server, in order.
 - A move: `{ n, round, seat, kind: 'card' | 'choice', value }`, or `{ n, round, seat, timeout: true }`. `n` is the server's running number: the piece applies moves strictly in that order and ignores a number it has already applied.
 - `host.over(result)` and `done(result)` as now, with the record of both players' moves.
+
+---
+
+## 11. Added 29 November: looking at the deck
+
+[Source: Marc, 29 November: "Maybe they can say look at deck if they want to like choose a card to offer it up for a challenge."] The deck is hidden in a battle; "Look at my deck" exists on the start screen. **When challenge screens are built:** a child may look at their deck there to choose the card they offer. That would change Marc's rule of 23 November (the card at stake is "chosen at random from their deck"). **Decision for Marc:** keep the random stake, or let the child choose which rare or epic card to offer.

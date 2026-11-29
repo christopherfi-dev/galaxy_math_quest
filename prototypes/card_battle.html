@@ -93,6 +93,7 @@ button{font-family:inherit}
 .stakes .st[data-id]{cursor:pointer}
 .stakes .st svg{display:block;width:100%;height:auto;margin-top:4px}
 .stakes .st .plain{margin-top:4px;border:4px solid #b388ff;border-radius:12px;padding:30px 8px;background:#111a33;font-size:17px}
+.deckgrid .dc.on{outline:4px solid #4ade80;outline-offset:2px;border-radius:8px}
 .deckgrid .dc.pick{outline:3px solid #fde68a;outline-offset:2px;border-radius:8px}
 #pop.top{z-index:30}
 .deckgrid .dc svg{display:block;width:100%;height:auto}
@@ -154,9 +155,18 @@ button{font-family:inherit}
   <div class="ship" id="oship"></div>
   <h3>Your deck</h3>
   <p id="odeck"></p>
-  <div class="deckgrid" id="ogrid"></div>
+  <div id="ospyrow" style="display:none"><h3>Your Spy for this battle</h3><p id="ospyp"></p><div class="deckgrid" id="ospies"></div></div>
+  <div class="row"><button class="btn small" id="olook" type="button">Look at my deck</button></div>
   <h3>The enemy</h3>
   <p id="oenemy">The enemy's deck looks like yours: the same number of attack, defence, repair, Spy and Station Guard cards, and of common, rare and epic. But they are not the same cards.</p>
+</div></div>
+
+<div class="ov" id="odeckv"><div class="in">
+  <div class="row"><button class="btn small" id="oclose2" type="button">Back</button></div>
+  <h2>Your deck</h2>
+  <p id="odeckvp"></p>
+  <div class="deckgrid" id="ogrid"></div>
+  <div class="row"><button class="btn go" id="oclose" type="button">Back</button></div>
 </div></div>
 
 <div class="ov" id="setup"><div class="in">
@@ -1525,19 +1535,32 @@ function drawOwn(){
  var any=[],h='';if(!mine)U.kinds.forEach(function(k,i){var ks=ownKinds(i);if(ks.indexOf(k)<0)U.kinds[i]='standard';if(ks.length>1)any.push(B.PARTS[i]);var p=DATA.parts.filter(function(x){return x.part===B.PARTS[i]&&x.kind===U.kinds[i];})[0];h+='<button type="button" data-i="'+i+'">'+partSVG(p,'O'+i)+'</button>';});
  if(!mine){el('oship').innerHTML=h;el('oshiph').textContent=any.length?'Your ship. You have more than one '+any.join(' and more than one ')+': tap '+(any.length>1?'them':'it')+' to change.':'Your ship';
  var bs=el('oship').children;for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){var j=+this.getAttribute('data-i'),ks=ownKinds(j);U.kinds[j]=ks[(ks.indexOf(U.kinds[j])+1)%ks.length];save();drawOwn();});}}
- var P=ownPlan();
- var t=deckWords(P.deck,'Your')+' It is shuffled, and you hold 5. Tap a card to read it.';
- if(P.lent.length)t+=' You have '+P.own+' battle card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station. They say "borrowed". They go back after the battle.';
- var sps=ownSpies(),nsp=(OWN.cards||[]).filter(function(id){var c=B.card(id);return c&&c.type==='spy';}).length;if(sps.length>1)t+=' You have '+nsp+' Spy cards, and one goes in: '+P.deck.filter(B.isSpy).map(function(id){return B.card(id).name;})[0]+'. That is the rule: one Spy in each deck. Tap your Spy to choose another of yours.';
- if(P.lvl2.length)t+=' Your upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
- el('odeck').textContent=t;
- var lent=P.lent.slice(),g='',order={attack:0,defence:1,repair:2,spy:3,guard:4,upgrade:5},ids=P.deck.slice().sort(function(a,b){var x=B.card(a),y=B.card(b);return order[x.type]-order[y.type]||(B.rank(b)-B.rank(a))||(a<b?-1:1);});
- ids.forEach(function(id,k){var lk=lent.indexOf(id);if(lk>=0)lent.splice(lk,1);g+='<div class="dc'+(B.isSpy(id)&&sps.length>1?' pick':'')+'" data-id="'+id+'">'+cardSVG(B.card(id),'G'+k)+(lk>=0?'<i>borrowed</i>':'')+'</div>';});
- el('ogrid').innerHTML=g;
- /* tap a card to read it large; tap your Spy to choose another of yours */
- if(nsp>1&&sps.length===1)t+=' You have '+nsp+' copies of that Spy card. One goes in: that is the rule.';el('odeck').textContent=t;
- var ds=el('ogrid').children;for(var d=0;d<ds.length;d++){ds[d].addEventListener('click',function(){var id=this.getAttribute('data-id');if(B.isSpy(id)&&sps.length>1){U.spy=sps[(sps.indexOf(id)+1)%sps.length];snd('tap');save();drawOwn();return;}zoom(id);el('pop').className='open top';});}
+ /* Marc, 29 November: the children do not see their deck. It is their own deck, shuffled; a played card is replaced by the next one drawn; nobody chooses the order.
+    The start screen says so in a line or two. "Look at my deck" shows the cards on a screen of their own, only if a child wants to. */
+ var P=ownPlan(),sps=ownSpies(),nsp=(OWN.cards||[]).filter(function(id){var c=B.card(id);return c&&c.type==='spy';}).length,chosen=P.deck.filter(B.isSpy)[0];
+ var t='Your deck: '+P.deck.length+' cards, shuffled. You hold 5. When you play a card, you draw the next one from your deck.';
+ if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
+ if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
+ if(nsp>1&&sps.length===1)t+='\nYou have '+nsp+' copies of one Spy card. One goes in: one Spy in each deck.';
+ el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';
+ /* the Spy for this battle (the child chooses, decision 9): only the child's Spy cards, only when there is more than one */
+ el('ospyrow').style.display=sps.length>1?'':'none';
+ if(sps.length>1){
+  el('ospyp').textContent='You have '+nsp+' Spy cards. One goes in your deck: one Spy in each deck. Your Spy for this battle: '+(chosen?B.card(chosen).name:'')+'. Tap another to choose it.';
+  el('ospies').innerHTML=sps.map(function(id,k){return '<div class="dc'+(id===chosen?' on':'')+'" data-id="'+id+'">'+cardSVG(B.card(id),'Y'+k)+'</div>';}).join('');
+  var ys=el('ospies').children;for(var y=0;y<ys.length;y++){ys[y].addEventListener('click',function(){var id=this.getAttribute('data-id');if(id===chosen){zoom(id);el('pop').className='open top';return;}U.spy=id;snd('tap');save();drawOwn();});}
+ }
 }
+/* "Look at my deck": every card in it, on a screen of its own; tap one to read it large */
+function openDeck(){
+ var P=ownPlan(),lent=P.lent.slice(),g='',order={attack:0,defence:1,repair:2,spy:3,guard:4,upgrade:5},ids=P.deck.slice().sort(function(a,b){var x=B.card(a),y=B.card(b);return order[x.type]-order[y.type]||(B.rank(b)-B.rank(a))||(a<b?-1:1);});
+ el('odeckvp').textContent=deckWords(P.deck,'Your')+' In the battle they come out shuffled: nobody chooses the order. Tap a card to read it.'+(P.lent.length?' The cards that say "borrowed" are the station\u2019s, for this battle.':'');
+ ids.forEach(function(id,k){var lk=lent.indexOf(id);if(lk>=0)lent.splice(lk,1);g+='<div class="dc" data-id="'+id+'">'+cardSVG(B.card(id),'G'+k)+(lk>=0?'<i>borrowed</i>':'')+'</div>';});
+ el('ogrid').innerHTML=g;
+ var ds=el('ogrid').children;for(var d=0;d<ds.length;d++){ds[d].addEventListener('click',function(){zoom(this.getAttribute('data-id'));el('pop').className='open top';});}
+ show('odeckv',true);
+}
+function closeDeck(){show('odeckv',false);el('ogrid').innerHTML='';}
 function ownBattle(seed){
  var mine=shipOf(OWN.ship);if(mine)U.kinds=mine.slice();
  var P=ownPlan(),foe,fk=U.kinds.slice(),fl=P.lvl2;
@@ -1585,6 +1608,7 @@ el('hclose').addEventListener('click',function(){show('help',false);});
 el('hclose2').addEventListener('click',function(){show('help',false);});
 el('bnew').addEventListener('click',function(){if(OWN){if(!U.S||U.S.over||window.confirm('Leave the battle? It is saved. You can finish it later.')){save();tell({gmqBattle:'close',winner:U.S&&U.S.over?U.S.over.winner:null,rounds:U.S?U.S.log.length:0,saved:!!(U.S&&!U.S.over),result:U.S&&U.S.over?resultWord(U.S.over.winner):null,log:U.S&&U.S.over?logText():''});}return;}if(!U.S||U.S.over||window.confirm('Leave this battle and start a new one?')){openSetup();}});
 el('ogo').addEventListener('click',newBattle);
+el('olook').addEventListener('click',openDeck);el('oclose').addEventListener('click',closeDeck);el('oclose2').addEventListener('click',closeDeck);
 el('oback').addEventListener('click',function(){tell({gmqBattle:'close',winner:null,rounds:0,saved:false,why:RIVAL&&RIVAL.kind==='challenge'?'backed out':'left'});});
 if(OWN){el('brules').style.display='none';el('bnew').textContent='Leave';el('oback').textContent=OWN.back||'Back';loadPrefs();}   /* in the game, the battle plays Marc's rules: no switches */
 window.addEventListener('resize',function(){if(!U.anim)render();});
