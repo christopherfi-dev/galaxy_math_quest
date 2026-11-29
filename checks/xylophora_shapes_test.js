@@ -88,6 +88,8 @@ const { chromium } = require('playwright'); const path = require('path');
     await cut([[1, 1], [3, 1], [3, 3], [1, 3]]); expect(await msg(), /^That is a square: all four corners are square, and all four sides are the same\./, 'a square patch is refused by name');
     await cut([[0, 0], [4, 0], [4, 2], [0, 2]]); expect(await msg(), /^That is a rectangle: all four corners are square\. It is a window piece\./, 'a rectangle patch');
     await cut([[0, 1], [2, 0], [4, 1], [2, 2]]); expect(await msg(), /^That is a rhombus: all four sides are the same\. It is a sign piece\./, 'a rhombus patch');
+    ok(await p.evaluate(() => XSH().dots.length === 4 && document.querySelectorAll('#xshd polyline').length === 1), 'a refused patch stays on the sheet, so the child sees it');
+    await tapSvg('#xshd circle[r="34"][data-d="5,4"]'); ok(await p.evaluate(() => XSH().dots.length === 1 && XSH().dots[0][0] === 5 && XSH().dots[0][1] === 4), 'the next dot starts a new patch');
     await cut([[0, 0], [2, 2], [2, 0], [0, 2]]); expect(await msg(), /crosses itself/, 'a crossing cut'); await shot('8_patch');
     await cut([[2, 0], [3, 1], [2, 4], [1, 1]]); expect(await last(), /The cutters cut your patch\. Four sides, not four square corners, not four equal sides[\s\S]*You earn a card\./, 'a kite is taken');
     ok(await p.evaluate(() => !!XY().done.shapes && !widget), 'done'); ok(await p.evaluate(() => S.cards.length) === cards0 + 1, 'one card');
