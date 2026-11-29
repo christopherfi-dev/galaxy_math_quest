@@ -43,6 +43,7 @@ Not done: the menu bar (Marc's decision 2), left for later as the handoff said.
 - **Found by the server day-1 thread:** a new cadet who tapped **Skip** on the story never saw the ship-name picker, and nothing reached the server until later. Now Skip saves at once and opens the picker.
 - **Nothing told a child where to battle.** Now, after the name (once a session, only with the server): "To battle a classmate, go to the Launch Bay and tap the training screen. Or type: battle." Typed "battle" walks there and lights the screen.
 - **Found by the full run:** my edits had split two lines that the server thread's wiring patch looks for, so its tests stopped. They are whole again.
+- **Found by the server day-1 thread, in the test zip:** after the Desk brought back an older copy for a cadet with no ship name, the picker opened over "Your Commander changed your game." and closed it unread. Now the picker, the battle line and the live-battle panel wait until the reading card is read.
 - **Found by `server_wiring_test.js`:** when the teacher has the server give names ("names: auto"), the picker could stay open over a ship that already had its name, and a won card could not pop up behind it. A name from the server now closes the picker.
 
 ## 4. Picks for Marc (each is a Proposal; my pick first)

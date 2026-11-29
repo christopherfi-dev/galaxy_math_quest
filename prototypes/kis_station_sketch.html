@@ -1599,7 +1599,8 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
-function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return;      /* [v112] after a log in: a live battle still going, where to battle, a ship name. Called before the wiring's own lines, so they stay as the patch made them */
+function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return; await new Promise(go => { const tm = setInterval(() => { if (!READ.open) { clearInterval(tm); go(); } }, 400); }); if (!NET.on || NET.moved) return;      /* the reading card first ("Your Commander changed your game."): a panel would close it (found by the server day-1 thread) */
+         /* [v112] after a log in: a live battle still going, where to battle, a ship name. Called before the wiring's own lines, so they stay as the patch made them */
     try { await liveResume(); } catch (e) {}
     if (S.storyTold && !(widget && widget.kind === 'liveback')) battleTip();
     if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
