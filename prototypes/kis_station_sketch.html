@@ -1048,6 +1048,9 @@ function act(raw) { CHIPN = '';
   let tk = text.split(/\s+/).filter(t => !['the', 'a', 'an', 'my', 'at', 'to', 'into', 'in', 'up', 'around', 'under', 'behind', 'inside', 'please'].includes(t) || DIRS[t] && text.split(/\s+/).length <= 2);
   if (DIRS[tk[0]]) tk = ['go', tk[0]];
   let verb = Object.keys(VERBS).find(v => VERBS[v].includes(tk[0]));
+  if (/^(battle|battles|fight)$/.test(tk[0]) || (verb === 'go' && tk.slice(1).some(t => /^(battle|battles|training|trainer)$/.test(t)))) {      /* [v112] one clear way in: "battle" walks to the training screen and lights it */
+    if (S.room === 'launch' && Math.abs(P.x - 33.5) <= 1.6 && P.y <= 2.5) return out(batTap());
+    if (!walkToObj('trainer', () => say(batTap()))) return out('You cannot get to the Launch Bay from here.'); return out('You walk to the training screen in the Launch Bay.'); }
   if (!verb) { const ft = findThing(tk); return ft ? out(softTry(tk[0], OBJ[ft].label, 'look, take, open, push or use')) : netAsk(text, softNone(tk[0]) || 'The station does not know that yet. Try: look, take, open, push, use, go.', out); }
   const rest = tk.slice(1);
   if (S.bot && ['talk', 'use'].includes(verb) && tk[0] !== 'fix' && (rest.length === 0 && verb === 'talk' || rest.some(t => OBJ.robot.words.includes(t) || t === 'zip' || (S.botName && t === S.botName.toLowerCase())))) return out(zipTalk());
@@ -1592,10 +1595,14 @@ async function netStart() { if (!/^https?:$/.test(location.protocol)) return; co
 function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); mine = sessionStorage.getItem(NETKEY) === r.name && (had < 0 || had >= (r.rev || 0)); } catch (e) {}      /* [server 0.3] keep this device's game only if it is at least as new as the server's */
   if (!mine) {                                                   /* this device may hold another cadet's game, or none. Take the server's, then start the page again with it. */
     return netFirst(r); }
-  NET.on = true; NET.moved = false; NET.liveUsed = +r.live_used || 0; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
+  NET.liveUsed = +r.live_used || 0; netAfter(); NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
-  netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); setTimeout(async () => { try { await liveResume(); } catch (e) {} if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
+  netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
+function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return;      /* [v112] after a log in: a live battle still going, where to battle, a ship name. Called before the wiring's own lines, so they stay as the patch made them */
+    try { await liveResume(); } catch (e) {}
+    if (S.storyTold && !(widget && widget.kind === 'liveback')) battleTip();
+    if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
 function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) say(`The name ${nm} is painted on your hull.`); }
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
 function netLogin(msg) { widget = { kind: 'login' };
@@ -1610,7 +1617,8 @@ function netLogin(msg) { widget = { kind: 'login' };
     const r = await netCall({ action: 'join', class: $('lc').value, name, pin }); if (!r) return back('The server did not answer. Try again.'); if (!r.ok) { $('lp').value = ''; return back(r.error || 'That did not work.'); } netAdopt(r); };
   $('try').onclick = go; ['lc', 'ln', 'lp'].forEach(id => $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); $('lp').oninput = () => $('lp').value = $('lp').value.replace(/[^0-9]/g, '').slice(0, 4); }
 function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind === 'moved')) netMoved(); return; } clearTimeout(NET.tm); const send = async () => { $('netstate').textContent = 'saving…'; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); }); const r = await netCall({ action: 'save', state: S, rev: NET.rev, caps: ['rev', 'cards'] });
-    if (r && r.ok) { $('netstate').textContent = 'saved'; netRevSet(NET.name, r.rev); if (r.live_used != null) NET.liveUsed = +r.live_used || 0; if (r.cards) { S.cards = r.cards; save(); drawCards(); if (typeof cardsSoon === 'function') cardsSoon(); } netShip(r.ship); netNews(r.news); }
+    if (r && r.ok && r.live_used != null) NET.liveUsed = +r.live_used || 0;
+    if (r && r.ok) { $('netstate').textContent = 'saved'; netRevSet(NET.name, r.rev); if (r.cards) { S.cards = r.cards; save(); drawCards(); if (typeof cardsSoon === 'function') cardsSoon(); } netShip(r.ship); netNews(r.news); }
     else if (r && r.status === 409 && r.moved) netMoved();
     else if (r && r.status === 409 && r.newer) { NET.on = false; netCall({ action: 'load' }).then(x => { if (x && x.ok) netTake(x, 'Your Commander changed your game.'); }); }
     else if (r && r.status === 401) { NET.on = false; $('netbar').hidden = true; netLogin('Please log in again.'); } else $('netstate').textContent = 'not saved yet: no connection'; };
@@ -5061,6 +5069,8 @@ function questEnd(what, skill) { if (!S.log.some(l => l && l.what === what)) S.l
 /* an older game: quests finished before 112 are counted too */
 function questsBefore() { const q = ['Voltara shines', 'Xylophora: the colony', 'Stardust: cleared for launch', 'Lengthar: the Chaos Guardian']; (S.log || []).forEach(l => { if (l && q.indexOf(l.what) >= 0) l.quest = true; });
   if (S.c && S.c.gold) questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); if (S.market && S.market.step === 'done') questEnd('Galactic Trade: supplies for Voltara', 'Buy and sell with gems, within a budget'); }
+/* [v112] one line telling the child where to battle, once per visit, on the server (the main thread, 29 November: every child is a new cadet on day 1) */
+function battleTip() { if (!NET.on) return; try { if (sessionStorage.getItem('gmq-told-battle')) return; sessionStorage.setItem('gmq-told-battle', '1'); } catch (e) {} say('To battle a classmate, go to the Launch Bay and tap the training screen. Or type: battle.'); }
 const batWords = n => `You have ${n} practice battle${n === 1 ? '' : 's'} left.`;
 /* a battle that ended counts once: by its seed (result.record.start.seed), or once for this opening if it has none. Never below 0 left. */
 function batEnded(r) { r = r || {}; const b = BAT(), id = r.record && r.record.start && r.record.start.seed ? r.record.start.seed : 0;
@@ -5239,7 +5249,7 @@ function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE
     : `You leave the battle. The computer flies your ship against ${who}.`); }
 /* after a reload in the middle of a live battle: the room's answer says so, and the child goes back to it with one tap */
 async function liveResume() { if (!NET.on || typeof GMQBattleOwn === 'undefined') return; const r = await netCall({ action: 'room', here: false });
-  if (!r || !r.ok || !r.battle || !r.battle.id || widget || GMQBattleOwn.isOpen()) return; const bid = r.battle.id; widget = { kind: 'liveback' };
+  if (!r || !r.ok || !r.battle || !r.battle.id || widget || GMQBattleOwn.isOpen()) return; const bid = r.battle.id; say(S.mode === 'station' && S.room === 'launch' ? 'You are in the Launch Bay.' : 'Your live battle waits for you.'); widget = { kind: 'liveback' };
   toy(`<p class="eyebrow">Launch Bay · battle room</p><h3>Your live battle is still going.</h3><p class="q">Go back to it. While you were away, the computer flew your ship.</p><div class="field"><button class="btn" type="button" id="try">Back to my battle</button><button class="btn quiet" type="button" id="leave">Leave it</button></div><div class="msg" id="msg" role="status"></div>`);
   $('try').onclick = () => { widget = null; liveOpen(bid); };
   $('leave').onclick = () => { netCall({ action: 'live_leave', battle: bid }); closeToy(); say('You leave the battle. The computer flies your ship.'); }; }
@@ -5978,7 +5988,7 @@ function introPanel() {
   const [title, text] = BEATS[S.beat], lastBeat = S.beat === BEATS.length - 1; widget = { kind: 'intro' };
   toy(`<p class="eyebrow">Galaxy Math Quest · ${S.beat + 1} of ${BEATS.length}</p><h3>${title}</h3><p class="story">${text}</p>
     <div class="field"><button class="btn" type="button" id="next">${lastBeat ? 'Blast off!' : 'Next'}</button><button class="btn quiet" type="button" id="readme">Read to me</button><button class="btn quiet" type="button" id="skipintro">Skip</button></div>`);
-  $('next').onclick = nextBeat; $('skipintro').onclick = skipIntro; $('readme').onclick = () => speak(title + '. ' + text);
+  $('next').onclick = nextBeat; $('skipintro').onclick = () => { skipIntro(); if (NET.on) netPush(true); if (!S.ship) setTimeout(() => shipPicker('report', '', null, line => { if (line) say(line); battleTip(); }), 0); else battleTip(); };      /* [v112] found by the server day-1 thread */ $('readme').onclick = () => speak(title + '. ' + text);
 }
 function nextBeat() { if (S.mode !== 'intro') return; beep(520, .06); if (S.beat < BEATS.length - 1) { S.beat++; save(); return introPanel(); } closeToy(); S.mode = 'arrive'; arr = 0; TRAIL.length = 0; beep(140, 1.2, 'sawtooth'); say('You fly to KIS Station. Your spaceship is barely holding together.'); }
 function skipIntro() { try { speechSynthesis.cancel(); } catch (e) {} closeToy(); S.mode = 'station'; S.beat = 0; snap = true; save(); say('Your ship limps into the dock. The station is a mess. Look around.'); }
@@ -5990,7 +6000,7 @@ function shipReport() {
     <p class="note">Yours is the only ship that can be fixed. Five parts are missing. Mission Control gives you each one when your crew is ready for the flight to Voltara.</p>
     <ul class="parts">${PART_SKILL.map(([n, k]) => `<li><b>${n}</b><span class="bad">MISSING</span><span class="note">${k}</span></li>`).join('')}</ul>
     <div class="field">${S.ship ? '' : '<button class="btn" type="button" id="pickname">Pick a name for my ship</button>'}<button class="btn${S.ship ? '' : ' quiet'}" type="button" id="later">${S.ship ? 'OK' : 'Later'}</button></div><div class="msg" id="msg" role="status"></div>`);      /* [v112] names from the list: the picker, no typing (Marc, 29 November, decision 3) */
-  const welcome = line => say(`${line ? line + ' ' : ''}Welcome to your journey, cadet. The universe awaits.`);
+  const welcome = line => { say(`${line ? line + ' ' : ''}Welcome to your journey, cadet. The universe awaits.`); battleTip(); };
   if ($('pickname')) $('pickname').onclick = () => shipPicker('report', '', null, welcome);
   $('later').onclick = () => { closeToy(); save(); welcome(''); };
 }
