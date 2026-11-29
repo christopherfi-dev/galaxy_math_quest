@@ -1,0 +1,81 @@
+﻿Here is an analysis of the prerequisites identified for each quest, as well as some additional cross-strand prerequisites:
+Numbers Universe
+* Basic counting, recognizing numbers (Quest 1) - No prerequisites
+* Addition, subtraction (Quest 2) - Prereq: Quest 1
+* Multiplication (Quest 3) - Prereq: Quest 1
+* Division (Quest 4) - Prereq: Quest 1, Quest 3
+* Fractions (Quest 5) - Prereq: Quest 1, Quest 2
+* Odd/even numbers (Advanced Quest 1) - Prereq: Quest 1, Quest 3, Quest 4
+* Place value (Advanced Quest 2) - Prereq: Quest 1
+* Operations mastery (Advanced Quest 3) - Prereq: Quest 2, Quest 3, Quest 4
+* Fractions/decimals (Advanced Quest 4) - Prereq: Quest 2, Quest 3, Quest 4, Quest 5
+* Relationships/equivalencies (Advanced Quest 5) - Prereq: Quest 2, Quest 3, Quest 4, Quest 5
+Patterns Universe
+* Basic number patterns (Quest 1) - Prereq: Quest 1 from Numbers
+* Multiplication/division relationship (Quest 2) - Prereq: Quest 3, Quest 4 from Numbers
+* Addition/subtraction patterns (Quest 3) - Prereq: Quest 2 from Numbers
+* Fractions/decimals patterns (Quest 4) - Prereq: Quest 5 from Numbers
+* Multiplication arrays (Advanced Quest 1) - Prereq: Quest 3 from Numbers
+* Fractions/decimals sequences (Advanced Quest 2) - Prereq: Quest 5 from Numbers
+* Addition/subtraction sequences (Advanced Quest 3) - Prereq: Quest 2 from Numbers
+* Analyzing patterns (Advanced Quest 4) - Prereq: Quest 1 from Patterns
+Measurement Universe
+* Using measurement tools (Quest 1) - No prerequisites
+* Metric conversions (Quest 2) - Prereq: Quest 1 from Measurement
+* Time conversions (Quest 3) - Prereq: Quest 1 from Numbers
+* Area/volume (Quest 4) - Prereq: Quest 1 from Shapes
+Shapes Universe
+* 2D shapes/symmetry (Quest 1) - No prerequisites
+* Maps/directions (Quest 2) - No prerequisites
+* Comparing angles (Quest 3) - No prerequisites
+* Symmetry transformations (Quest 4) - Prereq: Quest 1 from Shapes
+Data Handling Universe
+* Data collection (Quest 1) - No prerequisites
+* Creating graphs (Quest 2) - Prereq: Quest 1 from Patterns
+* Statistical measures (Quest 3) - Prereq: Quest 2 from Data
+* Probability (Quest 4) - Prereq: Quest 5 from Numbers
+The key cross-strand prerequisites I noted:
+* Number sense aids patterns
+* Multiplication/division aids relationships in patterns
+* Basic shapes aids area/volume
+* Patterns aids data displays
+* Number fractions aids probability
+
+
+
+
+MF
+Based on the prerequisites identified, here is one possible logical order students could complete the quests:
+1. Numbers Universe Quest 1 (counting, place value)
+2. Patterns Universe Quest 1 (basic number patterns)
+3. Shapes Universe Quest 1 (2D shapes, symmetry)
+4. Measurement Universe Quest 1 (using measurement tools)
+5. Data Handling Universe Quest 1 (data collection)
+6. Numbers Universe Quest 2 (addition, subtraction)
+7. Patterns Universe Quest 3 (addition/subtraction patterns)
+8. Numbers Universe Quest 3 (multiplication)
+9. Patterns Universe Quest 2 (multiplication/division relationships)
+10. Numbers Universe Quest 4 (division)
+11. Numbers Universe Quest 5 (fractions)
+12. Patterns Universe Quest 4 (fractions/decimals patterns)
+13. Data Handling Universe Quest 4 (probability)
+14. Numbers Universe Advanced Quest 1 (odd/even numbers)
+15. Numbers Universe Advanced Quest 2 (advanced place value)
+16. Patterns Universe Advanced Quest 1 (multiplication arrays)
+17. Numbers Universe Advanced Quest 3 (operations mastery)
+18. Numbers Universe Advanced Quest 4 (fractions/decimals)
+19. Patterns Universe Advanced Quest 2 (fractions/decimals sequences)
+20. Measurement Universe Quest 2 (metric conversions)
+21. Measurement Universe Quest 3 (time conversions)
+22. Shapes Universe Quest 4 (symmetry transformations)
+23. Data Handling Universe Quest 2 (creating graphs)
+24. Patterns Universe Advanced Quest 3 (addition/subtraction sequences)
+25. Shapes Universe Quest 2 (maps/directions)
+26. Shapes Universe Quest 3 (comparing angles)
+27. Measurement Universe Quest 4 (area/volume)
+28. Data Handling Universe Quest 3 (statistical measures)
+29. Patterns Universe Advanced Quest 4 (analyzing patterns)
+30. Numbers Universe Advanced Quest 5 (relationships/equivalencies)
+This sequence ensures students have the prerequisite understanding before advancing to more complex quests. Let me know if you have any other considerations for the ordering! I'm happy to explain or revise the progression.
+Copy
+Retry

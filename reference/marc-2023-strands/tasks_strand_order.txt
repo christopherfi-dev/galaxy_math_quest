@@ -1,0 +1,372 @@
+﻿Here's how we could break down the quests further:
+
+
+Numbers Universe
+
+
+Quest 1: Understand and Practice Place Value
+
+
+Level 1: Recognizing and ordering numbers to at least 1,000.
+Level 2: Understanding and applying place value to partition and rearrange numbers up to 1,000.
+Level 3: Rounding numbers to the nearest 10 and 100.
+
+
+Quest 2: Basic Addition and Subtraction
+
+
+Level 1: Single-digit addition and subtraction problems.
+Level 2: Double-digit addition and subtraction problems without borrowing or carrying.
+Level 3: Double-digit addition and subtraction problems with borrowing or carrying.
+
+
+Quest 3: Introduction to Multiplication
+
+
+Level 1: Understanding the concept of multiplication as repeated addition.
+Level 2: Multiplying by 2s, 5s, and 10s using skip counting.
+Level 3: Practicing multiplication facts up to 10x10.
+
+
+Quest 4: Diving into Division
+
+
+Level 1: Understanding the concept of division as sharing or grouping.
+Level 2: Dividing by 2s, 5s, and 10s using skip counting.
+Level 3: Practicing basic division facts related to the multiplication facts up to 10x10.
+
+
+Quest 5: Exploring Fractions
+
+
+Level 1: Understanding the concept of fractions as parts of a whole.
+Level 2: Identifying and representing fractions like 1/2, 1/3, 1/4, etc.
+Level 3: Solving fair-share problems using fractions.
+
+
+This further breakdown provides a more granular approach to mastering each concept, ensuring that each foundational skill is understood before moving on to more complex operations. This modular approach also allows for flexibility and differentiation within your instruction, allowing you to better meet the needs of each student.
+
+
+
+
+
+
+
+
+
+
+Numbers Universe
+
+
+Advanced Quest 1: Exploring Odd and Even Galaxies
+
+
+Task 1: Identify odd and even numbers up to 100,000
+Task 2: Represent and order numbers up to 100,000
+Task 3: Deepen the understanding of the properties of odd and even numbers
+
+
+Advanced Quest 2: Super Place Value Challenge
+
+
+Task 1: Understand place value up to tens of thousands
+Task 2: Apply place value understanding to solve two-step word problems
+Task 3: Explore the extension of the place value system to tenths and hundredths
+
+
+Advanced Quest 3: Mastering Operations
+
+
+Task 1: Represent and solve problems involving addition and subtraction of whole numbers
+Task 2: Develop mental and written strategies for multiplication and division
+Task 3: Solve division problems involving a one-digit number that results in a remainder
+
+
+Advanced Quest 4: Fractions and Decimals Adventure
+
+
+Task 1: Represent fractions from halves to tenths using various methods
+Task 2: Locate and represent these fractions on a number line
+Task 3: Compare fractions with related denominators and locate and represent them on a number line
+
+
+Advanced Quest 5: Relationships and Equivalencies
+
+
+Task 1: Investigate strategies to solve problems involving addition and subtraction of fractions with the same denominator. Round whole numbers and tenths & hundredths to the nearest whole number.
+Task 2: Describe relationships and show equivalences among fractions, percentages & decimal tenths, in various contexts.
+These quests can be undertaken once students are comfortable with the earlier Number quests and are seeking additional challenges. They extend the concepts introduced in the earlier quests and take the students deeper into the numbers and operations. It's also good to note that not all students will reach these quests in the third grade, and that's perfectly okay. They are there for those who are ready to push their boundaries and take on more advanced math challenges.
+
+
+
+
+Patterns Universe
+
+
+Quest 1: Exploring Basic Number Patterns
+
+
+Level 1: Understanding number patterns by skip counting by 2s, 3s, 4s, and 5s.
+Level 2: Recognizing and explaining simple patterns in multiplication tables up to 10x10.
+Level 3: Investigating number sequences by extending the sequence or identifying the rule of the sequence.
+
+Prerequisites: Exploring Basic Number Patterns
+
+
+This quest relies primarily on basic counting skills. It can be done anytime after students are comfortable with counting by 1s, 2s, 5s, and 10s. It's recommended to start this quest after finishing the initial stages of Numbers Quest 1: Counting and Recognizing Numbers.
+
+
+
+
+Quest 2: Introduction to Multiplication and Division Relationship
+
+
+Level 1: Understanding the relationship between multiplication and division as inverse operations.
+Level 2: Practicing the use of multiplication and division in problem-solving situations.
+Level 3: Exploring the relationship between division and subtraction.
+
+Prerequisites 2: Introduction to Multiplication and Division Relationship
+
+
+This quest should ideally be started after Numbers Quest 3: Power Grid Puzzle (Multiplication) and Numbers Quest 4: Division Dilemma. Having a good understanding of multiplication and division as standalone operations will greatly aid in understanding their relationship.
+
+
+
+
+Quest 3: Discovering Patterns in Addition and Subtraction
+
+
+Level 1: Identifying patterns in addition and subtraction within 20.
+Level 2: Solving problems using equivalent number sentences involving addition and subtraction.
+Level 3: Exploring the relationship between addition and subtraction.
+
+Prerequisites 3: Discovering Patterns in Addition and Subtraction
+
+
+This quest can be undertaken after the completion of Numbers Quest 2: Basic Addition and Subtraction Operations. This quest dives deeper into the patterns that emerge from these operations and would require students to have a firm grasp on addition and subtraction.
+
+
+
+
+Quest 4: Deep Dive into Fractions and Decimals
+
+
+Level 1: Understanding and identifying basic fractions (1/2, 1/3, 1/4, etc.) and decimal equivalents.
+Level 2: Creating patterns involving fractions and decimals.
+Level 3: Using the number line or diagrams to visualize patterns involving fractions or decimals.
+
+Prerequisites 4: Deep Dive into Fractions and Decimals
+
+
+This quest should be undertaken after students have completed Numbers Quest 5: Fraction Fun and Numbers Quest 6: Dancing with Decimals. Having a strong foundation in fractions and decimals will be important for understanding and identifying patterns within them.
+
+
+These prerequisites help ensure that students have the foundational knowledge needed to tackle the patterns and functions quests successfully. However, it's also possible for students to move ahead in the Patterns quests if they're showing strong understanding and readiness for the concepts, even if they haven't completed all the prerequisite Number quests.
+
+
+
+
+Prerequisites for these Pattern quests are likely to include the Number quests involving basic operations: Quest 2: Basic Addition and Subtraction, Quest 3: Introduction to Multiplication, and Quest 4: Diving into Division, as well as Quest 5: Exploring Fractions. Understanding these foundational operations will help students see and manipulate patterns in their number work.
+
+
+Conversely, these Pattern quests can also serve as prerequisites to more advanced Number quests, such as those involving problem-solving with mixed operations, or understanding the relationships between operations. Understanding how numbers interact within operations can provide a valuable foundation for working with patterns and sequences.
+
+
+Advanced Quest 1: Multidimensional Multiplication Matrix
+This quest focuses on understanding and using the relationship between multiplication and addition, and multiplication and division (inverse function).
+
+
+Level 1: Understand and describe the relationship between multiplication and addition using arrays.
+Level 2: Apply the relationship between multiplication and addition to solve word problems.
+Level 3: Understand and explain the relationship between multiplication and division.
+Level 4: Apply the relationship between multiplication and division to solve word problems.
+
+
+Advanced Quest 2: Fraction and Decimal Divergence
+This quest explores patterns involving fractions and decimals.
+
+
+Level 1: Create patterns using fractions on a number line or diagram.
+Level 2: Identify the rule used to create fraction patterns and predict the next fraction in a sequence.
+Level 3: Create patterns using decimals on a number line or diagram.
+Level 4: Identify the rule used to create decimal patterns and predict the next decimal in a sequence.
+
+
+Advanced Quest 3: Advanced Addition and Subtraction Sequences
+This quest revolves around patterns resulting from addition and subtraction.
+
+
+Level 1: Identify and extend patterns with whole numbers resulting from addition and subtraction.
+Level 2: Create new patterns with whole numbers using addition and subtraction.
+Level 3: Identify and extend patterns with fractions and decimals resulting from addition and subtraction.
+Level 4: Create new patterns with fractions and decimals using addition and subtraction.
+
+
+Advanced Quest 4: Mysterious Mathematical Models
+This quest aims to analyze pattern and function using words, tables, and graphs.
+
+
+Level 1: Identify patterns from words and tables.
+Level 2: Describe patterns using words based on given tables or graphs.
+Level 3: Create tables or graphs based on described patterns.
+Level 4: Analyze the function of a given pattern and represent it using words, tables, and graphs.
+
+
+Before undertaking these Grade 4 Pattern quests, it would be beneficial if students have completed the Number quests that cover fractions, decimals, multiplication, and division, as they form foundational understanding for these pattern quests. This includes "Fraction Fascination", "Deciphering Decimals", "Multiplication Mountain" and "Division Desert".
+
+
+These sequences offer a range of complexity within each quest, thus catering to the differing skill levels in your class and providing the opportunity for students to progress at their own pace. As students progress through the quests, they will build upon their previous knowledge and skills, enhancing their understanding of the relationships and patterns in mathematics.
+
+
+
+
+
+
+Measurement Universe
+
+
+
+
+Quest 1: Magnificent Measurements
+This quest focuses on using scaled instruments to measure, estimate, and compare lengths, masses, capacities, and temperatures.
+
+
+Level 1: Use a ruler to measure the length of various objects in centimeters and meters.
+Level 2: Use a scale to measure the mass of various objects in grams and kilograms.
+Level 3: Use a graduated cylinder to measure the capacity of various liquids in milliliters and liters.
+Level 4: Use a thermometer to measure and compare temperatures in Celsius.
+Quest 2: Marvelous Metric Conversions
+This quest covers the relationships between grams and kilograms, and liters and milliliters.
+
+
+Level 1: Understand and explain the relationship between grams and kilograms.
+Level 2: Convert measurements between grams and kilograms.
+Level 3: Understand and explain the relationship between liters and milliliters.
+Level 4: Convert measurements between liters and milliliters.
+Quest 3: Timely Transitions
+This quest explores the conversion between units of time and the interpretation of timetables and timelines.
+
+
+Level 1: Understand the difference between AM and PM, and convert between them.
+Level 2: Solve simple time problems, such as calculating the duration between two times.
+Level 3: Read and interpret a timetable.
+Level 4: Create and use a timeline for real-life situations, such as planning a project or recounting an event.
+Quest 4: Amazing Areas and Volumes
+This quest aims to compare objects using units of area and volume, and determine relationships between area, perimeter, and volume.
+
+
+Level 1: Understand and use units of area and volume to compare objects.
+Level 2: Develop a procedure for finding area and perimeter using the attributes of shapes.
+Level 3: Develop a procedure for finding volume using length, width, and height.
+Level 4: Understand the relationships between length, width, height, area, perimeter, and volume.
+Before embarking on these Measurement quests, students should have a firm understanding of basic number operations and the relationships between numbers, which can be gained from the Number and Pattern quests. This includes "Addition Asteroid Belt", "Subtraction Space Station", "Multiplication Mountain", "Division Desert", and "Pattern Playground".
+
+
+These quests and levels provide a comprehensive overview of the skills required in the Measurement strand for Grade 3, and are sequenced in a way that allows students to build upon their previous knowledge and apply it to new contexts.
+
+
+
+
+
+
+
+
+
+
+
+
+Shapes Universe
+
+
+
+
+
+
+Quest 1: Amazing Areas and Symmetrical Shapes
+This quest focuses on comparing the areas of regular and irregular shapes, sorting and identifying two-dimensional shapes, and composing and decomposing two-dimensional shapes.
+
+
+Level 1: Use informal means to compare the areas of regular and irregular shapes.
+Level 2: Sort and identify two-dimensional shapes by comparing their number of sides, side lengths, angles, and lines of symmetry.
+Level 3: Compose and decompose two-dimensional shapes and introduce parallel, perpendicular, and intersecting lines.
+Level 4: Combine and split common shapes to create new two-dimensional shapes, with and without digital technologies.
+Level 5: Identify common two-dimensional shapes in a composite shape, and recreate the composite shape from these shapes.
+Level 6: Create two-dimensional shapes from verbal or written instructions.
+
+
+Quest 2: Magnificent Maps
+This quest explores the use of simple scales, legends, and directions to interpret information contained in basic maps.
+
+
+Level 1: Identify the scale used on maps of cities and rural areas, and describe the difference.
+Level 2: Use directions to find features on a map.
+Level 3: Locate features on a grid using coordinates.
+
+
+Quest 3: Awesome Angles
+This quest focuses on comparing angles and classifying them as equal to, greater than, or less than a right angle.
+
+
+Level 1: Understand the concept of a right angle.
+Level 2: Compare angles and classify them as equal to, greater than, or less than a right angle.
+Level 3: Create angles and compare them to a right angle using digital technologies.
+Quest 4: Super Symmetry
+This quest aims to create symmetrical patterns, pictures, and shapes with and without digital technologies, and apply knowledge of transformations to problem-solving situations.
+
+
+Level 1: Understand the concept of symmetry.
+Level 2: Create symmetrical patterns and pictures, with and without digital technologies.
+Level 3: Create symmetrical shapes, with and without digital technologies.
+Level 4: Understand the concept of transformations and apply it to problem-solving situations.
+Before embarking on these Shape and Space quests, students should have completed the "Amazing Areas and Volumes" quest from the Measurement strand, which will provide them with foundational knowledge of areas, perimeters, volumes, and geometric shapes. Some understanding of patterns from the Pattern and Function quests, such as "Pattern Playground," would also be beneficial, particularly for the "Super Symmetry" quest.
+
+
+
+
+
+
+
+
+
+
+Data Handling Universe
+
+
+
+
+Quest 1: Daring Data Collection
+This quest focuses on identifying questions and issues for categorical variables, identifying data sources, and planning methods of data collection and recording.
+
+
+Level 1: Understand what categorical variables are and identify questions and issues related to them.
+Level 2: Identify different sources of data and understand how they can be used.
+Level 3: Plan and execute a method for data collection and recording.
+Quest 2: Graphs and Grids
+This quest aims to help students collect data, organize it into categories, create displays using lists, tables, and bar and line graphs with and without digital technologies.
+
+
+Level 1: Collect data and organize it into meaningful categories.
+Level 2: Create displays using lists and tables.
+Level 3: Create bar graphs to represent collected data.
+Level 4: Use scales on the vertical axis of bar graphs to represent large quantities.
+Level 5: Understand and create line graphs.
+Level 6: Interpret and compare different data displays.
+Quest 3: Masterful Modes and Medians
+This quest delves into the understanding of modes, mean, median, and using databases to answer questions and solve problems.
+
+
+Level 1: Understand the concept of mode and how it can be used to summarize a set of data.
+Level 2: Learn about mean and median.
+Level 3: Understand the purpose of a database and manipulate data to answer questions and solve problems.
+Level 4: Learn and understand related vocabulary such as scattered and line plot, fitted line, grid, union, positive linear, etc.
+Quest 4: Probability Pros
+This quest focuses on conducting chance experiments, identifying and describing possible outcomes, recognizing variation in results, and understanding and using probability.
+
+
+Level 1: Conduct chance experiments and identify possible outcomes.
+Level 2: Describe possible outcomes and recognize variation in results.
+Level 3: Understand that probability is based on experimental events and classify events based on degrees of likelihood.
+Level 4: Use probability to determine mathematically fair and unfair games, and explain possible outcomes.
+Level 5: Express probability using simple fractions.
+Level 6: Predict outcomes of equally likely events.
+These Data Handling quests will benefit from the prerequisite understanding of patterns, particularly from the Patterns and Functions quests "Pattern Playground" and "Function Fun". Understanding of numbers and the number system, including concepts of fractions, from the Number quests will also be useful, particularly for the "Probability Pros" quest.
