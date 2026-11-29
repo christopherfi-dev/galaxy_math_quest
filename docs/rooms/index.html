@@ -203,10 +203,30 @@ var GMQRooms = (function () {
         { id: 'treesL', box: [0,150,330,700], stand: [260,820], face: 'left' },
         { id: 'treesR', box: [1680,150,2000,640], stand: [1790,690], face: 'right' },
         { id: 'westC', box: [0,800,90,960], stand: [40,880], face: 'left' },
-        { id: 'eastC', box: [1910,800,2000,960], stand: [1960,880], face: 'right' },
+        { id: 'eastC', box: [1910,800,2000,960], stand: [1960,880], face: 'right', exit: { to: 'square', dx: 1, dy: 0, enter: [40,890], walkIn: [320,890] } },   // joined for the test only: on Chronosia the square is across the river
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,620], face: 'back' }
       ],
       life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] }
+    },
+    square: {  // Chronosia, KB2 (CT2_new_chat): its side ways out run along the cobbles below the low walls (72% to 87% down)
+      world: 'chrono', name: 'Tower Square', dark: 'ct2', lit: null, big: 2360,
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[330,690],[1150,690],[1240,610],[1320,530],[1390,505],[1425,520],[1340,615],[1290,690],[1670,690],[1670,800],[2000,800],[2000,935],[1960,990],[40,990],[0,935],[0,800],[330,800]],
+      blocks: [[[370,640],[565,640],[565,795],[370,795]], [[1480,640],[1665,640],[1665,795],[1480,795]]],   // the two benches
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'sqWest', box: [0,800,90,960], stand: [40,890], face: 'left', exit: { to: 'landing', dx: -1, dy: 0, enter: [1960,880], walkIn: [1680,880] } },
+        { id: 'sqEast', box: [1910,800,2000,960], stand: [1960,890], face: 'right' },
+        { id: 'sqBack', box: [1290,470,1450,560], stand: [1385,525], face: 'back' },
+        { id: 'sqDown', box: [700,955,1300,1000], stand: [1000,975], face: 'front' },
+        { id: 'towerDoor', box: [925,450,1085,690], stand: [1005,720], face: 'back' },
+        { id: 'greatClock', box: [880,90,1120,330], stand: [1005,720], face: 'back' },
+        { id: 'benchL', box: [360,600,575,800], stand: [600,830], face: 'left' },
+        { id: 'benchR', box: [1470,600,1680,800], stand: [1440,830], face: 'right' }
+      ],
+      clock: { x: 1000, y: 207, r: 72 },     // the painted face is blank: the game draws the stopped hands (5:04, rule R14)
+      life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] }
     },
     hangar: {  // R15, Marc's batch 1
       name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', big: 1344,
@@ -273,6 +293,14 @@ var GMQRooms = (function () {
     prints: function () { return 'Boot prints in the dust! You can only see them with the lights on. They lead to the right-hand doorway. (A placeholder: the story thread picks the real secret.)'; },
     glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block. (A placeholder.)'; },
     glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
+    sqWest: function () { return ''; },
+    sqEast: function () { return 'The cobbles go on towards the chart house. (Not in this test.)'; },
+    sqBack: function () { return 'The path winds up towards Quake Hill. (Not in this test.)'; },
+    sqDown: function () { return 'The way down to the bridge. (Not in this test.)'; },
+    towerDoor: function () { return 'The Clock Tower\'s big wooden door. Inside, the Tower Keeper waits. (The inside comes with Marc\'s next pictures.)'; },
+    greatClock: function () { return 'The great clock. Its hands have stopped at 4 minutes past 5. The day is stuck.'; },
+    benchL: function () { return 'A wooden bench. Nobody sits here today.'; },
+    benchR: function () { return 'A wooden bench, warm from the still sun.'; },
     burrow: function () { return 'A small burrow. Two eyes blink in the dark, then hide. The shaking frightened someone.'; },
     rings: function () { return 'Old chalk rings on the grass. The children play shadow tag here. Nobody is playing today.'; },
     rings2: function () { return 'More chalk rings, half rubbed away.'; },
@@ -441,6 +469,13 @@ var GMQRooms = (function () {
       });
     }
     if (R.life) el._life = buildLife(el, R.life);
+    if (R.clock) {   // hands drawn by the game on a blank painted face: the time a child reads must always be the game's
+      var ck = R.clock, hh = 5, mm = 4, ma = mm * 6, ha = (hh % 12) * 30 + mm * 0.5, sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none';
+      sv.innerHTML = '<g stroke="#3b2a1a" stroke-linecap="round"><line x1="' + ck.x + '" y1="' + ck.y + '" x2="' + ck.x + '" y2="' + (ck.y - ck.r * 0.5) + '" stroke-width="9" transform="rotate(' + ha + ' ' + ck.x + ' ' + ck.y + ')"/>' +
+        '<line x1="' + ck.x + '" y1="' + ck.y + '" x2="' + ck.x + '" y2="' + (ck.y - ck.r * 0.78) + '" stroke-width="6" transform="rotate(' + ma + ' ' + ck.x + ' ' + ck.y + ')"/></g><circle cx="' + ck.x + '" cy="' + ck.y + '" r="7" fill="#3b2a1a"/>';
+      el.appendChild(sv);
+    }
     if (R.onlyLit === 'prints') el.appendChild(svgLayer('onlyLit', printsSVG()));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
     els.stage.insertBefore(el, els.bar);
@@ -456,9 +491,9 @@ var GMQRooms = (function () {
               '<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 14 Q22 34 40 20 Q58 34 76 14" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>'];
   function lifeEl(parent, html, w, h) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:1;width:' + w + 'px;height:' + h + 'px'; d.innerHTML = html; parent.appendChild(d); return d; }
   function buildLife(el, L) {
-    var c = ['#fff7ee', '#ffe3ea', '#efe4ff'], out = { clouds: [], leaves: [], bird: null };
+    var c = ['#fff7ee', '#ffe3ea', '#efe4ff'], out = { clouds: [], leaves: [], bird: null }, uid = 'lc' + el.dataset.room;   // one id per room: shared clip ids clip with the wrong shape
     L.clouds.forEach(function (k, i) {
-      var w = k[2], svg = '<svg viewBox="0 0 220 90" width="' + w + '" height="' + (w * 90 / 220) + '"><defs><clipPath id="lc' + i + '"><path d="M20 80 Q0 80 8 60 Q4 36 34 38 Q44 10 80 18 Q104 0 130 20 Q170 10 178 40 Q216 40 210 66 Q214 82 190 82Z"/></clipPath></defs><g clip-path="url(#lc' + i + ')" opacity=".92"><rect width="220" height="30" fill="' + c[0] + '"/><rect y="30" width="220" height="28" fill="' + c[1] + '"/><rect y="58" width="220" height="40" fill="' + c[2] + '"/></g></svg>';
+      var w = k[2], svg = '<svg viewBox="0 0 220 90" width="' + w + '" height="' + (w * 90 / 220) + '"><defs><clipPath id="' + uid + i + '"><path d="M20 80 Q0 80 8 60 Q4 36 34 38 Q44 10 80 18 Q104 0 130 20 Q170 10 178 40 Q216 40 210 66 Q214 82 190 82Z"/></clipPath></defs><g clip-path="url(#' + uid + i + ')" opacity=".92"><rect width="220" height="30" fill="' + c[0] + '"/><rect y="30" width="220" height="28" fill="' + c[1] + '"/><rect y="58" width="220" height="40" fill="' + c[2] + '"/></g></svg>';
       out.clouds.push({ d: lifeEl(el, svg, w, w * 90 / 220), x: k[0], y: k[1], w: w, v: 7 + i * 2 });
     });
     L.leafTrees.forEach(function (t, k) { for (var i = 0; i < 2; i++) out.leaves.push({ d: lifeEl(el, '<svg viewBox="0 0 30 20" width="30" height="20"><path d="M2 10 Q15 -4 28 10 Q15 24 2 10Z" fill="#d9a03a" stroke="#7a5418" stroke-width="2"/></svg>', 30, 20), tree: t, t: i * 0.5 + k * 0.25 }); });
@@ -802,7 +837,7 @@ var GMQRooms = (function () {
       robotTrail = [];
       if (robotCame) { S.robotRoom = toId; S.rx = ex.enter[0]; S.ry = ex.enter[1] + 1; }
       busy = false; darkKey = ''; refreshRoom(); save();
-      say({ greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.' }[toId]);
+      say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.' }[toId]);
       walkTo(ex.walkIn[0], ex.walkIn[1]);
     }, 570);
   }
@@ -851,7 +886,7 @@ var GMQRooms = (function () {
     if (S.robotAwake) wakeRobot();
     if (S.darkOpt == null) { S.darkOpt = 'a1'; S.showB = true; S.showC = true; }
     refreshRoom(); drawPocket(); drawSwitches();
-    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screen (Marc\'s CT1)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screen (Marc\'s CT1, the Landing Field), with the outdoor size rule and the moving sky. The other screens come after Marc\'s next sitting. '; say(S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
+    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screens (Marc\'s CT1 and CT2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s CT1 (the Landing Field) and CT2 (Tower Square), with the outdoor size rule and the moving sky. The two are joined by the path on the right <b>for this test only</b>: on Chronosia, the square is across the river. The great clock\'s hands are drawn by the game. '; say(S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
     window.addEventListener('resize', function () { layout(); });

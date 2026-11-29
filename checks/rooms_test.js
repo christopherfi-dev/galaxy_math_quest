@@ -187,6 +187,15 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     ok(!(await p.isVisible('#tests')), 'Chronosia: the dark switches are hidden (it is afternoon)');
     await p.waitForTimeout(4000);
     ok(await p.evaluate(() => [...document.querySelectorAll('[data-room="landing"] svg path')].length > 0), 'Chronosia: the sky has its moving things');
+    // the path on the right leads to Tower Square (joined for the test only)
+    await p.mouse.click(b[0] + 1960 * b[2], b[1] + 880 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'square', null, { timeout: 15000 });
+    ok(await p.evaluate(() => GMQRooms.state.room === 'square'), 'Chronosia: the path on the right leads to Tower Square');
+    ok(await p.evaluate(() => document.querySelectorAll('[data-room="square"] svg line').length === 2), 'Chronosia: the game draws the great clock\'s two hands on the blank face');
+    await p.waitForTimeout(600);
+    await p.mouse.click(b[0] + 1000 * b[2], b[1] + 200 * b[2]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 15000 });
+    ok(/4 minutes past 5/.test(await p.textContent('#say')), 'Chronosia: the great clock\'s words match its drawn hands (5:04)');
+    await p.mouse.click(b[0] + 40 * b[2], b[1] + 890 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'landing', null, { timeout: 15000 });
+    ok(await p.evaluate(() => GMQRooms.state.room === 'landing'), 'Chronosia: and back to the Landing Field');
     ok(errs.length === 0, 'Chronosia: no errors');
     await p.close();
   }
