@@ -142,16 +142,15 @@ S('KN3', 'The Lookout', 'new: east of the White Arch',
           [LEFT, DOWN], "Show only one far valley, not many."),
   "one far valley only (the story's limit: all eight belong to the tower top).")
 
-# ---- READY, NOT ON: option (b) for the samey frame (29 November; waiting on Marc's answer, through the main thread) ----
-# Every outdoor screen made so far copied CT1's side trees, clouds and hills. If Marc picks (b), set FRESH_FRAME = True,
-# run this script, then run checks/rooms_gemini_batches.py and its test. Only screens not yet made get the sentence.
-FRESH_FRAME = False
+# ---- ON: option (b) for the samey frame [Source: Marc chose (b), 29 November, relayed by the main thread, commit 722f521] ----
+# Every outdoor screen made so far copied CT1's side trees, clouds and hills (measured 30 November: 14 of 17 differ from CT1's
+# side fifths by only 4 to 8 grey levels of 255). Only screens not yet made get the sentence: KN2 and KN3 (and their evening
+# copies, which copy the day picture), and the tower-top view KP8, which sits in PLACES. KC2 to KD4 and KN1 are made (batch 3).
+FRESH_FRAME = True
 OWN_FRAME = ("Keep the drawing style of the attached pictures, but NOT their trees, hills or clouds: give this place its own "
   "trees, its own skyline and its own clouds.")
-NOT_YET_MADE = ['KC2', 'KC3', 'KC4', 'KD1', 'KD4', 'KN1', 'KN2', 'KN3']
-if FRESH_FRAME:
-    for c in NOT_YET_MADE:
-        SCREENS[c]['box'] += ' ' + OWN_FRAME
+NOT_YET_MADE = ['KN2', 'KN3']
+NOT_YET_MADE_PLACES = ['KP8']
 
 PLACES = {
   'KP1': ('The Clock Tower, inside', "Draw the inside of the old Clock Tower: a round stone room. On the back wall, a big wooden board "
@@ -189,6 +188,13 @@ PLACES = {
           "left leading out to the hills; a stair going down on the right. " + IN_STYLE,
           "a lamp, a stone door, a stair down."),
 }
+
+if FRESH_FRAME:
+    for c in NOT_YET_MADE:
+        SCREENS[c]['box'] += ' ' + OWN_FRAME
+    for c in NOT_YET_MADE_PLACES:
+        n, txt, chk = PLACES[c]
+        PLACES[c] = (n, txt + ' ' + OWN_FRAME, chk)
 
 SHEETS = {
   'KX1': ('Temporal Tortoise', "draw a gentle Temporal Tortoise: its shell has rings like a clock with no hands. Draw it five times: "

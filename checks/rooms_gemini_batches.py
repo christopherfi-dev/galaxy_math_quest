@@ -5,7 +5,7 @@ Then check it:          python3 -I checks/rooms_gemini_batches_test.py
 It reads the Chronosia prompt book as Marc has it (the .md file), takes every box from it word for word,
 and groups the pictures still to make into Gemini batches. Nothing in a box is typed here, except:
   - the short wrapper that asks Gemini for several pictures (marked [Proposal]);
-  - KX7, a new small sheet this thread proposes (marked [Proposal]; it is not in the book yet).
+  - KX7 and KX8, new sheets this thread proposes (marked [Proposal]; they are not in the book yet).
 Writes proposals/GMQ_Gemini_Batches_v1_2026-11-29.md."""
 import re
 
@@ -69,6 +69,23 @@ KX7 = dict(code='KX7', name='the hook, the capsule and the pendulum [Proposal]',
            text=(SHEET_HEAD + " on a plain, flat, bright magenta background, " + KX7_WHAT +
                  " Spread out and not touching. No shadows on the background. No text, letters or numbers."))
 
+# ---- KX8: plants and rocks the game places at each screen's sides and front corners [Proposal, 30 November] ------------
+# Marc, 29 November: "certain items like trees ... that you could move around to different places ... different styles of trees."
+# Nothing here may look like a find (no fruit, holes, nests, doors, faces, rings or flat marked faces): those are taps elsewhere.
+KX8_WHAT = ("draw twelve plants and rocks for the outdoor screens, each one whole and standing upright on its own flat base, seen "
+            "from the front and a little above like the attached Landing Field. Along the top half, in a row, six trees, each as "
+            "tall as the top half: a tall, slim, dark green tree shaped like a candle flame; a wide tree with a flat top like an "
+            "open umbrella, on a thin, bent trunk; a weeping tree with long pale green branches hanging down like a curtain; a "
+            "round tree covered in rose-pink blossom; a tree with golden autumn leaves; an old tree whose trunk twists round and "
+            "round like a spring, with a small crown of lilac leaves. Along the bottom half, in a row, six small things, each as "
+            "tall as the bottom half: a round bush with small peach flowers; a clump of tall reeds and grasses; two round mossy "
+            "boulders side by side; a low patch of wildflowers in mint, lilac and peach; a low clump of curling ferns; a round "
+            "stone tub of flowers. No fruit, no holes, no nests, no doors, no faces and no marks on any of them.")
+KX8 = dict(code='KX8', name='trees, bushes, rocks and flowers [Proposal]', attach='the Docking Bay and `CT1_new_chat`',
+           text=(SHEET_HEAD + " on a plain, flat, bright magenta background, " + KX8_WHAT +
+                 " Spread out and not touching. No shadows on the background. No text, letters or numbers."))
+NEW_SHEETS = {'KX7': KX7, 'KX8': KX8}
+
 # ---- the plan: steps in order. A step is one Gemini message: one picture, or a batch of several. --------------------
 # kind: 'redo' or 'evening' or 'lit' pictures depend on another picture, so they always go alone.
 C = 'Chronosia (the new chat)'
@@ -83,6 +100,7 @@ PLAN = [
   (C, 'The river', ['KC1', 'KC2', 'KC3', 'KC4', 'KN1', 'KD1', 'KD4'], 'the river screens together, so the water matches', '[Proposal: the grouping]'),
   (C, 'Creatures and things', ['KX1', 'KX2', 'KX3', 'KX4', 'KX5', 'KX6'], 'cut-outs on magenta', '[Proposal: the grouping]'),
   (C, 'New, if Marc agrees: the hook, the capsule and the pendulum', ['KX7'], 'not in the book yet (section 4)', '[Proposal: new sheet]'),
+  (C, 'New, if Marc agrees: trees, bushes, rocks and flowers', ['KX8'], 'not in the book yet (section 4); one sheet of twelve, so the trees get the top half', '[Proposal: new sheet, 30 November]'),
   (C, 'Evening: the Landing Field', ['KD2e'], 'an evening copy attaches its own daytime picture', '[Source: prompt book]'),
   (C, 'Evening: Tower Square', ['KB2e'], 'if you skipped KB2r, its daytime picture is `CT2_new_chat`, which you keep as KB2', '[Source: prompt book]'),
   (C, 'Evening: the Hollow Tree', ['KB1e'], 'after KB1 is saved', '[Source: prompt book]'),
@@ -93,8 +111,8 @@ PLAN = [
 
 
 def item(code):
-    if code == 'KX7':
-        return KX7
+    if code in NEW_SHEETS:
+        return NEW_SHEETS[code]
     return chrono(code)
 
 
@@ -124,8 +142,8 @@ A('**Made by** `checks/rooms_gemini_batches.py`. It copies all 42 boxes word for
   'its own prompt book (section 6d) lists what is still to make.\n')
 A('---\n')
 
-total_c = sum(len(p[2]) for p in PLAN if p[0] == C and p[2] != ['KX7'])
-A("## Marc's calls (each with my pick; none is decided)\n")
+total_c = sum(len(p[2]) for p in PLAN if p[0] == C and p[2] not in (['KX7'], ['KX8']))
+A("## Marc's calls (each with my pick; 6 is new on 30 November)\n")
 A('1. **The Tower Square redo (KB2r).** CT2 already works. *My pick: skip it.* Running it costs 2 minutes, and its evening copy then waits for it.')
 A('2. **More evening copies.** Today: six (the Landing Field, Tower Square, the Hollow Tree, the Council Hall, Tick Lane and the '
   'tower-top view). The other screens get the game\'s dusk tint. Every screen would add 13 pictures (about 26 minutes), one at a time. '
@@ -135,7 +153,10 @@ A('3. **A new small sheet, KX7** (a rope with a hook, Sara\'s time capsule, a pe
 A(f'4. **Batch size.** *My pick: at most {MAX_BATCH} pictures a message.* Your Stardust batch 1 was 7, and all 7 were kept. '
   'If Gemini starts to join pictures or drift, go down to 4.')
 A('5. **What Chronosians look like** (KQ1 to KQ4 carry it: "friendly grown-ups of many shapes and skin colours, some with one eye '
-  'and some with three ..."). It is my [Proposal]. *My pick: as written.* Change it before the people batch if you want another look.\n')
+  'and some with three ..."). It is my [Proposal]. *My pick: as written.* Change it before the people batch if you want another look.')
+A('6. **A plants-and-rocks sheet, KX8** (six trees, six small things), so the game can give each outdoor screen its own trees '
+  'at the sides and front corners, some swaying (your words of 29 November). *My pick: make it* (one picture, 2 minutes; '
+  'twice if Gemini crowds the twelve). The game\'s side of it is on the test page with stand-in shapes.\n')
 
 A('## 0. How a batch works\n')
 A('- **One Gemini message asks for several pictures.** Copy one grey box, attach what it says, and send. Gemini makes the pictures one after another.')
@@ -168,7 +189,7 @@ A('1. **KD3 first:** the Cave Mouth redo. It is holding up the test page (Cave M
   'KB2 next only if you choose to run it (call 1).')
 A('2. **Then the rest of Chronosia,** in the new chat: the main road first, then the inside places and the people, then the rest '
   'of the valley, then the creatures and things. **The evening copies last,** each after its daytime picture.')
-A(f'3. **Count:** {total_c} pictures, the book\'s 42 (41 without KB2r), plus KX7 if you agree. Each appears once (the check proves it).\n')
+A(f'3. **Count:** {total_c} pictures, the book\'s 42 (41 without KB2r), plus KX7 and KX8 if you agree. Each appears once (the check proves it).\n')
 
 step = 0
 minutes = 0
@@ -240,12 +261,18 @@ A('')
 A('**Left out, and why:** soft sand comes from Xylophora, so it belongs to that planet\'s pictures. The Engine Core is the ship\'s part, '
   'drawn with the ship. Things that stay where they are (the sundial, the count stone, the boards, the eight small clocks, the gear door) '
   'are painted blank in their screen, and the game draws what a child reads on them.\n')
-A('**Chronosia plants and rocks:** *no sheet proposed* [Proposal]. KX3 has only leaves. Nothing in the game places a plant or a rock '
-  'by itself today: the trees, bushes and rocks are painted into each screen, and the Rapids\' stones are painted too (found by '
-  'exploring, the story\'s rule). A sheet would be needed only if the game later stands the cadet *behind* a bush or a rock, '
-  'for depth. That is not built.\n')
+A('**Chronosia plants and rocks: KX8** [Proposal, 30 November; changed from "no sheet" on 29 November]. Marc asked for screens '
+  'that do not all look the same, with "different styles of trees" that "you could move around" [Source: Marc, 29 November]. '
+  'Measured on 30 November: 14 of the 17 outdoor screens made so far carry the same side trees as CT1. KX8 gives the game six '
+  'trees and six small things (bushes, reeds, boulders, flowers, ferns, a flower tub) to stand at each screen\'s sides and '
+  'front corners, a different set on each screen, some swaying. Nothing on it may look like a thing to tap (no fruit, holes, '
+  'nests, doors or faces). The plan: `GMQ_Chronosia_Painted_v1_2026-11-29.md`, its note of 30 November.\n')
 A('**KX7, the new sheet** [Proposal]. Its words are the book\'s sheet style, word for word, with only the list of things new. '
   'It is in step ' + str(next(r[0] for r in rows if r[1] == ['KX7'])) + '. *Check:* the same rope in both; no words or numbers on the capsule.\n')
+A('**KX8, the second new sheet** [Proposal]. The same sheet words, with only the list new. It is in step ' +
+  str(next(r[0] for r in rows if r[1] == ['KX8'])) + '. *Check:* six trees along the top, six small things along the bottom; '
+  'every piece whole, upright, on a flat base, not touching; no fruit, holes, nests, doors or faces. '
+  '*If Gemini crowds the twelve,* make it twice: the six trees alone, then the six small things alone.\n')
 
 A('## 5. The whole plan in one table\n')
 A('| Step | Codes | Chat | Attach | Minutes | Running total | From |\n|---|---|---|---|---|---|---|')
@@ -253,7 +280,7 @@ for s, codes, chat, att, m, run, tag in rows:
     A(f"| {s} | {', '.join(codes)} | new | {att} | {m} | {run} | {tag} |")
 n_all = sum(len(r[1]) for r in rows)
 A(f'| **All** | **{n_all} pictures** in {len(rows)} messages | | | | **{minutes} minutes** | |\n')
-A(f'Without the optional KB2r and the proposed KX7: {n_all - 2} pictures, about {minutes - 2 * MIN_EACH} minutes. '
+A(f'Without the optional KB2r and the proposed KX7 and KX8: {n_all - 3} pictures, about {minutes - 3 * MIN_EACH} minutes. '
   'The minutes are my estimate: about 1 for Gemini a picture [Source: your tests], and about 1 to look and save [Proposal]. '
   'A batch may be quicker, since you wait once.\n')
 

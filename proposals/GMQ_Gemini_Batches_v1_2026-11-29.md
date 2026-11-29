@@ -5,13 +5,14 @@
 
 ---
 
-## Marc's calls (each with my pick; none is decided)
+## Marc's calls (each with my pick; 6 is new on 30 November)
 
 1. **The Tower Square redo (KB2r).** CT2 already works. *My pick: skip it.* Running it costs 2 minutes, and its evening copy then waits for it.
 2. **More evening copies.** Today: six (the Landing Field, Tower Square, the Hollow Tree, the Council Hall, Tick Lane and the tower-top view). The other screens get the game's dusk tint. Every screen would add 13 pictures (about 26 minutes), one at a time. *My pick: keep six.* The tint is enough for screens a child walks through; the six are where the evening is the story.
 3. **A new small sheet, KX7** (a rope with a hook, Sara's time capsule, a pendulum). The game uses all three, and no sheet has them (section 4). *My pick: make it* (one picture, 2 minutes).
 4. **Batch size.** *My pick: at most 7 pictures a message.* Your Stardust batch 1 was 7, and all 7 were kept. If Gemini starts to join pictures or drift, go down to 4.
 5. **What Chronosians look like** (KQ1 to KQ4 carry it: "friendly grown-ups of many shapes and skin colours, some with one eye and some with three ..."). It is my [Proposal]. *My pick: as written.* Change it before the people batch if you want another look.
+6. **A plants-and-rocks sheet, KX8** (six trees, six small things), so the game can give each outdoor screen its own trees at the sides and front corners, some swaying (your words of 29 November). *My pick: make it* (one picture, 2 minutes; twice if Gemini crowds the twelve). The game's side of it is on the test page with stand-in shapes.
 
 ## 0. How a batch works
 
@@ -37,7 +38,7 @@
 
 1. **KD3 first:** the Cave Mouth redo. It is holding up the test page (Cave Mouth joins east of the Landing Field). KB2 next only if you choose to run it (call 1).
 2. **Then the rest of Chronosia,** in the new chat: the main road first, then the inside places and the people, then the rest of the valley, then the creatures and things. **The evening copies last,** each after its daytime picture.
-3. **Count:** 42 pictures, the book's 42 (41 without KB2r), plus KX7 if you agree. Each appears once (the check proves it).
+3. **Count:** 42 pictures, the book's 42 (41 without KB2r), plus KX7 and KX8 if you agree. Each appears once (the check proves it).
 
 ## 3. The steps, in order
 
@@ -85,7 +86,7 @@ Picture 4 of 5 (KB3):
 In the same hand-drawn cartoon style as the attached pictures (clean dark outlines, soft painted shading), draw an OUTDOOR scene on Planet Chronosia in warm, still afternoon light. Use the same camera as the attached Landing Field picture: seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture, behind low hills or trees. The sky is made of clear, separate coloured stripes, like a flag (peach, rose, lilac, sky blue, mint), with a few small clouds. Open ground runs from about halfway down the picture to the bottom edge. Tall things (trees, buildings, rocks) stand only at the sides and the back; the middle of the ground is open and empty. NOTHING blocks the left or right edge where a path leaves: no wall, no fence, no river, no bushes across a way out. The bottom eighth of the picture is plain ground. Wide 16:9 picture. No people, no animals. No text, letters or numbers anywhere: every sign, board, plate, dial and clock face is blank. The place: a crossing of paths on open grass. At the back, a small round house with a pointed roof and round windows, its door open; maps can be glimpsed on the walls inside, but they are only coloured shapes, with no writing. Ways out: a path runs off the LEFT edge of the picture, about three quarters of the way down; a path runs off the RIGHT edge of the picture, about three quarters of the way down; a path runs back into the distance through a gap at the back; a path runs down off the BOTTOM edge of the picture, in the middle.
 
 Picture 5 of 5 (KN2):
-In the same hand-drawn cartoon style as the attached pictures (clean dark outlines, soft painted shading), draw an OUTDOOR scene on Planet Chronosia in warm, still afternoon light. Use the same camera as the attached Landing Field picture: seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture, behind low hills or trees. The sky is made of clear, separate coloured stripes, like a flag (peach, rose, lilac, sky blue, mint), with a few small clouds. Open ground runs from about halfway down the picture to the bottom edge. Tall things (trees, buildings, rocks) stand only at the sides and the back; the middle of the ground is open and empty. NOTHING blocks the left or right edge where a path leaves: no wall, no fence, no river, no bushes across a way out. The bottom eighth of the picture is plain ground. Wide 16:9 picture. No people, no animals. No text, letters or numbers anywhere: every sign, board, plate, dial and clock face is blank. The place: a narrow lane of small, cosy stone houses on both sides, with round windows and coloured doors. Over every door hangs a small round clock with a blank face and no hands. A few faces of children are pressed to the windows, looking out. In one sunny patch of the lane, a washing line with a few dripping clothes. A small bakery with a wide window at the back. Ways out: a path runs off the RIGHT edge of the picture, about three quarters of the way down (towards the hollow tree); a path runs back into the distance through a gap at the back; a path runs down off the BOTTOM edge of the picture, in the middle.
+In the same hand-drawn cartoon style as the attached pictures (clean dark outlines, soft painted shading), draw an OUTDOOR scene on Planet Chronosia in warm, still afternoon light. Use the same camera as the attached Landing Field picture: seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture, behind low hills or trees. The sky is made of clear, separate coloured stripes, like a flag (peach, rose, lilac, sky blue, mint), with a few small clouds. Open ground runs from about halfway down the picture to the bottom edge. Tall things (trees, buildings, rocks) stand only at the sides and the back; the middle of the ground is open and empty. NOTHING blocks the left or right edge where a path leaves: no wall, no fence, no river, no bushes across a way out. The bottom eighth of the picture is plain ground. Wide 16:9 picture. No people, no animals. No text, letters or numbers anywhere: every sign, board, plate, dial and clock face is blank. The place: a narrow lane of small, cosy stone houses on both sides, with round windows and coloured doors. Over every door hangs a small round clock with a blank face and no hands. A few faces of children are pressed to the windows, looking out. In one sunny patch of the lane, a washing line with a few dripping clothes. A small bakery with a wide window at the back. Ways out: a path runs off the RIGHT edge of the picture, about three quarters of the way down (towards the hollow tree); a path runs back into the distance through a gap at the back; a path runs down off the BOTTOM edge of the picture, in the middle. Keep the drawing style of the attached pictures, but NOT their trees, hills or clouds: give this place its own trees, its own skyline and its own clouds.
 ```
 
 *In this batch:* KA2 Quake Hill; KB4 Council Hall; KB1 Hollow Tree; KB3 Chart House; KN2 Tick Lane.
@@ -163,13 +164,13 @@ Picture 3 of 6 (KA4):
 In the same hand-drawn cartoon style as the attached pictures (clean dark outlines, soft painted shading), draw an OUTDOOR scene on Planet Chronosia in warm, still afternoon light. Use the same camera as the attached Landing Field picture: seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture, behind low hills or trees. The sky is made of clear, separate coloured stripes, like a flag (peach, rose, lilac, sky blue, mint), with a few small clouds. Open ground runs from about halfway down the picture to the bottom edge. Tall things (trees, buildings, rocks) stand only at the sides and the back; the middle of the ground is open and empty. NOTHING blocks the left or right edge where a path leaves: no wall, no fence, no river, no bushes across a way out. The bottom eighth of the picture is plain ground. Wide 16:9 picture. No people, no animals. No text, letters or numbers anywhere: every sign, board, plate, dial and clock face is blank. The place: a broken arch of white stone stands at the back: one side still up, the top fallen in big smooth blocks on the grass. The blocks are plain and smooth. On the right, a small tree with round golden-orange fruit. Far at the back right, a grey hill with a small round stone door in it, shut. Ways out: a path runs off the LEFT edge of the picture, about three quarters of the way down; a path runs down off the BOTTOM edge of the picture, in the middle; a path runs off the RIGHT edge of the picture, about three quarters of the way down (towards a lookout).
 
 Picture 4 of 6 (KN3):
-In the same hand-drawn cartoon style as the attached pictures (clean dark outlines, soft painted shading), draw an OUTDOOR scene on Planet Chronosia in warm, still afternoon light. Use the same camera as the attached Landing Field picture: seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture, behind low hills or trees. The sky is made of clear, separate coloured stripes, like a flag (peach, rose, lilac, sky blue, mint), with a few small clouds. Open ground runs from about halfway down the picture to the bottom edge. Tall things (trees, buildings, rocks) stand only at the sides and the back; the middle of the ground is open and empty. NOTHING blocks the left or right edge where a path leaves: no wall, no fence, no river, no bushes across a way out. The bottom eighth of the picture is plain ground. Wide 16:9 picture. No people, no animals. No text, letters or numbers anywhere: every sign, board, plate, dial and clock face is blank. The place: a grassy cliff edge high above a wide valley. Far away below and beyond, ONE other valley lies under its own single stripe of sky, a different colour, with tiny houses. A low wooden rail runs along the cliff edge at the back. One windswept tree on the right. Ways out: a path runs off the LEFT edge of the picture, about three quarters of the way down; a path runs down off the BOTTOM edge of the picture, in the middle. Show only one far valley, not many.
+In the same hand-drawn cartoon style as the attached pictures (clean dark outlines, soft painted shading), draw an OUTDOOR scene on Planet Chronosia in warm, still afternoon light. Use the same camera as the attached Landing Field picture: seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture, behind low hills or trees. The sky is made of clear, separate coloured stripes, like a flag (peach, rose, lilac, sky blue, mint), with a few small clouds. Open ground runs from about halfway down the picture to the bottom edge. Tall things (trees, buildings, rocks) stand only at the sides and the back; the middle of the ground is open and empty. NOTHING blocks the left or right edge where a path leaves: no wall, no fence, no river, no bushes across a way out. The bottom eighth of the picture is plain ground. Wide 16:9 picture. No people, no animals. No text, letters or numbers anywhere: every sign, board, plate, dial and clock face is blank. The place: a grassy cliff edge high above a wide valley. Far away below and beyond, ONE other valley lies under its own single stripe of sky, a different colour, with tiny houses. A low wooden rail runs along the cliff edge at the back. One windswept tree on the right. Ways out: a path runs off the LEFT edge of the picture, about three quarters of the way down; a path runs down off the BOTTOM edge of the picture, in the middle. Show only one far valley, not many. Keep the drawing style of the attached pictures, but NOT their trees, hills or clouds: give this place its own trees, its own skyline and its own clouds.
 
 Picture 5 of 6 (KP4):
 Draw a hidden glade on Planet Chronosia in soft afternoon light, seen like a stage: tall trees all round, a very old tree on the left, and a still, dark pond on the right, so still it looks like glass. Soft grass in the middle. A gap between the trees at the front left is the way out. Same hand-drawn cartoon style as the attached pictures. The sky, if it shows, is in clear stripes. Wide 16:9. No people, no animals. No text, letters or numbers.
 
 Picture 6 of 6 (KP8):
-Draw the view from the top of the Clock Tower on Planet Chronosia, looking out over a wide land at sunset: in the near middle, our valley with a river, a bridge, a little hall with pillars and green woods; beyond it, eight valleys spread out to the far hills, each under its own stripe of the sky, each stripe a different colour. A stone parapet runs along the bottom of the picture. Same hand-drawn cartoon style as the attached pictures. Wide 16:9. No people. No text, letters or numbers.
+Draw the view from the top of the Clock Tower on Planet Chronosia, looking out over a wide land at sunset: in the near middle, our valley with a river, a bridge, a little hall with pillars and green woods; beyond it, eight valleys spread out to the far hills, each under its own stripe of the sky, each stripe a different colour. A stone parapet runs along the bottom of the picture. Same hand-drawn cartoon style as the attached pictures. Wide 16:9. No people. No text, letters or numbers. Keep the drawing style of the attached pictures, but NOT their trees, hills or clouds: give this place its own trees, its own skyline and its own clouds.
 ```
 
 *In this batch:* KA1 Mountain Foot; KA3 The Meter Wood; KA4 White Arch; KN3 The Lookout; KP4 Tortoise Grove; KP8 The tower top: the view.
@@ -247,62 +248,72 @@ In the same hand-drawn cartoon style as the attached pictures, on a plain, flat,
 In the same hand-drawn cartoon style as the attached pictures, on a plain, flat, bright magenta background, draw these things separately: a coil of rope with a small iron hook tied to one end; the same rope thrown out straight, with the hook flying at its end; a small, old, round metal time capsule with a tight lid and a carrying handle, a little dented; a brass pendulum, a long thin rod with a round shiny weight at the bottom, hanging straight. Spread out and not touching. No shadows on the background. No text, letters or numbers.
 ```
 
-### Step 10. Evening: the Landing Field (one picture, about 2 minutes)
+### Step 10. New, if Marc agrees: trees, bushes, rocks and flowers (one picture, about 2 minutes)
+
+**Attach:** the Docking Bay and `CT1_new_chat`.  **Save as:** `KX8.png`.
+*Why this way:* not in the book yet (section 4); one sheet of twelve, so the trees get the top half. [Proposal: new sheet, 30 November]
+
+<!-- step 10; book: chronosia; codes: KX8 -->
+```
+In the same hand-drawn cartoon style as the attached pictures, on a plain, flat, bright magenta background, draw twelve plants and rocks for the outdoor screens, each one whole and standing upright on its own flat base, seen from the front and a little above like the attached Landing Field. Along the top half, in a row, six trees, each as tall as the top half: a tall, slim, dark green tree shaped like a candle flame; a wide tree with a flat top like an open umbrella, on a thin, bent trunk; a weeping tree with long pale green branches hanging down like a curtain; a round tree covered in rose-pink blossom; a tree with golden autumn leaves; an old tree whose trunk twists round and round like a spring, with a small crown of lilac leaves. Along the bottom half, in a row, six small things, each as tall as the bottom half: a round bush with small peach flowers; a clump of tall reeds and grasses; two round mossy boulders side by side; a low patch of wildflowers in mint, lilac and peach; a low clump of curling ferns; a round stone tub of flowers. No fruit, no holes, no nests, no doors, no faces and no marks on any of them. Spread out and not touching. No shadows on the background. No text, letters or numbers.
+```
+
+### Step 11. Evening: the Landing Field (one picture, about 2 minutes)
 
 **Attach:** its daytime picture (`CT1_new_chat`).  **Save as:** `KD2-evening.png`.
 *Why this way:* an evening copy attaches its own daytime picture. [Source: prompt book]
 
-<!-- step 10; book: chronosia; codes: KD2e -->
+<!-- step 11; book: chronosia; codes: KD2e -->
 ```
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but at early evening, after sunset: the same striped sky, deeper and dusky; warm lamplight glowing in every window and lamp; soft long shadows. Change nothing else. No text, letters or numbers.
 ```
 
-### Step 11. Evening: Tower Square (one picture, about 2 minutes)
+### Step 12. Evening: Tower Square (one picture, about 2 minutes)
 
 **Attach:** its daytime picture (`KB2`).  **Save as:** `KB2-evening.png`.
 *Why this way:* if you skipped KB2r, its daytime picture is `CT2_new_chat`, which you keep as KB2. [Source: prompt book]
 
-<!-- step 11; book: chronosia; codes: KB2e -->
+<!-- step 12; book: chronosia; codes: KB2e -->
 ```
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but at early evening, after sunset: the same striped sky, deeper and dusky; warm lamplight glowing in every window and lamp; soft long shadows. Change nothing else. No text, letters or numbers.
 ```
 
-### Step 12. Evening: the Hollow Tree (one picture, about 2 minutes)
+### Step 13. Evening: the Hollow Tree (one picture, about 2 minutes)
 
 **Attach:** its daytime picture (`KB1`).  **Save as:** `KB1-evening.png`.
 *Why this way:* after KB1 is saved. [Source: prompt book]
 
-<!-- step 12; book: chronosia; codes: KB1e -->
+<!-- step 13; book: chronosia; codes: KB1e -->
 ```
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but at early evening, after sunset: the same striped sky, deeper and dusky; warm lamplight glowing in every window and lamp; soft long shadows. Change nothing else. No text, letters or numbers.
 ```
 
-### Step 13. Evening: the Council Hall (one picture, about 2 minutes)
+### Step 14. Evening: the Council Hall (one picture, about 2 minutes)
 
 **Attach:** its daytime picture (`KB4`).  **Save as:** `KB4-evening.png`.
 *Why this way:* after KB4 is saved. [Source: prompt book]
 
-<!-- step 13; book: chronosia; codes: KB4e -->
+<!-- step 14; book: chronosia; codes: KB4e -->
 ```
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but at early evening, after sunset: the same striped sky, deeper and dusky; warm lamplight glowing in every window and lamp; soft long shadows. Change nothing else. No text, letters or numbers.
 ```
 
-### Step 14. Evening: Tick Lane (one picture, about 2 minutes)
+### Step 15. Evening: Tick Lane (one picture, about 2 minutes)
 
 **Attach:** its daytime picture (`KN2`).  **Save as:** `KN2-evening.png`.
 *Why this way:* after KN2 is saved. [Source: prompt book]
 
-<!-- step 14; book: chronosia; codes: KN2e -->
+<!-- step 15; book: chronosia; codes: KN2e -->
 ```
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but at early evening, after sunset: the same striped sky, deeper and dusky; warm lamplight glowing in every window and lamp; soft long shadows. Change nothing else. No text, letters or numbers.
 ```
 
-### Step 15. Evening: the tower-top view (one picture, about 2 minutes)
+### Step 16. Evening: the tower-top view (one picture, about 2 minutes)
 
 **Attach:** its daytime picture (`KP8`).  **Save as:** `KP8-evening.png`.
 *Why this way:* after KP8 is saved. [Source: prompt book]
 
-<!-- step 15; book: chronosia; codes: KP8e -->
+<!-- step 16; book: chronosia; codes: KP8e -->
 ```
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but at early evening, after sunset: the same striped sky, deeper and dusky; warm lamplight glowing in every window and lamp; soft long shadows. Change nothing else. No text, letters or numbers.
 ```
@@ -346,9 +357,11 @@ I went through every moving or living thing in the life table (`GMQ_Chronosia_Pa
 
 **Left out, and why:** soft sand comes from Xylophora, so it belongs to that planet's pictures. The Engine Core is the ship's part, drawn with the ship. Things that stay where they are (the sundial, the count stone, the boards, the eight small clocks, the gear door) are painted blank in their screen, and the game draws what a child reads on them.
 
-**Chronosia plants and rocks:** *no sheet proposed* [Proposal]. KX3 has only leaves. Nothing in the game places a plant or a rock by itself today: the trees, bushes and rocks are painted into each screen, and the Rapids' stones are painted too (found by exploring, the story's rule). A sheet would be needed only if the game later stands the cadet *behind* a bush or a rock, for depth. That is not built.
+**Chronosia plants and rocks: KX8** [Proposal, 30 November; changed from "no sheet" on 29 November]. Marc asked for screens that do not all look the same, with "different styles of trees" that "you could move around" [Source: Marc, 29 November]. Measured on 30 November: 14 of the 17 outdoor screens made so far carry the same side trees as CT1. KX8 gives the game six trees and six small things (bushes, reeds, boulders, flowers, ferns, a flower tub) to stand at each screen's sides and front corners, a different set on each screen, some swaying. Nothing on it may look like a thing to tap (no fruit, holes, nests, doors or faces). The plan: `GMQ_Chronosia_Painted_v1_2026-11-29.md`, its note of 30 November.
 
 **KX7, the new sheet** [Proposal]. Its words are the book's sheet style, word for word, with only the list of things new. It is in step 9. *Check:* the same rope in both; no words or numbers on the capsule.
+
+**KX8, the second new sheet** [Proposal]. The same sheet words, with only the list new. It is in step 10. *Check:* six trees along the top, six small things along the bottom; every piece whole, upright, on a flat base, not touching; no fruit, holes, nests, doors or faces. *If Gemini crowds the twelve,* make it twice: the six trees alone, then the six small things alone.
 
 ## 5. The whole plan in one table
 
@@ -363,15 +376,16 @@ I went through every moving or living thing in the life table (`GMQ_Chronosia_Pa
 | 7 | KC1, KC2, KC3, KC4, KN1, KD1, KD4 | new | the Docking Bay and `CT1_new_chat` | 14 | 60 | [Proposal: the grouping] |
 | 8 | KX1, KX2, KX3, KX4, KX5, KX6 | new | the Docking Bay and `CT1_new_chat` | 12 | 72 | [Proposal: the grouping] |
 | 9 | KX7 | new | the Docking Bay and `CT1_new_chat` | 2 | 74 | [Proposal: new sheet] |
-| 10 | KD2e | new | its daytime picture (`CT1_new_chat`) | 2 | 76 | [Source: prompt book] |
-| 11 | KB2e | new | its daytime picture (`KB2`) | 2 | 78 | [Source: prompt book] |
-| 12 | KB1e | new | its daytime picture (`KB1`) | 2 | 80 | [Source: prompt book] |
-| 13 | KB4e | new | its daytime picture (`KB4`) | 2 | 82 | [Source: prompt book] |
-| 14 | KN2e | new | its daytime picture (`KN2`) | 2 | 84 | [Source: prompt book] |
-| 15 | KP8e | new | its daytime picture (`KP8`) | 2 | 86 | [Source: prompt book] |
-| **All** | **43 pictures** in 15 messages | | | | **86 minutes** | |
+| 10 | KX8 | new | the Docking Bay and `CT1_new_chat` | 2 | 76 | [Proposal: new sheet, 30 November] |
+| 11 | KD2e | new | its daytime picture (`CT1_new_chat`) | 2 | 78 | [Source: prompt book] |
+| 12 | KB2e | new | its daytime picture (`KB2`) | 2 | 80 | [Source: prompt book] |
+| 13 | KB1e | new | its daytime picture (`KB1`) | 2 | 82 | [Source: prompt book] |
+| 14 | KB4e | new | its daytime picture (`KB4`) | 2 | 84 | [Source: prompt book] |
+| 15 | KN2e | new | its daytime picture (`KN2`) | 2 | 86 | [Source: prompt book] |
+| 16 | KP8e | new | its daytime picture (`KP8`) | 2 | 88 | [Source: prompt book] |
+| **All** | **44 pictures** in 16 messages | | | | **88 minutes** | |
 
-Without the optional KB2r and the proposed KX7: 41 pictures, about 82 minutes. The minutes are my estimate: about 1 for Gemini a picture [Source: your tests], and about 1 to look and save [Proposal]. A batch may be quicker, since you wait once.
+Without the optional KB2r and the proposed KX7 and KX8: 41 pictures, about 82 minutes. The minutes are my estimate: about 1 for Gemini a picture [Source: your tests], and about 1 to look and save [Proposal]. A batch may be quicker, since you wait once.
 
 ## 6. What could prove this wrong
 

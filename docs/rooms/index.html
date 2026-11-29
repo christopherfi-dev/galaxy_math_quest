@@ -73,9 +73,22 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
 #tests { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 #tests h3 { margin: 0; font: 700 .85rem var(--display); color: var(--muted); letter-spacing: .04em; }
 #tests .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .85rem; color: var(--muted); }
-#tests button { min-height: 36px; padding: 4px 10px; font-size: .85rem; }
-#tests button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+#dressTests { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+#dressTests h3 { margin: 0; font: 700 .85rem var(--display); color: var(--muted); letter-spacing: .04em; }
+#dressTests .row { display: flex; flex-wrap: wrap; gap: 6px; }
+#dressTests button, #tests button { min-height: 36px; padding: 4px 10px; font-size: .85rem; }
+#tests button.on, #dressTests button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 #note { font-size: .82rem; color: var(--muted); line-height: 1.4; margin-top: auto; }
+/* KX8 dressing [Proposal, 30 November]: plants and rocks the game stands at each outdoor screen's sides and front corners */
+.dress { position: absolute; pointer-events: none; }
+.dress svg { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.dress.s1 svg { animation: gmqSway1 7s ease-in-out infinite alternate; }
+.dress.s2 svg { animation: gmqSway2 4.6s ease-in-out infinite alternate; }
+@keyframes gmqSway1 { from { transform: skewX(-1deg); } to { transform: skewX(1deg); } }
+@keyframes gmqSway2 { from { transform: skewX(-4deg); } to { transform: skewX(4deg); } }
+#stage.still .dress svg { animation: none; }
+#stage.nodress .dress { display: none; }
+@media (prefers-reduced-motion: reduce) { .dress svg { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -96,6 +109,9 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
       <div class="row">Darkness: <button data-a="painted">A0 as painted</button><button data-a="a1">A1 darker (chosen)</button><button data-a="a2">A2 darkest</button></div>
       <div class="row"><button data-t="showB">B: seen only in the light</button><button data-t="showC">C: seen only in the dark</button></div>
       <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button></div>
+    </div>
+    <div id="dressTests" style="display:none"><h3>TEST SWITCHES: KX8, TREES AND ROCKS (stand-in shapes)</h3>
+      <div class="row"><button id="dressBtn" class="on">Trees and rocks: on</button><button id="swayBtn" class="on">Swaying: on</button></div>
     </div>
     <div id="note">A test page. Four of Marc's Gemini rooms. The Docking Bay, the Entry Hall (north) and the Hangar (east) are joined as on Tally Station. The Greenhouse is joined to the Entry Hall <b>for this test only</b>: on Tally Station it is far away. The cadet, the robot, the battery, the tin and the key card are cut out and placed by the game. The game writes every word and number, and draws the Hangar's three gauges over the painted ones.</div>
   </div>
@@ -206,7 +222,8 @@ var GMQRooms = (function () {
         { id: 'eastC', box: [1910,800,2000,960], stand: [1960,880], face: 'right', exit: { to: 'cave', dx: 1, dy: 0, enter: [40,800], walkIn: [300,800] } },   // the board's own way: the Cave Mouth is east of the Landing Field
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,620], face: 'back' }
       ],
-      life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] }
+      life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] },
+      dress: [['spire', 120, 650], ['blossom', 1890, 640, 1], ['flowers', 420, 1000], ['boulders', 1560, 1000]]   // KX8 [Proposal]: piece, base x, base y, mirrored
     },
     cave: {  // Chronosia, KD3 (Marc's redo of CT3): the river only far at the back left; ground runs off both side edges
       world: 'chrono', name: 'The Cave Mouth', dark: 'kd3', lit: null, big: 2360,
@@ -228,7 +245,8 @@ var GMQRooms = (function () {
         { id: 'cvWest', box: [0,700,90,900], stand: [40,800], face: 'left', exit: { to: 'landing', dx: -1, dy: 0, enter: [1960,880], walkIn: [1680,880] } },
         { id: 'cvEast', box: [1910,800,2000,990], stand: [1960,890], face: 'right', exit: { to: 'square', dx: 1, dy: 0, enter: [40,860], walkIn: [320,860] } }   // joined for the test only: on Chronosia this way leads to the Ring of Stones
       ],
-      life: { sky: [30, 200], clouds: [[150, 90, 300], [1250, 70, 260]], leafTrees: [] }
+      life: { sky: [30, 200], clouds: [[150, 90, 300], [1250, 70, 260]], leafTrees: [] },
+      dress: [['bush', 60, 640], ['spring', 1940, 560, 1], ['fern', 1600, 1000]]
     },
     square: {  // Chronosia, KB2 (Marc's redo of CT2): the low walls are gone; wide cobbled paths run off both side edges
       world: 'chrono', name: 'Tower Square', dark: 'kb2', lit: null, big: 2360,
@@ -248,7 +266,8 @@ var GMQRooms = (function () {
         { id: 'benchR', box: [1475,630,1680,800], stand: [1440,830], face: 'right' }
       ],
       clock: { x: 1000, y: 205, r: 72 },     // the painted face is blank: the game draws the stopped hands (5:04, rule R14)
-      life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] }
+      life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
+      dress: [['weeper', 110, 640], ['golden', 1910, 650, 1], ['tub', 310, 1000], ['tub', 1690, 1000, 1]]
     },
     hangar: {  // R15, Marc's batch 1
       name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', big: 1344,
@@ -497,6 +516,7 @@ var GMQRooms = (function () {
       });
     }
     if (R.life) el._life = buildLife(el, R.life);
+    if (R.dress) buildDress(el, id);
     if (R.clock) {   // hands AND minute ticks drawn by the game on a blank painted face: Gemini paints only the 12 hour marks,
                      // and with those alone a child counting by fives reads 5:04 as 5:05 (found by the main thread, 29 Nov)
       var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -566,6 +586,57 @@ var GMQRooms = (function () {
     var face = b.back ? -b.dir : b.dir;
     b.d.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,' + (b.y + Math.sin(b.f * 3) * 6).toFixed(1) + 'px,0)' + (face > 0 ? '' : ' scaleX(-1)');
     if (b.x < -220 || b.x > W + 220) { b.on = false; b.d.style.display = 'none'; }
+  }
+
+
+  // ---------- KX8: trees, bushes, rocks and flowers the game stands at each outdoor screen's sides and front corners ----------
+  // [Proposal, 30 November] Stand-in shapes until Marc's KX8 sheet is cut out. Each piece: its real height (cm; the cadet is 130),
+  // its width over height, and how it sways (0 still, 1 a tree, 2 reeds and flowers). The rules (checks/rooms_dress_test.js):
+  // a piece never covers a tap box (only the painted trees and the sky), keeps clear of every way out, stands off the walk floor,
+  // never hides the cadet at a place it stops, at most two sway, and no two screens carry the same set.
+  var OL = 'stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"';
+  function trunk(x, y0, y1, w) { return '<path d="M' + (x - w / 2) + ' ' + y1 + ' Q' + (x - w * 0.3) + ' ' + ((y0 + y1) / 2) + ' ' + (x - w * 0.25) + ' ' + y0 + ' L' + (x + w * 0.25) + ' ' + y0 + ' Q' + (x + w * 0.3) + ' ' + ((y0 + y1) / 2) + ' ' + (x + w / 2) + ' ' + y1 + 'Z" fill="#7a5230" ' + OL + '/>'; }
+  function blobs(list, fill, hi) { return list.map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="' + fill + '" ' + OL + '/>'; }).join('') +
+    list.map(function (c) { return '<circle cx="' + (c[0] - c[2] * 0.3) + '" cy="' + (c[1] - c[2] * 0.3) + '" r="' + (c[2] * 0.45) + '" fill="' + hi + '" opacity=".55"/>'; }).join(''); }
+  var KX8 = {
+    spire:   { cm: 520, r: 0.38, sway: 1, vb: [76, 200], svg: function () { return trunk(38, 160, 199, 12) + '<path d="M38 3 C58 50 70 110 58 162 Q38 176 18 162 C6 110 18 50 38 3Z" fill="#2f6b3a" ' + OL + '/><path d="M33 30 C26 70 24 110 28 150" stroke="#5c9a55" stroke-width="5" fill="none" stroke-linecap="round"/>'; } },
+    parasol: { cm: 380, r: 1.15, sway: 1, vb: [230, 200], svg: function () { return '<path d="M108 199 Q96 150 112 110 Q124 80 110 70 L124 70 Q138 84 126 112 Q112 150 124 199Z" fill="#7a5230" ' + OL + '/><path d="M8 92 Q18 34 115 28 Q212 34 222 92 Q115 112 8 92Z" fill="#5f8f3a" ' + OL + '/><path d="M40 70 Q115 40 190 70" stroke="#8fbd5f" stroke-width="7" fill="none" stroke-linecap="round"/>'; } },
+    weeper:  { cm: 420, r: 0.8, sway: 1, vb: [160, 200], svg: function () { var s = trunk(80, 70, 199, 18) + '<path d="M12 120 Q14 18 80 12 Q146 18 148 120 Q80 96 12 120Z" fill="#9cc46a" ' + OL + '/>';
+               for (var i = 0; i < 9; i++) { var x = 18 + i * 15.5; s += '<path d="M' + x + ' ' + (104 - Math.abs(4 - i) * 3) + ' Q' + (x - 4) + ' 140 ' + (x + 2) + ' ' + (166 + (i % 3) * 6) + '" stroke="#6f9b45" stroke-width="7" fill="none" stroke-linecap="round"/>'; } return s; } },
+    blossom: { cm: 400, r: 0.85, sway: 0, vb: [170, 200], svg: function () { return trunk(85, 110, 199, 20) + blobs([[50, 90, 38], [120, 88, 40], [85, 55, 46], [85, 110, 36]], '#f2a5b8', '#fde3ea') +
+               [[40, 70], [70, 40], [110, 60], [130, 100], [90, 95], [55, 112]].map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="4" fill="#fff6f8"/>'; }).join(''); } },
+    golden:  { cm: 430, r: 0.8, sway: 1, vb: [160, 200], svg: function () { return trunk(80, 105, 199, 20) + blobs([[45, 95, 36], [115, 95, 36], [80, 58, 46], [80, 110, 34]], '#e2a33a', '#ffd98a'); } },
+    spring:  { cm: 450, r: 0.55, sway: 1, vb: [110, 200], svg: function () { return '<path d="M55 199 C25 182 85 160 55 140 C25 120 85 100 55 80" stroke="#3b2a1a" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M55 199 C25 182 85 160 55 140 C25 120 85 100 55 80" stroke="#8a5e36" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+               blobs([[35, 60, 26], [75, 60, 26], [55, 38, 30]], '#b49ad8', '#e6dbff'); } },
+    bush:    { cm: 110, r: 1.4, sway: 0, vb: [140, 100], svg: function () { return blobs([[35, 62, 30], [105, 62, 30], [70, 45, 38], [70, 70, 28]], '#5b9a4a', '#9ccb7c') +
+               [[30, 50], [58, 30], [92, 38], [110, 62], [72, 66], [44, 74]].map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="5" fill="#f6b68a" ' + OL.replace('3"', '1.5"') + '/>'; }).join(''); } },
+    reeds:   { cm: 130, r: 0.8, sway: 2, vb: [80, 100], svg: function () { var s = '';
+               [[12, -8], [24, -3], [34, 2], [44, 5], [56, 9], [68, 12]].forEach(function (b, i) { s += '<path d="M' + (30 + i * 4) + ' 99 Q' + (b[0] + 4) + ' 50 ' + b[0] + ' ' + (10 + (i % 3) * 8) + '" stroke="#3b2a1a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M' + (30 + i * 4) + ' 99 Q' + (b[0] + 4) + ' 50 ' + b[0] + ' ' + (10 + (i % 3) * 8) + '" stroke="#6fa04a" stroke-width="4" fill="none" stroke-linecap="round"/>'; });
+               return s + '<rect x="20" y="12" width="7" height="22" rx="3.5" fill="#7a5230" ' + OL.replace('3"', '1.5"') + '/><rect x="52" y="20" width="7" height="22" rx="3.5" fill="#7a5230" ' + OL.replace('3"', '1.5"') + '/>'; } },
+    boulders:{ cm: 80, r: 1.8, sway: 0, vb: [180, 100], svg: function () { return '<path d="M6 98 Q0 40 55 30 Q105 28 108 98Z" fill="#8d9299" ' + OL + '/><path d="M90 98 Q88 52 132 48 Q176 50 174 98Z" fill="#9aa0a6" ' + OL + '/><path d="M20 44 Q55 22 92 42 Q55 40 20 44Z" fill="#6f9a4a"/><path d="M104 56 Q132 40 160 58 Q132 54 104 56Z" fill="#6f9a4a"/>'; } },
+    flowers: { cm: 35, r: 2.2, sway: 2, vb: [220, 100], svg: function () { var s = '<path d="M4 99 Q30 52 110 48 Q190 52 216 99Z" fill="#6fa04a" ' + OL + '/>', c = ['#9fe0c8', '#c3a6e8', '#f6b68a'];
+               for (var i = 0; i < 11; i++) { var x = 20 + i * 18, y = 40 + (i % 3) * 14; s += '<path d="M' + x + ' 92 L' + x + ' ' + y + '" stroke="#4f7d34" stroke-width="3"/><circle cx="' + x + '" cy="' + y + '" r="8" fill="' + c[i % 3] + '" ' + OL.replace('3"', '1.5"') + '/>'; } return s; } },
+    fern:    { cm: 70, r: 1.4, sway: 2, vb: [140, 100], svg: function () { var s = '';
+               [[-60, 40], [-35, 15], [0, 5], [35, 15], [60, 40]].forEach(function (f) { s += '<path d="M70 99 Q' + (70 + f[0] * 0.5) + ' ' + (f[1] + 20) + ' ' + (70 + f[0]) + ' ' + f[1] + ' Q' + (70 + f[0] * 0.7) + ' ' + (f[1] + 40) + ' 74 99Z" fill="#4f8a3e" ' + OL + '/>'; }); return s; } },
+    tub:     { cm: 70, r: 1.1, sway: 0, vb: [110, 100], svg: function () { return blobs([[30, 40, 18], [55, 30, 22], [80, 40, 18]], '#5b9a4a', '#9ccb7c') + '<circle cx="40" cy="26" r="6" fill="#f6b68a"/><circle cx="66" cy="22" r="6" fill="#c3a6e8"/><circle cx="82" cy="36" r="6" fill="#9fe0c8"/>' +
+               '<path d="M10 50 L100 50 L92 96 Q55 102 18 96Z" fill="#b8ad9c" ' + OL + '/><path d="M10 50 L100 50 L100 60 L10 60Z" fill="#cfc5b4" ' + OL + '/>'; } }
+  };
+  function dressBoxes(id) {
+    var R = ROOMS[id];
+    return (R.dress || []).map(function (d) {
+      var P = KX8[d[0]], h = depthH(R, d[2]) * P.cm / 130, w = h * P.r;
+      return { piece: d[0], x: d[1], y: d[2], flip: !!d[3], sway: P.sway, w: w, h: h, box: [d[1] - w / 2, d[2] - h, d[1] + w / 2, d[2]] };
+    });
+  }
+  function buildDress(el, id) {
+    dressBoxes(id).forEach(function (b, i) {
+      var P = KX8[b.piece], d = document.createElement('div');
+      d.className = 'dress' + (P.sway ? ' s' + P.sway : ''); d.dataset.piece = b.piece;
+      d.style.cssText = 'left:' + b.box[0].toFixed(1) + 'px;top:' + b.box[1].toFixed(1) + 'px;width:' + b.w.toFixed(1) + 'px;height:' + b.h.toFixed(1) + 'px;z-index:' + Math.round(b.y) + (b.flip ? ';transform:scaleX(-1)' : '');
+      d.innerHTML = '<svg viewBox="0 0 ' + P.vb[0] + ' ' + P.vb[1] + '" preserveAspectRatio="none">' + P.svg() + '</svg>';
+      if (P.sway) d.firstChild.style.animationDelay = (-((i * 2.3 + b.x / 300) % 7)).toFixed(2) + 's';   // the pieces never sway in step
+      el.appendChild(d);
+    });
   }
 
   // ---------- the dark: three options to compare (all [Proposal]) ----------
@@ -942,7 +1013,17 @@ var GMQRooms = (function () {
     if (S.robotAwake) wakeRobot();
     if (S.darkOpt == null) { S.darkOpt = 'a1'; S.showB = true; S.showC = true; }
     refreshRoom(); drawPocket(); drawSwitches();
-    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screens (Marc\'s KD2, KD3 and KB2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KD2 (the Landing Field), KD3 (the Cave Mouth, east of it, as on the board) and KB2 (Tower Square), with the outdoor size rule and the moving sky. The Cave Mouth\'s right-hand path leads to Tower Square <b>for this test only</b>: on Chronosia, the square is across the river. The great clock\'s hands are drawn by the game. '; say(S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
+    if (WORLD === 'chrono') {
+      document.getElementById('dressTests').style.display = '';
+      var dB = document.getElementById('dressBtn'), sB = document.getElementById('swayBtn');
+      if (/[?&]dress=0/.test(location.search)) els.stage.classList.add('nodress');
+      var drawDressBtns = function () { var on = !els.stage.classList.contains('nodress'), sw = !els.stage.classList.contains('still');
+        dB.classList.toggle('on', on); dB.textContent = 'Trees and rocks: ' + (on ? 'on' : 'off'); sB.classList.toggle('on', sw); sB.textContent = 'Swaying: ' + (sw ? 'on' : 'off'); };
+      dB.addEventListener('click', function () { els.stage.classList.toggle('nodress'); drawDressBtns(); });
+      sB.addEventListener('click', function () { els.stage.classList.toggle('still'); drawDressBtns(); });
+      drawDressBtns();
+    }
+    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screens (Marc\'s KD2, KD3 and KB2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KD2 (the Landing Field), KD3 (the Cave Mouth, east of it, as on the board) and KB2 (Tower Square), with the outdoor size rule and the moving sky. <b>New (30 November):</b> the trees, bushes, reeds, flowers and tubs standing in front of the painted ones are <b>stand-in shapes</b> for the proposed KX8 sheet: each screen gets its own set, so no two look alike, and a few sway. Switch them off below to compare. The Cave Mouth\'s right-hand path leads to Tower Square <b>for this test only</b>: on Chronosia, the square is across the river. The great clock\'s hands are drawn by the game. '; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
     window.addEventListener('resize', function () { layout(); });
@@ -954,6 +1035,7 @@ var GMQRooms = (function () {
   return {
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
+    dressBoxes: dressBoxes, KX8: KX8, depthH: depthH,
     tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); }
   };
 })();

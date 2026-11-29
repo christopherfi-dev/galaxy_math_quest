@@ -1,0 +1,100 @@
+// KX8 dressing check (painted rooms thread, 30 November 2026): the trees, bushes, rocks and flowers the game stands at
+// each Chronosia outdoor screen's sides and front corners ([Proposal]; stand-in shapes on the test page until KX8 is cut out).
+// Run from the repo root:  node checks/rooms_dress_test.js [outdir]
+// Checks, for every Chronosia room on docs/rooms/?world=chronosia:
+//   1. no piece covers a tap box (only the painted trees, the sky and the cliff may lie behind a piece);
+//   2. no piece comes near a way out (each exit box widened by 120 across and 40 up and down);
+//   3. every piece stands off the walk floor (the cadet never walks through a trunk);
+//   4. no piece hides more than a quarter of the cadet at the start or at any place the cadet stops;
+//   5. at most two pieces sway on a screen, and nothing stands in the game's icon row (below y 1000, plus 10 for the base line);
+//   6. no two screens carry the same set of pieces, and screens joined by a way out share at most one piece;
+//   7. no errors; pictures at iPad sideways, iPad upright and phone, with the pieces on and off; the cost on a 4x slower CPU.
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', 'docs');
+const OUT = process.argv[2] || path.join(require('os').tmpdir(), 'gmq_dress_pictures');
+fs.mkdirSync(OUT, { recursive: true });
+const TYPES = { '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json' };
+const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
+  fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
+let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+const SCENERY = ['treesL', 'treesR', 'skyC', 'cliff'];   // painted backdrops: a piece may stand in front of them
+const KEY = 'gmqRoomsTest_chrono_v1';
+
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  const URL = 'http://localhost:' + server.address().port + '/rooms/?world=chronosia';
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto(URL); await p.evaluate(k => localStorage.removeItem(k), KEY); await p.reload(); await p.waitForTimeout(800);
+
+  const R = await p.evaluate(([SCENERY]) => {
+    const G = GMQRooms, out = {};
+    const meet = (a, c) => a[0] < c[2] && c[0] < a[2] && a[1] < c[3] && c[1] < a[3];
+    const area = (a, c) => Math.max(0, Math.min(a[2], c[2]) - Math.max(a[0], c[0])) * Math.max(0, Math.min(a[3], c[3]) - Math.max(a[1], c[1]));
+    for (const id in G.ROOMS) {
+      const Rm = G.ROOMS[id]; if (Rm.world !== 'chrono') continue;
+      const P = G.dressBoxes(id), r = { pieces: P.map(x => x.piece), tap: [], exit: [], floor: [], hide: [], sway: P.filter(x => x.sway).length, links: [] };
+      Rm.spots.forEach(s => {
+        P.forEach(x => {
+          if (s.exit) { const e = [s.box[0] - 120, s.box[1] - 40, s.box[2] + 120, s.box[3] + 40]; if (meet(x.box, e)) r.exit.push(x.piece + '@' + s.id); if (s.exit.to) r.links.push(s.exit.to); }
+          else if (!SCENERY.includes(s.id) && meet(x.box, s.box)) r.tap.push(x.piece + '@' + s.id);
+        });
+      });
+      P.forEach(x => { if (G.walkable(Rm, x.x, x.y - 2)) r.floor.push(x.piece); if (x.box[3] > 1010) r.floor.push(x.piece + ' (in the icon row)'); });
+      const stops = [['start', [Rm.start.x, Rm.start.y]]].concat(Rm.spots.map(s => [s.id, s.stand]));
+      stops.forEach(([n, q]) => { const h = G.depthH(Rm, q[1]), w = h * 0.45, c = [q[0] - w / 2, q[1] - h, q[0] + w / 2, q[1]];
+        const hid = P.filter(x => x.y > q[1]).reduce((s, x) => s + area(c, x.box), 0) / (w * h); if (hid > 0.25) r.hide.push(n + ' ' + Math.round(hid * 100) + '%'); });
+      out[id] = r;
+    }
+    return out;
+  }, [SCENERY]);
+  const ids = Object.keys(R);
+  ok(ids.length >= 3, `Chronosia rooms with pieces: ${ids.map(i => i + ' (' + R[i].pieces.join(', ') + ')').join('; ')}`);
+  for (const id of ids) {
+    const r = R[id];
+    ok(r.tap.length === 0, `${id}: no piece covers a tap box${r.tap.length ? ': ' + r.tap.join(', ') : ''}`);
+    ok(r.exit.length === 0, `${id}: every way out stays clear${r.exit.length ? ': ' + r.exit.join(', ') : ''}`);
+    ok(r.floor.length === 0, `${id}: every piece stands off the walk floor and above the icon row${r.floor.length ? ': ' + r.floor.join(', ') : ''}`);
+    ok(r.hide.length === 0, `${id}: the cadet is never more than a quarter hidden where it stops${r.hide.length ? ': ' + r.hide.join(', ') : ''}`);
+    ok(r.sway <= 2, `${id}: ${r.sway} pieces sway (at most 2)`);
+  }
+  const sig = ids.map(i => R[i].pieces.slice().sort().join('+'));
+  ok(new Set(sig).size === sig.length, 'no two screens carry the same set of pieces');
+  let shared = [];
+  ids.forEach(a => R[a].links.forEach(c => { if (R[c]) { const s = R[a].pieces.filter(x => R[c].pieces.includes(x)); if (new Set(s).size > 1) shared.push(a + '/' + c + ': ' + s.join(',')); } }));
+  ok(shared.length === 0, `screens joined by a way out share at most one piece${shared.length ? ': ' + shared.join('; ') : ''}`);
+
+  // Reduce Motion: nothing sways
+  const pr = await b.newPage({ viewport: { width: 1180, height: 745 }, reducedMotion: 'reduce' }); await pr.goto(URL); await pr.waitForTimeout(500);
+  const anim = await pr.evaluate(() => [...document.querySelectorAll('.dress svg')].filter(s => getComputedStyle(s).animationName !== 'none').length);
+  ok(anim === 0, `Reduce Motion: nothing sways (${anim} swaying)`); await pr.close();
+  const anim2 = await p.evaluate(() => [...document.querySelectorAll('.room:not([style*="none"]) .dress svg')].filter(s => getComputedStyle(s).animationName !== 'none').length);
+  ok(anim2 >= 1, `normal motion: ${anim2} pieces sway on the first screen`);
+
+  // pictures: each room, on and off, at three sizes
+  for (const id of ids) {
+    for (const [tag, vp] of [['ipad_sideways', { width: 1180, height: 745 }], ['ipad_upright', { width: 820, height: 1180 }], ['phone_sideways', { width: 844, height: 390 }]]) {
+      const q = await b.newPage({ viewport: vp }); q.on('pageerror', e => errs.push(e.message));
+      await q.goto(URL); await q.evaluate(([k, id]) => { const s = GMQRooms.state; s.room = id; s.x = GMQRooms.ROOMS[id].start.x; s.y = GMQRooms.ROOMS[id].start.y; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, id]);
+      await q.reload(); await q.waitForTimeout(900);
+      await q.screenshot({ path: path.join(OUT, `dress_${id}_${tag}.png`) });
+      if (tag === 'ipad_sideways') { await q.click('#dressBtn'); await q.waitForTimeout(200); await q.screenshot({ path: path.join(OUT, `dress_${id}_${tag}_off.png`) }); }
+      await q.close();
+    }
+  }
+  ok(errs.length === 0, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
+
+  // cost: frames while walking across the Landing Field, pieces on and off, CPU 4x slower (a rough stand-in for an old iPad)
+  await p.evaluate(k => localStorage.removeItem(k), KEY); await p.reload(); await p.waitForTimeout(800);
+  const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const run = async () => { await p.evaluate(() => { GMQRooms.frameTimes.length = 0; GMQRooms.workTimes.length = 0; });
+    for (const x of [1600, 400, 1500, 500]) { await p.evaluate(x => GMQRooms.walkTo(x, 880), x); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 }); }
+    return p.evaluate(() => { const f = GMQRooms.frameTimes.slice().sort((a, c) => a - c); return { n: f.length, med: f[f.length >> 1], p95: f[Math.floor(f.length * .95)] }; }); };
+  const on = await run(); await p.click('#dressBtn'); const off = await run();
+  console.log(`\nMEASURES (Chromium on Linux, CPU slowed 4x; not an iPad): frames while walking, pieces ON median ${on.med.toFixed(1)} ms, 95th ${on.p95.toFixed(1)} ms (${on.n} frames); OFF median ${off.med.toFixed(1)} ms, 95th ${off.p95.toFixed(1)} ms (${off.n} frames).`);
+  ok(on.p95 < off.p95 * 1.5 + 4, 'the pieces add little to a frame');
+  console.log('pictures in ' + OUT);
+  await b.close(); server.close();
+  console.log(fails ? `\n${fails} FAILED` : '\nALL PASSED'); process.exit(fails ? 1 : 0);
+})();
