@@ -7,7 +7,7 @@ It does not use the generator. It reads the three .md files as Marc has them, an
   3. a batch holds only pictures with the same attachments (Chronosia: read from the book's own headers),
      at most 7, and never a redo, a lit copy or an evening copy;
   4. every evening copy comes after its daytime picture; every lit copy after its dark redo;
-  5. the only words not from a book are the batch request line and KX7, the proposed sheet."""
+  5. the only words not from a book are the batch request line and KX7 and KX8, the proposed sheets."""
 import re, sys
 
 BAT = open('proposals/GMQ_Gemini_Batches_v1_2026-11-29.md').read()
@@ -78,8 +78,9 @@ for num, book, codes, text in steps:
             kinds = {('sheet' if 'magenta background' in t else 'scene') for _, t in pieces}
             if len(kinds) != 1: bad(f'step {num}: sheets and scenes mixed')
     for c, t in pieces:
-        if c == 'KX7':
-            if not t.endswith('Spread out and not touching. No shadows on the background. No text, letters or numbers.'): bad('KX7 style')
+        if c in ('KX7', 'KX8'):
+            if not t.endswith('Spread out and not touching. No shadows on the background. No text, letters or numbers.'): bad(c + ' style')
+            if not t.startswith('In the same hand-drawn cartoon style as the attached pictures, on a plain, flat, bright magenta background, '): bad(c + ' style')
         elif not find(book, c, t):
             bad(f'step {num}: {c} is not word for word its box in the {book} book')
         seen.append(c); order.append(c)
@@ -95,7 +96,7 @@ for before, box in BB['chronosia']:
     if not h: continue
     m = re.match(r'\*\*(K[A-Z]\d)', h[-1]); base = m.group(1)
     want_c.add(base + ('e' if ', evening.**' in h[-1] else 'r' if 'try again' in h[-1] else ''))
-got_c = {c for c in seen if c[0] == 'K' and c != 'KX7'}
+got_c = {c for c in seen if c[0] == 'K' and c not in ('KX7', 'KX8')}
 if got_c != want_c: bad(f'Chronosia: missing {sorted(want_c - got_c)}, extra {sorted(got_c - want_c)}')
 if len(want_c) != sum(map(int, sit)): bad(f'Chronosia book: {len(want_c)} boxes, sittings say {sum(map(int, sit))}')
 got_s = {c for c in seen if c[0] != 'K'}
@@ -117,7 +118,7 @@ if order[0] != 'KD3r': bad('KD3 is not first')
 m = re.search(r'\| \*\*All\*\* \| \*\*(\d+) pictures\*\* in (\d+) messages', BAT)
 if not m or int(m.group(1)) != len(seen) or int(m.group(2)) != len(steps): bad('the table total')
 
-print(f'{len(steps)} messages, {len(seen)} pictures: Chronosia {len(got_c)} (+KX7)')
+print(f'{len(steps)} messages, {len(seen)} pictures: Chronosia {len(got_c)} (+KX7, KX8)')
 if fails:
     print('FAIL'); [print(' -', f) for f in fails]; sys.exit(1)
 print('PASS: every box is word for word its Chronosia prompt book box; every picture once; batches share attachments; order kept')
