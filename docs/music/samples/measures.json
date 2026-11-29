@@ -1,67 +1,243 @@
 {
- "made": "2026-11-28",
- "seconds": 90,
+ "made": "2026-11-29",
+ "seconds": 60,
  "sharedGainForFiles": 12.5,
  "note": "peak and rms are at the loudness the game plays them (dBFS); ms: Chromium time to make the music, on the build computer",
  "tunes": {
+  "title_old": {
+   "peak": "-25.8 dB",
+   "rms": "-32.8 dB",
+   "maxVoices": 4,
+   "notes": 91,
+   "msPerMinute": 691,
+   "skipped": null
+  },
+  "title_B": {
+   "peak": "-24.5 dB",
+   "rms": "-38.1 dB",
+   "maxVoices": 27,
+   "notes": 264,
+   "msPerMinute": 6962,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
+   }
+  },
   "station_old": {
-   "peak": "-24.9 dB",
+   "peak": "-25.0 dB",
    "rms": "-32.3 dB",
    "maxVoices": 6,
-   "notes": 306,
-   "msPerMinute": 1706,
+   "notes": 203,
+   "msPerMinute": 1137,
    "skipped": null
   },
   "station_A": {
    "peak": "-22.9 dB",
-   "rms": "-37.5 dB",
-   "maxVoices": 24,
-   "notes": 182,
-   "msPerMinute": 4801,
+   "rms": "-37.1 dB",
+   "maxVoices": 22,
+   "notes": 127,
+   "msPerMinute": 4610,
    "skipped": {
     "core": 0,
-    "extra": 0
+    "extra": 0,
+    "mom": 0
    }
   },
   "station_B": {
    "peak": "-24.2 dB",
-   "rms": "-38.0 dB",
+   "rms": "-38.1 dB",
    "maxVoices": 28,
-   "notes": 442,
-   "msPerMinute": 10910,
+   "notes": 292,
+   "msPerMinute": 7782,
    "skipped": {
     "core": 0,
-    "extra": 7
+    "extra": 3,
+    "mom": 0
+   }
+  },
+  "space_old": {
+   "peak": "-24.4 dB",
+   "rms": "-32.5 dB",
+   "maxVoices": 6,
+   "notes": 48,
+   "msPerMinute": 422,
+   "skipped": null
+  },
+  "space_A": {
+   "peak": "-23.6 dB",
+   "rms": "-37.1 dB",
+   "maxVoices": 20,
+   "notes": 99,
+   "msPerMinute": 4312,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
    }
   },
   "voltara_old": {
    "peak": "-25.8 dB",
    "rms": "-33.3 dB",
    "maxVoices": 4,
-   "notes": 333,
-   "msPerMinute": 1579,
+   "notes": 220,
+   "msPerMinute": 1102,
    "skipped": null
   },
   "voltara_A": {
-   "peak": "-24.5 dB",
-   "rms": "-37.9 dB",
+   "peak": "-24.7 dB",
+   "rms": "-37.7 dB",
    "maxVoices": 21,
-   "notes": 273,
-   "msPerMinute": 6621,
+   "notes": 184,
+   "msPerMinute": 5062,
    "skipped": {
     "core": 0,
-    "extra": 0
+    "extra": 0,
+    "mom": 0
    }
   },
   "voltara_B": {
    "peak": "-24.0 dB",
    "rms": "-38.1 dB",
    "maxVoices": 27,
-   "notes": 560,
-   "msPerMinute": 12136,
+   "notes": 368,
+   "msPerMinute": 8588,
    "skipped": {
     "core": 0,
-    "extra": 0
+    "extra": 0,
+    "mom": 0
+   }
+  },
+  "worlds_old": {
+   "peak": "-27.5 dB",
+   "rms": "-33.8 dB",
+   "maxVoices": 5,
+   "notes": 269,
+   "msPerMinute": 1414,
+   "skipped": null
+  },
+  "worlds_B": {
+   "peak": "-24.5 dB",
+   "rms": "-38.1 dB",
+   "maxVoices": 30,
+   "notes": 275,
+   "msPerMinute": 7257,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
+   }
+  },
+  "chrono_old": {
+   "peak": "-26.2 dB",
+   "rms": "-34.5 dB",
+   "maxVoices": 4,
+   "notes": 212,
+   "msPerMinute": 1116,
+   "skipped": null
+  },
+  "chrono_B": {
+   "peak": "-24.5 dB",
+   "rms": "-38.0 dB",
+   "maxVoices": 28,
+   "notes": 277,
+   "msPerMinute": 8030,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
+   }
+  },
+  "cave_old": {
+   "peak": "-26.1 dB",
+   "rms": "-33.5 dB",
+   "maxVoices": 4,
+   "notes": 57,
+   "msPerMinute": 338,
+   "skipped": null
+  },
+  "cave_A": {
+   "peak": "-24.6 dB",
+   "rms": "-37.8 dB",
+   "maxVoices": 18,
+   "notes": 91,
+   "msPerMinute": 4785,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
+   }
+  },
+  "xylo_old": {
+   "peak": "-26.3 dB",
+   "rms": "-44.7 dB",
+   "maxVoices": 3,
+   "notes": 212,
+   "msPerMinute": 984,
+   "skipped": null
+  },
+  "xylo_B": {
+   "peak": "-23.7 dB",
+   "rms": "-38.7 dB",
+   "maxVoices": 27,
+   "notes": 268,
+   "msPerMinute": 7485,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
+   }
+  },
+  "star_old": {
+   "peak": "-25.1 dB",
+   "rms": "-32.9 dB",
+   "maxVoices": 6,
+   "notes": 227,
+   "msPerMinute": 1279,
+   "skipped": null
+  },
+  "star_A": {
+   "peak": "-23.1 dB",
+   "rms": "-37.2 dB",
+   "maxVoices": 19,
+   "notes": 104,
+   "msPerMinute": 5100,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
+   }
+  },
+  "len_old": {
+   "peak": "-25.5 dB",
+   "rms": "-33.2 dB",
+   "maxVoices": 5,
+   "notes": 213,
+   "msPerMinute": 1090,
+   "skipped": null
+  },
+  "len_B": {
+   "peak": "-25.0 dB",
+   "rms": "-38.2 dB",
+   "maxVoices": 24,
+   "notes": 276,
+   "msPerMinute": 8253,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 0
+   }
+  },
+  "moments": {
+   "peak": "-24.0 dB",
+   "rms": "-39.1 dB",
+   "maxVoices": 27,
+   "notes": 112,
+   "msPerMinute": 5548,
+   "skipped": {
+    "core": 0,
+    "extra": 0,
+    "mom": 1
    }
   }
  },

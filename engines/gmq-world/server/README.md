@@ -116,6 +116,7 @@ Open `http://localhost:8080/teacher.html`. The server check says what is missing
 | `checks/server_shipnames_check.py` | (0.4) the ship name list: every pair through the server's name checks, a stop list, 20,000 offers |
 | `checks/server_battle_count_check.js` | (0.4) the battle count: the server's rule and the game's copy agree on 5,000 games |
 | `checks/server_live_test.js` | (0.4) live battles with pretend iPads: the room, invites, an 18-step battle, the clock, away, leaving, every way a battle ends, the Desk, 5 battles at once |
+| `checks/server_live_piece_test.js` | (0.4) a live battle from end to end: the battle thread's piece in two browser pages, the server between them: a whole battle, a timeout, a child who leaves |
 | `checks/server_cards_page_test.js` | (0.3) the test page in a browser: two pretend cadets, a starter pack each, the board, a challenge backed out and then won, the battle over the whole screen, the news, three sizes |
 
 **Not tested:** your host, a real iPad on school wifi, PHP 7.4 itself, a real AI model, and real children.

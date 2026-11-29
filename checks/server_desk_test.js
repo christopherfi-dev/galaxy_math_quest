@@ -62,7 +62,7 @@ const api = URL => { let cookie = ''; return async body => { const r = await fet
     /* [0.4] a live battle between Nova and Orbit, played to the end, so the Desk lists it */
     for (const k of kids.slice(0, 2)) await k.c({ action: 'room', here: true });
     const orb = (await kids[0].c({ action: 'room' })).here.find(h => h.cadet === 'Cadet Orbit'), inv = await kids[0].c({ action: 'invite', to: orb.id }), yes = await kids[1].c({ action: 'invite_answer', id: inv.invite.id, yes: true });
-    await kids[0].c({ action: 'live', battle: yes.battle.id, seen: 0, wait: { n: 0, round: 0, seat: 0 } }); await kids[0].c({ action: 'live_move', battle: yes.battle.id, move: { n: 0, round: 0, seat: 0, kind: 'card', value: 1 } });
+    await kids[0].c({ action: 'live', battle: yes.battle.id, seen: 0, wait: { n: 1, round: 0, seat: 0 } }); await kids[0].c({ action: 'live_move', battle: yes.battle.id, move: { n: 1, round: 0, seat: 0, kind: 'card', value: 1 } });
     for (const k of kids.slice(0, 2)) await k.c({ action: 'live_end', battle: yes.battle.id, result: { winner: 0, rounds: 1 } });
     await p.click('#refresh'); await p.waitForTimeout(900);
     const table = await p.textContent('#cadets'); ok(/Nova/.test(table) && /Vega/.test(table) && /Calm Lark/.test(table), 'the class table shows the pretend cadets and their ship names', table.slice(0, 200));
