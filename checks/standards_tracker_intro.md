@@ -1,4 +1,4 @@
-# GMQ tracker, version 1, 29 November 2026
+# GMQ tracker, version 1, 29 November 2026 (game version 110)
 
 **What this is:** one row for every quest, task, challenge and practice a child can meet in Galaxy Math Quest. Also the work that is planned.
 **For:** Marc, planning lessons.
@@ -6,7 +6,7 @@
 **Made by:** the standards and tracker thread. Nothing in the game was changed.
 
 **Marks:**
-- [Source]: the task, its numbers, its status and its test. Each row was read from the game file (version 108, the class link) on 29 November. Algora's rows come from its test page, and planned rows from their design notes.
+- [Source]: the task, its numbers, its status and its test. Each row was read from the game file on 29 November (version 108), then brought to version 110, the class link today. Versions 109 and 110 changed no maths, only two labels (row ST-2 and ST-12). Algora's rows come from its test page, and planned rows from their design notes.
 - [Proposal]: the AERO codes, the Grade 2, 4 and 5 codes, and the depth. This is my matching. Please correct it.
 - [Conflict]: a row where the game's own label disagrees with my code. The Note column says so.
 
@@ -18,12 +18,18 @@
 - **Below or above:** the Common Core code for a skill below Grade 3 (Grades K to 2) or above it (Grades 4 and 5). AERO uses the Common Core codes.
 - **DOK (depth):** 1 = a quick answer; 2 = a step inside a quest; 3 = a choice or a plan. These are the depths in Marc's AERO document.
 - **Status:**
-  - **live v108:** on the class link today.
+  - **live v110:** on the class link today.
   - **built (test page):** on a page beside the game, not on the class link.
   - **built, not asked:** in the game, but no child is asked it.
   - **designed:** a note exists. Not built.
 - **Own numbers?** "yes" means each child gets different numbers. "fixed" means every child gets the same ones.
 - **Checked by:** the test in `checks/` that covers it. A number in brackets is how many cadets the number rule was tried on.
+- **School G2:** the outcome code in your school's Grade 2 scope and sequence (2020-21; `reference/marc-2020-g2/`), for the same skill [Proposal: my matching]. A star (*) means the school's Grade 2 already names a skill that AERO puts in Grade 3 or later. For example, M2 is "Tell time to the minute", and PF1 includes "the associative and commutative properties of multiplication".
+
+## Two decisions for every reader [Source: Marc, 29 November, "all Picks"]
+
+- **Your 2023 strand plan is the map of the galaxies. AERO is the checklist** (decision 7). The galaxy names and the quest titles come from the plan. Whether a skill is Grade 3, and whether it is covered, comes from AERO. This tracker and the AERO map follow that.
+- **Times tables before area** (decision 6). Advise it; the game does not lock it. Xylophora's area is rows × columns (3.MD.7). A child who reaches it without the times tables can only count squares. Before Xylophora: the station's Asteroid Field and Energy Grid again (a task can be played again), or Chronosia's times locks (the hollow tree, the boat, the nest). Belt practice (type "practice" in space) runs only at the child's own level or lower, and climbs one level for two passes, so a child at level 1 needs 14 passes to reach the times tables (level 8). No one can jump there today. Section 8 says it again.
 
 ## What the tracker shows
 
@@ -44,11 +50,22 @@
    - Every clock face (the Cougar, the wisps, the portal log) shows a time on a 5-minute mark. That is Grade 2 (2.MD.7).
    - Exact minutes appear only in digital times (the quake log, 12:49).
 6. **Two clocks and the Council timetable use 24-hour time.** 24-hour time is not in AERO.
-7. **Two of the game's own labels are wrong, I think [Conflict]:**
-   - **Alien Species** says 3.MD.3. Its graph has one square for each alien, and that is 2.MD.10. 3.MD.3 asks for a scaled graph, as Stardust's wall chart has.
-   - **Target Practice** says 3.NBT.2 (add within 1,000). Its totals stay under 41.
+7. **Two of the game's labels were wrong, and are now corrected** (version 110, Marc's decision 1):
+   - **Alien Species** said 3.MD.3. Its graph has one square for each alien, which is 2.MD.10. 3.MD.3 asks for a scaled graph, as Stardust's wall chart has.
+   - **Target Practice** said 3.NBT.2 (add within 1,000). Its totals stay under 41, so it is now 2.NBT.5.
 8. **Number locks on the 20 small worlds add and take away only multiples of 10.** So the ones are never regrouped. That is an easier form of 3.NBT.2.
 9. **A ready bank of 72 skills sits unused** (section 12). It includes skills nothing else in the game asks: naming shapes (2.G.1, part of 3.G.1), clocks to the minute (3.MD.1), pictographs with a key and graphs in jumps (3.MD.3). It also has money. It was built and tested in November and filed under Marc's 2023 strands. Its own words: "No one is asked them now. They are ready for the planets."
+
+10. **Your school's Grade 2 already asks for some AERO Grade 3 skills** (the School G2 column, starred):
+    - time to the minute (M2);
+    - the properties of multiplying (PF1);
+    - ×2, ×3, ×5 and ×10 facts (N1);
+    - rounding to the ten (N3);
+    - scaled bar graphs (DH4);
+    - grid points (SS7).
+
+    So a class may already know some "Grade 3" rows, or may expect the game to ask them. The document is from 2020-21. Whether it still holds is yours to say.
+11. **Your 2023 strand plan follows your school's scope and sequence.** Its wording is the same as the Grade 2 document's: "categorical variables", "chance experiments", "with and without digital technologies". So the plan's topics come from the school's strands, not from AERO.
 
 ## What I could not check
 

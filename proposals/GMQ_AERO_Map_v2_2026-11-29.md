@@ -1,7 +1,7 @@
 # GMQ: the game's maths against AERO Grade 3, version 2, 29 November 2026
 
 **What this is:**
-- Each of the 25 AERO Grade 3 standards, matched to the game as it is today (version 108, the class link).
+- Each of the 25 AERO Grade 3 standards, matched to the game as it is today (read at version 108; brought to version 110, the class link, on the same day. Versions 109 and 110 changed no maths, only two labels).
 - The Grade 2 skills the game leans on, and the Grade 4 and 5 standards it reaches.
 - Which standards belong together, in what order, and how that compares with your 2023 strand plan and with the game.
 - What is missing, and where it could go.
@@ -9,6 +9,7 @@
 **It replaces** `proposals/GMQ_AERO_Grade3_Map_v1_2026-11-19.md`. That map matched version 37, with two short additions for Xylophora and Stardust. Every count here was made again, from the tracker.
 **The tracker** (every task, one row each): `proposals/GMQ_Tracker_v1_2026-11-29.md`, and `.csv`. The ids below (ST-7, VO-5, …) are its rows.
 **The counts come from a script:** `python3 checks/standards_tracker_check.py`. It reads the tracker and checks every row against the game.
+**Your rule for this map [Source: Marc, 29 November, "all Picks", decision 7]:** your 2023 strand plan is the map of the galaxies, and AERO is the checklist. The galaxies and quest titles follow the plan. Whether a skill is Grade 3, and whether it is covered, follows AERO.
 **Marks:** [Source] = found in your material or the game. [Proposal] = my matching or suggestion. [Conflict] = sources disagree.
 
 ---
@@ -99,21 +100,33 @@
 
 These are below Grade 3. They are in the game, mostly on the station and in the quick practice. Each one feeds a Grade 3 standard.
 
-| Grade 2 (or below) | In the game | Feeds |
-|---|---|---|
-| K.CC.5, count to 20 | Alien Artifacts | — |
-| 1.OA.6, 2.OA.2, add and take away within 20 | belt levels 1, 2 and 5; mud rats; wisps; Cargo Load | 3.OA.7 (fact strategies), 3.NBT.2 |
-| 2.NBT.5, add and take away within 100 | belt levels 3, 4, 6, 7 and 14; Fuel Calculation; Target Practice | 3.NBT.2 |
-| 2.NBT.1, 2.NBT.7, place value to 1,000; regrouping | Circuit Connection, Emergency Power, Power Allocation; the tower count (Voltara) | 3.NBT.1, 3.NBT.2 |
-| 2.OA.3, odd and even | Weapons Coding, Ammo Count, Target Practice | 3.OA.9 |
-| 2.OA.4, arrays to 5 × 5 | Asteroid Field, the locker secret | 3.OA.1, 3.MD.7 |
-| 2.MD.7, clocks to 5 minutes | the Cougar, the wisps, the portal log | 3.MD.1 |
-| 2.MD.10, a bar graph with a scale of 1 | Alien Species | 3.MD.3 |
-| 2.MD.6, a number line as a scale | the thermometers (Stardust) | 3.NF.2, 3.MD.3 |
+The **School G2** column gives the outcome in your school's Grade 2 scope and sequence (2020-21, `reference/marc-2020-g2/`), in its own words [Source for the words; Proposal for the match].
+
+| Grade 2 (or below) | School G2 (2020-21) | In the game | Feeds |
+|---|---|---|---|
+| K.CC.5, count to 20 | N3: "Group, partition and rearrange collections… to facilitate more efficient counting" | Alien Artifacts | — |
+| 1.OA.6, 2.OA.2, add and take away within 20 | N4: "Develop strategies for memorizing addition, subtraction… number facts" | belt levels 1, 2 and 5; mud rats; wisps; Cargo Load | 3.OA.7 (fact strategies), 3.NBT.2 |
+| 2.NBT.5, 2.NBT.6, add and take away within 100 | N5: "Two or more two digit numbers with regrouping" | belt levels 3, 4, 6, 7 and 14; Fuel Calculation; Target Practice | 3.NBT.2 |
+| 2.NBT.1, 2.NBT.7, place value to 1,000; regrouping | N2: "order numbers to at least 1000 and using expanded numeral"; N3: "partition and rearrange collections up to 1000 in hundreds, tens and ones" | Circuit Connection, Emergency Power, Power Allocation; the tower count (Voltara) | 3.NBT.1, 3.NBT.2 |
+| 2.OA.3, odd and even | PF4: "recognize patterns in odd & even numbers" | Weapons Coding, Ammo Count, Target Practice | 3.OA.9 |
+| 2.OA.4, arrays to 5 × 5 | N6: "Recognize and represent multiplication as repeated addition, groups and arrays" | Asteroid Field, the locker secret | 3.OA.1, 3.MD.7 |
+| 2.MD.7, clocks to 5 minutes | M2: "Tell time to the minute" (the school goes further than Common Core Grade 2) | the Cougar, the wisps, the portal log | 3.MD.1 |
+| 2.MD.10, a bar graph with a scale of 1 | DH3: "picture graphs and simple column graphs" | Alien Species | 3.MD.3 |
+| 2.MD.6, a number line as a scale | M1: "Select appropriate tools and units of measurement" | the thermometers (Stardust) | 3.NF.2, 3.MD.3 |
+
+**Your school's Grade 2 already names several AERO Grade 3 skills** [Source: the 2020-21 document]:
+- M2, "Tell time to the minute" (AERO 3.MD.1). The game never shows a clock to the minute, so it asks less than your Grade 2 did.
+- PF1, "the associative and commutative properties of multiplication" (AERO 3.OA.5). The game has nothing for this yet; decision 3 adds it.
+- N1, "Know x2, x3, x5 & x10 multiplication facts" (part of 3.OA.7). In the game these are belt levels 8 and 10.
+- N3, "Rounding up to nearest ten" (part of 3.NBT.1).
+- DH4, a bar graph's scale "by 2's, 5's and 10's" (3.MD.3).
+- SS7, "Locate features on a grid using coordinates" (5.G.1 in Common Core). That is why Coordinate Plotting on the station is not out of place for your school.
+
+So a child who did your Grade 2 may find some of the game's Grade 3 work familiar. Whether the 2020-21 document still holds is yours to say.
 
 **Missing from Grade 2, and needed:** 2.G.3 (halves, thirds and quarters of a shape) and 2.G.1 (naming shapes). They lead to 3.NF.1, 3.G.1 and 3.G.2. The skills bank has both (`frac_halves`, `frac_thirds`, `frac_fourths`, `shape_basic`, `shape_sides`). No child is asked them.
 
-**Your Grade 2 scope and sequence:** the main thread found one in your Drive (2020). I have not seen it. It would let these rows use your school's own Grade 2 words. [Source: the brief]
+**Not in your school's Grade 2 outcomes:** halves, thirds and quarters of a shape (2.G.3). The Number strand's understandings mention fractions, but no outcome (N1 to N9) names them. Only Units 2 to 6 came through from Drive; Unit 1 may hold more.
 
 ---
 
@@ -188,7 +201,7 @@ So a child can reach **area (D)** right after Voltara. On the way they have met 
 | 2 | One 2023 note says area needs Shapes Quest 1. The other says Shapes needs "Amazing Areas" first. | 3.G.1 does not need area. | Neither is enforced. | The plan contradicts itself. Each points at the other. |
 | 3 | Time comes at step 21, late. | Time needs only adding within 60. | Chronosia can come second. | Early is fine by AERO. |
 | 4 | Graphs (Data Quest 2) need Patterns Quest 1, behind the closed Patternox. | Graphs need skip counting, not patterns. | Stardust is open. | The game is right not to enforce this. (Already noted in `design/GMQ_World_Map_v1_2026-11-16.md` §3.3.) |
-| 5 | Many quests are **not in AERO Grade 3**: probability; mode, mean and median; symmetry and transformations; angles against a right angle; maps with scales and legends; grams to kilograms and litres to millilitres; AM and PM; Celsius; decimals and percentages; numbers to 100,000. | These are Grades 2, 4, 5 and 6, or not in AERO at all. | Zephyron (maps, scale, grid points) follows the plan, so Geometrica has no Grade 3 shapes. | The plan's words ("categorical variables", "chance experiments", "with and without digital technologies") read like the Australian Curriculum, not AERO. **Check:** compare one line with that curriculum. If true, the plan is a map of topics, not of Grade 3. |
+| 5 | Many quests are **not in AERO Grade 3**: probability; mode, mean and median; symmetry and transformations; angles against a right angle; maps with scales and legends; grams to kilograms and litres to millilitres; AM and PM; Celsius; decimals and percentages; numbers to 100,000. | These are Grades 2, 4, 5 and 6, or not in AERO at all. | Zephyron (maps, scale, grid points) follows the plan, so Geometrica has no Grade 3 shapes. | The plan's words ("categorical variables", "chance experiments", "with and without digital technologies") are the same words as in your school's Grade 2 scope and sequence (DH1, DH3, DH5). So the plan follows your school's strands, not AERO. That is why decision 7 makes it the map of the galaxies and AERO the checklist. |
 | 6 | Several AERO standards are **missing from the plan**: 3.OA.5 (properties), 3.NBT.3 (× tens), 3.MD.4 (measuring to the half and a line plot), equal fractions (only in an advanced quest). | All are Grade 3. | 3.NBT.3 and 3.MD.4 are in the game anyway. 3.OA.5 is not. | The plan cannot be the checklist. AERO is. |
 | 7 | Patterns is a universe of its own. | Patterns is one standard, 3.OA.9 (and Practices 7 and 8). | Patternox is closed. Algora is built for it on a test page. | Already decided: "Use AERO" [Marc, 19 November]. Patterns can stay a galaxy as a story. |
 
@@ -197,7 +210,7 @@ So a child can reach **area (D)** right after Voltara. On the way they have met 
 1. **The station** (A and B at Grade 2 and the start of Grade 3). As now.
 2. **Voltara** (A, with two-step problems). As now.
 3. **Times tables before area:** group B at Grade 3. Three ways it could happen:
-   - belt levels 8 to 13 before Metrica;
+   - belt levels 8 to 13 before Metrica (today a child must climb there: a practice run is only at the child's own level or lower);
    - or Algora (Patternox) before Metrica;
    - or the times wisps or locks on the way.
 4. **Metrica:** Chronosia (F), Lengthar (E, then H's line plot), Xylophora (D, then E's quarter).
@@ -221,7 +234,7 @@ Each is a suggestion. Each names the place whose story fits, and what it costs.
 | G5 | **3.OA.8, an equation with a letter** | Voltara's "Is there enough?": "2,220 − 1,650 = n. What is n?" Or the trade fuel. | Small: words on a step that exists. |
 | G6 | **3.MD.2, kilograms** | Stardust's food packing (J9, planned): packs in kilograms. Or the trade market's cargo. | In a planned job: a choice of unit. |
 | G7 | **3.NF.3, comparing fractions with the same top number** | Lengthar's rod: "Which is longer, ⅓ m or ¼ m?" | Small: one more tap on a built step. |
-| G8 | **3.OA.7 met early** | So that × comes before Xylophora. Options: let a child start belt practice at a level they choose (a "practice" run already exists); or put times locks on the way. | Your rule decides this ("easier near Voltara", 28 November). I would not change the belt without your word. |
+| G8 | **3.OA.7 met early** | So that × comes before Xylophora. Options: let a child start belt practice at a higher level they choose (today "practice" runs only at their own level or lower); or put times locks on the way. | Your rule decides this ("easier near Voltara", 28 November). I would not change the belt without your word. |
 | G9 | **Once-only standards (3.MD.5, 3.MD.6, 3.G.2, 3.NF)** | Quick practice on Metrica, as the time wisps are on Chronosia: a Lengthar or Xylophora wisp with the bank's area and fraction skills. | Medium: a new kind of wisp. The questions exist in the bank. |
 | G10 | **The skills bank (72 skills, unused)** | Wherever its strand fits: clocks on Chronosia, shapes on Xylophora (until Geometrica is built), money on Trade, pictographs on Stardust. | **What wiring costs, for each place** [read from the code]:<br>1. One call. `startSkill(rule, giver, where)` exists and runs the whole flow (ask; one more try after a miss; teach in small steps after a second miss; then three right in a row). Nothing calls it today.<br>2. The story words. Each skill has three lines, for the station, Voltara and space only. A new place needs its own lines, or the child reads about the station on Chronosia.<br>3. The picture. The bank draws its picture in the box beside the question (`picrow`). Your rule says the task fills the picture area. Check it there first; it may need moving, as other tasks were.<br>4. A test, as for every new task.<br>Small for one skill in one place. It grows with each place. |
 
@@ -234,20 +247,26 @@ Each is a suggestion. Each names the place whose story fits, and what it costs.
 | 3.OA.5 and 3.G.1 have nothing | Search the tracker's CSV. Or play a full game: does any task ask about shapes or the order of factors? |
 | My codes are right | Each row says what the child does. Read the rows where you know the task best (the station). |
 | "No clock to the minute" | Wind the Cougar on three new games. Every minute hand is on a 5. |
-| The 2023 plan reads like the Australian Curriculum | Look up "categorical variables" in the Year 3 Statistics part of that curriculum. |
+| The 2023 plan follows the school's strands | Compare its Data quests with DH1 to DH5 in `reference/marc-2020-g2/`: the wording is the same. |
 | "Many" means learnt | It does not. It means a child meets it often. Only the class shows what they learn. The game's practice record (37 skills, your num-2.0 map) counts right and wrong answers. |
 | The counts | `python3 checks/standards_tracker_check.py` makes them from the tracker. If a row is wrong, the count is wrong. |
 
 ---
 
-## 8. Decisions for you, each with my pick
+## 8. Decisions: all taken [Source: Marc, 29 November: "all Picks. You're in charge. Push."]
 
-1. **Two of the game's labels.** Alien Species says 3.MD.3 and Target Practice says 3.NBT.2. Change them to 2.MD.10 and 2.OA.3? **My pick: yes.** The practice record should not credit Grade 3 for Grade 2 work.
-2. **Shapes (3.G.1).** G1 (a), (b) or (c)? **My pick: (c) now, (a) next.** (c) costs least but covers naming only. A shapes job on Xylophora (a) fits its builders and covers all of 3.G.1.
-3. **Properties (3.OA.5).** G2 (a) or (b)? **My pick: (a).** It is one question in a built quest, and it is also 3.MD.7c.
-4. **Clocks to the minute (G3).** (a) the Cougar's clocks, or (b) the bank's `clock_minute` on Chronosia? **My pick: (b),** because it teaches a child who slips. (a) too, if both are cheap enough.
-5. **24-hour time on Chronosia.** Keep it as a stretch, or make it 12-hour? **My pick: keep it, and name it a stretch.** It is in the story (the impossible clocks). AERO does not ask for it.
-6. **× before area (G8).** Advise only, or lock? **My pick: advise only,** through the teacher's tracker. Then decide after watching the class.
-7. **The 2023 strand plan.** Use it as the map of the galaxies, with AERO as the checklist? **My pick: yes.** Five of its quests are not Grade 3, and four Grade 3 standards are missing from it.
-8. **The skills bank.** Use it on the planets, strand by strand? **My pick: yes,** starting with shapes (decision 2).
-9. **Grade 2 scope and sequence.** Should the main thread fetch your Grade 2 scope and sequence (2020)? **My pick: yes,** so the Grade 2 rows use your school's words.
+Each pick below is now Marc's decision. Who does it, and where it stands:
+
+| # | Decision | Who | Where it stands |
+|---|---|---|---|
+| 1 | Correct the two labels: Alien Species to 2.MD.10, Target Practice to 2.NBT.5 (the pick said 2.OA.3; the main thread chose 2.NBT.5, for the adding). | the main thread | **Done**, version 110 |
+| 2 | Shapes: the bank's shape questions as locks now; a shapes-sorting job on Xylophora next (it covers all of 3.G.1). | the standards builder thread | to build |
+| 3 | Properties of × (3.OA.5): one question on Xylophora's skin (also 3.MD.7c). | the standards builder thread | to build |
+| 4 | Clocks to the minute (3.MD.1). The pick named the bank's `clock_minute`; the record of Marc's decision starts with the Cougar's third clock. Both are in G3. | the standards builder thread | to build |
+| 5 | 24-hour time on Chronosia: kept, named a stretch. | the standards builder thread | to build |
+| 6 | Times tables before area: advise, do not lock. | this thread | **Done**: the tracker's opening and its Xylophora section |
+| 7 | The 2023 plan is the map of the galaxies; AERO is the checklist. | this thread | **Done**: the tracker's opening, and the top of this map |
+| 8 | Use the skills bank on the planets, strand by strand, shapes first. | the standards builder thread | to build |
+| 9 | Grade 2 rows in your school's words. | the main thread fetched it; this thread wrote it | **Done**: section 3, and the tracker's School G2 column |
+
+When the builder's changes go live, the tracker and this map are updated with the version.

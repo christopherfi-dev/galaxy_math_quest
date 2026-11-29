@@ -9,7 +9,7 @@ Run:  python3 checks/standards_tracker_build.py      (standard library only)
 Then: python3 checks/standards_tracker_check.py      (every row against the game)
 
 Where the rows come from: the game file itself (version 108, the class link), read on
-29 November 2026, plus the Algora test page and the design notes for planned work.
+29 November 2026; brought to version 110 the same day (110 changed two labels only), plus the Algora test page and the design notes for planned work.
 The AERO codes are this thread's matching [Proposal]. Where the game's own log label
 names other codes, the note column says so.
 """
@@ -25,17 +25,17 @@ OUT_MD = os.path.join(ROOT, "proposals", "GMQ_Tracker_v1_2026-11-29.md")
 COLS = ["id", "place", "galaxy", "name", "what the child does", "the maths",
         "AERO Grade 3", "below or above Grade 3", "depth (DOK)", "status",
         "own numbers for each child", "checked by", "needs first", "earns",
-        "note", "code anchor", "file"]
+        "note", "school Grade 2 code (2020)", "code anchor", "file"]
 ROWS = []
 
 
 def r(id, place, galaxy, name, does, maths, g3, other, dok, status, own, test, needs, earns,
       anchor, note="", file=GAME):
     ROWS.append(dict(zip(COLS, [id, place, galaxy, name, does, maths, g3, other, dok, status,
-                                own, test, needs, earns, note, anchor, file])))
+                                own, test, needs, earns, note, "", anchor, file])))
 
 
-L = "live v108"
+L = "live v110"
 # ---------------------------------------------------------------- the station
 P = "KIS Station"
 r("ST-1", P + " · Engine Bay", "Station", "Alien Artifacts (Engine Core)",
@@ -46,7 +46,7 @@ r("ST-2", P + " · Engine Bay", "Station", "Alien Species (Engine Core)",
   "Counts four kinds of alien, builds a bar graph by tapping, says which is most and how many more.",
   "Bar graph, one square = 1 (top 8); most; how many more.", "3.MD.3 (part)", "2.MD.10 (below)", 2, L, "yes",
   "station_playthrough_test.js", "none", "card", "startSpecies",
-  "[Conflict] The game labels it 3.MD.3, but 3.MD.3 asks for a scaled graph. One square = 1 is 2.MD.10.")
+  "Its graph goes up in ones (2.MD.10). The game's label said 3.MD.3 until version 110; now it says 2.MD.10, leading to 3.MD.3 (Marc's decision 1).")
 r("ST-3", P + " · Engine Bay", "Station", "Star Map (Engine Core, real-life)",
   "Paints 24 stars; a path of 10 to 14 stars is drawn; adds their radiation.",
   "Add 10 to 14 numbers from 1, 5, 10, 25 (totals up to about 350).", "3.NBT.2, 3.OA.8", "2.NBT.6 (below, part)", 2, L,
@@ -85,7 +85,7 @@ r("ST-11", P + " · Weapons Bay", "Station", "Ammo Count (Weapons)",
 r("ST-12", P + " · Weapons Bay", "Station", "Target Practice (Weapons, real-life)",
   "Throws at a 1 to 9 grid, keeps a running total on paper, stops on an even total from 32 to 40.",
   "Running sum of 1-digit numbers; even; a range.", "3.OA.9 (part)", "2.OA.3, 2.NBT.5 (below)", 2, L, "yes",
-  "station_online_test.js", "none", "card", "olTarget", "Game label says 3.NBT.2; the totals stay under 41.")
+  "station_online_test.js", "none", "card", "olTarget", "The totals stay under 41. The game's label said 3.NBT.2 until version 110; now 2.NBT.5 (Marc's decision 1).")
 r("ST-13", P + " · Power Bay", "Station", "Circuit Connection (Power)",
   "Picks the three wires that match a 3-digit number (4 hundreds, 7 tens…); two boards.",
   "Place value of a 3-digit number.", "", "2.NBT.1 (below)", 1, L, "yes", "station_playthrough_test.js",
@@ -433,7 +433,36 @@ for k, nm, m, o in [("1", "Task 1: Journey to the Right City", "Map scale: cm on
       note="No Grade 3 geometry (3.G.1 shapes) is in Zephyron's three tasks.")
 
 
+# Marc's school's Grade 2 codes (reference/marc-2020-g2/, 2020-21) [Proposal: the matching].
+# Left: a Common Core code below Grade 3. Right: the school's Grade 2 outcome.
+SCHOOL_BELOW = {"K.CC.5": "N3", "K.MD.3": "DH3", "1.OA.6": "N4", "2.OA.1": "PF1", "2.OA.2": "N4", "2.OA.3": "PF4",
+                "2.OA.4": "N6", "2.NBT.1": "N2, N3", "2.NBT.2": "N1", "2.NBT.3": "N2", "2.NBT.4": "N2",
+                "2.NBT.5": "N5", "2.NBT.6": "N5", "2.NBT.7": "N3, N5", "2.NBT.8": "N1", "1.MD.3": "M2", "2.MD.6": "M1",
+                "2.MD.7": "M2", "2.MD.8": "M1", "2.MD.10": "DH3", "2.G.1": "SS6", "2.G.3": "—"}
+# Grade 3 standards that the school's Grade 2 already names (marked * in the tracker).
+SCHOOL_G3 = {"3.MD.1": "M2*", "3.OA.5": "PF1*", "3.OA.1": "N6*", "3.OA.2": "N7*", "3.OA.7": "N1* (×2, 3, 5, 10)",
+             "3.NBT.1": "N3* (to the ten)", "3.MD.3": "DH4*", "3.OA.9": "PF1*, PF3*", "5.G.1": "SS7*", "5.G.2": "SS7*"}
+
+
+def school(x):
+    import re as _re
+    got, base = [], set()
+    for c in _re.findall(r"\b[K1-5]\.[A-Z]+\.\d+", x["below or above Grade 3"] + " " + x["AERO Grade 3"]):
+        v = SCHOOL_BELOW.get(c) or SCHOOL_G3.get(c) or ""
+        for atom in _re.split(r",\s*(?![^()]*\))", v):
+            k = atom.split("*")[0].split(" ")[0].strip()
+            if k and k != "—" and k not in base:
+                base.add(k)
+                got.append(atom.strip())
+    return ", ".join(got)
+
+
+LEAD = {7: "**Advice for the teacher [Source: Marc's decision 6, 29 November]:** do the times tables before Xylophora. Area here is rows × columns (3.MD.7), so a child who cannot multiply yet can only count squares. Good ways in: the station's Asteroid Field and Energy Grid again (a task can be played again), or Chronosia's times locks (the hollow tree, the boat, the nest). Belt practice (type \"practice\" in space) runs only at the child's own level or lower, and climbs one level for two passes, so a child at level 1 needs 14 passes to reach the times tables (level 8). No one can jump there today. This is advice, not a lock: the game lets any child land.\n\n"}
+
+
 def write():
+    for x in ROWS:
+        x["school Grade 2 code (2020)"] = school(x)
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
@@ -478,8 +507,8 @@ def cell(v):
 
 
 MDCOLS = ["id", "name", "what the child does", "the maths", "AERO Grade 3", "below or above Grade 3", "depth (DOK)",
-          "status", "own numbers for each child", "checked by", "needs first", "earns", "note"]
-HEAD = ["#", "Task", "What the child does", "The maths", "AERO Grade 3", "Below or above", "DOK", "Status",
+          "school Grade 2 code (2020)", "status", "own numbers for each child", "checked by", "needs first", "earns", "note"]
+HEAD = ["#", "Task", "What the child does", "The maths", "AERO Grade 3", "Below or above", "DOK", "School G2", "Status",
         "Own numbers?", "Checked by", "Needs first", "Earns", "Note"]
 TITLES = ["1. The KIS Station (15 tasks, a secret, the battle)", "2. The asteroid belt (14 levels)",
           "3. Quick practice on the planets", "4. Planet Voltara (Galaxy Numerix)",
@@ -511,7 +540,7 @@ def write_md():
     parts = []
     for n, title in enumerate(TITLES):
         rs = [x for x in ROWS if grp(x) == n]
-        parts.append(f"## {title}\n\n{table(rs)}\n")
+        parts.append(f"## {title}\n\n{LEAD.get(n, '')}{table(rs)}\n")
     left = [x["id"] for x in ROWS if grp(x) is None and x["id"] != "SB"]
     assert not left, left
     lad = ladder()
