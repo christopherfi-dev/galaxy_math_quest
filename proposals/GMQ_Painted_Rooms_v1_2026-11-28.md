@@ -92,3 +92,27 @@ Seven pictures from the main thread's list. The 9-point check is in the style gu
 **Walk maps** for R11 and R15 are drawn (in `docs/rooms/index.html`; pictures `walk_map_entry_hall.webp` and `walk_map_hangar.webp`). The Hangar blocks the floor behind the *Stardust* and behind the console.
 
 **Is the hanging suit something a child takes?** No. In the story the child looks in its pocket and finds the key card; the card is a cut-out, the suit stays painted. (If the story later has the Chief put her suit on, the empty hook would need another picture. Asked the Stardust story thread.)
+
+## 8. Your batch 2, checked (29 November)
+
+30 pictures at full size (2730 × 1536). Every dark and lit pair lines up exactly [measured by the main thread]. The redo list, with the exact lines to paste, is in the prompt book, section 6d: **9 pictures, about 15 minutes.**
+
+**Where the back wall meets the floor** (the camera line; asked: 36% to 44% down). R02 41%, R04 40%, R05 43%, R06 41%, R07 38%, R09 43%, R10 38%, R12 40%, R13 37%, R14 37%. Outside: **R01 about 48%** (a round room), **R03 about 34%**, **R08 about 50%** (a tube). I stood the cadet in six rooms at the back and the front with the same size rule for every room (`pictures_painted_rooms_2026-11-28/batch2_cadet_scale_check.webp`). It looks right in all six, so **no redo for the camera line.** R08's floor is shallower, so there is less room to walk, but enough.
+
+| Picture | Verdict | Why |
+|---|---|---|
+| R02, R03, R04, R06, R07, R09, R10, R12 (dark and lit) | **keep** | ways out as the plan says; screens blank |
+| R01, R02, R14 lit | **redo the lit copy with the door open** (3) | the power opens these doors in the story. If Gemini will not open them in two tries, the game draws the open doorway itself |
+| R05 Greenhouse (dark and lit) | **redo** (2) | the beds hold plants again; they must be cut-outs so they can recover when watered. Pots and hose go too |
+| R13 Sick Bay (dark and lit) | **redo** (2) | the cupboard holds a first-aid box; the child takes it, so it must be a cut-out. The height chart's tick marks are fine: the game adds the crew's four marks |
+| R08 Engine Room | **keep the dark** (`R08-dark`); **make the lit copy** (1) | the tube shape is good: clearly a different room |
+| C4 Chief | **keep**, and **add C4b** (1): four views with the walking stick and the bandage | she walks with the child once she has the stick |
+| C2, C3 at full size | **keep**, replacing batch 1's smaller copies | |
+| R12 Fuel Store's three small dials with needles | **no redo:** the game draws its own dials over them, as in the Hangar | the dials are the task, so they must be each child's anyway |
+| R02's pinned sheets with lines | **no redo** | no letters; the old printout is read in a close-up drawn by the game |
+| R07: the bike on the right, no chart board; two cards face up | **no redo** | the bike's chart is a close-up drawn by the game, from the bike's own screen; the face-up cards show only suit marks, no numbers to read |
+| R10: no tall cupboard | **no redo** | the cocoa tin stands on the high shelf of tins by the left wall: a good hiding place |
+| R04: no box of spare parts | **no redo** | the box is in C3; the game stands it by the left wall |
+| R06 slippers, R12 pipe at the front right | **no redo** | small; nothing depends on them |
+
+**Walk maps:** not drawn yet for batch 2. I will draw them when Stardust is built, after the redos. They need about 20 to 30 minutes a room. Things to block: the telescope platform (R01), the central computer and desk (R03), the card table (R07), the galley table (R10), the bed (R13), the crates (R14).
