@@ -249,7 +249,7 @@ If steps 1 to 8 work, the battles are ready for your class.
 - `checks/server_zip_test.js` on the 111 zip: every step of the install note passes. Its one failure is expected: the zip's game (111) is newer than the class link's (110).
 
 **Not tested:**
-- the main thread's own review of 112 (the builder's full test run passed, it says)
+- (Done since: the main thread reviewed 112 on 29 November: `parse_check`, `class_update_test` 110 to 112, `ship_picker_test`, `battle_way_test` and `live_room_test` pass, and the picker and the battle room were looked at as pictures at three sizes.)
 - your server itself, your school wifi, a real iPad's browser
 - 14 children logging in at the same moment on your server (here, `server_class_test.js` and `server_grade_measure.js` passed with 14 and 60 made-up cadets on 26 November)
 

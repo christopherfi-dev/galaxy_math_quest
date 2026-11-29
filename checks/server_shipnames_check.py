@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # The ship name list (engines/gmq-world/server/api/shipnames.json) and the server's ship name functions (gmq-world-shipnames.php).
-# [Source: Marc, 29 November 2026: ship names from a generator, "a TON of names to choose from"; classmates see "Cadet Mikayla".]
+# [Source: Marc, 29 November 2026: ship names from a generator, "a TON of names to choose from"; classmates see "Cadet Lyra".]
 # It checks:
 #   1. two lists of 60 different words, letters only, easy lengths; no word in both lists
 #   2. no word from the stop list below: titles and names that belong to others (films, series, games, real craft), unkind or rude

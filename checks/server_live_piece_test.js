@@ -29,8 +29,8 @@ const api = () => { let cookie = ''; return async body => { const r = await fetc
     const T = api(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
     const kid = async (name, ship) => { const c = api(); const j = await c({ action: 'join', class: CODE, name, pin: '2468' });
       await c({ action: 'save', state: { mode: 'station', done: {}, cards: [], secrets: [], log: Array.from({ length: 9 }, (_, i) => ({ what: 'Job ' + i })) }, rev: j.rev, caps: ['rev'] }); await c({ action: 'ship_pick', name: ship }); return c; };
-    const MI = await kid('Mikayla', 'Swift Comet'), AR = await kid('Arjun', 'Quiet Nebula');
-    /* a battle begins in the room: Mikayla invites, Arjun says yes */
+    const MI = await kid('Lyra', 'Swift Comet'), AR = await kid('Arjun', 'Quiet Nebula');
+    /* a battle begins in the room: Lyra invites, Arjun says yes */
     const start = async () => { await MI({ action: 'room', here: true }); await AR({ action: 'room', here: true }); const to = (await MI({ action: 'room' })).here.find(h => h.cadet === 'Cadet Arjun').id;
       const inv = await MI({ action: 'invite', to }); const yes = await AR({ action: 'invite_answer', id: inv.invite.id, yes: true }); return yes.battle && yes.battle.id; };
     /* one iPad: the piece in a page; the test does the game's part */
@@ -74,7 +74,7 @@ const api = () => { let cookie = ''; return async body => { const r = await fetc
     const A = await iPad(0, MI, B1, 1180, 745), B = await iPad(1, AR, B1, 820, 1180);
     ok(A.first.seed === B.first.seed && A.first.deck === 'practice' && A.first.names[1].cadet === 'Cadet Arjun' && A.first.seconds === 4, 'both pages get the same start from the server: the seed, the practice deck, the names, the time', [A.first.seed, B.first.seed, A.first.names]);
     await A.fr.locator('#ownsetup.open').waitFor({ timeout: 15000 }); await B.fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });
-    ok((await A.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Arjun' && (await B.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Mikayla', 'each child\'s first screen names the classmate the server sent', [await A.fr.locator('#otitle').textContent()]);
+    ok((await A.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Arjun' && (await B.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Lyra', 'each child\'s first screen names the classmate the server sent', [await A.fr.locator('#otitle').textContent()]);
     if (SHOTS) { await A.page.screenshot({ path: path.join(SHOTS, 'server_live_start_ipad_sideways.png') }); await B.page.screenshot({ path: path.join(SHOTS, 'server_live_start_ipad_upright.png') }); }
     await A.fr.locator('#ogo').click(); await B.fr.locator('#ogo').click();
     let idleDone = false, checks = 0, worst = '', timeouts = 0, last = null;
@@ -128,7 +128,7 @@ const api = () => { let cookie = ''; return async body => { const r = await fetc
 
     // ---- 4. the Desk
     const tl = await T({ action: 't_live', class: CODE }); const r1 = tl.live.find(r => r.id === B1), r2 = tl.live.find(r => r.id === B2);
-    ok(r1 && r1.first_names.join() === 'Mikayla,Arjun' && r1.status === 'over' && r1.timeouts >= 1 && r2 && r2.status === 'over', 'the Desk lists both live battles, with first names, how each ended and the choices the computer made', [r1, r2]);
+    ok(r1 && r1.first_names.join() === 'Lyra,Arjun' && r1.status === 'over' && r1.timeouts >= 1 && r2 && r2.status === 'over', 'the Desk lists both live battles, with first names, how each ended and the choices the computer made', [r1, r2]);
     ok(serverErrors === 0, 'the server never failed (no 500)', serverErrors);
   } catch (e) { bad.push('FAILED ' + e.stack); }
   finally { await browser.close(); srv.kill(); fs.rmSync(TMP, { recursive: true, force: true }); }

@@ -8,7 +8,7 @@
 
 ## 1. What you decided [Source: Marc, 29 November, `INFO_FROM_MARC.md`]
 
-- **Names:** "in class students use their name so it's like cadet Mikayla ... We can give the random choices for their ship name. And if they ever leave the in class server ... they only see people ship names." And: a generator "that give them a TON of names to choose from".
+- **Names:** "in class students use their name so it's like cadet [a child's first name] ... We can give the random choices for their ship name. And if they ever leave the in class server ... they only see people ship names." And: a generator "that give them a TON of names to choose from".
 - **Live battles:** go, with the practice deck first. 1 minute to choose. A child who leaves: the computer flies their ship. A live battle uses one battle from the same count.
 - **Earning battles after the first 3:** the server thread's rule: 3 tasks or finds, or a quest, or 2 asteroid belts.
 

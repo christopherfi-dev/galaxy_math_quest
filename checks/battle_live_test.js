@@ -10,7 +10,7 @@ const FILE = 'file://' + path.resolve(__dirname, '..', 'docs', 'battle', 'own.ht
 const SHOTS = process.argv[2] || null;
 const bad = [];
 function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label + (extra ? ': ' + extra : '')); if (!ok) bad.push(label); }
-const NAMES = [{ cadet: 'Cadet Mikayla', ship: 'Swift Comet' }, { cadet: 'Cadet Arjun', ship: 'Quiet Nebula' }];
+const NAMES = [{ cadet: 'Cadet Lyra', ship: 'Swift Comet' }, { cadet: 'Cadet Arjun', ship: 'Quiet Nebula' }];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* the stand-in server: one live battle */
@@ -84,7 +84,7 @@ function Server(seed, seconds) {
     const server = Server(31337, 10);
     const A = await iPad(0, 1180, 745, server, { version }), Bp = await iPad(1, 820, 1180, server, { version });
     await A.fr.locator('#ownsetup.open').waitFor(); await Bp.fr.locator('#ownsetup.open').waitFor();
-    want('live: each child\'s first screen names the classmate', (await A.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Arjun' && (await Bp.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Mikayla');
+    want('live: each child\'s first screen names the classmate', (await A.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Arjun' && (await Bp.fr.locator('#otitle').textContent()) === 'A live battle with Cadet Lyra');
     want('live: the first screen says the rules of a live battle in words (the time, the computer, the practice deck)', /You have 10 seconds for each choice; if time runs out, the computer chooses for you\. If you leave, the computer flies your ship to the end\./.test(await A.fr.locator('#ostory').textContent()) && /Quiet Nebula/.test(await A.fr.locator('#oenemy').textContent()) && (await A.fr.locator('#oback').textContent()) === 'Leave');
     await A.fr.locator('#ogo').click(); await Bp.fr.locator('#ogo').click();
     const s0 = await state(A), s1 = await state(Bp);
