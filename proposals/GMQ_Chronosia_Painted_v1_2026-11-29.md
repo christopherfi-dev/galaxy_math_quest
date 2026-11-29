@@ -205,3 +205,33 @@ In the same hand-drawn cartoon style as the attached picture, draw an OUTDOOR sc
 ## 10. The story thread's answers, folded in (29 November)
 
 [Source: `proposals/GMQ_Chronosia_Story_v1_2026-11-23.md`, section 14] **The Rapids: yes** (stones found by exploring, never by a number or pattern). **Tick Lane: yes**, west of the Hollow Tree, its people in 14a (two touches changed by rule R15). **The Lookout: yes**, one valley far off only. **The ford: changed**: upstream of the dock, on a shelf of stones, with its line; else the corners stay short. Sections 2a, 2b and 5 above now say so. The prompt book (step 4) will keep these rules in each screen's box and check line.
+
+---
+
+## 11. CT1 measured, and the outdoor rule adjusted to what Gemini does (29 November)
+
+Marc made CT1 (the Landing Field) twice: in a **new** Gemini chat (`CT1_new_chat.webp`) and in the **old** Stardust chat (`CT1_old_chat.webp`). Both 2730 × 1536, full size. Measured on the pictures (`CT1_measured_lines.webp`: lines at 30%, 36%, 44% and 89%).
+
+| | New chat | Old chat | The rule asked |
+|---|---|---|---|
+| Where the sky ends (the hills' tops) | about 37% | about 35% | 30% |
+| Where the open ground ends (the far tree line) | about 45% | about 46% | 44% |
+| The path from edge to edge | 74% to 82% | 73% to 82% | 60% to 75% |
+| Plain ground at the bottom | yes | yes | yes |
+| Nothing tall in the middle | yes | yes | yes |
+| A clearly striped sky | soft bands | soft bands | stripes |
+| Outlines like the station's | **closer**: firmer dark outlines | softer | the station's style |
+
+**I agree with the main thread's pick: the new chat for all of Chronosia** (its outlines are nearer the station's), with the Docking Bay and `CT1_new_chat` attached before each screen.
+
+**What Gemini does, and how the rule changes** [Proposal]:
+1. **The sky ends about 35% to 38% down,** not 30%. The rule now says: **the sky's edge between 33% and 40%.** Birds and clouds keep above it.
+2. **The far band runs from the sky's edge to about 46%:** hills and the far tree line.
+3. **The cadet's size outdoors is not the rooms' size.** Stood in CT1 with the rooms' rule, the cadet at the back was as tall as the trees behind it: a giant (`CT1_cadet_old_size_rule.webp`). Outdoors the ground runs much further back than a room's floor. **The outdoor rule: 12% of the picture's height where the walking ground ends (about 50%), 27% at the front (88%), in a straight line.** With it, the cadet stands right beside the trees and the burrow (`CT1_cadet_outdoor_size_rule.webp`). The cadet is still the same size at the front everywhere, so the slide from a room to the outside does not jump.
+4. **The walking ground runs from about 50% down to 89%.** The strip between the far tree line (46%) and 50% is grass a child sees but does not walk on: it keeps the cadet from walking "into" the far trees.
+5. **West and east exits** follow the path where Gemini puts it (here about 78% down). Fine: it is above the bar.
+6. **Stripes:** both skies are soft pastel bands, not the clear stripes of the story [Source: "a sky of coloured stripes"]. Two ways: say "clear, separate stripes, like a flag" in every prompt; or let the game draw faint stripe edges over the sky (cheap, the same on every screen). **My pick: both**: ask, and let the game even them out.
+
+**Check for each Chronosia picture, updated:** the sky's edge between 33% and 40%; the open ground ending between 44% and 50%; a path or gap for each way out; nothing tall in the middle; plain ground at the bottom.
+
+CT2 (Tower Square) and CT3 (Cave Mouth) come next from the new chat. They test the hard cases: a tall building with a door at the back, and a cave to walk into.

@@ -226,3 +226,32 @@ Plus the Spy (Probe Drone: 3 damage to one part the child chooses) and the Stati
 **For the server thread:** the Desk's "Check who won" (`engines/gmq-world/server/teacher.html`) rebuilds decks with `ownDeck(..., 'card', ...)`. It should use `record.start.upgrades` (`'lasting'` when it says so; `'card'` for a record without it), and compare `start.lvl2` with the upgrades the child owns. Sent to the server thread on 29 November.
 
 **Checked:** `battle_own_test.js` (228 checks, three sizes): lasting is the default; the record says so; the old way still gives 17 cards with the two upgrade cards. `battle_cards_page_test.js`: the new words fit on the card (a first wording did not: "Your Power Module gets HP" ran past the card's edge). `battle_page_test.js`, `battle_cards_set_check.py`, `server_battle_check_test.js`: pass.
+
+---
+
+## 15. Added 29 November: a live battle against a classmate (the practice deck)
+
+[Source: Marc, 29 November: live battles go, the practice deck first.] Built to the server thread's API. The game moves the messages between the piece and the server; the piece never touches the network.
+
+**Open it** when the server's `room` answer shows `battle: { id, seat }` and the first `live` answer has come:
+```js
+GMQBattleOwn.open({
+    send: function (move) { /* post live_move { battle, move } */ },
+    leave: function (battle) { /* post live_leave { battle } */ },
+    over: function (r) { /* post live_end { battle, result: { winner: r.winner, rounds: r.rounds, rec: r.record } } */ }
+  },
+  { live: { battle: id, seat: seat, seed: a.seed, deck: 'practice', cards_version: a.cards_version, names: a.names, seconds: a.seconds, moves: a.moves },
+    back: 'Back to the Launch Bay' },
+  function (r) { /* closed: r.why is 'finished', 'left', 'reload' or 'broken' */ });
+```
+**Every second**, while it is open:
+```js
+var st = GMQBattleOwn.liveState();            // { seen, wait }
+/* post { action: 'live', battle: id, seen: st.seen, wait: st.wait }, then: */
+GMQBattleOwn.receive(answer);                 // the answer as it is
+```
+- A 409 from `live_move`: hand its missing moves to `receive` in the same shape (`{ moves: [...] }`). The piece sorts it out.
+- `r.winner` is by seat (0, 1, or -1 for a tie). `r.result` is 'won', 'lost' or 'tie' for this child. `r.record` is `{ start, moves }`; `GMQBattle.replayLive` plays it again.
+- `why: 'reload'`: the two iPads hold different cards. The piece has already called `leave`.
+- One battle at a time; it counts as one of the child's battles (the server counts it).
+- Tests: `checks/battle_live_engine_test.js` (3,000 battles, both ways at once) and `checks/battle_live_test.js` (two pages, a stand-in server).
