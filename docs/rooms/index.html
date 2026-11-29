@@ -203,10 +203,52 @@ var GMQRooms = (function () {
         { id: 'treesL', box: [0,150,330,700], stand: [260,820], face: 'left' },
         { id: 'treesR', box: [1680,150,2000,640], stand: [1790,690], face: 'right' },
         { id: 'westC', box: [0,800,90,960], stand: [40,880], face: 'left' },
-        { id: 'eastC', box: [1910,800,2000,960], stand: [1960,880], face: 'right' },
+        { id: 'eastC', box: [1910,800,2000,960], stand: [1960,880], face: 'right', exit: { to: 'cave', dx: 1, dy: 0, enter: [40,800], walkIn: [300,800] } },   // the board's own way: the Cave Mouth is east of the Landing Field
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,620], face: 'back' }
       ],
       life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] }
+    },
+    cave: {  // Chronosia, KD3 (Marc's redo of CT3): the river only far at the back left; ground runs off both side edges
+      world: 'chrono', name: 'The Cave Mouth', dark: 'kd3', lit: null, big: 2360,
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[0,690],[160,660],[320,600],[620,580],[860,570],[1000,560],[1200,552],[1400,560],[1700,560],[1900,570],[2000,590],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [
+        [[1310,700],[1340,640],[1800,600],[1930,700],[1900,790],[1700,805],[1320,765]],   // the big flat rock (measured on the picture)
+        [[380,725],[560,665],[690,710],[650,770],[420,775]],                              // the rocks on the left
+        [[215,720],[345,708],[355,758],[225,764]],
+        [[30,945],[310,915],[470,995],[30,995]]                                           // the boulder at the front left
+      ],
+      start: { x: 300, y: 800, face: 'right' },
+      spots: [
+        { id: 'caveIn', box: [1180,385,1350,550], stand: [1270,585], face: 'back' },
+        { id: 'flatRock', box: [1310,590,1930,800], stand: [1600,840], face: 'back' },
+        { id: 'farRiver', box: [180,500,620,575], stand: [520,640], face: 'back' },
+        { id: 'cliff', box: [880,120,2000,380], stand: [1000,620], face: 'back' },
+        { id: 'cvWest', box: [0,700,90,900], stand: [40,800], face: 'left', exit: { to: 'landing', dx: -1, dy: 0, enter: [1960,880], walkIn: [1680,880] } },
+        { id: 'cvEast', box: [1910,800,2000,990], stand: [1960,890], face: 'right', exit: { to: 'square', dx: 1, dy: 0, enter: [40,860], walkIn: [320,860] } }   // joined for the test only: on Chronosia this way leads to the Ring of Stones
+      ],
+      life: { sky: [30, 200], clouds: [[150, 90, 300], [1250, 70, 260]], leafTrees: [] }
+    },
+    square: {  // Chronosia, KB2 (Marc's redo of CT2): the low walls are gone; wide cobbled paths run off both side edges
+      world: 'chrono', name: 'Tower Square', dark: 'kb2', lit: null, big: 2360,
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[0,720],[400,650],[700,598],[790,590],[800,690],[1200,690],[1370,690],[1390,640],[1325,590],[1315,535],[1390,505],[1425,560],[1475,630],[1480,690],[2000,748],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[385,700],[560,700],[560,790],[395,790]], [[1485,700],[1670,700],[1650,790],[1495,790]]],   // the two benches' feet
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'sqWest', box: [0,730,90,990], stand: [40,860], face: 'left', exit: { to: 'cave', dx: -1, dy: 0, enter: [1960,890], walkIn: [1680,890] } },   // test only
+        { id: 'sqEast', box: [1910,770,2000,990], stand: [1960,880], face: 'right' },
+        { id: 'sqBack', box: [1280,480,1440,575], stand: [1370,560], face: 'back' },
+        { id: 'sqDown', box: [700,955,1300,1000], stand: [1000,975], face: 'front' },
+        { id: 'towerDoor', box: [925,450,1080,690], stand: [1005,720], face: 'back' },
+        { id: 'greatClock', box: [880,90,1120,330], stand: [1005,720], face: 'back' },
+        { id: 'benchL', box: [370,630,570,800], stand: [600,830], face: 'left' },
+        { id: 'benchR', box: [1475,630,1680,800], stand: [1440,830], face: 'right' }
+      ],
+      clock: { x: 1000, y: 205, r: 72 },     // the painted face is blank: the game draws the stopped hands (5:04, rule R14)
+      life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] }
     },
     hangar: {  // R15, Marc's batch 1
       name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', big: 1344,
@@ -273,13 +315,27 @@ var GMQRooms = (function () {
     prints: function () { return 'Boot prints in the dust! You can only see them with the lights on. They lead to the right-hand doorway. (A placeholder: the story thread picks the real secret.)'; },
     glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block. (A placeholder.)'; },
     glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
+    sqWest: function () { return ''; },
+    sqEast: function () { return 'The cobbles go on towards the chart house. (Not in this test.)'; },
+    sqBack: function () { return 'The path winds up towards Quake Hill. (Not in this test.)'; },
+    sqDown: function () { return 'The way down to the bridge. (Not in this test.)'; },
+    towerDoor: function () { return 'The Clock Tower\'s big wooden door. Inside, the Tower Keeper waits. (The inside comes with Marc\'s next pictures.)'; },
+    greatClock: function () { return 'The great clock. Its hands have stopped. The day is stuck.'; },
+    benchL: function () { return 'A wooden bench. Nobody sits here today.'; },
+    benchR: function () { return 'A wooden bench, warm from the still sun.'; },
     burrow: function () { return 'A small burrow. Two eyes blink in the dark, then hide. The shaking frightened someone.'; },
     rings: function () { return 'Old chalk rings on the grass. The children play shadow tag here. Nobody is playing today.'; },
     rings2: function () { return 'More chalk rings, half rubbed away.'; },
     treesL: function () { return 'Old trees. A leaf drifts UP from the grass and settles on a branch.'; },
     treesR: function () { return 'Old trees, very still in the afternoon sun.'; },
     westC: function () { return 'The path goes on to the still pool. (Not in this test.)'; },
-    eastC: function () { return 'The path goes on to the cave mouth. (Not in this test.)'; },
+    eastC: function () { return ''; },
+    caveIn: function () { return 'The cave is black inside. You cannot see one step in. You would need a light.'; },
+    flatRock: function () { return 'A big flat rock, warm from the still sun.'; },
+    farRiver: function () { return 'The river, far off. Here it runs slow and wide.'; },
+    cliff: function () { return 'Grey rock, high above the cave. Grass grows along the top.'; },
+    cvWest: function () { return ''; },
+    cvEast: function () { return ''; },
     skyC: function () { return 'A sky of coloured stripes. The sun has not moved since you landed.'; },
     toWest: function () { return 'This way goes on. (Not in this test.)'; },
     toFuel: function () { return 'To the Fuel Store. (Not in this test.)'; },
@@ -441,6 +497,13 @@ var GMQRooms = (function () {
       });
     }
     if (R.life) el._life = buildLife(el, R.life);
+    if (R.clock) {   // hands AND minute ticks drawn by the game on a blank painted face: Gemini paints only the 12 hour marks,
+                     // and with those alone a child counting by fives reads 5:04 as 5:05 (found by the main thread, 29 Nov)
+      var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none';
+      sv.innerHTML = clockMarks(R.clock.x, R.clock.y, R.clock.r, STUCK[0], STUCK[1], { ticks: true, numbers: false, face: false });
+      sv.setAttribute('data-clock', 'small'); el.appendChild(sv);
+    }
     if (R.onlyLit === 'prints') el.appendChild(svgLayer('onlyLit', printsSVG()));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
     els.stage.insertBefore(el, els.bar);
@@ -451,14 +514,41 @@ var GMQRooms = (function () {
   // ---------- drawing ----------
   var cadet = {}, robotSpr, thingSpr = {}, walk = null, robotTrail = [];
 
+  // ---------- clocks the game draws (the great clock; later Tick Lane's door clocks and the tower's eight) ----------
+  var STUCK = [5, 4];   // rule R14: the great clock stopped at 5:04, when the sixth quake ended
+  function clockMarks(cx, cy, r, h, m, o) {
+    var out = '', i, a;
+    if (o.face) out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f6eedb" stroke="#6b4a1a" stroke-width="' + (r * 0.06) + '"/>';
+    for (i = 0; i < 60; i++) {                          // 60 minute ticks; the 12 hour ticks are longer
+      a = i * 6 * Math.PI / 180; var big = i % 5 === 0;
+      if (!o.face && big) continue;                     // on Gemini's face the hour marks are painted already
+      var r1 = r * (big ? 0.80 : 0.86), r2 = r * 0.93;
+      out += '<line data-tick="' + i + '" x1="' + (cx + Math.sin(a) * r1).toFixed(1) + '" y1="' + (cy - Math.cos(a) * r1).toFixed(1) + '" x2="' + (cx + Math.sin(a) * r2).toFixed(1) + '" y2="' + (cy - Math.cos(a) * r2).toFixed(1) +
+        '" stroke="#3b2a1a" stroke-width="' + (r * (big ? 0.035 : 0.018)).toFixed(1) + '" stroke-linecap="round"/>';
+    }
+    if (o.numbers) for (i = 1; i <= 12; i++) { a = i * 30 * Math.PI / 180;
+      out += '<text x="' + (cx + Math.sin(a) * r * 0.66).toFixed(1) + '" y="' + (cy - Math.cos(a) * r * 0.66 + r * 0.07).toFixed(1) + '" font-size="' + (r * 0.2).toFixed(0) + '" font-family="Chakra Petch, sans-serif" font-weight="700" text-anchor="middle" fill="#3b2a1a">' + i + '</text>'; }
+    var ma = m * 6, ha = (h % 12) * 30 + m * 0.5;
+    out += '<g stroke="#3b2a1a" stroke-linecap="round"><line data-hand="hour" data-angle="' + ha + '" x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - r * 0.5) + '" stroke-width="' + (r * 0.12) + '" transform="rotate(' + ha + ' ' + cx + ' ' + cy + ')"/>' +
+      '<line data-hand="minute" data-angle="' + ma + '" x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - r * 0.8) + '" stroke-width="' + (r * 0.07) + '" transform="rotate(' + ma + ' ' + cx + ' ' + cy + ')"/></g>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.09) + '" fill="#3b2a1a"/>';
+    return out;
+  }
+  function openClock() {    // the picture shows the task: the clock fills the picture, big enough to count minutes
+    openPanel('<svg data-clock="big" viewBox="0 0 400 400" width="520" height="520">' + clockMarks(200, 200, 190, STUCK[0], STUCK[1], { ticks: true, numbers: true, face: true }) + '</svg>');
+    els.gauge.querySelector('.scr').style.cssText = 'top:20px;bottom:20px;height:auto;background:#d9cdb0;box-shadow:none';
+    els.gauge.querySelector('.knobs').style.display = 'none';     // the panel's knobs would sit on the clock's 6 and 7
+    say('The great clock, up close. Its hands have stopped. The day is stuck.', [['Back', function () { els.gauge.querySelector('.scr').style.cssText = ''; els.gauge.querySelector('.knobs').style.display = ''; closeUp(); }, 1]]);
+  }
+
   // ---------- life in an outdoor scene (the same things as GMQLife on chronosia.html; the builder merges the two) ----------
   var BIRD = ['<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 22 Q22 4 40 20 Q58 4 76 22" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>',
               '<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 14 Q22 34 40 20 Q58 34 76 14" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>'];
   function lifeEl(parent, html, w, h) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:1;width:' + w + 'px;height:' + h + 'px'; d.innerHTML = html; parent.appendChild(d); return d; }
   function buildLife(el, L) {
-    var c = ['#fff7ee', '#ffe3ea', '#efe4ff'], out = { clouds: [], leaves: [], bird: null };
+    var c = ['#fff7ee', '#ffe3ea', '#efe4ff'], out = { clouds: [], leaves: [], bird: null }, uid = 'lc' + el.dataset.room;   // one id per room: shared clip ids clip with the wrong shape
     L.clouds.forEach(function (k, i) {
-      var w = k[2], svg = '<svg viewBox="0 0 220 90" width="' + w + '" height="' + (w * 90 / 220) + '"><defs><clipPath id="lc' + i + '"><path d="M20 80 Q0 80 8 60 Q4 36 34 38 Q44 10 80 18 Q104 0 130 20 Q170 10 178 40 Q216 40 210 66 Q214 82 190 82Z"/></clipPath></defs><g clip-path="url(#lc' + i + ')" opacity=".92"><rect width="220" height="30" fill="' + c[0] + '"/><rect y="30" width="220" height="28" fill="' + c[1] + '"/><rect y="58" width="220" height="40" fill="' + c[2] + '"/></g></svg>';
+      var w = k[2], svg = '<svg viewBox="0 0 220 90" width="' + w + '" height="' + (w * 90 / 220) + '"><defs><clipPath id="' + uid + i + '"><path d="M20 80 Q0 80 8 60 Q4 36 34 38 Q44 10 80 18 Q104 0 130 20 Q170 10 178 40 Q216 40 210 66 Q214 82 190 82Z"/></clipPath></defs><g clip-path="url(#' + uid + i + ')" opacity=".92"><rect width="220" height="30" fill="' + c[0] + '"/><rect y="30" width="220" height="28" fill="' + c[1] + '"/><rect y="58" width="220" height="40" fill="' + c[2] + '"/></g></svg>';
       out.clouds.push({ d: lifeEl(el, svg, w, w * 90 / 220), x: k[0], y: k[1], w: w, v: 7 + i * 2 });
     });
     L.leafTrees.forEach(function (t, k) { for (var i = 0; i < 2; i++) out.leaves.push({ d: lifeEl(el, '<svg viewBox="0 0 30 20" width="30" height="20"><path d="M2 10 Q15 -4 28 10 Q15 24 2 10Z" fill="#d9a03a" stroke="#7a5418" stroke-width="2"/></svg>', 30, 20), tree: t, t: i * 0.5 + k * 0.25 }); });
@@ -726,6 +816,7 @@ var GMQRooms = (function () {
     if (id === 'tanks') b.push(['Look closely', openTanks, 1]);
     if (id === 'book') b.push(['Open the book', openBook, 1]);
     if (id === 'tempbox') b.push(['Look closely', openGauge, 1]);
+    if (id === 'greatClock') { openClock(); return; }
     say(w, b);
   }
 
@@ -802,7 +893,7 @@ var GMQRooms = (function () {
       robotTrail = [];
       if (robotCame) { S.robotRoom = toId; S.rx = ex.enter[0]; S.ry = ex.enter[1] + 1; }
       busy = false; darkKey = ''; refreshRoom(); save();
-      say({ greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.' }[toId]);
+      say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.' }[toId]);
       walkTo(ex.walkIn[0], ex.walkIn[1]);
     }, 570);
   }
@@ -851,7 +942,7 @@ var GMQRooms = (function () {
     if (S.robotAwake) wakeRobot();
     if (S.darkOpt == null) { S.darkOpt = 'a1'; S.showB = true; S.showC = true; }
     refreshRoom(); drawPocket(); drawSwitches();
-    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screen (Marc\'s CT1)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screen (Marc\'s CT1, the Landing Field), with the outdoor size rule and the moving sky. The other screens come after Marc\'s next sitting. '; say(S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
+    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screens (Marc\'s KD2, KD3 and KB2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KD2 (the Landing Field), KD3 (the Cave Mouth, east of it, as on the board) and KB2 (Tower Square), with the outdoor size rule and the moving sky. The Cave Mouth\'s right-hand path leads to Tower Square <b>for this test only</b>: on Chronosia, the square is across the river. The great clock\'s hands are drawn by the game. '; say(S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
     window.addEventListener('resize', function () { layout(); });
