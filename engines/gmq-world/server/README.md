@@ -1,4 +1,4 @@
-# GMQ world server: version 0.3.4 (28 November 2026)
+# GMQ world server: version 0.4.0 (29 November 2026)
 
 **Stage:** tested only on Claude's machine. It has never run on your site. **[Proposal]**
 **It never touches your live server.** You upload it to a TEST folder yourself: `../READ_ME_FIRST.md`, with the zip `../GMQ_Server_Test_Folder.zip`.
@@ -12,7 +12,10 @@ A small PHP server, built like your Math Skills engine: one API, flat JSON files
 |---|---|
 | Remembers each cadet's game, on any device | Mark the maths. The page still does that. |
 | Keeps your codes for the real-life tasks, so they are not in the page | Hold the world's facts. The page sends the AI its "world slice". |
-| Holds a new ship name until you approve it | |
+| Ship names picked from a list of about 3,600 kind space names, three at a time: nothing to approve (0.4) | |
+| Shows classmates as "Cadet Mia (Swift Comet)" in class (0.4) | |
+| Counts each cadet's battles by your rule: 3, then one more for 3 jobs or finds, a quest, or 2 belts (0.4) | |
+| Live battles between two classmates on two iPads, with the practice deck: the room, invites, the order of choices, the clock, the result (0.4) | Play the battle: the iPads do (the battle thread's piece) |
 | Shows you the whole class on one page, with older copies of a game to bring back | |
 | Checks who won a challenge, on the Desk, by playing the battle's record again ("Check who won") | Check it by itself: you press the button |
 | Lets only the newest device of a cadet save, so an older iPad cannot spoil a newer game | |
@@ -28,6 +31,9 @@ A small PHP server, built like your Math Skills engine: one API, flat JSON files
 | `teacher.html` | the Commander's Desk: the server check, your classes, every cadet, the settings, older copies, battles |
 | `api/gmq-world-api.php` | the server |
 | `api/gmq-world-cards.php` | the card board and battles. The server loads it; it is never opened by itself. |
+| `api/gmq-world-shipnames.php`, `api/shipnames.json` | (0.4) the ship name list and its rule: three names offered, a name picked, never a classmate's |
+| `api/gmq-world-count.php` | (0.4) how many battles a cadet has, by your rule (decision 5). `battle-count.js` is the same rule for the game |
+| `api/gmq-world-live.php` | (0.4) live battles: the battle room, invites, moves, the clock, away, the end |
 | `api/gmq-world-cardlist.php` | reads the card list, and makes the starter pack by the battle thread's rule (the same pack as `GMQBattleOwn.starter`, seed for seed) |
 | `api/cards.json` | (in the zip only) a copy of the battle thread's `docs/battle/cards.json`. With it, the server, not the page, says which cards are rare or epic. |
 | `cards-test.html`, `battle-piece.js` | (the page here; the piece in the zip only) a test page where pretend cadets try the card board and battles against each other's saved decks, with the battle thread's `GMQBattleOwn` (it shows the cards at stake, and the computer flies the classmate's own deck). Off until the teacher turns it on. |
@@ -48,6 +54,7 @@ A small PHP server, built like your Math Skills engine: one API, flat JSON files
 - Five wrong secret numbers lock that name for ten minutes. You can give a cadet a new number.
 - The server stores the number only as a hash, as your Math Skills engine stores passwords.
 - Two cadets with the same first name in one class cannot both be "Mia". The second adds a letter: "Mia B".
+- **(0.4) Ship names come from a list** [Source: Marc, 29 November]. The game offers three, "Show me three more", and a tap paints the name at once. Classmates see "Cadet Mia (Swift Comet)". The whole design: `proposals/GMQ_Server_Names_Battles_v1_2026-11-29.md`.
 
 ## Older copies
 
@@ -60,7 +67,7 @@ On the Desk: "Older copies", then "Bring this back".
 
 ## Cards between classmates (off until you turn them on, for each class)
 
-- **The class card board:** which cards classmates have found, and up to five finders, by ship name. [pick: ship names only]
+- **The class card board:** which cards classmates have found, and up to five finders, as "Cadet Mia (Swift Comet)" [Source: Marc, 29 November]. The Desk can show ship names only (for outside the class, later).
 - **Battles against a classmate's deck:** the computer plays the deck on the challenger's iPad, so nobody has to be online together. Only a cadet who turns on "classmates may battle my deck" can be battled. [pick]
   - **friendly only:** nothing at stake
   - **challenge: winner takes both** (Marc's rule): each side puts up one rare or epic card, picked at random from its deck. The challenger sees both before agreeing.
@@ -106,6 +113,9 @@ Open `http://localhost:8080/teacher.html`. The server check says what is missing
 | `checks/server_review_test.js` | (0.3.1) the 14 faults an independent review found, each played again: `{}` kept as `{}`; real names (Pornthip, Siriporn, Poo...) allowed and curses refused; copies kept and never pushed out by smaller ones; no card in two books after a copy is brought back; the teacher lock under many tries at once; logs in any letters; codes starting with 0; late battles; and more |
 | `checks/server_battle_check_test.js` | (0.3.1) "Check who won" on the Desk: an honest battle, a false claim and a weakened classmate deck, played by a made-up child with the battle thread's engine |
 | `checks/server_wiring_test.js` | (0.3) the game's NET wiring (`../wiring/`), made in a copy of the game and played against the server |
+| `checks/server_shipnames_check.py` | (0.4) the ship name list: every pair through the server's name checks, a stop list, 20,000 offers |
+| `checks/server_battle_count_check.js` | (0.4) the battle count: the server's rule and the game's copy agree on 5,000 games |
+| `checks/server_live_test.js` | (0.4) live battles with pretend iPads: the room, invites, an 18-step battle, the clock, away, leaving, every way a battle ends, the Desk, 5 battles at once |
 | `checks/server_cards_page_test.js` | (0.3) the test page in a browser: two pretend cadets, a starter pack each, the board, a challenge backed out and then won, the battle over the whole screen, the news, three sizes |
 
 **Not tested:** your host, a real iPad on school wifi, PHP 7.4 itself, a real AI model, and real children.
