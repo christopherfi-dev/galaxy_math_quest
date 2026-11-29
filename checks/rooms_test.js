@@ -157,7 +157,9 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     const p = await browser.newPage({ viewport: { width: 1180, height: 745 } });
     await p.goto(URL + '?seed=7'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(600);
     const op = () => p.evaluate(() => getComputedStyle(document.getElementById('dark')).opacity);
-    ok((await op()) === '0', 'dark A0 (as painted): no extra darkness');
+    ok((await op()) === '1' && await p.evaluate(() => GMQRooms.state.darkOpt === 'a1'), 'the standard is A1 (Marc, 29 Nov): the darkness layer is on in a dark room from the start');
+    await p.click('#tests [data-a="painted"]'); await p.waitForTimeout(1600);
+    ok((await op()) === '0', 'dark A0 (as painted, test switch): no extra darkness');
     await p.click('#tests [data-a="a2"]'); await p.waitForTimeout(1600);
     ok((await op()) === '1', 'dark A2: the darkness layer is on in a dark room');
     await p.click('#lightsBtn'); await p.waitForTimeout(1600);

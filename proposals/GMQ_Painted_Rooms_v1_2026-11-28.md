@@ -131,3 +131,5 @@ Seven pictures from the main thread's list. The 9-point check is in the style gu
 **What I would pick:** **A1 with B and C.** A1 gives the dark a reason to matter (walk near to see) without hiding the way. A2 hides small things well (the robot nearly vanishes), but a child might miss things to tap. B and C are cheap and give the light switch a purpose both ways, as on the KIS Station.
 
 **Watch:** A changes how hard secrets are to find, so it changes the story thread's secrets. Which secrets go where is the story thread's, after Marc picks. Not seen on an iPad: the darkening is a plain picture laid on top (no filters), so it should be cheap there too, but only an iPad can say.
+
+**Decided [Source: Marc, 29 November, through the main thread]:** A1 with B and C. The test page now starts in A1; the switches stay on the test page only. Which secrets go where is the Stardust story thread's. Also decided: the menu becomes a row of big icons along the bottom of the whole game; the rooms already keep the bottom clear for it.

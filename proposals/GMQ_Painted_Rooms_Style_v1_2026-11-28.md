@@ -52,6 +52,8 @@ Everything is **[Proposal]** unless it says [Source]. "Measured" means measured 
 - **The lit copy must line up exactly with the dark one,** so the game can fade between them. Marc's pair does (measured by the main thread: best match at a shift of 0 pixels). The fade takes about 1.4 seconds.
 - **Ask for the lit copy straight after the dark one, in the same chat.** That is how Marc's pair was made.
 - **A lit copy can also open a sealed door,** because the power opens it in the story. Check that nothing else moved.
+- **Darker than painted [Source: Marc decided, 29 November: option A1 with B and C].** In a dark room the game lays a soft dark layer (42%) over the picture, clear round each lamp and round the cadet; the clear patch moves with the cadet. Mark each room's lamps. Never black.
+- **Seen only in the light (B) and seen only in the dark (C)** [Source: the same decision]: things the game draws that fade in with the lights, or glow only with them off (glow paint, which also shines through the dark layer). Which secrets these are is the Stardust story thread's.
 - **A room with only one state** (the test Greenhouse) is treated as dim, and its things are darkened a little (brightness 72%).
 
 ## 5. Each world's colours

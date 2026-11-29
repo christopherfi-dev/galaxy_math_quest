@@ -92,8 +92,8 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
     <div id="say"></div>
     <div id="acts"></div>
     <div id="pocket"><h3>IN YOUR POCKET</h3><div class="items"></div></div>
-    <div id="tests"><h3>TEST SWITCHES: THE DARK (for Marc)</h3>
-      <div class="row">Darkness: <button data-a="painted">A0 as painted</button><button data-a="a1">A1 darker</button><button data-a="a2">A2 darkest</button></div>
+    <div id="tests"><h3>TEST SWITCHES: THE DARK (Marc chose A1 + B + C)</h3>
+      <div class="row">Darkness: <button data-a="painted">A0 as painted</button><button data-a="a1">A1 darker (chosen)</button><button data-a="a2">A2 darkest</button></div>
       <div class="row"><button data-t="showB">B: seen only in the light</button><button data-t="showC">C: seen only in the dark</button></div>
       <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button></div>
     </div>
@@ -278,7 +278,7 @@ var GMQRooms = (function () {
     var seed = seedFromUrl();
     if (seed == null) seed = Math.floor(Math.random() * 1e6);
     return { v: 1, seed: seed, temp: bayTemp(seed), room: 'docking', x: ROOMS.docking.start.x, y: ROOMS.docking.start.y, face: 'front',
-      lit: false, darkOpt: 'painted', showB: true, showC: true, robotAwake: false, tinOpen: false, pocket: [], taken: {}, robotRoom: 'docking', rx: THINGS.robot.x, ry: THINGS.robot.y };
+      lit: false, darkOpt: 'a1', showB: true, showC: true, /* Marc, 29 Nov: A1 with B and C is the standard */ robotAwake: false, tinOpen: false, pocket: [], taken: {}, robotRoom: 'docking', rx: THINGS.robot.x, ry: THINGS.robot.y };
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
@@ -791,7 +791,7 @@ var GMQRooms = (function () {
     robotSpr = makeSprite('robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
     ['battery', 'tin'].forEach(function (k) { thingSpr[k] = makeSprite(k, SPRITE_RATIO[k]); });
     if (S.robotAwake) wakeRobot();
-    if (S.darkOpt == null) { S.darkOpt = 'painted'; S.showB = true; S.showC = true; }
+    if (S.darkOpt == null) { S.darkOpt = 'a1'; S.showB = true; S.showC = true; }
     refreshRoom(); drawPocket(); drawSwitches();
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
