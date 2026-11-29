@@ -133,3 +133,7 @@ Seven pictures from the main thread's list. The 9-point check is in the style gu
 **Watch:** A changes how hard secrets are to find, so it changes the story thread's secrets. Which secrets go where is the story thread's, after Marc picks. Not seen on an iPad: the darkening is a plain picture laid on top (no filters), so it should be cheap there too, but only an iPad can say.
 
 **Decided [Source: Marc, 29 November, through the main thread]:** A1 with B and C. The test page now starts in A1; the switches stay on the test page only. Which secrets go where is the Stardust story thread's. Also decided: the menu becomes a row of big icons along the bottom of the whole game; the rooms already keep the bottom clear for it.
+
+## 10. Stardust's lamps, marked (29 November)
+
+For the dark layer Marc chose (A1), every Stardust room's lamps are marked: `docs/rooms/stardust_lamps.json`, in the picture's own units (2000 × 1125), for R01 to R16. Found by `checks/rooms_lamps.py`: a lamp is warm in the dark picture and turns white in the lit one (painted yellow stripes stay yellow, so they are not taken). Checked by eye on every room (`proposals/pictures_painted_rooms_2026-11-28/stardust_lamps_check.webp`). Three rooms were set by hand: R01 (the dome's small lamps were too dim for the rule), R08 (no lit copy yet), R16 (one lamp was missed). **When Marc's redos come in** (R05, R13, R08 lit), run the script again: it takes seconds. 3 to 6 lamps a room; 84 in all.
