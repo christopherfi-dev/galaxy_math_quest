@@ -9,7 +9,7 @@ Everything here is **[Proposal]**. Nothing on your site changes until you upload
 
 - **A new folder on your site,** `/var/www/html/gmq-test`, in its own place under the web root. Nothing else on your site changes; it never touches your Math Skills engine or its settings. The class link on GitHub Pages does not change.
 - **Inside it:**
-  - the game, as `play.html` (version 110, the class link's copy of 29 November)
+  - the game, as `play.html` (its version is written on the folder's front page, `index.html`)
   - the Commander's Desk, as `teacher.html`
   - the server, in `api/`
 - **What you can try:**
@@ -131,12 +131,12 @@ Try each of these. Note what works.
    - The iPad says "Your game is open on another iPad", and stops saving. So its older game cannot spoil the newer one.
    - Press **Bring it here**. The game comes to the iPad, with what you did on the phone.
    - Now the phone says the same, as soon as you do something on it.
-3. **A ship name from the list.** [Your decision, 29 November: no typed names; names from a generator.] On the iPad, type `name ship Swift Comet`. It is on the list, so it is painted at once: "You paint the name on the hull: Swift Comet." On the Desk, press Refresh: the name is there, with nothing to approve.
-   - A name that is not on the list (try `name ship Comet`) is refused. For now the game says "The paint will not stick". Once the main thread wires in the picker, the game shows three names from the list instead, with "Show me three more". The test page in step 9 has the picker already.
+3. **A ship name from the list.** [Your decision, 29 November: no typed names; names from a generator.] With game 112, after the story (or Skip), the iPad shows "Pick a name for your ship." with three names, "Show me three more" and "Later". Tap a name: "You paint the name on the hull: ..." On the Desk, press Refresh: the name is there, with nothing to approve.
+   - Typing also works: `name ship Swift Comet` (on the list) is painted at once. A name that is not on the list (try `name ship Comet`) opens the picker instead. (Game 111 has no picker: it says "The paint will not stick".)
 4. **A second cadet.** On the phone, press **Log out** (it works with the box showing). Log in as **Orbit**, with another 4-digit number. Orbit starts a new game. Play a little. On the Desk, press Refresh: both cadets show.
 5. **A copy to bring back.**
    - On the Desk, press "Clear game" for Orbit. Then press "Older copies", then "Bring this back".
-   - Do something on the phone. The page opens again with the game you brought back. The first thing it says is "Your Commander changed your game."
+   - Do something on the phone. The page opens again with the game you brought back. The first thing it says is "Your Commander changed your game." (With game 112, a cadet with no ship name sees the ship-name picker first.)
    - If you look at the phone between clearing and bringing back, it has started a new game. That is right: you cleared it.
 6. **A lock.** On the iPad, press Log out. Type five wrong numbers for Nova. Now even the right number is refused: Nova is locked for ten minutes. On the Desk, press "New secret number" for Nova and type a new one. Nova can log in with it, and the game is there.
 
