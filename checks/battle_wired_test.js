@@ -60,13 +60,15 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       // ---- before the 15 station tasks: 12 done (the Navigation part fitted, so the Launch Bay is open)
       await p.evaluate(() => { PARTS.forEach(pt => tasksOf(pt).forEach(t => { S.done[t[0]] = pt !== 'Power'; })); S.parts = PARTS.filter(pt => pt !== 'Power'); save(); }); await toLaunch();
       ok(await p.evaluate(() => hereWords().some(x => x[1] === 'training screen')), 'the Here row offers "training screen"');
-      await tapTrainer(); const asleep = await last();
-      expect(asleep, /^The training screen is asleep\. It wakes when all 15 station tasks are done\. You have 3 tasks left\. Then you get 3 practice battles, with the practice deck or your own cards\.$/, 'before 15 tasks: its words');
-      ok(await p.evaluate(() => !GMQBattleOwn.isOpen() && !widget && $('toy').hidden), 'before 15 tasks: no battle and no panel opens');
-      await shot('1_asleep');
-      await p.fill('#cmd', 'use screen'); await p.press('#cmd', 'Enter'); await p.waitForFunction(() => !P.route.length && !P.then); expect(await last(), /^The training screen is asleep/, '"use screen" says the same');
+      await tapTrainer(); { const t0 = await toy();      /* [v112] the practice deck from the start (Marc, 29 November, decision 4); own cards after the 15 tasks */
+        expect(t0, /Battle with the practice deck: the same 20 cards for everyone\./, 'before 15 tasks: the practice deck only');
+        ok(await p.evaluate(() => !!$('trypr') && !$('try')), 'before 15 tasks: "The practice deck", and no "My own cards"');
+        expect(t0, /Your own cards can battle here when all 15 station tasks are done\. You have 3 tasks left\./, 'before 15 tasks: when own cards come'); }
+      await shot('1_practice_only');
+      await p.evaluate(() => batGo('own')); ok(await p.evaluate(() => !GMQBattleOwn.isOpen()), 'before 15 tasks: own cards do not open, even when asked');
+      await p.click('#leave');
       await p.fill('#cmd', 'take screen'); await p.press('#cmd', 'Enter'); await p.waitForFunction(() => !P.route.length && !P.then); expect(await last(), /bolted to the floor/, '"take screen"');
-      await p.evaluate(() => { S.done.board = true; S.done.blocks = true; save(); }); await tapTrainer(); expect(await last(), /You have 1 task left\./, 'one task left: "1 task", not "1 tasks"');
+      await p.evaluate(() => { S.done.board = true; S.done.blocks = true; save(); }); await tapTrainer(); expect(await toy(), /You have 1 task left\./, 'one task left: "1 task", not "1 tasks"'); await p.click('#leave');
       // ---- after: all 15 tasks, each with its starter card
       await p.evaluate(() => { S.done = {}; S.cards = []; TASKS.forEach(t => { S.done[t[0]] = true; stationCard(t[0]); }); S.parts = PARTS.slice(); S.cards.forEach(c => { delete c.unseen; }); save(); drawStatus(); });
       await toLaunch(); await p.evaluate(() => { P.x = S.x = 32; P.y = S.y = 3; snap = true; }); await p.waitForTimeout(400); await shot('2_awake');

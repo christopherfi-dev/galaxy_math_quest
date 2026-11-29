@@ -612,7 +612,7 @@ const PILE = [[26, 12], [27, 12], [28, 12], [29, 12], [30, 12], [31, 12], [26, 1
 function blocked(x, y) { if ((S.done.cargo ? LEFT : PILE).some(t => t[0] === x && t[1] === y)) return true; for (const id in OBJ) { const o = OBJ[id]; if (o.block && objOn(o) && objTiles(id).some(t => t[0] === x && t[1] === y)) return true; } return false; }
 function walkable(x, y) {
   const c = G[y] && G[y][x]; if (!c) return false;
-  if (c.t === 'door') return !(x === 30 && y === 5 && !S.parts.includes('Navigation'));
+  if (c.t === 'door') return true;      /* [v112] the Launch Bay door is open from the start: the practice deck and the battle room are there (Marc, 29 November, decision 4: "playable from the start"). The launch console still needs every part. */
   if (c.t !== 'floor') return false;
   if (x === 15 && y === 14 && !S.gap) return false;
   if (darkDeep(x, y)) return false;
@@ -870,7 +870,7 @@ function syncParts() { S.parts = PARTS.filter(p => tasksOf(p).every(t => S.done[
 /* finishing a task: one card each. Three tasks fit the ship part. */
 function taskDone(id, w) { S.done[id] = true; const t = TASKS.find(t => t[0] === id); if (!t) return ''; S.slog = S.slog || {}; if (SLOG[id]) S.slog[id] = SLOG[id](w); const had = S.parts.includes(t[1]); syncParts(); const n = tasksOf(t[1]).filter(x => S.done[x[0]]).length;
   if (n === 3 && !had) pvSoon(t[1]);
-  return n === 3 && !had ? ` That is all three ${t[1]} tasks. The ${t[1]} part is fitted to your ship! Now choose which ${t[1]}.` + (t[1] === 'Navigation' ? ' The Launch Bay door unlocks, and your route to Voltara is loaded into the launch console.' : '') + ` The radio crackles. A little more of Voltara's message comes through: ${VMSG[Math.min(4, S.parts.length - 1)]}` + whole() : ` ${n} of 3 ${t[1]} tasks done.`; }
+  return n === 3 && !had ? ` That is all three ${t[1]} tasks. The ${t[1]} part is fitted to your ship! Now choose which ${t[1]}.` + (t[1] === 'Navigation' ? ' Your route to Voltara is loaded into the launch console in the Launch Bay.' : '') + ` The radio crackles. A little more of Voltara's message comes through: ${VMSG[Math.min(4, S.parts.length - 1)]}` + whole() : ` ${n} of 3 ${t[1]} tasks done.`; }
 function taskWon(id, skill, tries, miss, text) { const w0 = widget; closeToy(); const tail = taskDone(id, w0); S.log.push({ what: TASKS.find(t => t[0] === id)[2], skill, result: miss ? `${miss} to fix` : 'No mistakes ✓', tries, need: tries }); save(); drawStatus(); chime(); const got = stationCard(id); say(text + (got ? ' You earn a card.' : ' Its card is already in your card book.') + tail); }
 const missing = () => PARTS.filter(p => !S.parts.includes(p));
 /* the next thing worth trying. A stuck child can always ask. */
@@ -2393,7 +2393,7 @@ function drawWall(x, y) {
     cx.fillStyle = `rgba(160,200,255,${.2 * dim})`; cx.beginPath(); cx.moveTo(X + s * .2, Y + s * .8); cx.lineTo(X + s * .5, Y + s * .14); cx.lineTo(X + s * .64, Y + s * .14); cx.lineTo(X + s * .34, Y + s * .8); cx.fill(); }
 }
 function drawDoor(x, y, X, Y, dim) {
-  const s = ts, lockd = x === 30 && y === 5 && !S.parts.includes('Navigation'), near = Math.hypot(P.x - x, P.y - y) < 1.9 && !lockd, vert = G[y][x - 1].t !== 'wall' && G[y][x - 1].t !== 'win';
+  const s = ts, lockd = false, near = Math.hypot(P.x - x, P.y - y) < 1.9 && !lockd, vert = G[y][x - 1].t !== 'wall' && G[y][x - 1].t !== 'win';
   const open = near ? .08 : .47, pan = (px, py, pw, ph) => { cx.fillStyle = shade(lockd ? '#b9443a' : '#e8a53a', dim); rr(px, py, pw, ph, 3); cx.fill(); ol(2); cx.fillStyle = shade(lockd ? '#7a2a23' : '#a36f1c', dim); rr(px + pw * .2, py + ph * .2, pw * .6, ph * .6, 2); cx.fill(); };
   cx.fillStyle = shade('#d4dde9', dim);
   if (vert) { rr(X + s * .12, Y - s * .1, s * .76, s * .16, 3); cx.fill(); ol(2); rr(X + s * .12, Y + s * .94, s * .76, s * .16, 3); cx.fill(); ol(2); pan(X + s * .24, Y + s * .05, s * .52, s * open); pan(X + s * .24, Y + s * (.95 - open), s * .52, s * open); }
@@ -2477,7 +2477,7 @@ function drawObj(id) {
     cx.strokeStyle = on ? '#6fd08a' : (alarm > 0 && Math.sin(tNow * 12) > 0 ? '#ff5a4d' : '#59657a'); cx.lineWidth = 2.5; if (id === 'panel') { cx.beginPath(); cx.moveTo(X + s * .5, Y + s * .25); cx.lineTo(X + s * .68, Y + s * .31); cx.lineTo(X + s * .64, Y + s * .46); cx.lineTo(X + s * .5, Y + s * .52); cx.lineTo(X + s * .36, Y + s * .46); cx.lineTo(X + s * .32, Y + s * .31); cx.closePath(); cx.stroke(); }
     else { f('#d2553a'); circ(X + s * .5, Y + s * .38, s * .16); cx.fill(); ol(2); f('rgba(255,255,255,.4)'); circ(X + s * .45, Y + s * .33, s * .05); cx.fill(); f(S.parts.includes('Navigation') ? '#6fd08a' : '#f0c23b'); rr(x0 + s * .16, Y + s * .28, s * .34, s * .12, 2); cx.fill(); }
     for (let i = 0; i < 4; i++) { f(Math.sin(tNow * 3 + i * 2) > 0 ? '#ffb23e' : '#6db3ff'); cx.fillRect(x0 + s * (.14 + i * (wd - .3) / 4), Y + s * .68, s * .12, s * .1); } }
-  else if (id === 'trainer') { const on = tasksDone() >= 15, wd = 1.66, x0 = X + s - s * wd / 2, top = Y - s * .12, sh = s * .58, mx = X + s;      /* [v105] the training screen: dark until the 15 station tasks are done; awake, two practice ships face each other on it */
+  else if (id === 'trainer') { const on = true, wd = 1.66, x0 = X + s - s * wd / 2, top = Y - s * .12, sh = s * .58, mx = X + s;      /* [v105] the training screen: dark until the 15 station tasks are done; awake, two practice ships face each other on it */
     f('rgba(0,0,0,.3)'); cx.beginPath(); cx.ellipse(mx, Y + s * .87, s * .78, s * .12, 0, 0, 7); cx.fill();
     f('#2a3346'); for (const lx of [-.5, .38]) { rr(mx + s * lx, Y + s * .62, s * .12, s * .24, 2); cx.fill(); ol(1.5); } rr(mx - s * .66, Y + s * .8, s * 1.32, s * .1, 3); cx.fill(); ol(1.5);
     f('#394660'); rr(x0, top, s * wd, s * .8, 7); cx.fill(); ol(2);
@@ -5024,9 +5024,8 @@ function batEnded(r) { r = r || {}; const b = BAT(), id = r.record && r.record.s
   if ((b.used || 0) < BAT_START + (b.bought || 0)) b.used = (b.used || 0) + 1;
   const n = +r.rounds || 0; S.log.push({ what: 'Practice battle', skill: r.deck === 'practice' ? 'A battle with the practice deck' : 'A battle with your own cards', result: `${r.winner === 0 ? 'won' : r.winner === 1 ? 'lost' : 'nobody won'}, ${n} round${n === 1 ? '' : 's'}` }); save(); }
 /* the training screen, tapped (any of look, use, talk, open, push) */
-function batTap() { const n = 15 - tasksDone();
-  if (n > 0) { const k = batLeft(); return `The training screen is asleep. It wakes when all 15 station tasks are done. You have ${n} task${n === 1 ? '' : 's'} left. Then you get ${k} practice battle${k === 1 ? '' : 's'}, with the practice deck or your own cards.`; }
-  batPanel(); return 'The training screen lights up.'; }
+function batTap() { batPanel(); return 'The training screen lights up.'; }      /* [v112] awake from the start: the practice deck before any station task (Marc, 29 November, decision 4); own cards after the 15 tasks */
+const batOwnOk = () => tasksDone() >= 15;
 /* where quarters come from today: only the ways the teacher has switched on */
 function batEarn() { const w = WISPON.on, r = RATON.on;
   if (HAZON.on) { const ways = ['Get through an asteroid belt in space'].concat(w ? ['catch a time wisp on Chronosia'] : [], r ? ['beat a band of mud rats on Voltara'] : []), last = ways.pop();      /* [v107] */
@@ -5037,9 +5036,10 @@ function batNeed(q4) { const need = BAT_COST - q4, qs = k => `${k} quarter${k ==
   return (q4 ? `You have ${qs(q4)}: ${fmtQ(q4)}${q4 < 4 ? ' of a credit' : ' ' + qWord(q4)}.` : 'You have no quarters yet.') + ` You need ${q4 ? need + ' more' : need} quarter${need === 1 ? '' : 's'} for 1 battle.`; }
 function batPanel(note) { const left = batLeft(), half = batHalf(), hOwn = batHalf('own'), hPr = batHalf('practice'), q4 = S.q4 || 0, cost = `${fmtQ(BAT_COST)} ${qWord(BAT_COST)}`, out = '<button class="btn quiet" type="button" id="leave">Leave</button>';
   widget = { kind: 'trainer' };
-  let h = `<p class="eyebrow">Launch Bay · training screen</p><h3>Practice battles</h3><p class="story">The station's training crew flies a practice ship against you. Battle with the practice deck, the same 20 cards for everyone, or with your own cards.</p><p class="q">${batWords(left)}</p>`;
+  const own = batOwnOk(), n15 = 15 - tasksDone();
+  let h = `<p class="eyebrow">Launch Bay · training screen</p><h3>Practice battles</h3><p class="story">The station's training crew flies a practice ship against you. ${own ? 'Battle with the practice deck, the same 20 cards for everyone, or with your own cards.' : 'Battle with the practice deck: the same 20 cards for everyone.'}</p><p class="q">${batWords(left)}</p>`;
   if (half) h += `<p>Your last battle is not finished. It waits for you on round ${half.round}.${left > 0 ? ' A battle counts when it ends.' : ''}</p><div class="field">${hPr ? '<button class="btn" type="button" id="trypr">Finish my battle' + (hOwn ? ' (practice deck)' : '') + '</button>' : ''}${hOwn ? '<button class="btn" type="button" id="try">Finish my battle' + (hPr ? ' (my own cards)' : '') + '</button>' : ''}${out}</div>`;
-  else if (left > 0) h += `<p class="note">A battle counts when it ends. If you leave in the middle, it waits for you.</p><div class="field"><button class="btn" type="button" id="trypr">The practice deck</button><button class="btn" type="button" id="try">My own cards</button>${out}</div>`;      /* [v111; Marc, 29 November: "a practice one with like 20 cards ... All engine parts are standard. They have the same card[s]"] */
+  else if (left > 0) h += `<p class="note">A battle counts when it ends. If you leave in the middle, it waits for you.</p><div class="field"><button class="btn" type="button" id="trypr">The practice deck</button>${own ? '<button class="btn" type="button" id="try">My own cards</button>' : ''}${out}</div>${own ? '' : `<p class="note">Your own cards can battle here when all 15 station tasks are done. You have ${n15} task${n15 === 1 ? '' : 's'} left.</p>`}`;      /* [v111; Marc, 29 November: "a practice one with like 20 cards ... All engine parts are standard. They have the same card[s]"] */
   else h += `<p>To get more battles, earn practice credits. 4 quarters make 1 whole credit. ${cost} ${BAT_COST > 4 ? 'give' : 'gives'} 1 battle.</p><p class="note">${batEarn()}</p>` +
     (q4 >= BAT_COST ? `<p>You have ${fmtQ(q4)} ${qWord(q4)}.</p><div class="field"><button class="btn" type="button" id="buy">Turn in ${cost} for 1 battle</button>${out}</div>` : `<p>${batNeed(q4)}</p><div class="field">${out}</div>`);
   toy(h + `<div class="msg good" id="msg" role="status">${esc(note || '')}</div>`);
@@ -5049,7 +5049,7 @@ function batPanel(note) { const left = batLeft(), half = batHalf(), hOwn = batHa
 function batBuy() { if ((S.q4 || 0) < BAT_COST || batLeft() > 0 || batHalf()) return; S.q4 -= BAT_COST; const b = BAT(); b.bought = (b.bought || 0) + 1;
   S.log.push({ what: 'Practice credits turned in', skill: `${fmtQ(BAT_COST)} ${qWord(BAT_COST)} = ${BAT_COST} quarters`, result: '1 practice battle' }); save(); chime(); drawCards(); drawStatus();
   batPanel(`You turn in ${fmtQ(BAT_COST)} ${qWord(BAT_COST)} for 1 battle. You have ${S.q4 ? fmtQ(S.q4) + ' ' + qWord(S.q4) : 'no credits'} left.`); }
-function batGo(deck) { deck = deck === 'practice' ? 'practice' : 'own'; if (typeof GMQBattleOwn === 'undefined' || GMQBattleOwn.isOpen()) return; if (!batHalf(deck) && (batLeft() <= 0 || batHalf())) return batPanel();      /* one battle at a time: a half-finished one is finished first */
+function batGo(deck) { deck = deck === 'practice' ? 'practice' : 'own'; if (typeof GMQBattleOwn === 'undefined' || GMQBattleOwn.isOpen()) return; if (deck === 'own' && !batOwnOk() && !batHalf('own')) return batPanel(); if (!batHalf(deck) && (batLeft() <= 0 || batHalf())) return batPanel();      /* one battle at a time: a half-finished one is finished first */
   if (!S.packSeed) S.packSeed = rnd(2147483646) + 1;      /* cardsStart makes it a moment after the game opens; this is in case it has not yet */
   closeToy(); readOk(true); try { $('cmd').blur(); } catch (e) {} kbHide(); musStop();
   widget = { kind: 'cardbattle' }; BATRUN = { done: false }; save();
