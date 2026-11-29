@@ -67,7 +67,7 @@ The map square each thing comes from is in brackets. "Ways out" counts the edges
 **Places you step into** keep their own painted screen: the Clock Tower's inside, the Quake Station's inside, the Council Hall's inside, Tortoise Grove, the Dark Cave, the Workshop and the Lamp Room. Cougar Rock is outdoors already, so it becomes part of D3 instead of a place of its own.
 
 **The Zelda rule** [Source: Marc, 28 November: "three or four exits on every board"]: 13 of the 16 screens have 3 to 5 ways out. Two corners are short: **C4** has 2 and **D4** has 1, because the river cuts them off. Two answers, your choice (decision 3):
-- **A ford in the east** [Proposal]: the river is slow in the east [Built: rule R2], so slow enough to wade, one step at a time. It joins C4 and D4. Then C4 has 3 and D4 has 2. It is a new rule, so the story thread must agree.
+- **A ford in the east, upstream of the dock** [Proposal; changed by the story thread, 29 November, its section 14]: the river is slow in the east [Built: rule R2]. **D4 is the dock of Task 16**: its boat must stay out of reach, and the child times a hook to catch it. So the ford is **a shelf of stones on the left (west) side of the C4 and D4 screens, well away from the boat**, which is moored at a post out in the deep water on the right. Its words say why the boat cannot be reached: "The ford is a shelf of stones. Off it, the water is deep and slow. The boat keeps to the deep." Then C4 has 3 ways out and D4 has 2. **If the pictures cannot keep the ford clearly away from the boat, the corners stay short.**
 - **Leave them short:** they are corners, and both are found again on the way to something else.
 
 ### 2b. Three new screens, to "expand the world a bit"
@@ -76,9 +76,9 @@ Each has a reason. All three need the Chronosia story thread's yes: they add to 
 
 | New screen | Where | Its reason | What lives there |
 |---|---|---|---|
-| **N1 The Rapids** | west of the bridge, both banks | Shows rule R2 [Built] with your own eyes: here the river **rushes**, and a leaf thrown in is gone in a blink. A path across on stepping stones, for a child who finds it (Marc's Algora stones, [Source: Marc, 28 November: "finding the path of stones that cross the river"]). It gives C1 and D1 a fourth way out. | fish that jump **backwards**, out of the water and in again |
-| **N2 Tick Lane** | north of Quake Hill, or west of the Hollow Tree | The Chronosians' homes. Today the culture is "mostly clocks" (the story's own words). Here are the slow-bread baker, the shadow-tag children (indoors until the seventh quake is held: the lane fills with them after it), washing that dries before it is hung. It is the story's decision 14 (the ordinary people). | children, a baker, a cat that naps in the past |
-| **N3 The Lookout** | east of the White Arch | The edge of this valley. From here a child sees the next valley under its own stripe of sky: where Chronosia grows later (the story's section 5g, "the eight valleys"). A good place for the bird that flies backwards. | birds, Temporal Tortoises far off, the other valleys' lamps (after the day turns) |
+| **N1 The Rapids** · **story thread: yes** | west of the bridge, both banks | Shows rule R2 [Built] with your own eyes: here the river **rushes**, and a leaf thrown in is gone in a blink. A path across on stepping stones, for a child who finds it (Marc's Algora stones, [Source: Marc, 28 November: "finding the path of stones that cross the river"]). **The stones are found by exploring, never opened by a number or a pattern** [the story thread's condition; Marc's rule of 25 and 26 November: "Counts and patterns aren't keys"]. It gives C1 and D1 a fourth way out. | fish that jump **backwards**, out of the water and in again |
+| **N2 Tick Lane** · **story thread: yes, its people written** (story note 14a) | **west of the Hollow Tree** (the baker's loaf and the children belong to the baby's first sunset there) | The Chronosians' homes. Before the seventh quake: empty, faces at the windows, **every clock over every door at 5:04** (rule R12: each listens for the great clock). The slow-bread baker ("The bread is ready. The evening is not."), the shadow-tag children behind the glass, the runner's shut door. After the seventh quake: the children pour out, the baker carries her loaf to the Hollow Tree, and the first-sunset song is heard. Gives B1 a fourth way out. | the baker, the children, a cat asleep in the lane's one slow patch, yawning all afternoon, beside washing still dripping since morning (rule R1; the story thread changed my "backwards" touches, because rule R15 says only the Watcher winds time back) |
+| **N3 The Lookout** · **story thread: yes, with one limit** | east of the White Arch | The edge of this valley. From here a child sees **one** valley far off, under its own stripe of sky: where Chronosia grows later (the story's section 5g). **Limit:** after the day turns, only that one valley's lamps show here; all eight lighting at once belongs to the top of the Clock Tower. A good place for the bird that flies backwards. | birds, Temporal Tortoises far off, that valley's lamps (after the day turns) |
 
 With them: **19 outdoor screens and 7 places to step into: 26 screens.**
 
@@ -109,8 +109,8 @@ With them: **19 outdoor screens and 7 places to step into: 26 screens.**
 |---|---|---|---|
 | 1 | The board | 16 screens where the map is now (above) · fewer, bigger screens | **16**, so each screen holds one or two things, like the station's rooms |
 | 2 | Evening | Gemini copies for every screen · the game's tint for all · Gemini for the five busiest, tint for the rest | **the five busiest by Gemini** |
-| 3 | The two short corners | a ford in the slow east (the story thread must agree) · leave them short | **the ford**: it uses a rule the world already has |
-| 4 | New screens | all three · some · none for now | **The Rapids and the Lookout now; Tick Lane when the story thread writes the people** |
+| 3 | The two short corners | a ford upstream of the dock, on a shelf of stones, as the story thread changed it · leave them short | **the ford**, if the pictures keep it clearly away from the boat |
+| 4 | New screens | all three · some · none for now | **all three now**: the story thread said yes to each and wrote Tick Lane's people (29 November) |
 | 5 | The old map of squares | keep it as the big map (the one a child opens to see where they are) · drop it | **keep it as the big map**: the screens are what a child walks; the squares become the overview |
 
 ## 6. What could prove this wrong
@@ -199,3 +199,9 @@ In the same hand-drawn cartoon style as the attached picture, draw an OUTDOOR sc
 **Gemini's part:** the game draws these stand-ins today. In the prompt book (step 4), each becomes a cut-out on magenta: a bird with its wings up and down (two pictures in one sheet), a striped cloud, a leaf, the tortoise from four sides, a wall clock with its pendulum apart.
 
 **For the story thread:** whether the backwards bird is a clue to something (and what a child learns by noticing it) is the story's. Today it is only a sign that time is wrong here.
+
+---
+
+## 10. The story thread's answers, folded in (29 November)
+
+[Source: `proposals/GMQ_Chronosia_Story_v1_2026-11-23.md`, section 14] **The Rapids: yes** (stones found by exploring, never by a number or pattern). **Tick Lane: yes**, west of the Hollow Tree, its people in 14a (two touches changed by rule R15). **The Lookout: yes**, one valley far off only. **The ford: changed**: upstream of the dock, on a shelf of stones, with its line; else the corners stay short. Sections 2a, 2b and 5 above now say so. The prompt book (step 4) will keep these rules in each screen's box and check line.
