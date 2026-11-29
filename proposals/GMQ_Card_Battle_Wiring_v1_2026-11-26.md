@@ -206,3 +206,23 @@ Plus the Spy (Probe Drone: 3 damage to one part the child chooses) and the Stati
 **The open question the main thread put to Marc** (not the battle's to decide): the training screen wakes only after the 15 station tasks (version 105). Should the practice deck be playable from the start? The piece needs nothing from the child, so it works either way.
 
 **For the main thread:** copy the GMQ BATTLE block again. The own-cards battle's call does not change.
+
+---
+
+## 14. Added 29 November: ship upgrades last (Marc's decision)
+
+[Source: Marc, 29 November, decision 6 of `proposals/GMQ_Waiting_On_Marc_2026-11-29.md`: ship upgrades last (the plan's decision 1 of 22 November).]
+
+**What changes in the piece.**
+- **Lasting is the default.** An upgrade card a child owns makes that part Level 2 in every battle (HP +4, AP +3). Upgrade cards no longer go into the deck. The start screen says so: "Your upgrades make your Weapons and your Shield Gen Level 2."
+- A second upgrade card for the same part adds nothing more: Level 2 is the top today.
+- The battle against a classmate's saved deck builds their ship the same way.
+- **The record says which:** `record.start.upgrades` is `'lasting'` (or `'none'` with the practice deck). A check builds the decks the same way.
+- **The upgrade cards' words:** "Level 2 in every battle. HP +4 and AP +3 for your Engine Core." (and the same for each part). The card book shows the same words.
+- **The old way** (`upgrades: 'card'`, an upgrade played as a card) is kept only so battles played before 29 November can still be checked.
+
+**For the main thread:** the game's call passes `upgrades: 'card'` (`docs/index.html`, the line that opens `GMQBattleOwn`). Remove it when you copy the piece. Until then the piece keeps the old way.
+
+**For the server thread:** the Desk's "Check who won" (`engines/gmq-world/server/teacher.html`) rebuilds decks with `ownDeck(..., 'card', ...)`. It should use `record.start.upgrades` (`'lasting'` when it says so; `'card'` for a record without it), and compare `start.lvl2` with the upgrades the child owns. Sent to the server thread on 29 November.
+
+**Checked:** `battle_own_test.js` (228 checks, three sizes): lasting is the default; the record says so; the old way still gives 17 cards with the two upgrade cards. `battle_cards_page_test.js`: the new words fit on the card (a first wording did not: "Your Power Module gets HP" ran past the card's edge). `battle_page_test.js`, `battle_cards_set_check.py`, `server_battle_check_test.js`: pass.
