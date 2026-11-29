@@ -164,7 +164,7 @@ async function openClass(code) { const r = await call({ action: 't_class', class
   const bt = await call({ action: 't_battles', class: code }), all = bt.ok ? bt.open.concat(bt.done) : [];
   $('battlebox').hidden = !all.length && (r.class.battles || 'off') === 'off';
   const lv = await call({ action: 't_live', class: code }), lr = lv.ok ? lv.live : [];      /* [0.4] live battles: first names, for you only */
-  $('livebox').hidden = !lr.length; $('livelist').innerHTML = lr.map(b => { const w = b.result && b.result.winner != null ? b.first_names[b.result.winner] + ' won' : b.result ? 'nobody won' : '';
+  $('livebox').hidden = !lr.length; $('livelist').innerHTML = lr.map(b => { const w = b.result && b.result.winner === -1 ? 'a tie' : b.result && b.result.winner != null ? b.first_names[b.result.winner] + ' won' : b.result ? 'no winner known' : '';
     const how = { on: 'still going', over: `over: ${w}${b.result && b.result.one_side ? ' (one iPad told the end; the other had left)' : ''}`, disputed: 'the two iPads told different winners', broken: 'the iPads went out of step: it did not count, and both got the battle back', unfinished: 'not finished' }[b.status] || b.status;
     return `<tr><td>${when(b.started)}</td><td>${esc(b.first_names.join(' and '))}</td><td>${esc(how)} · ${b.moves} choice${b.moves === 1 ? '' : 's'}${b.timeouts ? `, ${b.timeouts} made by the computer` : ''}</td></tr>`; }).join('');
   const tbd = await call({ action: 't_board', class: code }), cl = tbd.ok ? tbd.cards : [];        /* every card in the class, and who has it (first names: for you only) */
@@ -196,17 +196,22 @@ async function checkBattle(bid) {
     const allowed = (parts, i) => { const k = ['standard']; (parts || []).forEach(id => { const p = PART[id]; if (p && p.part === NAMES[i] && k.indexOf(p.kind) < 0) k.push(p.kind); }); return k; };
     if (!r.decks || !r.parts) return 'This battle began before the server kept what it dealt, so it cannot be checked.';
     if (!r.seed_ok || st.seed !== r.seed) notes.push('the record does not use the seed the server gave');
-    const foe = G.ownDeck(ids(r.decks.b), r.seed, 'card', null);
+    /* [battle thread, 29 November] Marc's decision 6: ship upgrades last. The record says which way the battle was built: 'lasting' (an upgrade
+       card makes its part Level 2 and stays out of the deck), or 'card' (the old way, and every record made before it said). */
+    const mode = st.upgrades === 'lasting' ? 'lasting' : 'card';
+    const foe = G.ownDeck(ids(r.decks.b), r.seed, mode, null);
     if (!same((st.decks || [])[1], foe.deck)) notes.push("the classmate's deck in the record is not the one the server sent");
     const mine = ids(r.decks.a), spies = [null].concat(mine.filter((x, i) => CARD[x] && CARD[x].type === 'spy' && mine.indexOf(x) === i)), seeds = [r.pack, r.seed].filter((x, i, a) => typeof x === 'number' && a.indexOf(x) === i);
-    let own = null; seeds.forEach(sd => spies.forEach(sp => { if (!own) { const P = G.ownDeck(mine, sd, 'card', sp); if (same((st.decks || [])[0], P.deck)) own = P; } }));
+    let own = null; seeds.forEach(sd => spies.forEach(sp => { if (!own) { const P = G.ownDeck(mine, sd, mode, sp); if (same((st.decks || [])[0], P.deck)) own = P; } }));
     if (!own) notes.push("the challenger's deck in the record is not built from their cards");
+    if (Array.isArray(st.lvl2) && own && !same(st.lvl2[0], own.lvl2)) notes.push("the challenger's Level 2 parts in the record are not the ones their upgrade cards give");
+    if (Array.isArray(st.lvl2) && !same(st.lvl2[1], foe.lvl2)) notes.push("the classmate's Level 2 parts in the record are not the ones their upgrade cards give");
     const kinds = st.kinds || [], kindsOk = side => Array.isArray(kinds[side]) && kinds[side].length === 5 && kinds[side].every((k, i) => typeof k === 'string' && allowed(side ? r.parts.b : r.parts.a, i).indexOf(k) >= 0);
     if (!kindsOk(0)) notes.push("the challenger's ship in the record is not one their part cards allow");
     if (!kindsOk(1)) notes.push("the classmate's ship in the record is not one their part cards allow");
     if (!Array.isArray(rec.rec) || rec.rec.length > 300) notes.push('the record of choices is not readable');
     if (notes.length) return '✗ Does not match: ' + notes.join('; ') + '.';
-    const start = { seed: r.seed, opts: G.defaults(), kinds: [kinds[0].slice(), kinds[1].slice()], decks: [own.deck.slice(), foe.deck.slice()], lvl2: [own.lvl2.slice(), foe.lvl2.slice()] };
+    const start = { seed: r.seed, upgrades: mode, opts: G.defaults(), kinds: [kinds[0].slice(), kinds[1].slice()], decks: [own.deck.slice(), foe.deck.slice()], lvl2: [own.lvl2.slice(), foe.lvl2.slice()] };
     let S = null; try { S = G.replay(start, JSON.parse(JSON.stringify(rec.rec))); } catch (e) { notes.push('the record cannot be played again (' + e.message + ')'); }
     if (S) { const w = S.over ? S.over.winner : null, played = w === 0 ? 'won' : w === 1 ? 'lost' : w === -1 ? 'tie' : 'not finished';
       if (S.bad) notes.push(S.bad + (S.bad === 1 ? ' choice' : ' choices') + ' in the record are not allowed by the rules');

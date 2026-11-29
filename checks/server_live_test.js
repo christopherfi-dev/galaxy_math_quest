@@ -97,7 +97,10 @@ const waitFor = n => n < SCRIPT.length ? { n, round: SCRIPT[n].round, seat: SCRI
     ok((await N({ action: 'room' })).battle === null, 'after the battle, the room shows no battle');
     ok((await N({ action: 'live_move', battle: BID, move: { n: 18, round: 5, seat: 0, kind: 'card', value: 1 } })).http === 409, 'no move after the end');
     const fresh = async () => { const i = await N({ action: 'invite', to: orbit.id }); await O({ action: 'room', here: true }); const y = await O({ action: 'invite_answer', id: i.invite.id, yes: true }); return y.battle.id; };
-    let B2 = await fresh(); await N({ action: 'live_end', battle: B2, result: { winner: 0, rounds: 3 } }); x = await O({ action: 'live_end', battle: B2, result: { winner: 1, rounds: 3 } });
+    let B2 = await fresh(); await N({ action: 'live_end', battle: B2, result: { winner: -1, rounds: 6 } }); x = await O({ action: 'live_end', battle: B2, result: { winner: -1, rounds: 6 } });
+    ok(x.status === 'over' && x.result.winner === -1, 'a tie (-1 from both iPads) is a tie', x);
+    ok((await (async () => { const b3 = await fresh(); const r = await N({ action: 'live_end', battle: b3, result: { winner: 2, rounds: 1 } }); await N({ action: 'live_leave', battle: b3 }); await O({ action: 'live_leave', battle: b3 }); return r.http; })()) === 400, 'a winner that is not 0, 1, -1 or null is refused');
+    B2 = await fresh(); await N({ action: 'live_end', battle: B2, result: { winner: 0, rounds: 3 } }); x = await O({ action: 'live_end', battle: B2, result: { winner: 1, rounds: 3 } });
     ok(x.status === 'disputed', 'two different winners: disputed, for the Desk', x);
     const leftBefore = (await N({ action: 'room' })).left; B2 = await fresh(); ok((await N({ action: 'room' })).left === leftBefore - 1, 'a new battle uses one battle');
     await N({ action: 'live', battle: B2, seen: 0, wait: { n: 0, round: 0, seat: 0 } }); x = await O({ action: 'live', battle: B2, seen: 0, wait: { n: 0, round: 0, seat: 1 } });
@@ -109,10 +112,10 @@ const waitFor = n => n < SCRIPT.length ? { n, round: SCRIPT[n].round, seat: SCRI
 
     // ---- 5. the Desk
     const tl = await T({ action: 't_live', class: CODE }); const byStatus = s => tl.live.filter(r => r.status === s).length;
-    ok(tl.ok && tl.live.length === 6 && byStatus('over') === 2 && byStatus('disputed') === 1 && byStatus('broken') === 1 && byStatus('unfinished') === 2, 'the Desk lists every live battle, with how it ended', tl.live && tl.live.map(r => r.status));
+    ok(tl.ok && tl.live.length === 8 && byStatus('over') === 3 && byStatus('disputed') === 1 && byStatus('broken') === 1 && byStatus('unfinished') === 3, 'the Desk lists every live battle, with how it ended', tl.live && tl.live.map(r => r.status));
     const first = tl.live.find(r => r.id === BID); ok(first && first.first_names.join() === 'Nova,Orbit' && first.moves === 18 && first.timeouts === 3 && first.result.winner === 0, 'the first battle on the Desk: first names, 18 moves, 3 made by the computer, Nova won', first);
     ok(tl.live.find(r => r.status === 'broken').refund === true, 'the Desk shows that a broken battle was given back');
-    const row = (await T({ action: 't_class', class: CODE })).cadets.find(r => r.name === 'Nova'); ok(row.battles.used_live === 5 && row.battles.left === 8, 'the class view counts the live battles: 6 started, 1 given back', row.battles);
+    const row = (await T({ action: 't_class', class: CODE })).cadets.find(r => r.name === 'Nova'); ok(row.battles.used_live === 7 && row.battles.left === 6, 'the class view counts the live battles: 8 started, 1 given back', row.battles);
     await T({ action: 't_set', class: CODE, live: 'off' }); ok((await N({ action: 'room' })).live === false && (await N({ action: 'invite', to: orbit.id })).http === 403, 'the Desk can turn live battles off'); await T({ action: 't_set', class: CODE, live: 'on' });
 
     // ---- 6. five battles at once
