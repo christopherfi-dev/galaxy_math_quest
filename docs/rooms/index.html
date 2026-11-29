@@ -218,12 +218,12 @@ var GMQRooms = (function () {
         { id: 'rings2', box: [1240,560,1500,660], stand: [1380,690], face: 'back' },
         { id: 'treesL', box: [0,150,330,700], stand: [260,820], face: 'left' },
         { id: 'treesR', box: [1680,150,2000,640], stand: [1790,690], face: 'right' },
-        { id: 'westC', box: [0,800,90,960], stand: [40,880], face: 'left' },
+        { id: 'westC', box: [0,800,90,960], stand: [40,880], face: 'left', exit: { to: 'pool', dx: -1, dy: 0, enter: [1960,880], walkIn: [1680,880] } },   // the board's own way: the Still Pool is west
         { id: 'eastC', box: [1910,800,2000,960], stand: [1960,880], face: 'right', exit: { to: 'cave', dx: 1, dy: 0, enter: [40,800], walkIn: [300,800] } },   // the board's own way: the Cave Mouth is east of the Landing Field
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,620], face: 'back' }
       ],
       life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] },
-      dress: [['spire', 120, 650], ['blossom', 1890, 640, 1], ['flowers', 420, 1000], ['boulders', 1560, 1000]]   // KX8 [Proposal]: piece, base x, base y, mirrored
+      dress: [['spire', 120, 650], ['blossom', 1890, 640, 1], ['flowers', 420, 1000], ['boulders', 1560, 1000]]   // KX8 [Proposal]: piece, base x, base y, mirrored, held still
     },
     cave: {  // Chronosia, KD3 (Marc's redo of CT3): the river only far at the back left; ground runs off both side edges
       world: 'chrono', name: 'The Cave Mouth', dark: 'kd3', lit: null, big: 2360,
@@ -247,6 +247,46 @@ var GMQRooms = (function () {
       ],
       life: { sky: [30, 200], clouds: [[150, 90, 300], [1250, 70, 260]], leafTrees: [] },
       dress: [['bush', 60, 640], ['spring', 1940, 560, 1], ['fern', 1600, 1000]]
+    },
+    pool: {  // Chronosia, KD1 (Marc's batch 3): the near bank; the bridge lands at the back; the still pool on the left. West of the Landing Field.
+      world: 'chrono', name: 'The Still Pool', dark: 'kd1', lit: null, big: 2360,
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[0,690],[180,652],[800,652],[815,565],[1175,565],[1190,652],[1800,645],[2000,655],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[265,705],[330,688],[480,682],[640,688],[705,712],[690,760],[600,782],[420,785],[300,770]]],   // the pool (measured on the picture)
+      start: { x: 1000, y: 860, face: 'front' },
+      spots: [
+        { id: 'stillPool', box: [265,682,705,785], stand: [480,830], face: 'back' },
+        { id: 'bridgeUp', box: [800,530,1190,660], stand: [995,640], face: 'back' },
+        { id: 'riverL', box: [360,598,790,648], stand: [760,690], face: 'back' },
+        { id: 'riverR', box: [1210,598,1660,648], stand: [1400,680], face: 'back' },
+        { id: 'pdWest', box: [0,800,90,960], stand: [40,880], face: 'left', exit: { to: 'rapids', dx: -1, dy: 0, enter: [1960,860], walkIn: [1680,860] } },
+        { id: 'pdEast', box: [1910,800,2000,960], stand: [1960,880], face: 'right', exit: { to: 'landing', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
+        { id: 'treesL', box: [0,150,330,640], stand: [260,700], face: 'left' },
+        { id: 'treesR', box: [1680,150,2000,640], stand: [1760,700], face: 'right' },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,760], face: 'back' }
+      ],
+      life: { sky: [40, 330], clouds: [[200, 70, 260], [1100, 130, 220], [1650, 50, 300]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
+      dress: [['golden', 110, 640], ['weeper', 1890, 630, 1], ['flowers', 1300, 1000, 0, 'still']]   // flowers held still here: two trees already sway
+    },
+    rapids: {  // Chronosia, KN1 (Marc's batch 3): the river rushes across the middle; the near bank is the walking ground. West of the Still Pool.
+      world: 'chrono', name: 'The Rapids', dark: 'kn1', lit: null, big: 2360,
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[0,860],[300,840],[650,812],[800,790],[1300,772],[1700,742],[2000,732],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[195,850],[260,820],[360,830],[385,870],[300,890],[205,885]]],   // the big rock on the near bank (measured)
+      start: { x: 1600, y: 880, face: 'left' },
+      spots: [
+        { id: 'stones', box: [380,680,545,795], stand: [480,840], face: 'back' },     // found by exploring, never by a number (the story's rule)
+        { id: 'rapidsW', box: [100,630,1780,770], stand: [1000,820], face: 'back' },
+        { id: 'farBank', box: [300,480,1780,625], stand: [1000,820], face: 'back' },
+        { id: 'rpWestNo', box: [0,860,90,990], stand: [60,920], face: 'left' },
+        { id: 'rpEast', box: [1910,760,2000,960], stand: [1960,860], face: 'right', exit: { to: 'pool', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
+        { id: 'treesL', box: [0,150,310,620], stand: [420,860], face: 'left' },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,860], face: 'back' }
+      ],
+      life: { sky: [40, 330], clouds: [[300, 80, 260], [1300, 60, 300]], leafTrees: [[150, 330, 660]] },
+      dress: [['spire', 1930, 660, 1], ['boulders', 1450, 1000], ['fern', 700, 1000]]
     },
     square: {  // Chronosia, KB2 (Marc's redo of CT2): the low walls are gone; wide cobbled paths run off both side edges
       world: 'chrono', name: 'Tower Square', dark: 'kb2', lit: null, big: 2360,
@@ -347,7 +387,18 @@ var GMQRooms = (function () {
     rings2: function () { return 'More chalk rings, half rubbed away.'; },
     treesL: function () { return 'Old trees. A leaf drifts UP from the grass and settles on a branch.'; },
     treesR: function () { return 'Old trees, very still in the afternoon sun.'; },
-    westC: function () { return 'The path goes on to the still pool. (Not in this test.)'; },
+    westC: function () { return ''; },
+    stillPool: function () { return 'A small pool, perfectly still. The striped sky lies in it. Your face looks back at you, a moment late.'; },
+    bridgeUp: function () { return 'The old stone bridge goes up and over the river. (The far side is not in this test.)'; },
+    riverL: function () { return 'The river, slow and wide here.'; },
+    riverR: function () { return 'The river slides by. It makes no sound at all.'; },
+    pdWest: function () { return ''; },
+    pdEast: function () { return ''; },
+    stones: function () { return 'Flat stones, half hidden in the foam. They wander across the rushing water. (Crossing them comes later.)'; },
+    rapidsW: function () { return 'The river rushes here, white and loud. A leaf thrown in would be gone in a blink.'; },
+    farBank: function () { return 'The far bank. Green and quiet. How would you get there?'; },
+    rpWestNo: function () { return 'Tall reeds and deep water. The bank ends here.'; },
+    rpEast: function () { return ''; },
     eastC: function () { return ''; },
     caveIn: function () { return 'The cave is black inside. You cannot see one step in. You would need a light.'; },
     flatRock: function () { return 'A big flat rock, warm from the still sun.'; },
@@ -625,16 +676,16 @@ var GMQRooms = (function () {
     var R = ROOMS[id];
     return (R.dress || []).map(function (d) {
       var P = KX8[d[0]], h = depthH(R, d[2]) * P.cm / 130, w = h * P.r;
-      return { piece: d[0], x: d[1], y: d[2], flip: !!d[3], sway: P.sway, w: w, h: h, box: [d[1] - w / 2, d[2] - h, d[1] + w / 2, d[2]] };
+      return { piece: d[0], x: d[1], y: d[2], flip: !!d[3], sway: d[4] ? 0 : P.sway, w: w, h: h, box: [d[1] - w / 2, d[2] - h, d[1] + w / 2, d[2]] };
     });
   }
   function buildDress(el, id) {
     dressBoxes(id).forEach(function (b, i) {
       var P = KX8[b.piece], d = document.createElement('div');
-      d.className = 'dress' + (P.sway ? ' s' + P.sway : ''); d.dataset.piece = b.piece;
+      d.className = 'dress' + (b.sway ? ' s' + b.sway : ''); d.dataset.piece = b.piece;
       d.style.cssText = 'left:' + b.box[0].toFixed(1) + 'px;top:' + b.box[1].toFixed(1) + 'px;width:' + b.w.toFixed(1) + 'px;height:' + b.h.toFixed(1) + 'px;z-index:' + Math.round(b.y) + (b.flip ? ';transform:scaleX(-1)' : '');
       d.innerHTML = '<svg viewBox="0 0 ' + P.vb[0] + ' ' + P.vb[1] + '" preserveAspectRatio="none">' + P.svg() + '</svg>';
-      if (P.sway) d.firstChild.style.animationDelay = (-((i * 2.3 + b.x / 300) % 7)).toFixed(2) + 's';   // the pieces never sway in step
+      if (b.sway) d.firstChild.style.animationDelay = (-((i * 2.3 + b.x / 300) % 7)).toFixed(2) + 's';   // the pieces never sway in step
       el.appendChild(d);
     });
   }
@@ -1023,7 +1074,7 @@ var GMQRooms = (function () {
       sB.addEventListener('click', function () { els.stage.classList.toggle('still'); drawDressBtns(); });
       drawDressBtns();
     }
-    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screens (Marc\'s KD2, KD3 and KB2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KD2 (the Landing Field), KD3 (the Cave Mouth, east of it, as on the board) and KB2 (Tower Square), with the outdoor size rule and the moving sky. <b>New (30 November):</b> the trees, bushes, reeds, flowers and tubs standing in front of the painted ones are <b>stand-in shapes</b> for the proposed KX8 sheet: each screen gets its own set, so no two look alike, and a few sway. Switch them off below to compare. The Cave Mouth\'s right-hand path leads to Tower Square <b>for this test only</b>: on Chronosia, the square is across the river. The great clock\'s hands are drawn by the game. '; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
+    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screens (Marc\'s KN1, KD1, KD2, KD3 and KB2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KN1 (the Rapids) and KD1 (the Still Pool), west of KD2 (the Landing Field), KD3 (the Cave Mouth, east of it), all four as on the board, and KB2 (Tower Square), with the outdoor size rule and the moving sky. <b>New (30 November):</b> the trees, bushes, reeds, flowers and tubs standing in front of the painted ones are <b>stand-in shapes</b> for the proposed KX8 sheet: each screen gets its own set, so no two look alike, and a few sway. Switch them off below to compare. The Cave Mouth\'s right-hand path leads to Tower Square <b>for this test only</b>: on Chronosia, the square is across the river. The great clock\'s hands are drawn by the game. '; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
     window.addEventListener('resize', function () { layout(); });

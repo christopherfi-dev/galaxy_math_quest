@@ -5,7 +5,7 @@
 //   1. no piece covers a tap box (only the painted trees, the sky and the cliff may lie behind a piece);
 //   2. no piece comes near a way out (each exit box widened by 120 across and 40 up and down);
 //   3. every piece stands off the walk floor (the cadet never walks through a trunk);
-//   4. no piece hides more than a quarter of the cadet at the start or at any place the cadet stops;
+//   4. no piece hides more than a quarter of the cadet at the start, at any place the cadet stops, or on the walk in from a way in;
 //   5. at most two pieces sway on a screen, and nothing stands in the game's icon row (below y 1000, plus 10 for the base line);
 //   6. no two screens carry the same set of pieces, and screens joined by a way out share at most one piece;
 //   7. no errors; pictures at iPad sideways, iPad upright and phone, with the pieces on and off; the cost on a 4x slower CPU.
@@ -43,6 +43,8 @@ const KEY = 'gmqRoomsTest_chrono_v1';
       });
       P.forEach(x => { if (G.walkable(Rm, x.x, x.y - 2)) r.floor.push(x.piece); if (x.box[3] > 1010) r.floor.push(x.piece + ' (in the icon row)'); });
       const stops = [['start', [Rm.start.x, Rm.start.y]]].concat(Rm.spots.map(s => [s.id, s.stand]));
+      for (const o in G.ROOMS) G.ROOMS[o].spots.forEach(s => { if (s.exit && s.exit.to === id) {   // the walk in from each way in, at five points
+        const a = s.exit.enter, c = s.exit.walkIn; for (let k = 0; k <= 4; k++) stops.push(['walk in from ' + o + ' ' + k, [a[0] + (c[0] - a[0]) * k / 4, a[1] + (c[1] - a[1]) * k / 4]]); } });
       stops.forEach(([n, q]) => { const h = G.depthH(Rm, q[1]), w = h * 0.45, c = [q[0] - w / 2, q[1] - h, q[0] + w / 2, q[1]];
         const hid = P.filter(x => x.y > q[1]).reduce((s, x) => s + area(c, x.box), 0) / (w * h); if (hid > 0.25) r.hide.push(n + ' ' + Math.round(hid * 100) + '%'); });
       out[id] = r;

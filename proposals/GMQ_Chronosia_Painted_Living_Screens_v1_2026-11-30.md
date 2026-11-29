@@ -106,12 +106,12 @@ Attach the Docking Bay and `CT1_new_chat` (as for every sheet). Save as `KX8.png
 1. **Nothing covers what a child taps.** A piece may stand in front of the painted trees, the sky and the cliff, and nothing else.
 2. **Nothing blocks a way out.** Each exit's tap area, widened by 120 units across and 40 up and down, stays clear.
 3. **A piece stands off the walk floor,** so the cadet never walks through a trunk.
-4. **The cadet is never more than a quarter hidden** where it starts or stops.
+4. **The cadet is never more than a quarter hidden** where it starts or stops, or on its walk in from a way in.
 5. **Nothing stands in the game's icon row** (the bottom 11%).
 6. **At most two pieces sway** on a screen.
 7. **No two screens carry the same set,** and two screens joined by a way out share at most one piece.
 
-**It caught four faults while I built it:** the Landing Field had three swaying pieces; reeds stood in front of the flat rock's tap area and hid a cadet standing there (31%); a tree touched the far river's tap area; the flower tubs touched the benches. All fixed by moving them.
+**It caught four faults while I built it:** the Landing Field had three swaying pieces; reeds stood in front of the flat rock's tap area and hid a cadet standing there (31%); a tree touched the far river's tap area; the flower tubs touched the benches. All fixed by moving them. **Later the same day, on the Still Pool:** a bush in front hid the cadet walking in from the Landing Field. The check now also tests the walk in from every way in, and the pool has low wildflowers there instead. A piece can be held still on one screen (a fifth number in its data).
 
 ### 3e. Each screen's own set
 
@@ -133,11 +133,11 @@ This is a first pick for the whole valley. Each screen's exact places are set wh
 | KC2 River Walk | umbrella | golden | reeds |
 | KC3 Tin Box Bank | spring | candle-flame | boulders |
 | KC4 Portal Terrace | blossom | — (the portal) | reeds |
-| KD1 Still Pool | golden | weeping | wildflowers |
+| **KD1 Still Pool** (on the test page) | golden | weeping | wildflowers, held still (two trees already sway) |
 | **KD2 Landing Field** (on the test page) | candle-flame | blossom | wildflowers, boulders |
 | **KD3 Cave Mouth** (on the test page) | bush | spring | ferns |
 | KD4 Ring of Stones | umbrella | bush | reeds |
-| KN1 The Rapids | — | candle-flame | boulders, reeds |
+| **KN1 The Rapids** (on the test page) | — | candle-flame | boulders, ferns (reeds are too tall for the front: they hid the stones) |
 
 **Inside places get none.** Their furniture is part of the story.
 
@@ -187,3 +187,12 @@ The test page already has it on its three screens: striped clouds drifting, a bi
 - `python3 -I checks/rooms_gemini_batches_test.py`: **PASS** (with FRESH_FRAME on and KX8 added).
 - **Not done:** walk maps for batch 3's kept screens; looking at the page on a real iPad.
 - **Shortcut I took:** the side-tree comparison in section 2 is a grey-level difference on shrunken pictures, not a judgment by eye on each one. I looked at 10 of the 17 by eye; they agree.
+
+## 9. Added later on 30 November: two screens walkable
+
+- **The Still Pool (KD1) and the Rapids (KN1)** are on the test page, in their board places: Rapids → Still Pool → Landing Field → Cave Mouth.
+- **The Still Pool:** you can walk up onto the bridge's near end (the far side is not in this test). The pool is blocked, and tapping it says "Your face looks back at you, a moment late" [Source: the plan, D1: "your face is one second late"].
+- **The Rapids:** the near bank is the walking ground. The stones are a tap ("half hidden in the foam ... Crossing them comes later"). They are found by looking, never by a number, as the story says. The far bank is not reachable yet. The west edge says plainly that the bank ends, so a child who tries it is told.
+- **Checked:** `rooms_test.js` ALL PASSED after one fix (the river tap on the pool screen sent the cadet into a gap 30 units thin between the pool and the bank, too thin to walk; its stand point moved). A play-through (Landing Field → Still Pool → Rapids and back, the pool's words, the stones' words, the dead end, closing and reopening): ALL PASSED. Pictures at iPad sideways, iPad upright and phone.
+- **Not done:** crossing the stones (the story thread's task); KC2, KC3, KA1, KB4 and KP2 (across the river or further away; their screens' neighbours are not on the page yet).
+- **Seen, not changed:** walking through a way out leaves the desk's words empty until the child taps something. That was so before; the builder may want a short line on arrival.
