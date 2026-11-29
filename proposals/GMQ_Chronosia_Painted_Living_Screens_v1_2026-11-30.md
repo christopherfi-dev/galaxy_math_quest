@@ -224,11 +224,11 @@ The test page already has it on its three screens: striped clouds drifting, a bi
 | KB2 | birch | twisted | flowers ×2 |
 | KB3 | pinkbush | pine | rocks |
 | KB4 | weeping | — | pinkbush ×2 |
-| KN2 | — | — | pinkbush |
+| KN2 | — | — | — (its own trees; a bush in the corner hid the cadet walking in) |
 | KC1 | — | twisted | reeds ×2 |
 | KC2 | birch | pine | reeds |
 | KC3 | twisted | weeping | boulder |
-| KC4 | birch | — | reeds |
+| KC4 | birch | — | — (rocks or reeds at the front stood in the water and looked like a second way across) |
 | KD1 | birch | weeping | rocks |
 | KD2 | pine | weeping | flowers, boulder |
 | KD3 | pinkbush | twisted | rocks |
@@ -236,3 +236,10 @@ The test page already has it on its three screens: striped clouds drifting, a bi
 | KN1 | — | pine | boulder, rocks |
 
 - **Pictures:** `proposals/pictures_chronosia_painted_2026-11-29/kx8_marc_on_test_page.webp` (five screens, and the Landing Field with the pieces off).
+
+## 12. Three more screens walkable (30 November)
+
+- **The Ring of Stones (KD4)** is now east of the Cave Mouth, as on the board. Its ford crosses to **the Portal Terrace (KC4)**, which uses `KC4_softsky`. Tapping the post says it is far out in the deep water and cannot be reached (Task 16).
+- **Tick Lane (KN2):** the game covers its six painted door clocks with blank faces and draws 5:04 on each. A tap on any of them opens the close-up. Gemini drew the houses small: the front door is 230 units tall where the outdoor rule's cadet would be 280. So the lane gets its own size numbers (0.7 of the outdoor rule), and the door is then 1.2 cadets tall. This is data, not a redo.
+- **For this test only:** the Portal Terrace's back path leads to Tower Square (really the Council Hall), and the square's left path leads to Tick Lane (really the Hollow Tree, then the lane).
+- **KX8 on these screens:** the rocks on the Portal Terrace stood in the water and looked like a second way across, so they were taken out. A bush in Tick Lane's corner hid the cadet walking in, so the lane has no piece (it has its own trees). The table in section 11 now says so.
