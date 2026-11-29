@@ -84,7 +84,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       const box = await p.evaluate(() => { const r = document.getElementById('gmqbattle').getBoundingClientRect(); return [r.left, r.top, r.width, r.height, innerWidth, innerHeight]; });
       ok(box[0] === 0 && box[1] === 0 && Math.abs(box[2] - box[4]) < 1 && Math.abs(box[3] - box[5]) < 1, 'the battle covers the whole screen: ' + box.join(','));
       await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });
-      expect(await fr.locator('#odeck').textContent(), /^Your deck: 1[5-9] cards, shuffled\. You hold 5\. When you play a card, you draw the next one from your deck\./, 'the deck is the child\'s own cards, and the start screen only says so');
+      expect(await fr.locator('#odeck').textContent(), /^Your deck: 1[5-9] cards, shuffled\. You hold 5\. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom\./, 'the deck is the child\'s own cards, and the start screen only says so');
       /* [Source: Marc, 29 November: "the students don't need to be able to see all their cards ... Maybe they can say look at deck"] the deck is hidden; "Look at my deck" shows it on its own screen */
       ok((await fr.locator('#ownsetup #ogrid').count()) === 0 && (await fr.locator('#ownsetup .dc:visible').count()) === (await fr.locator('#ospyrow .dc:visible').count()), 'the start screen shows no deck (only the Spy row, when there is a choice)');
       await fr.locator('#olook').tap(); await fr.locator('#odeckv.open').waitFor({ timeout: 5000 });
