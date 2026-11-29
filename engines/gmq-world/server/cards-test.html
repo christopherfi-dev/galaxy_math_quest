@@ -42,8 +42,9 @@
 
   <section id="app" hidden>
     <section class="panel"><div class="row" style="justify-content:space-between"><span>Testing as <b id="me"></b> <span class="note" id="myship"></span></span><button class="quiet" id="logout" type="button">Log out</button></div>
-      <form class="row" id="shipform" hidden style="margin-top:8px"><input id="shipname" maxlength="12" placeholder="a ship name" style="max-width:220px" autocomplete="off"><button type="submit" class="quiet">Ask for this ship name</button></form>
-      <p class="note" id="shipnote" hidden>Classmates see you by your ship name. Your Commander approves it.</p>
+      <div id="shipform" hidden style="margin-top:8px"><p class="note" style="margin:0 0 6px">Pick a name for your ship. Classmates see you as Cadet and your first name, with your ship's name.</p>
+        <div class="row" id="shipoffers"></div><button type="button" class="quiet" id="shipmore" style="margin-top:6px">Show me three more</button></div>
+      <button type="button" class="quiet" id="shipchange" hidden style="margin-top:8px">Pick another ship name</button>
       <p class="msg" id="offmsg" role="status"></p></section>
 
     <section class="panel news" id="newsbox" hidden><h2>While you were away</h2><div id="news"></div><button type="button" id="newsok">OK</button></section>
@@ -90,7 +91,7 @@ $('logout').onclick = function () { call({ action: 'logout' }).then(function () 
 
 function show(r) {
   ME = r; $('app').hidden = false; $('me').textContent = r.name; $('myship').textContent = r.ship && r.ship.name ? '· ship ' + r.ship.name : '· no ship name yet';
-  var sh = r.share || {}, named = !!(r.ship && r.ship.name); $('shipform').hidden = named; $('shipnote').hidden = named; if (r.ship && r.ship.status === 'waiting') $('myship').textContent = '· waiting for the Commander to approve ' + r.ship.wants;
+  var sh = r.share || {}, named = !!(r.ship && r.ship.name); $('shipform').hidden = named; $('shipchange').hidden = !named; if (!named) offerShips();
   $('offmsg').textContent = sh.test_tools ? '' : 'The test page is off for this class. The teacher can turn it on on the Commander\'s Desk.';
   var cards = (r.state && r.state.cards) || [], fromList = cards.filter(function (c) { return info(c) && kindOf(c) !== 'ship part'; });
   $('starter').hidden = !sh.test_tools || fromList.length > 0;
@@ -102,7 +103,13 @@ function show(r) {
   $('foenote').textContent = typeof GMQBattleOwn === 'undefined' ? 'The battle (battle-piece.js) is missing from this folder, so battles cannot be played here.' :
     'The computer flies your classmate\'s own deck. Nobody has to be online at the same time. In a challenge, you see both cards at stake before you agree.';
 }
-$('shipform').onsubmit = function (e) { e.preventDefault(); call({ action: 'name', ship: $('shipname').value }).then(function (r) { $('shipname').value = ''; if (!r.ok) { $('offmsg').textContent = r.error; return; } if (r.status === 'refused') { $('offmsg').textContent = 'Pick a kind name.'; return; } start(); }); };
+/* [server 0.4] ship names come from the list: three at a time, "Show me three more", a tap paints it on the hull. No typing, no waiting. */
+function offerShips(names) { var put = function (list) { $('shipoffers').innerHTML = list.map(function (n) { return '<button type="button" class="btn" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join(' ');
+    $('shipoffers').querySelectorAll('button').forEach(function (b) { b.onclick = function () { pickShip(b.getAttribute('data-n')); }; }); };
+  if (names) return put(names); call({ action: 'ship_offer' }).then(function (r) { if (!r.ok) { $('offmsg').textContent = r.error; return; } put(r.names); }); }
+function pickShip(n) { call({ action: 'ship_pick', name: n }).then(function (r) { if (!r.ok) { $('offmsg').textContent = r.error; if (r.offers) offerShips(r.offers); return; } $('offmsg').textContent = ''; start(); }); }
+$('shipmore').onclick = function () { offerShips(); };
+$('shipchange').onclick = function () { $('shipchange').hidden = true; $('shipform').hidden = false; offerShips(); };
 $('newsok').onclick = function () { call({ action: 'news_seen' }).then(function () { $('newsbox').hidden = true; }); };
 $('take').onclick = function () { $('take').disabled = true; call({ action: 'test_starter' }).then(function (r) { $('take').disabled = false; if (!r.ok) { $('offmsg').textContent = r.error; return; } start(); }); };
 $('open').onchange = function () { call({ action: 'deck', open: $('open').checked }).then(function (r) { if (!r.ok) { $('battlemsg').textContent = r.error; $('open').checked = !$('open').checked; } }); };
@@ -124,7 +131,7 @@ function drawRivals() {
   call({ action: 'rivals' }).then(function (r) {
     if (!r.ok) { $('rivals').innerHTML = '<p class="note">' + esc(r.error) + '</p>'; return; }
     if (r.mine) { BATTLE = r.mine; $('resume').hidden = false; $('resumename').textContent = r.mine.rival.name + "'s deck"; } else $('resume').hidden = true;
-    if (!r.rivals.length) { $('rivals').innerHTML = '<p class="note">No classmate has opened their deck yet. A classmate needs an approved ship name, and the switch "Classmates may battle my deck".</p>'; return; }
+    if (!r.rivals.length) { $('rivals').innerHTML = '<p class="note">No classmate has opened their deck yet. A classmate needs to turn on "Classmates may battle my deck".</p>'; return; }
     var canC = r.battles === 'swap' || r.battles === 'away-safe';
     $('rivals').innerHTML = r.rivals.map(function (v) { return '<div class="rival"><span><b>' + esc(v.name) + '</b> <span class="note">' + v.deck + ' cards in the deck' + (v.busy ? ' · in a battle now' : '') + '</span></span><span class="row">' +
       '<button type="button" class="quiet" data-r="' + esc(v.rival) + '" data-k="friendly"' + (v.busy ? ' disabled' : '') + '>Friendly battle</button>' +
@@ -143,7 +150,7 @@ function fight(b) {
   if (typeof GMQBattleOwn === 'undefined') { $('battlemsg').textContent = 'The battle is missing from this folder.'; return; }
   BATTLE = b; var refused = null; $('resume').hidden = true;
   GMQBattleOwn.open({ accept: function () { call({ action: 'battle_accept', battle: b.battle }).then(function (r) { if (!r.ok) { refused = r.error; GMQBattleOwn.close(); } }); } },
-    { cards: b.you.deck.concat(b.you.parts || []), seed: b.seed, upgrades: 'card', back: 'Back to the test page',
+    { cards: b.you.deck.concat(b.you.parts || []), seed: b.seed, back: 'Back to the test page',
       rival: { name: b.rival.name, cards: b.rival.deck.concat(b.rival.parts || []), kind: b.kind, rule: b.rule, stake: { mine: b.you.stake, theirs: b.rival.stake }, battle: b.battle, seed: b.seed, minutes: b.minutes } },     /* rule: 'swap' or 'away-safe' (the battle's words do not use it yet) */
     function (res) {
       if (refused) { $('battlemsg').textContent = refused; BATTLE = null; return drawRivals(); }

@@ -21,13 +21,21 @@
 function salt(): string { global $DATA; $f = "$DATA/salt.txt"; if (!is_file($f)) @file_put_contents($f, token(16), LOCK_EX); return (string)@file_get_contents($f); }
 /* a classmate is named to other children by this mark, never by their first name or file name */
 function hid(string $code, string $id): string { return substr(hash_hmac('sha256', "$code/$id", salt()), 0, 12); }
-function shown(array $s, array $class): string { return ($class['show'] ?? 'ship') === 'first' ? (string)$s['name'] : (string)($s['ship']['name'] ?? ''); }
+/* [0.4] How a classmate is shown [Source: Marc, 29 November: "in class students use their name so it's like cadet Mikayla"]:
+   'cadet' (in class, the default): "Cadet Mikayla (Swift Comet)"; 'ship': the ship name only (for outside the class, later); 'first': the first name only. */
+function shown(array $s, array $class): string { $show = (string)($class['show'] ?? 'cadet'); $ship = (string)($s['ship']['name'] ?? '');
+    if ($show === 'ship') return $ship; if ($show === 'first') return (string)$s['name'];
+    return 'Cadet ' . (string)$s['name'] . ($ship !== '' ? " ($ship)" : ''); }
 function cardName(array $c): string { return (string)($c['n'] ?? ($c['id'] ?? 'a card')); }
 /* A deck holds battle cards (and upgrade cards); ship parts are for the ship. With the card list, a card the list does not know is left out. */
 function inDeck(array $c): bool { if (catalogue()['n'] === 0) return true; $k = known($c); return $k !== null && $k['group'] !== 'ship part'; }
 function deckOf(array $s): array {
     $book = array_values(array_filter(cardsOf($s['state']), 'inDeck')); $want = $s['deck']['uids'] ?? null; if (!is_array($want)) return $book;
-    $by = []; foreach ($book as $c) if (uidOk($c['u'] ?? null)) $by[$c['u']] = $c; $out = []; foreach ($want as $u) if (isset($by[$u])) $out[] = $by[$u]; return $out;
+    $by = []; foreach ($book as $c) if (uidOk($c['u'] ?? null)) $by[$c['u']] = $c; $out = []; foreach ($want as $u) if (isset($by[$u])) $out[] = $by[$u];
+    /* [0.4] Marc, 29 November (decision 6): ship upgrades last. An upgrade card a child owns makes that part Level 2 in every battle,
+       so it always comes with the deck, chosen or not (the battle keeps it out of the hand). */
+    foreach ($book as $c) { $k = known($c); if ($k !== null && $k['group'] === 'upgrade' && !in_array($c, $out, true)) $out[] = $c; }
+    return $out;
 }
 function partsOf(array $s): array { if (catalogue()['n'] === 0) return []; return array_values(array_filter(cardsOf($s['state']), static function ($c) { $k = known($c); return $k !== null && $k['group'] === 'ship part'; })); }
 /* the cards that may be put up in a challenge: rare or epic battle cards (the list decides the kind), each with its own mark */

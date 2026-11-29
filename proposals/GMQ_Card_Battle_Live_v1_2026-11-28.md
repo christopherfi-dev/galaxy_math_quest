@@ -139,3 +139,40 @@ The server thread leads the note (`proposals/GMQ_Server_Live_Battle_v1_2026-11-2
 - **Children with no cards yet** can battle each other live with it, which is what Marc asked.
 - **What the piece would need, on top of section 8:** nothing more. The practice deck is already a choice in `open()` (`deck: 'practice'`); a live battle would add `live` beside it.
 - **For Marc (with decision 10):** live practice-deck battles first, before live battles with the children's own cards? [pick: yes. Same cards on both sides: nothing at stake, nothing to argue about, the simplest start for the server.]
+
+---
+
+## 13. Built, 29 November: the battle's side of live battles
+
+[Source: Marc, 29 November: live battles between classmates go; the practice deck first; 1 minute to choose; a child who leaves: the computer flies their ship.] Built to the server thread's API (its message of 29 November). Not yet joined to the real server: tested with a stand-in.
+
+**How the two iPads stay the same.**
+- Both iPads start the same battle from the same seed. On the second seat's iPad the battle runs **turned round**: that child's ship is side 0, so every word and picture is from their side ("You attack", their own ship at the bottom).
+- Every place where the battle handles both ships in turn (dealing, the order the hits land, the end of a round, which throws cards away at random) follows the seats, not the sides. So the two battles stay exact mirrors, down to the dice.
+- **Proved:** `checks/battle_live_engine_test.js` plays 3,000 battles both ways at once (a third with the practice deck, the rest with made-up children's own decks and ships), with 102,805 moves, 12,413 of them "time is up" and 3,173 changed by hand and refused. After every move the two are exact mirrors: every part, both shields, both hands and decks, the leader, the round and the dice. Every battle also plays again from the server's list to the same end.
+- **Nothing changed for a battle on one iPad:** the engine test's numbers for the practice deck are exactly what they were before (11.6 rounds; 51%; 218 ties; 999 first hands).
+
+**The moves.** One numbered list, as the server thread built it: `{ n, round, seat, kind: 'card' | 'choice', value }` or `{ n, round, seat, timeout: true }`.
+- Each choice the battle asks for is the next number, in the battle's own order: the leader's card, the other card, then each choice of the round. So the server always knows whose turn it is.
+- The page applies a move only when it comes back from the server, so nothing ever has to be undone.
+- Time up: both iPads let the computer make that one choice, at the same place.
+- A child who leaves: their seat is away; every choice of theirs becomes "time is up" at once; the computer flies their ship to the end. The child who stays reads "Cadet Arjun is away: the computer flies their ship."
+
+**What each child sees.**
+- A first screen: "A live battle with Cadet Arjun": both fly the practice deck; the time for each choice; what happens if time runs out or a child leaves. "Start the battle" or "Leave".
+- On their turn: the hand, as always. On the classmate's turn: "Cadet Arjun is choosing a card." (or placing a hit, choosing where the Spy hits, sharing out HP), with the hand dimmed.
+- A shrinking bar under the words, green for this child's time and grey-blue for the classmate's, and "Round 3 · 42 s".
+- The next round comes by itself after a moment (or with "Next round"), so neither child waits for the other's tap.
+- At the end: the result from this child's side; no "Battle again" (a new battle starts in the Launch Bay).
+- If the two iPads hold different card lists: "Please reload the game", and no Start.
+- If the server says the battle broke: "This battle went wrong. It does not count, and you get your battle back."
+
+**Tested:** `checks/battle_live_test.js`, two browser pages at once through the piece, with a stand-in for the server: a whole battle (both iPads always mirrors; one choice timed out; the same winner by seat on both; each child told the result from their own side; the record plays again to the same winner); a child who closes the game and comes back (the same move, the same battle); a child who leaves (the other finishes against the computer); different card lists. No page errors. Pictures at iPad sideways, iPad upright and phone.
+- **Fixed while testing:** if time ran out while a child was placing a hit, the page broke (it tried to draw a placement that was gone). Now the late choice is dropped and the computer's is shown. And a child who left was described as having "run out of time".
+
+**Not built yet, or not checked.**
+- The real server (the server thread is building it). The stand-in follows its API.
+- Choosing ahead: when both shields are down, each child places their own hit. Today the second waits for the first (the server numbers them one after the other).
+- In the battle the classmate's ship is still called "the enemy"; their name is on the first screen and in every waiting line. [pick for Marc: keep "the enemy" on the stage, or the classmate's ship name]
+- Live battles with the children's own cards (the server sends the decks and ships; the battle side is ready: `newBattle` with both decks, turned round).
+- A real iPad, school wifi, real children.

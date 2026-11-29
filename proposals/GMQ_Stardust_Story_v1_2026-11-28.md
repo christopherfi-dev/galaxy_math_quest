@@ -220,7 +220,7 @@ Five rooms have a thermometer and a safe-range sign, as now [Source: Living Quar
 - **Its job:** where the crew cooks and eats together.
 - **Things:** the table with four places (three cleared, one cup left out); the food chart on the wall; a nearly empty fridge.
 - **Task or clue:** job 3, what the crew ate [Source: your Level 4]. **Clue before then:** the fridge. No fresh food is left.
-- **Secret:** on top of a high cupboard, a tin of cocoa with a label: "For the crew's big night." **Take it, and give it to the Chief** once she is free. She has eaten dried peas for two days. She makes cocoa, and tells the child one thing she has not said before: "Before the supply ship stopped coming, its pilot said something kept pulling at it. I think it's the same pull that took the shuttle." (A thread for the rescue chapter; it matches the note in the visitors' book.)
+- **Secret:** at the back of the high shelf of tins, a tin of cocoa with a label: "For the crew's big night." **Take it, and give it to the Chief** once she is free. She has eaten dried peas for two days. She makes cocoa, and tells the child one thing she has not said before: "Before the supply ship stopped coming, its pilot said something kept pulling at it. I think it's the same pull that took the shuttle." (A thread for the rescue chapter; it matches the note in the visitors' book.)
 - **Doors:** north to the Living Quarters; west to the Water Room; east to the Entry Hall; south to Food Storage.
 
 **C3. Entry Hall**
@@ -361,7 +361,7 @@ Each job passes the story test [Source: the master plan, section 5b]: **need** (
   - **The hidden total:** the health list is per person, per month. The child still works out five people × three months for each group. That is the maths.
   - **Energy points** are gone. Food groups are easier to picture.
 - **Still a guess:** how many groups. Six groups × two crates may be too long again ("a bit too long", 16 November [Source]). Three or four groups may be enough: decision 13.
-- **The trip out:** only the Chief and the cadet. Before she was shut in, the Chief had started readying the *Stardust* to follow the crew: she packed food for two for the trip out. The crates are for five on the way home. **A gap:** how long the trip out takes is not set; the builder and you decide (decision 17).
+- **The trip out:** only the Chief and the cadet. Before she was shut in, the Chief had started readying the *Stardust* to follow the crew: she packed food for two for the trip out. The crates are for five on the way home. **The trip out takes 6 months** [Source: Marc, 29 November].
 
 ### Job 5. The tanks (kept) [Source: your three tanks]
 

@@ -50,20 +50,26 @@ const api = URL => { let cookie = ''; return async body => { const r = await fet
     const CODE = (await p.textContent('#classcode')).trim().toLowerCase(); ok(/^[a-z2-9]{5}$/.test(CODE), 'a class is made', CODE);
 
     // ---- 3. pretend cadets play
-    const T = api(s2.URL); await T({ action: 't_login', password: 'teacher-pass-9' }); await T({ action: 't_set', class: CODE, names: 'auto', board: true, battles: 'swap' });
-    const kids = ['Nova', 'Orbit', 'Pixel', 'Vega'].map((n, i) => ({ n, c: api(s2.URL), ship: ['Red Kite', 'Blue Fox', 'Sun Moth', 'Iron Owl'][i] }));
+    const T = api(s2.URL); await T({ action: 't_login', password: 'teacher-pass-9' }); await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', board: true, battles: 'swap' });
+    const kids = ['Nova', 'Orbit', 'Pixel', 'Vega'].map((n, i) => ({ n, c: api(s2.URL), ship: ['Calm Lark', 'Kind Fox', 'Wise Owl', 'Glad Wren'][i] }));
     for (const [i, k] of kids.entries()) { await k.c({ action: 'join', class: CODE, name: k.n, pin: '24' + i + '8' }); await k.c({ action: 'name', ship: k.ship });
       const cards = Array.from({ length: 6 + i }, (_, j) => ({ r: j < 4 ? 'common' : j < 6 + i - 1 ? 'rare' : 'gold', n: 'Test card ' + (j + 1), u: 'u' + i + 'x' + j + 'abcd' }));
       const extra = i === 3 ? { belt: { lvl: 6, up: 1, down: 0, pass: { 1: 2, 2: 1, 5: 1 }, fail: {}, best: {}, tries: {} }, bat: { used: 2, bought: 1 } } : {};      /* the asteroid belt (107) and the battle ration (105) */
       k.rev = (await k.c({ action: 'save', state: Object.assign({ mode: 'station', done: { a: 1, b: 1, c: 1, d: i }, parts: ['Shield'], cards, secrets: [] }, extra), caps: ['rev', 'cards'] })).rev; await k.c({ action: 'deck', open: true }); }
     const riv = await kids[0].c({ action: 'rivals' }); const st = await kids[0].c({ action: 'battle_start', rival: riv.rivals[0].rival, kind: 'challenge' });
-    await kids[0].c({ action: 'battle_accept', battle: st.battle }); const end = await kids[0].c({ action: 'battle_end', battle: st.battle, result: 'won', log: 'Round 1: Red Kite fired. Round 6: the enemy ship lost its last part.' }); ok(end.ok, 'a pretend battle is played');
+    await kids[0].c({ action: 'battle_accept', battle: st.battle }); const end = await kids[0].c({ action: 'battle_end', battle: st.battle, result: 'won', log: 'Round 1: Calm Lark fired. Round 6: the enemy ship lost its last part.' }); ok(end.ok, 'a pretend battle is played');
     await kids[2].c({ action: 'save', state: { mode: 'intro', done: {}, parts: [], cards: [], secrets: [] }, rev: (await kids[2].c({ action: 'load' })).rev, caps: ['rev', 'cards'] });   // Pixel starts a new game by mistake
+    /* [0.4] a live battle between Nova and Orbit, played to the end, so the Desk lists it */
+    for (const k of kids.slice(0, 2)) await k.c({ action: 'room', here: true });
+    const orb = (await kids[0].c({ action: 'room' })).here.find(h => h.cadet === 'Cadet Orbit'), inv = await kids[0].c({ action: 'invite', to: orb.id }), yes = await kids[1].c({ action: 'invite_answer', id: inv.invite.id, yes: true });
+    await kids[0].c({ action: 'live', battle: yes.battle.id, seen: 0, wait: { n: 0, round: 0, seat: 0 } }); await kids[0].c({ action: 'live_move', battle: yes.battle.id, move: { n: 0, round: 0, seat: 0, kind: 'card', value: 1 } });
+    for (const k of kids.slice(0, 2)) await k.c({ action: 'live_end', battle: yes.battle.id, result: { winner: 0, rounds: 1 } });
     await p.click('#refresh'); await p.waitForTimeout(900);
-    const table = await p.textContent('#cadets'); ok(/Nova/.test(table) && /Vega/.test(table) && /Red Kite/.test(table), 'the class table shows the pretend cadets and their ship names', table.slice(0, 200));
+    const table = await p.textContent('#cadets'); ok(/Nova/.test(table) && /Vega/.test(table) && /Calm Lark/.test(table), 'the class table shows the pretend cadets and their ship names', table.slice(0, 200));
     ok(/rare/.test(table) && /deck open to battles/.test(table), 'the table shows cards by kind, and whose deck is open');
+    const live = await p.textContent('#livelist'); ok(await p.isVisible('#livebox') && /Nova and Orbit/.test(live) && /over: Nova won · 1 choice\b/.test(live), '[0.4] the Desk lists live battles, with first names and how each ended', live);
     ok(/level 6 of 14/.test(table) && /4 belts cleared/.test(table), 'the table shows the asteroid belt: the level and the belts cleared', table.slice(0, 400));
-    ok(/2 practice battles left \(2 used\)/.test(table), 'and the practice battles left', table.slice(0, 400));
+    ok(/3 battles left \(2 used; 2 earned\)/.test(table), '[0.4] and the battles left by Marc\'s rule: 3 to start, 2 earned by 4 belts, 2 used (a credit no longer buys one)', table.slice(0, 400));
     ok(await p.isVisible('#battlebox') && /Nova battled/.test(await p.textContent('#battlelist')) && /moved to Nova/.test(await p.textContent('#battlelist')), 'the battles list says who battled whom, and which card moved', await p.textContent('#battlelist'));
     await p.click('#battlelist summary'); ok(/the enemy ship lost its last part/.test(await p.textContent('#battlelist')), 'the teacher can open what happened in a battle');
     ok((await p.inputValue('#battles')) === 'swap' && (await p.inputValue('#board')) === '1', 'the settings show what is set');
