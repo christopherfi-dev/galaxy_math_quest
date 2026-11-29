@@ -4,6 +4,15 @@
 **Why:** Marc's decision 2 (29 November, "all Picks"): "shapes: the built shape questions now, a shapes-sorting job on Xylophora next (it covers 3.G.1)". This is the "next" part (G1a in `proposals/GMQ_AERO_Map_v2_2026-11-29.md`, section 6).
 **Marks:** [Source] = Marc's material or the game. [Proposal] = mine. Everything below is [Proposal] unless it says otherwise.
 
+**Built (29 November), option A, with the main thread's review.** The changes from this design:
+- **Answers to section 9:** after the floors; a card; the patch is needed for the card.
+- **The names at the end:** when the rings check out, the Chief says "Every window piece is a rectangle. Every sign piece is a rhombus. The pieces in both rings are squares: a square is a rectangle and a rhombus too." The maths word box gives the three words. The patch is refused by name ("That is a rectangle: all four corners are square. It is a window piece.").
+- **No tape. A string instead,** for every side. Lay it along one side; tap another: "the same" or "not the same". Why: whole-number slanted sides need 3-4-5 triangles, and a rhombus that is not a square always has slanted sides. A 3-4-5 rhombus is 8 squares wide, and a tilted rectangle 10. Ten such pieces do not fit on one board on a phone. The string never shows a number, so nothing is a decimal or a root.
+- **The Chief's piece first:** she tests one offcut aloud with the set square, then the string, and says where it goes. It is a different kind from the cadet's first piece: a right trapezoid (2 square corners, so not a window piece), or a rectangle if the cadet's first is an "other".
+- **The bench:** a tapped offcut opens alone, big, cropped to its size, with the two tools. On a phone, a 3-by-1 piece is then about 60 px a square, so a corner can be tapped. The five places are buttons on the desk.
+- **Two trapezoids changed** after the 20,000-seed check found sides 2 and 2¼ long (too close to tell by eye): now 4, 2, 2 and 2.8, and 5, 2.2, 3 and 2.2. The scrap pieces (a triangle and a pentagon) keep near sides, since only their number of sides matters.
+- **Code:** `xOffcuts` and its helpers in the game; check `checks/xylophora_shapes_test.js`.
+
 ---
 
 ## 1. What 3.G.1 asks [Source: AERO Grade 3]
