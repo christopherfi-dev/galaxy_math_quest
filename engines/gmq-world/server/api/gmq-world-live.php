@@ -7,6 +7,7 @@
    - The battle room (the Launch Bay): who is here now, invites (60 seconds), a yes starts the battle and uses one battle from each child.
    - The battle: seat 0 is the child who invited, seat 1 the child who said yes. Both iPads poll about every second and send the step their
      engine waits on. A move is { n, round, seat, kind: 'card' | 'choice', value }; the server takes move n only from its own seat, in order.
+     Moves are numbered from 1, as the battle piece counts them (its first wait is n = 1); `seen` is how many moves an iPad holds.
    - The clock: 60 seconds from the first report that step n is waited on. Then the server writes { n, round, seat, timeout: true }, and both
      iPads let the computer make that one choice (the computer rolls dice, so the two iPads must do it at the same step).
    - Away: a seat that has not polled for 20 seconds, or that left. Its choices time out at once, so the other child never waits a minute each.
@@ -50,7 +51,7 @@ function liveTick(string $code, array &$b): void {
     if (count($have) === 1) { $i = $have[0]; $o = 1 - $i;
         if ($away[$o] && $now - $r[$i]['at'] > liveCfg('live_seconds', 60)) { $b['result'] = ['winner' => $r[$i]['winner'], 'rounds' => $r[$i]['rounds'], 'one_side' => true]; liveClose($code, $b, 'over'); }
         return; }
-    $n = count($b['moves']); $w = liveWaitFor($b, $n); if ($w === null) return;
+    $n = count($b['moves']) + 1; $w = liveWaitFor($b, $n); if ($w === null) return;      // the next move's number (from 1)
     $start = (float)($b['clock'][(string)$n] ?? $now);
     if ($away[$w['seat']] || $now - $start >= liveCfg('live_seconds', 60) + 2) {
         $b['moves'][] = ['n' => $n, 'round' => $w['round'], 'seat' => $w['seat'], 'timeout' => true]; $b['times'][] = $now;
@@ -60,10 +61,10 @@ function liveAway(array $b, float $now): array { $a = []; foreach ([0, 1] as $i)
 /* The step both iPads say is next: { seat, round } for move n, or null when no iPad waits on it. */
 function liveWaitFor(array $b, int $n): ?array { foreach ([0, 1] as $i) { $w = $b['wait'][$i]; if (is_array($w) && (int)$w['n'] === $n) return ['seat' => (int)$w['seat'], 'round' => (int)$w['round']]; } return null; }
 function liveView(array $b, int $seat, int $seen): array {
-    $now = microtime(true); $n = count($b['moves']); $w = $b['status'] === 'on' ? liveWaitFor($b, $n) : null; $away = liveAway($b, $now);
+    $now = microtime(true); $n = count($b['moves']) + 1; $w = $b['status'] === 'on' ? liveWaitFor($b, $n) : null; $away = liveAway($b, $now);
     $clock = null; if ($w) { $start = (float)($b['clock'][(string)$n] ?? $now); $clock = ['n' => $n, 'seat' => $w['seat'], 'left_ms' => $away[$w['seat']] ? 0 : max(0, (int)round((liveCfg('live_seconds', 60) - ($now - $start)) * 1000))]; }
     return ['ok' => true, 'battle' => $b['id'], 'status' => $b['status'], 'seat' => $seat, 'seed' => $b['seed'], 'deck' => $b['deck'], 'cards_version' => $b['cards_version'],
-        'names' => $b['names'], 'seconds' => (int)round(liveCfg('live_seconds', 60)), 'moves' => array_values(array_slice($b['moves'], max(0, $seen))), 'count' => $n,
+        'names' => $b['names'], 'seconds' => (int)round(liveCfg('live_seconds', 60)), 'moves' => array_values(array_slice($b['moves'], max(0, $seen))), 'count' => $n - 1,
         'clock' => $clock, 'away' => [$away[0], $away[1]], 'result' => $b['result'] ?? null];
 }
 function liveGet(string $code, string $id, string $bid, bool $write, callable $fn) {
@@ -151,7 +152,7 @@ function liveAction(string $action, array $in, string $code, string $id, array $
             $b['seen'][$seat] = $now; $b['left'][$seat] = false;
             if ($b['status'] === 'on' && $wait !== null) {
                 $w = ['n' => (int)($wait['n'] ?? -1), 'round' => (int)($wait['round'] ?? -1), 'seat' => (int)($wait['seat'] ?? -1)];
-                if ($w['n'] >= 0 && $w['round'] >= 0 && in_array($w['seat'], [0, 1], true) && $w['n'] >= count($b['moves'])) {
+                if ($w['n'] >= 1 && $w['round'] >= 0 && in_array($w['seat'], [0, 1], true) && $w['n'] >= count($b['moves']) + 1) {
                     $b['wait'][$seat] = $w; if (!isset($b['clock'][(string)$w['n']])) $b['clock'][(string)$w['n']] = $now;
                     $o = $b['wait'][1 - $seat];
                     if (is_array($o) && (int)$o['n'] === $w['n'] && ((int)$o['seat'] !== $w['seat'] || (int)$o['round'] !== $w['round'])) liveClose($code, $b, 'broken');
@@ -165,7 +166,7 @@ function liveAction(string $action, array $in, string $code, string $id, array $
         [$code2, $res] = liveGet($code, $id, $bid, true, static function (array &$b, int $seat) use ($code, $m, $seen, $now) {
             $b['seen'][$seat] = $now; $b['left'][$seat] = false; liveTick($code, $b);
             if ($b['status'] !== 'on') return [409, ['ok' => false, 'error' => 'This battle has ended.'] + liveView($b, $seat, $seen)];
-            $n = count($b['moves']); $kind = (string)($m['kind'] ?? '');
+            $n = count($b['moves']) + 1; $kind = (string)($m['kind'] ?? '');      // moves are numbered from 1
             if ((int)($m['seat'] ?? -1) !== $seat) return [409, ['ok' => false, 'error' => 'A move must be your own.'] + liveView($b, $seat, $seen)];
             if (!array_key_exists('n', $m) || (int)$m['n'] !== $n) return [409, ['ok' => false, 'error' => 'That move is not the next one.'] + liveView($b, $seat, $seen)];
             $o = $b['wait'][1 - $seat]; if (is_array($o) && (int)$o['n'] === $n && (int)$o['seat'] !== $seat) return [409, ['ok' => false, 'error' => 'It is not your turn.'] + liveView($b, $seat, $seen)];
