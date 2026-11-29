@@ -142,6 +142,17 @@ S('KN3', 'The Lookout', 'new: east of the White Arch',
           [LEFT, DOWN], "Show only one far valley, not many."),
   "one far valley only (the story's limit: all eight belong to the tower top).")
 
+# ---- READY, NOT ON: option (b) for the samey frame (29 November; waiting on Marc's answer, through the main thread) ----
+# Every outdoor screen made so far copied CT1's side trees, clouds and hills. If Marc picks (b), set FRESH_FRAME = True,
+# run this script, then run checks/rooms_gemini_batches.py and its test. Only screens not yet made get the sentence.
+FRESH_FRAME = False
+OWN_FRAME = ("Keep the drawing style of the attached pictures, but NOT their trees, hills or clouds: give this place its own "
+  "trees, its own skyline and its own clouds.")
+NOT_YET_MADE = ['KC2', 'KC3', 'KC4', 'KD1', 'KD4', 'KN1', 'KN2', 'KN3']
+if FRESH_FRAME:
+    for c in NOT_YET_MADE:
+        SCREENS[c]['box'] += ' ' + OWN_FRAME
+
 PLACES = {
   'KP1': ('The Clock Tower, inside', "Draw the inside of the old Clock Tower: a round stone room. On the back wall, a big wooden board "
           "holding eight small round clock frames, all with blank faces and no hands. Behind them, a few big brass gears. On the right, a "
