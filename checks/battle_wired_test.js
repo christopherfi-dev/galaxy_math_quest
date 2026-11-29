@@ -61,7 +61,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await p.evaluate(() => { PARTS.forEach(pt => tasksOf(pt).forEach(t => { S.done[t[0]] = pt !== 'Power'; })); S.parts = PARTS.filter(pt => pt !== 'Power'); save(); }); await toLaunch();
       ok(await p.evaluate(() => hereWords().some(x => x[1] === 'training screen')), 'the Here row offers "training screen"');
       await tapTrainer(); const asleep = await last();
-      expect(asleep, /^The training screen is asleep\. It wakes when all 15 station tasks are done\. You have 3 tasks left\. Then you get 3 practice battles, with your own cards\.$/, 'before 15 tasks: its words');
+      expect(asleep, /^The training screen is asleep\. It wakes when all 15 station tasks are done\. You have 3 tasks left\. Then you get 3 practice battles, with the practice deck or your own cards\.$/, 'before 15 tasks: its words');
       ok(await p.evaluate(() => !GMQBattleOwn.isOpen() && !widget && $('toy').hidden), 'before 15 tasks: no battle and no panel opens');
       await shot('1_asleep');
       await p.fill('#cmd', 'use screen'); await p.press('#cmd', 'Enter'); await p.waitForFunction(() => !P.route.length && !P.then); expect(await last(), /^The training screen is asleep/, '"use screen" says the same');
@@ -71,8 +71,8 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await p.evaluate(() => { S.done = {}; S.cards = []; TASKS.forEach(t => { S.done[t[0]] = true; stationCard(t[0]); }); S.parts = PARTS.slice(); S.cards.forEach(c => { delete c.unseen; }); save(); drawStatus(); });
       await toLaunch(); await p.evaluate(() => { P.x = S.x = 32; P.y = S.y = 3; snap = true; }); await p.waitForTimeout(400); await shot('2_awake');
       await tapTrainer(); let t = await toy();
-      expect(t, /The station's training crew flies a practice ship against you\. You battle with your own cards\./, 'the story, first');
-      expect(t, /You have 3 practice battles left\./, 'three to start'); expect(t, /Start a practice battle/, 'Start'); expect(await last(), /The training screen lights up\./, 'the log line');
+      expect(t, /The station's training crew flies a practice ship against you\. Battle with the practice deck, the same 20 cards for everyone, or with your own cards\./, 'the story, first');
+      expect(t, /You have 3 practice battles left\./, 'three to start'); expect(t, /The practice deck My own cards/, 'Start: the practice deck or my own cards'); expect(await last(), /The training screen lights up\./, 'the log line');
       await shot('3_panel');
       { await still(); const before = await p.evaluate(() => [P.x, P.y]); const pt = await p.evaluate(() => { const r = cv.getBoundingClientRect(); return [r.left + (28.5 - cam.x) * ts, r.top + (3.5 - cam.y) * ts]; }); await p.touchscreen.tap(pt[0], pt[1]); await p.waitForTimeout(500);
         ok(await p.evaluate(b => P.x === b[0] && P.y === b[1] && !P.route.length, before), 'a tap on the floor while the words are open walks nowhere'); expect(await last(), /Finish this first\. Or tap Leave\./, 'and says to tap Leave'); }
@@ -123,7 +123,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await p.evaluate(() => { WISPON.on = true; RATON.on = false; S.q4 = 0; save(); });
       await tapTrainer(); t = await toy();
       expect(t, /You have 0 practice battles left\. To get more battles, earn practice credits\. 4 quarters make 1 whole credit\. 1 credit gives 1 battle\. Catch a time wisp on Chronosia\. Each one gives ¼ of a credit\./, 'none left: how to get more (time wisps on, mud rats off: the default)');
-      expect(t, /You have no quarters yet\. You need 4 quarters for 1 battle\./, 'no quarters: 4 needed'); ok(!/Start a practice battle|Turn in/.test(t), 'none left: no Start, no turn-in');
+      expect(t, /You have no quarters yet\. You need 4 quarters for 1 battle\./, 'no quarters: 4 needed'); ok(!/The practice deck|My own cards|Turn in/.test(t), 'none left: no Start, no turn-in');
       await p.evaluate(() => batGo()); ok(await p.evaluate(() => !GMQBattleOwn.isOpen()), 'none left: no battle opens');
       await p.click('#leave'); await p.evaluate(() => { S.q4 = 2; RATON.on = true; save(); }); await tapTrainer(); t = await toy();
       expect(t, /You have 2 quarters: ½ of a credit\. You need 2 more quarters for 1 battle\./, '2 quarters: 2 more needed'); expect(t, /Catch a time wisp on Chronosia, or beat a band of mud rats on Voltara\./, 'mud rats named when they are switched on');
@@ -135,7 +135,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await shot('9_credit');
       await p.click('#buy'); expect(await p.locator('#buy').textContent(), /^Are you sure\? Tap again$/, 'the first tap asks first'); n = await bat(); ok(n.q4 === 5 && n.left === 0, 'asking changes nothing');
       await p.click('#buy'); n = await bat(); ok(n.q4 === 1 && n.bought === 1 && n.left === 1, 'the second tap: 4 quarters for 1 battle: ' + JSON.stringify(n));
-      t = await toy(); expect(t, /You have 1 practice battle left\./, 'then: 1 left'); expect(t, /You turn in 1 credit for 1 battle\. You have ¼ credit left\./, 'then: what was turned in'); expect(t, /Start a practice battle/, 'then: Start');
+      t = await toy(); expect(t, /You have 1 practice battle left\./, 'then: 1 left'); expect(t, /You turn in 1 credit for 1 battle\. You have ¼ credit left\./, 'then: what was turned in'); expect(t, /The practice deck My own cards/, 'then: Start');
       ok(await p.evaluate(() => { const l = S.log[S.log.length - 1]; return l.what === 'Practice credits turned in' && l.result === '1 practice battle'; }), 'the turn-in is in the ship\'s log');
       await shot('10_bought');
       // ---- closed and opened again: the counts are kept
