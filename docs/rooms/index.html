@@ -278,7 +278,7 @@ var GMQRooms = (function () {
     var seed = seedFromUrl();
     if (seed == null) seed = Math.floor(Math.random() * 1e6);
     return { v: 1, seed: seed, temp: bayTemp(seed), room: 'docking', x: ROOMS.docking.start.x, y: ROOMS.docking.start.y, face: 'front',
-      lit: false, darkOpt: 'a1', showB: true, showC: true,   // Marc, 29 Nov: A1 with B and C is the standard robotAwake: false, tinOpen: false, pocket: [], taken: {}, robotRoom: 'docking', rx: THINGS.robot.x, ry: THINGS.robot.y };
+      lit: false, darkOpt: 'a1', showB: true, showC: true, /* Marc, 29 Nov: A1 with B and C is the standard */ robotAwake: false, tinOpen: false, pocket: [], taken: {}, robotRoom: 'docking', rx: THINGS.robot.x, ry: THINGS.robot.y };
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
