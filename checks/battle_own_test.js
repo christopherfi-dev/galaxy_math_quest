@@ -52,13 +52,13 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     t = await fr.locator('#ospyp').textContent();
     const spyName = s => (s.match(/Your Spy for this battle: ([^.]+)\./) || [])[1];
     const first = spyName(t);
-    want(name + ': three Spy cards: a row with only the Spy cards, the one chosen lit, and the words say so', /You have 3 Spy cards\. One goes in your deck/.test(t) && !!first && await fr.locator('#ospies .dc').count() === 3 && await fr.locator('#ospies .dc.on').count() === 1 && /Your deck: 17 cards/.test(await fr.locator('#odeck').textContent()), t);
+    want(name + ': three Spy cards: a row with only the Spy cards, the one chosen lit, and the words say so', /You have 3 Spy cards\. One goes in your deck/.test(t) && !!first && await fr.locator('#ospies .dc').count() === 3 && await fr.locator('#ospies .dc.on').count() === 1 && /Your deck: 15 cards/.test(await fr.locator('#odeck').textContent()), t);
     want(name + ': the Spy row shows Spy cards only', await inner(() => Array.from(document.querySelectorAll('#ospies .dc')).every(d => GMQB.B.isSpy(d.getAttribute('data-id')))));
     want(name + ': the ship part the cadet owns can be chosen: the words name it', /You have more than one Engine Core: tap it to change/.test(await fr.locator('#oshiph').textContent()));
     await fr.locator('#ospies .dc:not(.on)').first().click();
     t = await fr.locator('#ospyp').textContent(); const second = spyName(t);
     want(name + ': tapping the Spy changes it to another of the cadet\'s Spy cards', !!second && second !== first, first + ' then ' + second);
-    want(name + ': still only one Spy in the deck', await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, 'card', GMQB.U.spy).deck.filter(id => GMQB.B.isSpy(id)).length) === 1);
+    want(name + ': still only one Spy in the deck', await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, (GMQB.own.upgrades === 'card' ? 'card' : 'lasting'), GMQB.U.spy).deck.filter(id => GMQB.B.isSpy(id)).length) === 1);
     await fr.locator('#oship button').nth(0).click();
     want(name + ': tapping the Engine Core gives the gold engine the cadet owns', /Stellar Reactor/.test(await fr.locator('#oship button').nth(0).textContent()));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_3_spies.png') });
@@ -80,7 +80,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     await fr.locator('#ogo').click();
     await fr.locator('.hc.mine').first().waitFor();
     const deck0 = await inner(() => GMQB.U.S.P[0].deck.concat(GMQB.U.S.P[0].hand).slice().sort().join(','));
-    const want0 = await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, 'card', GMQB.U.spy).deck.slice().sort().join(','));
+    const want0 = await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, (GMQB.own.upgrades === 'card' ? 'card' : 'lasting'), GMQB.U.spy).deck.slice().sort().join(','));
     want(name + ': the battle is played with the cadet\'s own deck', deck0 === want0);
     want(name + ': the hand is on the screen, 5 cards', await fr.locator('.hc.mine').count() === 5);
     want(name + ': in the battle no list of the deck anywhere: the hand of 5, and nothing else of the deck', await inner(() => document.querySelectorAll('.hc.mine').length === 5 && !/open/.test(document.getElementById('odeckv').className) && document.getElementById('ogrid').children.length === 0 && !/open/.test(document.getElementById('ownsetup').className)));
@@ -119,15 +119,24 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     await fr.locator('#goback').waitFor({ timeout: 20000 });
     want(name + ': with again: false, the end offers no "Battle again"', await fr.locator('#again').count() === 0);
     await fr.locator('#goback').click(); await closed();
-    // 6. lasting upgrades (the plan's decision 1): the parts start at Level 2 and the cards stay out of the deck
-    await page.locator('#ups button[data-u="lasting"]').click();
+    // 6. lasting upgrades (Marc, 29 November; the default): the parts start at Level 2 and the cards stay out of the deck
+    want(name + ': upgrades last by default (Marc, 29 November)', await page.evaluate(() => document.querySelector('#ups button.on').getAttribute('data-u')) === 'lasting');
     await openFor('spies');
     t = await fr.locator('#odeck').textContent();
     want(name + ': lasting upgrades: the deck says which parts are Level 2, and holds no upgrade card', /Your upgrades make your (Weapons|Shield Gen) and your (Weapons|Shield Gen) Level 2/.test(t) && await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, 'lasting', GMQB.U.spy).deck.every(id => GMQB.B.card(id).type !== 'upgrade')), t);
     await fr.locator('#ogo').click(); await fr.locator('.hc.mine').first().waitFor();
     want(name + ': and the battle starts with them at Level 2', await inner(() => GMQB.U.S.P[0].parts.filter(p => p.lvl === 2).map(p => p.part).sort().join(',')) === 'Shield Generator,Weapons System');
     await fr.locator('#bnew').click(); await closed();
+    const rec6 = await page.evaluate(() => localStorage.getItem('gmq_battle_own_v1'));
+    want(name + ': the battle\'s record says the upgrades last (record.start.upgrades), so a check can build the decks the same way', /"upgrades":"lasting"/.test(rec6 || ''));
+    // the old way, kept only to check old battles: the upgrade cards are in the deck, and the parts start at Level 1
+    await page.evaluate(() => localStorage.removeItem('gmq_battle_own_v1'));
     await page.locator('#ups button[data-u="card"]').click();
+    await openFor('spies');
+    want(name + ': the old way (upgrades: \'card\'): 17 cards, with the two upgrade cards, and no Level 2 line', /Your deck: 17 cards/.test(await fr.locator('#odeck').textContent()) && !/Level 2/.test(await fr.locator('#odeck').textContent()));
+    await fr.locator('#oback').click(); await closed();
+    await page.locator('#ups button[data-u="lasting"]').click();
+    await page.evaluate(v => localStorage.setItem('gmq_battle_own_v1', v), rec6);   // the battle left open in section 6, which section 7 finds again
 
     // 7. a classmate's saved deck (job 5; the server's battle_start): friendly, then a challenge with the cards at stake
     await page.locator('#who button[data-k="starter"]').click();
@@ -139,11 +148,11 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     want(name + ': friendly: nothing at stake, and it says so', !(await fr.locator('#ostake').isVisible()) && /Nothing is at stake/.test(await fr.locator('#ostory').textContent()));
     want(name + ': the classmate\'s cards are not shown before the battle, only how many', /Blue Fox’s deck has \d+ cards/.test(await fr.locator('#oenemy').textContent()) && /only when they are played/.test(await fr.locator('#oenemy').textContent()));
     await fr.locator('#ogo').click(); await fr.locator('.hc.mine').first().waitFor();
-    const rv = await inner(() => { const U = GMQB.U, R = GMQB.own.rival, d = GMQB.B.ownDeck(R.cards, R.seed, 'card', null).deck.slice().sort().join(','), S = U.S;
+    const rv = await inner(() => { const U = GMQB.U, R = GMQB.own.rival, d = GMQB.B.ownDeck(R.cards, R.seed, (GMQB.own.upgrades === 'card' ? 'card' : 'lasting'), null).deck.slice().sort().join(','), S = U.S;
       return { same: S.P[1].deck.concat(S.P[1].hand).slice().sort().join(',') === d, weapons: S.P[1].parts[3].kind, seed: R.seed }; });
     want(name + ': the computer flies the classmate\'s own deck, by the same deck rules', rv.same);
     want(name + ': and the classmate\'s ship, with the part card in their deck (a Lucky Draw weapon)', rv.weapons === 'lucky', rv.weapons);
-    const deal = await inner(() => { const U = GMQB.U, R = GMQB.own.rival, P = GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, 'card', U.spy), F = GMQB.B.ownDeck(R.cards, R.seed, 'card', null);
+    const deal = await inner(() => { const U = GMQB.U, R = GMQB.own.rival, P = GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, (GMQB.own.upgrades === 'card' ? 'card' : 'lasting'), U.spy), F = GMQB.B.ownDeck(R.cards, R.seed, (GMQB.own.upgrades === 'card' ? 'card' : 'lasting'), null);
       const T = GMQB.B.newBattle(GMQB.B.defaults(), U.kinds, U.S.P[1].parts.map(p => p.kind), R.seed, [P.deck, F.deck], [P.lvl2, F.lvl2]); return T.P[0].hand.join() === U.S.P[0].hand.join() && T.P[1].hand.join() === U.S.P[1].hand.join(); });
     want(name + ': the deal comes from the server\'s seed, so the battle could be played again', deal);
     await fr.locator('#bnew').click(); await closed();
@@ -245,7 +254,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     await fr.locator('#oback').click(); await closed();
     want(name + ': the practice deck: the game is told which deck it was (result.deck)', await page.evaluate(() => window.__p && window.__p.deck === 'practice' && window.__p.why === 'left'));
     want(name + ': the game can read the 20 cards (GMQBattleOwn.practiceDeck())', await page.evaluate(() => { const a = GMQBattleOwn.practiceDeck(), b = GMQBattleOwn.cardList().practice_deck.ids; return a.length === 20 && a.join() === b.join() && a !== b; }));
-    await page.locator('#decks button[data-d="own"]').click(); await page.locator('#ups button[data-u="card"]').click(); await page.locator('#vs button[data-v="cpu"]').click();
+    await page.locator('#decks button[data-d="own"]').click(); await page.locator('#ups button[data-u="lasting"]').click(); await page.locator('#vs button[data-v="cpu"]').click();
     await page.locator('#who button[data-k="spies"]').click(); await page.locator('#open').click(); await fr.locator('#ownsetup.open, #stage').first().waitFor();
     want(name + ': after it, the battle with the cadet\'s own cards is as it was: the chosen Spy, the gold engine', await inner(() => /open/.test(document.getElementById('ownsetup').className)) ? (spyName(await fr.locator('#ospyp').textContent()) === second && /Stellar Reactor/.test(await fr.locator('#oship button').nth(0).textContent())) : true);
     if (await inner(() => /open/.test(document.getElementById('ownsetup').className))) { await fr.locator('#oback').click(); } else { await fr.locator('#bnew').click(); }

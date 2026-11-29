@@ -127,3 +127,29 @@ I played 2,000 pairs of made-up friends for each size. Each child gets the start
 - The overlap numbers come from made-up children who play all of today's game. A child who plays less holds fewer cards, and the overlap is smaller still.
 - Children may want to collect a whole set. At 250 nobody can in one year. If finishing a set matters to them, a smaller set (A), or sets by planet, would let them.
 - More cards with the same effect could make some children feel cheated ("it is just another +7"). Watch whether children notice.
+
+---
+
+## 10. The sample page (29 November)
+
+**The page:** `docs/battle/sample.html` (on the class site's battle folder, beside the cards page). 25 new cards, drawn as they would look: 10 common, 8 rare, 7 epic. Under each: what the child works out, where it comes from, and Keep, Change or Drop. Marc's answers are kept on his iPad; "Copy my answers" gives a short list to send.
+- **The card he remembers:** Galaxy Grater (9 on each of three parts) and Triple Drive (triple your AP), side by side, with the question.
+- **Epics:** 3 from his 2023 epics as they were (Galaxy Grater, Quantum Overload, Auto-Repair System); 4 that need a **new step** (Triple Drive, Comet Volley, Shield Swap, Exponential Energy). Each new step says what it asks of him.
+
+**Checked:**
+- `python3 checks/battle_sample_build.py --check`: 12 checks on the sample cards. The set's own rules: no name or id already used; words and badge say the card's number; the words fit the card and the battle's order box; number ranges by kind; no single Spy destroys a full Standard Weapons System; a card marked "built" uses only what the battle can already do.
+- By eye, at iPad sideways, iPad upright and phone: no text leaves a card, no sideways scrolling, the answers are kept after a reload. No page errors.
+- **In battle:** the 18 sample cards the battle can already play, added to today's set, in 3,000 computer battles for each way the computer plays (gentle and clever). Decks drawn from 30-card collections by the game's odds; upgrades lasting.
+
+| | Rounds (gentle, clever) | Stalled at 60 | Nobody won |
+|---|---|---|---|
+| Today's set | 11.2, 14.0 | 0 | 7.5%, 5.2% |
+| With the sample | 10.9, 13.4 | 0 | 8.8%, 6.0% |
+
+- **Each new card against its own kind** (how often the side that played it won): all within a few points of their kind, except:
+  - **Meteor Pebble (+3) and Fix-It Fireflies (1 on each part)** are the weakest. In clever play, the side that had to play them won about 1 time in 5 (their kinds: 1 in 3). They are the "few points" cards Marc asked for. [pick: keep them, but few of them, so a deck full of them is rare]
+  - **Quantum Overload (+80):** a little strong (the side that played it won 49 to 52%; epic attacks 44 to 46%). Watch it.
+  - **Gear Garden (share 16):** strong only when the computer shares at random; with clever play it matches its kind.
+- **Not yet checked in battle:** the 4 new-step epics. The battle cannot play them until Marc says yes and the code is built.
+
+**Something the sample shows:** every attack card has the same picture (a laser), every block card a shield, every repair card a heart. With 250 cards, children may find the cards look alike even with different names. Each card already has a picture key and a few words for its picture (`pic`, `picture`). [Proposal] A picture of its own for each card is for the visual design thread, later.
