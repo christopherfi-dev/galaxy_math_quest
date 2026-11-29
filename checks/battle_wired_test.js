@@ -122,26 +122,19 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       // ---- two more, finished: none left
       for (const k of [1, 0]) { await tapTrainer(); await openBattle(); await startNew(); await finish(); await fr.locator('#goback').click(); await closed(); n = await bat(); ok(n.left === k, `after another battle, ${k} left: ` + JSON.stringify(n)); }
       expect(await last(), /You have 0 practice battles left\.$/, '"0 practice battles"');
-      await p.evaluate(() => { WISPON.on = true; RATON.on = false; S.q4 = 0; save(); });
-      await tapTrainer(); t = await toy();
-      expect(t, /You have 0 practice battles left\. To get more battles, earn practice credits\. 4 quarters make 1 whole credit\. 1 credit gives 1 battle\. Catch a time wisp on Chronosia\. Each one gives ¼ of a credit\./, 'none left: how to get more (time wisps on, mud rats off: the default)');
-      expect(t, /You have no quarters yet\. You need 4 quarters for 1 battle\./, 'no quarters: 4 needed'); ok(!/The practice deck|My own cards|Turn in/.test(t), 'none left: no Start, no turn-in');
+      /* [v112] battles are earned by the server's rule (Marc, 29 November, decision 5): 3 to start, then 1 for every 3 jobs or finds, a quest, or 2 belts. Credits no longer buy them. */
+      await p.evaluate(() => { S.q4 = 5; save(); }); await tapTrainer(); t = await toy();
+      expect(t, /You have 0 practice battles left\. Another battle comes with 3 more jobs or finds, 2 more asteroid belts, or a finished quest\./, 'none left: what earns the next one');
+      ok(!/The practice deck|My own cards|Turn in/.test(t) && !(await p.locator('#buy').count()), 'none left: no Start, and credits do not buy a battle');
       await p.evaluate(() => batGo()); ok(await p.evaluate(() => !GMQBattleOwn.isOpen()), 'none left: no battle opens');
-      await p.click('#leave'); await p.evaluate(() => { S.q4 = 2; RATON.on = true; save(); }); await tapTrainer(); t = await toy();
-      expect(t, /You have 2 quarters: ½ of a credit\. You need 2 more quarters for 1 battle\./, '2 quarters: 2 more needed'); expect(t, /Catch a time wisp on Chronosia, or beat a band of mud rats on Voltara\./, 'mud rats named when they are switched on');
       await shot('8_none_left');
-      await p.click('#leave'); await p.evaluate(() => { S.q4 = 3; RATON.on = false; WISPON.on = false; save(); }); await tapTrainer(); t = await toy();
-      expect(t, /You have 3 quarters: ¾ of a credit\. You need 1 more quarter for 1 battle\./, '3 quarters: 1 more needed'); expect(t, /Ask your teacher how to earn practice credits\./, 'both switched off: ask the teacher');
-      await p.click('#leave'); await p.evaluate(() => { S.q4 = 5; WISPON.on = true; save(); }); await tapTrainer(); t = await toy();
-      expect(t, /You have 1¼ credits\./, '5 quarters: 1¼ credits'); expect(await p.locator('#buy').textContent(), /^Turn in 1 credit for 1 battle$/, 'the turn-in button');
-      await shot('9_credit');
-      await p.click('#buy'); expect(await p.locator('#buy').textContent(), /^Are you sure\? Tap again$/, 'the first tap asks first'); n = await bat(); ok(n.q4 === 5 && n.left === 0, 'asking changes nothing');
-      await p.click('#buy'); n = await bat(); ok(n.q4 === 1 && n.bought === 1 && n.left === 1, 'the second tap: 4 quarters for 1 battle: ' + JSON.stringify(n));
-      t = await toy(); expect(t, /You have 1 practice battle left\./, 'then: 1 left'); expect(t, /You turn in 1 credit for 1 battle\. You have ¼ credit left\./, 'then: what was turned in'); expect(t, /The practice deck My own cards/, 'then: Start');
-      ok(await p.evaluate(() => { const l = S.log[S.log.length - 1]; return l.what === 'Practice credits turned in' && l.result === '1 practice battle'; }), 'the turn-in is in the ship\'s log');
-      await shot('10_bought');
+      await p.click('#leave'); await p.evaluate(() => { S.log.push({ what: 'Fuel Calculation' }, { what: 'Energy Grid' }, { what: 'Fuel Calculation' }); save(); }); await tapTrainer(); t = await toy();
+      expect(t, /Another battle comes with 1 more job or find, 2 more asteroid belts, or a finished quest\./, 'two different jobs (one done twice): 1 more needed');
+      await p.click('#leave'); await p.evaluate(() => { S.secrets.push('wrench'); save(); }); await tapTrainer(); t = await toy();
+      expect(t, /You have 1 practice battle left\./, 'a find makes 3: 1 battle'); expect(t, /The practice deck My own cards/, 'then: Start');
+      await shot('9_earned');
       // ---- closed and opened again: the counts are kept
-      await p.reload(); await p.waitForTimeout(600); n = await bat(); ok(n.used === 3 && n.bought === 1 && n.left === 1 && n.q4 === 1, 'closed and opened again: the counts are kept: ' + JSON.stringify(n));
+      await p.click('#leave'); await p.reload(); await p.waitForTimeout(600); n = await bat(); ok(n.used === 3 && n.left === 1 && n.q4 === 5, 'closed and opened again: the counts are kept: ' + JSON.stringify(n));
       // ---- a battle left half-way can be finished with none left, and the count stays at 0
       await toLaunch(); await tapTrainer(); await openBattle(); await startNew(); await fr.locator('#bnew').click(); await closed();
       await p.evaluate(() => { S.bat.used = 4; save(); });      /* none left now, with a battle half-way (as if the last one had been spent) */
@@ -149,12 +142,12 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await openBattle(); await fr.locator('#stage').waitFor({ timeout: 15000 }); await finish(); await fr.locator('#goback').click(); await closed();
       n = await bat(); ok(n.used === 4 && n.left === 0 && !n.half, 'finished with none left: the count stays at 0, never below: ' + JSON.stringify(n));
       // ---- the game closed while the battle is open, in its first round: it opens again in the Launch Bay, and the battle waits to be finished
-      await p.evaluate(() => { S.bat.used = 3; S.bat.bought = 1; save(); }); await tapTrainer(); await openBattle(); await startNew(); await p.reload(); await p.waitForTimeout(600);
+      await p.evaluate(() => { S.bat.used = 3; save(); }); await tapTrainer(); await openBattle(); await startNew(); await p.reload(); await p.waitForTimeout(600);
       ok(await p.evaluate(() => !widget && !document.getElementById('gmqbattle') && S.mode === 'station' && S.room === 'launch'), 'closed with the battle open: the game opens again in the Launch Bay');
       await toLaunch(); await tapTrainer(); t = await toy(); expect(t, /You have 1 practice battle left\..*Your last battle is not finished\. It waits for you on round 1\. A battle counts when it ends\./, 'and the battle waits to be finished; nothing was counted');
       await p.click('#leave');
       // ---- an old save, without S.bat, opens with 3 left; Start again forgets a half-finished battle
-      await p.evaluate(() => { delete S.bat; save(); }); await p.reload(); await p.waitForTimeout(600); ok((await bat()).left === 3, 'an old save opens with 3 left');
+      await p.evaluate(() => { delete S.bat; save(); }); await p.reload(); await p.waitForTimeout(600); ok((await bat()).left === 4, 'an old save opens with 3, and the 1 it earned');
       ok(!!(await bat()).half, 'a battle half-way (the one left open above), before Start again');
       // [v106] Start again keeps the cards, the credits and the battle count; only the Teacher's "clear the cards too" (restart(true)) is a new cadet
       await p.evaluate(() => { S.bat = { used: 2, bought: 0 }; S.q4 = 3; save(); }); const nCards = await p.evaluate(() => S.cards.length);

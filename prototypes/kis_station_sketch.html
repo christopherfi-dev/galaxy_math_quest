@@ -822,7 +822,7 @@ function fit() { deskSet(); const c = document.querySelector('.console'); if (!c
 function fitSoon() { if (FIT.t) return; FIT.t = requestAnimationFrame(() => { FIT.t = 0; try { fit(); } catch (e) {} }); }
 function drawStatus() { setTimeout(drawMenu, 0); fitSoon();
   $('status').innerHTML = `<span class="chip${secCount() ? ' on' : ''}">Secrets ${secCount()} of ${TOTAL_SECRETS}</span>` +
-    `<span class="chip${S.parts.length ? ' on' : ''}">Parts ${S.parts.length} of 5</span><span class="chip${tasksDone() ? ' on' : ''}">Tasks ${tasksDone()} of 15</span>${S.v ? `<span class="chip on">Mission ${STEPS.filter(x => vDone(x[0])).length} of ${STEPS.length}</span>` : ''}<span class="chip${S.cards.length ? ' on' : ''}">Cards ${S.cards.length}</span>${S.market && S.market.log && S.market.log.length ? `<span class="chip on">Gems ${num(S.market.gems)}</span>` : ''}${S.q4 ? `<span class="chip on">Credits ${fmtQ(S.q4)}</span>` : ''}${S.c ? `<span class="chip${Object.keys(S.c.done).length ? ' on' : ''}">Chronosia ${Object.keys(CQ).filter(q => S.c.done[q]).length} of ${Object.keys(CQ).length}</span>` : ''}${S.xy ? `<span class="chip${xCount() ? ' on' : ''}">Xylophora ${xCount()} of 5</span>` : ''}${S.sd ? `<span class="chip${sCount() ? ' on' : ''}">Stardust ${sCount()} of 5</span>` : ''}${S.w && S.w.seen.length ? `<span class="chip${S.w.finds.length ? ' on' : ''}">Star seeds ${S.w.finds.length} of 20</span>` : ''}`;
+    `<span class="chip${S.parts.length ? ' on' : ''}">Parts ${S.parts.length} of 5</span><span class="chip${tasksDone() ? ' on' : ''}">Tasks ${tasksDone()} of 15</span>${S.v ? `<span class="chip on">Mission ${STEPS.filter(x => vDone(x[0])).length} of ${STEPS.length}</span>` : ''}<span class="chip${S.cards.length ? ' on' : ''}">Cards ${S.cards.length}</span><span class="chip on">Battles left ${batLeft()}</span>${S.market && S.market.log && S.market.log.length ? `<span class="chip on">Gems ${num(S.market.gems)}</span>` : ''}${S.q4 ? `<span class="chip on">Credits ${fmtQ(S.q4)}</span>` : ''}${S.c ? `<span class="chip${Object.keys(S.c.done).length ? ' on' : ''}">Chronosia ${Object.keys(CQ).filter(q => S.c.done[q]).length} of ${Object.keys(CQ).length}</span>` : ''}${S.xy ? `<span class="chip${xCount() ? ' on' : ''}">Xylophora ${xCount()} of 5</span>` : ''}${S.sd ? `<span class="chip${sCount() ? ' on' : ''}">Stardust ${sCount()} of 5</span>` : ''}${S.w && S.w.seen.length ? `<span class="chip${S.w.finds.length ? ' on' : ''}">Star seeds ${S.w.finds.length} of 20</span>` : ''}`;
   drawMission();
   $('partsbox').innerHTML = `<p class="shipline">Your ship's name: <b>${S.ship ? esc(S.ship) : 'none yet'}</b> <button class="btn quiet" type="button" data-shipname="1">${S.ship ? 'Change the name' : 'Name my ship'}</button></p><h3>Your ship: ${S.parts.length} of 5 parts fitted</h3><p class="note">Each part needs three tasks. Each task gives a card. ${REALON.on ? 'Purple tasks are done in real life, with your teacher.' : 'Every task is played here.'}</p>` +
     (S.parts.length ? `<div class="vmsg"><b>Voltara's message so far</b>${VMSG.slice(0, S.parts.length).map(m => `<p class="note">${m}</p>`).join('')}${S.parts.length < 5 ? '<p class="note"><i>Fit more parts to hear more.</i></p>' : ''}</div>` : '') +
@@ -1592,7 +1592,7 @@ async function netStart() { if (!/^https?:$/.test(location.protocol)) return; co
 function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); mine = sessionStorage.getItem(NETKEY) === r.name && (had < 0 || had >= (r.rev || 0)); } catch (e) {}      /* [server 0.3] keep this device's game only if it is at least as new as the server's */
   if (!mine) {                                                   /* this device may hold another cadet's game, or none. Take the server's, then start the page again with it. */
     return netFirst(r); }
-  NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
+  NET.on = true; NET.moved = false; NET.liveUsed = +r.live_used || 0; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); setTimeout(async () => { try { await liveResume(); } catch (e) {} if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
@@ -1607,7 +1607,7 @@ function netLogin(msg) { widget = { kind: 'login' };
     const r = await netCall({ action: 'join', class: $('lc').value, name, pin }); if (!r) { m.textContent = 'The server did not answer. Try again.'; return; } if (!r.ok) { m.textContent = r.error || 'That did not work.'; $('lp').value = ''; return; } netAdopt(r); };
   $('try').onclick = go; ['lc', 'ln', 'lp'].forEach(id => $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); $('lp').oninput = () => $('lp').value = $('lp').value.replace(/[^0-9]/g, '').slice(0, 4); }
 function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind === 'moved')) netMoved(); return; } clearTimeout(NET.tm); const send = async () => { $('netstate').textContent = 'saving…'; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); }); const r = await netCall({ action: 'save', state: S, rev: NET.rev, caps: ['rev', 'cards'] });
-    if (r && r.ok) { $('netstate').textContent = 'saved'; netRevSet(NET.name, r.rev); if (r.cards) { S.cards = r.cards; save(); drawCards(); if (typeof cardsSoon === 'function') cardsSoon(); } netShip(r.ship); netNews(r.news); }
+    if (r && r.ok) { $('netstate').textContent = 'saved'; netRevSet(NET.name, r.rev); if (r.live_used != null) NET.liveUsed = +r.live_used || 0; if (r.cards) { S.cards = r.cards; save(); drawCards(); if (typeof cardsSoon === 'function') cardsSoon(); } netShip(r.ship); netNews(r.news); }
     else if (r && r.status === 409 && r.moved) netMoved();
     else if (r && r.status === 409 && r.newer) { NET.on = false; netCall({ action: 'load' }).then(x => { if (x && x.ok) netTake(x, 'Your Commander changed your game.'); }); }
     else if (r && r.status === 401) { NET.on = false; $('netbar').hidden = true; netLogin('Please log in again.'); } else $('netstate').textContent = 'not saved yet: no connection'; };
@@ -4019,7 +4019,7 @@ const MARKET_HOST = { say: t => say(t), beep: (f, d, ty) => beep(f, d, ty), card
 const trLetters = list => list.map(n => 'Planet ' + n).join(list.length > 2 ? ', ' : ' and ').replace(/, ([^,]*)$/, ' and $1');
 function marketOpen() { if (!S.market) S.market = { seed: (S.seed >>> 0) || 1 }; if (S.trade && S.trade.log && S.trade.log.length && S.market.lastSeason === undefined) S.market.lastSeason = S.trade.best || S.trade.gems || 0;
   const before = worldsOpen(); widget = { kind: 'market' }; document.body.classList.add('market');
-  GMQTrade.open(MARKET_HOST, S.market, why => { widget = null; document.body.classList.remove('market'); closeToy(); save(); drawStatus(); drawWords(); const now = worldsOpen().filter(n => before.indexOf(n) < 0);
+  GMQTrade.open(MARKET_HOST, S.market, why => { if (why === 'finished') questEnd('Galactic Trade: supplies for Voltara', 'Buy and sell with gems, within a budget'); widget = null; document.body.classList.remove('market'); closeToy(); save(); drawStatus(); drawWords(); const now = worldsOpen().filter(n => before.indexOf(n) < 0);
     say((why === 'finished' ? 'Your work at the market is done.' : 'You leave the trade beacon. Come back when you are ready.') + (now.length ? ` You can land on ${trLetters(now)} now: you traded there. Tap small worlds. Or type: land on ${now[0]}.` : '')); }); }
 /* the small worlds a child may land on: the planets sold to in the market, the planets scanned in version 97's season (an old save keeps them), and any already landed on */
 function worldsOpen() { const t = S.trade || {}, v = S.market && S.market.log ? GMQTrade.visited(S.market) : [], seen = WORLD().seen; return Object.keys(TR).filter(n => v.indexOf(n) >= 0 || (t.scan || []).indexOf(n) >= 0 || seen.indexOf(n) >= 0); }
@@ -5012,18 +5012,57 @@ function cardsStart() { try { if (!S.packSeed) { S.packSeed = rnd(2147483646) + 
    and GMQBattleOwn.inProgress() says so. A battle left half-way can always be finished, even with none left (it was started while there was one).
    again: false, so the end of a battle offers no "Battle again": every battle starts here, where the screen says how many are left.
    The game never reads the battle's own save. It removes it only on Start again (restart), so a new cadet does not go on with the last cadet's battle. */
+/* [v112] HOW MANY BATTLES: the server's rule, copied as it is from engines/gmq-world/server/battle-count.js between the GMQ BATTLECOUNT lines
+   (checks/battle_count_wired_test.js checks the copy). [Source: Marc, 29 November, decision 5: after the first 3, "3 tasks or finds, or a quest, or 2 belts".]
+   Practice credits no longer buy battles (the server thread's pick, in Marc's list; credits still buy cards). With the server, live battles count too (NET.liveUsed). */
+/* ===== GMQ BATTLECOUNT: start ===== */
+/* [server 0.4] How many battles a cadet has: the same rule as the server's api/gmq-world-count.php, for the game to copy as it is.
+   [Source: Marc, 29 November 2026, decision 5.] The rule, in words: proposals/GMQ_Server_Names_Battles_v1_2026-11-29.md section 2.
+     battles left = 3 + earned - used;  earned = floor((jobs + finds) / 3) + quests + floor(belts / 2)
+   gmqBattleCount(S, liveUsed) -> { jobs, finds, quests, belts, earned, used_game, used_live, used, left, next }
+   liveUsed: live battles the server has counted (it sends live_used with every log in, load and save). checks/server_battle_count_check.js
+   compares this file with the server's on 5,000 games. */
+function gmqBattleCount(S, liveUsed) {
+  S = S && typeof S === 'object' ? S : {};
+  const jobs = new Set(), quests = new Set(), finds = new Set(), str = v => (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') ? String(v === true ? 1 : v === false ? '' : v) : null;
+  (Array.isArray(S.log) ? S.log : []).forEach(l => {
+    if (!l || typeof l !== 'object' || Array.isArray(l)) return; const w = (str(l.what) || '').trim();
+    if (!w || w === 'Practice credits turned in' || w === 'Practice battle' || w.indexOf('Ship part:') === 0) return;
+    (l.quest === true ? quests : jobs).add(w);
+  });
+  quests.forEach(w => jobs.delete(w));                                                    // a quest's own end never counts twice
+  const at = (o, k) => (o && typeof o === 'object' && !Array.isArray(o)) ? o[k] : undefined;
+  [['s', S.secrets], ['c', at(S.c, 'finds')], ['x', at(S.xy, 'finds')], ['d', at(S.sd, 'finds')], ['w', at(S.w, 'finds')]].forEach(([k, l]) => {
+    if (Array.isArray(l)) l.forEach(f => { const v = str(f); if (v) finds.add(k + ':' + v); }); });
+  let belts = 0; const pass = at(S.belt, 'pass');
+  if (pass && typeof pass === 'object') Object.values(pass).forEach(v => { const n = typeof v === 'number' ? v : (typeof v === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(v) ? Number(v) : NaN); if (!isNaN(n)) belts += Math.max(0, Math.trunc(n)); });
+  const jf = jobs.size + finds.size, earned = Math.floor(jf / 3) + quests.size + Math.floor(belts / 2);
+  const u = at(S.bat, 'used'), usedGame = typeof u === 'number' ? Math.max(0, Math.trunc(u)) : (typeof u === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(u) ? Math.max(0, Math.trunc(Number(u))) : 0);
+  const usedLive = Math.max(0, Math.trunc(Number(liveUsed) || 0)), a = 3 - jf % 3, b = 2 - belts % 2;
+  return { start: 3, jobs: jobs.size, finds: finds.size, quests: quests.size, belts, earned, used_game: usedGame, used_live: usedLive, used: usedGame + usedLive,
+    left: Math.max(0, 3 + earned - usedGame - usedLive),
+    next: `Another battle comes with ${a} more ${a === 1 ? 'job or find' : 'jobs or finds'}, ${b} more asteroid ${b === 1 ? 'belt' : 'belts'}, or a finished quest.` };
+}
+if (typeof module !== 'undefined') module.exports = { gmqBattleCount };
+/* ===== GMQ BATTLECOUNT: end ===== */
 const BAT_START = 3;      /* practice battles every cadet starts with */
 const BAT_COST = 4;       /* quarters (S.q4) turned in for 1 more battle: 1 whole practice credit */
 const BAT_KEY = 'gmq_battle_own_v1';      /* the battle's own save, removed on Start again only */
 let BATRUN = null;        /* the battle open now: { done: it has been counted } */
 function BAT() { if (!S.bat || typeof S.bat !== 'object') S.bat = { used: 0, bought: 0 }; return S.bat; }      /* an old save has none: BAT_START left */
-function batLeft() { const b = BAT(); return Math.max(0, BAT_START + (b.bought || 0) - (b.used || 0)); }
+function batLeft() { BAT(); return gmqBattleCount(S, NET.on ? NET.liveUsed || 0 : 0).left; }      /* [v112] the server's rule */
+const batNext = () => gmqBattleCount(S, NET.on ? NET.liveUsed || 0 : 0).next;
 function batHalf(deck) { try { if (typeof GMQBattleOwn === 'undefined') return null; if (deck === 'practice') return GMQBattleOwn.inProgress({ deck: 'practice' }); if (deck === 'own') return GMQBattleOwn.inProgress(); return GMQBattleOwn.inProgress() || GMQBattleOwn.inProgress({ deck: 'practice' }); } catch (e) { return null; } }      /* { round, rounds } or null. [v111] the own-cards battle and the practice-deck battle are saved apart: no deck asks for either */
+/* [v112] a quest's end in the log, once (the rule counts a quest by its words, so a second season or a game played again earns no more) */
+function questEnd(what, skill) { if (!S.log.some(l => l && l.what === what)) S.log.push({ what, quest: true, skill, result: 'done' }); }
+/* an older game: quests finished before 112 are counted too */
+function questsBefore() { const q = ['Voltara shines', 'Xylophora: the colony', 'Stardust: cleared for launch', 'Lengthar: the Chaos Guardian']; (S.log || []).forEach(l => { if (l && q.indexOf(l.what) >= 0) l.quest = true; });
+  if (S.c && S.c.gold) questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); if (S.market && S.market.step === 'done') questEnd('Galactic Trade: supplies for Voltara', 'Buy and sell with gems, within a budget'); }
 const batWords = n => `You have ${n} practice battle${n === 1 ? '' : 's'} left.`;
 /* a battle that ended counts once: by its seed (result.record.start.seed), or once for this opening if it has none. Never below 0 left. */
 function batEnded(r) { r = r || {}; const b = BAT(), id = r.record && r.record.start && r.record.start.seed ? r.record.start.seed : 0;
   if (id ? b.last === id : !BATRUN || BATRUN.done) return; if (id) b.last = id; if (BATRUN) BATRUN.done = true;
-  if ((b.used || 0) < BAT_START + (b.bought || 0)) b.used = (b.used || 0) + 1;
+  if (batLeft() > 0) b.used = (b.used || 0) + 1;      /* a battle started with one left and finished later counts, but never below 0 */
   const n = +r.rounds || 0; S.log.push({ what: 'Practice battle', skill: r.deck === 'practice' ? 'A battle with the practice deck' : 'A battle with your own cards', result: `${r.winner === 0 ? 'won' : r.winner === 1 ? 'lost' : 'nobody won'}, ${n} round${n === 1 ? '' : 's'}` }); save(); }
 /* the training screen, tapped (any of look, use, talk, open, push) */
 function batTap() { batPanel(); return 'The training screen lights up.'; }      /* [v112] awake from the start: the practice deck before any station task (Marc, 29 November, decision 4); own cards after the 15 tasks */
@@ -5042,8 +5081,7 @@ function batPanel(note) { const left = batLeft(), half = batHalf(), hOwn = batHa
   let h = `<p class="eyebrow">Launch Bay · training screen</p><h3>Practice battles</h3><p class="story">The station's training crew flies a practice ship against you. ${own ? 'Battle with the practice deck, the same 20 cards for everyone, or with your own cards.' : 'Battle with the practice deck: the same 20 cards for everyone.'}</p><p class="q">${batWords(left)}</p>`;
   if (half) h += `<p>Your last battle is not finished. It waits for you on round ${half.round}.${left > 0 ? ' A battle counts when it ends.' : ''}</p><div class="field">${hPr ? '<button class="btn" type="button" id="trypr">Finish my battle' + (hOwn ? ' (practice deck)' : '') + '</button>' : ''}${hOwn ? '<button class="btn" type="button" id="try">Finish my battle' + (hPr ? ' (my own cards)' : '') + '</button>' : ''}${out}</div>`;
   else if (left > 0) h += `<p class="note">A battle counts when it ends. If you leave in the middle, it waits for you.</p><div class="field"><button class="btn" type="button" id="trypr">The practice deck</button>${own ? '<button class="btn" type="button" id="try">My own cards</button>' : ''}${out}</div>${own ? '' : `<p class="note">Your own cards can battle here when all 15 station tasks are done. You have ${n15} task${n15 === 1 ? '' : 's'} left.</p>`}`;      /* [v111; Marc, 29 November: "a practice one with like 20 cards ... All engine parts are standard. They have the same card[s]"] */
-  else h += `<p>To get more battles, earn practice credits. 4 quarters make 1 whole credit. ${cost} ${BAT_COST > 4 ? 'give' : 'gives'} 1 battle.</p><p class="note">${batEarn()}</p>` +
-    (q4 >= BAT_COST ? `<p>You have ${fmtQ(q4)} ${qWord(q4)}.</p><div class="field"><button class="btn" type="button" id="buy">Turn in ${cost} for 1 battle</button>${out}</div>` : `<p>${batNeed(q4)}</p><div class="field">${out}</div>`);
+  else h += `<p>${esc(batNext())}</p><p class="note">A job is a task, a case or a puzzle solved anywhere. A find is a hidden thing found. A quest is a planet's big job, done to the end.</p><div class="field">${out}</div>`;      /* [v112] battles are earned (decision 5); credits no longer buy them */
   if (NET.on && !half) h += '<p class="story">Or battle a classmate, live, with the practice deck.</p><div class="field"><button class="btn" type="button" id="trylive">Battle a classmate</button></div>';      /* [v112] the battle room (liveRoom): only with the server */
   toy(h + `<div class="msg good" id="msg" role="status">${esc(note || '')}</div>`);
   $('leave').onclick = () => { closeToy(); say('You step back from the training screen.'); };
@@ -5649,7 +5687,7 @@ function logStep() { const w = widget, v = V(), first = !v.lost, pp = w.pp, on =
        "make today's plan" for ever, and the way out was easy to miss. The first morning both goals are met (after the Council's choice), the Council says so, in the
        story, and points to the ship. The plan table stays open. [Proposal] a card for it. */
     if (v.final && v.finalDay == null) v.finalDay = v.day;      /* a game saved before version 104: count from now */
-    const shine = !!(v.final && d.okP && d.okE && !v.shone); if (shine) { v.shone = v.day; S.log.push({ what: 'Voltara shines', skill: 'Both goals in one day', result: `${moodSay(d)}, tower ${num(w.actual)}` }); }
+    const shine = !!(v.final && d.okP && d.okE && !v.shone); if (shine) { v.shone = v.day; S.log.push({ what: 'Voltara shines', quest: true, skill: 'Both goals in one day', result: `${moodSay(d)}, tower ${num(w.actual)}` }); }
     closeToy(); save(); drawStatus(); if (shine) { chime(); card(undefined, 'For making Voltara shine.'); }
     say(`${head}${w.theft ? ' 240 went missing again.' : ''} ${shine ? 'The Council comes out to the tower. "Voltara shines. Our people are happy, and the tower is strong. We can make our own plans now. Other worlds need you, Commander." Your ship waits in the Landing Meadow. Fly on, or stay and plan another day. You earn a card.'
       : v.shone ? (d.okP && d.okE ? 'Voltara shines again. Your ship waits in the Landing Meadow. Or plan another day.' : 'The city needs a plan for today. Your ship waits in the Landing Meadow when you are ready.') : 'The city needs a plan for today.'}`); }; }
@@ -6137,7 +6175,7 @@ const cWin = q => typeof q.win === 'function' ? q.win() : q.win;
 function cOp(id) { const c = C(); if (!c.op) c.op = {}; if (!c.op[id]) c.op[id] = { tries: 0, nudges: 0 }; return c.op[id]; }
 function cOpNudge(id, who) { const o = cOp(id), l = CON[id]; if (o.nudges >= l.length) return `${who} has no more to tell you. The rest is yours to work out.`; o.nudges++; save(); return `${who} thinks. "${l[o.nudges - 1]}"`; }
 function cOpWin(id) { const c = C(), o = cOp(id), q = CQ[id]; c.done[id] = true; S.log.push({ what: `Chronosia: ${q.title}`, skill: q.skill, result: `solved on try ${o.tries}, with ${o.nudges} nudge${o.nudges === 1 ? '' : 's'}`, tries: o.tries, need: 1 }); closeToy(); save(); drawStatus(); chime(); card();
-  if (cAllDone() && !c.gold) { c.gold = true; card('gold'); save(); return say(`${cWin(q)} You earn a card. And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.`); } say(`${cWin(q)} You earn a card.`); }
+  if (cAllDone() && !c.gold) { c.gold = true; questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); card('gold'); save(); return say(`${cWin(q)} You earn a card. And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.`); } say(`${cWin(q)} You earn a card.`); }
 const cNo = t => { const m = $('msg'); m.className = 'msg bad'; m.textContent = t; beep(140, .2, 'square'); }, cNum = x => { x.oninput = () => { x.value = x.value.replace(/[^0-9]/g, ''); }; x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; };
 function startClocks(sel, note) { const c = C(); if (c.done.clocks) return; if (!c.cl) c.cl = {}; widget = { kind: 'cq', id: 'clocks', open: 1 }; const s0 = sel == null ? -1 : sel, cur = i => c.cl[i] ? `${c.cl[i][0]}:${String(c.cl[i][1]).padStart(2, '0')}` : CLK[i][0];
   toy(`<p class="eyebrow">Planet Chronosia · The Clock Tower</p><p class="mw"><b>Maths word: minute.</b> 60 minutes make one hour. 24 hours make one day.</p><h3>The board of eight clocks</h3>${CSTRETCH}<p class="q">The great clock will run when all eight small clocks tell a true time. Tap a clock to set it.</p><div class="clk8">${CLK.map((k, i) => `<button class="word${i === s0 ? ' on' : ''}" type="button" data-i="${i}" aria-label="Clock ${i + 1} shows ${cur(i)}"><span>Clock ${i + 1}</span><b>${cur(i)}</b></button>`).join('')}</div>${s0 >= 0 ? `<div class="field"><span class="note">Set clock ${s0 + 1} to</span><span class="tbox"><input id="ah" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="hour"><b>:</b><input id="am" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="minutes"></span><button class="btn" type="button" id="set">Set</button>${c.cl[s0] ? '<button class="btn quiet" type="button" id="undo">Put it back</button>' : ''}</div>` : ''}<div class="field"><button class="btn" type="button" id="try">Start the great clock</button><button class="btn quiet" type="button" id="leave">Step back</button></div><div class="msg" id="msg" role="status"></div>`);
@@ -6227,7 +6265,7 @@ function startStab() { const q = q7(); widget = { kind: 'stab' }; const box = (i
     q.tries++; const said = `You set the Stabilizer: ON at ${h12(on)}, OFF at ${h12(off)}. You throw the switch. Far off, the keeper lets the great clock go. Time runs forward.`;
     if (on === Q7[0] && off === Q7[1]) { const c = C(); c.done.quakes = true; S.log.push({ what: 'Chronosia: the seventh quake', skill: CQ.quakes.skill, result: `solved on try ${q.tries}, with ${q.nudges} nudge${q.nudges === 1 ? '' : 's'}`, tries: q.tries, need: 1 }); closeToy(); save(); drawStatus(); chime(); card();
       const end = `${said} At ${h12(on)} the ground begins to shake. The Stabilizer hums, and holds. ${Q7[1] - Q7[0]} long minutes. At ${h12(off)} the shaking stops, and you switch it off. The chain is broken. Far off, the great clock strikes, and the day turns at last. The Watcher cannot speak. You earn a card.`;
-      if (cAllDone() && !c.gold) { c.gold = true; card('gold'); save(); return say(end + ' And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.'); } return say(end); }
+      if (cAllDone() && !c.gold) { c.gold = true; questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); card('gold'); save(); return say(end + ' And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.'); } return say(end); }
     q.charge--; if (q.charge <= 0) q.cool = Date.now() + 60000; save(); closeToy();
     const what = on < Q7[0] ? 'The Stabilizer roars. But the ground is still. It burns out before the quake begins. Too early.' : on > Q7[0] ? 'The ground is already shaking when the Stabilizer comes on. Too late.' : off < Q7[1] ? 'The quake begins, and the Stabilizer holds it! But it switches off, and the ground is still shaking. Too soon.' : 'The quake begins, and the Stabilizer holds it! The shaking stops. But the Stabilizer runs on, and burns out. Too long.';
     say(`${said} ${what} The Watcher turns the Stabilizer's crank. Time winds back to 5:04, and the keeper holds the great clock again. ${q.charge > 0 ? `You may try again. Charges left: ${q.charge}.` : WISPON.on ? 'The Stabilizer is drained. A time wisp can recharge it. Catch one on the map.' : 'The Stabilizer is drained. It needs a minute to charge.'}`); }; }
@@ -6249,7 +6287,7 @@ function cqShow() { const w = widget, q = w.q || CQ[w.id], s = w.steps[w.i], art
     if (s.kind === 'time') return s.ans.some(t => t[0] === x && t[1] === y) ? right() : wrong('Not yet. ' + (s.hintAt ? s.hintAt(x, y) : s.hint));
     const ok = n => s.ans.indexOf(n) >= 0; if (x !== y && ok(x) && ok(y)) return right(); wrong((ok(x) || ok(y) ? 'One of those pages is right. ' : 'Not yet. ') + s.hint); }; }
 function cqDone() { const w = widget, c = C(), q = CQ[w.id], miss = c.miss[w.id] || 0; c.done[w.id] = true; delete c.prog[w.id]; S.log.push({ what: `Chronosia: ${q.title}`, skill: q.skill, result: miss ? `${miss} to fix` : 'No mistakes ✓' }); closeToy(); save(); drawStatus(); chime(); card();
-  if (cAllDone() && !c.gold) { c.gold = true; card('gold'); save(); return say(`${cWin(q)} You earn a card. And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.`); } say(`${cWin(q)} You earn a card.`); }
+  if (cAllDone() && !c.gold) { c.gold = true; questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); card('gold'); save(); return say(`${cWin(q)} You earn a card. And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.`); } say(`${cWin(q)} You earn a card.`); }
 
 /* ---- the places, seen from the side */
 const cTalk = n => () => { const c = C(), w = CWHO[n], fw = fWord('chrono', n.toLowerCase()); if (fw) return fw; return !c.done.match ? `${n} says: "I am the ${w.role}." ${w.likes}${n === 'Zara' ? ' "I believe each trip tears the sky. So each mission must have one leader, and no more." The others shrug.' : ''} "Help us plan our week. The list is on the round table."` : !c.done.plan ? `${n} says: "My missions are on pages ${w.pages[0]} and ${w.pages[1]}. ${CRULE[n]}"` : `${n} says: "A perfect week. Thank you, cadet."`; };
@@ -7130,7 +7168,7 @@ function xKey() { const c = XY(), pick = {}; widget = { kind: 'xkey' };
   $('leave').onclick = () => { closeToy(); say('You step back.'); };
   $('try').onclick = () => { const v = xNums(c.seed); if (new Set(XBK.map(o => pick[o])).size < 4) { $('msg').className = 'msg bad'; $('msg').textContent = 'Two kinds have the same colour. A key needs a different colour for each kind.'; return; }
     c.key = pick; c.done.key = true; const laid = XBK.reduce((a, o) => a + (c.roof[o] || []).length, 0), pan = XBK.reduce((a, o) => a + 2 * (c.fl[o][2] + c.fl[o][3]), 0); if (!c.gold) { c.gold = true; card('gold'); }
-    S.log.push({ what: 'Xylophora: the colony', skill: 'A map with a key', result: `${4 + (c.moreN || v.n)} buildings` }); closeToy(); save(); drawStatus(); chime();
+    S.log.push({ what: 'Xylophora: the colony', quest: true, skill: 'A map with a key', result: `${4 + (c.moreN || v.n)} buildings` }); closeToy(); save(); drawStatus(); chime();
     say(`The map is drawn. The colony of Xylophora stands: a Hospital, a Food Store, a Solar Factory and ${1 + (c.moreN || v.n)} Homes. Skin: ${v.S} squares found. Walls: ${pan} pieces.${c.waste ? ` Wasted: ${c.waste} pieces.` : ''} Leaves: ${laid} laid, ${xLeavesLeft() + c.bag} to spare. The Site Chief names you a Planetary Pioneer. You earn an epic card.`); }; }
 
 /* A side job in the Modular Meadows: equal parts [AERO 3.G.2, 3.NF.1]. And two secrets. */
@@ -7583,7 +7621,7 @@ function lTap(e) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left
   const near = lThings().filter(t => Math.abs(t.x - x) < .07 && y > .2).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
   if (near) return act(`${/^(look|use|talk)$/.test(draft) ? draft : near.tap || 'look'} ${near.words[0]}`);
   strayed(); PL.to = Math.max(.03, Math.min(.97, x)); PL.then = null; }
-function lWin(what, skill, k, text, rare) { const c = LEN(), t = c.tries[k] || 1, nd = c.nud[k] || 0; c.done[k] = true; S.log.push({ what: 'Lengthar: ' + what, skill, result: `solved on try ${t}, with ${nd} nudge${nd === 1 ? '' : 's'}`, tries: t, need: 1 }); closeToy(); save(); drawStatus(); drawWords(); chime(); card(rare ? 'gold' : undefined); say(text); }
+function lWin(what, skill, k, text, rare) { const c = LEN(), t = c.tries[k] || 1, nd = c.nud[k] || 0; c.done[k] = true; S.log.push(Object.assign({ what: 'Lengthar: ' + what, skill, result: `solved on try ${t}, with ${nd} nudge${nd === 1 ? '' : 's'}`, tries: t, need: 1 }, k === 'guard' ? { quest: true } : {})); closeToy(); save(); drawStatus(); drawWords(); chime(); card(rare ? 'gold' : undefined); say(text); }      /* [v112] the Chaos Guardian ends Lengthar's quest */
 
 /* ---- the ruler and the things to measure, drawn at true scale in the picture.  U picture units are one centimetre */
 const LU = 50;
@@ -7990,7 +8028,7 @@ function sChief() { const c = SD(), v = sNums(c.seed); c.toldC = sCKey(); c.hear
   return 'The Supply Chief says: "The stores are ready. Thank you, cadet."'; }
 function sMission() { const c = SD(), d = c.done; c.told = sMKey(); c.heardM = true; save(); setTimeout(drawMission, 0);
   if (d.launch) return 'Mission Control says: "The ship is on its way. We will tell you what it finds."';
-  if (d.chart && d.fuel && d.larder && d.eaten) { d.launch = true; if (!c.gold) { c.gold = true; card('gold'); } S.log.push({ what: 'Stardust: cleared for launch', skill: 'All four checks', result: 'done' }); save(); drawStatus(); chime(); return 'Mission Control says: "Rooms, fuel, food. All clear! Operation Stardust is go." The crew of four straps in. Far away, the strange signal beeps on. A new friend who needs help? A treasure? In one year they will know. You earn an epic card.'; }
+  if (d.chart && d.fuel && d.larder && d.eaten) { d.launch = true; if (!c.gold) { c.gold = true; card('gold'); } S.log.push({ what: 'Stardust: cleared for launch', quest: true, skill: 'All four checks', result: 'done' }); save(); drawStatus(); chime(); return 'Mission Control says: "Rooms, fuel, food. All clear! Operation Stardust is go." The crew of four straps in. Far away, the strange signal beeps on. A new friend who needs help? A treasure? In one year they will know. You earn an epic card.'; }
   if (!d.chart && !d.month) return 'Mission Control crackles on the screen: "Cadet! Good. This ship leaves at dawn, to follow a strange signal. But the sensors on board are dead. We cannot clear the ship until we know two things. How warm is each of the five rooms? Send us a chart. And what went wrong with the fuel on the last trip? The Central Computer has the record."';
   if (!d.chart) return 'Mission Control says: "We still need the chart of the five rooms. How warm is each one?"'; if (!d.fuel) return d.month ? 'Mission Control says: "The tanks, cadet. Every one to the top, and not a drop over. The pump is in the Engine Room."' : 'Mission Control says: "We still need to know what went wrong with the fuel on the last trip. The Central Computer has the record."';
   return 'Mission Control says: "The ship is healthy and the fuel is go. Now we wait for the Supply Chief. She is in Food Storage."'; }
@@ -8216,7 +8254,7 @@ setTimeout(() => { drawMenu(); fit(); }, 0);
 if (window.ResizeObserver) new ResizeObserver(() => { if (cv.clientWidth !== vw || cv.clientHeight !== vh) size(); }).observe(cv);
 size(); cam.x = P.x - vw / ts / 2; cam.y = P.y - vh / ts / 2;
 drawStatus(); drawBag(); drawCards();
-S.mode = S.mode || 'station'; S.holes = S.holes || []; S.skill = S.skill || {}; if (S.secrets.includes('stone') && !S.inv.includes('stone') && !S.inv.includes('lantern') && !(S.lant && S.lant.made)) S.inv.push('stone');      /* the lantern holds the glow stone now */ if (S.ship && rude(S.ship, true)) S.ship = ''; if (S.botName && rude(S.botName, true)) S.botName = ''; drawStars();
+S.mode = S.mode || 'station'; try { questsBefore(); } catch (e) {} S.holes = S.holes || []; S.skill = S.skill || {}; if (S.secrets.includes('stone') && !S.inv.includes('stone') && !S.inv.includes('lantern') && !(S.lant && S.lant.made)) S.inv.push('stone');      /* the lantern holds the glow stone now */ if (S.ship && rude(S.ship, true)) S.ship = ''; if (S.botName && rude(S.botName, true)) S.botName = ''; drawStars();
 if (S.tut == null) S.tut = 3;
 if (S.xy) { XM.px = S.xy.x; XM.py = S.xy.y; XM.cx = -1; if (S.mode === 'xylo') setTimeout(() => { if (!widget && S.mode === 'xylo' && xIntroDue()) xIntro(0); }, 400); }      /* a cadet who reloads before the arrival screens are done sees them again */
 if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len' && lIntroDue()) lIntro(0); }, 400);
