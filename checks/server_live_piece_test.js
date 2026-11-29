@@ -11,9 +11,9 @@
 //   4. the Desk lists the battles, with first names and the choices the computer made
 // Run: node checks/server_live_piece_test.js [folder for pictures]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
-const ROOT = path.resolve(__dirname, '..'), FILE = 'file://' + path.join(ROOT, 'docs', 'battle', 'own.html'), SHOTS = process.argv[2] || null;
+const ROOT = path.resolve(__dirname, '..'), FILE = 'file://' + (process.env.PIECE ? path.resolve(process.env.PIECE) : path.join(ROOT, 'docs', 'battle', 'own.html')), SHOTS = process.argv[2] || null;      /* PIECE=another own.html, CARDS=its card list: to try another version of the piece */
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gmqlivepiece-')), WEB = path.join(TMP, 'web'), DATA = path.join(TMP, 'data'), PORT = 9700 + Math.floor(Math.random() * 200);
-fs.cpSync(path.join(ROOT, 'engines', 'gmq-world', 'server'), WEB, { recursive: true }); fs.mkdirSync(DATA); fs.copyFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), path.join(WEB, 'api', 'cards.json'));
+fs.cpSync(path.join(ROOT, 'engines', 'gmq-world', 'server'), WEB, { recursive: true }); fs.mkdirSync(DATA); fs.copyFileSync(process.env.CARDS ? path.resolve(process.env.CARDS) : path.join(ROOT, 'docs', 'battle', 'cards.json'), path.join(WEB, 'api', 'cards.json'));
 const EXTRA = path.join(TMP, 'extra.json'); fs.writeFileSync(EXTRA, JSON.stringify({ live_seconds: 4 }));      /* 4 seconds a choice, so a timeout comes quickly */
 fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return array_merge(['data_dir' => ${JSON.stringify(DATA)}, 'ai' => ['provider' => '']], json_decode(file_get_contents(${JSON.stringify(EXTRA)}), true) ?: []);`);
 execFileSync('php', [path.join(WEB, 'tools', 'set-teacher-password.php'), 'orbit-teacher-77', DATA]);
@@ -96,7 +96,7 @@ const api = () => { let cookie = ''; return async body => { const r = await fetc
     ok(!!(A.over && B.over), 'the battle ends on both iPads', [A.over && A.over.result, B.over && B.over.result]);
     ok(A.over && B.over && A.over.winner === B.over.winner, 'both iPads report the same winner, by seat', A.over && [A.over.winner, B.over.winner]);
     ok(end1.status === 'over' && end1.result && end1.result.winner === (A.over && A.over.winner), 'the server compares the two reports and says the battle is over, with that winner', [end1.status, end1.result]);
-    ok(A.over && A.over.record && A.over.record.moves.length === end1.moves.length && end1.moves.every((m, i) => m.n === i), 'the record each iPad sends is the server\'s numbered list of moves, from 0', [A.over && A.over.record && A.over.record.moves.length, end1.moves.length]);
+    ok(A.over && A.over.record && A.over.record.moves.length === end1.moves.length && end1.moves.every((m, i) => m.n === i + end1.moves[0].n) && end1.moves[0].n <= 1, 'the record each iPad sends is the server\'s numbered list of moves, in order from the piece\'s first number', [A.over && A.over.record && A.over.record.moves.length, end1.moves.length]);
     ok(A.refused === 0 && B.refused === 0 && A.sent > 5 && B.sent > 5, 'the server refused no move the piece sent (the next number, from its own seat)', [A.sent, A.refused, B.sent, B.refused]);
     if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'server_live_end_ipad_sideways.png') });
     ok(!A.errs.length && !B.errs.length, 'no error on either page', A.errs.concat(B.errs));
