@@ -171,7 +171,7 @@ Say it, and put the steps on the board:
 - You cannot read a child's number on the Desk. The server keeps only a scrambled form of it.
 
 ### Ship names
-- **With game 112:** the game shows three names from the list, and "Show me three more". A tap paints the name. Nothing for you to approve.
+- **With game 112** [tested on a test copy of 112]: "Pick a name for your ship." Three big buttons with names from the list, "Show me three more", and "Later". A tap paints the name. Nothing for you to approve. It also opens from **My ship**.
 - **With game 111:** there is no picker. If a child types a name that is not on the list, the game says "The paint will not stick. Pick a kind name.", even for a kind name. Tell the children: "Ship names come later. You are Cadet [your name] for now."
 
 ---
