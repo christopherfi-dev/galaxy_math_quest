@@ -9,7 +9,7 @@ Everything here is **[Proposal]**. Nothing on your site changes until you upload
 
 - **A new folder on your site,** `/var/www/html/gmq-test`, in its own place under the web root. Nothing else on your site changes; it never touches your Math Skills engine or its settings. The class link on GitHub Pages does not change.
 - **Inside it:**
-  - the game, as `play.html` (version 110, the class link's copy of 29 November)
+  - the game, as `play.html` (its version is written on the folder's front page, `index.html`)
   - the Commander's Desk, as `teacher.html`
   - the server, in `api/`
 - **What you can try:**
