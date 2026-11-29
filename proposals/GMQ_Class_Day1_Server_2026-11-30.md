@@ -218,6 +218,7 @@ If steps 1 to 8 work, the battles are ready for your class.
 | "not saved yet: no connection" | The school wifi dropped. The game keeps trying. Do not close the page. |
 | A live battle stops, or one child leaves | The computer flies the away child's ship. No cards are at stake: it is the practice deck. It still uses one battle each. |
 | The battle room shows no classmates | Both children must be in the battle room at the same time. |
+| You brought back a child's older game, and the ship-name picker opens | The child picks a name, and the game is there. In game 112 the line "Your Commander changed your game." may not show on the screen then, so tell the child yourself. (Fixed in the next version.) |
 | The Desk has a red line | Read the words under it. Stop and tell the main thread. |
 | Anything else | **Fall back:** the children play the class link as usual. Computer battles work there for children who finished the station. |
 
