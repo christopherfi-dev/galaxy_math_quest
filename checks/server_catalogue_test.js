@@ -19,10 +19,10 @@ let n = 0; const u = () => 'm' + (++n) + 'abcdef';
   const srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 900));
   try {
     const T = client(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
-    await T({ action: 't_set', class: CODE, names: 'auto', board: true, battles: 'swap' });
+    await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', board: true, battles: 'swap' });
     ok((await client()({ action: 'health' })).card_list === 118, 'the server check counts the card list', (await client()({ action: 'health' })).card_list);
     const join = async (name, ship) => { const c = client(); await c({ action: 'join', class: CODE, name, pin: '4242' }); await c({ action: 'name', ship }); return c; };
-    const A = await join('Nova', 'Red Kite'), B = await join('Orbit', 'Blue Fox'), C = await join('Pixel', 'Sun Moth');
+    const A = await join('Nova', 'Calm Lark'), B = await join('Orbit', 'Kind Fox'), C = await join('Pixel', 'Wise Owl');
     const commonAtk = pick('attack', 'common')[0], rareDef = pick('defence', 'rare')[0], epicRep = pick('repair', 'epic')[0], part = LIST.parts[3], upg = LIST.upgrades[0];
     // Nova: by id; a common card the page says is epic; a ship part; an upgrade; one of the 6 old cards
     const novaCards = [{ id: commonAtk.id, r: 'gold', u: u() }, { id: rareDef.id, r: 'rare', u: u() }, { id: part.id, r: 'common', u: u() }, { id: upg.id, r: 'rare', u: u() }, { r: 'gold', n: 'Nebula Nova', u: u() }];
@@ -38,7 +38,7 @@ let n = 0; const u = () => 'm' + (++n) + 'abcdef';
     const k = (await T({ action: 't_class', class: CODE })).cadets.find(r => r.name === 'Nova').summary.card_kinds;
     ok(k.common === 1 && k.rare === 1 && k.epic === 1 && k.part === 1 && k.upgrade === 1, 'the teacher sees kinds from the list: the common card the page called epic counts as common', k);
     // decks and stakes
-    const riv = await B({ action: 'rivals' }); const nova = riv.rivals.find(r => r.name === 'Red Kite');
+    const riv = await B({ action: 'rivals' }); const nova = riv.rivals.find(r => r.name === 'Calm Lark');
     ok(nova && nova.deck === 3, "Nova's deck holds 3 cards: two battle cards and the upgrade, not the ship part or the old card", nova);
     for (let i = 0; i < 12; i++) { const st = await B({ action: 'battle_start', rival: nova.rival, kind: 'challenge' });
       if (!st.ok) { ok(false, 'a challenge starts', st.status + ' ' + st.error); break; }
@@ -51,10 +51,10 @@ let n = 0; const u = () => 'm' + (++n) + 'abcdef';
     await T({ action: 't_set', class: CODE, battles: 'swap' });
     const st2 = await B({ action: 'battle_start', rival: nova.rival, kind: 'challenge' }); await B({ action: 'battle_accept', battle: st2.battle }); await B({ action: 'battle_end', battle: st2.battle, result: 'lost' });
     const nb = (await A({ action: 'load' })).state.cards.find(c => c.u === st2.you.stake.u);
-    ok(nb && nb.unseen === 1 && /^Your deck won it from Blue Fox in a challenge\.$/.test(nb.why), 'a card won by a deck while its owner was away arrives with why, and unseen', nb);
+    ok(nb && nb.unseen === 1 && /^Your deck won it from Kind Fox in a challenge\.$/.test(nb.why), 'a card won by a deck while its owner was away arrives with why, and unseen', nb);
     const st3 = await B({ action: 'battle_start', rival: nova.rival, kind: 'challenge' }); ok(st3.ok, 'a second challenge starts (Nova now has two cards to put up)', st3.error);
     if (st3.ok) { await B({ action: 'battle_accept', battle: st3.battle }); const e3 = await B({ action: 'battle_end', battle: st3.battle, result: 'won' }); const got = (e3.cards || []).find(c => c.u === st3.rival.stake.u);
-      ok(got && got.unseen === 1 && /^Won from Red Kite's deck in a challenge\.$/.test(got.why), 'a card won arrives with why it came, and unseen', got); }
+      ok(got && got.unseen === 1 && /^Won from Calm Lark's deck in a challenge\.$/.test(got.why), 'a card won arrives with why it came, and unseen', got); }
     // the test starter pack
     ok((await C({ action: 'test_starter' })).status === 403, 'the test starter pack is refused until the teacher turns on the test page');
     await T({ action: 't_set', class: CODE, test_tools: true });

@@ -27,7 +27,7 @@ const api = () => { let c = ''; return async body => { const r = await fetch(URL
   if (wired.bad.length) { for (const t of bad) console.log('  PROBLEM', t); console.log('RESULT: FAIL'); process.exit(1); }
   const srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 900)); const b = await chromium.launch();
   try {
-    const T = api(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code; await T({ action: 't_set', class: CODE, names: 'auto', battles: 'swap' });
+    const T = api(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code; await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', battles: 'swap' });
     const dev = async (w, h) => { const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/40[1349]|Failed to load resource/.test(m.text())) errs.push(m.text()); });
       await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-flyin', 'gmq-rats'].forEach(k => localStorage.setItem(k, 'off')); localStorage.setItem('gmq-words', 'open'); } catch (e) {} });
       await p.goto(URL + '/play.html'); await p.waitForTimeout(900); return p; };
@@ -76,23 +76,23 @@ const api = () => { let c = ''; return async body => { const r = await fetch(URL
     await T({ action: 't_restore', class: CODE, id: 'nova', n }); await push(A); await A.waitForTimeout(1500); a = await st(A);
     ok(a.secrets.includes('star') && a.on, 'a copy brought back reaches the open iPad', a.secrets);
     // ---- 6. a classmate's challenge
-    await A.evaluate(() => { netCall({ action: 'name', ship: 'Red Kite' }); netCall({ action: 'deck', open: true }); }); await A.waitForTimeout(600);
-    const O = api(); await O({ action: 'join', class: CODE, name: 'Orbit', pin: '2468' }); await O({ action: 'name', ship: 'Blue Fox' });
+    await A.evaluate(() => { netCall({ action: 'name', ship: 'Calm Lark' }); netCall({ action: 'deck', open: true }); }); await A.waitForTimeout(600);
+    const O = api(); await O({ action: 'join', class: CODE, name: 'Orbit', pin: '2468' }); await O({ action: 'name', ship: 'Kind Fox' });
     await O({ action: 'save', state: { mode: 'station', cards: [{ r: 'rare', n: 'Void Vortex', u: 'orbitcard1' }, { r: 'gold', n: 'Nebula Nova', u: 'orbitcard2' }] }, rev: 0, caps: ['rev', 'cards'] });
-    const nova = (await O({ action: 'rivals' })).rivals.find(r => r.name === 'Red Kite'); ok(!!nova, 'Nova\'s deck can be battled');
+    const nova = (await O({ action: 'rivals' })).rivals.find(r => r.name === 'Calm Lark'); ok(!!nova, 'Nova\'s deck can be battled');
     let ch = await O({ action: 'battle_start', rival: nova.rival, kind: 'challenge' }); await O({ action: 'battle_accept', battle: ch.battle }); await O({ action: 'battle_end', battle: ch.battle, result: 'won' });
     const lost = ch.rival.stake.u; await push(A); await A.waitForTimeout(500); a = await st(A);
     ok(!a.cards.includes(lost), 'the card that left in the challenge leaves Nova\'s book on the iPad', [lost, a.cards]);
-    const s1 = await said(A); ok(/Blue Fox challenged your deck and won\./.test(s1), 'the news is said in the log', s1.slice(-300));
-    await push(A); ok(((await said(A)).match(/Blue Fox challenged your deck and won\./g) || []).length === 1, 'and said once only');
+    const s1 = await said(A); ok(/Kind Fox challenged your deck and won\./.test(s1), 'the news is said in the log', s1.slice(-300));
+    await push(A); ok(((await said(A)).match(/Kind Fox challenged your deck and won\./g) || []).length === 1, 'and said once only');
     await A.evaluate(() => { S.cards.forEach(c => { delete c.unseen; }); save(); window.GMQ_NO_CARDPOP = false; });       /* every card so far has been seen; the card pop-up on (the play tests turn it off) */
     ch = await O({ action: 'battle_start', rival: nova.rival, kind: 'challenge' });
     if (ch.ok) { await O({ action: 'battle_end', battle: (await O({ action: 'battle_accept', battle: ch.battle }), ch.battle), result: 'lost' }); await push(A); await A.waitForTimeout(500);
       if (await A.evaluate(() => typeof cardsSoon === 'function' && typeof GMQCards !== 'undefined')) {      /* version 102 and later: the card pop-up */
         await A.waitForFunction(() => GMQCards.isOpen(), null, { timeout: 8000 }).catch(() => {});
-        const pop = await A.evaluate(() => GMQCards.isOpen() ? document.body.innerText : ''); ok(/Your deck won it from Blue Fox in a challenge\./.test(pop), 'the card won pops up by itself, with why it came', pop.slice(0, 200));
+        const pop = await A.evaluate(() => GMQCards.isOpen() ? document.body.innerText : ''); ok(/Your deck won it from Kind Fox in a challenge\./.test(pop), 'the card won pops up by itself, with why it came', pop.slice(0, 200));
         await A.screenshot({ path: path.join(SHOTS, 'server_wiring_card_won_ipad.png') }); }
-      const got = await A.evaluate(u => S.cards.find(c => c.u === u), ch.you.stake.u); ok(got && got.unseen === 1 && /Your deck won it from Blue Fox/.test(got.why || ''), 'a card won by Nova\'s deck arrives in the book, with why and unseen', got); }
+      const got = await A.evaluate(u => S.cards.find(c => c.u === u), ch.you.stake.u); ok(got && got.unseen === 1 && /Your deck won it from Kind Fox/.test(got.why || ''), 'a card won by Nova\'s deck arrives in the book, with why and unseen', got); }
     else ok(false, 'a second challenge starts', ch.error);
     ok(((await T({ action: 't_class', class: CODE })).cadets.find(c => c.name === 'Nova') || {}).summary.cards === (await st(A)).cards.length, 'the iPad\'s book and the server\'s agree');
     // ---- 9. the first log-in keeps this iPad's game (wiring note 1g)

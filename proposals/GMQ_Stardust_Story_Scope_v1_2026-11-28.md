@@ -3,7 +3,7 @@
 **Date:** 28 November 2026. **For:** Marc. **From:** the Stardust story thread. **Nothing here is built.**
 **Builds on:** `GMQ_Stardust_Story_v1_2026-11-28.md` (the story and the 16 rooms). Where the two disagree, this note is newer.
 **Reviewed:** the whole note once (15 findings, fixed); then section 5, the secret trails, once (16 findings, fixed). The last fixes were not re-read.
-**Frozen since 28 November** [Source: the main thread, for Marc, who is painting the rooms]: the 4 × 4 map, every way out (which wall, sealed or open), and each room's fixed furniture as listed in `GMQ_Stardust_Prompts_v1_2026-11-28.md` are now fixed, because Marc has painted them. Words, jobs, numbers, secrets, clues, characters, cards and anything carried or changed (cut-outs) stay free. Anything in this note that is not in a room's painted furniture is a cut-out: the light switch and glow stars (Living Quarters), the duty wheel behind the right-hand picture frame and the crew photo in the left-hand frame (Entry Hall), the loose wall panel (Galley), the floor hatch of the nook (Hangar), the seed tray with its small lamp and timer (Greenhouse), the speaking pipe's mouthpiece (Engine Room). A change to the frozen parts goes to the main thread first, with the reason: it means Marc repaints that room.
+**Frozen since 28 November** [Source: the main thread, for Marc, who is painting the rooms]: the 4 × 4 map, every way out (which wall, sealed or open), and each room's fixed furniture as listed in `GMQ_Stardust_Prompts_v1_2026-11-28.md` are now fixed, because Marc has painted them. Words, jobs, numbers, secrets, clues, characters, cards and anything carried or changed (cut-outs) stay free. Anything in this note that is not in a room's painted furniture is a cut-out: the light switch and glow stars (Living Quarters), the duty wheel behind the right-hand picture frame and the crew photo in the left-hand frame (Entry Hall), the loose wall panel (Galley), the floor hatch of the nook (Hangar), the seed tray with its small lamp and timer (Greenhouse), the speaking pipe's mouthpiece (Engine Room), the light switches (Living Quarters, Hangar), the glow-paint arrows and Teo's handprint (Hangar), the wheel tracks (Entry Hall), the chalk tally marks (Engine Room), the Handbook on its crate (Docking Bay). A change to the frozen parts goes to the main thread first, with the reason: it means Marc repaints that room.
 Everything is **[Proposal]** unless it says [Source] or [Conflict]. Every number in this note is an example; the builder sets and checks the real ones.
 
 ---
@@ -79,7 +79,7 @@ The station runs on **backup power** until job J4 is fixed (first note, 2a.7): d
 
 | # | Job | Room | Skill | Need, meaning, consequence | Finished example first |
 |---|---|---|---|---|---|
-| J1 | **The Station Handbook** (new; section 3) | Entry Hall, then carried | step 1 | The station's training book. Each chapter is offered just before the job that uses it. → Each check passed earns a quarter credit and a stamp [Source: no lock, quarter credits, 29 November]. Wrong: a new question, and why. | each chapter's worked page |
+| J1 | **The Station Handbook** (new; section 3) | Docking Bay (on the welcome crate by the station door), then carried | step 1 | The station's training book. Each chapter is offered just before the job that uses it. → Each check passed earns a quarter credit and a stamp [Source: no lock, quarter credits, 29 November]. Wrong: a new question, and why. | each chapter's worked page |
 | J2 | **The visitors' book** (new) | Docking Bay | step 2 and 3: tally the ships that visited each month; make a picture graph with a key (a stamp for a set number of visits) | Mission Control, by radio: "We were only told the supply ship was 'delayed'. In which month did the visits stop?" The child uses the log at the front of the book (the notes tucked in the back are secrets, and not needed). → Mission Control: "That's when our pilot first said 'delayed'. We'll ask every ship on that route what happened there." Wrong graph: "Ships still came that month. Look again." | Handbook chapter 2 (seeds planted) |
 | J3 | **The shuttle's log** (job 2 of the first note; on the Hangar's backup screen) | Hangar | step 4: two bar graphs together | the day the shuttle was pulled; the first leg of the course | the bike chart (Common Room) |
 
@@ -115,7 +115,7 @@ The station runs on **backup power** until job J4 is fixed (first note, 2a.7): d
 | J14 | **The plants** (watering) | Greenhouse, Water Room | litres; two steps | the beds recover | as today |
 | J15 | **The crew's scoreboard** (new) | Common Room | step 4: picture graph with a key | The crew kept a picture graph of their card games, one star for a set number of wins. The Chief: "Who won more games, me or Teo? By how many?" → Right, and she laughs and offers a game of cards at the table (your battle rules; decision 12 of the first note). Wrong: "Ha! Count again." | Handbook chapter 2 |
 
-**In all: 15.** On the main road: J1, J2, J3, J4, J5, J6, J7, J8, J9, J12, J13 (11). Also needed for the full story but not for launch: J10, J11 (decision 3). Side: J14, J15. The station has 15 [Source].
+**In all: 15.** On the main road: J2, J3, J4, J5, J6, J7, J8, J9, J12, J13 (10). J1, the Handbook, is always there, but its checks are a choice. Also needed for the full story but not for launch: J10, J11 (decision 3). Side: J14, J15. The station has 15 [Source].
 
 **Finding the Chief** sits between phases B and C, as in the first note: power back, the door opens, the first-aid kit.
 
@@ -123,7 +123,7 @@ The station runs on **backup power** until job J4 is fixed (first note, 2a.7): d
 
 You said the 2023 food was "a bit too long" [Source, 16 November]. Fifteen jobs is three or four lessons. **What keeps it short:**
 - The new jobs are **small**: J2, J5, J6, J7, J10, J15 each take a few minutes, like the station's tasks.
-- The big ones stay big: J3, J4, J9, J12, J13 (these are the five that would give a card, section 4).
+- The big ones stay big: J3, J4, J9, J12, J13 (these five give a card, section 4).
 - **A smaller version** (decision 3): J10 and J11 wait for a later part of the galaxy. That leaves 13.
 
 ---
@@ -134,7 +134,9 @@ You said the 2023 food was "a bit too long" [Source, 16 November]. Fifteen jobs 
 
 **The story reason:** Tally Station's training book, the one every new crew member reads. Its cover says: "Charts are how this station talks. Learn to read them." A line inside says why: once, a misread chart flooded the Greenhouse.
 
-**Why a child reads it:** each chapter is **offered just before the job that uses it.** Mission Control, by radio: "The Handbook has a page on charts like this. Want to read it first?" The child can say yes or no. Each check passed earns **a quarter credit**, as on Chronosia, and a stamp on the child's Station Pass.
+**Where it is:** on the welcome crate by the station door, in the Docking Bay, so the child has it before the first job.
+
+**The worked page is always shown; only the check is a choice.** Just before each job that uses a kind of chart, the Handbook opens at that chapter's worked page, read aloud: the finished example comes first for every child [your rule: see the idea before you do it]. Then Mission Control, by radio: "There's a check on this page. Want to try it?" The child can say yes or no. Each check passed earns **a quarter credit**, as on Chronosia, and a stamp on the child's Station Pass.
 
 **What the Handbook is:** a book the child carries in the bag, read in the picture. **Five short chapters**, one for each kind of chart. Each has:
 1. **A worked page:** a finished chart about something on the station that no job asks about, read aloud, with the answer explained.
@@ -161,7 +163,7 @@ You said the 2023 food was "a bit too long" [Source, 16 November]. Fifteen jobs 
 
 ## 4. Cards: slower, as you asked
 
-**Your direction** [Source, 28 November]: cards "for like the major tasks", and "an upgrade to a ship part when they finish all of Stardust". It **would replace** section 6 of the first note (13 cards), once you choose.
+**Your direction** [Source, 28 November]: cards "for like the major tasks", and "an upgrade to a ship part when they finish all of Stardust". It **replaces** section 6 of the first note (13 cards).
 
 | Option | Cards from Stardust | Feel |
 |---|---|---|
@@ -169,7 +171,7 @@ You said the 2023 food was "a bit too long" [Source, 16 November]. Fifteen jobs 
 | A | 3, one for each phase finished; and the upgrade | slower than your words: a card marks a part of the story, not a task |
 | C | 1 at the end, and the upgrade | slowest; a long wait for children who love cards |
 
-**Today's gold card at lift-off** [Source: the Stardust guide, section 5] would go in A and B, because the upgrade replaces it. Keeping it as well is a choice (decision 4).
+**Today's gold card at lift-off** [Source: the Stardust guide, section 5] goes: the upgrade takes its place [Source: Marc, 29 November].
 
 **Decided** [Source: Marc, 29 November]: **B: a card for each big job, plus a ship upgrade. No gold card at lift-off.**
 
@@ -177,7 +179,7 @@ You said the 2023 food was "a bit too long" [Source, 16 November]. Fifteen jobs 
 
 **So, in all, Stardust gives** (with my pick): 5 cards for the big jobs, 1 epic card for the explorer who finishes the long trail, and the ship upgrade.
 
-**The ship upgrade** [Proposal, from your idea]: at the end, the Chief gives the cadet **a long-range fuel tank** from the station's stores. It is fitted to the cadet's own ship **while it waits in the Docking Bay**, before the *Stardust* leaves. It answers the story's own problem: the cadet's ship was "built for short hops" (first note, 2a.10). After the rescue, it can fly far. **Decided** [Source: Marc, 29 November, "ship upgrades last"]: **the long-range tank upgrades the Engine, and the upgrade lasts.** What it does in the battle is the battle thread's, under your rules.
+**The ship upgrade** [Proposal, from your idea]: at the end, the Chief gives the cadet **a long-range fuel tank** from the station's stores. It is fitted to the cadet's own ship **while it waits in the Docking Bay**, before the *Stardust* leaves. It answers the story's own problem: the cadet's ship was "built for short hops" (first note, 2a.10). After the rescue, it can fly far. **Decided** [Source: Marc, 29 November]: **a ship upgrade lasts.** **Still a [Proposal]:** that the long-range tank upgrades the **Engine** (item 20 of `GMQ_Waiting_On_Marc_2026-11-29.md`, not yet answered). What it does in the battle is the battle thread's, under your rules.
 
 ---
 
@@ -215,12 +217,12 @@ You said the 2023 food was "a bit too long" [Source, 16 November]. Fifteen jobs 
  Engine Room tally wall -> the pilot's note -> the Voltara page -> tell the Chief -> tell Mission Control
 
  THE COOK'S TIN (a small pair)                            ends: a crew story from the Chief
- the duty wheel behind the Entry Hall's right-hand frame -> the cocoa tin on the Galley cupboard
+ the duty wheel behind the Entry Hall's right-hand frame -> the cocoa tin on the Galley's high shelf of tins
 ```
 
 **Every sound in a trail is also shown in words** ("a faint beep… beep…"), because class iPads may be muted.
 
-**1. The birthday hunt** (the long one; it ends with the epic card)
+**1. The birthday hunt** (a way in, 7 links and the end; 6 secrets; it ends with the epic card)
 
 **Why it is there:** Nok's birthday is next week. Before the shuttle left, the other three made her a **treasure hunt**: clues around the station, leading to her presents. Listener Ravi wrote the clues; he loves puzzles. He also hid something of his own with the presents: his recording of the **first** signal, before it changed, with a note. The crew expected to be back in six days, in time for the birthday. They told Nok the exercise bike was broken, so she would not see a film that gives the hunt away.
 
@@ -241,7 +243,7 @@ You said the 2023 food was "a bit too long" [Source, 16 November]. Fifteen jobs 
 - **Children who skip the trail are not left out of the story.** The rescue chapter tells every child what the picture shows. The trail lets explorers find it out first, and they get the epic card.
 - **The epic card:** which card it is belongs to you and the cards thread.
 
-**2. Mop's trail** (5 links; it ends with a friend, and the child made "honorary crew")
+**2. Mop's trail** (5 links and another way in; 5 secrets; it ends with a friend, and the child made "honorary crew")
 
 Mop is the station's small round cleaning robot. He has no arms: he bumps things and sucks small things up. He was sweeping the Listening Room when the lights failed (the Chief heard him bump her door, then roll away), and he fled to the warm Fuel Store, where his battery ran down.
 
@@ -254,7 +256,7 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 | 4 | Fuel Store | finds Mop in the dark gap behind the drums; puts in the battery | **Mop leads the child to the Listening Room and bumps the Observatory door** (a clue for a stuck child), then follows them | Mop fits where hands don't |
 | 5 | Water Room | takes Mop to the drain: he sucks up something shiny, a station badge | the badge (carry it) | **give it to the Chief:** she pins it on: "Honorary crew of Tally Station." The child's picture is added to the crew photo in the Entry Hall's left-hand frame, there every time they pass. |
 
-**3. The crew's game** (5 links; it ends with a game of cards)
+**3. The crew's game** (5 links; 4 secrets; it ends with a game of cards)
 
 | Link | Where | What the child does | Small payoff | Points to |
 |---|---|---|---|---|
@@ -264,7 +266,7 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 | 4 | Listening Room | Ravi's card in the dark space under the desk (carry it) | Ravi's note: "Our game isn't finished. Three seats are waiting." | the Common Room's card table |
 | 5 | Common Room | puts the three cards on the table, one at each empty seat | the scoreboard lights up (job J15); then **the Chief offers a game of cards** (your battle rules) | the cards go with the child, to give back to the crew in the rescue |
 
-**4. The pull** (5 links; it ends with the pull marked on the child's space map)
+**4. The pull** (5 links; 3 secrets; it ends with the pull marked on the child's space map)
 
 | Link | Where | What the child does | Small payoff | Points to |
 |---|---|---|---|---|
@@ -274,14 +276,14 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 | 4 | the Chief (once free) | shows her the two notes | a new fact: "Ravi said the pull and the signal come from the same place. Nobody believed him." | tell Mission Control |
 | 5 | Mission Control (by radio, or the Control Room screen) | tells them | "Then the pull has been there for years. It isn't chasing ships. It's waiting." A shaded zone appears on the child's space map: a thread for the rescue chapter. | — |
 
-**5. The cook's tin** (a small pair)
+**5. The cook's tin** (a small pair; 2 secrets)
 
 | Link | Where | What the child does | Small payoff | Points to |
 |---|---|---|---|---|
-| 1 | Entry Hall | swings open the picture frame on the right wall: behind it, the crew's duty wheel of chores | today's cook: Nok; "Cook's treat tin: top of the Galley cupboard" | the Galley |
-| 2 | Galley | the cocoa tin on top of the tall cupboard; give it to the Chief once she is free | she has eaten dried peas for two days. She makes cocoa, and tells one story about each of the crew. | — |
+| 1 | Entry Hall | swings open the picture frame on the right wall: behind it, the crew's duty wheel of chores | today's cook: Nok; "Cook's treat tin: high shelf of tins, Galley" | the Galley |
+| 2 | Galley | the cocoa tin, at the back of the high shelf of tins by the left wall; give it to the Chief once she is free | she has eaten dried peas for two days. She makes cocoa, and tells one story about each of the crew. | — |
 
-### 5c. Dark and light (decided 29 November: A1 with B and C)
+### 5b. Dark and light (decided 29 November: A1 with B and C)
 
 **Decided** [Source: Marc, 29 November, the painted rooms thread's options]: **A1**, the game darkens a room until its power is back, except round its lamps and round the cadet, so things far from a lamp show only when the cadet walks near; **B**, some things show **only in the light**; **C**, some things show **only in the dark**.
 
@@ -299,10 +301,13 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 **Rules:**
 - **Light-only things come after the power is back**, so they sit on trails that end late anyway (the pull needs the Chief; Mop's tracks are only a second way in).
 - **A dark-only thing is never lost.** The Living Quarters and the Hangar each get a **light switch** (a cut-out), so a child can make the room dark again after the power is back. The Hangar's arrows only help: Teo's card can be found without them.
-- **Nothing on the main road is light-only or dark-only.**
+- **Nothing on the main road is light-only or dark-only, or hidden by A1.** Before the power is back, every main-road thing (the Handbook, the visitors' book, the five thermometers and the shuttle's log screen) stands inside a lamp's light, and a task's close-up in the picture is never darkened.
+- **The power board (J5) never dims a room's lights.** Turning a room down turns down its machines, not its lamps, so no light-only secret is lost.
+- **The three dark gaps** (behind the drums, under the bed, under the desk) **stay dark after the power is back:** they are gaps no lamp reaches. The cadet must still walk close to see in.
+- **Glow paint must be charged by bright light,** as real glow paint is. So the dark-only things show only after the main lights have been on, then switched off. Before the power is back the emergency lamps are too dim to charge them: nothing glows yet.
 - **Rooms with no dark or light secret** still darken under A1 until the power is back, as all rooms do.
 
-### 5b. Every other secret's payoff
+### 5c. Every other secret's payoff
 
 | Secret | Where | Its payoff |
 |---|---|---|
@@ -328,11 +333,11 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 | B4 Engine Room | (a thermometer) | the tally wall (pull); **the speaking pipe** (hunt) |
 | C1 Water Room | J14 (fill the can) | the badge in the drain |
 | C2 Galley | J8 what the crew ate | the cocoa (tin); **the wall-panel star map** (hunt) |
-| C3 Entry Hall | J1 the Handbook | the key card; **the duty wheel**; **the wheel tracks** (light-only) |
+| C3 Entry Hall | — | the key card; **the duty wheel**; **the wheel tracks** (light-only) |
 | C4 Fuel Store | J12 the pump | the robot |
 | D1 Sick Bay | (the first-aid kit) | Ravi's notebook; **Mop's height mark** |
 | D2 Food Storage | J7 sorting, J9 packing | the seeds |
-| D3 Docking Bay | J2 the visitors' book (arrival) | the pilot's note; **the Voltara page** |
+| D3 Docking Bay | J1 the Handbook (on arrival), J2 the visitors' book | the pilot's note; **the Voltara page** |
 | D4 Hangar | J3 shuttle log, J12 tanks, launch | Teo's card; **the stowaway nook** |
 
 **15 jobs and 25 secrets in 16 rooms, in four trails and a pair.** The station: 15 and 18 in 9. (The trail for each secret is in section 5.)
@@ -341,7 +346,7 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 
 ## 7. Decisions for you, shortest first
 
-**Decided on 29 November** [Source: Marc]: 1 (no lock; quarter credits), 3 (15 jobs), 4 (B, no gold card), 5 (the Engine, lasting), and the food job as written with the trip out 6 months. 8 stays open: keep the guess "the same rate" for now. The rest wait.
+**Decided on 29 November** [Source: Marc]: 1 (no lock; quarter credits), 3 (15 jobs), 4 (B, no gold card), the upgrade lasts (5: which part is still open), and the food job as written with the trip out 6 months. 8 stays open: keep the guess "the same rate" for now. The rest wait.
 
 | # | Decision | Choices | My pick |
 |---|---|---|---|
@@ -349,7 +354,7 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 | 2 | One line graph to read (beyond Grade 3) | keep (J10) · drop | **keep**, read only: your 2023 had line graphs [Source] |
 | 3 | How many jobs | 15 · 13 | **Decided: 15** |
 | 4 | Cards | B · A · C | **Decided: B, a card for each big job and a ship upgrade; no gold card** |
-| 5 | The ship upgrade | Engine · Navigation | **Decided: the Engine, lasting** |
+| 5 | The ship upgrade | Engine · Navigation | **Decided: it lasts.** My pick for the part: **the Engine** (open: item 20 of the waiting list) |
 | 6 | The crew's cards | the child keeps them · they are carried back to the crew | **carried back**: no extra cards |
 | 7 | Secrets | 25, in trails · 16 (the first note) · 32 (two a room) | **25 in trails** |
 | 8 | "The seven rate" | "the same rate" (my guess) · something else | please say |
@@ -366,7 +371,7 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 ## 8. What could prove this wrong
 
 - **Fifteen jobs may be too long** for Stardust, whatever their size. Watch how many children reach phase C in two lessons.
-- **The Handbook may feel like school, not a game.** If children skip the worked pages and guess at the checks, the gate only slows them. Watch the try counts in the Teacher's log.
+- **The Handbook may feel like school, not a game.** If children guess at the checks to collect quarter credits, the credits reward guessing. Watch the try counts in the Teacher's log.
 - **Five cards may feel stingy** to children who loved the station's fifteen. The upgrade must feel big when it comes.
 - **Measuring on a screen** (J11) is not the same as with a real ruler. AERO means real measuring. A real-life step may be better.
 - **The visitors' book (J2) is the first job a child meets.** If it is too hard, the start goes badly. It should be the easiest job on the station.

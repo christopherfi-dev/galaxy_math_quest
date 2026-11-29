@@ -220,7 +220,7 @@ Five rooms have a thermometer and a safe-range sign, as now [Source: Living Quar
 - **Its job:** where the crew cooks and eats together.
 - **Things:** the table with four places (three cleared, one cup left out); the food chart on the wall; a nearly empty fridge.
 - **Task or clue:** job 3, what the crew ate [Source: your Level 4]. **Clue before then:** the fridge. No fresh food is left.
-- **Secret:** on top of a high cupboard, a tin of cocoa with a label: "For the crew's big night." **Take it, and give it to the Chief** once she is free. She has eaten dried peas for two days. She makes cocoa, and tells the child one thing she has not said before: "Before the supply ship stopped coming, its pilot said something kept pulling at it. I think it's the same pull that took the shuttle." (A thread for the rescue chapter; it matches the note in the visitors' book.)
+- **Secret:** at the back of the high shelf of tins, a tin of cocoa with a label: "For the crew's big night." **Take it, and give it to the Chief** once she is free. She has eaten dried peas for two days. She makes cocoa, and tells the child one thing she has not said before: "Before the supply ship stopped coming, its pilot said something kept pulling at it. I think it's the same pull that took the shuttle." (A thread for the rescue chapter; it matches the note in the visitors' book.)
 - **Doors:** north to the Living Quarters; west to the Water Room; east to the Entry Hall; south to Food Storage.
 
 **C3. Entry Hall**

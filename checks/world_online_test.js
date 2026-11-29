@@ -35,8 +35,8 @@ let tcookie = ''; const teacher = async body => { const r = await fetch(URL + '/
     await login(A, 'Mia', '4821'); let st = await A.evaluate(() => ({ on: NET.on, name: $('netname').textContent, bar: !$('netbar').hidden, mode: S.mode, cards: S.cards.length }));
     ok(st.on && st.name === 'Mia' && st.bar && st.mode === 'intro' && st.cards === 0, 'a new cadet is logged in with a fresh game', st);
     await A.evaluate(() => { skipIntro(); S.secrets.push('wrench'); S.inv.push('wrench'); }); await A.waitForTimeout(300);
-    // a ship name waits for the teacher
-    ok(/You ask for the name Star Comet\. Your Commander will look at it/.test(await say(A, 'name ship star comet')), 'a new ship name waits for the Commander', await last(A)); ok((await A.evaluate(() => S.ship)) === '', 'the name is not on the hull yet');
+    // [server 0.4] a ship name from the list is painted at once (the game's picker comes later; today's game types it)
+    ok(/You paint the name on the hull: Swift Comet/.test(await say(A, 'name ship swift comet')), 'a ship name from the list is painted at once', await last(A)); ok((await A.evaluate(() => S.ship)) === 'Swift Comet', 'the name is on the hull');
     ok(/paint will not stick|Kind words/.test(await say(A, 'name ship sh it')), 'a rude ship name is refused');
     // a real-life task, with the code the server holds
     await A.evaluate(() => startSlip('calib')); await A.waitForTimeout(200); await A.fill('#ans', '111'); await A.click('#try'); await A.waitForTimeout(600); ok(/not the code/.test(await A.textContent('#msg')), 'a wrong code is refused by the server'); ok(!(await A.evaluate(() => S.done.calib)), 'a wrong code passes nothing');
@@ -50,11 +50,10 @@ let tcookie = ''; const teacher = async body => { const r = await fetch(URL + '/
     // ---- device 2: the same cadet
     const B = await open(390, 760); await login(B, 'Mia', '0000'); ok(/not the secret number/.test(await B.textContent('#msg')), 'a wrong secret number is refused on a second device');
     await login(B, 'mia', '4821'); st = await B.evaluate(() => ({ on: NET.on, mode: S.mode, wrench: S.secrets.includes('wrench'), calib: !!S.done.calib, cards: S.cards.length, ship: S.ship }));
-    ok(st.on && st.mode === 'station' && st.wrench && st.calib && st.cards >= 1 && st.ship === '', 'the second device gets the same game', st);
-    // the teacher approves the name; it reaches both devices at their next save
-    const cls = await teacher({ action: 't_class', class: CODE }); ok(cls.cadets.length === 1 && cls.cadets[0].ship.wants === 'Star Comet' && cls.cadets[0].summary.tasks === 1 && cls.cadets[0].codes_ok.includes('calib'), 'the teacher sees the cadet, the waiting name and the passed code', cls.cadets[0]);
-    await teacher({ action: 't_name', class: CODE, id: 'mia', ok: true }); await saved(B); ok((await B.evaluate(() => S.ship)) === 'Star Comet' && /Your Commander said yes/.test(await last(B)), 'the approved name is painted on the ship', await last(B));
-    await B.reload(); await B.waitForTimeout(900); st = await B.evaluate(() => ({ on: NET.on, ship: S.ship, login: !!(widget && widget.kind === 'login') })); ok(st.on && !st.login && st.ship === 'Star Comet', 'after a reload the cadet is still logged in, with the game', st);
+    ok(st.on && st.mode === 'station' && st.wrench && st.calib && st.cards >= 1 && st.ship === 'Swift Comet', 'the second device gets the same game, with the ship name', st);
+    // the teacher sees the ship name; nothing waits for approval
+    const cls = await teacher({ action: 't_class', class: CODE }); ok(cls.cadets.length === 1 && cls.cadets[0].ship.name === 'Swift Comet' && cls.cadets[0].summary.tasks === 1 && cls.cadets[0].codes_ok.includes('calib'), 'the teacher sees the cadet, the ship name and the passed code', cls.cadets[0]);
+    await B.reload(); await B.waitForTimeout(900); st = await B.evaluate(() => ({ on: NET.on, ship: S.ship, login: !!(widget && widget.kind === 'login') })); ok(st.on && !st.login && st.ship === 'Swift Comet', 'after a reload the cadet is still logged in, with the game', st);
     // logging out clears the device for the next child
     await B.click('#netout'); await B.waitForTimeout(1200); st = await B.evaluate(() => ({ login: !!(widget && widget.kind === 'login'), on: NET.on, local: localStorage.getItem(KEY), ship: S.ship, secrets: S.secrets.length })); ok(st.login && !st.on && st.ship === '' && st.secrets === 0, 'after log out the device holds nobody\'s game', st);
     await login(B, 'Tao', '1357'); st = await B.evaluate(() => ({ on: NET.on, name: $('netname').textContent, secrets: S.secrets.length })); ok(st.on && st.name === 'Tao' && st.secrets === 0, 'another child gets their own fresh game on that device', st);

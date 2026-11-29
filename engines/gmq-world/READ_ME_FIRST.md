@@ -15,7 +15,7 @@ Everything here is **[Proposal]**. Nothing on your site changes until you upload
 - **What you can try:**
   - a cadet's game kept on the server, and opened on any device
   - real-life task codes checked by the server
-  - ship names that wait for you
+  - ship names picked from a list of about 3,600 kind space names (nothing for you to approve)
   - the server check
   - clearing a game, and bringing back an older copy
 - **What you can try on a test page only:** the class card board, and battles against a classmate's deck (step 9). The game has no buttons for them yet. The main thread adds those later.
@@ -61,7 +61,20 @@ sudo chmod 770 /var/www/gmq-test-data
 ```
 
 - **Why outside:** anything inside `/var/www/html` can be opened from the web. Saved games hold cadets' names.
-- **`www-data`** is the web server's user on Ubuntu and Debian. On AlmaLinux, Rocky or CentOS it is usually `apache`. If you are not sure, try `www-data`. Step 5 tells you if it is wrong.
+- **`www-data`** is the web server's user on Ubuntu and Debian. With **nginx** it is often `nginx` (it was on your server, 29 November). With Apache on AlmaLinux, Rocky or CentOS it is usually `apache`. If you are not sure, try `www-data`. Step 5 tells you if it is wrong.
+
+### If your web server is nginx [from your install, 29 November]
+
+- **nginx never reads `.htaccess` files.** So the saved games must be outside the web folder, as step 3 does. The server check in step 5 tests this from the web.
+- **Turn on compression.** The game is about 1.6 MB. Without compression it took over 10 seconds on your iPad; with it, about 600 KB. In your site's nginx settings, inside the `server { ... }` block:
+  ```
+  gzip on;
+  gzip_types application/javascript application/json text/css;
+  charset utf-8;
+  ```
+  - `charset utf-8;` makes symbols such as `×` and `½` show right. The game names it itself from version 111; the line does no harm.
+- **After any change:** `sudo nginx -t` (it must say "syntax is ok"), then `sudo systemctl reload nginx`.
+- Look first, then change: keep a copy of the settings file before you edit it.
 
 ## Step 4. The one settings file
 
@@ -90,7 +103,7 @@ Every line should have a green tick. Under each red or orange line, the page say
 
 | If it says | It means |
 |---|---|
-| The server cannot write saved games | Step 3's owner is wrong. Try `apache` instead of `www-data`. |
+| The server cannot write saved games | Step 3's owner is wrong. Try `nginx` or `apache` instead of `www-data`. |
 | Anyone can read the saved games from the web | `data_dir` is not set: the two slashes are still there (step 4). Do not let anyone play yet. |
 | The server did not answer | PHP is not running in that folder, or it is older than 7.4. |
 | This page is not on https | Use the `https://` address of your site. |
@@ -118,7 +131,8 @@ Try each of these. Note what works.
    - The iPad says "Your game is open on another iPad", and stops saving. So its older game cannot spoil the newer one.
    - Press **Bring it here**. The game comes to the iPad, with what you did on the phone.
    - Now the phone says the same, as soon as you do something on it.
-3. **A ship name waits for you.** On the iPad, type `name ship Comet`. On the Desk, press Refresh, then Approve. Do something on the iPad: it says "The name Comet is painted on your hull."
+3. **A ship name from the list.** [Your decision, 29 November: no typed names; names from a generator.] On the iPad, type `name ship Swift Comet`. It is on the list, so it is painted at once: "You paint the name on the hull: Swift Comet." On the Desk, press Refresh: the name is there, with nothing to approve.
+   - A name that is not on the list (try `name ship Comet`) is refused. For now the game says "The paint will not stick". Once the main thread wires in the picker, the game shows three names from the list instead, with "Show me three more". The test page in step 9 has the picker already.
 4. **A second cadet.** On the phone, press **Log out** (it works with the box showing). Log in as **Orbit**, with another 4-digit number. Orbit starts a new game. Play a little. On the Desk, press Refresh: both cadets show.
 5. **A copy to bring back.**
    - On the Desk, press "Clear game" for Orbit. Then press "Older copies", then "Bring this back".
@@ -131,12 +145,11 @@ Try each of these. Note what works.
 This uses a test page, `cards-test.html`, made for trying cards between classmates before the game has its own buttons. **Made-up cadets only.**
 
 1. On the Desk, in your Test class, set:
-   - Ship names: **accept kind names at once**
    - Class card board: **on**
    - Battles: **challenge: winner takes both** (or the other challenge rule, to try it)
    - Test page for cards and battles: **on**
    - then press **Save these settings**
-2. On the iPad, open `.../gmq-test/cards-test.html`. Log in as **Nova**. Type a ship name. Press **Take a starter pack**: 15 cards. Tick **Classmates may battle my deck**.
+2. On the iPad, open `.../gmq-test/cards-test.html`. Log in as **Nova**. Pick a ship name from the three offered (or press **Show me three more**). Press **Take a starter pack**: 15 cards. Tick **Classmates may battle my deck**.
 3. On the phone, do the same as **Orbit**.
 4. On the iPad, under "Battle a classmate's deck", press **Challenge** beside Orbit's ship. The battle opens over the whole screen, on both cards at stake. Press **Back out** once (nothing moves). Then press **Challenge** again, and **I agree: start the battle**.
 5. Play the battle. The computer flies Orbit's own deck. At the end, the card moves.

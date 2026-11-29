@@ -13,12 +13,13 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     ok(fs.existsSync(ZIP), 'the zip is built'); fs.mkdirSync(ENG, { recursive: true });
     const list = execFileSync('unzip', ['-Z1', ZIP]).toString().split('\n').filter(Boolean);
     ok(!list.some(f => /config\.php$|\/data\/|\.log$|teacher\.json|salt\.txt/.test(f)), 'the zip holds no settings file and no saved games', list);
-    ok(['gmq-test/play.html', 'gmq-test/teacher.html', 'gmq-test/index.html', 'gmq-test/READ_ME_FIRST.md', 'gmq-test/api/gmq-world-api.php', 'gmq-test/api/gmq-world-cards.php', 'gmq-test/api/config.sample.php', 'gmq-test/api/constraints/gmq-world.txt', 'gmq-test/api/gmq-world-cardlist.php', 'gmq-test/api/cards.json', 'gmq-test/cards-test.html', 'gmq-test/battle-piece.js'].every(f => list.includes(f)), 'the zip holds every file the steps name', list);
+    ok(['gmq-test/play.html', 'gmq-test/teacher.html', 'gmq-test/index.html', 'gmq-test/READ_ME_FIRST.md', 'gmq-test/api/gmq-world-api.php', 'gmq-test/api/gmq-world-cards.php', 'gmq-test/api/config.sample.php', 'gmq-test/api/constraints/gmq-world.txt', 'gmq-test/api/gmq-world-cardlist.php', 'gmq-test/api/gmq-world-shipnames.php', 'gmq-test/api/shipnames.json', 'gmq-test/api/cards.json', 'gmq-test/cards-test.html', 'gmq-test/battle-piece.js'].every(f => list.includes(f)), 'the zip holds every file the steps name', list);
     // the zip carries copies of other threads' files; an old copy would be uploaded without anyone knowing
     const inZip = f => execFileSync('unzip', ['-p', ZIP, f], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1');
     const piece = execFileSync('sh', [path.join(ROOT, 'engines', 'gmq-world', 'battle_piece.sh'), path.join(ROOT, 'docs', 'battle', 'own.html')], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1');
     const fresh = [['gmq-test/play.html', fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'latin1'), 'the class link (docs/index.html)'], ['gmq-test/api/cards.json', fs.readFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), 'latin1'), 'the card list (docs/battle/cards.json)'],
-      ['gmq-test/battle-piece.js', piece, 'the battle piece (docs/battle/own.html)'], ['gmq-test/api/gmq-world-api.php', fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', 'api', 'gmq-world-api.php'), 'latin1'), 'the server']];
+      ['gmq-test/battle-piece.js', piece, 'the battle piece (docs/battle/own.html)'], ['gmq-test/api/gmq-world-api.php', fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', 'api', 'gmq-world-api.php'), 'latin1'), 'the server']]
+      .concat(['api/gmq-world-cards.php', 'api/gmq-world-cardlist.php', 'api/gmq-world-shipnames.php', 'api/shipnames.json', 'teacher.html', 'cards-test.html'].map(f => ['gmq-test/' + f, fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', f), 'latin1'), 'the server file ' + f]));
     for (const [f, want, what] of fresh) ok(inZip(f) === want, `the zip carries the newest copy of ${what}: if not, run sh engines/gmq-world/build_test_folder.sh`);
     const all = execFileSync('unzip', ['-p', ZIP], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1'); ok(!/sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE/.test(all), 'no key of any kind is in the zip');
     // step 2
@@ -68,10 +69,9 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     await ipad.click('#try'); await ipad.waitForTimeout(2000);
     ok(await ipad.evaluate(() => S.secrets.includes('fruit') && !(widget && widget.kind === 'moved')), 'step 8.2: "Bring it here" brings the game to the iPad, with what was done on the phone');
     await act(phone); ok(await phone.evaluate(() => widget && widget.kind === 'moved'), 'step 8.2: now the phone says the same, as soon as something is done on it');
-    const asked = await say(ipad, 'name ship Comet'); ok(/Comet/.test(asked) && /Commander/.test(asked), 'step 8.3: the name waits for the Commander', asked);
-    await p.click('#refresh'); await p.waitForTimeout(800); await p.click('button[data-a="yes"]'); await p.waitForTimeout(800);
-    await act(ipad); const hull = await ipad.evaluate(() => ({ ship: S.ship, said: lines.map(l => l.text || '').join(' | ') }));
-    ok(hull.ship === 'Comet' && /The name Comet is painted on your hull/.test(hull.said), 'step 8.3: Approve, then a move on the iPad: the name is on the hull', hull.ship);
+    const painted = await say(ipad, 'name ship swift comet'); ok(/You paint the name on the hull: Swift Comet/.test(painted) && await ipad.evaluate(() => S.ship === 'Swift Comet'), 'step 8.3 [server 0.4]: a ship name from the list is painted at once, with nothing to approve', painted);
+    await p.click('#refresh'); await p.waitForTimeout(800); ok(/Swift Comet/.test(await p.textContent('#cadets')) && !(await p.$('button[data-a="yes"]')), 'step 8.3: the Desk shows the ship name, with no Approve button');
+    const off = await ipad.evaluate(() => netCall({ action: 'name', ship: 'Comet' })); ok(off.status === 'refused' && off.offers.length === 3, 'step 8.3: a name that is not on the list is refused, and the server offers three from it', off);
     await phone.click('#netout'); await phone.waitForTimeout(1500); await login(phone, 'Orbit', '8642');
     ok(await phone.evaluate(() => NET.on && NET.name === 'Orbit' && !S.secrets.length), 'step 8.4: on the phone, Log out (from the box), then log in as Orbit: a new game');
     await phone.evaluate(() => { skipIntro(); S.secrets.push('moon'); }); await act(phone);
@@ -88,7 +88,7 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     for (let i = 0; i < 5; i++) await login(ipad, 'Nova', '0000');
     await login(ipad, 'Nova', '1357'); const lockMsg = await ipad.textContent('#msg'); ok(/Too many wrong tries/.test(lockMsg), 'step 8.6: five wrong numbers lock Nova: even the right number is refused', lockMsg);
     await p.click('button[data-a="number"][data-id="nova"]'); await p.waitForTimeout(900); await login(ipad, 'Nova', '2468');
-    ok(await ipad.evaluate(() => NET.on && S.secrets.includes('fruit') && S.ship === 'Comet'), 'step 8.6: "New secret number" on the Desk lets Nova in again, with the game');
+    ok(await ipad.evaluate(() => NET.on && S.secrets.includes('fruit') && S.ship === 'Swift Comet'), 'step 8.6: "New secret number" on the Desk lets Nova in again, with the game');
     const data = fs.readdirSync(DATA); ok(data.includes('students') && data.includes('sessions') && data.includes('teacher.json'), 'the saved games, log ins and the teacher password are all in the data folder', data);
     ok(!fs.existsSync(path.join(api, 'data')), 'nothing was saved inside the web folder');
   } finally { if (b) await b.close(); if (srv) srv.kill(); fs.rmSync(TMP, { recursive: true, force: true }); }
