@@ -258,3 +258,13 @@ Both from the new chat, with "clear, separate coloured stripes, like a flag". Pi
 - **Every prompt now says, in words, that nothing may block a way out** ("no wall, no fence, no river, no bushes across a way out"), because Gemini closed ways out in two of three tests. The river screens (row C) put the river low across the picture with a strip of plain bank below it, so the side paths run along the bank at about 60%.
 
 **The prompt book is written:** `proposals/GMQ_Chronosia_Prompts_v1_2026-11-29.md`, 42 pictures in 4 sittings, made by `checks/rooms_chronosia_promptbook.py` from one table. CT2 and CT3 are kept as the start of Tower Square and the Cave Mouth, each with one "Try again" line (sitting 1, first).
+
+---
+
+## 13. Step 5 begun: walking in the first screen (29 November)
+
+**Try it:** https://christopherfi-dev.github.io/galaxy_math_quest/rooms/?world=chronosia (the same rooms piece as Tally Station's test page, with `?world=chronosia`). Pictures: `walk_landing_*.webp`.
+- **Marc's CT1 is the Landing Field,** with its walk map (the open grass from 50% down; the burrow's mound blocked), tap areas (the burrow, the chalk rings, the trees, the sky, the two paths) and the outdoor size rule (12% at the back, 27% at the front; checked).
+- **The sky moves:** striped clouds, leaves rising under the side trees, and a bird now and then, sometimes backwards (the same things as `chronosia.html`; the builder merges the two pieces).
+- **Not yet:** the other screens. CT2 and CT3 close the ways out the links need, so they wait for their redos (sitting 1). Then Tower Square and the Cave Mouth join the Landing Field with their real ways out, and the Tower's inside with the Keeper.
+- **Checks:** `node checks/rooms_test.js` (all passed): the Landing Field's walk map, the size rule, tapping the burrow, the sky's life, no errors, and every Tally Station check as before.
