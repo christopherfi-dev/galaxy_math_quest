@@ -750,7 +750,7 @@ function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]
 /* ---------- a live battle between two children (Marc, 29 November: "practice against each other") ----------
    The server keeps one numbered list of moves. Both iPads start the same battle (the second one turned round) and apply the same list, so both stay the same.
    A move: { n, round, seat, kind: 'card' | 'choice', value } or { n, round, seat, timeout: true } (time is up: the computer makes that one choice, from the battle's own dice).
-   n is the move's place in the list, from 0, as the server numbers it: the next move's n is the number of moves so far.
+   n counts from 0, as the server does (agreed with the server thread, 29 November): a move's n is how many moves came before it.
    Seats are the server's (0 invited, 1 accepted); sides are this iPad's (0 is always this child). */
 function seatOf(S,side){return (S.ord||[0,1])[0]===side?0:1;}
 function sideOf(S,seat){return (S.ord||[0,1])[seat];}

@@ -174,6 +174,22 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     ok(await p.evaluate(() => GMQRooms.state.darkOpt === 'a2' && GMQRooms.state.showC === false), 'the switches are remembered after reopening');
     await p.close();
   }
+  // Chronosia's first screen (?world=chronosia): the outdoor size rule, walking, the sky's life
+  {
+    const p = await browser.newPage({ viewport: { width: 1180, height: 745 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(URL + '?world=chronosia&seed=3'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => GMQRooms.WORLD === 'chrono' && GMQRooms.state.room === 'landing'), 'Chronosia: starts on the Landing Field');
+    const sizes = await p.evaluate(() => { const R = GMQRooms.ROOMS.landing, d = R.depth, h = y => d.hBack + (d.hFront - d.hBack) * (y - d.yBack) / (d.yFront - d.yBack); return [h(562) / 1125, h(990) / 1125]; });
+    ok(Math.abs(sizes[0] - 0.12) < 0.005 && Math.abs(sizes[1] - 0.27) < 0.005, `Chronosia: the cadet is 12% tall at the back and 27% at the front (${(sizes[0] * 100).toFixed(1)}%, ${(sizes[1] * 100).toFixed(1)}%)`);
+    const b = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return [r.left, r.top, r.width / 2000]; });
+    await p.mouse.click(b[0] + 1600 * b[2], b[1] + 750 * b[2]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 15000 });
+    ok(/burrow/.test(await p.textContent('#say')), 'Chronosia: tapping the burrow walks there and says what it is');
+    ok(!(await p.isVisible('#tests')), 'Chronosia: the dark switches are hidden (it is afternoon)');
+    await p.waitForTimeout(4000);
+    ok(await p.evaluate(() => [...document.querySelectorAll('[data-room="landing"] svg path')].length > 0), 'Chronosia: the sky has its moving things');
+    ok(errs.length === 0, 'Chronosia: no errors');
+    await p.close();
+  }
   // a 2x screen picks the big pictures
   {
     const ctx = await browser.newContext({ viewport: { width: 1180, height: 745 }, deviceScaleFactor: 2 });

@@ -99,7 +99,7 @@ The battle itself runs on both iPads at once (lockstep). The server never plays 
 
 ### The battle
 
-- **A move:** `{ n, round, seat, kind: 'card' | 'choice', value }`. Moves are numbered from 1, as the battle piece counts them.
+- **A move:** `{ n, round, seat, kind: 'card' | 'choice', value }`. Moves are numbered from the battle piece's first number, 0 or 1. The server takes it from the first step an iPad reports or sends, and keeps it for that battle. (The piece and the server once changed their count at the same moment; now either works.)
   - The server takes move n only from that seat, only when n is next, and only if the other iPad does not say it is the other seat's turn.
   - A move sent twice is refused.
 - **The clock:** 60 seconds from the first report that step n is waited on. Then the server writes `{ n, round, seat, timeout: true }`, and both iPads let the computer make that one choice. Both iPads do it at the same step, because the computer rolls dice (the battle thread's point).

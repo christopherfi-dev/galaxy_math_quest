@@ -23,9 +23,9 @@ const game = jobs => ({ mode: 'station', done: {}, cards: [], secrets: [], log: 
   try {
     const T = api(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
     const kid = async name => { const c = api(); const j = await c({ action: 'join', class: CODE, name, pin: '2468' }); await c({ action: 'save', state: game(30), rev: j.rev, caps: ['rev'] }); return c; };
-    async function meet(a, b) {   // the battle room: a invites b, b says yes
+    async function meet(a, b, bName) {   // the battle room: a invites b (by name: others may still be in the room), b says yes
       await a({ action: 'room', here: true }); await b({ action: 'room', here: true });
-      const other = (await a({ action: 'room' })).here[0]; const inv = await a({ action: 'invite', to: other.id });
+      const other = (await a({ action: 'room' })).here.find(h => h.cadet === 'Cadet ' + bName); const inv = await a({ action: 'invite', to: other.id });
       const ro = await b({ action: 'room' }); const yes = await b({ action: 'invite_answer', id: ro.invites[0].id, yes: true });
       return yes.battle.id;
     }
@@ -67,7 +67,7 @@ const game = jobs => ({ mode: 'station', done: {}, cards: [], secrets: [], log: 
     // ---------- 1. a whole battle through the real server ----------
     {
       const N = await kid('Nova'), O = await kid('Orbit'); await O({ action: 'ship_pick', name: 'Kind Fox' });
-      const BID = await meet(N, O);
+      const BID = await meet(N, O, 'Orbit');
       const A = await iPad(0, N, BID, [1180, 745]), Bp = await iPad(1, O, BID, [820, 1180]);
       want('the server and the piece agree on the card list (cards_version), so the battle can start', A.first.cards_version === await A.page.evaluate(() => GMQBattleOwn.cardList().version), A.first.cards_version);
       await A.fr.locator('#ownsetup.open').waitFor();
@@ -75,7 +75,7 @@ const game = jobs => ({ mode: 'station', done: {}, cards: [], secrets: [], log: 
       let looks = 0, worst = '';
       for (let t = 0; t < 3000 && !(A.over && Bp.over); t++) {
         await poll(A, BID); await poll(Bp, BID); await child(A); await child(Bp);
-        if (t % 10 === 9) { const x = await state(A), y = await state(Bp); if (x && y && x.n === y.n) { looks++; const m = mirror(x, y); if (m) worst = m + ' at move ' + x.n; } }
+        if (t % 3 === 2) { const x = await state(A), y = await state(Bp); if (x && y && x.n === y.n) { looks++; const m = mirror(x, y); if (m) worst = m + ' at move ' + x.n; } }
         await sleep(40);
       }
       want('the battle ends on both iPads, through the real server', !!(A.over && Bp.over), JSON.stringify([A.over && A.over.result, Bp.over && Bp.over.result]));
@@ -91,7 +91,7 @@ const game = jobs => ({ mode: 'station', done: {}, cards: [], secrets: [], log: 
     // ---------- 2. a child leaves: the computer flies their ship, through the real server ----------
     {
       const P = await kid('Pixel'), V = await kid('Vega');
-      const BID = await meet(P, V);
+      const BID = await meet(P, V, 'Vega');
       const A = await iPad(0, P, BID, [390, 760]), Bp = await iPad(1, V, BID, [1180, 745]);
       for (let t = 0; t < 400 && ((await state(A)) || { n: 0 }).n < 6; t++) { await poll(A, BID); await poll(Bp, BID); await child(A); await child(Bp); await sleep(40); }
       await Bp.fr.locator('#bnew').click(); await sleep(500);
