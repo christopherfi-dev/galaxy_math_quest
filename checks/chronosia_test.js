@@ -53,7 +53,7 @@ const { chromium } = require('playwright'); const path = require('path');
         // numbers that differ for each cadet
         for (let seed = 1; seed <= 20000; seed++) { res.seeds++; const t = cTort(seed), g = cCoug(seed); if (t.length !== 3 || g.length !== 3) { B('seed ' + seed + ': 3 questions each'); continue; }
           t.forEach((q, i) => { const tot = q.h * 60 + q.m + q.d, okq = q.m % 5 === 0 && q.d % 5 === 0 && q.d >= 10 && q.d <= 55 && q.m >= 5 && q.m <= 55 && q.h >= 1 && q.ans[0] === Math.floor(tot / 60) && q.ans[1] === tot % 60 && q.ans[0] <= 11 && (i === 0 ? q.m + q.d < 60 : q.m + q.d >= 60); if (!okq && res.bad.length < 12) B(`tortoise seed ${seed}: ${JSON.stringify(q)}`); });
-          const hs = g.map(x => x[0]); if (new Set(hs).size !== 3 || hs.some(x => x < 1 || x > 12) || [0, 30].indexOf(g[0][1]) < 0 || [15, 45].indexOf(g[1][1]) < 0 || g[2][1] % 5 !== 0 || g[2][1] % 15 === 0) { if (res.bad.length < 12) B(`cougar seed ${seed}: ${JSON.stringify(g)}`); } }
+          const hs = g.map(x => x[0]); if (new Set(hs).size !== 3 || hs.some(x => x < 1 || x > 12) || [0, 30].indexOf(g[0][1]) < 0 || [15, 45].indexOf(g[1][1]) < 0 || g[2][1] < 1 || g[2][1] > 59 || g[2][1] % 5 === 0)      /* decision 4 (29 November): the third clock is to the minute; checks/standards_build_clock_test.js checks it more */ { if (res.bad.length < 12) B(`cougar seed ${seed}: ${JSON.stringify(g)}`); } }
         return res; });
       n.bad.forEach(x => bad.push('numbers: ' + x)); console.log(`numbers: the clocks, quakes, timetable and map checked; ${n.seeds.toLocaleString()} seeds for the Tortoise and the Cougar; ${n.bad.length} wrong`);
     }
