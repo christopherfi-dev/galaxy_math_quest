@@ -79,3 +79,11 @@ A second reviewer saw only the rules, the card list and the pictures. It found 1
 ## Added later: a challenge's result can be checked
 
 The server thread's known gap: the server cannot tell who won, so a child could claim a win. The page now sends a record of the battle (its start and the child's choices), and `GMQBattle.replay` plays it again exactly. 1,500 battles replayed the same. The server or the teacher's Desk can use it (wiring note, section 10). For the server thread.
+
+## Added 29 November: the practice deck (Marc)
+
+- **What a child can do:** play a practice battle where both ships have the same 20 cards and five Standard parts, even with no cards of their own. Nothing is won or lost. "Look at my deck" shows the 20.
+- **The 20** are my pick from Marc's counts (1 Spy, 1 Station Guard, 2 epic, 4 rare, 12 common): 6 attack, 6 defence, 6 repair, each with one job and one number. The second epic, Stellar Revival, was chosen by measuring: with it, no battle stalled at 60 rounds.
+- **For the game:** `open(host, { deck: 'practice' }, done)`; the own-cards battle is unchanged. Wiring note, section 13. Live battles with it: the live note, section 12 (not built).
+- **Checked:** the set check, the engine test (2,000 practice-deck battles) and the piece test at three sizes: all pass. Details: the catalogue note, section 10.
+- **Not checked:** a real iPad, a child playing it.

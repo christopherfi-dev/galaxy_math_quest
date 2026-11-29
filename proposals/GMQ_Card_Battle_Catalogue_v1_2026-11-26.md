@@ -215,3 +215,65 @@ What each check does:
 - **The page test failed once, and the fault was the test.** With the bigger set, its battle at real speed drew a Spy that hits two parts; the test tapped the same part twice, which un-chooses it, so the round never ended. It now taps a part not chosen yet. The page was right.
 - **The cards page test** failed once on the phone (picks gone after reopening) while the heavy engine test ran beside it, as the old thread also saw once. Run on its own: all pass.
 - **Fixed on the way:** a timer in the battle's movement could start a moment early and draw a circle with a negative size (an error in the browser's console, nothing a child would see).
+
+---
+
+## 10. Added 29 November: the practice deck
+
+[Source: Marc, 29 November: "for the battle, can we have like a practice one with like 20 cards one spy, one station guard, two epic and four rare, the rest common cards. All engine parts are standard. They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?"]
+
+**Built** (the piece and both battle pages; the game wires it in): a practice battle where both ships fly the same 20 cards and five Standard parts, whatever the child owns. Nothing is won or lost. How the game opens it: the wiring note, section 13.
+
+### The 20 cards
+
+The counts are yours [Source]: 1 Spy, 1 Station Guard, 2 epic, 4 rare, 12 common. Which 20 is my pick [Proposal]. They are in `cards.json`, `practice_deck`.
+
+| | Attack (6) | Defence (6) | Repair (6) |
+|---|---|---|---|
+| Epic | Doubling Drive (AP + AP) | | Stellar Revival (a lost part comes back with 5 HP) |
+| Rare | Voltara Bolt (+15) | Meteor Net (block 20); Quarter Dome (Main Shield +25) | Mega Mend (+15 on one part) |
+| Common | Spark Shot (+5); Even Beam (+8); Tens Torpedo (+10); Dozen Darts (+12) | Dust Screen (block 8); Ten-Tile Wall (block 10); Subtraction Shield (block 15); Shield Spark (Main Shield +10) | Quick Patch (+6); Repair Bot (+10); Bolt Beetles (+2 on every working part); Patch Pack (share 10) |
+| Spy and Guard | Probe Drone (3 damage to one part the child chooses); Station Guard | | |
+
+**Why these** [Proposal]:
+- **A fair mix:** 6 attack, 6 defence, 6 repair, the Spy and its Guard.
+- **One job and one number on each card,** and the numbers differ (attack 5, 8, 10, 12, 15; block 8, 10, 15, 20; Main Shield 10, 25; repair 6, 10, 15). So each round is a new sum.
+- **The rules a child meets in every deck:** the Spy and the Guard that stops it; a rare attack that a common block cannot stop (your kind rule); a card for every working part (Bolt Beetles: 2 × the parts); a share to place (Patch Pack, with the same blocks as placing a hit); two epics.
+- **Left out on purpose:** dodge cards (a dodge has two rules on one card: "it misses, but a rare or epic can still hit"), cards that count your hand, cards with two jobs, and Spies with two or three targets. A child meets them in their own cards.
+- **The Spy is common** (as in the starter pack), so the counts read the way you said them: 2 epic and 4 rare besides.
+- **The two decks are shuffled apart** [pick]: the same 20 cards, in a different order on each side. Read "same everything" as the same cards and the same ship, not the same order: with the same order, a child could guess what the enemy holds.
+
+### The second epic: measured, not guessed
+
+I played 4,000 battles of each candidate, the computer on both sides, gentle and clever (your rules, Standard ships):
+
+| Second epic | Rounds (gentle, clever) | Nobody won | Stalled at 60 rounds |
+|---|---|---|---|
+| **Stellar Revival** (picked) | 10.4, 12.9 | about 1 in 10 | **0** (longest battle 24 rounds) |
+| Shield Reborn | 10.5, 12.7 | about 1 in 10 | 3 |
+| Repair Bay | 10.4, 12.8 | about 1 in 10 | 2 |
+| (a starter pack against the computer's same-shape deck, for comparison) | 10.6, 14.6 | about 1 in 10 | 0 |
+
+- **The stalls:** both ships had lost their Weapons. A ship without Weapons cannot attack (your board), so nobody could win, and the battle ran to 60 rounds. With the same deck on both sides this can happen. Stellar Revival can bring the Weapons back, so it did not happen once in 8,000 battles.
+- **Leading round 1 gives no edge:** the side that led round 1 won 50 to 52% of the battles that had a winner.
+
+### What could prove this wrong
+
+- **The computer played both sides.** A child plays differently. A child who sends every hit to the Weapons could still reach a stall, if both lose their Weapons and neither draws Stellar Revival. Watch for it in class: a practice battle that goes past 30 rounds.
+- **About 1 battle in 10 is a tie** (both ships lose their last part in the same round). With the same deck on both sides that is expected; a tie is a tie (your rule). If children find it unfair, that is a rule question, not a deck one.
+- **Whether children find the 20 cards easy to follow** has not been tried with a child.
+
+### Decisions for you
+
+1. **The 20 cards:** keep my pick, or swap any card. [pick: keep]
+2. **The two decks in a different order** (shuffled apart), or the same order? [pick: different]
+3. (The main thread asked you this one:) **may a child play the practice deck from the start**, before the 15 station tasks? The piece works either way.
+
+### Checks, 29 November
+
+| Check | Result |
+|---|---|
+| `python3 checks/battle_cards_set_check.py` | ALL OK (105 checks; 10 new: the practice deck's counts, Marc's counts, the mix, nothing left out on purpose slipped in, the Standard ship) |
+| `node checks/battle_engine_test.js` | ALL OK. New: 2,000 practice-deck battles (11.6 rounds on average; the side that led round 1 won 51%; 0 stalled at 60 rounds); both sides hold exactly the 20 cards with five Standard parts at Level 1; the two decks come out in different orders; a new first hand on 999 of 1,000 seeds; 200 battles played again from their records end exactly the same |
+| `node checks/battle_own_test.js` | ALL OK (218 checks, three sizes). New: the practice deck's start screen, "Look at my deck" (20, none borrowed), both ships the same, a round played again from its record, left and found again after closing, `inProgress({ deck: 'practice' })`, the child's own battle and choices untouched, `result.deck`, a classmate given with the practice deck is ignored |
+| By eye | the practice deck's start screen, "Look at my deck" and the battle, at iPad sideways, iPad upright and phone |
