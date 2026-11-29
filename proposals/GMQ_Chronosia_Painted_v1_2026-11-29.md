@@ -122,3 +122,50 @@ With them: **19 outdoor screens and 7 places to step into: 26 screens.**
 ## 7. What I read
 
 `proposals/GMQ_Chronosia_Story_v1_2026-11-23.md` (sections 0 to 3, and 5g), the game file's Chronosia section (`CMAP`, `CPL`, `CSC`, `FINDS.chrono`, the TimeTweak tree, the time wisps), and Marc's words of 28 and 29 November in `INFO_FROM_MARC.md`. I did not read the build list or the quest design note line by line: nothing here changes a quest.
+
+---
+
+## 8. Step 2: the outdoor camera (29 November)
+
+All [Proposal]. The diagram: `proposals/pictures_chronosia_painted_2026-11-29/outdoor_camera_rule.webp` (drawn by this thread with flat shapes and the real cadet, at the real sizes; not a Gemini picture).
+
+**Why a new rule:** indoors, the back wall meets the floor about 40% down, and that line sets the cadet's size. Outdoors there is no back wall. There is a horizon, open ground, trees and buildings at any distance.
+
+**The rule:**
+1. **The horizon sits about 30% down.** Above it: Chronosia's striped sky [Source: "a sky of coloured stripes"], where birds and clouds move. Nothing to tap there.
+2. **The far band, 30% to 44%:** hills, the next valley, far trees. Scenery only, and slow creatures far off (a tortoise on a hill). Nothing to tap there, except a building's door that stands on the 44% line.
+3. **The walking ground runs from 44% down to 89%.** It is wide and open in the middle. The cadet's size follows the same rule as the rooms, so the cadet is the same size on Tally Station and on Chronosia: **17% of the picture's height at the back (44%), 22% in the middle, 27% at the front.**
+4. **The bottom 11% is the game's bar.** Plain ground; nothing to walk on or tap (the icon row Marc chose on 29 November).
+5. **Ways out:**
+   - **west and east:** a path running off the side of the picture, crossing the ground between about 60% and 75% down;
+   - **north:** a path running back into a gap (between trees, rocks or buildings) at the 44% line. The cadet walks into the gap, and the picture slides up;
+   - **south:** a path running down to just above the bar. The cadet walks to its end, and the picture slides down (as in Marc's Entry Hall);
+   - **into a place:** a door standing on the 44% line, **taller than a cadet standing there** (at least 18% of the picture's height), or a cave mouth, or a gap in the trees.
+6. **Tall things stand at the sides and the back,** never in the middle of the walking ground. The game cannot draw the cadet behind a painted tree.
+7. **Moving things keep to their own bands:** birds and clouds in the sky; far creatures in the far band; falling leaves under the side trees. None crosses a thing a child must tap (step 3).
+
+**Check on each picture:** a horizon line near 30%; the back of the open ground near 44% (allowed: 40% to 48%); the ways out where the board says; open ground in the middle; plain ground at the bottom.
+
+### 8a. Three test prompts for Marc (one sitting, about 10 minutes)
+
+To see whether Gemini can keep this camera outdoors before the whole prompt book is written. **Attach your dark Docking Bay picture before each one** (for the drawing style only), then paste the box. Name them `CT1`, `CT2` and `CT3`.
+
+**CT1. The Landing Field** (D2: where you arrive)
+```
+In the same hand-drawn cartoon style as the attached picture (clean dark outlines, soft painted shading), draw an OUTDOOR scene on Planet Chronosia: a wide grassy landing field in warm, still afternoon light. The camera is the same kind as the attached picture: seen from the front and a little above, like a stage. The horizon is about 30% down the picture. Above it, the sky is made of soft coloured stripes (peach, rose, lilac, sky blue, mint), like a striped flag, with a few small clouds. Between 30% and 44% down: low hills and a far line of trees. From 44% down to the bottom: open grassy ground with a few old chalk circles drawn on it. A sandy path crosses the ground from the left edge to the right edge, about two thirds of the way down. A small mound of earth with a dark hole (a burrow) sits on the right side of the ground. Trees stand only at the left and right sides, not in the middle. Leave the middle of the ground open and empty, with room to land a small spaceship there. The bottom eighth of the picture is plain grass. Wide 16:9 picture. No people, no animals, no spaceship. No text, letters or numbers.
+```
+*Check:* the horizon near 30%; open ground in the middle; the path off both side edges; nothing tall in the middle.
+
+**CT2. Tower Square** (B2: the Clock Tower)
+```
+In the same hand-drawn cartoon style as the attached picture, draw an OUTDOOR scene on Planet Chronosia: a small cobbled square in warm, still afternoon light. The camera is seen from the front and a little above, like a stage. The horizon is about 30% down. Above it, the sky is made of soft coloured stripes (peach, rose, lilac, sky blue, mint). At the back of the square stands a tall, old stone clock tower with a big round clock face with no numbers and no hands; its big wooden door stands at the bottom, at the back of the square, and the door is tall: as tall as a grown-up and a half. Benches stand at the sides of the square. Four paths leave the square: one off the left edge, one off the right edge, one back past the side of the tower towards the hills, and one down off the bottom of the picture. Leave the middle of the square open. The bottom eighth of the picture is plain cobbles. Wide 16:9 picture. No people, no animals. No text, letters or numbers.
+```
+*Check:* the clock face is blank (the game draws the hands); the door stands at the back, about 44% down, and is tall; four paths, including one going back into the distance.
+
+**CT3. The Cave Mouth and Cougar Rock** (D3)
+```
+In the same hand-drawn cartoon style as the attached picture, draw an OUTDOOR scene on Planet Chronosia: a rocky riverside slope in warm, still afternoon light. The camera is seen from the front and a little above, like a stage. The horizon is about 30% down. Above it, the sky is made of soft coloured stripes (peach, rose, lilac, sky blue, mint). At the back, a grey rock face with a dark cave mouth at its foot, big enough to walk into. On the right, a big flat sunny rock, with a few flat stones beside it shimmering with warmth. The flat rock is empty. A sandy path crosses the ground from the left edge to the right edge, about two thirds of the way down. Leave the middle of the ground open. The bottom eighth of the picture is plain ground. Wide 16:9 picture. No people, no animals. No text, letters or numbers.
+```
+*Check:* the cave mouth stands on the back line and is clearly enterable; the flat rock is empty (the cougar is a cut-out); the ground is open.
+
+**What I do with them:** check each against the rule above, draw its walk map, and put CT1 to CT3 on a test page with the cadet walking between them (that is step 5, early). If Gemini will not keep the horizon near 30%, the rule moves to fit what it does, not the other way round: every picture gets its own measured lines anyway.
