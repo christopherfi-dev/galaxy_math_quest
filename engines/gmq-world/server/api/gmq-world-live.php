@@ -63,7 +63,10 @@ function liveWaitFor(array $b, int $n): ?array { foreach ([0, 1] as $i) { $w = $
 function liveView(array $b, int $seat, int $seen): array {
     $now = microtime(true); $n = count($b['moves']) + 1; $w = $b['status'] === 'on' ? liveWaitFor($b, $n) : null; $away = liveAway($b, $now);
     $clock = null; if ($w) { $start = (float)($b['clock'][(string)$n] ?? $now); $clock = ['n' => $n, 'seat' => $w['seat'], 'left_ms' => $away[$w['seat']] ? 0 : max(0, (int)round((liveCfg('live_seconds', 60) - ($now - $start)) * 1000))]; }
-    return ['ok' => true, 'battle' => $b['id'], 'status' => $b['status'], 'seat' => $seat, 'seed' => $b['seed'], 'deck' => $b['deck'], 'cards_version' => $b['cards_version'],
+    /* the piece knows 'on', 'over' and 'broken' [battle thread, 29 November]: a battle that ended any other way (disputed, unfinished) is 'over'
+       to the iPad, which then says "This battle has ended ... Nothing moves." `ended` keeps the exact word; the Desk has its own list. */
+    $st = (string)$b['status'];
+    return ['ok' => true, 'battle' => $b['id'], 'status' => in_array($st, ['on', 'broken'], true) ? $st : 'over', 'ended' => $st === 'on' ? null : $st, 'seat' => $seat, 'seed' => $b['seed'], 'deck' => $b['deck'], 'cards_version' => $b['cards_version'],
         'names' => $b['names'], 'seconds' => (int)round(liveCfg('live_seconds', 60)), 'moves' => array_values(array_slice($b['moves'], max(0, $seen))), 'count' => $n - 1,
         'clock' => $clock, 'away' => [$away[0], $away[1]], 'result' => $b['result'] ?? null];
 }

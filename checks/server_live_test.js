@@ -101,13 +101,13 @@ const waitFor = n => n < SCRIPT.length ? { n: n + 1, round: SCRIPT[n].round, sea
     ok(x.status === 'over' && x.result.winner === -1, 'a tie (-1 from both iPads) is a tie', x);
     ok((await (async () => { const b3 = await fresh(); const r = await N({ action: 'live_end', battle: b3, result: { winner: 2, rounds: 1 } }); await N({ action: 'live_leave', battle: b3 }); await O({ action: 'live_leave', battle: b3 }); return r.http; })()) === 400, 'a winner that is not 0, 1, -1 or null is refused');
     B2 = await fresh(); await N({ action: 'live_end', battle: B2, result: { winner: 0, rounds: 3 } }); x = await O({ action: 'live_end', battle: B2, result: { winner: 1, rounds: 3 } });
-    ok(x.status === 'disputed', 'two different winners: disputed, for the Desk', x);
+    ok(x.status === 'disputed' && (await O({ action: 'live', battle: B2, seen: 0 })).ended === 'disputed', 'two different winners: disputed, for the Desk', x);
     const leftBefore = (await N({ action: 'room' })).left; B2 = await fresh(); ok((await N({ action: 'room' })).left === leftBefore - 1, 'a new battle uses one battle');
     await N({ action: 'live', battle: B2, seen: 0, wait: { n: 1, round: 0, seat: 0 } }); x = await O({ action: 'live', battle: B2, seen: 0, wait: { n: 1, round: 0, seat: 1 } });
     ok(x.status === 'broken' && (await N({ action: 'room' })).left === leftBefore && (await O({ action: 'load' })).battles.left === (await N({ action: 'room' })).left, 'two iPads out of step: the battle stops, and both children get their battle back', x.status);
     set({ live_seconds: 0.5, live_away: 0.5 }); B2 = await fresh(); await N({ action: 'live_end', battle: B2, result: { winner: 0, rounds: 2 } }); await sleep(1200);
     x = await N({ action: 'live', battle: B2, seen: 0 }); ok(x.status === 'over' && x.result.one_side === true && x.result.winner === 0, 'one iPad\'s result stands when the other is away', x.result); set({});
-    set({ live_minutes: 0.05 }); B2 = await fresh(); await sleep(3400); x = await N({ action: 'live', battle: B2, seen: 0 }); ok(x.status === 'unfinished', 'a battle not over in its time ends as unfinished', x.status); set({});
+    set({ live_minutes: 0.05 }); B2 = await fresh(); await sleep(3400); x = await N({ action: 'live', battle: B2, seen: 0 }); ok(x.status === 'over' && x.ended === 'unfinished', 'a battle not over in its time ends as unfinished (to the iPad: over, so the piece says it has ended)', [x.status, x.ended]); set({});
     B2 = await fresh(); await N({ action: 'live_leave', battle: B2 }); x = await O({ action: 'live_leave', battle: B2 }); ok(x.status === 'unfinished', 'both children leave: unfinished', x);
 
     // ---- 5. the Desk

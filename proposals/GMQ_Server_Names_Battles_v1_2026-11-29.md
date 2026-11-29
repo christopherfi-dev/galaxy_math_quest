@@ -110,6 +110,7 @@ The battle itself runs on both iPads at once (lockstep). The server never plays 
   - only one iPad reports and the other is away for a minute: that report stands
   - not over in 30 minutes, or both children left: **unfinished**
 - **Out of step** (two iPads report different steps): **broken**. Both are told it does not count, and both get their battle back. A safety valve; it should never happen.
+- **What the iPad is told:** `status` is 'on', 'over' or 'broken', the three words the piece knows. A battle that ended any other way (disputed, unfinished) is 'over' to the iPad, and the piece says "This battle has ended before the last round. Nothing moves." `ended` keeps the exact word, and the Desk shows it.
 - **Nothing is at stake:** the practice deck, always friendly.
 
 ### What the game and the piece need
