@@ -30,6 +30,14 @@ body { display: flex; flex-direction: column; overflow: hidden; -webkit-tap-high
 .room.on .bg.lit { opacity: 1; }
 .spr { position: absolute; pointer-events: none; transform-origin: 50% 100%; }
 .spr img { display: block; width: 100%; height: 100%; transition: filter 1.4s ease; }
+/* the cadet, alive [Proposal, 30 November]: one cut-out cut by the game into a body and two legs (clip-path), moved by transform only */
+.spr .cad { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: filter 1.4s ease; transform-origin: 50% 100%; }
+.spr .cad img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: none; }
+.spr .cad .body { clip-path: inset(0 0 34% 0); transform-origin: 50% 100%; }
+.spr .cad .legA { clip-path: inset(58% 50% 0 0); transform-origin: 50% 62%; }
+.spr .cad .legB { clip-path: inset(58% 0 0 50%); transform-origin: 50% 62%; }
+.spr .cad .legS { clip-path: inset(58% 0 0 0); transform-origin: 50% 62%; display: none; }
+.puff { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,188,140,.55), rgba(214,188,140,0)); will-change: transform, opacity; }
 .shadow { position: absolute; pointer-events: none; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0,0,0,.45), rgba(0,0,0,0)); }
 #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 125px; pointer-events: none;
@@ -112,6 +120,7 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
     </div>
     <div id="dressTests" style="display:none"><h3>TEST SWITCHES: KX8, TREES AND ROCKS (stand-in shapes)</h3>
       <div class="row"><button id="dressBtn" class="on">Trees and rocks: on</button><button id="swayBtn" class="on">Swaying: on</button></div>
+      <div class="row"><button id="aliveBtn" class="on">Cadet: alive</button></div>
     </div>
     <div id="note">A test page. Four of Marc's Gemini rooms. The Docking Bay, the Entry Hall (north) and the Hangar (east) are joined as on Tally Station. The Greenhouse is joined to the Entry Hall <b>for this test only</b>: on Tally Station it is far away. The cadet, the robot, the battery, the tin and the key card are cut out and placed by the game. The game writes every word and number, and draws the Hangar's three gauges over the painted ones.</div>
   </div>
@@ -208,7 +217,7 @@ var GMQRooms = (function () {
     landing: {  // Chronosia, KD2 (CT1_new_chat): the outdoor camera rule and the outdoor size rule (12% at 50% down, 27% at 88%)
       world: 'chrono', name: 'The Landing Field', dark: 'ct1', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
-      dimFilter: 'none', litFilter: 'none',
+      dimFilter: 'none', litFilter: 'none', dust: 'rgba(200,172,120,.75)',   // dust puffs at each footfall
       floor: [[230,560],[1770,560],[1900,800],[2000,820],[2000,935],[1960,990],[40,990],[0,935],[0,820],[100,800]],
       blocks: [[[1530,722],[1790,722],[1790,800],[1530,800]]],    // the burrow's mound (measured on the picture)
       start: { x: 1000, y: 860, face: 'front' },
@@ -228,7 +237,7 @@ var GMQRooms = (function () {
     cave: {  // Chronosia, KD3 (Marc's redo of CT3): the river only far at the back left; ground runs off both side edges
       world: 'chrono', name: 'The Cave Mouth', dark: 'kd3', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
-      dimFilter: 'none', litFilter: 'none',
+      dimFilter: 'none', litFilter: 'none', dust: 'rgba(210,182,130,.8)',   // dust puffs at each footfall
       floor: [[0,690],[160,660],[320,600],[620,580],[860,570],[1000,560],[1200,552],[1400,560],[1700,560],[1900,570],[2000,590],[2000,935],[1960,990],[40,990],[0,935]],
       blocks: [
         [[1310,700],[1340,640],[1800,600],[1930,700],[1900,790],[1700,805],[1320,765]],   // the big flat rock (measured on the picture)
@@ -251,7 +260,7 @@ var GMQRooms = (function () {
     pool: {  // Chronosia, KD1 (Marc's batch 3): the near bank; the bridge lands at the back; the still pool on the left. West of the Landing Field.
       world: 'chrono', name: 'The Still Pool', dark: 'kd1', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
-      dimFilter: 'none', litFilter: 'none',
+      dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',   // dust puffs at each footfall
       floor: [[0,690],[180,652],[800,652],[815,565],[1175,565],[1190,652],[1800,645],[2000,655],[2000,935],[1960,990],[40,990],[0,935]],
       blocks: [[[265,705],[330,688],[480,682],[640,688],[705,712],[690,760],[600,782],[420,785],[300,770]]],   // the pool (measured on the picture)
       start: { x: 1000, y: 860, face: 'front' },
@@ -272,7 +281,7 @@ var GMQRooms = (function () {
     rapids: {  // Chronosia, KN1 (Marc's batch 3): the river rushes across the middle; the near bank is the walking ground. West of the Still Pool.
       world: 'chrono', name: 'The Rapids', dark: 'kn1', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
-      dimFilter: 'none', litFilter: 'none',
+      dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',   // dust puffs at each footfall
       floor: [[0,860],[300,840],[650,812],[800,790],[1300,772],[1700,742],[2000,732],[2000,935],[1960,990],[40,990],[0,935]],
       blocks: [[[195,850],[260,820],[360,830],[385,870],[300,890],[205,885]]],   // the big rock on the near bank (measured)
       start: { x: 1600, y: 880, face: 'left' },
@@ -533,13 +542,64 @@ var GMQRooms = (function () {
     var sh = document.createElement('div'); sh.className = 'shadow'; d._shadow = sh;
     return d;
   }
+  function makeCadet(name, ratio, side) {   // the same cut-out, three times: the body over two legs
+    var d = document.createElement('div'); d.className = 'spr';
+    var c = document.createElement('div'); c.className = 'cad';
+    var parts = side ? ['legS', 'body'] : ['legA', 'legB', 'body'];
+    parts.forEach(function (k) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(name); im.draggable = false; im.className = k; if (k === 'legS') im.style.display = 'block'; c.appendChild(im); c['_' + k] = im; });
+    d.appendChild(c); d._img = c; d._cad = c; d._side = side; d._ratio = ratio;
+    var sh = document.createElement('div'); sh.className = 'shadow'; d._shadow = sh;
+    return d;
+  }
+  // ---------- the cadet, alive [Proposal, 30 November; Marc: "Right now it looks just like a game piece"] ----------
+  // Walking: a bob and a small lean in time with the steps; front and back views lift each leg in turn; side views swing the
+  // legs from the hip and lean into the walk; dust puffs at each footfall on outdoor ground (rooms with dust:). Standing:
+  // breathing (a 1% rise and fall), and now and then a look to one side and back. Reduce Motion (or the switch): the plain glide.
+  var ALIVE = { on: true, reduce: false, idle: 0, look: null, lookNext: 6, puffs: [], lastStep: 0 };
+  try { ALIVE.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var STEP = 0.42;   // one step is 0.42 of the cadet's height in walked distance
+  function cadetPose(d, h, phase, walking, t) {
+    var c = d._cad, s = Math.sin(phase * Math.PI), lift = h * 0.035;
+    var plain = !ALIVE.on || ALIVE.reduce;
+    if (plain || !walking) {
+      var br = (plain || walking) ? 0 : Math.sin(t * 1.8) * 0.006;     // breathing: about one breath in 3.5 seconds
+      c.style.transform = br ? 'scaleY(' + (1 + br).toFixed(4) + ')' : '';
+      if (d._side) c._legS.style.transform = ''; else { c._legA.style.transform = ''; c._legB.style.transform = ''; }
+      c._body.style.transform = '';
+      return;
+    }
+    if (d._side) {
+      c._legS.style.transform = 'skewX(' + (s * 11).toFixed(2) + 'deg)';
+      c.style.transform = 'rotate(' + ((d._face === 'left' ? -1 : 1) * 2.5).toFixed(2) + 'deg)';      // a lean into the walk
+      c._body.style.transform = 'translateY(' + (-Math.abs(s) * lift * 0.25).toFixed(1) + 'px)';
+    } else {
+      c._legA.style.transform = 'translateY(' + (-Math.max(0, s) * lift).toFixed(1) + 'px)';
+      c._legB.style.transform = 'translateY(' + (-Math.max(0, -s) * lift).toFixed(1) + 'px)';
+      c.style.transform = 'rotate(' + (s * 2.2).toFixed(2) + 'deg)';                            // a waddle from side to side
+      c._body.style.transform = '';
+    }
+  }
+  function puff(R, x, y, h) {
+    if (!R.dust || !ALIVE.on || ALIVE.reduce) return;
+    var p = ALIVE.puffs.filter(function (q) { return !q.on; })[0];
+    if (!p) { if (ALIVE.puffs.length >= 4) return; p = { d: document.createElement('div') }; p.d.className = 'puff'; ALIVE.puffs.push(p); }
+    var w = h * 0.4; p.on = true; p.t = 0; p.w = w; p.x = x; p.y = y;
+    p.d.style.width = w + 'px'; p.d.style.height = (w * 0.45) + 'px'; p.d.style.left = (x - w / 2) + 'px'; p.d.style.top = (y - w * 0.3) + 'px';
+    p.d.style.zIndex = Math.round(y) - 2; p.d.style.background = 'radial-gradient(closest-side, ' + R.dust + ', rgba(0,0,0,0))';
+    rooms[S.room].appendChild(p.d);
+  }
+  function animPuffs(dt) {
+    ALIVE.puffs.forEach(function (p) { if (!p.on) return; p.t += dt / 0.6;
+      if (p.t >= 1) { p.on = false; p.d.style.opacity = '0'; return; }
+      p.d.style.opacity = (0.9 * (1 - p.t)).toFixed(2); p.d.style.transform = 'translateY(' + (-p.t * p.w * 0.25).toFixed(1) + 'px) scale(' + (0.6 + p.t * 0.8).toFixed(2) + ')'; });
+  }
   function placeSprite(d, R, x, y, h, flip, bob) {
     var w = h * d._ratio;
     d.style.width = w + 'px'; d.style.height = h + 'px';
     d.style.left = (x - w / 2) + 'px'; d.style.top = (y - h) + 'px';
     d.style.zIndex = Math.round(y);
     d.style.transform = 'translateY(' + (bob || 0) + 'px)' + (flip ? ' scaleX(-1)' : '');
-    var sw = w * 0.9, sh = h * 0.12;
+    var sw = w * 0.9 * (1 + Math.max(-0.12, (bob || 0) / h)), sh = h * 0.12;     // the shadow stays on the ground; a little smaller as the cadet rises
     d._shadow.style.width = sw + 'px'; d._shadow.style.height = sh + 'px';
     d._shadow.style.left = (x - sw / 2) + 'px'; d._shadow.style.top = (y - sh * 0.6) + 'px';
     d._shadow.style.zIndex = Math.round(y) - 1;
@@ -781,10 +841,12 @@ var GMQRooms = (function () {
   function drawAll(bob) {
     var R = ROOMS[S.room];
     drawDark();
+    var shown = (!walk && ALIVE.look) ? ALIVE.look : S.face;      // a look to one side, while standing, never changes S.face
     ['front', 'back', 'left', 'right'].forEach(function (f) {
-      var on = f === S.face;
+      var on = f === shown;
       cadet[f].style.display = cadet[f]._shadow.style.display = on ? '' : 'none';
-      if (on) placeSprite(cadet[f], R, S.x, S.y, depthH(R, S.y), false, bob);
+      if (on) { var h = depthH(R, S.y); cadet[f]._face = f; placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob : 0);
+        cadetPose(cadet[f], h, walk ? walk.dist / (STEP * h) : 0, !!walk, performance.now() / 1000); }
     });
     if (S.robotRoom === S.room) {
       var t = THINGS.robot;
@@ -821,7 +883,10 @@ var GMQRooms = (function () {
       if (step >= d) { S.x = tgt[0]; S.y = tgt[1]; walk.path.shift(); }
       else { S.x += dx / d * step; S.y += dy / d * step; }
       walk.dist += Math.min(step, d);
-      bob = -Math.abs(Math.sin(walk.dist / 38)) * 7;
+      var hh = depthH(R, S.y), ph = walk.dist / (STEP * hh);
+      bob = -Math.abs(Math.sin(ph * Math.PI)) * hh * 0.025;                 // one bob a step, in proportion to the cadet's size
+      if (Math.floor(ph) !== ALIVE.lastStep) { ALIVE.lastStep = Math.floor(ph); puff(R, S.x + (ALIVE.lastStep % 2 ? 1 : -1) * hh * 0.08, S.y, hh); }
+      ALIVE.idle = 0; ALIVE.look = null;
       robotTrail.push([S.x, S.y]); if (robotTrail.length > 400) robotTrail.shift();
       if (!walk.path.length) { var th = walk.then; walk = null; bob = 0; save(); if (th) th(); }
     }
@@ -833,6 +898,14 @@ var GMQRooms = (function () {
         if (rd > 0.5) { if (Math.abs(rdx) > 2) S.robotFlip = rdx < 0; var m = Math.min(rs, rd); S.rx += rdx / rd * m; S.ry += rdy / rd * m; }
       }
     }
+    if (!walk && !busy) {      // standing: now and then, a look to one side and back
+      ALIVE.idle += dt;
+      if (ALIVE.on && !ALIVE.reduce && ALIVE.idle > ALIVE.lookNext) {
+        if (!ALIVE.look) { ALIVE.look = S.face === 'left' || S.face === 'right' ? 'front' : (Math.random() < 0.5 ? 'left' : 'right'); ALIVE.lookNext = ALIVE.idle + 0.9; }
+        else { ALIVE.look = null; ALIVE.lookNext = ALIVE.idle + 7 + Math.random() * 6; }
+      }
+    }
+    animPuffs(dt);
     drawAll(bob);
     if (walk || S.robotAwake) { frameTimes.push(dt * 1000); workTimes.push(performance.now() - w0); }
     if (frameTimes.length > 2000) { frameTimes.shift(); workTimes.shift(); }
@@ -1015,7 +1088,7 @@ var GMQRooms = (function () {
       robotTrail = [];
       if (robotCame) { S.robotRoom = toId; S.rx = ex.enter[0]; S.ry = ex.enter[1] + 1; }
       busy = false; darkKey = ''; refreshRoom(); save();
-      say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.' }[toId]);
+      say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
       walkTo(ex.walkIn[0], ex.walkIn[1]);
     }, 570);
   }
@@ -1058,7 +1131,7 @@ var GMQRooms = (function () {
     document.querySelectorAll('#tests [data-a]').forEach(function (b) { b.addEventListener('click', function () { S.darkOpt = b.dataset.a; save(); drawSwitches(); }); });
     document.querySelectorAll('#tests [data-t]').forEach(function (b) { b.addEventListener('click', function () { S[b.dataset.t] = !S[b.dataset.t]; save(); drawSwitches(); }); });
     document.getElementById('lightsBtn').addEventListener('click', function () { S.lit = !S.lit; save(); applyLight(); drawReadout(); say(S.lit ? 'The lights come on.' : 'The lights go off.'); });
-    ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeSprite('cadet_' + f, SPRITE_RATIO['cadet_' + f]); });
+    ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet('cadet_' + f, SPRITE_RATIO['cadet_' + f], f === 'left' || f === 'right'); });
     robotSpr = makeSprite('robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
     ['battery', 'tin'].forEach(function (k) { thingSpr[k] = makeSprite(k, SPRITE_RATIO[k]); });
     if (S.robotAwake) wakeRobot();
@@ -1074,6 +1147,11 @@ var GMQRooms = (function () {
       sB.addEventListener('click', function () { els.stage.classList.toggle('still'); drawDressBtns(); });
       drawDressBtns();
     }
+    var aB = document.getElementById('aliveBtn');
+    var drawAlive = function () { aB.classList.toggle('on', ALIVE.on); aB.textContent = 'Cadet: ' + (ALIVE.on ? (ALIVE.reduce ? 'alive (Reduce Motion is on: plain)' : 'alive') : 'plain (as before)'); };
+    aB.addEventListener('click', function () { ALIVE.on = !ALIVE.on; ALIVE.look = null; drawAlive(); });
+    drawAlive();
+    if (WORLD !== 'chrono') document.getElementById('tests').appendChild(aB.parentNode);
     if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screens (Marc\'s KN1, KD1, KD2, KD3 and KB2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KN1 (the Rapids) and KD1 (the Still Pool), west of KD2 (the Landing Field), KD3 (the Cave Mouth, east of it), all four as on the board, and KB2 (Tower Square), with the outdoor size rule and the moving sky. <b>New (30 November):</b> the trees, bushes, reeds, flowers and tubs standing in front of the painted ones are <b>stand-in shapes</b> for the proposed KX8 sheet: each screen gets its own set, so no two look alike, and a few sway. Switch them off below to compare. The Cave Mouth\'s right-hand path leads to Tower Square <b>for this test only</b>: on Chronosia, the square is across the river. The great clock\'s hands are drawn by the game. '; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
@@ -1086,7 +1164,7 @@ var GMQRooms = (function () {
   return {
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
-    dressBoxes: dressBoxes, KX8: KX8, depthH: depthH,
+    dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, ALIVE: ALIVE, cadetEl: function () { return cadet; },
     tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); }
   };
 })();

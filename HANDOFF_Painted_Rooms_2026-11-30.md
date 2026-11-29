@@ -111,3 +111,13 @@ python3 -I checks/rooms_gemini_batches_test.py       # proves every box is word 
 - **Zips:** build them flat (`zip -j`), never with `../` paths.
 - **The main thread** is session_0175gYCUrZTcMigDxvEriusR. Questions for Marc go to it with `send_message`.
 - **Known shortcut:** `proposals/GMQ_Painted_Rooms_v1_2026-11-28.zip` was not rebuilt after the Cave Mouth was added.
+
+---
+
+## 9. Added by the second session (30 November)
+
+- **Batch 3 measured** (verdicts and redo lines: `proposals/GMQ_Chronosia_Painted_Living_Screens_v1_2026-11-30.md`). FRESH_FRAME is on.
+- **KX8** proposed (batches file step 10); stand-in pieces on the test page; `checks/rooms_dress_test.js`.
+- **The Still Pool and the Rapids** are walkable on the test page (west of the Landing Field).
+- **The cadet, alive:** `proposals/GMQ_Painted_Rooms_Cadet_Alive_v1_2026-11-30.md`; `checks/rooms_alive_test.js`; `checks/rooms_walkcycle_measure.py` waits for Marc's CW1.
+- **My branch is now** `claude/painted-rooms-2026-11-30`; the main thread merges it.
