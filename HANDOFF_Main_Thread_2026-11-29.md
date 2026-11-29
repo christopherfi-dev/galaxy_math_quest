@@ -122,8 +122,10 @@ Marc said he would give CT1 to CT3 to Gemini and send them; the old thread meant
 | **Story** (Chronosia, Xylophora, Lengthar, the station) | `session_0175gYCUT9JJKtw959iEZM9g` | Answered the Chronosia additions (its story note, section 14). Writes only. | Marc's older story decisions (part 2) |
 | **Standards and tracker** | `session_0175gYCTrzUYZKtPjotMiHhF` | Keeps `proposals/GMQ_Tracker_v1_2026-11-29.md` (and .csv) current. Tell it each new live version. | 111 live |
 | **Cards** (the cards page) | `session_0175gYCTrFa9saARQDu3mbFm` | Idle. Owns `docs/cards/*`. | The bigger card set |
+| **Battles builder** (new, 29 Nov evening) | `session_0175gYCUSYqQtQ93uFW2C4Qu` | Game 112 for class day 1: practice deck from the start, the live battle room, the ship-name picker, the earning rule. Brief: `HANDOFF_Battles_Build_2026-11-30.md`. Branch `claude/battles-build-2026-11-30`. | Its own work; status by 21:00 UTC |
+| **Server, class day 1** (new, 29 Nov evening) | `session_0175gYCV8LzNsZuQ5cx3niFm` | Marc's morning steps (upgrade to 0.4.0, the Desk, the children, a two-iPad check) and the test folder zip. Brief: `HANDOFF_Server_Day1_2026-11-30.md`. | The builder's final commit |
 
-Older threads (done): the first main thread `session_0175gYCSv9wfW4ZYkYUa5JxN`, Algora (big world), trade, fly-in, visual design. `list_sessions` shows them all.
+The new main thread (29 November, from midday) is `session_0175gYCUrZTcMigDxvEriusR`. Marc said the older threads use too many tokens: start new ones with their own handoff file rather than reusing them. Older threads (done): the first main thread `session_0175gYCSv9wfW4ZYkYUa5JxN`, Algora (big world), trade, fly-in, visual design. `list_sessions` shows them all.
 
 **Not yet started, and needed later:** a **Stardust builder** (Stardust's 15 jobs in the painted rooms; after Marc's Stardust pictures are in) and a **Chronosia builder** (stages 5 to 7, then the painted Chronosia). Each gets a brief like `HANDOFF_Standards_Build_2026-11-29.md`: its own branch, you merge and push.
 
