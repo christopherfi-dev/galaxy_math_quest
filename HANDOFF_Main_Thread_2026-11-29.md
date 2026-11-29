@@ -66,6 +66,15 @@ The whole design: `proposals/GMQ_Server_Names_Battles_v1_2026-11-29.md`. All 20 
 
 5. Then tell the builder: **"112 is merged: go"**. Its queue (each a commit on its branch, each reviewed by you before it goes live): (1) the practice deck playable from the start; (2) the slower belt try at level 1; (6) "Logging you in…" (spec from the server thread, in its message); (3) the menu (see section 5, item 2); (4) the earning rule (section 4b-2); (5) the ship-name picker (section 4b-2); (7) the live battle room at the Launch Bay (section 4b-2), with the battle thread's live piece.
 
+### 4b-3. The music piece (the music thread, "music version 2c"): ready to wire
+
+Ten songs in Marc's mix; five "moments"; off at first. The piece is in `docs/music/index.html` between `/* GMQ MUSIC: start` and `/* GMQ MUSIC: end */`.
+- **Wire it (a version of its own, or with 112):** `python3 checks/music_wire.py prototypes/kis_station_sketch.html`, then `node checks/music_wire_test.js prototypes/kis_station_sketch.html`. The script swaps the old block and keeps the game's names working (`MUS.on`, `musPick`, `musStart`, `musStop`, `musWake`); it writes nothing if a step does not fit.
+- **The moments are not wired by the script:** `GMQMusic.moment('solved'|'card'|'launch'|'land'|'win')`; proposed spots in `proposals/GMQ_Music_v2_2026-11-28.md` section 4 (after the task chime, a card shown, launch, landing and docking, a battle won).
+- Retire `checks/music_test.js` (it reads the old music) and list `checks/music_v2_test.js`, `music_wire_test.js` and `music_v2_render.js` in `checks/RUN_ALL.md`.
+- Light mode if the oldest iPad stutters: `light: true` on the `GMQMusic.setup` line.
+- **For Marc:** recordings to hear, old and new, in `docs/music/samples/` (for example `station_A.mp3`, `voltara_B.mp3`, `moments.mp3`). Still his: the four places he did not name (space: calm; start screens, Chronosia, Lengthar: more tune; the thread's picks), a try on the oldest class iPad, and whether it is loud enough (about 4 to 5 dB quieter than today). Nobody has heard it yet.
+
 ### 4c. How to run the full set of tests
 
 About 40 minutes. List `checks/*_test.js`, split into two halves, run each half in the background, plus every `checks/*.py` and `checks/*_check.js`. Do not change the game file while it runs. The old thread's script did exactly this (it is not kept; rebuild it in a few lines).
@@ -108,7 +117,7 @@ Marc said he would give CT1 to CT3 to Gemini and send them; the old thread meant
 | **Server** | `session_0175gYCUMqKYcDvLKKHNP5Nt` | Names (the list), the earning rule (exact), live battles (server side, with the battle thread). Rebuilds the test folder zip when a version goes live. | 111 live |
 | **Battle** | `session_0175gYCT7x7QR3vk1iJ6wccg` | Live battles (its side), the bigger card set (plan and sample page). Owns `docs/battle/*` and `cards.json`. | Marc's card answers; decision on new-step epics |
 | **Painted rooms** | `session_0175gYCUzTiU5atraj6V9eUQ` | Chronosia painted (steps 1 to 3 done; step 4, the prompt book, after CT1 to CT3). Stardust's lamps are marked (`docs/rooms/stardust_lamps.json`; rerun `checks/rooms_lamps.py` when Marc's redos come). Owns `docs/rooms/*` and the prompt books. | CT1 to CT3; Marc's Chronosia decisions |
-| **Music** | `session_0175gYCWGdLDVHNDyPwb88Yh` | Every world's tune in the mix. Sends a piece (the `GMQ MUSIC` block) for you to wire. | Nothing |
+| **Music** | `session_0175gYCWGdLDVHNDyPwb88Yh` | Done: the piece in Marc's mix (section 4b-3). | You wire it; Marc listens |
 | **Stardust story** | `session_0175gYCU7EyaZyKSW793cgMS` | Decisions folded in; dark-room secrets placed. Writes only. | "The seven rate"; Stardust's build |
 | **Story** (Chronosia, Xylophora, Lengthar, the station) | `session_0175gYCUT9JJKtw959iEZM9g` | Answered the Chronosia additions (its story note, section 14). Writes only. | Marc's older story decisions (part 2) |
 | **Standards and tracker** | `session_0175gYCTrzUYZKtPjotMiHhF` | Keeps `proposals/GMQ_Tracker_v1_2026-11-29.md` (and .csv) current. Tell it each new live version. | 111 live |
