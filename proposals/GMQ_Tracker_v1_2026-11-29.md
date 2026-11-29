@@ -48,7 +48,7 @@
    - **Alien Species** says 3.MD.3. Its graph has one square for each alien, and that is 2.MD.10. 3.MD.3 asks for a scaled graph, as Stardust's wall chart has.
    - **Target Practice** says 3.NBT.2 (add within 1,000). Its totals stay under 41.
 8. **Number locks on the 20 small worlds add and take away only multiples of 10.** So the ones are never regrouped. That is an easier form of 3.NBT.2.
-9. **A ready bank of 72 skills sits unused** (section 12). It includes Grade 3 skills nothing else in the game asks: shapes (3.G.1), clocks to the minute (3.MD.1), pictographs with a key and graphs in jumps (3.MD.3). It also has money. It was built and tested in November and filed under Marc's 2023 strands. Its own words: "No one is asked them now. They are ready for the planets."
+9. **A ready bank of 72 skills sits unused** (section 12). It includes skills nothing else in the game asks: naming shapes (2.G.1, part of 3.G.1), clocks to the minute (3.MD.1), pictographs with a key and graphs in jumps (3.MD.3). It also has money. It was built and tested in November and filed under Marc's 2023 strands. Its own words: "No one is asked them now. They are ready for the planets."
 
 ## What I could not check
 
@@ -298,7 +298,7 @@ Nothing yet: 'No one is asked them now. They are ready for the planets.' It is c
 | Perimeter: add the sides (`perim_labeled`) | 171 | Amazing Areas (Xylophora) | 3.MD.8 |
 | Sides and vertices (`shape_sides`) | 161 | Shapes Quest 1: 2-D shapes | 2.G.1 (below) |
 | Name the shape (`shape_basic`) | 161 | Shapes Quest 1: 2-D shapes | 2.G.1 (below) |
-| Name harder shapes (`shape_more`) | 181 | Shapes Quest 1: 2-D shapes | 3.G.1 |
+| Name harder shapes (`shape_more`) | 181 | Shapes Quest 1: 2-D shapes | 2.G.1 (below), 3.G.1 (part: names only) |
 | What is at the point? (`coord_what`) | 181 | Magnificent Maps (Zephyron) | 5.G.1 (above) |
 | Read a star map (`coord_read`) | 201 | Magnificent Maps (Zephyron) | 5.G.1 (above) |
 | Mark a star map (`coord_plot`) | 201 | Magnificent Maps (Zephyron) | 5.G.1 (above) |
