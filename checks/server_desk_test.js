@@ -63,7 +63,7 @@ const api = URL => { let cookie = ''; return async body => { const r = await fet
     const table = await p.textContent('#cadets'); ok(/Nova/.test(table) && /Vega/.test(table) && /Calm Lark/.test(table), 'the class table shows the pretend cadets and their ship names', table.slice(0, 200));
     ok(/rare/.test(table) && /deck open to battles/.test(table), 'the table shows cards by kind, and whose deck is open');
     ok(/level 6 of 14/.test(table) && /4 belts cleared/.test(table), 'the table shows the asteroid belt: the level and the belts cleared', table.slice(0, 400));
-    ok(/2 practice battles left \(2 used\)/.test(table), 'and the practice battles left', table.slice(0, 400));
+    ok(/3 battles left \(2 used; 2 earned\)/.test(table), '[0.4] and the battles left by Marc\'s rule: 3 to start, 2 earned by 4 belts, 2 used (a credit no longer buys one)', table.slice(0, 400));
     ok(await p.isVisible('#battlebox') && /Nova battled/.test(await p.textContent('#battlelist')) && /moved to Nova/.test(await p.textContent('#battlelist')), 'the battles list says who battled whom, and which card moved', await p.textContent('#battlelist'));
     await p.click('#battlelist summary'); ok(/the enemy ship lost its last part/.test(await p.textContent('#battlelist')), 'the teacher can open what happened in a battle');
     ok((await p.inputValue('#battles')) === 'swap' && (await p.inputValue('#board')) === '1', 'the settings show what is set');

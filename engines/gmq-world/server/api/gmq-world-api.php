@@ -173,6 +173,7 @@ function cleanName(string $s, int $max): string { $s = trim(preg_replace('/\s+/'
 
 require __DIR__ . '/gmq-world-cardlist.php';                   // the card list, and the starter pack rule
 require __DIR__ . '/gmq-world-shipnames.php';                  // [0.4] ship names, picked from a list
+require __DIR__ . '/gmq-world-count.php';                      // [0.4] how many battles a cadet has (Marc's decision 5)
 function shipLock(string $code): string { return 'ships-' . slug($code, 12); }
 /* The ship names classmates already fly (lower case), so two cadets in a class never share one. */
 function takenShips(string $code, string $except): array { $t = []; foreach (cadetsOf($code) as $c) { $n = (string)($c['ship']['name'] ?? ''); if ($n !== '' && ($c['id'] ?? '') !== $except) $t[] = strtolower($n); } return $t; }
@@ -238,13 +239,13 @@ function summary(?array $state): ?array {
     /* the asteroid belt (version 107): S.belt.lvl, 1 to 14 (the game's BELT_LV), and S.belt.pass, how many belts passed at each level */
     $belt = is_array($state['belt'] ?? null) ? $state['belt'] : null; $beltLvl = $belt ? max(1, min(14, (int)($belt['lvl'] ?? 1))) : 0; $belts = 0;
     if ($belt && is_array($belt['pass'] ?? null)) foreach ($belt['pass'] as $v) $belts += is_numeric($v) ? max(0, (int)$v) : 0;
-    /* the battle ration (version 105): S.bat = { used, bought }; every cadet starts with 3 (the game's BAT_START) */
-    $bat = is_array($state['bat'] ?? null) ? $state['bat'] : null; $batUsed = $bat ? max(0, (int)($bat['used'] ?? 0)) : 0;
+    /* [0.4] the battle count by Marc's decision 5 (gmq-world-count.php). Here without live battles; t_class and the cadet's answers add them. */
+    $bc = battleCount($state, 0); $batUsed = $bc['used_game'];
     return ['where' => (string)($state['mode'] ?? ''), 'room' => (string)($state['room'] ?? ''), 'tasks' => min(15, $done), 'parts' => is_array($state['parts'] ?? null) ? min(5, count($state['parts'])) : 0,
         'cards' => count(cardsOf($state)), 'card_kinds' => $kinds, 'secrets' => is_array($state['secrets'] ?? null) ? count($state['secrets']) : 0,
         'voltara_day' => $v ? (int)($v['day'] ?? 0) : 0, 'voltara' => $ending, 'gems' => $t ? (int)($t['gems'] ?? 0) : 0, 'trade_best' => $t ? (int)($t['best'] ?? 0) : 0,
         'hazards' => is_array($state['flu'] ?? null) ? max(0, min(4, (int)($state['flu']['lvl'] ?? 1) - 1)) : 0,
-        'belt' => $beltLvl, 'belts' => $belts, 'battles_used' => $batUsed, 'battles_left' => max(0, 3 + ($bat ? (int)($bat['bought'] ?? 0) : 0) - $batUsed)];
+        'belt' => $beltLvl, 'belts' => $belts, 'battles_used' => $batUsed, 'battles_left' => $bc['left'], 'battles_earned' => $bc['earned'], 'jobs' => $bc['jobs'], 'finds' => $bc['finds'], 'quests' => $bc['quests']];
 }
 /* A rough size of a game, only to notice when a save makes a game go back (a new game by mistake, or an old iPad). */
 function progress(?array $state): int { $m = summary($state); if (!$m) return 0; return $m['tasks'] * 5 + $m['parts'] * 5 + $m['cards'] + $m['secrets'] + $m['voltara_day'] + (int)floor($m['trade_best'] / 1000) + $m['belts'] + $m['battles_used']; }
@@ -266,7 +267,8 @@ function newest(array $s): bool { return empty($s['login']) || hash_equals((stri
 function cadetOut(array $s, array $class, array $more = []): array {
     return ['ok' => true, 'name' => $s['name'], 'class' => $class['name'] ?? '', 'state' => $s['state'], 'rev' => (int)($s['rev'] ?? 0), 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'ai' => aiOn(),
         'names' => $class['names'] ?? 'approve', 'share' => shareOf($class), 'news' => array_values($s['news'] ?? []), 'version' => VERSION,
-        'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at'])] + $more;      // the page may send this iPad's own game as the first save
+        'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at']),
+        'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))] + $more;      // [0.4] the game shows the same count      // the page may send this iPad's own game as the first save
 }
 function allowOf(array $class): string { return implode(', ', is_array($class['allow'] ?? null) ? $class['allow'] : []); }
 function shareOf(array $class): array { return ['board' => !empty($class['board']), 'battles' => (string)($class['battles'] ?? 'off'), 'show' => (string)($class['show'] ?? 'cadet'), 'test_tools' => !empty($class['test_tools'])]; }
@@ -355,7 +357,8 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
             if (progress($state) < progress($s['state'])) backup($s, $s['state'], 'before the game went back');
             $s['state'] = $state; $s['saved_at'] = date('c'); $s['summary'] = summary($state); $s['rev'] = (int)($s['rev'] ?? 0) + 1; $s['caps'] = $caps ?? [];      // what this page can do; an old page says nothing
             writeJson($path, $s);
-            return [200, ['ok' => true, 'saved_at' => $s['saved_at'], 'rev' => $s['rev'], 'ship' => $s['ship'], 'news' => array_values($s['news'] ?? [])] + ($changed ? ['cards' => $state['cards']] : [])];
+            return [200, ['ok' => true, 'saved_at' => $s['saved_at'], 'rev' => $s['rev'], 'ship' => $s['ship'], 'news' => array_values($s['news'] ?? []),
+                'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($state, (int)($s['live_used'] ?? 0))] + ($changed ? ['cards' => $state['cards']] : [])];      // [0.4] the count, with live battles
         });
         out($res[1], $res[0]);
     }
@@ -453,7 +456,8 @@ if (strpos($action, 't_') === 0) {
     $class = readJson(classPath($code)); if (!$class) fail('No such class.', 404);
     if ($action === 't_class') {
         $rows = []; foreach (cadetsOf($code) as $s) $rows[] = ['id' => $s['id'], 'name' => $s['name'], 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'codes_ok' => array_keys($s['codes_ok'] ?? []), 'locked' => ($s['locked_until'] ?? 0) > time(),
-            'summary' => $s['summary'] ?? null, 'backups' => count($s['backups'] ?? []), 'deck_open' => !empty($s['deck']['open']), 'first_from' => $s['first_from'] ?? null];
+            'summary' => $s['summary'] ?? null, 'backups' => count($s['backups'] ?? []), 'deck_open' => !empty($s['deck']['open']), 'first_from' => $s['first_from'] ?? null,
+            'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))];          // [0.4] worked out now: live battles change it between saves
         usort($rows, static function ($a, $b) { return strcmp($a['name'], $b['name']); });
         out(['ok' => true, 'class' => ['code' => $class['code'], 'name' => $class['name'], 'codes' => ($class['codes'] ?? []) + DEFAULT_CODES, 'names' => $class['names'] ?? 'approve', 'closed' => !empty($class['closed']), 'allow' => allowOf($class)] + shareOf($class), 'cadets' => $rows]);
     }
