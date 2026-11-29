@@ -9,7 +9,7 @@ Everything here is **[Proposal]**. Nothing on your site changes until you upload
 
 - **A new folder on your site,** `/var/www/html/gmq-test`, in its own place under the web root. Nothing else on your site changes; it never touches your Math Skills engine or its settings. The class link on GitHub Pages does not change.
 - **Inside it:**
-  - the game, as `play.html` (version 108, the class link's copy of 29 November)
+  - the game, as `play.html` (version 110, the class link's copy of 29 November)
   - the Commander's Desk, as `teacher.html`
   - the server, in `api/`
 - **What you can try:**
@@ -122,7 +122,7 @@ Try each of these. Note what works.
 4. **A second cadet.** On the phone, press **Log out** (it works with the box showing). Log in as **Orbit**, with another 4-digit number. Orbit starts a new game. Play a little. On the Desk, press Refresh: both cadets show.
 5. **A copy to bring back.**
    - On the Desk, press "Clear game" for Orbit. Then press "Older copies", then "Bring this back".
-   - Do something on the phone. The page opens again with the game you brought back, and says "Your Commander changed your game." On a phone, Mission Control's message comes first; read on.
+   - Do something on the phone. The page opens again with the game you brought back. The first thing it says is "Your Commander changed your game."
    - If you look at the phone between clearing and bringing back, it has started a new game. That is right: you cleared it.
 6. **A lock.** On the iPad, press Log out. Type five wrong numbers for Nova. Now even the right number is refused: Nova is locked for ten minutes. On the Desk, press "New secret number" for Nova and type a new one. Nova can log in with it, and the game is there.
 

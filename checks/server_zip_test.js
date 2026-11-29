@@ -1,7 +1,7 @@
 // Marc's steps (engines/gmq-world/READ_ME_FIRST.md), done on this machine with the zip itself. It never touches Marc's site.
 // Step 2: unzip in a pretend web root (/var/www/html, as the steps of 28 November say). Step 3: a data folder beside it. Step 4: copy config.sample.php and make the two changes
 // exactly as the steps say. Step 5: the server check. Step 6: the setup word. Step 7: a class. Step 8: made-up cadets play every try of step 8 (8.1 to 8.6) on the game in the zip,
-// as the steps word them for version 108 on (the box "Your game is open on another iPad", Bring it here, the Desk's buttons). Also: the zip holds no settings file, no saved games, and no key.
+// as the steps word them for version 110 on (the box "Your game is open on another iPad", Bring it here, the Desk's buttons). Also: the zip holds no settings file, no saved games, and no key.
 // Run: node checks/server_zip_test.js      (build the zip first: sh engines/gmq-world/build_test_folder.sh)
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'), ZIP = path.join(ROOT, 'engines', 'gmq-world', 'GMQ_Server_Test_Folder.zip');
@@ -81,8 +81,9 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     await p.locator('div.row', { hasText: 'before you cleared it' }).locator('button').first().click(); await p.waitForTimeout(900);
     ok(((await row('orbit')).summary || {}).secrets === 1, 'step 8.5: Older copies, Bring this back: the game is back on the server');
     await act(phone); await phone.waitForTimeout(2500);
-    const back = await phone.evaluate(() => ({ moon: S.secrets.includes('moon'), note: lines.some(l => /Your Commander changed your game/.test(l.text || '')) }));      /* the game says it among its first lines; on a phone it comes after the room's own message bubble */
-    ok(back.moon && back.note, 'step 8.5: a move on Orbit\'s phone: it says "Your Commander changed your game.", and the game is back', back);
+    const back = await phone.evaluate(() => { const t = lines.map(l => l.text || ''), n = t.findIndex(x => /Your Commander changed your game/.test(x)), m = t.findIndex(x => /^Mission Control/.test(x));
+      return { moon: S.secrets.includes('moon'), said: n, first: n >= 0 && (m < 0 || n < m), seen: /Your Commander changed your game/.test(document.body.innerText) }; });      /* version 109 on: the note comes first, before the place line and Mission Control's story, and is on the screen */
+    ok(back.moon && back.first && back.seen, 'step 8.5: a move on Orbit\'s phone: the game is back, and the first thing it says, on the screen, is "Your Commander changed your game."', back);
     await ipad.click('#netout'); await ipad.waitForTimeout(1500);
     for (let i = 0; i < 5; i++) await login(ipad, 'Nova', '0000');
     await login(ipad, 'Nova', '1357'); const lockMsg = await ipad.textContent('#msg'); ok(/Too many wrong tries/.test(lockMsg), 'step 8.6: five wrong numbers lock Nova: even the right number is refused', lockMsg);
