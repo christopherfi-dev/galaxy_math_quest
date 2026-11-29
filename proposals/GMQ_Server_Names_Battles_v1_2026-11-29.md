@@ -99,7 +99,7 @@ The battle itself runs on both iPads at once (lockstep). The server never plays 
 
 ### The battle
 
-- **A move:** `{ n, round, seat, kind: 'card' | 'choice', value }`.
+- **A move:** `{ n, round, seat, kind: 'card' | 'choice', value }`. Moves are numbered from 1, as the battle piece counts them.
   - The server takes move n only from that seat, only when n is next, and only if the other iPad does not say it is the other seat's turn.
   - A move sent twice is refused.
 - **The clock:** 60 seconds from the first report that step n is waited on. Then the server writes `{ n, round, seat, timeout: true }`, and both iPads let the computer make that one choice. Both iPads do it at the same step, because the computer rolls dice (the battle thread's point).
@@ -129,10 +129,10 @@ The battle itself runs on both iPads at once (lockstep). The server never plays 
 | `checks/server_shipnames_check.py` | the list: 60 + 60 words; every pair through the server's name checks; the stop list; 20,000 offers | pass |
 | `checks/server_battle_count_check.js` | the rule: server and game equal on 5,000 games; a game counted by hand | pass |
 | `checks/server_live_test.js` | live battles with pretend iPads: the room and invites (no, ran out, cancelled, not here, no battles left); an 18-step battle in order; a move out of turn, twice, or for the other seat refused; the clock's timeout; an away child; leaving and coming back; over, disputed, broken (given back), one side, unfinished, both leave; the Desk's list and switch; 5 battles at once (10 iPads), every move once and in order on both iPads | pass |
+| `checks/server_live_piece_test.js` | (added later on 29 November) the battle thread's real piece in two browser pages, with the real server between them: a whole battle (the two iPads stay exact mirrors, a choice runs out of time, both report the same winner), and a child who leaves (the computer finishes, the other's report stands) | pass |
 | every server check that named ships | moved to names from the list | all pass |
 
 **Not tested:**
-- the battle piece's live mode (not built yet)
 - the game's picker and battle room (not wired yet)
 - a real iPad on school wifi
 - your server
