@@ -363,11 +363,11 @@ button{font-family:inherit}
   {"id": "PM-4", "group": "ship part", "part": "Power Module", "kind": "lucky", "name": "Galaxy Battery", "hp": 30, "ap": 20, "text": "The Generator's armour and the Dynamo's power.", "pic": "galaxy-battery", "picture": "a power battery, gold and shining"}
  ],
  "upgrades": [
-  {"id": "U-EC", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Engine Core", "name": "Booster Upgrade", "badge": "L2", "text": "Level 2. Your Engine Core gets HP +4 and AP +3.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "booster-upgrade", "picture": "an engine with three arrows up"},
-  {"id": "U-NS", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Navigation", "name": "Inertial Dampener", "badge": "L2", "text": "Level 2. Your Navigation gets HP +4 and AP +3.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "inertial-dampener", "picture": "a steady compass with three arrows up"},
-  {"id": "U-SG", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Shield Generator", "name": "Magnetic Field Amplifier", "badge": "L2", "text": "Level 2. Your Shield Generator gets HP +4 and AP +3.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "magnetic-field-amplifier", "picture": "a magnet round a shield, three arrows up"},
-  {"id": "U-WS", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Weapons System", "name": "Laser Sight Enhancer", "badge": "L2", "text": "Level 2. Your Weapons System gets HP +4 and AP +3.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "laser-sight-enhancer", "picture": "a laser sight with three arrows up"},
-  {"id": "U-PM", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Power Module", "name": "Battery Optimizer", "badge": "L2", "text": "Level 2. Your Power Module gets HP +4 and AP +3.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "battery-optimizer", "picture": "a battery with three arrows up"}
+  {"id": "U-EC", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Engine Core", "name": "Booster Upgrade", "badge": "L2", "text": "Level 2 in every battle. HP +4 and AP +3 for your Engine Core.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "booster-upgrade", "picture": "an engine with three arrows up"},
+  {"id": "U-NS", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Navigation", "name": "Inertial Dampener", "badge": "L2", "text": "Level 2 in every battle. HP +4 and AP +3 for your Navigation.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "inertial-dampener", "picture": "a steady compass with three arrows up"},
+  {"id": "U-SG", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Shield Generator", "name": "Magnetic Field Amplifier", "badge": "L2", "text": "Level 2 in every battle. HP +4 and AP +3 for your Shield Generator.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "magnetic-field-amplifier", "picture": "a magnet round a shield, three arrows up"},
+  {"id": "U-WS", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Weapons System", "name": "Laser Sight Enhancer", "badge": "L2", "text": "Level 2 in every battle. HP +4 and AP +3 for your Weapons System.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "laser-sight-enhancer", "picture": "a laser sight with three arrows up"},
+  {"id": "U-PM", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Power Module", "name": "Battery Optimizer", "badge": "L2", "text": "Level 2 in every battle. HP +4 and AP +3 for your Power Module.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "battery-optimizer", "picture": "a battery with three arrows up"}
  ],
  "ideas": [
   {"id": "X01", "group": "idea", "type": "defence", "rarity": "rare", "name": "Fraction Field", "badge": "½", "text": "Block half of the attack on you this round.", "ops": [{"op": "x"}], "maths": "half of their attack", "from": "Division Defender, Fraction Frigate", "ask": "What is half of 55? The card needs a rule for odd numbers: the bigger half, or the smaller.", "pic": "fraction-field", "picture": "a shield cut in half"},
@@ -689,7 +689,8 @@ function starterPack(data,seed){
 }
 /* STARTER-END */
 /* A child's own deck (deck_rules in cards.json). ids: the battle cards and upgrade cards the child owns; a card owned twice is in twice.
-   upgrades: 'card' (an upgrade is a card played in the battle, as built) or 'lasting' (an upgrade owned makes that part Level 2 before every battle): the plan's decision 1, Marc's. */
+   upgrades: 'lasting' (an upgrade owned makes that part Level 2 before every battle: Marc's decision, 29 November) or 'card' (the old way: an upgrade is a card played in the battle;
+   kept so battles played before 29 November can still be checked). */
 function ownDeck(ids,seed,upgrades,spy){
  var S={seed:(Math.abs(Math.floor(seed||0))%2147483646)+1},deck=[],ups=[],spies=[],lent=[],left=[],lvl2=[],own=0,guard=null;
  DATA.cards.forEach(function(c){if(!guard&&c.type==='guard')guard=c.id;});
@@ -958,7 +959,7 @@ function partSVG(p,uid){
 var B=GMQBattle;B.load(DATA);
 var el=function(id){return document.getElementById(id);};
 /* A battle with a child's own cards. The game sets GMQ_OWN before this page runs (see docs/battle/own.html):
-   {cards:[card ids], parts:[ship part ids], seed:n, upgrades:'card'|'lasting', back:'words on the way out'}. Without it, this is Marc's practice battle.
+   {cards:[card ids], parts:[ship part ids], seed:n, upgrades:'lasting' (the default, Marc 29 November)|'card' (the old way), back:'words on the way out'}. Without it, this is Marc's practice battle.
    deck:'practice' (Marc, 29 November): both sides fly the practice deck, the same 20 cards, with five Standard parts; the child's own cards, parts and upgrades are not used. */
 var OWN=window.GMQ_OWN||null,PRACTICE=!!(OWN&&OWN.deck==='practice');
 function tell(m){try{if(OWN&&window.parent&&window.parent!==window)window.parent.postMessage(m,'*');}catch(e){}}
@@ -1512,14 +1513,16 @@ function drawSetup(){
 function openSetup(){show('rules',false);show('logv',false);show('help',false);el('pop').className='';if(OWN){drawOwn();show('ownsetup',true);return;}drawSetup();show('setup',true);}
 /* ---------- a battle with your own cards ---------- */
 function ownKinds(i){var k=['standard'];if(PRACTICE)return k;(OWN.parts||[]).forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id&&p.part===B.PARTS[i]&&k.indexOf(p.kind)<0)k.push(p.kind);});});return k;}
-function ownPlan(){if(PRACTICE)return {deck:B.practiceDeck(),lvl2:[],lent:[],left:[],own:0};return B.ownDeck(OWN.cards,OWN.seed||1,OWN.upgrades==='lasting'?'lasting':'card',U.spy||null);}
+function ownPlan(){if(PRACTICE)return {deck:B.practiceDeck(),lvl2:[],lent:[],left:[],own:0};return B.ownDeck(OWN.cards,OWN.seed||1,upMode(),U.spy||null);}
+/* Marc, 29 November: ship upgrades last. An upgrade card owned makes that part Level 2 in every battle. 'card' only when the game asks for the old way */
+function upMode(){return OWN&&OWN.upgrades==='card'?'card':'lasting';}
 function ownSpies(){var o=[];if(PRACTICE)return o;(OWN.cards||[]).forEach(function(id){var c=B.card(id);if(c&&c.type==='spy'&&o.indexOf(id)<0)o.push(id);});return o;}
 function deckWords(d,who){var n={attack:0,defence:0,repair:0,spy:0,guard:0,upgrade:0};d.forEach(function(id){n[B.card(id).type]++;});
  var parts=[n.attack+' attack',n.defence+' defence',n.repair+' repair',n.spy===1?'1 Spy':n.spy+' Spy',n.guard===1?'1 Station Guard':n.guard+' Station Guards'];if(n.upgrade)parts.push(n.upgrade===1?'1 upgrade':n.upgrade+' upgrades');
  return who+' deck has '+d.length+' cards: '+parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]+'.';}
 function stakeBox(c,label,k){var h='<div class="st"'+(c&&c.id&&B.card(c.id)?' data-id="'+c.id+'"':'')+'>'+esc(label);if(c&&c.id&&B.card(c.id)){h+=cardSVG(B.card(c.id),'K'+k);}else{h+='<div class="plain">'+esc(c?(c.name||'a card'):'a card')+(c&&c.kind?'<br><small>'+esc(c.kind)+'</small>':'')+'</div>';}return h+'</div>';}
 function rivalParts(){var k=['standard','standard','standard','standard','standard'];(RIVAL.parts||[]).forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id){var i=B.PARTS.indexOf(p.part);if(k[i]==='standard')k[i]=p.kind;}});});return k;}
-function rivalPlan(seed){return B.ownDeck(RIVAL.cards,seed,OWN.upgrades==='lasting'?'lasting':'card',null);}
+function rivalPlan(seed){return B.ownDeck(RIVAL.cards,seed,upMode(),null);}
 function drawRival(){
  var nm=RIVAL.name||'Your classmate',ch=RIVAL.kind==='challenge';
  el('otitle').textContent=(ch?'A challenge battle':'A friendly battle')+' against '+nm+'\u2019s deck';
@@ -1585,7 +1588,7 @@ function ownBattle(seed){
  else foe=B.foeDeck(P.deck,seed+101);
  U.own={deck:P.deck,lvl2:P.lvl2,lent:P.lent};U.opts=B.defaults();
  U.S=B.newBattle(U.opts,U.kinds,fk,seed,[P.deck,foe],[P.lvl2,fl]);
- U.S.start={seed:seed,opts:B.defaults(),kinds:[U.kinds.slice(),fk.slice()],decks:[P.deck.slice(),foe.slice()],lvl2:[P.lvl2.slice(),fl.slice()]};U.S.rec=[];   /* so the battle can be played again and checked (B.replay) */show('ownsetup',false);
+ U.S.start={seed:seed,opts:B.defaults(),kinds:[U.kinds.slice(),fk.slice()],decks:[P.deck.slice(),foe.slice()],lvl2:[P.lvl2.slice(),fl.slice()],upgrades:PRACTICE?'none':upMode()};U.S.rec=[];   /* so the battle can be played again and checked (B.replay) */show('ownsetup',false);
  if(RIVAL&&RIVAL.kind==='challenge')tell({gmqBattle:'accept',battle:RIVAL.battle||''});   /* now it counts: the game tells the server (battle_accept) */
  save();startPick();
 }

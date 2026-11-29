@@ -36,12 +36,12 @@ function play(st) {
   const srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 900)); const br = await chromium.launch();
   try {
     const T = api(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
-    await T({ action: 't_set', class: CODE, names: 'auto', battles: 'swap', test_tools: true });
+    await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', battles: 'swap', test_tools: true });
     const kid = async (name, ship) => { const c = api(); await c({ action: 'join', class: CODE, name, pin: '1357' }); await c({ action: 'name', ship }); await c({ action: 'test_starter' }); await c({ action: 'deck', open: true }); return c; };
     /* a fresh challenger and classmate for each battle, so both always have a card to put up. The last four are the crafted records an
        independent review used to fool the first version of the check (26 November, night). */
-    const CASES = [['honest', 'Nova', 'Red Kite', 'Orbit', 'Blue Fox'], ['false claim', 'Juno', 'Gold Bee', 'Pixel', 'Sun Moth'], ['weakened', 'Lumen', 'Sky Whale', 'Vega', 'Iron Owl'],
-      ['ship', 'Tycho', 'Opal Jet', 'Astra', 'Tin Wolf'], ['lent epics', 'Bolt', 'Fern Ray', 'Cosmo', 'Ice Lark'], ['seed', 'Quill', 'Moon Crab', 'Zephyr', 'Dust Hawk'], ['huge rules', 'Rocket', 'Star Seed', 'Comet', 'Mint Rover']];
+    const CASES = [['honest', 'Nova', 'Calm Lark', 'Orbit', 'Kind Fox'], ['false claim', 'Juno', 'Keen Hawk', 'Pixel', 'Wise Owl'], ['weakened', 'Lumen', 'Proud Lion', 'Vega', 'Glad Wren'],
+      ['ship', 'Tycho', 'Warm Halo', 'Astra', 'Bold Heron'], ['lent epics', 'Bolt', 'Lucky Otter', 'Cosmo', 'Merry Finch'], ['seed', 'Quill', 'Quick Wren', 'Zephyr', 'Noble Hawk'], ['huge rules', 'Rocket', 'Steady Moon', 'Comet', 'Trusty Rover']];
     const ch = {}; for (const c of CASES) { ch[c[1]] = await kid(c[1], c[2]); ch[c[3]] = await kid(c[3], c[4]); }
     const results = [];
     for (const [kind, who, , , ship] of CASES) {

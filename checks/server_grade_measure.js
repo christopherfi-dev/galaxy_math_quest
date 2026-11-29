@@ -24,7 +24,7 @@ let u = 0; const game = (i, lv) => ({ mode: 'station', level: lv, done: Object.f
   const srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore', env: Object.assign({}, process.env, { PHP_CLI_SERVER_WORKERS: '8' }) }); await sleep(1000);
   try {
     const T = client(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend Grade 3' })).code;
-    await T({ action: 't_set', class: CODE, names: 'auto', board: true, battles: 'friendly' });
+    await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', board: true, battles: 'friendly' });
     const kids = Array.from({ length: N }, (_, i) => ({ i, name: made(i), A: client(), B: client() }));
     await Promise.all(kids.map(async k => { await k.A({ action: 'join', class: CODE, name: k.name, pin: '1234' }); const j = await k.B({ action: 'join', class: CODE, name: k.name, pin: '1234' });
       if (!j.ok) wrong.push(k.name + ' could not log in: ' + j.error); k.rev = j.rev; await k.B({ action: 'name', ship: 'Ship ' + SYL[k.i % 10] + SYL[(k.i + 3) % 10] }); await k.B({ action: 'deck', open: true }); }));

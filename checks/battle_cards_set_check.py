@@ -386,7 +386,7 @@ if '--csv' in sys.argv:
         w.writerow(['group', 'id', 'name', 'what it is', 'kind', 'HP', 'AP', 'badge', 'words on the card', 'what the child works out', 'it grew from', 'rules sheet', 'picture key', 'the picture', 'new on 26 November', 'needs from Marc'])
         for p in parts: w.writerow(['ship part', p['id'], p['name'], p['part'], K[p['kind']]['name'], p['hp'], p['ap'], '', p['text'], '', 'your 2023 name', 'section 1', p['pic'], p['picture'], '', 'how a child gets one'])
         for c in cards: w.writerow(['battle card', c['id'], c['name'], c.get('sym') or c['type'], c['rarity'], '', '', c['badge'], c['text'], c['maths'], c['from'], '; '.join(sorted({RULES[o['op']] for o in c['ops']})), c['pic'], c['picture'], '' if c['id'] in OLD72 else 'new', ''])
-        for c in ups: w.writerow(['upgrade', c['id'], c['name'], c['part'], 'Level 2', 4, 3, c['badge'], c['text'], c['maths'], c['from'], RULES['upgrade'], c['pic'], c['picture'], '', 'decision 1: lasting, or one battle?'])
+        for c in ups: w.writerow(['upgrade', c['id'], c['name'], c['part'], 'Level 2', 4, 3, c['badge'], c['text'], c['maths'], c['from'], RULES['upgrade'], c['pic'], c['picture'], '', 'decided: it lasts (Marc, 29 November)'])
         for c in ideas: w.writerow(['idea, not in the set', c['id'], c['name'], c['type'], c['rarity'], '', '', c['badge'], c['text'], c['maths'], c['from'], 'no rule yet', c['pic'], c['picture'], '' if c['id'] in OLD72 else 'new', c['ask']])
     print('     wrote', os.path.relpath(path))
 print('ALL OK' if not bad else 'FAILED: ' + '; '.join(bad))

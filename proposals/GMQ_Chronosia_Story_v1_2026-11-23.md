@@ -855,3 +855,32 @@ A reviewer read this note with only `CLAUDE.md` and the handoff. It never saw th
 
 **What the reviewer could not do,** in its own words: it never saw the game, your pages or the check script, and on its last read it searched the unchanged parts and did not read them again. "A fault in an unchanged part that I passed four times could still be there."
 
+
+---
+
+## 14. Answers to the painted rooms plan (29 November)
+
+**Asked by the main thread** (the conductor), for the painted rooms thread's plan, `proposals/GMQ_Chronosia_Painted_v1_2026-11-29.md`, section 2b and decision 3. Checked against this note's rules (section 2a), its customs (section 1), Task 16, decision 14 and section 5g. **None of this changes a quest.** All [Proposal].
+
+| | Addition | Answer | Why |
+|---|---|---|---|
+| 1 | **A ford in the slow east** (C4 to D4) | **Changed** | R2 allows it: the river is slow in the east. **But D4 is the dock of Task 16.** Its boat must stay out of reach ("a post stands out in the river, too far to reach"), and the child times a hook to catch it. A ford that lands at the dock invites "Why not wade out to the boat?" **So:** the ford crosses upstream of the dock, on a shelf of stones, and says why the boat is out of reach: "The ford is a shelf of stones. Off it, the water is deep and slow. The boat keeps to the deep." If that cannot be placed away from the dock, **leave the corners short** |
+| 2 | **The Rapids** (west of the bridge), fish that jump backwards | **Yes** | R2: the river is fast in the west. A leaf "gone in a blink" shows the rule with a child's own eyes. Backwards things already belong here (R3, the Backward Mountain). **One condition:** the stepping stones are found by exploring, as the plan says, and never opened by a number or a pattern (your rule of 25 and 26 November: "Counts and patterns aren't keys") |
+| 3 | **Tick Lane:** homes, the slow-bread baker, the shadow-tag children | **Yes, with its people written below,** and two of its touches changed | It is decision 14 (the ordinary people), and section 1's own customs. **Changed:** "washing that dries before it is hung" and "a cat that naps in the past" both run time backwards, and R15 says nobody but the Watcher winds time back. In their place: washing hung in the one slow patch of the lane, still dripping since morning (R1); and a cat asleep in that slow patch, which has been yawning all afternoon. **Place it west of the Hollow Tree:** its baker's loaf and its children belong to the baby's first sunset there |
+| 4 | **The Lookout** (east of the White Arch): the next valley under its own stripe of sky; the backwards bird | **Yes, with one limit** | Section 5g: the map is one valley of eight. **The limit:** the moment when all eight valleys light their lamps at once belongs to the Clock Tower ("From the tower top, eight valleys light their lamps at once"). So the Lookout shows **one** valley far off, and after the day turns, only that valley's lamps. The tower keeps the eight |
+
+### 14a. Tick Lane's people
+
+Every line ties to something already in this note. Nothing here asks a child for maths.
+
+- **The lane before the seventh quake:** empty. Faces at the windows. **Every clock over every door says 5:04**, because each listens for the great clock (R12), which stopped at 5:04 (R14). A child can ask why. Anyone at a window: "All our clocks wait for the great one."
+- **The baker of slow bread.** Dough left by the slow pond rises for a week (R2). Her loaf is ready for the baby's first sunset at the Hollow Tree, and the sunset will not come. "The bread is ready. The evening is not." **After the seventh quake:** she carries the loaf to the Hollow Tree.
+- **The shadow-tag children.** Called indoors when the quakes began. They press their noses to the glass. "Shadow tag is best in the evening. The shadows are long." **After the seventh quake:** they pour out into the lane, and their chalk rings on the landing field are used again.
+- **The first-sunset song** [new]: when a baby's birth clock is wound at its first sunset, the lane sings. Today nobody has sung it for a day that will not end. **After the seventh quake:** the child hears it from the Hollow Tree. It gives the lane a song, which section 1 said was missing.
+- **The runner's door:** one of the eight runners lives here. Her door is shut; she is at the Clock Tower, waiting for the evening call. A child who has met the runners can say so.
+- **A cat** asleep in the lane's one slow patch (R1), yawning all afternoon, beside washing still dripping since morning.
+- **For later** (section 5g, daily work): the baker's slow bread is the first "daily work" a valley can offer, with new numbers each time. Tick Lane is where it would live.
+
+**Names, said aloud:** "Tick Lane" and "the first-sunset song" are original. I know of no famous character or place by either name.
+
+**What could prove this wrong:** if children do not notice the lane change after the seventh quake, its people carry nothing. Watch one child walk back through it.

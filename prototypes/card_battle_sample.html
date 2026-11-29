@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GMQ new cards: a sample</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b1020;color:#e8ecf5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:24px;margin:6px 0 8px}
+h2{font-size:19px;margin:26px 0 6px;color:#ffd84a}
+p,li{font-size:16px;line-height:1.45}
+.lead{color:#c9d2ea}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;margin-top:10px}
+.cell{background:#111a33;border-radius:14px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px}
+.cell svg{width:100%;height:auto;display:block}
+.cell .wk{font-size:13.5px;line-height:1.35;color:#dfe5f3}
+.cell .wk b{color:#fff}
+.cell .fr{font-size:12.5px;line-height:1.35;color:#9aa6c4}
+.new{background:#3a2f0b;border:2px solid #ffd23f;border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.35;color:#fff3c4}
+.new b{color:#ffd23f}
+.picks{display:flex;gap:6px}
+.picks button{flex:1 1 0;font:inherit;font-size:14px;font-weight:800;border-radius:10px;border:2px solid #4a5a90;background:#1c2748;color:#fff;padding:8px 4px;min-height:44px;cursor:pointer}
+.picks button.on[data-p="keep"]{background:#16a34a;border-color:#4ade80}
+.picks button.on[data-p="change"]{background:#a16207;border-color:#facc15}
+.picks button.on[data-p="drop"]{background:#991b1b;border-color:#f87171}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;margin-top:10px}
+.memo{background:#111a33;border-radius:14px;padding:12px 14px;margin-top:10px}
+textarea{width:100%;min-height:150px;font:inherit;font-size:14px;border-radius:10px;border:2px solid #4a5a90;background:#0e1530;color:#fff;padding:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.row button{font:inherit;font-size:16px;font-weight:800;border-radius:12px;border:2px solid #4a5a90;background:#1c2748;color:#fff;padding:10px 14px;min-height:46px;cursor:pointer}
+.row button.go{background:#16a34a;border-color:#4ade80}
+.small{font-size:13px;color:#8f9bbd}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cell{padding:6px}.cell .wk{font-size:12.5px}.cell .fr{font-size:11.5px}.picks button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>New cards: a sample</h1>
+<p class="lead">You asked for a much bigger bag of cards, with creative names, so friends do not hold the same cards. Here are 25 new cards, as they would look. None of them is in a deck yet. Under each card: tap <b>Keep</b>, <b>Change</b> or <b>Drop</b>. At the bottom, copy your answers and send them.</p>
+<p class="small">The plan (the size, the mix, how packs and rewards draw): <code>proposals/GMQ_Card_Set_Plan_v2_2026-11-29.md</code>. From the battle thread, 29 November.</p>
+
+<h2>1. The card you remember</h2>
+<p>"The triple shot which blows through the shield, and then does two more hits." I think it is your 2023 <b>Galaxy Grater</b>: a Spy card, so it goes past the shield, and it hits three parts. Your 2023 card did 20 to each part; that would destroy three Standard parts at once. Here it does 9 to each. My second guess is <b>Prime Number Powerhouse</b> (triple your attack), here called Triple Drive. <b>Which one did you mean?</b> Both are in the epics below.</p>
+<div class="two" id="remember"></div>
+
+<h2>2. New common cards (10)</h2>
+<p>Small, clear jobs: "a few points here, there". Numbers that are good for adding in your head.</p>
+<div class="grid" id="common"></div>
+
+<h2>3. New rare cards (8)</h2>
+<p>Bigger numbers, or two small jobs on one card.</p>
+<div class="grid" id="rare"></div>
+
+<h2>4. New epic cards (7)</h2>
+<p>Surprises, within your rules. Three come back from your 2023 epics as they were. Four need a small new piece of battle code (<b>new step</b>): I build those only if you say yes.</p>
+<div class="grid" id="epic"></div>
+
+<h2>5. Your answers</h2>
+<div class="memo">
+<p>They are kept on this iPad. Copy them and send them to the main thread.</p>
+<textarea id="out" readonly aria-label="Your answers"></textarea>
+<div class="row"><button class="go" id="copy" type="button">Copy my answers</button><button id="clear" type="button">Start again</button></div>
+<p class="small" id="said" role="status"></p>
+</div>
+</main>
+
+<script id="kinddata" type="application/json">
+[{"key": "standard", "name": "Standard", "colour": "#9aa6b8", "rule": "The middle. A fair share of HP and of AP.", "hp": 0, "ap": 0}, {"key": "guardian", "name": "Guardian", "colour": "#3b82f6", "rule": "Tougher: 5 more HP, 5 less AP.", "hp": 5, "ap": -5}, {"key": "striker", "name": "Striker", "colour": "#ef4444", "rule": "Stronger: 5 less HP, 5 more AP.", "hp": -5, "ap": 5}, {"key": "lucky", "name": "Lucky Draw", "colour": "#f5c518", "rule": "The best of both: 5 more HP and 5 more AP.", "hp": 5, "ap": 5}]
+</script>
+<script id="sampledata" type="application/json">
+{
+ "version": "sample v1, 2026-11-29",
+ "about": [
+  "A sample of new cards for Marc, before the whole bigger set is made. The battle thread owns it. Not in any deck yet: nothing here is in cards.json.",
+  "Plan: proposals/GMQ_Card_Set_Plan_v2_2026-11-29.md. Page: docs/battle/sample.html (built by python3 checks/battle_sample_build.py).",
+  "step: 'built' means the battle can already play it; 'new' means it needs a small new piece of battle code, which Marc OKs first."
+ ],
+ "remember": [
+  "S14",
+  "X08"
+ ],
+ "cards": [
+  {
+   "id": "A28",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "common",
+   "name": "Meteor Pebble",
+   "badge": "+3",
+   "text": "Add 3 to your attack this round.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 3
+    }
+   ],
+   "maths": "AP + 3",
+   "from": "new, 29 November: \"a few points here, there\" (Marc)",
+   "step": "built",
+   "pic": "meteor-pebble",
+   "picture": "a tiny pebble with a spark for a tail"
+  },
+  {
+   "id": "A29",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "common",
+   "name": "Rocket Hiccup",
+   "badge": "+7",
+   "text": "Add 7 to your attack this round.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 7
+    }
+   ],
+   "maths": "AP + 7",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "rocket-hiccup",
+   "picture": "a small rocket hiccuping a puff of fire"
+  },
+  {
+   "id": "A30",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "common",
+   "name": "Starling Swoop",
+   "badge": "+9",
+   "text": "Add 9 to your attack this round.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 9
+    }
+   ],
+   "maths": "AP + 9 (add 10, take away 1)",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "starling-swoop",
+   "picture": "a bird made of stars diving"
+  },
+  {
+   "id": "A31",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "common",
+   "name": "Moon Marble",
+   "badge": "+11",
+   "text": "Add 11 to your attack this round.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 11
+    }
+   ],
+   "maths": "AP + 11 (add 10, then 1)",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "moon-marble",
+   "picture": "a marble with a tiny moon inside, rolling fast"
+  },
+  {
+   "id": "D28",
+   "group": "battle card",
+   "type": "defence",
+   "rarity": "common",
+   "name": "Pillow Planet",
+   "badge": "−5",
+   "text": "Block 5 of the attack on you. A broken shield comes back with 5 HP.",
+   "ops": [
+    {
+     "op": "block",
+     "n": 5
+    }
+   ],
+   "maths": "their attack − 5",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "pillow-planet",
+   "picture": "a soft round planet that a laser sinks into"
+  },
+  {
+   "id": "D29",
+   "group": "battle card",
+   "type": "defence",
+   "rarity": "common",
+   "name": "Bubble Wall",
+   "badge": "−7",
+   "text": "Block 7 of the attack on you. A broken shield comes back with 7 HP.",
+   "ops": [
+    {
+     "op": "block",
+     "n": 7
+    }
+   ],
+   "maths": "their attack − 7",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "bubble-wall",
+   "picture": "a wall of shiny bubbles"
+  },
+  {
+   "id": "D30",
+   "group": "battle card",
+   "type": "defence",
+   "rarity": "common",
+   "name": "Puff Cloud",
+   "badge": "+5",
+   "text": "Add 5 HP to your Main Shield. A broken shield comes back.",
+   "ops": [
+    {
+     "op": "shield_add",
+     "n": 5
+    }
+   ],
+   "maths": "shield + 5",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "puff-cloud",
+   "picture": "a small round cloud puffing up a shield"
+  },
+  {
+   "id": "R28",
+   "group": "battle card",
+   "type": "repair",
+   "rarity": "common",
+   "name": "Sticky Stars",
+   "badge": "+4",
+   "text": "Repair 4 HP on one of your working parts.",
+   "ops": [
+    {
+     "op": "repair_one",
+     "n": 4
+    }
+   ],
+   "maths": "part HP + 4",
+   "from": "new, 29 November: \"a few points ... at hit points or life\" (Marc)",
+   "step": "built",
+   "pic": "sticky-stars",
+   "picture": "star-shaped stickers patching a dent"
+  },
+  {
+   "id": "R29",
+   "group": "battle card",
+   "type": "repair",
+   "rarity": "common",
+   "name": "Fix-It Fireflies",
+   "badge": "+1",
+   "text": "Repair 1 HP on every one of your working parts.",
+   "ops": [
+    {
+     "op": "repair_all",
+     "n": 1
+    }
+   ],
+   "maths": "each part HP + 1 (1 × the parts)",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "fix-it-fireflies",
+   "picture": "fireflies, each carrying a tiny bolt"
+  },
+  {
+   "id": "S12",
+   "group": "battle card",
+   "type": "spy",
+   "rarity": "common",
+   "name": "Space Mosquito",
+   "badge": "2",
+   "text": "Spy! 2 damage to one enemy part. You choose it.",
+   "ops": [
+    {
+     "op": "spy",
+     "n": 2,
+     "parts": 1
+    }
+   ],
+   "maths": "their part HP − 2",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "space-mosquito",
+   "picture": "a tiny buzzing robot mosquito"
+  },
+  {
+   "id": "A32",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "rare",
+   "name": "Supernova Sneeze",
+   "badge": "+19",
+   "text": "Add 19 to your attack this round.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 19
+    }
+   ],
+   "maths": "AP + 19 (add 20, take away 1)",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "supernova-sneeze",
+   "picture": "a star sneezing a burst of light"
+  },
+  {
+   "id": "A33",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "rare",
+   "name": "Comet Cannonball",
+   "badge": "+22",
+   "text": "Add 22 to your attack this round.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 22
+    }
+   ],
+   "maths": "AP + 22 (add 20, then 2)",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "comet-cannonball",
+   "picture": "a comet shaped like a cannonball"
+  },
+  {
+   "id": "A34",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "rare",
+   "name": "Zap and Patch",
+   "badge": "+15",
+   "text": "Add 15 to your attack. Repair 3 HP on one working part.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 15
+    },
+    {
+     "op": "repair_one",
+     "n": 3
+    }
+   ],
+   "maths": "AP + 15, and one part + 3",
+   "needs": "Needs Weapons and Power Module",
+   "from": "new, 29 November: two small jobs on one rare card",
+   "step": "built",
+   "pic": "zap-and-patch",
+   "picture": "a laser with a sticking plaster on it"
+  },
+  {
+   "id": "D31",
+   "group": "battle card",
+   "type": "defence",
+   "rarity": "rare",
+   "name": "Iceberg Wall",
+   "badge": "−24",
+   "text": "Block 24 of the attack on you. A broken shield comes back with 24 HP.",
+   "ops": [
+    {
+     "op": "block",
+     "n": 24
+    }
+   ],
+   "maths": "their attack − 24 (two dozen)",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "iceberg-wall",
+   "picture": "a floating iceberg in front of a ship"
+  },
+  {
+   "id": "D32",
+   "group": "battle card",
+   "type": "defence",
+   "rarity": "rare",
+   "name": "Aurora Curtain",
+   "badge": "+18",
+   "text": "Add 18 HP to your Main Shield. A broken shield comes back.",
+   "ops": [
+    {
+     "op": "shield_add",
+     "n": 18
+    }
+   ],
+   "maths": "shield + 18",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "aurora-curtain",
+   "picture": "green and pink lights hanging like a curtain"
+  },
+  {
+   "id": "R30",
+   "group": "battle card",
+   "type": "repair",
+   "rarity": "rare",
+   "name": "Gear Garden",
+   "badge": "16",
+   "text": "Share 16 HP between your working parts, any way you like.",
+   "ops": [
+    {
+     "op": "repair_share",
+     "n": 16
+    }
+   ],
+   "maths": "split 16 into parts, then add each",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "gear-garden",
+   "picture": "gears growing like flowers"
+  },
+  {
+   "id": "R31",
+   "group": "battle card",
+   "type": "repair",
+   "rarity": "rare",
+   "name": "Comet Doctor",
+   "badge": "+18",
+   "text": "Repair 18 HP on one of your working parts.",
+   "ops": [
+    {
+     "op": "repair_one",
+     "n": 18
+    }
+   ],
+   "maths": "part HP + 18",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "comet-doctor",
+   "picture": "a comet with a doctor's bag"
+  },
+  {
+   "id": "S13",
+   "group": "battle card",
+   "type": "spy",
+   "rarity": "rare",
+   "name": "Shadow Sparrows",
+   "badge": "5+5",
+   "text": "Spy! 5 damage to each of two enemy parts. You choose them.",
+   "ops": [
+    {
+     "op": "spy",
+     "n": 5,
+     "parts": 2
+    }
+   ],
+   "maths": "two parts, each HP − 5",
+   "from": "new, 29 November",
+   "step": "built",
+   "pic": "shadow-sparrows",
+   "picture": "two dark birds slipping past a shield"
+  },
+  {
+   "id": "S14",
+   "group": "battle card",
+   "type": "spy",
+   "rarity": "epic",
+   "name": "Galaxy Grater",
+   "badge": "9×3",
+   "text": "Spy! 9 damage to each of three enemy parts. You choose them.",
+   "ops": [
+    {
+     "op": "spy",
+     "n": 9,
+     "parts": 3
+    }
+   ],
+   "maths": "three parts, each HP − 9 (27 in all)",
+   "from": "Marc's 2023 epic Galaxy Grater (#148): 20 on three parts, past the shield. 9 here, so it shocks but does not end the battle: a Standard Weapons System (10 HP) keeps 1 HP",
+   "step": "built",
+   "pic": "galaxy-grater",
+   "picture": "a giant cheese grater made of stars, three sparks flying off"
+  },
+  {
+   "id": "A35",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "epic",
+   "name": "Quantum Overload",
+   "badge": "+80",
+   "text": "Add 80 to your attack this round.",
+   "ops": [
+    {
+     "op": "atk_add",
+     "n": 80
+    }
+   ],
+   "maths": "AP + 80",
+   "from": "Marc's 2023 epic Quantum Overload (#114), the same",
+   "step": "built",
+   "pic": "quantum-overload",
+   "picture": "a laser glowing white-hot, sparks everywhere"
+  },
+  {
+   "id": "R32",
+   "group": "battle card",
+   "type": "repair",
+   "rarity": "epic",
+   "name": "Auto-Repair System",
+   "badge": "+15",
+   "text": "Repair 15 HP on every one of your working parts.",
+   "ops": [
+    {
+     "op": "repair_all",
+     "n": 15
+    }
+   ],
+   "maths": "each part HP + 15 (15 × the parts)",
+   "from": "Marc's 2023 epic Auto-Repair System (#112), the same",
+   "step": "built",
+   "pic": "auto-repair-system",
+   "picture": "robot arms mending every part at once"
+  },
+  {
+   "id": "X08",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "epic",
+   "name": "Triple Drive",
+   "badge": "×3",
+   "text": "Triple your ship's AP for this attack.",
+   "ops": [
+    {
+     "op": "atk_triple"
+    }
+   ],
+   "maths": "AP + AP + AP",
+   "from": "Marc's 2023 epic Prime Number Powerhouse (#98): \"Triples the player's attack\". An idea waiting since 26 November",
+   "step": "new",
+   "ask": "A Standard ship hits for 165. Under today's rules a shield that breaks soaks up the rest, so with a shield up it only breaks the shield; with no shield it can destroy a whole Standard ship (100 HP). Doubling Drive (110) can too. Keep it?",
+   "pic": "triple-drive",
+   "picture": "one beam splitting into three"
+  },
+  {
+   "id": "A36",
+   "group": "battle card",
+   "type": "attack",
+   "rarity": "epic",
+   "name": "Comet Volley",
+   "badge": "+5+5",
+   "text": "Fire! Then 2 more hits of 5, past the shield, on enemy parts you choose.",
+   "ops": [
+    {
+     "op": "atk_volley",
+     "n": 5,
+     "parts": 2
+    }
+   ],
+   "maths": "your attack, then two parts, each HP − 5",
+   "from": "new, 29 November: Marc's \"triple shot which blows through the shield, and then does two more hits\"",
+   "step": "new",
+   "ask": "Two extra hits that go past the shield, like a Spy, on an attack card. May a Station Guard stop them? [pick: no: it is not a Spy card, and one Spy in each deck stays the rule]",
+   "pic": "comet-volley",
+   "picture": "one big laser and two small comets curving round a shield"
+  },
+  {
+   "id": "D33",
+   "group": "battle card",
+   "type": "defence",
+   "rarity": "epic",
+   "name": "Shield Swap",
+   "badge": "swap",
+   "text": "Your Main Shield and the enemy's Main Shield change places.",
+   "ops": [
+    {
+     "op": "shield_swap"
+    }
+   ],
+   "maths": "compare the two shields: which is bigger?",
+   "from": "new, 29 November: a surprise, with numbers to compare",
+   "step": "new",
+   "ask": "If your shield is 20 and theirs is 90, you get 90 and they get 20. If either ship has lost its Shield Generator, the card does nothing. Keep it?",
+   "pic": "shield-swap",
+   "picture": "two shield bubbles trading places, arrows between them"
+  },
+  {
+   "id": "R33",
+   "group": "battle card",
+   "type": "repair",
+   "rarity": "epic",
+   "name": "Exponential Energy",
+   "badge": "×2",
+   "text": "Double the HP of each of your working parts. Never past full HP.",
+   "ops": [
+    {
+     "op": "repair_double"
+    }
+   ],
+   "maths": "each part: HP + HP, up to its full HP",
+   "from": "Marc's 2023 epic Exponential Energy (#100): \"Doubles the player's remaining HP for all ship parts\"",
+   "step": "new",
+   "ask": "A part on 6 HP goes to 12; a part on 18 of 20 goes to 20 (never past full). Keep it?",
+   "pic": "exponential-energy",
+   "picture": "each part glowing twice as bright"
+  }
+ ]
+}
+</script>
+<script>
+var DATA={kinds:JSON.parse(document.getElementById('kinddata').textContent)};
+/* DRAW-BEGIN: the same block is in card_battle.html; checks/battle_cards_set_check.py compares them */
+var NS='http://www.w3.org/2000/svg';
+var TYPE={
+ attack:{name:'ATTACK',c:'#ff8a3d',d:'#2a1a12',needs:'Needs your Weapons System'},
+ defence:{name:'DEFENCE',c:'#4f9dff',d:'#111f3d',needs:'Needs your Shield Generator'},
+ repair:{name:'REPAIR',c:'#ff4d6d',d:'#2b1320',needs:'Needs your Power Module'},
+ spy:{name:'SPY',c:'#a78bfa',d:'#1d1838',needs:'Gets past the Main Shield'},
+ guard:{name:'GUARD',c:'#5b8cff',d:'#101c40',needs:'Stops a Spy card'},
+ dodge:{name:'DODGE',c:'#2dd4bf',d:'#0d2628',needs:'Needs your Shield Generator'},
+ upgrade:{name:'UPGRADE',c:'#ffd23f',d:'#2a2210',needs:'Makes one part Level 2'}
+};
+var RAR={common:{name:'COMMON',c:'#7ed957',n:1},rare:{name:'RARE',c:'#b388ff',n:2},epic:{name:'EPIC',c:'#ffd23f',n:3}};
+var KIND={};DATA.kinds.forEach(function(k){KIND[k.key]=k;});
+var PARTCODE={'Engine Core':'engine','Navigation':'nav','Shield Generator':'gen','Weapons System':'weapons','Power Module':'power'};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646;};}
+function hash(str){var h=7;for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))%2147483647;}return h;}
+function wrap(text,max){var words=text.split(' '),lines=[],cur='';for(var i=0;i<words.length;i++){var t=cur?cur+' '+words[i]:words[i];if(t.length>max&&cur){lines.push(cur);cur=words[i];}else{cur=t;}}if(cur)lines.push(cur);return lines;}
+function stars(id,x,y,w,h,n){var r=rnd(hash(id)),o='';for(var i=0;i<n;i++){var cx=x+r()*w,cy=y+r()*h,rr=0.5+r()*1.3;o+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="#fff" opacity="'+(0.35+r()*0.6).toFixed(2)+'"/>';}return o;}
+
+/* ---------- the symbols: one for each thing a card can do, as on Marc's 2023 cards. All drawn here; none is copied. ---------- */
+function symGun(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-52,-20 L18,-20 Q30,-20 30,-8 L30,2 L-10,2 L-18,34 Q-20,42 -30,42 L-40,42 Q-48,42 -46,32 L-38,2 L-52,2 Q-60,2 -60,-9 Q-60,-20 -52,-20 Z" fill="#e9eefb" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<rect x="30" y="-15" width="26" height="12" rx="3" fill="#ff8a3d" stroke="#10162c" stroke-width="4"/>'
+ +'<circle cx="62" cy="-9" r="7" fill="#ffd84a" stroke="#10162c" stroke-width="4"/>'
+ +'<rect x="-44" y="-13" width="12" height="8" rx="2" fill="#ff8a3d"/><rect x="-26" y="-13" width="12" height="8" rx="2" fill="#ff8a3d"/><rect x="-8" y="-13" width="12" height="8" rx="2" fill="#ff8a3d"/>'
+ +'<path d="M-22,2 Q-14,20 2,12 L4,2" fill="none" stroke="#10162c" stroke-width="4" stroke-linecap="round"/>'
+ +'<path d="M76,-9 L98,-9 M74,-22 L90,-34 M74,4 L90,16" stroke="#ffd84a" stroke-width="5" stroke-linecap="round"/></g>';}
+function symShield(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M0,-58 L46,-42 L46,2 Q46,40 0,60 Q-46,40 -46,2 L-46,-42 Z" fill="#4f9dff" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+ +'<path d="M0,-58 L46,-42 L46,2 Q46,40 0,60 Z" fill="#2f6fd6"/>'
+ +'<path d="M0,-58 L46,-42 L46,2 Q46,40 0,60 Q-46,40 -46,2 L-46,-42 Z" fill="none" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+ +'<path d="M0,-36 L26,-27 L26,0 Q26,22 0,36 Q-26,22 -26,0 L-26,-27 Z" fill="none" stroke="#e9eefb" stroke-width="5" stroke-linejoin="round"/></g>';}
+function symHeart(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M0,52 C-70,6 -62,-52 -26,-52 C-10,-52 -2,-42 0,-32 C2,-42 10,-52 26,-52 C62,-52 70,6 0,52 Z" fill="#ff4d6d" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+ +'<path d="M-34,-30 Q-40,-12 -28,0" fill="none" stroke="#ffd0d8" stroke-width="7" stroke-linecap="round"/>'
+ +'<rect x="-6" y="-22" width="12" height="40" rx="3" fill="#fff"/><rect x="-20" y="-8" width="40" height="12" rx="3" fill="#fff"/></g>';}
+function symPolice(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-70,58 Q-70,24 -38,18 L-10,18 Q20,24 20,58 Z" fill="#2f55c7" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<circle cx="-24" cy="-6" r="24" fill="#f1d3b3" stroke="#10162c" stroke-width="4"/>'
+ +'<path d="M-52,-18 Q-24,-50 4,-18 L4,-12 L-52,-12 Z" fill="#2f55c7" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<rect x="-56" y="-14" width="66" height="8" rx="3" fill="#10162c"/>'
+ +'<path d="M-24,-36 l4,7 l8,1 l-6,5 l2,8 l-8,-4 l-8,4 l2,-8 l-6,-5 l8,-1 Z" fill="#ffd84a"/>'
+ +'<circle cx="-32" cy="-2" r="3" fill="#10162c"/><circle cx="-16" cy="-2" r="3" fill="#10162c"/><path d="M-32,9 Q-24,14 -16,9" fill="none" stroke="#10162c" stroke-width="3" stroke-linecap="round"/>'
+ +'<path d="M-30,36 l6,6 l6,-6" fill="none" stroke="#ffd84a" stroke-width="4"/>'
+ +'<path d="M30,-52 L56,-52 L74,-34 L74,-8 L56,10 L30,10 L12,-8 L12,-34 Z" fill="#e5484d" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'
+ +'<text x="43" y="-13" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">STOP</text>'
+ +'<rect x="38" y="10" width="10" height="46" fill="#cfd6e2" stroke="#10162c" stroke-width="3"/></g>';}
+function symSpy(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-56,60 Q-56,22 -22,14 L22,14 Q56,22 56,60 Z" fill="#6b7089" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<path d="M-22,14 L0,44 L22,14 L30,34 L0,60 L-30,34 Z" fill="#4a4f6a" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<circle cx="0" cy="-8" r="26" fill="#f1d3b3" stroke="#10162c" stroke-width="4"/>'
+ +'<path d="M-28,-26 L28,-26 L22,-58 Q0,-66 -22,-58 Z" fill="#2b2f45" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<rect x="-28" y="-34" width="56" height="9" fill="#8b5cf6"/>'
+ +'<ellipse cx="0" cy="-24" rx="50" ry="9" fill="#2b2f45" stroke="#10162c" stroke-width="4"/>'
+ +'<rect x="-24" y="-12" width="20" height="13" rx="5" fill="#10162c"/><rect x="4" y="-12" width="20" height="13" rx="5" fill="#10162c"/><rect x="-6" y="-9" width="12" height="4" fill="#10162c"/>'
+ +'<path d="M-8,10 Q0,14 8,10" fill="none" stroke="#10162c" stroke-width="3" stroke-linecap="round"/></g>';}
+/* dodge: a ship that has slipped aside. Two faint ships show where it was; the laser passes through the first of them. [Marc, 23 November: "Dodge should have its own picture"] */
+function symDodge(x,y,s){
+ function ship(tx,ty,op,ghost){
+  var o='<g'+(ghost?' class="dg"':'')+' transform="translate('+tx+','+ty+') rotate(-32) scale('+(ghost?1.0:1.25)+')" opacity="'+op+'">';
+  if(ghost)return o+'<path d="M-30,-9 L-48,-28 L-18,-16 Z M-30,9 L-48,28 L-18,16 Z M-36,0 Q-12,-28 40,0 Q-12,28 -36,0 Z" fill="#9ff3e6"/></g>';
+  return o+'<path d="M-30,-9 L-48,-28 L-18,-16 Z M-30,9 L-48,28 L-18,16 Z" fill="#2dd4bf" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+   +'<path d="M-36,0 Q-12,-28 40,0 Q-12,28 -36,0 Z" fill="#e9eefb" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+   +'<circle cx="8" cy="0" r="9" fill="#4f9dff" stroke="#10162c" stroke-width="4"/></g>';}
+ return '<g transform="translate('+x+','+y+') scale('+s+')">'
+  +ship(-30,26,0.22,true)+ship(-8,6,0.42,true)
+  +'<line x1="-74" y1="46" x2="72" y2="46" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><line x1="-74" y1="46" x2="72" y2="46" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>'
+  +ship(16,-20,1,false)+'</g>';}
+function symUp(x,y,s){var o='<g transform="translate('+x+','+y+') scale('+s+')">';for(var i=0;i<3;i++){o+='<path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="#10162c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="'+(i===0?'#ffd84a':(i===1?'#ffb347':'#ff8a3d'))+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';}return o+'</g>';}
+var SYMBOL={attack:symGun,defence:symShield,repair:symHeart,guard:symPolice,spy:symSpy,upgrade:symUp,dodge:symDodge};
+function symbol(type,x,y,s){return SYMBOL[type](x,y,s);}
+function partIcon(code,x,y,s,c){
+ var g='<g transform="translate('+x+','+y+') scale('+s+')">';
+ if(code==='engine'){g+='<circle r="26" fill="#141a30" stroke="'+c+'" stroke-width="4"/><circle r="15" fill="none" stroke="#dfe6f5" stroke-width="2" stroke-dasharray="6 5"/><circle r="8" fill="#ffb347"/><circle r="4" fill="#fff"/><path d="M-36,0 L-27,0 M27,0 L36,0 M0,-36 L0,-27 M0,27 L0,36" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>';}
+ else if(code==='nav'){g+='<circle r="28" fill="#141a30" stroke="'+c+'" stroke-width="4"/><path d="M0,-22 L6,-4 L22,0 L6,4 L0,22 L-6,4 L-22,0 L-6,-4 Z" fill="#dfe6f5"/><path d="M0,-22 L6,-4 L0,0 Z" fill="'+c+'"/><circle r="3" fill="#141a30"/>';}
+ else if(code==='gen'){g+='<path d="M-34,18 A34,34 0 0 1 34,18" fill="'+c+'" fill-opacity=".2" stroke="'+c+'" stroke-width="4"/><path d="M-20,18 A20,20 0 0 1 20,18" fill="none" stroke="#dfe6f5" stroke-width="2"/><rect x="-10" y="14" width="20" height="14" rx="2" fill="#dfe6f5"/><rect x="-38" y="26" width="76" height="6" rx="3" fill="'+c+'"/><circle cy="6" r="4" fill="#fff"/>';}
+ else if(code==='weapons'){g+='<rect x="-30" y="12" width="44" height="14" rx="4" fill="#dfe6f5"/><circle cx="-8" cy="8" r="13" fill="#141a30" stroke="'+c+'" stroke-width="4"/><g transform="rotate(-28 -8 8)"><rect x="-6" y="3" width="46" height="10" rx="3" fill="'+c+'"/><rect x="34" y="1" width="8" height="14" rx="2" fill="#dfe6f5"/></g>';}
+ else {g+='<rect x="-22" y="-24" width="44" height="52" rx="6" fill="#141a30" stroke="'+c+'" stroke-width="4"/><rect x="-9" y="-31" width="18" height="8" rx="2" fill="'+c+'"/><path d="M4,-16 L-9,4 L0,4 L-4,20 L10,-2 L1,-2 Z" fill="#ffd84a"/>';}
+ return g+'</g>';
+}
+
+/* ---------- a whole card as SVG: a thick rim in the colour of its kind, one big symbol, one big number ---------- */
+function gems(r,x,y){var o='';for(var i=0;i<r.n;i++){o+='<path d="M'+(x+i*17)+','+(y-8)+' l7,8 l-7,8 l-7,-8 Z" fill="'+r.c+'" stroke="#0b1020" stroke-width="1"/>';}return o;}
+function nameSize(s){var n=s.length;return n<=12?21:(n<=15?18.5:(n<=18?16:(n<=21?14:12.5)));}
+function frame(id,edge,body){
+ var o='<defs><clipPath id="c'+id+'"><rect x="14" y="56" width="222" height="140" rx="6"/></clipPath></defs>';
+ o+='<rect x="2" y="2" width="246" height="346" rx="18" fill="#0b1020"/>';
+ o+='<rect x="4" y="4" width="242" height="342" rx="16" fill="'+edge+'"/>';
+ o+='<rect x="15" y="15" width="220" height="320" rx="8" fill="'+body+'"/>';
+ return o;
+}
+function cardSVG(card,uid){
+ var look=card.sym||card.type,t=TYPE[look],r=RAR[card.rarity],id=uid||card.id.replace(/[^A-Za-z0-9]/g,'');
+ var edge=r?r.c:'#dbe3f0',o='<svg xmlns="'+NS+'" viewBox="0 0 250 350" role="img" aria-label="'+esc(card.name+'. '+t.name.toLowerCase()+(card.rarity?', '+card.rarity:'')+'. '+card.text)+'">';
+ o+=frame(id,edge,'#141b33');
+ o+='<rect x="15" y="15" width="220" height="38" rx="8" fill="'+edge+'"/><rect x="15" y="40" width="220" height="13" fill="'+edge+'"/>';
+ o+='<text x="125" y="'+(34+nameSize(card.name)*0.34)+'" text-anchor="middle" font-size="'+nameSize(card.name)+'" font-weight="900" fill="#10162c" class="nm">'+esc(card.name)+'</text>';
+ o+='<rect x="15" y="53" width="220" height="146" fill="'+t.d+'"/><circle cx="108" cy="126" r="66" fill="'+t.c+'" opacity=".22"/>';
+ o+=symbol(look,card.type==='guard'?112:106,look==='dodge'?122:128,card.type==='upgrade'?0.9:1.0);
+ var bl=card.badge.length,bf=bl<=2?32:(bl===3?27:(bl===4?21:17));
+ o+='<circle cx="197" cy="186" r="34" fill="#fff" stroke="#10162c" stroke-width="5"/><text x="197" y="'+(186+bf*0.35)+'" text-anchor="middle" font-size="'+bf+'" font-weight="900" fill="#10162c" class="bd">'+esc(card.badge)+'</text>';
+ o+='<text x="24" y="218" font-size="14" font-weight="900" fill="'+t.c+'" letter-spacing="1.5" class="ty">'+t.name+'</text>';
+ var lines=wrap(card.text,25),n=lines.length,fs=n>4?14:16.5,lh=n>4?17.5:20.5,y0=246+(4-Math.min(n,4))*lh/2-(n>4?6:0);
+ for(var i=0;i<n;i++){o+='<text x="125" y="'+(y0+i*lh).toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#f3f5fb" class="tx">'+esc(lines[i])+'</text>';}
+ if(r){o+=gems(r,28,326)+'<text x="'+(28+r.n*17)+'" y="330" font-size="12" font-weight="900" fill="'+r.c+'" letter-spacing="1">'+r.name+'</text>';}
+ else{o+='<text x="24" y="330" font-size="12" font-weight="900" fill="'+t.c+'" letter-spacing="1">'+esc(card.part.toUpperCase())+'</text>';}
+ o+='<text x="226" y="330" text-anchor="end" font-size="11" fill="#8f9bbd">'+esc(card.id)+'</text>';
+ return o+'</svg>';
+}
+function partSVG(p,uid){
+ var k=KIND[p.kind],id=uid||p.id.replace(/[^A-Za-z0-9]/g,''),o='<svg xmlns="'+NS+'" viewBox="0 0 250 350" role="img" aria-label="'+esc(p.name+', '+k.name+' '+p.part+'. HP '+p.hp+', AP '+p.ap)+'">';
+ o+=frame(id,k.colour,'#141b33');
+ o+='<rect x="15" y="15" width="220" height="38" rx="8" fill="#eef1f8"/><rect x="15" y="40" width="220" height="13" fill="#eef1f8"/>';
+ o+='<text x="125" y="'+(34+nameSize(p.name)*0.34)+'" text-anchor="middle" font-size="'+nameSize(p.name)+'" font-weight="900" fill="#10162c" class="nm">'+esc(p.name)+'</text>';
+ o+='<rect x="15" y="53" width="220" height="104" fill="#0a0f22"/><g clip-path="url(#c'+id+')">'+stars(p.id,15,53,220,104,16)+partIcon(PARTCODE[p.part],125,105,1.25,k.colour)+'</g>';
+ o+='<rect x="15" y="157" width="220" height="24" fill="'+k.colour+'"/><text x="125" y="174" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10162c" letter-spacing="2">'+esc(k.name.toUpperCase())+'</text>';
+ o+='<rect x="22" y="188" width="100" height="58" rx="8" fill="#fff"/><rect x="128" y="188" width="100" height="58" rx="8" fill="#fff"/>';
+ o+='<path d="M38,210 c-7,-9 -19,1 -8,11 l8,8 l8,-8 c11,-10 -1,-20 -8,-11 Z" fill="#e5484d"/><text x="58" y="211" font-size="12" font-weight="800" fill="#5b6482">HP</text><text x="114" y="236" text-anchor="end" font-size="34" font-weight="900" fill="#10162c" class="hp">'+p.hp+'</text>';
+ o+='<path d="M146,201 l-9,16 l7,0 l-3,13 l11,-17 l-7,0 Z" fill="#f59e0b"/><text x="164" y="211" font-size="12" font-weight="800" fill="#5b6482">AP</text><text x="220" y="236" text-anchor="end" font-size="34" font-weight="900" fill="#10162c" class="ap">'+p.ap+'</text>';
+ var lines=wrap(p.text,27);
+ for(var i=0;i<lines.length;i++){o+='<text x="125" y="'+(270+(3-lines.length)*8+i*18)+'" text-anchor="middle" font-size="14" font-weight="600" fill="#f3f5fb" class="tx">'+esc(lines[i])+'</text>';}
+ o+='<text x="24" y="330" font-size="11.5" font-weight="800" fill="#c9d2ea" letter-spacing="1">'+esc(p.part.toUpperCase())+'</text><text x="226" y="330" text-anchor="end" font-size="11" fill="#8f9bbd">'+esc(p.id)+'</text>';
+ return o+'</svg>';
+}
+/* DRAW-END */
+(function(){
+ var S=JSON.parse(document.getElementById('sampledata').textContent),KEY='gmq_sample_picks_v1',P={};
+ try{P=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){P={};}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+ function cell(c,picks,uid){
+  var h='<div class="cell" data-id="'+c.id+'">'+cardSVG(c,uid);
+  h+='<div class="wk"><b>The child works out:</b> '+esc(c.maths)+'</div>';
+  h+='<div class="fr">'+esc(c.from)+'</div>';
+  if(c.step==='new')h+='<div class="new"><b>New step: needs your OK.</b> '+esc(c.ask||'')+'</div>';
+  if(picks)h+='<div class="picks">'+[['keep','Keep'],['change','Change'],['drop','Drop']].map(function(b){return '<button type="button" data-id="'+c.id+'" data-p="'+b[0]+'" class="'+(P[c.id]===b[0]?'on':'')+'">'+b[1]+'</button>';}).join('')+'</div>';
+  return h+'</div>';
+ }
+ ['common','rare','epic'].forEach(function(r){document.getElementById(r).innerHTML=S.cards.filter(function(c){return c.rarity===r;}).map(function(c){return cell(c,true);}).join('');});
+ document.getElementById('remember').innerHTML=S.remember.map(function(id){var c=S.cards.filter(function(x){return x.id===id;})[0];return '<div class="cell">'+cardSVG(c,'M'+id)+'</div>';}).join('');
+ function out(){
+  var o=['GMQ new cards, a sample (v1, 29 November): my answers',''],n={keep:[],change:[],drop:[],none:[]};
+  S.cards.forEach(function(c){n[P[c.id]||'none'].push(c.id+' '+c.name);});
+  o.push('KEEP ('+n.keep.length+')');n.keep.forEach(function(x){o.push('- '+x);});o.push('');
+  o.push('CHANGE ('+n.change.length+')');n.change.forEach(function(x){o.push('- '+x+': ');});o.push('');
+  o.push('DROP ('+n.drop.length+')');n.drop.forEach(function(x){o.push('- '+x);});o.push('');
+  o.push('Not marked: '+n.none.length+' of '+S.cards.length);
+  document.getElementById('out').value=o.join('\n');
+ }
+ document.querySelector('main').addEventListener('click',function(e){var b=e.target;if(!b||!b.getAttribute||!b.getAttribute('data-p'))return;var id=b.getAttribute('data-id'),p=b.getAttribute('data-p');
+  if(P[id]===p)delete P[id];else P[id]=p;save();
+  var bs=document.querySelectorAll('.picks button[data-id="'+id+'"]');for(var i=0;i<bs.length;i++){bs[i].className=P[id]===bs[i].getAttribute('data-p')?'on':'';}out();});
+ document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('out'),said=document.getElementById('said');
+  function ok(){said.textContent='Copied. Paste it into your message.';}
+  function fall(){t.focus();t.select();try{document.execCommand('copy');ok();}catch(e){said.textContent='Select the words in the box and copy them.';}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,fall);}else{fall();}}catch(e){fall();}});
+ document.getElementById('clear').addEventListener('click',function(){P={};save();var bs=document.querySelectorAll('.picks button');for(var i=0;i<bs.length;i++)bs[i].className='';out();document.getElementById('said').textContent='';});
+ out();
+})();
+</script>
+</body>
+</html>

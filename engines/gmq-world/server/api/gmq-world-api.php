@@ -40,7 +40,7 @@
 declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0');
 
-const VERSION = '0.3.4';
+const VERSION = '0.4.0';
 $CONFIG = file_exists(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
 if (!is_array($CONFIG)) $CONFIG = [];
 $DATA = rtrim((string)($CONFIG['data_dir'] ?? (__DIR__ . '/data')), '/');
@@ -172,6 +172,20 @@ function rudeName(string $t): bool {
 function cleanName(string $s, int $max): string { $s = trim(preg_replace('/\s+/', ' ', preg_replace('/[^A-Za-z0-9 ]/', '', $s) ?? '') ?? ''); return substr(ucwords(strtolower($s)), 0, $max); }
 
 require __DIR__ . '/gmq-world-cardlist.php';                   // the card list, and the starter pack rule
+require __DIR__ . '/gmq-world-shipnames.php';                  // [0.4] ship names, picked from a list
+require __DIR__ . '/gmq-world-count.php';                      // [0.4] how many battles a cadet has (Marc's decision 5)
+function shipLock(string $code): string { return 'ships-' . slug($code, 12); }
+/* The ship names classmates already fly (lower case), so two cadets in a class never share one. */
+function takenShips(string $code, string $except): array { $t = []; foreach (cadetsOf($code) as $c) { $n = (string)($c['ship']['name'] ?? ''); if ($n !== '' && ($c['id'] ?? '') !== $except) $t[] = strtolower($n); } return $t; }
+/* [0.4] Paint a name from the list on a cadet's ship, at once: no waiting for the teacher. A name a classmate took a moment ago is refused, with three others. */
+function pickShip(string $code, string $id, string $path, string $pick): void {
+    $r = withLocks([shipLock($code), cadetLock($code, $id)], static function () use ($code, $id, $path, $pick) {
+        $taken = takenShips($code, $id); if (in_array(strtolower($pick), $taken, true)) return ['taken' => true, 'offers' => shipNameOffer($taken)];
+        $s = needStudent(); $s['ship'] = ['name' => $pick, 'wants' => '', 'status' => 'ok', 'from' => 'list', 'at' => date('c')];
+        if (is_array($s['state'] ?? null)) $s['state']['ship'] = $pick; writeJson($path, $s); return ['ship' => $s['ship']]; });
+    if (!empty($r['taken'])) fail('A classmate flies a ship with that name. Pick another one.', 409, ['offers' => $r['offers']]);
+    out(['ok' => true, 'status' => 'ok', 'ship' => $r['ship']]);
+}
 
 /* ---------------------------------------------------------------- cards in a saved game
    A card in the game is { r: kind, n: name } today; a catalogue card adds id. For cards that can move between classmates,
@@ -225,13 +239,13 @@ function summary(?array $state): ?array {
     /* the asteroid belt (version 107): S.belt.lvl, 1 to 14 (the game's BELT_LV), and S.belt.pass, how many belts passed at each level */
     $belt = is_array($state['belt'] ?? null) ? $state['belt'] : null; $beltLvl = $belt ? max(1, min(14, (int)($belt['lvl'] ?? 1))) : 0; $belts = 0;
     if ($belt && is_array($belt['pass'] ?? null)) foreach ($belt['pass'] as $v) $belts += is_numeric($v) ? max(0, (int)$v) : 0;
-    /* the battle ration (version 105): S.bat = { used, bought }; every cadet starts with 3 (the game's BAT_START) */
-    $bat = is_array($state['bat'] ?? null) ? $state['bat'] : null; $batUsed = $bat ? max(0, (int)($bat['used'] ?? 0)) : 0;
+    /* [0.4] the battle count by Marc's decision 5 (gmq-world-count.php). Here without live battles; t_class and the cadet's answers add them. */
+    $bc = battleCount($state, 0); $batUsed = $bc['used_game'];
     return ['where' => (string)($state['mode'] ?? ''), 'room' => (string)($state['room'] ?? ''), 'tasks' => min(15, $done), 'parts' => is_array($state['parts'] ?? null) ? min(5, count($state['parts'])) : 0,
         'cards' => count(cardsOf($state)), 'card_kinds' => $kinds, 'secrets' => is_array($state['secrets'] ?? null) ? count($state['secrets']) : 0,
         'voltara_day' => $v ? (int)($v['day'] ?? 0) : 0, 'voltara' => $ending, 'gems' => $t ? (int)($t['gems'] ?? 0) : 0, 'trade_best' => $t ? (int)($t['best'] ?? 0) : 0,
         'hazards' => is_array($state['flu'] ?? null) ? max(0, min(4, (int)($state['flu']['lvl'] ?? 1) - 1)) : 0,
-        'belt' => $beltLvl, 'belts' => $belts, 'battles_used' => $batUsed, 'battles_left' => max(0, 3 + ($bat ? (int)($bat['bought'] ?? 0) : 0) - $batUsed)];
+        'belt' => $beltLvl, 'belts' => $belts, 'battles_used' => $batUsed, 'battles_left' => $bc['left'], 'battles_earned' => $bc['earned'], 'jobs' => $bc['jobs'], 'finds' => $bc['finds'], 'quests' => $bc['quests']];
 }
 /* A rough size of a game, only to notice when a save makes a game go back (a new game by mistake, or an old iPad). */
 function progress(?array $state): int { $m = summary($state); if (!$m) return 0; return $m['tasks'] * 5 + $m['parts'] * 5 + $m['cards'] + $m['secrets'] + $m['voltara_day'] + (int)floor($m['trade_best'] / 1000) + $m['belts'] + $m['battles_used']; }
@@ -253,10 +267,11 @@ function newest(array $s): bool { return empty($s['login']) || hash_equals((stri
 function cadetOut(array $s, array $class, array $more = []): array {
     return ['ok' => true, 'name' => $s['name'], 'class' => $class['name'] ?? '', 'state' => $s['state'], 'rev' => (int)($s['rev'] ?? 0), 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'ai' => aiOn(),
         'names' => $class['names'] ?? 'approve', 'share' => shareOf($class), 'news' => array_values($s['news'] ?? []), 'version' => VERSION,
-        'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at'])] + $more;      // the page may send this iPad's own game as the first save
+        'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at']),
+        'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))] + $more;      // [0.4] the game shows the same count      // the page may send this iPad's own game as the first save
 }
 function allowOf(array $class): string { return implode(', ', is_array($class['allow'] ?? null) ? $class['allow'] : []); }
-function shareOf(array $class): array { return ['board' => !empty($class['board']), 'battles' => (string)($class['battles'] ?? 'off'), 'show' => (string)($class['show'] ?? 'ship'), 'test_tools' => !empty($class['test_tools'])]; }
+function shareOf(array $class): array { return ['board' => !empty($class['board']), 'battles' => (string)($class['battles'] ?? 'off'), 'show' => (string)($class['show'] ?? 'cadet'), 'test_tools' => !empty($class['test_tools'])]; }
 
 if ($action === 'health') {                                     // anyone may ask: it says what works, never a path, a key or a name
     $probe = ''; $word = '';
@@ -300,7 +315,7 @@ if ($action === 'join') {
 if ($action === 'logout') { $_SESSION = []; session_destroy(); out(['ok' => true]); }
 
 /* everything below needs a cadet who is logged in, or the teacher */
-if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 'deck', 'rivals', 'battle_start', 'battle_accept', 'battle_cancel', 'battle_end', 'news_seen', 'test_starter'], true)) {
+if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 'deck', 'rivals', 'battle_start', 'battle_accept', 'battle_cancel', 'battle_end', 'news_seen', 'test_starter', 'ship_offer', 'ship_pick'], true)) {
     $code = (string)($_SESSION['class'] ?? ''); $id = (string)($_SESSION['id'] ?? ''); needStudent();
     $class = readJson(classPath($code)) ?? ['name' => '']; $path = studentPath($code, $id);
 
@@ -342,7 +357,8 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
             if (progress($state) < progress($s['state'])) backup($s, $s['state'], 'before the game went back');
             $s['state'] = $state; $s['saved_at'] = date('c'); $s['summary'] = summary($state); $s['rev'] = (int)($s['rev'] ?? 0) + 1; $s['caps'] = $caps ?? [];      // what this page can do; an old page says nothing
             writeJson($path, $s);
-            return [200, ['ok' => true, 'saved_at' => $s['saved_at'], 'rev' => $s['rev'], 'ship' => $s['ship'], 'news' => array_values($s['news'] ?? [])] + ($changed ? ['cards' => $state['cards']] : [])];
+            return [200, ['ok' => true, 'saved_at' => $s['saved_at'], 'rev' => $s['rev'], 'ship' => $s['ship'], 'news' => array_values($s['news'] ?? []),
+                'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($state, (int)($s['live_used'] ?? 0))] + ($changed ? ['cards' => $state['cards']] : [])];      // [0.4] the count, with live battles
         });
         out($res[1], $res[0]);
     }
@@ -357,15 +373,14 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
         });
         out(['ok' => true, 'right' => $right]);
     }
-    if ($action === 'name') {                                     // a new ship name waits for the teacher, unless the class is set to accept names by itself
-        $want = cleanName((string)($in['ship'] ?? ''), 12); if ($want === '') fail('Type a name for your ship.');
-        if (rudeName($want) || rudeName((string)($in['ship'] ?? ''))) out(['ok' => true, 'status' => 'refused', 'say' => 'The paint will not stick. Pick a kind name.']);      // the same check as names: the game's own check was eased for real names the same night
-        $s = withLocks([cadetLock($code, $id)], static function () use ($path, $want, $class) {
-            $s = needStudent();
-            if (($class['names'] ?? 'approve') === 'auto') $s['ship'] = ['name' => $want, 'wants' => '', 'status' => 'ok']; else $s['ship'] = ['name' => (string)($s['ship']['name'] ?? ''), 'wants' => $want, 'status' => 'waiting'];
-            writeJson($path, $s); return $s;
-        });
-        out(['ok' => true, 'status' => $s['ship']['status'], 'ship' => $s['ship']]);
+    /* [0.4] Ship names come from the list [Source: Marc, 29 November]. The game shows three (ship_offer) and the child taps one (ship_pick).
+       A typed name ("name ship Swift Comet", the game before the picker) counts only when it is on the list; otherwise three names are offered. */
+    if ($action === 'ship_offer') { $me = needStudent(); out(['ok' => true, 'names' => shipNameOffer(takenShips($code, $id)), 'ship' => (string)($me['ship']['name'] ?? '')]); }
+    if ($action === 'ship_pick') { $pick = shipNameFind((string)($in['name'] ?? '')); if ($pick === null) fail('That name is not on the list.', 400, ['offers' => shipNameOffer(takenShips($code, $id))]); pickShip($code, $id, $path, $pick); }
+    if ($action === 'name') {
+        $pick = shipNameFind((string)($in['ship'] ?? ''));
+        if ($pick === null) { $o = shipNameOffer(takenShips($code, $id)); out(['ok' => true, 'status' => 'refused', 'offers' => $o, 'say' => 'Ship names come from the list. Pick one: ' . implode(', ', $o) . '.']); }
+        pickShip($code, $id, $path, $pick);
     }
     if ($action === 'news_seen') { withLocks([cadetLock($code, $id)], static function () use ($path) { $s = needStudent(); $s['news'] = []; writeJson($path, $s); }); out(['ok' => true]); }
     if ($action === 'ask') askAI($class);
@@ -441,7 +456,8 @@ if (strpos($action, 't_') === 0) {
     $class = readJson(classPath($code)); if (!$class) fail('No such class.', 404);
     if ($action === 't_class') {
         $rows = []; foreach (cadetsOf($code) as $s) $rows[] = ['id' => $s['id'], 'name' => $s['name'], 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'codes_ok' => array_keys($s['codes_ok'] ?? []), 'locked' => ($s['locked_until'] ?? 0) > time(),
-            'summary' => $s['summary'] ?? null, 'backups' => count($s['backups'] ?? []), 'deck_open' => !empty($s['deck']['open']), 'first_from' => $s['first_from'] ?? null];
+            'summary' => $s['summary'] ?? null, 'backups' => count($s['backups'] ?? []), 'deck_open' => !empty($s['deck']['open']), 'first_from' => $s['first_from'] ?? null,
+            'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))];          // [0.4] worked out now: live battles change it between saves
         usort($rows, static function ($a, $b) { return strcmp($a['name'], $b['name']); });
         out(['ok' => true, 'class' => ['code' => $class['code'], 'name' => $class['name'], 'codes' => ($class['codes'] ?? []) + DEFAULT_CODES, 'names' => $class['names'] ?? 'approve', 'closed' => !empty($class['closed']), 'allow' => allowOf($class)] + shareOf($class), 'cadets' => $rows]);
     }
@@ -453,7 +469,7 @@ if (strpos($action, 't_') === 0) {
             if (isset($in['closed'])) $class['closed'] = (bool)$in['closed'];
             if (isset($in['board'])) $class['board'] = (bool)$in['board'];
             if (isset($in['battles']) && in_array($in['battles'], ['off', 'friendly', 'swap', 'away-safe'], true)) $class['battles'] = $in['battles'];
-            if (isset($in['show']) && in_array($in['show'], ['ship', 'first'], true)) $class['show'] = $in['show'];
+            if (isset($in['show']) && in_array($in['show'], ['cadet', 'ship', 'first'], true)) $class['show'] = $in['show'];
             if (isset($in['test_tools'])) $class['test_tools'] = (bool)$in['test_tools'];
             if (isset($in['allow']) && is_string($in['allow'])) $class['allow'] = array_slice(array_values(array_unique(array_filter(array_map(static function ($n) { return cleanName($n, 16); }, explode(',', $in['allow']))))), 0, 60);   // real names the check refuses
             writeJson(classPath($code), $class);

@@ -23,7 +23,7 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
   const srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 900)); const b = await chromium.launch();
   try {
     await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
-    await T({ action: 't_set', class: CODE, names: 'auto', board: true, battles: 'swap' });
+    await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', board: true, battles: 'swap' });
     const dev = async (w, h) => { const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/40[1349]|Failed to load resource/.test(m.text())) errs.push(m.text()); }); await p.goto(URL + '/cards-test.html'); await p.waitForTimeout(700); return p; };
     const login = async (p, name, pin) => { await p.fill('#lc', CODE); await p.fill('#ln', name); await p.fill('#lp', pin); await p.click('#loginform button'); await p.waitForTimeout(900); };
     const A = await dev(1180, 745), B = await dev(390, 760);
@@ -35,8 +35,13 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
       await p.click('#take'); await p.waitForTimeout(900); ok((await p.locator('#mycards .card').count()) === 15 && !(await p.isVisible('#take')), 'the starter pack: 15 cards, and the offer is gone', await p.locator('#mycards .card').count());
       await p.check('#open'); await p.waitForTimeout(400); }
     // ship names: each cadet asks for one (names are accepted at once in this class)
-    for (const [p, ship] of [[A, 'Red Kite'], [B, 'Blue Fox']]) { ok(await p.isVisible('#shipform'), 'a cadet with no ship name is offered the ship name box'); await p.fill('#shipname', ship); await p.click('#shipform button'); await p.waitForTimeout(900);
-      ok(!(await p.isVisible('#shipform')) && (await p.textContent('#myship')).includes(ship), 'the ship name is taken (this class accepts kind names at once)', await p.textContent('#myship')); }
+    const SHIP = {};      /* [server 0.4] ship names come from the list: three at a time, "Show me three more", a tap */
+    const offered = p => p.evaluate(() => Array.from(document.querySelectorAll('#shipoffers button')).map(x => x.textContent));
+    for (const [p, who] of [[A, 'A'], [B, 'B']]) { ok(await p.isVisible('#shipform') && (await offered(p)).length === 3, 'a cadet with no ship name is offered three names from the list');
+      const before = (await offered(p)).join('|'); await p.click('#shipmore'); await p.waitForTimeout(800);
+      const names = await offered(p); ok(names.length === 3 && names.join('|') !== before, '"Show me three more" offers three others', [before, names]);
+      SHIP[who] = names[0]; await p.click('#shipoffers button'); await p.waitForTimeout(900);
+      ok(!(await p.isVisible('#shipform')) && (await p.textContent('#myship')).includes(SHIP[who]), 'a tap paints the name on the ship at once (no waiting for the teacher)', await p.textContent('#myship')); }
     await A.reload(); await A.waitForTimeout(1200); await B.reload(); await B.waitForTimeout(1200);
     // the board, seen by Nova
     const boardText = await A.textContent('#board'); const novaCards = await A.locator('#mycards .card b').allTextContents();
@@ -44,7 +49,7 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     ok(/1 classmates|1 classmate/.test(boardText) || /classmates\. Cards you have/.test(boardText), 'the board shows', boardText.slice(0, 120));
     ok(!hidden.length, 'the board never shows the name of a card Nova has not found', hidden);
     ok((await A.locator('#board .card.empty').count()) > 0, 'cards Nova has not found show as empty shapes with a count');
-    ok(/Blue Fox/.test(await A.textContent('#rivals')), "Orbit's deck is on Nova's list, by ship name", await A.textContent('#rivals'));
+    ok((await A.textContent('#rivals')).includes(SHIP.B), "Orbit's deck is on Nova's list, by ship name", await A.textContent('#rivals'));
     ok(/flies your classmate's own deck/.test(await A.textContent('#foenote')), 'the page says the computer flies the classmate\'s own deck');
     await A.screenshot({ path: path.join(SHOTS, 'server_cards_page_ipad.png'), fullPage: true });
     const fr = A.frameLocator('#gmqbattle iframe'), counts = async () => (await T({ action: 't_class', class: CODE })).cadets.map(c => c.name + ':' + c.summary.cards).join();
@@ -64,7 +69,7 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     await fr.locator('#ogo').click(); await A.waitForTimeout(1500);
     const op = (await T({ action: 't_battles', class: CODE })).open; ok(op.length === 1 && op[0].status === 'on', 'agreeing tells the server (battle_accept)', op);
     await A.screenshot({ path: path.join(SHOTS, 'server_cards_page_battle_ipad.png') });
-    await tell({ why: 'finished', winner: 0, result: 'won', rounds: 7, log: 'Round 1: Red Kite played Spark Shot. Round 7: the last part of the enemy ship fell.' });
+    await tell({ why: 'finished', winner: 0, result: 'won', rounds: 7, log: 'Round 1: Calm Lark played Spark Shot. Round 7: the last part of the enemy ship fell.' });
     ok(await A.isVisible('#resultbox') && /You won/.test(await A.textContent('#resulthead')), 'the result is shown', await A.textContent('#resultbox'));
     const wonName = (await A.locator('#result .card b').textContent()).trim(); ok(wonName && theirStake.includes(wonName), 'the card won is the one Orbit put up', [wonName, theirStake]);
     await A.screenshot({ path: path.join(SHOTS, 'server_cards_page_result_ipad.png') });
@@ -77,12 +82,12 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     await tell({ why: 'left', winner: null, saved: true });
     ok(/left the battle in the middle/.test(await A.textContent('#battlemsg')), 'leaving in the middle is said plainly', await A.textContent('#battlemsg'));
     await A.reload(); await A.waitForTimeout(1500);
-    ok(await A.isVisible('#resume') && /Blue Fox/.test(await A.textContent('#resume')), 'after the page is closed and opened again, it offers to go back to the battle', await A.textContent('#resume'));
+    ok(await A.isVisible('#resume') && (await A.textContent('#resume')).includes(SHIP.B), 'after the page is closed and opened again, it offers to go back to the battle', await A.textContent('#resume'));
     await A.click('#resumego'); await A.waitForTimeout(2000); ok(await A.evaluate(() => !!document.getElementById('gmqbattle')), 'going back opens the battle again');
     await tell({ why: 'finished', winner: -1, result: 'tie', rounds: 9, log: 'A tie.' });
     ok(/A tie/.test(await A.textContent('#resulthead')) && /No card moved/.test(await A.textContent('#result')), 'a tie moves no card');
     // Orbit is told
-    await B.reload(); await B.waitForTimeout(1200); ok(await B.isVisible('#newsbox') && /Red Kite challenged your deck and won/.test(await B.textContent('#news')) && /friendly battle with your deck. It was a tie/.test(await B.textContent('#news')), 'the classmate who was away is told of both battles', await B.textContent('#news'));
+    await B.reload(); await B.waitForTimeout(1200); ok(await B.isVisible('#newsbox') && (await B.textContent('#news')).includes(SHIP.A + ' challenged your deck and won') && /friendly battle with your deck. It was a tie/.test(await B.textContent('#news')), 'the classmate who was away is told of both battles', await B.textContent('#news'));
     await B.screenshot({ path: path.join(SHOTS, 'server_cards_page_news_phone.png'), fullPage: true });
     await B.click('#newsok'); await B.waitForTimeout(500); await B.reload(); await B.waitForTimeout(1000); ok(!(await B.isVisible('#newsbox')), 'news, once seen, is gone');
     // three screen sizes
