@@ -7,7 +7,8 @@
 //   2. a whole battle, both children present: every move goes through the server; the two iPads stay exact mirrors; one choice runs out of
 //      time and the computer makes it on both iPads from the server's numbered move; both report the same winner; the server says over
 //   3. a child leaves in the middle: the computer flies their ship to the end at once, and the other child's report ends the battle
-//   4. the Desk lists both battles, with first names and the choices the computer made
+//   3b. a battle that runs out of its time while both still play: the iPad is told it has ended
+//   4. the Desk lists the battles, with first names and the choices the computer made
 // Run: node checks/server_live_piece_test.js [folder for pictures]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'), FILE = 'file://' + path.join(ROOT, 'docs', 'battle', 'own.html'), SHOTS = process.argv[2] || null;
@@ -114,6 +115,16 @@ const api = () => { let cookie = ''; return async body => { const r = await fetc
     ok(end2.status === 'over' && end2.result && end2.result.one_side === true, 'the child who stayed reports the end, and it stands (the other is away)', [end2.status, end2.result]);
     ok(end2.moves.some(m => m.timeout && m.seat === 1), 'the choices of the child who left are timeout moves, made by the computer on the iPad that stayed');
     ok(!C.errs.length, 'no error on the page that stayed', C.errs); await C.ctx.close();
+
+    // ---- 3b. a battle that runs out of its time (30 minutes; here 3 seconds) while both children still play: the piece is told it ended
+    const B3 = await start(); const E = await iPad(0, MI, B3, 1180, 745), F = await iPad(1, AR, B3, 820, 1180);
+    await E.fr.locator('#ogo').click(); await F.fr.locator('#ogo').click();
+    for (let t = 0; t < 400; t++) { const x = await pollOnce(E); await pollOnce(F); if (x && x.count >= 4) break; await child(E); await child(F); await sleep(50); }
+    fs.writeFileSync(EXTRA, JSON.stringify({ live_seconds: 4, live_minutes: 0.05 })); await sleep(3300);
+    let saidEnd = false; for (let t = 0; t < 60 && !saidEnd; t++) { await pollOnce(E); await pollOnce(F); saidEnd = /has ended before the last round/.test(await E.fr.locator('body').textContent().catch(() => '')); await sleep(150); }
+    const e3 = await MI({ action: 'live', battle: B3, seen: 0 }); fs.writeFileSync(EXTRA, JSON.stringify({ live_seconds: 4 }));
+    ok(saidEnd && e3.status === 'over' && e3.ended === 'unfinished', 'a battle that runs out of time: the iPad says it has ended and nothing moves (the server keeps "unfinished" for the Desk)', [saidEnd, e3.status, e3.ended]);
+    ok(!E.errs.length && !F.errs.length, 'no error on either page when a battle runs out of time', E.errs.concat(F.errs)); await E.ctx.close(); await F.ctx.close();
 
     // ---- 4. the Desk
     const tl = await T({ action: 't_live', class: CODE }); const r1 = tl.live.find(r => r.id === B1), r2 = tl.live.find(r => r.id === B2);
