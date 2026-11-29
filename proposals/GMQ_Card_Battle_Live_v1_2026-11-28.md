@@ -176,3 +176,9 @@ The server thread leads the note (`proposals/GMQ_Server_Live_Battle_v1_2026-11-2
 - In the battle the classmate's ship is still called "the enemy"; their name is on the first screen and in every waiting line. [pick for Marc: keep "the enemy" on the stage, or the classmate's ship name]
 - Live battles with the children's own cards (the server sends the decks and ships; the battle side is ready: `newBattle` with both decks, turned round).
 - A real iPad, school wifi, real children.
+
+## 14. Added 29 November: played through the server thread's real server
+
+- **New test:** `checks/battle_live_server_test.js` starts the server thread's PHP server (server 0.4.0), makes a pretend class, two cadets meet in the battle room (invite, yes), and two browser pages play the battle through the piece. The test plays the game's part: `live` every half second, `live_move`, `live_leave`, `live_end`. **ALL OK:** the whole battle; both iPads exact mirrors; no move refused; the server closed the battle as "over" with the same winner from both; its list of moves is the record each iPad sent. A child who leaves: the server times out each of their choices at once, the other child finishes, and is told "Cadet Vega is away: the computer flies their ship."
+- **Found by it:** the server numbers moves from 0 (a move's `n` is its place in the list); the piece numbered from 1. Neither message had said which, and my stand-in shared my guess, so only the real server could show it. The piece now numbers from 0, as the server does; all three live tests pass.
+- **The card list is version "catalogue v1.1, 2026-11-29".** A live battle starts only when both iPads and the server hold the same version, so the game's copy of the piece and the server's copy of `cards.json` must be updated together.
