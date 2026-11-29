@@ -26,8 +26,13 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     const box = await page.evaluate(() => { const b = document.getElementById('gmqbattle').getBoundingClientRect(); return [b.left, b.top, b.width, b.height, innerWidth, innerHeight]; });
     want(name + ': the battle fills the whole screen, over the game', box[0] === 0 && box[1] === 0 && Math.abs(box[2] - box[4]) < 1 && Math.abs(box[3] - box[5]) < 1, box.join(','));
     let t = await fr.locator('#odeck').textContent();
-    want(name + ': a cadet with 4 cards: the deck is 15, and the station lends 11', /Your deck has 15 cards/.test(t) && /You have 4 battle cards of your own, so you borrow 11 from the station/.test(t), t);
-    want(name + ': the deck shows 15 cards, 11 marked "borrowed"', await fr.locator('#ogrid .dc').count() === 15 && await fr.locator('#ogrid .dc i').count() === 11);
+    want(name + ': a cadet with 4 cards: the deck is 15, and 11 are borrowed from the station, in short lines', /Your deck: 15 cards, shuffled\. You hold 5\. When you play a card, you draw the next one from your deck\./.test(t) && /You have 4 cards of your own, so you borrow 11 from the station for this battle\./.test(t), t);
+    // Marc, 29 November: the children do not see their deck. No card of the deck is on the start screen
+    want(name + ': the start screen shows no deck: no card but the five ship parts', await inner(() => document.querySelectorAll('#ownsetup .dc').length === 0 && !/open/.test(document.getElementById('odeckv').className)) && !(await fr.locator('#ospyrow').isVisible()));
+    await fr.locator('#olook').click();
+    want(name + ': "Look at my deck" opens the deck on its own screen: 15 cards, 11 marked "borrowed"', await fr.locator('#odeckv.open').isVisible() && await fr.locator('#ogrid .dc').count() === 15 && await fr.locator('#ogrid .dc i').count() === 11 && /nobody chooses the order/.test(await fr.locator('#odeckvp').textContent()));
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_1b_deck.png') });
+
     want(name + ': the game\'s rules switches are not offered to a child', !(await fr.locator('#brules').isVisible()));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_1_new.png') });
     // a card in the deck opens large, above the setup screen, and closes
@@ -37,18 +42,21 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_2_card.png') });
     await fr.locator('#popx').click();
     want(name + ': Back closes the large card', !(await inner(() => /open/.test(document.getElementById('pop').className))));
+    await fr.locator('#oclose').click();
+    want(name + ': Back closes the deck, and the start screen is as before', !(await inner(() => /open/.test(document.getElementById('odeckv').className))) && await fr.locator('#ownsetup.open').isVisible() && await inner(() => document.getElementById('ogrid').children.length === 0));
     await fr.locator('#oback').click(); await closed();
     want(name + ': Back returns to the game, and the game is told', /closed \(left\)/.test(await page.locator('#said').textContent()));
 
     // 2. three Spy cards: one goes in, and the child chooses which; the choice is kept
     await openFor('spies');
-    t = await fr.locator('#odeck').textContent();
-    const spyName = s => (s.match(/one goes in: ([^.]+)\./) || [])[1];
+    t = await fr.locator('#ospyp').textContent();
+    const spyName = s => (s.match(/Your Spy for this battle: ([^.]+)\./) || [])[1];
     const first = spyName(t);
-    want(name + ': three Spy cards: one goes in, and it says so', /You have 3 Spy cards, and one goes in/.test(t) && !!first && await inner(() => document.querySelectorAll('#ogrid .dc').length) === 17, t);
+    want(name + ': three Spy cards: a row with only the Spy cards, the one chosen lit, and the words say so', /You have 3 Spy cards\. One goes in your deck/.test(t) && !!first && await fr.locator('#ospies .dc').count() === 3 && await fr.locator('#ospies .dc.on').count() === 1 && /Your deck: 17 cards/.test(await fr.locator('#odeck').textContent()), t);
+    want(name + ': the Spy row shows Spy cards only', await inner(() => Array.from(document.querySelectorAll('#ospies .dc')).every(d => GMQB.B.isSpy(d.getAttribute('data-id')))));
     want(name + ': the ship part the cadet owns can be chosen: the words name it', /You have more than one Engine Core: tap it to change/.test(await fr.locator('#oshiph').textContent()));
-    await fr.locator('#ogrid .dc.pick').click();
-    t = await fr.locator('#odeck').textContent(); const second = spyName(t);
+    await fr.locator('#ospies .dc:not(.on)').first().click();
+    t = await fr.locator('#ospyp').textContent(); const second = spyName(t);
     want(name + ': tapping the Spy changes it to another of the cadet\'s Spy cards', !!second && second !== first, first + ' then ' + second);
     want(name + ': still only one Spy in the deck', await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, 'card', GMQB.U.spy).deck.filter(id => GMQB.B.isSpy(id)).length) === 1);
     await fr.locator('#oship button').nth(0).click();
@@ -56,13 +64,14 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_3_spies.png') });
     await fr.locator('#oback').click(); await closed();
     await page.reload(); await openFor('spies');
-    want(name + ': the chosen Spy and part are kept after the game is closed and opened again', spyName(await fr.locator('#odeck').textContent()) === second && /Stellar Reactor/.test(await fr.locator('#oship button').nth(0).textContent()));
+    want(name + ': the chosen Spy and part are kept after the game is closed and opened again', spyName(await fr.locator('#ospyp').textContent()) === second && /Stellar Reactor/.test(await fr.locator('#oship button').nth(0).textContent()));
     await fr.locator('#oback').click(); await closed();
 
     // 3. the end of today's game: 86 cards, 76 in the deck (one Spy of eleven)
     await openFor('end');
-    t = await fr.locator('#odeck').textContent();
-    want(name + ': a cadet with 86 cards: every battle card is in, with one Spy', /Your deck has 76 cards/.test(t) && /You have 11 Spy cards, and one goes in/.test(t), t);
+    t = await fr.locator('#odeck').textContent() + ' ' + await fr.locator('#ospyp').textContent();
+    want(name + ': a cadet with 86 cards: every battle card is in, with one Spy', /Your deck: 76 cards/.test(t) && /You have 11 Spy cards\. One goes in your deck/.test(t), t);
+    want(name + ': 86 cards, and still no deck on the start screen', await inner(() => document.querySelectorAll('#ownsetup .dc').length === document.querySelectorAll('#ospies .dc').length));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_4_end.png') });
     await fr.locator('#oback').click(); await closed();
 
@@ -74,6 +83,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     const want0 = await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, 'card', GMQB.U.spy).deck.slice().sort().join(','));
     want(name + ': the battle is played with the cadet\'s own deck', deck0 === want0);
     want(name + ': the hand is on the screen, 5 cards', await fr.locator('.hc.mine').count() === 5);
+    want(name + ': in the battle no list of the deck anywhere: the hand of 5, and nothing else of the deck', await inner(() => document.querySelectorAll('.hc.mine').length === 5 && !/open/.test(document.getElementById('odeckv').className) && document.getElementById('ogrid').children.length === 0 && !/open/.test(document.getElementById('ownsetup').className)));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_5_battle.png') });
     await fr.locator('.hc.mine').first().tap();
     await fr.locator('#playit').tap();
@@ -113,7 +123,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     await page.locator('#ups button[data-u="lasting"]').click();
     await openFor('spies');
     t = await fr.locator('#odeck').textContent();
-    want(name + ': lasting upgrades: the deck says which parts are Level 2, and holds no upgrade card', /Your upgrades make your (Weapons|Shield Gen) and your (Weapons|Shield Gen) Level 2/.test(t) && !/upgrade(s)?\./.test(t.split('It is shuffled')[0]), t);
+    want(name + ': lasting upgrades: the deck says which parts are Level 2, and holds no upgrade card', /Your upgrades make your (Weapons|Shield Gen) and your (Weapons|Shield Gen) Level 2/.test(t) && await inner(() => GMQB.B.ownDeck(GMQB.own.cards, GMQB.own.seed, 'lasting', GMQB.U.spy).deck.every(id => GMQB.B.card(id).type !== 'upgrade')), t);
     await fr.locator('#ogo').click(); await fr.locator('.hc.mine').first().waitFor();
     want(name + ': and the battle starts with them at Level 2', await inner(() => GMQB.U.S.P[0].parts.filter(p => p.lvl === 2).map(p => p.part).sort().join(',')) === 'Shield Generator,Weapons System');
     await fr.locator('#bnew').click(); await closed();
