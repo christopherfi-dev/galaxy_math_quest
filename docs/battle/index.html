@@ -177,7 +177,7 @@ button{font-family:inherit}
   <div class="row"><button class="btn small" id="sstd" type="button">All Standard</button><button class="btn small" id="srand" type="button">Draw at random</button></div>
   <h3>The enemy ship</h3>
   <div class="row" id="foemode"></div>
-  <p><b>The cards:</b> you and the enemy each have your own deck of <span id="ncards"></span> cards, shuffled. You each hold 5. Each deck has <span id="nspy"></span> and <span id="nguard"></span>.</p>
+  <p><b>The cards:</b> you and the enemy each have your own deck of <span id="ncards"></span> cards, shuffled. You each hold 5. When you play a card, you draw the next one, and the card you played goes to the bottom of your deck. Each deck has <span id="nspy"></span> and <span id="nguard"></span>.</p>
   <div class="row"><button class="btn go" id="sgo" type="button">Start the battle</button><button class="btn" id="srules" type="button">Change the rules</button></div>
   <p style="color:#8f9bbd;font-size:13px">A test table for Marc's battle rules. Every card and every number is a first draft. Nothing is sent anywhere. <a href="cards.html" style="color:#93c5fd">See all the cards</a></p>
 </div></div>
@@ -205,6 +205,7 @@ button{font-family:inherit}
   <p>The <b>rim</b> of a card is its kind: <b style="color:#7ed957">green is common</b>, <b style="color:#b388ff">purple is rare</b>, <b style="color:#ffd23f">gold is epic</b>. A shield card of a lower kind still stops the other ship's own attack. It cannot stop the part that a higher attack card adds.</p>
   <h3>A round</h3>
   <ol>
+    <li>You hold 5 cards. When you play one, you draw the next card from your deck, and the card you played goes to the bottom of your deck. Nobody chooses the order.</li>
     <li>A card is an order to your ship. One player goes first and gives an order. The other sees it, then answers. You take turns to go first.</li>
     <li>A Spy acts first. It gets past the shield. A Station Guard stops it.</li>
     <li>Hearts repair.</li>
@@ -1538,7 +1539,7 @@ function drawOwn(){
  /* Marc, 29 November: the children do not see their deck. It is their own deck, shuffled; a played card is replaced by the next one drawn; nobody chooses the order.
     The start screen says so in a line or two. "Look at my deck" shows the cards on a screen of their own, only if a child wants to. */
  var P=ownPlan(),sps=ownSpies(),nsp=(OWN.cards||[]).filter(function(id){var c=B.card(id);return c&&c.type==='spy';}).length,chosen=P.deck.filter(B.isSpy)[0];
- var t='Your deck: '+P.deck.length+' cards, shuffled. You hold 5. When you play a card, you draw the next one from your deck.';
+ var t='Your deck: '+P.deck.length+' cards, shuffled. You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';   /* Marc, 29 November: played cards go to the bottom of the deck */
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(nsp>1&&sps.length===1)t+='\nYou have '+nsp+' copies of one Spy card. One goes in: one Spy in each deck.';

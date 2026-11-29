@@ -401,6 +401,33 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
     // a record made in another page (the teacher's Desk plays it inside the battle's frame): its arrays come from another window
     const foreign = require('vm').runInNewContext('[{ p: "0", c: [] }]');
     const F = B.replay(start, foreign); ok(!F.broken && !F.bad && F.round === 2, 'a record from another page, with its numbers as words, plays as well', JSON.stringify([F.broken, F.bad, F.round])); }
+  // Marc, 29 November: "The cards that have been played go to the bottom of the deck." 400 battles with 15-card decks, every round:
+  // the old deck keeps its order at the top, what was drawn came off the top, what was added at the bottom came from the hand, nothing is lost or made
+  { let rounds = 0, bad = 0, wrapped = 0, why = '';
+    const deck15 = B.ownDeck(all.filter(id => C[id].type !== 'spy' && C[id].type !== 'guard').slice(0, 13).concat(['S01', 'G01']), 1, 'card').deck;
+    for (let sd = 1; sd <= 400; sd++) {
+      const S = B.newBattle(D, STD, STD, sd, [deck15, deck15], [[], []]); let r = 0, back = false;
+      while (!S.over && r < 60) {
+        const before = S.P.map(p => ({ deck: p.deck.slice(), hand: p.hand.slice() }));
+        B.autoRound(S); r++; rounds++;
+        S.P.forEach((p, i) => {
+          const o = before[i], key = a => a.slice().sort().join(',');
+          if (key(p.deck.concat(p.hand)) !== key(o.deck.concat(o.hand))) { bad++; why = 'a card was lost or made'; return; }
+          let fit = -1;
+          for (let drew = 0; drew <= 5 && drew <= o.deck.length; drew++) {
+            const kept = o.deck.slice(drew), added = p.deck.slice(kept.length), from = o.hand.slice();
+            if (JSON.stringify(p.deck.slice(0, kept.length)) === JSON.stringify(kept) && added.every(id => { const k = from.indexOf(id); if (k < 0) return false; from.splice(k, 1); return true; })) { fit = drew; break; }
+          }
+          if (fit < 0) { bad++; why = 'the deck did not keep its order with the played card at the bottom'; }
+          if (p.hand.length < Math.min(B.handSize(S, p), p.deck.length + p.hand.length)) { bad++; why = 'the hand ran short'; }
+        });
+        if (S.round > 4 && S.P.some(p => p.hand.some(id => id === deck15[0]))) back = true;
+      }
+      if (back) wrapped++;
+    }
+    console.log('     played cards to the bottom: 400 battles, ' + rounds + ' rounds; in ' + wrapped + ' the first card came round again');
+    ok(bad === 0, 'played cards go to the bottom of the deck and come round again (Marc, 29 November)', why);
+  }
   // a ship given as five parts with their own numbers (the ship a child fitted at the station)
   const own = [['Stellar Reactor', 30, 10], ['Standard Navigator', 15, 5], ['Neutron Wall', 30, 0], ['Pulsar Phaser', 0, 20], ['Standard Battery', 15, 10]].map(q => ({ name: q[0], hp: q[1], ap: q[2], kind: 'own' }));
   const T2 = B.newBattle(D, own, STD, 3);

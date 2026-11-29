@@ -26,7 +26,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     const box = await page.evaluate(() => { const b = document.getElementById('gmqbattle').getBoundingClientRect(); return [b.left, b.top, b.width, b.height, innerWidth, innerHeight]; });
     want(name + ': the battle fills the whole screen, over the game', box[0] === 0 && box[1] === 0 && Math.abs(box[2] - box[4]) < 1 && Math.abs(box[3] - box[5]) < 1, box.join(','));
     let t = await fr.locator('#odeck').textContent();
-    want(name + ': a cadet with 4 cards: the deck is 15, and 11 are borrowed from the station, in short lines', /Your deck: 15 cards, shuffled\. You hold 5\. When you play a card, you draw the next one from your deck\./.test(t) && /You have 4 cards of your own, so you borrow 11 from the station for this battle\./.test(t), t);
+    want(name + ': a cadet with 4 cards: the deck is 15, and 11 are borrowed from the station, in short lines', /Your deck: 15 cards, shuffled\. You hold 5\. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom\./.test(t) && /You have 4 cards of your own, so you borrow 11 from the station for this battle\./.test(t), t);
     // Marc, 29 November: the children do not see their deck. No card of the deck is on the start screen
     want(name + ': the start screen shows no deck: no card but the five ship parts', await inner(() => document.querySelectorAll('#ownsetup .dc').length === 0 && !/open/.test(document.getElementById('odeckv').className)) && !(await fr.locator('#ospyrow').isVisible()));
     await fr.locator('#olook').click();
