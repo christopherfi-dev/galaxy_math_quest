@@ -17,9 +17,9 @@ const { chromium } = require('playwright'); const path = require('path');
     const shot = async n => { if (out) { await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, `stretch_${name}_${n}.png`) }); } };
     await p.evaluate(() => { skipIntro(); goChronosia(); C().seed = 4242; C().seen = new Array(CW * CH).fill('1').join(''); S.ev = []; save(); }); await p.waitForTimeout(400);
     // the words
-    const words = await p.evaluate(() => CSTRETCH); ok(!/59|60|minute/i.test(words), 'the stretch words say nothing about minutes past 59');
+    const words = await p.evaluate(() => CSTRETCH); ok(!/grade/i.test(words), 'no grade on a child\'s screen'); ok(!/59|60|minute/i.test(words), 'the stretch words say nothing about minutes past 59');
     await p.evaluate(() => startClocks(-1)); await p.waitForTimeout(200); const board = await p.locator('#toy').innerText();
-    expect(board, /★ A stretch\. Chronosia keeps starship time: a day of 24 hours, so after 12 noon the hours go on, 13, 14, up to 23\. Grade 3 cadets are not asked for it\. Timekeepers are\./, 'the clock board names the stretch'); await shot('1_board');
+    expect(board, /★ A stretch\. Chronosia keeps starship time: a day of 24 hours, so after 12 noon the hours go on, 13, 14, up to 23\. It is a timekeeper’s skill, a step beyond a cadet’s clocks\./, 'the clock board names the stretch'); await shot('1_board');
     ok(await p.evaluate(() => { const t = $('toy'); return t.scrollHeight <= t.clientHeight + 2 || name !== 'ipad'; }), 'on an iPad sideways the board still fits without scrolling');
     // the practice record: a first try with nothing fixed, then all fixed
     await p.click('#try'); await p.waitForTimeout(150); let ev = await p.evaluate(() => S.ev.filter(e => e[1] === 'TIME.24H'));
