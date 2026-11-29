@@ -31,7 +31,11 @@ function cardName(array $c): string { return (string)($c['n'] ?? ($c['id'] ?? 'a
 function inDeck(array $c): bool { if (catalogue()['n'] === 0) return true; $k = known($c); return $k !== null && $k['group'] !== 'ship part'; }
 function deckOf(array $s): array {
     $book = array_values(array_filter(cardsOf($s['state']), 'inDeck')); $want = $s['deck']['uids'] ?? null; if (!is_array($want)) return $book;
-    $by = []; foreach ($book as $c) if (uidOk($c['u'] ?? null)) $by[$c['u']] = $c; $out = []; foreach ($want as $u) if (isset($by[$u])) $out[] = $by[$u]; return $out;
+    $by = []; foreach ($book as $c) if (uidOk($c['u'] ?? null)) $by[$c['u']] = $c; $out = []; foreach ($want as $u) if (isset($by[$u])) $out[] = $by[$u];
+    /* [0.4] Marc, 29 November (decision 6): ship upgrades last. An upgrade card a child owns makes that part Level 2 in every battle,
+       so it always comes with the deck, chosen or not (the battle keeps it out of the hand). */
+    foreach ($book as $c) { $k = known($c); if ($k !== null && $k['group'] === 'upgrade' && !in_array($c, $out, true)) $out[] = $c; }
+    return $out;
 }
 function partsOf(array $s): array { if (catalogue()['n'] === 0) return []; return array_values(array_filter(cardsOf($s['state']), static function ($c) { $k = known($c); return $k !== null && $k['group'] === 'ship part'; })); }
 /* the cards that may be put up in a challenge: rare or epic battle cards (the list decides the kind), each with its own mark */
