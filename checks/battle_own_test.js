@@ -195,6 +195,61 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     const long = await inner(() => GMQB.B && window.GMQB ? (function () { const D = JSON.parse(document.getElementById('carddata').textContent), out = []; D.cards.concat(D.upgrades).forEach(c => { if (GMQB.wrap(c.text, 30).length > 3) out.push(c.id + ' own'); if (GMQB.wrap(GMQB.theirs(c), 30).length > 3) out.push(c.id + ' enemy'); }); return out; })() : ['no page']);
     want(name + ': every card\'s words fit the order box, on both sides', long.length === 0, long.join(', '));
     await fr.locator('#bnew').click(); await closed();
+
+    // 9. the practice deck (Marc, 29 November): 20 cards, the same for everyone; all five parts Standard; the enemy the same; nothing won or lost.
+    // The cadet with three Spy cards, a gold engine and two upgrades (lasting): none of it goes in.
+    const prefs0 = await page.evaluate(() => localStorage.getItem('gmq_battle_prefs_v1'));
+    const own0 = await page.evaluate(() => JSON.stringify(GMQBattleOwn.inProgress()));
+    await page.locator('#ups button[data-u="lasting"]').click();
+    await page.locator('#decks button[data-d="practice"]').click(); await page.locator('#vs button[data-v="friendly"]').click();
+    await openFor('spies');
+    t = await fr.locator('#odeck').textContent();
+    want(name + ': the practice deck: its own words on the first screen', /^The practice deck: the same 20 cards for everyone\. Your deck is shuffled\. You hold 5\. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom\.\nNothing is won or lost: it is practice\.$/.test(t), JSON.stringify(t));
+    want(name + ': the practice deck: the title and the story say so, with no classmate and nothing at stake', (await fr.locator('#otitle').textContent()) === 'A practice battle with the practice deck' && /Both ships fly the practice deck and five Standard parts, so nobody has better cards\./.test(await fr.locator('#ostory').textContent()) && !(await fr.locator('#ostake').isVisible()) && (await fr.locator('#ogo').textContent()) === 'Start the battle');
+    want(name + ': the practice deck: no Spy to choose (the cadet owns three), nothing borrowed, no upgrade', !(await fr.locator('#ospyrow').isVisible()) && !/borrow|upgrade|Level 2|Spy cards/.test(t));
+    const ship9 = await inner(() => ({ head: document.getElementById('oshiph').textContent, names: Array.from(document.querySelectorAll('#oship button')).map(b => b.textContent).join(' | '), std: JSON.parse(document.getElementById('carddata').textContent).parts.filter(p => p.kind === 'standard').map(p => p.name) }));
+    want(name + ': the practice deck: the ship is five Standard parts (not the cadet\'s gold engine), and the words say so', ship9.head === 'Your ship: five Standard parts, the same for everyone' && ship9.std.every(n => ship9.names.indexOf(n) >= 0) && !/Stellar Reactor/.test(ship9.names), JSON.stringify(ship9));
+    want(name + ': the practice deck: the enemy\'s line says it has the same', /^The enemy has the same 20 cards and the same five Standard parts\. Its deck is shuffled too/.test(await fr.locator('#oenemy').textContent()));
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_9_practice_deck.png') });
+    await fr.locator('#olook').click();
+    const look = await inner(() => ({ n: document.querySelectorAll('#ogrid .dc').length, lent: document.querySelectorAll('#ogrid .dc i').length, ids: Array.from(document.querySelectorAll('#ogrid .dc')).map(d => d.getAttribute('data-id')).sort().join(','), pd: GMQB.B.practiceDeck().slice().sort().join(','), p: document.getElementById('odeckvp').textContent }));
+    want(name + ': "Look at my deck" shows the 20 practice cards, none borrowed', look.n === 20 && look.lent === 0 && look.ids === look.pd && /^The practice deck: everyone has these 20 cards, and so does the enemy\. Your deck has 20 cards: 6 attack, 6 defence, 6 repair, 1 Spy and 1 Station Guard\./.test(look.p), JSON.stringify(look));
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_9b_practice_look.png') });
+    await fr.locator('#oclose').click();
+    await fr.locator('#ogo').click(); await fr.locator('.hc.mine').first().waitFor();
+    const pb = await inner(() => { const S = GMQB.U.S, key = a => a.slice().sort().join(','), pd = key(GMQB.B.practiceDeck());
+      return { both: S.P.every(p => key(p.deck.concat(p.hand)) === pd), parts: S.P.every(p => p.parts.every(q => q.kind === 'standard' && q.lvl === 1)), order: S.P[0].deck.concat(S.P[0].hand).join() !== S.P[1].deck.concat(S.P[1].hand).join(), start: !!S.start && S.start.decks.every(d => key(d) === pd) }; });
+    want(name + ': the practice deck: both ships hold the same 20 cards and five Standard parts at Level 1 (the lasting upgrades are not used)', pb.both && pb.parts && pb.start, JSON.stringify(pb));
+    want(name + ': the practice deck: each deck is shuffled on its own, so the two come out in different orders', pb.order);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_9c_practice_battle.png') });
+    await fr.locator('.hc.mine').first().tap();
+    await fr.locator('#playit').tap();
+    await page.waitForFunction(() => { const f = document.querySelector('#gmqbattle iframe'); const U = f && f.contentWindow.GMQB && f.contentWindow.GMQB.U; return U && (U.phase === 'roundend' || U.req || U.phase === 'over'); }, null, { timeout: 60000 });
+    const rep9 = await inner(() => { const U = GMQB.U, S = U.S; if (U.phase !== 'roundend' || !S.start) return 'not at the end of a round'; const Q = GMQB.B.replay(JSON.parse(JSON.stringify(S.start)), JSON.parse(JSON.stringify(S.rec)));
+      return Q.round === S.round && JSON.stringify(Q.P.map(p => p.parts.map(x => x.hp).concat([p.shield]))) === JSON.stringify(S.P.map(p => p.parts.map(x => x.hp).concat([p.shield]))) ? 'same' : 'different'; });
+    if (rep9 !== 'not at the end of a round') want(name + ': the practice deck: a round on the screen, played again from its record, ends the same', rep9 === 'same', rep9);
+    const round9 = await inner(() => GMQB.U.S.round);
+    await fr.locator('#bnew').click(); await closed();
+    want(name + ': the practice deck: Leave saves it, and the game can ask (inProgress({ deck: \'practice\' }))', await page.evaluate(r => { const p = GMQBattleOwn.inProgress({ deck: 'practice' }); return !!p && p.round === r; }, round9));
+    want(name + ': the practice deck never touches the battle with the cadet\'s own cards, or the cadet\'s choices (Spy, parts)', own0 === await page.evaluate(() => JSON.stringify(GMQBattleOwn.inProgress())) && prefs0 === await page.evaluate(() => localStorage.getItem('gmq_battle_prefs_v1')), own0 + ' | ' + prefs0);
+    await page.reload(); await page.locator('#decks button[data-d="practice"]').click(); await page.locator('#who button[data-k="spies"]').click(); await page.locator('#open').click(); await fr.locator('#stage').waitFor();
+    want(name + ': the practice deck: closed and opened again, the same battle goes on', await inner(() => !!GMQB.U.S && !/open/.test(document.getElementById('ownsetup').className) && GMQB.U.S.P.every(p => p.parts.every(q => q.kind === 'standard'))) && await inner(() => GMQB.U.S.round) === round9);
+    await inner(() => { const S = GMQB.U.S; S.P[1].parts.forEach(p => { p.hp = 0; }); S.over = { winner: 0, why: 'All five enemy parts are at 0. You win.' }; GMQB.U.anim = false; GMQB.endRound(); });
+    await fr.locator('#goback').waitFor({ timeout: 20000 });
+    want(name + ': the practice deck: at the end, nothing on the screen says a card was won', !/card(s)? (won|lost)|you get|wins? the card/i.test(await inner(() => document.getElementById('tray').textContent + ' ' + document.getElementById('msg').textContent)));
+    await fr.locator('#goback').click(); await closed();
+    want(name + ': the practice deck: a finished battle is not "in progress"', await page.evaluate(() => GMQBattleOwn.inProgress({ deck: 'practice' }) === null));
+    await page.evaluate(() => GMQBattleOwn.open({}, { deck: 'practice', cards: GMQBattleOwn.starter(9), seed: 9, again: false, rival: { name: 'Blue Fox', cards: ['A01'], kind: 'challenge', battle: 'x' } }, function (r) { window.__p = r; }));
+    await fr.locator('#ownsetup.open').waitFor();
+    want(name + ': the practice deck with a classmate given: no classmate and nothing at stake (live battles are not built)', (await fr.locator('#otitle').textContent()) === 'A practice battle with the practice deck' && !(await fr.locator('#ostake').isVisible()));
+    await fr.locator('#oback').click(); await closed();
+    want(name + ': the practice deck: the game is told which deck it was (result.deck)', await page.evaluate(() => window.__p && window.__p.deck === 'practice' && window.__p.why === 'left'));
+    want(name + ': the game can read the 20 cards (GMQBattleOwn.practiceDeck())', await page.evaluate(() => { const a = GMQBattleOwn.practiceDeck(), b = GMQBattleOwn.cardList().practice_deck.ids; return a.length === 20 && a.join() === b.join() && a !== b; }));
+    await page.locator('#decks button[data-d="own"]').click(); await page.locator('#ups button[data-u="card"]').click(); await page.locator('#vs button[data-v="cpu"]').click();
+    await page.locator('#who button[data-k="spies"]').click(); await page.locator('#open').click(); await fr.locator('#ownsetup.open, #stage').first().waitFor();
+    want(name + ': after it, the battle with the cadet\'s own cards is as it was: the chosen Spy, the gold engine', await inner(() => /open/.test(document.getElementById('ownsetup').className)) ? (spyName(await fr.locator('#ospyp').textContent()) === second && /Stellar Reactor/.test(await fr.locator('#oship button').nth(0).textContent())) : true);
+    if (await inner(() => /open/.test(document.getElementById('ownsetup').className))) { await fr.locator('#oback').click(); } else { await fr.locator('#bnew').click(); }
+    await closed();
     want(name + ': no error on the page', errs.length === 0, errs.join(' | '));
     await ctx.close();
   }

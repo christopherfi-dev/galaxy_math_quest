@@ -168,3 +168,41 @@ The server cannot tell who won a challenge: the page says so, and a child with t
 - **In the battle:** the hand of 5 only. No list of the deck anywhere (the own-cards test checks it at the three sizes). The draw was already random: a seeded shuffle; nobody chooses the order.
 - **Later, not now:** "look at deck to choose a card to offer for a challenge" belongs with the challenge screens, when live battles are built (they wait on Marc's decisions). Today a challenge's stake is picked at random by the server, as Marc ruled on 23 November.
 - **For the main thread:** copy the GMQ BATTLE block again. No new option; nothing in the game's call changes.
+
+---
+
+## 13. Added 29 November: the practice deck
+
+[Source: Marc, 29 November: "for the battle, can we have like a practice one with like 20 cards one spy, one station guard, two epic and four rare, the rest common cards. All engine parts are standard. They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?"]
+
+**What it is.** One fixed list of 20 cards, the same for every child, in `cards.json` (`practice_deck`). Both ships fly it, with five Standard parts. The child's own cards, ship, part cards and upgrades are not used. Nothing is won or lost. The battle rules do not change.
+
+**How the game opens it.**
+- `GMQBattleOwn.open(host, { deck: 'practice', back: 'Back to the station', again: false }, done)`.
+  - `cards`, `seed`, `ship`, `upgrades` may be passed as for the own-cards battle; the practice deck ignores them. So the game can offer both from one place.
+  - `rival` is ignored with the practice deck: a live battle is not built (decision 10). Against a classmate's *saved* deck, the practice deck would only be a second computer battle, so it is not offered.
+- Leave `deck` out (or pass `'own'`) for the battle with the child's own cards, exactly as before.
+
+**What comes back.** `done(result)` and `host.over(result)` as before, with one more field: `result.deck` is `'practice'` or `'own'`. The game counts a practice-deck battle the same way as any battle (section 11), unless Marc says otherwise. `result.result` (won, lost, tie) is only for the screen and the teacher's log: nothing moves.
+
+**Saved half-way.** The practice-deck battle is kept apart from the own-cards battle (its own place on the iPad, `gmq_battle_pdeck_v1`). One never wipes out the other. Ask with `GMQBattleOwn.inProgress({ deck: 'practice' })`; `inProgress()` still answers for the own-cards battle, and `inProgress(battleId)` for a classmate's.
+
+**The child's own choices are safe.** The practice deck never reads or changes the Spy a child chose, or the part cards they fitted (`gmq_battle_prefs_v1`). The test checks it at three sizes.
+
+**The 20 cards** (the counts are Marc's [Source]; which 20 is my pick [Proposal]):
+
+| | Attack | Defence | Repair |
+|---|---|---|---|
+| Epic | Doubling Drive (AP + AP) | | Stellar Revival (a lost part comes back with 5 HP) |
+| Rare | Voltara Bolt (+15) | Meteor Net (block 20), Quarter Dome (Main Shield +25) | Mega Mend (+15 on one part) |
+| Common | Spark Shot (+5), Even Beam (+8), Tens Torpedo (+10), Dozen Darts (+12) | Dust Screen (block 8), Ten-Tile Wall (block 10), Subtraction Shield (block 15), Shield Spark (Main Shield +10) | Quick Patch (+6), Repair Bot (+10), Bolt Beetles (+2 on every part), Patch Pack (share 10) |
+
+Plus the Spy (Probe Drone: 3 damage to one part the child chooses) and the Station Guard. The reasons are in `cards.json` and in the catalogue note, section 10.
+
+**The game can read the list:** `GMQBattleOwn.practiceDeck()` gives the 20 ids (a copy).
+
+**The start screen** says: "The practice deck: the same 20 cards for everyone. Your deck is shuffled. You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom. Nothing is won or lost: it is practice." The title is "A practice battle with the practice deck"; the ship's heading is "Your ship: five Standard parts, the same for everyone"; "The enemy" says it has the same 20 cards and the same five Standard parts. "Look at my deck" shows the 20.
+
+**The open question the main thread put to Marc** (not the battle's to decide): the training screen wakes only after the 15 station tasks (version 105). Should the practice deck be playable from the start? The piece needs nothing from the child, so it works either way.
+
+**For the main thread:** copy the GMQ BATTLE block again. The own-cards battle's call does not change.

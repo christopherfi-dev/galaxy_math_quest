@@ -237,6 +237,7 @@ button{font-family:inherit}
  "number_rule": {"in_words": "Common: one small number. Rare: about double, or two things at once. Epic: it does something no other card does.", "steps": [["Attack: add to your attack", "4 to 14; 2 for each working part", "15 to 30; 4 or 5 for each working part; or two things", "double it; round it up to the next hundred"], ["Defence: block an attack", "6 to 15; 3 for each card in your hand", "18 to 30; 4 for each card; or two things", "the whole attack"], ["Dodge: the ship's attack misses", "Wormhole Zip", "Triple Illusion", "Vanishing Act"], ["Main Shield: add to it", "8 to 15; 3 for each card in your hand", "20 to 30; 5 for each card", "back to full (100); full shield and full parts"], ["Repair parts", "5 to 12 on one part; 2 or 3 on every part; share 10; move 5", "15 or 20 on one part; 4 or 5 on every part; share 20 or 25; round up; move 10", "bring a part back; bring every lost part back; every part to full"], ["Spy: damage past the shield", "3 or 4 in all", "6 to 9 in all", "20 in all"], ["Station Guard: stop a Spy", "stop it", "", ""]], "also": ["No two battle cards do the same thing.", "Every rare beats every common of its kind.", "Each half of a two-thing card is no bigger than a common card.", "An attack card and a block card of the same size cancel."]},
  "deck_rules": {"source": "Marc, 22 November: one Spy card in each deck; at least as many Station Guards as Spies (his Policemen). Rules sheet section 1: a deck has no limit on size or kind.", "own_deck": "A battle with a child's own cards: every battle card they own goes in. If they own more than one Spy card, one goes in: the one the child chooses on the first screen (at first, one drawn at random). If the deck has fewer Guards than Spies, the station lends a Station Guard. If they own fewer than 15 battle cards, the station lends cards from their own starter pack until there are 15 (a Spy only with room for its Guard). [Proposal]", "computer_deck": "The computer gets a deck of the same shape: for each of the child's cards, a card of the same type and kind (common, rare, epic), drawn at random. [Proposal]"},
  "starter_pack": {"source": "Marc, 23 November: \"Every kid gets 1 spy, 1 policeman, 1 epic, and 1 rare in their space station initial 15 starter pack.\"", "size": 15, "slots": [{"count": 1, "type": ["spy"], "rarity": "common", "why": "the Spy (Marc). Common: the rare and the epic are the two below. [Proposal]"}, {"count": 1, "type": ["guard"], "rarity": "common", "why": "the Station Guard (Marc's Policeman; the name is his choice of 28 November)"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "epic", "why": "the epic (Marc), never a Spy"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "rare", "why": "the rare (Marc), never a Spy"}, {"count": 4, "type": ["attack"], "rarity": "common", "why": "so the first deck can fight [Proposal]"}, {"count": 4, "type": ["defence"], "rarity": "common", "why": "so the first deck can bring a shield back [Proposal]"}, {"count": 3, "type": ["repair"], "rarity": "common", "why": "so the first deck can mend [Proposal]"}], "how": "Fill the slots in order. In each slot, draw that many battle cards at random from those of its type and rarity. No card twice in one pack. The draw uses the child's own seed, so a child always gets the same pack and two children get different ones. The battle page does it in starterPack() (checks/battle_engine_test.js tests it on 10,000 seeds)."},
+ "practice_deck": {"source": "Marc, 29 November: \"for the battle, can we have like a practice one with like 20 cards one spy, one station guard, two epic and four rare, the rest common cards. All engine parts are standard. They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?\"", "size": 20, "ship": "standard", "ids": ["S01", "G01", "A11", "R13", "A07", "D06", "R12", "R23", "A01", "A04", "A06", "A15", "D01", "D02", "D05", "R05", "R01", "R03", "R19", "R21"], "why": ["The counts are Marc's: 1 Spy, 1 Station Guard, 2 epic, 4 rare, 12 common. [Source]", "Which 20 is the battle thread's pick, Marc's to change: 6 attack, 6 defence (4 block, 2 Main Shield), 6 repair, the Spy and its Guard. [Proposal]", "Each card does one thing, with one number, and the numbers differ: attack 5, 8, 10, 12, 15 and double; block 8, 10, 15, 20; Main Shield 10 and 25; repair 6, 10, 15, 2 on every part, and 10 to share. So the child adds and takes away with a new number each time. [Proposal]", "It shows the rules a child meets in every deck: the Spy and the Guard that stops it; a rare attack that a common block cannot stop (Marc's kind rule); a card for every working part (Bolt Beetles); a hit to share out (Patch Pack); and two epics. [Proposal]", "Left out on purpose: dodge cards (two rules on one card), cards that count your hand, cards with two jobs, and Spies with two or three targets. The child meets them in their own cards. [Proposal]", "The two epics: Doubling Drive (AP + AP) and Stellar Revival (a lost part comes back with 5 HP). With Stellar Revival, none of 8,000 battles played by the computer on both sides stalled at 60 rounds; with Shield Reborn or Repair Bay in its place, a few did, because both ships had lost their Weapons and nobody could attack. [Proposal]"], "how": "Both sides get these 20 cards and five Standard parts, whatever the child owns. No upgrades, no part cards, nothing borrowed. Each deck is shuffled at the start of each battle from the battle's seed, so the two decks come out in different orders; a played card goes to the bottom. Nothing is won or lost. The battle page does it in practiceDeck(); checks/battle_cards_set_check.py checks the counts."},
  "standard_ship": {"hp": 100, "ap": 55},
  "kinds": [
   {"key": "standard", "name": "Standard", "colour": "#9aa6b8", "rule": "The middle. A fair share of HP and of AP.", "hp": 0, "ap": 0},
@@ -738,6 +739,9 @@ function foeDeck(deck,seed){
  return out;
 }
 
+/* The practice deck (Marc, 29 November): the same 20 cards for everyone, practice_deck in cards.json. Both sides fly it, with five Standard parts. */
+function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]).filter(function(id){return !!CARD[id]&&CARD[id].type!=='upgrade';});}
+
 /* ---------- the computer player: simple and honest. It sees its own hand and the table, never the other hand. ---------- */
 var VALUE={'Weapons System':5,'Power Module':3,'Engine Core':2,'Navigation':2,'Shield Generator':1};
 /* when a block card can put the shield back up, the Shield Generator is worth keeping */
@@ -811,7 +815,7 @@ function autoRound(S){
  steps(S).forEach(function(st){var req=need(S,st),ch=req?cpuChoose(S,req):null;var R=run(S,st,ch);if(S.cur)S.cur.lines=S.cur.lines.concat(R.lines);});
 }
 return {PARTS:PARTS,SHORT:SHORT,SWITCHES:SWITCHES,defaults:defaults,load:load,card:card,newBattle:newBattle,startRound:startRound,canSwap:canSwap,doSwap:doSwap,swapBoth:swapBoth,steps:steps,need:need,validate:validate,run:run,
- cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
+ cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
 })();
 /* ENGINE-END */
 
@@ -954,22 +958,23 @@ function partSVG(p,uid){
 var B=GMQBattle;B.load(DATA);
 var el=function(id){return document.getElementById(id);};
 /* A battle with a child's own cards. The game sets GMQ_OWN before this page runs (see docs/battle/own.html):
-   {cards:[card ids], parts:[ship part ids], seed:n, upgrades:'card'|'lasting', back:'words on the way out'}. Without it, this is Marc's practice battle. */
-var OWN=window.GMQ_OWN||null;
+   {cards:[card ids], parts:[ship part ids], seed:n, upgrades:'card'|'lasting', back:'words on the way out'}. Without it, this is Marc's practice battle.
+   deck:'practice' (Marc, 29 November): both sides fly the practice deck, the same 20 cards, with five Standard parts; the child's own cards, parts and upgrades are not used. */
+var OWN=window.GMQ_OWN||null,PRACTICE=!!(OWN&&OWN.deck==='practice');
 function tell(m){try{if(OWN&&window.parent&&window.parent!==window)window.parent.postMessage(m,'*');}catch(e){}}
-var RIVAL=OWN&&OWN.rival?OWN.rival:null,BID=RIVAL?'rival:'+(RIVAL.battle||''):'practice',PKEY='gmq_battle_prefs_v1';   /* a battle against a classmate's saved deck (the server's battle_start) */
-var KEY=OWN?(RIVAL?'gmq_battle_rival_v1':'gmq_battle_own_v1'):'gmq_battle_v5',FAST=/[?&]fast/.test(location.search);
+var RIVAL=OWN&&OWN.rival&&!PRACTICE?OWN.rival:null,BID=RIVAL?'rival:'+(RIVAL.battle||''):(PRACTICE?'practice-deck':'practice'),PKEY='gmq_battle_prefs_v1';   /* a battle against a classmate's saved deck (the server's battle_start) */
+var KEY=OWN?(RIVAL?'gmq_battle_rival_v1':(PRACTICE?'gmq_battle_pdeck_v1':'gmq_battle_own_v1')):'gmq_battle_v5',FAST=/[?&]fast/.test(location.search);
 var KINDKEYS=['standard','guardian','striker','lucky'];
 var U={S:null,opts:B.defaults(),phase:'setup',sel:-1,cpuLead:-1,kinds:['standard','standard','standard','standard','standard'],foeMode:'same',anim:false,finale:false,pick:null,req:null,alloc:null,seed:0,L:null,tray:null};
 var RULE={'Weapons System':'cannot attack','Engine Core':'lose 1 card','Navigation':'lose 1 card','Shield Generator':'cannot defend','Power Module':'cannot heal'};
 var KCOL=['#7ed957','#b388ff','#ffd23f'],KNAME=['COMMON','RARE','EPIC'],KWORD=['common','rare','epic'];
 var SLOT=[0,4,2,1,3];   /* from the back of the ship to the front: Engine, Power, Shield Generator, Navigation, Weapons */
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify({S:U.S,opts:U.opts,kinds:U.kinds,foeMode:U.foeMode,own:U.own||null,bid:BID}));if(OWN)localStorage.setItem(PKEY,JSON.stringify({spy:U.spy||null,kinds:U.kinds}));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:U.S,opts:U.opts,kinds:U.kinds,foeMode:U.foeMode,own:U.own||null,bid:BID}));if(OWN&&!PRACTICE)localStorage.setItem(PKEY,JSON.stringify({spy:U.spy||null,kinds:U.kinds}));}catch(e){}}
 function loadSaved(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.opts){var df=B.defaults(),kk;for(kk in df){if(d.opts[kk]===undefined)d.opts[kk]=df[kk];}if(d.S&&d.S.opts){for(kk in df){if(d.S.opts[kk]===undefined){d.S=null;break;}}}U.opts=OWN?B.defaults():d.opts;U.kinds=d.kinds||U.kinds;U.foeMode=d.foeMode||'same';U.own=d.own||null;if(OWN&&d.bid!==BID)d.S=null;   /* a saved battle goes on only if it is the same battle */
   if(d.S&&!d.S.over){d.S.cur=null;U.S=d.S;return true;}}}catch(e){}return false;}
 /* the child's choices (which Spy flies, which part cards) are kept for every battle with their own cards */
-function loadPrefs(){if(!OWN)return;try{var p=JSON.parse(localStorage.getItem(PKEY)||'null');if(p){U.spy=p.spy||null;if(p.kinds&&p.kinds.length===5)U.kinds=p.kinds;}}catch(e){}}
+function loadPrefs(){if(!OWN||PRACTICE)return;   /* the practice deck never reads or changes the child's own choices (their Spy, their part cards) */try{var p=JSON.parse(localStorage.getItem(PKEY)||'null');if(p){U.spy=p.spy||null;if(p.kinds&&p.kinds.length===5)U.kinds=p.kinds;}}catch(e){}}
 function wait(ms){return new Promise(function(r){if(FAST){r();}else{setTimeout(r,ms);}});}
 function tween(ms,fn){return new Promise(function(res){if(FAST){fn(1);res();return;}var t0=performance.now();function f(now){var t=Math.max(0,Math.min(1,(now-t0)/ms));   /* a frame can start a moment before t0: never a negative size */fn(t);if(t<1){requestAnimationFrame(f);}else{res();}}requestAnimationFrame(f);});}
 function say(t){el('msg').textContent=t||'';}
@@ -1506,9 +1511,9 @@ function drawSetup(){
 }
 function openSetup(){show('rules',false);show('logv',false);show('help',false);el('pop').className='';if(OWN){drawOwn();show('ownsetup',true);return;}drawSetup();show('setup',true);}
 /* ---------- a battle with your own cards ---------- */
-function ownKinds(i){var k=['standard'];(OWN.parts||[]).forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id&&p.part===B.PARTS[i]&&k.indexOf(p.kind)<0)k.push(p.kind);});});return k;}
-function ownPlan(){return B.ownDeck(OWN.cards,OWN.seed||1,OWN.upgrades==='lasting'?'lasting':'card',U.spy||null);}
-function ownSpies(){var o=[];(OWN.cards||[]).forEach(function(id){var c=B.card(id);if(c&&c.type==='spy'&&o.indexOf(id)<0)o.push(id);});return o;}
+function ownKinds(i){var k=['standard'];if(PRACTICE)return k;(OWN.parts||[]).forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id&&p.part===B.PARTS[i]&&k.indexOf(p.kind)<0)k.push(p.kind);});});return k;}
+function ownPlan(){if(PRACTICE)return {deck:B.practiceDeck(),lvl2:[],lent:[],left:[],own:0};return B.ownDeck(OWN.cards,OWN.seed||1,OWN.upgrades==='lasting'?'lasting':'card',U.spy||null);}
+function ownSpies(){var o=[];if(PRACTICE)return o;(OWN.cards||[]).forEach(function(id){var c=B.card(id);if(c&&c.type==='spy'&&o.indexOf(id)<0)o.push(id);});return o;}
 function deckWords(d,who){var n={attack:0,defence:0,repair:0,spy:0,guard:0,upgrade:0};d.forEach(function(id){n[B.card(id).type]++;});
  var parts=[n.attack+' attack',n.defence+' defence',n.repair+' repair',n.spy===1?'1 Spy':n.spy+' Spy',n.guard===1?'1 Station Guard':n.guard+' Station Guards'];if(n.upgrade)parts.push(n.upgrade===1?'1 upgrade':n.upgrade+' upgrades');
  return who+' deck has '+d.length+' cards: '+parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]+'.';}
@@ -1527,19 +1532,28 @@ function drawRival(){
  else{el('ogo').textContent='Start the battle';}
  var R=rivalPlan(RIVAL.seed||1);el('oenemy').textContent=deckWords(R.deck,nm+'\u2019s')+' You see the cards only when they are played.';
 }
+/* the practice deck (Marc, 29 November): its own words on the first screen */
+function drawPractice(){
+ el('otitle').textContent='A practice battle with the practice deck';
+ el('ostory').textContent='Another crew from the KIS Station has asked for a practice battle. Both ships fly the practice deck and five Standard parts, so nobody has better cards. In this training run their ship is "the enemy". No ship is really harmed. You win when all five of the enemy\u2019s parts are at 0.';
+ el('ostake').style.display='none';el('ogo').textContent='Start the battle';
+ el('oenemy').textContent='The enemy has the same '+B.practiceDeck().length+' cards and the same five Standard parts. Its deck is shuffled too, so its cards come out in a different order.';
+}
 /* the ship a child repaired at the station, if the game gives it (OWN.ship: five parts with their own numbers). Which numbers rule is Marc's choice. */
 function shipOf(list){if(!list||list.length!==5)return null;return B.PARTS.map(function(pn,j){var q=list[j],key='own'+j+(q.tier||'');if(!KIND[key])KIND[key]={key:key,name:q.tier||'Your part',colour:q.colour||'#9aa6b8'};return {id:'S'+(j+1),part:pn,kind:key,name:q.name,hp:q.hp,ap:q.ap,text:q.text||''};});}
 function drawOwn(){
  if(RIVAL)drawRival();
- var mine=shipOf(OWN.ship);
+ if(PRACTICE)drawPractice();
+ var mine=PRACTICE?null:shipOf(OWN.ship);
  if(mine){U.kinds=mine.slice();el('oship').innerHTML=mine.map(function(p,i){return '<button type="button" data-i="'+i+'">'+partSVG(p,'O'+i)+'</button>';}).join('');el('oshiph').textContent='Your ship, as you fitted it at the station';}
  var any=[],h='';if(!mine)U.kinds.forEach(function(k,i){var ks=ownKinds(i);if(ks.indexOf(k)<0)U.kinds[i]='standard';if(ks.length>1)any.push(B.PARTS[i]);var p=DATA.parts.filter(function(x){return x.part===B.PARTS[i]&&x.kind===U.kinds[i];})[0];h+='<button type="button" data-i="'+i+'">'+partSVG(p,'O'+i)+'</button>';});
- if(!mine){el('oship').innerHTML=h;el('oshiph').textContent=any.length?'Your ship. You have more than one '+any.join(' and more than one ')+': tap '+(any.length>1?'them':'it')+' to change.':'Your ship';
+ if(!mine){el('oship').innerHTML=h;el('oshiph').textContent=PRACTICE?'Your ship: five Standard parts, the same for everyone':any.length?'Your ship. You have more than one '+any.join(' and more than one ')+': tap '+(any.length>1?'them':'it')+' to change.':'Your ship';
  var bs=el('oship').children;for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){var j=+this.getAttribute('data-i'),ks=ownKinds(j);U.kinds[j]=ks[(ks.indexOf(U.kinds[j])+1)%ks.length];save();drawOwn();});}}
  /* Marc, 29 November: the children do not see their deck. It is their own deck, shuffled; a played card is replaced by the next one drawn; nobody chooses the order.
     The start screen says so in a line or two. "Look at my deck" shows the cards on a screen of their own, only if a child wants to. */
  var P=ownPlan(),sps=ownSpies(),nsp=(OWN.cards||[]).filter(function(id){var c=B.card(id);return c&&c.type==='spy';}).length,chosen=P.deck.filter(B.isSpy)[0];
- var t='Your deck: '+P.deck.length+' cards, shuffled. You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';   /* Marc, 29 November: played cards go to the bottom of the deck */
+ var t=(PRACTICE?'The practice deck: the same '+P.deck.length+' cards for everyone. Your deck is shuffled.':'Your deck: '+P.deck.length+' cards, shuffled.')+' You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';
+ if(PRACTICE)t+='\nNothing is won or lost: it is practice.';   /* Marc, 29 November: played cards go to the bottom of the deck */
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(nsp>1&&sps.length===1)t+='\nYou have '+nsp+' copies of one Spy card. One goes in: one Spy in each deck.';
@@ -1555,7 +1569,7 @@ function drawOwn(){
 /* "Look at my deck": every card in it, on a screen of its own; tap one to read it large */
 function openDeck(){
  var P=ownPlan(),lent=P.lent.slice(),g='',order={attack:0,defence:1,repair:2,spy:3,guard:4,upgrade:5},ids=P.deck.slice().sort(function(a,b){var x=B.card(a),y=B.card(b);return order[x.type]-order[y.type]||(B.rank(b)-B.rank(a))||(a<b?-1:1);});
- el('odeckvp').textContent=deckWords(P.deck,'Your')+' In the battle they come out shuffled: nobody chooses the order. Tap a card to read it.'+(P.lent.length?' The cards that say "borrowed" are the station\u2019s, for this battle.':'');
+ el('odeckvp').textContent=(PRACTICE?'The practice deck: everyone has these '+P.deck.length+' cards, and so does the enemy. ':'')+deckWords(P.deck,'Your')+' In the battle they come out shuffled: nobody chooses the order. Tap a card to read it.'+(P.lent.length?' The cards that say "borrowed" are the station\u2019s, for this battle.':'');
  ids.forEach(function(id,k){var lk=lent.indexOf(id);if(lk>=0)lent.splice(lk,1);g+='<div class="dc" data-id="'+id+'">'+cardSVG(B.card(id),'G'+k)+(lk>=0?'<i>borrowed</i>':'')+'</div>';});
  el('ogrid').innerHTML=g;
  var ds=el('ogrid').children;for(var d=0;d<ds.length;d++){ds[d].addEventListener('click',function(){zoom(this.getAttribute('data-id'));el('pop').className='open top';});}
@@ -1563,9 +1577,11 @@ function openDeck(){
 }
 function closeDeck(){show('odeckv',false);el('ogrid').innerHTML='';}
 function ownBattle(seed){
- var mine=shipOf(OWN.ship);if(mine)U.kinds=mine.slice();
+ var mine=PRACTICE?null:shipOf(OWN.ship);if(mine)U.kinds=mine.slice();
+ if(PRACTICE)U.kinds=['standard','standard','standard','standard','standard'];   /* all five parts Standard, for both ships (Marc, 29 November) */
  var P=ownPlan(),foe,fk=U.kinds.slice(),fl=P.lvl2;
  if(RIVAL){seed=RIVAL.seed||seed;var R=rivalPlan(seed);foe=R.deck;fk=shipOf(RIVAL.ship)||rivalParts();fl=R.lvl2;}   /* the classmate's own deck, ship and upgrades; the server's seed, so the deal can be played again */
+ else if(PRACTICE)foe=P.deck.slice();   /* "They have the same cards, same everything": the same 20; each deck is shuffled with the battle's seed */
  else foe=B.foeDeck(P.deck,seed+101);
  U.own={deck:P.deck,lvl2:P.lvl2,lent:P.lent};U.opts=B.defaults();
  U.S=B.newBattle(U.opts,U.kinds,fk,seed,[P.deck,foe],[P.lvl2,fl]);

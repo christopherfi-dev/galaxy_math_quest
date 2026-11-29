@@ -124,3 +124,18 @@ The server thread leads the note (`proposals/GMQ_Server_Live_Battle_v1_2026-11-2
 ## 11. Added 29 November: looking at the deck
 
 [Source: Marc, 29 November: "Maybe they can say look at deck if they want to like choose a card to offer it up for a challenge."] The deck is hidden in a battle; "Look at my deck" exists on the start screen. **When challenge screens are built:** a child may look at their deck there to choose the card they offer. That would change Marc's rule of 23 November (the card at stake is "chosen at random from their deck"). **Decision for Marc:** keep the random stake, or let the child choose which rare or epic card to offer.
+
+## 12. Added 29 November: the practice deck in a live battle (a note; not built)
+
+[Source: Marc, 29 November: "They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?"] Not built: live battles wait on Marc's decision 10 (live battles: go?).
+
+**It makes a live battle simpler, not harder.** The rest of this note is unchanged; only the start differs.
+- **The same start:** the server sends both iPads the seed only, and `deck: 'practice'`. Each iPad makes both decks from its own copy of the card list (`GMQBattle.practiceDeck()`, twice) and both ships as five Standard parts. No child's cards or ship go to the server or to the other iPad.
+  - So `opts.live` (section 10, point 5) would carry `{ battle, seat, seed, deck: 'practice', names, moves, seconds }`; `decks`, `ships` and `lvl2` are left out.
+  - **One check:** both iPads must carry the same card list. The start carries the list's version (`cards.json` `version`); an iPad with another version is told to reload before the battle starts. [pick]
+- **The moves, the clock, waiting, a dropped connection, checking the result:** exactly as sections 2 to 6. The record is checked with `GMQBattle.replay` as before (its `start` carries the two decks, so it needs no change).
+- **Nothing at stake:** a practice-deck live battle is always friendly. No challenge, no cards move. [pick]
+- **Decision 3 matters less:** both hands are still on both iPads (lockstep), but every card in them is one of the 20 that everyone already knows. Only the order is hidden.
+- **Children with no cards yet** can battle each other live with it, which is what Marc asked.
+- **What the piece would need, on top of section 8:** nothing more. The practice deck is already a choice in `open()` (`deck: 'practice'`); a live battle would add `live` beside it.
+- **For Marc (with decision 10):** live practice-deck battles first, before live battles with the children's own cards? [pick: yes. Same cards on both sides: nothing at stake, nothing to argue about, the simplest start for the server.]
