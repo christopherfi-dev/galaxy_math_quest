@@ -28,7 +28,9 @@
 | 4 | The ship-name picker | 6e7f0ca |
 | 5 | The earning rule (the server's count); quest ends marked | 17c54f7 |
 | 6 | "Logging you in…" | db9de84 |
-| 7 | Fixes after the full run, the server day-1 thread's finds and the main thread's review (sections 3 and 7) | 645cda7 and the final commit |
+| 7 | Fixes after the full run, the server day-1 thread's finds and the main thread's review (sections 3 and 7) | 645cda7, 095b76c |
+
+**Version 112 for Marc's class is 095b76c.** The main thread reviewed it and froze it; the test folder zip is built from it.
 
 Not done: the menu bar (Marc's decision 2), left for later as the handoff said.
 
@@ -43,7 +45,6 @@ Not done: the menu bar (Marc's decision 2), left for later as the handoff said.
 - **Found by the server day-1 thread:** a new cadet who tapped **Skip** on the story never saw the ship-name picker, and nothing reached the server until later. Now Skip saves at once and opens the picker.
 - **Nothing told a child where to battle.** Now, after the name (once a session, only with the server): "To battle a classmate, go to the Launch Bay and tap the training screen. Or type: battle." Typed "battle" walks there and lights the screen.
 - **Found by the full run:** my edits had split two lines that the server thread's wiring patch looks for, so its tests stopped. They are whole again.
-- **Found by the server day-1 thread, in the test zip:** after the Desk brought back an older copy for a cadet with no ship name, the picker opened over "Your Commander changed your game." and closed it unread. Now the picker, the battle line and the live-battle panel wait until the reading card is read.
 - **Found by `server_wiring_test.js`:** when the teacher has the server give names ("names: auto"), the picker could stay open over a ship that already had its name, and a won card could not pop up behind it. A name from the server now closes the picker.
 
 ## 4. Picks for Marc (each is a Proposal; my pick first)
@@ -86,3 +87,14 @@ See `checks/RUN_ALL.md`, the lines for version 112. New: `practice_from_start_te
 - **Not run:** WebKit, which is what Chrome on an iPad uses. No test here runs there.
 - **Shortcut I took:** after the very last fix (a server name closes the picker), I re-ran the 9 tests that touch names, log-in and the room, not all 19.
 
+
+## 8. First items for version 113
+
+1. **The Commander's note under the ship-name picker.** Found by the server day-1 thread in the test zip. After the Desk brings back an older copy for a cadet with no ship name, the picker opens over "Your Commander changed your game." and closes it unread. It matters only if Marc brings back a game.
+   - **Fix: already made, in e709d42** (on this branch, after 095b76c). The picker, the battle line and the live-battle panel wait until the reading card is read. `battle_way_test.js` part 7 checks it: it fails on 095b76c and passes on e709d42.
+   - I pushed it before I read the main thread's message freezing 095b76c. It is **not** in tomorrow's zip. 113 starts from it, or the main thread can leave it out.
+2. **The battle's first screen:** "Nothing is won or lost: it is practice." In a live battle, one of the child's battles is used. The battle thread owns the words. Pick: "No cards are won or lost: it is practice." (Section 4, item 5.)
+3. **"1 minute to choose" in the room** follows the server's `live_seconds`. If Marc changes it, the words should come from the server. (Section 4, item 6.)
+4. **An old line left in the game:** "Your Commander said no to that ship name. Pick another one: name ship, then the name." Nobody approves names now. It shows only if the server sends `refused` for a name a child asked for the old way. Pick: say "That name is taken. Pick another one." and open the picker.
+
+(The main thread spoke of three small wording items. Items 2 to 4 are my best match. If the main thread meant others, its list wins.)
