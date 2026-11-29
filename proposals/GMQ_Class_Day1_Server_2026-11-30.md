@@ -85,6 +85,7 @@ ssh root@SERVER 'ls -la /var/www/html/gmq-test/api/config.php'
 
 **7. The server check.** Open `https://` + your site + `/gmq-test/teacher.html` and log in.
 - Every line should be green. The version should say **0.4.0**.
+- **If it still says 0.3.4 after a minute:** PHP may be keeping the old code in memory. Look first: `ssh root@SERVER 'systemctl list-units --type=service | grep -i fpm'`. Then reload the one it names, for example: `ssh root@SERVER 'systemctl reload php-fpm'`. Reload the Desk.
 - Open `https://` + your site + `/gmq-test/`. The front page says which game is inside: **Sketch version 112** (or 111).
 
 **If something went wrong: put the old folder back.**
@@ -101,9 +102,15 @@ ssh root@SERVER 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backu
 | Zip | Game | Server | Commit | sha256 |
 |---|---|---|---|---|
 | `GMQ_Server_Test_Folder_game111.zip` | 111 | 0.4.0 | `5cd66a3cb71dfaeb4e89fa4bf3d898e828fd15d7` | `97bf4f20671e8a444b09355093038967c8fb728cd149f8f909a77601646421af` |
-| `GMQ_Server_Test_Folder.zip` | 112 | 0.4.0 | given by the main thread when 112 is final | given then |
+| `GMQ_Server_Test_Folder.zip` | 112 | 0.4.0 | `e2a03cebd89e3b80434b0facdf9f74aa7edeb23b` | `c2f802acac6b82644fd8cd91d1ee8469b0079bd69d458ab7dfa00fe0594f2017` |
 
-The 111 zip was downloaded back from GitHub here, and its fingerprint matched.
+Both zips were downloaded back from GitHub here, and their fingerprints matched. The 112 zip holds the builder's final game (its commit 095b76c).
+
+**For 112, step 3 is exactly** (one line):
+```
+ssh root@SERVER 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/e2a03cebd89e3b80434b0facdf9f74aa7edeb23b/engines/gmq-world/GMQ_Server_Test_Folder.zip'
+```
+and step 4 must print `c2f802acac6b82644fd8cd91d1ee8469b0079bd69d458ab7dfa00fe0594f2017`.
 
 ---
 
@@ -135,9 +142,10 @@ Open the Desk (`/gmq-test/teacher.html`), log in, and open your class.
 ## 3. What to tell the children
 
 ### What a new cadet sees first [Tested, game 111 on server 0.4.0]
-- After the log-in, the top of the screen says "Flying as Mia", with **Log out**.
+- After the log-in, the top of the screen says "Flying as Mia", with **Log out**. [Tested again on the final 112, from the zip.]
 - Then the story opens: "Earth Needs Your Help!", 7 short screens, with **Next**, **Read to me** and **Skip**.
-- Then the child stands in the **Arrival Dock** of the station, at the start of the game.
+- After the story (or **Skip**), game 112 shows "Pick a name for your ship." Tapping a name paints it. Then the game says: "To battle a classmate, go to the Launch Bay and tap the training screen. Or type: battle."
+- The child stands in the **Arrival Dock** of the station, at the start of the game. A message box must be closed with **OK** before typing works.
 - **Where the battle room is (game 112)** [the builder's words; checked here when 112 is final]: walk north to the **Launch Bay** (north of the Navigation Bay, which is right of the Arrival Dock). Tap the **training screen**. Tap **Battle a classmate**. Typing `battle` also walks the child there.
   - In 112 the Launch Bay door is open from the start. (In 110 and 111 it stayed locked until the ship's Navigation part was fitted.) Launching the ship still needs all five parts.
 
@@ -146,6 +154,10 @@ Open the Desk (`/gmq-test/teacher.html`), log in, and open your class.
 
 ### If you chose option 1 (a fresh start), say:
 "From today we play on the server. Your game starts again at the beginning, on the station. Your old game is still on the class link, but from now on we use this one. Your game will follow you to any iPad."
+
+### One count of battles [Source: your decision 1, 29 November: a live battle uses one battle from the same count]
+- Each child has **3 battles** at the start. A battle against the computer ("The practice deck") and a live battle with a classmate both use one.
+- **If the plan is live battles, say:** "Today we battle each other. Tap **Battle a classmate**, not The practice deck." Otherwise a child may spend all 3 on the computer first.
 
 ### For both: how to log in
 Say it, and put the steps on the board:
@@ -228,6 +240,8 @@ If steps 1 to 8 work, the battles are ready for your class.
 ## 7. What was tested, and what was not
 
 **Tested here (server 0.4.0 on PHP's small server, 29 November):**
+- **the 112 zip, installed under `/gmq-test/` as on your server:** the builder's two-iPad live battle test, all 28 checks pass (the room; invite, no thanks, yes; a battle to the end; a reload in the middle; a child who leaves; no battles left); a new cadet's first minutes (story, Skip, ship picker, the battle line, `battle`); the upgrade from 0.3.4 again
+- `checks/server_zip_test.js` on the 112 zip: every step passes but two. One is expected (the class link still has 110). The other is small: after you bring back an older copy for a child with no ship name, the ship-name picker covers "Your Commander changed your game." (sent to the builder; it matters only if you clear or bring back a game)
 - the upgrade from 0.3.4 to 0.4.0 with the steps of section 1 (saved game, settings file, teacher log-in and a cadet's log-in all kept)
 - Remove; "closed: no new cadets"; a second child with the same name; the lock after 5 wrong tries; "Mia B" and "MiaB" as two cadets
 - a typed ship name on the list (painted) and one not on the list (refused, with three offers)
@@ -235,7 +249,7 @@ If steps 1 to 8 work, the battles are ready for your class.
 - `checks/server_zip_test.js` on the 111 zip: every step of the install note passes. Its one failure is expected: the zip's game (111) is newer than the class link's (110).
 
 **Not tested:**
-- game 112 (not built yet when this was written); the main thread checks it
+- the main thread's own review of 112 (the builder's full test run passed, it says)
 - your server itself, your school wifi, a real iPad's browser
 - 14 children logging in at the same moment on your server (here, `server_class_test.js` and `server_grade_measure.js` passed with 14 and 60 made-up cadets on 26 November)
 
