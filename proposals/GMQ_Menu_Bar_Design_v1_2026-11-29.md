@@ -5,6 +5,8 @@
 **Pictures:** `proposals/pictures_menu_2026-11-29/`, made by laying CSS and a bar over the real game (version 111). Script: `mock_script.js` there. Not the game.
 **Marks:** [Source] = Marc or the game. [Proposal] = mine. [Conflict] = the sources disagree.
 
+**Decided [the main thread, 29 November, shown to Marc; he may overrule]:** rows (the picture, a strip of words, the bar; nothing covered); Hint as its own icon (seven icons); drawn SVG icons, not emoji; the tip "Tap Type to tell your astronaut what to do."; the bar hides during a task. The fallback (the command box beside the bar on an iPad held sideways) is kept as a note for after the class has been watched. The checks open Type through one shared helper. Built after the practice deck, the slower belt try and "Logging you in…".
+
 ---
 
 ## 1. The short version
