@@ -120,7 +120,7 @@ Open the Desk (`/gmq-test/teacher.html`), log in, and open your class.
 
 **1. Remove the test cadets.**
 - Press **Remove** beside every made-up cadet (Nova, Orbit, and any other).
-- **Remove the cadet called "Mikayla" too** (your test log-in on 29 November). If a real child in your class is called Mikayla, she would otherwise meet "That is not the secret number for this name." [Source: the main thread's note, 29 November]
+- **Remove the cadet you made with a real first name** (your own test log-in on 29 November). Otherwise a child in your class with that name would meet "That is not the secret number for this name." [Source: the main thread's note, 29 November]
 - **Remove** deletes that cadet's saved game and its copies. The name is then free. [Tested: a new cadet with the same name then starts a fresh game.]
 
 **2. Check these settings, then press Save these settings.**
