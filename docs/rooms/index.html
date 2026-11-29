@@ -105,7 +105,8 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
 var GMQRooms = (function () {
   'use strict';
   var W = 2000, H = 1125, BAR = 1000;           // logical picture; below BAR is the game's bar
-  var KEY = 'gmqRoomsTest_v1';
+  var WORLD = /[?&]world=chronosia/.test(location.search) ? 'chrono' : 'station';   // ?world=chronosia: Chronosia's first painted screen
+  var KEY = WORLD === 'chrono' ? 'gmqRoomsTest_chrono_v1' : 'gmqRoomsTest_v1';
   var IMG = 'img/';
   var webp = (function () { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })();
 
@@ -188,6 +189,25 @@ var GMQRooms = (function () {
         { id: 'bench2', box: [1205,375,1460,465], stand: [1330,480], face: 'back' }
       ]
     },
+    landing: {  // Chronosia, KD2 (CT1_new_chat): the outdoor camera rule and the outdoor size rule (12% at 50% down, 27% at 88%)
+      world: 'chrono', name: 'The Landing Field', dark: 'ct1', lit: null, big: 2360,
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[230,560],[1770,560],[1900,800],[2000,820],[2000,935],[1960,990],[40,990],[0,935],[0,820],[100,800]],
+      blocks: [[[1530,722],[1790,722],[1790,800],[1530,800]]],    // the burrow's mound (measured on the picture)
+      start: { x: 1000, y: 860, face: 'front' },
+      spots: [
+        { id: 'burrow', box: [1500,680,1800,810], stand: [1450,840], face: 'right' },
+        { id: 'rings', box: [260,660,700,800], stand: [480,830], face: 'back' },
+        { id: 'rings2', box: [1240,560,1500,660], stand: [1380,690], face: 'back' },
+        { id: 'treesL', box: [0,150,330,700], stand: [260,820], face: 'left' },
+        { id: 'treesR', box: [1680,150,2000,640], stand: [1790,690], face: 'right' },
+        { id: 'westC', box: [0,800,90,960], stand: [40,880], face: 'left' },
+        { id: 'eastC', box: [1910,800,2000,960], stand: [1960,880], face: 'right' },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,620], face: 'back' }
+      ],
+      life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] }
+    },
     hangar: {  // R15, Marc's batch 1
       name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', big: 1344,
       lamps: [[734,119],[1305,119],[406,168],[1579,168],[60,424],[1957,424]],
@@ -253,6 +273,14 @@ var GMQRooms = (function () {
     prints: function () { return 'Boot prints in the dust! You can only see them with the lights on. They lead to the right-hand doorway. (A placeholder: the story thread picks the real secret.)'; },
     glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block. (A placeholder.)'; },
     glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
+    burrow: function () { return 'A small burrow. Two eyes blink in the dark, then hide. The shaking frightened someone.'; },
+    rings: function () { return 'Old chalk rings on the grass. The children play shadow tag here. Nobody is playing today.'; },
+    rings2: function () { return 'More chalk rings, half rubbed away.'; },
+    treesL: function () { return 'Old trees. A leaf drifts UP from the grass and settles on a branch.'; },
+    treesR: function () { return 'Old trees, very still in the afternoon sun.'; },
+    westC: function () { return 'The path goes on to the still pool. (Not in this test.)'; },
+    eastC: function () { return 'The path goes on to the cave mouth. (Not in this test.)'; },
+    skyC: function () { return 'A sky of coloured stripes. The sun has not moved since you landed.'; },
     toWest: function () { return 'This way goes on. (Not in this test.)'; },
     toFuel: function () { return 'To the Fuel Store. (Not in this test.)'; },
     toCommon: function () { return 'A big door with yellow stripes. To the Common Room. (Not in this test.)'; },
@@ -277,7 +305,8 @@ var GMQRooms = (function () {
   function fresh() {
     var seed = seedFromUrl();
     if (seed == null) seed = Math.floor(Math.random() * 1e6);
-    return { v: 1, seed: seed, temp: bayTemp(seed), room: 'docking', x: ROOMS.docking.start.x, y: ROOMS.docking.start.y, face: 'front',
+    var r0 = WORLD === 'chrono' ? 'landing' : 'docking';
+    return { v: 1, seed: seed, temp: bayTemp(seed), room: r0, x: ROOMS[r0].start.x, y: ROOMS[r0].start.y, face: 'front',
       lit: false, darkOpt: 'a1', showB: true, showC: true, /* Marc, 29 Nov: A1 with B and C is the standard */ robotAwake: false, tinOpen: false, pocket: [], taken: {}, robotRoom: 'docking', rx: THINGS.robot.x, ry: THINGS.robot.y };
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -411,6 +440,7 @@ var GMQRooms = (function () {
         d.innerHTML = dialSVG(tankQuarters(S.seed, i), 2 * r); el.appendChild(d); return d;
       });
     }
+    if (R.life) el._life = buildLife(el, R.life);
     if (R.onlyLit === 'prints') el.appendChild(svgLayer('onlyLit', printsSVG()));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
     els.stage.insertBefore(el, els.bar);
@@ -420,6 +450,33 @@ var GMQRooms = (function () {
 
   // ---------- drawing ----------
   var cadet = {}, robotSpr, thingSpr = {}, walk = null, robotTrail = [];
+
+  // ---------- life in an outdoor scene (the same things as GMQLife on chronosia.html; the builder merges the two) ----------
+  var BIRD = ['<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 22 Q22 4 40 20 Q58 4 76 22" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>',
+              '<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 14 Q22 34 40 20 Q58 34 76 14" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>'];
+  function lifeEl(parent, html, w, h) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:1;width:' + w + 'px;height:' + h + 'px'; d.innerHTML = html; parent.appendChild(d); return d; }
+  function buildLife(el, L) {
+    var c = ['#fff7ee', '#ffe3ea', '#efe4ff'], out = { clouds: [], leaves: [], bird: null };
+    L.clouds.forEach(function (k, i) {
+      var w = k[2], svg = '<svg viewBox="0 0 220 90" width="' + w + '" height="' + (w * 90 / 220) + '"><defs><clipPath id="lc' + i + '"><path d="M20 80 Q0 80 8 60 Q4 36 34 38 Q44 10 80 18 Q104 0 130 20 Q170 10 178 40 Q216 40 210 66 Q214 82 190 82Z"/></clipPath></defs><g clip-path="url(#lc' + i + ')" opacity=".92"><rect width="220" height="30" fill="' + c[0] + '"/><rect y="30" width="220" height="28" fill="' + c[1] + '"/><rect y="58" width="220" height="40" fill="' + c[2] + '"/></g></svg>';
+      out.clouds.push({ d: lifeEl(el, svg, w, w * 90 / 220), x: k[0], y: k[1], w: w, v: 7 + i * 2 });
+    });
+    L.leafTrees.forEach(function (t, k) { for (var i = 0; i < 2; i++) out.leaves.push({ d: lifeEl(el, '<svg viewBox="0 0 30 20" width="30" height="20"><path d="M2 10 Q15 -4 28 10 Q15 24 2 10Z" fill="#d9a03a" stroke="#7a5418" stroke-width="2"/></svg>', 30, 20), tree: t, t: i * 0.5 + k * 0.25 }); });
+    out.bird = { d: lifeEl(el, BIRD[0], 80, 40), on: false, next: 3, f: 0 }; out.bird.d.style.display = 'none';
+    return out;
+  }
+  function animLife(L, R, dt, t) {
+    L.clouds.forEach(function (k) { k.x += k.v * dt; if (k.x > W) k.x = -k.w; k.d.style.transform = 'translate3d(' + k.x.toFixed(1) + 'px,' + k.y + 'px,0)'; });
+    L.leaves.forEach(function (k) { k.t += dt / 7; if (k.t > 1) k.t -= 1; var tr = k.tree, p = k.t, y = tr[2] - (tr[2] - tr[1]) * p, x = tr[0] + Math.sin(p * 9 + tr[0]) * 40;
+      k.d.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (Math.sin(p * 12) * 40).toFixed(1) + 'deg)'; k.d.style.opacity = Math.min(1, Math.min(p, 1 - p) * 6).toFixed(2); });
+    var b = L.bird;
+    if (!b.on) { b.next -= dt; if (b.next <= 0) { b.on = true; b.back = Math.random() < 0.3; b.dir = Math.random() < 0.5 ? 1 : -1; b.x = b.dir > 0 ? -100 : W + 20; b.y = R.life.sky[0] + Math.random() * (R.life.sky[1] - R.life.sky[0] - 60); b.d.style.display = ''; b.next = 15 + Math.random() * 15; } return; }
+    b.x += b.dir * 170 * dt; b.f += dt;
+    var flap = Math.floor(b.f * (b.back ? 5 : 7)) % 2; if (flap !== b.flap) { b.flap = flap; b.d.innerHTML = BIRD[b.back ? 1 - flap : flap]; }
+    var face = b.back ? -b.dir : b.dir;
+    b.d.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,' + (b.y + Math.sin(b.f * 3) * 6).toFixed(1) + 'px,0)' + (face > 0 ? '' : ' scaleX(-1)');
+    if (b.x < -220 || b.x > W + 220) { b.on = false; b.d.style.display = 'none'; }
+  }
 
   // ---------- the dark: three options to compare (all [Proposal]) ----------
   function svgLayer(cls, inner) {
@@ -543,6 +600,7 @@ var GMQRooms = (function () {
   function tick(now) {
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
     var w0 = performance.now();
+    if (rooms[S.room] && rooms[S.room]._life && !busy) animLife(rooms[S.room]._life, ROOMS[S.room], dt, now / 1000);
     var R = ROOMS[S.room], bob = 0;
     if (walk) {
       var tgt = walk.path[0], dx = tgt[0] - S.x, dy = tgt[1] - S.y, d = Math.hypot(dx, dy);
@@ -780,7 +838,7 @@ var GMQRooms = (function () {
     els.pocket = document.querySelector('#pocket .items');
     S = load() || fresh();
     layout();
-    Object.keys(ROOMS).forEach(buildRoom);
+    Object.keys(ROOMS).filter(function (id) { return (ROOMS[id].world || 'station') === WORLD; }).forEach(buildRoom);
     darkCv = document.createElement('canvas'); darkCv.id = 'dark'; darkCv.width = 500; darkCv.height = 281;
     darkCv.style.width = '2000px'; darkCv.style.height = '1125px'; darkCtx = darkCv.getContext('2d');
     els.stage.insertBefore(darkCv, els.bar);
@@ -793,6 +851,7 @@ var GMQRooms = (function () {
     if (S.robotAwake) wakeRobot();
     if (S.darkOpt == null) { S.darkOpt = 'a1'; S.showB = true; S.showC = true; }
     refreshRoom(); drawPocket(); drawSwitches();
+    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the first painted screen (Marc\'s CT1)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screen (Marc\'s CT1, the Landing Field), with the outdoor size rule and the moving sky. The other screens come after Marc\'s next sitting. '; say(S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
     window.addEventListener('resize', function () { layout(); });
@@ -802,7 +861,7 @@ var GMQRooms = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   return {
-    get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
+    get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
     tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); }
   };

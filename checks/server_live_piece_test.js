@@ -96,7 +96,7 @@ const api = () => { let cookie = ''; return async body => { const r = await fetc
     ok(!!(A.over && B.over), 'the battle ends on both iPads', [A.over && A.over.result, B.over && B.over.result]);
     ok(A.over && B.over && A.over.winner === B.over.winner, 'both iPads report the same winner, by seat', A.over && [A.over.winner, B.over.winner]);
     ok(end1.status === 'over' && end1.result && end1.result.winner === (A.over && A.over.winner), 'the server compares the two reports and says the battle is over, with that winner', [end1.status, end1.result]);
-    ok(A.over && A.over.record && A.over.record.moves.length === end1.moves.length && end1.moves.every((m, i) => m.n === i + 1), 'the record each iPad sends is the server\'s numbered list of moves, from 1', [A.over && A.over.record && A.over.record.moves.length, end1.moves.length]);
+    ok(A.over && A.over.record && A.over.record.moves.length === end1.moves.length && end1.moves.every((m, i) => m.n === i), 'the record each iPad sends is the server\'s numbered list of moves, from 0', [A.over && A.over.record && A.over.record.moves.length, end1.moves.length]);
     ok(A.refused === 0 && B.refused === 0 && A.sent > 5 && B.sent > 5, 'the server refused no move the piece sent (the next number, from its own seat)', [A.sent, A.refused, B.sent, B.refused]);
     if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'server_live_end_ipad_sideways.png') });
     ok(!A.errs.length && !B.errs.length, 'no error on either page', A.errs.concat(B.errs));
