@@ -211,21 +211,21 @@ The test page already has it on its three screens: striped clouds drifting, a bi
 - **On the test page now,** in place of the stand-ins, on all five Chronosia screens. `checks/rooms_dress_test.js` passes: nothing covers a tap or a way out, and the cadet is never hidden. Two fixes were needed: the boulder at 90 cm stood over the burrow's tap area (now 75 cm), and the pine is wider than the stand-in (the Rapids' water tap now stops at 1720 across).
 - **Found by eye, not by the check:** the Still Pool and Tower Square first had the same two trees. The check only compares screens joined by a way out, so the pool now has a different set.
 
-**The pick for every outdoor screen, with the nine pieces** (checked in code: every set is its own, and screens joined by a way out share at most one piece):
+**The pick for every outdoor screen, with the nine pieces** (revised the same evening, after the main thread saw Tower Square and the Still Pool with the same two trees; my first picture was taken before my fix). **The rule now:** no two screens stand the same two trees at their sides, joined or not, because a child walking the valley meets them all. Four trees make only six pairs, so **six screens get two KX8 trees** (the busiest, and the three on the test page), and the rest get one tree and a bush, or one tree beside their own painted frame. Checked in code: no pair twice, no same left-and-right twice, every set its own, and screens joined by a way out share at most one piece. `checks/rooms_dress_test.js` now checks the pair rule on the test page.
 
 | Screen | Left side | Right side | Front corners |
 |---|---|---|---|
 | KA1 | pine | twisted | boulder |
 | KA2 | — | birch | pinkbush |
-| KA3 | weeping | pine | flowers |
-| KA4 | birch | twisted | boulder |
+| KA3 | weeping | pinkbush | flowers |
+| KA4 | twisted | — | boulder |
 | KN3 | pine | — | flowers |
 | KB1 | — | weeping | rocks |
-| KB2 | birch | twisted | flowers ×2, held still |
-| KB3 | twisted | pine | rocks |
-| KB4 | weeping | birch | pinkbush ×2 |
+| KB2 | birch | twisted | flowers ×2 |
+| KB3 | pinkbush | pine | rocks |
+| KB4 | weeping | — | pinkbush ×2 |
 | KN2 | — | — | pinkbush |
-| KC1 | weeping | — | reeds ×2 |
+| KC1 | — | twisted | reeds ×2 |
 | KC2 | birch | pine | reeds |
 | KC3 | twisted | weeping | boulder |
 | KC4 | birch | — | reeds |

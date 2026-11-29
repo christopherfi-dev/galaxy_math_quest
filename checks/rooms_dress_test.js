@@ -7,7 +7,8 @@
 //   3. every piece stands off the walk floor (the cadet never walks through a trunk);
 //   4. no piece hides more than a quarter of the cadet at the start, at any place the cadet stops, or on the walk in from a way in;
 //   5. at most two pieces sway on a screen, and nothing stands in the game's icon row (below y 1000, plus 10 for the base line);
-//   6. no two screens carry the same set of pieces, and screens joined by a way out share at most one piece;
+//   6. no two screens carry the same set of pieces, no two the same two side trees (joined or not), and screens joined by a
+//      way out share at most one piece;
 //   7. no errors; pictures at iPad sideways, iPad upright and phone, with the pieces on and off; the cost on a 4x slower CPU.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -63,6 +64,14 @@ const KEY = 'gmqRoomsTest_chrono_v1';
   }
   const sig = ids.map(i => R[i].pieces.slice().sort().join('+'));
   ok(new Set(sig).size === sig.length, 'no two screens carry the same set of pieces');
+  // a child walking the valley meets every screen: no two screens may stand the same two trees at their sides, joined or not
+  const TREES = ['pine', 'birch', 'twisted', 'weeping'];
+  const pairs = await p.evaluate(([TREES]) => { const G = GMQRooms, out = {};
+    for (const id in G.ROOMS) if (G.ROOMS[id].world === 'chrono') { const t = G.dressBoxes(id).filter(x => x.y < 800 && TREES.includes(x.piece)).map(x => x.piece).sort(); if (t.length === 2) out[id] = t.join('+'); }
+    return out; }, [TREES]);
+  const seenPair = {}, twice = [];
+  for (const id in pairs) { if (seenPair[pairs[id]]) twice.push(seenPair[pairs[id]] + ' and ' + id + ': ' + pairs[id]); seenPair[pairs[id]] = id; }
+  ok(twice.length === 0, `no two screens have the same two side trees (${Object.keys(pairs).length} screens with two)${twice.length ? ': ' + twice.join('; ') : ''}`);
   let shared = [];
   ids.forEach(a => R[a].links.forEach(c => { if (R[c]) { const s = R[a].pieces.filter(x => R[c].pieces.includes(x)); if (new Set(s).size > 1) shared.push(a + '/' + c + ': ' + s.join(',')); } }));
   ok(shared.length === 0, `screens joined by a way out share at most one piece${shared.length ? ': ' + shared.join('; ') : ''}`);
