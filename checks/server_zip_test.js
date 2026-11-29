@@ -59,7 +59,8 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     // step 8.2 to 8.6, played as the steps say, on the game in the zip (version 108 on: the server's 11 changes are in it)
     p.on('dialog', d => d.type() === 'prompt' ? d.accept('2468') : d.accept());      /* the Desk asks before it clears, brings back, or gives a new number */
     const act = async q => { await q.evaluate(() => { save(); netPush(true); }); await q.waitForTimeout(900); };      /* "do something": every move saves */
-    const say = async (q, t) => { await q.fill('#cmd', t); await q.press('#cmd', 'Enter'); await q.waitForTimeout(700); return q.evaluate(() => lines.length ? lines[lines.length - 1].text || '' : ''); };
+    const say = async (q, t) => { if (!(await q.isVisible('#cmd'))) { const later = q.locator('button:visible', { hasText: /^Later$/ }); if (await later.count()) { await later.first().click(); await q.waitForTimeout(500); } for (let i = 0; i < 6; i++) { const okb = q.locator('button:visible', { hasText: /^(OK|Read…)$/ }); if (!(await okb.count())) break; await okb.first().click(); await q.waitForTimeout(600); } }      /* [112] the ship-name picker opens after the intro; Later closes it */
+      await q.fill('#cmd', t); await q.press('#cmd', 'Enter'); await q.waitForTimeout(700); return q.evaluate(() => lines.length ? lines[lines.length - 1].text || '' : ''); };
     const desk = () => p.evaluate(c => call({ action: 't_class', class: c }), CODE), row = async id => ((await desk()).cadets || []).find(c => c.id === id) || {};
     await phone.evaluate(() => { S.secrets.push('fruit'); }); await act(phone);
     await ipad.evaluate(() => { S.secrets.push('older'); }); await act(ipad);
@@ -81,6 +82,8 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     await p.locator('div.row', { hasText: 'before you cleared it' }).locator('button').first().click(); await p.waitForTimeout(900);
     ok(((await row('orbit')).summary || {}).secrets === 1, 'step 8.5: Older copies, Bring this back: the game is back on the server');
     await act(phone); await phone.waitForTimeout(2500);
+    const picker = await phone.evaluate(() => widget && widget.kind === 'shippick'); if (picker) { await phone.locator('button:visible', { hasText: /^Later$/ }).first().click(); await phone.waitForTimeout(800); }      /* [112] a cadet with no ship name meets the picker first; the note shows after Later (reported to the builder) */
+    console.log('  note: after the bring-back, the ship picker was open first: ' + picker);
     const back = await phone.evaluate(() => { const t = lines.map(l => l.text || ''), n = t.findIndex(x => /Your Commander changed your game/.test(x)), m = t.findIndex(x => /^Mission Control/.test(x));
       return { moon: S.secrets.includes('moon'), said: n, first: n >= 0 && (m < 0 || n < m), seen: /Your Commander changed your game/.test(document.body.innerText) }; });      /* version 109 on: the note comes first, before the place line and Mission Control's story, and is on the screen */
     ok(back.moon && back.first && back.seen, 'step 8.5: a move on Orbit\'s phone: the game is back, and the first thing it says, on the screen, is "Your Commander changed your game."', back);
