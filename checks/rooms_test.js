@@ -187,9 +187,15 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     ok(!(await p.isVisible('#tests')), 'Chronosia: the dark switches are hidden (it is afternoon)');
     await p.waitForTimeout(4000);
     ok(await p.evaluate(() => [...document.querySelectorAll('[data-room="landing"] svg path')].length > 0), 'Chronosia: the sky has its moving things');
-    // the path on the right leads to Tower Square (joined for the test only)
-    await p.mouse.click(b[0] + 1960 * b[2], b[1] + 880 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'square', null, { timeout: 15000 });
-    ok(await p.evaluate(() => GMQRooms.state.room === 'square'), 'Chronosia: the path on the right leads to Tower Square');
+    // the path on the right leads to the Cave Mouth (the board's way), and its right-hand path to Tower Square (joined for the test only)
+    await p.mouse.click(b[0] + 1960 * b[2], b[1] + 880 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'cave', null, { timeout: 15000 });
+    ok(await p.evaluate(() => GMQRooms.state.room === 'cave'), 'Chronosia: the path on the right leads to the Cave Mouth (KD3)');
+    await p.waitForTimeout(400);
+    await p.mouse.click(b[0] + 1265 * b[2], b[1] + 470 * b[2]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 15000 });
+    ok(/light/.test(await p.textContent('#say')), 'Chronosia: tapping the cave walks to it: it is too dark to go in');
+    await p.screenshot({ path: path.join(OUT, 'chrono_cave.png') });
+    await p.mouse.click(b[0] + 1960 * b[2], b[1] + 900 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'square', null, { timeout: 15000 });
+    ok(await p.evaluate(() => GMQRooms.state.room === 'square'), 'Chronosia: the Cave Mouth\'s right-hand path leads to Tower Square (test only)');
     // read the time from the drawn hands, not from words: the minute hand must sit ON the 4th minute tick (so it cannot be read as 5:05)
     const readClock = (sel) => p.evaluate((sel) => { const c = document.querySelector(sel); if (!c) return null;
       const m = +c.querySelector('[data-hand="minute"]').dataset.angle, h = +c.querySelector('[data-hand="hour"]').dataset.angle;
@@ -205,8 +211,10 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     ok(!/\d/.test(await p.textContent('#say')), 'Chronosia: the words do not say the time (the child reads it)');
     await p.screenshot({ path: path.join(OUT, 'chrono_clock_closeup.png') });
     await p.locator('#acts button', { hasText: /Back/ }).click(); await p.waitForTimeout(200);
-    await p.mouse.click(b[0] + 40 * b[2], b[1] + 890 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'landing', null, { timeout: 15000 });
-    ok(await p.evaluate(() => GMQRooms.state.room === 'landing'), 'Chronosia: and back to the Landing Field');
+    await p.mouse.click(b[0] + 40 * b[2], b[1] + 860 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'cave', null, { timeout: 15000 });
+    await p.waitForTimeout(400);
+    await p.mouse.click(b[0] + 40 * b[2], b[1] + 800 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'landing', null, { timeout: 15000 });
+    ok(await p.evaluate(() => GMQRooms.state.room === 'landing'), 'Chronosia: and back through the Cave Mouth to the Landing Field');
     ok(errs.length === 0, 'Chronosia: no errors');
     await p.close();
   }
