@@ -428,6 +428,51 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
     console.log('     played cards to the bottom: 400 battles, ' + rounds + ' rounds; in ' + wrapped + ' the first card came round again');
     ok(bad === 0, 'played cards go to the bottom of the deck and come round again (Marc, 29 November)', why);
   }
+  // Marc, 29 November: the practice deck. 20 cards, the same for everyone; both ships fly it with five Standard parts.
+  {
+    const PD = B.practiceDeck(), key = a => a.slice().sort().join(',');
+    ok(PD.length === 20 && JSON.stringify(PD) === JSON.stringify(DATA.practice_deck.ids), 'the practice deck: the engine gives the 20 cards of cards.json', PD.length);
+    ok(PD !== B.practiceDeck() && (PD.push('X'), B.practiceDeck().length === 20), 'the practice deck: each call gives a new copy, so a page cannot change it');
+    PD.pop();
+    let rounds = 0, limit = { gentle: 0, clever: 0 }, sameOrder = 0, firstHands = {}, lead = [0, 0], wins = [0, 0, 0], bad = 0, why = '', replayed = 0, n = 0;
+    ['gentle', 'clever'].forEach(cpu => {
+      for (let b = 1; b <= 1000; b++) {
+        const o = B.defaults(); o.cpu = cpu; const sd = 4000 + b * 37;
+        const S = B.newBattle(o, STD, STD, sd, [PD.slice(), PD.slice()], [[], []]), lead0 = S.leader;
+        const start = { seed: sd, opts: o, kinds: [STD, STD], decks: [PD.slice(), PD.slice()], lvl2: [[], []] };
+        if (key(S.P[0].deck.concat(S.P[0].hand)) !== key(PD) || key(S.P[1].deck.concat(S.P[1].hand)) !== key(PD)) { bad++; why = 'a side does not hold exactly the 20 practice cards'; }
+        if (S.P.some(p => p.parts.some(q => q.kind !== 'standard' || q.lvl !== 1))) { bad++; why = 'a part is not Standard, or not Level 1'; }
+        if (S.P[0].deck.concat(S.P[0].hand).join() === S.P[1].deck.concat(S.P[1].hand).join()) sameOrder++;
+        firstHands[S.P[0].hand.join()] = 1;
+        let g = 0;
+        while (!S.over && g++ < 200) B.autoRound(S);
+        rounds += S.log.length; n++; if (S.log.length >= 60) limit[cpu]++;
+        const w = S.over ? S.over.winner : -1; wins[w === 0 ? 0 : (w === 1 ? 1 : 2)]++; if (w === 0 || w === 1) lead[w === lead0 ? 0 : 1]++;
+        if (cpu === 'gentle' && b <= 200) {   // the same battle again from its record (as the 1,500 above): the child's choices never touch the battle's dice
+          const T = B.newBattle(o, STD, STD, sd, [PD.slice(), PD.slice()], [[], []]), rec = []; let gg = 0, xr = b * 7 + 1;
+          const ext = () => { xr = (xr * 48271) % 2147483647; return xr / 2147483647; };
+          while (!T.over && gg++ < 60) {
+            let a, bb;
+            if (T.leader === 1) { bb = B.cpuPick(T, 1, null); a = Math.floor(ext() * T.P[0].hand.length); } else { a = Math.floor(ext() * T.P[0].hand.length); bb = B.cpuPick(T, 1, T.P[0].hand[a]); }
+            const R = { p: a, c: [] }; rec.push(R); B.startRound(T, a, bb);
+            B.steps(T).forEach(st => { const req = B.need(T, st); let ch = null;
+              if (req && req.who === 0) { const C = JSON.parse(JSON.stringify(T)); C.opts.cpu = 'clever'; ch = B.cpuChoose(C, req); R.c.push(ch); } else if (req) ch = B.cpuChoose(T, req);
+              B.run(T, st, ch); });
+          }
+          const Q = B.replay(JSON.parse(JSON.stringify(start)), JSON.parse(JSON.stringify(rec)));
+          if (!Q.bad && JSON.stringify(Q.over) === JSON.stringify(T.over) && Q.round === T.round && JSON.stringify(Q.P.map(p => p.parts.map(x => x.hp).concat([p.shield]))) === JSON.stringify(T.P.map(p => p.parts.map(x => x.hp).concat([p.shield])))) replayed++;
+        }
+      }
+    });
+    console.log('     the practice deck: 2,000 battles, ' + (rounds / n).toFixed(1) + ' rounds on average; won by the side that led round 1: ' + Math.round(100 * lead[0] / (lead[0] + lead[1])) + '%; nobody won: ' + wins[2] + '; reached 60 rounds: ' + limit.gentle + ' (gentle), ' + limit.clever + ' (clever); ' + Object.keys(firstHands).length + ' different first hands from 1,000 seeds');
+    ok(bad === 0, 'the practice deck: both sides hold exactly its 20 cards, with five Standard parts at Level 1', why);
+    ok(sameOrder === 0, 'the practice deck: the two sides\' decks come out in different orders', sameOrder);
+    ok(Object.keys(firstHands).length > 990, 'the practice deck: shuffled again for each battle (1,000 seeds, each played twice: a new first hand almost every time)', Object.keys(firstHands).length);
+    ok(limit.gentle + limit.clever <= 2, 'the practice deck: a battle almost never stalls at 60 rounds', JSON.stringify(limit));
+    const share = lead[0] / (lead[0] + lead[1]);
+    ok(share > 0.45 && share < 0.56, 'the practice deck: leading round 1 gives no big edge (same cards, same ship)', share.toFixed(3));
+    ok(replayed === 200, 'the practice deck: 200 battles played again from their records end exactly the same', replayed);
+  }
   // a ship given as five parts with their own numbers (the ship a child fitted at the station)
   const own = [['Stellar Reactor', 30, 10], ['Standard Navigator', 15, 5], ['Neutron Wall', 30, 0], ['Pulsar Phaser', 0, 20], ['Standard Battery', 15, 10]].map(q => ({ name: q[0], hp: q[1], ap: q[2], kind: 'own' }));
   const T2 = B.newBattle(D, own, STD, 3);

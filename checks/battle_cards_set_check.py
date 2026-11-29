@@ -343,6 +343,22 @@ want('10,000 starter packs: 15 cards, no card twice, 1 Spy, 1 Station Guard, 1 e
 can = [c['id'] for c in cards if any(c['type'] in sl['type'] and c['rarity'] == sl['rarity'] for sl in SP['slots'])]
 want('every card a slot can hold turns up in some pack', sorted(set(can) - set(seen)), [])
 print('     a starter pack, seed 1:', [CARDS[i]['name'] for i in starter(1)])
+
+# ---------- 9b. the practice deck (Marc, 29 November): 20 cards, the same for everyone ----------
+PD = D.get('practice_deck') or {}
+pdi = PD.get('ids') or []
+want('the practice deck: 20 cards, as its size says', (len(pdi), PD.get('size')), (20, 20))
+want('the practice deck: every card is a battle card in the set', [i for i in pdi if i not in CARDS], [])
+want('the practice deck: no card twice', len(set(pdi)) == len(pdi), True)
+pt = Counter(CARDS[i]['type'] for i in pdi if i in CARDS); pr = Counter(CARDS[i]['rarity'] for i in pdi if i in CARDS if CARDS[i]['type'] not in ('spy', 'guard'))
+want('the practice deck: 1 Spy and 1 Station Guard (Marc)', (pt['spy'], pt['guard']), (1, 1))
+want('the practice deck: 2 epic, 4 rare, 12 common besides the Spy and the Guard (Marc)', (pr['epic'], pr['rare'], pr['common']), (2, 4, 12))
+want('the practice deck: the Spy and the Guard are common, so the counts read as Marc said them', sorted({CARDS[i]['rarity'] for i in pdi if i in CARDS and CARDS[i]['type'] in ('spy', 'guard')}), ['common'])
+want('the practice deck: attack, defence and repair 6 each [pick]', (pt['attack'], pt['defence'], pt['repair']), (6, 6, 6))
+want('the practice deck: no dodge card, no card that counts the hand, no card with two jobs, a Spy with one target [pick]',
+     [i for i in pdi if i in CARDS and (len(CARDS[i]['ops']) > 1 or CARDS[i]['ops'][0]['op'] in ('block_dodge', 'block_per_card', 'shield_per_card', 'block_all') or (CARDS[i]['type'] == 'spy' and CARDS[i]['ops'][0].get('parts', 1) != 1))], [])
+want('the practice deck: the ship is Standard', PD.get('ship'), 'standard')
+print('     the practice deck:', [CARDS[i]['name'] for i in pdi if i in CARDS])
 OWNP = os.path.join(HERE, '..', 'prototypes', 'card_battle_own.html')
 if os.path.exists(OWNP):
     oh = open(OWNP, encoding='utf-8').read()
