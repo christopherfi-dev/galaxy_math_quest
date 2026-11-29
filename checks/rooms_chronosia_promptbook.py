@@ -305,6 +305,7 @@ A("- **The ford** is on the LEFT of the Portal Terrace and the Ring of Stones; t
 A("- **Tick Lane:** a blank clock over every door (the game draws 5:04, then the true time); children only at the windows by day.")
 A("- **The Lookout** shows one far valley; all eight belong to the tower top (`KP8`).")
 A("- **The sundial casts no shadow:** the game draws it, because the shadow must not move until the day turns (rule R13).")
+A("- **Clock faces:** Gemini may paint the 12 hour marks, and that is fine. The game always adds the 60 minute ticks and the hands, and a tap opens the clock big with its numbers. Hour marks alone let a child read 5:04 as 5:05 (found on CT2 by the main thread, 29 November).")
 A("- **Counted things are blank:** the arch's notches, the count stone, the makers' marks and tallies. The game draws them, so each stays true to the story's numbers.\n")
 A("## 8. If Marc asks this thread for the next sitting\n")
 A("He can write to \"GMQ painted rooms thread\": \"next sitting\" or \"next box\". This thread answers with the boxes ready to paste, one at a time if he asks, and checks each picture he sends back.\n")

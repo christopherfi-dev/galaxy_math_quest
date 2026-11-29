@@ -190,10 +190,21 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     // the path on the right leads to Tower Square (joined for the test only)
     await p.mouse.click(b[0] + 1960 * b[2], b[1] + 880 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'square', null, { timeout: 15000 });
     ok(await p.evaluate(() => GMQRooms.state.room === 'square'), 'Chronosia: the path on the right leads to Tower Square');
-    ok(await p.evaluate(() => document.querySelectorAll('[data-room="square"] svg line').length === 2), 'Chronosia: the game draws the great clock\'s two hands on the blank face');
+    // read the time from the drawn hands, not from words: the minute hand must sit ON the 4th minute tick (so it cannot be read as 5:05)
+    const readClock = (sel) => p.evaluate((sel) => { const c = document.querySelector(sel); if (!c) return null;
+      const m = +c.querySelector('[data-hand="minute"]').dataset.angle, h = +c.querySelector('[data-hand="hour"]').dataset.angle;
+      const ticks = c.querySelectorAll('[data-tick]').length, nums = c.querySelectorAll('text').length;
+      return { m, h, minute: m / 6, hour: Math.floor(h / 30), hourMatches: Math.abs((h % 30) * 2 - m / 6) < 0.01, tick4: !!c.querySelector('[data-tick="4"]'), ticks, nums }; }, sel);
+    const small = await readClock('[data-room="square"] [data-clock="small"]');
+    ok(small && small.minute === 4 && small.hour === 5 && small.hourMatches && small.tick4 && small.ticks === 48,
+       `Chronosia: the painted clock reads 5:04 from its hands, with the 48 minute ticks the game adds (${JSON.stringify(small)})`);
     await p.waitForTimeout(600);
-    await p.mouse.click(b[0] + 1000 * b[2], b[1] + 200 * b[2]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 15000 });
-    ok(/4 minutes past 5/.test(await p.textContent('#say')), 'Chronosia: the great clock\'s words match its drawn hands (5:04)');
+    await p.mouse.click(b[0] + 1000 * b[2], b[1] + 200 * b[2]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 15000 }); await p.waitForTimeout(200);
+    const big = await readClock('[data-clock="big"]');
+    ok(big && big.minute === 4 && big.hour === 5 && big.hourMatches && big.ticks === 60 && big.nums === 12, `Chronosia: tapping the clock opens it big: 60 ticks, 12 numbers, 5:04 (${JSON.stringify(big)})`);
+    ok(!/\d/.test(await p.textContent('#say')), 'Chronosia: the words do not say the time (the child reads it)');
+    await p.screenshot({ path: path.join(OUT, 'chrono_clock_closeup.png') });
+    await p.locator('#acts button', { hasText: /Back/ }).click(); await p.waitForTimeout(200);
     await p.mouse.click(b[0] + 40 * b[2], b[1] + 890 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'landing', null, { timeout: 15000 });
     ok(await p.evaluate(() => GMQRooms.state.room === 'landing'), 'Chronosia: and back to the Landing Field');
     ok(errs.length === 0, 'Chronosia: no errors');

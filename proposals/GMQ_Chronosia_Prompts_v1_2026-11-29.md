@@ -302,6 +302,7 @@ In the same hand-drawn cartoon style as the attached pictures, on a plain, flat,
 - **Tick Lane:** a blank clock over every door (the game draws 5:04, then the true time); children only at the windows by day.
 - **The Lookout** shows one far valley; all eight belong to the tower top (`KP8`).
 - **The sundial casts no shadow:** the game draws it, because the shadow must not move until the day turns (rule R13).
+- **Clock faces:** Gemini may paint the 12 hour marks, and that is fine. The game always adds the 60 minute ticks and the hands, and a tap opens the clock big with its numbers. Hour marks alone let a child read 5:04 as 5:05 (found on CT2 by the main thread, 29 November).
 - **Counted things are blank:** the arch's notches, the count stone, the makers' marks and tallies. The game draws them, so each stays true to the story's numbers.
 
 ## 8. If Marc asks this thread for the next sitting
