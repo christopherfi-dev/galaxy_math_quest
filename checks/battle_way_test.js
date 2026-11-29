@@ -5,6 +5,7 @@
 //      typed again next to it: it lights up at once; "go to battle" does the same
 //   4. without the server, no line about classmates
 //   5. the server thread's 11 wiring changes are all still in the game (apply.js finds every one)
+//   6. a name from the server (the teacher's "names: auto") closes a picker that is open (found by server_wiring_test.js)
 // Made-up cadets only, with the real PHP server. Run: node checks/battle_way_test.js [game file]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), G = path.resolve(process.argv[2] || path.join(ROOT, 'prototypes', 'kis_station_sketch.html')), bad = [];
@@ -53,6 +54,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(); await p.goto('file://' + G); await sleep(500);
     const r = await p.evaluate(() => { skipIntro(); battleTip(); return lines.map(l => l.text || '').join(' | '); });
     want('4. without the server, no line about classmates', !/classmate/.test(r), r.slice(-200));
+    const q = await p.evaluate(async () => { S.ship = ''; save(); closeToy(); await shipPicker('login', ''); const open = widget && widget.kind === 'shippick';
+      netShip({ name: 'Calm Lark', status: 'ok' }); return { open, after: widget ? widget.kind : null, ship: S.ship, last: lines.slice(-1)[0].text }; });
+    want('6. the server gives a name while the picker is open: the picker closes, and the name is said', q.open && q.after === null && q.ship === 'Calm Lark' && q.last === 'The name Calm Lark is painted on your hull.', JSON.stringify(q));
   } catch (e) { want('the test ran to the end', false, e.stack); }
   finally { srv.kill(); await b.close(); }
   console.log(bad.length ? 'RESULT: FAIL (' + bad.length + ')' : 'RESULT: PASS'); process.exit(bad.length ? 1 : 0);

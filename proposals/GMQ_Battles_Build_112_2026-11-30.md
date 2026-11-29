@@ -28,7 +28,7 @@
 | 4 | The ship-name picker | 6e7f0ca |
 | 5 | The earning rule (the server's count); quest ends marked | 17c54f7 |
 | 6 | "Logging you in…" | db9de84 |
-| 7 | Fixes after the full run and the main thread's review (see section 4) | (final commit) |
+| 7 | Fixes after the full run, the server day-1 thread's finds and the main thread's review (sections 3 and 7) | 645cda7 and the final commit |
 
 Not done: the menu bar (Marc's decision 2), left for later as the handoff said.
 
@@ -40,6 +40,10 @@ Not done: the menu bar (Marc's decision 2), left for later as the handoff said.
 - **A new cadet could not reach the Launch Bay.** Its door needed the Navigation part (3 station tasks). On the server every child is a new cadet.
 - **Found by the two-iPad test:** after a child left a live battle, the server keeps the battle open up to a minute. Reopening the room pulled the child straight back into it. Now a battle this iPad left or finished never reopens by itself.
 - **Leaving the room with an invite still open** could start a battle with nobody in the seat. Leaving now takes the invite back.
+- **Found by the server day-1 thread:** a new cadet who tapped **Skip** on the story never saw the ship-name picker, and nothing reached the server until later. Now Skip saves at once and opens the picker.
+- **Nothing told a child where to battle.** Now, after the name (once a session, only with the server): "To battle a classmate, go to the Launch Bay and tap the training screen. Or type: battle." Typed "battle" walks there and lights the screen.
+- **Found by the full run:** my edits had split two lines that the server thread's wiring patch looks for, so its tests stopped. They are whole again.
+- **Found by `server_wiring_test.js`:** when the teacher has the server give names ("names: auto"), the picker could stay open over a ship that already had its name, and a won card could not pop up behind it. A name from the server now closes the picker.
 
 ## 4. Picks for Marc (each is a Proposal; my pick first)
 
@@ -70,4 +74,14 @@ See `checks/RUN_ALL.md`, the lines for version 112. New: `practice_from_start_te
 
 ## 7. The full run
 
-(Filled in after the run.)
+- **176 tests and checks** ran on the game at step 6, in three runners side by side (about 95 minutes). **170 passed.**
+- The six others:
+  - `server_wiring_test.js` and `server_wiring_cross_site_test.js`: my fault (section 3). Fixed; both pass.
+  - `battle_cards_page_test.js` (the battle thread's page): passes when run alone. The runners clashed.
+  - `chronosia_t4_check.py`, `music_wire.py`, `music_wire_test.js`: my runner called them the wrong way. Run as their notes say, they pass.
+- **After the fixes,** 19 tests ran again and pass, including the new `battle_way_test.js` (it fails on the game before the fixes). The list is in `checks/RUN_ALL.md`.
+- **Two iPads against the real PHP server:** `live_room_test.js` (three iPads, a whole live battle) and `battle_count_wired_test.js` (the iPad's count equals the Desk's).
+- **Looked at:** every new screen at 1180×745, 820×1180 and 390×844 (the room, the invite, the picker, Skip to the picker, Logging you in…, Battles left).
+- **Not run:** WebKit, which is what Chrome on an iPad uses. No test here runs there.
+- **Shortcut I took:** after the very last fix (a server name closes the picker), I re-ran the 9 tests that touch names, log-in and the room, not all 19.
+

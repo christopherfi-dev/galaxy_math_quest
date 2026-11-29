@@ -1603,7 +1603,7 @@ function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return;
     try { await liveResume(); } catch (e) {}
     if (S.storyTold && !(widget && widget.kind === 'liveback')) battleTip();
     if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
-function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) say(`The name ${nm} is painted on your hull.`); }
+function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) { say(`The name ${nm} is painted on your hull.`); if (widget && widget.kind === 'shippick') { const th = SHIPPICK.then; closeToy(); if (th) th(''); } } }      /* [v112] a name from the server closes an open picker (found by server_wiring_test) */
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
 function netLogin(msg) { widget = { kind: 'login' };
   toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Who is flying today?</h3><p class="q">Log in, and your own game comes with you.</p>
@@ -5142,9 +5142,10 @@ function shipArt(nm) { const t = nm ? esc(nm) : '?', fs = nm ? Math.min(46, 560 
     + `<text x="355" y="${235 + fs * .36}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="800" fill="${nm ? '#13213f' : '#5a6b8a'}" font-family="Chakra Petch, sans-serif">${t}</text></svg>`; }
 /* the picker. why: 'report' (after the ship report), 'menu' (My ship), 'typed' (name ship ..., not on the list), 'login' (the first log-in on the server) */
 const SHIPPICK = { offers: [], why: '', then: null };
-async function shipPicker(why, note, offers, then) { if (widget && !['report', 'shippick', 'trainer'].includes(widget.kind)) return; SHIPPICK.why = why; SHIPPICK.then = then || null;
+async function shipPicker(why, note, offers, then) { if (widget && !['report', 'shippick', 'trainer'].includes(widget.kind)) return; SHIPPICK.why = why; SHIPPICK.then = then || null; const had = S.ship;
   if (offers && offers.length) SHIPPICK.offers = offers.slice(0, 3);
-  else if (NET.on) { const r = await netCall({ action: 'ship_offer' }); SHIPPICK.offers = r && r.ok && r.names && r.names.length ? r.names.slice(0, 3) : shipOffer(); }
+  else if (NET.on) { const r = await netCall({ action: 'ship_offer' }); SHIPPICK.offers = r && r.ok && r.names && r.names.length ? r.names.slice(0, 3) : shipOffer();
+    if (!had && S.ship) { if (then) then(''); return; } }      /* [v112] the server gave a name while the names were coming */
   else SHIPPICK.offers = shipOffer();
   shipPickDraw(note || ''); }
 function shipPickDraw(note) { widget = { kind: 'shippick' };
