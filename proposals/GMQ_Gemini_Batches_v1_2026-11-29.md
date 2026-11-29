@@ -1,7 +1,7 @@
-# Gemini in batches: every picture still to make
+# Chronosia in Gemini, in batches
 
 **Date:** 29 November 2026. **From:** the painted rooms thread. **For:** Marc, to run in Google Gemini.
-**Made by** `checks/rooms_gemini_batches.py`. It copies every box word for word from the two prompt books (`GMQ_Chronosia_Prompts_v1_2026-11-29.md` and `GMQ_Stardust_Prompts_v1_2026-11-28.md`). `checks/rooms_gemini_batches_test.py` proves it: it reads this file and both books and finds every box in its book. The two books stay the place for what each picture is for. This file only says how to send them.
+**Made by** `checks/rooms_gemini_batches.py`. It copies all 42 boxes word for word from the Chronosia prompt book (`GMQ_Chronosia_Prompts_v1_2026-11-29.md`) and arranges them into Gemini batches. `checks/rooms_gemini_batches_test.py` proves it: it reads this file and the book and finds every box in the book. The book stays the place for what each picture is for. This file only says how to send them. Stardust is not in it: its own prompt book (section 6d) lists what is still to make.
 
 ---
 
@@ -9,22 +9,18 @@
 
 1. **The Tower Square redo (KB2r).** CT2 already works. *My pick: skip it.* Running it costs 2 minutes, and its evening copy then waits for it.
 2. **More evening copies.** Today: six (the Landing Field, Tower Square, the Hollow Tree, the Council Hall, Tick Lane and the tower-top view). The other screens get the game's dusk tint. Every screen would add 13 pictures (about 26 minutes), one at a time. *My pick: keep six.* The tint is enough for screens a child walks through; the six are where the evening is the story.
-3. **A new small sheet, KX7** (a rope with a hook, Sara's time capsule, a pendulum). Section 5 says why: the game uses all three, and no sheet has them. *My pick: make it* (one picture, 2 minutes).
+3. **A new small sheet, KX7** (a rope with a hook, Sara's time capsule, a pendulum). The game uses all three, and no sheet has them (section 4). *My pick: make it* (one picture, 2 minutes).
 4. **Batch size.** *My pick: at most 7 pictures a message.* Your Stardust batch 1 was 7, and all 7 were kept. If Gemini starts to join pictures or drift, go down to 4.
 5. **What Chronosians look like** (KQ1 to KQ4 carry it: "friendly grown-ups of many shapes and skin colours, some with one eye and some with three ..."). It is my [Proposal]. *My pick: as written.* Change it before the people batch if you want another look.
-6. **The Supply Chief stays** (Stardust decision 3). If she goes, skip C4b, and C7 shows three crew. *My pick: as the book has it.*
-7. **The crew's photo (C7) attaches C4 as well as picture 5.** *My pick: yes,* so the Chief in the photo is the same woman. The book says picture 5 only.
 
 ## 0. How a batch works
 
 - **One Gemini message asks for several pictures.** Copy one grey box, attach what it says, and send. Gemini makes the pictures one after another.
 - **The attachments go with every picture in the message.** So a batch holds only pictures that need the same attachments.
 - **Download each picture on its own,** with the download button on that picture. That keeps it full size (2730 × 1536). "Download all" makes them smaller (1344 × 756) [Source: found by the main thread, 28 November; prompt book 6c].
-- **Name each picture by its code,** for example `KA2.png`, `KB1-evening.png`, `CV3.png`. In a batch, Gemini writes the code above each picture.
+- **Name each picture by its code,** for example `KA2.png`, `KB1-evening.png`. In a batch, Gemini writes the code above each picture.
 - **Zip them yourself,** and put the zip in your Drive folder **"Galaxy Math Quest / Gemini images"**.
-- **Two chats, never mixed:**
-  - **Chronosia: the NEW chat,** where you made CT1, CT2 and CT3.
-  - **Stardust: the OLD chat,** where you made the Docking Bay and batches 1 and 2.
+- **Use the NEW chat,** where you made CT1, CT2 and CT3 (its outlines are nearest the station's). Do not mix Chronosia into the Stardust chat.
 - **If one picture in a batch fails,** redo only that code, alone, with the same attachments. Find its own box in its prompt book (search for the code), or copy its "Picture k" part from the batch box. Do not redo the whole batch.
 - **If Gemini makes fewer pictures than asked,** or puts two in one, write: "Now make pictures 4 to 6, each on its own." (with the numbers it missed).
 
@@ -32,7 +28,7 @@
 
 - **Nothing in a batch depends on another picture in the same batch.** Each picture needs only the attached pictures.
 - **An evening copy waits for its daytime picture.** It attaches that picture, so it can only be made once the daytime one is saved and checked.
-- **Redos and lit copies go one at a time.** Each attaches only the picture being changed, and each needs a different one. Gemini could be given several attachments with "picture 1 goes with box 1", but if it mixes them up it redraws the wrong room, and that is hard to see at a glance. One at a time costs only the pasting. *I chose one at a time for that reason* [Proposal].
+- **Redos and evening copies go one at a time.** Each attaches only the picture being changed, and each needs a different one. Gemini could be given several attachments with "picture 1 goes with box 1", but if it mixes them up it redraws the wrong room, and that is hard to see at a glance. One at a time costs only the pasting. *I chose one at a time for that reason* [Proposal].
 - **At most 7 pictures a batch** [Source: your batch 1 of 7, all kept]. Most batches here are 4 to 7.
 - **Magenta sheets and scenes are in different batches,** even when they attach the same pictures, so a sheet does not pick up a sky, or a scene a magenta floor [Proposal].
 - **Each grey box is complete.** A batch box starts with one short request (my [Proposal]); after it, each picture's words are exactly its box in the prompt book.
@@ -41,10 +37,9 @@
 
 1. **KD3 first:** the Cave Mouth redo. It is holding up the test page (Cave Mouth joins east of the Landing Field). KB2 next only if you choose to run it (call 1).
 2. **Then the rest of Chronosia,** in the new chat: the main road first, then the inside places and the people, then the rest of the valley, then the creatures and things. **The evening copies last,** each after its daytime picture.
-3. **Then Stardust,** in the old chat: the cadets first (the children choose one), then the 9 redos of batch 2 (book 6d), then the 14 pictures still missing.
-4. **Recount:** Chronosia 42 pictures (the book's 42; 41 without KB2r) plus KX7 if you agree. Stardust 23: the 9 redos (R05 dark and lit, R13 dark and lit, R08 lit, R01, R02 and R14 lit with doors open, C4b) and the 14 missing (CV1 to CV8, C3b, C5, C6, C7, D3x, R15x). The book's own count says the same (6d: "23 pictures"). Checked against the batch 2 notes: nothing on that list has come since [Source: `INFO_FROM_MARC.md`, batch 2 entry].
+3. **Count:** 42 pictures, the book's 42 (41 without KB2r), plus KX7 if you agree. Each appears once (the check proves it).
 
-## 3. Chronosia (the new chat)
+## 3. The steps, in order
 
 **Attach for outdoor pictures and magenta sheets:** the dark Docking Bay and `CT1_new_chat`. **For inside places:** the Docking Bay only. **For a redo or an evening copy:** only the picture being changed. (Each step says which.)
 
@@ -245,7 +240,7 @@ In the same hand-drawn cartoon style as the attached pictures, on a plain, flat,
 ### Step 9. New, if Marc agrees: the hook, the capsule and the pendulum (one picture, about 2 minutes)
 
 **Attach:** the Docking Bay and `CT1_new_chat`.  **Save as:** `KX7.png`.
-*Why this way:* not in the book yet (section 5). [Proposal: new sheet]
+*Why this way:* not in the book yet (section 4). [Proposal: new sheet]
 
 <!-- step 9; book: chronosia; codes: KX7 -->
 ```
@@ -312,202 +307,9 @@ Draw exactly the attached picture again, from exactly the same camera, with ever
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but at early evening, after sunset: the same striped sky, deeper and dusky; warm lamplight glowing in every window and lamp; soft long shadows. Change nothing else. No text, letters or numbers.
 ```
 
-## 4. Stardust (the old chat)
+## 4. The props, checked for gaps
 
-**Each step says what to attach.** The Lit line is the book's (section 4), word for word.
-
-### Step 16. Cadets 1 to 4 from four sides (a batch of 4, about 8 minutes)
-
-**Attach:** `C1` (your row of eight cadets).  **Save as:** `CV1.png`, `CV2.png`, `CV3.png`, `CV4.png`.
-*Why this way:* the same attachment (C1); the children choose a cadet first. [Source: book, sitting 1; the split is my Proposal]
-
-<!-- step 16; book: stardust; codes: CV1 CV2 CV3 CV4 -->
-```
-Please make 4 separate pictures, one after another, in this order. Each one is its own picture: never put two in one picture. Use the attached pictures for every one of them. Above each picture, in the chat and not in the picture, write its code.
-
-Picture 1 of 4 (CV1):
-Now draw cadet number 1 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-
-Picture 2 of 4 (CV2):
-Now draw cadet number 2 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-
-Picture 3 of 4 (CV3):
-Now draw cadet number 3 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-
-Picture 4 of 4 (CV4):
-Now draw cadet number 4 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-```
-
-*In this batch:* CV1 cadet 1 from four sides; CV2 cadet 2 from four sides; CV3 cadet 3 from four sides; CV4 cadet 4 from four sides.
-
-### Step 17. Cadets 5 to 8 from four sides (a batch of 4, about 8 minutes)
-
-**Attach:** `C1` (your row of eight cadets).  **Save as:** `CV5.png`, `CV6.png`, `CV7.png`, `CV8.png`.
-*Why this way:* the same. [Source: book, sitting 1; the split is my Proposal]
-
-<!-- step 17; book: stardust; codes: CV5 CV6 CV7 CV8 -->
-```
-Please make 4 separate pictures, one after another, in this order. Each one is its own picture: never put two in one picture. Use the attached pictures for every one of them. Above each picture, in the chat and not in the picture, write its code.
-
-Picture 1 of 4 (CV5):
-Now draw cadet number 5 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-
-Picture 2 of 4 (CV6):
-Now draw cadet number 6 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-
-Picture 3 of 4 (CV7):
-Now draw cadet number 7 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-
-Picture 4 of 4 (CV8):
-Now draw cadet number 8 from that row (counting from the left) four times, on the same plain, flat, bright magenta background, spread out and not touching: from the front, from the back, from the left side, and from the right side. Exactly the same child and suit each time, the same height, with the feet on the same line. The helmet's orange stripes show from behind too. No shadows on the background. No text, letters or numbers.
-```
-
-*In this batch:* CV5 cadet 5 from four sides; CV6 cadet 6 from four sides; CV7 cadet 7 from four sides; CV8 cadet 8 from four sides.
-
-### Step 18. Redo: the Greenhouse, dark (one picture, about 2 minutes)
-
-**Attach:** `R05-dark` only.  **Save as:** `R05-dark.png` (it replaces the old one).
-*Why this way:* a redo goes alone. [Source: book, 6d no. 1]
-
-<!-- step 18; book: stardust; codes: R05r -->
-```
-Try again. Keep everything exactly the same, but the three plant beds hold only dark soil, with no plants at all, and take away the flower pots and the hose on the floor. Change nothing else. No text, letters or numbers.
-```
-
-### Step 19. The Greenhouse, lit (one picture, about 2 minutes)
-
-**Attach:** nothing (it redraws the picture just made).  **Save as:** `R05-lit.png` (it replaces the old one).
-*Why this way:* straight after its dark redo. [Source: book, 6d no. 2]
-
-<!-- step 19; book: stardust; codes: R05l -->
-```
-Now draw exactly the same room again, from exactly the same camera, with everything in exactly the same place, but with the power back on: bright white light strips on the ceiling, the wall lamps white, soft cyan light lines along the walls, door panels glowing green, screens glowing softly but still blank. Change nothing else. No text, letters or numbers.
-```
-
-### Step 20. Redo: the Sick Bay, dark (one picture, about 2 minutes)
-
-**Attach:** `R13-dark` only.  **Save as:** `R13-dark.png` (it replaces the old one).
-*Why this way:* a redo goes alone. [Source: book, 6d no. 3]
-
-<!-- step 20; book: stardust; codes: R13r -->
-```
-Try again. Keep everything exactly the same, but the open wall cupboard has empty shelves: no first-aid box, no bottles, nothing inside. Change nothing else. No text, letters or numbers.
-```
-
-### Step 21. The Sick Bay, lit (one picture, about 2 minutes)
-
-**Attach:** nothing (it redraws the picture just made).  **Save as:** `R13-lit.png` (it replaces the old one).
-*Why this way:* straight after its dark redo. [Source: book, 6d no. 4]
-
-<!-- step 21; book: stardust; codes: R13l -->
-```
-Now draw exactly the same room again, from exactly the same camera, with everything in exactly the same place, but with the power back on: bright white light strips on the ceiling, the wall lamps white, soft cyan light lines along the walls, door panels glowing green, screens glowing softly but still blank. Change nothing else. No text, letters or numbers.
-```
-
-### Step 22. The Engine Room, lit (one picture, about 2 minutes)
-
-**Attach:** `R08-dark` only.  **Save as:** `R08-lit.png` (it replaces the old one).
-*Why this way:* attaches its own dark picture. [Source: book, 6d no. 5]
-
-<!-- step 22; book: stardust; codes: R08l -->
-```
-Now draw exactly the same room again, from exactly the same camera, with everything in exactly the same place, but with the power back on: bright white light strips on the ceiling, the wall lamps white, soft cyan light lines along the walls, door panels glowing green, screens glowing softly but still blank. Change nothing else. No text, letters or numbers.
-```
-
-### Step 23. The Observatory, lit, door open (one picture, about 2 minutes)
-
-**Attach:** `R01-lit` only.  **Save as:** `R01-lit.png` (it replaces the old one).
-*Why this way:* a redo goes alone. [Source: book, 6d no. 6]
-
-<!-- step 23; book: stardust; codes: R01l -->
-```
-Try again. Keep everything exactly the same, but the striped door in the right wall now stands wide open, showing a dim room with radio equipment beyond. Change nothing else. No text, letters or numbers.
-```
-
-### Step 24. The Listening Room, lit, door open (one picture, about 2 minutes)
-
-**Attach:** `R02-lit` only.  **Save as:** `R02-lit.png` (it replaces the old one).
-*Why this way:* a redo goes alone. [Source: book, 6d no. 7]
-
-<!-- step 24; book: stardust; codes: R02l -->
-```
-Try again. Keep everything exactly the same, but the striped door in the left wall now stands wide open, showing a dim round room under a glass dome of stars beyond. Change nothing else. No text, letters or numbers.
-```
-
-### Step 25. Food Storage, lit, door open (one picture, about 2 minutes)
-
-**Attach:** `R14-lit` only.  **Save as:** `R14-lit.png` (it replaces the old one).
-*Why this way:* a redo goes alone. [Source: book, 6d no. 8]
-
-<!-- step 25; book: stardust; codes: R14l -->
-```
-Try again. Keep everything exactly the same, but the striped cargo door in the right wall now stands wide open, showing a dim docking bay beyond. Change nothing else. No text, letters or numbers.
-```
-
-### Step 26. The Supply Chief with her stick (one picture, about 2 minutes)
-
-**Attach:** `C4` only.  **Save as:** `C4b.png`.
-*Why this way:* attaches C4 only. [Source: book, 6d no. 9]
-
-<!-- step 26; book: stardust; codes: C4b -->
-```
-Draw this same woman again, on the same plain, flat, bright magenta background, four times, spread out and not touching: from the front, from the back, from the left side and from the right side, each time leaning on a wooden walking stick, with a white bandage round her left ankle above the boot. No clipboard. The same size as before. No shadows on the background. No text, letters or numbers.
-```
-
-### Step 27. Things on magenta (a batch of 3, about 6 minutes)
-
-**Attach:** picture 5 (your sheet of things on magenta).  **Save as:** `C3b.png`, `C5.png`, `C6.png`.
-*Why this way:* the same attachment (picture 5). [Source: book, sitting 3; the grouping is my Proposal]
-
-<!-- step 27; book: stardust; codes: C3b C5 C6 -->
-```
-Please make 3 separate pictures, one after another, in this order. Each one is its own picture: never put two in one picture. Use the attached pictures for every one of them. Above each picture, in the chat and not in the picture, write its code.
-
-Picture 1 of 3 (C3b):
-In the same drawing style, on the same plain, flat, bright magenta background, draw these five things separately, spread out and not touching: a white first-aid box with a green cross; a small round tin of cocoa with a plain brown label; a folded paper map; a wooden walking stick; a small notebook with a plain cover. No shadows on the background. No text, letters or numbers.
-
-Picture 2 of 3 (C5):
-In the same drawing style, on the same plain, flat, bright magenta background, draw seven plants, each cut off flat at the soil line as if growing out of a bed, spread out and not touching: three different plants that are dry, brown and drooping; the same three plants again, healthy, green and standing up; and one tiny green sprout. No pots. No shadows on the background. No text, letters or numbers.
-
-Picture 3 of 3 (C6):
-In the same drawing style, on the same plain, flat, bright magenta background, draw these four things separately, spread out and not touching: a round shiny metal station badge with a star on it; a yellow sticky note, blank; a folded sheet of paper, blank; a long strip of old printer paper, blank. No shadows on the background. No text, letters or numbers.
-```
-
-*In this batch:* C3b the things still missing; C5 plants for the Greenhouse; C6 small finds.
-
-### Step 28. The crew's photo (one picture, about 2 minutes)
-
-**Attach:** picture 5 and `C4` [Proposal: the book says picture 5; `C4` too, so the Chief in the photo matches].  **Save as:** `C7.png`.
-*Why this way:* its own attachments (picture 5 and C4). [Source: book; adding C4 is my Proposal]
-
-<!-- step 28; book: stardust; codes: C7 -->
-```
-In the same drawing style, on a plain, flat, bright magenta background, draw a cheerful group photo of the station's four crew, standing close together, smiling, seen from the front, from the knees up: the Supply Chief from before (if you made her), a commander, a pilot and a radio listener, grown-ups of different ages and skin colours, all in blue station jumpsuits. No frame. No text, letters or numbers.
-```
-
-### Step 29. The Docking Bay, cargo door open (one picture, about 2 minutes)
-
-**Attach:** your **lit** Docking Bay (picture 3) only.  **Save as:** `D3x.png`.
-*Why this way:* attaches the lit Docking Bay. [Source: book, sitting 2]
-
-<!-- step 29; book: stardust; codes: D3x -->
-```
-Draw exactly this picture again, from exactly the same camera, with everything in exactly the same place, but the heavy striped cargo door in the left wall now stands open, showing a dim store room beyond with metal shelves. Change nothing else. No text, letters or numbers.
-```
-
-### Step 30. The Hangar, space doors open (one picture, about 2 minutes)
-
-**Attach:** `R15-lit` only.  **Save as:** `R15x.png`.
-*Why this way:* attaches the lit Hangar. [Source: book, sitting 2]
-
-<!-- step 30; book: stardust; codes: R15x -->
-```
-Now draw exactly the same lit Hangar again, from exactly the same camera, with everything in the same place, but the giant space doors in the right wall slide open, showing black space full of stars. Change nothing else. No text, letters or numbers.
-```
-
-## 5. The props, checked for gaps
-
-I went through every moving or living thing in the life table (`GMQ_Chronosia_Painted_v1_2026-11-29.md`, section 9) and every thing a child takes, uses or gives in both stories (`GMQ_Chronosia_Story_v1_2026-11-23.md`, section 2d; `GMQ_Stardust_Story_v1_2026-11-28.md`, section 3b). Each needs a cut-out on magenta, so the game can move it, hand it over or change it.
+I went through every moving or living thing in the life table (`GMQ_Chronosia_Painted_v1_2026-11-29.md`, section 9) and every thing a child takes, uses or gives in the story (`GMQ_Chronosia_Story_v1_2026-11-23.md`, sections 2c and 2d). Each needs a cut-out on magenta, so the game can move it, hand it over or change it.
 
 **Chronosia: things that move or live**
 
@@ -544,68 +346,36 @@ I went through every moving or living thing in the life table (`GMQ_Chronosia_Pa
 
 **Left out, and why:** soft sand comes from Xylophora, so it belongs to that planet's pictures. The Engine Core is the ship's part, drawn with the ship. Things that stay where they are (the sundial, the count stone, the boards, the eight small clocks, the gear door) are painted blank in their screen, and the game draws what a child reads on them.
 
-**Stardust: things to take, use or give** (all have a cut-out)
-
-| Thing | Cut-out | Where |
-|---|---|---|
-| The first-aid kit | C3b | Sick Bay → the Chief |
-| The watering can | C3 (made) | Greenhouse → Water Room → Greenhouse |
-| The key card | your sheet of things (made) | Entry Hall → the locker |
-| The cocoa tin | C3b | Galley → the Chief |
-| The spare battery | your sheet of things (made) | Power Room → the robot |
-| The apple seeds | C3, the seed packet (made) | Food Storage → the Greenhouse |
-| The station plan | C3b, the folded map | Power Room → the map |
-| The walking stick | C3b; C4b holds it | the locker → the Chief |
-| The plants, dry and well, and the sprout | C5 | the Greenhouse beds |
-| The badge, the sticky note, the sheets of paper | C6 | the secrets |
-| The robot, the Chief | C2 (made), C4 (made), C4b | the Fuel Store, the Observatory, and walking with the child |
-| The crew's three cards | none: the card thread draws the cards | the card table |
-
 **Chronosia plants and rocks:** *no sheet proposed* [Proposal]. KX3 has only leaves. Nothing in the game places a plant or a rock by itself today: the trees, bushes and rocks are painted into each screen, and the Rapids' stones are painted too (found by exploring, the story's rule). A sheet would be needed only if the game later stands the cadet *behind* a bush or a rock, for depth. That is not built.
 
 **KX7, the new sheet** [Proposal]. Its words are the book's sheet style, word for word, with only the list of things new. It is in step 9. *Check:* the same rope in both; no words or numbers on the capsule.
 
-## 6. The whole plan in one table
+## 5. The whole plan in one table
 
 | Step | Codes | Chat | Attach | Minutes | Running total | From |
 |---|---|---|---|---|---|---|
-| 1 | KD3r | Chronosia new | `CT3_new_chat` | 2 | 2 | [Source: prompt book, sitting 1] |
-| 2 | KB2r | Chronosia new | `CT2_new_chat` | 2 | 4 | [Source: prompt book; the skip is my Proposal] |
-| 3 | KA2, KB4, KB1, KB3, KN2 | Chronosia new | the Docking Bay and `CT1_new_chat` | 10 | 14 | [Proposal: the grouping] |
-| 4 | KP1, KP2, KP3, KP5, KP6, KP7 | Chronosia new | the Docking Bay | 12 | 26 | [Proposal: the grouping] |
-| 5 | KQ1, KQ2, KQ3, KQ4 | Chronosia new | the Docking Bay and `CT1_new_chat` | 8 | 34 | [Proposal: the grouping] |
-| 6 | KA1, KA3, KA4, KN3, KP4, KP8 | Chronosia new | the Docking Bay and `CT1_new_chat` | 12 | 46 | [Proposal: the grouping] |
-| 7 | KC1, KC2, KC3, KC4, KN1, KD1, KD4 | Chronosia new | the Docking Bay and `CT1_new_chat` | 14 | 60 | [Proposal: the grouping] |
-| 8 | KX1, KX2, KX3, KX4, KX5, KX6 | Chronosia new | the Docking Bay and `CT1_new_chat` | 12 | 72 | [Proposal: the grouping] |
-| 9 | KX7 | Chronosia new | the Docking Bay and `CT1_new_chat` | 2 | 74 | [Proposal: new sheet] |
-| 10 | KD2e | Chronosia new | its daytime picture (`CT1_new_chat`) | 2 | 76 | [Source: prompt book] |
-| 11 | KB2e | Chronosia new | its daytime picture (`KB2`) | 2 | 78 | [Source: prompt book] |
-| 12 | KB1e | Chronosia new | its daytime picture (`KB1`) | 2 | 80 | [Source: prompt book] |
-| 13 | KB4e | Chronosia new | its daytime picture (`KB4`) | 2 | 82 | [Source: prompt book] |
-| 14 | KN2e | Chronosia new | its daytime picture (`KN2`) | 2 | 84 | [Source: prompt book] |
-| 15 | KP8e | Chronosia new | its daytime picture (`KP8`) | 2 | 86 | [Source: prompt book] |
-| 16 | CV1, CV2, CV3, CV4 | Stardust old | `C1` (your row of eight cadets) | 8 | 94 | [Source: book, sitting 1; the split is my Proposal] |
-| 17 | CV5, CV6, CV7, CV8 | Stardust old | `C1` (your row of eight cadets) | 8 | 102 | [Source: book, sitting 1; the split is my Proposal] |
-| 18 | R05r | Stardust old | `R05-dark` only | 2 | 104 | [Source: book, 6d no. 1] |
-| 19 | R05l | Stardust old | nothing (it redraws the picture just made) | 2 | 106 | [Source: book, 6d no. 2] |
-| 20 | R13r | Stardust old | `R13-dark` only | 2 | 108 | [Source: book, 6d no. 3] |
-| 21 | R13l | Stardust old | nothing (it redraws the picture just made) | 2 | 110 | [Source: book, 6d no. 4] |
-| 22 | R08l | Stardust old | `R08-dark` only | 2 | 112 | [Source: book, 6d no. 5] |
-| 23 | R01l | Stardust old | `R01-lit` only | 2 | 114 | [Source: book, 6d no. 6] |
-| 24 | R02l | Stardust old | `R02-lit` only | 2 | 116 | [Source: book, 6d no. 7] |
-| 25 | R14l | Stardust old | `R14-lit` only | 2 | 118 | [Source: book, 6d no. 8] |
-| 26 | C4b | Stardust old | `C4` only | 2 | 120 | [Source: book, 6d no. 9] |
-| 27 | C3b, C5, C6 | Stardust old | picture 5 (your sheet of things on magenta) | 6 | 126 | [Source: book, sitting 3; the grouping is my Proposal] |
-| 28 | C7 | Stardust old | picture 5 and `C4` [Proposal: the book says picture 5; `C4` too, so the Chief in the photo matches] | 2 | 128 | [Source: book; adding C4 is my Proposal] |
-| 29 | D3x | Stardust old | your **lit** Docking Bay (picture 3) only | 2 | 130 | [Source: book, sitting 2] |
-| 30 | R15x | Stardust old | `R15-lit` only | 2 | 132 | [Source: book, sitting 2] |
-| **All** | **66 pictures** in 30 messages | | | | **132 minutes** | |
+| 1 | KD3r | new | `CT3_new_chat` | 2 | 2 | [Source: prompt book, sitting 1] |
+| 2 | KB2r | new | `CT2_new_chat` | 2 | 4 | [Source: prompt book; the skip is my Proposal] |
+| 3 | KA2, KB4, KB1, KB3, KN2 | new | the Docking Bay and `CT1_new_chat` | 10 | 14 | [Proposal: the grouping] |
+| 4 | KP1, KP2, KP3, KP5, KP6, KP7 | new | the Docking Bay | 12 | 26 | [Proposal: the grouping] |
+| 5 | KQ1, KQ2, KQ3, KQ4 | new | the Docking Bay and `CT1_new_chat` | 8 | 34 | [Proposal: the grouping] |
+| 6 | KA1, KA3, KA4, KN3, KP4, KP8 | new | the Docking Bay and `CT1_new_chat` | 12 | 46 | [Proposal: the grouping] |
+| 7 | KC1, KC2, KC3, KC4, KN1, KD1, KD4 | new | the Docking Bay and `CT1_new_chat` | 14 | 60 | [Proposal: the grouping] |
+| 8 | KX1, KX2, KX3, KX4, KX5, KX6 | new | the Docking Bay and `CT1_new_chat` | 12 | 72 | [Proposal: the grouping] |
+| 9 | KX7 | new | the Docking Bay and `CT1_new_chat` | 2 | 74 | [Proposal: new sheet] |
+| 10 | KD2e | new | its daytime picture (`CT1_new_chat`) | 2 | 76 | [Source: prompt book] |
+| 11 | KB2e | new | its daytime picture (`KB2`) | 2 | 78 | [Source: prompt book] |
+| 12 | KB1e | new | its daytime picture (`KB1`) | 2 | 80 | [Source: prompt book] |
+| 13 | KB4e | new | its daytime picture (`KB4`) | 2 | 82 | [Source: prompt book] |
+| 14 | KN2e | new | its daytime picture (`KN2`) | 2 | 84 | [Source: prompt book] |
+| 15 | KP8e | new | its daytime picture (`KP8`) | 2 | 86 | [Source: prompt book] |
+| **All** | **43 pictures** in 15 messages | | | | **86 minutes** | |
 
-Without the optional KB2r and the proposed KX7: 64 pictures, about 128 minutes. The minutes are my estimate: about 1 for Gemini a picture [Source: your tests], and about 1 to look and save [Proposal]. A batch may be quicker, since you wait once.
+Without the optional KB2r and the proposed KX7: 41 pictures, about 82 minutes. The minutes are my estimate: about 1 for Gemini a picture [Source: your tests], and about 1 to look and save [Proposal]. A batch may be quicker, since you wait once.
 
-## 7. What could prove this wrong
+## 6. What could prove this wrong
 
 - **Gemini may join a batch into one picture,** or draw fewer than asked. Watch the first batch (step 3). If it does, go down to 4 a batch, or one at a time.
 - **Gemini may drift within a long batch:** the seventh picture less like the Docking Bay than the first. Compare the last with the first of the river batch (step 7).
 - **The two attachments may not stay with every picture in a batch.** If the later pictures lose the outlines, attach again and ask for the rest.
-- **My recount** rests on the batch 2 notes. If you made any of these since, skip them.
+- **If you made any of these already,** skip them.

@@ -1,9 +1,9 @@
-"""Check the Gemini batches document against the two prompt books (painted rooms thread, 29 November 2026).
+"""Check the Chronosia batches document against its prompt book (painted rooms thread, 29 November 2026).
 Run from the repo root:  python3 -I checks/rooms_gemini_batches_test.py
 It does not use the generator. It reads the three .md files as Marc has them, and proves:
   1. every picture's words in a batch box, or a single box, are exactly one box of its own prompt book,
-     under that code's own header (CV2 to CV8: the CV box with only the cadet's number changed);
-  2. every picture still to make is there exactly once: the Chronosia book's 42, and Stardust's 23 (book 6d);
+     under that code's own header;
+  2. every picture of the book is there exactly once (42), and nothing from Stardust;
   3. a batch holds only pictures with the same attachments (Chronosia: read from the book's own headers),
      at most 7, and never a redo, a lit copy or an evening copy;
   4. every evening copy comes after its daytime picture; every lit copy after its dark redo;
@@ -98,10 +98,9 @@ for before, box in BB['chronosia']:
 got_c = {c for c in seen if c[0] == 'K' and c != 'KX7'}
 if got_c != want_c: bad(f'Chronosia: missing {sorted(want_c - got_c)}, extra {sorted(got_c - want_c)}')
 if len(want_c) != sum(map(int, sit)): bad(f'Chronosia book: {len(want_c)} boxes, sittings say {sum(map(int, sit))}')
-want_s = {f'CV{k}' for k in range(1, 9)} | {'C3b', 'C5', 'C6', 'C7', 'D3x', 'R15x'} | {'R05r', 'R05l', 'R13r', 'R13l', 'R08l', 'R01l', 'R02l', 'R14l', 'C4b'}
 got_s = {c for c in seen if c[0] != 'K'}
-if got_s != want_s: bad(f'Stardust: missing {sorted(want_s - got_s)}, extra {sorted(got_s - want_s)}')
-if '14 pictures' not in BOOK['stardust'] or '23 pictures' not in BOOK['stardust']: bad('Stardust book no longer says 14 and 23')
+if got_s: bad(f'not Chronosia: {sorted(got_s)}')
+if any(b != 'chronosia' for _, b, _, _ in steps): bad('a step from another book')
 
 # 4. order
 for c in order:
@@ -112,16 +111,13 @@ for c in order:
             if 'KB2r' in order and order.index('KB2r') > order.index(c): bad('KB2e before KB2r')
             continue
         if day not in order or order.index(day) > order.index(c): bad(f'{c} before its daytime picture')
-for lit, dark in (('R05l', 'R05r'), ('R13l', 'R13r')):
-    if order.index(lit) != order.index(dark) + 1: bad(f'{lit} not straight after {dark}')
 if order[0] != 'KD3r': bad('KD3 is not first')
-if any(c[0] != 'K' for c in order[:len(got_c) + 1]): bad('Stardust before the end of Chronosia')
 
 # 6. the table's total
 m = re.search(r'\| \*\*All\*\* \| \*\*(\d+) pictures\*\* in (\d+) messages', BAT)
 if not m or int(m.group(1)) != len(seen) or int(m.group(2)) != len(steps): bad('the table total')
 
-print(f'{len(steps)} messages, {len(seen)} pictures: Chronosia {len(got_c)} (+KX7), Stardust {len(got_s)}')
+print(f'{len(steps)} messages, {len(seen)} pictures: Chronosia {len(got_c)} (+KX7)')
 if fails:
     print('FAIL'); [print(' -', f) for f in fails]; sys.exit(1)
-print('PASS: every box is word for word its prompt book box; every picture once; batches share attachments; order kept')
+print('PASS: every box is word for word its Chronosia prompt book box; every picture once; batches share attachments; order kept')
