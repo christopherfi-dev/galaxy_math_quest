@@ -1870,5 +1870,37 @@
   "text": "The docking fee is all of these coins.",
   "ask": "How much is the fee?",
   "unit": "dollars"
+ },
+ {
+  "rule": "shape_basic",
+  "where": "xylophora",
+  "who": "the origami herder",
+  "text": "The herder unfolds a paper shape. The young folders lean in to see.",
+  "ask": "What shape is it?",
+  "unit": ""
+ },
+ {
+  "rule": "shape_basic",
+  "where": "xylophora",
+  "who": "the origami herder",
+  "text": "A young folder copies the herder. It holds up its shape.",
+  "ask": "What shape is it?",
+  "unit": ""
+ },
+ {
+  "rule": "shape_more",
+  "where": "xylophora",
+  "who": "the origami herder",
+  "text": "The herder folds a harder shape. Count its sides first.",
+  "ask": "What is this shape called?",
+  "unit": ""
+ },
+ {
+  "rule": "shape_more",
+  "where": "xylophora",
+  "who": "the origami herder",
+  "text": "The herder folds flat, then into a new shape. The young folders count its sides with you.",
+  "ask": "What is this shape called?",
+  "unit": ""
  }
 ]

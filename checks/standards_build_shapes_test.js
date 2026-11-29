@@ -41,7 +41,7 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.click('#leave'); await p.waitForTimeout(120); expect(await last(), /The young folders fold themselves flat and wait\./, 'leaving the folders');
     await say('talk herder'); await p.click('#go'); await p.waitForTimeout(250);
     const answer = async right => { const q = await p.evaluate(() => ({ ans: widget.cur.ans, n: widget.cur.choices.length, rule: widget.rule })); const i = right ? q.ans : (q.ans + 1) % q.n; await p.click(`#toy .opt[data-c="${i}"]`); await p.waitForTimeout(160); return q; };
-    expect(await p.locator('#toy').innerText(), /The origami herder asks[\s\S]*(The herder unfolds a paper shape|A young folder copies the herder)[\s\S]*What shape is it\?/i, 'the herder\'s own words'); ok(await inStage(), 'the shape is in the picture area, not on the desk'); await shot('2_basic');
+    expect(await p.locator('#toy').innerText(), /The origami herder asks[\s\S]*(The herder unfolds a paper shape|A young folder copies the herder)[\s\S]*What shape is it\?/i, 'the herder\'s own words'); ok(await inStage(), 'the shape is in the picture area, not on the desk'); await shot('2_basic'); ok(!/your numbers are your own/i.test(await p.locator('#toy').innerText()), 'a naming skill does not say "your numbers are your own"');
     await answer(true); await answer(false); expect(await p.locator('#msg').innerText(), /The answer was a .*Try one more like it/, 'a slip: one more like it');
     await answer(true); for (let i = 0; i < 3 && await p.evaluate(() => widget && widget.kind === 'skill'); i++) await answer(true);
     ok(await p.evaluate(() => S.skill.shape_basic && S.skill.shape_basic.status === 'SELF-CORRECTED'), 'the first star: fixed a slip'); expect(await last(), /You fixed your own slip\. A star lights up: Name the shape\./, 'the star');
@@ -52,7 +52,7 @@ const { chromium } = require('playwright'); const path = require('path');
     ok(await p.evaluate(() => !!S.skill.shape_basic && !!S.skill.shape_more), 'closed and opened: the stars are kept');
     expect(await p.evaluate(() => xShare()), /The herds are at peace\.[\s\S]*Its young folders copy every shape and call out its name\./, 'after both, the herder only folds');
     // the other bank skills still put their picture in the picture area
-    for (const r of ['clock_minute', 'array_expr', 'bar_read', 'frac_name']) { const has = await p.evaluate(r => !!GEN[r], r); if (!has) continue; await p.evaluate(r => { closeToy(); startSkill(r, 'the origami herder', 'xylophora'); }, r); await p.waitForTimeout(200); ok(await inStage(), `${r}: its picture is in the picture area`); }
+    for (const r of ['clock_minute', 'array_expr', 'bar_read', 'frac_name']) { const has = await p.evaluate(r => !!GEN[r], r); if (!has) continue; await p.evaluate(r => { closeToy(); startSkill(r, 'the origami herder', 'xylophora'); }, r); await p.waitForTimeout(200); ok(await inStage(), `${r}: its picture is in the picture area`); ok(/your numbers are your own/i.test(await p.locator('#toy').innerText()), `${r}: a skill with numbers still says "your numbers are your own"`); }
     await p.evaluate(() => closeToy());
     await ctx.close();
   }

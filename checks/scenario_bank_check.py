@@ -62,7 +62,7 @@ def main():
         per[s["rule"]] += 1
         used = set(re.findall(r"\{(\w+)\}", s["text"] + " " + s["ask"]))
         if used != NEEDS[s["rule"]]: bad.append(f"{tag}: uses {sorted(used)}, rule gives {sorted(NEEDS[s['rule']])}")
-        if s["where"] not in ("station", "voltara", "space"): bad.append(tag + ": unknown place")
+        if s["where"] not in ("station", "voltara", "space", "xylophora"): bad.append(tag + ": unknown place")      # xylophora: the origami herder's shape lines (29 November, the standards builder)
         key = s["text"] + s["ask"]
         if key in seen: bad.append(tag + ": repeated scenario")
         seen.add(key)
@@ -74,6 +74,11 @@ def main():
                 if n > 15: bad.append(f"{tag}: {n} words in one sentence: {sent}")
         for w in re.findall(r"[A-Za-z][A-Za-z'-]+", s["text"] + " " + s["ask"]):
             if len(w) > 9 and w.lower() not in OK_LONG: bad.append(f"{tag}: long word '{w}'")
+    # the game holds a copy of this file (const BANK). They must be the same, or a child reads lines that were never checked.
+    game = open(os.path.join(HERE, "..", "prototypes", "kis_station_sketch.html"), encoding="utf-8").read()
+    gl = [l for l in game.split("\n") if l.startswith("const BANK = [")]
+    if len(gl) != 1 or json.loads(gl[0][len("const BANK = "):].rstrip().rstrip(";")) != BANK: bad.append("the game's BANK is not the same as content/scenario_bank_numerix.json")
+    if "BANK.push(" in game: bad.append("the game adds lines to BANK outside the content file")
     for rule in NEEDS:
         if per[rule] < 3: bad.append(f"{rule}: only {per[rule]} scenarios")
     words = [len(re.split(r"(?<=[.?!])\s+", s["text"])[0].split()) for s in BANK]
