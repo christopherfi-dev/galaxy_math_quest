@@ -1,6 +1,6 @@
 // Chronosia life test (painted rooms thread, 29 November 2026): docs/rooms/chronosia.html
 // Run from the repo root:  node checks/rooms_life_test.js [outdir]
-// Checks: no moving thing (except the wisps, which are taps themselves) ever covers a must-tap box, over 3 minutes of
+// Checks: no moving thing (except the wisps, which are taps themselves) ever covers a must-tap box, over 30 seconds of
 // sampled positions; the bird crosses, and sometimes backwards; leaves rise; calm and off; a wisp can be caught.
 // Measures the page's own work per frame, normal and with the CPU slowed 4 times (a rough stand-in for an old iPad).
 const { chromium } = require('playwright');
@@ -25,7 +25,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   }
   const p = await b.newPage({ viewport: { width: 1180, height: 745 } });
   await p.goto(URL); await p.waitForTimeout(1200);
-  // never cover a must-tap box: sample for about 3 minutes of page time (sped up by sampling often while the page runs)
+  // never cover a must-tap box: 120 samples, 30 seconds of page time, with a bird sent every 5 seconds
   const coveredBy = new Set(); let covered = 0, samples = 0, backSeen = false, birdSeen = false, leafRose = false;
   let lastLeafY = null;
   for (let i = 0; i < 120; i++) {
