@@ -341,7 +341,7 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 109</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 110</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -2053,7 +2053,7 @@ function olTarget() { const W = widget; W.hits = W.hits || []; W.pic = { kind: '
   $('ans').oninput = () => { $('ans').value = $('ans').value.replace(/[^0-9]/g, '').slice(0, 2); };
   $('try').onclick = () => { const v = $('ans').value, sum = W.hits.reduce((a, b) => a + b, 0); if (!W.hits.length) return olMsg('Throw first.'); if (v === '') return olMsg('Type your total.'); W.tries++;
     if (+v !== sum) return olMsg('Add your hits again.'); if (sum > 40) return olMsg('Your total is past 40. The round is lost. Tap New round.'); if (sum < 32) return olMsg('Keep throwing. Your total must reach 32.'); if (sum % 2) return olMsg('Your total is odd. Keep throwing, but do not pass 40.');
-    olWin('target', 'Adding a running total; even and odd (AERO 3.OA.9, 3.NBT.2)', `${W.hits.length} throws. Your total is ${sum}: even, and from 32 to 40. That is ${sum / 2} for each cannon. You passed Target Practice!`); }; show(); }
+    olWin('target', 'Adding a running total; even and odd (AERO 3.OA.9; the adding is within 100, Grade 2, 2.NBT.5)', `${W.hits.length} throws. Your total is ${sum}: even, and from 32 to 40. That is ${sum / 2} for each cannon. You passed Target Practice!`); }; show(); }
 /* Power Allocation, as Marc wrote it.  [Source: Marc's page 5-2: "We have a total power capacity of 4460 units to distribute among... the Engine Core, Navigation
    System, Shield Generator, and Weapon System." Engine Core 1237, Navigation System 1193, Shield Generator 1097, Weapon System 933. "You need to ensure that no
    system gets more or less than its required units." Available: two 1000 blocks, twenty 100 blocks, forty 10 blocks, sixty 1 blocks.]
@@ -2125,7 +2125,7 @@ function startSpecies() {
   $('pic').onclick = e => { if (w.phase === 2) return; const t = e.target.closest('[data-t]'); if (!t) return; const [i, v] = t.dataset.t.slice(2).split(',').map(Number); w.st.h[i] = w.st.h[i] === v ? v - 1 : v; beep(520, .04); draw(); };
   $('try').onclick = () => { const m = $('msg'); if (w.st.h.every(h => !h)) { m.className = 'msg bad'; m.textContent = 'Tap the graph to build the bars.'; return; } w.tries++; const ok = w.st.h.filter((h, i) => h === cnt[i]).length;
     if (ok < 4) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = `${ok} of 4 bars are right. Count each kind again.`; return; }
-    /* [Marc, 2026-11-21, agreed: Station Story v2, item 13] the graph now answers the crew's questions: which kind is most, and how many more (AERO 3.MD.3) */
+    /* [Marc, 2026-11-21, agreed: Station Story v2, item 13] the graph now answers the crew's questions: which kind is most, and how many more. [v110, Marc's "all picks" of 29 November, the standards map's decision 1] one square for each alien is Grade 2 (2.MD.10), not 3.MD.3, which asks for a scaled graph */
     w.phase = 2; chime(); m.className = 'msg good'; m.textContent = 'The scanner saves your graph. Now it can answer the crew.'; $('try').hidden = true;
     const most = cnt.indexOf(Math.max(...cnt)), pairs = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if (cnt[a] > cnt[b]) pairs.push([a, b]); const [pa, pb] = pairs[rnd(pairs.length)];
     $('spq').textContent = 'Your graph is right. Use it to answer the crew.';
@@ -2136,7 +2136,7 @@ function startSpecies() {
       const an = $('ans'); an.oninput = () => { an.value = an.value.replace(/[^0-9]/g, '').slice(0, 1); }; an.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('sptry').click(); } };
       $('sptry').onclick = () => { if (an.value === '') { m.className = 'msg bad'; m.textContent = 'Write how many more.'; return; } w.tries++;
         if (+an.value !== cnt[pa] - cnt[pb]) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = `Find the ${ALIENS[pa][0]} bar and the ${ALIENS[pb][0]} bar. How much taller is one than the other?`; return; }
-        taskWon('species', 'Count and graph, then read it: most, and how many more (AERO 3.MD.3)', w.tries, w.miss, `${cnt[pa] - cnt[pb]} more ${ALIENS[pa][0]} than ${ALIENS[pb][0]}. Your crew knows who they will meet most on Voltara: the ${ALIENS[most][0]}.`); }; }); };
+        taskWon('species', 'Count and graph, then read it: most, and how many more (Grade 2, 2.MD.10: one square for each; it leads to AERO 3.MD.3)', w.tries, w.miss, `${cnt[pa] - cnt[pb]} more ${ALIENS[pa][0]} than ${ALIENS[pb][0]}. Your crew knows who they will meet most on Voltara: the ${ALIENS[most][0]}.`); }; }); };
   const a0 = i => ALIENS[+i][0];
 }
 /* 2-2 COORDINATE PLOTTING: follow the route, day by day, and mark the hidden star.
