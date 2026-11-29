@@ -19,13 +19,22 @@ You asked: "Can I get my students onto the server tomorrow? To battle?" [Source:
 
 | Option | What children do | What it costs |
 |---|---|---|
-| **A. The server for battles only** (my pick, if 112 is ready and step 4 works) | They keep playing the class link for their quests. They open your server's link to battle a classmate in the battle room. | Two links. A child has 3 battles at first; more battles come from jobs done on the server. |
-| **B. The server for everything** | Everyone logs in on the server and plays there from now on. | Every child starts the station again. Their class-link progress stays on the class link only. |
-| **C. Not tomorrow** | The class link, as on any day. Computer battles for children who finished the station. | No live battles yet. No risk. |
+| **1. A fresh start on the server** | Everyone logs in on the server and plays there from now on. | Every child starts the station again. Their class-link progress stays on the class link only. |
+| **2. The server for battles only** (my pick for tomorrow, with the main thread) | They keep playing the class link for their quests. They open your server's link to battle a classmate with the practice deck. Everyone has the same 20 cards, so it is fair. | Two links. Each child has 3 battles at first. More battles come only from jobs done on the server. |
+| **3. "Move my game" to the server, later** | The class-link game comes to the server once, then they play on the server. | Not ready tomorrow: a game change, built this week. See below. |
 
-- **My pick: A** if the main thread says 112 is ready and your two-iPad check (step 4) works. Otherwise **C**, and try again another day.
-- **Why not B tomorrow:** children who did many tasks would lose them on the server, and that feels unfair on day 1. [Proposal]
-- The main thread tells you in the morning which zip to use: **112** (battles) or **111** (no battles; only if you want the server for log-ins and saving).
+- **If 112 is not ready, or the two-iPad check (section 4) fails:** keep the class link, as on any day. Computer battles work there for children who finished the station.
+- **More battles on day 1:** the Desk cannot give a child or a class more battles. Every new cadet has 3. [Source: the server's rule, `gmq-world-count.php`; tested: a new cadet's battle room says 3 left.] If 3 are too few for one lesson, that is a server change for another day: tell the server thread.
+
+### Option 3 in more detail: what "move my game" needs [Proposal]
+
+The server can already take a game from the class link's own site (server 0.3.3, the "cross-site" option, tested in `checks/server_cross_site_test.js`). Two things are missing:
+1. **In your `config.php`:** one line, `'allow_origin' => 'https://christopherfi-dev.github.io'`. It lets the class link talk to your server.
+2. **In the game:** the class link must know your server's web address.
+   - **The simple way puts your address in the public game file.** The game would carry a line like `<meta name="gmq-api" content="https://[your site]/gmq-test/api/...">`. The repository and the class link are public, so anyone could read your site's address there.
+   - **A way that keeps it out:** the builder adds a small step. You give the children a link with your address in it (for example, in Google Classroom). The game reads it from that link once and remembers it on that iPad. The address is then in your link, not in the repository.
+   - **Either way:** a child presses "Move my game to the server" once, logs in, and their class-link game becomes their server game, with their cards. The rule "one game, one cadet" still holds.
+- **Your call:** whether your address may be public (my pick: no; use the link way).
 
 ---
 
@@ -125,7 +134,20 @@ Open the Desk (`/gmq-test/teacher.html`), log in, and open your class.
 
 ## 3. What to tell the children
 
-Say it, and put the three things on the board:
+### What a new cadet sees first [Tested, game 111 on server 0.4.0]
+- After the log-in, the top of the screen says "Flying as Mia", with **Log out**.
+- Then the story opens: "Earth Needs Your Help!", 7 short screens, with **Next**, **Read to me** and **Skip**.
+- Then the child stands in the **Arrival Dock** of the station, at the start of the game.
+- **Where the battle room is:** written here when game 112 is final. (In 110 and 111 the Launch Bay door stays locked until the ship's Navigation part is fitted, so a new cadet cannot walk in. The builder is making the battle room reachable from the start.)
+
+### If you chose option 2 (battles only), say:
+"Today on the server we only battle. Your quests stay on the class link. On the server you will see the story again from the start: press **Skip**. Then go to the battle room. Your class link game is safe. Nothing there changes."
+
+### If you chose option 1 (a fresh start), say:
+"From today we play on the server. Your game starts again at the beginning, on the station. Your old game is still on the class link, but from now on we use this one. Your game will follow you to any iPad."
+
+### For both: how to log in
+Say it, and put the steps on the board:
 
 1. "Open the link: [your site]/gmq-test/play.html."
 2. "Type the class code from the board."
@@ -161,7 +183,7 @@ Use two iPads (or an iPad and a phone). Made-up names only.
 2. On iPad 2, log in as **Orbit**.
 3. Check the version: the small words at the end of the row of buttons marked "More" say **Sketch version 112**. If they show an older number, reload the page.
 4. Both: pick a ship name from the three offered.
-5. Both: walk to the **Launch Bay** and open the battle room.
+5. Both: open the battle room (where: see section 3).
 6. On iPad 1, press **Invite** beside Orbit. On iPad 2, press **Yes**.
 7. Play to the end. Both iPads should show the same winner.
 8. On the Desk, press Refresh. The "Live battles" list shows it.
