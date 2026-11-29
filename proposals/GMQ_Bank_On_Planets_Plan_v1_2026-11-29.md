@@ -22,7 +22,9 @@
 | **Graphs** | `picto_read`, `picto_multi` (a key: one picture is 2 or 5), `bar_read`, `bar_multi` | Stardust. The ship's quartermaster, in the store room: "The crew's tallies came in as pictures. Read them for me." | 3.MD.3. **The game has no picture graph today** (the map, section 1). `picto_multi` is the first one with a key. | **Small to medium.** Four skills, eight lines. Check that a picture graph at full size has pictures big enough to count, and that the key cannot be missed. Stardust's own plan (J1, J2, J6, J15) also has picture graphs: decide which comes first, so a child does not meet the same thing twice. |
 | **Money** | `coins_whole`, `coins_spend`, `money_change` | Galactic Trade. The trader at the market, between trips: "Count my coins before I close." | **Grade 2** (2.MD.8). Money is not in AERO Grade 3. | **Small,** but it adds Grade 2 work to Grade 3's game. The market already practises adding and taking away within 1,000 (3.NBT.2). My pick: last, or not at all, unless Marc wants money practice. `money_change` uses baht: check that is what Marc wants on a planet. |
 
-**Order I would build them in:** graphs (fills a gap no task covers), clocks (deepens one that is met often), money last.
+**Order I would build them in:** graphs (fills a gap no task covers), clocks (deepens one that is met often), money last. [Main thread, 29 November: agreed; every strand checked on thousands of seeds before it goes live.]
+
+**Also for later, the portal log to the minute** [main thread, 29 November: option (a) now, (b) later]. Today the log's eight clocks stay at 5-minute marks: drawn 46 to 100 px wide, a single minute mark cannot be read. Option (b): tap a clock in the log to see it full size; then every log clock can show any minute (Zara's trips 20 to 40 minutes, the others 50 to 85, so a slip of a minute never changes who is ruled out). Build it **when no child is mid-case** (for example, for next year's class), because it changes the case's numbers under a child who has already written their minutes. Cost: small to medium.
 
 ## 3. What could prove this plan wrong
 
