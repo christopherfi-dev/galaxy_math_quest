@@ -16,10 +16,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* the stand-in server: one live battle */
 function Server(seed, seconds) {
   return { seed, seconds, moves: [], clock: null, away: [false, false], status: 'on', results: [null, null], refused: 0, timeouts: 0,
-    send(seat, m) { if (!m || +m.n !== this.moves.length || +m.seat !== seat || this.status !== 'on') { this.refused++; return false; } this.moves.push(m); this.clock = null; return true; },   // n is the move's place in the list, from 0, as the real server
+    send(seat, m) { if (!m || +m.n !== this.moves.length + 1 || +m.seat !== seat || this.status !== 'on') { this.refused++; return false; } this.moves.push(m); this.clock = null; return true; },   // moves count from 1, as the real server
     poll(seat, st) {
       const w = st && st.wait;
-      if (w && +w.n === this.moves.length) {
+      if (w && +w.n === this.moves.length + 1) {
         if (!this.clock || this.clock.n !== w.n) this.clock = { n: w.n, seat: w.seat, at: Date.now(), round: w.round };
         if (this.away[w.seat] || Date.now() - this.clock.at > this.seconds * 1000) { this.moves.push({ n: w.n, round: w.round, seat: w.seat, timeout: true }); this.timeouts++; this.clock = null; }
       }

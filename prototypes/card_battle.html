@@ -750,7 +750,7 @@ function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]
 /* ---------- a live battle between two children (Marc, 29 November: "practice against each other") ----------
    The server keeps one numbered list of moves. Both iPads start the same battle (the second one turned round) and apply the same list, so both stay the same.
    A move: { n, round, seat, kind: 'card' | 'choice', value } or { n, round, seat, timeout: true } (time is up: the computer makes that one choice, from the battle's own dice).
-   n is the move's place in the list, from 0, as the server numbers it: the next move's n is the number of moves so far.
+   n counts from 1, as the server does (server 0.4, from af1815c): the next move's n is the number of moves so far + 1.
    Seats are the server's (0 invited, 1 accepted); sides are this iPad's (0 is always this child). */
 function seatOf(S,side){return (S.ord||[0,1])[0]===side?0:1;}
 function sideOf(S,seat){return (S.ord||[0,1])[seat];}
@@ -758,8 +758,8 @@ function liveStart(S){S.lv={n:0,pick:[-1,-1],q:null,qi:0,bad:0,cpu:[0,0]};return
 /* what the battle waits for now: { n, round, seat, side, kind, req, st }, or null when it is over */
 function liveWait(S){
  var L=S.lv;if(!L||S.over)return null;
- if(!L.q){var s=L.pick[S.leader]<0?S.leader:1-S.leader;return {n:L.n,round:S.round,seat:seatOf(S,s),side:s,kind:'card'};}
- var st=L.q[L.qi],req=need(S,st);return {n:L.n,round:S.round,seat:seatOf(S,req.who),side:req.who,kind:'choice',req:req,st:st};
+ if(!L.q){var s=L.pick[S.leader]<0?S.leader:1-S.leader;return {n:L.n+1,round:S.round,seat:seatOf(S,s),side:s,kind:'card'};}
+ var st=L.q[L.qi],req=need(S,st);return {n:L.n+1,round:S.round,seat:seatOf(S,req.who),side:req.who,kind:'choice',req:req,st:st};
 }
 function liveRun(S,st,ch,out){var R=run(S,st,ch);if(S.cur){S.cur.lines=S.cur.lines.concat(R.lines);}out.push({st:st,R:R});}
 /* run every step that needs nobody's choice, up to the next choice or the end of the round */
@@ -1663,7 +1663,7 @@ function ownBattle(seed){
 var LV=LIVE?{buf:{},list:[],begun:false,sent:0,asked:0,clock:null,away:[false,false],hold:false,auto:0,rounds:0,stopped:false}:null;
 function liveName(){var n=(LIVE.names||[])[1-LIVE.seat];return (n&&n.cadet)?String(n.cadet).slice(0,30):'Your classmate';}
 function liveShip(i){var n=(LIVE.names||[])[i];return (n&&n.ship)?String(n.ship).slice(0,30):'';}
-function liveHeld(){var n=0;while(LV.buf[n])n++;return n;}   /* the moves held without a gap, from move 0 */
+function liveHeld(){var n=0;while(LV.buf[n+1])n++;return n;}   /* the moves held without a gap, from move 1 */
 /* what this iPad tells the game for its next poll: how many moves it holds, and the move its battle waits for (null while it moves or is over) */
 function livePost(){if(!LV)return;var S=U.S,w=(LV.begun&&!U.anim&&!LV.hold&&S&&!S.over&&!LV.stopped)?B.liveWait(S):null;tell({gmqBattle:'state',seen:liveHeld(),wait:w?{n:w.n,round:w.round,seat:w.seat}:null});}
 function drawLive(){
@@ -1685,14 +1685,14 @@ function liveBegin(){
  U.S.start={seed:LIVE.seed||1,deck:'practice',cards_version:DATA.version||'',seats:LIVE.names||[],battle:LIVE.battle||''};
  show('ownsetup',false);LV.begun=true;U.phase='wait';
  /* moves already agreed (the game was closed, or the child came back): played again at once, without the pictures */
- var m;while(!U.S.over&&(m=LV.buf[U.S.lv.n])){B.liveApply(U.S,m);LV.list.push(m);}
+ var m;while(!U.S.over&&(m=LV.buf[U.S.lv.n+1])){B.liveApply(U.S,m);LV.list.push(m);}
  LV.rounds=U.S.log.length;
  if(U.S.over){endRound();return;}
  render();liveDrain();
 }
 function liveAnswer(a){
  if(!LV||!a)return;
- (a.moves||[]).forEach(function(m){if(m&&+m.n>=0&&!LV.buf[+m.n])LV.buf[+m.n]=m;});
+ (a.moves||[]).forEach(function(m){if(m&&+m.n>0&&!LV.buf[+m.n])LV.buf[+m.n]=m;});
  LV.clock=a.clock?{n:+a.clock.n,seat:+a.clock.seat,left:+a.clock.left_ms||0,at:Date.now()}:null;
  LV.away=a.away||[false,false];
  if(a.status==='broken'){liveStop('This battle went wrong. It does not count, and you get your battle back.','broken');return;}
@@ -1706,7 +1706,7 @@ function liveNext(){if(!LV.hold)return;clearTimeout(LV.auto);LV.hold=false;U.tra
 /* the next move from the server's list: apply it, then show each step it brings, one at a time */
 function liveDrain(){
  if(!LV||!LV.begun||LV.stopped||U.anim||LV.hold||!U.S||U.S.over){livePost();return;}
- var S=U.S,m=LV.buf[S.lv.n];
+ var S=U.S,m=LV.buf[S.lv.n+1];
  if(!m){liveTurn();return;}
  var w=B.liveWait(S),mine=w.seat===LIVE.seat,res=B.liveApply(S,m,true);
  if(!res.ok){liveStop('This battle went wrong. It does not count, and you get your battle back.','broken');return;}
@@ -1760,7 +1760,7 @@ function liveClock(){
  bar.style.display='';bar.className=c.seat===LIVE.seat?'':'theirs';bar.firstChild.style.width=(pct*100).toFixed(1)+'%';
  el('round').textContent='Round '+shownRound()+' · '+Math.ceil(left/1000)+' s';
 }
-if(LIVE){(LIVE.moves||[]).forEach(function(m){if(m&&+m.n>=0)LV.buf[+m.n]=m;});
+if(LIVE){(LIVE.moves||[]).forEach(function(m){if(m&&+m.n>0)LV.buf[+m.n]=m;});
  window.addEventListener('message',function(e){if(e.source!==window.parent||!e.data||e.data.gmqLive!=='answer')return;liveAnswer(e.data.answer);});
  setInterval(liveClock,250);}
 
