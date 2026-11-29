@@ -48,6 +48,19 @@
 **Why rows:** Marc's rule is that the picture shows the task. A child who cannot see or tap the astronaut, a crate or a door cannot play. The overlay's +23% is only on the station held sideways. The rows still give the biggest gains where the side panel was wasting room (Voltara held sideways, every place held upright).
 **A middle way, if the main thread wants the overlay's size:** rows on the station, Chronosia and Xylophora (grid maps that reach the bottom edge), and an overlay on painted rooms, whose bottoms are kept clear. It costs two layouts to keep working and testing. I would start with rows everywhere.
 
+### 3b. The painted rooms' band for the bar [Source: the main thread, 29 November: the painted rooms keep the bottom 11% of the picture clear, "the game's bar goes here"; `docs/rooms/`]
+
+- **With rows (my pick), the bar is not over the picture at all,** so the band is simply more picture. Nothing in the painted rooms needs to move.
+- **With an overlay (or the middle way on painted rooms),** the bar must fit the band. Measured on the mock-up (icons 62 px tall, 7 px padding, a 2 px border, 12 px from the bottom edge: 92 px in all):
+
+| Size | Picture height (overlay) | 11% band | Bar as mocked | Fits? | To fit |
+|---|---|---|---|---|---|
+| iPad sideways | 725 | 80 | 92 | **no** | icons 52 px tall, 6 px from the edge: 70 |
+| iPad upright | 1160 | 128 | 92 | yes | |
+| Phone | 740 | 81 | 78 | yes, just | |
+
+  So on an iPad held sideways the icons would be 52 px tall (still more than the 44 px a finger needs). The painted rooms' walk maps would not need to move.
+
 ## 4. The panels (Type, Bag, Ship, Cards, Mission, More) [Proposal]
 
 - A see-through panel (light, 93% opaque), above the bar, on the right on an iPad, the full width on a phone. Tapping its icon again, tapping the picture, or ✕ closes it. One panel at a time.
