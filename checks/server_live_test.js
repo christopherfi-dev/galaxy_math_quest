@@ -110,12 +110,22 @@ const waitFor = n => n < SCRIPT.length ? { n, round: SCRIPT[n].round, seat: SCRI
     set({ live_minutes: 0.05 }); B2 = await fresh(); await sleep(3400); x = await N({ action: 'live', battle: B2, seen: 0 }); ok(x.status === 'over' && x.ended === 'unfinished', 'a battle not over in its time ends as unfinished (to the iPad: over, so the piece says it has ended)', [x.status, x.ended]); set({});
     B2 = await fresh(); await N({ action: 'live_leave', battle: B2 }); x = await O({ action: 'live_leave', battle: B2 }); ok(x.status === 'unfinished', 'both children leave: unfinished', x);
 
+    // the piece's first number fixes the count for its battle: a piece that counts from 1 works too (ours once changed at the same moment)
+    B2 = await fresh(); await N({ action: 'live', battle: B2, seen: 0, wait: { n: 1, round: 0, seat: 0 } });
+    const m1 = await N({ action: 'live_move', battle: B2, move: { n: 1, round: 0, seat: 0, kind: 'card', value: 1 } });
+    await O({ action: 'live', battle: B2, seen: 0, wait: { n: 2, round: 0, seat: 1 } }); const m2 = await O({ action: 'live_move', battle: B2, move: { n: 2, round: 0, seat: 1, kind: 'card', value: 0 } });
+    const m2b = await O({ action: 'live_move', battle: B2, move: { n: 2, round: 0, seat: 1, kind: 'card', value: 0 } });
+    set({ live_seconds: 0.5 }); await N({ action: 'live', battle: B2, seen: 2, wait: { n: 3, round: 0, seat: 0 } }); await sleep(2800);
+    const z = await O({ action: 'live', battle: B2, seen: 0, wait: { n: 3, round: 0, seat: 0 } }); set({});
+    ok(m1.ok && m2.ok && m2b.http === 409 && z.moves.map(m => m.n).join() === '1,2,3' && z.moves[2].timeout === true && z.clock === null, 'a battle whose piece counts from 1 works too: moves 1 and 2, then a timeout numbered 3', z.moves);
+    await N({ action: 'live_leave', battle: B2 }); await O({ action: 'live_leave', battle: B2 });
+
     // ---- 5. the Desk
     const tl = await T({ action: 't_live', class: CODE }); const byStatus = s => tl.live.filter(r => r.status === s).length;
-    ok(tl.ok && tl.live.length === 8 && byStatus('over') === 3 && byStatus('disputed') === 1 && byStatus('broken') === 1 && byStatus('unfinished') === 3, 'the Desk lists every live battle, with how it ended', tl.live && tl.live.map(r => r.status));
+    ok(tl.ok && tl.live.length === 9 && byStatus('over') === 3 && byStatus('disputed') === 1 && byStatus('broken') === 1 && byStatus('unfinished') === 4, 'the Desk lists every live battle, with how it ended', tl.live && tl.live.map(r => r.status));
     const first = tl.live.find(r => r.id === BID); ok(first && first.first_names.join() === 'Nova,Orbit' && first.moves === 18 && first.timeouts === 3 && first.result.winner === 0, 'the first battle on the Desk: first names, 18 moves, 3 made by the computer, Nova won', first);
     ok(tl.live.find(r => r.status === 'broken').refund === true, 'the Desk shows that a broken battle was given back');
-    const row = (await T({ action: 't_class', class: CODE })).cadets.find(r => r.name === 'Nova'); ok(row.battles.used_live === 7 && row.battles.left === 6, 'the class view counts the live battles: 8 started, 1 given back', row.battles);
+    const row = (await T({ action: 't_class', class: CODE })).cadets.find(r => r.name === 'Nova'); ok(row.battles.used_live === 8 && row.battles.left === 5, 'the class view counts the live battles: 9 started, 1 given back', row.battles);
     await T({ action: 't_set', class: CODE, live: 'off' }); ok((await N({ action: 'room' })).live === false && (await N({ action: 'invite', to: orbit.id })).http === 403, 'the Desk can turn live battles off'); await T({ action: 't_set', class: CODE, live: 'on' });
 
     // ---- 6. five battles at once
