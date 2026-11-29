@@ -11,7 +11,7 @@ Nothing changes on your site until you type it yourself.
 You asked: "Can I get my students onto the server tomorrow? To battle?" [Source: you, 29 November]
 
 **The short answer:**
-- **Live battles between classmates need game 112.** It is being built tonight. It has the battle room at the Launch Bay and the practice deck from the start.
+- **Live battles between classmates need game 112.** It is being built tonight. It has a battle room and the practice deck from the start.
 - **Game 111 on the server has no battles for your class.** In 111 the training screen sleeps until all 15 station tasks are done. On the server, every child starts a new game (see below). So nobody could battle. [Tested: the game's code, and server 0.4.0 here]
 - **The children's class-link games do not come to the server.** The class link (GitHub Pages) and your server are two different websites. An iPad keeps a separate save for each. So on the server every child starts at the beginning of the station. Their class-link game is not touched. It is still there on the class link. [Tested]
 
@@ -204,7 +204,7 @@ If steps 1 to 8 work, the battles are ready for your class.
 | "Your game is open on another iPad." | The child logged in somewhere else. Press **Bring it here**. |
 | "not saved yet: no connection" | The school wifi dropped. The game keeps trying. Do not close the page. |
 | A live battle stops, or one child leaves | The computer flies the away child's ship. No cards are at stake: it is the practice deck. It still uses one battle each. |
-| The battle room shows no classmates | Both children must be in the Launch Bay at the same time. |
+| The battle room shows no classmates | Both children must be in the battle room at the same time. |
 | The Desk has a red line | Read the words under it. Stop and tell the main thread. |
 | Anything else | **Fall back:** the children play the class link as usual. Computer battles work there for children who finished the station. |
 
