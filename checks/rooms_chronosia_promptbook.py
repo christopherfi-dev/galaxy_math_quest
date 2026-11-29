@@ -229,7 +229,7 @@ SITTINGS = [
 ]
 
 REDO = {
-  'KB2r': ('KB2 Tower Square: try again (from CT2)', 'CT2_new_chat',
+  'KB2r': ('KB2 Tower Square: try again (from CT2). OPTIONAL: CT2 already works as it is (below its low walls, the cobbles run off both side edges, so the side ways out exist); run this only for wider side paths, and keep CT2 if anything else changes', 'CT2_new_chat',
            "Try again. Keep everything exactly the same, but take away the low stone walls and the bushes on the left and right: the "
            "cobbles run off the LEFT and RIGHT edges of the picture as two wide paths. Keep the benches at the sides, turned along the "
            "paths. Change nothing else. No text, letters or numbers.",
@@ -280,10 +280,10 @@ A("- **One Gemini chat for all of Chronosia: the new chat** where you made CT1, 
 A("- **Before each outdoor picture,** attach two pictures: the dark Docking Bay and `CT1_new_chat`. Before an inside picture, the Docking Bay only. Before a redo or an evening copy, only the picture being changed.")
 A("- **Copy one grey box at a time.** Each box is complete.")
 A("- **Download each picture on its own** with Gemini's download button (that keeps it full size), name it by its code, and zip each sitting yourself.")
-A("- **Already made and kept:** CT1 (`KD2`, the Landing Field). CT2 and CT3 are kept as the start of `KB2` and `KD3`, and each gets one redo (sitting 1).\n")
+A("- **Already made and kept:** CT1 (`KD2`, the Landing Field). CT2 is kept as `KB2` (its side ways out run along the cobbles below the low walls; its redo is optional). CT3 is kept as the start of `KD3`, which needs one redo (sitting 1).\n")
 A("## 1. What every picture must do (the outdoor rule, measured on CT1 to CT3)\n")
 A("- The sky ends about 35% to 40% down, in clear stripes. Open ground from about halfway down to the bottom. The bottom eighth plain.")
-A("- Tall things only at the sides and the back. **Nothing blocks a way out:** CT2 put low walls across both sides, and CT3 ran the river down the left side. Both closed ways out the plan needs, so every box now says so in words.")
+A("- Tall things only at the sides and the back. **Nothing blocks a way out:** CT3 ran the river down the left side, closing the way west, and CT2's low walls closed the sides of the square (the cobbles in front still reach both edges, which saved it), so every box now says so in words.")
 A("- No text, letters or numbers. Everything a child reads or counts is drawn by the game on a blank face: clock faces, dials, the arch's notches, the count stone, the boards.")
 A("- No people or animals in a screen: they are cut-outs on magenta (sitting 4), so the game can move them and change them.\n")
 A("**If a picture fails twice, stop and move on;** tell the main thread its code. A missing picture is better than a wrong one.\n")
