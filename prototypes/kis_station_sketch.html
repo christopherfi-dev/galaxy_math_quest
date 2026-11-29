@@ -1593,7 +1593,7 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
   NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
-  netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
+  netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); setTimeout(() => { try { liveResume(); } catch (e) {} }, 600); }
 function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) say(`Your Commander said yes. The name ${nm} is painted on your hull.`); }
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
 function netLogin(msg) { widget = { kind: 'login' };
@@ -5042,9 +5042,10 @@ function batPanel(note) { const left = batLeft(), half = batHalf(), hOwn = batHa
   else if (left > 0) h += `<p class="note">A battle counts when it ends. If you leave in the middle, it waits for you.</p><div class="field"><button class="btn" type="button" id="trypr">The practice deck</button>${own ? '<button class="btn" type="button" id="try">My own cards</button>' : ''}${out}</div>${own ? '' : `<p class="note">Your own cards can battle here when all 15 station tasks are done. You have ${n15} task${n15 === 1 ? '' : 's'} left.</p>`}`;      /* [v111; Marc, 29 November: "a practice one with like 20 cards ... All engine parts are standard. They have the same card[s]"] */
   else h += `<p>To get more battles, earn practice credits. 4 quarters make 1 whole credit. ${cost} ${BAT_COST > 4 ? 'give' : 'gives'} 1 battle.</p><p class="note">${batEarn()}</p>` +
     (q4 >= BAT_COST ? `<p>You have ${fmtQ(q4)} ${qWord(q4)}.</p><div class="field"><button class="btn" type="button" id="buy">Turn in ${cost} for 1 battle</button>${out}</div>` : `<p>${batNeed(q4)}</p><div class="field">${out}</div>`);
+  if (NET.on && !half) h += '<p class="story">Or battle a classmate, live, with the practice deck.</p><div class="field"><button class="btn" type="button" id="trylive">Battle a classmate</button></div>';      /* [v112] the battle room (liveRoom): only with the server */
   toy(h + `<div class="msg good" id="msg" role="status">${esc(note || '')}</div>`);
   $('leave').onclick = () => { closeToy(); say('You step back from the training screen.'); };
-  if ($('try')) $('try').onclick = () => batGo('own'); if ($('trypr')) $('trypr').onclick = () => batGo('practice');
+  if ($('try')) $('try').onclick = () => batGo('own'); if ($('trypr')) $('trypr').onclick = () => batGo('practice'); if ($('trylive')) $('trylive').onclick = () => liveRoom();
   const b = $('buy'); if (b) b.onclick = () => { if (b.dataset.sure) return batBuy(); const t = b.textContent; b.dataset.sure = '1'; b.textContent = 'Are you sure? Tap again'; setTimeout(() => { if (document.body.contains(b)) { delete b.dataset.sure; b.textContent = t; } }, 4000); }; }
 function batBuy() { if ((S.q4 || 0) < BAT_COST || batLeft() > 0 || batHalf()) return; S.q4 -= BAT_COST; const b = BAT(); b.bought = (b.bought || 0) + 1;
   S.log.push({ what: 'Practice credits turned in', skill: `${fmtQ(BAT_COST)} ${qWord(BAT_COST)} = ${BAT_COST} quarters`, result: '1 practice battle' }); save(); chime(); drawCards(); drawStatus();
@@ -5058,6 +5059,98 @@ function batGo(deck) { deck = deck === 'practice' ? 'practice' : 'own'; if (type
 function batDone(r) { r = r || {}; if (r.why === 'finished') batEnded(r); BATRUN = null; widget = null; save(); if (MUS.on) musStart();
   snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); const n = batLeft();
   say(r.why === 'finished' ? `You are back in the Launch Bay. ${batWords(n)}` : batHalf() ? 'You leave the battle. It is saved. Tap the training screen to go on with it.' : `You step back from the training screen. ${batWords(n)}`); }
+/* =====================================================================
+   THE BATTLE ROOM: a live battle with a classmate (version 112).  [Source: Marc, 29 November, decision 1: live battles go, the practice deck first; 1 minute to choose;
+   a child who leaves: the computer flies their ship; a live battle uses one battle from the same count. Decision 3: in class, "Cadet Mia (Swift Comet)".]
+   Only with the server (0.4.0 or later). The server keeps the room, the invites, the order of the moves, the clock and the count; the battle itself runs in the
+   battle thread's piece on both iPads (opts.live). The game carries the messages: wiring note section 15; checks/battle_live_server_test.js is its model.
+   The picture shows the task: the classmates fill the picture area, as ships to tap. The desk holds the words and the buttons.
+   [Proposal, the builder's picks] the room is opened from the training screen ("Battle a classmate"); polls every 2 seconds there and every second in a battle;
+   after a live battle the cadet is back in the Launch Bay, not in the room. */
+const LIVE = { on: false, sel: '', last: null, tm: 0, busy: false, key: '', bid: '', seat: 0, poll: 0, over: null, mates: {}, gone: {} };      /* gone: battles this iPad left or finished; the server keeps one open up to a minute more, and the room must not pull the child back into it */
+function liveMine(r) { return r && r.me ? r.me : null; }
+const liveWho = m => m ? esc(m.cadet) + (m.ship ? ` (${esc(m.ship)})` : '') : '';
+function liveRoom(note) { if (!NET.on) return batPanel(); if (typeof GMQBattleOwn === 'undefined' || GMQBattleOwn.isOpen()) return;
+  LIVE.on = true; LIVE.sel = ''; LIVE.key = ''; LIVE.last = null; LIVE.note = note || ''; widget = { kind: 'liveroom' };
+  toy(`<p class="eyebrow">Launch Bay · battle room</p><h3>Battle a classmate</h3><p class="q">Looking for classmates…</p><div class="field"><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
+  $('leave').onclick = liveOut; liveTick(); }
+function liveOut() { LIVE.on = false; clearTimeout(LIVE.tm); const sent = LIVE.last && LIVE.last.sent; if (sent) netCall({ action: 'invite_cancel', id: sent.id });      /* an invite left open would start a battle with nobody in the seat */
+  netCall({ action: 'room', here: false }); closeToy(); say('You step back from the training screen.'); }
+async function liveTick() { clearTimeout(LIVE.tm); if (!LIVE.on || !widget || widget.kind !== 'liveroom') { LIVE.on = false; return; }
+  const r = await netCall({ action: 'room', here: true }); if (!LIVE.on || !widget || widget.kind !== 'liveroom') return;
+  if (!r || !r.ok) { liveDraw(null, r ? (r.error || 'The battle room is not open on this server.') : 'The server did not answer. Trying again…'); if (r && r.http === 404) return; }
+  else { if (r.battle && r.battle.id && !LIVE.gone[r.battle.id]) return liveOpen(r.battle.id); liveDraw(r); }
+  LIVE.tm = setTimeout(liveTick, 2000); }
+/* the room: the classmates as ships in the picture; the words and the buttons on the desk. Drawn again only when something changes; the seconds tick in place. */
+function liveDraw(r, err) { LIVE.last = r; const mates = r ? r.here || [] : [], inv = r && r.invites && r.invites[0], sent = r && r.sent, left = r ? +r.left || 0 : 0;
+  LIVE.mates = {}; mates.forEach(m => { LIVE.mates[m.id] = m; }); if (LIVE.sel && (!LIVE.mates[LIVE.sel] || LIVE.mates[LIVE.sel].busy)) LIVE.sel = '';
+  const key = JSON.stringify([err || '', r && r.live, mates.map(m => [m.id, m.cadet, m.ship, m.busy]), inv && inv.id, sent && sent.id, r && r.answer, left, LIVE.sel]);
+  if (key === LIVE.key) { const s1 = $('liveinvs'), s2 = $('livesents'); if (s1 && inv) s1.textContent = inv.ends_in; if (s2 && sent) s2.textContent = sent.ends_in; return; }
+  LIVE.key = key; const keepMsg = $('msg') ? $('msg').textContent : '';
+  /* the grid's shape follows the picture area: the number of columns that makes the tiles biggest; the words are sized to the longest name, so every name fits its tile */
+  const n = mates.length, st = (($('stageview') || {}).parentElement || document.body).getBoundingClientRect(), PW = Math.max(200, st.width - 28), PH = Math.max(120, st.height - 72);
+  let cols = 1, best = 0; for (let c = 1; c <= Math.max(1, n); c++) { const rw = Math.ceil(Math.max(1, n) / c), k = Math.min(PW / (c * 220), PH / (rw * 120 + 20)); if (k > best + 1e-9) { best = k; cols = c; } }
+  const rows = Math.max(1, Math.ceil(n / cols)), tw = 220, th = 120, W = n ? cols * tw : 800, H = n ? rows * th + 20 : 480, bw = tw - 16, bh = th - 14;
+  const longest = Math.max(8, ...mates.map(m => Math.max(String(m.cadet).length, String(m.ship || '').length * .82))), fs = Math.min(30, (bw - 18) / (longest * .56));
+  let pic = `<svg class="picsvg" data-big="1" viewBox="0 0 ${W} ${H}" role="img" aria-label="The battle room"><rect x="0" y="0" width="${W}" height="${H}" rx="18" fill="#101a33"/>`;
+  if (!n) pic += `<text x="${W / 2}" y="${H / 2 - 14}" text-anchor="middle" font-size="30" fill="#c8d4e6">Nobody else is in the battle room yet.</text><text x="${W / 2}" y="${H / 2 + 26}" text-anchor="middle" font-size="24" fill="#8fa3c4">Classmates appear here when they open it too.</text>`;
+  mates.forEach((m, i) => { const cx = (i % cols) * tw + tw / 2, cy = 10 + Math.floor(i / cols) * th + th / 2, on = m.id === LIVE.sel, x0 = cx - bw / 2, y0 = cy - bh / 2;
+    pic += `<g data-mate="${esc(m.id)}" style="cursor:${m.busy ? 'default' : 'pointer'}"><rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" rx="14" fill="${m.busy ? '#1b2333' : on ? '#3a3216' : '#1d2b4f'}" stroke="${on ? '#f5c242' : '#3c5285'}" stroke-width="${on ? 6 : 2}"/>`
+      + `<path d="M${x0 + 14} ${y0 + 22} l22 -9 l-6 9 l6 9 z" fill="${m.busy ? '#5a6478' : '#7cc4ff'}"/>`
+      + (m.busy ? `<text x="${x0 + bw - 12}" y="${y0 + 26}" text-anchor="end" font-size="17" fill="#9aa4b6">in a battle</text>` : '')
+      + `<text x="${cx}" y="${cy + (m.ship ? fs * .55 : fs * .95)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="${m.busy ? '#7d879a' : '#ffffff'}">${esc(m.cadet)}</text>`
+      + (m.ship ? `<text x="${cx}" y="${cy + fs * 1.6}" text-anchor="middle" font-size="${(fs * .82).toFixed(1)}" fill="${m.busy ? '#6b7486' : '#ffd88a'}">${esc(m.ship)}</text>` : '') + `</g>`; });
+  pic += `</svg>`;
+  let h = `<p class="eyebrow">Launch Bay · battle room</p><h3>Battle a classmate</h3>${pic}<p class="story">A live battle with the practice deck: the same 20 cards for both of you. Each of you has 1 minute to choose. If one of you leaves, the computer flies that ship.</p>`;
+  if (err) h += `<p class="q">${esc(err)}</p>`;
+  else if (r.live === false) h += `<p class="q">Live battles are off today. Your Commander can turn them on.</p>`;
+  else {
+    h += `<p class="q">${left > 0 ? batWords(left).replace('practice battle', 'battle') : 'You have no battles left.'}</p>`;
+    if (left <= 0 && r.next) h += `<p class="note">${esc(r.next)}</p>`;
+    if (inv) h += `<p><b>${liveWho(inv.from)} invites you to a practice battle.</b> <span class="note">(<span id="liveinvs">${inv.ends_in}</span> seconds)</span></p><div class="field"><button class="btn" type="button" id="liveyes">Yes</button><button class="btn quiet" type="button" id="liveno">No thanks</button></div>`;
+    if (sent) h += `<p>You invited ${liveWho(sent.to)}. Waiting for an answer… <span class="note">(<span id="livesents">${sent.ends_in}</span> seconds)</span></p><div class="field"><button class="btn quiet" type="button" id="livecancel">Take back the invite</button></div>`;
+    else if (r.answer) h += `<p>${esc(r.answer)}</p>`;
+    if (!sent && !inv && left > 0 && n) h += LIVE.sel ? `<p>Invite ${liveWho(LIVE.mates[LIVE.sel])} to a practice battle?</p><div class="field"><button class="btn" type="button" id="liveinv">Invite</button></div>` : `<p class="note">Tap a classmate in the picture to choose them.</p>`;
+  }
+  toy(h + `<div class="field"><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status">${esc(LIVE.note || keepMsg)}</div>`); LIVE.note = '';
+  $('leave').onclick = liveOut;
+  document.querySelectorAll('#stageview [data-mate], #toy [data-mate]').forEach(g => g.addEventListener('click', () => { const m = LIVE.mates[g.dataset.mate]; if (!m) return;
+    if (m.busy) { $('msg').textContent = `${m.cadet} is in a battle now.`; return; } LIVE.sel = m.id; liveDraw(LIVE.last); }));
+  const act = async (id, body, then) => { const b = $(id); if (!b) return; b.onclick = async () => { if (LIVE.busy) return; LIVE.busy = true; b.disabled = true;
+    const a = await netCall(body); LIVE.busy = false; if (!LIVE.on) return; if (!a || !a.ok) { LIVE.key = ''; LIVE.note = a ? a.error || 'That did not work.' : 'The server did not answer. Try again.'; return liveTick(); } then(a); }; };
+  act('liveinv', { action: 'invite', to: LIVE.sel }, () => { LIVE.sel = ''; liveTick(); });
+  act('livecancel', { action: 'invite_cancel', id: sent && sent.id }, () => { LIVE.note = 'You take back the invite.'; liveTick(); });
+  act('liveno', { action: 'invite_answer', id: inv && inv.id, yes: false }, () => { LIVE.note = 'You said no thanks.'; liveTick(); });
+  act('liveyes', { action: 'invite_answer', id: inv && inv.id, yes: true }, a => { if (a.battle && a.battle.id) liveOpen(a.battle.id); else liveTick(); }); }
+/* the battle: the piece in live mode. Each second: post `live` with the piece's state, and hand the answer back to it as it is. */
+async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeof GMQBattleOwn === 'undefined' || GMQBattleOwn.isOpen()) return;
+  const a = await netCall({ action: 'live', battle: bid, seen: 0, wait: null });
+  if (!a || !a.ok) { closeToy(); return say(a ? a.error || 'That battle cannot open.' : 'The server did not answer. Tap the training screen to try again.'); }
+  if (a.status !== 'on') { closeToy(); return say('That battle has ended.'); }
+  LIVE.bid = bid; LIVE.seat = a.seat; LIVE.over = null; LIVE.foe = (a.names || [])[1 - a.seat] || {};
+  closeToy(); readOk(true); try { $('cmd').blur(); } catch (e) {} kbHide(); musStop(); widget = { kind: 'cardbattle', live: bid }; save();
+  GMQBattleOwn.open({
+    send: async m => { const x = await netCall({ action: 'live_move', battle: bid, move: m }); if (x && x.moves && GMQBattleOwn.isOpen()) GMQBattleOwn.receive(x); },
+    leave: () => { LIVE.gone[bid] = 1; netCall({ action: 'live_leave', battle: bid }); },
+    over: r => { if (LIVE.over) return; LIVE.over = r; LIVE.gone[bid] = 1; netCall({ action: 'live_end', battle: bid, result: { winner: r.winner, rounds: r.rounds, rec: r.record } });
+      const n = +r.rounds || 0; S.log.push({ what: 'Practice battle', skill: `A live battle with the practice deck, against ${LIVE.foe.cadet || 'a classmate'}`, result: `${r.result === 'won' ? 'won' : r.result === 'lost' ? 'lost' : 'nobody won'}, ${n} round${n === 1 ? '' : 's'}` }); save(); }
+  }, { live: { battle: bid, seat: a.seat, seed: a.seed, deck: a.deck, cards_version: a.cards_version, names: a.names, seconds: a.seconds, moves: a.moves }, back: 'Back to the Launch Bay' }, liveDone);
+  GMQBattleOwn.receive(a); LIVE.poll = setInterval(livePoll, 1000); }
+let livePolling = false;
+async function livePoll() { if (livePolling) return; if (!GMQBattleOwn.isOpen()) { clearInterval(LIVE.poll); return; } livePolling = true;
+  try { const st = GMQBattleOwn.liveState(), a = await netCall({ action: 'live', battle: LIVE.bid, seen: st.seen, wait: st.wait }); if (a && a.ok && GMQBattleOwn.isOpen()) GMQBattleOwn.receive(a); } finally { livePolling = false; } }
+function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE.gone[LIVE.bid] = 1; widget = null; save(); if (MUS.on) musStart(); snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); netPush(true);
+  const who = LIVE.foe && LIVE.foe.cadet ? LIVE.foe.cadet : 'your classmate';
+  say(r.why === 'finished' ? `You are back in the Launch Bay. ${r.result === 'won' ? `You won the battle with ${who}!` : r.result === 'lost' ? `${who} won this battle. Well flown.` : `Nobody won the battle with ${who}.`}`
+    : r.why === 'reload' ? 'Your iPad and your classmate\'s hold different cards. Please close the game and open it again. This battle does not count.'
+    : r.why === 'broken' ? 'The battle went out of step. It does not count, and you both get your battle back.'
+    : `You leave the battle. The computer flies your ship against ${who}.`); }
+/* after a reload in the middle of a live battle: the room's answer says so, and the child goes back to it with one tap */
+async function liveResume() { if (!NET.on || typeof GMQBattleOwn === 'undefined') return; const r = await netCall({ action: 'room', here: false });
+  if (!r || !r.ok || !r.battle || !r.battle.id || widget || GMQBattleOwn.isOpen()) return; const bid = r.battle.id; widget = { kind: 'liveback' };
+  toy(`<p class="eyebrow">Launch Bay · battle room</p><h3>Your live battle is still going.</h3><p class="q">Go back to it. While you were away, the computer flew your ship.</p><div class="field"><button class="btn" type="button" id="try">Back to my battle</button><button class="btn quiet" type="button" id="leave">Leave it</button></div><div class="msg" id="msg" role="status"></div>`);
+  $('try').onclick = () => { widget = null; liveOpen(bid); };
+  $('leave').onclick = () => { netCall({ action: 'live_leave', battle: bid }); closeToy(); say('You leave the battle. The computer flies your ship.'); }; }
 /* the game's keys do nothing under the battle (the battle's own keys are in its frame) */
 document.addEventListener('keydown', e => { if (widget && widget.kind === 'cardbattle') { e.preventDefault(); e.stopPropagation(); } }, true);
 
