@@ -34,3 +34,13 @@ Doubles (not saved again): IMG_7917 = CW3-R (already saved), IMG_7929 = IMG_7920
 | C8 | the birthday hunt props: the two star-map halves (torn edges, blank label boxes), two open notebooks (blank lines), the beeper with a blank tag, the recorder, a blank card, three presents | kept; nothing written |
 
 **Still missing:** C9 (Gemini's next turn); CW2-R at full size; a redo of CW6-F (her head drops 10%: a crouch). CW4-R (a 4% bob) waits for the painted rooms thread's call.
+
+## The last three (Marc, 30 November, evening)
+
+| File | Verdict (main thread) |
+|---|---|
+| (IMG_7939) | a double of CW8-B; not saved again |
+| CW6-F (redo) | cadet 6 towards you: PASSES now (helmet 826 to 828 above the feet in all four steps: no crouch). Replaces the first CW6-F. |
+| C9_small | Mop's charging cable, a light switch up and down, the duty wheel (blank slices, one pointer), the open floor-hatch lid: content right, but **512 × 288 only**: download again at full size |
+
+**Still missing:** CW2-R at full size (cadet 2 walking to the side); C9 at full size.
