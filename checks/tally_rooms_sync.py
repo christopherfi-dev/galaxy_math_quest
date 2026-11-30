@@ -29,7 +29,7 @@ rep("  function showThing(k) {\n", "  function showThing(k) {\n    if (HOST && H
 rep("  function showSpot(id) {\n", "  function showSpot(id) {\n    if (HOST && HOST.spot && HOST.spot(id, S)) return;\n")
 rep("      say({ square:", "      if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else say({ square:")
 # exits: the game may hold a door shut (sealed doors)
-rep("          if (sp.exit && sp.door) {", "          if (sp.exit && HOST && HOST.shut && HOST.shut(sp.id, S)) { showSpot(sp.id); return; }\n          if (sp.exit && sp.door) {")
+rep("          var shut = sp.sealed && !(S.lit && S.doorsOpen);", "          var shut = (sp.sealed && !(S.lit && S.doorsOpen)) || !!(sp.exit && HOST && HOST.shut && HOST.shut(sp.id, S));   // [HOST] the game may hold a way shut too")
 rep("  function walkTo(x, y, then) {\n", "  function walkTo(x, y, then) {\n    if (HOST && HOST.walk) HOST.walk();\n")
 # tick: paused while the game shows another place
 rep("  function tick(now) {\n", "  function tick(now) {\n    if (HOST && HOST.paused && HOST.paused()) { last = 0; requestAnimationFrame(tick); return; }\n")
