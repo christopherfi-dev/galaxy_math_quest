@@ -5,7 +5,10 @@ import sys, numpy as np
 from PIL import Image, ImageFilter, ImageDraw
 D='proposals/pictures_chronosia_painted_2026-11-29/'
 im=Image.open(D+'KX8.webp').convert('RGB'); a=np.asarray(im).astype(int); r,g,b=a[...,0],a[...,1],a[...,2]
-H,W=r.shape; fg=~((r>150)&(b>150)&(g<150))
+H,W=r.shape
+k=max(4,min(W,H)//60); corners=np.concatenate([a[:k,:k].reshape(-1,3),a[:k,-k:].reshape(-1,3),a[-k:,:k].reshape(-1,3),a[-k:,-k:].reshape(-1,3)])
+key=np.median(corners,0); print('key colour (from the corners):',tuple(int(v) for v in key))   # magenta, hot pink or any flat colour
+fg=np.sqrt(((a-key)**2).sum(-1))>95
 out={}
 for names,(y0,y1) in [(['pine','birch','twisted','weeping','pinkbush'],(0,.6)),(['berry','reeds','flowers','boulder','rocks','log'],(.6,1))]:
     cols=fg[int(H*y0):int(H*y1)].sum(0)>6; runs=[]; x=0
@@ -32,7 +35,7 @@ if KNOT:
 def despill(c):   # the magenta tint along a cut edge only (within 4 px of the clear part), so purple flowers keep their colour
     ca=np.asarray(c).astype(int).copy(); al=Image.fromarray(ca[...,3].astype('uint8'))
     edge=np.asarray(al.point(lambda v: 255 if v>250 else 0).filter(ImageFilter.MinFilter(9)))<128
-    R,G,B=ca[...,0],ca[...,1],ca[...,2]; spill=edge&(R>G+40)&(B>G+40)
+    R,G,B=ca[...,0],ca[...,1],ca[...,2]; spill=edge&(R>G+40)&(B>G+40)   # the key's tint along the edge (pinkish keys)
     m=np.minimum(R,B); ca[...,0]=np.where(spill,np.minimum(R,G+30),R); ca[...,2]=np.where(spill,np.minimum(B,G+30),B)
     ca[...,3]=np.where(spill&(ca[...,3]<200),ca[...,3]//2,ca[...,3])
     return Image.fromarray(ca.astype('uint8'))

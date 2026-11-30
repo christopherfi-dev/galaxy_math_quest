@@ -98,3 +98,74 @@ Measured on a computer with its processor slowed four times (a rough stand-in fo
 - `python3 -I checks/rooms_walkcycle_measure.py --selftest`: **PASS**.
 - `node checks/rooms_test.js` and `node checks/rooms_dress_test.js`: see the report to the main thread.
 - **Not done:** looking at it on a real iPad; a screen recording (the strips stand in for one).
+
+---
+
+## 8. CW1 came back: it passes (30 November)
+
+**Marc ran the box** [Source: the main thread, commit adfc2c6]. The picture is `proposals/pictures_chronosia_painted_2026-11-29/CW1.webp`.
+- **Gemini used hot pink (254, 2, 120), not magenta.** The measure tool now takes the key colour from the picture's corners, whatever its hue. So does the KX8 cut (`checks/rooms_kx8_cut.py`).
+- **Measured** (`python3 -I checks/rooms_walkcycle_measure.py CW1.webp`): PASS.
+  - **4 frames.**
+  - **Heights:** 1011 to 1026 px (1.5% apart).
+  - **Feet line:** within 13 px (1.3%).
+  - **Helmet:** 378 to 379 px wide, and 802 to 814 px above the feet.
+  - **Colours:** the same (0.7 levels apart).
+  - **Legs:** they differ 0.72 to 1.09 from frame to frame.
+  - Strip: `CW1_measured_strip.webp`.
+- **One thing the measure missed, found by eye:** lined up by their outer box, the bodies shifted sideways by up to 22 px between frames, because the legs reach out differently. `checks/rooms_cw_frames.py` now lines the frames up by the helmet instead. It writes `docs/rooms/img/cadet_walk_1..4` (250 × 440, about 30 KB each as WebP).
+
+**On the test page now** (both worlds):
+- **Walking left or right:** the drawn steps play, four frames for two steps, with no new picture to load mid-walk. Walking left is the same four frames mirrored.
+- **Standing side-on:** frame 2 (feet together), breathing.
+- **Front and back:** still the cut-out legs.
+- **The switch has three states:** drawn steps / cut-out legs / plain.
+- **Reduce Motion:** one still picture.
+- **The check** (`checks/rooms_alive_test.js`, ALL PASSED three runs in a row) sees all four frames while walking right, and the mirror while walking left. It still sees the cut-out legs in the second state.
+- **Strip:** `cadet_drawn_steps_strip.webp` (walking right, walking left, walking towards you).
+
+**A mismatch to know about:** CW1's cadet has an aerial on the helmet, and the test page's front and back views do not. So the helmet changes when the cadet turns. This goes away when all of one cadet's pictures come from that cadet's own four-view sheet (below).
+
+## 9. The full set: cost and boxes
+
+**One cadet first** (the one Marc picks from CV1 to CV8). Attach that cadet's four-view sheet (`CVn`) to every box, so the suit, helmet and hair match the standing views.
+
+| Picture | What | Box |
+|---|---|---|
+| CWn-R | walking right, 4 steps (left = mirror) | box A |
+| CWn-F | walking towards you, 4 steps | box B |
+| CWn-B | walking away, 4 steps | box C |
+
+**Box A** (attach `CVn`; save as `CWn-R.png`):
+```
+In the same drawing style as the attached picture, on a plain, flat, bright magenta background, draw the same child space cadet from the attached picture walking to the RIGHT, seen exactly from the side, four times in a row, as the four steps of one walk: first, the left foot forward with its heel down; second, the left foot flat under the body and the right knee lifted; third, the right foot forward with its heel down; fourth, the right foot flat under the body and the left knee lifted. The arms swing the opposite way to the legs. Exactly the same child, suit, helmet and size in all four, with the feet on the same line, spread out and not touching. No shadows on the background. No text, letters or numbers.
+```
+**Box B** (attach `CVn`; save as `CWn-F.png`):
+```
+In the same drawing style as the attached picture, on a plain, flat, bright magenta background, draw the same child space cadet from the attached picture walking straight TOWARDS the viewer, seen exactly from the front, four times in a row, as the four steps of one walk: first, the left foot forward and lower in the picture; second, both feet side by side, the right knee lifted a little; third, the right foot forward and lower in the picture; fourth, both feet side by side, the left knee lifted a little. The arms swing the opposite way to the legs. Exactly the same child, suit, helmet and size in all four, with the feet on the same line, spread out and not touching. No shadows on the background. No text, letters or numbers.
+```
+**Box C** (attach `CVn`; save as `CWn-B.png`):
+```
+In the same drawing style as the attached picture, on a plain, flat, bright magenta background, draw the same child space cadet from the attached picture walking straight AWAY from the viewer, seen exactly from behind, four times in a row, as the four steps of one walk: first, the left foot back and lower in the picture; second, both feet side by side, the right heel lifted; third, the right foot back and lower in the picture; fourth, both feet side by side, the left heel lifted. The arms swing the opposite way to the legs. The helmet's stripes show from behind. Exactly the same child, suit, helmet and size in all four, with the feet on the same line, spread out and not touching. No shadows on the background. No text, letters or numbers.
+```
+*If Gemini uses hot pink or another flat colour, that is fine: the tools sample it from the corners.*
+
+**The cost:**
+
+| | One cadet | All eight |
+|---|---|---|
+| Pictures in Gemini | 3 | 24 (left is a mirror of right) |
+| Time | about 6 minutes | about 50 minutes, one cadet at a time |
+| My checks | `rooms_walkcycle_measure.py` on each, then `rooms_cw_frames.py` | the same, about 1 minute each |
+| Files in the game | 12 frames, about 360 KB | 96 frames, but each child's iPad loads only its own cadet's 12 |
+
+**What could still fail:**
+- **The front and back walks are harder for Gemini than the side.** The feet move up and down the picture, not across it, so "the same feet line" means something different. My measure allows that: it checks the lowest pixel and the helmet height.
+  - If box B or C fails twice, keep the cut-out legs for the front and back views; they read well there.
+  - The side view is where the cut-out looked worst, and that one now passes.
+- **The mirror:** it is safe for this suit. Check each cadet's side view for anything one-sided, such as a name patch or a side parting showing through the glass.
+
+**Picks:**
+- Make one cadet's three first, and play it here.
+- Then the other seven.
+- Box A alone is worth making for all eight even if B and C fail: 8 pictures.

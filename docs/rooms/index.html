@@ -37,6 +37,7 @@ body { display: flex; flex-direction: column; overflow: hidden; -webkit-tap-high
 .spr .cad .legA { clip-path: inset(58% 50% 0 0); transform-origin: 50% 62%; }
 .spr .cad .legB { clip-path: inset(58% 0 0 50%); transform-origin: 50% 62%; }
 .spr .cad .legS { clip-path: inset(58% 0 0 0); transform-origin: 50% 62%; display: none; }
+.spr .cad .wf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .puff { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,188,140,.55), rgba(214,188,140,0)); will-change: transform, opacity; }
 .shadow { position: absolute; pointer-events: none; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0,0,0,.45), rgba(0,0,0,0)); }
@@ -645,11 +646,19 @@ var GMQRooms = (function () {
     var sh = document.createElement('div'); sh.className = 'shadow'; d._shadow = sh;
     return d;
   }
+  // Drawn steps for the side views [Marc's CW1, 30 November; checks/rooms_cw_frames.py]: four frames walking right, lined up on
+  // the feet and the helmet. Walking left is the same four, mirrored. Standing side-on shows frame 2 (feet together).
+  var WALK = { right: ['cadet_walk_1', 'cadet_walk_2', 'cadet_walk_3', 'cadet_walk_4'], ratio: 250 / 440, stand: 1 };
   function makeCadet(name, ratio, side) {   // the same cut-out, three times: the body over two legs
     var d = document.createElement('div'); d.className = 'spr';
     var c = document.createElement('div'); c.className = 'cad';
+    if (side) {   // the drawn steps, all four loaded at once and shown one at a time (no new picture to decode mid-walk)
+      d._wf = WALK.right.map(function (n, i) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(n); im.draggable = false; im.className = 'wf'; im.style.display = i === WALK.stand ? '' : 'none'; c.appendChild(im); return im; });
+      d._wfOn = WALK.stand; d._ratioDrawn = WALK.ratio; d._ratioCut = ratio;
+    }
     var parts = side ? ['legS', 'body'] : ['legA', 'legB', 'body'];
     parts.forEach(function (k) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(name); im.draggable = false; im.className = k; if (k === 'legS') im.style.display = 'block'; c.appendChild(im); c['_' + k] = im; });
+    if (side) { c._legS.style.display = 'none'; c._body.style.display = 'none'; }   // the drawn steps are the default; the cut-out is the fallback
     d.appendChild(c); d._img = c; d._cad = c; d._side = side; d._ratio = ratio;
     var sh = document.createElement('div'); sh.className = 'shadow'; d._shadow = sh;
     return d;
@@ -658,12 +667,26 @@ var GMQRooms = (function () {
   // Walking: a bob and a small lean in time with the steps; front and back views lift each leg in turn; side views swing the
   // legs from the hip and lean into the walk; dust puffs at each footfall on outdoor ground (rooms with dust:). Standing:
   // breathing (a 1% rise and fall), and now and then a look to one side and back. Reduce Motion (or the switch): the plain glide.
-  var ALIVE = { on: true, reduce: false, idle: 0, look: null, lookNext: 6, puffs: [], lastStep: 0 };
+  var ALIVE = { on: true, mode: 'drawn', reduce: false, idle: 0, look: null, lookNext: 6, puffs: [], lastStep: 0 };   // mode: drawn (CW1 frames), cut (one picture in parts), plain
   try { ALIVE.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var STEP = 0.42;   // one step is 0.42 of the cadet's height in walked distance
   function cadetPose(d, h, phase, walking, t) {
     var c = d._cad, s = Math.sin(phase * Math.PI), lift = h * 0.035;
     var plain = !ALIVE.on || ALIVE.reduce;
+    if (d._wf) {   // a side view: drawn steps, or the cut-out
+      var drawn = ALIVE.mode === 'drawn';
+      d._ratio = drawn ? d._ratioDrawn : d._ratioCut;
+      d._wf.forEach(function (im) { if (!drawn) im.style.display = 'none'; });
+      c._legS.style.display = drawn ? 'none' : 'block'; c._body.style.display = drawn ? 'none' : '';
+      if (drawn) {
+        var mir = d._face === 'left' ? 'scaleX(-1) ' : '';
+        var idx = (walking && !plain) ? Math.floor(phase * 2) % 4 : WALK.stand;   // four frames for two steps
+        if (idx !== d._wfOn || d._wf[idx].style.display === 'none') { d._wf.forEach(function (im, i) { im.style.display = i === idx ? '' : 'none'; }); d._wfOn = idx; }
+        var br = (plain || walking) ? 0 : Math.sin(t * 1.8) * 0.006;
+        c.style.transform = mir + (br ? 'scaleY(' + (1 + br).toFixed(4) + ')' : '');
+        return;
+      }
+    }
     if (plain || !walking) {
       var br = (plain || walking) ? 0 : Math.sin(t * 1.8) * 0.006;     // breathing: about one breath in 3.5 seconds
       c.style.transform = br ? 'scaleY(' + (1 + br).toFixed(4) + ')' : '';
@@ -941,7 +964,8 @@ var GMQRooms = (function () {
     ['front', 'back', 'left', 'right'].forEach(function (f) {
       var on = f === shown;
       cadet[f].style.display = cadet[f]._shadow.style.display = on ? '' : 'none';
-      if (on) { var h = depthH(R, S.y); cadet[f]._face = f; placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob : 0);
+      if (on) { var h = depthH(R, S.y); cadet[f]._face = f; if (cadet[f]._wf) cadet[f]._ratio = ALIVE.mode === 'drawn' ? cadet[f]._ratioDrawn : cadet[f]._ratioCut;
+        placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob * (cadet[f]._wf && ALIVE.mode === 'drawn' ? 0.4 : 1) : 0);
         cadetPose(cadet[f], h, walk ? walk.dist / (STEP * h) : 0, !!walk, performance.now() / 1000); }
     });
     if (S.robotRoom === S.room) {
@@ -1244,8 +1268,10 @@ var GMQRooms = (function () {
       drawDressBtns();
     }
     var aB = document.getElementById('aliveBtn');
-    var drawAlive = function () { aB.classList.toggle('on', ALIVE.on); aB.textContent = 'Cadet: ' + (ALIVE.on ? (ALIVE.reduce ? 'alive (Reduce Motion is on: plain)' : 'alive') : 'plain (as before)'); };
-    aB.addEventListener('click', function () { ALIVE.on = !ALIVE.on; ALIVE.look = null; drawAlive(); });
+    var drawAlive = function () { aB.classList.toggle('on', ALIVE.on); aB.textContent = 'Cadet: ' + (!ALIVE.on ? 'plain (as before)' : (ALIVE.mode === 'drawn' ? 'drawn steps (side), cut-out legs (front, back)' : 'cut-out legs') + (ALIVE.reduce ? ' (Reduce Motion is on: plain)' : '')); };
+    aB.addEventListener('click', function () {   // drawn -> cut -> plain -> drawn
+      if (ALIVE.on && ALIVE.mode === 'drawn') ALIVE.mode = 'cut'; else if (ALIVE.on) { ALIVE.on = false; ALIVE.mode = 'drawn'; } else ALIVE.on = true;
+      ALIVE.look = null; drawAlive(); });
     drawAlive();
     if (WORLD !== 'chrono') document.getElementById('tests').appendChild(aB.parentNode);
     if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: Marc\'s painted screens (KN1, KD1, KD2, KD3, KD4, KC4, KB2, KN2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KN1 (the Rapids) and KD1 (the Still Pool), west of KD2 (the Landing Field), KD3 (the Cave Mouth, east of it), all four as on the board, and KB2 (Tower Square), with the outdoor size rule and the moving sky. <b>New (30 November):</b> the trees, bushes, rocks and flowers standing in front of the painted ones are cut from <b>Marc\'s KX8 sheet</b>: each screen gets its own set, so no two look alike, and a few sway. Switch them off below to compare. East of the Cave Mouth is the Ring of Stones (KD4); its ford crosses to the Portal Terrace (KC4), as on the board. <b>For this test only:</b> the Portal Terrace\'s back path leads to Tower Square, and the square\'s left path to Tick Lane (KN2); on Chronosia, the Council Hall and the Hollow Tree lie between. The great clock\'s hands are drawn by the game. '; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else

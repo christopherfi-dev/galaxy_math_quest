@@ -14,7 +14,8 @@ const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICo
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find(k => c[k].style.display !== 'none'), d = c[f]._cad;
-  return { face: f, a: d._legA ? d._legA.style.transform : null, b: d._legB ? d._legB.style.transform : null, s: d._legS ? d._legS.style.transform : null, all: d.style.transform }; };
+  const wf = c[f]._wf ? c[f]._wf.findIndex(im => im.style.display !== 'none') : null;
+  return { face: f, a: d._legA ? d._legA.style.transform : null, b: d._legB ? d._legB.style.transform : null, s: d._legS && d._legS.style.display !== 'none' ? d._legS.style.transform : null, wf, all: d.style.transform }; };
 
 (async () => {
   await new Promise(r => server.listen(0, r));
@@ -29,8 +30,8 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     const tgtX = st.x + 500, tgtY = st.y;
     await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [tgtX, tgtY]);
     const seen = new Set(); let face = '';
-    for (let i = 0; i < 10; i++) { await p.waitForTimeout(60); const l = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()'); face = l.face; seen.add(l.s || (l.a + '|' + l.b)); }
-    ok(face === 'right' && seen.size >= 4, `${world}: walking right, the side view's legs swing (${seen.size} different poses in 10 samples)`);
+    for (let i = 0; i < 12; i++) { await p.waitForTimeout(60); const l = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()'); face = l.face; seen.add('f' + l.wf); }
+    ok(face === 'right' && seen.size === 4, `${world}: walking right, the drawn steps play: all four frames seen in 12 samples (${[...seen].join(',')})`);
     await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
     const end = await p.evaluate(() => [GMQRooms.state.x, GMQRooms.state.y]);
     const want = [tgtX, tgtY];
@@ -47,6 +48,12 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     await p.waitForTimeout(200);
     const still = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()');
     ok(!still.a && !still.b && !still.s && (!still.all || /scaleY/.test(still.all)), `${world}: standing, the legs are still (only breathing: "${still.all}")`);
+    // walking left: the same frames, mirrored
+    await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [tgtX - 400, tgtY - 160]); await p.waitForTimeout(300);
+    const lf = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()');
+    ok(lf.face === 'left' && lf.wf !== null && /scaleX\(-1\)/.test(lf.all), `${world}: walking left plays the same drawn steps, mirrored ("${lf.all}")`);
+    await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
+    await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [tgtX, tgtY - 160]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
     // idle look: force the timer, check the saved face does not change
     const look = await p.evaluate(async () => { const A = GMQRooms.ALIVE, f0 = GMQRooms.state.face; A.idle = 0; A.lookNext = 0.2; await new Promise(r => setTimeout(r, 400));
       const during = A.look; return { f0, during, f1: GMQRooms.state.face }; });
@@ -57,10 +64,14 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     // the cadet takes no taps
     const pe = await p.evaluate(() => Object.values(GMQRooms.cadetEl()).every(d => getComputedStyle(d).pointerEvents === 'none'));
     ok(pe, `${world}: the cadet takes no taps (a tap goes to what is behind it)`);
-    // the switch
+    // the switch: drawn steps -> cut-out legs -> plain -> drawn steps
+    await p.click('#aliveBtn'); await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [st.x, st.y - 160]); await p.waitForTimeout(150);   // 500 to the left: a side view
+    const cutSeen = new Set(); for (let i = 0; i < 8; i++) { await p.waitForTimeout(50); const l = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()'); cutSeen.add(l.s); }
+    ok([...cutSeen].filter(Boolean).length >= 3, `${world}: the switch's second state: the cut-out legs swing (${cutSeen.size} poses)`);
+    await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
     await p.click('#aliveBtn'); await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [st.x, st.y]); await p.waitForTimeout(250);
     const plain = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()');
-    ok(!plain.a && !plain.b && !plain.s, `${world}: the switch gives the plain glide`);
+    ok(!plain.a && !plain.b && !plain.s && (plain.wf === null || plain.wf === 1), `${world}: the third state gives the plain glide (one still picture)`);
     await p.click('#aliveBtn'); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
     await p.close();
   }
@@ -81,7 +92,7 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     await p.evaluate(() => GMQRooms.walkTo(1500, 880)); await p.waitForTimeout(400);
     const l = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()');
     const n = await p.evaluate(() => document.querySelectorAll('.puff').length);
-    ok(!l.s && !l.a && !l.b && !l.all && n === 0, 'Reduce Motion: the plain glide, no dust, no breathing');
+    ok(!l.s && !l.a && !l.b && (!l.all || l.all === 'scaleX(-1) ') && (l.wf === null || l.wf === 1) && n === 0, 'Reduce Motion: the plain glide (one still picture), no dust, no breathing');
     await p.close();
   }
   // pictures and a frame strip
@@ -106,7 +117,7 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
       for (const x of [1600, 400, 1500, 500]) { await p.evaluate(x => GMQRooms.walkTo(x, 880), x); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 30000 }); }
       return p.evaluate(() => { const w = GMQRooms.workTimes.slice().sort((a, c) => a - c), f = GMQRooms.frameTimes.slice().sort((a, c) => a - c);
         return { n: f.length, wMed: w[w.length >> 1], w95: w[Math.floor(w.length * .95)], f95: f[Math.floor(f.length * .95)] }; }); };
-    const on = await run(); await p.click('#aliveBtn'); const off = await run();
+    const on = await run(); await p.click('#aliveBtn'); await p.click('#aliveBtn'); const off = await run();
     console.log(`\nMEASURES (Chromium on Linux, CPU slowed 4x; not an iPad): the page's work per frame while walking, alive median ${on.wMed.toFixed(2)} ms, 95th ${on.w95.toFixed(2)} ms, frames 95th ${on.f95.toFixed(1)} ms; plain median ${off.wMed.toFixed(2)} ms, 95th ${off.w95.toFixed(2)} ms, frames 95th ${off.f95.toFixed(1)} ms.`);
     ok(on.f95 < 20, 'alive: frames stay at 60 a second on the slowed CPU');
     await p.close();

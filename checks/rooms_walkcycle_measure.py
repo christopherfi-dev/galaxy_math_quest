@@ -2,7 +2,7 @@
 Run from the repo root:  python3 -I checks/rooms_walkcycle_measure.py SHEET.png [OUTDIR]
        or, to prove the script itself:  python3 -I checks/rooms_walkcycle_measure.py --selftest [OUTDIR]
 
-The sheet: ONE cadet walking to the right in 4 steps, on flat magenta (the box in
+The sheet: ONE cadet walking to the right in 4 steps, on a flat key colour (magenta, hot pink or any other: it is sampled from the corners) (the box in
 proposals/GMQ_Painted_Rooms_Cadet_Alive_v1_2026-11-30.md, section 3). It cuts each frame out by the magenta, then measures what a walk cycle
 needs, so the frames can be played in place without the cadet jumping:
   - 4 frames found, in a row;
@@ -15,15 +15,24 @@ It writes the frames, cut out and lined up on their feet, as PNGs and a strip, a
 import sys, os
 from PIL import Image, ImageChops, ImageDraw, ImageStat
 
+def key_colour(im):
+    """The background colour, sampled from the four corners (Gemini gives magenta, or hot pink, or another flat colour)."""
+    import numpy as np
+    a = np.asarray(im.convert('RGB')).astype(int); H, W = a.shape[:2]; k = max(4, min(W, H) // 60)
+    c = np.concatenate([a[:k, :k].reshape(-1, 3), a[:k, -k:].reshape(-1, 3), a[-k:, :k].reshape(-1, 3), a[-k:, -k:].reshape(-1, 3)])
+    return tuple(int(v) for v in np.median(c, 0))
+
+def key_mask(im, tol=95):
+    """255 where the picture is NOT the key colour (or a soft fringe of it), 0 where it is."""
+    import numpy as np
+    a = np.asarray(im.convert('RGB')).astype(int); key = np.array(key_colour(im))
+    d = np.sqrt(((a - key) ** 2).sum(-1))
+    return Image.fromarray(np.where(d > tol, 255, 0).astype('uint8')), tuple(key)
+
 def cut(sheet):
     im = sheet.convert('RGB'); W, H = im.size
-    px = im.load()
-    # magenta: red and blue high, green low
-    mask = Image.new('L', (W, H), 0); m = mask.load()
-    for y in range(H):
-        for x in range(W):
-            r, g, b = px[x, y]
-            m[x, y] = 0 if (r > 170 and b > 150 and g < 110) else 255
+    mask, key = key_mask(im); print('key colour (from the corners):', key)
+    m = mask.load()
     cols = [any(m[x, y] for y in range(0, H, 2)) for x in range(W)]
     runs, x = [], 0
     while x < W:
