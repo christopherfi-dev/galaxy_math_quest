@@ -109,6 +109,28 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
        `CV1 walks with its own drawn steps from the front (CW1-F), the back (CW1-B) and the sides (CW1-R) (${frames.map(f => f.split('+')[0]).join(', ')})`);
     await p.close();
   }
+  // cadets 2 to 8 (?cadet=N): each shows its own four views; a direction with a walk sheet plays its own drawn frames, the rest keep the cut-out legs
+  {
+    const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE + '?seed=3'); await p.evaluate(() => localStorage.removeItem('gmqRoomsTest_v1'));
+    const sheets = await p.evaluate(() => { const m = document.documentElement.innerHTML.match(/var CADET_WALKS = (\{[^;]*\});/); return m ? m[1] : '{}'; });
+    const W = Function('return ' + sheets)();
+    for (let n = 2; n <= 8; n++) {
+      await p.evaluate(() => localStorage.removeItem('gmqRoomsTest_v1')); await p.goto(BASE + '?seed=3&cadet=' + n); await p.waitForTimeout(500);   // each cadet from the room's start
+      const r = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => [[...c[f].querySelectorAll('img')].filter(i => !i.classList.contains('wf')).map(i => i.src.split('/').pop().split('.')[0])[0],
+        c[f]._wf ? c[f]._wf.map(i => i.src.split('/').pop().split('.')[0]).join('+') : 'cut-out']); });
+      const want = ['front', 'back', 'left', 'right'].map(f => { const d = { front: 'F', back: 'B', left: 'R', right: 'R' }[f]; return (W[n] || {})[d] ? [1, 2, 3, 4].map(i => `cadet_${n}_walk_${d}_${i}`).join('+') : 'cut-out'; });
+      ok(r.every((v, i) => v[0] === `cadet_${n}_${['front', 'back', 'left', 'right'][i]}` && v[1] === want[i]),
+         `cadet ${n}: its own four views, and ${want.every(w => w === 'cut-out') ? 'the cut-out legs everywhere (no walk sheet yet)' : 'its drawn steps where a sheet is in (' + r.map(v => v[1] === 'cut-out' ? 'cut-out' : v[1].split('+')[0]).join(', ') + ')'}`);
+      if (W[n] && W[n].R) {      // walking right plays all four of its frames
+        const st = await p.evaluate(() => [GMQRooms.state.x, GMQRooms.state.y]); await p.evaluate(([x, y]) => GMQRooms.walkTo(x + 500, y), st);
+        const seen = new Set(); for (let i = 0; i < 12; i++) { await p.waitForTimeout(60); seen.add(await p.evaluate(() => { const c = GMQRooms.cadetEl().right; return c.style.display !== 'none' && c._wf ? c._wf.findIndex(im => im.style.display !== 'none') : -1; })); }
+        ok([0, 1, 2, 3].every(k => seen.has(k)), `cadet ${n}: walking right, all four of its drawn frames play (${[...seen].sort().join(',')})`);
+        await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
+      }
+    }
+    await p.close();
+  }
   // CV1's cut-out walk: each leg on its own, in opposite phase, the knee bending in turn; no whole-body lean or rocking
   {
     const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(e.message));
