@@ -95,6 +95,31 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     ok(!l.s && !l.a && !l.b && (!l.all || l.all === 'scaleX(-1) ') && (l.wf === null || l.wf === 1) && n === 0, 'Reduce Motion: the plain glide (one still picture), no dust, no breathing');
     await p.close();
   }
+  // the cadet lit by the scene: never darker than the minimum, anywhere on any floor; the rock in front when the cadet is behind it
+  for (const [world, url, key] of [['Chronosia', BASE + '?world=chronosia', 'gmqRoomsTest_chrono_v1'], ['Tally Station', BASE + '?seed=3', 'gmqRoomsTest_v1']]) {
+    const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url); await p.waitForTimeout(1500);
+    const r = await p.evaluate(async () => { const G = GMQRooms, out = { n: 0, low: [], min: 9, max: 0 };
+      for (const id in G.ROOMS) { const R = G.ROOMS[id]; if ((R.world || 'station') !== G.WORLD) continue;
+        for (let y = 560; y <= 990; y += 40) for (let x = 40; x <= 1960; x += 80) { if (!G.walkable(R, x, y)) continue;
+          const st = G.state, room0 = st.room; st.room = id; const s = G.floorRGB(id, x, y, G.depthH(R, y)); st.room = room0;
+          if (!s) continue; const m = G.lightMul(s, false); out.n++; out.min = Math.min(out.min, m[3]); out.max = Math.max(out.max, m[3]); if (m[3] < G.LIGHT.min - 1e-6) out.low.push(id + '@' + x + ',' + y); } }
+      return out; });
+    ok(r.n > 100 && r.low.length === 0, `${world}: the cadet's light, over ${r.n} floor points in every room, is never below the minimum ${0.62} (from ${r.min.toFixed(2)} to ${r.max.toFixed(2)})`);
+    await p.close();
+  }
+  {
+    const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE + '?world=chronosia'); await p.evaluate(() => { const s = GMQRooms.state; s.room = 'cave'; s.x = 1600; s.y = 640; s.face = 'back'; localStorage.setItem('gmqRoomsTest_chrono_v1', JSON.stringify(s)); }); await p.reload(); await p.waitForTimeout(1200);
+    const z = await p.evaluate(() => { const fr = [...document.querySelectorAll('[data-room="cave"] .front')].map(d => +d.style.zIndex), c = Object.values(GMQRooms.cadetEl()).find(d => d.style.display !== 'none');
+      return { fronts: fr, cadet: +c.style.zIndex, filter: c._cad.style.filter }; });
+    ok(z.fronts.length === 2 && z.fronts[0] > z.cadet, `behind the flat rock, the painted rock is drawn over the cadet (rock ${z.fronts[0]}, cadet ${z.cadet})`);
+    ok(/lf-cadet/.test(z.filter), 'the cadet is lit by the scene (its colour matrix is on)');
+    await p.click('#lightBtn'); await p.waitForTimeout(200);
+    const off = await p.evaluate(() => Object.values(GMQRooms.cadetEl()).find(d => d.style.display !== 'none')._cad.style.filter);
+    ok(!/lf-cadet/.test(off), `the switch turns the scene light off (as before: "${off}")`);
+    await p.close();
+  }
   // pictures and a frame strip
   for (const [tag, vp] of [['ipad_sideways', { width: 1180, height: 745 }], ['ipad_upright', { width: 820, height: 1180 }], ['phone_sideways', { width: 844, height: 390 }]]) {
     const p = await b.newPage({ viewport: vp }); p.on('pageerror', e => errs.push(e.message));

@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 D = 'proposals/pictures_chronosia_painted_2026-11-29/'
+DS = 'proposals/pictures_stardust_2026-11-28/batch3/'   # Stardust's cadets (CV1 to CV8)
 OUT = 'docs/rooms/img/'
 SHEETS = {   # names in reading order: row by row, left to right
   'KX1': ['front', 'back', 'left', 'right', 'tucked', 'nest_eggs', 'nest_hatching'],
@@ -22,6 +23,7 @@ SHEETS = {   # names in reading order: row by row, left to right
   'KX6': ['boat', 'map'],
   'KX7': ['rope_coiled', 'rope_thrown', 'capsule', 'pendulum'],
   'KQ3': ['runner_peach', 'runner_rose', 'runner_lilac', 'runner_blue', 'runner_mint', 'runner_gold', 'runner_coral', 'runner_teal', 'climber'],
+  **{f'CV{n}': ['front', 'back', 'left', 'right'] for n in range(1, 9)},   # each cadet from four sides; 'left' faces left
   'KQ4': ['family', 'baker', 'child_wave', 'child_green', 'child_points', 'child_pink'],
 }
 
@@ -45,7 +47,7 @@ def label(mask):
     return lab, n
 
 def cut(code, names):
-    im = Image.open(D + code + '.webp').convert('RGB'); a = np.asarray(im).astype(float); H, W = a.shape[:2]
+    im = Image.open((DS if code.startswith('CV') else D) + code + '.webp').convert('RGB'); a = np.asarray(im).astype(float); H, W = a.shape[:2]
     key = key_of(a); d = np.sqrt(((a - key) ** 2).sum(-1))
     S = 4; small = d[::S, ::S] > 95                      # find the shapes on a quarter-size mask
     lab, n = label(small)
@@ -75,7 +77,9 @@ def cut(code, names):
         fg = (c - (1 - al[..., None]) * key) / np.maximum(al[..., None], 0.05)   # unmix the key out of the edge
         rgba = np.dstack([np.clip(fg, 0, 255), al * 255]).astype('uint8')
         piece = Image.fromarray(rgba, 'RGBA'); bb = piece.getbbox(); piece = piece.crop(bb)
-        sc = min(1, 600 / max(piece.size)); piece = piece.resize((max(1, round(piece.size[0] * sc)), max(1, round(piece.size[1] * sc))), Image.LANCZOS)
+        if code.startswith('CV'): sc = 440 / max(bb_[3] - bb_[1] for bb_ in order)   # one scale for a cadet's four views: the tallest is 440, so the body keeps its size when it turns
+        else: sc = min(1, 600 / max(piece.size))
+        piece = piece.resize((max(1, round(piece.size[0] * sc)), max(1, round(piece.size[1] * sc))), Image.LANCZOS)
         fn = f'{OUT}{code.lower()}_{name}'
         piece.save(fn + '.webp', quality=86, method=6); piece.save(fn + '.png', optimize=True)
         # how much of the key is left along the rim (should be near zero)

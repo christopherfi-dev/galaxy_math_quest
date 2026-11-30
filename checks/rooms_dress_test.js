@@ -62,7 +62,7 @@ const KEY = 'gmqRoomsTest_chrono_v1';
     ok(r.hide.length === 0, `${id}: the cadet is never more than a quarter hidden where it stops${r.hide.length ? ': ' + r.hide.join(', ') : ''}`);
     ok(r.sway <= 2, `${id}: ${r.sway} pieces sway (at most 2)`);
   }
-  const sig = ids.map(i => R[i].pieces.slice().sort().join('+'));
+  const sig = ids.filter(i => R[i].pieces.length).map(i => R[i].pieces.slice().sort().join('+'));   // a screen with no pieces (Tick Lane, the inside places) is not compared
   ok(new Set(sig).size === sig.length, 'no two screens carry the same set of pieces');
   // a child walking the valley meets every screen: no two screens may stand the same two trees at their sides, joined or not
   const TREES = ['pine', 'birch', 'twisted', 'weeping'];

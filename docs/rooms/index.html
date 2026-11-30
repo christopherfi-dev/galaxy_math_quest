@@ -108,6 +108,7 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
     <div id="close"><div id="bookbox"><img alt=""><div class="page" id="pgL"></div><div class="page" id="pgR"></div></div>
       <div id="gauge"><div class="scr"><small>BAY TEMPERATURE</small><b id="gnum"></b></div><div class="knobs"><i></i><i></i></div></div></div>
     <svg id="dbg" viewBox="0 0 2000 1125"></svg>
+    <svg id="lightDefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs></defs></svg>
   </div></div>
   <div id="desk">
     <div id="where"></div>
@@ -122,6 +123,7 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
     <div id="dressTests" style="display:none"><h3>TEST SWITCHES: KX8, TREES AND ROCKS (from Marc's sheet)</h3>
       <div class="row"><button id="dressBtn" class="on">Trees and rocks: on</button><button id="swayBtn" class="on">Swaying: on</button></div>
       <div class="row"><button id="aliveBtn" class="on">Cadet: alive</button></div>
+      <div class="row"><button id="lightBtn" class="on">Light from the scene: on</button><button id="eveBtn">Evening: off</button><button id="caveBtn">Visit the Dark Cave (test)</button></div>
     </div>
     <div id="note">A test page. Four of Marc's Gemini rooms. The Docking Bay, the Entry Hall (north) and the Hangar (east) are joined as on Tally Station. The Greenhouse is joined to the Entry Hall <b>for this test only</b>: on Tally Station it is far away. The cadet, the robot, the battery, the tin and the key card are cut out and placed by the game. The game writes every word and number, and draws the Hangar's three gauges over the painted ones.</div>
   </div>
@@ -216,7 +218,7 @@ var GMQRooms = (function () {
       ]
     },
     landing: {  // Chronosia, KD2 (CT1_new_chat): the outdoor camera rule and the outdoor size rule (12% at 50% down, 27% at 88%)
-      world: 'chrono', name: 'The Landing Field', dark: 'ct1', lit: null, big: 2360,
+      world: 'chrono', name: 'The Landing Field', dark: 'ct1', lit: null, big: 2360, evening: 'kd2e',
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(200,172,120,.75)',   // dust puffs at each footfall
       floor: [[230,560],[1770,560],[1900,800],[2000,820],[2000,935],[1960,990],[40,990],[0,935],[0,820],[100,800]],
@@ -258,6 +260,8 @@ var GMQRooms = (function () {
       ],
       life: { sky: [30, 200], clouds: [[150, 90, 300], [1250, 70, 260]], leafTrees: [] },
       dress: [['pinkbush', 60, 640], ['twisted', 1940, 560, 1], ['rocks', 1600, 1000]],
+      fronts: [{ base: 730, poly: [[1310,700],[1340,640],[1500,598],[1800,596],[1935,690],[1905,792],[1700,810],[1320,770]] },   // the big flat rock
+               { base: 745, poly: [[378,728],[560,662],[694,708],[652,775],[418,780]] }],                                          // the rocks on the left
       props: [{ id: 'cougar', img: 'kx2_sit', x: 1590, y: 668, cm: 125, r: 400 / 600, stand: [1380, 830], face: 'right' }]   // KX2: the Clockwork Cougar on Cougar Rock; the cadet stands beside it, not in front; still as a statue
     },
     pool: {  // Chronosia, KD1 (Marc's batch 3): the near bank; the bridge lands at the back; the still pool on the left. West of the Landing Field.
@@ -343,7 +347,7 @@ var GMQRooms = (function () {
       dress: [['birch', 60, 640]]   // no rocks at the front: in the water they looked like a second way across
     },
     lane: {  // Chronosia, KN2 Tick Lane (Marc's batch 4, its own trees): a lane of small houses; a clock over every door (painted with hands: the game covers them)
-      world: 'chrono', name: 'Tick Lane', dark: 'kn2', lit: null, big: 2360,
+      world: 'chrono', name: 'Tick Lane', dark: 'kn2', lit: null, big: 2360, evening: 'kn2e',
       depth: { yBack: 562, hBack: 95, yFront: 990, hFront: 213 },   // its own size: Gemini drew the houses small (the front door is 230 tall at 925 down; the outdoor rule's cadet there would be 280). At 0.7 the door is 1.2 cadets tall
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',
       floor: [[640,700],[760,660],[930,615],[1100,612],[1240,640],[1330,690],[1450,740],[1650,775],[2000,790],[2000,935],[1960,990],[250,990],[260,950],[330,930],[420,870],[560,800],[600,770]],
@@ -375,8 +379,22 @@ var GMQRooms = (function () {
       props: [{ id: 'cat', img: 'kx4_cat_sleep', tapImg: 'kx4_cat_yawn', x: 300, y: 936, cm: 36, r: 600 / 352, flip: true, stand: [420, 960], face: 'left' }],   // KX4: asleep on the step; yawns when tapped
       dress: []   // Tick Lane has its own trees (the fresh frame); a piece at its corners hid the cadet walking in
     },
+    darkcave: {  // Chronosia, KP5 The Dark Cave (Marc's batch 4). Reached for the test only, from the switch (the story needs a light first).
+      world: 'chrono', name: 'The Dark Cave', dark: 'kp5', lit: null, big: 2360, inside: true,
+      depth: { yBack: 600, hBack: 200, yFront: 990, hFront: 360 },   // its own size: an inside place with big rocks (about 1.2 times the station's)
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[110,700],[300,690],[520,660],[700,640],[900,578],[1250,582],[1400,650],[1560,700],[1700,780],[1750,900],[1680,990],[200,990],[110,880]],
+      blocks: [[[650,600],[840,600],[840,690],[650,690]]],   // the water clock
+      start: { x: 330, y: 760, face: 'right' },
+      spots: [
+        { id: 'dcOut', box: [80,340,220,700], stand: [200,740], face: 'left' },
+        { id: 'slab', box: [470,320,670,690], stand: [600,720], face: 'back' },
+        { id: 'waterClock', box: [650,480,840,690], stand: [760,720], face: 'back' },
+        { id: 'gearDoor', box: [1660,370,1940,800], stand: [1600,800], face: 'right' }
+      ]
+    },
     square: {  // Chronosia, KB2 (Marc's redo of CT2): the low walls are gone; wide cobbled paths run off both side edges
-      world: 'chrono', name: 'Tower Square', dark: 'kb2', lit: null, big: 2360,
+      world: 'chrono', name: 'Tower Square', dark: 'kb2', lit: null, big: 2360, evening: 'kb2e',
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none',
       floor: [[0,720],[400,650],[700,598],[790,590],[800,690],[1200,690],[1370,690],[1390,640],[1325,590],[1315,535],[1390,505],[1425,560],[1475,630],[1480,690],[2000,748],[2000,935],[1960,990],[40,990],[0,935]],
@@ -392,6 +410,7 @@ var GMQRooms = (function () {
         { id: 'benchL', box: [370,630,570,800], stand: [600,830], face: 'left' },
         { id: 'benchR', box: [1475,630,1680,800], stand: [1440,830], face: 'right' }
       ],
+      fronts: [{ base: 770, poly: [[368,632],[578,632],[578,800],[368,800]] }, { base: 770, poly: [[1470,632],[1685,632],[1685,800],[1470,800]] }],   // the two benches
       clock: { x: 1000, y: 205, r: 72 },     // the painted face is blank: the game draws the stopped hands (5:04, rule R14)
       life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
       dress: [['birch', 110, 640], ['twisted', 1910, 650, 1], ['flowers', 310, 1000, 0, 'still'], ['flowers', 1690, 1000, 1, 'still']]
@@ -468,6 +487,10 @@ var GMQRooms = (function () {
     ringNest: function () { return 'A big nest of twigs on the ground. It is empty.'; },
     ringRiver: function () { return 'The river runs slow and deep here.'; },
     rgWest: function () { return ''; },
+    dcOut: function () { return 'Daylight, back the way you came. (In this test, use the switch to go back.)'; },
+    slab: function () { return 'A smooth, flat slab of rock on the wall. Nothing is written on it yet.'; },
+    waterClock: function () { return 'A little stone water clock. Drip, drip. The water still runs.'; },
+    gearDoor: function () { return 'A round door made of big gears. It does not move.'; },
     rgEastNo: function () { return 'Bushes and the bend of the river. No way on.'; },
     portalRing: function () { return 'A tall ring of carved stone. Inside it, the air shimmers.'; },
     countStone: function () { return 'A tall stone with one flat, smooth face.'; },
@@ -744,8 +767,15 @@ var GMQRooms = (function () {
   function buildRoom(id) {
     var R = ROOMS[id], el = document.createElement('div');
     el.className = 'room'; el.dataset.room = id;
-    var a = document.createElement('img'); a.className = 'bg'; a.alt = ''; a.src = bgSrc(R.dark, R.big); el.appendChild(a);
-    if (R.lit) { var b = document.createElement('img'); b.className = 'bg lit'; b.alt = ''; b.src = bgSrc(R.lit, R.big); el.appendChild(b); }
+    var a = document.createElement('img'); a.className = 'bg'; a.alt = ''; a.src = bgSrc(dayPic(R), R.big); el.appendChild(a);
+    a.addEventListener('load', function () { el._sampDark = takeSample(a); relightStatic(id); });
+    if (R.lit) { var b = document.createElement('img'); b.className = 'bg lit'; b.alt = ''; b.src = bgSrc(R.lit, R.big); el.appendChild(b);
+      b.addEventListener('load', function () { el._sampLit = takeSample(b); }); }
+    if (R.fronts) R.fronts.forEach(function (f) {   // the painted object again, clipped to its shape, drawn over the cadet when it stands behind
+      var d = document.createElement('div'); d.className = 'front';
+      d.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + f.base + ';clip-path:polygon(' + f.poly.map(function (q) { return q[0] + 'px ' + q[1] + 'px'; }).join(',') + ')';
+      var im = document.createElement('img'); im.alt = ''; im.className = 'frontImg'; im.src = a.src; im.style.cssText = 'width:2000px;height:1125px;display:block'; d.appendChild(im); el.appendChild(d);
+    });
     if (R.readout) {
       var r = document.createElement('div'); r.id = 'readout'; var o = R.readout;
       r.style.left = o.x + 'px'; r.style.top = o.y + 'px'; r.style.width = '100px'; r.style.height = '100px';
@@ -893,7 +923,7 @@ var GMQRooms = (function () {
   function buildProps(el, id) {
     var R = ROOMS[id]; el._props = {};
     R.props.forEach(function (p) {
-      var b = propBox(R, p), d = document.createElement('div'); d.className = 'dress prop'; d.dataset.prop = p.id;
+      var b = propBox(R, p), d = document.createElement('div'); d.className = 'dress prop'; d.dataset.prop = p.id; d.dataset.bx = p.x; d.dataset.by = p.y;
       d.style.cssText = 'left:' + b[0].toFixed(1) + 'px;top:' + b[1].toFixed(1) + 'px;width:' + (b[2] - b[0]).toFixed(1) + 'px;height:' + (b[3] - b[1]).toFixed(1) + 'px;z-index:' + Math.round(p.y) + (p.flip ? ';transform:scaleX(-1)' : '') + (p.hidden ? ';opacity:0;transition:opacity .35s' : '');
       var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = sprSrc(p.img); d.appendChild(im);
       if (p.tapImg) { var im2 = new Image(); im2.src = sprSrc(p.tapImg); }      // load the second pose now, so the swap is instant
@@ -909,11 +939,77 @@ var GMQRooms = (function () {
   function buildDress(el, id) {
     dressBoxes(id).forEach(function (b, i) {
       var P = KX8[b.piece], d = document.createElement('div');
-      d.className = 'dress' + (b.sway ? ' s' + b.sway : ''); d.dataset.piece = b.piece;
+      d.className = 'dress' + (b.sway ? ' s' + b.sway : ''); d.dataset.piece = b.piece; d.dataset.bx = b.x; d.dataset.by = b.y;
       d.style.cssText = 'left:' + b.box[0].toFixed(1) + 'px;top:' + b.box[1].toFixed(1) + 'px;width:' + b.w.toFixed(1) + 'px;height:' + b.h.toFixed(1) + 'px;z-index:' + Math.round(b.y) + (b.flip ? ';transform:scaleX(-1)' : '');
       var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = sprSrc(P.img); d.appendChild(im);
       if (b.sway) d.firstChild.style.animationDelay = (-((i * 2.3 + b.x / 300) % 7)).toFixed(2) + 's';   // the pieces never sway in step
       el.appendChild(d);
+    });
+  }
+
+
+  // ---------- the cadet lit by the scene [Proposal, 30 November; Marc: "Make sure it fits in the image, not just on top of it"] ----------
+  // The game reads the floor's colour around the cut-out's feet (from a small copy of the picture) and multiplies the cut-out by
+  // it, a little: darker in dark rooms, warmer in the afternoon, bluer at dusk. Never darker than LIGHT.min, so a child finds the
+  // cadet at once; in a Stardust room in the dark (A1), the cadet keeps its own glow, so the minimum is higher. The contact shadow
+  // takes the floor's colour and strength; a thin soft outline matches the drawn style. One SVG colour matrix per cut-out.
+  var LIGHT = { on: true, min: 0.62, minDark: 0.8, wp: 235, mix: 0.3, cur: {} };   // wp: a bright day picture's white point
+  function dayPic(R) { return (S && S.evening && R.evening) ? R.evening : R.dark; }
+  function takeSample(im) {   // a 160 x 90 copy of the picture, its white point (the 98th brightest of 100) and the mean of its lower part
+    try { var c = document.createElement('canvas'); c.width = 160; c.height = 90; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 160, 90);
+      var d = x.getImageData(0, 0, 160, 90).data, Ls = [], sr = 0, sg = 0, sb = 0, n = 0;
+      for (var k = 0; k < d.length; k += 4) { var L = 0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]; Ls.push(L);
+        if (k / 4 >= 160 * 30 && k / 4 < 160 * 80) { sr += d[k]; sg += d[k + 1]; sb += d[k + 2]; n++; } }
+      Ls.sort(function (a, b) { return a - b; });
+      return { d: d, wp: Ls[Math.floor(Ls.length * 0.98)], rgb: [sr / n, sg / n, sb / n] };
+    } catch (e) { return null; } }
+  function floorRGB(id, x, y, h) {
+    var el = rooms[id], R = ROOMS[id]; if (!el) return null;
+    var smp = (R.lit && S.lit) ? el._sampLit : el._sampDark; if (!smp) return null; var s = smp.d;
+    var x0 = Math.max(0, Math.floor((x - h * 0.35) * 0.08)), x1 = Math.min(159, Math.ceil((x + h * 0.35) * 0.08)),
+        y0 = Math.max(0, Math.floor((y - h * 0.04) * 0.08)), y1 = Math.min(89, Math.ceil((y + h * 0.08) * 0.08)), r = 0, g = 0, b = 0, n = 0;
+    for (var j = y0; j <= y1; j++) for (var i = x0; i <= x1; i++) { var k = (j * 160 + i) * 4; r += s[k]; g += s[k + 1]; b += s[k + 2]; n++; }
+    return n ? { floor: [r / n, g / n, b / n], wp: smp.wp, room: smp.rgb } : null;
+  }
+  function lightMul(s, dark) {
+    // brightness: the picture's own white point (a white suit should be no brighter than the brightest paint in the scene),
+    // nudged by the floor under the feet compared with the room's floor (a pool of lamplight, a shadow)
+    var lum = function (c) { return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] + 0.01; }, lo = dark ? LIGHT.minDark : LIGHT.min;
+    var local = Math.max(0.85, Math.min(1.08, 0.8 + 0.2 * lum(s.floor) / lum(s.room)));
+    var bri = Math.max(lo, Math.min(1.04, (s.wp / LIGHT.wp) * local));
+    var tint = [0, 1, 2].map(function (c) { return 0.5 * s.floor[c] + 0.5 * s.room[c]; }), L = lum(tint);   // the colour of the light: floor and room
+    return [0, 1, 2].map(function (c) { return Math.max(lo * 0.9, Math.min(1.1, bri * (1 + LIGHT.mix * (tint[c] / L - 1)))); }).concat([bri]);
+  }
+  function lightFilterFor(key, m, h) {
+    var defs = document.querySelector('#lightDefs defs'), f = document.getElementById('lf-' + key);
+    if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = 'lf-' + key; f.setAttribute('color-interpolation-filters', 'sRGB');
+      var cm = document.createElementNS('http://www.w3.org/2000/svg', 'feColorMatrix'); cm.setAttribute('type', 'matrix'); f.appendChild(cm); defs.appendChild(f); }
+    var v = m[0].toFixed(3) + ' 0 0 0 0 0 ' + m[1].toFixed(3) + ' 0 0 0 0 0 ' + m[2].toFixed(3) + ' 0 0 0 0 0 1 0';
+    if (f.firstChild.getAttribute('values') !== v) f.firstChild.setAttribute('values', v);
+    return 'url(#lf-' + key + ') drop-shadow(0 0 ' + Math.max(0.6, h * 0.004).toFixed(1) + 'px rgba(45,32,26,.5))';
+  }
+  function litSprite(d, key, id, x, y, h, smooth) {   // light one cut-out from the floor under it; returns the multipliers or null
+    var el = d._img || d, R = ROOMS[id];
+    if (!LIGHT.on) { if (el._lit) { el.style.filter = lightFilter(id); el._lit = false; } if (d._shadow) d._shadow.style.background = ''; return null; }
+    var smp = floorRGB(id, x, y, h); if (!smp) return null; var rgb = smp.floor;
+    var tgt = lightMul(smp, darkActive() && !S.lit), cur = LIGHT.cur[key];
+    if (!cur || !smooth) cur = tgt.slice(); else for (var i = 0; i < 4; i++) cur[i] += (tgt[i] - cur[i]) * 0.12;   // eased, so walking does not flicker
+    LIGHT.cur[key] = cur;
+    var f = lightFilterFor(key, cur, h); if (el.style.filter !== f) el.style.filter = f; el._lit = true;
+    if (d._shadow) {   // the contact shadow: the floor's own colour, darker; stronger where the floor is bright
+      var a = (0.22 + 0.33 * cur[3]).toFixed(2), sc = function (c) { return Math.round(c * 0.28); };
+      d._shadow.style.background = 'radial-gradient(closest-side, rgba(' + sc(rgb[0]) + ',' + sc(rgb[1]) + ',' + Math.round(rgb[2] * 0.34) + ',' + a + '), rgba(0,0,0,0))';
+      if (R.sun) d._shadow.style.transform = 'translateX(' + (R.sun * h * 0.06).toFixed(1) + 'px) scaleX(' + (1 + Math.abs(R.sun) * 0.25).toFixed(2) + ')';
+    }
+    return cur;
+  }
+  function relightStatic(id) {   // the KX8 pieces and the creatures: lit once, from the floor at their base
+    var el = rooms[id]; if (!el) return;
+    el.querySelectorAll('.dress').forEach(function (d, i) {
+      var x = +d.dataset.bx, y = +d.dataset.by, h = parseFloat(d.style.height); if (!isFinite(x)) return;
+      if (!LIGHT.on) { d.style.filter = ''; return; }
+      var smp = floorRGB(id, x, y, h * 0.6); if (!smp) return;
+      d.style.filter = lightFilterFor('s' + id + i, lightMul(smp, false), h * 0.5);
     });
   }
 
@@ -995,8 +1091,7 @@ var GMQRooms = (function () {
   function applyLight() {
     darkKey = ''; drawDark();
     var f = lightFilter(S.room);
-    ['front', 'back', 'left', 'right'].forEach(function (k) { cadet[k]._img.style.filter = f; });
-    Object.keys(thingSpr).forEach(function (k) { thingSpr[k]._img.style.filter = f; });
+    if (!LIGHT.on) { ['front', 'back', 'left', 'right'].forEach(function (k) { cadet[k]._img.style.filter = f; }); Object.keys(thingSpr).forEach(function (k) { thingSpr[k]._img.style.filter = f; }); }
     Object.keys(rooms).forEach(function (id) { rooms[id].classList.toggle('on', !!(ROOMS[id].lit && S.lit)); if (rooms[id]._dials) rooms[id]._dials.forEach(function (d) { d.style.filter = lightFilter(id); }); });
   }
   function drawReadout() {
@@ -1014,16 +1109,18 @@ var GMQRooms = (function () {
       cadet[f].style.display = cadet[f]._shadow.style.display = on ? '' : 'none';
       if (on) { var h = depthH(R, S.y); cadet[f]._face = f; if (cadet[f]._wf) cadet[f]._ratio = ALIVE.mode === 'drawn' ? cadet[f]._ratioDrawn : cadet[f]._ratioCut;
         placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob * (cadet[f]._wf && ALIVE.mode === 'drawn' ? 0.4 : 1) : 0);
-        cadetPose(cadet[f], h, walk ? walk.dist / (STEP * h) : 0, !!walk, performance.now() / 1000); }
+        cadetPose(cadet[f], h, walk ? walk.dist / (STEP * h) : 0, !!walk, performance.now() / 1000);
+        litSprite(cadet[f], 'cadet', S.room, S.x, S.y, h, true); }
     });
     if (S.robotRoom === S.room) {
       var t = THINGS.robot;
       placeSprite(robotSpr, R, S.rx, S.ry, depthH(R, S.ry, t.h / 300), S.robotFlip, S.robotAwake ? -Math.abs(Math.sin(performance.now() / 160)) * 6 : 0);
+      litSprite(robotSpr, 'robot', S.room, S.rx, S.ry, depthH(R, S.ry, t.h / 300), true);
     }
     Object.keys(THINGS).forEach(function (k) {
       if (k === 'robot') return;
       var t = THINGS[k];
-      if (t.room === S.room && !S.taken[k]) placeSprite(thingSpr[k], R, t.x, t.y, depthH(R, t.y, t.h / 300));
+      if (t.room === S.room && !S.taken[k]) { placeSprite(thingSpr[k], R, t.x, t.y, depthH(R, t.y, t.h / 300)); litSprite(thingSpr[k], 'thing' + k, S.room, t.x, t.y, depthH(R, t.y), false); }
     });
   }
 
@@ -1317,6 +1414,16 @@ var GMQRooms = (function () {
       sB.addEventListener('click', function () { els.stage.classList.toggle('still'); drawDressBtns(); });
       drawDressBtns();
     }
+    var lB = document.getElementById('lightBtn'), eB = document.getElementById('eveBtn'), cB = document.getElementById('caveBtn');
+    var drawLightBtns = function () { lB.classList.toggle('on', LIGHT.on); lB.textContent = 'Light from the scene: ' + (LIGHT.on ? 'on' : 'off (as before)'); eB.classList.toggle('on', !!S.evening); eB.textContent = 'Evening: ' + (S.evening ? 'on' : 'off'); };
+    lB.addEventListener('click', function () { LIGHT.on = !LIGHT.on; LIGHT.cur = {}; applyLight(); Object.keys(rooms).forEach(relightStatic); drawAll(0); drawLightBtns(); });
+    eB.addEventListener('click', function () { S.evening = !S.evening; save();      // the evening copies (KD2, KB2, KN2): same walk map, the picture swapped
+      Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.evening) return; var src = bgSrc(dayPic(R), R.big);
+        rooms[id].querySelector('.bg').src = src; rooms[id].querySelectorAll('.frontImg').forEach(function (im) { im.src = src; }); });
+      LIGHT.cur = {}; drawLightBtns(); });
+    cB.addEventListener('click', function () { if (busy) return; if (S.room === 'darkcave') { S.room = 'cave'; S.x = 1270; S.y = 600; } else { S.room = 'darkcave'; S.x = 330; S.y = 760; } walk = null; LIGHT.cur = {}; refreshRoom(); save(); say(S.room === 'darkcave' ? 'The Dark Cave. (In the story you need a light to come here.)' : 'Back at the Cave Mouth.'); });
+    drawLightBtns();
+    if (WORLD !== 'chrono') { eB.style.display = 'none'; cB.style.display = 'none'; document.getElementById('tests').appendChild(lB.parentNode); }
     var aB = document.getElementById('aliveBtn');
     var drawAlive = function () { aB.classList.toggle('on', ALIVE.on); aB.textContent = 'Cadet: ' + (!ALIVE.on ? 'plain (as before)' : (ALIVE.mode === 'drawn' ? 'drawn steps (side), cut-out legs (front, back)' : 'cut-out legs') + (ALIVE.reduce ? ' (Reduce Motion is on: plain)' : '')); };
     aB.addEventListener('click', function () {   // drawn -> cut -> plain -> drawn
@@ -1336,7 +1443,7 @@ var GMQRooms = (function () {
   return {
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
-    dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, ALIVE: ALIVE, cadetEl: function () { return cadet; },
+    dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
     tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); }
   };
 })();
