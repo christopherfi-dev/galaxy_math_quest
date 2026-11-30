@@ -73,6 +73,23 @@ const BOARD = {
     const r = await go(room, way, false, false);
     ok(r.room === room && /sealed/.test(r.say), `${room}: the sealed way stays shut in the dark and says why ("${r.say.slice(0, 60)}...")`);
   }
+  // the per-room open switch: the Hangar's space doors follow 'launched', not the power's doorsOpen; the Docking Bay's cargo door follows doorsOpen
+  const litSrc = async (room, open, launched) => {
+    await p.evaluate(([room, open, launched]) => { const s = GMQRooms.state, R = GMQRooms.ROOMS[room]; s.room = room; s.x = R.start.x; s.y = R.start.y; s.lit = true; s.doorsOpen = open; s.launched = launched; localStorage.setItem('gmqRoomsTest_v1', JSON.stringify(s)); }, [room, open, launched]);
+    await p.reload(); await p.waitForTimeout(400);
+    return p.evaluate(room => document.querySelector('.room[data-room="' + room + '"] .bg.lit').getAttribute('src'), room);
+  };
+  ok(!/open/.test(await litSrc('hangar', true, false)), 'Hangar: the doors-open switch alone leaves the space doors shut');
+  ok(/hangar_open/.test(await litSrc('hangar', false, true)), 'Hangar: launched opens the space doors');
+  ok(/docking_open/.test(await litSrc('docking', true, false)), 'Docking Bay: the doors-open switch still opens the cargo door');
+  // the dark patches: one per dark gap, in its room, over the spot it hides, and never a way out's tap or a stand point under it
+  const dp = await p.evaluate(() => { const out = []; Object.keys(GMQRooms.ROOMS).forEach(id => (GMQRooms.ROOMS[id].darkPatches || []).forEach(P => {
+    const sp = GMQRooms.ROOMS[id].spots.find(s => s.id === P.id), xs = P.poly.map(q => q[0]), ys = P.poly.map(q => q[1]), bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    const over = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    out.push({ id, p: P.id, spot: !!sp, onSpot: !!sp && over(bb, sp.box), exitUnder: GMQRooms.ROOMS[id].spots.filter(s => s.exit && over(bb, s.box)).map(s => s.id),
+      el: !!document.querySelector('.room[data-room="' + id + '"] .darkPatch[data-patch="' + P.id + '"]') }); })); return out; });
+  ok(dp.length === 3, `three dark patches (${dp.map(d => d.id + '.' + d.p).join(', ')})`);
+  dp.forEach(d => ok(d.spot && d.onSpot && d.el && d.exitUnder.length === 0, `${d.id}.${d.p}: its spot exists, the patch lies on it, it is drawn, and no way out is under it`));
   // pictures: every room, dark and lit
   for (const id in ways) for (const lit of [false, true]) {
     await p.evaluate(([room, lit]) => { const s = GMQRooms.state, R = GMQRooms.ROOMS[room]; s.room = room; s.x = R.start.x; s.y = R.start.y; s.lit = lit; s.doorsOpen = false; localStorage.setItem('gmqRoomsTest_v1', JSON.stringify(s)); }, [id, lit]);
