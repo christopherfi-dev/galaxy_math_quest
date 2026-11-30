@@ -1922,7 +1922,7 @@ var GMQRooms = (function () {
     8: { front: [209, 439], back: [212, 439], left: [178, 440], right: [179, 440] } };   // [HOST] cadets 2 to 8: [width, height] of each cut view; the cut-out legs walk them (no drawn steps yet)
   // cadets 2 to 8's drawn steps, as Marc's walk sheets come (cut by checks/rooms_cw_frames.py into cadet_N_walk_X_1..4): R = walking
   // right (left is its mirror), F = towards you, B = away; the number is each frame's width / height. A direction without a sheet keeps the cut-out legs.
-  var CADET_WALKS = { 3: { R: 220 / 440 } };
+  var CADET_WALKS = { 2: { F: 201 / 440 }, 3: { R: 220 / 440, F: 203 / 440 }, 4: { R: 216 / 440, F: 213 / 440 }, 5: { R: 229 / 440, F: 207 / 440 }, 6: { R: 218 / 440 }, 7: { R: 208 / 440 }, 8: { R: 214 / 440 } };   // CW6-F: a redo (it crouches)
   function setCadet(n) {   // [HOST] the child's own cadet, one of eight
     var C = CADETS[n] || CADETS[1], WK = CADET_WALKS[n] || {};
     ['front', 'back', 'left', 'right'].forEach(function (f) {

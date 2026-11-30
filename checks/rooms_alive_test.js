@@ -116,7 +116,7 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     const sheets = await p.evaluate(() => { const m = document.documentElement.innerHTML.match(/var CADET_WALKS = (\{[^;]*\});/); return m ? m[1] : '{}'; });
     const W = Function('return ' + sheets)();
     for (let n = 2; n <= 8; n++) {
-      await p.goto(BASE + '?seed=3&cadet=' + n); await p.waitForTimeout(500);
+      await p.evaluate(() => localStorage.removeItem('gmqRoomsTest_v1')); await p.goto(BASE + '?seed=3&cadet=' + n); await p.waitForTimeout(500);   // each cadet from the room's start
       const r = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => [[...c[f].querySelectorAll('img')].filter(i => !i.classList.contains('wf')).map(i => i.src.split('/').pop().split('.')[0])[0],
         c[f]._wf ? c[f]._wf.map(i => i.src.split('/').pop().split('.')[0]).join('+') : 'cut-out']); });
       const want = ['front', 'back', 'left', 'right'].map(f => { const d = { front: 'F', back: 'B', left: 'R', right: 'R' }[f]; return (W[n] || {})[d] ? [1, 2, 3, 4].map(i => `cadet_${n}_walk_${d}_${i}`).join('+') : 'cut-out'; });

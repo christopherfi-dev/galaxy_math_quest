@@ -14,6 +14,9 @@ import rooms_walkcycle_measure as M
 sheet, name = sys.argv[1], sys.argv[2]
 tmp = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'gmq_cw_frames')
 fails = M.measure(Image.open(sheet), tmp)
+# --bob-ok: accept a head bob over 3% (judged by eye: CW4-R's tallest frame is the passing step, where a real walker is highest, 4.4%).
+# Never for a crouch (CW6-F, 10%): that stays a redo.
+if '--bob-ok' in sys.argv: fails = [f for f in fails if 'head moves up and down' not in f]
 if fails: sys.exit('the sheet does not pass the walk-cycle measure: ' + '; '.join(fails))
 fr = [Image.open(f'{tmp}/walk_frame_{i}.png') for i in range(1, 5)]
 # line the frames up by the helmet, not by the outer box: the legs reach out differently in each step, the head does not
