@@ -8144,7 +8144,7 @@ function tPick(first) { const v = $('tallyview'); let p = v.querySelector('.tpic
   p.hidden = false; widget = { kind: 'tpick' }; toy('<p class="q">Pick your cadet. Tap a picture.</p>' + (first ? '' : '<div class="row"><button class="btn quiet" type="button" id="tpkeep">Keep my cadet</button></div>'));
   const done = () => { p.hidden = true; closeToy(); };
   if (!first) $('tpkeep').onclick = () => { done(); tSay('You keep your cadet.'); };
-  p.querySelectorAll('[data-cad]').forEach(b => b.onclick = () => { const n = +b.dataset.cad; TS().cadet = n; save(); beep(660, .08); done(); if (TALLY.api) TALLY.api.setCadet(n); if (S.mode !== 'tally') return; if (first) tIntro(); else tSay('That is you now.'); }); }
+  p.querySelectorAll('[data-cad]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const n = +b.dataset.cad; TS().cadet = n; save(); beep(660, .08); done(); if (TALLY.api) TALLY.api.setCadet(n); if (S.mode !== 'tally') return; if (first) tIntro(); else tSay('That is you now.'); }); }
 
 /* ---- the picture: the painted stage lives over the game's canvas while the cadet is on the station */
 function tShow() { const v = $('tallyview'); v.hidden = false; if (!TALLY.api) { TALLY.webp = (() => { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })(); tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
@@ -8190,7 +8190,7 @@ function tThing(k) { if (k === 'chief') return tChief(), true; if (k === 'robot'
 function tPowerBack() { const t = TS(); t.power = true; t.off = {}; if (t.chief === 'bandaged') t.chief = 'free'; tLight(); save(); if (S.mode === 'tally') { TALLY.api.refresh(); tSay('Teacher: the power is back (for review; in part 2 the job brings it back). The station hums. Two doors open. Upstairs, the radio crackles.'); } else say('Tally Station: the power is back (for review).'); }
 window.GMQ_ROOMS_HOST = { world: 'station', img: TALLY_IMG, get el() { return $('tallyview'); }, only: TROOMS, things: TTHINGS, ratio: TRATIO, 
   state: () => TS(), save: () => save(), say: (text, btns) => tSay(text, btns), spot: id => tSpot(id), thing: k => tThing(k), arrive: (to, from) => tArrive(to, from), shut: id => tShut(id),
-  paused: () => !S || S.mode !== 'tally', cadet: () => TS().cadet || 1, walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
+  paused: () => !S || S.mode !== 'tally' || !!(NET && NET.moved),      /* under the box "Your game is open on another iPad" nothing moves (moved_box_test.js) */ cadet: () => TS().cadet || 1, walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
 /* TALLY-END */
 
 /* GMQ ROOMS: start */
