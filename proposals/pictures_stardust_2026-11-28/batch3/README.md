@@ -10,3 +10,18 @@ Named in the order Marc sent them. **CV1 to CV8 assume his order matches the cad
 | R13-dark_small, R13-lit_small | the Sick Bay redo, dark and lit (cupboard empty) | **512 × 288 only** | content right; download again at full size |
 
 Still to make (11): R08 lit; R01, R02 and R14 lit with doors open; C4b; C3b, C5, C6; C7; D3x; R15x.
+
+## The second part (Marc, 30 November): 10 more, all full size
+
+| File | What | Verdict (main thread) |
+|---|---|---|
+| R01-lit-open, R02-lit-open, R14-lit-open | the Observatory, Listening Room and Food Storage, lit, sealed doors open | keep; each lines up with its batch 2 lit copy (0 px shift) |
+| C4b | the Supply Chief with her stick, four views | keep; the same woman as C4; bandaged ankle |
+| C3b | first-aid box, cocoa tin (plain label), folded map, walking stick, notebook | keep |
+| C5 | three dry plants, the same three healthy, one sprout | keep; each dry plant has its healthy twin |
+| C6 | badge, sticky note, folded sheets, printer strip, all blank | keep (the strip's holes show the key colour: the cut makes them see-through) |
+| C7 | the crew's photo, four crew in blue | keep; the Chief matches C4 |
+| D3x | the Docking Bay, lit, cargo door open | keep; only the cargo door changed (checked side by side) |
+| R15x | the Hangar, lit, space doors open | keep; only the space doors changed |
+
+**Still needed:** R08-lit (Gemini says it made it; not sent yet), and full-size downloads of CV7, CV8, R05 dark and lit, R13 dark and lit.
