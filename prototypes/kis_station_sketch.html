@@ -7973,9 +7973,11 @@ function tDrop(k) { const t = TS(); t.pocket = t.pocket.filter(p => p !== k); sa
 const tBuilt = id => !!(TALLY.api && TALLY.api.roomEls[id]);
 const tWho = () => TS().chief === 'free' ? 'food' : 'observatory';
 /* things the game stands on the floor (cut-outs). Where each stands waits on the painted rooms thread's walk maps: until a room is built, its things are not shown. */
-const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1500, y: 700, h: 150, stand: [1400, 760] }, chief: { img: 'c4b_front', room: 'observatory', x: 1300, y: 640, h: 300, stand: [1150, 700] },
-  firstaid: { img: 'c3b_firstaid', room: 'sickbay', x: 400, y: 600, h: 70, stand: [520, 660] } };
-const TRATIO = { c4b_front: 248 / 601, c3b_firstaid: 595 / 568, robot: 292 / 300 };
+const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1260, y: 580, h: 150, stand: [1190, 650] }, chief: { img: 'c4b_front', room: 'observatory', x: 1460, y: 700, h: 380, stand: [1380, 780] },
+  firstaid: { img: 'c3b_firstaid', room: 'sickbay', x: 690, y: 320, h: 75, stand: [700, 480] },
+  plant1: { img: 'c5_dry_a', room: 'greenhouse', x: 330, y: 700, h: 190, stand: [560, 800] }, plant2: { img: 'c5_dry_b', room: 'greenhouse', x: 1000, y: 470, h: 190, stand: [1000, 540] }, plant3: { img: 'c5_dry_corn', room: 'greenhouse', x: 1440, y: 480, h: 230, stand: [1400, 560] },
+  sprout: { img: 'c5_sprout', room: 'greenhouse', x: 560, y: 470, h: 45, stand: [620, 560] } };      /* where each stands: the builder's draft, for the painted rooms thread to check */
+const TRATIO = { c4b_front: 248 / 601, c3b_firstaid: 595 / 568, robot: 292 / 300, c5_dry_a: 337 / 489, c5_dry_b: 332 / 456, c5_dry_corn: 280 / 600, c5_sprout: 194 / 169 };
 const TALLY = { api: null, on: false, busy: false };
 
 /* ---- what the game says when a spot is tapped. Words are kept short for Grade 3 readers. */
@@ -8048,7 +8050,7 @@ function tSpot(id0) { const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0)
     case 'cable': return out('A charging cable on the floor, unplugged. A tag on it: "MOP".'), true;
     case 'spareBox': if (!t.taken.battery) B.push(['Take the battery', () => { tGive('battery'); tSay('You take a spare battery. It hums in your hand.'); }, 1]); break;
     case 'vent': return tVent(), true;
-    case 'emptyBed': if (tHas('seeds') && !t.planted) B.push(['Plant the apple seeds', () => { tDrop('seeds'); t.planted = true; save(); tSay(t.chief === 'free' ? 'You press the seeds into the soil. The Chief smiles: "I\'ll water it. Fresh fruit, one day, for whoever lives here next."' : 'You press the seeds into the soil, one by one.'); }, 1]); break;
+    case 'emptyBed': if (tHas('seeds') && !t.planted) B.push(['Plant the apple seeds', () => { tDrop('seeds'); t.planted = true; tLight(); TALLY.api.refresh(); save(); tSay(t.chief === 'free' ? 'You press the seeds into the soil. The Chief smiles: "I\'ll water it. Fresh fruit, one day, for whoever lives here next."' : 'You press the seeds into the soil, one by one.'); }, 1]); break;
     case 'underBunk': if (!t.found.tin) B.push(['Lift the loose panel', () => { tFind('tin'); tSay('Under the bunk, a loose panel. Behind it: the crew\'s hidden snack tin! Crumbs, and a sticky note: "Teo\'s card is in the hangar. Don\'t tell him."'); }, 1]); else return out('The loose panel. Only crumbs behind it now.'), true; break;
     case 'ceiling': if (t.found.stars || tStarsShow()) { tFind('stars'); return out('Glow-in-the-dark stars on the ceiling! They spell four names: ADA, TEO, RAVI, NOK. And they make an arrow, pointing at Ravi\'s bunk.'), true; } break;
     case 'ravisBunk': if (t.found.stars && !t.taken.mapA) B.push(['Look under the mattress', () => { tGive('mapA'); tSay('Under the mattress: half a star map. On the back: "The other half is where we eat."'); }, 1]); break;
@@ -8116,7 +8118,7 @@ function tBtns(btns) { const T = $('toy');
 const tEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /* ---- light: the main power, and the two room switches (Living Quarters, Hangar). Glow paint shows only after the main lights have charged it. */
-function tLight() { TTHINGS.chief.room = tWho(); const t = TS(), want = !!t.power && !t.off[t.room]; if (want) t.charged = true; t.showC = !!t.charged; if (t.lit !== want) t.lit = want; save(); if (TALLY.api) TALLY.api.applyLight(); }
+function tLight() { const fr = TS().chief === 'free'; Object.assign(TTHINGS.chief, fr ? { room: 'food', x: 1000, y: 640, stand: [1000, 760] } : { room: 'observatory', x: 1460, y: 700, stand: [1380, 780] }); TS().taken.sprout = !TS().planted; const t = TS(), want = !!t.power && !t.off[t.room]; if (want) t.charged = true; t.showC = !!t.charged; if (t.lit !== want) t.lit = want; save(); if (TALLY.api) { tDress(); TALLY.api.applyLight(); } }
 function tArrive(id) { const t = TS(); if (t.seen.indexOf(id) < 0) t.seen.push(id); tLight(); setPlace(); save();
   const first = { observatory: 'The Observatory. A glass dome full of stars.', listening: 'The Listening Room. The station\'s ear.', control: 'The Control Room. The station\'s brain. Its screens are dark.', power: 'The Power Room.', greenhouse: 'The Greenhouse. It smells of dry soil.',
     living: 'The Living Quarters. Four bunks.', common: 'The Common Room. A card table, an exercise bike, a big screen.', engine: 'The Engine Room. Warm, and full of pipes.', water: 'The Water Room. Gurgle, gurgle.', galley: 'The Galley. The crew eats here.',
@@ -8163,14 +8165,144 @@ function tAct(text, out) { const t = TS(); const tk = text.split(/\s+/).filter(w
 /* the piece's spot names on the test page, and the names the story uses */
 const TALIAS = { duty: 'dutyBoard', frames: 'leftFrame', frames2: 'rightFrame', prints: 'tracks', glow: 'wheelBlock', bench2: 'bench', stationdoor: null, toGreenW: null, toFuel: null, toCommon: null, toFuelN: null, toDockS: null, toDockW: null, toHangar: null };
 const tAlias = id => TALIAS[id] || id;
-/* the exits the test page left open, pointed at the rooms the board says (until the painted rooms thread's walk maps come) */
-const TEXITFIX = { entry: { toGreenW: 'galley', toFuel: 'fuel', toCommon: 'common' }, hangar: { toFuelN: 'fuel' } };
-function tFixExits(R) { Object.keys(TEXITFIX).forEach(r => { const room = R[r]; if (!room) return; room.spots.forEach(sp => { const to = TEXITFIX[r][sp.id]; if (to) sp.exit = Object.assign({ dx: 0, dy: 0, enter: [1000, 800], walkIn: [1000, 760] }, sp.exit || {}, { to }); }); }); }
+/* ---- the 13 rooms the test page does not have yet: the builder's DRAFT walk maps [Proposal, 30 November].
+   Drawn by eye on a 100-unit grid over Marc's pictures (batch 2 and 3), in the piece's own format and units (2000 x 1125).
+   The painted rooms thread owns walk maps: it checks these with its measuring tools and replaces them in docs/rooms/index.html;
+   when its rooms land, checks/tally_rooms_sync.py --write brings them in and the matching drafts here are deleted. */
+const TLAMPS = { observatory: [[113,383],[457,388],[770,388],[1230,388],[1542,388],[1882,381]], listening: [[58,425],[389,181],[1607,180],[1938,419]], control: [[60,424],[398,167],[1226,109],[1602,162],[1939,419]], power: [[60,424],[407,167],[1587,160]], greenhouse: [[59,421],[409,166],[1587,166],[1939,421]], living: [[60,423],[408,167],[1586,164],[1939,421]], common: [[60,424],[408,167],[694,119],[1303,119],[1588,165],[1938,422]], engine: [[375,235],[550,212],[1525,225],[1725,250]], water: [[59,421],[406,167],[695,119],[1303,118],[1589,166],[1937,422]], galley: [[65,424],[690,145],[1587,166],[1937,422]], fuel: [[59,423],[408,166],[695,120],[1303,119],[1587,165]], sickbay: [[59,420],[407,166],[1587,164],[1758,260]], food: [[58,426],[407,169],[693,121],[1304,119],[1588,173],[1937,426]] };   /* from docs/rooms/stardust_lamps.json (the painted rooms thread's) */
+const TEX = { w: { box: [110, 230, 400, 840], stand: [300, 770], face: 'left', dx: -1, dy: 0 }, e: { box: [1600, 230, 1890, 840], stand: [1700, 770], face: 'right', dx: 1, dy: 0 },
+  n: { box: [820, 80, 1180, 420], stand: [1000, 470], face: 'back', dx: 0, dy: -1 }, s: { box: [650, 900, 1350, 1000], stand: [1000, 965], face: 'front', dx: 0, dy: 1 } };
+function tEx(id, dir, to, o) { const b = Object.assign({}, TEX[dir], o || {}); return { id, box: b.box, stand: b.stand, face: b.face, exit: { to, dx: b.dx, dy: b.dy, enter: [1000, 760], walkIn: [1000, 700], auto: true } }; }
+const tSp = (id, box, stand, face) => ({ id, box, stand, face: face || 'back' });
+/* the usual floor: the back wall meets the floor at about y 430; doorways at the sides; an opening at the front when the room has a way south */
+const tFloor = (south, yb) => { yb = yb || 430; return [[520, yb], [1480, yb], [1620, 580], [1830, 830], [1870, 930]].concat(south ? [[1350, 930], [1350, 995], [650, 995], [650, 930]] : [[1880, 990], [120, 990]]).concat([[130, 930], [170, 830], [380, 580]]); };
+const TD = o => Object.assign({ depth: { yBack: 430, hBack: 175, yFront: 990, hFront: 300 }, dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none', big: 2360, draft: true, blocks: [] }, o);
+const TDRAFTS = {
+  observatory: TD({ name: 'Observatory', dark: 'observatory_dark', lit: 'observatory_lit', open: 'observatory_open', lamps: TLAMPS.observatory, depth: { yBack: 560, hBack: 190, yFront: 990, hFront: 300 },
+    floor: [[260, 600], [700, 560], [1300, 560], [1780, 600], [1880, 790], [1940, 990], [60, 990], [120, 790]],
+    blocks: [[[700, 700], [800, 640], [1000, 615], [1200, 640], [1310, 700], [1290, 830], [1000, 890], [710, 830]], [[1210, 560], [1520, 560], [1520, 690], [1210, 690]]],
+    start: { x: 450, y: 830, face: 'front' },
+    spots: [tEx('toListening', 'e', 'listening', { box: [1620, 360, 1870, 800], stand: [1640, 830], face: 'right' }), tSp('vent', [320, 850, 570, 1000], [450, 830], 'front'),
+      tSp('telescope', [780, 220, 1160, 700], [700, 900]), tSp('diary', [1530, 600, 1620, 690], [1560, 720], 'right'), tSp('peas', [1220, 600, 1300, 680], [1240, 750], 'back')] }),
+  listening: TD({ name: 'Listening Room', dark: 'listening_dark', lit: 'listening_lit', open: 'listening_open', lamps: TLAMPS.listening, floor: tFloor(false),
+    blocks: [[[600, 780], [880, 780], [880, 950], [600, 950]], [[830, 440], [1180, 440], [1180, 560], [830, 560]]],
+    start: { x: 1300, y: 760, face: 'front' },
+    spots: [tEx('toObservatory', 'w', 'observatory'), tEx('toControl', 'e', 'control'), Object.assign(tEx('hatch', 's', 'living', { box: [590, 740, 900, 960], stand: [740, 730], face: 'front' }), {}),
+      tSp('radio', [830, 360, 1180, 450], [1000, 600]), tSp('dish', [830, 30, 1170, 330], [1000, 600]), tSp('printout', [490, 170, 700, 350], [600, 500]),
+      tSp('pipes', [0, 60, 270, 200], [350, 620], 'left'), tSp('underDesk', [860, 470, 1150, 560], [1000, 600]), tSp('desk', [1180, 360, 1260, 450], [1200, 600])] }),
+  control: TD({ name: 'Control Room', dark: 'control_dark', lit: 'control_lit', lamps: TLAMPS.control, floor: tFloor(true),
+    blocks: [[[860, 430], [1100, 430], [1100, 700], [860, 700]], [[960, 590], [1400, 560], [1400, 820], [980, 830]]],
+    start: { x: 1000, y: 880, face: 'back' },
+    spots: [tEx('toListening', 'w', 'listening'), tEx('toPower', 'e', 'power'), tEx('toCommon', 's', 'common'),
+      tSp('mcScreen', [500, 90, 880, 330], [700, 480]), tSp('adaNote', [880, 240, 940, 300], [760, 480]), tSp('wallChart', [1310, 180, 1500, 330], [1400, 480]),
+      tSp('computer', [880, 0, 1100, 420], [800, 600]), tSp('drawer', [990, 700, 1110, 800], [900, 860], 'right'), tSp('thermo', [1860, 580, 1920, 730], [1700, 820], 'right')] }),
+  power: TD({ name: 'Power Room', dark: 'power_dark', lit: 'power_lit', lamps: TLAMPS.power, floor: tFloor(false, 440),
+    blocks: [[[1350, 560], [1580, 560], [1580, 760], [1350, 760]], [[1560, 560], [1790, 560], [1790, 780], [1560, 780]], [[370, 830], [790, 830], [760, 990], [370, 990]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tEx('toControl', 'w', 'control'), Object.assign(tEx('ladder', 's', 'engine', { box: [370, 800, 790, 1000], stand: [880, 900], face: 'left' }), {}),
+      tSp('board', [580, 120, 1420, 440], [1000, 500]), tSp('plan', [1380, 300, 1430, 420], [1350, 500]), tSp('lever', [1350, 420, 1580, 760], [1250, 700], 'right'),
+      tSp('spareBox', [1200, 480, 1300, 560], [1180, 600], 'right'), tSp('cable', [470, 470, 620, 560], [560, 600], 'left')] }),
+  greenhouse: TD({ name: 'Greenhouse', dark: 'greenhouse_dark', lit: 'greenhouse_lit', lamps: TLAMPS.greenhouse, floor: tFloor(true, 470),
+    blocks: [[[190, 540], [470, 520], [470, 780], [190, 790]], [[400, 440], [710, 440], [710, 500], [470, 520], [400, 520]], [[830, 440], [1170, 440], [1170, 480], [830, 480]], [[1290, 440], [1600, 440], [1600, 520], [1420, 520], [1290, 470]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tEx('toLiving', 'e', 'living'), tEx('toWater', 's', 'water'), tSp('vent', [640, 20, 780, 150], [700, 560]),
+      tSp('bed1', [190, 500, 470, 780], [560, 800], 'left'), tSp('emptyBed', [400, 350, 710, 500], [620, 560]), tSp('bed2', [830, 350, 1170, 480], [1000, 540]), tSp('bed3', [1290, 350, 1600, 500], [1400, 560]),
+      tSp('thermo', [210, 420, 290, 560], [500, 820], 'left')] }),
+  living: TD({ name: 'Living Quarters', dark: 'living_dark', lit: 'living_lit', lamps: TLAMPS.living, floor: tFloor(true),
+    blocks: [[[390, 430], [620, 430], [620, 590], [390, 590]], [[1330, 430], [1600, 430], [1600, 580], [1330, 580]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tSp('switch', [60, 610, 160, 720], [300, 860], 'left'), tEx('toGreenhouse', 'w', 'greenhouse'), tEx('toCommon', 'e', 'common'), tEx('toGalley', 's', 'galley'), Object.assign(tEx('hatch', 'n', 'listening', { box: [1020, 0, 1130, 440], stand: [1075, 470] }), {}),
+      tSp('lockers', [680, 170, 830, 450], [760, 480]), tSp('chiefLocker', [830, 170, 990, 450], [910, 480]), tSp('ravisBunk', [400, 220, 610, 380], [680, 620], 'left'), tSp('underBunk', [400, 470, 610, 590], [680, 640], 'left'),
+      tSp('bunks', [1330, 200, 1600, 380], [1300, 620], 'right'), tSp('neatBunk', [1330, 380, 1600, 580], [1300, 640], 'right'), tSp('thermo', [1160, 180, 1215, 320], [1180, 480]),
+      tSp('ceiling', [400, 0, 1000, 110], [1000, 700])] }),
+  common: TD({ name: 'Common Room', dark: 'common_dark', lit: 'common_lit', lamps: TLAMPS.common,
+    floor: [[520, 440], [1480, 440], [1620, 580], [1830, 830], [1870, 900], [1600, 900], [1600, 995], [400, 995], [400, 900], [130, 900], [170, 830], [380, 580]],
+    blocks: [[[420, 580], [820, 580], [820, 830], [420, 830]], [[480, 440], [800, 440], [800, 490], [480, 490]], [[1240, 440], [1440, 440], [1440, 540], [1240, 540]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tEx('toLiving', 'w', 'living'), Object.assign(tEx('glass', 'e', 'engine', { box: [1610, 230, 1880, 800] }), {}), tEx('toControl', 'n', 'control'), tEx('toEntry', 's', 'entry', { box: [400, 900, 1600, 1000] }),
+      tSp('cardTable', [440, 560, 800, 720], [900, 700], 'left'), tSp('seat1', [420, 620, 500, 720], [500, 870], 'left'), tSp('seat2', [700, 620, 790, 720], [880, 760], 'left'), tSp('seat3', [480, 720, 560, 830], [600, 880], 'left'),
+      tSp('bike', [1240, 270, 1440, 540], [1340, 600]), tSp('bikeChart', [1180, 240, 1230, 310], [1200, 480]), tSp('bigScreen', [540, 170, 790, 310], [650, 520])] }),
+  engine: TD({ name: 'Engine Room', dark: 'engine_dark', lit: 'engine_lit', lamps: TLAMPS.engine, depth: { yBack: 500, hBack: 185, yFront: 990, hFront: 300 },
+    floor: [[400, 500], [1580, 500], [1780, 880], [1800, 930], [1280, 930], [1280, 995], [720, 995], [720, 930], [200, 930], [260, 760], [300, 700]],
+    blocks: [[[880, 500], [1480, 500], [1480, 610], [880, 610]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [Object.assign(tEx('glass', 'w', 'common', { box: [270, 320, 460, 780], stand: [430, 770] }), {}), Object.assign(tEx('ladder', 'n', 'power', { box: [700, 40, 870, 500], stand: [790, 540] }), {}), tEx('toFuel', 's', 'fuel', { box: [720, 900, 1280, 1000] }),
+      tSp('engine', [960, 100, 1440, 500], [1200, 680]), tSp('thermo', [100, 540, 170, 720], [360, 820], 'left'), tSp('tallyWall', [1560, 380, 1900, 700], [1560, 760], 'right'),
+      tSp('speakingPipe', [880, 330, 970, 560], [870, 640])] }),
+  water: TD({ name: 'Water Room', dark: 'water_dark', lit: 'water_lit', lamps: TLAMPS.water, floor: tFloor(true),
+    blocks: [[[280, 560], [590, 560], [590, 800], [280, 800]], [[550, 440], [790, 440], [790, 560], [550, 560]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tEx('toGreenhouse', 'n', 'greenhouse'), tEx('toGalley', 'e', 'galley'), Object.assign(tEx('service', 's', 'sickbay'), {}),
+      tSp('tank', [550, 140, 790, 560], [860, 600], 'left'), tSp('tap', [700, 370, 800, 460], [860, 560], 'left'), tSp('cleaner', [280, 360, 590, 560], [660, 720], 'left'), tSp('drain', [540, 650, 720, 800], [760, 820], 'left')] }),
+  galley: TD({ name: 'Galley', dark: 'galley_dark', lit: 'galley_lit', lamps: TLAMPS.galley, floor: tFloor(true),
+    blocks: [[[1050, 560], [1530, 560], [1530, 840], [1050, 840]], [[400, 430], [800, 430], [800, 560], [400, 560]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tEx('toWater', 'w', 'water'), tEx('toEntry', 'e', 'entry'), tEx('toLiving', 'n', 'living'), tEx('toFood', 's', 'food'),
+      tSp('table', [1060, 560, 1520, 700], [950, 720], 'right'), tSp('cup', [1340, 540, 1410, 610], [1300, 880], 'back'), tSp('fridge', [1260, 170, 1440, 450], [1300, 500]),
+      tSp('tinShelf', [500, 170, 620, 340], [600, 600], 'back'), tSp('foodChart', [630, 170, 750, 260], [700, 600]), tSp('wallPanel', [410, 470, 520, 560], [600, 640], 'left')] }),
+  fuel: TD({ name: 'Fuel Store', dark: 'fuel_dark', lit: 'fuel_lit', lamps: TLAMPS.fuel,
+    floor: [[520, 430], [1480, 430], [1620, 580], [1830, 830], [1870, 930], [1550, 930], [1550, 995], [450, 995], [450, 930], [130, 930], [170, 830], [380, 580]],
+    blocks: [[[410, 430], [780, 430], [780, 600], [410, 600]], [[1300, 440], [1790, 440], [1790, 820], [1300, 820]], [[1600, 820], [1800, 820], [1800, 940], [1600, 940]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tEx('toEntry', 'w', 'entry'), tEx('toEngine', 'n', 'engine'), tEx('toHangar', 's', 'hangar', { box: [450, 900, 1550, 1000] }),
+      tSp('pump', [420, 320, 600, 600], [700, 660], 'left'), tSp('testTank', [580, 140, 780, 500], [760, 560]), tSp('drums', [1340, 340, 1780, 820], [1200, 780], 'right'),
+      tSp('drumGap', [1210, 430, 1310, 580], [1200, 640], 'right'), tSp('pipe', [1640, 0, 1780, 820], [1550, 880], 'right')] }),
+  sickbay: TD({ name: 'Sick Bay', dark: 'sickbay_dark', lit: 'sickbay_lit', lamps: TLAMPS.sickbay, floor: tFloor(false),
+    blocks: [[[200, 460], [800, 460], [800, 800], [200, 800]], [[450, 760], [600, 760], [600, 850], [450, 850]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [Object.assign(tEx('service', 'n', 'water', { box: [880, 110, 1110, 420] }), {}), tEx('toFood', 'e', 'food'),
+      tSp('bed', [220, 460, 780, 640], [880, 700], 'left'), tSp('underBed', [380, 640, 720, 780], [860, 820], 'left'), tSp('cupboard', [540, 90, 850, 330], [700, 480]),
+      tSp('heightChart', [1180, 100, 1250, 400], [1220, 480])] }),
+  food: TD({ name: 'Food Storage', dark: 'food_dark', lit: 'food_lit', open: 'food_open', lamps: TLAMPS.food, floor: tFloor(false),
+    blocks: [[[560, 440], [760, 440], [760, 560], [560, 560]], [[1260, 440], [1480, 440], [1480, 600], [1260, 600]], [[400, 430], [560, 430], [560, 560], [400, 560]], [[1420, 430], [1600, 430], [1600, 560], [1420, 560]]],
+    start: { x: 1000, y: 800, face: 'back' },
+    spots: [tEx('toSickbay', 'w', 'sickbay'), tEx('toGalley', 'n', 'galley'), Object.assign(tEx('cargo', 'e', 'docking', { box: [1600, 230, 1880, 820] }), {}),
+      tSp('crate1', [560, 340, 760, 560], [820, 600], 'left'), tSp('crate2', [1260, 380, 1480, 600], [1200, 660], 'right'), tSp('behindCrates', [500, 360, 580, 470], [520, 600], 'back'),
+      tSp('shelf', [580, 180, 790, 380], [850, 470]), tSp('thermo', [40, 560, 110, 770], [300, 820], 'left'), tSp('clipboard', [110, 600, 175, 690], [300, 860], 'left')] })
+};
+/* the piece's own three station rooms join the board: their open ways get the rooms the board says */
+const TEXITFIX = { entry: { toGreenW: 'galley', toFuel: 'fuel', toCommon: 'common' }, hangar: { toFuelN: 'fuel' }, docking: { cargo: 'food' } };
+function tFixExits(R) {
+  if (R.hangar) { if (R.hangar.open) { R.hangar.openAtLaunch = R.hangar.open; delete R.hangar.open; } if (!R.hangar.spots.some(s => s.id === 'switch')) R.hangar.spots.unshift({ id: 'switch', box: [1890, 520, 1960, 630], stand: [1760, 880], face: 'right' }); if (!R.hangar.spots.some(s => s.id === 'floorHatch')) R.hangar.spots.unshift({ id: 'floorHatch', box: [330, 700, 470, 780], stand: [420, 830], face: 'left' }); }      /* the space doors open at launch (part 3), not with the power */
+  Object.keys(TEXITFIX).forEach(r => { const room = R[r]; if (!room) return; room.spots.forEach(sp => { const to = TEXITFIX[r][sp.id]; if (to) sp.exit = Object.assign({ dx: 0, dy: 0, enter: [1000, 800], walkIn: [1000, 760] }, sp.exit || {}, { to, auto: true }); }); });
+  const dirOf = sp => sp.exit.dx ? sp.exit.dx : sp.exit.dy;
+  if (R.entry) R.entry.spots.forEach(sp => { if (sp.id === 'toGreenW') Object.assign(sp.exit, { dx: -1, dy: 0 }); if (sp.id === 'toFuel') Object.assign(sp.exit, { dx: 1, dy: 0 }); if (sp.id === 'toCommon') Object.assign(sp.exit, { dx: 0, dy: -1 }); });
+  if (R.hangar) R.hangar.spots.forEach(sp => { if (sp.id === 'toFuelN') Object.assign(sp.exit, { dx: 0, dy: -1 }); });
+  if (R.docking) R.docking.spots.forEach(sp => { if (sp.id === 'cargo') Object.assign(sp.exit, { dx: -1, dy: 0 }); });
+  const area = b => (b[2] - b[0]) * (b[3] - b[1]); TROOMS.forEach(id => { const room = R[id]; if (room) room.spots = room.spots.map((sp, i) => [sp, i]).sort((x, y) => area(x[0].box) - area(y[0].box) || x[1] - y[1]).map(x => x[0]); });      /* a small thing on a wall inside a doorway's box (a thermometer, a switch) is tapped before the doorway */
+  Object.keys(R).forEach(a => (R[a].spots || []).forEach(sp => { if (!sp.exit || !sp.exit.auto) return; const B = R[sp.exit.to]; if (!B) return;
+    const back = B.spots.find(s => s.exit && s.exit.to === a); if (!back) return; const st = back.stand, c = [1000, 760], d = Math.hypot(c[0] - st[0], c[1] - st[1]) || 1;
+    sp.exit.enter = st.slice(); sp.exit.walkIn = [Math.round(st[0] + (c[0] - st[0]) / d * 200), Math.round(st[1] + (c[1] - st[1]) / d * 200)]; })); }
+/* flat pieces the game lays on the painted walls (cut-outs, not standing on the floor): [room, picture, box, shown while] */
+const TDECO = [['control', 'c6_sticky', [812, 246, 872, 300], t => true], ['sickbay', 'c3b_notebook', [470, 700, 545, 760], t => !t.found.notebook], ['galley', 'c3b_cocoa', [548, 196, 586, 244], t => !t.found.cocoa]];
+/* the game's own drawing for the light and the dark: the glow stars (C, Living Quarters), the chalk tally (B, Engine Room), the wheel tracks (B, Entry Hall; they replace the test page's boot prints) */
+function tStarsSVG() { const st = (x, y, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = (i * 36 - 90) * Math.PI / 180, q = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * q).toFixed(1) + ' ' + (y + Math.sin(a) * q).toFixed(1); } return '<path d="' + d + 'Z"/>'; };
+  let s = ''; [[450, 30], [520, 70], [610, 40], [700, 85], [780, 30], [860, 70], [940, 40]].forEach(p => { s += st(p[0], p[1], 12); });
+  return '<g fill="rgba(140,255,200,.35)" transform="translate(0 0)">' + s.replace(/<path/g, '<path stroke="rgba(140,255,200,.35)" stroke-width="14"') + '</g><g fill="#b8ffd8">' + s + '</g>' +
+    '<g font-family="Chakra Petch, sans-serif" font-size="30" font-weight="700" fill="#b8ffd8" text-anchor="middle"><text x="520" y="115">ADA</text><text x="650" y="125">TEO</text><text x="780" y="115">RAVI</text><text x="900" y="125">NOK</text></g>' +
+    '<path d="M640 150 L470 260 M470 260 l18 -36 M470 260 l38 -6" stroke="#b8ffd8" stroke-width="8" fill="none" stroke-linecap="round"/>'; }
+function tTallySVG() { let s = ''; for (let g = 0; g < 13; g++) { const gx = 1600 + (g % 5) * 56, gy = 420 + Math.floor(g / 5) * 90, n = g < 12 ? 5 : 3;
+    for (let i = 0; i < Math.min(n, 4); i++) s += `<line x1="${gx + i * 10}" y1="${gy}" x2="${gx + i * 10 - 2}" y2="${gy + 52}"/>`; if (n === 5) s += `<line x1="${gx - 8}" y1="${gy + 36}" x2="${gx + 40}" y2="${gy + 14}"/>`; }
+  return '<g stroke="rgba(235,232,220,.55)" stroke-width="4" stroke-linecap="round">' + s + '</g>'; }
+function tTracksSVG() { const a = [930, 960], b = [1620, 700]; let s = ''; for (let i = 0; i < 26; i++) { const t = i / 25, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, k = .55 + .45 * (y - 700) / 260;
+    s += `<rect x="${(x - 14 * k).toFixed(1)}" y="${(y - 16 * k).toFixed(1)}" width="${(11 * k).toFixed(1)}" height="${(4 * k).toFixed(1)}" rx="2"/><rect x="${(x + 4 * k).toFixed(1)}" y="${(y + 10 * k).toFixed(1)}" width="${(11 * k).toFixed(1)}" height="${(4 * k).toFixed(1)}" rx="2"/>`; }
+  return '<g fill="rgba(35,45,58,.45)">' + s + '</g>'; }
+function tLayer(id, cls, svg) { const el = TALLY.api.roomEls[id]; if (!el) return null; let d = el.querySelector('.t-' + cls); if (!d) { d = document.createElement('div'); d.className = cls + ' t-' + cls; d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + svg + '</svg>'; el.appendChild(d); } return d; }
+function tDress() { const t = TS(), api = TALLY.api; if (!api) return;
+  const ent = api.roomEls.entry; if (ent) { const old = ent.querySelector('.onlyLit:not(.t-onlyLit)'); if (old) old.style.display = 'none'; tLayer('entry', 'onlyLit', tTracksSVG()); }      /* the test page's boot prints are a placeholder: the story's secret is small wheel tracks (Mop's) */
+  tLayer('engine', 'onlyLit', tTallySVG());
+  const sl = tLayer('living', 'onlyDark', tStarsSVG()); if (sl) sl.style.display = t.charged ? '' : 'none';      /* glow paint needs charging by the main lights first */
+  TDECO.forEach(([r, img, b, when]) => { const el = api.roomEls[r]; if (!el) return; let im = el.querySelector('img[data-deco="' + img + '"]');
+    if (!im) { im = document.createElement('img'); im.alt = ''; im.dataset.deco = img; im.src = TALLY_IMG + img + (TALLY.webp ? '.webp' : '.png'); im.style.cssText = `position:absolute;left:${b[0]}px;top:${b[1]}px;width:${b[2] - b[0]}px;height:${b[3] - b[1]}px;object-fit:contain;pointer-events:none;z-index:${b[3]}`; el.appendChild(im); }
+    im.style.display = when(t) ? '' : 'none'; });
+  Object.keys(api.ROOMS).forEach(id => { const R = api.ROOMS[id], el = api.roomEls[id]; if (!R.open || !el) return; const im = el.querySelector('.bg.lit'); if (!im) return; const want = t.power ? R.open : R.lit, cur = im.getAttribute('src') || '';
+    if (cur.indexOf('/' + want + '_') < 0) im.src = cur.replace(/\/[a-z]+_(lit|open)_/, '/' + want + '_'); }); }      /* the sealed doors show open in the lit picture once the power is back */
+
 function tShut(id) { const ex = tExitOf(id); if (!ex) return false; return (TSEALED[TS().room] === ex.to && !TS().power) || !tBuilt(ex.to); }
-function tThing(k) { if (k === 'chief') return tChief(), true; if (k === 'robot') return (TS().robotAwake ? tSay('Mop. He beeps, and follows you everywhere.') : tMop()), true;
+function tThing(k) { if (/^plant/.test(k)) return tSay('A plant, dry and drooping. Nobody has watered it for two days.'), true; if (k === 'sprout') return tSay('A tiny apple sprout, in the bed where you planted the seeds.'), true; if (k === 'chief') return tChief(), true; if (k === 'robot') return (TS().robotAwake ? tSay('Mop. He beeps, and follows you everywhere.') : tMop()), true;
   if (k === 'firstaid') { tSay('A first-aid kit.', TS().taken.firstaid ? [] : [['Take the first-aid kit', () => { tGive('firstaid'); TALLY.api.refresh(); tSay('You take the first-aid kit.'); }, 1]]); return true; } return false; }
 function tPowerBack() { const t = TS(); t.power = true; t.off = {}; tLight(); if (t.chief === 'bandaged') t.chief = 'free'; save(); if (S.mode === 'tally') { TALLY.api.refresh(); tSay('Teacher: the power is back (for review; in part 2 the job brings it back). The station hums. Two doors open. Upstairs, the radio crackles.'); } else say('Tally Station: the power is back (for review).'); }
-window.GMQ_ROOMS_HOST = { world: 'station', img: TALLY_IMG, get el() { return $('tallyview'); }, only: TROOMS, things: TTHINGS, ratio: TRATIO,
+window.GMQ_ROOMS_HOST = { world: 'station', img: TALLY_IMG, get el() { return $('tallyview'); }, only: TROOMS, things: TTHINGS, ratio: TRATIO, rooms: TDRAFTS,
   state: () => TS(), save: () => save(), say: (text, btns) => tSay(text, btns), spot: id => tSpot(id), thing: k => tThing(k), arrive: to => tArrive(to), shut: id => tShut(id),
   paused: () => !S || S.mode !== 'tally', cadet: () => TS().cadet || 1, walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
 /* TALLY-END */
