@@ -23,3 +23,14 @@ Doubles (not saved again): IMG_7917 = CW3-R (already saved), IMG_7929 = IMG_7920
 | CW8-R | 8, two puffs, to the side | PASS |
 
 **Still missing:** CW2-R at full size; CW7-F and CW8-F; all seven "walking away" (CW2-B to CW8-B); the props C8 and C9.
+
+## The next 10 (Marc, 30 November): all full size, all pass
+
+| File | Cadet | Walk check |
+|---|---|---|
+| CW7-F | 7, blond, towards you | PASS |
+| CW8-F | 8, two puffs, towards you | PASS |
+| CW2-B to CW8-B | cadets 2 to 8, walking away | all PASS (cadet 2's braids and 6's and 8's puffs show from behind; star badges, no flags) |
+| C8 | the birthday hunt props: the two star-map halves (torn edges, blank label boxes), two open notebooks (blank lines), the beeper with a blank tag, the recorder, a blank card, three presents | kept; nothing written |
+
+**Still missing:** C9 (Gemini's next turn); CW2-R at full size; a redo of CW6-F (her head drops 10%: a crouch). CW4-R (a 4% bob) waits for the painted rooms thread's call.
