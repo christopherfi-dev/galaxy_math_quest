@@ -51,6 +51,12 @@ Version 114 is the split the main thread agreed for Marc: **the cadet picker at 
 - Looked at as pictures at the three sizes. Fixed from the pictures: the room's name hid behind a job; the J3 charts were small; on a phone the tally cut off June (the book and the tally now stay side by side); empty tally rows now say "tap to add a mark".
 - Not done: an iPad, WebKit, the full run of every test.
 
+## 4b. A fault found by playing, and fixed
+
+- For some cadets the stuck room reads 34 degrees (the Greenhouse or the Engine Room, 6 over its top of 28). The warmth chart and the thermometer stopped at 32, so that child could not draw the bar or read the reading.
+- Fixed: both now go to 36. The jobs test now checks 20,000 seeds: every reading is from 0 to 36, and even.
+- It looked like a flaky test at first: each new cadet gets a random seed, so only some runs hit it.
+
 ## 5. Shortcuts and known limits
 
 - `tally_test.js`'s main road still brings the power back with the Teacher's button. The real road (J2, J4, the dial, the lever) is played in `tally_jobs_test.js`.
