@@ -58,7 +58,7 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.locator('#leave').tap();
     // a word box never shows it
     await p.locator('#cmd').tap(); if ((await pad()).shown) bad.push(name + ': the pad shows for the command line');
-    await p.evaluate(() => { goStation(); S.ship = ''; shipReport(); }); await p.waitForTimeout(300); await p.locator('#shipname').tap(); if ((await pad()).shown) bad.push(name + ': the pad shows for the ship-name box'); await p.locator('#later').tap();
+    await p.evaluate(() => { goStation(); S.ship = ''; shipReport(); }); await p.waitForTimeout(300); if (await p.locator('#shipname').count()) bad.push(name + ': [v112] the ship report should have no typed name box (names come from the list)'); if ((await pad()).shown) bad.push(name + ': the pad shows on the ship report'); await p.locator('#later').tap();
     console.log(`${name}: pad checked`); await ctx.close();
   }
   for (const t of bad) console.log('  PROBLEM', t);
