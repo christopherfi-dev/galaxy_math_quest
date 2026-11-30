@@ -28,6 +28,13 @@ Once the power is back, Mission Control asks for two more jobs: "In the Power Ro
 
 Leaving and a reload keep the dials, the place in the recording, the tally and the graph.
 
+## 1b. The main thread's notes on the plan (30 November), done
+
+- **Colour-blind children:** each signal has a shape and a place, not only a colour: the red circle, the blue square, the green triangle, the yellow star. Each lamp stays in its own place and draws its shape. Each tally row and graph row starts with the shape. The words name both ("the blue square!", "more of the green triangle").
+- **The flicker:** only the board's own picture flickers, never a room's lights. [Conflict: Scope J5 says "the lights dim"; Scope §5b says the board never dims a room's lights. §5b wins, as the main thread agreed.]
+- **Tempo:** before it plays, the child can choose "Speed: slower (one every 3 seconds)". Pause stays. A wrong tally also makes the next play slower.
+- A fault found in the pictures while doing this: a tally tap replaced the row's shape with a second "tap to add a mark". The marks now have their own box. Fixed and tested.
+
 ## 2. Numbers
 
 - J5 and J6 use their own seed stream (`tNums2`), so J2 and J3's numbers (check number 442324411) did not move.
