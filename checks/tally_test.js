@@ -160,7 +160,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await p.evaluate(() => { const t = GMQRooms.THINGS.chief; GMQRooms.tapAt(t.x, t.y - 80); }); await idle(p); await btn(p, /first-aid kit/);
     want('station: the kit given through the vent: bandaged, still shut in', await p.evaluate(() => S.tally.chief === 'bandaged'), await lastLine(p));
     await p.evaluate(() => tPowerBack()); await sleep(1500);
-    want('station: power back: the Chief is free and waits in Food Storage; the sealed doors show open', await p.evaluate(() => S.tally.chief === 'free' && GMQRooms.THINGS.chief.room === 'food' && /observatory_open_/.test(GMQRooms.roomEls.observatory.querySelector('.bg.lit').getAttribute('src'))), await p.evaluate(() => S.tally.chief));
+    want('station: power back: the Chief is free and waits in Food Storage; the sealed doors show open', await p.evaluate(() => S.tally.chief === 'free' && GMQRooms.THINGS.chief.room === 'food' && GMQRooms.roomEls.obs.querySelector('.bg.lit').getAttribute('src').indexOf('/' + GMQRooms.ROOMS.obs.open + '_') >= 0), await p.evaluate(() => S.tally.chief));
     await goTo(p, 'listen'); want('station: the Observatory door opens with the power', await p.evaluate(() => S.tally.room === 'listen'));
     await goTo(p, 'living'); await tap(p, 'chiefLocker'); await btn(p, /Use the key card/);
     await tap(p, 'switch'); await btn(p, /lights off/); await sleep(1600);
