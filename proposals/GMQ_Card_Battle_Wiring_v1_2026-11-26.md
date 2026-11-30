@@ -279,3 +279,8 @@ GMQBattleOwn.receive(answer);                 // the answer as it is
 **Tests:** `checks/friendly_live_engine_test.js` (3,000 battles), `checks/friendly_live_server_test.js` (the real server, two made-up cadets), `checks/friendly_room_test.js` (the game).
 
 **The station ship (added the same day, switched off).** The server's flag `'friendly_ship' => true` (in `api/config.php`) adds `ship` to each seat of a friendly battle. `ship` is the five parts the child fitted at the station, built by the server from `S.pv` and the game's PVER table. `GMQBattle.liveShipOf` turns it into battle parts. It replaces the part cards; upgrades still add Level 2. [Proposal] A fitted part has at least `SHIP_FLOOR` = 5 HP in a battle, because of the red Pulsar Phaser's 0 HP. The game needs no change for this: the piece reads `ship` from the server's answer.
+
+**Marc said yes (30 November, decision 10).**
+- The flag is now on by default. `'friendly_ship' => false` turns it off.
+- The game's own-cards battle against the computer passes `ship: batShip()`: the five parts fitted at the station, or nothing until all five are fitted. The piece gives a fitted part at least 5 HP there too [Proposal].
+- In a friendly battle, the classmate's ship is shown by its name, not as "the enemy": in the top bar, on the stage, on their order card, in the winner banner and on the first screen (`foeLabel()`).

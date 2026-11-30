@@ -89,20 +89,36 @@ The line numbers below are in version 113 (65dc481), before this change.
 - The browser tests play each child's choices with the computer's "clever" pick, not with real taps on the choice screens. The card taps are real.
 - The part cards on the first screen show their base HP and AP. The Level 2 numbers appear in the battle itself, as in the own-cards battle against the computer.
 
+## 4b. Marc's answers (30 November, through the main thread), and what changed
+
+- **Decision 10: yes.** [Source: Marc, 30 November: "Once they finish the KIS space station initial quests they should have their own ship that they battle with."]
+  - **The server:** the station ship is on by default. `'friendly_ship' => false` in `api/config.php` turns it off; Marc never needs to edit the file.
+  - **The game:** the own-cards battle against the computer passes the fitted ship too (`batShip()` in `batGo`, marked `[friendly]`).
+  - **Who it applies to:** only a child with all five parts fitted. Until then, the part cards fly.
+  - **The practice deck** keeps five Standard parts.
+  - **The 5 HP floor** for a fitted part is my Proposal. It applies in both kinds of battle.
+- **Picks 1 to 4: yes.**
+- **Pick 6: yes.** In a friendly battle, the classmate's ship is called by its name, never "the enemy". This applies in the top bar ("THE KIND FOX ATTACK"), on the stage, on their order card, in the winner banner and on the first screen ("The Kind Fox, Cadet Orbit's ship"). A classmate with no ship name yet is called by their cadet name ("CADET NOVA").
+  - The battle's log lines (the engine's words, such as "The enemy's Guard ...") still say "the enemy". [Shortcut, not changed]
+- **Not done:** the saved-deck battle (`rival.ship`). The piece already takes it, but the server's `battle_start` does not send it, and the game does not open that battle yet.
+- **Tests:**
+  - New `friendly_own_ship_test.js`: the computer battle at three sizes. It checks the fitted ship, the floor line, the Pulsar Phaser at 5 HP, the practice deck staying Standard, and four parts fitted meaning no station ship.
+  - `friendly_live_server_test.js`: parts 1 to 7 now run with the flag turned off, part 8 with the default (on), and there are new checks of the ship-name labels.
+
 ## 5. Open points for Marc (each a Proposal, with my pick)
 
 1. **When friendly battles open.** My pick: when both children have finished the 15 station tasks (their own ship). Other option: from the first part card or upgrade a child owns. That would be sooner, but early ships are mostly Standard parts and borrowed cards.
 2. **Where a child chooses their Spy and part cards.** Today they choose on the training screen, before a battle with their own cards against the computer. A friendly battle uses those choices, and they cannot change on its first screen. My pick: keep it that way. Other option: let the child choose on the friendly battle's first screen. That would need a step where both iPads agree before round 1, so it costs more work and more chances to go out of step.
 3. **A child who never chose.** Each part flies as the first part card they own for it (as a classmate's saved deck flies). The Spy is picked by their own pack seed. My pick: keep it. The other option is Standard parts until the child chooses.
 4. **The count.** My pick: a friendly battle uses one battle from the same count, as a live battle does today (decision 1 of 29 November). Other option: friendly battles are free. But they are live, so a free one could fill a lesson.
-5. **The station ship (decision 10, put to Marc by the main thread).** It is built and switched off. Turn it on with one line in the server's `api/config.php`: `'friendly_ship' => true`.
+5. **The station ship (decision 10: Marc said yes; see 4b).** It is on by default. `'friendly_ship' => false` in the server's `api/config.php` turns it off.
    - With the flag on, the server reads the ship each child fitted at the station from their saved game (`S.pv`) and the game's table of part versions (copied into the server, and checked by `checks/friendly_ship_table_check.js`). A page cannot claim a better ship.
    - The station ship then replaces the child's part cards. Lasting upgrades still add Level 2 on top.
    - A child who has not fitted all five parts flies their part cards, as with the flag off.
    - **The 0 HP red Pulsar Phaser.** At the station it has 0 HP. A part at 0 HP is lost before round 1, so that ship could never attack. **My pick [Proposal]: in a battle, every fitted part has at least 5 HP** (`SHIP_FLOOR` in the engine, one number). Only the Pulsar Phaser is affected today; its 20 AP stay. The first screen tells the child in one line: "In a battle, every part you fitted has at least 5 HP."
    - Other options: (a) give the Pulsar Phaser its own HP of 5 in the station's table, which also changes the station's report; (b) keep 0 HP and let it count as lost, which punishes an unlucky draw in every battle; (c) keep the part cards for battles and use the station ship only for the picture.
-   - Both settings are tested: the engine test plays 3,000 battles with station ships (`friendly_live_engine_test.js`) and 3,000 without (`--no-ship`). The server test plays one battle with the flag off and one with it on.
-6. **The classmate is still "the enemy"** in the battle (the open point of 29 November). It reads harsher in a friendly battle. My pick: in friendly battles, name their ship in the top bar.
+   - Both settings are tested: the engine test plays 3,000 battles with station ships (`friendly_live_engine_test.js`) and 3,000 without (`--no-ship`). The server test plays battles with it turned off and with the default (on).
+6. **The classmate is called by their ship's name** in a friendly battle, not "the enemy" (Marc: yes, see 4b).
 7. **Privacy:** the room now shows whether a classmate has finished the station, by whether "Friendly battle" appears. Their cards reach the other iPad only as ids inside the battle, never on the screen.
 
 ## 6. Things to check that could prove this wrong

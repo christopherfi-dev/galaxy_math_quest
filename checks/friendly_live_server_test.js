@@ -15,7 +15,7 @@ const { chromium } = require('playwright'); const { spawn, execFileSync } = requ
 const ROOT = path.resolve(__dirname, '..'), SRC = path.join(ROOT, 'engines', 'gmq-world', 'server'), SHOTS = process.argv[2] || '';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gmqfriend-')), WEB = path.join(TMP, 'web'), DATA = path.join(TMP, 'data'), PORT = 9300 + Math.floor(Math.random() * 300);
 fs.cpSync(SRC, WEB, { recursive: true }); fs.mkdirSync(DATA); fs.copyFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), path.join(WEB, 'api', 'cards.json'));
-fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' => ${JSON.stringify(DATA)}, 'ai' => ['provider' => ''], 'live_seconds' => 10];`);
+fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' => ${JSON.stringify(DATA)}, 'ai' => ['provider' => ''], 'live_seconds' => 10, 'friendly_ship' => false];`);   // parts 1-7: the station ship turned off; part 8: the default (on)
 execFileSync('php', [path.join(WEB, 'tools', 'set-teacher-password.php'), 'orbit-teacher-77', DATA]);
 const CARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), 'utf8'));
 const FILE = 'file://' + path.resolve(ROOT, 'docs', 'battle', 'own.html');
@@ -74,7 +74,7 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
     let BID = yes.battle.id; const first = await N({ action: 'live', battle: BID, seen: 0, wait: null });
     const ids = list => list.slice().sort().join();
     want('the server sends each seat\'s own cards, from its saved game (Nova\'s 24, Orbit\'s 9), not the cards claimed in the request', first.deck === 'own' && first.kind === 'friendly' && ids(first.own[0].cards) === ids(NOVA) && ids(first.own[1].cards) === ids(ORBIT), JSON.stringify(first.own && first.own.map(o => o.cards.length)));
-    want('the flag is off (as shipped): no station ship is sent, although Nova fitted all five parts', !('ship' in first.own[0]) && !('ship' in first.own[1]), JSON.stringify(first.own[0].ship));
+    want('the flag turned off (\'friendly_ship\' => false): no station ship is sent, although Nova fitted all five parts', !('ship' in first.own[0]) && !('ship' in first.own[1]), JSON.stringify(first.own[0].ship));
     want('the starter pack seeds are the saved games\' own (packSeed)', first.own[0].pack === 123457 && first.own[1].pack === 98765, JSON.stringify(first.own.map(o => o.pack)));
     want('Nova\'s chosen Spy is kept (she owns it); Orbit\'s Spy is dropped (he does not own it)', first.own[0].spy === spies[1] && first.own[1].spy === null, JSON.stringify(first.own.map(o => o.spy)));
     want('part kinds are cleaned ("golden" is not a kind)', JSON.stringify(first.own[1].kinds) === JSON.stringify(['standard', 'lucky', 'lucky', 'lucky', 'lucky']), JSON.stringify(first.own[1].kinds));
@@ -126,6 +126,8 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
     const orbitOnly = ORBIT.map(id => (CARDS.cards.concat(CARDS.upgrades, CARDS.parts).find(c => c.id === id) || {}).name).filter(n => n && !NOVA.map(id => (CARDS.cards.concat(CARDS.upgrades, CARDS.parts).find(c => c.id === id) || {}).name).includes(n));
     want('no card of Orbit\'s is named on Nova\'s first screen (the deck is hidden)', orbitOnly.every(n => !wa.all.includes(n)), orbitOnly.filter(n => wa.all.includes(n)).join(', '));
     want('Nova\'s ship shows her own part cards', /your own part cards/.test(wa.ship), wa.ship);
+    const hA = await A.fr.locator('#oenemyh').textContent(), hB = await Bp.fr.locator('#oenemyh').textContent();
+    want('the classmate\'s ship is named, not "the enemy": "The Kind Fox, Cadet Orbit\'s ship" / "Cadet Nova\'s ship" (no ship name yet)', hA === 'The Kind Fox, Cadet Orbit\u2019s ship' && hB === 'Cadet Nova\u2019s ship' && !/the enemy/i.test(wa.enemy), hA + ' / ' + hB + ' / ' + wa.enemy);
     if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await A.page.screenshot({ path: path.join(SHOTS, 'friendly_first_1180x745.png') }); await Bp.page.screenshot({ path: path.join(SHOTS, 'friendly_first_820x1180.png') }); }
     const look = await A.fr.locator('#olook').isVisible();
     if (look) { await A.fr.locator('#olook').click(); await sleep(200); const g = await A.fr.locator('#ogrid').innerText().catch(() => ''); const n = await A.fr.locator('#ogrid .dc').count();
@@ -134,7 +136,9 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
     for (let t = 0; t < 4000 && !(A.over && Bp.over); t++) {
       await poll(A); await poll(Bp); await child(A); await child(Bp);
       if (t % 3 === 2) { const x = await state(A), y = await state(Bp); if (x && y && x.n === y.n) { looks++; const m = mirror(x, y); if (m) worst = m + ' at move ' + x.n; } }
-      if (t === 30 && SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'friendly_battle_1180x745.png') });
+      if (t === 30) { if (SHOTS) { await A.page.screenshot({ path: path.join(SHOTS, 'friendly_battle_1180x745.png') }); await Bp.page.screenshot({ path: path.join(SHOTS, 'friendly_battle_820x1180.png') }); }
+        const la = await A.inner(() => document.getElementById('eatk').textContent + ' | ' + document.getElementById('stagewrap').textContent).catch(() => ''), lb = await Bp.inner(() => document.getElementById('eatk').textContent).catch(() => '');
+        want('in the battle the top bar and the stage name the classmate\'s ship ("THE KIND FOX"), never "ENEMY"', /THE KIND FOX ATTACK/.test(la) && /THE KIND FOX/.test(la.split(' | ')[1] || '') && !/ENEMY/.test(la) && /CADET NOVA/.test(lb), la.slice(0, 200) + ' / ' + lb); }
       await sleep(30);
     }
     const sa = await state(A);
@@ -155,15 +159,15 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
     want('the record (start by seat, and the server\'s moves) plays again to the same winner (the Desk)', rec && rec.start && rec.start.deck === 'own' && R === A.over.winner, R + ' vs ' + A.over.winner);
     want('no error on either page', !A.errs.length && !Bp.errs.length, A.errs.concat(Bp.errs).join(' | '));
     await A.ctx.close(); await Bp.ctx.close();
-    // ---------- 8. the flag on: the ship fitted at the station flies (decision 10, waiting on Marc) ----------
+    // ---------- 8. the default (on): the ship fitted at the station flies (Marc, 30 November, decision 10: yes) ----------
     {
-      fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' => ${JSON.stringify(DATA)}, 'ai' => ['provider' => ''], 'live_seconds' => 10, 'friendly_ship' => true];`); await sleep(1100);   // config.php changed: the server is started with opcache.revalidate_freq=0, and a file's time is in whole seconds
+      fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' => ${JSON.stringify(DATA)}, 'ai' => ['provider' => ''], 'live_seconds' => 10];`);   // no friendly_ship key: the default, on (Marc, 30 November) await sleep(1100);   // config.php changed: the server is started with opcache.revalidate_freq=0, and a file's time is in whole seconds
       for (const c of [N, O]) await c({ action: 'room', here: true });
       const r3 = await N({ action: 'room' }); await N({ action: 'invite', to: r3.here.find(h => h.cadet === 'Cadet Orbit').id, kind: 'friendly', ship: { kinds: ['standard', 'standard', 'standard', 'striker', 'standard'] } });
       const o3 = await O({ action: 'room' }), y3 = await O({ action: 'invite_answer', id: o3.invites[0].id, yes: true, ship: { ship: [{ part: 'Weapons', name: 'Mega Gun', hp: 99, ap: 99 }] } });
       BID = y3.battle.id; const f3 = await N({ action: 'live', battle: BID, seen: 0, wait: null }), sh = f3.own[0].ship || [];
-      want('flag on: the server sends Nova\'s station ship, from her saved game (Stellar Reactor, Pulsar Phaser 0 HP ...)', sh.length === 5 && sh[0].name === 'Stellar Reactor' && sh[3].name === 'Pulsar Phaser' && sh[3].hp === 0 && sh[3].tier === 'red', JSON.stringify(sh));
-      want('flag on: Orbit fitted only four parts, so no station ship; a ship claimed in the request is ignored', !('ship' in f3.own[1]), JSON.stringify(f3.own[1].ship));
+      want('on by default: the server sends Nova\'s station ship, from her saved game (Stellar Reactor, Pulsar Phaser 0 HP ...)', sh.length === 5 && sh[0].name === 'Stellar Reactor' && sh[3].name === 'Pulsar Phaser' && sh[3].hp === 0 && sh[3].tier === 'red', JSON.stringify(sh));
+      want('on by default: Orbit fitted only four parts, so no station ship; a ship claimed in the request is ignored', !('ship' in f3.own[1]), JSON.stringify(f3.own[1].ship));
       const A = await iPad(0, N, [1180, 745]), Bp = await iPad(1, O, [820, 1180]);
       await A.fr.locator('#ownsetup.open').waitFor(); await Bp.fr.locator('#ownsetup.open').waitFor();
       const w3 = await words(A);
@@ -178,10 +182,9 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
       const P0 = first3 && first3.start.kinds[0];
       want('in the battle Nova flies the station ship: the Pulsar Phaser has 5 HP (the floor), the Stellar Reactor 30 + 4 for her Level 2 Engine', P0 && P0[3].name === 'Pulsar Phaser' && P0[3].hp === 5 && P0[0].name === 'Stellar Reactor' && first3.P[0].parts[0].max === 34, JSON.stringify(P0 && P0.map(k => [k.name, k.hp])));
       want('Orbit (no full station ship) flies his part cards, the same on both iPads', first3 && first3.start.kinds[1][1] === 'lucky', JSON.stringify(first3 && first3.start.kinds[1]));
-      want('flag on: the battle ends on both iPads, exact mirrors all through (' + looks + ' looks)', !!(A.over && Bp.over) && looks > 3 && !worst, worst);
-      want('no error on either page (flag on)', !A.errs.length && !Bp.errs.length, A.errs.concat(Bp.errs).join(' | '));
+      want('on by default: the battle ends on both iPads, exact mirrors all through (' + looks + ' looks)', !!(A.over && Bp.over) && looks > 3 && !worst, worst);
+      want('no error on either page (on by default)', !A.errs.length && !Bp.errs.length, A.errs.concat(Bp.errs).join(' | '));
       await A.ctx.close(); await Bp.ctx.close();
-      fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' => ${JSON.stringify(DATA)}, 'ai' => ['provider' => ''], 'live_seconds' => 10];`);
     }
     // ---------- 7. the phone ----------
     if (SHOTS) {
