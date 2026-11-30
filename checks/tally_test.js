@@ -186,6 +186,24 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     want('station: no page errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
 
+
+  // GALAXY DATABA (the main thread's review, 30 November): flying in Databa is not docking. Two reloads in space stay in space;
+  // only a dock (a tap on the galaxy, or typed "dock") enters Tally Station, and never the old six-room ship.
+  { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.goto(FILE); await sleep(600); await p.evaluate(() => { skipIntro(); goSpace(); S.at = 'databa'; SP.to = null; save(); }); await sleep(500);
+    await p.reload(); await sleep(900); await p.reload(); await sleep(900);
+    want('databa: two reloads in Galaxy Databa stay in space', await p.evaluate(() => S.mode === 'space' && S.at === 'databa' && $('tallyview').hidden), await p.evaluate(() => S.mode));
+    want('databa: the space words offer docking at Tally Station', await p.evaluate(() => hereWords().some(w => w[0] === 'dock' && /Tally Station/.test(w[1]))));
+    await p.evaluate(() => act('dock')); await sleep(900);
+    want('databa: typed "dock" docks at Tally Station, not the old ship', await p.evaluate(() => S.mode === 'tally' && !$('tallyview').hidden), await p.evaluate(() => S.mode));
+    const pk = await p.evaluate(() => ({ strip: lines.map(l => l.text || '').join(' | '), place: getComputedStyle($('place')).visibility }));
+    want('databa: while the picker is open the strip says only "Pick your cadet." and the room name hides', pk.strip === 'Pick your cadet.' && pk.place === 'hidden', JSON.stringify(pk));
+    await p.click('#tallyview [data-cad="6"]'); await sleep(600);
+    want('databa: after the pick the room name is back', await p.evaluate(() => getComputedStyle($('place')).visibility === 'visible'));
+    want('databa: no page errors', !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close(); }
   // THE MAIN ROAD WITHOUT SECRETS (Marc, 30 November, through the main thread: "Is the station still solvable without the secrets?").
   // A child who finds no secret and does no side job walks the main road to the end this version has. In 113: the first-aid kit,
   // the power back (the Teacher's button stands in for part 2's job), through the Observatory's door (never the vent), and the Chief freed.
@@ -206,6 +224,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await p.evaluate(() => tPowerBack()); await sleep(1200);
     want('main road: with the power, the Observatory is reached through its door', await walkTo('observatory'), await p.evaluate(() => S.tally.room));
     await p.evaluate(() => { const t = GMQRooms.THINGS.chief; GMQRooms.tapAt(t.x, t.y - 80); }); await idle(p); await btn(p, /first-aid kit/);
+    want('main road: the cadet stands beside the Chief, not in front of her', await p.evaluate(() => Math.abs(S.tally.x - GMQRooms.THINGS.chief.x) > 120), await p.evaluate(() => [S.tally.x, GMQRooms.THINGS.chief.x]));
     const end = await p.evaluate(() => ({ chief: S.tally.chief, found: tFound(), finds: ((S.sd && S.sd.finds) || []).filter(f => /^tally-/.test(f)) }));
     want('main road: the Chief is freed, and not one secret was needed or found', end.chief === 'free' && end.found === 0 && !end.finds.length, JSON.stringify(end));
     want('main road: no page errors', !errs.length, errs.slice(0, 3).join(' | '));
