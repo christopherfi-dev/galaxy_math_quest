@@ -68,3 +68,12 @@ Version 114 is the split the main thread agreed for Marc: **the cadet picker at 
   - Each face is drawn with the flat mapping nearest all four corners. The Engine Room's plate is twisted, so its corners can be up to 4 picture units off. Looked at: it sits on the plate.
   - The log screen in the Hangar says "SHUTTLE LOG"; the two charts open in the picture when it is tapped.
 - Friendly battles (96f0043, 5f39ffd) are merged into 114, as the main thread asked.
+
+## 6. The main thread's review of 3861334, and what changed
+
+1. **J2's question could be read two ways** (April, the last month with visits, or May, the first with none). It now asks one thing: "What was the first month with no visits at all?" The Mission panel, the wrong-month words and the done words say the same. `tally_jobs_check.py` now checks that this has one answer on every seed: every month before the stop month had visits, and the stop month had none.
+2. **J3's words:** the pulled day ties on fuel with one other day (the long run). That is on purpose: the fuel chart alone must not give the answer. So the words changed, not the numbers: "It burned 60 litres, as much as day N, yet it went the least far." `tally_jobs_check.py` checks that exactly one other day ties at 60, and that it is the long run.
+3. **The credit line:** "1 whole credit buys a common card." Credits stopped buying battles on 29 November [Marc]. The old line was in `creditWin`, shared by every game that gives a quarter credit; `time_wisps_test.js` changed with it. Nothing in the code spends credits on battles.
+4. **The picture graph:** every month's count is 2, 4, 6 or 8 (or 0), so whole stamps always fit. `tally_jobs_check.py` already checked this on 20,000 seeds.
+5. **The word strip** under the picture hides while a job is open, and comes back when it closes. Tested.
+6. **Friendly battles a749d42** is merged.

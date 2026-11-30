@@ -90,6 +90,10 @@ def check(seed):
     if not any(0 < f[i] <= 20 and d[i] >= 110 for i in range(p)): bad.append('no helped day')
     if any(x % 10 or x < 0 or x > 60 for x in f) or any(x % 10 or x < 20 or x > 180 for x in d): bad.append('scales')
     if p == n - 1: bad.append('pulled day is the last bar')
+    # the win words: "It burned 60 litres, as much as day L, yet it went the least far" (one other day, the long run, ties on fuel)
+    if f[p] != 60 or [i for i in range(n) if f[i] == 60 and i != p] != [v['kinds'].index('long')]: bad.append('the win words name the wrong tie')
+    # J2's question, "What was the first month with no visits at all?", has one answer: the stop month (every month before it had visits)
+    if any(x == 0 for x in vs[:st]) or vs[st] != 0: bad.append('the first month with no visits is not the stop month')
     return bad
 
 if __name__ == '__main__':

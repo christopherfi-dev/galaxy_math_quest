@@ -37,7 +37,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
     const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
     await readAll();
-    want(`${name}: Mission Control asks for the visitors' book first`, /visitors' book on its stand.*In which month did the visits stop/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    want(`${name}: Mission Control asks for the visitors' book first`, /visitors' book on its stand.*What was the first month with no visits at all\?/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
     // the painted rooms thread's faces: each SAFE sign shows its room's range; the Handbook lies on the welcome crate until taken
     if (name === 'ipad') want('faces: the four signs on the walls show their rooms\' safe ranges, the log screen is written', await p.evaluate(() => { const A = TALLY.api; return [['control', 0], ['living', 1], ['greenhouse', 2], ['engine', 4]].every(([r, i]) => { const d = A.roomEls[r].querySelector('.t-tface'), w = tjWarmOf(i); return d && d.textContent.includes(`${w.lo} to ${w.hi}`); }) && /SHUTTLE/.test(A.roomEls.hangar.querySelector('.t-tface').textContent); }));
     want(`${name}: the Handbook lies on the welcome crate`, await p.evaluate(() => TALLY.api.roomEls.docking.querySelector('.t-tface').innerHTML.includes('#1f3a6e')));
@@ -75,7 +75,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { const v = tjNums(); TJ().j2.stamps = v.visits.slice(); save(); tjJ2(); }); await click('tjdone');
     want(`${name}: a graph with one stamp per visit (not per 2) is refused`, /rows? (does|do) not match your tally\. Each stamp is 2 visits\./.test(await msg()), await msg());
     await p.evaluate(() => { const v = tjNums(); TJ().j2.stamps = v.visits.map(n => n / 2); save(); tjJ2(); }); await click('tjdone');
-    want(`${name}: then the question`, /In which month did the visits stop/.test(await desk())); await shot('5_j2_ask');
+    want(`${name}: then the question`, /What was the first month with no visits at all\?/.test(await desk())); await shot('5_j2_ask');
     const v = await p.evaluate(() => tjNums());
     await click('tjm0'); want(`${name}: a month with visits: "Ships still came"`, /Ships still came in January/.test(await msg()), await msg());
     if (v.stop < 5) { await click('tjm' + (v.stop + 1)); want(`${name}: a later empty month: when did they stop?`, /none came the month before it either/.test(await msg()), await msg()); }
