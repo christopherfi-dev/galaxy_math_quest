@@ -394,14 +394,14 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tallyview[hidden] { display: none; }
 #tallyview .rm-wrap { position: absolute; overflow: hidden; touch-action: manipulation; cursor: pointer; }
 #tallyview .rm-bar { display: none; }
-#tallyview .tpick { position: absolute; inset: 0; z-index: 20; background: rgba(5,10,18,.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5vh; padding: 10px; }
+#cadpick.tpick, #tallyview .tpick { position: absolute; inset: 0; z-index: 20; background: rgba(5,10,18,.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5vh; padding: 10px; }
 #tallyview .tpick[hidden] { display: none; }
 body.tpicking #place { visibility: hidden; }
-#tallyview .tpick h2 { margin: 0; font: 700 1.35rem var(--display); color: #e8eef8; }
-#tallyview .tpgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; flex: 1 1 auto; min-height: 0; }
-#tallyview .tpgrid button { background: #1c2c46; border: 3px solid #33476a; border-radius: 14px; padding: 4px; min-height: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-#tallyview .tpgrid button.on { border-color: #ffb23e; }
-#tallyview .tpgrid img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+#cadpick h2, #tallyview .tpick h2 { margin: 0; font: 700 1.35rem var(--display); color: #e8eef8; }
+#cadpick .tpgrid, #tallyview .tpgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; flex: 1 1 auto; min-height: 0; }
+#cadpick .tpgrid button, #tallyview .tpgrid button { background: #1c2c46; border: 3px solid #33476a; border-radius: 14px; padding: 4px; min-height: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+#cadpick .tpgrid button.on, #tallyview .tpgrid button.on { border-color: #ffb23e; }
+#cadpick .tpgrid img, #tallyview .tpgrid img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 </style>
 
 <div id="kb" hidden role="group" aria-label="Small keyboard"><div id="kbbar"><span id="kbgrip">⠿ move me</span><span><button type="button" id="kbbig" aria-label="Use the big keyboard">Big keys</button> <button type="button" id="kbx" aria-label="Hide the keyboard">✕</button></span></div><div id="kbkeys"></div></div>
@@ -921,11 +921,11 @@ function drawStatus() { setTimeout(drawMenu, 0); fitSoon();
   $('status').innerHTML = `<span class="chip${secCount() ? ' on' : ''}">Secrets ${secCount()} of ${TOTAL_SECRETS}</span>` +
     `<span class="chip${S.parts.length ? ' on' : ''}">Parts ${S.parts.length} of 5</span><span class="chip${tasksDone() ? ' on' : ''}">Tasks ${tasksDone()} of 15</span>${S.v ? `<span class="chip on">Mission ${STEPS.filter(x => vDone(x[0])).length} of ${STEPS.length}</span>` : ''}<span class="chip${S.cards.length ? ' on' : ''}">Cards ${S.cards.length}</span><span class="chip on">Battles left ${batLeft()}</span>${S.market && S.market.log && S.market.log.length ? `<span class="chip on">Gems ${num(S.market.gems)}</span>` : ''}${S.q4 ? `<span class="chip on">Credits ${fmtQ(S.q4)}</span>` : ''}${S.c ? `<span class="chip${Object.keys(S.c.done).length ? ' on' : ''}">Chronosia ${Object.keys(CQ).filter(q => S.c.done[q]).length} of ${Object.keys(CQ).length}</span>` : ''}${S.xy ? `<span class="chip${xCount() ? ' on' : ''}">Xylophora ${xCount()} of 5</span>` : ''}${S.sd ? `<span class="chip${sCount() ? ' on' : ''}">Stardust ${sCount()} of 5</span>` : ''}${S.w && S.w.seen.length ? `<span class="chip${S.w.finds.length ? ' on' : ''}">Star seeds ${S.w.finds.length} of 20</span>` : ''}`;
   drawMission();
-  $('partsbox').innerHTML = `<p class="shipline">Your ship's name: <b>${S.ship ? esc(S.ship) : 'none yet'}</b> <button class="btn quiet" type="button" data-shipname="1">${S.ship ? 'Change the name' : 'Name my ship'}</button></p>${S.tally && S.tally.cadet ? '<p class="shipline">Your cadet: <b>the one you picked</b> <button class="btn quiet" type="button" data-cadetpick="1">Change my cadet</button></p>' : ''}<h3>Your ship: ${S.parts.length} of 5 parts fitted</h3><p class="note">Each part needs three tasks. Each task gives a card. ${REALON.on ? 'Purple tasks are done in real life, with your teacher.' : 'Every task is played here.'}</p>` +
+  $('partsbox').innerHTML = `<p class="shipline">Your ship's name: <b>${S.ship ? esc(S.ship) : 'none yet'}</b> <button class="btn quiet" type="button" data-shipname="1">${S.ship ? 'Change the name' : 'Name my ship'}</button></p>${S.cadet ? '<p class="shipline">Your cadet: <b>the one you picked</b> <button class="btn quiet" type="button" data-cadetpick="1">Change my cadet</button></p>' : ''}<h3>Your ship: ${S.parts.length} of 5 parts fitted</h3><p class="note">Each part needs three tasks. Each task gives a card. ${REALON.on ? 'Purple tasks are done in real life, with your teacher.' : 'Every task is played here.'}</p>` +
     (S.parts.length ? `<div class="vmsg"><b>Voltara's message so far</b>${VMSG.slice(0, S.parts.length).map(m => `<p class="note">${m}</p>`).join('')}${S.parts.length < 5 ? '<p class="note"><i>Fit more parts to hear more.</i></p>' : ''}</div>` : '') +
     homeHtml() + (S.slog && Object.keys(S.slog).length ? `<div class="slog"><b>Ship's log</b><ul>${TASKS.filter(t => S.slog[t[0]]).map(t => `<li>${esc(S.slog[t[0]])}</li>`).join('')}</ul></div>` : '') +
     PARTS.map(p => `<div class="const"><span class="cn">${p}${S.parts.includes(p) ? ' ✓' : ''}</span>${tasksOf(p).map(t => `<span class="star ${S.done[t[0]] ? 'lit' : 'off'}${isReal(t) ? ' real' : ''}"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></svg>${t[2]}</span>`).join('')}${pvLine(p)}</div>`).join('');
-  $('partsbox').querySelectorAll('[data-pv]').forEach(b => b.onclick = () => pvChoose(b.dataset.pv)); $('partsbox').querySelectorAll('[data-shipname]').forEach(b => b.onclick = () => { if (!widget) shipPicker('menu'); }); $('partsbox').querySelectorAll('[data-cadetpick]').forEach(b => b.onclick = () => { if (widget && widget.kind !== 'tally') return; if (S.mode !== 'tally') return say('You can change your cadet on Tally Station.'); tPick(false); });      /* [v113] the cadet picker [Proposal]: changeable from My ship */ $('partsbox').querySelectorAll('[data-rh]').forEach(b => b.onclick = () => { if (!widget) reportHome(b.dataset.rh); }); $('partsbox').querySelectorAll('[data-judge]').forEach(b => b.onclick = () => { if (!widget) startJudge(); });
+  $('partsbox').querySelectorAll('[data-pv]').forEach(b => b.onclick = () => pvChoose(b.dataset.pv)); $('partsbox').querySelectorAll('[data-shipname]').forEach(b => b.onclick = () => { if (!widget) shipPicker('menu'); }); $('partsbox').querySelectorAll('[data-cadetpick]').forEach(b => b.onclick = () => { if (widget && widget.kind !== 'tally') return; tPick(false); });      /* [v113] the cadet picker [Proposal]: changeable from My ship */ $('partsbox').querySelectorAll('[data-rh]').forEach(b => b.onclick = () => { if (!widget) reportHome(b.dataset.rh); }); $('partsbox').querySelectorAll('[data-judge]').forEach(b => b.onclick = () => { if (!widget) startJudge(); });
 }
 /* A TAPPED WORD GOES INTO THE BOX.
    [Source: Marc, 2026-11-19, feeding the Gumblefish: "I keep thinking I can just tap that word to add instead of typing. But it just talks about them. And then I can't easily tap the word into the blank."]
@@ -1644,7 +1644,7 @@ function stageTake(t) { const sv = $('stageview'); if (!sv) return; sv.innerHTML
   const els = all.filter(e => !all.some(o => o !== e && o.contains(e)) && !e.querySelector('button, input, select, textarea'));
   if (!els.length) { sv.hidden = true; sv.dataset.title = ''; return; } els.forEach(e => sv.appendChild(e)); const h = t.querySelector('h3'); sv.dataset.title = h ? h.textContent.trim() : ''; sv.hidden = false; }
 function stageClear() { const sv = $('stageview'); if (sv) { sv.innerHTML = ''; sv.hidden = true; sv.dataset.title = ''; } }
-function closeToy() { { const pk = $('pvpick'); if (pk) pk.remove(); }      /* [v113] the ship part's choice in the picture goes with its desk line */
+function closeToy() { { const pk = $('pvpick'); if (pk) pk.remove(); const cp = $('cadpick'); if (cp) { cp.remove(); document.body.classList.remove('tpicking'); } }      /* [v113] the ship part's choice in the picture goes with its desk line */
   widget = null; document.body.classList.remove('market'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); }
 /* THE WORLD SERVER (only when the page sits beside one). [Proposal: engines/gmq-world/server]
    With no server, as on the sketch's own link, nothing here runs and the game is kept on the device as before.
@@ -6102,13 +6102,15 @@ const PART_SKILL = [['Engine Core', 'counting'], ['Navigation System', 'adding a
 let arr = 0;
 function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .9; speechSynthesis.speak(u); } catch (e) {} }
 function introPanel() {
+  if (S.beat === 0 && !S.cadet && !S.cadetAsked) { S.cadetAsked = true; save(); return tPick(true, introPanel); }      /* [v114] the cadet first, then the story */
   const [title, text] = BEATS[S.beat], lastBeat = S.beat === BEATS.length - 1; widget = { kind: 'intro' };
   toy(`<p class="eyebrow">Galaxy Math Quest · ${S.beat + 1} of ${BEATS.length}</p><h3>${title}</h3><p class="story">${text}</p>
     <div class="field"><button class="btn" type="button" id="next">${lastBeat ? 'Blast off!' : 'Next'}</button><button class="btn quiet" type="button" id="readme">Read to me</button><button class="btn quiet" type="button" id="skipintro">Skip</button></div>`);
-  $('next').onclick = nextBeat; $('skipintro').onclick = () => { skipIntro(); if (NET.on) netPush(true); if (!S.ship) setTimeout(() => shipPicker('report', '', null, line => { if (line) say(line); battleTip(); }), 0); else battleTip(); };      /* [v112] found by the server day-1 thread */ $('readme').onclick = () => speak(title + '. ' + text);
+  $('next').onclick = nextBeat; $('skipintro').onclick = () => { skipIntro(); if (NET.on) netPush(true); if (!S.cadet) { S.cadetAsked = true; return tPick(true, () => { if (!S.ship) shipPicker('report', '', null, line => { if (line) say(line); battleTip(); }); else battleTip(); }); } if (!S.ship) setTimeout(() => shipPicker('report', '', null, line => { if (line) say(line); battleTip(); }), 0); else battleTip(); };      /* [v112] found by the server day-1 thread */ $('readme').onclick = () => speak(title + '. ' + text);
 }
 function nextBeat() { if (S.mode !== 'intro') return; beep(520, .06); if (S.beat < BEATS.length - 1) { S.beat++; save(); return introPanel(); } closeToy(); S.mode = 'arrive'; arr = 0; TRAIL.length = 0; beep(140, 1.2, 'sawtooth'); say('You fly to KIS Station. Your spaceship is barely holding together.'); }
-function skipIntro() { try { speechSynthesis.cancel(); } catch (e) {} closeToy(); S.mode = 'station'; S.beat = 0; snap = true; save(); say('Your ship limps into the dock. The station is a mess. Look around.'); }
+function skipIntro() { try { speechSynthesis.cancel(); } catch (e) {} closeToy(); S.cadetAsked = true;      /* [v114] the Skip button still offers the picker; a skip by other means is not asked again */
+  S.mode = 'station'; S.beat = 0; snap = true; save(); say('Your ship limps into the dock. The station is a mess. Look around.'); }
 function shipReport() {
   S.mode = 'station'; S.storyTold = true; snap = true; save(); widget = { kind: 'report' };
   toy(`<p class="eyebrow">Ship report</p><h3>Your spaceship is barely holding together</h3>
@@ -8146,7 +8148,6 @@ function tArrive(id, from) { const t = TS(); if (from === 'greenhouse' && id ===
 
 /* ---- arrival: the cadet picker [Proposal], then the story's three screens (§2b), read aloud */
 function landTally(text) { tidy(); const t = TS(); S.mode = 'tally'; if (!t.told) { t.room = 'docking'; t.x = 1000; t.y = 760; } save(); drawStatus(); beep(300, .3); drawWords(); tShow();
-  if (t.cadet == null) return tPick(true);
   if (!t.told) return tIntro();
   tSay(text || 'You dock at Tally Station again.'); }
 function goStardust() { S.ended = true; S.beat = 0; landTally('Teacher shortcut. You dock at Tally Station.'); $('place').scrollIntoView({ block: 'nearest' }); }
@@ -8154,12 +8155,18 @@ function tIntro() { const t = TS(); t.told = 1; save();
   say('This is Tally Station. It listens to the stars. Four people live here.');
   say('Six days ago, its shuttle flew off to follow a strange signal. Then the shuttle went quiet. Two days ago, the station went quiet too.');
   tSay('Mission Control, on your radio: "We don\'t know who flew and who stayed. Nobody answers, Cadet. Go aboard. Find out what happened. Find the crew." Tap the floor to walk. Tap anything to look at it.'); }
-function tPick(first) { const v = $('tallyview'); let p = v.querySelector('.tpick'); if (!p) { p = document.createElement('div'); p.className = 'tpick'; v.appendChild(p); }
-  p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${TS().cadet === n ? ' class="on"' : ''}><img alt="" src="${TALLY_IMG}cadet_${n}_front.${TALLY.webp ? 'webp' : 'png'}"></button>`).join('')}</div>`;
-  p.hidden = false; widget = { kind: 'tpick' }; lines = [{ text: 'Pick your cadet.' }]; try { drawLog(); } catch (e) {} document.body.classList.add('tpicking');      /* the strip says only this; the room's name hides (it ran into the title on a phone) */ toy('<p class="q">Pick your cadet. Tap a picture.</p>' + (first ? '' : '<div class="row"><button class="btn quiet" type="button" id="tpkeep">Keep my cadet</button></div>'));
-  const done = () => { p.hidden = true; document.body.classList.remove('tpicking'); closeToy(); };
-  if (!first) $('tpkeep').onclick = () => { done(); tSay('You keep your cadet.'); };
-  p.querySelectorAll('[data-cad]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const n = +b.dataset.cad; TS().cadet = n; save(); beep(660, .08); done(); if (TALLY.api) TALLY.api.setCadet(n); if (S.mode !== 'tally') return; if (first) tIntro(); else tSay('That is you now.'); }); }
+/* [v114; Marc, 30 November: "every child picks once, on day one, before the KIS station"] The cadet picker fills the picture area, anywhere in the
+   game: at the start (before the story), once for a saved game with no cadet, and from My ship ("Change my cadet"). The cadet is S.cadet. */
+const myCadet = () => S.cadet || (S.tally && S.tally.cadet) || 1;
+function tPick(first, after) { const st = document.querySelector('.stage'); let p = $('cadpick'); if (p) p.remove(); p = document.createElement('div'); p.id = 'cadpick'; p.className = 'tpick'; st.appendChild(p);
+  TALLY.webp = TALLY.webp != null ? TALLY.webp : (() => { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })();
+  p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${S.cadet === n ? ' class="on"' : ''}><img alt="" src="${TALLY_IMG}cadet_${n}_front.${TALLY.webp ? 'webp' : 'png'}"></button>`).join('')}</div>`;
+  widget = { kind: 'tpick' }; lines = [{ text: 'Pick your cadet.' }]; try { drawLog(); } catch (e) {} document.body.classList.add('tpicking');      /* the strip says only this; the place's name hides (it ran into the title on a phone) */
+  toy('<p class="q">Pick your cadet. Tap a picture.</p>' + (first ? '' : '<div class="row"><button class="btn quiet" type="button" id="tpkeep">Keep my cadet</button></div>'));
+  const done = () => { p.remove(); document.body.classList.remove('tpicking'); closeToy(); };
+  if (!first) $('tpkeep').onclick = () => { done(); say('You keep your cadet.'); if (after) after(); };
+  p.querySelectorAll('[data-cad]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const n = +b.dataset.cad; S.cadet = n; S.cadetAsked = true; if (S.tally) S.tally.cadet = n; save(); if (NET.on) try { netPush(true); } catch (e) {} beep(660, .08); done();
+    if (TALLY.api) TALLY.api.setCadet(n); if (after) after(); else say('That is you now.'); }); }
 
 /* ---- the picture: the painted stage lives over the game's canvas while the cadet is on the station */
 function tShow() { const v = $('tallyview'); v.hidden = false; if (!TALLY.api) { TALLY.webp = (() => { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })(); tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
@@ -8205,7 +8212,7 @@ function tThing(k) { if (k === 'chief') return tChief(), true; if (k === 'robot'
 function tPowerBack() { const t = TS(); t.power = true; t.off = {}; if (t.chief === 'bandaged') t.chief = 'free'; tLight(); save(); if (S.mode === 'tally') { TALLY.api.refresh(); tSay('Teacher: the power is back (for review; in part 2 the job brings it back). The station hums. Two doors open. Upstairs, the radio crackles.'); } else say('Tally Station: the power is back (for review).'); }
 window.GMQ_ROOMS_HOST = { world: 'station', img: TALLY_IMG, get el() { return $('tallyview'); }, only: TROOMS, things: TTHINGS, ratio: TRATIO, 
   state: () => TS(), save: () => save(), say: (text, btns) => tSay(text, btns), spot: id => tSpot(id), thing: k => tThing(k), arrive: (to, from) => tArrive(to, from), shut: id => tShut(id),
-  paused: () => !S || S.mode !== 'tally' || !!(NET && NET.moved),      /* under the box "Your game is open on another iPad" nothing moves (moved_box_test.js) */ cadet: () => TS().cadet || 1, walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
+  paused: () => !S || S.mode !== 'tally' || !!(NET && NET.moved),      /* under the box "Your game is open on another iPad" nothing moves (moved_box_test.js) */ cadet: () => myCadet(), walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
 /* TALLY-END */
 
 /* GMQ ROOMS: start */
@@ -10538,7 +10545,9 @@ if (S.tut == null) S.tut = 3;
 if (S.xy) { XM.px = S.xy.x; XM.py = S.xy.y; XM.cx = -1; if (S.mode === 'xylo') setTimeout(() => { if (!widget && S.mode === 'xylo' && xIntroDue()) xIntro(0); }, 400); }      /* a cadet who reloads before the arrival screens are done sees them again */
 if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len' && lIntroDue()) lIntro(0); }, 400);
 if (S.sd) { SM.px = S.sd.x; SM.py = S.sd.y; SM.snap = true; S.sd.at = 'map'; }
-if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (TS().cadet == null) tPick(true); else if (!TS().told) tIntro(); }, 0);
+if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (!TS().told) tIntro(); }, 0);
+if (!S.cadet && S.tally && S.tally.cadet) S.cadet = S.tally.cadet;      /* [v114] a cadet picked at Tally Station in 113 */
+if (!S.cadet && !S.cadetAsked && S.mode !== 'intro' && S.mode !== 'arrive') { let n = 0; const tm = setInterval(() => { if (++n > 300 || S.cadet || S.cadetAsked) return clearInterval(tm); if (!READ.open && !widget && !(NET && NET.moved)) { clearInterval(tm); S.cadetAsked = true; save(); tPick(true); } }, 400); }      /* [v114] a saved game with no cadet sees the picker once, when nothing else is open */
 try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}      /* [v109; the server thread, 29 November] a game the Commander changed says so first, before Mission Control and the room's own lines */
 say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Lengthar.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
