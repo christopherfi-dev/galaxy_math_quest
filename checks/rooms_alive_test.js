@@ -102,9 +102,9 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + '?world=chronosia&cadet=cv1'); await p.evaluate(() => localStorage.removeItem('gmqRoomsTest_chrono_v1')); await p.reload(); await p.waitForTimeout(800);
     const srcs = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => [...c[f].querySelectorAll('img')].filter(i => !i.classList.contains('wf')).map(i => i.src.split('/').pop().split('.')[0])[0]); });
-    ok(srcs.every((s, i) => s === 'cv1_' + ['front', 'back', 'left', 'right'][i]), `the default cadet is CV1 from all four sides (${srcs.join(', ')})`);
+    ok(srcs.every((s, i) => s === 'cadet_1_' + ['front', 'back', 'left', 'right'][i]), `the default cadet is CV1 from all four sides (${srcs.join(', ')})`);
     const frames = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => c[f]._wf ? c[f]._wf.map(i => i.src.split('/').pop().split('.')[0]).join('+') : 'cut-out'); });
-    ok(/cv1_walk_F_1/.test(frames[0]) && frames[1] === 'cut-out' && /cv1_walk_R_1/.test(frames[2]) && /cv1_walk_R_1/.test(frames[3]),
+    ok(/cadet_1_walk_F_1/.test(frames[0]) && frames[1] === 'cut-out' && /cadet_1_walk_R_1/.test(frames[2]) && /cadet_1_walk_R_1/.test(frames[3]),
        `CV1 walks with its own drawn steps from the front (CW1-F) and the sides (CW1-R), and the cut-out legs from the back (${frames.map(f => f.split('+')[0]).join(', ')})`);
     await p.close();
   }

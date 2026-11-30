@@ -345,3 +345,21 @@ Already made and kept: the Docking Bay, dark and lit; the sleeping robot, the ba
   - C5's twins match: leafy with leafy, corn with corn, broad-leaved with broad-leaved.
   - C7's photo runs off the sheet's bottom edge, and its background is see-through once cut. **In the Entry Hall's frame, the game puts it on a plain backdrop,** so the frame never shows the wall through the photo.
 - **Still to come from Marc:** R08-lit, and full-size downloads of CV7, CV8, and R05 and R13 dark and lit.
+
+## 6f. The full-size re-downloads, and the cadets named by their place in C1 (painted rooms thread, 30 November)
+
+- **R05 and R13, dark and lit:** full size, each pair lines up at 0 px. They replace the `_small` files.
+- **The cadets are now named by their place in C1,** the row the children choose from, not by the sheets' numbers.
+  - `checks/rooms_sheet_cut.py` maps the sheets to names: CV1 is cadet_1, CV2 cadet_2, CV3 cadet_4, CV4 cadet_5, CV6 cadet_6, CV7 cadet_7, CV8 cadet_8. CV5 is `cadet_spare`.
+  - The files are `docs/rooms/img/cadet_N_front|back|left|right`; the old `cvN_*` files are removed.
+  - **Cadet 3** (the boy with straight black hair) has no full-size sheet yet, so it is not cut.
+- **Badges** (`checks/rooms_cv_badges.py`, now listed by file name) cover every flag and flag-like patch:
+  - cadet 1 and cadet 4 (US flags);
+  - cadet 2 and cadet 6 (grey patches, now measured, including cadet 6's right view);
+  - a small grey patch on cadet 8's front;
+  - cadet 1's walk frames.
+- **Cadet 5's blue shoulder panels are left as drawn.** They are its suit's design (it has blue gloves and boots), on both shoulders.
+- **The spare's mirrored right view** stays with the spare.
+- **The walk frames are renamed** `cadet_1_walk_R_1..4` and `cadet_1_walk_F_1..4`.
+- **Picture:** `cadets_1_to_8_cut.webp` (seven cadets and the spare, four views each).
+- **Still to come:** cadet 3 at full size, CW1-B, R08-lit.

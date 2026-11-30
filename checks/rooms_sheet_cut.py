@@ -14,6 +14,11 @@ from PIL import Image
 D = 'proposals/pictures_chronosia_painted_2026-11-29/'
 DS = 'proposals/pictures_stardust_2026-11-28/batch3/'   # Stardust's cadets (CV1 to CV8)
 OUT = 'docs/rooms/img/'
+# Stardust's cadets are named by their place in C1, the row of eight the children choose from (30 November; the main thread's
+# table in batch3/README.md). The sheets' own numbers do not all match C1. CV5 is a near-copy of cadet 1 and is kept as a spare.
+# C1 place 3 (the boy with straight black hair) has no full-size sheet yet.
+OUTNAME = {'CV1': 'cadet_1', 'CV2': 'cadet_2', 'CV3': 'cadet_4', 'CV4': 'cadet_5', 'CV5': 'cadet_spare', 'CV6': 'cadet_6', 'CV7': 'cadet_7', 'CV8': 'cadet_8'}
+
 SHEETS = {   # names in reading order: row by row, left to right
   'KX1': ['front', 'back', 'left', 'right', 'tucked', 'nest_eggs', 'nest_hatching'],
   'KX2': ['sit', 'front', 'back', 'left', 'right', 'guard'],
@@ -85,7 +90,7 @@ def cut(code, names):
         if code.startswith('CV') or code == 'C4b': sc = (440 if code.startswith('CV') else 600) / max(bb_[3] - bb_[1] for bb_ in order)   # one scale for a cadet's four views: the tallest is 440, so the body keeps its size when it turns
         else: sc = min(1, 600 / max(piece.size))
         piece = piece.resize((max(1, round(piece.size[0] * sc)), max(1, round(piece.size[1] * sc))), Image.LANCZOS)
-        fn = f'{OUT}{code.lower()}_{name}'
+        fn = f'{OUT}{OUTNAME.get(code, code.lower())}_{name}'
         piece.save(fn + '.webp', quality=86, method=6); piece.save(fn + '.png', optimize=True)
         # how much of the key is left along the rim (should be near zero)
         q = np.asarray(piece).astype(int); rim = (q[..., 3] > 20) & (q[..., 3] < 200)

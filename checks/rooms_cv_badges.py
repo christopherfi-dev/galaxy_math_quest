@@ -2,16 +2,13 @@
 [Proposal for Marc] The cadets come from many countries; KIS is an international school. Gemini drew a US flag on CV1 and CV3,
 and a grey flag-like patch on CV2 and CV6. This covers each with one badge for all cadets: an orange shield-round with the
 suit's dark outline and a white star.
-Run from the repo root, AFTER  python3 -I checks/rooms_sheet_cut.py CV1 ... :   python3 -I checks/rooms_cv_badges.py
+Run from the repo root, AFTER  python3 -I checks/rooms_sheet_cut.py CV1 ... CV8 and rooms_cw_frames.py (cadet_1_walk_R, cadet_1_walk_F):   python3 -I checks/rooms_cv_badges.py
 It changes docs/rooms/img/cvN_<view>.webp and .png in place. The boxes were measured by eye on a 10-px grid at game size
 (the cadet 440 tall); each is the patch's bounding box. Run the cut again before running this a second time."""
 from PIL import Image, ImageDraw
 import math, os
 
-BOXES = {   # (cadet, view): box in the cut picture's pixels [x0, y0, x1, y1]
-  (1, 'front'): [149, 195, 168, 219], (1, 'back'): [19, 190, 37, 218], (1, 'left'): [86, 195, 121, 222],
-  (3, 'front'): [149, 196, 170, 222], (3, 'back'): [17, 194, 37, 220], (3, 'left'): [92, 204, 125, 232],
-}
+BOXES = {}   # (kept empty: every box is now listed by file name below)
 ORANGE, DARK, WHITE = (232, 116, 58, 255), (59, 42, 36, 255), (250, 248, 242, 255)
 
 def badge(im, box):
@@ -26,23 +23,28 @@ def badge(im, box):
     b = b.resize((w // K, h // K), Image.LANCZOS)
     im.alpha_composite(b, (x0 - pad, y0 - pad))
 
-BOXES_FILES = {   # CV1's walk frames (CW1-R and CW1-F, cut by checks/rooms_cw_frames.py): the flags measured the same way
-  'cv1_walk_R_3': [80, 197, 117, 231],
-  'cv1_walk_F_1': [156, 194, 175, 216], 'cv1_walk_F_2': [157, 190, 176, 212], 'cv1_walk_F_3': [156, 191, 175, 214], 'cv1_walk_F_4': [155, 195, 175, 215],
+BOXES_FILES = {   # every shoulder flag or flag-like patch, by the cut file's name (cadets named by their place in C1)
+  'cadet_1_front': [149, 195, 168, 219], 'cadet_1_back': [19, 190, 37, 218], 'cadet_1_left': [86, 195, 121, 222],    # sheet CV1: US flags
+  'cadet_4_front': [149, 196, 170, 222], 'cadet_4_back': [17, 194, 37, 220], 'cadet_4_left': [92, 204, 125, 232],    # sheet CV3: US flags
+  'cadet_2_front': [141, 187, 159, 211], 'cadet_2_left': [78, 203, 109, 223],                                        # sheet CV2: grey patches
+  'cadet_6_front': [24, 187, 42, 215], 'cadet_6_front#2': [151, 191, 172, 217], 'cadet_6_back': [16, 191, 37, 219],
+  'cadet_6_back#2': [155, 191, 172, 217], 'cadet_6_left': [86, 199, 115, 223], 'cadet_6_right': [58, 191, 90, 221],                                        # sheet CV6: grey patches
+  'cadet_8_front': [159, 195, 181, 220],
+  # cadet_5 (sheet CV4): left as drawn. Its shoulder panels are orange-framed blue screens and matching blue-grey pads on both
+  # shoulders, part of its suit's design (blue gloves and boots), not flags.                                                                              # sheet CV8: a small grey patch
+  'cadet_1_walk_R_3': [80, 197, 117, 231],                                                                            # CW1-R and CW1-F: US flags
+  'cadet_1_walk_F_1': [156, 194, 175, 216], 'cadet_1_walk_F_2': [157, 190, 176, 212], 'cadet_1_walk_F_3': [156, 191, 175, 214], 'cadet_1_walk_F_4': [155, 195, 175, 215],
 }
-MIRROR = {5: ('right', 'left')}   # CV5's right view has blond hair (brown in the others): use its left view, mirrored.
+MIRROR = {'cadet_spare': ('right', 'left')}   # CV5's right view has blond hair (brown in the others): use its left view, mirrored.
                                    # A recolour is not clean: the blond and the skin share a hue, so the face blotched.
 
 if __name__ == '__main__':
     for n, (dst, src) in MIRROR.items():
-        im = Image.open(f'docs/rooms/img/cv{n}_{src}.png').transpose(Image.FLIP_LEFT_RIGHT)
-        im.save(f'docs/rooms/img/cv{n}_{dst}.png', optimize=True); im.save(f'docs/rooms/img/cv{n}_{dst}.webp', quality=86, method=6); print('mirror:', n, dst, 'from', src)
+        im = Image.open(f'docs/rooms/img/{n}_{src}.png').transpose(Image.FLIP_LEFT_RIGHT)
+        im.save(f'docs/rooms/img/{n}_{dst}.png', optimize=True); im.save(f'docs/rooms/img/{n}_{dst}.webp', quality=86, method=6); print('mirror:', n, dst, 'from', src)
     done = {}
-    for (n, view), box in BOXES.items():
-        fn = f'docs/rooms/img/cv{n}_{view}'
-        im = done.get(fn) or Image.open(fn + '.png').convert('RGBA'); badge(im, box); done[fn] = im
     for name, box in BOXES_FILES.items():
-        fn = f'docs/rooms/img/{name}'
+        fn = f'docs/rooms/img/{name.split("#")[0]}'
         if os.path.exists(fn + '.png'): im = done.get(fn) or Image.open(fn + '.png').convert('RGBA'); badge(im, box); done[fn] = im
     for fn, im in done.items():
         im.save(fn + '.png', optimize=True); im.save(fn + '.webp', quality=86, method=6); print('badge:', fn)

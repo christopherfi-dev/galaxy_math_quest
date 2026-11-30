@@ -1249,3 +1249,8 @@ These are Marc's words, tidied. They are not on the form above.
   - The flags in the new frames are covered by the station badge.
   - Strip: `cadet_cv1_walk_strip.webp`.
 - **Stardust re-downloads (Marc, 2026-11-30):** the Greenhouse and Sick Bay redos (dark and lit, empty beds and cupboard) at full size, kept, pairs line up at 0 px. CV7 (blond boy) and CV8 (girl with two puffs) at full size. Checked against C1: 7 of the 8 cadets now have full-size sheets; missing: the boy with straight black hair (C1 place 3; only the 512 px preview). The earlier files CV3 and CV4 are C1 places 4 and 5; CV5 is a near-copy of cadet 1 (a spare). Table in `batch3/README.md`. Still to come: CW1-B, R08-lit, and the black-haired boy at full size.
+- **The cadets renamed by their place in C1 (painted rooms thread, 30 November).**
+  - Cadets 1, 2 and 4 to 8 are cut as `cadet_N_*`; sheet CV5 is the spare.
+  - Every flag or flag-like patch is covered by the station badge; cadet 5's blue panels are part of its suit.
+  - R05 and R13 are now full size, and line up at 0 px.
+  - Still to come: cadet 3 (straight black hair) at full size, CW1-B, R08-lit.
