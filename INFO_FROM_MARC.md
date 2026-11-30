@@ -1268,6 +1268,12 @@ These are Marc's words, tidied. They are not on the form above.
   - The 13 new rooms (R01 to R10, R12 to R14; R05 replaces the old Greenhouse) are joined as on the story's board, with the vent, the two ladder hatches, and the two sealed doors (they open with the power and the doors-open switch).
   - Every dark and lit pair lines up. R08 has no lit picture yet.
   - Note for the Stardust builder: `proposals/GMQ_Painted_Rooms_Stardust_Rooms_v1_2026-11-30.md`. New check: `checks/rooms_stardust_walk_test.js`.
+- **The Stardust rooms under the builder's names (painted rooms thread, 30 November).**
+  - Every spot the Stardust builder listed is in.
+  - Cut-out places are given (`places`), and the C3 sheet is cut.
+  - The B and C layers are drawn: wheel tracks, chalk tally, ceiling stars.
+  - R08 is lit by the game from its dark picture.
+  - Note: `GMQ_Painted_Rooms_Stardust_Rooms_v1_2026-11-30.md`, section 5.
 - **Operation Stardust, part 1 built (the Stardust builder, 30 November; version 113, for review only).** No new words from Marc to this thread. The main thread's answers to the builder's plan [main thread, 30 November]: the cadet picker as proposed (all eight as pictures, once, changeable from My ship); the power back in 113 only by a Teacher button; 113 and 114 for review only, the class keeps 112 until 115; old saves keep cards, log and quest marks and start on the new station; bike films 1 to 4 written as crew moments; Scope §5's table is authoritative for the 25 secrets; cadets 2 to 8 walk on cut-out legs (drawn steps for them are Marc's later choice, 3 pictures each).
   - Done: Tally Station in the game (`prototypes/kis_station_sketch.html`, version 113). Note: `proposals/GMQ_Stardust_Build_113_v1_2026-11-30.md`. All 16 rooms are the painted rooms thread's (its 98d2716); the story's extra tap areas are added by the game until that thread puts them in its rooms. Test: `checks/tally_test.js`. Not tested on an iPad.
   - Open for Marc (the handoff's §6, not decided): which part each later world upgrades; whether upgrades apply to the practice deck. New, small: whether the cadet picker belongs at the very start of the game instead of at Stardust.

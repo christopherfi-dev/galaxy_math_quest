@@ -19,154 +19,225 @@ def room(id, code, name, lit, opn, floor, blocks, start, spots):
 def S(id, box, stand, face, to=None, sealed=False):
     return dict(id=id, box=box, stand=stand, face=face, to=to, sealed=sealed)
 
-room('obs', 'R01', 'Observatory', True, True,
+# Room ids and spot ids are the Stardust builder's (its message of 30 November), so its game code and this page share them.
+# A spot listed earlier wins a tap where boxes overlap: small things before the bigger thing they sit on.
+room('observatory', 'R01', 'Observatory', True, True,
   [[420,560],[1580,560],[1760,700],[1880,860],[1900,990],[100,990],[130,860],[250,700]],
   [[[700,610],[1300,610],[1320,740],[1240,840],[1000,875],[760,840],[680,740]], [[670,720],[890,720],[890,940],[670,940]],
    [[1250,600],[1520,600],[1520,690],[1250,690]], [[330,870],[570,870],[570,990],[330,990]]],
   [1000, 940, 'back'],
-  [S('telescope', [790,220,1170,700], [1120,910], 'back'), S('nest', [1240,540,1530,690], [1400,730], 'back'),
-   S('starscreen', [180,400,370,600], [300,750], 'left'), S('dome', [0,0,2000,280], [1000,900], 'back'),
-   S('obsDoor', [1640,380,1830,790], [1690,800], 'right', ('listen', 'listenWestDoor', 1, 0), sealed=True),
-   S('vent', [320,850,580,990], [620,930], 'left', ('greenhouse', 'ventUp', 0, 1))])
+  [S('diary', [1530,630,1610,700], [1580,740], 'back'), S('peas', [1240,560,1300,615], [1340,760], 'back'),
+   S('chief', [1300,500,1530,690], [1420,730], 'back'),
+   S('telescope', [790,220,1170,700], [1120,910], 'back'), S('starscreen', [180,400,370,600], [300,750], 'left'),
+   S('dome', [0,0,2000,280], [1000,940], 'back'),
+   S('toListening', [1640,380,1830,790], [1690,800], 'right', ('listening', 'toObservatory', 1, 0), sealed=True),
+   S('vent', [320,850,580,990], [620,930], 'left', ('greenhouse', 'vent', 0, 1))])
 
-room('listen', 'R02', 'Listening Room', True, True,
+room('listening', 'R02', 'Listening Room', True, True,
   [[480,470],[1520,470],[1640,560],[1860,880],[1880,990],[120,990],[140,940],[360,560]],
   [[[820,560],[1150,560],[1150,720],[820,720]], [[520,760],[880,760],[880,920],[520,920]]],
   [1300, 800, 'front'],
-  [S('dish', [820,30,1180,400], [1000,760], 'back'), S('radio', [820,400,1150,720], [1000,760], 'back'),
-   S('printout', [500,160,700,300], [600,560], 'back'),
-   S('listenWestDoor', [100,330,410,990], [370,800], 'left', ('obs', 'obsDoor', -1, 0), sealed=True),
-   S('listenEast', [1600,250,1880,880], [1740,860], 'right', ('control', 'controlWest', 1, 0)),
-   S('hatchDown', [520,750,880,920], [700,950], 'back', ('living', 'ladderUp', 0, 1))])
+  [S('underDesk', [870,600,1100,720], [980,760], 'back'), S('radio', [880,400,1110,560], [1000,760], 'back'),
+   S('desk', [820,520,1150,720], [1180,760], 'left'), S('dish', [820,30,1180,400], [1000,760], 'back'),
+   S('printout', [500,160,700,300], [600,560], 'back'), S('pipes', [0,40,380,230], [480,600], 'left'),
+   S('toObservatory', [100,330,410,990], [370,800], 'left', ('observatory', 'toListening', -1, 0), sealed=True),
+   S('toControl', [1600,250,1880,880], [1740,860], 'right', ('control', 'toListening', 1, 0)),
+   S('hatch', [520,750,880,920], [700,950], 'back', ('living', 'hatch', 0, 1))])
 
 room('control', 'R03', 'Control Room', True, False,
   [[480,440],[1500,440],[1620,520],[1850,820],[1880,920],[1300,920],[1300,995],[700,995],[700,920],[110,920],[150,820],[380,520]],
   [[[860,530],[1360,530],[1360,780],[1150,850],[1040,850],[960,780],[860,680]], [[530,400],[690,400],[690,470],[530,470]]],
   [1000, 900, 'back'],
-  [S('mcscreen', [500,80,860,320], [640,520], 'back'), S('computer', [860,0,1080,530], [800,620], 'right'),
-   S('console', [960,520,1360,780], [1000,880], 'back'), S('wallchart', [1310,180,1500,320], [1430,520], 'back'),
-   S('thermo', [1860,580,1950,780], [1760,820], 'right'),
-   S('controlWest', [110,230,400,900], [290,820], 'left', ('listen', 'listenEast', -1, 0)),
-   S('controlEast', [1600,230,1900,840], [1730,800], 'right', ('power', 'powerWest', 1, 0)),
-   S('controlSouth', [700,930,1300,1000], [1000,975], 'front', ('common', 'commonNorth', 0, 1))])
+  [S('adaNote', [760,230,850,310], [700,520], 'back'), S('mcScreen', [500,80,860,320], [640,520], 'back'),
+   S('computer', [860,0,1080,530], [800,620], 'right'), S('drawer', [960,560,1360,780], [1000,880], 'back'),
+   S('wallChart', [1310,180,1500,320], [1430,520], 'back'), S('thermo', [1860,580,1950,780], [1760,820], 'right'),
+   S('toListening', [110,230,400,900], [290,820], 'left', ('listening', 'toControl', -1, 0)),
+   S('toPower', [1600,230,1900,840], [1730,800], 'right', ('power', 'toControl', 1, 0)),
+   S('toCommon', [700,930,1300,1000], [1000,975], 'front', ('common', 'toControl', 0, 1))])
 
 room('power', 'R04', 'Power Room', True, False,
   [[450,460],[1500,460],[1640,560],[1880,940],[1880,995],[780,995],[780,860],[370,860],[370,995],[120,995],[140,940],[340,560]],
   [[[1320,560],[1540,560],[1540,690],[1320,690]], [[1600,560],[1880,560],[1880,760],[1600,760]]],
   [1000, 800, 'back'],
-  [S('powerpanel', [580,100,1420,450], [1000,520], 'back'), S('generator', [1320,430,1560,690], [1280,740], 'right'),
+  [S('lever', [1290,240,1400,380], [1300,520], 'back'), S('plan', [1400,150,1460,420], [1450,520], 'back'),
+   S('board', [580,100,1290,450], [900,520], 'back'), S('spareBox', [1150,700,1290,800], [1100,840], 'right'),
+   S('cable', [1660,780,1900,990], [1620,900], 'right'), S('generator', [1320,430,1560,690], [1280,740], 'right'),
    S('coils', [1600,380,1900,760], [1560,820], 'right'),
-   S('powerWest', [110,230,350,960], [290,880], 'left', ('control', 'controlEast', -1, 0)),
-   S('hatchPower', [370,860,780,1000], [580,835], 'front', ('engine', 'ladderEngine', 0, 1))])
+   S('toControl', [110,230,350,960], [290,880], 'left', ('control', 'toPower', -1, 0)),
+   S('ladder', [370,860,780,1000], [580,835], 'front', ('engine', 'ladder', 0, 1))])
 
 room('greenhouse', 'R05', 'Greenhouse', True, False,
   [[460,440],[1550,440],[1650,520],[1850,830],[1880,920],[1330,920],[1330,995],[660,995],[660,920],[110,920],[150,830],[300,520]],
   [[[400,400],[700,400],[700,500],[400,500]], [[830,380],[1170,380],[1170,480],[830,480]], [[1290,380],[1590,380],[1590,500],[1440,500],[1290,450]],
    [[190,530],[470,530],[460,580],[300,790],[180,790]]],
   [1000, 800, 'back'],
-  [S('plants', [830,340,1170,480], [1000,520], 'back'), S('plants2', [180,500,470,800], [450,740], 'left'),
-   S('plants3', [1290,340,1590,500], [1400,560], 'back'),
-   S('ventUp', [640,20,800,130], [720,520], 'back', ('obs', 'vent', 0, -1)),      # before the window: its box lies inside the window's
+  [S('bed1', [400,340,700,500], [560,540], 'back'), S('bed2', [830,340,1170,480], [1000,520], 'back'),
+   S('bed3', [1290,340,1590,500], [1400,560], 'back'), S('emptyBed', [180,500,470,800], [500,740], 'left'),
+   S('can', [1430,600,1530,680], [1400,720], 'right'), S('thermo', [200,400,270,560], [520,600], 'left'),
+   S('vent', [640,20,800,130], [720,520], 'back', ('observatory', 'vent', 0, -1)),      # before the window: its box lies inside the window's
    S('window', [440,0,1500,240], [1000,700], 'back'),
-   S('greenEast', [1600,230,1860,830], [1720,820], 'right', ('living', 'livingWest', 1, 0)),
-   S('greenSouth', [660,930,1330,1000], [1000,975], 'front', ('water', 'waterNorth', 0, 1))])
+   S('toLiving', [1600,230,1860,830], [1720,820], 'right', ('living', 'toGreenhouse', 1, 0)),
+   S('toWater', [660,930,1330,1000], [1000,975], 'front', ('water', 'toGreenhouse', 0, 1))])
 
 room('living', 'R06', 'Living Quarters', True, False,
   [[430,460],[1560,460],[1650,560],[1800,880],[1300,890],[1300,995],[700,995],[700,890],[200,880],[350,560]],
   [[[400,450],[620,450],[620,560],[400,560]], [[1330,450],[1590,450],[1590,560],[1330,560]]],
   [1000, 800, 'back'],
-  [S('lockers', [680,180,990,450], [830,510], 'back'), S('bunk', [390,220,620,560], [650,610], 'left'),
-   S('bunk2', [1330,220,1590,560], [1300,610], 'right'), S('thermo', [1160,180,1210,330], [1200,510], 'back'),
-   S('ladderUp', [1000,60,1110,440], [1060,490], 'back', ('listen', 'hatchDown', 0, -1)),
-   S('livingWest', [100,230,370,880], [290,860], 'left', ('greenhouse', 'greenEast', -1, 0)),
-   S('livingEast', [1620,230,1880,880], [1720,860], 'right', ('common', 'commonWest', 1, 0)),
-   S('livingSouth', [700,930,1300,1000], [1000,975], 'front', ('galley', 'galleyNorth', 0, 1))])
+  [S('chiefLocker', [835,200,915,450], [870,510], 'back'), S('lockers', [680,180,990,450], [800,510], 'back'),
+   S('underBunk', [400,500,620,560], [650,610], 'left'), S('ravisBunk', [390,220,620,400], [650,580], 'left'),
+   S('bunks', [390,400,620,560], [650,620], 'left'), S('neatBunk', [1330,220,1590,560], [1300,610], 'right'),
+   S('switch', [380,250,425,320], [460,600], 'left'), S('thermo', [1160,180,1210,330], [1200,510], 'back'),
+   S('hatch', [1000,60,1110,440], [1060,490], 'back', ('listening', 'hatch', 0, -1)),
+   S('ceiling', [200,0,1800,140], [1000,800], 'back'),
+   S('toGreenhouse', [100,230,370,880], [290,860], 'left', ('greenhouse', 'toLiving', -1, 0)),
+   S('toCommon', [1620,230,1880,880], [1720,860], 'right', ('common', 'toLiving', 1, 0)),
+   S('toGalley', [700,930,1300,1000], [1000,975], 'front', ('galley', 'toLiving', 0, 1))])
 
 room('common', 'R07', 'Common Room', True, False,
   [[470,420],[1530,420],[1640,520],[1830,820],[1600,830],[1600,995],[400,995],[400,830],[150,820],[350,520]],
   [[[500,380],[780,380],[780,490],[500,490]], [[400,560],[820,560],[820,780],[400,780]], [[1230,380],[1450,380],[1450,540],[1230,540]]],
   [1000, 800, 'back'],
-  [S('tv', [550,170,780,310], [640,520], 'back'), S('sofa', [490,330,790,490], [650,520], 'back'),
-   S('cards', [400,540,820,780], [870,700], 'left'), S('bike', [1230,270,1460,540], [1340,580], 'back'),
-   S('commonNorth', [840,80,1160,410], [1000,440], 'back', ('control', 'controlSouth', 0, -1)),
-   S('commonWest', [100,230,400,830], [300,810], 'left', ('living', 'livingEast', -1, 0)),
-   S('commonEast', [1620,230,1860,830], [1700,810], 'right', ('engine', 'engineWest', 1, 0)),
-   S('commonSouth', [400,930,1600,1000], [1000,975], 'front', ('entry', 'toCommon', 0, 1))])
+  [S('bigScreen', [550,170,780,310], [700,520], 'back'),
+   S('seat1', [500,330,595,490], [560,530], 'back'), S('seat2', [595,330,690,490], [650,530], 'back'), S('seat3', [690,330,790,490], [740,530], 'back'),
+   S('cardTable', [400,540,820,780], [870,700], 'left'), S('bikeChart', [1460,160,1560,300], [1470,560], 'back'),
+   S('bike', [1230,270,1460,540], [1340,580], 'back'),
+   S('toControl', [840,80,1160,410], [1000,440], 'back', ('control', 'toCommon', 0, -1)),
+   S('toLiving', [100,230,400,830], [300,810], 'left', ('living', 'toCommon', -1, 0)),
+   S('glass', [1620,230,1860,830], [1700,810], 'right', ('engine', 'glass', 1, 0)),
+   S('toEntry', [400,930,1600,1000], [1000,975], 'front', ('entry', 'toCommon', 0, 1))])
 
-room('engine', 'R08', 'Engine Room', False, False,
+room('engine', 'R08', 'Engine Room', True, False,
   [[600,540],[1400,540],[1560,620],[1720,900],[1760,995],[240,995],[260,900],[420,640]],
   [[[900,480],[1450,480],[1450,660],[900,660]], [[1560,620],[1900,600],[1900,1000],[1720,1000]]],
   [1000, 850, 'back'],
-  [S('engine', [920,40,1450,660], [1150,700], 'back'), S('thermo', [90,550,170,690], [330,900], 'left'),
-   S('ladderEngine', [690,0,880,500], [780,570], 'back', ('power', 'hatchPower', 0, -1)),
-   S('engineWest', [260,400,470,900], [450,880], 'left', ('common', 'commonEast', -1, 0)),
-   S('engineSouth', [760,940,1240,1000], [1000,975], 'front', ('fuel', 'fuelNorth', 0, 1))])
+  [S('speakingPipe', [870,300,960,640], [820,680], 'right'), S('engine', [920,40,1450,660], [1150,700], 'back'),
+   S('tallyWall', [500,240,660,430], [580,650], 'back'), S('thermo', [90,550,170,690], [330,900], 'left'),
+   S('ladder', [690,0,880,500], [780,570], 'back', ('power', 'ladder', 0, -1)),
+   S('glass', [260,400,470,900], [450,880], 'left', ('common', 'glass', -1, 0)),
+   S('toFuel', [760,940,1240,1000], [1000,975], 'front', ('fuel', 'toEngine', 0, 1))])
 
 room('water', 'R09', 'Water Room', True, False,
   [[480,430],[1520,430],[1630,520],[1860,860],[1880,930],[1220,930],[1220,995],[780,995],[780,930],[100,930],[100,840],[300,600]],
   [[[100,500],[560,500],[560,830],[100,830]], [[540,430],[790,430],[790,560],[540,560]]],
   [1000, 800, 'back'],
-  [S('tank', [560,80,790,560], [840,610], 'left'), S('purifier', [100,150,560,830], [640,800], 'left'),
-   S('drain', [530,640,710,840], [760,880], 'left'),
-   S('waterNorth', [830,80,1150,420], [990,450], 'back', ('greenhouse', 'greenSouth', 0, -1)),
-   S('waterEast', [1620,230,1880,860], [1720,850], 'right', ('galley', 'galleyWest', 1, 0)),
-   S('waterSouth', [780,940,1220,1000], [1000,975], 'front', ('sick', 'sickNorth', 0, 1))])
+  [S('tap', [720,380,800,450], [840,610], 'left'), S('tank', [560,80,790,560], [840,640], 'left'),
+   S('cleaner', [100,150,560,830], [640,800], 'left'), S('drain', [530,640,710,840], [760,880], 'left'),
+   S('toGreenhouse', [830,80,1150,420], [990,450], 'back', ('greenhouse', 'toWater', 0, -1)),
+   S('toGalley', [1620,230,1880,860], [1720,850], 'right', ('galley', 'toWater', 1, 0)),
+   S('service', [780,940,1220,1000], [1000,975], 'front', ('sickbay', 'service', 0, 1))])
 
 room('galley', 'R10', 'Galley', True, False,
   [[470,420],[1530,420],[1640,520],[1840,860],[1850,920],[1300,920],[1300,995],[700,995],[700,920],[150,920],[160,860],[360,520]],
   [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1040,540],[1520,540],[1520,790],[1040,790]]],
   [1000, 850, 'back'],
-  [S('stove', [400,330,560,560], [600,610], 'left'), S('sink', [540,300,800,470], [860,500], 'left'),
-   S('fridge', [1270,140,1440,440], [1230,480], 'right'), S('table', [1040,500,1520,790], [990,820], 'right'),
-   S('galleyNorth', [850,80,1150,410], [990,440], 'back', ('living', 'livingSouth', 0, -1)),
-   S('galleyWest', [100,230,370,860], [290,850], 'left', ('water', 'waterEast', -1, 0)),
-   S('galleyEast', [1620,230,1880,860], [1720,850], 'right', ('entry', 'toGreenW', 1, 0)),
-   S('galleySouth', [700,930,1300,1000], [1000,975], 'front', ('food', 'foodNorth', 0, 1))])
+  [S('cup', [1320,560,1410,630], [1350,830], 'back'), S('table', [1040,500,1520,790], [990,820], 'right'),
+   S('tinShelf', [500,130,630,280], [860,500], 'left'), S('foodChart', [630,150,800,260], [860,520], 'back'),
+   S('fridge', [1270,140,1440,440], [1230,480], 'right'), S('wallPanel', [1450,330,1560,420], [1500,470], 'back'),
+   S('stove', [400,330,560,560], [600,610], 'left'), S('sink', [540,300,800,470], [860,540], 'left'),
+   S('toLiving', [850,80,1150,410], [990,440], 'back', ('living', 'toGalley', 0, -1)),
+   S('toWater', [100,230,370,860], [290,850], 'left', ('water', 'toGalley', -1, 0)),
+   S('toEntry', [1620,230,1880,860], [1720,850], 'right', ('entry', 'toGalley', 1, 0)),
+   S('toFood', [700,930,1300,1000], [1000,975], 'front', ('food', 'toGalley', 0, 1))])
 
 room('fuel', 'R12', 'Fuel Store', True, False,
   [[460,440],[1300,440],[1300,640],[1480,900],[1480,995],[500,995],[500,950],[120,900],[130,760],[350,560]],
   [[[420,400],[700,400],[700,570],[420,570]]],
   [900, 850, 'back'],
-  [S('pump', [420,300,600,570], [700,620], 'left'), S('tankF', [590,180,700,500], [760,560], 'left'),
-   S('barrels', [1300,330,1700,840], [1240,700], 'right'), S('pipe', [1680,0,1800,900], [1400,880], 'right'),
-   S('fuelWest', [100,230,370,820], [280,800], 'left', ('entry', 'toFuel', -1, 0)),
-   S('fuelNorth', [830,80,1150,420], [990,450], 'back', ('engine', 'engineSouth', 0, -1)),
-   S('fuelSouth', [500,950,1480,1000], [1000,975], 'front', ('hangar', 'toFuelN', 0, 1))])
+  [S('drumGap', [1540,690,1700,850], [1420,880], 'right'), S('drums', [1300,330,1700,840], [1240,700], 'right'),
+   S('pump', [420,300,600,570], [700,620], 'left'), S('testTank', [590,180,700,500], [760,560], 'left'),
+   S('pipe', [1700,0,1800,900], [1400,920], 'right'),
+   S('toEntry', [100,230,370,820], [280,800], 'left', ('entry', 'toFuel', -1, 0)),
+   S('toEngine', [830,80,1150,420], [990,450], 'back', ('engine', 'toFuel', 0, -1)),
+   S('toHangar', [500,950,1480,1000], [1000,975], 'front', ('hangar', 'toFuel', 0, 1))])
 
-room('sick', 'R13', 'Sick Bay', True, False,
+room('sickbay', 'R13', 'Sick Bay', True, False,
   [[440,430],[1560,430],[1650,520],[1860,880],[1880,995],[100,995],[100,880],[260,700]],
   [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
   [1100, 800, 'back'],
-  [S('cupboard', [540,90,850,370], [700,470], 'back'), S('chart', [1180,110,1260,400], [1220,470], 'back'),
-   S('sink', [1250,250,1380,360], [1320,470], 'back'), S('bed', [200,450,790,760], [840,700], 'left'),
-   S('nook', [110,250,350,480], [300,880], 'left'),
-   S('sickNorth', [880,120,1100,430], [990,460], 'back', ('water', 'waterSouth', 0, -1)),
-   S('sickEast', [1620,240,1880,880], [1720,870], 'right', ('food', 'foodWest', 1, 0))])
+  [S('underBed', [300,640,700,760], [840,730], 'left'), S('bed', [200,450,790,760], [840,690], 'left'),
+   S('cupboard', [540,90,850,370], [700,470], 'back'), S('heightChart', [1180,110,1260,400], [1220,470], 'back'),
+   S('sink', [1250,250,1380,360], [1320,470], 'back'), S('nook', [110,250,350,480], [300,880], 'left'),
+   S('service', [880,120,1100,430], [990,460], 'back', ('water', 'service', 0, -1)),
+   S('toFood', [1620,240,1880,880], [1720,870], 'right', ('food', 'toSickbay', 1, 0))])
 
 room('food', 'R14', 'Food Storage', True, True,
   [[470,420],[1530,420],[1640,520],[1860,840],[1900,995],[100,995],[140,860],[360,520]],
   [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]]],
   [1000, 800, 'back'],
-  [S('crate1', [560,340,760,520], [700,580], 'back'), S('crate2', [1270,380,1480,600], [1220,660], 'right'),
-   S('shelves', [580,180,780,420], [870,470], 'left'), S('shelves2', [1230,180,1400,420], [1160,470], 'right'),
-   S('thermo', [40,570,110,770], [260,880], 'left'),
-   S('foodWest', [100,220,380,860], [290,850], 'left', ('sick', 'sickEast', -1, 0)),
-   S('foodNorth', [830,80,1150,420], [990,450], 'back', ('galley', 'galleySouth', 0, -1)),
-   S('foodCargo', [1600,220,1880,840], [1720,830], 'right', ('docking', 'cargo', 1, 0), sealed=True)])
+  [S('behindCrates', [1480,420,1560,560], [1520,630], 'back'), S('crate1', [560,340,760,520], [700,580], 'back'),
+   S('crate2', [1270,380,1480,600], [1220,660], 'right'), S('clipboard', [1170,270,1225,350], [1180,470], 'back'),
+   S('shelf', [580,180,780,420], [870,470], 'left'), S('thermo', [40,570,110,770], [260,880], 'left'),
+   S('toSickbay', [100,220,380,860], [290,850], 'left', ('sickbay', 'toFood', -1, 0)),
+   S('toGalley', [830,80,1150,420], [990,450], 'back', ('galley', 'toFood', 0, -1)),
+   S('cargo', [1600,220,1880,840], [1720,830], 'right', ('docking', 'cargo', 1, 0), sealed=True)])
+
+# B and C layers [Proposal; the contents are the story's]: chalk tally marks on the Engine Room wall (seen only lit), glow stars on
+# the Living Quarters ceiling (seen only dark; they shine through the A1 darkness)
+EXTRA = {
+  'engine': "onlyLit: 'tally', tally: { x: 520, y: 275, s: 1.15, groups: 6 },   // B: chalk tally marks (a placeholder count: the story's)",
+  'living': "onlyDark: 'stars', stars: [[380,50,14],[520,95,10],[700,40,12],[880,85,9],[1250,45,13],[1420,90,10],[1600,50,12],[1180,110,8]],\n      glowHoles: [[700,70,240],[1350,70,260]],   // C: glow stars on the ceiling, seen only in the dark",
+}
+# where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
+PLACES = {
+  'observatory': {'chief': ('c4b_front', 1460, 705, 380), 'peas': ('c3_peas', 1270, 610, 58), 'diary': ('c3b_notebook', 1570, 695, 40)},
+  'control':     {'adaNote': ('c6_sticky', 805, 300, 40)},
+  'power':       {'spareBox': ('c3_spare_parts', 1220, 790, 70)},
+  'greenhouse':  {'bed1': ('c5_dry_a', 550, 450, 130), 'bed2': ('c5_dry_corn', 1000, 440, 170), 'bed3': ('c5_dry_b', 1440, 450, 130),
+                  'emptyBed': ('c5_sprout', 330, 650, 40), 'can': ('c3_watering_can', 1480, 670, 75)},
+  'living':      {'chiefLocker': ('c3_padlock', 875, 330, 28), 'underBunk': ('tin', 520, 555, 45)},
+  'galley':      {'cup': ('c3_mug', 1365, 600, 32), 'tinShelf': ('c3b_cocoa', 560, 210, 40)},
+  'fuel':        {'drumGap': ('robot', 1620, 830, 150)},
+  'sickbay':     {'cupboard': ('c3b_firstaid', 700, 300, 60), 'nook': ('c3b_stick', 240, 470, 120)},
+  'food':        {'clipboard': ('c3_clipboard', 1197, 350, 55), 'behindCrates': ('c3_seed_packet', 1520, 545, 48)},
+  'entry':       {'leftFrame': ('c7_crew_photo', 425, 395, 70)},
+}
+
+WORDS = {
+  'diary': "A small notebook by the blankets.", 'peas': "A bag of dried peas.", 'chief': "A nest of blankets and pillows. Someone has been sleeping here.",
+  'telescope': "A big brass telescope on a round platform, pointing up at the dome.", 'starscreen': "A screen on the wall. It is dark.",
+  'dome': "The glass dome. Stars, everywhere.", 'vent': "A round vent. It is just big enough for a child to crawl through.",
+  'underDesk': "Under the desk, it is dark.", 'radio': "The radio.", 'desk': "The radio desk, with a chair.",
+  'dish': "A huge round dish behind glass. It listens to the stars.", 'printout': "A board with an old printout pinned to it.",
+  'pipes': "Pipes run along the wall.", 'adaNote': "A note stuck to the screen.", 'mcScreen': "A big screen for talking to Mission Control.",
+  'computer': "The Central Computer.", 'drawer': "The control desk. It has a drawer.", 'wallChart': "A chart pinned to the wall.",
+  'thermo': "A thermometer on the wall, and a small sign beside it.", 'lever': "A big lever on the power board.",
+  'plan': "Something is tucked behind the edge of the board.", 'board': "The big power board, full of switches.",
+  'spareBox': "A spot on the floor by the machine.", 'cable': "A cable lies across the floor.", 'generator': "A heavy machine with a crank.",
+  'coils': "Copper coils.", 'bed1': "A plant bed.", 'bed2': "A plant bed.", 'bed3': "A plant bed.", 'emptyBed': "A long, empty plant bed.",
+  'can': "A spot by the plant bed.", 'window': "Cracked glass. Stars outside.", 'chiefLocker': "A locker with a padlock.",
+  'lockers': "Four lockers.", 'underBunk': "Under the bottom bunk. One panel looks loose.", 'ravisBunk': "The top bunk.",
+  'bunks': "Bunk beds.", 'neatBunk': "A very neat bunk.", 'switch': "A light switch on the wall.", 'ceiling': "The ceiling.",
+  'bigScreen': "A screen on the wall. A film is paused.", 'seat1': "A seat on the sofa.", 'seat2': "The middle seat of the sofa.",
+  'seat3': "A seat on the sofa.", 'cardTable': "A round table with playing cards spread on it.", 'bikeChart': "The wall by the bike.",
+  'bike': "An exercise bike.", 'speakingPipe': "A pipe with a round mouth, like a speaking tube.", 'engine': "The engine. A huge wheel in a ring of pipes.",
+  'tallyWall': "The wall.", 'tap': "A tap on the tank.", 'tank': "A tall glass tank of water.", 'cleaner': "Water cleaners, with tubes and bubbles.",
+  'drain': "A drain in the floor.", 'cup': "A mug on the table.", 'table': "A table with four chairs.", 'tinShelf': "A high shelf of tins.",
+  'foodChart': "An empty frame on the wall.", 'fridge': "The fridge door hangs open. It is empty.", 'wallPanel': "A panel low on the wall.",
+  'stove': "The stove. It is cold.", 'sink': "A sink.", 'drumGap': "A dark gap between the drums.", 'drums': "Rows of fuel drums.",
+  'pump': "A fuel pump with dials.", 'testTank': "A glass tank for fuel.", 'pipe': "A thick pipe from floor to ceiling.",
+  'underBed': "Under the bed, it is dark.", 'bed': "A sick bay bed.", 'cupboard': "A medicine cupboard. Its doors are open.",
+  'heightChart': "A height chart on the wall.", 'nook': "A small nook in the wall.", 'behindCrates': "Behind the crate, a narrow gap.",
+  'crate1': "An open crate.", 'crate2': "Another open crate.", 'clipboard': "A spot on the wall by the door.", 'shelf': "Empty shelves, with frost.",
+}
+SEALED_WORDS = {
+  'toListening': "A heavy door with yellow stripes. It is sealed. It shut itself when the power failed.",
+  'toObservatory': "A heavy door with yellow stripes. It is sealed. Something taps on the other side: three knocks, a wait, three knocks.",
+  'cargo': "A heavy cargo door with yellow stripes. It is sealed. It shut itself when the power failed.",
+}
 
 # the rooms already on the page, and their ways (stand points only; the script rewrites their exits so every pair matches)
 OLD = {
-  'docking': {'stationdoor': ([1020,470], ('entry', 'toDockS', 0, -1)), 'toHangar': ([1730,760], ('hangar', 'toDockW', 1, 0)),
-              'cargo': ([380,700], ('food', 'foodCargo', -1, 0))},
-  'entry':   {'toDockS': ([1000,975], ('docking', 'stationdoor', 0, 1)), 'toGreenW': ([290,760], ('galley', 'galleyEast', -1, 0)),
-              'toFuel': ([1700,760], ('fuel', 'fuelWest', 1, 0)), 'toCommon': ([1000,470], ('common', 'commonSouth', 0, -1))},
-  'hangar':  {'toDockW': ([290,770], ('docking', 'toHangar', -1, 0)), 'toFuelN': ([760,470], ('fuel', 'fuelSouth', 0, -1))},
+  'docking': {'toEntry': ([1020,470], ('entry', 'toDocking', 0, -1)), 'toHangar': ([1730,760], ('hangar', 'toDocking', 1, 0)),
+              'cargo': ([380,700], ('food', 'cargo', -1, 0))},
+  'entry':   {'toDocking': ([1000,975], ('docking', 'toEntry', 0, 1)), 'toGalley': ([290,760], ('galley', 'toEntry', -1, 0)),
+              'toFuel': ([1700,760], ('fuel', 'toEntry', 1, 0)), 'toCommon': ([1000,470], ('common', 'toEntry', 0, -1))},
+  'hangar':  {'toDocking': ([290,770], ('docking', 'toHangar', -1, 0)), 'toFuel': ([760,470], ('fuel', 'toHangar', 0, -1))},
 }
 SEALED_OLD = {('docking', 'cargo')}
 
 # where to walk to after arriving, where the plain step in would end on furniture or a hatch (found by the reach check)
-WALKIN = {('docking', 'cargo'): [320, 860], ('listen', 'listenWestDoor'): [560, 680], ('listen', 'hatchDown'): [960, 880],
-          ('power', 'powerWest'): [560, 780]}
+WALKIN = {('docking', 'cargo'): [320, 860], ('listening', 'toObservatory'): [560, 680], ('listening', 'hatch'): [960, 880],
+          ('power', 'toControl'): [560, 780]}
 
 def standOf(rid, sid):
     if rid in R: return next(s for s in R[rid]['spots'] if s['id'] == sid)['stand']
@@ -193,7 +264,10 @@ for rid, r in R.items():
              "      depth: %s," % DEPTH, "      %s," % DIM,
              "      floor: %s," % json.dumps(r['floor']).replace(' ', ''),
              "      blocks: [%s]," % ', '.join(json.dumps(b).replace(' ', '') for b in r['blocks']),
-             "      start: { x: %d, y: %d, face: '%s' }," % tuple(r['start']), "      spots: ["]
+             "      start: { x: %d, y: %d, face: '%s' }," % tuple(r['start'])]
+    if rid in EXTRA: lines.append("      " + EXTRA[rid])
+    if rid in PLACES: lines.append("      places: { " + ", ".join("%s: { img: '%s', x: %d, y: %d, h: %d }" % ((k,) + v) for k, v in PLACES[rid].items()) + " },   // where the cut-outs stand (the builder places them)")
+    lines.append("      spots: [")
     sp = []
     for s in r['spots']:
         t = "        { id: '%s', box: %s, stand: %s, face: '%s'" % (s['id'], json.dumps(s['box']).replace(' ', ''), json.dumps(s['stand']).replace(' ', ''), s['face'])
@@ -203,7 +277,17 @@ for rid, r in R.items():
     out.append('\n'.join(lines))
 block = "/* STARDUST ROOMS: start */\n" + '\n'.join(out) + "\n    /* STARDUST ROOMS: end */"
 
+def js(s): return s.replace("\\", "\\\\").replace("'", "\\'")
+wl = ["    /* STARDUST WORDS: start */"]
+for k, v in WORDS.items(): wl.append("    %s: function () { return '%s'; }," % (k, js(v)))
+for k, v in SEALED_WORDS.items(): wl.append("    %s: function (s) { return s.lit && s.doorsOpen ? '' : '%s'; }," % (k, js(v)))
+exits = sorted({s['id'] for r in R.values() for s in r['spots'] if s['to'] and s['id'] not in SEALED_WORDS} - set(WORDS))
+wl.append("    " + " ".join("%s: function () { return ''; }," % k for k in exits))
+wl.append("    /* STARDUST WORDS: end */")
+wblock = "\n".join(wl)
+
 p = 'docs/rooms/index.html'; t = open(p).read()
+t = re.sub(r'    /\* STARDUST WORDS: start \*/.*?/\* STARDUST WORDS: end \*/', lambda m: wblock, t, flags=re.S)
 if '/* STARDUST ROOMS: start */' in t:
     t = re.sub(r'/\* STARDUST ROOMS: start \*/.*?/\* STARDUST ROOMS: end \*/', lambda m: block, t, flags=re.S)
 else:
@@ -211,12 +295,15 @@ else:
     t = t[:i] + '    ' + block + t[j:]          # the new Greenhouse (R05) replaces the old test Greenhouse
 # rewrite the old rooms' ways so every pair matches
 for rid, ways in OLD.items():
+    a = re.search(r"\n    %s: \{" % rid, t).start(); b = t.index("\n    },", a)       # only inside that room's own block
+    blk = t[a:b]
     for sid, (stand, to) in ways.items():
-        m = re.search(r"\{ id: '%s', box: (\[[^\]]*\]), stand: \[[^\]]*\], face: '(\w+)'[^\n]*" % sid, t)
+        m = re.search(r"\{ id: '%s', box: (\[[^\]]*\]), stand: \[[^\]]*\], face: '(\w+)'[^\n]*" % sid, blk)
         new = "{ id: '%s', box: %s, stand: %s, face: '%s', %s%s%s }" % (sid, m.group(1), json.dumps(stand).replace(' ', ''), m.group(2),
-              "door: 'station', " if sid == 'stationdoor' else '', "sealed: true, " if (rid, sid) in SEALED_OLD else '', exitJS(*to))
+              "door: 'station', " if (rid, sid) == ('docking', 'toEntry') else '', "sealed: true, " if (rid, sid) in SEALED_OLD else '', exitJS(*to))
         tail = m.group(0)
-        comma = ',' if tail.rstrip().endswith(',') or re.search(r"\}\s*,\s*(//.*)?$", tail) else ''
-        t = t.replace(m.group(0), new + comma, 1)
+        comma = ',' if re.search(r"\}\s*,\s*(//.*)?$", tail) else ''
+        blk = blk.replace(m.group(0), new + comma, 1)
+    t = t[:a] + blk + t[b:]
 open(p, 'w').write(t)
 print('rooms written:', ', '.join(R), '| ways rewritten in', ', '.join(OLD))

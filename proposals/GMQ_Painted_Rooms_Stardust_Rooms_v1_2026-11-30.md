@@ -66,3 +66,72 @@ Everything is **[Proposal]** unless it says [Source]. The board is the story not
   - the sealed ways stay shut in the dark and say why;
   - pictures of each room, dark and lit.
 - `rooms_test` (its play-through now goes Entry Hall → Galley → Living Quarters → Greenhouse and back), `rooms_alive_test`, `rooms_dress_test` and `rooms_doors_book_test`: **ALL PASSED**.
+
+---
+
+## 5. The builder's names and spots (30 November, later)
+
+**Room ids and spot ids are now the Stardust builder's** (its message of 30 November): `observatory`, `listening`, `control`, `power`, `greenhouse`, `living`, `common`, `engine`, `water`, `galley`, `entry`, `fuel`, `sickbay`, `food`, `hangar`, `docking`.
+
+**Ways out:**
+- `to` + the room, for example `toControl`.
+- The special ways:
+  - `vent`: the Observatory ↔ the Greenhouse; a crawl.
+  - `hatch`: the Listening Room ↔ the Living Quarters; a ladder.
+  - `ladder`: the Power Room ↔ the Engine Room.
+  - `service`: the Water Room ↔ the Sick Bay; a narrow door.
+  - `glass`: the Common Room ↔ the Engine Room.
+  - `cargo` (sealed): Food Storage ↔ the Docking Bay.
+  - `toObservatory` and `toListening` (sealed).
+  - `spacedoors`: the Hangar.
+- **Only one door is a sliding door with `doors:` (box and seam): the Docking Bay's `toEntry`.**
+  - Every other door with a door leaf in the pictures (the back doors of the Common Room, Water Room, Galley, Fuel Store, Sick Bay and Food Storage, and the sealed doors) can be given a seam the same way. Ask for any.
+  - The arches are open, and the ladders, hatches and vent have no door.
+
+**Every spot on the builder's list is in, with a box and a stand point.** Some things on the list are **not painted**, so their spot is a place on a wall or the floor where the game puts a cut-out or draws something:
+- the power room's `spareBox`;
+- the greenhouse's `can`;
+- the living room's `switch`;
+- the common room's `bikeChart`;
+- the galley's `foodChart` (the empty frame) and `wallPanel`;
+- food storage's `clipboard`;
+- the engine room's `tallyWall` and `speakingPipe` (the speaking pipe is the vertical pipe beside the engine).
+
+**Where the cut-outs stand: `places` in each room** (img, x and y of the base, h in the cadet's units, where 300 is the cadet):
+
+| Room | Spot | Cut-out |
+|---|---|---|
+| observatory | chief | `c4b_front` (she stands by her blankets with her stick; C4b has no sitting view) |
+| observatory | peas | `c3_peas` |
+| observatory | diary | `c3b_notebook` |
+| control | adaNote | `c6_sticky` |
+| power | spareBox | `c3_spare_parts` |
+| greenhouse | bed1, bed2, bed3, emptyBed | `c5_*`: the dry plants, and the sprout in the empty bed |
+| greenhouse | can | `c3_watering_can` |
+| living | chiefLocker | `c3_padlock` |
+| living | underBunk | the test page's `tin` (the snack tin) |
+| galley | cup | `c3_mug` |
+| galley | tinShelf | `c3b_cocoa` |
+| fuel | drumGap | `robot` (Mop) |
+| sickbay | cupboard | `c3b_firstaid` |
+| sickbay | nook | `c3b_stick` |
+| food | clipboard | `c3_clipboard` |
+| food | behindCrates | `c3_seed_packet` |
+| entry | leftFrame | `c7_crew_photo` (on a plain backdrop in the frame) |
+
+**No cut-out yet:**
+- Ada's, Teo's and Ravi's cards. The test page's `card` is a key card.
+- The two halves of the star map. C3b's `map` is one folded map.
+- The diary's pages.
+- Batch 1's C3 sheet is now cut too (`c3_*`: watering can, seed packet, peas, mug, padlock, clipboard, spare parts, blanket).
+
+**B and C layers:**
+- **Entry Hall:** `tracks` (B), wheel tracks to the east doorway. They replace the boot prints.
+- **Engine Room:** `tally` (B), chalk tally marks on the wall. The count is a placeholder: the story's.
+- **Living Quarters:** `stars` (C), glow stars on the ceiling, with `glowHoles`.
+- **Hangar:** arrows and handprint (C), as before. They point at the new `wheelBlock`.
+- The Voltara page is the builder's (a page in the book).
+
+**R08 lit:** made by the game's own lighting from R08-dark (`r08_lit_*`): brighter, cooler, the lamps glowing. It is drawn once, as a picture, so it costs nothing on an iPad. If Marc's redo comes and lines up, it replaces this.
+
+**Cadets 1 to 8, four views each** ([name, width / height]): see the builder's message. Cadet 2's front and back are 5% shorter than its side views, as drawn; the game scales each view to the cadet's height.
