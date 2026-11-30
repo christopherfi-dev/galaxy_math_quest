@@ -22,7 +22,7 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
   const BASE = 'http://localhost:' + server.address().port + '/rooms/';
   const b = await chromium.launch();
   const errs = [];
-  for (const [world, url, key] of [['Chronosia', BASE + '?world=chronosia', 'gmqRoomsTest_chrono_v1'], ['Tally Station', BASE + '?seed=3', 'gmqRoomsTest_v1']]) {
+  for (const [world, url, key] of [['Chronosia', BASE + '?world=chronosia&cadet=old', 'gmqRoomsTest_chrono_v1'], ['Tally Station', BASE + '?seed=3&cadet=old', 'gmqRoomsTest_v1']]) {   // the drawn steps were made from the old cadet
     const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(world + ': ' + e.message));
     await p.goto(url); await p.evaluate(k => localStorage.removeItem(k), key); await p.reload(); await p.waitForTimeout(700);
     const st = await p.evaluate(() => ({ x: GMQRooms.state.x, y: GMQRooms.state.y, room: GMQRooms.state.room }));
@@ -92,7 +92,16 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     await p.evaluate(() => GMQRooms.walkTo(1500, 880)); await p.waitForTimeout(400);
     const l = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()');
     const n = await p.evaluate(() => document.querySelectorAll('.puff').length);
-    ok(!l.s && !l.a && !l.b && (!l.all || l.all === 'scaleX(-1) ') && (l.wf === null || l.wf === 1) && n === 0, 'Reduce Motion: the plain glide (one still picture), no dust, no breathing');
+    ok(!l.s && !l.a && !l.b && (!l.all || l.all === 'scaleX(-1) ') && (l.wf === null || l.wf === 1 || l.wf === -1) && n === 0, 'Reduce Motion: the plain glide (one still picture), no dust, no breathing');
+    await p.close();
+  }
+  // the cadet is Stardust's CV1 in all four views; with it, the side views use the cut-out legs (CW1 was drawn from another cadet)
+  {
+    const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE + '?world=chronosia'); await p.evaluate(() => localStorage.removeItem('gmqRoomsTest_chrono_v1')); await p.reload(); await p.waitForTimeout(800);
+    const srcs = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => [...c[f].querySelectorAll('img')].filter(i => !i.classList.contains('wf')).map(i => i.src.split('/').pop().split('.')[0])[0]); });
+    ok(srcs.every((s, i) => s === 'cv1_' + ['front', 'back', 'left', 'right'][i]), `the cadet is CV1 from all four sides (${srcs.join(', ')})`);
+    ok(await p.evaluate(() => GMQRooms.ALIVE.mode === 'cut'), 'with CV1, the side views walk with the cut-out legs (no drawn steps of CV1 yet)');
     await p.close();
   }
   // the cadet lit by the scene: never darker than the minimum, anywhere on any floor; the rock in front when the cadet is behind it

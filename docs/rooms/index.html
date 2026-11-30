@@ -1398,7 +1398,13 @@ var GMQRooms = (function () {
     document.querySelectorAll('#tests [data-a]').forEach(function (b) { b.addEventListener('click', function () { S.darkOpt = b.dataset.a; save(); drawSwitches(); }); });
     document.querySelectorAll('#tests [data-t]').forEach(function (b) { b.addEventListener('click', function () { S[b.dataset.t] = !S[b.dataset.t]; save(); drawSwitches(); }); });
     document.getElementById('lightsBtn').addEventListener('click', function () { S.lit = !S.lit; save(); applyLight(); drawReadout(); say(S.lit ? 'The lights come on.' : 'The lights go off.'); });
-    ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet('cadet_' + f, SPRITE_RATIO['cadet_' + f], f === 'left' || f === 'right'); });
+    // the cadet: Stardust's CV1 (cut by checks/rooms_sheet_cut.py, its flags covered by station badges), the same child in all four
+    // views. ?cadet=old shows the first test cadet. CW1's drawn steps were made from the old cadet (blue gloves), so with CV1 the
+    // side views use the cut-out legs until a walk sheet is made from CV1 (box A, with CV1 attached).
+    var CADET = /[?&]cadet=old/.test(location.search) ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440], right: ['cadet_right', 183 / 440], drawnSteps: true }
+      : { front: ['cv1_front', 184 / 438], back: ['cv1_back', 190 / 437], left: ['cv1_left', 160 / 441], right: ['cv1_right', 160 / 441], drawnSteps: false };
+    if (!CADET.drawnSteps) ALIVE.mode = 'cut';
+    ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet(CADET[f][0], CADET[f][1], f === 'left' || f === 'right'); });
     robotSpr = makeSprite('robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
     ['battery', 'tin'].forEach(function (k) { thingSpr[k] = makeSprite(k, SPRITE_RATIO[k]); });
     if (S.robotAwake) wakeRobot();

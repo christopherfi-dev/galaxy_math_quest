@@ -26,7 +26,13 @@ def badge(im, box):
     b = b.resize((w // K, h // K), Image.LANCZOS)
     im.alpha_composite(b, (x0 - pad, y0 - pad))
 
+MIRROR = {5: ('right', 'left')}   # CV5's right view has blond hair (brown in the others): use its left view, mirrored.
+                                   # A recolour is not clean: the blond and the skin share a hue, so the face blotched.
+
 if __name__ == '__main__':
+    for n, (dst, src) in MIRROR.items():
+        im = Image.open(f'docs/rooms/img/cv{n}_{src}.png').transpose(Image.FLIP_LEFT_RIGHT)
+        im.save(f'docs/rooms/img/cv{n}_{dst}.png', optimize=True); im.save(f'docs/rooms/img/cv{n}_{dst}.webp', quality=86, method=6); print('mirror:', n, dst, 'from', src)
     done = {}
     for (n, view), box in BOXES.items():
         fn = f'docs/rooms/img/cv{n}_{view}'
