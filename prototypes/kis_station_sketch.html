@@ -1643,7 +1643,8 @@ function stageTake(t) { const sv = $('stageview'); if (!sv) return; sv.innerHTML
   const els = all.filter(e => !all.some(o => o !== e && o.contains(e)) && !e.querySelector('button, input, select, textarea'));
   if (!els.length) { sv.hidden = true; sv.dataset.title = ''; return; } els.forEach(e => sv.appendChild(e)); const h = t.querySelector('h3'); sv.dataset.title = h ? h.textContent.trim() : ''; sv.hidden = false; }
 function stageClear() { const sv = $('stageview'); if (sv) { sv.innerHTML = ''; sv.hidden = true; sv.dataset.title = ''; } }
-function closeToy() { widget = null; document.body.classList.remove('market'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); }
+function closeToy() { { const pk = $('pvpick'); if (pk) pk.remove(); }      /* [v113] the ship part's choice in the picture goes with its desk line */
+  widget = null; document.body.classList.remove('market'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); }
 /* THE WORLD SERVER (only when the page sits beside one). [Proposal: engines/gmq-world/server]
    With no server, as on the sketch's own link, nothing here runs and the game is kept on the device as before.
    With a server: a cadet logs in, and their game follows them to any device. The teacher's codes are checked by the server.
@@ -1998,11 +1999,23 @@ function pvArt(p, i, z) { const c = PTIER[i][1], g = i === 3 ? 'url(#pvgold)' : 
   return `<svg viewBox="0 0 100 100" width="${z}" height="${z}" role="img" aria-label="${PVER[p][i][0]}">${defs}${body}</svg>`; }
 /* choosing: the sure part, or the bag of 10 */
 function pvChoose(p) { if (pvOf(p) || !S.parts.includes(p)) return; const V = PVER[p], B = pvBag(p), bag = [1, 0, 2, 3].reduce((a, i) => a.concat(new Array(B[i]).fill(i)), []), why = pvWhy(B); widget = { kind: 'pv', p };
-  toy(`<p class="eyebrow">Your ship</p><h3>Your ${p} is ready</h3><p class="story">Take the ${V[1][0]} for sure. Or enter the LUCKY DRAW!</p>
-    <div class="field" style="align-items:center"><span>${pvArt(p, 1, 54)}</span><span><b>${V[1][0]}</b><br><span class="note">${V[1][1]} HP · ${V[1][2]} AP</span></span></div>
-    <p class="note"><b>Your draw bag holds 10 tokens.</b> One is drawn.${why ? ' ' + why : ''}</p><p aria-label="${B[1]} green, ${B[0]} red, ${B[2]} light blue and ${B[3]} gold" style="font-size:1.7rem;letter-spacing:3px;margin:0">${bag.map(i => `<span style="color:${PTIER[i][1]}">●</span>`).join('')}</p>
-    <table class="tt fct" style="flex:none">${[1, 0, 2, 3].filter(i => B[i]).map(i => `<tr><td style="color:${PTIER[i][1]}">${B[i]} ${PTIER[i][0]}</td><td>${V[i][0]}</td><td>${V[i][1]} HP · ${V[i][2]} AP</td></tr>`).join('')}</table>
-    <div class="field"><button class="btn" type="button" id="pvsafe">Take the ${V[1][0]}</button><button class="btn" type="button" id="pvdraw" style="background:linear-gradient(90deg,#ffd25e,#ff9db0,#9fd3ff);color:#2b1a00">LUCKY DRAW!</button><button class="btn quiet" type="button" id="leave">Not yet</button></div>`);
+  /* [v113; Marc, 30 November: "it's better if it shows up on the screen in front of them ... that should be on the main window"] The choice fills the picture;
+     the desk keeps one line. The words, the odds, the bag and the show (pvShow) are as before. */
+  toy(`<p class="eyebrow">Your ship</p><p class="q">Your ${p} is ready.</p>`);
+  const st = document.querySelector('.stage'); let ov = $('pvpick'); if (ov) ov.remove(); ov = document.createElement('div'); ov.id = 'pvpick'; st.appendChild(ov);
+  const W = st.clientWidth, H = st.clientHeight, small = W < 560, art = small ? 52 : Math.round(Math.max(64, Math.min(150, Math.min(W * .22, H * .26)))), tk = small ? 17 : Math.max(16, Math.min(30, Math.min(W / 22, H / 16)));
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', `Your ${p} is ready`);
+  ov.style.cssText = 'position:absolute;inset:0;z-index:7;overflow:auto;background:radial-gradient(circle at 50% 40%,rgba(30,40,90,.95),rgba(4,6,16,.98));color:#e8eef8;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:' + (small ? 4 : 10) + 'px;' + (small ? 'font-size:.88rem;' : '') + 'padding:' + (small ? '8px 10px' : '14px 18px') + ';text-align:center';
+  const tokens = `<svg viewBox="0 0 ${tk * 5 + 24} ${tk * 2 + 34}" width="${tk * 5 + 24}" height="${tk * 2 + 34}" role="img" aria-label="${B[1]} green, ${B[0]} red, ${B[2]} light blue and ${B[3]} gold">
+      <path d="M8 14 Q${(tk * 5 + 24) / 2} 2 ${tk * 5 + 16} 14 L${tk * 5 + 20} ${tk * 2 + 26} Q${(tk * 5 + 24) / 2} ${tk * 2 + 36} 4 ${tk * 2 + 26} Z" fill="#3a2a1a" stroke="#c9a25e" stroke-width="2.5"/>` +
+    bag.map((c, k) => { const x = 12 + (k % 5) * tk + tk / 2, y = 18 + Math.floor(k / 5) * tk + tk / 2; return `<circle data-token="${c}" cx="${x}" cy="${y}" r="${tk * .42}" fill="${c === 3 ? 'url(#pvtk)' : PTIER[c][1]}" stroke="#0b1322" stroke-width="2"/>`; }).join('') +
+    `<defs><linearGradient id="pvtk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd25e"/><stop offset="1" stop-color="#ff9db0"/></linearGradient></defs></svg>`;
+  ov.innerHTML = `<h3 style="margin:0;font:700 ${small ? 1.1 : 1.45}rem 'Chakra Petch',sans-serif;color:#ffd25e">Your ${p} is ready</h3><p class="story" style="margin:0;color:#e8eef8;${small ? 'font-size:.92rem;line-height:1.25' : ''}">Take the ${V[1][0]} for sure. Or enter the LUCKY DRAW!</p>
+    <div style="display:flex;gap:${small ? 10 : 26}px;align-items:center;justify-content:center;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:${small ? 'row' : 'column'};align-items:center;gap:6px">${pvArt(p, 1, art)}<span style="display:flex;flex-direction:column;align-items:center"><b style="font:700 ${small ? 1 : 1.2}rem 'Chakra Petch',sans-serif">${V[1][0]}</b><span class="note" style="color:#c8d4e6">${V[1][1]} HP · ${V[1][2]} AP</span></span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><p class="note" style="margin:0;color:#c8d4e6;max-width:340px;${small ? 'font-size:.8rem;line-height:1.2' : ''}"><b>Your draw bag holds 10 tokens.</b> One is drawn.${why ? ' ' + why : ''}</p>${tokens}
+        <table class="tt fct" style="flex:none;color:#e8eef8;${small ? 'font-size:.78rem' : ''}">${[1, 0, 2, 3].filter(i => B[i]).map(i => `<tr><td style="color:${PTIER[i][1]}">${B[i]} ${PTIER[i][0]}</td><td>${V[i][0]}</td><td>${V[i][1]} HP · ${V[i][2]} AP</td></tr>`).join('')}</table></div></div>
+    <div class="field" style="justify-content:center;flex-wrap:wrap"><button class="btn" type="button" id="pvsafe" style="font-size:${small ? .95 : 1.15}rem;padding:${small ? '10px 12px' : '12px 18px'}">Take the ${V[1][0]}</button><button class="btn" type="button" id="pvdraw" style="font-size:${small ? .95 : 1.15}rem;padding:${small ? '10px 12px' : '12px 18px'};background:linear-gradient(90deg,#ffd25e,#ff9db0,#9fd3ff);color:#2b1a00">LUCKY DRAW!</button><button class="btn quiet" type="button" id="leave">Not yet</button></div>`;
   $('leave').onclick = () => { closeToy(); say(`Your ${p} waits in the bay. Choose it from My ship, when you are ready.`); };
   const go = (i, how) => { if (!S.pv) S.pv = {}; S.pvN = (S.pvN || 0) + 1; S.pv[p] = { i, how, n: S.pvN }; delete S.pvDue; S.log.push({ what: 'Ship part: ' + p, skill: 'A choice: the sure part, or a draw of 1 from 10', result: how === 'draw' ? `entered the lucky draw: ${V[i][0]} (${PTIER[i][0]})` : `took the ${V[i][0]}` }); save(); closeToy(); drawStatus(); pvShow(p, i, how); };
   $('pvsafe').onclick = () => go(1, 'safe'); $('pvdraw').onclick = () => go(pvPick(Math.random(), B), 'draw'); }
