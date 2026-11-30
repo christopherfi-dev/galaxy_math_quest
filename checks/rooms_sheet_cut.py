@@ -30,6 +30,7 @@ SHEETS = {   # names in reading order: row by row, left to right
   'KX7': ['rope_coiled', 'rope_thrown', 'capsule', 'pendulum'],
   'KQ3': ['runner_peach', 'runner_rose', 'runner_lilac', 'runner_blue', 'runner_mint', 'runner_gold', 'runner_coral', 'runner_teal', 'climber'],
   **{f'CV{n}': ['front', 'back', 'left', 'right'] for n in range(1, 9)}, 'CV3_first_C1place4': ['front', 'back', 'left', 'right'],   # each cadet from four sides; 'left' faces left
+  'C3': ['watering_can', 'seed_packet', 'peas', 'mug', 'padlock', 'clipboard', 'spare_parts', 'blanket'],   # batch 1
   'C3b': ['firstaid', 'cocoa', 'map', 'stick', 'notebook'],          # Stardust's things (batch 3)
   'C4b': ['front', 'back', 'left', 'right'],                         # the Supply Chief with her stick
   'C5': ['dry_a', 'dry_corn', 'dry_b', 'green_a', 'green_corn', 'green_b', 'sprout'],
@@ -58,7 +59,8 @@ def label(mask):
     return lab, n
 
 def cut(code, names):
-    im = Image.open((DS if os.path.exists(DS + code + '.webp') else D) + code + '.webp').convert('RGB'); a = np.asarray(im).astype(float); H, W = a.shape[:2]
+    cands = [DS + code + '.webp', 'proposals/pictures_stardust_2026-11-28/batch1/' + code + '.jpg', D + code + '.webp']
+    im = Image.open(next(c for c in cands if os.path.exists(c))).convert('RGB'); a = np.asarray(im).astype(float); H, W = a.shape[:2]
     key = key_of(a); d = np.sqrt(((a - key) ** 2).sum(-1))
     S = 4; small = d[::S, ::S] > 95                      # find the shapes on a quarter-size mask
     lab, n = label(small)

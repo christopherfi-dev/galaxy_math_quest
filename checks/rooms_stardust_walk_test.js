@@ -15,20 +15,20 @@ const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICo
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 // the board: [room, its neighbours by direction]; and the number of ways out [Source: the story note, 3a]
 const BOARD = {
-  obs:        { E: 'listen', D: 'greenhouse' },                    // D: the vent, down
-  listen:     { W: 'obs', E: 'control', D: 'living' },             // D: the ladder hatch
-  control:    { W: 'listen', E: 'power', S: 'common' },
+  observatory:        { E: 'listening', D: 'greenhouse' },                    // D: the vent, down
+  listening:     { W: 'observatory', E: 'control', D: 'living' },             // D: the ladder hatch
+  control:    { W: 'listening', E: 'power', S: 'common' },
   power:      { W: 'control', S: 'engine' },
-  greenhouse: { U: 'obs', E: 'living', S: 'water' },
-  living:     { U: 'listen', W: 'greenhouse', E: 'common', S: 'galley' },
+  greenhouse: { U: 'observatory', E: 'living', S: 'water' },
+  living:     { U: 'listening', W: 'greenhouse', E: 'common', S: 'galley' },
   common:     { N: 'control', W: 'living', E: 'engine', S: 'entry' },
   engine:     { N: 'power', W: 'common', S: 'fuel' },
-  water:      { N: 'greenhouse', E: 'galley', S: 'sick' },
+  water:      { N: 'greenhouse', E: 'galley', S: 'sickbay' },
   galley:     { N: 'living', W: 'water', E: 'entry', S: 'food' },
   entry:      { N: 'common', W: 'galley', E: 'fuel', S: 'docking' },
   fuel:       { N: 'engine', W: 'entry', S: 'hangar' },
-  sick:       { N: 'water', E: 'food' },
-  food:       { N: 'galley', W: 'sick', E: 'docking' },
+  sickbay:       { N: 'water', E: 'food' },
+  food:       { N: 'galley', W: 'sickbay', E: 'docking' },
   docking:    { N: 'entry', W: 'food', E: 'hangar' },
   hangar:     { W: 'docking', N: 'fuel' },
 };
@@ -55,7 +55,7 @@ const BOARD = {
   ok(seen.size === 16, `with the power off, every room can be reached from the Docking Bay (${seen.size} of 16), the Observatory only by the vent (the secret)`);
   const seen2 = new Set(['docking']), q2 = ['docking'];
   while (q2.length) { const r = q2.shift(); for (const w of ways[r]) if (!w.sealed && !/vent/i.test(w.id) && !seen2.has(w.to)) { seen2.add(w.to); q2.push(w.to); } }
-  ok(seen2.size === 15 && !seen2.has('obs'), 'without the vent, the Observatory cannot be reached while its door is sealed (the story: the Chief is shut in)');
+  ok(seen2.size === 15 && !seen2.has('observatory'), 'without the vent, the Observatory cannot be reached while its door is sealed (the story: the Chief is shut in)');
   // walk every way with a real tap, the power on and the doors open
   const go = async (room, wayId, lit, open) => {
     await p.evaluate(([room, lit, open]) => { const s = GMQRooms.state, R = GMQRooms.ROOMS[room]; s.room = room; s.x = R.start.x; s.y = R.start.y; s.lit = lit; s.doorsOpen = open; s.darkOpt = 'a1'; localStorage.setItem('gmqRoomsTest_v1', JSON.stringify(s)); }, [room, lit, open]);
@@ -69,7 +69,7 @@ const BOARD = {
   for (const id in ways) for (const w of ways[id]) { const r = await go(id, w.id, true, true); if (r.room !== w.to) wrong.push(`${id}.${w.id} -> ${r.room} (want ${w.to})`); }
   ok(wrong.length === 0, `every way, walked with a real tap (power on, doors open), arrives where it should${wrong.length ? ': ' + wrong.join('; ') : ''}`);
   // the sealed ways in the dark
-  for (const [room, way] of [['obs', 'obsDoor'], ['listen', 'listenWestDoor'], ['food', 'foodCargo'], ['docking', 'cargo']]) {
+  for (const [room, way] of [['observatory', 'toListening'], ['listening', 'toObservatory'], ['food', 'cargo'], ['docking', 'cargo']]) {
     const r = await go(room, way, false, false);
     ok(r.room === room && /sealed/.test(r.say), `${room}: the sealed way stays shut in the dark and says why ("${r.say.slice(0, 60)}...")`);
   }
