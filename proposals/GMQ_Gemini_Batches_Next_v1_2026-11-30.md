@@ -286,7 +286,7 @@ In the same drawing style, on the same plain, flat, bright magenta background, d
 
 *Check:* every thing separate; all paper blank. The two switches are the same plate.
 
-**One question still open: the crew's three cards** (Teo's, Ada's and Ravi's, the crew's game). I asked the cards thread whether the cards page draws them as GMQ cards. If it does, no Gemini picture is needed. If not, one more small sheet (three card backs) follows. I will add it here when the cards thread answers.
+**The crew's three cards need no picture** [Source: the cards thread, 30 November]. Teo's, Ada's and Ravi's cards are drawn as GMQ card **backs**, which the cards page already draws. The crew's cards go back to the crew and never enter the child's book (your Stardust pick 6), and no card's face shows before a child earns it. Whose card is whose comes from the notes and the seat at the table.
 
 **Not on these sheets, on purpose:**
 - the swinging picture frame in the Entry Hall: the game can hide the painted frame and show the duty wheel behind it;
