@@ -46,7 +46,27 @@ function liveOwnSeat(array $s, array $prefs): array {
     $ids = []; foreach (cardsOf($s['state'] ?? null) as $c) { $k = known($c); if ($k !== null) $ids[] = $k['id']; }
     $spy = ''; if ($prefs['spy'] !== '' && in_array($prefs['spy'], $ids, true)) { $e = catalogue()['id'][$prefs['spy']] ?? null; if ($e && $e['type'] === 'spy') $spy = $prefs['spy']; }
     $pack = is_int($s['state']['packSeed'] ?? null) ? abs((int)$s['state']['packSeed']) : 0; if ($pack < 1) $pack = 1 + (int)(hexdec(substr(hash('sha256', (string)$s['id']), 0, 7)) % 2147483000);
-    return ['cards' => $ids, 'pack' => $pack, 'spy' => $spy !== '' ? $spy : null, 'kinds' => $prefs['kinds']];
+    $seat = ['cards' => $ids, 'pack' => $pack, 'spy' => $spy !== '' ? $spy : null, 'kinds' => $prefs['kinds']];
+    if (friendlyShipOn()) { $ship = stationShip($s); if ($ship) $seat['ship'] = $ship; }      // the station ship, when the flag is on
+    return $seat;
+}
+/* [friendly] The ship a child fitted at the station (the Lucky Draw: S.pv[part].i is the tier, 0 red .. 3 gold), as five battle parts. Sent with a friendly
+   battle only when the flag is on: $CONFIG['friendly_ship'] (off until Marc answers decision 10: "their own ship" most likely means this ship).
+   The numbers are the game's PVER table, copied here (checks/friendly_ship_table_check.js compares the two), so a page cannot claim a better ship.
+   Off, or a ship not fully fitted: the battle uses the child's part cards, as before. */
+const STATION_PVER = [
+    'Engine Core' => [['Neutron Reactor', 15, 0], ['Standard Reactor', 10, 10], ['Quantum Reactor', 5, 20], ['Stellar Reactor', 30, 10]],
+    'Navigation' => [['Astrolabe Navigator', 5, 10], ['Standard Navigator', 15, 5], ['Celestial Cartographer', 25, 0], ['Cosmic Navigator', 20, 15]],
+    'Shield' => [['Quantum Deflector', 15, 0], ['Standard Shield', 20, 0], ['Neutron Wall', 30, 0], ['Nova Shield', 40, 10]],
+    'Weapons' => [['Pulsar Phaser', 0, 20], ['Standard Arsenal', 10, 15], ['Proton Launcher', 15, 15], ['Supernova Arsenal', 15, 30]],
+    'Power' => [['Proton Generator', 20, 0], ['Standard Battery', 15, 10], ['Quantum Dynamo', 20, 15], ['Galaxy Battery', 30, 15]]];
+const STATION_PTIER = [['red', '#ff5a4d'], ['green', '#3fd06a'], ['light blue', '#7fd3ff'], ['gold', '#ffd25e']];
+function friendlyShipOn(): bool { global $CONFIG; return !empty($CONFIG['friendly_ship']); }
+function stationShip(array $s): ?array {
+    $pv = is_array($s['state']['pv'] ?? null) ? $s['state']['pv'] : []; $out = [];
+    foreach (STATION_PVER as $part => $vers) { $i = $pv[$part]['i'] ?? null; if (!is_int($i) || $i < 0 || $i > 3) return null;
+        $out[] = ['part' => $part, 'name' => $vers[$i][0], 'hp' => $vers[$i][1], 'ap' => $vers[$i][2], 'tier' => STATION_PTIER[$i][0], 'colour' => STATION_PTIER[$i][1]]; }
+    return $out;
 }
 function cardsVersion(): string { static $v = null; if ($v !== null) return $v; global $CONFIG;
     $f = (string)($CONFIG['cards_file'] ?? (__DIR__ . '/cards.json')); $d = is_file($f) ? json_decode((string)@file_get_contents($f), true) : null; return $v = is_array($d) ? (string)($d['version'] ?? '') : ''; }

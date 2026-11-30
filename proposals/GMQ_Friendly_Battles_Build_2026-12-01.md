@@ -76,6 +76,7 @@ The line numbers below are in version 113 (65dc481), before this change.
 - Existing tests: `battle_engine_test`, `battle_live_engine_test`, `battle_live_test`, `battle_live_server_test`, `battle_own_test`, `server_live_test`, `battle_cards_set_check.py`, `battle_piece_build.py --check`, `server_cards_check`, `server_battle_count_check`.
 - `live_room_test`: before its update, the only failures were the three expected wording changes. After the update it passes.
 - Also passed: `server_live_piece_test`, `battle_wired_test`, `practice_deck_wired_test`, `battle_count_wired_test`, `server_desk_test`, `server_battle_check_test`, `server_game_test`, `server_php_check.py`.
+- New: `friendly_ship_table_check.js` (the server's copy of the station table equals the game's). `friendly_live_server_test.js` part 8: the flag on, with Nova's station ship (Pulsar Phaser lifted to 5 HP); Orbit, with four parts fitted, flies his part cards.
 - Pictures: `reports/friendly_battles_2026-12-01/pictures/`. Zip: `reports/friendly_battles_2026-12-01/GMQ_Friendly_Battles_2026-12-01.zip`.
 
 **Not run:** the full suite of about 190 tests (about 90 minutes). The main thread runs it when it builds the version.
@@ -94,7 +95,13 @@ The line numbers below are in version 113 (65dc481), before this change.
 2. **Where a child chooses their Spy and part cards.** Today they choose on the training screen, before a battle with their own cards against the computer. A friendly battle uses those choices, and they cannot change on its first screen. My pick: keep it that way. Other option: let the child choose on the friendly battle's first screen. That would need a step where both iPads agree before round 1, so it costs more work and more chances to go out of step.
 3. **A child who never chose.** Each part flies as the first part card they own for it (as a classmate's saved deck flies). The Spy is picked by their own pack seed. My pick: keep it. The other option is Standard parts until the child chooses.
 4. **The count.** My pick: a friendly battle uses one battle from the same count, as a live battle does today (decision 1 of 29 November). Other option: friendly battles are free. But they are live, so a free one could fill a lesson.
-5. **The station ship.** "Own ship" means part cards, upgrades and the ship's name. The ship a child fitted at the station (the station's numbers) is still not passed to any battle, because decision 10 waits on Marc. Friendly battles follow whatever he decides there.
+5. **The station ship (decision 10, put to Marc by the main thread).** It is built and switched off. Turn it on with one line in the server's `api/config.php`: `'friendly_ship' => true`.
+   - With the flag on, the server reads the ship each child fitted at the station from their saved game (`S.pv`) and the game's table of part versions (copied into the server, and checked by `checks/friendly_ship_table_check.js`). A page cannot claim a better ship.
+   - The station ship then replaces the child's part cards. Lasting upgrades still add Level 2 on top.
+   - A child who has not fitted all five parts flies their part cards, as with the flag off.
+   - **The 0 HP red Pulsar Phaser.** At the station it has 0 HP. A part at 0 HP is lost before round 1, so that ship could never attack. **My pick [Proposal]: in a battle, every fitted part has at least 5 HP** (`SHIP_FLOOR` in the engine, one number). Only the Pulsar Phaser is affected today; its 20 AP stay. The first screen tells the child in one line: "In a battle, every part you fitted has at least 5 HP."
+   - Other options: (a) give the Pulsar Phaser its own HP of 5 in the station's table, which also changes the station's report; (b) keep 0 HP and let it count as lost, which punishes an unlucky draw in every battle; (c) keep the part cards for battles and use the station ship only for the picture.
+   - Both settings are tested: the engine test plays 3,000 battles with station ships (`friendly_live_engine_test.js`) and 3,000 without (`--no-ship`). The server test plays one battle with the flag off and one with it on.
 6. **The classmate is still "the enemy"** in the battle (the open point of 29 November). It reads harsher in a friendly battle. My pick: in friendly battles, name their ship in the top bar.
 7. **Privacy:** the room now shows whether a classmate has finished the station, by whether "Friendly battle" appears. Their cards reach the other iPad only as ids inside the battle, never on the screen.
 

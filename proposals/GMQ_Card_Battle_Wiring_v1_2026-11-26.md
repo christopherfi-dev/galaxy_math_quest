@@ -277,3 +277,5 @@ GMQBattleOwn.receive(answer);                 // the answer as it is
 - The classmate's deck is never shown: only how many cards it holds, and how many parts are at Level 2. Both iPads hold both decks in memory, as they already hold both hands. A deck is hidden on the screen only.
 
 **Tests:** `checks/friendly_live_engine_test.js` (3,000 battles), `checks/friendly_live_server_test.js` (the real server, two made-up cadets), `checks/friendly_room_test.js` (the game).
+
+**The station ship (added the same day, switched off).** The server's flag `'friendly_ship' => true` (in `api/config.php`) adds `ship` to each seat of a friendly battle. `ship` is the five parts the child fitted at the station, built by the server from `S.pv` and the game's PVER table. `GMQBattle.liveShipOf` turns it into battle parts. It replaces the part cards; upgrades still add Level 2. [Proposal] A fitted part has at least `SHIP_FLOOR` = 5 HP in a battle, because of the red Pulsar Phaser's 0 HP. The game needs no change for this: the piece reads `ship` from the server's answer.

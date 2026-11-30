@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.resolve(__dirname, '..', 'prototypes', 'card_b
 const DATA = JSON.parse(html.match(/<script id="carddata" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const B = new Function(html.match(/\/\* ENGINE-BEGIN[\s\S]*?\/\* ENGINE-END \*\//)[0] + '\nreturn GMQBattle;')();
 B.load(DATA);
-const N = parseInt(process.argv[2] || '3000', 10);
+const N = parseInt(process.argv.slice(2).find(a => /^\d+$/.test(a)) || '3000', 10);
 const bad = {}; let checks = 0;
 function ok(cond, what, info) { checks++; if (!cond) { if (!bad[what]) console.log('FAIL ' + what + (info ? ': ' + info : '')); bad[what] = (bad[what] || 0) + 1; } }
 let xr = 777; const ext = () => { xr = (xr * 48271) % 2147483647; return xr / 2147483647; };   // the made-up children and their choices: never the battle's dice
@@ -26,8 +26,15 @@ function child() {   // a made-up child as the server holds them: their book, th
   const mySpies = cards.filter(id => SPIES.includes(id)), r = ext();
   const spy = r < 0.5 && mySpies.length ? pick(mySpies) : r < 0.65 ? pick(SPIES) : r < 0.75 ? 'S99' : null;
   const kinds = ext() < 0.2 ? [] : [0, 1, 2, 3, 4].map(() => ext() < 0.05 ? 'golden' : pick(KINDS));
-  return { cards, pack: 1 + Math.floor(ext() * 2147483000), spy, kinds };
+  const o = { cards, pack: 1 + Math.floor(ext() * 2147483000), spy, kinds };
+  if (SHIPS && ext() < 0.6) o.ship = stationShip();          // the server's friendly_ship flag on: the ship fitted at the station, as the server builds it
+  return o;
 }
+/* the game's PVER table (the station's Lucky Draw), read from the game file: one fitted ship, as the server's stationShip() sends it */
+const game = fs.readFileSync(path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), 'utf8');
+const PVER = new Function('return ' + game.match(/const PVER = (\{[\s\S]*?\] \});/)[1])(), TIERS = [['red', '#ff5a4d'], ['green', '#3fd06a'], ['light blue', '#7fd3ff'], ['gold', '#ffd25e']];
+function stationShip() { return Object.keys(PVER).map(p => { const i = Math.floor(ext() * 4), v = PVER[p][i]; return { part: p, name: v[0], hp: v[1], ap: v[2], tier: TIERS[i][0], colour: TIERS[i][1] }; }); }
+const SHIPS = !process.argv.includes('--no-ship');
 function same(C, M) {
   for (let s = 0; s < 2; s++) {
     const a = C.P[B.sideOf(C, s)], b = M.P[B.sideOf(M, s)];
@@ -49,7 +56,7 @@ function iPad(own, seed, me) {
   const S = B.liveStart(B.newBattle(B.defaults(), F.kinds[me].slice(), F.kinds[ot].slice(), seed, [F.decks[me].slice(), F.decks[ot].slice()], [F.lvl2[me].slice(), F.lvl2[ot].slice()], me === 1));
   return { S, F };
 }
-let rounds = 0, moves = 0, timeouts = 0, over = { 0: 0, 1: 0, '-1': 0 }, replayed = 0, lent = 0, ownParts = 0, lvl2 = 0, chosenSpy = 0;
+let shipsFlown = 0, floored = 0, rounds = 0, moves = 0, timeouts = 0, over = { 0: 0, 1: 0, '-1': 0 }, replayed = 0, lent = 0, ownParts = 0, lvl2 = 0, chosenSpy = 0;
 for (let b = 0; b < N; b++) {
   const own = [child(), child()], seed = 1 + Math.floor(ext() * 2147483000);
   const A = iPad(own, seed, 0), Z = iPad(own, seed, 1), C = A.S, M = Z.S;
@@ -57,6 +64,13 @@ for (let b = 0; b < N; b++) {
   for (let s = 0; s < 2; s++) {
     const o = own[s], F = A.F, owned = {}; o.cards.forEach(id => { owned[id] = (owned[id] || 0) + 1; });
     // the ship: each part is Standard or a part card this child owns for that part; their own choice when they own it
+    if (o.ship) {   // the station ship flies, part for part, with its own numbers; a part below the floor (the red Pulsar Phaser, 0 HP) gets the floor
+      shipsFlown++;
+      F.kinds[s].forEach((k, i) => { const q = o.ship.find(x => ({ Shield: 'Shield Generator', Weapons: 'Weapons System', Power: 'Power Module' }[x.part] || x.part) === B.PARTS[i]);
+        ok(typeof k === 'object' && k.name === q.name && k.ap === q.ap && k.hp === Math.max(B.SHIP_FLOOR, q.hp), 'the station ship flies with its own numbers (HP at least ' + B.SHIP_FLOOR + ')', JSON.stringify([k, q]));
+        if (q.hp < B.SHIP_FLOOR) floored++; });
+      const P = C.P[B.sideOf(C, s)]; ok(P.parts.every(p => p.hp > 0), 'every station part starts the battle alive (no part lost before round 1)', JSON.stringify(P.parts.map(p => p.hp)));
+    } else
     F.kinds[s].forEach((k, i) => { const have = ['standard'].concat(o.cards.filter(id => partOf[id] && partOf[id].part === B.PARTS[i]).map(id => partOf[id].kind));
       ok(have.includes(k), 'a part flies only as Standard or as a part card the child owns', B.PARTS[i] + ' ' + k);
       if (have.includes(o.kinds[i])) ok(k === o.kinds[i], 'a part the child chose (and owns) is the part that flies'); if (k !== 'standard') ownParts++; });
@@ -106,6 +120,7 @@ ok(replayed === ended, 'the Desk can play every friendly battle again from its s
 }
 console.log('     ' + N + ' friendly battles between made-up children with their own decks, parts and upgrades: ' + rounds + ' rounds, ' + moves + ' moves, ' + timeouts + ' timed out');
 console.log('     who won, by seat: seat 0 ' + over[0] + ', seat 1 ' + over[1] + ', nobody ' + over[-1] + '; own part cards flown ' + ownParts + ', Level 2 parts ' + lvl2 + ', chosen Spies ' + chosenSpy + ', borrowed cards ' + lent);
+console.log('     station ships flown ' + shipsFlown + (SHIPS ? '' : ' (--no-ship: the flag off)') + ', parts lifted to the ' + B.SHIP_FLOOR + ' HP floor ' + floored);
 console.log('     ' + checks + ' checks made');
 const names = Object.keys(bad);
 console.log(names.length ? 'FAILED: ' + names.map(k => k + ' (' + bad[k] + ')').join('; ') : 'ALL OK');
