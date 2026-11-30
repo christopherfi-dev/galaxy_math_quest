@@ -8079,6 +8079,10 @@ const TPLACE_SHOW = { ravisBunk: () => false, wallPanel: () => false, floorHatch
 const TRATIO = { c4b_front: 248 / 601, robot: 292 / 300, c3_peas: 230 / 283, c3_spare_parts: 256 / 268, c3_padlock: 177 / 260, c3_mug: 242 / 218, c3_clipboard: 242 / 288, c3_seed_packet: 201 / 262, c3_watering_can: 313 / 263,
   c3b_notebook: 589 / 577, c3b_cocoa: 448 / 538, c6_sticky: 600 / 547, tin: 260 / 246, c5_dry_corn: 280 / 600, c5_dry_b: 332 / 456, c5_dry_a: 337 / 489, c5_sprout: 194 / 169, c3b_firstaid: 595 / 568, c3b_stick: 600 / 537 };
 const TALLY = { api: null, on: false, busy: false };
+/* [v115a] can this browser show webp? Decode a tiny picture, as Safari answers no to canvas.toDataURL('image/webp') even when it shows webp
+   (the server thread's finding: iPads were loading the bigger jpg and png copies). Until the test answers, and if it fails, the jpg and png copies are used. */
+const TWEBP = { ok: false, done: false };
+(function () { try { const im = new Image(); im.onload = () => { TWEBP.ok = im.width > 0; TWEBP.done = true; if (TWEBP.ok) { TALLY.webp = true; document.querySelectorAll('#cadpick img').forEach(i => { i.src = i.getAttribute('src').replace(/\.png$/, '.webp'); }); } };      /* a picker already open swaps to the smaller pictures */ im.onerror = () => { TWEBP.ok = false; TWEBP.done = true; }; im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; } catch (e) { TWEBP.done = true; } })();
 
 /* ---- what the game says when a spot is tapped. Words are kept short for Grade 3 readers. */
 function tWords(id) { const t = TS(), lit = !!t.lit, pw = t.power, cf = t.chief === 'free';
@@ -8242,7 +8246,7 @@ function tIntro() { const t = TS(); t.told = 1; save();
    game: at the start (before the story), once for a saved game with no cadet, and from My ship ("Change my cadet"). The cadet is S.cadet. */
 const myCadet = () => S.cadet || (S.tally && S.tally.cadet) || 1;
 function tPick(first, after) { const st = document.querySelector('.stage'); let p = $('cadpick'); if (p) p.remove(); p = document.createElement('div'); p.id = 'cadpick'; p.className = 'tpick'; st.appendChild(p);
-  TALLY.webp = TALLY.webp != null ? TALLY.webp : (() => { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })();
+  TALLY.webp = TWEBP.ok;
   p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${S.cadet === n ? ' class="on"' : ''}><img alt="" src="${TALLY_IMG}cadet_${n}_front.${TALLY.webp ? 'webp' : 'png'}"></button>`).join('')}</div>`;
   widget = { kind: 'tpick' }; lines = [{ text: 'Pick your cadet.' }]; try { drawLog(); } catch (e) {} document.body.classList.add('tpicking');      /* the strip says only this; the place's name hides (it ran into the title on a phone) */
   toy('<p class="q">Pick your cadet. Tap a picture.</p>' + (first ? '' : '<div class="row"><button class="btn quiet" type="button" id="tpkeep">Keep my cadet</button></div>'));
@@ -8252,7 +8256,7 @@ function tPick(first, after) { const st = document.querySelector('.stage'); let 
     if (TALLY.api) TALLY.api.setCadet(n); if (after) after(); else say('That is you now.'); }); }
 
 /* ---- the picture: the painted stage lives over the game's canvas while the cadet is on the station */
-function tShow() { const v = $('tallyview'); v.hidden = false; if (!TALLY.api) { TALLY.webp = (() => { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })(); tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
+function tShow() { const v = $('tallyview'); v.hidden = false; if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
 function drawTally() { const v = $('tallyview'); if (v.hidden) tShow(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tPlaceName() { const t = TS(); return t.room && TNAME[t.room] ? TNAME[t.room] : 'Tally Station'; }
 function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.exit).map(s => { const l = tAlias(s.id).replace(/([A-Z])/g, ' $1').toLowerCase(); return [l, l]; }).slice(0, 12); }
