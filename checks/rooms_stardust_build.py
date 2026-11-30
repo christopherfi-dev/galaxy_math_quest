@@ -176,10 +176,11 @@ room('food', 'R14', 'Food Storage', True, True,
 EXTRA = {
   'engine': "onlyLit: 'tally', tally: { x: 520, y: 275, s: 1.15, groups: 6 },   // B: chalk tally marks (a placeholder count: the story's)",
   # dark patches [the builder's ask]: soft darkness the lights never reach (the three dark gaps). id = the spot it hides; a = how dark;
-  # z = its depth (things standing further forward than z are drawn over it). The game can hide one (a torch): [data-patch=id].
-  'listening': "darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560 }],   // under the radio desk",
-  'fuel': "darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800 }],   // the gap behind the drum rack's railing",
-  'sickbay': "darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792 }],   // under the bed",
+  # z = its depth (things standing further forward than z are drawn over it); near = it fades as the cadet comes within that distance
+  # (to 0.15 at 0.6 of it: the story's "walk close to see in"). The game can still hide one (a torch): [data-patch=id].
+  'listening': "darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560, near: 320 }],   // under the radio desk",
+  'fuel': "darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800, near: 300 }],   // the gap behind the drum rack's railing",
+  'sickbay': "darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed",
   'living': "onlyDark: 'stars', stars: [[380,50,14],[520,95,10],[700,40,12],[880,85,9],[1250,45,13],[1420,90,10],[1600,50,12],[1180,110,8]],\n      glowHoles: [[700,70,240],[1350,70,260]],   // C: glow stars on the ceiling, seen only in the dark",
 }
 # where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
