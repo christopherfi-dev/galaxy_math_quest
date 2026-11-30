@@ -38,26 +38,25 @@ Everything here is **[Proposal]** unless it says [Source].
 
 ## 3. The rooms: whose they are
 
-- **All 16 rooms are the painted rooms thread's** (its commit 98d2716, merged): walk maps, pictures (`r01` to `r14`, plus the Docking Bay, Entry Hall and Hangar), doors, the vent, the hatches and the sealed ways.
-  - My draft walk maps of the morning were dropped when its rooms came, and so were my copies of the pictures.
-- **The game's copy of the piece** is byte for byte the test page's piece with one change, the HOST hook (marked [HOST]). With the hook, the piece takes the game's box, state, saving, words and cadet. `python3 -I checks/tally_rooms_sync.py` proves the copy; `--write` rebuilds it after the painted rooms thread changes its page.
-- **Tap areas the story needs that its rooms do not have yet** (most secrets: the diary, the pipes, under the desk, Ada's note and drawer, the plan, the spare box, the empty bed, the locker, the bunks, the ceiling, two light switches, the tally wall, the speaking pipe, the tin shelf, the wall panel, the drum gap, behind the crates, the clipboard, the floor hatch) are added by the game at start (`TEXTRA`), on Marc's pictures [Proposal]. I have asked the painted rooms thread to put them into its rooms with its measuring. Then they leave the game.
-- **The Engine Room has no lit picture yet** (Marc's R08-lit redo). Until then it is not darkened (the piece needs a lit copy to darken a room). Its light-only chalk tally shows once the power is back.
-- **What the game draws itself:**
-  - the glow stars and the crew's names on the Living Quarters ceiling;
-  - the chalk tally marks (63, in fives) in the Engine Room;
-  - small wheel tracks in the Entry Hall dust. These replace the test page's boot prints: the words say wheel tracks, so the picture must show them.
-  - The sticky note on the Mission Control screen, Ravi's notebook under the bed, the cocoa tin on the shelf, the three dry plants in the Greenhouse beds, the Chief, Mop and the first-aid kit are Marc's cut-outs (C3b, C4b, C5, C6, C2), placed by the game.
+- **All 16 rooms are the painted rooms thread's** (merged up to its 60e29d4): walk maps, pictures, doors, the vent, the hatches, the sealed ways, every tap area the story needs under the story's own names, where each cut-out stands (`places`), the light-only and dark-only layers (wheel tracks, chalk tally, glow stars, glow arrows), the three dark gaps that open as the cadet comes near, the Engine Room lit by code from its dark picture (until Marc's R08 redo), and cadets 2 to 8 walking with drawn steps.
+  - My draft walk maps of the morning were dropped when its rooms came.
+- **The game's copy of the piece is byte for byte the test page's** (the HOST hook is in both). `python3 -I checks/tally_rooms_sync.py` proves it; `--write` copies a new version in.
+- **What the game decides:** which placed cut-outs show. Secrets stay hidden until found (the snack tin, the cocoa, the seed packet, Ravi's notebook, the map halves, the nook's things); taken things go (the first-aid kit, the padlock once the locker opens); the sprout shows once planted.
+- **Not matched yet:** the glow stars are eight scattered stars. The story has them make an arrow to Ravi's bunk and spell the crew's names. My words claim neither; asked of the painted rooms thread.
 
 ## 4. Shortcuts and what is not done
 
 1. **Not tested on an iPad.** Played only in Chromium at 1180 × 745, 820 × 1180 and 390 × 844.
-2. **The game's extra tap areas** (section 3) are by eye, not measured. Furniture drawn over the cadet when it walks behind ("fronts") is not in the new rooms yet (the painted rooms thread's list).
+2. Furniture drawn over the cadet when it walks behind ("fronts") is not in the new rooms yet (the painted rooms thread's list).
 3. **The Chief stands** (C4b's standing pose), though the story has her sitting on her blankets. She does not walk with the child after the stick; she says "Now I can keep up with you" and stays in Food Storage. Walking with the child needs a second follower in the piece.
 4. **Mop follows; he does not lead.** The story has him lead the child to the Listening Room. Here he bumps the door when the child gets there with him.
-5. **The three dark gaps** (under the desk, under the bed, behind the drums) do not stay dark after the power is back. The piece has no dark patch for a lit room yet.
 6. **Not done, waiting on part 2 or 3:** the crew's three cards placed at the card table (J15); the recorder in the radio (J13 and the epic card); telling the Chief and Mission Control about the pull; the Chief's lines about the seeds; the badge on the crew photo; the space doors at launch.
 7. **Typed words** work for north, south, east, west, up, down, look, hint, fly, and "look" or "use" with a thing's name.
+
+## 4b. Also in 113
+
+- **The ship part's choice fills the picture** [Source: Marc, 30 November: "it's better if it shows up on the screen in front of them ... that should be on the main window"]: the sure part's picture, name, HP and AP; the bag of 10 drawn as tokens; the table of what each colour gives; the two big buttons and "Not yet". The desk keeps one line ("Your Engine Core is ready."). The odds, the bag rules, the words and the show are unchanged.
+- **Under the box "Your game is open on another iPad", the station stops** (found by the full run's `moved_box_test.js`): no walking, no picker.
 
 ## 5. Sizes, for the server thread
 
