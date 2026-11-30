@@ -1,0 +1,141 @@
+// Version 113: Operation Stardust on Tally Station, part 1 (the painted station in the game; no jobs yet).
+//   PLAY (iPad sideways 1180 x 745, iPad upright 820 x 1180, a phone 390 x 844), each a new cadet:
+//   - Galaxy Databa's way in (the Teacher's button and the space map's landTally) opens the cadet picker first: eight pictures fill the picture
+//   - a pick: the story's three screens, Mission Control's last; the cadet in the picture is the one picked
+//   - the Docking Bay's station door slides; the Entry Hall; the suit's key card (a secret: counted, and in S.sd.finds for the battle count)
+//   - a way to a room not painted yet says so; the sealed cargo door says why before the power, and opens after
+//   - before the power: rooms dark (A1), no light-only secret can be tapped, the duty board dark, the old Voltara page too faint to read
+//   - the Teacher's "Tally: power back": lights on, the wheel tracks and the Voltara page can be found, the duty board readable
+//   - every job spot (the bay's screen, the tanks, the log screen, the launch console) says "This job comes soon." and nothing else happens
+//   - the Hangar: Teo's card behind the wheel block; the floor hatch will not open without Mop
+//   - a reload: the same room, cadet, pocket and secrets; no picker and no story again
+//   - My ship: "Change my cadet" opens the picker; the new cadet walks
+//   - fly away from the Docking Bay and dock again: no story again
+//   - an old save on the six-room ship (mode 'star') comes back on Tally Station with its cards and log
+//   SERVER (the real PHP server, a made-up cadet, Nova): the station's state reaches the server and comes back on another iPad.
+// Run: node checks/tally_test.js [folder for screenshots]
+const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'), os = require('os'), path = require('path');
+const ROOT = path.resolve(__dirname, '..'), OUT = process.argv[2], FILE = 'file://' + path.resolve(ROOT, 'prototypes', 'kis_station_sketch.html');
+const bad = [], want = (l, ok, x) => { if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 200) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 200) : '')); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function idle(p) { await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy, null, { timeout: 15000 }); await sleep(150); }
+async function tap(p, id) { const ok = await p.evaluate(id => { const R = GMQRooms.ROOMS[S.tally.room], sp = R.spots.find(s => s.id === id); if (!sp) return false; GMQRooms.tapAt((sp.box[0] + sp.box[2]) / 2, (sp.box[1] + sp.box[3]) / 2); return true; }, id); await idle(p); return ok; }
+async function go(p, id, room) { await tap(p, id); await p.waitForFunction(r => S.tally.room === r && !GMQRooms.busy, room, { timeout: 15000 }).catch(() => {}); await idle(p); await sleep(700); }
+const lastLine = p => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
+const btn = async (p, re) => { await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(400); const n = await p.evaluate(src => { const re = new RegExp(src); const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => re.test(b.textContent)); if (b) { b.click(); return 1; } return 0; }, re.source); await sleep(200); return n; };
+const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT, n + '.png') }); };
+(async () => {
+  const b = await chromium.launch();
+  for (const [name, w, h, cad] of [['ipad', 1180, 745, 5], ['upright', 820, 1180, 2], ['phone', 390, 844, 8]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.goto(FILE); await sleep(600);
+    await p.evaluate(() => { skipIntro(); S.cards.push({ id: 'keepme', u: 'k1' }); S.log.push({ what: 'Kept line' }); save(); goStardust(); }); await sleep(900);
+    const pk = await p.evaluate(() => { const v = $('tallyview'), pk = v.querySelector('.tpick'), r = pk.getBoundingClientRect(), sr = v.getBoundingClientRect(); return { n: pk.querySelectorAll('[data-cad]').length, shown: !pk.hidden, fill: r.width * r.height / (sr.width * sr.height), mode: S.mode }; });
+    want(`${name}: the picker shows eight cadets, filling the picture`, pk.n === 8 && pk.shown && pk.fill > 0.95 && pk.mode === 'tally', JSON.stringify(pk));
+    await shot(p, `tally_${name}_1_picker`);
+    await p.click(`#tallyview [data-cad="${cad}"]`); await sleep(1200);
+    const ar = await p.evaluate(() => ({ cad: S.tally.cadet, l: lines.map(l => l.text || ''), src: [...document.querySelectorAll('#tallyview .spr img')].map(i => i.getAttribute('src')).filter(s => /cadet_/.test(s)), pick: !$('tallyview').querySelector('.tpick').hidden }));
+    want(`${name}: the cadet picked is kept`, ar.cad === cad && !ar.pick, JSON.stringify(ar.cad));
+    want(`${name}: the story's three screens, Mission Control last`, ar.l.some(t => /^This is Tally Station/.test(t)) && ar.l.some(t => /^Six days ago/.test(t)) && /^Mission Control, on your radio/.test(ar.l[ar.l.length - 1]), ar.l.slice(-3).join(' | '));
+    want(`${name}: the cadet in the picture is cadet ${cad}`, ar.src.length && ar.src.every(s => new RegExp('cadet_' + cad + '_').test(s)), ar.src.slice(0, 2).join(','));
+    await p.evaluate(() => { try { readOk(true); } catch (e) {} });
+    await shot(p, `tally_${name}_2_docking`);
+    // a job spot
+    await tap(p, 'tempbox'); want(`${name}: the bay's screen: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'cargo'); want(`${name}: the cargo door says why it is shut`, /shut itself when the power failed/.test(await lastLine(p)), await lastLine(p));
+    // the book in the dark
+    await tap(p, 'book'); await btn(p, /Open the book/); await sleep(200);
+    const bk = await p.evaluate(() => ({ f: Object.assign({}, S.tally.found), panel: document.querySelector('#tallyview .rm-close').classList.contains('show'), txt: document.querySelector('#tallyview .rm-gauge .scr').textContent }));
+    want(`${name}: the visitors' book: the pilot's note found, the Voltara page too faint in the dark`, bk.f.pilot && !bk.f.voltara && bk.panel && /Too dim/.test(bk.txt) && !/Nomad/.test(bk.txt), JSON.stringify(bk.f));
+    await p.evaluate(() => GMQRooms.closeUp());
+    // to the Entry Hall through the sliding door
+    await go(p, 'stationdoor', 'entry');
+    want(`${name}: the station door leads to the Entry Hall`, await p.evaluate(() => S.tally.room === 'entry' && $('place').textContent === 'Entry Hall'), await p.evaluate(() => S.tally.room + ' / ' + $('place').textContent));
+    const dk = await p.evaluate(() => ({ lit: S.tally.lit, prints: GMQRooms.ROOMS.entry.spots.find(s => s.id === 'prints').when(S.tally), dark: getComputedStyle(document.querySelector('#tallyview .rm-dark')).opacity }));
+    want(`${name}: before the power the hall is dark (A1) and the wheel tracks cannot be tapped`, !dk.lit && !dk.prints && +dk.dark > 0.5, JSON.stringify(dk));
+    await tap(p, 'duty'); want(`${name}: the duty board is dark without power`, /dark\. No power/.test(await lastLine(p)) && !(await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].length)), await lastLine(p));
+    await tap(p, 'suit'); await btn(p, /Look in the pockets/);
+    const kc = await p.evaluate(() => ({ f: S.tally.found.keycard, pk: S.tally.pocket.slice(), finds: (S.sd && S.sd.finds) || [] }));
+    want(`${name}: the suit's key card: a secret, in the pocket, and a find for the battle count`, kc.f && kc.pk.indexOf('keycard') >= 0 && kc.finds.indexOf('tally-keycard') >= 0, JSON.stringify(kc));
+    await tap(p, 'frames2'); await btn(p, /Swing the frame/); want(`${name}: the duty wheel behind the right-hand frame`, await p.evaluate(() => !!S.tally.found.wheel), await lastLine(p));
+    await tap(p, 'toFuel'); want(`${name}: a way to a room not painted yet says so`, /Fuel Store\. Its picture is not in the game yet/.test(await lastLine(p)) && await p.evaluate(() => S.tally.room === 'entry'), await lastLine(p));
+    await tap(p, 'toGreenW'); want(`${name}: the west way is the Galley (the board), not the test page's Greenhouse`, /Galley\. Its picture is not in the game yet/.test(await lastLine(p)) && await p.evaluate(() => S.tally.room === 'entry'), await lastLine(p));
+    // the power, for review
+    await p.evaluate(() => tPowerBack()); await sleep(1600);
+    const pw = await p.evaluate(() => ({ lit: S.tally.lit, on: document.querySelector('#tallyview .room[data-room="entry"]').classList.contains('on'), prints: GMQRooms.ROOMS.entry.spots.find(s => s.id === 'prints').when(S.tally) }));
+    want(`${name}: power back: the lights come on and the wheel tracks show`, pw.lit && pw.on && pw.prints, JSON.stringify(pw));
+    await tap(p, 'prints'); want(`${name}: the wheel tracks are a secret found in the light`, await p.evaluate(() => !!S.tally.found.tracks), await lastLine(p));
+    await tap(p, 'duty'); await btn(p, /Look closely/); await sleep(200);
+    want(`${name}: the duty board, readable with power, fills the picture`, await p.evaluate(() => document.querySelector('#tallyview .rm-close').classList.contains('show') && /Ada/.test(document.querySelector('#tallyview .rm-gauge').textContent)), await lastLine(p));
+    await shot(p, `tally_${name}_3_duty`);
+    await p.evaluate(() => GMQRooms.closeUp());
+    await go(p, 'toDockS', 'docking');
+    await tap(p, 'book'); await btn(p, /Open the book/); want(`${name}: in full light the old Voltara page can be read`, await p.evaluate(() => !!S.tally.found.voltara && /Nomad/.test(document.querySelector('#tallyview .rm-gauge').textContent)), await lastLine(p));
+    await p.evaluate(() => GMQRooms.closeUp());
+    await tap(p, 'cargo'); want(`${name}: after the power the cargo door is open (Food Storage not painted yet)`, /Food Storage\. Its picture is not in the game yet/.test(await lastLine(p)), await lastLine(p));
+    await go(p, 'toHangar', 'hangar');
+    for (const id of ['tanks', 'logscreen', 'console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
+    await tap(p, 'bay'); await btn(p, /wheel block/); await sleep(100);
+    if (await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].some(b => /Look behind it/.test(b.textContent)))) await btn(p, /Look behind it/);
+    want(`${name}: Teo's card behind the wheel block`, await p.evaluate(() => !!S.tally.found.teo && S.tally.pocket.indexOf('teo') >= 0), await lastLine(p));
+    await tap(p, 'spacedoors'); want(`${name}: the space doors open at launch`, /open at launch/.test(await lastLine(p)), await lastLine(p));
+    await shot(p, `tally_${name}_4_hangar`);
+    const before = await p.evaluate(() => JSON.stringify({ r: S.tally.room, c: S.tally.cadet, p: S.tally.pocket, f: S.tally.found }));
+    await p.reload(); await sleep(1500);
+    const after = await p.evaluate(() => ({ s: JSON.stringify({ r: S.tally.room, c: S.tally.cadet, p: S.tally.pocket, f: S.tally.found }), mode: S.mode, pick: !$('tallyview').querySelector('.tpick') || $('tallyview').querySelector('.tpick').hidden, vis: !$('tallyview').hidden, story: lines.some(l => /^This is Tally Station/.test(l.text || '')) }));
+    want(`${name}: a reload keeps the room, cadet, pocket and secrets, with no picker and no story again`, after.s === before && after.mode === 'tally' && after.pick && after.vis && !after.story, after.s + ' vs ' + before);
+    // My ship: change the cadet
+    const nc = cad === 3 ? 4 : 3;
+    await p.evaluate(() => { menuOpen('ship'); }); await sleep(300);
+    await p.evaluate(() => { const bb = document.querySelector('[data-cadetpick]'); if (bb) bb.click(); }); await sleep(400);
+    const hasPick = await p.evaluate(() => !$('tallyview').querySelector('.tpick').hidden);
+    want(`${name}: My ship's "Change my cadet" opens the picker`, hasPick);
+    if (hasPick) { await p.click(`#tallyview [data-cad="${nc}"]`); await sleep(500); }
+    want(`${name}: the new cadet is in the picture`, await p.evaluate(n => S.tally.cadet === n && [...document.querySelectorAll('#tallyview .spr img')].filter(i => /cadet_/.test(i.getAttribute('src'))).every(i => new RegExp('cadet_' + n + '_').test(i.getAttribute('src'))), nc));
+    await p.evaluate(() => menuOpen(null)).catch(() => {});
+    // fly away and dock again
+    await go(p, 'toDockW', 'docking');
+    await tap(p, 'ship'); await btn(p, /Fly away/); await sleep(600);
+    want(`${name}: fly away from the Docking Bay`, await p.evaluate(() => S.mode === 'space' && $('tallyview').hidden), await p.evaluate(() => S.mode));
+    await p.evaluate(() => landTally()); await sleep(900);
+    want(`${name}: dock again: no picker, no story, back in the Docking Bay`, await p.evaluate(() => S.mode === 'tally' && $('tallyview').querySelector('.tpick').hidden && /again/.test((lines[lines.length - 1] || {}).text || '')), await lastLine(p));
+    // an old save on the six-room ship
+    await p.evaluate(() => { S.mode = 'star'; delete S.sd; SD().done.chart = true; SD().finds.push('signal');      /* an old save made by the old ship's own code */ save(); });
+    await p.reload(); await sleep(1200);
+    const old = await p.evaluate(() => ({ mode: S.mode, vis: !$('tallyview').hidden, cards: S.cards.some(c => c && c.id === 'keepme'), log: S.log.some(l => l && l.what === 'Kept line'), sd: !!S.sd }));
+    want(`${name}: an old save on the six-room ship comes back on Tally Station, cards and log kept`, old.mode === 'tally' && old.vis && old.cards && old.log && old.sd, JSON.stringify(old));
+    want(`${name}: no page errors`, !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  // SERVER: a made-up cadet's station state goes to the real PHP server and comes back on another iPad
+  let srv = null; try {
+    const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gmqtally-')), WEB = path.join(TMP, 'web'), DATA = path.join(TMP, 'data'), PORT = 9800 + Math.floor(Math.random() * 90), URL = `http://127.0.0.1:${PORT}`;
+    fs.cpSync(path.join(ROOT, 'engines', 'gmq-world', 'server'), WEB, { recursive: true }); fs.mkdirSync(DATA); fs.copyFileSync(path.join(ROOT, 'prototypes', 'kis_station_sketch.html'), path.join(WEB, 'play.html'));
+    fs.mkdirSync(path.join(WEB, 'rooms', 'img'), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, 'docs', 'rooms', 'img'))) if (/\.webp$/.test(f)) fs.copyFileSync(path.join(ROOT, 'docs', 'rooms', 'img', f), path.join(WEB, 'rooms', 'img', f));
+    fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' => ${JSON.stringify(DATA)}, 'ai' => ['provider' => '']];`); execFileSync('php', [path.join(WEB, 'tools', 'set-teacher-password.php'), 'orbit-teacher-77', DATA]);
+    srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore' }); await sleep(900);
+    let tc = ''; const T = async body => { const q = await fetch(URL + '/api/gmq-world-api.php', { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: tc }, body: JSON.stringify(body) }); const sc = q.headers.get('set-cookie'); if (sc) tc = sc.split(';')[0]; return q.json(); };
+    await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
+    const login = async (p, pin) => { await p.goto(URL + '/play.html'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 10000 }); await p.fill('#lc', CODE); await p.fill('#ln', 'Nova'); await p.fill('#lp', pin); await p.click('#try'); await p.waitForFunction(() => NET.on, null, { timeout: 15000 }); await sleep(1500); };
+    const c1 = await b.newContext({ viewport: { width: 1180, height: 745 } }), p1 = await c1.newPage(), e1 = []; p1.on('pageerror', e => e1.push(e.message));
+    await p1.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; });
+    await login(p1, '1357');
+    await p1.evaluate(() => { try { readOk(true); } catch (e) {} if (widget) closeToy(); S.storyTold = true; if (!S.ship) S.ship = 'Sparkling Satellite'; save(); goStardust(); }); await sleep(800);
+    await p1.click('#tallyview [data-cad="7"]'); await sleep(800); await p1.evaluate(() => { try { readOk(true); } catch (e) {} });
+    await go(p1, 'stationdoor', 'entry'); await tap(p1, 'suit'); await btn(p1, /Look in the pockets/);
+    const imgOk = await p1.evaluate(() => [...document.querySelectorAll('#tallyview .room[data-room="entry"] img.bg')].every(i => i.complete && i.naturalWidth > 0));
+    want('server: the painted rooms load from rooms/img/ next to the game', imgOk);
+    await p1.evaluate(() => save()); await sleep(4000);
+    const c2 = await b.newContext({ viewport: { width: 820, height: 1180 } }), p2 = await c2.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
+    await p2.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; });
+    await login(p2, '1357'); await sleep(1500);
+    const back = await p2.evaluate(() => ({ t: S.tally && { r: S.tally.room, c: S.tally.cadet, k: S.tally.found.keycard }, mode: S.mode }));
+    want('server: on another iPad the station comes back (room, cadet, key card)', back.t && back.t.r === 'entry' && back.t.c === 7 && back.t.k && back.mode === 'tally', JSON.stringify(back));
+    want('server: no page errors', !e1.length && !e2.length, e1.concat(e2).slice(0, 3).join(' | '));
+    if (OUT) await p2.screenshot({ path: path.join(OUT, 'tally_server_upright.png') });
+  } catch (e) { want('server part ran', false, e.message); } finally { if (srv) srv.kill(); }
+  await b.close();
+  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, part 1: every check passed.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
+})();

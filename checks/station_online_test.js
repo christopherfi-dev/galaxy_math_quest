@@ -77,7 +77,7 @@ const { chromium } = require('playwright'); const path = require('path');
     // ---- fix 1: Xylophora names the survey post
     await p.evaluate(() => { goXylophora(); const c = XY(); c.intro = 1; }); await p.waitForTimeout(300); await p.evaluate(() => { closeToy(); act('build home'); }); await p.waitForTimeout(200); expect(await last(), /They wait at the survey post for a count\./, 'Xylophora names the post');
     // ---- fix 2: the clipboard on the mission ship
-    const clip = async mode => { await p.evaluate(mode => { goStardust(); const c = SD(), v = sNums(c.seed), r = {}; SRK.forEach((k, i) => { r[k] = v.temp[i]; });
+    const clip = async mode => { await p.evaluate(mode => { goStardustShip();      /* [v113] the old six-room ship, kept in the code until part 3 replaces its tasks */  const c = SD(), v = sNums(c.seed), r = {}; SRK.forEach((k, i) => { r[k] = v.temp[i]; });
       if (mode === 'two') { const g = SRK.find((k, i) => i !== v.bad); r[g] = SRM[g].hi + 1; } if (mode === 'none') r[SRK[v.bad]] = SRM[SRK[v.bad]].lo; c.sawOld = true; c.barsOk = true; c.bars = v.temp.slice(); c.rec = r; closeToy(); sChart(); }, mode); await p.waitForTimeout(150); return p.locator('#toy').innerText(); };
     ok(!/Read the thermometers again/.test(await clip('right')), 'a right clipboard gets no note');
     expect(await clip('two'), /It shows 2 rooms out of range\. Only one room is\. Read the thermometers again\./, 'two rooms out');
