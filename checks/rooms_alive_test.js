@@ -15,7 +15,9 @@ const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICo
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find(k => c[k].style.display !== 'none'), d = c[f]._cad;
   const wf = c[f]._wf ? c[f]._wf.findIndex(im => im.style.display !== 'none') : null;
-  return { face: f, a: d._legA ? d._legA.style.transform : null, b: d._legB ? d._legB.style.transform : null, s: d._legS && d._legS.style.display !== 'none' ? d._legS.style.transform : null, wf, all: d.style.transform }; };
+  const side = !!d._legF, on = side ? d._legF.style.display !== 'none' : true;
+  return { face: f, a: side ? null : d._legL.style.transform, b: side ? null : d._legR.style.transform, s: side && on ? d._legF.style.transform : null,
+    knees: side ? [d._legF._knee.style.transform, d._legK._knee.style.transform] : [d._legL._knee.style.transform, d._legR._knee.style.transform], wf, all: d.style.transform }; };
 
 (async () => {
   await new Promise(r => server.listen(0, r));
@@ -102,6 +104,27 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     const srcs = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => [...c[f].querySelectorAll('img')].filter(i => !i.classList.contains('wf')).map(i => i.src.split('/').pop().split('.')[0])[0]); });
     ok(srcs.every((s, i) => s === 'cv1_' + ['front', 'back', 'left', 'right'][i]), `the cadet is CV1 from all four sides (${srcs.join(', ')})`);
     ok(await p.evaluate(() => GMQRooms.ALIVE.mode === 'cut'), 'with CV1, the side views walk with the cut-out legs (no drawn steps of CV1 yet)');
+    await p.close();
+  }
+  // CV1's cut-out walk: each leg on its own, in opposite phase, the knee bending in turn; no whole-body lean or rocking
+  {
+    const p = await b.newPage({ viewport: { width: 1180, height: 745 } }); p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE + '?world=chronosia'); await p.evaluate(() => localStorage.removeItem('gmqRoomsTest_chrono_v1')); await p.reload(); await p.waitForTimeout(800);
+    const sample = async (x, y) => { await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [x, y]); const out = [];
+      for (let i = 0; i < 14; i++) { await p.waitForTimeout(45); out.push(await p.evaluate(() => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find(k => c[k].style.display !== 'none'), d = c[f]._cad;
+        const num = s => +((/(-?[\d.]+)/.exec(s || '') || [0, 0])[1]);
+        return d._legF ? { side: true, a: num(d._legF.style.transform), b: num(d._legK.style.transform), ka: num(d._legF._knee.style.transform), kb: num(d._legK._knee.style.transform), body: d.style.transform }
+                       : { side: false, a: num(d._legL.style.transform), b: num(d._legR.style.transform), ka: num(d._legL._knee.style.transform), kb: num(d._legR._knee.style.transform), body: d.style.transform }; })); }
+      await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 }); return out; };
+    const side = await sample(1600, 880);
+    const opp = side.filter(s => Math.abs(s.a) > 2).every(s => Math.sign(s.a) === -Math.sign(s.b));
+    ok(side[0].side && opp && side.some(s => s.ka !== 0) && side.some(s => s.kb !== 0) && side.every(s => !/rotate|skew/.test(s.body)),
+       `CV1 from the side: the two legs swing in opposite phase, each knee bends in turn, and the body does not lean (${side.length} samples)`);
+    await p.evaluate(() => GMQRooms.walkTo(1000, 600)); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
+    const front = await sample(1000, 960);
+    const turns = front.filter(s => !s.side);
+    ok(turns.length > 5 && turns.some(s => s.a < -1) && turns.some(s => s.b < -1) && turns.every(s => !(s.a < -1 && s.b < -1)) && turns.every(s => !/rotate/.test(s.body)),
+       `CV1 from the front: one leg lifts while the other stands, never both; no rocking (${turns.length} samples)`);
     await p.close();
   }
   // the cadet lit by the scene: never darker than the minimum, anywhere on any floor; the rock in front when the cadet is behind it

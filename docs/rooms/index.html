@@ -33,10 +33,20 @@ body { display: flex; flex-direction: column; overflow: hidden; -webkit-tap-high
 /* the cadet, alive [Proposal, 30 November]: one cut-out cut by the game into a body and two legs (clip-path), moved by transform only */
 .spr .cad { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: filter 1.4s ease; transform-origin: 50% 100%; }
 .spr .cad img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: none; }
-.spr .cad .body { clip-path: inset(0 0 34% 0); transform-origin: 50% 100%; }
-.spr .cad .legA { clip-path: inset(58% 50% 0 0); transform-origin: 50% 62%; }
-.spr .cad .legB { clip-path: inset(58% 0 0 50%); transform-origin: 50% 62%; }
-.spr .cad .legS { clip-path: inset(58% 0 0 0); transform-origin: 50% 62%; display: none; }
+.spr .cad .body { clip-path: polygon(0 0, 100% 0, 100% 80%, 81% 80%, 81% 68%, 19% 68%, 19% 80%, 0 80%); }   /* the gloves stay with the body */
+.spr .cad .bodyS { clip-path: inset(0 0 31% 0); }
+/* each leg: a hip joint (the whole leg) holding the thigh and a knee joint (the shin): [Proposal, 30 November; Marc: "individual legs bent at the knee"] */
+.spr .cad .leg, .spr .cad .knee { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.spr .cad .legL { transform-origin: 32% 68%; } .spr .cad .legL .knee { transform-origin: 32% 82%; }
+.spr .cad .legR { transform-origin: 66% 68%; } .spr .cad .legR .knee { transform-origin: 66% 82%; }
+.spr .cad .legL .thigh { clip-path: polygon(19% 68%, 50% 68%, 50% 83%, 19% 83%); }
+.spr .cad .legL .shin  { clip-path: polygon(17% 82%, 50% 82%, 50% 100%, 4% 100%, 4% 88%); }
+.spr .cad .legR .thigh { clip-path: polygon(50% 68%, 81% 68%, 81% 83%, 50% 83%); }
+.spr .cad .legR .shin  { clip-path: polygon(50% 82%, 83% 82%, 96% 88%, 96% 100%, 50% 100%); }
+.spr .cad .legF, .spr .cad .legK { transform-origin: 49% 67%; } .spr .cad .legF .knee, .spr .cad .legK .knee { transform-origin: 49% 82%; }
+.spr .cad .legF .thigh, .spr .cad .legK .thigh { clip-path: inset(67% 0 16% 0); }
+.spr .cad .legF .shin, .spr .cad .legK .shin { clip-path: inset(81% 0 0 0); }
+.spr .cad .legK img { filter: brightness(.8); }   /* the far leg, a little darker, behind the body */
 .spr .cad .wf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .puff { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,188,140,.55), rgba(214,188,140,0)); will-change: transform, opacity; }
 .shadow { position: absolute; pointer-events: none; border-radius: 50%;
@@ -685,9 +695,17 @@ var GMQRooms = (function () {
       d._wf = WALK.right.map(function (n, i) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(n); im.draggable = false; im.className = 'wf'; im.style.display = i === WALK.stand ? '' : 'none'; c.appendChild(im); return im; });
       d._wfOn = WALK.stand; d._ratioDrawn = WALK.ratio; d._ratioCut = ratio;
     }
-    var parts = side ? ['legS', 'body'] : ['legA', 'legB', 'body'];
-    parts.forEach(function (k) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(name); im.draggable = false; im.className = k; if (k === 'legS') im.style.display = 'block'; c.appendChild(im); c['_' + k] = im; });
-    if (side) { c._legS.style.display = 'none'; c._body.style.display = 'none'; }   // the drawn steps are the default; the cut-out is the fallback
+    var pic = function (cls) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(name); im.draggable = false; im.className = cls; return im; };
+    var leg = function (cls) { var L = document.createElement('div'); L.className = 'leg ' + cls; L.appendChild(pic('thigh'));
+      var K = document.createElement('div'); K.className = 'knee'; K.appendChild(pic('shin')); L.appendChild(K); L._knee = K; return L; };
+    if (side) {   // from the side the two legs overlap in the one drawing: the far leg is the same leg again, darker, behind the body
+      c._legK = leg('legK'); c.appendChild(c._legK); c._body = pic('body bodyS'); c.appendChild(c._body); c._legF = leg('legF'); c.appendChild(c._legF);
+      c._rig = [c._legK, c._body, c._legF];
+    } else {      // from the front and back: a left leg and a right leg, each cut at the hip and the knee
+      c._legL = leg('legL'); c._legR = leg('legR'); c.appendChild(c._legL); c.appendChild(c._legR); c._body = pic('body'); c.appendChild(c._body);
+      c._rig = [c._legL, c._legR, c._body];
+    }
+    if (side) c._rig.forEach(function (e) { e.style.display = 'none'; });   // the drawn steps are the default for the old cadet; the rig is the fallback
     d.appendChild(c); d._img = c; d._cad = c; d._side = side; d._ratio = ratio;
     var sh = document.createElement('div'); sh.className = 'shadow'; d._shadow = sh;
     return d;
@@ -706,7 +724,7 @@ var GMQRooms = (function () {
       var drawn = ALIVE.mode === 'drawn';
       d._ratio = drawn ? d._ratioDrawn : d._ratioCut;
       d._wf.forEach(function (im) { if (!drawn) im.style.display = 'none'; });
-      c._legS.style.display = drawn ? 'none' : 'block'; c._body.style.display = drawn ? 'none' : '';
+      c._rig.forEach(function (e) { e.style.display = drawn ? 'none' : ''; });
       if (drawn) {
         var mir = d._face === 'left' ? 'scaleX(-1) ' : '';
         var idx = (walking && !plain) ? Math.floor(phase * 2) % 4 : WALK.stand;   // four frames for two steps
@@ -716,22 +734,27 @@ var GMQRooms = (function () {
         return;
       }
     }
+    var legs = d._side ? [c._legF, c._legK] : [c._legL, c._legR];
     if (plain || !walking) {
       var br = (plain || walking) ? 0 : Math.sin(t * 1.8) * 0.006;     // breathing: about one breath in 3.5 seconds
       c.style.transform = br ? 'scaleY(' + (1 + br).toFixed(4) + ')' : '';
-      if (d._side) c._legS.style.transform = ''; else { c._legA.style.transform = ''; c._legB.style.transform = ''; }
-      c._body.style.transform = '';
+      legs.forEach(function (L) { L.style.transform = ''; L._knee.style.transform = ''; });
       return;
     }
-    if (d._side) {
-      c._legS.style.transform = 'skewX(' + (s * 11).toFixed(2) + 'deg)';
-      c.style.transform = 'rotate(' + ((d._face === 'left' ? -1 : 1) * 2.5).toFixed(2) + 'deg)';      // a lean into the walk
-      c._body.style.transform = 'translateY(' + (-Math.abs(s) * lift * 0.25).toFixed(1) + 'px)';
-    } else {
-      c._legA.style.transform = 'translateY(' + (-Math.max(0, s) * lift).toFixed(1) + 'px)';
-      c._legB.style.transform = 'translateY(' + (-Math.max(0, -s) * lift).toFixed(1) + 'px)';
-      c.style.transform = 'rotate(' + (s * 2.2).toFixed(2) + 'deg)';                            // a waddle from side to side
-      c._body.style.transform = '';
+    // walking: the two legs in opposite phase. phase counts steps; one full swing of a leg is two steps.
+    var ph = phase * Math.PI, sw = Math.sin(ph), sp = Math.cos(ph);   // sp > 0: leg A is swinging forward (leg B pushing back)
+    if (d._side) {   // the hip swings the whole leg; the knee bends only while that leg swings forward, so the foot lifts and clears the ground
+      var fwd = d._face === 'right' ? -1 : 1, A = 14, K = 30;   // kept modest: from the side both legs are drawn as one, so a wide swing shows a doubled boot           // CSS turns clockwise: facing right, a forward swing is a negative turn
+      c._legF.style.transform = 'rotate(' + (fwd * A * sw).toFixed(2) + 'deg)';  c._legF._knee.style.transform = 'rotate(' + (-fwd * K * Math.max(0, sp)).toFixed(2) + 'deg)';
+      c._legK.style.transform = 'rotate(' + (-fwd * A * sw).toFixed(2) + 'deg)'; c._legK._knee.style.transform = 'rotate(' + (-fwd * K * Math.max(0, -sp)).toFixed(2) + 'deg)';
+      c.style.transform = '';                                                    // no lean, no wave: only the steps' small bob
+    } else {         // from the front or back: the swinging leg lifts and its shin shortens (the knee bends towards you); the other stands straight
+      var lift2 = h * 0.03;
+      [[c._legL, Math.max(0, sw)], [c._legR, Math.max(0, -sw)]].forEach(function (q) {
+        q[0].style.transform = 'translateY(' + (-q[1] * lift2).toFixed(1) + 'px)';
+        q[0]._knee.style.transform = 'scaleY(' + (1 - 0.22 * q[1]).toFixed(3) + ')';
+      });
+      c.style.transform = 'translateX(' + (sw * h * 0.006).toFixed(1) + 'px)';   // a very small shift onto the standing leg; no rocking
     }
   }
   function puff(R, x, y, h) {
@@ -1150,7 +1173,7 @@ var GMQRooms = (function () {
       else { S.x += dx / d * step; S.y += dy / d * step; }
       walk.dist += Math.min(step, d);
       var hh = depthH(R, S.y), ph = walk.dist / (STEP * hh);
-      bob = -Math.abs(Math.sin(ph * Math.PI)) * hh * 0.025;                 // one bob a step, in proportion to the cadet's size
+      bob = -Math.abs(Math.sin(ph * Math.PI)) * hh * 0.014;                 // one small bob a step, in proportion to the cadet's size
       if (Math.floor(ph) !== ALIVE.lastStep) { ALIVE.lastStep = Math.floor(ph); puff(R, S.x + (ALIVE.lastStep % 2 ? 1 : -1) * hh * 0.08, S.y, hh); }
       ALIVE.idle = 0; ALIVE.look = null;
       robotTrail.push([S.x, S.y]); if (robotTrail.length > 400) robotTrail.shift();

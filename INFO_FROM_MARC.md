@@ -1231,3 +1231,7 @@ These are Marc's words, tidied. They are not on the form above.
   - D3x and R15x are on the test page as the doors-open states (the switch "Doors open (lit)").
   - C3b, C4b (one scale for her four views), C5, C6 and C7 are cut. C7's photo needs a plain backdrop in its frame.
   - The note: `GMQ_Stardust_Prompts_v1_2026-11-28.md`, section 6e.
+- **"Like someone doing a dolphin swim while walking ... individual legs bent at the knee" (Marc, 30 November, through the main thread): fixed in code by the painted rooms thread.**
+  - CV1's cut-out now has a hip and a knee on each leg. From the front and back, one leg lifts and bends while the other stands, with no rocking, and the gloves stay with the body. From the side, the legs swing in opposite phase, each knee bending in turn, with no lean.
+  - Said plainly: from the side the two legs are drawn as one, so the far leg is a darker copy, and a doubled boot shows at full swing. CW1-R (box A with CV1) is the real fix, and its three steps are written down.
+  - Strip: `cadet_legs_before_after.webp`. Note: `GMQ_Painted_Rooms_Cadet_Light_v1_2026-11-30.md`, section 7.
