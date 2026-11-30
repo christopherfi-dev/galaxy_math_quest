@@ -6,7 +6,7 @@ Run from the repo root, AFTER  python3 -I checks/rooms_sheet_cut.py CV1 ... :   
 It changes docs/rooms/img/cvN_<view>.webp and .png in place. The boxes were measured by eye on a 10-px grid at game size
 (the cadet 440 tall); each is the patch's bounding box. Run the cut again before running this a second time."""
 from PIL import Image, ImageDraw
-import math
+import math, os
 
 BOXES = {   # (cadet, view): box in the cut picture's pixels [x0, y0, x1, y1]
   (1, 'front'): [149, 195, 168, 219], (1, 'back'): [19, 190, 37, 218], (1, 'left'): [86, 195, 121, 222],
@@ -26,6 +26,10 @@ def badge(im, box):
     b = b.resize((w // K, h // K), Image.LANCZOS)
     im.alpha_composite(b, (x0 - pad, y0 - pad))
 
+BOXES_FILES = {   # CV1's walk frames (CW1-R and CW1-F, cut by checks/rooms_cw_frames.py): the flags measured the same way
+  'cv1_walk_R_3': [80, 197, 117, 231],
+  'cv1_walk_F_1': [156, 194, 175, 216], 'cv1_walk_F_2': [157, 190, 176, 212], 'cv1_walk_F_3': [156, 191, 175, 214], 'cv1_walk_F_4': [155, 195, 175, 215],
+}
 MIRROR = {5: ('right', 'left')}   # CV5's right view has blond hair (brown in the others): use its left view, mirrored.
                                    # A recolour is not clean: the blond and the skin share a hue, so the face blotched.
 
@@ -37,5 +41,8 @@ if __name__ == '__main__':
     for (n, view), box in BOXES.items():
         fn = f'docs/rooms/img/cv{n}_{view}'
         im = done.get(fn) or Image.open(fn + '.png').convert('RGBA'); badge(im, box); done[fn] = im
+    for name, box in BOXES_FILES.items():
+        fn = f'docs/rooms/img/{name}'
+        if os.path.exists(fn + '.png'): im = done.get(fn) or Image.open(fn + '.png').convert('RGBA'); badge(im, box); done[fn] = im
     for fn, im in done.items():
         im.save(fn + '.png', optimize=True); im.save(fn + '.webp', quality=86, method=6); print('badge:', fn)

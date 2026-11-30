@@ -703,12 +703,12 @@ var GMQRooms = (function () {
   // Drawn steps for the side views [Marc's CW1, 30 November; checks/rooms_cw_frames.py]: four frames walking right, lined up on
   // the feet and the helmet. Walking left is the same four, mirrored. Standing side-on shows frame 2 (feet together).
   var WALK = { right: ['cadet_walk_1', 'cadet_walk_2', 'cadet_walk_3', 'cadet_walk_4'], ratio: 250 / 440, stand: 1 };
-  function makeCadet(name, ratio, side) {   // the same cut-out, three times: the body over two legs
+  function makeCadet(name, ratio, side, walk) {   // the same cut-out, three times: the body over two legs; walk: drawn frames [names, ratio] or null
     var d = document.createElement('div'); d.className = 'spr';
     var c = document.createElement('div'); c.className = 'cad';
-    if (side) {   // the drawn steps, all four loaded at once and shown one at a time (no new picture to decode mid-walk)
-      d._wf = WALK.right.map(function (n, i) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(n); im.draggable = false; im.className = 'wf'; im.style.display = i === WALK.stand ? '' : 'none'; c.appendChild(im); return im; });
-      d._wfOn = WALK.stand; d._ratioDrawn = WALK.ratio; d._ratioCut = ratio;
+    if (walk) {   // the drawn steps, all four loaded at once and shown one at a time (no new picture to decode mid-walk)
+      d._wf = walk[0].map(function (n, i) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(n); im.draggable = false; im.className = 'wf'; im.style.display = i === WALK.stand ? '' : 'none'; c.appendChild(im); return im; });
+      d._wfOn = WALK.stand; d._ratioDrawn = walk[1]; d._ratioCut = ratio; d._standRig = !side;   // from the front, standing shows the standing picture
     }
     var pic = function (cls) { var im = document.createElement('img'); im.alt = ''; im.src = sprSrc(name); im.draggable = false; im.className = cls; return im; };
     var leg = function (cls) { var L = document.createElement('div'); L.className = 'leg ' + cls; L.appendChild(pic('thigh'));
@@ -721,7 +721,7 @@ var GMQRooms = (function () {
       c._armL = pic('armL'); c._armR = pic('armR'); c.appendChild(c._armL); c.appendChild(c._armR);   // the arms swing opposite the legs
       c._rig = [c._legL, c._legR, c._body, c._armL, c._armR];
     }
-    if (side) c._rig.forEach(function (e) { e.style.display = 'none'; });   // the drawn steps are the default for the old cadet; the rig is the fallback
+    if (walk && side) c._rig.forEach(function (e) { e.style.display = 'none'; });   // the drawn steps are the default; the rig is the fallback
     d.appendChild(c); d._img = c; d._cad = c; d._side = side; d._ratio = ratio;
     var sh = document.createElement('div'); sh.className = 'shadow'; d._shadow = sh;
     return d;
@@ -736,8 +736,8 @@ var GMQRooms = (function () {
   function cadetPose(d, h, phase, walking, t) {
     var c = d._cad, s = Math.sin(phase * Math.PI), lift = h * 0.035;
     var plain = !ALIVE.on || ALIVE.reduce;
-    if (d._wf) {   // a side view: drawn steps, or the cut-out
-      var drawn = ALIVE.mode === 'drawn';
+    if (d._wf) {   // a view with drawn steps (the sides; the front for CV1), or the cut-out
+      var drawn = ALIVE.mode === 'drawn' && !(d._standRig && (!walking || plain));
       d._ratio = drawn ? d._ratioDrawn : d._ratioCut;
       d._wf.forEach(function (im) { if (!drawn) im.style.display = 'none'; });
       c._rig.forEach(function (e) { e.style.display = drawn ? 'none' : ''; });
@@ -1186,8 +1186,8 @@ var GMQRooms = (function () {
     ['front', 'back', 'left', 'right'].forEach(function (f) {
       var on = f === shown;
       cadet[f].style.display = cadet[f]._shadow.style.display = on ? '' : 'none';
-      if (on) { var h = depthH(R, S.y); cadet[f]._face = f; if (cadet[f]._wf) cadet[f]._ratio = ALIVE.mode === 'drawn' ? cadet[f]._ratioDrawn : cadet[f]._ratioCut;
-        placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob * (cadet[f]._wf && ALIVE.mode === 'drawn' ? 0.4 : 1) : 0);
+      if (on) { var h = depthH(R, S.y); cadet[f]._face = f; var dn = cadet[f]._wf && ALIVE.mode === 'drawn' && !(cadet[f]._standRig && (!walk || !ALIVE.on || ALIVE.reduce)); if (cadet[f]._wf) cadet[f]._ratio = dn ? cadet[f]._ratioDrawn : cadet[f]._ratioCut;
+        placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob * (dn ? 0.4 : 1) : 0);
         cadetPose(cadet[f], h, walk ? walk.dist / (STEP * h) : 0, !!walk, performance.now() / 1000);
         litSprite(cadet[f], 'cadet', S.room, S.x, S.y, h, true); }
     });
@@ -1508,10 +1508,13 @@ var GMQRooms = (function () {
     // [30 November, Marc liked the drawn steps] The default is the first test cadet in all four views, because CW1's drawn side
     // steps were made from it: one child, the same gloves and backpack from every side. ?cadet=cv1 shows Stardust's CV1 (cut-out
     // legs from the side). When CW1-R (CV1 walking) comes, CV1 becomes the default with its own drawn steps.
-    var CADET = !/[?&]cadet=cv1/.test(location.search) ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440], right: ['cadet_right', 183 / 440], drawnSteps: true }
-      : { front: ['cv1_front', 184 / 438], back: ['cv1_back', 190 / 437], left: ['cv1_left', 160 / 441], right: ['cv1_right', 160 / 441], drawnSteps: false };
-    if (!CADET.drawnSteps) ALIVE.mode = 'cut';
-    ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet(CADET[f][0], CADET[f][1], f === 'left' || f === 'right'); });
+    // [30 November, later] CW1-R and CW1-F came: CV1 is the default, with its own drawn steps from the side (left mirrored) and from the
+    // front, and the cut-out legs from the back until CW1-B comes. ?cadet=old shows the first test cadet with CW1's side steps.
+    var R4 = ['cv1_walk_R_1', 'cv1_walk_R_2', 'cv1_walk_R_3', 'cv1_walk_R_4'], F4 = ['cv1_walk_F_1', 'cv1_walk_F_2', 'cv1_walk_F_3', 'cv1_walk_F_4'];
+    var CADET = /[?&]cadet=old/.test(location.search)
+      ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440, [WALK.right, WALK.ratio]], right: ['cadet_right', 183 / 440, [WALK.right, WALK.ratio]] }
+      : { front: ['cv1_front', 184 / 438, [F4, 200 / 440]], back: ['cv1_back', 190 / 437], left: ['cv1_left', 160 / 441, [R4, 209 / 440]], right: ['cv1_right', 160 / 441, [R4, 209 / 440]] };
+    ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet(CADET[f][0], CADET[f][1], f === 'left' || f === 'right', CADET[f][2] || null); });
     robotSpr = makeSprite('robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
     ['battery', 'tin'].forEach(function (k) { thingSpr[k] = makeSprite(k, SPRITE_RATIO[k]); });
     if (S.robotAwake) wakeRobot();
