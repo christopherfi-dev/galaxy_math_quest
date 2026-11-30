@@ -320,3 +320,28 @@ Already made and kept: the Docking Bay, dark and lit; the sleeping robot, the ba
 - **A way out to the south** is a striped walkway running off the bottom edge, ending just above the game's bar, instead of "between two short wall ends": the bar covers the bottom eighth, so wall ends there would be hidden. Either works if Gemini draws it clearly.
 - **Things sheets follow the story's take-use-give table.** The crew's own cards are left out: the cards are drawn by the game's card thread.
 - **Added later (28 November):** C7, the crew's photo, for the story thread's secret trails. **Not in this book, for later:** the crew in the birthday film (Common Room), and the *Stardust*'s inside, if it is kept (Stardust decision 15).
+
+---
+
+## 6e. Batch 3, second part, measured (painted rooms thread, 30 November)
+
+**Keep all ten.**
+- **R01, R02 and R14 lit with doors open:** each lines up with its batch 2 lit copy at 0 px shift. The only change is one patch at each sealed door (1.1% to 1.9% of the picture).
+- **D3x and R15x:** each lines up with its lit copy at 0 px shift, and only the doors changed (checked side by side: `batch3_doors_open_check.webp`).
+- **On the test page:** a new switch, "Doors open (lit)", swaps in D3x and R15x for the Docking Bay and the Hangar (`test_page_docking_open.webp`, `test_page_hangar_open.webp`). The words change too: the cargo door "stands open", and the space doors show the stars.
+- **R01, R02 and R14 are not on the test page yet:** none of those three rooms is there at all, dark or lit.
+- **Cut by `checks/rooms_sheet_cut.py`,** with no key colour left on the edges:
+
+| Sheet | Pieces |
+|---|---|
+| C3b | first-aid box, cocoa tin, map, walking stick, notebook |
+| C4b | the Supply Chief from four sides, at one shared scale, so she keeps her size when she turns |
+| C5 | three dry plants, their three green twins, a sprout |
+| C6 | badge, sticky note, folded sheets, printer strip (its holes come out see-through) |
+| C7 | the crew photo |
+
+- **Checks on the content:**
+  - C3b's first-aid cross is green, not red (the red cross is a protected sign).
+  - C5's twins match: leafy with leafy, corn with corn, broad-leaved with broad-leaved.
+  - C7's photo runs off the sheet's bottom edge, and its background is see-through once cut. **In the Entry Hall's frame, the game puts it on a plain backdrop,** so the frame never shows the wall through the photo.
+- **Still to come from Marc:** R08-lit, and full-size downloads of CV7, CV8, and R05 and R13 dark and lit.

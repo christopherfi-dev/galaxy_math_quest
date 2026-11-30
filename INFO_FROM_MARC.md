@@ -1226,3 +1226,8 @@ These are Marc's words, tidied. They are not on the form above.
   - D3x and R15x are on the test page as the doors-open states (the switch "Doors open (lit)").
   - C3b, C4b (one scale for her four views), C5, C6 and C7 are cut. C7's photo needs a plain backdrop in its frame.
   - The note: `GMQ_Stardust_Prompts_v1_2026-11-28.md`, section 6e.
+- **Stardust batch 3, second part, measured (painted rooms thread, 30 November):** keep all ten.
+  - R01, R02, R14, D3x and R15x line up with their lit copies at 0 px; only the doors change.
+  - D3x and R15x are on the test page as the doors-open states (the switch "Doors open (lit)").
+  - C3b, C4b (one scale for her four views), C5, C6 and C7 are cut. C7's photo needs a plain backdrop in its frame.
+  - The note: `GMQ_Stardust_Prompts_v1_2026-11-28.md`, section 6e.
