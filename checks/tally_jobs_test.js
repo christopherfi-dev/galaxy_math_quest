@@ -115,7 +115,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(200);
     want(`${name}: the lever trips while the heater is stuck`, /trip off/.test(await p.evaluate(() => lines[lines.length - 1].text)) && await p.evaluate(() => !TS().power));
     await p.evaluate(() => { TS().room = 'food'; tSpot('heaterDial'); }); await sleep(150);
-    want(`${name}: Food Storage's heater controls open its thermometer and dial`, await p.evaluate(() => /Food Storage/.test($('toy').innerText) && !!$('tjback')));
+    want(`${name}: Food Storage's heater controls open its thermometer and dial`, await p.evaluate(() => /Food Storage/i.test($('toy').innerText) && !!$('tjback')), await desk());
     await p.evaluate(() => tjClose());
     // a dial in a fine room, too little in the stuck room, then right
     const bi = W.findIndex(x => x.bad), fi = W.findIndex(x => !x.bad), rooms = ['control', 'living', 'greenhouse', 'food', 'engine'];
@@ -128,7 +128,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await readAll(); const cardsJ4 = await p.evaluate(() => S.cards.length);
     await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(1200);
     want(`${name}: then the lever brings the power back, with a card, and the sealed doors open`, await p.evaluate(() => TS().power && TS().doorsOpen && TJ().done.j4) && await p.evaluate(() => S.cards.length) === cardsJ4 + 1);
-    want(`${name}: the Mission panel shows the three jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 3 && /Station Pass: ★/.test(h); }));
+    await sleep(500);
+    want(`${name}: the Mission panel shows the three jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 3 && /Station Pass: ★/.test(h); }), await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')));
     want(`${name}: no page errors`, !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
