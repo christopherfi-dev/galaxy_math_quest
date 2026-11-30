@@ -118,7 +118,7 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
     <div id="tests"><h3>TEST SWITCHES: THE DARK (Marc chose A1 + B + C)</h3>
       <div class="row">Darkness: <button data-a="painted">A0 as painted</button><button data-a="a1">A1 darker (chosen)</button><button data-a="a2">A2 darkest</button></div>
       <div class="row"><button data-t="showB">B: seen only in the light</button><button data-t="showC">C: seen only in the dark</button></div>
-      <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button></div>
+      <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button><button id="openBtn">Doors open (lit): off</button></div>
     </div>
     <div id="dressTests" style="display:none"><h3>TEST SWITCHES: KX8, TREES AND ROCKS (from Marc's sheet)</h3>
       <div class="row"><button id="dressBtn" class="on">Trees and rocks: on</button><button id="swayBtn" class="on">Swaying: on</button></div>
@@ -145,7 +145,7 @@ var GMQRooms = (function () {
   // ---------- the rooms: walk maps in the picture's own units (2000 x 1125) ----------
   var ROOMS = {
     docking: {
-      name: 'Docking Bay', dark: 'docking_dark', lit: 'docking_lit', big: 2360,
+      name: 'Docking Bay', dark: 'docking_dark', lit: 'docking_lit', open: 'docking_open', big: 2360,   // open: D3x, the cargo door open (lit)
       depth: { yBack: 430, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
       floor: [[520,430],[1480,430],[1585,560],[1660,640],[1830,860],[1880,990],[110,990],[175,870],[395,590],[470,500],[520,500]],
@@ -416,7 +416,7 @@ var GMQRooms = (function () {
       dress: [['birch', 110, 640], ['twisted', 1910, 650, 1], ['flowers', 310, 1000, 0, 'still'], ['flowers', 1690, 1000, 1, 'still']]
     },
     hangar: {  // R15, Marc's batch 1
-      name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', big: 1344,
+      name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', open: 'hangar_open', big: 1344,   // open: R15x, the space doors open (lit)
       lamps: [[734,119],[1305,119],[406,168],[1579,168],[60,424],[1957,424]],
       onlyDark: 'glow',       // C (placeholder): glow paint, seen only with the lights off
       glowHoles: [[945,320,110],[590,770,230]],   // glow paint shines through the darkness
@@ -458,7 +458,7 @@ var GMQRooms = (function () {
   var WORDS = {
     stationdoor: function () { return 'The door slides open.'; },
     switch: function (s) { return s.lit ? 'You push the switch down. The lights go off.' : 'You pull the switch up.'; },
-    cargo: function () { return 'A heavy cargo door with yellow stripes. It is sealed shut.'; },
+    cargo: function (s) { return s.doorsOpen && s.lit ? 'The cargo door stands open. Inside, empty shelves.' : 'A heavy cargo door with yellow stripes. It is sealed shut.'; },
     book: function () { return 'A book on a stand. On the cover: "Visitors."'; },
     tempbox: function (s) { return 'A small screen on the wall. It shows the warmth of the bay: ' + s.temp + ' degrees.'; },
     ship: function () { return 'Your ship. It brought you here. It stays until the job is done.'; },
@@ -559,7 +559,7 @@ var GMQRooms = (function () {
     bench: function () { return 'A bench to sit on and pull your boots on.'; },
     bench2: function () { return 'A bench.'; },
     toFuelN: function () { return 'To the Fuel Store. (Not in this test.)'; },
-    spacedoors: function () { return 'The space doors. Huge, and shut tight. They open when a ship launches.'; },
+    spacedoors: function (s) { return s.doorsOpen && s.lit ? 'The space doors are open. Stars, and the dark of space. The Stardust could fly out now.' : 'The space doors. Huge, and shut tight. They open when a ship launches.'; },
     tanks: function () { return 'Three fuel tanks for the Stardust. Each has a gauge.'; },
     stardust: function () { return 'The Stardust: the station\'s big ship. It is not ready to fly.'; },
     bay: function () { return 'An empty parking bay, with two wheel blocks. A small ship parked here. It is gone.'; },
@@ -769,7 +769,7 @@ var GMQRooms = (function () {
     el.className = 'room'; el.dataset.room = id;
     var a = document.createElement('img'); a.className = 'bg'; a.alt = ''; a.src = bgSrc(dayPic(R), R.big); el.appendChild(a);
     a.addEventListener('load', function () { el._sampDark = takeSample(a); relightStatic(id); });
-    if (R.lit) { var b = document.createElement('img'); b.className = 'bg lit'; b.alt = ''; b.src = bgSrc(R.lit, R.big); el.appendChild(b);
+    if (R.lit) { var b = document.createElement('img'); b.className = 'bg lit'; b.alt = ''; b.src = bgSrc(litPic(R), R.big); el.appendChild(b);
       b.addEventListener('load', function () { el._sampLit = takeSample(b); }); }
     if (R.fronts) R.fronts.forEach(function (f) {   // the painted object again, clipped to its shape, drawn over the cadet when it stands behind
       var d = document.createElement('div'); d.className = 'front';
@@ -954,6 +954,7 @@ var GMQRooms = (function () {
   // cadet at once; in a Stardust room in the dark (A1), the cadet keeps its own glow, so the minimum is higher. The contact shadow
   // takes the floor's colour and strength; a thin soft outline matches the drawn style. One SVG colour matrix per cut-out.
   var LIGHT = { on: true, min: 0.62, minDark: 0.8, wp: 235, mix: 0.3, cur: {} };   // wp: a bright day picture's white point
+  function litPic(R) { return (S && S.doorsOpen && R.open) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x)
   function dayPic(R) { return (S && S.evening && R.evening) ? R.evening : R.dark; }
   function takeSample(im) {   // a 160 x 90 copy of the picture, its white point (the 98th brightest of 100) and the mean of its lower part
     try { var c = document.createElement('canvas'); c.width = 160; c.height = 90; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 160, 90);
@@ -1420,6 +1421,12 @@ var GMQRooms = (function () {
       sB.addEventListener('click', function () { els.stage.classList.toggle('still'); drawDressBtns(); });
       drawDressBtns();
     }
+    var oB = document.getElementById('openBtn');
+    var drawOpen = function () { oB.classList.toggle('on', !!S.doorsOpen); oB.textContent = 'Doors open (lit): ' + (S.doorsOpen ? 'on' : 'off'); };
+    oB.addEventListener('click', function () { S.doorsOpen = !S.doorsOpen; save();      // swaps the lit picture: the Docking Bay's cargo door, the Hangar's space doors
+      Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open) return; var im = rooms[id].querySelector('.bg.lit'); if (im) im.src = bgSrc(litPic(R), R.big); });
+      if (!S.lit) { S.lit = true; applyLight(); drawReadout(); } LIGHT.cur = {}; drawOpen(); say(S.doorsOpen ? 'The big doors open. (In the story, the jobs open them.)' : 'The big doors close.'); });
+    drawOpen();
     var lB = document.getElementById('lightBtn'), eB = document.getElementById('eveBtn'), cB = document.getElementById('caveBtn');
     var drawLightBtns = function () { lB.classList.toggle('on', LIGHT.on); lB.textContent = 'Light from the scene: ' + (LIGHT.on ? 'on' : 'off (as before)'); eB.classList.toggle('on', !!S.evening); eB.textContent = 'Evening: ' + (S.evening ? 'on' : 'off'); };
     lB.addEventListener('click', function () { LIGHT.on = !LIGHT.on; LIGHT.cur = {}; applyLight(); Object.keys(rooms).forEach(relightStatic); drawAll(0); drawLightBtns(); });

@@ -24,6 +24,11 @@ SHEETS = {   # names in reading order: row by row, left to right
   'KX7': ['rope_coiled', 'rope_thrown', 'capsule', 'pendulum'],
   'KQ3': ['runner_peach', 'runner_rose', 'runner_lilac', 'runner_blue', 'runner_mint', 'runner_gold', 'runner_coral', 'runner_teal', 'climber'],
   **{f'CV{n}': ['front', 'back', 'left', 'right'] for n in range(1, 9)},   # each cadet from four sides; 'left' faces left
+  'C3b': ['firstaid', 'cocoa', 'map', 'stick', 'notebook'],          # Stardust's things (batch 3)
+  'C4b': ['front', 'back', 'left', 'right'],                         # the Supply Chief with her stick
+  'C5': ['dry_a', 'dry_corn', 'dry_b', 'green_a', 'green_corn', 'green_b', 'sprout'],
+  'C6': ['badge', 'sticky', 'sheets', 'strip'],
+  'C7': ['crew_photo'],
   'KQ4': ['family', 'baker', 'child_wave', 'child_green', 'child_points', 'child_pink'],
 }
 
@@ -47,7 +52,7 @@ def label(mask):
     return lab, n
 
 def cut(code, names):
-    im = Image.open((DS if code.startswith('CV') else D) + code + '.webp').convert('RGB'); a = np.asarray(im).astype(float); H, W = a.shape[:2]
+    im = Image.open((DS if os.path.exists(DS + code + '.webp') else D) + code + '.webp').convert('RGB'); a = np.asarray(im).astype(float); H, W = a.shape[:2]
     key = key_of(a); d = np.sqrt(((a - key) ** 2).sum(-1))
     S = 4; small = d[::S, ::S] > 95                      # find the shapes on a quarter-size mask
     lab, n = label(small)
@@ -77,7 +82,7 @@ def cut(code, names):
         fg = (c - (1 - al[..., None]) * key) / np.maximum(al[..., None], 0.05)   # unmix the key out of the edge
         rgba = np.dstack([np.clip(fg, 0, 255), al * 255]).astype('uint8')
         piece = Image.fromarray(rgba, 'RGBA'); bb = piece.getbbox(); piece = piece.crop(bb)
-        if code.startswith('CV'): sc = 440 / max(bb_[3] - bb_[1] for bb_ in order)   # one scale for a cadet's four views: the tallest is 440, so the body keeps its size when it turns
+        if code.startswith('CV') or code == 'C4b': sc = (440 if code.startswith('CV') else 600) / max(bb_[3] - bb_[1] for bb_ in order)   # one scale for a cadet's four views: the tallest is 440, so the body keeps its size when it turns
         else: sc = min(1, 600 / max(piece.size))
         piece = piece.resize((max(1, round(piece.size[0] * sc)), max(1, round(piece.size[1] * sc))), Image.LANCZOS)
         fn = f'{OUT}{code.lower()}_{name}'

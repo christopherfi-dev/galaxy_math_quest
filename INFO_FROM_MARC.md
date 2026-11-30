@@ -1221,3 +1221,8 @@ These are Marc's words, tidied. They are not on the form above.
   - **Stardust's cadets:** CV1 to CV6 measured and cut, with one scale per cadet. CV1's and CV3's US flags are covered by a station badge; CV2's and CV6's grey patches still need their boxes. CV5's blond right view is replaced by its left view mirrored (a recolour blotched the face).
   - **One cadet:** the test cadet is now CV1 in every direction. CW1's steps were drawn from another cadet, so CV1's side views use the cut-out legs until box A is run with CV1 attached.
 - **Stardust, the next 10 (Marc, 2026-11-30):** R01, R02 and R14 lit with doors open, C4b, C3b, C5, C6, C7, D3x, R15x: all full size, all kept (`proposals/pictures_stardust_2026-11-28/batch3/README.md`). Still needed: R08-lit (made, not sent) and the six re-downloads at full size.
+- **Stardust batch 3, second part, measured (painted rooms thread, 30 November):** keep all ten.
+  - R01, R02, R14, D3x and R15x line up with their lit copies at 0 px; only the doors change.
+  - D3x and R15x are on the test page as the doors-open states (the switch "Doors open (lit)").
+  - C3b, C4b (one scale for her four views), C5, C6 and C7 are cut. C7's photo needs a plain backdrop in its frame.
+  - The note: `GMQ_Stardust_Prompts_v1_2026-11-28.md`, section 6e.
