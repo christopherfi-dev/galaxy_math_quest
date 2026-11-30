@@ -1274,3 +1274,9 @@ These are Marc's words, tidied. They are not on the form above.
   - The B and C layers are drawn: wheel tracks, chalk tally, ceiling stars.
   - R08 is lit by the game from its dark picture.
   - Note: `GMQ_Painted_Rooms_Stardust_Rooms_v1_2026-11-30.md`, section 5.
+- **Next Gemini batches for Stardust (painted rooms thread, 30 November; asked by the main thread for Marc).** `proposals/GMQ_Gemini_Batches_Next_v1_2026-11-30.md` (+ zip with the files to attach). Old Stardust chat.
+  - Cadets 2 to 8 walking: boxes A (all first), then B, then C; 21 pictures, each attaching that cadet's own sheet with the shoulder flags already painted over (`*_for_gemini_cadet_N.png`, made by `checks/rooms_cv_for_gemini.py`). Every box adds: "No flags, no country patches, no badges with words: plain orange shoulder patches."
+  - Two new props sheets [Proposal]: C8 (the star map halves, the diary and Ravi's notebook open, the beeper, three presents, the birthday card, the recorder) and C9 (Mop's cable, a light switch up and down, the duty wheel, the open floor hatch lid). All paper blank.
+  - Open: are the crew's three cards drawn by the cards page? Asked the cards thread.
+  - "What next" for Marc: the KIS Station painted would be 8 rooms, one picture each (no dark/lit), about 20 minutes in Gemini; its own colours so it is not Tally Station; Arrival Dock and Engine Core Bay first. Marc's call.
+  - `checks/rooms_gemini_next_test.py`: ALL PASSED (every cadet box equals its source box plus the flags line; attachments, names and order).
