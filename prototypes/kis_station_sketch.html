@@ -7957,7 +7957,7 @@ const TBOARD = { observatory: { e: 'listening', d: 'greenhouse' }, listening: { 
   water: { n: 'greenhouse', e: 'galley', s: 'sickbay' }, galley: { n: 'living', w: 'water', e: 'entry', s: 'food' }, entry: { s: 'docking', n: 'common', w: 'galley', e: 'fuel' }, fuel: { w: 'entry', n: 'engine', s: 'hangar' },
   sickbay: { e: 'food', n: 'water' }, food: { n: 'galley', w: 'sickbay', e: 'docking' }, docking: { n: 'entry', e: 'hangar', w: 'food' }, hangar: { w: 'docking', n: 'fuel' } };
 const TSEALED = { observatory: 'listening', listening: 'observatory', food: 'docking', docking: 'food' };      /* room -> the room behind its sealed door */
-const TJOBS = { wallChart: 'J4', board: 'J5', lever: 'J5', radio: 'J13', dish: 'J6', pump: 'J12', tanks: 'J12', logscreen: 'J3', foodChart: 'J8', crate1: 'J7', crate2: 'J9', clipboard: 'J7', bed1: 'J10', bed2: 'J11', bed3: 'J14', cardTable: 'J15', crate: 'J1', thermo: 'J4', tempbox: 'J4', console: 'launch' };
+const TJOBS = { can: 'J14', wallChart: 'J4', board: 'J5', lever: 'J5', radio: 'J13', dish: 'J6', pump: 'J12', tanks: 'J12', logscreen: 'J3', foodChart: 'J8', crate1: 'J7', crate2: 'J9', clipboard: 'J7', bed1: 'J10', bed2: 'J11', bed3: 'J14', cardTable: 'J15', crate: 'J1', thermo: 'J4', tempbox: 'J4', console: 'launch' };
 /* the 25 secrets (Scope §5, its table authoritative): id -> [trail, words for the mission list] */
 const TSECRETS = { film: ['hunt', 'the bike film'], notebook: ['hunt', "Ravi's notebook"], stars: ['hunt', 'the stars on the ceiling'], panel: ['hunt', 'the loose wall panel'], pipe: ['hunt', 'the speaking pipe'], nook: ['hunt', 'the hidden nook'],
   height: ['mop', 'the low mark on the height chart'], tracks: ['mop', 'the small wheel tracks'], plan: ['mop', 'the station plan'], mop: ['mop', 'Mop'], badge: ['mop', 'the badge in the drain'],
@@ -7990,7 +7990,8 @@ const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1540, y: 805, h: 150, 
 const TCHIEF = { observatory: { room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1000, 760] } };
 const TPLACE_SKIP = {};
 /* when a placed cut-out shows: hidden ones are secrets until found, or things taken */
-const TPLACE_SHOW = { underBed: t => !t.found.notebook, emptyBed: t => !!t.planted, chiefLocker: t => !t.gave.locker, underBunk: t => !!t.found.tin, tinShelf: () => false, behindCrates: () => false, cupboard: t => !t.taken.firstaid, diary: () => true };
+const TPLACE_SHOW = { ravisBunk: () => false, wallPanel: () => false, floorHatch: () => false, present2: () => false, present3: () => false, birthdayCard: () => false, recorder: () => false, beeper: t => !!t.found.nook,      /* the birthday hunt's things go into the pocket when found; the beeper stays by the open hatch */
+  underBed: t => !t.found.notebook, emptyBed: t => !!t.planted, chiefLocker: t => !t.gave.locker, underBunk: t => !!t.found.tin, tinShelf: () => false, behindCrates: () => false, cupboard: t => !t.taken.firstaid, diary: () => true };
 const TRATIO = { c4b_front: 248 / 601, robot: 292 / 300, c3_peas: 230 / 283, c3_spare_parts: 256 / 268, c3_padlock: 177 / 260, c3_mug: 242 / 218, c3_clipboard: 242 / 288, c3_seed_packet: 201 / 262, c3_watering_can: 313 / 263,
   c3b_notebook: 589 / 577, c3b_cocoa: 448 / 538, c6_sticky: 600 / 547, tin: 260 / 246, c5_dry_corn: 280 / 600, c5_dry_b: 332 / 456, c5_dry_a: 337 / 489, c5_sprout: 194 / 169, c3b_firstaid: 595 / 568, c3b_stick: 600 / 537 };
 const TALLY = { api: null, on: false, busy: false };
@@ -8032,7 +8033,7 @@ function tWords(id) { const t = TS(), lit = !!t.lit, pw = t.power, cf = t.chief 
     tinShelf: t.found.cocoa ? 'The high shelf of tins.' : 'A high shelf of tins. Beans, soup, peas, peas, peas.', wallPanel: 'A wall panel at your height. One corner sticks out.',
     testTank: 'A glass test tank.', drums: 'Big fuel drums, in a row. Behind them, a dark gap.', pipe: 'A thick pipe, down to the Hangar.',
     bed: 'A bed with a white sheet.', cupboard: 'An open cupboard.', heightChart: 'A height chart on the wall, with four marks for the crew.',
-    shelf: 'The Chief\'s shelf of foods.', behindCrates: 'Behind the crates: dust.', dish: 'The dish screen.'
+    shelf: 'The Chief\'s shelf of foods.', can: 'A watering can. The plants are thirsty.', clipboard: 'The Chief\'s clipboard.', beeper: 'Ravi\'s little beeper, by the open hatch. Its tag says: "Last clue: ask Mop."', behindCrates: 'Behind the crates: dust.', dish: 'The dish screen.'
   };
   return W[id] || ''; }
 
@@ -8067,7 +8068,7 @@ function tSpot(id0) { const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0)
     case 'vent': return tVent(), true;
     case 'emptyBed': if (tHas('seeds') && !t.planted) B.push(['Plant the apple seeds', () => { tDrop('seeds'); t.planted = true; tLight(); TALLY.api.refresh(); save(); tSay(t.chief === 'free' ? 'You press the seeds into the soil. The Chief smiles: "I\'ll water it. Fresh fruit, one day, for whoever lives here next."' : 'You press the seeds into the soil, one by one.'); }, 1]); break;
     case 'underBunk': if (!t.found.tin) B.push(['Lift the loose panel', () => { tFind('tin'); tSay('Under the bunk, a loose panel. Behind it: the crew\'s hidden snack tin! Crumbs, and a sticky note: "Teo\'s card is in the hangar. Don\'t tell him."'); }, 1]); else return out('The loose panel. Only crumbs behind it now.'), true; break;
-    case 'ceiling': if (t.found.stars || tStarsShow()) { tFind('stars'); return out('Glow-in-the-dark stars on the ceiling! They spell four names: ADA, TEO, RAVI, NOK. And they make an arrow, pointing at Ravi\'s bunk.'), true; } break;
+    case 'ceiling': if (t.found.stars || tStarsShow()) { tFind('stars'); return out('Glow-in-the-dark stars on the ceiling! The crew stuck them up there, where they sleep. "Look up, in the dark, where we sleep": this is the place. The next clue must be close, in one of the bunks.'), true; } break;
     case 'ravisBunk': if (t.found.stars && !t.taken.mapA) B.push(['Look under the mattress', () => { tGive('mapA'); tSay('Under the mattress: half a star map. On the back: "The other half is where we eat."'); }, 1]); break;
     case 'chiefLocker': if (tHas('keycard') && !t.gave.locker) B.push(['Use the key card', () => { t.gave.locker = true; tGive('stick'); save(); tSay('Click. The locker opens. Inside: a walking stick. You take it.'); }, 1]); break;
     case 'bike': B.push(['Pedal the bike', tFilm, 1]); break;
@@ -8199,7 +8200,7 @@ function tDress() { }      /* the piece swaps the open pictures itself now (open
 function tShut(id) { const ex = tExitOf(id); if (!ex) return false; if (TS().room === 'greenhouse' && ex.to === 'observatory') tFind('vent');      /* the vent: a child fits (the secret) */
   return (TSEALED[TS().room] === ex.to && !TS().power) || !tBuilt(ex.to); }
 function tThing(k) { if (k === 'chief') return tChief(), true; if (k === 'robot') return (TS().robotAwake ? tSay('Mop. He beeps, and follows you everywhere.') : tMop()), true;
-  return tSpot(k); }      /* a placed cut-out answers as its spot does (the peas, the diary, the sticky note, the plants, the first-aid kit...) */
+  return tSpot(k) || (tSay(tWords(k) || 'You look closely. Nothing more to see.'), true); }      /* a placed cut-out answers as its spot does (the peas, the diary, the sticky note, the plants, the first-aid kit...) */
 function tPowerBack() { const t = TS(); t.power = true; t.off = {}; if (t.chief === 'bandaged') t.chief = 'free'; tLight(); save(); if (S.mode === 'tally') { TALLY.api.refresh(); tSay('Teacher: the power is back (for review; in part 2 the job brings it back). The station hums. Two doors open. Upstairs, the radio crackles.'); } else say('Tally Station: the power is back (for review).'); }
 window.GMQ_ROOMS_HOST = { world: 'station', img: TALLY_IMG, get el() { return $('tallyview'); }, only: TROOMS, things: TTHINGS, ratio: TRATIO, 
   state: () => TS(), save: () => save(), say: (text, btns) => tSay(text, btns), spot: id => tSpot(id), thing: k => tThing(k), arrive: (to, from) => tArrive(to, from), shut: id => tShut(id),
@@ -8275,7 +8276,7 @@ var GMQRooms = (function () {
       floor: [[480,470],[1520,470],[1640,560],[1860,880],[1880,990],[120,990],[140,940],[360,560]],
       blocks: [[[820,560],[1150,560],[1150,720],[820,720]], [[520,760],[880,760],[880,920],[520,920]]],
       start: { x: 1300, y: 800, face: 'front' },
-      darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560 }],   // under the radio desk
+      darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560, near: 320 }],   // under the radio desk
       spots: [
         { id: 'underDesk', box: [930,490,1080,560], stand: [980,760], face: 'back' },
         { id: 'radio', box: [880,400,1110,560], stand: [1000,760], face: 'back' },
@@ -8362,7 +8363,7 @@ var GMQRooms = (function () {
       start: { x: 1000, y: 800, face: 'back' },
       onlyDark: 'stars', stars: [[380,50,14],[520,95,10],[700,40,12],[880,85,9],[1250,45,13],[1420,90,10],[1600,50,12],[1180,110,8]],
       glowHoles: [[700,70,240],[1350,70,260]],   // C: glow stars on the ceiling, seen only in the dark
-      places: { chiefLocker: { img: 'c3_padlock', x: 875, y: 330, h: 28 }, underBunk: { img: 'tin', x: 520, y: 555, h: 45 } },   // where the cut-outs stand (the builder places them)
+      places: { chiefLocker: { img: 'c3_padlock', x: 875, y: 330, h: 28 }, underBunk: { img: 'tin', x: 520, y: 555, h: 45 }, ravisBunk: { img: 'c8_map_left', x: 505, y: 335, h: 70 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'chiefLocker', box: [835,200,915,450], stand: [870,510], face: 'back' },
         { id: 'lockers', box: [680,180,990,450], stand: [800,510], face: 'back' },
@@ -8446,7 +8447,7 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1840,860],[1850,920],[1300,920],[1300,995],[700,995],[700,920],[150,920],[160,860],[360,520]],
       blocks: [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1040,540],[1520,540],[1520,790],[1040,790]]],
       start: { x: 1000, y: 850, face: 'back' },
-      places: { cup: { img: 'c3_mug', x: 1365, y: 600, h: 32 }, tinShelf: { img: 'c3b_cocoa', x: 560, y: 210, h: 40 } },   // where the cut-outs stand (the builder places them)
+      places: { cup: { img: 'c3_mug', x: 1365, y: 600, h: 32 }, tinShelf: { img: 'c3b_cocoa', x: 560, y: 210, h: 40 }, wallPanel: { img: 'c8_map_right', x: 1505, y: 445, h: 85 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'cup', box: [1320,560,1410,630], stand: [1350,830], face: 'back' },
         { id: 'table', box: [1040,500,1520,790], stand: [990,820], face: 'right' },
@@ -8470,7 +8471,7 @@ var GMQRooms = (function () {
       floor: [[460,440],[1300,440],[1300,640],[1480,900],[1480,995],[500,995],[500,950],[120,900],[130,760],[350,560]],
       blocks: [[[420,400],[700,400],[700,570],[420,570]]],
       start: { x: 900, y: 850, face: 'back' },
-      darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800 }],   // the gap behind the drum rack's railing
+      darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800, near: 300 }],   // the gap behind the drum rack's railing
       places: { drumGap: { img: 'robot', x: 1540, y: 805, h: 150 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'drumGap', box: [1460,690,1620,830], stand: [1420,880], face: 'right' },
@@ -8491,7 +8492,7 @@ var GMQRooms = (function () {
       floor: [[440,430],[1560,430],[1650,520],[1860,880],[1880,995],[100,995],[100,880],[260,700]],
       blocks: [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
       start: { x: 1100, y: 800, face: 'back' },
-      darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792 }],   // under the bed
+      darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed
       places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
@@ -8778,6 +8779,8 @@ var GMQRooms = (function () {
         { id: 'console', box: [465,460,630,615], stand: [560,650], face: 'back' },
         { id: 'logscreen', box: [375,315,500,460], stand: [450,640], face: 'back' }
       ],
+      places: { floorHatch: { img: 'c8_present_green', x: 1400, y: 875, h: 85 }, present2: { img: 'c8_present_red', x: 1480, y: 885, h: 70 }, present3: { img: 'c8_present_blue', x: 1555, y: 890, h: 55 },
+        birthdayCard: { img: 'c8_card', x: 1625, y: 885, h: 40 }, recorder: { img: 'c8_recorder', x: 1330, y: 890, h: 30 }, beeper: { img: 'c8_beeper', x: 1690, y: 890, h: 28 } },   // the stowaway nook's finds, beside the opened hatch (C8; the builder shows them when the hatch opens)
       dials: [[1086,386],[1218,386],[1348,387]], dialR: 22    // the painted gauges have needles: the game covers each with its own
     }
   };
@@ -9258,7 +9261,9 @@ var GMQRooms = (function () {
     if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
     if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
-    if (R.darkPatches) R.darkPatches.forEach(function (P) { el.appendChild(darkPatch(P)); });
+    if (R.darkPatches) el._patches = R.darkPatches.map(function (P) { var d = darkPatch(P); el.appendChild(d);
+      var xs = P.poly.map(function (q) { return q[0]; }), ys = P.poly.map(function (q) { return q[1]; });
+      return { el: d, P: P, bb: [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)], op: -1 }; });
     els.stage.insertBefore(el, els.bar);
     rooms[id] = el;
     return el;
@@ -9501,6 +9506,15 @@ var GMQRooms = (function () {
       '<polygon points="' + P.poly.map(function (q) { return q.join(','); }).join(' ') + '" fill="rgba(3,6,14,' + P.a + ')" filter="url(#dp-' + P.id + ')"/></svg>';
     return d;
   }
+  function nearPatches() {   // a dark gap opens as the cadet walks close (its 'near' radius) and closes again as the cadet leaves
+    var el = rooms[S.room]; if (!el || !el._patches) return;
+    el._patches.forEach(function (p) {
+      var n = p.P.near, op = 1;
+      if (n) { var b = p.bb, dx = Math.max(b[0] - S.x, 0, S.x - b[2]), dy = Math.max(b[1] - S.y, 0, S.y - b[3]), d = Math.sqrt(dx * dx + dy * dy);
+        op = 0.15 + 0.85 * Math.max(0, Math.min(1, (d - n * 0.6) / (n * 0.4))); }      // full darkness beyond near; 0.15 within 0.6 of it
+      op = Math.round(op * 20) / 20; if (op !== p.op) { p.op = op; p.el.style.opacity = op; }
+    });
+  }
   function svgLayer(cls, inner) {
     var d = document.createElement('div'); d.className = cls;
     d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + inner + '</svg>';
@@ -9611,7 +9625,7 @@ var GMQRooms = (function () {
   }
   function drawAll(bob) {
     var R = ROOMS[S.room];
-    drawDark();
+    drawDark(); nearPatches();
     var shown = (!walk && ALIVE.look) ? ALIVE.look : S.face;      // a look to one side, while standing, never changes S.face
     ['front', 'back', 'left', 'right'].forEach(function (f) {
       var on = f === shown;
@@ -9962,11 +9976,16 @@ var GMQRooms = (function () {
     4: { front: [187, 430], back: [188, 429], left: [167, 441], right: [167, 441] }, 5: { front: [181, 436], back: [188, 434], left: [160, 440], right: [159, 440] },
     6: { front: [194, 440], back: [189, 439], left: [178, 440], right: [178, 440] }, 7: { front: [183, 437], back: [191, 437], left: [160, 440], right: [160, 441] },
     8: { front: [209, 439], back: [212, 439], left: [178, 440], right: [179, 440] } };   // [HOST] cadets 2 to 8: [width, height] of each cut view; the cut-out legs walk them (no drawn steps yet)
+  // cadets 2 to 8's drawn steps, as Marc's walk sheets come (cut by checks/rooms_cw_frames.py into cadet_N_walk_X_1..4): R = walking
+  // right (left is its mirror), F = towards you, B = away; the number is each frame's width / height. A direction without a sheet keeps the cut-out legs.
+  var CADET_WALKS = { 2: { F: 201 / 440, B: 223 / 440 }, 3: { R: 220 / 440, F: 203 / 440, B: 240 / 440 }, 4: { R: 216 / 440, F: 213 / 440, B: 217 / 440 }, 5: { R: 229 / 440, F: 207 / 440, B: 234 / 440 },
+    6: { R: 218 / 440, F: 205 / 440, B: 240 / 440 }, 7: { R: 208 / 440, F: 216 / 440, B: 216 / 440 }, 8: { R: 214 / 440, F: 217 / 440, B: 225 / 440 } };   // still to come: CW2-R at full size (cadet 2 from the side keeps the cut-out legs)
   function setCadet(n) {   // [HOST] the child's own cadet, one of eight
-    var C = CADETS[n] || CADETS[1];
+    var C = CADETS[n] || CADETS[1], WK = CADET_WALKS[n] || {};
     ['front', 'back', 'left', 'right'].forEach(function (f) {
       if (cadet[f]) { cadet[f].remove(); cadet[f]._shadow.remove(); }
-      var v = C[f], spec = typeof v[0] === 'string' ? v : ['cadet_' + n + '_' + f, v[0] / v[1], null];
+      var v = C[f], spec = typeof v[0] === 'string' ? v : ['cadet_' + n + '_' + f, v[0] / v[1], null], d = { front: 'F', back: 'B', left: 'R', right: 'R' }[f];
+      if (!spec[2] && WK[d]) spec = [spec[0], spec[1], [[1, 2, 3, 4].map(function (i) { return 'cadet_' + n + '_walk_' + d + '_' + i; }), WK[d]]];
       cadet[f] = makeCadet(spec[0], spec[1], f === 'left' || f === 'right', spec[2] || null);
     });
     LIGHT.cur = {}; if (S && rooms[S.room] && robotSpr) refreshRoom();
@@ -9998,6 +10017,7 @@ var GMQRooms = (function () {
       ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440, [WALK.right, WALK.ratio]], right: ['cadet_right', 183 / 440, [WALK.right, WALK.ratio]] }
       : { front: ['cadet_1_front', 184 / 438, [F4, 200 / 440]], back: ['cadet_1_back', 190 / 437, [B4, 212 / 440]], left: ['cadet_1_left', 160 / 441, [R4, 209 / 440]], right: ['cadet_1_right', 160 / 441, [R4, 209 / 440]] };
     ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet(CADET[f][0], CADET[f][1], f === 'left' || f === 'right', CADET[f][2] || null); });
+    var cn = /[?&]cadet=([2-8])\b/.exec(location.search); if (cn) setCadet(+cn[1]);   // ?cadet=2 to 8: that child's cadet, with any drawn steps it has
     robotSpr = makeSprite('robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
     ['battery', 'tin'].forEach(function (k) { thingSpr[k] = makeSprite(k, SPRITE_RATIO[k]); });
     if (S.robotAwake) wakeRobot();
