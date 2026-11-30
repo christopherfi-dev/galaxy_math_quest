@@ -142,7 +142,7 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
     <div id="tests"><h3>TEST SWITCHES: THE DARK (Marc chose A1 + B + C)</h3>
       <div class="row">Darkness: <button data-a="painted">A0 as painted</button><button data-a="a1">A1 darker (chosen)</button><button data-a="a2">A2 darkest</button></div>
       <div class="row"><button data-t="showB">B: seen only in the light</button><button data-t="showC">C: seen only in the dark</button></div>
-      <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button><button id="openBtn">Doors open (lit): off</button><button id="soundBtn">Sound: off</button></div>
+      <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button><button id="openBtn">Doors open (lit): off</button><button id="launchBtn">Space doors (launch): shut</button><button id="soundBtn">Sound: off</button></div>
     </div>
     <div id="dressTests" style="display:none"><h3>TEST SWITCHES: KX8, TREES AND ROCKS (from Marc's sheet)</h3>
       <div class="row"><button id="dressBtn" class="on">Trees and rocks: on</button><button id="swayBtn" class="on">Swaying: on</button></div>
@@ -156,10 +156,11 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
 /* GMQ ROOMS: start */
 var GMQRooms = (function () {
   'use strict';
+  var HOST = (typeof window !== 'undefined' && window.GMQ_ROOMS_HOST) || null;   // [HOST] embedded in the game: the game gives the stage, the state, the words and the cadet; no HOST: the test page, as before
   var W = 2000, H = 1125, BAR = 1000;           // logical picture; below BAR is the game's bar
-  var WORLD = /[?&]world=chronosia/.test(location.search) ? 'chrono' : 'station';   // ?world=chronosia: Chronosia's first painted screen
+  var WORLD = HOST ? (HOST.world || 'station') : /[?&]world=chronosia/.test(location.search) ? 'chrono' : 'station';   // ?world=chronosia: Chronosia's first painted screen
   var KEY = WORLD === 'chrono' ? 'gmqRoomsTest_chrono_v1' : 'gmqRoomsTest_v1';
-  var IMG = 'img/';
+  var IMG = HOST ? HOST.img : 'img/';
   var webp = (function () { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })();
 
   // ---------- each child's numbers ----------
@@ -221,8 +222,9 @@ var GMQRooms = (function () {
       floor: [[480,470],[1520,470],[1640,560],[1860,880],[1880,990],[120,990],[140,940],[360,560]],
       blocks: [[[820,560],[1150,560],[1150,720],[820,720]], [[520,760],[880,760],[880,920],[520,920]]],
       start: { x: 1300, y: 800, face: 'front' },
+      darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560 }],   // under the radio desk
       spots: [
-        { id: 'underDesk', box: [870,600,1100,720], stand: [980,760], face: 'back' },
+        { id: 'underDesk', box: [930,490,1080,560], stand: [980,760], face: 'back' },
         { id: 'radio', box: [880,400,1110,560], stand: [1000,760], face: 'back' },
         { id: 'desk', box: [820,520,1150,720], stand: [1180,760], face: 'left' },
         { id: 'dish', box: [820,30,1180,400], stand: [1000,760], face: 'back' },
@@ -315,7 +317,7 @@ var GMQRooms = (function () {
         { id: 'ravisBunk', box: [390,220,620,400], stand: [650,580], face: 'left' },
         { id: 'bunks', box: [390,400,620,560], stand: [650,620], face: 'left' },
         { id: 'neatBunk', box: [1330,220,1590,560], stand: [1300,610], face: 'right' },
-        { id: 'switch', box: [380,250,425,320], stand: [460,600], face: 'left' },
+        { id: 'switch', box: [60,610,160,720], stand: [290,860], face: 'left' },
         { id: 'thermo', box: [1160,180,1210,330], stand: [1200,510], face: 'back' },
         { id: 'hatch', box: [1000,60,1110,440], stand: [1060,490], face: 'back', exit: { to: 'listening', dx: 0, dy: -1, enter: [700,950], walkIn: [960,880] } },
         { id: 'ceiling', box: [200,0,1800,140], stand: [1000,800], face: 'back' },
@@ -415,9 +417,10 @@ var GMQRooms = (function () {
       floor: [[460,440],[1300,440],[1300,640],[1480,900],[1480,995],[500,995],[500,950],[120,900],[130,760],[350,560]],
       blocks: [[[420,400],[700,400],[700,570],[420,570]]],
       start: { x: 900, y: 850, face: 'back' },
-      places: { drumGap: { img: 'robot', x: 1620, y: 830, h: 150 } },   // where the cut-outs stand (the builder places them)
+      darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800 }],   // the gap behind the drum rack's railing
+      places: { drumGap: { img: 'robot', x: 1540, y: 805, h: 150 } },   // where the cut-outs stand (the builder places them)
       spots: [
-        { id: 'drumGap', box: [1540,690,1700,850], stand: [1420,880], face: 'right' },
+        { id: 'drumGap', box: [1460,690,1620,830], stand: [1420,880], face: 'right' },
         { id: 'drums', box: [1300,330,1700,840], stand: [1240,700], face: 'right' },
         { id: 'pump', box: [420,300,600,570], stand: [700,620], face: 'left' },
         { id: 'testTank', box: [590,180,700,500], stand: [760,560], face: 'left' },
@@ -435,7 +438,8 @@ var GMQRooms = (function () {
       floor: [[440,430],[1560,430],[1650,520],[1860,880],[1880,995],[100,995],[100,880],[260,700]],
       blocks: [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
       start: { x: 1100, y: 800, face: 'back' },
-      places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, nook: { img: 'c3b_stick', x: 240, y: 470, h: 120 } },   // where the cut-outs stand (the builder places them)
+      darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792 }],   // under the bed
+      places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
         { id: 'bed', box: [200,450,790,760], stand: [840,690], face: 'left' },
@@ -694,7 +698,7 @@ var GMQRooms = (function () {
       dress: [['birch', 110, 640], ['twisted', 1910, 650, 1], ['flowers', 310, 1000, 0, 'still'], ['flowers', 1690, 1000, 1, 'still']]
     },
     hangar: {  // R15, Marc's batch 1
-      name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', open: 'hangar_open', big: 1344,   // open: R15x, the space doors open (lit)
+      name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', open: 'hangar_open', openWith: 'launched', big: 1344,   // open: R15x, the space doors open (lit); they open at launch (S.launched), not with the power
       lamps: [[734,119],[1305,119],[406,168],[1579,168],[60,424],[1957,424]],
       onlyDark: 'glow',       // C (placeholder): glow paint, seen only with the lights off
       glowHoles: [[945,320,110],[590,770,230]],   // glow paint shines through the darkness
@@ -724,6 +728,7 @@ var GMQRooms = (function () {
       dials: [[1086,386],[1218,386],[1348,387]], dialR: 22    // the painted gauges have needles: the game covers each with its own
     }
   };
+  if (HOST && HOST.rooms) Object.keys(HOST.rooms).forEach(function (k) { ROOMS[k] = HOST.rooms[k]; });   // [HOST] the game's own rooms (or drafts) over the piece's
   var PERMS = [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]];
   function tankQuarters(seed, i) { return PERMS[((seed * 2654435761) >>> 0) % 6][i]; }   // 1, 2 or 3 quarters full; the three tanks always differ
 
@@ -734,6 +739,8 @@ var GMQRooms = (function () {
     tin:     { img: 'tin',     room: 'greenhouse', x: 700,  y: 590, h: 90,  stand: [790, 640] }
   };
   var SPRITE_RATIO = { robot: 292/300, battery: 260/205, tin: 260/246, cadet_front: 219/440, cadet_back: 218/440, cadet_left: 183/440, cadet_right: 183/440 };
+  if (HOST && HOST.things) THINGS = HOST.things;   // [HOST] the game's things
+  if (HOST && HOST.ratio) Object.keys(HOST.ratio).forEach(function (k) { SPRITE_RATIO[k] = HOST.ratio[k]; });
 
   // ---------- words (the game writes every one) ----------
   var WORDS = {
@@ -937,7 +944,7 @@ var GMQRooms = (function () {
     return { v: 1, seed: seed, temp: bayTemp(seed), room: r0, x: ROOMS[r0].start.x, y: ROOMS[r0].start.y, face: 'front',
       lit: false, darkOpt: 'a1', showB: true, showC: true, /* Marc, 29 Nov: A1 with B and C is the standard */ robotAwake: false, tinOpen: false, pocket: [], taken: {}, robotRoom: 'docking', rx: THINGS.robot.x, ry: THINGS.robot.y };
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function save() { if (HOST) return HOST.save(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
     try { var t = JSON.parse(localStorage.getItem(KEY) || 'null'); if (t && t.v === 1) return t; } catch (e) {}
     return null;
@@ -1198,6 +1205,7 @@ var GMQRooms = (function () {
     if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
     if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
+    if (R.darkPatches) R.darkPatches.forEach(function (P) { el.appendChild(darkPatch(P)); });
     els.stage.insertBefore(el, els.bar);
     rooms[id] = el;
     return el;
@@ -1346,7 +1354,10 @@ var GMQRooms = (function () {
   // cadet at once; in a Stardust room in the dark (A1), the cadet keeps its own glow, so the minimum is higher. The contact shadow
   // takes the floor's colour and strength; a thin soft outline matches the drawn style. One SVG colour matrix per cut-out.
   var LIGHT = { on: true, min: 0.62, minDark: 0.8, wp: 235, mix: 0.3, cur: {} };   // wp: a bright day picture's white point
-  function litPic(R) { return (S && S.doorsOpen && R.open) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x)
+  function litPic(R) { return (S && R.open && S[R.openWith || 'doorsOpen']) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x). openWith: the state flag that swaps it in (default doorsOpen; the Hangar's space doors: launched)
+  function refreshOpen() {   // swap each room's lit picture to its open copy, or back, when its flag changes
+    Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open) return; var im = rooms[id].querySelector('.bg.lit'), want = bgSrc(litPic(R), R.big); if (im && im.getAttribute('src') !== want) im.src = want; });
+  }
   function dayPic(R) { return (S && S.evening && R.evening) ? R.evening : R.dark; }
   function takeSample(im) {   // a 160 x 90 copy of the picture, its white point (the 98th brightest of 100) and the mean of its lower part
     try { var c = document.createElement('canvas'); c.width = 160; c.height = 90; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 160, 90);
@@ -1374,7 +1385,7 @@ var GMQRooms = (function () {
     return [0, 1, 2].map(function (c) { return Math.max(lo * 0.9, Math.min(1.1, bri * (1 + LIGHT.mix * (tint[c] / L - 1)))); }).concat([bri]);
   }
   function lightFilterFor(key, m, h) {
-    var defs = document.querySelector('#lightDefs defs'), f = document.getElementById('lf-' + key);
+    var defs = els.defs || document.querySelector('#lightDefs defs'), f = document.getElementById('lf-' + key);
     if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = 'lf-' + key; f.setAttribute('color-interpolation-filters', 'sRGB');
       var cm = document.createElementNS('http://www.w3.org/2000/svg', 'feColorMatrix'); cm.setAttribute('type', 'matrix'); f.appendChild(cm); defs.appendChild(f); }
     var v = m[0].toFixed(3) + ' 0 0 0 0 0 ' + m[1].toFixed(3) + ' 0 0 0 0 0 ' + m[2].toFixed(3) + ' 0 0 0 0 0 1 0';
@@ -1430,6 +1441,13 @@ var GMQRooms = (function () {
   }
 
   // ---------- the dark: three options to compare (all [Proposal]) ----------
+  function darkPatch(P) {   // a dark gap the lights never reach: soft darkness over one place, lit or dark (the game may hide it: a torch)
+    var d = document.createElement('div'); d.className = 'darkPatch'; d.dataset.patch = P.id;
+    d.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + Math.round(P.z);
+    d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125"><defs><filter id="dp-' + P.id + '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs>' +
+      '<polygon points="' + P.poly.map(function (q) { return q.join(','); }).join(' ') + '" fill="rgba(3,6,14,' + P.a + ')" filter="url(#dp-' + P.id + ')"/></svg>';
+    return d;
+  }
   function svgLayer(cls, inner) {
     var d = document.createElement('div'); d.className = cls;
     d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + inner + '</svg>';
@@ -1522,11 +1540,12 @@ var GMQRooms = (function () {
     drawAll(0);
     applyLight();
     drawReadout();
-    els.where.textContent = ROOMS[S.room].name;
+    if (els.where) els.where.textContent = ROOMS[S.room].name;
+    if (HOST && HOST.room) HOST.room(S.room);
     drawDebug();
   }
   function applyLight() {
-    darkKey = ''; drawDark();
+    darkKey = ''; drawDark(); refreshOpen();
     var f = lightFilter(S.room);
     if (!LIGHT.on) { ['front', 'back', 'left', 'right'].forEach(function (k) { cadet[k]._img.style.filter = f; }); Object.keys(thingSpr).forEach(function (k) { thingSpr[k]._img.style.filter = f; }); }
     Object.keys(rooms).forEach(function (id) { rooms[id].classList.toggle('on', !!(ROOMS[id].lit && S.lit)); if (rooms[id]._dials) rooms[id]._dials.forEach(function (d) { d.style.filter = lightFilter(id); }); });
@@ -1567,6 +1586,7 @@ var GMQRooms = (function () {
     return dy > 0 ? 'front' : 'back';
   }
   function walkTo(x, y, then) {
+    if (HOST && HOST.walk) HOST.walk();
     var R = ROOMS[S.room];
     var path = findPath(R, [S.x, S.y], [x, y]);
     if (!path) { if (then) then(); return; }
@@ -1574,6 +1594,7 @@ var GMQRooms = (function () {
   }
   var last = 0;
   function tick(now) {
+    if (HOST && HOST.paused && HOST.paused()) { last = 0; requestAnimationFrame(tick); return; }
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
     var w0 = performance.now();
     if (rooms[S.room] && rooms[S.room]._life && !busy) animLife(rooms[S.room]._life, ROOMS[S.room], dt, now / 1000);
@@ -1648,7 +1669,7 @@ var GMQRooms = (function () {
       if (sp.when && !sp.when(S)) continue;
       if (inBox(x, y, sp.box)) {
         walkTo(sp.stand[0], sp.stand[1], function () { S.face = sp.face;
-          var shut = sp.sealed && !(S.lit && S.doorsOpen);   // a sealed way (the Observatory door, the cargo door) opens with the power and the story
+          var shut = (sp.sealed && !(S.lit && S.doorsOpen)) || !!(sp.exit && HOST && HOST.shut && HOST.shut(sp.id, S));   // [HOST] the game may hold a way shut too   // a sealed way (the Observatory door, the cargo door) opens with the power and the story
           if (sp.exit && shut) showSpot(sp.id);
           else if (sp.exit && sp.door) { busy = true; var wait = doorSet(S.room, sp.door, true); setTimeout(function () { busy = false; goThrough(sp.exit, sp.door); }, wait + 120); }
           else if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); });
@@ -1660,6 +1681,7 @@ var GMQRooms = (function () {
 
   // ---------- the desk: words and buttons ----------
   function say(text, buttons) {
+    if (HOST) return HOST.say(text, buttons || []);
     els.say.textContent = text;
     els.acts.innerHTML = '';
     (buttons || []).forEach(function (b) {
@@ -1670,6 +1692,7 @@ var GMQRooms = (function () {
   }
   function has(k) { return S.pocket.indexOf(k) >= 0; }
   function drawPocket() {
+    if (!els.pocket) return;
     var box = els.pocket; box.innerHTML = '';
     if (!S.pocket.length) { box.innerHTML = '<span class="none">Nothing yet.</span>'; return; }
     S.pocket.forEach(function (k) {
@@ -1685,6 +1708,7 @@ var GMQRooms = (function () {
   function drop(k) { S.pocket = S.pocket.filter(function (p) { return p !== k; }); save(); drawPocket(); }
 
   function showThing(k) {
+    if (HOST && HOST.thing && HOST.thing(k, S)) return;
     var w = WORDS[k](S), b = [];
     if (k === 'battery') b.push(['Take the battery', function () { take('battery'); say('You take the battery.'); }, 1]);
     if (k === 'tin' && !S.tinOpen) b.push(['Open the tin', function () {
@@ -1698,6 +1722,7 @@ var GMQRooms = (function () {
     say(w, b);
   }
   function showSpot(id) {
+    if (HOST && HOST.spot && HOST.spot(id, S)) return;
     var w = WORDS[id] ? WORDS[id](S) : '', b = [];
     tapProp(id);
     if (id === 'switch') {
@@ -1818,13 +1843,19 @@ var GMQRooms = (function () {
       busy = false; darkKey = ''; refreshRoom(); save();
       if (leftBy) doorSet(fromId, leftBy, false, true);                                  // the door you left by is shut again (off screen)
       if (inBy) setTimeout(function () { doorSet(toId, inBy, false); }, 650);           // and slides shut behind you as you walk in
-      say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
+      if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
       walkTo(ex.walkIn[0], ex.walkIn[1]);
     }, 570);
   }
 
   // ---------- the picture's size ----------
   function layout() {
+    if (HOST) {   // [HOST] the whole picture fits the game's picture area, centred
+      var hr = HOST.el.getBoundingClientRect(); if (!hr.width || !hr.height) return;
+      view.scale = Math.min(hr.width / W, hr.height / H); var ww = Math.floor(W * view.scale), wh = Math.round(H * view.scale);
+      els.wrap.style.width = ww + 'px'; els.wrap.style.height = wh + 'px'; els.wrap.style.left = Math.floor((hr.width - ww) / 2) + 'px'; els.wrap.style.top = Math.floor((hr.height - wh) / 2) + 'px';
+      els.stage.style.transform = 'scale(' + view.scale + ')'; return;
+    }
     var vw = window.innerWidth, vh = window.innerHeight - els.top.offsetHeight - 10;
     var tall = vw < vh * 1.15;
     els.main.classList.toggle('tall', tall);
@@ -1849,7 +1880,46 @@ var GMQRooms = (function () {
     els.dbg.innerHTML = s; els.dbg.style.display = 'block';
   }
 
+  function hostInit() {   // [HOST] build the stage inside the game's box; no test switches
+    var mk = function (tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; (parent || els.stage).appendChild(e); return e; };
+    els.wrap = mk('div', 'rm-wrap', HOST.el); els.stage = mk('div', 'rm-stage', els.wrap);
+    els.bar = mk('div', 'rm-bar'); els.close = mk('div', 'rm-close');
+    els.bookbox = mk('div', 'rm-bookbox', els.close); els.bookbox.innerHTML = '<img alt=""><div class="page"></div><div class="page"></div>';
+    els.pgL = els.bookbox.children[1]; els.pgR = els.bookbox.children[2];
+    els.gauge = mk('div', 'rm-gauge', els.close); els.gauge.innerHTML = '<div class="scr"><small></small><b></b></div><div class="knobs"><i></i><i></i></div>'; els.gnum = els.gauge.querySelector('b');
+    els.dbg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); els.dbg.setAttribute('class', 'rm-dbg'); els.dbg.setAttribute('viewBox', '0 0 2000 1125'); els.stage.appendChild(els.dbg);
+    var ld = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ld.setAttribute('width', '0'); ld.setAttribute('height', '0'); ld.style.cssText = 'position:absolute;width:0;height:0'; ld.innerHTML = '<defs></defs>'; els.stage.appendChild(ld); els.defs = ld.firstChild;
+    S = HOST.state(); if (S.darkOpt == null) { S.darkOpt = 'a1'; S.showB = true; S.showC = true; }
+    layout(); initProps();
+    Object.keys(ROOMS).filter(function (id) { return (ROOMS[id].world || 'station') === WORLD && (!HOST.only || HOST.only.indexOf(id) >= 0); }).forEach(buildRoom);
+    darkCv = document.createElement('canvas'); darkCv.className = 'rm-dark'; darkCv.width = 500; darkCv.height = 281; darkCv.style.width = '2000px'; darkCv.style.height = '1125px'; darkCtx = darkCv.getContext('2d');
+    els.stage.insertBefore(darkCv, els.bar);
+    setCadet(HOST.cadet ? HOST.cadet() : 1);
+    robotSpr = makeSprite(THINGS.robot ? THINGS.robot.img : 'robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
+    Object.keys(THINGS).forEach(function (k) { if (k !== 'robot') thingSpr[k] = makeSprite(THINGS[k].img, SPRITE_RATIO[THINGS[k].img] || 1); });
+    if (S.robotAwake) wakeRobot();
+    refreshRoom(); drawSwitches();
+    els.wrap.addEventListener('click', onTap);
+    window.addEventListener('resize', function () { layout(); });
+    requestAnimationFrame(tick);
+  }
+  var CADETS = { 1: { front: ['cadet_1_front', 184 / 438, [['cadet_1_walk_F_1', 'cadet_1_walk_F_2', 'cadet_1_walk_F_3', 'cadet_1_walk_F_4'], 200 / 440]], back: ['cadet_1_back', 190 / 437, [['cadet_1_walk_B_1', 'cadet_1_walk_B_2', 'cadet_1_walk_B_3', 'cadet_1_walk_B_4'], 212 / 440]],
+      left: ['cadet_1_left', 160 / 441, [['cadet_1_walk_R_1', 'cadet_1_walk_R_2', 'cadet_1_walk_R_3', 'cadet_1_walk_R_4'], 209 / 440]], right: ['cadet_1_right', 160 / 441, [['cadet_1_walk_R_1', 'cadet_1_walk_R_2', 'cadet_1_walk_R_3', 'cadet_1_walk_R_4'], 209 / 440]] },
+    2: { front: [180, 420], back: [174, 418], left: [159, 440], right: [159, 440] }, 3: { front: [184, 437], back: [190, 437], left: [160, 440], right: [160, 440] },
+    4: { front: [187, 430], back: [188, 429], left: [167, 441], right: [167, 441] }, 5: { front: [181, 436], back: [188, 434], left: [160, 440], right: [159, 440] },
+    6: { front: [194, 440], back: [189, 439], left: [178, 440], right: [178, 440] }, 7: { front: [183, 437], back: [191, 437], left: [160, 440], right: [160, 441] },
+    8: { front: [209, 439], back: [212, 439], left: [178, 440], right: [179, 440] } };   // [HOST] cadets 2 to 8: [width, height] of each cut view; the cut-out legs walk them (no drawn steps yet)
+  function setCadet(n) {   // [HOST] the child's own cadet, one of eight
+    var C = CADETS[n] || CADETS[1];
+    ['front', 'back', 'left', 'right'].forEach(function (f) {
+      if (cadet[f]) { cadet[f].remove(); cadet[f]._shadow.remove(); }
+      var v = C[f], spec = typeof v[0] === 'string' ? v : ['cadet_' + n + '_' + f, v[0] / v[1], null];
+      cadet[f] = makeCadet(spec[0], spec[1], f === 'left' || f === 'right', spec[2] || null);
+    });
+    LIGHT.cur = {}; if (S && rooms[S.room] && robotSpr) refreshRoom();
+  }
   function init() {
+    if (HOST) return hostInit();
     ['stage', 'wrap', 'main', 'top', 'desk', 'bar', 'close', 'bookbox', 'gauge', 'gnum', 'pgL', 'pgR', 'dbg', 'where', 'say', 'acts'].forEach(function (id) { els[id] = document.getElementById(id); });
     els.pocket = document.querySelector('#pocket .items');
     S = load() || fresh();
@@ -1892,10 +1962,13 @@ var GMQRooms = (function () {
     }
     var oB = document.getElementById('openBtn');
     var drawOpen = function () { oB.classList.toggle('on', !!S.doorsOpen); oB.textContent = 'Doors open (lit): ' + (S.doorsOpen ? 'on' : 'off'); };
-    oB.addEventListener('click', function () { S.doorsOpen = !S.doorsOpen; save();      // swaps the lit picture: the Docking Bay's cargo door, the Hangar's space doors
-      Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open) return; var im = rooms[id].querySelector('.bg.lit'); if (im) im.src = bgSrc(litPic(R), R.big); });
+    oB.addEventListener('click', function () { S.doorsOpen = !S.doorsOpen; save();      // swaps the lit picture: the Docking Bay's cargo door and the Stardust rooms' open doors (not the Hangar's space doors: launch)
+      refreshOpen();
       if (!S.lit) { S.lit = true; applyLight(); drawReadout(); } LIGHT.cur = {}; drawOpen(); say(S.doorsOpen ? 'The big doors open. (In the story, the jobs open them.)' : 'The big doors close.'); });
     drawOpen();
+    var nB = document.getElementById('launchBtn');
+    if (nB) { var drawLaunch = function () { nB.classList.toggle('on', !!S.launched); nB.textContent = 'Space doors (launch): ' + (S.launched ? 'open' : 'shut'); };
+      nB.addEventListener('click', function () { S.launched = !S.launched; save(); refreshOpen(); drawLaunch(); say(S.launched ? 'The space doors open. (In the story, at launch.)' : 'The space doors close.'); }); drawLaunch(); }
     var sB2 = document.getElementById('soundBtn'); var drawSnd = function () { sB2.classList.toggle('on', !!S.sound); sB2.textContent = 'Sound: ' + (S.sound ? 'on' : 'off'); };
     sB2.addEventListener('click', function () { S.sound = !S.sound; save(); drawSnd(); if (S.sound) doorSound(); }); drawSnd();
     var lB = document.getElementById('lightBtn'), eB = document.getElementById('eveBtn'), cB = document.getElementById('caveBtn');
@@ -1922,9 +1995,11 @@ var GMQRooms = (function () {
     document.getElementById('restart').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
     requestAnimationFrame(tick);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  if (!HOST) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); }
 
   return {
+    init: init, setCadet: setCadet, refresh: function () { if (S) refreshRoom(); }, layout: layout, applyLight: function () { applyLight(); drawReadout(); }, openPanel: openPanel, closeUp: closeUp, take: take, drop: drop, wakeRobot: wakeRobot, get roomEls() { return rooms; }, get scale() { return view.scale; },
+    place: function (id, x, y, face) { walk = null; S.room = id; S.x = x; S.y = y; if (face) S.face = face; robotTrail = []; LIGHT.cur = {}; refreshRoom(); },
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
     dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, doorSet: doorSet, get bookPx() { return els.bookbox._px; }, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
