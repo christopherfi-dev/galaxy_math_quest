@@ -180,20 +180,20 @@ var GMQRooms = (function () {
       ],
       start: { x: 1000, y: 760, face: 'front' },
       spots: [
-        { id: 'stationdoor', box: [860,120,1180,425], stand: [1020,470], face: 'back', door: 'station', exit: { to: 'entry', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'toEntry', box: [860,120,1180,425], stand: [1020,470], face: 'back', door: 'station', exit: { to: 'entry', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
         { id: 'switch', box: [1180,250,1225,335], stand: [1200,465], face: 'back' },
         { id: 'cargo', box: [120,230,410,850], stand: [380,700], face: 'left', sealed: true, exit: { to: 'food', dx: -1, dy: 0, enter: [1720,830], walkIn: [1500,830] } },
         { id: 'toHangar', box: [1590,240,1870,860], stand: [1730,760], face: 'right', exit: { to: 'hangar', dx: 1, dy: 0, enter: [290,770], walkIn: [510,770] } },
         { id: 'book', box: [680,300,820,470], stand: [760,494], face: 'back' },
         { id: 'tempbox', box: [45,620,135,740], stand: [250,880], face: 'left' },
         { id: 'ship', box: [430,460,860,800], stand: [960,700], face: 'left' },
-        { id: 'crates', box: [480,320,640,500], stand: [610,455], face: 'left' }
+        { id: 'crate', box: [480,320,640,500], stand: [610,455], face: 'left' }
       ],
       readout: { x: 79, y: 670, m: [0.27, -0.22, 0.05, 0.33] },   // the small wall screen, measured on the picture
       lamps: [[405,165],[690,115],[1300,115],[1585,165],[55,420],[1935,420]]
     },
     /* STARDUST ROOMS: start */
-    obs: {   // Stardust R01, Observatory (Marc's pictures; measured 30 November)
+    observatory: {   // Stardust R01, Observatory (Marc's pictures; measured 30 November)
       name: 'Observatory', dark: 'r01_dark', lit: 'r01_lit', open: 'r01_open', big: 2360,
       lamps: [[113,383],[457,388],[770,388],[1230,388],[1542,388],[1882,381]],
       depth: { yBack: 431, hBack: 175, yFront: 990, hFront: 300 },
@@ -201,16 +201,19 @@ var GMQRooms = (function () {
       floor: [[420,560],[1580,560],[1760,700],[1880,860],[1900,990],[100,990],[130,860],[250,700]],
       blocks: [[[700,610],[1300,610],[1320,740],[1240,840],[1000,875],[760,840],[680,740]], [[670,720],[890,720],[890,940],[670,940]], [[1250,600],[1520,600],[1520,690],[1250,690]], [[330,870],[570,870],[570,990],[330,990]]],
       start: { x: 1000, y: 940, face: 'back' },
+      places: { chief: { img: 'c4b_front', x: 1460, y: 705, h: 380 }, peas: { img: 'c3_peas', x: 1270, y: 610, h: 58 }, diary: { img: 'c3b_notebook', x: 1570, y: 695, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
+        { id: 'diary', box: [1530,630,1610,700], stand: [1580,740], face: 'back' },
+        { id: 'peas', box: [1240,560,1300,615], stand: [1340,760], face: 'back' },
+        { id: 'chief', box: [1300,500,1530,690], stand: [1420,730], face: 'back' },
         { id: 'telescope', box: [790,220,1170,700], stand: [1120,910], face: 'back' },
-        { id: 'nest', box: [1240,540,1530,690], stand: [1400,730], face: 'back' },
         { id: 'starscreen', box: [180,400,370,600], stand: [300,750], face: 'left' },
-        { id: 'dome', box: [0,0,2000,280], stand: [1000,900], face: 'back' },
-        { id: 'obsDoor', box: [1640,380,1830,790], stand: [1690,800], face: 'right', sealed: true, exit: { to: 'listen', dx: 1, dy: 0, enter: [370,800], walkIn: [560,680] } },
+        { id: 'dome', box: [0,0,2000,280], stand: [1000,940], face: 'back' },
+        { id: 'toListening', box: [1640,380,1830,790], stand: [1690,800], face: 'right', sealed: true, exit: { to: 'listening', dx: 1, dy: 0, enter: [370,800], walkIn: [560,680] } },
         { id: 'vent', box: [320,850,580,990], stand: [620,930], face: 'left', exit: { to: 'greenhouse', dx: 0, dy: 1, enter: [720,520], walkIn: [720,650] } }
       ]
     },
-    listen: {   // Stardust R02, Listening Room (Marc's pictures; measured 30 November)
+    listening: {   // Stardust R02, Listening Room (Marc's pictures; measured 30 November)
       name: 'Listening Room', dark: 'r02_dark', lit: 'r02_lit', open: 'r02_open', big: 2360,
       lamps: [[58,425],[389,181],[1607,180],[1938,419]],
       depth: { yBack: 431, hBack: 175, yFront: 990, hFront: 300 },
@@ -219,12 +222,15 @@ var GMQRooms = (function () {
       blocks: [[[820,560],[1150,560],[1150,720],[820,720]], [[520,760],[880,760],[880,920],[520,920]]],
       start: { x: 1300, y: 800, face: 'front' },
       spots: [
+        { id: 'underDesk', box: [870,600,1100,720], stand: [980,760], face: 'back' },
+        { id: 'radio', box: [880,400,1110,560], stand: [1000,760], face: 'back' },
+        { id: 'desk', box: [820,520,1150,720], stand: [1180,760], face: 'left' },
         { id: 'dish', box: [820,30,1180,400], stand: [1000,760], face: 'back' },
-        { id: 'radio', box: [820,400,1150,720], stand: [1000,760], face: 'back' },
         { id: 'printout', box: [500,160,700,300], stand: [600,560], face: 'back' },
-        { id: 'listenWestDoor', box: [100,330,410,990], stand: [370,800], face: 'left', sealed: true, exit: { to: 'obs', dx: -1, dy: 0, enter: [1690,800], walkIn: [1470,800] } },
-        { id: 'listenEast', box: [1600,250,1880,880], stand: [1740,860], face: 'right', exit: { to: 'control', dx: 1, dy: 0, enter: [290,820], walkIn: [510,820] } },
-        { id: 'hatchDown', box: [520,750,880,920], stand: [700,950], face: 'back', exit: { to: 'living', dx: 0, dy: 1, enter: [1060,490], walkIn: [1060,620] } }
+        { id: 'pipes', box: [0,40,380,230], stand: [480,600], face: 'left' },
+        { id: 'toObservatory', box: [100,330,410,990], stand: [370,800], face: 'left', sealed: true, exit: { to: 'observatory', dx: -1, dy: 0, enter: [1690,800], walkIn: [1470,800] } },
+        { id: 'toControl', box: [1600,250,1880,880], stand: [1740,860], face: 'right', exit: { to: 'control', dx: 1, dy: 0, enter: [290,820], walkIn: [510,820] } },
+        { id: 'hatch', box: [520,750,880,920], stand: [700,950], face: 'back', exit: { to: 'living', dx: 0, dy: 1, enter: [1060,490], walkIn: [1060,620] } }
       ]
     },
     control: {   // Stardust R03, Control Room (Marc's pictures; measured 30 November)
@@ -235,15 +241,17 @@ var GMQRooms = (function () {
       floor: [[480,440],[1500,440],[1620,520],[1850,820],[1880,920],[1300,920],[1300,995],[700,995],[700,920],[110,920],[150,820],[380,520]],
       blocks: [[[860,530],[1360,530],[1360,780],[1150,850],[1040,850],[960,780],[860,680]], [[530,400],[690,400],[690,470],[530,470]]],
       start: { x: 1000, y: 900, face: 'back' },
+      places: { adaNote: { img: 'c6_sticky', x: 805, y: 300, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
-        { id: 'mcscreen', box: [500,80,860,320], stand: [640,520], face: 'back' },
+        { id: 'adaNote', box: [760,230,850,310], stand: [700,520], face: 'back' },
+        { id: 'mcScreen', box: [500,80,860,320], stand: [640,520], face: 'back' },
         { id: 'computer', box: [860,0,1080,530], stand: [800,620], face: 'right' },
-        { id: 'console', box: [960,520,1360,780], stand: [1000,880], face: 'back' },
-        { id: 'wallchart', box: [1310,180,1500,320], stand: [1430,520], face: 'back' },
+        { id: 'drawer', box: [960,560,1360,780], stand: [1000,880], face: 'back' },
+        { id: 'wallChart', box: [1310,180,1500,320], stand: [1430,520], face: 'back' },
         { id: 'thermo', box: [1860,580,1950,780], stand: [1760,820], face: 'right' },
-        { id: 'controlWest', box: [110,230,400,900], stand: [290,820], face: 'left', exit: { to: 'listen', dx: -1, dy: 0, enter: [1740,860], walkIn: [1520,860] } },
-        { id: 'controlEast', box: [1600,230,1900,840], stand: [1730,800], face: 'right', exit: { to: 'power', dx: 1, dy: 0, enter: [290,880], walkIn: [560,780] } },
-        { id: 'controlSouth', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'common', dx: 0, dy: 1, enter: [1000,440], walkIn: [1000,570] } }
+        { id: 'toListening', box: [110,230,400,900], stand: [290,820], face: 'left', exit: { to: 'listening', dx: -1, dy: 0, enter: [1740,860], walkIn: [1520,860] } },
+        { id: 'toPower', box: [1600,230,1900,840], stand: [1730,800], face: 'right', exit: { to: 'power', dx: 1, dy: 0, enter: [290,880], walkIn: [560,780] } },
+        { id: 'toCommon', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'common', dx: 0, dy: 1, enter: [1000,440], walkIn: [1000,570] } }
       ]
     },
     power: {   // Stardust R04, Power Room (Marc's pictures; measured 30 November)
@@ -254,12 +262,17 @@ var GMQRooms = (function () {
       floor: [[450,460],[1500,460],[1640,560],[1880,940],[1880,995],[780,995],[780,860],[370,860],[370,995],[120,995],[140,940],[340,560]],
       blocks: [[[1320,560],[1540,560],[1540,690],[1320,690]], [[1600,560],[1880,560],[1880,760],[1600,760]]],
       start: { x: 1000, y: 800, face: 'back' },
+      places: { spareBox: { img: 'c3_spare_parts', x: 1220, y: 790, h: 70 } },   // where the cut-outs stand (the builder places them)
       spots: [
-        { id: 'powerpanel', box: [580,100,1420,450], stand: [1000,520], face: 'back' },
+        { id: 'lever', box: [1290,240,1400,380], stand: [1300,520], face: 'back' },
+        { id: 'plan', box: [1400,150,1460,420], stand: [1450,520], face: 'back' },
+        { id: 'board', box: [580,100,1290,450], stand: [900,520], face: 'back' },
+        { id: 'spareBox', box: [1150,700,1290,800], stand: [1100,840], face: 'right' },
+        { id: 'cable', box: [1660,780,1900,990], stand: [1620,900], face: 'right' },
         { id: 'generator', box: [1320,430,1560,690], stand: [1280,740], face: 'right' },
         { id: 'coils', box: [1600,380,1900,760], stand: [1560,820], face: 'right' },
-        { id: 'powerWest', box: [110,230,350,960], stand: [290,880], face: 'left', exit: { to: 'control', dx: -1, dy: 0, enter: [1730,800], walkIn: [1510,800] } },
-        { id: 'hatchPower', box: [370,860,780,1000], stand: [580,835], face: 'front', exit: { to: 'engine', dx: 0, dy: 1, enter: [780,570], walkIn: [780,700] } }
+        { id: 'toControl', box: [110,230,350,960], stand: [290,880], face: 'left', exit: { to: 'control', dx: -1, dy: 0, enter: [1730,800], walkIn: [1510,800] } },
+        { id: 'ladder', box: [370,860,780,1000], stand: [580,835], face: 'front', exit: { to: 'engine', dx: 0, dy: 1, enter: [780,570], walkIn: [780,700] } }
       ]
     },
     greenhouse: {   // Stardust R05, Greenhouse (Marc's pictures; measured 30 November)
@@ -270,14 +283,18 @@ var GMQRooms = (function () {
       floor: [[460,440],[1550,440],[1650,520],[1850,830],[1880,920],[1330,920],[1330,995],[660,995],[660,920],[110,920],[150,830],[300,520]],
       blocks: [[[400,400],[700,400],[700,500],[400,500]], [[830,380],[1170,380],[1170,480],[830,480]], [[1290,380],[1590,380],[1590,500],[1440,500],[1290,450]], [[190,530],[470,530],[460,580],[300,790],[180,790]]],
       start: { x: 1000, y: 800, face: 'back' },
+      places: { bed1: { img: 'c5_dry_a', x: 550, y: 450, h: 130 }, bed2: { img: 'c5_dry_corn', x: 1000, y: 440, h: 170 }, bed3: { img: 'c5_dry_b', x: 1440, y: 450, h: 130 }, emptyBed: { img: 'c5_sprout', x: 330, y: 650, h: 40 }, can: { img: 'c3_watering_can', x: 1480, y: 670, h: 75 } },   // where the cut-outs stand (the builder places them)
       spots: [
-        { id: 'plants', box: [830,340,1170,480], stand: [1000,520], face: 'back' },
-        { id: 'plants2', box: [180,500,470,800], stand: [450,740], face: 'left' },
-        { id: 'plants3', box: [1290,340,1590,500], stand: [1400,560], face: 'back' },
-        { id: 'ventUp', box: [640,20,800,130], stand: [720,520], face: 'back', exit: { to: 'obs', dx: 0, dy: -1, enter: [620,930], walkIn: [620,820] } },
+        { id: 'bed1', box: [400,340,700,500], stand: [560,540], face: 'back' },
+        { id: 'bed2', box: [830,340,1170,480], stand: [1000,520], face: 'back' },
+        { id: 'bed3', box: [1290,340,1590,500], stand: [1400,560], face: 'back' },
+        { id: 'emptyBed', box: [180,500,470,800], stand: [500,740], face: 'left' },
+        { id: 'can', box: [1430,600,1530,680], stand: [1400,720], face: 'right' },
+        { id: 'thermo', box: [200,400,270,560], stand: [520,600], face: 'left' },
+        { id: 'vent', box: [640,20,800,130], stand: [720,520], face: 'back', exit: { to: 'observatory', dx: 0, dy: -1, enter: [620,930], walkIn: [620,820] } },
         { id: 'window', box: [440,0,1500,240], stand: [1000,700], face: 'back' },
-        { id: 'greenEast', box: [1600,230,1860,830], stand: [1720,820], face: 'right', exit: { to: 'living', dx: 1, dy: 0, enter: [290,860], walkIn: [510,860] } },
-        { id: 'greenSouth', box: [660,930,1330,1000], stand: [1000,975], face: 'front', exit: { to: 'water', dx: 0, dy: 1, enter: [990,450], walkIn: [990,580] } }
+        { id: 'toLiving', box: [1600,230,1860,830], stand: [1720,820], face: 'right', exit: { to: 'living', dx: 1, dy: 0, enter: [290,860], walkIn: [510,860] } },
+        { id: 'toWater', box: [660,930,1330,1000], stand: [1000,975], face: 'front', exit: { to: 'water', dx: 0, dy: 1, enter: [990,450], walkIn: [990,580] } }
       ]
     },
     living: {   // Stardust R06, Living Quarters (Marc's pictures; measured 30 November)
@@ -288,15 +305,23 @@ var GMQRooms = (function () {
       floor: [[430,460],[1560,460],[1650,560],[1800,880],[1300,890],[1300,995],[700,995],[700,890],[200,880],[350,560]],
       blocks: [[[400,450],[620,450],[620,560],[400,560]], [[1330,450],[1590,450],[1590,560],[1330,560]]],
       start: { x: 1000, y: 800, face: 'back' },
+      onlyDark: 'stars', stars: [[380,50,14],[520,95,10],[700,40,12],[880,85,9],[1250,45,13],[1420,90,10],[1600,50,12],[1180,110,8]],
+      glowHoles: [[700,70,240],[1350,70,260]],   // C: glow stars on the ceiling, seen only in the dark
+      places: { chiefLocker: { img: 'c3_padlock', x: 875, y: 330, h: 28 }, underBunk: { img: 'tin', x: 520, y: 555, h: 45 } },   // where the cut-outs stand (the builder places them)
       spots: [
-        { id: 'lockers', box: [680,180,990,450], stand: [830,510], face: 'back' },
-        { id: 'bunk', box: [390,220,620,560], stand: [650,610], face: 'left' },
-        { id: 'bunk2', box: [1330,220,1590,560], stand: [1300,610], face: 'right' },
+        { id: 'chiefLocker', box: [835,200,915,450], stand: [870,510], face: 'back' },
+        { id: 'lockers', box: [680,180,990,450], stand: [800,510], face: 'back' },
+        { id: 'underBunk', box: [400,500,620,560], stand: [650,610], face: 'left' },
+        { id: 'ravisBunk', box: [390,220,620,400], stand: [650,580], face: 'left' },
+        { id: 'bunks', box: [390,400,620,560], stand: [650,620], face: 'left' },
+        { id: 'neatBunk', box: [1330,220,1590,560], stand: [1300,610], face: 'right' },
+        { id: 'switch', box: [380,250,425,320], stand: [460,600], face: 'left' },
         { id: 'thermo', box: [1160,180,1210,330], stand: [1200,510], face: 'back' },
-        { id: 'ladderUp', box: [1000,60,1110,440], stand: [1060,490], face: 'back', exit: { to: 'listen', dx: 0, dy: -1, enter: [700,950], walkIn: [960,880] } },
-        { id: 'livingWest', box: [100,230,370,880], stand: [290,860], face: 'left', exit: { to: 'greenhouse', dx: -1, dy: 0, enter: [1720,820], walkIn: [1500,820] } },
-        { id: 'livingEast', box: [1620,230,1880,880], stand: [1720,860], face: 'right', exit: { to: 'common', dx: 1, dy: 0, enter: [300,810], walkIn: [520,810] } },
-        { id: 'livingSouth', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'galley', dx: 0, dy: 1, enter: [990,440], walkIn: [990,570] } }
+        { id: 'hatch', box: [1000,60,1110,440], stand: [1060,490], face: 'back', exit: { to: 'listening', dx: 0, dy: -1, enter: [700,950], walkIn: [960,880] } },
+        { id: 'ceiling', box: [200,0,1800,140], stand: [1000,800], face: 'back' },
+        { id: 'toGreenhouse', box: [100,230,370,880], stand: [290,860], face: 'left', exit: { to: 'greenhouse', dx: -1, dy: 0, enter: [1720,820], walkIn: [1500,820] } },
+        { id: 'toCommon', box: [1620,230,1880,880], stand: [1720,860], face: 'right', exit: { to: 'common', dx: 1, dy: 0, enter: [300,810], walkIn: [520,810] } },
+        { id: 'toGalley', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'galley', dx: 0, dy: 1, enter: [990,440], walkIn: [990,570] } }
       ]
     },
     common: {   // Stardust R07, Common Room (Marc's pictures; measured 30 November)
@@ -308,30 +333,36 @@ var GMQRooms = (function () {
       blocks: [[[500,380],[780,380],[780,490],[500,490]], [[400,560],[820,560],[820,780],[400,780]], [[1230,380],[1450,380],[1450,540],[1230,540]]],
       start: { x: 1000, y: 800, face: 'back' },
       spots: [
-        { id: 'tv', box: [550,170,780,310], stand: [640,520], face: 'back' },
-        { id: 'sofa', box: [490,330,790,490], stand: [650,520], face: 'back' },
-        { id: 'cards', box: [400,540,820,780], stand: [870,700], face: 'left' },
+        { id: 'bigScreen', box: [550,170,780,310], stand: [700,520], face: 'back' },
+        { id: 'seat1', box: [500,330,595,490], stand: [560,530], face: 'back' },
+        { id: 'seat2', box: [595,330,690,490], stand: [650,530], face: 'back' },
+        { id: 'seat3', box: [690,330,790,490], stand: [740,530], face: 'back' },
+        { id: 'cardTable', box: [400,540,820,780], stand: [870,700], face: 'left' },
+        { id: 'bikeChart', box: [1460,160,1560,300], stand: [1470,560], face: 'back' },
         { id: 'bike', box: [1230,270,1460,540], stand: [1340,580], face: 'back' },
-        { id: 'commonNorth', box: [840,80,1160,410], stand: [1000,440], face: 'back', exit: { to: 'control', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
-        { id: 'commonWest', box: [100,230,400,830], stand: [300,810], face: 'left', exit: { to: 'living', dx: -1, dy: 0, enter: [1720,860], walkIn: [1500,860] } },
-        { id: 'commonEast', box: [1620,230,1860,830], stand: [1700,810], face: 'right', exit: { to: 'engine', dx: 1, dy: 0, enter: [450,880], walkIn: [670,880] } },
-        { id: 'commonSouth', box: [400,930,1600,1000], stand: [1000,975], face: 'front', exit: { to: 'entry', dx: 0, dy: 1, enter: [1000,470], walkIn: [1000,600] } }
+        { id: 'toControl', box: [840,80,1160,410], stand: [1000,440], face: 'back', exit: { to: 'control', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'toLiving', box: [100,230,400,830], stand: [300,810], face: 'left', exit: { to: 'living', dx: -1, dy: 0, enter: [1720,860], walkIn: [1500,860] } },
+        { id: 'glass', box: [1620,230,1860,830], stand: [1700,810], face: 'right', exit: { to: 'engine', dx: 1, dy: 0, enter: [450,880], walkIn: [670,880] } },
+        { id: 'toEntry', box: [400,930,1600,1000], stand: [1000,975], face: 'front', exit: { to: 'entry', dx: 0, dy: 1, enter: [1000,470], walkIn: [1000,600] } }
       ]
     },
     engine: {   // Stardust R08, Engine Room (Marc's pictures; measured 30 November)
-      name: 'Engine Room', dark: 'r08_dark', lit: null, big: 2360,
+      name: 'Engine Room', dark: 'r08_dark', lit: 'r08_lit', big: 2360,
       lamps: [[375,235],[550,212],[1525,225],[1725,250]],
       depth: { yBack: 431, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
       floor: [[600,540],[1400,540],[1560,620],[1720,900],[1760,995],[240,995],[260,900],[420,640]],
       blocks: [[[900,480],[1450,480],[1450,660],[900,660]], [[1560,620],[1900,600],[1900,1000],[1720,1000]]],
       start: { x: 1000, y: 850, face: 'back' },
+      onlyLit: 'tally', tally: { x: 520, y: 275, s: 1.15, groups: 6 },   // B: chalk tally marks (a placeholder count: the story's)
       spots: [
+        { id: 'speakingPipe', box: [870,300,960,640], stand: [820,680], face: 'right' },
         { id: 'engine', box: [920,40,1450,660], stand: [1150,700], face: 'back' },
+        { id: 'tallyWall', box: [500,240,660,430], stand: [580,650], face: 'back' },
         { id: 'thermo', box: [90,550,170,690], stand: [330,900], face: 'left' },
-        { id: 'ladderEngine', box: [690,0,880,500], stand: [780,570], face: 'back', exit: { to: 'power', dx: 0, dy: -1, enter: [580,835], walkIn: [580,725] } },
-        { id: 'engineWest', box: [260,400,470,900], stand: [450,880], face: 'left', exit: { to: 'common', dx: -1, dy: 0, enter: [1700,810], walkIn: [1480,810] } },
-        { id: 'engineSouth', box: [760,940,1240,1000], stand: [1000,975], face: 'front', exit: { to: 'fuel', dx: 0, dy: 1, enter: [990,450], walkIn: [990,580] } }
+        { id: 'ladder', box: [690,0,880,500], stand: [780,570], face: 'back', exit: { to: 'power', dx: 0, dy: -1, enter: [580,835], walkIn: [580,725] } },
+        { id: 'glass', box: [260,400,470,900], stand: [450,880], face: 'left', exit: { to: 'common', dx: -1, dy: 0, enter: [1700,810], walkIn: [1480,810] } },
+        { id: 'toFuel', box: [760,940,1240,1000], stand: [1000,975], face: 'front', exit: { to: 'fuel', dx: 0, dy: 1, enter: [990,450], walkIn: [990,580] } }
       ]
     },
     water: {   // Stardust R09, Water Room (Marc's pictures; measured 30 November)
@@ -343,12 +374,13 @@ var GMQRooms = (function () {
       blocks: [[[100,500],[560,500],[560,830],[100,830]], [[540,430],[790,430],[790,560],[540,560]]],
       start: { x: 1000, y: 800, face: 'back' },
       spots: [
-        { id: 'tank', box: [560,80,790,560], stand: [840,610], face: 'left' },
-        { id: 'purifier', box: [100,150,560,830], stand: [640,800], face: 'left' },
+        { id: 'tap', box: [720,380,800,450], stand: [840,610], face: 'left' },
+        { id: 'tank', box: [560,80,790,560], stand: [840,640], face: 'left' },
+        { id: 'cleaner', box: [100,150,560,830], stand: [640,800], face: 'left' },
         { id: 'drain', box: [530,640,710,840], stand: [760,880], face: 'left' },
-        { id: 'waterNorth', box: [830,80,1150,420], stand: [990,450], face: 'back', exit: { to: 'greenhouse', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
-        { id: 'waterEast', box: [1620,230,1880,860], stand: [1720,850], face: 'right', exit: { to: 'galley', dx: 1, dy: 0, enter: [290,850], walkIn: [510,850] } },
-        { id: 'waterSouth', box: [780,940,1220,1000], stand: [1000,975], face: 'front', exit: { to: 'sick', dx: 0, dy: 1, enter: [990,460], walkIn: [990,590] } }
+        { id: 'toGreenhouse', box: [830,80,1150,420], stand: [990,450], face: 'back', exit: { to: 'greenhouse', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'toGalley', box: [1620,230,1880,860], stand: [1720,850], face: 'right', exit: { to: 'galley', dx: 1, dy: 0, enter: [290,850], walkIn: [510,850] } },
+        { id: 'service', box: [780,940,1220,1000], stand: [1000,975], face: 'front', exit: { to: 'sickbay', dx: 0, dy: 1, enter: [990,460], walkIn: [990,590] } }
       ]
     },
     galley: {   // Stardust R10, Galley (Marc's pictures; measured 30 November)
@@ -359,15 +391,20 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1840,860],[1850,920],[1300,920],[1300,995],[700,995],[700,920],[150,920],[160,860],[360,520]],
       blocks: [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1040,540],[1520,540],[1520,790],[1040,790]]],
       start: { x: 1000, y: 850, face: 'back' },
+      places: { cup: { img: 'c3_mug', x: 1365, y: 600, h: 32 }, tinShelf: { img: 'c3b_cocoa', x: 560, y: 210, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
-        { id: 'stove', box: [400,330,560,560], stand: [600,610], face: 'left' },
-        { id: 'sink', box: [540,300,800,470], stand: [860,500], face: 'left' },
-        { id: 'fridge', box: [1270,140,1440,440], stand: [1230,480], face: 'right' },
+        { id: 'cup', box: [1320,560,1410,630], stand: [1350,830], face: 'back' },
         { id: 'table', box: [1040,500,1520,790], stand: [990,820], face: 'right' },
-        { id: 'galleyNorth', box: [850,80,1150,410], stand: [990,440], face: 'back', exit: { to: 'living', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
-        { id: 'galleyWest', box: [100,230,370,860], stand: [290,850], face: 'left', exit: { to: 'water', dx: -1, dy: 0, enter: [1720,850], walkIn: [1500,850] } },
-        { id: 'galleyEast', box: [1620,230,1880,860], stand: [1720,850], face: 'right', exit: { to: 'entry', dx: 1, dy: 0, enter: [290,760], walkIn: [510,760] } },
-        { id: 'galleySouth', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'food', dx: 0, dy: 1, enter: [990,450], walkIn: [990,580] } }
+        { id: 'tinShelf', box: [500,130,630,280], stand: [860,500], face: 'left' },
+        { id: 'foodChart', box: [630,150,800,260], stand: [860,520], face: 'back' },
+        { id: 'fridge', box: [1270,140,1440,440], stand: [1230,480], face: 'right' },
+        { id: 'wallPanel', box: [1450,330,1560,420], stand: [1500,470], face: 'back' },
+        { id: 'stove', box: [400,330,560,560], stand: [600,610], face: 'left' },
+        { id: 'sink', box: [540,300,800,470], stand: [860,540], face: 'left' },
+        { id: 'toLiving', box: [850,80,1150,410], stand: [990,440], face: 'back', exit: { to: 'living', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'toWater', box: [100,230,370,860], stand: [290,850], face: 'left', exit: { to: 'water', dx: -1, dy: 0, enter: [1720,850], walkIn: [1500,850] } },
+        { id: 'toEntry', box: [1620,230,1880,860], stand: [1720,850], face: 'right', exit: { to: 'entry', dx: 1, dy: 0, enter: [290,760], walkIn: [510,760] } },
+        { id: 'toFood', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'food', dx: 0, dy: 1, enter: [990,450], walkIn: [990,580] } }
       ]
     },
     fuel: {   // Stardust R12, Fuel Store (Marc's pictures; measured 30 November)
@@ -378,17 +415,19 @@ var GMQRooms = (function () {
       floor: [[460,440],[1300,440],[1300,640],[1480,900],[1480,995],[500,995],[500,950],[120,900],[130,760],[350,560]],
       blocks: [[[420,400],[700,400],[700,570],[420,570]]],
       start: { x: 900, y: 850, face: 'back' },
+      places: { drumGap: { img: 'robot', x: 1620, y: 830, h: 150 } },   // where the cut-outs stand (the builder places them)
       spots: [
+        { id: 'drumGap', box: [1540,690,1700,850], stand: [1420,880], face: 'right' },
+        { id: 'drums', box: [1300,330,1700,840], stand: [1240,700], face: 'right' },
         { id: 'pump', box: [420,300,600,570], stand: [700,620], face: 'left' },
-        { id: 'tankF', box: [590,180,700,500], stand: [760,560], face: 'left' },
-        { id: 'barrels', box: [1300,330,1700,840], stand: [1240,700], face: 'right' },
-        { id: 'pipe', box: [1680,0,1800,900], stand: [1400,880], face: 'right' },
-        { id: 'fuelWest', box: [100,230,370,820], stand: [280,800], face: 'left', exit: { to: 'entry', dx: -1, dy: 0, enter: [1700,760], walkIn: [1480,760] } },
-        { id: 'fuelNorth', box: [830,80,1150,420], stand: [990,450], face: 'back', exit: { to: 'engine', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
-        { id: 'fuelSouth', box: [500,950,1480,1000], stand: [1000,975], face: 'front', exit: { to: 'hangar', dx: 0, dy: 1, enter: [760,470], walkIn: [760,600] } }
+        { id: 'testTank', box: [590,180,700,500], stand: [760,560], face: 'left' },
+        { id: 'pipe', box: [1700,0,1800,900], stand: [1400,920], face: 'right' },
+        { id: 'toEntry', box: [100,230,370,820], stand: [280,800], face: 'left', exit: { to: 'entry', dx: -1, dy: 0, enter: [1700,760], walkIn: [1480,760] } },
+        { id: 'toEngine', box: [830,80,1150,420], stand: [990,450], face: 'back', exit: { to: 'engine', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'toHangar', box: [500,950,1480,1000], stand: [1000,975], face: 'front', exit: { to: 'hangar', dx: 0, dy: 1, enter: [760,470], walkIn: [760,600] } }
       ]
     },
-    sick: {   // Stardust R13, Sick Bay (Marc's pictures; measured 30 November)
+    sickbay: {   // Stardust R13, Sick Bay (Marc's pictures; measured 30 November)
       name: 'Sick Bay', dark: 'r13_dark', lit: 'r13_lit', big: 2360,
       lamps: [[59,420],[407,166],[1587,164],[1758,260]],
       depth: { yBack: 431, hBack: 175, yFront: 990, hFront: 300 },
@@ -396,14 +435,16 @@ var GMQRooms = (function () {
       floor: [[440,430],[1560,430],[1650,520],[1860,880],[1880,995],[100,995],[100,880],[260,700]],
       blocks: [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
       start: { x: 1100, y: 800, face: 'back' },
+      places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, nook: { img: 'c3b_stick', x: 240, y: 470, h: 120 } },   // where the cut-outs stand (the builder places them)
       spots: [
+        { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
+        { id: 'bed', box: [200,450,790,760], stand: [840,690], face: 'left' },
         { id: 'cupboard', box: [540,90,850,370], stand: [700,470], face: 'back' },
-        { id: 'chart', box: [1180,110,1260,400], stand: [1220,470], face: 'back' },
+        { id: 'heightChart', box: [1180,110,1260,400], stand: [1220,470], face: 'back' },
         { id: 'sink', box: [1250,250,1380,360], stand: [1320,470], face: 'back' },
-        { id: 'bed', box: [200,450,790,760], stand: [840,700], face: 'left' },
         { id: 'nook', box: [110,250,350,480], stand: [300,880], face: 'left' },
-        { id: 'sickNorth', box: [880,120,1100,430], stand: [990,460], face: 'back', exit: { to: 'water', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
-        { id: 'sickEast', box: [1620,240,1880,880], stand: [1720,870], face: 'right', exit: { to: 'food', dx: 1, dy: 0, enter: [290,850], walkIn: [510,850] } }
+        { id: 'service', box: [880,120,1100,430], stand: [990,460], face: 'back', exit: { to: 'water', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'toFood', box: [1620,240,1880,880], stand: [1720,870], face: 'right', exit: { to: 'food', dx: 1, dy: 0, enter: [290,850], walkIn: [510,850] } }
       ]
     },
     food: {   // Stardust R14, Food Storage (Marc's pictures; measured 30 November)
@@ -414,22 +455,24 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1860,840],[1900,995],[100,995],[140,860],[360,520]],
       blocks: [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]]],
       start: { x: 1000, y: 800, face: 'back' },
+      places: { clipboard: { img: 'c3_clipboard', x: 1197, y: 350, h: 55 }, behindCrates: { img: 'c3_seed_packet', x: 1520, y: 545, h: 48 } },   // where the cut-outs stand (the builder places them)
       spots: [
+        { id: 'behindCrates', box: [1480,420,1560,560], stand: [1520,630], face: 'back' },
         { id: 'crate1', box: [560,340,760,520], stand: [700,580], face: 'back' },
         { id: 'crate2', box: [1270,380,1480,600], stand: [1220,660], face: 'right' },
-        { id: 'shelves', box: [580,180,780,420], stand: [870,470], face: 'left' },
-        { id: 'shelves2', box: [1230,180,1400,420], stand: [1160,470], face: 'right' },
+        { id: 'clipboard', box: [1170,270,1225,350], stand: [1180,470], face: 'back' },
+        { id: 'shelf', box: [580,180,780,420], stand: [870,470], face: 'left' },
         { id: 'thermo', box: [40,570,110,770], stand: [260,880], face: 'left' },
-        { id: 'foodWest', box: [100,220,380,860], stand: [290,850], face: 'left', exit: { to: 'sick', dx: -1, dy: 0, enter: [1720,870], walkIn: [1500,870] } },
-        { id: 'foodNorth', box: [830,80,1150,420], stand: [990,450], face: 'back', exit: { to: 'galley', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
-        { id: 'foodCargo', box: [1600,220,1880,840], stand: [1720,830], face: 'right', sealed: true, exit: { to: 'docking', dx: 1, dy: 0, enter: [380,700], walkIn: [320,860] } }
+        { id: 'toSickbay', box: [100,220,380,860], stand: [290,850], face: 'left', exit: { to: 'sickbay', dx: -1, dy: 0, enter: [1720,870], walkIn: [1500,870] } },
+        { id: 'toGalley', box: [830,80,1150,420], stand: [990,450], face: 'back', exit: { to: 'galley', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'cargo', box: [1600,220,1880,840], stand: [1720,830], face: 'right', sealed: true, exit: { to: 'docking', dx: 1, dy: 0, enter: [380,700], walkIn: [320,860] } }
       ]
     },
     /* STARDUST ROOMS: end */
     entry: {   // R11, Marc's batch 1
       name: 'Entry Hall', dark: 'entry_dark', lit: 'entry_lit', big: 1344,
       lamps: [[692,119],[1305,119],[405,168],[1589,168],[60,424],[1939,424]],
-      onlyLit: 'prints',      // B (placeholder): boot prints in the dust, seen only with the lights on
+      onlyLit: 'tracks',      // B: wheel tracks in the dust towards the east doorway, seen only with the lights on
       depth: { yBack: 430, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
       floor: [[528,430],[1490,430],[1620,580],[1830,830],[1870,930],[1320,930],[1320,995],[690,995],[690,930],[130,930],[170,830],[380,580]],
@@ -439,15 +482,15 @@ var GMQRooms = (function () {
       ],
       start: { x: 1000, y: 800, face: 'front' },
       spots: [
-        { id: 'prints', box: [1080,640,1640,900], stand: [1150,860], face: 'right', when: function (s) { return s.lit && s.showB; } },
-        { id: 'toDockS', box: [690,900,1320,1000], stand: [1000,975], face: 'front', exit: { to: 'docking', dx: 0, dy: 1, enter: [1020,470], walkIn: [1020,600] } },
-        { id: 'toGreenW', box: [120,230,400,840], stand: [290,760], face: 'left', exit: { to: 'galley', dx: -1, dy: 0, enter: [1720,850], walkIn: [1500,850] } },
+        { id: 'tracks', box: [1080,640,1640,900], stand: [1150,860], face: 'right', when: function (s) { return s.lit && s.showB; } },
+        { id: 'toDocking', box: [690,900,1320,1000], stand: [1000,975], face: 'front', exit: { to: 'docking', dx: 0, dy: 1, enter: [1020,470], walkIn: [1020,600] } },
+        { id: 'toGalley', box: [120,230,400,840], stand: [290,760], face: 'left', exit: { to: 'galley', dx: -1, dy: 0, enter: [1720,850], walkIn: [1500,850] } },
         { id: 'toFuel', box: [1610,250,1850,835], stand: [1700,760], face: 'right', exit: { to: 'fuel', dx: 1, dy: 0, enter: [280,800], walkIn: [500,800] } },
         { id: 'toCommon', box: [825,110,1170,425], stand: [1000,470], face: 'back', exit: { to: 'common', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
         { id: 'suit', box: [560,180,760,420], stand: [690,470], face: 'back' },
-        { id: 'duty', box: [1235,180,1445,325], stand: [1330,480], face: 'back' },
-        { id: 'frames', box: [380,230,470,400], stand: [520,600], face: 'left' },
-        { id: 'frames2', box: [1530,220,1620,420], stand: [1560,600], face: 'right' },
+        { id: 'dutyBoard', box: [1235,180,1445,325], stand: [1330,480], face: 'back' },
+        { id: 'leftFrame', box: [380,230,470,400], stand: [520,600], face: 'left' },
+        { id: 'rightFrame', box: [1530,220,1620,420], stand: [1560,600], face: 'right' },
         { id: 'bench', box: [395,400,575,575], stand: [600,620], face: 'left' },
         { id: 'bench2', box: [1205,375,1460,465], stand: [1330,480], face: 'back' }
       ]
@@ -664,10 +707,13 @@ var GMQRooms = (function () {
       ],
       start: { x: 800, y: 800, face: 'front' },
       spots: [
+        { id: 'wheelBlock', box: [320,620,470,790], stand: [520,830], face: 'left' },                 // Teo's card; the glow arrows point at it (C)
+        { id: 'floorHatch', box: [1460,800,1590,880], stand: [1430,910], face: 'right' },             // the nook under the floor grate (Mop's slot)
+        { id: 'switch', box: [870,290,910,350], stand: [880,470], face: 'back' },                     // the Hangar's light switch, beside the door
         { id: 'glow', box: [300,640,760,860], stand: [620,880], face: 'left', when: function (s) { return !s.lit && s.showC; } },
         { id: 'glowhand', box: [880,250,1010,420], stand: [940,470], face: 'back', when: function (s) { return !s.lit && s.showC; } },
-        { id: 'toDockW', box: [110,270,370,835], stand: [290,770], face: 'left', exit: { to: 'docking', dx: -1, dy: 0, enter: [1730,760], walkIn: [1510,760] } },
-        { id: 'toFuelN', box: [605,175,875,431], stand: [760,470], face: 'back', exit: { to: 'fuel', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'toDocking', box: [110,270,370,835], stand: [290,770], face: 'left', exit: { to: 'docking', dx: -1, dy: 0, enter: [1730,760], walkIn: [1510,760] } },
+        { id: 'toFuel', box: [605,175,875,431], stand: [760,470], face: 'back', exit: { to: 'fuel', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
         { id: 'spacedoors', box: [1605,150,1920,865], stand: [1720,880], face: 'right' },
         { id: 'tanks', box: [1025,240,1410,470], stand: [980,480], face: 'right' },
         { id: 'stardust', box: [1034,340,1652,815], stand: [980,760], face: 'right' },
@@ -692,65 +738,93 @@ var GMQRooms = (function () {
   // ---------- words (the game writes every one) ----------
   var WORDS = {
     /* STARDUST WORDS: start */
+    diary: function () { return 'A small notebook by the blankets.'; },
+    peas: function () { return 'A bag of dried peas.'; },
+    chief: function () { return 'A nest of blankets and pillows. Someone has been sleeping here.'; },
     telescope: function () { return 'A big brass telescope on a round platform, pointing up at the dome.'; },
-    nest: function () { return 'A nest of blankets and pillows on the floor. Someone has been sleeping here.'; },
     starscreen: function () { return 'A screen on the wall. It is dark.'; },
     dome: function () { return 'The glass dome. Stars, everywhere.'; },
-    obsDoor: function (s) { return s.lit && s.doorsOpen ? '' : 'A heavy door with yellow stripes. It is sealed. It shut itself when the power failed.'; },
-    vent: function () { return 'A round vent in the floor. It is just big enough for a child to crawl through.'; },
+    vent: function () { return 'A round vent. It is just big enough for a child to crawl through.'; },
+    underDesk: function () { return 'Under the desk, it is dark.'; },
+    radio: function () { return 'The radio.'; },
+    desk: function () { return 'The radio desk, with a chair.'; },
     dish: function () { return 'A huge round dish behind glass. It listens to the stars.'; },
-    radio: function (s) { return s.lit ? 'The radio. Its lights blink. It is listening.' : 'The radio. It is dead. No power.'; },
-    printout: function () { return 'A board with an old printout pinned to it, and some notes.'; },
-    listenWestDoor: function (s) { return s.lit && s.doorsOpen ? '' : 'A heavy door with yellow stripes. It is sealed. Something taps on the other side: three knocks, a wait, three knocks.'; },
-    hatchDown: function () { return ''; },
-    mcscreen: function (s) { return s.lit ? 'The big screen. It is on.' : 'A big screen for talking to Mission Control. It is dark.'; },
-    computer: function (s) { return s.lit ? 'The Central Computer hums.' : 'The Central Computer. "Power low. Sensors off. Doors sealed: 2."'; },
-    console: function () { return 'The control desk, with three chairs.'; },
-    wallchart: function () { return 'A chart pinned to the wall.'; },
+    printout: function () { return 'A board with an old printout pinned to it.'; },
+    pipes: function () { return 'Pipes run along the wall.'; },
+    adaNote: function () { return 'A note stuck to the screen.'; },
+    mcScreen: function () { return 'A big screen for talking to Mission Control.'; },
+    computer: function () { return 'The Central Computer.'; },
+    drawer: function () { return 'The control desk. It has a drawer.'; },
+    wallChart: function () { return 'A chart pinned to the wall.'; },
     thermo: function () { return 'A thermometer on the wall, and a small sign beside it.'; },
-    powerpanel: function (s) { return s.lit ? 'The power panel. Its lights are steady.' : 'The big power panel. Some lights blink red.'; },
-    generator: function () { return 'A heavy machine with a crank. It is warm.'; },
-    coils: function () { return 'Copper coils, humming quietly.'; },
-    hatchPower: function () { return ''; },
-    ventUp: function () { return 'A vent in the ceiling, with leaves hanging from it.'; },
-    lockers: function () { return 'Four lockers. One has a padlock.'; },
-    bunk: function () { return 'Bunk beds. The beds are made.'; },
-    bunk2: function () { return 'More bunk beds. Slippers on the floor.'; },
-    ladderUp: function () { return ''; },
-    tv: function () { return 'A screen on the wall. A film is paused.'; },
-    sofa: function () { return 'A comfy orange sofa.'; },
-    cards: function () { return 'A round table with playing cards spread on it. A game was left half played.'; },
+    lever: function () { return 'A big lever on the power board.'; },
+    plan: function () { return 'Something is tucked behind the edge of the board.'; },
+    board: function () { return 'The big power board, full of switches.'; },
+    spareBox: function () { return 'A spot on the floor by the machine.'; },
+    cable: function () { return 'A cable lies across the floor.'; },
+    generator: function () { return 'A heavy machine with a crank.'; },
+    coils: function () { return 'Copper coils.'; },
+    bed1: function () { return 'A plant bed.'; },
+    bed2: function () { return 'A plant bed.'; },
+    bed3: function () { return 'A plant bed.'; },
+    emptyBed: function () { return 'A long, empty plant bed.'; },
+    can: function () { return 'A spot by the plant bed.'; },
+    window: function () { return 'Cracked glass. Stars outside.'; },
+    chiefLocker: function () { return 'A locker with a padlock.'; },
+    lockers: function () { return 'Four lockers.'; },
+    underBunk: function () { return 'Under the bottom bunk. One panel looks loose.'; },
+    ravisBunk: function () { return 'The top bunk.'; },
+    bunks: function () { return 'Bunk beds.'; },
+    neatBunk: function () { return 'A very neat bunk.'; },
+    switch: function () { return 'A light switch on the wall.'; },
+    ceiling: function () { return 'The ceiling.'; },
+    bigScreen: function () { return 'A screen on the wall. A film is paused.'; },
+    seat1: function () { return 'A seat on the sofa.'; },
+    seat2: function () { return 'The middle seat of the sofa.'; },
+    seat3: function () { return 'A seat on the sofa.'; },
+    cardTable: function () { return 'A round table with playing cards spread on it.'; },
+    bikeChart: function () { return 'The wall by the bike.'; },
     bike: function () { return 'An exercise bike.'; },
-    engine: function () { return 'The engine. A huge wheel inside a ring of pipes.'; },
-    ladderEngine: function () { return ''; },
-    tank: function () { return 'A tall glass tank of water, bubbling.'; },
-    purifier: function () { return 'Water cleaners, with tubes and bubbles.'; },
+    speakingPipe: function () { return 'A pipe with a round mouth, like a speaking tube.'; },
+    engine: function () { return 'The engine. A huge wheel in a ring of pipes.'; },
+    tallyWall: function () { return 'The wall.'; },
+    tap: function () { return 'A tap on the tank.'; },
+    tank: function () { return 'A tall glass tank of water.'; },
+    cleaner: function () { return 'Water cleaners, with tubes and bubbles.'; },
     drain: function () { return 'A drain in the floor.'; },
-    stove: function () { return 'The stove. It is cold.'; },
-    sink: function () { return 'A sink. A tap.'; },
+    cup: function () { return 'A mug on the table.'; },
+    table: function () { return 'A table with four chairs.'; },
+    tinShelf: function () { return 'A high shelf of tins.'; },
+    foodChart: function () { return 'An empty frame on the wall.'; },
     fridge: function () { return 'The fridge door hangs open. It is empty.'; },
-    table: function () { return 'A table with four chairs, and a mug.'; },
+    wallPanel: function () { return 'A panel low on the wall.'; },
+    stove: function () { return 'The stove. It is cold.'; },
+    sink: function () { return 'A sink.'; },
+    drumGap: function () { return 'A dark gap between the drums.'; },
+    drums: function () { return 'Rows of fuel drums.'; },
     pump: function () { return 'A fuel pump with dials.'; },
-    tankF: function () { return 'A glass tank for fuel. It looks low.'; },
-    barrels: function () { return 'Rows of fuel barrels.'; },
+    testTank: function () { return 'A glass tank for fuel.'; },
     pipe: function () { return 'A thick pipe from floor to ceiling.'; },
-    cupboard: function () { return 'A medicine cupboard. Its doors are open. It is empty.'; },
-    chart: function () { return 'A height chart on the wall.'; },
-    bed: function () { return 'A sick bay bed, with a little table and a step.'; },
-    nook: function () { return 'A small nook in the wall. Nothing in it.'; },
-    crate1: function () { return 'An open crate. Empty.'; },
-    crate2: function () { return 'Another open crate. Empty too.'; },
-    shelves: function () { return 'Shelves. Frost on the edges. Nothing on them.'; },
-    shelves2: function () { return 'More empty shelves.'; },
-    foodCargo: function (s) { return s.lit && s.doorsOpen ? '' : 'A heavy cargo door with yellow stripes. It is sealed. It shut itself when the power failed.'; },
+    underBed: function () { return 'Under the bed, it is dark.'; },
+    bed: function () { return 'A sick bay bed.'; },
+    cupboard: function () { return 'A medicine cupboard. Its doors are open.'; },
+    heightChart: function () { return 'A height chart on the wall.'; },
+    nook: function () { return 'A small nook in the wall.'; },
+    behindCrates: function () { return 'Behind the crate, a narrow gap.'; },
+    crate1: function () { return 'An open crate.'; },
+    crate2: function () { return 'Another open crate.'; },
+    clipboard: function () { return 'A spot on the wall by the door.'; },
+    shelf: function () { return 'Empty shelves, with frost.'; },
+    toListening: function (s) { return s.lit && s.doorsOpen ? '' : 'A heavy door with yellow stripes. It is sealed. It shut itself when the power failed.'; },
+    toObservatory: function (s) { return s.lit && s.doorsOpen ? '' : 'A heavy door with yellow stripes. It is sealed. Something taps on the other side: three knocks, a wait, three knocks.'; },
+    cargo: function (s) { return s.lit && s.doorsOpen ? '' : 'A heavy cargo door with yellow stripes. It is sealed. It shut itself when the power failed.'; },
+    glass: function () { return ''; }, hatch: function () { return ''; }, ladder: function () { return ''; }, service: function () { return ''; }, toCommon: function () { return ''; }, toControl: function () { return ''; }, toEngine: function () { return ''; }, toEntry: function () { return ''; }, toFood: function () { return ''; }, toFuel: function () { return ''; }, toGalley: function () { return ''; }, toGreenhouse: function () { return ''; }, toHangar: function () { return ''; }, toLiving: function () { return ''; }, toPower: function () { return ''; }, toSickbay: function () { return ''; }, toWater: function () { return ''; },
     /* STARDUST WORDS: end */
-    stationdoor: function () { return 'The door slides open.'; },
     switch: function (s) { return s.lit ? 'You push the switch down. The lights go off.' : 'You pull the switch up.'; },
-    cargo: function (s) { return s.doorsOpen && s.lit ? '' : 'A heavy cargo door with yellow stripes. It is sealed. It shut itself when the power failed.'; },
     book: function () { return 'A book on a stand. On the cover: "Visitors."'; },
     tempbox: function (s) { return 'A small screen on the wall. It shows the warmth of the bay: ' + s.temp + ' degrees.'; },
     ship: function () { return 'Your ship. It brought you here. It stays until the job is done.'; },
-    crates: function () { return 'Two old crates, stacked. Empty.'; },
+    crate: function () { return 'Two old crates, stacked. Empty.'; },
     toLiving: function () { return 'This way goes on. (Not in this test.)'; },
     ladder: function () { return 'A ladder up to a round hatch in the roof. The hatch is stuck.'; },
     window: function () { return 'Cracked glass. Stars outside. Brr.'; },
@@ -765,8 +839,10 @@ var GMQRooms = (function () {
     },
     battery: function () { return 'A battery, lying by the plant bed. It still glows a little.'; },
     tin: function (s) { return s.tinOpen ? 'An old tin. Only crumbs inside.' : 'An old metal tin with a lid.'; },
-    prints: function () { return 'Boot prints in the dust! You can only see them with the lights on. They lead to the right-hand doorway. (A placeholder: the story thread picks the real secret.)'; },
+    tracks: function () { return 'Wheel tracks in the dust! You can only see them with the lights on. They lead to the right-hand doorway.'; },
     glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block. (A placeholder.)'; },
+    wheelBlock: function () { return 'Two yellow wheel blocks on the floor of the empty bay.'; },
+    floorHatch: function () { return 'A grate in the floor. Under it, a small dark space.'; },
     glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
     ringFord: function () { return ''; },
     ringPost: function () { return 'A short wooden post, far out in the deep water. Off the ford, the water is deep and slow. You cannot reach it.'; },
@@ -837,16 +913,12 @@ var GMQRooms = (function () {
     cvWest: function () { return ''; },
     cvEast: function () { return ''; },
     skyC: function () { return 'A sky of coloured stripes. The sun has not moved since you landed.'; },
-    toWest: function () { return 'This way goes on. (Not in this test.)'; },
-    toFuel: function () { return ''; },
-    toCommon: function () { return ''; },
     suit: function (s) { return s.suitLooked ? 'The space suit. Its pockets are empty now.' : 'A space suit still hangs on its hook. The other hooks are empty. Somebody did not leave.'; },
-    duty: function (s) { return s.lit ? 'The big screen is on. It shows the duty board.' : 'A big screen. It is dark. No power.'; },
-    frames: function () { return 'An empty frame on the wall.'; },
-    frames2: function () { return 'Another empty frame.'; },
+    dutyBoard: function (s) { return s.lit ? 'The big screen is on. It shows the duty board.' : 'A big screen. It is dark. No power.'; },
+    leftFrame: function () { return 'An empty frame on the wall.'; },
+    rightFrame: function () { return 'Another empty frame.'; },
     bench: function () { return 'A bench to sit on and pull your boots on.'; },
     bench2: function () { return 'A bench.'; },
-    toFuelN: function () { return ''; },
     spacedoors: function (s) { return s.doorsOpen && s.lit ? 'The space doors are open. Stars, and the dark of space. The Stardust could fly out now.' : 'The space doors. Huge, and shut tight. They open when a ship launches.'; },
     tanks: function () { return 'Three fuel tanks for the Stardust. Each has a gauge.'; },
     stardust: function () { return 'The Stardust: the station\'s big ship. It is not ready to fly.'; },
@@ -1122,7 +1194,9 @@ var GMQRooms = (function () {
       sv.innerHTML = clockMarks(c.x, c.y, c.r, STUCK[0], STUCK[1], { ticks: true, numbers: false, face: true });
       sv.setAttribute('data-clock', 'door' + i); el.appendChild(sv);
     });
-    if (R.onlyLit === 'prints') el.appendChild(svgLayer('onlyLit', printsSVG()));
+    if (R.onlyLit === 'tracks') el.appendChild(svgLayer('onlyLit', tracksSVG()));
+    if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
+    if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
     els.stage.insertBefore(el, els.bar);
     rooms[id] = el;
@@ -1360,6 +1434,27 @@ var GMQRooms = (function () {
     var d = document.createElement('div'); d.className = cls;
     d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + inner + '</svg>';
     return d;
+  }
+  function tracksSVG() {            // B: two wheel tracks in the dust, from the middle of the floor to the right-hand (east) doorway
+    var out = '', a = [980, 930], b = [1690, 720], n = 14;
+    for (var side = -1; side <= 1; side += 2) for (var i = 0; i < n; i++) {
+      var t = i / (n - 1), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, sc = depthH(ROOMS.entry, y) / 300;
+      out += '<rect x="' + (x - 18 * sc).toFixed(1) + '" y="' + (y + side * 26 * sc - 5 * sc).toFixed(1) + '" width="' + (34 * sc).toFixed(1) + '" height="' + (10 * sc).toFixed(1) + '" rx="' + (3 * sc).toFixed(1) + '" transform="rotate(-16 ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="rgba(35,45,58,.36)"/>';
+    }
+    return out;
+  }
+  function tallySVG(tl) {           // B: chalk tally marks on the wall, seen only with the lights on. [Placeholder: the story decides how many]
+    var out = '', x = tl.x, y = tl.y, s = tl.s, k = 0;
+    for (var g = 0; g < tl.groups; g++) { for (var i = 0; i < 4; i++) out += '<line x1="' + (x + i * 9 * s) + '" y1="' + y + '" x2="' + (x + i * 9 * s + 2 * s) + '" y2="' + (y + 34 * s) + '"/>';
+      out += '<line x1="' + (x - 4 * s) + '" y1="' + (y + 26 * s) + '" x2="' + (x + 32 * s) + '" y2="' + (y + 8 * s) + '"/>'; x += 46 * s; if (++k % 3 === 0) { x = tl.x; y += 46 * s; } }
+    return '<g stroke="rgba(245,240,225,.85)" stroke-width="' + (3 * s) + '" stroke-linecap="round">' + out + '</g>';
+  }
+  function starsSVG(st) {           // C: glow-in-the-dark stars stuck on the ceiling, seen only in the dark
+    var out = '';
+    st.forEach(function (p) { var x = p[0], y = p[1], r = p[2], d = '';
+      for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); }
+      out += '<path d="' + d + 'Z"/>'; });
+    return '<g fill="rgba(160,255,200,.35)" transform="translate(0,0)">' + out.replace(/<path d="/g, '<path stroke="rgba(160,255,200,.25)" stroke-width="10" d="') + '</g><g fill="#c8ffdf">' + out + '</g>';
   }
   function printsSVG() {            // B: boot prints, flat on the floor, smaller further back
     var out = '', a = [930, 960], b = [1620, 700], n = 11;
@@ -1616,7 +1711,7 @@ var GMQRooms = (function () {
       S.suitLooked = true; S.pocket.push('card'); save(); drawPocket();
       say('In a pocket you find a key card! You put it in your pocket.');
     }, 1]);
-    if (id === 'duty' && S.lit) b.push(['Look closely', openDuty, 1]);
+    if (id === 'dutyBoard' && S.lit) b.push(['Look closely', openDuty, 1]);
     if (id === 'console' && has('card')) b.push(['Use the key card', function () {
       say(S.lit ? 'Beep. The console says hello. (Launching is not in this test.)' : 'You hold up the key card. Nothing. The console has no power.');
     }, 1]);
