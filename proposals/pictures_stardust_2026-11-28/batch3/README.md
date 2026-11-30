@@ -25,3 +25,23 @@ Still to make (11): R08 lit; R01, R02 and R14 lit with doors open; C4b; C3b, C5,
 | R15x | the Hangar, lit, space doors open | keep; only the space doors changed |
 
 **Still needed:** R08-lit (Gemini says it made it; not sent yet), and full-size downloads of CV7, CV8, R05 dark and lit, R13 dark and lit.
+
+## The full-size re-downloads (Marc, 30 November)
+
+R05-dark, R05-lit, R13-dark, R13-lit: full size, kept; each dark/lit pair lines up at 0 px (the `_small` files are now superseded). CV7 and CV8 full size.
+
+**The cadets checked against C1 (the row of eight, batch 1), left to right:**
+
+| C1 place | Who | File | Note |
+|---|---|---|---|
+| 1 | boy, brown hair | CV1 | matches |
+| 2 | girl, braids | CV2 | matches |
+| 3 | boy, straight black hair | CV8_small only (512 px) | **no full-size sheet yet** |
+| 4 | girl, red hair, freckles | CV3 | file name is 3, C1 place is 4 |
+| 5 | boy, curly brown hair | CV4 | file name is 4, C1 place is 5 (blue gloves, as in C1) |
+| 6 | girl, curly hair | CV6 | matches |
+| 7 | boy, blond | CV7 (new, full size) | matches (orange gloves; C1 has blue-grey) |
+| 8 | girl, hair in two puffs | CV8 (new, full size) | matches |
+| — | boy, brown hair (blond in one view) | CV5 | a near-copy of cadet 1, not in C1 |
+
+So 7 of the 8 C1 cadets have a full-size sheet. Missing: the boy with straight black hair (C1 place 3). CV5 is a spare.
