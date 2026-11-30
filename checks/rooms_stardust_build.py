@@ -181,7 +181,9 @@ EXTRA = {
   'listening': "darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560, near: 320 }],   // under the radio desk",
   'fuel': "darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800, near: 300 }],   // the gap behind the drum rack's railing",
   'sickbay': "darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed",
-  'living': "onlyDark: 'stars', stars: [[380,50,14],[520,95,10],[700,40,12],[880,85,9],[1250,45,13],[1420,90,10],[1600,50,12],[1180,110,8]],\n      glowHoles: [[700,70,240],[1350,70,260]],   // C: glow stars on the ceiling, seen only in the dark",
+  # the glow stars (C, the birthday hunt, link 2): the crew's four names in glow letters, and an arrow of stars from RAVI to his bunk
+  # (the left upper bunk, ravisBunk), so the clue reads in the dark [Source: Scope 5a: "the crew's four names, written in stars ... the stars make an arrow to Ravi's bunk"]
+  'living': "onlyDark: 'stars', stars: [[800,55,13],[742,63,11],[684,74,13],[628,89,11],[576,110,13],[500,178,16],[506,136,12],[513,95,10],[539,163,12],[578,147,10],[1180,95,8],[1560,105,9]],\n      starWords: [['RAVI',800,40,34],['ADA',1260,52,34],['TEO',1430,52,34],['NOK',1610,52,34]],\n      glowHoles: [[630,110,270],[1430,55,280]],   // C: glow stars on the ceiling, seen only in the dark (charged by the main lights first)",
 }
 # where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
 PLACES = {

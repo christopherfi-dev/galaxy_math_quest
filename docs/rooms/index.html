@@ -307,8 +307,9 @@ var GMQRooms = (function () {
       floor: [[430,460],[1560,460],[1650,560],[1800,880],[1300,890],[1300,995],[700,995],[700,890],[200,880],[350,560]],
       blocks: [[[400,450],[620,450],[620,560],[400,560]], [[1330,450],[1590,450],[1590,560],[1330,560]]],
       start: { x: 1000, y: 800, face: 'back' },
-      onlyDark: 'stars', stars: [[380,50,14],[520,95,10],[700,40,12],[880,85,9],[1250,45,13],[1420,90,10],[1600,50,12],[1180,110,8]],
-      glowHoles: [[700,70,240],[1350,70,260]],   // C: glow stars on the ceiling, seen only in the dark
+      onlyDark: 'stars', stars: [[800,55,13],[742,63,11],[684,74,13],[628,89,11],[576,110,13],[500,178,16],[506,136,12],[513,95,10],[539,163,12],[578,147,10],[1180,95,8],[1560,105,9]],
+      starWords: [['RAVI',800,40,34],['ADA',1260,52,34],['TEO',1430,52,34],['NOK',1610,52,34]],
+      glowHoles: [[630,110,270],[1430,55,280]],   // C: glow stars on the ceiling, seen only in the dark (charged by the main lights first)
       places: { chiefLocker: { img: 'c3_padlock', x: 875, y: 330, h: 28 }, underBunk: { img: 'tin', x: 520, y: 555, h: 45 }, ravisBunk: { img: 'c8_map_left', x: 505, y: 335, h: 70 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'chiefLocker', box: [835,200,915,450], stand: [870,510], face: 'back' },
@@ -1205,7 +1206,7 @@ var GMQRooms = (function () {
     });
     if (R.onlyLit === 'tracks') el.appendChild(svgLayer('onlyLit', tracksSVG()));
     if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
-    if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars)));
+    if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars, R.starWords)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
     if (R.darkPatches) el._patches = R.darkPatches.map(function (P) { var d = darkPatch(P); el.appendChild(d);
       var xs = P.poly.map(function (q) { return q[0]; }), ys = P.poly.map(function (q) { return q[1]; });
@@ -1480,12 +1481,13 @@ var GMQRooms = (function () {
       out += '<line x1="' + (x - 4 * s) + '" y1="' + (y + 26 * s) + '" x2="' + (x + 32 * s) + '" y2="' + (y + 8 * s) + '"/>'; x += 46 * s; if (++k % 3 === 0) { x = tl.x; y += 46 * s; } }
     return '<g stroke="rgba(245,240,225,.85)" stroke-width="' + (3 * s) + '" stroke-linecap="round">' + out + '</g>';
   }
-  function starsSVG(st) {           // C: glow-in-the-dark stars stuck on the ceiling, seen only in the dark
+  function starsSVG(st, words) {    // C: glow-in-the-dark stars stuck on the ceiling, seen only in the dark; words: glow letters [text, x, y of the baseline, size]
     var out = '';
+    (words || []).forEach(function (w) { out += '<text x="' + w[1] + '" y="' + w[2] + '" font-size="' + w[3] + '" font-family="Chakra Petch, Arial Rounded MT Bold, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="3">' + w[0] + '</text>'; });
     st.forEach(function (p) { var x = p[0], y = p[1], r = p[2], d = '';
       for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); }
       out += '<path d="' + d + 'Z"/>'; });
-    return '<g fill="rgba(160,255,200,.35)" transform="translate(0,0)">' + out.replace(/<path d="/g, '<path stroke="rgba(160,255,200,.25)" stroke-width="10" d="') + '</g><g fill="#c8ffdf">' + out + '</g>';
+    return '<g fill="rgba(160,255,200,.35)" transform="translate(0,0)">' + out.replace(/<(path|text) /g, '<$1 stroke="rgba(160,255,200,.25)" stroke-width="10" ') + '</g><g fill="#c8ffdf">' + out + '</g>';
   }
   function printsSVG() {            // B: boot prints, flat on the floor, smaller further back
     var out = '', a = [930, 960], b = [1620, 700], n = 11;
