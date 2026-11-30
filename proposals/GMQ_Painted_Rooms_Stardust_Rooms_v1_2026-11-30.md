@@ -135,3 +135,32 @@ Everything is **[Proposal]** unless it says [Source]. The board is the story not
 **R08 lit:** made by the game's own lighting from R08-dark (`r08_lit_*`): brighter, cooler, the lamps glowing. It is drawn once, as a picture, so it costs nothing on an iPad. If Marc's redo comes and lines up, it replaces this.
 
 **Cadets 1 to 8, four views each** ([name, width / height]): see the builder's message. Cadet 2's front and back are 5% shorter than its side views, as drawn; the game scales each view to the cadet's height.
+
+## 6. Additions for the builder (30 November, evening)
+
+The names stay as in 9a743e7. The builder merged them into the game, so **nothing is renamed again**. Everything here is an addition or a fixed box.
+
+**The HOST hook.** The builder's patch (the `PATCH` string in its `checks/tally_rooms_sync.py`) is now pasted into the test page as it is. The piece is byte-for-byte the game's copy. Without `window.GMQ_ROOMS_HOST` the test page runs as before.
+
+**Dark patches** [the builder's ask; Proposal for the look]. A `darkPatches` list on a room: soft darkness that stays when the lights are on. There are three, one for each dark gap:
+
+| Room | Patch (= the spot it lies on) | Where |
+|---|---|---|
+| Listening Room | `underDesk` | the knee space under the radio desk |
+| Fuel Store | `drumGap` | behind the drum rack's railing |
+| Sick Bay | `underBed` | under the bed |
+
+- Each patch has a depth (`z`). A thing or cadet standing further forward is drawn over it.
+- The game can hide one patch (a torch): each is drawn as `.darkPatch[data-patch=<id>]`.
+
+**The open switch for each room.** A room's `open` picture now swaps in with the state flag named in `openWith`. The default is `doorsOpen`. The Hangar has `openWith: 'launched'`, so its space doors stay shut until `S.launched` is set at launch. The test page has a "Space doors (launch)" switch.
+
+**Boxes fixed after measuring again** (same ids):
+- Living Quarters `switch`: [60,610,160,720]. The light switch is the panel low on the left wall. My first box was a shelf.
+- Listening Room `underDesk`: [930,490,1080,560]. It is under the desk now, not the floor in front of it.
+- Fuel Store `drumGap`: [1460,690,1620,830], and Mop's place moves to (1540, 805). At (1620, 830) Mop stood on the big pipe's foot, in front of the pipe.
+
+**Cut-out places, checked on the pictures:**
+- The Chief at (1460, 705) stands on the blankets. Fine.
+- The first-aid kit at (690, 320) sits on the cupboard's bottom shelf. It is the right size for a real kit, but small on screen. **Proposal:** use h 80 if children miss it.
+- The Sick Bay's `nook` is a small nook in the left wall. It is not under the bed; that spot is `underBed`. The stick in the nook was only a place I suggested, and the story keeps the stick in Nok's locker. So the nook's place is gone. Ravi's notebook now lies under the bed (`underBed`, at 505, 765), inside the dark patch. The nook stays an empty nook.
