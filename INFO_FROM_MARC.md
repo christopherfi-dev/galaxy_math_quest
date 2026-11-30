@@ -1254,3 +1254,4 @@ These are Marc's words, tidied. They are not on the form above.
   - Every flag or flag-like patch is covered by the station badge; cadet 5's blue panels are part of its suit.
   - R05 and R13 are now full size, and line up at 0 px.
   - Still to come: cadet 3 (straight black hair) at full size, CW1-B, R08-lit.
+- **Stardust, the last three (Marc, 2026-11-30):** CV3 (cadet 3, full size) and CW1-B (cadet 1 walking away; passes the walk check) kept. **R08-lit does not line up with R08-dark** (another camera and layout): one redo with only R08-dark attached; fallback, the game lights the dark picture itself. With that, every Stardust picture is made.

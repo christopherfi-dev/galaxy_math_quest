@@ -45,3 +45,11 @@ R05-dark, R05-lit, R13-dark, R13-lit: full size, kept; each dark/lit pair lines 
 | — | boy, brown hair (blond in one view) | CV5 | a near-copy of cadet 1, not in C1 |
 
 So 7 of the 8 C1 cadets have a full-size sheet. Missing: the boy with straight black hair (C1 place 3). CV5 is a spare.
+
+## The last three (Marc, 30 November)
+
+| File | Verdict (main thread) |
+|---|---|
+| CV3 | **keep**: C1 place 3 (the boy with straight black hair), four views, full size. All 8 cadets now have full-size sheets. |
+| CW1-B | **keep**: cadet 1 walking away; passes `rooms_walkcycle_measure.py` (feet within 6 px, helmets 419, legs differ 0.20-0.32). |
+| R08-lit | **does not match R08-dark**: a new room from another camera (the door further in, the engine smaller and further back, the right wall's pipes and vent gone, low walls added at the front). A lit copy must line up with its dark copy. Redo once with only R08-dark attached; fallback: the game lights R08-dark itself. |
