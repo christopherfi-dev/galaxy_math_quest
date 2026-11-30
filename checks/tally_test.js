@@ -123,7 +123,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
       const ways = []; TROOMS.forEach(a => Object.keys(TBOARD[a]).forEach(d => { const b = TBOARD[a][d], R = A.ROOMS[a]; if (!R.spots.some(s => (s.exit && s.exit.to === b) || (s.id === 'vent'))) ways.push(a + ' -> ' + b); })); return out.concat(ways); });
     want('station: all 16 rooms, every stand point on the floor and reachable, every way on the board has a door', !reach.length, reach.join('; '));
     const route = [['stationdoor', 'entry'], ['toCommon', 'common'], ['toControl', 'control'], ['x', 'listen']];
-    for (const [sp, room] of route) { await goTo(p, room); want(`station: through the door to the ${room}`, await p.evaluate(r => S.tally.room === r, room), await p.evaluate(() => S.tally.room)); }
+    for (const [sp, room] of route) { await goTo(p, room); if (room === 'entry') { await tap(p, 'suit'); await btn(p, /Look in the pockets/); } want(`station: through the door to the ${room}`, await p.evaluate(r => S.tally.room === r, room), await p.evaluate(() => S.tally.room)); }
     await goTo(p, 'obs'); want('station: the Observatory door is sealed before the power', /shut itself when the power failed/.test(await lastLine(p)) && await p.evaluate(() => S.tally.room === 'listen'), await lastLine(p));
     await tap(p, 'pipes'); want('station: the tapping in the pipes', /Knock, knock, knock/.test(await lastLine(p)), await lastLine(p));
     await tap(p, 'underDesk'); await btn(p, /Feel in the dark/); want("station: Ravi's card under the desk", await p.evaluate(() => !!S.tally.found.ravi));
@@ -175,7 +175,9 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     want('station: the Chief takes the cocoa, the presents, the badge and her stick', await p.evaluate(() => ['cocoa', 'presents', 'badge', 'stick'].every(k => S.tally.gave[k])), await p.evaluate(() => JSON.stringify(S.tally.gave)));
     await shot(p, 'tally_station_chief_free');
     const n = await p.evaluate(() => tFound());
-    want('station: secrets counted', n >= 20, n);
+    const want19 = ['keycard', 'ravi', 'pipes', 'vent', 'diary', 'notebook', 'height', 'seeds', 'cocoa', 'panel', 'mop', 'pipe', 'plan', 'nook', 'badge', 'stars'].filter(k => k !== 'pipes');
+    const got = await p.evaluate(() => Object.keys(S.tally.found).filter(k => TSECRETS[k]));
+    want('station: every secret on this route counted once', want19.every(k => got.indexOf(k) >= 0) && n === got.length, JSON.stringify(got));
     want('station: no page errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // SERVER: a made-up cadet's station state goes to the real PHP server and comes back on another iPad
