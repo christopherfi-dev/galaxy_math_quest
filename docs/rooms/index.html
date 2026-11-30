@@ -258,7 +258,7 @@ var GMQRooms = (function () {
       ],
       life: { sky: [30, 200], clouds: [[150, 90, 300], [1250, 70, 260]], leafTrees: [] },
       dress: [['pinkbush', 60, 640], ['twisted', 1940, 560, 1], ['rocks', 1600, 1000]],
-      props: [{ id: 'cougar', img: 'kx2_sit', x: 1590, y: 668, cm: 105, r: 400 / 600, stand: [1600, 840], face: 'back' }]   // KX2: the Clockwork Cougar on Cougar Rock, still as a statue
+      props: [{ id: 'cougar', img: 'kx2_sit', x: 1590, y: 668, cm: 105, r: 400 / 600, stand: [1380, 830], face: 'right' }]   // KX2: the Clockwork Cougar on Cougar Rock; the cadet stands beside it, not in front; still as a statue
     },
     pool: {  // Chronosia, KD1 (Marc's batch 3): the near bank; the bridge lands at the back; the still pool on the left. West of the Landing Field.
       world: 'chrono', name: 'The Still Pool', dark: 'kd1', lit: null, big: 2360,
@@ -372,7 +372,7 @@ var GMQRooms = (function () {
         { id: 'skyC', box: [0,0,2000,380], stand: [1000,760], face: 'back' }
       ],
       life: { sky: [40, 300], clouds: [[300, 90, 240], [1350, 70, 280]], leafTrees: [] },
-      props: [{ id: 'cat', img: 'kx4_cat_sleep', tapImg: 'kx4_cat_yawn', x: 300, y: 936, cm: 30, r: 600 / 352, flip: true, stand: [420, 960], face: 'left' }],   // KX4: asleep on the step; yawns when tapped
+      props: [{ id: 'cat', img: 'kx4_cat_sleep', tapImg: 'kx4_cat_yawn', x: 300, y: 936, cm: 36, r: 600 / 352, flip: true, stand: [420, 960], face: 'left' }],   // KX4: asleep on the step; yawns when tapped
       dress: []   // Tick Lane has its own trees (the fresh frame); a piece at its corners hid the cadet walking in
     },
     square: {  // Chronosia, KB2 (Marc's redo of CT2): the low walls are gone; wide cobbled paths run off both side edges
@@ -821,7 +821,7 @@ var GMQRooms = (function () {
     im.style.cssText = 'display:block;width:100%;height:100%'; d.appendChild(im); d._im = im; return d; }
   function buildLife(el, L) {
     var out = { clouds: [], leaves: [], bird: null, fish: null };
-    L.clouds.forEach(function (k, i) { var w = k[2], src = i % 2 ? 'kx3_cloud_b' : 'kx3_cloud_a', r = i % 2 ? 279 / 450 : 266 / 451;
+    L.clouds.forEach(function (k, i) { var w = k[2] * 0.72, src = i % 2 ? 'kx3_cloud_b' : 'kx3_cloud_a', r = i % 2 ? 279 / 450 : 266 / 451;
       out.clouds.push({ d: lifeImg(el, src, w, w * r), x: k[0], y: k[1], w: w, v: 7 + i * 2 }); });
     L.leafTrees.forEach(function (t, k) { for (var i = 0; i < 2; i++) out.leaves.push({ d: lifeImg(el, (i + k) % 2 ? 'kx3_leaf_green' : 'kx3_leaf_gold', 26, 30), tree: t, t: i * 0.5 + k * 0.25 }); });
     out.bird = { d: lifeImg(el, 'kx3_bird_up', 64, 60), on: false, next: 3, f: 0 }; out.bird.d.style.display = 'none';

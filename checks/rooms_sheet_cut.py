@@ -20,6 +20,7 @@ SHEETS = {   # names in reading order: row by row, left to right
   'KX4': ['cat_sleep', 'cat_yawn', 'digger_peek', 'digger_sit'],
   'KX5': ['key', 'tin', 'bottle', 'lantern_broken', 'lantern_lit', 'glowstone', 'spring', 'fruit', 'warmstone', 'bread'],
   'KX6': ['boat', 'map'],
+  'KX7': ['rope_coiled', 'rope_thrown', 'capsule', 'pendulum'],
   'KQ3': ['runner_peach', 'runner_rose', 'runner_lilac', 'runner_blue', 'runner_mint', 'runner_gold', 'runner_coral', 'runner_teal', 'climber'],
   'KQ4': ['family', 'baker', 'child_wave', 'child_green', 'child_points', 'child_pink'],
 }
