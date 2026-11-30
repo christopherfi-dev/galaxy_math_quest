@@ -176,10 +176,11 @@ room('food', 'R14', 'Food Storage', True, True,
 EXTRA = {
   'engine': "onlyLit: 'tally', tally: { x: 520, y: 275, s: 1.15, groups: 6 },   // B: chalk tally marks (a placeholder count: the story's)",
   # dark patches [the builder's ask]: soft darkness the lights never reach (the three dark gaps). id = the spot it hides; a = how dark;
-  # z = its depth (things standing further forward than z are drawn over it). The game can hide one (a torch): [data-patch=id].
-  'listening': "darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560 }],   // under the radio desk",
-  'fuel': "darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800 }],   // the gap behind the drum rack's railing",
-  'sickbay': "darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792 }],   // under the bed",
+  # z = its depth (things standing further forward than z are drawn over it); near = it fades as the cadet comes within that distance
+  # (to 0.15 at 0.6 of it: the story's "walk close to see in"). The game can still hide one (a torch): [data-patch=id].
+  'listening': "darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560, near: 320 }],   // under the radio desk",
+  'fuel': "darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800, near: 300 }],   // the gap behind the drum rack's railing",
+  'sickbay': "darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed",
   'living': "onlyDark: 'stars', stars: [[380,50,14],[520,95,10],[700,40,12],[880,85,9],[1250,45,13],[1420,90,10],[1600,50,12],[1180,110,8]],\n      glowHoles: [[700,70,240],[1350,70,260]],   // C: glow stars on the ceiling, seen only in the dark",
 }
 # where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
@@ -189,8 +190,8 @@ PLACES = {
   'power':       {'spareBox': ('c3_spare_parts', 1220, 790, 70)},
   'greenhouse':  {'bed1': ('c5_dry_a', 550, 450, 130), 'bed2': ('c5_dry_corn', 1000, 440, 170), 'bed3': ('c5_dry_b', 1440, 450, 130),
                   'emptyBed': ('c5_sprout', 330, 650, 40), 'can': ('c3_watering_can', 1480, 670, 75)},
-  'living':      {'chiefLocker': ('c3_padlock', 875, 330, 28), 'underBunk': ('tin', 520, 555, 45)},
-  'galley':      {'cup': ('c3_mug', 1365, 600, 32), 'tinShelf': ('c3b_cocoa', 560, 210, 40)},
+  'living':      {'chiefLocker': ('c3_padlock', 875, 330, 28), 'underBunk': ('tin', 520, 555, 45), 'ravisBunk': ('c8_map_left', 505, 335, 70)},   # half the star map, from under Ravi's mattress
+  'galley':      {'cup': ('c3_mug', 1365, 600, 32), 'tinShelf': ('c3b_cocoa', 560, 210, 40), 'wallPanel': ('c8_map_right', 1505, 445, 85)},   # the other half, behind the loose panel
   'fuel':        {'drumGap': ('robot', 1540, 805, 150)},
   'sickbay':     {'cupboard': ('c3b_firstaid', 700, 300, 60), 'underBed': ('c3b_notebook', 505, 765, 40)},   # Ravi's notebook in the dark under the bed; the stick is in Nok's locker (the story)
   'food':        {'clipboard': ('c3_clipboard', 1197, 350, 55), 'behindCrates': ('c3_seed_packet', 1520, 545, 48)},

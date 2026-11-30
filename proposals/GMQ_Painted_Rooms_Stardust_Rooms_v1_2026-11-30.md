@@ -152,6 +152,7 @@ The names stay as in 9a743e7. The builder merged them into the game, so **nothin
 
 - Each patch has a depth (`z`). A thing or cadet standing further forward is drawn over it.
 - The game can hide one patch (a torch): each is drawn as `.darkPatch[data-patch=<id>]`.
+- **Walk close to see in** [Source: Scope 5b, "the cadet must still walk close to see in"]: each patch has a `near` distance. It fades as the cadet comes within it, down to 0.15 darkness at 0.6 of it, and comes back as the cadet leaves. The values are 320 under the desk, 300 for the drums and 300 under the bed. Each is fully dark from the room's way in and nearly clear at the spot's stand point (checked in `rooms_stardust_walk_test.js`).
 
 **The open switch for each room.** A room's `open` picture now swaps in with the state flag named in `openWith`. The default is `doorsOpen`. The Hangar has `openWith: 'launched'`, so its space doors stay shut until `S.launched` is set at launch. The test page has a "Space doors (launch)" switch.
 
