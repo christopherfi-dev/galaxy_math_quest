@@ -1235,3 +1235,9 @@ These are Marc's words, tidied. They are not on the form above.
   - CV1's cut-out now has a hip and a knee on each leg. From the front and back, one leg lifts and bends while the other stands, with no rocking, and the gloves stay with the body. From the side, the legs swing in opposite phase, each knee bending in turn, with no lean.
   - Said plainly: from the side the two legs are drawn as one, so the far leg is a darker copy, and a doubled boot shows at full swing. CW1-R (box A with CV1) is the real fix, and its three steps are written down.
   - Strip: `cadet_legs_before_after.webp`. Note: `GMQ_Painted_Rooms_Cadet_Light_v1_2026-11-30.md`, section 7.
+- **Marc's notes from the Stardust test page, 30 November (painted rooms thread).** Note: `proposals/GMQ_Painted_Rooms_Doors_Book_v1_2026-11-30.md`.
+  - **The default cadet:** drawn steps, with the first test cadet in all four views, so it is one child from every side. CV1 waits for CW1-R.
+  - **Front and back:** the lifted leg bends at the knee, the arms swing opposite, a small sway, no squash.
+  - **Doors:** the Docking Bay's door slides open as the cadet leaves and shut behind on the way back. It is the only sliding door on the page; the others are open arches or sealed.
+  - **The book:** its words lie on the tilted page in a handwritten font, and open flat when they would be too small (iPad upright, phone).
+  - The bottom bar is not changed.

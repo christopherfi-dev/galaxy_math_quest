@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Painted Rooms Test</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Chakra+Petch:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Chakra+Petch:wght@500;700&family=Patrick+Hand&display=swap">
 <style>
 :root {
   --bg: #0b1422; --panel: #132035; --ink: #e8eef8; --muted: #a9b9d0; --line: #33476a;
@@ -33,7 +33,9 @@ body { display: flex; flex-direction: column; overflow: hidden; -webkit-tap-high
 /* the cadet, alive [Proposal, 30 November]: one cut-out cut by the game into a body and two legs (clip-path), moved by transform only */
 .spr .cad { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: filter 1.4s ease; transform-origin: 50% 100%; }
 .spr .cad img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: none; }
-.spr .cad .body { clip-path: polygon(0 0, 100% 0, 100% 80%, 81% 80%, 81% 68%, 19% 68%, 19% 80%, 0 80%); }   /* the gloves stay with the body */
+.spr .cad .body { clip-path: polygon(0 0, 100% 0, 100% 39%, 79% 37%, 79% 68%, 21% 68%, 21% 37%, 0 39%); }   /* front/back: the arms and legs are cut away */
+.spr .cad .armL { clip-path: polygon(0 39%, 21% 37%, 22% 68%, 21% 82%, 0 82%); transform-origin: 17% 39%; }
+.spr .cad .armR { clip-path: polygon(79% 37%, 100% 39%, 100% 82%, 79% 82%, 78% 68%); transform-origin: 83% 39%; }
 .spr .cad .bodyS { clip-path: inset(0 0 31% 0); }
 /* each leg: a hip joint (the whole leg) holding the thigh and a knee joint (the shin): [Proposal, 30 November; Marc: "individual legs bent at the knee"] */
 .spr .cad .leg, .spr .cad .knee { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
@@ -57,9 +59,21 @@ body { display: flex; flex-direction: column; overflow: hidden; -webkit-tap-high
 #close { position: absolute; left: 0; top: 0; width: 2000px; height: 1000px; display: none; align-items: center; justify-content: center;
   background: rgba(5,10,18,.72); }
 #close.show { display: flex; }
-#bookbox { position: relative; width: 1040px; height: 862px; display: none; }
+#bookbox { position: relative; width: 1400px; height: 916px; display: none; }   /* the book picture is 700 x 458: drawn at twice its size, not stretched */
 #bookbox img { width: 100%; height: 100%; }
-#bookbox .page { position: absolute; font: 400 40px/1.35 var(--body); color: #3a2a18; }
+#bookbox .page { position: absolute; left: 0; top: 0; width: 300px; transform-origin: 0 0; font: 400 34px/1.3 'Patrick Hand', var(--body); color: #4a3420; text-shadow: 0 0 1px rgba(74,52,32,.35); }
+#bookbox .page b { font-weight: 400; font-size: 1.2em; }
+#bookbox.flat { width: 1200px; height: 860px; border-radius: 24px; background: #f6ecd2; box-shadow: inset 0 0 0 10px #c9b48a, 0 20px 60px rgba(0,0,0,.5); }
+#bookbox.flat img { display: none; }
+#bookbox.flat .page { position: absolute; transform: none !important; font-size: 64px; width: 500px; }
+/* doors that slide: two panels cut from the painted door, clipped to its opening [Proposal, 30 November] */
+.door { position: absolute; overflow: hidden; pointer-events: none; }
+.door .beyond { position: absolute; inset: 0; background: linear-gradient(#0d1520, #1d2b3c 70%, #3a4b60); }
+.door .leaf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.4,.1,.3,1); }
+.door .leaf img { position: absolute; width: 2000px; height: 1125px; }
+.door .leaf img.dl { opacity: 0; transition: opacity 1.4s ease; } .room.on .door .leaf img.dl { opacity: 1; }
+.door.instant .leaf { transition: none; }
+@media (prefers-reduced-motion: reduce) { .door .leaf { transition: none; } }
 #gauge { display: none; width: 900px; height: 600px; border-radius: 40px; background: #3e4b5a; border: 10px solid #222c38;
   box-shadow: inset 0 0 0 6px #586779, 0 20px 60px rgba(0,0,0,.6); position: relative; }
 #gauge .scr { position: absolute; left: 90px; top: 80px; right: 90px; height: 330px; border-radius: 24px; background: #0b2233;
@@ -128,7 +142,7 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
     <div id="tests"><h3>TEST SWITCHES: THE DARK (Marc chose A1 + B + C)</h3>
       <div class="row">Darkness: <button data-a="painted">A0 as painted</button><button data-a="a1">A1 darker (chosen)</button><button data-a="a2">A2 darkest</button></div>
       <div class="row"><button data-t="showB">B: seen only in the light</button><button data-t="showC">C: seen only in the dark</button></div>
-      <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button><button id="openBtn">Doors open (lit): off</button></div>
+      <div class="row"><button id="lightsBtn">Lights on/off (anywhere)</button><button id="openBtn">Doors open (lit): off</button><button id="soundBtn">Sound: off</button></div>
     </div>
     <div id="dressTests" style="display:none"><h3>TEST SWITCHES: KX8, TREES AND ROCKS (from Marc's sheet)</h3>
       <div class="row"><button id="dressBtn" class="on">Trees and rocks: on</button><button id="swayBtn" class="on">Swaying: on</button></div>
@@ -155,6 +169,7 @@ var GMQRooms = (function () {
   // ---------- the rooms: walk maps in the picture's own units (2000 x 1125) ----------
   var ROOMS = {
     docking: {
+      doors: { station: { box: [865, 145, 1139, 425], seam: [[1000,145],[1000,200],[975,225],[975,315],[1000,340],[1000,425]], arriveAt: [1020, 450] } },   // the sliding door at the back (measured on the lit picture)
       name: 'Docking Bay', dark: 'docking_dark', lit: 'docking_lit', open: 'docking_open', big: 2360,   // open: D3x, the cargo door open (lit)
       depth: { yBack: 430, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
@@ -165,7 +180,7 @@ var GMQRooms = (function () {
       ],
       start: { x: 1000, y: 760, face: 'front' },
       spots: [
-        { id: 'stationdoor', box: [860,120,1180,425], stand: [1020,470], face: 'back', exit: { to: 'entry', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,800] } },
+        { id: 'stationdoor', box: [860,120,1180,425], stand: [1020,470], face: 'back', door: 'station', exit: { to: 'entry', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,800] } },
         { id: 'switch', box: [1180,250,1225,335], stand: [1200,465], face: 'back' },
         { id: 'cargo', box: [120,230,410,850], stand: [380,700], face: 'left' },
         { id: 'toHangar', box: [1590,240,1870,860], stand: [1730,760], face: 'right', exit: { to: 'hangar', dx: 1, dy: 0, enter: [290,770], walkIn: [480,800] } },
@@ -703,7 +718,8 @@ var GMQRooms = (function () {
       c._rig = [c._legK, c._body, c._legF];
     } else {      // from the front and back: a left leg and a right leg, each cut at the hip and the knee
       c._legL = leg('legL'); c._legR = leg('legR'); c.appendChild(c._legL); c.appendChild(c._legR); c._body = pic('body'); c.appendChild(c._body);
-      c._rig = [c._legL, c._legR, c._body];
+      c._armL = pic('armL'); c._armR = pic('armR'); c.appendChild(c._armL); c.appendChild(c._armR);   // the arms swing opposite the legs
+      c._rig = [c._legL, c._legR, c._body, c._armL, c._armR];
     }
     if (side) c._rig.forEach(function (e) { e.style.display = 'none'; });   // the drawn steps are the default for the old cadet; the rig is the fallback
     d.appendChild(c); d._img = c; d._cad = c; d._side = side; d._ratio = ratio;
@@ -739,6 +755,7 @@ var GMQRooms = (function () {
       var br = (plain || walking) ? 0 : Math.sin(t * 1.8) * 0.006;     // breathing: about one breath in 3.5 seconds
       c.style.transform = br ? 'scaleY(' + (1 + br).toFixed(4) + ')' : '';
       legs.forEach(function (L) { L.style.transform = ''; L._knee.style.transform = ''; });
+      if (c._armL) { c._armL.style.transform = ''; c._armR.style.transform = ''; }
       return;
     }
     // walking: the two legs in opposite phase. phase counts steps; one full swing of a leg is two steps.
@@ -748,13 +765,16 @@ var GMQRooms = (function () {
       c._legF.style.transform = 'rotate(' + (fwd * A * sw).toFixed(2) + 'deg)';  c._legF._knee.style.transform = 'rotate(' + (-fwd * K * Math.max(0, sp)).toFixed(2) + 'deg)';
       c._legK.style.transform = 'rotate(' + (-fwd * A * sw).toFixed(2) + 'deg)'; c._legK._knee.style.transform = 'rotate(' + (-fwd * K * Math.max(0, -sp)).toFixed(2) + 'deg)';
       c.style.transform = '';                                                    // no lean, no wave: only the steps' small bob
-    } else {         // from the front or back: the swinging leg lifts and its shin shortens (the knee bends towards you); the other stands straight
-      var lift2 = h * 0.03;
-      [[c._legL, Math.max(0, sw)], [c._legR, Math.max(0, -sw)]].forEach(function (q) {
+    } else {         // from the front or back: the swinging leg lifts with its knee bent (the thigh rises, the shin shortens and tucks in); the other stays planted
+      var lift2 = h * 0.04;
+      [[c._legL, Math.max(0, sw), 1], [c._legR, Math.max(0, -sw), -1]].forEach(function (q) {
         q[0].style.transform = 'translateY(' + (-q[1] * lift2).toFixed(1) + 'px)';
-        q[0]._knee.style.transform = 'scaleY(' + (1 - 0.22 * q[1]).toFixed(3) + ')';
+        q[0]._knee.style.transform = 'translateX(' + (q[2] * q[1] * h * 0.006).toFixed(1) + 'px) scaleY(' + (1 - 0.3 * q[1]).toFixed(3) + ')';   // the shin shortens and tucks under the knee
       });
-      c.style.transform = 'translateX(' + (sw * h * 0.006).toFixed(1) + 'px)';   // a very small shift onto the standing leg; no rocking
+      // the arms: the arm opposite the lifted leg swings forward (its hand rises a little and turns out); the other swings back
+      c._armL.style.transform = 'translateY(' + (sw * h * 0.008).toFixed(1) + 'px) rotate(' + (-sw * 4).toFixed(2) + 'deg)';
+      c._armR.style.transform = 'translateY(' + (-sw * h * 0.008).toFixed(1) + 'px) rotate(' + (-sw * 4).toFixed(2) + 'deg)';
+      c.style.transform = 'translateX(' + (sw * h * 0.01).toFixed(1) + 'px)';   // a small sway onto the planted leg; no rocking, no squash
     }
   }
   function puff(R, x, y, h) {
@@ -794,6 +814,18 @@ var GMQRooms = (function () {
     a.addEventListener('load', function () { el._sampDark = takeSample(a); relightStatic(id); });
     if (R.lit) { var b = document.createElement('img'); b.className = 'bg lit'; b.alt = ''; b.src = bgSrc(litPic(R), R.big); el.appendChild(b);
       b.addEventListener('load', function () { el._sampLit = takeSample(b); }); }
+    if (R.doors) { el._doors = {}; Object.keys(R.doors).forEach(function (k) {
+      var D = R.doors[k], b = D.box, w = b[2] - b[0], h = b[3] - b[1], d = document.createElement('div'); d.className = 'door';
+      d.style.cssText = 'left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + w + 'px;height:' + h + 'px;z-index:' + (b[3] - 2);
+      d.innerHTML = '<div class="beyond"></div>';
+      var seam = D.seam.map(function (q) { return [(q[0] - b[0]), (q[1] - b[1])]; });
+      var poly = function (side) { var pts = side < 0 ? [[0, 0]].concat(seam).concat([[0, h]]) : [[w, 0]].concat(seam).concat([[w, h]]);
+        return 'polygon(' + pts.map(function (q) { return q[0] + 'px ' + q[1] + 'px'; }).join(',') + ')'; };
+      d._leaves = [-1, 1].map(function (side) { var L = document.createElement('div'); L.className = 'leaf'; L.style.clipPath = poly(side);
+        [[dayPic(R), ''], [R.lit, 'dl']].forEach(function (q) { if (!q[0]) return; var im = document.createElement('img'); im.alt = ''; im.className = q[1]; im.src = bgSrc(q[0], R.big); im.style.left = (-b[0]) + 'px'; im.style.top = (-b[1]) + 'px'; L.appendChild(im); });
+        L._side = side; d.appendChild(L); return L; });
+      d._w = w; d.style.visibility = 'hidden'; el.appendChild(d); el._doors[k] = d;   // hidden while shut: the painted door shows
+    }); }
     if (R.fronts) R.fronts.forEach(function (f) {   // the painted object again, clipped to its shape, drawn over the cadet when it stands behind
       var d = document.createElement('div'); d.className = 'front';
       d.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + f.base + ';clip-path:polygon(' + f.poly.map(function (q) { return q[0] + 'px ' + q[1] + 'px'; }).join(',') + ')';
@@ -1037,6 +1069,29 @@ var GMQRooms = (function () {
     });
   }
 
+
+  // ---------- sliding doors [Proposal, 30 November; Marc: "show it sliding open and closed whenever the student leaves or comes back"] ----------
+  function doorSet(roomId, key, open, instant) {
+    var el = rooms[roomId], d = el && el._doors && el._doors[key]; if (!d) return 0;
+    var still = instant || ALIVE.reduce;
+    d.classList.toggle('instant', !!still); d.style.visibility = 'visible';
+    d._leaves.forEach(function (L) { L.style.transform = open ? 'translateX(' + (L._side * d._w * 0.52) + 'px)' : ''; });
+    clearTimeout(d._t); if (!open) d._t = setTimeout(function () { d.style.visibility = 'hidden'; }, still ? 0 : 480);
+    if (!still && S.sound) doorSound();
+    return still ? 0 : 460;
+  }
+  var audioCtx = null;
+  function doorSound() {   // a short soft "shhk": filtered noise, 0.3 seconds, only if sound is on
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); var n = audioCtx.sampleRate * 0.3, buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate), ch = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n) * 0.25;
+      var src = audioCtx.createBufferSource(), f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; src.buffer = buf; src.connect(f); f.connect(audioCtx.destination); src.start(); } catch (e) {}
+  }
+  function arrivalDoor(roomId, at) {   // the door the cadet comes in by, if any
+    var R = ROOMS[roomId]; if (!R.doors) return null;
+    var k = Object.keys(R.doors).filter(function (k) { var a = R.doors[k].arriveAt; return a && Math.hypot(a[0] - at[0], a[1] - at[1]) < 90; })[0];
+    return k || null;
+  }
+
   // ---------- the dark: three options to compare (all [Proposal]) ----------
   function svgLayer(cls, inner) {
     var d = document.createElement('div'); d.className = cls;
@@ -1234,7 +1289,9 @@ var GMQRooms = (function () {
       var sp = spots[i];
       if (sp.when && !sp.when(S)) continue;
       if (inBox(x, y, sp.box)) {
-        walkTo(sp.stand[0], sp.stand[1], function () { S.face = sp.face; if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); });
+        walkTo(sp.stand[0], sp.stand[1], function () { S.face = sp.face;
+          if (sp.exit && sp.door) { busy = true; var wait = doorSet(S.room, sp.door, true); setTimeout(function () { busy = false; goThrough(sp.exit, sp.door); }, wait + 120); }
+          else if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); });
         return;
       }
     }
@@ -1306,12 +1363,32 @@ var GMQRooms = (function () {
   }
 
   // ---------- close-ups: the picture shows what the child is looking at ----------
+  // ---------- words on a page: a 4-corner mapping (homography) from a flat text box onto the drawn page [Proposal, 30 November] ----------
+  // Marc: the words sat flat over a tilted page. Each page's text area was measured on book.png (700 x 458) as 4 corners. If the words
+  // would be smaller than 13 screen pixels once fitted, the page opens flat instead, big (as the great clock does).
+  var BOOK_PAGES = { L: [[112, 130], [282, 96], [366, 284], [200, 318]], R: [[354, 60], [490, 34], [576, 226], [430, 260]] };
+  function homography(w, h, q) {   // CSS matrix3d taking (0,0),(w,0),(w,h),(0,h) to the quad q
+    var x0 = q[0][0], y0 = q[0][1], x1 = q[1][0], y1 = q[1][1], x2 = q[2][0], y2 = q[2][1], x3 = q[3][0], y3 = q[3][1];
+    var dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+    var g = (dx3 * dy2 - dx2 * dy3) / den, hh = (dx1 * dy3 - dx3 * dy1) / den;
+    var a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, c = x0, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3, f = y0;
+    a /= w; d /= w; g /= w; b /= h; e /= h; hh /= h;
+    return 'matrix3d(' + [a, d, 0, g, b, e, 0, hh, 0, 0, 1, 0, c, f, 0, 1].map(function (v) { return +v.toFixed(6); }).join(',') + ')';
+  }
+  function pageFit(el, quad, k) {
+    var W0 = 300, H0 = 300, q = quad.map(function (p) { return [p[0] * k, p[1] * k]; });
+    el.style.cssText = 'width:' + W0 + 'px;height:' + H0 + 'px;transform:' + homography(W0, H0, q);
+    var top = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), left = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]);
+    return Math.min(top / W0, left / H0);   // the smallest scale the words get
+  }
   function openBook() {
-    var bb = els.bookbox; bb.querySelector('img').src = sprSrc('book');
-    els.pgL.style.cssText = 'left:165px;top:175px;width:290px;transform:rotate(-5deg)';
-    els.pgR.style.cssText = 'left:575px;top:130px;width:290px;transform:rotate(-5deg)';
+    var bb = els.bookbox; bb.querySelector('img').src = sprSrc('book'); bb.classList.remove('flat');
     els.pgL.innerHTML = '<b>Visitors</b><br><br>Supply ship.<br>Brought food and parts.';
     els.pgR.innerHTML = '';
+    var k = 1400 / 700, s = Math.min(pageFit(els.pgL, BOOK_PAGES.L, k), pageFit(els.pgR, BOOK_PAGES.R, k));
+    var px = 34 * s * view.scale;                  // the words' size on the screen
+    if (px < 13) { bb.classList.add('flat'); els.pgL.style.cssText = 'left:80px;top:90px'; els.pgR.style.cssText = 'left:640px;top:90px'; }
+    bb._px = px;
     bb.style.display = 'block'; els.gauge.style.display = 'none';
     els.close.classList.add('show');
     say('The visitors\' book is open. The last visitor was the supply ship.', [['Close the book', closeUp, 1]]);
@@ -1362,9 +1439,10 @@ var GMQRooms = (function () {
   }
 
   // ---------- going through a doorway: the picture slides ----------
-  function goThrough(ex) {
+  function goThrough(ex, leftBy) {
     busy = true; if (darkCv) darkCv.style.opacity = '0';
-    var from = rooms[S.room], toId = ex.to, to = rooms[toId], dx = ex.dx, dy = ex.dy;
+    var from = rooms[S.room], fromId = S.room, toId = ex.to, to = rooms[toId], dx = ex.dx, dy = ex.dy;
+    var inBy = arrivalDoor(toId, ex.enter); if (inBy) doorSet(toId, inBy, true, true);   // the door you come in by is open as the room slides in
     var robotCame = S.robotAwake && S.robotRoom === S.room;
     to.style.display = ''; to.style.transition = 'none'; from.style.transition = 'none';
     to.style.transform = 'translate(' + (dx * W) + 'px,' + (dy * H) + 'px)';
@@ -1378,6 +1456,8 @@ var GMQRooms = (function () {
       robotTrail = [];
       if (robotCame) { S.robotRoom = toId; S.rx = ex.enter[0]; S.ry = ex.enter[1] + 1; }
       busy = false; darkKey = ''; refreshRoom(); save();
+      if (leftBy) doorSet(fromId, leftBy, false, true);                                  // the door you left by is shut again (off screen)
+      if (inBy) setTimeout(function () { doorSet(toId, inBy, false); }, 650);           // and slides shut behind you as you walk in
       say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
       walkTo(ex.walkIn[0], ex.walkIn[1]);
     }, 570);
@@ -1425,7 +1505,10 @@ var GMQRooms = (function () {
     // the cadet: Stardust's CV1 (cut by checks/rooms_sheet_cut.py, its flags covered by station badges), the same child in all four
     // views. ?cadet=old shows the first test cadet. CW1's drawn steps were made from the old cadet (blue gloves), so with CV1 the
     // side views use the cut-out legs until a walk sheet is made from CV1 (box A, with CV1 attached).
-    var CADET = /[?&]cadet=old/.test(location.search) ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440], right: ['cadet_right', 183 / 440], drawnSteps: true }
+    // [30 November, Marc liked the drawn steps] The default is the first test cadet in all four views, because CW1's drawn side
+    // steps were made from it: one child, the same gloves and backpack from every side. ?cadet=cv1 shows Stardust's CV1 (cut-out
+    // legs from the side). When CW1-R (CV1 walking) comes, CV1 becomes the default with its own drawn steps.
+    var CADET = !/[?&]cadet=cv1/.test(location.search) ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440], right: ['cadet_right', 183 / 440], drawnSteps: true }
       : { front: ['cv1_front', 184 / 438], back: ['cv1_back', 190 / 437], left: ['cv1_left', 160 / 441], right: ['cv1_right', 160 / 441], drawnSteps: false };
     if (!CADET.drawnSteps) ALIVE.mode = 'cut';
     ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet(CADET[f][0], CADET[f][1], f === 'left' || f === 'right'); });
@@ -1450,6 +1533,8 @@ var GMQRooms = (function () {
       Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open) return; var im = rooms[id].querySelector('.bg.lit'); if (im) im.src = bgSrc(litPic(R), R.big); });
       if (!S.lit) { S.lit = true; applyLight(); drawReadout(); } LIGHT.cur = {}; drawOpen(); say(S.doorsOpen ? 'The big doors open. (In the story, the jobs open them.)' : 'The big doors close.'); });
     drawOpen();
+    var sB2 = document.getElementById('soundBtn'); var drawSnd = function () { sB2.classList.toggle('on', !!S.sound); sB2.textContent = 'Sound: ' + (S.sound ? 'on' : 'off'); };
+    sB2.addEventListener('click', function () { S.sound = !S.sound; save(); drawSnd(); if (S.sound) doorSound(); }); drawSnd();
     var lB = document.getElementById('lightBtn'), eB = document.getElementById('eveBtn'), cB = document.getElementById('caveBtn');
     var drawLightBtns = function () { lB.classList.toggle('on', LIGHT.on); lB.textContent = 'Light from the scene: ' + (LIGHT.on ? 'on' : 'off (as before)'); eB.classList.toggle('on', !!S.evening); eB.textContent = 'Evening: ' + (S.evening ? 'on' : 'off'); };
     lB.addEventListener('click', function () { LIGHT.on = !LIGHT.on; LIGHT.cur = {}; applyLight(); Object.keys(rooms).forEach(relightStatic); drawAll(0); drawLightBtns(); });
@@ -1479,7 +1564,7 @@ var GMQRooms = (function () {
   return {
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
-    dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
+    dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, doorSet: doorSet, get bookPx() { return els.bookbox._px; }, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
     tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); }
   };
 })();
