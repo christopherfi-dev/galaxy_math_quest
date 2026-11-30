@@ -103,8 +103,12 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     await shot('6_duty_board'); await btn(/Step back/);
     await tap(660, 300); await btn(/Look in the pockets/);
     ok((await st()).pocket.includes('card'), `${tag}: the key card is in the hanging suit's pocket`);
-    await tap(250, 500);                                              // west: the Greenhouse (test only)
-    ok((await st()).room === 'greenhouse', `${tag}: the Entry Hall's left doorway leads to the Greenhouse (test only)`);
+    await tap(250, 500);                                              // west: the Galley, then north to the Living Quarters, then west to the Greenhouse (the board)
+    ok((await st()).room === 'galley', `${tag}: the Entry Hall's left doorway leads west to the Galley`);
+    await tap(1000, 250);
+    ok((await st()).room === 'living', `${tag}: the Galley's back door leads north to the Living Quarters`);
+    await tap(230, 500);
+    ok((await st()).room === 'greenhouse', `${tag}: the Living Quarters' left doorway leads west to the Greenhouse`);
     await shot('7_greenhouse');
     await tap(700, 560); await btn(/Open the tin/);
     ok(/crumbs/.test(await said()), `${tag}: the tin holds only crumbs`);
@@ -114,7 +118,9 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     await tap(1500, 615); await btn(/Take the battery/);
     ok((await st()).pocket.includes('battery'), `${tag}: the battery is taken`);
     await tap(1750, 500);
-    ok((await st()).room === 'entry', `${tag}: the Greenhouse's right doorway leads back to the Entry Hall`);
+    ok((await st()).room === 'living', `${tag}: the Greenhouse's right doorway leads back to the Living Quarters`);
+    await tap(1000, 960); await tap(1750, 500);
+    ok((await st()).room === 'entry', `${tag}: south to the Galley, then east to the Entry Hall`);
     await tap(1000, 960);                                             // south: the walkway between the wall ends
     ok((await st()).room === 'docking', `${tag}: the Entry Hall's south gap leads to the Docking Bay`);
     s = await st();
