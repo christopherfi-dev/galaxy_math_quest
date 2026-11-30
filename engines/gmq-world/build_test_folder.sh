@@ -17,10 +17,12 @@ cp engines/gmq-world/constraints/gmq-world.txt "$DIR/api/constraints/"
 cp engines/gmq-world/server/tools/set-teacher-password.php "$DIR/tools/"
 cp engines/gmq-world/READ_ME_FIRST.md "$DIR/"
 cp "$GAME" "$DIR/play.html"
+# the painted rooms (Tally Station, version 113 on): the pictures the game names, in rooms/img/ next to play.html
+mkdir -p "$DIR/rooms/img"; python3 -I engines/gmq-world/room_pictures.py "$GAME" | while read -r f; do cp "docs/rooms/img/$f" "$DIR/rooms/img/"; done
 VER="$(grep -o 'id="t_ver">[^<]*' "$DIR/play.html" | sed 's/.*>//')"
 sed -i "s|<!--GAMEVER-->[^<]*<!--/GAMEVER-->|<!--GAMEVER-->$VER, copied on $(date +%Y-%m-%d)<!--/GAMEVER-->|" "$DIR/index.html"
 if [ -e "$DIR/api/config.php" ] || [ -e "$DIR/api/data" ]; then echo "STOP: a settings file or saved games would be in the zip"; exit 1; fi
 rm -f "$OUT"; (cd "$TMP" && zip -q -r -X gmq-test.zip gmq-test); mv "$TMP/gmq-test.zip" "$OUT"; rm -rf "$TMP"
 echo "Built $OUT with the game: $VER"
 echo "sha256: $(sha256sum "$OUT" | cut -d' ' -f1)   (the fingerprint Marc compares after downloading it)"
-unzip -l "$OUT"
+unzip -l "$OUT" | grep -v "rooms/img/." ; echo "rooms/img: $(unzip -l "$OUT" | grep -c "rooms/img/.") pictures"
