@@ -165,7 +165,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await goTo(p, 'listening'); want('station: the Observatory door opens with the power', await p.evaluate(() => S.tally.room === 'listening'));
     await goTo(p, 'living'); await tap(p, 'chiefLocker'); await btn(p, /Use the key card/);
     await tap(p, 'switch'); await btn(p, /lights off/); await sleep(1600);
-    want('station: the Living Quarters dark again: the glow stars show', await p.evaluate(() => !S.tally.lit && getComputedStyle(GMQRooms.roomEls.living.querySelector('.t-onlyDark')).display !== 'none' && getComputedStyle(GMQRooms.roomEls.living.querySelector('.t-onlyDark')).opacity > 0.5));
+    want('station: the Living Quarters dark again: the glow stars show', await p.evaluate(() => !S.tally.lit && getComputedStyle(GMQRooms.roomEls.living.querySelector('.onlyDark')).display !== 'none' && getComputedStyle(GMQRooms.roomEls.living.querySelector('.onlyDark')).opacity > 0.5));
     await shot(p, 'tally_station_glow_stars');
     await tap(p, 'ceiling'); await tap(p, 'ravisBunk'); await btn(p, /mattress/);
     want('station: the stars, then half a star map under Ravi\'s mattress', await p.evaluate(() => S.tally.found.stars && S.tally.pocket.indexOf('mapA') >= 0), await lastLine(p));
