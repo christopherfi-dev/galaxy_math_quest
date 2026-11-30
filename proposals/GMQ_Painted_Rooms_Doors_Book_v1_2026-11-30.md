@@ -70,3 +70,17 @@ The bottom bar ("the game's bar goes here") is untouched, as Marc asked.
   - the book is on the page at iPad sideways and flat at the other two sizes.
 - `rooms_test`, `rooms_alive_test` and `rooms_dress_test`: **ALL PASSED**.
 - **Not done:** a real iPad.
+
+## 6. CV1 is the default cadet (CW1-R and CW1-F came, 30 November)
+
+- **Cut with `checks/rooms_cw_frames.py`** into `docs/rooms/img/cv1_walk_R_1..4` (209 × 440) and `cv1_walk_F_1..4` (200 × 440).
+  - **Both pass the measure:** feet within 14 px and 11 px, and the helmet keeps its size.
+  - **The front frames' legs differ less (0.19 to 0.29), as expected from the front.** By eye, a different foot comes forward in frames 1 and 3, so it reads as walking.
+- **The flags in the new frames** (CW1-R frame 3, and all four CW1-F frames) are covered by the station badge (`checks/rooms_cv_badges.py`, boxes measured by eye on a 10-px grid).
+- **On the test page:**
+  - **From the side:** CW1-R, with left mirrored.
+  - **From the front:** CW1-F while walking; the CV1 front picture when standing.
+  - **From the back:** the improved cut-out legs, until CW1-B comes.
+  - **One child from every side.** `?cadet=old` shows the first test cadet.
+- **Strip:** `proposals/pictures_chronosia_painted_2026-11-29/cadet_cv1_walk_strip.webp` (right, left, away, towards you).
+- **Checks:** `rooms_alive_test` (CV1 in all four views; the front and side views have their drawn frames; the back uses the cut-out; the cut-out fallback still has its legs in opposite phase), `rooms_test`, `rooms_dress_test` and `rooms_doors_book_test`: **ALL PASSED**.
