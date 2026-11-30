@@ -1,0 +1,140 @@
+// Version 114: Operation Stardust, part 2: the Station Handbook (chapters 1 to 3), J2 the visitors' book, J3 the shuttle's log,
+// J4 the warmth chart with the stuck heater's dial, and the power coming back. Played as a child would, at three sizes:
+//   NUMBERS: the game's tNums for seeds 1 to 2,000 give the same check number as checks/tally_jobs_check.py
+//   THE HANDBOOK: on the welcome crate; in the Bag; its worked page opens before J2 (chapters 1 and 2) and J4 (chapter 3), for every child;
+//     the check is a choice ("Not now" goes on to the job); chapter 1's check: a wrong answer explains and asks a new one, three right
+//     in a row passes; a pass gives a quarter credit and a stamp (and no card); chapter 2 runs the skills bank's picto_multi in
+//     Tally Station's own words
+//   J2: Mission Control asks it first; a wrong tally, a wrong graph and a wrong month each say why (and give no answer); a month with
+//     visits and a later empty month get different words; leaving and coming back keeps the tally; a reload in the middle keeps it;
+//     right: Mission Control's words and the warmth chart asked
+//   J3: any time; the bike's chart first; every wrong day says what kind of day it was; right: a card
+//   J4: the station's own example first; thermometers noted; a wrong chart says how many bars are off; Mission Control's offer after
+//     3 wrong tries walks through a FINE room only; a dial in a fine room springs back; too little leaves it outside its sign;
+//     the lever trips until the heater is fixed; then the power comes back, a card, and the sealed doors open
+//   Nothing on screen gives an answer: no running total, no tally drawn for the child, no "correct" bar shown before they set it.
+// Run: node checks/tally_jobs_test.js [folder for screenshots]
+const { chromium } = require('playwright'); const path = require('path');
+const CHECK = 442324411;      // the same number is printed by checks/tally_jobs_check.py
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2];
+const bad = [], want = (l, ok, x) => { if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 220) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 220) : '')); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  for (const [name, w, h, cad] of [['ipad', 1180, 745, 2], ['upright', 820, 1180, 5], ['phone', 390, 844, 7]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.goto(FILE); await sleep(700);
+    if (name === 'ipad') want('numbers: the game\'s J2 and J3 rule gives the Python check\'s number', await p.evaluate(() => tCheckNumber()) === CHECK, await p.evaluate(() => tCheckNumber()));
+    if (name === 'ipad') want('numbers: every cadet\'s five thermometers fit the chart and the thermometer (0 to 36), on 20,000 seeds', await p.evaluate(() => { for (let k = 1; k <= 20000; k++) { const v = sNums(k); if (v.temp.some(t => t < 0 || t > TJTOP || t % 2)) return false; } return true; }));
+    await p.click(`#cadpick [data-cad="${cad}"]`); await sleep(300);
+    await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1300);
+    const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, `jobs_${name}_${n}.png`) }); };
+    const click = async id => { await p.evaluate(id => { const e = document.getElementById(id); if (e) e.click(); }, id); await sleep(250); };
+    const has = id => p.evaluate(id => !!document.getElementById(id), id);
+    const desk = () => p.evaluate(() => ($('toy').innerText || '').replace(/\s+/g, ' '));
+    const msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
+    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
+    await readAll();
+    want(`${name}: Mission Control asks for the visitors' book first`, /visitors' book on its stand.*What was the first month with no visits at all\?/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    // the painted rooms thread's faces: each SAFE sign shows its room's range; the Handbook lies on the welcome crate until taken
+    if (name === 'ipad') want('faces: the four signs on the walls show their rooms\' safe ranges, the log screen is written', await p.evaluate(() => { const A = TALLY.api; return [['control', 0], ['living', 1], ['greenhouse', 2], ['engine', 4]].every(([r, i]) => { const d = A.roomEls[r].querySelector('.t-tface'), w = tjWarmOf(i); return d && d.textContent.includes(`${w.lo} to ${w.hi}`); }) && /SHUTTLE/.test(A.roomEls.hangar.querySelector('.t-tface').textContent); }));
+    want(`${name}: the Handbook lies on the welcome crate`, await p.evaluate(() => TALLY.api.roomEls.docking.querySelector('.t-tface').innerHTML.includes('#1f3a6e')));
+    await p.evaluate(() => tSpot('crate')); await sleep(200); await readAll(); await sleep(400);
+    await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => /Take the Handbook/.test(b.textContent)); if (b) b.click(); }); await sleep(200);
+    want(`${name}: the Handbook is taken from the welcome crate, into the Bag`, await p.evaluate(() => tHas('handbook') && !![...document.querySelectorAll('#bag [data-tp]')].find(b => b.dataset.tp === 'handbook')));
+    want(`${name}: and it is gone from the crate's lid`, await p.evaluate(() => !TALLY.api.roomEls.docking.querySelector('.t-tface').innerHTML.includes('#1f3a6e')));
+    // J2: the worked pages first
+    await p.evaluate(() => tjJ2Start()); await sleep(300);
+    want(`${name}: before J2, the Handbook's chapter 1 worked page fills the picture`, /Chapter 1\. Tally marks/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2 && a.height >= b.height - 2; }));
+    want(`${name}: the room's name and its last words hide while a job fills the picture`, await p.evaluate(() => getComputedStyle($('place')).visibility === 'hidden' && getComputedStyle(document.querySelector('.log')).visibility === 'hidden'));
+    await shot('1_hb1');
+    await click('tjgo'); want(`${name}: the check is offered, not forced`, /Want to try it/.test(await desk()) && await has('tjno'));
+    await click('tjyes'); await shot('2_check1');
+    const q4a = await p.evaluate(() => S.q4 || 0), cards0 = await p.evaluate(() => S.cards.length);
+    await p.evaluate(() => { $('tjn').value = '99'; $('tjok').click(); }); await sleep(200);
+    want(`${name}: chapter 1's check: a wrong answer explains in fives and asks a new one`, /Not quite\. There (is|are) .* bundle.* of 5.*That is \d+\. Here is a new one\./.test(await desk()), await desk());
+    for (let k = 0; k < 3; k++) { await p.evaluate(() => { const L = $('tjob'), n = L.querySelectorAll('line').length; let marks = 0; L.querySelectorAll('line').forEach(l => { if (+l.getAttribute('y1') !== +l.getAttribute('y2') && Math.abs(+l.getAttribute('x1') - +l.getAttribute('x2')) < 1) marks++; }); const bund = (n - marks); $('tjn').value = String(marks + bund); $('tjok').click(); }); await sleep(250); }
+    const q4b = await p.evaluate(() => S.q4 || 0);
+    want(`${name}: chapter 1 passed: a quarter credit and a stamp, and no card`, q4b === q4a + 1 && await p.evaluate(() => !!TJ().stamps.ch1) && await p.evaluate(() => S.cards.length) === cards0, `${q4a} -> ${q4b}`);
+    await sleep(300);
+    want(`${name}: then chapter 2's worked page`, /Chapter 2\. Picture graphs with a key/.test(await p.evaluate(() => ($('tjob') || {}).innerText || '')));
+    await click('tjgo'); await click('tjno');
+    want(`${name}: "Not now" goes straight on to the visitors' book`, /Read each month's page/.test(await desk()));
+    await shot('3_j2_tally');
+    // a wrong tally, leaving, coming back, a reload
+    await p.evaluate(() => { [...$('tjob').querySelectorAll('[data-t="ta0"]')][0].click(); }); await sleep(150);
+    await click('tjdone'); want(`${name}: a wrong tally says how many months are off, and nothing more`, /\d of the 6 months (does|do) not match the book yet/.test(await msg()), await msg());
+    want(`${name}: the tally is never drawn for the child: only their own taps show`, await p.evaluate(() => TJ().j2.tally.reduce((a, b) => a + b, 0) === 1));
+    await click('tjleave'); await p.reload(); await sleep(1500); await readAll();
+    await p.evaluate(() => tjJ2Start()); await sleep(300);
+    want(`${name}: after leaving and a reload, the tally is kept (and the worked pages are not forced again)`, await p.evaluate(() => TJ().j2.tally[0] === 1) && /Read each month's page/.test(await desk()));
+    await p.evaluate(() => { const v = tjNums(); TJ().j2.tally = v.visits.slice(); save(); tjJ2(); }); await click('tjdone'); await sleep(150);
+    want(`${name}: the right tally leads to the picture graph, a stamp for 2 visits`, /One stamp stands for 2 visits/.test(await desk())); await shot('4_j2_graph');
+    await p.evaluate(() => { const v = tjNums(); TJ().j2.stamps = v.visits.slice(); save(); tjJ2(); }); await click('tjdone');
+    want(`${name}: a graph with one stamp per visit (not per 2) is refused`, /rows? (does|do) not match your tally\. Each stamp is 2 visits\./.test(await msg()), await msg());
+    await p.evaluate(() => { const v = tjNums(); TJ().j2.stamps = v.visits.map(n => n / 2); save(); tjJ2(); }); await click('tjdone');
+    want(`${name}: then the question`, /What was the first month with no visits at all\?/.test(await desk())); await shot('5_j2_ask');
+    const v = await p.evaluate(() => tjNums());
+    await click('tjm0'); want(`${name}: a month with visits: "Ships still came"`, /Ships still came in January/.test(await msg()), await msg());
+    if (v.stop < 5) { await click('tjm' + (v.stop + 1)); want(`${name}: a later empty month: when did they stop?`, /none came the month before it either/.test(await msg()), await msg()); }
+    await click('tjm' + v.stop);
+    want(`${name}: when a job closes, the words come back`, await p.evaluate(() => getComputedStyle(document.querySelector('.log')).visibility === 'visible'));
+    want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Read the five thermometers/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    await readAll();
+    // J3, the shuttle's log
+    const cardsJ3 = await p.evaluate(() => S.cards.length);
+    await p.evaluate(() => { TS().room = 'hangar'; tjJ3Start(); }); await sleep(200);
+    want(`${name}: J3: the bike's chart first, as the finished example`, /The crew's bike chart/.test(await desk())); await shot('6_bike');
+    await click('tjgo'); await shot('7_j3');
+    for (let i = 0; i < v.fuel.length; i++) { if (i === v.pull) continue; await click('tjd' + i); const m = await msg(), k = v.kinds[i];
+      want(`${name}: J3: a wrong day (${k}) says what kind of day it was`, k === 'drift' ? /no fuel at all/.test(m) : k === 'long' ? /long, good run/.test(m) : k === 'grav' ? /planet's pull helped/.test(m) : /ordinary day/.test(m), m); }
+    await click('tjd' + v.pull);
+    want(`${name}: J3 right: the first leg is set, and a card`, await p.evaluate(() => TJ().done.j3) && await p.evaluate(() => S.cards.length) === cardsJ3 + 1);
+    await readAll();
+    // J4: the example, chapter 3, the thermometers, the chart
+    await p.evaluate(() => { TS().room = 'control'; tjChart(); }); await sleep(200);
+    want(`${name}: J4: the station's own chart (reports sent) first`, /reports sent to Mission Control/.test(await desk())); await shot('8_reports');
+    await click('tjgo'); want(`${name}: then the Handbook's chapter 3 worked page`, /Chapter 3\. Bar graphs with a scale/.test(await p.evaluate(() => $('tjob').innerText)));
+    await click('tjgo'); await click('tjno'); await shot('9_chart');
+    const W = await p.evaluate(() => [0, 1, 2, 3, 4].map(i => tjWarmOf(i)));
+    await click('tjdone'); want(`${name}: an empty chart: 5 bars off`, /5 of the 5 bars do not match/.test(await msg()), await msg());
+    await click('tjdone'); await click('tjdone'); await sleep(2600);
+    want(`${name}: Mission Control's offer after 3 wrong tries walks through a fine room only`, await p.evaluate(() => TJ().offered) && /Want to go through one room with me/.test(await desk()) && !new RegExp(W.find(x => x.bad) ? ['Control Room', 'Living Quarters', 'Greenhouse', 'Food Storage', 'Engine Room'][W.findIndex(x => x.bad)] : 'zzz').test(await desk()), await desk());
+    await click('tjyes'); want(`${name}: the walk-through reads one thermometer against its sign`, /inside its safe range.*Now you do the other four/.test(await desk()), await desk()); await shot('10_offer'); await click('tjno');
+    want(`${name}: "Thanks" goes back to the chart`, /Tap the chart to set each bar/.test(await desk()));
+    // the thermometers, read and noted
+    for (const [i, room] of [[0, 'control'], [1, 'living'], [2, 'greenhouse'], [3, 'food'], [4, 'engine']]) { await p.evaluate(([i, room, t]) => { TS().room = room; tjTherm(room); $('tjn').value = String(t); $('tjok').click(); }, [i, room, W[i].t]); await sleep(120); }
+    if (name === 'ipad') await shot('11_therm');
+    // set the bars by tapping the chart, as a child does
+    await p.evaluate(() => { TS().room = 'control'; tjChart(); }); await sleep(200);
+    for (let i = 0; i < 5; i++) { const box = await p.evaluate(i => { const svg = $('tjob').querySelector('svg'), m = svg.getScreenCTM(), t = W => { const pt = svg.createSVGPoint(); pt.x = W[0]; pt.y = W[1]; const q = pt.matrixTransform(m); return [q.x, q.y]; }; const x0 = 60, bw = (560 - 60 - 20) / 5, val = tjWarmOf(i).t; return t([x0 + i * bw + bw / 2, 280 - 250 * val / 36]); }, i); await p.mouse.click(box[0], box[1]); await sleep(120); }
+    want(`${name}: tapping the chart sets each bar to the tapped height`, JSON.stringify(await p.evaluate(() => TJ().j4.bars)) === JSON.stringify(W.map(x => x.t)), await p.evaluate(() => JSON.stringify(TJ().j4.bars)) + ' vs ' + JSON.stringify(W.map(x => x.t)));
+    await click('tjdone'); want(`${name}: the right chart: Mission Control asks for the dial`, await p.evaluate(() => TJ().j4.chartOk) && /turn it back by that many degrees/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    await readAll();
+    // the lever before the fix
+    await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(200);
+    want(`${name}: the lever trips while the heater is stuck`, /trip off/.test(await p.evaluate(() => lines[lines.length - 1].text)) && await p.evaluate(() => !TS().power));
+    await p.evaluate(() => { TS().room = 'food'; tSpot('heaterDial'); }); await sleep(150);
+    want(`${name}: Food Storage's heater controls open its thermometer and dial`, await p.evaluate(() => /Food Storage/i.test($('toy').innerText) && !!$('tjback')), await desk());
+    await p.evaluate(() => tjClose());
+    // a dial in a fine room, too little in the stuck room, then right
+    const bi = W.findIndex(x => x.bad), fi = W.findIndex(x => !x.bad), rooms = ['control', 'living', 'greenhouse', 'food', 'engine'];
+    await p.evaluate(r => { TS().room = r; tjTherm(r); }, rooms[fi]); await click('tjback'); await click('tjset');
+    want(`${name}: a dial in a fine room springs back`, /springs back\. This room was fine/.test(await msg()), await msg());
+    if (W[bi].off > 1) { await p.evaluate(r => { TS().room = r; tjTherm(r); }, rooms[bi]); await click('tjback'); await click('tjset');
+      want(`${name}: too little leaves it outside its sign`, /outside its sign/.test(await msg()) && await p.evaluate(() => !TJ().j4.fixed), await msg()); }
+    await p.evaluate(r => { TS().room = r; tjTherm(r); }, rooms[bi]); for (let k = 0; k < W[bi].off; k++) await click('tjback'); if (name === 'upright') await shot('12_dial'); await click('tjset');
+    want(`${name}: turned back by the right amount, the heater is fixed`, await p.evaluate(() => TJ().j4.fixed));
+    await readAll(); const cardsJ4 = await p.evaluate(() => S.cards.length);
+    await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(1200);
+    want(`${name}: then the lever brings the power back, with a card, and the sealed doors open`, await p.evaluate(() => TS().power && TS().doorsOpen && TJ().done.j4) && await p.evaluate(() => S.cards.length) === cardsJ4 + 1);
+    await sleep(500);
+    want(`${name}: the Mission panel shows the three jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 3 && /Station Pass: ★/.test(h); }), await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')));
+    want(`${name}: no page errors`, !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  await b.close();
+  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, part 2 (the Handbook, J2, J3, J4 and the power): every check passed.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
+})();

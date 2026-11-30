@@ -159,7 +159,7 @@ button{font-family:inherit}
   <p id="odeck"></p>
   <div id="ospyrow" style="display:none"><h3>Your Spy for this battle</h3><p id="ospyp"></p><div class="deckgrid" id="ospies"></div></div>
   <div class="row"><button class="btn small" id="olook" type="button">Look at my deck</button></div>
-  <h3>The enemy</h3>
+  <h3 id="oenemyh">The enemy</h3>
   <p id="oenemy">The enemy's deck looks like yours: the same number of attack, defence, repair, Spy and Station Guard cards, and of common, rare and epic. But they are not the same cards.</p>
 </div></div>
 
@@ -747,6 +747,35 @@ function foeDeck(deck,seed){
 /* The practice deck (Marc, 29 November): the same 20 cards for everyone, practice_deck in cards.json. Both sides fly it, with five Standard parts. */
 function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]).filter(function(id){return !!CARD[id]&&CARD[id].type!=='upgrade';});}
 
+/* A friendly live battle (Marc, 30 November: "battling their own friends with their own ships for fun"): each child flies their own ship, with their own
+   part cards, their own lasting upgrades and their own cards. Nothing is won or lost. own: [seat 0, seat 1], each { cards: [ids], pack, spy, kinds: [5 part kinds] }
+   as the server sends it (the cards come from the server's copy of each saved game, never from the other iPad). Both iPads build both sides here, from the same
+   data, so they stay exact mirrors. kinds: the part card the child chose for each part if they own it; if not, the first part card they own for it (as a classmate's
+   saved deck flies); if none, Standard. The deck: ownDeck (one Spy, the one chosen if owned; borrowed cards up to 15; Station Guards; upgrades make parts Level 2).
+   Answers { kinds, decks, lvl2, lent, own, spy } by seat. */
+/* the station ship as five battle parts { name, hp, ap, kind, tier, colour }, in battle order, or null. [Proposal, the friendly battles builder] a fitted part has
+   at least SHIP_FLOOR HP in battle: the red Pulsar Phaser has 0 HP at the station, and a part at 0 is lost before the battle starts (no attack at all). */
+var SHIP_FLOOR=5,SHIP_LONG={'Engine Core':'Engine Core','Navigation':'Navigation','Shield':'Shield Generator','Shield Generator':'Shield Generator','Weapons':'Weapons System','Weapons System':'Weapons System','Power':'Power Module','Power Module':'Power Module'};
+function liveShipOf(list){
+ if(!Array.isArray(list)||list.length!==5)return null;var out=[];
+ for(var j=0;j<PARTS.length;j++){var q=null;list.forEach(function(x){if(x&&SHIP_LONG[x.part]===PARTS[j])q=x;});
+  if(!q)return null;var hp=Math.floor(+q.hp),ap=Math.floor(+q.ap);if(!(hp>=0&&hp<=99&&ap>=0&&ap<=99))return null;
+  var tier=String(q.tier||'').slice(0,14);out.push({name:String(q.name||PARTS[j]).slice(0,24),hp:Math.max(SHIP_FLOOR,hp),ap:ap,kind:'own'+j+tier,tier:tier,colour:/^#[0-9a-fA-F]{3,6}$/.test(q.colour)?q.colour:'#9aa6b8',station:true});}
+ return out;
+}
+function liveOwn(own){
+ var out={kinds:[],decks:[],lvl2:[],lent:[],own:[],spy:[]};
+ [0,1].forEach(function(s){
+  var o=(own&&own[s])||{},ids=(Array.isArray(o.cards)?o.cards:[]).map(function(x){return String(x);}),pk=Array.isArray(o.kinds)?o.kinds:[],k=[];
+  PARTS.forEach(function(pn,i){var have=['standard'];ids.forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id&&p.part===pn&&have.indexOf(p.kind)<0)have.push(p.kind);});});
+   k.push(have.indexOf(pk[i])>=0?pk[i]:(have[1]||'standard'));});
+  var sh=liveShipOf(o.ship);if(sh)k=sh;   /* the ship fitted at the station, when the server sends it (its flag); it replaces the part cards */
+  var P=ownDeck(ids,Math.abs(Math.floor(+o.pack||0))||1,'lasting',typeof o.spy==='string'?o.spy:null);
+  out.kinds.push(k);out.decks.push(P.deck);out.lvl2.push(P.lvl2);out.lent.push(P.lent);out.own.push(P.own);out.spy.push(P.deck.filter(isSpy)[0]||null);
+ });
+ return out;
+}
+
 /* ---------- a live battle between two children (Marc, 29 November: "practice against each other") ----------
    The server keeps one numbered list of moves. Both iPads start the same battle (the second one turned round) and apply the same list, so both stay the same.
    A move: { n, round, seat, kind: 'card' | 'choice', value } or { n, round, seat, timeout: true } (time is up: the computer makes that one choice, from the battle's own dice).
@@ -876,7 +905,7 @@ function autoRound(S){
  steps(S).forEach(function(st){var req=need(S,st),ch=req?cpuChoose(S,req):null;var R=run(S,st,ch);if(S.cur)S.cur.lines=S.cur.lines.concat(R.lines);});
 }
 return {PARTS:PARTS,SHORT:SHORT,SWITCHES:SWITCHES,defaults:defaults,load:load,card:card,newBattle:newBattle,startRound:startRound,canSwap:canSwap,doSwap:doSwap,swapBoth:swapBoth,steps:steps,need:need,validate:validate,run:run,
- cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
+ cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,liveOwn:liveOwn,liveShipOf:liveShipOf,SHIP_FLOOR:SHIP_FLOOR,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
 })();
 /* ENGINE-END */
 
@@ -1021,7 +1050,7 @@ var el=function(id){return document.getElementById(id);};
 /* A battle with a child's own cards. The game sets GMQ_OWN before this page runs (see docs/battle/own.html):
    {cards:[card ids], parts:[ship part ids], seed:n, upgrades:'lasting' (the default, Marc 29 November)|'card' (the old way), back:'words on the way out'}. Without it, this is Marc's practice battle.
    deck:'practice' (Marc, 29 November): both sides fly the practice deck, the same 20 cards, with five Standard parts; the child's own cards, parts and upgrades are not used. */
-var OWN=window.GMQ_OWN||null,LIVE=OWN&&OWN.live?OWN.live:null,PRACTICE=!!(OWN&&(OWN.deck==='practice'||LIVE));   /* LIVE: a live battle against a classmate on another iPad (Marc, 29 November: the practice deck first) */
+var OWN=window.GMQ_OWN||null,LIVE=OWN&&OWN.live?OWN.live:null,FRIEND=!!(LIVE&&LIVE.deck==='own'),PRACTICE=!!(OWN&&(OWN.deck==='practice'||(LIVE&&!FRIEND)));   /* FRIEND: a friendly live battle, each child with their own ship and cards (Marc, 30 November) */   /* LIVE: a live battle against a classmate on another iPad (Marc, 29 November: the practice deck first) */
 function tell(m){try{if(OWN&&window.parent&&window.parent!==window)window.parent.postMessage(m,'*');}catch(e){}}
 var RIVAL=OWN&&OWN.rival&&!PRACTICE&&!LIVE?OWN.rival:null,BID=RIVAL?'rival:'+(RIVAL.battle||''):(PRACTICE?'practice-deck':'practice'),PKEY='gmq_battle_prefs_v1';   /* a battle against a classmate's saved deck (the server's battle_start) */
 var KEY=OWN?(RIVAL?'gmq_battle_rival_v1':(PRACTICE?'gmq_battle_pdeck_v1':'gmq_battle_own_v1')):'gmq_battle_v5',FAST=/[?&]fast/.test(location.search)||!!(OWN&&OWN.fast);
@@ -1234,7 +1263,7 @@ function shipSVG(side){
  var skl=(on&&S.opts.shieldKind)?B.shieldKindOf(pl):-1;
  if(!(U.phase==='alloc'&&side===0&&!on))o+='<g id="shl'+side+'" pointer-events="none"><rect x="'+(cx-132)+'" y="'+(cy-191)+'" width="264" height="38" rx="19" fill="'+(on?'#0c4a6e':'#1f2937')+'" stroke="'+(on?(skl>=0?KCOL[skl]:'#7dd3fc'):'#4b5563')+'" stroke-width="'+(on&&skl>=0?5:3)+'"/><text x="'+cx+'" y="'+(cy-164)+'" text-anchor="middle" font-size="22" font-weight="900" fill="'+(on?'#fff':'#9ca3af')+'" class="sht">'+(pl.shield>0?(on?(skl>=0?KNAME[skl]+' SHIELD ':'MAIN SHIELD ')+pl.shield:'SHIELD OFF ('+pl.shield+')'):'SHIELD BROKEN')+'</text></g>';
  var hf=B.turnOrder(S)&&S.leader===side&&U.phase!=='roundend'&&U.phase!=='over';
- o+='<text x="'+(cx+d*-338)+'" y="'+((side&&!U.L.land)?s.cy-176:s.cy+196)+'" text-anchor="'+(side?'end':'start')+'" font-size="20" font-weight="900" fill="'+trim+'" opacity=".9">'+(side?'THE ENEMY':'YOUR SHIP')+((hf&&!(side&&!U.L.land))?(side?'  \u2022  HITS FIRST':'  \u2022  YOU HIT FIRST'):'')+'</text>';
+ o+='<text x="'+(cx+d*-338)+'" y="'+((side&&!U.L.land)?s.cy-176:s.cy+196)+'" text-anchor="'+(side?'end':'start')+'" font-size="20" font-weight="900" fill="'+trim+'" opacity=".9">'+(side?esc(foeLabel()):'YOUR SHIP')+((hf&&!(side&&!U.L.land))?(side?'  \u2022  HITS FIRST':'  \u2022  YOU HIT FIRST'):'')+'</text>';
  if(hf&&side&&!U.L.land)o+='<text x="'+(cx+d*-338)+'" y="'+(s.cy-153)+'" text-anchor="end" font-size="18" font-weight="900" fill="'+trim+'" opacity=".9">HITS FIRST</text>';
  return o+'</g>';
 }
@@ -1258,7 +1287,7 @@ function drawStage(){
  var S=U.S;if(!S)return;U.L=layout();var L=U.L,o='';drawSky();
  o+=shipSVG(1)+shipSVG(0);
  var t=tableCards();if(t.ids[1])o+=orderSVG(1,t.ids[1],t.stopped[1]);if(t.ids[0])o+=orderSVG(0,t.ids[0],t.stopped[0]);
- if(U.phase==='over'&&S.over&&!U.finale){var bw=S.over.winner,bt=bw===0?'YOU WIN!':(bw===1?'THE ENEMY WINS':'NOBODY WINS'),bx=L.W/2,by=L.land?Math.max(70,L.ship[0].cy-262):Math.round((L.ship[1].cy+176+L.ship[0].cy-187)/2)+4;
+ if(U.phase==='over'&&S.over&&!U.finale){var bw=S.over.winner,bt=bw===0?'YOU WIN!':(bw===1?(FRIEND?esc(foeLabel())+' WINS':'THE ENEMY WINS'):'NOBODY WINS'),bx=L.W/2,by=L.land?Math.max(70,L.ship[0].cy-262):Math.round((L.ship[1].cy+176+L.ship[0].cy-187)/2)+4;
   o+='<g id="banner" pointer-events="none"><rect x="'+(bx-250)+'" y="'+(by-50)+'" width="500" height="92" rx="24" fill="#0b1020" fill-opacity=".94" stroke="'+(bw===0?'#ffd84a':(bw===1?'#f87171':'#93c5fd'))+'" stroke-width="5"/><text x="'+bx+'" y="'+(by+16)+'" text-anchor="middle" font-size="50" font-weight="900" fill="'+(bw===0?'#ffd84a':'#fff')+'">'+bt+'</text></g>';}
  o+='<g id="fxg" pointer-events="none"></g>';
  var st=el('stage'),full=[0,0,L.W,L.H],vb=full;
@@ -1280,7 +1309,7 @@ function drawSky(){
 function drawAtk(){
  var S=U.S,cur=S.cur,last=S.log.length?S.log[S.log.length-1]:null,shown=cur&&cur.snap?cur:null,lead=(U.phase==='pick'&&S.opts.guard==='lead'&&S.leader===1&&U.cpuLead>=0)?plain(1,S.P[1].hand[U.cpuLead]):null;
  for(var i=0;i<2;i++){
-  var pl=S.P[i],e=el(i?'eatk':'myatk'),ap=B.has(pl,'Weapons System')?B.shipAP(pl):0,lab=small()?(i?'ENEMY':'YOU'):(i?'ENEMY ATTACK':'YOUR ATTACK');
+  var pl=S.P[i],e=el(i?'eatk':'myatk'),ap=B.has(pl,'Weapons System')?B.shipAP(pl):0,lab=small()?(i?(FRIEND?esc(foeLabel()):'ENEMY'):'YOU'):(i?(FRIEND?esc(foeLabel())+' ATTACK':'ENEMY ATTACK'):'YOUR ATTACK');
   if(shown&&shown.atk[i]>0){var bo=shown.bonus?shown.bonus[i]:0;e.className='atk'+(i?' foe':'');e.innerHTML=lab+' <b>'+shown.atk[i]+'</b>'+(bo?'<small>'+(shown.atk[i]-bo)+' + '+bo+'</small>':'');}
   else if(i===1&&lead&&lead.atk>0){e.className='atk foe';e.innerHTML=lab+' <b>'+lead.atk+'</b>'+(lead.bonus?'<small>'+lead.ap+' + '+lead.bonus+'</small>':'');}
   else if(ap>0&&!(shown&&shown.atk[i]===0)){e.className='atk'+(i?' foe':'');e.innerHTML=lab+' <b>'+ap+'</b>';}
@@ -1320,7 +1349,7 @@ function drawTray(){
  if(U.tray){t.innerHTML='<div class="traymsg">'+U.tray.html+'</div>';if(U.tray.bind)U.tray.bind();return;}
  var pick=U.phase==='pick',land=isLand(),foe=(pick&&land&&U.cpuLead>=0)?S.P[1].hand[U.cpuLead]:null;
  S.P[0].hand.forEach(function(id,k){var n=handNote(k),off=!pick;h+='<button type="button" class="hc mine'+(off?' dim':'')+(n.tag==='no effect'||n.tag==='cannot block'||n.tag==='no Spy'?' no':'')+'" data-h="'+k+'" data-id="'+id+'">'+cardSVG(B.card(id),'H'+k)+(n.tag&&!off?'<span class="tag">'+n.tag+'</span>':'')+(n.plus&&!off?'<span class="tag good">'+n.plus+'</span>':'')+'</button>';});
- if(foe)h+='<span class="gap"></span><span class="foebox"><button type="button" class="hc foecard" id="foecard" data-id="'+foe+'">'+cardSVG(B.card(foe),'HF')+'<span class="who">THE ENEMY\'S ORDER</span></button></span>';
+ if(foe)h+='<span class="gap"></span><span class="foebox"><button type="button" class="hc foecard" id="foecard" data-id="'+foe+'">'+cardSVG(B.card(foe),'HF')+'<span class="who">'+(FRIEND?esc(foeLabel())+'’S ORDER':'THE ENEMY\'S ORDER')+'</span></button></span>';
  t.innerHTML=h;
  var all=t.querySelectorAll('.hc'),n=S.P[0].hand.length||1,tw=t.clientWidth,cw;
  if(pick&&land){
@@ -1576,10 +1605,13 @@ function drawSetup(){
 function openSetup(){show('rules',false);show('logv',false);show('help',false);el('pop').className='';if(OWN){drawOwn();show('ownsetup',true);return;}drawSetup();show('setup',true);}
 /* ---------- a battle with your own cards ---------- */
 function ownKinds(i){var k=['standard'];if(PRACTICE)return k;(OWN.parts||[]).forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id&&p.part===B.PARTS[i]&&k.indexOf(p.kind)<0)k.push(p.kind);});});return k;}
-function ownPlan(){if(PRACTICE)return {deck:B.practiceDeck(),lvl2:[],lent:[],left:[],own:0};return B.ownDeck(OWN.cards,OWN.seed||1,upMode(),U.spy||null);}
+/* a friendly live battle: both sides built once, from the server's data (B.liveOwn); this child is LIVE.seat */
+var FP=null;function friendPlan(){if(!FP){var L=B.liveOwn(LIVE.own||[]),me=LIVE.seat===1?1:0;L.kinds.forEach(function(ks){ks.forEach(function(q){if(q&&typeof q==='object'&&!KIND[q.kind])KIND[q.kind]={key:q.kind,name:q.tier||'Your part',colour:q.colour||'#9aa6b8'};});});   /* the station ship's tiers, for the pictures */
+FP={L:L,me:me,mine:{deck:L.decks[me],lvl2:L.lvl2[me],lent:L.lent[me],left:[],own:L.own[me]}};}return FP;}
+function ownPlan(){if(FRIEND)return friendPlan().mine;if(PRACTICE)return {deck:B.practiceDeck(),lvl2:[],lent:[],left:[],own:0};return B.ownDeck(OWN.cards,OWN.seed||1,upMode(),U.spy||null);}
 /* Marc, 29 November: ship upgrades last. An upgrade card owned makes that part Level 2 in every battle. 'card' only when the game asks for the old way */
 function upMode(){return OWN&&OWN.upgrades==='card'?'card':'lasting';}
-function ownSpies(){var o=[];if(PRACTICE)return o;(OWN.cards||[]).forEach(function(id){var c=B.card(id);if(c&&c.type==='spy'&&o.indexOf(id)<0)o.push(id);});return o;}
+function ownSpies(){var o=[];if(PRACTICE||FRIEND)return o;   /* a friendly live battle: the Spy was fixed when the battle was made */(OWN.cards||[]).forEach(function(id){var c=B.card(id);if(c&&c.type==='spy'&&o.indexOf(id)<0)o.push(id);});return o;}
 function deckWords(d,who){var n={attack:0,defence:0,repair:0,spy:0,guard:0,upgrade:0};d.forEach(function(id){n[B.card(id).type]++;});
  var parts=[n.attack+' attack',n.defence+' defence',n.repair+' repair',n.spy===1?'1 Spy':n.spy+' Spy',n.guard===1?'1 Station Guard':n.guard+' Station Guards'];if(n.upgrade)parts.push(n.upgrade===1?'1 upgrade':n.upgrade+' upgrades');
  return who+' deck has '+d.length+' cards: '+parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]+'.';}
@@ -1607,8 +1639,9 @@ function drawPractice(){
  el('oenemy').textContent='The enemy has the same '+B.practiceDeck().length+' cards and the same five Standard parts. Its deck is shuffled too, so its cards come out in a different order.';
 }
 /* the ship a child repaired at the station, if the game gives it (OWN.ship: five parts with their own numbers). Which numbers rule is Marc's choice. */
-function shipOf(list){if(!list||list.length!==5)return null;return B.PARTS.map(function(pn,j){var q=list[j],key='own'+j+(q.tier||'');if(!KIND[key])KIND[key]={key:key,name:q.tier||'Your part',colour:q.colour||'#9aa6b8'};return {id:'S'+(j+1),part:pn,kind:key,name:q.name,hp:q.hp,ap:q.ap,text:q.text||''};});}
+function shipOf(list){if(!list||list.length!==5)return null;return B.PARTS.map(function(pn,j){var q=list[j],key='own'+j+(q.tier||'');if(!KIND[key])KIND[key]={key:key,name:q.tier||'Your part',colour:q.colour||'#9aa6b8'};return {id:'S'+(j+1),part:pn,kind:key,name:q.name,hp:Math.max(B.SHIP_FLOOR,q.hp),ap:q.ap,text:q.text||''};});}   /* [Proposal] a fitted part has at least SHIP_FLOOR HP in a battle (the red Pulsar Phaser has 0 at the station) */
 function drawOwn(){
+ if(FRIEND)return drawFriend();
  if(RIVAL)drawRival();
  if(PRACTICE)drawPractice();
  var mine=PRACTICE?null:shipOf(OWN.ship);
@@ -1624,6 +1657,7 @@ function drawOwn(){
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(nsp>1&&sps.length===1)t+='\nYou have '+nsp+' copies of one Spy card. One goes in: one Spy in each deck.';
+ if(mine&&OWN.ship.some(function(q){return q&&+q.hp<B.SHIP_FLOOR;}))t+='\nIn a battle, every part you fitted has at least '+B.SHIP_FLOOR+' HP.';   /* Marc, 30 November: the ship fitted at the station flies in every battle with your own cards */
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';
  /* the Spy for this battle (the child chooses, decision 9): only the child's Spy cards, only when there is more than one */
  el('ospyrow').style.display=sps.length>1?'':'none';
@@ -1677,12 +1711,44 @@ function drawLive(){
   el('ogo').style.display='none';el('oback').textContent='Back';LV.stopped=true;
  }
 }
+/* the first screen of a friendly live battle (Marc, 30 November): your own ship, your own cards; the classmate's cards stay hidden; nothing is won or lost.
+   The ship and the Spy are as the child set them on the training screen, before the battle was made: they cannot change here, because both iPads must hold the same battle. */
+/* Marc, 30 November: in a friendly battle the classmate's ship is shown by its name, not as "the enemy" (their ship's name, or "Cadet Orbit" if it has none) */
+function foeLabel(){if(!FRIEND)return 'THE ENEMY';var sh=liveShip(1-LIVE.seat);return (sh?'THE '+sh:liveName()).toUpperCase();}
+function drawFriend(){
+ var nm=liveName(),sh=liveShip(1-LIVE.seat),F=friendPlan(),me=F.me,ot=1-me,L=F.L,P=F.mine;
+ el('otitle').textContent='A friendly battle with '+nm;
+ el('ostory').textContent=nm+' is in the Launch Bay too, on another iPad. You each fly your own ship, with your own cards and your own upgrades. Nothing is won or lost: no card moves, whoever wins. It is a friendly battle, for fun. You have '+(LIVE.seconds||60)+' seconds for each choice; if time runs out, the computer chooses for you. If you leave, the computer flies your ship to the end. You win when all five of the other ship’s parts are at 0.';
+ el('ostake').style.display='none';el('ogo').textContent='Start the battle';el('oback').textContent='Leave';
+ el('oenemyh').textContent=sh?'The '+sh+', '+nm+'’s ship':nm+'’s ship';
+ U.kinds=L.kinds[me].slice();
+ el('oship').innerHTML=U.kinds.map(function(k,i){var p=typeof k==='object'?{id:'S'+(i+1),part:B.PARTS[i],kind:k.kind,name:k.name,hp:k.hp,ap:k.ap,text:''}:DATA.parts.filter(function(x){return x.part===B.PARTS[i]&&x.kind===k;})[0];return '<button type="button" data-i="'+i+'" tabindex="-1">'+partSVG(p,'O'+i)+'</button>';}).join('');
+ var st=L.kinds[me].some(function(k){return typeof k==='object';});
+ el('oshiph').textContent='Your ship'+(liveShip(LIVE.seat)?', the '+liveShip(LIVE.seat):'')+(st?', as you fitted it at the station':(L.kinds[me].some(function(k){return k!=='standard';})?', with your own part cards':''));
+ var t='Your deck: '+P.deck.length+' cards, shuffled. You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';
+ if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
+ if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
+ if(L.spy[me])t+='\nYour Spy for this battle: '+B.card(L.spy[me]).name+'.';
+ if(st&&L.kinds[me].some(function(k,i){var q=(LIVE.own[me].ship||[]).filter(function(x){return x&&x.name===k.name;})[0];return q&&+q.hp<B.SHIP_FLOOR;}))t+='\nIn a battle, every part you fitted has at least '+B.SHIP_FLOOR+' HP.';
+ t+='\nNothing is won or lost: it is a friendly battle.';
+ el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';el('ospyrow').style.display='none';
+ var on=L.lvl2[ot].length;
+ el('oenemy').textContent=nm+'’s ship'+(sh?' ('+sh+')':'')+' flies '+nm+'’s own deck: '+L.decks[ot].length+' cards, shuffled'+(on?', and '+on+' part'+(on===1?'':'s')+' at Level 2':'')+'. You see '+nm+'’s cards only when they are played.'+(sh?' In the battle it is called the '+sh+'.':'');
+ liveVersion();
+}
+/* the two iPads must hold the same cards */
+function liveVersion(){if(LIVE.cards_version&&DATA.version&&LIVE.cards_version!==DATA.version){
+  el('otitle').textContent='Please reload the game';el('ostory').textContent='The cards have changed since this game was opened. Close the game, open it again, and go back to the Launch Bay.';
+  el('ogo').style.display='none';el('oback').textContent='Back';LV.stopped=true;}}
 function liveBegin(){
  if(LV.stopped)return;
- var pd=B.practiceDeck(),STD5=['standard','standard','standard','standard','standard'];
- U.opts=B.defaults();U.kinds=STD5.slice();
- U.S=B.liveStart(B.newBattle(U.opts,STD5,STD5,LIVE.seed||1,[pd.slice(),pd.slice()],[[],[]],LIVE.seat===1));
- U.S.start={seed:LIVE.seed||1,deck:'practice',cards_version:DATA.version||'',seats:LIVE.names||[],battle:LIVE.battle||''};
+ var pd=B.practiceDeck(),STD5=['standard','standard','standard','standard','standard'],K=[STD5,STD5],D=[pd,pd],L2=[[],[]];
+ if(FRIEND){var F=friendPlan().L;K=F.kinds;D=F.decks;L2=F.lvl2;}   /* a friendly battle: each seat's own ship and deck, the same on both iPads */
+ var me=LIVE.seat===1?1:0,ot=1-me;
+ U.opts=B.defaults();U.kinds=K[me].slice();
+ U.S=B.liveStart(B.newBattle(U.opts,K[me].slice(),K[ot].slice(),LIVE.seed||1,[D[me].slice(),D[ot].slice()],[L2[me].slice(),L2[ot].slice()],LIVE.seat===1));   /* by side: side 0 is this child */
+ /* by seat, so B.replayLive(start, the server's moves) plays it again (the teacher's Desk) */
+ U.S.start={seed:LIVE.seed||1,opts:B.defaults(),kinds:[K[0].slice(),K[1].slice()],decks:[D[0].slice(),D[1].slice()],lvl2:[L2[0].slice(),L2[1].slice()],upgrades:FRIEND?'lasting':'none',deck:FRIEND?'own':'practice',cards_version:DATA.version||'',seats:LIVE.names||[],battle:LIVE.battle||''};
  show('ownsetup',false);LV.begun=true;U.phase='wait';
  /* moves already agreed (the game was closed, or the child came back): played again at once, without the pictures */
  var m;while(!U.S.over&&(m=LV.buf[U.S.lv.n])){B.liveApply(U.S,m);LV.list.push(m);}

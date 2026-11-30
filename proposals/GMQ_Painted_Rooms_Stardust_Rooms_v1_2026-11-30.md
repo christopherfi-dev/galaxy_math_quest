@@ -165,3 +165,23 @@ The names stay as in 9a743e7. The builder merged them into the game, so **nothin
 - The Chief at (1460, 705) stands on the blankets. Fine.
 - The first-aid kit at (690, 320) sits on the cupboard's bottom shelf. It is the right size for a real kit, but small on screen. **Proposal:** use h 80 if children miss it.
 - The Sick Bay's `nook` is a small nook in the left wall. It is not under the bed; that spot is `underBed`. The stick in the nook was only a place I suggested, and the story keeps the stick in Nok's locker. So the nook's place is gone. Ravi's notebook now lies under the bed (`underBed`, at 505, 765), inside the dark patch. The nook stays an empty nook.
+
+## 7. Part 2's room pieces (30 November, late; the builder's asks for version 114)
+
+**Blank faces the game writes on: `faces` on a room,** each as 4 corners (top-left, top-right, bottom-right, bottom-left, the same order as the book's pages). They are measured on the lit pictures and checked by drawing them back on.
+
+| Room | Face | For |
+|---|---|---|
+| hangar | `logscreen` | J3: the shuttle's log, two small charts on the screen |
+| living, engine, greenhouse, control | `thermoSign` | J4: the safe range, beside each thermometer |
+
+- **Food Storage has no sign.** Its thermometer has a small control box beside it, with a tiny screen and three knobs. That box is the new spot `heaterDial`. Its screen is too small to read on an iPad, so the safe range goes in the close-up there.
+- **No other thermometer room has a painted dial or knob.** The game draws the heater dial in those close-ups.
+- **The five `thermo` boxes** now fit the thermometers exactly.
+
+**The welcome crate (Docking Bay)** [Proposal]:
+- There is no cut-out that fits: C3's box of spare parts is open and full of parts.
+- So `places.welcomeCrate` has `img: null`, and the game draws the crate, about 100 wide and 75 tall, standing against the back wall right of the station door.
+- It is a block, so the cadet walks round it, and it does not touch the door's way. The spot `welcomeCrate` stands the cadet in front of it.
+- `places.handbook` is C3b's plain-covered notebook on its lid, as a stand-in; the game writes the title.
+- If Marc wants a painted crate and Handbook, one small Gemini sheet would do: a closed wooden supply crate, and a closed thick book with a plain cover.

@@ -16,6 +16,7 @@
    - Out of step: two iPads that report different seats or rounds for one step. The battle stops and does not count: both get their battle back.
    - The end: both iPads report the winner (0, 1, or -1 for a tie). The same: over. Different: disputed (the Desk shows it). One iPad only, the other away a minute: that one.
    - Nothing is at stake: the practice deck, always friendly. Not finished in 30 minutes: unfinished.
+   - [friendly, 30 November] kind 'friendly' (deck 'own'): each child's own ship and cards, from the server's saved games (liveOwnSeat); nothing is won or lost.
    Files: data/live/CLASS/room.json (who is here, invites), data/live/CLASS/b-ID.json (one battle), data/live/CLASS/log-YYYY-MM.jsonl (the Desk). */
 
 function liveCfg(string $k, float $def): float { global $CONFIG; return max(0.05, (float)($CONFIG[$k] ?? $def)); }
@@ -28,10 +29,49 @@ function liveOn(array $class): bool { return ($class['live'] ?? 'on') !== 'off';
 function liveName(array $s): array { return ['cadet' => 'Cadet ' . (string)$s['name'], 'ship' => (string)($s['ship']['name'] ?? '')]; }
 function liveHid(string $code, string $id): string { return substr(hash_hmac('sha256', "live/$code/$id", salt()), 0, 12); }
 function liveLeft(array $s): int { return battleCount($s['state'] ?? null, (int)($s['live_used'] ?? 0))['left']; }
+/* [friendly] Marc, 30 November: "battling their own friends with their own ships for fun". A friendly battle: each child flies their own ship (part cards,
+   lasting upgrades) with their own cards; nothing is won or lost. [Proposal] It opens once both children have their own ship: all 15 station tasks done
+   (the game's TASKS ids, in the saved game's done). The cards come from the server's own copy of each saved game, never from the request; the Spy and the
+   part kinds a child chose (kept on their iPad) are kept only if they own that Spy (the battle builds the ship only from part cards they own). */
+const STATION_TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones', 'racks', 'target', 'fuel', 'hop', 'cargo', 'board', 'alloc', 'blocks'];
+function stationDone(array $s): bool { $d = is_array($s['state']['done'] ?? null) ? $s['state']['done'] : []; foreach (STATION_TASKS as $t) if (empty($d[$t])) return false; return true; }
+function liveKind($k): string { return $k === 'friendly' ? 'friendly' : 'practice'; }
+/* what a child sends with a friendly invite or its yes: { spy, kinds } (their own choices from the training screen), cleaned */
+function livePrefs($p): array { $p = is_array($p) ? $p : []; $spy = is_string($p['spy'] ?? null) ? substr(preg_replace('/[^A-Za-z0-9_\-]/', '', $p['spy']) ?? '', 0, 12) : '';
+    $kinds = []; if (is_array($p['kinds'] ?? null)) foreach (array_slice(array_values($p['kinds']), 0, 5) as $k) $kinds[] = in_array($k, ['standard', 'guardian', 'striker', 'lucky'], true) ? $k : 'standard';
+    return ['spy' => $spy, 'kinds' => count($kinds) === 5 ? $kinds : []]; }
+/* one seat of a friendly battle: the cards the server holds (catalogue ids: battle cards, upgrades, part cards; a card owned twice is in twice),
+   the starter pack's seed (borrowed cards), the Spy if owned, the part kinds (the battle keeps a kind only if a part card of it is owned) */
+function liveOwnSeat(array $s, array $prefs): array {
+    $ids = []; foreach (cardsOf($s['state'] ?? null) as $c) { $k = known($c); if ($k !== null) $ids[] = $k['id']; }
+    $spy = ''; if ($prefs['spy'] !== '' && in_array($prefs['spy'], $ids, true)) { $e = catalogue()['id'][$prefs['spy']] ?? null; if ($e && $e['type'] === 'spy') $spy = $prefs['spy']; }
+    $pack = is_int($s['state']['packSeed'] ?? null) ? abs((int)$s['state']['packSeed']) : 0; if ($pack < 1) $pack = 1 + (int)(hexdec(substr(hash('sha256', (string)$s['id']), 0, 7)) % 2147483000);
+    $seat = ['cards' => $ids, 'pack' => $pack, 'spy' => $spy !== '' ? $spy : null, 'kinds' => $prefs['kinds']];
+    if (friendlyShipOn()) { $ship = stationShip($s); if ($ship) $seat['ship'] = $ship; }      // the station ship, when the flag is on
+    return $seat;
+}
+/* [friendly] The ship a child fitted at the station (the Lucky Draw: S.pv[part].i is the tier, 0 red .. 3 gold), as five battle parts. Sent with every friendly
+   battle [Source: Marc, 30 November, decision 10: "Once they finish the KIS space station initial quests they should have their own ship that they battle with."]; $CONFIG['friendly_ship'] => false turns it off.
+   The numbers are the game's PVER table, copied here (checks/friendly_ship_table_check.js compares the two), so a page cannot claim a better ship.
+   Off, or a ship not fully fitted: the battle uses the child's part cards, as before. */
+const STATION_PVER = [
+    'Engine Core' => [['Neutron Reactor', 15, 0], ['Standard Reactor', 10, 10], ['Quantum Reactor', 5, 20], ['Stellar Reactor', 30, 10]],
+    'Navigation' => [['Astrolabe Navigator', 5, 10], ['Standard Navigator', 15, 5], ['Celestial Cartographer', 25, 0], ['Cosmic Navigator', 20, 15]],
+    'Shield' => [['Quantum Deflector', 15, 0], ['Standard Shield', 20, 0], ['Neutron Wall', 30, 0], ['Nova Shield', 40, 10]],
+    'Weapons' => [['Pulsar Phaser', 0, 20], ['Standard Arsenal', 10, 15], ['Proton Launcher', 15, 15], ['Supernova Arsenal', 15, 30]],
+    'Power' => [['Proton Generator', 20, 0], ['Standard Battery', 15, 10], ['Quantum Dynamo', 20, 15], ['Galaxy Battery', 30, 15]]];
+const STATION_PTIER = [['red', '#ff5a4d'], ['green', '#3fd06a'], ['light blue', '#7fd3ff'], ['gold', '#ffd25e']];
+function friendlyShipOn(): bool { global $CONFIG; return !array_key_exists('friendly_ship', $CONFIG) || !empty($CONFIG['friendly_ship']); }      // Marc, 30 November: yes (on by default; 'friendly_ship' => false turns it off)
+function stationShip(array $s): ?array {
+    $pv = is_array($s['state']['pv'] ?? null) ? $s['state']['pv'] : []; $out = [];
+    foreach (STATION_PVER as $part => $vers) { $i = $pv[$part]['i'] ?? null; if (!is_int($i) || $i < 0 || $i > 3) return null;
+        $out[] = ['part' => $part, 'name' => $vers[$i][0], 'hp' => $vers[$i][1], 'ap' => $vers[$i][2], 'tier' => STATION_PTIER[$i][0], 'colour' => STATION_PTIER[$i][1]]; }
+    return $out;
+}
 function cardsVersion(): string { static $v = null; if ($v !== null) return $v; global $CONFIG;
     $f = (string)($CONFIG['cards_file'] ?? (__DIR__ . '/cards.json')); $d = is_file($f) ? json_decode((string)@file_get_contents($f), true) : null; return $v = is_array($d) ? (string)($d['version'] ?? '') : ''; }
 function liveLog(string $code, array $b): void {
-    $row = ['id' => $b['id'], 'seats' => $b['seats'], 'names' => $b['names'], 'deck' => $b['deck'], 'started' => $b['started'], 'ended' => $b['ended'] ?? date('c'),
+    $row = ['id' => $b['id'], 'seats' => $b['seats'], 'names' => $b['names'], 'deck' => $b['deck'], 'kind' => (string)($b['kind'] ?? 'practice'), 'started' => $b['started'], 'ended' => $b['ended'] ?? date('c'),
         'status' => $b['status'], 'moves' => count($b['moves']), 'timeouts' => count(array_filter($b['moves'], static function ($m) { return !empty($m['timeout']); })),
         'result' => $b['result'] ?? null, 'reports' => $b['reports'], 'refund' => !empty($b['refund'])];
     $j = jencode($row); if ($j !== false) @file_put_contents(liveDir($code) . '/log-' . date('Y-m') . '.jsonl', $j . "\n", FILE_APPEND | LOCK_EX);
@@ -68,7 +108,7 @@ function liveView(array $b, int $seat, int $seen): array {
     /* the piece knows 'on', 'over' and 'broken' [battle thread, 29 November]: a battle that ended any other way (disputed, unfinished) is 'over'
        to the iPad, which then says "This battle has ended ... Nothing moves." `ended` keeps the exact word; the Desk has its own list. */
     $st = (string)$b['status'];
-    return ['ok' => true, 'battle' => $b['id'], 'status' => in_array($st, ['on', 'broken'], true) ? $st : 'over', 'ended' => $st === 'on' ? null : $st, 'seat' => $seat, 'seed' => $b['seed'], 'deck' => $b['deck'], 'cards_version' => $b['cards_version'],
+    return ['ok' => true, 'battle' => $b['id'], 'status' => in_array($st, ['on', 'broken'], true) ? $st : 'over', 'ended' => $st === 'on' ? null : $st, 'seat' => $seat, 'seed' => $b['seed'], 'deck' => $b['deck'], 'kind' => (string)($b['kind'] ?? 'practice'), 'own' => $b['own'] ?? null, 'cards_version' => $b['cards_version'],
         'names' => $b['names'], 'seconds' => (int)round(liveCfg('live_seconds', 60)), 'moves' => array_values(array_slice($b['moves'], max(0, $seen))), 'count' => count($b['moves']),
         'clock' => $clock, 'away' => [$away[0], $away[1]], 'result' => $b['result'] ?? null];
 }
@@ -93,19 +133,19 @@ function liveAction(string $action, array $in, string $code, string $id, array $
         $mates = []; $byId = []; foreach (cadetsOf($code) as $s) $byId[$s['id']] = $s;
         foreach ($room['here'] as $sid => $t) { if ($sid === $id || !isset($byId[$sid]) || $now - (float)$t > liveCfg('room_seconds', 10)) continue; $s = $byId[$sid];
             $busy = !empty($s['live']) && ($bb = readJson(livePath($code, (string)$s['live']))) && $bb['status'] === 'on';
-            $mates[] = ['id' => liveHid($code, $sid)] + liveName($s) + ['busy' => $busy]; }
+            $mates[] = ['id' => liveHid($code, $sid)] + liveName($s) + ['busy' => $busy, 'own' => stationDone($s)]; }
         usort($mates, static function ($a, $b) { return strcmp($a['cadet'], $b['cadet']); });
         $invites = []; $sent = null; $answer = null;
         foreach ($room['invites'] as $iid => $v) {
             $live = $now <= (float)$v['ends'];
-            if ($v['to'] === $id && $live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['from']])) $invites[] = ['id' => $iid, 'from' => ['id' => liveHid($code, $v['from'])] + liveName($byId[$v['from']]), 'deck' => 'practice', 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
-            if ($v['from'] === $id) { if ($live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $sent = ['id' => $iid, 'to' => ['id' => liveHid($code, $v['to'])] + liveName($byId[$v['to']]), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+            if ($v['to'] === $id && $live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['from']])) $invites[] = ['id' => $iid, 'from' => ['id' => liveHid($code, $v['from'])] + liveName($byId[$v['from']]), 'deck' => liveKind($v['kind'] ?? '') === 'friendly' ? 'own' : 'practice', 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+            if ($v['from'] === $id) { if ($live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $sent = ['id' => $iid, 'to' => ['id' => liveHid($code, $v['to'])] + liveName($byId[$v['to']]), 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
                 elseif (($v['status'] ?? '') === 'no' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']])['cadet'] . ' said no thanks.';
                 elseif (!$live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']])['cadet'] . ' did not answer in time.'; }
         }
         $battle = null; if (!empty($me['live'])) { $bb = readJson(livePath($code, (string)$me['live'])); if ($bb && $bb['status'] === 'on') $battle = ['id' => $bb['id'], 'seat' => (int)array_search($id, $bb['seats'], true)]; }
         $bc = battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0));
-        out(['ok' => true, 'live' => liveOn($class), 'me' => liveName($me), 'here' => $mates, 'invites' => $invites, 'sent' => $sent, 'answer' => $answer, 'battle' => $battle, 'left' => $bc['left'], 'next' => $bc['next']]);
+        out(['ok' => true, 'live' => liveOn($class), 'me' => liveName($me) + ['own' => stationDone($me)], 'here' => $mates, 'invites' => $invites, 'sent' => $sent, 'answer' => $answer, 'battle' => $battle, 'left' => $bc['left'], 'next' => $bc['next']]);
     }
     if (!liveOn($class)) fail('Live battles are off for this class.', 403);
     if ($action === 'invite') {
@@ -113,15 +153,19 @@ function liveAction(string $action, array $in, string $code, string $id, array $
         if (!$to || $to['id'] === $id) fail('That classmate is not here.', 404);
         $me = needStudent(); if (liveLeft($me) < 1) fail('You have no battles left. ' . battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0))['next'], 403);
         if (liveLeft($to) < 1) fail(liveName($to)['cadet'] . ' cannot battle now.', 409);
+        $kind = liveKind($in['kind'] ?? 'practice'); $prefs = livePrefs($in['ship'] ?? null);
+        if ($kind === 'friendly') { if (catalogue()['n'] === 0) fail('Friendly battles need the card list on the server (api/cards.json).', 503);
+            if (!stationDone($me)) fail('A friendly battle needs your own ship: finish all 15 station tasks first.', 403);
+            if (!stationDone($to)) fail(liveName($to)['cadet'] . ' does not have their own ship yet. Try a practice battle.', 409); }
         foreach ([$me, $to] as $s) if (!empty($s['live']) && ($bb = readJson(livePath($code, (string)$s['live']))) && $bb['status'] === 'on') fail($s['id'] === $id ? 'You are in a battle already.' : liveName($to)['cadet'] . ' is in a battle.', 409);
         $iid = token(8);
-        withLocks([roomLock($code)], static function () use ($code, $id, $to, $iid, $now) {
+        withLocks([roomLock($code)], static function () use ($code, $id, $to, $iid, $now, $kind, $prefs) {
             $r = readJson(roomPath($code)) ?? ['here' => [], 'invites' => []];
             if ($now - (float)($r['here'][$to['id']] ?? 0) > liveCfg('room_seconds', 10)) fail(liveName($to)['cadet'] . ' is not in the battle room now.', 409);
             foreach ((array)($r['invites'] ?? []) as $k => $v) if ($v['from'] === $id) unset($r['invites'][$k]);          // one invite at a time: a new one replaces the old
-            $r['invites'][$iid] = ['from' => $id, 'to' => $to['id'], 'at' => $now, 'ends' => $now + liveCfg('invite_seconds', 60), 'status' => 'open'];
+            $r['invites'][$iid] = ['from' => $id, 'to' => $to['id'], 'at' => $now, 'ends' => $now + liveCfg('invite_seconds', 60), 'status' => 'open', 'kind' => $kind, 'prefs' => $prefs];
             writeJson(roomPath($code), $r); });
-        out(['ok' => true, 'invite' => ['id' => $iid, 'ends_in' => (int)round(liveCfg('invite_seconds', 60))]]);
+        out(['ok' => true, 'invite' => ['id' => $iid, 'kind' => $kind, 'ends_in' => (int)round(liveCfg('invite_seconds', 60))]]);
     }
     if ($action === 'invite_cancel' || $action === 'invite_answer') {
         $iid = (string)($in['id'] ?? ''); $yes = $action === 'invite_answer' && !empty($in['yes']);
@@ -133,22 +177,25 @@ function liveAction(string $action, array $in, string $code, string $id, array $
             writeJson(roomPath($code), $r); return $v; });
         if (!$yes) out(['ok' => true]);
         /* a yes: one battle from each child, then the battle */
-        $a = $v['from']; $bseed = random_int(1, 2147483646); $bid = token(10); $names = [];
-        $made = withLocks([cadetLock($code, $a), cadetLock($code, $id)], static function () use ($code, $a, $id, $bid, &$names) {
+        $a = $v['from']; $bseed = random_int(1, 2147483646); $bid = token(10); $names = []; $own = null;
+        $kind = liveKind($v['kind'] ?? ''); $pa = livePrefs($v['prefs'] ?? null); $pb = livePrefs($in['ship'] ?? null);
+        $made = withLocks([cadetLock($code, $a), cadetLock($code, $id)], static function () use ($code, $a, $id, $bid, &$names, $kind, $pa, $pb, &$own) {
             $s0 = readJson(studentPath($code, $a)); $s1 = readJson(studentPath($code, $id)); if (!$s0 || !$s1) return 'gone';
             foreach ([$s0, $s1] as $s) if (!empty($s['live']) && ($bb = readJson(livePath($code, (string)$s['live']))) && $bb['status'] === 'on') return 'busy';
             if (liveLeft($s0) < 1 || liveLeft($s1) < 1) return 'none';
+            if ($kind === 'friendly') { if (!stationDone($s0) || !stationDone($s1)) return 'noship'; $own = [liveOwnSeat($s0, $pa), liveOwnSeat($s1, $pb)]; }   // both ships, from the saved games, before anything is used
             foreach ([[$a, &$s0], [$id, &$s1]] as $pair) { $pair[1]['live_used'] = (int)($pair[1]['live_used'] ?? 0) + 1; $pair[1]['live'] = $bid; writeJson(studentPath($code, $pair[0]), $pair[1]); }
             $names = [liveName($s0), liveName($s1)]; return 'ok'; });
         if ($made === 'gone') fail('That classmate is not in the class any more.', 409);
         if ($made === 'busy') fail('One of you is in a battle already.', 409);
         if ($made === 'none') fail('One of you has no battles left.', 409);
-        $b = ['id' => $bid, 'class' => $code, 'seats' => [$a, $id], 'names' => $names, 'seed' => $bseed, 'deck' => 'practice', 'cards_version' => cardsVersion(),
+        if ($made === 'noship') fail('A friendly battle needs both of you to have your own ship: all 15 station tasks done.', 409);
+        $b = ['id' => $bid, 'class' => $code, 'seats' => [$a, $id], 'names' => $names, 'seed' => $bseed, 'deck' => $kind === 'friendly' ? 'own' : 'practice', 'kind' => $kind, 'own' => $own, 'cards_version' => cardsVersion(),
             'started' => date('c'), 't0' => $now, 'status' => 'on', 'moves' => [], 'times' => [], 'seen' => [$now, $now], 'left' => [false, false], 'wait' => [null, null], 'clock' => [],
             'reports' => [null, null], 'result' => null];
         withLocks([liveLock($code, $bid)], static function () use ($code, $bid, $b) { writeJson(livePath($code, $bid), $b); });
         logLine("live battle $code/$bid: $a and $id");
-        out(['ok' => true, 'battle' => ['id' => $bid, 'seat' => 1]]);
+        out(['ok' => true, 'battle' => ['id' => $bid, 'seat' => 1, 'kind' => $kind]]);
     }
     $bid = (string)($in['battle'] ?? ''); if ($bid === '') fail('Which battle?');
     if ($action === 'live') {

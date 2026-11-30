@@ -1,6 +1,7 @@
 // Version 112: the battle room at the Launch Bay, played as children on two (and three) iPads, through the real PHP server (engines/gmq-world/server, 0.4.0 or later).
 // [Source: Marc, 29 November, decision 1: live battles go, the practice deck first; 1 minute to choose; a child who leaves: the computer flies their ship;
 //  a live battle uses one battle from the same count. Decision 3: in class, "Cadet Mia (Swift Comet)".]
+// [friendly, 30 November] the room now offers two kinds (Practice battle, Friendly battle); these made-up cadets have no ship of their own, so only Practice shows.
 // The game here does its own polling and carries the moves (the wiring note, section 15). This test only taps, as a child would:
 //   1. both open the room from the training screen: each sees the other in the picture as "Cadet ..." with the ship name; battles left on the desk
 //   2. wrong taps: Invite before choosing (no button), a classmate tapped twice; a no thanks ("Cadet Orbit said no thanks.")
@@ -67,11 +68,11 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('before a classmate is chosen there is no Invite button, and the desk says to tap one', !(await A.p.$('#liveinv')) && /Tap a classmate in the picture to choose them\./.test(await desk(A)));
     await shot(A, '1_room_ipad'); await shot(B, '1_room_upright');
     await tapMate(A, 'Cadet Orbit'); await tapMate(A, 'Cadet Orbit');
-    want('a tap on a classmate chooses them (twice is the same as once)', /Invite Cadet Orbit \(Swift Comet\) to a practice battle\?/.test(await desk(A)) && !!(await A.p.$('#liveinv')), await desk(A));
+    want('a tap on a classmate chooses them (twice is the same as once)', /Invite Cadet Orbit \(Swift Comet\) to a battle\. Which kind\? Practice battle You both fly the practice deck/.test(await desk(A)) && !!(await A.p.$('#liveinv')), await desk(A));
     await shot(A, '2_chosen_ipad');
     await A.p.click('#liveinv'); await A.p.click('#liveinv').catch(() => {});
-    want('A: "You invited Cadet Orbit. Waiting for an answer…" with the seconds', await waitDesk(A, /You invited Cadet Orbit \(Swift Comet\)\. Waiting for an answer… \(\d+ seconds\)/), await desk(A));
-    want('B: "Cadet Nova invites you to a practice battle." Yes / No thanks', await waitDesk(B, /Cadet Nova invites you to a practice battle\. \(\d+ seconds\) Yes No thanks/), await desk(B));
+    want('A: "You invited Cadet Orbit. Waiting for an answer…" with the seconds', await waitDesk(A, /You invited Cadet Orbit \(Swift Comet\) to a practice battle\. Waiting for an answer… \(\d+ seconds\)/), await desk(A));
+    want('B: "Cadet Nova invites you to a practice battle." Yes / No thanks', await waitDesk(B, /Cadet Nova invites you to a practice battle\. \(\d+ seconds\) You both fly the practice deck: the same 20 cards and five Standard parts\. Yes No thanks/), await desk(B));
     await shot(B, '3_invited_upright');
     await B.p.click('#liveno');
     want('A is told "Cadet Orbit said no thanks."', await waitDesk(A, /Cadet Orbit said no thanks\./), await desk(A));

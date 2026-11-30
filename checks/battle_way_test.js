@@ -33,7 +33,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await p.waitForFunction(() => NET.on, null, { timeout: 15000 }); await sleep(1200);
       const vis = await p.evaluate(() => { const s = $('skipintro'); return !!s && s.offsetParent !== null; });
       if (!vis) await p.evaluate(() => { S.mode = 'intro'; S.beat = 0; save(); location.reload(); }).catch(() => {}), await sleep(1500);
+      if (await p.locator('#cadpick').count()) { await p.click('#cadpick [data-cad="1"]'); await sleep(300); }      /* [v114] a new game picks its cadet first */
       await p.click('#skipintro'); await sleep(900);
+      if (await p.locator('#cadpick').count()) { await p.click('#cadpick [data-cad="1"]'); await sleep(600); }      /* [v114] or Skip asks for the cadet first */
       want(name + ': 1. Skip on the story: the ship-name picker opens', await p.evaluate(() => widget && widget.kind === 'shippick'));
       const row = (await T({ action: 't_class', class: CODE })).cadets.find(c => c.name === cadet) || {};
       want(name + ': 1. the game reached the server at once (the Desk has the cadet)', !!row.name, JSON.stringify(row).slice(0, 200));
