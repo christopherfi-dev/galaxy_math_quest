@@ -186,7 +186,7 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     ok(/burrow/.test(await p.textContent('#say')), 'Chronosia: tapping the burrow walks there and says what it is');
     ok(!(await p.isVisible('#tests')), 'Chronosia: the dark switches are hidden (it is afternoon)');
     await p.waitForTimeout(4000);
-    ok(await p.evaluate(() => [...document.querySelectorAll('[data-room="landing"] svg path')].length > 0), 'Chronosia: the sky has its moving things');
+    ok(await p.evaluate(() => [...document.querySelectorAll('[data-room="landing"] img')].filter(i => /kx3_(cloud|leaf|bird)/.test(i.src)).length >= 5), 'Chronosia: the sky has its moving things (Marc\'s KX3 clouds, leaves and bird)');
     // the path on the right leads to the Cave Mouth (the board's way), and its right-hand path to Tower Square (joined for the test only)
     await p.mouse.click(b[0] + 1960 * b[2], b[1] + 880 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'cave', null, { timeout: 15000 });
     ok(await p.evaluate(() => GMQRooms.state.room === 'cave'), 'Chronosia: the path on the right leads to the Cave Mouth (KD3)');

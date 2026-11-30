@@ -76,6 +76,19 @@ const KEY = 'gmqRoomsTest_chrono_v1';
   ids.forEach(a => R[a].links.forEach(c => { if (R[c]) { const s = R[a].pieces.filter(x => R[c].pieces.includes(x)); if (new Set(s).size > 1) shared.push(a + '/' + c + ': ' + s.join(',')); } }));
   ok(shared.length === 0, `screens joined by a way out share at most one piece${shared.length ? ': ' + shared.join('; ') : ''}`);
 
+  // the creatures (props): never near a way out; each answers its own tap
+  const props = await p.evaluate(() => { const G = GMQRooms, out = [];
+    for (const id in G.ROOMS) { const R = G.ROOMS[id]; if (!R.props) continue;
+      R.props.forEach(pr => { const sp = R.spots.find(s => s.id === pr.id), bad = R.spots.filter(s => s.exit && sp.box[0] < s.box[2] + 120 && s.box[0] - 120 < sp.box[2] && sp.box[1] < s.box[3] + 40 && s.box[1] - 40 < sp.box[3]).map(s => s.id);
+        out.push({ room: id, id: pr.id, first: R.spots.indexOf(sp) < R.props.length, bad, walk: G.walkable(R, pr.x, pr.y - 4) }); }); }
+    return out; });
+  ok(props.length >= 3, `creatures on the test page: ${props.map(x => x.id + ' (' + x.room + ')').join(', ')}`);
+  props.forEach(x => ok(x.bad.length === 0 && x.first, `${x.id}: clear of every way out, and its tap comes before the ground's${x.bad.length ? ': near ' + x.bad.join(',') : ''}`));
+  // the fish on the Rapids: sample 400 jumps' worth of positions; never over the stones, never near the way out
+  const fishBad = await p.evaluate(() => { const R = GMQRooms.ROOMS.rapids, z = R.life.fish, st = R.spots.find(s => s.id === 'stones').box, ex = R.spots.find(s => s.id === 'rpEast').box; let bad = 0;
+    for (let k = 0; k < 400; k++) { const x0 = z.x[0] + Math.random() * (z.x[1] - z.x[0] - 220); for (let p = 0; p <= 1; p += 0.05) { const x = x0 + p * 200, y = z.y - 4 * z.h * p * (1 - p);
+      const b = [x - 35, y - 35, x + 35, y + 35]; if ((b[0] < st[2] && st[0] < b[2] && b[1] < st[3] && st[1] < b[3]) || b[2] > ex[0] - 120) bad++; } } return bad; });
+  ok(fishBad === 0, `the Rapids' fish never jumps over the stones or near the way out (${fishBad} bad positions in 400 jumps)`);
   // Reduce Motion: nothing sways
   const pr = await b.newPage({ viewport: { width: 1180, height: 745 }, reducedMotion: 'reduce' }); await pr.goto(URL); await pr.waitForTimeout(500);
   const anim = await pr.evaluate(() => [...document.querySelectorAll('.dress img')].filter(s => getComputedStyle(s).animationName !== 'none').length);

@@ -233,7 +233,8 @@ var GMQRooms = (function () {
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,620], face: 'back' }
       ],
       life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] },
-      dress: [['pine', 120, 650], ['weeping', 1890, 640, 1], ['flowers', 420, 1000], ['boulder', 1560, 1000]]   // KX8 [Proposal]: piece, base x, base y, mirrored, held still
+      dress: [['pine', 120, 650], ['weeping', 1890, 640, 1], ['flowers', 420, 1000], ['boulder', 1560, 1000]],
+      props: [{ id: 'digger', img: 'kx4_digger_peek', x: 1662, y: 778, cm: 40, r: 600 / 242, hidden: true, stand: [1450, 840], face: 'right' }]   // KX4: peeks out when the burrow is tapped   // KX8 [Proposal]: piece, base x, base y, mirrored, held still
     },
     cave: {  // Chronosia, KD3 (Marc's redo of CT3): the river only far at the back left; ground runs off both side edges
       world: 'chrono', name: 'The Cave Mouth', dark: 'kd3', lit: null, big: 2360,
@@ -256,7 +257,8 @@ var GMQRooms = (function () {
         { id: 'cvEast', box: [1910,800,2000,990], stand: [1960,890], face: 'right', exit: { to: 'ring', dx: 1, dy: 0, enter: [40,850], walkIn: [300,850] } }   // the board's own way: the Ring of Stones is east
       ],
       life: { sky: [30, 200], clouds: [[150, 90, 300], [1250, 70, 260]], leafTrees: [] },
-      dress: [['pinkbush', 60, 640], ['twisted', 1940, 560, 1], ['rocks', 1600, 1000]]
+      dress: [['pinkbush', 60, 640], ['twisted', 1940, 560, 1], ['rocks', 1600, 1000]],
+      props: [{ id: 'cougar', img: 'kx2_sit', x: 1590, y: 668, cm: 105, r: 400 / 600, stand: [1600, 840], face: 'back' }]   // KX2: the Clockwork Cougar on Cougar Rock, still as a statue
     },
     pool: {  // Chronosia, KD1 (Marc's batch 3): the near bank; the bridge lands at the back; the still pool on the left. West of the Landing Field.
       world: 'chrono', name: 'The Still Pool', dark: 'kd1', lit: null, big: 2360,
@@ -295,7 +297,7 @@ var GMQRooms = (function () {
         { id: 'treesL', box: [0,150,310,620], stand: [420,860], face: 'left' },
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,860], face: 'back' }
       ],
-      life: { sky: [40, 330], clouds: [[300, 80, 260], [1300, 60, 300]], leafTrees: [[150, 330, 660]] },
+      life: { sky: [40, 330], clouds: [[300, 80, 260], [1300, 60, 300]], leafTrees: [[150, 330, 660]], fish: { x: [700, 1650], y: 720, h: 110 } },   // fish never over the stones (380 to 545 across)
       dress: [['pine', 1930, 660, 1], ['boulder', 1450, 1000], ['rocks', 700, 1000]]
     },
     ring: {  // Chronosia, KD4 (Marc's redo, batch 4): the river at the back, the ford on the left, the post out in the water. East of the Cave Mouth.
@@ -370,6 +372,7 @@ var GMQRooms = (function () {
         { id: 'skyC', box: [0,0,2000,380], stand: [1000,760], face: 'back' }
       ],
       life: { sky: [40, 300], clouds: [[300, 90, 240], [1350, 70, 280]], leafTrees: [] },
+      props: [{ id: 'cat', img: 'kx4_cat_sleep', tapImg: 'kx4_cat_yawn', x: 300, y: 936, cm: 30, r: 600 / 352, flip: true, stand: [420, 960], face: 'left' }],   // KX4: asleep on the step; yawns when tapped
       dress: []   // Tick Lane has its own trees (the fresh frame); a piece at its corners hid the cadet walking in
     },
     square: {  // Chronosia, KB2 (Marc's redo of CT2): the low walls are gone; wide cobbled paths run off both side edges
@@ -496,6 +499,9 @@ var GMQRooms = (function () {
     benchL: function () { return 'A wooden bench. Nobody sits here today.'; },
     benchR: function () { return 'A wooden bench, warm from the still sun.'; },
     burrow: function () { return 'A small burrow. Two eyes blink in the dark, then hide. The shaking frightened someone.'; },
+    digger: function () { return 'A small burrow. A furry face peeks out, blinks at you, then hides. The shaking frightened someone.'; },
+    cougar: function () { return 'A cougar made of brass sits on the warm rock, as still as a statue. A small clock is set in its chest. It is not ticking.'; },
+    cat: function () { return 'A fat orange cat, asleep on the step. It opens its mouth in a huge yawn, and goes back to sleep.'; },
     rings: function () { return 'Old chalk rings on the grass. The children play shadow tag here. Nobody is playing today.'; },
     rings2: function () { return 'More chalk rings, half rubbed away.'; },
     treesL: function () { return 'Old trees. A leaf drifts UP from the grass and settles on a branch.'; },
@@ -754,6 +760,7 @@ var GMQRooms = (function () {
     }
     if (R.life) el._life = buildLife(el, R.life);
     if (R.dress) buildDress(el, id);
+    if (R.props) buildProps(el, id);
     if (R.clock) {   // hands AND minute ticks drawn by the game on a blank painted face: Gemini paints only the 12 hour marks,
                      // and with those alone a child counting by fives reads 5:04 as 5:05 (found by the main thread, 29 Nov)
       var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -808,24 +815,39 @@ var GMQRooms = (function () {
   var BIRD = ['<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 22 Q22 4 40 20 Q58 4 76 22" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>',
               '<svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 14 Q22 34 40 20 Q58 34 76 14" stroke="#3a3048" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="21" r="5" fill="#3a3048"/><path d="M45 20 l9 -2" stroke="#e0a030" stroke-width="3"/></svg>'];
   function lifeEl(parent, html, w, h) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:1;width:' + w + 'px;height:' + h + 'px'; d.innerHTML = html; parent.appendChild(d); return d; }
+  // Marc's KX3 (30 November): the bird (wings up, wings down), striped clouds, leaves and a jumping fish, cut by
+  // checks/rooms_sheet_cut.py. Each is one small picture moved by transform only.
+  function lifeImg(parent, src, w, h) { var d = lifeEl(parent, '', w, h); var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = sprSrc(src);
+    im.style.cssText = 'display:block;width:100%;height:100%'; d.appendChild(im); d._im = im; return d; }
   function buildLife(el, L) {
-    var c = ['#fff7ee', '#ffe3ea', '#efe4ff'], out = { clouds: [], leaves: [], bird: null }, uid = 'lc' + el.dataset.room;   // one id per room: shared clip ids clip with the wrong shape
-    L.clouds.forEach(function (k, i) {
-      var w = k[2], svg = '<svg viewBox="0 0 220 90" width="' + w + '" height="' + (w * 90 / 220) + '"><defs><clipPath id="' + uid + i + '"><path d="M20 80 Q0 80 8 60 Q4 36 34 38 Q44 10 80 18 Q104 0 130 20 Q170 10 178 40 Q216 40 210 66 Q214 82 190 82Z"/></clipPath></defs><g clip-path="url(#' + uid + i + ')" opacity=".92"><rect width="220" height="30" fill="' + c[0] + '"/><rect y="30" width="220" height="28" fill="' + c[1] + '"/><rect y="58" width="220" height="40" fill="' + c[2] + '"/></g></svg>';
-      out.clouds.push({ d: lifeEl(el, svg, w, w * 90 / 220), x: k[0], y: k[1], w: w, v: 7 + i * 2 });
-    });
-    L.leafTrees.forEach(function (t, k) { for (var i = 0; i < 2; i++) out.leaves.push({ d: lifeEl(el, '<svg viewBox="0 0 30 20" width="30" height="20"><path d="M2 10 Q15 -4 28 10 Q15 24 2 10Z" fill="#d9a03a" stroke="#7a5418" stroke-width="2"/></svg>', 30, 20), tree: t, t: i * 0.5 + k * 0.25 }); });
-    out.bird = { d: lifeEl(el, BIRD[0], 80, 40), on: false, next: 3, f: 0 }; out.bird.d.style.display = 'none';
+    var out = { clouds: [], leaves: [], bird: null, fish: null };
+    L.clouds.forEach(function (k, i) { var w = k[2], src = i % 2 ? 'kx3_cloud_b' : 'kx3_cloud_a', r = i % 2 ? 279 / 450 : 266 / 451;
+      out.clouds.push({ d: lifeImg(el, src, w, w * r), x: k[0], y: k[1], w: w, v: 7 + i * 2 }); });
+    L.leafTrees.forEach(function (t, k) { for (var i = 0; i < 2; i++) out.leaves.push({ d: lifeImg(el, (i + k) % 2 ? 'kx3_leaf_green' : 'kx3_leaf_gold', 26, 30), tree: t, t: i * 0.5 + k * 0.25 }); });
+    out.bird = { d: lifeImg(el, 'kx3_bird_up', 64, 60), on: false, next: 3, f: 0 }; out.bird.d.style.display = 'none';
+    var pre = new Image(); pre.src = sprSrc('kx3_bird_down');
+    if (L.fish) { out.fish = { d: lifeImg(el, 'kx3_fish_a', 58, 70), on: false, next: 2.5, t: 0, L: L.fish }; out.fish.d.style.display = 'none'; }
     return out;
   }
+  function animFish(F, dt) {    // a fish leaps out of the rushing water and back, turned along its path; one in three jumps tail first
+    if (!F.on) { F.next -= dt; if (F.next > 0) return;
+      var z = F.L; F.on = true; F.t = 0; F.dir = Math.random() < 0.5 ? 1 : -1; F.back = Math.random() < 0.33;
+      F.x0 = z.x[0] + Math.random() * (z.x[1] - z.x[0] - 220); F.y0 = z.y; F.len = 200; F.hgt = z.h; F.d.style.display = ''; F.next = 5 + Math.random() * 7; return; }
+    F.t += dt / 1.1; if (F.t >= 1) { F.on = false; F.d.style.display = 'none'; return; }
+    var p = F.t, x = F.x0 + (F.dir > 0 ? p : 1 - p) * F.len, y = F.y0 - 4 * F.hgt * p * (1 - p);
+    var vx = F.dir * F.len, vy = -4 * F.hgt * (1 - 2 * p), ang = Math.atan2(vy, vx) * 180 / Math.PI;     // along the path
+    if (F.back) ang += 180;                                                                                  // tail first
+    F.d.style.transform = 'translate3d(' + (x - 29).toFixed(1) + 'px,' + (y - 35).toFixed(1) + 'px,0) rotate(' + (ang + 45).toFixed(1) + 'deg)';   // the drawn fish points up-right (45 degrees)
+  }
   function animLife(L, R, dt, t) {
+    if (L.fish && !ALIVE.reduce) animFish(L.fish, dt);
     L.clouds.forEach(function (k) { k.x += k.v * dt; if (k.x > W) k.x = -k.w; k.d.style.transform = 'translate3d(' + k.x.toFixed(1) + 'px,' + k.y + 'px,0)'; });
     L.leaves.forEach(function (k) { k.t += dt / 7; if (k.t > 1) k.t -= 1; var tr = k.tree, p = k.t, y = tr[2] - (tr[2] - tr[1]) * p, x = tr[0] + Math.sin(p * 9 + tr[0]) * 40;
       k.d.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (Math.sin(p * 12) * 40).toFixed(1) + 'deg)'; k.d.style.opacity = Math.min(1, Math.min(p, 1 - p) * 6).toFixed(2); });
     var b = L.bird;
     if (!b.on) { b.next -= dt; if (b.next <= 0) { b.on = true; b.back = Math.random() < 0.3; b.dir = Math.random() < 0.5 ? 1 : -1; b.x = b.dir > 0 ? -100 : W + 20; b.y = R.life.sky[0] + Math.random() * (R.life.sky[1] - R.life.sky[0] - 60); b.d.style.display = ''; b.next = 15 + Math.random() * 15; } return; }
     b.x += b.dir * 170 * dt; b.f += dt;
-    var flap = Math.floor(b.f * (b.back ? 5 : 7)) % 2; if (flap !== b.flap) { b.flap = flap; b.d.innerHTML = BIRD[b.back ? 1 - flap : flap]; }
+    var flap = Math.floor(b.f * (b.back ? 5 : 7)) % 2; if (flap !== b.flap) { b.flap = flap; b.d._im.src = sprSrc((b.back ? 1 - flap : flap) ? 'kx3_bird_down' : 'kx3_bird_up'); }
     var face = b.back ? -b.dir : b.dir;
     b.d.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,' + (b.y + Math.sin(b.f * 3) * 6).toFixed(1) + 'px,0)' + (face > 0 ? '' : ' scaleX(-1)');
     if (b.x < -220 || b.x > W + 220) { b.on = false; b.d.style.display = 'none'; }
@@ -857,6 +879,32 @@ var GMQRooms = (function () {
       var P = KX8[d[0]], h = depthH(R, d[2]) * P.cm / 130, w = h * P.r;
       return { piece: d[0], x: d[1], y: d[2], flip: !!d[3], sway: d[4] ? 0 : P.sway, w: w, h: h, box: [d[1] - w / 2, d[2] - h, d[1] + w / 2, d[2]] };
     });
+  }
+  // ---------- creatures and people from Marc's sheets (KX2, KX4, ...; cut by checks/rooms_sheet_cut.py) ----------
+  // A prop: { id, img, x, y (its base), cm (real height; the cadet is 130), r (width/height), flip, hidden (shown only when
+  // tapped), tapImg (shown for a moment when tapped) }. Each prop is also a tap spot, listed before the room's own spots,
+  // so a tap on the creature reaches the creature, not the rock under it.
+  function propBox(R, p) { var h = depthH(R, p.y) * p.cm / 130, w = h * p.r; return [p.x - w / 2, p.y - h, p.x + w / 2, p.y]; }
+  function initProps() {
+    Object.keys(ROOMS).forEach(function (id) { var R = ROOMS[id]; if (!R.props) return;
+      R.props.forEach(function (p) { var b = propBox(R, p), pad = 20;
+        R.spots.unshift({ id: p.id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], stand: p.stand, face: p.face, prop: true }); }); });
+  }
+  function buildProps(el, id) {
+    var R = ROOMS[id]; el._props = {};
+    R.props.forEach(function (p) {
+      var b = propBox(R, p), d = document.createElement('div'); d.className = 'dress prop'; d.dataset.prop = p.id;
+      d.style.cssText = 'left:' + b[0].toFixed(1) + 'px;top:' + b[1].toFixed(1) + 'px;width:' + (b[2] - b[0]).toFixed(1) + 'px;height:' + (b[3] - b[1]).toFixed(1) + 'px;z-index:' + Math.round(p.y) + (p.flip ? ';transform:scaleX(-1)' : '') + (p.hidden ? ';opacity:0;transition:opacity .35s' : '');
+      var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = sprSrc(p.img); d.appendChild(im);
+      if (p.tapImg) { var im2 = new Image(); im2.src = sprSrc(p.tapImg); }      // load the second pose now, so the swap is instant
+      el.appendChild(d); el._props[p.id] = { d: d, im: im, p: p };
+    });
+  }
+  function tapProp(id) {     // the creature answers: the digger peeks out, the cat yawns
+    var el = rooms[S.room], o = el && el._props && el._props[id]; if (!o) return;
+    var p = o.p, still = ALIVE.reduce;
+    if (p.hidden) { o.d.style.opacity = '1'; clearTimeout(o.t); o.t = setTimeout(function () { o.d.style.opacity = '0'; }, still ? 2500 : 2200); }
+    if (p.tapImg && !still) { o.im.src = sprSrc(p.tapImg); clearTimeout(o.t2); o.t2 = setTimeout(function () { o.im.src = sprSrc(p.img); }, 1600); }
   }
   function buildDress(el, id) {
     dressBoxes(id).forEach(function (b, i) {
@@ -1113,6 +1161,7 @@ var GMQRooms = (function () {
   }
   function showSpot(id) {
     var w = WORDS[id] ? WORDS[id](S) : '', b = [];
+    tapProp(id);
     if (id === 'switch') {
       b.push([S.lit ? 'Push it down' : 'Pull it up', function () {
         S.lit = !S.lit; save(); applyLight(); drawReadout();
@@ -1244,6 +1293,7 @@ var GMQRooms = (function () {
     els.pocket = document.querySelector('#pocket .items');
     S = load() || fresh();
     layout();
+    initProps();
     Object.keys(ROOMS).filter(function (id) { return (ROOMS[id].world || 'station') === WORLD; }).forEach(buildRoom);
     darkCv = document.createElement('canvas'); darkCv.id = 'dark'; darkCv.width = 500; darkCv.height = 281;
     darkCv.style.width = '2000px'; darkCv.style.height = '1125px'; darkCtx = darkCv.getContext('2d');
