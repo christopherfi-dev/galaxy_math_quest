@@ -1280,3 +1280,9 @@ These are Marc's words, tidied. They are not on the form above.
   - The crew's three cards: no picture; the cards page draws them as GMQ card backs [Source: the cards thread, 30 November].
   - "What next" for Marc: the KIS Station painted would be 8 rooms, one picture each (no dark/lit), about 20 minutes in Gemini; its own colours so it is not Tally Station; Arrival Dock and Engine Core Bay first. Marc's call.
   - `checks/rooms_gemini_next_test.py`: ALL PASSED (every cadet box equals its source box plus the flags line; attachments, names and order).
+- **Cadets 2 to 8 walking, and C8 (painted rooms thread, 30 November; Marc's batch 4 in a fresh Gemini chat).**
+  - Every cadet now walks with Marc's drawn steps from every side, except cadet 2 to the side (CW2-R is still a 512 px preview; it keeps the cut-out legs). Test page: `rooms/?cadet=2` to `?cadet=8`. Left is the right sheet mirrored.
+  - CW4-R kept with its 4% head bob: the tallest frame is the passing step, where a real walker is highest (`rooms_cw_frames.py --bob-ok`, used only for this). The first CW6-F crouched (10%); its redo passes and is in.
+  - CW2-B had a lettered patch and a yellow patch on the shoulders: painted over as the plain station badge (`rooms_cv_badges.py cadet_2_walk_B`). No other frame has a flag or writing.
+  - C8 is cut into 10 pieces (`c8_*`: the two star-map halves, which fit at the torn edge; the Chief's diary (green) and Ravi's notebook (orange), open and blank; the beeper with its tag; the recorder; the card; three presents). Placed [Proposal]: the map halves on Ravi's bunk and by the Galley panel, the nook's finds beside the Hangar's floor hatch. The cutter now drops a neighbour's tip that reaches into a piece's box (the beeper's tag was in the card's).
+  - C9 waits for a full-size download.
