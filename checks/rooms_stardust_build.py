@@ -50,7 +50,7 @@ room('control', 'R03', 'Control Room', True, False,
   [1000, 900, 'back'],
   [S('adaNote', [760,230,850,310], [700,520], 'back'), S('mcScreen', [500,80,860,320], [640,520], 'back'),
    S('computer', [860,0,1080,530], [800,620], 'right'), S('drawer', [960,560,1360,780], [1000,880], 'back'),
-   S('wallChart', [1310,180,1500,320], [1430,520], 'back'), S('thermo', [1860,580,1950,780], [1760,820], 'right'),
+   S('wallChart', [1310,180,1500,320], [1430,520], 'back'), S('thermo', [1874,590,1926,737], [1760,820], 'right'),
    S('toListening', [110,230,400,900], [290,820], 'left', ('listening', 'toControl', -1, 0)),
    S('toPower', [1600,230,1900,840], [1730,800], 'right', ('power', 'toControl', 1, 0)),
    S('toCommon', [700,930,1300,1000], [1000,975], 'front', ('common', 'toControl', 0, 1))])
@@ -73,7 +73,7 @@ room('greenhouse', 'R05', 'Greenhouse', True, False,
   [1000, 800, 'back'],
   [S('bed1', [400,340,700,500], [560,540], 'back'), S('bed2', [830,340,1170,480], [1000,520], 'back'),
    S('bed3', [1290,340,1590,500], [1400,560], 'back'), S('emptyBed', [180,500,470,800], [500,740], 'left'),
-   S('can', [1430,600,1530,680], [1400,720], 'right'), S('thermo', [200,400,270,560], [520,600], 'left'),
+   S('can', [1430,600,1530,680], [1400,720], 'right'), S('thermo', [219,418,277,558], [520,600], 'left'),
    S('vent', [640,20,800,130], [720,520], 'back', ('observatory', 'vent', 0, -1)),      # before the window: its box lies inside the window's
    S('window', [440,0,1500,240], [1000,700], 'back'),
    S('toLiving', [1600,230,1860,830], [1720,820], 'right', ('living', 'toGreenhouse', 1, 0)),
@@ -86,7 +86,7 @@ room('living', 'R06', 'Living Quarters', True, False,
   [S('chiefLocker', [835,200,915,450], [870,510], 'back'), S('lockers', [680,180,990,450], [800,510], 'back'),
    S('underBunk', [400,500,620,560], [650,610], 'left'), S('ravisBunk', [390,220,620,400], [650,580], 'left'),
    S('bunks', [390,400,620,560], [650,620], 'left'), S('neatBunk', [1330,220,1590,560], [1300,610], 'right'),
-   S('switch', [60,610,160,720], [290,860], 'left'), S('thermo', [1160,180,1210,330], [1200,510], 'back'),
+   S('switch', [60,610,160,720], [290,860], 'left'), S('thermo', [1166,181,1202,310], [1200,510], 'back'),
    S('hatch', [1000,60,1110,440], [1060,490], 'back', ('listening', 'hatch', 0, -1)),
    S('ceiling', [200,0,1800,140], [1000,800], 'back'),
    S('toGreenhouse', [100,230,370,880], [290,860], 'left', ('greenhouse', 'toLiving', -1, 0)),
@@ -111,7 +111,7 @@ room('engine', 'R08', 'Engine Room', True, False,
   [[[900,480],[1450,480],[1450,660],[900,660]], [[1560,620],[1900,600],[1900,1000],[1720,1000]]],
   [1000, 850, 'back'],
   [S('speakingPipe', [870,300,960,640], [820,680], 'right'), S('engine', [920,40,1450,660], [1150,700], 'back'),
-   S('tallyWall', [500,240,660,430], [580,650], 'back'), S('thermo', [90,550,170,690], [330,900], 'left'),
+   S('tallyWall', [500,240,660,430], [580,650], 'back'), S('thermo', [100,550,165,722], [330,900], 'left'),
    S('ladder', [690,0,880,500], [780,570], 'back', ('power', 'ladder', 0, -1)),
    S('glass', [260,400,470,900], [450,880], 'left', ('common', 'glass', -1, 0)),
    S('toFuel', [760,940,1240,1000], [1000,975], 'front', ('fuel', 'toEngine', 0, 1))])
@@ -166,7 +166,7 @@ room('food', 'R14', 'Food Storage', True, True,
   [1000, 800, 'back'],
   [S('behindCrates', [1480,420,1560,560], [1520,630], 'back'), S('crate1', [560,340,760,520], [700,580], 'back'),
    S('crate2', [1270,380,1480,600], [1220,660], 'right'), S('clipboard', [1170,270,1225,350], [1180,470], 'back'),
-   S('shelf', [580,180,780,420], [870,470], 'left'), S('thermo', [40,570,110,770], [260,880], 'left'),
+   S('shelf', [580,180,780,420], [870,470], 'left'), S('heaterDial', [112,591,165,690], [260,880], 'left'), S('thermo', [47,575,120,767], [260,880], 'left'),
    S('toSickbay', [100,220,380,860], [290,850], 'left', ('sickbay', 'toFood', -1, 0)),
    S('toGalley', [830,80,1150,420], [990,450], 'back', ('galley', 'toFood', 0, -1)),
    S('cargo', [1600,220,1880,840], [1720,830], 'right', ('docking', 'cargo', 1, 0), sealed=True)])
@@ -184,6 +184,15 @@ EXTRA = {
   # the glow stars (C, the birthday hunt, link 2): the crew's four names in glow letters, and an arrow of stars from RAVI to his bunk
   # (the left upper bunk, ravisBunk), so the clue reads in the dark [Source: Scope 5a: "the crew's four names, written in stars ... the stars make an arrow to Ravi's bunk"]
   'living': "onlyDark: 'stars', stars: [[800,55,13],[742,63,11],[684,74,13],[628,89,11],[576,110,13],[500,178,16],[506,136,12],[513,95,10],[539,163,12],[578,147,10],[1180,95,8],[1560,105,9]],\n      starWords: [['RAVI',800,40,34],['ADA',1260,52,34],['TEO',1430,52,34],['NOK',1610,52,34]],\n      glowHoles: [[630,110,270],[1430,55,280]],   // C: glow stars on the ceiling, seen only in the dark (charged by the main lights first)",
+}
+# blank faces the game writes on (J4: the thermometer's sign, the safe range), as 4 corners: top-left, top-right, bottom-right,
+# bottom-left (as BOOK_PAGES), measured on the lit pictures. Food Storage has no sign by its thermometer: a small control box with a
+# tiny screen and knobs (the spot heaterDial); its screen is too small to read, so the range goes in the close-up there.
+FACES = {
+  'living':     {'thermoSign': [[1225,219],[1300,218],[1300,267],[1225,268]]},
+  'engine':     {'thermoSign': [[166,547],[253,502],[267,593],[182,654]]},
+  'greenhouse': {'thermoSign': [[279,410],[347,354],[351,405],[285,466]]},
+  'control':    {'thermoSign': [[1935,646],[1973,680],[1960,760],[1923,726]]},
 }
 # where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
 PLACES = {
@@ -274,6 +283,7 @@ for rid, r in R.items():
              "      blocks: [%s]," % ', '.join(json.dumps(b).replace(' ', '') for b in r['blocks']),
              "      start: { x: %d, y: %d, face: '%s' }," % tuple(r['start'])]
     if rid in EXTRA: lines.append("      " + EXTRA[rid])
+    if rid in FACES: lines.append("      faces: { " + ", ".join("%s: %s" % (k, json.dumps(v).replace(' ', '')) for k, v in FACES[rid].items()) + " },   // blank faces the game writes on (corners: TL, TR, BR, BL)")
     if rid in PLACES: lines.append("      places: { " + ", ".join("%s: { img: '%s', x: %d, y: %d, h: %d }" % ((k,) + v) for k, v in PLACES[rid].items()) + " },   // where the cut-outs stand (the builder places them)")
     lines.append("      spots: [")
     sp = []
