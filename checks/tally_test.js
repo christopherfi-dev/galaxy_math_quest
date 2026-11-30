@@ -6,7 +6,7 @@
 //   - the Entry Hall's west way is the Galley; the sealed cargo door says why before the power, and opens to Food Storage after
 //   - before the power: rooms dark (A1), no light-only secret can be tapped, the duty board dark, the old Voltara page too faint to read
 //   - the Teacher's "Tally: power back": lights on, the wheel tracks and the Voltara page can be found, the duty board readable
-//   - every job spot (the bay's screen, the tanks, the log screen, the launch console) says "This job comes soon." and nothing else happens
+//   - every job spot not built yet (the tanks, the launch console, the crates) says "This job comes soon."; the lever trips while the heater is stuck (v114)
 //   - the Hangar: Teo's card behind the wheel block; the floor hatch will not open without Mop
 //   - a reload: the same room, cadet, pocket and secrets; no picker and no story again
 //   - My ship: "Change my cadet" opens the picker; the new cadet walks
@@ -50,10 +50,10 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await p.evaluate(() => { try { readOk(true); } catch (e) {} });
     await shot(p, `tally_${name}_2_docking`);
     // a job spot
-    await tap(p, 'tempbox'); want(`${name}: the bay's screen: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'tempbox'); want(`${name}: the bay's screen shows the bay's warmth (a thermometer to read, v114)`, /warmth of the bay: \d+ degrees\.$/.test(await lastLine(p)), await lastLine(p));
     await tap(p, 'cargo'); want(`${name}: the cargo door says why it is shut`, /shut itself when the power failed/.test(await lastLine(p)), await lastLine(p));
     // the book in the dark
-    await tap(p, 'book'); await btn(p, /Open the book/); await sleep(200);
+    await tap(p, 'book'); await btn(p, /Look at the back pages/); await sleep(200);
     const bk = await p.evaluate(() => ({ f: Object.assign({}, S.tally.found), panel: document.querySelector('#tallyview .rm-close').classList.contains('show'), txt: document.querySelector('#tallyview .rm-gauge .scr').textContent }));
     want(`${name}: the visitors' book: the pilot's note found, the Voltara page too faint in the dark`, bk.f.pilot && !bk.f.voltara && bk.panel && /Too dim/.test(bk.txt) && !/Nomad/.test(bk.txt), JSON.stringify(bk.f));
     await p.evaluate(() => GMQRooms.closeUp());
@@ -79,12 +79,12 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await shot(p, `tally_${name}_3_duty`);
     await p.evaluate(() => GMQRooms.closeUp());
     await goTo(p, 'docking');
-    await tap(p, 'book'); await btn(p, /Open the book/); want(`${name}: in full light the old Voltara page can be read`, await p.evaluate(() => !!S.tally.found.voltara && /Nomad/.test(document.querySelector('#tallyview .rm-gauge').textContent)), await lastLine(p));
+    await tap(p, 'book'); await btn(p, /Look at the back pages/); want(`${name}: in full light the old Voltara page can be read`, await p.evaluate(() => !!S.tally.found.voltara && /Nomad/.test(document.querySelector('#tallyview .rm-gauge').textContent)), await lastLine(p));
     await p.evaluate(() => GMQRooms.closeUp());
     await goTo(p, 'food'); want(`${name}: after the power the cargo door opens to Food Storage`, await p.evaluate(() => S.tally.room === 'food'), await p.evaluate(() => S.tally.room));
     await goTo(p, 'docking');
     await goTo(p, 'hangar');
-    for (const id of ['tanks', 'logscreen', 'console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
+    for (const id of ['tanks', 'console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
     await tap(p, 'bay'); await btn(p, /wheel block/); await sleep(100);
     if (await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].some(b => /Look behind it/.test(b.textContent)))) await btn(p, /Look behind it/);
     want(`${name}: Teo's card behind the wheel block`, await p.evaluate(() => !!S.tally.found.teo && S.tally.pocket.indexOf('teo') >= 0), await lastLine(p));
@@ -153,7 +153,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     want('station: the speaking pipe: a beep from under the Hangar', await p.evaluate(() => !!S.tally.found.pipe) && /under the Hangar floor/.test(await lastLine(p)), await lastLine(p));
     await goTo(p, 'power'); await tap(p, 'spareBox'); await btn(p, /Take the battery/); await tap(p, 'plan'); await btn(p, /Pull it out/);
     want('station: the Power Room: the battery and the plan', await p.evaluate(() => S.tally.pocket.indexOf('battery') >= 0 && !!S.tally.found.plan));
-    await tap(p, 'lever'); want('station: the power lever is a job: "This job comes soon."', /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'lever'); want('station: the power lever trips while the heater is stuck (v114)', /trip off/.test(await lastLine(p)), await lastLine(p));
     await goTo(p, 'engine'); await goTo(p, 'fuel'); await tap(p, 'drumGap'); await btn(p, /Put in the battery/); await sleep(300);
     want('station: Mop wakes', await p.evaluate(() => S.tally.robotAwake));
     await goTo(p, 'hangar'); await sleep(1500);
