@@ -190,8 +190,8 @@ PLACES = {
   'power':       {'spareBox': ('c3_spare_parts', 1220, 790, 70)},
   'greenhouse':  {'bed1': ('c5_dry_a', 550, 450, 130), 'bed2': ('c5_dry_corn', 1000, 440, 170), 'bed3': ('c5_dry_b', 1440, 450, 130),
                   'emptyBed': ('c5_sprout', 330, 650, 40), 'can': ('c3_watering_can', 1480, 670, 75)},
-  'living':      {'chiefLocker': ('c3_padlock', 875, 330, 28), 'underBunk': ('tin', 520, 555, 45)},
-  'galley':      {'cup': ('c3_mug', 1365, 600, 32), 'tinShelf': ('c3b_cocoa', 560, 210, 40)},
+  'living':      {'chiefLocker': ('c3_padlock', 875, 330, 28), 'underBunk': ('tin', 520, 555, 45), 'ravisBunk': ('c8_map_left', 505, 335, 70)},   # half the star map, from under Ravi's mattress
+  'galley':      {'cup': ('c3_mug', 1365, 600, 32), 'tinShelf': ('c3b_cocoa', 560, 210, 40), 'wallPanel': ('c8_map_right', 1505, 445, 85)},   # the other half, behind the loose panel
   'fuel':        {'drumGap': ('robot', 1540, 805, 150)},
   'sickbay':     {'cupboard': ('c3b_firstaid', 700, 300, 60), 'underBed': ('c3b_notebook', 505, 765, 40)},   # Ravi's notebook in the dark under the bed; the stick is in Nok's locker (the story)
   'food':        {'clipboard': ('c3_clipboard', 1197, 350, 55), 'behindCrates': ('c3_seed_packet', 1520, 545, 48)},

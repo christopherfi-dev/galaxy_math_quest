@@ -34,17 +34,22 @@ BOXES_FILES = {   # every shoulder flag or flag-like patch, by the cut file's na
   # shoulders, part of its suit's design (blue gloves and boots), not flags.                                                                              # sheet CV8: a small grey patch
   'cadet_1_walk_R_3': [80, 197, 117, 231],                                                                            # CW1-R and CW1-F: US flags
   'cadet_1_walk_F_1': [156, 194, 175, 216], 'cadet_1_walk_F_2': [157, 190, 176, 212], 'cadet_1_walk_F_3': [156, 191, 175, 214], 'cadet_1_walk_F_4': [155, 195, 175, 215],
+  'cadet_2_walk_B_1': [33, 192, 50, 208], 'cadet_2_walk_B_1#2': [178, 193, 192, 212], 'cadet_2_walk_B_2': [39, 193, 53, 215], 'cadet_2_walk_B_2#2': [170, 192, 185, 215],
+  'cadet_2_walk_B_3': [33, 190, 50, 208], 'cadet_2_walk_B_3#2': [173, 188, 190, 212], 'cadet_2_walk_B_4': [39, 193, 53, 217], 'cadet_2_walk_B_4#2': [171, 192, 185, 215],   # CW2-B: a lettered patch and a yellow patch
   'cadet_1_walk_B_1': [29, 190, 48, 213], 'cadet_1_walk_B_2': [31, 192, 49, 213], 'cadet_1_walk_B_3': [28, 190, 50, 220], 'cadet_1_walk_B_4': [25, 190, 43, 218],   # CW1-B: a striped flag
 }
 MIRROR = {'cadet_spare': ('right', 'left')}   # CV5's right view has blond hair (brown in the others): use its left view, mirrored.
                                    # A recolour is not clean: the blond and the skin share a hue, so the face blotched.
 
 if __name__ == '__main__':
-    for n, (dst, src) in MIRROR.items():
+    for n, (dst, src) in (MIRROR.items() if len(__import__('sys').argv) == 1 else []):
         im = Image.open(f'docs/rooms/img/{n}_{src}.png').transpose(Image.FLIP_LEFT_RIGHT)
         im.save(f'docs/rooms/img/{n}_{dst}.png', optimize=True); im.save(f'docs/rooms/img/{n}_{dst}.webp', quality=86, method=6); print('mirror:', n, dst, 'from', src)
+    import sys
+    only = sys.argv[1:]      # names to badge (prefixes), e.g. cadet_2_walk_B: badges only those files, so a new sheet's frames can be done alone
     done = {}
     for name, box in BOXES_FILES.items():
+        if only and not any(name.startswith(o) for o in only): continue
         fn = f'docs/rooms/img/{name.split("#")[0]}'
         if os.path.exists(fn + '.png'): im = done.get(fn) or Image.open(fn + '.png').convert('RGBA'); badge(im, box); done[fn] = im
     for fn, im in done.items():
