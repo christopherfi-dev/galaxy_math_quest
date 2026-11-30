@@ -363,3 +363,16 @@ Already made and kept: the Docking Bay, dark and lit; the sleeping robot, the ba
 - **The walk frames are renamed** `cadet_1_walk_R_1..4` and `cadet_1_walk_F_1..4`.
 - **Picture:** `cadets_1_to_8_cut.webp` (seven cadets and the spare, four views each).
 - **Still to come:** cadet 3 at full size, CW1-B, R08-lit.
+
+## 6g. The last three (painted rooms thread, 30 November)
+
+- **Cadet 3** (the boy with straight black hair, sheet CV3) is cut as `cadet_3_*`. It has no flag patches. **All eight cadets now have four views** (`cadets_1_to_8_front.webp`).
+- **Caught:** the new cadet 3 was saved over the old `CV3.webp`, which was cadet 4's sheet (the red-haired girl).
+  - That sheet is restored from commit 9356527 as `batch3/CV3_first_C1place4.webp`, and `rooms_sheet_cut.py` cuts cadet 4 from it.
+  - Re-cutting CV3 now gives cadet 3 and leaves cadet 4 alone.
+- **CW1-B** (cadet 1 walking away) is cut as `cadet_1_walk_B_1..4`.
+  - A striped flag on one shoulder in all four frames is covered by the station badge.
+  - Cadet 1 now walks with drawn steps in all four directions (left mirrored); standing, it shows its own four views.
+  - Strip: `proposals/pictures_chronosia_painted_2026-11-29/cadet_1_walk_all_four.webp`.
+- **R08-lit is not used** (it is another camera). The fallback, the game lighting R08-dark itself, waits for the outcome of Marc's one redo, as the main thread asked.
+- **Checks:** `rooms_alive_test` now also checks that the four walking-away frames play. It, `rooms_test`, `rooms_dress_test` and `rooms_doors_book_test`: **ALL PASSED**.

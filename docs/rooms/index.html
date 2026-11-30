@@ -1510,10 +1510,10 @@ var GMQRooms = (function () {
     // legs from the side). When CW1-R (CV1 walking) comes, CV1 becomes the default with its own drawn steps.
     // [30 November, later] CW1-R and CW1-F came: CV1 is the default, with its own drawn steps from the side (left mirrored) and from the
     // front, and the cut-out legs from the back until CW1-B comes. ?cadet=old shows the first test cadet with CW1's side steps.
-    var R4 = ['cadet_1_walk_R_1', 'cadet_1_walk_R_2', 'cadet_1_walk_R_3', 'cadet_1_walk_R_4'], F4 = ['cadet_1_walk_F_1', 'cadet_1_walk_F_2', 'cadet_1_walk_F_3', 'cadet_1_walk_F_4'];
+    var R4 = ['cadet_1_walk_R_1', 'cadet_1_walk_R_2', 'cadet_1_walk_R_3', 'cadet_1_walk_R_4'], F4 = ['cadet_1_walk_F_1', 'cadet_1_walk_F_2', 'cadet_1_walk_F_3', 'cadet_1_walk_F_4']; var B4 = ['cadet_1_walk_B_1', 'cadet_1_walk_B_2', 'cadet_1_walk_B_3', 'cadet_1_walk_B_4'];   // CW1-B: walking away
     var CADET = /[?&]cadet=old/.test(location.search)
       ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440, [WALK.right, WALK.ratio]], right: ['cadet_right', 183 / 440, [WALK.right, WALK.ratio]] }
-      : { front: ['cadet_1_front', 184 / 438, [F4, 200 / 440]], back: ['cadet_1_back', 190 / 437], left: ['cadet_1_left', 160 / 441, [R4, 209 / 440]], right: ['cadet_1_right', 160 / 441, [R4, 209 / 440]] };
+      : { front: ['cadet_1_front', 184 / 438, [F4, 200 / 440]], back: ['cadet_1_back', 190 / 437, [B4, 212 / 440]], left: ['cadet_1_left', 160 / 441, [R4, 209 / 440]], right: ['cadet_1_right', 160 / 441, [R4, 209 / 440]] };
     ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet(CADET[f][0], CADET[f][1], f === 'left' || f === 'right', CADET[f][2] || null); });
     robotSpr = makeSprite('robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
     ['battery', 'tin'].forEach(function (k) { thingSpr[k] = makeSprite(k, SPRITE_RATIO[k]); });

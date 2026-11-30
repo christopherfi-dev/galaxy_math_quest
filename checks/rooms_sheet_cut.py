@@ -16,8 +16,9 @@ DS = 'proposals/pictures_stardust_2026-11-28/batch3/'   # Stardust's cadets (CV1
 OUT = 'docs/rooms/img/'
 # Stardust's cadets are named by their place in C1, the row of eight the children choose from (30 November; the main thread's
 # table in batch3/README.md). The sheets' own numbers do not all match C1. CV5 is a near-copy of cadet 1 and is kept as a spare.
-# C1 place 3 (the boy with straight black hair) has no full-size sheet yet.
-OUTNAME = {'CV1': 'cadet_1', 'CV2': 'cadet_2', 'CV3': 'cadet_4', 'CV4': 'cadet_5', 'CV5': 'cadet_spare', 'CV6': 'cadet_6', 'CV7': 'cadet_7', 'CV8': 'cadet_8'}
+# CV3.webp was replaced by cadet 3 (straight black hair) on 30 November; the first CV3 (C1 place 4, the red-haired girl) is kept as
+# CV3_first_C1place4.webp, restored from commit 9356527.
+OUTNAME = {'CV1': 'cadet_1', 'CV2': 'cadet_2', 'CV3': 'cadet_3', 'CV3_first_C1place4': 'cadet_4', 'CV4': 'cadet_5', 'CV5': 'cadet_spare', 'CV6': 'cadet_6', 'CV7': 'cadet_7', 'CV8': 'cadet_8'}
 
 SHEETS = {   # names in reading order: row by row, left to right
   'KX1': ['front', 'back', 'left', 'right', 'tucked', 'nest_eggs', 'nest_hatching'],
@@ -28,7 +29,7 @@ SHEETS = {   # names in reading order: row by row, left to right
   'KX6': ['boat', 'map'],
   'KX7': ['rope_coiled', 'rope_thrown', 'capsule', 'pendulum'],
   'KQ3': ['runner_peach', 'runner_rose', 'runner_lilac', 'runner_blue', 'runner_mint', 'runner_gold', 'runner_coral', 'runner_teal', 'climber'],
-  **{f'CV{n}': ['front', 'back', 'left', 'right'] for n in range(1, 9)},   # each cadet from four sides; 'left' faces left
+  **{f'CV{n}': ['front', 'back', 'left', 'right'] for n in range(1, 9)}, 'CV3_first_C1place4': ['front', 'back', 'left', 'right'],   # each cadet from four sides; 'left' faces left
   'C3b': ['firstaid', 'cocoa', 'map', 'stick', 'notebook'],          # Stardust's things (batch 3)
   'C4b': ['front', 'back', 'left', 'right'],                         # the Supply Chief with her stick
   'C5': ['dry_a', 'dry_corn', 'dry_b', 'green_a', 'green_corn', 'green_b', 'sprout'],

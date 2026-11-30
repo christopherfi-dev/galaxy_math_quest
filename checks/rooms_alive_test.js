@@ -42,10 +42,11 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [tgtX, tgtY + 1]);   // turn
     await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
     await p.evaluate(([x, y]) => GMQRooms.walkTo(x, y), [tgtX - 20, tgtY - 160]);
-    const lifts = { a: false, b: false };
+    const lifts = { a: false, b: false }, backFrames = new Set();   // CV1 walks away with drawn frames (CW1-B); the old cadet with cut-out legs
     for (let i = 0; i < 12; i++) { await p.waitForTimeout(50); const l = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()');
+      if (l.wf !== null && l.wf >= 0) backFrames.add(l.wf);
       if (l.a && /translateY\(-[1-9]/.test(l.a)) lifts.a = true; if (l.b && /translateY\(-[1-9]/.test(l.b)) lifts.b = true; }
-    ok(lifts.a && lifts.b, `${world}: walking away (the back view), each leg lifts in turn`);
+    ok((lifts.a && lifts.b) || backFrames.size === 4, `${world}: walking away (the back view), ${backFrames.size ? 'the four drawn frames play (' + [...backFrames].sort().join(',') + ')' : 'each leg lifts in turn'}`);
     await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 20000 });
     await p.waitForTimeout(200);
     const still = await p.evaluate(legs.toString().replace(/^\(\) => /, '(()=>') + ')()');
@@ -104,8 +105,8 @@ const legs = () => { const c = GMQRooms.cadetEl(); const f = Object.keys(c).find
     const srcs = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => [...c[f].querySelectorAll('img')].filter(i => !i.classList.contains('wf')).map(i => i.src.split('/').pop().split('.')[0])[0]); });
     ok(srcs.every((s, i) => s === 'cadet_1_' + ['front', 'back', 'left', 'right'][i]), `the default cadet is CV1 from all four sides (${srcs.join(', ')})`);
     const frames = await p.evaluate(() => { const c = GMQRooms.cadetEl(); return Object.keys(c).map(f => c[f]._wf ? c[f]._wf.map(i => i.src.split('/').pop().split('.')[0]).join('+') : 'cut-out'); });
-    ok(/cadet_1_walk_F_1/.test(frames[0]) && frames[1] === 'cut-out' && /cadet_1_walk_R_1/.test(frames[2]) && /cadet_1_walk_R_1/.test(frames[3]),
-       `CV1 walks with its own drawn steps from the front (CW1-F) and the sides (CW1-R), and the cut-out legs from the back (${frames.map(f => f.split('+')[0]).join(', ')})`);
+    ok(/cadet_1_walk_F_1/.test(frames[0]) && /cadet_1_walk_B_1/.test(frames[1]) && /cadet_1_walk_R_1/.test(frames[2]) && /cadet_1_walk_R_1/.test(frames[3]),
+       `CV1 walks with its own drawn steps from the front (CW1-F), the back (CW1-B) and the sides (CW1-R) (${frames.map(f => f.split('+')[0]).join(', ')})`);
     await p.close();
   }
   // CV1's cut-out walk: each leg on its own, in opposite phase, the knee bending in turn; no whole-body lean or rocking

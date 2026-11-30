@@ -1255,3 +1255,4 @@ These are Marc's words, tidied. They are not on the form above.
   - R05 and R13 are now full size, and line up at 0 px.
   - Still to come: cadet 3 (straight black hair) at full size, CW1-B, R08-lit.
 - **Stardust, the last three (Marc, 2026-11-30):** CV3 (cadet 3, full size) and CW1-B (cadet 1 walking away; passes the walk check) kept. **R08-lit does not line up with R08-dark** (another camera and layout): one redo with only R08-dark attached; fallback, the game lights the dark picture itself. With that, every Stardust picture is made.
+- **The last Stardust pictures (painted rooms thread, 30 November).** Cadet 3 is cut, so all eight cadets have four views. CW1-B plays for walking away, so cadet 1 now walks with drawn steps in every direction (flags covered). The new CV3 had been saved over cadet 4's sheet: it is restored as `CV3_first_C1place4.webp`. R08-lit is unused; the lit-by-the-game fallback waits for Marc's redo.
