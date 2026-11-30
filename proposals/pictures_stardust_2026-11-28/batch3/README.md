@@ -53,3 +53,5 @@ So 7 of the 8 C1 cadets have a full-size sheet. Missing: the boy with straight b
 | CV3 | **keep**: C1 place 3 (the boy with straight black hair), four views, full size. All 8 cadets now have full-size sheets. |
 | CW1-B | **keep**: cadet 1 walking away; passes `rooms_walkcycle_measure.py` (feet within 6 px, helmets 419, legs differ 0.20-0.32). |
 | R08-lit | **does not match R08-dark**: a new room from another camera (the door further in, the engine smaller and further back, the right wall's pipes and vent gone, low walls added at the front). A lit copy must line up with its dark copy. Redo once with only R08-dark attached; fallback: the game lights R08-dark itself. |
+
+**Correction (main thread, 30 November):** saving the new cadet 3 as `CV3.webp` overwrote the earlier `CV3.webp`, which was C1 place 4 (the red-haired girl). The painted rooms thread restored it from commit 9356527 as `CV3_first_C1place4.webp`. So now: `CV3.webp` = cadet 3 (black hair); `CV3_first_C1place4.webp` = cadet 4. The table above that says "CV3 = C1 place 4" refers to the restored file.
