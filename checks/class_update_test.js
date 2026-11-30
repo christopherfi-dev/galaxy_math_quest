@@ -34,6 +34,10 @@ const verOf = buf => (String(buf).match(/id="t_ver">([^<]*)</) || [0, '?'])[1], 
     try { await p.goto(URL); await p.waitForTimeout(600); await p.evaluate(() => { try { localStorage.setItem('gmq-cards', 'off'); } catch (e) {} }); await makers[name](p);
       const before = await p.evaluate(() => { save(); return { ver: $('t_ver').textContent, mode: S.mode, room: S.room, cards: S.cards.length, q4: S.q4 || 0, cdone: S.c ? Object.keys(S.c.done).length : 0, stored: !!localStorage.getItem(KEY) }; }); if (before.ver !== VOLD || !before.stored) bad.push(`"${name}": the old game was not "${VOLD}" or was not stored (${before.ver})`);
       serving = NEW; await p.reload(); await p.waitForTimeout(900);
+      /* [v114] an older save with no cadet is asked once to pick one; a child picks, and every word comes back */
+      for (let k = 0; k < 20 && !(await p.locator('#cadpick').count()); k++) await p.waitForTimeout(150);
+      if (await p.locator('#cadpick').count()) { await p.click('#cadpick [data-cad="3"]'); await p.waitForTimeout(500);
+        if (await p.evaluate(() => !!document.querySelector('#cadpick') || (widget && /pick/.test(widget.kind || '')))) bad.push(`"${name}": after picking a cadet, the picker is still open: ` + await p.evaluate(() => (widget && widget.kind) + ' / ' + ($('toy').innerText || '').slice(0, 160))); }
       const after = await p.evaluate(() => ({ ver: $('t_ver').textContent, mode: S.mode, room: S.room, cards: S.cards.length, q4: S.q4 || 0, cdone: S.c ? Object.keys(S.c.done).length : 0, place: $('place').textContent })); if (after.ver !== VNEW) bad.push(`"${name}": the new page is not "${VNEW}" (${after.ver})`);
       for (const k of ['mode', 'room', 'cards', 'q4', 'cdone']) if (before[k] !== after[k]) bad.push(`"${name}": ${k} was ${before[k]}, is ${after[k]} after the update`);
       await p.evaluate(() => { act('look'); }); await p.waitForTimeout(500); await p.evaluate(() => { act('hint'); }); await p.waitForTimeout(400);
