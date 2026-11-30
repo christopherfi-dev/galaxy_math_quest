@@ -222,7 +222,7 @@ var GMQRooms = (function () {
       floor: [[480,470],[1520,470],[1640,560],[1860,880],[1880,990],[120,990],[140,940],[360,560]],
       blocks: [[[820,560],[1150,560],[1150,720],[820,720]], [[520,760],[880,760],[880,920],[520,920]]],
       start: { x: 1300, y: 800, face: 'front' },
-      darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560 }],   // under the radio desk
+      darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560, near: 320 }],   // under the radio desk
       spots: [
         { id: 'underDesk', box: [930,490,1080,560], stand: [980,760], face: 'back' },
         { id: 'radio', box: [880,400,1110,560], stand: [1000,760], face: 'back' },
@@ -417,7 +417,7 @@ var GMQRooms = (function () {
       floor: [[460,440],[1300,440],[1300,640],[1480,900],[1480,995],[500,995],[500,950],[120,900],[130,760],[350,560]],
       blocks: [[[420,400],[700,400],[700,570],[420,570]]],
       start: { x: 900, y: 850, face: 'back' },
-      darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800 }],   // the gap behind the drum rack's railing
+      darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800, near: 300 }],   // the gap behind the drum rack's railing
       places: { drumGap: { img: 'robot', x: 1540, y: 805, h: 150 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'drumGap', box: [1460,690,1620,830], stand: [1420,880], face: 'right' },
@@ -438,7 +438,7 @@ var GMQRooms = (function () {
       floor: [[440,430],[1560,430],[1650,520],[1860,880],[1880,995],[100,995],[100,880],[260,700]],
       blocks: [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
       start: { x: 1100, y: 800, face: 'back' },
-      darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792 }],   // under the bed
+      darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed
       places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
@@ -1205,7 +1205,9 @@ var GMQRooms = (function () {
     if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
     if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
-    if (R.darkPatches) R.darkPatches.forEach(function (P) { el.appendChild(darkPatch(P)); });
+    if (R.darkPatches) el._patches = R.darkPatches.map(function (P) { var d = darkPatch(P); el.appendChild(d);
+      var xs = P.poly.map(function (q) { return q[0]; }), ys = P.poly.map(function (q) { return q[1]; });
+      return { el: d, P: P, bb: [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)], op: -1 }; });
     els.stage.insertBefore(el, els.bar);
     rooms[id] = el;
     return el;
@@ -1448,6 +1450,15 @@ var GMQRooms = (function () {
       '<polygon points="' + P.poly.map(function (q) { return q.join(','); }).join(' ') + '" fill="rgba(3,6,14,' + P.a + ')" filter="url(#dp-' + P.id + ')"/></svg>';
     return d;
   }
+  function nearPatches() {   // a dark gap opens as the cadet walks close (its 'near' radius) and closes again as the cadet leaves
+    var el = rooms[S.room]; if (!el || !el._patches) return;
+    el._patches.forEach(function (p) {
+      var n = p.P.near, op = 1;
+      if (n) { var b = p.bb, dx = Math.max(b[0] - S.x, 0, S.x - b[2]), dy = Math.max(b[1] - S.y, 0, S.y - b[3]), d = Math.sqrt(dx * dx + dy * dy);
+        op = 0.15 + 0.85 * Math.max(0, Math.min(1, (d - n * 0.6) / (n * 0.4))); }      // full darkness beyond near; 0.15 within 0.6 of it
+      op = Math.round(op * 20) / 20; if (op !== p.op) { p.op = op; p.el.style.opacity = op; }
+    });
+  }
   function svgLayer(cls, inner) {
     var d = document.createElement('div'); d.className = cls;
     d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + inner + '</svg>';
@@ -1558,7 +1569,7 @@ var GMQRooms = (function () {
   }
   function drawAll(bob) {
     var R = ROOMS[S.room];
-    drawDark();
+    drawDark(); nearPatches();
     var shown = (!walk && ALIVE.look) ? ALIVE.look : S.face;      // a look to one side, while standing, never changes S.face
     ['front', 'back', 'left', 'right'].forEach(function (f) {
       var on = f === shown;

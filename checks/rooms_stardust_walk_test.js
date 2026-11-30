@@ -90,6 +90,14 @@ const BOARD = {
       el: !!document.querySelector('.room[data-room="' + id + '"] .darkPatch[data-patch="' + P.id + '"]') }); })); return out; });
   ok(dp.length === 3, `three dark patches (${dp.map(d => d.id + '.' + d.p).join(', ')})`);
   dp.forEach(d => ok(d.spot && d.onSpot && d.el && d.exitUnder.length === 0, `${d.id}.${d.p}: its spot exists, the patch lies on it, it is drawn, and no way out is under it`));
+  // the dark gap opens as the cadet walks close: dark from the room's start, nearly clear at the spot's stand point, dark again after
+  for (const d of dp) {
+    const op = async (where) => { await p.evaluate(([id, sid, where]) => { const R = GMQRooms.ROOMS[id], sp = R.spots.find(s => s.id === sid), at = where === 'stand' ? sp.stand : [R.start.x, R.start.y];
+      GMQRooms.place(id, at[0], at[1], 'back'); }, [d.id, d.p, where]); await p.waitForTimeout(300);
+      return p.evaluate(([id, sid]) => +getComputedStyle(document.querySelector('.room[data-room="' + id + '"] .darkPatch[data-patch="' + sid + '"]')).opacity, [d.id, d.p]); };
+    const far = await op('start'), near = await op('stand'), back = await op('start');
+    ok(far > 0.9 && near < 0.25 && back > 0.9, `${d.id}.${d.p}: dark from the start (${far}), open at its stand point (${near}), dark again on leaving (${back})`);
+  }
   // pictures: every room, dark and lit
   for (const id in ways) for (const lit of [false, true]) {
     await p.evaluate(([room, lit]) => { const s = GMQRooms.state, R = GMQRooms.ROOMS[room]; s.room = room; s.x = R.start.x; s.y = R.start.y; s.lit = lit; s.doorsOpen = false; localStorage.setItem('gmqRoomsTest_v1', JSON.stringify(s)); }, [id, lit]);
