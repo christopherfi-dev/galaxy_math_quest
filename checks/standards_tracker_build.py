@@ -9,7 +9,7 @@ Run:  python3 checks/standards_tracker_build.py      (standard library only)
 Then: python3 checks/standards_tracker_check.py      (every row against the game)
 
 Where the rows come from: the game file itself (version 108, the class link), read on
-29 November 2026; brought to version 110 the same day (110 changed two labels only), plus the Algora test page and the design notes for planned work.
+29 November 2026; brought to version 110 the same day (110 changed two labels only), and to version 112 on 30 November, plus the Algora test page and the design notes for planned work.
 The AERO codes are this thread's matching [Proposal]. Where the game's own log label
 names other codes, the note column says so.
 """
@@ -35,7 +35,7 @@ def r(id, place, galaxy, name, does, maths, g3, other, dok, status, own, test, n
                                 own, test, needs, earns, note, "", anchor, file])))
 
 
-L = "live v110"
+L = "live v112"
 # ---------------------------------------------------------------- the station
 P = "KIS Station"
 r("ST-1", P + " · Engine Bay", "Station", "Alien Artifacts (Engine Core)",
@@ -107,8 +107,9 @@ r("ST-S1", P + " · Dock", "Station", "The locker (a secret)",
 r("ST-B", P + " · Launch Bay", "Station", "Card battle (training screen)",
   "Plays battles with own cards against the computer.",
   "Cards show sums (AP + 10, ×2, round up); the child types nothing; the game works out every number.", "",
-  "none asked", "—", L, "—", "battle_wired_test.js; battle_engine_test.js", "all 15 station tasks", "nothing (rationed)",
-  "batTap", "No maths is asked or checked. Out of scope: the battle rules are Marc's.")
+  "none asked", "—", L, "—", "battle_wired_test.js; battle_engine_test.js",
+  "none for the practice deck (version 112); the 15 station tasks for own cards", "nothing (battles are earned by finishing quests)",
+  "batTap", "No maths is asked or checked. Version 112: the practice deck from the start, live battles with classmates on the server, battles earned by quests. Out of scope: the battle rules are Marc's.")
 
 # ---------------------------------------------------------------- the belt
 BE = [(1, "Add within 10", "1.OA.6 (below)"), (2, "Add within 20 (always crosses 10)", "1.OA.6, 2.OA.2 (below)"),
@@ -213,7 +214,8 @@ C = "Planet Chronosia"
 r("CH-1", C + " · Clock Tower", "Metrica", "Fix the clocks",
   "Fixes impossible digital clocks (3:67 → 4:07) and leaves the true ones.",
   "Minutes past 59 make a new hour.", "3.MD.1", "24-hour time (not in AERO)", 2, L, "no (fixed)",
-  "chronosia_test.js", "none", "card", "startClocks", "Three clocks use 24-hour time (14:75, 25:00, 00:90).")
+  "chronosia_test.js; standards_build_stretch_test.js", "none", "card", "startClocks",
+  "Three clocks use 24-hour time (14:75, 25:00, 00:90). Since version 111 the screen calls it a stretch, with no grade named (Marc's decision 5).")
 r("CH-2", C + " · Quake Station", "Metrica", "The seventh quake",
   "From the log of six quakes, predicts when quake 7 starts and stops.",
   "Two patterns in time (5 minutes longer each time; 30 minutes calm); 5:34 to 6:09.", "3.MD.1, 3.OA.9", "", 3, L,
@@ -222,14 +224,16 @@ r("CH-3", C + " · Council Hall", "Metrica", "Who goes where?", "Matches four me
   "Reading; almost no maths.", "", "none", "—", L, "no", "chronosia_test.js", "none", "card", "startMatch")
 r("CH-4", C + " · Council Hall", "Metrica", "The Council timetable",
   "For each member, the mission page they must miss.", "Read a timetable; time between two times across the hour.",
-  "3.MD.1", "24-hour time (not in AERO)", 3, L, "no (fixed)", "chronosia_test.js", "Who goes where?", "card",
-  "startDay", "The timetable is printed in 24-hour time.")
+  "3.MD.1", "24-hour time (not in AERO)", 3, L, "no (fixed)", "chronosia_test.js; standards_build_stretch_test.js",
+  "Who goes where?", "card", "startDay", "The timetable is printed in 24-hour time, named a stretch on screen since version 111 (Marc's decision 5).")
 r("CH-5", C + " · Tortoise Grove", "Metrica", "The sleepy tortoise", "Three naps: start + minutes asleep = wake time.",
   "Add minutes to a time, crossing the hour (fives).", "3.MD.1", "", 2, L, "yes (seeded)", "chronosia_test.js",
   "find the grove", "card", "cTort")
-r("CH-6", C + " · Cougar Rock", "Metrica", "Wind the Clockwork Cougar", "Reads three analogue clocks.",
-  "Read a clock to 5 minutes.", "", "2.MD.7 (below)", 1, L, "yes (seeded)", "chronosia_test.js", "none", "card",
-  "cCoug", "3.MD.1 asks for the nearest minute. No analogue clock in the game shows one.")
+r("CH-6", C + " · Cougar Rock", "Metrica", "Wind the Clockwork Cougar",
+  "Reads three analogue clocks. Before the third, the Clockmaker works one example on another clock.",
+  "Two clocks to 5 minutes; the third to the minute (any minute not on a 5).", "3.MD.1", "2.MD.7 (below, the first two)", 1, L,
+  "yes (seeded)", "standards_build_clock_test.js; chronosia_test.js", "none", "card", "cCougEx",
+  "Version 111 (Marc's decision 4): the third clock to the minute, with hints by the kind of mistake. It is the only clock face to the minute; the wisps and the portal log stay on 5-minute marks.")
 FL = [("burrow", "seeds gone", "Subtract: (300–899) − (100–…)", "3.NBT.2"),
       ("stone", "carved stone", "Next number of a pattern (step 2–10)", "3.OA.9"),
       ("hollow", "hollow tree", "Groups × items (2–9 × 2–9)", "3.OA.7, 3.OA.3"),
@@ -315,6 +319,21 @@ r("XY-9", X + " · building ground", "Metrica", "Stone paths (side job)",
   "Lays paths joining three buildings; grass costs 3 stones, mud 5; types the total.",
   "Equal groups and a total, under a limit.", "3.OA.3, 3.OA.8", "", 3, L, "yes", "stone_paths_check.js (3,000)",
   "the map key", "card", "startPaths")
+r("XY-10", X + " · the giant's skin", "Metrica", "The cutters' strips (optional)",
+  "After a finished example (3 × 6 = 3 × 2 + 3 × 4), the skin is cut into two strips, a by b1 and a by b2. How many squares in the whole?",
+  "Split a rectangle to multiply: a × b = a × b1 + a × b2.", "3.OA.5, 3.MD.7", "", 2, L, "yes (seeded)",
+  "standards_build_split_test.js (20,000 seeds)", "the skin", "nothing (optional, no card)", "xSplitN",
+  "Version 111 (Marc's decision 3). 3.MD.7c exactly. The floors do not wait for it, so a child can miss it.")
+r("XY-11", X + " · Modular Meadows", "Metrica", "Naming the herder's shapes",
+  "Names the shapes the herder folds for its young: first triangles, squares, rectangles, circles; then pentagons, hexagons, octagons, trapezoids, rhombuses. Three right in a row; taught after two slips.",
+  "Name 2-D shapes by their sides.", "3.G.1 (part)", "2.G.1 (below)", 1, L, "yes (random)", "standards_build_shapes_test.js",
+  "the herder's field", "a skill star", "XSHAPES",
+  "Version 111 (Marc's decisions 2 and 8): the first two skills of the bank asked of a child. Naming only; the offcuts (XY-12) do the kinds.")
+r("XY-12", X + " · the camp", "Metrica", "Sorting the offcuts",
+  "Sorts ten offcuts with a set square and a string: four square corners (windows), four equal sides (the sign), both where the rope rings cross, other four-sided pieces in the box, the rest on the scrap pile. Then cuts a four-sided patch that is in neither ring.",
+  "Kinds of quadrilaterals: rectangles, rhombuses, squares as both; and one that is none of them.", "3.G.1", "", 3, L,
+  "yes (seeded)", "xylophora_shapes_test.js (20,000 seeds)", "the floors", "card", "xShapesN",
+  "Version 112 (Marc's decision 2a). All of 3.G.1, including drawing an example that is in no group. A wrong sort is told by a count, never by which piece.")
 
 # ---------------------------------------------------------------- Stardust
 SD = "Operation Stardust (the mission ship)"
@@ -388,9 +407,9 @@ r("AL-8", A + " · on the walk", "Patternox", "A loose cog", "Three quick rule q
 
 # ---------------------------------------------------------------- the skills bank (built, not asked)
 r("SB", "Skills bank (teacher's view only)", "all", "72 skills from Marc's Math Skills engine",
-  "Nothing yet: 'No one is asked them now. They are ready for the planets.'",
+  "Two of the 72 are asked since version 111: the shape names, by the origami herder on Xylophora (row XY-11). The other 70 are asked of no child.",
   "Counting to coins: see the table at the end of the tracker.", "many (see appendix)", "Grade 2 to 5", 1,
-  "built, not asked", "yes", "trainer_paths_test.js; picture_audit.js (10,000 each)", "—", "—", "LADDER")
+  "built, 2 of 72 asked", "yes", "trainer_paths_test.js; picture_audit.js (10,000 each)", "—", "—", "LADDER")
 
 # ---------------------------------------------------------------- planned
 DS = "designed"

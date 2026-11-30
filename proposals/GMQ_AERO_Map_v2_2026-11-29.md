@@ -1,7 +1,7 @@
 # GMQ: the game's maths against AERO Grade 3, version 2, 29 November 2026
 
 **What this is:**
-- Each of the 25 AERO Grade 3 standards, matched to the game as it is today (read at version 108; brought to version 110, the class link, on the same day. Versions 109 and 110 changed no maths, only two labels).
+- Each of the 25 AERO Grade 3 standards, matched to the game as it is today (read at version 108; brought to version 112, the class link since 30 November). Versions 109 and 110 changed no maths; 111 and 112 added Marc's standards decisions (section 8).
 - The Grade 2 skills the game leans on, and the Grade 4 and 5 standards it reaches.
 - Which standards belong together, in what order, and how that compares with your 2023 strand plan and with the game.
 - What is missing, and where it could go.
@@ -16,13 +16,13 @@
 
 ## 1. The short version
 
-1. **23 of the 25 standards are practised on the class link today.** On 19 November it was 10. [Source: the tracker]
-2. **Two have nothing live:** 3.OA.5 (properties of multiplying) and 3.G.1 (kinds of shapes). A built skill that names shapes is in the game, unused. It covers only part of 3.G.1.
-3. **Three are met only once,** in one task each: area as squares (3.MD.5, 3.MD.6) and cutting a shape into equal parts (3.G.2). Two more are met only twice: the unknown number (3.OA.4) and division as an unknown factor (3.OA.6).
+1. **All 25 standards are practised on the class link** (version 112). On 19 November it was 10; on 29 November, at version 110, it was 23. [Source: the tracker]
+2. **The last two came with Marc's decisions,** both on Xylophora: 3.OA.5 with the cutters' strips (optional, version 111), and 3.G.1 with sorting the offcuts (version 112). The herder's shape names (the skills bank, version 111) are a step before 3.G.1.
+3. **Five are met in one task only:** properties of × (3.OA.5), area as squares (3.MD.5, 3.MD.6), cutting a shape into equal parts (3.G.2) and kinds of shapes (3.G.1, the offcuts; the herder's names do part of it). Two more are met only twice: the unknown number (3.OA.4) and division as an unknown factor (3.OA.6).
 4. **Four are practised again and again:** add and subtract within 1,000, rounding, times facts and time.
 5. **Two-step problems (3.OA.8) are the game's strength.** They appear in 14 tasks, many at the deepest level (DOK 3).
 6. **Three standards are met only in a weaker form:**
-   - **3.MD.1:** no clock face shows a time to the minute.
+   - **3.MD.1:** one clock face shows a time to the minute (the Cougar's third clock, version 111). Every other face is on a 5-minute mark.
    - **3.MD.3:** no picture graph.
    - **3.OA.8:** no equation with a letter for the unknown.
 
@@ -44,7 +44,7 @@
 | 3.OA.2 | ÷ as sharing or grouping | 4 | Energy Grid, Shield Calibration (station); the nest (Chronosia); More Homes (Xylophora) | a few | no | 2 | Both kinds are there: sharing (Calibration) and "how many groups" (More Homes). |
 | 3.OA.3 | × and ÷ word problems within 100 | 6 | morning report, hidden town (Voltara); hollow tree, boat (Chronosia); More Homes, stone paths (Xylophora) | many | no | 3 | — |
 | 3.OA.4 | the unknown in 8 × ? = 48 | 2 | the gear door (Chronosia); the Solar Factory (Xylophora) | a few | no | 2 | Never written as an equation. The unknown is never first (? × 6 = 48). Algora's fleet (test page) adds it many times. |
-| 3.OA.5 | properties of × | **0** | — | **none** | no | — | All of it. Algora's Terrace Hills is planned for it. |
+| 3.OA.5 | properties of × | 1 | the cutters' strips (Xylophora, since version 111): a × b = a × b1 + a × b2 | **once** | no | 2 | It is optional (no card), so a child can miss it. The order of factors (3 × 4 = 4 × 3) and grouping are not asked. Algora's Terrace Hills is planned for more. |
 | 3.OA.6 | ÷ as an unknown factor | 2 | Energy Grid (station); the gear door (Chronosia) | a few | no | 2 | — |
 | 3.OA.7 | × and ÷ facts within 100 | 13 | belt levels 8 to 14 (timed); Asteroid Field; hollow tree, nest, boat; More Homes; the locker (Stardust) | many | **yes, but late** | 3 | The belt reaches times tables only at level 8. A child climbs one level per two passes, so 14 passes first. Flights to Numerix stop at level 2. |
 | 3.OA.8 | two-step problems; is the answer reasonable? | 14 | Star Map, Fuel Calculation (station); Voltara steps 5 to 10 and the glass scale; the trade plan; Backward Mountain; stone paths; the locker, the watering can (Stardust) | **many** | no | 3 | "Using equations with a letter standing for the unknown" is never asked. |
@@ -70,23 +70,23 @@
 
 | Standard | In short | Rows live | Where in the game | How much | Quick practice | DOK | What is missing inside it |
 |---|---|---|---|---|---|---|---|
-| 3.MD.1 | time to the minute; minutes between times | 9 | the clocks, the seventh quake, the timetable, the tortoise, the sundial, Backward Mountain, the portal log, the tide (Chronosia); time wisps | **many** | yes (wisps) | 3 | **No clock face to the minute.** Every face is on a 5-minute mark (Grade 2). No time on a number line. |
+| 3.MD.1 | time to the minute; minutes between times | 10 | the clocks, the seventh quake, the timetable, the tortoise, the Cougar, the sundial, Backward Mountain, the portal log, the tide (Chronosia); time wisps | **many** | yes (wisps) | 3 | **One clock face to the minute,** once: the Cougar's third clock (since version 111). The wisps and the portal log stay on 5-minute marks. No time on a number line. |
 | 3.MD.2 | grams, kilograms, litres | 3 | the glass scale in grams (Voltara); the gauges and the watering can in litres (Stardust) | a few | no | 2 | Kilograms never. Estimating a mass or a volume never. |
 | 3.MD.3 | scaled picture and bar graphs | 5 | Alien Species (in part: a scale of 1); the wall chart, the fuel log, what the crew ate, judge a planet (Stardust) | a few | no | 3 | **No picture graph at all.** A scaled graph is drawn once (the wall chart); the rest are read. Stardust's plan (J1, J2, J6, J15) adds picture graphs. |
 | 3.MD.4 | measure lengths; line plot | 4 | Lengthar: the example, Unit Alignment, the line plot, the Chaos Guardian | a few (one planet) | no | 3 | Halves only. AERO says halves and fourths (of an inch). Marc: "We learn the metric system." So in cm, quarters would mean 2.5 mm marks, which are not on a ruler. |
 | 3.MD.5 | what area is | 1 | the roofs (Xylophora) | **once** | no | 2 | The words "unit square" and "square unit" are not taught. |
 | 3.MD.6 | area by counting squares | 1 | the roofs (Xylophora) | **once** | no | 2 | Counting is also done in the skin and the floors, but the game labels those 3.MD.7. |
-| 3.MD.7 | area and multiplying | 3 | the skin (two rectangles), the floors, the Solar Factory (Xylophora) | a few | no | 3 | 3.MD.7c (a × b + a × c, shown with area) is not asked. The skin is already two rectangles, so it is close. |
+| 3.MD.7 | area and multiplying | 4 | the skin (two rectangles), the cutters' strips (3.MD.7c, since version 111), the floors, the Solar Factory (Xylophora) | a few | no | 3 | — |
 | 3.MD.8 | perimeter | 2 | the floors (same area, other perimeter; same perimeter, other area); the walls (Xylophora) | a few | no | 3 | Finding a missing side from the perimeter is never asked. |
 
 ### Geometry
 
 | Standard | In short | Rows live | Where in the game | How much | Quick practice | DOK | What is missing inside it |
 |---|---|---|---|---|---|---|---|
-| 3.G.1 | kinds of shapes; quadrilaterals | **0** | — | **none** | no | — | All of it. The skills bank's "Name harder shapes" (`shape_more`) asks a child to name a pentagon, hexagon, octagon, trapezoid or rhombus. That is naming (2.G.1) and only part of 3.G.1. 3.G.1 asks for kinds: a square is a rectangle and a rhombus, and all three are quadrilaterals. |
+| 3.G.1 | kinds of shapes; quadrilaterals | 2 | sorting the offcuts (Xylophora, since version 112): rectangles, rhombuses, squares as both, others, and a patch that is none; the herder's shape names (since version 111; naming only) | **once** (in full) | no | 3 | All of it, in one task. Galaxy Geometrica is still empty. |
 | 3.G.2 | cut a shape into equal parts | 1 | the herder's field (Xylophora) | **once** | no | 2 | — |
 
-**Count:** none 2 (3.OA.5, 3.G.1); once 3 (3.MD.5, 3.MD.6, 3.G.2); a few 14; many 6 (3.OA.3, 3.OA.7, 3.OA.8, 3.OA.9, 3.NBT.2, 3.MD.1). Version 1 (19 November, version 37) counted strong 4, light or once 6, nothing 15.
+**Count (version 112):** none 0; once 5 (3.OA.5, 3.MD.5, 3.MD.6, 3.G.1, 3.G.2); a few 14; many 6 (3.OA.3, 3.OA.7, 3.OA.8, 3.OA.9, 3.NBT.2, 3.MD.1). At version 110: none 2, once 3. Version 1 (19 November, version 37) counted strong 4, light or once 6, nothing 15.
 
 **[Conflict] with version 1:**
 - Version 1 put Trade fuel near 3.NBT.3 "with 200s". The market of version 100 replaced it. Fuel is now 2 gems for each light-year, so × 2 of a multiple of 10.
@@ -170,7 +170,7 @@ You said: "My goal is to extend the students and to push them to go into grade 4
 | **F. Time** | 3.MD.1 | A (adding within 60); 2.MD.7 | 4.MD.1, 4.MD.2 | Chronosia |
 | **G. Mass and volume** | 3.MD.2 | A; B (× tens) | 4.MD.1, 4.MD.2 | Voltara's glass scale; Stardust's tanks and greenhouse |
 | **H. Graphs and data** | 3.MD.3 (and the line plot of 3.MD.4) | A; B (a scale of 2 or 5 is skip counting) | 4.MD.4, 5.G.2 | Stardust (Galaxy Databa); Lengthar's line plot |
-| **I. Shapes** | 3.G.1 (and 3.G.2) | 2.G.1 | 4.G.2, 4.G.3 | **nothing**. Galaxy Geometrica is empty. |
+| **I. Shapes** | 3.G.1 (and 3.G.2) | 2.G.1 | 4.G.2, 4.G.3 | Xylophora since versions 111 and 112: the herder's shape names, then sorting the offcuts. Galaxy Geometrica is still empty. |
 
 **The strongest link between groups:** D needs B. 3.MD.7 is "relate area to multiplication". A child who meets Xylophora before the times tables can count squares but not multiply them.
 
@@ -215,7 +215,7 @@ So a child can reach **area (D)** right after Voltara. On the way they have met 
    - or the times wisps or locks on the way.
 4. **Metrica:** Chronosia (F), Lengthar (E, then H's line plot), Xylophora (D, then E's quarter).
 5. **Databa:** Stardust (H, G).
-6. **Geometrica:** shapes (I). Nothing is built.
+6. **Geometrica:** shapes (I). Nothing is built there; shapes are on Xylophora for now.
 
 This is a suggestion for what to **advise**. Whether the game **locks** anything is your decision (`design/GMQ_World_Map_v1_2026-11-16.md` §3.3, options a, b, c).
 
@@ -227,9 +227,9 @@ Each is a suggestion. Each names the place whose story fits, and what it costs.
 
 | # | Standard | Where it fits the story | What it costs |
 |---|---|---|---|
-| G1 | **3.G.1, kinds of shapes** | **(a)** Xylophora: the colonists sort the pieces of skin for buildings (squares, rhombuses, rectangles, and four-sided shapes that are none of them). **(b)** Zephyron, when Geometrica is built: the city's landing pads by shape. **(c)** For now: the skills bank's `shape_basic` and `shape_more` (see G10 for the wiring). | (a) A new job: a picture of real shapes to sort. About the size of the herder's field. It is the only option that covers all of 3.G.1. (b) Waits for Zephyron's design. (c) Smallest, but it covers naming only (2.G.1 and part of 3.G.1). |
-| G2 | **3.OA.5, properties of ×** | **(a)** Xylophora's skin: it is already two rectangles. One more question: "The cutters measured 8 × 5 and 8 × 2. Is that the same as 8 × 7?" That is 3.MD.7c too. **(b)** Algora's Terrace Hills (designed, not built). | (a) One question and a picture, in a built quest. Small. (b) A region of the big world. Large. |
-| G3 | **3.MD.1, a clock to the minute** | **(a)** The Clockwork Cougar's third clock, and the portal log's clocks, at any minute (3:47). **(b)** The skills bank's `clock_minute` (any minute from 1 to 59, with a taught way in: "the long hand is just past 7…"), given by the Keeper or a wisp on Chronosia (see G10). | (a) Small: the number rule changes; the clock drawing already has a minute hand. (b) Small to medium: see G10. (b) teaches when a child slips; (a) does not. |
+| G1 | **3.G.1, kinds of shapes** | **(a)** Xylophora: the colonists sort the pieces of skin for buildings (squares, rhombuses, rectangles, and four-sided shapes that are none of them). **(b)** Zephyron, when Geometrica is built: the city's landing pads by shape. **(c)** For now: the skills bank's `shape_basic` and `shape_more` (see G10 for the wiring). | (a) A new job: a picture of real shapes to sort. About the size of the herder's field. It is the only option that covers all of 3.G.1. (b) Waits for Zephyron's design. (c) Smallest, but it covers naming only (2.G.1 and part of 3.G.1). **Done:** (c) in version 111 (the herder's names), (a) in version 112 (the offcuts). |
+| G2 | **3.OA.5, properties of ×** | **(a)** Xylophora's skin: it is already two rectangles. One more question: "The cutters measured 8 × 5 and 8 × 2. Is that the same as 8 × 7?" That is 3.MD.7c too. **(b)** Algora's Terrace Hills (designed, not built). | (a) One question and a picture, in a built quest. Small. (b) A region of the big world. Large. **Done:** (a) in version 111 (the cutters' strips). |
+| G3 | **3.MD.1, a clock to the minute** | **(a)** The Clockwork Cougar's third clock, and the portal log's clocks, at any minute (3:47). **(b)** The skills bank's `clock_minute` (any minute from 1 to 59, with a taught way in: "the long hand is just past 7…"), given by the Keeper or a wisp on Chronosia (see G10). | (a) Small: the number rule changes; the clock drawing already has a minute hand. (b) Small to medium: see G10. (b) teaches when a child slips; (a) does not. **Done:** (a) in version 111, the Cougar's third clock only; the portal log stays on 5s. (b) is not built. |
 | G4 | **3.MD.3, a picture graph with a key** | Stardust's plan already has four (J1, J2, J6, J15). | In the Stardust plan. Nothing new. |
 | G5 | **3.OA.8, an equation with a letter** | Voltara's "Is there enough?": "2,220 − 1,650 = n. What is n?" Or the trade fuel. | Small: words on a step that exists. |
 | G6 | **3.MD.2, kilograms** | Stardust's food packing (J9, planned): packs in kilograms. Or the trade market's cargo. | In a planned job: a choice of unit. |
@@ -244,7 +244,7 @@ Each is a suggestion. Each names the place whose story fits, and what it costs.
 
 | Claim | How to check it |
 |---|---|
-| 3.OA.5 and 3.G.1 have nothing | Search the tracker's CSV. Or play a full game: does any task ask about shapes or the order of factors? |
+| Every standard has a live task | Search the tracker's CSV for the code. Or play: the cutters' strips (3.OA.5) and the offcuts (3.G.1) are on Xylophora. |
 | My codes are right | Each row says what the child does. Read the rows where you know the task best (the station). |
 | "No clock to the minute" | Wind the Cougar on three new games. Every minute hand is on a 5. |
 | The 2023 plan follows the school's strands | Compare its Data quests with DH1 to DH5 in `reference/marc-2020-g2/`: the wording is the same. |
@@ -260,13 +260,13 @@ Each pick below is now Marc's decision. Who does it, and where it stands:
 | # | Decision | Who | Where it stands |
 |---|---|---|---|
 | 1 | Correct the two labels: Alien Species to 2.MD.10, Target Practice to 2.NBT.5 (the pick said 2.OA.3; the main thread chose 2.NBT.5, for the adding). | the main thread | **Done**, version 110 |
-| 2 | Shapes: the bank's shape questions as locks now; a shapes-sorting job on Xylophora next (it covers all of 3.G.1). | the standards builder thread | to build |
-| 3 | Properties of × (3.OA.5): one question on Xylophora's skin (also 3.MD.7c). | the standards builder thread | to build |
-| 4 | Clocks to the minute (3.MD.1). The pick named the bank's `clock_minute`; the record of Marc's decision starts with the Cougar's third clock. Both are in G3. | the standards builder thread | to build |
-| 5 | 24-hour time on Chronosia: kept, named a stretch. | the standards builder thread | to build |
+| 2 | Shapes: the bank's shape questions as locks now; a shapes-sorting job on Xylophora next (it covers all of 3.G.1). | the standards builder thread | **Done**, versions 111 (the herder's names) and 112 (the offcuts) |
+| 3 | Properties of × (3.OA.5): one question on Xylophora's skin (also 3.MD.7c). | the standards builder thread | **Done**, version 111 (the cutters' strips) |
+| 4 | Clocks to the minute (3.MD.1). The pick named the bank's `clock_minute`; the record of Marc's decision starts with the Cougar's third clock. Both are in G3. | the standards builder thread | **Done**, version 111 (the Cougar's third clock; `clock_minute` not used) |
+| 5 | 24-hour time on Chronosia: kept, named a stretch. | the standards builder thread | **Done**, version 111 |
 | 6 | Times tables before area: advise, do not lock. | this thread | **Done**: the tracker's opening and its Xylophora section |
 | 7 | The 2023 plan is the map of the galaxies; AERO is the checklist. | this thread | **Done**: the tracker's opening, and the top of this map |
-| 8 | Use the skills bank on the planets, strand by strand, shapes first. | the standards builder thread | to build |
+| 8 | Use the skills bank on the planets, strand by strand, shapes first. | the standards builder thread | **Started**, version 111: 2 of the 72 skills (the shape names) |
 | 9 | Grade 2 rows in your school's words. | the main thread fetched it; this thread wrote it | **Done**: section 3, and the tracker's School G2 column |
 
-When the builder's changes go live, the tracker and this map are updated with the version.
+The builder's changes went live in versions 111 and 112 (30 November). The tracker and this map follow each new version.

@@ -1,4 +1,4 @@
-# GMQ tracker, version 1, 29 November 2026 (game version 110)
+# GMQ tracker, version 1, 29 November 2026 (game version 112)
 
 **What this is:** one row for every quest, task, challenge and practice a child can meet in Galaxy Math Quest. Also the work that is planned.
 **For:** Marc, planning lessons.
@@ -6,7 +6,7 @@
 **Made by:** the standards and tracker thread. Nothing in the game was changed.
 
 **Marks:**
-- [Source]: the task, its numbers, its status and its test. Each row was read from the game file on 29 November (version 108), then brought to version 110, the class link today. Versions 109 and 110 changed no maths, only two labels (row ST-2 and ST-12). Algora's rows come from its test page, and planned rows from their design notes.
+- [Source]: the task, its numbers, its status and its test. Each row was read from the game file on 29 November (version 108), then brought to version 112, the class link since 30 November. Versions 109 and 110 changed no maths, only two labels (rows ST-2 and ST-12). Versions 111 and 112 added Marc's standards decisions: rows CH-1, CH-4 and CH-6 changed, and XY-10, XY-11 and XY-12 are new. Algora's rows come from its test page, and planned rows from their design notes.
 - [Proposal]: the AERO codes, the Grade 2, 4 and 5 codes, and the depth. This is my matching. Please correct it.
 - [Conflict]: a row where the game's own label disagrees with my code. The Note column says so.
 
@@ -33,8 +33,11 @@
 
 ## What the tracker shows
 
-1. **128 rows:** 97 live on the class link, 8 on the Algora test page, 1 skills bank of 72 skills that no child is asked, and 22 planned.
-2. **23 of the 25 Grade 3 standards are practised somewhere on the class link.** The two with nothing live are **3.OA.5** (properties of multiplying) and **3.G.1** (kinds of shapes). The map (`proposals/GMQ_AERO_Map_v2_2026-11-29.md`) gives the counts.
+1. **131 rows:** 100 live on the class link, 8 on the Algora test page, 1 skills bank of 72 skills (2 of them now asked), and 22 planned.
+2. **All 25 Grade 3 standards are now practised somewhere on the class link** (version 112). The last two came with Marc's decisions:
+   - **3.OA.5**, properties of multiplying: the cutters' strips on Xylophora (XY-10, optional).
+   - **3.G.1**, kinds of shapes: sorting the offcuts on Xylophora (XY-12).
+   Five are still met in one task only: 3.OA.5, 3.MD.5, 3.MD.6, 3.G.2, and 3.G.1 in full. The map (`proposals/GMQ_AERO_Map_v2_2026-11-29.md`) gives the counts.
 3. **The station is mostly below Grade 3.**
    - 5 of its 15 tasks are plainly Grade 3: Star Map, Fuel Calculation, Asteroid Field, Energy Grid, Shield Calibration.
    - 5 are Grade 3 in part: Alien Species, Cargo Load, Weapons Coding, Target Practice, Emergency Power.
@@ -45,16 +48,17 @@
      - Coordinate Plotting is Grade 5.
    - These are Marc's own 2023 tasks [Source]. That is a fact about them, not a fault. The station is the warm-up.
 4. **The belt to Voltara is set at Grade 1 and 2.** Flights to Galaxy Numerix stop at belt level 2 (adding within 20). Belt levels 8 to 13 are the only timed practice of the times tables (3.OA.7). A child meets them only on flights to Metrica or Databa, and only after climbing seven levels.
-5. **No clock in the game shows a time to the minute.**
+5. **One clock face shows a time to the minute** (since version 111).
    - 3.MD.1 asks a child to tell and write time to the nearest minute.
-   - Every clock face (the Cougar, the wisps, the portal log) shows a time on a 5-minute mark. That is Grade 2 (2.MD.7).
-   - Exact minutes appear only in digital times (the quake log, 12:49).
-6. **Two clocks and the Council timetable use 24-hour time.** 24-hour time is not in AERO.
+   - The Cougar's third clock is now at any minute, after the Clockmaker's worked example (CH-6).
+   - Every other clock face (the Cougar's first two, the wisps, the portal log) is still on a 5-minute mark. That is Grade 2 (2.MD.7).
+   - So a child reads one clock to the minute, once. The wisps could repeat it; that is not built.
+6. **Three of the eight tower clocks, and the Council timetable, use 24-hour time.** It is not in AERO. Since version 111 the screen names it a stretch (Marc's decision 5).
 7. **Two of the game's labels were wrong, and are now corrected** (version 110, Marc's decision 1):
    - **Alien Species** said 3.MD.3. Its graph has one square for each alien, which is 2.MD.10. 3.MD.3 asks for a scaled graph, as Stardust's wall chart has.
    - **Target Practice** said 3.NBT.2 (add within 1,000). Its totals stay under 41, so it is now 2.NBT.5.
 8. **Number locks on the 20 small worlds add and take away only multiples of 10.** So the ones are never regrouped. That is an easier form of 3.NBT.2.
-9. **A ready bank of 72 skills sits unused** (section 12). It includes skills nothing else in the game asks: naming shapes (2.G.1, part of 3.G.1), clocks to the minute (3.MD.1), pictographs with a key and graphs in jumps (3.MD.3). It also has money. It was built and tested in November and filed under Marc's 2023 strands. Its own words: "No one is asked them now. They are ready for the planets."
+9. **A ready bank of 72 skills sits unused** (section 12). It includes skills nothing else in the game asks: naming shapes (2.G.1, part of 3.G.1), clocks to the minute (3.MD.1), pictographs with a key and graphs in jumps (3.MD.3). It also has money. It was built and tested in November and filed under Marc's 2023 strands. Its own words: "No one is asked them now. They are ready for the planets." Since version 111, two of them are asked: the shape names, by the origami herder on Xylophora (XY-11). The other 70, including clocks to the minute and pictographs, are still asked of no child.
 
 10. **Your school's Grade 2 already asks for some AERO Grade 3 skills** (the School G2 column, starred):
     - time to the minute (M2);
