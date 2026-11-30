@@ -37,10 +37,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
     await readAll();
     want(`${name}: Mission Control asks for the visitors' book first`, /visitors' book on its stand.*In which month did the visits stop/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
-    // the Handbook on the welcome crate
+    // the painted rooms thread's faces: each SAFE sign shows its room's range; the Handbook lies on the welcome crate until taken
+    if (name === 'ipad') want('faces: the four signs on the walls show their rooms\' safe ranges, the log screen is written', await p.evaluate(() => { const A = TALLY.api; return [['control', 0], ['living', 1], ['greenhouse', 2], ['engine', 4]].every(([r, i]) => { const d = A.roomEls[r].querySelector('.t-tface'), w = tjWarmOf(i); return d && d.textContent.includes(`${w.lo} to ${w.hi}`); }) && /SHUTTLE/.test(A.roomEls.hangar.querySelector('.t-tface').textContent); }));
+    want(`${name}: the Handbook lies on the welcome crate`, await p.evaluate(() => TALLY.api.roomEls.docking.querySelector('.t-tface').innerHTML.includes('#1f3a6e')));
     await p.evaluate(() => tSpot('crate')); await sleep(200); await readAll(); await sleep(400);
     await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => /Take the Handbook/.test(b.textContent)); if (b) b.click(); }); await sleep(200);
     want(`${name}: the Handbook is taken from the welcome crate, into the Bag`, await p.evaluate(() => tHas('handbook') && !![...document.querySelectorAll('#bag [data-tp]')].find(b => b.dataset.tp === 'handbook')));
+    want(`${name}: and it is gone from the crate's lid`, await p.evaluate(() => !TALLY.api.roomEls.docking.querySelector('.t-tface').innerHTML.includes('#1f3a6e')));
     // J2: the worked pages first
     await p.evaluate(() => tjJ2Start()); await sleep(300);
     want(`${name}: before J2, the Handbook's chapter 1 worked page fills the picture`, /Chapter 1\. Tally marks/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2 && a.height >= b.height - 2; }));
@@ -111,6 +114,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // the lever before the fix
     await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(200);
     want(`${name}: the lever trips while the heater is stuck`, /trip off/.test(await p.evaluate(() => lines[lines.length - 1].text)) && await p.evaluate(() => !TS().power));
+    await p.evaluate(() => { TS().room = 'food'; tSpot('heaterDial'); }); await sleep(150);
+    want(`${name}: Food Storage's heater controls open its thermometer and dial`, await p.evaluate(() => /Food Storage/.test($('toy').innerText) && !!$('tjback')));
+    await p.evaluate(() => tjClose());
     // a dial in a fine room, too little in the stuck room, then right
     const bi = W.findIndex(x => x.bad), fi = W.findIndex(x => !x.bad), rooms = ['control', 'living', 'greenhouse', 'food', 'engine'];
     await p.evaluate(r => { TS().room = r; tjTherm(r); }, rooms[fi]); await click('tjback'); await click('tjset');

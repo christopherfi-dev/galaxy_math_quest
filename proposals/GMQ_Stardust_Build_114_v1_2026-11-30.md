@@ -56,4 +56,9 @@ Version 114 is the split the main thread agreed for Marc: **the cadet picker at 
 - `tally_test.js`'s main road still brings the power back with the Teacher's button. The real road (J2, J4, the dial, the lever) is played in `tally_jobs_test.js`.
 - The test sets some answers straight into the save (the tally, the stamps, the notes) instead of tapping each one. The taps themselves are tested once (the chart's bars by real taps; one tally tap).
 - Under a job, the narrow word strip below the picture still shows the last thing said in the room (for example J3's win words while the warmth chart is open). [Proposal: clear it while a job is open; small, not done yet]
-- Waiting on the painted rooms thread: the welcome crate's place, the log screen, the thermometers and signs as cut-outs, the heater's dial. Until then the jobs open from the existing spots.
+- The painted rooms thread's 51cb4d7 is in (the piece synced byte for byte):
+  - No painted crate exists yet, so the game draws the welcome crate by the station door, with the Handbook on its lid until it is taken. A painted crate and book would need one small Gemini sheet from Marc. [Proposal; not needed now]
+  - Each SAFE sign is written on its blank face on the wall. Food Storage has no sign; its heater controls open the close-up, with the range in it.
+  - Each face is drawn with the flat mapping nearest all four corners. The Engine Room's plate is twisted, so its corners can be up to 4 picture units off. Looked at: it sits on the plate.
+  - The log screen in the Hangar says "SHUTTLE LOG"; the two charts open in the picture when it is tapped.
+- Friendly battles (96f0043, 5f39ffd) are merged into 114, as the main thread asked.
