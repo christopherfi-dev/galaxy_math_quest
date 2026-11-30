@@ -177,12 +177,16 @@ var GMQRooms = (function () {
       floor: [[520,430],[1480,430],[1585,560],[1660,640],[1830,860],[1880,990],[110,990],[175,870],[395,590],[470,500],[520,500]],
       blocks: [
         [[420,560],[500,500],[590,470],[600,510],[860,510],[900,620],[860,760],[780,800],[480,800],[410,700]],   // the ship (no standing behind it)
-        [[700,430],[810,430],[810,478],[700,478]]                                             // the lectern
+        [[700,430],[810,430],[810,478],[700,478]],                                            // the lectern
+        [[1240,448],[1342,448],[1342,486],[1240,486]]                                         // the welcome crate (the game draws it), right of the station door
       ],
+      places: { welcomeCrate: { img: null, x: 1291, y: 482, h: 75, w: 100 },   // Scope 3: the welcome crate by the station door. No cut-out: the game draws it (about 100 x 75 here)
+        handbook: { img: 'c3b_notebook', x: 1291, y: 440, h: 30 } },          // the Station Handbook on its lid (a stand-in: C3b's plain-covered notebook; the game writes the title)
       start: { x: 1000, y: 760, face: 'front' },
       spots: [
         { id: 'toEntry', box: [860,120,1180,425], stand: [1020,470], face: 'back', door: 'station', exit: { to: 'entry', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
         { id: 'switch', box: [1180,250,1225,335], stand: [1200,465], face: 'back' },
+        { id: 'welcomeCrate', box: [1236,400,1346,490], stand: [1290,550], face: 'back' },
         { id: 'cargo', box: [120,230,410,850], stand: [380,700], face: 'left', sealed: true, exit: { to: 'food', dx: -1, dy: 0, enter: [1720,830], walkIn: [1500,830] } },
         { id: 'toHangar', box: [1590,240,1870,860], stand: [1730,760], face: 'right', exit: { to: 'hangar', dx: 1, dy: 0, enter: [290,770], walkIn: [510,770] } },
         { id: 'book', box: [680,300,820,470], stand: [760,494], face: 'back' },
@@ -243,6 +247,7 @@ var GMQRooms = (function () {
       floor: [[480,440],[1500,440],[1620,520],[1850,820],[1880,920],[1300,920],[1300,995],[700,995],[700,920],[110,920],[150,820],[380,520]],
       blocks: [[[860,530],[1360,530],[1360,780],[1150,850],[1040,850],[960,780],[860,680]], [[530,400],[690,400],[690,470],[530,470]]],
       start: { x: 1000, y: 900, face: 'back' },
+      faces: { thermoSign: [[1935,646],[1973,680],[1960,760],[1923,726]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { adaNote: { img: 'c6_sticky', x: 805, y: 300, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'adaNote', box: [760,230,850,310], stand: [700,520], face: 'back' },
@@ -250,7 +255,7 @@ var GMQRooms = (function () {
         { id: 'computer', box: [860,0,1080,530], stand: [800,620], face: 'right' },
         { id: 'drawer', box: [960,560,1360,780], stand: [1000,880], face: 'back' },
         { id: 'wallChart', box: [1310,180,1500,320], stand: [1430,520], face: 'back' },
-        { id: 'thermo', box: [1860,580,1950,780], stand: [1760,820], face: 'right' },
+        { id: 'thermo', box: [1874,590,1926,737], stand: [1760,820], face: 'right' },
         { id: 'toListening', box: [110,230,400,900], stand: [290,820], face: 'left', exit: { to: 'listening', dx: -1, dy: 0, enter: [1740,860], walkIn: [1520,860] } },
         { id: 'toPower', box: [1600,230,1900,840], stand: [1730,800], face: 'right', exit: { to: 'power', dx: 1, dy: 0, enter: [290,880], walkIn: [560,780] } },
         { id: 'toCommon', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'common', dx: 0, dy: 1, enter: [1000,440], walkIn: [1000,570] } }
@@ -285,6 +290,7 @@ var GMQRooms = (function () {
       floor: [[460,440],[1550,440],[1650,520],[1850,830],[1880,920],[1330,920],[1330,995],[660,995],[660,920],[110,920],[150,830],[300,520]],
       blocks: [[[400,400],[700,400],[700,500],[400,500]], [[830,380],[1170,380],[1170,480],[830,480]], [[1290,380],[1590,380],[1590,500],[1440,500],[1290,450]], [[190,530],[470,530],[460,580],[300,790],[180,790]]],
       start: { x: 1000, y: 800, face: 'back' },
+      faces: { thermoSign: [[279,410],[347,354],[351,405],[285,466]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { bed1: { img: 'c5_dry_a', x: 550, y: 450, h: 130 }, bed2: { img: 'c5_dry_corn', x: 1000, y: 440, h: 170 }, bed3: { img: 'c5_dry_b', x: 1440, y: 450, h: 130 }, emptyBed: { img: 'c5_sprout', x: 330, y: 650, h: 40 }, can: { img: 'c3_watering_can', x: 1480, y: 670, h: 75 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'bed1', box: [400,340,700,500], stand: [560,540], face: 'back' },
@@ -292,7 +298,7 @@ var GMQRooms = (function () {
         { id: 'bed3', box: [1290,340,1590,500], stand: [1400,560], face: 'back' },
         { id: 'emptyBed', box: [180,500,470,800], stand: [500,740], face: 'left' },
         { id: 'can', box: [1430,600,1530,680], stand: [1400,720], face: 'right' },
-        { id: 'thermo', box: [200,400,270,560], stand: [520,600], face: 'left' },
+        { id: 'thermo', box: [219,418,277,558], stand: [520,600], face: 'left' },
         { id: 'vent', box: [640,20,800,130], stand: [720,520], face: 'back', exit: { to: 'observatory', dx: 0, dy: -1, enter: [620,930], walkIn: [620,820] } },
         { id: 'window', box: [440,0,1500,240], stand: [1000,700], face: 'back' },
         { id: 'toLiving', box: [1600,230,1860,830], stand: [1720,820], face: 'right', exit: { to: 'living', dx: 1, dy: 0, enter: [290,860], walkIn: [510,860] } },
@@ -310,6 +316,7 @@ var GMQRooms = (function () {
       onlyDark: 'stars', stars: [[800,55,13],[742,63,11],[684,74,13],[628,89,11],[576,110,13],[500,178,16],[506,136,12],[513,95,10],[539,163,12],[578,147,10],[1180,95,8],[1560,105,9]],
       starWords: [['RAVI',800,40,34],['ADA',1260,52,34],['TEO',1430,52,34],['NOK',1610,52,34]],
       glowHoles: [[630,110,270],[1430,55,280]],   // C: glow stars on the ceiling, seen only in the dark (charged by the main lights first)
+      faces: { thermoSign: [[1225,219],[1300,218],[1300,267],[1225,268]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { chiefLocker: { img: 'c3_padlock', x: 875, y: 330, h: 28 }, underBunk: { img: 'tin', x: 520, y: 555, h: 45 }, ravisBunk: { img: 'c8_map_left', x: 505, y: 335, h: 70 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'chiefLocker', box: [835,200,915,450], stand: [870,510], face: 'back' },
@@ -319,7 +326,7 @@ var GMQRooms = (function () {
         { id: 'bunks', box: [390,400,620,560], stand: [650,620], face: 'left' },
         { id: 'neatBunk', box: [1330,220,1590,560], stand: [1300,610], face: 'right' },
         { id: 'switch', box: [60,610,160,720], stand: [290,860], face: 'left' },
-        { id: 'thermo', box: [1160,180,1210,330], stand: [1200,510], face: 'back' },
+        { id: 'thermo', box: [1166,181,1202,310], stand: [1200,510], face: 'back' },
         { id: 'hatch', box: [1000,60,1110,440], stand: [1060,490], face: 'back', exit: { to: 'listening', dx: 0, dy: -1, enter: [700,950], walkIn: [960,880] } },
         { id: 'ceiling', box: [200,0,1800,140], stand: [1000,800], face: 'back' },
         { id: 'toGreenhouse', box: [100,230,370,880], stand: [290,860], face: 'left', exit: { to: 'greenhouse', dx: -1, dy: 0, enter: [1720,820], walkIn: [1500,820] } },
@@ -358,11 +365,12 @@ var GMQRooms = (function () {
       blocks: [[[900,480],[1450,480],[1450,660],[900,660]], [[1560,620],[1900,600],[1900,1000],[1720,1000]]],
       start: { x: 1000, y: 850, face: 'back' },
       onlyLit: 'tally', tally: { x: 520, y: 275, s: 1.15, groups: 6 },   // B: chalk tally marks (a placeholder count: the story's)
+      faces: { thermoSign: [[166,547],[253,502],[267,593],[182,654]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       spots: [
         { id: 'speakingPipe', box: [870,300,960,640], stand: [820,680], face: 'right' },
         { id: 'engine', box: [920,40,1450,660], stand: [1150,700], face: 'back' },
         { id: 'tallyWall', box: [500,240,660,430], stand: [580,650], face: 'back' },
-        { id: 'thermo', box: [90,550,170,690], stand: [330,900], face: 'left' },
+        { id: 'thermo', box: [100,550,165,722], stand: [330,900], face: 'left' },
         { id: 'ladder', box: [690,0,880,500], stand: [780,570], face: 'back', exit: { to: 'power', dx: 0, dy: -1, enter: [580,835], walkIn: [580,725] } },
         { id: 'glass', box: [260,400,470,900], stand: [450,880], face: 'left', exit: { to: 'common', dx: -1, dy: 0, enter: [1700,810], walkIn: [1480,810] } },
         { id: 'toFuel', box: [760,940,1240,1000], stand: [1000,975], face: 'front', exit: { to: 'fuel', dx: 0, dy: 1, enter: [990,450], walkIn: [990,580] } }
@@ -467,7 +475,8 @@ var GMQRooms = (function () {
         { id: 'crate2', box: [1270,380,1480,600], stand: [1220,660], face: 'right' },
         { id: 'clipboard', box: [1170,270,1225,350], stand: [1180,470], face: 'back' },
         { id: 'shelf', box: [580,180,780,420], stand: [870,470], face: 'left' },
-        { id: 'thermo', box: [40,570,110,770], stand: [260,880], face: 'left' },
+        { id: 'heaterDial', box: [112,591,165,690], stand: [260,880], face: 'left' },
+        { id: 'thermo', box: [47,575,120,767], stand: [260,880], face: 'left' },
         { id: 'toSickbay', box: [100,220,380,860], stand: [290,850], face: 'left', exit: { to: 'sickbay', dx: -1, dy: 0, enter: [1720,870], walkIn: [1500,870] } },
         { id: 'toGalley', box: [830,80,1150,420], stand: [990,450], face: 'back', exit: { to: 'galley', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
         { id: 'cargo', box: [1600,220,1880,840], stand: [1720,830], face: 'right', sealed: true, exit: { to: 'docking', dx: 1, dy: 0, enter: [380,700], walkIn: [320,860] } }
@@ -728,6 +737,7 @@ var GMQRooms = (function () {
       ],
       places: { floorHatch: { img: 'c8_present_green', x: 1400, y: 875, h: 85 }, present2: { img: 'c8_present_red', x: 1480, y: 885, h: 70 }, present3: { img: 'c8_present_blue', x: 1555, y: 890, h: 55 },
         birthdayCard: { img: 'c8_card', x: 1625, y: 885, h: 40 }, recorder: { img: 'c8_recorder', x: 1330, y: 890, h: 30 }, beeper: { img: 'c8_beeper', x: 1690, y: 890, h: 28 } },   // the stowaway nook's finds, beside the opened hatch (C8; the builder shows them when the hatch opens)
+      faces: { logscreen: [[398,364],[488,338],[488,408],[400,436]] },   // J3: the log screen's blank face (corners TL, TR, BR, BL), for the game's two small charts
       dials: [[1086,386],[1218,386],[1348,387]], dialR: 22    // the painted gauges have needles: the game covers each with its own
     }
   };
