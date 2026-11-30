@@ -37,6 +37,7 @@ SHEETS = {   # names in reading order: row by row, left to right
   'C6': ['badge', 'sticky', 'sheets', 'strip'],
   'C7': ['crew_photo'],
   'KQ4': ['family', 'baker', 'child_wave', 'child_green', 'child_points', 'child_pink'],
+  'C8': ['map_left', 'map_right', 'diary', 'notebook', 'beeper', 'recorder', 'card', 'present_blue', 'present_red', 'present_green'],   # the birthday hunt (batch 4); the diary is green (the Chief's), the notebook orange (Ravi's)
 }
 
 def key_of(a):
@@ -59,7 +60,7 @@ def label(mask):
     return lab, n
 
 def cut(code, names):
-    cands = [DS + code + '.webp', 'proposals/pictures_stardust_2026-11-28/batch1/' + code + '.jpg', D + code + '.webp']
+    cands = [DS + code + '.webp', 'proposals/pictures_stardust_2026-11-28/batch4/' + code + '.webp', 'proposals/pictures_stardust_2026-11-28/batch1/' + code + '.jpg', D + code + '.webp']
     im = Image.open(next(c for c in cands if os.path.exists(c))).convert('RGB'); a = np.asarray(im).astype(float); H, W = a.shape[:2]
     key = key_of(a); d = np.sqrt(((a - key) ** 2).sum(-1))
     S = 4; small = d[::S, ::S] > 95                      # find the shapes on a quarter-size mask
@@ -87,6 +88,18 @@ def cut(code, names):
         p = 12; x0, y0, x1, y1 = max(0, b[0] - p), max(0, b[1] - p), min(W, b[2] + p), min(H, b[3] + p)
         c = a[y0:y1, x0:x1]; dd = d[y0:y1, x0:x1]
         al = np.clip((dd - 40) / 70, 0, 1)                # 0 at the key, 1 well away from it: the soft edge
+        # a neighbour's tip inside this crop (C8: the beeper's tag reaches into the card's box): drop small bits that touch the crop's
+        # edge. A piece's own bits (a pendulum, a whisker) do not touch the edge, so they stay.
+        lb, nb = label(al[::2, ::2] > 0.3)
+        if nb > 1:
+            sizes = np.bincount(lb.ravel())[1:]; top = sizes.max()
+            for k in range(1, nb + 1):
+                m = lb == k
+                if sizes[k - 1] < 0.03 * top and (m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any()):
+                    big = np.repeat(np.repeat(m, 2, 0), 2, 1)[:al.shape[0], :al.shape[1]]
+                    from PIL import ImageFilter
+                    grow = np.asarray(Image.fromarray((big * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
+                    al = np.where(grow, 0, al)
         fg = (c - (1 - al[..., None]) * key) / np.maximum(al[..., None], 0.05)   # unmix the key out of the edge
         rgba = np.dstack([np.clip(fg, 0, 255), al * 255]).astype('uint8')
         piece = Image.fromarray(rgba, 'RGBA'); bb = piece.getbbox(); piece = piece.crop(bb)
