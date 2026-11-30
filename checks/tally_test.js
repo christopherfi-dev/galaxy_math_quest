@@ -12,6 +12,7 @@
 //   - My ship: "Change my cadet" opens the picker; the new cadet walks
 //   - fly away from the Docking Bay and dock again: no story again
 //   - an old save on the six-room ship (mode 'star') comes back on Tally Station with its cards and log
+//   THE MAIN ROAD: no secret and no side job; every room but the Observatory by doors alone; the kit, the power, the Observatory door, the Chief freed.
 //   SERVER (the real PHP server, a made-up cadet, Nova): the station's state reaches the server and comes back on another iPad.
 // Run: node checks/tally_test.js [folder for screenshots]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'), os = require('os'), path = require('path');
@@ -179,6 +180,31 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     const got = await p.evaluate(() => Object.keys(S.tally.found).filter(k => TSECRETS[k]));
     want('station: every secret on this route counted once', want19.every(k => got.indexOf(k) >= 0) && n === got.length, JSON.stringify(got));
     want('station: no page errors', !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close(); }
+
+  // THE MAIN ROAD WITHOUT SECRETS (Marc, 30 November, through the main thread: "Is the station still solvable without the secrets?").
+  // A child who finds no secret and does no side job walks the main road to the end this version has. In 113: the first-aid kit,
+  // the power back (the Teacher's button stands in for part 2's job), through the Observatory's door (never the vent), and the Chief freed.
+  // Grows with each part: 114 adds the Handbook and the first jobs; 115 ends at launch.
+  { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.goto(FILE); await sleep(600); await p.evaluate(() => { skipIntro(); goStardust(); }); await sleep(600); await p.click('#tallyview [data-cad="4"]'); await sleep(600);
+    const route = to => p.evaluate(to => { const R = GMQRooms.ROOMS, from = S.tally.room, prev = { [from]: null }, q = [from], power = S.tally.power;      /* the doors only: never the vent, never a sealed door without power */
+      while (q.length) { const a = q.shift(); if (a === to) break; R[a].spots.forEach(sp => { if (!sp.exit || sp.id === 'vent' || (sp.sealed && !power) || prev[sp.exit.to] !== undefined) return; prev[sp.exit.to] = a; q.push(sp.exit.to); }); }
+      if (prev[to] === undefined) return null; const path = []; for (let r = to; r !== from; r = prev[r]) path.unshift(r); return path; }, to);
+    const walkTo = async to => { const path = await route(to); if (!path) return false; for (const r of path) await goTo(p, r); return p.evaluate(to => S.tally.room === to, to); };
+    const before = await p.evaluate(() => { const R = GMQRooms.ROOMS, seen = { docking: 1 }, q = ['docking']; while (q.length) { const a = q.shift(); R[a].spots.forEach(sp => { if (sp.exit && sp.id !== 'vent' && !sp.sealed && !seen[sp.exit.to]) { seen[sp.exit.to] = 1; q.push(sp.exit.to); } }); } return Object.keys(seen); });
+    want('main road: before the power, every room but the Observatory is reached by doors alone (no vent, no secret)', before.length === 15 && before.indexOf('observatory') < 0, before.join(','));
+    want('main road: the way to the Sick Bay', await walkTo('sickbay'));
+    await tap(p, 'cupboard'); await btn(p, /first-aid kit/);
+    want('main road: the first-aid kit is in plain sight (not a secret)', await p.evaluate(() => S.tally.pocket.indexOf('firstaid') >= 0 && tFound() === 0), await p.evaluate(() => JSON.stringify(S.tally.found)));
+    await p.evaluate(() => tPowerBack()); await sleep(1200);
+    want('main road: with the power, the Observatory is reached through its door', await walkTo('observatory'), await p.evaluate(() => S.tally.room));
+    await p.evaluate(() => { const t = GMQRooms.THINGS.chief; GMQRooms.tapAt(t.x, t.y - 80); }); await idle(p); await btn(p, /first-aid kit/);
+    const end = await p.evaluate(() => ({ chief: S.tally.chief, found: tFound(), finds: ((S.sd && S.sd.finds) || []).filter(f => /^tally-/.test(f)) }));
+    want('main road: the Chief is freed, and not one secret was needed or found', end.chief === 'free' && end.found === 0 && !end.finds.length, JSON.stringify(end));
+    want('main road: no page errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // SERVER: a made-up cadet's station state goes to the real PHP server and comes back on another iPad
   let srv = null; try {
