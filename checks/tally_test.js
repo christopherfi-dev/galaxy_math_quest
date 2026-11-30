@@ -20,7 +20,11 @@ const ROOT = path.resolve(__dirname, '..'), OUT = process.argv[2], FILE = 'file:
 const bad = [], want = (l, ok, x) => { if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 200) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 200) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function idle(p) { await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy, null, { timeout: 15000 }); await sleep(150); }
-async function tap(p, id) { const ok = await p.evaluate(id => { const R = GMQRooms.ROOMS[S.tally.room], sp = R.spots.find(s => s.id === id) || R.spots.find(s => tAlias(s.id) === id); if (!sp) return false; GMQRooms.tapAt((sp.box[0] + sp.box[2]) / 2, (sp.box[1] + sp.box[3]) / 2); return true; }, id); await idle(p); return ok; }
+async function tap(p, id) { const ok = await p.evaluate(id => { const R = GMQRooms.ROOMS[S.tally.room], sp = R.spots.find(s => s.id === id) || R.spots.find(s => tAlias(s.id) === id); if (!sp) return false;
+      const live = R.spots.filter(s => !s.when || s.when(S.tally)), mine = (x, y) => live.find(s => x >= s.box[0] && x <= s.box[2] && y >= s.box[1] && y <= s.box[3]) === sp;      /* a point of the box that no smaller spot covers, as a finger would choose */
+      let at = [(sp.box[0] + sp.box[2]) / 2, (sp.box[1] + sp.box[3]) / 2];
+      if (!mine(at[0], at[1])) for (let j = 1; j < 10 && !mine(at[0], at[1]); j++) for (let i = 1; i < 10; i++) { const x = sp.box[0] + (sp.box[2] - sp.box[0]) * i / 10, y = sp.box[1] + (sp.box[3] - sp.box[1]) * j / 10; if (mine(x, y)) { at = [x, y]; break; } }
+      GMQRooms.tapAt(at[0], at[1]); return true; }, id); await idle(p); return ok; }
 async function goTo(p, room) { const id = await p.evaluate(r => { const sp = GMQRooms.ROOMS[S.tally.room].spots.find(s => s.exit && s.exit.to === r); return sp ? sp.id : null; }, room); if (!id) { bad.push('no way from ' + await p.evaluate(() => S.tally.room) + ' to ' + room); return; } return go(p, id, room); }
 async function go(p, id, room) { await tap(p, id); await p.waitForFunction(r => S.tally.room === r && !GMQRooms.busy, room, { timeout: 15000 }).catch(() => {}); await idle(p); await sleep(700); }
 const lastLine = p => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
