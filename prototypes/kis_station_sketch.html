@@ -7954,6 +7954,19 @@ const TALLY_IMG = /\/prototypes\//.test(location.pathname) ? '../docs/rooms/img/
 const TROOMS = ['observatory', 'listening', 'control', 'power', 'greenhouse', 'living', 'common', 'engine', 'water', 'galley', 'entry', 'fuel', 'sickbay', 'food', 'docking', 'hangar'];
 const TNAME = { observatory: 'Observatory', listening: 'Listening Room', control: 'Control Room', power: 'Power Room', greenhouse: 'Greenhouse', living: 'Living Quarters', common: 'Common Room', engine: 'Engine Room',
   water: 'Water Room', galley: 'Galley', entry: 'Entry Hall', fuel: 'Fuel Store', sickbay: 'Sick Bay', food: 'Food Storage', docking: 'Docking Bay', hangar: 'Hangar' };
+/* ---- [v114] each cadet's own numbers for the first jobs. The same rule, written again in Python with nothing shared, is checked on 20,000 seeds
+   by checks/tally_jobs_check.py (J2: the visits stop in April, May or June, each month before has 2, 4, 6 or 8; J3: the pulled day burns the most fuel and
+   goes the least far, one other day burns as much, two drifting days follow, so the pulled day is never the last bar). J4 reuses sNums' warmth rule. */
+const TMONTHS = ['January', 'February', 'March', 'April', 'May', 'June'], TSHIPS = ['Mail pod', 'Ice trader', 'Supply ship', 'Repair tug', 'Supply ship'];
+const TNUMS = {};
+function tNums(seed) { if (TNUMS[seed]) return TNUMS[seed]; const r = wrng(seed * 7 + 3), pk = xs => xs[Math.floor(r() * xs.length)], v = {};
+  const stop = pk([3, 4, 5]), visits = [0, 1, 2, 3, 4, 5].map(i => i < stop ? pk([2, 4, 6, 8]) : 0), book = [];
+  for (let i = 0; i < 6; i++) { const days = []; while (days.length < visits[i]) { const d = 1 + Math.floor(r() * 28); if (days.indexOf(d) < 0) days.push(d); } days.sort((a, b) => a - b); days.forEach(d => book.push([i, d, pk(TSHIPS)])); }
+  book[book.length - 1][2] = 'Supply ship'; Object.assign(v, { stop, visits, book });
+  const p = pk([3, 4]), kinds = new Array(p - 1).fill('norm'), a = Math.floor(r() * (p - 1)); let b = Math.floor(r() * (p - 2)); if (b >= a) b++; kinds[a] = 'long'; kinds[b] = 'grav'; kinds.push('pull', 'drift', 'drift');
+  const fuel = [], dist = []; kinds.forEach(k => { if (k === 'norm') { fuel.push(pk([30, 40])); dist.push(pk([80, 90, 100])); } else if (k === 'long') { fuel.push(60); dist.push(140); } else if (k === 'grav') { fuel.push(pk([10, 20])); dist.push(pk([110, 120])); } else if (k === 'pull') { fuel.push(60); dist.push(pk([20, 30])); } else { fuel.push(0); dist.push(pk([160, 170, 180])); } });
+  Object.assign(v, { pull: p - 1, fuel, dist, kinds }); return TNUMS[seed] = v; }
+const tCheckNumber = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums(s); h = (h * 31 + v.stop * 7 + v.visits.reduce((a, b) => a + b, 0) + v.pull * 13 + v.fuel.reduce((a, b) => a + b, 0) + v.dist.reduce((a, b) => a + b, 0) + v.book.length) % 1000000007; } return h; };      /* = checks/tally_jobs_check.py's check number */
 /* the board (story §3a): each room's way in each direction. The sealed doors open when the power is back. */
 const TBOARD = { observatory: { e: 'listening', d: 'greenhouse' }, listening: { w: 'observatory', e: 'control', d: 'living' }, control: { w: 'listening', e: 'power', s: 'common' }, power: { w: 'control', d: 'engine' },
   greenhouse: { e: 'living', s: 'water', u: 'observatory' }, living: { w: 'greenhouse', e: 'common', s: 'galley', u: 'listening' }, common: { n: 'control', w: 'living', s: 'entry', e: 'engine' }, engine: { u: 'power', s: 'fuel', w: 'common' },
