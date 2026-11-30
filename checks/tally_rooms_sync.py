@@ -1,5 +1,6 @@
 # Version 113: the game's copy of the painted rooms piece, made from the painted rooms thread's test page.
-#   python3 -I checks/tally_rooms_sync.py          checks that the game's copy is exactly the test page's piece with the HOST hook (exit 1 if not)
+#   python3 -I checks/tally_rooms_sync.py          checks that the game's copy is byte for byte the test page's piece (exit 1 if not)
+#   (PATCH below is how the hook was first made; the painted rooms thread pasted it into its page in 6162aaf, and it is kept only as the record)
 #   python3 -I checks/tally_rooms_sync.py --write  copies the piece (between GMQ ROOMS: start/end) and its styles (GMQ ROOMS CSS) into the game
 # The HOST hook (marked [HOST] in the code): when the game sets window.GMQ_ROOMS_HOST, the piece builds its stage in the game's box,
 # takes the state, saving, words and cadet from the game, and asks the game first about every spot and thing. With no HOST, the test page runs as before.
@@ -127,14 +128,14 @@ def scoped_css(src):
 def main():
     test = open(TEST).read(); game = open(GAME).read()
     a = test.index('/* GMQ ROOMS: start */'); z = test.index('/* GMQ ROOMS: end */') + len('/* GMQ ROOMS: end */')
-    piece = hostify(test[a:z] + '\n')[:-1]; css = scoped_css(test)
+    piece = test[a:z]; css = scoped_css(test)      # since the painted rooms thread's 6162aaf the HOST hook is in its page: the copy is byte for byte
     ga = game.index('/* GMQ ROOMS: start */'); gz = game.index('/* GMQ ROOMS: end */') + len('/* GMQ ROOMS: end */')
     ca = game.index('/* GMQ ROOMS CSS: start'); ca = game.index('*/\n', ca) + 3; cz = game.index('\n/* GMQ ROOMS CSS: end */')
     same = game[ga:gz] == piece and game[ca:cz] == css
     if '--write' in sys.argv:
         game = game[:ca] + css + game[cz:]; ga = game.index('/* GMQ ROOMS: start */'); gz = game.index('/* GMQ ROOMS: end */') + len('/* GMQ ROOMS: end */')
         game = game[:ga] + piece + game[gz:]; open(GAME, 'w').write(game); print('written: the piece (%d characters) and its styles' % len(piece)); return 0
-    print('The game\'s rooms piece is the test page\'s, with the HOST hook: ' + ('yes' if game[ga:gz] == piece else 'NO'))
+    print('The game\'s rooms piece is byte for byte the test page\'s (the HOST hook is in both): ' + ('yes' if game[ga:gz] == piece else 'NO'))
     print('The game\'s rooms styles are the test page\'s, scoped to #tallyview: ' + ('yes' if game[ca:cz] == css else 'NO'))
     print('RESULT: ' + ('PASS' if same else 'FAIL')); return 0 if same else 1
 if __name__ == '__main__': sys.exit(main())

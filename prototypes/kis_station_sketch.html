@@ -7973,11 +7973,11 @@ function tDrop(k) { const t = TS(); t.pocket = t.pocket.filter(p => p !== k); sa
 const tBuilt = id => !!(TALLY.api && TALLY.api.roomEls[id]);
 const tWho = () => TS().chief === 'free' ? 'food' : 'observatory';
 /* things the game stands on the floor (cut-outs). Where each stands waits on the painted rooms thread's walk maps: until a room is built, its things are not shown. */
-const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1620, y: 830, h: 150, stand: [1500, 870] }, chief: { img: 'c4b_front', room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] } };
+const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1540, y: 805, h: 150, stand: [1420, 850] }, chief: { img: 'c4b_front', room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] } };
 const TCHIEF = { observatory: { room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1000, 760] } };
-const TPLACE_SKIP = { nook: 1 };      /* the Sick Bay's 'nook' place holds the walking stick, but the story keeps the stick in Nok's locker (asked of the painted rooms thread) */
+const TPLACE_SKIP = {};
 /* when a placed cut-out shows: hidden ones are secrets until found, or things taken */
-const TPLACE_SHOW = { emptyBed: t => !!t.planted, chiefLocker: t => !t.gave.locker, underBunk: t => !!t.found.tin, tinShelf: () => false, behindCrates: () => false, cupboard: t => !t.taken.firstaid, diary: () => true };
+const TPLACE_SHOW = { underBed: t => !t.found.notebook, emptyBed: t => !!t.planted, chiefLocker: t => !t.gave.locker, underBunk: t => !!t.found.tin, tinShelf: () => false, behindCrates: () => false, cupboard: t => !t.taken.firstaid, diary: () => true };
 const TRATIO = { c4b_front: 248 / 601, robot: 292 / 300, c3_peas: 230 / 283, c3_spare_parts: 256 / 268, c3_padlock: 177 / 260, c3_mug: 242 / 218, c3_clipboard: 242 / 288, c3_seed_packet: 201 / 262, c3_watering_can: 313 / 263,
   c3b_notebook: 589 / 577, c3b_cocoa: 448 / 538, c6_sticky: 600 / 547, tin: 260 / 246, c5_dry_corn: 280 / 600, c5_dry_b: 332 / 456, c5_dry_a: 337 / 489, c5_sprout: 194 / 169, c3b_firstaid: 595 / 568, c3b_stick: 600 / 537 };
 const TALLY = { api: null, on: false, busy: false };
@@ -8174,7 +8174,6 @@ const tAlias = id => TALIAS[TS().room + '.' + id] || TALIAS[id] || id;
    between the GMQ ROOMS lines. Each room's 'places' say where Marc's cut-outs stand; the game draws them (TTHINGS below) and hides any that would show a secret early. */
 function tSnap(R, p) { const A = GMQRooms; if (A.walkable(R, p[0], p[1])) return p; let best = p, bd = 1e9; for (let y = 300; y < 1000; y += 25) for (let x = 0; x < 2000; x += 25) if (A.walkable(R, x, y)) { const d = Math.hypot(x - p[0], y - p[1]); if (d < bd) { bd = d; best = [x, y]; } } return best; }
 function tFixExits(R) {
-  if (R.hangar && R.hangar.open) { R.hangar.openAtLaunch = R.hangar.open; delete R.hangar.open; }      /* the space doors open at launch (part 3), not with the power */
   Object.keys(R).forEach(id => { const P = R[id].places; if (!P || TROOMS.indexOf(id) < 0) return; Object.keys(P).forEach(k => { const q = P[k];
     if (k === 'chief' || TPLACE_SKIP[k]) return; if (k === 'drumGap') { Object.assign(TTHINGS.robot, { room: id, x: q.x, y: q.y, h: q.h, stand: [q.x - 120, q.y + 40] }); return; }
     TTHINGS[k] = { img: q.img, room: id, x: q.x, y: q.y, h: q.h, stand: (R[id].spots.find(s => s.id === k) || {}).stand || [q.x, q.y + 60] }; }); });      /* the cut-outs where the painted rooms thread placed them */
@@ -8182,9 +8181,7 @@ function tFixExits(R) {
   Object.keys(TTHINGS).forEach(k => { const t = TTHINGS[k], room = R[t.room]; if (room) t.stand = tSnap(room, t.stand); });
   const area = b => (b[2] - b[0]) * (b[3] - b[1]); TROOMS.forEach(id => { const room = R[id]; if (room) room.spots = room.spots.map((sp, i) => [sp, i]).sort((x, y) => area(x[0].box) - area(y[0].box) || x[1] - y[1]).map(x => x[0]); });      /* a small thing on a wall inside a doorway's box (a thermometer, a switch) is tapped before the doorway */ }
 function tLayer(id, cls, svg) { const el = TALLY.api.roomEls[id]; if (!el) return null; let d = el.querySelector('.t-' + cls); if (!d) { d = document.createElement('div'); d.className = cls + ' t-' + cls; d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + svg + '</svg>'; el.appendChild(d); } return d; }
-function tDress() { const t = TS(), api = TALLY.api; if (!api) return;
-  Object.keys(api.ROOMS).forEach(id => { const R = api.ROOMS[id], el = api.roomEls[id]; if (!R.open || !el) return; const im = el.querySelector('.bg.lit'); if (!im) return; const want = t.power ? R.open : R.lit, cur = im.getAttribute('src') || '';
-    if (cur.indexOf('/' + want + '_') < 0) im.src = cur.replace(/\/[a-z0-9]+_(lit|open)_/, '/' + want + '_'); }); }      /* the sealed doors show open in the lit picture once the power is back */
+function tDress() { }      /* the piece swaps the open pictures itself now (openWith: the sealed doors with doorsOpen, the Hangar's space doors with launched) */
 
 function tShut(id) { const ex = tExitOf(id); if (!ex) return false; if (TS().room === 'greenhouse' && ex.to === 'observatory') tFind('vent');      /* the vent: a child fits (the secret) */
   return (TSEALED[TS().room] === ex.to && !TS().power) || !tBuilt(ex.to); }
@@ -8265,8 +8262,9 @@ var GMQRooms = (function () {
       floor: [[480,470],[1520,470],[1640,560],[1860,880],[1880,990],[120,990],[140,940],[360,560]],
       blocks: [[[820,560],[1150,560],[1150,720],[820,720]], [[520,760],[880,760],[880,920],[520,920]]],
       start: { x: 1300, y: 800, face: 'front' },
+      darkPatches: [{ id: 'underDesk', poly: [[935,495],[1078,495],[1078,560],[935,560]], a: 0.72, z: 560 }],   // under the radio desk
       spots: [
-        { id: 'underDesk', box: [870,600,1100,720], stand: [980,760], face: 'back' },
+        { id: 'underDesk', box: [930,490,1080,560], stand: [980,760], face: 'back' },
         { id: 'radio', box: [880,400,1110,560], stand: [1000,760], face: 'back' },
         { id: 'desk', box: [820,520,1150,720], stand: [1180,760], face: 'left' },
         { id: 'dish', box: [820,30,1180,400], stand: [1000,760], face: 'back' },
@@ -8359,7 +8357,7 @@ var GMQRooms = (function () {
         { id: 'ravisBunk', box: [390,220,620,400], stand: [650,580], face: 'left' },
         { id: 'bunks', box: [390,400,620,560], stand: [650,620], face: 'left' },
         { id: 'neatBunk', box: [1330,220,1590,560], stand: [1300,610], face: 'right' },
-        { id: 'switch', box: [380,250,425,320], stand: [460,600], face: 'left' },
+        { id: 'switch', box: [60,610,160,720], stand: [290,860], face: 'left' },
         { id: 'thermo', box: [1160,180,1210,330], stand: [1200,510], face: 'back' },
         { id: 'hatch', box: [1000,60,1110,440], stand: [1060,490], face: 'back', exit: { to: 'listening', dx: 0, dy: -1, enter: [700,950], walkIn: [960,880] } },
         { id: 'ceiling', box: [200,0,1800,140], stand: [1000,800], face: 'back' },
@@ -8459,9 +8457,10 @@ var GMQRooms = (function () {
       floor: [[460,440],[1300,440],[1300,640],[1480,900],[1480,995],[500,995],[500,950],[120,900],[130,760],[350,560]],
       blocks: [[[420,400],[700,400],[700,570],[420,570]]],
       start: { x: 900, y: 850, face: 'back' },
-      places: { drumGap: { img: 'robot', x: 1620, y: 830, h: 150 } },   // where the cut-outs stand (the builder places them)
+      darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800 }],   // the gap behind the drum rack's railing
+      places: { drumGap: { img: 'robot', x: 1540, y: 805, h: 150 } },   // where the cut-outs stand (the builder places them)
       spots: [
-        { id: 'drumGap', box: [1540,690,1700,850], stand: [1420,880], face: 'right' },
+        { id: 'drumGap', box: [1460,690,1620,830], stand: [1420,880], face: 'right' },
         { id: 'drums', box: [1300,330,1700,840], stand: [1240,700], face: 'right' },
         { id: 'pump', box: [420,300,600,570], stand: [700,620], face: 'left' },
         { id: 'testTank', box: [590,180,700,500], stand: [760,560], face: 'left' },
@@ -8479,7 +8478,8 @@ var GMQRooms = (function () {
       floor: [[440,430],[1560,430],[1650,520],[1860,880],[1880,995],[100,995],[100,880],[260,700]],
       blocks: [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
       start: { x: 1100, y: 800, face: 'back' },
-      places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, nook: { img: 'c3b_stick', x: 240, y: 470, h: 120 } },   // where the cut-outs stand (the builder places them)
+      darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792 }],   // under the bed
+      places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
         { id: 'bed', box: [200,450,790,760], stand: [840,690], face: 'left' },
@@ -8738,7 +8738,7 @@ var GMQRooms = (function () {
       dress: [['birch', 110, 640], ['twisted', 1910, 650, 1], ['flowers', 310, 1000, 0, 'still'], ['flowers', 1690, 1000, 1, 'still']]
     },
     hangar: {  // R15, Marc's batch 1
-      name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', open: 'hangar_open', big: 1344,   // open: R15x, the space doors open (lit)
+      name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', open: 'hangar_open', openWith: 'launched', big: 1344,   // open: R15x, the space doors open (lit); they open at launch (S.launched), not with the power
       lamps: [[734,119],[1305,119],[406,168],[1579,168],[60,424],[1957,424]],
       onlyDark: 'glow',       // C (placeholder): glow paint, seen only with the lights off
       glowHoles: [[945,320,110],[590,770,230]],   // glow paint shines through the darkness
@@ -9245,6 +9245,7 @@ var GMQRooms = (function () {
     if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
     if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
+    if (R.darkPatches) R.darkPatches.forEach(function (P) { el.appendChild(darkPatch(P)); });
     els.stage.insertBefore(el, els.bar);
     rooms[id] = el;
     return el;
@@ -9393,7 +9394,10 @@ var GMQRooms = (function () {
   // cadet at once; in a Stardust room in the dark (A1), the cadet keeps its own glow, so the minimum is higher. The contact shadow
   // takes the floor's colour and strength; a thin soft outline matches the drawn style. One SVG colour matrix per cut-out.
   var LIGHT = { on: true, min: 0.62, minDark: 0.8, wp: 235, mix: 0.3, cur: {} };   // wp: a bright day picture's white point
-  function litPic(R) { return (S && S.doorsOpen && R.open) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x)
+  function litPic(R) { return (S && R.open && S[R.openWith || 'doorsOpen']) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x). openWith: the state flag that swaps it in (default doorsOpen; the Hangar's space doors: launched)
+  function refreshOpen() {   // swap each room's lit picture to its open copy, or back, when its flag changes
+    Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open) return; var im = rooms[id].querySelector('.bg.lit'), want = bgSrc(litPic(R), R.big); if (im && im.getAttribute('src') !== want) im.src = want; });
+  }
   function dayPic(R) { return (S && S.evening && R.evening) ? R.evening : R.dark; }
   function takeSample(im) {   // a 160 x 90 copy of the picture, its white point (the 98th brightest of 100) and the mean of its lower part
     try { var c = document.createElement('canvas'); c.width = 160; c.height = 90; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 160, 90);
@@ -9477,6 +9481,13 @@ var GMQRooms = (function () {
   }
 
   // ---------- the dark: three options to compare (all [Proposal]) ----------
+  function darkPatch(P) {   // a dark gap the lights never reach: soft darkness over one place, lit or dark (the game may hide it: a torch)
+    var d = document.createElement('div'); d.className = 'darkPatch'; d.dataset.patch = P.id;
+    d.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + Math.round(P.z);
+    d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125"><defs><filter id="dp-' + P.id + '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs>' +
+      '<polygon points="' + P.poly.map(function (q) { return q.join(','); }).join(' ') + '" fill="rgba(3,6,14,' + P.a + ')" filter="url(#dp-' + P.id + ')"/></svg>';
+    return d;
+  }
   function svgLayer(cls, inner) {
     var d = document.createElement('div'); d.className = cls;
     d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + inner + '</svg>';
@@ -9574,7 +9585,7 @@ var GMQRooms = (function () {
     drawDebug();
   }
   function applyLight() {
-    darkKey = ''; drawDark();
+    darkKey = ''; drawDark(); refreshOpen();
     var f = lightFilter(S.room);
     if (!LIGHT.on) { ['front', 'back', 'left', 'right'].forEach(function (k) { cadet[k]._img.style.filter = f; }); Object.keys(thingSpr).forEach(function (k) { thingSpr[k]._img.style.filter = f; }); }
     Object.keys(rooms).forEach(function (id) { rooms[id].classList.toggle('on', !!(ROOMS[id].lit && S.lit)); if (rooms[id]._dials) rooms[id]._dials.forEach(function (d) { d.style.filter = lightFilter(id); }); });
@@ -9991,10 +10002,13 @@ var GMQRooms = (function () {
     }
     var oB = document.getElementById('openBtn');
     var drawOpen = function () { oB.classList.toggle('on', !!S.doorsOpen); oB.textContent = 'Doors open (lit): ' + (S.doorsOpen ? 'on' : 'off'); };
-    oB.addEventListener('click', function () { S.doorsOpen = !S.doorsOpen; save();      // swaps the lit picture: the Docking Bay's cargo door, the Hangar's space doors
-      Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open) return; var im = rooms[id].querySelector('.bg.lit'); if (im) im.src = bgSrc(litPic(R), R.big); });
+    oB.addEventListener('click', function () { S.doorsOpen = !S.doorsOpen; save();      // swaps the lit picture: the Docking Bay's cargo door and the Stardust rooms' open doors (not the Hangar's space doors: launch)
+      refreshOpen();
       if (!S.lit) { S.lit = true; applyLight(); drawReadout(); } LIGHT.cur = {}; drawOpen(); say(S.doorsOpen ? 'The big doors open. (In the story, the jobs open them.)' : 'The big doors close.'); });
     drawOpen();
+    var nB = document.getElementById('launchBtn');
+    if (nB) { var drawLaunch = function () { nB.classList.toggle('on', !!S.launched); nB.textContent = 'Space doors (launch): ' + (S.launched ? 'open' : 'shut'); };
+      nB.addEventListener('click', function () { S.launched = !S.launched; save(); refreshOpen(); drawLaunch(); say(S.launched ? 'The space doors open. (In the story, at launch.)' : 'The space doors close.'); }); drawLaunch(); }
     var sB2 = document.getElementById('soundBtn'); var drawSnd = function () { sB2.classList.toggle('on', !!S.sound); sB2.textContent = 'Sound: ' + (S.sound ? 'on' : 'off'); };
     sB2.addEventListener('click', function () { S.sound = !S.sound; save(); drawSnd(); if (S.sound) doorSound(); }); drawSnd();
     var lB = document.getElementById('lightBtn'), eB = document.getElementById('eveBtn'), cB = document.getElementById('caveBtn');
