@@ -16,6 +16,7 @@ A small PHP server, built like your Math Skills engine: one API, flat JSON files
 | Shows classmates as "Cadet Mia (Swift Comet)" in class (0.4) | |
 | Counts each cadet's battles by your rule: 3, then one more for 3 jobs or finds, a quest, or 2 belts (0.4) | |
 | Live battles between two classmates on two iPads, with the practice deck: the room, invites, the order of choices, the clock, the result (0.4) | Play the battle: the iPads do (the battle thread's piece) |
+| Friendly live battles (30 November): each child's own ship and cards, taken from the saved games the server holds; only when both have finished the 15 station tasks; nothing is won or lost | Build the decks: the iPads do, from what the server sends |
 | Shows you the whole class on one page, with older copies of a game to bring back | |
 | Checks who won a challenge, on the Desk, by playing the battle's record again ("Check who won") | Check it by itself: you press the button |
 | Lets only the newest device of a cadet save, so an older iPad cannot spoil a newer game | |
@@ -117,6 +118,7 @@ Open `http://localhost:8080/teacher.html`. The server check says what is missing
 | `checks/server_battle_count_check.js` | (0.4) the battle count: the server's rule and the game's copy agree on 5,000 games |
 | `checks/server_live_test.js` | (0.4) live battles with pretend iPads: the room, invites, an 18-step battle, the clock, away, leaving, every way a battle ends, the Desk, 5 battles at once |
 | `checks/server_live_piece_test.js` | (0.4) a live battle from end to end: the battle thread's piece in two browser pages, the server between them: a whole battle, a timeout, a child who leaves |
+| `checks/friendly_live_server_test.js` | (friendly) a friendly live battle end to end with two made-up cadets who own different decks, parts and upgrades: who may, cards claimed in the request ignored, a Spy not owned dropped, mirrors, nothing moves, one battle used, the record replays |
 | `checks/server_cards_page_test.js` | (0.3) the test page in a browser: two pretend cadets, a starter pack each, the board, a challenge backed out and then won, the battle over the whole screen, the news, three sizes |
 
 **Not tested:** your host, a real iPad on school wifi, PHP 7.4 itself, a real AI model, and real children.
