@@ -54,21 +54,21 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     // to the Entry Hall through the sliding door
     await goTo(p, 'entry');
     want(`${name}: the station door leads to the Entry Hall`, await p.evaluate(() => S.tally.room === 'entry' && $('place').textContent === 'Entry Hall'), await p.evaluate(() => S.tally.room + ' / ' + $('place').textContent));
-    const dk = await p.evaluate(() => ({ lit: S.tally.lit, prints: GMQRooms.ROOMS.entry.spots.find(s => s.id === 'prints').when(S.tally), dark: getComputedStyle(document.querySelector('#tallyview .rm-dark')).opacity }));
+    const dk = await p.evaluate(() => ({ lit: S.tally.lit, prints: GMQRooms.ROOMS.entry.spots.find(s => s.id === 'tracks').when(S.tally), dark: getComputedStyle(document.querySelector('#tallyview .rm-dark')).opacity }));
     want(`${name}: before the power the hall is dark (A1) and the wheel tracks cannot be tapped`, !dk.lit && !dk.prints && +dk.dark > 0.5, JSON.stringify(dk));
-    await tap(p, 'duty'); want(`${name}: the duty board is dark without power`, /dark\. No power/.test(await lastLine(p)) && !(await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].length)), await lastLine(p));
+    await tap(p, 'dutyBoard'); want(`${name}: the duty board is dark without power`, /dark\. No power/.test(await lastLine(p)) && !(await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].length)), await lastLine(p));
     await tap(p, 'suit'); await btn(p, /Look in the pockets/);
     const kc = await p.evaluate(() => ({ f: S.tally.found.keycard, pk: S.tally.pocket.slice(), finds: (S.sd && S.sd.finds) || [] }));
     want(`${name}: the suit's key card: a secret, in the pocket, and a find for the battle count`, kc.f && kc.pk.indexOf('keycard') >= 0 && kc.finds.indexOf('tally-keycard') >= 0, JSON.stringify(kc));
-    await tap(p, 'frames2'); await btn(p, /Swing the frame/); want(`${name}: the duty wheel behind the right-hand frame`, await p.evaluate(() => !!S.tally.found.wheel), await lastLine(p));
+    await tap(p, 'rightFrame'); await btn(p, /Swing the frame/); want(`${name}: the duty wheel behind the right-hand frame`, await p.evaluate(() => !!S.tally.found.wheel), await lastLine(p));
     await goTo(p, 'galley'); want(`${name}: the Entry Hall's west way is the Galley (the board), not the test page's Greenhouse`, await p.evaluate(() => S.tally.room === 'galley'), await p.evaluate(() => S.tally.room));
     await goTo(p, 'entry');
     // the power, for review
     await p.evaluate(() => tPowerBack()); await sleep(1600);
-    const pw = await p.evaluate(() => ({ lit: S.tally.lit, on: document.querySelector('#tallyview .room[data-room="entry"]').classList.contains('on'), prints: GMQRooms.ROOMS.entry.spots.find(s => s.id === 'prints').when(S.tally) }));
+    const pw = await p.evaluate(() => ({ lit: S.tally.lit, on: document.querySelector('#tallyview .room[data-room="entry"]').classList.contains('on'), prints: GMQRooms.ROOMS.entry.spots.find(s => s.id === 'tracks').when(S.tally) }));
     want(`${name}: power back: the lights come on and the wheel tracks show`, pw.lit && pw.on && pw.prints, JSON.stringify(pw));
-    await tap(p, 'prints'); want(`${name}: the wheel tracks are a secret found in the light`, await p.evaluate(() => !!S.tally.found.tracks), await lastLine(p));
-    await tap(p, 'duty'); await btn(p, /Look closely/); await sleep(200);
+    await tap(p, 'tracks'); want(`${name}: the wheel tracks are a secret found in the light`, await p.evaluate(() => !!S.tally.found.tracks), await lastLine(p));
+    await tap(p, 'dutyBoard'); await btn(p, /Look closely/); await sleep(200);
     want(`${name}: the duty board, readable with power, fills the picture`, await p.evaluate(() => document.querySelector('#tallyview .rm-close').classList.contains('show') && /Ada/.test(document.querySelector('#tallyview .rm-gauge').textContent)), await lastLine(p));
     await shot(p, `tally_${name}_3_duty`);
     await p.evaluate(() => GMQRooms.closeUp());
@@ -122,19 +122,19 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
         if (sp.exit && A.ROOMS[sp.exit.to] && !A.walkable(A.ROOMS[sp.exit.to], sp.exit.enter[0], sp.exit.enter[1])) out.push(id + ' -> ' + sp.exit.to + ': enters off the floor'); }); });
       const ways = []; TROOMS.forEach(a => Object.keys(TBOARD[a]).forEach(d => { const b = TBOARD[a][d], R = A.ROOMS[a]; if (!R.spots.some(s => (s.exit && s.exit.to === b) || (s.id === 'vent'))) ways.push(a + ' -> ' + b); })); return out.concat(ways); });
     want('station: all 16 rooms, every stand point on the floor and reachable, every way on the board has a door', !reach.length, reach.join('; '));
-    const route = [['stationdoor', 'entry'], ['toCommon', 'common'], ['toControl', 'control'], ['x', 'listen']];
+    const route = [['toEntry', 'entry'], ['toCommon', 'common'], ['toControl', 'control'], ['x', 'listening']];
     for (const [sp, room] of route) { await goTo(p, room); if (room === 'entry') { await tap(p, 'suit'); await btn(p, /Look in the pockets/); } want(`station: through the door to the ${room}`, await p.evaluate(r => S.tally.room === r, room), await p.evaluate(() => S.tally.room)); }
-    await goTo(p, 'obs'); want('station: the Observatory door is sealed before the power', /shut itself when the power failed/.test(await lastLine(p)) && await p.evaluate(() => S.tally.room === 'listen'), await lastLine(p));
+    await goTo(p, 'observatory'); want('station: the Observatory door is sealed before the power', /shut itself when the power failed/.test(await lastLine(p)) && await p.evaluate(() => S.tally.room === 'listening'), await lastLine(p));
     await tap(p, 'pipes'); want('station: the tapping in the pipes', /Knock, knock, knock/.test(await lastLine(p)), await lastLine(p));
     await tap(p, 'underDesk'); await btn(p, /Feel in the dark/); want("station: Ravi's card under the desk", await p.evaluate(() => !!S.tally.found.ravi));
     await goTo(p, 'living'); await goTo(p, 'greenhouse');
-    await goTo(p, 'obs');
-    want('station: the vent: a child fits, up to the Observatory', await p.evaluate(() => S.tally.room === 'obs' && !!S.tally.found.vent), await p.evaluate(() => S.tally.room));
+    await goTo(p, 'observatory');
+    want('station: the vent: a child fits, up to the Observatory', await p.evaluate(() => S.tally.room === 'observatory' && !!S.tally.found.vent), await p.evaluate(() => S.tally.room));
     await p.evaluate(() => { const t = GMQRooms.THINGS.chief; GMQRooms.tapAt(t.x, t.y - 80); }); await idle(p);
     want('station: the Chief, found early by the vent', /I'm Nok, the Supply Chief/.test(await lastLine(p)), await lastLine(p));
     await tap(p, 'diary'); want("station: the Chief's diary", await p.evaluate(() => !!S.tally.found.diary));
     await goTo(p, 'greenhouse');
-    await goTo(p, 'water'); await goTo(p, 'sick');
+    await goTo(p, 'water'); await goTo(p, 'sickbay');
     await tap(p, 'cupboard'); await btn(p, /first-aid kit/); await tap(p, 'underBed'); await btn(p, /Look under the bed/); await tap(p, 'heightChart');
     want('station: the Sick Bay: the kit, the notebook and Mop\'s mark', await p.evaluate(() => S.tally.pocket.indexOf('firstaid') >= 0 && S.tally.found.notebook && S.tally.found.height), await p.evaluate(() => JSON.stringify(S.tally.found)));
     await goTo(p, 'food'); await tap(p, 'behindCrates'); await btn(p, /Look behind the crates/);
@@ -156,12 +156,12 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await goTo(p, 'docking'); await goTo(p, 'entry'); await goTo(p, 'galley'); await goTo(p, 'water'); await sleep(1500);
     await tap(p, 'drain'); await btn(p, /Ask Mop/); want('station: Mop finds the badge in the drain', await p.evaluate(() => !!S.tally.found.badge), await lastLine(p));
     // the Chief: the kit through the vent, then the power, then the gifts
-    await goTo(p, 'greenhouse'); await goTo(p, 'obs');
+    await goTo(p, 'greenhouse'); await goTo(p, 'observatory');
     await p.evaluate(() => { const t = GMQRooms.THINGS.chief; GMQRooms.tapAt(t.x, t.y - 80); }); await idle(p); await btn(p, /first-aid kit/);
     want('station: the kit given through the vent: bandaged, still shut in', await p.evaluate(() => S.tally.chief === 'bandaged'), await lastLine(p));
     await p.evaluate(() => tPowerBack()); await sleep(1500);
-    want('station: power back: the Chief is free and waits in Food Storage; the sealed doors show open', await p.evaluate(() => S.tally.chief === 'free' && GMQRooms.THINGS.chief.room === 'food' && GMQRooms.roomEls.obs.querySelector('.bg.lit').getAttribute('src').indexOf('/' + GMQRooms.ROOMS.obs.open + '_') >= 0), await p.evaluate(() => S.tally.chief));
-    await goTo(p, 'listen'); want('station: the Observatory door opens with the power', await p.evaluate(() => S.tally.room === 'listen'));
+    want('station: power back: the Chief is free and waits in Food Storage; the sealed doors show open', await p.evaluate(() => S.tally.chief === 'free' && GMQRooms.THINGS.chief.room === 'food' && GMQRooms.roomEls.observatory.querySelector('.bg.lit').getAttribute('src').indexOf('/' + GMQRooms.ROOMS.observatory.open + '_') >= 0), await p.evaluate(() => S.tally.chief));
+    await goTo(p, 'listening'); want('station: the Observatory door opens with the power', await p.evaluate(() => S.tally.room === 'listening'));
     await goTo(p, 'living'); await tap(p, 'chiefLocker'); await btn(p, /Use the key card/);
     await tap(p, 'switch'); await btn(p, /lights off/); await sleep(1600);
     want('station: the Living Quarters dark again: the glow stars show', await p.evaluate(() => !S.tally.lit && getComputedStyle(GMQRooms.roomEls.living.querySelector('.t-onlyDark')).display !== 'none' && getComputedStyle(GMQRooms.roomEls.living.querySelector('.t-onlyDark')).opacity > 0.5));
