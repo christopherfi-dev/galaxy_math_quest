@@ -25,7 +25,7 @@ Nothing changes on your site until you type it yourself.
 
 **How to type these:** in PowerShell, one line at a time. Paste back what each line prints.
 - `SERVER` is the ssh address in your deploy note. Type your own. Never paste it into a chat.
-- The zip is bigger than before (about **COMPRESSED_MB MB**), because it carries the room pictures.
+- The zip is bigger than before (about **76 MB**), because it carries the room pictures.
 
 **1. Look first.** (File names only, never what is inside.)
 ```
@@ -41,14 +41,14 @@ You should see the two new folders.
 
 **3. Download the zip.**
 ```
-ssh root@SERVER 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/COMMIT114/engines/gmq-world/GMQ_Server_Test_Folder.zip'
+ssh root@SERVER 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/6f8451321d15e5dc4c3f9f8dbb4bbf750cae4cfd/engines/gmq-world/GMQ_Server_Test_Folder.zip'
 ```
 
 **4. Check its fingerprint.**
 ```
 ssh root@SERVER 'sha256sum /var/www/html/gmq-test.zip'
 ```
-It must print exactly `SHA114`. If not, delete it and stop:
+It must print exactly `f7c8841d7400e5ce7c4f6051234f374f1b8c29afb64437998f80103dcdef0b90`. If not, delete it and stop:
 ```
 ssh root@SERVER 'rm /var/www/html/gmq-test.zip'
 ```
@@ -107,7 +107,7 @@ Put the link and the steps on the board.
 5. **Pick a ship name:** three names, or "Show me three more". Tap one.
 6. **Go to the battle:** type `battle`, or walk north to the **Launch Bay** and tap the **training screen**.
 7. **Tap "Battle a classmate".** The battle room shows the classmates who are there.
-8. **Tap a classmate.** The game asks "Which kind?". Tap **Practice battle** (open to all), or **Friendly battle** (it shows only when both have finished the 15 station tasks on the server). That tap sends the invite. [Tested]
+8. **Tap a classmate.** The game asks "Which kind?". Tap **Practice battle** (open to all), or **Friendly battle** (open only when both have finished the 15 station tasks on the server; before that, the room says so). That tap sends the invite. [Tested: the practice battle]
 9. **The classmate taps Yes.** The battle opens on both iPads. Each has 1 minute per choice. If a child leaves, the computer flies their ship.
 
 **Words for the class:** "Today we battle each other on the server. Your quests stay on the class link; your class-link game is safe. Tap **Battle a classmate**, not The practice deck: the practice deck is the computer, and it uses one of your 3 battles too."
@@ -120,7 +120,7 @@ Put the link and the steps on the board.
 |---|---|---|
 | Game | the same game (114) | the same game (114) |
 | Saved where | on that iPad only | on your server: any iPad, with the name and number |
-| Battles | the computer only, after the 15 station tasks | classmates: practice battles from the start; friendly battles after the 15 station tasks **on the server** |
+| Battles | the computer only (the practice deck from the start; their own cards after the 15 station tasks) | classmates: practice battles from the start; friendly battles after the 15 station tasks **on the server** |
 | Progress | stays there | starts new; class-link progress does not come over |
 
 ---
@@ -175,4 +175,16 @@ Made-up names only (for example Nova and Orbit).
 
 ## 8. What was tested, and what was not
 
-TESTED_SECTION
+**Tested here, 30 November** (server 0.4.1 on PHP's small server; the zip unpacked under `/gmq-test/`, as on your server):
+- The zip, commit `6f84513`: downloaded back from GitHub, the same fingerprint. It holds game 114 (the class link's copy, byte for byte), server 0.4.1, the card list "catalogue v1.1" (the same as the game's battle piece), and 570 room pictures.
+- `live_room_test`: the battle room on two and three iPads (invite, no thanks, yes, a battle to the end, a reload in the middle, a child who leaves, no battles left): **pass**.
+- `friendly_live_server_test`: friendly battles with each child's own ship and cards, nothing won or lost, one battle used each: **all OK**.
+- `tally_test`: Tally Station, and its painted rooms loading from `rooms/img/` next to the game: **pass**.
+- `server_zip_test`: every step of the install note, and the room pictures in the folder: **pass**.
+- A new child's first minutes: log in, the eight cadet pictures, the story, the ship name, the battle line. No errors.
+- The upgrade from a 0.4.0 folder with a saved game: the game, the settings file and the log-in all kept. For about 2 seconds after unpacking, the server still said 0.4.0 (PHP's memory). Then 0.4.1.
+
+**Not tested:**
+- your server, your school wifi, and 16 iPads at once on it (here: 14 and 60 made-up cadets passed on 26 November)
+- a real iPad's browser. **One thing to watch:** the game asks the browser whether it can make webp pictures. If an iPad says no, it loads the larger jpg/png copies (the zip carries both). The rooms then take longer to appear the first time.
+- the upgrade straight from 0.3.4 to this zip (tested from 0.3.4 to 0.4.0 on 29 November, and from 0.4.0 to this one now; the steps are the same).
