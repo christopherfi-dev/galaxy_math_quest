@@ -7948,7 +7948,7 @@ function drawLen(dt) { const c = LEN(), w = vw, h = Math.max(220, vh), hz = h * 
    [Main thread, 30 November: the power comes back in 113 only by the Teacher's "Tally: power back" (review only); 113 and 114 are not for the class.]
    Play test: checks/tally_test.js.
    ===================================================================== */
-const TALLY_IMG = /\/prototypes\//.test(location.pathname) ? '../docs/rooms/img/' : 'rooms/img/';
+const TALLY_IMG = /\/prototypes\//.test(location.pathname) ? '../docs/rooms/img/' : /\/next\/(index\.html)?$/.test(location.pathname) ? '../rooms/img/' : 'rooms/img/';   /* [v113] the preview link (/next/) is one folder down */
 const TROOMS = ['observatory', 'listening', 'control', 'power', 'greenhouse', 'living', 'common', 'engine', 'water', 'galley', 'entry', 'fuel', 'sickbay', 'food', 'docking', 'hangar'];
 const TNAME = { observatory: 'Observatory', listening: 'Listening Room', control: 'Control Room', power: 'Power Room', greenhouse: 'Greenhouse', living: 'Living Quarters', common: 'Common Room', engine: 'Engine Room',
   water: 'Water Room', galley: 'Galley', entry: 'Entry Hall', fuel: 'Fuel Store', sickbay: 'Sick Bay', food: 'Food Storage', docking: 'Docking Bay', hangar: 'Hangar' };
