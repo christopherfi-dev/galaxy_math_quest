@@ -396,7 +396,7 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tallyview .rm-bar { display: none; }
 #cadpick.tpick, #tallyview .tpick { position: absolute; inset: 0; z-index: 20; background: rgba(5,10,18,.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5vh; padding: 10px; }
 #tallyview .tpick[hidden] { display: none; }
-body.tpicking #place, body.tjobbing #place { visibility: hidden; }
+body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hidden; }      /* [v114] while a job fills the picture, the room's name and its last words hide (main thread, 30 November) */
 /* [v114] Tally Station's jobs fill the picture (#tjob); the desk holds the words and buttons */
 #tjob { position: absolute; inset: 0; z-index: 15; background: radial-gradient(circle at 50% 40%, #1d2b44, #070b16); display: flex; align-items: center; justify-content: center; padding: 10px; overflow: auto; color: #4a3420; }
 #tjob[hidden] { display: none; }

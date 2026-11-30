@@ -48,7 +48,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // J2: the worked pages first
     await p.evaluate(() => tjJ2Start()); await sleep(300);
     want(`${name}: before J2, the Handbook's chapter 1 worked page fills the picture`, /Chapter 1\. Tally marks/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2 && a.height >= b.height - 2; }));
-    want(`${name}: the room's name hides while a job fills the picture`, await p.evaluate(() => getComputedStyle($('place')).visibility === 'hidden'));
+    want(`${name}: the room's name and its last words hide while a job fills the picture`, await p.evaluate(() => getComputedStyle($('place')).visibility === 'hidden' && getComputedStyle(document.querySelector('.log')).visibility === 'hidden'));
     await shot('1_hb1');
     await click('tjgo'); want(`${name}: the check is offered, not forced`, /Want to try it/.test(await desk()) && await has('tjno'));
     await click('tjyes'); await shot('2_check1');
@@ -80,6 +80,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await click('tjm0'); want(`${name}: a month with visits: "Ships still came"`, /Ships still came in January/.test(await msg()), await msg());
     if (v.stop < 5) { await click('tjm' + (v.stop + 1)); want(`${name}: a later empty month: when did they stop?`, /none came the month before it either/.test(await msg()), await msg()); }
     await click('tjm' + v.stop);
+    want(`${name}: when a job closes, the words come back`, await p.evaluate(() => getComputedStyle(document.querySelector('.log')).visibility === 'visible'));
     want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Read the five thermometers/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
     await readAll();
     // J3, the shuttle's log
