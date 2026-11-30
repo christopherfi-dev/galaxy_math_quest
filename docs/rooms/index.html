@@ -1920,11 +1920,15 @@ var GMQRooms = (function () {
     4: { front: [187, 430], back: [188, 429], left: [167, 441], right: [167, 441] }, 5: { front: [181, 436], back: [188, 434], left: [160, 440], right: [159, 440] },
     6: { front: [194, 440], back: [189, 439], left: [178, 440], right: [178, 440] }, 7: { front: [183, 437], back: [191, 437], left: [160, 440], right: [160, 441] },
     8: { front: [209, 439], back: [212, 439], left: [178, 440], right: [179, 440] } };   // [HOST] cadets 2 to 8: [width, height] of each cut view; the cut-out legs walk them (no drawn steps yet)
+  // cadets 2 to 8's drawn steps, as Marc's walk sheets come (cut by checks/rooms_cw_frames.py into cadet_N_walk_X_1..4): R = walking
+  // right (left is its mirror), F = towards you, B = away; the number is each frame's width / height. A direction without a sheet keeps the cut-out legs.
+  var CADET_WALKS = { 3: { R: 220 / 440 } };
   function setCadet(n) {   // [HOST] the child's own cadet, one of eight
-    var C = CADETS[n] || CADETS[1];
+    var C = CADETS[n] || CADETS[1], WK = CADET_WALKS[n] || {};
     ['front', 'back', 'left', 'right'].forEach(function (f) {
       if (cadet[f]) { cadet[f].remove(); cadet[f]._shadow.remove(); }
-      var v = C[f], spec = typeof v[0] === 'string' ? v : ['cadet_' + n + '_' + f, v[0] / v[1], null];
+      var v = C[f], spec = typeof v[0] === 'string' ? v : ['cadet_' + n + '_' + f, v[0] / v[1], null], d = { front: 'F', back: 'B', left: 'R', right: 'R' }[f];
+      if (!spec[2] && WK[d]) spec = [spec[0], spec[1], [[1, 2, 3, 4].map(function (i) { return 'cadet_' + n + '_walk_' + d + '_' + i; }), WK[d]]];
       cadet[f] = makeCadet(spec[0], spec[1], f === 'left' || f === 'right', spec[2] || null);
     });
     LIGHT.cur = {}; if (S && rooms[S.room] && robotSpr) refreshRoom();
@@ -1956,6 +1960,7 @@ var GMQRooms = (function () {
       ? { front: ['cadet_front', 219 / 440], back: ['cadet_back', 218 / 440], left: ['cadet_left', 183 / 440, [WALK.right, WALK.ratio]], right: ['cadet_right', 183 / 440, [WALK.right, WALK.ratio]] }
       : { front: ['cadet_1_front', 184 / 438, [F4, 200 / 440]], back: ['cadet_1_back', 190 / 437, [B4, 212 / 440]], left: ['cadet_1_left', 160 / 441, [R4, 209 / 440]], right: ['cadet_1_right', 160 / 441, [R4, 209 / 440]] };
     ['front', 'back', 'left', 'right'].forEach(function (f) { cadet[f] = makeCadet(CADET[f][0], CADET[f][1], f === 'left' || f === 'right', CADET[f][2] || null); });
+    var cn = /[?&]cadet=([2-8])\b/.exec(location.search); if (cn) setCadet(+cn[1]);   // ?cadet=2 to 8: that child's cadet, with any drawn steps it has
     robotSpr = makeSprite('robot', SPRITE_RATIO.robot); thingSpr.robot = robotSpr;
     ['battery', 'tin'].forEach(function (k) { thingSpr[k] = makeSprite(k, SPRITE_RATIO[k]); });
     if (S.robotAwake) wakeRobot();
