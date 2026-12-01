@@ -98,6 +98,22 @@ const BOARD = {
     const far = await op('start'), near = await op('stand'), back = await op('start');
     ok(far > 0.9 && near < 0.25 && back > 0.9, `${d.id}.${d.p}: dark from the start (${far}), open at its stand point (${near}), dark again on leaving (${back})`);
   }
+  // furniture [Marc's class, 1 December: "we are walking on things ... like this table"]: walk the whole floor on a 10-unit grid; the
+  // cadet's feet must never stand inside a piece of furniture's footprint, and no stand point may be inside one
+  {
+    const r = await p.evaluate(() => { const out = { rooms: 0, pieces: 0, bad: [] };
+      Object.keys(GMQRooms.ROOMS).forEach(id => { const R = GMQRooms.ROOMS[id]; if ((R.world || 'station') !== 'station') return;
+        if (!R.furniture) { out.bad.push(id + ': no furniture listed'); return; } out.rooms++;
+        R.furniture.forEach((f, k) => { out.pieces++; let n = 0;
+          for (let y = f[1]; y <= f[3]; y += 10) for (let x = f[0]; x <= f[2]; x += 10) if (GMQRooms.walkable(R, x, y)) n++;
+          if (n) out.bad.push(`${id} piece ${k} [${f}]: ${n} walkable points inside`);
+          R.spots.forEach(s => { if (s.stand && s.stand[0] >= f[0] && s.stand[0] <= f[2] && s.stand[1] >= f[1] && s.stand[1] <= f[3]) out.bad.push(`${id}.${s.id}: its stand point is inside piece ${k}`); });
+        }); });
+      return out; });
+    ok(r.bad.length === 0 && r.rooms === 16, `no walkable floor and no stand point inside any furniture (${r.rooms} rooms, ${r.pieces} pieces)${r.bad.length ? ': ' + r.bad.join('; ') : ''}`);
+    const fr = await p.evaluate(() => ['docking', 'galley', 'common'].map(id => { const el = GMQRooms.roomEls[id]; return id + ':' + el.querySelectorAll('.front').length + '/' + el.querySelectorAll('.front .frontLit').length; }));
+    ok(fr.every(s => /:1\/1$/.test(s)), `the Docking Bay's ship, the Galley's table and the Common Room's card table each have a front, with its lit copy (${fr.join(', ')})`);
+  }
   // J12: the game moves a Hangar gauge's needle (setDial); a room without gauges says no
   {
     const r = await p.evaluate(() => { const d = GMQRooms.roomEls.hangar._dials[1], before = d.innerHTML; const ok1 = GMQRooms.setDial('hangar', 1, 4); return { ok1, changed: d.innerHTML !== before, none: GMQRooms.setDial('food', 0, 4) }; });
