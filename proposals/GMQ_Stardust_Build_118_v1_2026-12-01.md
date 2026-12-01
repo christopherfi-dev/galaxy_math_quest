@@ -87,3 +87,10 @@ Not covered by the new test: J9 (the main thread's 117.1 block: its trip names w
 ## 8. Tests
 
 See `checks/RUN_ALL.md`, version 118.
+
+## 9. Pictures
+
+`proposals/pictures_stardust_118_2026-12-01/` (28 .webp):
+- `guide_*`: from the lost-child test at iPad sideways, iPad upright and phone (the Entry Hall's glowing doorway, the Hangar's LOG WAITING screen, the open visitors' book, the question box; the wall chart and the thermometer lights on the iPad).
+- `c_*`: the cues at iPad sideways, stage by stage (Entry Hall, Docking Bay, Hangar, Control Room, Living Quarters, Sick Bay, Observatory, Food Storage).
+- `ch_*`: the Chief: sitting while shut in, free without the stick, with the stick once given.
