@@ -432,6 +432,8 @@ var GMQRooms = (function () {
       blocks: [[[420,400],[700,400],[700,570],[420,570]]],
       start: { x: 900, y: 850, face: 'back' },
       darkPatches: [{ id: 'drumGap', poly: [[1478,712],[1606,698],[1618,792],[1488,806]], a: 0.62, z: 800, near: 300 }],   // the gap behind the drum rack's railing
+      marks: { pumpDials: [[492,385,11],[519,377,11],[546,369,11]] },   // small round marks [x, y, r] (painted dials the game covers)
+      faces: { pumpPanel: [[477,369],[561,349],[562,398],[479,418]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { drumGap: { img: 'robot', x: 1540, y: 805, h: 150 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'drumGap', box: [1460,690,1620,830], stand: [1420,880], face: 'right' },
@@ -474,7 +476,7 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1860,840],[1900,995],[100,995],[140,860],[360,520]],
       blocks: [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]], [[395,645],[555,645],[555,695],[395,695]]],
       start: { x: 1000, y: 800, face: 'back' },
-      faces: { sortShelf: [[1234,204],[1426,204],[1426,372],[1234,372]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
+      faces: { sortShelf: [[1234,204],[1426,204],[1426,372],[1234,372]], crate1Front: [[628,494],[748,463],[748,512],[628,546]], crate2Front: [[1278,494],[1404,528],[1404,588],[1278,551]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { clipboard: { img: 'c3_clipboard', x: 1197, y: 350, h: 55 }, behindCrates: { img: 'c3_seed_packet', x: 1520, y: 545, h: 48 }, stores: { img: null, x: 475, y: 690, h: 70, w: 165 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'behindCrates', box: [1480,420,1560,560], stand: [1520,630], face: 'back' },
@@ -2038,6 +2040,7 @@ var GMQRooms = (function () {
   if (!HOST) { var start = function () { if (webpKnown) init(); else webpWait.push(init); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); }
 
   return {
+    setDial: function (room, i, q) { var el = rooms[room], d = el && el._dials && el._dials[i]; if (!d) return false; d.innerHTML = dialSVG(q, 2 * ROOMS[room].dialR); return true; },   // J12: move a painted gauge's needle (q quarters full, 4 = FULL)
     init: init, setCadet: setCadet, refresh: function () { if (S) refreshRoom(); }, layout: layout, applyLight: function () { applyLight(); drawReadout(); }, openPanel: openPanel, closeUp: closeUp, take: take, drop: drop, wakeRobot: wakeRobot, get roomEls() { return rooms; }, get scale() { return view.scale; },
     place: function (id, x, y, face) { walk = null; S.room = id; S.x = x; S.y = y; if (face) S.face = face; robotTrail = []; LIGHT.cur = {}; refreshRoom(); },
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },

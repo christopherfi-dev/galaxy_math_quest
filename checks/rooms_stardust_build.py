@@ -190,13 +190,16 @@ EXTRA = {
 # bottom-left (as BOOK_PAGES), measured on the lit pictures. Food Storage has no sign by its thermometer: a small control box with a
 # tiny screen and knobs (the spot heaterDial); its screen is too small to read, so the range goes in the close-up there.
 FACES = {
-  'food':       {'sortShelf': [[1234,204],[1426,204],[1426,372],[1234,372]]},   # J7: the back-right shelves' upper two shelves (the open crate hides the lowest)
+  'fuel':       {'pumpPanel': [[477,369],[561,349],[562,398],[479,418]]},   # J12: the pump's dial panel (its three small dials have painted needles: cover them, see MARKS)
+  'food':       {'sortShelf': [[1234,204],[1426,204],[1426,372],[1234,372]], 'crate1Front': [[628,494],[748,463],[748,512],[628,546]], 'crate2Front': [[1278,494],[1404,528],[1404,588],[1278,551]]},   # J9: the two crates' front panels too   # J7: the back-right shelves' upper two shelves (the open crate hides the lowest)
   'galley':     {'foodChart': [[643,190],[787,190],[787,280],[643,280]], 'drinksChart': [[1276,104],[1424,104],[1424,168],[1276,168]]},   # J8: inside the empty frame; the bare wall above the fridge
   'living':     {'thermoSign': [[1225,219],[1300,218],[1300,267],[1225,268]]},
   'engine':     {'thermoSign': [[166,547],[253,502],[267,593],[182,654]]},
   'greenhouse': {'thermoSign': [[279,410],[347,354],[351,405],[285,466]]},
   'control':    {'thermoSign': [[1935,646],[1973,680],[1960,760],[1923,726]]},
 }
+# small round marks, [x, y, r]: the pump's three painted dials, each with a painted needle the game covers
+MARKS = {'fuel': {'pumpDials': [[492,385,11],[519,377,11],[546,369,11]]}}
 # where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
 PLACES = {
   'observatory': {'chief': ('c4b_front', 1460, 705, 380), 'peas': ('c3_peas', 1270, 610, 58), 'diary': ('c3b_notebook', 1570, 695, 40)},
@@ -286,6 +289,7 @@ for rid, r in R.items():
              "      blocks: [%s]," % ', '.join(json.dumps(b).replace(' ', '') for b in r['blocks']),
              "      start: { x: %d, y: %d, face: '%s' }," % tuple(r['start'])]
     if rid in EXTRA: lines.append("      " + EXTRA[rid])
+    if rid in MARKS: lines.append("      marks: { " + ", ".join("%s: %s" % (k, json.dumps(v).replace(' ', '')) for k, v in MARKS[rid].items()) + " },   // small round marks [x, y, r] (painted dials the game covers)")
     if rid in FACES: lines.append("      faces: { " + ", ".join("%s: %s" % (k, json.dumps(v).replace(' ', '')) for k, v in FACES[rid].items()) + " },   // blank faces the game writes on (corners: TL, TR, BR, BL)")
     pl = lambda k, v: ("%s: { img: '%s', x: %d, y: %d, h: %d }" % ((k,) + v)) if v[0] else ("%s: { img: null, x: %d, y: %d, h: %d, w: %d }" % ((k,) + v[1:]))   # img None: no cut-out, the game draws it (w wide)
     if rid in PLACES: lines.append("      places: { " + ", ".join(pl(k, v) for k, v in PLACES[rid].items()) + " },   // where the cut-outs stand (the builder places them)")
