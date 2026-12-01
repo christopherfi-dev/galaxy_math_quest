@@ -48,9 +48,9 @@ const path = require('path');
     if (name === 'sideways') await p.evaluate(() => { READ.on = true; skipIntro(); readOk(true); goSpace(); readOk(true); S.at = 'metrica'; SP.to = null; save(); });
     else await p.evaluate(() => { goSpace(); S.at = 'metrica'; SP.to = null; save(); });
     await p.fill('#cmd', 'land lengthar'); await p.press('#cmd', 'Enter'); await p.waitForTimeout(400);
-    if (name === 'sideways') { ok(await p.evaluate(() => widget && widget.kind === 'lintro'), 'the arrival screens should show first'); await shot('0_arrival');
-      for (let i = 0; i < 3; i++) { ok(await p.evaluate(() => $('next').disabled), `arrival screen ${i + 1}: Next waits`); await p.waitForTimeout(5200); await p.click('#next'); await p.waitForTimeout(250); }
-      ok(await p.evaluate(() => S.mode === 'len' && LEN().intro === 1), 'after the arrival screens, the cadet is on the strip');
+    if (name === 'sideways') {      /* [v120.1] no locked arrival screens: the cadet stands on the strip at once, and the landing line says only what is there (Marc, 1 December) */
+      ok(await p.evaluate(() => S.mode === 'len' && !(widget && widget.kind === 'lintro')), 'no locked arrival screens: the cadet is on the strip at once'); await shot('0_arrival');
+      ok(await p.evaluate(() => lines.some(l => /You land on Planet Brindaro\. A Measuronian waves at you/.test(l.text || '')) && !lines.some(l => /built to an exact length|measure everything/.test(l.text || ''))), 'the landing line names no maths');
       await p.evaluate(() => { READ.on = false; readOk(true); if (widget) closeToy(); }); await p.waitForTimeout(200); }      /* the rest is played with reading cards off, as the other play tests are */
     ok(await p.evaluate(() => S.mode === 'len' && LEN().sc === 'strip'), 'on the Landing Strip'); await shot('1_strip');
     expect(await say('hint'), /Talk to the Measuronian/, 'first hint');

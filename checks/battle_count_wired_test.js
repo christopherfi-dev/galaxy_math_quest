@@ -15,17 +15,17 @@ const { gmqBattleCount } = require(path.join(ROOT, 'engines', 'gmq-world', 'serv
   const a = game.indexOf('/* ===== GMQ BATTLECOUNT: start ===== */\n'), z = game.indexOf('\n/* ===== GMQ BATTLECOUNT: end ===== */');
   want('1. the game\'s block is battle-count.js as it is', a > 0 && z > a && game.slice(a + '/* ===== GMQ BATTLECOUNT: start ===== */\n'.length, z) === src);
   for (const [w, re] of [['Voltara shines', /what: 'Voltara shines', quest: true/], ['Xylophora: the colony', /what: 'Xylophora: the colony', quest: true/], ['Stardust: cleared for launch', /what: 'Stardust: cleared for launch', quest: true/],
-    ['Chronosia: Timekeeper Cadet (3 places)', /questEnd\('Chronosia: Timekeeper Cadet'/g], ['Galactic Trade: supplies for Voltara', /if \(why === 'finished'\) questEnd\('Galactic Trade: supplies for Voltara'/], ['Lengthar: the Chaos Guardian', /k === 'guard' \? \{ quest: true \}/]])
+    ['Chronosia: Timekeeper Cadet (3 places)', /questEnd\('Chronosia: Timekeeper Cadet'/g], ['Galactic Trade: supplies for Voltara', /if \(why === 'finished'\) questEnd\('Galactic Trade: supplies for Voltara'/], ['Brindaro: the Chaos Guardian', /k === 'guard' \? \{ quest: true \}/]])
     want('2. the quest end is marked: ' + w, w.includes('3 places') ? (game.match(re) || []).length === 4 : re.test(game));      /* 3 wins and the older-game mark */
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(), errs = []; p.on('pageerror', e => errs.push(e.message + ' ' + (e.stack || '').split('\n').slice(0, 3).join(' / ')));
   await p.goto('file://' + G); await p.waitForTimeout(500);
   const r = await p.evaluate(() => { skipIntro(); const o = {};
     o.l0 = batLeft(); questEnd('Chronosia: Timekeeper Cadet', 'x'); questEnd('Chronosia: Timekeeper Cadet', 'x'); o.once = S.log.filter(l => l.what === 'Chronosia: Timekeeper Cadet' && l.quest === true).length; o.l1 = batLeft();
     delete S.ln; LEN(); lWin('the Chaos Guardian', 'Measure', 'guard', 'won'); lWin('the measuring rod', 'Fractions', 'rod', 'won');
-    o.guard = S.log.find(l => l.what === 'Lengthar: the Chaos Guardian').quest === true; o.rod = S.log.find(l => l.what === 'Lengthar: the measuring rod').quest === undefined; o.l2 = batLeft();
+    o.guard = S.log.find(l => l.what === 'Brindaro: the Chaos Guardian').quest === true; o.rod = S.log.find(l => l.what === 'Brindaro: the measuring rod').quest === undefined; o.l2 = batLeft();
     drawStatus(); o.chip = $('status').textContent.replace(/\s+/g, ' '); return o; });
   want('2. a quest end is logged once, and counts 1 battle', r.once === 1 && r.l1 === r.l0 + 1, JSON.stringify(r));
-  want('2. Lengthar: the Chaos Guardian is a quest; the measuring rod is a job', r.guard && r.rod, JSON.stringify(r));
+  want('2. Brindaro (once Lengthar): the Chaos Guardian is a quest; the measuring rod is a job', r.guard && r.rod, JSON.stringify(r));
   want('3. My ship shows "Battles left"', new RegExp(`Battles left ${r.l2}`).test(r.chip), r.chip);
   // an older game: its quest ends get their marks on opening
   await p.evaluate(() => { S.log = [{ what: 'Voltara shines', skill: 'x' }, { what: 'Stardust: cleared for launch' }]; C().gold = true; S.market = { seed: 1, step: 'done' }; save(); });

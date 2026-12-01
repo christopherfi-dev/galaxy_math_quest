@@ -3,7 +3,7 @@
 These rules apply to every Claude Code session in this folder.
 
 **Where to start** [Marc, 28 November: "It doesn't help if we are pushing these documents and then these new threads don't know how to see them or find them"]:
-- **The main thread:** start with `HANDOFF_Main_Thread_2026-11-29.md` (it replaces the one of 28 November).
+- **The main thread:** start with `HANDOFF_Main_Thread_2026-12-01.md` (it replaces the ones of 28 and 29 November).
 - **Any other thread:** start with your own `HANDOFF_*.md` (the start line Marc gave you names it).
 - **Everyone:** `HANDOFF_2026-11-20.md`, section 1, lists every version of the game and what it changed. The end of `INFO_FROM_MARC.md` holds Marc's newest words and decisions.
 
@@ -43,6 +43,8 @@ Every item below was missed at least once. Find the faults yourself; Marc should
 
 **Before you build**
 - What is the story reason for this task, and is the child told it before the maths starts?
+- Is the maths inside the story, never the story itself? The child does it because they want to finish the quest, not because they are told "now you are measuring". No opening or task tells the child what maths the place is about ("this planet measures"). (Lengthar was renamed Brindaro on 1 December: Marc wanted a fresh alien name, starting with a letter no other planet uses.) No locked screens of reading before the child can look around. [Marc, 2026-12-01: "the math is embedded within the story and it's there for a reason... the Student should be doing these things because they want to complete the quests... the math is natural... a natural thing that they just do."]
+- Can the child take, use and leave the things they see? [Marc, 2026-12-01: "you want to take everything."]
 - What does the child look at? It fills the picture. The desk holds only words, boxes and buttons.
 - What does the child make or decide? Does it take time, as Marc's offline tasks did?
 - Is there a finished example first, about a different quantity?
@@ -96,6 +98,6 @@ Every item below was missed at least once. Find the faults yourself; Marc should
 | `reference/novus_txt v3_4 …md` | Marc's Novus engine: the starting point for the world's laws (reading levels, MUD exploration, dead ends) |
 | `SOURCES_Index.md` | Where every GMQ source file is, and what is missing |
 | `INFO_FROM_MARC.md` | Every message from Marc, with what was done; **newest at the end**. Search it before asking him anything. |
-| `HANDOFF_Main_Thread_2026-11-29.md` | **The main thread starts here.** Its job, where things stand, the version pipeline, the threads with their session ids, what waits on Marc |
+| `HANDOFF_Main_Thread_2026-12-01.md` | **The main thread starts here.** Its job, where things stand, the version pipeline, the threads with their session ids, what waits on Marc |
 | `MORNING_2026-11-27.md` | The decisions waiting on Marc as of 27 November (later ones: the end of `INFO_FROM_MARC.md`) |
 | `drive/` | Marc's Google Drive download of the GMQ folder |
