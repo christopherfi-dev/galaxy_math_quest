@@ -319,4 +319,18 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - `tally_jobs_test.js`: "Repack" now keeps the tally. New checks: the month a group runs short; Marc's class case (two groups short, one packed double: both named, "left over" named); from the second failed trip, the Chief gives a way to work and no number.
   - PASS: `tally_jobs_test.js` (three sizes), `tally_jobs_check.py`, `class_update_test.js` (class 117 → 117.1, saves kept), `parse_check.js`.
   - `tally_test.js`: run after the push (see the next line, if added). Not run: the full set, an iPad.
+- **Version 118 (1 December, the Stardust builder): the guidance pass; 117.1's J9 taken in; the painted rooms thread's 2ec2a93, 44df650, 5a5e9b0 (furniture, C4).**
+  - New `node checks/tally_guide_test.js [shots]` (about 25 minutes), played as a lost child at three sizes, through 19 stages of the built road:
+    - from every room at every stage, the world shows a cue toward an open job (a blinking thing in view, or one glowing doorway); following the glowing doorways, worked out hop by hop, always reaches an open job; from far rooms they are followed with real taps, and the job's thing is tapped;
+    - Hint and look name every open job and its room, and never give a route (no north, south, east, west, ladder, "from here");
+    - the Mission list, "Done!", the console still to come, the one check-in after 5 minutes (not before, never again for those jobs, never during a job), the end of the built road said by the Chief and the Mission list;
+    - every HERE word in every room is in the name table, with no digits and no joined-up words; "take" on every thing that can't be taken answers in the story; tapping every thing answers;
+    - the Chief: sitting while shut in, no stick when free, the stick only once given; the secret vent not lit once the power is back unless found;
+    - one secret count on Tally Station; the open visitors' book; graph questions as sentences; the question box; bar colours; nothing speaks unless Read to me is tapped.
+  - `tally_jobs_test.js`: the Hangar screen says LOG WAITING until the log is done. `tally_test.js`: the launch console has its own story line and the open jobs, never "comes soon".
+  - New `node checks/tally_wrong_test.js` (under a minute): a wrong-answer child gives the same wrong answer three times at each of 15 failure points (J2 tally, graph, month; J3; J4 dial in a fine room, dial the wrong amount, wall chart; J5 trip, freed units; J6 picture graph; J7 sort; J8 kind, amount; J14; J12 pump). The three messages must differ (the 2nd adds a way to work it out, the 3rd one thing to check). Not covered: J9 (the main thread's 117.1 block) and J6's live count.
+  - `tally_test.js`: the cadet stands beside the seated Chief (her open side, away from the telescope).
+  - PASS: `tally_guide_test.js` (three sizes), `tally_jobs_test.js` (three sizes, with 117.1's J9 checks), `tally_wrong_test.js`, `tally_test.js`, `tally_jobs_check.py`, `rooms_stardust_walk_test.js`, `tally_rooms_sync.py`.
+  - A shortcut, said plainly: the guide test puts the cadet in each room directly (it does not walk there) for the cue checks; the walks with real taps run from two far rooms per stage on the iPad, one on the others.
+  - Not run: the full set, an iPad, WebKit.
   - `tally_test.js` on 117.1: PASS (run after the push).

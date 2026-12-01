@@ -209,3 +209,23 @@ Checked by drawing every face and box back on the lit pictures.
   - The dials are small: about 20 units across, so about 12 pixels on an iPad sideways. The close-up carries the reading.
 
 Checked by drawing them back on the lit pictures.
+
+## 10. Walking on furniture: the audit (1 December)
+
+Marc's class, playing 117: "We are also walking on things that are in the middle of the room, like this table and other things as well." I drew every room's walk map over its picture and looked at every piece of furniture. Pictures: `pictures_painted_rooms_furniture_2026-12-01/`.
+
+**What was wrong, and the fix:**
+
+| Room | Fault | Fix |
+|---|---|---|
+| Galley | the cadet could stand behind the table and was drawn over the back chair; the front chair's feet were outside the block; the mug's stand point was on that chair | a front for the table and chairs; the block reaches the front chair's feet; the stand point moved beside the table |
+| Common Room | the stools' feet were outside the block; a cadet between the sofa and the table was drawn over the table | the block reaches the stools; a front for the table and stools |
+| Listening Room | **the desk was not blocked at all** (the block lay on the empty floor in front of it) | the desk and its chair are blocked |
+| Docking Bay | the stacked crates at the back were not blocked; a cadet at the lectern, behind the ship, was drawn over the ship | the crates are blocked (their stand point moved); a front for the ship |
+| Sick Bay | a cadet could walk between the bed and the wall; the step and the tray table's feet were outside the block | blocked from the wall to their feet |
+| Control Room, Observatory | a cadet could walk behind the console or the telescope's platform (and the nest) | blocked back to the wall: there is nothing to do behind them |
+| Hangar | the strip behind the console and screen post was open; the two wheel chocks were not blocked | the console is blocked to the wall, the chocks are blocked, and the log screen's stand point moved off a chock |
+
+- **Fronts now carry the lit picture too.** Before, a front showed the dark room's picture even with the lights on.
+- **Every room lists its furniture's footprints** (`furniture`). The Stardust walk check walks the whole floor on a 10-unit grid and fails if the cadet's feet could stand inside one, or if a stand point is inside one: 16 rooms, 48 pieces.
+- **Chronosia screens:** the burrow, the pool, the rocks, the fountain, the portal's step and the lectern are blocked; the benches and the big rocks have fronts; houses and trees stand outside the walkable ground. Nothing to fix. One thing to decide: the Ring of Stones' low ring can be walked over. It is ankle-high, so I left it; block it if the story needs the inside closed.

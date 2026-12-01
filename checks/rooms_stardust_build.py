@@ -23,8 +23,8 @@ def S(id, box, stand, face, to=None, sealed=False):
 # A spot listed earlier wins a tap where boxes overlap: small things before the bigger thing they sit on.
 room('observatory', 'R01', 'Observatory', True, True,
   [[420,560],[1580,560],[1760,700],[1880,860],[1900,990],[100,990],[130,860],[250,700]],
-  [[[700,610],[1300,610],[1320,740],[1240,840],[1000,875],[760,840],[680,740]], [[670,720],[890,720],[890,940],[670,940]],
-   [[1250,600],[1520,600],[1520,690],[1250,690]], [[330,870],[570,870],[570,990],[330,990]]],
+  [[[690,550],[1310,550],[1325,740],[1245,845],[1000,880],[755,845],[675,740]], [[670,720],[890,720],[890,940],[670,940]],   # the telescope's platform, to the wall
+   [[1245,550],[1525,550],[1525,695],[1245,695]], [[330,870],[570,870],[570,990],[330,990]]],   # the nest of blankets, to the wall
   [1000, 940, 'back'],
   [S('diary', [1530,630,1610,700], [1580,740], 'back'), S('peas', [1240,560,1300,615], [1340,760], 'back'),
    S('chief', [1300,500,1530,690], [1420,730], 'back'),
@@ -35,7 +35,7 @@ room('observatory', 'R01', 'Observatory', True, True,
 
 room('listening', 'R02', 'Listening Room', True, True,
   [[480,470],[1520,470],[1640,560],[1860,880],[1880,990],[120,990],[140,940],[360,560]],
-  [[[820,560],[1150,560],[1150,720],[820,720]], [[520,760],[880,760],[880,920],[520,920]]],
+  [[[810,460],[1165,460],[1165,605],[1062,618],[938,618],[810,590]], [[520,760],[880,760],[880,920],[520,920]]],   # the radio desk and its chair; the hatch
   [1300, 800, 'front'],
   [S('underDesk', [930,490,1080,560], [980,760], 'back'), S('radio', [880,400,1110,560], [1000,760], 'back'),
    S('desk', [820,520,1150,720], [1180,760], 'left'), S('dish', [820,30,1180,400], [1000,760], 'back'),
@@ -46,7 +46,7 @@ room('listening', 'R02', 'Listening Room', True, True,
 
 room('control', 'R03', 'Control Room', True, False,
   [[480,440],[1500,440],[1620,520],[1850,820],[1880,920],[1300,920],[1300,995],[700,995],[700,920],[110,920],[150,820],[380,520]],
-  [[[860,530],[1360,530],[1360,780],[1150,850],[1040,850],[960,780],[860,680]], [[530,400],[690,400],[690,470],[530,470]]],
+  [[[860,430],[1365,430],[1365,785],[1150,855],[1040,855],[960,785],[860,685]], [[530,400],[690,400],[690,470],[530,470]]],   # the console and the column, to the wall
   [1000, 900, 'back'],
   [S('adaNote', [760,230,850,310], [700,520], 'back'), S('mcScreen', [500,80,860,320], [640,520], 'back'),
    S('computer', [860,0,1080,530], [800,620], 'right'), S('drawer', [960,560,1360,780], [1000,880], 'back'),
@@ -95,7 +95,7 @@ room('living', 'R06', 'Living Quarters', True, False,
 
 room('common', 'R07', 'Common Room', True, False,
   [[470,420],[1530,420],[1640,520],[1830,820],[1600,830],[1600,995],[400,995],[400,830],[150,820],[350,520]],
-  [[[500,380],[780,380],[780,490],[500,490]], [[400,560],[820,560],[820,780],[400,780]], [[1230,380],[1450,380],[1450,540],[1230,540]]],
+  [[[500,380],[780,380],[780,490],[500,490]], [[395,595],[825,595],[825,745],[768,745],[768,835],[425,835],[395,745]], [[1230,380],[1450,380],[1450,540],[1230,540]]],
   [1000, 800, 'back'],
   [S('bigScreen', [550,170,780,310], [700,520], 'back'),
    S('seat1', [500,330,595,490], [560,530], 'back'), S('seat2', [595,330,690,490], [650,530], 'back'), S('seat3', [690,330,790,490], [740,530], 'back'),
@@ -128,9 +128,9 @@ room('water', 'R09', 'Water Room', True, False,
 
 room('galley', 'R10', 'Galley', True, False,
   [[470,420],[1530,420],[1640,520],[1840,860],[1850,920],[1300,920],[1300,995],[700,995],[700,920],[150,920],[160,860],[360,520]],
-  [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1040,540],[1520,540],[1520,790],[1040,790]]],
+  [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1035,540],[1555,540],[1560,795],[1465,820],[1395,882],[1265,882],[1165,820],[1035,800]]],   # the table and its four chairs
   [1000, 850, 'back'],
-  [S('cup', [1320,560,1410,630], [1350,830], 'back'), S('table', [1040,500,1520,790], [990,820], 'right'),
+  [S('cup', [1320,560,1410,630], [1610,700], 'left'), S('table', [1040,500,1520,790], [990,820], 'right'),
    S('tinShelf', [500,130,630,280], [860,500], 'left'), S('foodChart', [632,178,796,292], [860,520], 'back'), S('drinksChart', [1270,95,1430,175], [1230,480], 'right'),
    S('fridge', [1270,140,1440,440], [1230,480], 'right'), S('wallPanel', [1450,330,1560,420], [1500,470], 'back'),
    S('stove', [400,330,560,560], [600,610], 'left'), S('sink', [540,300,800,470], [860,540], 'left'),
@@ -152,11 +152,11 @@ room('fuel', 'R12', 'Fuel Store', True, False,
 
 room('sickbay', 'R13', 'Sick Bay', True, False,
   [[440,430],[1560,430],[1650,520],[1860,880],[1880,995],[100,995],[100,880],[260,700]],
-  [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
+  [[[180,425],[795,425],[795,810],[610,810],[610,868],[195,868]]],   # the bed, its tray table and its step, to the wall
   [1100, 800, 'back'],
   [S('underBed', [300,640,700,760], [840,730], 'left'), S('bed', [200,450,790,760], [840,690], 'left'),
-   S('medShelf', [615,120,785,320], [700,470], 'back'), S('cupboard', [540,90,850,370], [700,470], 'back'), S('heightChart', [1180,110,1260,400], [1220,470], 'back'),
-   S('sink', [1250,250,1380,360], [1320,470], 'back'), S('nook', [110,250,350,480], [300,880], 'left'),
+   S('medShelf', [615,120,785,320], [830,470], 'back'), S('cupboard', [540,90,850,370], [830,470], 'back'), S('heightChart', [1180,110,1260,400], [1220,470], 'back'),
+   S('sink', [1250,250,1380,360], [1320,470], 'back'), S('nook', [110,250,350,480], [300,900], 'left'),
    S('service', [880,120,1100,430], [990,460], 'back', ('water', 'service', 0, -1)),
    S('toFood', [1620,240,1880,880], [1720,870], 'right', ('food', 'toSickbay', 1, 0))])
 
@@ -189,6 +189,21 @@ EXTRA = {
 # blank faces the game writes on (J4: the thermometer's sign, the safe range), as 4 corners: top-left, top-right, bottom-right,
 # bottom-left (as BOOK_PAGES), measured on the lit pictures. Food Storage has no sign by its thermometer: a small control box with a
 # tiny screen and knobs (the spot heaterDial); its screen is too small to read, so the range goes in the close-up there.
+# fronts [painted rooms thread, 1 December, Marc's class: "we are walking on things ... like this table"]: the object's outline in the
+# picture, drawn again over the cadet when the cadet's feet are behind its base line (further back than the furniture's back edge).
+FRONTS = {
+  'galley': "[{ base: 545, poly: [[1055,575],[1145,573],[1223,505],[1303,505],[1305,570],[1410,570],[1507,572],[1540,618],[1518,778],[1455,808],[1378,866],[1285,866],[1175,810],[1068,780]] }]",   # the table and chairs
+  'common': "[{ base: 598, poly: [[412,628],[470,612],[520,580],[601,562],[690,580],[742,612],[790,622],[810,640],[808,712],[757,735],[756,822],[668,822],[662,778],[542,778],[528,822],[440,822],[414,722]] }]",   # the card table and stools
+}
+# furniture footprints (where each stands on the floor), for the check that the cadet's feet never stand inside one
+FURNITURE = {
+  'observatory': [[730,630,1260,790], [1260,600,1510,685]], 'listening': [[830,475,1150,590]], 'control': [[900,560,1350,690], [960,690,1350,770], [540,405,685,465]],
+  'power': [[1330,570,1530,680], [1610,570,1870,750]], 'greenhouse': [[410,410,690,490], [840,390,1160,470], [1300,390,1580,445], [1440,445,1580,495], [200,540,440,600], [200,600,370,690], [200,690,300,780]],
+  'living': [[405,460,615,555], [1335,460,1585,555]], 'common': [[505,390,775,485], [410,610,810,730], [440,730,530,825], [670,730,760,825], [1240,390,1440,530]],
+  'engine': [[910,490,1440,650], [1730,700,1880,960]], 'water': [[110,510,550,820], [550,440,780,550]],
+  'galley': [[410,370,790,540], [1280,370,1430,435], [1060,560,1530,785], [1285,790,1385,865]], 'fuel': [[430,410,690,560]],
+  'sickbay': [[205,480,780,800], [220,800,370,860], [460,775,600,860]], 'food': [[410,310,550,550], [570,430,750,515], [1280,430,1470,590], [1460,310,1590,550], [400,650,550,690]],
+}
 FACES = {
   'fuel':       {'pumpPanel': [[477,369],[561,349],[562,398],[479,418]]},   # J12: the pump's dial panel (its three small dials have painted needles: cover them, see MARKS)
   'food':       {'sortShelf': [[1234,204],[1426,204],[1426,372],[1234,372]], 'crate1Front': [[628,494],[748,463],[748,512],[628,546]], 'crate2Front': [[1278,494],[1404,528],[1404,588],[1278,551]]},   # J9: the two crates' front panels too   # J7: the back-right shelves' upper two shelves (the open crate hides the lowest)
@@ -202,7 +217,7 @@ FACES = {
 MARKS = {'fuel': {'pumpDials': [[492,385,11],[519,377,11],[546,369,11]]}}
 # where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
 PLACES = {
-  'observatory': {'chief': ('c4b_front', 1460, 705, 380), 'peas': ('c3_peas', 1270, 610, 58), 'diary': ('c3b_notebook', 1570, 695, 40)},
+  'observatory': {'chief': ('c4_sit', 1390, 690, 270), 'peas': ('c3_peas', 1270, 610, 58), 'diary': ('c3b_notebook', 1570, 695, 40)},
   'control':     {'adaNote': ('c6_sticky', 805, 300, 40)},
   'power':       {'spareBox': ('c3_spare_parts', 1220, 790, 70)},
   'greenhouse':  {'bed1': ('c5_dry_a', 550, 450, 130), 'bed2': ('c5_dry_corn', 1000, 440, 170), 'bed3': ('c5_dry_b', 1440, 450, 130),
@@ -260,7 +275,7 @@ SEALED_OLD = {('docking', 'cargo')}
 
 # where to walk to after arriving, where the plain step in would end on furniture or a hatch (found by the reach check)
 WALKIN = {('docking', 'cargo'): [320, 860], ('listening', 'toObservatory'): [560, 680], ('listening', 'hatch'): [960, 880],
-          ('power', 'toControl'): [560, 780]}
+          ('power', 'toControl'): [560, 780], ('common', 'toLiving'): [360, 790]}
 
 def standOf(rid, sid):
     if rid in R: return next(s for s in R[rid]['spots'] if s['id'] == sid)['stand']
@@ -290,6 +305,8 @@ for rid, r in R.items():
              "      start: { x: %d, y: %d, face: '%s' }," % tuple(r['start'])]
     if rid in EXTRA: lines.append("      " + EXTRA[rid])
     if rid in MARKS: lines.append("      marks: { " + ", ".join("%s: %s" % (k, json.dumps(v).replace(' ', '')) for k, v in MARKS[rid].items()) + " },   // small round marks [x, y, r] (painted dials the game covers)")
+    if rid in FRONTS: lines.append("      fronts: %s," % FRONTS[rid])
+    if rid in FURNITURE: lines.append("      furniture: %s,   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)" % json.dumps(FURNITURE[rid]).replace(' ', ''))
     if rid in FACES: lines.append("      faces: { " + ", ".join("%s: %s" % (k, json.dumps(v).replace(' ', '')) for k, v in FACES[rid].items()) + " },   // blank faces the game writes on (corners: TL, TR, BR, BL)")
     pl = lambda k, v: ("%s: { img: '%s', x: %d, y: %d, h: %d }" % ((k,) + v)) if v[0] else ("%s: { img: null, x: %d, y: %d, h: %d, w: %d }" % ((k,) + v[1:]))   # img None: no cut-out, the game draws it (w wide)
     if rid in PLACES: lines.append("      places: { " + ", ".join(pl(k, v) for k, v in PLACES[rid].items()) + " },   // where the cut-outs stand (the builder places them)")
