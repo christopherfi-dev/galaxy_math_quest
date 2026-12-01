@@ -198,3 +198,14 @@ The names stay as in 9a743e7. The builder merged them into the game, so **nothin
 | water, greenhouse | nothing new | J14 uses `can`, `tap` and `bed1` to `bed3`, which exist |
 
 Checked by drawing every face and box back on the lit pictures.
+
+## 9. Part 3's room pieces for version 117 (1 December)
+
+- **Food Storage (J9):** `faces.crate1Front` and `faces.crate2Front`, the two open crates' front panels, where the game writes which months each holds.
+- **Hangar (J12):** the three painted gauges were already covered by the game's own dials (`dials`, `dialR`). The piece now has `setDial(room, i, quarters)`, so the game can move a needle (4 = FULL) without rebuilding the room.
+- **Fuel Store (J12):**
+  - `faces.pumpPanel` is the pump's dial panel.
+  - `marks.pumpDials` gives the three small dials on it as [x, y, r]. Each has a painted needle, so the game covers them, as in the Hangar.
+  - The dials are small: about 20 units across, so about 12 pixels on an iPad sideways. The close-up carries the reading.
+
+Checked by drawing them back on the lit pictures.

@@ -98,6 +98,11 @@ const BOARD = {
     const far = await op('start'), near = await op('stand'), back = await op('start');
     ok(far > 0.9 && near < 0.25 && back > 0.9, `${d.id}.${d.p}: dark from the start (${far}), open at its stand point (${near}), dark again on leaving (${back})`);
   }
+  // J12: the game moves a Hangar gauge's needle (setDial); a room without gauges says no
+  {
+    const r = await p.evaluate(() => { const d = GMQRooms.roomEls.hangar._dials[1], before = d.innerHTML; const ok1 = GMQRooms.setDial('hangar', 1, 4); return { ok1, changed: d.innerHTML !== before, none: GMQRooms.setDial('food', 0, 4) }; });
+    ok(r.ok1 && r.changed && r.none === false, 'setDial moves a Hangar gauge to FULL, and says no for a room without gauges');
+  }
   // pictures: every room, dark and lit
   for (const id in ways) for (const lit of [false, true]) {
     await p.evaluate(([room, lit]) => { const s = GMQRooms.state, R = GMQRooms.ROOMS[room]; s.room = room; s.x = R.start.x; s.y = R.start.y; s.lit = lit; s.doorsOpen = false; localStorage.setItem('gmqRoomsTest_v1', JSON.stringify(s)); }, [id, lit]);
