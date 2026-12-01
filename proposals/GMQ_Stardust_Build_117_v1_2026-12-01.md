@@ -89,3 +89,11 @@ Leaving and a reload keep the crates, the tally, the notes and the full tanks.
   - the battery plan was small.
 - Fixed by thinking it through: a trip with a spoiled food in crate 2 said "well fed" when the rest was enough. Now any spoiled food means repack.
 - Not done: an iPad, WebKit, the full set.
+
+## 5. The main thread's review of 23acc88, and what changed
+
+- **The Hangar's painted gauges** showed the nearest quarter. A tank at 3/5 or 7/10 then read differently on the wall and in the close-up, so a child could be misled by a reading the game itself showed. Now the game draws each wall gauge itself, in the painted gauge's place:
+  - the same number of equal parts as its close-up (2, 4, 5 or 10);
+  - the needle on the same mark;
+  - FULL once pumped.
+- `tally_jobs_test.js` checks on 300 seeds that each wall gauge has the close-up's parts and needle.
