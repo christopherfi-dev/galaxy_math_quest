@@ -227,5 +227,5 @@ Marc's class, playing 117: "We are also walking on things that are in the middle
 | Hangar | the strip behind the console and screen post was open; the two wheel chocks were not blocked | the console is blocked to the wall, the chocks are blocked, and the log screen's stand point moved off a chock |
 
 - **Fronts now carry the lit picture too.** Before, a front showed the dark room's picture even with the lights on.
-- **Every room lists its furniture's footprints** (`furniture`). The Stardust walk check walks the whole floor on a 10-unit grid and fails if the cadet's feet could stand inside one, or if a stand point is inside one: 16 rooms, 46 pieces.
+- **Every room lists its furniture's footprints** (`furniture`). The Stardust walk check walks the whole floor on a 10-unit grid and fails if the cadet's feet could stand inside one, or if a stand point is inside one: 16 rooms, 48 pieces.
 - **Chronosia screens:** the burrow, the pool, the rocks, the fountain, the portal's step and the lectern are blocked; the benches and the big rocks have fronts; houses and trees stand outside the walkable ground. Nothing to fix. One thing to decide: the Ring of Stones' low ring can be walked over. It is ankle-high, so I left it; block it if the story needs the inside closed.
