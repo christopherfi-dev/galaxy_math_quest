@@ -418,6 +418,7 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1840,860],[1850,920],[1300,920],[1300,995],[700,995],[700,920],[150,920],[160,860],[360,520]],
       blocks: [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1035,540],[1555,540],[1560,795],[1465,820],[1395,882],[1265,882],[1165,820],[1035,800]]],
       start: { x: 1000, y: 850, face: 'back' },
+      alt: { flag: 'cupTaken', dark: 'r10_dark_nomug', lit: 'r10_lit_nomug' },   // once the mug on the table is taken: the table without it (checks/rooms_take_out.py)
       fronts: [{ base: 545, poly: [[1055,575],[1145,573],[1223,505],[1303,505],[1305,570],[1410,570],[1507,572],[1540,618],[1518,778],[1455,808],[1378,866],[1285,866],[1175,810],[1068,780]] }],
       furniture: [[410,370,790,540],[1280,370,1430,435],[1060,560,1530,785],[1285,790,1385,865]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       faces: { foodChart: [[643,190],[787,190],[787,280],[643,280]], drinksChart: [[1276,104],[1424,104],[1424,168],[1276,168]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
@@ -516,6 +517,8 @@ var GMQRooms = (function () {
       name: 'Entry Hall', dark: 'entry_dark', lit: 'entry_lit', big: 1344,
       lamps: [[692,119],[1305,119],[405,168],[1589,168],[60,424],[1939,424]],
       onlyLit: 'tracks',      // B: wheel tracks in the dust towards the east doorway, seen only with the lights on
+      alt: { flag: 'suitTaken', dark: 'entry_dark_nosuit', lit: 'entry_lit_nosuit' },   // once the spare suit is taken: the same pictures with its hook empty (checks/rooms_suit_out.py)
+      places: { suit: { img: 'suit', box: [622,201,743,427] } },   // the spare suit as a cut-out (for the Bag), and where it hung in the picture
       depth: { yBack: 430, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
       floor: [[528,430],[1490,430],[1620,580],[1830,830],[1870,930],[1320,930],[1320,995],[690,995],[690,930],[130,930],[170,830],[380,580]],
@@ -1217,7 +1220,7 @@ var GMQRooms = (function () {
       var d = document.createElement('div'); d.className = 'front';
       d.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + f.base + ';clip-path:polygon(' + f.poly.map(function (q) { return q[0] + 'px ' + q[1] + 'px'; }).join(',') + ')';
       var im = document.createElement('img'); im.alt = ''; im.className = 'frontImg'; im.src = a.src; im.style.cssText = 'width:2000px;height:1125px;display:block'; d.appendChild(im);
-      if (R.lit) { var il = document.createElement('img'); il.alt = ''; il.className = 'bg lit frontLit'; il.src = bgSrc(R.lit, R.big); d.appendChild(il); }   // the lit copy fades in with the lights, as the room's own does
+      if (R.lit) { var il = document.createElement('img'); il.alt = ''; il.className = 'bg lit frontLit'; il.src = bgSrc(litPic(R), R.big); d.appendChild(il); }   // the lit copy fades in with the lights, as the room's own does
       el.appendChild(d);
     });
     if (R.readout) {
@@ -1403,11 +1406,14 @@ var GMQRooms = (function () {
   // cadet at once; in a Stardust room in the dark (A1), the cadet keeps its own glow, so the minimum is higher. The contact shadow
   // takes the floor's colour and strength; a thin soft outline matches the drawn style. One SVG colour matrix per cut-out.
   var LIGHT = { on: true, min: 0.62, minDark: 0.8, wp: 235, mix: 0.3, cur: {} };   // wp: a bright day picture's white point
-  function litPic(R) { return (S && R.open && S[R.openWith || 'doorsOpen']) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x). openWith: the state flag that swaps it in (default doorsOpen; the Hangar's space doors: launched)
+  function litPic(R) { if (S && R.alt && S[R.alt.flag] && R.alt.lit) return R.alt.lit; return (S && R.open && S[R.openWith || 'doorsOpen']) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x). openWith: the state flag that swaps it in (default doorsOpen; the Hangar's space doors: launched)
   function refreshOpen() {   // swap each room's lit picture to its open copy, or back, when its flag changes
-    Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open) return; var im = rooms[id].querySelector('.bg.lit'), want = bgSrc(litPic(R), R.big); if (im && im.getAttribute('src') !== want) im.src = want; });
+    Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open && !R.alt) return; var im = rooms[id].querySelector('.bg.lit'), want = bgSrc(litPic(R), R.big); if (im && im.getAttribute('src') !== want) im.src = want;
+      if (R.alt) { var dk = rooms[id].querySelector('.bg:not(.lit)'), wd = bgSrc(dayPic(R), R.big); if (dk && dk.getAttribute('src') !== wd) dk.src = wd;
+        rooms[id].querySelectorAll('.frontImg').forEach(function (f) { if (f.getAttribute('src') !== wd) f.src = wd; });   // fronts copy the picture: they follow it
+        rooms[id].querySelectorAll('.frontLit').forEach(function (f) { if (f.getAttribute('src') !== want) f.src = want; }); } });
   }
-  function dayPic(R) { return (S && S.evening && R.evening) ? R.evening : R.dark; }
+  function dayPic(R) { if (S && R.alt && S[R.alt.flag] && R.alt.dark) return R.alt.dark; return (S && S.evening && R.evening) ? R.evening : R.dark; }   // alt: { flag, dark, lit }: the room's pictures once something painted in it is taken (the Entry Hall's suit)
   function takeSample(im) {   // a 160 x 90 copy of the picture, its white point (the 98th brightest of 100) and the mean of its lower part
     try { var c = document.createElement('canvas'); c.width = 160; c.height = 90; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 160, 90);
       var d = x.getImageData(0, 0, 160, 90).data, Ls = [], sr = 0, sg = 0, sb = 0, n = 0;

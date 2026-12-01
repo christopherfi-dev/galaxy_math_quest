@@ -151,7 +151,7 @@ const STAGES = [
           const st = await p.evaluate(m0 => ({ n: window.__said - m0, job: !!($('tjob') && !$('tjob').hidden), toy: document.querySelectorAll('#toy [data-tb]').length, rd: READ.open, room: TS().room, line: (lines[lines.length - 1] || {}).text || '' }), m0);
           want(`${name}: tapping the ${label} in the ${r} answers (never silence, never "comes soon")`, (st.n > 0 || st.job || st.toy || st.rd) && !/comes soon/.test(st.line), JSON.stringify(st).slice(0, 200));
           await p.evaluate(() => { try { tjClose(); } catch (e) {} try { closeToy(); } catch (e) {} }); await readAll(); } }
-      await place('galley'); await p.evaluate(() => act('take cup')); want(`${name}: "take cup": Nok's cup of cold cocoa`, /It's Nok's cup, still half full of cold cocoa\. Somebody left in a hurry\. Leave it for her\./.test(await last()), await last());
+      await place('galley'); await p.evaluate(() => act('take cup')); want(`${name}: "take cup": Nok's cup goes in the Bag (version 121: if it could be picked up, you can pick it up)`, /You take Nok's cup of cocoa\. It goes in your Bag\./.test(await last()) || /You already carry/.test(await last()), await last());
       await p.evaluate(() => act('take spaceship')); want(`${name}: "take" on a thing not here answers too`, /here to take/.test(await last()), await last()); }
     // the shared graph questions, their box, the colours
     const G = await p.evaluate(() => { const out = []; for (let i = 0; i < 300; i++) { const q = barAsk('stardust', 2, false); out.push(q.v.q); const r = barRead('stardust', false); out.push(r.v.q); } return out; });
