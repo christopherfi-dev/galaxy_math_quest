@@ -52,7 +52,7 @@ Version 117.1 is a hotfix I made on 1 December, in class time. It changes J9, th
 - **Repack** keeps the tally.
 - From the second failed trip on, the Chief gives a way to work, never a number: "one food group at a time: how many cartons do five of us eat in one month? Then in three months?" This is **[Proposal]**. Marc has not answered yet.
 
-`tally_jobs_test`, `class_update_test`, `tally_jobs_check.py` and `parse_check` pass. `tally_test.js` was still running when I handed off. Run it once: `node checks/tally_test.js` takes over 5 minutes, so run it in the background.
+`tally_jobs_test`, `tally_test`, `class_update_test`, `tally_jobs_check.py` and `parse_check` pass on 117.1. (`tally_test.js` takes over 5 minutes, so run it in the background.)
 
 ## 4. The version pipeline: what to do next
 

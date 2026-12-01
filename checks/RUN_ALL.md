@@ -319,3 +319,4 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - `tally_jobs_test.js`: "Repack" now keeps the tally. New checks: the month a group runs short; Marc's class case (two groups short, one packed double: both named, "left over" named); from the second failed trip, the Chief gives a way to work and no number.
   - PASS: `tally_jobs_test.js` (three sizes), `tally_jobs_check.py`, `class_update_test.js` (class 117 → 117.1, saves kept), `parse_check.js`.
   - `tally_test.js`: run after the push (see the next line, if added). Not run: the full set, an iPad.
+  - `tally_test.js` on 117.1: PASS (run after the push).
