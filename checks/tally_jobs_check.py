@@ -14,6 +14,10 @@
 #   J4 reuses the six-room ship's warmth rule, checked in checks/stardust_quest_check.py.
 # The play test (checks/tally_jobs_test.js) holds the same check number, so the two cannot drift apart unseen.
 #
+#   J5 (version 115a), the power board: five rooms, five different multiples of 10 from 40 to 100; the safe line is 30;
+#      the launch needs 10 more than the biggest and the third room could free, so only the two biggest rooms are enough.
+#   J6, the star count: four colours, each 2 to 10 signals and even (a dot for 2), 16 to 28 in all, played in a shuffled order.
+#
 # Run:  python3 checks/tally_jobs_check.py
 import sys
 
@@ -29,6 +33,7 @@ def wrng(seed):
         return ((t ^ (t >> 14)) & M) / 4294967296
     return r
 
+DRIFT = 2      # J3: the drifting days after the pulled day [Proposal: changes story 2a.5; waits on Marc]. The game's TJ3_DRIFT must match.
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June']
 SHIPS = ['Mail pod', 'Ice trader', 'Supply ship', 'Repair tug', 'Supply ship']
 
@@ -55,7 +60,7 @@ def nums(seed):
     kinds = ['norm'] * (p - 1)
     a = int(r() * (p - 1)); b = int(r() * (p - 2)); b = b + 1 if b >= a else b
     kinds[a] = 'long'; kinds[b] = 'grav'
-    kinds += ['pull', 'drift', 'drift']
+    kinds += ['pull'] + ['drift'] * DRIFT
     fuel, dist = [], []
     for k in kinds:
         if k == 'norm': fuel.append(pk([30, 40])); dist.append(pk([80, 90, 100]))
@@ -65,6 +70,40 @@ def nums(seed):
         else: fuel.append(0); dist.append(pk([160, 170, 180]))
     v['pull'], v['fuel'], v['dist'], v['kinds'] = p - 1, fuel, dist, kinds
     return v
+
+SAFE = 30
+def nums2(seed):
+    """J5 the power board and J6 the star count (version 115a), from their own seed stream."""
+    r = wrng(seed * 11 + 5)
+    pk = lambda xs: xs[int(r() * len(xs))]
+    pool = [40, 50, 60, 70, 80, 90, 100]; power = []
+    for i in range(5): power.append(pool.pop(int(r() * len(pool))))
+    top = sorted(power, reverse=True)
+    need = (top[0] - SAFE) + (top[2] - SAFE) + 10
+    while True:
+        stars = [pk([2, 4, 6, 8, 10]) for _ in range(4)]
+        if 16 <= sum(stars) <= 28: break
+    order = [i for i, n in enumerate(stars) for _ in range(n)]
+    for i in range(len(order) - 1, 0, -1):
+        j = int(r() * (i + 1)); order[i], order[j] = order[j], order[i]
+    return {'power': power, 'need': need, 'stars': stars, 'order': order}
+
+def check2(seed):
+    v = nums2(seed); bad = []
+    pw, need = v['power'], v['need']
+    if len(set(pw)) != 5 or any(x % 10 or x < 40 or x > 100 for x in pw): bad.append('J5 rooms')
+    if need % 10 or need <= 0: bad.append('J5 need')
+    # the most two dials can free: each room down to the safe line. Only the two biggest rooms free enough.
+    from itertools import combinations
+    ok = [c for c in combinations(range(5), 2) if (pw[c[0]] - SAFE) + (pw[c[1]] - SAFE) >= need]
+    big = tuple(sorted(sorted(range(5), key=lambda i: -pw[i])[:2]))
+    if ok != [big]: bad.append('J5: a pair other than the two biggest frees enough')
+    # one dial alone never frees enough (so it really is two steps)
+    if any(pw[i] - SAFE >= need for i in range(5)): bad.append('J5: one room alone is enough')
+    st, od = v['stars'], v['order']
+    if any(x not in (2, 4, 6, 8, 10) for x in st) or not 16 <= sum(st) <= 28: bad.append('J6 counts')
+    if [od.count(i) for i in range(4)] != st: bad.append('J6 order does not match the counts')
+    return bad
 
 def check(seed):
     v = nums(seed); bad = []
@@ -82,11 +121,11 @@ def check(seed):
     # J3
     f, d, p = v['fuel'], v['dist'], v['pull']
     n = len(f)
-    if n not in (5, 6) or p != n - 3: bad.append('log length')
+    if p != n - 1 - DRIFT: bad.append('log length')
     if f[p] != max(f) or d[p] != min(d): bad.append('pulled day is not the most fuel and the least distance')
     if sum(1 for x in f if x == max(f)) != 2: bad.append('the fuel chart alone should not answer')
     if [i for i in range(n) if f[i] == max(f) and d[i] == min(d)] != [p]: bad.append('two charts do not give one day')
-    if f[p + 1:] != [0, 0] or any(x < 160 for x in d[p + 1:]): bad.append('drift days')
+    if f[p + 1:] != [0] * DRIFT or any(x < 160 for x in d[p + 1:]): bad.append('drift days')
     if not any(0 < f[i] <= 20 and d[i] >= 110 for i in range(p)): bad.append('no helped day')
     if any(x % 10 or x < 0 or x > 60 for x in f) or any(x % 10 or x < 20 or x > 180 for x in d): bad.append('scales')
     if p == n - 1: bad.append('pulled day is the last bar')
@@ -104,5 +143,14 @@ if __name__ == '__main__':
     for s in range(1, 2001):      # the check number: the play test computes the same from the game
         v = nums(s); h = (h * 31 + v['stop'] * 7 + sum(v['visits']) + v['pull'] * 13 + sum(v['fuel']) + sum(v['dist']) + len(v['book'])) % 1000000007
     print(f'{N} cadets: J2 and J3 rules hold for every one' if not fails else f'{fails} cadets break a rule')
+    fails2 = 0; h2 = 0
+    for s in range(1, N + 1):
+        b = check2(s)
+        if b: fails2 += 1; print('seed', s, b) if fails2 < 6 else None
+    for s in range(1, 2001):
+        v = nums2(s); h2 = (h2 * 31 + sum(x * (i + 1) for i, x in enumerate(v['power'])) + v['need'] + sum(x * (i + 3) for i, x in enumerate(v['stars'])) + sum(x * (i % 7 + 1) for i, x in enumerate(v['order']))) % 1000000007
+    print(f'{N} cadets: J5 and J6 rules hold for every one' if not fails2 else f'{fails2} cadets break a J5 or J6 rule')
+    print('check number 2:', h2)
+    fails += fails2
     print('check number:', h)
     print('RESULT: ' + ('PASS' if not fails else 'FAIL')); sys.exit(1 if fails else 0)
