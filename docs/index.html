@@ -8316,10 +8316,10 @@ const tjRoomOf = tallyRoom => TJROOMS.findIndex(r => r[1] === tallyRoom);
 /* ---- the layer over the picture */
 function tjOpen(html, desk, kind) { const v = $('tallyview'); let L = $('tjob'); if (!L) { L = document.createElement('div'); L.id = 'tjob'; v.appendChild(L); } L.innerHTML = html; L.hidden = false; document.body.classList.add('tjobbing');
   widget = { kind: 'tjob', job: kind }; toy(desk); return L; }
-function tjClose(words) { const L = $('tjob'); if (L) { L.hidden = true; L.innerHTML = ''; } document.body.classList.remove('tjobbing'); if (widget && widget.kind === 'tjob') closeToy(); if (words) tSay(words); }
+function tjClose(words) { try { speechSynthesis.cancel(); } catch (e) {} const L = $('tjob'); if (L) { L.hidden = true; L.innerHTML = ''; } document.body.classList.remove('tjobbing'); if (widget && widget.kind === 'tjob') closeToy(); if (words) tSay(words); }
 const tjBtn = (id, label, quiet) => `<button class="btn${quiet ? ' quiet' : ''}" type="button" id="${id}">${label}</button>`;
 const tjOn = (id, f) => { const e = $(id); if (e) e.onclick = f; };
-function tjRead(text) { try { speak(text); } catch (e) {} }
+function tjRead(text) { try { speak(text); } catch (e) {} }      /* [v114.2] only when the child taps "Read to me": nothing speaks by itself (Marc, 1 December: "read to me is on automatically, can't turn it off") */
 
 /* ---- the Station Handbook (J1). Scope §3: the worked page is always shown before its job; the check is a choice; a check passed earns a
    quarter credit and a stamp on the Station Pass. No card, and nothing is locked. */
@@ -8358,7 +8358,7 @@ function tjHandbook(ch, then, offered) { const J = TJ(), c = THB[ch - 1]; J.seen
   const words = `${c.title}. ${c.about}. ${c.page}`;
   tjOpen(tjPage(`<h3>${c.title}</h3><p class="tjsub">${c.about}</p><div class="tjchart">${tjChartSVG(c)}</div>`),
     `<p class="eyebrow">The Station Handbook${J.stamps['ch' + ch] ? ' · stamped ★' : ''}</p><p class="q">${c.page}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Go on' : 'Close the book')}</div>`, 'hb');
-  tjRead(words); tjOn('tjread', () => tjRead(words));
+  tjOn('tjread', () => tjRead(words));
   tjOn('tjgo', () => { if (J.stamps['ch' + ch] || offered === false) { tjClose(); return then ? then() : tSay('You close the Handbook.'); }
     tjOpen(tjPage(`<h3>${c.title}</h3><div class="tjchart">${tjChartSVG(c)}</div>`), `<p class="eyebrow">Mission Control, on your radio</p><p class="q">"There's a check on this page. Want to try it? Pass it, and you earn a quarter of a credit and a stamp on your Station Pass."</p><div class="row">${tjBtn('tjyes', 'Try the check')}${tjBtn('tjno', 'Not now', 1)}</div>`, 'hb');
     tjOn('tjyes', () => { tjClose(); tjCheck(ch, then); }); tjOn('tjno', () => { tjClose(); if (then) then(); else tSay('You close the Handbook.'); }); }); }
@@ -8410,7 +8410,7 @@ const TBIKE = { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], mins: [20, 25, 20, 30
 function tjBike(then) { const J = TJ(); J.seen.bike = true; save(); const words = 'The crew\'s bike chart. Two charts side by side: minutes pedalled each day, and how far the bike\'s meter says. Look at Thursday: the most minutes, but the least distance. A note says: Chain slipped. Fixed it. Two charts together found the day something went wrong.';
   tjOpen(`<div class="tjtwo"><div class="tjsheet">${tjBars(TBIKE.days, TBIKE.mins, 5, 30, { title: 'Minutes pedalled', col: '#5aa36a', W: 400, H: 380 })}</div><div class="tjsheet">${tjBars(TBIKE.days, TBIKE.km, 2, 10, { title: 'Distance (km)', col: '#d08a3f', W: 400, H: 380 })}</div></div><div class="tjsticky">Thu: Chain slipped. Fixed it. —Teo</div>`,
     `<p class="eyebrow">The bike's chart${then ? ' · first, an example' : ''}</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the shuttle\'s log' : 'Step back')}</div>`, 'j3');
-  tjRead(words); tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); else tSay('You step back from the bike.'); }); }
+  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); else tSay('You step back from the bike.'); }); }
 function tjJ3Start() { const J = TJ(); if (J.done.j3) return tSay('The shuttle\'s log. The pull caught them on day ' + (tjNums().pull + 1) + '. The Stardust\'s first leg goes there.'); if (!J.seen.bike) return tjBike(tjJ3Start); tjJ3(); }
 function tjJ3() { const J = TJ(), v = tjNums(), days = v.fuel.map((_, i) => 'Day ' + (i + 1));
   tjOpen(`<div class="tjtwo tjscreen"><div class="tjsheet">${tjBars(days, v.fuel, 10, 60, { title: 'Fuel burned (litres)', col: '#e07a3a', ink: '#bfe6ff', W: 400, H: 380 })}</div><div class="tjsheet">${tjBars(days, v.dist, 20, 180, { title: 'How far it went (km)', col: '#5ab0e0', ink: '#bfe6ff', half: true, W: 400, H: 380 })}</div></div>`,
@@ -8427,7 +8427,7 @@ const TJREPORTS = { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], n: [14, 22
 function tjReports(then) { const J = TJ(); J.seen.reports = true; save(); const words = 'The station\'s chart of reports sent to Mission Control each day. The two lines are the fewest a day should be, 10, and the most the dish can send, 20. Tuesday\'s bar is 22: over the top line, by 2. Thursday\'s bar is 6: under the bottom line, by 4. To find "outside, and by how much", compare each bar with its lines. The last two bars are empty: the reports stopped.';
   tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide">${tjBars(TJREPORTS.days, TJREPORTS.n, 2, 24, { title: 'Reports sent each day', col: '#3f7fd0' }).replace('</svg>', tjLines(TJREPORTS.lo, TJREPORTS.hi, 24) + '</svg>')}</div></div>`,
     `<p class="eyebrow">The wall chart · first, the station's own example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Go on' : 'Step back')}</div>`, 'j4');
-  tjRead(words); tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
 function tjLines(lo, hi, top) { const y0 = 280, y1 = 30, sc = v => y0 - (y0 - y1) * v / top; return `<line x1="60" y1="${sc(hi)}" x2="550" y2="${sc(hi)}" stroke="#c8463d" stroke-width="3" stroke-dasharray="10 6"/><text x="548" y="${sc(hi) - 6}" font-size="16" text-anchor="end" fill="#c8463d">the most: ${hi}</text><line x1="60" y1="${sc(lo)}" x2="550" y2="${sc(lo)}" stroke="#3f9a5a" stroke-width="3" stroke-dasharray="10 6"/><text x="548" y="${sc(lo) - 6}" font-size="16" text-anchor="end" fill="#3f9a5a">the fewest: ${lo}</text>`; }
 function tjJ4Asked() { const J = TJ(); return !!J.asked4; }
 /* a thermometer: read it, note it; the sign; and the heater dial (it works once the chart is made) */
@@ -8478,7 +8478,7 @@ function tjOffer(back) { const J = TJ(); if (J.offered || (J.tries.j4 || 0) < 3)
     tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide tjtherm"><svg viewBox="0 0 520 600" width="100%" height="100%">${tjThermo(150, w.t)}<g transform="translate(300 90)"><rect x="0" y="0" width="200" height="120" rx="10" fill="#f3e9cf" stroke="#4a3420" stroke-width="4"/><text x="100" y="38" font-size="24" text-anchor="middle" font-weight="700" fill="#4a3420">SAFE</text><text x="100" y="74" font-size="26" text-anchor="middle" fill="#4a3420">${w.lo} to ${w.hi}</text></g></svg></div></div>`,
       `<p class="eyebrow">Mission Control, on your radio</p><p class="q">"That's a tricky one. Want to go through one room with me? We'll take the ${nm}."</p><div class="row">${tjBtn('tjyes', 'Yes, please')}${tjBtn('tjno', 'No, I\'ll keep trying', 1)}</div>`, 'j4');
     tjOn('tjno', () => ret('"Good. I\'m here if you need me."'));
-    tjOn('tjyes', () => { const words = `"The ${nm}'s thermometer shows ${w.t} degrees. Its sign says ${w.lo} to ${w.hi}, and both are safe. Is ${w.t} at least ${w.lo}? Yes. Is it at most ${w.hi}? Yes. So the ${nm} is inside its safe range. If a room's number were bigger than its top number, it would be too hot, by the difference. Now you do the other four."`; $('toy').querySelector('.q').textContent = 'Mission Control: ' + words; tjRead(words); $('tjyes').remove(); $('tjno').textContent = 'Thanks'; tjOn('tjno', () => ret('')); }); }, 2200); }
+    tjOn('tjyes', () => { const words = `"The ${nm}'s thermometer shows ${w.t} degrees. Its sign says ${w.lo} to ${w.hi}, and both are safe. Is ${w.t} at least ${w.lo}? Yes. Is it at most ${w.hi}? Yes. So the ${nm} is inside its safe range. If a room's number were bigger than its top number, it would be too hot, by the difference. Now you do the other four."`; $('toy').querySelector('.q').textContent = 'Mission Control: ' + words; $('tjyes').remove(); $('tjno').textContent = 'Thanks'; tjOn('tjno', () => ret('')); }); }, 2200); }
 /* the lever (Power Room): the power comes back only when the stuck heater is fixed */
 function tjLever() { const J = TJ(), t = TS(); if (t.power) return tSay('The big lever is up. The station hums.');
   if (!(J.j4 && J.j4.fixed)) return tSay('You pull the big lever. The lights come up... then trip off. Something is still pulling too much power.');
