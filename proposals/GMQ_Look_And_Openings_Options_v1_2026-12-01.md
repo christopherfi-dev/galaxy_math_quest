@@ -41,7 +41,7 @@ What goes wrong on Lengthar and Xylophora:
 
 Stardust and Voltara work the other way. Something is wrong, the child looks around, and the maths is how they help.
 
-**Where the names come from [Source]:** Lengthar, the Measuronians and the energy anomaly come from your own "Magnificent Measurements" docs (D6, D7). So they stay unless you change them. The wording of the three screens is ours.
+**Where the names come from [Source: Marc, 1 December, corrected]:** Lengthar and the Measuronians come from an AI draft ("Magnificent Measurements") that you never used. So Lengthar has no real quest behind it. See `GMQ_Metrica_Measurement_Worlds_v1_2026-12-01.md` for your real measurement quests (Zephyron) and the options.
 
 ---
 
@@ -80,7 +80,7 @@ A note on the 20 small worlds: they are built from one kit. One painted kit (gro
 - No locked screens. At most one or two lines on the radio, then the child is in the place.
 - The child meets the maths when someone asks for help with something they can see.
 
-**Lengthar, as an example only.** The story thread would write the real one, with your names kept:
+**Lengthar, as an example only.** (Since corrected: Lengthar may give way to Zephyron, your real quest. See the Metrica note.) The story thread would write the real opening:
 - Radio: "Cadet, Lengthar went quiet after the storm. Their builders stopped halfway through a job. Find out why."
 - Landing: "A bridge stops halfway across a canyon. A Measuronian sits on the end, turning a ruler with no numbers on it."
 - The child taps the Measuronian: "We cut every plank to its mark. Then the storm came, and the marks were gone."
@@ -133,7 +133,7 @@ The maths of the tasks stays the same. Only the way in changes.
 |---|---|---|
 | 1 | The approach scene: A painted stills, B repaint the 3D one, C both, or D none? | A |
 | 2 | Paint every world in the Stardust style, one at a time? | Yes, in the order the class reaches them |
-| 3 | New openings by the "show, don't tell" rule, Lengthar and Xylophora first, with your names kept? | Yes |
+| 3 | New openings by the "show, don't tell" rule, Xylophora first (Lengthar: see the Metrica note)? | Yes |
 | 4 | Aliens and characters repainted with each world, or in a pass now? | With each world |
 | 5 | Which world is painted after Chronosia? Which world does the class reach after Stardust? | Your call: you know where they are heading |
 | 6 | The KIS station painted: yes, or later? | Later, after the worlds children still have ahead |
