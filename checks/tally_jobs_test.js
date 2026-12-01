@@ -16,7 +16,7 @@
 // Run: node checks/tally_jobs_test.js [folder for screenshots]
 const { chromium } = require('playwright'); const path = require('path');
 const CHECK = 442324411;      // the same number is printed by checks/tally_jobs_check.py
-const CHECK3 = 282196243;     // J7 (version 116): checks/tally_jobs_check.py's "check number 3"
+const CHECK3 = 225931652;     // J7 and J9 (versions 116, 117): checks/tally_jobs_check.py's "check number 3"
 const CHECK2 = 481399180;     // J5 and J6 (version 115a): checks/tally_jobs_check.py's "check number 2"
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2];
 const bad = [], want = (l, ok, x) => { if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 220) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 220) : '')); } };
@@ -26,6 +26,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const [name, w, h, cad] of [['ipad', 1180, 745, 2], ['upright', 820, 1180, 5], ['phone', 390, 844, 7]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => { const get = k => +(sessionStorage.getItem(k) || 0), put = (k, v) => sessionStorage.setItem(k, String(v));      /* [v117] nothing speaks unless the child taps Read to me (Marc, in class); the counts last across reloads */
+      Object.defineProperty(window, '__spoke', { get: () => get('t_spoke'), configurable: true }); Object.defineProperty(window, '__readTaps', { get: () => get('t_taps'), configurable: true });
+      try { speechSynthesis.speak = u => { put('t_spoke', get('t_spoke') + 1); }; } catch (e) {}
+      document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && (b.id === 'tjread' || /Read to me/.test(b.textContent))) put('t_taps', get('t_taps') + 1); }, true); });
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(FILE); await sleep(700);
     if (name === 'ipad') want('numbers: the game\'s J2 and J3 rule gives the Python check\'s number', await p.evaluate(() => tCheckNumber()) === CHECK, await p.evaluate(() => tCheckNumber()));
@@ -54,6 +58,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: before J2, the Handbook's chapter 1 worked page fills the picture`, /Chapter 1\. Tally marks/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2 && a.height >= b.height - 2; }));
     want(`${name}: the room's name and its last words hide while a job fills the picture`, await p.evaluate(() => getComputedStyle($('place')).visibility === 'hidden' && getComputedStyle(document.querySelector('.log')).visibility === 'hidden'));
     await shot('1_hb1');
+    want(`${name}: the worked page opens without reading itself aloud`, await p.evaluate(() => window.__spoke === 0), await p.evaluate(() => window.__spoke));
+    await click('tjread'); want(`${name}: "Read to me" reads it`, await p.evaluate(() => window.__spoke === 1 && window.__readTaps === 1), await p.evaluate(() => window.__spoke + '/' + window.__readTaps));
     await click('tjgo'); want(`${name}: the check is offered, not forced`, /Want to try it/.test(await desk()) && await has('tjno'));
     await click('tjyes'); await shot('2_check1');
     const q4a = await p.evaluate(() => S.q4 || 0), cards0 = await p.evaluate(() => S.cards.length);
@@ -257,10 +263,65 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(n => { $('tjn').value = String(n); $('tjok').click(); }, W14.cans); await sleep(200);
     want(`${name}: J14: right: the leaves lift; no card (a side job)`, await p.evaluate(() => TJ().done.j14) && /leaves have lifted/.test(await p.evaluate(() => lines[lines.length - 1].text)));
     await readAll();
-    want(`${name}: the Mission panel shows eight jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 8 && /Station Pass: ★/.test(h); }), await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')));
+    // ---- version 117: J9 packing the food, J12 the tanks (asked when the stores are sorted, in J7's last words)
+    want(`${name}: once the stores are sorted, the Chief asks for the packing and Mission Control for the tanks`, await p.evaluate(() => TJ().asked9 && TJ().asked12));
+    const setIn = (id, val) => p.evaluate(([id, val]) => { const x = $(id); x.value = String(val); x.dispatchEvent(new Event('input')); }, [id, val]);
+    await p.evaluate(() => { TS().room = 'food'; tSpot('crate2'); }); await sleep(200);
+    want(`${name}: J9: the Chief's battery plan first (people × months, not food)`, /torch batteries/.test(await p.evaluate(() => $('tjob').innerText)) && /4 people times 2 months is 8/.test(await desk()));
+    await click('tjgo');
+    const V9 = await p.evaluate(() => { const v = tjNums3(); return { packs: v.packs, months: v.months, need: v.need, cap: v.cap, grp: v.packs.map(i => TFOOD[i][1]), fresh: v.packs.map(i => TFOOD[i][2]) }; });
+    want(`${name}: J9: the health list (per person, per month) and the crate's size fill the picture, and no crate total is worked out for the child`, /Each person, each month, needs/.test(await p.evaluate(() => $('tjob').innerText)) && new RegExp(`holds ${V9.cap} cartons`).test(await p.evaluate(() => $('tjob').innerText)) && !/needs \d+ cartons of/.test(await p.evaluate(() => $('tjob').innerText)));
+    await click('tjdone'); want(`${name}: J9: an empty crate cannot be finished`, /is still empty/.test(await msg()));
+    await setIn('tjq0', V9.cap + 5); want(`${name}: J9: more than the crate holds is refused`, /more than the crate holds/.test(await msg()) && await p.evaluate(() => TJ().j9.n[0][0] === 0));
+    // pack both crates with fresh food in crate 2 and one group short in crate 1
+    const plan = [0, 1].map(c => V9.packs.map((pk, k) => c === 0 ? (V9.fresh[k] ? V9.need[V9.grp[k]] : 0) : (V9.fresh[k] ? 0 : V9.need[V9.grp[k]])));
+    const shortG = V9.grp[0]; plan[0] = plan[0].map((n, k) => V9.grp[k] === shortG ? Math.max(0, n - 5) : n);
+    const freshK = V9.fresh.findIndex(f => f); plan[1][freshK] = 5;
+    for (const c of [0, 1]) { await p.evaluate(c => { document.querySelector(`#tjob [data-t="c${c}"]`).click(); }, c); await sleep(120); for (let k = 0; k < 8; k++) await setIn('tjq' + k, plan[c][k]); }
+    await click('tjleave'); await p.reload(); await sleep(1500); await readAll();
+    await p.evaluate(() => { TS().room = 'food'; tSpot('crate2'); }); await sleep(200);
+    want(`${name}: J9: after leaving and a reload, both crates are as packed (and the example is not forced again)`, JSON.stringify(await p.evaluate(() => TJ().j9.n)) === JSON.stringify(plan) && /Pack a crate for each part/.test(await desk()));
+    await click('tjdone'); if (name === 'ipad') await shot('17_j9_tally');
+    want(`${name}: J9: then the child's own tally, by group, for each crate`, /tally each crate by food group/.test(await desk()) && await p.evaluate(() => $('tjob').querySelectorAll('.tj9tally input').length === 8));
+    const real = [0, 1].map(c => [0, 1, 2, 3].map(g => V9.packs.reduce((a, pk, k) => a + (V9.grp[k] === g ? plan[c][k] : 0), 0)));
+    for (const c of [0, 1]) for (let g = 0; g < 4; g++) await setIn(`tjt${c}${g}`, real[c][g] + (c === 0 && g === 0 ? 1 : 0));
+    await click('tjdone'); want(`${name}: J9: a wrong tally says how many boxes do not match, and nothing more`, /1 of the 8 boxes does not match/.test(await msg()), await msg());
+    await setIn('tjt00', real[0][0]); await click('tjdone'); await sleep(150);
+    const trip9 = await p.evaluate(() => $("tjob").innerText);
+    want(`${name}: J9: only now does the trip play out: a group short in crate 1, and the fresh food gone bad in month 4`, new RegExp('Not enough ' + ['fruit and vegetables', 'grains', 'protein', 'dairy'][shortG]).test(trip9) && /Month 4\. The crew opens the second crate\. The .* has gone bad\./.test(trip9) && /Repack/.test(await desk()), trip9.slice(0, 300));
+    await click('tjback');
+    want(`${name}: J9: "Repack" goes back to the crates as they were; the tally is cleared`, await p.evaluate(() => TJ().j9.step === 'pack' && TJ().j9.n[1][0] !== undefined && TJ().j9.tally[0][0] === null));
+    const good = [0, 1].map(c => V9.packs.map((pk, k) => c === 0 ? (V9.fresh[k] ? V9.need[V9.grp[k]] : 0) : (V9.fresh[k] ? 0 : V9.need[V9.grp[k]])));
+    await p.evaluate(g => { const s = TJ().j9; s.n = g; s.step = 'tally'; s.tally = [0, 1].map(c => [0, 1, 2, 3].map(gr => tjNums3().packs.reduce((a, pk, k) => a + (TFOOD[pk][1] === gr ? g[c][k] : 0), 0))); save(); tjJ9(); }, good); await click('tjdone'); await sleep(150);
+    want(`${name}: J9: enough of each group, fresh food first: everyone well fed, and the Chief says seal them`, /Everyone is well fed/.test(await p.evaluate(() => $('tjob').innerText)) && /Seal them/.test(await desk()));
+    const cards9 = await p.evaluate(() => S.cards.length); await click('tjwin'); await sleep(200);
+    want(`${name}: J9: sealed: a card (a big job)`, await p.evaluate(() => TJ().done.j9) && await p.evaluate(() => S.cards.length) === cards9 + 1);
+    await readAll();
+    // J12
+    await p.evaluate(() => { TS().room = 'hangar'; tSpot('tanks'); }); await sleep(150);
+    want(`${name}: J12: the gauges send the child to the glass test tank first`, /glass test tank in the Fuel Store/.test(await p.evaluate(() => lines[lines.length - 1].text)));
+    await p.evaluate(() => { TS().room = 'fuel'; tSpot('pump'); }); await sleep(200);
+    want(`${name}: J12: the glass test tank, worked: 5 parts of 2 litres, 3 full, 4 litres more`, /2 parts of 2 litres is 4 litres more/.test(await desk()));
+    await click('tjgo');
+    const T = await p.evaluate(() => tjWarm().tanks.map(t => t.need));
+    want(`${name}: J12: the pump fills the picture; the dials ask "litres?"`, /FUEL PUMP/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => !!$('tjp0')));
+    await click('tjleave'); await p.evaluate(() => { TS().room = 'hangar'; tSpot('tanks'); }); await sleep(200); if (name === 'upright') await shot('18_gauges');
+    want(`${name}: J12: the three gauges fill the picture, cut into equal parts, with no litres given`, await p.evaluate(() => /MAIN TANK/.test($('tjob').innerHTML) && /holds 200 litres when full/.test($('tjob').innerHTML)) && !new RegExp('\\b(' + T.join('|') + ')\\b litres').test(await p.evaluate(() => $('tjob').innerText.replace(/holds \d+ litres when full/g, ''))));
+    if (name === 'ipad') want('J12: the Hangar\'s painted gauges have the same equal parts and the same needle as the close-up, on 300 seeds', await p.evaluate(() => { const keep = TS().seed, el = TALLY.api.roomEls.hangar; let ok = true; for (let sd = 1; sd <= 300 && ok; sd++) { TS().seed = sd; tFaces(); const w = tjWarm(); [0, 1, 2].forEach(i => { const d = el._dials[i]; if (!d || +d.dataset.b !== w.tanks[i].b || +d.dataset.k !== w.tanks[i].k || d.querySelectorAll('line').length !== w.tanks[i].b + 2) ok = false; }); } TS().seed = keep; tFaces(); return ok; }));
+    await setIn('tjnote0', T[0]); await click('tjleave'); await p.reload(); await sleep(1500); await readAll();
+    await p.evaluate(() => { TS().room = 'fuel'; tSpot('pump'); }); await sleep(200);
+    want(`${name}: J12: the notes go with the child to the pump, and survive a reload`, new RegExp('your notes: ' + T[0]).test(await desk()));
+    await p.evaluate(T => { $('tjp0').value = String(T[0]); $('tjp1').value = String(T[1] + 5); $('tjp2').value = String(Math.max(0, T[2] - 1)); $('tjgo').click(); }, T); await sleep(200);
+    want(`${name}: J12: too much overflows, too little stops short; a right tank stays full`, /Main tank is full/.test(await msg()) && /Backup tank overflows/.test(await msg()) && /Reserve needle stops short/.test(await msg()) && await p.evaluate(() => TJ().j12.full[0] === 1 && !$('tjp0')), await msg());
+    const cards12 = await p.evaluate(() => S.cards.length);
+    await p.evaluate(T => { $('tjp1').value = String(T[1]); $('tjp2').value = String(T[2]); $('tjgo').click(); }, T); await sleep(200);
+    want(`${name}: J12: every tank full: "Fuel is go", and a card`, await p.evaluate(() => TJ().done.j12) && await p.evaluate(() => S.cards.length) === cards12 + 1 && /Fuel is go/.test(await p.evaluate(() => lines[lines.length - 1].text)));
+    await readAll();
+    want(`${name}: the Mission panel shows ten jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 10 && /Station Pass: ★/.test(h); }), await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')));
+    want(`${name}: in the whole play-through, the game spoke only when the child tapped Read to me`, await p.evaluate(() => window.__spoke <= window.__readTaps), await p.evaluate(() => window.__spoke + ' spoken, ' + window.__readTaps + ' taps'));
     want(`${name}: no page errors`, !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
   await b.close();
-  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, parts 2, 2b and 3a (the Handbook chapters 1 to 4; J2 to J8 and J14; the power): every check passed.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
+  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, parts 2, 2b, 3a and 3b (the Handbook chapters 1 to 4; J2 to J9, J12 and J14; the power): every check passed.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();

@@ -28,7 +28,12 @@ async function tap(p, id) { const ok = await p.evaluate(id => { const R = GMQRoo
 async function goTo(p, room) { const id = await p.evaluate(r => { const sp = GMQRooms.ROOMS[S.tally.room].spots.find(s => s.exit && s.exit.to === r); return sp ? sp.id : null; }, room); if (!id) { bad.push('no way from ' + await p.evaluate(() => S.tally.room) + ' to ' + room); return; } return go(p, id, room); }
 async function go(p, id, room) { await tap(p, id); await p.waitForFunction(r => S.tally.room === r && !GMQRooms.busy, room, { timeout: 15000 }).catch(() => {}); await idle(p); await sleep(700); }
 const lastLine = p => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
-const btn = async (p, re) => { await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(400); const n = await p.evaluate(src => { const re = new RegExp(src); const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => re.test(b.textContent)); if (b) { b.click(); return 1; } return 0; }, re.source); await sleep(200); return n; };
+const btn = async (p, re) => { await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(400); const n = await p.evaluate(src => { const re = new RegExp(src); const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => re.test(b.textContent)); if (b) { b.click(); return 1; } return 0; }, re.source); await sleep(200);
+  /* [v117] Marc, in class on 114: a button whose action only spoke left the panel up with a dead button and the menu hidden. After every button: new buttons, a job or close-up, or the panel closed and the menu back. */
+  if (n) { await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(450);
+    const st = await p.evaluate(() => ({ btns: document.querySelectorAll('#toy [data-tb]').length, job: !!($('tjob') && !$('tjob').hidden), close: !!document.querySelector('#tallyview .rm-close.show'), toy: !$('toy').hidden, w: widget && widget.kind, menu: !!$('wbtn') && $('wbtn').offsetParent !== null }));
+    want(`after the button "${re.source}": never a panel left up with no buttons`, st.btns > 0 || st.job || st.close || (!st.toy && !st.w && st.menu), JSON.stringify(st)); }
+  return n; };
 const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT, n + '.png') }); };
 (async () => {
   const b = await chromium.launch();
@@ -56,7 +61,11 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await tap(p, 'book'); await btn(p, /Look at the back pages/); await sleep(200);
     const bk = await p.evaluate(() => ({ f: Object.assign({}, S.tally.found), panel: document.querySelector('#tallyview .rm-close').classList.contains('show'), txt: document.querySelector('#tallyview .rm-gauge .scr').textContent }));
     want(`${name}: the visitors' book: the pilot's note found, the Voltara page too faint in the dark`, bk.f.pilot && !bk.f.voltara && bk.panel && /Too dim/.test(bk.txt) && !/Nomad/.test(bk.txt), JSON.stringify(bk.f));
-    await p.evaluate(() => GMQRooms.closeUp());
+    await p.evaluate(() => GMQRooms.closeUp()); await sleep(200);
+    await tap(p, 'book'); await btn(p, /Read the visitors' log/);
+    want(`${name}: the book's other button opens the visitors' book job (the Handbook's page first), never a dead panel`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && /Chapter 1/.test($('tjob').innerText)));
+    await p.evaluate(() => tjClose()); await sleep(200);
+    want(`${name}: closing the job brings the menu back`, await p.evaluate(() => $('toy').hidden && !widget && $('wbtn').offsetParent !== null));
     // to the Entry Hall through the sliding door
     await goTo(p, 'entry');
     want(`${name}: the station door leads to the Entry Hall`, await p.evaluate(() => S.tally.room === 'entry' && $('place').textContent === 'Entry Hall'), await p.evaluate(() => S.tally.room + ' / ' + $('place').textContent));
@@ -84,7 +93,8 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await goTo(p, 'food'); want(`${name}: after the power the cargo door opens to Food Storage`, await p.evaluate(() => S.tally.room === 'food'), await p.evaluate(() => S.tally.room));
     await goTo(p, 'docking');
     await goTo(p, 'hangar');
-    for (const id of ['tanks', 'console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
+    await tap(p, 'tanks'); want(`${name}: the Hangar's gauges wait for Mission Control (J12, version 117)`, /needles are low/.test(await lastLine(p)), await lastLine(p));
+    for (const id of ['console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
     await tap(p, 'bay'); await btn(p, /wheel block/); await sleep(100);
     if (await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].some(b => /Look behind it/.test(b.textContent)))) await btn(p, /Look behind it/);
     want(`${name}: Teo's card behind the wheel block`, await p.evaluate(() => !!S.tally.found.teo && S.tally.pocket.indexOf('teo') >= 0), await lastLine(p));
@@ -144,7 +154,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await tap(p, 'cupboard'); await btn(p, /first-aid kit/); await tap(p, 'underBed'); await btn(p, /Look under the bed/); await tap(p, 'heightChart');
     want('station: the Sick Bay: the kit, the notebook and Mop\'s mark', await p.evaluate(() => S.tally.pocket.indexOf('firstaid') >= 0 && S.tally.found.notebook && S.tally.found.height), await p.evaluate(() => JSON.stringify(S.tally.found)));
     await goTo(p, 'food'); await tap(p, 'behindCrates'); await btn(p, /Look behind the crates/);
-    await tap(p, 'crate2'); want('station: the packing crate (J9, in 117) is a job spot: "This job comes soon."', /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'crate2'); want('station: the packing crate (J9, version 117) waits until the stores are sorted', /We sort the stores first/.test(await lastLine(p)), await lastLine(p));
     await goTo(p, 'galley'); await tap(p, 'tinShelf'); await btn(p, /Reach to the back/); await tap(p, 'wallPanel'); await btn(p, /Pull the corner/);
     want('station: the Galley: the cocoa and a half map', await p.evaluate(() => S.tally.found.cocoa && S.tally.found.panel && S.tally.pocket.indexOf('mapB') >= 0));
     await goTo(p, 'entry'); await goTo(p, 'fuel'); await tap(p, 'drumGap');
