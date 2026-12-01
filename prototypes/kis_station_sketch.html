@@ -420,9 +420,13 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .tjhint { flex: 1 1 auto; opacity: .55; font-size: 1rem; } #tjob .tjnarrow { flex: .8 1 0; } #tjob .tjwide { flex: 1.3 1 0; }
 #tjob .tjsticky { position: absolute; right: 18px; bottom: 16px; background: #ffe680; color: #4a3420; padding: 6px 10px; transform: rotate(-3deg); font: 400 1.05rem 'Patrick Hand', var(--body); box-shadow: 0 3px 8px rgba(0,0,0,.35); }
 #tjob .tjtherm { max-width: 560px; }
+#tjob .tj7 { width: 100%; height: 100%; overflow: auto; } #tjob .tj7 > * { flex: none; } #tjob .tj7heap { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; } #tjob .tj7bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+#tjob .tj7bin { border: 3px dashed #8a6a3a; border-radius: 12px; padding: 6px; min-height: 90px; background: #efe2c2; cursor: pointer; display: flex; flex-direction: column; gap: 4px; } #tjob .tj7bin h5 { margin: 0 0 2px; font: 700 1rem var(--body); color: #4a3420; }
+#tjob .tj7p { display: flex; flex-direction: column; align-items: flex-start; text-align: left; border: 2px solid #8a6a3a; background: #fff8e8; border-radius: 10px; padding: 6px 9px; min-height: 44px; cursor: pointer; color: #4a3420; font: 1rem var(--body); } #tjob .tj7p small { font-size: .8rem; opacity: .85; } #tjob .tj7p.on { outline: 4px solid #e8a33a; background: #ffe9b8; } #tjob .tj7p.in { min-height: 0; padding: 3px 7px; }
+#tjob .tj7exs { display: flex; gap: 14px; flex-wrap: wrap; } #tjob .tj7ex { flex: 1 1 220px; } #tjob .tj7exb { border: 2px dashed #8a6a3a; border-radius: 10px; padding: 4px 8px; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } #tjob .tj7exb span { background: #fff8e8; border: 1px solid #8a6a3a; border-radius: 8px; padding: 3px 8px; font-size: 1.15rem; } #tjob .tj7exb b { font-size: 1.2rem; } #tjob .tj7ex h4 { font-size: 1.4rem; } #tjob .tj7exb { padding: 8px 10px; margin: 8px 0; }
 #tjob .tj6n { width: 5em !important; display: flex; align-items: center; gap: 5px; } #tjob .tj6n svg { flex: none; } #tjob .tj6m { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; } #tjob .tjscreen-in > svg { flex: 1 1 auto; min-height: 0; }
 #tjob .tjscreen-in { background: #0b2233; color: #bfe6ff; box-shadow: inset 0 0 30px rgba(120,200,255,.35), 0 0 0 4px #33476a; } #tjob .tj6bar { height: 8px; background: #13293a; border-radius: 4px; margin: 4px 8px; } #tjob .tj6bar i { display: block; height: 100%; background: #9fdcff; border-radius: 4px; } #tjob.tjtrip { animation: tjTrip .9s steps(2) 1; } @keyframes tjTrip { 0%, 100% { filter: none; } 50% { filter: brightness(.35); } } @media (prefers-reduced-motion: reduce) { #tjob.tjtrip { animation: none; } }
-@media (max-width: 600px) { #tjob .tjtwo:not(.tjkeep) { flex-direction: column; } #tjob .tjkeep { gap: 6px; } #tjob .tjkeep .tjbook, #tjob .tjkeep .tjsheet { padding: 6px; } #tjob .tjkeep .tjline { font-size: .85rem; } #tjob .tjkeep .tjrow > span { width: 2.2em; font-size: .95rem; } #tjob .tjkeep .tjminus { min-width: 34px; min-height: 30px; } #tjob .tjkeep .tjhint { font-size: .72rem; line-height: 1.1; } #tjob .tjpage h3 { font-size: 1.15rem; } #tjob .tjpage .tjsub { font-size: .9rem; } #tjob .tjpage { padding: 8px 10px; } #tjob .tj6n { width: 4em !important; font-size: .9rem !important; } #tjob .tjkeep h4 { font-size: .95rem; } #tjob .tjkeep .tjkey { font-size: .9rem; } #tjob .tjrow { min-height: 30px; } #tjob .tjline { font-size: .95rem; } #tjob h4 { font-size: 1.05rem; } }
+@media (max-width: 600px) { #tjob .tjtwo:not(.tjkeep) { flex-direction: column; } #tjob .tjkeep { gap: 6px; } #tjob .tjkeep .tjbook, #tjob .tjkeep .tjsheet { padding: 6px; } #tjob .tjkeep .tjline { font-size: .85rem; } #tjob .tjkeep .tjrow > span { width: 2.2em; font-size: .95rem; } #tjob .tjkeep .tjminus { min-width: 34px; min-height: 30px; } #tjob .tjkeep .tjhint { font-size: .72rem; line-height: 1.1; } #tjob .tjpage h3 { font-size: 1.15rem; } #tjob .tjpage .tjsub { font-size: .9rem; } #tjob .tjpage { padding: 8px 10px; } #tjob .tj6n { width: 4em !important; font-size: .9rem !important; } #tjob .tj7p { padding: 3px 6px; min-height: 36px; font-size: .85rem; } #tjob .tj7heap .tj7p { width: calc(50% - 2px); } #tjob .tj7p small { font-size: .68rem; } #tjob .tj7bins { grid-template-columns: 1fr 1fr; gap: 5px; } #tjob .tj7bin { min-height: 64px; padding: 4px; } #tjob .tj7bin h5 { font-size: .85rem; } #tjob .tj7heap { gap: 4px; } #tjob .tjkeep h4 { font-size: .95rem; } #tjob .tjkeep .tjkey { font-size: .9rem; } #tjob .tjrow { min-height: 30px; } #tjob .tjline { font-size: .95rem; } #tjob h4 { font-size: 1.05rem; } }
 #cadpick h2, #tallyview .tpick h2 { margin: 0; font: 700 1.35rem var(--display); color: #e8eef8; }
 #cadpick .tpgrid, #tallyview .tpgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; flex: 1 1 auto; min-height: 0; }
 #cadpick .tpgrid button, #tallyview .tpgrid button { background: #1c2c46; border: 3px solid #33476a; border-radius: 14px; padding: 4px; min-height: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -465,7 +469,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 115</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 116</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -8033,6 +8037,24 @@ function tNums2(seed) { if (TNUMS2[seed]) return TNUMS2[seed]; const r = wrng(se
   let stars; do { stars = [0, 1, 2, 3].map(() => pk([2, 4, 6, 8, 10])); } while (stars.reduce((a, b) => a + b, 0) < 16 || stars.reduce((a, b) => a + b, 0) > 28);
   const order = []; stars.forEach((n, i) => { for (let k = 0; k < n; k++) order.push(i); }); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   v.stars = stars; v.order = order; return TNUMS2[seed] = v; }
+/* [v116] J7 sorting the sealed stores: four food groups [Proposal: Fruit and vegetables, Grains, Protein, Dairy; Marc chose four groups, 29 November].
+   Each cadet gets 8 packs, 2 from each group; each pack is either fresh (good until the end of month 1, 2 or 3) or long-life (month 6 to 12),
+   so it is either "goes bad before month 4" or "lasts the whole trip": nothing in between. Each time-bin holds 3 to 5 packs. Checked by tally_jobs_check.py. */
+const TFG = ['Fruit and vegetables', 'Grains', 'Protein', 'Dairy'];
+const TFOOD = [      /* name, group, fresh (1) or long-life (0), what the Chief says if it lands in the wrong group's bin */
+  ['Fresh carrots', 0, 1, 'Carrots are a vegetable: they grow in the ground.'], ['Fresh spinach', 0, 1, 'Spinach is a vegetable: we eat its leaves.'], ['Greenhouse tomatoes', 0, 1, 'Tomatoes grow on a plant: they go with fruit and vegetables.'], ['Bananas', 0, 1, 'Bananas are fruit.'],
+  ['Canned peaches', 0, 0, 'Peaches are fruit, even in a can.'], ['Freeze-dried apple', 0, 0, 'Apple is fruit, even when it is dried.'], ['Dried apricots', 0, 0, 'Apricots are fruit, even when they are dried.'], ['Canned pears', 0, 0, 'Pears are fruit, even in a can.'],
+  ['Bread', 1, 1, 'Bread is made from wheat, and wheat is a grain.'], ['Bread rolls', 1, 1, 'Rolls are bread, made from wheat: a grain.'], ['Oats', 1, 0, 'Oats are a grain.'], ['Brown rice', 1, 0, 'Rice is a grain.'], ['Crackers', 1, 0, 'Crackers are made from wheat: a grain.'], ['Pasta', 1, 0, 'Pasta is made from wheat: a grain.'],
+  ['Eggs', 2, 1, 'Eggs are protein.'], ['Fresh chicken', 2, 1, 'Chicken is meat: protein.'], ['Canned tuna', 2, 0, 'Tuna is fish: protein.'], ['Chicken jerky', 2, 0, 'Jerky is dried meat: protein.'], ['Canned salmon', 2, 0, 'Salmon is fish: protein.'],
+  ['Fresh milk', 3, 1, 'Milk is dairy.'], ['Yogurt', 3, 1, 'Yogurt is made from milk: dairy.'], ['Milk powder', 3, 0, 'Milk powder is dried milk: dairy.'], ['Hard cheese', 3, 0, 'Cheese is made from milk: dairy.']];
+const TNUMS3 = {};
+function tNums3(seed) { if (TNUMS3[seed]) return TNUMS3[seed]; const r = wrng(seed * 13 + 7), v = {};
+  for (let k = 0; k < 500; k++) { const packs = []; [0, 1, 2, 3].forEach(g => { const pool = TFOOD.map((x, i) => i).filter(i => TFOOD[i][1] === g); for (let n = 0; n < 2; n++) packs.push(pool.splice(Math.floor(r() * pool.length), 1)[0]); });
+    const months = packs.map(i => TFOOD[i][2] ? 1 + Math.floor(r() * 3) : 6 + Math.floor(r() * 7)), fresh = packs.filter(i => TFOOD[i][2]).length;
+    if (fresh >= 3 && fresh <= 5) { const order = packs.map((p, j) => j); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      v.packs = order.map(j => packs[j]); v.months = order.map(j => months[j]); break; } }
+  return TNUMS3[seed] = v; }
+const tCheckNumber3 = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums3(s); h = (h * 31 + v.packs.reduce((a, b, i) => a + b * (i + 1), 0) + v.months.reduce((a, b, i) => a + b * (i + 5), 0)) % 1000000007; } return h; };      /* = tally_jobs_check.py's check number 3 */
 const tCheckNumber2 = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums2(s); h = (h * 31 + v.power.reduce((a, b, i) => a + b * (i + 1), 0) + v.need + v.stars.reduce((a, b, i) => a + b * (i + 3), 0) + v.order.reduce((a, b, i) => a + b * (i % 7 + 1), 0)) % 1000000007; } return h; };      /* = checks/tally_jobs_check.py's second check number */
 const tCheckNumber = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums(s); h = (h * 31 + v.stop * 7 + v.visits.reduce((a, b) => a + b, 0) + v.pull * 13 + v.fuel.reduce((a, b) => a + b, 0) + v.dist.reduce((a, b) => a + b, 0) + v.book.length) % 1000000007; } return h; };      /* = checks/tally_jobs_check.py's check number */
 /* the board (story §3a): each room's way in each direction. The sealed doors open when the power is back. */
@@ -8041,7 +8063,7 @@ const TBOARD = { observatory: { e: 'listening', d: 'greenhouse' }, listening: { 
   water: { n: 'greenhouse', e: 'galley', s: 'sickbay' }, galley: { n: 'living', w: 'water', e: 'entry', s: 'food' }, entry: { s: 'docking', n: 'common', w: 'galley', e: 'fuel' }, fuel: { w: 'entry', n: 'engine', s: 'hangar' },
   sickbay: { e: 'food', n: 'water' }, food: { n: 'galley', w: 'sickbay', e: 'docking' }, docking: { n: 'entry', e: 'hangar', w: 'food' }, hangar: { w: 'docking', n: 'fuel' } };
 const TSEALED = { observatory: 'listening', listening: 'observatory', food: 'docking', docking: 'food' };      /* room -> the room behind its sealed door */
-const TJOBS = { can: 'J14', radio: 'J13', pump: 'J12', tanks: 'J12', foodChart: 'J8', crate1: 'J7', crate2: 'J9', clipboard: 'J7', bed1: 'J10', bed2: 'J11', bed3: 'J14', cardTable: 'J15', console: 'launch' };      /* [v114] J1 to J4 are built; these come in 115a and 115 */
+const TJOBS = { radio: 'J13', pump: 'J12', tanks: 'J12', crate2: 'J9', bed1: 'J10', bed2: 'J11', cardTable: 'J15', console: 'launch' };      /* [v114] J1 to J4 are built; these come in 115a and 115 */
 /* the 25 secrets (Scope §5, its table authoritative): id -> [trail, words for the mission list] */
 const TSECRETS = { film: ['hunt', 'the bike film'], notebook: ['hunt', "Ravi's notebook"], stars: ['hunt', 'the stars on the ceiling'], panel: ['hunt', 'the loose wall panel'], pipe: ['hunt', 'the speaking pipe'], nook: ['hunt', 'the hidden nook'],
   height: ['mop', 'the low mark on the height chart'], tracks: ['mop', 'the small wheel tracks'], plan: ['mop', 'the station plan'], mop: ['mop', 'Mop'], badge: ['mop', 'the badge in the drain'],
@@ -8197,6 +8219,8 @@ function tVent() { const t = TS();
   return tSay('The vent down to the Greenhouse.', [['Climb down', () => tGoVent('greenhouse'), 1]]); }
 function tGoVent(to) { if (!tBuilt(to)) return tSay(`The vent leads to the ${TNAME[to]}. Its picture is not in the game yet.`); const R = TALLY.api.ROOMS[to], sp = R.spots.find(s => s.id === 'vent'); TALLY.api.place(to, sp ? sp.stand[0] : R.start.x, sp ? sp.stand[1] : R.start.y, 'front'); tArrive(to); }
 function tChief() { const t = TS();
+  if (t.chief === 'free' && !TJ().askedC) { const J = TJ(); J.askedC = true; save(); drawMission && setTimeout(() => { try { drawMission(); } catch (e) {} }, 0);
+    return tSay('Chief Nok: "Thank you for finding me, Cadet. Now, two jobs. The Stardust\'s sealed stores came out of their lockers in a heap, here. Help me sort them, first by food group, then by how long they last. And in the Galley, the crew\'s food charts: tell me which food they ate much less of by the end. That is what they will miss most."'); }
   if (t.chief === 'free') { const B = []; [['cocoa', 'Give her the cocoa'], ['presents', 'Give her the presents'], ['badge', 'Give her the badge'], ['stick', 'Give her the walking stick']].forEach(([k, l]) => { if (tHas(k)) B.push([l, () => tChiefGift(k), 1]); });
     return tSay('Chief Nok: "Thank you for finding me, Cadet. The Stardust\'s crates are here. Soon I\'ll need your help to fill them."' + (B.length ? '' : ''), B); }
   const B = tHas('firstaid') ? [['Give her the first-aid kit', () => { tDrop('firstaid'); t.chief = t.power ? 'free' : 'bandaged'; save(); tSay(t.power ? 'She wraps her ankle. "Much better. The door is open now. I\'ll go down to Food Storage and get the Stardust\'s crates ready. Come and find me there."' : 'She wraps her ankle. "Much better. But that door is still sealed, and I don\'t fit through the vent like you do. Get the power back, Cadet."'); if (t.chief === 'free') TALLY.api.refresh(); }, 1]] : [];
@@ -8260,7 +8284,7 @@ function tShow() { const v = $('tallyview'); v.hidden = false; if (!TALLY.api) {
 function drawTally() { const v = $('tallyview'); if (v.hidden) tShow(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tPlaceName() { const t = TS(); return t.room && TNAME[t.room] ? TNAME[t.room] : 'Tally Station'; }
 function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.exit).map(s => { const l = tAlias(s.id).replace(/([A-Z])/g, ' $1').toLowerCase(); return [l, l]; }).slice(0, 12); }
-function tMissionHtml() { const t = TS(), n = tFound(), J = TJ(), rows = [['j2', 'The visitors\' book: the first month with no visits', J.askedJ2], ['j3', 'The shuttle\'s log: when did the pull begin?', true], ['j4', 'The warmth chart, the stuck heater, and the power', J.asked4], ['j5', 'The power board: power to spare for the launch', J.asked56], ['j6', 'The star count: the dish\'s report', J.asked56]].filter(r => r[2]);
+function tMissionHtml() { const t = TS(), n = tFound(), J = TJ(), rows = [['j2', 'The visitors\' book: the first month with no visits', J.askedJ2], ['j3', 'The shuttle\'s log: when did the pull begin?', true], ['j4', 'The warmth chart, the stuck heater, and the power', J.asked4], ['j5', 'The power board: power to spare for the launch', J.asked56], ['j6', 'The star count: the dish\'s report', J.asked56], ['j7', 'The sealed stores: sorted two ways', J.askedC], ['j8', 'What the crew ate: which food fell the most', J.askedC], ['j14', 'The plants: enough water for every bed', J.asked14]].filter(r => r[2]);
   return `<h3>Operation Stardust</h3><p class="q">Find out what happened on Tally Station. Find the crew.</p><ul>${rows.map(r => `<li>${J.done[r[0]] ? '✓ ' : ''}${r[1]}</li>`).join('')}</ul><p class="note">Station Pass: ${[1, 2, 3, 4].map(c => J.stamps['ch' + c] ? '★' : '☆').join(' ')} (the Handbook's checks)</p><p class="note">Rooms seen: ${t.seen.length} of 16. Secrets found: ${n} of 25.${t.chief === 'free' ? ' You found Chief Nok.' : ''}</p>`; }
 function tAct(text, out) { const t = TS(); const tk = text.split(/\s+/).filter(w => ['the', 'a', 'an', 'to', 'at', 'go', 'walk'].indexOf(w) < 0);
   if (!tk.length) return;
@@ -8603,6 +8627,85 @@ function tj6Play() { const s = TJ().j6, v = tjNums2(), n = v.order.length; tj6St
   TJ6T = setInterval(tick, s.slow ? 3000 : 2200); tick(); }
 function tjJ6Win() { const J = TJ(), v = tjNums2(); J.done.j6 = true; S.log.push({ what: 'Tally Station: the star count', skill: 'A live tally, then a picture graph with a key of 2 (AERO 3.MD.3)', result: `${v.order.length} signals, in ${(J.j6.tries || 0) + 1} tries` }); save(); chime(); tjClose();
   tSay('Mission Control: "Your report is here, and it matches! Tally Station is back on the air."'); }
+
+/* =====================================================================
+   [v116] PART 3a: the Chief's first jobs. J7 sorting the sealed stores (Food Storage), J8 what the crew ate (Galley), J14 the plants (side).
+   [Source: Scope §2b J7, J8, J14; Story §4 job 3 and the side job; Marc 2023 Level 1: "sort by how long food lasts", "sort by food type"]
+   ===================================================================== */
+const tjNums3 = () => tNums3(TS().seed);
+/* J7's finished example: the Chief's clipboard, her sort of the Sick Bay's medicine shelf, two ways */
+const TMEDS = [['Plasters', 'Bandages', 12], ['Gauze roll', 'Bandages', 12], ['Eye drops', 'Medicines', 1], ['Pain pills', 'Medicines', 10], ['Sun cream', 'Creams', 2], ['Burn cream', 'Creams', 9]];
+function tjMeds(then) { const J = TJ(); J.seen.meds = true; save();
+  const col = (title, rows) => `<div class="tj7ex"><h4>${title}</h4>${rows.map(([h, xs]) => `<div class="tj7exb"><b>${h}</b>${xs.map(x => `<span>${x}</span>`).join('')}</div>`).join('')}</div>`;
+  const words = 'The Chief\'s clipboard: her sort of the Sick Bay\'s medicine shelf, done two ways. First by kind: plasters and the gauze roll are bandages; eye drops and pain pills are medicines; sun cream and burn cream are creams. Then the same six things again, by how long they last. Each label says "good until the end of month" and a number. Eye drops, month 1, and sun cream, month 2, go bad before month 4. The other four last the whole trip.';
+  tjOpen(tjPage(`<h3>The Chief's clipboard</h3><p class="tjsub">The Sick Bay's medicine shelf, sorted two ways</p><div class="tj7exs">${col('1. By kind', ['Bandages', 'Medicines', 'Creams'].map(k => [k, TMEDS.filter(m => m[1] === k).map(m => m[0])]))}${col('2. By how long they last', [['Goes bad before month 4', TMEDS.filter(m => m[2] < 4).map(m => `${m[0]} (month ${m[2]})`)], ['Lasts the whole trip', TMEDS.filter(m => m[2] >= 6).map(m => `${m[0]} (month ${m[2]})`)]])}</div>`),
+    `<p class="eyebrow">Food Storage · the Chief's clipboard</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the sealed stores' : 'Put the clipboard down')}</div>`, 'j7');
+  tjRead(words); tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); else tSay('You put the clipboard back.'); }); }
+function tjJ7Start() { const J = TJ(), t = TS();
+  if (J.done.j7) return tSay('The sealed stores stand in their bins, sorted. The Chief has ticked them off.');
+  if (t.chief !== 'free' || !J.askedC) return tSay('The Stardust\'s sealed stores, in a heap. Each pack has a label. Somebody will need these sorted.');
+  if (!J.seen.meds) { tjMeds(tjJ7Start); return; }
+  if (!J.j7) J.j7 = { step: 'group', bin: [], sel: -1, tries: 0 }; const v = tjNums3(); if (J.j7.bin.length !== v.packs.length) J.j7.bin = v.packs.map(() => -1); save(); tjJ7(); }
+function tjJ7() { const J = TJ(), s = J.j7, v = tjNums3(), byG = s.step === 'group', bins = byG ? TFG : ['Goes bad before month 4', 'Lasts the whole trip'];
+  const pack = (j, inBin) => { const f = TFOOD[v.packs[j]]; return `<button type="button" class="tj7p${s.sel === j ? ' on' : ''}${inBin ? ' in' : ''}" data-t="${inBin ? 'q' : 'p'}${j}"><b>${f[0]}</b><small>Good until the end of month ${v.months[j]}</small></button>`; };
+  const heap = v.packs.map((p, j) => j).filter(j => s.bin[j] < 0);
+  tjOpen(`<div class="tjsheet tj7"><h4>The heap${heap.length ? '' : ': empty'}</h4><div class="tj7heap">${heap.map(j => pack(j, false)).join('')}</div><div class="tj7bins">${bins.map((b, k) => `<div class="tj7bin" data-t="b${k}"><h5>${b}</h5>${v.packs.map((p, j) => j).filter(j => s.bin[j] === k).map(j => pack(j, true)).join('')}</div>`).join('')}</div></div>`,
+    `<p class="eyebrow">Food Storage · sorting the sealed stores</p><p class="q">${byG ? 'Chief Nok: "First, by food group. Tap a pack, then tap its bin."' : 'Chief Nok: "Good. Now the same packs again, by how long they last. Read each label."'}</p><p class="tjsmall">Tap a pack in a bin to put it back on the heap.</p><div class="row">${tjBtn('tjdone', 'Ask the Chief to check')}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j7');
+  tjTaps(t => { const j = +t.slice(1); if (t[0] === 'p') { s.sel = s.sel === j ? -1 : j; save(); beep(520, .03); return tjJ7(); }
+    if (t[0] === 'q') { s.bin[j] = -1; s.sel = -1; save(); beep(400, .03); return tjJ7(); }
+    if (t[0] === 'b') { if (s.sel < 0) { $('tjmsg').textContent = 'Tap a pack on the heap first.'; return; } s.bin[s.sel] = j; s.sel = -1; save(); beep(620, .03); tjJ7(); } });
+  tjOn('tjleave', () => tjClose('You step back from the stores. They stay where you put them.'));
+  tjOn('tjdone', () => { const m = $('tjmsg'); if (s.bin.some(b => b < 0)) { m.textContent = 'Some packs are still on the heap.'; return; }
+    const wrong = v.packs.map((p, j) => j).filter(j => byG ? s.bin[j] !== TFOOD[v.packs[j]][1] : s.bin[j] !== (v.months[j] < 4 ? 0 : 1));
+    if (wrong.length) { s.tries++; const j = wrong[0], f = TFOOD[v.packs[j]]; wrong.forEach(k => { s.bin[k] = -1; }); save(); tjJ7();
+      $('tjmsg').textContent = `The Chief picks up the ${f[0].toLowerCase()}. "${byG ? f[3] : `Look at its label: good until the end of month ${v.months[j]}.`}"${wrong.length > 1 ? ` She puts ${wrong.length === 2 ? 'it and one more pack' : `it and ${wrong.length - 1} more packs`} back on the heap.` : ' She puts it back on the heap.'}`; return; }
+    if (byG) { s.step = 'time'; s.bin = v.packs.map(() => -1); save(); chime(); tjJ7(); $('tjmsg').textContent = 'Every pack is in its group. Now sort them again.'; return; }
+    tjJ7Win(); }); }
+function tjJ7Win() { const J = TJ(); J.done.j7 = true; S.log.push({ what: 'Tally Station: sorting the sealed stores', skill: 'Sort the same things two ways (by group, by how long they last)', result: `in ${(J.j7.tries || 0) + 1} tries` }); save(); chime(); tjClose();
+  tSay('Chief Nok: "Sorted two ways. Now I know what we have, and what must be eaten first. We can pack the Stardust properly."'); }
+
+/* ---- J8, what the crew ate (Galley). The numbers are the six-room ship's, checked in checks/stardust_quest_check.py. */
+const TDRINKS = { kinds: ['Tea', 'Cocoa', 'Juice'], first: [8, 12, 6], last: [7, 4, 5] };
+function tjDrinks(then) { const J = TJ(); J.seen.drinks = true; save(); const d = TDRINKS;
+  const words = 'The Galley\'s drinks chart, the crew\'s first month and their last. Read each kind on both charts. Tea: 8, then 7. It fell by 1. Cocoa: 12, then 4. 12 take away 4 is 8. Juice: 6, then 5. It fell by 1. Cocoa fell the most, by 8. They had run out of cocoa!';
+  tjOpen(`<div class="tjtwo tjkeep">${[['The first month', d.first], ['The last month', d.last]].map(([t, vals]) => `<div class="tjsheet">${tjBars(d.kinds, vals, 2, 14, { W: 420, H: 500, title: t, col: '#8a5a2b', lab: 2 })}</div>`).join('')}</div>`,
+    `<p class="eyebrow">The Galley · the drinks chart, first, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the food charts' : 'Step back')}</div>`, 'j8');
+  tjRead(words); tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+const TJ8A = ['Protein', 'Dairy', 'Grains', 'Snacks', 'Fruits', 'Vegetables'], TJ8B = ['Protein', 'Dairy', 'Grains', 'Snacks', 'Canned', 'Freeze-dried'];
+function tjJ8Start() { const J = TJ(), t = TS();
+  if (J.done.j8) return tSay(`The crew's food charts. The Chief has written on them: "Pack more ${tjWarm().fell.toLowerCase()}."`);
+  if (t.chief !== 'free' || !J.askedC) return tSay('Two charts on the wall: what the crew ate. Somebody kept careful count.');
+  if (!J.seen.drinks) { tjDrinks(tjJ8Start); return; }
+  if (!J.j8) J.j8 = { pick: -1, tries: 0 }; save(); tjJ8(); }
+function tjJ8() { const J = TJ(), s = J.j8, v = tjWarm(), A = [...TJ8A.slice(0, 4).map(k => v.first[k]), v.fresh[0], v.fresh[1]], B = [...TJ8B.slice(0, 4).map(k => v.last[k]), v.store[0], v.store[1]], kinds = [...new Set([...TJ8A, ...TJ8B])];
+  tjOpen(`<div class="tjtwo tjkeep">${[['The first three months', TJ8A, A], ['The last three months', TJ8B, B]].map(([t, l, vals]) => `<div class="tjsheet">${tjBars(l, vals, 50, 500, { W: 500, H: 560, title: t + ' (packs eaten)', col: '#3a8a6a', lab: 100, lf: 15 })}</div>`).join('')}</div>`,
+    `<p class="eyebrow">The Galley · what the crew ate</p><p class="q">Chief Nok: "Of the kinds on both charts, which one fell the most, from the first three months to the last three? By how much?"</p><div class="row">${kinds.map((k, i) => tjBtn('tjk' + i, k, s.pick !== i)).join('')}</div><div class="field"><label for="tjn" class="note">It fell by</label><input id="tjn" type="text" inputmode="numeric" maxlength="3" aria-label="It fell by"><span class="note">packs</span><button class="btn" type="button" id="tjok">Tell the Chief</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j8');
+  kinds.forEach((k, i) => tjOn('tjk' + i, () => { s.pick = i; save(); const n = $('tjn').value; tjJ8(); $('tjn').value = n; }));
+  tjOn('tjleave', () => tjClose('You step back from the charts.'));
+  tjOn('tjok', () => { const m = $('tjmsg'), k = kinds[s.pick], n = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10);
+    if (s.pick < 0) { m.textContent = 'Tap a kind of food first.'; return; } if (isNaN(n)) { m.textContent = 'Type how many packs.'; return; }
+    if (TJ8A.indexOf(k) < 0 || TJ8B.indexOf(k) < 0) { s.tries++; save(); m.textContent = `Chief Nok: "${k} is only on one chart. Look for a kind on both."`; return; }
+    if (k !== v.fell) { s.tries++; save(); m.textContent = `Chief Nok: "We ate plenty of ${k.toLowerCase()}. Look again."`; return; }
+    if (n !== v.by) { s.tries++; save(); m.textContent = `Chief Nok: "${k}, yes. But it fell by ${n < v.by ? 'more' : 'less'} than ${n}. Read both bars again."`; return; }
+    tjJ8Win(); }); }
+function tjJ8Win() { const J = TJ(), v = tjWarm(); J.done.j8 = true; S.log.push({ what: 'Tally Station: what the crew ate', skill: 'Two bar graphs with a scale; which fell the most, and by how much (AERO 3.MD.3)', result: `${v.fell}, down by ${v.by}, in ${(J.j8.tries || 0) + 1} tries` }); save(); chime(); tjClose();
+  tSay(`Chief Nok: "${v.fell}. Down by ${v.by} packs. That is what they miss most. I'll pack a welcome crate of it for their first meal, in the Stardust's cabin."`); }
+
+/* ---- J14, the plants (side job). The numbers are the six-room ship's watering numbers, checked in checks/stardust_quest_check.py. */
+function tjJ14Start() { const J = TJ(); J.asked14 = true; save();
+  if (J.done.j14) return tSay('The plant beds are dark and wet. The leaves have lifted.');
+  if (!J.j14) J.j14 = { tries: 0, last: null }; save(); tjJ14(); }
+function tjJ14() { const J = TJ(), s = J.j14, v = tjWarm(), wet = s.last == null ? -1 : Math.min(v.beds, Math.floor(s.last * v.can / v.each));
+  const beds = [...Array(v.beds)].map((_, i) => { const x = 40 + (i % 4) * 120, y = 70 + Math.floor(i / 4) * 120, w = wet > i; return `<rect x="${x}" y="${y}" width="100" height="80" rx="8" fill="${w ? '#4a3220' : '#b08a5a'}" stroke="#4a3420" stroke-width="3"/>${[0, 1, 2].map(k => `<path d="M${x + 20 + k * 30} ${y + 60} q-6 -${w ? 34 : 18} ${w ? 0 : 10} -${w ? 40 : 26}" stroke="${w ? '#3aa35a' : '#9a8a4a'}" stroke-width="5" fill="none"/>`).join('')}`; }).join('');
+  const svg = `<svg viewBox="0 0 760 340" width="100%" height="100%">${beds}<g transform="translate(560 80)"><path d="M10 40 h110 v110 h-110 Z" fill="#5a8ac0" stroke="#24405a" stroke-width="4"/><path d="M120 60 l60 -30" stroke="#24405a" stroke-width="8"/><rect x="-10" y="170" width="190" height="90" rx="6" fill="#f3e9cf" stroke="#4a3420" stroke-width="3"/><text x="85" y="200" font-size="18" text-anchor="middle" fill="#4a3420">This can holds</text><text x="85" y="232" font-size="26" font-weight="700" text-anchor="middle" fill="#4a3420">${v.can} litres</text></g><rect x="40" y="290" width="440" height="40" rx="6" fill="#f3e9cf" stroke="#4a3420" stroke-width="3"/><text x="260" y="317" font-size="20" text-anchor="middle" fill="#4a3420">Each bed drinks ${v.each} litres a day.</text></svg>`;
+  tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide">${svg}</div></div>`,
+    `<p class="eyebrow">The Greenhouse · the plants</p><p class="q">Commander Ada's note said: "Water the plants!" Nobody has for two days. How many full cans do these ${v.beds} beds need today? You fill the can at the Water Room's tap.</p><div class="field"><input id="tjn" type="text" inputmode="numeric" maxlength="3" aria-label="Full cans"><span class="note">full cans</span><button class="btn" type="button" id="tjok">Water the beds</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j14');
+  if (s.last != null && s.last !== v.cans) $('tjmsg').textContent = s.last < v.cans ? `You carried ${s.last} full can${s.last === 1 ? '' : 's'}. The water ran out: some beds are still dry.` : `You carried ${s.last} full cans. Every bed is wet, with water left over. You poured it back.`;
+  try { padShow && padShow($('tjn')); } catch (e) {}
+  tjOn('tjleave', () => tjClose('You put the can down.'));
+  tjOn('tjok', () => { const n = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10); if (isNaN(n)) return; s.last = n; if (n === v.cans) return tjJ14Win(); s.tries++; save(); tjJ14(); }); }
+function tjJ14Win() { const J = TJ(), v = tjWarm(); J.done.j14 = true; S.log.push({ what: 'Tally Station: the plants', skill: 'Litres; a problem of two steps (AERO 3.MD.2, 3.OA.8)', result: `${v.cans} cans, in ${(J.j14.tries || 0) + 1} tries` }); save(); chime(); tjClose();
+  tSay(`You carry ${v.cans} full cans from the Water Room. Every bed gets its ${v.each} litres, and the last can runs dry on the last bed. By evening the leaves have lifted.`); }
 /* the spots the jobs answer */
 function tjSpot(id) { const t = TS(), J = TJ();
   if ((id === 'crate' || id === 'welcomeCrate' || id === 'handbook') && t.room === 'docking') { if (!tHas('handbook')) { tSay('A welcome crate, by the door. On top lies a book: "The Station Handbook. Charts are how this station talks. Learn to read them."', [['Take the Handbook', () => { tGive('handbook'); tFaces(); tSay('You take the Station Handbook. It goes in your Bag. Tap it there to read.'); }, 1]]); return true; } tSay('The welcome crate. Empty now.'); return true; }
@@ -8614,6 +8717,10 @@ function tjSpot(id) { const t = TS(), J = TJ();
   if (id === 'heaterDial' && t.room === 'food') return tjTherm('food') || (tSay('A small box with a tiny screen and three knobs: the heater\'s controls. Mission Control hasn\'t asked about the heaters yet.'), true);
   if (id === 'lever' && t.room === 'power') { tjLever(); return true; }
   if (id === 'board' && t.room === 'power') { tjJ5Start(); return true; }
+  if ((id === 'crate1' || id === 'stores') && t.room === 'food') { tjJ7Start(); return true; }
+  if (id === 'clipboard' && t.room === 'food') { tjMeds(null); return true; }
+  if ((id === 'foodChart' || id === 'drinksChart') && t.room === 'galley') { tjJ8Start(); return true; }
+  if ((id === 'can' || id === 'bed3') && t.room === 'greenhouse') { tjJ14Start(); return true; }
   if (id === 'dish' && t.room === 'listening') { tjJ6Start(); return true; }
   return false; }
 /* TJOBS-END */
