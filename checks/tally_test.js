@@ -6,7 +6,7 @@
 //   - the Entry Hall's west way is the Galley; the sealed cargo door says why before the power, and opens to Food Storage after
 //   - before the power: rooms dark (A1), no light-only secret can be tapped, the duty board dark, the old Voltara page too faint to read
 //   - the Teacher's "Tally: power back": lights on, the wheel tracks and the Voltara page can be found, the duty board readable
-//   - every job spot not built yet (the tanks, the launch console, the crates) says "This job comes soon."; the lever trips while the heater is stuck (v114)
+//   - every job spot not built yet (the launch console) has its own story line and what is open, never "comes soon" (v118); the lever trips while the heater is stuck (v114)
 //   - the Hangar: Teo's card behind the wheel block; the floor hatch will not open without Mop
 //   - a reload: the same room, cadet, pocket and secrets; no picker and no story again
 //   - My ship: "Change my cadet" opens the picker; the new cadet walks
@@ -94,7 +94,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await goTo(p, 'docking');
     await goTo(p, 'hangar');
     await tap(p, 'tanks'); want(`${name}: the Hangar's gauges wait for Mission Control (J12, version 117)`, /needles are low/.test(await lastLine(p)), await lastLine(p));
-    for (const id of ['console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
+    for (const id of ['console']) { await tap(p, id); const l = await lastLine(p); want(`${name}: the Hangar's ${id}: its own story line and the open jobs, never "comes soon" (v118)`, /launch console/.test(l) && /Open jobs: /.test(l) && !/comes soon/.test(l), l); }
     await tap(p, 'bay'); await btn(p, /wheel block/); await sleep(100);
     if (await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].some(b => /Look behind it/.test(b.textContent)))) await btn(p, /Look behind it/);
     want(`${name}: Teo's card behind the wheel block`, await p.evaluate(() => !!S.tally.found.teo && S.tally.pocket.indexOf('teo') >= 0), await lastLine(p));
