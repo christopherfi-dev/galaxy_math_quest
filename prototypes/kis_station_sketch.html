@@ -8631,7 +8631,10 @@ var GMQRooms = (function () {
   var WORLD = HOST ? (HOST.world || 'station') : /[?&]world=chronosia/.test(location.search) ? 'chrono' : 'station';   // ?world=chronosia: Chronosia's first painted screen
   var KEY = WORLD === 'chrono' ? 'gmqRoomsTest_chrono_v1' : 'gmqRoomsTest_v1';
   var IMG = HOST ? HOST.img : 'img/';
-  var webp = (function () { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })();
+  var webp = false;   // decode a tiny webp: Safari says no to canvas.toDataURL('image/webp') even when it can show webp (server thread, 30 November)
+  var webpKnown = false, webpWait = [];   // the test page builds its rooms at load, so it waits for the answer (at most 300 ms)
+  (function () { var done = function () { if (webpKnown) return; webpKnown = true; webpWait.forEach(function (f) { f(); }); }; setTimeout(done, 300);
+    try { var im = new Image(); im.onload = function () { webp = im.width > 0; done(); }; im.onerror = done; im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; } catch (e) { done(); } })();
 
   // ---------- each child's numbers ----------
   function seedFromUrl() { var m = /[?&]seed=(\d+)/.exec(location.search); return m ? +m[1] : null; }
@@ -10496,7 +10499,7 @@ var GMQRooms = (function () {
     document.getElementById('restart').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
     requestAnimationFrame(tick);
   }
-  if (!HOST) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); }
+  if (!HOST) { var start = function () { if (webpKnown) init(); else webpWait.push(init); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); }
 
   return {
     init: init, setCadet: setCadet, refresh: function () { if (S) refreshRoom(); }, layout: layout, applyLight: function () { applyLight(); drawReadout(); }, openPanel: openPanel, closeUp: closeUp, take: take, drop: drop, wakeRobot: wakeRobot, get roomEls() { return rooms; }, get scale() { return view.scale; },
