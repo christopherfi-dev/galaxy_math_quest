@@ -299,3 +299,19 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - PASS: `tally_jobs_test.js`, `tally_jobs_check.py`, `tally_test.js`, `class_update_test.js` (both forms), `battle_way_test.js`, `lucky_draw_test.js`, `time_wisps_test.js`, `tally_webp_test.js`, `practice_from_start_test.js`, `one_screen_test.js`, `moved_box_test.js`, `friendly_room_test.js`, `stardust_quest_check.py`, `tally_rooms_sync.py`.
   - After the merge: `battle_foe_test.js`, `friendly_own_ship_test.js`, `friendly_room_test.js`, `battle_own_test.js` ALL OK; `tally_jobs_test.js` PASS.
   - Not run: the full set, an iPad, WebKit.
+- **Version 117 (1 December, the Stardust builder): J9, J12; the main thread's fix for Marc's class freeze; the painted rooms thread's c2267b1.**
+  - `tally_jobs_test.js` now also plays J9 and J12 at three sizes:
+    - J9: the battery plan first; an empty crate, an over-full crate; a reload with both crates packed; a wrong tally; a trip with a short group and a spoiled food, then "Repack"; the right packing, the seal and the card.
+    - J12: the glass tank first; notes that survive a reload; too much, too little and right; the card.
+    - the Mission panel (ten ✓).
+  - `tally_jobs_check.py`: J7 gives one fresh and one long-life pack per group (check number 3 is now 225931652); J9's health list and crate size, on 20,000 seeds.
+  - `tally_test.js`:
+    - The test's button helper now checks every spot button: afterwards there must be new buttons, a job or close-up, or the panel closed and the Actions menu visible. This is Marc's freeze in class on 114, fixed in tBtns with `closeToy()` first.
+    - It also checks the book's job path ("Read the visitors' log").
+    - The packing crate and the gauges now wait instead of "This job comes soon."
+  - PASS:
+    - `tally_jobs_test.js` (several runs), `tally_jobs_check.py`, `tally_test.js` (alone, after the fix);
+    - `class_update_test.js` (both forms), `battle_way_test.js`, `lucky_draw_test.js`, `time_wisps_test.js`, `tally_webp_test.js`;
+    - `practice_from_start_test.js`, `one_screen_test.js`, `moved_box_test.js`, `friendly_room_test.js`, `battle_foe_test.js`;
+    - `stardust_quest_check.py`, `tally_rooms_sync.py`.
+  - Not run: the full set, an iPad, WebKit.
