@@ -38,11 +38,11 @@
 
 | What | State |
 |---|---|
-| **Class link and preview** | **Version 117.1**, checked live on the class link. https://christopherfi-dev.github.io/galaxy_math_quest/ and `/next/`. Check with `curl -s "https://christopherfi-dev.github.io/galaxy_math_quest/?x=$RANDOM" \| grep -o 'Sketch version [0-9.]*'` |
+| **Class link and preview** | **Version 118** (since 1 December, pushed by the main thread `session_0175gYCXEKhgQk3VUTHq5fc4`, branch `claude/nice-keller-lr30jo`; before that 117.1). https://christopherfi-dev.github.io/galaxy_math_quest/ and `/next/`. Check with `curl -s "https://christopherfi-dev.github.io/galaxy_math_quest/?x=$RANDOM" \| grep -o 'Sketch version [0-9.]*'` |
 | **The class** | Marc's class of **16 children plays the class link live, in class, as a beta** ("They know it's beta. That's how I get feedback."). He sends photos of faults from class. Treat each one fast. |
 | **Pages branch** | GitHub Pages serves `claude/trusting-edison-vl78nc`. Every thread pushes notes there (merge first). Only you push `docs/index.html` and `docs/next/index.html`. |
 | **Marc's server** | The test folder at his site's `/gmq-test/` has **server 0.4.1 with game 114** (zip at commit 6f84513, sha256 `f7c8841d…`). This is if he followed `proposals/GMQ_Class_Battles_Guide_2026-12-01.md`; he did not confirm he upgraded. **Children battle each other there** (practice battles; friendly battles after the 15 station tasks done on the server). The class link has computer battles only. **His server address is NOT in this repository on purpose.** |
-| **Version 118** | Being built by the Stardust builder (section 4). |
+| **Version 118** | **Done and live** (section 4a). It added J9's bigger labels and `tUnstick` (see `INFO_FROM_MARC.md`). Next: 119, the Greenhouse, with the Stardust builder. |
 
 ### What 117.1 is
 
