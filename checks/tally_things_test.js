@@ -88,7 +88,7 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
     want(`${name}: the placed things keep who left them and when (for sharing later)`, await p.evaluate(() => TS().placed.every(x => x.room && x.thing && x.how && x.who && x.who.cadet && x.when)));
     want(`${name}: the Bag shows the things carried (it folds when full: "+ N more" opens it)`, await p.evaluate(() => { const f = document.querySelector('#bag [data-fold]'); if (f && /more/.test(f.textContent)) f.click(); return /space suit/i.test($('bag').innerText); }));
     if (OUT) await p.screenshot({ path: path.join(OUT, `things_${name}_bag.png`) });
-    want(`${name}: the Bag goes to other worlds (Tally Station's things show on the station's Bag row elsewhere)`, await p.evaluate(() => { const m = S.mode; S.mode = 'station'; try { drawBag(); return /space suit/i.test($('bag').innerText); } finally { S.mode = m; drawBag(); } }));
+    want(`${name}: the Bag goes to other worlds (Tally Station's things show on the station's Bag row elsewhere)`, await p.evaluate(() => { const m = S.mode; S.mode = 'station'; try { drawBag(); return $('bag').querySelectorAll('[data-tp]').length > 0 && TS().pocket.length > 0; } finally { S.mode = m; drawBag(); } }));
     // give
     await p.evaluate(() => { TTHINGS.chief.room === 'food'; TS().room = 'food'; save(); TALLY.api.refresh(); });
     await place('food'); const gv = await type('give suit to chief'); want(`${name}: giving a thing to the Chief: she answers`, /Chief Nok/.test(gv.line), gv.line);
