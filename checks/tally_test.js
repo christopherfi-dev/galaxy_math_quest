@@ -84,7 +84,8 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await goTo(p, 'food'); want(`${name}: after the power the cargo door opens to Food Storage`, await p.evaluate(() => S.tally.room === 'food'), await p.evaluate(() => S.tally.room));
     await goTo(p, 'docking');
     await goTo(p, 'hangar');
-    for (const id of ['tanks', 'console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
+    await tap(p, 'tanks'); want(`${name}: the Hangar's gauges wait for Mission Control (J12, version 117)`, /needles are low/.test(await lastLine(p)), await lastLine(p));
+    for (const id of ['console']) { await tap(p, id); want(`${name}: the Hangar's ${id}: "This job comes soon."`, /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p)); }
     await tap(p, 'bay'); await btn(p, /wheel block/); await sleep(100);
     if (await p.evaluate(() => [...document.querySelectorAll('#toy [data-tb]')].some(b => /Look behind it/.test(b.textContent)))) await btn(p, /Look behind it/);
     want(`${name}: Teo's card behind the wheel block`, await p.evaluate(() => !!S.tally.found.teo && S.tally.pocket.indexOf('teo') >= 0), await lastLine(p));
@@ -144,7 +145,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await tap(p, 'cupboard'); await btn(p, /first-aid kit/); await tap(p, 'underBed'); await btn(p, /Look under the bed/); await tap(p, 'heightChart');
     want('station: the Sick Bay: the kit, the notebook and Mop\'s mark', await p.evaluate(() => S.tally.pocket.indexOf('firstaid') >= 0 && S.tally.found.notebook && S.tally.found.height), await p.evaluate(() => JSON.stringify(S.tally.found)));
     await goTo(p, 'food'); await tap(p, 'behindCrates'); await btn(p, /Look behind the crates/);
-    await tap(p, 'crate2'); want('station: the packing crate (J9, in 117) is a job spot: "This job comes soon."', /This job comes soon\.$/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'crate2'); want('station: the packing crate (J9, version 117) waits until the stores are sorted', /We sort the stores first/.test(await lastLine(p)), await lastLine(p));
     await goTo(p, 'galley'); await tap(p, 'tinShelf'); await btn(p, /Reach to the back/); await tap(p, 'wallPanel'); await btn(p, /Pull the corner/);
     want('station: the Galley: the cocoa and a half map', await p.evaluate(() => S.tally.found.cocoa && S.tally.found.panel && S.tally.pocket.indexOf('mapB') >= 0));
     await goTo(p, 'entry'); await goTo(p, 'fuel'); await tap(p, 'drumGap');

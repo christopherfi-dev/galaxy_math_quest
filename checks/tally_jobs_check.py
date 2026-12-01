@@ -16,8 +16,10 @@
 #
 #   J5 (version 115a), the power board: five rooms, five different multiples of 10 from 40 to 100; the safe line is 30;
 #      the launch needs 10 more than the biggest and the third room could free, so only the two biggest rooms are enough.
-#   J7 (version 116), sorting the sealed stores: 8 packs, two of each food group; fresh ones are good until month 1 to 3, long-life
-#      ones until month 6 to 12, so no label falls between the two bins; each bin holds 3 to 5.
+#   J7 (version 116), sorting the sealed stores: 8 packs, from each food group one fresh (good until month 1 to 3) and one long-life
+#      (month 6 to 12), so no label falls between the two bins (version 117: one of each, so J9's second crate can be filled).
+#   J9 (version 117), packing the food: each person needs 1 or 2 cartons of each group a month (not all the same); a crate is
+#      5 people x 3 months, so it needs rate x 15 of each group; it holds 10 more than all four together.
 #   J6, the star count: four colours, each 2 to 10 signals and even (a dot for 2), 16 to 28 in all, played in a shuffled order.
 #
 # Run:  python3 checks/tally_jobs_check.py
@@ -113,31 +115,39 @@ FOOD = [('Fresh carrots', 0, 1), ('Fresh spinach', 0, 1), ('Greenhouse tomatoes'
         ('Eggs', 2, 1), ('Fresh chicken', 2, 1), ('Canned tuna', 2, 0), ('Chicken jerky', 2, 0), ('Canned salmon', 2, 0),
         ('Fresh milk', 3, 1), ('Yogurt', 3, 1), ('Milk powder', 3, 0), ('Hard cheese', 3, 0)]
 
+PEOPLE, MONTHS = 5, 3      # J9: five people, three months a crate
+
 def nums3(seed):
     r = wrng(seed * 13 + 7)
-    for _ in range(500):
-        packs = []
-        for g in range(4):
-            pool = [i for i, x in enumerate(FOOD) if x[1] == g]
-            for _ in range(2): packs.append(pool.pop(int(r() * len(pool))))
-        months = [1 + int(r() * 3) if FOOD[i][2] else 6 + int(r() * 7) for i in packs]
-        fresh = sum(1 for i in packs if FOOD[i][2])
-        if 3 <= fresh <= 5:
-            order = list(range(len(packs)))
-            for i in range(len(order) - 1, 0, -1):
-                j = int(r() * (i + 1)); order[i], order[j] = order[j], order[i]
-            return {'packs': [packs[j] for j in order], 'months': [months[j] for j in order]}
-    return None
+    packs = []
+    for g in range(4):
+        for fr in (1, 0):      # one fresh, one long-life from each group (version 117)
+            pool = [i for i, x in enumerate(FOOD) if x[1] == g and x[2] == fr]
+            packs.append(pool[int(r() * len(pool))])
+    months = [1 + int(r() * 3) if FOOD[i][2] else 6 + int(r() * 7) for i in packs]
+    order = list(range(len(packs)))
+    for i in range(len(order) - 1, 0, -1):
+        j = int(r() * (i + 1)); order[i], order[j] = order[j], order[i]
+    v = {'packs': [packs[j] for j in order], 'months': [months[j] for j in order]}
+    while True:
+        rate = [1 + int(r() * 2) for _ in range(4)]
+        if len(set(rate)) > 1: break
+    v['rate'] = rate; v['need'] = [x * PEOPLE * MONTHS for x in rate]; v['cap'] = sum(v['need']) + 10
+    return v
 
 def check3(seed):
     v = nums3(seed); bad = []
-    if v is None: return ['J7: no sort found']
     pk, mo = v['packs'], v['months']
     if len(pk) != 8 or len(set(pk)) != 8: bad.append('J7: 8 different packs')
     if [sum(1 for i in pk if FOOD[i][1] == g) for g in range(4)] != [2, 2, 2, 2]: bad.append('J7: two of each group')
     if any((m < 4) != bool(FOOD[i][2]) for i, m in zip(pk, mo)): bad.append('J7: fresh is month 1 to 3, long-life month 6 to 12')
     if any(4 <= m <= 5 or m < 1 or m > 12 for m in mo): bad.append('J7: no label between the two bins')
-    if not 3 <= sum(1 for m in mo if m < 4) <= 5: bad.append('J7: each time-bin holds 3 to 5')
+    if sum(1 for m in mo if m < 4) != 4: bad.append('J7: one fresh pack per group')
+    # J9: every group can fill the second crate with a food still good at the end of month 6; the crate has room to spare
+    for g in range(4):
+        if not any(FOOD[i][1] == g and m >= 6 for i, m in zip(pk, mo)): bad.append('J9: a group has no long-life food')
+    if v['need'] != [x * 15 for x in v['rate']] or any(x not in (1, 2) for x in v['rate']) or len(set(v['rate'])) < 2: bad.append('J9: the health list')
+    if v['cap'] != sum(v['need']) + 10 or v['cap'] % 5: bad.append('J9: the crate size')
     return bad
 
 def check(seed):
@@ -192,7 +202,7 @@ if __name__ == '__main__':
         b = check3(s)
         if b: fails3 += 1; print('seed', s, b) if fails3 < 6 else None
     for s in range(1, 2001):
-        v = nums3(s); h3 = (h3 * 31 + sum(x * (i + 1) for i, x in enumerate(v['packs'])) + sum(x * (i + 5) for i, x in enumerate(v['months']))) % 1000000007
+        v = nums3(s); h3 = (h3 * 31 + sum(x * (i + 1) for i, x in enumerate(v['packs'])) + sum(x * (i + 5) for i, x in enumerate(v['months'])) + sum(x * (i + 7) for i, x in enumerate(v['rate'])) + v['cap']) % 1000000007
     # the two edges of J7's second sort: "Use in the first crate (months 1 to 3)" holds month 3; "Still good at the end of month 6" holds month 6.
     bin_of = lambda m: 0 if m <= 3 else (1 if m >= 6 else None)      # the game's rule: months < 4 go in the first bin
     edges = {3: 0, 6: 0}
