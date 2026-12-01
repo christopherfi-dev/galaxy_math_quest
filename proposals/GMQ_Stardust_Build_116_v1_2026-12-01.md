@@ -72,3 +72,17 @@ The Mission panel lists J7, J8 and J14 once asked, each with a ✓ when done.
   - J8's charts were small.
   - The clipboard's words were small.
 - Not done: an iPad, WebKit, the full set.
+
+## 5. The main thread's review of 4843025, and what changed
+
+1. **J7's second sort could be read two ways.** A pack good until month 4 or 5 would fit neither old bin. No pack has those months on any seed (fresh 1 to 3, long-life 6 to 12). The bins are now named as the crates work:
+   - "Use in the first crate (months 1 to 3)";
+   - "Still good at the end of month 6".
+   The Chief's clipboard uses the same words. `tally_jobs_check.py` now also checks the two edges on 20,000 seeds: a month-3 label goes in the first crate and a month-6 label in the second, both occur (25,253 and 11,959 times), and no label is month 4 or 5.
+2. **J8's charts were too small on iPad upright and a phone.** Each chart (and each drinks chart) now opens big on a tap, with "◀ Both" and a button to the other chart.
+   - The play test measures the big view at three sizes: the chart is at least 150 px tall and every label at least 12 px high.
+   - On a phone the picture is only about 200 px tall. There, the big chart's room names slant, and the picture scrolls to show the whole chart.
+   - My first try failed on a phone: the buttons filled the picture and squeezed the chart to nothing. The test missed it at first, because it skipped labels with no height. It now checks the chart's own height.
+3. **Phone, J7:** the bins sit below the heap (known limit, as noted). Phone, J8's big view: the picture scrolls (new known limit).
+
+**Marc's answers through the main thread (1 December):** yes to the three picks for 119 (the Chief plays the practice deck; the first game is free and a rematch uses a battle; no second U-EC card). J8 keeps the crew's own eight kinds, as their record. A Gemini sheet of the food packs (C10) may come later; J7 keeps its text packs until then.

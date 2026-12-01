@@ -193,6 +193,15 @@ if __name__ == '__main__':
         if b: fails3 += 1; print('seed', s, b) if fails3 < 6 else None
     for s in range(1, 2001):
         v = nums3(s); h3 = (h3 * 31 + sum(x * (i + 1) for i, x in enumerate(v['packs'])) + sum(x * (i + 5) for i, x in enumerate(v['months']))) % 1000000007
+    # the two edges of J7's second sort: "Use in the first crate (months 1 to 3)" holds month 3; "Still good at the end of month 6" holds month 6.
+    bin_of = lambda m: 0 if m <= 3 else (1 if m >= 6 else None)      # the game's rule: months < 4 go in the first bin
+    edges = {3: 0, 6: 0}
+    for s in range(1, N + 1):
+        for m in nums3(s)['months']:
+            if m in edges: edges[m] += 1
+            if bin_of(m) is None or bin_of(m) != (0 if m < 4 else 1): fails3 += 1
+    if not edges[3] or not edges[6]: fails3 += 1; print('J7: an edge never appears', edges)
+    print(f'J7 edges seen on {N} cadets: a month-3 label {edges[3]} times (first crate), a month-6 label {edges[6]} times (still good at month 6); no label is month 4 or 5')
     print(f'{N} cadets: the J7 rule holds for every one' if not fails3 else f'{fails3} cadets break a J7 rule')
     print('check number 3:', h3)
     fails += fails3
