@@ -26,6 +26,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const [name, w, h, cad] of [['ipad', 1180, 745, 2], ['upright', 820, 1180, 5], ['phone', 390, 844, 7]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => { const get = k => +(sessionStorage.getItem(k) || 0), put = (k, v) => sessionStorage.setItem(k, String(v));      /* [v117] nothing speaks unless the child taps Read to me (Marc, in class); the counts last across reloads */
+      Object.defineProperty(window, '__spoke', { get: () => get('t_spoke'), configurable: true }); Object.defineProperty(window, '__readTaps', { get: () => get('t_taps'), configurable: true });
+      try { speechSynthesis.speak = u => { put('t_spoke', get('t_spoke') + 1); }; } catch (e) {}
+      document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && (b.id === 'tjread' || /Read to me/.test(b.textContent))) put('t_taps', get('t_taps') + 1); }, true); });
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(FILE); await sleep(700);
     if (name === 'ipad') want('numbers: the game\'s J2 and J3 rule gives the Python check\'s number', await p.evaluate(() => tCheckNumber()) === CHECK, await p.evaluate(() => tCheckNumber()));
@@ -54,6 +58,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: before J2, the Handbook's chapter 1 worked page fills the picture`, /Chapter 1\. Tally marks/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2 && a.height >= b.height - 2; }));
     want(`${name}: the room's name and its last words hide while a job fills the picture`, await p.evaluate(() => getComputedStyle($('place')).visibility === 'hidden' && getComputedStyle(document.querySelector('.log')).visibility === 'hidden'));
     await shot('1_hb1');
+    want(`${name}: the worked page opens without reading itself aloud`, await p.evaluate(() => window.__spoke === 0), await p.evaluate(() => window.__spoke));
+    await click('tjread'); want(`${name}: "Read to me" reads it`, await p.evaluate(() => window.__spoke === 1 && window.__readTaps === 1), await p.evaluate(() => window.__spoke + '/' + window.__readTaps));
     await click('tjgo'); want(`${name}: the check is offered, not forced`, /Want to try it/.test(await desk()) && await has('tjno'));
     await click('tjyes'); await shot('2_check1');
     const q4a = await p.evaluate(() => S.q4 || 0), cards0 = await p.evaluate(() => S.cards.length);
@@ -312,6 +318,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: J12: every tank full: "Fuel is go", and a card`, await p.evaluate(() => TJ().done.j12) && await p.evaluate(() => S.cards.length) === cards12 + 1 && /Fuel is go/.test(await p.evaluate(() => lines[lines.length - 1].text)));
     await readAll();
     want(`${name}: the Mission panel shows ten jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 10 && /Station Pass: ★/.test(h); }), await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')));
+    want(`${name}: in the whole play-through, the game spoke only when the child tapped Read to me`, await p.evaluate(() => window.__spoke <= window.__readTaps), await p.evaluate(() => window.__spoke + ' spoken, ' + window.__readTaps + ' taps'));
     want(`${name}: no page errors`, !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
