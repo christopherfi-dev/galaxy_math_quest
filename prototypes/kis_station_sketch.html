@@ -8907,7 +8907,7 @@ const TDIRW = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up the ladder'
 const tTo = r => (r === 'food' ? '' : 'the ') + TNAME[r];
 function tWay(from, to) { if (!from || !to) return null; if (from === to) return []; const prev = {}, q = [from]; prev[from] = null;
   while (q.length) { const r = q.shift(); if (r === to) break; Object.keys(TBOARD[r] || {}).forEach(d => { const nx = TBOARD[r][d];
-    if (!nx || nx in prev) return; if (TSEALED[r] === nx && !TS().power) return; if (r === 'greenhouse' && nx === 'observatory') return; if (r === 'observatory' && nx === 'greenhouse' && !(TS().found || {}).vent) return;      /* the vent is a secret: never a way in we give, and never lit before the child has found it; a child who came in through it can go back out */
+    if (!nx || nx in prev) return; if (TSEALED[r] === nx && !TS().power) return; if (r === 'greenhouse' && nx === 'observatory') return; if (r === 'observatory' && nx === 'greenhouse' && !(TS().found || {}).vent && TS().power) return;      /* the vent is a secret: never a way in we give, and never lit while the door is open and the child has not found it; in the dark it is the only way out, so it is lit */
     prev[nx] = [r, d]; q.push(nx); }); }
   if (!(to in prev)) return null; const path = []; let c = to; while (prev[c]) { path.unshift([prev[c][1], c]); c = prev[c][0]; } return path; }
 const tWayText = path => path.map(([d, r]) => r === 'greenhouse' && d === 'd' && TBOARD.observatory.d === 'greenhouse' ? `back through the vent to ${tTo(r)}` : `${TDIRW[d]} to ${tTo(r)}`).join(', then ');

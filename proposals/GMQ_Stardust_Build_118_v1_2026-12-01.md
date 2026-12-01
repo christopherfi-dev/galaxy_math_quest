@@ -58,7 +58,7 @@ When every built job is done, nothing is left open. The Chief, the Hint and the 
 - **The Chief without her stick until it is given** [Marc's class, the photo at the end of 114]. The painted rooms thread cut C4 (44df650). While she is shut in the Observatory she sits on her blankets (c4_sit), as the story says ("A woman sits on a nest of blankets"). Once free, she stands without the stick (c4_front). Only after the child gives the stick does she have it (c4b_front).
   - The rooms piece makes each cut-out once. The game swaps the Chief's picture in her sprite itself (`tChiefPic`), without changing the piece. [Proposal to the painted rooms thread: a `setThingImg` call in the piece would be cleaner.]
   - C4 has no ankle bandage. Her words still say her ankle hurts.
-- **The secret vent is never lit** as a way out of the Observatory before the child has found it. (It was never given as a way in.)
+- **The secret vent is never lit** as a way out of the Observatory once the power is back, unless the child has found it. In the dark it is the only way out, so it is lit then. It is never given as a way in.
 - **No walking on furniture** (Marc's class, 117): the painted rooms thread's 2ec2a93, 44df650 and 5a5e9b0 synced whole: every piece blocked to its feet, fronts for the Galley table, the card table and the ship, stand points moved off furniture.
 - **The food packing (117.1)**: the main thread's J9 block (bac407e) taken in as it stands: every short group named in its month, repack keeps the tally, the Chief's words from the second trip.
 

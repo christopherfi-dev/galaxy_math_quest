@@ -133,7 +133,7 @@ const STAGES = [
       t.power = true; t.found = {}; const v1 = tWay('observatory', 'greenhouse'); t.found.vent = true; const v2 = tWay('observatory', 'greenhouse');
       Object.assign(S.tally, JSON.parse(keep)); tLight(); return { out, v1: v1 && v1[0][1], v2: v2 && v2[0][1] }; });
     want(`${name}: the Chief sits on her blankets while shut in, stands without the stick when free, and has the stick only once it is given`, ch.out.join() === 'c4_sit:c4_sit,c4_front:c4_front,c4b_front:c4b_front', ch.out.join());
-    want(`${name}: the secret vent is not a way out we light until the child has found it`, ch.v1 !== 'greenhouse' && ch.v2 === 'greenhouse', JSON.stringify(ch));
+    want(`${name}: with the power back, the secret vent is not a way out we light until the child has found it`, ch.v1 !== 'greenhouse' && ch.v2 === 'greenhouse', JSON.stringify(ch));
     // HERE words, take on everything, tap on everything (iPad only: the words are the same at every size)
     if (name === 'ipad') { const all = await p.evaluate(() => Object.values(TSNAME));
       for (const r of ROOMS) { await place(r); const here = await p.evaluate(() => tHere().map(x => x[1]));
