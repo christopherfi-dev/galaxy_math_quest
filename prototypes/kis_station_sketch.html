@@ -8319,7 +8319,14 @@ function tPick(first, after) { const st = document.querySelector('.stage'); let 
     if (TALLY.api) TALLY.api.setCadet(n); if (after) after(); else say('That is you now.'); }); }
 
 /* ---- the picture: the painted stage lives over the game's canvas while the cadet is on the station */
-function tShow() { const v = $('tallyview'); v.hidden = false; if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
+/* [v118, the main thread] a game saved on 117.1 can have the cadet standing where 118's rooms now have furniture (the old stand points at Nok's cup,
+   the log screen, the Sick Bay cupboard, the Docking Bay crate). On opening, such a cadet stands on the nearest open floor instead (checks/tally_update_test.js). */
+function tUnstick() { const t = TS(), R = GMQRooms.ROOMS[t.room]; if (!R || t.x == null || t.y == null) return;
+  const inF = (x, y) => (R.furniture || []).some(f => x >= f[0] && x <= f[2] && y >= f[1] && y <= f[3]), ok = (x, y) => GMQRooms.walkable(R, x, y) && !inF(x, y);
+  if (ok(t.x, t.y)) return; let best = null, bd = 1e9;
+  for (let y = 300; y < 1000; y += 25) for (let x = 0; x < 2000; x += 25) if (ok(x, y)) { const d = Math.hypot(x - t.x, y - t.y); if (d < bd) { bd = d; best = [x, y]; } }
+  if (best) { t.x = best[0]; t.y = best[1]; save(); } }
+function tShow() { const v = $('tallyview'); v.hidden = false; try { tUnstick(); } catch (e) {} if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
 function drawTally() { const v = $('tallyview'); if (v.hidden) tShow(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tPlaceName() { const t = TS(); return t.room && TNAME[t.room] ? TNAME[t.room] : 'Tally Station'; }
 /* [v118, Marc's class: "Every HERE word must be a child's word"] the name a child reads for every spot, room by room; no digits, no made-up words */
