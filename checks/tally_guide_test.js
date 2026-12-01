@@ -50,6 +50,7 @@ const STAGES = [
       try { speechSynthesis.speak = () => put('g_spoke', get('g_spoke') + 1); } catch (e) {}
       document.addEventListener('click', e => { const bt = e.target.closest && e.target.closest('button'); if (bt && /Read to me/.test(bt.textContent)) put('g_taps', get('g_taps') + 1); }, true); });
     await p.goto(FILE); await sleep(700);
+    await p.evaluate(() => { const o = window.say; window.__said = 0; window.say = function () { window.__said++; return o.apply(this, arguments); }; });      // lines keeps only 4: count the lines said instead
     await p.click('#cadpick [data-cad="6"]'); await sleep(200);
     await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1400);
     const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
@@ -60,8 +61,8 @@ const STAGES = [
       const live = R.spots.filter(s => !s.when || s.when(S.tally)), mine = (x, y) => live.find(s => x >= s.box[0] && x <= s.box[2] && y >= s.box[1] && y <= s.box[3]) === sp; let at = [(sp.box[0] + sp.box[2]) / 2, (sp.box[1] + sp.box[3]) / 2];
       if (!mine(at[0], at[1])) for (let j = 1; j < 10 && !mine(at[0], at[1]); j++) for (let i = 1; i < 10; i++) { const x = sp.box[0] + (sp.box[2] - sp.box[0]) * i / 10, y = sp.box[1] + (sp.box[3] - sp.box[1]) * j / 10; if (mine(x, y)) { at = [x, y]; break; } }
       GMQRooms.tapAt(at[0], at[1]); return true; }, id);
-    const tapWait = async id => { const n0 = await p.evaluate(() => lines.length); if (id === 'chief') await p.evaluate(() => tThing('chief')); else await tap(id);
-      await p.waitForFunction(n0 => lines.length > n0 || ($('tjob') && !$('tjob').hidden) || document.querySelectorAll('#toy [data-tb]').length || READ.open, n0, { timeout: 12000 }).catch(() => {}); await sleep(300); await readAll(); await sleep(250); };
+    const tapWait = async id => { const n0 = await p.evaluate(() => window.__said); if (id === 'chief') await p.evaluate(() => tThing('chief')); else await tap(id);
+      await p.waitForFunction(n0 => window.__said > n0 || ($('tjob') && !$('tjob').hidden) || document.querySelectorAll('#toy [data-tb]').length || READ.open, n0, { timeout: 12000 }).catch(() => {}); await sleep(300); await readAll(); await sleep(250); };
     const walk = async (way, to) => { for (const [d, r] of way) { const id = await p.evaluate(r => { const sp = GMQRooms.ROOMS[S.tally.room].spots.find(s => s.exit && s.exit.to === r); return sp ? sp.id : null; }, r);
         if (!id) return `no door from ${await p.evaluate(() => S.tally.room)} to ${r}`; await tap(id); await p.waitForFunction(r => S.tally.room === r && !GMQRooms.busy, r, { timeout: 15000 }).catch(() => {}); await sleep(500); await readAll();
         if (await p.evaluate(() => S.tally.room) !== r) return `the door to ${r} did not take the cadet there`; }
@@ -133,10 +134,10 @@ const STAGES = [
         const ids = await p.evaluate(() => GMQRooms.ROOMS[TS().room].spots.filter(s => !s.exit && (!s.when || s.when(TS()))).map(s => s.id));
         for (const id of ids) { const label = await p.evaluate(id => tSName(id), id); if (!label) { want(`${name}: ${r}.${id} has a child's name`, false); continue; }
           const takeable = await p.evaluate(id => TTAKES.includes(id) || TTAKES.includes(tAlias(id)), id); if (takeable) continue;
-          const n0 = await p.evaluate(() => lines.length); await p.evaluate(l => act('take ' + l), label); await sleep(60); const tl = await last(), n1 = await p.evaluate(() => lines.length);
+          const n0 = await p.evaluate(() => window.__said); await p.evaluate(l => act('take ' + l), label); await sleep(60); const tl = await last(), n1 = await p.evaluate(() => window.__said);
           want(`${name}: "take ${label}" in the ${r} answers in the story`, n1 > n0 && !/Tap a thing/.test(tl) && tl.length > 20, tl);
-          await place(r); const m0 = await p.evaluate(() => lines.length); await tapWait(id);
-          const st = await p.evaluate(m0 => ({ n: lines.length - m0, job: !!($('tjob') && !$('tjob').hidden), toy: document.querySelectorAll('#toy [data-tb]').length, rd: READ.open, room: TS().room, line: (lines[lines.length - 1] || {}).text || '' }), m0);
+          await place(r); const m0 = await p.evaluate(() => window.__said); await tapWait(id);
+          const st = await p.evaluate(m0 => ({ n: window.__said - m0, job: !!($('tjob') && !$('tjob').hidden), toy: document.querySelectorAll('#toy [data-tb]').length, rd: READ.open, room: TS().room, line: (lines[lines.length - 1] || {}).text || '' }), m0);
           want(`${name}: tapping the ${label} in the ${r} answers (never silence, never "comes soon")`, (st.n > 0 || st.job || st.toy || st.rd) && !/comes soon/.test(st.line), JSON.stringify(st).slice(0, 200));
           await p.evaluate(() => { try { tjClose(); } catch (e) {} try { closeToy(); } catch (e) {} }); await readAll(); } }
       await place('galley'); await p.evaluate(() => act('take cup')); want(`${name}: "take cup": Nok's cup of cold cocoa`, /It's Nok's cup, still half full of cold cocoa\. Somebody left in a hurry\. Leave it for her\./.test(await last()), await last());
