@@ -8383,11 +8383,11 @@ const tAlias = id => TALIAS[TS().room + '.' + id] || TALIAS[id] || id;
 /* ---- the rooms are the painted rooms thread's (docs/rooms/index.html, 30 November, its 9a743e7: every room and spot under the story's names), copied whole
    between the GMQ ROOMS lines. Each room's 'places' say where Marc's cut-outs stand; the game draws them (TTHINGS below) and hides any that would show a secret early. */
 function tSnap(R, p) { const A = GMQRooms; if (A.walkable(R, p[0], p[1])) return p; let best = p, bd = 1e9; for (let y = 300; y < 1000; y += 25) for (let x = 0; x < 2000; x += 25) if (A.walkable(R, x, y)) { const d = Math.hypot(x - p[0], y - p[1]); if (d < bd) { bd = d; best = [x, y]; } } return best; }
-function tFixExits(R) {
+function tFixExits(R) { { const c = (R.observatory.spots || []).find(x => x.id === 'chief'); if (c) c.stand = TCHIEF.observatory.stand.slice(); }      /* [v118] the seated Chief: the cadet stands on her open side, not in front of her (the telescope platform blocks her left) */
   Object.keys(R).forEach(id => { const P = R[id].places; if (!P || TROOMS.indexOf(id) < 0) return; Object.keys(P).forEach(k => { const q = P[k];
     if (k === 'chief' || TPLACE_SKIP[k]) return; if (k === 'drumGap') { Object.assign(TTHINGS.robot, { room: id, x: q.x, y: q.y, h: q.h, stand: [q.x - 120, q.y + 40] }); return; }
     TTHINGS[k] = { img: q.img, room: id, x: q.x, y: q.y, h: q.h, stand: (R[id].spots.find(s => s.id === k) || {}).stand || [q.x, q.y + 60] }; }); });      /* the cut-outs where the painted rooms thread placed them */
-  if (R.observatory && R.observatory.places && R.observatory.places.chief) { const q = R.observatory.places.chief; TCHIEF.observatory = { room: 'observatory', x: q.x, y: q.y, h: q.h, stand: tSnap(R.observatory, [q.x - 190, q.y + 25]) }; }
+  if (R.observatory && R.observatory.places && R.observatory.places.chief) { const q = R.observatory.places.chief; TCHIEF.observatory = { room: 'observatory', x: q.x, y: q.y, h: q.h, stand: tSnap(R.observatory, [q.x + 150, q.y + 50]) }; }      /* [v118] seated by the telescope: her left is the telescope's platform, so the cadet stands on her right */
   Object.keys(TTHINGS).forEach(k => { const t = TTHINGS[k], room = R[t.room]; if (room) t.stand = tSnap(room, t.stand); });
   const area = b => (b[2] - b[0]) * (b[3] - b[1]); TROOMS.forEach(id => { const room = R[id]; if (room) room.spots = room.spots.map((sp, i) => [sp, i]).sort((x, y) => area(x[0].box) - area(y[0].box) || x[1] - y[1]).map(x => x[0]); });      /* a small thing on a wall inside a doorway's box (a thermometer, a switch) is tapped before the doorway */ }
 /* [v114] what the game draws on the rooms: the welcome crate (painted rooms thread's place, no cut-out), each thermometer's SAFE sign
