@@ -9,7 +9,7 @@ Run:  python3 checks/standards_tracker_build.py      (standard library only)
 Then: python3 checks/standards_tracker_check.py      (every row against the game)
 
 Where the rows come from: the game file itself (version 108, the class link), read on
-29 November 2026; brought to version 110 the same day (110 changed two labels only), to version 112 on 30 November, and to version 118 on 1 December, plus the Algora test page and the design notes for planned work.
+29 November 2026; brought to version 110 the same day (110 changed two labels only), to version 112 on 30 November, to version 118 on 1 December, and to version 120.1 later that day, plus the Algora test page and the design notes for planned work.
 The AERO codes are this thread's matching [Proposal]. Where the game's own log label
 names other codes, the note column says so.
 """
@@ -35,7 +35,7 @@ def r(id, place, galaxy, name, does, maths, g3, other, dok, status, own, test, n
                                 own, test, needs, earns, note, "", anchor, file])))
 
 
-L = "live v118"
+L = "live v120.1"
 # ---------------------------------------------------------------- the station
 P = "KIS Station"
 r("ST-1", P + " · Engine Bay", "Station", "Alien Artifacts (Engine Core)",
@@ -272,8 +272,8 @@ r("CH-13", C + " · cave", "Metrica", "The gear door",
   "Big wheel a × k teeth, small wheel a teeth: how many turns?", "Division as an unknown factor (to 72 ÷ 9).",
   "3.OA.6, 3.OA.4", "", 2, L, "yes (seeded)", "lantern_chain_test.js", "the tide", "epic card", "cGearsN")
 
-# ---------------------------------------------------------------- Lengthar
-LG = "Planet Lengthar"
+# ---------------------------------------------------------------- Brindaro
+LG = "Planet Brindaro (was Lengthar)"
 r("LE-1", LG + " · Landing Strip", "Metrica", "Worked example: measure a peg", "Watches a peg measured in three steps.",
   "Read a centimetre ruler.", "3.MD.4", "", 1, L, "yes", "lengthar_test.js", "none", "opens the rest", "lExample")
 r("LE-2", LG + " · Workshop", "Metrica", "The measuring rod", "Taps ½, ¼, ¾, 2/4 and 4/4 on a 1-metre rod; which is longer, ¼ or ¾?",
@@ -336,6 +336,7 @@ r("XY-12", X + " · the camp", "Metrica", "Sorting the offcuts",
   "Version 112 (Marc's decision 2a). All of 3.G.1, including drawing an example that is in no group. A wrong sort is told by a count, never by which piece.")
 
 # ---------------------------------------------------------------- Stardust
+# Stardust on Tally Station, versions 119 and 120: added after the first rows (see below)
 # ---------------------------------------------------------------- Stardust on Tally Station (versions 113 to 118)
 T, TS_ = "Operation Stardust on Tally Station", "tally_jobs_check.py (20,000 seeds); tally_jobs_test.js"
 for ch, nm, m in [(1, "Chapter 1: tally marks", "Read and make tally marks in fives."),
@@ -391,6 +392,31 @@ r("TA-14", T + " · Greenhouse and Water Room", "Databa", "J14: The plants (side
   "3.MD.2, 3.OA.8", "", 2, L, "yes (seeded)", "stardust_quest_check.py; tally_jobs_test.js", "none", "— (no card)", "tjJ14Win",
   "Version 116. The six-room ship's numbers.")
 
+r("TA-H5", T + " · the Station Handbook", "Databa", "Handbook Chapter 5: reading a line graph",
+  "A worked page (the Galley oven's heat, hour by hour), then its own check.", "Read a line graph (a stretch).", "",
+  "line graphs: above Grade 3", 1, L, "yes", "tally_jobs_test.js", "the food packed (J9)", "a stamp (no card)", "Chapter 5. Reading a line graph",
+  "Version 119. Before J10.")
+r("TA-10", T + " · Greenhouse", "Databa", "J10: The grow-light",
+  "Reads the light's line graph over a day: when it went on and off, and how many hours, across noon; sets the seed tray's timer.",
+  "Read a line graph; hours from morning to evening (on 5 to 8 am, off 5 to 9 pm: 9 to 16 hours).", "3.MD.1", "line graphs: above Grade 3",
+  2, L, "yes (seeded)", "tally_jobs_check.py; tally_jobs_test.js", "Handbook chapter 5", "— (no card)", "tjJ10Win", "Version 119. Not needed for launch.")
+r("TA-11", T + " · Greenhouse", "Databa", "J11: The seedlings",
+  "After the bean-pod line plot: measures each seedling to the half centimetre, makes a line plot, says how many are at least T.",
+  "Measure 4 to 9½ cm to the nearest ½ cm; a line plot; 'at least' (3 to 6, one exactly T).", "3.MD.4", "", 3, L, "yes (seeded)",
+  "tally_jobs_check.py; tally_jobs_test.js", "the food packed (J9)", "— (no card)", "tjJ11Win",
+  "Version 119. A second place for 3.MD.4 besides Brindaro. 'At least' can be read two ways by a child; the game counts one exactly T.")
+r("TA-13", T + " · Listening Room", "Databa", "J13: The map in the beeps",
+  "After the old printout: finds the pattern in the dots and plots the last two on a grid; it points to Planet Nourish.",
+  "A pattern; points on a grid (across, up).", "3.OA.9 (part)", "5.G.1 (above, a stretch)", 2, L, "yes (seeded)",
+  "tally_jobs_test.js", "the power back", "card", "tjJ13Win", "Version 120.")
+r("TA-15", T + " · Common Room", "Databa", "J15: The crew's scoreboard",
+  "Reads the crew's picture graph of their card games (one star = several wins): who won more, and by how many; then the Chief's card game.",
+  "A picture graph with a key; how many more.", "3.MD.3", "", 2, L, "yes (seeded)", "tally_jobs_test.js",
+  "Handbook chapter 2; the crew's cards at the table", "— (the Chief's game; the first is free)", "tjJ15Win", "Version 120.")
+r("TA-R", T + " · Ravi's recorder", "Databa", "Ravi's recording (the birthday hunt's end)",
+  "Tallies the bursts of the recorded signal, then draws the bars; the bars draw a stranded ship and a waving figure.",
+  "A tally, then a bar graph (8 bars).", "3.MD.3", "", 2, L, "yes (seeded)", "tally_jobs_test.js",
+  "the birthday hunt (secrets)", "— (no card; the epic card is Marc's)", "tjRaviStart", "Version 120. The end of a secret trail.")
 SD = "Operation Stardust (the six-room mission ship, retired)"
 r("SD-1", SD + " · five rooms", "Databa", "Thermometers", "Reads each thermometer; writes it on the clipboard.",
   "Read a scale 0 to 40, a tick every degree.", "", "2.MD.6 (below: a number-line scale)", 1, L, "yes",
@@ -546,7 +572,7 @@ def write():
 
 
 # ---------------------------------------------------------------- version 113: Tally Station replaces the six-room ship
-BUILT_ON_TALLY = {"J2", "J3", "J5", "J6", "J7", "J9"}
+BUILT_ON_TALLY = {"J1", "J2", "J3", "J5", "J6", "J7", "J9", "J10", "J11", "J13", "J15"}
 ROWS[:] = [x for x in ROWS if not (x["id"].startswith("SD-J") and x["id"][3:] in BUILT_ON_TALLY)]
 for x in ROWS:
     if x["id"] == "SD-J1":
@@ -607,7 +633,7 @@ HEAD = ["#", "Task", "What the child does", "The maths", "AERO Grade 3", "Below 
 TITLES = ["1. The KIS Station (15 tasks, a secret, the battle)", "2. The asteroid belt (14 levels)",
           "3. Quick practice on the planets", "4. Planet Voltara (Galaxy Numerix)",
           "5. Galactic Trade and the 20 small worlds (Galaxy Numerix)", "6. Planet Chronosia (Galaxy Metrica)",
-          "7. Planet Lengthar (Galaxy Metrica)", "8. Planet Xylophora (Galaxy Metrica)",
+          "7. Planet Brindaro (was Lengthar) (Galaxy Metrica)", "8. Planet Xylophora (Galaxy Metrica)",
           "9. Operation Stardust (Galaxy Databa)",
           "10. Algora, the big world (Galaxy Patternox): a test page, not on the class link",
           "11. Planned: designed, not built", "12. Retired: no longer reachable"]
