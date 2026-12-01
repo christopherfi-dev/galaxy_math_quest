@@ -175,6 +175,7 @@ room('food', 'R14', 'Food Storage', True, True,
 # B and C layers [Proposal; the contents are the story's]: chalk tally marks on the Engine Room wall (seen only lit), glow stars on
 # the Living Quarters ceiling (seen only dark; they shine through the A1 darkness)
 EXTRA = {
+  'galley': "alt: { flag: 'cupTaken', dark: 'r10_dark_nomug', lit: 'r10_lit_nomug' },   // once the mug on the table is taken: the table without it (checks/rooms_take_out.py)",
   'engine': "onlyLit: 'tally', tally: { x: 520, y: 275, s: 1.15, groups: 6 },   // B: chalk tally marks (a placeholder count: the story's)",
   # dark patches [the builder's ask]: soft darkness the lights never reach (the three dark gaps). id = the spot it hides; a = how dark;
   # z = its depth (things standing further forward than z are drawn over it); near = it fades as the cadet comes within that distance

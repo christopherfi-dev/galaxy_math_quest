@@ -65,11 +65,8 @@ The plan is the main thread's: `proposals/GMQ_Interaction_And_Shared_World_v1_20
 
 ## 3. Not right yet (said plainly)
 
-- **The space suit and the cup are painted into their rooms.**
-  - After "take suit", the suit still shows on its hook in the Entry Hall picture.
-  - After "take cup", a mug still shows on the Galley table: the room picture has a painted mug under the cup cut-out.
-  - Checked by pictures before and after taking every loose thing; the other five disappear correctly.
-  - I asked the painted rooms thread (1 December) for the Galley without the painted mug, and for the Entry Hall without the suit plus the suit as a cut-out.
+- **Fixed with the painted rooms thread (its cd6c26d, synced):** the cup and the suit were painted into their rooms as well as being things. After "take cup", a mug still showed on the Galley table; after "take suit", the suit still hung on its hook. Now the Galley swaps to a table without the mug, and the Entry Hall to an empty hook (the piece's `alt` pictures, flags `cupTaken` and `suitTaken`). Checked in pictures before and after taking every loose thing: all seven leave the picture.
+- **More painted things a child may try to take**, found by the painted rooms thread: the slippers (Living Quarters), the pill bottles and tray (Sick Bay), the tins on the high shelf (Galley), the playing cards and the small potted plant (Common Room), the green box (Control Room). They are not things yet: typed, they get "You don't see..." and what you could take. Each needs a cut-out and a picture without it [Proposal: one small job each, if Marc wants them].
 - **Other worlds' things** (the station's key card, Voltara's things) can't be left on Tally Station yet; only Tally Station's things and Xylophora leaves can [Proposal: a quest item left behind on another world could block a quest].
 - **Tapping a thing in the picture still looks at it** (as before). The new verb chips work with the HERE words: tap "sit", then "bench" (checked).
 
