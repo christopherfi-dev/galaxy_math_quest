@@ -43,7 +43,7 @@ Every item below was missed at least once. Find the faults yourself; Marc should
 
 **Before you build**
 - What is the story reason for this task, and is the child told it before the maths starts?
-- Is the maths inside the story, never the story itself? The child does it because they want to finish the quest, not because they are told "now you are measuring". No opening or task tells the child what maths the place is about ("this planet measures"); the names can stay (Marc kept "Lengthar", 1 December). No locked screens of reading before the child can look around. [Marc, 2026-12-01: "the math is embedded within the story and it's there for a reason... the Student should be doing these things because they want to complete the quests... the math is natural... a natural thing that they just do."]
+- Is the maths inside the story, never the story itself? The child does it because they want to finish the quest, not because they are told "now you are measuring". No opening or task tells the child what maths the place is about ("this planet measures"). (Lengthar was renamed Brindaro on 1 December: Marc wanted a fresh alien name, starting with a letter no other planet uses.) No locked screens of reading before the child can look around. [Marc, 2026-12-01: "the math is embedded within the story and it's there for a reason... the Student should be doing these things because they want to complete the quests... the math is natural... a natural thing that they just do."]
 - Can the child take, use and leave the things they see? [Marc, 2026-12-01: "you want to take everything."]
 - What does the child look at? It fills the picture. The desk holds only words, boxes and buttons.
 - What does the child make or decide? Does it take time, as Marc's offline tasks did?

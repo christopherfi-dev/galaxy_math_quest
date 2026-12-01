@@ -1,5 +1,7 @@
 # Planet Lengthar, version 3: the broken bridge
 
+> **Renamed, 1 December [Source: Marc]:** the planet is now **Brindaro** ("a random alien name... a new letter that we haven't done"). Read "Lengthar" below as Brindaro. Decision 1 in §8 is settled. Version 120.1 also removed the three locked arrival screens; the rest of this note still waits for Marc.
+
 **Date:** 1 December 2026. **For:** Marc, through the main thread. **From:** the Lengthar story thread.
 **Nothing in this note is built.** It is words and a plan. The main thread reviews it, you decide, and a builder builds.
 Everything is **[Proposal]** unless it says **[Source]**, **[Built]** or **[Conflict]**.

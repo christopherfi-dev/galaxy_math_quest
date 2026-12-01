@@ -38,7 +38,7 @@
 
 | What | State |
 |---|---|
-| **Class link and preview** | **Class link: version 118.1** (118 plus J9's health list explained; a class hotfix). **Preview: version 120** (119 the Greenhouse and 120 the end of Stardust, reviewed; every job on Tally Station built). Waiting for Marc's "push 119" or "push 120". Main thread since 1 December: `session_0175gYCXEKhgQk3VUTHq5fc4`, branch `claude/nice-keller-lr30jo`. |
+| **Class link and preview** | **Version 120.1** on both (since 1 December: 119 the Greenhouse, 120 the end of Stardust, Lengthar renamed Brindaro with no locked arrival screens). Pushed by the main thread `session_0175gYCXEKhgQk3VUTHq5fc4`, branch `claude/nice-keller-lr30jo`, on Marc's "push the most updated versions". |
 | **The class** | Marc's class of **16 children plays the class link live, in class, as a beta** ("They know it's beta. That's how I get feedback."). He sends photos of faults from class. Treat each one fast. |
 | **Pages branch** | GitHub Pages serves `claude/trusting-edison-vl78nc`. Every thread pushes notes there (merge first). Only you push `docs/index.html` and `docs/next/index.html`. |
 | **Marc's server** | The test folder at his site's `/gmq-test/` has **server 0.4.1 with game 114** (zip at commit 6f84513, sha256 `f7c8841d…`). This is if he followed `proposals/GMQ_Class_Battles_Guide_2026-12-01.md`; he did not confirm he upgraded. **Children battle each other there** (practice battles; friendly battles after the 15 station tasks done on the server). The class link has computer battles only. **His server address is NOT in this repository on purpose.** |
