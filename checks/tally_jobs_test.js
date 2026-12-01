@@ -17,6 +17,7 @@
 const { chromium } = require('playwright'); const path = require('path');
 const CHECK = 442324411;      // the same number is printed by checks/tally_jobs_check.py
 const CHECK3 = 225931652;     // J7 and J9 (versions 116, 117): checks/tally_jobs_check.py's "check number 3"
+const CHECK4 = 69771696;      // J10 and J11 (version 118): checks/tally_jobs_check.py's "check number 4"
 const CHECK2 = 481399180;     // J5 and J6 (version 115a): checks/tally_jobs_check.py's "check number 2"
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2];
 const bad = [], want = (l, ok, x) => { if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 220) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 220) : '')); } };
@@ -34,6 +35,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.goto(FILE); await sleep(700);
     if (name === 'ipad') want('numbers: the game\'s J2 and J3 rule gives the Python check\'s number', await p.evaluate(() => tCheckNumber()) === CHECK, await p.evaluate(() => tCheckNumber()));
     if (name === 'ipad') want('numbers: the game\'s J5 and J6 rule gives the Python check\'s second number', await p.evaluate(() => tCheckNumber2()) === CHECK2, await p.evaluate(() => tCheckNumber2()));
+    if (name === 'ipad') want('numbers: the game\'s J10 and J11 rule gives the Python check\'s fourth number', await p.evaluate(() => tCheckNumber4()) === CHECK4, await p.evaluate(() => tCheckNumber4()));
     if (name === 'ipad') want('numbers: the game\'s J7 rule gives the Python check\'s third number', await p.evaluate(() => tCheckNumber3()) === CHECK3, await p.evaluate(() => tCheckNumber3()));
     if (name === 'ipad') want('numbers: every cadet\'s five thermometers fit the chart and the thermometer (0 to 36), on 20,000 seeds', await p.evaluate(() => { for (let k = 1; k <= 20000; k++) { const v = sNums(k); if (v.temp.some(t => t < 0 || t > TJTOP || t % 2)) return false; } return true; }));
     await p.click(`#cadpick [data-cad="${cad}"]`); await sleep(300);
@@ -326,11 +328,50 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(T => { $('tjp1').value = String(T[1]); $('tjp2').value = String(T[2]); $('tjgo').click(); }, T); await sleep(200);
     want(`${name}: J12: every tank full: "Fuel is go", and a card`, await p.evaluate(() => TJ().done.j12) && await p.evaluate(() => S.cards.length) === cards12 + 1 && /Fuel is go/.test(await p.evaluate(() => lines[lines.length - 1].text)));
     await readAll();
-    want(`${name}: the Mission panel shows ten jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 10 && /Station Pass: ★/.test(h); }), await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')));
+    // ---- version 118: the Greenhouse jobs, asked when the food is packed
+    want(`${name}: once the food is packed, the Chief asks for the grow-light and the seedlings`, await p.evaluate(() => TJ().asked1011));
+    const tapSvg = sel => p.evaluate(sel => document.querySelector('#tjob ' + sel).dispatchEvent(new MouseEvent('click', { bubbles: true })), sel);
+    await p.evaluate(() => { TS().room = 'greenhouse'; tSpot('bed1'); }); await sleep(200);
+    want(`${name}: J10: the Handbook's chapter 5 first: the oven's heat, a line graph, read aloud only on a tap`, /Chapter 5\. Reading a line graph/.test(await p.evaluate(() => $('tjob').innerText)) && /the oven baked for 3 hours/.test(await desk()));
+    await click('tjgo'); await click('tjyes'); const ch5 = await p.evaluate(() => $('tjob').innerText);
+    await p.evaluate(() => { $('tjn').value = '99'; $('tjok').click(); }); await sleep(150);
+    want(`${name}: chapter 5's check: a wrong answer shows where the line is flat at the top, then a new graph`, /The line is flat at the top from \d+ o'clock to \d+ o'clock\. From \d+ to \d+ is \d+ hours?\. Here is a new one\./.test(await desk()), await desk());
+    await click('tjstop'); await sleep(150);
+    const V10 = await p.evaluate(() => tjNums4());
+    want(`${name}: J10: the grow-light's day fills the picture; every label at least 12 px`, /The grow-light on a good day/.test(await p.evaluate(() => $('tjob').innerText)) && await minText() >= 12, await minText());
+    want(`${name}: J10: the light switches straight on and straight off (no slope across an hour)`, await p.evaluate(v => { const pts = $('tjob').querySelector('polyline').getAttribute('points').split(' ').map(q => q.split(',').map(Number)); return pts.length === 6 && pts[1][0] === pts[2][0] && pts[3][0] === pts[4][0]; }, V10));
+    await p.evaluate(n => { $('tjn').value = String(n - 2); $('tjok').click(); }, V10.hours); await sleep(150);
+    want(`${name}: J10: too few hours: the seedlings are pale by morning, "Too little light."`, /seedlings are pale\. Chief Nok: "Too little light\."/.test(await msg()), await msg());
+    await p.evaluate(n => { $('tjn').value = String(n + 3); $('tjok').click(); }, V10.hours); await sleep(150);
+    want(`${name}: J10: too many: "Plants need their dark too."`, /Plants need their dark too/.test(await msg()), await msg());
+    await p.evaluate(n => { $('tjn').value = String(n); $('tjok').click(); }, V10.hours); await sleep(200);
+    want(`${name}: J10: right: the timer is set, on at the morning hour and off at the evening hour; no card`, await p.evaluate(() => TJ().done.j10) && new RegExp(`${V10.hours} hours a day`).test(await p.evaluate(() => lines[lines.length - 1].text)));
+    await readAll();
+    // J11
+    await p.evaluate(() => { TS().room = 'greenhouse'; tSpot('bed2'); }); await sleep(200);
+    want(`${name}: J11: last season's bean pods first, worked ("at least" counts the ones exactly at the line)`, /That is 4 pods/.test(await desk()));
+    await click('tjgo'); if (name === 'ipad') await shot('19_j11');
+    want(`${name}: J11: the seedling, its ruler and the line plot fill the picture; every label at least 12 px`, await p.evaluate(() => !!$('tjob').querySelector('[data-t="v0"]')) && await minText() >= 12, await minText());
+    for (let k = 0; k < 8; k++) { await tapSvg(`[data-t="s${k}"]`); await sleep(80); const val = k === 2 ? V10.h[k] + 0.5 > 10 ? V10.h[k] - 0.5 : V10.h[k] + 0.5 : V10.h[k]; await tapSvg(`[data-t="v${(val - 4) * 2}"]`); await sleep(80); }
+    await click('tjdone'); want(`${name}: J11: one X half a centimetre off: "1 of the 8 X's is not at its seedling's height"`, /1 of the 8 X's is not at its seedling's height/.test(await msg()), await msg());
+    await click('tjleave'); await p.reload(); await sleep(1500); await readAll();
+    await p.evaluate(() => { TS().room = 'greenhouse'; tSpot('bed2'); }); await sleep(200);
+    want(`${name}: J11: after leaving and a reload, the line plot is kept`, await p.evaluate(h => TJ().j11.x.filter((x, k) => x === h[k]).length === 7, V10.h));
+    await tapSvg('[data-t="s2"]'); await sleep(80); await tapSvg(`[data-t="v${(V10.h[2] - 4) * 2}"]`); await sleep(80); await click('tjdone');
+    want(`${name}: J11: then the question, with "at least"`, new RegExp('How many are at least ' + (V10.T % 1 ? Math.floor(V10.T) + ' and a half' : V10.T) + ' centimetres').test(await desk()));
+    const more = V10.h.filter(x => x > V10.T).length;
+    await p.evaluate(n => { $('tjn').value = String(n); $('tjok').click(); }, more); await sleep(150);
+    want(`${name}: J11: counting only the taller ones: "A seedling exactly ... tall counts too"`, /counts too/.test(await msg()), await msg());
+    await p.evaluate(n => { $('tjn').value = String(n + 1); $('tjok').click(); }, V10.n); await sleep(150);
+    want(`${name}: J11: too many: a short one would wilt`, /wilt on the shelf/.test(await msg()));
+    await p.evaluate(n => { $('tjn').value = String(n); $('tjok').click(); }, V10.n); await sleep(200);
+    want(`${name}: J11: right: the tall ones go aboard; no card`, await p.evaluate(() => TJ().done.j11) && /seed tray/.test(await p.evaluate(() => lines[lines.length - 1].text)));
+    await readAll();
+    want(`${name}: the Mission panel shows twelve jobs done and the stamp`, await p.evaluate(() => { const h = tMissionHtml(); return (h.match(/✓/g) || []).length === 12 && /Station Pass: ★/.test(h); }), await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')));
     want(`${name}: in the whole play-through, the game spoke only when the child tapped Read to me`, await p.evaluate(() => window.__spoke <= window.__readTaps), await p.evaluate(() => window.__spoke + ' spoken, ' + window.__readTaps + ' taps'));
     want(`${name}: no page errors`, !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
   await b.close();
-  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, parts 2, 2b, 3a and 3b (the Handbook chapters 1 to 4; J2 to J9, J12 and J14; the power): every check passed.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
+  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, parts 2, 2b, 3a and 3b (the Handbook chapters 1 to 5; J2 to J12 and J14; the power): every check passed.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();
