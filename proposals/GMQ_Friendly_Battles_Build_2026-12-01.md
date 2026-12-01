@@ -105,6 +105,16 @@ The line numbers below are in version 113 (65dc481), before this change.
   - New `friendly_own_ship_test.js`: the computer battle at three sizes. It checks the fitted ship, the floor line, the Pulsar Phaser at 5 HP, the practice deck staying Standard, and four parts fitted meaning no station ship.
   - `friendly_live_server_test.js`: parts 1 to 7 now run with the flag turned off, part 8 with the default (on), and there are new checks of the ship-name labels.
 
+## 4c. Added 1 December: Chief Nok's game of cards (for the Stardust builder, version 119)
+
+- **The `foe` option** in the battle piece, described in the wiring note §17. A named opponent in the story flies a fixed deck with five Standard parts; the child flies their own cards and fitted ship; nothing is won or lost.
+- **The opponent's name replaces "the enemy"** in a friendly battle and in this game. That covers every label (the top bar, the stage, both order boxes, the banner) and the page's own words (the message line, the tray, "The battle so far"). It was a gap in pick 6: the message line and the stage's order box still said "the enemy". The game's card words and the log sent to the teacher are unchanged.
+- **The Engine upgrade at Stardust's handover:** this needs no change on my side. `GMQCards.record('U-EC', ...)` goes into `S.cards`, and every battle with the child's own cards then makes the Engine Core Level 2, the fitted ship included.
+- **For Marc [Proposals]:**
+  - the Chief plays the practice deck;
+  - the first game is free, and a rematch uses a battle from the count;
+  - (the Stardust builder's pick) a child who already owns `U-EC` gets no second card; the story says it is a spare.
+
 ## 5. Open points for Marc (each a Proposal, with my pick)
 
 1. **When friendly battles open.** My pick: when both children have finished the 15 station tasks (their own ship). Other option: from the first part card or upgrade a child owns. That would be sooner, but early ships are mostly Standard parts and borrowed cards.

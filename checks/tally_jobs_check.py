@@ -16,6 +16,8 @@
 #
 #   J5 (version 115a), the power board: five rooms, five different multiples of 10 from 40 to 100; the safe line is 30;
 #      the launch needs 10 more than the biggest and the third room could free, so only the two biggest rooms are enough.
+#   J7 (version 116), sorting the sealed stores: 8 packs, two of each food group; fresh ones are good until month 1 to 3, long-life
+#      ones until month 6 to 12, so no label falls between the two bins; each bin holds 3 to 5.
 #   J6, the star count: four colours, each 2 to 10 signals and even (a dot for 2), 16 to 28 in all, played in a shuffled order.
 #
 # Run:  python3 checks/tally_jobs_check.py
@@ -105,6 +107,39 @@ def check2(seed):
     if [od.count(i) for i in range(4)] != st: bad.append('J6 order does not match the counts')
     return bad
 
+# J7 (version 116), sorting the sealed stores: [name, group, fresh]. Groups: 0 fruit and vegetables, 1 grains, 2 protein, 3 dairy. The game's TFOOD must match.
+FOOD = [('Fresh carrots', 0, 1), ('Fresh spinach', 0, 1), ('Greenhouse tomatoes', 0, 1), ('Bananas', 0, 1), ('Canned peaches', 0, 0), ('Freeze-dried apple', 0, 0), ('Dried apricots', 0, 0), ('Canned pears', 0, 0),
+        ('Bread', 1, 1), ('Bread rolls', 1, 1), ('Oats', 1, 0), ('Brown rice', 1, 0), ('Crackers', 1, 0), ('Pasta', 1, 0),
+        ('Eggs', 2, 1), ('Fresh chicken', 2, 1), ('Canned tuna', 2, 0), ('Chicken jerky', 2, 0), ('Canned salmon', 2, 0),
+        ('Fresh milk', 3, 1), ('Yogurt', 3, 1), ('Milk powder', 3, 0), ('Hard cheese', 3, 0)]
+
+def nums3(seed):
+    r = wrng(seed * 13 + 7)
+    for _ in range(500):
+        packs = []
+        for g in range(4):
+            pool = [i for i, x in enumerate(FOOD) if x[1] == g]
+            for _ in range(2): packs.append(pool.pop(int(r() * len(pool))))
+        months = [1 + int(r() * 3) if FOOD[i][2] else 6 + int(r() * 7) for i in packs]
+        fresh = sum(1 for i in packs if FOOD[i][2])
+        if 3 <= fresh <= 5:
+            order = list(range(len(packs)))
+            for i in range(len(order) - 1, 0, -1):
+                j = int(r() * (i + 1)); order[i], order[j] = order[j], order[i]
+            return {'packs': [packs[j] for j in order], 'months': [months[j] for j in order]}
+    return None
+
+def check3(seed):
+    v = nums3(seed); bad = []
+    if v is None: return ['J7: no sort found']
+    pk, mo = v['packs'], v['months']
+    if len(pk) != 8 or len(set(pk)) != 8: bad.append('J7: 8 different packs')
+    if [sum(1 for i in pk if FOOD[i][1] == g) for g in range(4)] != [2, 2, 2, 2]: bad.append('J7: two of each group')
+    if any((m < 4) != bool(FOOD[i][2]) for i, m in zip(pk, mo)): bad.append('J7: fresh is month 1 to 3, long-life month 6 to 12')
+    if any(4 <= m <= 5 or m < 1 or m > 12 for m in mo): bad.append('J7: no label between the two bins')
+    if not 3 <= sum(1 for m in mo if m < 4) <= 5: bad.append('J7: each time-bin holds 3 to 5')
+    return bad
+
 def check(seed):
     v = nums(seed); bad = []
     # J2
@@ -152,5 +187,23 @@ if __name__ == '__main__':
     print(f'{N} cadets: J5 and J6 rules hold for every one' if not fails2 else f'{fails2} cadets break a J5 or J6 rule')
     print('check number 2:', h2)
     fails += fails2
+    fails3 = 0; h3 = 0
+    for s in range(1, N + 1):
+        b = check3(s)
+        if b: fails3 += 1; print('seed', s, b) if fails3 < 6 else None
+    for s in range(1, 2001):
+        v = nums3(s); h3 = (h3 * 31 + sum(x * (i + 1) for i, x in enumerate(v['packs'])) + sum(x * (i + 5) for i, x in enumerate(v['months']))) % 1000000007
+    # the two edges of J7's second sort: "Use in the first crate (months 1 to 3)" holds month 3; "Still good at the end of month 6" holds month 6.
+    bin_of = lambda m: 0 if m <= 3 else (1 if m >= 6 else None)      # the game's rule: months < 4 go in the first bin
+    edges = {3: 0, 6: 0}
+    for s in range(1, N + 1):
+        for m in nums3(s)['months']:
+            if m in edges: edges[m] += 1
+            if bin_of(m) is None or bin_of(m) != (0 if m < 4 else 1): fails3 += 1
+    if not edges[3] or not edges[6]: fails3 += 1; print('J7: an edge never appears', edges)
+    print(f'J7 edges seen on {N} cadets: a month-3 label {edges[3]} times (first crate), a month-6 label {edges[6]} times (still good at month 6); no label is month 4 or 5')
+    print(f'{N} cadets: the J7 rule holds for every one' if not fails3 else f'{fails3} cadets break a J7 rule')
+    print('check number 3:', h3)
+    fails += fails3
     print('check number:', h)
     print('RESULT: ' + ('PASS' if not fails else 'FAIL')); sys.exit(1 if fails else 0)

@@ -284,3 +284,25 @@ GMQBattleOwn.receive(answer);                 // the answer as it is
 - The flag is now on by default. `'friendly_ship' => false` turns it off.
 - The game's own-cards battle against the computer passes `ship: batShip()`: the five parts fitted at the station, or nothing until all five are fitted. The piece gives a fitted part at least 5 HP there too [Proposal].
 - In a friendly battle, the classmate's ship is shown by its name, not as "the enemy": in the top bar, on the stage, on their order card, in the winner banner and on the first screen (`foeLabel()`).
+
+---
+
+## 17. Added 1 December: a named opponent in the story (Chief Nok's game of cards)
+
+The Stardust builder asked for this for version 119: at the end of the crew's-game trail, Chief Nok offers a game of cards. The rules are Marc's, unchanged.
+
+**The call:**
+```js
+GMQBattleOwn.open({ over: r => { /* the result, at the end */ } },
+  { cards: S.cards, seed: S.packSeed, ship: batShip(),
+    foe: { name: 'Chief Nok', deck: 'practice', story: 'Chief Nok sets out her old practice deck ...' },
+    back: 'Back to the Chief', again: false }, done);
+```
+- **The child** flies their own cards, their fitted ship (with the 5 HP floor [Proposal]) and their lasting upgrades.
+- **The opponent** flies `deck` with five Standard parts. `deck` is `'practice'` (the 20 cards of the practice deck) or a list of catalogue ids.
+- **The first screen** reads "A game of cards with Chief Nok", then the story's words, then "You fly your own ship with your own cards. Nothing is won or lost." The opponent's cards stay hidden; the screen says only how many there are.
+- **Names, not "the enemy":** in a friendly battle and in this game, every place that would say "the enemy" uses the opponent's name instead. That covers the top bar, the stage, both order boxes, the winner banner, the message line, the tray and "The battle so far". The game's card words, and the log sent to the teacher (`logText`), are unchanged.
+- **The end:** `done(r)` and `host.over(r)` work as for every battle: `r.why` is 'finished' or 'left'; `r.winner` is 0 (the child), 1 (the opponent) or -1; `r.result` is 'won', 'lost' or 'tie'; `r.rounds`; and `r.saved` when the child left half-way.
+- **Left half-way:** the game is kept in its own slot (`gmq_battle_foe_v1`), so it never wipes the own-cards battle. `GMQBattleOwn.inProgress({ foe: 'Chief Nok' })` says whether one is waiting. Opening the same call again goes on with it.
+- **The count:** use your own `done`, not `batGo` or `batDone`. Those count the battle and talk about the Launch Bay. [Proposal] The first game with the Chief is free; a rematch uses a battle from the count (decision 5). This is Marc's call.
+- **Test:** `checks/battle_foe_test.js`, at three sizes.

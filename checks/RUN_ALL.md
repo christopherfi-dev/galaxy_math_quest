@@ -282,3 +282,20 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - PASS: `tally_test.js`, `class_update_test.js` (both forms), `battle_way_test.js`, `lucky_draw_test.js`, `time_wisps_test.js`, `friendly_room_test.js`, `friendly_own_ship_test.js`, `practice_from_start_test.js`, `one_screen_test.js`, `moved_box_test.js`, `tally_rooms_sync.py`.
   - Not run: the full set, an iPad, WebKit.
 - **Version 115, the rooms piece synced to the painted rooms thread's d090588 (1 December):** the piece decodes the same tiny webp. `tally_webp_test.js` now also requires that the piece asks for .webp when webp works and for none (jpg and png only) when it does not. PASS. `tally_jobs_test.js` and `tally_rooms_sync.py` PASS.
+- **Chief Nok's game of cards (1 December, the friendly battles builder, for the Stardust builder's version 119):** new `node checks/battle_foe_test.js [shots]`. It checks the `foe` option at three sizes:
+  - the first screen: the story's words, and "Nothing is won or lost";
+  - the child's own fitted ship, with the 5 HP floor and Level 2;
+  - the Chief's 20 practice cards and Standard parts;
+  - "CHIEF NOK" in the top bar, on the stage and in the message line, never "the enemy";
+  - leaving half-way and coming back, with the own-cards slot untouched;
+  - the end: "CHIEF NOK WINS", and done and over with the result.
+- **Version 116 (1 December, the Stardust builder): J7, J8, J14; then friendly battles 0dcfaad merged (the Chief's card game, for 119).**
+  - `tally_jobs_test.js` now also plays 116 at three sizes:
+    - the Chief's ask; J7 with real taps, a wrong group, a reload, the time sort;
+    - J8's three kinds of wrong answer; J14 too few, too many and right;
+    - check number 3 (282196243).
+  - `tally_jobs_check.py` checks J7 on 20,000 seeds.
+  - `tally_test.js` found a real fault: the Chief's first ask hid her gift buttons, so the cocoa could not be given. Fixed. The crate it checks for "This job comes soon." is now the packing crate (J9).
+  - PASS: `tally_jobs_test.js`, `tally_jobs_check.py`, `tally_test.js`, `class_update_test.js` (both forms), `battle_way_test.js`, `lucky_draw_test.js`, `time_wisps_test.js`, `tally_webp_test.js`, `practice_from_start_test.js`, `one_screen_test.js`, `moved_box_test.js`, `friendly_room_test.js`, `stardust_quest_check.py`, `tally_rooms_sync.py`.
+  - After the merge: `battle_foe_test.js`, `friendly_own_ship_test.js`, `friendly_room_test.js`, `battle_own_test.js` ALL OK; `tally_jobs_test.js` PASS.
+  - Not run: the full set, an iPad, WebKit.
