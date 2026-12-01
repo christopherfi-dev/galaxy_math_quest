@@ -64,7 +64,7 @@ const STATES = [
         if (!tgt) return 'no floor found'; GMQRooms.tapAt(tgt[0], tgt[1]); await new Promise(r => setTimeout(r, 2500)); const s = GMQRooms.state || t; return Math.hypot(s.x - x0, s.y - y0) > 50 ? '' : `the cadet did not move from ${Math.round(x0)},${Math.round(y0)} toward ${tgt}`; });
       if (walked) bad.push(`"${name}": a tap on the floor: ${walked}`);
       await p.evaluate(() => act('hint')); const hint = await p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
-      if (!/^Open jobs: |That's all I need for today/.test(hint)) bad.push(`"${name}": Hint said: ${hint.slice(0, 160)}`);
+      if (!/^Open jobs: |That's all I need for today|Operation Stardust is complete/.test(hint)) bad.push(`"${name}": Hint said: ${hint.slice(0, 160)}`);
       if (job === 'j9') { await p.evaluate(() => { try { tjJ9(); } catch (e) {} }); await p.waitForTimeout(300); const s = await p.evaluate(() => { const s = TJ().j9; return { tries: s.tries, trips: s.trips, n0: s.n[0].join(','), open: !$('tjob').hidden }; }); if (!s.open || s.tries !== 2) bad.push(`"${name}": J9 after the update: ${JSON.stringify(s)}`); }
       const mid = await p.evaluate(() => { save(); return JSON.stringify([TJ().done, TJ().rec, TJ().j9, TS().room]); }); await p.reload(); await p.waitForTimeout(1200);
       for (let k = 0; k < 10 && await p.locator('#cadpick').count(); k++) { await p.click('#cadpick [data-cad="2"]').catch(() => {}); await p.waitForTimeout(300); }

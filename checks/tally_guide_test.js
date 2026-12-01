@@ -40,7 +40,9 @@ const STAGES = [
   ['the gauges noted', 'J.j12 = { notes: [1, 1, 1], full: [0, 0, 0], tries: 0 };', 'j12', 'fuel'],
   ['the tanks full', 'J.done.j12 = true;', 'j10', 'greenhouse'],
   ['the grow-light set', 'J.done.j10 = true;', 'j11', 'greenhouse'],
-  ['every built job done', 'J.done.j11 = true;', 'end', null]];
+  ['the seedlings measured', 'J.done.j11 = true;', 'j13', 'listening'],
+  ['the map plotted', 'J.done.j13 = true;', 'launch', 'hangar'],
+  ['launched: every job on the road done', 'J.done.launch = true;', 'end', null]];
 (async () => {
   const b = await chromium.launch();
   for (const [name, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) {
@@ -85,8 +87,8 @@ const STAGES = [
         if (c.open) { want(`${name}: [${label}] from ${r}: the world shows a cue toward an open job (a blinking thing, or a glowing doorway)`, c.blinks > 0 && (c.here > 0 || !!c.door), JSON.stringify(c));
           want(`${name}: [${label}] from ${r}: following the glowing doorways reaches an open job`, c.reach, JSON.stringify(c)); }
         await p.evaluate(() => act('hint')); const hint = await last(); await p.evaluate(() => act('look')); const look = await last();
-        want(`${name}: [${label}] from ${r}: Hint names every open job's room, and gives no route`, !ROUTE.test(hint) && (c.open ? /^Open jobs: /.test(hint) && c.names.every(n => hint.includes(n)) : /That's all I need for today/.test(hint)), hint);
-        want(`${name}: [${label}] from ${r}: look names the things, the ways out, and the open jobs`, /You see: .*Ways out: .*(Open jobs: |That's all I need)/.test(look) && !ROUTE.test(look.split('Ways out:')[1].split('.').slice(1).join('.')), look); }
+        want(`${name}: [${label}] from ${r}: Hint names every open job's room, and gives no route`, !ROUTE.test(hint) && (c.open ? /^Open jobs: /.test(hint) && c.names.every(n => hint.includes(n)) : /Operation Stardust is complete/.test(hint)), hint);
+        want(`${name}: [${label}] from ${r}: look names the things, the ways out, and the open jobs`, /You see: .*Ways out: .*(Open jobs: |Operation Stardust is complete)/.test(look) && !ROUTE.test(look.split('Ways out:')[1].split('.').slice(1).join('.')), look); }
       // follow the glowing doorways with real taps from far rooms, then tap the job's thing
       if (O.length) { const starts = name === 'ipad' ? ['observatory', 'water'] : [k % 2 ? 'common' : 'sickbay'];
         for (const r0 of starts) { await place(r0); let res = '';
@@ -127,8 +129,8 @@ const STAGES = [
         await p.evaluate(() => { TALLY.lastChange = Date.now() - 900000; tNudge(); }); want(`${name}: and never again for that job`, await last() === nl, await last());
         await p.evaluate(() => { TJ().checked = {}; TALLY.lastChange = Date.now() - 900000; tjOpen('<div>x</div>', '<p>x</p>', 'x'); tNudge(); }); want(`${name}: never during a job`, await last() === nl); await p.evaluate(() => { tjClose(); TJ().checked = { j6: 1, j5: 1 }; save(); }); }
       if (k === STAGES.length - 1) { await place('food'); await tapWait('chief'); const cl = await last();
-        want(`${name}: the end of the built road is said in the story, by the Chief`, /That's all I need for today, Cadet\. Come back tomorrow: Ravi's radio is still beeping, and the Stardust needs to get ready to fly\./.test(cl), cl);
-        const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ')); want(`${name}: and in the Mission list`, /Come back tomorrow: Ravi's radio is still beeping/.test(mh), mh.slice(0, 200)); } }
+        want(`${name}: after the launch, the end is said in the story, by the Chief`, /Operation Stardust is complete: the crew is safe on Planet Nourish\./.test(cl), cl);
+        const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ')); want(`${name}: and in the Mission list`, /Operation Stardust is complete/.test(mh), mh.slice(0, 200)); } }
     // the Chief's picture follows the story (Marc's class: no stick until it is given), and the secret vent is never lit before it is found
     const ch = await p.evaluate(() => { const t = TS(), keep = JSON.stringify(t), out = [], pic = () => { tLight(); const d = [...document.querySelectorAll('#tallyview .spr')].find(d => d._img && /\/c4b?_/.test(d._img.src)); return TTHINGS.chief.img + ':' + (d ? d._img.src.split('/').pop().split('.')[0] : 'none'); };
       t.chief = 'stuck'; out.push(pic()); t.chief = 'free'; t.gave = {}; out.push(pic()); t.gave.stick = true; out.push(pic());
