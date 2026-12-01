@@ -53,10 +53,14 @@ When every built job is done, nothing is left open. The Chief, the Hint and the 
 - **2A.** The question sits in a bright yellow box at the top, the answer box under it, the Maths word below.
 - **3.** A colour's bar is that colour (grey is grey); bars for names share one colour.
 
-## 6. Not done, and why
+## 6. Also in 118
 
-- **The Chief without her stick until it is given.** The C4 sheet is only uncut (`proposals/pictures_stardust_2026-11-28/batch2/C4.webp`). I asked the painted rooms thread (1 December) to cut c4_front/back/left/right and c4_sit. Until they land she shows C4b (with the stick), as in 117. The switch is one line (`TTHINGS.chief.img`).
-- **The painted rooms thread's walk-map fixes** (Galley table and chairs): not landed on its branch yet when I built. They sync with `checks/tally_rooms_sync.py --write` when they do.
+- **The Chief without her stick until it is given** [Marc's class, the photo at the end of 114]. The painted rooms thread cut C4 (44df650). While she is shut in the Observatory she sits on her blankets (c4_sit), as the story says ("A woman sits on a nest of blankets"). Once free, she stands without the stick (c4_front). Only after the child gives the stick does she have it (c4b_front).
+  - The rooms piece makes each cut-out once. The game swaps the Chief's picture in her sprite itself (`tChiefPic`), without changing the piece. [Proposal to the painted rooms thread: a `setThingImg` call in the piece would be cleaner.]
+  - C4 has no ankle bandage. Her words still say her ankle hurts.
+- **The secret vent is never lit** as a way out of the Observatory before the child has found it. (It was never given as a way in.)
+- **No walking on furniture** (Marc's class, 117): the painted rooms thread's 2ec2a93, 44df650 and 5a5e9b0 synced whole: every piece blocked to its feet, fronts for the Galley table, the card table and the ship, stand points moved off furniture.
+- **The food packing (117.1)**: the main thread's J9 block (bac407e) taken in as it stands: every short group named in its month, repack keeps the tally, the Chief's words from the second trip.
 
 ## 7. What could prove this wrong (check these)
 

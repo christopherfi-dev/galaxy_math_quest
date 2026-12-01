@@ -8125,13 +8125,17 @@ function tDrop(k) { const t = TS(); t.pocket = t.pocket.filter(p => p !== k); sa
 const tBuilt = id => !!(TALLY.api && TALLY.api.roomEls[id]);
 const tWho = () => TS().chief === 'free' ? 'food' : 'observatory';
 /* things the game stands on the floor (cut-outs). Where each stands waits on the painted rooms thread's walk maps: until a room is built, its things are not shown. */
-const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1540, y: 805, h: 150, stand: [1420, 850] }, chief: { img: 'c4b_front', room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] } };
-const TCHIEF = { observatory: { room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1190, 660] } };      /* the cadet stands beside her, not in front (main thread's review) */
+const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1540, y: 805, h: 150, stand: [1420, 850] }, chief: { img: 'c4_sit', room: 'observatory', x: 1390, y: 690, h: 270, stand: [1250, 770] } };
+/* the rooms piece makes each cut-out once; when the Chief's picture changes (sitting, standing, with the stick), the game swaps it in her sprite */
+function tChiefPic() { if (!TALLY.api) return; const want = TTHINGS.chief.img; document.querySelectorAll('#tallyview .spr').forEach(d => { const im = d._img; if (!im || !im.src || !/\/c4b?_(front|sit|back|left|right)\.(webp|png)/.test(im.src)) return;
+  const src = im.src.replace(/c4b?_(front|sit|back|left|right)(\.(webp|png))/, want + '$2'); if (im.src !== src) { im.src = src; d._ratio = TRATIO[want] || d._ratio; } }); }
+const tChiefImg = t => t.chief !== 'free' ? 'c4_sit' : t.gave && t.gave.stick ? 'c4b_front' : 'c4_front';      /* [v118, Marc's class] no stick until it is given; sitting on her blankets while shut in */
+const TCHIEF = { observatory: { room: 'observatory', x: 1390, y: 690, h: 270, stand: [1250, 770] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1190, 660] } };      /* the cadet stands beside her, not in front (main thread's review) */
 const TPLACE_SKIP = { welcomeCrate: true, handbook: true, stores: true };      /* no cut-out fits the welcome crate: the game draws it (tFaces) */
 /* when a placed cut-out shows: hidden ones are secrets until found, or things taken */
 const TPLACE_SHOW = { ravisBunk: () => false, wallPanel: () => false, floorHatch: () => false, present2: () => false, present3: () => false, birthdayCard: () => false, recorder: () => false, beeper: t => !!t.found.nook,      /* the birthday hunt's things go into the pocket when found; the beeper stays by the open hatch */
   underBed: t => !t.found.notebook, emptyBed: t => !!t.planted, chiefLocker: t => !t.gave.locker, underBunk: t => !!t.found.tin, tinShelf: () => false, behindCrates: () => false, cupboard: t => !t.taken.firstaid, diary: () => true };
-const TRATIO = { c4b_front: 248 / 601, robot: 292 / 300, c3_peas: 230 / 283, c3_spare_parts: 256 / 268, c3_padlock: 177 / 260, c3_mug: 242 / 218, c3_clipboard: 242 / 288, c3_seed_packet: 201 / 262, c3_watering_can: 313 / 263,
+const TRATIO = { c4b_front: 248 / 601, c4_front: .4083, c4_back: .4241, c4_left: .3875, c4_right: .3875, c4_sit: .7394, robot: 292 / 300, c3_peas: 230 / 283, c3_spare_parts: 256 / 268, c3_padlock: 177 / 260, c3_mug: 242 / 218, c3_clipboard: 242 / 288, c3_seed_packet: 201 / 262, c3_watering_can: 313 / 263,
   c3b_notebook: 589 / 577, c3b_cocoa: 448 / 538, c6_sticky: 600 / 547, tin: 260 / 246, c5_dry_corn: 280 / 600, c5_dry_b: 332 / 456, c5_dry_a: 337 / 489, c5_sprout: 194 / 169, c3b_firstaid: 595 / 568, c3b_stick: 600 / 537 };
 const TALLY = { api: null, on: false, busy: false };
 /* [v115a] can this browser show webp? Decode a tiny picture, as Safari answers no to canvas.toDataURL('image/webp') even when it shows webp
@@ -8261,7 +8265,7 @@ function tChief() { const t = TS();
   const B = tHas('firstaid') ? [['Give her the first-aid kit', () => { tDrop('firstaid'); t.chief = t.power ? 'free' : 'bandaged'; save(); tSay(t.power ? 'She wraps her ankle. "Much better. The door is open now. I\'ll go down to Food Storage and get the Stardust\'s crates ready. Come and find me there."' : 'She wraps her ankle. "Much better. But that door is still sealed, and I don\'t fit through the vent like you do. Get the power back, Cadet."'); if (t.chief === 'free') TALLY.api.refresh(); }, 1]] : [];
   if (t.chief === 'bandaged' && t.power) { t.chief = 'free'; save(); tLight(); TALLY.api.refresh(); return tSay('Chief Nok: "The door is open! Thank you, Cadet. I\'ll go down to Food Storage and get the Stardust\'s crates ready."'); }
   tSay(t.chief === 'bandaged' ? 'Chief Nok: "My ankle is better. But I can\'t get out until the power is back."' : 'A woman sits on a nest of blankets, by the telescope. "A cadet! Oh, thank goodness. I\'m Nok, the Supply Chief. The door shut me in two days ago, when the power failed. And I twisted my ankle on the ladder. The first-aid kit is in the Sick Bay. The others flew off in the shuttle six days ago, after a strange signal. Then the shuttle went quiet."', B); }
-function tChiefGift(k) { const t = TS(); tDrop(k); t.gave[k] = true; save();
+function tChiefGift(k) { const t = TS(); tDrop(k); t.gave[k] = true; save(); if (k === 'stick') { tLight(); TALLY.api.refresh(); }
   tSay({ cocoa: 'Chief Nok: "Cocoa! I\'ve eaten dried peas for two days." She makes two cups. "Before the supply ship stopped coming, its pilot said something kept pulling at it. I think it\'s the same pull that took the shuttle."',
     presents: 'She opens them: new pencils. She puts one behind each ear. Then she goes quiet. "They made me a birthday hunt." A long breath. "Then let\'s go and get them."',
     badge: 'She pins the badge on your suit. "Honorary crew of Tally Station." Your picture goes up beside the crew\'s photo in the Entry Hall.',
@@ -8281,8 +8285,8 @@ function tBtns(btns) { const T = $('toy');
 const tEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /* ---- light: the main power, and the two room switches (Living Quarters, Hangar). Glow paint shows only after the main lights have charged it. */
-function tLightPre() { const t0 = TS(); Object.assign(TTHINGS.chief, TCHIEF[t0.chief === 'free' ? 'food' : 'observatory']); Object.keys(TPLACE_SHOW).forEach(k => { if (TTHINGS[k]) t0.taken[k] = !TPLACE_SHOW[k](t0); }); t0.doorsOpen = !!t0.power; t0.showC = !!t0.charged; }
-function tLight() { const t0 = TS(); Object.assign(TTHINGS.chief, TCHIEF[t0.chief === 'free' ? 'food' : 'observatory']); Object.keys(TPLACE_SHOW).forEach(k => { if (TTHINGS[k]) t0.taken[k] = !TPLACE_SHOW[k](t0); }); const t = TS(), want = !!t.power && !t.off[t.room]; if (want) t.charged = true; t.showC = !!t.charged; if (t.lit !== want) t.lit = want; t.doorsOpen = !!t.power; save(); { const st = document.querySelector('#tallyview .rm-stage'); if (st) { st.classList.toggle('noC', !t.showC); st.classList.toggle('noB', !t.showB); } } if (TALLY.api) { tDress(); tFaces(); TALLY.api.applyLight(); } }
+function tLightPre() { const t0 = TS(); Object.assign(TTHINGS.chief, TCHIEF[t0.chief === 'free' ? 'food' : 'observatory'], { img: tChiefImg(t0) }); Object.keys(TPLACE_SHOW).forEach(k => { if (TTHINGS[k]) t0.taken[k] = !TPLACE_SHOW[k](t0); }); t0.doorsOpen = !!t0.power; t0.showC = !!t0.charged; }
+function tLight() { const t0 = TS(); Object.assign(TTHINGS.chief, TCHIEF[t0.chief === 'free' ? 'food' : 'observatory'], { img: tChiefImg(t0) }); tChiefPic(); Object.keys(TPLACE_SHOW).forEach(k => { if (TTHINGS[k]) t0.taken[k] = !TPLACE_SHOW[k](t0); }); const t = TS(), want = !!t.power && !t.off[t.room]; if (want) t.charged = true; t.showC = !!t.charged; if (t.lit !== want) t.lit = want; t.doorsOpen = !!t.power; save(); { const st = document.querySelector('#tallyview .rm-stage'); if (st) { st.classList.toggle('noC', !t.showC); st.classList.toggle('noB', !t.showB); } } if (TALLY.api) { tDress(); tFaces(); TALLY.api.applyLight(); } }
 function tArrive(id, from) { const t = TS(); setTimeout(() => { try { tCues(); } catch (e) {} }, 0); if (from === 'greenhouse' && id === 'observatory') { if (t.seen.indexOf(id) < 0) t.seen.push(id); tLight(); setPlace(); save(); return tSay('You squeeze up through the vine-covered vent. A grown-up would never fit. You climb out into the Observatory.'); } if (t.seen.indexOf(id) < 0) t.seen.push(id); tLight(); setPlace(); save();
   const first = { observatory: 'The Observatory. A glass dome full of stars.', listening: 'The Listening Room. The station\'s ear.', control: 'The Control Room. The station\'s brain. Its screens are dark.', power: 'The Power Room.', greenhouse: 'The Greenhouse. It smells of dry soil.',
     living: 'The Living Quarters. Four bunks.', common: 'The Common Room. A card table, an exercise bike, a big screen.', engine: 'The Engine Room. Warm, and full of pipes.', water: 'The Water Room. Gurgle, gurgle.', galley: 'The Galley. The crew eats here.',
@@ -8903,7 +8907,7 @@ const TDIRW = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up the ladder'
 const tTo = r => (r === 'food' ? '' : 'the ') + TNAME[r];
 function tWay(from, to) { if (!from || !to) return null; if (from === to) return []; const prev = {}, q = [from]; prev[from] = null;
   while (q.length) { const r = q.shift(); if (r === to) break; Object.keys(TBOARD[r] || {}).forEach(d => { const nx = TBOARD[r][d];
-    if (!nx || nx in prev) return; if (TSEALED[r] === nx && !TS().power) return; if (r === 'greenhouse' && nx === 'observatory') return;      /* the vent is a secret: never a way in we give; a child already in the Observatory can go back out through it */
+    if (!nx || nx in prev) return; if (TSEALED[r] === nx && !TS().power) return; if (r === 'greenhouse' && nx === 'observatory') return; if (r === 'observatory' && nx === 'greenhouse' && !(TS().found || {}).vent) return;      /* the vent is a secret: never a way in we give, and never lit before the child has found it; a child who came in through it can go back out */
     prev[nx] = [r, d]; q.push(nx); }); }
   if (!(to in prev)) return null; const path = []; let c = to; while (prev[c]) { path.unshift([prev[c][1], c]); c = prev[c][0]; } return path; }
 const tWayText = path => path.map(([d, r]) => r === 'greenhouse' && d === 'd' && TBOARD.observatory.d === 'greenhouse' ? `back through the vent to ${tTo(r)}` : `${TDIRW[d]} to ${tTo(r)}`).join(', then ');
@@ -9063,7 +9067,7 @@ var GMQRooms = (function () {
         { id: 'book', box: [680,300,820,470], stand: [760,494], face: 'back' },
         { id: 'tempbox', box: [45,620,135,740], stand: [250,880], face: 'left' },
         { id: 'ship', box: [430,460,860,800], stand: [960,700], face: 'left' },
-        { id: 'crate', box: [480,320,640,500], stand: [668,500], face: 'left' }
+        { id: 'crate', box: [480,320,640,500], stand: [668,488], face: 'left' }
       ],
       readout: { x: 79, y: 670, m: [0.27, -0.22, 0.05, 0.33] },   // the small wall screen, measured on the picture
       lamps: [[405,165],[690,115],[1300,115],[1585,165],[55,420],[1935,420]]
@@ -9078,7 +9082,7 @@ var GMQRooms = (function () {
       blocks: [[[690,550],[1310,550],[1325,740],[1245,845],[1000,880],[755,845],[675,740]], [[670,720],[890,720],[890,940],[670,940]], [[1245,550],[1525,550],[1525,695],[1245,695]], [[330,870],[570,870],[570,990],[330,990]]],
       start: { x: 1000, y: 940, face: 'back' },
       furniture: [[730,630,1260,790],[1260,600,1510,685]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
-      places: { chief: { img: 'c4b_front', x: 1460, y: 705, h: 380 }, peas: { img: 'c3_peas', x: 1270, y: 610, h: 58 }, diary: { img: 'c3b_notebook', x: 1570, y: 695, h: 40 } },   // where the cut-outs stand (the builder places them)
+      places: { chief: { img: 'c4_sit', x: 1390, y: 690, h: 270 }, peas: { img: 'c3_peas', x: 1270, y: 610, h: 58 }, diary: { img: 'c3b_notebook', x: 1570, y: 695, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'diary', box: [1530,630,1610,700], stand: [1580,740], face: 'back' },
         { id: 'peas', box: [1240,560,1300,615], stand: [1340,760], face: 'back' },
@@ -9207,7 +9211,7 @@ var GMQRooms = (function () {
         { id: 'hatch', box: [1000,60,1110,440], stand: [1060,490], face: 'back', exit: { to: 'listening', dx: 0, dy: -1, enter: [700,950], walkIn: [960,880] } },
         { id: 'ceiling', box: [200,0,1800,140], stand: [1000,800], face: 'back' },
         { id: 'toGreenhouse', box: [100,230,370,880], stand: [290,860], face: 'left', exit: { to: 'greenhouse', dx: -1, dy: 0, enter: [1720,820], walkIn: [1500,820] } },
-        { id: 'toCommon', box: [1620,230,1880,880], stand: [1720,860], face: 'right', exit: { to: 'common', dx: 1, dy: 0, enter: [300,810], walkIn: [520,810] } },
+        { id: 'toCommon', box: [1620,230,1880,880], stand: [1720,860], face: 'right', exit: { to: 'common', dx: 1, dy: 0, enter: [300,810], walkIn: [360,790] } },
         { id: 'toGalley', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'galley', dx: 0, dy: 1, enter: [990,440], walkIn: [990,570] } }
       ]
     },
@@ -9341,8 +9345,8 @@ var GMQRooms = (function () {
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
         { id: 'bed', box: [200,450,790,760], stand: [840,690], face: 'left' },
-        { id: 'medShelf', box: [615,120,785,320], stand: [700,470], face: 'back' },
-        { id: 'cupboard', box: [540,90,850,370], stand: [700,470], face: 'back' },
+        { id: 'medShelf', box: [615,120,785,320], stand: [830,470], face: 'back' },
+        { id: 'cupboard', box: [540,90,850,370], stand: [830,470], face: 'back' },
         { id: 'heightChart', box: [1180,110,1260,400], stand: [1220,470], face: 'back' },
         { id: 'sink', box: [1250,250,1380,360], stand: [1320,470], face: 'back' },
         { id: 'nook', box: [110,250,350,480], stand: [300,900], face: 'left' },

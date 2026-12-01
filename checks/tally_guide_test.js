@@ -127,6 +127,13 @@ const STAGES = [
       if (k === STAGES.length - 1) { await place('food'); await tapWait('chief'); const cl = await last();
         want(`${name}: the end of the built road is said in the story, by the Chief`, /That's all I need for today, Cadet\. Come back tomorrow: the Greenhouse will need you\./.test(cl), cl);
         const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ')); want(`${name}: and in the Mission list`, /Come back tomorrow: the Greenhouse will need you/.test(mh), mh.slice(0, 200)); } }
+    // the Chief's picture follows the story (Marc's class: no stick until it is given), and the secret vent is never lit before it is found
+    const ch = await p.evaluate(() => { const t = TS(), keep = JSON.stringify(t), out = [], pic = () => { tLight(); const d = [...document.querySelectorAll('#tallyview .spr')].find(d => d._img && /\/c4b?_/.test(d._img.src)); return TTHINGS.chief.img + ':' + (d ? d._img.src.split('/').pop().split('.')[0] : 'none'); };
+      t.chief = 'stuck'; out.push(pic()); t.chief = 'free'; t.gave = {}; out.push(pic()); t.gave.stick = true; out.push(pic());
+      t.power = true; t.found = {}; const v1 = tWay('observatory', 'greenhouse'); t.found.vent = true; const v2 = tWay('observatory', 'greenhouse');
+      Object.assign(S.tally, JSON.parse(keep)); tLight(); return { out, v1: v1 && v1[0][1], v2: v2 && v2[0][1] }; });
+    want(`${name}: the Chief sits on her blankets while shut in, stands without the stick when free, and has the stick only once it is given`, ch.out.join() === 'c4_sit:c4_sit,c4_front:c4_front,c4b_front:c4b_front', ch.out.join());
+    want(`${name}: the secret vent is not a way out we light until the child has found it`, ch.v1 !== 'greenhouse' && ch.v2 === 'greenhouse', JSON.stringify(ch));
     // HERE words, take on everything, tap on everything (iPad only: the words are the same at every size)
     if (name === 'ipad') { const all = await p.evaluate(() => Object.values(TSNAME));
       for (const r of ROOMS) { await place(r); const here = await p.evaluate(() => tHere().map(x => x[1]));

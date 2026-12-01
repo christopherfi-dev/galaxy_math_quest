@@ -198,7 +198,7 @@ var GMQRooms = (function () {
         { id: 'book', box: [680,300,820,470], stand: [760,494], face: 'back' },
         { id: 'tempbox', box: [45,620,135,740], stand: [250,880], face: 'left' },
         { id: 'ship', box: [430,460,860,800], stand: [960,700], face: 'left' },
-        { id: 'crate', box: [480,320,640,500], stand: [668,500], face: 'left' }
+        { id: 'crate', box: [480,320,640,500], stand: [668,488], face: 'left' }
       ],
       readout: { x: 79, y: 670, m: [0.27, -0.22, 0.05, 0.33] },   // the small wall screen, measured on the picture
       lamps: [[405,165],[690,115],[1300,115],[1585,165],[55,420],[1935,420]]
@@ -213,7 +213,7 @@ var GMQRooms = (function () {
       blocks: [[[690,550],[1310,550],[1325,740],[1245,845],[1000,880],[755,845],[675,740]], [[670,720],[890,720],[890,940],[670,940]], [[1245,550],[1525,550],[1525,695],[1245,695]], [[330,870],[570,870],[570,990],[330,990]]],
       start: { x: 1000, y: 940, face: 'back' },
       furniture: [[730,630,1260,790],[1260,600,1510,685]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
-      places: { chief: { img: 'c4b_front', x: 1460, y: 705, h: 380 }, peas: { img: 'c3_peas', x: 1270, y: 610, h: 58 }, diary: { img: 'c3b_notebook', x: 1570, y: 695, h: 40 } },   // where the cut-outs stand (the builder places them)
+      places: { chief: { img: 'c4_sit', x: 1390, y: 690, h: 270 }, peas: { img: 'c3_peas', x: 1270, y: 610, h: 58 }, diary: { img: 'c3b_notebook', x: 1570, y: 695, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'diary', box: [1530,630,1610,700], stand: [1580,740], face: 'back' },
         { id: 'peas', box: [1240,560,1300,615], stand: [1340,760], face: 'back' },
@@ -342,7 +342,7 @@ var GMQRooms = (function () {
         { id: 'hatch', box: [1000,60,1110,440], stand: [1060,490], face: 'back', exit: { to: 'listening', dx: 0, dy: -1, enter: [700,950], walkIn: [960,880] } },
         { id: 'ceiling', box: [200,0,1800,140], stand: [1000,800], face: 'back' },
         { id: 'toGreenhouse', box: [100,230,370,880], stand: [290,860], face: 'left', exit: { to: 'greenhouse', dx: -1, dy: 0, enter: [1720,820], walkIn: [1500,820] } },
-        { id: 'toCommon', box: [1620,230,1880,880], stand: [1720,860], face: 'right', exit: { to: 'common', dx: 1, dy: 0, enter: [300,810], walkIn: [520,810] } },
+        { id: 'toCommon', box: [1620,230,1880,880], stand: [1720,860], face: 'right', exit: { to: 'common', dx: 1, dy: 0, enter: [300,810], walkIn: [360,790] } },
         { id: 'toGalley', box: [700,930,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'galley', dx: 0, dy: 1, enter: [990,440], walkIn: [990,570] } }
       ]
     },
@@ -476,8 +476,8 @@ var GMQRooms = (function () {
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
         { id: 'bed', box: [200,450,790,760], stand: [840,690], face: 'left' },
-        { id: 'medShelf', box: [615,120,785,320], stand: [700,470], face: 'back' },
-        { id: 'cupboard', box: [540,90,850,370], stand: [700,470], face: 'back' },
+        { id: 'medShelf', box: [615,120,785,320], stand: [830,470], face: 'back' },
+        { id: 'cupboard', box: [540,90,850,370], stand: [830,470], face: 'back' },
         { id: 'heightChart', box: [1180,110,1260,400], stand: [1220,470], face: 'back' },
         { id: 'sink', box: [1250,250,1380,360], stand: [1320,470], face: 'back' },
         { id: 'nook', box: [110,250,350,480], stand: [300,900], face: 'left' },
