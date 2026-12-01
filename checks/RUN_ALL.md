@@ -346,3 +346,7 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - **Version 119, the main thread's review (1 December; on the preview link only).**
   - PASS on the final file (75159d42…): `tally_test.js`, `class_update_test.js` (118 → 119), `tally_update_test.js` (118 → 119), `tally_webp_test.js`, `rooms_stardust_walk_test.js`, `tally_jobs_test.js` (three sizes), `tally_wrong_test.js` (18 failure points), `tally_guide_test.js` (three sizes, 21 stages), `parse_check.js`, `tally_jobs_check.py` (check number 4: 69771696), `tally_rooms_sync.py`.
   - Not run: the other rooms tests (119 changed nothing in `docs/rooms`), the battles, friendly, Chronosia and older play tests; an iPad; WebKit.
+- **Version 118.1 (1 December, the main thread): J9's health list explained (class hotfix); the same change in 119 on the preview.**
+  - `tally_jobs_test.js`: the health list check now reads the new words, and that it names the 5 people and the 3 months a crate (still: no crate total worked out for the child).
+  - PASS on 118.1: `tally_jobs_test.js` (three sizes), `class_update_test.js` (118 → 118.1), `tally_update_test.js` (118 → 118.1), `parse_check.js`. PASS on 119 with the change: `tally_jobs_test.js` (three sizes), `tally_update_test.js` (118.1 → 119), `parse_check.js`.
+  - Looked at as pictures: 1180×745, 820×1180, 390×844, 1440×820 (`proposals/pictures_j9_labels_2026-12-01/healthlist_*`). Not run: the rest (only J9's list changed); an iPad.
