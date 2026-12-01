@@ -8125,12 +8125,12 @@ function tDrop(k) { const t = TS(); t.pocket = t.pocket.filter(p => p !== k); sa
 const tBuilt = id => !!(TALLY.api && TALLY.api.roomEls[id]);
 const tWho = () => TS().chief === 'free' ? 'food' : 'observatory';
 /* things the game stands on the floor (cut-outs). Where each stands waits on the painted rooms thread's walk maps: until a room is built, its things are not shown. */
-const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1540, y: 805, h: 150, stand: [1420, 850] }, chief: { img: 'c4_sit', room: 'observatory', x: 1390, y: 690, h: 270, stand: [1250, 770] } };
+const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1540, y: 805, h: 150, stand: [1420, 850] }, chief: { img: 'c4_sit', room: 'observatory', x: 1390, y: 690, h: 270, stand: [1540, 740] } };
 /* the rooms piece makes each cut-out once; when the Chief's picture changes (sitting, standing, with the stick), the game swaps it in her sprite */
 function tChiefPic() { if (!TALLY.api) return; const want = TTHINGS.chief.img; document.querySelectorAll('#tallyview .spr').forEach(d => { const im = d._img; if (!im || !im.src || !/\/c4b?_(front|sit|back|left|right)\.(webp|png)/.test(im.src)) return;
   const src = im.src.replace(/c4b?_(front|sit|back|left|right)(\.(webp|png))/, want + '$2'); if (im.src !== src) { im.src = src; d._ratio = TRATIO[want] || d._ratio; } }); }
 const tChiefImg = t => t.chief !== 'free' ? 'c4_sit' : t.gave && t.gave.stick ? 'c4b_front' : 'c4_front';      /* [v118, Marc's class] no stick until it is given; sitting on her blankets while shut in */
-const TCHIEF = { observatory: { room: 'observatory', x: 1390, y: 690, h: 270, stand: [1250, 770] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1190, 660] } };      /* the cadet stands beside her, not in front (main thread's review) */
+const TCHIEF = { observatory: { room: 'observatory', x: 1390, y: 690, h: 270, stand: [1540, 740] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1190, 660] } };      /* the cadet stands beside her, not in front (main thread's review) */
 const TPLACE_SKIP = { welcomeCrate: true, handbook: true, stores: true };      /* no cut-out fits the welcome crate: the game draws it (tFaces) */
 /* when a placed cut-out shows: hidden ones are secrets until found, or things taken */
 const TPLACE_SHOW = { ravisBunk: () => false, wallPanel: () => false, floorHatch: () => false, present2: () => false, present3: () => false, birthdayCard: () => false, recorder: () => false, beeper: t => !!t.found.nook,      /* the birthday hunt's things go into the pocket when found; the beeper stays by the open hatch */
