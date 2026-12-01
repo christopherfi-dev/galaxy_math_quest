@@ -1,6 +1,6 @@
 // Version 118, the guidance pass (Marc, in class on 114: "I literally don't know where to go right now."; and his revised brief:
 // "I don't want children relying on hints... It must be more clear about where to go").
-// Played as a lost child, at three sizes. For each stage of the built road (18 stages, from the first job to the last built one):
+// Played as a lost child, at three sizes. For each stage of the built road (20 stages, from the first job to the last built one):
 //   from every room, the WORLD shows a cue toward an open job: a blinking thing in view, or one glowing doorway; following the glowing
 //   doorways (worked out hop by hop) always reaches a room with an open job. From far rooms the glowing doorways are FOLLOWED with real
 //   taps, and the job's thing is tapped at the end: it starts the job or answers in the job's own words.
@@ -35,10 +35,12 @@ const STAGES = [
   ['the Chief has asked', 'J.askedC = true;', 'j7', 'food'],
   ['the stores sorted', 'J.done.j7 = true; J.asked9 = J.asked12 = true;', 'j8', 'galley'],
   ['the crew\'s food read', 'J.done.j8 = true;', 'j9', 'food'],
-  ['the food packed', 'J.done.j9 = true;', 'j12', 'fuel'],
+  ['the food packed', 'J.done.j9 = true; J.asked1011 = true;', 'j12', 'fuel'],
   ['the glass tank seen', 'J.seen.glass = true;', 'j12', 'hangar'],
   ['the gauges noted', 'J.j12 = { notes: [1, 1, 1], full: [0, 0, 0], tries: 0 };', 'j12', 'fuel'],
-  ['every built job done', 'J.done.j12 = true;', 'end', null]];
+  ['the tanks full', 'J.done.j12 = true;', 'j10', 'greenhouse'],
+  ['the grow-light set', 'J.done.j10 = true;', 'j11', 'greenhouse'],
+  ['every built job done', 'J.done.j11 = true;', 'end', null]];
 (async () => {
   const b = await chromium.launch();
   for (const [name, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) {
@@ -125,8 +127,8 @@ const STAGES = [
         await p.evaluate(() => { TALLY.lastChange = Date.now() - 900000; tNudge(); }); want(`${name}: and never again for that job`, await last() === nl, await last());
         await p.evaluate(() => { TJ().checked = {}; TALLY.lastChange = Date.now() - 900000; tjOpen('<div>x</div>', '<p>x</p>', 'x'); tNudge(); }); want(`${name}: never during a job`, await last() === nl); await p.evaluate(() => { tjClose(); TJ().checked = { j6: 1, j5: 1 }; save(); }); }
       if (k === STAGES.length - 1) { await place('food'); await tapWait('chief'); const cl = await last();
-        want(`${name}: the end of the built road is said in the story, by the Chief`, /That's all I need for today, Cadet\. Come back tomorrow: the Greenhouse will need you\./.test(cl), cl);
-        const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ')); want(`${name}: and in the Mission list`, /Come back tomorrow: the Greenhouse will need you/.test(mh), mh.slice(0, 200)); } }
+        want(`${name}: the end of the built road is said in the story, by the Chief`, /That's all I need for today, Cadet\. Come back tomorrow: Ravi's radio is still beeping, and the Stardust needs to get ready to fly\./.test(cl), cl);
+        const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ')); want(`${name}: and in the Mission list`, /Come back tomorrow: Ravi's radio is still beeping/.test(mh), mh.slice(0, 200)); } }
     // the Chief's picture follows the story (Marc's class: no stick until it is given), and the secret vent is never lit before it is found
     const ch = await p.evaluate(() => { const t = TS(), keep = JSON.stringify(t), out = [], pic = () => { tLight(); const d = [...document.querySelectorAll('#tallyview .spr')].find(d => d._img && /\/c4b?_/.test(d._img.src)); return TTHINGS.chief.img + ':' + (d ? d._img.src.split('/').pop().split('.')[0] : 'none'); };
       t.chief = 'stuck'; out.push(pic()); t.chief = 'free'; t.gave = {}; out.push(pic()); t.gave.stick = true; out.push(pic());
