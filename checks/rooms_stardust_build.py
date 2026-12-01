@@ -131,7 +131,7 @@ room('galley', 'R10', 'Galley', True, False,
   [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1040,540],[1520,540],[1520,790],[1040,790]]],
   [1000, 850, 'back'],
   [S('cup', [1320,560,1410,630], [1350,830], 'back'), S('table', [1040,500,1520,790], [990,820], 'right'),
-   S('tinShelf', [500,130,630,280], [860,500], 'left'), S('foodChart', [630,150,800,260], [860,520], 'back'),
+   S('tinShelf', [500,130,630,280], [860,500], 'left'), S('foodChart', [632,178,796,292], [860,520], 'back'), S('drinksChart', [1270,95,1430,175], [1230,480], 'right'),
    S('fridge', [1270,140,1440,440], [1230,480], 'right'), S('wallPanel', [1450,330,1560,420], [1500,470], 'back'),
    S('stove', [400,330,560,560], [600,610], 'left'), S('sink', [540,300,800,470], [860,540], 'left'),
    S('toLiving', [850,80,1150,410], [990,440], 'back', ('living', 'toGalley', 0, -1)),
@@ -155,17 +155,18 @@ room('sickbay', 'R13', 'Sick Bay', True, False,
   [[[190,480],[790,480],[790,760],[600,760],[600,810],[200,830]]],
   [1100, 800, 'back'],
   [S('underBed', [300,640,700,760], [840,730], 'left'), S('bed', [200,450,790,760], [840,690], 'left'),
-   S('cupboard', [540,90,850,370], [700,470], 'back'), S('heightChart', [1180,110,1260,400], [1220,470], 'back'),
+   S('medShelf', [615,120,785,320], [700,470], 'back'), S('cupboard', [540,90,850,370], [700,470], 'back'), S('heightChart', [1180,110,1260,400], [1220,470], 'back'),
    S('sink', [1250,250,1380,360], [1320,470], 'back'), S('nook', [110,250,350,480], [300,880], 'left'),
    S('service', [880,120,1100,430], [990,460], 'back', ('water', 'service', 0, -1)),
    S('toFood', [1620,240,1880,880], [1720,870], 'right', ('food', 'toSickbay', 1, 0))])
 
 room('food', 'R14', 'Food Storage', True, True,
   [[470,420],[1530,420],[1640,520],[1860,840],[1900,995],[100,995],[140,860],[360,520]],
-  [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]]],
+  [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]], [[395,645],[555,645],[555,695],[395,695]]],
   [1000, 800, 'back'],
   [S('behindCrates', [1480,420,1560,560], [1520,630], 'back'), S('crate1', [560,340,760,520], [700,580], 'back'),
    S('crate2', [1270,380,1480,600], [1220,660], 'right'), S('clipboard', [1170,270,1225,350], [1180,470], 'back'),
+   S('sortShelf', [1230,180,1430,440], [1180,480], 'right'), S('stores', [390,570,560,695], [630,730], 'left'),
    S('shelf', [580,180,780,420], [870,470], 'left'), S('heaterDial', [112,591,165,690], [260,880], 'left'), S('thermo', [47,575,120,767], [260,880], 'left'),
    S('toSickbay', [100,220,380,860], [290,850], 'left', ('sickbay', 'toFood', -1, 0)),
    S('toGalley', [830,80,1150,420], [990,450], 'back', ('galley', 'toFood', 0, -1)),
@@ -189,6 +190,8 @@ EXTRA = {
 # bottom-left (as BOOK_PAGES), measured on the lit pictures. Food Storage has no sign by its thermometer: a small control box with a
 # tiny screen and knobs (the spot heaterDial); its screen is too small to read, so the range goes in the close-up there.
 FACES = {
+  'food':       {'sortShelf': [[1234,204],[1426,204],[1426,372],[1234,372]]},   # J7: the back-right shelves' upper two shelves (the open crate hides the lowest)
+  'galley':     {'foodChart': [[643,190],[787,190],[787,280],[643,280]], 'drinksChart': [[1276,104],[1424,104],[1424,168],[1276,168]]},   # J8: inside the empty frame; the bare wall above the fridge
   'living':     {'thermoSign': [[1225,219],[1300,218],[1300,267],[1225,268]]},
   'engine':     {'thermoSign': [[166,547],[253,502],[267,593],[182,654]]},
   'greenhouse': {'thermoSign': [[279,410],[347,354],[351,405],[285,466]]},
@@ -205,7 +208,7 @@ PLACES = {
   'galley':      {'cup': ('c3_mug', 1365, 600, 32), 'tinShelf': ('c3b_cocoa', 560, 210, 40), 'wallPanel': ('c8_map_right', 1505, 445, 85)},   # the other half, behind the loose panel
   'fuel':        {'drumGap': ('robot', 1540, 805, 150)},
   'sickbay':     {'cupboard': ('c3b_firstaid', 700, 300, 60), 'underBed': ('c3b_notebook', 505, 765, 40)},   # Ravi's notebook in the dark under the bed; the stick is in Nok's locker (the story)
-  'food':        {'clipboard': ('c3_clipboard', 1197, 350, 55), 'behindCrates': ('c3_seed_packet', 1520, 545, 48)},
+  'food':        {'clipboard': ('c3_clipboard', 1197, 350, 55), 'behindCrates': ('c3_seed_packet', 1520, 545, 48), 'stores': (None, 475, 690, 70, 165)},   # J7: the heap of sealed packs (no cut-out: the game draws it, 165 wide)
   'entry':       {'leftFrame': ('c7_crew_photo', 425, 395, 70)},
 }
 
@@ -284,7 +287,8 @@ for rid, r in R.items():
              "      start: { x: %d, y: %d, face: '%s' }," % tuple(r['start'])]
     if rid in EXTRA: lines.append("      " + EXTRA[rid])
     if rid in FACES: lines.append("      faces: { " + ", ".join("%s: %s" % (k, json.dumps(v).replace(' ', '')) for k, v in FACES[rid].items()) + " },   // blank faces the game writes on (corners: TL, TR, BR, BL)")
-    if rid in PLACES: lines.append("      places: { " + ", ".join("%s: { img: '%s', x: %d, y: %d, h: %d }" % ((k,) + v) for k, v in PLACES[rid].items()) + " },   // where the cut-outs stand (the builder places them)")
+    pl = lambda k, v: ("%s: { img: '%s', x: %d, y: %d, h: %d }" % ((k,) + v)) if v[0] else ("%s: { img: null, x: %d, y: %d, h: %d, w: %d }" % ((k,) + v[1:]))   # img None: no cut-out, the game draws it (w wide)
+    if rid in PLACES: lines.append("      places: { " + ", ".join(pl(k, v) for k, v in PLACES[rid].items()) + " },   // where the cut-outs stand (the builder places them)")
     lines.append("      spots: [")
     sp = []
     for s in r['spots']:

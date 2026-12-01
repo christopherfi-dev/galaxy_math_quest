@@ -185,3 +185,16 @@ The names stay as in 9a743e7. The builder merged them into the game, so **nothin
 - It is a block, so the cadet walks round it, and it does not touch the door's way. The spot `welcomeCrate` stands the cadet in front of it.
 - `places.handbook` is C3b's plain-covered notebook on its lid, as a stand-in; the game writes the title.
 - If Marc wants a painted crate and Handbook, one small Gemini sheet would do: a closed wooden supply crate, and a closed thick book with a plain cover.
+
+## 8. Part 3's room pieces for version 116 (1 December)
+
+| Room | New | What |
+|---|---|---|
+| food | spot `sortShelf` + face `sortShelf` | J7: the back-right shelves, upper two shelves (the open crate hides the lowest); the game draws the bins there |
+| food | spot `stores` + place `stores` (`img: null`, 165 wide, 70 tall) + a block | J7: the heap of sealed packs, on the open floor at the front left. No cut-out: the game draws it. It is clear of every way out |
+| sickbay | spot `medShelf` | J7's finished example: the inside of the medicine cupboard (tapped before `cupboard`, which keeps the doors). The first-aid kit stands on its bottom shelf, so a tap on the kit is `medShelf`. There is no blank board in the Sick Bay: the Chief's clipboard sort goes in the close-up |
+| galley | face `foodChart`; its box now fits the frame | J8: inside the empty frame (room for two small charts side by side) |
+| galley | spot + face `drinksChart` | J8's finished example: the bare wall above the fridge, the only clear wall left |
+| water, greenhouse | nothing new | J14 uses `can`, `tap` and `bed1` to `bed3`, which exist |
+
+Checked by drawing every face and box back on the lit pictures.
