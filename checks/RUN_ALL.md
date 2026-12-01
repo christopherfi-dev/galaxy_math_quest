@@ -269,3 +269,10 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - Changed: `live_room_test.js` expects the room's new words (the two kinds, and "to a practice battle" on the invite).
   - The station ship in friendly battles (switched off; the server's `'friendly_ship' => true` turns it on): `node checks/friendly_live_engine_test.js` plays it in 3,000 battles, and `node checks/friendly_live_engine_test.js --no-ship` plays 3,000 battles without it. `friendly_live_server_test.js` part 8 runs with the flag on. New `node checks/friendly_ship_table_check.js`: the server's copy of the station's part table equals the game's PVER and PTIER.
   - Marc said yes to decision 10 (30 November): the station ship is now on by default. New `node checks/friendly_own_ship_test.js [shots]`: the own-cards battle against the computer, at three sizes. It checks the fitted ship, the 5 HP floor line, the Pulsar Phaser at 5 HP in the battle, the practice deck staying Standard, and that a child with four parts fitted gets no station ship. `friendly_live_server_test.js` also checks that the classmate's ship is named in place of "the enemy".
+- **Chief Nok's game of cards (1 December, the friendly battles builder, for the Stardust builder's version 119):** new `node checks/battle_foe_test.js [shots]`. It checks the `foe` option at three sizes:
+  - the first screen: the story's words, and "Nothing is won or lost";
+  - the child's own fitted ship, with the 5 HP floor and Level 2;
+  - the Chief's 20 practice cards and Standard parts;
+  - "CHIEF NOK" in the top bar, on the stage and in the message line, never "the enemy";
+  - leaving half-way and coming back, with the own-cards slot untouched;
+  - the end: "CHIEF NOK WINS", and done and over with the result.
