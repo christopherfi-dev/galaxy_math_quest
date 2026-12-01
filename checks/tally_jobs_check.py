@@ -20,8 +20,6 @@
 #      (month 6 to 12), so no label falls between the two bins (version 117: one of each, so J9's second crate can be filled).
 #   J9 (version 117), packing the food: each person needs 1 or 2 cartons of each group a month (not all the same); a crate is
 #      5 people x 3 months, so it needs rate x 15 of each group; it holds 10 more than all four together.
-#   J10 (version 118), the grow-light: on at 5 to 8 am, off at 5 to 9 pm: 9 to 16 hours, across noon.
-#   J11, the seedlings: 8 heights from 4 to 9.5 cm in halves; 'at least T' counts 3 to 6, one seedling is exactly T, two heights repeat.
 #   J6, the star count: four colours, each 2 to 10 signals and even (a dot for 2), 16 to 28 in all, played in a shuffled order.
 #
 # Run:  python3 checks/tally_jobs_check.py
@@ -152,32 +150,6 @@ def check3(seed):
     if v['cap'] != sum(v['need']) + 10 or v['cap'] % 5: bad.append('J9: the crate size')
     return bad
 
-def nums4(seed):
-    """J10 the grow-light and J11 the seedlings (version 118)."""
-    r = wrng(seed * 17 + 9)
-    pk = lambda xs: xs[int(r() * len(xs))]
-    v = {'on': pk([5, 6, 7, 8]), 'off': pk([5, 6, 7, 8, 9])}
-    v['hours'] = 12 - v['on'] + v['off']
-    for _ in range(1000):
-        T = pk([6, 6.5, 7]); h = [4 + int(r() * 12) / 2 for _ in range(8)]
-        n = sum(1 for x in h if x >= T); reps = len(h) - len(set(h))
-        if 3 <= n <= 6 and T in h and reps >= 2:
-            v['T'], v['h'], v['n'] = T, h, n; break
-    return v
-
-def check4(seed):
-    v = nums4(seed); bad = []
-    if not 9 <= v['hours'] <= 16 or v['on'] not in (5, 6, 7, 8) or v['off'] not in (5, 6, 7, 8, 9): bad.append('J10 hours')
-    if 'h' not in v: return bad + ['J11: no tray found']
-    h, T = v['h'], v['T']
-    if len(h) != 8 or any(x < 4 or x > 9.5 or (x * 2) != int(x * 2) for x in h): bad.append('J11: heights')
-    if sum(1 for x in h if x >= T) != v['n'] or not 3 <= v['n'] <= 6: bad.append('J11: the count')
-    if T not in h: bad.append('J11: no seedling exactly at the line')
-    if len(h) - len(set(h)) < 2: bad.append('J11: the line plot does not stack')
-    # "at least T" read as "more than T" gives a different number: the question tests the words
-    if sum(1 for x in h if x > T) == v['n']: bad.append('J11: at least and more than agree')
-    return bad
-
 def check(seed):
     v = nums(seed); bad = []
     # J2
@@ -243,14 +215,5 @@ if __name__ == '__main__':
     print(f'{N} cadets: the J7 rule holds for every one' if not fails3 else f'{fails3} cadets break a J7 rule')
     print('check number 3:', h3)
     fails += fails3
-    fails4 = 0; h4 = 0
-    for s in range(1, N + 1):
-        b = check4(s)
-        if b: fails4 += 1; print('seed', s, b) if fails4 < 6 else None
-    for s in range(1, 2001):
-        v = nums4(s); h4 = (h4 * 31 + v['on'] * 3 + v['off'] * 7 + int(v['T'] * 2) + int(sum(x * 2 * (i + 1) for i, x in enumerate(v['h'])))) % 1000000007
-    print(f'{N} cadets: the J10 and J11 rules hold for every one' if not fails4 else f'{fails4} cadets break a J10 or J11 rule')
-    print('check number 4:', h4)
-    fails += fails4
     print('check number:', h)
     print('RESULT: ' + ('PASS' if not fails else 'FAIL')); sys.exit(1 if fails else 0)

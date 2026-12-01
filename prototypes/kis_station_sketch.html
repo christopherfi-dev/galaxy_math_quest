@@ -424,7 +424,6 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .tj9fill { height: 12px; background: #e8dcc0; border: 2px solid #8a6a3a; border-radius: 6px; margin: 6px 0 2px; } #tjob .tj9fill i { display: block; height: 100%; background: #8a6a3a; }
 #tjob .tj9row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #c9b48a; } #tjob .tj9row span { flex: 1 1 auto; display: flex; flex-direction: column; } #tjob .tj9row small { font-size: .82rem; opacity: .85; } #tjob .tj9row input, #tjob .tj9tally input { width: 3.6em; font-size: 1.15rem; text-align: center; border: 2px solid #8a6a3a; border-radius: 8px; padding: 4px; background: #fffdf6; color: #3a2a18; } #tjob .tj9ex .tjline { font-size: 1.2rem; } #tjob .tj9ex h4 { font-size: 1.35rem; } #tjob .tj9box { padding: 8px 12px; } #tjob .tj9row em { font-size: .85rem; }
 #tjob .tj9crates, #tjob .tj9ex { display: flex; gap: 8px; flex-wrap: wrap; } #tjob .tj9box { flex: 1 1 200px; border: 2px dashed #8a6a3a; border-radius: 10px; padding: 4px 8px; } #tjob .tj9tally { border-collapse: collapse; font-size: 1.05rem; } #tjob .tj9tally td, #tjob .tj9tally th { padding: 3px 8px; border-bottom: 1px solid #c9b48a; text-align: left; } #tjob .tj9trip { font-size: 1.1rem; padding: 4px 0; border-bottom: 1px dashed #c9b48a; }
-#tjob .tj11 .tjsheet > svg { flex: 1 1 auto; min-height: 0; } #tjob .tj11 .tj9tabs .tjarrow { min-width: 38px; padding: 2px 6px; }
 #tjob .tjpair { cursor: pointer; } #tjob .tjtapbig { text-align: center; margin: 0; } #tjob .tjpairbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; flex: none; } #tjob .tjpairbar .tjarrow { min-height: 34px; font-size: .9rem; padding: 2px 10px; } #tjob .tjpairbar { flex-wrap: nowrap; } #tjob .tjbig { overflow-y: auto; } #tjob .tjbig > svg { flex: none; height: auto; }      /* a phone's picture is short: the big chart keeps readable labels and the picture scrolls */
 #tjob .tj7 { width: 100%; height: 100%; overflow: auto; } #tjob .tj7 > * { flex: none; } #tjob .tj7heap { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; } #tjob .tj7bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
 #tjob .tj7bin { border: 3px dashed #8a6a3a; border-radius: 12px; padding: 6px; min-height: 90px; background: #efe2c2; cursor: pointer; display: flex; flex-direction: column; gap: 4px; } #tjob .tj7bin h5 { margin: 0 0 2px; font: 700 1rem var(--body); color: #4a3420; }
@@ -432,7 +431,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .tj7exs { display: flex; gap: 14px; flex-wrap: wrap; } #tjob .tj7ex { flex: 1 1 220px; } #tjob .tj7exb { border: 2px dashed #8a6a3a; border-radius: 10px; padding: 4px 8px; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } #tjob .tj7exb span { background: #fff8e8; border: 1px solid #8a6a3a; border-radius: 8px; padding: 3px 8px; font-size: 1.15rem; } #tjob .tj7exb b { font-size: 1.2rem; } #tjob .tj7ex h4 { font-size: 1.4rem; } #tjob .tj7exb { padding: 8px 10px; margin: 8px 0; }
 #tjob .tj6n { width: 5em !important; display: flex; align-items: center; gap: 5px; } #tjob .tj6n svg { flex: none; } #tjob .tj6m { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; } #tjob .tjscreen-in > svg { flex: 1 1 auto; min-height: 0; }
 #tjob .tjscreen-in { background: #0b2233; color: #bfe6ff; box-shadow: inset 0 0 30px rgba(120,200,255,.35), 0 0 0 4px #33476a; } #tjob .tj6bar { height: 8px; background: #13293a; border-radius: 4px; margin: 4px 8px; } #tjob .tj6bar i { display: block; height: 100%; background: #9fdcff; border-radius: 4px; } #tjob.tjtrip { animation: tjTrip .9s steps(2) 1; } @keyframes tjTrip { 0%, 100% { filter: none; } 50% { filter: brightness(.35); } } @media (prefers-reduced-motion: reduce) { #tjob.tjtrip { animation: none; } }
-@media (max-width: 600px) { #tjob .tjtwo:not(.tjkeep) { flex-direction: column; } #tjob .tjkeep { gap: 6px; } #tjob .tjkeep .tjbook, #tjob .tjkeep .tjsheet { padding: 6px; } #tjob .tjkeep .tjline { font-size: .85rem; } #tjob .tjkeep .tjrow > span { width: 2.2em; font-size: .95rem; } #tjob .tjkeep .tjminus { min-width: 34px; min-height: 30px; } #tjob .tjkeep .tjhint { font-size: .72rem; line-height: 1.1; } #tjob .tjwiden { min-width: 720px; min-height: 420px; flex: none; } #tjob:has(.tjwiden) { justify-content: flex-start; align-items: flex-start; }      /* a phone's picture is short: these charts keep readable labels and the picture scrolls */ #tjob .tjpage h3 { font-size: 1.15rem; } #tjob .tjpage .tjsub { font-size: .9rem; } #tjob .tjpage { padding: 8px 10px; } #tjob .tj6n { width: 4em !important; font-size: .9rem !important; } #tjob .tj7p { padding: 3px 6px; min-height: 36px; font-size: .85rem; } #tjob .tj7heap .tj7p { width: calc(50% - 2px); } #tjob .tj7p small { font-size: .68rem; } #tjob .tj7bins { grid-template-columns: 1fr 1fr; gap: 5px; } #tjob .tj7bin { min-height: 64px; padding: 4px; } #tjob .tj7bin h5 { font-size: .85rem; } #tjob .tj7heap { gap: 4px; } #tjob .tjkeep h4 { font-size: .95rem; } #tjob .tjkeep .tjkey { font-size: .9rem; } #tjob .tjrow { min-height: 30px; } #tjob .tjline { font-size: .95rem; } #tjob h4 { font-size: 1.05rem; } }
+@media (max-width: 600px) { #tjob .tjtwo:not(.tjkeep) { flex-direction: column; } #tjob .tjkeep { gap: 6px; } #tjob .tjkeep .tjbook, #tjob .tjkeep .tjsheet { padding: 6px; } #tjob .tjkeep .tjline { font-size: .85rem; } #tjob .tjkeep .tjrow > span { width: 2.2em; font-size: .95rem; } #tjob .tjkeep .tjminus { min-width: 34px; min-height: 30px; } #tjob .tjkeep .tjhint { font-size: .72rem; line-height: 1.1; } #tjob .tjpage h3 { font-size: 1.15rem; } #tjob .tjpage .tjsub { font-size: .9rem; } #tjob .tjpage { padding: 8px 10px; } #tjob .tj6n { width: 4em !important; font-size: .9rem !important; } #tjob .tj7p { padding: 3px 6px; min-height: 36px; font-size: .85rem; } #tjob .tj7heap .tj7p { width: calc(50% - 2px); } #tjob .tj7p small { font-size: .68rem; } #tjob .tj7bins { grid-template-columns: 1fr 1fr; gap: 5px; } #tjob .tj7bin { min-height: 64px; padding: 4px; } #tjob .tj7bin h5 { font-size: .85rem; } #tjob .tj7heap { gap: 4px; } #tjob .tjkeep h4 { font-size: .95rem; } #tjob .tjkeep .tjkey { font-size: .9rem; } #tjob .tjrow { min-height: 30px; } #tjob .tjline { font-size: .95rem; } #tjob h4 { font-size: 1.05rem; } }
 #cadpick h2, #tallyview .tpick h2 { margin: 0; font: 700 1.35rem var(--display); color: #e8eef8; }
 #cadpick .tpgrid, #tallyview .tpgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; flex: 1 1 auto; min-height: 0; }
 #cadpick .tpgrid button, #tallyview .tpgrid button { background: #1c2c46; border: 3px solid #33476a; border-radius: 14px; padding: 4px; min-height: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -475,7 +474,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 118</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 117</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -8076,17 +8075,6 @@ function tNums3(seed) { if (TNUMS3[seed]) return TNUMS3[seed]; const r = wrng(se
   return TNUMS3[seed] = v; }
 const TJ9PEOPLE = 5, TJ9MONTHS = 3;      /* [Source: Story job 4: five of us, the trip home six months in two parts of three] */
 const tCheckNumber3 = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums3(s); h = (h * 31 + v.packs.reduce((a, b, i) => a + b * (i + 1), 0) + v.months.reduce((a, b, i) => a + b * (i + 5), 0) + v.rate.reduce((a, b, i) => a + b * (i + 7), 0) + v.cap) % 1000000007; } return h; };      /* = tally_jobs_check.py's check number 3 */
-/* [v118] J10 the grow-light and J11 the seedlings: their own seed stream.
-   J10: on a good day the light came on at 5, 6, 7 or 8 in the morning and went off at 5, 6, 7, 8 or 9 in the evening: 9 to 16 hours, across noon.
-   J11: 8 seedlings, each 4 to 9 and a half centimetres, to the half centimetre; "at least T" (T = 6, 6 and a half or 7) has an exact answer of 3 to 6,
-   at least one seedling is exactly T (so "at least" matters), and at least two heights repeat (a line plot stacks). Checked by tally_jobs_check.py. */
-const TNUMS4 = {};
-function tNums4(seed) { if (TNUMS4[seed]) return TNUMS4[seed]; const r = wrng(seed * 17 + 9), pk = xs => xs[Math.floor(r() * xs.length)], v = {};
-  v.on = pk([5, 6, 7, 8]); v.off = pk([5, 6, 7, 8, 9]); v.hours = 12 - v.on + v.off;
-  for (let k = 0; k < 1000; k++) { const T = pk([6, 6.5, 7]), h = [...Array(8)].map(() => 4 + Math.floor(r() * 12) / 2), n = h.filter(x => x >= T).length, reps = h.length - new Set(h).size;
-    if (n >= 3 && n <= 6 && h.indexOf(T) >= 0 && reps >= 2) { v.T = T; v.h = h; v.n = n; break; } }
-  return TNUMS4[seed] = v; }
-const tCheckNumber4 = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums4(s); h = (h * 31 + v.on * 3 + v.off * 7 + v.T * 2 + v.h.reduce((a, b, i) => a + b * 2 * (i + 1), 0)) % 1000000007; } return h; };      /* = tally_jobs_check.py's check number 4 */
 const tCheckNumber2 = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums2(s); h = (h * 31 + v.power.reduce((a, b, i) => a + b * (i + 1), 0) + v.need + v.stars.reduce((a, b, i) => a + b * (i + 3), 0) + v.order.reduce((a, b, i) => a + b * (i % 7 + 1), 0)) % 1000000007; } return h; };      /* = checks/tally_jobs_check.py's second check number */
 const tCheckNumber = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums(s); h = (h * 31 + v.stop * 7 + v.visits.reduce((a, b) => a + b, 0) + v.pull * 13 + v.fuel.reduce((a, b) => a + b, 0) + v.dist.reduce((a, b) => a + b, 0) + v.book.length) % 1000000007; } return h; };      /* = checks/tally_jobs_check.py's check number */
 /* the board (story §3a): each room's way in each direction. The sealed doors open when the power is back. */
@@ -8095,7 +8083,7 @@ const TBOARD = { observatory: { e: 'listening', d: 'greenhouse' }, listening: { 
   water: { n: 'greenhouse', e: 'galley', s: 'sickbay' }, galley: { n: 'living', w: 'water', e: 'entry', s: 'food' }, entry: { s: 'docking', n: 'common', w: 'galley', e: 'fuel' }, fuel: { w: 'entry', n: 'engine', s: 'hangar' },
   sickbay: { e: 'food', n: 'water' }, food: { n: 'galley', w: 'sickbay', e: 'docking' }, docking: { n: 'entry', e: 'hangar', w: 'food' }, hangar: { w: 'docking', n: 'fuel' } };
 const TSEALED = { observatory: 'listening', listening: 'observatory', food: 'docking', docking: 'food' };      /* room -> the room behind its sealed door */
-const TJOBS = { radio: 'J13', cardTable: 'J15', console: 'launch' };      /* [v114] J1 to J4 are built; these come in 115a and 115 */
+const TJOBS = { radio: 'J13', bed1: 'J10', bed2: 'J11', cardTable: 'J15', console: 'launch' };      /* [v114] J1 to J4 are built; these come in 115a and 115 */
 /* the 25 secrets (Scope §5, its table authoritative): id -> [trail, words for the mission list] */
 const TSECRETS = { film: ['hunt', 'the bike film'], notebook: ['hunt', "Ravi's notebook"], stars: ['hunt', 'the stars on the ceiling'], panel: ['hunt', 'the loose wall panel'], pipe: ['hunt', 'the speaking pipe'], nook: ['hunt', 'the hidden nook'],
   height: ['mop', 'the low mark on the height chart'], tracks: ['mop', 'the small wheel tracks'], plan: ['mop', 'the station plan'], mop: ['mop', 'Mop'], badge: ['mop', 'the badge in the drain'],
@@ -8317,8 +8305,8 @@ function tShow() { const v = $('tallyview'); v.hidden = false; if (!TALLY.api) {
 function drawTally() { const v = $('tallyview'); if (v.hidden) tShow(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tPlaceName() { const t = TS(); return t.room && TNAME[t.room] ? TNAME[t.room] : 'Tally Station'; }
 function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.exit).map(s => { const l = tAlias(s.id).replace(/([A-Z])/g, ' $1').toLowerCase(); return [l, l]; }).slice(0, 12); }
-function tMissionHtml() { const t = TS(), n = tFound(), J = TJ(), rows = [['j2', 'The visitors\' book: the first month with no visits', J.askedJ2], ['j3', 'The shuttle\'s log: when did the pull begin?', true], ['j4', 'The warmth chart, the stuck heater, and the power', J.asked4], ['j5', 'The power board: power to spare for the launch', J.asked56], ['j6', 'The star count: the dish\'s report', J.asked56], ['j7', 'The sealed stores: sorted two ways', J.askedC], ['j8', 'What the crew ate: which food fell the most', J.askedC], ['j14', 'The plants: enough water for every bed', J.asked14], ['j9', 'Packing the food: two crates for the trip home', J.asked9], ['j12', 'The tanks: every tank full, not a drop over', J.asked12], ['j10', 'The grow-light: its timer set', J.asked1011], ['j11', 'The seedlings: the tall ones go aboard', J.asked1011]].filter(r => r[2]);
-  return `<h3>Operation Stardust</h3><p class="q">Find out what happened on Tally Station. Find the crew.</p><ul>${rows.map(r => `<li>${J.done[r[0]] ? '✓ ' : ''}${r[1]}</li>`).join('')}</ul><p class="note">Station Pass: ${[1, 2, 3, 4, 5].map(c => J.stamps['ch' + c] ? '★' : '☆').join(' ')} (the Handbook's checks)</p><p class="note">Rooms seen: ${t.seen.length} of 16. Secrets found: ${n} of 25.${t.chief === 'free' ? ' You found Chief Nok.' : ''}</p>`; }
+function tMissionHtml() { const t = TS(), n = tFound(), J = TJ(), rows = [['j2', 'The visitors\' book: the first month with no visits', J.askedJ2], ['j3', 'The shuttle\'s log: when did the pull begin?', true], ['j4', 'The warmth chart, the stuck heater, and the power', J.asked4], ['j5', 'The power board: power to spare for the launch', J.asked56], ['j6', 'The star count: the dish\'s report', J.asked56], ['j7', 'The sealed stores: sorted two ways', J.askedC], ['j8', 'What the crew ate: which food fell the most', J.askedC], ['j14', 'The plants: enough water for every bed', J.asked14], ['j9', 'Packing the food: two crates for the trip home', J.asked9], ['j12', 'The tanks: every tank full, not a drop over', J.asked12]].filter(r => r[2]);
+  return `<h3>Operation Stardust</h3><p class="q">Find out what happened on Tally Station. Find the crew.</p><ul>${rows.map(r => `<li>${J.done[r[0]] ? '✓ ' : ''}${r[1]}</li>`).join('')}</ul><p class="note">Station Pass: ${[1, 2, 3, 4].map(c => J.stamps['ch' + c] ? '★' : '☆').join(' ')} (the Handbook's checks)</p><p class="note">Rooms seen: ${t.seen.length} of 16. Secrets found: ${n} of 25.${t.chief === 'free' ? ' You found Chief Nok.' : ''}</p>`; }
 function tAct(text, out) { const t = TS(); const tk = text.split(/\s+/).filter(w => ['the', 'a', 'an', 'to', 'at', 'go', 'walk'].indexOf(w) < 0);
   if (!tk.length) return;
   if (tk[0] === 'look' && tk.length === 1) return out(`${TNAME[t.room]}, on Tally Station. Tap anything to look at it.`);
@@ -8426,15 +8414,11 @@ const THB = [
 THB.push({ title: 'Chapter 4. How many more, in two steps', about: 'Water used in each room (litres)',      /* [v115a] Scope §3: before J5 */
   page: 'Read the scale first: it goes up in fives. The Greenhouse used 45 litres. The Galley used 20. How many more did the Greenhouse use? 45 take away 20 is 25 more. Now two steps. If the Greenhouse and the Galley both came down to 15 litres, how much water would be saved? The Greenhouse comes down 45 take away 15: 30 litres. The Galley comes down 20 take away 15: 5 litres. Together, 30 and 5 make 35 litres saved.',
   rows: [['Greenhouse', 45], ['Galley', 20], ['Water Room', 35], ['Sick Bay', 15]], step: 5, top: 50, kind: 'bar', line: 15 });
-THB.push({ title: 'Chapter 5. Reading a line graph', about: 'The Galley oven\'s heat, hour by hour (degrees)',      /* [v118] Scope §3: before J10, a stretch beyond Grade 3, read only */
-  page: 'A line graph joins the readings with a line. Read along the bottom for the time, and up the side for the heat. The line climbs when the oven is switched on. It stays flat at the top, 180 degrees, while the bread bakes. It falls when the oven is switched off. The line is flat at the top from 10 o\'clock to 1 o\'clock. From 10 to 1 is 3 hours: the oven baked for 3 hours.',
-  rows: [['8', 20], ['9', 100], ['10', 180], ['11', 180], ['12', 180], ['1', 180], ['2', 100], ['3', 20]], step: 20, top: 200, kind: 'line' });
 THB[1].page = 'Each picture stands for more than one. Read the key first: one seed picture = 5 seeds. Teo\'s row has 3 pictures. 3 pictures of 5 seeds is 15 seeds. So Teo planted 15 seeds. Nok\'s row has 6 pictures: 6 fives make 30.';
 function tjChartSVG(c, o) { o = o || {}; const W = 560, H = 330;
   if (c.kind === 'tally') { let s = ''; c.rows.forEach((r, i) => { const y = 40 + i * 70; s += `<text x="20" y="${y + 30}" font-size="24" fill="#4a3420">${r[0]}</text>` + tjTally(r[1], 170, y + 6, 34); }); return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">${s}</svg>`; }
   if (c.kind === 'picto') { let s = ''; c.rows.forEach((r, i) => { const y = 40 + i * 62; s += `<text x="20" y="${y + 30}" font-size="24" fill="#4a3420">${r[0]}</text>`; for (let k = 0; k < r[1]; k++) s += tjSeed(170 + k * 46, y + 20, 16); });
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">${s}<g transform="translate(20 300)">${tjSeed(14, 0, 12)}<text x="36" y="8" font-size="22" fill="#4a3420">= ${c.key} seeds</text></g></svg>`; }
-  if (c.kind === 'line') return tjLine(c.rows.map(r => r[0]), c.rows.map(r => r[1]), c.step, c.top, { W, H, lab: 40 });
   const svg = tjBars(c.rows.map(r => r[0]), c.rows.map(r => r[1]), c.step, c.top, { W, H, ink: '#4a3420', lf: c.rows.length > 4 ? 20 : 18 });
   if (!c.line) return svg; const y = (H - 50) - (H - 80) * c.line / c.top;
   return svg.replace('</svg>', `<line x1="60" y1="${y}" x2="${W - 10}" y2="${y}" stroke="#2f7d4f" stroke-width="3" stroke-dasharray="10 7"/><text x="${W - 14}" y="${y - 8}" font-size="18" text-anchor="end" fill="#2f7d4f">down to ${c.line}</text></svg>`); }
@@ -8451,14 +8435,6 @@ function tjBars(labels, vals, step, top, o) { const W = o.W || 560, H = o.H || 3
   s += `<line x1="${x0}" y1="${y0}" x2="${W - 10}" y2="${y0}" stroke="${ink}" stroke-width="3"/><line x1="${x0}" y1="${y1 - 10}" x2="${x0}" y2="${y0}" stroke="${ink}" stroke-width="3"/>`;
   if (o.title) s += `<text x="${W / 2}" y="20" font-size="20" text-anchor="middle" font-weight="700" fill="${ink}">${o.title}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" ${o.id ? `id="${o.id}"` : ''}>${s}</svg>`; }
-/* a line graph: one reading per mark along the bottom, joined by a line */
-function tjLine(labels, vals, step, top, o) { o = o || {}; const W = o.W || 560, H = o.H || 330, x0 = 64, y0 = H - 46, y1 = 30, n = labels.length, dx = (W - x0 - 24) / (n - 1), ink = o.ink || '#4a3420', sc = v => y0 - (y0 - y1) * v / top, X = i => x0 + i * dx;
-  let s = ''; for (let v = 0; v <= top; v += step) { const y = sc(v); s += `<line x1="${x0}" y1="${y}" x2="${W - 14}" y2="${y}" stroke="${ink}" stroke-opacity=".22" stroke-width="1.5"/>` + (v % (o.lab || step) === 0 ? `<text x="${x0 - 8}" y="${y + 6}" font-size="18" text-anchor="end" fill="${ink}">${o.ylab ? o.ylab(v) : v}</text>` : ''); }
-  labels.forEach((l, i) => { s += `<line x1="${X(i)}" y1="${y0}" x2="${X(i)}" y2="${y0 + 6}" stroke="${ink}" stroke-width="2"/>` + (l !== '' ? `<text x="${X(i)}" y="${y0 + 26}" font-size="${o.lf || 18}" text-anchor="middle" fill="${ink}">${l}</text>` : ''); });
-  s += `<line x1="${x0}" y1="${y0}" x2="${W - 14}" y2="${y0}" stroke="${ink}" stroke-width="3"/><line x1="${x0}" y1="${y1 - 10}" x2="${x0}" y2="${y0}" stroke="${ink}" stroke-width="3"/>`;
-  s += `<polyline points="${(o.points || vals.map((v, i) => [i, v])).map(([i, v]) => `${X(i)},${sc(v)}`).join(' ')}" fill="none" stroke="${o.col || '#c8463d'}" stroke-width="4" stroke-linejoin="round"/>` + (o.dots === false ? '' : vals.map((v, i) => `<circle cx="${X(i)}" cy="${sc(v)}" r="5" fill="${o.col || '#c8463d'}"/>`).join(''));
-  if (o.title) s += `<text x="${W / 2}" y="20" font-size="20" text-anchor="middle" font-weight="700" fill="${ink}">${o.title}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">${s}</svg>`; }
 const tjPage = inner => `<div class="tjpage">${inner}</div>`;
 /* the worked page, read aloud; then the offer of the check; then go on (to the job) */
 function tjHandbook(ch, then, offered) { const J = TJ(), c = THB[ch - 1]; J.seen['ch' + ch] = true; save();
@@ -8471,22 +8447,13 @@ function tjHandbook(ch, then, offered) { const J = TJ(), c = THB[ch - 1]; J.seen
     tjOn('tjyes', () => { tjClose(); tjCheck(ch, then); }); tjOn('tjno', () => { tjClose(); if (then) then(); else tSay('You close the Handbook.'); }); }); }
 function tjStampWin(ch) { const J = TJ(); if (J.stamps['ch' + ch]) return ''; J.stamps['ch' + ch] = true; S.log.push({ what: 'Tally Station: Handbook check, chapter ' + ch, skill: THB[ch - 1].title, result: 'passed' }); save(); chime(); return 'A stamp on your Station Pass! ' + creditWin(); }
 /* chapter 1's check (new): read a tally; three right in a row. A wrong answer says why, then a new question. */
-function tjCheck(ch, then) { if (ch === 5) return tjCheck5(then); if (ch >= 2) { startSkill(ch === 2 ? 'picto_multi' : 'bar_multi', 'the Station Handbook', 'stardust', { noCard: true, after: st => { const w = st !== 'FAILED-FOUNDATIONAL' ? tjStampWin(ch) : ''; if (w) tSay(w); if (then) setTimeout(then, 50); } }); return; }
+function tjCheck(ch, then) { if (ch >= 2) { startSkill(ch === 2 ? 'picto_multi' : 'bar_multi', 'the Station Handbook', 'stardust', { noCard: true, after: st => { const w = st !== 'FAILED-FOUNDATIONAL' ? tjStampWin(ch) : ''; if (w) tSay(w); if (then) setTimeout(then, 50); } }); return; }
   const st = { right: 0 }; const ask = note => { const n = 7 + Math.floor(Math.random() * 17); st.n = n;
     tjOpen(tjPage(`<h3>The check: tally marks</h3><svg viewBox="0 0 560 120" width="100%" height="100%">${tjTally(n, 60, 30, 60)}</svg>`),
       `<p class="eyebrow">The Station Handbook · chapter 1 · ${st.right} of 3 right in a row</p>${note ? `<p class="note">${note}</p>` : ''}<p class="q">How many tally marks?</p><div class="field"><input id="tjn" type="text" inputmode="numeric" maxlength="3" aria-label="How many"><button class="btn" type="button" id="tjok">Check</button>${tjBtn('tjstop', 'Stop', 1)}</div>`, 'hb');
     try { padShow && padShow($('tjn')); } catch (e) {} tjOn('tjstop', () => { tjClose(); if (then) then(); else tSay('You close the Handbook.'); });
     tjOn('tjok', () => { const a = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10); if (isNaN(a)) return; if (a === st.n) { st.right++; if (st.right >= 3) { tjClose(); tSay(tjStampWin(1)); if (then) setTimeout(then, 50); return; } ask('Yes! ' + n + '.'); }
       else { st.right = 0; const b = Math.floor(st.n / 5); ask(`Not quite. There ${b === 1 ? 'is 1 bundle' : 'are ' + b + ' bundles'} of 5${st.n % 5 ? ` and ${st.n % 5} more` : ''}: ${b ? [...Array(b)].map((_, i) => 5 * (i + 1)).join(', ') : ''}${st.n % 5 ? ', then ' + [...Array(st.n % 5)].map((_, i) => 5 * b + i + 1).join(', ') : ''}. That is ${st.n}. Here is a new one.`); } }); };
-  ask(''); }
-function tjCheck5(then) { const st = { right: 0 }, H = ['8', '9', '10', '11', '12', '1', '2', '3', '4'], N = h => +h;
-  const ask = note => { const a = 1 + Math.floor(Math.random() * 3), len = 1 + Math.floor(Math.random() * 4), b = Math.min(7, a + len), top = [120, 160, 180, 200][Math.floor(Math.random() * 4)], vals = H.map((h, i) => i < a ? 20 : i <= b ? top : 20).map((v, i) => i === a - 1 || i === b + 1 ? Math.round((20 + top) / 2 / 20) * 20 : v);
-    st.ans = b - a; st.from = H[a]; st.to = H[b];
-    tjOpen(tjPage(`<h3>The check: a line graph</h3><div class="tjchart">${tjLine(H, vals, 20, 200, { lab: 40, title: 'The Galley oven, another day (degrees)' })}</div>`),
-      `<p class="eyebrow">The Station Handbook · chapter 5 · ${st.right} of 3 right in a row</p>${note ? `<p class="note">${note}</p>` : ''}<p class="q">For how many hours was the oven at its highest?</p><div class="field"><input id="tjn" type="text" inputmode="numeric" maxlength="2" aria-label="How many hours"><button class="btn" type="button" id="tjok">Check</button>${tjBtn('tjstop', 'Stop', 1)}</div>`, 'hb');
-    tjOn('tjstop', () => { tjClose(); if (then) then(); else tSay('You close the Handbook.'); });
-    tjOn('tjok', () => { const n = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10); if (isNaN(n)) return; if (n === st.ans) { st.right++; if (st.right >= 3) { tjClose(); tSay(tjStampWin(5)); if (then) setTimeout(then, 50); return; } ask('Yes! ' + n + ' hours.'); }
-      else { st.right = 0; ask(`Not quite. The line is flat at the top from ${st.from} o'clock to ${st.to} o'clock. From ${st.from} to ${st.to} is ${st.ans} hour${st.ans > 1 ? 's' : ''}. Here is a new one.`); } }); };
   ask(''); }
 function tjHandbookMenu() { const J = TJ(); tjOpen(tjPage(`<h3>The Station Handbook</h3><p class="tjsub">"Charts are how this station talks. Learn to read them."</p><p class="tjsmall">Once, a misread chart flooded the Greenhouse.</p>` +
     `<ul class="tjch">${THB.map((c, i) => `<li>${c.title}${J.stamps['ch' + (i + 1)] ? ' ★' : ''}</li>`).join('')}</ul>`),
@@ -8835,8 +8802,7 @@ function tjJ9() { const J = TJ(), s = J.j9, v = tjNums3(), head = `<p class="eye
   tjOn('tjback', () => { s.tries++; s.step = 'pack'; s.tally = [[null, null, null, null], [null, null, null, null]]; save(); tjJ9(); });
   tjOn('tjwin', tjJ9Win); tjOn('tjleave', () => tjClose(ok ? 'You step back. The crates wait to be sealed.' : 'You step back from the crates.')); }
 function tjJ9Win() { const J = TJ(); J.done.j9 = true; setTimeout(tFaces, 0); S.log.push({ what: 'Tally Station: packing the food', skill: 'People × months for each food group; read labels; tally by group, then check against a list (AERO 3.OA.3, 3.MD.3)', result: `in ${(J.j9.tries || 0) + 1} tries` }); save(); chime(); card(); tjClose();
-  J.asked1011 = true; save();
-  tSay('Chief Nok seals the two crates and signs them. "Food for five, for six months. Fresh first, long-life after. You earn a card." Then: "One more thing, for fresh food on the way home: the seedlings in the Greenhouse. Their grow-light needs its timer set, and only the tall ones will survive the trip. Measure them for me."'); }
+  tSay('Chief Nok seals the two crates and signs them. "Food for five, for six months. Fresh first, long-life after. You earn a card."'); }
 
 /* ---- J12, the tanks: the gauges in the Hangar, the pump in the Fuel Store. The numbers are the six-room ship's, checked in checks/stardust_quest_check.py. */
 function tjGlass(then) { const J = TJ(); J.seen.glass = true; save();
@@ -8869,72 +8835,6 @@ function tjPump() { const J = TJ();
     tFaces(); beep(140, .2, 'square'); tjPump(); $('tjmsg').textContent = `${out.join(' ')} The wrong fuel is let back out: those gauges are as they were.`; }); }
 function tjJ12Win(said) { const J = TJ(); J.done.j12 = true; setTimeout(tFaces, 0); S.log.push({ what: 'Tally Station: the tanks', skill: 'A fraction of a whole on a gauge; litres (AERO 3.NF.2, 3.MD.2)', result: `in ${J.j12.tries} tries` }); save(); chime(); card(); tjClose();
   tSay(`You pump. ${said} Three needles on FULL, and a dry floor. Mission Control: "Fuel is go." You earn a card.`); }
-
-/* =====================================================================
-   [v118] PART 3c: the Greenhouse jobs (not needed for launch). J10 the grow-light (Handbook chapter 5 first), J11 the seedlings (3.MD.4).
-   [Source: Scope §2b J10, J11; §3 chapter 5; decision 9: halves of a centimetre.] No cards: small jobs (Scope §2c).
-   ===================================================================== */
-const tjNums4 = () => tNums4(TS().seed);
-const tjClock = h => h === 0 || h === 24 ? 'midnight' : h === 12 ? 'noon' : h < 12 ? h + ' am' : (h - 12) + ' pm';
-function tjJ10Start() { const J = TJ();
-  if (J.done.j10) return tSay(`The grow-light's timer is set: on for ${tjNums4().hours} hours a day. The seedlings are a deep green.`);
-  if (!J.asked1011) return tSay('A tray of seedlings under a grow-light. Its timer is blank. The seedlings are pale.');
-  if (!J.seen.ch5) { tjHandbook(5, tjJ10Start); return; }
-  if (!J.j10) J.j10 = { tries: 0, last: null }; save(); tjJ10(); }
-function tjJ10() { const J = TJ(), s = J.j10, v = tjNums4(), labels = [...Array(25)].map((_, h) => h % 6 === 0 ? tjClock(h) : h % 2 === 0 ? String(h > 12 ? h - 12 : h) : ''), vals = [...Array(25)].map((_, h) => h >= v.on && h < 12 + v.off ? 10 : 0);
-  const pts = [[0, 0], [v.on, 0], [v.on, 10], [12 + v.off, 10], [12 + v.off, 0], [24, 0]];      /* a timer switches at once: the line goes straight up and straight down, never a slope across an hour */
-  tjOpen(`<div class="tjtwo tjone tjwiden"><div class="tjsheet tjwide">${tjLine(labels, vals, 10, 10, { W: 640, H: 360, lf: 15, dots: false, points: pts, col: '#e0a33a', ylab: x => x ? 'on' : 'off', title: 'The grow-light on a good day, hour by hour' })}</div></div>`,
-    `<p class="eyebrow">The Greenhouse · the grow-light</p><p class="q">Chief Nok: "The light ran on a timer. This is a good day, before the power failed. For how many hours a day was the light on? Set the Stardust's seed tray to that."</p><div class="field"><label class="note" for="tjn">On for</label><input id="tjn" type="text" inputmode="numeric" maxlength="2" aria-label="Hours"><span class="note">hours a day</span><button class="btn" type="button" id="tjok">Set the timer</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j10');
-  if (s.last != null && s.last !== v.hours) $('tjmsg').textContent = s.last < v.hours ? `You set it to ${s.last} hours. The next morning, the seedlings are pale. Chief Nok: "Too little light."` : `You set it to ${s.last} hours. Chief Nok: "That's more light than a good day had. Plants need their dark too."`;
-  try { padShow && padShow($('tjn')); } catch (e) {}
-  tjOn('tjleave', () => tjClose('You step back from the grow-light.'));
-  tjOn('tjok', () => { const n = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10); if (isNaN(n)) return; s.last = n; if (n === v.hours) return tjJ10Win(); s.tries++; save(); tjJ10(); }); }
-function tjJ10Win() { const J = TJ(), v = tjNums4(); J.done.j10 = true; S.log.push({ what: 'Tally Station: the grow-light', skill: 'Read a line graph; hours from morning to evening (AERO 3.MD.1, a line graph as a stretch)', result: `${v.hours} hours, in ${(J.j10.tries || 0) + 1} tries` }); save(); chime(); tjClose();
-  tSay(`You set the timer: on at ${tjClock(v.on)}, off at ${tjClock(12 + v.off)}, ${v.hours} hours a day. By the next visit the seedlings are a deep green. Chief Nok: "That's the light they need."`); }
-
-/* ---- J11, the seedlings: measure to the half centimetre, a line plot, "how many are at least ___ tall?" */
-const TPODS = [5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7, 7.5];
-const tjHalf = x => x % 1 ? `${Math.floor(x)} and a half` : String(x), tjHalfS = x => x % 1 ? `${Math.floor(x)}½` : String(x);
-function tjPlot(xs, lo, hi, o) { o = o || {}; const W = o.W || 600, H = o.H || 300, x0 = 40, y0 = H - 60, n = (hi - lo) * 2, dx = (W - 2 * x0) / n, X = v => x0 + (v - lo) * 2 * dx, ink = '#4a3420';
-  let s = `<line x1="${x0 - 10}" y1="${y0}" x2="${W - x0 + 10}" y2="${y0}" stroke="${ink}" stroke-width="3"/>`;
-  for (let k = 0; k <= n; k++) { const v = lo + k / 2, whole = k % 2 === 0; s += `<line x1="${X(v)}" y1="${y0 - (whole ? 10 : 6)}" x2="${X(v)}" y2="${y0 + (whole ? 10 : 6)}" stroke="${ink}" stroke-width="${whole ? 3 : 2}"/>` + (whole ? `<text x="${X(v)}" y="${y0 + 36}" font-size="${o.fs || 24}" text-anchor="middle" fill="${ink}">${v}</text>` : '');
-    if (o.tap) s += `<rect data-t="v${k}" x="${X(v) - dx / 2}" y="10" width="${dx}" height="${y0 + 20}" fill="transparent"/>`; }
-  const stack = {}; xs.forEach((x, i) => { if (x == null) return; stack[x] = (stack[x] || 0) + 1; const y = y0 - 22 - (stack[x] - 1) * 30;  s += `<text x="${X(x)}" y="${y + 9}" font-size="30" font-weight="700" text-anchor="middle" fill="${o.col || '#2f6b4f'}" pointer-events="none">X</text>` + (o.names ? `<text x="${X(x) + 14}" y="${y - 2}" font-size="17" fill="${ink}" pointer-events="none">${o.names[i]}</text>` : ''); });
-  if (o.title) s += `<text x="${W / 2}" y="${H - 8}" font-size="18" text-anchor="middle" fill="${ink}">${o.title}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">${s}</svg>`; }
-function tjPods(then) { const J = TJ(); J.seen.pods = true; save();
-  const words = 'Last season\'s bean pods, pinned on the Greenhouse wall. Each X is one pod, marked over its length in centimetres. The marks between the numbers are halves. How many pods were at least 6 and a half centimetres long? At least means 6 and a half, or longer. Count the X\'s at 6 and a half and to the right of it: 1, then 2 at 7, then 1 at 7 and a half. That is 4 pods.';
-  tjOpen(tjPage(`<h3>Last season's bean pods</h3><p class="tjsub">Each X is one pod. Length in centimetres.</p><div class="tjchart">${tjPlot(TPODS, 4, 8, { title: 'centimetres' })}</div>`),
-    `<p class="eyebrow">The Greenhouse · a finished line plot, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the seedlings' : 'Step back')}</div>`, 'j11');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
-function tjJ11Start() { const J = TJ();
-  if (J.done.j11) return tSay('The tall seedlings are in the Stardust\'s seed tray. The short ones stay here to grow.');
-  if (!J.asked1011) return tSay('A tray of eight small seedlings, each with a letter on its pot.');
-  if (!J.seen.pods) { tjPods(tjJ11Start); return; }
-  if (!J.j11) J.j11 = { cur: 0, x: [null, null, null, null, null, null, null, null], step: 'plot', tries: 0 }; save(); tjJ11(); }
-const TJ11N = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-function tjJ11() { const J = TJ(), s = J.j11, v = tjNums4(), i = s.cur, h = v.h[i], cm = 26, base = 330, head = `<p class="eyebrow">The Greenhouse · the seedlings</p>`;
-  const ruler = `<rect x="40" y="${base - 10 * cm - 6}" width="44" height="${10 * cm + 12}" fill="#f3d98a" stroke="#4a3420" stroke-width="2"/>` + [...Array(21)].map((_, k) => { const y = base - k * cm / 2, whole = k % 2 === 0; return `<line x1="84" y1="${y}" x2="${84 - (whole ? 20 : 11)}" y2="${y}" stroke="#4a3420" stroke-width="${whole ? 2.5 : 1.5}"/>` + (whole ? `<text x="56" y="${y + 6}" font-size="17" font-weight="700" text-anchor="middle" fill="#4a3420">${k / 2}</text>` : ''); }).join('');
-  const plant = `<rect x="110" y="${base}" width="70" height="26" fill="#8a5a2b" stroke="#4a3420" stroke-width="2"/><text x="145" y="${base + 19}" font-size="16" text-anchor="middle" fill="#fff">${TJ11N[i]}</text><path d="M145 ${base} L145 ${base - h * cm}" stroke="#3a8a4a" stroke-width="5"/><path d="M145 ${base - h * cm + 10} q-18 -6 -24 -18 q16 2 24 14 Z M145 ${base - h * cm + 10} q18 -6 24 -18 q-16 2 -24 14 Z" fill="#4aa35a"/><line x1="84" y1="${base - h * cm}" x2="145" y2="${base - h * cm}" stroke="#4a3420" stroke-width="1" stroke-dasharray="4 4"/>`;
-  const tabs = TJ11N.map((n, k) => `<button type="button" class="tjarrow${k === i ? ' on' : ''}" data-t="s${k}">${n}${s.x[k] != null ? ' ✓' : ''}</button>`).join('');
-  if (s.step === 'ask') {
-    tjOpen(`<div class="tjtwo tjone tjwiden"><div class="tjsheet tjwide">${tjPlot(s.x, 4, 10, { W: 560, H: 320, names: TJ11N, title: 'height in centimetres' })}</div></div>`,
-      `${head}<p class="q">Chief Nok: "Only seedlings at least ${tjHalf(v.T)} centimetres tall will survive the trip. How many are at least ${tjHalf(v.T)} centimetres?"</p><div class="field"><input id="tjn" type="text" inputmode="numeric" maxlength="1" aria-label="How many"><button class="btn" type="button" id="tjok">Tell the Chief</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j11');
-    try { padShow && padShow($('tjn')); } catch (e) {}
-    tjOn('tjleave', () => tjClose('You step back from the seedlings.'));
-    tjOn('tjok', () => { const n = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10), m = $('tjmsg'); if (isNaN(n)) return; if (n === v.n) return tjJ11Win(); s.tries++; save();
-      const more = v.h.filter(x => x > v.T).length;
-      m.textContent = n === more ? `Look at the words again: at least ${tjHalf(v.T)}. A seedling exactly ${tjHalf(v.T)} centimetres tall counts too.` : n > v.n ? 'Then a short one would go aboard, and wilt on the shelf. Count again.' : 'Then a good one would be left behind. Count again.'; });
-    return; }
-  tjOpen(`<div class="tjtwo tjkeep tj11 tjwiden"><div class="tjsheet tjnarrow"><div class="tj9tabs">${tabs}</div><svg viewBox="0 0 220 370" width="100%" height="100%">${ruler}${plant}</svg></div><div class="tjsheet tjwide"><h4>Your line plot: height in centimetres</h4>${tjPlot(s.x, 4, 10, { W: 520, H: 300, tap: 1, names: TJ11N })}</div></div>`,
-    `${head}<p class="q">Measure seedling ${TJ11N[i]} against the ruler, to the half centimetre. Then tap its height on your line plot.</p><div class="row">${tjBtn('tjdone', 'My line plot is done')}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j11');
-  tjTaps(t => { if (t[0] === 's') { s.cur = +t.slice(1); save(); return tjJ11(); } if (t[0] === 'v') { s.x[i] = 4 + (+t.slice(1)) / 2; const nx = s.x.findIndex(x => x == null); if (nx >= 0) s.cur = nx; save(); beep(560, .04); tjJ11(); } });
-  tjOn('tjleave', () => tjClose('You step back from the seedlings. Your line plot is kept.'));
-  tjOn('tjdone', () => { const m = $('tjmsg'); if (s.x.some(x => x == null)) { m.textContent = `Every seedling needs its X. ${s.x.filter(x => x == null).length} still to measure.`; return; }
-    const off = s.x.filter((x, k) => x !== v.h[k]).length; if (off) { s.tries++; save(); m.textContent = `${off} of the 8 X's ${off === 1 ? 'is' : 'are'} not at ${off === 1 ? 'its' : 'their'} seedling's height. Measure again: tap a letter.`; return; }
-    s.step = 'ask'; save(); chime(); tjJ11(); }); }
-function tjJ11Win() { const J = TJ(), v = tjNums4(); J.done.j11 = true; S.log.push({ what: 'Tally Station: the seedlings', skill: 'Measure to the half centimetre; a line plot; "at least" (AERO 3.MD.4)', result: `${v.n} at least ${tjHalfS(v.T)} cm, in ${(J.j11.tries || 0) + 1} tries` }); save(); chime(); tjClose();
-  tSay(`Chief Nok: "${v.n} seedlings, all at least ${tjHalf(v.T)} centimetres. They'll survive the trip." She moves them to the Stardust's seed tray. Fresh food for the way home.`); }
 /* the spots the jobs answer */
 function tjSpot(id) { const t = TS(), J = TJ();
   if ((id === 'crate' || id === 'welcomeCrate' || id === 'handbook') && t.room === 'docking') { if (!tHas('handbook')) { tSay('A welcome crate, by the door. On top lies a book: "The Station Handbook. Charts are how this station talks. Learn to read them."', [['Take the Handbook', () => { tGive('handbook'); tFaces(); tSay('You take the Station Handbook. It goes in your Bag. Tap it there to read.'); }, 1]]); return true; } tSay('The welcome crate. Empty now.'); return true; }
@@ -8954,8 +8854,6 @@ function tjSpot(id) { const t = TS(), J = TJ();
   if (id === 'clipboard' && t.room === 'food') { tjMeds(null); return true; }
   if ((id === 'foodChart' || id === 'drinksChart') && t.room === 'galley') { tjJ8Start(); return true; }
   if ((id === 'can' || id === 'bed3') && t.room === 'greenhouse') { tjJ14Start(); return true; }
-  if ((id === 'bed1' || id === 'growLight' || id === 'timer') && t.room === 'greenhouse') { tjJ10Start(); return true; }
-  if ((id === 'bed2' || id === 'seedTray' || id === 'beanPlot') && t.room === 'greenhouse') { tjJ11Start(); return true; }
   if (id === 'dish' && t.room === 'listening') { tjJ6Start(); return true; }
   return false; }
 /* TJOBS-END */
