@@ -150,7 +150,7 @@ Version 117.1 is a hotfix I made on 1 December, in class time. It changes J9, th
 
 | Thread | Session id | Doing now | Waiting for |
 |---|---|---|---|
-| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | Version 118, the guidance pass (section 4a). Branch `claude/stardust-build-2026-11-30`. Brief: `HANDOFF_Stardust_Build_2026-11-30.md`. | Its own work. It sends you the head. |
+| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | Version 121, the interaction pass (take, use, drop, put; natural verbs; `proposals/GMQ_Interaction_And_Shared_World_v1_2026-12-01.md` §3). 118 to 120 done. Branch `claude/stardust-build-2026-11-30`. Brief: `HANDOFF_Stardust_Build_2026-11-30.md`. | Its own work. It sends you the head. |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`, the walk maps, the cut-outs and the prompt books. Done 1 December: the furniture audit (2ec2a93, 44df650, 5a5e9b0) and the stick-free C4. Still: the book panel layout, if the builder asks. Branch `claude/painted-rooms-2026-11-30`. | Marc's Gemini pictures |
 | **Server, class battles** | `session_0175gYCV8LzNsZuQ5cx3niFm` | Done: server 0.4.1, the zip with game 114, the class battles guide. | You: "rebuild the zip with 118" |
 | **Friendly battles** | `session_0175gYCUL88S4r9pGeFDVUyH` | Done: friendly battles with own ship, upgrades and cards (in 114 and later). Brief: `HANDOFF_Friendly_Battles_2026-12-01.md`. | — |
@@ -158,6 +158,7 @@ Version 117.1 is a hotfix I made on 1 December, in class time. It changes J9, th
 | **Stardust story** | `session_0175gYCU7EyaZyKSW793cgMS` | Writes only. It knows the story, the jobs and the secrets. | Marc's open Stardust questions |
 | **Battle** (piece, cards.json) | `session_0175gYCT7x7QR3vk1iJ6wccg` | Owns `docs/battle/*`. | Marc's card answers |
 | **Standards and tracker** | `session_0175gYCTrzUYZKtPjotMiHhF` | Keeps `proposals/GMQ_Tracker_v1_2026-11-29.md` current. **Tell it that 117.1 is live, and 118 when it is.** | You |
+| **Lengthar story** (new, 1 December) | `session_0175gYCTJBGHNNFfBPFHW4YJ` | Rewrites Lengthar so the maths sits inside the story (Marc: "keep Lengthar... the math is embedded within the story"), plus a new opening for Xylophora. Writes only. Brief: `HANDOFF_Lengthar_Story_2026-12-01.md`. Branch `claude/lengthar-story-2026-12-01`. | Its own work; it sends you the note |
 | **Music** | `session_0175gYCWGdLDVHNDyPwb88Yh` | Its piece is done. Wiring it is still to do (see `HANDOFF_Main_Thread_2026-11-29.md` §4b-3). | A quiet moment between versions |
 
 Marc said the older threads use too many tokens. **Start a new thread with its own `HANDOFF_*.md`** rather than reviving a long one. Then add it to this table, or to your own handoff. Older threads (story, cards, game builder, the first main threads) are done. `list_sessions` shows them all.
