@@ -38,11 +38,11 @@
 
 | What | State |
 |---|---|
-| **Class link and preview** | **Version 118** (since 1 December, pushed by the main thread `session_0175gYCXEKhgQk3VUTHq5fc4`, branch `claude/nice-keller-lr30jo`; before that 117.1). https://christopherfi-dev.github.io/galaxy_math_quest/ and `/next/`. Check with `curl -s "https://christopherfi-dev.github.io/galaxy_math_quest/?x=$RANDOM" \| grep -o 'Sketch version [0-9.]*'` |
+| **Class link and preview** | **Class link: version 118.1** (118 plus J9's health list explained; a class hotfix). **Preview: version 120** (119 the Greenhouse and 120 the end of Stardust, reviewed; every job on Tally Station built). Waiting for Marc's "push 119" or "push 120". Main thread since 1 December: `session_0175gYCXEKhgQk3VUTHq5fc4`, branch `claude/nice-keller-lr30jo`. |
 | **The class** | Marc's class of **16 children plays the class link live, in class, as a beta** ("They know it's beta. That's how I get feedback."). He sends photos of faults from class. Treat each one fast. |
 | **Pages branch** | GitHub Pages serves `claude/trusting-edison-vl78nc`. Every thread pushes notes there (merge first). Only you push `docs/index.html` and `docs/next/index.html`. |
 | **Marc's server** | The test folder at his site's `/gmq-test/` has **server 0.4.1 with game 114** (zip at commit 6f84513, sha256 `f7c8841d…`). This is if he followed `proposals/GMQ_Class_Battles_Guide_2026-12-01.md`; he did not confirm he upgraded. **Children battle each other there** (practice battles; friendly battles after the 15 station tasks done on the server). The class link has computer battles only. **His server address is NOT in this repository on purpose.** |
-| **Version 118** | **Done and live** (section 4a). It added J9's bigger labels and `tUnstick` (see `INFO_FROM_MARC.md`). Next: 119, the Greenhouse, with the Stardust builder. |
+| **Versions 118 to 120** | 118 live (with J9's labels and `tUnstick`), 118.1 live (J9's health list), 119 and 120 on the preview. The Stardust builder has stopped and waits for the next piece. See `INFO_FROM_MARC.md` for what is open for Marc. |
 
 ### What 117.1 is
 
