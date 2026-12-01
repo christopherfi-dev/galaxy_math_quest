@@ -62,6 +62,21 @@ When every built job is done, nothing is left open. The Chief, the Hint and the 
 - **No walking on furniture** (Marc's class, 117): the painted rooms thread's 2ec2a93, 44df650 and 5a5e9b0 synced whole: every piece blocked to its feet, fronts for the Galley table, the card table and the ship, stand points moved off furniture.
 - **The food packing (117.1)**: the main thread's J9 block (bac407e) taken in as it stands: every short group named in its month, repack keeps the tally, the Chief's words from the second trip.
 
+## 6b. A wrong-answer child is told something new each time
+
+[The new main thread, before the class push: "a wrong-answer child repeating each job's failure three times and being told something new each time."] Before 118, most jobs gave the same words when the same mistake was made again.
+
+Now every failure point has three levels, counted for that step only (`tjHelp`):
+1. what is wrong (as before);
+2. the same, plus a way to work it out (for example: "Try this: one month at a time, make a mark for each line on its page. Count the marks in fives.");
+3. the same, plus one thing to check (for example: "Start with January: your tally for it does not match its page.").
+
+The help never gives the answer. It names where to look, or the numbers already in the picture.
+
+Two faults in 114's dial words, found while reading them, are fixed: "1 degrees"; and a cold room turned too little said "Now too cold" (it was still too cold).
+
+Not covered by the new test: J9 (the main thread's 117.1 block: its trip names what went wrong, and the Chief's words change from the second trip; the same packing three times gives the same trip); J6's live count (each replay changes what the child counted; its second and third messages differ, the first two are checked by hand).
+
 ## 7. What could prove this wrong (check these)
 
 - A child who never looks at the floor may miss the doorway light. The arrow is large and yellow, but the test can only check that it is drawn, not that a child sees it. Watch one child in class.
