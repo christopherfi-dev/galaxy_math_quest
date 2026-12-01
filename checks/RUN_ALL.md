@@ -328,6 +328,8 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
     - the Chief: sitting while shut in, no stick when free, the stick only once given; the secret vent not lit once the power is back unless found;
     - one secret count on Tally Station; the open visitors' book; graph questions as sentences; the question box; bar colours; nothing speaks unless Read to me is tapped.
   - `tally_jobs_test.js`: the Hangar screen says LOG WAITING until the log is done. `tally_test.js`: the launch console has its own story line and the open jobs, never "comes soon".
-  - PASS: `tally_guide_test.js` (three sizes), `tally_jobs_test.js` (three sizes, with 117.1's J9 checks), `tally_jobs_check.py`, `rooms_stardust_walk_test.js`, `tally_rooms_sync.py`.
+  - New `node checks/tally_wrong_test.js` (under a minute): a wrong-answer child gives the same wrong answer three times at each of 15 failure points (J2 tally, graph, month; J3; J4 dial in a fine room, dial the wrong amount, wall chart; J5 trip, freed units; J6 picture graph; J7 sort; J8 kind, amount; J14; J12 pump). The three messages must differ (the 2nd adds a way to work it out, the 3rd one thing to check). Not covered: J9 (the main thread's 117.1 block) and J6's live count.
+  - `tally_test.js`: the cadet stands beside the seated Chief (her open side, away from the telescope).
+  - PASS: `tally_guide_test.js` (three sizes), `tally_jobs_test.js` (three sizes, with 117.1's J9 checks), `tally_wrong_test.js`, `tally_test.js`, `tally_jobs_check.py`, `rooms_stardust_walk_test.js`, `tally_rooms_sync.py`.
   - A shortcut, said plainly: the guide test puts the cadet in each room directly (it does not walk there) for the cue checks; the walks with real taps run from two far rooms per stage on the iPad, one on the others.
   - Not run: the full set, an iPad, WebKit.
