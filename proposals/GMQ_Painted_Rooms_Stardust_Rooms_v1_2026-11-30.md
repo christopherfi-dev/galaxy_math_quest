@@ -229,3 +229,23 @@ Marc's class, playing 117: "We are also walking on things that are in the middle
 - **Fronts now carry the lit picture too.** Before, a front showed the dark room's picture even with the lights on.
 - **Every room lists its furniture's footprints** (`furniture`). The Stardust walk check walks the whole floor on a 10-unit grid and fails if the cadet's feet could stand inside one, or if a stand point is inside one: 16 rooms, 48 pieces.
 - **Chronosia screens:** the burrow, the pool, the rocks, the fountain, the portal's step and the lectern are blocked; the benches and the big rocks have fronts; houses and trees stand outside the walkable ground. Nothing to fix. One thing to decide: the Ring of Stones' low ring can be walked over. It is ankle-high, so I left it; block it if the story needs the inside closed.
+
+## 11. Taking painted things (1 December; the builder's version 121)
+
+Marc: "you want to take everything." Most loose things are cut-outs, which the game hides when taken. Two are painted into their rooms, so the pictures needed copies without them.
+
+- **The spare suit (Entry Hall):**
+  - `entry_dark_nosuit` and `entry_lit_nosuit` are the room's pictures with the hook empty.
+  - `suit` is the suit as a cut-out, for the Bag. `places.suit` gives its box in the picture.
+- **The mug on the Galley table:** `r10_dark_nomug` and `r10_lit_nomug`, and `mug_painted` as a cut-out. The `cup` place (C3's mug) sits on the same spot.
+- **The switch:** a room's `alt: { flag, dark, lit }`.
+  - When the game sets the flag (`suitTaken`, `cupTaken`), the room shows the other pictures.
+  - The fronts follow too, so the table's front never brings the mug back.
+  - `applyLight()` makes the swap. The walk check sets each flag, sees every picture swap, and sees them come back when it is cleared.
+- **How the pictures were made:** `checks/rooms_take_out.py` fills each row of the hole by blending the picture just left and right of it. That suits things in front of plain walls and table tops whose lines run straight across. I checked both by eye, dark and lit; neither leaves a ghost.
+- **Other painted things a child might want to take** (each is one more job of the same kind, if the builder wants it):
+  - the slippers (Living Quarters)
+  - the pill bottles and tray (Sick Bay)
+  - the tins on the high shelf (Galley)
+  - the playing cards and the potted plant (Common Room)
+  - the green box (Control Room)

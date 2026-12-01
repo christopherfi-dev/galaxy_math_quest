@@ -114,6 +114,17 @@ const BOARD = {
     const fr = await p.evaluate(() => ['docking', 'galley', 'common'].map(id => { const el = GMQRooms.roomEls[id]; return id + ':' + el.querySelectorAll('.front').length + '/' + el.querySelectorAll('.front .frontLit').length; }));
     ok(fr.every(s => /:1\/1$/.test(s)), `the Docking Bay's ship, the Galley's table and the Common Room's card table each have a front, with its lit copy (${fr.join(', ')})`);
   }
+  // taking a painted thing (121): the game sets the room's alt flag, and the room's pictures (and its fronts' copies) become the ones without it
+  {
+    const srcs = () => p.evaluate(() => ['entry', 'galley'].map(id => [...GMQRooms.roomEls[id].querySelectorAll('img.bg, img.frontImg, img.frontLit')].map(i => i.getAttribute('src').split('/').pop()).join(' ')));
+    const before = await srcs();
+    await p.evaluate(() => { GMQRooms.state.suitTaken = true; GMQRooms.state.cupTaken = true; GMQRooms.applyLight(); });
+    const taken = await srcs();
+    await p.evaluate(() => { GMQRooms.state.suitTaken = false; GMQRooms.state.cupTaken = false; GMQRooms.applyLight(); });
+    const back = await srcs();
+    ok(!/nosuit|nomug/.test(before.join(' ')) && taken[0].split(' ').every(s => /nosuit/.test(s)) && taken[1].split(' ').every(s => /nomug/.test(s)) && back.join() === before.join(),
+       `taking the suit and the mug swaps the Entry Hall's and the Galley's pictures (and the table's front) to the ones without them, and back (${taken.join(' | ')})`);
+  }
   // J12: the game moves a Hangar gauge's needle (setDial); a room without gauges says no
   {
     const r = await p.evaluate(() => { const d = GMQRooms.roomEls.hangar._dials[1], before = d.innerHTML; const ok1 = GMQRooms.setDial('hangar', 1, 4); return { ok1, changed: d.innerHTML !== before, none: GMQRooms.setDial('food', 0, 4) }; });
