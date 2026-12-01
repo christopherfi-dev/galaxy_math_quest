@@ -8094,7 +8094,7 @@ const tWho = () => TS().chief === 'free' ? 'food' : 'observatory';
 /* things the game stands on the floor (cut-outs). Where each stands waits on the painted rooms thread's walk maps: until a room is built, its things are not shown. */
 const TTHINGS = { robot: { img: 'robot', room: 'fuel', x: 1540, y: 805, h: 150, stand: [1420, 850] }, chief: { img: 'c4b_front', room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] } };
 const TCHIEF = { observatory: { room: 'observatory', x: 1460, y: 705, h: 380, stand: [1370, 765] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1190, 660] } };      /* the cadet stands beside her, not in front (main thread's review) */
-const TPLACE_SKIP = { welcomeCrate: true, handbook: true };      /* no cut-out fits the welcome crate: the game draws it (tFaces) */
+const TPLACE_SKIP = { welcomeCrate: true, handbook: true, stores: true };      /* no cut-out fits the welcome crate: the game draws it (tFaces) */
 /* when a placed cut-out shows: hidden ones are secrets until found, or things taken */
 const TPLACE_SHOW = { ravisBunk: () => false, wallPanel: () => false, floorHatch: () => false, present2: () => false, present3: () => false, birthdayCard: () => false, recorder: () => false, beeper: t => !!t.found.nook,      /* the birthday hunt's things go into the pocket when found; the beeper stays by the open hatch */
   underBed: t => !t.found.notebook, emptyBed: t => !!t.planted, chiefLocker: t => !t.gave.locker, underBunk: t => !!t.found.tin, tinShelf: () => false, behindCrates: () => false, cupboard: t => !t.taken.firstaid, diary: () => true };
@@ -8219,8 +8219,9 @@ function tVent() { const t = TS();
   return tSay('The vent down to the Greenhouse.', [['Climb down', () => tGoVent('greenhouse'), 1]]); }
 function tGoVent(to) { if (!tBuilt(to)) return tSay(`The vent leads to the ${TNAME[to]}. Its picture is not in the game yet.`); const R = TALLY.api.ROOMS[to], sp = R.spots.find(s => s.id === 'vent'); TALLY.api.place(to, sp ? sp.stand[0] : R.start.x, sp ? sp.stand[1] : R.start.y, 'front'); tArrive(to); }
 function tChief() { const t = TS();
-  if (t.chief === 'free' && !TJ().askedC) { const J = TJ(); J.askedC = true; save(); drawMission && setTimeout(() => { try { drawMission(); } catch (e) {} }, 0);
-    return tSay('Chief Nok: "Thank you for finding me, Cadet. Now, two jobs. The Stardust\'s sealed stores came out of their lockers in a heap, here. Help me sort them, first by food group, then by how long they last. And in the Galley, the crew\'s food charts: tell me which food they ate much less of by the end. That is what they will miss most."'); }
+  const gifts = () => { const B = []; [['cocoa', 'Give her the cocoa'], ['presents', 'Give her the presents'], ['badge', 'Give her the badge'], ['stick', 'Give her the walking stick']].forEach(([k, l]) => { if (tHas(k)) B.push([l, () => tChiefGift(k), 1]); }); return B; };      /* her ask never hides what the child carries for her */
+  if (t.chief === 'free' && !TJ().askedC) { const J = TJ(); J.askedC = true; save(); setTimeout(tFaces, 0); drawMission && setTimeout(() => { try { drawMission(); } catch (e) {} }, 0);
+    return tSay('Chief Nok: "Thank you for finding me, Cadet. Now, two jobs. The Stardust\'s sealed stores came out of their lockers in a heap, here. Help me sort them, first by food group, then by how long they last. And in the Galley, the crew\'s food charts: tell me which food they ate much less of by the end. That is what they will miss most."', gifts()); }
   if (t.chief === 'free') { const B = []; [['cocoa', 'Give her the cocoa'], ['presents', 'Give her the presents'], ['badge', 'Give her the badge'], ['stick', 'Give her the walking stick']].forEach(([k, l]) => { if (tHas(k)) B.push([l, () => tChiefGift(k), 1]); });
     return tSay('Chief Nok: "Thank you for finding me, Cadet. The Stardust\'s crates are here. Soon I\'ll need your help to fill them."' + (B.length ? '' : ''), B); }
   const B = tHas('firstaid') ? [['Give her the first-aid kit', () => { tDrop('firstaid'); t.chief = t.power ? 'free' : 'bandaged'; save(); tSay(t.power ? 'She wraps her ankle. "Much better. The door is open now. I\'ll go down to Food Storage and get the Stardust\'s crates ready. Come and find me there."' : 'She wraps her ankle. "Much better. But that door is still sealed, and I don\'t fit through the vent like you do. Get the power back, Cadet."'); if (t.chief === 'free') TALLY.api.refresh(); }, 1]] : [];
@@ -8302,7 +8303,7 @@ function tAct(text, out) { const t = TS(); const tk = text.split(/\s+/).filter(w
 /* the piece's spot names on the test page, and the names the story uses */
 const TALIAS = { duty: 'dutyBoard', frames: 'leftFrame', frames2: 'rightFrame', prints: 'tracks', glow: 'wheelBlock', bench2: 'bench',
   mcscreen: 'mcScreen', wallchart: 'wallChart', powerpanel: 'board', generator: 'lever', plants: 'bed1', plants2: 'bed2', plants3: 'bed3', tv: 'bigScreen', cards: 'cardTable',
-  purifier: 'cleaner', tankF: 'testTank', barrels: 'drums', shelves: 'shelf', 'sickbay.chart': 'heightChart', 'sickbay.nook': 'underBed', 'control.console': 'controlDesk' };      /* the painted rooms thread's spot names -> the story's */
+  purifier: 'cleaner', tankF: 'testTank', barrels: 'drums', shelves: 'shelf', 'sickbay.chart': 'heightChart', 'sickbay.medShelf': 'cupboard', 'sickbay.nook': 'underBed', 'control.console': 'controlDesk' };      /* the painted rooms thread's spot names -> the story's */
 const tAlias = id => TALIAS[TS().room + '.' + id] || TALIAS[id] || id;
 /* ---- the rooms are the painted rooms thread's (docs/rooms/index.html, 30 November, its 9a743e7: every room and spot under the story's names), copied whole
    between the GMQ ROOMS lines. Each room's 'places' say where Marc's cut-outs stand; the game draws them (TTHINGS below) and hides any that would show a secret early. */
@@ -8324,7 +8325,14 @@ function tFaces() { if (!TALLY.api) return; const R = TALLY.api.ROOMS;
     const F = room.faces || {}, i = tjRoomOf(id);
     if (F.thermoSign && i >= 0) { const w = tjWarmOf(i); svg += tOnFace(F.thermoSign, 100, 64, `<rect x="2" y="2" width="96" height="60" rx="6" fill="#f3e9cf" stroke="#4a3420" stroke-width="3"/><text x="50" y="25" font-size="17" font-weight="700" text-anchor="middle" fill="#4a3420" font-family="sans-serif">SAFE</text><text x="50" y="50" font-size="19" text-anchor="middle" fill="#4a3420" font-family="sans-serif">${w.lo} to ${w.hi}</text>`); }
     if (F.logscreen) svg += tOnFace(F.logscreen, 100, 70, `<rect x="0" y="0" width="100" height="70" fill="#0b2233"/><text x="50" y="26" font-size="15" text-anchor="middle" fill="#9fdcff" font-family="sans-serif">SHUTTLE</text><text x="50" y="46" font-size="15" text-anchor="middle" fill="#9fdcff" font-family="sans-serif">LOG</text><rect x="40" y="54" width="20" height="4" fill="#9fdcff"><animate attributeName="opacity" values="1;0;1" dur="1.4s" repeatCount="indefinite"/></rect>`);
+    const mini = (vals, top, col) => `<rect x="0" y="0" width="100" height="60" fill="#f3e9cf" stroke="#4a3420" stroke-width="2"/><line x1="8" y1="54" x2="94" y2="54" stroke="#4a3420" stroke-width="1.5"/>${vals.map((v, i) => `<rect x="${10 + i * 84 / vals.length}" y="${54 - 46 * v / top}" width="${84 / vals.length * .6}" height="${46 * v / top}" fill="${col}"/>`).join('')}`;
+    if (F.foodChart) { const v = tjWarm(); svg += tOnFace(F.foodChart, 210, 64, `<g>${mini([...TJ8A.slice(0, 4).map(k => v.first[k]), v.fresh[0], v.fresh[1]], 500, '#3a8a6a')}</g><g transform="translate(110 0)">${mini([...TJ8B.slice(0, 4).map(k => v.last[k]), v.store[0], v.store[1]], 500, '#3a8a6a')}</g>`); }
+    if (F.drinksChart) svg += tOnFace(F.drinksChart, 210, 64, `<g>${mini(TDRINKS.first, 14, '#8a5a2b')}</g><g transform="translate(110 0)">${mini(TDRINKS.last, 14, '#8a5a2b')}</g>`);
+    if (F.sortShelf) { const J = TJ(), done = J.done.j7, v = tjNums3(); if (done || J.askedC) svg += tOnFace(F.sortShelf, 200, 170, [0, 1, 2, 3].map(g => { const x = (g % 2) * 100, y = Math.floor(g / 2) * 85; return `<rect x="${x + 4}" y="${y + 6}" width="92" height="74" rx="6" fill="#d9c28e" stroke="#4a3420" stroke-width="3"/><text x="${x + 50}" y="${y + 24}" font-size="11" text-anchor="middle" fill="#4a3420">${['Fruit & veg', 'Grains', 'Protein', 'Dairy'][g]}</text>${done ? v.packs.filter(i => TFOOD[i][1] === g).map((p, k) => `<rect x="${x + 14 + k * 38}" y="${y + 34}" width="32" height="38" rx="3" fill="#fff8e8" stroke="#8a6a3a" stroke-width="2"/>`).join('') : ''}`; }).join('')); }
     const P = room.places || {};
+    if (P.stores) { const c = P.stores, x0 = c.x - c.w / 2, y0 = c.y; let h = '';      /* the heap of sealed packs, on the floor until it is sorted: its own layer, at its own depth */
+      if (!TJ().done.j7) h = `<ellipse cx="${c.x}" cy="${y0}" rx="${c.w * .55}" ry="9" fill="#0006"/>` + [[0, 0, '#c9b48a'], [34, -6, '#b98a5a'], [68, 0, '#d8c08a'], [104, -4, '#a8bcc8'], [16, -30, '#e0c27a'], [52, -34, '#c8a0a0'], [88, -28, '#b8c89a'], [40, -58, '#d0b080']].map(([dx, dy, col]) => `<rect x="${x0 + 8 + dx}" y="${y0 - 30 + dy}" width="40" height="30" rx="4" fill="${col}" stroke="#4a3420" stroke-width="2.5"/><line x1="${x0 + 14 + dx}" y1="${y0 - 18 + dy}" x2="${x0 + 40 + dx}" y2="${y0 - 18 + dy}" stroke="#4a3420" stroke-width="2"/>`).join('');
+      const d = tLayer(id, 'theap', h); if (d) { d.classList.add('dress'); d.style.cssText = `left:0;top:0;width:2000px;height:1125px;z-index:${Math.round(c.y)}`; d.querySelector('svg').innerHTML = h; } }
     if (P.welcomeCrate) { const c = P.welcomeCrate, x = c.x - c.w / 2, y = c.y - c.h, W = c.w, H = c.h; z = Math.round(c.y) - 50;      /* under the Handbook on its lid; the cadet is kept in front by the room's block */
       svg += `<ellipse cx="${c.x}" cy="${c.y}" rx="${W * .55}" ry="7" fill="#0006"/><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#9a6a3a" stroke="#4a2e16" stroke-width="3"/>` +
         [1, 2].map(k => `<line x1="${x}" y1="${y + H * k / 3}" x2="${x + W}" y2="${y + H * k / 3}" stroke="#5d3a1c" stroke-width="2"/>`).join('') +
@@ -8661,7 +8669,7 @@ function tjJ7() { const J = TJ(), s = J.j7, v = tjNums3(), byG = s.step === 'gro
       $('tjmsg').textContent = `The Chief picks up the ${f[0].toLowerCase()}. "${byG ? f[3] : `Look at its label: good until the end of month ${v.months[j]}.`}"${wrong.length > 1 ? ` She puts ${wrong.length === 2 ? 'it and one more pack' : `it and ${wrong.length - 1} more packs`} back on the heap.` : ' She puts it back on the heap.'}`; return; }
     if (byG) { s.step = 'time'; s.bin = v.packs.map(() => -1); save(); chime(); tjJ7(); $('tjmsg').textContent = 'Every pack is in its group. Now sort them again.'; return; }
     tjJ7Win(); }); }
-function tjJ7Win() { const J = TJ(); J.done.j7 = true; S.log.push({ what: 'Tally Station: sorting the sealed stores', skill: 'Sort the same things two ways (by group, by how long they last)', result: `in ${(J.j7.tries || 0) + 1} tries` }); save(); chime(); tjClose();
+function tjJ7Win() { const J = TJ(); J.done.j7 = true; setTimeout(tFaces, 0); S.log.push({ what: 'Tally Station: sorting the sealed stores', skill: 'Sort the same things two ways (by group, by how long they last)', result: `in ${(J.j7.tries || 0) + 1} tries` }); save(); chime(); tjClose();
   tSay('Chief Nok: "Sorted two ways. Now I know what we have, and what must be eaten first. We can pack the Stardust properly."'); }
 
 /* ---- J8, what the crew ate (Galley). The numbers are the six-room ship's, checked in checks/stardust_quest_check.py. */
@@ -8717,7 +8725,7 @@ function tjSpot(id) { const t = TS(), J = TJ();
   if (id === 'heaterDial' && t.room === 'food') return tjTherm('food') || (tSay('A small box with a tiny screen and three knobs: the heater\'s controls. Mission Control hasn\'t asked about the heaters yet.'), true);
   if (id === 'lever' && t.room === 'power') { tjLever(); return true; }
   if (id === 'board' && t.room === 'power') { tjJ5Start(); return true; }
-  if ((id === 'crate1' || id === 'stores') && t.room === 'food') { tjJ7Start(); return true; }
+  if ((id === 'crate1' || id === 'stores' || id === 'sortShelf') && t.room === 'food') { tjJ7Start(); return true; }
   if (id === 'clipboard' && t.room === 'food') { tjMeds(null); return true; }
   if ((id === 'foodChart' || id === 'drinksChart') && t.room === 'galley') { tjJ8Start(); return true; }
   if ((id === 'can' || id === 'bed3') && t.room === 'greenhouse') { tjJ14Start(); return true; }
@@ -8982,12 +8990,14 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1840,860],[1850,920],[1300,920],[1300,995],[700,995],[700,920],[150,920],[160,860],[360,520]],
       blocks: [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1040,540],[1520,540],[1520,790],[1040,790]]],
       start: { x: 1000, y: 850, face: 'back' },
+      faces: { foodChart: [[643,190],[787,190],[787,280],[643,280]], drinksChart: [[1276,104],[1424,104],[1424,168],[1276,168]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { cup: { img: 'c3_mug', x: 1365, y: 600, h: 32 }, tinShelf: { img: 'c3b_cocoa', x: 560, y: 210, h: 40 }, wallPanel: { img: 'c8_map_right', x: 1505, y: 445, h: 85 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'cup', box: [1320,560,1410,630], stand: [1350,830], face: 'back' },
         { id: 'table', box: [1040,500,1520,790], stand: [990,820], face: 'right' },
         { id: 'tinShelf', box: [500,130,630,280], stand: [860,500], face: 'left' },
-        { id: 'foodChart', box: [630,150,800,260], stand: [860,520], face: 'back' },
+        { id: 'foodChart', box: [632,178,796,292], stand: [860,520], face: 'back' },
+        { id: 'drinksChart', box: [1270,95,1430,175], stand: [1230,480], face: 'right' },
         { id: 'fridge', box: [1270,140,1440,440], stand: [1230,480], face: 'right' },
         { id: 'wallPanel', box: [1450,330,1560,420], stand: [1500,470], face: 'back' },
         { id: 'stove', box: [400,330,560,560], stand: [600,610], face: 'left' },
@@ -9032,6 +9042,7 @@ var GMQRooms = (function () {
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
         { id: 'bed', box: [200,450,790,760], stand: [840,690], face: 'left' },
+        { id: 'medShelf', box: [615,120,785,320], stand: [700,470], face: 'back' },
         { id: 'cupboard', box: [540,90,850,370], stand: [700,470], face: 'back' },
         { id: 'heightChart', box: [1180,110,1260,400], stand: [1220,470], face: 'back' },
         { id: 'sink', box: [1250,250,1380,360], stand: [1320,470], face: 'back' },
@@ -9046,14 +9057,17 @@ var GMQRooms = (function () {
       depth: { yBack: 431, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
       floor: [[470,420],[1530,420],[1640,520],[1860,840],[1900,995],[100,995],[140,860],[360,520]],
-      blocks: [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]]],
+      blocks: [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]], [[395,645],[555,645],[555,695],[395,695]]],
       start: { x: 1000, y: 800, face: 'back' },
-      places: { clipboard: { img: 'c3_clipboard', x: 1197, y: 350, h: 55 }, behindCrates: { img: 'c3_seed_packet', x: 1520, y: 545, h: 48 } },   // where the cut-outs stand (the builder places them)
+      faces: { sortShelf: [[1234,204],[1426,204],[1426,372],[1234,372]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
+      places: { clipboard: { img: 'c3_clipboard', x: 1197, y: 350, h: 55 }, behindCrates: { img: 'c3_seed_packet', x: 1520, y: 545, h: 48 }, stores: { img: null, x: 475, y: 690, h: 70, w: 165 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'behindCrates', box: [1480,420,1560,560], stand: [1520,630], face: 'back' },
         { id: 'crate1', box: [560,340,760,520], stand: [700,580], face: 'back' },
         { id: 'crate2', box: [1270,380,1480,600], stand: [1220,660], face: 'right' },
         { id: 'clipboard', box: [1170,270,1225,350], stand: [1180,470], face: 'back' },
+        { id: 'sortShelf', box: [1230,180,1430,440], stand: [1180,480], face: 'right' },
+        { id: 'stores', box: [390,570,560,695], stand: [630,730], face: 'left' },
         { id: 'shelf', box: [580,180,780,420], stand: [870,470], face: 'left' },
         { id: 'heaterDial', box: [112,591,165,690], stand: [260,880], face: 'left' },
         { id: 'thermo', box: [47,575,120,767], stand: [260,880], face: 'left' },
