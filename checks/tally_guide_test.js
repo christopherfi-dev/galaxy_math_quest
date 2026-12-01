@@ -1,39 +1,44 @@
-// Version 118, the guidance pass (Marc, in class on 114: "I literally don't know where to go right now.").
-// Played as a lost child, at three sizes. For each stage of the main road (18 stages, from the first job to the last built one):
-//   from every room, Hint and look name the next job and give a way that reaches its room (the way's rooms are checked hop by hop
-//   against the station's board); from some rooms the way is FOLLOWED with real taps on the doors, and the job's spot is tapped at the end:
-//   it must start the job (a job fills the picture, or the spot answers with the job's own words).
-// Also: finished jobs say "Done! Next: ..."; no spot says "comes soon"; Mission Control nudges after 3 minutes with nothing new, never
-// during a job, at most once in 5 minutes; the Mission panel says where each job is, and how far along; one secret count on Tally Station;
-// the visitors' book is an open book whose words sit on its pages; the graph questions read as sentences in every theme; the question
-// sits in its own bright box; a colour's bar is that colour; nothing speaks unless the child taps Read to me.
+// Version 118, the guidance pass (Marc, in class on 114: "I literally don't know where to go right now."; and his revised brief:
+// "I don't want children relying on hints... It must be more clear about where to go").
+// Played as a lost child, at three sizes. For each stage of the built road (18 stages, from the first job to the last built one):
+//   from every room, the WORLD shows a cue toward an open job: a blinking thing in view, or one glowing doorway; following the glowing
+//   doorways (worked out hop by hop) always reaches a room with an open job. From far rooms the glowing doorways are FOLLOWED with real
+//   taps, and the job's thing is tapped at the end: it starts the job or answers in the job's own words.
+//   Hint and look name every open job and its room, and never give a route (no north, south, east, west, ladder, "From here").
+// Also: the Mission list names each job's room, and how far along; finished jobs say "Done!" and what is open; a spot still to come
+// has its own story line and what is open (never "comes soon"); at most ONE check-in from Mission Control after 5 minutes with nothing
+// new, never again for that job, never during a job; the end of the built road is said in the story; every HERE word is a child's
+// word; "take" on everything in every room answers in the story (never silence); tapping every thing answers; one secret count on
+// Tally Station; the visitors' book is an open book; graph questions read as sentences; the question sits in its own bright box;
+// a colour's bar is that colour; nothing speaks unless the child taps Read to me.
 // Run: node checks/tally_guide_test.js [folder for screenshots]
 const { chromium } = require('playwright'); const path = require('path');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2], bad = [];
 const want = (l, ok, x) => { if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 260) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 260) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ROOMS = ['docking', 'entry', 'hangar', 'food', 'galley', 'sickbay', 'water', 'fuel', 'common', 'engine', 'living', 'greenhouse', 'control', 'power', 'listening', 'observatory'];
-/* each stage: what the state is, and which job and room tNext must name */
+const ROUTE = /\b(north|south|east|west|ladder|from here|turn left|turn right)\b/i;
+/* each stage: what the state is, and one job (with its room) that must be open */
 const STAGES = [
-  ['a new cadet', '', 'j2', 'docking', 'book'],
-  ['the visitors\' book done', 'J.done.j2 = true; J.asked4 = true;', 'j3', 'hangar', 'logscreen'],
-  ['the shuttle\'s log done', 'J.done.j3 = true;', 'j4', null, 'thermo'],
-  ['two thermometers read', 'J.rec[0] = 20; J.rec[1] = 20;', 'j4', null, 'thermo'],
-  ['all thermometers read', 'J.rec = {0: 1, 1: 1, 2: 1, 3: 1, 4: 1};', 'j4', 'control', 'wallChart'],
-  ['the chart made', 'J.j4 = { bars: [0, 0, 0, 0, 0], chartOk: true };', 'j4', 'control', 'wallChart'],
-  ['the heater fixed', 'J.j4.fixed = true;', 'j4', 'power', 'lever'],
-  ['the power back', 'J.done.j4 = true; tPowerBack(true); J.asked56 = true;', 'j5', 'power', 'board'],
-  ['the power board done', 'J.done.j5 = true;', 'j6', 'listening', 'dish'],
-  ['the star count done', 'J.done.j6 = true; t.chief = "stuck";', 'chief', 'sickbay', 'cupboard'],
-  ['the kit carried', 'tGive("firstaid");', 'chief', 'observatory', 'chief'],
-  ['the Chief free', 'tDrop("firstaid"); t.chief = "free";', 'chief', 'food', 'chief'],
-  ['the Chief has asked', 'J.askedC = true;', 'j7', 'food', 'crate1'],
-  ['the stores sorted', 'J.done.j7 = true; J.asked9 = J.asked12 = true;', 'j8', 'galley', 'foodChart'],
-  ['the crew\'s food read', 'J.done.j8 = true;', 'j9', 'food', 'crate2'],
-  ['the food packed', 'J.done.j9 = true;', 'j12', 'fuel', 'testTank'],
-  ['the glass tank seen', 'J.seen.glass = true;', 'j12', 'hangar', 'tanks'],
-  ['the gauges noted', 'J.j12 = { notes: [1, 1, 1], full: [0, 0, 0], tries: 0 };', 'j12', 'fuel', 'pump'],
-  ['every job done', 'J.done.j12 = true;', 'end', null, null]];
+  ['a new cadet', '', 'j2', 'docking'],
+  ['the visitors\' book done', 'J.done.j2 = true; J.asked4 = true;', 'j3', 'hangar'],
+  ['the shuttle\'s log done', 'J.done.j3 = true;', 'j4', null],
+  ['two thermometers read', 'J.rec[0] = 20; J.rec[1] = 20;', 'j4', 'greenhouse'],
+  ['all thermometers read', 'J.rec = {0: 1, 1: 1, 2: 1, 3: 1, 4: 1};', 'j4', 'control'],
+  ['the chart made', 'J.j4 = { bars: [0, 0, 0, 0, 0], chartOk: true };', 'j4', 'control'],
+  ['the heater fixed', 'J.j4.fixed = true;', 'j4', 'power'],
+  ['the power back', 'J.done.j4 = true; tPowerBack(true); J.asked56 = true;', 'j5', 'power'],
+  ['the power board done', 'J.done.j5 = true;', 'j6', 'listening'],
+  ['the star count done', 'J.done.j6 = true; t.chief = "stuck";', 'chief', 'sickbay'],
+  ['the kit carried', 'tGive("firstaid");', 'chief', 'observatory'],
+  ['the Chief free', 'tDrop("firstaid"); t.chief = "free";', 'chief', 'food'],
+  ['the Chief has asked', 'J.askedC = true;', 'j7', 'food'],
+  ['the stores sorted', 'J.done.j7 = true; J.asked9 = J.asked12 = true;', 'j8', 'galley'],
+  ['the crew\'s food read', 'J.done.j8 = true;', 'j9', 'food'],
+  ['the food packed', 'J.done.j9 = true;', 'j12', 'fuel'],
+  ['the glass tank seen', 'J.seen.glass = true;', 'j12', 'hangar'],
+  ['the gauges noted', 'J.j12 = { notes: [1, 1, 1], full: [0, 0, 0], tries: 0 };', 'j12', 'fuel'],
+  ['every built job done', 'J.done.j12 = true;', 'end', null]];
 (async () => {
   const b = await chromium.launch();
   for (const [name, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) {
@@ -63,35 +68,44 @@ const STAGES = [
       return await p.evaluate(() => S.tally.room) === to ? '' : 'the walk ended elsewhere'; };
     await readAll();
     want(`${name}: one secret count on Tally Station (its own 25)`, /Tally Station secrets 0 of 25/.test(await p.evaluate(() => $('status').textContent)) && !/of 24/.test(await p.evaluate(() => $('status').textContent)), await p.evaluate(() => $('status').textContent));
-    for (let k = 0; k < STAGES.length; k++) { const [label, code, job, room0, spot] = STAGES[k];
+    for (let k = 0; k < STAGES.length; k++) { const [label, code, job, room0] = STAGES[k];
       await p.evaluate(code => { const t = TS(), J = TJ(); if (!J.rec) J.rec = {}; (new Function('t', 'J', code))(t, J); save(); }, code); await readAll();
-      const N = await p.evaluate(() => tNext());
-      want(`${name}: [${label}] the next step is ${job}`, N.job === job && (room0 === null || N.room === room0) && (spot === null || N.spot === spot), JSON.stringify(N));
-      // from every room: Hint and look give the next step and a way that the board agrees with
-      const rooms = name === 'ipad' ? ROOMS : [ROOMS[k % ROOMS.length], 'observatory'];
-      for (const r of rooms) { const reach = await p.evaluate(r => r !== 'observatory' || TS().power || true, r); if (!reach) continue;
-        await place(r); const Nr = await p.evaluate(() => tNext()); await p.evaluate(() => act('hint')); const hint = await last(); await p.evaluate(() => act('look')); const look = await last();
-        const way = await p.evaluate(() => { const n = tNext(); return n.room ? tWay(TS().room, n.room) : []; });
-        const okWay = Nr.room ? (r === Nr.room ? /It is here/.test(hint) : !!way && way.length > 0 && /From here: /.test(hint) && way.every(([d, x]) => hint.includes(x === 'food' ? 'Food Storage' : 'the ' + ({ docking: 'Docking Bay', entry: 'Entry Hall', hangar: 'Hangar', galley: 'Galley', sickbay: 'Sick Bay', water: 'Water Room', fuel: 'Fuel Store', common: 'Common Room', engine: 'Engine Room', living: 'Living Quarters', greenhouse: 'Greenhouse', control: 'Control Room', power: 'Power Room', listening: 'Listening Room', observatory: 'Observatory' })[x]))) : true;
-        const boardOk = await p.evaluate(([r, way]) => { if (!way) return false; let c = r; for (const [d, x] of way) { if (TBOARD[c][d] !== x) return false; c = x; } return true; }, [r, way]);
-        want(`${name}: [${label}] from ${r}: Hint names the next step and a way the board agrees with`, /^Next: /.test(hint) && okWay && boardOk, hint);
-        want(`${name}: [${label}] from ${r}: look names the things, the ways out, and the next step`, /You see: .*Ways out: .*Next: /.test(look), look); }
-      // follow the way with real taps from far rooms, then tap the job's spot
-      if (N.room || job === 'j4') { const starts = name === 'ipad' ? ['observatory', 'water'] : [k % 2 ? 'common' : 'sickbay'];
-        for (const r0 of starts) { const canStart = await p.evaluate(r0 => r0 !== 'observatory' || TS().power || TS().chief !== 'stuck' || true, r0); if (!canStart) continue;
-          await place(r0); const T0 = await p.evaluate(() => tNext()), way = await p.evaluate(() => tWay(TS().room, tNext().room)); if (!way) { want(`${name}: [${label}] a way from ${r0}`, false); continue; }
-          const res = await walk(way, T0.room); want(`${name}: [${label}] following the way from ${r0} with real taps reaches ${T0.room}`, res === '', res);
-          if (res) continue;
-          const before = await last(); await tapWait(T0.spot);
+      const O = await p.evaluate(() => tOpenJobs());
+      want(`${name}: [${label}] ${job === 'end' ? 'nothing is open' : job + ' is open' + (room0 ? ' in ' + room0 : '')}`, job === 'end' ? !O.length : O.some(x => x.job === job && (!room0 || x.room === room0)), JSON.stringify(O).slice(0, 220));
+      // from every room: the world shows a cue; following the glowing doorways reaches an open job; Hint and look name the jobs and rooms, no route
+      const rooms = name === 'ipad' ? ROOMS : [ROOMS[k % ROOMS.length], ROOMS[(k + 7) % ROOMS.length], 'observatory'];
+      for (const r of rooms) {
+        await place(r);
+        const c = await p.evaluate(() => { const r = TS().room, o = tOpenJobs(), here = o.filter(x => x.room === r), el = TALLY.api.roomEls[r], blinks = el ? el.querySelectorAll('.t-tcue .tblink, .t-tface .tblink').length : 0;
+          let cur = r, hops = 0; const seen = {}; while (o.length && !o.some(x => x.room === cur) && hops < 16) { const d = tCueDoor(cur); if (!d) break; seen[cur] = 1; cur = d[1]; hops++; if (seen[cur]) break; }
+          const door = tCueDoor(r); return { open: o.length, here: here.length, blinks, door: door && door[1], reach: !o.length || o.some(x => x.room === cur), hops, names: o.map(x => TNAME[x.room]) }; });
+        if (c.open) { want(`${name}: [${label}] from ${r}: the world shows a cue toward an open job (a blinking thing, or a glowing doorway)`, c.blinks > 0 && (c.here > 0 || !!c.door), JSON.stringify(c));
+          want(`${name}: [${label}] from ${r}: following the glowing doorways reaches an open job`, c.reach, JSON.stringify(c)); }
+        await p.evaluate(() => act('hint')); const hint = await last(); await p.evaluate(() => act('look')); const look = await last();
+        want(`${name}: [${label}] from ${r}: Hint names every open job's room, and gives no route`, !ROUTE.test(hint) && (c.open ? /^Open jobs: /.test(hint) && c.names.every(n => hint.includes(n)) : /That's all I need for today/.test(hint)), hint);
+        want(`${name}: [${label}] from ${r}: look names the things, the ways out, and the open jobs`, /You see: .*Ways out: .*(Open jobs: |That's all I need)/.test(look) && !ROUTE.test(look.split('Ways out:')[1].split('.').slice(1).join('.')), look); }
+      // follow the glowing doorways with real taps from far rooms, then tap the job's thing
+      if (O.length) { const starts = name === 'ipad' ? ['observatory', 'water'] : [k % 2 ? 'common' : 'sickbay'];
+        for (const r0 of starts) { await place(r0); let res = '';
+          for (let hop = 0; hop < 14; hop++) { const st = await p.evaluate(() => { const r = TS().room; if (tOpenJobs().some(x => x.room === r)) return { at: r }; const d = tCueDoor(r); return { door: d && d[1] }; });
+            if (st.at) break; if (!st.door) { res = 'no glowing doorway in ' + await p.evaluate(() => TS().room); break; } res = await walk([[null, st.door]], st.door); if (res) break; }
+          const here = await p.evaluate(() => { const r = TS().room; return tOpenJobs().find(x => x.room === r) || null; });
+          want(`${name}: [${label}] following the glowing doorways from ${r0} with real taps reaches an open job`, !res && !!here, res);
+          if (!here) continue;
+          const before = await last(); await tapWait(here.spot);
           const st = await p.evaluate(() => ({ job: !!($('tjob') && !$('tjob').hidden), btns: document.querySelectorAll('#toy [data-tb]').length, line: (lines[lines.length - 1] || {}).text || '' }));
-          want(`${name}: [${label}] at ${T0.room}, tapping ${T0.spot} starts the job (no "comes soon", no dead end)`, (st.job || st.line !== before || st.btns) && !/comes soon/.test(st.line) && !/Tap a thing/.test(st.line), JSON.stringify(st).slice(0, 200));
-          if (k === 4 && name === 'ipad') await p.screenshot({ path: OUT ? path.join(OUT, 'guide_' + name + '_chart.png') : '/dev/null' }).catch(() => {});
+          want(`${name}: [${label}] at ${here.room}, tapping the ${here.spot} starts the job or answers (no "comes soon", no dead end)`, (st.job || st.line !== before || st.btns) && !/comes soon/.test(st.line) && !/Tap a thing/.test(st.line), JSON.stringify(st).slice(0, 200));
+          if (k === 4 && name === 'ipad' && OUT) await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_chart.png') });
           await p.evaluate(() => { try { tjClose(); } catch (e) {} try { closeToy(); } catch (e) {} }); await readAll(); } }
+      if (k === 0) { const ask = await p.evaluate(() => tjJ2Ask); want(`${name}: Mission Control's first words say where the shuttle's log is, in the story`, /log home\. It's on the big screen in the Hangar/.test(ask), ask);
+        if (OUT) { await place('entry'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_entry_cue.png') }); } }
+      if (k === 1 && OUT) { await place('hangar'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_logwaiting.png') }); }
       if (k === 3) { const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
-        want(`${name}: the Mission panel: the next step on top, each job's place, and the thermometers read (no values)`, /Next: The warmth chart/.test(mh) && /The big screen in the Hangar/.test(mh) && /Thermometers read: 2 of 5\. Still to read: Greenhouse, Food Storage, Engine Room\./.test(mh) && !/20°/.test(mh), mh); }
+        want(`${name}: the Mission panel: the open jobs with their rooms on top, each job's place, the thermometers read (no values), no route`, /Open jobs: .*thermometers to read in the Greenhouse, Food Storage and the Engine Room/.test(mh) && /The big screen in the Hangar/.test(mh) && /Thermometers read: 2 of 5\. Still to read: Greenhouse, Food Storage, Engine Room\./.test(mh) && !/20°/.test(mh) && !ROUTE.test(mh), mh);
+        if (OUT && name === 'ipad') { await place('living'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_thermo_read.png') }); await place('engine'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_thermo_unread.png') }); } }
       if (k === 1) { await place('docking'); await tapWait('book');
         await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => /visitors' log/i.test(b.textContent)); if (b) b.click(); }); await sleep(400); await readAll();
-        want(`${name}: the finished visitors' book says "Done!" and the next step`, /^Done! .*Next: Mission Control is waiting for the shuttle's log/.test(await last()), await last()); await readAll(); }
+        want(`${name}: the finished visitors' book says "Done!" and what is open, with rooms, no route`, /^Done! .*Open jobs: .*shuttle's log, on the big screen, in the Hangar/.test(await last()) && !ROUTE.test(await last()), await last()); await readAll(); }
       if (k === 2) { await place('docking'); await tapWait('book');
         await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => /back pages/i.test(b.textContent)); if (b) b.click(); }); await sleep(400);
         const bk = await p.evaluate(() => { const L = document.querySelector('#tjob .tjbookopen'); if (!L) return null; const pg = [...L.querySelectorAll('.tjbp')].map(e => e.getBoundingClientRect()), h4 = L.querySelector('h4').getBoundingClientRect(), pgs = [...L.querySelectorAll('.tjbp')];
@@ -101,13 +115,32 @@ const STAGES = [
         if (OUT) await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_book.png') });
         await p.evaluate(() => tjClose()); }
       if (k === 6) { await place('hangar'); await tapWait('console'); const ln = await last();
-        const nt = await p.evaluate(() => tNext().text);
-        want(`${name}: a spot still to come has its own story line and a clue to the next job (never "comes soon")`, /launch console/.test(ln) && ln.includes('For now: ' + nt) && /From here: /.test(ln) && !/comes soon/.test(ln), ln); }
-      if (k === 8) { // F. the nudge
-        await place('water'); await p.evaluate(() => { TALLY.sig = null; tNudge(); TALLY.lastChange = Date.now() - 200000; TALLY.lastNudge = 0; tNudge(); }); await readAll(); const nl = await last();
-        want(`${name}: after 3 minutes with nothing new, Mission Control's radio says the next step and the way`, /^Mission Control, on your radio: "Cadet, are you there\? The star count/.test(nl) && /From here: /.test(nl), nl);
-        await p.evaluate(() => { TALLY.lastChange = Date.now() - 200000; tNudge(); }); want(`${name}: and not again within 5 minutes`, await last() === nl);
-        await p.evaluate(() => { TALLY.lastNudge = 0; TALLY.lastChange = Date.now() - 200000; tjOpen('<div>x</div>', '<p>x</p>', 'x'); tNudge(); }); want(`${name}: never during a job`, await last() === nl); await p.evaluate(() => tjClose()); } }
+        want(`${name}: a spot still to come has its own story line and what is open (never "comes soon", no route)`, /launch console/.test(ln) && /Open jobs: /.test(ln) && !ROUTE.test(ln) && !/comes soon/.test(ln), ln); }
+      if (k === 8) { // F. one check-in
+        await place('water'); await p.evaluate(() => { TJ().checked = {}; save(); TALLY.sig = null; tNudge(); TALLY.lastChange = Date.now() - 200000; tNudge(); }); const n0 = await last();
+        want(`${name}: no check-in before 5 minutes`, !/Mission Control, on your radio: "Cadet, how are you/.test(n0), n0);
+        await p.evaluate(() => { TALLY.lastChange = Date.now() - 310000; tNudge(); }); await readAll(); const nl = await last();
+        want(`${name}: after 5 minutes with nothing new, one check-in from Mission Control names what is open, with rooms, no route`, /^Mission Control, on your radio: "Cadet, how are you getting on\? Still open: .*star count, at the dish, in the Listening Room/.test(nl) && !ROUTE.test(nl), nl);
+        await p.evaluate(() => { TALLY.lastChange = Date.now() - 900000; tNudge(); }); want(`${name}: and never again for that job`, await last() === nl, await last());
+        await p.evaluate(() => { TJ().checked = {}; TALLY.lastChange = Date.now() - 900000; tjOpen('<div>x</div>', '<p>x</p>', 'x'); tNudge(); }); want(`${name}: never during a job`, await last() === nl); await p.evaluate(() => { tjClose(); TJ().checked = { j6: 1, j5: 1 }; save(); }); }
+      if (k === STAGES.length - 1) { await place('food'); await tapWait('chief'); const cl = await last();
+        want(`${name}: the end of the built road is said in the story, by the Chief`, /That's all I need for today, Cadet\. Come back tomorrow: the Greenhouse will need you\./.test(cl), cl);
+        const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ')); want(`${name}: and in the Mission list`, /Come back tomorrow: the Greenhouse will need you/.test(mh), mh.slice(0, 200)); } }
+    // HERE words, take on everything, tap on everything (iPad only: the words are the same at every size)
+    if (name === 'ipad') { const all = await p.evaluate(() => Object.values(TSNAME));
+      for (const r of ROOMS) { await place(r); const here = await p.evaluate(() => tHere().map(x => x[1]));
+        want(`${name}: in the ${r}, every HERE word is a child's word (in the name table, no digits, no joined-up words)`, here.length > 0 && here.every(w => all.includes(w) && !/\d/.test(w) && !/[a-z][A-Z]/.test(w)), here.join(', '));
+        const ids = await p.evaluate(() => GMQRooms.ROOMS[TS().room].spots.filter(s => !s.exit && (!s.when || s.when(TS()))).map(s => s.id));
+        for (const id of ids) { const label = await p.evaluate(id => tSName(id), id); if (!label) { want(`${name}: ${r}.${id} has a child's name`, false); continue; }
+          const takeable = await p.evaluate(id => TTAKES.includes(id) || TTAKES.includes(tAlias(id)), id); if (takeable) continue;
+          const n0 = await p.evaluate(() => lines.length); await p.evaluate(l => act('take ' + l), label); await sleep(60); const tl = await last(), n1 = await p.evaluate(() => lines.length);
+          want(`${name}: "take ${label}" in the ${r} answers in the story`, n1 > n0 && !/Tap a thing/.test(tl) && tl.length > 20, tl);
+          await place(r); const m0 = await p.evaluate(() => lines.length); await tapWait(id);
+          const st = await p.evaluate(m0 => ({ n: lines.length - m0, job: !!($('tjob') && !$('tjob').hidden), toy: document.querySelectorAll('#toy [data-tb]').length, rd: READ.open, room: TS().room, line: (lines[lines.length - 1] || {}).text || '' }), m0);
+          want(`${name}: tapping the ${label} in the ${r} answers (never silence, never "comes soon")`, (st.n > 0 || st.job || st.toy || st.rd) && !/comes soon/.test(st.line), JSON.stringify(st).slice(0, 200));
+          await p.evaluate(() => { try { tjClose(); } catch (e) {} try { closeToy(); } catch (e) {} }); await readAll(); } }
+      await place('galley'); await p.evaluate(() => act('take cup')); want(`${name}: "take cup": Nok's cup of cold cocoa`, /It's Nok's cup, still half full of cold cocoa\. Somebody left in a hurry\. Leave it for her\./.test(await last()), await last());
+      await p.evaluate(() => act('take spaceship')); want(`${name}: "take" on a thing not here answers too`, /here to take/.test(await last()), await last()); }
     // the shared graph questions, their box, the colours
     const G = await p.evaluate(() => { const out = []; for (let i = 0; i < 300; i++) { const q = barAsk('stardust', 2, false); out.push(q.v.q); const r = barRead('stardust', false); out.push(r.v.q); } return out; });
     want(`${name}: every Stardust graph question reads as a sentence (no "more the red box", no "{q}")`, G.every(q => /^How many /.test(q) && !/more the |than the |{q}|Ada's cups|the \w+ box are there/.test(q)), G.filter(q => /more the |than the |{q}/.test(q)).slice(0, 2).join(' | '));
@@ -121,5 +154,5 @@ const STAGES = [
     want(`${name}: no page errors`, !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   await b.close();
-  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, the guidance pass: a lost child is always told the next step and a way that gets there.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
+  console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Tally Station, the guidance pass: from every room the world shows the way to an open job, and nothing gives a route.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();
