@@ -48,8 +48,10 @@ const bad = []; const want = (label, ok, extra) => { console.log((ok ? 'ok   ' :
       const lab = await inner(() => document.getElementById('eatk').textContent + ' | ' + document.getElementById('stagewrap').textContent);
       want(name + ': the top bar and the stage say "CHIEF NOK", never "ENEMY"', /CHIEF NOK/.test(lab.split(' | ')[0]) && /CHIEF NOK/.test(lab.split(' | ')[1]) && !/ENEMY/.test(lab), lab.slice(0, 160));
       await fr.locator('.hc.mine').first().click(); await fr.locator('#playit').click().catch(() => {}); await p.waitForTimeout(800);
-      const said = await inner(() => document.getElementById('msg').textContent + ' | ' + document.getElementById('tray').innerText);
-      want(name + ': after a card is played, the message line and the tray never say "the enemy" (they say "Chief Nok")', !/the enemy/i.test(said) && /Chief Nok/.test(said), said.slice(0, 200));
+      await fr.locator('#blog').click(); await p.waitForTimeout(300);
+      const said = await inner(() => document.getElementById('msg').textContent + ' | ' + document.getElementById('tray').innerText + ' | ' + document.getElementById('loglist').innerText);
+      want(name + ': after a round, the message line, the tray and "The battle so far" never say "the enemy" (the log names Chief Nok)', !/the enemy/i.test(said) && /Chief Nok/.test(said.split(' | ')[2] || ''), said.slice(0, 300));
+      await fr.locator('#lclose').click(); await p.waitForTimeout(200);
       await shot('2_battle');
       // ---- 3. leave half-way, and come back
       await fr.locator('#bnew').click(); await p.waitForFunction(() => window.__done, null, { timeout: 8000 });
