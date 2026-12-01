@@ -405,12 +405,14 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1840,860],[1850,920],[1300,920],[1300,995],[700,995],[700,920],[150,920],[160,860],[360,520]],
       blocks: [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1040,540],[1520,540],[1520,790],[1040,790]]],
       start: { x: 1000, y: 850, face: 'back' },
+      faces: { foodChart: [[643,190],[787,190],[787,280],[643,280]], drinksChart: [[1276,104],[1424,104],[1424,168],[1276,168]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { cup: { img: 'c3_mug', x: 1365, y: 600, h: 32 }, tinShelf: { img: 'c3b_cocoa', x: 560, y: 210, h: 40 }, wallPanel: { img: 'c8_map_right', x: 1505, y: 445, h: 85 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'cup', box: [1320,560,1410,630], stand: [1350,830], face: 'back' },
         { id: 'table', box: [1040,500,1520,790], stand: [990,820], face: 'right' },
         { id: 'tinShelf', box: [500,130,630,280], stand: [860,500], face: 'left' },
-        { id: 'foodChart', box: [630,150,800,260], stand: [860,520], face: 'back' },
+        { id: 'foodChart', box: [632,178,796,292], stand: [860,520], face: 'back' },
+        { id: 'drinksChart', box: [1270,95,1430,175], stand: [1230,480], face: 'right' },
         { id: 'fridge', box: [1270,140,1440,440], stand: [1230,480], face: 'right' },
         { id: 'wallPanel', box: [1450,330,1560,420], stand: [1500,470], face: 'back' },
         { id: 'stove', box: [400,330,560,560], stand: [600,610], face: 'left' },
@@ -455,6 +457,7 @@ var GMQRooms = (function () {
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },
         { id: 'bed', box: [200,450,790,760], stand: [840,690], face: 'left' },
+        { id: 'medShelf', box: [615,120,785,320], stand: [700,470], face: 'back' },
         { id: 'cupboard', box: [540,90,850,370], stand: [700,470], face: 'back' },
         { id: 'heightChart', box: [1180,110,1260,400], stand: [1220,470], face: 'back' },
         { id: 'sink', box: [1250,250,1380,360], stand: [1320,470], face: 'back' },
@@ -469,14 +472,17 @@ var GMQRooms = (function () {
       depth: { yBack: 431, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
       floor: [[470,420],[1530,420],[1640,520],[1860,840],[1900,995],[100,995],[140,860],[360,520]],
-      blocks: [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]]],
+      blocks: [[[400,300],[560,300],[560,560],[400,560]], [[560,420],[760,420],[760,520],[560,520]], [[1450,300],[1600,300],[1600,560],[1450,560]], [[1270,420],[1480,420],[1480,600],[1270,600]], [[395,645],[555,645],[555,695],[395,695]]],
       start: { x: 1000, y: 800, face: 'back' },
-      places: { clipboard: { img: 'c3_clipboard', x: 1197, y: 350, h: 55 }, behindCrates: { img: 'c3_seed_packet', x: 1520, y: 545, h: 48 } },   // where the cut-outs stand (the builder places them)
+      faces: { sortShelf: [[1234,204],[1426,204],[1426,372],[1234,372]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
+      places: { clipboard: { img: 'c3_clipboard', x: 1197, y: 350, h: 55 }, behindCrates: { img: 'c3_seed_packet', x: 1520, y: 545, h: 48 }, stores: { img: null, x: 475, y: 690, h: 70, w: 165 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'behindCrates', box: [1480,420,1560,560], stand: [1520,630], face: 'back' },
         { id: 'crate1', box: [560,340,760,520], stand: [700,580], face: 'back' },
         { id: 'crate2', box: [1270,380,1480,600], stand: [1220,660], face: 'right' },
         { id: 'clipboard', box: [1170,270,1225,350], stand: [1180,470], face: 'back' },
+        { id: 'sortShelf', box: [1230,180,1430,440], stand: [1180,480], face: 'right' },
+        { id: 'stores', box: [390,570,560,695], stand: [630,730], face: 'left' },
         { id: 'shelf', box: [580,180,780,420], stand: [870,470], face: 'left' },
         { id: 'heaterDial', box: [112,591,165,690], stand: [260,880], face: 'left' },
         { id: 'thermo', box: [47,575,120,767], stand: [260,880], face: 'left' },
