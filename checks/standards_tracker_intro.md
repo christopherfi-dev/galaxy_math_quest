@@ -1,4 +1,4 @@
-# GMQ tracker, version 1, 29 November 2026 (game version 112)
+# GMQ tracker, version 1, 29 November 2026 (game version 118)
 
 **What this is:** one row for every quest, task, challenge and practice a child can meet in Galaxy Math Quest. Also the work that is planned.
 **For:** Marc, planning lessons.
@@ -6,7 +6,7 @@
 **Made by:** the standards and tracker thread. Nothing in the game was changed.
 
 **Marks:**
-- [Source]: the task, its numbers, its status and its test. Each row was read from the game file on 29 November (version 108), then brought to version 112, the class link since 30 November. Versions 109 and 110 changed no maths, only two labels (rows ST-2 and ST-12). Versions 111 and 112 added Marc's standards decisions: rows CH-1, CH-4 and CH-6 changed, and XY-10, XY-11 and XY-12 are new. Algora's rows come from its test page, and planned rows from their design notes.
+- [Source]: the task, its numbers, its status and its test. Each row was read from the game file on 29 November (version 108), then brought to version 118, the class link since 1 December. Versions 109 and 110 changed no maths, only two labels (rows ST-2 and ST-12). Versions 111 and 112 added Marc's standards decisions: rows CH-1, CH-4 and CH-6 changed, and XY-10, XY-11 and XY-12 are new. Versions 113 to 118 moved Operation Stardust to Tally Station: rows TA-H1 to TA-14 are new, and the six-room ship's rows are retired (section 12). Version 118 also made the world show where to go (whoever gives a job says where; the thing with an open job blinks; a doorway toward it glows) [Marc, in class: "I literally don't know where to go"]. It changed no maths. Algora's rows come from its test page, and planned rows from their design notes.
 - [Proposal]: the AERO codes, the Grade 2, 4 and 5 codes, and the depth. This is my matching. Please correct it.
 - [Conflict]: a row where the game's own label disagrees with my code. The Note column says so.
 
@@ -33,7 +33,7 @@
 
 ## What the tracker shows
 
-1. **131 rows:** 100 live on the class link, 8 on the Algora test page, 1 skills bank of 72 skills (2 of them now asked), and 22 planned.
+1. **139 rows:** 104 live on the class link, 8 on the Algora test page, 1 skills bank of 72 skills (2 of them now asked), 16 planned, and 10 retired (the six-room Stardust ship).
 2. **All 25 Grade 3 standards are now practised somewhere on the class link** (version 112). The last two came with Marc's decisions:
    - **3.OA.5**, properties of multiplying: the cutters' strips on Xylophora (XY-10, optional).
    - **3.G.1**, kinds of shapes: sorting the offcuts on Xylophora (XY-12).
