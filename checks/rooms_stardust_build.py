@@ -155,7 +155,7 @@ room('sickbay', 'R13', 'Sick Bay', True, False,
   [[[180,425],[795,425],[795,810],[610,810],[610,868],[195,868]]],   # the bed, its tray table and its step, to the wall
   [1100, 800, 'back'],
   [S('underBed', [300,640,700,760], [840,730], 'left'), S('bed', [200,450,790,760], [840,690], 'left'),
-   S('medShelf', [615,120,785,320], [700,470], 'back'), S('cupboard', [540,90,850,370], [700,470], 'back'), S('heightChart', [1180,110,1260,400], [1220,470], 'back'),
+   S('medShelf', [615,120,785,320], [830,470], 'back'), S('cupboard', [540,90,850,370], [830,470], 'back'), S('heightChart', [1180,110,1260,400], [1220,470], 'back'),
    S('sink', [1250,250,1380,360], [1320,470], 'back'), S('nook', [110,250,350,480], [300,900], 'left'),
    S('service', [880,120,1100,430], [990,460], 'back', ('water', 'service', 0, -1)),
    S('toFood', [1620,240,1880,880], [1720,870], 'right', ('food', 'toSickbay', 1, 0))])
@@ -217,7 +217,7 @@ FACES = {
 MARKS = {'fuel': {'pumpDials': [[492,385,11],[519,377,11],[546,369,11]]}}
 # where the cut-outs stand [Proposal]: img (docs/rooms/img), x and y of the base, h in the cadet's units (the cadet is 300 = 130 cm)
 PLACES = {
-  'observatory': {'chief': ('c4b_front', 1460, 705, 380), 'peas': ('c3_peas', 1270, 610, 58), 'diary': ('c3b_notebook', 1570, 695, 40)},
+  'observatory': {'chief': ('c4_sit', 1390, 690, 270), 'peas': ('c3_peas', 1270, 610, 58), 'diary': ('c3b_notebook', 1570, 695, 40)},
   'control':     {'adaNote': ('c6_sticky', 805, 300, 40)},
   'power':       {'spareBox': ('c3_spare_parts', 1220, 790, 70)},
   'greenhouse':  {'bed1': ('c5_dry_a', 550, 450, 130), 'bed2': ('c5_dry_corn', 1000, 440, 170), 'bed3': ('c5_dry_b', 1440, 450, 130),
@@ -275,7 +275,7 @@ SEALED_OLD = {('docking', 'cargo')}
 
 # where to walk to after arriving, where the plain step in would end on furniture or a hatch (found by the reach check)
 WALKIN = {('docking', 'cargo'): [320, 860], ('listening', 'toObservatory'): [560, 680], ('listening', 'hatch'): [960, 880],
-          ('power', 'toControl'): [560, 780]}
+          ('power', 'toControl'): [560, 780], ('common', 'toLiving'): [360, 790]}
 
 def standOf(rid, sid):
     if rid in R: return next(s for s in R[rid]['spots'] if s['id'] == sid)['stand']
