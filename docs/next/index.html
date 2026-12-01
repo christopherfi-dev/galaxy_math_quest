@@ -429,6 +429,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .tjbp { flex: 1 1 0; background: #f6ecd2; border-radius: 8px; padding: 18px 22px; overflow: auto; font: 400 clamp(15px, 2.4vw, 24px)/1.35 'Patrick Hand', var(--body); color: #4a3420; box-shadow: inset 0 0 0 3px #c9b48a; }
 #tjob .tjbp h4 { margin: 0 0 8px; font: 400 1.5em/1.1 'Patrick Hand', var(--body); } #tjob .tjbp p { margin: 0 0 8px; } #tjob .tjbp .tbfaded { opacity: .45; } #tjob .tjbp .tbnote { margin-top: 14px; }
 #tallyview .tblink { animation: tBlink 1.8s ease-in-out infinite; } @keyframes tBlink { 0%, 100% { opacity: .55; } 50% { opacity: 1; } } @media (prefers-reduced-motion: reduce) { #tallyview .tblink { animation: none; opacity: .85; } }
+#tjob .tj13 .tjsheet { overflow: auto; } #tjob .tj13done { font: 700 1rem var(--body); color: #4a3420; padding: 2px 6px; } #tjob .tj13big { background: #0d2a22; border-radius: 10px; padding: 6px 8px; margin: 6px 0; } #tjob .tj13next { outline: 4px solid #ffe36b; } #tjob .tj13lab { font: 700 1rem var(--body); color: #ffe36b; } #tjob .tj13b { display: flex; align-items: center; gap: 8px; margin: 4px 0; } #tjob .tj13b small { color: #bff5cf; font-size: .85rem; min-width: 6.2em; } #tjob .tj13bs { display: flex; flex-wrap: wrap; gap: 7px; } #tjob .tj13bs i { width: 18px; height: 18px; border-radius: 50%; background: #9fe39a; display: block; } #tjob .tj13row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; padding: 3px 6px; border-radius: 8px; background: #0d2a22; margin: 3px 0; } #tjob .tj13row b { color: #bff5cf; font: 700 .95rem var(--body); min-width: 3.2em; } #tjob .tj13new { outline: 3px solid #ffe36b; } #tjob .tj13rule { font: 700 1.05rem 'Patrick Hand', var(--body); color: #4a3420; margin: 8px 0 0; } #tjob .tj13strip { background: #0d2a22; color: #bff5cf; overflow: auto; } #tjob .tj13strip h4 { color: #bff5cf; }
 #tjob .tj11 .tjsheet > svg { flex: 1 1 auto; min-height: 0; } #tjob .tj11 .tj9tabs .tjarrow { min-width: 38px; padding: 2px 6px; }
 #tjob .tjpair { cursor: pointer; } #tjob .tjtapbig { text-align: center; margin: 0; } #tjob .tjpairbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; flex: none; } #tjob .tjpairbar .tjarrow { min-height: 34px; font-size: .9rem; padding: 2px 10px; } #tjob .tjpairbar { flex-wrap: nowrap; } #tjob .tjbig { overflow-y: auto; } #tjob .tjbig > svg { flex: none; height: auto; }      /* a phone's picture is short: the big chart keeps readable labels and the picture scrolls */
 #tjob .tj7 { width: 100%; height: 100%; overflow: auto; } #tjob .tj7 > * { flex: none; } #tjob .tj7heap { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; } #tjob .tj7bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
@@ -480,7 +481,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 119</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 120</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -2914,6 +2915,9 @@ function drawSpace(dt) {
     else { cx.globalAlpha = id === 'patternox' ? .45 : 1; galaxyArt(id, X, Y, R); cx.globalAlpha = 1; }
     const ly = Y + (id === 'station' ? R * .62 : R * .98); pill(g.name, X, ly, true);
     if (vw >= 520 || S.at === id || SP.to === id) { cx.font = `${Math.max(12, vw * .017)}px "Andika", sans-serif`; const tw2 = cx.measureText(g.line).width + 12; cx.fillStyle = 'rgba(6,9,18,.7)'; rr(X - tw2 / 2, ly + 15, tw2, 20, 6); cx.fill(); cx.fillStyle = '#dfe6f0'; cx.textAlign = 'center'; cx.fillText(g.line, X, ly + 29); } }
+  if (S.pullZone) { const g = GAL.databa, X = g.x * vw + R * 1.55, Y = g.y * vh + R * .35, rz = R * .55, gr = cx.createRadialGradient(X, Y, 0, X, Y, rz);      /* [v120] the pull's trail end: a shaded zone near Galaxy Databa [Scope §5a, trail 4] */
+    gr.addColorStop(0, 'rgba(190,90,255,.45)'); gr.addColorStop(1, 'rgba(190,90,255,0)'); cx.fillStyle = gr; circ(X, Y, rz); cx.fill(); cx.setLineDash([4, 6]); cx.strokeStyle = 'rgba(220,170,255,.8)'; cx.lineWidth = 2; circ(X, Y, rz * .8); cx.stroke(); cx.setLineDash([]);
+    cx.font = `${Math.max(12, vw * .016)}px "Andika", sans-serif`; cx.fillStyle = '#e9d6ff'; cx.textAlign = 'center'; cx.fillText('the pull', X, Y + 5); }
   for (const gh of GHOSTS) { const [gx, gy, dir] = ghostPos(gh); rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' }); cx.font = `700 ${Math.max(11, vw * .015)}px "Chakra Petch", sans-serif`; cx.fillStyle = '#c4cfdf'; cx.textAlign = 'center'; cx.fillText(gh.n, gx * vw, gy * vh - R * .3); }
   if (SP.to) { const T = GAL[SP.to], dx = T.x - SP.x, dy = T.y - SP.y, d = Math.hypot(dx, dy), step = .2 * dt; SP.ang = Math.atan2(dy * vh, dx * vw); TRAIL.push([SP.x, SP.y, 1]);
     if (d <= step + .075) { const id = SP.to; SP.to = null; S.at = id; delete S.fly; save(); beep(520, .15); if (id === 'metrica') wordsSet(true);      /* [v99] Metrica's planets are landed on by name: show the names */
@@ -8113,7 +8117,7 @@ const TBOARD = { observatory: { e: 'listening', d: 'greenhouse' }, listening: { 
   sickbay: { e: 'food', n: 'water' }, food: { n: 'galley', w: 'sickbay', e: 'docking' }, docking: { n: 'entry', e: 'hangar', w: 'food' }, hangar: { w: 'docking', n: 'fuel' } };
 const TSEALED = { observatory: 'listening', listening: 'observatory', food: 'docking', docking: 'food' };      /* room -> the room behind its sealed door */
 const TSOON = { radio: 'The radio hisses. Strange beeps come through it, in bursts of different lengths. Ravi would know what they mean.', cardTable: 'A card table with three empty seats, and a scoreboard above it. Somebody\'s game was never finished.', console: 'The launch console. The Stardust needs fuel, food and a course before it can fly.' };
-const TJOBS = { radio: 'J13', cardTable: 'J15', console: 'launch' };      /* [v114] J1 to J4 are built; these come in 115a and 115 */
+const TJOBS = {};      /* [v120] every job is built      /* [v114] J1 to J4 are built; these come in 115a and 115 */
 /* the 25 secrets (Scope §5, its table authoritative): id -> [trail, words for the mission list] */
 const TSECRETS = { film: ['hunt', 'the bike film'], notebook: ['hunt', "Ravi's notebook"], stars: ['hunt', 'the stars on the ceiling'], panel: ['hunt', 'the loose wall panel'], pipe: ['hunt', 'the speaking pipe'], nook: ['hunt', 'the hidden nook'],
   height: ['mop', 'the low mark on the height chart'], tracks: ['mop', 'the small wheel tracks'], plan: ['mop', 'the station plan'], mop: ['mop', 'Mop'], badge: ['mop', 'the badge in the drain'],
@@ -8274,10 +8278,10 @@ function tVent() { const t = TS();
   return tSay('The vent down to the Greenhouse.', [['Climb down', () => tGoVent('greenhouse'), 1]]); }
 function tGoVent(to) { if (!tBuilt(to)) return tSay(`The vent leads to the ${TNAME[to]}. Its picture is not in the game yet.`); const R = TALLY.api.ROOMS[to], sp = R.spots.find(s => s.id === 'vent'); TALLY.api.place(to, sp ? sp.stand[0] : R.start.x, sp ? sp.stand[1] : R.start.y, 'front'); tArrive(to); }
 function tChief() { const t = TS();
-  const gifts = () => { const B = []; [['cocoa', 'Give her the cocoa'], ['presents', 'Give her the presents'], ['badge', 'Give her the badge'], ['stick', 'Give her the walking stick']].forEach(([k, l]) => { if (tHas(k)) B.push([l, () => tChiefGift(k), 1]); }); return B; };      /* her ask never hides what the child carries for her */
+  const gifts = () => { const B = []; [['cocoa', 'Give her the cocoa'], ['presents', 'Give her the presents'], ['badge', 'Give her the badge'], ['stick', 'Give her the walking stick']].forEach(([k, l]) => { if (tHas(k)) B.push([l, () => tChiefGift(k), 1]); }); if (t.chief === 'free' && tjPullNotes()) B.push(['Show her the two notes', tjPullChief, 1]); return B; };      /* her ask never hides what the child carries for her */
   if (t.chief === 'free' && !TJ().askedC) { const J = TJ(); J.askedC = true; save(); setTimeout(tFaces, 0); drawMission && setTimeout(() => { try { drawMission(); } catch (e) {} }, 0);
     return tSay('Chief Nok: "Thank you for finding me, Cadet. Now, two jobs. The Stardust\'s sealed stores came out of their lockers in a heap, here. Help me sort them, first by food group, then by how long they last. And in the Galley, the crew\'s food charts: tell me which food they ate much less of by the end. That is what they will miss most."', gifts()); }
-  if (t.chief === 'free') { const B = []; [['cocoa', 'Give her the cocoa'], ['presents', 'Give her the presents'], ['badge', 'Give her the badge'], ['stick', 'Give her the walking stick']].forEach(([k, l]) => { if (tHas(k)) B.push([l, () => tChiefGift(k), 1]); });
+  if (t.chief === 'free') { const B = []; [['cocoa', 'Give her the cocoa'], ['presents', 'Give her the presents'], ['badge', 'Give her the badge'], ['stick', 'Give her the walking stick']].forEach(([k, l]) => { if (tHas(k)) B.push([l, () => tChiefGift(k), 1]); }); if (tjPullNotes()) B.push(['Show her the two notes', tjPullChief, 1]);
     return tSay(tOpenJobs().length ? 'Chief Nok: "Thank you for finding me, Cadet." ' + tOpenText() : tEndWords(), B); }
   const B = tHas('firstaid') ? [['Give her the first-aid kit', () => { tDrop('firstaid'); t.chief = t.power ? 'free' : 'bandaged'; save(); tSay(t.power ? 'She wraps her ankle. "Much better. The door is open now. I\'ll go down to Food Storage and get the Stardust\'s crates ready. Come and find me there."' : 'She wraps her ankle. "Much better. But that door is still sealed, and I don\'t fit through the vent like you do. Get the power back, Cadet."'); if (t.chief === 'free') TALLY.api.refresh(); }, 1]] : [];
   if (t.chief === 'bandaged' && t.power) { t.chief = 'free'; save(); tLight(); TALLY.api.refresh(); return tSay('Chief Nok: "The door is open! Thank you, Cadet. I\'ll go down to Food Storage and get the Stardust\'s crates ready."'); }
@@ -8765,7 +8769,7 @@ function tj6Play() { const s = TJ().j6, v = tjNums2(), n = v.order.length; tj6St
     setTimeout(() => { if ($('tj6lamps') && TJ6T) $('tj6lamps').innerHTML = tj6Lamps(-1); }, s.slow ? 1600 : 1100); };
   TJ6T = setInterval(tick, s.slow ? 3000 : 2200); tick(); }
 function tjJ6Win() { const J = TJ(), v = tjNums2(); J.done.j6 = true; S.log.push({ what: 'Tally Station: the star count', skill: 'A live tally, then a picture graph with a key of 2 (AERO 3.MD.3)', result: `${v.order.length} signals, in ${(J.j6.tries || 0) + 1} tries` }); save(); chime(); tjClose();
-  tSay('Mission Control: "Your report is here, and it matches! Tally Station is back on the air."'); }
+  J.asked13 = true; save(); tSay('Mission Control: "Your report is here, and it matches! Tally Station is back on the air. And Cadet: the station\'s radio has caught the strange signal again. It has changed. Listen to it, in the Listening Room, by the radio. The old printout on the wall shows how Ravi read the last one."'); }
 
 /* =====================================================================
    [v116] PART 3a: the Chief's first jobs. J7 sorting the sealed stores (Food Storage), J8 what the crew ate (Galley), J14 the plants (side).
@@ -9008,6 +9012,9 @@ function tOpenJobs() { const t = TS(), J = TJ(), rec = J.rec || {}, o = [], add 
   if (J.asked9 && !J.done.j9) add('j9', 'the two packing crates', 'food', 'crate2');
   if (J.asked12 && !J.done.j12) { const s12 = J.j12 || {}; if (!J.seen.glass) add('j12', 'the glass test tank: it shows what a gauge means', 'fuel', 'testTank');
     else { if (!s12.notes || s12.notes.some((x, i) => x == null && !(s12.full && s12.full[i]))) add('j12', 'the fuel gauges', 'hangar', 'tanks'); add('j12', 'the fuel pump', 'fuel', 'pump'); } }
+  if (t.power && tjAsked13() && !J.done.j13) add('j13', 'the new beeps, on the radio', 'listening', 'radio');
+  if (J.asked15 && !J.done.j15) add('j15', 'the crew\'s scoreboard', 'common', 'cardTable');
+  if (tjLaunchReady()) add('launch', 'the launch console: the Stardust is ready', 'hangar', 'console');
   if (J.asked1011 && !J.done.j10) add('j10', 'the grow-light\'s timer', 'greenhouse', 'bed1');
   if (J.asked1011 && !J.done.j11) add('j11', 'the seedlings, to measure', 'greenhouse', 'bed2');
   if (J.asked14 && !J.done.j14) add('j14', 'the plants, and the watering can', 'greenhouse', 'can');
@@ -9018,7 +9025,7 @@ function tOpenText() { const o = tOpenJobs(); if (!o.length) return tEndWords();
     const k = x.job + x.room; if (seen[k]) return; seen[k] = 1; parts.push(`${x.what}, in ${tTo(x.room)}`); });
   return 'Open jobs: ' + parts.join('; ') + '.'; }
 /* where the built road ends, the story says so (main thread, from Marc's class: never leave a child with nothing open and nothing said) */
-const tEndWords = () => 'Chief Nok: "That\'s all I need for today, Cadet. Come back tomorrow: Ravi\'s radio is still beeping, and the Stardust needs to get ready to fly." Until then, the station still hides its secrets.';      /* [v119] the Greenhouse is built; next come J13, J15 and the launch (120) */
+const tEndWords = () => TJ().done.launch ? 'Operation Stardust is complete: the crew is safe on Planet Nourish. Their journey home is the next Databa quest. Until then, the station still hides its secrets.' : 'Chief Nok: "That\'s all I need for today, Cadet." Until then, the station still hides its secrets.';      /* [v120] every job is built: the end is the launch */
 /* F. one check-in from Mission Control, after about 5 minutes with nothing new, naming what is open; never again for that job; never during a job */
 function tNudge() { if (S.mode !== 'tally' || !S.tally) return; const t = TS(), J = TJ(), now = Date.now(), sig = [S.log.length, tFound(), Object.keys(J.done).length, Object.keys(J.rec || {}).length, (t.pocket || []).length, t.chief, !!t.power].join('|');
   if (sig !== TALLY.sig) { TALLY.sig = sig; TALLY.lastChange = now; return; }
@@ -9051,7 +9058,9 @@ function tMissionRows() { const J = TJ(), rec = J.rec || {}, read = TJROOMS.filt
     ['j14', 'The plants: enough water for every bed. <i>The watering can, in the Greenhouse.</i>', J.asked14],
     ['j9', 'Packing the food: two crates for the trip home. <i>The crates in Food Storage.</i>', J.asked9],
     ['j12', `The tanks: every tank full, not a drop over. <i>The gauges in the Hangar, the pump in the Fuel Store.</i>${!J.done.j12 && J.asked12 ? `<br><span class="note">Gauges in your notes: ${[0, 1, 2].filter(i => (s12.notes && s12.notes[i] != null) || (s12.full && s12.full[i])).length} of 3.</span>` : ''}`, J.asked12],
-    ['j10', 'The grow-light: its timer set. <i>The bed under the grow-light, in the Greenhouse.</i>', J.asked1011], ['j11', 'The seedlings: the tall ones go aboard. <i>The seedling tray, in the Greenhouse.</i>', J.asked1011]].filter(r => r[2]); }
+    ['j10', 'The grow-light: its timer set. <i>The bed under the grow-light, in the Greenhouse.</i>', J.asked1011], ['j11', 'The seedlings: the tall ones go aboard. <i>The seedling tray, in the Greenhouse.</i>', J.asked1011],
+    ['j13', 'The map in the beeps: where is the crew? <i>The radio, in the Listening Room.</i>', tjAsked13()], ['j15', 'The crew\'s scoreboard. <i>The card table, in the Common Room.</i>', J.asked15],
+    ['launch', 'Launch the Stardust. <i>The launch console, in the Hangar.</i>', TMAIN.filter(k => k !== 'j13').every(k => J.done[k]) || J.done.launch]].filter(r => r[2]); }
 
 /* =====================================================================
    [v119] PART 3c: the Greenhouse jobs (not needed for launch). J10 the grow-light (Handbook chapter 5 first), J11 the seedlings (3.MD.4).
@@ -9119,6 +9128,165 @@ function tjJ11() { const J = TJ(), s = J.j11, v = tjNums4(), i = s.cur, h = v.h[
     s.step = 'ask'; save(); chime(); tjJ11(); }); }
 function tjJ11Win() { const J = TJ(), v = tjNums4(); J.done.j11 = true; S.log.push({ what: 'Tally Station: the seedlings', skill: 'Measure to the half centimetre; a line plot; "at least" (AERO 3.MD.4)', result: `${v.n} at least ${tjHalfS(v.T)} cm, in ${(J.j11.tries || 0) + 1} tries` }); save(); chime(); tjClose();
   tSay(`Chief Nok: "${v.n} seedlings, all at least ${tjHalf(v.T)} centimetres. They'll survive the trip." She moves them to the Stardust's seed tray. Fresh food for the way home.`); }
+
+/* =====================================================================
+   [v120] PART 3d: the end of the road. J13 the map in the beeps (a card), J15 the crew's scoreboard and the Chief's game,
+   the ends of the pull and the birthday hunt, the launch, and the Engine upgrade.
+   [Source: Story §2d, §4 job 6, §7 decisions 5, 6, 8, 11, 12; Scope §2 J13, J15, §4 (cards), §5a trails 1, 3, 4; Marc, 30 November:
+    one lasting ship upgrade for each world, Stardust's the Engine, handed over by a character; the main thread, 1 December: the Chief plays
+    the practice deck, the first game free, a rematch uses a battle, no second U-EC.] Still Marc's: an epic card for Stardust (left out).
+   ===================================================================== */
+/* the numbers: checked in checks/tally_jobs_check.py on 20,000 seeds (check number 5) */
+const TNUMS5 = {};
+function tNums5(seed) { if (TNUMS5[seed]) return TNUMS5[seed]; const r = wrng(seed * 29 + 5), pk = xs => xs[Math.floor(r() * xs.length)], v = {};
+  /* J13: the outline of a planet nobody has charted: 10 dots round a circle, each from two bursts (across, then up). Every burst has 1 to 9 beeps. */
+  for (let g = 0; g < 400; g++) { const R = pk([3, 4]), cx = R === 4 ? 5 : pk([4, 5, 6]), cy = R === 4 ? 5 : pk([4, 5, 6]), a0 = pk([0, 18, 36]) * Math.PI / 180, pts = [];
+    for (let k = 0; k < 10; k++) { const a = a0 + k * Math.PI / 5, p = [Math.round(cx + R * Math.cos(a)), Math.round(cy + R * Math.sin(a))]; if (!pts.some(q => q[0] === p[0] && q[1] === p[1])) pts.push(p); }
+    if (pts.length < 8 || pts.some(p => p[0] < 1 || p[0] > 9 || p[1] < 1 || p[1] > 9)) continue;
+    const last = pts.slice(-2); if (last[0][0] === last[1][0] && last[0][1] === last[1][1]) continue; v.dots = pts; break; }
+  /* J15: the crew's scoreboard: one star for 2 or 5 wins; whole stars; Nok and Teo differ */
+  v.key = pk([2, 5]); { const st = [2, 3, 4, 5, 6, 7]; for (let i = st.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [st[i], st[j]] = [st[j], st[i]]; } v.stars = st.slice(0, 4); }      /* four different numbers of stars: Nok and Teo always differ */      /* Ada, Teo, Ravi, Nok */
+  v.more = v.stars[3] > v.stars[1] ? 'Nok' : 'Teo'; v.by = Math.abs(v.stars[3] - v.stars[1]) * v.key;
+  /* the first signal (Ravi's recorder): how many bursts of each length, 1 to 8 beeps; the same picture for everyone, the bursts in a new order */
+  v.bursts = []; TRAVI.forEach((n, i) => { for (let k = 0; k < n; k++) v.bursts.push(i + 1); }); for (let i = v.bursts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [v.bursts[i], v.bursts[j]] = [v.bursts[j], v.bursts[i]]; }
+  return TNUMS5[seed] = v; }
+const TRAVI = [2, 4, 5, 4, 2, 0, 6, 7];      /* the bars are the picture [Scope §5a, decision 10 (a)]: a ship's hull on the ground (1 to 5 beeps), a gap (none of 6), a figure (7) with a waving arm raised high (8) */
+const tCheckNumber5 = () => { let h = 0; for (let s = 1; s <= 2000; s++) { const v = tNums5(s); h = (h * 31 + v.dots.reduce((a, p, i) => a + (p[0] * 10 + p[1]) * (i + 1), 0) + v.key * 7 + v.stars.reduce((a, b, i) => a + b * (i + 3), 0) + v.bursts.reduce((a, b, i) => a + b * (i + 1), 0)) % 1000000007; } return h; };
+const tjNums5 = () => tNums5(TS().seed);
+const tjBeepsH = n => `<span class="tj13bs">${'<i></i>'.repeat(n)}</span>`;      /* [v120] beeps big enough to count with a finger */
+const tjBeeps = (n, x, y, sz) => [...Array(n)].map((_, k) => `<circle cx="${x + k * sz * 1.5}" cy="${y}" r="${sz / 2}" fill="#9fe39a"/>`).join('');
+/* the radio's grid: 0 to 10 across and up */
+function tjGrid(o) { const W = 520, H = 520, x0 = 50, y0 = H - 50, u = (W - 80) / 10, X = x => x0 + x * u, Y = y => y0 - y * u; let s = `<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="#0d2a22"/>`;
+  for (let k = 0; k <= 10; k++) { s += `<line x1="${X(k)}" y1="${Y(0)}" x2="${X(k)}" y2="${Y(10)}" stroke="#2f6a52" stroke-width="${k ? 1.5 : 3}"/><line x1="${X(0)}" y1="${Y(k)}" x2="${X(10)}" y2="${Y(k)}" stroke="#2f6a52" stroke-width="${k ? 1.5 : 3}"/>`;
+    s += `<text x="${X(k)}" y="${Y(0) + 32}" font-size="26" text-anchor="middle" fill="#bff5cf">${k}</text><text x="${X(0) - 12}" y="${Y(k) + 9}" font-size="26" text-anchor="end" fill="#bff5cf">${k}</text>`; }
+  s += `<text x="${X(5)}" y="${H - 2}" font-size="22" text-anchor="middle" fill="#bff5cf">across →</text><text x="${X(0) + 6}" y="${Y(10) - 8}" font-size="22" text-anchor="start" fill="#bff5cf">↑ up</text>`;      /* [v120, the main thread] above the axis: turned on its side beside the numbers it touched the 5 */
+  const pts = o.dots || []; if (pts.length > 1) s += `<polyline points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}${o.closed ? ' ' + X(pts[0][0]) + ',' + Y(pts[0][1]) : ''}" fill="${o.closed ? (o.fill || 'rgba(80,170,255,.35)') : 'none'}" stroke="#9fe39a" stroke-width="4" stroke-linejoin="round"/>`;
+  pts.forEach(p => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="9" fill="#9fe39a" stroke="#0d2a22" stroke-width="2"/>`; });
+  if (o.bad) s += `<circle cx="${X(o.bad[0])}" cy="${Y(o.bad[1])}" r="10" fill="#ff6b5a"/>`;
+  if (o.extra) s += o.extra;
+  if (o.tap) s += `<rect data-t="grid" x="${X(0) - u / 2}" y="${Y(10) - u / 2}" width="${u * 11}" height="${u * 11}" fill="transparent"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">${s}</svg>`; }
+const tjGridAt = (svg, ev) => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse()), u = 44; return [Math.max(0, Math.min(10, Math.round((q.x - 50) / u))), Math.max(0, Math.min(10, Math.round((470 - q.y) / u)))]; };
+/* the finished example: the old printout, a simpler signal whose dots made a star */
+const TSTAR = [[5, 9], [6, 6], [9, 6], [7, 4], [8, 1], [5, 3], [2, 1], [3, 4], [1, 6], [4, 6]];
+function tjPrintout(then) { const J = TJ(); J.seen.printout = true; save();
+  const words = 'An old printout from the radio, pinned to the wall. Ravi wrote the rule under it: "Each dot comes in two bursts. First burst: steps across. Second burst: steps up." The first two bursts were 5 beeps, then 9 beeps: 5 across, 9 up. The next were 6, then 6: 6 across, 6 up. Join the dots in order, and the old signal drew a star.';
+  const rows = TSTAR.map((p, i) => i < 2 ? `<div class="tj13big"><div class="tj13b"><small>first burst</small>${tjBeepsH(p[0])}</div><div class="tj13b"><small>second burst</small>${tjBeepsH(p[1])}</div><div class="tj13lab">${p[0]} across, ${p[1]} up</div></div>` : `<div class="tj13done">${p[0]} across, ${p[1]} up</div>`).join('');
+  tjOpen(`<div class="tjtwo tjkeep tj13 tjwiden"><div class="tjsheet tjnarrow"><h4>The old signal</h4>${rows}<p class="tj13rule">First burst: steps across. Second burst: steps up.</p></div><div class="tjsheet tjwide">${tjGrid({ dots: TSTAR, closed: true, fill: 'rgba(255,220,90,.35)' })}</div></div>`,
+    `<p class="eyebrow">The Listening Room · a finished printout, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the radio' : 'Step back')}</div>`, 'j13');
+  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+/* ---- J13, the map in the beeps (job 6, ending 3 with the crew's place) */
+const tjAsked13 = () => { const J = TJ(); return !!(J.asked13 || J.done.j6); };
+function tjJ13Start() { const J = TJ(), t = TS();
+  if (J.done.j13) return tSay('Done! The radio\'s map: Planet Nourish, where the crew is. It has water.' + ' ' + tOpenText());
+  if (!t.power) return tSay('The radio is dead. It needs the power back.');
+  if (!tjAsked13()) return tSay('The radio hisses. Strange beeps come through it, in bursts. Mission Control will want to hear about them once the dish is listening again.');
+  if (!J.seen.printout) { tjPrintout(tjJ13Start); return; }
+  if (!J.j13) J.j13 = { got: 0, bad: null, tries: 0 }; save(); tjJ13(); }
+function tjJ13() { const J = TJ(), s = J.j13, v = tjNums5(), n = v.dots.length, shown = v.dots.slice(0, n - 2 + s.got), done = s.got >= 2;
+  const rows = v.dots.map((p, i) => i < n - 2 + s.got ? `<div class="tj13done">${p[0]} across, ${p[1]} up ✓</div>` : `<div class="tj13big${i === n - 2 + s.got ? ' tj13next' : ''}"><div class="tj13lab">${i === n - 2 + s.got ? 'Next dot' : 'Then'}</div><div class="tj13b"><small>first burst</small>${tjBeepsH(p[0])}</div><div class="tj13b"><small>second burst</small>${tjBeepsH(p[1])}</div></div>`).join('');
+  tjOpen(`<div class="tjtwo tjkeep tj13 tjwiden"><div class="tjsheet tjnarrow"><h4>The new beeps</h4>${rows}</div><div class="tjsheet tjwide">${tjGrid({ dots: shown, closed: done, bad: s.bad, tap: !done })}</div></div>`,
+    `<p class="eyebrow">The Listening Room · the map in the beeps</p><p class="q">${done ? '' : `The new beeps aren't counting. Each dot comes in two bursts: steps across, then steps up. The radio has drawn the first dots. Count the beeps in the next two bursts, and tap where the dot goes.`}</p><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j13');
+  tjOn('tjleave', () => tjClose('You step back from the radio. Your dots stay on its screen.'));
+  const svg = $('tjob').querySelector('.tjwide svg'), g = svg && svg.querySelector('[data-t="grid"]');
+  if (g) g.onclick = ev => { ev.stopPropagation(); const at = tjGridAt(svg, ev), want = v.dots[n - 2 + s.got];
+    if (at[0] === want[0] && at[1] === want[1]) { s.got++; s.bad = null; save(); beep(700, .08); if (s.got >= 2) return tjJ13Win(); return tjJ13(); }
+    s.bad = at; s.tries++; save(); beep(160, .2, 'square'); tjJ13();
+    $('tjmsg').textContent = `That dot doesn't fit the rule: ${at[0]} across, ${at[1]} up.` + tjHelp(s, 'dot' + s.got, 'Count the beeps in the first burst of the next pair: that many steps across, from 0. Then the second burst: that many steps up.', `The next pair is the one marked "next". Put a finger on each beep in its first burst and count. Find that number along the bottom. Then count the second burst, and go up that many.`); }; }
+function tjJ13Win() { const J = TJ(), v = tjNums5(); J.done.j13 = true; S.log.push({ what: 'Tally Station: the map in the beeps', skill: 'A pattern; plotting points on a grid (practice; AERO 5.G.1, as a stretch)', result: `in ${(J.j13.tries || 0) + 1} tries` }); save(); chime(); card();
+  tjOpen(`<div class="tjtwo tjone tj13 tjwiden"><div class="tjsheet tjwide">${tjGrid({ dots: v.dots, closed: true })}</div></div>`,
+    `<p class="eyebrow">The Listening Room · the map in the beeps</p><p class="q">The last dot joins the first. The beeps have drawn a planet. Chief Nok, at the door: "That is where they are." She turns the telescope to it. "Water, Cadet. It has water." Mission Control: "Water. Cadet, that could be a home. We'll call it Planet Nourish." You earn a card.</p><div class="row">${tjBtn('tjleave', 'Step back')}</div>`, 'j13');
+  tjOn('tjleave', () => tjClose(tjLaunchReady() ? 'The radio beeps the map, over and over. Rooms, fuel, food, and a map: the launch console in the Hangar is ready.' : 'The radio beeps the map, over and over.')); }
+/* ---- the crew's game: the three cards at the table, then J15, the scoreboard, and a game with the Chief */
+function tjTable() { const J = TJ(), t = TS();
+  if (!J.table) { const all = ['teo', 'ada', 'ravi'].every(tHas), some = ['teo', 'ada', 'ravi'].filter(tHas).length;
+    if (!all) return tSay(`A card table with three empty seats. A scoreboard hangs above it, dark. ${some ? `You carry ${some === 1 ? 'one of the crew\'s cards' : some + ' of the crew\'s cards'}. Three seats are waiting.` : 'Somebody\'s game is not finished.'}`);
+    return tSay('A card table with three empty seats, and a dark scoreboard above it. You carry the crew\'s three cards.', [['Put a card at each empty seat', () => { J.table = true; J.asked15 = true; save(); setTimeout(tFaces, 0); tSay('You put Teo\'s, Ada\'s and Ravi\'s cards at their seats. The scoreboard flickers and lights up: the crew\'s card games, in stars. You pick the cards up again: they go with you, to give back to the crew.'); }, 1]]); }
+  if (!J.done.j15) return tjJ15Start();
+  return tjChiefGameOffer(); }
+function tjJ15Start() { const J = TJ(); if (!J.seen.ch2) { tjHandbook(2, tjJ15Start); return; } if (!J.j15) J.j15 = { pick: null, tries: 0 }; save(); tjJ15(); }
+function tjJ15() { const J = TJ(), s = J.j15, v = tjNums5(), names = ['Ada', 'Teo', 'Ravi', 'Nok'];
+  const star = (x, y, r) => `<path d="M${x} ${y - r} L${x + r * .29} ${y - r * .4} L${x + r * .95} ${y - r * .31} L${x + r * .47} ${y + r * .15} L${x + r * .59} ${y + r * .81} L${x} ${y + r * .5} L${x - r * .59} ${y + r * .81} L${x - r * .47} ${y + r * .15} L${x - r * .95} ${y - r * .31} L${x - r * .29} ${y - r * .4} Z" fill="#ffd23e" stroke="#7a5a10" stroke-width="2"/>`;
+  const svg = `<svg viewBox="0 0 620 400" width="100%" height="100%"><rect x="10" y="10" width="600" height="380" rx="16" fill="#1d2433" stroke="#c9a85a" stroke-width="5"/><text x="310" y="52" font-size="26" font-weight="700" text-anchor="middle" fill="#ffe7a3">Card games won</text>${names.map((nm, i) => `<text x="40" y="${118 + i * 64}" font-size="26" fill="#ffe7a3">${nm}</text>${[...Array(v.stars[i])].map((_, k) => star(160 + k * 58, 108 + i * 64, 22)).join('')}`).join('')}<g transform="translate(400 368)">${star(0, -8, 14)}<text x="22" y="0" font-size="22" fill="#ffe7a3">= ${v.key} wins</text></g></svg>`;
+  tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide tjscreen">${svg}</div></div>`,
+    `<p class="eyebrow">The Common Room · the crew's scoreboard</p><p class="q">Chief Nok looks up at the scoreboard. "Who won more games, me or Teo? By how many?"</p><div class="row">${tjBtn('tjnok', 'Nok', s.pick !== 'Nok')}${tjBtn('tjteo', 'Teo', s.pick !== 'Teo')}</div><div class="field"><label class="note" for="tjn">more games, by</label><input id="tjn" type="text" inputmode="numeric" maxlength="2" aria-label="By how many games"><button class="btn" type="button" id="tjok">Tell the Chief</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j15');
+  tjOn('tjnok', () => { s.pick = 'Nok'; save(); const n = $('tjn').value; tjJ15(); $('tjn').value = n; }); tjOn('tjteo', () => { s.pick = 'Teo'; save(); const n = $('tjn').value; tjJ15(); $('tjn').value = n; });
+  tjOn('tjleave', () => tjClose('You step back from the scoreboard.'));
+  tjOn('tjok', () => { const m = $('tjmsg'), n = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10); if (!s.pick) { m.textContent = 'Tap a name first: Nok or Teo.'; return; } if (isNaN(n)) { m.textContent = 'Type how many games.'; return; }
+    if (s.pick === v.more && n === v.by) return tjJ15Win();
+    s.tries++; save(); m.textContent = (s.pick !== v.more ? 'Chief Nok: "Ha! Count again."' : `Chief Nok: "${s.pick}, yes. But not by ${n}. By ${n < v.by ? 'more' : 'fewer'} than that. Count again."`) + tjHelp(s, s.pick !== v.more ? 'who' : 'by', `Look at the key first: one star is ${v.key} wins.`, `Count Nok's stars, and Teo's stars. Each star is ${v.key} wins. How many wins is each? Take the smaller from the bigger.`); }); }
+function tjJ15Win() { const J = TJ(), v = tjNums5(); J.done.j15 = true; S.log.push({ what: 'Tally Station: the crew\'s scoreboard', skill: 'A picture graph with a key (AERO 3.MD.3)', result: `in ${(J.j15.tries || 0) + 1} tries` }); save(); chime(); tjClose();
+  tSay(`Chief Nok laughs out loud. "${v.more === 'Nok' ? `${v.by} more than Teo! He'll never hear the end of it.` : `Teo, by ${v.by}. Don't tell him I said so.`}" She pulls out a chair. "Two days alone, and nobody to play with. A game of cards, Cadet? Your cards against the crew's deck."`, [['Play cards with the Chief', tjChiefGame, 1], ['Not now', () => tSay('Chief Nok: "Any time. The table is here."')]]); }
+/* the Chief's game [Source: Story decision 12; Marc's battle rules, unchanged; the main thread, 1 December: the practice deck, the first game free, a rematch uses a battle] */
+function tjChiefGameOffer() { const J = TJ(), half = typeof GMQBattleOwn !== 'undefined' && GMQBattleOwn.inProgress({ foe: 'Chief Nok' });
+  if (half) return tSay('Your game with Chief Nok is waiting, half played.', [['Go on with the game', tjChiefGame, 1]]);
+  if (!J.cgPlayed) return tSay('Chief Nok shuffles the crew\'s deck. "Ready for that game, Cadet?"', [['Play cards with the Chief', tjChiefGame, 1]]);
+  const n = batLeft(); return tSay(n > 0 ? `Chief Nok: "Again? I want my revenge." A game with the Chief uses one practice battle. ${batWords(n)}` : 'Chief Nok: "Again? Not today: you have no practice battles left. Do more jobs and finds, and come back."', n > 0 ? [['Play again (one practice battle)', tjChiefGame, 1], ['Not now', () => tSay('Chief Nok: "Any time."')]] : []); }
+function tjChiefGame() { const J = TJ(); if (typeof GMQBattleOwn === 'undefined' || GMQBattleOwn.isOpen()) return;
+  const half = GMQBattleOwn.inProgress({ foe: 'Chief Nok' }), free = !J.cgPlayed;
+  if (!half && !free && batLeft() <= 0) return tjChiefGameOffer();
+  if (!S.packSeed) S.packSeed = rnd(2147483646) + 1;
+  tjClose(); closeToy(); readOk(true); try { $('cmd').blur(); } catch (e) {} kbHide(); musStop();
+  widget = { kind: 'cardbattle' }; BATRUN = free ? null : { done: false }; J.cgFree = free; save();
+  GMQBattleOwn.open({ over: r => { if (!J.cgFree) batEnded(r); } }, { cards: S.cards, seed: S.packSeed, ship: batShip(), back: 'Back to the Common Room', again: false,
+    foe: { name: 'Chief Nok', deck: 'practice', story: 'Chief Nok shuffles the crew\'s deck and deals. "Two days alone, and nobody to play with. Your cards against the crew\'s deck, Cadet. Don\'t go easy on me."' } },
+    r => { r = r || {}; BATRUN = null; widget = null; if (r.why === 'finished') { J.cgPlayed = (J.cgPlayed || 0) + 1; S.log.push({ what: 'A game of cards with Chief Nok', skill: 'Marc\'s battle rules', result: r.winner === 0 ? 'won' : r.winner === 1 ? 'lost' : 'nobody won' }); }
+      save(); if (MUS.on) musStart();
+      tSay(r.why !== 'finished' ? 'Chief Nok: "We\'ll finish it later. I\'m not going anywhere. Well, not yet."' : r.winner === 0 ? 'Chief Nok throws down her cards. "You win! Teo taught you, didn\'t he?" She is smiling.' : r.winner === 1 ? 'Chief Nok gathers the cards. "I win! Two days of practice against myself." She grins. "Again some time?"' : 'Chief Nok: "Nobody wins! A fair game."'); }); }
+/* ---- the pull's end: the two notes to the Chief, then to Mission Control; a shaded zone on the space map */
+const tjPullNotes = () => { const t = TS(), J = TJ(); return !!(t.found && t.found.pilot && t.found.voltara && !J.pullChief); };
+function tjPullChief() { const J = TJ(); J.pullChief = true; save(); tSay('Chief Nok reads the pilot\'s note, then the old Voltara page, twice. "Ravi said the pull and the signal come from the same place. Nobody believed him." She looks at you. "Tell Mission Control. Use the big screen in the Control Room."'); }
+function tjMcScreen() { const J = TJ(), t = TS();
+  if (J.pullChief && !S.pullZone && t.power) { tSay('The Mission Control screen hums.', [['Tell Mission Control about the pull', () => { S.pullZone = true; save(); tSay('Mission Control listens. "The pilot, the trader from Voltara, and Ravi. Then the pull has been there for years. It isn\'t chasing ships. It\'s waiting." A shaded patch appears on your space map, near Galaxy Databa: the pull.'); }, 1]]); return true; }
+  return false; }
+/* ---- the birthday hunt's end: Ravi's recorder in the radio; tally the bursts, then a bar graph; only when every bar is set does the picture show */
+function tjRaviStart() { const J = TJ(); if (!J.ravi) J.ravi = { tally: [0, 0, 0, 0, 0, 0, 0, 0], bars: [0, 0, 0, 0, 0, 0, 0, 0], step: 'tally', tries: 0 }; save(); tjRavi(); }
+function tjRavi() { const J = TJ(), s = J.ravi, v = tjNums5(), labs = ['1', '2', '3', '4', '5', '6', '7', '8'];
+  const strip = `<div class="tjsheet tjwide tj13strip"><h4>The first signal, burst by burst</h4><svg viewBox="0 0 640 ${Math.ceil(v.bursts.length / 2) * 46 + 10}" width="100%" preserveAspectRatio="xMidYMin meet" style="display:block">${v.bursts.map((b, i) => `<g transform="translate(${(i % 2) * 320} ${Math.floor(i / 2) * 46})"><text x="6" y="32" font-size="22" fill="#bff5cf">${i + 1}.</text>${tjBeeps(b, 62, 24, 20)}</g>`).join('')}</svg></div>`;
+  if (s.step === 'tally') {
+    const sheet = `<div class="tjsheet tjnarrow"><h4>Your tally</h4>${labs.map((l, i) => `<div class="tjrow" data-t="ta${i}"><span>${l} beep${i ? 's' : ''}</span>${s.tally[i] ? `<svg viewBox="0 0 260 44" width="100%" height="34">${tjTally(s.tally[i], 10, 6, 32)}</svg>` : '<em class="tjhint">tap to add a mark</em>'}<button type="button" class="tjminus" data-t="tm${i}" aria-label="One less">−</button></div>`).join('')}</div>`;
+    tjOpen(`<div class="tjtwo tjkeep">${strip}${sheet}</div>`, `<p class="eyebrow">The Listening Room · Ravi's recording</p><p class="q">Ravi's note: "I couldn't finish working it out." The first signal plays, in bursts of different lengths. Tally each burst: how many bursts had 1 beep, 2 beeps, and so on?</p><div class="row">${tjBtn('tjdone', 'My tally is done')}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'ravi');
+    tjTaps(t => { if (t.startsWith('ta')) s.tally[+t.slice(2)] = Math.min(12, s.tally[+t.slice(2)] + 1); else if (t.startsWith('tm')) s.tally[+t.slice(2)] = Math.max(0, s.tally[+t.slice(2)] - 1); save(); beep(520, .03); tjRavi(); });
+    tjOn('tjleave', () => tjClose('You stop the recorder. Your tally is kept.'));
+    tjOn('tjdone', () => { const off = s.tally.filter((n, i) => n !== TRAVI[i]).length; if (!off) { s.step = 'bars'; save(); beep(700, .1); return tjRavi(); }
+      s.tries++; save(); $('tjmsg').textContent = `${off} of the 8 rows ${off === 1 ? 'does' : 'do'} not match the recording. Ravi's tally sheet, beside the radio, says: ${v.bursts.length} bursts in all. How many does your tally have?` + tjHelp(s, 'tally', 'Try this: go down the bursts one at a time. Count the beeps in each, and make one mark in that row.', `Start with the row for ${TRAVI.findIndex((n, i) => n !== s.tally[i]) + 1} beep${TRAVI.findIndex((n, i) => n !== s.tally[i]) ? 's' : ''}: count those bursts again.`); }); return; }
+  const done = s.bars.every((b, i) => b === TRAVI[i]);
+  const chart = tjBars(labs, s.bars, 1, 8, { title: 'Bursts of each length', col: done ? '#5a5a7a' : '#3a8a6a', tap: done ? null : 'b', lab: 1 }).replace('</svg>', done ? `<g fill="none" stroke="#1d2433" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M62 280 L62 217 Q90 205 120 155 Q150 130 180 124 L240 124 Q270 130 300 155 Q330 205 358 217 L358 280"/><circle cx="150" cy="235" r="14" fill="#7fb6ff"/><circle cx="210" cy="215" r="14" fill="#7fb6ff"/><circle cx="270" cy="235" r="14" fill="#7fb6ff"/><circle cx="450" cy="110" r="18" fill="#ffd9a8"/><path d="M450 128 L450 230 M450 230 L432 280 M450 230 L468 280 M450 150 L510 62 M450 150 L420 196"/></g></svg>` : '</svg>');
+  tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide">${chart}</div></div>`,
+    `<p class="eyebrow">The Listening Room · Ravi's recording</p><p class="q">${done ? 'Every bar is set, and the bars make a picture: a ship on the ground, and someone beside it, waving. Chief Nok goes very still. "Someone is stranded down there too. The pull isn\'t an attack, Cadet. It\'s a call for help." Ravi worked it out after all. Almost.' : 'Now make a bar graph from your tally: tap the chart to set each bar. Your tally: ' + s.tally.map((n, i) => `${i + 1} beep${i ? 's' : ''}: ${n}`).join(', ') + '.'}</p><div class="row">${done ? '' : tjBtn('tjdone', 'My graph is done')}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'ravi');
+  if (done && !J.done.ravi) { J.done.ravi = true; S.log.push({ what: 'Tally Station: Ravi\'s recording (the birthday hunt\'s end)', skill: 'A tally, then a bar graph (AERO 3.MD.3)', result: `in ${(s.tries || 0) + 1} tries` }); save(); chime(); }      /* [Proposal] the epic card: Marc's and the cards thread's, still open */
+  tjOn('tjleave', () => tjClose(done ? 'You stop the recorder. The picture stays on the screen.' : 'You step back. Your bars are kept.'));
+  const svg = $('tjob').querySelector('svg'); if (!done) svg.querySelectorAll('[data-t]').forEach(e => e.onclick = ev => { ev.stopPropagation(); const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const y = pt.matrixTransform(svg.getScreenCTM().inverse()).y; s.bars[+e.dataset.t.slice(1)] = Math.max(0, Math.min(8, Math.round((280 - y) / (250 / 8)))); save(); beep(520, .03); tjRavi(); });
+  tjOn('tjdone', () => { const off = s.bars.filter((b, i) => b !== s.tally[i]).length; s.tries++; save(); $('tjmsg').textContent = `${off} of the 8 bars ${off === 1 ? 'does' : 'do'} not match your tally.` + tjHelp(s, 'bars', 'Set one bar at a time: find its number on the scale first, then tap there.', `Start with the bar for ${s.bars.findIndex((b, i) => b !== s.tally[i]) + 1} beep${s.bars.findIndex((b, i) => b !== s.tally[i]) ? 's' : ''}.`); }); }
+/* ---- the launch, and the Engine upgrade [Source: Story §2d; Marc, 30 November] */
+const TMAIN = ['j2', 'j3', 'j4', 'j5', 'j6', 'j7', 'j8', 'j9', 'j12', 'j13'];
+const tjLaunchReady = () => { const J = TJ(); return TMAIN.every(k => J.done[k]) && !J.done.launch; };
+function tjLaunch() { const J = TJ();
+  if (J.done.launch) return tSay('The launch console is quiet. The Stardust has gone, and come back. The space doors stand open to the stars.');
+  if (!tjLaunchReady()) { const need = [!J.done.j12 && 'fuel', !J.done.j9 && 'food', !J.done.j13 && 'a course (the radio\'s map)', !(J.done.j4 && J.done.j5 && J.done.j6) && 'power to spare'].filter(Boolean);
+    return tSay(`The launch console. Its screen says: "Not ready. Needed: ${need.length ? need.join(', ') : 'the last checks'}." ${tOpenText()}`); }
+  tjLaunchStep(0); }
+const TLAUNCH = [
+  () => { const owns = (S.cards || []).some(c => c.id === 'U-EC'); return { pic: 'engine', words: owns ? 'Chief Nok: "Before we go, I checked your own ship in the Docking Bay. Your Engine Core is already Level 2. Good: it\'s ready for long trips."' : 'Chief Nok: "Before we go, one thing for your own ship. The station keeps spare engine parts for long trips, and I\'ve fitted them to your ship in the Docking Bay." Your ship\'s Engine Core was Standard. Now it is Level 2: HP +4 and AP +3. It stays with your ship in every battle with your own cards.', give: !owns }; },
+  () => ({ pic: 'go', words: `Mission Control: "Rooms, fuel, food, and a map. Operation Stardust is go." ${(TS().gave || {}).presents ? 'Chief Nok tucks a new pencil behind each ear. "Then let\'s go and get them."' : 'Chief Nok straps in beside you. "Let\'s go and find them."'}` }),
+  () => ({ pic: 'launch', words: 'The space doors slide open. The Stardust rises, slips out between them, and turns toward the map\'s planet. Tally Station grows small behind you.' }),
+  () => ({ pic: 'land', words: `The Stardust lands on Planet Nourish, by the water. Three people run out of the shuttle, waving: Commander Ada, Pilot Teo and Listener Ravi. "All three well!" says Ada. "And starving."${['teo', 'ada', 'ravi'].every(tHas) ? ' You give them back their cards. Teo grins: "You found mine? Behind the wheel block?"' : ''} Who pulled the shuttle down, and why, is a mystery for another day.` }),
+  () => ({ pic: 'home', words: 'The Stardust brings you back to Tally Station, where your own ship waits. The crew stays on Nourish for now, safe, with food and fresh water. Their journey home is the next Databa quest. Operation Stardust is complete.' })];
+function tjLaunchSVG(k) { const sky = '<rect width="620" height="380" fill="#0a1020"/>' + [...Array(40)].map((_, i) => `<circle cx="${(i * 97) % 620}" cy="${(i * 53) % 380}" r="${1 + i % 2}" fill="#fff" opacity=".7"/>`).join('');
+  const ship = (x, y, a, off) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-60 0 Q-30 -26 40 -14 L70 0 L40 14 Q-30 26 -60 0 Z" fill="#e8eef6" stroke="#2a3340" stroke-width="4"/><circle cx="20" cy="0" r="9" fill="#7fb6ff" stroke="#2a3340" stroke-width="3"/>${off ? '<path d="M-30 14 l-10 16 M30 12 l10 18" stroke="#2a3340" stroke-width="5" stroke-linecap="round"/>' : '<path d="M-60 -6 l-30 6 l30 6 Z" fill="#ffb23e"/>'}</g>`;      /* off: landed, the engine off, on its legs */
+  if (k === 'engine') return `<svg viewBox="0 0 620 380" width="100%" height="100%">${sky}<rect x="200" y="70" width="220" height="240" rx="18" fill="#2a3552" stroke="#ffd23e" stroke-width="6"/><text x="310" y="120" font-size="26" font-weight="700" text-anchor="middle" fill="#ffd23e">Engine Core</text><text x="310" y="200" font-size="64" font-weight="700" text-anchor="middle" fill="#fff">L2</text><text x="310" y="250" font-size="24" text-anchor="middle" fill="#bfe6ff">HP +4 · AP +3</text><text x="310" y="285" font-size="18" text-anchor="middle" fill="#bfe6ff">Booster Upgrade</text></svg>`;
+  if (k === 'go') return `<svg viewBox="0 0 620 380" width="100%" height="100%"><rect width="620" height="380" fill="#13293a"/><rect x="110" y="60" width="400" height="200" rx="12" fill="#0b2233" stroke="#9fdcff" stroke-width="4"/><text x="310" y="130" font-size="30" font-weight="700" text-anchor="middle" fill="#9fe39a">FUEL ✓  FOOD ✓  MAP ✓</text><text x="310" y="200" font-size="40" font-weight="700" text-anchor="middle" fill="#ffe36b">GO</text>${ship(310, 320, 0)}</svg>`;
+  if (k === 'launch') return `<svg viewBox="0 0 620 380" width="100%" height="100%">${sky}<rect x="0" y="0" width="120" height="380" fill="#3a4252"/><rect x="500" y="0" width="120" height="380" fill="#3a4252"/>${ship(330, 200, -20)}</svg>`;
+  if (k === 'land') return `<svg viewBox="0 0 620 380" width="100%" height="100%"><rect width="620" height="380" fill="#8fd0ff"/><rect y="250" width="620" height="130" fill="#7cc46a"/><path d="M0 300 Q160 270 320 300 T620 290 L620 380 L0 380 Z" fill="#3a8ad8"/>${ship(170, 232, 0, 1)}<path d="M430 240 l40 -26 l60 0 l20 26 Z" fill="#c9d6e6" stroke="#2a3340" stroke-width="3"/>${[0, 1, 2].map(i => `<g transform="translate(${380 + i * 40} 250)"><circle cy="-36" r="10" fill="#ffd9a8" stroke="#2a3340" stroke-width="2"/><path d="M0 -26 l0 30 M0 4 l-10 22 M0 4 l10 22 M0 -18 l-14 -16 M0 -18 l14 -16" stroke="#2a3340" stroke-width="4" stroke-linecap="round"/></g>`).join('')}</svg>`;
+  return `<svg viewBox="0 0 620 380" width="100%" height="100%">${sky}<circle cx="310" cy="190" r="70" fill="#c9d6e6" stroke="#2a3340" stroke-width="5"/><circle cx="310" cy="190" r="28" fill="#0a1020" stroke="#2a3340" stroke-width="4"/><text x="310" y="300" font-size="24" text-anchor="middle" fill="#bfe6ff">Tally Station</text></svg>`; }
+function tjLaunchStep(k) { const st = TLAUNCH[k]();
+  if (st.give) { const c = GMQCards.record('U-EC', 'For finishing Operation Stardust: Chief Nok fitted long-trip engine parts to your ship.'); S.cards.push(c); save(); try { drawCards(S.cards.length - 1); cardsSoon(); } catch (e) {} }
+  if (k === 2) { const t = TS(); t.launched = true; save(); try { TALLY.api.refresh(); } catch (e) {} }
+  tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide tjscreen">${tjLaunchSVG(st.pic)}</div></div>`,
+    `<p class="eyebrow">Operation Stardust · ${['the Engine', 'cleared for launch', 'launch', 'Planet Nourish', 'back at Tally Station'][k]}</p><p class="q">${st.words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', k < TLAUNCH.length - 1 ? 'Next' : 'Back to the station')}</div>`, 'launch');
+  tjOn('tjread', () => tjRead(st.words));
+  tjOn('tjgo', () => { if (k < TLAUNCH.length - 1) return tjLaunchStep(k + 1); const J = TJ(); J.done.launch = true; S.log.push({ what: 'Operation Stardust: launched', quest: true, skill: 'Every job on the main road', result: 'the crew found, on Planet Nourish' }); save(); chime(); tjClose(); tSay('You are back in the Hangar. The space doors stand open. The station still hides its secrets, and the crew\'s card table is still there.'); }); }
+
 /* the spots the jobs answer */
 function tjSpot(id) { const t = TS(), J = TJ();
   if ((id === 'crate' || id === 'welcomeCrate' || id === 'handbook') && t.room === 'docking') { if (!tHas('handbook')) { tSay('A welcome crate, by the door. On top lies a book: "The Station Handbook. Charts are how this station talks. Learn to read them."', [['Take the Handbook', () => { tGive('handbook'); tFaces(); tSay('You take the Station Handbook. It goes in your Bag. Tap it there to read.'); }, 1]]); return true; } tSay('The welcome crate. Empty now.'); return true; }
@@ -9141,6 +9309,11 @@ function tjSpot(id) { const t = TS(), J = TJ();
   if ((id === 'bed1' || id === 'growLight' || id === 'timer') && t.room === 'greenhouse') { tjJ10Start(); return true; }
   if ((id === 'bed2' || id === 'seedTray' || id === 'beanPlot') && t.room === 'greenhouse') { tjJ11Start(); return true; }
   if (id === 'dish' && t.room === 'listening') { tjJ6Start(); return true; }
+  if (id === 'printout' && t.room === 'listening') { tjPrintout(null); return true; }
+  if (id === 'radio' && t.room === 'listening') { if (J.done.j13 && tHas('recorder') && t.power) { tSay(J.done.ravi ? 'The radio beeps the map. Ravi\'s recorder is still plugged in; its picture stays on the screen.' : 'The radio beeps the map. You carry Ravi\'s recorder. His note: "If we\'re late back, play this on the radio."', [[J.done.ravi ? 'Look at the picture again' : 'Plug in Ravi\'s recorder', tjRaviStart, 1], ['The map', tjJ13Start]]); return true; } tjJ13Start(); return true; }
+  if (id === 'cardTable' && t.room === 'common') { tjTable(); return true; }
+  if (id === 'console' && t.room === 'hangar') { tjLaunch(); return true; }
+  if (id === 'mcScreen' && t.room === 'control') return tjMcScreen();
   return false; }
 /* TJOBS-END */
 
