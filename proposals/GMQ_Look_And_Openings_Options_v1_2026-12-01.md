@@ -66,7 +66,7 @@ Stardust and Voltara work the other way. Something is wrong, the child looks aro
 | **B. Only the worlds children reach next** | The same as A, but in the order the class meets the worlds, and only as far as they get. | The same per world, spread out |
 | **C. Keep the code-drawn worlds** | Change only the openings and the characters. | Small, but the jump in look stays |
 
-**My pick: A, done in the order of B.** Start with Chronosia: its pictures are already made, so it needs no Gemini time at all, only a builder.
+**My pick: A, one world at a time.** Start with Chronosia: its pictures are already made, so it needs no Gemini time at all, only a builder. (Corrected, 1 December: the children choose any world, so B's "order the class meets them" does not exist. The order is only an order of work.)
 
 A note on the 20 small worlds: they are built from one kit. One painted kit (grounds, skies, plants, creatures on cut-out sheets) would repaint all 20 together, not 20 separate jobs.
 
@@ -112,7 +112,7 @@ The maths of the tasks stays the same. Only the way in changes.
 1. **Now, and small:** new openings for Lengthar and Xylophora, with no locked screens. The story thread writes them, and the main thread builds them.
 2. **Painted Chronosia into the game.** The pictures are done. A new builder thread, with its own handoff, because you said the old threads use too many tokens.
 3. **The painted arrival kit**, tried first on Stardust (3 or 4 Gemini pictures).
-4. **Then each world painted**, in the order the class reaches it, with its characters and its arrival.
+4. **Then each world painted**, one at a time, with its characters and its arrival. Children choose any world at any time (Marc, 1 December: "explore... different skills in different domains... one of six different worlds"), so this is only an order of work. A world waiting for its repaint stays open in its old look.
    - The KIS station, when you choose (still waiting from 29 November).
    - Voltara's 3D fly-in retires when Voltara is repainted.
 
@@ -132,8 +132,8 @@ The maths of the tasks stays the same. Only the way in changes.
 | # | Question | My pick |
 |---|---|---|
 | 1 | The approach scene: A painted stills, B repaint the 3D one, C both, or D none? | A |
-| 2 | Paint every world in the Stardust style, one at a time? | Yes, in the order the class reaches them |
+| 2 | Paint every world in the Stardust style, one at a time? | Yes. Every world stays open to choose meanwhile |
 | 3 | New openings by the "show, don't tell" rule, Xylophora first (Lengthar: see the Metrica note)? | Yes |
 | 4 | Aliens and characters repainted with each world, or in a pass now? | With each world |
-| 5 | Which world is painted after Chronosia? Which world does the class reach after Stardust? | Your call: you know where they are heading |
+| 5 | ~~Which world does the class reach after Stardust?~~ The wrong question (Marc, 1 December): children choose any world. The painting order is only an order of work: Chronosia (pictures done), then Zephyron (see the Metrica note). | — |
 | 6 | The KIS station painted: yes, or later? | Later, after the worlds children still have ahead |
