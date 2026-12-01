@@ -48,7 +48,7 @@ When the food is packed (J9), the Chief adds: "One more thing, for fresh food on
 - **The end of the built road** moves: the Chief now says "Come back tomorrow: Ravi's radio is still beeping, and the Stardust needs to get ready to fly." (J13, J15 and the launch come in 120.)
 - **A wrong-answer child** gets three levels at each new failure point:
   - J10's timer: 2nd, "Find the time the light came on, and the time it went off. Count the hours between them."; 3rd, "It came on at 7 am. Count the hours from there to noon. Then count from noon to when it went off, and add."
-  - J11's line plot: 2nd, how to read the ruler; 3rd, which seedling to measure again.
+  - J11's line plot: 2nd, follow the dashed line across to the ruler; 3rd, which seedling to measure again.
   - J11's "at least": 2nd, "find 6 and a half. Count the X's there and to its right."; 3rd, finger on it, column by column.
 - **No longer "still to come":** the grow-light and the seedlings are off the list of spots still to come.
 
