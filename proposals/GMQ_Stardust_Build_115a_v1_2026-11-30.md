@@ -68,3 +68,9 @@ Leaving and a reload keep the dials, the place in the recording, the tally and t
 - The test does not sit through a whole recording. It checks the first signals and Pause, then puts the recording at its end and writes the tally into the save.
 - Chapter 4's check (`bar_multi`) is not played by the test; it is the skills bank's, and its own tests cover it.
 - On a phone, chapter 4's worked chart is small, like the other worked pages there.
+
+## 6. The main thread's review of 3762d97, and what changed
+
+1. J5's key ("lowest safe") sat over a bar when a room used 100. It is now under the chart, beside the room names, never over a bar.
+2. J6's picture graph on a phone: at the current head no row runs off the edge at any of the three sizes, even with 6 dots in a row (more than any right answer). The dots are now a little bigger. The test now checks this at all three sizes.
+3. The game's label is a plain number, "Sketch version 115". The split is named "115a" only in the notes.
