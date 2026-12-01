@@ -77,3 +77,14 @@ When the food is packed (J9), the Chief adds: "One more thing, for fresh food on
 - **The seed tray and the timer are drawn in the close-ups only.** The Greenhouse's beds (bed1, bed2) are the tap spots. The painted rooms thread can give a seed tray and a timer face later.
 - **J10's "too many" words are mine** [Proposal]; the Scope gives only the too-little result.
 - **Chapter 5's check is new** [Proposal], as the Scope says.
+
+## 5. Tests on 119 (on top of 118)
+
+All run one after another on the final code:
+- PASS: `tally_guide_test.js` (three sizes; now 21 stages, with the grow-light and the seedlings as open jobs in the Greenhouse, and the new end of the road), `tally_wrong_test.js` (18 failure points, with J10 and J11), `tally_jobs_test.js` (three sizes, with chapter 5, J10, J11), `tally_test.js`, `tally_update_test.js` (the class copy, 118, from `claude/trusting-edison-vl78nc`, then 119: seven Tally saves kept), `tally_jobs_check.py`, `rooms_stardust_walk_test.js`, `tally_rooms_sync.py`.
+- The lost-child test found one fault, fixed: "take grow-light" did not match (the hyphen). Typed names with hyphens match now.
+- From the pictures: J11's second help said to put the seedling at 0 on the ruler; it already stands at 0, with a dashed line. It now says to follow the dashed line.
+- Not run: the full set, an iPad, WebKit.
+- Seen, not changed: on a phone, the number pad floats over J10's "Set the timer" button (the pad can be moved; it does this on every number job on a phone).
+
+Pictures: `proposals/pictures_stardust_119_2026-12-01/` (the Greenhouse with both jobs ringed, the lit doorway from the Water Room, J10 and J11 at three sizes).
