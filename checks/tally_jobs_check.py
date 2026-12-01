@@ -178,6 +178,49 @@ def check4(seed):
     if sum(1 for x in h if x > T) == v['n']: bad.append('J11: at least and more than agree')
     return bad
 
+import math
+TRAVI = [2, 4, 5, 4, 2, 0, 6, 7]
+def nums5(seed):
+    """J13 the map in the beeps, J15 the scoreboard, Ravi's recording (version 120)."""
+    r = wrng(seed * 29 + 5)
+    pk = lambda xs: xs[int(r() * len(xs))]
+    v = {}
+    jround = lambda x: math.floor(x + 0.5)      # JavaScript's Math.round
+    for _ in range(400):
+        R = pk([3, 4]); cx = 5 if R == 4 else pk([4, 5, 6]); cy = 5 if R == 4 else pk([4, 5, 6]); a0 = pk([0, 18, 36]) * math.pi / 180; pts = []
+        for k in range(10):
+            a = a0 + k * math.pi / 5; p = [jround(cx + R * math.cos(a)), jround(cy + R * math.sin(a))]
+            if p not in pts: pts.append(p)
+        if len(pts) < 8 or any(p[0] < 1 or p[0] > 9 or p[1] < 1 or p[1] > 9 for p in pts): continue
+        if pts[-2] == pts[-1]: continue
+        v['dots'] = pts; break
+    v['key'] = pk([2, 5]); st = [2, 3, 4, 5, 6, 7]
+    for i in range(len(st) - 1, 0, -1):
+        j = int(r() * (i + 1)); st[i], st[j] = st[j], st[i]
+    v['stars'] = st[:4]
+    v['more'] = 'Nok' if v['stars'][3] > v['stars'][1] else 'Teo'; v['by'] = abs(v['stars'][3] - v['stars'][1]) * v['key']
+    b = [i + 1 for i, n in enumerate(TRAVI) for _ in range(n)]
+    for i in range(len(b) - 1, 0, -1):
+        j = int(r() * (i + 1)); b[i], b[j] = b[j], b[i]
+    v['bursts'] = b
+    return v
+
+def check5(seed):
+    v = nums5(seed); bad = []
+    if 'dots' not in v: return ['J13: no outline found']
+    d = v['dots']
+    if len(d) < 8 or len({tuple(p) for p in d}) != len(d): bad.append('J13: dots repeat or too few')
+    if any(not (1 <= x <= 9) for p in d for x in p): bad.append('J13: a burst of 0 or more than 9 beeps')
+    # the two dots the child plots are not already on the screen, and differ from each other
+    if d[-1] == d[-2] or any(p in d[:-2] for p in d[-2:]): bad.append('J13: the last two dots')
+    # the outline closes round its middle (a planet, not a line): every dot is at least 2 from the middle
+    mx = sum(p[0] for p in d) / len(d); my = sum(p[1] for p in d) / len(d)
+    if any(math.hypot(p[0] - mx, p[1] - my) < 2 for p in d): bad.append('J13: not round')
+    if len(set(v['stars'])) != 4 or v['stars'][1] == v['stars'][3] or v['by'] < v['key']: bad.append('J15: stars')
+    if v['key'] not in (2, 5) or any(not 2 <= s <= 7 for s in v['stars']): bad.append('J15: the key or the stars')
+    if [v['bursts'].count(k) for k in range(1, 9)] != TRAVI: bad.append('Ravi: the bursts')
+    return bad
+
 def check(seed):
     v = nums(seed); bad = []
     # J2
@@ -252,5 +295,14 @@ if __name__ == '__main__':
     print(f'{N} cadets: the J10 and J11 rules hold for every one' if not fails4 else f'{fails4} cadets break a J10 or J11 rule')
     print('check number 4:', h4)
     fails += fails4
+    fails5 = 0; h5 = 0
+    for s in range(1, N + 1):
+        b = check5(s)
+        if b: fails5 += 1; print('seed', s, b) if fails5 < 6 else None
+    for s in range(1, 2001):
+        v = nums5(s); h5 = (h5 * 31 + sum((p[0] * 10 + p[1]) * (i + 1) for i, p in enumerate(v['dots'])) + v['key'] * 7 + sum(x * (i + 3) for i, x in enumerate(v['stars'])) + sum(x * (i + 1) for i, x in enumerate(v['bursts']))) % 1000000007
+    print(f'{N} cadets: the J13, J15 and Ravi rules hold for every one' if not fails5 else f'{fails5} cadets break a J13, J15 or Ravi rule')
+    print('check number 5:', h5)
+    fails += fails5
     print('check number:', h)
     print('RESULT: ' + ('PASS' if not fails else 'FAIL')); sys.exit(1 if fails else 0)
