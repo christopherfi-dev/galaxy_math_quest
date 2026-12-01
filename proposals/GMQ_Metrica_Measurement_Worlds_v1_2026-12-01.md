@@ -123,7 +123,7 @@ The cost is one Gemini picture per galaxy, plus planet cut-outs.
 
 | # | Question | My pick |
 |---|---|---|
-| 1 | Zephyron takes Lengthar's place (A), add both (B), or keep Lengthar (C)? | A |
+| 1 | ~~Zephyron takes Lengthar's place?~~ **Decided [Source: Marc, 1 December]: keep Lengthar**, rewritten so the maths sits inside the story (a new story thread is writing it). Still open: add Zephyron as another world (option B), or not yet. | Add it later, as another world to choose |
 | 2 | Zephyron's distance: 200 km or 600 km? | Each child's own numbers, always whole or half scale bars. Then the conflict goes away. |
 | 3 | Units: kilometres on the world map, metres in the city (no miles)? | Yes, since your class learns metric |
 | 4 | Coordinates in Task 3: keep them, named a stretch? | Yes, after Ravi's radio has taught "across, then up" |
