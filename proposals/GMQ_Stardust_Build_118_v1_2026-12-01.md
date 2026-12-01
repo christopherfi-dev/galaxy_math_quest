@@ -75,7 +75,7 @@ The help never gives the answer. It names where to look, or the numbers already 
 
 Two faults in 114's dial words, found while reading them, are fixed: "1 degrees"; and a cold room turned too little said "Now too cold" (it was still too cold).
 
-Not covered by the new test: J9 (the main thread's 117.1 block: its trip names what went wrong, and the Chief's words change from the second trip; the same packing three times gives the same trip); J6's live count (each replay changes what the child counted; its second and third messages differ, the first two are checked by hand).
+Not covered by the new test: J9 (the main thread's 117.1 block: its trip names what went wrong, and the Chief's words change from the second trip; the same packing three times gives the same trip); J6's live count (each replay changes what the child counted, so the test cannot repeat the same wrong count; its second and third messages are written to differ, but no test checks them).
 
 ## 7. What could prove this wrong (check these)
 
