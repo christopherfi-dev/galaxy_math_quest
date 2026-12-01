@@ -85,8 +85,8 @@ Version 117.1 is a hotfix I made on 1 December, in class time. It changes J9, th
   - HERE shows child words only, never ids like "thermo" or "crate1" (tested).
 - **The things**
   - "take" on anything untakeable gives a story reason (the cocoa cup).
-  - The Chief is shown without her walking stick until it is given. The painted rooms thread is cutting the stick-free C4 pictures. Until they land, the stick stays in the picture.
-- **The furniture:** no walking through tables and other furniture. The painted rooms thread is auditing all 16 rooms and Chronosia.
+  - The Chief is shown without her walking stick until it is given. The stick-free C4 is cut (the Observatory uses her seated pose); the builder was told to switch it in 118.
+- **The furniture:** no walking through tables and other furniture. **Done by the painted rooms thread** (commits 2ec2a93, 44df650, 5a5e9b0: 48 footprints, fronts over the cadet, stand points off furniture; `rooms_stardust_walk_test` checks every floor point). The builder was told to sync all three. Pictures: `proposals/pictures_painted_rooms_furniture_2026-12-01/`. Chronosia needed nothing; one story question: the Ring of Stones' ankle-high ring can be stepped over (left as it is).
 - **A lost-child test:** a child who follows only the world's cues (no Hint) reaches every built job.
 
 **When the builder sends the head:**
@@ -151,7 +151,7 @@ Version 117.1 is a hotfix I made on 1 December, in class time. It changes J9, th
 | Thread | Session id | Doing now | Waiting for |
 |---|---|---|---|
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | Version 118, the guidance pass (section 4a). Branch `claude/stardust-build-2026-11-30`. Brief: `HANDOFF_Stardust_Build_2026-11-30.md`. | Its own work. It sends you the head. |
-| **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`, the walk maps, the cut-outs and the prompt books. Now: the furniture walk-map audit (16 rooms and Chronosia; `2ec2a93` is its fix so far), the Chief's stick-free C4 cut-outs, and the book panel layout. Branch `claude/painted-rooms-2026-11-30`. | Marc's Gemini pictures |
+| **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`, the walk maps, the cut-outs and the prompt books. Done 1 December: the furniture audit (2ec2a93, 44df650, 5a5e9b0) and the stick-free C4. Still: the book panel layout, if the builder asks. Branch `claude/painted-rooms-2026-11-30`. | Marc's Gemini pictures |
 | **Server, class battles** | `session_0175gYCV8LzNsZuQ5cx3niFm` | Done: server 0.4.1, the zip with game 114, the class battles guide. | You: "rebuild the zip with 118" |
 | **Friendly battles** | `session_0175gYCUL88S4r9pGeFDVUyH` | Done: friendly battles with own ship, upgrades and cards (in 114 and later). Brief: `HANDOFF_Friendly_Battles_2026-12-01.md`. | — |
 | **Battles builder** | `session_0175gYCUSYqQtQ93uFW2C4Qu` | Done: game 112 (the practice deck from the start, the live battle room, ship names, earning battles). | — |
@@ -194,4 +194,4 @@ Marc said the older threads use too many tokens. **Start a new thread with its o
 - **J9's numbers are [Proposal]:** the health list rates (1 or 2 cartons), five people, three months a crate, and the crate holding the needs plus 10.
 - **The phone layout of J9's trip** cuts off the tally table below the lines. The iPad sizes are fine.
 - **The station's ship-part screen, the music wiring and the menu bar** are planned and not built.
-- **The Chief's stick** stays in her picture until the cut-outs land (section 4a).
+- **Check in 118:** the Chief has no stick until it is given, and no cadet's feet stand in furniture (section 4a).
