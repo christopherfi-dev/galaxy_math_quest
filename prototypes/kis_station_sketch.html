@@ -8839,18 +8839,25 @@ function tjJ9() { const J = TJ(), s = J.j9, v = tjNums3(), head = `<p class="eye
       if (off) { s.tries++; save(); m.textContent = `${off} of the 8 boxes ${off === 1 ? 'does' : 'do'} not match what is in the crates. Add each group again: every food of that group, in that crate.`; return; }
       s.step = 'trip'; save(); tjJ9(); });
     return; }
-  /* the trip plays out, only now; in the same place */
-  const lines = [], short = [[], []]; let bad = null;
-  [0, 1].forEach(c => TFG.forEach((g, gi) => { const good = v.packs.reduce((a, p, j) => a + (TFOOD[p][1] === gi && (c === 0 || v.months[j] >= 6) ? s.n[c][j] : 0), 0); if (good < v.need[gi]) short[c].push(g); }));
+  /* the trip plays out, only now; in the same place.
+     [v117.1] Marc, 1 December, in class: "We've had to pack like 10 times because there's no actual guidance... Every time we repack something they complain about more."
+     So the trip now tells EVERY group that ran short, in the month it really runs short (from the cartons packed: five eat rate x 5 a month),
+     and which groups were left over (the room that was needed). No numbers of the answer are said. */
+  const lines = [], per = v.rate.map(x => x * TJ9PEOPLE), and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
+  let bad = null, ok = true;
   v.packs.forEach((p, j) => { if (!bad && s.n[1][j] && v.months[j] < 6) bad = TFOOD[p][0]; });
-  lines.push(short[0].length ? `Month 2. Everyone is tired. Not enough ${short[0][0].toLowerCase()}.` : 'Months 1 to 3. Everyone eats well from the first crate.');
-  if (bad) lines.push(`Month 4. The crew opens the second crate. The ${bad.toLowerCase()} has gone bad.`);
-  lines.push(short[1].length ? `Month 5. Everyone is tired. Not enough ${short[1][0].toLowerCase()}.` : 'Months 4 to 6. The second crate feeds everyone well.');
-  const ok = !short[0].length && !short[1].length && !bad;      /* a crate with spoiled food in it is repacked, even if the rest is enough */
+  [0, 1].forEach(c => { const runs = {}, left = [];
+    if (c === 1 && bad) { lines.push(`Month 4. The crew opens the second crate. The ${bad.toLowerCase()} has gone bad.`); ok = false; }
+    TFG.forEach((g, gi) => { const good = v.packs.reduce((a, p, j) => a + (TFOOD[p][1] === gi && (c === 0 || v.months[j] >= 6) ? s.n[c][j] : 0), 0);
+      if (good < v.need[gi]) { const m = c * 3 + Math.floor(good / per[gi]) + 1; (runs[m] = runs[m] || []).push(g.toLowerCase()); } else if (good > v.need[gi]) left.push(g.toLowerCase()); });
+    const ms = Object.keys(runs).map(Number).sort((a, b) => a - b);
+    if (ms.length) { ok = false; ms.forEach(m => lines.push(`Month ${m}. Not enough ${and(runs[m])}. Everyone is tired.`));
+      if (left.length) { const L = left.map(x => x[0].toUpperCase() + x.slice(1)); lines.push(`End of month ${c * 3 + 3}. ${and(L).replace(/ or /, ' and ')} ${left.length > 1 || /^(grains|fruit)/.test(left[0]) ? 'are' : 'is'} left over in crate ${c + 1}. That room was needed for other food.`); } }
+    else lines.push(c ? 'Months 4 to 6. The second crate feeds everyone well.' : 'Months 1 to 3. Everyone eats well from the first crate.'); });
   if (ok) lines.push('Month 6. The Stardust lands. Everyone is well fed.');
   tjOpen(`<div class="tjtwo tjkeep tj9"><div class="tjsheet tjnarrow">${tj9List(v)}</div><div class="tjsheet tjwide"><h4>The trip home, month by month</h4>${lines.map(l => `<div class="tj9trip">${l}</div>`).join('')}<h4>Your tally</h4><table class="tj9tally"><tr><th></th><th>Crate 1</th><th>Crate 2</th></tr>${TFG.map((g, gi) => `<tr><td>${g}</td><td>${s.tally[0][gi]}</td><td>${s.tally[1][gi]}</td></tr>`).join('')}</table></div></div>`,
-    `${head}<p class="q">${ok ? 'Chief Nok reads your tally against her list, and smiles. "That will do. Seal them."' : 'Chief Nok reads your tally against her list. "Let\'s repack. Read the labels, and work out what each crate needs."'}</p><div class="row">${ok ? tjBtn('tjwin', 'Seal the crates') : tjBtn('tjback', 'Repack the crates')}${tjBtn('tjleave', 'Step back', 1)}</div>`, 'j9');
-  tjOn('tjback', () => { s.tries++; s.step = 'pack'; s.tally = [[null, null, null, null], [null, null, null, null]]; save(); tjJ9(); });
+    `${head}<p class="q">${ok ? 'Chief Nok reads your tally against her list, and smiles. "That will do. Seal them."' : (s.trips >= 1 ? 'Chief Nok reads your tally against her list. "Let\'s repack, one food group at a time. Look at my list: how many cartons do five of us eat in one month? Then in three months?"' : 'Chief Nok reads your tally against her list. "Let\'s repack. Read the labels, and work out what each crate needs."')}</p><div class="row">${ok ? tjBtn('tjwin', 'Seal the crates') : tjBtn('tjback', 'Repack the crates')}${tjBtn('tjleave', 'Step back', 1)}</div>`, 'j9');
+  tjOn('tjback', () => { s.tries++; s.trips = (s.trips || 0) + 1; s.step = 'pack'; save(); tjJ9(); });      /* [v117.1] the tally is kept: change only the boxes that changed (Marc: "we've had to pack like 10 times") */
   tjOn('tjwin', tjJ9Win); tjOn('tjleave', () => tjClose(ok ? 'You step back. The crates wait to be sealed.' : 'You step back from the crates.')); }
 function tjJ9Win() { const J = TJ(); J.done.j9 = true; setTimeout(tFaces, 0); S.log.push({ what: 'Tally Station: packing the food', skill: 'People × months for each food group; read labels; tally by group, then check against a list (AERO 3.OA.3, 3.MD.3)', result: `in ${(J.j9.tries || 0) + 1} tries` }); save(); chime(); card(); tjClose();
   tSay('Chief Nok seals the two crates and signs them. "Food for five, for six months. Fresh first, long-life after. You earn a card."'); }

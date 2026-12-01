@@ -289,8 +289,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await setIn('tjt00', real[0][0]); await click('tjdone'); await sleep(150);
     const trip9 = await p.evaluate(() => $("tjob").innerText);
     want(`${name}: J9: only now does the trip play out: a group short in crate 1, and the fresh food gone bad in month 4`, new RegExp('Not enough ' + ['fruit and vegetables', 'grains', 'protein', 'dairy'][shortG]).test(trip9) && /Month 4\. The crew opens the second crate\. The .* has gone bad\./.test(trip9) && /Repack/.test(await desk()), trip9.slice(0, 300));
+    want(`${name}: J9 [117.1]: the short group runs short in the month the packed cartons really reach (month 3 here)`, new RegExp('Month 3\\. Not enough ' + ['fruit and vegetables', 'grains', 'protein', 'dairy'][shortG] + '\\.').test(trip9), trip9.slice(0, 300));
     await click('tjback');
-    want(`${name}: J9: "Repack" goes back to the crates as they were; the tally is cleared`, await p.evaluate(() => TJ().j9.step === 'pack' && TJ().j9.n[1][0] !== undefined && TJ().j9.tally[0][0] === null));
+    want(`${name}: J9 [117.1]: "Repack" goes back to the crates as they were, and the tally is kept (change only what changed)`, await p.evaluate(() => TJ().j9.step === 'pack' && TJ().j9.n[1][0] !== undefined && TJ().j9.tally[0][0] !== null));
+    // [117.1] Marc's class: one group packed double, two groups short. Every short group is told at once, and what was left over.
+    { const two = V9.grp.filter((g, k, a) => a.indexOf(g) === k).filter(g => g !== V9.grp[0]).slice(0, 2), dbl = V9.grp[0];
+      const bad2 = [0, 1].map(c => V9.packs.map((pk, k) => c === 0 ? (V9.fresh[k] ? (two.includes(V9.grp[k]) ? 0 : V9.grp[k] === dbl ? V9.need[dbl] + 5 : V9.need[V9.grp[k]]) : 0) : (V9.fresh[k] ? 0 : V9.need[V9.grp[k]])));
+      await p.evaluate(g => { const s = TJ().j9; s.n = g; s.step = 'tally'; s.tally = [0, 1].map(c => [0, 1, 2, 3].map(gr => tjNums3().packs.reduce((a, pk, k) => a + (TFOOD[pk][1] === gr ? g[c][k] : 0), 0))); save(); tjJ9(); }, bad2); await click('tjdone'); await sleep(150);
+      const t2 = await p.evaluate(() => $('tjob').innerText), G = ['fruit and vegetables', 'grains', 'protein', 'dairy'];
+      want(`${name}: J9 [117.1]: two short groups are both named in month 1, the doubled group is "left over", and nothing in crate 2 is blamed`, /Month 1\. Not enough /.test(t2) && two.every(g => t2.includes(G[g])) && new RegExp(G[dbl] + ' (is|are) left over in crate 1', 'i').test(t2) && /second crate feeds everyone well/.test(t2), t2.slice(0, 400));
+      want(`${name}: J9 [117.1]: on a second failed trip the Chief gives a way to work (one group at a time), never a number`, /one food group at a time/.test(await desk()) && !/\d/.test(await desk()), await desk());
+      await click('tjback'); }
     const good = [0, 1].map(c => V9.packs.map((pk, k) => c === 0 ? (V9.fresh[k] ? V9.need[V9.grp[k]] : 0) : (V9.fresh[k] ? 0 : V9.need[V9.grp[k]])));
     await p.evaluate(g => { const s = TJ().j9; s.n = g; s.step = 'tally'; s.tally = [0, 1].map(c => [0, 1, 2, 3].map(gr => tjNums3().packs.reduce((a, pk, k) => a + (TFOOD[pk][1] === gr ? g[c][k] : 0), 0))); save(); tjJ9(); }, good); await click('tjdone'); await sleep(150);
     want(`${name}: J9: enough of each group, fresh food first: everyone well fed, and the Chief says seal them`, /Everyone is well fed/.test(await p.evaluate(() => $('tjob').innerText)) && /Seal them/.test(await desk()));
