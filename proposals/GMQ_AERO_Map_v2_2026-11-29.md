@@ -1,7 +1,7 @@
 # GMQ: the game's maths against AERO Grade 3, version 2, 29 November 2026
 
 **What this is:**
-- Each of the 25 AERO Grade 3 standards, matched to the game as it is today (read at version 108; brought to version 120.1, the class link since 1 December). Planet Lengthar is now called Brindaro (version 120.1, Marc's wish); its tasks and standards are the same. Versions 109 and 110 changed no maths; 111 and 112 added Marc's standards decisions (section 8); 113 to 118 put Operation Stardust on Tally Station.
+- Each of the 25 AERO Grade 3 standards, matched to the game as it is today (read at version 108; brought to version 123.2, the class link since 2 December; 121 to 123.2 changed no maths). Planet Lengthar is now called Brindaro (version 120.1, Marc's wish); its tasks and standards are the same. Versions 109 and 110 changed no maths; 111 and 112 added Marc's standards decisions (section 8); 113 to 118 put Operation Stardust on Tally Station.
 - The Grade 2 skills the game leans on, and the Grade 4 and 5 standards it reaches.
 - Which standards belong together, in what order, and how that compares with your 2023 strand plan and with the game.
 - What is missing, and where it could go.

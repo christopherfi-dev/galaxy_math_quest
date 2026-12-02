@@ -9,7 +9,7 @@ Run:  python3 checks/standards_tracker_build.py      (standard library only)
 Then: python3 checks/standards_tracker_check.py      (every row against the game)
 
 Where the rows come from: the game file itself (version 108, the class link), read on
-29 November 2026; brought to version 110 the same day (110 changed two labels only), to version 112 on 30 November, to version 118 on 1 December, and to version 120.1 later that day, plus the Algora test page and the design notes for planned work.
+29 November 2026; brought to version 110 the same day (110 changed two labels only), to version 112 on 30 November, to version 118 on 1 December, to version 120.1 later that day, and to version 123.2 on 2 December (no maths changed), plus the Algora test page and the design notes for planned work.
 The AERO codes are this thread's matching [Proposal]. Where the game's own log label
 names other codes, the note column says so.
 """
@@ -35,7 +35,7 @@ def r(id, place, galaxy, name, does, maths, g3, other, dok, status, own, test, n
                                 own, test, needs, earns, note, "", anchor, file])))
 
 
-L = "live v120.1"
+L = "live v123.2"
 # ---------------------------------------------------------------- the station
 P = "KIS Station"
 r("ST-1", P + " · Engine Bay", "Station", "Alien Artifacts (Engine Core)",
