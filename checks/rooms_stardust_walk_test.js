@@ -116,7 +116,7 @@ const BOARD = {
   }
   // taking a painted thing (121): the game sets the room's alt flag, and the room's pictures (and its fronts' copies) become the ones without it
   {
-    const srcs = () => p.evaluate(() => ['entry', 'galley'].map(id => [...GMQRooms.roomEls[id].querySelectorAll('img.bg, img.frontImg, img.frontLit')].map(i => i.getAttribute('src').split('/').pop()).join(' ')));
+    const srcs = () => p.evaluate(() => ['entry', 'galley'].map(id => [...GMQRooms.roomEls[id].querySelectorAll(':scope > img.bg, img.frontImg, img.frontLit')].map(i => i.getAttribute('src').split('/').pop()).join(' ')));
     const before = await srcs();
     await p.evaluate(() => { GMQRooms.state.suitTaken = true; GMQRooms.state.cupTaken = true; GMQRooms.applyLight(); });
     const taken = await srcs();
@@ -124,6 +124,15 @@ const BOARD = {
     const back = await srcs();
     ok(!/nosuit|nomug/.test(before.join(' ')) && taken[0].split(' ').every(s => /nosuit/.test(s)) && taken[1].split(' ').every(s => /nomug/.test(s)) && back.join() === before.join(),
        `taking the suit and the mug swaps the Entry Hall's and the Galley's pictures (and the table's front) to the ones without them, and back (${taken.join(' | ')})`);
+  }
+  // small painted things (123): each cover is hidden until its flag is set, then shown at its box; clearing the flag hides it again
+  {
+    const r = await p.evaluate(() => { const out = []; Object.keys(GMQRooms.ROOMS).forEach(id => { const R = GMQRooms.ROOMS[id]; if (!R.covers) return;
+      Object.keys(R.covers).forEach(k => { const c = R.covers[k], el = GMQRooms.roomEls[id].querySelector('.cover[data-cover="' + k + '"]');
+        const s = GMQRooms.state, before = el && el.style.display; s[c.flag] = true; GMQRooms.applyLight(); const shown = el && el.style.display;
+        s[c.flag] = false; GMQRooms.applyLight(); const after = el && el.style.display;
+        out.push({ id, k, ok: !!el && before === 'none' && shown === '' && after === 'none' && el.querySelectorAll('img').length === 2 && parseFloat(el.style.width) === c.box[2] - c.box[0] }); }); }); return out; });
+    ok(r.length === 6 && r.every(x => x.ok), `six takeable painted things: each patch shows only once its flag is set (${r.map(x => x.id + '.' + x.k + (x.ok ? '' : ' FAIL')).join(', ')})`);
   }
   // J12: the game moves a Hangar gauge's needle (setDial); a room without gauges says no
   {

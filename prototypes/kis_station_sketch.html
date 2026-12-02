@@ -486,7 +486,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 123</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 123.1</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -8212,7 +8212,8 @@ function tWords(id) { if (/^v:/.test(id || '')) { const it = tVis(id); return it
   return W[id] || ''; }
 
 /* ---- a tap on a spot. Returns true when the game has answered. */
-function tSpot(id0) { if (/^v:/.test(id0 || '')) return tSay(tVSays(id0), tChoices(id0)), true; const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0) ? id0 : tAlias(id0); if (TLOOSE[id] && tLooseGone(id)) return tSay(`Nothing there now: you took ${tPName(TLOOSE[id].k)}.${tPlacedWords(id)}`), true; if (!tExitOf(id0) && tjSpot(id)) return true;      /* [v114] the jobs */
+function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.slice(2)]) return tSpot(TVTAP[TS().room + '.' + id0.slice(2)]); if (/^v:/.test(id0 || '') && tVisGone(id0)) { const c = tVisCover(id0); return tSay(`Nothing there now: you took ${tPName(c.k)}.${tPlacedWords(id0)}`), true; }
+  if (/^v:/.test(id0 || '')) return tSay(tVSays(id0), tChoices(id0)), true; const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0) ? id0 : tAlias(id0); if (TLOOSE[id] && tLooseGone(id)) return tSay(`Nothing there now: you took ${tPName(TLOOSE[id].k)}.${tPlacedWords(id)}`), true; if (!tExitOf(id0) && tjSpot(id)) return true;      /* [v114] the jobs */
   const out = (text, btns) => tSay(text, btns || B);
   if (TJOBS[id] && !(id === 'thermo' || id === 'tempbox')) return out(`${TSOON[id] || tWords(id) || 'Not yet.'} ${tOpenText()}`.trim()), true;      /* [v118] no "comes soon": its own story line, and a clue to the room where the next job starts */
   if (id === 'tempbox') return out('A small screen on the wall. It shows the warmth of the bay: ' + TS().temp + ' degrees.'), true;
@@ -8362,7 +8363,7 @@ const TSNAME = { switch: 'light switch', welcomeCrate: 'welcome crate', book: 'v
   underDesk: 'space under the desk', radio: 'radio', desk: 'desk', dish: 'listening dish', printout: 'printout', pipes: 'pipes',
   adaNote: 'note', mcScreen: 'Mission Control screen', computer: 'computer', drawer: 'drawer', wallChart: 'wall chart', thermo: 'thermometer',
   lever: 'big lever', plan: 'station plan', board: 'power board', spareBox: 'spare box', cable: 'cable', generator: 'generator', coils: 'coils',
-  bed1: 'back plant bed', growLight: 'grow-light', growTimer: 'light timer', bed2: 'seedlings', bed3: 'plant bed', emptyBed: 'empty bed', can: 'watering can', window: 'window',
+  bed1: 'back plant bed', growLight: 'grow-light', growTimer: 'light timer', trayTable: 'bedside table', pills: 'pill bottles', bed2: 'seedlings', bed3: 'plant bed', emptyBed: 'empty bed', can: 'watering can', window: 'window',
   chiefLocker: 'Chief\'s locker', lockers: 'lockers', underBunk: 'space under the bunk', ravisBunk: 'messy bunk', bunks: 'bunks', neatBunk: 'neat bunk', ceiling: 'ceiling',
   bigScreen: 'big screen', seat1: 'seat', seat2: 'seat', seat3: 'seat', cardTable: 'card table', bikeChart: 'bike chart', bike: 'exercise bike',
   speakingPipe: 'speaking pipe', engine: 'engine', tallyWall: 'tally marks on the wall',
@@ -8370,7 +8371,7 @@ const TSNAME = { switch: 'light switch', welcomeCrate: 'welcome crate', book: 'v
   cup: 'cup', table: 'table', tinShelf: 'tin shelf', foodChart: 'food chart', drinksChart: 'drinks chart', fridge: 'fridge', wallPanel: 'wall panel', stove: 'stove', sink: 'sink',
   drumGap: 'gap between the drums', drums: 'fuel drums', pump: 'fuel pump', testTank: 'glass test tank', pipe: 'fuel pipe',
   underBed: 'space under the bed', bed: 'bed', medShelf: 'medicine shelf', cupboard: 'first-aid cupboard', heightChart: 'height chart', nook: 'nook',
-  behindCrates: 'gap behind the crates', crate1: 'sealed stores', crate2: 'packing crates', clipboard: 'clipboard', sortShelf: 'sorting shelf', stores: 'stores', shelf: 'shelf', heaterDial: 'heater dial',
+  behindCrates: 'gap behind the crates', crate1: 'packing crate', crate2: 'packing crates', clipboard: 'clipboard', sortShelf: 'sorting shelf', stores: 'stores', shelf: 'shelf', heaterDial: 'heater dial',
   tracks: 'tracks', suit: 'space suit', dutyBoard: 'duty board', leftFrame: 'photo frame', rightFrame: 'photo frame', bench: 'bench', bench2: 'bench',
   wheelBlock: 'wheel block', floorHatch: 'floor hatch', glow: 'glow', glowhand: 'glowing handle', spacedoors: 'space doors', tanks: 'fuel gauges', stardust: 'the Stardust', bay: 'launch bay', console: 'console', logscreen: 'big screen' };
 const tSName = id => /^v:/.test(id || '') ? tVisName(id) : TSNAME[id] || TSNAME[tAlias(id)] || null;
@@ -8386,10 +8387,11 @@ const TTAKE = { cup: 'It\'s Nok\'s cup, still half full of cold cocoa. Somebody 
   can: 'The watering can belongs in the Greenhouse. Use it here.', clipboard: 'The Chief needs her clipboard. It stays with the stores.', printout: 'The printout is the dish\'s record. Mission Control wants it here.',
   pump: 'The pump is fixed to the pipes.', testTank: 'The glass tank is heavy and full. Look at it here.', tanks: 'The fuel tanks are joined to the Stardust by hoses. They stay.',
   tracks: 'You can\'t pick up tracks! They are only marks in the dust. But you can follow them.', glow: 'You can\'t hold a glow. Look at where it comes from.',
-  crate1: 'The stores are sealed and heavy. They are sorted right here.', crate2: 'The crates are for the trip home. They are packed right here.', heaterDial: 'The dial is fixed to the heater.' };
+  crate1: 'The crates are for the trip home. They are packed right here.', stores: 'The stores are sealed and heavy. They are sorted right here.', crate2: 'The crates are for the trip home. They are packed right here.', heaterDial: 'The dial is fixed to the heater.' };
 const tTakeWords = id => { if (/^v:/.test(id || '')) return tVTake(id); const n = tSName(id) || 'thing', many = /[^s]s$/.test(n) && !/ the /.test(n); return TTAKE[id] || TTAKE[tAlias(id)] || `The ${n} ${many ? 'belong' : 'belongs'} to Tally Station. ${many ? 'They stay' : 'It stays'} here, for the crew.`; };
 const TTAKES = ['spareBox', 'cupboard', 'suit', 'tinShelf', 'wallPanel', 'underBed', 'nook', 'chiefLocker', 'drain', 'floorHatch', 'welcomeCrate', 'medShelf'];      /* these can give something; a tap finds it */
-function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.vis && !s.exit && !(TLOOSE[s.id] && tLooseGone(s.id))).map(s => tSName(s.id)).filter((l, i, a) => l && a.indexOf(l) === i).map(l => [l, l]).slice(0, 12); }
+function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.vis && !s.exit && !(TLOOSE[s.id] && tLooseGone(s.id))).map(s => tSName(s.id)).concat(TVHERE[t.room] || []).filter((l, i, a) => l && a.indexOf(l) === i).map(l => [l, l]).slice(0, 12); }
+const TVHERE = { sickbay: ['bedside table', 'pill bottles'] };      /* [v123.1] what "look" names, as the picture shows it */
 function tMissionHtml() { const t = TS(), n = tFound(), J = TJ(), rows = tMissionRows();
   return `<h3>Operation Stardust</h3><p class="q">Find out what happened on Tally Station. Find the crew.</p><p class="tnext"><b>${esc(tOpenText())}</b></p><ul>${rows.map(r => `<li>${J.done[r[0]] ? '✓ ' : ''}${r[1]}</li>`).join('')}</ul><p class="note">Station Pass: ${[1, 2, 3, 4, 5].map(c => J.stamps['ch' + c] ? '★' : '☆').join(' ')} (the Handbook's checks)</p><p class="note">Rooms seen: ${t.seen.length} of 16. Secrets found: ${n} of 25.${t.chief === 'free' ? ' You found Chief Nok.' : ''}</p>`; }
 /* =====================================================================
@@ -8482,7 +8484,7 @@ const TFACTV = { bench: { sit: 'You sit on the bench, where the crew pulled thei
   chiefLocker: { open: '{locker}' }, lockers: { open: 'The crew\'s lockers. Each one is empty: they took their things on the shuttle.{noklock}' },
   drawer: { open: '{look}' }, cupboard: { open: '{look}' }, spareBox: { open: '{look}' }, welcomeCrate: { open: '{look}' }, medShelf: { open: '{look}' } };
 /* things a job happens at: they stay, and say what you can do instead */
-const TANCHOR = { book: 'Open it: tap the book.', thermo: 'Read it: tap it.', wallChart: 'Set its bars: tap it.', tanks: 'Read the gauges: tap them.', crate1: 'Sort them: tap the heap.', crate2: 'Pack them: tap a crate.', stores: 'Sort them: tap the heap.',
+const TANCHOR = { book: 'Open it: tap the book.', thermo: 'Read it: tap it.', wallChart: 'Set its bars: tap it.', tanks: 'Read the gauges: tap them.', crate1: 'Pack them: tap a crate.', stores: 'Sort them: tap the heap.', crate2: 'Pack them: tap a crate.', stores: 'Sort them: tap the heap.',
   pump: 'Set its dials: tap it.', testTank: 'Look at it: tap it.', board: 'Set it: tap it.', lever: 'Pull it: tap it.', dish: 'Tap it to listen.', radio: 'Tap it to listen.', printout: 'Read it: tap it.', logscreen: 'Read it: tap it.', console: 'Tap it.',
   foodChart: 'Read it: tap it.', drinksChart: 'Read it: tap it.', bikeChart: 'Read it: tap it.', heaterDial: 'Turn it: tap the thermometer beside it.', bed1: 'Tap the grow-light.', bed2: 'Tap the seedlings to measure them.' };
 const tPlaced = () => { const t = TS(); t.placed = t.placed || []; return t.placed; };
@@ -8504,7 +8506,7 @@ function tFindThing(ws, where) { if (!ws.length) return null; let best = null, b
   if (where.indexOf('room') >= 0) tHereSpots().concat(tVisParts(), where.indexOf('exits') >= 0 ? tHereExits() : []).forEach(s => { if (TLOOSE[s.id] && tLooseGone(s.id)) return; const sc = tScoreSpot(ws, s.id); if (sc > bs) { bs = sc; best = { spot: s }; } });
   return best; }
 const tLooseGone = id => !!(TS().gone || {})[id];
-const tNameOf = id => (tSName(id) || 'thing').replace(/^the /i, '');
+const tNameOf = id => (tSName(id) || (((TVSYN[TS().room] || {})[id] || [])[0]) || (tExitOf(id) ? 'door' : 'thing')).replace(/^the /i, '');      /* [v123.1] a door or a spot with no name of its own takes the painted rooms' word for it */
 const tThe = id => { const n = tNameOf(id); return /^(Chief|your|Nok's|Ada's|Teo's|Ravi's)/.test(n) ? n : 'the ' + n; };
 const TVPH = { knock: 'knock on', sit: 'sit on', lie: 'lie on', listen: 'listen to', climb: 'climb', smell: 'smell', touch: 'touch', open: 'open', close: 'close', push: 'push', pull: 'pull', read: 'read', eat: 'eat', drink: 'drink from', wear: 'wear' };
 const tFill = (s, id) => { const t = TS(), pw = t.power, n = tNameOf(id);
@@ -8654,7 +8656,7 @@ const TVPART = { docking: ['pad', 'lectern'], entry: ['hooks'], hangar: ['hoses'
 const TVISBY = {}; Object.keys(TVIS).forEach(r => { TVISBY[r] = {}; TVIS[r].forEach(it => { TVISBY[r][it.id] = it; }); });
 const tVis = (id, room) => /^v:/.test(id || '') ? (TVISBY[room || TS().room] || {})[id.slice(2)] || null : null;
 const TVSYN = {}, TVPARTS = {}, TVSAYS = {};
-const TVSYNTO = { 'food.crate1': 'crate2' };      /* the list's two open crates are the packing crates (crate2); the spot crate1 is the heap of sealed stores */
+const TVSYNTO = {};
 const tSaysClean = x => (x || '').replace(/\s*\((drawn by the game)[^)]*\)/g, '');
 const tVisSaysOf = id => tSaysClean(((TVSAYS[TS().room] || {})[id]) || '');      /* a spot the rooms piece only had its own words for: the painted rooms' sentence */      /* per room: the inventory's words for a spot that was there before; the parts, as typed-only things */
 const tArea = b => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
@@ -8684,11 +8686,13 @@ const tVisPreps = id => { const it = tVis(id), w = it ? it.words.join(' ') : (tS
   const own = it ? it.id : id; (TVFINDS[TS().room] || []).forEach(F => { if (F.k && F.at.indexOf(own) >= 0 && p.indexOf(F.prep) < 0) p.push(F.prep); });      /* a thing with a small find can always be looked at that way */
   return p.filter(x => x !== 'in' || !/\b(bed|bunk|table|stool|chair)\b/.test(w)); };
 /* the secrets: looking under, behind or in these things is the secret's own find (the button that spot offers), never a different line */
-const TSECRET = { sickbay: { 'under:bed': '!underBed', 'under:mattress': '!underBed', 'in:nook': 'nook', 'in:cupboard': 'cupboard', 'in:alcove': 'nook' },
+const TSECRET = { sickbay: { 'under:bed': '!underBed', 'in:nook': 'nook', 'in:cupboard': 'cupboard', 'in:alcove': 'nook' },
   living: { 'under:bunk': '!underBunk', 'under:bunks': '!underBunk', 'under:mattress': '!ravisBunk' }, listening: { 'under:desk': '!underDesk' },
   food: { 'behind:crate': '!behindCrates', 'behind:crates': '!behindCrates', 'in:gap': '!behindCrates' }, fuel: { 'behind:drum': 'drumGap', 'behind:drums': 'drumGap', 'in:gap': 'drumGap' },
   hangar: { 'behind:block': '!wheelBlock', 'behind:blocks': '!wheelBlock', 'behind:chocks': '!wheelBlock' }, galley: { 'behind:panel': '!wallPanel', 'behind:tins': '!tinShelf', 'behind:shelf': '!tinShelf' },
   entry: { 'behind:frame': '!rightFrame', 'in:pockets': '!suit', 'in:pocket': '!suit', 'in:suit': '!suit' }, power: { 'behind:board': '!plan' }, control: { 'in:drawer': '!drawer' }, docking: { 'in:crate': 'welcomeCrate' } };
+const TVLOOKLINE = { 'sickbay.mattress.under': 'You lift the edge of the mattress. Only the bed\'s metal frame.', 'sickbay.mattress.in': 'It is a mattress: there is nothing inside it.' };      /* [v123.1] a thing's own answer for one way of looking */
+const TVTAP = { 'sickbay.mattress': 'bed' };      /* [v123.1] a tap on the mattress is a tap on the bed: its card, with "Look under the bed" */
 const TSECRETGO = /^(Look|Feel|Reach|Lift|Swing|Pull|Open)/;      /* the secret spot's own button, pressed for the child who chose to look there */
 let TAUTO = null;
 /* the words a child might use for a thing that isn't in the picture: an answer in the story, never the dead end */
@@ -8705,11 +8709,18 @@ const tVThe = id => { const it = tVis(id); let n = tVisName(id) || tNameOf(id);
 const tChoicesOk = id => !tExitOf(id) && ['gap', 'job', 'person', 'loose', 'paper', 'wall'].indexOf(tKind(id)) < 0 && !TJOBS[id] && !TJOBS[tAlias(id)];
 const tVSays = id => { const it = tVis(id); if (!it) return tWords(id); return tSaysClean(it.says) + (tPlacedWords(id) || ''); };
 /* "take" on a painted thing: the big and fixed ones say why not; the small ones are picked up, looked at, and put back (they are painted: they can't leave the picture) */
+const TVCOVK = { 'sickbay.tray': 'tray', 'living.slippersLeft': 'slippers', 'living.slippersRight': 'slippers2', 'common.mug': 'mug2', 'common.plant': 'plant', 'galley.counterTin': 'tin2' };      /* [v123.1] painted things that can be taken: the rooms thread's covers (99815d1) */
+const tVisCover = id => { const it = tVis(id), R = TALLY.api && TALLY.api.ROOMS[TS().room], c = it && R && R.covers && R.covers[it.id], k = it && TVCOVK[TS().room + '.' + it.id]; return c && k ? { flag: c.flag, cut: c.cut, k } : null; };
+const tVisGone = id => { const c = tVisCover(id); return !!(c && TS()[c.flag]); };
+Object.assign(TPOCKET, { tray: 'a little tray', slippers: 'a pair of slippers', slippers2: 'another pair of slippers', mug2: 'a small mug', plant: 'a little plant in a pot', tin2: 'a tin from the Galley' });
+Object.assign(TPSYN, { tray: ['tray'], slippers: ['slippers', 'slipper'], slippers2: ['slippers', 'slipper'], mug2: ['mug'], plant: ['plant', 'pot'], tin2: ['tin', 'can'] });
+Object.assign(TPIC, { tray: 'tray', slippers: 'slippers_left', slippers2: 'slippers_right', mug2: 'common_mug', plant: 'plant', tin2: 'counter_tin' });
 const TVTAKE = { pills: 'You pick up the two bottles. They rattle: something small inside. You put them back on the bedside table: the Sick Bay\'s medicines stay here.',
   tray: 'You pick up the little tray. It is empty and light. You put it back.', pillow: 'You pick up the pillow, plump it, and put it back.', mug: 'You pick up the mug. Empty. You put it back on the little table.',
   plant: 'You pick up the little plant. Its soil is dry. You put it back where it gets the light.', slippers: 'You pick up the slippers. Soft, and too big for you. You put them back by the bunk.',
   blankets: 'You lift a blanket. Warm and heavy. You put it back on the bunk.', cards: 'The cards are in little heaps, as the crew left their game. You leave them as they are.', counterTin: 'You pick up the tin. Empty. You put it back on the counter.' };
-function tVTake(id) { const it = tVis(id); if (!it) return tTakeWords(id); const n = tVThe(id), key = Object.keys(TVTAKE).find(k => it.id === k || it.id.toLowerCase().indexOf(k.toLowerCase()) === 0);
+function tVTake(id) { const it = tVis(id); if (!it) return tTakeWords(id);
+  const cv = tVisCover(id); if (cv) { const t = TS(); if (t[cv.flag]) return `You already took ${tVThe(id)}.`; t[cv.flag] = true; tGive(cv.k); save(); try { TALLY.api.applyLight(); } catch (e) {} return `You take ${tVThe(id)}. ${/s$/.test(it.words[0]) ? 'They go' : 'It goes'} in your Bag.`; }      /* [v123.1] the rooms thread's patch of the room without it is laid on */ const n = tVThe(id), key = Object.keys(TVTAKE).find(k => it.id === k || it.id.toLowerCase().indexOf(k.toLowerCase()) === 0);
   if (it.carry === 'carry') return TVTAKE[key] || `You pick up ${n}, look at it, and put it back. It belongs to the station.`;
   if (it.carry === 'big') return `${n[0].toUpperCase() + n.slice(1)} ${/s$/.test(it.words[0]) ? 'are' : 'is'} too big to carry.`;
   if (it.carry === 'gap') return 'You can\'t take a space! You could look in it.';
@@ -8721,7 +8732,10 @@ function tChoices(id, have) { const B = [], n = tVThe(id), said = (have || []).m
   return B; }
 /* look <prep> <thing>: the one place that answers every looking word */
 function tLookAt(prep, m, out) { const t = TS(), id = m.spot.id, it = tVis(id), part = m.spot.part, base = part || id, words = (it ? it.words : [tSName(id) || ''].concat((TVSYN[t.room] || {})[id] || [])).concat(TSYN[id] || TSYN[tAlias(id)] || []).join(' ').toLowerCase();
+  if (it && tVisGone(id)) { const c = tVisCover(id); return out(`Nothing there now: you took ${tPName(c.k)}.${tPlacedWords(id)}`), true; }      /* [v123.1] a painted thing the child took */
   if (prep === 'at') { if (it) return out(tVSays(id), tChoices(id)), true; return null; }      /* null: the spot's own tap */
+  if (m.spot.exit) { const to = m.spot.exit.to, nm = tNameOf(id); return out(prep === 'behind' || prep === 'in' ? `Behind the ${nm} is the ${TNAME[to] || 'next room'}. Go through it to see.` : prep === 'under' ? `There's no space under the ${nm}: it goes right down to the floor.` : `Nothing on the ${nm}.`), true; }      /* [v123.1] a door: where it leads */
+  const OWN = TVLOOKLINE[t.room + '.' + ((it && it.id) || id) + '.' + prep]; if (OWN) return out(OWN), true;
   if (prep === 'in' && tAlias(id) === 'chiefLocker' && !(t.gave && t.gave.locker)) return out('Nok\'s locker is locked. Its gold padlock has a thin slot, just the size of a card.'), true;
   /* a secret: the child chose to look there, so the find happens (its own words and button) */
   const typed = (m.ws || (it ? it.words[0] : tSName(id) || '').split(' ')).map(w => w.replace(/'/g, '')), sec = TSECRET[t.room] || {}, key = Object.keys(sec).find(k => { const [p, w] = k.split(':'); return p === prep && typed.indexOf(w) >= 0; }) || (it && it.carry === 'gap' && it.existing && ['in', 'under', 'behind', 'at'].indexOf(prep) >= 0 ? 'gap' : null);
@@ -8735,7 +8749,7 @@ function tLookAt(prep, m, out) { const t = TS(), id = m.spot.id, it = tVis(id), 
     if (prep === 'on' && (THOLD[id] || THOLD[sp]) === 'on') return out(`On ${tThe(id)}: ${tPlacedAt(id, 'on').length ? tList(tPlacedAt(id, 'on')) + '.' : 'nothing.'}`), true; }
   if (prep === 'in' && it && THOLD['v:' + it.id]) { const inn = tPlacedAt(id, 'in'); if (inn.length) return out(`You look in ${tVThe(id)}. Inside: ${tList(inn)}.`), true; }
   const F = tVFind(t.room, (it && it.id) || id, prep); if (F) return out(F), true;
-  const L = TNOTHING[prep] || TNOTHING.under; return out(L[tHash(t.room + id + prep) % L.length].replace(/\{the\}/g, it ? tVThe(id) : tThe(base)).replace(/^./, c => c.toUpperCase())), true; }
+  const L = TNOTHING[prep] || TNOTHING.under; return out(L[tHash(t.room + id + prep) % L.length].replace(/\{the\}/g, it ? tVThe(id) : m.ws && m.ws.length ? 'the ' + m.ws.join(' ') : tThe(base)).replace(/^./, c => c.toUpperCase())), true; }
 /* THE SMALL FINDS [Proposal, checked by the Stardust story thread, 2 December: none touches a quest, a secret, a card, a number or the presents;
    no tools (a torch or a spanner would be tried on the dark gaps and the drain)]. Each is found only when the child chooses to look under, behind or in
    that one thing; it goes in the Bag, and can be dropped, put or given like the other things. */
@@ -8771,7 +8785,7 @@ const TWORDSCAN_OK = ['the', 'and', 'you', 'your', 'are', 'was', 'were', 'has', 
   'crew', 'station', 'tally', 'chief', 'nok', 'ada', 'teo', 'ravi', 'mop', 'mission', 'control', 'cadet', 'stardust', 'shuttle', 'power', 'low', 'dark', 'lit', 'light', 'cold', 'warm', 'hot', 'empty', 'full', 'open', 'shut', 'closed', 'locked', 'big', 'small', 'little', 'tall', 'short', 'old', 'new', 'grey', 'white', 'black', 'gold', 'green', 'red', 'blue', 'orange', 'brown', 'yellow', 'silent', 'hums', 'hum', 'humming', 'quiet', 'tap', 'look', 'read', 'see', 'says', 'say', 'said', 'made', 'make', 'used', 'use', 'left', 'right', 'top', 'bottom', 'side', 'front', 'end', 'middle', 'half', 'way', 'ways', 'room', 'wall', 'floor', 'ceiling', 'job', 'jobs', 'nobody\'s', 'main', 'shows', 'warmth', 'bay', 'lies', 'wooden', 'built', 'hops', 'between', 'planets', 'cannot', 'carry', 'enough', 'fuel', 'food', 'trip', 'people', 'smiling', 'wheel', 'sit', 'pull', 'boots', 'pockets', 'dust', 'lead', 'hand', 'doorway', 'toward', 'store', 'slatted', 'metal', 'handprint', 'above', 'paint', 'parked', 'gone', 'huge', 'tight', 'locker', 'bag', 'dried', 'pinned', 'sits', 'run', 'along', 'put', 'ear', 'knock', 'wait', 'tapping', 'central', 'doors', 'parts', 'much', 'being', 'thirsty', 'keyhole', 'should', 'thin', 'slot', 'size', 'card', 'unmade', 'hurry', 'crumpled', 'hangs', 'neatly', 'slept', 'stand', 'wakes', 'chalk', 'groups', 'counting', 'ticks', 'cools', 'shiny', 'far', 'fingers', 'gurgles', 'drop', 'cleaned', 'height', 'screw', 'missing', 'corner', 'high', 'nearly', 'fresh', 'places', 'cleared', 'thick', 'row', 'wire', 'against', 'hangar'];
 const TLOOKV = ['look', 'examine', 'check', 'see', 'search', 'inspect', 'peek', 'peer', 'study', 'view', 'watch', 'observe', 'explore'];
 const TLOOKP = { at: 'at', under: 'under', underneath: 'under', beneath: 'under', below: 'under', behind: 'behind', in: 'in', inside: 'in', into: 'in', on: 'on', onto: 'on', 'on top of': 'on', between: 'behind' };
-function tLook(tk, out) { if (TLOOKV.indexOf(tk[0]) < 0 || tk.length < 2) return false; let rest = tk.slice(1), prep = 'at';
+function tLook(tk, out) { if (TLOOKV.indexOf(tk[0]) < 0 || tk.length < 2) return false; const close = ['examine', 'inspect', 'study'].indexOf(tk[0]) >= 0 || tk.some(w => ['closely', 'carefully', 'close', 'closer', 'properly'].indexOf(w) >= 0); tk = tk.filter(w => ['closely', 'carefully', 'close', 'closer', 'properly'].indexOf(w) < 0); let rest = tk.slice(1), prep = 'at';
   if (rest[0] === 'around' || rest[0] === 'about') return false;
   if (rest[0] === 'on' && rest[1] === 'top' && rest[2] === 'of') { prep = 'on'; rest = rest.slice(3); } else if (TLOOKP[rest[0]]) { prep = TLOOKP[rest[0]]; rest = rest.slice(1); }
   if (tk[0] === 'search' && prep === 'at') prep = 'in';
@@ -8787,6 +8801,7 @@ function tLook(tk, out) { if (TLOOKV.indexOf(tk[0]) < 0 || tk.length < 2) return
   const s = m.spot; try { TALLY.api.walkTo(s.stand[0], s.stand[1]); } catch (e) {}
   if (s.exit) { const to = s.exit.to, said = tVisSaysOf(s.id); return out(`${said || 'A way out.'}${to && TNAME[to] ? ` It leads to the ${TNAME[to]}.` : ''}`), true; }      /* a door: what it looks like, and where it goes (a tap on it walks through) */
   if (tAlias(s.id) !== s.id && tVisSaysOf(s.id)) return out(tVisSaysOf(s.id) + tPlacedWords(s.id), tChoices(s.id)), true;
+  if (close) { const a = TAUTO = { re: /^Look closely/ }; let r; try { r = tSpot(s.id); } finally { TAUTO = null; } if (a.miss != null) return out(a.miss), true; if (r) return true; }      /* [v123.1] "look closely at": the thing's own Look closely */
   if (!tSpot(s.id)) out(tVisSaysOf(s.id) || `You look at ${tThe(s.id)}.`); return true; }
 
 function tAct(text, out) { const t = TS(); const tk = text.toLowerCase().replace(/[^a-z' -]/g, ' ').split(/\s+/).filter(w => w && ['the', 'a', 'an', 'to', 'at', 'go', 'walk'].indexOf(w) < 0);
@@ -9621,7 +9636,7 @@ function tNext() { const t = TS(), J = TJ(), rec = J.rec || {};
   if (t.chief !== 'free') { if (t.chief === 'stuck' && !tHas('firstaid')) return { job: 'chief', text: 'Someone is calling from the Observatory: she needs the first-aid kit from the Sick Bay cupboard. Take it first.', room: 'sickbay', spot: 'cupboard' };
     return { job: 'chief', text: 'Chief Nok is in the Observatory. Go and find her.', room: 'observatory', spot: 'chief' }; }
   if (!J.askedC) return { job: 'chief', text: 'Chief Nok is in Food Storage, getting the Stardust\'s crates ready. Talk to her.', room: 'food', spot: 'chief' };
-  if (!J.done.j7) return { job: 'j7', text: 'Sort the sealed stores: the heap in Food Storage.', room: 'food', spot: 'crate1' };
+  if (!J.done.j7) return { job: 'j7', text: 'Sort the sealed stores: the heap in Food Storage.', room: 'food', spot: 'stores' };
   if (!J.done.j8) return { job: 'j8', text: 'What the crew ate: the food charts on the Galley wall.', room: 'galley', spot: 'foodChart' };
   if (!J.done.j9) return { job: 'j9', text: 'Pack the food: the two crates in Food Storage.', room: 'food', spot: 'crate2' };
   if (!J.done.j12) { const s12 = J.j12 || {};
@@ -9643,7 +9658,7 @@ function tOpenJobs() { const t = TS(), J = TJ(), rec = J.rec || {}, o = [], add 
   if (t.power) { if (J.asked56 && !J.done.j5) add('j5', 'the power board', 'power', 'board'); if (J.asked56 && !J.done.j6) add('j6', 'the star count, at the dish', 'listening', 'dish');
     if (t.chief !== 'free') { if (t.chief === 'stuck' && !tHas('firstaid')) add('chief', 'the first-aid kit, for whoever is calling from the Observatory', 'sickbay', 'cupboard'); else add('chief', 'Chief Nok', 'observatory', 'chief'); }
     else if (!J.askedC) add('chief', 'Chief Nok: she has a job for you', 'food', 'chief'); }
-  if (J.askedC && !J.done.j7) add('j7', 'the sealed stores, to sort', 'food', 'crate1');
+  if (J.askedC && !J.done.j7) add('j7', 'the sealed stores, to sort', 'food', 'stores');
   if (J.askedC && !J.done.j8) add('j8', 'the crew\'s food charts', 'galley', 'foodChart');
   if (J.asked9 && !J.done.j9) add('j9', 'the two packing crates', 'food', 'crate2');
   if (J.asked12 && !J.done.j12) { const s12 = J.j12 || {}; if (!J.seen.glass) add('j12', 'the glass test tank: it shows what a gauge means', 'fuel', 'testTank');
@@ -9931,8 +9946,8 @@ function tjSpot(id) { const t = TS(), J = TJ();
   if (id === 'heaterDial' && t.room === 'food') return tjTherm('food') || (tSay('A small box with a tiny screen and three knobs: the heater\'s controls. Mission Control hasn\'t asked about the heaters yet.'), true);
   if (id === 'lever' && t.room === 'power') { tjLever(); return true; }
   if (id === 'board' && t.room === 'power') { tjJ5Start(); return true; }
-  if (id === 'crate2' && t.room === 'food') { tjJ9Start(); return true; }
-  if ((id === 'crate1' || id === 'stores' || id === 'sortShelf') && t.room === 'food') { if (J.done.j7) tjJ9Start(); else tjJ7Start(); return true; }
+  if ((id === 'crate2' || id === 'crate1') && t.room === 'food') { tjJ9Start(); return true; }
+  if ((id === 'stores' || id === 'sortShelf') && t.room === 'food') { if (J.done.j7) tjJ9Start(); else tjJ7Start(); return true; }
   if (id === 'tanks' && t.room === 'hangar') { tjGauges(); return true; }
   if (id === 'pump' && t.room === 'fuel') { tjPump(); return true; }
   if (id === 'testTank' && t.room === 'fuel') { tjGlass(null); return true; }
@@ -10132,6 +10147,7 @@ var GMQRooms = (function () {
       onlyDark: 'stars', stars: [[800,55,13],[742,63,11],[684,74,13],[628,89,11],[576,110,13],[500,178,16],[506,136,12],[513,95,10],[539,163,12],[578,147,10],[1180,95,8],[1560,105,9]],
       starWords: [['RAVI',800,40,34],['ADA',1260,52,34],['TEO',1430,52,34],['NOK',1610,52,34]],
       glowHoles: [[630,110,270],[1430,55,280]],   // C: glow stars on the ceiling, seen only in the dark (charged by the main lights first)
+      covers: { slippersLeft: { flag: 'slippersLeftTaken', box: [618,483,697,541], dark: 'slippers_left_gone_dark', lit: 'slippers_left_gone_lit', cut: 'slippers_left', cutBox: [625,491,690,533] }, slippersRight: { flag: 'slippersRightTaken', box: [1294,481,1371,541], dark: 'slippers_right_gone_dark', lit: 'slippers_right_gone_lit', cut: 'slippers_right', cutBox: [1301,489,1364,533] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       furniture: [[405,460,615,555],[1335,460,1585,555]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       faces: { thermoSign: [[1225,219],[1300,218],[1300,267],[1225,268]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { chiefLocker: { img: 'c3_padlock', x: 875, y: 330, h: 28 }, underBunk: { img: 'tin', x: 520, y: 555, h: 45 }, ravisBunk: { img: 'c8_map_left', x: 505, y: 335, h: 70 } },   // where the cut-outs stand (the builder places them)
@@ -10159,6 +10175,7 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1830,820],[1600,830],[1600,995],[400,995],[400,830],[150,820],[350,520]],
       blocks: [[[500,380],[780,380],[780,490],[500,490]], [[395,595],[825,595],[825,745],[768,745],[768,835],[425,835],[395,745]], [[1230,380],[1450,380],[1450,540],[1230,540]]],
       start: { x: 1000, y: 800, face: 'back' },
+      covers: { mug: { flag: 'commonMugTaken', box: [780,386,826,432], dark: 'common_mug_gone_dark', lit: 'common_mug_gone_lit', cut: 'common_mug', cutBox: [786,393,819,425] }, plant: { flag: 'plantTaken', box: [807,353,855,420], dark: 'plant_gone_dark', lit: 'plant_gone_lit', cut: 'plant', cutBox: [814,360,848,414] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       fronts: [{ base: 598, poly: [[412,628],[470,612],[520,580],[601,562],[690,580],[742,612],[790,622],[810,640],[808,712],[757,735],[756,822],[668,822],[662,778],[542,778],[528,822],[440,822],[414,722]] }],
       furniture: [[505,390,775,485],[410,610,810,730],[440,730,530,825],[670,730,760,825],[1240,390,1440,530]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       faces: { bikeChartLeft: [[1398,214],[1438,214],[1438,276],[1398,276]], bikeChartRight: [[1446,214],[1486,214],[1486,276],[1446,276]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
@@ -10226,6 +10243,7 @@ var GMQRooms = (function () {
       blocks: [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1035,540],[1555,540],[1560,795],[1465,820],[1395,882],[1265,882],[1165,820],[1035,800]]],
       start: { x: 1000, y: 850, face: 'back' },
       alt: { flag: 'cupTaken', dark: 'r10_dark_nomug', lit: 'r10_lit_nomug' },   // once the mug on the table is taken: the table without it (checks/rooms_take_out.py)
+      covers: { counterTin: { flag: 'counterTinTaken', box: [517,291,567,352], dark: 'counter_tin_gone_dark', lit: 'counter_tin_gone_lit', cut: 'counter_tin', cutBox: [524,297,560,345] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       fronts: [{ base: 545, poly: [[1055,575],[1145,573],[1223,505],[1303,505],[1305,570],[1410,570],[1507,572],[1540,618],[1518,778],[1455,808],[1378,866],[1285,866],[1175,810],[1068,780]] }],
       furniture: [[410,370,790,540],[1280,370,1430,435],[1060,560,1530,785],[1285,790,1385,865]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       faces: { foodChart: [[643,190],[787,190],[787,280],[643,280]], drinksChart: [[1276,104],[1424,104],[1424,168],[1276,168]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
@@ -10279,6 +10297,7 @@ var GMQRooms = (function () {
       blocks: [[[180,425],[795,425],[795,810],[610,810],[610,868],[195,868]]],
       start: { x: 1100, y: 800, face: 'back' },
       darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed
+      covers: { tray: { flag: 'trayTaken', box: [274,673,349,729], dark: 'tray_gone_dark', lit: 'tray_gone_lit', cut: 'tray', cutBox: [281,681,342,721] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       furniture: [[205,480,780,800],[220,800,370,860],[460,775,600,860]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       props2: { heightMarks: { img: 'height_marks', box: [1192,150,1262,260] } },   // drawn pieces laid flat on the picture: img (and imgOn for its lit state), box in picture units (checks/rooms_draw_props.py)
       places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)
@@ -11063,6 +11082,12 @@ var GMQRooms = (function () {
     if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
     if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars, R.starWords)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
+    if (R.covers) el._covers = Object.keys(R.covers).map(function (k) {   // a small patch of the room without a painted thing, laid on once it is taken
+      var c = R.covers[k], b = c.box, d = document.createElement('div'); d.className = 'cover'; d.dataset.cover = k;
+      d.style.cssText = 'position:absolute;pointer-events:none;z-index:1;left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + (b[2] - b[0]) + 'px;height:' + (b[3] - b[1]) + 'px';
+      [[c.dark, ''], [c.lit, 'lit']].forEach(function (q) { var im = document.createElement('img'); im.alt = ''; im.className = q[1] ? 'bg lit' : ''; im.src = sprSrc(q[0]);
+        im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%'; d.appendChild(im); });
+      el.appendChild(d); return { el: d, flag: c.flag }; });
     if (R.darkPatches) el._patches = R.darkPatches.map(function (P) { var d = darkPatch(P); el.appendChild(d);
       var xs = P.poly.map(function (q) { return q[0]; }), ys = P.poly.map(function (q) { return q[1]; });
       return { el: d, P: P, bb: [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)], op: -1 }; });
@@ -11216,6 +11241,7 @@ var GMQRooms = (function () {
   var LIGHT = { on: true, min: 0.62, minDark: 0.8, wp: 235, mix: 0.3, cur: {} };   // wp: a bright day picture's white point
   function litPic(R) { if (S && R.alt && S[R.alt.flag] && R.alt.lit) return R.alt.lit; return (S && R.open && S[R.openWith || 'doorsOpen']) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x). openWith: the state flag that swaps it in (default doorsOpen; the Hangar's space doors: launched)
   function refreshOpen() {   // swap each room's lit picture to its open copy, or back, when its flag changes
+    Object.keys(rooms).forEach(function (id) { (rooms[id]._covers || []).forEach(function (c) { var on = !!(S && S[c.flag]); if (c.el.style.display !== (on ? '' : 'none')) c.el.style.display = on ? '' : 'none'; }); });   // covers: a taken thing's patch
     Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open && !R.alt) return; var im = rooms[id].querySelector('.bg.lit'), want = bgSrc(litPic(R), R.big); if (im && im.getAttribute('src') !== want) im.src = want;
       if (R.alt) { var dk = rooms[id].querySelector('.bg:not(.lit)'), wd = bgSrc(dayPic(R), R.big); if (dk && dk.getAttribute('src') !== wd) dk.src = wd;
         rooms[id].querySelectorAll('.frontImg').forEach(function (f) { if (f.getAttribute('src') !== wd) f.src = wd; });   // fronts copy the picture: they follow it
