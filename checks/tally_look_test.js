@@ -79,6 +79,10 @@ const DEAD = /Tap a thing in the picture to look at it\. Or type/, NOTSEE = /You
   await p.reload(); await sleep(1600); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} const o = window.say; window.__said = []; window.say = function (t) { window.__said.push(t); return o.apply(this, arguments); }; });
   want('the six taken things stay taken after a reload', await p.evaluate(() => TS().trayTaken && TS().plantTaken && TS().pocket.indexOf('tin2') >= 0));
   await place('food'); const cr = await type('take crate'); want('[food] "take crate": the packing crates (the heap of sealed stores is a different thing)', /packed right here/.test(cr.line), cr.line);
+  // [v123.2] the echo of what the child typed shows Tally Station's words (no "…"); and in the Living Quarters "door" means the open arches
+  const echo = await p.evaluate(() => { const out = []; Object.keys(TVIS).forEach(r => TVIS[r].forEach(it => { const e = echoSafe('look at the ' + it.words[0]); if (/…/.test(e)) out.push(r + ': ' + e); })); ['take the tray', 'look under the pillow', 'look closely at the height chart', 'put the spoon in the drawer', 'inventory'].forEach(c => { const e = echoSafe(c); if (/…/.test(e)) out.push(e); }); return out; });
+  want('the echo shows every listed thing\'s word', !echo.length, echo.slice(0, 8).join(' | '));
+  await place('living'); const ld = await type('look behind the door'); want('[living] "look behind the door": the open arches are its doors', /^Behind the door is the /.test(ld.line), ld.line);
   // 5. the word scan
   const scan = await p.evaluate(() => { const NOT = TWORDSCAN_OK, out = {};
     Object.keys(TVIS).forEach(r => { TS().room = r; const have = new Set(); TVIS[r].forEach(it => it.words.join(' ').toLowerCase().split(/[^a-z]+/).forEach(w => have.add(w)));

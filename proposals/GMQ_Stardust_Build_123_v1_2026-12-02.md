@@ -141,3 +141,9 @@ Pictures in `proposals/pictures_stardust_123_2026-12-02/`: the Greenhouse with t
   - It stays taken after a reload.
   - The pill bottles stay, waiting on Marc. The pillows, blankets and cards would need the room painted again.
 - Pictures: `common_before.png`, `common_after.png` (mug and plant taken), `sickbay_tray_taken.png`, `galley_tin_taken.png`.
+
+## 6. Version 123.2 (the main thread's review of 123.1)
+
+- **The echo of what the child typed** showed "> TAKE THE …": the safe-echo word list did not hold Tally Station's words. It now holds them: the painted rooms' words, the names, the synonyms, the room names, the Bag's things and the verbs. The rude-word filter still comes first.
+- **"door" where the doorway is an open arch** (the Living Quarters) now means that way out: "Behind the door is the Galley. Go through it to see."
+- Checks in `tally_look_test.js`: every listed thing's word shows in the echo; the Living Quarters' door.

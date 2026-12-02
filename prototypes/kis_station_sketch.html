@@ -486,7 +486,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 123.1</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 123.2</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -1061,6 +1061,7 @@ function knownWords() { if (KNOWN) return KNOWN; const k = new Set('the a an my 
   Object.keys(WKIT.flora).forEach(t => WKIT.flora[t][0].split(' ').forEach(x => k.add(x))); WKIT.rock.forEach(r => r[0].split(' ').forEach(x => k.add(x))); Object.keys(TR).forEach(n => { const kk = wKit(n); k.add(kk.name.toLowerCase()); k.add(kk.cr.name.toLowerCase()); });
   const add = t => String(t || '').toLowerCase().split(/[^a-z0-9]+/).forEach(x => { if (x) k.add(x); });
   [VERBS, PV].forEach(o => Object.keys(o).forEach(key => { add(key); o[key].forEach(add); }));
+  try { Object.keys(TVIS).forEach(r => TVIS[r].forEach(it => it.words.forEach(add))); Object.values(TSNAME).forEach(add); Object.keys(TSYN).forEach(x => TSYN[x].forEach(add)); Object.values(TNAME).forEach(add); Object.values(TPOCKET).forEach(add); Object.keys(TPSYN).forEach(x => TPSYN[x].forEach(add)); Object.keys(TV).forEach(v => TV[v].forEach(add)); TLOOKV.forEach(add); ['closely', 'carefully', 'behind', 'inside', 'bag', 'inventory', 'arch', 'arches', 'doorway'].forEach(add); } catch (e) {}      /* [v123.2, the main thread] Tally Station's words, so the echo shows them (the rude-word filter still comes first) */
   [OBJ, VT].forEach(o => Object.keys(o).forEach(id => { add(id); (o[id].words || []).forEach(add); add(o[id].label); }));
   [ROOMS, VSC, GAL].forEach(o => Object.keys(o).forEach(id => { add(id); add(o[id].name); })); SPOTS.forEach(p => add(p.name)); add(NOMAD.name); Object.keys(CITY).forEach(c => add(CITY[c].street));
   [...k].forEach(w => { if (rude(w)) k.delete(w); }); return KNOWN = k; }
@@ -8496,7 +8497,9 @@ const TPREP = ['behind', 'under', 'of', 'by', 'beside', 'near', 'below', 'above'
 const TPREFER = { lockers: 0.05 };      /* "locker" alone: the crew's lockers (Nok's is the locked one) */
 const tScoreSpot = (ws, id) => { const n = (tSName(id) || '').toLowerCase().replace(/'/g, '').replace(/-/g, ' ').replace(/[^a-z ]/g, '').split(' ').filter(w => w.length > 1 && TSTOP.indexOf(w) < 0 || TPREP.indexOf(w) >= 0), ix = n.findIndex(w => TPREP.indexOf(w) >= 0);
   const it = tVis(id), vw = it ? it.words.slice(1).join(' ').split(' ') : ((TVSYN[TS().room] || {})[id] || []).join(' ').split(' '), strong = (ix >= 0 ? n.slice(0, ix + 1) : n).concat(TSYN[id] || TSYN[tAlias(id)] || [], it && it.carry === 'gap' ? [] : vw.filter(w => w.length > 1 && TSTOP.indexOf(w) < 0)), weak = ix >= 0 ? n.slice(ix + 1).filter(w => strong.indexOf(w) < 0) : [];      /* [v123] the painted rooms' words for it */
-  const sc = ws.reduce((a, w) => { const one = tScore([w], strong); return a + (one || 0.4 * tScore([w], weak)); }, 0); const ph = ws.join(' ').replace(/'/g, ''), whole = (it ? it.words : [tSName(id) || ''].concat(TSYN[id] || [], (TVSYN[TS().room] || {})[id] || [])).some(x => x.toLowerCase().replace(/'/g, '') === ph);
+  const sc = ws.reduce((a, w) => { const one = tScore([w], strong); return a + (one || 0.4 * tScore([w], weak)); }, 0); const ex = !it && !tSName(id) && tExitOf(id) && !((TVSYN[TS().room] || {})[id] || []).length ? ws.filter(w => ['door', 'doors', 'doorway', 'doorways', 'arch', 'arches', 'way', 'exit'].indexOf(w) >= 0).length * 0.9 : 0;      /* [v123.2] an open arch is the door a child means */
+  if (ex && !sc) return ex;
+  const ph = ws.join(' ').replace(/'/g, ''), whole = (it ? it.words : [tSName(id) || ''].concat(TSYN[id] || [], (TVSYN[TS().room] || {})[id] || [])).some(x => x.toLowerCase().replace(/'/g, '') === ph);
   return sc ? sc + (whole ? 0.5 : 0) + (TPREFER[id] || TPREFER[tAlias(id)] || 0) : 0; };
 /* the best match among the things in this room, the things placed here, and (for some verbs) the Bag */
 function tFindThing(ws, where) { if (!ws.length) return null; let best = null, bs = 0; const consider = (o, cand) => { const s = tScore(ws, cand); if (s > bs) { bs = s; best = o; } };
