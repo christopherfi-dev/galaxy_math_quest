@@ -1,0 +1,21 @@
+ROOM = 'hangar'
+T = [
+ ('stardust', 'ship, spaceship, rocket, stardust, big ship, cockpit, wings', [1036,350,1650,800], 'the floor, right of the middle', 'fixed', 'A big white and blue ship with round windows, a glass cockpit and a tall tail fin.', 'stardust'),
+ ('tanks', 'tank, tanks, fuel tanks, gauges, dials', [1021,250,1400,479], 'the floor, against the back wall', 'fixed', 'Three round grey tanks in a row, joined by pipes, each with a gauge on its front.', 'tanks'),
+ ('hoses', 'hose, hoses, pipe, pipes, fuel hose', [907,407,1086,543], 'the floor, from the tanks to the ship', 'fixed', 'Two grey hoses run from the tanks along the floor towards the ship.', 'tanks'),
+ ('console', 'console, controls, desk, buttons, levers, screen', [469,464,629,607], 'the floor, by the left wall', 'fixed', 'A small control desk with two little screens, buttons and two levers.', 'console'),
+ ('logscreen', 'screen, monitor, post, log', [379,321,500,593], 'a post beside the control desk', 'fixed', 'A dark screen on a tall post beside the control desk.', 'logscreen'),
+ ('bay', 'bay, parking bay, lines, empty bay, space', [250,629,750,829], 'the floor', 'fixed', 'An empty parking space marked with white lines on the floor.', 'bay'),
+ ('chocks', 'block, blocks, wheel block, wheel blocks, chocks, chock', [331,636,457,800], 'the floor, inside the empty bay', 'big', 'Two yellow and black wheel blocks on the floor of the empty bay.', 'wheelBlock'),
+ ('door', 'door, back door', [607,186,871,429], 'the back wall', 'fixed', 'A grey double door in the back wall, shut.', 'toFuel'),
+ ('wallScreen', 'screen, wall screen, monitor', [897,221,1000,289], 'the back wall', 'fixed', 'A small dark screen on the back wall.', None),
+ ('switch', 'switch, light switch, button', [870,295,910,350], 'the wall beside the back door', 'fixed', 'A small switch with a green light on the wall.', 'switch'),
+ ('spacedoors', 'door, doors, space doors, big doors, striped door', [1605,150,1920,865], 'the right wall', 'fixed', 'Huge doors with yellow and black stripes around them, shut.', 'spacedoors'),
+ ('floorHatch', 'hatch, grate, grille, vent, drain', [1460,800,1590,880], 'the floor', 'fixed', 'A slatted metal grate in the floor.', 'floorHatch'),
+ ('vent', 'vent, grille', [1407,86,1471,140], 'the back wall, high up', 'fixed', 'A square air vent high on the back wall.', None),
+ ('wallPanels', 'panel, panels, screen, screens, keypad', [54,629,1964,757], 'the side walls', 'fixed', 'A small panel with a lit screen on each side wall.', None),
+ ('skylights', 'skylight, skylights, roof, light, lights, windows', [529,0,1500,79], 'the roof', 'fixed', 'Bright light shines down through slits in the roof.', None),
+ ('cables', 'cable, cables, wire, wires', [57,600,1950,1125], 'the floor', 'fixed', 'Black cables run down the walls and along the floor.', None),
+ ('lamps', 'lamp, lamps, light, lights', [30,85,1975,475], 'the walls', 'fixed', 'Six round caged lamps on the walls.', None),
+ ('pipes', 'pipe, pipes', [0,0,2000,260], 'the ceiling and upper walls', 'fixed', 'Thick pipes run along the ceiling at both sides.', None),
+]
