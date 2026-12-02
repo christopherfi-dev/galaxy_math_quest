@@ -307,6 +307,8 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 - **Glow paint must be charged by bright light,** as real glow paint is. So the dark-only things show only after the main lights have been on, then switched off. Before the power is back the emergency lamps are too dim to charge them: nothing glows yet.
 - **Rooms with no dark or light secret** still darken under A1 until the power is back, as all rooms do.
 
+**Small finds (the builder's version 123, agreed 2 December).** Besides the 25 secrets, the Stardust builder gives most rooms one or two small things from the crew's lives, found only by "look under / behind / in" and all takeable (a spare boot, Ravi's puzzle book, Nok's knitting, a toy rocket, a rubber duck…). **The rule:** a small find never touches a job, a trail, a card, a number or the presents, and **is never a tool** that a child would try to use on a dark gap, a drain or a hatch. Where a small find sits right on top of a trail link (Ravi's pillow over his mattress), its words point on to the link ("The mattress sits a little high"). The list is the builder's, in the game.
+
 ### 5c. Every other secret's payoff
 
 | Secret | Where | Its payoff |
