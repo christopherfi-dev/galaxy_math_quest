@@ -6,7 +6,7 @@ T = [
  ('mattress', 'mattress, sheet, sheets, blanket, covers', [235,530,790,705], 'the bed', 'big', 'A white sheet over the mattress, folded back across the middle of the bed.', None),
  ('underBed', 'under the bed', [300,640,700,760], 'the floor', 'gap', 'The shadowy space under the bed.', 'underBed'),
  ('trayTable', 'bedside table, table, tray table, trolley, little table', [190,655,372,872], 'the floor, beside the bed; it has wheels', 'big', 'A small metal table on wheels beside the bed.', None),
- ('pills', 'pills, tablets, medicine, medicines, bottles, pill bottles, jars', [222,655,295,708], 'the bedside table', 'carry', 'Two small white bottles with grey lids, one big and one small.', None),
+ ('pills', 'vitamins, vitamin bottles, vitamin, pills, tablets, medicine, medicines, bottles, pill bottles, jars', [222,655,295,708], 'the bedside table', 'carry', 'Two small white vitamin bottles with grey lids, one big and one small.', 'pills'),
  ('tray', 'tray, dish, plate', [282,680,366,718], 'the bedside table', 'carry', 'A small flat tray, empty.', None),
  ('step', 'step, stool, footstool, step stool', [458,770,600,860], 'the floor, at the foot of the bed', 'big', 'A small metal step for climbing into the bed.', None),
  ('monitor', 'monitor, machine, box, screen, dial', [44,552,135,700], 'the left wall', 'fixed', 'A grey box on the wall with a small dark screen and a round knob. A tube runs down from it.', None),

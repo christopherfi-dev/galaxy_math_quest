@@ -44,3 +44,8 @@ The Stardust builder, 2 December 2026. Branch `claude/stardust-build-2026-11-30`
 ## 3. Tests
 
 See `checks/RUN_ALL.md`, version 124. New: `checks/tally_give_test.js`.
+
+## 4. Version 124.1
+
+- "look at the vitamins" (or "the pills"): "Two small white vitamin bottles with grey lids, one big and one small." The sentence comes from the rooms thread's list (ec5fde8, synced), as the main thread asked.
+- The list now gives the bottles `existing: 'pills'`, the cover's id, and no spot has that id. The game now takes "existing" only when the room has that spot. Otherwise the thing is treated as new.
