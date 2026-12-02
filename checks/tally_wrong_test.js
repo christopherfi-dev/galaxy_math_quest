@@ -19,6 +19,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
   // each case: set up (once), then do the same wrong thing; returns the message
   const CASES = {
+    // [v122] the examples, done together: the steps the child does
+    'Example: Handbook ch1, February (we do, typed)': [`const J = TJ(); J.tog = J.tog || {}; J.tog.ch1 = { k: 1, h: {} }; save();`, `tjHandbook(1, null); $('tjn').value = '9'; $('tjok').click();`],
+    'Example: Handbook ch4, both rooms (you do, typed)': [`const J = TJ(); J.tog = J.tog || {}; J.tog.ch4 = { k: 3, h: {} }; save();`, `tjHandbook(4, null); $('tjn').value = '20'; $('tjok').click();`],
+    'Example: the bike, which day (you do, picked)': [`const J = TJ(); J.tog = J.tog || {}; J.tog.bike = { k: 2, h: {} }; save();`, `tjBike(null); document.querySelector('[data-pick="0"]').click();`],
+    'Example: the clipboard, eye drops (we do, tapped)': [`const J = TJ(); J.tog = J.tog || {}; J.tog.meds = { k: 1, h: {} }; save();`, `tjMeds(null); document.querySelector('#tjob [data-t="bin:Creams"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));`],
+    'Example: the glass tank, the gauge (you do, tapped)': [`const J = TJ(); J.tog = J.tog || {}; J.tog.glass = { k: 3, h: {} }; save();`, `tjGlass(null); document.querySelector('#tjob [data-t="g1"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));`],
+    'Example: the printout, a wrong dot (you do, on the grid)': [`const J = TJ(); J.tog = J.tog || {}; J.tog.printout = { k: 2, h: {} }; save();`, `tjPrintout(null); const svg = document.querySelector('#tjob .tjgridpic svg'), q = svg.createSVGPoint(); q.x = 50 + 2 * 44; q.y = 470 - 2 * 44; const r = q.matrixTransform(svg.getScreenCTM()); svg.querySelector('[data-t="grid"]').dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.x, clientY: r.y }));`],
     'J2 the tally': [`const J = TJ(); J.j2 = { page: 0, tally: [0, 0, 0, 0, 0, 0], stamps: [0, 0, 0, 0, 0, 0], step: 'tally', tries: 0 }; save();`, `tjJ2(); $('tjdone').click();`],
     'J2 the picture graph': [`const J = TJ(), v = tjNums(); J.j2 = { page: 0, tally: v.visits.slice(), stamps: [0, 0, 0, 0, 0, 0], step: 'graph', tries: 0 }; save();`, `tjJ2(); $('tjdone').click();`],
     'J2 the first month with none': [`const J = TJ(), v = tjNums(); J.j2 = { page: 0, tally: v.visits.slice(), stamps: v.visits.map(x => x / 2), step: 'ask', tries: 0 }; save();`, `tjJ2(); const v = tjNums(); $('tjm' + (v.stop === 0 ? 1 : 0)).click();`],
