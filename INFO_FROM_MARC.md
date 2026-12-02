@@ -1429,3 +1429,4 @@ These are Marc's words, tidied. They are not on the form above.
   - **"Push to the class the latest update."** 123.2 to the class link, after the wider checks.
   - Sent: to the builder, 124 (vitamins, give anything to Nok, keep the buttons); to the painted rooms thread, a cut-out of the two bottles.
   - **Pushed:** 123.2 is on the class link (2 December), after the wider checks passed.
+- **The standards thread, 2 December: the tracker at version 123.2.** Versions 121 to 123.2 changed no maths (checked: no new skill labels or AERO tags in the game since 120.1, and every tracker row's code name is still found). Only the version label and a note changed: 122's "I do, we do, you do" examples on Tally Station are named in the tracker's opening.
