@@ -8416,7 +8416,7 @@ const tKind = id => TKIND[id] || TKIND[tAlias(id)] || 'thing';
 const TSYN = { suit: ['suit', 'spacesuit', 'helmet'], cup: ['cup', 'mug', 'cocoa', 'chocolate'], peas: ['pea', 'peas', 'bowl'], diary: ['diary', 'notebook'],
   adaNote: ['note', 'sticky'], can: ['can', 'watering'], clipboard: ['clipboard', 'list'], bench: ['bench', 'seat'], bench2: ['bench', 'seat'],
   bunks: ['bunk', 'bunks', 'bed', 'beds'], neatBunk: ['bunk', 'bed'], ravisBunk: ['bunk', 'bed', 'mattress'], bed: ['bed'], seat1: ['seat', 'chair', 'sofa'], seat2: ['seat', 'chair', 'sofa'], seat3: ['seat', 'chair', 'sofa'],
-  table: ['table', 'chair', 'chairs'], cardTable: ['table', 'cards'], desk: ['desk', 'chair'], fridge: ['fridge', 'freezer', 'refrigerator'], lockers: ['locker', 'lockers'], chiefLocker: ['locker'], stove: ['stove', 'oven', 'cooker'],
+  table: ['table', 'chair', 'chairs'], cardTable: ['table', 'cards'], desk: ['desk', 'chair'], fridge: ['fridge', 'freezer', 'refrigerator'], lockers: ['locker', 'lockers'], chiefLocker: ['locker', 'nok', 'noks', 'chief', 'chiefs', 'padlock'], stove: ['stove', 'oven', 'cooker'],
   sink: ['sink', 'basin'], tap: ['tap', 'faucet', 'water'], window: ['window', 'glass'], dome: ['dome', 'glass', 'stars'], telescope: ['telescope'], spareBox: ['box'], welcomeCrate: ['crate', 'box'], crate: ['crate', 'box'],
   drawer: ['drawer'], cupboard: ['cupboard', 'kit'], medShelf: ['shelf', 'medicine'], tinShelf: ['shelf', 'tins', 'tin'], shelf: ['shelf', 'shelves'], sortShelf: ['shelf'], bike: ['bike', 'bicycle'], pipes: ['pipe', 'pipes'], pipe: ['pipe'],
   speakingPipe: ['pipe'], engine: ['engine'], ship: ['ship', 'spaceship', 'rocket'], stardust: ['stardust', 'ship', 'spaceship', 'rocket'], floorHatch: ['hatch'], spacedoors: ['door', 'doors'], drums: ['drum', 'drums', 'barrel', 'barrels'], tank: ['tank'] };
@@ -8439,7 +8439,7 @@ const TV = { take: ['take', 'get', 'grab', 'pick', 'collect', 'steal', 'carry'],
   open: ['open', 'unlock'], close: ['close', 'shut', 'lock'], push: ['push', 'press', 'shove', 'kick', 'move'], pull: ['pull', 'tug', 'yank', 'drag'], smell: ['smell', 'sniff'], touch: ['touch', 'feel', 'pat', 'stroke', 'rub', 'poke', 'hug'],
   listen: ['listen', 'hear'], knock: ['knock', 'bang', 'hit'], climb: ['climb', 'jump', 'stand', 'hop'], read: ['read'] };
 const TVC = {}; Object.keys(TV).forEach(c => TV[c].forEach(w => { TVC[w] = c; }));
-const TSTOP = ['the', 'a', 'an', 'to', 'at', 'on', 'in', 'into', 'onto', 'inside', 'with', 'my', 'your', 'some', 'of', 'up', 'down', 'from', 'off', 'under', 'it', 'this', 'that', 'there', 'here', 'please', 'nok\'s', 'noks'];
+const TSTOP = ['the', 'a', 'an', 'to', 'at', 'on', 'in', 'into', 'onto', 'inside', 'with', 'my', 'your', 'some', 'of', 'up', 'down', 'from', 'off', 'under', 'it', 'this', 'that', 'there', 'here', 'please'];
 /* the verbs of each kind: the words for "do this" and the story's answer ({n} is the thing's name) [Proposal: my words] */
 const TKV = {
   seat: { sit: 'You sit on {the}. Ah. Your legs were tired. From here you can see the whole room.', lie: 'You lie down on {the}. It\'s too short: your feet hang off the end.', climb: 'You stand on {the}. You can see over everything from up here. Then you hop down.', push: '{The} is bolted to the floor. It doesn\'t move.', touch: 'Smooth and cold.', knock: 'Clonk. It\'s solid.', smell: 'It smells of dust and old boots.', try: 'sit on' },
@@ -8474,7 +8474,7 @@ const TKV = {
 const TFACTV = { bench: { sit: 'You sit on the bench, where the crew pulled their boots on. A spare boot is still under it.' }, bench2: { sit: 'You sit on the bench. Across the hall, the crew smile out of their photo.' },
   telescope: { touch: 'Cold brass. It\'s pointed at the stars.', push: 'It swings round smoothly, then stops.', look: null }, generator: { listen: '{hum}' },
   window: { touch: 'Cold glass. Beyond it, the stars.' }, dome: { touch: 'You reach up: you can just touch the glass. Cold.' },
-  chiefLocker: { open: '{locker}' }, lockers: { open: 'The crew\'s lockers. Each one has a name, and each one is empty: they took their things on the shuttle.' },
+  chiefLocker: { open: '{locker}' }, lockers: { open: 'The crew\'s lockers. Each one has a name, and each one is empty: they took their things on the shuttle.{noklock}' },
   drawer: { open: '{look}' }, cupboard: { open: '{look}' }, spareBox: { open: '{look}' }, welcomeCrate: { open: '{look}' }, medShelf: { open: '{look}' } };
 /* things a job happens at: they stay, and say what you can do instead */
 const TANCHOR = { book: 'Open it: tap the book.', thermo: 'Read it: tap it.', wallChart: 'Set its bars: tap it.', tanks: 'Read the gauges: tap them.', crate1: 'Sort them: tap the heap.', crate2: 'Pack them: tap a crate.', stores: 'Sort them: tap the heap.',
@@ -8482,14 +8482,20 @@ const TANCHOR = { book: 'Open it: tap the book.', thermo: 'Read it: tap it.', wa
   foodChart: 'Read it: tap it.', drinksChart: 'Read it: tap it.', bikeChart: 'Read it: tap it.', heaterDial: 'Turn it: tap the thermometer beside it.', bed1: 'Tap the grow-light.', bed2: 'Tap the seedlings to measure them.' };
 const tPlaced = () => { const t = TS(); t.placed = t.placed || []; return t.placed; };
 const tHereSpots = () => { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; return R ? R.spots.filter(s => !s.exit && (!s.when || s.when(t))) : []; };
-const tWordsOf = id => { const n = (tSName(id) || '').toLowerCase().replace(/-/g, ' ').replace(/[^a-z ]/g, ''); return n.split(' ').filter(w => w.length > 1 && TSTOP.indexOf(w) < 0).concat(TSYN[id] || TSYN[tAlias(id)] || []); };
-const tScore = (ws, cand) => ws.filter(w => cand.indexOf(w) >= 0 || cand.indexOf(w.replace(/s$/, '')) >= 0 || cand.indexOf(w + 's') >= 0).length;
+const tWordsOf = id => { const n = (tSName(id) || '').toLowerCase().replace(/'/g, '').replace(/-/g, ' ').replace(/[^a-z ]/g, ''); return n.split(' ').filter(w => w.length > 1 && TSTOP.indexOf(w) < 0).concat(TSYN[id] || TSYN[tAlias(id)] || []); };
+const tScore = (ws, cand) => ws.reduce((a, w0) => { const w = w0.replace(/'/g, ''); return a + (cand.indexOf(w) >= 0 ? 1 : (cand.indexOf(w.replace(/s$/, '')) >= 0 || cand.indexOf(w + 's') >= 0) ? 0.9 : 0); }, 0);      /* [v121] the word itself counts more than its singular or plural: "lockers" is the crew's lockers */
+/* [v121] a word after "behind", "under", "of"... in a thing's name only says where it is: "crates" means the packing crates, not the gap behind them */
+const TPREP = ['behind', 'under', 'of', 'by', 'beside', 'near', 'below', 'above', 'over'];
+const TPREFER = { lockers: 0.05 };      /* "locker" alone: the crew's lockers (Nok's is the locked one) */
+const tScoreSpot = (ws, id) => { const n = (tSName(id) || '').toLowerCase().replace(/'/g, '').replace(/-/g, ' ').replace(/[^a-z ]/g, '').split(' ').filter(w => w.length > 1 && TSTOP.indexOf(w) < 0 || TPREP.indexOf(w) >= 0), ix = n.findIndex(w => TPREP.indexOf(w) >= 0);
+  const strong = (ix >= 0 ? n.slice(0, ix + 1) : n).concat(TSYN[id] || TSYN[tAlias(id)] || []), weak = ix >= 0 ? n.slice(ix + 1).filter(w => strong.indexOf(w) < 0) : [];
+  const sc = ws.reduce((a, w) => { const one = tScore([w], strong); return a + (one || 0.4 * tScore([w], weak)); }, 0); return sc ? sc + (TPREFER[id] || TPREFER[tAlias(id)] || 0) : 0; };
 /* the best match among the things in this room, the things placed here, and (for some verbs) the Bag */
 function tFindThing(ws, where) { if (!ws.length) return null; let best = null, bs = 0; const consider = (o, cand) => { const s = tScore(ws, cand); if (s > bs) { bs = s; best = o; } };
-  if (where.indexOf('bag') >= 0) TS().pocket.forEach(k => consider({ bag: k }, (TPSYN[k] || [k]).concat((tPName(k) || '').toLowerCase().split(/[^a-z]+/))));
+  if (where.indexOf('bag') >= 0) TS().pocket.forEach(k => consider({ bag: k }, (TPSYN[k] || [k]).concat((tPName(k) || '').toLowerCase().replace(/'/g, '').split(/[^a-z]+/))));
   if (where.indexOf('bag') >= 0 && S.xy && S.xy.bag > 0) consider({ bag: 'leaf' }, TPSYN.leaf);
-  if (where.indexOf('placed') >= 0) tPlaced().forEach((p, i) => { if (p.room === TS().room) consider({ placed: i }, (TPSYN[p.thing] || [p.thing]).concat((tPName(p.thing) || '').toLowerCase().split(/[^a-z]+/))); });
-  if (where.indexOf('room') >= 0) tHereSpots().forEach(s => { if (TLOOSE[s.id] && tLooseGone(s.id)) return; consider({ spot: s }, tWordsOf(s.id)); });
+  if (where.indexOf('placed') >= 0) tPlaced().forEach((p, i) => { if (p.room === TS().room) consider({ placed: i }, (TPSYN[p.thing] || [p.thing]).concat((tPName(p.thing) || '').toLowerCase().replace(/'/g, '').split(/[^a-z]+/))); });
+  if (where.indexOf('room') >= 0) tHereSpots().forEach(s => { if (TLOOSE[s.id] && tLooseGone(s.id)) return; const sc = tScoreSpot(ws, s.id); if (sc > bs) { bs = sc; best = { spot: s }; } });
   return best; }
 const tLooseGone = id => !!(TS().gone || {})[id];
 const tNameOf = id => (tSName(id) || 'thing').replace(/^the /i, '');
@@ -8500,8 +8506,8 @@ const tFill = (s, id) => { const t = TS(), pw = t.power, n = tNameOf(id);
     .replace('{screen}', pw ? 'The screen flickers and wakes up.' : 'The screen stays dark: the power is low.').replace('{hollow}', 'hollow')
     .replace('{stovetouch}', 'Cold. Nobody has cooked for days.').replace('{doors}', TS().launched ? 'They stand open to the stars.' : 'The space doors only open for a launch.')
     .replace('{locker}', t.gave && t.gave.locker ? 'The Chief\'s locker. Empty now: you have her walking stick.' : 'The locker that says NOK. It is locked. There is a slot for a key card.')
-    .replace('{open}', tOpenWords(id)).replace('{look}', tWords(id) || `You look at ${tThe(id)}.`); };
-function tOpenWords(id) { const inside = tPlaced().filter(p => p.room === TS().room && p.at === id && p.how === 'in').map(p => tPName(p.thing));
+    .replace('{noklock}', t.gave && t.gave.locker ? '' : ' Only the one that says NOK is locked.').replace('{open}', tOpenWords(id)).replace('{look}', tWords(id) || `You look at ${tThe(id)}.`); };
+function tOpenWords(id) { const inside = tPlacedAt(id, 'in');
   const base = id === 'fridge' ? 'You open the fridge. Cold air spills out.' : `You open ${tThe(id)}.`;
   return `${base} ${inside.length ? `Inside: ${tList(inside)}.` : id === 'fridge' ? 'It is empty: the crew took everything for the shuttle.' : 'It is empty.'}`; }
 const tList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
@@ -8509,8 +8515,7 @@ const tList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + '
 function tVerbSpot(v, s) { const id = s.id, al = tAlias(id), k = tKind(id), f = TFACTV[id] || TFACTV[al] || {}, kv = TKV[k] || TKV.thing, n = tNameOf(id);
   if (v === 'take') return null;      /* take has its own way */
   if (TLOOSE[id] && ['drink', 'eat', 'smell', 'read', 'touch', 'wear', 'open'].indexOf(v) >= 0) return tVerbBag(v, TLOOSE[id].k);      /* the cup on the table: drink it there */
-  if (f[v]) return tFill(f[v], id);
-  if (kv[v]) return tFill(kv[v], id);
+  if (f[v] || kv[v]) { const r = tFill(f[v] || kv[v], id), inn = v === 'open' && r.indexOf('Inside:') < 0 ? tPlacedAt(id, 'in') : []; return r + (inn.length ? ` Inside: ${tList(inn)}.` : ''); }
   if (v === 'read') return tWords(id) || `There is nothing written on ${tThe(id)}.`;
   if (v === 'eat') return `You can't eat ${tThe(id)}!`;
   if (v === 'drink') return `There's nothing to drink in ${tThe(id)}.`;
@@ -8551,7 +8556,8 @@ function tPlacedDraw() { if (!TALLY.api) return; TROOMS.forEach(id => { const R 
   tPlaced().filter(p => p.room === id && p.how !== 'in').forEach((p, j) => { const sp = p.at && R.spots.find(s => s.id === p.at), x = sp ? (sp.box[0] + sp.box[2]) / 2 + (j % 3 - 1) * 40 : p.x, y = sp ? sp.box[1] + (sp.box[3] - sp.box[1]) * .35 : p.y, pic = TPIC[p.thing];
     svg += pic ? `<image href="${TALLY_IMG}${pic}.${TALLY.webp ? 'webp' : 'png'}" x="${x - 30}" y="${y - 60}" width="60" height="60" preserveAspectRatio="xMidYMax meet"/>` : p.thing === 'leaf' ? `<g transform="translate(${x} ${y - 24})"><rect x="-22" y="-22" width="44" height="44" rx="6" fill="#4fb06a" stroke="#1d5a30" stroke-width="4"/><path d="M-18 18 L18 -18" stroke="#1d5a30" stroke-width="3"/></g>` : `<g transform="translate(${x} ${y - 20})"><rect x="-46" y="-18" width="92" height="34" rx="8" fill="#fff3b0" stroke="#4a3420" stroke-width="3"/><text y="7" font-size="18" text-anchor="middle" fill="#4a3420">${esc(tPName(p.thing)).slice(0, 12)}</text></g>`; });
   const el = tLayer(id, 'tplaced', svg); if (el) { el.classList.add('dress'); el.style.cssText = 'left:0;top:0;width:2000px;height:1125px;z-index:8000'; el.querySelector('svg').innerHTML = svg; } }); }
-const tPlacedWords = id => { const xs = tPlaced().filter(p => p.room === TS().room && p.at === id && p.how === 'on').map(p => tPName(p.thing)); return xs.length ? ` On it: ${tList(xs)}.` : ''; };
+const tPlacedAt = (id, how) => tPlaced().filter(p => p.room === TS().room && tAlias(p.at) === tAlias(id) && p.how === how).map(p => tPName(p.thing));
+const tPlacedWords = id => { const on = tPlacedAt(id, 'on'), inn = tPlacedAt(id, 'in'); return (on.length ? ` On it: ${tList(on)}.` : '') + (inn.length ? ` Inside: ${tList(inn)}.` : ''); };      /* [v121] every holder says what was put in or on it */
 const tLeftHere = () => { const xs = tPlaced().filter(p => p.room === TS().room && p.how !== 'in').map(p => p.at ? `${tPName(p.thing)} (on ${tThe(p.at)})` : `${tPName(p.thing)} (on the floor)`); return xs.length ? ` Left here: ${tList(xs)}.` : ''; };
 /* give a thing to the Chief or to Mop */
 function tGiveTo(k, who, out) { const t = TS(), chiefHere = (TTHINGS.chief && TTHINGS.chief.room === t.room) || (t.room === 'observatory' && t.chief !== 'free'), mopHere = t.robotAwake && t.robotRoom === t.room;
@@ -8589,6 +8595,7 @@ function tDo(tk, out) { const t = TS(); let v = TVC[tk[0]], rest = tk.slice(1);
     const useBag = b && (!r || ['drop', 'put', 'give'].indexOf(v) >= 0 || tScore(ws, (TPSYN[b.bag] || [])) >= tScore(ws, r.spot ? tWordsOf(r.spot.id) : []));
     if (useBag) { const k = b.bag;
       if (v === 'drop') return tPut(k, null, null, out), true;
+      if (v === 'put' && target && target.some(w => ['bag', 'pocket', 'backpack'].indexOf(w) >= 0)) return out(`${tPName(k)[0].toUpperCase() + tPName(k).slice(1)} is in your Bag already.`), true;
       if (v === 'put') { if (!target || !target.length) return out(`Put ${tPName(k)} where? Try: put ${(TPSYN[k] || [k])[0]} on the table, or drop it.`), true;
         const tw = target.filter(w => TSTOP.indexOf(w) < 0), tg = tFindThing(tw, ['room']); if (!tg) return out(`You don't see ${/^[aeiou]/.test(tw.join(' ')) ? 'an' : 'a'} ${tw.join(' ')} here. ${tHolderHint()}`), true;
         const hold = THOLD[tg.spot.id] || THOLD[tAlias(tg.spot.id)]; if (!hold) return out(`You can't put things ${how || 'on'} ${tThe(tg.spot.id)}. ${tHolderHint()}`), true;
@@ -8611,11 +8618,23 @@ function tDo(tk, out) { const t = TS(); let v = TVC[tk[0]], rest = tk.slice(1);
   if (v === 'read' && ['job', 'paper', 'wall'].indexOf(tKind(sp.spot.id)) >= 0) return false;      /* reading a job's paper is tapping it */
   if (v === 'open' && ['box', 'hatch', 'frame'].indexOf(tKind(sp.spot.id)) >= 0 && (TTAKES.indexOf(tAlias(sp.spot.id)) >= 0 || ['drawer', 'rightFrame', 'floorHatch', 'chiefLocker', 'welcomeCrate'].indexOf(tAlias(sp.spot.id)) >= 0) && !tPlaced().some(p => p.room === t.room && p.at === sp.spot.id)) return false;      /* opening it is its secret: the tap */
   return out(tVerbSpot(v, sp.spot)), true; }
+/* [v121] the Bag, asked for in words */
+const TBAGW = ['i', 'inv', 'inventory', 'bag', 'backpack', 'pocket', 'pockets', 'items', 'stuff', 'things'];
+const tBagAsk = tk => { const j = tk.filter(w => ['my', 'check', 'open', 'look', 'in', 'see', 'show', 'me', 'your'].indexOf(w) < 0).join(' ');
+  return (tk.length <= 3 && TBAGW.indexOf(j) >= 0 && (tk.length === 1 || ['my', 'check', 'open', 'look', 'see', 'show'].indexOf(tk[0]) >= 0)) || /^what (do|did) i (have|carry|got)$|^what have i got$|^what am i (carrying|holding)$|^what is in my (bag|pocket)$|^what s in my (bag|pocket)$/.test(tk.join(' ').replace(/'/g, ' ').replace(/\s+/g, ' ')); };
+const tBagWords = () => { const t = TS(), xs = t.pocket.map(tPName).concat(S.xy && S.xy.bag > 0 ? [S.xy.bag === 1 ? 'a square leaf from Xylophora' : `${S.xy.bag} square leaves from Xylophora`] : []);
+  return xs.length ? `You look in your Bag. You carry: ${tList(xs)}. (Tap Bag to see them.)` : `You look in your Bag. It is empty. What you take goes in it. ${tLooseHere()}`.trim(); };
 const tLooseHere = () => { const xs = tHereSpots().filter(s => TLOOSE[s.id] && !tLooseGone(s.id)).map(s => tNameOf(s.id)).concat(tPlaced().filter(p => p.room === TS().room && p.how !== 'in').map(p => tPName(p.thing))); return xs.length ? `You could take: ${tList(xs)}.` : ''; };
 const tHolderHint = () => { const s = tHereSpots().find(x => THOLD[x.id] || THOLD[tAlias(x.id)]); return s ? `You could put it ${THOLD[s.id] || THOLD[tAlias(s.id)]} ${tThe(s.id)}, or drop it.` : 'You could drop it on the floor.'; };
 
 function tAct(text, out) { const t = TS(); const tk = text.toLowerCase().replace(/[^a-z' -]/g, ' ').split(/\s+/).filter(w => w && ['the', 'a', 'an', 'to', 'at', 'go', 'walk'].indexOf(w) < 0);
   if (!tk.length) return;
+  if (tBagAsk(tk)) return out(tBagWords());      /* [v121] "i", "inventory", "my bag", "what do I have": what you carry, never a thing */
+  if (['look', 'check', 'examine', 'see', 'search'].indexOf(tk[0]) >= 0 && ['in', 'inside', 'into'].indexOf(tk[1]) >= 0 && tk.length > 2) { const m = tFindThing(tk.slice(2).filter(w => TSTOP.indexOf(w) < 0), ['room']), id = m && m.spot.id;
+    if (!m && tBagAsk(tk.slice(2))) return out(tBagWords());
+    if (m && (THOLD[id] || THOLD[tAlias(id)]) === 'in' && TTAKES.indexOf(tAlias(id)) < 0 && TTAKES.indexOf(id) < 0 && ['drawer', 'rightFrame', 'floorHatch', 'welcomeCrate'].indexOf(tAlias(id)) < 0 || m && tPlacedAt(id, 'in').length) { const inn = tPlacedAt(id, 'in');      /* [v121] look in a holder: what was put in it */
+      return out(`You look in ${tThe(id)}. ${inn.length ? `Inside: ${tList(inn)}.` : id === 'fridge' || tAlias(id) === 'fridge' ? 'It is empty: the crew took everything for the shuttle.' : tAlias(id) === 'lockers' ? 'They are empty: the crew took their things on the shuttle.' + (t.gave && t.gave.locker ? '' : ' Only the one that says NOK is locked.') : 'It is empty.'}`); }
+    if (m && tAlias(id) === 'chiefLocker' && !(t.gave && t.gave.locker)) return out('The Chief\'s locker is locked. There is a slot for a key card.'); }
   if (tk[0] === 'look' && tk.length === 1) { const things = tHere().map(x => x[1]).slice(0, 10), ways = Object.keys(TBOARD[t.room] || {}).filter(d => { const nx = TBOARD[t.room][d]; return !(TSEALED[t.room] === nx && !t.power) && !((t.room === 'greenhouse' && nx === 'observatory') || (t.room === 'observatory' && nx === 'greenhouse')); }).map(d => `${TDIRW[d]} to ${tTo(TBOARD[t.room][d])}`);
     return out(`${TNAME[t.room]}, on Tally Station. You see: ${things.join(', ')}. Ways out: ${ways.join('; ')}.${tLeftHere()} ${tOpenText()}`); }      /* [v118] like every other place: the things, the ways out, and what comes next */
   const d = { north: 'n', south: 's', east: 'e', west: 'w', up: 'u', down: 'd' }[tk[0]];
@@ -8628,7 +8647,9 @@ function tAct(text, out) { const t = TS(); const tk = text.toLowerCase().replace
     if (m) return out(`You try to ${tk[0]}${['on', 'in', 'under', 'with', 'into', 'over', 'behind'].indexOf(tk[1]) >= 0 ? ' ' + tk[1] : ''} ${tThe(m.spot.id)}. Nothing happens. You could ${(TKV[tKind(m.spot.id)] || TKV.thing).try} ${tKind(m.spot.id) === 'person' ? 'her' : 'it'}.`); }      /* [v121] a verb the game doesn't know, on a thing that is here: a story line, and one thing to try */
   const rest = tk.slice(['look', 'use', 'open', 'take', 'get', 'push', 'pull', 'read', 'talk'].indexOf(tk[0]) >= 0 ? 1 : 0).join(' ').toLowerCase().replace(/-/g, ' ').replace(/[^a-z ]/g, ''), R = TALLY.api && TALLY.api.ROOMS[t.room];
   const lc = x => x.toLowerCase().replace(/-/g, ' ').replace(/[^a-z ]/g, ''), nm = s => [lc(tSName(s.id) || ''), s.id.replace(/([A-Z])/g, ' $1').toLowerCase()], hit = s => nm(s).some(l => l && (l === rest || l.indexOf(rest) >= 0 || rest.indexOf(l) >= 0 || rest.split(' ').some(w => w.length > 2 && l.split(' ').indexOf(w) >= 0)));
-  const sp = rest && R && (R.spots.filter(s => !s.exit && (!s.when || s.when(t))).find(s => nm(s).some(l => l === rest)) || R.spots.filter(s => !s.exit && (!s.when || s.when(t))).find(hit));
+  const fw = rest.split(' ').filter(w => w && (TSTOP.indexOf(w) < 0 || TPREP.indexOf(w) >= 0)), here = R ? R.spots.filter(s => !s.exit && (!s.when || s.when(t))) : [];
+  const scored = () => { let b = null, bs = 0; here.forEach(s => { const sc = tScoreSpot(fw, s.id); if (sc > bs) { bs = sc; b = s; } }); return b; };      /* [v121] the whole name before a word inside another thing's name */
+  const sp = rest && R && (here.find(s => nm(s).some(l => l === rest)) || (fw.length && scored()) || (rest.length > 2 && here.find(hit)));
   if (sp && ['take', 'get'].indexOf(tk[0]) >= 0 && TTAKES.indexOf(tAlias(sp.id)) < 0 && TTAKES.indexOf(sp.id) < 0) return out(tTakeWords(sp.id));      /* [v118] never silence: the story says why it stays */
   if (sp) { TALLY.api.tapAt((sp.box[0] + sp.box[2]) / 2, (sp.box[1] + sp.box[3]) / 2); return; }
   if (['take', 'get'].indexOf(tk[0]) >= 0) return out(rest ? `You don't see ${/^(a|an|the|some)\b/.test(rest) ? rest : 'a ' + rest} here to take. Tap a thing in the picture to look at it closely.` : 'Take what? Tap a thing in the picture to look at it closely.');
@@ -11941,6 +11962,6 @@ try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionSt
 say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
 else if (S.mode === 'station' && !S.ended && !S.storyTold && !S.launched) { S.storyTold = true; save(); say('Mission Control: "A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up. Yours is the only ship that can be fixed. Fit its parts, and you will hear more of the message."'); }
-if (S.ended) showEnding();
+if (S.ended && (S.mode === 'station' || S.mode === 'space')) showEnding();      /* [v121, the main thread] the KIS station's Mission report opens on load only at the station or in space, never on a world (its secret count is the station's) */
 requestAnimationFrame(frame);
 </script>
