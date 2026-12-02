@@ -1,0 +1,22 @@
+ROOM = 'food'
+T = [
+ ('shelfFrontLeft', 'shelf, shelves, rack, shelving', [393,214,554,550], 'the floor, by the left wall', 'fixed', 'A tall wire shelf unit by the left wall. Empty, with frost on it.', None),
+ ('shelfBackLeft', 'shelf, shelves, rack, shelving', [576,179,786,457], 'the floor, against the back wall', 'fixed', 'A tall wire shelf unit against the back wall. Empty.', 'shelf'),
+ ('shelfBackRight', 'shelf, shelves, rack, shelving', [1229,186,1429,457], 'the floor, against the back wall', 'fixed', 'A tall wire shelf unit against the back wall. Empty.', 'sortShelf'),
+ ('shelfFrontRight', 'shelf, shelves, rack, shelving', [1446,214,1600,550], 'the floor, by the right wall', 'fixed', 'A tall wire shelf unit by the right wall. Empty, with frost on it.', None),
+ ('crate1', 'crate, crates, box, boxes, chest', [564,350,757,554], 'the floor, in front of the back-left shelves', 'big', 'A grey metal crate with its lid open. It is empty.', 'crate1'),
+ ('crate2', 'crate, crates, box, boxes, chest', [1269,379,1471,586], 'the floor, in front of the back-right shelves', 'big', 'A grey metal crate with its lid open. It is empty.', 'crate2'),
+ ('behindCrates', 'behind the crate, behind the crates, gap', [500,360,580,470], 'the floor', 'gap', 'The narrow gap behind the left crate.', 'behindCrates'),
+ ('icicles', 'icicle, icicles, ice, frost, snow', [0,0,2000,350], 'the pipes and the tops of the walls', 'fixed', 'Icicles hang from the pipes, and frost lies along the tops of the walls.', None),
+ ('thermo', 'thermometer', [47,575,120,767], 'the left wall', 'fixed', 'A big thermometer on the left wall.', 'thermo'),
+ ('heaterDial', 'box, control box, dial, knob, knobs, heater', [112,591,165,690], 'the left wall, beside the thermometer', 'fixed', 'A small box beside the thermometer with a tiny screen and three round knobs.', 'heaterDial'),
+ ('cargoDoor', 'door, cargo door, big door, striped door', [1600,236,1871,843], 'the right wall', 'fixed', 'A heavy door with yellow and black stripes, shut.', 'cargo'),
+ ('door', 'door, back door, big door', [820,95,1180,430], 'the back wall', 'fixed', 'A big double door in the back wall, shut.', 'toGalley'),
+ ('doorPanel', 'panel, keypad, screen, buttons', [1064,243,1121,321], 'the back door', 'fixed', 'A small panel with a screen and buttons on the back door.', None),
+ ('lightSwitch', 'switch, light switch', [1189,254,1217,303], 'the wall beside the back door', 'fixed', 'A small switch on the wall beside the back door.', None),
+ ('wallPanel', 'panel, screen, keypad', [1883,629,1943,750], 'the right wall', 'fixed', 'A small panel with a screen on the right wall.', None),
+ ('sign', 'sign, plate, plaque, label', [200,221,279,300], 'the left wall, over the doorway', 'fixed', 'A blank plate on the wall over the left-hand doorway.', None),
+ ('floorLines', 'lines, floor lines, stripes, markings', [150,550,1850,1125], 'the floor', 'fixed', 'White and yellow lines painted on the floor, and black and yellow stripes by the doorways.', None),
+ ('lamps', 'lamp, lamps, light, lights', [30,85,1975,475], 'the walls', 'fixed', 'Six round caged lamps on the walls.', None),
+ ('pipes', 'pipe, pipes', [0,0,2000,300], 'the ceiling and upper walls', 'fixed', 'Frosty pipes run along the ceiling and the tops of the walls.', None),
+]

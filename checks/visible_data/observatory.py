@@ -1,0 +1,21 @@
+ROOM = 'observatory'
+T = [
+ ('dome', 'dome, glass, window, windows, roof, sky, stars', [0,0,2000,310], 'above', 'fixed', 'A glass dome full of stars, held by curved metal ribs.', 'dome'),
+ ('telescope', 'telescope', [793,229,1164,714], 'the round platform', 'fixed', 'A big brass telescope on a stand, pointing up at the dome.', 'telescope'),
+ ('eyepiece', 'eyepiece, lens, end', [793,443,857,529], 'the telescope', 'fixed', 'The small end of the telescope, where you look in.', 'telescope'),
+ ('gear', 'gear, cog, wheel, handle', [1007,429,1086,507], 'the telescope', 'fixed', 'A brass gear wheel on the side of the telescope.', 'telescope'),
+ ('platform', 'platform, stage, base', [714,621,1286,893], 'the middle of the floor', 'fixed', 'A round raised platform with a brass rim, under the telescope.', None),
+ ('stairs', 'stairs, steps, ladder', [671,736,893,943], 'the front of the platform', 'fixed', 'A short metal stair up to the platform.', None),
+ ('nest', 'nest, blankets, blanket, quilt, bed, pillows, pillow, cushions', [1221,550,1514,700], 'the floor, against the back wall', 'big', 'A heap of colourful blankets and three pillows on the floor: a bed someone made.', 'chief'),
+ ('pillows', 'pillow, pillows, cushion, cushions', [1336,550,1500,614], 'the blankets', 'carry', 'Three pillows at the back of the heap of blankets.', None),
+ ('starscreen', 'screen, board, blackboard, wall screen', [186,407,364,586], 'the left wall', 'fixed', 'A dark screen in a brown frame on the wall.', 'starscreen'),
+ ('vent', 'vent, grate, grille, drain, round grate', [320,850,580,990], 'the floor', 'fixed', 'A big round grate in the floor.', 'vent'),
+ ('floorGrates', 'grate, grates, vent, vents', [471,614,1457,921], 'the floor', 'fixed', 'Four small slatted grates in the floor around the platform.', None),
+ ('wallBoxes', 'box, boxes, panel, switch', [654,450,1314,511], 'the back wall', 'fixed', 'Two small grey boxes on the back wall.', None),
+ ('door', 'door, sealed door, striped door', [1630,375,1845,795], 'the right wall', 'fixed', 'A heavy door with yellow and black stripes around it, shut.', 'toListening'),
+ ('keypads', 'keypad, keypads, panel, buttons, screen', [1597,507,1886,586], 'the wall on each side of the door', 'fixed', 'A small panel with a green screen on each side of the door.', None),
+ ('wallVent', 'vent, grille', [1593,321,1643,374], 'the right wall, high up', 'fixed', 'A small square air vent above the door.', None),
+ ('lamps', 'lamp, lamps, light, lights', [90,340,1915,425], 'the walls', 'fixed', 'Six round caged lamps around the walls.', None),
+ ('lightStrips', 'light, lights, strip, strips', [0,170,2000,700], 'the walls and the dome', 'fixed', 'Glowing blue light strips around the walls and up the dome.', None),
+ ('pipes', 'pipe, pipes', [1700,270,2000,330], 'the right wall, high up', 'fixed', 'Copper pipes along the top of the right wall.', None),
+]

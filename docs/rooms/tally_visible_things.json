@@ -1,0 +1,5893 @@
+{
+ "about": "Every thing a child can make out in each Tally Station room, on the lit picture (2000 x 1125 picture units, the same as the spots). carry: carry / big / fixed / gap. existing: the spot it already is (null: new). Painted rooms thread, 2 December 2026.",
+ "darkDiffers": {
+  "listening": "The round window is a closed metal shutter in the dark picture, and dark glass in the lit one.",
+  "all": "Otherwise the dark pictures show the same things; only the lamps and the light strips differ."
+ },
+ "rooms": {
+  "docking": [
+   {
+    "id": "ship",
+    "words": [
+     "ship",
+     "spaceship",
+     "rocket",
+     "my ship",
+     "cockpit",
+     "wings"
+    ],
+    "box": [
+     436,
+     464,
+     836,
+     764
+    ],
+    "on": "the landing pad",
+    "carry": "fixed",
+    "says": "A small white and orange ship with round windows and a glass cockpit, standing on its legs.",
+    "existing": "ship"
+   },
+   {
+    "id": "pad",
+    "words": [
+     "pad",
+     "landing pad",
+     "circle",
+     "stripes"
+    ],
+    "box": [
+     343,
+     593,
+     943,
+     879
+    ],
+    "on": "the floor, under the ship",
+    "carry": "fixed",
+    "says": "A round landing pad with yellow and black stripes around its edge.",
+    "existing": "ship"
+   },
+   {
+    "id": "book",
+    "words": [
+     "book",
+     "visitors book",
+     "open book",
+     "pages"
+    ],
+    "box": [
+     683,
+     307,
+     814,
+     365
+    ],
+    "on": "the wooden stand",
+    "carry": "fixed",
+    "says": "A big open book lying on a wooden stand.",
+    "existing": "book"
+   },
+   {
+    "id": "lectern",
+    "words": [
+     "stand",
+     "lectern",
+     "book stand",
+     "desk"
+    ],
+    "box": [
+     690,
+     330,
+     800,
+     479
+    ],
+    "on": "the floor, by the back wall",
+    "carry": "fixed",
+    "says": "A wooden stand for the book.",
+    "existing": "book"
+   },
+   {
+    "id": "crates",
+    "words": [
+     "crate",
+     "crates",
+     "box",
+     "boxes"
+    ],
+    "box": [
+     486,
+     326,
+     636,
+     486
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "big",
+    "says": "Two closed crates stacked on top of each other: a brown one on a green one.",
+    "existing": "crate"
+   },
+   {
+    "id": "hose",
+    "words": [
+     "hose",
+     "cable",
+     "coil",
+     "pipe"
+    ],
+    "box": [
+     400,
+     314,
+     464,
+     500
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A coiled black hose hangs on the left wall.",
+    "existing": null
+   },
+   {
+    "id": "stationDoor",
+    "words": [
+     "door",
+     "big door",
+     "station door"
+    ],
+    "box": [
+     820,
+     95,
+     1180,
+     430
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big double door in the back wall, with green lights on each side.",
+    "existing": "toEntry"
+   },
+   {
+    "id": "doorPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen",
+     "buttons"
+    ],
+    "box": [
+     1064,
+     243,
+     1121,
+     321
+    ],
+    "on": "the back door",
+    "carry": "fixed",
+    "says": "A small panel with a green screen and buttons on the door.",
+    "existing": null
+   },
+   {
+    "id": "switch",
+    "words": [
+     "switch",
+     "light switch",
+     "button"
+    ],
+    "box": [
+     1180,
+     250,
+     1225,
+     335
+    ],
+    "on": "the wall beside the station door",
+    "carry": "fixed",
+    "says": "A small switch with a green light on the wall.",
+    "existing": "switch"
+   },
+   {
+    "id": "cargoDoor",
+    "words": [
+     "door",
+     "cargo door",
+     "big door",
+     "striped door"
+    ],
+    "box": [
+     129,
+     236,
+     400,
+     843
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A heavy door with yellow and black stripes around it, shut.",
+    "existing": "cargo"
+   },
+   {
+    "id": "tempbox",
+    "words": [
+     "screen",
+     "panel",
+     "box",
+     "thermometer"
+    ],
+    "box": [
+     45,
+     620,
+     135,
+     740
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A small panel with a lit screen on the left wall.",
+    "existing": "tempbox"
+   },
+   {
+    "id": "wallPanel",
+    "words": [
+     "panel",
+     "screen",
+     "keypad"
+    ],
+    "box": [
+     1883,
+     629,
+     1936,
+     750
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A small panel with a lit screen on the right wall.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille"
+    ],
+    "box": [
+     1407,
+     86,
+     1471,
+     140
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A square air vent high on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "grates",
+    "words": [
+     "grate",
+     "grates",
+     "vent",
+     "vents",
+     "drain"
+    ],
+    "box": [
+     1354,
+     464,
+     1564,
+     864
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Three slatted metal grates in the floor.",
+    "existing": null
+   },
+   {
+    "id": "cables",
+    "words": [
+     "cable",
+     "cables",
+     "wire",
+     "wires"
+    ],
+    "box": [
+     57,
+     407,
+     1571,
+     1125
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Black cables run along the floor by the walls.",
+    "existing": null
+   },
+   {
+    "id": "ceilingLights",
+    "words": [
+     "light",
+     "lights",
+     "ceiling lights",
+     "strip lights"
+    ],
+    "box": [
+     614,
+     25,
+     1386,
+     50
+    ],
+    "on": "the ceiling",
+    "carry": "fixed",
+    "says": "Long strip lights on the ceiling.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Six round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     260
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Thick pipes run along the ceiling at both sides.",
+    "existing": null
+   }
+  ],
+  "entry": [
+   {
+    "id": "suit",
+    "words": [
+     "suit",
+     "space suit",
+     "spacesuit",
+     "helmet",
+     "astronaut"
+    ],
+    "box": [
+     622,
+     201,
+     743,
+     427
+    ],
+    "on": "a hook on the back wall",
+    "carry": "carry",
+    "says": "A white space suit with orange knee pads and a helmet, hanging from the middle hook.",
+    "existing": "suit"
+   },
+   {
+    "id": "hooks",
+    "words": [
+     "hook",
+     "hooks",
+     "coat hooks",
+     "rack",
+     "peg",
+     "pegs"
+    ],
+    "box": [
+     554,
+     186,
+     793,
+     231
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A row of five hooks on the wall. Only the middle one has something on it.",
+    "existing": "suit"
+   },
+   {
+    "id": "benchLeft",
+    "words": [
+     "bench",
+     "seat",
+     "wooden bench"
+    ],
+    "box": [
+     405,
+     410,
+     550,
+     565
+    ],
+    "on": "the floor, by the left wall",
+    "carry": "fixed",
+    "says": "A wooden bench on metal legs by the left wall.",
+    "existing": "bench"
+   },
+   {
+    "id": "benchRight",
+    "words": [
+     "bench",
+     "seat",
+     "wooden bench"
+    ],
+    "box": [
+     1211,
+     379,
+     1450,
+     464
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "A long wooden bench on metal legs against the back wall.",
+    "existing": "bench2"
+   },
+   {
+    "id": "leftFrame",
+    "words": [
+     "frame",
+     "picture",
+     "photo",
+     "photograph"
+    ],
+    "box": [
+     393,
+     243,
+     454,
+     393
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A picture frame on the left wall with a plain cream board in it.",
+    "existing": "leftFrame"
+   },
+   {
+    "id": "rightFrame",
+    "words": [
+     "frame",
+     "picture",
+     "photo"
+    ],
+    "box": [
+     1540,
+     271,
+     1611,
+     407
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A picture frame on the right wall with a plain cream board in it.",
+    "existing": "rightFrame"
+   },
+   {
+    "id": "screen",
+    "words": [
+     "screen",
+     "big screen",
+     "board",
+     "monitor"
+    ],
+    "box": [
+     1240,
+     183,
+     1436,
+     317
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big dark screen on the back wall.",
+    "existing": "dutyBoard"
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "big door",
+     "striped door"
+    ],
+    "box": [
+     829,
+     107,
+     1171,
+     429
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big double door with yellow and black stripes around it, shut.",
+    "existing": "toCommon"
+   },
+   {
+    "id": "doorPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen",
+     "buttons"
+    ],
+    "box": [
+     1064,
+     243,
+     1121,
+     321
+    ],
+    "on": "the back door",
+    "carry": "fixed",
+    "says": "A small panel with a green screen and buttons on the back door.",
+    "existing": null
+   },
+   {
+    "id": "lightSwitch",
+    "words": [
+     "switch",
+     "light switch",
+     "button"
+    ],
+    "box": [
+     1189,
+     254,
+     1217,
+     303
+    ],
+    "on": "the wall beside the back door",
+    "carry": "fixed",
+    "says": "A small switch with a green light on the wall.",
+    "existing": null
+   },
+   {
+    "id": "socket",
+    "words": [
+     "socket",
+     "plug",
+     "cable"
+    ],
+    "box": [
+     579,
+     389,
+     600,
+     407
+    ],
+    "on": "the wall under the hooks",
+    "carry": "fixed",
+    "says": "A wall socket with a black cable plugged in.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille"
+    ],
+    "box": [
+     1407,
+     86,
+     1471,
+     140
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A square air vent high on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "grates",
+    "words": [
+     "grate",
+     "grates",
+     "vent",
+     "vents",
+     "drain"
+    ],
+    "box": [
+     429,
+     464,
+     1564,
+     864
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Five slatted metal grates in the floor.",
+    "existing": null
+   },
+   {
+    "id": "wallPanels",
+    "words": [
+     "panel",
+     "panels",
+     "screen",
+     "screens",
+     "keypad"
+    ],
+    "box": [
+     54,
+     629,
+     1936,
+     750
+    ],
+    "on": "the walls by both side doorways",
+    "carry": "fixed",
+    "says": "A small panel with a screen beside each side doorway.",
+    "existing": null
+   },
+   {
+    "id": "cables",
+    "words": [
+     "cable",
+     "cables",
+     "wire",
+     "wires"
+    ],
+    "box": [
+     100,
+     400,
+     1950,
+     950
+    ],
+    "on": "the floor and walls",
+    "carry": "fixed",
+    "says": "Black cables run from the wall panels down to the floor.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Six round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     260
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Thick pipes run along the ceiling at both sides.",
+    "existing": null
+   }
+  ],
+  "hangar": [
+   {
+    "id": "stardust",
+    "words": [
+     "ship",
+     "spaceship",
+     "rocket",
+     "stardust",
+     "big ship",
+     "cockpit",
+     "wings"
+    ],
+    "box": [
+     1036,
+     350,
+     1650,
+     800
+    ],
+    "on": "the floor, right of the middle",
+    "carry": "fixed",
+    "says": "A big white and blue ship with round windows, a glass cockpit and a tall tail fin.",
+    "existing": "stardust"
+   },
+   {
+    "id": "tanks",
+    "words": [
+     "tank",
+     "tanks",
+     "fuel tanks",
+     "gauges",
+     "dials"
+    ],
+    "box": [
+     1021,
+     250,
+     1400,
+     479
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "Three round grey tanks in a row, joined by pipes, each with a gauge on its front.",
+    "existing": "tanks"
+   },
+   {
+    "id": "hoses",
+    "words": [
+     "hose",
+     "hoses",
+     "pipe",
+     "pipes",
+     "fuel hose"
+    ],
+    "box": [
+     907,
+     407,
+     1086,
+     543
+    ],
+    "on": "the floor, from the tanks to the ship",
+    "carry": "fixed",
+    "says": "Two grey hoses run from the tanks along the floor towards the ship.",
+    "existing": "tanks"
+   },
+   {
+    "id": "console",
+    "words": [
+     "console",
+     "controls",
+     "desk",
+     "buttons",
+     "levers",
+     "screen"
+    ],
+    "box": [
+     469,
+     464,
+     629,
+     607
+    ],
+    "on": "the floor, by the left wall",
+    "carry": "fixed",
+    "says": "A small control desk with two little screens, buttons and two levers.",
+    "existing": "console"
+   },
+   {
+    "id": "logscreen",
+    "words": [
+     "screen",
+     "monitor",
+     "post",
+     "log"
+    ],
+    "box": [
+     379,
+     321,
+     500,
+     593
+    ],
+    "on": "a post beside the control desk",
+    "carry": "fixed",
+    "says": "A dark screen on a tall post beside the control desk.",
+    "existing": "logscreen"
+   },
+   {
+    "id": "bay",
+    "words": [
+     "bay",
+     "parking bay",
+     "lines",
+     "empty bay",
+     "space"
+    ],
+    "box": [
+     250,
+     629,
+     750,
+     829
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "An empty parking space marked with white lines on the floor.",
+    "existing": "bay"
+   },
+   {
+    "id": "chocks",
+    "words": [
+     "block",
+     "blocks",
+     "wheel block",
+     "wheel blocks",
+     "chocks",
+     "chock"
+    ],
+    "box": [
+     331,
+     636,
+     457,
+     800
+    ],
+    "on": "the floor, inside the empty bay",
+    "carry": "big",
+    "says": "Two yellow and black wheel blocks on the floor of the empty bay.",
+    "existing": "wheelBlock"
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "back door"
+    ],
+    "box": [
+     607,
+     186,
+     871,
+     429
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A grey double door in the back wall, shut.",
+    "existing": "toFuel"
+   },
+   {
+    "id": "wallScreen",
+    "words": [
+     "screen",
+     "wall screen",
+     "monitor"
+    ],
+    "box": [
+     897,
+     221,
+     1000,
+     289
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A small dark screen on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "switch",
+    "words": [
+     "switch",
+     "light switch",
+     "button"
+    ],
+    "box": [
+     870,
+     295,
+     910,
+     350
+    ],
+    "on": "the wall beside the back door",
+    "carry": "fixed",
+    "says": "A small switch with a green light on the wall.",
+    "existing": "switch"
+   },
+   {
+    "id": "spacedoors",
+    "words": [
+     "door",
+     "doors",
+     "space doors",
+     "big doors",
+     "striped door"
+    ],
+    "box": [
+     1605,
+     150,
+     1920,
+     865
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "Huge doors with yellow and black stripes around them, shut.",
+    "existing": "spacedoors"
+   },
+   {
+    "id": "floorHatch",
+    "words": [
+     "hatch",
+     "grate",
+     "grille",
+     "vent",
+     "drain"
+    ],
+    "box": [
+     1460,
+     800,
+     1590,
+     880
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A slatted metal grate in the floor.",
+    "existing": "floorHatch"
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille"
+    ],
+    "box": [
+     1407,
+     86,
+     1471,
+     140
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A square air vent high on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "wallPanels",
+    "words": [
+     "panel",
+     "panels",
+     "screen",
+     "screens",
+     "keypad"
+    ],
+    "box": [
+     54,
+     629,
+     1964,
+     757
+    ],
+    "on": "the side walls",
+    "carry": "fixed",
+    "says": "A small panel with a lit screen on each side wall.",
+    "existing": null
+   },
+   {
+    "id": "skylights",
+    "words": [
+     "skylight",
+     "skylights",
+     "roof",
+     "light",
+     "lights",
+     "windows"
+    ],
+    "box": [
+     529,
+     0,
+     1500,
+     79
+    ],
+    "on": "the roof",
+    "carry": "fixed",
+    "says": "Bright light shines down through slits in the roof.",
+    "existing": null
+   },
+   {
+    "id": "cables",
+    "words": [
+     "cable",
+     "cables",
+     "wire",
+     "wires"
+    ],
+    "box": [
+     57,
+     600,
+     1950,
+     1125
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Black cables run down the walls and along the floor.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Six round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     260
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Thick pipes run along the ceiling at both sides.",
+    "existing": null
+   }
+  ],
+  "observatory": [
+   {
+    "id": "dome",
+    "words": [
+     "dome",
+     "glass",
+     "window",
+     "windows",
+     "roof",
+     "sky",
+     "stars"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     310
+    ],
+    "on": "above",
+    "carry": "fixed",
+    "says": "A glass dome full of stars, held by curved metal ribs.",
+    "existing": "dome"
+   },
+   {
+    "id": "telescope",
+    "words": [
+     "telescope"
+    ],
+    "box": [
+     793,
+     229,
+     1164,
+     714
+    ],
+    "on": "the round platform",
+    "carry": "fixed",
+    "says": "A big brass telescope on a stand, pointing up at the dome.",
+    "existing": "telescope"
+   },
+   {
+    "id": "eyepiece",
+    "words": [
+     "eyepiece",
+     "lens",
+     "end"
+    ],
+    "box": [
+     793,
+     443,
+     857,
+     529
+    ],
+    "on": "the telescope",
+    "carry": "fixed",
+    "says": "The small end of the telescope, where you look in.",
+    "existing": "telescope"
+   },
+   {
+    "id": "gear",
+    "words": [
+     "gear",
+     "cog",
+     "wheel",
+     "handle"
+    ],
+    "box": [
+     1007,
+     429,
+     1086,
+     507
+    ],
+    "on": "the telescope",
+    "carry": "fixed",
+    "says": "A brass gear wheel on the side of the telescope.",
+    "existing": "telescope"
+   },
+   {
+    "id": "platform",
+    "words": [
+     "platform",
+     "stage",
+     "base"
+    ],
+    "box": [
+     714,
+     621,
+     1286,
+     893
+    ],
+    "on": "the middle of the floor",
+    "carry": "fixed",
+    "says": "A round raised platform with a brass rim, under the telescope.",
+    "existing": null
+   },
+   {
+    "id": "stairs",
+    "words": [
+     "stairs",
+     "steps",
+     "ladder"
+    ],
+    "box": [
+     671,
+     736,
+     893,
+     943
+    ],
+    "on": "the front of the platform",
+    "carry": "fixed",
+    "says": "A short metal stair up to the platform.",
+    "existing": null
+   },
+   {
+    "id": "nest",
+    "words": [
+     "nest",
+     "blankets",
+     "blanket",
+     "quilt",
+     "bed",
+     "pillows",
+     "pillow",
+     "cushions"
+    ],
+    "box": [
+     1221,
+     550,
+     1514,
+     700
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "big",
+    "says": "A heap of colourful blankets and three pillows on the floor: a bed someone made.",
+    "existing": "chief"
+   },
+   {
+    "id": "pillows",
+    "words": [
+     "pillow",
+     "pillows",
+     "cushion",
+     "cushions"
+    ],
+    "box": [
+     1336,
+     550,
+     1500,
+     614
+    ],
+    "on": "the blankets",
+    "carry": "carry",
+    "says": "Three pillows at the back of the heap of blankets.",
+    "existing": null
+   },
+   {
+    "id": "starscreen",
+    "words": [
+     "screen",
+     "board",
+     "blackboard",
+     "wall screen"
+    ],
+    "box": [
+     186,
+     407,
+     364,
+     586
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A dark screen in a brown frame on the wall.",
+    "existing": "starscreen"
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grate",
+     "grille",
+     "drain",
+     "round grate"
+    ],
+    "box": [
+     320,
+     850,
+     580,
+     990
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A big round grate in the floor.",
+    "existing": "vent"
+   },
+   {
+    "id": "floorGrates",
+    "words": [
+     "grate",
+     "grates",
+     "vent",
+     "vents"
+    ],
+    "box": [
+     471,
+     614,
+     1457,
+     921
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Four small slatted grates in the floor around the platform.",
+    "existing": null
+   },
+   {
+    "id": "wallBoxes",
+    "words": [
+     "box",
+     "boxes",
+     "panel",
+     "switch"
+    ],
+    "box": [
+     654,
+     450,
+     1314,
+     511
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "Two small grey boxes on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "sealed door",
+     "striped door"
+    ],
+    "box": [
+     1630,
+     375,
+     1845,
+     795
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A heavy door with yellow and black stripes around it, shut.",
+    "existing": "toListening"
+   },
+   {
+    "id": "keypads",
+    "words": [
+     "keypad",
+     "keypads",
+     "panel",
+     "buttons",
+     "screen"
+    ],
+    "box": [
+     1597,
+     507,
+     1886,
+     586
+    ],
+    "on": "the wall on each side of the door",
+    "carry": "fixed",
+    "says": "A small panel with a green screen on each side of the door.",
+    "existing": null
+   },
+   {
+    "id": "wallVent",
+    "words": [
+     "vent",
+     "grille"
+    ],
+    "box": [
+     1593,
+     321,
+     1643,
+     374
+    ],
+    "on": "the right wall, high up",
+    "carry": "fixed",
+    "says": "A small square air vent above the door.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     90,
+     340,
+     1915,
+     425
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Six round caged lamps around the walls.",
+    "existing": null
+   },
+   {
+    "id": "lightStrips",
+    "words": [
+     "light",
+     "lights",
+     "strip",
+     "strips"
+    ],
+    "box": [
+     0,
+     170,
+     2000,
+     700
+    ],
+    "on": "the walls and the dome",
+    "carry": "fixed",
+    "says": "Glowing blue light strips around the walls and up the dome.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     1700,
+     270,
+     2000,
+     330
+    ],
+    "on": "the right wall, high up",
+    "carry": "fixed",
+    "says": "Copper pipes along the top of the right wall.",
+    "existing": null
+   }
+  ],
+  "listening": [
+   {
+    "id": "dish",
+    "words": [
+     "dish",
+     "window",
+     "porthole",
+     "round window",
+     "glass"
+    ],
+    "box": [
+     826,
+     31,
+     1171,
+     371
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A huge round window in the back wall, with something dark behind the glass.",
+    "existing": "dish"
+   },
+   {
+    "id": "board",
+    "words": [
+     "board",
+     "notice board",
+     "cork board",
+     "papers",
+     "notes",
+     "printout"
+    ],
+    "box": [
+     500,
+     179,
+     700,
+     350
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A cork board with about seven papers pinned to it.",
+    "existing": "printout"
+   },
+   {
+    "id": "desk",
+    "words": [
+     "desk",
+     "table"
+    ],
+    "box": [
+     847,
+     450,
+     1150,
+     557
+    ],
+    "on": "the floor, under the round window",
+    "carry": "fixed",
+    "says": "A grey desk with a cupboard at each end.",
+    "existing": "desk"
+   },
+   {
+    "id": "radio",
+    "words": [
+     "radio",
+     "machine",
+     "set",
+     "dials",
+     "buttons",
+     "switches"
+    ],
+    "box": [
+     864,
+     364,
+     1143,
+     450
+    ],
+    "on": "the desk",
+    "carry": "fixed",
+    "says": "A radio set on the desk, with dials, buttons and switches.",
+    "existing": "radio"
+   },
+   {
+    "id": "speaker",
+    "words": [
+     "speaker",
+     "grille"
+    ],
+    "box": [
+     1054,
+     357,
+     1143,
+     436
+    ],
+    "on": "the radio",
+    "carry": "fixed",
+    "says": "A round speaker grille on the right of the radio.",
+    "existing": "radio"
+   },
+   {
+    "id": "deskDrawers",
+    "words": [
+     "drawer",
+     "drawers",
+     "cupboard",
+     "cupboards"
+    ],
+    "box": [
+     854,
+     486,
+     1143,
+     557
+    ],
+    "on": "the desk",
+    "carry": "fixed",
+    "says": "A small cupboard at each end of the desk, shut.",
+    "existing": "desk"
+   },
+   {
+    "id": "chair",
+    "words": [
+     "chair",
+     "seat",
+     "office chair"
+    ],
+    "box": [
+     950,
+     457,
+     1043,
+     593
+    ],
+    "on": "the floor, at the desk",
+    "carry": "big",
+    "says": "A grey office chair on wheels, pushed under the desk.",
+    "existing": "desk"
+   },
+   {
+    "id": "underDesk",
+    "words": [
+     "under the desk"
+    ],
+    "box": [
+     930,
+     490,
+     1080,
+     560
+    ],
+    "on": "the floor",
+    "carry": "gap",
+    "says": "The dark space under the desk.",
+    "existing": "underDesk"
+   },
+   {
+    "id": "hatch",
+    "words": [
+     "hatch",
+     "hole",
+     "trapdoor",
+     "ladder"
+    ],
+    "box": [
+     621,
+     800,
+     883,
+     950
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A round hatch in the floor, open, with a ladder going down.",
+    "existing": "hatch"
+   },
+   {
+    "id": "hatchLid",
+    "words": [
+     "lid",
+     "hatch lid",
+     "wheel"
+    ],
+    "box": [
+     529,
+     671,
+     650,
+     864
+    ],
+    "on": "beside the hatch",
+    "carry": "fixed",
+    "says": "The hatch lid, standing open, with a wheel on it.",
+    "existing": "hatch"
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "sealed door",
+     "striped door"
+    ],
+    "box": [
+     129,
+     236,
+     400,
+     843
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A heavy door with yellow and black stripes around it, shut.",
+    "existing": "toObservatory"
+   },
+   {
+    "id": "wallPanels",
+    "words": [
+     "panel",
+     "panels",
+     "screen",
+     "screens",
+     "keypad"
+    ],
+    "box": [
+     54,
+     629,
+     1936,
+     750
+    ],
+    "on": "the walls by both doorways",
+    "carry": "fixed",
+    "says": "A small panel with a screen beside each doorway.",
+    "existing": null
+   },
+   {
+    "id": "wallBoxes",
+    "words": [
+     "box",
+     "boxes",
+     "switch",
+     "switches"
+    ],
+    "box": [
+     780,
+     135,
+     1320,
+     345
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "Small boxes with lights on the back wall, with cables.",
+    "existing": null
+   },
+   {
+    "id": "grates",
+    "words": [
+     "grate",
+     "grates",
+     "vent",
+     "vents",
+     "drain"
+    ],
+    "box": [
+     571,
+     571,
+     1564,
+     864
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Three slatted metal grates in the floor.",
+    "existing": null
+   },
+   {
+    "id": "wallVents",
+    "words": [
+     "vent",
+     "vents",
+     "grille"
+    ],
+    "box": [
+     580,
+     150,
+     1520,
+     450
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Slatted vents low on the back wall and high on the right wall.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     250
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Pipes run along the ceiling and the tops of the walls.",
+    "existing": "pipes"
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     150,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Four round caged lamps on the walls.",
+    "existing": null
+   }
+  ],
+  "control": [
+   {
+    "id": "mcScreen",
+    "words": [
+     "screen",
+     "big screen",
+     "window",
+     "monitor"
+    ],
+    "box": [
+     493,
+     86,
+     907,
+     364
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A very big dark screen on the back wall.",
+    "existing": "mcScreen"
+   },
+   {
+    "id": "computer",
+    "words": [
+     "computer",
+     "column",
+     "machine",
+     "tower",
+     "lights"
+    ],
+    "box": [
+     857,
+     0,
+     1129,
+     700
+    ],
+    "on": "the middle of the room, floor to ceiling",
+    "carry": "fixed",
+    "says": "A tall round column of machinery from floor to ceiling, with small coloured lights.",
+    "existing": "computer"
+   },
+   {
+    "id": "console",
+    "words": [
+     "console",
+     "desk",
+     "controls",
+     "control desk",
+     "buttons",
+     "switches",
+     "levers"
+    ],
+    "box": [
+     964,
+     521,
+     1336,
+     786
+    ],
+    "on": "the floor, in front of the column",
+    "carry": "fixed",
+    "says": "A curved control desk with three small screens, buttons, switches and two levers.",
+    "existing": "drawer"
+   },
+   {
+    "id": "consoleScreens",
+    "words": [
+     "screen",
+     "screens",
+     "monitor",
+     "monitors"
+    ],
+    "box": [
+     1100,
+     543,
+     1286,
+     643
+    ],
+    "on": "the control desk",
+    "carry": "fixed",
+    "says": "Three small screens on the control desk.",
+    "existing": "drawer"
+   },
+   {
+    "id": "keyboard",
+    "words": [
+     "keyboard",
+     "keys"
+    ],
+    "box": [
+     1129,
+     650,
+     1229,
+     693
+    ],
+    "on": "the control desk",
+    "carry": "fixed",
+    "says": "A keyboard on the control desk.",
+    "existing": "drawer"
+   },
+   {
+    "id": "chairs",
+    "words": [
+     "chair",
+     "chairs",
+     "seat",
+     "seats",
+     "office chair"
+    ],
+    "box": [
+     1050,
+     607,
+     1386,
+     871
+    ],
+    "on": "the floor, at the control desk",
+    "carry": "big",
+    "says": "Three grey office chairs on wheels at the control desk.",
+    "existing": null
+   },
+   {
+    "id": "greenBox",
+    "words": [
+     "box",
+     "case",
+     "green box",
+     "toolbox",
+     "crate"
+    ],
+    "box": [
+     561,
+     364,
+     693,
+     471
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "big",
+    "says": "A green metal case on the floor, with a small screen and buttons on its front.",
+    "existing": null
+   },
+   {
+    "id": "wallChart",
+    "words": [
+     "chart",
+     "frame",
+     "board",
+     "picture"
+    ],
+    "box": [
+     1314,
+     186,
+     1500,
+     343
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big frame on the wall with a blank cream sheet in it.",
+    "existing": "wallChart"
+   },
+   {
+    "id": "wallBox",
+    "words": [
+     "box",
+     "panel",
+     "screen",
+     "switch"
+    ],
+    "box": [
+     1200,
+     229,
+     1247,
+     293
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A small box on the wall with a little screen and two buttons.",
+    "existing": null
+   },
+   {
+    "id": "thermo",
+    "words": [
+     "thermometer"
+    ],
+    "box": [
+     1874,
+     590,
+     1926,
+     737
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A thermometer on the right wall.",
+    "existing": "thermo"
+   },
+   {
+    "id": "sign",
+    "words": [
+     "sign",
+     "plaque",
+     "plate",
+     "label"
+    ],
+    "box": [
+     1923,
+     640,
+     1975,
+     760
+    ],
+    "on": "the right wall, beside the thermometer",
+    "carry": "fixed",
+    "says": "A small blank sign beside the thermometer.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille"
+    ],
+    "box": [
+     1457,
+     97,
+     1514,
+     150
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A square air vent high on the wall.",
+    "existing": null
+   },
+   {
+    "id": "grates",
+    "words": [
+     "grate",
+     "grates",
+     "vent",
+     "vents",
+     "drain"
+    ],
+    "box": [
+     571,
+     571,
+     1564,
+     864
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Three slatted metal grates in the floor.",
+    "existing": null
+   },
+   {
+    "id": "cables",
+    "words": [
+     "cable",
+     "cables",
+     "wire",
+     "wires"
+    ],
+    "box": [
+     129,
+     400,
+     1343,
+     943
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Thick black cables lie on the floor by the walls.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     74,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Five round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "lightStrips",
+    "words": [
+     "light",
+     "lights",
+     "strip lights"
+    ],
+    "box": [
+     440,
+     30,
+     1560,
+     330
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "Long blue strip lights along the back wall.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     260
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Pipes run along the ceiling at both sides.",
+    "existing": null
+   }
+  ],
+  "power": [
+   {
+    "id": "board",
+    "words": [
+     "board",
+     "power board",
+     "panel",
+     "switches",
+     "switch",
+     "levers",
+     "lights",
+     "buttons"
+    ],
+    "box": [
+     589,
+     121,
+     1407,
+     429
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A huge wall of switches, levers, little lights and gauges.",
+    "existing": "board"
+   },
+   {
+    "id": "gauges",
+    "words": [
+     "gauge",
+     "gauges",
+     "dial",
+     "dials",
+     "meter",
+     "meters"
+    ],
+    "box": [
+     980,
+     150,
+     1400,
+     210
+    ],
+    "on": "the power board",
+    "carry": "fixed",
+    "says": "Round gauges with needles across the top of the board.",
+    "existing": "board"
+   },
+   {
+    "id": "lever",
+    "words": [
+     "lever",
+     "big lever",
+     "handle"
+    ],
+    "box": [
+     1290,
+     240,
+     1400,
+     380
+    ],
+    "on": "the right end of the board",
+    "carry": "fixed",
+    "says": "A big lever on the right end of the board.",
+    "existing": "lever"
+   },
+   {
+    "id": "generator",
+    "words": [
+     "generator",
+     "machine",
+     "motor",
+     "crank"
+    ],
+    "box": [
+     1329,
+     429,
+     1529,
+     757
+    ],
+    "on": "the floor, on a stand",
+    "carry": "fixed",
+    "says": "A round copper machine on a stand, with a crank handle on its side.",
+    "existing": "generator"
+   },
+   {
+    "id": "crank",
+    "words": [
+     "crank",
+     "handle"
+    ],
+    "box": [
+     1455,
+     420,
+     1540,
+     495
+    ],
+    "on": "the generator",
+    "carry": "fixed",
+    "says": "A crank handle sticking up from the machine.",
+    "existing": "generator"
+   },
+   {
+    "id": "coils",
+    "words": [
+     "coil",
+     "coils",
+     "copper",
+     "wire"
+    ],
+    "box": [
+     1664,
+     300,
+     1907,
+     586
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "Two tall copper coils on a frame against the right wall.",
+    "existing": "coils"
+   },
+   {
+    "id": "spool",
+    "words": [
+     "spool",
+     "drum",
+     "reel",
+     "coil"
+    ],
+    "box": [
+     1643,
+     557,
+     1800,
+     721
+    ],
+    "on": "the floor, by the right wall",
+    "carry": "fixed",
+    "says": "A big drum wound with copper wire.",
+    "existing": "coils"
+   },
+   {
+    "id": "cables",
+    "words": [
+     "cable",
+     "cables",
+     "wire",
+     "wires",
+     "copper"
+    ],
+    "box": [
+     80,
+     300,
+     1960,
+     1125
+    ],
+    "on": "the floor and walls",
+    "carry": "fixed",
+    "says": "Thick copper cables run along the floor and up the walls.",
+    "existing": "cable"
+   },
+   {
+    "id": "wallCoil",
+    "words": [
+     "cable",
+     "coil of cable",
+     "hanging cable"
+    ],
+    "box": [
+     407,
+     300,
+     457,
+     443
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A loop of cable hangs on the left wall.",
+    "existing": null
+   },
+   {
+    "id": "hatch",
+    "words": [
+     "hatch",
+     "hole",
+     "ladder",
+     "trapdoor"
+    ],
+    "box": [
+     371,
+     800,
+     779,
+     1064
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A square hole in the floor with yellow and black edges, and a ladder going down.",
+    "existing": "ladder"
+   },
+   {
+    "id": "wallPanels",
+    "words": [
+     "panel",
+     "panels",
+     "screen",
+     "screens",
+     "keypad"
+    ],
+    "box": [
+     54,
+     364,
+     1943,
+     750
+    ],
+    "on": "the walls by the doorway and on the right",
+    "carry": "fixed",
+    "says": "Small panels with screens on the side walls.",
+    "existing": null
+   },
+   {
+    "id": "sign",
+    "words": [
+     "sign",
+     "panel",
+     "light"
+    ],
+    "box": [
+     200,
+     236,
+     271,
+     293
+    ],
+    "on": "the left wall, above the doorway",
+    "carry": "fixed",
+    "says": "A small lit panel on the wall over the doorway, blank.",
+    "existing": null
+   },
+   {
+    "id": "grates",
+    "words": [
+     "grate",
+     "grates",
+     "vent",
+     "vents",
+     "drain"
+    ],
+    "box": [
+     571,
+     571,
+     1564,
+     864
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Two slatted metal grates in the floor.",
+    "existing": null
+   },
+   {
+    "id": "beams",
+    "words": [
+     "beam",
+     "beams",
+     "stripes",
+     "roof",
+     "ceiling"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     300
+    ],
+    "on": "the ceiling",
+    "carry": "fixed",
+    "says": "Metal beams across the ceiling, some with yellow and black stripes.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     250
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Copper pipes along the top of both side walls.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     130,
+     1615,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Three round caged lamps on the walls.",
+    "existing": null
+   }
+  ],
+  "greenhouse": [
+   {
+    "id": "window",
+    "words": [
+     "window",
+     "windows",
+     "glass",
+     "roof",
+     "cracks",
+     "stars",
+     "sky"
+    ],
+    "box": [
+     493,
+     0,
+     1500,
+     264
+    ],
+    "on": "the back wall and roof",
+    "carry": "fixed",
+    "says": "A big curved window full of stars. Several panes are cracked.",
+    "existing": "window"
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "round vent",
+     "grille",
+     "hole"
+    ],
+    "box": [
+     664,
+     29,
+     793,
+     114
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A round vent high on the wall, with dry vines hanging out of it.",
+    "existing": "vent"
+   },
+   {
+    "id": "vines",
+    "words": [
+     "vine",
+     "vines",
+     "leaves",
+     "plant",
+     "plants",
+     "creeper"
+    ],
+    "box": [
+     686,
+     86,
+     779,
+     229
+    ],
+    "on": "hanging from the vent",
+    "carry": "fixed",
+    "says": "A few thin vines with small leaves hang down from the vent.",
+    "existing": "vent"
+   },
+   {
+    "id": "bedBackLeft",
+    "words": [
+     "bed",
+     "plant bed",
+     "planter",
+     "box",
+     "soil",
+     "dirt",
+     "earth"
+    ],
+    "box": [
+     393,
+     354,
+     710,
+     550
+    ],
+    "on": "the floor, against the back-left wall",
+    "carry": "fixed",
+    "says": "An L-shaped metal plant bed full of brown soil.",
+    "existing": "bed1"
+   },
+   {
+    "id": "bedMiddle",
+    "words": [
+     "bed",
+     "plant bed",
+     "planter",
+     "box",
+     "soil",
+     "dirt",
+     "earth"
+    ],
+    "box": [
+     831,
+     350,
+     1171,
+     479
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "A long metal plant bed full of brown soil.",
+    "existing": "bed2"
+   },
+   {
+    "id": "bedBackRight",
+    "words": [
+     "bed",
+     "plant bed",
+     "planter",
+     "box",
+     "soil",
+     "dirt",
+     "earth"
+    ],
+    "box": [
+     1293,
+     354,
+     1597,
+     557
+    ],
+    "on": "the floor, against the back-right wall",
+    "carry": "fixed",
+    "says": "An L-shaped metal plant bed full of brown soil.",
+    "existing": "bed3"
+   },
+   {
+    "id": "bedFront",
+    "words": [
+     "bed",
+     "plant bed",
+     "planter",
+     "box",
+     "soil",
+     "dirt",
+     "earth",
+     "empty bed"
+    ],
+    "box": [
+     186,
+     521,
+     471,
+     829
+    ],
+    "on": "the floor, against the left wall",
+    "carry": "fixed",
+    "says": "A long metal plant bed full of brown soil, nearest the front.",
+    "existing": "emptyBed"
+   },
+   {
+    "id": "waterPipes",
+    "words": [
+     "pipe",
+     "pipes",
+     "water pipe",
+     "nozzle",
+     "sprinkler"
+    ],
+    "box": [
+     800,
+     243,
+     1064,
+     443
+    ],
+    "on": "the back wall, over the middle bed",
+    "carry": "fixed",
+    "says": "Two thin pipes bend down from the wall over the middle bed.",
+    "existing": null
+   },
+   {
+    "id": "thermo",
+    "words": [
+     "thermometer"
+    ],
+    "box": [
+     219,
+     418,
+     277,
+     558
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A thermometer in a small box on the left wall.",
+    "existing": "thermo"
+   },
+   {
+    "id": "sign",
+    "words": [
+     "sign",
+     "plaque",
+     "plate",
+     "label"
+    ],
+    "box": [
+     274,
+     350,
+     350,
+     471
+    ],
+    "on": "the left wall, beside the thermometer",
+    "carry": "fixed",
+    "says": "A small blank sign beside the thermometer.",
+    "existing": null
+   },
+   {
+    "id": "keypad",
+    "words": [
+     "keypad",
+     "panel",
+     "screen"
+    ],
+    "box": [
+     1583,
+     350,
+     1604,
+     414
+    ],
+    "on": "the wall beside the right-hand door",
+    "carry": "fixed",
+    "says": "A small panel with a green screen beside the doorway.",
+    "existing": null
+   },
+   {
+    "id": "floor",
+    "words": [
+     "floor",
+     "grating",
+     "grate",
+     "grates",
+     "mesh"
+    ],
+    "box": [
+     150,
+     450,
+     1850,
+     1125
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "The whole floor is metal grating in square panels.",
+    "existing": null
+   },
+   {
+    "id": "leftPipe",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     121,
+     271,
+     193,
+     857
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A pipe runs down the left wall to the floor.",
+    "existing": null
+   },
+   {
+    "id": "arches",
+    "words": [
+     "arch",
+     "arches",
+     "lights",
+     "light",
+     "ribs"
+    ],
+    "box": [
+     60,
+     0,
+     1940,
+     300
+    ],
+    "on": "the roof",
+    "carry": "fixed",
+    "says": "Glowing arches of light curve over the room.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     130,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Four round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "growLight",
+    "words": [
+     "grow light",
+     "grow-light",
+     "lamp",
+     "light",
+     "plant light"
+    ],
+    "box": [
+     500,
+     236,
+     790,
+     336
+    ],
+    "on": "two arms from the back wall, over the back-left bed",
+    "carry": "fixed",
+    "says": "A long lamp on two arms over the back-left plant bed (drawn by the game; it glows pink when on).",
+    "existing": "growLight"
+   },
+   {
+    "id": "growTimer",
+    "words": [
+     "timer",
+     "box",
+     "clock",
+     "knob",
+     "dial"
+    ],
+    "box": [
+     452,
+     300,
+     500,
+     372
+    ],
+    "on": "the back wall, left of the bed",
+    "carry": "fixed",
+    "says": "A small grey box with a dark screen and a red knob (drawn by the game).",
+    "existing": "growTimer"
+   }
+  ],
+  "living": [
+   {
+    "id": "bunkLeftTop",
+    "words": [
+     "top bunk",
+     "bunk",
+     "bed",
+     "upper bunk",
+     "messy bunk"
+    ],
+    "box": [
+     400,
+     200,
+     657,
+     380
+    ],
+    "on": "the left bunk frame",
+    "carry": "fixed",
+    "says": "The top bunk on the left. Its blanket is crumpled and hangs over the side.",
+    "existing": "ravisBunk"
+   },
+   {
+    "id": "bunkLeftBottom",
+    "words": [
+     "bottom bunk",
+     "bunk",
+     "bed",
+     "lower bunk"
+    ],
+    "box": [
+     400,
+     380,
+     657,
+     586
+    ],
+    "on": "the left bunk frame",
+    "carry": "fixed",
+    "says": "The bottom bunk on the left. Its blanket is crumpled.",
+    "existing": "bunks"
+   },
+   {
+    "id": "bunkRightTop",
+    "words": [
+     "top bunk",
+     "bunk",
+     "bed",
+     "upper bunk"
+    ],
+    "box": [
+     1330,
+     200,
+     1600,
+     380
+    ],
+    "on": "the right bunk frame",
+    "carry": "fixed",
+    "says": "The top bunk on the right. Its blanket is crumpled.",
+    "existing": "neatBunk"
+   },
+   {
+    "id": "bunkRightBottom",
+    "words": [
+     "bottom bunk",
+     "bunk",
+     "bed",
+     "neat bunk",
+     "made bed"
+    ],
+    "box": [
+     1330,
+     380,
+     1600,
+     586
+    ],
+    "on": "the right bunk frame",
+    "carry": "fixed",
+    "says": "The bottom bunk on the right. Its sheet is pulled straight and folded back: it is made.",
+    "existing": "neatBunk"
+   },
+   {
+    "id": "pillowLeftTop",
+    "words": [
+     "pillow",
+     "pillows"
+    ],
+    "box": [
+     518,
+     218,
+     624,
+     265
+    ],
+    "on": "the left top bunk",
+    "carry": "carry",
+    "says": "A white pillow on the left top bunk.",
+    "existing": null
+   },
+   {
+    "id": "pillowLeftBottom",
+    "words": [
+     "pillow",
+     "pillows"
+    ],
+    "box": [
+     525,
+     378,
+     632,
+     422
+    ],
+    "on": "the left bottom bunk",
+    "carry": "carry",
+    "says": "A white pillow on the left bottom bunk.",
+    "existing": null
+   },
+   {
+    "id": "pillowRightTop",
+    "words": [
+     "pillow",
+     "pillows"
+    ],
+    "box": [
+     1365,
+     218,
+     1474,
+     267
+    ],
+    "on": "the right top bunk",
+    "carry": "carry",
+    "says": "A white pillow on the right top bunk.",
+    "existing": null
+   },
+   {
+    "id": "pillowRightBottom",
+    "words": [
+     "pillow",
+     "pillows"
+    ],
+    "box": [
+     1358,
+     378,
+     1467,
+     420
+    ],
+    "on": "the right bottom bunk",
+    "carry": "carry",
+    "says": "A white pillow on the right bottom bunk.",
+    "existing": null
+   },
+   {
+    "id": "blankets",
+    "words": [
+     "blanket",
+     "blankets",
+     "sheet",
+     "sheets",
+     "covers",
+     "duvet",
+     "mattress",
+     "mattresses"
+    ],
+    "box": [
+     410,
+     250,
+     1595,
+     545
+    ],
+    "on": "the four bunks",
+    "carry": "carry",
+    "says": "Grey blankets on each bunk. Three are crumpled; the bottom right one is smooth.",
+    "existing": null
+   },
+   {
+    "id": "underBunk",
+    "words": [
+     "under the bunk",
+     "under the bed"
+    ],
+    "box": [
+     400,
+     470,
+     610,
+     590
+    ],
+    "on": "the floor",
+    "carry": "gap",
+    "says": "The space under the left bottom bunk.",
+    "existing": "underBunk"
+   },
+   {
+    "id": "shelvesLeft",
+    "words": [
+     "shelf",
+     "shelves",
+     "ledge"
+    ],
+    "box": [
+     410,
+     222,
+     482,
+     462
+    ],
+    "on": "the left wall, by the bunks",
+    "carry": "fixed",
+    "says": "Two small wooden shelves on the wall, one by each left bunk. Both are empty.",
+    "existing": null
+   },
+   {
+    "id": "shelvesRight",
+    "words": [
+     "shelf",
+     "shelves",
+     "ledge"
+    ],
+    "box": [
+     1513,
+     220,
+     1590,
+     464
+    ],
+    "on": "the right wall, by the bunks",
+    "carry": "fixed",
+    "says": "Two small wooden shelves on the wall, one by each right bunk. Both are empty.",
+    "existing": null
+   },
+   {
+    "id": "slippersLeft",
+    "words": [
+     "slippers",
+     "slipper",
+     "shoes",
+     "shoe"
+    ],
+    "box": [
+     625,
+     488,
+     690,
+     533
+    ],
+    "on": "the floor, by the left bunks",
+    "carry": "carry",
+    "says": "A pair of pale grey slippers on the floor.",
+    "existing": null
+   },
+   {
+    "id": "slippersRight",
+    "words": [
+     "slippers",
+     "slipper",
+     "shoes",
+     "shoe"
+    ],
+    "box": [
+     1300,
+     488,
+     1367,
+     534
+    ],
+    "on": "the floor, by the right bunks",
+    "carry": "carry",
+    "says": "Another pair of pale grey slippers on the floor.",
+    "existing": null
+   },
+   {
+    "id": "lockers",
+    "words": [
+     "locker",
+     "lockers",
+     "cupboards"
+    ],
+    "box": [
+     679,
+     179,
+     986,
+     457
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "Four tall grey lockers in a row, each with a small blank name plate.",
+    "existing": "lockers"
+   },
+   {
+    "id": "chiefLocker",
+    "words": [
+     "locker",
+     "Nok's locker",
+     "third locker"
+    ],
+    "box": [
+     835,
+     200,
+     915,
+     450
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "The third locker has a gold padlock on it.",
+    "existing": "chiefLocker"
+   },
+   {
+    "id": "padlock",
+    "words": [
+     "padlock",
+     "lock"
+    ],
+    "box": [
+     838,
+     318,
+     864,
+     360
+    ],
+    "on": "the third locker",
+    "carry": "fixed",
+    "says": "A gold padlock on the third locker.",
+    "existing": null
+   },
+   {
+    "id": "namePlates",
+    "words": [
+     "name plate",
+     "name plates",
+     "names",
+     "labels"
+    ],
+    "box": [
+     695,
+     250,
+     975,
+     282
+    ],
+    "on": "the locker doors",
+    "carry": "fixed",
+    "says": "A small name plate on each locker. The picture shows no writing on them.",
+    "existing": null
+   },
+   {
+    "id": "ladder",
+    "words": [
+     "ladder",
+     "rungs"
+    ],
+    "box": [
+     1029,
+     57,
+     1136,
+     450
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A metal ladder up the back wall to a round hatch in the ceiling.",
+    "existing": "hatch"
+   },
+   {
+    "id": "ceilingHatch",
+    "words": [
+     "hatch",
+     "ceiling hatch",
+     "trapdoor",
+     "hole"
+    ],
+    "box": [
+     960,
+     0,
+     1200,
+     70
+    ],
+    "on": "the ceiling",
+    "carry": "fixed",
+    "says": "A round hatch in the ceiling at the top of the ladder, with a light around it.",
+    "existing": "hatch"
+   },
+   {
+    "id": "thermo",
+    "words": [
+     "thermometer"
+    ],
+    "box": [
+     1166,
+     181,
+     1202,
+     310
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A thermometer on the wall.",
+    "existing": "thermo"
+   },
+   {
+    "id": "sign",
+    "words": [
+     "sign",
+     "plaque",
+     "plate",
+     "label"
+    ],
+    "box": [
+     1219,
+     217,
+     1303,
+     274
+    ],
+    "on": "the back wall, beside the thermometer",
+    "carry": "fixed",
+    "says": "A small blank sign beside the thermometer.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille",
+     "grate"
+    ],
+    "box": [
+     1407,
+     86,
+     1469,
+     140
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A square air vent high on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "switch",
+    "words": [
+     "switch",
+     "light switch",
+     "light"
+    ],
+    "box": [
+     60,
+     610,
+     160,
+     720
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A small light switch on the left wall.",
+    "existing": "switch"
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     130,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Four round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "ceilingLights",
+    "words": [
+     "light",
+     "lights",
+     "ceiling light"
+    ],
+    "box": [
+     600,
+     30,
+     1400,
+     55
+    ],
+    "on": "the ceiling",
+    "carry": "fixed",
+    "says": "Long strip lights on the ceiling.",
+    "existing": null
+   },
+   {
+    "id": "ceiling",
+    "words": [
+     "ceiling",
+     "roof"
+    ],
+    "box": [
+     400,
+     0,
+     1600,
+     140
+    ],
+    "on": "above",
+    "carry": "fixed",
+    "says": "The ceiling, with pipes running across it.",
+    "existing": "ceiling"
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     250
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Pipes run along the ceiling and the tops of the walls.",
+    "existing": null
+   },
+   {
+    "id": "lowWall",
+    "words": [
+     "wall",
+     "rail",
+     "kerb",
+     "edge"
+    ],
+    "box": [
+     100,
+     760,
+     1900,
+     930
+    ],
+    "on": "the floor, at the front",
+    "carry": "fixed",
+    "says": "A low metal edge at the front of the room, on both sides of the way out.",
+    "existing": null
+   }
+  ],
+  "common": [
+   {
+    "id": "bigScreen",
+    "words": [
+     "screen",
+     "tv",
+     "television",
+     "big screen",
+     "film"
+    ],
+    "box": [
+     554,
+     171,
+     783,
+     311
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big dark screen on the back wall.",
+    "existing": "bigScreen"
+   },
+   {
+    "id": "sofa",
+    "words": [
+     "sofa",
+     "couch",
+     "settee",
+     "seat",
+     "seats"
+    ],
+    "box": [
+     486,
+     336,
+     786,
+     493
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "An orange-brown leather sofa with three seats.",
+    "existing": "seat2"
+   },
+   {
+    "id": "cushions",
+    "words": [
+     "cushion",
+     "cushions",
+     "pillow",
+     "pillows"
+    ],
+    "box": [
+     500,
+     345,
+     775,
+     460
+    ],
+    "on": "the sofa",
+    "carry": "fixed",
+    "says": "Three plump seat cushions on the sofa.",
+    "existing": "seat2"
+   },
+   {
+    "id": "sideTable",
+    "words": [
+     "side table",
+     "little table",
+     "table",
+     "coffee table"
+    ],
+    "box": [
+     779,
+     400,
+     857,
+     486
+    ],
+    "on": "the floor, beside the sofa",
+    "carry": "fixed",
+    "says": "A small wooden table beside the sofa.",
+    "existing": null
+   },
+   {
+    "id": "mug",
+    "words": [
+     "mug",
+     "cup",
+     "drink"
+    ],
+    "box": [
+     788,
+     395,
+     820,
+     423
+    ],
+    "on": "the small table",
+    "carry": "carry",
+    "says": "A small mug on the side table.",
+    "existing": null
+   },
+   {
+    "id": "plant",
+    "words": [
+     "plant",
+     "pot",
+     "potted plant",
+     "flower",
+     "leaves"
+    ],
+    "box": [
+     812,
+     359,
+     852,
+     413
+    ],
+    "on": "the small table",
+    "carry": "carry",
+    "says": "A little green plant in a pot on the side table.",
+    "existing": null
+   },
+   {
+    "id": "cardTable",
+    "words": [
+     "table",
+     "round table",
+     "card table"
+    ],
+    "box": [
+     457,
+     561,
+     800,
+     779
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A round table on one thick leg.",
+    "existing": "cardTable"
+   },
+   {
+    "id": "cards",
+    "words": [
+     "cards",
+     "card",
+     "playing cards",
+     "game",
+     "deck"
+    ],
+    "box": [
+     486,
+     571,
+     714,
+     671
+    ],
+    "on": "the round table",
+    "carry": "carry",
+    "says": "Playing cards spread on the table in little heaps, some face up.",
+    "existing": "cardTable"
+   },
+   {
+    "id": "stools",
+    "words": [
+     "stool",
+     "stools",
+     "seat",
+     "seats",
+     "chair",
+     "chairs"
+    ],
+    "box": [
+     411,
+     621,
+     807,
+     843
+    ],
+    "on": "the floor, around the round table",
+    "carry": "big",
+    "says": "Four round wooden stools around the table.",
+    "existing": null
+   },
+   {
+    "id": "hose",
+    "words": [
+     "hose",
+     "cable",
+     "coil",
+     "pipe"
+    ],
+    "box": [
+     400,
+     300,
+     471,
+     507
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A coiled black hose hangs on the left wall.",
+    "existing": null
+   },
+   {
+    "id": "bike",
+    "words": [
+     "bike",
+     "exercise bike",
+     "bicycle",
+     "pedals",
+     "seat",
+     "handlebars"
+    ],
+    "box": [
+     1243,
+     279,
+     1450,
+     543
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "An exercise bike with a seat, pedals and handlebars, on a metal stand.",
+    "existing": "bike"
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "back door",
+     "big door"
+    ],
+    "box": [
+     820,
+     95,
+     1180,
+     430
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big double door in the back wall, shut.",
+    "existing": "toControl"
+   },
+   {
+    "id": "doorPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen",
+     "buttons"
+    ],
+    "box": [
+     1064,
+     243,
+     1121,
+     321
+    ],
+    "on": "the back door",
+    "carry": "fixed",
+    "says": "A small panel with a screen and buttons on the back door.",
+    "existing": null
+   },
+   {
+    "id": "lightSwitch",
+    "words": [
+     "switch",
+     "light switch"
+    ],
+    "box": [
+     1189,
+     254,
+     1217,
+     303
+    ],
+    "on": "the wall beside the back door",
+    "carry": "fixed",
+    "says": "A small switch on the wall beside the back door.",
+    "existing": null
+   },
+   {
+    "id": "glassDoors",
+    "words": [
+     "glass doors",
+     "glass",
+     "door",
+     "doors",
+     "window"
+    ],
+    "box": [
+     1600,
+     290,
+     1860,
+     800
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A doorway with glass doors. Through them you can see pipes and machines.",
+    "existing": "glass"
+   },
+   {
+    "id": "wallPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen"
+    ],
+    "box": [
+     1583,
+     350,
+     1604,
+     414
+    ],
+    "on": "the wall beside the glass doors",
+    "carry": "fixed",
+    "says": "A small panel beside the glass doors.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille"
+    ],
+    "box": [
+     1407,
+     86,
+     1471,
+     140
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A square air vent high on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "grates",
+    "words": [
+     "grate",
+     "grates",
+     "vent",
+     "vents",
+     "drain"
+    ],
+    "box": [
+     1354,
+     464,
+     1564,
+     864
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Three slatted metal grates in the floor.",
+    "existing": null
+   },
+   {
+    "id": "lowWall",
+    "words": [
+     "wall",
+     "low wall",
+     "post",
+     "posts",
+     "rail"
+    ],
+    "box": [
+     60,
+     820,
+     1940,
+     960
+    ],
+    "on": "the floor, at the front",
+    "carry": "fixed",
+    "says": "A low wooden-looking edge at the front of the room, with a post on each side of the way out.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Six round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     260
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Thick pipes run along the ceiling at both sides.",
+    "existing": null
+   },
+   {
+    "id": "bikeChart",
+    "words": [
+     "chart",
+     "charts",
+     "sheet",
+     "paper",
+     "bike chart"
+    ],
+    "box": [
+     1384,
+     186,
+     1500,
+     292
+    ],
+    "on": "the wall behind the bike, pinned",
+    "carry": "fixed",
+    "says": "A sheet pinned to the wall behind the bike, with two charts on it (drawn by the game).",
+    "existing": "bikeChart"
+   }
+  ],
+  "engine": [
+   {
+    "id": "engine",
+    "words": [
+     "engine",
+     "wheel",
+     "big wheel",
+     "machine",
+     "motor"
+    ],
+    "box": [
+     936,
+     7,
+     1450,
+     629
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "A huge round engine with a spoked wheel in the middle, in a ring of pipes.",
+    "existing": "engine"
+   },
+   {
+    "id": "ladder",
+    "words": [
+     "ladder",
+     "rungs"
+    ],
+    "box": [
+     729,
+     50,
+     829,
+     507
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A metal ladder up the back wall to a light in the ceiling.",
+    "existing": "ladder"
+   },
+   {
+    "id": "ceilingHatch",
+    "words": [
+     "hatch",
+     "ceiling hatch",
+     "trapdoor",
+     "hole"
+    ],
+    "box": [
+     629,
+     43,
+     800,
+     86
+    ],
+    "on": "the ceiling",
+    "carry": "fixed",
+    "says": "A square of light in the ceiling at the top of the ladder.",
+    "existing": "ladder"
+   },
+   {
+    "id": "glassDoor",
+    "words": [
+     "door",
+     "glass door",
+     "window",
+     "glass"
+    ],
+    "box": [
+     264,
+     307,
+     471,
+     779
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A door with a big window in it. Through it you can see a room with seats.",
+    "existing": "glass"
+   },
+   {
+    "id": "thermo",
+    "words": [
+     "thermometer"
+    ],
+    "box": [
+     100,
+     550,
+     165,
+     722
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A thermometer on the left wall.",
+    "existing": "thermo"
+   },
+   {
+    "id": "sign",
+    "words": [
+     "sign",
+     "plaque",
+     "plate",
+     "label"
+    ],
+    "box": [
+     157,
+     493,
+     271,
+     657
+    ],
+    "on": "the left wall, beside the thermometer",
+    "carry": "fixed",
+    "says": "A small blank sign beside the thermometer.",
+    "existing": null
+   },
+   {
+    "id": "speakingPipe",
+    "words": [
+     "pipe",
+     "speaking pipe",
+     "speaking tube",
+     "tube"
+    ],
+    "box": [
+     880,
+     330,
+     970,
+     560
+    ],
+    "on": "the floor, left of the engine",
+    "carry": "fixed",
+    "says": "A pipe stands up from the floor beside the engine and bends over at the top.",
+    "existing": "speakingPipe"
+   },
+   {
+    "id": "wallBoxes",
+    "words": [
+     "box",
+     "boxes",
+     "switch",
+     "switches",
+     "panel"
+    ],
+    "box": [
+     493,
+     257,
+     1600,
+     436
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Small grey boxes with switches on the walls.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille",
+     "grate"
+    ],
+    "box": [
+     1686,
+     321,
+     1800,
+     457
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A big slatted vent on the right wall.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes",
+     "valve",
+     "valves"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     914
+    ],
+    "on": "the walls and ceiling",
+    "carry": "fixed",
+    "says": "Pipes everywhere: along the curved walls, the ceiling, and a big bundle of copper pipes on the right.",
+    "existing": null
+   },
+   {
+    "id": "ribs",
+    "words": [
+     "rib",
+     "ribs",
+     "arch",
+     "arches",
+     "frame",
+     "walls"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     1000
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "The room is a round tunnel, held by big curved metal ribs.",
+    "existing": null
+   },
+   {
+    "id": "floor",
+    "words": [
+     "floor",
+     "plates",
+     "metal floor"
+    ],
+    "box": [
+     200,
+     480,
+     1800,
+     1000
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A floor of ridged metal plates.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     321,
+     170,
+     1786,
+     290
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Four round lamps on the curved walls, glowing warm.",
+    "existing": null
+   }
+  ],
+  "water": [
+   {
+    "id": "tank",
+    "words": [
+     "tank",
+     "water tank",
+     "glass tank",
+     "water",
+     "bubbles"
+    ],
+    "box": [
+     561,
+     107,
+     750,
+     564
+    ],
+    "on": "the floor, on a white base",
+    "carry": "fixed",
+    "says": "A tall glass tank of blue water with bubbles in it, on a white base.",
+    "existing": "tank"
+   },
+   {
+    "id": "tap",
+    "words": [
+     "tap",
+     "faucet",
+     "spout"
+    ],
+    "box": [
+     707,
+     374,
+     771,
+     443
+    ],
+    "on": "the side of the tank",
+    "carry": "fixed",
+    "says": "A small tap on the side of the tank.",
+    "existing": "tap"
+   },
+   {
+    "id": "cleaner",
+    "words": [
+     "machine",
+     "machines",
+     "cleaner",
+     "filter",
+     "tubes",
+     "glass tubes",
+     "pipes"
+    ],
+    "box": [
+     293,
+     350,
+     571,
+     850
+    ],
+    "on": "the floor, against the left wall",
+    "carry": "fixed",
+    "says": "White machines with bent glass tubes full of bubbling water, small screens and round knobs.",
+    "existing": "cleaner"
+   },
+   {
+    "id": "filters",
+    "words": [
+     "filter",
+     "filters",
+     "cylinders",
+     "tubes",
+     "bottles"
+    ],
+    "box": [
+     200,
+     214,
+     350,
+     429
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "Three blue cylinders fixed to the wall, joined by pipes.",
+    "existing": "cleaner"
+   },
+   {
+    "id": "gauges",
+    "words": [
+     "gauge",
+     "gauges",
+     "dial",
+     "dials",
+     "meter"
+    ],
+    "box": [
+     174,
+     450,
+     293,
+     536
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A small meter and a round gauge on the left wall.",
+    "existing": "cleaner"
+   },
+   {
+    "id": "drain",
+    "words": [
+     "drain",
+     "grate",
+     "grating"
+    ],
+    "box": [
+     540,
+     660,
+     710,
+     790
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A long slatted drain grate in the floor.",
+    "existing": "drain"
+   },
+   {
+    "id": "gadget",
+    "words": [
+     "box",
+     "gadget",
+     "meter",
+     "remote",
+     "screen"
+    ],
+    "box": [
+     764,
+     243,
+     800,
+     300
+    ],
+    "on": "the back wall, hanging on a cable",
+    "carry": "fixed",
+    "says": "A small grey box with a screen hangs on a cable from the wall.",
+    "existing": null
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "back door",
+     "big door"
+    ],
+    "box": [
+     820,
+     95,
+     1180,
+     430
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big double door in the back wall, shut.",
+    "existing": "toGreenhouse"
+   },
+   {
+    "id": "doorPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen",
+     "buttons"
+    ],
+    "box": [
+     1064,
+     243,
+     1121,
+     321
+    ],
+    "on": "the back door",
+    "carry": "fixed",
+    "says": "A small panel with a dark screen and buttons on the back door.",
+    "existing": null
+   },
+   {
+    "id": "lightSwitch",
+    "words": [
+     "switch",
+     "light switch"
+    ],
+    "box": [
+     1189,
+     254,
+     1217,
+     303
+    ],
+    "on": "the wall beside the back door",
+    "carry": "fixed",
+    "says": "A small switch with an orange light on the wall.",
+    "existing": null
+   },
+   {
+    "id": "skylight",
+    "words": [
+     "skylight",
+     "light",
+     "ceiling"
+    ],
+    "box": [
+     843,
+     0,
+     1143,
+     29
+    ],
+    "on": "the ceiling",
+    "carry": "fixed",
+    "says": "A bright light in the ceiling.",
+    "existing": null
+   },
+   {
+    "id": "wallPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen"
+    ],
+    "box": [
+     1583,
+     350,
+     1604,
+     414
+    ],
+    "on": "the wall beside the right-hand doorway",
+    "carry": "fixed",
+    "says": "A small panel beside the doorway.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     900
+    ],
+    "on": "the walls and ceiling",
+    "carry": "fixed",
+    "says": "Pipes run along the ceiling and down the left wall to the machines.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Six round caged lamps on the walls.",
+    "existing": null
+   }
+  ],
+  "galley": [
+   {
+    "id": "table",
+    "words": [
+     "table",
+     "kitchen table",
+     "dining table"
+    ],
+    "box": [
+     1140,
+     569,
+     1471,
+     800
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A square table with a cream top on four legs.",
+    "existing": "table"
+   },
+   {
+    "id": "chairs",
+    "words": [
+     "chair",
+     "chairs",
+     "seat",
+     "seats"
+    ],
+    "box": [
+     1053,
+     503,
+     1539,
+     864
+    ],
+    "on": "the floor, around the table",
+    "carry": "big",
+    "says": "Four chairs around the table, one on each side.",
+    "existing": "table"
+   },
+   {
+    "id": "cup",
+    "words": [
+     "cup",
+     "mug",
+     "cocoa",
+     "drink"
+    ],
+    "box": [
+     1343,
+     558,
+     1395,
+     613
+    ],
+    "on": "the table",
+    "carry": "carry",
+    "says": "One grey mug on the table, at the far right corner.",
+    "existing": "cup"
+   },
+   {
+    "id": "stove",
+    "words": [
+     "stove",
+     "cooker",
+     "oven",
+     "hob",
+     "hot plates",
+     "rings"
+    ],
+    "box": [
+     404,
+     357,
+     557,
+     560
+    ],
+    "on": "the floor, against the left wall",
+    "carry": "fixed",
+    "says": "A white stove with four round hot plates on top and an oven door with a window.",
+    "existing": "stove"
+   },
+   {
+    "id": "ovenDoor",
+    "words": [
+     "oven",
+     "oven door",
+     "oven window"
+    ],
+    "box": [
+     414,
+     420,
+     520,
+     545
+    ],
+    "on": "the front of the stove",
+    "carry": "fixed",
+    "says": "The oven door, with a dark window in it.",
+    "existing": "stove"
+   },
+   {
+    "id": "knobs",
+    "words": [
+     "knob",
+     "knobs",
+     "dials",
+     "buttons"
+    ],
+    "box": [
+     500,
+     395,
+     555,
+     470
+    ],
+    "on": "the side of the stove",
+    "carry": "fixed",
+    "says": "A row of round knobs on the stove.",
+    "existing": "stove"
+   },
+   {
+    "id": "hood",
+    "words": [
+     "hood",
+     "cooker hood",
+     "extractor",
+     "chimney"
+    ],
+    "box": [
+     383,
+     143,
+     507,
+     307
+    ],
+    "on": "the wall over the stove",
+    "carry": "fixed",
+    "says": "A metal hood on the wall above the stove.",
+    "existing": null
+   },
+   {
+    "id": "tinShelf",
+    "words": [
+     "shelf",
+     "shelves",
+     "tins",
+     "tin",
+     "cans",
+     "jars"
+    ],
+    "box": [
+     500,
+     170,
+     620,
+     340
+    ],
+    "on": "the back wall, beside the hood",
+    "carry": "fixed",
+    "says": "Two small wooden shelves with tins on them: three on the top shelf, three on the lower one.",
+    "existing": "tinShelf"
+   },
+   {
+    "id": "counterTin",
+    "words": [
+     "tin",
+     "can",
+     "jar"
+    ],
+    "box": [
+     523,
+     295,
+     560,
+     345
+    ],
+    "on": "the counter, under the shelves",
+    "carry": "carry",
+    "says": "One more tin standing on the counter under the shelves.",
+    "existing": null
+   },
+   {
+    "id": "counter",
+    "words": [
+     "counter",
+     "worktop",
+     "kitchen counter",
+     "cupboard",
+     "cupboards",
+     "cabinet"
+    ],
+    "box": [
+     564,
+     329,
+     807,
+     471
+    ],
+    "on": "the floor, along the back wall",
+    "carry": "fixed",
+    "says": "A cream kitchen counter with cupboard doors and a drawer below it.",
+    "existing": null
+   },
+   {
+    "id": "drawer",
+    "words": [
+     "drawer",
+     "drawers"
+    ],
+    "box": [
+     717,
+     372,
+     795,
+     395
+    ],
+    "on": "the counter",
+    "carry": "fixed",
+    "says": "A drawer in the counter, shut.",
+    "existing": null
+   },
+   {
+    "id": "sink",
+    "words": [
+     "sink",
+     "basin",
+     "washing up"
+    ],
+    "box": [
+     607,
+     321,
+     700,
+     357
+    ],
+    "on": "the counter",
+    "carry": "fixed",
+    "says": "A metal sink set into the counter.",
+    "existing": "sink"
+   },
+   {
+    "id": "tap",
+    "words": [
+     "tap",
+     "taps",
+     "faucet"
+    ],
+    "box": [
+     648,
+     293,
+     674,
+     338
+    ],
+    "on": "the sink",
+    "carry": "fixed",
+    "says": "A curved tap over the sink.",
+    "existing": null
+   },
+   {
+    "id": "foodChart",
+    "words": [
+     "frame",
+     "picture",
+     "board",
+     "chart",
+     "notice board"
+    ],
+    "box": [
+     632,
+     178,
+     796,
+     292
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "An empty wooden frame on the wall, with nothing in it.",
+    "existing": "foodChart"
+   },
+   {
+    "id": "fridge",
+    "words": [
+     "fridge",
+     "refrigerator",
+     "freezer"
+    ],
+    "box": [
+     1264,
+     171,
+     1436,
+     471
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "A tall white fridge with its door wide open. Its shelves are empty and lit inside.",
+    "existing": "fridge"
+   },
+   {
+    "id": "fridgeShelves",
+    "words": [
+     "shelves",
+     "fridge shelves",
+     "shelf"
+    ],
+    "box": [
+     1300,
+     240,
+     1390,
+     440
+    ],
+    "on": "inside the fridge",
+    "carry": "fixed",
+    "says": "Wire shelves inside the fridge, all empty.",
+    "existing": "fridge"
+   },
+   {
+    "id": "wallAboveFridge",
+    "words": [
+     "wall"
+    ],
+    "box": [
+     1270,
+     95,
+     1430,
+     175
+    ],
+    "on": "above the fridge",
+    "carry": "fixed",
+    "says": "A bare stretch of wall above the fridge.",
+    "existing": "drinksChart"
+   },
+   {
+    "id": "lightSwitch",
+    "words": [
+     "switch",
+     "light switch",
+     "panel"
+    ],
+    "box": [
+     1189,
+     254,
+     1217,
+     303
+    ],
+    "on": "the wall beside the back door",
+    "carry": "fixed",
+    "says": "A small switch with an orange light on the wall.",
+    "existing": null
+   },
+   {
+    "id": "doorPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen",
+     "buttons"
+    ],
+    "box": [
+     1064,
+     243,
+     1121,
+     321
+    ],
+    "on": "the back door",
+    "carry": "fixed",
+    "says": "A small panel with a dark screen and buttons on the back door.",
+    "existing": null
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "back door",
+     "big door"
+    ],
+    "box": [
+     820,
+     95,
+     1180,
+     430
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big double door in the back wall, shut.",
+    "existing": "toLiving"
+   },
+   {
+    "id": "grates",
+    "words": [
+     "grate",
+     "grates",
+     "drain",
+     "drains",
+     "vent",
+     "vents"
+    ],
+    "box": [
+     479,
+     460,
+     1580,
+     870
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Four slatted metal grates in the floor.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Four round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "ceilingLight",
+    "words": [
+     "light",
+     "ceiling light",
+     "strip light"
+    ],
+    "box": [
+     935,
+     110,
+     1085,
+     135
+    ],
+    "on": "over the back door",
+    "carry": "fixed",
+    "says": "A long light over the back door.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     260
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Thick pipes run along the ceiling at both sides.",
+    "existing": null
+   }
+  ],
+  "fuel": [
+   {
+    "id": "pump",
+    "words": [
+     "pump",
+     "fuel pump",
+     "machine"
+    ],
+    "box": [
+     424,
+     343,
+     597,
+     589
+    ],
+    "on": "the floor, by the left wall",
+    "carry": "fixed",
+    "says": "A cream fuel pump with three round dials at the top and orange bottom.",
+    "existing": "pump"
+   },
+   {
+    "id": "nozzles",
+    "words": [
+     "nozzle",
+     "nozzles",
+     "hose",
+     "hoses",
+     "handle"
+    ],
+    "box": [
+     440,
+     410,
+     590,
+     560
+    ],
+    "on": "the pump",
+    "carry": "fixed",
+    "says": "Orange fuel nozzles on black hoses, hooked on the front of the pump.",
+    "existing": "pump"
+   },
+   {
+    "id": "testTank",
+    "words": [
+     "tank",
+     "glass tank",
+     "test tank",
+     "cylinder"
+    ],
+    "box": [
+     586,
+     150,
+     729,
+     486
+    ],
+    "on": "the floor, by the back wall",
+    "carry": "fixed",
+    "says": "A tall empty glass tank on a metal base, with pipes on top and a valve wheel on its side.",
+    "existing": "testTank"
+   },
+   {
+    "id": "valve",
+    "words": [
+     "valve",
+     "wheel",
+     "tap",
+     "handle"
+    ],
+    "box": [
+     721,
+     364,
+     764,
+     400
+    ],
+    "on": "the side of the glass tank",
+    "carry": "fixed",
+    "says": "A small red valve wheel on the pipe beside the glass tank.",
+    "existing": "testTank"
+   },
+   {
+    "id": "drums",
+    "words": [
+     "drum",
+     "drums",
+     "barrel",
+     "barrels",
+     "fuel"
+    ],
+    "box": [
+     1321,
+     350,
+     1671,
+     771
+    ],
+    "on": "a wooden pallet, against the right wall",
+    "carry": "fixed",
+    "says": "Rows of orange and grey fuel drums standing on a wooden pallet.",
+    "existing": "drums"
+   },
+   {
+    "id": "pallet",
+    "words": [
+     "pallet",
+     "crate",
+     "platform"
+    ],
+    "box": [
+     1321,
+     486,
+     1771,
+     800
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A wooden pallet under the drums, with a metal railing round its front.",
+    "existing": "drums"
+   },
+   {
+    "id": "drumGap",
+    "words": [
+     "gap",
+     "behind the drums",
+     "between the drums"
+    ],
+    "box": [
+     1460,
+     690,
+     1620,
+     830
+    ],
+    "on": "the floor, behind the drums",
+    "carry": "gap",
+    "says": "A dark gap behind the drum rack.",
+    "existing": "drumGap"
+   },
+   {
+    "id": "pipe",
+    "words": [
+     "pipe",
+     "big pipe",
+     "column"
+    ],
+    "box": [
+     1671,
+     0,
+     1800,
+     943
+    ],
+    "on": "floor to ceiling, front right",
+    "carry": "fixed",
+    "says": "A very thick pipe from the floor to the ceiling, bolted to the floor.",
+    "existing": "pipe"
+   },
+   {
+    "id": "wallPipes",
+    "words": [
+     "pipe",
+     "pipes",
+     "valve"
+    ],
+    "box": [
+     1600,
+     300,
+     1929,
+     871
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "Thinner pipes bend along the right wall, with a red valve on one.",
+    "existing": null
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "back door",
+     "big door",
+     "orange door"
+    ],
+    "box": [
+     820,
+     95,
+     1180,
+     430
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big orange double door in the back wall, shut.",
+    "existing": "toEngine"
+   },
+   {
+    "id": "doorPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen",
+     "buttons"
+    ],
+    "box": [
+     1064,
+     243,
+     1121,
+     321
+    ],
+    "on": "the back door",
+    "carry": "fixed",
+    "says": "A small panel with a screen and buttons on the back door.",
+    "existing": null
+   },
+   {
+    "id": "lightSwitch",
+    "words": [
+     "switch",
+     "light switch"
+    ],
+    "box": [
+     1189,
+     254,
+     1217,
+     303
+    ],
+    "on": "the wall beside the back door",
+    "carry": "fixed",
+    "says": "A small switch with a light on the wall.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille"
+    ],
+    "box": [
+     1407,
+     86,
+     1471,
+     140
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A square air vent high on the back wall.",
+    "existing": null
+   },
+   {
+    "id": "grate",
+    "words": [
+     "grate",
+     "drain",
+     "vent"
+    ],
+    "box": [
+     479,
+     817,
+     571,
+     864
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "A slatted metal grate in the floor.",
+    "existing": null
+   },
+   {
+    "id": "stripes",
+    "words": [
+     "stripes",
+     "lines",
+     "yellow lines",
+     "markings"
+    ],
+    "box": [
+     200,
+     420,
+     1700,
+     1000
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Yellow and black warning stripes painted on the floor.",
+    "existing": null
+   },
+   {
+    "id": "wallPanel",
+    "words": [
+     "panel",
+     "screen",
+     "box"
+    ],
+    "box": [
+     54,
+     636,
+     121,
+     750
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A small panel with a screen on the left wall, with a cable hanging down.",
+    "existing": null
+   },
+   {
+    "id": "cables",
+    "words": [
+     "cable",
+     "cables",
+     "wire"
+    ],
+    "box": [
+     100,
+     407,
+     1329,
+     1000
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "Black cables on the floor by the walls.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1610,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Five round caged lamps on the walls.",
+    "existing": null
+   }
+  ],
+  "sickbay": [
+   {
+    "id": "bed",
+    "words": [
+     "bed",
+     "hospital bed",
+     "sick bed"
+    ],
+    "box": [
+     205,
+     480,
+     785,
+     800
+    ],
+    "on": "the floor, against the left wall",
+    "carry": "fixed",
+    "says": "A sick bay bed with a metal frame and rails at both ends.",
+    "existing": "bed"
+   },
+   {
+    "id": "pillow",
+    "words": [
+     "pillow",
+     "pillows",
+     "cushion"
+    ],
+    "box": [
+     265,
+     505,
+     420,
+     625
+    ],
+    "on": "the bed, at its head",
+    "carry": "carry",
+    "says": "A white pillow at the head of the bed.",
+    "existing": null
+   },
+   {
+    "id": "mattress",
+    "words": [
+     "mattress",
+     "sheet",
+     "sheets",
+     "blanket",
+     "covers"
+    ],
+    "box": [
+     235,
+     530,
+     790,
+     705
+    ],
+    "on": "the bed",
+    "carry": "big",
+    "says": "A white sheet over the mattress, folded back across the middle of the bed.",
+    "existing": null
+   },
+   {
+    "id": "underBed",
+    "words": [
+     "under the bed"
+    ],
+    "box": [
+     300,
+     640,
+     700,
+     760
+    ],
+    "on": "the floor",
+    "carry": "gap",
+    "says": "The shadowy space under the bed.",
+    "existing": "underBed"
+   },
+   {
+    "id": "trayTable",
+    "words": [
+     "bedside table",
+     "table",
+     "tray table",
+     "trolley",
+     "little table"
+    ],
+    "box": [
+     190,
+     655,
+     372,
+     872
+    ],
+    "on": "the floor, beside the bed; it has wheels",
+    "carry": "big",
+    "says": "A small metal table on wheels beside the bed.",
+    "existing": null
+   },
+   {
+    "id": "pills",
+    "words": [
+     "pills",
+     "tablets",
+     "medicine",
+     "medicines",
+     "bottles",
+     "pill bottles",
+     "jars"
+    ],
+    "box": [
+     222,
+     655,
+     295,
+     708
+    ],
+    "on": "the bedside table",
+    "carry": "carry",
+    "says": "Two small white bottles with grey lids, one big and one small.",
+    "existing": null
+   },
+   {
+    "id": "tray",
+    "words": [
+     "tray",
+     "dish",
+     "plate"
+    ],
+    "box": [
+     282,
+     680,
+     366,
+     718
+    ],
+    "on": "the bedside table",
+    "carry": "carry",
+    "says": "A small flat tray, empty.",
+    "existing": null
+   },
+   {
+    "id": "step",
+    "words": [
+     "step",
+     "stool",
+     "footstool",
+     "step stool"
+    ],
+    "box": [
+     458,
+     770,
+     600,
+     860
+    ],
+    "on": "the floor, at the foot of the bed",
+    "carry": "big",
+    "says": "A small metal step for climbing into the bed.",
+    "existing": null
+   },
+   {
+    "id": "monitor",
+    "words": [
+     "monitor",
+     "machine",
+     "box",
+     "screen",
+     "dial"
+    ],
+    "box": [
+     44,
+     552,
+     135,
+     700
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A grey box on the wall with a small dark screen and a round knob. A tube runs down from it.",
+    "existing": null
+   },
+   {
+    "id": "scanners",
+    "words": [
+     "tools",
+     "scanner",
+     "scanners",
+     "gadgets",
+     "handles",
+     "cables",
+     "holder"
+    ],
+    "box": [
+     382,
+     279,
+     451,
+     468
+    ],
+    "on": "a holder on the wall",
+    "carry": "fixed",
+    "says": "Two hand-held tools hang in a holder on the wall, with curly cables.",
+    "existing": null
+   },
+   {
+    "id": "sockets",
+    "words": [
+     "socket",
+     "sockets",
+     "plug",
+     "plugs",
+     "cable",
+     "cables",
+     "wires"
+    ],
+    "box": [
+     150,
+     350,
+     355,
+     565
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "Three wall sockets with thick cables plugged in.",
+    "existing": null
+   },
+   {
+    "id": "nook",
+    "words": [
+     "nook",
+     "alcove",
+     "hole in the wall"
+    ],
+    "box": [
+     110,
+     250,
+     350,
+     480
+    ],
+    "on": "the left wall",
+    "carry": "gap",
+    "says": "A rounded alcove in the left wall.",
+    "existing": "nook"
+   },
+   {
+    "id": "cupboard",
+    "words": [
+     "cupboard",
+     "cabinet",
+     "medicine cupboard",
+     "doors"
+    ],
+    "box": [
+     540,
+     120,
+     850,
+     320
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A white wall cupboard with both doors open. Its shelves are empty.",
+    "existing": "cupboard"
+   },
+   {
+    "id": "medShelf",
+    "words": [
+     "shelf",
+     "shelves",
+     "medicine shelf"
+    ],
+    "box": [
+     615,
+     120,
+     785,
+     320
+    ],
+    "on": "inside the cupboard",
+    "carry": "fixed",
+    "says": "Three empty shelves inside the cupboard.",
+    "existing": "medShelf"
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "back door"
+    ],
+    "box": [
+     880,
+     115,
+     1110,
+     425
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A grey door with a handle, shut.",
+    "existing": "service"
+   },
+   {
+    "id": "keypad",
+    "words": [
+     "keypad",
+     "buttons",
+     "panel",
+     "lock"
+    ],
+    "box": [
+     1118,
+     230,
+     1150,
+     285
+    ],
+    "on": "the wall beside the door",
+    "carry": "fixed",
+    "says": "A small keypad with a green screen beside the door.",
+    "existing": null
+   },
+   {
+    "id": "heightChart",
+    "words": [
+     "height chart",
+     "chart",
+     "ruler",
+     "marks"
+    ],
+    "box": [
+     1190,
+     110,
+     1260,
+     410
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A tall measuring chart on the wall, with lines like a ruler.",
+    "existing": "heightChart"
+   },
+   {
+    "id": "sink",
+    "words": [
+     "sink",
+     "basin",
+     "washbasin"
+    ],
+    "box": [
+     1255,
+     250,
+     1380,
+     385
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A small white sink on the wall, with a pipe under it.",
+    "existing": "sink"
+   },
+   {
+    "id": "tap",
+    "words": [
+     "tap",
+     "taps",
+     "faucet"
+    ],
+    "box": [
+     1290,
+     240,
+     1340,
+     285
+    ],
+    "on": "the sink",
+    "carry": "fixed",
+    "says": "A curved tap over the sink.",
+    "existing": null
+   },
+   {
+    "id": "vent",
+    "words": [
+     "vent",
+     "grille",
+     "air vent",
+     "grate"
+    ],
+    "box": [
+     1320,
+     65,
+     1390,
+     125
+    ],
+    "on": "the back wall, high up",
+    "carry": "fixed",
+    "says": "A small square air vent high on the wall.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     130,
+     1790,
+     450
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Four round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "sideVent",
+    "words": [
+     "vent",
+     "grille",
+     "grate"
+    ],
+    "box": [
+     1530,
+     420,
+     1580,
+     510
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A slatted grille low on the right wall.",
+    "existing": null
+   },
+   {
+    "id": "wallBox",
+    "words": [
+     "box",
+     "panel",
+     "switch"
+    ],
+    "box": [
+     1880,
+     610,
+     1935,
+     715
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A small grey box on the right wall, with a cable.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes",
+     "ceiling"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     260
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Thick pipes run along the ceiling at both sides.",
+    "existing": null
+   },
+   {
+    "id": "heightMarks",
+    "words": [
+     "marks",
+     "pencil marks",
+     "lines",
+     "heights"
+    ],
+    "box": [
+     1192,
+     150,
+     1262,
+     260
+    ],
+    "on": "the height chart",
+    "carry": "fixed",
+    "says": "Four faint pencil lines across the height chart (drawn by the game).",
+    "existing": "heightChart"
+   }
+  ],
+  "food": [
+   {
+    "id": "shelfFrontLeft",
+    "words": [
+     "shelf",
+     "shelves",
+     "rack",
+     "shelving"
+    ],
+    "box": [
+     393,
+     214,
+     554,
+     550
+    ],
+    "on": "the floor, by the left wall",
+    "carry": "fixed",
+    "says": "A tall wire shelf unit by the left wall. Empty, with frost on it.",
+    "existing": null
+   },
+   {
+    "id": "shelfBackLeft",
+    "words": [
+     "shelf",
+     "shelves",
+     "rack",
+     "shelving"
+    ],
+    "box": [
+     576,
+     179,
+     786,
+     457
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "A tall wire shelf unit against the back wall. Empty.",
+    "existing": "shelf"
+   },
+   {
+    "id": "shelfBackRight",
+    "words": [
+     "shelf",
+     "shelves",
+     "rack",
+     "shelving"
+    ],
+    "box": [
+     1229,
+     186,
+     1429,
+     457
+    ],
+    "on": "the floor, against the back wall",
+    "carry": "fixed",
+    "says": "A tall wire shelf unit against the back wall. Empty.",
+    "existing": "sortShelf"
+   },
+   {
+    "id": "shelfFrontRight",
+    "words": [
+     "shelf",
+     "shelves",
+     "rack",
+     "shelving"
+    ],
+    "box": [
+     1446,
+     214,
+     1600,
+     550
+    ],
+    "on": "the floor, by the right wall",
+    "carry": "fixed",
+    "says": "A tall wire shelf unit by the right wall. Empty, with frost on it.",
+    "existing": null
+   },
+   {
+    "id": "crate1",
+    "words": [
+     "crate",
+     "crates",
+     "box",
+     "boxes",
+     "chest"
+    ],
+    "box": [
+     564,
+     350,
+     757,
+     554
+    ],
+    "on": "the floor, in front of the back-left shelves",
+    "carry": "big",
+    "says": "A grey metal crate with its lid open. It is empty.",
+    "existing": "crate1"
+   },
+   {
+    "id": "crate2",
+    "words": [
+     "crate",
+     "crates",
+     "box",
+     "boxes",
+     "chest"
+    ],
+    "box": [
+     1269,
+     379,
+     1471,
+     586
+    ],
+    "on": "the floor, in front of the back-right shelves",
+    "carry": "big",
+    "says": "A grey metal crate with its lid open. It is empty.",
+    "existing": "crate2"
+   },
+   {
+    "id": "behindCrates",
+    "words": [
+     "behind the crate",
+     "behind the crates",
+     "gap"
+    ],
+    "box": [
+     500,
+     360,
+     580,
+     470
+    ],
+    "on": "the floor",
+    "carry": "gap",
+    "says": "The narrow gap behind the left crate.",
+    "existing": "behindCrates"
+   },
+   {
+    "id": "icicles",
+    "words": [
+     "icicle",
+     "icicles",
+     "ice",
+     "frost",
+     "snow"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     350
+    ],
+    "on": "the pipes and the tops of the walls",
+    "carry": "fixed",
+    "says": "Icicles hang from the pipes, and frost lies along the tops of the walls.",
+    "existing": null
+   },
+   {
+    "id": "thermo",
+    "words": [
+     "thermometer"
+    ],
+    "box": [
+     47,
+     575,
+     120,
+     767
+    ],
+    "on": "the left wall",
+    "carry": "fixed",
+    "says": "A big thermometer on the left wall.",
+    "existing": "thermo"
+   },
+   {
+    "id": "heaterDial",
+    "words": [
+     "box",
+     "control box",
+     "dial",
+     "knob",
+     "knobs",
+     "heater"
+    ],
+    "box": [
+     112,
+     591,
+     165,
+     690
+    ],
+    "on": "the left wall, beside the thermometer",
+    "carry": "fixed",
+    "says": "A small box beside the thermometer with a tiny screen and three round knobs.",
+    "existing": "heaterDial"
+   },
+   {
+    "id": "cargoDoor",
+    "words": [
+     "door",
+     "cargo door",
+     "big door",
+     "striped door"
+    ],
+    "box": [
+     1600,
+     236,
+     1871,
+     843
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A heavy door with yellow and black stripes, shut.",
+    "existing": "cargo"
+   },
+   {
+    "id": "door",
+    "words": [
+     "door",
+     "back door",
+     "big door"
+    ],
+    "box": [
+     820,
+     95,
+     1180,
+     430
+    ],
+    "on": "the back wall",
+    "carry": "fixed",
+    "says": "A big double door in the back wall, shut.",
+    "existing": "toGalley"
+   },
+   {
+    "id": "doorPanel",
+    "words": [
+     "panel",
+     "keypad",
+     "screen",
+     "buttons"
+    ],
+    "box": [
+     1064,
+     243,
+     1121,
+     321
+    ],
+    "on": "the back door",
+    "carry": "fixed",
+    "says": "A small panel with a screen and buttons on the back door.",
+    "existing": null
+   },
+   {
+    "id": "lightSwitch",
+    "words": [
+     "switch",
+     "light switch"
+    ],
+    "box": [
+     1189,
+     254,
+     1217,
+     303
+    ],
+    "on": "the wall beside the back door",
+    "carry": "fixed",
+    "says": "A small switch on the wall beside the back door.",
+    "existing": null
+   },
+   {
+    "id": "wallPanel",
+    "words": [
+     "panel",
+     "screen",
+     "keypad"
+    ],
+    "box": [
+     1883,
+     629,
+     1943,
+     750
+    ],
+    "on": "the right wall",
+    "carry": "fixed",
+    "says": "A small panel with a screen on the right wall.",
+    "existing": null
+   },
+   {
+    "id": "sign",
+    "words": [
+     "sign",
+     "plate",
+     "plaque",
+     "label"
+    ],
+    "box": [
+     200,
+     221,
+     279,
+     300
+    ],
+    "on": "the left wall, over the doorway",
+    "carry": "fixed",
+    "says": "A blank plate on the wall over the left-hand doorway.",
+    "existing": null
+   },
+   {
+    "id": "floorLines",
+    "words": [
+     "lines",
+     "floor lines",
+     "stripes",
+     "markings"
+    ],
+    "box": [
+     150,
+     550,
+     1850,
+     1125
+    ],
+    "on": "the floor",
+    "carry": "fixed",
+    "says": "White and yellow lines painted on the floor, and black and yellow stripes by the doorways.",
+    "existing": null
+   },
+   {
+    "id": "lamps",
+    "words": [
+     "lamp",
+     "lamps",
+     "light",
+     "lights"
+    ],
+    "box": [
+     30,
+     85,
+     1975,
+     475
+    ],
+    "on": "the walls",
+    "carry": "fixed",
+    "says": "Six round caged lamps on the walls.",
+    "existing": null
+   },
+   {
+    "id": "pipes",
+    "words": [
+     "pipe",
+     "pipes"
+    ],
+    "box": [
+     0,
+     0,
+     2000,
+     300
+    ],
+    "on": "the ceiling and upper walls",
+    "carry": "fixed",
+    "says": "Frosty pipes run along the ceiling and the tops of the walls.",
+    "existing": null
+   }
+  ]
+ },
+ "namedOnly": [
+  {
+   "room": "listening",
+   "words": "headphones",
+   "source": "tWords desk: \"Ravi's desk. Headphones, and a cold cup of tea.\"",
+   "note": "No headphones on the desk in the picture."
+  },
+  {
+   "room": "listening",
+   "words": "cup of tea, cup, tea",
+   "source": "tWords desk",
+   "note": "No cup on the desk in the picture."
+  },
+  {
+   "room": "living",
+   "words": "book of puzzles, puzzle book, book",
+   "source": "tWords ravisBunk: \"A book of puzzles lies on the pillow.\"",
+   "note": "No book on any pillow in the picture."
+  },
+  {
+   "room": "living",
+   "words": "names on the lockers (ADA, TEO, RAVI, NOK)",
+   "source": "tWords lockers; TFACTV lockers (\"Each one has a name\")",
+   "note": "The four name plates are painted blank. The game could write the names on them."
+  },
+  {
+   "room": "living",
+   "words": "slot for a key card",
+   "source": "tWords chiefLocker: \"There is a slot for a key card.\"",
+   "note": "Conflict: the picture shows a gold padlock on the third locker, and no slot."
+  },
+  {
+   "room": "living",
+   "words": "loose panel under the bottom bunk",
+   "source": "piece WORDS underBunk: \"One panel looks loose.\"",
+   "note": "Nothing loose is painted under the bunk."
+  },
+  {
+   "room": "common",
+   "words": "screen in front of the bike",
+   "source": "tWords bike: \"A screen hangs on the wall in front of it.\"",
+   "note": "No screen near the bike. The wall behind it has only a vent."
+  },
+  {
+   "room": "common",
+   "words": "empty seat at the card table",
+   "source": "tWords seat1/seat2/seat3: \"An empty seat at the card table.\"",
+   "note": "Conflict: the spots seat1 to seat3 are the three sofa seats. The card table has four stools."
+  },
+  {
+   "room": "galley",
+   "words": "crumbs",
+   "source": "TKV table: \"Somebody's crumbs are still here.\"",
+   "note": "Too small to see; fine as a touch or smell line."
+  },
+  {
+   "room": "galley",
+   "words": "plates",
+   "source": "(none: the main thread typed \"look at the plates\")",
+   "note": "There are no plates in the Galley picture."
+  },
+  {
+   "room": "galley",
+   "words": "corner of the wall panel sticking out",
+   "source": "tWords wallPanel: \"One corner sticks out.\"",
+   "note": "The panel is painted flat; nothing sticks out."
+  },
+  {
+   "room": "galley",
+   "words": "baking tray in the oven",
+   "source": "TKV stove: open",
+   "note": "Inside the oven, so not visible; a line for \"open\", not a thing to look at."
+  },
+  {
+   "room": "entry",
+   "words": "spare boot under the bench",
+   "source": "TFACTV bench: \"A spare boot is still under it.\"",
+   "note": "No boot under either bench in the picture."
+  },
+  {
+   "room": "entry",
+   "words": "crooked frame",
+   "source": "tWords rightFrame: \"It hangs a little crooked.\"",
+   "note": "The right-hand frame is painted straight."
+  },
+  {
+   "room": "entry",
+   "words": "photo of the crew",
+   "source": "tWords leftFrame; TFACTV bench2",
+   "note": "The frame is painted empty; the game lays the C7 photo in it, so it is there when the game shows it."
+  },
+  {
+   "room": "docking",
+   "words": "the book's cover (\"Visitors\")",
+   "source": "tWords book: \"On the cover: Visitors.\"",
+   "note": "The book lies open on its stand, so its cover cannot be seen."
+  },
+  {
+   "room": "hangar",
+   "words": "a square hatch in the floor of the empty bay",
+   "source": "tWords floorHatch: \"A small square hatch in the floor of the empty bay. It has no handle.\"",
+   "note": "The spot floorHatch is a slatted grate by the Stardust, not in the empty bay; no hatch is painted in the bay."
+  },
+  {
+   "room": "hangar",
+   "words": "fuel tanks part of the ship",
+   "source": "TTAKE tanks: \"The fuel tanks are part of the ship.\"",
+   "note": "The three tanks stand on the floor by the back wall, joined to the ship by hoses."
+  },
+  {
+   "room": "power",
+   "words": "lever fixed to the generator",
+   "source": "TTAKE lever: \"The big lever is fixed to the generator.\"",
+   "note": "The big lever is on the power board, not on the generator."
+  },
+  {
+   "room": "power",
+   "words": "something tucked behind the board",
+   "source": "piece WORDS plan",
+   "note": "Nothing is painted there; a find, left to the builder."
+  },
+  {
+   "room": "food",
+   "words": "the Chief's shelf of foods",
+   "source": "tWords shelf: \"The Chief's shelf of foods.\"",
+   "note": "All four shelf units are painted empty (the game draws the bins on sortShelf)."
+  },
+  {
+   "room": "greenhouse",
+   "words": "seedlings",
+   "source": "TANCHOR bed2: \"Tap the seedlings to measure them.\"",
+   "note": "The beds are painted with soil only (the game stands the C5 plants in them)."
+  },
+  {
+   "room": "observatory",
+   "words": "a bag (or bowl) of peas",
+   "source": "TSYN peas [\"bowl\"], TPOCKET \"bowl of peas\", tWords \"A bag of dried peas\"",
+   "note": "The C3 cut-out is a cloth bag tied with string, not a bowl."
+  },
+  {
+   "room": "observatory",
+   "words": "a short ladder up to the telescope",
+   "source": "tWords telescope: \"up a short ladder\"",
+   "note": "Painted as a short stair with two rails; close enough, or say \"stair\"."
+  },
+  {
+   "room": "engine",
+   "words": "a round mouth on the speaking pipe",
+   "source": "piece WORDS speakingPipe",
+   "note": "The pipe bends over at the top; no clear mouth is painted."
+  },
+  {
+   "room": "listening",
+   "words": "the round window: glass or shutter",
+   "source": "tWords dish: \"The dish screen.\"",
+   "note": "Dark picture: the round window is a closed metal shutter. Lit picture: dark glass."
+  }
+ ]
+}

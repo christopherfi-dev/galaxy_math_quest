@@ -1,0 +1,20 @@
+ROOM = 'listening'
+T = [
+ ('dish', 'dish, window, porthole, round window, glass', [826,31,1171,371], 'the back wall', 'fixed', 'A huge round window in the back wall, with something dark behind the glass.', 'dish'),
+ ('board', 'board, notice board, cork board, papers, notes, printout', [500,179,700,350], 'the back wall', 'fixed', 'A cork board with about seven papers pinned to it.', 'printout'),
+ ('desk', 'desk, table', [847,450,1150,557], 'the floor, under the round window', 'fixed', 'A grey desk with a cupboard at each end.', 'desk'),
+ ('radio', 'radio, machine, set, dials, buttons, switches', [864,364,1143,450], 'the desk', 'fixed', 'A radio set on the desk, with dials, buttons and switches.', 'radio'),
+ ('speaker', 'speaker, grille', [1054,357,1143,436], 'the radio', 'fixed', 'A round speaker grille on the right of the radio.', 'radio'),
+ ('deskDrawers', 'drawer, drawers, cupboard, cupboards', [854,486,1143,557], 'the desk', 'fixed', 'A small cupboard at each end of the desk, shut.', 'desk'),
+ ('chair', 'chair, seat, office chair', [950,457,1043,593], 'the floor, at the desk', 'big', 'A grey office chair on wheels, pushed under the desk.', 'desk'),
+ ('underDesk', 'under the desk', [930,490,1080,560], 'the floor', 'gap', 'The dark space under the desk.', 'underDesk'),
+ ('hatch', 'hatch, hole, trapdoor, ladder', [621,800,883,950], 'the floor', 'fixed', 'A round hatch in the floor, open, with a ladder going down.', 'hatch'),
+ ('hatchLid', 'lid, hatch lid, wheel', [529,671,650,864], 'beside the hatch', 'fixed', 'The hatch lid, standing open, with a wheel on it.', 'hatch'),
+ ('door', 'door, sealed door, striped door', [129,236,400,843], 'the left wall', 'fixed', 'A heavy door with yellow and black stripes around it, shut.', 'toObservatory'),
+ ('wallPanels', 'panel, panels, screen, screens, keypad', [54,629,1936,750], 'the walls by both doorways', 'fixed', 'A small panel with a screen beside each doorway.', None),
+ ('wallBoxes', 'box, boxes, switch, switches', [780,135,1320,345], 'the back wall', 'fixed', 'Small boxes with lights on the back wall, with cables.', None),
+ ('grates', 'grate, grates, vent, vents, drain', [571,571,1564,864], 'the floor', 'fixed', 'Three slatted metal grates in the floor.', None),
+ ('wallVents', 'vent, vents, grille', [580,150,1520,450], 'the walls', 'fixed', 'Slatted vents low on the back wall and high on the right wall.', None),
+ ('pipes', 'pipe, pipes', [0,0,2000,250], 'the ceiling and upper walls', 'fixed', 'Pipes run along the ceiling and the tops of the walls.', 'pipes'),
+ ('lamps', 'lamp, lamps, light, lights', [30,150,1975,475], 'the walls', 'fixed', 'Four round caged lamps on the walls.', None),
+]

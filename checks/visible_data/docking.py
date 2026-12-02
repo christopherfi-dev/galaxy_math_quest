@@ -1,0 +1,21 @@
+ROOM = 'docking'
+T = [
+ ('ship', 'ship, spaceship, rocket, my ship, cockpit, wings', [436,464,836,764], 'the landing pad', 'fixed', 'A small white and orange ship with round windows and a glass cockpit, standing on its legs.', 'ship'),
+ ('pad', 'pad, landing pad, circle, stripes', [343,593,943,879], 'the floor, under the ship', 'fixed', 'A round landing pad with yellow and black stripes around its edge.', 'ship'),
+ ('book', 'book, visitors book, open book, pages', [683,307,814,365], 'the wooden stand', 'fixed', 'A big open book lying on a wooden stand.', 'book'),
+ ('lectern', 'stand, lectern, book stand, desk', [690,330,800,479], 'the floor, by the back wall', 'fixed', 'A wooden stand for the book.', 'book'),
+ ('crates', 'crate, crates, box, boxes', [486,326,636,486], 'the floor, against the back wall', 'big', 'Two closed crates stacked on top of each other: a brown one on a green one.', 'crate'),
+ ('hose', 'hose, cable, coil, pipe', [400,314,464,500], 'the left wall', 'fixed', 'A coiled black hose hangs on the left wall.', None),
+ ('stationDoor', 'door, big door, station door', [820,95,1180,430], 'the back wall', 'fixed', 'A big double door in the back wall, with green lights on each side.', 'toEntry'),
+ ('doorPanel', 'panel, keypad, screen, buttons', [1064,243,1121,321], 'the back door', 'fixed', 'A small panel with a green screen and buttons on the door.', None),
+ ('switch', 'switch, light switch, button', [1180,250,1225,335], 'the wall beside the station door', 'fixed', 'A small switch with a green light on the wall.', 'switch'),
+ ('cargoDoor', 'door, cargo door, big door, striped door', [129,236,400,843], 'the left wall', 'fixed', 'A heavy door with yellow and black stripes around it, shut.', 'cargo'),
+ ('tempbox', 'screen, panel, box, thermometer', [45,620,135,740], 'the left wall', 'fixed', 'A small panel with a lit screen on the left wall.', 'tempbox'),
+ ('wallPanel', 'panel, screen, keypad', [1883,629,1936,750], 'the right wall', 'fixed', 'A small panel with a lit screen on the right wall.', None),
+ ('vent', 'vent, grille', [1407,86,1471,140], 'the back wall, high up', 'fixed', 'A square air vent high on the back wall.', None),
+ ('grates', 'grate, grates, vent, vents, drain', [1354,464,1564,864], 'the floor', 'fixed', 'Three slatted metal grates in the floor.', None),
+ ('cables', 'cable, cables, wire, wires', [57,407,1571,1125], 'the floor', 'fixed', 'Black cables run along the floor by the walls.', None),
+ ('ceilingLights', 'light, lights, ceiling lights, strip lights', [614,25,1386,50], 'the ceiling', 'fixed', 'Long strip lights on the ceiling.', None),
+ ('lamps', 'lamp, lamps, light, lights', [30,85,1975,475], 'the walls', 'fixed', 'Six round caged lamps on the walls.', None),
+ ('pipes', 'pipe, pipes', [0,0,2000,260], 'the ceiling and upper walls', 'fixed', 'Thick pipes run along the ceiling at both sides.', None),
+]

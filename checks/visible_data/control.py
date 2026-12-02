@@ -1,0 +1,20 @@
+ROOM = 'control'
+T = [
+ ('mcScreen', 'screen, big screen, window, monitor', [493,86,907,364], 'the back wall', 'fixed', 'A very big dark screen on the back wall.', 'mcScreen'),
+ ('computer', 'computer, column, machine, tower, lights', [857,0,1129,700], 'the middle of the room, floor to ceiling', 'fixed', 'A tall round column of machinery from floor to ceiling, with small coloured lights.', 'computer'),
+ ('console', 'console, desk, controls, control desk, buttons, switches, levers', [964,521,1336,786], 'the floor, in front of the column', 'fixed', 'A curved control desk with three small screens, buttons, switches and two levers.', 'drawer'),
+ ('consoleScreens', 'screen, screens, monitor, monitors', [1100,543,1286,643], 'the control desk', 'fixed', 'Three small screens on the control desk.', 'drawer'),
+ ('keyboard', 'keyboard, keys', [1129,650,1229,693], 'the control desk', 'fixed', 'A keyboard on the control desk.', 'drawer'),
+ ('chairs', 'chair, chairs, seat, seats, office chair', [1050,607,1386,871], 'the floor, at the control desk', 'big', 'Three grey office chairs on wheels at the control desk.', None),
+ ('greenBox', 'box, case, green box, toolbox, crate', [561,364,693,471], 'the floor, against the back wall', 'big', 'A green metal case on the floor, with a small screen and buttons on its front.', None),
+ ('wallChart', 'chart, frame, board, picture', [1314,186,1500,343], 'the back wall', 'fixed', 'A big frame on the wall with a blank cream sheet in it.', 'wallChart'),
+ ('wallBox', 'box, panel, screen, switch', [1200,229,1247,293], 'the back wall', 'fixed', 'A small box on the wall with a little screen and two buttons.', None),
+ ('thermo', 'thermometer', [1874,590,1926,737], 'the right wall', 'fixed', 'A thermometer on the right wall.', 'thermo'),
+ ('sign', 'sign, plaque, plate, label', [1923,640,1975,760], 'the right wall, beside the thermometer', 'fixed', 'A small blank sign beside the thermometer.', None),
+ ('vent', 'vent, grille', [1457,97,1514,150], 'the back wall, high up', 'fixed', 'A square air vent high on the wall.', None),
+ ('grates', 'grate, grates, vent, vents, drain', [571,571,1564,864], 'the floor', 'fixed', 'Three slatted metal grates in the floor.', None),
+ ('cables', 'cable, cables, wire, wires', [129,400,1343,943], 'the floor', 'fixed', 'Thick black cables lie on the floor by the walls.', None),
+ ('lamps', 'lamp, lamps, light, lights', [30,74,1975,475], 'the walls', 'fixed', 'Five round caged lamps on the walls.', None),
+ ('lightStrips', 'light, lights, strip lights', [440,30,1560,330], 'the back wall', 'fixed', 'Long blue strip lights along the back wall.', None),
+ ('pipes', 'pipe, pipes', [0,0,2000,260], 'the ceiling and upper walls', 'fixed', 'Pipes run along the ceiling at both sides.', None),
+]

@@ -73,7 +73,7 @@ room('greenhouse', 'R05', 'Greenhouse', True, False,
   [1000, 800, 'back'],
   [S('bed1', [400,340,700,500], [560,540], 'back'), S('bed2', [830,340,1170,480], [1000,520], 'back'),
    S('bed3', [1290,340,1590,500], [1400,560], 'back'), S('emptyBed', [180,500,470,800], [500,740], 'left'),
-   S('can', [1430,600,1530,680], [1400,720], 'right'), S('thermo', [219,418,277,558], [520,600], 'left'),
+   S('can', [1430,600,1530,680], [1400,720], 'right'), S('growTimer', [452,300,500,372], [520,600], 'back'), S('growLight', [500,236,790,336], [620,560], 'back'), S('thermo', [219,418,277,558], [520,600], 'left'),
    S('vent', [640,20,800,130], [720,520], 'back', ('observatory', 'vent', 0, -1)),      # before the window: its box lies inside the window's
    S('window', [440,0,1500,240], [1000,700], 'back'),
    S('toLiving', [1600,230,1860,830], [1720,820], 'right', ('living', 'toGreenhouse', 1, 0)),
@@ -99,7 +99,7 @@ room('common', 'R07', 'Common Room', True, False,
   [1000, 800, 'back'],
   [S('bigScreen', [550,170,780,310], [700,520], 'back'),
    S('seat1', [500,330,595,490], [560,530], 'back'), S('seat2', [595,330,690,490], [650,530], 'back'), S('seat3', [690,330,790,490], [740,530], 'back'),
-   S('cardTable', [400,540,820,780], [870,700], 'left'), S('bikeChart', [1460,160,1560,300], [1470,560], 'back'),
+   S('cardTable', [400,540,820,780], [870,700], 'left'), S('bikeChart', [1384,186,1500,292], [1470,560], 'back'),
    S('bike', [1230,270,1460,540], [1340,580], 'back'),
    S('toControl', [840,80,1160,410], [1000,440], 'back', ('control', 'toCommon', 0, -1)),
    S('toLiving', [100,230,400,830], [300,810], 'left', ('living', 'toCommon', -1, 0)),
@@ -205,13 +205,21 @@ FURNITURE = {
   'galley': [[410,370,790,540], [1280,370,1430,435], [1060,560,1530,785], [1285,790,1385,865]], 'fuel': [[430,410,690,560]],
   'sickbay': [[205,480,780,800], [220,800,370,860], [460,775,600,860]], 'food': [[410,310,550,550], [570,430,750,515], [1280,430,1470,590], [1460,310,1590,550], [400,650,550,690]],
 }
+# drawn pieces (checks/rooms_draw_props.py) [Proposal]: laid on the picture at their box; the game shows each as the story needs
+PROPS = {
+  'common':     {'bikeChart': "{ img: 'bike_chart', box: [1384,186,1500,292] }"},
+  'greenhouse': {'growLight': "{ img: 'grow_light_off', imgOn: 'grow_light_on', glow: { img: 'grow_light_glow', box: [470,300,800,520] }, box: [500,236,790,336] }",
+                 'growTimer': "{ img: 'grow_timer', box: [452,300,500,372] }"},
+  'sickbay':    {'heightMarks': "{ img: 'height_marks', box: [1192,150,1262,260] }"},
+}
 FACES = {
   'fuel':       {'pumpPanel': [[477,369],[561,349],[562,398],[479,418]]},   # J12: the pump's dial panel (its three small dials have painted needles: cover them, see MARKS)
   'food':       {'sortShelf': [[1234,204],[1426,204],[1426,372],[1234,372]], 'crate1Front': [[628,494],[748,463],[748,512],[628,546]], 'crate2Front': [[1278,494],[1404,528],[1404,588],[1278,551]]},   # J9: the two crates' front panels too   # J7: the back-right shelves' upper two shelves (the open crate hides the lowest)
+  'common':     {'bikeChartLeft': [[1398,214],[1438,214],[1438,276],[1398,276]], 'bikeChartRight': [[1446,214],[1486,214],[1486,276],[1446,276]]},   # J3: the two chart panels on the sheet
   'galley':     {'foodChart': [[643,190],[787,190],[787,280],[643,280]], 'drinksChart': [[1276,104],[1424,104],[1424,168],[1276,168]]},   # J8: inside the empty frame; the bare wall above the fridge
   'living':     {'thermoSign': [[1225,219],[1300,218],[1300,267],[1225,268]]},
   'engine':     {'thermoSign': [[166,547],[253,502],[267,593],[182,654]]},
-  'greenhouse': {'thermoSign': [[279,410],[347,354],[351,405],[285,466]]},
+  'greenhouse': {'thermoSign': [[279,410],[347,354],[351,405],[285,466]], 'growTimer': [[463,313],[489,313],[489,331],[463,331]]},   # growTimer: J10, the timer's screen
   'control':    {'thermoSign': [[1935,646],[1973,680],[1960,760],[1923,726]]},
 }
 # small round marks, [x, y, r]: the pump's three painted dials, each with a painted needle the game covers
@@ -309,6 +317,7 @@ for rid, r in R.items():
     if rid in FRONTS: lines.append("      fronts: %s," % FRONTS[rid])
     if rid in FURNITURE: lines.append("      furniture: %s,   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)" % json.dumps(FURNITURE[rid]).replace(' ', ''))
     if rid in FACES: lines.append("      faces: { " + ", ".join("%s: %s" % (k, json.dumps(v).replace(' ', '')) for k, v in FACES[rid].items()) + " },   // blank faces the game writes on (corners: TL, TR, BR, BL)")
+    if rid in PROPS: lines.append("      props2: { " + ", ".join("%s: %s" % (k, v) for k, v in PROPS[rid].items()) + " },   // drawn pieces laid flat on the picture: img (and imgOn for its lit state), box in picture units (checks/rooms_draw_props.py)")
     pl = lambda k, v: ("%s: { img: '%s', x: %d, y: %d, h: %d }" % ((k,) + v)) if v[0] else ("%s: { img: null, x: %d, y: %d, h: %d, w: %d }" % ((k,) + v[1:]))   # img None: no cut-out, the game draws it (w wide)
     if rid in PLACES: lines.append("      places: { " + ", ".join(pl(k, v) for k, v in PLACES[rid].items()) + " },   // where the cut-outs stand (the builder places them)")
     lines.append("      spots: [")

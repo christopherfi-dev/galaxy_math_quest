@@ -61,7 +61,7 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
         ['food', 'take crate', /^(?![\s\S]*(Behind the crates|gap behind))[\s\S]*crate/i], ['food', 'take crates', /^(?![\s\S]*(Behind the crates|gap behind))[\s\S]*crate/i],
         ['food', 'look at the crates', /^(?![\s\S]*(Behind the crates|gap behind))/, 'job-ok'], ['food', 'look behind the crates', /Behind the crates/], ['food', 'look in the gap', /Behind the crates/],
         // the crew's lockers, and Nok's locked one
-        ['living', 'open lockers', /^The crew's lockers\./], ['living', 'open locker', /^The crew's lockers\..*NOK is locked/], ['living', "open nok's locker", /NOK\. It is locked|locked/],
+        ['living', 'open lockers', /^The crew's lockers\./], ['living', 'open locker', /^The crew's lockers\..*gold padlock, is locked/], ['living', "open nok's locker", /NOK\. It is locked|locked/],
         ['living', 'open the lockers', /^The crew's lockers\./], ['living', 'put cup in lockers', /in the lockers\. It stays there/], ['living', 'look in lockers', /Inside: Nok's cup of cocoa/], ['living', 'open lockers', /Inside: Nok's cup of cocoa/],
         ['living', 'look in locker', /Inside: Nok's cup of cocoa/], ['living', 'take cup', /back/] ];
       for (const [r, c, re, jobOk] of WORDS) { await place(r); const res = await type(c);
@@ -84,7 +84,7 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
     for (const [r, th] of loose) { await place(r); const res = await type(`take ${th}`); want(`${name}: "take ${th}" in the ${r} puts it in the Bag`, /It goes in your Bag/.test(res.line), res.line); }
     want(`${name}: everything loose is in the Bag`, await p.evaluate(() => ['cup', 'peas', 'diary', 'note', 'can', 'clipboard', 'suit'].every(k => TS().pocket.indexOf(k) >= 0)), await p.evaluate(() => TS().pocket.join()));
     want(`${name}: a taken thing leaves the HERE list and its picture`, await p.evaluate(() => { TS().room = 'galley'; return !tHere().some(x => x[1] === 'cup') && TS().taken.cup === true; }));
-    await place('galley'); const tc = await type('look cup'); want(`${name}: tapping where the cup stood says it was taken`, /Nothing there now: you took/.test(tc.line) || /You don't see/.test(tc.line), tc.line);
+    await place('galley'); const tc = await type('look cup'); want(`${name}: looking where the cup stood says it was taken (or that it is in the Bag)`, /Nothing there now: you took/.test(tc.line) || /You don't see/.test(tc.line) || /is in your Bag/.test(tc.line), tc.line);
     // the jobs still start
     const starts = await p.evaluate(() => { const J = TJ(), t = TS(), out = {}, opened = () => !!($('tjob') && !$('tjob').hidden) || !!document.querySelector('#toy button');
       J.asked14 = true; J.seen.ch1 = J.seen.ch2 = J.seen.ch3 = J.seen.ch4 = J.seen.ch5 = true; save();
