@@ -252,11 +252,12 @@ Marc: "you want to take everything." Most loose things are cut-outs, which the g
 
 ## 12. Small painted things a child can take (2 December; the builder's 123)
 
-The main thread chose these six. The pill bottles wait for Marc's word. The pillows, blankets and playing cards need a Gemini redo of their rooms.
+The main thread chose these six. Later the same day Marc decided the pill bottles: they are empty vitamin containers a child may take, so they are the seventh. Their patch is filled along the lines behind them: the bed's post down, its rail at a slant, the table's rim across. The pillows, blankets and playing cards need a Gemini redo of their rooms.
 
 | Room | Cover id | Flag the game sets | Cut-out (for the Bag) | Cut-out box |
 |---|---|---|---|---|
 | sickbay | `tray` | `trayTaken` | `tray` | [281,681,342,721] |
+| sickbay | `bottles` | `bottlesTaken` | `bottles` (both, one piece) | [228,656,292,714] |
 | living | `slippersLeft` | `slippersLeftTaken` | `slippers_left` | [625,491,690,533] |
 | living | `slippersRight` | `slippersRightTaken` | `slippers_right` | [1301,489,1364,533] |
 | common | `mug` | `commonMugTaken` | `common_mug` | [786,393,819,425] |

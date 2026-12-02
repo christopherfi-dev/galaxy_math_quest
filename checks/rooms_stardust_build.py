@@ -215,12 +215,12 @@ PROPS = {
 # taking small painted things (checks/rooms_take_patches.py): when the game sets the flag, the patch (the room without the thing) is
 # laid on the picture; the cut-out is for the Bag. [Proposal; the builder's 123, Marc: "you want to take everything"]
 COVERS = {
-  'sickbay': {'tray': ('trayTaken', [274,673,349,729])},
+  'sickbay': {'tray': ('trayTaken', [274,673,349,729]), 'bottles': ('bottlesTaken', [221,649,299,721])},   # bottles: empty vitamin containers (Marc, 2 December)
   'living':  {'slippersLeft': ('slippersLeftTaken', [618,483,697,541], 'slippers_left'), 'slippersRight': ('slippersRightTaken', [1294,481,1371,541], 'slippers_right')},
   'common':  {'mug': ('commonMugTaken', [780,386,826,432], 'common_mug'), 'plant': ('plantTaken', [807,353,855,420])},
   'galley':  {'counterTin': ('counterTinTaken', [517,291,567,352], 'counter_tin')},
 }
-CUTBOX = {'tray': [281,681,342,721], 'slippers_left': [625,491,690,533], 'slippers_right': [1301,489,1364,533], 'common_mug': [786,393,819,425], 'plant': [814,360,848,414], 'counter_tin': [524,297,560,345]}
+CUTBOX = {'bottles': [228,656,292,714], 'tray': [281,681,342,721], 'slippers_left': [625,491,690,533], 'slippers_right': [1301,489,1364,533], 'common_mug': [786,393,819,425], 'plant': [814,360,848,414], 'counter_tin': [524,297,560,345]}
 FACES = {
   'fuel':       {'pumpPanel': [[477,369],[561,349],[562,398],[479,418]]},   # J12: the pump's dial panel (its three small dials have painted needles: cover them, see MARKS)
   'food':       {'sortShelf': [[1234,204],[1426,204],[1426,372],[1234,372]], 'crate1Front': [[628,494],[748,463],[748,512],[628,546]], 'crate2Front': [[1278,494],[1404,528],[1404,588],[1278,551]]},   # J9: the two crates' front panels too   # J7: the back-right shelves' upper two shelves (the open crate hides the lowest)
