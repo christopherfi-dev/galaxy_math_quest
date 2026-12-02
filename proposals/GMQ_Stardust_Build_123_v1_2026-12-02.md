@@ -134,3 +134,10 @@ Pictures in `proposals/pictures_stardust_123_2026-12-02/`: the Greenhouse with t
   - "look behind the door" in every room;
   - the mattress: typed, and tapped;
   - "look closely at the height chart" and "examine the duty board".
+- **The crates in Food Storage** (the rooms thread, 2 December): both open crates in the picture are packing crates (J9). The game had called the left one "sealed stores", with the heap's words, and J7's hints pointed at it. Now both crates are packing crates, and tapping either goes to J9. The heap of sealed stores is the spot `stores` (drawn by the game), and J7's cues and hints point there.
+- **Six painted things can now be taken** (the rooms thread's 99815d1, chosen by the main thread): the Sick Bay tray, both pairs of slippers, the Common Room's mug and plant, and the Galley's counter tin.
+  - When one is taken, a small patch of the room without it is laid on, dark and lit, in any order.
+  - It goes in the Bag, and can be dropped or put elsewhere (drawn with its own cut-out).
+  - It stays taken after a reload.
+  - The pill bottles stay, waiting on Marc. The pillows, blankets and cards would need the room painted again.
+- Pictures: `common_before.png`, `common_after.png` (mug and plant taken), `sickbay_tray_taken.png`, `galley_tin_taken.png`.

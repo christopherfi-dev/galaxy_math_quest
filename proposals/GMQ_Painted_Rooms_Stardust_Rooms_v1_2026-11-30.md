@@ -249,3 +249,24 @@ Marc: "you want to take everything." Most loose things are cut-outs, which the g
   - the tins on the high shelf (Galley)
   - the playing cards and the potted plant (Common Room)
   - the green box (Control Room)
+
+## 12. Small painted things a child can take (2 December; the builder's 123)
+
+The main thread chose these six. The pill bottles wait for Marc's word. The pillows, blankets and playing cards need a Gemini redo of their rooms.
+
+| Room | Cover id | Flag the game sets | Cut-out (for the Bag) | Cut-out box |
+|---|---|---|---|---|
+| sickbay | `tray` | `trayTaken` | `tray` | [281,681,342,721] |
+| living | `slippersLeft` | `slippersLeftTaken` | `slippers_left` | [625,491,690,533] |
+| living | `slippersRight` | `slippersRightTaken` | `slippers_right` | [1301,489,1364,533] |
+| common | `mug` | `commonMugTaken` | `common_mug` | [786,393,819,425] |
+| common | `plant` | `plantTaken` | `plant` | [814,360,848,414] |
+| galley | `counterTin` | `counterTinTaken` | `counter_tin` | [524,297,560,345] |
+
+- **Covers, not whole pictures.** A room's `covers` lays a small patch of the room without the thing (dark and lit, fading with the lights) once its flag is set. So several things in one room can be taken in any order. The mug and the plant share a table; each patch is made with the other one already gone, and kept off the other while it is still there. All three combinations were checked by eye.
+- **How the patches were made:** `checks/rooms_take_patches.py`.
+  - Some holes are filled from the picture beside them, row by row, so the lines that ran behind the thing stay sharp: the wall seam and door frame behind the plant, and the baseboard behind the tin.
+  - The others are smoothed in from all sides, with any outline the thing hid drawn again: the tray table's rim, and the side table's edge behind the mug.
+- **The cut-outs keep only what differs from the room behind**, so the floor between the slippers and the wall between the plant's leaves drop out. A little of the slippers' shadow stays.
+- **Not perfect:** the tray's patch is a soft grey on the tray table; it reads as the table at game size, but not up close.
+- **Checks:** `rooms_stardust_walk_test` checks that each patch shows only once its flag is set and hides again when it is cleared.

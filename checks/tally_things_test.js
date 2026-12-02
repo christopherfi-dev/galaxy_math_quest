@@ -89,7 +89,7 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
     const starts = await p.evaluate(() => { const J = TJ(), t = TS(), out = {}, opened = () => !!($('tjob') && !$('tjob').hidden) || !!document.querySelector('#toy button');
       J.asked14 = true; J.seen.ch1 = J.seen.ch2 = J.seen.ch3 = J.seen.ch4 = J.seen.ch5 = true; save();
       t.room = 'greenhouse'; tSpot('bed3'); out.j14 = opened(); tjClose(); closeToy();
-      t.chief = 'free'; J.askedC = true; t.room = 'food'; tSpot('crate1'); out.j7 = opened(); tjClose(); closeToy();
+      t.chief = 'free'; J.askedC = true; t.room = 'food'; tSpot('stores'); out.j7 = opened(); tjClose(); closeToy();
       J.done.j6 = true; t.room = 'listening'; tSpot('radio'); out.j13 = opened(); tjClose(); closeToy();
       J.asked4 = true; t.room = 'control'; out.j4 = tjChart() !== false && opened(); tjClose(); closeToy();
       return out; });

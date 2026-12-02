@@ -67,8 +67,17 @@ const DEAD = /Tap a thing in the picture to look at it\. Or type/, NOTSEE = /You
     want(`[${r}] a tap on the centre of each small new thing, and of each way out, gives that thing`, !lost.length, lost.map(x => x.join('->')).join(', ')); }
   // one real tap, walked: the Sick Bay's pills
   await place('sickbay'); await p.evaluate(() => { window.__said = []; const s = TALLY.api.ROOMS.sickbay.spots.find(q => q.id === 'v:pills'); TALLY.api.tapAt((s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2); });
-  await p.waitForFunction(() => window.__said.length > 0, null, { timeout: 8000 }).catch(() => {}); const tp = await p.evaluate(() => window.__said.slice(-1)[0] || '');
+  await p.waitForFunction(() => window.__said.some(x => /bottles/.test(x)), null, { timeout: 8000 }).catch(() => {}); const tp = await p.evaluate(() => window.__said.find(x => /bottles/.test(x)) || window.__said.slice(-1)[0] || '');
   want('[sickbay] a tap on the pill bottles walks there and says what they are', /bottles/.test(tp), tp);
+  // [v123.1] six painted things can be taken (the rooms thread's covers): into the Bag, the patch laid on, and it stays taken after a reload
+  const SIX = [['sickbay', 'tray', 'trayTaken', 'tray'], ['living', 'slippers', 'slippersLeftTaken', 'slippers'], ['common', 'mug', 'commonMugTaken', 'mug2'], ['common', 'plant', 'plantTaken', 'plant'], ['galley', 'tin', 'counterTinTaken', 'tin2']];
+  for (const [r, w, flag, k] of SIX) { await place(r); const res = await type(`take the ${w}`);
+    const st = await p.evaluate(([flag, k]) => ({ flag: !!TS()[flag], bag: TS().pocket.indexOf(k) >= 0, patch: [...document.querySelectorAll('#tallyview img, #tallyview image')].some(e => /_gone_/.test(e.getAttribute('src') || e.getAttribute('href') || '') && getComputedStyle(e.closest('[style]') || e).display !== 'none') }), [flag, k]);
+    want(`[${r}] "take the ${w}": it goes in the Bag and the picture loses it`, /goes in your Bag|go in your Bag/.test(res.line) && st.flag && st.bag, res.line + ' ' + JSON.stringify(st));
+    const again = await type(`look at the ${w}`); want(`[${r}] "look at the ${w}" after taking it says it was taken`, /Nothing there now: you took|is in your Bag/.test(again.line), again.line); }
+  await p.reload(); await sleep(1600); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} const o = window.say; window.__said = []; window.say = function (t) { window.__said.push(t); return o.apply(this, arguments); }; });
+  want('the six taken things stay taken after a reload', await p.evaluate(() => TS().trayTaken && TS().plantTaken && TS().pocket.indexOf('tin2') >= 0));
+  await place('food'); const cr = await type('take crate'); want('[food] "take crate": the packing crates (the heap of sealed stores is a different thing)', /packed right here/.test(cr.line), cr.line);
   // 5. the word scan
   const scan = await p.evaluate(() => { const NOT = TWORDSCAN_OK, out = {};
     Object.keys(TVIS).forEach(r => { TS().room = r; const have = new Set(); TVIS[r].forEach(it => it.words.join(' ').toLowerCase().split(/[^a-z]+/).forEach(w => have.add(w)));
