@@ -1,6 +1,6 @@
 # Battles on your server: the class guide (1 December 2026)
 
-**For:** Marc. **From:** the server thread. **Your class:** 16 children.
+**For:** Marc. **From:** the server thread. **Your class:** 16 children. [Conflict: CLAUDE.md says 14.]
 Everything here is **[Proposal]**, unless it says **[Source]** or **[Tested]**.
 Nothing changes on your site until you type it yourself.
 
@@ -118,7 +118,7 @@ Put the link and the steps on the board.
 
 | | Class link (GitHub Pages) | Your server (`/gmq-test/play.html`) |
 |---|---|---|
-| Game | the same game (114) | the same game (114) |
+| Game | 120.1 today (the preview link has 123.2, not yet on either) | 120.1 (installed by Marc, 2 December) |
 | Saved where | on that iPad only | on your server: any iPad, with the name and number |
 | Battles | the computer only (the practice deck from the start; their own cards after the 15 station tasks) | classmates: practice battles from the start; friendly battles after the 15 station tasks **on the server** |
 | Progress | stays there | starts new; class-link progress does not come over |
