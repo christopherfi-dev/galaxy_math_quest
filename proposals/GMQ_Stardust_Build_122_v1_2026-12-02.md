@@ -35,7 +35,7 @@ Also:
 | The bike chart (minutes and km) | J3 | Monday: 20 minutes, 8 km | Tuesday's km: 10 | Which day went wrong? Thursday. Teo's note then shows. |
 | The reports chart (two lines) | J4 | Monday 14: between the lines | Tuesday: over by 2 | Thursday: under by 4 |
 | The Chief's clipboard (sort two ways) | J7 | Plasters: Bandages | Eye drops: tap Medicines | Sun cream (month 2), burn cream (month 9): tap their boxes |
-| The drinks chart (first and last month) | J8 | Tea fell by 1 | Cocoa fell by 8 | Juice fell by 1; which fell most? Cocoa |
+| The drinks chart (first and last month) | J8 | Tea fell by 1 (10, then 9; 122.1) | Cocoa fell by 8 | Juice fell by 1; which fell most? Cocoa |
 | The battery plan (people × months) | J9 | 4 people × 2 months = 8 | Small: 8 × 1 = 8 | Big: 8 × 2 = 16; cheap ones go in part 1 |
 | The glass test tank (parts of a whole) | J12 | 10 litres in 5 parts: 2 litres each | 3 parts full: 6 litres | 4 more to fill it; tap the gauge's mark (the third) |
 | Last season's bean pods (a line plot) | J11 | The first X: 5 cm; two at 5 and a half | Exactly 6 cm: 3 | At least 6 and a half: 4 |
@@ -82,3 +82,14 @@ Each is still a finished example, to look at only. Found by searching the game f
 ## 6. Tests
 
 See `checks/RUN_ALL.md`, version 122. Pictures: `proposals/pictures_stardust_122_2026-12-02/` (the printout, the clipboard, the battery plan, the glass tank and Handbook chapter 1, at iPad sideways, iPad upright and a phone).
+
+## 7. Version 122.1 (the main thread's review): "we do" never shows the answer
+
+The rule [Source: the main thread, 2 December]: in "we do", the help shows the first part of the thinking, never the last number or the last place.
+
+- **Ravi's printout:** the glow was a circle exactly on the answer dot. Now the across part is done together: the first burst's beeps are numbered 1 to 6, "6 beeps: 6 across", and the up-line at 6 across glows. The child counts the second burst and taps on that line. Nothing glows on the dot.
+- **Handbook ch. 1 (February):** only "5" is written on the bundle. The child counts on.
+- **Handbook ch. 2 (Ada):** only the first picture is labelled "5". The child counts on in fives.
+- **The drinks chart:** tea is now 10, then 9 (it fell by 1, as before). It was 8, then 7, and the written "8" equalled cocoa's fall, the child's answer.
+- **A new check** in `tally_jobs_test.js`, on all 13 examples: on the "we do" step, before the child answers, no number written in the picture equals the answer, and on the grid no glow sits on the answer's dot.
+- Pictures: `v1221_*.png` in `proposals/pictures_stardust_122_2026-12-02/`.

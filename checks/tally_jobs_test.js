@@ -235,7 +235,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await readAll();
     // J8
     await p.evaluate(() => { TS().room = 'galley'; tSpot('foodChart'); }); await sleep(200);
-    want(`${name}: J8: the Galley's drinks chart first, done together (it starts with tea)`, /Tea: 8 in the first month, then 7/.test(await desk()));
+    want(`${name}: J8: the Galley's drinks chart first, done together (it starts with tea)`, /Tea: 10 in the first month, then 9/.test(await desk()));
     await click('tjgo'); if (name === 'upright') await shot('16_j8');
     const E = await p.evaluate(() => { const v = tjWarm(); return { fell: v.fell, by: v.by }; }), kinds = await p.evaluate(() => [...new Set([...TJ8A, ...TJ8B])]);
     await click('tjk' + kinds.indexOf('Fruits')); await p.evaluate(() => { $('tjn').value = '100'; $('tjok').click(); }); await sleep(100);
@@ -375,6 +375,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     console.log(`${name}: examples done together: ${TOG.map(x => x.key + ' [' + x.steps.join(' ') + ']').join(', ')}`);
     want(`${name}: the examples on the road were done together (at least 10 met)`, new Set(TOG.map(x => x.key)).size >= 10, TOG.map(x => x.key).join());
     want(`${name}: each example: I do, then we do, then you do`, TOG.every(x => x.steps[0] === 'i' && x.steps.indexOf('we') > 0 && x.steps[x.steps.length - 1] === 'you' && x.steps.indexOf('you') > x.steps.indexOf('we')), JSON.stringify(TOG));
+    if (name === 'ipad') {      // [v122.1, the main thread] "we do" never shows the answer: no number written in the picture equals it, and on the grid no glow sits on the answer's dot
+      const EXS = { ch1: 'tjHandbook(1, null)', ch2: 'tjHandbook(2, null)', ch3: 'tjHandbook(3, null)', ch4: 'tjHandbook(4, null)', ch5: 'tjHandbook(5, null)', bike: 'tjBike(null)', reports: 'tjReports(null)', meds: 'tjMeds(null)', drinks: 'tjDrinks(null)', batt: 'tjBatteries(null)', glass: 'tjGlass(null)', pods: 'tjPods(null)', printout: 'tjPrintout(null)' };
+      for (const [k, open] of Object.entries(EXS)) {
+        const r = await p.evaluate(([k, open]) => { const J = TJ(); J.tog = J.tog || {}; const keep = J.tog[k]; J.tog[k] = { k: 0, h: {} }; save(); (new Function(open))(); let n = 0; while (TJTOGNOW && TJTOGNOW.who === 'i' && n++ < 5) $('tjnext').click();
+          const now = TJTOGNOW, out = { who: now && now.who, kind: now && now.kind, ans: now && now.ans, written: [], dotGlow: false };
+          out.written = [...document.querySelectorAll('#tjob text[paint-order]')].map(t => t.textContent.trim());
+          if (now && now.kind === 'grid') { const X = 50 + now.ans[0] * 44, Y = 470 - now.ans[1] * 44; out.dotGlow = [...document.querySelectorAll('#tjob .tjgridpic circle')].some(c => Math.abs(+c.getAttribute('cx') - X) < 12 && Math.abs(+c.getAttribute('cy') - Y) < 12); }
+          tjClose(); J.tog[k] = keep; save(); return out; }, [k, open]);
+        want(`${name}: ${k}: the "we do" step comes after the game's step`, r.who === 'we', JSON.stringify(r));
+        if (r.kind === 'num') want(`${name}: ${k}: "we do" writes no number equal to the answer (${r.ans}) in the picture`, r.written.indexOf(String(r.ans)) < 0, r.written.join(' | '));
+        if (r.kind === 'grid') want(`${name}: ${k}: "we do" has no glow on the answer's dot`, !r.dotGlow, JSON.stringify(r.ans)); } }
     if (name === 'ipad') {      // wrong answers in the together part, leaving half-way and coming back, closing the game and opening it again
       await p.evaluate(() => { const J = TJ(); delete J.tog.pods; J.seen.pods = false; save(); tjPods(null); }); await sleep(150);
       await p.evaluate(() => $('tjnext').click()); await sleep(100);
