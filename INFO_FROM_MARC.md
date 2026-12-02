@@ -1429,3 +1429,4 @@ These are Marc's words, tidied. They are not on the form above.
   - **"Push to the class the latest update."** 123.2 to the class link, after the wider checks.
   - Sent: to the builder, 124 (vitamins, give anything to Nok, keep the buttons); to the painted rooms thread, a cut-out of the two bottles.
   - **Pushed:** 123.2 is on the class link (2 December), after the wider checks passed.
+- **Version 124 (the Stardust builder, 2 December), from Marc's decisions of 2 December.** Keep the tap buttons ("yes"). "Pills - call them vitamins. empty vitamin containers. astronauts need them for extra nutrition... one can be calcium (for strong bones)... kids take them. they do nothing." "Nok should be able to take and respond to anything given... as long as they don't affect any quests." Done as 124. The other vitamin names (Vitamin D, Vitamin C) and Nok's lines, except "Oh thanks! I just finished these.", are [Proposal], checked with the story thread.
