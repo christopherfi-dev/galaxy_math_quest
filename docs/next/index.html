@@ -9425,8 +9425,14 @@ function tjPrintout(then) { const J = TJ(); J.seen.printout = true; save();
   const words = 'An old printout from the radio, pinned to the wall. Ravi wrote the rule under it: "Each dot comes in two bursts. First burst: steps across. Second burst: steps up." The first two bursts were 5 beeps, then 9 beeps: 5 across, 9 up. The next were 6, then 6: 6 across, 6 up. Join the dots in order, and the old signal drew a star.';
   const rows = TSTAR.map((p, i) => i < 2 ? `<div class="tj13big"><div class="tj13b"><small>first burst</small>${tjBeepsH(p[0])}</div><div class="tj13b"><small>second burst</small>${tjBeepsH(p[1])}</div><div class="tj13lab">${p[0]} across, ${p[1]} up</div></div>` : `<div class="tj13done">${p[0]} across, ${p[1]} up</div>`).join('');
   tjOpen(`<div class="tjtwo tjkeep tj13 tjwiden"><div class="tjsheet tjnarrow"><h4>The old signal</h4>${rows}<p class="tj13rule">First burst: steps across. Second burst: steps up.</p></div><div class="tjsheet tjwide">${tjGrid({ dots: TSTAR, closed: true, fill: 'rgba(255,220,90,.35)' })}</div></div>`,
-    `<p class="eyebrow">The Listening Room · a finished printout, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the radio' : 'Step back')}</div>`, 'j13');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+    `<p class="eyebrow">The Listening Room · ${then ? 'a finished printout, as an example' : 'Ravi\'s old printout, on the wall'}</p><p class="q">${words}</p>${then ? '' : `<p class="q"><b>${tjPrintNext()}</b></p>`}<div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the radio' : 'Step back')}</div>`, 'j13');
+  tjOn('tjread', () => tjRead(then ? words : words + ' ' + tjPrintNext())); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+/* [v121, the main thread] Marc, 2 December, tapping the printout on the wall: "Why is this one finished for me?" The wall's printout is Ravi's old,
+   finished example; seen on its own, it now says what is the child's to do, and where (the radio), by the state of the job. */
+function tjPrintNext() { const J = TJ(), t = TS();
+  if (J.done.j13) return 'You read the new beeps the same way, and they drew Planet Nourish.';
+  if (t.power && tjAsked13()) return 'The radio is beeping again, in new bursts. Nobody has read them yet. Read them the same way: tap the radio.';
+  return 'The radio is quiet for now. When it beeps again, this is how to read it.'; }
 /* ---- J13, the map in the beeps (job 6, ending 3 with the crew's place) */
 const tjAsked13 = () => { const J = TJ(); return !!(J.asked13 || J.done.j6); };
 function tjJ13Start() { const J = TJ(), t = TS();
