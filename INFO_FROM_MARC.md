@@ -1428,3 +1428,4 @@ These are Marc's words, tidied. They are not on the form above.
   - **"KIS station worked..i think? where did things get done in advance?"** Likely cause (not yet confirmed with Marc): by his 28 November decision, a cadet's first log-in on the server keeps the game that device already holds for the server's site (`netFirst` in the game; the server's `first_from`, shown on the Desk). A device that played the server page before (the 29 and 30 November tests) passes that game to the next new cadet. A child's own iPad that never opened the server page starts new. Asked Marc which device and name, and to look at that cadet on the Desk.
   - **"Push to the class the latest update."** 123.2 to the class link, after the wider checks.
   - Sent: to the builder, 124 (vitamins, give anything to Nok, keep the buttons); to the painted rooms thread, a cut-out of the two bottles.
+  - **Pushed:** 123.2 is on the class link (2 December), after the wider checks passed.
