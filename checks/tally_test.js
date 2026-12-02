@@ -151,7 +151,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await tap(p, 'diary'); want("station: the Chief's diary", await p.evaluate(() => !!S.tally.found.diary));
     await goTo(p, 'greenhouse');
     await goTo(p, 'water'); await goTo(p, 'sickbay');
-    await tap(p, 'cupboard'); await btn(p, /first-aid kit/); await tap(p, 'underBed'); await btn(p, /Look under the bed/); await tap(p, 'heightChart');
+    await tap(p, 'cupboard'); await btn(p, /first-aid kit/); await tap(p, 'underBed'); await btn(p, /Look under the bed/); await tap(p, 'heightChart'); await btn(p, /Look closely/);      /* [v123] the faint marks are looked at by choice */
     want('station: the Sick Bay: the kit, the notebook and Mop\'s mark', await p.evaluate(() => S.tally.pocket.indexOf('firstaid') >= 0 && S.tally.found.notebook && S.tally.found.height), await p.evaluate(() => JSON.stringify(S.tally.found)));
     await goTo(p, 'food'); await tap(p, 'behindCrates'); await btn(p, /Look behind the crates/);
     await tap(p, 'crate2'); want('station: the packing crate (J9, version 117) waits until the stores are sorted', /We sort the stores first/.test(await lastLine(p)), await lastLine(p));

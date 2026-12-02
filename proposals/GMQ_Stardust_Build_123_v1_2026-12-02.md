@@ -100,11 +100,15 @@ The Stardust builder, 2 December 2026. Branch `claude/stardust-build-2026-11-30`
 
 ## 3. Not right yet (said plainly)
 
-- **Three things still need a picture.** The words are changed, but a job happens at each, so I asked the rooms thread for cut-outs:
-  - the bike chart (J3's example: a sheet on the bike's stand with two charts);
-  - the grow-light over the back-left plant bed (J10);
-  - optionally, the faint crew marks on the height chart.
-- **The painted small things can't go in the Bag** (pill bottles, tray, pillows, slippers, mug, plant, blankets, cards, a tin): they would stay in the picture. For now, "take" picks them up and puts them back. With a cut-out and a picture without each, they could be taken [Proposal; asked of the rooms thread].
+- **Three things are now drawn** (the rooms thread's d8db472, drawn in code in the rooms' style):
+  - the bike chart on the wall behind the bike, with the game's two charts on it (minutes and distance);
+  - the grow-light over the back-left bed, which glows pink once J10's timer is set, and its timer box ("ON" when set);
+  - four faint pencil marks on the height chart; Mop's low mark is drawn only after the child has looked closely.
+  The list now has 302 things.
+- **The painted small things can't go in the Bag yet**: they would stay in the picture. For now, "take" picks them up and puts them back.
+  - The rooms thread can cut out the pill bottles and the tray, both pairs of slippers, the Common Room's mug and plant, and the Galley's counter tin, at about 15 minutes each.
+  - It can't cut out the pillows, the blankets or the cards: the bed or table under them would need a new picture.
+  - [Proposal: the main thread decides whether to ask for them.]
 - **Very wide things and the floor's own marks** (lamps, pipes, floor grates, cables on the floor, painted lines) answer typed words only. If they were tap spots, a tap on the open floor would show "Three slatted metal grates" instead of walking: the update test caught this.
 - **The list maps its two open crates in Food Storage** to the spot `crate1`, which is the heap of sealed stores (J7). In the game their words go to `crate2`, the packing crates (J9). [Conflict, asked of the rooms thread: should the list's `existing` say crate2 for both?]
 - **A full Bag:** 16 finds on top of the trail items. The Bag folds after five of Tally Station's things ("+ N more"). Pictured at phone size.

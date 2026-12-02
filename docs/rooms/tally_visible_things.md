@@ -27,16 +27,16 @@ For each of the 16 rooms, every thing a child can make out in the lit picture:
 | Listening Room | 17 | 5 | none |
 | Control Room | 17 | 10 | none |
 | Power Room | 16 | 7 | none |
-| Greenhouse | 15 | 7 | none |
+| Greenhouse | 17 | 7 | none |
 | Living Quarters | 29 | 17 | four pillows, the blankets, two pairs of slippers |
-| Common Room | 21 | 13 | a mug, a potted plant, the playing cards |
+| Common Room | 22 | 13 | a mug, a potted plant, the playing cards |
 | Engine Room | 13 | 7 | none |
 | Water Room | 14 | 7 | none |
 | Galley | 24 | 11 | the mug, a tin on the counter |
 | Fuel Store | 18 | 9 | none |
-| Sick Bay | 24 | 16 | the pillow, the two pill bottles, the tray |
+| Sick Bay | 25 | 16 | the pillow, the two pill bottles, the tray |
 | Food Storage | 19 | 10 | none |
-| **All** | **298** | **154** | |
+| **All** | **302** | **154** | |
 
 Big things a child might try to move (`big`): the Galley chairs, the Common Room stools, the Control Room chairs and green case, the Listening Room chair, the Sick Bay tray table and step, the Docking Bay crates, the Hangar wheel blocks, the Food Storage crates, the Chief's blankets.
 
@@ -54,7 +54,7 @@ Big things a child might try to move (`big`): the Galley chairs, the Common Room
   - "plates": there are no plates in the picture (see below).
   - "chairs" is `chairs`: four, around the table.
 
-## Named in the game's words, but not in the picture: 29
+## Named in the game's words, but not in the picture: 26
 
 The JSON's `namedOnly` lists each one, with where the words are and what the picture shows instead. For each, the builder either makes it real or changes the words. The biggest:
 - **Living Quarters, `chiefLocker`:** the words say "a slot for a key card". The picture shows a gold padlock. **[Conflict]**
@@ -84,3 +84,12 @@ The dark pictures show the same things, except one: the Listening Room's round w
 ## How it was checked
 
 Every box is drawn on its picture (the contact sheets) and looked at. Five boxes were moved a few units after that look. Boxes that cover a whole room (pipes, lamps, walls) are not drawn on the sheets.
+
+## Later, 2 December: four drawn pieces
+
+The builder needed three named things to be real, because a job happens at them. They are drawn by code (`checks/rooms_draw_props.py`), in the rooms' style, and laid on the pictures (`props2` in each room's data) **[Proposal: one small Gemini sheet could replace them]**:
+- **Common Room, `bikeChart`:** a sheet pinned on the wall behind the bike, with two blank chart panels (faces `bikeChartLeft` and `bikeChartRight`, where the game draws J3's two charts).
+- **Greenhouse, `growLight`:** a lamp bar on two arms over the back-left bed. There is an off picture, an on picture (pink), and a soft glow on the soil. Also `growTimer`, a small box with a screen (face `growTimer`) for J10.
+- **Sick Bay, `heightMarks`:** four faint pencil lines on the height chart.
+
+So the list now has 302 things, and 26 are named only: the grow-light, the bike's charts and the height marks are real now. The other named-only entries are as of 121; the builder has since changed those words (its message of 2 December).

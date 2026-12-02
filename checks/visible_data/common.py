@@ -21,4 +21,5 @@ T = [
  ('lowWall', 'wall, low wall, post, posts, rail', [60,820,1940,960], 'the floor, at the front', 'fixed', 'A low wooden-looking edge at the front of the room, with a post on each side of the way out.', None),
  ('lamps', 'lamp, lamps, light, lights', [30,85,1975,475], 'the walls', 'fixed', 'Six round caged lamps on the walls.', None),
  ('pipes', 'pipe, pipes', [0,0,2000,260], 'the ceiling and upper walls', 'fixed', 'Thick pipes run along the ceiling at both sides.', None),
+ ('bikeChart', 'chart, charts, sheet, paper, bike chart', [1384,186,1500,292], 'the wall behind the bike, pinned', 'fixed', 'A sheet pinned to the wall behind the bike, with two charts on it (drawn by the game).', 'bikeChart'),
 ]
