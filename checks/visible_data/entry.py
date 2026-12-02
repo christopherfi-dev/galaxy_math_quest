@@ -1,0 +1,20 @@
+ROOM = 'entry'
+T = [
+ ('suit', 'suit, space suit, spacesuit, helmet, astronaut', [622,201,743,427], 'a hook on the back wall', 'carry', 'A white space suit with orange knee pads and a helmet, hanging from the middle hook.', 'suit'),
+ ('hooks', 'hook, hooks, coat hooks, rack, peg, pegs', [554,186,793,231], 'the back wall', 'fixed', 'A row of five hooks on the wall. Only the middle one has something on it.', 'suit'),
+ ('benchLeft', 'bench, seat, wooden bench', [405,410,550,565], 'the floor, by the left wall', 'fixed', 'A wooden bench on metal legs by the left wall.', 'bench'),
+ ('benchRight', 'bench, seat, wooden bench', [1211,379,1450,464], 'the floor, against the back wall', 'fixed', 'A long wooden bench on metal legs against the back wall.', 'bench2'),
+ ('leftFrame', 'frame, picture, photo, photograph', [393,243,454,393], 'the left wall', 'fixed', 'A picture frame on the left wall with a plain cream board in it.', 'leftFrame'),
+ ('rightFrame', 'frame, picture, photo', [1540,271,1611,407], 'the right wall', 'fixed', 'A picture frame on the right wall with a plain cream board in it.', 'rightFrame'),
+ ('screen', 'screen, big screen, board, monitor', [1240,183,1436,317], 'the back wall', 'fixed', 'A big dark screen on the back wall.', 'dutyBoard'),
+ ('door', 'door, big door, striped door', [829,107,1171,429], 'the back wall', 'fixed', 'A big double door with yellow and black stripes around it, shut.', 'toCommon'),
+ ('doorPanel', 'panel, keypad, screen, buttons', [1064,243,1121,321], 'the back door', 'fixed', 'A small panel with a green screen and buttons on the back door.', None),
+ ('lightSwitch', 'switch, light switch, button', [1189,254,1217,303], 'the wall beside the back door', 'fixed', 'A small switch with a green light on the wall.', None),
+ ('socket', 'socket, plug, cable', [579,389,600,407], 'the wall under the hooks', 'fixed', 'A wall socket with a black cable plugged in.', None),
+ ('vent', 'vent, grille', [1407,86,1471,140], 'the back wall, high up', 'fixed', 'A square air vent high on the back wall.', None),
+ ('grates', 'grate, grates, vent, vents, drain', [429,464,1564,864], 'the floor', 'fixed', 'Five slatted metal grates in the floor.', None),
+ ('wallPanels', 'panel, panels, screen, screens, keypad', [54,629,1936,750], 'the walls by both side doorways', 'fixed', 'A small panel with a screen beside each side doorway.', None),
+ ('cables', 'cable, cables, wire, wires', [100,400,1950,950], 'the floor and walls', 'fixed', 'Black cables run from the wall panels down to the floor.', None),
+ ('lamps', 'lamp, lamps, light, lights', [30,85,1975,475], 'the walls', 'fixed', 'Six round caged lamps on the walls.', None),
+ ('pipes', 'pipe, pipes', [0,0,2000,260], 'the ceiling and upper walls', 'fixed', 'Thick pipes run along the ceiling at both sides.', None),
+]

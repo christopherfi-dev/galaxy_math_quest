@@ -1,0 +1,21 @@
+ROOM = 'fuel'
+T = [
+ ('pump', 'pump, fuel pump, machine', [424,343,597,589], 'the floor, by the left wall', 'fixed', 'A cream fuel pump with three round dials at the top and orange bottom.', 'pump'),
+ ('nozzles', 'nozzle, nozzles, hose, hoses, handle', [440,410,590,560], 'the pump', 'fixed', 'Orange fuel nozzles on black hoses, hooked on the front of the pump.', 'pump'),
+ ('testTank', 'tank, glass tank, test tank, cylinder', [586,150,729,486], 'the floor, by the back wall', 'fixed', 'A tall empty glass tank on a metal base, with pipes on top and a valve wheel on its side.', 'testTank'),
+ ('valve', 'valve, wheel, tap, handle', [721,364,764,400], 'the side of the glass tank', 'fixed', 'A small red valve wheel on the pipe beside the glass tank.', 'testTank'),
+ ('drums', 'drum, drums, barrel, barrels, fuel', [1321,350,1671,771], 'a wooden pallet, against the right wall', 'fixed', 'Rows of orange and grey fuel drums standing on a wooden pallet.', 'drums'),
+ ('pallet', 'pallet, crate, platform', [1321,486,1771,800], 'the floor', 'fixed', 'A wooden pallet under the drums, with a metal railing round its front.', 'drums'),
+ ('drumGap', 'gap, behind the drums, between the drums', [1460,690,1620,830], 'the floor, behind the drums', 'gap', 'A dark gap behind the drum rack.', 'drumGap'),
+ ('pipe', 'pipe, big pipe, column', [1671,0,1800,943], 'floor to ceiling, front right', 'fixed', 'A very thick pipe from the floor to the ceiling, bolted to the floor.', 'pipe'),
+ ('wallPipes', 'pipe, pipes, valve', [1600,300,1929,871], 'the right wall', 'fixed', 'Thinner pipes bend along the right wall, with a red valve on one.', None),
+ ('door', 'door, back door, big door, orange door', [820,95,1180,430], 'the back wall', 'fixed', 'A big orange double door in the back wall, shut.', 'toEngine'),
+ ('doorPanel', 'panel, keypad, screen, buttons', [1064,243,1121,321], 'the back door', 'fixed', 'A small panel with a screen and buttons on the back door.', None),
+ ('lightSwitch', 'switch, light switch', [1189,254,1217,303], 'the wall beside the back door', 'fixed', 'A small switch with a light on the wall.', None),
+ ('vent', 'vent, grille', [1407,86,1471,140], 'the back wall, high up', 'fixed', 'A square air vent high on the back wall.', None),
+ ('grate', 'grate, drain, vent', [479,817,571,864], 'the floor', 'fixed', 'A slatted metal grate in the floor.', None),
+ ('stripes', 'stripes, lines, yellow lines, markings', [200,420,1700,1000], 'the floor', 'fixed', 'Yellow and black warning stripes painted on the floor.', None),
+ ('wallPanel', 'panel, screen, box', [54,636,121,750], 'the left wall', 'fixed', 'A small panel with a screen on the left wall, with a cable hanging down.', None),
+ ('cables', 'cable, cables, wire', [100,407,1329,1000], 'the floor', 'fixed', 'Black cables on the floor by the walls.', None),
+ ('lamps', 'lamp, lamps, light, lights', [30,85,1610,475], 'the walls', 'fixed', 'Five round caged lamps on the walls.', None),
+]
