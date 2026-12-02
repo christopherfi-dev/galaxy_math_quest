@@ -115,4 +115,6 @@ The Stardust builder, 2 December 2026. Branch `claude/stardust-build-2026-11-30`
 
 ## 4. Tests
 
-See `checks/RUN_ALL.md`, version 123.
+See `checks/RUN_ALL.md`, version 123: all 15 Tally checks pass. Not run: the full set, an iPad, WebKit.
+
+Pictures in `proposals/pictures_stardust_123_2026-12-02/`: the Greenhouse with the grow-light off and on, the Common Room's bike chart, the Sick Bay's faint marks, and a tap on the pill bottles with its choice buttons (iPad sideways only).
