@@ -25,4 +25,5 @@ T = [
  ('sideVent', 'vent, grille, grate', [1530,420,1580,510], 'the right wall', 'fixed', 'A slatted grille low on the right wall.', None),
  ('wallBox', 'box, panel, switch', [1880,610,1935,715], 'the right wall', 'fixed', 'A small grey box on the right wall, with a cable.', None),
  ('pipes', 'pipe, pipes, ceiling', [0,0,2000,260], 'the ceiling and upper walls', 'fixed', 'Thick pipes run along the ceiling at both sides.', None),
+ ('heightMarks', 'marks, pencil marks, lines, heights', [1192,150,1262,260], 'the height chart', 'fixed', 'Four faint pencil lines across the height chart (drawn by the game).', 'heightChart'),
 ]

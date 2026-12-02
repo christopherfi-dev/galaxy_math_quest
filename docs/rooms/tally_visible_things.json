@@ -2608,6 +2608,46 @@
     "carry": "fixed",
     "says": "Four round caged lamps on the walls.",
     "existing": null
+   },
+   {
+    "id": "growLight",
+    "words": [
+     "grow light",
+     "grow-light",
+     "lamp",
+     "light",
+     "plant light"
+    ],
+    "box": [
+     500,
+     236,
+     790,
+     336
+    ],
+    "on": "two arms from the back wall, over the back-left bed",
+    "carry": "fixed",
+    "says": "A long lamp on two arms over the back-left plant bed (drawn by the game; it glows pink when on).",
+    "existing": "growLight"
+   },
+   {
+    "id": "growTimer",
+    "words": [
+     "timer",
+     "box",
+     "clock",
+     "knob",
+     "dial"
+    ],
+    "box": [
+     452,
+     300,
+     500,
+     372
+    ],
+    "on": "the back wall, left of the bed",
+    "carry": "fixed",
+    "says": "A small grey box with a dark screen and a red knob (drawn by the game).",
+    "existing": "growTimer"
    }
   ],
   "living": [
@@ -3541,6 +3581,26 @@
     "carry": "fixed",
     "says": "Thick pipes run along the ceiling at both sides.",
     "existing": null
+   },
+   {
+    "id": "bikeChart",
+    "words": [
+     "chart",
+     "charts",
+     "sheet",
+     "paper",
+     "bike chart"
+    ],
+    "box": [
+     1384,
+     186,
+     1500,
+     292
+    ],
+    "on": "the wall behind the bike, pinned",
+    "carry": "fixed",
+    "says": "A sheet pinned to the wall behind the bike, with two charts on it (drawn by the game).",
+    "existing": "bikeChart"
    }
   ],
   "engine": [
@@ -5292,6 +5352,25 @@
     "carry": "fixed",
     "says": "Thick pipes run along the ceiling at both sides.",
     "existing": null
+   },
+   {
+    "id": "heightMarks",
+    "words": [
+     "marks",
+     "pencil marks",
+     "lines",
+     "heights"
+    ],
+    "box": [
+     1192,
+     150,
+     1262,
+     260
+    ],
+    "on": "the height chart",
+    "carry": "fixed",
+    "says": "Four faint pencil lines across the height chart (drawn by the game).",
+    "existing": "heightChart"
    }
   ],
   "food": [
@@ -5698,12 +5777,6 @@
   },
   {
    "room": "common",
-   "words": "two charts by the bike",
-   "source": "tWords bikeChart: \"Two charts pinned side by side, by the bike.\"",
-   "note": "Nothing is pinned by the bike in the picture (unless the game draws the charts on the wall)."
-  },
-  {
-   "room": "common",
    "words": "empty seat at the card table",
    "source": "tWords seat1/seat2/seat3: \"An empty seat at the card table.\"",
    "note": "Conflict: the spots seat1 to seat3 are the three sofa seats. The card table has four stools."
@@ -5781,22 +5854,10 @@
    "note": "Nothing is painted there; a find, left to the builder."
   },
   {
-   "room": "sickbay",
-   "words": "four marks for the crew on the height chart",
-   "source": "tWords heightChart",
-   "note": "The chart is painted with ruler lines only, no marks."
-  },
-  {
    "room": "food",
    "words": "the Chief's shelf of foods",
    "source": "tWords shelf: \"The Chief's shelf of foods.\"",
    "note": "All four shelf units are painted empty (the game draws the bins on sortShelf)."
-  },
-  {
-   "room": "greenhouse",
-   "words": "grow-light",
-   "source": "TANCHOR bed1: \"Tap the grow-light.\"",
-   "note": "No grow-light is painted in the Greenhouse."
   },
   {
    "room": "greenhouse",

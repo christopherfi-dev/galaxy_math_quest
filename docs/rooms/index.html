@@ -301,7 +301,8 @@ var GMQRooms = (function () {
       blocks: [[[400,400],[700,400],[700,500],[400,500]], [[830,380],[1170,380],[1170,480],[830,480]], [[1290,380],[1590,380],[1590,500],[1440,500],[1290,450]], [[190,530],[470,530],[460,580],[300,790],[180,790]]],
       start: { x: 1000, y: 800, face: 'back' },
       furniture: [[410,410,690,490],[840,390,1160,470],[1300,390,1580,445],[1440,445,1580,495],[200,540,440,600],[200,600,370,690],[200,690,300,780]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
-      faces: { thermoSign: [[279,410],[347,354],[351,405],[285,466]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
+      faces: { thermoSign: [[279,410],[347,354],[351,405],[285,466]], growTimer: [[463,313],[489,313],[489,331],[463,331]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
+      props2: { growLight: { img: 'grow_light_off', imgOn: 'grow_light_on', glow: { img: 'grow_light_glow', box: [470,300,800,520] }, box: [500,236,790,336] }, growTimer: { img: 'grow_timer', box: [452,300,500,372] } },   // drawn pieces laid flat on the picture: img (and imgOn for its lit state), box in picture units (checks/rooms_draw_props.py)
       places: { bed1: { img: 'c5_dry_a', x: 550, y: 450, h: 130 }, bed2: { img: 'c5_dry_corn', x: 1000, y: 440, h: 170 }, bed3: { img: 'c5_dry_b', x: 1440, y: 450, h: 130 }, emptyBed: { img: 'c5_sprout', x: 330, y: 650, h: 40 }, can: { img: 'c3_watering_can', x: 1480, y: 670, h: 75 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'bed1', box: [400,340,700,500], stand: [560,540], face: 'back' },
@@ -309,6 +310,8 @@ var GMQRooms = (function () {
         { id: 'bed3', box: [1290,340,1590,500], stand: [1400,560], face: 'back' },
         { id: 'emptyBed', box: [180,500,470,800], stand: [500,740], face: 'left' },
         { id: 'can', box: [1430,600,1530,680], stand: [1400,720], face: 'right' },
+        { id: 'growTimer', box: [452,300,500,372], stand: [520,600], face: 'back' },
+        { id: 'growLight', box: [500,236,790,336], stand: [620,560], face: 'back' },
         { id: 'thermo', box: [219,418,277,558], stand: [520,600], face: 'left' },
         { id: 'vent', box: [640,20,800,130], stand: [720,520], face: 'back', exit: { to: 'observatory', dx: 0, dy: -1, enter: [620,930], walkIn: [620,820] } },
         { id: 'window', box: [440,0,1500,240], stand: [1000,700], face: 'back' },
@@ -356,13 +359,15 @@ var GMQRooms = (function () {
       start: { x: 1000, y: 800, face: 'back' },
       fronts: [{ base: 598, poly: [[412,628],[470,612],[520,580],[601,562],[690,580],[742,612],[790,622],[810,640],[808,712],[757,735],[756,822],[668,822],[662,778],[542,778],[528,822],[440,822],[414,722]] }],
       furniture: [[505,390,775,485],[410,610,810,730],[440,730,530,825],[670,730,760,825],[1240,390,1440,530]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
+      faces: { bikeChartLeft: [[1398,214],[1438,214],[1438,276],[1398,276]], bikeChartRight: [[1446,214],[1486,214],[1486,276],[1446,276]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
+      props2: { bikeChart: { img: 'bike_chart', box: [1384,186,1500,292] } },   // drawn pieces laid flat on the picture: img (and imgOn for its lit state), box in picture units (checks/rooms_draw_props.py)
       spots: [
         { id: 'bigScreen', box: [550,170,780,310], stand: [700,520], face: 'back' },
         { id: 'seat1', box: [500,330,595,490], stand: [560,530], face: 'back' },
         { id: 'seat2', box: [595,330,690,490], stand: [650,530], face: 'back' },
         { id: 'seat3', box: [690,330,790,490], stand: [740,530], face: 'back' },
         { id: 'cardTable', box: [400,540,820,780], stand: [870,700], face: 'left' },
-        { id: 'bikeChart', box: [1460,160,1560,300], stand: [1470,560], face: 'back' },
+        { id: 'bikeChart', box: [1384,186,1500,292], stand: [1470,560], face: 'back' },
         { id: 'bike', box: [1230,270,1460,540], stand: [1340,580], face: 'back' },
         { id: 'toControl', box: [840,80,1160,410], stand: [1000,440], face: 'back', exit: { to: 'control', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
         { id: 'toLiving', box: [100,230,400,830], stand: [300,810], face: 'left', exit: { to: 'living', dx: -1, dy: 0, enter: [1720,860], walkIn: [1500,860] } },
@@ -473,6 +478,7 @@ var GMQRooms = (function () {
       start: { x: 1100, y: 800, face: 'back' },
       darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed
       furniture: [[205,480,780,800],[220,800,370,860],[460,775,600,860]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
+      props2: { heightMarks: { img: 'height_marks', box: [1192,150,1262,260] } },   // drawn pieces laid flat on the picture: img (and imgOn for its lit state), box in picture units (checks/rooms_draw_props.py)
       places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)
       spots: [
         { id: 'underBed', box: [300,640,700,760], stand: [840,730], face: 'left' },

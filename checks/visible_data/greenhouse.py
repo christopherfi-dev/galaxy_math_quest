@@ -15,4 +15,6 @@ T = [
  ('leftPipe', 'pipe, pipes', [121,271,193,857], 'the left wall', 'fixed', 'A pipe runs down the left wall to the floor.', None),
  ('arches', 'arch, arches, lights, light, ribs', [60,0,1940,300], 'the roof', 'fixed', 'Glowing arches of light curve over the room.', None),
  ('lamps', 'lamp, lamps, light, lights', [30,130,1975,475], 'the walls', 'fixed', 'Four round caged lamps on the walls.', None),
+ ('growLight', 'grow light, grow-light, lamp, light, plant light', [500,236,790,336], 'two arms from the back wall, over the back-left bed', 'fixed', 'A long lamp on two arms over the back-left plant bed (drawn by the game; it glows pink when on).', 'growLight'),
+ ('growTimer', 'timer, box, clock, knob, dial', [452,300,500,372], 'the back wall, left of the bed', 'fixed', 'A small grey box with a dark screen and a red knob (drawn by the game).', 'growTimer'),
 ]
