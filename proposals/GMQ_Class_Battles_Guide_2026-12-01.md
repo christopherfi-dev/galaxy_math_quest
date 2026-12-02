@@ -15,11 +15,11 @@ Nothing changes on your site until you type it yourself.
   - **Friendly battle:** each child's own ship and own cards. Opens only when **both** children have done **all 15 station tasks on the server**. [Source: server code, `gmq-world-live.php`]
   - Nothing is won or lost in either.
 - **3 battles each** to start. More come from doing maths on the server (section 5).
-- The new zip has **game 114** (the painted Tally Station and the cadet picker) and **server 0.4.1** (friendly battles).
+- **Updated 2 December:** the zip now has **game 120.1** (the same game as the class link today: Tally Station with every job, the Greenhouse, the end of Stardust, Brindaro) and **server 0.4.1** (unchanged). Earlier zip: game 114.
 
 ---
 
-## 1. Upgrade your test folder (from 0.3.4 or 0.4.0 to 0.4.1 with game 114)
+## 1. Upgrade your test folder (to server 0.4.1 with game 120.1)
 
 **What stays:** your saved games (`/var/www/gmq-test-data`), `config.php`, your teacher password, your class and its code.
 
@@ -35,20 +35,20 @@ You should see `config.php`. If not, stop and tell the main thread.
 
 **2. Keep a copy of the old folder and the saved games** (in `/root`, which the web cannot reach).
 ```
-ssh root@SERVER 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1201 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1201 && ls /root'
+ssh root@SERVER 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1202 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1202 && ls /root'
 ```
 You should see the two new folders.
 
 **3. Download the zip.**
 ```
-ssh root@SERVER 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/6f8451321d15e5dc4c3f9f8dbb4bbf750cae4cfd/engines/gmq-world/GMQ_Server_Test_Folder.zip'
+ssh root@SERVER 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/fcee521a70c2184c69136f5f09702366a91c73ca/engines/gmq-world/GMQ_Server_Test_Folder.zip'
 ```
 
 **4. Check its fingerprint.**
 ```
 ssh root@SERVER 'sha256sum /var/www/html/gmq-test.zip'
 ```
-It must print exactly `f7c8841d7400e5ce7c4f6051234f374f1b8c29afb64437998f80103dcdef0b90`. If not, delete it and stop:
+It must print exactly `8e6a40255eb06d5d541652b820b5a09a7fde2190697ce237a88ea062d1f16934`. If not, delete it and stop:
 ```
 ssh root@SERVER 'rm /var/www/html/gmq-test.zip'
 ```
@@ -57,7 +57,7 @@ ssh root@SERVER 'rm /var/www/html/gmq-test.zip'
 ```
 ssh root@SERVER 'cd /var/www/html && unzip -o -q gmq-test.zip && rm gmq-test.zip && ls gmq-test/rooms/img | wc -l'
 ```
-The last number should be **570** (the room pictures).
+The last number should be **576** (the room pictures).
 
 **6. Check the settings file is still there.**
 ```
@@ -67,11 +67,11 @@ ssh root@SERVER 'ls -la /var/www/html/gmq-test/api/config.php'
 **7. Check on the Desk.** Open `https://` + your site + `/gmq-test/teacher.html`.
 - Every line green. The version says **0.4.1**.
 - If it still says an older version after a minute, PHP may keep old code in memory. Look first: `ssh root@SERVER 'systemctl list-units --type=service | grep -i fpm'`, then reload the one it names, for example `ssh root@SERVER 'systemctl reload php-fpm'`.
-- Open `https://` + your site + `/gmq-test/`. It says **Sketch version 114**.
+- Open `https://` + your site + `/gmq-test/`. It says **Sketch version 120.1**.
 
 **Undo** (if something went wrong):
 ```
-ssh root@SERVER 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1201 /var/www/html/gmq-test'
+ssh root@SERVER 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1202 /var/www/html/gmq-test'
 ```
 Only if saved games look wrong too (the upgrade never writes to them):
 ```
@@ -161,7 +161,7 @@ Made-up names only (for example Nova and Orbit).
 | "That is not the secret number for this name." | Another child has that name: add a letter. Or **New secret number** on the Desk. |
 | "Too many wrong tries." | **New secret number** on the Desk, or wait 10 minutes. |
 | "This class is not taking new cadets." | Desk: New cadets "may join". |
-| The cadet pictures or the painted Tally Station rooms are empty or slow | They load the first time. Wait. If they never come, check that section 1, step 5 printed 570. |
+| The cadet pictures or the painted Tally Station rooms are empty or slow | They load the first time. Wait. If they never come, check that section 1, step 5 printed 576. |
 | "A friendly battle needs your own ship" | That child has not finished the 15 station tasks on the server. Choose Practice battle. |
 | "You have no battles left." | Earned by maths on the server (section 5). |
 | "Your game is open on another iPad." | The child logged in elsewhere. Tap **Bring it here**. |
@@ -174,6 +174,13 @@ Made-up names only (for example Nova and Orbit).
 ---
 
 ## 8. What was tested, and what was not
+
+**Tested here, 2 December, for the zip with game 120.1** (the main thread; commit `fcee521`, sha256 `8e6a4025…`, downloaded back from GitHub: the same fingerprint):
+- `server_zip_test`: every step of the install note, on the zip itself: **pass**.
+- A game saved on game 114 (the earlier zip), opened in 120.1: the station, Voltara, space and Chronosia saves kept (`class_update_test`); six Tally Station saves kept, with the cadet on open floor and a cue toward the next job (`tally_update_test`). One Tally check could not run from 114 (the food packing did not exist yet in 114). **Pass.**
+- `battle_live_server_test`, `friendly_live_server_test`: **pass**.
+- Not tested: a real iPad; your server itself.
+
 
 **Tested here, 30 November** (server 0.4.1 on PHP's small server; the zip unpacked under `/gmq-test/`, as on your server):
 - The zip, commit `6f84513`: downloaded back from GitHub, the same fingerprint. It holds game 114 (the class link's copy, byte for byte), server 0.4.1, the card list "catalogue v1.1" (the same as the game's battle piece), and 570 room pictures.
