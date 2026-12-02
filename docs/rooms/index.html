@@ -330,6 +330,7 @@ var GMQRooms = (function () {
       onlyDark: 'stars', stars: [[800,55,13],[742,63,11],[684,74,13],[628,89,11],[576,110,13],[500,178,16],[506,136,12],[513,95,10],[539,163,12],[578,147,10],[1180,95,8],[1560,105,9]],
       starWords: [['RAVI',800,40,34],['ADA',1260,52,34],['TEO',1430,52,34],['NOK',1610,52,34]],
       glowHoles: [[630,110,270],[1430,55,280]],   // C: glow stars on the ceiling, seen only in the dark (charged by the main lights first)
+      covers: { slippersLeft: { flag: 'slippersLeftTaken', box: [618,483,697,541], dark: 'slippers_left_gone_dark', lit: 'slippers_left_gone_lit', cut: 'slippers_left', cutBox: [625,491,690,533] }, slippersRight: { flag: 'slippersRightTaken', box: [1294,481,1371,541], dark: 'slippers_right_gone_dark', lit: 'slippers_right_gone_lit', cut: 'slippers_right', cutBox: [1301,489,1364,533] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       furniture: [[405,460,615,555],[1335,460,1585,555]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       faces: { thermoSign: [[1225,219],[1300,218],[1300,267],[1225,268]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
       places: { chiefLocker: { img: 'c3_padlock', x: 875, y: 330, h: 28 }, underBunk: { img: 'tin', x: 520, y: 555, h: 45 }, ravisBunk: { img: 'c8_map_left', x: 505, y: 335, h: 70 } },   // where the cut-outs stand (the builder places them)
@@ -357,6 +358,7 @@ var GMQRooms = (function () {
       floor: [[470,420],[1530,420],[1640,520],[1830,820],[1600,830],[1600,995],[400,995],[400,830],[150,820],[350,520]],
       blocks: [[[500,380],[780,380],[780,490],[500,490]], [[395,595],[825,595],[825,745],[768,745],[768,835],[425,835],[395,745]], [[1230,380],[1450,380],[1450,540],[1230,540]]],
       start: { x: 1000, y: 800, face: 'back' },
+      covers: { mug: { flag: 'commonMugTaken', box: [780,386,826,432], dark: 'common_mug_gone_dark', lit: 'common_mug_gone_lit', cut: 'common_mug', cutBox: [786,393,819,425] }, plant: { flag: 'plantTaken', box: [807,353,855,420], dark: 'plant_gone_dark', lit: 'plant_gone_lit', cut: 'plant', cutBox: [814,360,848,414] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       fronts: [{ base: 598, poly: [[412,628],[470,612],[520,580],[601,562],[690,580],[742,612],[790,622],[810,640],[808,712],[757,735],[756,822],[668,822],[662,778],[542,778],[528,822],[440,822],[414,722]] }],
       furniture: [[505,390,775,485],[410,610,810,730],[440,730,530,825],[670,730,760,825],[1240,390,1440,530]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       faces: { bikeChartLeft: [[1398,214],[1438,214],[1438,276],[1398,276]], bikeChartRight: [[1446,214],[1486,214],[1486,276],[1446,276]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
@@ -424,6 +426,7 @@ var GMQRooms = (function () {
       blocks: [[[400,360],[800,360],[800,540],[520,560],[400,560]], [[1270,360],[1440,360],[1440,440],[1270,440]], [[1035,540],[1555,540],[1560,795],[1465,820],[1395,882],[1265,882],[1165,820],[1035,800]]],
       start: { x: 1000, y: 850, face: 'back' },
       alt: { flag: 'cupTaken', dark: 'r10_dark_nomug', lit: 'r10_lit_nomug' },   // once the mug on the table is taken: the table without it (checks/rooms_take_out.py)
+      covers: { counterTin: { flag: 'counterTinTaken', box: [517,291,567,352], dark: 'counter_tin_gone_dark', lit: 'counter_tin_gone_lit', cut: 'counter_tin', cutBox: [524,297,560,345] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       fronts: [{ base: 545, poly: [[1055,575],[1145,573],[1223,505],[1303,505],[1305,570],[1410,570],[1507,572],[1540,618],[1518,778],[1455,808],[1378,866],[1285,866],[1175,810],[1068,780]] }],
       furniture: [[410,370,790,540],[1280,370,1430,435],[1060,560,1530,785],[1285,790,1385,865]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       faces: { foodChart: [[643,190],[787,190],[787,280],[643,280]], drinksChart: [[1276,104],[1424,104],[1424,168],[1276,168]] },   // blank faces the game writes on (corners: TL, TR, BR, BL)
@@ -477,6 +480,7 @@ var GMQRooms = (function () {
       blocks: [[[180,425],[795,425],[795,810],[610,810],[610,868],[195,868]]],
       start: { x: 1100, y: 800, face: 'back' },
       darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed
+      covers: { tray: { flag: 'trayTaken', box: [274,673,349,729], dark: 'tray_gone_dark', lit: 'tray_gone_lit', cut: 'tray', cutBox: [281,681,342,721] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       furniture: [[205,480,780,800],[220,800,370,860],[460,775,600,860]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       props2: { heightMarks: { img: 'height_marks', box: [1192,150,1262,260] } },   // drawn pieces laid flat on the picture: img (and imgOn for its lit state), box in picture units (checks/rooms_draw_props.py)
       places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)
@@ -1261,6 +1265,12 @@ var GMQRooms = (function () {
     if (R.onlyLit === 'tally') el.appendChild(svgLayer('onlyLit', tallySVG(R.tally)));
     if (R.onlyDark === 'stars') el.appendChild(svgLayer('onlyDark', starsSVG(R.stars, R.starWords)));
     if (R.onlyDark === 'glow') el.appendChild(svgLayer('onlyDark', glowSVG()));
+    if (R.covers) el._covers = Object.keys(R.covers).map(function (k) {   // a small patch of the room without a painted thing, laid on once it is taken
+      var c = R.covers[k], b = c.box, d = document.createElement('div'); d.className = 'cover'; d.dataset.cover = k;
+      d.style.cssText = 'position:absolute;pointer-events:none;z-index:1;left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + (b[2] - b[0]) + 'px;height:' + (b[3] - b[1]) + 'px';
+      [[c.dark, ''], [c.lit, 'lit']].forEach(function (q) { var im = document.createElement('img'); im.alt = ''; im.className = q[1] ? 'bg lit' : ''; im.src = sprSrc(q[0]);
+        im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%'; d.appendChild(im); });
+      el.appendChild(d); return { el: d, flag: c.flag }; });
     if (R.darkPatches) el._patches = R.darkPatches.map(function (P) { var d = darkPatch(P); el.appendChild(d);
       var xs = P.poly.map(function (q) { return q[0]; }), ys = P.poly.map(function (q) { return q[1]; });
       return { el: d, P: P, bb: [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)], op: -1 }; });
@@ -1414,6 +1424,7 @@ var GMQRooms = (function () {
   var LIGHT = { on: true, min: 0.62, minDark: 0.8, wp: 235, mix: 0.3, cur: {} };   // wp: a bright day picture's white point
   function litPic(R) { if (S && R.alt && S[R.alt.flag] && R.alt.lit) return R.alt.lit; return (S && R.open && S[R.openWith || 'doorsOpen']) ? R.open : R.lit; }   // Stardust: the doors-open copies of the lit rooms (D3x, R15x). openWith: the state flag that swaps it in (default doorsOpen; the Hangar's space doors: launched)
   function refreshOpen() {   // swap each room's lit picture to its open copy, or back, when its flag changes
+    Object.keys(rooms).forEach(function (id) { (rooms[id]._covers || []).forEach(function (c) { var on = !!(S && S[c.flag]); if (c.el.style.display !== (on ? '' : 'none')) c.el.style.display = on ? '' : 'none'; }); });   // covers: a taken thing's patch
     Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.open && !R.alt) return; var im = rooms[id].querySelector('.bg.lit'), want = bgSrc(litPic(R), R.big); if (im && im.getAttribute('src') !== want) im.src = want;
       if (R.alt) { var dk = rooms[id].querySelector('.bg:not(.lit)'), wd = bgSrc(dayPic(R), R.big); if (dk && dk.getAttribute('src') !== wd) dk.src = wd;
         rooms[id].querySelectorAll('.frontImg').forEach(function (f) { if (f.getAttribute('src') !== wd) f.src = wd; });   // fronts copy the picture: they follow it
