@@ -486,7 +486,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 123.2</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -996,7 +996,7 @@ function drawBag() {
   { if (bagMode !== S.mode) { bagOpen = false; bagMode = S.mode; } const home = BAGHOME[S.mode] || [], mine = S.inv.filter(i => home.includes(i)), rest = S.inv.filter(i => !home.includes(i)), chip = i => `<button class="word item" type="button" data-i="${i}">${ITEMS[i]}</button>`;
     const xl = (S.mode === 'xylo' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length) ? (bagOpen || S.tally.pocket.length <= 5 ? S.tally.pocket : S.tally.pocket.slice(0, 4)).map(k => `<button class="word item" type="button" data-tp="${k}">${k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k}</button>`).join('') : '') + (S.mode === 'tally' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && S.tally.pocket.length > 5 && !S.inv.length ? `<button class="word fold" type="button" data-fold="1">${bagOpen ? 'fewer' : '+ ' + (S.tally.pocket.length - 4) + ' more'}</button>` : '');      /* [v121] the Bag goes between worlds, and folds when it is full */      /* [v113] what the cadet carries on Tally Station */
     $('bag').innerHTML = '<span class="lab">Bag</span>' + (S.inv.length || xl ? mine.map(chip).join('') + xl + (rest.length ? (bagOpen ? rest.map(chip).join('') + '<button class="word fold" type="button" data-fold="1">fewer</button>' : `<button class="word fold" type="button" data-fold="1">+ ${rest.length} more</button>`) : '') : '<span class="note">Empty. Find things and take them.</span>'); }
-  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
+  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : S.mode === 'tally' ? tBagItem(b.dataset.tp) : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
   mark();
 }
 function mark() { const v = $('cmd').value.trim().split(' ')[0].toLowerCase(); $('verbs').querySelectorAll('.word').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
@@ -8364,7 +8364,7 @@ const TSNAME = { switch: 'light switch', welcomeCrate: 'welcome crate', book: 'v
   underDesk: 'space under the desk', radio: 'radio', desk: 'desk', dish: 'listening dish', printout: 'printout', pipes: 'pipes',
   adaNote: 'note', mcScreen: 'Mission Control screen', computer: 'computer', drawer: 'drawer', wallChart: 'wall chart', thermo: 'thermometer',
   lever: 'big lever', plan: 'station plan', board: 'power board', spareBox: 'spare box', cable: 'cable', generator: 'generator', coils: 'coils',
-  bed1: 'back plant bed', growLight: 'grow-light', growTimer: 'light timer', trayTable: 'bedside table', pills: 'pill bottles', bed2: 'seedlings', bed3: 'plant bed', emptyBed: 'empty bed', can: 'watering can', window: 'window',
+  bed1: 'back plant bed', growLight: 'grow-light', growTimer: 'light timer', trayTable: 'bedside table', pills: 'vitamin bottles', bed2: 'seedlings', bed3: 'plant bed', emptyBed: 'empty bed', can: 'watering can', window: 'window',
   chiefLocker: 'Chief\'s locker', lockers: 'lockers', underBunk: 'space under the bunk', ravisBunk: 'messy bunk', bunks: 'bunks', neatBunk: 'neat bunk', ceiling: 'ceiling',
   bigScreen: 'big screen', seat1: 'seat', seat2: 'seat', seat3: 'seat', cardTable: 'card table', bikeChart: 'bike chart', bike: 'exercise bike',
   speakingPipe: 'speaking pipe', engine: 'engine', tallyWall: 'tally marks on the wall',
@@ -8392,7 +8392,7 @@ const TTAKE = { cup: 'It\'s Nok\'s cup, still half full of cold cocoa. Somebody 
 const tTakeWords = id => { if (/^v:/.test(id || '')) return tVTake(id); const n = tSName(id) || 'thing', many = /[^s]s$/.test(n) && !/ the /.test(n); return TTAKE[id] || TTAKE[tAlias(id)] || `The ${n} ${many ? 'belong' : 'belongs'} to Tally Station. ${many ? 'They stay' : 'It stays'} here, for the crew.`; };
 const TTAKES = ['spareBox', 'cupboard', 'suit', 'tinShelf', 'wallPanel', 'underBed', 'nook', 'chiefLocker', 'drain', 'floorHatch', 'welcomeCrate', 'medShelf'];      /* these can give something; a tap finds it */
 function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.vis && !s.exit && !(TLOOSE[s.id] && tLooseGone(s.id))).map(s => tSName(s.id)).concat(TVHERE[t.room] || []).filter((l, i, a) => l && a.indexOf(l) === i).map(l => [l, l]).slice(0, 12); }
-const TVHERE = { sickbay: ['bedside table', 'pill bottles'] };      /* [v123.1] what "look" names, as the picture shows it */
+const TVHERE = { sickbay: ['bedside table', 'vitamin bottles'] };      /* [v123.1] what "look" names, as the picture shows it */
 function tMissionHtml() { const t = TS(), n = tFound(), J = TJ(), rows = tMissionRows();
   return `<h3>Operation Stardust</h3><p class="q">Find out what happened on Tally Station. Find the crew.</p><p class="tnext"><b>${esc(tOpenText())}</b></p><ul>${rows.map(r => `<li>${J.done[r[0]] ? '✓ ' : ''}${r[1]}</li>`).join('')}</ul><p class="note">Station Pass: ${[1, 2, 3, 4, 5].map(c => J.stamps['ch' + c] ? '★' : '☆').join(' ')} (the Handbook's checks)</p><p class="note">Rooms seen: ${t.seen.length} of 16. Secrets found: ${n} of 25.${t.chief === 'free' ? ' You found Chief Nok.' : ''}</p>`; }
 /* =====================================================================
@@ -8421,7 +8421,7 @@ const TKIND = { switch: 'machine', welcomeCrate: 'box', book: 'job', tempbox: 's
   wheelBlock: 'machine', floorHatch: 'hatch', glow: 'floor', glowhand: 'wall', spacedoors: 'door', tanks: 'job', stardust: 'ship', bay: 'floor', console: 'job', logscreen: 'job' };
 const tKind = id => /^v:/.test(id || '') ? tVisKind(id) || 'thing' : TKIND[id] || TKIND[tAlias(id)] || 'thing';
 /* words a child may use for a thing, beyond its name */
-const TSYN = { suit: ['suit', 'spacesuit', 'helmet'], cup: ['cup', 'mug', 'cocoa', 'chocolate'], peas: ['pea', 'peas', 'sack'], diary: ['diary', 'notebook'],
+const TSYN = { 'v:pills': ['vitamin', 'vitamins', 'calcium', 'bottle', 'bottles'], suit: ['suit', 'spacesuit', 'helmet'], cup: ['cup', 'mug', 'cocoa', 'chocolate'], peas: ['pea', 'peas', 'sack'], diary: ['diary', 'notebook'],
   adaNote: ['note', 'sticky'], can: ['can', 'watering'], clipboard: ['clipboard', 'list'], bench: ['bench', 'seat'], bench2: ['bench', 'seat'],
   bunks: ['bunk', 'bunks', 'bed', 'beds'], neatBunk: ['bunk', 'bed'], ravisBunk: ['bunk', 'bed', 'mattress'], bed: ['bed'], seat1: ['seat', 'chair', 'sofa'], seat2: ['seat', 'chair', 'sofa'], seat3: ['seat', 'chair', 'sofa'],
   table: ['table'], cardTable: ['table', 'cards'], desk: ['desk', 'chair'], fridge: ['fridge', 'freezer', 'refrigerator'], lockers: ['locker', 'lockers'], chiefLocker: ['locker', 'nok', 'noks', 'chief', 'chiefs', 'padlock'], stove: ['stove', 'oven', 'cooker'],
@@ -8571,6 +8571,39 @@ function tPlacedDraw() { if (!TALLY.api) return; TROOMS.forEach(id => { const R 
 const tPlacedAt = (id, how) => tPlaced().filter(p => p.room === TS().room && tAlias(p.at) === tAlias(id) && p.how === how).map(p => tPName(p.thing));
 const tPlacedWords = id => { const on = tPlacedAt(id, 'on'), inn = tPlacedAt(id, 'in'); return (on.length ? ` On it: ${tList(on)}.` : '') + (inn.length ? ` Inside: ${tList(inn)}.` : ''); };      /* [v121] every holder says what was put in or on it */
 const tLeftHere = () => { const xs = tPlaced().filter(p => p.room === TS().room && p.how !== 'in').map(p => p.at ? `${tPName(p.thing)} (on ${tThe(p.at)})` : `${tPName(p.thing)} (on the floor)`); return xs.length ? ` Left here: ${tList(xs)}.` : ''; };
+/* [v124] what Chief Nok says to each thing she is given [Proposal, sent to the story thread; the vitamins' line is Marc's own]. "She keeps" takes it out of the Bag;
+   a thing for a quest, a secret or the trail she only looks at and hands back. Nothing given changes a quest, a secret, a card or a number. */
+const TNOKQUEST = ['handbook', 'battery', 'keycard', 'mapA', 'mapB', 'recorder', 'teo', 'ada', 'ravi', 'seeds', 'notebook'];
+const TNOKSAY = {
+  vitamins: 'Chief Nok: "Oh thanks! I just finished these." She keeps the bottles.',
+  vitaminC: 'Chief Nok: "Vitamin C! Ravi always forgets his." She keeps the bottle.',
+  hat: 'Chief Nok goes pink. "My hat! I was knitting it for a birthday. Shh." She keeps it, and tucks it out of sight.',
+  sock: 'Chief Nok: "That\'s my other sock! I\'ve been cold for days." She keeps it.',
+  boot: 'Chief Nok: "Teo\'s boot. He\'ll hop home on one foot!" She keeps it for him.',
+  glove: 'Chief Nok: "Teo is always losing gloves." She keeps it for him.',
+  bolt: 'Chief Nok: "That\'s from the console. I\'ll put it back." She keeps it.',
+  headphones: 'Chief Nok: "Ravi\'s! He\'ll want those on the long trip home." She keeps them for him.',
+  tape: 'Chief Nok: "Tape fixes everything. Well, almost." She keeps it.',
+  goggles: 'Chief Nok: "Good. Nobody works in the Power Room without these." She keeps them.',
+  gardenGlove: 'Chief Nok: "Ada\'s. She\'ll want it for the new seeds." She keeps it for her.',
+  puzzles: 'Chief Nok flicks through the puzzle book. "He does one every night. Look: he rubs out the hard ones!" She keeps it for him.',
+  yoyo: 'Chief Nok tries the yo-yo. Down, up, down, up. "I was the best in my class." She keeps it.',
+  rag: 'Chief Nok holds the oily rag at arm\'s length. "Thank you... I think." She keeps it.',
+  duck: 'Chief Nok squeezes it. Squeak! "That\'s Teo\'s bath duck. Don\'t tell him I know." She keeps it.',
+  spoon: 'Chief Nok: "My good spoon! Soup tonight." She keeps it.',
+  rocket: 'Chief Nok: "Teo\'s lucky rocket. Keep it safe for him: he\'ll want it back." She hands it back.',
+  jokes: 'Chief Nok reads a joke, and laughs out loud. "Oh, that\'s terrible. Another!" She keeps the book.',
+  tray: 'Chief Nok: "That goes by the Sick Bay bed. I\'ll take it back." She keeps it.',
+  slippers: 'Chief Nok: "Slippers! Mine are by the bunks somewhere." She keeps them.', slippers2: 'Chief Nok: "More slippers. This crew has more slippers than feet." She keeps them.',
+  mug2: 'Chief Nok: "That\'s the Common Room mug. Thank you." She keeps it.', plant: 'Chief Nok: "Our little plant! It needs water." She keeps it.',
+  tin2: 'Chief Nok shakes the tin. Empty. "Somebody ate the biscuits." She keeps it.',
+  handbook: 'Chief Nok pats the Station Handbook. "Read it, Cadet. Charts are how this station talks." She hands it back.' };
+/* [v124] a thing in the Bag, tapped: what it is, and what you can do with it (give it to Chief Nok when she is here) */
+function tBagItem(k) { const t = TS(), n = tPName(k), chiefHere = (TTHINGS.chief && TTHINGS.chief.room === t.room) || (t.room === 'observatory' && t.chief !== 'free'), B = [];
+  if (chiefHere) B.push([`Give it to Chief Nok`, () => tGiveTo(k, 'chief', tSay), 1]);
+  if (TVFREAD[k] || ['note', 'diary', 'clipboard'].indexOf(k) >= 0) B.push(['Read it', () => tSay(tVerbBag('read', k)), 0]);
+  B.push(['Drop it here', () => tPut(k, null, null, tSay), 0]);
+  tSay(`You carry ${n}.`, B); }
 /* give a thing to the Chief or to Mop */
 function tGiveTo(k, who, out) { const t = TS(), chiefHere = (TTHINGS.chief && TTHINGS.chief.room === t.room) || (t.room === 'observatory' && t.chief !== 'free'), mopHere = t.robotAwake && t.robotRoom === t.room;
   if (who === 'mop') { if (!mopHere) return out('Mop isn\'t here.'); return out(`Mop bumps ${tPName(k)} gently with his nose and beeps. He can't hold things: he has no arms. You keep it.`); }
@@ -8578,9 +8611,11 @@ function tGiveTo(k, who, out) { const t = TS(), chiefHere = (TTHINGS.chief && TT
   if (['cocoa', 'presents', 'badge', 'stick'].indexOf(k) >= 0 && t.chief === 'free') { tChiefGift(k); return; }
   if (k === 'firstaid') { tChief(); return; }
   const line = { cup: t.cup === 'empty' ? 'Chief Nok looks into her empty cup. "You drank my cocoa? Ha! I\'ll make more." She keeps the cup.' : 'Chief Nok: "My cocoa! I left it when the lights went out." She takes a sip and makes a face. "Cold." She keeps the cup.',
-    diary: 'Chief Nok: "My diary! Did you read it? There\'s nothing secret in there. Only peas." She keeps it.', peas: 'Chief Nok: "Peas. No more peas, please!" She laughs and keeps the bowl.', clipboard: 'Chief Nok: "My clipboard! Thank you." She keeps it.',
+    diary: 'Chief Nok: "My diary! Did you read it? There\'s nothing secret in there. Only peas." She keeps it.', peas: 'Chief Nok: "Peas. No more peas, please!" She laughs. She keeps the bag.', clipboard: 'Chief Nok: "My clipboard! Thank you." She keeps it.',
     note: 'Chief Nok reads Ada\'s note. "Water the plants. Ada always says that." She hands it back.', suit: 'Chief Nok: "Teo\'s spare suit. It\'s far too big for you!" She hands it back.', can: 'Chief Nok: "The watering can belongs in the Greenhouse. The plants are thirsty." She hands it back.',
     leaf: 'Chief Nok turns the square leaf over. "From Xylophora? I\'ve never seen a square leaf!" She hands it back.' }[k];
+  const L2 = TNOKSAY[k] || (TNOKQUEST.indexOf(k) >= 0 ? `Chief Nok looks at ${tPName(k)}. "Keep it, Cadet: that's for the trail." She hands it back.` : null);      /* [v124, Marc: "Nok should be able to take and respond to anything given"] */
+  if (!line && L2) { if (/She keeps|She puts it|she keeps/.test(L2)) { t.pocket = t.pocket.filter(p => p !== k); t.gaveThings = t.gaveThings || {}; t.gaveThings[k] = 1; save(); try { drawBag(); } catch (e) {} } return out(L2); }
   if (!line) return out(`Chief Nok looks at ${tPName(k)}. "Keep it, Cadet. You might need it."`);
   if (/She keeps/.test(line)) { t.pocket = t.pocket.filter(p => p !== k); t.gaveThings = t.gaveThings || {}; t.gaveThings[k] = 1; save(); try { drawBag(); } catch (e) {} }
   return out(line); }
@@ -8677,7 +8712,7 @@ function tVisInit() { const RO = TALLY.api && TALLY.api.ROOMS; if (!RO || tVisIn
     R.spots.length = 0; props.concat(rest.filter(s => wide.indexOf(s) < 0), wide).forEach(s => R.spots.push(s)); }); }
 const tVisParts = () => TVPARTS[TS().room] || [];
 const tHereExits = () => { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; return R ? R.spots.filter(s => s.exit && (!s.when || s.when(t))) : []; };
-const TVNAME = { 'sickbay.pills': 'pill bottles' };      /* a better name than the list's first word, where it reads oddly ("look in the pills") */
+const TVNAME = { 'sickbay.pills': 'vitamin bottles' };      /* a better name than the list's first word, where it reads oddly ("look in the pills") */
 const tVisName = id => { const it = tVis(id); return it ? TVNAME[TS().room + '.' + it.id] || it.words[0] : null; };
 const tVisKind = id => { const it = tVis(id); if (!it) return null; const w = it.words.join(' ');
   return it.carry === 'gap' ? 'gap' : /\b(bed|bunk|mattress)\b/.test(w) ? 'bed' : /\b(stool|chair|sofa|seat|step)\b/.test(w) ? 'seat' : /\b(table|desk|counter|tray)\b/.test(w) ? 'table' : /\b(shelf|shelves)\b/.test(w) ? 'shelf' : /\b(drawer|cupboard|case|box|locker)\b/.test(w) ? 'box' : /\b(pipe|pipes|hose)\b/.test(w) ? 'pipe' : /\b(screen|monitor|panel|keypad)\b/.test(w) ? 'screen' : /\b(lamp|light|lights)\b/.test(w) ? 'light' : 'thing'; };
@@ -8712,13 +8747,13 @@ const tVThe = id => { const it = tVis(id); let n = tVisName(id) || tNameOf(id);
 const tChoicesOk = id => !tExitOf(id) && ['gap', 'job', 'person', 'loose', 'paper', 'wall'].indexOf(tKind(id)) < 0 && !TJOBS[id] && !TJOBS[tAlias(id)];
 const tVSays = id => { const it = tVis(id); if (!it) return tWords(id); return tSaysClean(it.says) + (tPlacedWords(id) || ''); };
 /* "take" on a painted thing: the big and fixed ones say why not; the small ones are picked up, looked at, and put back (they are painted: they can't leave the picture) */
-const TVCOVK = { 'sickbay.tray': 'tray', 'living.slippersLeft': 'slippers', 'living.slippersRight': 'slippers2', 'common.mug': 'mug2', 'common.plant': 'plant', 'galley.counterTin': 'tin2' };      /* [v123.1] painted things that can be taken: the rooms thread's covers (99815d1) */
+const TVCOVK = { 'sickbay.pills': 'vitamins', 'sickbay.tray': 'tray', 'living.slippersLeft': 'slippers', 'living.slippersRight': 'slippers2', 'common.mug': 'mug2', 'common.plant': 'plant', 'galley.counterTin': 'tin2' };      /* [v123.1] painted things that can be taken: the rooms thread's covers (99815d1) */
 const tVisCover = id => { const it = tVis(id), R = TALLY.api && TALLY.api.ROOMS[TS().room], c = it && R && R.covers && R.covers[it.id], k = it && TVCOVK[TS().room + '.' + it.id]; return c && k ? { flag: c.flag, cut: c.cut, k } : null; };
 const tVisGone = id => { const c = tVisCover(id); return !!(c && TS()[c.flag]); };
-Object.assign(TPOCKET, { tray: 'a little tray', slippers: 'a pair of slippers', slippers2: 'another pair of slippers', mug2: 'a small mug', plant: 'a little plant in a pot', tin2: 'a tin from the Galley' });
-Object.assign(TPSYN, { tray: ['tray'], slippers: ['slippers', 'slipper'], slippers2: ['slippers', 'slipper'], mug2: ['mug'], plant: ['plant', 'pot'], tin2: ['tin', 'can'] });
-Object.assign(TPIC, { tray: 'tray', slippers: 'slippers_left', slippers2: 'slippers_right', mug2: 'common_mug', plant: 'plant', tin2: 'counter_tin' });
-const TVTAKE = { pills: 'You pick up the two bottles. They rattle: something small inside. You put them back on the bedside table: the Sick Bay\'s medicines stay here.',
+Object.assign(TPOCKET, { vitamins: 'two empty vitamin bottles', vitaminC: 'an empty Vitamin C bottle', tray: 'a little tray', slippers: 'a pair of slippers', slippers2: 'another pair of slippers', mug2: 'a small mug', plant: 'a little plant in a pot', tin2: 'a tin from the Galley' });
+Object.assign(TPSYN, { vitamins: ['vitamins', 'vitamin', 'bottles', 'pills', 'calcium', 'tablets', 'medicine'], vitaminC: ['vitamin', 'bottle', 'c'], tray: ['tray'], slippers: ['slippers', 'slipper'], slippers2: ['slippers', 'slipper'], mug2: ['mug'], plant: ['plant', 'pot'], tin2: ['tin', 'can'] });
+Object.assign(TPIC, { vitamins: 'vitamins', tray: 'tray', slippers: 'slippers_left', slippers2: 'slippers_right', mug2: 'common_mug', plant: 'plant', tin2: 'counter_tin' });
+const TVTAKE = { pills: 'You pick up the two vitamin bottles. Empty: they don\'t rattle. One says CALCIUM, the other VITAMIN D. You put them back on the bedside table.',
   tray: 'You pick up the little tray. It is empty and light. You put it back.', pillow: 'You pick up the pillow, plump it, and put it back.', mug: 'You pick up the mug. Empty. You put it back on the little table.',
   plant: 'You pick up the little plant. Its soil is dry. You put it back where it gets the light.', slippers: 'You pick up the slippers. Soft, and too big for you. You put them back by the bunk.',
   blankets: 'You lift a blanket. Warm and heavy. You put it back on the bunk.', cards: 'The cards are in little heaps, as the crew left their game. You leave them as they are.', counterTin: 'You pick up the tin. Empty. You put it back on the counter.' };
@@ -8773,7 +8808,8 @@ const TVFINDS = {
   galley: [{ at: ['drawer'], prep: 'in', k: 'spoon', w: 'In the drawer: a wooden spoon. You take it.' }],
   fuel: [{ at: ['testTank'], prep: 'behind', k: 'rocket', w: 'Behind the glass tank: a little toy rocket. On its side, in pen: "TEO". You take it.' }],
   sickbay: [{ at: ['pillow'], prep: 'under', k: 'jokes', w: 'Under the pillow: a small book of jokes, for cheering up whoever is in this bed. You take it.' },
-    { at: ['pills'], prep: 'in', w: 'You open a bottle. Small orange vitamins. Not for taking without a grown-up. You close it and put it back.' }] };
+    { at: ['pills'], prep: 'in', w: 'Both bottles are empty. Astronauts take vitamins for extra nutrition. One says CALCIUM: for strong bones. The other says VITAMIN D: for when there\'s no sunshine.' },
+    { at: ['trayTable'], prep: 'under', k: 'vitaminC', w: 'Under the bedside table: a little vitamin bottle that rolled away. VITAMIN C: for fighting off colds. It is empty. You take it.' }] };
 Object.assign(TPOCKET, { boot: 'a spare boot', glove: 'a blue work glove', bolt: 'a bolt', sock: 'a woolly sock', headphones: 'Ravi\'s headphones', tape: 'a roll of tape', goggles: 'safety goggles', gardenGlove: 'a gardening glove',
   puzzles: 'Ravi\'s puzzle book', hat: 'Nok\'s half-knitted hat', yoyo: 'a yo-yo', rag: 'an oily rag', duck: 'a rubber duck', spoon: 'a wooden spoon', rocket: 'Teo\'s toy rocket', jokes: 'a joke book' });
 Object.assign(TPSYN, { boot: ['boot', 'shoe'], glove: ['glove', 'work glove'], bolt: ['bolt'], sock: ['sock'], headphones: ['headphones', 'earphones'], tape: ['tape', 'roll'], goggles: ['goggles', 'glasses'], gardenGlove: ['glove', 'gardening glove'],
