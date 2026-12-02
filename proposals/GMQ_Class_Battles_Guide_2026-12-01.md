@@ -75,7 +75,7 @@ ssh root@SERVER 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-120
 ```
 Only if saved games look wrong too (the upgrade never writes to them):
 ```
-ssh root@SERVER 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1201 /var/www/gmq-test-data'
+ssh root@SERVER 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1202 /var/www/gmq-test-data'
 ```
 
 **Your choice, optional:** friendly battles use the ship each child fitted at the station. That is on [Source: your decision 10, 30 November]. To turn it off (then each child's part cards make the ship), add one line to `config.php`: `'friendly_ship' => false,`. My pick: leave it on.
