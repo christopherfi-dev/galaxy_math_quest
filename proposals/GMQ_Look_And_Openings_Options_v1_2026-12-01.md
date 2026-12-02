@@ -62,7 +62,7 @@ Stardust and Voltara work the other way. Something is wrong, the child looks aro
 
 | Option | What it means | Cost |
 |---|---|---|
-| **A. Every world painted, one at a time** | Each world becomes a board of painted screens like Tally Station, with its own characters and its own arrival. | Your Gemini time is the biggest cost. Stardust's prompt book planned about 46 pictures in three sittings (about 1½ hours). With the redos and a fresh Gemini chat, it took longer. A world is probably 20 to 40 pictures. Then a builder for each world. |
+| **A. Every world painted, one at a time** | Each world becomes a board of painted screens like Tally Station, with its own characters and its own arrival. | **Not your Gemini time** (corrected, 2 December [Source: Marc]: "a batch of six images in less than one minute... about 25 within a four-hour window... in a parallel loop"; Stardust showed Gemini stays consistent). The real costs: a settled story before painting, a prompt book per world, checking and cutting each picture, and a builder to wire each world in, then its tests. |
 | **B. Only the worlds children reach next** | The same as A, but in the order the class meets the worlds, and only as far as they get. | The same per world, spread out |
 | **C. Keep the code-drawn worlds** | Change only the openings and the characters. | Small, but the jump in look stays |
 
@@ -121,7 +121,7 @@ The maths of the tasks stays the same. Only the way in changes.
 ## 8. What could prove this plan wrong
 
 - **The class may love the 3D fly-in.** A show of hands before it is retired would tell us.
-- **Gemini time is the bottleneck.** If you can give one sitting a week, a world takes about 3 to 4 weeks of pictures. Then the order matters more than the plan.
+- ~~Gemini time is the bottleneck.~~ **Corrected, 2 December [Source: Marc]:** Gemini makes six pictures in under a minute, about 25 in a four-hour window, and can run in parallel. The limits are now the threads' work: prompt books, checking and cutting each picture, wiring each world in, and testing it. A world's story must be settled before it is painted, or the pictures are made twice.
 - **Pictures are hard to change later.** A painted room needs new pictures for any change. A code-drawn place changes freely. So a world should be painted only once its story and jobs are settled.
 - **Old iPads.** Many large pictures could slow loading. Tally Station loads well in tests, but nobody has measured it on a real class iPad yet.
 
