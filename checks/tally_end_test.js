@@ -1,5 +1,5 @@
 // Version 120: the end of the road on Tally Station, played as a child, at iPad sideways, iPad upright and a phone.
-//   J13 the map in the beeps: Mission Control asks once the star count is done, and says where; the radio shows the old printout first
+//   J13 the map in the beeps: Mission Control asks once the star count is done, and says where; the radio shows the old printout first, done together (v122)
 //     (a finished example about a different signal); real taps on the grid: a wrong dot says it does not fit the rule; the last two right dots
 //     close the outline: Planet Nourish, with water; a card. Kept after a reload.
 //   The crew's game: the card table without the cards answers in the story; with the three cards, the scoreboard lights (J15); Handbook chapter 2
@@ -12,7 +12,7 @@
 //   The birthday hunt's end: Ravi's recorder in the radio: a tally, then a bar graph; when every bar is set, the picture. No card (the epic card is Marc's).
 //   Every label in the new pictures is at least 12 px. Nothing speaks unless Read to me is tapped. No page errors.
 // Run: node checks/tally_end_test.js [folder for pictures]
-const { chromium } = require('playwright'); const path = require('path');
+const { chromium } = require('playwright'); const path = require('path'); const { togPlay } = require('./tog_play');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2], bad = [];
 const want = (l, ok, x) => { if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 300) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 300) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -50,8 +50,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: the launch console says what is still needed, in the story, and what is open`, /Not ready\. Needed: a course/.test(c0) && /Open jobs: /.test(c0), c0);
     // J13
     await place('listening'); await spot('radio'); await sleep(200);
-    want(`${name}: the radio shows the old printout first (a finished example, a star)`, /a finished printout, as an example/i.test(await panel()) && /First burst: steps across/.test(await panel()), (await panel()).slice(0, 200));
-    await shot('1_printout'); await button(/Now the radio/); await sleep(200);
+    want(`${name}: the radio shows Ravi's old printout first, done together (v122)`, /an example, together/i.test(await panel()) && /First burst: steps across/.test(await panel()), (await panel()).slice(0, 200));
+    await shot('1_printout'); const pl = await togPlay(p); want(`${name}: the printout: the game's dot, one with help, two alone`, pl.length === 1 && pl[0].key === 'printout' && pl[0].steps.join(' ') === 'i we you you', JSON.stringify(pl));
+    want(`${name}: then the star joins up`, /drew a star/.test(await panel()), (await panel()).slice(0, 200)); await button(/Now the radio/); await sleep(200);
     want(`${name}: J13 fills the picture with the radio's grid and the new beeps`, await p.evaluate(() => !!$('tjob').querySelector('.tjwide svg [data-t="grid"]') && document.querySelectorAll('#tjob .tj13done, #tjob .tj13big').length >= 8 && document.querySelectorAll('#tjob .tj13big .tj13bs i').length >= 4));
     want(`${name}: J13's labels are at least 12 px`, (await minFont()) >= 12, await minFont());
     await shot('2_j13');
@@ -76,7 +77,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: with the three cards, the scoreboard lights, and J15 opens`, /scoreboard flickers and lights up/.test(t1) && await p.evaluate(() => TJ().asked15 && tOpenJobs().some(x => x.job === 'j15')), t1);
     await p.evaluate(() => { TJ().seen.ch2 = false; save(); }); await spot('cardTable'); await sleep(150);
     want(`${name}: J15 shows Handbook chapter 2 first`, /Station Handbook/i.test(await panel()), (await panel()).slice(0, 120));
-    await button(/^Go on$/); await sleep(150); await readAll(); if (!/scoreboard/.test(await panel())) { await button(/Not now|No thanks|Close|Go on/); await sleep(150); }
+    await togPlay(p); await button(/^Go on$/); await sleep(150); await readAll(); if (!/scoreboard/.test(await panel())) { await button(/Not now|No thanks|Close|Go on/); await sleep(150); }
     if (!/scoreboard/.test(await panel())) await p.evaluate(() => tjJ15Start());
     want(`${name}: J15 fills the picture: the scoreboard, a key`, /Card games won/.test(await panel()) || await p.evaluate(() => /Card games won/.test($('tjob').querySelector('svg').textContent)));
     want(`${name}: J15's labels are at least 12 px`, (await minFont()) >= 12, await minFont());

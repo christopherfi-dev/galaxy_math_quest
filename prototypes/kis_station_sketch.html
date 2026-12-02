@@ -412,6 +412,11 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .tjone .tjsheet { max-width: 820px; }
 #tjob .tjscreen .tjsheet { background: #0b2233; color: #bfe6ff; box-shadow: inset 0 0 30px rgba(120,200,255,.35), 0 0 0 4px #33476a; }
 #tjob h4 { margin: 0 0 4px; font: 400 1.25rem 'Patrick Hand', var(--body); }
+/* [v122] examples done together: what we did, whose turn, the help in view */
+.tjgot { margin: 4px 0; padding: 4px 8px; border-left: 4px solid #5aa36a; background: rgba(90,163,106,.10); border-radius: 6px; } .tjgot p { margin: 2px 0; font-size: .98rem; }
+.tjwho { margin: 6px 0 0; font-weight: 700; color: #b5541c; } .tjshow { margin: 4px 0; padding: 6px 10px; border: 2px dashed #e8a33a; border-radius: 10px; background: rgba(255,227,107,.18); }
+.tjido { font-weight: 600; } .tjpick { flex-wrap: wrap; gap: 6px; }
+#tjob .tjpage .tjbatt { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } @media (max-width: 600px) { #tjob .tjbatt .tj9folk, #tjob .tjbatt .tj9cals { display: none; } #tjob .tjbatt .tjline { font-size: 1rem; padding: 2px 0; } } #tjob .tjpage .tj7exs { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } #tjob .tjitem { margin: 4px 0; font-size: 1.25rem; } #tjob .tjitem b { background: #fffdf6; border: 2px solid #8a6a3a; border-radius: 8px; padding: 2px 10px; } #tjob .tjbin { font-size: 1.15rem; padding: 8px 10px; min-height: 64px !important; } #tjob .tjbin span { font-size: 1.05rem; } #tjob .tjbatt .tjline { font-size: 1.35rem; padding: 6px 0; } #tjob .tjbatt .tj9box { flex: 1 1 0; } #tjob .tjbin[data-t] { cursor: pointer; outline: 3px dashed #e8a33a; outline-offset: -3px; } #tjob .tjbin { min-height: 44px; }
 #tjob .tjline { font-size: 1.1rem; padding: 2px 0; border-bottom: 1px dashed #c9b48a; } #tjob .tjempty { opacity: .7; font-style: italic; }
 #tjob .tjturn { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; }
 #tjob .tjarrow, #tjob .tjminus { min-width: 44px; min-height: 40px; border-radius: 10px; border: 2px solid #c9b48a; background: #fff8e8; color: #4a3420; font: 700 1.1rem var(--body); cursor: pointer; }
@@ -481,7 +486,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 121</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 122</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -8720,7 +8725,10 @@ function tPowerBack(kid) { const t = TS(); t.power = true; t.off = {}; if (t.chi
    Every task fills the picture (#tjob, over the painted room); the desk holds only words, boxes and buttons.
    Numbers: tNums (J2, J3; checks/tally_jobs_check.py) and sNums (J4's rooms; checks/stardust_quest_check.py). Play test: checks/tally_jobs_test.js.
    ===================================================================== */
-const TJ = () => { const t = TS(); if (!t.jobs) t.jobs = { done: {}, seen: {}, tries: {}, stamps: {}, rec: {}, j2: null, j4: null }; return t.jobs; };
+const TJ = () => { const t = TS(); if (!t.jobs) t.jobs = { done: {}, seen: {}, tries: {}, stamps: {}, rec: {}, j2: null, j4: null }; const J = t.jobs;
+  if (!J.v122) { J.v122 = 1; J.tog = J.tog || {}; const JOB = { bike: 'j3', reports: 'j4', meds: 'j7', drinks: 'j8', batt: 'j9', glass: 'j12', pods: 'j11', printout: 'j13', ch1: 'j2', ch2: 'j2', ch3: 'j4', ch4: 'j5', ch5: 'j10' };      /* [v122] an example only looked at (121 and before) is done together before its job, if the job hasn't started */
+    Object.keys(JOB).forEach(k => { if (J.seen[k] && !J.tog[k] && !J.done[JOB[k]] && !J[JOB[k]] && !(k === 'ch2' && (J.done.j6 || J.j6 || J.done.j15 || J.j15))) J.seen[k] = false; }); }
+  return J; };
 const tjNums = () => tNums(TS().seed), tjWarm = () => sNums(TS().seed);
 /* J4's five rooms, as the six-room ship had them (the same safe ranges and the same checked rule) */
 const TJROOMS = [['control', 'control', 'Control Room'], ['living', 'living', 'Living Quarters'], ['green', 'greenhouse', 'Greenhouse'], ['food', 'food', 'Food Storage'], ['engine', 'engine', 'Engine Room']];
@@ -8784,14 +8792,249 @@ function tjLine(labels, vals, step, top, o) { o = o || {}; const W = o.W || 560,
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">${s}</svg>`; }
 const tjPage = inner => `<div class="tjpage">${inner}</div>`;
 /* the worked page, read aloud; then the offer of the check; then go on (to the job) */
-function tjHandbook(ch, then, offered) { const J = TJ(), c = THB[ch - 1]; J.seen['ch' + ch] = true; save();
-  const words = `${c.title}. ${c.about}. ${c.page}`;
-  tjOpen(tjPage(`<h3>${c.title}</h3><p class="tjsub">${c.about}</p><div class="tjchart">${tjChartSVG(c)}</div>`),
-    `<p class="eyebrow">The Station Handbook${J.stamps['ch' + ch] ? ' · stamped ★' : ''}</p><p class="q">${c.page}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Go on' : 'Close the book')}</div>`, 'hb');
-  tjOn('tjread', () => tjRead(words));
-  tjOn('tjgo', () => { if (J.stamps['ch' + ch] || offered === false) { tjClose(); return then ? then() : tSay('You close the Handbook.'); }
-    tjOpen(tjPage(`<h3>${c.title}</h3><div class="tjchart">${tjChartSVG(c)}</div>`), `<p class="eyebrow">Mission Control, on your radio</p><p class="q">"There's a check on this page. Want to try it? Pass it, and you earn a quarter of a credit and a stamp on your Station Pass."</p><div class="row">${tjBtn('tjyes', 'Try the check')}${tjBtn('tjno', 'Not now', 1)}</div>`, 'hb');
-    tjOn('tjyes', () => { tjClose(); tjCheck(ch, then); }); tjOn('tjno', () => { tjClose(); if (then) then(); else tSay('You close the Handbook.'); }); }); }
+/* =====================================================================
+   [v122] EXAMPLES DONE TOGETHER [Source: Marc, 2 December, looking at Ravi's finished printout: "The worked example should be one that we are
+   trying to do together? Where we did the first one or the second one and then we need to complete it? This is just dumb."; CLAUDE.md]
+   [Proposal, the main thread's pattern; the details are the builder's]:
+   1. I do: the game does the first step on screen, with its reason in one line.
+   2. We do: the child does the next step, with the help in view (the counting shown, the right place glowing).
+   3. You do: the child finishes the example alone (1 to 3 short steps, not the whole thing).
+   4. Then the real job, with the child's own numbers. The example's quantity is never the job's.
+   A wrong answer in the together part gets three levels of help, as the jobs do. Where the child got to is kept in the save.
+   ===================================================================== */
+let TJTOGNOW = null;      /* for the tests: the step the child is on, and what it wants */
+const tjTogDone = key => { const J = TJ(); return !!(J.tog && J.tog[key] && J.tog[key].done); };
+function tjTog(o) { const J = TJ(); J.tog = J.tog || {}; const s = J.tog[o.key] = J.tog[o.key] || { k: 0, h: {} }, n = o.steps.length; save();
+  const head = `<p class="eyebrow">${o.eyebrow}${s.done ? '' : ' · an example, together'}</p>`;
+  const got = s.k ? `<div class="tjgot">${o.steps.slice(0, s.k).map(st => `<p>✓ ${st.got || st.say}</p>`).join('')}</div>` : '';
+  const leave = () => { TJTOGNOW = null; tjClose(); if (o.leave) o.leave(); };
+  if (s.k >= n) { TJTOGNOW = null;      /* done: the picture the child finished, and the way on */
+    if (!s.done) { s.done = true; J.seen[o.key] = true; save(); }
+    const words = o.end + (o.after ? ' ' + o.after() : '');
+    tjOpen(o.pic(n, {}), `${head}${got}<p class="q"><b>${words}</b></p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', o.then ? o.go : 'Step back')}${o.again || !o.then ? tjBtn('tjagain', 'Do it again', 1) : ''}</div>`, o.cls);
+    tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (o.then) o.then(); else if (o.leave) o.leave(); });
+    tjOn('tjagain', () => { s.k = 0; s.h = {}; save(); tjTog(o); }); return; }
+  const st = o.steps[s.k];
+  if (st.who === 'i') { TJTOGNOW = { key: o.key, k: s.k, who: 'i' };      /* I do: the game does it, and says why */
+    const words = (s.k === 0 && o.intro ? o.intro + ' ' : '') + st.say;
+    tjOpen(o.pic(s.k + 1, { did: s.k }), `${head}${got}${s.k === 0 && o.intro ? `<p class="q">${o.intro}</p>` : ''}<p class="q tjido">${st.say}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjnext', 'Your turn')}${tjBtn('tjleave', 'Step back', 1)}</div>`, o.cls);
+    tjOn('tjread', () => tjRead(words)); tjOn('tjnext', () => { s.k++; save(); tjTog(o); }); tjOn('tjleave', leave); return; }
+  /* we do / you do: the child answers */
+  TJTOGNOW = { key: o.key, k: s.k, who: st.who, kind: st.kind || 'num', ans: st.ans };
+  const we = st.who === 'we', box = (st.kind || 'num') === 'num' ? `<div class="field"><input id="tjn" type="text" inputmode="${st.text ? 'text' : 'numeric'}" maxlength="8" aria-label="Your answer" autocomplete="off"><button class="btn" type="button" id="tjok">Check</button></div>`
+    : st.kind === 'pick' ? `<div class="row tjpick">${st.opts.map((x, i) => `<button class="btn quiet" type="button" data-pick="${i}">${x}</button>`).join('')}</div>` : '';
+  const ask = (s.wrong ? '' : '') + st.ask, words = `${st.ask}${we && st.show ? ' ' + st.show : ''}`;
+  tjOpen(o.pic(s.k, { glow: we, ask: s.k, bad: s.bad }), `${head}${got}<p class="tjwho">${we ? 'Now you, with help' : 'Now on your own'}</p><p class="q">${ask}</p>${we && st.show ? `<p class="tjshow">${st.show}</p>` : ''}${box}<p class="note" id="tjmsg">${s.msg || ''}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjleave', 'Step back', 1)}</div>`, o.cls);
+  tjOn('tjread', () => tjRead(words)); tjOn('tjleave', () => { s.msg = ''; s.bad = null; save(); leave(); });
+  const check = (val, shown) => { const ok = Array.isArray(st.ans) && st.kind !== 'grid' ? st.ans.indexOf(val) >= 0 : st.kind === 'grid' ? val[0] === st.ans[0] && val[1] === st.ans[1] : val === st.ans;
+    if (ok) { s.k++; s.msg = ''; s.bad = null; save(); beep(700, .08); return tjTog(o); }
+    const c = s.h[s.k] = (s.h[s.k] || 0) + 1; J.tries[o.key] = (J.tries[o.key] || 0) + 1;
+    s.msg = (shown ? shown + ' ' : '') + st.help[Math.min(c, st.help.length) - 1]; if (st.kind === 'grid') s.bad = val; save(); beep(160, .2, 'square'); tjTog(o);
+    const m = $('tjmsg'); if (m) m.textContent = s.msg; };
+  if ((st.kind || 'num') === 'num') { const go = () => { const raw = ($('tjn').value || '').trim().toLowerCase(); if (!raw) return; const v = st.text ? raw.replace(/\s+/g, ' ') : +raw.replace(/[^0-9.]/g, '');
+      if (!st.text && (raw.replace(/[^0-9.]/g, '') === '')) return; check(v, st.text ? '' : `Not ${v}.`); };
+    tjOn('tjok', go); const inp = $('tjn'); if (inp) { inp.onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => { try { if (!matchMedia('(pointer: coarse)').matches) inp.focus(); } catch (e) {} }, 30); } }
+  if (st.kind === 'pick') document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => check(st.opts[+b.dataset.pick], ''));
+  if (st.kind === 'tap') tjTaps(t => check(t, ''));
+  if (st.kind === 'grid') { const svg = $('tjob').querySelector('.tjgridpic svg'), g = svg && svg.querySelector('[data-t="grid"]');
+    if (g) g.onclick = ev => { ev.stopPropagation(); const at = tjGridAt(svg, ev); check(at, `That dot is ${at[0]} across, ${at[1]} up.`); }; } }
+/* the pictures' small marks: which row or bar we are on, a guide line, a number written in */
+const tjBarGeo = (W, H, n, top) => { const x0 = 60, y0 = H - 50, y1 = 30, bw = (W - 80) / n; return { x0, y0, bw, sc: v => y0 - (y0 - y1) * v / top, cx: i => x0 + i * bw + bw / 2 }; };
+const tjOnBar = (g, i) => `<rect x="${g.x0 + i * g.bw + 3}" y="28" width="${g.bw - 6}" height="${g.y0 - 22}" rx="10" fill="#ffe36b" fill-opacity=".22" stroke="#e8a33a" stroke-width="4"/>`;
+const tjGuide = (g, i, v) => `<line x1="${g.x0}" y1="${g.sc(v)}" x2="${g.cx(i)}" y2="${g.sc(v)}" stroke="#e8a33a" stroke-width="4" stroke-dasharray="8 6"/>`;
+const tjWrite = (x, y, t, fs) => `<text x="${x}" y="${y}" font-size="${fs || 24}" font-weight="700" text-anchor="middle" fill="#b5541c" stroke="#fff8e8" stroke-width="5" paint-order="stroke" font-family="Patrick Hand, sans-serif">${t}</text>`;
+const tjAdd = (svg, extra) => svg.replace(/<\/svg>$/, extra + '</svg>');
+const tjSheet = (inner, cls) => `<div class="tjtwo tjone"><div class="tjsheet tjwide${cls ? ' ' + cls : ''}">${inner}</div></div>`;
+
+/* ---- the Station Handbook's five pages, done together ---- */
+const THBTOG = [
+  { intro: 'Count tally marks in fives.', rows: [0, 1, 2, 3],
+    steps: [{ who: 'i', say: 'January: the bundle with a line across is 5. Then count on the marks left over: 6, 7, 8, 9. January had 9 sunny days.', got: 'January: 9 sunny days.' },
+      { who: 'we', ask: 'February: how many sunny days?', show: 'Start at the bundle: 5. Then count on, one for each mark left over.', ans: 6, got: 'February: 6 sunny days.',
+        help: ['Put a finger on the bundle and say 5. Then touch each mark left over, and count on from 5.', 'The bundle is 5, not 1. How many marks stand alone after it? Count on that many from 5.', 'Check: did you count the bundle as 5? Then count on only the marks that stand alone.'] },
+      { who: 'you', ask: 'March: how many sunny days?', ans: 13, got: 'March: 13 sunny days.', help: ['Count the bundles in fives first: 5, 10. Then count on the marks left over.', 'March has 2 bundles: that is 10. Then count on the marks left over, one by one.', 'Check the marks after the last bundle: count on that many from 10.'] },
+      { who: 'you', ask: 'And April?', ans: 17, got: 'April: 17 sunny days.', help: ['Count the bundles in fives: 5, 10, 15. Then count on the marks left over.', 'April has 3 bundles: that is 15. Then count on the marks left over.', 'Check the marks after the last bundle: count on that many from 15.'] }],
+    end: 'You counted four months in fives. Every tally on this station works the same way.' },
+  { intro: 'Read a picture graph with a key.', rows: [1, 0, 2, 3],
+    steps: [{ who: 'i', say: 'Read the key first: one seed picture = 5 seeds. Teo\'s row has 3 pictures: 5, 10, 15. Teo planted 15 seeds.', got: 'Teo: 15 seeds.' },
+      { who: 'we', ask: 'Ada: how many seeds did she plant?', show: 'Each picture is 5. Count in fives along her row.', ans: 10, got: 'Ada: 10 seeds.',
+        help: ['Ada has 2 pictures. Each picture is 5 seeds: say 5 for each picture, counting on.', 'Each picture is 5 seeds, not 1. Say 5 for the first picture, then the next five.', 'Check the key: one picture = 5 seeds. Two fives together.'] },
+      { who: 'you', ask: 'Ravi: how many seeds?', ans: 20, got: 'Ravi: 20 seeds.', help: ['Look at the key: each picture is 5 seeds. Count Ravi\'s pictures in fives.', 'Ravi has 4 pictures. Say 5, 10, and keep going, one five for each picture.', 'Check: touch each picture as you say the next five.'] },
+      { who: 'you', ask: 'And Chief Nok?', ans: 30, got: 'Nok: 30 seeds.', help: ['Count Nok\'s pictures in fives.', 'Nok has 6 pictures: say 5, 10, 15, and keep going for each one.', 'Check: touch each picture as you count. Six pictures, six fives.'] }],
+    end: 'Key first, then count in the key\'s steps. That is how every picture graph here is read.' },
+  { intro: 'Read a bar graph with a scale.', bars: [0, 2, 3, 4],
+    steps: [{ who: 'i', say: 'Read the scale up the side first: it goes up in twos. Monday\'s bar ends on the line marked 4. Mop swept 4 times on Monday.', got: 'Monday: 4 sweeps.' },
+      { who: 'we', ask: 'Wednesday: how many sweeps?', show: 'Follow the top of the bar across to the side. It ends between two lines: halfway between 6 and 8.', ans: 7, got: 'Wednesday: 7 sweeps.',
+        help: ['The bar ends between the 6 line and the 8 line. What number is halfway between 6 and 8?', 'Halfway between 6 and 8: say 6, then the number after it, then 8. The middle one.', 'Check: it is not 6, and not 8. It is the number between them.'] },
+      { who: 'you', ask: 'Thursday: how many sweeps?', ans: 10, got: 'Thursday: 10 sweeps.', help: ['Follow the top of Thursday\'s bar across to the numbers on the side.', 'Thursday\'s bar goes all the way to the top line. Read the number beside the top line.', 'Check the numbers up the side: the one beside the top line.'] },
+      { who: 'you', ask: 'And Friday?', ans: 5, got: 'Friday: 5 sweeps.', help: ['Friday\'s bar ends between two lines. Which two? Then find the number halfway.', 'It ends halfway between 4 and 6.', 'Check: halfway between two lines is the number in the middle of them.'] }],
+    end: 'Scale first, then follow the top of the bar across. Halfway between two lines is the number in the middle.' },
+  { intro: 'How many more, in two steps.', bars: [0, 0, 1, 0],
+    steps: [{ who: 'i', say: 'Read the scale first: it goes up in fives. The Greenhouse used 45 litres. The Galley used 20. 45 take away 20 is 25: the Greenhouse used 25 litres more.', got: 'The Greenhouse used 25 more than the Galley.' },
+      { who: 'we', ask: 'Now two steps. If the Greenhouse came down to 15 litres (the dashed line), how many litres would it save?', show: 'From the top of its bar, 45, down to the dashed line, 15. 45 take away 15.', ans: 30, got: 'The Greenhouse would save 30 litres.',
+        help: ['Find where the Greenhouse bar ends: 45. Find the dashed line: 15. How far is it from 45 down to 15?', '45 take away 15. Take away 10 first, then 5 more.', 'Check: count down from 45 to 15 in fives, and count how many fives.'] },
+      { who: 'you', ask: 'If the Galley came down to 15 too, how many litres would it save?', ans: 5, got: 'The Galley would save 5 litres.', help: ['The Galley\'s bar ends at 20. How far down is it to 15?', '20 take away 15. Count down from 20 to 15.', 'Check: how many steps from 15 up to 20?'] },
+      { who: 'you', ask: 'Both rooms together: how many litres saved?', ans: 35, got: 'Together: 35 litres saved.', help: ['Add the two you found: the Greenhouse\'s and the Galley\'s.', 'Add the Greenhouse\'s saving and the Galley\'s saving: they have a ✓ above.', 'Check the two numbers with a ✓. Add them together.'] }],
+    end: 'First each room, then put them together. Two steps, one answer.' },
+  { intro: 'Read a line graph.', pts: [0, 2, 2],
+    steps: [{ who: 'i', say: 'Read along the bottom for the time, and up the side for the heat. At 8 o\'clock the line is at 20 degrees: the oven was cold.', got: '8 o\'clock: 20 degrees.' },
+      { who: 'we', ask: 'At 10 o\'clock, how hot was the oven?', show: 'Go up from 10 to the line, then across to the side.', ans: 180, got: '10 o\'clock: 180 degrees.',
+        help: ['Find 10 along the bottom. Go straight up to the line. Then go across to the numbers on the side.', 'The line is at the very top there. Which number is beside the top line?', 'Check the numbers up the side, not the times along the bottom.'] },
+      { who: 'you', ask: 'The line stays flat at the top while the bread bakes. For how many hours did it bake?', ans: 3, got: 'The bread baked for 3 hours.', help: ['Find where the line is flat at the top: from which time to which time?', 'It is flat from 10 o\'clock to 1 o\'clock. Count the hours: 10 to 11, 11 to 12, 12 to 1.', 'Check: count the jumps between the times, not the times themselves.'] }],
+    end: 'The line climbs when the oven is switched on, stays flat while the bread bakes, and falls when it is switched off.' }];
+function tjHbPic(ch, k, st) { const c = THB[ch - 1], T = THBTOG[ch - 1], W = 560, H = 330; let x = '';
+  if (c.kind === 'tally' || c.kind === 'picto') { const rowY = i => c.kind === 'tally' ? 40 + i * 70 : 40 + i * 62, rowH = c.kind === 'tally' ? 46 : 44;
+    T.rows.forEach((r, j) => { const y = rowY(r); if (j < k) x += tjWrite(520, y + 34, c.kind === 'tally' ? `= ${c.rows[r][1]}` : `= ${c.rows[r][1] * c.key}`, 26); });
+    const cur = T.rows[st.did != null ? st.did : k]; if (cur != null && k < T.rows.length + (st.did != null ? 1 : 0)) { const y = rowY(cur); x = `<rect x="8" y="${y - 4}" width="${W - 16}" height="${rowH + 8}" rx="10" fill="#ffe36b" fill-opacity=".25" stroke="#e8a33a" stroke-width="3"/>` + x;
+      if (st.glow || st.did != null) { const n = c.rows[cur][1];
+        if (c.kind === 'tally') { let kx = 0, m = 0; for (let b = 0; b < Math.floor(n / 5); b++) { m += 5; x += tjWrite(170 + kx + 15, y - 2, m, 22); kx += 58; } for (let i = 0; i < n % 5; i++) { m++; x += tjWrite(170 + kx + i * 10, y - 2, m, 18); } }
+        else for (let i = 0; i < n; i++) x += tjWrite(170 + i * 46, y + 50, (i + 1) * c.key, 16); } } }
+  else if (c.kind === 'bar') { const g = tjBarGeo(W, H, c.rows.length, c.top);
+    if (ch === 3) { T.bars.forEach((b, j) => { if (j < k) x += tjWrite(g.cx(b), g.sc(c.rows[b][1]) - 10, c.rows[b][1]); }); const cur = T.bars[st.did != null ? st.did : k]; if (cur != null && (st.did != null || k < T.bars.length)) { x = tjOnBar(g, cur) + x; if (st.glow || st.did != null) x += tjGuide(g, cur, c.rows[cur][1]); } }
+    else { const br = (i, a, b, t) => { const xx = g.cx(i) + g.bw * .36; return `<path d="M${xx} ${g.sc(a)} h10 V${g.sc(b)} h-10" fill="none" stroke="#b5541c" stroke-width="3"/>` + tjWrite(xx + 34, (g.sc(a) + g.sc(b)) / 2 + 8, t, 20); };
+      if (k >= 1 || st.did === 0) x += tjGuide(g, 1, 20) + tjWrite(g.cx(0), g.sc(45) - 10, '25 more', 20);
+      if (k >= 2 || st.glow && k === 1) x += br(0, 45, 15, k >= 2 ? '30' : '?');
+      if (k >= 3 || st.glow && k === 2) x += br(1, 20, 15, k >= 3 ? '5' : '?');
+      if (k >= 4) x += tjWrite(W / 2 + 40, 60, '30 + 5 = 35 litres saved', 22); } }
+  else { const n = c.rows.length, x0 = 64, y0 = H - 46, dx = (W - 88) / (n - 1), sc = v => y0 - (y0 - 30) * v / c.top, X = i => x0 + i * dx, gl = (i, v) => `<line x1="${X(i)}" y1="${y0}" x2="${X(i)}" y2="${sc(v)}" stroke="#e8a33a" stroke-width="4" stroke-dasharray="8 6"/><line x1="${x0}" y1="${sc(v)}" x2="${X(i)}" y2="${sc(v)}" stroke="#e8a33a" stroke-width="4" stroke-dasharray="8 6"/>`;
+    if (k >= 1 || st.did === 0) x += gl(0, 20) + tjWrite(X(0) + 30, sc(20) - 12, '20');
+    if (k >= 2 || st.glow && k === 1) x += gl(2, 180) + (k >= 2 ? tjWrite(X(2), sc(180) - 14, '180') : '');
+    if (k >= 3) x += `<path d="M${X(2)} ${sc(180) - 30} h${X(5) - X(2)}" stroke="#b5541c" stroke-width="3" fill="none"/>` + tjWrite((X(2) + X(5)) / 2, sc(180) - 38, '10 to 1: 3 hours', 20); }
+  return tjPage(`<h3>${c.title}</h3><p class="tjsub">${c.about}</p><div class="tjchart">${tjAdd(tjChartSVG(c), x)}</div>`); }
+
+/* ---- the bike's chart (before J3) ---- */
+function tjBikeTog(then) { const g1 = tjBarGeo(400, 380, 5, 30), g2 = tjBarGeo(400, 380, 5, 10), d = TBIKE;
+  tjTog({ key: 'bike', cls: 'j3', eyebrow: 'The Common Room · the crew\'s bike chart', then, go: 'Now the shuttle\'s log', leave: () => tSay('You step back from the bike.'),
+    intro: 'The crew\'s bike chart: two charts side by side. Minutes pedalled each day, and how far the bike\'s meter says it went.',
+    steps: [{ who: 'i', say: 'Monday: the green bar says 20 minutes pedalled. The orange bar says the bike went 8 km.', got: 'Monday: 20 minutes, 8 km.' },
+      { who: 'we', ask: 'Tuesday: how far did the bike go, in km?', show: 'Use the orange chart. Its scale goes up in twos. Follow the top of Tuesday\'s bar across to the side.', ans: 10, got: 'Tuesday: 25 minutes, 10 km.',
+        help: ['Look at the orange chart, not the green one. Tuesday\'s bar reaches the top line. What number is it?', 'The orange chart goes up in twos. Read the number beside the line where Tuesday\'s bar ends.', 'Check that you are reading the orange chart: the one that says Distance.'] },
+      { who: 'you', ask: 'One day, Teo pedalled the most minutes, but the bike hardly went anywhere. Which day?', kind: 'pick', opts: d.days, ans: 'Thu', got: 'Thursday: the most minutes, the least distance.',
+        help: ['Find the tallest green bar. Then look at the same day on the orange chart.', 'Find the tallest green bar. Is the orange bar for the same day short?', 'Check the day under the tallest green bar.'] }],
+    end: 'Two charts together found the day something went wrong. Teo\'s note on Thursday: "Chain slipped. Fixed it."',
+    pic: (k, st) => { let a = '', b = ''; const on = i => { a += tjOnBar(g1, i); b += tjOnBar(g2, i); };
+      if (k >= 1) { a += tjWrite(g1.cx(0), g1.sc(20) - 10, '20'); b += tjWrite(g2.cx(0), g2.sc(8) - 10, '8'); } if (st.did === 0) on(0);
+      if (k === 1) { on(1); if (st.glow) b += tjGuide(g2, 1, 10); } if (k >= 2) { a += tjWrite(g1.cx(1), g1.sc(25) - 10, '25'); b += tjWrite(g2.cx(1), g2.sc(10) - 10, '10'); }
+      if (k >= 3) on(3);
+      return `<div class="tjtwo"><div class="tjsheet">${tjAdd(tjBars(d.days, d.mins, 5, 30, { title: 'Minutes pedalled', col: '#5aa36a', W: 400, H: 380 }), a)}</div><div class="tjsheet">${tjAdd(tjBars(d.days, d.km, 2, 10, { title: 'Distance (km)', col: '#d08a3f', W: 400, H: 380 }), b)}</div></div>${k >= 3 ? '<div class="tjsticky">Thu: Chain slipped. Fixed it. —Teo</div>' : ''}`; } }); }
+
+/* ---- the reports chart (before J4) ---- */
+function tjReportsTog(then) { const R = TJREPORTS, g = tjBarGeo(560, 330, 6, 24);
+  tjTog({ key: 'reports', cls: 'j4', eyebrow: 'The Control Room · the station\'s own chart', then, go: 'Go on',
+    intro: 'The station\'s chart of reports sent to Mission Control each day. The green line is the fewest a day should be, 10. The red line is the most the dish can send, 20.',
+    steps: [{ who: 'i', say: 'Monday\'s bar is 14. That is between the two lines: Monday was fine.', got: 'Monday: 14, between the lines.' },
+      { who: 'we', ask: 'Tuesday\'s bar goes over the top line. By how much?', show: 'Tuesday\'s bar ends at 22. The top line is 20. From 20 up to 22.', ans: 2, got: 'Tuesday: over the top line by 2.',
+        help: ['Find where Tuesday\'s bar ends: 22. The red line is 20. How far is it from 20 to 22?', '22 take away 20. Count up from 20.', 'Check: count up from the red line to the top of Tuesday\'s bar, in ones.'] },
+      { who: 'you', ask: 'Thursday\'s bar is under the bottom line. By how much?', ans: 4, got: 'Thursday: under the bottom line by 4.', help: ['First read Thursday\'s bar on the scale. Then how far is it up to the green line, 10?', 'Thursday\'s bar ends at 6. Count up from 6 to the green line, 10.', 'Check: how many steps from the top of Thursday\'s bar up to the green line?'] }],
+    end: 'Compare each bar with its lines: outside, and by how much. The last two bars are empty: the reports stopped.',
+    pic: (k, st) => { let x = ''; if (k >= 1) x += tjWrite(g.cx(0), g.sc(14) - 10, 'fine'); if (st.did === 0) x += tjOnBar(g, 0);
+      const br = (i, a, b, t) => `<path d="M${g.cx(i) + g.bw * .38} ${g.sc(a)} h10 V${g.sc(b)} h-10" fill="none" stroke="#b5541c" stroke-width="3"/>` + tjWrite(g.cx(i) + g.bw * .38 + 26, (g.sc(a) + g.sc(b)) / 2 + 8, t, 20);
+      if (k === 1) { x += tjOnBar(g, 1); if (st.glow) x += br(1, 22, 20, '?'); } if (k >= 2) x += br(1, 22, 20, '2 over');
+      if (k === 2) x += tjOnBar(g, 3); if (k >= 3) x += br(3, 10, 6, '4 under');
+      return tjSheet(tjAdd(tjBars(R.days, R.n, 2, 24, { title: 'Reports sent each day', col: '#3f7fd0' }).replace('</svg>', tjLines(R.lo, R.hi, 24) + '</svg>'), x)); } }); }
+
+/* ---- the Chief's clipboard (before J7): sort the same things two ways ---- */
+function tjMedsTog(then) { const KINDS = ['Bandages', 'Medicines', 'Creams'], LAST = ['Use in months 1 to 3', 'Still good at the end of month 6'];
+  tjTog({ key: 'meds', cls: 'j7', eyebrow: 'Food Storage · the Chief\'s clipboard', then, go: 'Now the sealed stores', leave: () => tSay('You put the clipboard back.'),
+    intro: 'The Chief sorted the Sick Bay\'s shelf on her clipboard, two ways. Help her finish.',
+    steps: [{ who: 'i', say: 'First by kind. Plasters are a bandage, so they go in Bandages.', got: 'Plasters: Bandages.' },
+      { who: 'we', ask: 'Where do the eye drops go? Tap a box.', kind: 'tap', show: 'Eye drops go in your eyes to make them better. Which kind is that?', ans: 'bin:Medicines', got: 'Eye drops: Medicines.',
+        help: ['Eye drops are not a bandage, and you don\'t rub them on your skin. Try another box.', 'Things that make you better from the inside, or in your eyes, are medicines.', 'Check each box\'s name: which one is for things that make you better?'] },
+      { who: 'you', ask: 'Now the second way: by how long they last. Each label says "good until the end of month" and a number. The sun cream says month 2. Tap its box.', kind: 'tap', ans: 'bin:' + LAST[0], got: 'Sun cream (month 2): use in months 1 to 3.',
+        help: ['Month 2 comes before month 3. Will it still be good at the end of month 6?', 'Month 2 is in months 1 to 3: it must be used soon.', 'Check: is month 2 inside "months 1 to 3"?'] },
+      { who: 'you', ask: 'The burn cream says month 9. Tap its box.', kind: 'tap', ans: 'bin:' + LAST[1], got: 'Burn cream (month 9): still good at the end of month 6.',
+        help: ['Month 9 comes after month 6. Is it still good at the end of month 6?', 'Month 9 is later than month 6, so it is still good then.', 'Check: is month 9 before or after month 6?'] }],
+    end: 'The same six things, sorted two ways: by kind, and by how long they last. The sealed stores need both.',
+    pic: k => { const at = { Bandages: k >= 1 ? ['Plasters'] : [], Medicines: k >= 2 ? ['Eye drops'] : [], Creams: [] }, lt = { [LAST[0]]: k >= 3 ? ['Sun cream (month 2)'] : [], [LAST[1]]: k >= 4 ? ['Burn cream (month 9)'] : [] };
+      const item = k === 1 ? 'Eye drops' : k === 2 ? 'Sun cream · good until the end of month 2' : k === 3 ? 'Burn cream · good until the end of month 9' : '';
+      const bin = (h, xs, tap) => `<div class="tj7exb tjbin"${tap ? ` data-t="bin:${h}"` : ''}><b>${h}</b>${xs.map(x => `<span>${x}</span>`).join('')}</div>`;
+      return tjPage(`<h3>The Chief's clipboard</h3><p class="tjsub">The Sick Bay's medicine shelf, sorted two ways</p>${item ? `<p class="tjitem">In your hand: <b>${item}</b></p>` : ''}<div class="tj7exs"><div class="tj7ex"><h4>1. By kind</h4>${KINDS.map(h => bin(h, at[h], k === 1)).join('')}</div><div class="tj7ex"><h4>2. By how long they last</h4>${LAST.map(h => bin(h, lt[h], k === 2 || k === 3)).join('')}</div></div>`); } }); }
+
+/* ---- the drinks chart (before J8) ---- */
+function tjDrinksTog(then) { const d = TDRINKS, g = tjBarGeo(420, 500, 3, 14);
+  tjTog({ key: 'drinks', cls: 'j8', eyebrow: 'The Galley · the drinks chart', then, go: 'Now the food charts',
+    intro: 'The Galley\'s drinks chart: the crew\'s first month, and their last. Read each drink on both charts.',
+    steps: [{ who: 'i', say: 'Tea: 8 in the first month, then 7 in the last. It fell by 1.', got: 'Tea fell by 1.' },
+      { who: 'we', ask: 'Cocoa: how much did it fall by?', show: 'Cocoa was 12 in the first month and 4 in the last. 12 take away 4.', ans: 8, got: 'Cocoa fell by 8.',
+        help: ['Read cocoa on the first chart: 12. Then on the last chart: 4. How far is it from 4 up to 12?', '12 take away 4. Count back 4 from 12.', 'Check: count up from 4 to 12, and count your steps.'] },
+      { who: 'you', ask: 'Juice: how much did it fall by?', ans: 1, got: 'Juice fell by 1.', help: ['Read juice on both charts. Then take the smaller from the bigger.', 'Juice was 6, then 5. How far apart are they?', 'Check: count up from the last month\'s juice to the first month\'s.'] },
+      { who: 'you', ask: 'Which drink fell the most?', kind: 'pick', opts: d.kinds, ans: 'Cocoa', got: 'Cocoa fell the most.', help: ['Look at the three you found. Which fell by the most?', 'Which of the three falls with a ✓ is the biggest number?', 'Check the ✓ lines: tea fell by 1, and juice by 1.'] }],
+    end: 'Cocoa fell the most, by 8. They had run out of cocoa!',
+    pic: (k, st) => { const both = (i, glow) => { let a = tjOnBar(g, i), b = tjOnBar(g, i); if (glow) { a += tjGuide(g, i, d.first[i]); b += tjGuide(g, i, d.last[i]); } return [a, b]; };
+      let a = '', b = ''; const fell = [k >= 1 ? 1 : null, k >= 2 ? 8 : null, k >= 3 ? 1 : null];
+      fell.forEach((f, i) => { if (f != null) { a += tjWrite(g.cx(i), g.sc(d.first[i]) - 10, d.first[i]); b += tjWrite(g.cx(i), g.sc(d.last[i]) - 10, `${d.last[i]} (−${f})`, 20); } });
+      const cur = st.did != null ? st.did : k < 3 ? k : null; if (cur != null) { const [x, y] = both(cur, st.glow || st.did != null); a += x; b += y; }
+      return `<div class="tjtwo">${[['The first month', d.first, a], ['The last month', d.last, b]].map(([t, v, x]) => `<div class="tjsheet">${tjAdd(tjBars(d.kinds, v, 2, 14, { title: t, col: '#8a5a2b', lab: 2, W: 420, H: 500 }), x)}</div>`).join('')}</div>`; } }); }
+
+/* ---- the battery plan (before J9) ---- */
+function tjBattTog(then) {
+  tjTog({ key: 'batt', cls: 'j9', eyebrow: 'Food Storage · the Chief\'s battery plan', then, go: 'Now the food',
+    intro: 'Last month the Chief packed torch batteries for a trip in two parts. 4 people, 2 months in each part. Her list: each person, each month, needs 1 small battery and 2 big ones.',
+    steps: [{ who: 'i', say: 'For one part: 4 people for 2 months. 4 times 2 is 8, so it is like 8 people for one month.', got: 'One part: 4 people × 2 months = 8.' },
+      { who: 'we', ask: 'Each person needs 1 small battery each month. How many small batteries for part 1?', show: '8 times 1.', ans: 8, got: 'Small batteries for part 1: 8.',
+        help: ['It is like 8 people for one month, and each needs 1 small battery.', '8 people, 1 each: 8 groups of 1.', 'Check: anything times 1 stays the same.'] },
+      { who: 'you', ask: 'Each person needs 2 big batteries each month. How many big ones for part 1?', ans: 16, got: 'Big batteries for part 1: 16.', help: ['It is like 8 people for one month. Each needs 2 big batteries.', '8 times 2: add 8 and 8.', 'Check: each of the 8 needs 2. Count in twos, 8 times.'] },
+      { who: 'you', ask: 'The cheap batteries go flat after month 2. Which part can they go in?', kind: 'pick', opts: ['Part 1 (months 1 and 2)', 'Part 2 (months 3 and 4)'], ans: 'Part 1 (months 1 and 2)', got: 'The cheap ones go in part 1.',
+        help: ['After month 2 they are flat. Which part is over by the end of month 2?', 'Part 2 is months 3 and 4: too late for them.', 'Check: when does each part end? The cheap ones are flat after month 2.'] }],
+    end: 'Part 1 gets the cheap batteries, part 2 the long-life ones, 8 small and 16 big each. Then she tallied each box, and checked it against her list.',
+    pic: k => tjPage(`<h3>The Chief's plan: torch batteries</h3><p class="tjsub">4 people · 2 parts of 2 months · each person, each month: 1 small, 2 big</p><div class="tj9ex tjbatt">${[['Part 1 (months 1 and 2)', k >= 4 ? 'cheap' : '?', 1], ['Part 2 (months 3 and 4)', k >= 4 ? 'long-life' : '?', 3]].map(([h, kind, m]) => `<div class="tj9box"><h4>${h}</h4>${tj9Folk(4)}<div class="tj9cals">${tj9Cal(m, m + 1)}</div><div class="tjline">People × months: <b>${k >= 1 ? '4 × 2 = 8' : '?'}</b></div><div class="tjline">Small${k >= 4 ? ', ' + kind : ''}: <b>${k >= 2 ? '8 × 1 = 8' : '?'}</b></div><div class="tjline">Big${k >= 4 ? ', ' + kind : ''}: <b>${k >= 3 ? '8 × 2 = 16' : '?'}</b></div></div>`).join('')}</div>`) }); }
+
+/* ---- the glass test tank (before J12) ---- */
+function tjGlassTog(then) { const P = k => 30 + 230 * k / 5;
+  tjTog({ key: 'glass', cls: 'j12', eyebrow: 'The Fuel Store · the glass test tank', then, go: 'Now the Stardust\'s tanks',
+    intro: 'The glass test tank, for learning the gauges. It holds 10 litres when full.',
+    steps: [{ who: 'i', say: 'Lines cut it into 5 equal parts. 10 litres in 5 equal parts: each part is 2 litres.', got: 'Each part is 2 litres.' },
+      { who: 'we', ask: 'Fuel fills 3 of the parts. How many litres of fuel are in it?', show: 'Count the full parts in twos, from the bottom: 2, 4...', ans: 6, got: 'Fuel in it: 3 parts of 2 litres = 6 litres.',
+        help: ['Each full part is 2 litres. Count in twos, one for each orange part.', '3 orange parts of 2 litres: say 2 for each part, counting on.', 'Check: count in twos, once for each orange part.'] },
+      { who: 'you', ask: 'How many more litres to fill it to the top?', ans: 4, got: '4 more litres fill it.', help: ['How many parts are empty? Each one is 2 litres.', '2 empty parts, 2 litres each.', 'Check the light blue parts at the top: count in twos for them.'] },
+      { who: 'you', ask: 'Its gauge goes from EMPTY to FULL in 5 steps, one for each part. Tap the mark where its needle should point.', kind: 'tap', ans: 'g3', got: 'The needle points at the third mark of five.',
+        help: ['3 of the 5 parts are full. Count 3 steps along from EMPTY.', 'EMPTY is 0. Count marks along, one for each full part.', 'Check: how many parts of the tank are full? Count that many marks from EMPTY.'] }],
+    end: 'The tank is 3 parts full of 5: 6 litres in it, 4 more to fill it. The gauge says the same.',
+    pic: (k, st) => { let s = `<rect x="200" y="30" width="160" height="230" rx="14" fill="#dff1fb" stroke="#24405a" stroke-width="5"/><rect x="205" y="${P(2)}" width="150" height="${230 * 3 / 5 - 5}" fill="#e0a33a"/>${[1, 2, 3, 4].map(q => `<line x1="200" y1="${P(q)}" x2="360" y2="${P(q)}" stroke="#24405a" stroke-width="2.5"/>`).join('')}<text x="380" y="60" font-size="22" fill="#4a3420">10 litres</text><text x="380" y="88" font-size="18" fill="#4a3420">when full</text>`;
+      if (k >= 1) for (let q = 0; q < 5; q++) s += `<text x="190" y="${P(q) + 29}" font-size="17" text-anchor="end" fill="#4a3420">2 L</text>`;
+      if (k >= 2 || st.glow && k === 1) [0, 1, 2].forEach(q => { s += tjWrite(280, P(4 - q) + 32, k >= 2 || q < 2 ? (q + 1) * 2 : '?', 26); });
+      if (k >= 3) s += tjWrite(280, P(1) + 8, '4 more', 22);
+      s += `<g transform="translate(110 340)"><line x1="0" y1="0" x2="340" y2="0" stroke="#24405a" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map(q => `<line x1="${q * 68}" y1="-12" x2="${q * 68}" y2="10" stroke="#24405a" stroke-width="3"/>${k === 3 ? `<rect data-t="g${q}" x="${q * 68 - 30}" y="-46" width="60" height="66" fill="transparent"/>` : ''}`).join('')}${k >= 4 ? `<path d="M${3 * 68} -34 l-10 -16 h20 Z" fill="#c8322a"/><line x1="${3 * 68}" y1="-34" x2="${3 * 68}" y2="-4" stroke="#c8322a" stroke-width="4"/>` : k === 3 ? '<text x="170" y="-22" font-size="16" text-anchor="middle" fill="#4a3420">tap a mark</text>' : ''}<text x="0" y="36" font-size="18" fill="#4a3420">EMPTY</text><text x="340" y="36" font-size="18" text-anchor="end" fill="#4a3420">FULL</text></g>`;
+      return tjSheet(`<svg viewBox="0 0 560 400" width="100%" height="100%">${s}</svg>`); } }); }
+
+/* ---- last season's bean pods (before J11) ---- */
+function tjPodsTog(then) { const W = 600, H = 300, x0 = 40, y0 = H - 60, lo = 4, hi = 8, dx = (W - 2 * x0) / ((hi - lo) * 2), X = v => x0 + (v - lo) * 2 * dx;
+  const col = (v, n) => `<rect x="${X(v) - dx / 2}" y="${y0 - 22 - n * 30 - 10}" width="${dx}" height="${n * 30 + 20}" rx="8" fill="#ffe36b" fill-opacity=".3" stroke="#e8a33a" stroke-width="3"/>`;
+  tjTog({ key: 'pods', cls: 'j11', eyebrow: 'The Greenhouse · last season\'s bean pods', then, go: 'Now the seedlings',
+    intro: 'Last season\'s bean pods, pinned on the Greenhouse wall. Each X is one pod, marked over its length in centimetres. The marks between the numbers are halves.',
+    steps: [{ who: 'i', say: 'The X at the left is over the 5: that pod was 5 centimetres long. The two X\'s just right of it are at 5 and a half.', got: 'One pod at 5 cm, two at 5 and a half.' },
+      { who: 'we', ask: 'How many pods were exactly 6 centimetres long?', show: 'Find 6 along the bottom. Count the X\'s piled over it.', ans: 3, got: '3 pods at 6 cm.',
+        help: ['Put a finger on the 6. Count only the X\'s straight above it.', 'Over the 6 there is a pile of X\'s: count them from the bottom up.', 'Check: only the X\'s directly above the 6, not the halves beside it.'] },
+      { who: 'you', ask: 'How many pods were at least 6 and a half centimetres long? (At least means 6 and a half, or longer.)', ans: 4, got: '4 pods were at least 6 and a half cm.',
+        help: ['Find 6 and a half: the small mark just right of the 6. Count the X\'s there and everything to the right of it.', 'Count the X\'s at 6 and a half, at 7, and at 7 and a half. Add them.', 'Check: start at the small mark right after 6. Leave out everything to the left of it.'] }],
+    end: 'Read along the bottom, halves between the numbers, and count the X\'s over each mark.',
+    pic: (k, st) => { let x = ''; if (st.did === 0) x += col(5, 1) + col(5.5, 2); if (k === 1 && st.glow) x += col(6, 3); if (k >= 2) x += tjWrite(X(6), y0 - 22 - 3 * 30 - 4, '3');
+      if (k === 2 || k >= 3) x += `<rect x="${X(6.5) - dx / 2}" y="20" width="${X(8) - X(6.5) + dx / 2}" height="${y0 - 10}" rx="8" fill="#9fd3ff" fill-opacity="${k >= 3 ? .3 : 0}" stroke="${k >= 3 ? '#3f7fd0' : 'none'}" stroke-width="3"/>` + (k >= 3 ? tjWrite((X(6.5) + X(8)) / 2, 44, '4 pods') : '');
+      return tjPage(`<h3>Last season's bean pods</h3><p class="tjsub">Each X is one pod. Length in centimetres.</p><div class="tjchart">${tjAdd(tjPlot(TPODS, lo, hi, { title: 'centimetres' }), x)}</div>`); } }); }
+
+/* ---- Ravi's old printout (before J13), and on the wall ---- */
+function tjPrintTog(then) {
+  tjTog({ key: 'printout', cls: 'j13', eyebrow: 'The Listening Room · Ravi\'s old printout', then, go: 'Now the radio', after: then ? null : tjPrintNext,
+    intro: 'An old printout from the radio: an older, simpler signal. Ravi wrote the rule under it: "Each dot comes in two bursts. First burst: steps across. Second burst: steps up."',
+    steps: [{ who: 'i', say: 'The first bursts were 5 beeps, then 9 beeps: 5 steps across, then 9 up. Here is the first dot.', got: '5 across, 9 up.' },
+      { who: 'we', ask: 'Count the beeps in the next two bursts, and tap where the dot goes.', kind: 'grid', show: 'Count the first burst: that many steps across from 0. Then the second: that many up. The place glows.', ans: TSTAR[1], got: '6 across, 6 up.',
+        help: ['Count the beeps in the first burst again, with a finger: that is how far across. The second burst is how far up.', 'Count the first burst with a finger: that many steps across. Then count the second: that many up.', 'Check: start at 0 in the corner. Across first, then up.'] },
+      { who: 'you', ask: 'The next dot. Count the beeps, and tap where it goes.', kind: 'grid', ans: TSTAR[2], got: '9 across, 6 up.',
+        help: ['First burst: steps across. Second burst: steps up. Count each one with a finger.', 'Put a finger on each beep in the first burst and count: that is how far across.', 'Check the second burst: that many steps up from 0.'] },
+      { who: 'you', ask: 'One more dot.', kind: 'grid', ans: TSTAR[3], got: '7 across, 4 up. The rest of the dots join up.',
+        help: ['Count the first burst: across. Then the second: up.', 'Put a finger on each beep in the first burst and count: that is how far across.', 'Check the second burst: that many steps up from 0.'] }],
+    end: 'You read the rule and drew the dots. Joined in order, the old signal drew a star.',
+    pic: (k, st) => { const all = k >= 4, dots = all ? TSTAR : TSTAR.slice(0, k), cur = all ? -1 : st.did != null ? st.did : k;
+      const rows = TSTAR.map((p, i) => i === cur ? `<div class="tj13big tj13next"><div class="tj13lab">${i === 0 ? 'The first dot' : 'Next dot'}</div><div class="tj13b"><small>first burst</small>${tjBeepsH(p[0])}</div><div class="tj13b"><small>second burst</small>${tjBeepsH(p[1])}</div>${st.did != null ? `<div class="tj13lab">${p[0]} beeps: ${p[0]} across · ${p[1]} beeps: ${p[1]} up</div>` : ''}</div>` : i < k || all ? `<div class="tj13done">${p[0]} across, ${p[1]} up ✓</div>` : '').join('');
+      const W = 520, H = 520, u = 44, Xg = x => 50 + x * u, Yg = y => H - 50 - y * u, glow = st.glow && cur > 0 ? `<circle cx="${Xg(TSTAR[cur][0])}" cy="${Yg(TSTAR[cur][1])}" r="20" fill="#ffe36b" fill-opacity=".35" stroke="#ffe36b" stroke-width="3"/>` : '';
+      return `<div class="tjtwo tjkeep tj13 tjwiden"><div class="tjsheet tjnarrow"><h4>The old signal</h4>${rows}<p class="tj13rule">First burst: steps across. Second burst: steps up.</p></div><div class="tjsheet tjwide tjgridpic">${tjGrid({ dots, closed: all, fill: 'rgba(255,220,90,.35)', bad: st.bad, extra: glow, tap: !all && st.did == null && k >= 1 && k <= 3 })}</div></div>`; } }); }
+
+function tjHandbook(ch, then, offered) { const J = TJ(), c = THB[ch - 1], T = THBTOG[ch - 1];      /* [v122] each worked page is done together; then the check, as before */
+  const after = () => { if (J.stamps['ch' + ch] || offered === false) return then ? then() : tSay('You close the Handbook.');
+    tjOpen(tjHbPic(ch, T.steps.length, {}), `<p class="eyebrow">Mission Control, on your radio</p><p class="q">"There's a check on this page. Want to try it? Pass it, and you earn a quarter of a credit and a stamp on your Station Pass."</p><div class="row">${tjBtn('tjyes', 'Try the check')}${tjBtn('tjno', 'Not now', 1)}</div>`, 'hb');
+    tjOn('tjyes', () => { tjClose(); tjCheck(ch, then); }); tjOn('tjno', () => { tjClose(); if (then) then(); else tSay('You close the Handbook.'); }); };
+  tjTog({ key: 'ch' + ch, cls: 'hb', eyebrow: `The Station Handbook${J.stamps['ch' + ch] ? ' · stamped ★' : ''}`, intro: c.about + '.', steps: T.steps, end: T.end, pic: (k, st) => tjHbPic(ch, k, st),
+    then: after, go: then || !(J.stamps['ch' + ch] || offered === false) ? 'Go on' : 'Close the book', again: !then, leave: () => tSay('You close the Handbook.') }); }
 function tjStampWin(ch) { const J = TJ(); if (J.stamps['ch' + ch]) return ''; J.stamps['ch' + ch] = true; S.log.push({ what: 'Tally Station: Handbook check, chapter ' + ch, skill: THB[ch - 1].title, result: 'passed' }); save(); chime(); return 'A stamp on your Station Pass! ' + creditWin(); }
 /* chapter 1's check (new): read a tally; three right in a row. A wrong answer says why, then a new question. */
 function tjCheck(ch, then) { if (ch === 5) return tjCheck5(then); if (ch >= 2) { startSkill(ch === 2 ? 'picto_multi' : 'bar_multi', 'the Station Handbook', 'stardust', { noCard: true, after: st => { const w = st !== 'FAILED-FOUNDATIONAL' ? tjStampWin(ch) : ''; if (w) tSay(w); if (then) setTimeout(then, 50); } }); return; }
@@ -8850,10 +9093,7 @@ function tjTaps(f) { const L = $('tjob'); L.querySelectorAll('[data-t]').forEach
 
 /* ---- J3, the shuttle's log (Hangar screen). Any time. The bike's chart (Common Room) is the finished example, shown first. */
 const TBIKE = { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], mins: [20, 25, 20, 30, 15], km: [8, 10, 8, 2, 6] };
-function tjBike(then) { const J = TJ(); J.seen.bike = true; save(); const words = 'The crew\'s bike chart. Two charts side by side: minutes pedalled each day, and how far the bike\'s meter says. Look at Thursday: the most minutes, but the least distance. A note says: Chain slipped. Fixed it. Two charts together found the day something went wrong.';
-  tjOpen(`<div class="tjtwo"><div class="tjsheet">${tjBars(TBIKE.days, TBIKE.mins, 5, 30, { title: 'Minutes pedalled', col: '#5aa36a', W: 400, H: 380 })}</div><div class="tjsheet">${tjBars(TBIKE.days, TBIKE.km, 2, 10, { title: 'Distance (km)', col: '#d08a3f', W: 400, H: 380 })}</div></div><div class="tjsticky">Thu: Chain slipped. Fixed it. —Teo</div>`,
-    `<p class="eyebrow">The bike's chart${then ? ' · first, an example' : ''}</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the shuttle\'s log' : 'Step back')}</div>`, 'j3');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); else tSay('You step back from the bike.'); }); }
+function tjBike(then) { tjBikeTog(then); }      /* [v122] done together: see EXAMPLES DONE TOGETHER */
 function tjJ3Start() { const J = TJ(); if (J.done.j3) return tSay('Done! ' + 'The shuttle\'s log. The pull caught them on day ' + (tjNums().pull + 1) + '. The Stardust\'s first leg goes there.' + ' ' + tOpenText()); if (!J.seen.bike) return tjBike(tjJ3Start); tjJ3(); }
 function tjJ3() { const J = TJ(), v = tjNums(), days = v.fuel.map((_, i) => 'Day ' + (i + 1));
   tjOpen(`<div class="tjtwo tjscreen"><div class="tjsheet">${tjBars(days, v.fuel, 10, 60, { title: 'Fuel burned (litres)', col: '#e07a3a', ink: '#bfe6ff', W: 400, H: 380 })}</div><div class="tjsheet">${tjBars(days, v.dist, 20, 180, { title: 'How far it went (km)', col: '#5ab0e0', ink: '#bfe6ff', half: true, W: 400, H: 380 })}</div></div>`,
@@ -8867,10 +9107,7 @@ function tjJ3Win() { const J = TJ(), v = tjNums(); J.done.j3 = true; S.log.push(
 /* ---- J4, the warmth chart (Control Room and five rooms), the stuck heater's dial, and the power. */
 function tjWarmOf(i) { const w = tjWarm(), k = TJROOMS[i][0], R = SRM[k]; return { t: w.temp[i], lo: R.lo, hi: R.hi, bad: w.bad === i, hot: w.hot, off: w.off }; }
 const TJREPORTS = { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], n: [14, 22, 16, 6, 0, 0], lo: 10, hi: 20 };
-function tjReports(then) { const J = TJ(); J.seen.reports = true; save(); const words = 'The station\'s chart of reports sent to Mission Control each day. The two lines are the fewest a day should be, 10, and the most the dish can send, 20. Tuesday\'s bar is 22: over the top line, by 2. Thursday\'s bar is 6: under the bottom line, by 4. To find "outside, and by how much", compare each bar with its lines. The last two bars are empty: the reports stopped.';
-  tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide">${tjBars(TJREPORTS.days, TJREPORTS.n, 2, 24, { title: 'Reports sent each day', col: '#3f7fd0' }).replace('</svg>', tjLines(TJREPORTS.lo, TJREPORTS.hi, 24) + '</svg>')}</div></div>`,
-    `<p class="eyebrow">The wall chart · first, the station's own example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Go on' : 'Step back')}</div>`, 'j4');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+function tjReports(then) { tjReportsTog(then); }
 function tjLines(lo, hi, top) { const y0 = 280, y1 = 30, sc = v => y0 - (y0 - y1) * v / top; return `<line x1="60" y1="${sc(hi)}" x2="550" y2="${sc(hi)}" stroke="#c8463d" stroke-width="3" stroke-dasharray="10 6"/><text x="548" y="${sc(hi) - 6}" font-size="16" text-anchor="end" fill="#c8463d">the most: ${hi}</text><line x1="60" y1="${sc(lo)}" x2="550" y2="${sc(lo)}" stroke="#3f9a5a" stroke-width="3" stroke-dasharray="10 6"/><text x="548" y="${sc(lo) - 6}" font-size="16" text-anchor="end" fill="#3f9a5a">the fewest: ${lo}</text>`; }
 function tjJ4Asked() { const J = TJ(); return !!J.asked4; }
 /* a thermometer: read it, note it; the sign; and the heater dial (it works once the chart is made) */
@@ -9030,12 +9267,7 @@ function tjJ6Win() { const J = TJ(), v = tjNums2(); J.done.j6 = true; S.log.push
 const tjNums3 = () => tNums3(TS().seed);
 /* J7's finished example: the Chief's clipboard, her sort of the Sick Bay's medicine shelf, two ways */
 const TMEDS = [['Plasters', 'Bandages', 12], ['Gauze roll', 'Bandages', 12], ['Eye drops', 'Medicines', 1], ['Pain pills', 'Medicines', 10], ['Sun cream', 'Creams', 2], ['Burn cream', 'Creams', 9]];
-function tjMeds(then) { const J = TJ(); J.seen.meds = true; save();
-  const col = (title, rows) => `<div class="tj7ex"><h4>${title}</h4>${rows.map(([h, xs]) => `<div class="tj7exb"><b>${h}</b>${xs.map(x => `<span>${x}</span>`).join('')}</div>`).join('')}</div>`;
-  const words = 'The Chief\'s clipboard: her sort of the Sick Bay\'s medicine shelf, done two ways. First by kind: plasters and the gauze roll are bandages; eye drops and pain pills are medicines; sun cream and burn cream are creams. Then the same six things again, by how long they last. Each label says "good until the end of month" and a number. Eye drops, month 1, and sun cream, month 2, must be used in months 1 to 3. The other four are still good at the end of month 6.';
-  tjOpen(tjPage(`<h3>The Chief's clipboard</h3><p class="tjsub">The Sick Bay's medicine shelf, sorted two ways</p><div class="tj7exs">${col('1. By kind', ['Bandages', 'Medicines', 'Creams'].map(k => [k, TMEDS.filter(m => m[1] === k).map(m => m[0])]))}${col('2. By how long they last', [['Use in months 1 to 3', TMEDS.filter(m => m[2] < 4).map(m => `${m[0]} (month ${m[2]})`)], ['Still good at the end of month 6', TMEDS.filter(m => m[2] >= 6).map(m => `${m[0]} (month ${m[2]})`)]])}</div>`),
-    `<p class="eyebrow">Food Storage · the Chief's clipboard</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the sealed stores' : 'Put the clipboard down')}</div>`, 'j7');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); else tSay('You put the clipboard back.'); }); }
+function tjMeds(then) { tjMedsTog(then); }
 function tjJ7Start() { const J = TJ(), t = TS();
   if (J.done.j7) return tSay('Done! ' + 'The sealed stores stand in their bins, sorted. The Chief has ticked them off.' + ' ' + tOpenText());
   if (t.chief !== 'free' || !J.askedC) return tSay('The Stardust\'s sealed stores, in a heap. Each pack has a label. Somebody will need these sorted.');
@@ -9066,12 +9298,7 @@ const TDRINKS = { kinds: ['Tea', 'Cocoa', 'Juice'], first: [8, 12, 6], last: [7,
 function tjPair(charts, big, key) { if (big >= 0) { const c = charts[big]; return `<div class="tjtwo tjone"><div class="tjsheet tjwide${(($('tallyview') || {}).clientWidth || 999) < 600 ? ' tjbig' : ''}"><div class="tjpairbar"><button type="button" class="tjarrow" data-t="${key}x">◀ Both</button>${charts.map((o, i) => i !== big ? `<button type="button" class="tjarrow" data-t="${key}${i}">${o.s} ▶</button>` : '').join('')}</div>${tjBars(c.l, c.v, c.step, c.top, (($('tallyview') || {}).clientWidth || 999) < 600 ? { W: 400, H: 420, bottom: 100, rot: 1, col: c.col, lab: c.lab, lf: 21, title: c.t.replace(' (packs eaten)', '') } : { W: 640, H: 440, col: c.col, lab: c.lab, lf: 19, title: c.t })}</div></div>`; }
   return `<div class="tjtwo tjkeep">${charts.map((c, i) => `<div class="tjsheet tjpair" data-t="${key}${i}">${tjBars(c.l, c.v, c.step, c.top, { W: c.W || 500, H: c.H || 560, title: c.t, col: c.col, lab: c.lab, lf: c.lf || 15 })}<p class="tjsmall tjtapbig">Tap to make it bigger</p></div>`).join('')}</div>`; }
 function tjPairTaps(key, set) { tjTaps(t => { if (!t.startsWith(key)) return; const k = t.slice(key.length); set(k === 'x' ? -1 : +k); }); }
-function tjDrinks(then) { const J = TJ(); J.seen.drinks = true; save(); const d = TDRINKS;
-  const words = 'The Galley\'s drinks chart, the crew\'s first month and their last. Read each kind on both charts. Tea: 8, then 7. It fell by 1. Cocoa: 12, then 4. 12 take away 4 is 8. Juice: 6, then 5. It fell by 1. Cocoa fell the most, by 8. They had run out of cocoa!';
-  const draw = big => { tjOpen(tjPair([{ t: 'The first month', s: 'First month', l: d.kinds, v: d.first, step: 2, top: 14, col: '#8a5a2b', lab: 2, W: 420, H: 500 }, { t: 'The last month', s: 'Last month', l: d.kinds, v: d.last, step: 2, top: 14, col: '#8a5a2b', lab: 2, W: 420, H: 500 }], big, 'dk'),
-    `<p class="eyebrow">The Galley · the drinks chart, first, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the food charts' : 'Step back')}</div>`, 'j8');
-    tjPairTaps('dk', draw); tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); };
-  draw(-1); }
+function tjDrinks(then) { tjDrinksTog(then); }
 const TJ8A = ['Protein', 'Dairy', 'Grains', 'Snacks', 'Fruits', 'Vegetables'], TJ8B = ['Protein', 'Dairy', 'Grains', 'Snacks', 'Canned', 'Freeze-dried'];
 function tjJ8Start() { const J = TJ(), t = TS();
   if (J.done.j8) return tSay('Done! ' + `The crew's food charts. The Chief has written on them: "Pack more ${tjWarm().fell.toLowerCase()}."` + ' ' + tOpenText());
@@ -9115,11 +9342,7 @@ function tjJ14Win() { const J = TJ(), v = tjWarm(); J.done.j14 = true; S.log.pus
    [Source: Story §4 job 4 and job 5; Marc, 28 and 29 November: food groups, the parts of the trip packed apart, a tally afterwards,
     "not too hard to get within the limits"; four groups; the trip out 6 months.] [Proposal: the health list's numbers, the crate size, cartons.]
    ===================================================================== */
-function tjBatteries(then) { const J = TJ(); J.seen.batt = true; save();
-  const words = 'The Chief\'s plan from last month: torch batteries for a trip in two parts. Four people, two months a part. Her list says each person, each month, needs 1 small battery and 2 big ones. For one part: 4 people times 2 months is 8. Small: 8 times 1 is 8. Big: 8 times 2 is 16. The cheap batteries go flat after month 2, so they can only go in part 1. Part 2 gets the long-life ones. Then she tallied each box by kind, and checked it against her list.';
-  tjOpen(tjPage(`<h3>The Chief's plan: torch batteries</h3><p class="tjsub">4 people · 2 parts of 2 months · each person, each month: 1 small, 2 big</p><div class="tj9ex">${[['Part 1 (months 1 and 2)', [['Small, cheap (flat after month 2)', 8], ['Big, cheap (flat after month 2)', 16]]], ['Part 2 (months 3 and 4)', [['Small, long-life', 8], ['Big, long-life', 16]]]].map(([h, rows]) => `<div class="tj9box"><h4>${h}</h4>${rows.map(([n, c]) => `<div class="tjline">${n}: <b>${c}</b></div>`).join('')}<div class="tjline"><i>Her tally: small ${rows[0][1]}, big ${rows[1][1]} ✓</i></div></div>`).join('')}</div>`),
-    `<p class="eyebrow">Food Storage · the Chief's battery plan, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the food' : 'Put it down')}</div>`, 'j9');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+function tjBatteries(then) { tjBattTog(then); }
 function tjJ9Start() { const J = TJ(), t = TS();
   if (J.done.j9) return tSay('Done! ' + 'Two crates, packed and sealed: one for each part of the trip home. The Chief has signed them.' + ' ' + tOpenText());
   if (!J.done.j7) return tSay('Two big empty crates. "Not yet," says the Chief. "We sort the stores first."');
@@ -9178,11 +9401,7 @@ function tjJ9Win() { const J = TJ(); J.done.j9 = true; setTimeout(tFaces, 0); S.
   tSay('Chief Nok seals the two crates and signs them. "Food for five, for six months. Fresh first, long-life after. You earn a card." Then: "One more thing, for fresh food on the way home: the seedlings in the Greenhouse. Their grow-light needs its timer set, and only the tall ones will survive the trip. Measure them for me."'); }
 
 /* ---- J12, the tanks: the gauges in the Hangar, the pump in the Fuel Store. The numbers are the six-room ship's, checked in checks/stardust_quest_check.py. */
-function tjGlass(then) { const J = TJ(); J.seen.glass = true; save();
-  const words = 'The glass test tank. It holds 10 litres when full. Lines cut it into 5 equal parts, so each part is 2 litres. Fuel fills 3 of the parts: 3 parts of 2 litres is 6 litres. To fill it to the top, it needs the 2 empty parts: 2 parts of 2 litres is 4 litres more. The gauge under it says the same: its needle is on the third mark of five.';
-   const svg = `<svg viewBox="0 0 560 400" width="100%" height="100%"><rect x="200" y="30" width="160" height="230" rx="14" fill="#dff1fb" stroke="#24405a" stroke-width="5"/><rect x="205" y="${30 + 230 * 2 / 5}" width="150" height="${230 * 3 / 5 - 5}" fill="#e0a33a"/>${[1, 2, 3, 4].map(k => `<line x1="200" y1="${30 + 230 * k / 5}" x2="360" y2="${30 + 230 * k / 5}" stroke="#24405a" stroke-width="2.5"/>`).join('')}<text x="380" y="60" font-size="22" fill="#4a3420">10 litres</text><text x="380" y="88" font-size="18" fill="#4a3420">when full</text><g transform="translate(110 340)"><line x1="0" y1="0" x2="340" y2="0" stroke="#24405a" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map(k => `<line x1="${k * 68}" y1="-12" x2="${k * 68}" y2="10" stroke="#24405a" stroke-width="3"/>`).join('')}<path d="M${3 * 68} -34 l-10 -16 h20 Z" fill="#c8322a"/><line x1="${3 * 68}" y1="-34" x2="${3 * 68}" y2="-4" stroke="#c8322a" stroke-width="4"/><text x="0" y="36" font-size="18" fill="#4a3420">EMPTY</text><text x="340" y="36" font-size="18" text-anchor="end" fill="#4a3420">FULL</text></g></svg>`;
-  tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide">${svg}</div></div>`, `<p class="eyebrow">The Fuel Store · the glass test tank, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the Stardust\'s tanks' : 'Step back')}</div>`, 'j12');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+function tjGlass(then) { tjGlassTog(then); }
 function tj12Gauge(i, x, y, w) { const t = STK[i], g = tjWarm().tanks[i], s = TJ().j12 || {}, k = s.full && s.full[i] ? g.b : g.k, X = n => x + w * n / g.b;
   return `<text x="${x}" y="${y - 70}" font-size="22" font-weight="700" fill="#bfe6ff">${t[0].toUpperCase()} TANK</text><text x="${x + 190}" y="${y - 70}" font-size="17" fill="#bfe6ff">holds ${t[1]} litres when full</text><line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="#eef2f8" stroke-width="4"/>${[...Array(g.b + 1)].map((_, n) => `<line x1="${X(n)}" y1="${y - (n === 0 || n === g.b ? 16 : 10)}" x2="${X(n)}" y2="${y + 8}" stroke="#eef2f8" stroke-width="${n === 0 || n === g.b ? 4 : 2.5}"/>`).join('')}<path d="M${X(k)} ${y - 22} l-10 -16 h20 Z" fill="#ff6a5a"/><line x1="${X(k)}" y1="${y - 22}" x2="${X(k)}" y2="${y - 2}" stroke="#ff6a5a" stroke-width="4"/><text x="${x}" y="${y + 30}" font-size="15" fill="#bfe6ff">EMPTY</text><text x="${x + w}" y="${y + 30}" font-size="15" text-anchor="end" fill="#bfe6ff">FULL</text>`; }
 function tjGauges() { const J = TJ();
@@ -9347,11 +9566,7 @@ function tjPlot(xs, lo, hi, o) { o = o || {}; const W = o.W || 600, H = o.H || 3
   const stack = {}; xs.forEach((x, i) => { if (x == null) return; stack[x] = (stack[x] || 0) + 1; const y = y0 - 22 - (stack[x] - 1) * 30;  s += `<text x="${X(x)}" y="${y + 9}" font-size="30" font-weight="700" text-anchor="middle" fill="${o.col || '#2f6b4f'}" pointer-events="none">X</text>` + (o.names ? `<text x="${X(x) + 14}" y="${y - 2}" font-size="17" fill="${ink}" pointer-events="none">${o.names[i]}</text>` : ''); });
   if (o.title) s += `<text x="${W / 2}" y="${H - 8}" font-size="18" text-anchor="middle" fill="${ink}">${o.title}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">${s}</svg>`; }
-function tjPods(then) { const J = TJ(); J.seen.pods = true; save();
-  const words = 'Last season\'s bean pods, pinned on the Greenhouse wall. Each X is one pod, marked over its length in centimetres. The marks between the numbers are halves. How many pods were at least 6 and a half centimetres long? At least means 6 and a half, or longer. Count the X\'s at 6 and a half and to the right of it: 1, then 2 at 7, then 1 at 7 and a half. That is 4 pods.';
-  tjOpen(tjPage(`<h3>Last season's bean pods</h3><p class="tjsub">Each X is one pod. Length in centimetres.</p><div class="tjchart">${tjPlot(TPODS, 4, 8, { title: 'centimetres' })}</div>`),
-    `<p class="eyebrow">The Greenhouse · a finished line plot, as an example</p><p class="q">${words}</p><div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the seedlings' : 'Step back')}</div>`, 'j11');
-  tjOn('tjread', () => tjRead(words)); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+function tjPods(then) { tjPodsTog(then); }
 function tjJ11Start() { const J = TJ();
   if (J.done.j11) return tSay('The tall seedlings are in the Stardust\'s seed tray. The short ones stay here to grow.');
   if (!J.asked1011) return tSay('A tray of eight small seedlings, each with a letter on its pot.');
@@ -9421,12 +9636,7 @@ function tjGrid(o) { const W = 520, H = 520, x0 = 50, y0 = H - 50, u = (W - 80) 
 const tjGridAt = (svg, ev) => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse()), u = 44; return [Math.max(0, Math.min(10, Math.round((q.x - 50) / u))), Math.max(0, Math.min(10, Math.round((470 - q.y) / u)))]; };
 /* the finished example: the old printout, a simpler signal whose dots made a star */
 const TSTAR = [[5, 9], [6, 6], [9, 6], [7, 4], [8, 1], [5, 3], [2, 1], [3, 4], [1, 6], [4, 6]];
-function tjPrintout(then) { const J = TJ(); J.seen.printout = true; save();
-  const words = 'An old printout from the radio, pinned to the wall. Ravi wrote the rule under it: "Each dot comes in two bursts. First burst: steps across. Second burst: steps up." The first two bursts were 5 beeps, then 9 beeps: 5 across, 9 up. The next were 6, then 6: 6 across, 6 up. Join the dots in order, and the old signal drew a star.';
-  const rows = TSTAR.map((p, i) => i < 2 ? `<div class="tj13big"><div class="tj13b"><small>first burst</small>${tjBeepsH(p[0])}</div><div class="tj13b"><small>second burst</small>${tjBeepsH(p[1])}</div><div class="tj13lab">${p[0]} across, ${p[1]} up</div></div>` : `<div class="tj13done">${p[0]} across, ${p[1]} up</div>`).join('');
-  tjOpen(`<div class="tjtwo tjkeep tj13 tjwiden"><div class="tjsheet tjnarrow"><h4>The old signal</h4>${rows}<p class="tj13rule">First burst: steps across. Second burst: steps up.</p></div><div class="tjsheet tjwide">${tjGrid({ dots: TSTAR, closed: true, fill: 'rgba(255,220,90,.35)' })}</div></div>`,
-    `<p class="eyebrow">The Listening Room · ${then ? 'a finished printout, as an example' : 'Ravi\'s old printout, on the wall'}</p><p class="q">${words}</p>${then ? '' : `<p class="q"><b>${tjPrintNext()}</b></p>`}<div class="row">${tjBtn('tjread', 'Read to me', 1)}${tjBtn('tjgo', then ? 'Now the radio' : 'Step back')}</div>`, 'j13');
-  tjOn('tjread', () => tjRead(then ? words : words + ' ' + tjPrintNext())); tjOn('tjgo', () => { tjClose(); if (then) then(); }); }
+function tjPrintout(then) { tjPrintTog(then); }      /* [v122] on the wall too: done together, then what is the child's to do (b009db9's line) */
 /* [v121, the main thread] Marc, 2 December, tapping the printout on the wall: "Why is this one finished for me?" The wall's printout is Ravi's old,
    finished example; seen on its own, it now says what is the child's to do, and where (the radio), by the state of the job. */
 function tjPrintNext() { const J = TJ(), t = TS();
