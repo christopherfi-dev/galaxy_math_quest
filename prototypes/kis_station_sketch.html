@@ -486,7 +486,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 123</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 123.1</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -8212,7 +8212,7 @@ function tWords(id) { if (/^v:/.test(id || '')) { const it = tVis(id); return it
   return W[id] || ''; }
 
 /* ---- a tap on a spot. Returns true when the game has answered. */
-function tSpot(id0) { if (/^v:/.test(id0 || '')) return tSay(tVSays(id0), tChoices(id0)), true; const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0) ? id0 : tAlias(id0); if (TLOOSE[id] && tLooseGone(id)) return tSay(`Nothing there now: you took ${tPName(TLOOSE[id].k)}.${tPlacedWords(id)}`), true; if (!tExitOf(id0) && tjSpot(id)) return true;      /* [v114] the jobs */
+function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.slice(2)]) return tSpot(TVTAP[TS().room + '.' + id0.slice(2)]); if (/^v:/.test(id0 || '')) return tSay(tVSays(id0), tChoices(id0)), true; const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0) ? id0 : tAlias(id0); if (TLOOSE[id] && tLooseGone(id)) return tSay(`Nothing there now: you took ${tPName(TLOOSE[id].k)}.${tPlacedWords(id)}`), true; if (!tExitOf(id0) && tjSpot(id)) return true;      /* [v114] the jobs */
   const out = (text, btns) => tSay(text, btns || B);
   if (TJOBS[id] && !(id === 'thermo' || id === 'tempbox')) return out(`${TSOON[id] || tWords(id) || 'Not yet.'} ${tOpenText()}`.trim()), true;      /* [v118] no "comes soon": its own story line, and a clue to the room where the next job starts */
   if (id === 'tempbox') return out('A small screen on the wall. It shows the warmth of the bay: ' + TS().temp + ' degrees.'), true;
@@ -8389,7 +8389,8 @@ const TTAKE = { cup: 'It\'s Nok\'s cup, still half full of cold cocoa. Somebody 
   crate1: 'The stores are sealed and heavy. They are sorted right here.', crate2: 'The crates are for the trip home. They are packed right here.', heaterDial: 'The dial is fixed to the heater.' };
 const tTakeWords = id => { if (/^v:/.test(id || '')) return tVTake(id); const n = tSName(id) || 'thing', many = /[^s]s$/.test(n) && !/ the /.test(n); return TTAKE[id] || TTAKE[tAlias(id)] || `The ${n} ${many ? 'belong' : 'belongs'} to Tally Station. ${many ? 'They stay' : 'It stays'} here, for the crew.`; };
 const TTAKES = ['spareBox', 'cupboard', 'suit', 'tinShelf', 'wallPanel', 'underBed', 'nook', 'chiefLocker', 'drain', 'floorHatch', 'welcomeCrate', 'medShelf'];      /* these can give something; a tap finds it */
-function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.vis && !s.exit && !(TLOOSE[s.id] && tLooseGone(s.id))).map(s => tSName(s.id)).filter((l, i, a) => l && a.indexOf(l) === i).map(l => [l, l]).slice(0, 12); }
+function tHere() { const t = TS(), R = TALLY.api && TALLY.api.ROOMS[t.room]; if (!R) return []; return R.spots.filter(s => !s.when || s.when(t)).filter(s => !s.vis && !s.exit && !(TLOOSE[s.id] && tLooseGone(s.id))).map(s => tSName(s.id)).concat(TVHERE[t.room] || []).filter((l, i, a) => l && a.indexOf(l) === i).map(l => [l, l]).slice(0, 12); }
+const TVHERE = { sickbay: ['bedside table with two small bottles'] };      /* [v123.1] what "look" names, as the picture shows it */
 function tMissionHtml() { const t = TS(), n = tFound(), J = TJ(), rows = tMissionRows();
   return `<h3>Operation Stardust</h3><p class="q">Find out what happened on Tally Station. Find the crew.</p><p class="tnext"><b>${esc(tOpenText())}</b></p><ul>${rows.map(r => `<li>${J.done[r[0]] ? '✓ ' : ''}${r[1]}</li>`).join('')}</ul><p class="note">Station Pass: ${[1, 2, 3, 4, 5].map(c => J.stamps['ch' + c] ? '★' : '☆').join(' ')} (the Handbook's checks)</p><p class="note">Rooms seen: ${t.seen.length} of 16. Secrets found: ${n} of 25.${t.chief === 'free' ? ' You found Chief Nok.' : ''}</p>`; }
 /* =====================================================================
@@ -8504,7 +8505,7 @@ function tFindThing(ws, where) { if (!ws.length) return null; let best = null, b
   if (where.indexOf('room') >= 0) tHereSpots().concat(tVisParts(), where.indexOf('exits') >= 0 ? tHereExits() : []).forEach(s => { if (TLOOSE[s.id] && tLooseGone(s.id)) return; const sc = tScoreSpot(ws, s.id); if (sc > bs) { bs = sc; best = { spot: s }; } });
   return best; }
 const tLooseGone = id => !!(TS().gone || {})[id];
-const tNameOf = id => (tSName(id) || 'thing').replace(/^the /i, '');
+const tNameOf = id => (tSName(id) || (((TVSYN[TS().room] || {})[id] || [])[0]) || (tExitOf(id) ? 'door' : 'thing')).replace(/^the /i, '');      /* [v123.1] a door or a spot with no name of its own takes the painted rooms' word for it */
 const tThe = id => { const n = tNameOf(id); return /^(Chief|your|Nok's|Ada's|Teo's|Ravi's)/.test(n) ? n : 'the ' + n; };
 const TVPH = { knock: 'knock on', sit: 'sit on', lie: 'lie on', listen: 'listen to', climb: 'climb', smell: 'smell', touch: 'touch', open: 'open', close: 'close', push: 'push', pull: 'pull', read: 'read', eat: 'eat', drink: 'drink from', wear: 'wear' };
 const tFill = (s, id) => { const t = TS(), pw = t.power, n = tNameOf(id);
@@ -8684,11 +8685,13 @@ const tVisPreps = id => { const it = tVis(id), w = it ? it.words.join(' ') : (tS
   const own = it ? it.id : id; (TVFINDS[TS().room] || []).forEach(F => { if (F.k && F.at.indexOf(own) >= 0 && p.indexOf(F.prep) < 0) p.push(F.prep); });      /* a thing with a small find can always be looked at that way */
   return p.filter(x => x !== 'in' || !/\b(bed|bunk|table|stool|chair)\b/.test(w)); };
 /* the secrets: looking under, behind or in these things is the secret's own find (the button that spot offers), never a different line */
-const TSECRET = { sickbay: { 'under:bed': '!underBed', 'under:mattress': '!underBed', 'in:nook': 'nook', 'in:cupboard': 'cupboard', 'in:alcove': 'nook' },
+const TSECRET = { sickbay: { 'under:bed': '!underBed', 'in:nook': 'nook', 'in:cupboard': 'cupboard', 'in:alcove': 'nook' },
   living: { 'under:bunk': '!underBunk', 'under:bunks': '!underBunk', 'under:mattress': '!ravisBunk' }, listening: { 'under:desk': '!underDesk' },
   food: { 'behind:crate': '!behindCrates', 'behind:crates': '!behindCrates', 'in:gap': '!behindCrates' }, fuel: { 'behind:drum': 'drumGap', 'behind:drums': 'drumGap', 'in:gap': 'drumGap' },
   hangar: { 'behind:block': '!wheelBlock', 'behind:blocks': '!wheelBlock', 'behind:chocks': '!wheelBlock' }, galley: { 'behind:panel': '!wallPanel', 'behind:tins': '!tinShelf', 'behind:shelf': '!tinShelf' },
   entry: { 'behind:frame': '!rightFrame', 'in:pockets': '!suit', 'in:pocket': '!suit', 'in:suit': '!suit' }, power: { 'behind:board': '!plan' }, control: { 'in:drawer': '!drawer' }, docking: { 'in:crate': 'welcomeCrate' } };
+const TVLOOKLINE = { 'sickbay.mattress.under': 'You lift the edge of the mattress. Only the bed\'s metal frame.', 'sickbay.mattress.in': 'It is a mattress: there is nothing inside it.' };      /* [v123.1] a thing's own answer for one way of looking */
+const TVTAP = { 'sickbay.mattress': 'bed' };      /* [v123.1] a tap on the mattress is a tap on the bed: its card, with "Look under the bed" */
 const TSECRETGO = /^(Look|Feel|Reach|Lift|Swing|Pull|Open)/;      /* the secret spot's own button, pressed for the child who chose to look there */
 let TAUTO = null;
 /* the words a child might use for a thing that isn't in the picture: an answer in the story, never the dead end */
@@ -8722,6 +8725,8 @@ function tChoices(id, have) { const B = [], n = tVThe(id), said = (have || []).m
 /* look <prep> <thing>: the one place that answers every looking word */
 function tLookAt(prep, m, out) { const t = TS(), id = m.spot.id, it = tVis(id), part = m.spot.part, base = part || id, words = (it ? it.words : [tSName(id) || ''].concat((TVSYN[t.room] || {})[id] || [])).concat(TSYN[id] || TSYN[tAlias(id)] || []).join(' ').toLowerCase();
   if (prep === 'at') { if (it) return out(tVSays(id), tChoices(id)), true; return null; }      /* null: the spot's own tap */
+  if (m.spot.exit) { const to = m.spot.exit.to, nm = tNameOf(id); return out(prep === 'behind' || prep === 'in' ? `Behind the ${nm} is the ${TNAME[to] || 'next room'}. Go through it to see.` : prep === 'under' ? `There's no space under the ${nm}: it goes right down to the floor.` : `Nothing on the ${nm}.`), true; }      /* [v123.1] a door: where it leads */
+  const OWN = TVLOOKLINE[t.room + '.' + ((it && it.id) || id) + '.' + prep]; if (OWN) return out(OWN), true;
   if (prep === 'in' && tAlias(id) === 'chiefLocker' && !(t.gave && t.gave.locker)) return out('Nok\'s locker is locked. Its gold padlock has a thin slot, just the size of a card.'), true;
   /* a secret: the child chose to look there, so the find happens (its own words and button) */
   const typed = (m.ws || (it ? it.words[0] : tSName(id) || '').split(' ')).map(w => w.replace(/'/g, '')), sec = TSECRET[t.room] || {}, key = Object.keys(sec).find(k => { const [p, w] = k.split(':'); return p === prep && typed.indexOf(w) >= 0; }) || (it && it.carry === 'gap' && it.existing && ['in', 'under', 'behind', 'at'].indexOf(prep) >= 0 ? 'gap' : null);
@@ -8735,7 +8740,7 @@ function tLookAt(prep, m, out) { const t = TS(), id = m.spot.id, it = tVis(id), 
     if (prep === 'on' && (THOLD[id] || THOLD[sp]) === 'on') return out(`On ${tThe(id)}: ${tPlacedAt(id, 'on').length ? tList(tPlacedAt(id, 'on')) + '.' : 'nothing.'}`), true; }
   if (prep === 'in' && it && THOLD['v:' + it.id]) { const inn = tPlacedAt(id, 'in'); if (inn.length) return out(`You look in ${tVThe(id)}. Inside: ${tList(inn)}.`), true; }
   const F = tVFind(t.room, (it && it.id) || id, prep); if (F) return out(F), true;
-  const L = TNOTHING[prep] || TNOTHING.under; return out(L[tHash(t.room + id + prep) % L.length].replace(/\{the\}/g, it ? tVThe(id) : tThe(base)).replace(/^./, c => c.toUpperCase())), true; }
+  const L = TNOTHING[prep] || TNOTHING.under; return out(L[tHash(t.room + id + prep) % L.length].replace(/\{the\}/g, it ? tVThe(id) : m.ws && m.ws.length ? 'the ' + m.ws.join(' ') : tThe(base)).replace(/^./, c => c.toUpperCase())), true; }
 /* THE SMALL FINDS [Proposal, checked by the Stardust story thread, 2 December: none touches a quest, a secret, a card, a number or the presents;
    no tools (a torch or a spanner would be tried on the dark gaps and the drain)]. Each is found only when the child chooses to look under, behind or in
    that one thing; it goes in the Bag, and can be dropped, put or given like the other things. */
@@ -8771,7 +8776,7 @@ const TWORDSCAN_OK = ['the', 'and', 'you', 'your', 'are', 'was', 'were', 'has', 
   'crew', 'station', 'tally', 'chief', 'nok', 'ada', 'teo', 'ravi', 'mop', 'mission', 'control', 'cadet', 'stardust', 'shuttle', 'power', 'low', 'dark', 'lit', 'light', 'cold', 'warm', 'hot', 'empty', 'full', 'open', 'shut', 'closed', 'locked', 'big', 'small', 'little', 'tall', 'short', 'old', 'new', 'grey', 'white', 'black', 'gold', 'green', 'red', 'blue', 'orange', 'brown', 'yellow', 'silent', 'hums', 'hum', 'humming', 'quiet', 'tap', 'look', 'read', 'see', 'says', 'say', 'said', 'made', 'make', 'used', 'use', 'left', 'right', 'top', 'bottom', 'side', 'front', 'end', 'middle', 'half', 'way', 'ways', 'room', 'wall', 'floor', 'ceiling', 'job', 'jobs', 'nobody\'s', 'main', 'shows', 'warmth', 'bay', 'lies', 'wooden', 'built', 'hops', 'between', 'planets', 'cannot', 'carry', 'enough', 'fuel', 'food', 'trip', 'people', 'smiling', 'wheel', 'sit', 'pull', 'boots', 'pockets', 'dust', 'lead', 'hand', 'doorway', 'toward', 'store', 'slatted', 'metal', 'handprint', 'above', 'paint', 'parked', 'gone', 'huge', 'tight', 'locker', 'bag', 'dried', 'pinned', 'sits', 'run', 'along', 'put', 'ear', 'knock', 'wait', 'tapping', 'central', 'doors', 'parts', 'much', 'being', 'thirsty', 'keyhole', 'should', 'thin', 'slot', 'size', 'card', 'unmade', 'hurry', 'crumpled', 'hangs', 'neatly', 'slept', 'stand', 'wakes', 'chalk', 'groups', 'counting', 'ticks', 'cools', 'shiny', 'far', 'fingers', 'gurgles', 'drop', 'cleaned', 'height', 'screw', 'missing', 'corner', 'high', 'nearly', 'fresh', 'places', 'cleared', 'thick', 'row', 'wire', 'against', 'hangar'];
 const TLOOKV = ['look', 'examine', 'check', 'see', 'search', 'inspect', 'peek', 'peer', 'study', 'view', 'watch', 'observe', 'explore'];
 const TLOOKP = { at: 'at', under: 'under', underneath: 'under', beneath: 'under', below: 'under', behind: 'behind', in: 'in', inside: 'in', into: 'in', on: 'on', onto: 'on', 'on top of': 'on', between: 'behind' };
-function tLook(tk, out) { if (TLOOKV.indexOf(tk[0]) < 0 || tk.length < 2) return false; let rest = tk.slice(1), prep = 'at';
+function tLook(tk, out) { if (TLOOKV.indexOf(tk[0]) < 0 || tk.length < 2) return false; const close = ['examine', 'inspect', 'study'].indexOf(tk[0]) >= 0 || tk.some(w => ['closely', 'carefully', 'close', 'closer', 'properly'].indexOf(w) >= 0); tk = tk.filter(w => ['closely', 'carefully', 'close', 'closer', 'properly'].indexOf(w) < 0); let rest = tk.slice(1), prep = 'at';
   if (rest[0] === 'around' || rest[0] === 'about') return false;
   if (rest[0] === 'on' && rest[1] === 'top' && rest[2] === 'of') { prep = 'on'; rest = rest.slice(3); } else if (TLOOKP[rest[0]]) { prep = TLOOKP[rest[0]]; rest = rest.slice(1); }
   if (tk[0] === 'search' && prep === 'at') prep = 'in';
@@ -8787,6 +8792,7 @@ function tLook(tk, out) { if (TLOOKV.indexOf(tk[0]) < 0 || tk.length < 2) return
   const s = m.spot; try { TALLY.api.walkTo(s.stand[0], s.stand[1]); } catch (e) {}
   if (s.exit) { const to = s.exit.to, said = tVisSaysOf(s.id); return out(`${said || 'A way out.'}${to && TNAME[to] ? ` It leads to the ${TNAME[to]}.` : ''}`), true; }      /* a door: what it looks like, and where it goes (a tap on it walks through) */
   if (tAlias(s.id) !== s.id && tVisSaysOf(s.id)) return out(tVisSaysOf(s.id) + tPlacedWords(s.id), tChoices(s.id)), true;
+  if (close) { const a = TAUTO = { re: /^Look closely/ }; let r; try { r = tSpot(s.id); } finally { TAUTO = null; } if (a.miss != null) return out(a.miss), true; if (r) return true; }      /* [v123.1] "look closely at": the thing's own Look closely */
   if (!tSpot(s.id)) out(tVisSaysOf(s.id) || `You look at ${tThe(s.id)}.`); return true; }
 
 function tAct(text, out) { const t = TS(); const tk = text.toLowerCase().replace(/[^a-z' -]/g, ' ').split(/\s+/).filter(w => w && ['the', 'a', 'an', 'to', 'at', 'go', 'walk'].indexOf(w) < 0);

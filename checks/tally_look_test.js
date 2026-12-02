@@ -34,7 +34,7 @@ const DEAD = /Tap a thing in the picture to look at it\. Or type/, NOTSEE = /You
     for (const it of items) {
       const words = it.gap ? [`look ${it.w}`] : ['look at', 'look under', 'look behind', 'look in', 'look on', 'take'].map(v => `${v} the ${it.w}`);
       for (const c of words) { await place(r); const res = await type(c); n++;
-        want(`[${r}] "${c}" answers in the story`, res.n > 0 && res.line && !DEAD.test(res.line) && !NOTSEE.test(res.line), res.line || '(silence)');
+        want(`[${r}] "${c}" answers in the story`, res.n > 0 && res.line && !DEAD.test(res.line) && !NOTSEE.test(res.line) && !/\bthe thing\b/i.test(res.line), res.line || '(silence)');      /* [v123.1] never "the thing" */
         if (/^look at/.test(c) && it.uniq) { want(`[${r}] "${c}" finds nothing by itself`, res.same, res.line);
           const mine = items.filter(x => x.w === it.w).map(x => x.id); const theirs = Object.keys(others).filter(k => mine.indexOf(k) < 0 && !(it.existing && items.find(x => x.id === k).existing === it.existing)).map(k => others[k]).flat();
           want(`[${r}] "${c}" is not another thing's sentence`, theirs.indexOf(res.line) < 0, res.line); } } } }
@@ -45,7 +45,18 @@ const DEAD = /Tap a thing in the picture to look at it\. Or type/, NOTSEE = /You
     ['living', 'look under the pillow', /pillow/i, /under the bunk|loose panel|snack tin/], ['living', 'look under the blanket', /./, /snack tin|loose panel/], ['living', 'look under the bunk', /loose panel|snack tin/], ['living', 'look at the slippers', /slippers/], ['living', 'look at the lockers', /lockers/],
     ['galley', 'look at the chairs', /chairs/i], ['galley', 'look under the table', /dust|crumbs|nothing|Nothing/], ['galley', 'look at the plates', /no plates out/]];
   for (const [r, c, re, never] of CASES) { await place(r); const res = await type(c); want(`[${r}] "${c}"`, re.test(res.line) && (!never || !never.test(res.line)) && !DEAD.test(res.line), res.line); }
+  // [v123.1, the main thread] doors say where they lead; the mattress is not the bed; "look closely" does what the Look closely button does
+  for (const r of rooms) { await place(r); const res = await type('look behind the door'); want(`[${r}] "look behind the door" answers, never "the thing"`, res.line && !/\bthe thing\b/i.test(res.line) && !DEAD.test(res.line), res.line); }
   await p.evaluate(() => { TS().found.notebook = false; save(); }); await place('sickbay');
+  const um = await type('look under the mattress'); want('[sickbay] "look under the mattress" has its own line (no notebook)', /mattress/.test(um.line) && !/notebook/i.test(um.line), um.line);
+  await p.evaluate(() => { window.__said = []; const s = TALLY.api.ROOMS.sickbay.spots.find(q => q.id === 'v:mattress'); TALLY.api.tapAt((s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2); });
+  await p.waitForFunction(() => window.__said.length > 0, null, { timeout: 8000 }).catch(() => {}); await sleep(400);
+  const tb = await p.evaluate(() => [...document.querySelectorAll('#toy button')].map(b => b.textContent).join(' / '));
+  want('[sickbay] a tap on the mattress shows the bed, with "Look under the bed"', /Look under the bed/.test(tb) && !/mattress/i.test(tb), tb);
+  await p.evaluate(() => { TS().found.height = false; save(); }); await place('sickbay');
+  const lc = await type('look closely at the height chart'); want('[sickbay] "look closely at the height chart" is the Look closely button', /Mop, age 1/.test(lc.line), lc.line);
+  await place('entry'); await p.evaluate(() => tPowerBack(true)); const ed = await type('examine the duty board'); want('[entry] "examine the duty board" is its Look closely', /duty board/i.test(ed.line), ed.line);
+  await place('sickbay');
   const lb = await type('look at the bed'); want('[sickbay] "look at the bed" describes the bed only (no notebook)', !/notebook/i.test(lb.line) && lb.same, lb.line);
   const ub = await type('look under the bed'); want('[sickbay] "look under the bed": the child chose to look, so the notebook is found', /notebook/i.test(ub.line), ub.line);
   // 4. a tap on each new thing gives that thing

@@ -118,3 +118,19 @@ The Stardust builder, 2 December 2026. Branch `claude/stardust-build-2026-11-30`
 See `checks/RUN_ALL.md`, version 123: all 15 Tally checks pass. Not run: the full set, an iPad, WebKit.
 
 Pictures in `proposals/pictures_stardust_123_2026-12-02/`: the Greenhouse with the grow-light off and on, the Common Room's bike chart, the Sick Bay's faint marks, and a tap on the pill bottles with its choice buttons (iPad sideways only).
+
+## 5. Version 123.1 (the main thread's review of 123)
+
+- **"the thing" never shows.** A door or spot with no name of its own takes the painted rooms' word for it. Looking behind or in a door says where it leads ("Behind the door is the Water Room. Go through it to see."). Under a door: "There's no space under the door: it goes right down to the floor."
+- **The mattress is not the bed.**
+  - A tap on the Sick Bay mattress shows the bed's card, with "Look under the bed".
+  - "look under the mattress" has its own line ("You lift the edge of the mattress. Only the bed's metal frame.").
+  - Only "under the bed" gives Ravi's notebook.
+  - In the Living Quarters, "look under the mattress" stays Ravi's bunk's secret (half the map, once the stars are found); before that, it answers about "the mattress".
+- **"look closely at X", "look carefully at X", "examine X"** press that thing's own "Look closely" button (the height chart, the duty board).
+- **The Sick Bay's "look"** names "bedside table with two small bottles" too.
+- **New checks in `tally_look_test.js`:**
+  - no answer anywhere says "the thing";
+  - "look behind the door" in every room;
+  - the mattress: typed, and tapped;
+  - "look closely at the height chart" and "examine the duty board".
