@@ -309,6 +309,8 @@ Mop is the station's small round cleaning robot. He has no arms: he bumps things
 
 **Small finds (the builder's version 123, agreed 2 December).** Besides the 25 secrets, the Stardust builder gives most rooms one or two small things from the crew's lives, found only by "look under / behind / in" and all takeable (a spare boot, Ravi's puzzle book, Nok's knitting, a toy rocket, a rubber duck…). **The rule:** a small find never touches a job, a trail, a card, a number or the presents, and **is never a tool** that a child would try to use on a dark gap, a drain or a hatch. Where a small find sits right on top of a trail link (Ravi's pillow over his mattress), its words point on to the link ("The mattress sits a little high"). The list is the builder's, in the game.
 
+**Giving things to Nok (version 124, agreed 2 December)** [Source: Marc, 2 December: "Nok should be able to take and respond to anything given... as long as they don't affect any quests"]. She keeps most small finds, each with a line, and **hands back every trail thing with a line in the story**. **Two rules:** the birthday hunt is a surprise for her, so **until her presents are opened she never says "birthday", and never says "trail", "quest", "secret" or "card" in the game's sense**; a hunt thing (Ravi's map halves, his beeper) gets "That's Ravi's writing. He's always hiding puzzles. I won't look!" Teo's toy rocket is handed back to be carried home to him, like the crew's cards (a thread for the rescue chapter).
+
 ### 5c. Every other secret's payoff
 
 | Secret | Where | Its payoff |
