@@ -8577,7 +8577,7 @@ const TNOKQUEST = ['handbook', 'battery', 'keycard', 'mapA', 'mapB', 'recorder',
 const TNOKSAY = {
   vitamins: 'Chief Nok: "Oh thanks! I just finished these." She keeps the bottles.',
   vitaminC: 'Chief Nok: "Vitamin C! Ravi always forgets his." She keeps the bottle.',
-  hat: 'Chief Nok goes pink. "My hat! I was knitting it for a birthday. Shh." She keeps it, and tucks it out of sight.',
+  hat: 'Chief Nok: "My hat! It\'s for Teo: his ears get cold in the shuttle. Nearly done." She keeps it.',
   sock: 'Chief Nok: "That\'s my other sock! I\'ve been cold for days." She keeps it.',
   boot: 'Chief Nok: "Teo\'s boot. He\'ll hop home on one foot!" She keeps it for him.',
   glove: 'Chief Nok: "Teo is always losing gloves." She keeps it for him.',
@@ -8589,7 +8589,7 @@ const TNOKSAY = {
   puzzles: 'Chief Nok flicks through the puzzle book. "He does one every night. Look: he rubs out the hard ones!" She keeps it for him.',
   yoyo: 'Chief Nok tries the yo-yo. Down, up, down, up. "I was the best in my class." She keeps it.',
   rag: 'Chief Nok holds the oily rag at arm\'s length. "Thank you... I think." She keeps it.',
-  duck: 'Chief Nok squeezes it. Squeak! "That\'s Teo\'s bath duck. Don\'t tell him I know." She keeps it.',
+  duck: 'Chief Nok squeezes it. "Squeak! Teo\'s rubber duck. He floats it in the water tank when he thinks nobody\'s looking." She keeps it.',
   spoon: 'Chief Nok: "My good spoon! Soup tonight." She keeps it.',
   rocket: 'Chief Nok: "Teo\'s lucky rocket. Keep it safe for him: he\'ll want it back." She hands it back.',
   jokes: 'Chief Nok reads a joke, and laughs out loud. "Oh, that\'s terrible. Another!" She keeps the book.',
@@ -8597,7 +8597,14 @@ const TNOKSAY = {
   slippers: 'Chief Nok: "Slippers! Mine are by the bunks somewhere." She keeps them.', slippers2: 'Chief Nok: "More slippers. This crew has more slippers than feet." She keeps them.',
   mug2: 'Chief Nok: "That\'s the Common Room mug. Thank you." She keeps it.', plant: 'Chief Nok: "Our little plant! It needs water." She keeps it.',
   tin2: 'Chief Nok shakes the tin. Empty. "Somebody ate the biscuits." She keeps it.',
-  handbook: 'Chief Nok pats the Station Handbook. "Read it, Cadet. Charts are how this station talks." She hands it back.' };
+  handbook: 'Chief Nok: "The Handbook. Read the page before you touch a chart." She hands it back.',
+  /* [v124, the story thread] the things for the station's quests: she looks, answers in the story, and always hands them back. She never says "trail", "quest" or "secret", and nothing about a birthday before the presents are opened (the birthday hunt is a surprise for her). */
+  keycard: 'Chief Nok: "My key card! You open my locker for me, Cadet. My ankle won\'t let me kneel." She hands it back.',
+  mapA: 'Chief Nok: "That\'s Ravi\'s writing. He\'s always hiding puzzles. I won\'t look!" She hands it back.', mapB: 'Chief Nok: "That\'s Ravi\'s writing. He\'s always hiding puzzles. I won\'t look!" She hands it back.',
+  recorder: 'Chief Nok: "Ravi\'s recorder! He said to play it on the radio if they were late. Take it to the Listening Room, Cadet." She hands it back.',
+  teo: 'Chief Nok: "Teo\'s best card! Keep it safe: he\'ll want it back." She hands it back.', ada: 'Chief Nok: "Ada\'s best card! Keep it safe: she\'ll want it back." She hands it back.', ravi: 'Chief Nok: "Ravi\'s best card! Keep it safe: he\'ll want it back." She hands it back.',
+  seeds: 'Chief Nok: "Apple seeds! There\'s an empty bed in the Greenhouse." She hands them back.',
+  battery: 'Chief Nok: "That\'s Mop\'s size! Have you found him? He went missing when the lights went out." She hands it back.' };
 /* [v124] a thing in the Bag, tapped: what it is, and what you can do with it (give it to Chief Nok when she is here) */
 function tBagItem(k) { const t = TS(), n = tPName(k), chiefHere = (TTHINGS.chief && TTHINGS.chief.room === t.room) || (t.room === 'observatory' && t.chief !== 'free'), B = [];
   if (chiefHere) B.push([`Give it to Chief Nok`, () => tGiveTo(k, 'chief', tSay), 1]);
@@ -8607,14 +8614,15 @@ function tBagItem(k) { const t = TS(), n = tPName(k), chiefHere = (TTHINGS.chief
 /* give a thing to the Chief or to Mop */
 function tGiveTo(k, who, out) { const t = TS(), chiefHere = (TTHINGS.chief && TTHINGS.chief.room === t.room) || (t.room === 'observatory' && t.chief !== 'free'), mopHere = t.robotAwake && t.robotRoom === t.room;
   if (who === 'mop') { if (!mopHere) return out('Mop isn\'t here.'); return out(`Mop bumps ${tPName(k)} gently with his nose and beeps. He can't hold things: he has no arms. You keep it.`); }
+  if (!chiefHere && t.chief !== 'free' && ['greenhouse', 'engine'].indexOf(t.room) >= 0) return out('The gap is too small to pass that through.');      /* [v124, the story thread] the vent and the speaking pipe */
   if (!chiefHere) return out('Chief Nok isn\'t here.');
   if (['cocoa', 'presents', 'badge', 'stick'].indexOf(k) >= 0 && t.chief === 'free') { tChiefGift(k); return; }
   if (k === 'firstaid') { tChief(); return; }
-  const line = { cup: t.cup === 'empty' ? 'Chief Nok looks into her empty cup. "You drank my cocoa? Ha! I\'ll make more." She keeps the cup.' : 'Chief Nok: "My cocoa! I left it when the lights went out." She takes a sip and makes a face. "Cold." She keeps the cup.',
-    diary: 'Chief Nok: "My diary! Did you read it? There\'s nothing secret in there. Only peas." She keeps it.', peas: 'Chief Nok: "Peas. No more peas, please!" She laughs. She keeps the bag.', clipboard: 'Chief Nok: "My clipboard! Thank you." She keeps it.',
+  const line = { cup: t.cup === 'empty' ? 'Chief Nok looks into her empty mug. "My mug! I left it there the morning they flew. And you drank my cocoa? Ha! I\'ll make more." She keeps it.' : 'Chief Nok: "My mug! I left it there the morning they flew." She takes a sip of the cocoa and makes a face. "Cold." She keeps it.',
+    diary: 'Chief Nok: "My diary! Did you read it? There\'s nothing interesting in there. Only peas." She keeps it.', peas: 'Chief Nok: "Peas. No more peas, please!" She laughs. She keeps the bag.', clipboard: 'Chief Nok: "My clipboard! Thank you." She keeps it.',
     note: 'Chief Nok reads Ada\'s note. "Water the plants. Ada always says that." She hands it back.', suit: 'Chief Nok: "Teo\'s spare suit. It\'s far too big for you!" She hands it back.', can: 'Chief Nok: "The watering can belongs in the Greenhouse. The plants are thirsty." She hands it back.',
     leaf: 'Chief Nok turns the square leaf over. "From Xylophora? I\'ve never seen a square leaf!" She hands it back.' }[k];
-  const L2 = TNOKSAY[k] || (TNOKQUEST.indexOf(k) >= 0 ? `Chief Nok looks at ${tPName(k)}. "Keep it, Cadet: that's for the trail." She hands it back.` : null);      /* [v124, Marc: "Nok should be able to take and respond to anything given"] */
+  const L2 = TNOKSAY[k] || (TNOKQUEST.indexOf(k) >= 0 ? `Chief Nok looks at ${tPName(k)}. "Keep it safe, Cadet." She hands it back.` : null);      /* [v124, Marc: "Nok should be able to take and respond to anything given"] */
   if (!line && L2) { if (/She keeps|She puts it|she keeps/.test(L2)) { t.pocket = t.pocket.filter(p => p !== k); t.gaveThings = t.gaveThings || {}; t.gaveThings[k] = 1; save(); try { drawBag(); } catch (e) {} } return out(L2); }
   if (!line) return out(`Chief Nok looks at ${tPName(k)}. "Keep it, Cadet. You might need it."`);
   if (/She keeps/.test(line)) { t.pocket = t.pocket.filter(p => p !== k); t.gaveThings = t.gaveThings || {}; t.gaveThings[k] = 1; save(); try { drawBag(); } catch (e) {} }
@@ -8751,7 +8759,7 @@ const TVCOVK = { 'sickbay.pills': 'vitamins', 'sickbay.tray': 'tray', 'living.sl
 const tVisCover = id => { const it = tVis(id), R = TALLY.api && TALLY.api.ROOMS[TS().room], c = it && R && R.covers && R.covers[it.id], k = it && TVCOVK[TS().room + '.' + it.id]; return c && k ? { flag: c.flag, cut: c.cut, k } : null; };
 const tVisGone = id => { const c = tVisCover(id); return !!(c && TS()[c.flag]); };
 Object.assign(TPOCKET, { vitamins: 'two empty vitamin bottles', vitaminC: 'an empty Vitamin C bottle', tray: 'a little tray', slippers: 'a pair of slippers', slippers2: 'another pair of slippers', mug2: 'a small mug', plant: 'a little plant in a pot', tin2: 'a tin from the Galley' });
-Object.assign(TPSYN, { vitamins: ['vitamins', 'vitamin', 'bottles', 'pills', 'calcium', 'tablets', 'medicine'], vitaminC: ['vitamin', 'bottle', 'c'], tray: ['tray'], slippers: ['slippers', 'slipper'], slippers2: ['slippers', 'slipper'], mug2: ['mug'], plant: ['plant', 'pot'], tin2: ['tin', 'can'] });
+Object.assign(TPSYN, { tin2: ['tin', 'can', 'biscuit'], vitamins: ['vitamins', 'vitamin', 'bottles', 'pills', 'calcium', 'tablets', 'medicine'], vitaminC: ['vitamin', 'bottle', 'c'], tray: ['tray'], slippers: ['slippers', 'slipper'], slippers2: ['slippers', 'slipper'], mug2: ['mug'], plant: ['plant', 'pot'] });
 Object.assign(TPIC, { vitamins: 'vitamins', tray: 'tray', slippers: 'slippers_left', slippers2: 'slippers_right', mug2: 'common_mug', plant: 'plant', tin2: 'counter_tin' });
 const TVTAKE = { pills: 'You pick up the two vitamin bottles. Empty: they don\'t rattle. One says CALCIUM, the other VITAMIN D. You put them back on the bedside table.',
   tray: 'You pick up the little tray. It is empty and light. You put it back.', pillow: 'You pick up the pillow, plump it, and put it back.', mug: 'You pick up the mug. Empty. You put it back on the little table.',

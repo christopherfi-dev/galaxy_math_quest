@@ -25,7 +25,21 @@ The Stardust builder, 2 December 2026. Branch `claude/stardust-build-2026-11-30`
   - She **hands back** Teo's toy rocket ("he'll want it back") and every quest thing: the key card, the maps, the crew's cards, the seeds, the battery, the recorder, the Handbook ("Keep it, Cadet: that's for the trail").
   - The cocoa, the presents, the badge, the stick and the first-aid kit keep their story, as before.
 - **Nothing given changes a quest, a secret, a card or a number.** The new test checks this for every thing, with Nok in the Observatory (before she is free) and in Food Storage (after).
-- The lines were sent to the Stardust story thread for checking. Its answer may change some words.
+- **The story thread checked the lines** (2 December). Its rule: the birthday hunt is a surprise for Nok, so she never says "trail", "quest", "secret" or "birthday" before the presents are opened. Its changes:
+  - **the hat:** "It's for Teo: his ears get cold in the shuttle. Nearly done." (not a birthday);
+  - **the duck:** Teo floats it in the water tank (a station has no bath);
+  - **the rocket** stays: she hands it back;
+  - **a line in the story for each quest thing, always handed back:**
+    - the key card: "You open my locker for me, Cadet. My ankle won't let me kneel.";
+    - the map halves: "That's Ravi's writing... I won't look!";
+    - the recorder: "Take it to the Listening Room";
+    - the crew's cards: "Keep it safe: he'll want it back.";
+    - the seeds: "There's an empty bed in the Greenhouse.";
+    - the battery: "That's Mop's size! Have you found him?" (a spoken hint only);
+    - the Handbook;
+  - **the Galley mug:** "My mug! I left it there the morning they flew." (it confirms that someone stayed);
+  - **before she is free**, nothing passes through the vent or the speaking pipe: "The gap is too small to pass that through."
+  - **The diary's old line** "nothing secret in there" became "nothing interesting in there".
 
 ## 3. Tests
 

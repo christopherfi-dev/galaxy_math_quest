@@ -31,9 +31,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const line = await type(`give ${word} to nok`); const after = await quest();
       const kept = await p.evaluate(k => TS().pocket.indexOf(k) < 0, k);
       want(`[${where}] give ${k} to Nok: she answers`, /Chief Nok/.test(line) && !/isn't here/.test(line), line);
+      want(`[${where}] give ${k} to Nok: she never says trail, quest, secret or birthday (the hunt is a surprise for her)`, !/\b(trail|quest|secret|birthday)\b/i.test(line), line);
       want(`[${where}] give ${k} to Nok: no quest state changes`, before === after, before + ' -> ' + after);
       want(`[${where}] give ${k}: what she keeps leaves the Bag, what she hands back stays`, kept === /keeps|tucks it out of sight/.test(line) || (!kept && !/keeps/.test(line)), `kept=${kept} ${line}`);
       console.log(`[${where}] ${k}: ${line.slice(0, 120)}`); } }
+  // the quest things: she answers each in the story and hands it back
+  await place('food'); for (const k of ['keycard', 'mapA', 'teo', 'seeds', 'battery', 'handbook']) { await p.evaluate(k => { if (TS().pocket.indexOf(k) < 0) TS().pocket.push(k); save(); }, k);
+    const w = await p.evaluate(k => (TPSYN[k] || [k])[0], k), line = await type(`give ${w} to nok`), still = await p.evaluate(k => TS().pocket.indexOf(k) >= 0, k);
+    want(`give ${k} (a quest thing): she answers in the story and hands it back`, /Chief Nok/.test(line) && still && !/\b(trail|quest|secret)\b/i.test(line), line); }
+  // before she is free, nothing passes through the vent or the speaking pipe
+  await p.evaluate(() => { TS().chief = 'stuck'; TS().pocket.push('duck'); save(); }); await place('greenhouse');
+  const gv = await type('give duck to nok'); want('before she is free, from the Greenhouse: "The gap is too small"', /gap is too small/.test(gv), gv);
+  await p.evaluate(() => { TS().chief = 'free'; save(); tLight(); });
   // the vitamins
   await place('food'); await p.evaluate(() => { TS().pocket.push('vitamins'); save(); });
   const vg = await type('give vitamins to nok'); want('the vitamins: Marc\'s line', /Oh thanks! I just finished these\./.test(vg), vg);
