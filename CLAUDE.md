@@ -47,7 +47,7 @@ Every item below was missed at least once. Find the faults yourself; Marc should
 - Can the child take, use and leave the things they see? [Marc, 2026-12-01: "you want to take everything."]
 - What does the child look at? It fills the picture. The desk holds only words, boxes and buttons.
 - What does the child make or decide? Does it take time, as Marc's offline tasks did?
-- Is there a finished example first, about a different quantity?
+- Is there an example first, about a different quantity, **done together**? The game shows the first step, does the next one with the child, and the child finishes it; only then the real job. Never a finished picture only to look at. [Marc, 2026-12-02: "the worked example should be one that we are trying to do together... we did the first one or the second one and then we need to complete it."]
 - Is anything copied from one of Marc's samples, instead of inspired by it?
 - Is any part of this Marc's decision? Then lay out options before building.
 
