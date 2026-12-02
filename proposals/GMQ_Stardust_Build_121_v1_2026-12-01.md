@@ -70,6 +70,20 @@ The plan is the main thread's: `proposals/GMQ_Interaction_And_Shared_World_v1_20
 - **Other worlds' things** (the station's key card, Voltara's things) can't be left on Tally Station yet; only Tally Station's things and Xylophora leaves can [Proposal: a quest item left behind on another world could block a quest].
 - **Tapping a thing in the picture still looks at it** (as before). The new verb chips work with the HERE words: tap "sit", then "bench" (checked).
 
+## 3b. Fixed after the main thread's review (same label, 121)
+
+Found by the main thread, typing as a child:
+
+| # | Typed | 121 said | Now |
+|---|---|---|---|
+| 1 | inventory, bag, i | the dead-end line ("i" even gave the drinks chart) | "You look in your Bag. You carry: ..." (or "It is empty. What you take goes in it."). Also "my bag", "check bag", "what do I have", "what's in my bag". "i" never matches a thing. |
+| 2 | put cup in fridge, then look in fridge | "The fridge is nearly empty. No fresh food is left." | "You look in the fridge. Inside: Nok's cup of cocoa." Every holder: look in, look at, and open list what was put in or on it (fridge, lockers, table...). |
+| 3 | take crate, take crates, look at the crates (Food Storage) | the gap behind the crates ("Behind the crates: dust.") | the packing crates. A word after "behind" or "under" in a name only says where a thing is; "look behind the crates" and "look in the gap" still find the gap. |
+| 4 | open lockers (Living Quarters) | Nok's locked locker | "The crew's lockers... Only the one that says NOK is locked." "open locker" means the crew's lockers too; "open Nok's locker" means hers. |
+| 5 | (a reload anywhere after the station's launch) | the KIS station's Mission report opened in the side panel, on Tally Station too ("Secrets found: 0 of 24... Six are on Voltara") | It opens on load only at the station or in space. Play again is unchanged. |
+
+How the words are matched now: the word itself counts more than its singular or plural ("lockers" is the crew's lockers); words after "behind", "under", "of" in a name count less; "Nok's" is a word that names things (it was ignored before).
+
 ## 4. Tests
 
 See `checks/RUN_ALL.md`, version 121.

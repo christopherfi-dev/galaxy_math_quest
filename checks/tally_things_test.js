@@ -43,6 +43,33 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
       ['living', 'lie on bed', /You lie down on the/], ['living', 'sleep', /You lie down on the/], ['living', 'open locker', /locker/i], ['galley', 'open fridge', /You open the fridge/], ['food', 'open fridge', /You don't see a fridge here/]];
     if (name === 'ipad') for (const [r, c, re] of CASES) { await place(r); const res = await type(c);
       want(`${name}: in the ${r}, "${c}" answers in the story`, res.n > 0 && re.test(res.line) && !DEAD.test(res.line) && res.room === r, res.line); }
+    // ---- 2b. [the main thread's review of 121] a typed-word table: word -> the thing it must mean, never the dead-end line
+    if (name === 'ipad') {
+      const setup = (fn) => p.evaluate(fn);
+      await setup(() => { const t = TS(); t.gone = {}; t.taken.cup = false; t.taken.suit = false; t.cupTaken = t.suitTaken = false; t.pocket = t.pocket.filter(k => k !== 'cup' && k !== 'suit'); t.placed = []; t.cup = null; save(); TALLY.api.refresh(); });
+      const WORDS = [
+        // the Bag, asked for in words ("i" must never be a thing: on 121 it answered with the drinks chart)
+        ['galley', 'i', /^You look in your Bag\./], ['galley', 'inventory', /^You look in your Bag\./], ['galley', 'bag', /^You look in your Bag\./], ['galley', 'my bag', /^You look in your Bag\./],
+        ['galley', 'what do I have', /^You look in your Bag\./], ['galley', 'what do I have?', /^You look in your Bag\./], ['galley', "what's in my bag", /^You look in your Bag\./], ['galley', 'check bag', /^You look in your Bag\./], ['galley', 'look in bag', /^You look in your Bag\./],
+        ['food', 'i', /^You look in your Bag\./], ['living', 'inventory', /^You look in your Bag\./],
+        // the cup goes in the fridge; every way of looking says so
+        ['galley', 'take cup', /It goes in your Bag/], ['galley', 'i', /You carry: .*Nok's cup of cocoa/], ['galley', 'put cup in fridge', /in the fridge\. It stays there/],
+        ['galley', 'look in fridge', /Inside: Nok's cup of cocoa/], ['galley', 'look in the fridge', /Inside: Nok's cup of cocoa/], ['galley', 'look at fridge', /Inside: Nok's cup of cocoa/], ['galley', 'look fridge', /Inside: Nok's cup of cocoa/],
+        ['galley', 'open fridge', /Inside: Nok's cup of cocoa/], ['galley', 'take cup', /You take Nok's cup of cocoa back/], ['galley', 'look in fridge', /You look in the fridge\. It is empty/],
+        ['galley', 'put cup on table', /on the table\. It stays there/], ['galley', 'look at table', /On it: Nok's cup of cocoa/], ['galley', 'take cup', /back/],
+        // the packing crates, not the gap behind them
+        ['food', 'take crate', /^(?![\s\S]*(Behind the crates|gap behind))[\s\S]*crate/i], ['food', 'take crates', /^(?![\s\S]*(Behind the crates|gap behind))[\s\S]*crate/i],
+        ['food', 'look at the crates', /^(?![\s\S]*(Behind the crates|gap behind))/, 'job-ok'], ['food', 'look behind the crates', /Behind the crates/], ['food', 'look in the gap', /Behind the crates/],
+        // the crew's lockers, and Nok's locked one
+        ['living', 'open lockers', /^The crew's lockers\./], ['living', 'open locker', /^The crew's lockers\..*NOK is locked/], ['living', "open nok's locker", /NOK\. It is locked|locked/],
+        ['living', 'open the lockers', /^The crew's lockers\./], ['living', 'put cup in lockers', /in the lockers\. It stays there/], ['living', 'look in lockers', /Inside: Nok's cup of cocoa/], ['living', 'open lockers', /Inside: Nok's cup of cocoa/],
+        ['living', 'look in locker', /Inside: Nok's cup of cocoa/], ['living', 'take cup', /back/] ];
+      for (const [r, c, re, jobOk] of WORDS) { await place(r); const res = await type(c);
+        want(`${name}: typed-word table: in the ${r}, "${c}"`, (res.n > 0 && re.test(res.line) || jobOk && res.job) && !DEAD.test(res.line) && res.room === r, res.line); }
+      // an empty Bag says so, in the story
+      const keep = await p.evaluate(() => { const t = TS(), k = { pocket: t.pocket.slice(), bag: XY().bag }; t.pocket = []; XY().bag = 0; save(); return k; });
+      await place('galley'); const eb = await type('inventory'); want(`${name}: an empty Bag says so`, /^You look in your Bag\. It is empty\./.test(eb.line), eb.line);
+      await p.evaluate(k => { TS().pocket = k.pocket; XY().bag = k.bag; save(); }, keep); }
     await p.reload(); await sleep(1600); await hook(); await readAll();
     // ---- 1. every thing, every verb
     if (name === 'ipad') {
