@@ -4995,6 +4995,9 @@
    {
     "id": "pills",
     "words": [
+     "vitamins",
+     "vitamin bottles",
+     "vitamin",
      "pills",
      "tablets",
      "medicine",
@@ -5011,8 +5014,8 @@
     ],
     "on": "the bedside table",
     "carry": "carry",
-    "says": "Two small white bottles with grey lids, one big and one small.",
-    "existing": null
+    "says": "Two small white vitamin bottles with grey lids, one big and one small.",
+    "existing": "pills"
    },
    {
     "id": "tray",
