@@ -257,7 +257,7 @@ The main thread chose these six. Later the same day Marc decided the pill bottle
 | Room | Cover id | Flag the game sets | Cut-out (for the Bag) | Cut-out box |
 |---|---|---|---|---|
 | sickbay | `tray` | `trayTaken` | `tray` | [281,681,342,721] |
-| sickbay | `bottles` | `bottlesTaken` | `bottles` (both, one piece) | [228,656,292,714] |
+| sickbay | `pills` | `vitaminsTaken` | `vitamins` (both bottles, one piece) | [228,656,292,714] |
 | living | `slippersLeft` | `slippersLeftTaken` | `slippers_left` | [625,491,690,533] |
 | living | `slippersRight` | `slippersRightTaken` | `slippers_right` | [1301,489,1364,533] |
 | common | `mug` | `commonMugTaken` | `common_mug` | [786,393,819,425] |

@@ -480,7 +480,7 @@ var GMQRooms = (function () {
       blocks: [[[180,425],[795,425],[795,810],[610,810],[610,868],[195,868]]],
       start: { x: 1100, y: 800, face: 'back' },
       darkPatches: [{ id: 'underBed', poly: [[322,712],[700,702],[702,782],[560,792],[330,792]], a: 0.7, z: 792, near: 300 }],   // under the bed
-      covers: { tray: { flag: 'trayTaken', box: [274,673,349,729], dark: 'tray_gone_dark', lit: 'tray_gone_lit', cut: 'tray', cutBox: [281,681,342,721] }, bottles: { flag: 'bottlesTaken', box: [221,649,299,721], dark: 'bottles_gone_dark', lit: 'bottles_gone_lit', cut: 'bottles', cutBox: [228,656,292,714] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
+      covers: { tray: { flag: 'trayTaken', box: [274,673,349,729], dark: 'tray_gone_dark', lit: 'tray_gone_lit', cut: 'tray', cutBox: [281,681,342,721] }, pills: { flag: 'vitaminsTaken', box: [221,649,299,721], dark: 'vitamins_gone_dark', lit: 'vitamins_gone_lit', cut: 'vitamins', cutBox: [228,656,292,714] } },   // painted things a child can take: set the flag to lay the patch; cut is the thing for the Bag
       furniture: [[205,480,780,800],[220,800,370,860],[460,775,600,860]],   // footprints on the floor: the cadet's feet never stand inside one (checks/rooms_stardust_walk_test.js)
       props2: { heightMarks: { img: 'height_marks', box: [1192,150,1262,260] } },   // drawn pieces laid flat on the picture: img (and imgOn for its lit state), box in picture units (checks/rooms_draw_props.py)
       places: { cupboard: { img: 'c3b_firstaid', x: 700, y: 300, h: 60 }, underBed: { img: 'c3b_notebook', x: 505, y: 765, h: 40 } },   // where the cut-outs stand (the builder places them)

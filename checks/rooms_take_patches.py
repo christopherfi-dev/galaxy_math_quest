@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 D = 'docs/rooms/img/'; S = 1.18   # the 2360-wide pictures: px a picture unit
 JOBS = [   # (room picture, name, [how], outline in picture units). how: 'split' rows y0..y1 take the colour from the left of x, or from
            # the right, so lines running across stay sharp (a wall seam, a table edge); 'lines' are redrawn where the thing hid an outline
-  ('r13', 'bottles', {'dirs': [((200, 600, 236.5, 682), 'v'), ((236.5, 600, 400, 673.5), 0.475), ((200, 673.5, 400, 679.5), 'h'), ((200, 679.5, 400, 760), 'smooth')]},
+  ('r13', 'vitamins', {'dirs': [((200, 600, 236.5, 682), 'v'), ((236.5, 600, 400, 673.5), 0.475), ((200, 673.5, 400, 679.5), 'h'), ((200, 679.5, 400, 760), 'smooth')]},
    [[229,664],[236,657],[257,657],[264,663],[264,675],[270,669],[278,665],[288,667],[291,674],[291,695],[284,698],[272,698],[265,691],[264,709],[257,713],[236,713],[229,708]]),   # the two vitamin containers, one piece (Marc, 2 December)
   ('r13', 'tray', {'lines': [(281, 676.8, 358, 679.4, 'dark', 1.4)]}, [[306,681],[341,683],[339,720],[296,721],[282,709],[283,697]]),
   ('r06', 'slippers_left', [[627,511],[640,495],[668,491],[687,502],[689,512],[676,525],[660,533],[634,531],[626,520]]),
