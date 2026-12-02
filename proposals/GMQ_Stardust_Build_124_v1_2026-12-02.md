@@ -15,7 +15,7 @@ The Stardust builder, 2 December 2026. Branch `claude/stardust-build-2026-11-30`
 - **Look in:** "Both bottles are empty. Astronauts take vitamins for extra nutrition. One says CALCIUM: for strong bones. The other says VITAMIN D: for when there's no sunshine." This replaces "Not for taking without a grown-up".
 - **The names:** Calcium is Marc's. Vitamin D [Proposal].
 - **A third bottle** is a find under the bedside table: "VITAMIN C: for fighting off colds" [Proposal]. It is empty and can be taken.
-- **Taking the two painted bottles:** the game is ready, waiting for the rooms thread's cut-out and patch (`covers.pills`, cut-out `vitamins`). Until it lands, "take" picks them up, reads their labels and puts them back.
+- **Taking the two painted bottles:** they go in the Bag as "two empty vitamin bottles". The rooms thread's patch (1d39340) is laid on the bedside table in their place. It is made to sit beside the tray's patch, in either order. Picture: `proposals/pictures_stardust_123_2026-12-02/sickbay_vitamins_taken.png`.
 - Nothing about them touches a quest, a number or a card.
 
 **Giving to Nok**

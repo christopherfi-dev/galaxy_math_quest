@@ -132,7 +132,7 @@ const BOARD = {
         const s = GMQRooms.state, before = el && el.style.display; s[c.flag] = true; GMQRooms.applyLight(); const shown = el && el.style.display;
         s[c.flag] = false; GMQRooms.applyLight(); const after = el && el.style.display;
         out.push({ id, k, ok: !!el && before === 'none' && shown === '' && after === 'none' && el.querySelectorAll('img').length === 2 && parseFloat(el.style.width) === c.box[2] - c.box[0] }); }); }); return out; });
-    ok(r.length === 6 && r.every(x => x.ok), `six takeable painted things: each patch shows only once its flag is set (${r.map(x => x.id + '.' + x.k + (x.ok ? '' : ' FAIL')).join(', ')})`);
+    ok(r.length === 7 && r.every(x => x.ok), `seven takeable painted things: each patch shows only once its flag is set (${r.map(x => x.id + '.' + x.k + (x.ok ? '' : ' FAIL')).join(', ')})`);
   }
   // J12: the game moves a Hangar gauge's needle (setDial); a room without gauges says no
   {

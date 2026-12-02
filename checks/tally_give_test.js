@@ -47,6 +47,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await place('food'); await p.evaluate(() => { TS().pocket.push('vitamins'); save(); });
   const vg = await type('give vitamins to nok'); want('the vitamins: Marc\'s line', /Oh thanks! I just finished these\./.test(vg), vg);
   await place('sickbay'); const vl = await type('look in the vitamin bottles'); want('"look in the vitamin bottles": empty, and why astronauts take vitamins', /empty/i.test(vl) && /extra nutrition/.test(vl) && /CALCIUM/.test(vl) && !/grown-up/.test(vl), vl);
+  await p.evaluate(() => { TS().vitaminsTaken = false; TS().pocket = TS().pocket.filter(k => k !== 'vitamins'); save(); TALLY.api.applyLight(); });
+  const vt = await type('take the vitamins'); want('"take the vitamins": into the Bag, and the picture loses them (the rooms thread\'s cut-out)', /go in your Bag/.test(vt) && await p.evaluate(() => TS().vitaminsTaken && TS().pocket.indexOf('vitamins') >= 0), vt);
+  await p.evaluate(() => { TS().vitaminsTaken = false; save(); TALLY.api.applyLight(); });
   const vp = await type('look at the pills'); want('"pills" still finds the vitamin bottles', /bottles/.test(vp), vp);
   const vc = await type('look under the bedside table'); want('a third vitamin bottle under the bedside table', /VITAMIN C/.test(vc), vc);
   // the Bag's Give button
