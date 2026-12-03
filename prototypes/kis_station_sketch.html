@@ -1734,13 +1734,14 @@ function netOpen() { clearTimeout(NETGATE.tm); if (!NETGATE.on) return; NETGATE.
 function netWaitShow() { if (widget) return; widget = { kind: 'netwait' };
   toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Getting your game ready…</h3><p class="q" id="nwq">Looking for your class.</p><div class="field" id="nwf" hidden><button class="btn" type="button" id="nwtry">Try again</button></div>`);
   NETGATE.tm = setTimeout(() => { if (!widget || widget.kind !== 'netwait') return; $('nwq').textContent = 'This is taking a long time. Check the Wi-Fi, then try again.'; $('nwf').hidden = false; $('nwtry').onclick = () => location.reload(); }, 15000); }
-/* [v124.2, Proposal; NOT WIRED until Marc answers (log-in fixes handoff, job 3)] a cadet who already logged in once has a nearly empty game on the server.
-   If that cadet logs in on an iPad that holds more, today the iPad's game is kept only as a copy for the Desk, and the child sees the empty game.
-   This says when the iPad's game should be kept instead: the server's game has no cards and no tasks done, and the iPad's has some. To wire it, in
-   netFirst: if (netKeepIpad(r, g)) save g with rev: r.rev (as the first branch does); if the server answers "claimed" (the game is another cadet's), take the server's game, as now. */
-function netKeepIpad(r, g) { const cards = x => ((x && x.cards) || []).length, tasks = x => Object.keys((x && x.done) || {}).length;
-  if (!r || r.first || !g || typeof g !== 'object') return false; const st = r.state || null;
-  if (st && (cards(st) > 0 || tasks(st) > 0)) return false;       /* the server's game has something: it wins, as now */
+/* [v124.2] THE GAME ALREADY ON THE iPAD [Marc, 3 December, choice A: the log-in moves onto the class link; "I think your fix A"].
+   A cadet who once logged in on the server's own page has a nearly empty game there. If they now log in from an iPad that holds more, the iPad's
+   game is kept and goes to the server: the server's game has no cards and no tasks done, the iPad's has some, and the server says it may come in
+   (r.bring, server 0.4.2: the teacher never cleared that game). Otherwise netFirst does as before: the server's game wins, and a different game on
+   this iPad is kept on the server as a copy for the Desk. The server still checks that the iPad's game is not another cadet's ("claimed"). */
+function netKeepIpad(r, g) { const cards = x => ((x && x.cards) || []).length, tasks = x => Object.keys((x && x.done) || {}).filter(k => x.done[k]).length;
+  if (!r || r.first || r.bring !== true || !g || typeof g !== 'object') return false; const st = r.state || null;
+  if (st && (cards(st) > 0 || tasks(st) > 0)) return false;       /* the server's game has something: it wins, as before */
   return cards(g) > 0 || tasks(g) > 0; }
 /* THE WORLD SERVER (only when the page sits beside one). [Proposal: engines/gmq-world/server]
    With no server, as on the sketch's own link, nothing here runs and the game is kept on the device as before.
@@ -1799,6 +1800,15 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
 { const adopt = netAdopt; netAdopt = function (r) { let note = ''; try { note = sessionStorage.getItem('gmq-net-note') || ''; } catch (e) {} const was = NETGATE.on, x = adopt(r);
   if (NET.on && !NET.moved) { netOpen(); if (was && note && !lines.some(l => l.text === note)) say(note); }      /* the server's note ("Your Commander changed your game.") is said after the game's own first lines, which clear the strip */
   return x; }; }
+/* [v124.2] netFirst, with the iPad's game kept when netKeepIpad says so. A wrapper, so the server patch's own text stays as it made it. */
+{ const first = netFirst; netFirst = async function (r) { let g = null; try { g = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!netKeepIpad(r, g)) return first(r);
+  (g.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); });
+  const x = await netCall({ action: 'save', state: g, rev: r.rev || 0, caps: ['rev', 'cards'] });
+  if (!x) return netLogin('The server did not answer. Try again.');
+  if (x.ok) { try { sessionStorage.setItem(NETKEY, r.name); localStorage.setItem(KEY, JSON.stringify(g)); sessionStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} netRevSet(r.name, x.rev); return location.reload(); }
+  if (x.claimed) return netTake(r, x.error);                      /* this iPad's game is another cadet's: the server's game, and say why */
+  return first(r); }; }
 function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return; await new Promise(go => { const tm = setInterval(() => { if (!READ.open) { clearInterval(tm); go(); } }, 400); }); if (!NET.on || NET.moved) return;      /* the reading card first ("Your Commander changed your game."): a panel would close it (found by the server day-1 thread) */
          /* [v112] after a log in: a live battle still going, where to battle, a ship name. Called before the wiring's own lines, so they stay as the patch made them */
     try { await liveResume(); } catch (e) {}

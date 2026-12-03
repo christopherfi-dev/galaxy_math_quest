@@ -114,9 +114,30 @@ The game file is now **124.1** (`prototypes/kis_station_sketch.html`). The code 
   - Checked and ruled out: suspect 3 (the `<noscript>` makes no grid box in Chromium or WebKit).
 - **The readout:** add `?layout` to the address (for example `.../play.html?layout`). A small box in the bottom right corner shows the sizes, upright or sideways, the screen's own orientation, the zoom, and which layout the game chose. Marc can send one photo with the numbers.
 
-### Job 3: prepared, not wired.
-- `netKeepIpad(r, g)`: true when the server's game has no cards and no tasks done, and the iPad's game has some. It is not called anywhere yet. Its comment says how to wire it in `netFirst` once Marc answers.
+### Job 3: built (Marc chose A, 3 December).
+- **The rule:** a cadet whose server game has no cards and no tasks done, logging in on an iPad whose game has some, keeps the iPad's game, and it goes to the server.
+  - In the game: `netKeepIpad(r, g)` and a wrapper around `netFirst` (the server patch's own text stays as it was). Otherwise `netFirst` does exactly as before.
+  - **On the server (0.4.2, a small change in the server thread's file, `engines/gmq-world/server/api/gmq-world-api.php`):**
+    - The log-in answer carries `bring`: true when the server's game has no tasks and no cards, and the teacher never cleared it. Without this, a game the teacher cleared would come back from the iPad.
+    - The "this iPad's game belongs to another cadet" check now also runs while `bring` is true, not only on a cadet's very first save. Without this, a child could bring in a classmate's game.
+    - An older server (0.4.1) sends no `bring`, so the page keeps the server's game, as before. **Marc's server needs the 0.4.2 API file for the rule to work.**
+- **The class link stays without a server address.** The game file has no `gmq-api` meta. The main thread adds that one line to `docs/index.html` when it pushes to the class link.
+- **What Marc adds to his server's `config.php`** (inside the `return [ ... ]` list, next to `'data_dir'`):
+  `'allow_origin' => 'https://christopherfi-dev.github.io',`
+- **The line the main thread adds to `docs/index.html`,** just after `</title>` (with Marc's own address, written only there):
+  `<meta name="gmq-api" content="https://MARC'S-SITE/gmq-test/api/gmq-world-api.php">`
+- **With the meta, the class link also logs in first** (job 1's gate applies, because the page has a server). If the server does not answer, the class link plays on the device, as today.
+- **Checked** (`checks/server_class_link_login_test.js`, the class link on another port, the server with `allow_origin`):
+  - Nova (logged in once on the server's page, nearly empty) on an iPad with 5 tasks and 3 cards: keeps the 5 and 3; the server has them; a reload keeps them.
+  - Orbit (server game 2 tasks, 1 card) on an iPad with 5 and 3: keeps the server's; the iPad's game is a copy for the Desk.
+  - Lyra (game cleared by the teacher): stays cleared.
+  - Vega on an iPad holding Nova's brought game: refused, "belongs to another cadet", starts from her own.
+  - A new cadet: the first log-in keeps the iPad's game, as before.
+  - No server: the class link plays on the device with the iPad's game.
+  - On 124.2's first commit (without the rule), Nova starts empty: the test catches Marc's fault.
 
 ### Not done here
-- `docs/index.html` (the class link) still has no viewport line. That is the main thread's to publish with 124.2.
+- `docs/index.html` (the class link) still has no viewport line and no gmq-api meta. Both are the main thread's to publish with 124.2.
+- The test-folder zip is not rebuilt (`server_zip_test.js` says to run `sh engines/gmq-world/build_test_folder.sh`). The zip is the main thread's.
+- The server README still says 0.4.0; the API file says 0.4.2.
 - Not tested on a real iPad. Marc's next photo with `?layout` will say whether the turn is right.

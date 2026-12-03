@@ -9,7 +9,7 @@
 //      Sideways: the picture on the left, the desk on the right, the page no taller than the screen. Back upright: the desk under the picture.
 //      In Chromium always; in WebKit too when one runs here (GMQ_WEBKIT=<its pw_run.sh>, or Playwright's own); it says which.
 //   6. the viewport line is in the page once; ?layout shows the readout
-//   7. job 3 prepared (not wired): netKeepIpad on made-up games
+//   7. job 3: netKeepIpad on made-up games (the whole log-in on the class link: server_class_link_login_test.js)
 //   8. pictures: 1180x745, 820x1180 and iPhone 13, before and after logging in, and after turning
 // Run: node checks/server_login_first_test.js        Pictures go to $SHOTS (default: the system's temp folder, gmq_login_shots/)
 const pw = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
@@ -109,11 +109,12 @@ ok((TEXT.match(/<meta name="viewport" content="width=device-width, initial-scale
     const f = await st(F); ok(f.w === 'login' && f.gate && !f.faces, 'iPhone 13: the log-in first too', f); L = await lay(F); ok(L.W === ph.viewport.width && L.docW <= L.W + 1, 'iPhone 13: the page is the phone\'s own width (the viewport line), nothing sideways to scroll', L);
     await F.screenshot({ path: path.join(SHOTS, 'login_iphone13_before.png') }); await login(F, 'Nova', '1357'); await F.screenshot({ path: path.join(SHOTS, 'login_iphone13_after.png') }); ok((await st(F)).on, 'iPhone 13: logged in');
 
-    // ---- 7. job 3, prepared only: when the iPad's game is kept although the cadet logged in before
-    const k = await I.evaluate(() => { const g = (c, d) => ({ cards: Array.from({ length: c }, () => ({ id: 'x' })), done: Object.fromEntries(Array.from({ length: d }, (_, i) => ['t' + i, 1])), packSeed: 5 });
-      return [netKeepIpad({ first: false, state: g(0, 0) }, g(3, 2)), netKeepIpad({ first: false, state: null }, g(0, 1)), netKeepIpad({ first: false, state: g(1, 0) }, g(5, 5)), netKeepIpad({ first: false, state: g(0, 1) }, g(5, 5)),
-        netKeepIpad({ first: false, state: g(0, 0) }, g(0, 0)), netKeepIpad({ first: true, state: null }, g(3, 3)), netKeepIpad({ first: false, state: g(0, 0) }, null), netKeepIpad(null, g(1, 1)), typeof netFirst === 'function' && !/netKeepIpad/.test(netFirst.toString())]; });
-    ok(JSON.stringify(k) === JSON.stringify([true, true, false, false, false, false, false, false, true]), 'netKeepIpad: keeps the iPad\'s game only when the server\'s has no cards and no tasks and the iPad\'s has some; not wired into netFirst yet', k);
+    // ---- 7. job 3: when the iPad's game is kept although the cadet logged in before (played end to end in server_class_link_login_test.js)
+    const k = await I.evaluate(() => { const g = (c, d) => ({ cards: Array.from({ length: c }, () => ({ id: 'x' })), done: Object.fromEntries(Array.from({ length: d }, (_, i) => ['t' + i, true])), packSeed: 5 }), R = (st, more) => Object.assign({ first: false, bring: true, state: st }, more);
+      return [netKeepIpad(R(g(0, 0)), g(3, 2)), netKeepIpad(R(null), g(0, 1)), netKeepIpad(R(g(1, 0)), g(5, 5)), netKeepIpad(R(g(0, 1)), g(5, 5)),
+        netKeepIpad(R(g(0, 0)), g(0, 0)), netKeepIpad(R(null, { first: true }), g(3, 3)), netKeepIpad(R(g(0, 0)), null), netKeepIpad(null, g(1, 1)),
+        netKeepIpad(R(g(0, 0), { bring: false }), g(3, 3)), netKeepIpad(R(g(0, 0), { bring: undefined }), g(3, 3)), /netKeepIpad/.test(netFirst.toString())]; });
+    ok(JSON.stringify(k) === JSON.stringify([true, true, false, false, false, false, false, false, false, false, true]), 'netKeepIpad: the iPad\'s game only when the server\'s has no cards and no tasks, the iPad\'s has some, and the server says it may (bring); wired into netFirst', k);
     ok(!errs.length, 'no page errors', errs.slice(0, 5));
   } catch (e) { bad.push('the test stopped: ' + e.message.split('\n')[0] + ' at ' + ((e.stack || '').match(/server_login_first_test.js:\d+/g) || []).join(' ')); }
   await b.close(); if (wk) await wk.close(); srv.kill(); fs.rmSync(TMP, { recursive: true, force: true });

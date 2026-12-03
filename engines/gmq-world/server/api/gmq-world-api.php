@@ -40,7 +40,7 @@
 declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0');
 
-const VERSION = '0.4.1';
+const VERSION = '0.4.2';
 $CONFIG = file_exists(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
 if (!is_array($CONFIG)) $CONFIG = [];
 $DATA = rtrim((string)($CONFIG['data_dir'] ?? (__DIR__ . '/data')), '/');
@@ -248,6 +248,10 @@ function summary(?array $state): ?array {
         'belt' => $beltLvl, 'belts' => $belts, 'battles_used' => $batUsed, 'battles_left' => $bc['left'], 'battles_earned' => $bc['earned'], 'jobs' => $bc['jobs'], 'finds' => $bc['finds'], 'quests' => $bc['quests']];
 }
 /* A rough size of a game, only to notice when a save makes a game go back (a new game by mistake, or an old iPad). */
+/* [0.4.2, the log-in fixes, 3 December; Marc's choice A] a cadet's server game is still "nearly empty": no tasks done, no cards, and the teacher has
+   never cleared it. Then the game on the iPad they log in from may come in (the page asks only when the iPad's game has tasks or cards).
+   A game the teacher cleared stays cleared. */
+function bringable(array $s): bool { if (!empty($s['reset_at'])) return false; $m = summary($s['state'] ?? null); return !$m || ((int)$m['tasks'] === 0 && (int)$m['cards'] === 0); }
 function progress(?array $state): int { $m = summary($state); if (!$m) return 0; return $m['tasks'] * 5 + $m['parts'] * 5 + $m['cards'] + $m['secrets'] + $m['voltara_day'] + (int)floor($m['trade_best'] / 1000) + $m['belts'] + $m['battles_used']; }
 function backup(array &$s, ?array $state, string $why): void {
     if (!is_array($state) || progress($state) === 0) return;
@@ -267,7 +271,7 @@ function newest(array $s): bool { return empty($s['login']) || hash_equals((stri
 function cadetOut(array $s, array $class, array $more = []): array {
     return ['ok' => true, 'name' => $s['name'], 'class' => $class['name'] ?? '', 'state' => $s['state'], 'rev' => (int)($s['rev'] ?? 0), 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'ai' => aiOn(),
         'names' => $class['names'] ?? 'approve', 'share' => shareOf($class), 'news' => array_values($s['news'] ?? []), 'version' => VERSION,
-        'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at']),
+        'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at']), 'bring' => bringable($s),      // [0.4.2]
         'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))] + $more;      // [0.4] the game shows the same count      // the page may send this iPad's own game as the first save
 }
 function allowOf(array $class): string { return implode(', ', is_array($class['allow'] ?? null) ? $class['allow'] : []); }
@@ -344,7 +348,7 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
                station [Marc, 28 November: children keep the cards they earn on the station]. The game is known by its own number (packSeed,
                made once when it began). One game belongs to one cadet in a class, so a child cannot bring in a classmate's game. */
             $first = (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at']);
-            $gid = $first && is_int($state['packSeed'] ?? null) ? 'g' . $state['packSeed'] : '';
+            $gid = ($first || bringable($s)) && is_int($state['packSeed'] ?? null) ? 'g' . $state['packSeed'] : '';      // [0.4.2] also while the server's game is nearly empty: a game brought in then is checked the same way
             if ($gid !== '') {
                 $owner = withLocks([claimLock($code)], static function () use ($code, $id, $gid) { $c = readJson(claimPath($code)) ?? []; if (!empty($c[$gid]) && $c[$gid] !== $id) return (string)$c[$gid]; $c[$gid] = $id; writeJson(claimPath($code), $c); return $id; });
                 if ($owner !== $id) { logLine("claim refused $code/$id"); return [409, ['ok' => false, 'claimed' => true, 'error' => "This iPad's game already belongs to another cadet in your class. Ask your teacher."]]; }
