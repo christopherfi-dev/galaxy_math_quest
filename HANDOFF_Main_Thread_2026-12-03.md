@@ -74,6 +74,14 @@
 - **P2. The full picture with a ☰ button** (his 28 November choice; never built). The main thread's pick: ☰ plus Bag in a corner, not the row along the bottom. Pictures from the builder after 124.2, then his yes.
 - **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
 - **P2b. ChatGPT's review (3 December):** yes to the sand clue with a check for false endings (the story thread), and a second required place for each of the five thin standards (the standards thread)? My pick: yes. See the end of `INFO_FROM_MARC.md`.
+- **The builder's queue (3 December):**
+  - 124.4: the time limit on finding the server. Then the 0.4.2 zip, the steps, Marc's `allow_origin` line, and the meta on the class link.
+  - 124.5: the false endings that apply Marc's own rules (`proposals/GMQ_False_Endings_v1_2026-12-03.md`, 2.1 to 2.4 and section 4).
+  - 125: ☰, as in `proposals/pictures_menu_2026-12-03/`.
+- **Next decisions to bring Marc (at most two at a time):**
+  - (a) the small worlds [Conflict]: his 28 November "small worlds A" (no maths at the secret), against the dial locks still built (`GMQ_Thin_Standards_v1_2026-12-03.md` §9, item 5);
+  - (b) 3.OA.5 in J9, packed by person or by month (item 1);
+  - then the market after the glow stone (False Endings item 5), and the Brindaro basket floor and slab (items 2 and 3, with Brindaro's question 9).
 - **P4. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
 - Then question 6 (examples done together), then 5, then the rest.
 
