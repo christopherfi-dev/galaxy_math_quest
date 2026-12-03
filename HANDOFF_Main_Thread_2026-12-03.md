@@ -24,7 +24,7 @@
 
 | What | Version | Notes |
 |---|---|---|
-| **Class link** (`docs/index.html`) | **123.2** | Pushed 2 December on Marc's "Push to the class the latest update". Live and checked. |
+| **Class link** (`docs/index.html`) | **124.3** | Pushed 3 December on Marc's "push. To class". **No `gmq-api` meta yet**: it goes on with 124.4 (a time limit on finding the server), after Marc installs the 0.4.2 zip and adds `allow_origin`. |
 | **Preview** (`docs/next/index.html`) | **124.3** | 3 December: the log-in fixes (log in first; the viewport line; choice A, without his address). Waits on Marc's "push". |
 | **Marc's server** (`/gmq-test/` on his site) | **120.1**, server 0.4.1 | Marc installed it himself on 2 December ("it worked... the website works"). |
 

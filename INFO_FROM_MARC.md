@@ -1471,3 +1471,10 @@ These are Marc's words, tidied. They are not on the form above.
   - Two faults found in review and fixed: the ship-name picker covered "Your Commander changed your game.", and two saves sent at once on a slow network showed that note wrongly.
   - All 40 checks pass. Not tested: Safari on a real iPad.
   - The ☰ pictures are in `proposals/pictures_menu_2026-12-03/`, for his decision.
+- **"Ok. I agree with your yes. And push. To class" (Marc, 3 December, to the main thread).**
+  - **Decided [Source]:**
+    - (1) Push 124.3 to the class, with a new server zip.
+    - (2) The ☰ version as in the pictures: sideways only, outside a task; 🎒 Bag and ☰ Menu; the story box at the bottom; ☰ open at the station's start, so new children see Actions. Upright and on a phone, today's layout with the new story box.
+    - (3) ChatGPT's review: the sand clue and a check of the whole game for false endings (the story thread); a second required place for each of the five thin standards (the standards thread).
+  - Found before the push: with the `gmq-api` meta, a server that takes the call and never answers leaves every child on "Getting your game ready…" forever ("Try again" reloads into the same wait). A refused call (today: no `allow_origin`) plays on the iPad in about 1 s.
+  - Done: 124.3 is on the class link **without the meta**. That changes nothing for him: the meta does nothing until he installs the 0.4.2 zip and adds `allow_origin`. The builder adds a time limit (124.4). Then the zip, the steps and the meta follow together.
