@@ -1,9 +1,9 @@
-# Server update: game 124.4, server 0.4.2 (3 December 2026)
+# Server update: game 124.7, server 0.4.2 (3 December 2026, afternoon)
 
 The page with Copy buttons: https://christopherfi-dev.github.io/galaxy_math_quest/teacher/server-update.html
 
 
-For Marc's test folder (/gmq-test/). Updated 3 December 2026. The game changes from 120.1 to 124.4, and the server from 0.4.1 to 0.4.2. Step 7 is new: one line in your settings file, so the class link can use your server.
+For Marc's test folder (/gmq-test/). Updated 3 December 2026, afternoon: game 124.7 (typing sideways on the iPad, and the first move of a live battle). The server stays 0.4.2. Did step 7 this morning? Skip it.
 
 Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.
 
@@ -50,20 +50,20 @@ You should see config.php. If not, stop.
 
 2. Back up the folder and the saved games.
 
-    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1203 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1203 && ls /root'
+    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1203b && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1203b && ls /root'
 
-You should see gmq-test-backup-1203 and gmq-test-data-backup-1203.
+You should see gmq-test-backup-1203b and gmq-test-data-backup-1203b.
 
 3. Download the new zip (about 80 MB; it downloads on the server, not on this computer).
 
-    ssh $S 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/b9a945b0f3fedacbdf467ffde7cc825139d90cf3/engines/gmq-world/GMQ_Server_Test_Folder.zip'
+    ssh $S 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/e1b73b3a9441aa86ea5cff50bb87cd50ab61a342/engines/gmq-world/GMQ_Server_Test_Folder.zip'
 
 4. Check its fingerprint.
 
     ssh $S 'sha256sum /var/www/html/gmq-test.zip'
 
 It must print exactly:
-8efd65a599e28a8eb9c530884afad712bdc2d1b7f82c60fb02b3633187d4e9a6
+789290dfad6611936b8a80c2d766689f2f32a4cba80aeb7eed918654189c1625
 
 If it prints anything else, delete it and stop:
 
@@ -79,7 +79,9 @@ The last number should be 646 or more (the room pictures).
 
     ssh $S 'ls -la /var/www/html/gmq-test/api/config.php'
 
-7. Let the class link use your server. This adds one line to your settings file. It backs the file up first, and prints nothing secret.
+7. Let the class link use your server.
+
+Done this morning (3 December)? Skip step 7 and go to step 8. This adds one line to your settings file. It backs the file up first, and prints nothing secret.
 
     ssh $S 'cd /var/www/html/gmq-test/api && cp config.php /root/config-backup-1203.php && sed -i "s|^\( *\)// *\(.allow_origin.\)|\1\2|" config.php && grep -c "^ *.allow_origin" config.php && php -l config.php'
 
@@ -104,7 +106,7 @@ From this moment, children who open the class link are asked to log in. Do it be
 
 - Your site + /gmq-test/teacher.html: every line green; the version says 0.4.2.
 
-- Your site + /gmq-test/: it says Sketch version 124.4.
+- Your site + /gmq-test/: it says Sketch version 124.7.
 
 - The class link on an iPad: it asks "Who is flying today?" Log in as a child would. Their game on that iPad comes along.
 
@@ -118,11 +120,11 @@ Then reload the one it names, for example:
 
 Undo (only if something went wrong):
 
-    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1203 /var/www/html/gmq-test'
+    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1203b /var/www/html/gmq-test'
 
 Only if the saved games look wrong too (the update never writes to them):
 
-    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1203 /var/www/gmq-test-data'
+    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1203b /var/www/gmq-test-data'
 
 After step 7: the class link logs children in to your server. A child's first log-in brings the game already on that iPad. If your server does not answer within about 8 seconds, the game plays on the iPad, as before.
 

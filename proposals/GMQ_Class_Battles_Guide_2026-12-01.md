@@ -17,7 +17,7 @@ Nothing changes on your site until you type it yourself.
   - **Friendly battle:** each child's own ship and own cards. Opens only when **both** children have done **all 15 station tasks on the server**. [Source: server code, `gmq-world-live.php`]
   - Nothing is won or lost in either.
 - **3 battles each** to start. More come from doing maths on the server (section 5).
-- **Updated 3 December:** the zip now has **game 124.4** (the class link's game, with the log-in first and the iPad sideways fix) and **server 0.4.2** (a nearly empty server game takes the iPad's game). Earlier zips: game 120.1, game 114.
+- **Updated 3 December, afternoon:** the zip now has **game 124.7** (the log-in first, the iPad sideways fixes, typing sideways, and the first move of a live battle) and **server 0.4.2**. Earlier zips today: game 124.4; before that 120.1 and 114.
 
 ---
 

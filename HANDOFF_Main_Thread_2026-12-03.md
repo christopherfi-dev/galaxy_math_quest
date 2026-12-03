@@ -24,10 +24,10 @@
 
 | What | Version | Notes |
 |---|---|---|
-| **Class link** (`docs/index.html`) | **124.4**, with the `gmq-api` meta | Pushed 3 December (b9a945b). The meta does nothing until Marc adds `allow_origin` (step 7 of `docs/teacher/server-update.html`); until then his server refuses the call and the game plays on the iPad. |
-| **Preview** (`docs/next/index.html`) | **124.4** | No meta. |
-| **Marc's server** (`/gmq-test/` on his site) | **120.1**, server 0.4.1 | Marc installed it himself on 2 December ("it worked... the website works"). |
-| **Server zip** (`engines/gmq-world/GMQ_Server_Test_Folder.zip`) | **124.4**, server 0.4.2 | Commit `b9a945b0f3fedacbdf467ffde7cc825139d90cf3`, sha256 `8efd65a599e28a8eb9c530884afad712bdc2d1b7f82c60fb02b3633187d4e9a6`. Steps for his Mac: `docs/teacher/server-update.html` (step 7: `allow_origin`). Sent to Marc 3 December; not yet installed. |
+| **Class link** (`docs/index.html`) | **124.7**, with the `gmq-api` meta | Pushed 3 December afternoon on Marc's "Push it" (e1b73b3). Marc did step 7 (`allow_origin`) that morning, so the class link logs children in to his server. |
+| **Preview** (`docs/next/index.html`) | **124.7** | No meta. 125 (☰) shelved on Marc's word. 124.8 (small fixes from 125, not the look) with the builder. |
+| **Marc's server** (`/gmq-test/` on his site) | **124.4**, server 0.4.2 | Marc installed it from his Mac on 3 December (`S=gmq`), with step 7. The 124.7 zip was sent the same afternoon: steps 2 to 6 again (backups `-1203b`), not yet confirmed. |
+| **Server zip** (`engines/gmq-world/GMQ_Server_Test_Folder.zip`) | **124.7**, server 0.4.2 | Commit `e1b73b3a9441aa86ea5cff50bb87cd50ab61a342`, sha256 `789290dfad6611936b8a80c2d766689f2f32a4cba80aeb7eed918654189c1625`, downloaded back from GitHub with the same fingerprint. Built from the game file (`build_test_folder.sh prototypes/kis_station_sketch.html`), never from `docs/index.html`, which carries his address. |
 
 **What is new since 120.1:**
 - **121:** taking and using things on Tally Station (take, use, give, drop, put; the Bag).
