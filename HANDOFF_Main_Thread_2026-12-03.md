@@ -67,6 +67,14 @@
 
 ## 4. Questions waiting on Marc (ask in one short list, each with a pick; never during class)
 
+**Marc, 3 December: "put them in priority so I'm not overwhelmed by 30 different choices."** Bring him the top two or three only. The rest wait until those are answered.
+
+**Now, in priority order (3 December):**
+- **P1. The children's games on the class link, carried to the server** (`HANDOFF_Server_Login_Fixes_2026-12-03.md` §4). A: the log-in moves onto the class link (pick). B: a "bring my game" button on the server page. Until he answers: keep the class on the class link.
+- **P2. Push 124.2 to the class, and a new server zip,** once the log-in fixes pass. This replaces questions 1 and 2 below.
+- **P3. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
+- Then question 6 (examples done together), then 5, then the rest.
+
 **New, 2 December:**
 1. **Push 124.1 to the class?** (vitamins, give to Nok). My pick: yes.
 2. **A new server zip with the latest game?** His server has 120.1. My pick: yes, after 124.1 is on the class link.
