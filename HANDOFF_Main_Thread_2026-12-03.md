@@ -72,14 +72,14 @@
 
 **Now, in priority order (3 December):**
 - **P1 (answered 3 December: A).** The log-in moves onto the class link. The builder builds it in 124.2. When pushing it to the class link, add the `gmq-api` meta with his server's address to `docs/index.html` only. Give Marc the `allow_origin` line for his `config.php` in chat.
-- **P2. The full picture with a ☰ button** (his 28 November choice; never built). The main thread's pick: ☰ plus Bag in a corner, not the row along the bottom. Pictures from the builder after 124.2, then his yes.
+- **P2. The full picture with a ☰ button: CANCELLED by Marc, 3 December** ("The students don't like this at all. They say it looks like a huge block of text now. They're OK with the current way with the menu and buttons on the right side... Do not change to this new style."). Built as 125 on the builder's branch only; shelved. Keep today's layout: the picture, and the side panel with the typing box, Actions, Bag and More. Do not propose the full picture again unless Marc asks.
 - **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
 - **P2b. ChatGPT's review (3 December):** yes to the sand clue with a check for false endings (the story thread), and a second required place for each of the five thin standards (the standards thread)? My pick: yes. See the end of `INFO_FROM_MARC.md`.
 - **The builder's queue (3 December):**
   - 124.4: done. On the class link with the meta; the 0.4.2 zip (b9a945b); the Mac steps page with step 7 (`allow_origin`) sent to Marc, 3 December. **Waiting on Marc to run the steps.** Then: ask him to try two iPads (Battles Guide §6) and say what he sees.
   - 124.5: done (b6625e4; merged b7b237f). The false endings that apply Marc's own rules (`proposals/GMQ_False_Endings_v1_2026-12-03.md`, 2.1 to 2.4 and section 4).
   - **124.6, first: the sideways keyboard fault** (Marc's iPad, 3 December: the log-in box moves when the keyboard opens sideways; reproduced) and the layout stuck after a turn (not reproduced; waiting on his `?layout` photo). Then the Gumblefish line (it notices the FlavorBurst, then says "Bring me a FlavorBurst"), and `server_zip_test` step 8.5 (the bring-back note is not first). Sent 3 December.
-  - 125: ☰, as in `proposals/pictures_menu_2026-12-03/`.
+  - 125 (☰): shelved on Marc's word, 3 December. 124.7 on the preview (46 checks pass); waiting on his "push 124.7". 124.8 sent: 124.7 plus the turn guard, the keyboard test sizes, and the words strip starting at the newest sentence (only if it changes nothing else).
   - For Marc later [Proposal, the builder's lines]: the "look under/behind" lines for the hidden spots (crate, poster, rock, tree), and Chronosia's "The cave in the hills is still dark." 
 - **Next decisions to bring Marc (at most two at a time):**
   - (a) the small worlds [Conflict]: his 28 November "small worlds A" (no maths at the secret), against the dial locks still built (`GMQ_Thin_Standards_v1_2026-12-03.md` §9, item 5);
