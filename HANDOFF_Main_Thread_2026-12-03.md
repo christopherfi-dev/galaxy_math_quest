@@ -70,9 +70,10 @@
 **Marc, 3 December: "put them in priority so I'm not overwhelmed by 30 different choices."** Bring him the top two or three only. The rest wait until those are answered.
 
 **Now, in priority order (3 December):**
-- **P1. The children's games on the class link, carried to the server** (`HANDOFF_Server_Login_Fixes_2026-12-03.md` §4). A: the log-in moves onto the class link (pick). B: a "bring my game" button on the server page. Until he answers: keep the class on the class link.
-- **P2. Push 124.2 to the class, and a new server zip,** once the log-in fixes pass. This replaces questions 1 and 2 below.
-- **P3. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
+- **P1 (answered 3 December: A).** The log-in moves onto the class link. The builder builds it in 124.2. When pushing it to the class link, add the `gmq-api` meta with his server's address to `docs/index.html` only. Give Marc the `allow_origin` line for his `config.php` in chat.
+- **P2. The full picture with a ☰ button** (his 28 November choice; never built). The main thread's pick: ☰ plus Bag in a corner, not the row along the bottom. Pictures from the builder after 124.2, then his yes.
+- **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
+- **P4. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
 - Then question 6 (examples done together), then 5, then the rest.
 
 **New, 2 December:**
@@ -107,6 +108,7 @@
 
 | Thread | Session id | State | Branch |
 |---|---|---|---|
+| **Log-in fixes builder** (new, 3 December) | `session_0175gYCVwg4dHT3VU4zSo3Hd` | Jobs 1 and 2 of `HANDOFF_Server_Login_Fixes_2026-12-03.md`: log in before the cadet choice, and the iPad held sideways. Sends back 124.2. Job 3 waits on Marc (P1). | `claude/server-login-fixes-2026-12-03` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 121 to 124.1 done. Idle, waiting on Marc's answers (questions 4 to 6 above). Its notes: `proposals/GMQ_Stardust_Build_12*_v1_2026-12-02.md`. | `claude/stardust-build-2026-11-30` |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`. Done: `docs/rooms/tally_visible_things.json` (302 things), the cut-outs for the six things and the vitamins, the grow-light, the bike chart and the height marks. | `claude/painted-rooms-2026-11-30` |
 | **Stardust story** | `session_0175gYCU7EyaZyKSW793cgMS` | Writes only. Checks every new line for Tally Station (the finds, Nok's answers). Its rule: the birthday hunt stays a surprise, so Nok never says trail, quest, secret or birthday. | — |
