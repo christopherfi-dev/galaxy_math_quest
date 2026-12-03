@@ -36,7 +36,7 @@ ok((TEXT.match(/<meta name="viewport" content="width=device-width, initial-scale
     const st = p => p.evaluate(() => ({ on: NET.on, gate: NETGATE.on, wait: document.body.classList.contains('netwait'), w: widget && widget.kind, faces: !!document.getElementById('cadpick'), mode: S.mode, beat: S.beat, cadet: S.cadet || 0, asked: !!S.cadetAsked,
       toy: $('toy').hidden ? '' : $('toy').innerText.replace(/\s+/g, ' ').slice(0, 160), veil: getComputedStyle($('netveil')).display, said: lines.map(l => l.text || '').join(' | ').slice(-300) }));
     const lay = p => p.evaluate(() => { const r = e => { const x = document.querySelector(e); if (!x) return null; const b = x.getBoundingClientRect(); return { x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height), r: Math.round(b.right), b: Math.round(b.bottom) }; };
-      return { W: innerWidth, H: innerHeight, col: document.body.classList.contains('sidecol'), desk: document.body.classList.contains('desk'), con: r('.console'), side: r('#side'), stage: r('.stage'), bar: r('#netbar'), cmd: r('#cmd'), docH: document.documentElement.scrollHeight, docW: document.documentElement.scrollWidth }; });
+      return { W: innerWidth, H: innerHeight, full: document.body.classList.contains('full'), col: document.body.classList.contains('sidecol'), desk: document.body.classList.contains('desk'), con: r('.console'), side: r('#side'), stage: r('.stage'), bar: r('#netbar'), cmd: r('#cmd'), docH: document.documentElement.scrollHeight, docW: document.documentElement.scrollWidth }; });
     const vis = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); if (!e) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }, sel);
 
     // ---- 1. log in first (Marc's fault: a tap on a face started the story without logging in)
@@ -91,9 +91,9 @@ ok((TEXT.match(/<meta name="viewport" content="width=device-width, initial-scale
       let L = await lay(P); ok(!L.col && L.desk && L.side.y >= L.con.b - 2 && L.docH <= L.H + 1 && L.bar.h > 0, `${tag}: upright, logged in: the desk under the picture, the page fits`, L);
       await P.screenshot({ path: path.join(SHOTS, `turn_${tag.replace(/\W+/g, '_')}_1_upright.png`) });
       await P.setViewportSize({ width: 1180, height: 740 }); await P.evaluate(() => window.dispatchEvent(new Event('orientationchange'))); await P.waitForTimeout(1200); L = await lay(P);
-      ok(L.col && L.side.x >= L.con.r && L.con.h >= 600 && L.stage.h >= 480 && L.docH <= L.H + 1 && L.docW <= L.W + 1, `${tag}: turned sideways: the picture on the left at full height, the desk on the right, the page no taller than the screen`, L);
-      ok(L.cmd && L.cmd.x >= L.con.r, `${tag}: sideways, the typing box is on the desk at the right, not under the picture`, L.cmd);
-      const li = await P.evaluate(() => (document.getElementById('layoutinfo') || {}).textContent || ''); ok(/1180 x 740\s+sideways/.test(li) && /picture left, desk right/.test(li), `${tag}: ?layout shows the sizes and the layout chosen`, li);
+      ok(L.col && (L.full ? L.con.w >= L.W - 60 : L.side.x >= L.con.r) && L.con.h >= 600 && L.stage.h >= 480 && L.docH <= L.H + 1 && L.docW <= L.W + 1, `${tag}: turned sideways: the picture at full height (version 125: the full picture, the panel over its right side), the page no taller than the screen`, L);
+      ok(L.cmd && L.cmd.x >= L.W / 2 && L.cmd.y < L.stage.y + L.stage.h - 100, `${tag}: sideways, the typing box is on the right (the open ☰ panel), not under the picture`, L.cmd);
+      const li = await P.evaluate(() => (document.getElementById('layoutinfo') || {}).textContent || ''); ok(/1180 x 740\s+sideways/.test(li) && /picture left, desk right|full picture, menu open/.test(li), `${tag}: ?layout shows the sizes and the layout chosen`, li);
       await P.screenshot({ path: path.join(SHOTS, `turn_${tag.replace(/\W+/g, '_')}_2_sideways.png`) });
       await P.setViewportSize({ width: 820, height: 1110 }); await P.evaluate(() => window.dispatchEvent(new Event('orientationchange'))); await P.waitForTimeout(1200); L = await lay(P);
       ok(!L.col && L.side.y >= L.con.b - 2 && L.docH <= L.H + 1, `${tag}: turned back upright: the desk under the picture again, the page fits`, L);

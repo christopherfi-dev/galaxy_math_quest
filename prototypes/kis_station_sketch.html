@@ -63,9 +63,9 @@ body.sidecol #pad.mini { width: auto !important; }
 @media (orientation: landscape) and (min-width: 900px) {
   body .wrap { max-width: 1500px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 31vw, 400px); column-gap: 14px; row-gap: 8px; align-items: start; padding-block: 8px 8px; }
   body .wrap > #netbar, body .wrap > #toold { grid-column: 1 / -1; } body .wrap > .console { grid-column: 1; } body .wrap > #side { grid-column: 2; }      /* [v124.2] each in its own column, whatever else the page holds */
-  body .wrap > .console { height: calc(100vh - 34px - var(--netbar, 0px)); height: calc(100dvh - 34px - var(--netbar, 0px)); min-height: 300px; }      /* [v124.2] --netbar: the "Flying as" bar, when it shows (set in fit()) */
-  body #side { max-height: calc(100vh - 34px - var(--netbar, 0px)); max-height: calc(100dvh - 34px - var(--netbar, 0px)); overflow-y: auto; padding: 2px 4px 2px 2px; }
-  body.desk #side { height: calc(100vh - 34px - var(--netbar, 0px)); height: calc(100dvh - 34px - var(--netbar, 0px)); }
+  body .wrap > .console { height: calc(100vh - 34px - var(--netbar, 0px)); height: calc(var(--apph, 100dvh) - 34px - var(--netbar, 0px)); min-height: 300px; }      /* [v124.2] --netbar: the "Flying as" bar, when it shows (set in fit()) */
+  body #side { max-height: calc(100vh - 34px - var(--netbar, 0px)); max-height: calc(var(--apph, 100dvh) - 34px - var(--netbar, 0px)); overflow-y: auto; padding: 2px 4px 2px 2px; }
+  body.desk #side { height: calc(100vh - 34px - var(--netbar, 0px)); height: calc(var(--apph, 100dvh) - 34px - var(--netbar, 0px)); }
   /* a task on the desk beside the picture is as narrow as a phone, so it gets the phone's rules: picture above the words */
   body.desk #side .toy { padding: 10px 12px; }
   body.desk #side .toy .picrow { flex-direction: column; align-items: stretch; gap: 6px; } body.desk #side .toy .picrow .pic { width: 100%; }
@@ -89,13 +89,14 @@ button:focus-visible, input:focus-visible, canvas:focus-visible, summary:focus-v
 .console { border: 2px solid var(--line); border-radius: 16px; overflow: hidden; background: #0b1322; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; height: min(82vh, 150vw); height: min(82dvh, 150vw); min-height: 430px;
   --bg: #0b1422; --panel: #132035; --ink: #e8eef8; --muted: #a9b9d0; --line: #33476a; --hull: #1c2c46;
   --accent: #6db3ff; --accent-ink: #08121f; --good: #6fd08a; --bad: #ff9486; color: var(--ink); color-scheme: dark; }
+/* [124.6] a short screen held sideways: a phone. Never an iPad desk whose keyboard is up (the keyboard made the window 420 high: Marc, 3 December) */
 @media (orientation: landscape) and (max-height: 560px) {
-  .console { grid-template-columns: minmax(0, 1fr) minmax(230px, 42%); grid-template-rows: minmax(0, 1fr) auto; height: max(84vh, 300px); height: max(84dvh, 300px); min-height: 0; }
-  .console .stage { grid-row: 1 / span 2; }
-  .console .toy { grid-column: 2; grid-row: 1; max-height: none; border-top: 0; border-left: 2px solid #ffb23e; align-self: stretch; min-height: 0; }
-  .console .toy .bar { display: none; }
-  .console .log .chips { display: none; }
-  .console .log { grid-column: 2; grid-row: 2; border-left: 2px solid #33476a; }
+  body:not(.desk) .console { grid-template-columns: minmax(0, 1fr) minmax(230px, 42%); grid-template-rows: minmax(0, 1fr) auto; height: max(84vh, 300px); height: max(84dvh, 300px); min-height: 0; }
+  body:not(.desk) .console .stage { grid-row: 1 / span 2; }
+  body:not(.desk) .console .toy { grid-column: 2; grid-row: 1; max-height: none; border-top: 0; border-left: 2px solid #ffb23e; align-self: stretch; min-height: 0; }
+  body:not(.desk) .console .toy .bar { display: none; }
+  body:not(.desk) .console .log .chips { display: none; }
+  body:not(.desk) .console .log { grid-column: 2; grid-row: 2; border-left: 2px solid #33476a; }
 }
 .stage { position: relative; overflow: hidden; background: #060912; min-height: 0;
   --bg: #0b1422; --panel: #132035; --ink: #e8eef8; --muted: #a9b9d0; --line: #33476a; --hull: #1c2c46;
@@ -493,7 +494,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.5</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.6</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -958,22 +959,36 @@ function drawMenu() { const p = $('panels'); if (!p || !S) return; const mhere =
 function menuOpen(k) { MENU.open = k || null; document.body.classList.toggle('menuopen', !!MENU.open); drawMenu(); fitSoon(); if (MENU.open) { const el = document.querySelector(`#panels > [data-m="${MENU.open}"]`); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: 'nearest' }), 30); } }
 /* with the controls under the picture, the picture takes the room that is left, so the box and the word rows are never below the edge of the screen */
 const DESK = { on: false, col: false };
-function deskSet() { const t = $('toy'), side = $('side'), con = document.querySelector('.console'); if (!t || !side || !con) return; const on = window.innerWidth >= 600 && window.innerHeight > 560, col = on && window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches;
-  if (on === DESK.on && col === DESK.col && t.parentNode === (on ? side : con)) return wsidePlace(); DESK.on = on; DESK.col = col; document.body.classList.toggle('desk', on); document.body.classList.toggle('sidecol', col);
+/* [124.6] THE iPAD KEYBOARD NEVER CHANGES THE LAYOUT. [Marc, 3 December, in class: "I couldn't tap in my name in the box in landscape. Kept glitching."]
+   The keyboard made the window about 400 px shorter. deskSet() then saw a short screen, took the phone layout, and moved the log-in box: moving it
+   blurred the name box, the keyboard closed, the layout came back, and the child tapped again. Now, while a text box has focus, the layout uses the
+   height the window had without the keyboard at this width (the last one seen), and the log-in box is never moved while focus is inside it. */
+function kbUp() { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || a.isContentEditable || (a.tagName === 'INPUT' && !/^(button|checkbox|radio|range|submit|reset|file|color|hidden)$/i.test(a.type || ''))); }
+function layH() { const w = window.innerWidth, h = window.innerHeight; FIT.hm = FIT.hm || {}; if (!kbUp() || !FIT.hm[w]) { if (!kbUp()) FIT.hm[w] = h; return h; } return Math.max(h, FIT.hm[w]); }
+function deskSet() { const t = $('toy'), side = $('side'), con = document.querySelector('.console'); if (!t || !side || !con) return; const on = window.innerWidth >= 600 && layH() > 560, col = on && window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches;
+  if (on === DESK.on && col === DESK.col && t.parentNode === (on ? side : con)) return wsidePlace(); if (t.contains(document.activeElement) && kbUp()) return wsidePlace();      /* [124.6] never move a box the child is typing in */
+  DESK.on = on; DESK.col = col; document.body.classList.toggle('desk', on); document.body.classList.toggle('sidecol', col);
   if (on) side.insertBefore(t, side.firstChild); else { con.insertBefore(t, con.querySelector('.log')); side.style.height = ''; t.style.marginBottom = ''; t.style.marginRight = ''; } wsidePlace(); }
 /* [v101] the words beside the picture: the strip under the picture moves into the side panel, under the typing box (or under the desk, during a task) */
 function wsidePlace() { const lg = $('log') && $('log').parentNode, side = $('side'),      /* the words strip itself: a desk can hold another .log (the market's ship's log) */
   con = document.querySelector('.console'); if (!lg || !side || !con) return; const on = !!(WSIDE && WSIDE.on) && DESK.col;
   document.body.classList.toggle('wside', on); if (on && lg.parentNode !== side) side.insertBefore(lg, $('menu')); else if (!on && lg.parentNode !== con) con.appendChild(lg); }
-function fit() { netbarSet(); deskSet(); layoutInfo(); const c = document.querySelector('.console'); if (!c) return; if (window.innerWidth < 600 || window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches) { if (c.style.height) { c.style.height = ''; c.style.minHeight = ''; } $('side').style.height = ''; FIT.key = ''; if (DESK.on) { if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } return; }
-  if (DESK.on) { const H = window.innerHeight, top = c.getBoundingClientRect().top + window.scrollY, desk = Math.round(Math.max(350, Math.min(440, H * .4))), want = Math.max(260, Math.round(H - top - desk - 28));      /* held upright: the picture above, the desk below, both a fixed size. Nothing a child does changes them. */
+function fit() { netbarSet(); { const kh = kbUp() && FIT.hm && FIT.hm[window.innerWidth] > window.innerHeight; if (kh) document.documentElement.style.setProperty('--apph', FIT.hm[window.innerWidth] + 'px'); else document.documentElement.style.removeProperty('--apph'); } deskSet(); layoutInfo(); const c = document.querySelector('.console'); if (!c) return; if (window.innerWidth < 600 || window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches) { if (c.style.height) { c.style.height = ''; c.style.minHeight = ''; } $('side').style.height = ''; FIT.key = ''; if (DESK.on) { if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } return; }
+  if (DESK.on) { const H = layH(), top = c.getBoundingClientRect().top + window.scrollY, desk = Math.round(Math.max(350, Math.min(440, H * .4))), want = Math.max(260, Math.round(H - top - desk - 28));      /* held upright: the picture above, the desk below, both a fixed size. Nothing a child does changes them. */
     $('side').style.height = desk + 'px'; if (Math.abs((parseFloat(c.style.height) || 0) - want) > 2) { c.style.minHeight = '0'; c.style.height = want + 'px'; } if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); return; }      /* a phone is too small to fit it all: it keeps the old layout */
   const key = window.innerWidth + 'x' + window.innerHeight; if (FIT.key !== key) { FIT.key = key; FIT.ctl = 0; } let ctl = 0; ['say', 'verbs', 'dirs', 'nouns', 'bag', 'menu'].forEach(id => { const e = $(id); if (e && !e.hidden) ctl += e.offsetHeight + 8; }); FIT.ctl = Math.max(FIT.ctl, ctl);
   const top = c.getBoundingClientRect().top + window.scrollY, room = Math.max(300, Math.min(window.innerHeight * .82, window.innerHeight - top - FIT.ctl - 26)), want = Math.round(widget ? Math.max(room, Math.min(window.innerHeight * .82, window.innerWidth * 1.5)) : room);      /* a task needs the room it had before; the word rows are not used while one is open */ if (Math.abs((parseFloat(c.style.height) || 0) - want) > 2) { c.style.minHeight = '0'; c.style.height = want + 'px'; if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } }      /* the number pad and the small keys follow, or they would sit on top of what just moved */
 /* [v124.2] the "Flying as" bar takes its own height off the sideways picture and desk; without it the page was 50 px taller than the screen */
 function netbarSet() { const nb = $('netbar'), c = document.querySelector('.console'); let h = 0; if (nb && !nb.hidden && c) h = Math.max(0, c.getBoundingClientRect().top - nb.getBoundingClientRect().top);      /* the bar, its margin and the gap under it */ const v = Math.round(h) + 'px'; if (document.documentElement.style.getPropertyValue('--netbar') !== v) document.documentElement.style.setProperty('--netbar', v); }
 /* [v124.2] after a turn, Safari can give the new sizes late. The layout runs at once, on the next frame, and twice more once Safari has settled */
-function fitTurn() { fitSoon(); clearTimeout(FIT.t1); clearTimeout(FIT.t2); FIT.t1 = setTimeout(() => { try { fit(); } catch (e) {} }, 300); FIT.t2 = setTimeout(() => { try { fit(); size(); } catch (e) {} }, 900); }
+function fitTurn() { fitSoon(); clearTimeout(FIT.t1); clearTimeout(FIT.t2); clearTimeout(FIT.t3); clearTimeout(FIT.t4); FIT.t1 = setTimeout(() => { try { fit(); } catch (e) {} }, 300); FIT.t2 = setTimeout(() => { try { fit(); size(); } catch (e) {} }, 900);
+  FIT.t3 = setTimeout(turnCheck, 1500); FIT.t4 = setTimeout(turnCheck, 3000); }      /* [124.6] and again once Safari has surely settled */
+/* [124.6] the iPad says it is sideways but the page is still upright-wide (or the other way round): Marc's photo of 3 December, after a turn.
+   Setting the viewport line again makes Safari measure the page anew. */
+function turnCheck() { try { const so = screen.orientation && screen.orientation.type, land = so ? /landscape/.test(so) : window.orientation != null ? Math.abs(window.orientation) === 90 : null;
+  if (land !== null && !kbUp() && land !== (window.innerWidth > window.innerHeight)) { const m = document.querySelector('meta[name="viewport"]'); if (m) { const c = m.content; m.content = c + ', maximum-scale=1'; setTimeout(() => { m.content = c; fit(); size(); }, 80); } }
+  fit(); size(); } catch (e) {} }
+function turnStart() { try { const a = document.activeElement; if (kbUp() && a && a.blur) a.blur(); } catch (e) {} fitTurn(); }      /* a turn with the keyboard up: the box lets go first, so the keyboard does not hold the old size */
 /* [v124.2] ?layout on the address: a small readout in a corner, so a photo of a wrong layout carries its numbers */
 function layoutInfo() { if (!/[?&]layout\b/.test(location.search)) return; let el = $('layoutinfo'); if (!el) { el = document.createElement('p'); el.id = 'layoutinfo'; document.body.appendChild(el); if (!FIT.li) FIT.li = setInterval(layoutInfo, 1000); }
   const W = window.innerWidth, H = window.innerHeight, vv = window.visualViewport, so = (screen.orientation && screen.orientation.type) || (window.orientation != null ? 'angle ' + window.orientation : '?'), c = document.querySelector('.console'), cb = c ? c.getBoundingClientRect() : null;
@@ -1840,7 +1855,7 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
    (engines/gmq-world/wiring/net_v03.js, change 4) stays exactly as it made it. */
 { const adopt = netAdopt; netAdopt = function (r) { let note = ''; try { note = sessionStorage.getItem('gmq-net-note') || ''; if (note) sessionStorage.removeItem('gmq-net-note'); } catch (e) {}
   const x = adopt(r);
-  if (NET.on && !NET.moved) { netOpen(); if (note) say(note); }      /* [124.3] the server's note ("Your Commander changed your game.") is said once the game has started: said during "Getting your game ready…" it opened no reading card, and the ship-name picker covered it (battle_way_test 7) */
+  if (NET.on && !NET.moved) { if (note) { if (widget && widget.kind === 'netwait') closeToy(); say(note); } netOpen(); if (note && !lines.some(l => l.text === note)) say(note); }      /* and again if the game's opening cleared the strip (the cadet's faces do: server_wiring_test) */      /* [124.6] the server's note ("Your Commander changed your game.") first, on its reading card, and then the game's own opening, which queues after it (server_zip_test 8.5). The "Getting your game ready…" desk closes first: said under it, the note opened no card, and the ship-name picker covered it (124.2; battle_way_test 7) */
   else if (note) { try { if (!sessionStorage.getItem('gmq-net-note')) sessionStorage.setItem('gmq-net-note', note); } catch (e) {} }      /* the page starts again (netFirst): the note waits for it */
   return x; }; }
 /* [124.3] SAVES ONE AT A TIME. Two saves sent together carried the same count (rev): the 3-second save after a log-in, and a tap on a cadet's face
@@ -5831,7 +5846,7 @@ const VDO = {
   farcity: { look: () => V().plan ? 'The city across the river. Lights shine in the streets you chose.' : 'A city, far across the river. Every window is dark.' },
   sky: { look: 'Rainbow skies. Clouds like cotton candy.', take: 'You cannot reach the clouds.' },
   gumble: { look: () => V().fed ? 'The Gumblefish giggles and blows a bubble.' : 'A Gumblefish giggles in the sparkling river. It keeps looking at the fruit tree.',
-    talk: () => V().crossed ? 'The Gumblefish says: hop over any time!' : V().fed ? startStones() || 'The Gumblefish says: I call a number. You hop to the nearest hundred!' : has('burst') ? 'The Gumblefish sniffs the air near your Bag. Its eyes go wide. It says: I am SO hungry. Bring me a FlavorBurst and I will call up the stepping stones.' : 'The Gumblefish says: I am SO hungry. Bring me a FlavorBurst and I will call up the stepping stones.',      /* [124.5] holding one: the fish notices (false endings note, 2.1) */
+    talk: () => V().crossed ? 'The Gumblefish says: hop over any time!' : V().fed ? startStones() || 'The Gumblefish says: I call a number. You hop to the nearest hundred!' : has('burst') ? 'The Gumblefish sniffs the air near your Bag. Its eyes go wide. It says: Is that... a FlavorBurst? I am SO hungry! Give it to me, and I will call up the stepping stones.'      /* [124.6] it notices, and asks for that one (the main thread's line) */ : 'The Gumblefish says: I am SO hungry. Bring me a FlavorBurst and I will call up the stepping stones.',      /* [124.5] holding one: the fish notices (false endings note, 2.1) */
     use: it => { if (V().fed) return VDO.gumble.talk(); if (!it && has('burst')) it = 'burst'; if (it !== 'burst') return has('burst') ? 'The Gumblefish says: I only want a FlavorBurst.' : 'The Gumblefish says: I am SO hungry. I only want a FlavorBurst. They grow on the tree by your ship.'; S.inv = S.inv.filter(i => i !== 'burst'); V().fed = true; save(); drawBag(); beep(700, .15); return 'Gulp! The Gumblefish spins. Four stones rise out of the river. Talk to it to cross.'; }, take: 'It slips away, giggling.' },
   stones: { look: () => V().fed ? 'Four stepping stones. Each has a number carved on it.' : 'The river is wide and deep. There is no way across yet.', use: () => V().crossed ? vCross() : V().fed ? startStones() || 'You step up to the first stone.' : 'There is nothing to stand on. The Gumblefish may know a way.', take: 'It is far too heavy.' },
   notice: { look: 'A notice from the Galactic Council: SOS. VOLTARA HAS AN ENERGY CRISIS. THE ENERGY COUNCIL NEEDS HELP. COME TO THE HALL.' },
@@ -7819,7 +7834,7 @@ function drawXylo(dt) { const c = XY(), w = vw, h = vh, v = xNums(c.seed); if (c
     else if (t === 'c') { cx.fillStyle = '#4fae6a'; circ(px + ts * .5, py + ts * .5, ts * .34); cx.fill(); ol(1.5); cx.strokeStyle = '#1d5a33'; cx.lineWidth = 1.5; for (let k = 0; k < 8; k++) { const a = k * .785; cx.beginPath(); cx.moveTo(px + ts * (.5 + .34 * Math.cos(a)), py + ts * (.5 + .34 * Math.sin(a))); cx.lineTo(px + ts * (.5 + .46 * Math.cos(a)), py + ts * (.5 + .46 * Math.sin(a))); cx.stroke(); } }
     else if (t === 'r') { cx.fillStyle = '#8f8aa8'; cx.beginPath(); cx.moveTo(px + ts * .08, py + ts * .92); cx.lineTo(px + ts * .3, py + ts * .2); cx.lineTo(px + ts * .62, py + ts * .1); cx.lineTo(px + ts * .92, py + ts * .9); cx.closePath(); cx.fill(); ol(1.5); }
     else if (t === '~') { cx.strokeStyle = 'rgba(255,255,255,.5)'; cx.lineWidth = 1.5; cx.strokeRect(px + ts * .25, py + ts * .25, ts * .5, ts * .5); }
-    else if (t === 'o') { const got = c.finds.indexOf('print') >= 0; cx.fillStyle = got ? '#b9b2d6' : '#d8c282'; rr(px + ts * .22, py + ts * .22, ts * .56, ts * .56, 4); cx.fill(); if (got) { ol(1.5); cx.strokeStyle = INK; cx.strokeRect(px + ts * .36, py + ts * .36, ts * .28, ts * .28); } }
+    else if (t === 'o') { const got = c.finds.indexOf('print') >= 0; if (!got) { cx.fillStyle = '#d8c282'; rr(px + ts * .22, py + ts * .22, ts * .56, ts * .56, 4); cx.fill(); } else { cx.fillStyle = '#c9b57c'; circ(px + ts * .42, py + ts * .42, ts * .2); cx.fill(); if (!c.pst) { cx.fillStyle = '#b9b2d6'; rr(px + ts * .56, py + ts * .6, ts * .4, ts * .34, 4); cx.fill(); ol(1.5); cx.strokeStyle = INK; cx.strokeRect(px + ts * .67, py + ts * .68, ts * .18, ts * .18); } } }      /* [124.6] after the dig: a small hole, and the flat stone beside it, in the corner, where the cadet does not hide it */
     else if (t === 't') { cx.fillStyle = '#c96f4a'; cx.beginPath(); cx.moveTo(px, py + ts * .95); cx.lineTo(px + ts * .5, py + ts * .1); cx.lineTo(px + ts, py + ts * .95); cx.closePath(); cx.fill(); ol(1.5); } }
   /* the herder's field: a fence, and four parts once it is shared */
   if (xSeen(XR.field[0], XR.field[1]) || xSeen(XR.field[0] + fld[0] - 1, XR.field[1] + fld[1] - 1)) { const fx = Xs(XR.field[0]), fy = Ys(XR.field[1]); if (c.done.share) { const tint = ['rgba(255,255,255,.28)', 'rgba(60,40,120,.18)', 'rgba(255,200,60,.25)', 'rgba(20,90,60,.2)'], hw = fld[0] / 2, hh = fld[1] / 2; for (let q = 0; q < 4; q++) { const vert = fld[1] % 2 === 1; cx.fillStyle = tint[q]; if (vert) cx.fillRect(fx + q * fld[0] / 4 * ts, fy, fld[0] / 4 * ts, fld[1] * ts); else cx.fillRect(fx + (q % 2) * hw * ts, fy + Math.floor(q / 2) * hh * ts, hw * ts, hh * ts); }
@@ -12521,8 +12536,8 @@ function goVoltara() { const again = !!(S.v && S.v.crossed); S.mode = 'planet'; 
   say(again ? 'Teacher shortcut. You are back on Planet Voltara, in the Landing Meadow.' : 'Teacher shortcut. You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around.'); $('place').scrollIntoView({ block: 'nearest' }); }
 function goStation() { S.mode = 'station'; S.ended = false; S.beat = 0; if (S.tut == null) S.tut = 3; tidy(); P.x = S.x; P.y = S.y; say(`Teacher shortcut. You are on the KIS Station, in the ${ROOMS[S.room].name}.`); $('place').scrollIntoView({ block: 'nearest' }); }
 $('tovolt').onclick = $('t_volt').onclick = goVoltara; $('t_stn').onclick = goStation; $('t_space').onclick = goSpace; $('t_chr').onclick = goChronosia; $('t_xyl').onclick = goXylophora; $('t_len').onclick = goLengthar; $('t_std').onclick = goStardust; $('t_tpow').onclick = tPowerBack;      /* [v113] review only (main thread, 30 November): in part 2 a job brings the power back */
-window.addEventListener('resize', size); window.addEventListener('resize', fitTurn); window.addEventListener('orientationchange', fitTurn);      /* [v124.2] fitTurn: again once Safari has settled */
-try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fitTurn); } catch (e) {}
+window.addEventListener('resize', size); window.addEventListener('resize', fitTurn); window.addEventListener('orientationchange', turnStart);      /* [v124.2] fitTurn: again once Safari has settled */
+try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', turnStart); } catch (e) {}
 try { new MutationObserver(fitSoon).observe($('netbar'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}      /* the "Flying as" bar shows or hides: the heights change */
 document.querySelectorAll('#menu .mbtn').forEach(b => b.addEventListener('click', () => menuOpen(MENU.open === b.dataset.m ? null : b.dataset.m)));
 $('mus').textContent = 'Music: ' + (MUS.on ? 'on' : 'off'); $('mus').onclick = () => { MUS.on = !MUS.on; setKeep('gmq-music', MUS.on ? 'on' : 'off'); $('mus').textContent = 'Music: ' + (MUS.on ? 'on' : 'off'); if (MUS.on) musStart(); else musStop(); };
