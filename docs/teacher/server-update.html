@@ -29,8 +29,8 @@
 </head>
 <body>
 <main>
-  <h1>Server update: game 124.4, server 0.4.2</h1>
-  <p class="sub">For Marc's test folder (<code>/gmq-test/</code>). Updated 3 December 2026. The game changes from 120.1 to 124.4, and the server from 0.4.1 to 0.4.2. Step 7 is new: one line in your settings file, so the class link can use your server.<br>
+  <h1>Server update: game 120.1</h1>
+  <p class="sub">For Marc's test folder (<code>/gmq-test/</code>). Updated 2 December 2026. Server 0.4.1 stays the same; only the game changes, from 114 to 120.1.<br>
   Type one command at a time. Tap <b>Copy</b>, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.</p>
 
   <div class="step">
@@ -40,8 +40,6 @@
     <div class="cmd"><pre>S=root@YOUR-SERVER-ADDRESS</pre></div>
     <p>On the Windows PC (PowerShell):</p>
     <div class="cmd"><pre>$S = 'root@YOUR-SERVER-ADDRESS'</pre></div>
-    <p><b>If you gave the Mac the short name <code>gmq</code> on 2 December</b> (the Mac's own key), type this instead. It is all you need:</p>
-    <div class="cmd"><pre>S=gmq</pre><button type="button">Copy</button></div>
     <p class="small">If you close the Terminal window, type this line again in the new one.</p>
   </div>
 
@@ -67,19 +65,19 @@
 
   <div class="step">
     <p><span class="num">2. Back up the folder and the saved games.</span></p>
-    <div class="cmd"><pre>ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1203 &amp;&amp; cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1203 &amp;&amp; ls /root'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">You should see gmq-test-backup-1203 and gmq-test-data-backup-1203.</span></p>
+    <div class="cmd"><pre>ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1202 &amp;&amp; cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1202 &amp;&amp; ls /root'</pre><button type="button">Copy</button></div>
+    <p><span class="expect">You should see gmq-test-backup-1202 and gmq-test-data-backup-1202.</span></p>
   </div>
 
   <div class="step">
-    <p><span class="num">3. Download the new zip</span> (about 80 MB; it downloads on the server, not on this computer).</p>
-    <div class="cmd"><pre>ssh $S 'cd /var/www/html &amp;&amp; curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/b9a945b0f3fedacbdf467ffde7cc825139d90cf3/engines/gmq-world/GMQ_Server_Test_Folder.zip'</pre><button type="button">Copy</button></div>
+    <p><span class="num">3. Download the new zip</span> (about 76 MB; it downloads on the server, not on this computer).</p>
+    <div class="cmd"><pre>ssh $S 'cd /var/www/html &amp;&amp; curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/fcee521a70c2184c69136f5f09702366a91c73ca/engines/gmq-world/GMQ_Server_Test_Folder.zip'</pre><button type="button">Copy</button></div>
   </div>
 
   <div class="step">
     <p><span class="num">4. Check its fingerprint.</span></p>
     <div class="cmd"><pre>ssh $S 'sha256sum /var/www/html/gmq-test.zip'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">It must print exactly:</span><br><code>8efd65a599e28a8eb9c530884afad712bdc2d1b7f82c60fb02b3633187d4e9a6</code></p>
+    <p><span class="expect">It must print exactly:</span><br><code>8e6a40255eb06d5d541652b820b5a09a7fde2190697ce237a88ea062d1f16934</code></p>
     <p class="warn">If it prints anything else, delete it and stop:</p>
     <div class="cmd"><pre>ssh $S 'rm /var/www/html/gmq-test.zip'</pre><button type="button">Copy</button></div>
   </div>
@@ -87,7 +85,7 @@
   <div class="step">
     <p><span class="num">5. Unpack it over the old folder.</span> (The zip has no config.php and no saved games.)</p>
     <div class="cmd"><pre>ssh $S 'cd /var/www/html &amp;&amp; unzip -o -q gmq-test.zip &amp;&amp; rm gmq-test.zip &amp;&amp; ls gmq-test/rooms/img | wc -l'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">The last number should be 646 or more</span> (the room pictures).</p>
+    <p><span class="expect">The last number should be 576</span> (the room pictures).</p>
   </div>
 
   <div class="step">
@@ -96,26 +94,10 @@
   </div>
 
   <div class="step">
-    <p><span class="num">7. Let the class link use your server.</span> This adds one line to your settings file. It backs the file up first, and prints nothing secret.</p>
-    <div class="cmd"><pre>ssh $S 'cd /var/www/html/gmq-test/api &amp;&amp; cp config.php /root/config-backup-1203.php &amp;&amp; sed -i "s|^\( *\)// *\(.allow_origin.\)|\1\2|" config.php &amp;&amp; grep -c "^ *.allow_origin" config.php &amp;&amp; php -l config.php'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">It should print 1, then "No syntax errors detected".</span></p>
-    <p class="warn">If it prints 0 (your file has no such line yet), use this one instead:</p>
-    <div class="cmd"><pre>ssh $S 'cd /var/www/html/gmq-test/api &amp;&amp; sed -i "0,/return \[/s//return [ \x27allow_origin\x27 =&gt; \x27https:\/\/christopherfi-dev.github.io\x27,/" config.php &amp;&amp; grep -c "allow_origin" config.php &amp;&amp; php -l config.php'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">It should print 1, then "No syntax errors detected".</span></p>
+    <p><span class="num">7. Check in the browser.</span></p>
     <ul>
-      <li><span class="warn">It says "Parse error":</span> run the undo line just below at once, then tell the main thread.</li>
-      <li>It says "php: command not found": that is fine. Step 8 checks it instead.</li>
-    </ul>
-    <p class="small">From this moment, children who open the class link are asked to log in. Do it between lessons. To undo this step only:</p>
-    <div class="cmd"><pre>ssh $S 'cp /root/config-backup-1203.php /var/www/html/gmq-test/api/config.php'</pre><button type="button">Copy</button></div>
-  </div>
-
-  <div class="step">
-    <p><span class="num">8. Check in the browser.</span></p>
-    <ul>
-      <li>Your site + <code>/gmq-test/teacher.html</code>: every line green; the version says <b>0.4.2</b>.</li>
-      <li>Your site + <code>/gmq-test/</code>: it says <b>Sketch version 124.4</b>.</li>
-      <li>The class link on an iPad: it asks <b>Who is flying today?</b> Log in as a child would. Their game on that iPad comes along.</li>
+      <li>Your site + <code>/gmq-test/teacher.html</code>: every line green; the version says <b>0.4.1</b>.</li>
+      <li>Your site + <code>/gmq-test/</code>: it says <b>Sketch version 120.1</b>.</li>
       <li>If it still shows an old version after a minute, PHP may keep old code. Look first:</li>
     </ul>
     <div class="cmd"><pre>ssh $S 'systemctl list-units --type=service | grep -i fpm'</pre><button type="button">Copy</button></div>
@@ -125,12 +107,12 @@
 
   <div class="step">
     <p><span class="num">Undo</span> (only if something went wrong):</p>
-    <div class="cmd"><pre>ssh $S 'rm -r /var/www/html/gmq-test &amp;&amp; cp -a /root/gmq-test-backup-1203 /var/www/html/gmq-test'</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>ssh $S 'rm -r /var/www/html/gmq-test &amp;&amp; cp -a /root/gmq-test-backup-1202 /var/www/html/gmq-test'</pre><button type="button">Copy</button></div>
     <p>Only if the saved games look wrong too (the update never writes to them):</p>
-    <div class="cmd"><pre>ssh $S 'rm -r /var/www/gmq-test-data &amp;&amp; cp -a /root/gmq-test-data-backup-1203 /var/www/gmq-test-data'</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>ssh $S 'rm -r /var/www/gmq-test-data &amp;&amp; cp -a /root/gmq-test-data-backup-1202 /var/www/gmq-test-data'</pre><button type="button">Copy</button></div>
   </div>
 
-  <p class="small">After step 7: the class link logs children in to your server. A child's first log-in brings the game already on that iPad. If your server does not answer within about 8 seconds, the game plays on the iPad, as before.</p>
+  <p class="small">Remember: the server and the class link keep separate games. A child's class-link progress does not move to the server.</p>
 
   <h2>Give the Mac its own key (optional, about 5 minutes)</h2>
   <div class="step">
