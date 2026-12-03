@@ -493,7 +493,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.2</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.3</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -1797,9 +1797,19 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
 /* [v124.2] once netAdopt has the cadet in (and their game is not open on another iPad), the game starts. A wrapper, so the server patch's own text
    (engines/gmq-world/wiring/net_v03.js, change 4) stays exactly as it made it. */
-{ const adopt = netAdopt; netAdopt = function (r) { let note = ''; try { note = sessionStorage.getItem('gmq-net-note') || ''; } catch (e) {} const was = NETGATE.on, x = adopt(r);
-  if (NET.on && !NET.moved) { netOpen(); if (was && note && !lines.some(l => l.text === note)) say(note); }      /* the server's note ("Your Commander changed your game.") is said after the game's own first lines, which clear the strip */
+{ const adopt = netAdopt; netAdopt = function (r) { let note = ''; try { note = sessionStorage.getItem('gmq-net-note') || ''; if (note) sessionStorage.removeItem('gmq-net-note'); } catch (e) {}
+  const x = adopt(r);
+  if (NET.on && !NET.moved) { netOpen(); if (note) say(note); }      /* [124.3] the server's note ("Your Commander changed your game.") is said once the game has started: said during "Getting your game ready…" it opened no reading card, and the ship-name picker covered it (battle_way_test 7) */
+  else if (note) { try { if (!sessionStorage.getItem('gmq-net-note')) sessionStorage.setItem('gmq-net-note', note); } catch (e) {} }      /* the page starts again (netFirst): the note waits for it */
   return x; }; }
+/* [124.3] SAVES ONE AT A TIME. Two saves sent together carried the same count (rev): the 3-second save after a log-in, and a tap on a cadet's face
+   (netPush(true)) a moment later. The server took the first and refused the second as "newer", and the child was told "Your Commander changed
+   your game." (seen once by the main thread on an iPhone, 3 December). Now a save waits for the one before it, and then carries the newest count.
+   A wrapper, so the server patch's own text (changes 10 and 11) stays as it made it. */
+{ const call = netCall; let last = Promise.resolve();
+  netCall = function (body) { if (!body || body.action !== 'save' || body.state !== S) return call(body);      /* only the game's own saves (netFirst's are sent before the cadet is in) */
+    const mine = last.then(() => new Promise(go => setTimeout(go, 0))).then(() => { if (NET.on) body.rev = NET.rev; return call(body); });      /* setTimeout: the save before has written its new count (netRevSet) by now */
+    last = mine.catch(() => null); return mine; }; }
 /* [v124.2] netFirst, with the iPad's game kept when netKeepIpad says so. A wrapper, so the server patch's own text stays as it made it. */
 { const first = netFirst; netFirst = async function (r) { let g = null; try { g = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (!netKeepIpad(r, g)) return first(r);

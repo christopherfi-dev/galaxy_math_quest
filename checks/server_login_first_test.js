@@ -10,6 +10,7 @@
 //      In Chromium always; in WebKit too when one runs here (GMQ_WEBKIT=<its pw_run.sh>, or Playwright's own); it says which.
 //   6. the viewport line is in the page once; ?layout shows the readout
 //   7. job 3: netKeepIpad on made-up games (the whole log-in on the class link: server_class_link_login_test.js)
+//   9. [124.3] saves sent together on a slow network (0.7 s each): saved one after another, and no "Your Commander changed your game."
 //   8. pictures: 1180x745, 820x1180 and iPhone 13, before and after logging in, and after turning
 // Run: node checks/server_login_first_test.js        Pictures go to $SHOTS (default: the system's temp folder, gmq_login_shots/)
 const pw = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
@@ -115,6 +116,13 @@ ok((TEXT.match(/<meta name="viewport" content="width=device-width, initial-scale
         netKeepIpad(R(g(0, 0)), g(0, 0)), netKeepIpad(R(null, { first: true }), g(3, 3)), netKeepIpad(R(g(0, 0)), null), netKeepIpad(null, g(1, 1)),
         netKeepIpad(R(g(0, 0), { bring: false }), g(3, 3)), netKeepIpad(R(g(0, 0), { bring: undefined }), g(3, 3)), /netKeepIpad/.test(netFirst.toString())]; });
     ok(JSON.stringify(k) === JSON.stringify([true, true, false, false, false, false, false, false, false, false, true]), 'netKeepIpad: the iPad\'s game only when the server\'s has no cards and no tasks, the iPad\'s has some, and the server says it may (bring); wired into netFirst', k);
+    // ---- 9. [124.3] saves sent together on a slow network: no "Your Commander changed your game." for a new cadet (the main thread, 3 December)
+    const R = await dev(b, { viewport: { width: 390, height: 664 }, isMobile: true }, '/play.html', p => p.route('**/gmq-world-api.php', async r => { await new Promise(go => setTimeout(go, 700)); await r.continue(); }));
+    await R.waitForTimeout(1500); await login(R, 'Pip', '2468'); await R.waitForTimeout(1500);
+    await R.evaluate(() => { netPush(); netPush(true); netPush(true); if (document.getElementById('cadpick')) document.querySelector('#cadpick [data-cad="4"]').click(); netPush(true); }); await R.waitForTimeout(6000);
+    const rr = await R.evaluate(() => ({ on: NET.on, st: $('netstate').textContent, said: lines.map(l => l.text || '').join(' | '), rev: NET.rev, cadet: S.cadet }));
+    ok(rr.on && rr.st === 'saved' && !/Commander changed/.test(rr.said) && rr.cadet === 4, 'saves sent together on a slow network: all saved, one after another; no "Your Commander changed your game."', rr);
+    await R.close();
     ok(!errs.length, 'no page errors', errs.slice(0, 5));
   } catch (e) { bad.push('the test stopped: ' + e.message.split('\n')[0] + ' at ' + ((e.stack || '').match(/server_login_first_test.js:\d+/g) || []).join(' ')); }
   await b.close(); if (wk) await wk.close(); srv.kill(); fs.rmSync(TMP, { recursive: true, force: true });
