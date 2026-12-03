@@ -447,6 +447,22 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 @media (max-width: 600px) { #tjob .tjtwo:not(.tjkeep) { flex-direction: column; } #tjob .tjkeep { gap: 6px; } #tjob .tjkeep .tjbook, #tjob .tjkeep .tjsheet { padding: 6px; } #tjob .tjkeep .tjline { font-size: .85rem; } #tjob .tjkeep .tjrow > span { width: 2.2em; font-size: .95rem; } #tjob .tjkeep .tjminus { min-width: 34px; min-height: 30px; } #tjob .tjkeep .tjhint { font-size: .72rem; line-height: 1.1; } #tjob .tjwiden { min-width: 720px; min-height: 420px; flex: none; } #tjob:has(.tjwiden) { justify-content: flex-start; align-items: flex-start; }      /* a phone's picture is short: these charts keep readable labels and the picture scrolls */ #tjob .tjpage h3 { font-size: 1.15rem; } #tjob .tjpage .tjsub { font-size: .9rem; } #tjob .tjpage { padding: 8px 10px; } #tjob .tj6n { width: 4em !important; font-size: .9rem !important; } #tjob .tj7p { padding: 3px 6px; min-height: 36px; font-size: .85rem; } #tjob .tj7heap .tj7p { width: calc(50% - 2px); } #tjob .tj7p small { font-size: .68rem; } #tjob .tj7bins { grid-template-columns: 1fr 1fr; gap: 5px; } #tjob .tj7bin { min-height: 64px; padding: 4px; } #tjob .tj7bin h5 { font-size: .85rem; } #tjob .tj7heap { gap: 4px; } #tjob .tjkeep h4 { font-size: .95rem; } #tjob .tjkeep .tjkey { font-size: .9rem; } #tjob .tjrow { min-height: 30px; } #tjob .tjline { font-size: .95rem; } #tjob h4 { font-size: 1.05rem; } #tjob .tj9row { gap: 4px 6px; padding: 4px 0; flex-wrap: wrap; } #tjob .tj9row .tj9nm { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; } #tjob .tj9row .tj9nm b { font-size: 1rem; } #tjob .tj9grp { font-size: .78rem; padding: 0 6px; } #tjob .tj9row .tj9date { padding: 2px 6px; } #tjob .tj9date small { font-size: .7rem; } #tjob .tj9date b { font-size: 1.05rem; } #tjob .tj9row em { font-size: .85rem; } #tjob .tj9list .tjline { font-size: .95rem; } #tjob .tj9list .tjline .tj9grp { font-size: .7rem; white-space: normal; padding: 0 5px; } #tjob .tj9lead, #tjob .tj9crew { font-size: .85rem; } #tjob .tj9crew { padding: 4px 6px; } #tjob .tj9cal i { width: 30px; font-size: .85rem; } #tjob .tj9cal i small { font-size: .5rem; } #tjob .tj9cals > span { width: auto; font-size: .8rem; } #tjob .tj9cap { font-size: .9rem; } }
 /* [v124.2] LOG IN FIRST [Marc, 3 December: "if they click the cadet's face before doing the information it starts progressing to the next screen"].
    On a page beside a server, until the cadet is logged in: a quiet veil over the picture takes every tap, and the desk holds only the log-in. */
+/* [125] THE FULL PICTURE WITH A MENU BUTTON [Source: Marc, 28 November, and 3 December: "I agree with your yes"; the pictures in proposals/pictures_menu_2026-12-03].
+   On an iPad held sideways, outside a task: the picture fills the screen. The side panel opens over the picture's right side from ☰ Menu (all of it)
+   or 🎒 Bag (the Bag row only), see-through, only as tall as what it holds. The story box at the bottom shows the newest sentence from its first word,
+   and lets taps through to the floor. During a task (body.task) nothing changes. body.full is set in fullSet(); Teacher can switch it off (gmq-full). */
+body.full .wrap { grid-template-columns: minmax(0, 1fr) !important; }
+body.full .wrap > #side { position: fixed; top: calc(88px + var(--netbar, 0px)); right: 18px; width: min(380px, calc(100vw - 36px)); height: auto !important; max-height: calc(100vh - 106px - var(--netbar, 0px)); max-height: calc(100dvh - 106px - var(--netbar, 0px)); overflow-y: auto; z-index: 40; background: rgba(232,238,248,.9); border-radius: 16px; padding: 12px !important; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+body.full:not(.fside):not(.fbag) .wrap > #side { display: none !important; }
+body.full.fbag #side > :not(#bag) { display: none !important; } body.full.fbag .wrap > #side { width: auto; min-width: 180px; max-width: min(380px, calc(100vw - 36px)); padding: 8px 12px !important; }
+body.full .wrap > .console { position: relative; grid-template-rows: minmax(0, 1fr) !important; }
+body.full .console > .log { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 5; height: auto !important; min-height: 0; max-height: 45%; overflow-y: auto; background: rgba(8,14,28,.8); border: 0; border-radius: 14px; padding: 8px 14px; pointer-events: none; }
+body.full.fside .console > .log { right: calc(min(380px, 100vw - 36px) + 28px); }
+body.full .console > .log .you { display: none; }
+#fbtns { display: none; position: absolute; top: 10px; right: 10px; z-index: 8; gap: 8px; }
+body.full #fbtns { display: flex; }
+#fbtns button { width: 58px; height: 58px; border-radius: 14px; background: rgba(16,24,44,.55); border: 2px solid rgba(232,238,248,.6); color: #fff; font: 700 24px/1 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+#fbtns button small { font: 700 11px var(--body); margin-top: 3px; } #fbtns button[aria-expanded="true"] { background: rgba(255,178,62,.94); color: #101a30; border-color: #ffb23e; }
 #layoutinfo { position: fixed; right: 4px; bottom: 4px; z-index: 2147483000; margin: 0; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,.75); color: #ffe08a; font: 12px/1.3 ui-monospace, Menlo, monospace; pointer-events: none; white-space: pre; }
 #netveil { display: none; position: absolute; inset: 0; z-index: 2147482000; background: rgba(6, 10, 20, .55); cursor: default; touch-action: none; }
 body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visibility: hidden !important; pointer-events: none !important; }      /* hidden, but still taking their room: on a phone the picture keeps its size, so the log-in's Start button is not pushed under the number pad */ body.netwait .console > .log { visibility: hidden; }
@@ -478,6 +494,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
     </div>
     <section id="toy" class="toy" hidden></section>
     <div class="log" role="log" aria-live="polite"><div id="log"></div></div>
+    <div id="fbtns"><button type="button" id="fbag" aria-expanded="false" aria-label="Bag">🎒<small>Bag</small></button><button type="button" id="fmenu" aria-expanded="false" aria-label="Menu">☰<small>Menu</small></button></div>
   </div>
 
   <div id="side">
@@ -493,7 +510,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.5</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 125</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -532,6 +549,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
     <p><label class="note"><input type="checkbox" id="ratsOn"> Voltara: mud rats. A surprise attack in a street with no lights. One minute of quick sums.</label></p>
     <p><label class="note"><input type="checkbox" id="wispOn" checked> Chronosia: time wisps. Quick practice a cadet can walk into, for a quarter of a credit.</label></p>
     <p><label class="note"><input type="checkbox" id="bookOn" checked> Chronosia: the Council's book can be read on screen. Switch off to use printed copies only.</label></p>
+    <p><label class="note"><input type="checkbox" id="fullOn" checked> Sideways, the full picture: the side panel opens from ☰ Menu and 🎒 Bag, over the picture (version 125). Off: the panel stays beside the picture, as before.</label></p>
     <p><label class="note"><input type="checkbox" id="flyOn" checked> The fly-in: a short flight down to Voltara when a cadet lands (the full one the first time, two seconds after that). It skips itself on an iPad that cannot draw it, or that asks for less motion.</label></p>
     <p><label class="note"><input type="checkbox" id="wordsOn"> Word buttons always shown. Off: the doing words, the directions and the places open with the Actions button, or when a cadet taps the typing box.</label></p>
     <p><label class="note"><input type="checkbox" id="wsideOn"> Words beside the picture (a try-out). On an iPad held sideways, the game's answers sit in the side panel, under the typing box, and the picture takes the full height. Held upright, or on a phone, nothing changes.</label></p>
@@ -950,7 +968,7 @@ const TIPS = ['Tip: tap the floor to walk there.', 'Tip: tap LOOK, then tap your
 /* [v99] with the word rows folded, a tip that names a word says where it is */
 function wordsHid() { return typeof WFOLD !== 'undefined' && !WFOLD.always && !WFOLD.shown; }
 function tipText(n) { return n === 1 && wordsHid() ? 'Tip: tap Actions. Then tap LOOK, then your ship. Or type: look ship.' : TIPS[n]; }
-function drawLog() { const last = lines[lines.length - 1], prev = lines[lines.length - 2], tip = S && S.mode === 'station' && !widget && S.tut < 3 ? `<span class="tip">${tipText(S.tut)}</span>` : ''; $('log').innerHTML = tip + (prev && prev.you ? `<span class="you">&gt; ${esc(prev.you)}</span>` : '') + (last && last.text ? (READ.open ? '' : `<span class="new">${esc(last.text)}</span>`) : last && last.you ? `<span class="you">&gt; ${esc(last.you)}</span>` : ''); const L = $('log').parentNode; if (L) L.scrollTop = L.scrollHeight; }
+function drawLog() { const last = lines[lines.length - 1], prev = lines[lines.length - 2], tip = S && S.mode === 'station' && !widget && S.tut < 3 ? `<span class="tip">${tipText(S.tut)}</span>` : ''; $('log').innerHTML = tip + (prev && prev.you ? `<span class="you">&gt; ${esc(prev.you)}</span>` : '') + (last && last.text ? (READ.open ? '' : `<span class="new">${esc(last.text)}</span>`) : last && last.you ? `<span class="you">&gt; ${esc(last.you)}</span>` : ''); const L = $('log').parentNode, nw = $('log').querySelector('.new'); if (L) { L.scrollTop = L.scrollHeight; if (nw) L.scrollTop = Math.max(0, L.scrollTop + nw.getBoundingClientRect().top - L.getBoundingClientRect().top - 6); } }      /* [125] the newest sentence from its first word (before, the strip showed its end: "month. Then make a picture graph...") */
 const MENU = { open: null, seen: {} }, FIT = { ctl: 0, key: '' };
 function menuCounts() { return { cards: S.cards.length + (S.q4 || 0), ship: S.parts.length * 100 + tasksDone() }; }
 function drawMenu() { const p = $('panels'); if (!p || !S) return; const mhere = S.mode === 'tally' || (S.mode === 'star' && !!S.sd) || (S.mode === 'chrono' && !!S.c) || (S.mode === 'xylo' && !!S.xy) || (S.mode === 'len' && !!S.ln), mb = $('m_mission'); if (MENU.open === 'mission' && !S.v && !mhere) MENU.open = null; if (MENU.open) p.dataset.open = MENU.open; else delete p.dataset.open; mb.hidden = !(S.v || mhere); { const lab = mhere || S.mode === 'planet' ? 'Mission' : 'Voltara mission'; if (mb.textContent !== lab) mb.textContent = lab; }      /* away from Voltara the button says whose mission it holds */
@@ -963,9 +981,9 @@ function deskSet() { const t = $('toy'), side = $('side'), con = document.queryS
   if (on) side.insertBefore(t, side.firstChild); else { con.insertBefore(t, con.querySelector('.log')); side.style.height = ''; t.style.marginBottom = ''; t.style.marginRight = ''; } wsidePlace(); }
 /* [v101] the words beside the picture: the strip under the picture moves into the side panel, under the typing box (or under the desk, during a task) */
 function wsidePlace() { const lg = $('log') && $('log').parentNode, side = $('side'),      /* the words strip itself: a desk can hold another .log (the market's ship's log) */
-  con = document.querySelector('.console'); if (!lg || !side || !con) return; const on = !!(WSIDE && WSIDE.on) && DESK.col;
+  con = document.querySelector('.console'); if (!lg || !side || !con) return; const on = !!(WSIDE && WSIDE.on) && DESK.col && !document.body.classList.contains('full');      /* [125] with the full picture the words are the story box */
   document.body.classList.toggle('wside', on); if (on && lg.parentNode !== side) side.insertBefore(lg, $('menu')); else if (!on && lg.parentNode !== con) con.appendChild(lg); }
-function fit() { netbarSet(); deskSet(); layoutInfo(); const c = document.querySelector('.console'); if (!c) return; if (window.innerWidth < 600 || window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches) { if (c.style.height) { c.style.height = ''; c.style.minHeight = ''; } $('side').style.height = ''; FIT.key = ''; if (DESK.on) { if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } return; }
+function fit() { netbarSet(); deskSet(); fullSet(); layoutInfo(); const c = document.querySelector('.console'); if (!c) return; if (window.innerWidth < 600 || window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches) { if (c.style.height) { c.style.height = ''; c.style.minHeight = ''; } $('side').style.height = ''; FIT.key = ''; if (DESK.on) { if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } return; }
   if (DESK.on) { const H = window.innerHeight, top = c.getBoundingClientRect().top + window.scrollY, desk = Math.round(Math.max(350, Math.min(440, H * .4))), want = Math.max(260, Math.round(H - top - desk - 28));      /* held upright: the picture above, the desk below, both a fixed size. Nothing a child does changes them. */
     $('side').style.height = desk + 'px'; if (Math.abs((parseFloat(c.style.height) || 0) - want) > 2) { c.style.minHeight = '0'; c.style.height = want + 'px'; } if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); return; }      /* a phone is too small to fit it all: it keeps the old layout */
   const key = window.innerWidth + 'x' + window.innerHeight; if (FIT.key !== key) { FIT.key = key; FIT.ctl = 0; } let ctl = 0; ['say', 'verbs', 'dirs', 'nouns', 'bag', 'menu'].forEach(id => { const e = $(id); if (e && !e.hidden) ctl += e.offsetHeight + 8; }); FIT.ctl = Math.max(FIT.ctl, ctl);
@@ -978,6 +996,15 @@ function fitTurn() { fitSoon(); clearTimeout(FIT.t1); clearTimeout(FIT.t2); FIT.
 function layoutInfo() { if (!/[?&]layout\b/.test(location.search)) return; let el = $('layoutinfo'); if (!el) { el = document.createElement('p'); el.id = 'layoutinfo'; document.body.appendChild(el); if (!FIT.li) FIT.li = setInterval(layoutInfo, 1000); }
   const W = window.innerWidth, H = window.innerHeight, vv = window.visualViewport, so = (screen.orientation && screen.orientation.type) || (window.orientation != null ? 'angle ' + window.orientation : '?'), c = document.querySelector('.console'), cb = c ? c.getBoundingClientRect() : null;
   el.textContent = `${W} x ${H}  ${matchMedia('(orientation: landscape)').matches ? 'sideways' : 'upright'}  screen ${screen.width} x ${screen.height} ${so}\n` + (vv ? `seen ${Math.round(vv.width)} x ${Math.round(vv.height)} zoom ${vv.scale.toFixed(2)}  ` : '') + `layout: ${DESK.col ? 'picture left, desk right' : DESK.on ? 'picture above, desk below' : 'phone'}` + (cb ? `  picture ${Math.round(cb.width)} x ${Math.round(cb.height)}` : '') + `  page ${document.documentElement.scrollHeight} high  v${(($('t_ver') || {}).textContent || '').replace(/\D*([\d.]+).*/, '$1')}`; }
+/* [125] the full picture: on when the desk sits beside the picture (sideways), outside a task, after the opening story, and not switched off by Teacher.
+   ☰ starts open, so a new child sees Actions; once the child closes it, it stays closed (S.menuShut, kept with the child's game). */
+const FULL = { open: undefined, was: null };
+function fullSet() { const b = document.body; if (!b) return; const on = !!(typeof FULLON !== 'undefined' && FULLON.on) && DESK.col && !b.classList.contains('task') && !!S && S.mode !== 'intro' && S.mode !== 'arrive';
+  if (FULL.open === undefined && S) FULL.open = S.menuShut ? null : 'menu';
+  b.classList.toggle('full', on); b.classList.toggle('fside', on && FULL.open === 'menu'); b.classList.toggle('fbag', on && FULL.open === 'bag');
+  const m = $('fmenu'), g = $('fbag'); if (m) m.setAttribute('aria-expanded', String(on && FULL.open === 'menu')); if (g) g.setAttribute('aria-expanded', String(on && FULL.open === 'bag'));
+  const key = on + ':' + FULL.open; if (FULL.was !== key) { const first = FULL.was === null; FULL.was = key; wsidePlace(); if (!first) setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 0); } }      /* the painted rooms lay themselves out again on a resize */
+function fullTap(k) { FULL.open = FULL.open === k ? null : k; if (k === 'menu' && !FULL.open) { S.menuShut = true; save(); } beep(620, .03); fullSet(); }
 function fitSoon() { if (FIT.t) return; FIT.t = requestAnimationFrame(() => { FIT.t = 0; try { fit(); } catch (e) {} }); }
 function drawStatus() { setTimeout(drawMenu, 0); fitSoon();
   $('status').innerHTML = (S.mode === 'tally' && S.tally ? `<span class="chip${tFound() ? ' on' : ''}">Tally Station secrets ${tFound()} of 25</span>` : `<span class="chip${secCount() ? ' on' : ''}">Secrets ${secCount()} of ${TOTAL_SECRETS}</span>`) +      /* [v118] one secret count on Tally Station: its own 25 */
@@ -1758,7 +1785,7 @@ function stageTake(t) { const sv = $('stageview'); if (!sv) return; sv.innerHTML
   if (!els.length) { sv.hidden = true; sv.dataset.title = ''; return; } els.forEach(e => sv.appendChild(e)); const h = t.querySelector('h3'); sv.dataset.title = h ? h.textContent.trim() : ''; sv.hidden = false; }
 function stageClear() { const sv = $('stageview'); if (sv) { sv.innerHTML = ''; sv.hidden = true; sv.dataset.title = ''; } }
 function closeToy() { { const pk = $('pvpick'); if (pk) pk.remove(); const cp = $('cadpick'); if (cp) { cp.remove(); document.body.classList.remove('tpicking'); } }      /* [v113] the ship part's choice in the picture goes with its desk line */
-  widget = null; document.body.classList.remove('market'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); }
+  widget = null; document.body.classList.remove('market'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); fitSoon(); }
 /* [v124.2] LOG IN FIRST. On a page that may sit beside a server, the game waits for the server's answer before anything starts: the cadet's faces,
    the story, the place's own opening. A cadet who must log in sees only the log-in until it is done; every tap on the picture is taken by a quiet
    veil, and the desk holds only the log-in. With no server (the class link) NETGATE.on is false from the start, and the game starts as before. */
@@ -2882,7 +2909,7 @@ function drawField() {        // the mini battle, staged outside the Shield Bay 
 }
 function star5(x, y, r) { cx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; cx.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } cx.closePath(); }
 function minimap() {
-  const k = Math.max(2.4, Math.min(3.6, vw * .0045)), mw = W * k, mh = H * k, X = vw - mw - 10, Y = 10; if (vw < 300) return;
+  const k = Math.max(2.4, Math.min(3.6, vw * .0045)), mw = W * k, mh = H * k, X = vw - mw - 10, Y = document.body.classList.contains('full') ? 76 : 10; if (vw < 300) return;
   cx.fillStyle = 'rgba(6,9,18,.78)'; rr(X - 5, Y - 5, mw + 10, mh + 18, 7); cx.fill();
   for (const [id, r] of Object.entries(ROOMS)) { const seen = S.seen.includes(id); if (r.secret && (!seen || (!S.poster && id === 'store'))) continue; cx.fillStyle = id === S.room ? '#ffb23e' : seen ? '#6d8fc0' : '#27344d';
     if (r.tiles) r.tiles.filter(t => S.poster || !darkDeep(t[0], t[1])).forEach(t => cx.fillRect(X + t[0] * k, Y + t[1] * k, k, k)); else cx.fillRect(X + r.x * k, Y + r.y * k, r.w * k, r.h * k); }
@@ -3634,6 +3661,7 @@ var GMQFlyin = (function () {
    [Proposal: the fly-in thread, proposals/GMQ_Voltara_Flyin_v1_2026-11-22.md, section 9] land() does everything it did before first, so the game is already on the
    meadow and saved. Then the fly-in plays on its own canvas over the picture, and fades out onto the meadow. If anything goes wrong, the meadow is already there.
    It is skipped: by a tap; on a device with no WebGL 2; when the device asks for less motion (calm); by the Teacher switch (gmq-flyin); in the game's tests. */
+var FULLON = { on: getKeep('gmq-full') !== 'off' };      /* [125] Teacher: the full picture sideways (on), or the side panel beside it as before (off) */
 const FLYON = { on: getKeep('gmq-flyin') !== 'off' }; let FLY = null, FLYSAY = null;      /* FLYSAY: the landing words, said at touchdown so the words match the picture */
 function flyStop(sayIt) { const t = FLYSAY; FLYSAY = null; if (sayIt && t && S.mode === 'planet') setTimeout(() => say(t), 0); const f = FLY; FLY = null; if (f && f.stop) { f.quiet = 1; try { f.stop(); } catch (e) {} } const c = $('flycv'); if (c) c.hidden = true; const h = $('flyhint'); if (h) h.hidden = true; }
 function flyIn() { if (!FLYON.on || calm || typeof GMQFlyin === 'undefined') return false; const c = $('flycv'); if (!c) return false; flyStop();
@@ -12511,6 +12539,8 @@ drawEvidence(); beltNow(); document.querySelectorAll('details').forEach(d => d.a
 $('ratsOn').checked = RATON.on; $('ratsOn').onchange = () => { RATON.on = $('ratsOn').checked; setKeep('gmq-rats', RATON.on ? 'on' : 'off'); RATS.due = 0; };
 $('wispOn').checked = WISPON.on; $('wispOn').onchange = () => { WISPON.on = $('wispOn').checked; setKeep('gmq-wisps', WISPON.on ? 'on' : 'off'); if (!WISPON.on) CWISP = []; };
 $('bookOn').checked = BOOKON.on; $('bookOn').onchange = () => { BOOKON.on = $('bookOn').checked; setKeep('gmq-book', BOOKON.on ? 'on' : 'off'); };
+$('fullOn').checked = FULLON.on; $('fullOn').onchange = () => { FULLON.on = $('fullOn').checked; setKeep('gmq-full', FULLON.on ? 'on' : 'off'); fit(); };
+$('fbag').onclick = () => fullTap('bag'); $('fmenu').onclick = () => fullTap('menu');
 $('flyOn').checked = FLYON.on; $('flyOn').onchange = () => { FLYON.on = $('flyOn').checked; setKeep('gmq-flyin', FLYON.on ? 'on' : 'off'); if (!FLYON.on) flyStop(true); };
 $('hazOn').checked = HAZON.on; $('hazOn').onchange = () => { HAZON.on = $('hazOn').checked; setKeep('gmq-hazards', HAZON.on ? 'on' : 'off'); };
 $('realOn').checked = REALON.on; $('realOn').onchange = () => { REALON.on = $('realOn').checked; setKeep('gmq-real', REALON.on ? 'on' : 'off'); drawStatus(); };
