@@ -9,6 +9,9 @@
 //   4. Vega (nearly empty) on an iPad holding the game Nova already brought in: refused, "belongs to another cadet", Vega starts from the server's.
 //   5. A new cadet (Pip) on the class link: the iPad's game is their first save, as before (netFirst).
 //   6. The server does not answer: the class link plays on the device, the iPad's game as it was.
+//   7. [124.4] three ways a server fails, each reaching the cadet's faces on the iPad in under 10 s: it refuses the page (another site),
+//      nothing listens on its port, or it takes the call and never answers (a hung server, or a school filter that drops it silently).
+//      The hang says "The class server did not answer. Your game is kept on this iPad."; "Play on this iPad" starts the game at once.
 // Run: node checks/server_class_link_login_test.js
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gmqcll-')), WEB = path.join(TMP, 'web'), PAGE = path.join(TMP, 'page'), DATA = path.join(TMP, 'data');
@@ -18,7 +21,11 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
 ok(!/<meta name="gmq-api"/.test(GAME), 'the game file itself carries no server address (no gmq-api meta)');
 const withMeta = html => { const i = html.indexOf('</title>') + '</title>'.length; return html.slice(0, i) + `\n<meta name="gmq-api" content="${API}">` + html.slice(i); };
 fs.cpSync(path.join(ROOT, 'engines', 'gmq-world', 'server'), WEB, { recursive: true }); fs.mkdirSync(DATA); fs.mkdirSync(PAGE);
-fs.writeFileSync(path.join(PAGE, 'index.html'), withMeta(GAME)); fs.writeFileSync(path.join(WEB, 'play.html'), GAME);      /* the server's own page, where a cadet may have logged in before */
+fs.writeFileSync(path.join(PAGE, 'index.html'), withMeta(GAME));
+const PC = PA + 61, PH = PA + 62, metaTo = (html, api) => { const i = html.indexOf('</title>') + '</title>'.length; return html.slice(0, i) + `\n<meta name="gmq-api" content="${api}">` + html.slice(i); };
+fs.writeFileSync(path.join(PAGE, 'closed.html'), metaTo(GAME, `http://127.0.0.1:${PC}/api/gmq-world-api.php`));      /* nothing listens there */
+fs.writeFileSync(path.join(PAGE, 'hang.html'), metaTo(GAME, `http://127.0.0.1:${PH}/api/gmq-world-api.php`));        /* takes the call, never answers */
+const hang = require('net').createServer(sock => { sock.on('data', () => {}); sock.on('error', () => {}); }); hang.listen(PH, '127.0.0.1'); fs.writeFileSync(path.join(WEB, 'play.html'), GAME);      /* the server's own page, where a cadet may have logged in before */
 fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' => ${JSON.stringify(DATA)}, 'allow_origin' => ${JSON.stringify(ORIGIN)}, 'ai' => ['provider' => '']];`);
 execFileSync('php', [path.join(WEB, 'tools', 'set-teacher-password.php'), 'orbit-teacher-77', DATA]);
 const client = () => { let c = ''; return async body => { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: c }, body: JSON.stringify(body) }); const sc = r.headers.get('set-cookie'); if (sc) c = sc.split(';')[0]; const j = await r.json().catch(() => ({})); j.http = r.status; return j; }; };
@@ -75,8 +82,20 @@ const client = () => { let c = ''; return async body => { const r = await fetch(
     const Q = await ipad(5, 3); await Q.p.route(API, r => r.abort()); await Q.p.goto(`${ORIGIN}/index.html`); await Q.p.waitForTimeout(1500);
     const q = await Q.p.evaluate(() => ({ gate: NETGATE.on, on: NET.on, tasks: tasksDone(), cards: S.cards.length, w: widget && widget.kind }));
     ok(!q.gate && !q.on && q.tasks === 5 && q.cards === 3 && q.w !== 'login', 'no server: the class link plays on the device, with the iPad\'s game', q);
+    // ---- 7. [124.4] the server refuses, a closed port, a hang: the cadet's faces on the iPad in under 10 s
+    const fresh = async (url, cb) => { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true }); const p = await ctx.newPage();
+      await p.addInitScript(() => { window.GMQ_NO_PV = true; window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-flyin', 'gmq-rats'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+      const t0 = Date.now(); await p.goto(url); if (cb) await cb(p);
+      const got = await p.waitForFunction(() => !NETGATE.on && document.getElementById('cadpick'), null, { timeout: 15000 }).then(() => true, () => false);
+      const r = await p.evaluate(() => ({ gate: NETGATE.on, on: NET.on, w: widget && widget.kind, said: lines.map(l => l.text || '').join(' | ') })); r.s = (Date.now() - t0) / 1000; r.got = got; await ctx.close(); return r; };
+    const refused = await fresh(`http://127.0.0.1:${PA}/index.html`);      /* another site than allow_origin: the server's answer is refused */
+    ok(refused.got && refused.s < 10 && !refused.on, 'the server refuses the page: the cadet\'s faces on the iPad, quickly', refused);
+    const closed = await fresh(`${ORIGIN}/closed.html`); ok(closed.got && closed.s < 10 && !closed.on, 'nothing listens on the server\'s port: the faces on the iPad, quickly', closed);
+    const hung = await fresh(`${ORIGIN}/hang.html`); ok(hung.got && hung.s < 10 && !hung.on && /The class server did not answer\. Your game is kept on this iPad\./.test(hung.said), 'a server that never answers: the faces on the iPad in under 10 s, with one quiet line', hung);
+    const chose = await fresh(`${ORIGIN}/hang.html`, async p => { await p.waitForSelector('#nwplay', { state: 'visible', timeout: 7000 }); await p.click('#nwplay'); });
+    ok(chose.got && chose.s < 7.5 && !chose.on, '"Play on this iPad" starts the game at once', chose);
     ok(!errs.length, 'no page errors', errs.slice(0, 4));
   } catch (e) { bad.push('the test stopped: ' + e.message.split('\n')[0] + ' at ' + ((e.stack || '').match(/server_class_link_login_test.js:\d+/g) || []).join(' ')); }
-  await b.close(); sa.kill(); sb.kill(); fs.rmSync(TMP, { recursive: true, force: true });
+  await b.close(); sa.kill(); sb.kill(); hang.close(); fs.rmSync(TMP, { recursive: true, force: true });
   for (const t of bad) console.log('  PROBLEM', t); console.log(bad.length ? 'RESULT: FAIL' : 'RESULT: PASS'); process.exit(bad.length ? 1 : 0);
 })();

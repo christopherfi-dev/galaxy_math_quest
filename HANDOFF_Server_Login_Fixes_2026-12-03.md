@@ -160,3 +160,13 @@ The game file is now **124.1** (`prototypes/kis_station_sketch.html`). The code 
   - PASS: `server_login_first_test.js` (now with step 9), `server_class_link_login_test.js`, `battle_way_test.js`, `battle_wired_test.js`, `battle_count_wired_test.js`, `practice_from_start_test.js`, `battle_live_server_test.js`, `friendly_live_server_test.js`, every other `server_*` check (wiring, wiring_cross_site, cross_site, first_save, game, class, desk, review, live, live_piece, cards, cards_page, catalogue, battle_check, battle_count_check, php_check, shipnames_check), `world_online_test.js`, `start_and_reset_test.js`, `one_screen_test.js`, `station_playthrough_test.js`, `class_update_test.js`, `tally_update_test.js`, `tally_test.js`.
   - FAIL, not from this work: `server_zip_test.js` (the zip is stale: the main thread rebuilds it).
   - Not run on 124.3: the other Tally checks (they passed on 124.2's first build; 124.3 changed only the log-in and save code, which the checks above cover), `server_grade_measure.js` (a measure; it fails without these changes too).
+
+### 124.4 (3 December): a time limit on finding the server
+- **Fault (found by the main thread):** a server that takes the call and never answers (a hung server, or a school filter that drops it silently) left the class link on "Getting your game ready…" for ever, and "Try again" reloaded into the same wait. Every child would be locked out.
+- **Built:**
+  - The first `load` call gives up after 8 seconds. The game then starts on the iPad, as with no server, with one quiet line: "The class server did not answer. Your game is kept on this iPad." [Proposal]
+  - After 4 seconds the waiting box shows two buttons: **Play on this iPad** (the game starts at once) and **Try again** (reloads).
+  - A later log-in, once the server answers, still brings the iPad's game in (`netFirst`, `netKeepIpad`).
+  - Not timed out: the log-in itself (`join`) and saves. A slow save is tried again, as before.
+- **Checked** (`server_class_link_login_test.js` step 7): the server refuses the page (another site), a closed port, and a server that never answers: each reaches the cadet's faces in under 10 s. "Play on this iPad" starts the game at once. On 124.3 the hang case stays on "Getting your game ready…" (the test catches it).
+

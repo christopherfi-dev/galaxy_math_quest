@@ -416,3 +416,4 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - FAIL, not from 124.2: `server_zip_test.js` (the test-folder zip is stale; the main thread rebuilds it), `server_grade_measure.js` (a measure; "rivals: 0" also fails without the 0.4.2 change).
   - Not tested: a real iPad or Safari on iOS (Safari's own turning cannot be made here).
 - **Version 124.3 (3 December, the log-in fixes builder):** `server_login_first_test.js` step 9 (saves sent together on a slow network) is new. The checks run on 124.3 are listed in `HANDOFF_Server_Login_Fixes_2026-12-03.md` §7 (124.3): all pass except `server_zip_test.js` (the zip is stale).
+- **Version 124.4 (3 December, the log-in fixes builder):** `server_class_link_login_test.js` step 7 is new: a server that refuses the page, a closed port, and a server that never answers (a `net` server in the test), each reaching the cadet's faces in under 10 s; "Play on this iPad". It fails on 124.3 (the hang).
