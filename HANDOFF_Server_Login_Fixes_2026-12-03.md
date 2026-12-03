@@ -186,3 +186,19 @@ Each one was checked in the browser on 124.4 first (`checks/false_endings_test.j
   - Looking at a thing still never does the looking under (checked: the chair, the rock, the small world's hiding spot).
 - **Not in 124.5** (they wait for Marc): the side lines of section 3 (Tally's birthday hunt, the small worlds' clue lines, the market question of section 5/6).
 
+### Version 125 (3 December): the full picture with a menu button [Source: Marc, 28 November; 3 December, "I agree with your yes"; the pictures in `proposals/pictures_menu_2026-12-03/`]
+- **Sideways, outside a task** (`body.full`, set in `fullSet()` from `fit()`):
+  - The picture fills the screen. The side panel leaves.
+  - **☰ Menu** and **🎒 Bag**, see-through, in the top right corner of the picture.
+  - ☰ opens the real side panel (the typing box, Actions, the Bag, More, the More panels) as a see-through box on the right, only as tall as what it holds. ☰ again closes it.
+  - 🎒 opens the same panel with the Bag row alone, only as wide as it needs. 🎒 again closes it. (The Bag row keeps Marc's fold of 21 November: things from this place first, then "+ N more". The mock-up picture showed the wrench directly; the real game folds it on Tally Station.)
+  - **☰ starts open** at the start of the game, so a new child sees Actions. Once the child closes it, it stays closed, also after a reload (`S.menuShut`, kept with the child's game).
+  - **The story box:** the words strip sits over the bottom of the picture, see-through, and shows the newest sentence whole from its first word (up to 45% of the picture, then it scrolls). It lets taps through to the floor. With ☰ open it stops left of the panel.
+  - The station's map moves down, under the buttons.
+- **During a task:** no change. The desk is beside the task's picture, as before.
+- **Upright and on a phone:** today's layout. The strip now shows the newest sentence from its first word in every layout (`drawLog` scrolled to the end before, which is why the strip began mid-sentence: "month. Then make a picture graph...").
+- **Turning** with ☰ open: upright gives today's upright layout; back sideways, ☰ as it was.
+- **Teacher switch:** "Sideways, the full picture" in the Teacher box (`gmq-full`; off = the side panel beside the picture, as before).
+- **Checked** (`checks/full_picture_test.js`): each of the above, with pictures. Not checked on a real iPad.
+- **To check with children** (from the pictures README): do they find their Bag and their Cards without help?
+
