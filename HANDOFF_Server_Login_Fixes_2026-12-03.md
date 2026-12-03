@@ -100,7 +100,7 @@ The game file is now **124.1** (`prototypes/kis_station_sketch.html`). The code 
 
 ---
 
-## 6. What the builder did (124.2, 3 December)
+## 7. What the builder did (124.2, 3 December)
 
 ### Job 1: log in first. Done.
 - **The gate** (`NETGATE`, beside `NET`). On a page that may have a server (the same test `netStart` uses), the game waits for the server's answer before anything starts.
