@@ -17,9 +17,10 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     // the zip carries copies of other threads' files; an old copy would be uploaded without anyone knowing
     const inZip = f => execFileSync('unzip', ['-p', ZIP, f], { maxBuffer: 512 * 1024 * 1024 }).toString('latin1');
     const piece = execFileSync('sh', [path.join(ROOT, 'engines', 'gmq-world', 'battle_piece.sh'), path.join(ROOT, 'docs', 'battle', 'own.html')], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1');
-    const fresh = [['gmq-test/play.html', fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'latin1'), 'the class link (docs/index.html)'], ['gmq-test/api/cards.json', fs.readFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), 'latin1'), 'the card list (docs/battle/cards.json)'],
+    const fresh = [['gmq-test/play.html', fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'latin1').replace(/\n?<meta name="gmq-api"[^>]*>/, ''), 'the class link (docs/index.html, without its gmq-api line: the zip never carries Marc\'s address)'], ['gmq-test/api/cards.json', fs.readFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), 'latin1'), 'the card list (docs/battle/cards.json)'],
       ['gmq-test/battle-piece.js', piece, 'the battle piece (docs/battle/own.html)'], ['gmq-test/api/gmq-world-api.php', fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', 'api', 'gmq-world-api.php'), 'latin1'), 'the server']]
       .concat(['api/gmq-world-cards.php', 'api/gmq-world-cardlist.php', 'api/gmq-world-shipnames.php', 'api/shipnames.json', 'api/gmq-world-count.php', 'api/gmq-world-live.php', 'teacher.html', 'cards-test.html'].map(f => ['gmq-test/' + f, fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', f), 'latin1'), 'the server file ' + f]));
+    ok(!/<meta name="gmq-api"/.test(inZip('gmq-test/play.html')), 'the zip\'s play.html carries no gmq-api line (no server address)');
     for (const [f, want, what] of fresh) ok(inZip(f) === want, `the zip carries the newest copy of ${what}: if not, run sh engines/gmq-world/build_test_folder.sh`);
     const all = execFileSync('unzip', ['-p', ZIP, '-x', 'gmq-test/rooms/*'], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1'); ok(!/sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE/.test(all), 'no key of any kind is in the zip');
     // step 2
