@@ -1464,3 +1464,10 @@ These are Marc's words, tidied. They are not on the form above.
     - Firefly and Tiled: not now.
     - ChatGPT's classroom question ("What were you curious about when you stopped?") is offered to Marc.
   - Waiting on Marc: yes to (1) and (2).
+- **124.3 on the preview (3 December, the main thread).** The log-in fixes:
+  - Log in first: nothing starts and nothing can be tapped before the log-in.
+  - The sideways fault: the game never had Safari's viewport line, so the iPad drew a 980 px page and kept its upright layout after a turn. Upright, the game now looks about a fifth bigger, and a phone gets the phone layout.
+  - Marc's choice A: the iPad's game comes along at the first log-in on the class link. It needs server 0.4.2 for cadets who already logged in, his address on the class link, and his `allow_origin` line.
+  - Two faults found in review and fixed: the ship-name picker covered "Your Commander changed your game.", and two saves sent at once on a slow network showed that note wrongly.
+  - All 40 checks pass. Not tested: Safari on a real iPad.
+  - The ☰ pictures are in `proposals/pictures_menu_2026-12-03/`, for his decision.

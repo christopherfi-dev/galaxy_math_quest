@@ -25,7 +25,7 @@
 | What | Version | Notes |
 |---|---|---|
 | **Class link** (`docs/index.html`) | **123.2** | Pushed 2 December on Marc's "Push to the class the latest update". Live and checked. |
-| **Preview** (`docs/next/index.html`) | **124.1** | Waits on Marc's "push". |
+| **Preview** (`docs/next/index.html`) | **124.3** | 3 December: the log-in fixes (log in first; the viewport line; choice A, without his address). Waits on Marc's "push". |
 | **Marc's server** (`/gmq-test/` on his site) | **120.1**, server 0.4.1 | Marc installed it himself on 2 December ("it worked... the website works"). |
 
 **What is new since 120.1:**
