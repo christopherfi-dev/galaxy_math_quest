@@ -1,5 +1,6 @@
 <meta charset="utf-8">      <!-- [v111] the game names its own alphabet: a server that does not (Marc's, 29 November) showed ▾ and ⌫ as garbled letters -->
 <title>KIS Station Sketch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">      <!-- [v124.2] the page is as wide as the screen. Without this line Safari on an iPad drew a 980-px page and shrank it, and re-scaled it at every turn (Marc's sideways photo, 3 December) -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Chakra+Petch:wght@500;700&family=Patrick+Hand&display=swap">
 <style>
@@ -61,10 +62,10 @@ body.sidecol #pad.mini { width: auto !important; }
 #panels > .chips { gap: 6px; } #panels > .chips .chip { font-size: .9rem; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 @media (orientation: landscape) and (min-width: 900px) {
   body .wrap { max-width: 1500px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 31vw, 400px); column-gap: 14px; row-gap: 8px; align-items: start; padding-block: 8px 8px; }
-  body .wrap > #netbar, body .wrap > #toold { grid-column: 1 / -1; }
-  body .wrap > .console { height: calc(100vh - 34px); height: calc(100dvh - 34px); min-height: 300px; }
-  body #side { max-height: calc(100vh - 34px); max-height: calc(100dvh - 34px); overflow-y: auto; padding: 2px 4px 2px 2px; }
-  body.desk #side { height: calc(100vh - 34px); height: calc(100dvh - 34px); }
+  body .wrap > #netbar, body .wrap > #toold { grid-column: 1 / -1; } body .wrap > .console { grid-column: 1; } body .wrap > #side { grid-column: 2; }      /* [v124.2] each in its own column, whatever else the page holds */
+  body .wrap > .console { height: calc(100vh - 34px - var(--netbar, 0px)); height: calc(100dvh - 34px - var(--netbar, 0px)); min-height: 300px; }      /* [v124.2] --netbar: the "Flying as" bar, when it shows (set in fit()) */
+  body #side { max-height: calc(100vh - 34px - var(--netbar, 0px)); max-height: calc(100dvh - 34px - var(--netbar, 0px)); overflow-y: auto; padding: 2px 4px 2px 2px; }
+  body.desk #side { height: calc(100vh - 34px - var(--netbar, 0px)); height: calc(100dvh - 34px - var(--netbar, 0px)); }
   /* a task on the desk beside the picture is as narrow as a phone, so it gets the phone's rules: picture above the words */
   body.desk #side .toy { padding: 10px 12px; }
   body.desk #side .toy .picrow { flex-direction: column; align-items: stretch; gap: 6px; } body.desk #side .toy .picrow .pic { width: 100%; }
@@ -444,6 +445,11 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .tj6n { width: 5em !important; display: flex; align-items: center; gap: 5px; } #tjob .tj6n svg { flex: none; } #tjob .tj6m { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; } #tjob .tjscreen-in > svg { flex: 1 1 auto; min-height: 0; }
 #tjob .tjscreen-in { background: #0b2233; color: #bfe6ff; box-shadow: inset 0 0 30px rgba(120,200,255,.35), 0 0 0 4px #33476a; } #tjob .tj6bar { height: 8px; background: #13293a; border-radius: 4px; margin: 4px 8px; } #tjob .tj6bar i { display: block; height: 100%; background: #9fdcff; border-radius: 4px; } #tjob.tjtrip { animation: tjTrip .9s steps(2) 1; } @keyframes tjTrip { 0%, 100% { filter: none; } 50% { filter: brightness(.35); } } @media (prefers-reduced-motion: reduce) { #tjob.tjtrip { animation: none; } }
 @media (max-width: 600px) { #tjob .tjtwo:not(.tjkeep) { flex-direction: column; } #tjob .tjkeep { gap: 6px; } #tjob .tjkeep .tjbook, #tjob .tjkeep .tjsheet { padding: 6px; } #tjob .tjkeep .tjline { font-size: .85rem; } #tjob .tjkeep .tjrow > span { width: 2.2em; font-size: .95rem; } #tjob .tjkeep .tjminus { min-width: 34px; min-height: 30px; } #tjob .tjkeep .tjhint { font-size: .72rem; line-height: 1.1; } #tjob .tjwiden { min-width: 720px; min-height: 420px; flex: none; } #tjob:has(.tjwiden) { justify-content: flex-start; align-items: flex-start; }      /* a phone's picture is short: these charts keep readable labels and the picture scrolls */ #tjob .tjpage h3 { font-size: 1.15rem; } #tjob .tjpage .tjsub { font-size: .9rem; } #tjob .tjpage { padding: 8px 10px; } #tjob .tj6n { width: 4em !important; font-size: .9rem !important; } #tjob .tj7p { padding: 3px 6px; min-height: 36px; font-size: .85rem; } #tjob .tj7heap .tj7p { width: calc(50% - 2px); } #tjob .tj7p small { font-size: .68rem; } #tjob .tj7bins { grid-template-columns: 1fr 1fr; gap: 5px; } #tjob .tj7bin { min-height: 64px; padding: 4px; } #tjob .tj7bin h5 { font-size: .85rem; } #tjob .tj7heap { gap: 4px; } #tjob .tjkeep h4 { font-size: .95rem; } #tjob .tjkeep .tjkey { font-size: .9rem; } #tjob .tjrow { min-height: 30px; } #tjob .tjline { font-size: .95rem; } #tjob h4 { font-size: 1.05rem; } #tjob .tj9row { gap: 4px 6px; padding: 4px 0; flex-wrap: wrap; } #tjob .tj9row .tj9nm { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; } #tjob .tj9row .tj9nm b { font-size: 1rem; } #tjob .tj9grp { font-size: .78rem; padding: 0 6px; } #tjob .tj9row .tj9date { padding: 2px 6px; } #tjob .tj9date small { font-size: .7rem; } #tjob .tj9date b { font-size: 1.05rem; } #tjob .tj9row em { font-size: .85rem; } #tjob .tj9list .tjline { font-size: .95rem; } #tjob .tj9list .tjline .tj9grp { font-size: .7rem; white-space: normal; padding: 0 5px; } #tjob .tj9lead, #tjob .tj9crew { font-size: .85rem; } #tjob .tj9crew { padding: 4px 6px; } #tjob .tj9cal i { width: 30px; font-size: .85rem; } #tjob .tj9cal i small { font-size: .5rem; } #tjob .tj9cals > span { width: auto; font-size: .8rem; } #tjob .tj9cap { font-size: .9rem; } }
+/* [v124.2] LOG IN FIRST [Marc, 3 December: "if they click the cadet's face before doing the information it starts progressing to the next screen"].
+   On a page beside a server, until the cadet is logged in: a quiet veil over the picture takes every tap, and the desk holds only the log-in. */
+#layoutinfo { position: fixed; right: 4px; bottom: 4px; z-index: 2147483000; margin: 0; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,.75); color: #ffe08a; font: 12px/1.3 ui-monospace, Menlo, monospace; pointer-events: none; white-space: pre; }
+#netveil { display: none; position: absolute; inset: 0; z-index: 2147482000; background: rgba(6, 10, 20, .55); cursor: default; touch-action: none; }
+body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visibility: hidden !important; pointer-events: none !important; }      /* hidden, but still taking their room: on a phone the picture keeps its size, so the log-in's Start button is not pushed under the number pad */ body.netwait .console > .log { visibility: hidden; }
 #cadpick h2, #tallyview .tpick h2 { margin: 0; font: 700 1.35rem var(--display); color: #e8eef8; }
 #cadpick .tpgrid, #tallyview .tpgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; flex: 1 1 auto; min-height: 0; }
 #cadpick .tpgrid button, #tallyview .tpgrid button { background: #1c2c46; border: 3px solid #33476a; border-radius: 14px; padding: 4px; min-height: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -467,6 +473,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
       <div class="hud">
         <h1 class="place" id="place">Arrival Dock</h1>
       </div>
+      <div id="netveil" aria-hidden="true"></div>
       <div id="card" hidden role="dialog" aria-live="polite" aria-label="Read this, then tap OK"><div id="cardbox"><div id="cardtext"></div><div id="cardrow"><button class="btn" type="button" id="cardok" disabled><span id="cardfill"></span><b id="cardlab">Read…</b></button></div></div></div>
     </div>
     <section id="toy" class="toy" hidden></section>
@@ -486,7 +493,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.1</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.2</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -958,11 +965,19 @@ function deskSet() { const t = $('toy'), side = $('side'), con = document.queryS
 function wsidePlace() { const lg = $('log') && $('log').parentNode, side = $('side'),      /* the words strip itself: a desk can hold another .log (the market's ship's log) */
   con = document.querySelector('.console'); if (!lg || !side || !con) return; const on = !!(WSIDE && WSIDE.on) && DESK.col;
   document.body.classList.toggle('wside', on); if (on && lg.parentNode !== side) side.insertBefore(lg, $('menu')); else if (!on && lg.parentNode !== con) con.appendChild(lg); }
-function fit() { deskSet(); const c = document.querySelector('.console'); if (!c) return; if (window.innerWidth < 600 || window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches) { if (c.style.height) { c.style.height = ''; c.style.minHeight = ''; } $('side').style.height = ''; FIT.key = ''; if (DESK.on) { if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } return; }
+function fit() { netbarSet(); deskSet(); layoutInfo(); const c = document.querySelector('.console'); if (!c) return; if (window.innerWidth < 600 || window.matchMedia('(orientation: landscape) and (min-width: 900px)').matches) { if (c.style.height) { c.style.height = ''; c.style.minHeight = ''; } $('side').style.height = ''; FIT.key = ''; if (DESK.on) { if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } return; }
   if (DESK.on) { const H = window.innerHeight, top = c.getBoundingClientRect().top + window.scrollY, desk = Math.round(Math.max(350, Math.min(440, H * .4))), want = Math.max(260, Math.round(H - top - desk - 28));      /* held upright: the picture above, the desk below, both a fixed size. Nothing a child does changes them. */
     $('side').style.height = desk + 'px'; if (Math.abs((parseFloat(c.style.height) || 0) - want) > 2) { c.style.minHeight = '0'; c.style.height = want + 'px'; } if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); return; }      /* a phone is too small to fit it all: it keeps the old layout */
   const key = window.innerWidth + 'x' + window.innerHeight; if (FIT.key !== key) { FIT.key = key; FIT.ctl = 0; } let ctl = 0; ['say', 'verbs', 'dirs', 'nouns', 'bag', 'menu'].forEach(id => { const e = $(id); if (e && !e.hidden) ctl += e.offsetHeight + 8; }); FIT.ctl = Math.max(FIT.ctl, ctl);
   const top = c.getBoundingClientRect().top + window.scrollY, room = Math.max(300, Math.min(window.innerHeight * .82, window.innerHeight - top - FIT.ctl - 26)), want = Math.round(widget ? Math.max(room, Math.min(window.innerHeight * .82, window.innerWidth * 1.5)) : room);      /* a task needs the room it had before; the word rows are not used while one is open */ if (Math.abs((parseFloat(c.style.height) || 0) - want) > 2) { c.style.minHeight = '0'; c.style.height = want + 'px'; if (!$('pad').hidden) padPlace(); if (!$('kb').hidden) kbPlace(); } }      /* the number pad and the small keys follow, or they would sit on top of what just moved */
+/* [v124.2] the "Flying as" bar takes its own height off the sideways picture and desk; without it the page was 50 px taller than the screen */
+function netbarSet() { const nb = $('netbar'), c = document.querySelector('.console'); let h = 0; if (nb && !nb.hidden && c) h = Math.max(0, c.getBoundingClientRect().top - nb.getBoundingClientRect().top);      /* the bar, its margin and the gap under it */ const v = Math.round(h) + 'px'; if (document.documentElement.style.getPropertyValue('--netbar') !== v) document.documentElement.style.setProperty('--netbar', v); }
+/* [v124.2] after a turn, Safari can give the new sizes late. The layout runs at once, on the next frame, and twice more once Safari has settled */
+function fitTurn() { fitSoon(); clearTimeout(FIT.t1); clearTimeout(FIT.t2); FIT.t1 = setTimeout(() => { try { fit(); } catch (e) {} }, 300); FIT.t2 = setTimeout(() => { try { fit(); size(); } catch (e) {} }, 900); }
+/* [v124.2] ?layout on the address: a small readout in a corner, so a photo of a wrong layout carries its numbers */
+function layoutInfo() { if (!/[?&]layout\b/.test(location.search)) return; let el = $('layoutinfo'); if (!el) { el = document.createElement('p'); el.id = 'layoutinfo'; document.body.appendChild(el); if (!FIT.li) FIT.li = setInterval(layoutInfo, 1000); }
+  const W = window.innerWidth, H = window.innerHeight, vv = window.visualViewport, so = (screen.orientation && screen.orientation.type) || (window.orientation != null ? 'angle ' + window.orientation : '?'), c = document.querySelector('.console'), cb = c ? c.getBoundingClientRect() : null;
+  el.textContent = `${W} x ${H}  ${matchMedia('(orientation: landscape)').matches ? 'sideways' : 'upright'}  screen ${screen.width} x ${screen.height} ${so}\n` + (vv ? `seen ${Math.round(vv.width)} x ${Math.round(vv.height)} zoom ${vv.scale.toFixed(2)}  ` : '') + `layout: ${DESK.col ? 'picture left, desk right' : DESK.on ? 'picture above, desk below' : 'phone'}` + (cb ? `  picture ${Math.round(cb.width)} x ${Math.round(cb.height)}` : '') + `  page ${document.documentElement.scrollHeight} high  v${(($('t_ver') || {}).textContent || '').replace(/\D*([\d.]+).*/, '$1')}`; }
 function fitSoon() { if (FIT.t) return; FIT.t = requestAnimationFrame(() => { FIT.t = 0; try { fit(); } catch (e) {} }); }
 function drawStatus() { setTimeout(drawMenu, 0); fitSoon();
   $('status').innerHTML = (S.mode === 'tally' && S.tally ? `<span class="chip${tFound() ? ' on' : ''}">Tally Station secrets ${tFound()} of 25</span>` : `<span class="chip${secCount() ? ' on' : ''}">Secrets ${secCount()} of ${TOTAL_SECRETS}</span>`) +      /* [v118] one secret count on Tally Station: its own 25 */
@@ -1169,7 +1184,7 @@ const strayed = () => { if (FOCUS) FOCUS.moved = true; };
 const focusOf = key => FOCUS && FOCUS.k === key && !FOCUS.moved ? FOCUS.id : null, VAGUE = ['it', 'that', 'this', 'them', 'him', 'her', 'on', 'with', 'here'];
 function nearObj() { const c = Object.keys(OBJ).filter(i => OBJ[i].room === S.room && objOn(OBJ[i]) && (OBJ[i].tiles || []).some(t => Math.hypot(t[0] - P.x, t[1] - P.y) < 1.7)); return c.length === 1 ? c[0] : null; }
 function askWhat(out, draft, text) { $('cmd').value = draft; mark(); out(text + ' Tap a thing.'); }
-function act(raw) { CHIPN = '';
+function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
   if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
   if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust)$/.test(text)) return readNudge();
@@ -1707,6 +1722,26 @@ function stageTake(t) { const sv = $('stageview'); if (!sv) return; sv.innerHTML
 function stageClear() { const sv = $('stageview'); if (sv) { sv.innerHTML = ''; sv.hidden = true; sv.dataset.title = ''; } }
 function closeToy() { { const pk = $('pvpick'); if (pk) pk.remove(); const cp = $('cadpick'); if (cp) { cp.remove(); document.body.classList.remove('tpicking'); } }      /* [v113] the ship part's choice in the picture goes with its desk line */
   widget = null; document.body.classList.remove('market'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); }
+/* [v124.2] LOG IN FIRST. On a page that may sit beside a server, the game waits for the server's answer before anything starts: the cadet's faces,
+   the story, the place's own opening. A cadet who must log in sees only the log-in until it is done; every tap on the picture is taken by a quiet
+   veil, and the desk holds only the log-in. With no server (the class link) NETGATE.on is false from the start, and the game starts as before. */
+const NETGATE = { on: /^https?:$/.test(location.protocol) && (!!document.querySelector('meta[name="gmq-api"]') || /play\.html$/.test(location.pathname)), after: [], tm: 0 };
+if (NETGATE.on) document.body.classList.add('netwait');
+function netWhenIn(f) { if (NETGATE.on) NETGATE.after.push(f); else f(); }      /* run now, or once the cadet is in */
+function netShut() { NETGATE.on = true; document.body.classList.add('netwait'); }
+function netOpen() { clearTimeout(NETGATE.tm); if (!NETGATE.on) return; NETGATE.on = false; document.body.classList.remove('netwait'); if (widget && widget.kind === 'netwait') closeToy();
+  NETGATE.after.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); try { drawWords(); fitSoon(); } catch (e) {} }
+function netWaitShow() { if (widget) return; widget = { kind: 'netwait' };
+  toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Getting your game ready…</h3><p class="q" id="nwq">Looking for your class.</p><div class="field" id="nwf" hidden><button class="btn" type="button" id="nwtry">Try again</button></div>`);
+  NETGATE.tm = setTimeout(() => { if (!widget || widget.kind !== 'netwait') return; $('nwq').textContent = 'This is taking a long time. Check the Wi-Fi, then try again.'; $('nwf').hidden = false; $('nwtry').onclick = () => location.reload(); }, 15000); }
+/* [v124.2, Proposal; NOT WIRED until Marc answers (log-in fixes handoff, job 3)] a cadet who already logged in once has a nearly empty game on the server.
+   If that cadet logs in on an iPad that holds more, today the iPad's game is kept only as a copy for the Desk, and the child sees the empty game.
+   This says when the iPad's game should be kept instead: the server's game has no cards and no tasks done, and the iPad's has some. To wire it, in
+   netFirst: if (netKeepIpad(r, g)) save g with rev: r.rev (as the first branch does); if the server answers "claimed" (the game is another cadet's), take the server's game, as now. */
+function netKeepIpad(r, g) { const cards = x => ((x && x.cards) || []).length, tasks = x => Object.keys((x && x.done) || {}).length;
+  if (!r || r.first || !g || typeof g !== 'object') return false; const st = r.state || null;
+  if (st && (cards(st) > 0 || tasks(st) > 0)) return false;       /* the server's game has something: it wins, as now */
+  return cards(g) > 0 || tasks(g) > 0; }
 /* THE WORLD SERVER (only when the page sits beside one). [Proposal: engines/gmq-world/server]
    With no server, as on the sketch's own link, nothing here runs and the game is kept on the device as before.
    With a server: a cadet logs in, and their game follows them to any device. The teacher's codes are checked by the server.
@@ -1748,9 +1783,9 @@ async function netCall(body) { try { const h = { 'Content-Type': 'application/js
     j.http = r.status; if (j.status === undefined) j.status = r.status;      /* the server's own status ('refused', 'waiting', 'ok') is kept: it was written over by 200, so a ship name the server refused read as taken */
     try { if (j.session) localStorage.setItem('gmq-net-session', j.session); if (r.status === 401 || body.action === 'logout') localStorage.removeItem('gmq-net-session'); } catch (e) {}
     return j; } catch (e) { return null; } }
-async function netStart() { if (!/^https?:$/.test(location.protocol)) return; const meta = document.querySelector('meta[name="gmq-api"]'); if (!meta && !/play\.html$/.test(location.pathname)) return;        /* the sketch's own link never looks for a server */
+async function netStart() { if (!/^https?:$/.test(location.protocol)) return netOpen(); const meta = document.querySelector('meta[name="gmq-api"]'); if (!meta && !/play\.html$/.test(location.pathname)) return netOpen();        /* the sketch's own link never looks for a server */
   NET.api = (meta && meta.content) || 'api/gmq-world-api.php';
-  const r = await netCall({ action: 'load' }); if (!r || (r.status !== 401 && !r.ok)) return;                 /* no server here: play on this device only */
+  netWaitShow(); const r = await netCall({ action: 'load' }); if (!r || (r.status !== 401 && !r.ok)) return netOpen();                 /* no server here: play on this device only */
   NET.found = true; document.body.classList.add('online'); if (/[?&]teacher\b/.test(location.search)) document.body.classList.add('teacher'); if (r.status === 401) return netLogin(); netAdopt(r); }
 function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); mine = sessionStorage.getItem(NETKEY) === r.name && (had < 0 || had >= (r.rev || 0)); } catch (e) {}      /* [server 0.3] keep this device's game only if it is at least as new as the server's */
   if (!mine) {                                                   /* this device may hold another cadet's game, or none. Take the server's, then start the page again with it. */
@@ -1759,6 +1794,11 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
+/* [v124.2] once netAdopt has the cadet in (and their game is not open on another iPad), the game starts. A wrapper, so the server patch's own text
+   (engines/gmq-world/wiring/net_v03.js, change 4) stays exactly as it made it. */
+{ const adopt = netAdopt; netAdopt = function (r) { let note = ''; try { note = sessionStorage.getItem('gmq-net-note') || ''; } catch (e) {} const was = NETGATE.on, x = adopt(r);
+  if (NET.on && !NET.moved) { netOpen(); if (was && note && !lines.some(l => l.text === note)) say(note); }      /* the server's note ("Your Commander changed your game.") is said after the game's own first lines, which clear the strip */
+  return x; }; }
 function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return; await new Promise(go => { const tm = setInterval(() => { if (!READ.open) { clearInterval(tm); go(); } }, 400); }); if (!NET.on || NET.moved) return;      /* the reading card first ("Your Commander changed your game."): a panel would close it (found by the server day-1 thread) */
          /* [v112] after a log in: a live battle still going, where to battle, a ship name. Called before the wiring's own lines, so they stay as the patch made them */
     try { await liveResume(); } catch (e) {}
@@ -1766,7 +1806,7 @@ function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return;
     if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
 function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) { say(`The name ${nm} is painted on your hull.`); if (widget && widget.kind === 'shippick') { const th = SHIPPICK.then; closeToy(); if (th) th(''); } } }      /* [v112] a name from the server closes an open picker (found by server_wiring_test) */
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
-function netLogin(msg) { widget = { kind: 'login' };
+function netLogin(msg) { netShut(); clearTimeout(NETGATE.tm); widget = { kind: 'login' };
   toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Who is flying today?</h3><p class="q">Log in, and your own game comes with you.</p>
     <div class="field codes"><label class="code"><span class="note">class code</span><input id="lc" maxlength="8" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label class="code"><span class="note">your first name</span><input id="ln" maxlength="16" autocomplete="off" spellcheck="false"></label>
     <label class="code"><span class="note">secret number, 4 digits</span><input id="lp" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn" type="button" id="try">Start</button></div>
@@ -8337,7 +8377,7 @@ function tIntro() { const t = TS(); t.told = 1; save();
 /* [v114; Marc, 30 November: "every child picks once, on day one, before the KIS station"] The cadet picker fills the picture area, anywhere in the
    game: at the start (before the story), once for a saved game with no cadet, and from My ship ("Change my cadet"). The cadet is S.cadet. */
 const myCadet = () => S.cadet || (S.tally && S.tally.cadet) || 1;
-function tPick(first, after) { const st = document.querySelector('.stage'); let p = $('cadpick'); if (p) p.remove(); p = document.createElement('div'); p.id = 'cadpick'; p.className = 'tpick'; st.appendChild(p);
+function tPick(first, after) { if (NETGATE.on) return netWhenIn(() => tPick(first, after)); const st = document.querySelector('.stage'); let p = $('cadpick'); if (p) p.remove(); p = document.createElement('div'); p.id = 'cadpick'; p.className = 'tpick'; st.appendChild(p);
   TALLY.webp = TWEBP.ok;
   p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${S.cadet === n ? ' class="on"' : ''}><img alt="" src="${TALLY_IMG}cadet_${n}_front.${TALLY.webp ? 'webp' : 'png'}"></button>`).join('')}</div>`;
   widget = { kind: 'tpick' }; lines = [{ text: 'Pick your cadet.' }]; try { drawLog(); } catch (e) {} document.body.classList.add('tpicking');      /* the strip says only this; the place's name hides (it ran into the title on a phone) */
@@ -12318,6 +12358,7 @@ function thingAt(tx, ty) { for (const id in OBJ) { const o = OBJ[id]; if (objOn(
 function tileOf(e) { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / ts + cam.x), Math.floor((e.clientY - r.top) / ts + cam.y)]; }
 cv.addEventListener('pointermove', e => { if (S.mode !== 'station') return; const [x, y] = tileOf(e); hover = thingAt(x, y); });
 cv.addEventListener('pointerdown', e => {
+  if (NETGATE.on) return;      /* [v124.2] not before the log-in */
   if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
   if (S.mode === 'intro') return nextBeat();
   if (S.mode === 'arrive') return;
@@ -12402,7 +12443,9 @@ function goVoltara() { const again = !!(S.v && S.v.crossed); S.mode = 'planet'; 
   say(again ? 'Teacher shortcut. You are back on Planet Voltara, in the Landing Meadow.' : 'Teacher shortcut. You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around.'); $('place').scrollIntoView({ block: 'nearest' }); }
 function goStation() { S.mode = 'station'; S.ended = false; S.beat = 0; if (S.tut == null) S.tut = 3; tidy(); P.x = S.x; P.y = S.y; say(`Teacher shortcut. You are on the KIS Station, in the ${ROOMS[S.room].name}.`); $('place').scrollIntoView({ block: 'nearest' }); }
 $('tovolt').onclick = $('t_volt').onclick = goVoltara; $('t_stn').onclick = goStation; $('t_space').onclick = goSpace; $('t_chr').onclick = goChronosia; $('t_xyl').onclick = goXylophora; $('t_len').onclick = goLengthar; $('t_std').onclick = goStardust; $('t_tpow').onclick = tPowerBack;      /* [v113] review only (main thread, 30 November): in part 2 a job brings the power back */
-window.addEventListener('resize', size); window.addEventListener('resize', fitSoon); window.addEventListener('orientationchange', fitSoon);
+window.addEventListener('resize', size); window.addEventListener('resize', fitTurn); window.addEventListener('orientationchange', fitTurn);      /* [v124.2] fitTurn: again once Safari has settled */
+try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fitTurn); } catch (e) {}
+try { new MutationObserver(fitSoon).observe($('netbar'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}      /* the "Flying as" bar shows or hides: the heights change */
 document.querySelectorAll('#menu .mbtn').forEach(b => b.addEventListener('click', () => menuOpen(MENU.open === b.dataset.m ? null : b.dataset.m)));
 $('mus').textContent = 'Music: ' + (MUS.on ? 'on' : 'off'); $('mus').onclick = () => { MUS.on = !MUS.on; setKeep('gmq-music', MUS.on ? 'on' : 'off'); $('mus').textContent = 'Music: ' + (MUS.on ? 'on' : 'off'); if (MUS.on) musStart(); else musStop(); };
 $('snd').textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); $('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); if (soundOn) beep(660, .1); };
@@ -12412,16 +12455,20 @@ size(); cam.x = P.x - vw / ts / 2; cam.y = P.y - vh / ts / 2;
 drawStatus(); drawBag(); drawCards();
 S.mode = S.mode || 'station'; try { questsBefore(); } catch (e) {} S.holes = S.holes || []; S.skill = S.skill || {}; if (S.secrets.includes('stone') && !S.inv.includes('stone') && !S.inv.includes('lantern') && !(S.lant && S.lant.made)) S.inv.push('stone');      /* the lantern holds the glow stone now */ if (S.ship && rude(S.ship, true)) S.ship = ''; if (S.botName && rude(S.botName, true)) S.botName = ''; drawStars();
 if (S.tut == null) S.tut = 3;
-if (S.xy) { XM.px = S.xy.x; XM.py = S.xy.y; XM.cx = -1; if (S.mode === 'xylo') setTimeout(() => { if (!widget && S.mode === 'xylo' && xIntroDue()) xIntro(0); }, 400); }      /* a cadet who reloads before the arrival screens are done sees them again */
-if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len' && lIntroDue()) lIntro(0); }, 400);
+if (S.xy) { XM.px = S.xy.x; XM.py = S.xy.y; XM.cx = -1; }
 if (S.sd) { SM.px = S.sd.x; SM.py = S.sd.y; SM.snap = true; S.sd.at = 'map'; }
-if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (!TS().told) tIntro(); }, 0);
 if (!S.cadet && S.tally && S.tally.cadet) S.cadet = S.tally.cadet;      /* [v114] a cadet picked at Tally Station in 113 */
+function gameBegin() {      /* [v124.2] what starts the game; on a server's page it waits for the log-in (netWhenIn) */
+if (S.xy && S.mode === 'xylo') setTimeout(() => { if (!widget && S.mode === 'xylo' && xIntroDue()) xIntro(0); }, 400);      /* a cadet who reloads before the arrival screens are done sees them again */
+if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len' && lIntroDue()) lIntro(0); }, 400);
+if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (!TS().told) tIntro(); }, 0);
 if (!S.cadet && !S.cadetAsked && S.mode !== 'intro' && S.mode !== 'arrive') { let n = 0; const tm = setInterval(() => { if (++n > 300 || S.cadet || S.cadetAsked) return clearInterval(tm); if (!READ.open && !widget && !(NET && NET.moved)) { clearInterval(tm); S.cadetAsked = true; save(); tPick(true); } }, 400); }      /* [v114] a saved game with no cadet sees the picker once, when nothing else is open */
 try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}      /* [v109; the server thread, 29 November] a game the Commander changed says so first, before Mission Control and the room's own lines */
 say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
 else if (S.mode === 'station' && !S.ended && !S.storyTold && !S.launched) { S.storyTold = true; save(); say('Mission Control: "A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up. Yours is the only ship that can be fixed. Fit its parts, and you will hear more of the message."'); }
 if (S.ended && (S.mode === 'station' || S.mode === 'space')) showEnding();      /* [v121, the main thread] the KIS station's Mission report opens on load only at the station or in space, never on a world (its secret count is the station's) */
+}
+netWhenIn(gameBegin);
 requestAnimationFrame(frame);
 </script>

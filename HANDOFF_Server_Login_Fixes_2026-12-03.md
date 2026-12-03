@@ -86,3 +86,37 @@ The game file is now **124.1** (`prototypes/kis_station_sketch.html`). The code 
 - **Pictures:** at 1180×745, 820×1180 and iPhone 13, before and after logging in, and after turning the iPad.
 - Push to `claude/server-login-fixes-2026-12-03`, then tell the main thread (`session_0175gYCWiETTR8dvt8EJ3WSL`) with `send_message`: the head commit, what was found, and what you could not test.
 - **Privacy:** made-up cadets only (Nova, Orbit, Lyra, Vega). Never open `config.php` on any real server, or student files. Never write Marc's server address into any repository file.
+
+---
+
+## 6. What the builder did (124.2, 3 December)
+
+### Job 1: log in first. Done.
+- **The gate** (`NETGATE`, beside `NET`). On a page that may have a server (the same test `netStart` uses), the game waits for the server's answer before anything starts.
+  - What waits: the cadet's faces, the story, each world's opening, the Tally intro, the "Mission Control" line, the ending report. They are now in `gameBegin()`, run by `netWhenIn(gameBegin)`.
+  - While it waits: a quiet dark veil (`#netveil`) lies over the picture and takes every tap. The desk's typing box, Actions, Bag and More are hidden (still taking their room, so a phone's layout does not move). `act()`, the picture's own tap and `tPick()` do nothing (a `tPick` call waits for the log-in).
+  - While the server is slow: the desk says "Getting your game ready…". After 15 seconds: "This is taking a long time. Check the Wi-Fi, then try again." with a Try again button (it reloads). [Proposal]
+  - The gate opens when the cadet is in (`netAdopt`, through a small wrapper so the server patch's own text stays as it was), or when no server answers (the game is played on the device, as before).
+  - "Please log in again" in the middle of a game shuts the gate again.
+- **The class link does not change.** There, `NETGATE.on` is false from the start, and `gameBegin()` runs at once, in the same order as before.
+
+### Job 2: the iPad held sideways. A cause found; fixed, and made hard to break.
+- **Found: the game has no viewport line.** Neither `prototypes/kis_station_sketch.html` nor `docs/index.html` has ever had `<meta name="viewport">`. Without it, Safari on an iPad lays the page out as a 980-px "desktop" page and shrinks it to fit.
+  - Seen in WebKit's phone mode: upright, the page is 980 px wide at zoom 0.84 (not 820 at zoom 1).
+  - So at every turn Safari must change both the page's width and its zoom. That is Safari's least predictable path, and it fits Marc's photo: if Safari kept the upright page (820 screen px wide, upright sizes) after the turn, the right third is empty, the sideways styles do not apply, and `fit()` takes its upright branch.
+  - **I could not prove this on a real iPad.** Neither Chromium nor WebKit here reproduces Safari's own turning.
+- **Fixed:**
+  - The viewport line: `width=device-width, initial-scale=1, viewport-fit=cover`. The page is now as wide as the screen, upright and sideways, and a turn changes only the width.
+  - **What this changes for children:** upright on an iPad, the game now looks as in every test picture at 820×1180: things are about a fifth bigger than Safari's shrunken page. Sideways, it looks the same as before. On a phone, the phone layout is used (before, a phone showed a tiny desktop page).
+  - The "Flying as" bar is counted (`--netbar`, set in `fit()` from the real positions). Before, a sideways page with the bar was 50 px taller than the screen. Now it is exactly the screen's height.
+  - After a turn, the layout runs at once, on the next frame, and again after 0.3 s and 0.9 s (`fitTurn`). It also listens to `screen.orientation`.
+  - The picture and the desk are each pinned to their own column of the sideways grid.
+  - Checked and ruled out: suspect 3 (the `<noscript>` makes no grid box in Chromium or WebKit).
+- **The readout:** add `?layout` to the address (for example `.../play.html?layout`). A small box in the bottom right corner shows the sizes, upright or sideways, the screen's own orientation, the zoom, and which layout the game chose. Marc can send one photo with the numbers.
+
+### Job 3: prepared, not wired.
+- `netKeepIpad(r, g)`: true when the server's game has no cards and no tasks done, and the iPad's game has some. It is not called anywhere yet. Its comment says how to wire it in `netFirst` once Marc answers.
+
+### Not done here
+- `docs/index.html` (the class link) still has no viewport line. That is the main thread's to publish with 124.2.
+- Not tested on a real iPad. Marc's next photo with `?layout` will say whether the turn is right.
