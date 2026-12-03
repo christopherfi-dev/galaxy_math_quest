@@ -99,9 +99,12 @@
     <p><span class="num">7. Let the class link use your server.</span> This adds one line to your settings file. It backs the file up first, and prints nothing secret.</p>
     <div class="cmd"><pre>ssh $S 'cd /var/www/html/gmq-test/api &amp;&amp; cp config.php /root/config-backup-1203.php &amp;&amp; sed -i "s|^\( *\)// *\(.allow_origin.\)|\1\2|" config.php &amp;&amp; grep -c "^ *.allow_origin" config.php &amp;&amp; php -l config.php'</pre><button type="button">Copy</button></div>
     <p><span class="expect">It should print 1, then "No syntax errors detected".</span></p>
-    <p class="warn">If it prints 0 (your file has no such line yet), use this one instead:</p>
+    <p><b>It printed 1? Step 7 is done.</b> Go on to step 8.</p>
+    <details><summary class="warn">Only if it printed 0: tap here.</summary>
+    <p>Your file has no such line yet. Use this one instead (once):</p>
     <div class="cmd"><pre>ssh $S 'cd /var/www/html/gmq-test/api &amp;&amp; sed -i "0,/return \[/s//return [ \x27allow_origin\x27 =&gt; \x27https:\/\/christopherfi-dev.github.io\x27,/" config.php &amp;&amp; grep -c "allow_origin" config.php &amp;&amp; php -l config.php'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">It should print 1, then "No syntax errors detected".</span></p>
+    <p><span class="expect">It should print 1, then "No syntax errors detected".</span> (If it prints 2, the line is in twice, with the same address. That is fine.)</p>
+    </details>
     <ul>
       <li><span class="warn">It says "Parse error":</span> run the undo line just below at once, then tell the main thread.</li>
       <li>It says "php: command not found": that is fine. Step 8 checks it instead.</li>

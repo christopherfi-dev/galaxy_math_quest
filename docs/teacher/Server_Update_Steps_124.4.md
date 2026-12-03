@@ -85,11 +85,13 @@ The last number should be 646 or more (the room pictures).
 
 It should print 1, then "No syntax errors detected".
 
-If it prints 0 (your file has no such line yet), use this one instead:
+It printed 1? Step 7 is done. Go on to step 8.
+
+Only if it printed 0 (your file has no such line yet), use this one instead, once:
 
     ssh $S 'cd /var/www/html/gmq-test/api && sed -i "0,/return \[/s//return [ \x27allow_origin\x27 => \x27https:\/\/christopherfi-dev.github.io\x27,/" config.php && grep -c "allow_origin" config.php && php -l config.php'
 
-It should print 1, then "No syntax errors detected".
+It should print 1, then "No syntax errors detected". (If it prints 2, the line is in twice, with the same address. That is fine.)
 
 - It says "Parse error": run the undo line just below at once, then tell the main thread.
 - It says "php: command not found": that is fine. Step 8 checks it instead.
