@@ -29,7 +29,7 @@ const STATES = [
   for (const [name, room, feet, code, job] of STATES) { serving = OLD;
     const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { try { localStorage.setItem('gmq-full', 'off'); } catch (e) {}      /* [125] the old sideways layout: this check taps the picture's right side or measures the desk beside it */ window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
     try {
       await p.goto(URL); await p.waitForTimeout(700);
       if (await p.locator('#cadpick').count()) { await p.click('#cadpick [data-cad="2"]'); await p.waitForTimeout(300); }
