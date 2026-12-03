@@ -1,0 +1,122 @@
+# Handoff: the main thread (conductor), 3 December 2026
+
+**For:** the next main thread.
+**From:** the main thread of 1 to 2 December (session `session_0175gYCXEKhgQk3VUTHq5fc4`, branch `claude/nice-keller-lr30jo`).
+**Why a new thread:** the old one grew too long to show (Marc, 3 December). This file replaces `HANDOFF_Main_Thread_2026-12-01.md`. Open that one only to look up an old detail (its §8 has the older lessons).
+
+---
+
+## 0. The line that starts you
+
+> You are the new main thread (conductor) for Galaxy Math Quest. Read CLAUDE.md, then HANDOFF_Main_Thread_2026-12-03.md, and do what it says, in order. Be ready to ask me the open questions in its section 4.
+
+## 1. Your job, in short
+
+- **Marc decides. The other threads build. You conduct.**
+  - Brief the threads, review what they send, and carry decisions both ways.
+  - Put tested work into the one game file, `prototypes/kis_station_sketch.html`.
+  - Copy it to the preview (`docs/next/index.html`), and to the class link (`docs/index.html`) only on Marc's word.
+- **Review means:** merge it, run its checks, look at it as pictures at three sizes, and play it as a child (wrong answers, leaving, reloading).
+- **Never decide for Marc.** Lay out options with your pick, marked [Proposal].
+- **Keep your own context small.** Search big files; don't read them whole. Run long tests in the background.
+
+## 2. Where things stand (3 December)
+
+| What | Version | Notes |
+|---|---|---|
+| **Class link** (`docs/index.html`) | **123.2** | Pushed 2 December on Marc's "Push to the class the latest update". Live and checked. |
+| **Preview** (`docs/next/index.html`) | **124.1** | Waits on Marc's "push". |
+| **Marc's server** (`/gmq-test/` on his site) | **120.1**, server 0.4.1 | Marc installed it himself on 2 December ("it worked... the website works"). |
+
+**What is new since 120.1:**
+- **121:** taking and using things on Tally Station (take, use, give, drop, put; the Bag).
+- **122, 122.1:** every Tally example done together: I do, we do, you do. The "we do" help never shows the answer.
+- **123 to 123.2:** everything seen or named is really there. 302 things answer look at, under, behind, in and on, and take.
+  - No auto-reveal: looking at a thing never does the looking under.
+  - A tap shows the thing plus choice buttons (*Look under the bed*). Marc said keep them.
+  - Six small things can be taken: the tray, two pairs of slippers, the mug, the plant, the tin.
+- **124, 124.1:** Marc's vitamins and "give to Nok".
+  - Empty vitamin bottles: CALCIUM (Marc's), VITAMIN D, and a VITAMIN C find under the bedside table. D and C are [Proposal].
+  - Children can take them.
+  - Nok answers anything given. Vitamins: "Oh thanks! I just finished these." She keeps the crew's lost things and always hands quest things back.
+
+**The checks** (see `checks/RUN_ALL.md`, the last entries):
+- **Tally set (16):** look, give, update, things, class_update, jobs, end, report_on_load, tally, wrong, guide, the walk, `tally_jobs_check.py`, `tally_rooms_sync.py`, `tally_vis_sync.py`, plus `tally_webp_test.js` and `parse_check.js`.
+- **The wider set before a class push:** station_playthrough, practice_from_start, battle_way, battle_count_wired, battle_wired, cards_in_game, chronosia, lengthar, voltara_quest, xylophora, ship_picker, small_worlds, galactic_trade, start_and_reset, reading_card, one_screen, and `brindaro_rename_test.js docs/index.html prototypes/kis_station_sketch.html`.
+  - All passed on 123.2.
+  - `stardust_test.js` fails by design: it was retired in 113, because it plays the old ship that Tally Station replaced.
+- **How:** run them in three lanes at once, in the background. Each writes a log and one line in a summary file. All of them take about 25 minutes.
+- **Never run:** an iPad, or WebKit. Everything runs in Chromium.
+
+## 3. How a version goes (the pipeline)
+
+1. The builder sends a head on `claude/stardust-build-2026-11-30`.
+2. You `git fetch` it and merge it into your branch.
+   - Conflicts in the notes (`HANDOFF_2026-11-20.md`, `INFO_FROM_MARC.md`, `checks/RUN_ALL.md`): keep both sides, in time order.
+   - Watch for a **duplicated version line** in `HANDOFF_2026-11-20.md` §1. Keep the builder's newest one.
+   - After every merge, check `git status` before you say anything is done.
+3. Run the checks. Play it as a child: type Marc's own words, tap at three sizes (1180×745, 820×1180, iPhone 13).
+4. Faults go back to the builder as x.1. When it passes, copy it to `docs/next/index.html` and write the notes:
+   - `HANDOFF_2026-11-20.md` §1;
+   - `checks/RUN_ALL.md`;
+   - the end of `INFO_FROM_MARC.md`;
+   - §2 of this file.
+5. Push both branches: `git push origin HEAD:claude/trusting-edison-vl78nc` (GitHub Pages serves `docs/` from it), then your own branch. Merge `origin/claude/trusting-edison-vl78nc` first; other threads push there too.
+6. **Class link only on Marc's word** for that version. Run the wider set, copy to `docs/index.html`, push, then curl the live page until it shows the new "Sketch version".
+7. **A new server zip** only when Marc asks: `sh engines/gmq-world/build_test_folder.sh` (it takes `docs/index.html` by default). Give him the commit and sha256. Update `proposals/GMQ_Class_Battles_Guide_2026-12-01.md` §1, and the steps in `docs/teacher/server-update.html`, `.txt` and `Server_Update_Steps_*.md`.
+
+## 4. Questions waiting on Marc (ask in one short list, each with a pick; never during class)
+
+**New, 2 December:**
+1. **Push 124.1 to the class?** (vitamins, give to Nok). My pick: yes.
+2. **A new server zip with the latest game?** His server has 120.1. My pick: yes, after 124.1 is on the class link.
+3. **"KIS station worked.. i think? where did things get done in advance?"** Not answered yet. Ask him:
+   - was it on the server or the class link;
+   - with which name;
+   - which tasks showed as done.
+
+   Likely cause, if it was the server: a cadet's **first log-in keeps the game that device already holds** for that site (his decision of 28 November; `netFirst` in the game, `first_from` in the server). A device that played the server page before (the 29 and 30 November tests) passed that game to the new cadet. The Desk shows it under the cadet's name: "brought the game from their iPad: N tasks, M cards". A child's own iPad that never opened the server page starts new.
+4. **Pillows, blankets and playing cards:** new Gemini pictures so they can be taken? They need a room picture without them. My pick: later, with the next Gemini batch.
+5. **J14 (the plants) and Ravi's recording have no example.** Options: (a) leave them; (b) a short example done together before each; (c) the Handbook chapter again, done together. My pick: (b). See `proposals/GMQ_Stardust_Build_122_v1_2026-12-02.md` §3.
+6. **17 finished examples elsewhere are still only to look at.** They are on the KIS Station, Voltara, Chronosia, Xylophora and Brindaro, plus the planet judging. Make them done together, like Tally? My pick: yes, next. The list is in the same note's §4. CLAUDE.md's rule already asks for it.
+
+**From 1 December (all in their notes, each with a pick):**
+7. **The look of the worlds:** `proposals/GMQ_Look_And_Openings_Options_v1_2026-12-01.md` §9. It covers the approach scenes, painting every world, "show, don't tell" openings, the aliens, and the KIS Station painted.
+8. **Galaxy Metrica and Zephyron:** `proposals/GMQ_Metrica_Measurement_Worlds_v1_2026-12-01.md` §7. Lengthar is kept and renamed Brindaro.
+9. **Brindaro's story:** `proposals/GMQ_Lengthar_Story_v3_2026-12-01.md` §8, choices 1b to 8. These are names, the festival, the order, the boxes and the 10 screens. Choice 1 is done: renamed Brindaro on 1 December.
+10. **Any sentence and the shared world:** `proposals/GMQ_Interaction_And_Shared_World_v1_2026-12-01.md` §6, choices 2 to 6. These cover the AI narrator on his server, classmates seen in the world, notes left behind, and moving the class to the server.
+11. **"Go" on painted Chronosia** and the next prompt books. Which world is painted next (an order of work only; children choose any world).
+
+**Older, still open (search `INFO_FROM_MARC.md` before asking):**
+12. **J9's Chief line** ("one food group at a time…"): keep or drop. My pick: keep.
+13. **Which part each later world upgrades.** Also, whether the 20 small worlds count as worlds.
+14. **J3, the drifting days.** The food group names and a C10 food-pack sheet. An epic card for Stardust, and a 3.OA.5 card. The standards thread's × tens note (search "3.NBT.3").
+15. **Gemini pictures still owed:** CW2-R and C9 at full size, and R08-lit. Also the older lists: `proposals/GMQ_Waiting_On_Marc_2026-11-29.md` part 2, and `MORNING_2026-11-27.md`.
+16. **Housekeeping:** his server address is in three old notes (`engines/math-skills/README.md` and two design handoffs). Remove it? It was offered, not done.
+17. **His Mac:** the server only takes keys, so the Mac's key must be added from his Windows PC (steps were given to him on 2 December in chat; not in the repository, because they hold his address). He can also keep updating from the PC.
+
+## 5. The threads (message with `send_message` and the session id; read replies with `ReadNotifications`)
+
+| Thread | Session id | State | Branch |
+|---|---|---|---|
+| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 121 to 124.1 done. Idle, waiting on Marc's answers (questions 4 to 6 above). Its notes: `proposals/GMQ_Stardust_Build_12*_v1_2026-12-02.md`. | `claude/stardust-build-2026-11-30` |
+| **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`. Done: `docs/rooms/tally_visible_things.json` (302 things), the cut-outs for the six things and the vitamins, the grow-light, the bike chart and the height marks. | `claude/painted-rooms-2026-11-30` |
+| **Stardust story** | `session_0175gYCU7EyaZyKSW793cgMS` | Writes only. Checks every new line for Tally Station (the finds, Nok's answers). Its rule: the birthday hunt stays a surprise, so Nok never says trail, quest, secret or birthday. | — |
+| **Standards and tracker** | `session_0175gYCTrzUYZKtPjotMiHhF` | Tracker at 123.2. Tell it when 124.1 is live. | — |
+| **Lengthar (Brindaro) story** | `session_0175gYCTJBGHNNFfBPFHW4YJ` | Done: `GMQ_Lengthar_Story_v3_2026-12-01.md`. Waits on Marc (question 9). | `claude/lengthar-story-2026-12-01` |
+| **Server, class battles** | `session_0175gYCV8LzNsZuQ5cx3niFm` | Done: server 0.4.1, the class battles guide. The main thread built the 120.1 zip itself. | — |
+| **Battle** (piece, cards) | `session_0175gYCT7x7QR3vk1iJ6wccg` | Owns `docs/battle/*`. Waits on Marc's card answers. | — |
+| **Music** | `session_0175gYCWGdLDVHNDyPwb88Yh` | Piece done; wiring it into the game is still to do. | — |
+
+The older threads are done; `list_sessions` shows them all. Marc says long threads cost too much: start a new thread with its own `HANDOFF_*.md` rather than reviving a long one.
+
+## 6. Lessons from 1 to 2 December
+
+- **Type Marc's exact words into the game before you answer him.** Wrap `window.say` and count the lines (the game keeps only 4). The probes in this thread found every fault Marc had seen, and more.
+- **"We do" help must never show the last number or the last place.** The builder's check for this is in `tally_jobs_test.js`.
+- **Tap boxes:** the smallest box under the finger wins. Room-wide things (lamps, pipes, floor grates) answer typed words only. A tap on the bed must offer the bed's own buttons, not the mattress's.
+- **A placeholder can leak** ("Behind the thing"). Sweep every answer for leftover words.
+- **The typed echo hides unknown words as "…"** (`echoSafe`). New nouns must join `knownWords()`.
+- **Two version labels can arrive while a test run is going.** Let the run finish, then merge and run again; don't change the file under a running test.
+- **Marc's server and Mac:** the server takes keys only (no passwords). Copying long lines out of a PDF breaks them; give him a .txt or the web page with Copy buttons (`docs/teacher/server-update.html`). His address may be given to him in chat, but never written into a new repository file or onto the class link.
+- **Privacy (CLAUDE.md):** no real child's name in any test (Nova, Orbit, Lyra, Vega). Never open student files, `config.php` or "API information".
