@@ -14,7 +14,9 @@
 // Run:  node checks/class_update_test.js [class copy] [new copy]
 // Needs Node with Playwright and Chromium. It starts its own server on this machine and touches nothing else.
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs'), http = require('http');
-const OLD = fs.readFileSync(path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html'))), NEW = fs.readFileSync(path.resolve(process.argv[3] || path.join(__dirname, '..', 'docs', 'next', 'index.html'))); let serving = OLD;
+/* [main thread, 3 December] the class copy carries Marc's server address (the gmq-api meta, his choice A). Taken out here, so a test never calls his real server. */
+const noApi = buf => Buffer.from(String(buf).replace(/\n?<meta name="gmq-api"[^>]*>/, ''));
+const OLD = noApi(fs.readFileSync(path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html')))), NEW = fs.readFileSync(path.resolve(process.argv[3] || path.join(__dirname, '..', 'docs', 'next', 'index.html'))); let serving = OLD;
 const verOf = buf => (String(buf).match(/id="t_ver">([^<]*)</) || [0, '?'])[1], VOLD = verOf(OLD), VNEW = verOf(NEW);
 (async () => { const srv = http.createServer((q, r) => { r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); r.end(serving); }); await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/galaxy_math_quest/`;
   const b = await chromium.launch(), bad = [], notes = [];

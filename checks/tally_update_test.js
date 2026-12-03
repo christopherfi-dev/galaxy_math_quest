@@ -10,7 +10,9 @@
 //   - an open job's panel opens again where the child left it; Hint answers; nothing is lost on a second reload; no page errors.
 // Run:  node checks/tally_update_test.js [class copy] [new copy]      (defaults: docs/index.html, prototypes/kis_station_sketch.html)
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs'), http = require('http');
-const OLD = fs.readFileSync(path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html'))),
+/* [main thread, 3 December] the class copy carries Marc's server address (the gmq-api meta, his choice A). Taken out here, so a test never calls his real server. */
+const noApi = buf => Buffer.from(String(buf).replace(/\n?<meta name="gmq-api"[^>]*>/, ''));
+const OLD = noApi(fs.readFileSync(path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html')))),
   NEW = fs.readFileSync(path.resolve(process.argv[3] || path.join(__dirname, '..', 'prototypes', 'kis_station_sketch.html'))); let serving = OLD;
 const verOf = buf => (String(buf).match(/id="t_ver">([^<]*)</) || [0, '?'])[1], VOLD = verOf(OLD), VNEW = verOf(NEW);
 // each state: the room, where the cadet's feet were (old stand points that the new rooms put inside furniture), and what to set
