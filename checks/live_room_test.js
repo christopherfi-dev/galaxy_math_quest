@@ -83,11 +83,21 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     await A.fr.locator('#ownsetup.open').waitFor({ timeout: 15000 }).catch(() => {});
     want('the first screen names the classmate ("A live battle with Cadet Orbit")', (await A.fr.locator('#otitle').textContent().catch(() => '')) === 'A live battle with Cadet Orbit', await A.fr.locator('#otitle').textContent().catch(() => ''));
     await shot(A, '4_battle_ipad');
+    /* [124.7] the very first move (Marc's class, 3 December: "All of his cards were grayed out on the very first start"): both tap Start; the child who
+       goes first can choose a card within 2 s, their hand not grey, "You go first". Before, move 0 counted as already sent, and the computer chose it after 60 s. */
+    await A.fr.locator('#ogo').click({ timeout: 5000 }).catch(() => {}); await B.fr.locator('#ogo').click({ timeout: 5000 }).catch(() => {}); const t0 = Date.now(); let lead = null, both = null;
+    for (let i = 0; i < 40 && !lead; i++) { both = await Promise.all([A, B].map(me => me.inner(() => { const U = GMQB.U, LV = GMQB.LV, w = U.S && LV && LV.begun ? GMQB.B.liveWait(U.S) : null; if (!w) return null;
+        return { lead: w.seat === GMQB.own.live.seat, n: w.n, phase: U.phase, dim: document.querySelectorAll('.hc.mine.dim').length, mine: document.querySelectorAll('.hc.mine').length, msg: ((document.getElementById('msg') || {}).textContent || '').slice(0, 80) }; }).catch(() => null)));
+      const L = both.find(x => x && x.lead); if (L && L.phase === 'pick') lead = L; else await sleep(100); }
+    want('the first move: the child who goes first can choose a card within 2 s (hand not grey, "You go first")', !!lead && Date.now() - t0 < 2500 && lead.n === 0 && lead.dim === 0 && lead.mine > 0 && /You go first/.test(lead.msg), both);
+    const cpu = {};
     for (let t = 0; t < 4000 && (await isOpen(A) || await isOpen(B)); t++) {
       const sa = await child(A), sb = await child(B);
+      for (const [k, me, st] of [['A', A, sa], ['B', B, sb]]) if (st === 'over' && !cpu[k]) cpu[k] = await me.inner(() => GMQB.U.S.lv.cpu.slice()).catch(() => null);
       if (sa === 'over') await A.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); if (sb === 'over') await B.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {});
       await sleep(60); }
     want('the battle ends and both are back in the Launch Bay', !(await isOpen(A)) && !(await isOpen(B)));
+    want('nobody left the battle, so the computer chose nothing (S.lv.cpu is [0,0] on both iPads)', JSON.stringify(cpu.A) === '[0,0]' && JSON.stringify(cpu.B) === '[0,0]', cpu);
     const la = await last(A), lb = await last(B);
     want('each is told who won', /You are back in the Launch Bay\. (You won the battle with Cadet Orbit!|Cadet Orbit won this battle\. Well flown\.|Nobody won the battle with Cadet Orbit\.)/.test(la) && /You are back in the Launch Bay\. (You won the battle with Cadet Nova!|Cadet Nova won this battle\. Well flown\.|Nobody won the battle with Cadet Nova\.)/.test(lb), la + ' | ' + lb);
     want('one log line each, "Practice battle" (not counted as a job)', (await A.p.evaluate(() => S.log.filter(l => l.what === 'Practice battle' && /live battle/.test(l.skill)).length)) === 1 && (await B.p.evaluate(() => S.log.filter(l => l.what === 'Practice battle' && /live battle/.test(l.skill)).length)) === 1);
