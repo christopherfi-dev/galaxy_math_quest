@@ -493,7 +493,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.3</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.4</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -1732,8 +1732,12 @@ function netShut() { NETGATE.on = true; document.body.classList.add('netwait'); 
 function netOpen() { clearTimeout(NETGATE.tm); if (!NETGATE.on) return; NETGATE.on = false; document.body.classList.remove('netwait'); if (widget && widget.kind === 'netwait') closeToy();
   NETGATE.after.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); try { drawWords(); fitSoon(); } catch (e) {} }
 function netWaitShow() { if (widget) return; widget = { kind: 'netwait' };
-  toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Getting your game ready…</h3><p class="q" id="nwq">Looking for your class.</p><div class="field" id="nwf" hidden><button class="btn" type="button" id="nwtry">Try again</button></div>`);
-  NETGATE.tm = setTimeout(() => { if (!widget || widget.kind !== 'netwait') return; $('nwq').textContent = 'This is taking a long time. Check the Wi-Fi, then try again.'; $('nwf').hidden = false; $('nwtry').onclick = () => location.reload(); }, 15000); }
+  toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Getting your game ready…</h3><p class="q" id="nwq">Looking for your class.</p><div class="field" id="nwf" hidden><button class="btn" type="button" id="nwplay">Play on this iPad</button><button class="btn quiet" type="button" id="nwtry">Try again</button></div>`);
+  NETGATE.tm = setTimeout(() => { if (!widget || widget.kind !== 'netwait') return; $('nwq').textContent = 'This is taking a long time. Check the Wi-Fi, then try again. Or play on this iPad: your game is kept here.'; $('nwf').hidden = false; $('nwtry').onclick = () => location.reload(); $('nwplay').onclick = () => netLate(); }, 4000); }      /* [124.4] both choices after 4 s; after 8 s the game starts on the iPad by itself */
+/* [124.4] the class server did not answer in time, or the child chose to play on this iPad: the game starts here, as with no server. The game is
+   kept on the iPad; the next time the page opens and the server answers, the log-in brings it in (netFirst, netKeepIpad). Saves and the log-in
+   itself are not timed out: a slow save is tried again, as before. */
+function netLate() { if (!NETGATE.on || NET.on) return; NETGATE.late = true; clearTimeout(NETGATE.lt); netOpen(); say('The class server did not answer. Your game is kept on this iPad.'); }
 /* [v124.2] THE GAME ALREADY ON THE iPAD [Marc, 3 December, choice A: the log-in moves onto the class link; "I think your fix A"].
    A cadet who once logged in on the server's own page has a nearly empty game there. If they now log in from an iPad that holds more, the iPad's
    game is kept and goes to the server: the server's game has no cards and no tasks done, the iPad's has some, and the server says it may come in
@@ -1786,7 +1790,7 @@ async function netCall(body) { try { const h = { 'Content-Type': 'application/js
     return j; } catch (e) { return null; } }
 async function netStart() { if (!/^https?:$/.test(location.protocol)) return netOpen(); const meta = document.querySelector('meta[name="gmq-api"]'); if (!meta && !/play\.html$/.test(location.pathname)) return netOpen();        /* the sketch's own link never looks for a server */
   NET.api = (meta && meta.content) || 'api/gmq-world-api.php';
-  netWaitShow(); const r = await netCall({ action: 'load' }); if (!r || (r.status !== 401 && !r.ok)) return netOpen();                 /* no server here: play on this device only */
+  netWaitShow(); const r = await Promise.race([netCall({ action: 'load' }), new Promise(go => { NETGATE.lt = setTimeout(() => go('late'), 8000); })]); clearTimeout(NETGATE.lt); if (r === 'late' || NETGATE.late) return netLate();      /* [124.4] a server that never answers (or a filter that drops the call) gives up after 8 s */ if (!r || (r.status !== 401 && !r.ok)) return netOpen();                 /* no server here: play on this device only */
   NET.found = true; document.body.classList.add('online'); if (/[?&]teacher\b/.test(location.search)) document.body.classList.add('teacher'); if (r.status === 401) return netLogin(); netAdopt(r); }
 function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); mine = sessionStorage.getItem(NETKEY) === r.name && (had < 0 || had >= (r.rev || 0)); } catch (e) {}      /* [server 0.3] keep this device's game only if it is at least as new as the server's */
   if (!mine) {                                                   /* this device may hold another cadet's game, or none. Take the server's, then start the page again with it. */
