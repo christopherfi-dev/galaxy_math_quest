@@ -31,6 +31,10 @@ fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' 
       await G.evaluate(() => toy('<p class="q">How many?</p><div class="field"><input id="tnum" type="text" inputmode="numeric"></div>')); await G.waitForTimeout(300); await kb(G, '#tnum', 'a number box in a task', W, H);
       await G.evaluate(() => { closeToy(); const sv = $('stageview'); sv.hidden = false; sv.innerHTML = '<div style="padding:40px"><input id="tpic" type="text" style="font-size:24px"></div>'; }); await G.waitForTimeout(200); await kb(G, '#tpic', 'a box in the picture', W, H);
       await G.evaluate(() => stageClear()); await G.close(); }
+    // [125] upright, the keyboard makes the window wider than tall (820x1100 -> 820x780): some browsers then say "landscape". Not a turn: the box keeps its focus.
+    const U = await (await b.newContext({ viewport: { width: 820, height: 1100 }, hasTouch: true })).newPage(); await U.goto(URL + '/play.html'); await U.waitForTimeout(1200); await U.tap('#ln');
+    await U.setViewportSize({ width: 820, height: 780 }); await U.evaluate(() => { window.dispatchEvent(new Event('orientationchange')); window.dispatchEvent(new Event('resize')); }); await U.waitForTimeout(800);
+    ok(await U.evaluate(() => document.activeElement && document.activeElement.id) === 'ln', 'upright, the keyboard (820x1100 -> 820x780) with an orientation event: the name box keeps its focus'); await U.close();
     // a turn with the keyboard up (the log-in name box): the box lets go, and the layout is right after turning back
     const T = await (await b.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true })).newPage(); await T.goto(URL + '/play.html'); await T.waitForTimeout(1200);
     await T.tap('#ln'); await T.setViewportSize({ width: 1180, height: 420 }); await T.evaluate(() => window.dispatchEvent(new Event('resize'))); await T.waitForTimeout(300);
