@@ -62,7 +62,7 @@ The game file is now **124.1** (`prototypes/kis_station_sketch.html`). The code 
 
 **Test:** add a turning test (upright, log in, turn sideways, turn back) at 820×1180 ↔ 1180×700 (Safari with its tab bar), with the "Flying as" bar showing. Take pictures at each step.
 
-## 4. Job 3: the games already on the children's iPads (waits on Marc)
+## 4. Job 3: the games already on the children's iPads (Marc chose A, 3 December: build it in 124.2)
 
 **Found:** the class link is on GitHub Pages, and Marc's server is a different website. Safari keeps each website's saves apart, so the server's page cannot see the game a child played on the class link.
 - Marc's rule of 28 November ("the first log-in keeps the iPad's game", `netFirst`) works only for a game played on the **server's own page**.
@@ -77,7 +77,18 @@ The game file is now **124.1** (`prototypes/kis_station_sketch.html`). The code 
 
 **Prepare now (it is needed either way):** a cadet who already logged in on the server has a nearly empty server game. Today, if that cadet logs in on an iPad that holds more, the iPad's game is kept only as a copy for the Desk (`netFirst`, the `else if` branch), and the child sees the empty game.
 - [Proposal]: when the server's game has no cards and no tasks done, and the iPad's has some, keep the iPad's.
-- Build this only as a function and a test, ready to wire. Wire it once Marc has answered.
+- Marc chose A. Wire it in 124.2.
+- **Never write his server's address in any file.** Leave the `gmq-api` meta out of the game file. The main thread adds that one line to `docs/index.html` only when it pushes to the class link. Test with a local server on another port, as `server_cross_site_test.js` does.
+- In your report, write the exact `config.php` line Marc must add (`allow_origin` for `https://christopherfi-dev.github.io`).
+- **Check:** a cadet with an empty server game logs in on the class link, on an iPad that holds 5 tasks and 3 cards. They keep the 5 and the 3. A cadet whose server game has more keeps the server's, and the iPad's game is kept as a copy for the Desk, as today. With no answer from the server, the class link plays on the iPad, as today.
+
+## 6. Next, after 124.2: the full picture with a menu button (Marc, 28 November; never built)
+
+- On an iPad held sideways, outside a task, the picture fills the screen. A small ☰ button sits see-through in a top corner, with a Bag button beside it [Proposal]. ☰ opens the side panel as a see-through overlay on the right, and it closes again.
+- During a task, nothing changes: the desk stays beside the task's picture.
+- Why: on 124.1 at 1180×700, Tally's Docking Bay is only 748×421. Full width would make it about 1160×650.
+- The story words need a home that shows the start of the sentence. Today the strip under the picture can start mid-sentence.
+- **Pictures first:** Tally's Docking Bay, the KIS Arrival Dock and one task, at 1180×745, 820×1180 and iPhone 13. Send them to the main thread. Marc decides on the pictures before it is built.
 
 ## 5. How to send it back
 

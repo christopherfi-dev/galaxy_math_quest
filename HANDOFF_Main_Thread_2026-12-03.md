@@ -70,9 +70,10 @@
 **Marc, 3 December: "put them in priority so I'm not overwhelmed by 30 different choices."** Bring him the top two or three only. The rest wait until those are answered.
 
 **Now, in priority order (3 December):**
-- **P1. The children's games on the class link, carried to the server** (`HANDOFF_Server_Login_Fixes_2026-12-03.md` §4). A: the log-in moves onto the class link (pick). B: a "bring my game" button on the server page. Until he answers: keep the class on the class link.
-- **P2. Push 124.2 to the class, and a new server zip,** once the log-in fixes pass. This replaces questions 1 and 2 below.
-- **P3. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
+- **P1 (answered 3 December: A).** The log-in moves onto the class link. The builder builds it in 124.2. When pushing it to the class link, add the `gmq-api` meta with his server's address to `docs/index.html` only. Give Marc the `allow_origin` line for his `config.php` in chat.
+- **P2. The full picture with a ☰ button** (his 28 November choice; never built). The main thread's pick: ☰ plus Bag in a corner, not the row along the bottom. Pictures from the builder after 124.2, then his yes.
+- **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
+- **P4. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
 - Then question 6 (examples done together), then 5, then the rest.
 
 **New, 2 December:**
