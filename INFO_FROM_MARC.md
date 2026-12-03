@@ -1448,3 +1448,19 @@ These are Marc's words, tidied. They are not on the form above.
   - Measured (124.1, Chromium, 1180×700, sideways): Tally's Docking Bay picture is 748×421 on a 1180×700 screen, with black bands above and below (`proposals/pictures_menu_2026-11-29/tally_124.1_sideways_today.png`). The painted rooms are wide (16:9). Full width would make them about 1160×650, about 2.4 times the area. The old KIS Station rooms are nearly square and limited by height, so they gain only about 6%. Upright, little changes.
   - Answered in chat [Proposal]: it will work, and it matters more now. Do the ☰ version, not the row along the bottom: a sideways iPad is short, and a bottom row takes height, the one thing the rooms lack. Keep the Bag as a second small button. During a task nothing changes. To check after it is built: do children find their Bag and Cards without help?
   - Done: the log-in builder (`session_0175gYCVwg4dHT3VU4zSo3Hd`) builds A in 124.2. After 124.2 it makes pictures of the ☰ version at three sizes, for Marc to decide on before it is built.
+- **ChatGPT's review of the game, pasted by Marc (3 December, to the main thread): "Analysis?"** ChatGPT played the class link (123.2), the Algora and painted Chronosia test pages, and read the code and the tracker. It did not play on an iPad or watch children.
+  - Checked against the game and the notes:
+    - **True:** Xylophora's first right dig gives the leaf print, a card and the chime. The soft sand comes only on a second dig, with no hint (`xDig`). Marc hit this himself on 23 November.
+    - **True:** the tracker has 110 live rows and all 25 standards. Five standards are met in one task only: 3.OA.5 (optional, XY-10), 3.MD.5, 3.MD.6, 3.G.2, and 3.G.1 in full. The small worlds' locks are rounding and adding or subtracting tens.
+    - **True:** the lantern trail (the glow stone "lights your hand"; 300 gems on Planet R).
+    - **Half true:** Brindaro v3 says the storm "shook the numbers off every ruler in town". The ship's ruler (`sruler`) survives, but it is given on landing, not carried from the station.
+    - **Not confirmed:** "children trying paths the picture suggested were exits". The nearest are Marc's own notes on Algora and painted Chronosia.
+  - Answered in chat [Proposal]:
+    - (1) The sand clue ("Fine pale sand trickles from the hollow underneath."), and the story thread checks the whole game for other false endings.
+    - (2) The standards thread proposes a second, required place for each of the five thin standards.
+    - (3) New planet stories: three openings first, then one route walked (with a wrong guess and a return visit), then the dialogue.
+    - Keep the ☰ plan, against ChatGPT's "keep the panel". Small things in the painted rooms need the size. ☰ starts open at the station, so new children see Actions.
+    - Brindaro: ChatGPT's "the plank cutter's rod snapped" is added to his Brindaro choices (question 9).
+    - Firefly and Tiled: not now.
+    - ChatGPT's classroom question ("What were you curious about when you stopped?") is offered to Marc.
+  - Waiting on Marc: yes to (1) and (2).

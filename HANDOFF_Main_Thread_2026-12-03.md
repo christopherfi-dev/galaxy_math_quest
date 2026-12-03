@@ -73,6 +73,7 @@
 - **P1 (answered 3 December: A).** The log-in moves onto the class link. The builder builds it in 124.2. When pushing it to the class link, add the `gmq-api` meta with his server's address to `docs/index.html` only. Give Marc the `allow_origin` line for his `config.php` in chat.
 - **P2. The full picture with a ☰ button** (his 28 November choice; never built). The main thread's pick: ☰ plus Bag in a corner, not the row along the bottom. Pictures from the builder after 124.2, then his yes.
 - **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
+- **P2b. ChatGPT's review (3 December):** yes to the sand clue with a check for false endings (the story thread), and a second required place for each of the five thin standards (the standards thread)? My pick: yes. See the end of `INFO_FROM_MARC.md`.
 - **P4. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
 - Then question 6 (examples done together), then 5, then the rest.
 
@@ -92,7 +93,7 @@
 **From 1 December (all in their notes, each with a pick):**
 7. **The look of the worlds:** `proposals/GMQ_Look_And_Openings_Options_v1_2026-12-01.md` §9. It covers the approach scenes, painting every world, "show, don't tell" openings, the aliens, and the KIS Station painted.
 8. **Galaxy Metrica and Zephyron:** `proposals/GMQ_Metrica_Measurement_Worlds_v1_2026-12-01.md` §7. Lengthar is kept and renamed Brindaro.
-9. **Brindaro's story:** `proposals/GMQ_Lengthar_Story_v3_2026-12-01.md` §8, choices 1b to 8. These are names, the festival, the order, the boxes and the 10 screens. Choice 1 is done: renamed Brindaro on 1 December.
+9. **Brindaro's story** (3 December: add ChatGPT's option to choice 1c, the plank cutter's measuring rod snapped in the storm, in place of "the numbers shaken off every ruler"): `proposals/GMQ_Lengthar_Story_v3_2026-12-01.md` §8, choices 1b to 8. These are names, the festival, the order, the boxes and the 10 screens. Choice 1 is done: renamed Brindaro on 1 December.
 10. **Any sentence and the shared world:** `proposals/GMQ_Interaction_And_Shared_World_v1_2026-12-01.md` §6, choices 2 to 6. These cover the AI narrator on his server, classmates seen in the world, notes left behind, and moving the class to the server.
 11. **"Go" on painted Chronosia** and the next prompt books. Which world is painted next (an order of work only; children choose any world).
 
