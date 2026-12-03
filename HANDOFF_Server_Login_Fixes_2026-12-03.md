@@ -202,3 +202,13 @@ Each one was checked in the browser on 124.4 first (`checks/false_endings_test.j
 - **Checked** (`checks/full_picture_test.js`): each of the above, with pictures. Not checked on a real iPad.
 - **To check with children** (from the pictures README): do they find their Bag and their Cards without help?
 
+### 124.6 (3 December, urgent, from Marc's class): the iPad keyboard sideways. Commit 40ae7ac (on 124.5, without 125); the same fixes are in 125.
+- **Fault 1 (Marc: "I couldn't tap in my name in the box in landscape. Kept glitching."):** the iPad keyboard made the window about 400 px shorter. `deskSet()` saw a short screen (`innerHeight <= 560`), took the phone layout and moved the log-in box into the picture's column. Moving it blurred the name box, the keyboard closed, the layout came back: a loop.
+  - Fixed: while a text box has focus, the layout uses the height the window had without the keyboard at that width (`layH()`, `kbUp()`); the sideways heights use it too (`--apph`). A box the child is typing in is never moved. The phone-landscape styles never apply to an iPad desk.
+  - Checked (`checks/keyboard_layout_test.js`): the log-in's three boxes, the typing box, a number box in a task and a box in the picture, at 1180x820, 1180x745 and 820x1180, with the window 400 px shorter: the focus stays, the box is not moved, the layout and the picture's height stay; and again when the keyboard closes. On 124.4: 19 problems.
+- **Fault 2 (after turning upright and back, the layout stayed upright-wide on the left):** not made here (Chromium turns right). Made harder to break: a turn first lets go of a focused box (the keyboard closes); the layout is checked again at 1.5 s and 3 s; if the iPad says sideways but the page is still upright-wide (or the other way round), the viewport line is set again so Safari measures the page anew (`turnCheck`). The test turns with the keyboard up and back; the sideways layout returns. **Not tested on a real iPad.** A photo with `?layout` after the fault would settle it.
+- **Also in 124.6:**
+  - the server's note "Your Commander changed your game." is said first, on its reading card, before the game's opening (`server_zip_test` 8.5), and said again if the cadet's faces cleared the strip (`server_wiring_test`);
+  - the Gumblefish, talked to while the child holds a FlavorBurst: "Is that... a FlavorBurst? I am SO hungry! Give it to me, and I will call up the stepping stones." (the main thread's line);
+  - after Xylophora's first dig, a small hole and the flat stone are drawn in the corner of the dig square, beside the cadet.
+
