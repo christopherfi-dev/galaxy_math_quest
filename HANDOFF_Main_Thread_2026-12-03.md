@@ -25,7 +25,7 @@
 | What | Version | Notes |
 |---|---|---|
 | **Class link** (`docs/index.html`) | **124.7**, with the `gmq-api` meta | Pushed 3 December afternoon on Marc's "Push it" (e1b73b3). Marc did step 7 (`allow_origin`) that morning, so the class link logs children in to his server. |
-| **Preview** (`docs/next/index.html`) | **124.7** | No meta. 125 (☰) shelved on Marc's word. 124.8 (small fixes from 125, not the look) with the builder. |
+| **Preview** (`docs/next/index.html`) | **124.8** | No meta. 124.7 plus the turn guard and the words strip from its newest sentence. 47 checks pass. Waits on Marc's word for the class. 125 (☰) shelved. |
 | **Marc's server** (`/gmq-test/` on his site) | **124.4**, server 0.4.2 | Marc installed it from his Mac on 3 December (`S=gmq`), with step 7. The 124.7 zip was sent the same afternoon: steps 2 to 6 again (backups `-1203b`), not yet confirmed. |
 | **Server zip** (`engines/gmq-world/GMQ_Server_Test_Folder.zip`) | **124.7**, server 0.4.2 | Commit `e1b73b3a9441aa86ea5cff50bb87cd50ab61a342`, sha256 `789290dfad6611936b8a80c2d766689f2f32a4cba80aeb7eed918654189c1625`, downloaded back from GitHub with the same fingerprint. Built from the game file (`build_test_folder.sh prototypes/kis_station_sketch.html`), never from `docs/index.html`, which carries his address. |
 
