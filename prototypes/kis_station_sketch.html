@@ -493,7 +493,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.4</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.5</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -679,8 +679,8 @@ const OBJ = {
   bench:   { room: 'power',  tiles: [[28, 17]], words: ['bench', 'table', 'blocks', 'block'], label: 'block bench', block: 1 },
   cells:   { room: 'power',  tiles: [[29, 13]], words: ['cells', 'cell', 'emergency', 'meter'], label: 'power cells', stand: [29, 14] }
 };
-const ITEMS = { sruler: 'ship\'s ruler', tape: 'measuring tape', wrench: 'wrench', magnet: 'magnet', keycard: 'key card', chart: 'star chart', badge: 'badge', oil: 'oil can', fuse: 'fuse', burst: 'FlavorBurst', stone: 'glow stone', ckey: 'crystal key', clkey: 'guard key', wstone: 'warm stone', cnote: 'Clockmaker\'s note', blantern: 'broken lantern', lantern: 'lantern', sand: 'soft sand', spring: 'Long Spring' };
-const ITEM_WORDS = { sruler: ['ruler'], tape: ['tape', 'measuring'], wrench: ['wrench', 'spanner', 'tool'], magnet: ['magnet'], keycard: ['keycard', 'key', 'card'], chart: ['chart'], badge: ['badge'], oil: ['oil', 'can', 'oilcan'], fuse: ['fuse'], burst: ['flavorburst', 'fruit', 'burst'], stone: ['stone', 'glow', 'light'], ckey: ['key', 'crystal'], clkey: ['key', 'clockmaker', 'brass'], wstone: ['warm', 'stone', 'pebble'], cnote: ['note', 'letter', 'bottle'], blantern: ['lantern', 'broken', 'tag'], lantern: ['lantern', 'lamp'], sand: ['sand', 'sack'], spring: ['spring', 'coil'] };
+const ITEMS = { sruler: 'ship\'s ruler', tape: 'measuring tape', wrench: 'wrench', magnet: 'magnet', keycard: 'key card', chart: 'star chart', badge: 'badge', oil: 'oil can', fuse: 'fuse', burst: 'FlavorBurst', stone: 'glow stone', ckey: 'crystal key', clkey: 'guard key', wstone: 'warm stone', cnote: 'Clockmaker\'s note', blantern: 'broken lantern', lantern: 'lantern', sand: 'soft sand', spring: 'Long Spring', printstone: 'leaf-print stone' };      /* [124.5] the flat stone from the first dig on Xylophora */
+const ITEM_WORDS = { printstone: ['print', 'fossil', 'flat'], sruler: ['ruler'], tape: ['tape', 'measuring'], wrench: ['wrench', 'spanner', 'tool'], magnet: ['magnet'], keycard: ['keycard', 'key', 'card'], chart: ['chart'], badge: ['badge'], oil: ['oil', 'can', 'oilcan'], fuse: ['fuse'], burst: ['flavorburst', 'fruit', 'burst'], stone: ['stone', 'glow', 'light'], ckey: ['key', 'crystal'], clkey: ['key', 'clockmaker', 'brass'], wstone: ['warm', 'stone', 'pebble'], cnote: ['note', 'letter', 'bottle'], blantern: ['lantern', 'broken', 'tag'], lantern: ['lantern', 'lamp'], sand: ['sand', 'sack'], spring: ['spring', 'coil'] };
 const VERBS = {
   look: ['look', 'l', 'examine', 'x', 'read', 'see', 'check', 'inspect', 'search', 'watch'],
   take: ['take', 'get', 'grab', 'pick', 'lift', 'eat', 'bite', 'taste'], open: ['open', 'unlock'], push: ['push', 'pull', 'move', 'shove', 'slide'],
@@ -1161,7 +1161,7 @@ const DO = {
   cells: { look: () => S.done.blocks ? 'The power cells glow a steady green.' : 'Emergency power cells. Their blocks flicker. Type: use cells.', use: () => { if (S.done.blocks) return 'The power is steady.'; startBlocks(); return 'The cells show their blocks.'; }, open: () => DO.cells.use(), push: () => DO.cells.use(), take: 'They are part of the wall.' }
 };
 const NOPE = { look: 'You see nothing special.', take: 'You cannot take that.', open: 'It does not open.', push: 'It does not move.', use: 'Nothing happens.', talk: 'It does not answer.' };
-const ITEM_LOOK = { sruler: 'Your ship\'s ruler, marked in centimetres. The storm did not shake its numbers off.', tape: 'A Measuronian measuring tape, marked in centimetres and half centimetres. Its marks will never shake off.', wrench: 'A heavy wrench. Good for screws and loose arms.', magnet: 'A strong magnet on a string.', keycard: 'A key card. It fits a slot somewhere.', chart: 'The old captain\'s star chart. On its back is a map of this station. It has a strip that would fit a thin slot.', badge: 'A captain’s badge. You are wearing it.', oil: 'A small oil can. Good for rusty things.', fuse: 'A spare fuse. It fits a fuse box.', burst: 'A FlavorBurst. It changes flavour with every bite. Someone may want it.', stone: 'A glow stone. It glows as far as your hand.', clkey: 'The guard key: a small brass key, with a gear for a handle. "Clockmaker" is scratched on it.', wstone: 'A flat stone from Cougar Rock. It is warm, and it stays warm.', cnote: 'The Clockmaker\'s note, from a bottle in the slow pond. It says: "I built a brass cougar to guard the time portal by night. The Council said no. My guard key sends it to its post. I hid the key in a tin box, on my little boat."', ckey: 'A crystal key from the Energy Council. It opens the tower.', blantern: 'The Clockmaker\'s broken lantern. Its glass is smashed, and its stone is dark. The tag has a maker\'s mark: a number in a ring.', lantern: 'A Nomad lantern: a glow stone behind clear glass. Its light fills a room.', sand: 'A sack of soft sand from Xylophora. It is as soft as flour.', spring: 'The Long Spring. It never runs down. It fits an engine core. The Council has the last one.' };
+const ITEM_LOOK = { printstone: 'A flat stone with a square leaf pressed into it, from long, long ago.', sruler: 'Your ship\'s ruler, marked in centimetres. The storm did not shake its numbers off.', tape: 'A Measuronian measuring tape, marked in centimetres and half centimetres. Its marks will never shake off.', wrench: 'A heavy wrench. Good for screws and loose arms.', magnet: 'A strong magnet on a string.', keycard: 'A key card. It fits a slot somewhere.', chart: 'The old captain\'s star chart. On its back is a map of this station. It has a strip that would fit a thin slot.', badge: 'A captain’s badge. You are wearing it.', oil: 'A small oil can. Good for rusty things.', fuse: 'A spare fuse. It fits a fuse box.', burst: 'A FlavorBurst. It changes flavour with every bite. Someone may want it.', stone: 'A glow stone. It glows as far as your hand.', clkey: 'The guard key: a small brass key, with a gear for a handle. "Clockmaker" is scratched on it.', wstone: 'A flat stone from Cougar Rock. It is warm, and it stays warm.', cnote: 'The Clockmaker\'s note, from a bottle in the slow pond. It says: "I built a brass cougar to guard the time portal by night. The Council said no. My guard key sends it to its post. I hid the key in a tin box, on my little boat."', ckey: 'A crystal key from the Energy Council. It opens the tower.', blantern: 'The Clockmaker\'s broken lantern. Its glass is smashed, and its stone is dark. The tag has a maker\'s mark: a number in a ring.', lantern: 'A Nomad lantern: a glow stone behind clear glass. Its light fills a room.', sand: 'A sack of soft sand from Xylophora. It is as soft as flour.', spring: 'The Long Spring. It never runs down. It fits an engine core. The Council has the last one.' };
 
 /* =====================================================================
    THE PARSER. Two to four words: VERB THING, or USE THING ON THING.
@@ -1184,6 +1184,42 @@ const strayed = () => { if (FOCUS) FOCUS.moved = true; };
 const focusOf = key => FOCUS && FOCUS.k === key && !FOCUS.moved ? FOCUS.id : null, VAGUE = ['it', 'that', 'this', 'them', 'him', 'her', 'on', 'with', 'here'];
 function nearObj() { const c = Object.keys(OBJ).filter(i => OBJ[i].room === S.room && objOn(OBJ[i]) && (OBJ[i].tiles || []).some(t => Math.hypot(t[0] - P.x, t[1] - P.y) < 1.7)); return c.length === 1 ? c[0] : null; }
 function askWhat(out, draft, text) { $('cmd').value = draft; mark(); out(text + ' Tap a thing.'); }
+/* [124.5] LOOK UNDER, BEHIND, IN: the Tally way (version 123), carried to the station, Voltara, the small worlds and Xylophora.
+   [Marc, 2026-12-02: everything seen answers look at, under, behind and in; looking at a thing never does the looking under.]
+   Before, these parsers threw "under" and "behind" away, so "look under rock" gave only the rock's look (false endings note, section 4).
+   - A thing with its own answer (LOOKP_ANS, or under/behind/in on a Xylophora thing) gives it. Where something is hidden, looking finds it,
+     as under Tally's beds: the bolt under the chair, the chip under the plate, the shell box on a small world.
+   - Any other thing: Tally's own quiet lines ("Nothing under it but dust."). "look in" on a thing with no answer keeps its old reply (its look,
+     or opening it), so a toolbox or a locker answers as before. People and creatures keep their old replies. */
+const LOOKP = { under: 'under', underneath: 'under', beneath: 'under', below: 'under', behind: 'behind', in: 'in', inside: 'in', into: 'in' };
+const LOOKP_ANS = {
+  station: {
+    chair: { under: () => { if (S.chair) return null; S.chair = true; save(); beep(200, .15); return 'You crouch and look under the chair. A bolt lies between its wheels.'; } },
+    plate: { under: () => S.plate ? null : DO.plate.open() },
+    crate: { behind: () => S.crate ? 'Behind the crate: the gap in the wall.' : 'The crate stands tight against the wall. Behind it, a dark gap in the wall.' },
+    stack: { behind: () => S.crate ? null : 'The crates stand tight against the wall. Behind the loose one by the wall, the dark looks deeper.' },
+    poster: { behind: () => S.poster ? 'Behind the poster: the switch, turned on.' : 'You lift a corner of the poster. Something is fixed to the wall behind it.' } },
+  planet: {
+    rock: { behind: () => S.rock ? null : 'Something small and wooden peeks out from behind the rock.' },
+    tree: { under: 'Roots, and soft ground between them.' },
+    fountain: { in: () => VDO.fountain.take() } } };
+function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|check|peek|search|examine|x)$/.test(tk[0])) return false;
+  let i = 1; if (tk[i] === 'at') i++; const prep = LOOKP[tk[i]]; if (!prep) return false;
+  const rest = tk.slice(i + 1).filter(w => ['the', 'a', 'an', 'my', 'of', 'that', 'this'].indexOf(w) < 0); if (!rest.length) return false;
+  const hit = words => words && rest.some(r => words.indexOf(r) >= 0);
+  let th = null, ans, label, who = false, mode = S.mode === 'planet' ? 'planet' : S.mode;
+  if (S.mode === 'station' || !S.mode) { const id = Object.keys(OBJ).find(k => OBJ[k].room === S.room && objOn(OBJ[k]) && hit(OBJ[k].words)); if (!id) return false; th = id; label = OBJ[id].label || id; who = !!(DO[id] && DO[id].talk); ans = (LOOKP_ANS.station[id] || {})[prep]; mode = 'station'; }
+  else if (S.mode === 'planet') { const t = vThings().find(t => hit(t.words) || (t.spot && hit(t.spot.name.toLowerCase().split(' ')))); if (!t) return false; const id = Object.keys(VT).find(k => VT[k] === t) || t.id; th = id; label = t.spot ? t.spot.name.toLowerCase() : t.label; who = !!(VDO[id] && VDO[id].talk); ans = (LOOKP_ANS.planet[id] || {})[prep]; }
+  else if (S.mode === 'world') { const w = WORLD(), k = wKit(w.at), t = wThings(k).find(t => hit(t.words)); if (!t) return false; th = t.id; label = t.label; who = t.id === 'creature';
+    if (t.id === k.at && prep !== 'behind') ans = () => w.finds.indexOf(k.n) >= 0 ? 'Under it: the shell box, open and empty.' : wDo(k, t, 'touch'); }
+  else if (S.mode === 'xylo') { const t = XT.filter(t => (!t.when || t.when()) && hit(t.words)).sort((a, b) => xDist(a) - xDist(b))[0]; if (!t || xDist(t) > 5.5) return false; th = t.id; label = t.label; who = !!t.talk; ans = t[prep];
+    if (t.id === 'ring' && prep !== 'behind') ans = 'In the middle of the ring, the sand is soft.'; }
+  else return false;
+  if (ans === undefined && (who || prep === 'in')) return false;      /* people and creatures, and "look in" with no answer: as before */
+  let r = typeof ans === 'function' ? ans() : ans;
+  if (r === null || r === undefined) { if (typeof ans === 'function' && r === undefined) { out(null); return true; }      /* the answer said it itself (a secret) */
+    const list = TNOTHING[prep] || TNOTHING.under, n = label.length % list.length; r = list[n].replace('{the}', 'the ' + label); }
+  out(r); return true; }
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
   if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
@@ -1193,6 +1229,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (rude(raw)) return say('Kind words only, cadet. Try a command like: look, take, open, push, use, go.', '…');
   let shown = echoSafe(raw); const out = s => { if (s) say(s, shown); else { lines.push({ you: shown }); drawLog(); } };
   if (S.mode === 'intro' || S.mode === 'arrive') return out('Tap Next to go on.');
+  if (!widget && lookPrep(text, out)) return;      /* [124.5] look under, behind, in: the Tally way, on the station, Voltara, the small worlds and Xylophora */
   if (S.mode === 'space') return actSpace(text, out);
   if (S.mode === 'planet') return actPlanet(text, out);
   if (S.mode === 'world') return actWorld(text, out);
@@ -5794,7 +5831,7 @@ const VDO = {
   farcity: { look: () => V().plan ? 'The city across the river. Lights shine in the streets you chose.' : 'A city, far across the river. Every window is dark.' },
   sky: { look: 'Rainbow skies. Clouds like cotton candy.', take: 'You cannot reach the clouds.' },
   gumble: { look: () => V().fed ? 'The Gumblefish giggles and blows a bubble.' : 'A Gumblefish giggles in the sparkling river. It keeps looking at the fruit tree.',
-    talk: () => V().crossed ? 'The Gumblefish says: hop over any time!' : V().fed ? startStones() || 'The Gumblefish says: I call a number. You hop to the nearest hundred!' : 'The Gumblefish says: I am SO hungry. Bring me a FlavorBurst and I will call up the stepping stones.',
+    talk: () => V().crossed ? 'The Gumblefish says: hop over any time!' : V().fed ? startStones() || 'The Gumblefish says: I call a number. You hop to the nearest hundred!' : has('burst') ? 'The Gumblefish sniffs the air near your Bag. Its eyes go wide. It says: I am SO hungry. Bring me a FlavorBurst and I will call up the stepping stones.' : 'The Gumblefish says: I am SO hungry. Bring me a FlavorBurst and I will call up the stepping stones.',      /* [124.5] holding one: the fish notices (false endings note, 2.1) */
     use: it => { if (V().fed) return VDO.gumble.talk(); if (!it && has('burst')) it = 'burst'; if (it !== 'burst') return has('burst') ? 'The Gumblefish says: I only want a FlavorBurst.' : 'The Gumblefish says: I am SO hungry. I only want a FlavorBurst. They grow on the tree by your ship.'; S.inv = S.inv.filter(i => i !== 'burst'); V().fed = true; save(); drawBag(); beep(700, .15); return 'Gulp! The Gumblefish spins. Four stones rise out of the river. Talk to it to cross.'; }, take: 'It slips away, giggling.' },
   stones: { look: () => V().fed ? 'Four stepping stones. Each has a number carved on it.' : 'The river is wide and deep. There is no way across yet.', use: () => V().crossed ? vCross() : V().fed ? startStones() || 'You step up to the first stone.' : 'There is nothing to stand on. The Gumblefish may know a way.', take: 'It is far too heavy.' },
   notice: { look: 'A notice from the Galactic Council: SOS. VOLTARA HAS AN ENERGY CRISIS. THE ENERGY COUNCIL NEEDS HELP. COME TO THE HALL.' },
@@ -5877,7 +5914,7 @@ function tapPlanet(e) {
   if (widget) return say('Finish this first. Or tap Leave.');
   if (x > .93 && VSC[sc].e) return say(vWalkOut('e')); if (x < .07 && VSC[sc].w) return say(vWalkOut('w'));
   const near = vThings().filter(t => t.x != null && Math.abs(t.x - x) < (t.spot ? .045 : .06) && y > .2).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0], id = near || (y < .14 && !VSC[sc].inside ? { words: ['sky'] } : null);
-  if (id) return act(`${/^(look|take|open|push|use|talk|eat)$/.test(draft) ? draft : id.tap || 'look'} ${id.spot ? id.spot.name.toLowerCase() : id.words[0]}`);
+  if (id) { const nm = id.spot ? id.spot.name.toLowerCase() : id.words[0]; return act(/ (on|to)$/.test(draft) ? `${draft} ${nm}` : `${/^(look|take|open|push|use|talk|eat|give|feed|dig)$/.test(draft) ? draft : id.tap || 'look'} ${nm}`); }      /* [124.5] "give", "feed", "dig" and "use the X on" are kept, as on Chronosia: "give" and a tap on the Gumblefish ran "talk", and the fish asked for a FlavorBurst the child was holding (false endings note, 2.1) */
   let tx = Math.max(.03, Math.min(.97, x)); if (sc === 'river' && !V().crossed) tx = Math.min(tx, .19); if (sc === 'river' && V().crossed && tx > .22 && tx < .78) return say(vCross()); strayed(); PL.to = tx; PL.then = null;
 }
 
@@ -6383,6 +6420,7 @@ function cHint() { const c = C(), miss = Object.keys(CPL).filter(k => k !== 'S' 
   const k = Object.keys(CPL).find(k => cFound(k) && CPL[k].q.some(cQuestOpen)); if (k) return `The ${CPL[k].name} needs you.`;
   { const m = cMore('map'); if (m) return m; }
   if (miss.length) return !cFound('K') ? 'Cross the bridge. Follow the path north.' : miss.indexOf('G') >= 0 && miss.length === 1 ? 'One place is still hidden. Look for a gap in the trees, north of the long path.' : 'There are places you have not found. Walk into the mist.';
+  if (!CK().gears) return 'The jobs out in the open are done. The cave in the hills is still dark.';      /* [124.5] not "every job is done" while the cave is ahead (false endings note, 2.3) */
   return 'Every job on Chronosia is done. You can still catch time wisps. Or walk back to your ship.'; }
 
 /* ---- the Council's book [Source: Marc's booklet, "Council of Timekeepers: Annual Timetable". His words, page for page. His photos are not copied.] */
@@ -6666,7 +6704,7 @@ function cMore(at) { const c = C(), k = CK(), D = c.done;
   if (at === 'shop') return !k.plan ? 'Look at the plan on the wall.' : k.guard ? null : !D.cougar ? 'The plan shows the Clockwork Cougar, at Cougar Rock. Wind its clock first.' : has('clkey') ? 'Take the guard key to the Clockwork Cougar.' : 'The plan needs the guard key. ' + cKeyTrail();
   if (at === 'grove') return !D.tortoise || k.bottle ? null : k.tsecret ? 'Tap the slow pond. Now you can dive.' : has('wstone') ? 'Give the warm stone to the tortoise.' : 'The tortoise is cold. The stones at Cougar Rock are warm.';
   if (at === 'ridge') return !D.cougar || k.guard ? null : has('clkey') ? 'Use the guard key on the cougar.' : 'Look behind the cougar\'s ear. ' + cKeyTrail();
-  if (at === 'map') return cLamp() && !k.gears ? 'Your lantern could light the dark cave.' : has('blantern') && !k.ktold ? 'The broken lantern has a maker\'s mark. The Tower Keeper knows old things.' : has('wstone') && !k.tsecret ? 'You carry a warm stone. The tortoise in the grove is cold.' : has('clkey') && D.cougar && !k.guard ? 'The Clockwork Cougar has a keyhole behind its ear.' : null;
+  if (at === 'map') return cLamp() && !k.gears ? 'Your lantern could light the dark cave.' : has('blantern') && !k.ktold ? 'The broken lantern has a maker\'s mark. The Tower Keeper knows old things.' : has('wstone') && !k.tsecret ? 'You carry a warm stone. The tortoise in the grove is cold.' : has('clkey') && D.cougar && !k.guard ? 'The Clockwork Cougar has a keyhole behind its ear.' : has('blantern') ? 'The broken lantern is heavy in your Bag. Its maker\'s mark is Nomad work.' : null;      /* [124.5] once the Keeper has named the Nomads, the map still points to the lantern (false endings note, 2.3) */
   return null; }
 /* THE BLACK CAVE (version 96).   [Source: Marc, 2026-11-23: "A black cave. Need lantern. Lanterns are made on another planet. Go there. They need soft sand...
    Use math to calculate how much sand. Told they need a glow stone... Finally go to cave. Somehow leads to an epic card." "I would've said they cannot see anything."]
@@ -7483,8 +7521,14 @@ function xShare() { const c = XY(), v = xNums(c.seed), A = v.field[0] * v.field[
 function xHum() { const c = XY(); if (c.finds.indexOf('hum') >= 0) return 'The giant sleeps on. Deep inside, it still hums your tune.'; c.hum = (c.hum || 0) + 1; save();
   if (c.hum === 1) return 'You say hello. The giant does not wake. Its side rises and falls, very slowly.'; if (c.hum === 2) return 'You speak louder. Nothing. One breath takes a whole minute.';
   c.finds.push('hum'); S.log.push({ what: 'Xylophora: the giant hums', skill: 'A secret', result: 'found' }); save(); chime(); card(); return 'You hum a tune. Deep inside the giant, something hums back. One long, low note. The squares of the ground shake. You earn a card.'; }
-function xDig() { const c = XY(); if (c.x !== XDIG[0] || c.y !== XDIG[1]) return 'You lift a square of ground. Under it is more ground, also square. You put it back.'; if (c.finds.indexOf('print') >= 0) { if (!has('sand') && !(S.lant || {}).glass && !has('lantern')) { give('sand'); save(); beep(700, .1); return 'You dig again, under the print. The sand there is soft as flour. You fill a sack with it.'; } return 'You dug here before. The stone with the leaf print lies in the sand. The sand under it is soft as flour.'; }      /* [Source: Marc, 2026-11-23: "I dug in the sand on that one planet and I didn't collect soft sand. I got a flat leaf."] The print first; then soft sand. */
-  c.finds.push('print'); S.log.push({ what: 'Xylophora: the leaf print', skill: 'A secret', result: 'found' }); save(); chime(); card(); return 'You dig in the sand between the cacti. Clink! A flat stone, with a print pressed into it: a square leaf, from long, long ago. You earn a card.'; }
+function xDig(wantSand) { const c = XY(); if (c.x !== XDIG[0] || c.y !== XDIG[1]) return 'You lift a square of ground. Under it is more ground, also square. You put it back.';
+  const sandOk = () => !has('sand') && !(S.lant || {}).glass && !has('lantern');
+  if (c.finds.indexOf('print') >= 0) { if (sandOk()) { give('sand'); save(); beep(700, .1); return 'You dig again, under the print. The sand there is soft as flour. You fill a sack with it.'; } return c.pst ? 'You dug here before. The sand is soft as flour.' : 'You dug here before. The stone with the leaf print lies in the sand. The sand under it is soft as flour.'; }      /* [Source: Marc, 2026-11-23: "I dug in the sand on that one planet and I didn't collect soft sand. I got a flat leaf."] The print first; then soft sand. */
+  c.finds.push('print'); S.log.push({ what: 'Xylophora: the leaf print', skill: 'A secret', result: 'found' }); save(); chime(); card();
+  /* [124.5, false endings note 1 and Marc's yes of 3 December] the card is not the end: the line names the soft sand under the stone, in the glassmaker's own word.
+     A child who asked for sand ("take sand", "dig sand") gets it now too: the child who did what the glassmaker said is never tricked. */
+  if (wantSand && sandOk()) { give('sand'); save(); return 'You dig in the sand between the cacti. Clink! A flat stone, with a print pressed into it: a square leaf, from long, long ago. You earn a card. Under the stone, the sand is soft as flour. You fill a sack with it.'; }
+  return 'You dig in the sand between the cacti. Clink! A flat stone, with a print pressed into it: a square leaf, from long, long ago. You earn a card. Under the stone, the sand is soft as flour.'; }
 /* STONE PATHS ON XYLOPHORA [Source: Marc's idea, job C: "fetch stones, lay them down". Marc, 2026-11-21, agreed: decisions 16 and 19.]
    [Proposal] The families need paths before the rains: join the Home, the Hospital and the Food Store across the building ground.
    Grass squares need 3 stones; mud squares need 5. The child counts the stones and writes the total before building: nothing adds it up for them.
@@ -7688,6 +7732,8 @@ const XT = [
   { id: 'field', label: 'herder’s field', words: ['field', 'meadow', 'fence'], fn: (x, y) => { const f = xNums(XY().seed).field; return x >= XR.field[0] && y >= XR.field[1] && x < XR.field[0] + f[0] && y < XR.field[1] + f[1]; }, look: 'A fenced field in the Modular Meadows. Sweet grass, in squares.' },
   { id: 'herder', label: 'origami herder', words: ['herder', 'origami', 'paper', 'folder'], at: [33, 18], who: 1, look: () => 'A creature as thin as paper, folded like origami. It unfolds a little to look at you.' + (XY().done.share && xShapeNext() ? ' Little paper creatures crowd round its feet.' : ''), talk: xShare, take: 'It folds itself flat, and slips out of your hands.', push: 'It folds itself flat. You push nothing.' },
   { id: 'pond', label: 'square pond', words: ['pond', 'water', 'lake'], rect: [2, 14, 4, 3], look: 'A square pond. The water is still. You can see the bottom: more squares.', take: 'The water runs through your gloves.', use: 'You splash. Square ripples.' },
+  { id: 'pstone', label: 'flat stone', words: ['stone', 'print', 'fossil', 'flat'], at: XDIG, when: () => XY().finds.indexOf('print') >= 0 && !XY().pst, look: 'A flat stone with a square leaf pressed into it.', under: 'Under the stone, the sand is soft as flour.', behind: 'Only sand, all around it.',      /* [124.5] the stone the first dig names is really there (false endings note 1) */
+    take: () => { XY().pst = true; give('printstone'); save(); beep(620, .06); return 'You take the flat stone with the leaf print. It is heavier than it looks.'; }, push: 'You tip it up. Under it, the sand is soft as flour.' },
   { id: 'ring', label: 'ring of cacti', words: ['cactus', 'cacti', 'ring'], rect: [31, 21, 5, 3], look: 'Circular Cacti, standing in a ring. Each one is perfectly round, and very sharp. The sand in the middle is soft.', take: 'Ouch! No.', push: 'Ouch! No.' },
   { id: 'pines', label: 'Polygonal Pines', words: ['pine', 'pines', 'forest', 'woods'], tile: 'P', look: 'Polygonal Pines. Every branch is a triangle. They grow too thick to walk through.', take: 'A branch snaps off. It is only a triangle of wood. You drop it.', push: 'The pines do not move.' }
 ];
@@ -7714,9 +7760,10 @@ function xAct(text, out) { if (widget) return out('Finish this first. Or tap Lea
   if (verb === 'fly' || (verb === 'use' && rest.some(r => r === 'ship' || r === 'rocket'))) { if (Math.abs(c.x - XSTART[0]) + Math.abs(c.y - XSTART[1]) <= 1) return leaveXylo(out); xGo(XSTART[0], XSTART[1], () => leaveXylo(say)); return out('You walk to your ship.'); }
   /* [Marc, 2026-11-21: "the cactus with the sand spot in the middle... We can't dig it?"] The ring says its sand is soft, so "dig sand" or "dig cactus" from nearby
      now walks into the middle and digs there. Before, it dug wherever the cadet stood and found only more ground. */
-  if (verb === 'take' && rest.some(r => ['sand', 'soft'].includes(r))) { if (c.x !== XDIG[0] || c.y !== XDIG[1]) { xGo(XDIG[0], XDIG[1], () => say(xDig())); return out('You step carefully between the cacti, to the soft sand.'); } return out(xDig()); }
-  if (verb === 'dig' && rest.some(r => ['sand', 'cactus', 'cacti', 'ring', 'middle', 'soft'].includes(r)) && (c.x !== XDIG[0] || c.y !== XDIG[1])) { xGo(XDIG[0], XDIG[1], () => say(xDig())); return out('You step carefully between the cacti, to the soft sand.'); }
-  if (verb === 'dig') return out(xDig());
+  if (verb === 'take' && rest.some(r => ['sand', 'soft'].includes(r))) { if (c.x !== XDIG[0] || c.y !== XDIG[1]) { xGo(XDIG[0], XDIG[1], () => say(xDig(true))); return out('You step carefully between the cacti, to the soft sand.'); } return out(xDig(true)); }
+  const wantSand = rest.some(r => ['sand', 'soft'].includes(r));      /* [124.5] "dig sand" asks for sand */
+  if (verb === 'dig' && rest.some(r => ['sand', 'cactus', 'cacti', 'ring', 'middle', 'soft'].includes(r)) && (c.x !== XDIG[0] || c.y !== XDIG[1])) { xGo(XDIG[0], XDIG[1], () => say(xDig(wantSand))); return out('You step carefully between the cacti, to the soft sand.'); }
+  if (verb === 'dig') return out(xDig(wantSand));
   if (verb === 'leave') return out('You are out in the open already. To leave Xylophora, walk to your ship and type: fly.');
   const bk = XBK.find(b => XT.find(t => t.id === b).words.some(w => rest.indexOf(w) >= 0));
   if (verb === 'build' && rest.some(r => r === 'wall' || r === 'walls')) { const b = bk && c.fl[bk] ? bk : XBK.filter(o => c.fl[o] && !c.wl[o]).sort((p, q) => Math.hypot(c.fl[p][0] - c.x, c.fl[p][1] - c.y) - Math.hypot(c.fl[q][0] - c.x, c.fl[q][1] - c.y))[0]; if (!b) return out(XBK.some(o => c.fl[o]) ? 'Every floor has its wall.' : 'Mark a floor first. Its order is on the board.'); const f = c.fl[b], far = Math.hypot(Math.max(f[0] - c.x, 0, c.x - (f[0] + f[2] - 1)), Math.max(f[1] - c.y, 0, c.y - (f[1] + f[3] - 1))); if (far <= 2.5) { out(null); return void xWalls(b); } const sp = xSpot({ rect: f }); out(`You walk to the ${XB[b]}.`); return void xGo(sp[0], sp[1], () => xWalls(b)); }
@@ -7728,6 +7775,7 @@ function xAct(text, out) { if (widget) return out('Finish this first. Or tap Lea
   if (verb === 'take' && rest.some(r => r === 'leaf' || r === 'leaves') && c.done.floors && !c.done.roofs) { const b = XBK.filter(o => c.fl[o] && (c.roof[o] || []).length && Math.hypot(Math.max(c.fl[o][0] - c.x, 0, c.x - (c.fl[o][0] + c.fl[o][2] - 1)), Math.max(c.fl[o][1] - c.y, 0, c.y - (c.fl[o][1] + c.fl[o][3] - 1))) <= 3)[0]; if (b && Math.min.apply(null, XTREE.map(t => Math.hypot(t[0] - c.x, t[1] - c.y))) > 6) { const f = c.fl[b], i = c.roof[b][c.roof[b].length - 1], cols = Math.ceil(f[2] / 2); out(null); return void xLayAt(f[0] + 2 * (i % cols), f[1] + 2 * Math.floor(i / cols), true); } }
   if (verb === 'look' && !th && !rest.length) return out(`${xPlaceName()}, on Planet Xylophora. The ground is a patchwork of squares, as far as the mist. ${xHere().filter(h => h[0] !== 'fly').length ? 'Near you: ' + xHere().filter(h => h[0] !== 'fly').map(h => h[1].replace('✓ ', '')).join(', ') + '.' : 'Nothing is near you but grass.'}`);
   if (!verb) return th ? out(softTry(tk[0], th.label, 'look, talk, take or use')) : netAsk(text, softNone(tk[0]) || 'Xylophora does not know that yet. Try: look, talk, take, use, build, go north.', out);
+  if (!th && verb === 'look') { const it = S.inv.find(i => (ITEM_WORDS[i] || []).some(w => rest.indexOf(w) >= 0)); if (it && ITEM_LOOK[it]) return out(ITEM_LOOK[it]); }      /* [124.5] a thing in the Bag answers look (the leaf-print stone) */
   if (!th) return vague ? askWhat(out, tk[0] + ' ', `${tk[0][0].toUpperCase() + tk[0].slice(1)} what?`) : netAsk(text, rest.some(r => XT.some(t => t.words.indexOf(r) >= 0)) ? 'You have not found that yet. Walk into the mist.' : 'You do not see that here.', out);
   const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb;
   const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `The ${th.label} does not answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that. It is not yours.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
@@ -7854,7 +7902,7 @@ const lJobs = [['rod', 'Mend the measuring rod (the Workshop)'], ['hall', 'Measu
 /* ---- the things in each place */
 const LT = [
   { id: 'ship', sc: 'strip', x: .12, words: ['ship', 'rocket'], label: 'your ship', look: 'Your ship, on the Landing Strip. To leave Brindaro, type: fly.' },
-  { id: 'guide', sc: 'strip', x: .5, words: ['measuronian', 'guide', 'alien', 'person', 'helper'], label: 'a Measuronian', tap: 'talk', look: 'A Measuronian. A measuring tape curls behind it like a tail. It holds a peg and a ruler.', talk: () => lExample(), use: () => lExample() },
+  { id: 'guide', sc: 'strip', x: .5, words: ['measuronian', 'guide', 'alien', 'person', 'helper', 'peg'], label: 'a Measuronian', tap: 'talk', look: 'A Measuronian. A measuring tape curls behind it like a tail. It holds a peg and a ruler.', talk: () => lExample(), use: () => lExample() },
   { id: 'sign', sc: 'strip', x: .82, words: ['sign', 'signpost', 'post', 'arrow'], label: 'signpost', look: 'A signpost. Its arrow points east: WORKSHOP. The distance on it is blank. The numbers fell off.' },
   { id: 'foreman', sc: 'shop', x: .25, words: ['foreman', 'measuronian', 'builder', 'alien', 'person'], label: 'the foreman', tap: 'talk', look: 'The workshop foreman. Sawdust in its whiskers.', talk: () => lRod(), use: () => lRod() },
   { id: 'rod', sc: 'shop', x: .62, words: ['rod', 'measuring', 'stick', 'bench'], label: 'the measuring rod', tap: 'use', look: () => LEN().done.rod ? 'The measuring rod: one metre long, marked again in halves and quarters.' : 'The measuring rod. It is one metre long. Every mark on it has gone.', use: () => lRod() },
@@ -7898,8 +7946,14 @@ function lWalkOut(d) { strayed(); const sc = LEN().sc, to = LSC[sc][d]; if (!to)
 /* ---- what the cadet types */
 function lAct(text, out) { if (widget) return out('Finish this first. Or tap Leave.'); const tk = text.split(/\s+/).filter(t => ['the', 'a', 'an', 'my', 'at', 'to', 'with', 'on', 'please'].indexOf(t) < 0); if (!tk.length) return;
   const VB = { look: ['look', 'l', 'see', 'read', 'check', 'examine'], use: ['use', 'open', 'push', 'measure', 'mend', 'fix', 'feed', 'play'], talk: ['talk', 'ask', 'speak', 'say', 'hi', 'hello', 'face', 'fight'], go: ['go', 'walk', 'run'], fly: ['fly', 'leave', 'launch', 'takeoff'], hint: ['hint', 'help'] };
-  const verb = Object.keys(VB).find(v => VB[v].indexOf(tk[0]) >= 0), rest = verb ? tk.slice(1) : tk;
+  let verb = Object.keys(VB).find(v => VB[v].indexOf(tk[0]) >= 0), rest = verb ? tk.slice(1) : tk;
   if (verb === 'hint') return out(lHint());
+  /* [124.5] the ship's ruler in the Bag: "use ruler", "measure with ruler", or "measure" alone go to what there is to measure here (false endings note, 2.4).
+     Before, no thing on Brindaro had the word "ruler", so the child holding it was told "You do not see that here". */
+  const ruler = rest.some(r => r === 'ruler') && has('sruler') && !lThings().some(t => t.words.indexOf('ruler') >= 0);
+  if (verb === 'look' && ruler) return out(ITEM_LOOK.sruler);
+  if (verb === 'look' && rest.indexOf('peg') >= 0 && LEN().sc === 'strip') return out('A small wooden peg in the Measuronian\'s hand. It holds the end of a measuring tape to the ground.');
+  if ((ruler && (verb === 'use' || !verb)) || (tk[0] === 'measure' && !rest.length)) { const t = lThings().find(t => t.tap === 'use') || lThings().find(t => t.id === 'guide' || t.id === 'guardian'); if (!t) return out('Nothing here needs measuring. Your ruler goes back in your Bag.'); verb = 'use'; rest = [t.words[0]]; }
   const dir = (verb === 'go' || !verb) && ({ east: 'e', e: 'e', right: 'e', west: 'w', w: 'w', left: 'w' })[rest[0]];
   if (dir) return out(lWalkOut(dir));
   if (verb === 'fly' || (verb === 'use' && rest.some(r => r === 'ship' || r === 'rocket'))) { if (LEN().sc !== 'strip') return out('Your ship is on the Landing Strip, to the west.'); if (PL.x < .3) return leaveLen(out); PL.to = .14; PL.then = () => leaveLen(say); return out('You walk to your ship.'); }

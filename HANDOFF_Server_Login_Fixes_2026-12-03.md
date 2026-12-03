@@ -170,3 +170,19 @@ The game file is now **124.1** (`prototypes/kis_station_sketch.html`). The code 
   - Not timed out: the log-in itself (`join`) and saves. A slow save is tried again, as before.
 - **Checked** (`server_class_link_login_test.js` step 7): the server refuses the page (another site), a closed port, and a server that never answers: each reaches the cadet's faces in under 10 s. "Play on this iPad" starts the game at once. On 124.3 the hang case stays on "Getting your game ready…" (the test catches it).
 
+### 124.5 (3 December): the false endings, from `proposals/GMQ_False_Endings_v1_2026-12-03.md` (sections 2.1 to 2.4 and 4)
+Each one was checked in the browser on 124.4 first (`checks/false_endings_test.js` finds 23 problems on 124.4; none on 124.5).
+- **2.1 Voltara's river (a code fault).** `tapPlanet` kept only look, take, open, push, use, talk and eat. Now it also keeps give, feed and dig, and keeps "give the X to" and "use the X on" whole, as Chronosia's tap does. "give" and a tap on the Gumblefish, or "give" on the FlavorBurst and a tap on the fish, now feed it. Talking to it while holding one: "The Gumblefish sniffs the air near your Bag. Its eyes go wide." (the note's line).
+- **2.2 Xylophora's first dig.**
+  - After the card: "Under the stone, the sand is soft as flour." (the note's pick: it echoes the glassmaker's "soft").
+  - The stone is a thing at the dig square: look, look under, look behind, take (it goes in the Bag as the "leaf-print stone"; "look print" answers there too), push.
+  - "take sand" or "dig sand" on the first dig gives the print and the sand. A plain "dig" gives the print only; the second dig gives the sand, as before.
+- **2.3 Chronosia.** With the broken lantern in the Bag, after the Keeper named the Nomads, the map hint says "The broken lantern is heavy in your Bag. Its maker's mark is Nomad work." (the note's line). While the gear door is shut, the last hint says "The jobs out in the open are done. The cave in the hills is still dark." instead of "Every job on Chronosia is done." [Proposal: my line]
+- **2.4 Brindaro.** "use ruler", "measure with ruler" and "measure" alone go to the place's measuring job (the Measuronian's example, the rod, the bench, the Matrix, the Guardian). "look ruler" describes the ship's ruler; "look peg" answers.
+- **4. Look under, behind, in (Marc's rule of 2 December), the Tally way, on the station, Voltara, the small worlds and Xylophora** (`lookPrep`, one place in `act()`):
+  - Where something is hidden, looking finds it, as under Tally's beds: the bolt under the chair; the star chip under the plate (the plate is lifted, as "open plate" does); the shell box under a small world's hiding spot (its lock opens, as a touch does).
+  - Where something is hidden but must still be moved [Proposal, my lines]: behind the crate, "a dark gap in the wall"; behind the stack, "the dark looks deeper"; behind the poster, "Something is fixed to the wall behind it"; behind Voltara's rock, "Something small and wooden peeks out"; under the tall tree, "Roots, and soft ground between them".
+  - Any other thing: Tally's own quiet lines ("Nothing under it but dust."). "look in" a thing with no answer of its own keeps its old reply, so a toolbox or a locker answers as before. People and creatures keep their old replies.
+  - Looking at a thing still never does the looking under (checked: the chair, the rock, the small world's hiding spot).
+- **Not in 124.5** (they wait for Marc): the side lines of section 3 (Tally's birthday hunt, the small worlds' clue lines, the market question of section 5/6).
+
