@@ -20,7 +20,7 @@ fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' 
     await p.setViewportSize({ width: W, height: H }); await p.evaluate(() => window.dispatchEvent(new Event('resize'))); await p.waitForTimeout(500); const r = await st(p);
     ok(r.on === a.on && r.col === a.col && Math.abs(r.stageH - a.stageH) <= 2, `${tag} ${W}x${H}: the keyboard closes: the same layout`, { before: a, after: r }); };
   try {
-    for (const [W, H] of [[1180, 820], [1180, 745], [820, 1180]]) {
+    for (const [W, H] of [[1180, 682], [1180, 820], [1180, 745], [820, 1100], [820, 1180]]) {      /* 1180x682: Chrome on Marc's iPad, sideways (his ?layout photo, 3 December); with the keyboard, about 280 high */
       const mk = async url => { const p = await (await b.newContext({ viewport: { width: W, height: H }, hasTouch: true })).newPage(); p.on('pageerror', e => errs.push(e.message));
         await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; try { ['gmq-cards', 'gmq-flyin', 'gmq-hazards', 'gmq-rats'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} }); await p.goto(URL + url); await p.waitForTimeout(1200); return p; };
       // the log-in boxes, on a server page

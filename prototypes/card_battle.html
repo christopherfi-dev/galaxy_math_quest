@@ -1709,7 +1709,7 @@ function ownBattle(seed){
 /* ---------- a live battle against a classmate (Marc, 29 November: "practice against each other"; live battles: go) ----------
    The game hands in the server's answers (GMQBattleOwn.receive); this page sends its child's moves (host.send) and never touches the network itself.
    Both iPads run the same battle from the same numbered list of moves; on the second seat's iPad it runs turned round, so this child is always side 0. */
-var LV=LIVE?{buf:{},list:[],begun:false,sent:0,asked:0,clock:null,away:[false,false],hold:false,auto:0,rounds:0,stopped:false}:null;
+var LV=LIVE?{buf:{},list:[],begun:false,sent:-1,asked:-1,clock:null,away:[false,false],hold:false,auto:0,rounds:0,stopped:false}:null;
 function liveName(){var n=(LIVE.names||[])[1-LIVE.seat];return (n&&n.cadet)?String(n.cadet).slice(0,30):'Your classmate';}
 function liveShip(i){var n=(LIVE.names||[])[i];return (n&&n.ship)?String(n.ship).slice(0,30):'';}
 function liveHeld(){var n=0;while(LV.buf[n])n++;return n;}   /* the moves held without a gap, from move 0 */
