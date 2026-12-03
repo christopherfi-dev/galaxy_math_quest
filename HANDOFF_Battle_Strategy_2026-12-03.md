@@ -1,7 +1,7 @@
 # Handoff: is the card battle a game of strategy? (from 3 December 2026)
 
 **For:** a new thread, the battle strategy analyst. **Read first:** `CLAUDE.md`, then this file.
-**Your branch:** make your own from `origin/claude/trusting-edison-vl78nc`. Write your report in `proposals/`. **Do not change the game, the battle piece or the card list.** This is an analysis for Marc.
+**Your branch:** make your own from `origin/claude/friendly-battles-2026-12-01` (it holds this file and the newest main branch, 3 December). Write your report in `proposals/`. **Do not change the game, the battle piece or the card list.** This is an analysis for Marc.
 
 ## 1. Marc's question, in his words (3 December)
 
