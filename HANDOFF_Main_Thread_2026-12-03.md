@@ -78,7 +78,7 @@
 - **The builder's queue (3 December):**
   - 124.4: done. On the class link with the meta; the 0.4.2 zip (b9a945b); the Mac steps page with step 7 (`allow_origin`) sent to Marc, 3 December. **Waiting on Marc to run the steps.** Then: ask him to try two iPads (Battles Guide §6) and say what he sees.
   - 124.5: done (b6625e4; merged b7b237f). The false endings that apply Marc's own rules (`proposals/GMQ_False_Endings_v1_2026-12-03.md`, 2.1 to 2.4 and section 4).
-  - 124.6: the Gumblefish line (it notices the FlavorBurst, then says "Bring me a FlavorBurst"), and `server_zip_test` step 8.5 (the bring-back note is not first). Sent 3 December.
+  - **124.6, first: the sideways keyboard fault** (Marc's iPad, 3 December: the log-in box moves when the keyboard opens sideways; reproduced) and the layout stuck after a turn (not reproduced; waiting on his `?layout` photo). Then the Gumblefish line (it notices the FlavorBurst, then says "Bring me a FlavorBurst"), and `server_zip_test` step 8.5 (the bring-back note is not first). Sent 3 December.
   - 125: ☰, as in `proposals/pictures_menu_2026-12-03/`.
   - For Marc later [Proposal, the builder's lines]: the "look under/behind" lines for the hidden spots (crate, poster, rock, tree), and Chronosia's "The cave in the hills is still dark." 
 - **Next decisions to bring Marc (at most two at a time):**
