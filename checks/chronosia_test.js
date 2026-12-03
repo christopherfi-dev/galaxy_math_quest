@@ -140,7 +140,7 @@ const { chromium } = require('playwright'); const path = require('path');
     // leaving a finished planet asks for a report home [decision 15]: answer it, and it is kept
     await p.waitForTimeout(1200); expect(await p.evaluate(() => widget && widget.kind), /^home$/, 'the report home opens on leaving'); await p.click('[data-v="2"]'); await p.click('[data-f="0"]'); await p.click('#try'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => !widget && S.home && S.home.chrono && S.home.chrono.v === 'No'), 'the report home is kept');
-    expect(await say('land'), /You land on Planet Chronosia/, 'land again'); expect(await say('hint'), /Every job on Chronosia is done/, 'the hint when all is done'); expect(await say('go to hall'), /The Council Hall\. A hall of tall pillars/, 'found places stay found');
+    expect(await say('land'), /You land on Planet Chronosia/, 'land again'); expect(await say('hint'), /The jobs out in the open are done\. The cave in the hills is still dark\./, 'the hint when all is done, with the cave still ahead (124.5: never "Every job on Chronosia is done" while the cave is dark; false endings note 2.3)'); expect(await say('go to hall'), /The Council Hall\. A hall of tall pillars/, 'found places stay found');
     } catch (e) { bad.push(`${name}: the test stopped: ${String(e.message).split('\n')[0]} (last words: "${await last().catch(() => '?')}")`); }
     await ctx.close();
   }
