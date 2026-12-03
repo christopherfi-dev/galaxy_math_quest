@@ -24,8 +24,8 @@
 
 | What | Version | Notes |
 |---|---|---|
-| **Class link** (`docs/index.html`) | **123.2** | Pushed 2 December on Marc's "Push to the class the latest update". Live and checked. |
-| **Preview** (`docs/next/index.html`) | **124.1** | Waits on Marc's "push". |
+| **Class link** (`docs/index.html`) | **124.3** | Pushed 3 December on Marc's "push. To class". **No `gmq-api` meta yet**: it goes on with 124.4 (a time limit on finding the server), after Marc installs the 0.4.2 zip and adds `allow_origin`. |
+| **Preview** (`docs/next/index.html`) | **124.3** | 3 December: the log-in fixes (log in first; the viewport line; choice A, without his address). Waits on Marc's "push". |
 | **Marc's server** (`/gmq-test/` on his site) | **120.1**, server 0.4.1 | Marc installed it himself on 2 December ("it worked... the website works"). |
 
 **What is new since 120.1:**
@@ -73,6 +73,15 @@
 - **P1 (answered 3 December: A).** The log-in moves onto the class link. The builder builds it in 124.2. When pushing it to the class link, add the `gmq-api` meta with his server's address to `docs/index.html` only. Give Marc the `allow_origin` line for his `config.php` in chat.
 - **P2. The full picture with a ☰ button** (his 28 November choice; never built). The main thread's pick: ☰ plus Bag in a corner, not the row along the bottom. Pictures from the builder after 124.2, then his yes.
 - **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
+- **P2b. ChatGPT's review (3 December):** yes to the sand clue with a check for false endings (the story thread), and a second required place for each of the five thin standards (the standards thread)? My pick: yes. See the end of `INFO_FROM_MARC.md`.
+- **The builder's queue (3 December):**
+  - 124.4: the time limit on finding the server. Then the 0.4.2 zip, the steps, Marc's `allow_origin` line, and the meta on the class link.
+  - 124.5: the false endings that apply Marc's own rules (`proposals/GMQ_False_Endings_v1_2026-12-03.md`, 2.1 to 2.4 and section 4).
+  - 125: ☰, as in `proposals/pictures_menu_2026-12-03/`.
+- **Next decisions to bring Marc (at most two at a time):**
+  - (a) the small worlds [Conflict]: his 28 November "small worlds A" (no maths at the secret), against the dial locks still built (`GMQ_Thin_Standards_v1_2026-12-03.md` §9, item 5);
+  - (b) 3.OA.5 in J9, packed by person or by month (item 1);
+  - then the market after the glow stone (False Endings item 5), and the Brindaro basket floor and slab (items 2 and 3, with Brindaro's question 9).
 - **P4. Sideways:** if 124.2 is still wrong on his iPad, one photo with `?layout` on the address.
 - Then question 6 (examples done together), then 5, then the rest.
 
@@ -92,7 +101,7 @@
 **From 1 December (all in their notes, each with a pick):**
 7. **The look of the worlds:** `proposals/GMQ_Look_And_Openings_Options_v1_2026-12-01.md` §9. It covers the approach scenes, painting every world, "show, don't tell" openings, the aliens, and the KIS Station painted.
 8. **Galaxy Metrica and Zephyron:** `proposals/GMQ_Metrica_Measurement_Worlds_v1_2026-12-01.md` §7. Lengthar is kept and renamed Brindaro.
-9. **Brindaro's story:** `proposals/GMQ_Lengthar_Story_v3_2026-12-01.md` §8, choices 1b to 8. These are names, the festival, the order, the boxes and the 10 screens. Choice 1 is done: renamed Brindaro on 1 December.
+9. **Brindaro's story** (3 December: add ChatGPT's option to choice 1c, the plank cutter's measuring rod snapped in the storm, in place of "the numbers shaken off every ruler"): `proposals/GMQ_Lengthar_Story_v3_2026-12-01.md` §8, choices 1b to 8. These are names, the festival, the order, the boxes and the 10 screens. Choice 1 is done: renamed Brindaro on 1 December.
 10. **Any sentence and the shared world:** `proposals/GMQ_Interaction_And_Shared_World_v1_2026-12-01.md` §6, choices 2 to 6. These cover the AI narrator on his server, classmates seen in the world, notes left behind, and moving the class to the server.
 11. **"Go" on painted Chronosia** and the next prompt books. Which world is painted next (an order of work only; children choose any world).
 
@@ -109,6 +118,7 @@
 | Thread | Session id | State | Branch |
 |---|---|---|---|
 | **Log-in fixes builder** (new, 3 December) | `session_0175gYCVwg4dHT3VU4zSo3Hd` | Jobs 1 and 2 of `HANDOFF_Server_Login_Fixes_2026-12-03.md`: log in before the cadet choice, and the iPad held sideways. Sends back 124.2. Job 3 waits on Marc (P1). | `claude/server-login-fixes-2026-12-03` |
+| **Design review** (new, 3 December) | `session_0175gYCVYHeTNKynLcKQq6YS` | Writes two notes, builds nothing: false endings (the Xylophora sand clue and others), and a second required place for the five thin standards. `HANDOFF_Design_Review_2026-12-03.md`. | `claude/design-review-2026-12-03` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 121 to 124.1 done. Idle, waiting on Marc's answers (questions 4 to 6 above). Its notes: `proposals/GMQ_Stardust_Build_12*_v1_2026-12-02.md`. | `claude/stardust-build-2026-11-30` |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`. Done: `docs/rooms/tally_visible_things.json` (302 things), the cut-outs for the six things and the vitamins, the grow-light, the bike chart and the height marks. | `claude/painted-rooms-2026-11-30` |
 | **Stardust story** | `session_0175gYCU7EyaZyKSW793cgMS` | Writes only. Checks every new line for Tally Station (the finds, Nok's answers). Its rule: the birthday hunt stays a surprise, so Nok never says trail, quest, secret or birthday. | — |

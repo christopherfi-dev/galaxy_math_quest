@@ -1448,3 +1448,37 @@ These are Marc's words, tidied. They are not on the form above.
   - Measured (124.1, Chromium, 1180×700, sideways): Tally's Docking Bay picture is 748×421 on a 1180×700 screen, with black bands above and below (`proposals/pictures_menu_2026-11-29/tally_124.1_sideways_today.png`). The painted rooms are wide (16:9). Full width would make them about 1160×650, about 2.4 times the area. The old KIS Station rooms are nearly square and limited by height, so they gain only about 6%. Upright, little changes.
   - Answered in chat [Proposal]: it will work, and it matters more now. Do the ☰ version, not the row along the bottom: a sideways iPad is short, and a bottom row takes height, the one thing the rooms lack. Keep the Bag as a second small button. During a task nothing changes. To check after it is built: do children find their Bag and Cards without help?
   - Done: the log-in builder (`session_0175gYCVwg4dHT3VU4zSo3Hd`) builds A in 124.2. After 124.2 it makes pictures of the ☰ version at three sizes, for Marc to decide on before it is built.
+- **ChatGPT's review of the game, pasted by Marc (3 December, to the main thread): "Analysis?"** ChatGPT played the class link (123.2), the Algora and painted Chronosia test pages, and read the code and the tracker. It did not play on an iPad or watch children.
+  - Checked against the game and the notes:
+    - **True:** Xylophora's first right dig gives the leaf print, a card and the chime. The soft sand comes only on a second dig, with no hint (`xDig`). Marc hit this himself on 23 November.
+    - **True:** the tracker has 110 live rows and all 25 standards. Five standards are met in one task only: 3.OA.5 (optional, XY-10), 3.MD.5, 3.MD.6, 3.G.2, and 3.G.1 in full. The small worlds' locks are rounding and adding or subtracting tens.
+    - **True:** the lantern trail (the glow stone "lights your hand"; 300 gems on Planet R).
+    - **Half true:** Brindaro v3 says the storm "shook the numbers off every ruler in town". The ship's ruler (`sruler`) survives, but it is given on landing, not carried from the station.
+    - **Not confirmed:** "children trying paths the picture suggested were exits". The nearest are Marc's own notes on Algora and painted Chronosia.
+  - Answered in chat [Proposal]:
+    - (1) The sand clue ("Fine pale sand trickles from the hollow underneath."), and the story thread checks the whole game for other false endings.
+    - (2) The standards thread proposes a second, required place for each of the five thin standards.
+    - (3) New planet stories: three openings first, then one route walked (with a wrong guess and a return visit), then the dialogue.
+    - Keep the ☰ plan, against ChatGPT's "keep the panel". Small things in the painted rooms need the size. ☰ starts open at the station, so new children see Actions.
+    - Brindaro: ChatGPT's "the plank cutter's rod snapped" is added to his Brindaro choices (question 9).
+    - Firefly and Tiled: not now.
+    - ChatGPT's classroom question ("What were you curious about when you stopped?") is offered to Marc.
+  - Waiting on Marc: yes to (1) and (2).
+- **124.3 on the preview (3 December, the main thread).** The log-in fixes:
+  - Log in first: nothing starts and nothing can be tapped before the log-in.
+  - The sideways fault: the game never had Safari's viewport line, so the iPad drew a 980 px page and kept its upright layout after a turn. Upright, the game now looks about a fifth bigger, and a phone gets the phone layout.
+  - Marc's choice A: the iPad's game comes along at the first log-in on the class link. It needs server 0.4.2 for cadets who already logged in, his address on the class link, and his `allow_origin` line.
+  - Two faults found in review and fixed: the ship-name picker covered "Your Commander changed your game.", and two saves sent at once on a slow network showed that note wrongly.
+  - All 40 checks pass. Not tested: Safari on a real iPad.
+  - The ☰ pictures are in `proposals/pictures_menu_2026-12-03/`, for his decision.
+- **"Ok. I agree with your yes. And push. To class" (Marc, 3 December, to the main thread).**
+  - **Decided [Source]:**
+    - (1) Push 124.3 to the class, with a new server zip.
+    - (2) The ☰ version as in the pictures: sideways only, outside a task; 🎒 Bag and ☰ Menu; the story box at the bottom; ☰ open at the station's start, so new children see Actions. Upright and on a phone, today's layout with the new story box.
+    - (3) ChatGPT's review: the sand clue and a check of the whole game for false endings (the story thread); a second required place for each of the five thin standards (the standards thread).
+  - Found before the push: with the `gmq-api` meta, a server that takes the call and never answers leaves every child on "Getting your game ready…" forever ("Try again" reloads into the same wait). A refused call (today: no `allow_origin`) plays on the iPad in about 1 s.
+  - Done: 124.3 is on the class link **without the meta**. That changes nothing for him: the meta does nothing until he installs the 0.4.2 zip and adds `allow_origin`. The builder adds a time limit (124.4). Then the zip, the steps and the meta follow together.
+- **The design review thread's two notes (3 December), on Marc's yes to (1) and (2) of ChatGPT's review.** Nothing in the game was changed.
+  - `proposals/GMQ_False_Endings_v1_2026-12-03.md`: 4 on a quest's main trail, 16 on side trails, each with what the child sees and one clue line [Proposal]. Top three: (1) Voltara's river: "give" and a tap on the Gumblefish runs "talk", so the fish asks a child holding a FlavorBurst to bring one (`tapPlanet`, a code fault); (2) the sand on Xylophora: the line "Under the stone, the sand is soft as flour." (it echoes the glassmaker's "soft"; ChatGPT's "fine pale sand" does not), and the stone must become a real thing: today "look under stone" says "You do not see that here."; (3) Chronosia: once the Keeper names the Nomads, the map's hint stops naming the lantern and says "Every job on Chronosia is done" while the cave is still ahead. Five decisions for Marc in its section 6.
+  - `proposals/GMQ_Thin_Standards_v1_2026-12-03.md`: a second, required place for each [Proposal]: 3.OA.5 in Tally's J9 (pack by person or by month); 3.MD.5 and 3.MD.6 in Brindaro's cable basket floor (ChatGPT's repair-moon idea inside a need); 3.G.2 in Brindaro's festival slab; 3.G.1 in Zephyron's shape signs. Number rules checked on 20,000 seeds (`checks/thin_standards_rule_check.py`; the slab rule failed with 2-row slabs and was fixed). **[Conflict] found:** Marc's yes of 28 November included "small worlds A" (no maths at the secret), but the dial locks (`wLockQ`) are still built. Five decisions in its section 9.
+  - The tracker's line now says 124.3. Checked: no skill label, AERO code or number rule changed from 123.2 to 124.3.
