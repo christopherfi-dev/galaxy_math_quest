@@ -24,9 +24,10 @@
 
 | What | Version | Notes |
 |---|---|---|
-| **Class link** (`docs/index.html`) | **124.3** | Pushed 3 December on Marc's "push. To class". **No `gmq-api` meta yet**: it goes on with 124.4 (a time limit on finding the server), after Marc installs the 0.4.2 zip and adds `allow_origin`. |
-| **Preview** (`docs/next/index.html`) | **124.3** | 3 December: the log-in fixes (log in first; the viewport line; choice A, without his address). Waits on Marc's "push". |
+| **Class link** (`docs/index.html`) | **124.4**, with the `gmq-api` meta | Pushed 3 December (b9a945b). The meta does nothing until Marc adds `allow_origin` (step 7 of `docs/teacher/server-update.html`); until then his server refuses the call and the game plays on the iPad. |
+| **Preview** (`docs/next/index.html`) | **124.4** | No meta. |
 | **Marc's server** (`/gmq-test/` on his site) | **120.1**, server 0.4.1 | Marc installed it himself on 2 December ("it worked... the website works"). |
+| **Server zip** (`engines/gmq-world/GMQ_Server_Test_Folder.zip`) | **124.4**, server 0.4.2 | Commit `b9a945b0f3fedacbdf467ffde7cc825139d90cf3`, sha256 `8efd65a599e28a8eb9c530884afad712bdc2d1b7f82c60fb02b3633187d4e9a6`. Steps for his Mac: `docs/teacher/server-update.html` (step 7: `allow_origin`). Sent to Marc 3 December; not yet installed. |
 
 **What is new since 120.1:**
 - **121:** taking and using things on Tally Station (take, use, give, drop, put; the Bag).

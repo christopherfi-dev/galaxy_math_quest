@@ -8,75 +8,29 @@ Nothing changes on your site until you type it yourself.
 
 ## 0. In one minute
 
-- **Children battle each other on your server, not on the class link.** The class link has computer battles only.
-- **The server and the class link keep separate games.** A child's class-link progress does not move to the server. [Tested]
+- **Updated 3 December: children battle each other from the class link,** once step 7 of the server update is done (one line in your settings file). The class link then asks each child to log in to your server. [Source: your choice A, 3 December]
+- **A child's first log-in on the class link brings the game already on that iPad.** [Tested here on copies; not yet on your server]
+  - One exception: a child who already did a station task or earned a card on `play.html` (3 December) keeps that server game. The iPad's game is kept as a copy on the Desk, which you can bring back.
+  - If your server does not answer within about 8 seconds, the game plays on the iPad, as before.
 - **Two kinds of battle with a classmate:**
   - **Practice battle:** the practice deck, the same 20 cards for both. Open from the start.
   - **Friendly battle:** each child's own ship and own cards. Opens only when **both** children have done **all 15 station tasks on the server**. [Source: server code, `gmq-world-live.php`]
   - Nothing is won or lost in either.
 - **3 battles each** to start. More come from doing maths on the server (section 5).
-- **Updated 2 December:** the zip now has **game 120.1** (the same game as the class link today: Tally Station with every job, the Greenhouse, the end of Stardust, Brindaro) and **server 0.4.1** (unchanged). Earlier zip: game 114.
+- **Updated 3 December:** the zip now has **game 124.4** (the class link's game, with the log-in first and the iPad sideways fix) and **server 0.4.2** (a nearly empty server game takes the iPad's game). Earlier zips: game 120.1, game 114.
 
 ---
 
-## 1. Upgrade your test folder (to server 0.4.1 with game 120.1)
+## 1. Upgrade your test folder (to server 0.4.2 with game 124.4)
 
 **What stays:** your saved games (`/var/www/gmq-test-data`), `config.php`, your teacher password, your class and its code.
 
-**How to type these:** in PowerShell, one line at a time. Paste back what each line prints.
-- `SERVER` is the ssh address in your deploy note. Type your own. Never paste it into a chat.
-- The zip is bigger than before (about **76 MB**), because it carries the room pictures.
+**The steps, with a Copy button on every line:** https://christopherfi-dev.github.io/galaxy_math_quest/teacher/server-update.html
+(The same steps as plain text: `docs/teacher/server-update.txt`. They are kept in one place, so they never disagree.)
 
-**1. Look first.** (File names only, never what is inside.)
-```
-ssh root@SERVER 'ls -la /var/www/html/gmq-test/api'
-```
-You should see `config.php`. If not, stop and tell the main thread.
-
-**2. Keep a copy of the old folder and the saved games** (in `/root`, which the web cannot reach).
-```
-ssh root@SERVER 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1202 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1202 && ls /root'
-```
-You should see the two new folders.
-
-**3. Download the zip.**
-```
-ssh root@SERVER 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/fcee521a70c2184c69136f5f09702366a91c73ca/engines/gmq-world/GMQ_Server_Test_Folder.zip'
-```
-
-**4. Check its fingerprint.**
-```
-ssh root@SERVER 'sha256sum /var/www/html/gmq-test.zip'
-```
-It must print exactly `8e6a40255eb06d5d541652b820b5a09a7fde2190697ce237a88ea062d1f16934`. If not, delete it and stop:
-```
-ssh root@SERVER 'rm /var/www/html/gmq-test.zip'
-```
-
-**5. Unpack it over the old folder.** (`-o` replaces old files without asking. The zip has no `config.php` and no saved games.)
-```
-ssh root@SERVER 'cd /var/www/html && unzip -o -q gmq-test.zip && rm gmq-test.zip && ls gmq-test/rooms/img | wc -l'
-```
-The last number should be **576** (the room pictures).
-
-**6. Check the settings file is still there.**
-```
-ssh root@SERVER 'ls -la /var/www/html/gmq-test/api/config.php'
-```
-
-**7. Check on the Desk.** Open `https://` + your site + `/gmq-test/teacher.html`.
-- Every line green. The version says **0.4.1**.
-- If it still says an older version after a minute, PHP may keep old code in memory. Look first: `ssh root@SERVER 'systemctl list-units --type=service | grep -i fpm'`, then reload the one it names, for example `ssh root@SERVER 'systemctl reload php-fpm'`.
-- Open `https://` + your site + `/gmq-test/`. It says **Sketch version 120.1**.
-
-**Undo** (if something went wrong):
-```
-ssh root@SERVER 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1202 /var/www/html/gmq-test'
-```
-Only if saved games look wrong too (the upgrade never writes to them):
-```
-ssh root@SERVER 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1202 /var/www/gmq-test-data'
-```
+- Mac (Terminal) or the Windows PC (PowerShell).
+- Steps 1 to 6: the zip (about 80 MB). Step 7: one line in `config.php`, so the class link can use your server. Step 8: check in the browser.
+- Do step 7 between lessons: from that moment the class link asks children to log in.
 
 **Your choice, optional:** friendly battles use the ship each child fitted at the station. That is on [Source: your decision 10, 30 November]. To turn it off (then each child's part cards make the ship), add one line to `config.php`: `'friendly_ship' => false,`. My pick: leave it on.
 
@@ -100,7 +54,7 @@ Open the Desk, log in, open your class. Then:
 
 Put the link and the steps on the board.
 
-1. **Open the server link:** your site + `/gmq-test/play.html`. **Not the class link.**
+1. **Open the class link,** as on any day. It asks **Who is flying today?** (Your site + `/gmq-test/play.html` works too: the same server, the same game.)
 2. **Log in:** the class code, their first name (the same way every time, English letters), and a 4-digit secret number they choose and keep.
 3. **Pick a cadet:** eight pictures. Tap one. (It can be changed later from My ship.) [Tested: this comes first, right after the log-in.]
 4. **The story:** press **Skip** if they have seen it.
@@ -110,11 +64,13 @@ Put the link and the steps on the board.
 8. **Tap a classmate.** The game asks "Which kind?". Tap **Practice battle** (open to all), or **Friendly battle** (open only when both have finished the 15 station tasks on the server; before that, the room says so). That tap sends the invite. [Tested: the practice battle]
 9. **The classmate taps Yes.** The battle opens on both iPads. Each has 1 minute per choice. If a child leaves, the computer flies their ship.
 
-**Words for the class:** "Today we battle each other on the server. Your quests stay on the class link; your class-link game is safe. Tap **Battle a classmate**, not The practice deck: the practice deck is the computer, and it uses one of your 3 battles too."
+**Words for the class:** "Today we log in, then battle each other. Your game on this iPad comes with you the first time you log in. Tap **Battle a classmate**, not The practice deck: the practice deck is the computer, and it uses one of your 3 battles too."
 
 ---
 
 ## 4. The class link and the server: what each gives
+
+**Updated 3 December:** after step 7, the class link and `play.html` use the same server and the same game. The table below is how it was before.
 
 | | Class link (GitHub Pages) | Your server (`/gmq-test/play.html`) |
 |---|---|---|
@@ -161,7 +117,7 @@ Made-up names only (for example Nova and Orbit).
 | "That is not the secret number for this name." | Another child has that name: add a letter. Or **New secret number** on the Desk. |
 | "Too many wrong tries." | **New secret number** on the Desk, or wait 10 minutes. |
 | "This class is not taking new cadets." | Desk: New cadets "may join". |
-| The cadet pictures or the painted Tally Station rooms are empty or slow | They load the first time. Wait. If they never come, check that section 1, step 5 printed 576. |
+| The cadet pictures or the painted Tally Station rooms are empty or slow | They load the first time. Wait. If they never come, check that step 5 of the server update printed 646 or more. |
 | "A friendly battle needs your own ship" | That child has not finished the 15 station tasks on the server. Choose Practice battle. |
 | "You have no battles left." | Earned by maths on the server (section 5). |
 | "Your game is open on another iPad." | The child logged in elsewhere. Tap **Bring it here**. |
@@ -174,6 +130,13 @@ Made-up names only (for example Nova and Orbit).
 ---
 
 ## 8. What was tested, and what was not
+
+**Tested here, 3 December, for the zip with game 124.4 and server 0.4.2** (the main thread; commit `b9a945b`, sha256 `8efd65a5…`, downloaded back from GitHub: the same fingerprint):
+- **Battles from the class link, across two sites** (`live_room_cross_site_test`, new): the game on one site, as on GitHub Pages, and the server on another, with step 7's line. Two and three iPads: an invite, a no thanks, a yes, a battle to the end, a reload in the middle, a child who leaves, a child with no battles left: **pass**.
+- `battle_live_server_test`, `friendly_live_server_test`, and the 40 other game checks on 124.4 (42 in all): **pass**.
+- `server_zip_test`: every step passes except step 8.5. After you bring back a copy on the Desk, the line "Your Commander changed your game." comes after Mission Control's opening, not first. The game itself is right. Sent to the builder for 124.5.
+- The step 7 settings lines: tested on copies of the sample settings file, with and without the line. Both printed 1 and "No syntax errors".
+- Not tested: a real iPad; your server itself.
 
 **Tested here, 2 December, for the zip with game 120.1** (the main thread; commit `fcee521`, sha256 `8e6a4025…`, downloaded back from GitHub: the same fingerprint):
 - `server_zip_test`: every step of the install note, on the zip itself: **pass**.
