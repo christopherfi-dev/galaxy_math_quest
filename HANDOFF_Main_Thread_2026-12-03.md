@@ -76,9 +76,11 @@
 - **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
 - **P2b. ChatGPT's review (3 December):** yes to the sand clue with a check for false endings (the story thread), and a second required place for each of the five thin standards (the standards thread)? My pick: yes. See the end of `INFO_FROM_MARC.md`.
 - **The builder's queue (3 December):**
-  - 124.4: the time limit on finding the server. Then the 0.4.2 zip, the steps, Marc's `allow_origin` line, and the meta on the class link.
-  - 124.5: the false endings that apply Marc's own rules (`proposals/GMQ_False_Endings_v1_2026-12-03.md`, 2.1 to 2.4 and section 4).
+  - 124.4: done. On the class link with the meta; the 0.4.2 zip (b9a945b); the Mac steps page with step 7 (`allow_origin`) sent to Marc, 3 December. **Waiting on Marc to run the steps.** Then: ask him to try two iPads (Battles Guide §6) and say what he sees.
+  - 124.5: done (b6625e4; merged b7b237f). The false endings that apply Marc's own rules (`proposals/GMQ_False_Endings_v1_2026-12-03.md`, 2.1 to 2.4 and section 4).
+  - 124.6: the Gumblefish line (it notices the FlavorBurst, then says "Bring me a FlavorBurst"), and `server_zip_test` step 8.5 (the bring-back note is not first). Sent 3 December.
   - 125: ☰, as in `proposals/pictures_menu_2026-12-03/`.
+  - For Marc later [Proposal, the builder's lines]: the "look under/behind" lines for the hidden spots (crate, poster, rock, tree), and Chronosia's "The cave in the hills is still dark." 
 - **Next decisions to bring Marc (at most two at a time):**
   - (a) the small worlds [Conflict]: his 28 November "small worlds A" (no maths at the secret), against the dial locks still built (`GMQ_Thin_Standards_v1_2026-12-03.md` §9, item 5);
   - (b) 3.OA.5 in J9, packed by person or by month (item 1);
