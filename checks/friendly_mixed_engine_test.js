@@ -4,8 +4,6 @@
 // { practice: true }: five Standard parts and the practice deck. Both iPads build both sides with GMQBattle.liveOwn from the server's answer.
 //   1. MIRRORS: thousands of mixed battles on two iPads (the second turned round), random moves and timeouts: both iPads build the same battle, stay exact mirrors
 //      after every move, and the Desk replays each one. The practice seat flies exactly five Standard parts and the practice deck; nothing of the iPad's own.
-//   [5 December, job 4] the practice seat flies B.practiceShip() (three red parts on the battle's scale, two Standard) and the weaker practice deck; station ships fly on
-//   the battle's scale (B.stationNums: green = Standard).
 //   2. A MEASURE (prints numbers; it never fails on them: the strength is Marc's call): the computer flies both sides ('clever'), the own ship against the
 //      practice ship. Ships drawn with the Lucky Draw's odds (PTIER: red 20, green 50, light blue 20, gold 10 per part), all red, all green, all gold;
 //      each with and without the Engine Core upgrade (U-EC, Level 2). A typical own deck: 20 to 40 cards from the catalogue (no Spy chosen).
@@ -37,7 +35,7 @@ function same(C, M) {
 }
 function iPad(own, seed, me) { const F = B.liveOwn(JSON.parse(JSON.stringify(own))), ot = 1 - me;
   return { F, S: B.liveStart(B.newBattle(B.defaults(), F.kinds[me].slice(), F.kinds[ot].slice(), seed, [F.decks[me].slice(), F.decks[ot].slice()], [F.lvl2[me].slice(), F.lvl2[ot].slice()], me === 1)) }; }
-const PD = B.practiceDeck();
+const STD = ['standard', 'standard', 'standard', 'standard', 'standard'], PD = B.practiceDeck();
 
 // ---- 1. mirrors
 let moves = 0, replayed = 0, ended = 0;
@@ -47,7 +45,7 @@ for (let b = 0; b < N; b++) {
   const seed = 1 + Math.floor(ext() * 2147483000), A = iPad(own, seed, 0), Z = iPad(own, seed, 1), C = A.S, M = Z.S;
   ok(JSON.stringify(A.F) === JSON.stringify(Z.F), 'both iPads build the same two ships and decks');
   ok(A.F.practice[ps] === true && A.F.practice[1 - ps] === false, 'the practice seat is marked, the other is not');
-  ok(JSON.stringify(A.F.kinds[ps]) === JSON.stringify(B.practiceShip()) && A.F.decks[ps].join() === PD.join() && A.F.lvl2[ps].length === 0 && A.F.spy[ps] === null, 'the practice seat flies the practice ship (three red parts, two Standard) and the practice deck, nothing more (whatever else is sent)');
+  ok(JSON.stringify(A.F.kinds[ps]) === JSON.stringify(STD) && A.F.decks[ps].join() === PD.join() && A.F.lvl2[ps].length === 0 && A.F.spy[ps] === null, 'the practice seat flies five Standard parts and the practice deck, nothing more (whatever else is sent)');
   ok(A.F.kinds[1 - ps].every(k => typeof k === 'object'), 'the other seat flies their station ship');
   let err = same(C, M); ok(!err, 'the two iPads start the same', err);
   const list = []; let guard = 0;
@@ -78,16 +76,21 @@ function cpuBattle(own, seed) {
   return S.over ? (S.over.winner < 0 ? -1 : B.seatOf(S, S.over.winner)) : null;
 }
 const M = Math.max(500, Math.round(N / 3)), rows = [];
-const ownOf = (tier, up, deck) => { const o = ownSeat(tier, up); if (deck === 'station') o.cards = B.starterPack(DATA, o.pack).slice().concat(up ? ['U-EC'] : []); if (deck === 'practice') o.cards = PD.slice(); return o; };
-const run = (label, mk) => { let w = 0, l = 0, t = 0; for (let i = 0; i < M; i++) { const r = cpuBattle(mk(), 1 + Math.floor(ext() * 2147483000)); if (r === 0) w++; else if (r === 1) l++; else t++; }
-  rows.push(`     ${label}: wins ${(100 * w / M).toFixed(1)}%, loses ${(100 * l / M).toFixed(1)}%, ties ${(100 * t / M).toFixed(1)}% of ${M}`); };
-const ps = B.practiceShip(); let PH = 0, PA = 0; ps.forEach((k, j) => { const p = typeof k === 'object' ? k : DATA.parts.find(x => x.part === B.PARTS[j] && x.kind === 'standard'); PH += p.hp; PA += p.ap; });
-for (const [deck, dl] of [['station', 'the 15 station cards (a child who has just finished)'], ['rich', '20 to 40 cards drawn evenly from the catalogue']])
-  for (const [label, tier] of [['from the Lucky Draw', undefined], ['all red', 0], ['all green', 1], ['all gold', 3]])
-    for (const up of [false, true]) run(`own ship ${label}${up ? ', Engine Core Level 2' : ''}, deck: ${dl}`, () => [ownOf(tier, up, deck), { practice: true }]);
-for (const [label, tier] of [['from the Lucky Draw', undefined], ['all red', 0], ['all green', 1], ['all gold', 3]]) run(`the ship alone: own ship ${label}, flying the practice deck`, () => [ownOf(tier, false, 'practice'), { practice: true }]);
-run('practice against practice (seat 0 against seat 1: should be even)', () => [{ practice: true }, { practice: true }]);
-console.log(`     THE MEASURE (the computer flies both sides; the practice ship ${PH} HP / ${PA} AP: ${ps.map((k, j) => typeof k === 'object' ? k.name + ' ' + k.hp + '/' + k.ap + ' red' : 'Standard ' + B.SHORT[B.PARTS[j]]).join(', ')}; the practice deck ${PD.length} cards):`); rows.forEach(r => console.log(r));
+const sum = (tier) => { let hp = 0, ap = 0; Object.keys(PVER).forEach(p => { hp += Math.max(B.SHIP_FLOOR, PVER[p][tier][1]); ap += PVER[p][tier][2]; }); return hp + ' HP, ' + ap + ' AP'; };
+const stdSum = (() => { let hp = 0, ap = 0; B.PARTS.forEach(pn => { const p = DATA.parts.find(x => x.part === pn && x.kind === 'standard'); hp += p.hp; ap += p.ap; }); return hp + ' HP, ' + ap + ' AP'; })();
+for (const [label, tier] of [['drawn with the Lucky Draw odds', undefined], ['all red', 0], ['all green', 1], ['all light blue', 2], ['all gold', 3]])
+  for (const up of [false, true]) {
+    let w = 0, l = 0, t = 0;
+    for (let i = 0; i < M; i++) { const r = cpuBattle([ownSeat(tier, up), { practice: true }], 1 + Math.floor(ext() * 2147483000)); if (r === 0) w++; else if (r === 1) l++; else t++; }
+    rows.push(`     own ship ${label}${tier === undefined ? '' : ' (' + sum(tier) + ')'}${up ? ', Engine Core Level 2' : ''}: wins ${(100 * w / M).toFixed(1)}%, loses ${(100 * l / M).toFixed(1)}%, ties ${(100 * t / M).toFixed(1)}% of ${M}`);
+  }
+for (const [label, tier] of [['drawn with the Lucky Draw odds', undefined], ['all red', 0], ['all green', 1], ['all gold', 3]]) {      // the ship alone: the own ship with the practice deck's 20 cards
+  let w = 0, l = 0, t = 0;
+  for (let i = 0; i < M; i++) { const o = ownSeat(tier, false); o.cards = PD.slice(); const r = cpuBattle([o, { practice: true }], 1 + Math.floor(ext() * 2147483000)); if (r === 0) w++; else if (r === 1) l++; else t++; }
+  rows.push(`     the ship alone: own ship ${label}, flying the practice deck: wins ${(100 * w / M).toFixed(1)}%, loses ${(100 * l / M).toFixed(1)}%, ties ${(100 * t / M).toFixed(1)}% of ${M}`);
+}
+console.log('     THE MEASURE (the computer flies both sides; the practice ship: five Standard parts, ' + stdSum + ', and the practice deck):'); rows.forEach(r => console.log(r));
+{ let w = 0; for (let i = 0; i < M; i++) { const r = cpuBattle([{ practice: true }, { practice: true }], 1 + Math.floor(ext() * 2147483000)); if (r === 0) w++; } console.log(`     for scale: the practice ship against itself, seat 0 wins ${(100 * w / M).toFixed(1)}%`); }
 console.log('     ' + checks + ' checks made');
 const names = Object.keys(bad);
 console.log(names.length ? 'FAILED: ' + names.map(k => k + ' (' + bad[k] + ')').join('; ') : 'ALL OK');

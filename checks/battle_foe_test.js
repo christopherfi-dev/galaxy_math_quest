@@ -35,7 +35,7 @@ const bad = []; const want = (label, ok, extra) => { console.log((ok ? 'ok   ' :
       want(name + ': the title "A game of cards with Chief Nok"', t === 'A game of cards with Chief Nok', t);
       want(name + ': the story\'s words, then "Nothing is won or lost."', st.indexOf(STORY) === 0 && /Nothing is won or lost\./.test(st) && !/classmate|not here|the enemy/i.test(st), st);
       want(name + ': "Chief Nok\'s ship", with the practice deck and five Standard parts in words', eh === 'Chief Nok’s ship' && /Chief Nok flies the practice deck: the same 20 cards for everyone, and five Standard parts\./.test(en), eh + ' | ' + en);
-      want(name + ': the child\'s own fitted ship, with the 5 HP floor line', (await fr.locator('#oshiph').textContent()) === 'Your ship, as you fitted it at the station' && /fly on the battle’s scale: a green part is the Standard part.*Every part has at least 5 HP\./.test(await fr.locator('#odeck').textContent()));
+      want(name + ': the child\'s own fitted ship, with the 5 HP floor line', (await fr.locator('#oshiph').textContent()) === 'Your ship, as you fitted it at the station' && /every part you fitted has at least 5 HP/.test(await fr.locator('#odeck').textContent()));
       const pdNames = CARDS.practice_deck.ids.map(id => (CARDS.cards.find(c => c.id === id) || {}).name).filter(n => n && !MINE.map(id => (CARDS.cards.find(c => c.id === id) || {}).name).includes(n));
       want(name + ': no card of the Chief\'s is named on the first screen', pdNames.every(n => !all.includes(n)), pdNames.filter(n => all.includes(n)).join(', '));
       want(name + ': no sideways scroll on the first screen', await fr.locator('#ownsetup').evaluate(e => e.scrollWidth <= e.clientWidth + 1));
@@ -44,7 +44,7 @@ const bad = []; const want = (label, ok, extra) => { console.log((ok ? 'ok   ' :
       await fr.locator('#ogo').click(); await p.waitForTimeout(300);
       const S = await inner(() => { const S = GMQB.U.S; return { me: S.P[0].parts.map(x => [x.part, x.name, x.hp, x.kind]), foe: S.P[1].parts.map(x => x.kind), foeN: S.P[1].deck.length + S.P[1].hand.length, start: S.start }; });
       want(name + ': the Chief flies the 20 cards of the practice deck with five Standard parts', S.foeN === 20 && S.foe.every(k => k === 'standard') && JSON.stringify(S.start.decks[1].slice().sort()) === JSON.stringify(CARDS.practice_deck.ids.slice().sort()), S.foeN + ' ' + S.foe);
-      want(name + ': the child flies their own fitted ship: the Pulsar Phaser at 5 HP, the Stellar Reactor Level 2 (the battle\'s scale 40, U-EC: 44 HP)', S.me[3][1] === 'Pulsar Phaser' && S.me[3][2] === 5 && S.me[0][1] === 'Stellar Reactor' && S.me[0][2] === 44, JSON.stringify(S.me));
+      want(name + ': the child flies their own fitted ship: the Pulsar Phaser at 5 HP, the Stellar Reactor Level 2 (U-EC: 34 HP)', S.me[3][1] === 'Pulsar Phaser' && S.me[3][2] === 5 && S.me[0][1] === 'Stellar Reactor' && S.me[0][2] === 34, JSON.stringify(S.me));
       const lab = await inner(() => document.getElementById('eatk').textContent + ' | ' + document.getElementById('stagewrap').textContent);
       want(name + ': the top bar and the stage say "CHIEF NOK", never "ENEMY"', /CHIEF NOK/.test(lab.split(' | ')[0]) && /CHIEF NOK/.test(lab.split(' | ')[1]) && !/ENEMY/.test(lab), lab.slice(0, 160));
       await fr.locator('.hc.mine').first().click(); await fr.locator('#playit').click().catch(() => {}); await p.waitForTimeout(800);

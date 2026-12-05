@@ -173,7 +173,7 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
       const A = await iPad(0, N, [1180, 745]), Bp = await iPad(1, O, [820, 1180]);
       await A.fr.locator('#ownsetup.open').waitFor(); await Bp.fr.locator('#ownsetup.open').waitFor();
       const w3 = await words(A);
-      want('Nova\'s first screen: "Your ship, as you fitted it at the station", and the 5 HP floor in words', /as you fitted it at the station/.test(w3.ship) && /fly on the battle’s scale: a green part is the Standard part.*Every part has at least 5 HP\./.test(w3.deck), w3.ship + ' | ' + w3.deck);
+      want('Nova\'s first screen: "Your ship, as you fitted it at the station", and the 5 HP floor in words', /as you fitted it at the station/.test(w3.ship) && /every part you fitted has at least 5 HP/.test(w3.deck), w3.ship + ' | ' + w3.deck);
       if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'friendly_station_ship_1180x745.png') });
       let looks = 0, worst = '', first3 = null;
       for (let t = 0; t < 4000 && !(A.over && Bp.over); t++) {
@@ -182,7 +182,7 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
         await sleep(30);
       }
       const P0 = first3 && first3.start.kinds[0];
-      want('in the battle Nova flies the station ship: the Pulsar Phaser has 5 HP (the floor), the Stellar Reactor 40 (the battle\'s scale) + 4 for her Level 2 Engine', P0 && P0[3].name === 'Pulsar Phaser' && P0[3].hp === 5 && P0[0].name === 'Stellar Reactor' && first3.P[0].parts[0].max === 44, JSON.stringify(P0 && P0.map(k => [k.name, k.hp])));
+      want('in the battle Nova flies the station ship: the Pulsar Phaser has 5 HP (the floor), the Stellar Reactor 30 + 4 for her Level 2 Engine', P0 && P0[3].name === 'Pulsar Phaser' && P0[3].hp === 5 && P0[0].name === 'Stellar Reactor' && first3.P[0].parts[0].max === 34, JSON.stringify(P0 && P0.map(k => [k.name, k.hp])));
       want('Orbit (no full station ship) flies his part cards, the same on both iPads', first3 && first3.start.kinds[1][1] === 'lucky', JSON.stringify(first3 && first3.start.kinds[1]));
       want('on by default: the battle ends on both iPads, exact mirrors all through (' + looks + ' looks)', !!(A.over && Bp.over) && looks > 3 && !worst, worst);
       want('no error on either page (on by default)', !A.errs.length && !Bp.errs.length, A.errs.concat(Bp.errs).join(' | '));

@@ -77,7 +77,7 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     await shot(A, '2_chosen_ipad');
     await A.p.click('#liveinv'); await A.p.click('#liveinv').catch(() => {});
     want('A: "You invited Cadet Orbit. Waiting for an answer…" with the seconds', await waitDesk(A, /You invited Cadet Orbit \(Swift Comet\) to a practice battle\. Waiting for an answer… \(\d+ seconds\)/), await desk(A));
-    want('B: "Cadet Nova invites you to a practice battle." Yes / No thanks', await waitDesk(B, /Cadet Nova invites you to a practice battle\. \(\d+ seconds\) You both fly the practice deck and the practice ship: the same 20 cards, and three red parts below Standard with two Standard ones\. Yes No thanks/), await desk(B));
+    want('B: "Cadet Nova invites you to a practice battle." Yes / No thanks', await waitDesk(B, /Cadet Nova invites you to a practice battle\. \(\d+ seconds\) You both fly the practice deck: the same 20 cards and five Standard parts\. Yes No thanks/), await desk(B));
     await shot(B, '3_invited_upright');
     await B.p.click('#liveno');
     want('A is told "Cadet Orbit said no thanks."', await waitDesk(A, /Cadet Orbit said no thanks\./), await desk(A));

@@ -42,7 +42,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await fr.locator('#ogo').click(); await fr.locator('.hc.mine').first().waitFor({ timeout: 15000 });
       const st = await inner(() => { const S = GMQB.U.S, ids = P => P.hand.concat(P.deck).slice().sort().join(','); return { same: ids(S.P[0]) === ids(S.P[1]), n: S.P[0].hand.length + S.P[0].deck.length, kinds: S.P.map(P => P.parts.map(q => q.kind || '').join(',')) }; });
       ok(st.same && st.n === 20, 'both ships have the same 20 cards: ' + JSON.stringify(st));
-      ok(st.kinds[0] === st.kinds[1] && /^standard,own1red,own2red,standard,own4red$/.test(st.kinds[0]), 'both ships fly the same practice ship, three red parts and two Standard [5 December]: ' + JSON.stringify(st.kinds)); await shot('3_battle');
+      ok(st.kinds.every(k => /^(standard,){4}standard$/i.test(k)), 'both ships have five Standard parts: ' + JSON.stringify(st.kinds)); await shot('3_battle');
       // leave half-way: it is saved; the screen offers only its "Finish my battle"; the own-cards battle is untouched
       await fr.locator('#bnew').click(); await closed(); let n = await bat();
       ok(n.used === 0 && !!n.pr && !n.own, 'left half-way: not counted; the practice battle saved apart: ' + JSON.stringify(n));

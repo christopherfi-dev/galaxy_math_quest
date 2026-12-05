@@ -5,7 +5,7 @@
 // Checked at iPad sideways, iPad upright and a phone:
 //   1. all five fitted, the red Pulsar Phaser among them: the first screen shows "Your ship, as you fitted it at the station", the five parts,
 //      the line "In a battle, every part you fitted has at least 5 HP."; in the battle the Pulsar Phaser has 5 HP and its 20 AP
-//   2. the practice deck flies the practice ship (three red parts, two Standard; 5 December), not the station ship
+//   2. the practice deck keeps five Standard parts
 //   3. a ship with only four parts fitted: no station ship (the part cards, as before), and no floor line
 // Run: node checks/friendly_own_ship_test.js [folder for pictures]      The last line is "ALL OK" or the list of what failed.
 const { chromium } = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
@@ -37,21 +37,20 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       const head = await fr.locator('#oshiph').textContent(), parts = await fr.locator('#oship').innerText(), deck = await fr.locator('#odeck').textContent();
       want(name + ': the first screen shows "Your ship, as you fitted it at the station"', head === 'Your ship, as you fitted it at the station', head);
       want(name + ': the five fitted parts are on it, the Pulsar Phaser with 5 HP', /Stellar Reactor/.test(parts) && /Pulsar Phaser/.test(parts) && /Neutron Wall/.test(parts), parts.replace(/\s+/g, ' ').slice(0, 200));
-      want(name + ': the line on the battle\'s scale (green = Standard), with the 5 HP floor [5 December]', /fly on the battle’s scale: a green part is the Standard part.*Every part has at least 5 HP\./.test(deck), deck);
+      want(name + ': the line "In a battle, every part you fitted has at least 5 HP."', /In a battle, every part you fitted has at least 5 HP\./.test(deck), deck);
       const fits = await fr.locator('#ownsetup').evaluate(e => e.scrollWidth <= e.clientWidth + 1);
       want(name + ': no sideways scroll on the first screen', fits);
       await shot('1_first_screen');
       await fr.locator('#ogo').click(); await p.waitForTimeout(400);
       const P = await inner(() => GMQB.U.S.P[0].parts.map(x => ({ part: x.part, name: x.name, hp: x.hp, ap: x.ap, lvl: x.lvl })));
       const wp = P.find(x => x.part === 'Weapons System'), ec = P.find(x => x.part === 'Engine Core');
-      want(name + ': in the battle (the battle\'s scale) the Pulsar Phaser has 5 HP (the floor) and 25 AP; the Stellar Reactor 40 HP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 5 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 25 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0), JSON.stringify(P));
+      want(name + ': in the battle the Pulsar Phaser has 5 HP and 20 AP; the Stellar Reactor 30 HP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 5 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 20 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 30 + (ec.lvl === 2 ? 4 : 0), JSON.stringify(P));
       await shot('2_battle'); await leave();
       // ---- 2. the practice deck stays Standard
       await p.evaluate(() => { localStorage.removeItem('gmq_battle_own_v1'); batGo('practice'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });
       await fr.locator('#ogo').click(); await p.waitForTimeout(400);
       const K = await inner(() => GMQB.U.S.P[0].parts.map(x => x.kind));
-      const KP = await inner(() => GMQB.U.S.P[0].parts.map(x => x.name).join());
-      want(name + ': the practice deck flies the practice ship, not the station ship [5 December]', KP === 'Standard Reactor,Astrolabe Navigator,Quantum Deflector,Standard Arsenal,Proton Generator', KP);
+      want(name + ': the practice deck keeps five Standard parts', K.every(k => k === 'standard'), K.join());
       await leave(); await p.evaluate(() => { localStorage.removeItem('gmq_battle_pdeck_v1'); });
       // ---- 3. four parts fitted: no station ship
       await p.evaluate(() => { delete S.pv.Power; save(); });
