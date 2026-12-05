@@ -67,8 +67,9 @@ for (let b = 0; b < N; b++) {
     if (o.ship) {   // the station ship flies, part for part, with its own numbers; a part below the floor (the red Pulsar Phaser, 0 HP) gets the floor
       shipsFlown++;
       F.kinds[s].forEach((k, i) => { const q = o.ship.find(x => ({ Shield: 'Shield Generator', Weapons: 'Weapons System', Power: 'Power Module' }[x.part] || x.part) === B.PARTS[i]);
-        ok(typeof k === 'object' && k.name === q.name && k.ap === q.ap && k.hp === Math.max(B.SHIP_FLOOR, q.hp), 'the station ship flies with its own numbers (HP at least ' + B.SHIP_FLOOR + ')', JSON.stringify([k, q]));
-        if (q.hp < B.SHIP_FLOOR) floored++; });
+        const g = B.STATION_GREEN[B.PARTS[i]], sd = DATA.parts.find(x => x.part === B.PARTS[i] && x.kind === 'standard'), wantAP = B.STATION_AP[q.tier][i];      // [5 December] the battle's scale: HP = Standard + (station - green); AP in fives by colour
+        ok(typeof k === 'object' && k.name === q.name && k.ap === wantAP && k.hp === Math.max(B.SHIP_FLOOR, sd.hp + q.hp - g[1]), 'the station ship flies on the battle\'s scale (HP: Standard + its difference from green, at least ' + B.SHIP_FLOOR + '; AP in fives by colour)', JSON.stringify([k, q]));
+        if (sd.hp + q.hp - g[1] < B.SHIP_FLOOR) floored++; });
       const P = C.P[B.sideOf(C, s)]; ok(P.parts.every(p => p.hp > 0), 'every station part starts the battle alive (no part lost before round 1)', JSON.stringify(P.parts.map(p => p.hp)));
     } else
     F.kinds[s].forEach((k, i) => { const have = ['standard'].concat(o.cards.filter(id => partOf[id] && partOf[id].part === B.PARTS[i]).map(id => partOf[id].kind));

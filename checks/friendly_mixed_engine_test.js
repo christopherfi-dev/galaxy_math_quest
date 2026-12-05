@@ -45,7 +45,7 @@ for (let b = 0; b < N; b++) {
   const seed = 1 + Math.floor(ext() * 2147483000), A = iPad(own, seed, 0), Z = iPad(own, seed, 1), C = A.S, M = Z.S;
   ok(JSON.stringify(A.F) === JSON.stringify(Z.F), 'both iPads build the same two ships and decks');
   ok(A.F.practice[ps] === true && A.F.practice[1 - ps] === false, 'the practice seat is marked, the other is not');
-  ok(JSON.stringify(A.F.kinds[ps]) === JSON.stringify(STD) && A.F.decks[ps].join() === PD.join() && A.F.lvl2[ps].length === 0 && A.F.spy[ps] === null, 'the practice seat flies five Standard parts and the practice deck, nothing more (whatever else is sent)');
+  ok(JSON.stringify(A.F.kinds[ps]) === JSON.stringify(B.practiceShip()) && A.F.kinds[ps].every(k => k.ap === 5) && A.F.decks[ps].join() === PD.join() && A.F.lvl2[ps].length === 0 && A.F.spy[ps] === null, 'the practice seat flies the practice ship (Standard HP, 5 AP in every part; 5 December) and the practice deck, nothing more (whatever else is sent)');
   ok(A.F.kinds[1 - ps].every(k => typeof k === 'object'), 'the other seat flies their station ship');
   let err = same(C, M); ok(!err, 'the two iPads start the same', err);
   const list = []; let guard = 0;
@@ -77,7 +77,7 @@ function cpuBattle(own, seed) {
 }
 const M = Math.max(500, Math.round(N / 3)), rows = [];
 const sum = (tier) => { let hp = 0, ap = 0; Object.keys(PVER).forEach(p => { hp += Math.max(B.SHIP_FLOOR, PVER[p][tier][1]); ap += PVER[p][tier][2]; }); return hp + ' HP, ' + ap + ' AP'; };
-const stdSum = (() => { let hp = 0, ap = 0; B.PARTS.forEach(pn => { const p = DATA.parts.find(x => x.part === pn && x.kind === 'standard'); hp += p.hp; ap += p.ap; }); return hp + ' HP, ' + ap + ' AP'; })();
+const stdSum = (() => { let hp = 0, ap = 0; B.practiceShip().forEach(p => { hp += p.hp; ap += p.ap; }); return hp + ' HP, ' + ap + ' AP'; })();      // [5 December] the practice ship
 for (const [label, tier] of [['drawn with the Lucky Draw odds', undefined], ['all red', 0], ['all green', 1], ['all light blue', 2], ['all gold', 3]])
   for (const up of [false, true]) {
     let w = 0, l = 0, t = 0;
@@ -89,7 +89,7 @@ for (const [label, tier] of [['drawn with the Lucky Draw odds', undefined], ['al
   for (let i = 0; i < M; i++) { const o = ownSeat(tier, false); o.cards = PD.slice(); const r = cpuBattle([o, { practice: true }], 1 + Math.floor(ext() * 2147483000)); if (r === 0) w++; else if (r === 1) l++; else t++; }
   rows.push(`     the ship alone: own ship ${label}, flying the practice deck: wins ${(100 * w / M).toFixed(1)}%, loses ${(100 * l / M).toFixed(1)}%, ties ${(100 * t / M).toFixed(1)}% of ${M}`);
 }
-console.log('     THE MEASURE (the computer flies both sides; the practice ship: five Standard parts, ' + stdSum + ', and the practice deck):'); rows.forEach(r => console.log(r));
+console.log('     THE MEASURE (the computer flies both sides; the practice ship: ' + stdSum + ', and the practice deck):'); rows.forEach(r => console.log(r));
 { let w = 0; for (let i = 0; i < M; i++) { const r = cpuBattle([{ practice: true }, { practice: true }], 1 + Math.floor(ext() * 2147483000)); if (r === 0) w++; } console.log(`     for scale: the practice ship against itself, seat 0 wins ${(100 * w / M).toFixed(1)}%`); }
 console.log('     ' + checks + ' checks made');
 const names = Object.keys(bad);
