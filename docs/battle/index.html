@@ -605,7 +605,7 @@ function run0(S,st,ch){
    var n=o.op==='shield_per_card'?o.n*otherCards(S,st.a):o.n;before=me.shield;
    if(me.shield<=0&&o.op!=='shield_rebuild'&&S.opts.shieldRebuild==='reborn'){R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield is broken: '+c.name+' does nothing.');}
    /* Marc, 22 November: Shield Reborn, the epic one, puts the shield back to full. It sets the shield; the other cards add to it. */
-   else if(o.op==='shield_rebuild'){me.shield=Math.max(me.shield,n);me.skind=rank(cur.card[st.a]);me.cm=false;R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield: '+before+' to '+me.shield+'.');sum(st.a,'shield','Main Shield',before,me.shield-before,me.shield,'shield');}
+   else if(o.op==='shield_rebuild'){me.shield=Math.max(me.shield,n);me.skind=rank(cur.card[st.a]);me.cm=REBORN_SHIELD==='card';R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield: '+before+' to '+me.shield+'.');sum(st.a,'shield','Main Shield',before,me.shield-before,me.shield,'shield');}
    else{me.shield=S.opts.shieldCap?Math.min(100,me.shield+n):me.shield+n;if(before<=0&&me.shield>0){me.skind=rank(cur.card[st.a]);me.cm=true;}R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield: '+before+' to '+me.shield+'.');sum(st.a,'shield','Main Shield',before,n,me.shield,o.op==='shield_per_card'?'percard':'shield');}
   }
   else if(o.op==='upgrade'){p=part(me,c.part);if(p.hp>0&&p.lvl<2){p.lvl=2;p.max+=o.hp;p.hp+=o.hp;p.ap+=o.ap;R.lines.push((st.a?'The enemy\'s ':'Your ')+SHORT[p.part]+' is now Level 2: HP '+p.hp+', AP '+p.ap+'.');}else{R.lines.push(c.name+' does nothing: '+(p.hp>0?'that part is already Level 2.':'that part is lost.'));}}
@@ -775,6 +775,10 @@ function stationNums(pn,hp,ap,tier){var g=STATION_GREEN[pn],s=null,j=PARTS.index
    lower."] The practice ship: the Standard parts' HP (100 in all), and 5 AP in every part (25 in all; a Standard ship has 30) [Proposal, the main thread's pick].
    Every practice battle flies it, on both sides: alone against the computer, live, and the practice seat of a mixed friendly battle. */
 var PRACTICE_AP=5;
+/* [5 December; Proposal, asked of Marc, not decided] REBORN_SHIELD: the shield that Shield Reborn and Star Harbour put back ("Your Main Shield goes back to full: 100 HP").
+   'start': the starting kind of shield, which takes the whole attack while it has HP (as the card's words "back to full" say). 'card': a card shield of 100, which
+   stops only its own number (rule (c)). One setting; flip it here if Marc says so (and then the help list's line on the starting shield needs a word for Reborn). */
+var REBORN_SHIELD='start';
 function practiceShip(){return PARTS.map(function(pn,j){var p=null;(DATA&&DATA.parts||[]).forEach(function(x){if(x.part===pn&&x.kind==='standard')p=x;});
  return {name:p?p.name:pn,hp:p?p.hp:10,ap:PRACTICE_AP,kind:'standard',tier:'practice',colour:'#9aa6b8',station:false};});}
 function liveShipOf(list){
@@ -931,7 +935,7 @@ function autoRound(S){
  steps(S).forEach(function(st){var req=need(S,st),ch=req?cpuChoose(S,req):null;var R=run(S,st,ch);if(S.cur)S.cur.lines=S.cur.lines.concat(R.lines);});
 }
 return {PARTS:PARTS,SHORT:SHORT,SWITCHES:SWITCHES,defaults:defaults,load:load,card:card,newBattle:newBattle,startRound:startRound,canSwap:canSwap,doSwap:doSwap,swapBoth:swapBoth,steps:steps,need:need,validate:validate,run:run,
- cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,liveOwn:liveOwn,liveShipOf:liveShipOf,SHIP_FLOOR:SHIP_FLOOR,stationNums:stationNums,practiceShip:practiceShip,STATION_GREEN:STATION_GREEN,STATION_AP:STATION_AP,PRACTICE_AP:PRACTICE_AP,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
+ cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,liveOwn:liveOwn,liveShipOf:liveShipOf,SHIP_FLOOR:SHIP_FLOOR,stationNums:stationNums,practiceShip:practiceShip,REBORN_SHIELD:REBORN_SHIELD,STATION_GREEN:STATION_GREEN,STATION_AP:STATION_AP,PRACTICE_AP:PRACTICE_AP,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
 })();
 /* ENGINE-END */
 
