@@ -6,8 +6,8 @@
 //      "You are still in a battle with Cadet Lyra.", with "Back to my battle" (it opens the battle) and "Leave the battle".
 //   F. Nova's iPad comes back after the battle ended: one clear sentence, "Your battle with Cadet Orbit ended while you were away.", not
 //      "Your live battle is still going." and not an error; after a reload, not again.
-//   Job 2. Vega finishes the 15th task and walks straight into the room: the room's first answer knows Vega's ship is ready; Nova's tile says whose
-//      ship is not ready ("Cadet Nova's ship is not ready yet").
+//   Job 2. Vega finishes the 15th task and walks straight into the room: the room's first answer knows Vega's ship is ready.
+//   Job 3. Vega taps Nova (no ship yet): "Friendly battle" is offered, with who flies what (Marc, 5 December).
 //   Pictures (iPad sideways, iPad upright, phone) when a folder is given. Made-up cadets only (Nova, Orbit, Lyra, Vega).
 // Run: node checks/live_end_game_test.js [folder for screenshots]     (about 2 minutes)
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
@@ -107,7 +107,7 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     await V.p.waitForFunction(() => LIVE.last && LIVE.last.me, null, { timeout: 12000 }).catch(() => {});
     want('Job 2: the room\'s first answer already knows Vega\'s ship is ready (the room waits for the save)', await V.p.evaluate(() => !!(LIVE.last && LIVE.last.me && LIVE.last.me.own)), await V.p.evaluate(() => JSON.stringify(LIVE.last && LIVE.last.me)));
     await V.p.waitForFunction(() => /Cadet Nova/.test($('stageview').textContent), null, { timeout: 12000 }).catch(() => {}); await tapMate(V, 'Cadet Nova');
-    want('Job 2: Vega taps Nova (not finished): the words say Vega\'s ship is ready and Cadet Nova\'s is not', await waitDesk(V, /Your own ship is ready\. Cadet Nova's ship is not ready yet: Cadet Nova has not finished all 15 station tasks\. You can have a practice battle\./), await desk(V));
+    want('Job 3: Vega (her own ship) taps Nova (none yet): "Friendly battle" is offered, and says who flies what', await waitDesk(V, /Friendly battle You fly your own ship\. Cadet Nova flies the station's practice ship\. Nothing is won or lost\./) && !!(await V.p.$('#liveinvfr')), await desk(V));
     await shot(V, '6_notready_phone');
     for (const me of [B, L, N2, V]) want(`no error on ${me.name}'s page`, !me.errs.length, me.errs.join(' | '));
   } catch (e) { want('the test ran to the end', false, e && e.stack); }

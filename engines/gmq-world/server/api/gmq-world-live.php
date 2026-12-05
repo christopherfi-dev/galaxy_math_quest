@@ -35,7 +35,7 @@ function liveName(array $s): array { return ['cadet' => 'Cadet ' . (string)$s['n
 function liveHid(string $code, string $id): string { return substr(hash_hmac('sha256', "live/$code/$id", salt()), 0, 12); }
 function liveLeft(array $s): int { return battleCount($s['state'] ?? null, (int)($s['live_used'] ?? 0))['left']; }
 /* [friendly] Marc, 30 November: "battling their own friends with their own ships for fun". A friendly battle: each child flies their own ship (part cards,
-   lasting upgrades) with their own cards; nothing is won or lost. [Proposal] It opens once both children have their own ship: all 15 station tasks done
+   lasting upgrades) with their own cards; nothing is won or lost. [Proposal, 30 November] It opened once both children had their own ship. [Source: Marc, 5 December] Now once ONE of them has (all 15 station tasks done); the other flies the station's practice ship (liveSeat)
    (the game's TASKS ids, in the saved game's done). The cards come from the server's own copy of each saved game, never from the request; the Spy and the
    part kinds a child chose (kept on their iPad) are kept only if they own that Spy (the battle builds the ship only from part cards they own). */
 const STATION_TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones', 'racks', 'target', 'fuel', 'hop', 'cargo', 'board', 'alloc', 'blocks'];
@@ -55,6 +55,9 @@ function liveOwnSeat(array $s, array $prefs): array {
     if (friendlyShipOn()) { $ship = stationShip($s); if ($ship) $seat['ship'] = $ship; }      // the station ship, when the flag is on
     return $seat;
 }
+/* [0.4.3] a seat of a friendly battle: the child's own ship and cards (liveOwnSeat) once all 15 station tasks are done; before that, the station's practice
+   ship (five Standard parts, the practice deck: the piece builds it from { practice: true }). Decided from the server's copy, never from the iPad. */
+function liveSeat(array $s, array $prefs): array { return stationDone($s) ? liveOwnSeat($s, $prefs) : ['practice' => true]; }
 /* [friendly] The ship a child fitted at the station (the Lucky Draw: S.pv[part].i is the tier, 0 red .. 3 gold), as five battle parts. Sent with every friendly
    battle [Source: Marc, 30 November, decision 10: "Once they finish the KIS space station initial quests they should have their own ship that they battle with."]; $CONFIG['friendly_ship'] => false turns it off.
    The numbers are the game's PVER table, copied here (checks/friendly_ship_table_check.js compares the two), so a page cannot claim a better ship.
@@ -166,8 +169,8 @@ function liveAction(string $action, array $in, string $code, string $id, array $
         $invites = []; $sent = null; $answer = null;
         foreach ($room['invites'] as $iid => $v) {
             $live = $now <= (float)$v['ends'];
-            if ($v['to'] === $id && $live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['from']])) $invites[] = ['id' => $iid, 'from' => ['id' => liveHid($code, $v['from'])] + liveName($byId[$v['from']]), 'deck' => liveKind($v['kind'] ?? '') === 'friendly' ? 'own' : 'practice', 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
-            if ($v['from'] === $id) { if ($live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $sent = ['id' => $iid, 'to' => ['id' => liveHid($code, $v['to'])] + liveName($byId[$v['to']]), 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+            if ($v['to'] === $id && $live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['from']])) $invites[] = ['id' => $iid, 'from' => ['id' => liveHid($code, $v['from'])] + liveName($byId[$v['from']]) + ['own' => stationDone($byId[$v['from']])], 'deck' => liveKind($v['kind'] ?? '') === 'friendly' ? 'own' : 'practice', 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+            if ($v['from'] === $id) { if ($live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $sent = ['id' => $iid, 'to' => ['id' => liveHid($code, $v['to'])] + liveName($byId[$v['to']]) + ['own' => stationDone($byId[$v['to']])], 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
                 elseif (($v['status'] ?? '') === 'no' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']])['cadet'] . ' said no thanks.';
                 elseif (!$live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']])['cadet'] . ' did not answer in time.'; }
         }
@@ -190,9 +193,10 @@ function liveAction(string $action, array $in, string $code, string $id, array $
         $me = needStudent(); if (liveLeft($me) < 1) fail('You have no battles left. ' . battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0))['next'], 403);
         if (liveLeft($to) < 1) fail(liveName($to)['cadet'] . ' cannot battle now.', 409);
         $kind = liveKind($in['kind'] ?? 'practice'); $prefs = livePrefs($in['ship'] ?? null);
+        /* [0.4.3; Source: Marc, 5 December: "open it so the students with their own ships can easily beat the students with the ships that are the default"]
+           a friendly battle needs ONE of the two to have their own ship; a child without one flies the station's practice ship (liveSeat) */
         if ($kind === 'friendly') { if (catalogue()['n'] === 0) fail('Friendly battles need the card list on the server (api/cards.json).', 503);
-            if (!stationDone($me)) fail('A friendly battle needs your own ship: finish all 15 station tasks first.', 403);
-            if (!stationDone($to)) fail(liveName($to)['cadet'] . ' does not have their own ship yet. Try a practice battle.', 409); }
+            if (!stationDone($me) && !stationDone($to)) fail('A friendly battle needs one of you to have your own ship: all 15 station tasks done. Try a practice battle.', 409); }
         foreach ([$me, $to] as $s) if (!empty($s['live']) && liveIn(liveFresh($code, (string)$s['live']), $s['id'])) fail($s['id'] === $id ? 'You are in a battle already.' : liveName($to)['cadet'] . ' is in a battle.', 409);      // [0.4.3] brought up to now
         $iid = token(8);
         withLocks([roomLock($code)], static function () use ($code, $id, $to, $iid, $now, $kind, $prefs) {
@@ -220,13 +224,13 @@ function liveAction(string $action, array $in, string $code, string $id, array $
             $s0 = readJson(studentPath($code, $a)); $s1 = readJson(studentPath($code, $id)); if (!$s0 || !$s1) return 'gone';
             foreach ([[$a, $s0], [$id, $s1]] as [$sid, $s]) if (!empty($s['live']) && liveIn(readJson(livePath($code, (string)$s['live'])), $sid)) return 'busy';
             if (liveLeft($s0) < 1 || liveLeft($s1) < 1) return 'none';
-            if ($kind === 'friendly') { if (!stationDone($s0) || !stationDone($s1)) return 'noship'; $own = [liveOwnSeat($s0, $pa), liveOwnSeat($s1, $pb)]; }   // both ships, from the saved games, before anything is used
+            if ($kind === 'friendly') { if (!stationDone($s0) && !stationDone($s1)) return 'noship'; $own = [liveSeat($s0, $pa), liveSeat($s1, $pb)]; }   // both seats, from the saved games, before anything is used [0.4.3: one may be the practice ship]
             foreach ([[$a, &$s0], [$id, &$s1]] as $pair) { $pair[1]['live_used'] = (int)($pair[1]['live_used'] ?? 0) + 1; $pair[1]['live'] = $bid; writeJson(studentPath($code, $pair[0]), $pair[1]); }
             $names = [liveName($s0), liveName($s1)]; return 'ok'; });
         if ($made === 'gone') fail('That classmate is not in the class any more.', 409);
         if ($made === 'busy') fail('One of you is in a battle already.', 409);
         if ($made === 'none') fail('One of you has no battles left.', 409);
-        if ($made === 'noship') fail('A friendly battle needs both of you to have your own ship: all 15 station tasks done.', 409);
+        if ($made === 'noship') fail('A friendly battle needs one of you to have your own ship: all 15 station tasks done.', 409);
         $b = ['id' => $bid, 'class' => $code, 'seats' => [$a, $id], 'names' => $names, 'seed' => $bseed, 'deck' => $kind === 'friendly' ? 'own' : 'practice', 'kind' => $kind, 'own' => $own, 'cards_version' => cardsVersion(),
             'started' => date('c'), 't0' => $now, 'status' => 'on', 'moves' => [], 'times' => [], 'seen' => [$now, $now], 'left' => [false, false], 'wait' => [null, null], 'clock' => [],
             'reports' => [null, null], 'result' => null];

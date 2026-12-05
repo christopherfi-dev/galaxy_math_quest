@@ -9,6 +9,7 @@
 //   D. A 10-second Wi-Fi blip on one iPad (the real default times) does not end the battle, and nobody is free.
 //   E. The classmate tiles never show "in a battle" for a battle that has ended, or for a child who has left or finished.
 //   F. A child whose battle ended while their iPad was off is told once (the room's `ended`), and only once; a child who saw the end is not.
+//   J3. [Marc, 5 December] a friendly battle when one of the two has their own ship: the other seat is { practice: true }, whatever their iPad asks for.
 //   G. "You are in a battle already." is said only when it is true, and the room then hands back the battle (for "Back to my battle").
 // Made-up cadets only. Run: node checks/live_end_test.js     (about 30 seconds)
 const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
@@ -101,6 +102,19 @@ const game = jobs => ({ mode: 'station', done: {}, cards: [], secrets: [], log: 
 
     // ---- E. no tile shows "in a battle" for a battle that has ended
     await here(); const all = (await K.Vega({ action: 'room', here: true })).here; ok(all.length === 3 && all.every(h => !h.busy), 'E: every battle has ended: no tile shows "in a battle"', all.map(h => [h.cadet, h.busy]));
+    // ---- J3. [Source: Marc, 5 December] a mixed friendly battle: Vega has her own ship (all 15 station tasks); Nova, Lyra have none
+    const TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones', 'racks', 'target', 'fuel', 'hop', 'cargo', 'board', 'alloc', 'blocks'];
+    const vl = await K.Vega({ action: 'load' }); await K.Vega({ action: 'save', state: Object.assign(game(60), { done: Object.fromEntries(TASKS.map(t => [t, true])) }), rev: vl.rev, caps: ['rev'] });
+    await here(); i = await K.Nova({ action: 'invite', to: ids.Lyra, kind: 'friendly' });
+    ok(i.http === 409 && /needs one of you to have your own ship/.test(i.error), 'J3: neither has their own ship: no friendly battle, said kindly', i);
+    i = await K.Vega({ action: 'invite', to: ids.Nova, kind: 'friendly' }); ok(i.ok, 'J3: Vega (own ship) may invite Nova (none) to a friendly battle', i);
+    rn = await K.Nova({ action: 'room', here: true }); const inv = (rn.invites || [])[0] || {};
+    ok(inv.kind === 'friendly' && inv.from && inv.from.own === true && rn.me.own === false, 'J3: Nova sees a friendly invite, and that Vega has her own ship', inv);
+    y = await K.Nova({ action: 'invite_answer', id: inv.id, yes: true, ship: { spy: 'S1', kinds: ['lucky', 'lucky', 'lucky', 'lucky', 'lucky'] } }); ok(y.ok, 'J3: Nova says yes', y);
+    if (y.ok) { const v = await K.Nova({ action: 'live', battle: y.battle.id, seen: 0 });
+      ok(v.kind === 'friendly' && v.deck === 'own' && JSON.stringify(v.own[1]) === '{"practice":true}' && Array.isArray(v.own[0].cards) && !v.own[0].practice, 'J3: the server sends Vega\'s own seat and Nova\'s practice seat, and nothing Nova\'s iPad asked for', v.own && JSON.stringify(v.own[1]));
+      await K.Nova({ action: 'live_leave', battle: y.battle.id }); await K.Vega({ action: 'live_leave', battle: y.battle.id }); }
+    i = await K.Nova({ action: 'invite', to: ids.Vega, kind: 'friendly' }); ok(i.ok, 'J3: Nova (none) may invite Vega (own ship) too', i); if (i.ok) await K.Nova({ action: 'invite_cancel', id: i.invite.id });
     ok(errors === 0, 'the server never failed (no 500)', errors);
   } catch (e) { bad.push('FAILED ' + e.stack); console.log(e.stack); } finally { srv.kill(); fs.rmSync(TMP, { recursive: true, force: true }); }
   for (const t of bad) console.log('  PROBLEM', t);

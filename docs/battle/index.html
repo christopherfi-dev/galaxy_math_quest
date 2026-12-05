@@ -763,10 +763,15 @@ function liveShipOf(list){
   var tier=String(q.tier||'').slice(0,14);out.push({name:String(q.name||PARTS[j]).slice(0,24),hp:Math.max(SHIP_FLOOR,hp),ap:ap,kind:'own'+j+tier,tier:tier,colour:/^#[0-9a-fA-F]{3,6}$/.test(q.colour)?q.colour:'#9aa6b8',station:true});}
  return out;
 }
+/* [5 December; Source: Marc: "the students with their own ships ... battle against the default standard weaker ship that the students who have not finished
+   the tasks would fly"] a seat { practice: true }: a child without their own ship yet flies the station's practice ship, five Standard parts and the practice
+   deck, as in a practice battle. out.practice[seat] says so. */
 function liveOwn(own){
- var out={kinds:[],decks:[],lvl2:[],lent:[],own:[],spy:[]};
+ var out={kinds:[],decks:[],lvl2:[],lent:[],own:[],spy:[],practice:[]};
  [0,1].forEach(function(s){
-  var o=(own&&own[s])||{},ids=(Array.isArray(o.cards)?o.cards:[]).map(function(x){return String(x);}),pk=Array.isArray(o.kinds)?o.kinds:[],k=[];
+  var o=(own&&own[s])||{};
+  if(o.practice===true){out.kinds.push(['standard','standard','standard','standard','standard']);out.decks.push(practiceDeck());out.lvl2.push([]);out.lent.push([]);out.own.push(0);out.spy.push(null);out.practice.push(true);return;}
+  out.practice.push(false);var ids=(Array.isArray(o.cards)?o.cards:[]).map(function(x){return String(x);}),pk=Array.isArray(o.kinds)?o.kinds:[],k=[];
   PARTS.forEach(function(pn,i){var have=['standard'];ids.forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id&&p.part===pn&&have.indexOf(p.kind)<0)have.push(p.kind);});});
    k.push(have.indexOf(pk[i])>=0?pk[i]:(have[1]||'standard'));});
   var sh=liveShipOf(o.ship);if(sh)k=sh;   /* the ship fitted at the station, when the server sends it (its flag); it replaces the part cards */
@@ -1731,16 +1736,18 @@ function drawLive(){
 /* Marc, 30 November: in a friendly battle the classmate's ship is shown by its name, not as "the enemy" (their ship's name, or "Cadet Orbit" if it has none) */
 function foeLabel(){if(FOE)return String(FOE.name).toUpperCase();if(!FRIEND)return 'THE ENEMY';var sh=liveShip(1-LIVE.seat);return (sh?'THE '+sh:liveName()).toUpperCase();}
 function drawFriend(){
- var nm=liveName(),sh=liveShip(1-LIVE.seat),F=friendPlan(),me=F.me,ot=1-me,L=F.L,P=F.mine;
+ var nm=liveName(),sh=liveShip(1-LIVE.seat),F=friendPlan(),me=F.me,ot=1-me,L=F.L,P=F.mine,pm=!!L.practice[me],po=!!L.practice[ot];
  el('otitle').textContent='A friendly battle with '+nm;
- el('ostory').textContent=nm+' is in the Launch Bay too, on another iPad. You each fly your own ship, with your own cards and your own upgrades. Nothing is won or lost: no card moves, whoever wins. It is a friendly battle, for fun. You have '+(LIVE.seconds||60)+' seconds for each choice; if time runs out, the computer chooses for you. If you leave, the computer flies your ship to the end. You win when all five of the other ship’s parts are at 0.';
+ /* [5 December] one child without their own ship yet: say plainly who flies what, on each iPad */
+ var who=pm?nm+' flies their own ship. You fly the station\u2019s practice ship: five Standard parts and the practice deck.':po?'You fly your own ship, with your own cards and your own upgrades. '+nm+' flies the station\u2019s practice ship: five Standard parts and the practice deck.':'You each fly your own ship, with your own cards and your own upgrades.';
+ el('ostory').textContent=nm+' is in the Launch Bay too, on another iPad. '+who+' Nothing is won or lost: no card moves, whoever wins. It is a friendly battle, for fun. You have '+(LIVE.seconds||60)+' seconds for each choice; if time runs out, the computer chooses for you. If you leave, the computer flies your ship to the end. You win when all five of the other ship’s parts are at 0.';
  el('ostake').style.display='none';el('ogo').textContent='Start the battle';el('oback').textContent='Leave';
  el('oenemyh').textContent=sh?'The '+sh+', '+nm+'’s ship':nm+'’s ship';
  U.kinds=L.kinds[me].slice();
  el('oship').innerHTML=U.kinds.map(function(k,i){var p=typeof k==='object'?{id:'S'+(i+1),part:B.PARTS[i],kind:k.kind,name:k.name,hp:k.hp,ap:k.ap,text:''}:DATA.parts.filter(function(x){return x.part===B.PARTS[i]&&x.kind===k;})[0];return '<button type="button" data-i="'+i+'" tabindex="-1">'+partSVG(p,'O'+i)+'</button>';}).join('');
  var st=L.kinds[me].some(function(k){return typeof k==='object';});
- el('oshiph').textContent='Your ship'+(liveShip(LIVE.seat)?', the '+liveShip(LIVE.seat):'')+(st?', as you fitted it at the station':(L.kinds[me].some(function(k){return k!=='standard';})?', with your own part cards':''));
- var t='Your deck: '+P.deck.length+' cards, shuffled. You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';
+ el('oshiph').textContent=pm?'Your ship: the station\u2019s practice ship, five Standard parts':'Your ship'+(liveShip(LIVE.seat)?', the '+liveShip(LIVE.seat):'')+(st?', as you fitted it at the station':(L.kinds[me].some(function(k){return k!=='standard';})?', with your own part cards':''));
+ var t=(pm?'Your deck: the practice deck, the same '+P.deck.length+' cards for everyone, shuffled.':'Your deck: '+P.deck.length+' cards, shuffled.')+' You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(L.spy[me])t+='\nYour Spy for this battle: '+B.card(L.spy[me]).name+'.';
@@ -1748,7 +1755,7 @@ function drawFriend(){
  t+='\nNothing is won or lost: it is a friendly battle.';
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';el('ospyrow').style.display='none';
  var on=L.lvl2[ot].length;
- el('oenemy').textContent=nm+'’s ship'+(sh?' ('+sh+')':'')+' flies '+nm+'’s own deck: '+L.decks[ot].length+' cards, shuffled'+(on?', and '+on+' part'+(on===1?'':'s')+' at Level 2':'')+'. You see '+nm+'’s cards only when they are played.'+(sh?' In the battle it is called the '+sh+'.':'');
+ el('oenemy').textContent=po?nm+' flies the station\u2019s practice ship'+(sh?' (called the '+sh+' in the battle)':'')+': five Standard parts and the practice deck, '+L.decks[ot].length+' cards, shuffled. You see '+nm+'\u2019s cards only when they are played.':nm+'’s ship'+(sh?' ('+sh+')':'')+' flies '+nm+'’s own deck: '+L.decks[ot].length+' cards, shuffled'+(on?', and '+on+' part'+(on===1?'':'s')+' at Level 2':'')+'. You see '+nm+'’s cards only when they are played.'+(sh?' In the battle it is called the '+sh+'.':'');
  liveVersion();
 }
 /* the two iPads must hold the same cards */

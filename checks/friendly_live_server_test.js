@@ -2,7 +2,7 @@
 // and the battle piece (docs/battle/own.html) in two browser pages, one for each child. [Source: Marc, 30 November: "After they have their own ship
 // ... they can battle each other ... just the fun battles with each other ... they should have their upgrades in their ship with their own cards."]
 // Two made-up cadets, Nova and Orbit, each own a different deck, different part cards and different upgrades. This test checks:
-//   1. the room says who can have a friendly battle (all 15 station tasks); a friendly invite to or from a cadet without their own ship is refused;
+//   1. the room says who can have a friendly battle (all 15 station tasks); [124.9] a friendly invite to or from a cadet without their own ship is allowed when the other has one (checks/live_end_test.js J3 for the seat);
 //      a practice invite to them still works
 //   2. the server builds each side from ITS copy of the saved game: cards a child claims in the request are ignored; a Spy they do not own is dropped
 //   3. both iPads build the same two ships; each child sees their own deck size, borrowed cards, Level 2 parts and Spy, and never a card of the other side
@@ -44,23 +44,25 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
   try {
     const T = api(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3F' })).code;
     const kid = async (name, cards, station, pack, pv) => { const c = api(); const j = await c({ action: 'join', class: CODE, name, pin: '2468' }); const s = await c({ action: 'save', state: game(cards, station, pack, pv), rev: j.rev, caps: ['rev'] }); c.ok = s.ok; return c; };
-    const N = await kid('Nova', NOVA, true, 123457, PV5), O = await kid('Orbit', ORBIT, true, 98765, { 'Engine Core': { i: 1 }, Navigation: { i: 2 }, Shield: { i: 1 }, Weapons: { i: 2 } }), L = await kid('Luna', ORBIT, false, 555);
+    const N = await kid('Nova', NOVA, true, 123457, PV5), O = await kid('Orbit', ORBIT, true, 98765, { 'Engine Core': { i: 1 }, Navigation: { i: 2 }, Shield: { i: 1 }, Weapons: { i: 2 } }), L = await kid('Lyra', ORBIT, false, 555);
     await O({ action: 'ship_pick', name: 'Kind Fox' });
     want('three made-up cadets saved their games', N.ok && O.ok && L.ok);
     const bookOf = async c => JSON.stringify(((await c({ action: 'load' })).state.cards || []).map(x => x.u).sort());
     const before = { N: await bookOf(N), O: await bookOf(O) };
     for (const c of [N, O, L]) await c({ action: 'room', here: true });
     const roomN = await N({ action: 'room' }), mate = nm => roomN.here.find(h => h.cadet === 'Cadet ' + nm);
-    want('the room says who has their own ship (all 15 station tasks): Orbit yes, Luna not yet, and Nova herself yes', mate('Orbit').own === true && mate('Luna').own === false && roomN.me.own === true, JSON.stringify(roomN.here));
+    want('the room says who has their own ship (all 15 station tasks): Orbit yes, Lyra not yet, and Nova herself yes', mate('Orbit').own === true && mate('Lyra').own === false && roomN.me.own === true, JSON.stringify(roomN.here));
     // ---------- 1. who may have a friendly battle ----------
-    const toLuna = await N({ action: 'invite', to: mate('Luna').id, kind: 'friendly' });
-    want('a friendly invite to a classmate without their own ship is refused kindly', toLuna.http === 409 && /does not have their own ship yet/.test(toLuna.error), JSON.stringify(toLuna));
-    const roomL = await L({ action: 'room' }), fromLuna = await L({ action: 'invite', to: roomL.here.find(h => h.cadet === 'Cadet Nova').id, kind: 'friendly' });
-    want('a friendly invite from a cadet without their own ship is refused: "finish all 15 station tasks first"', fromLuna.http === 403 && /15 station tasks/.test(fromLuna.error), JSON.stringify(fromLuna));
-    const pr = await N({ action: 'invite', to: mate('Luna').id, kind: 'practice' });
-    want('a practice invite to Luna still works (the practice deck needs no ship)', pr.ok && pr.invite.kind === 'practice', JSON.stringify(pr));
+    const toLyra = await N({ action: 'invite', to: mate('Lyra').id, kind: 'friendly' });
+    want('[124.9; Marc, 5 December] a friendly invite to a classmate without their own ship is allowed (they fly the station\'s practice ship)', toLyra.ok && toLyra.invite.kind === 'friendly', JSON.stringify(toLyra));
+    if (toLyra.ok) await N({ action: 'invite_cancel', id: toLyra.invite.id });
+    const roomL = await L({ action: 'room' }), fromLyra = await L({ action: 'invite', to: roomL.here.find(h => h.cadet === 'Cadet Nova').id, kind: 'friendly' });
+    want('[124.9] a friendly invite from a cadet without their own ship, to one with, is allowed too', fromLyra.ok && fromLyra.invite.kind === 'friendly', JSON.stringify(fromLyra));
+    if (fromLyra.ok) await L({ action: 'invite_cancel', id: fromLyra.invite.id });
+    const pr = await N({ action: 'invite', to: mate('Lyra').id, kind: 'practice' });
+    want('a practice invite to Lyra still works (the practice deck needs no ship)', pr.ok && pr.invite.kind === 'practice', JSON.stringify(pr));
     const rl = await L({ action: 'room' });
-    want('Luna sees the invite as a practice battle', rl.invites[0] && rl.invites[0].kind === 'practice' && rl.invites[0].deck === 'practice', JSON.stringify(rl.invites));
+    want('Lyra sees the invite as a practice battle', rl.invites[0] && rl.invites[0].kind === 'practice' && rl.invites[0].deck === 'practice', JSON.stringify(rl.invites));
     await L({ action: 'invite_answer', id: rl.invites[0].id, yes: false });
     // ---------- 2. the server builds both sides from its own saved games ----------
     const leftBefore = { N: (await N({ action: 'room' })).left, O: (await O({ action: 'room' })).left };
