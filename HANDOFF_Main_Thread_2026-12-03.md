@@ -72,7 +72,8 @@
 
 **Now (5 December), in priority order:**
 - **N1. Live battles that never end** (Marc, 5 December): sent to the battles-end builder (`session_0175gYCTN8e5dUbQQ9yVfYKg`, branch `claude/battles-end-2026-12-05`), server 0.4.3. Review it, then a new zip and the Mac steps. See the end of `INFO_FROM_MARC.md`.
-- **N2. Power Allocation:** Marc picks A (one 1000 becomes ten 100s) or B (no break), and yes or no to moving blocks by tapping. Then a builder.
+- **N2. Power Allocation (Marc: A, with tapping, 5 December):** sent to the Power Allocation builder (`session_0175gYCUCPYF1fY3tXBCDRoJ`, branch `claude/power-allocation-2026-12-05`, 124.10). Review it with the CLAUDE.md checklist (pictures at four sizes, the together example, no bin totals).
+- **N1b. Mixed friendly battles (Marc, 5 December):** a finished ship against the Standard ship. Job 3 of the battles-end builder, same 0.4.3. Bring Marc its win-rate numbers.
 - **N3. "Not ready" for a finished child's own ship:** waiting on Marc's photo of the words; the builder checks the server's copy (job 2).
 - **Next to bring him:** seeing each other (the shared world note §6), then his idea of battles out in space.
 
@@ -127,6 +128,7 @@
 | Thread | Session id | State | Branch |
 |---|---|---|---|
 | **Battles-end builder** (new, 5 December) | `session_0175gYCTN8e5dUbQQ9yVfYKg` | Job 1: live battles end when they can no longer go on (server 0.4.3). Job 2: look into "own ship not ready". | `claude/battles-end-2026-12-05` |
+| **Power Allocation builder** (new, 5 December) | `session_0175gYCUCPYF1fY3tXBCDRoJ` | Power Allocation, option A with tapping (124.10). | `claude/power-allocation-2026-12-05` |
 | **Log-in fixes builder** (new, 3 December) | `session_0175gYCVwg4dHT3VU4zSo3Hd` | Jobs 1 and 2 of `HANDOFF_Server_Login_Fixes_2026-12-03.md`: log in before the cadet choice, and the iPad held sideways. Sends back 124.2. Job 3 waits on Marc (P1). | `claude/server-login-fixes-2026-12-03` |
 | **Design review** (new, 3 December) | `session_0175gYCVYHeTNKynLcKQq6YS` | Writes two notes, builds nothing: false endings (the Xylophora sand clue and others), and a second required place for the five thin standards. `HANDOFF_Design_Review_2026-12-03.md`. | `claude/design-review-2026-12-03` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 121 to 124.1 done. Idle, waiting on Marc's answers (questions 4 to 6 above). Its notes: `proposals/GMQ_Stardust_Build_12*_v1_2026-12-02.md`. | `claude/stardust-build-2026-11-30` |
