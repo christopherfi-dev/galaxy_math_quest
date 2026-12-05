@@ -324,7 +324,7 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
   ok(bad1 === 0, '10,000 starter packs: 15 different cards, 1 Spy, 1 Policeman, 1 epic, 1 rare', bad1 + ' wrong');
   ok(bad2 === 0, 'the same child always gets the same starter pack');
   // the same pack as the Python check makes for seed 1 (checks/battle_cards_set_check.py prints it)
-  ok(B.starterPack(DATA, 1).map(id => C[id].name).join(', ') === 'Probe Drone, Station Guard, Repair Bay, Star Mechanic, Spark Shot, Tens Torpedo, Comet Jab, Pebble Popper, Wormhole Zip, Bubble Patch, Moon Rock Wall, Dust Screen, Bolt Beetles, Quick Patch, Hull Tape', 'the battle page and the set check make the same starter pack', B.starterPack(DATA, 1).join(','));
+  ok(B.starterPack(DATA, 1).map(id => C[id].name).join(', ') === 'Probe Drone, Station Guard, Stellar Revival, Comet Quilt, Spark Shot, Tens Torpedo, Comet Jab, Pebble Popper, Nine-Star Burst, Patrol Pop, Ice Crystal Wall, Quick Patch, Bolt Beetles, Hull Tape, Repair Bot', 'the battle page and the set check make the same starter pack', B.starterPack(DATA, 1).join(','));
   // a child's own deck, for 4,000 made-up children: from no cards to 150, with repeats, extra Spies, upgrades, ship parts and unknown names
   const all = DATA.cards.map(c => c.id), ups = DATA.upgrades.map(c => c.id), spies = DATA.cards.filter(c => c.type === 'spy').map(c => c.id);
   const shape = d => d.map(id => C[id].type + '/' + (C[id].type === 'upgrade' ? '' : C[id].rarity)).sort().join(',');
