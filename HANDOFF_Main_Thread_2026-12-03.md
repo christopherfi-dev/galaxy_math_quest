@@ -74,7 +74,7 @@
 - **N1. Live battles that never end** (Marc, 5 December): sent to the battles-end builder (`session_0175gYCTN8e5dUbQQ9yVfYKg`, branch `claude/battles-end-2026-12-05`), server 0.4.3. Review it, then a new zip and the Mac steps. See the end of `INFO_FROM_MARC.md`.
 - **N2. Power Allocation (Marc: A, with tapping, 5 December):** sent to the Power Allocation builder (`session_0175gYCUCPYF1fY3tXBCDRoJ`, branch `claude/power-allocation-2026-12-05`, 124.10). Review it with the CLAUDE.md checklist (pictures at four sizes, the together example, no bin totals).
 - **N1b. Mixed friendly battles (Marc, 5 December):** a finished ship against the Standard ship. Job 3 of the battles-end builder, same 0.4.3. Bring Marc its win-rate numbers.
-- **N3. "Not ready" for a finished child's own ship:** waiting on Marc's photo of the words; the builder checks the server's copy (job 2).
+- **N3. "Not ready" for a finished child's own ship: explained by Marc, 5 December.** The classmate was not finished, and friendly battles needed both ships. Fixed by N1b (the mixed friendly battle). No photo needed.
 - **Next to bring him:** seeing each other (the shared world note §6), then his idea of battles out in space.
 
 **Earlier, in priority order (3 December):**
