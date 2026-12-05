@@ -34,7 +34,7 @@ A small PHP server, built like your Math Skills engine: one API, flat JSON files
 | `api/gmq-world-cards.php` | the card board and battles. The server loads it; it is never opened by itself. |
 | `api/gmq-world-shipnames.php`, `api/shipnames.json` | (0.4) the ship name list and its rule: three names offered, a name picked, never a classmate's |
 | `api/gmq-world-count.php` | (0.4) how many battles a cadet has, by your rule (decision 5). `battle-count.js` is the same rule for the game |
-| `api/gmq-world-live.php` | (0.4) live battles: the battle room, invites, moves, the clock, away, the end |
+| `api/gmq-world-live.php` | (0.4) live battles: the battle room, invites, moves, the clock, away, the end (0.4.3: a battle is brought up to now wherever it is read, and ends when it cannot go on) |
 | `api/gmq-world-cardlist.php` | reads the card list, and makes the starter pack by the battle thread's rule (the same pack as `GMQBattleOwn.starter`, seed for seed) |
 | `api/cards.json` | (in the zip only) a copy of the battle thread's `docs/battle/cards.json`. With it, the server, not the page, says which cards are rare or epic. |
 | `cards-test.html`, `battle-piece.js` | (the page here; the piece in the zip only) a test page where pretend cadets try the card board and battles against each other's saved decks, with the battle thread's `GMQBattleOwn` (it shows the cards at stake, and the computer flies the classmate's own deck). Off until the teacher turns it on. |
@@ -117,6 +117,8 @@ Open `http://localhost:8080/teacher.html`. The server check says what is missing
 | `checks/server_shipnames_check.py` | (0.4) the ship name list: every pair through the server's name checks, a stop list, 20,000 offers |
 | `checks/server_battle_count_check.js` | (0.4) the battle count: the server's rule and the game's copy agree on 5,000 games |
 | `checks/server_live_test.js` | (0.4) live battles with pretend iPads: the room, invites, an 18-step battle, the clock, away, leaving, every way a battle ends, the Desk, 5 battles at once |
+| `checks/live_end_test.js` | (0.4.3) battles that end when they cannot go on: a child who finished or left is free at once; both iPads off: free after `live_gone` (default 120 s, optional in `config.php`); a 10-second Wi-Fi blip does not end a battle; the tiles never say "in a battle" for one that ended; a child whose iPad was off is told once |
+| `checks/friendly_mixed_engine_test.js` | (0.4.3) a friendly battle where one child has no ship yet: that seat is `{ practice: true }` (five Standard parts, the practice deck); 3,000 battles mirrored on two iPads and replayed; and a measure of how often a finished ship beats the practice ship |
 | `checks/server_live_piece_test.js` | (0.4) a live battle from end to end: the battle thread's piece in two browser pages, the server between them: a whole battle, a timeout, a child who leaves |
 | `checks/friendly_live_server_test.js` | (friendly) a friendly live battle end to end with two made-up cadets who own different decks, parts and upgrades: who may, cards claimed in the request ignored, a Spy not owned dropped, mirrors, nothing moves, one battle used, the record replays |
 | `checks/server_cards_page_test.js` | (0.3) the test page in a browser: two pretend cadets, a starter pack each, the board, a challenge backed out and then won, the battle over the whole screen, the news, three sizes |

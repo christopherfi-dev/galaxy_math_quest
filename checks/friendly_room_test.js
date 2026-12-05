@@ -1,13 +1,15 @@
 // Friendly battles builder, 30 November. The game's side of a friendly battle, played as children on three iPads, through the real PHP server.
 // [Source: Marc, 30 November: "After they have their own ship with their own battles, they can battle each other ... just the fun battles with each other.
-//  ... they should have their upgrades in their ship with their own cards."] [Proposal] friendly only when both have their own ship (all 15 station tasks).
+//  ... they should have their upgrades in their ship with their own cards."] [Proposal, 30 November] friendly only when both had their own ship; [Source: Marc, 5 December] now when one of the two has.
 //   1. the training screen tells a child with their own ship that friendly battles exist
-//   2. in the battle room, a classmate tapped: "Practice battle" and "Friendly battle", each with one plain sentence; Friendly only when both have their own ship,
-//      and a plain note when not (from either side)
+//   2. in the battle room, a classmate tapped: "Practice battle" and "Friendly battle", each with one plain sentence; Friendly when one of the two has their own ship [124.9],
+//      with who flies what (from either side)
 //   3. Nova invites Orbit to a friendly battle (her Spy choice goes with it); Orbit sees "a friendly battle" and its sentence; Yes
 //   4. both iPads open the friendly battle: "A friendly battle with Cadet ...", each with their own deck and parts; played to the end
 //   5. nothing is won or lost: both card books are the same after; one battle used; the log line says it was a friendly battle
-//   6. pictures at 1180 x 745, 820 x 1180 and a phone (390 x 844), when a folder is given
+//   6. [124.9; Source: Marc, 5 December] a mixed friendly battle: Nova (her own ship) and Lyra (no ship yet) flies the station's practice ship;
+//      who flies what on both first screens; the same battle on both iPads; Lyra's end line points ahead; nothing moves; one battle used
+//   7. pictures at 1180 x 745, 820 x 1180 and a phone (390 x 844), when a folder is given
 // Made-up cadets only. Run: node checks/friendly_room_test.js [folder for pictures]      The last line is "ALL OK" or the list of what failed.
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gmqfroom-')), WEB = path.join(TMP, 'web'), DATA = path.join(TMP, 'data'), PORT = 9600 + Math.floor(Math.random() * 300), URL = `http://127.0.0.1:${PORT}`;
@@ -58,25 +60,25 @@ const station = cards => ({ done: Object.fromEntries(TASKS.map(t => [t, true])),
   try {
     await T({ action: 't_login', password: 'orbit-teacher-77' }); CODE = (await T({ action: 't_new_class', name: 'Pretend 3F' })).code;
     const A = await iPad('Nova', 1180, 745, station(NOVA), { spy: spies[1], kinds: ['standard', 'standard', 'standard', 'striker', 'standard'] });
-    const B = await iPad('Orbit', 820, 1180, station(ORBIT)), L = await iPad('Luna', 390, 844, null);
+    const B = await iPad('Orbit', 820, 1180, station(ORBIT)), L = await iPad('Lyra', 390, 844, null);
     await B.p.evaluate(() => netCall({ action: 'ship_pick', name: 'Swift Comet' }));
     const books = async () => Promise.all([A, B].map(me => me.p.evaluate(() => JSON.stringify(S.cards.map(c => c.id + (c.u || '')).sort()))));
     // ---- 1. the training screen
     await toRoom(A); await toRoom(B); await toRoom(L);
     want('the training screen tells a child with their own ship about friendly battles', /a friendly battle with your own ship and cards/.test(A.panel), A.panel);
-    want('a child without their own ship is told only about the practice deck', /Or battle a classmate, live, with the practice deck\./.test(L.panel) && !/friendly/.test(L.panel), L.panel);
+    want('a child without their own ship is told about the practice deck, and a friendly battle with a classmate who has their own ship [124.9]', /Or battle a classmate, live: with the practice deck, or a friendly battle with a classmate who has their own ship\./.test(L.panel), L.panel);
     // ---- 2. the two kinds
     await tapMate(A, 'Cadet Orbit');
     const d1 = await desk(A);
     want('a classmate tapped: "Practice battle" and "Friendly battle", each with one plain sentence', /Invite Cadet Orbit \(Swift Comet\) to a battle\. Which kind\? Practice battle You both fly the practice deck: the same 20 cards and five Standard parts\. Friendly battle You each fly your own ship, with your own cards and upgrades\. Nothing is won or lost\./.test(d1), d1);
     want('the desk holds the words and buttons; the classmates stay in the picture', !(await A.p.evaluate(() => !!document.querySelector('#toy [data-mate]'))) && await A.p.evaluate(() => !!document.querySelector('#stageview [data-mate]')));
     await shot(A, '1_kinds_1180x745'); want('no sideways scroll at 1180 x 745', await fits(A));
-    await tapMate(A, 'Cadet Luna');
+    await tapMate(A, 'Cadet Lyra');
     const d2 = await desk(A);
-    want('Luna (no ship yet) tapped: only "Practice battle", with a plain note why', !!(await A.p.$('#liveinv')) && !(await A.p.$('#liveinvfr')) && /A friendly battle needs both ships ready: all 15 station tasks done\./.test(d2), d2);
+    want('Lyra (no ship yet) tapped: "Practice battle" and "Friendly battle", which says who flies what [124.9; Marc, 5 December]', !!(await A.p.$('#liveinv')) && !!(await A.p.$('#liveinvfr')) && /Friendly battle You fly your own ship\. Cadet Lyra flies the station's practice ship\. Nothing is won or lost\./.test(d2), d2);
     await tapMate(L, 'Cadet Nova');
     const d3 = await desk(L);
-    want('Luna\'s own room: only "Practice battle", and when friendly battles open for her', !!(await L.p.$('#liveinv')) && !(await L.p.$('#liveinvfr')) && /Friendly battles, with your own ship and cards, open when all 15 station tasks are done\./.test(d3), d3);
+    want('Lyra\'s own room: a friendly battle with Nova is offered, and says who flies what [124.9]', !!(await L.p.$('#liveinv')) && !!(await L.p.$('#liveinvfr')) && /Friendly battle Cadet Nova flies their own ship\. You fly the station's practice ship\. Nothing is won or lost\./.test(d3), d3);
     await shot(L, '2_no_ship_390x844'); want('no sideways scroll on a phone', await fits(L));
     // ---- 3. the invite
     const before = await books(), leftA = await A.p.evaluate(() => batLeft()), leftB = await B.p.evaluate(() => batLeft());
@@ -107,6 +109,38 @@ const station = cards => ({ done: Object.fromEntries(TASKS.map(t => [t, true])),
     want('nothing is won or lost: both card books are the same after the battle', JSON.stringify(await books()) === JSON.stringify(before));
     const la = await A.p.evaluate(() => batLeft()), lb = await B.p.evaluate(() => batLeft());
     want('one battle used from each child', la === leftA - 1 && lb === leftB - 1, [leftA, la, leftB, lb].join(','));
+    // ---- 6. [124.9; Source: Marc, 5 December] a mixed friendly battle: Nova (her own ship) and Lyra (no ship yet: the station's practice ship)
+    await toRoom(A); await toRoom(L); await tapMate(A, 'Cadet Lyra'); await A.p.click('#liveinvfr');
+    want('Lyra: "Cadet Nova invites you to a friendly battle." and who flies what; she may say no', await waitDesk(L, /Cadet Nova invites you to a friendly battle\. \(\d+ seconds\) Cadet Nova flies their own ship\. You fly the station's practice ship\. Nothing is won or lost\. Yes No thanks/), await desk(L));
+    await shot(L, '5_mixed_invite_390x844');
+    const leftL = await L.p.evaluate(() => batLeft()), bookL = await L.p.evaluate(() => JSON.stringify(S.cards.map(c => c.id).sort()));
+    await L.p.click('#liveyes');
+    for (const me of [A, L]) await me.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {});
+    await A.fr.locator('#ownsetup.open').waitFor({ timeout: 10000 }).catch(() => {}); await L.fr.locator('#ownsetup.open').waitFor({ timeout: 10000 }).catch(() => {});
+    const sA = await A.fr.locator('#ostory').textContent().catch(() => ''), sL = await L.fr.locator('#ostory').textContent().catch(() => '');
+    want('Nova\'s first screen: "You fly your own ship ... Cadet Lyra flies the station\'s practice ship"', /You fly your own ship, with your own cards and your own upgrades\. Cadet Lyra flies the station’s practice ship: five Standard parts and the practice deck\./.test(sA), sA);
+    want('Lyra\'s first screen: "Cadet Nova flies their own ship. You fly the station\'s practice ship"', /Cadet Nova flies their own ship\. You fly the station’s practice ship: five Standard parts and the practice deck\./.test(sL), sL);
+    const hL = await L.fr.locator('#oshiph').textContent().catch(() => ''), dL = await L.fr.locator('#odeck').textContent().catch(() => ''), eA = await A.fr.locator('#oenemy').textContent().catch(() => '');
+    want('Lyra flies five Standard parts and the practice deck (20 cards)', /practice ship, five Standard parts/.test(hL) && /^Your deck: the practice deck, the same 20 cards for everyone/.test(dL), hL + ' | ' + dL);
+    want('Nova is told Lyra flies the practice ship', /Cadet Lyra flies the station’s practice ship/.test(eA), eA);
+    await shot(A, '6_mixed_first_1180x745'); await shot(L, '7_mixed_first_390x844'); want('no sideways scroll on the phone, first screen', await fits(L));
+    for (let t = 0; t < 4000; t++) { const a = await child(A), b = await child(L); if (a === 'over' && b === 'over') break; await sleep(40); }
+    const ships = await Promise.all([A, L].map(me => me.inner(() => JSON.stringify(GMQB.U.S.start.kinds)).catch(() => '')));
+    want('both iPads built the same battle (start, by seat)', ships[0] && ships[0] === ships[1], ships.join(' / '));
+    const st = ships[0] ? JSON.parse(ships[0]) : [[], []];
+    want('seat 1 (Lyra) flies five Standard parts; seat 0 (Nova) her own part card (Striker Weapons)', st[1].every(k => k === 'standard') && st[0][3] === 'striker', ships[0]);
+    await sleep(1500);
+    for (const me of [A, L]) { await me.fr.locator('#goback, #ownback, button:has-text("Back to the Launch Bay")').first().click({ timeout: 5000 }).catch(() => {}); }
+    for (const me of [A, L]) await me.p.waitForFunction(() => !GMQBattleOwn.isOpen(), null, { timeout: 8000 }).catch(() => {});
+    const endL = await L.p.evaluate(() => (lines[lines.length - 1] || {}).text || ''), endA = await A.p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
+    want('Lyra\'s end line points ahead: "Finish all 15 station tasks, and you fly your own ship."', /Finish all 15 station tasks, and you fly your own ship\.$/.test(endL), endL);
+    want('Nova\'s end line does not', !/Finish all 15/.test(endA), endA);
+    const logL = await L.p.evaluate(() => S.log.filter(l => l.what === 'Practice battle').map(l => l.skill).pop() || '');
+    want('Lyra\'s log line: a friendly battle in the station\'s practice ship', logL === 'A friendly battle in the station\'s practice ship, against Cadet Nova', logL);
+    await sleep(1500);
+    want('nothing is won or lost for Lyra, and one battle is used', (await L.p.evaluate(() => JSON.stringify(S.cards.map(c => c.id).sort()))) === bookL && (await L.p.evaluate(() => batLeft())) === leftL - 1);
+    const dk = await T({ action: 't_live', class: CODE }); const row = (dk.live || []).find(r => r.first_names && r.first_names.join() === 'Nova,Lyra');
+    want('the Desk lists the mixed battle as over', row && row.status === 'over', JSON.stringify(row || dk).slice(0, 300));
     want('no error on any page', !A.errs.length && !B.errs.length && !L.errs.length, A.errs.concat(B.errs, L.errs).join(' | '));
   } catch (e) { want('the test ran to the end', false, e && e.stack); }
   finally { await browser.close(); srv.kill(); }
