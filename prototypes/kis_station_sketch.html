@@ -494,7 +494,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.8</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.9</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -1878,8 +1878,8 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
   return first(r); }; }
 function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return; await new Promise(go => { const tm = setInterval(() => { if (!READ.open) { clearInterval(tm); go(); } }, 400); }); if (!NET.on || NET.moved) return;      /* the reading card first ("Your Commander changed your game."): a panel would close it (found by the server day-1 thread) */
          /* [v112] after a log in: a live battle still going, where to battle, a ship name. Called before the wiring's own lines, so they stay as the patch made them */
-    try { await liveResume(); } catch (e) {}
-    if (S.storyTold && !(widget && widget.kind === 'liveback')) battleTip();
+    let told = false; try { told = await liveResume(); } catch (e) {}
+    if (S.storyTold && !told && !(widget && widget.kind === 'liveback')) battleTip();      /* [124.9] the sentence about a battle that ended stays the newest line */
     if (NET.on && !S.ship && S.storyTold && !widget) shipPicker('login', 'Classmates see your ship\'s name.'); }, 600); }
 function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) { say(`The name ${nm} is painted on your hull.`); if (widget && widget.kind === 'shippick') { const th = SHIPPICK.then; closeToy(); if (th) th(''); } } }      /* [v112] a name from the server closes an open picker (found by server_wiring_test) */
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
@@ -1900,7 +1900,7 @@ function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind 
     else if (r && r.status === 409 && r.moved) netMoved();
     else if (r && r.status === 409 && r.newer) { NET.on = false; netCall({ action: 'load' }).then(x => { if (x && x.ok) netTake(x, 'Your Commander changed your game.'); }); }
     else if (r && r.status === 401) { NET.on = false; $('netbar').hidden = true; netLogin('Please log in again.'); } else $('netstate').textContent = 'not saved yet: no connection'; };
-  if (now) send(); else NET.tm = setTimeout(send, 3000); }
+  if (now) return send(); NET.tm = setTimeout(send, 3000); }      /* [124.9] now: a promise, so the battle room can wait for the save */
 function netCode(task, code, pass, wrong) { netCall({ action: 'code', task, code: String(code) }).then(r => { if (!r) return wrong('The server did not answer. Try again.'); if (r.status === 429) return wrong(r.error); if (r.ok && r.right) return pass(); wrong(); }); }
 function netName(nm, tell) { netCall({ action: 'name', ship: nm }).then(r => { if (!r || !r.ok) return tell('The paint will not dry. Try again in a moment.'); if (r.status === 'refused') { tell(r.say || 'Ship names come from a list.'); return setTimeout(() => shipPicker('typed', '', r.offers), 0); }
     if (r.status === 'ok') { S.ship = r.ship.name; save(); return tell(`You paint the name on the hull: ${r.ship.name}. It will stay there.`); } S.wantShip = r.ship.wants; save(); tell(`You ask for the name ${r.ship.wants}. Your Commander will look at it. It goes on the hull when they say yes.`); }); }
@@ -5495,23 +5495,29 @@ async function shipTake(nm, btn) { if (!nm || SHIPPICK.busy) return; SHIPPICK.bu
 const LIVE = { on: false, sel: '', last: null, tm: 0, busy: false, key: '', bid: '', seat: 0, poll: 0, over: null, mates: {}, gone: {} };      /* gone: battles this iPad left or finished; the server keeps one open up to a minute more, and the room must not pull the child back into it */
 /* [friendly] the two kinds of live battle, one plain sentence each (Marc, 30 November) */
 const LIVEKIND = { practice: 'You both fly the practice deck: the same 20 cards and five Standard parts.', friendly: 'You each fly your own ship, with your own cards and upgrades. Nothing is won or lost.' };
+/* [124.9; Marc, 5 December: "it says it is not ready to let them use their own cards"] why a friendly battle is not open, naming whose ship is not ready.
+   Before, a finished child read "A friendly battle needs both ships ready" and could not tell it was the classmate's ship. [Proposal: the words] */
+function liveNoFriendly(me, mate) { const who = mate ? esc(mate.cadet) : 'Your classmate';
+  if (me && me.own) return `Your own ship is ready. ${who}'s ship is not ready yet: ${who} has not finished all 15 station tasks. You can have a practice battle.`;
+  if (batOwnOk()) return 'Your own ship is ready, but your game has not reached the server yet. Wait a moment, or check the Wi-Fi.';      /* the iPad says 15, the server's copy not yet */
+  const n = 15 - tasksDone(); return `Friendly battles, with your own ship and cards, open when all 15 station tasks are done. You have ${n} task${n === 1 ? '' : 's'} left.`; }
 function liveMine(r) { return r && r.me ? r.me : null; }
 const liveWho = m => m ? esc(m.cadet) + (m.ship ? ` (${esc(m.ship)})` : '') : '';
 function liveRoom(note) { if (!NET.on) return batPanel(); if (typeof GMQBattleOwn === 'undefined' || GMQBattleOwn.isOpen()) return;
   LIVE.on = true; LIVE.sel = ''; LIVE.key = ''; LIVE.last = null; LIVE.note = note || ''; widget = { kind: 'liveroom' }; netPush(true);      /* [friendly] the server builds a friendly battle from its copy of the saved game: send the newest cards first */
   toy(`<p class="eyebrow">Launch Bay · battle room</p><h3>Battle a classmate</h3><p class="q">Looking for classmates…</p><div class="field"><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
-  $('leave').onclick = liveOut; liveTick(); }
+  $('leave').onclick = liveOut; Promise.race([netPush(true), new Promise(go => setTimeout(go, 3000))]).then(liveTick); }      /* [124.9] the first look waits for the save (at most 3 s) */
 function liveOut() { LIVE.on = false; clearTimeout(LIVE.tm); const sent = LIVE.last && LIVE.last.sent; if (sent) netCall({ action: 'invite_cancel', id: sent.id });      /* an invite left open would start a battle with nobody in the seat */
   netCall({ action: 'room', here: false }); closeToy(); say('You step back from the training screen.'); }
 async function liveTick() { clearTimeout(LIVE.tm); if (!LIVE.on || !widget || widget.kind !== 'liveroom') { LIVE.on = false; return; }
   const r = await netCall({ action: 'room', here: true }); if (!LIVE.on || !widget || widget.kind !== 'liveroom') return;
   if (!r || !r.ok) { liveDraw(null, r ? (r.error || 'The battle room is not open on this server.') : 'The server did not answer. Trying again…'); if (r && r.http === 404) return; }
-  else { if (r.battle && r.battle.id && !LIVE.gone[r.battle.id]) return liveOpen(r.battle.id); liveDraw(r); }
+  else { if (r.battle && r.battle.id && !LIVE.gone[r.battle.id]) return liveOpen(r.battle.id); if (r.ended) { LIVE.note = r.ended; LIVE.key = ''; } liveDraw(r); }      /* [124.9] a battle that ended while this iPad was off: the server says so once */
   LIVE.tm = setTimeout(liveTick, 2000); }
 /* the room: the classmates as ships in the picture; the words and the buttons on the desk. Drawn again only when something changes; the seconds tick in place. */
 function liveDraw(r, err) { LIVE.last = r; const mates = r ? r.here || [] : [], inv = r && r.invites && r.invites[0], sent = r && r.sent, left = r ? +r.left || 0 : 0;
   LIVE.mates = {}; mates.forEach(m => { LIVE.mates[m.id] = m; }); if (LIVE.sel && (!LIVE.mates[LIVE.sel] || LIVE.mates[LIVE.sel].busy)) LIVE.sel = '';
-  const key = JSON.stringify([err || '', r && r.live, mates.map(m => [m.id, m.cadet, m.ship, m.busy, m.own]), inv && inv.id, sent && sent.id, r && r.answer, left, LIVE.sel, r && r.me && r.me.own]);      /* [friendly] m.own, me.own */
+  const key = JSON.stringify([err || '', r && r.battle && r.battle.id, r && r.live, mates.map(m => [m.id, m.cadet, m.ship, m.busy, m.own]), inv && inv.id, sent && sent.id, r && r.answer, left, LIVE.sel, r && r.me && r.me.own]);      /* [friendly] m.own, me.own */
   if (key === LIVE.key) { const s1 = $('liveinvs'), s2 = $('livesents'); if (s1 && inv) s1.textContent = inv.ends_in; if (s2 && sent) s2.textContent = sent.ends_in; return; }
   LIVE.key = key; const keepMsg = $('msg') ? $('msg').textContent : '';
   /* the grid's shape follows the picture area: the number of columns that makes the tiles biggest; the words are sized to the longest name, so every name fits its tile */
@@ -5534,14 +5540,17 @@ function liveDraw(r, err) { LIVE.last = r; const mates = r ? r.here || [] : [], 
   else {
     h += `<p class="q">${left > 0 ? batWords(left).replace('practice battle', 'battle') : 'You have no battles left.'}</p>`;
     if (left <= 0 && r.next) h += `<p class="note">${esc(r.next)}</p>`;
-    if (inv) h += `<p><b>${liveWho(inv.from)} invites you to a ${inv.kind === 'friendly' ? 'friendly' : 'practice'} battle.</b> <span class="note">(<span id="liveinvs">${inv.ends_in}</span> seconds)</span></p><p class="note">${LIVEKIND[inv.kind === 'friendly' ? 'friendly' : 'practice']}</p><div class="field"><button class="btn" type="button" id="liveyes">Yes</button><button class="btn quiet" type="button" id="liveno">No thanks</button></div>`;      /* [friendly] the kind, in one sentence */
-    if (sent) h += `<p>You invited ${liveWho(sent.to)} to a ${sent.kind === 'friendly' ? 'friendly' : 'practice'} battle. Waiting for an answer… <span class="note">(<span id="livesents">${sent.ends_in}</span> seconds)</span></p><div class="field"><button class="btn quiet" type="button" id="livecancel">Take back the invite</button></div>`;
+    /* [124.9] the server says this child is still in a battle (one this iPad stepped out of, while the server did not hear it): say so, and offer the way back */
+    const mine = r.battle && r.battle.id ? r.battle : null;
+    if (mine) h += `<p><b>You are still in a battle${mine.with ? ` with ${esc(mine.with)}` : ''}.</b> Go back to it, or leave the battle and the computer flies your ship.</p><div class="field"><button class="btn" type="button" id="liveback">Back to my battle</button><button class="btn quiet" type="button" id="livequit">Leave the battle</button></div>`;
+    else if (inv) h += `<p><b>${liveWho(inv.from)} invites you to a ${inv.kind === 'friendly' ? 'friendly' : 'practice'} battle.</b> <span class="note">(<span id="liveinvs">${inv.ends_in}</span> seconds)</span></p><p class="note">${LIVEKIND[inv.kind === 'friendly' ? 'friendly' : 'practice']}</p><div class="field"><button class="btn" type="button" id="liveyes">Yes</button><button class="btn quiet" type="button" id="liveno">No thanks</button></div>`;      /* [friendly] the kind, in one sentence */
+    if (mine) {} else if (sent) h += `<p>You invited ${liveWho(sent.to)} to a ${sent.kind === 'friendly' ? 'friendly' : 'practice'} battle. Waiting for an answer… <span class="note">(<span id="livesents">${sent.ends_in}</span> seconds)</span></p><div class="field"><button class="btn quiet" type="button" id="livecancel">Take back the invite</button></div>`;
     else if (r.answer) h += `<p>${esc(r.answer)}</p>`;
     /* [friendly] two kinds of battle, each with one plain sentence. Friendly only when both have their own ship (all 15 station tasks) [Proposal] */
-    if (!sent && !inv && left > 0 && n) { const mate = LIVE.mates[LIVE.sel], fr = !!(mate && mate.own && r.me && r.me.own);
+    if (!mine && !sent && !inv && left > 0 && n) { const mate = LIVE.mates[LIVE.sel], fr = !!(mate && mate.own && r.me && r.me.own);
       h += LIVE.sel ? `<p>Invite ${liveWho(mate)} to a battle. Which kind?</p><div class="field livekinds"><button class="btn" type="button" id="liveinv">Practice battle</button><span class="note">${LIVEKIND.practice}</span></div>`
         + (fr ? `<div class="field livekinds"><button class="btn" type="button" id="liveinvfr">Friendly battle</button><span class="note">${LIVEKIND.friendly}</span></div>`
-          : `<p class="note">${r.me && r.me.own ? 'A friendly battle needs both ships ready: all 15 station tasks done.' : 'Friendly battles, with your own ship and cards, open when all 15 station tasks are done.'}</p>`)
+          : `<p class="note">${liveNoFriendly(r.me, mate)}</p>`)
         : `<p class="note">Tap a classmate in the picture to choose them.</p>`; }
   }
   toy(h + `<div class="field"><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status">${esc(LIVE.note || keepMsg)}</div>`); LIVE.note = '';
@@ -5554,7 +5563,10 @@ function liveDraw(r, err) { LIVE.last = r; const mates = r ? r.here || [] : [], 
   act('liveinvfr', { action: 'invite', to: LIVE.sel, kind: 'friendly', ship: GMQBattleOwn.prefs() }, () => { LIVE.sel = ''; liveTick(); });      /* [friendly] the Spy and parts chosen on the training screen go with it */
   act('livecancel', { action: 'invite_cancel', id: sent && sent.id }, () => { LIVE.note = 'You take back the invite.'; liveTick(); });
   act('liveno', { action: 'invite_answer', id: inv && inv.id, yes: false }, () => { LIVE.note = 'You said no thanks.'; liveTick(); });
-  act('liveyes', { action: 'invite_answer', id: inv && inv.id, yes: true, ship: GMQBattleOwn.prefs() }, a => { if (a.battle && a.battle.id) liveOpen(a.battle.id); else liveTick(); }); }
+  act('liveyes', { action: 'invite_answer', id: inv && inv.id, yes: true, ship: GMQBattleOwn.prefs() }, a => { if (a.battle && a.battle.id) liveOpen(a.battle.id); else liveTick(); });
+  const mb = r && r.battle && r.battle.id;      /* [124.9] */
+  if ($('liveback')) $('liveback').onclick = () => { delete LIVE.gone[mb]; liveOpen(mb); };
+  act('livequit', { action: 'live_leave', battle: mb }, () => { LIVE.gone[mb] = 1; LIVE.note = 'You leave the battle. The computer flies your ship.'; LIVE.key = ''; liveTick(); }); }
 /* the battle: the piece in live mode. Each second: post `live` with the piece's state, and hand the answer back to it as it is. */
 async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeof GMQBattleOwn === 'undefined' || GMQBattleOwn.isOpen()) return;
   const a = await netCall({ action: 'live', battle: bid, seen: 0, wait: null });
@@ -5580,6 +5592,7 @@ function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE
     : `You leave the battle. The computer flies your ship against ${who}.`); }
 /* after a reload in the middle of a live battle: the room's answer says so, and the child goes back to it with one tap */
 async function liveResume() { if (!NET.on || typeof GMQBattleOwn === 'undefined') return; const r = await netCall({ action: 'room', here: false });
+  if (r && r.ok && r.ended && !r.battle) { say(r.ended); return true; }      /* [124.9] it ended while this iPad was off: one clear sentence, once (the server marks it told) */
   if (!r || !r.ok || !r.battle || !r.battle.id || widget || GMQBattleOwn.isOpen()) return; const bid = r.battle.id; say(S.mode === 'station' && S.room === 'launch' ? 'You are in the Launch Bay.' : 'Your live battle waits for you.'); widget = { kind: 'liveback' };
   toy(`<p class="eyebrow">Launch Bay · battle room</p><h3>Your live battle is still going.</h3><p class="q">Go back to it. While you were away, the computer flew your ship.</p><div class="field"><button class="btn" type="button" id="try">Back to my battle</button><button class="btn quiet" type="button" id="leave">Leave it</button></div><div class="msg" id="msg" role="status"></div>`);
   $('try').onclick = () => { widget = null; liveOpen(bid); };

@@ -73,7 +73,7 @@ const station = cards => ({ done: Object.fromEntries(TASKS.map(t => [t, true])),
     await shot(A, '1_kinds_1180x745'); want('no sideways scroll at 1180 x 745', await fits(A));
     await tapMate(A, 'Cadet Luna');
     const d2 = await desk(A);
-    want('Luna (no ship yet) tapped: only "Practice battle", with a plain note why', !!(await A.p.$('#liveinv')) && !(await A.p.$('#liveinvfr')) && /A friendly battle needs both ships ready: all 15 station tasks done\./.test(d2), d2);
+    want('Luna (no ship yet) tapped: only "Practice battle", with a plain note that names whose ship is not ready [124.9]', !!(await A.p.$('#liveinv')) && !(await A.p.$('#liveinvfr')) && /Your own ship is ready\. Cadet Luna's ship is not ready yet: Cadet Luna has not finished all 15 station tasks\. You can have a practice battle\./.test(d2), d2);
     await tapMate(L, 'Cadet Nova');
     const d3 = await desk(L);
     want('Luna\'s own room: only "Practice battle", and when friendly battles open for her', !!(await L.p.$('#liveinv')) && !(await L.p.$('#liveinvfr')) && /Friendly battles, with your own ship and cards, open when all 15 station tasks are done\./.test(d3), d3);
