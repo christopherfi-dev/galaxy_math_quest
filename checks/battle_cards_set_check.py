@@ -344,7 +344,7 @@ can = [c['id'] for c in cards if any(c['type'] in sl['type'] and c['rarity'] == 
 want('every card a slot can hold turns up in some pack', sorted(set(can) - set(seen)), [])
 print('     a starter pack, seed 1:', [CARDS[i]['name'] for i in starter(1)])
 
-# ---------- 9b. the practice deck (Marc, 29 November): 20 cards, the same for everyone ----------
+# ---------- 9b. the practice deck (Marc, 29 November; weaker on 5 December): 20 cards, the same for everyone ----------
 PD = D.get('practice_deck') or {}
 pdi = PD.get('ids') or []
 want('the practice deck: 20 cards, as its size says', (len(pdi), PD.get('size')), (20, 20))
@@ -352,12 +352,17 @@ want('the practice deck: every card is a battle card in the set', [i for i in pd
 want('the practice deck: no card twice', len(set(pdi)) == len(pdi), True)
 pt = Counter(CARDS[i]['type'] for i in pdi if i in CARDS); pr = Counter(CARDS[i]['rarity'] for i in pdi if i in CARDS if CARDS[i]['type'] not in ('spy', 'guard'))
 want('the practice deck: 1 Spy and 1 Station Guard (Marc)', (pt['spy'], pt['guard']), (1, 1))
-want('the practice deck: 2 epic, 4 rare, 12 common besides the Spy and the Guard (Marc)', (pr['epic'], pr['rare'], pr['common']), (2, 4, 12))
+want('the practice deck: no epic card (Marc, 5 December); 4 rare, 14 common besides the Spy and the Guard', (pr['epic'], pr['rare'], pr['common']), (0, 4, 14))
 want('the practice deck: the Spy and the Guard are common, so the counts read as Marc said them', sorted({CARDS[i]['rarity'] for i in pdi if i in CARDS and CARDS[i]['type'] in ('spy', 'guard')}), ['common'])
-want('the practice deck: attack, defence and repair 6 each [pick]', (pt['attack'], pt['defence'], pt['repair']), (6, 6, 6))
+want('the practice deck: at most one shield card (Marc, 5 December: one defence card)', pt['defence'] <= 1, True)
+want('the practice deck: 9 attack, 1 defence, 8 repair [pick, 5 December]', (pt['attack'], pt['defence'], pt['repair']), (9, 1, 8))
+_nums = {}
+for i in pdi:
+    if i in CARDS and CARDS[i]['type'] in ('attack', 'defence', 'repair'): o = CARDS[i]['ops'][0]; _nums.setdefault(o['op'], []).append(o.get('n'))
+want('the practice deck: within each kind of job, every card has a different number', [k for k, v in _nums.items() if len(v) != len(set(v))], [])
 want('the practice deck: no dodge card, no card that counts the hand, no card with two jobs, a Spy with one target [pick]',
      [i for i in pdi if i in CARDS and (len(CARDS[i]['ops']) > 1 or CARDS[i]['ops'][0]['op'] in ('block_dodge', 'block_per_card', 'shield_per_card', 'block_all') or (CARDS[i]['type'] == 'spy' and CARDS[i]['ops'][0].get('parts', 1) != 1))], [])
-want('the practice deck: the ship is Standard', PD.get('ship'), 'standard')
+want('the practice deck: the ship is the practice ship (three red parts, two Standard; Marc, 5 December)', str(PD.get('ship', '')).startswith('practice'), True)
 print('     the practice deck:', [CARDS[i]['name'] for i in pdi if i in CARDS])
 OWNP = os.path.join(HERE, '..', 'prototypes', 'card_battle_own.html')
 if os.path.exists(OWNP):
