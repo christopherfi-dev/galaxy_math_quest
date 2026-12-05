@@ -1582,3 +1582,21 @@ These are Marc's words, tidied. They are not on the form above.
   - What half AP alone does NOT fix: shield cards still decide battles. 0 to 8 defence cards: 6 to 88% (3 to 96% today). Bigger blocks barely help (54%), because any shield card stops a whole attack. Two finished ships take 19 rounds (15 today). With (c) as well: 21 to 57%, bigger blocks 76%, 14 rounds, strong attacks 66%.
   - [Proposal] keep A (the scale) so a finished ship is never weaker than the practice ship: the station's green parts are 70 HP / 40 AP against the practice ship's 100 / 55. With A and half AP, a just-finished child wins about 71 to 74 in 100 against today's practice side (124.13: a Lucky Draw ship wins about 56).
 - **Sent:** a measure to the battles-end builder: Main Shield 100 / 70 / 50, each with his rule and with (c), at half AP in fives, with today's practice side and card odds; plus the round the shield first breaks, for strong and weak attack decks.
+- **Measured (the battles-end builder, 5 December, evening; measure only).** AP in fives on A's scale; the practice side = five Standard parts and today's deck; today's card odds; 1,000 battles a row. (c) = only a shield put back up by a card stops just its number; the starting Main Shield still soaks the whole attack when it breaks.
+
+  | | Today (x1, 100) | 100, his rule | 100 (c) | 70 (c) | 50 (c) |
+  |---|---|---|---|---|---|
+  | Rounds, two finished ships | 15.3 | 18.7 | 14.0 | 13.1 | 12.6 |
+  | Rounds, practice v practice | 14.0 | 18.2 | 14.3 | 13.3 | 12.6 |
+  | Ties, practice v practice | 9% | 12% | 15% | 19% | 15% |
+  | Starting shield breaks (round) | 2.1 | 3.9 | 3.9 | 2.9 | 2.3 |
+  | ... strong / weak attack deck | 2.2 / 2.2 | 3.3 / 3.9 | 3.3 / 3.9 | 2.5 / 3.0 | 2.0 / 2.2 |
+  | 0 / 8 defence cards win | 3 / 96 | 7 / 88 | 24 / 57 | 22 / 54 | 27 / 55 |
+  | Strong attacks win | 65 | 74 | 65 | 61 | 64 |
+  | Big blocks win | 38 | 53 | 76 | 73 | 73 |
+  | Just-finished child v practice side | 71 | 71 | 74 | 71 | 75 |
+
+  - Also measured: 70 and 50 under his rule (17 to 18 rounds; defence 6 to 90%). Stalls 0 to 0.5% everywhere; no battle under 9 rounds.
+  - Note: with A's scale alone, at today's AP, a just-finished child already wins 71 in 100 against today's practice side.
+  - The builder's reading: AP alone makes strong attacks count but battles grow long and shields still dominate; (c) is what makes card numbers count; show Marc 100 (c) next to 70 (c).
+  - The main thread's reading [Proposal]: keep 100 with (c). Same battle length as today (14 rounds), a strong attack deck gets through the shield sooner (0.6 rounds; 0.5 at 70), fewer ties than at 70 (15% against 19%), and 100 is Marc's own number. Honest limits: under (c), strong attacks win no more than today (65); ties rise from 9% to 15% (turn order would remove them; parked).
