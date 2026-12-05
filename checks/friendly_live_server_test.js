@@ -2,7 +2,7 @@
 // and the battle piece (docs/battle/own.html) in two browser pages, one for each child. [Source: Marc, 30 November: "After they have their own ship
 // ... they can battle each other ... just the fun battles with each other ... they should have their upgrades in their ship with their own cards."]
 // Two made-up cadets, Nova and Orbit, each own a different deck, different part cards and different upgrades. This test checks:
-//   1. the room says who can have a friendly battle (all 15 station tasks); [124.9] a friendly invite to or from a cadet without their own ship is allowed when the other has one (checks/live_end_test.js J3 for the seat);
+//   1. the room says who can have a friendly battle (all 15 station tasks); [124.11] a friendly invite to or from a cadet without their own ship is allowed when the other has one (checks/live_end_test.js J3 for the seat);
 //      a practice invite to them still works
 //   2. the server builds each side from ITS copy of the saved game: cards a child claims in the request are ignored; a Spy they do not own is dropped
 //   3. both iPads build the same two ships; each child sees their own deck size, borrowed cards, Level 2 parts and Spy, and never a card of the other side
@@ -54,10 +54,10 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
     want('the room says who has their own ship (all 15 station tasks): Orbit yes, Lyra not yet, and Nova herself yes', mate('Orbit').own === true && mate('Lyra').own === false && roomN.me.own === true, JSON.stringify(roomN.here));
     // ---------- 1. who may have a friendly battle ----------
     const toLyra = await N({ action: 'invite', to: mate('Lyra').id, kind: 'friendly' });
-    want('[124.9; Marc, 5 December] a friendly invite to a classmate without their own ship is allowed (they fly the station\'s practice ship)', toLyra.ok && toLyra.invite.kind === 'friendly', JSON.stringify(toLyra));
+    want('[124.11; Marc, 5 December] a friendly invite to a classmate without their own ship is allowed (they fly the station\'s practice ship)', toLyra.ok && toLyra.invite.kind === 'friendly', JSON.stringify(toLyra));
     if (toLyra.ok) await N({ action: 'invite_cancel', id: toLyra.invite.id });
     const roomL = await L({ action: 'room' }), fromLyra = await L({ action: 'invite', to: roomL.here.find(h => h.cadet === 'Cadet Nova').id, kind: 'friendly' });
-    want('[124.9] a friendly invite from a cadet without their own ship, to one with, is allowed too', fromLyra.ok && fromLyra.invite.kind === 'friendly', JSON.stringify(fromLyra));
+    want('[124.11] a friendly invite from a cadet without their own ship, to one with, is allowed too', fromLyra.ok && fromLyra.invite.kind === 'friendly', JSON.stringify(fromLyra));
     if (fromLyra.ok) await L({ action: 'invite_cancel', id: fromLyra.invite.id });
     const pr = await N({ action: 'invite', to: mate('Lyra').id, kind: 'practice' });
     want('a practice invite to Lyra still works (the practice deck needs no ship)', pr.ok && pr.invite.kind === 'practice', JSON.stringify(pr));
