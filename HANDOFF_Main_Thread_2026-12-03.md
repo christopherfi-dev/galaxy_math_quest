@@ -70,7 +70,13 @@
 
 **Marc, 3 December: "put them in priority so I'm not overwhelmed by 30 different choices."** Bring him the top two or three only. The rest wait until those are answered.
 
-**Now, in priority order (3 December):**
+**Now (5 December), in priority order:**
+- **N1. Live battles that never end** (Marc, 5 December): sent to the battles-end builder (`session_0175gYCTN8e5dUbQQ9yVfYKg`, branch `claude/battles-end-2026-12-05`), server 0.4.3. Review it, then a new zip and the Mac steps. See the end of `INFO_FROM_MARC.md`.
+- **N2. Power Allocation:** Marc picks A (one 1000 becomes ten 100s) or B (no break), and yes or no to moving blocks by tapping. Then a builder.
+- **N3. "Not ready" for a finished child's own ship:** waiting on Marc's photo of the words; the builder checks the server's copy (job 2).
+- **Next to bring him:** seeing each other (the shared world note §6), then his idea of battles out in space.
+
+**Earlier, in priority order (3 December):**
 - **P1 (answered 3 December: A).** The log-in moves onto the class link. The builder builds it in 124.2. When pushing it to the class link, add the `gmq-api` meta with his server's address to `docs/index.html` only. Give Marc the `allow_origin` line for his `config.php` in chat.
 - **P2. The full picture with a ☰ button: CANCELLED by Marc, 3 December** ("The students don't like this at all. They say it looks like a huge block of text now. They're OK with the current way with the menu and buttons on the right side... Do not change to this new style."). Built as 125 on the builder's branch only; shelved. Keep today's layout: the picture, and the side panel with the typing box, Actions, Bag and More. Do not propose the full picture again unless Marc asks.
 - **P3. Push 124.2 to the class, and a new server zip,** once it passes. This replaces questions 1 and 2 below.
@@ -120,6 +126,7 @@
 
 | Thread | Session id | State | Branch |
 |---|---|---|---|
+| **Battles-end builder** (new, 5 December) | `session_0175gYCTN8e5dUbQQ9yVfYKg` | Job 1: live battles end when they can no longer go on (server 0.4.3). Job 2: look into "own ship not ready". | `claude/battles-end-2026-12-05` |
 | **Log-in fixes builder** (new, 3 December) | `session_0175gYCVwg4dHT3VU4zSo3Hd` | Jobs 1 and 2 of `HANDOFF_Server_Login_Fixes_2026-12-03.md`: log in before the cadet choice, and the iPad held sideways. Sends back 124.2. Job 3 waits on Marc (P1). | `claude/server-login-fixes-2026-12-03` |
 | **Design review** (new, 3 December) | `session_0175gYCVYHeTNKynLcKQq6YS` | Writes two notes, builds nothing: false endings (the Xylophora sand clue and others), and a second required place for the five thin standards. `HANDOFF_Design_Review_2026-12-03.md`. | `claude/design-review-2026-12-03` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 121 to 124.1 done. Idle, waiting on Marc's answers (questions 4 to 6 above). Its notes: `proposals/GMQ_Stardust_Build_12*_v1_2026-12-02.md`. | `claude/stardust-build-2026-11-30` |
