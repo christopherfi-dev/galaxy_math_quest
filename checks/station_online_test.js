@@ -4,7 +4,8 @@
 //   - Star Map (Marc's design of 2026-11-21): the task told first; the kinds of star; paint all 24 by tapping; the values only after painting;
 //     a path through 10 to 14 stars; add up the radiation; 2,000 cadets' maps checked (stars far enough apart to tap)
 //   - Target Practice: throws land where aimed, or next door; the total is never shown; a wrong sum, too few, odd, past 40, then an even total from 32 to 40
-//   - Power Allocation (Marc's page 5-2): only the blocks on his table; the usual way needs a third thousand; too many hundreds; one short; then every block used
+//   - Power Allocation (Marc's page 5-2; v124.10, Marc 5 December): the gem trader's crate done together; then tap only: open a bin, tap the table;
+//     no third 1000 to move; the wrong systems named (too little, too much); a block sent back; kept on leaving and on reload; old typed values start fresh
 //   - the teacher switch brings back the real-life steps and codes, and the purple markers
 // Run: node checks/station_online_test.js
 const { chromium } = require('playwright'); const path = require('path');
@@ -61,15 +62,55 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.evaluate(() => { Math.random = () => .1; }); await thr(5); expect(await p.locator('#olhits').innerText(), /You aim at 5\. It lands on [2468]\./, 'a throw can land next door'); await p.evaluate(() => { Math.random = () => .9; });
     const first = await p.evaluate(() => widget.hits[0]); let sum = first; for (const n of [9, 9, 9]) { await thr(n); sum += n; } while (sum < 32 || sum % 2) { const n = sum + 9 <= 40 ? 9 : (40 - sum) % 2 === 0 ? 40 - sum : 1; await thr(n); sum += n; }
     await p.fill('#ans', String(sum)); await check(); ok(await done('target'), 'target practice passes with ' + sum); await p.evaluate(() => { Math.random = window._r; });
-    // ---- Power Allocation  [Source: Marc's page 5-2]: four systems, and only the blocks on his table (2 thousands, 20 hundreds, 40 tens, 60 ones)
-    await open('alloc'); expect(await p.locator('#toy').innerText(), /After the storm, the ship has 4,460 units of power left\. Four systems need it\.[\s\S]*A finished example\. A trader needs small bags/, 'the task, told first, and an example about gems');
+    // ---- Power Allocation  [Source: Marc's page 5-2; Marc, 2026-12-05, "Agree"]: tap only. Two 1000s, twenty-two 100s, twenty-four 10s, twenty 1s on the table.
+    //      First the gem trader's crate, done together (she puts in five 100-bags, the child five more while she counts, then the child finishes with 10-bags).
+    await open('alloc'); expect(await p.locator('#toy').innerText(), /a gem trader is packing a crate\. "A buyer wants 1,040 gems,"[\s\S]*no 1000-bag left/, 'the gem trader comes first');
+    ok(await p.evaluate(() => olPicOn() && widget.pic.kind === 'gems' && $('place').textContent === 'The gem trader\'s crate'), 'her crate fills the picture');
+    ok(!(await p.locator('#toy input').count()), 'no boxes to type in');
+    await p.waitForFunction(() => S.olGem && S.olGem.step === 1, null, { timeout: 8000 }); ok(await p.evaluate(() => S.olGem.c.join() === '5,0'), 'she puts in five 100-bags herself');
+    const gTap = async (where, k) => { const pt = await p.evaluate(([where, k]) => { const G = widget.geoG, r = where === 't' ? G.tab : G.crate; return where === 't' ? [r.x + r.w * (k ? .75 : .25), r.y + r.h * .8] : [r.x + r.w / 2, k ? G.split + G.bag : G.split - G.bag]; }, [where, k]); await picTap(pt[0], pt[1]); };
+    expect(await p.evaluate(() => { const w = widget.gemWait; widget.gemTap('t', 0); return w + ' ' + S.olGem.c.join(); }), /^true 5,0$/, 'a tap before her next words moves nothing (v124.13)');
+    await p.waitForFunction(() => /Five more 100-bags/.test($('gemq').textContent), null, { timeout: 3000 });
+    await gTap('t', 1); ok(await p.evaluate(() => widget.bub === 'The 100-bags first. Count with me.' && S.olGem.c.join() === '5,0'), 'in the step done together, a 10-bag waits');
+    await p.click('#leave'); await open('alloc'); ok(await p.evaluate(() => S.olGem.step === 1 && S.olGem.c.join() === '5,0' && widget.pic.kind === 'gems'), 'leaving and coming back keeps her crate');
+    for (let i = 0; i < 4; i++) await gTap('t', 0); ok(await p.evaluate(() => widget.bub === '900'), 'she counts each bag the child puts in: ' + await p.evaluate(() => widget.bub));
+    await gTap('t', 0); ok(await p.evaluate(() => widget.bub === '1,000!'), 'ten 100-bags: 1,000'); expect(await p.locator('#gemq').innerText(), /That is as many gems as one 1000-bag/, 'ten 100-bags are as many as a 1000-bag');
+    expect(await p.evaluate(() => { const w = widget.gemWait; widget.gemTap('t', 1); return w + ' ' + S.olGem.c.join(); }), /^true 10,0$/, 'after "1,000!", a tap waits for her next words (v124.13)');
+    await p.waitForSelector('#gemok', { timeout: 4000 }); expect(await p.locator('#gemq').innerText(), /Now you finish it/, 'then the child finishes alone');
+    await p.click('#gemok'); expect(await msg(), /Not yet/, 'too few gems'); for (let i = 0; i < 5; i++) await gTap('t', 1); await p.click('#gemok'); expect(await msg(), /Too many/, 'too many gems');
+    await gTap('c', 1); ok(await p.evaluate(() => S.olGem.c.join() === '10,4'), 'a tap on a bag in the crate takes it out: ' + await p.evaluate(() => S.olGem.c.join()));
+    await p.click('#gemok'); expect(await msg(), /Exactly 1,040/, 'exactly 1,040'); ok(await p.evaluate(() => S.olGemDone === true), 'the example is kept as done');
+    await p.click('#gemgo'); await p.waitForTimeout(150);
+    expect(await p.locator('#toy').innerText(), /After the storm, the ship has 4,460 units of power left\. Four systems need it\. Each must get exactly its units, no more and no less\./, 'the power: the story first');
+    ok(!/place value|thousands|hundreds/i.test(await p.locator('#toy').innerText()), 'no words name the maths');
     ok(await p.evaluate(() => olPicOn() && widget.pic.kind === 'bench' && $('place').textContent === 'The power table'), 'the power table fills the picture');
-    const fill = async rows => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) await p.fill(`#ol${i}${j}`, String(rows[i][j])); };
-    expect(await check(), /^Fill every box/, 'empty boxes'); await fill([[1, 2, 3, 7], [1, 1, 9, 3], [1, 0, 9, 7], [0, 9, 3, 3]]); expect(await check(), /^The table has only 2 1000-blocks\. You used 3\.$/, 'the usual way needs 3 thousands');
-    await fill([[0, 12, 3, 7], [1, 1, 9, 3], [1, 0, 9, 7], [0, 9, 3, 3]]); expect(await check(), /^The table has only 20 100-blocks\. You used 22\.$/, 'too many hundreds');
-    await fill([[0, 10, 19, 46], [1, 1, 9, 3], [1, 0, 9, 7], [0, 9, 3, 3]]); expect(await check(), /^1 of the 4 systems does not get exactly their units\.$/, 'one system one short');
-    ok(await p.evaluate(() => JSON.stringify(olAllocVals()) === JSON.stringify([[0, 10, 19, 46], [1, 1, 9, 3], [1, 0, 9, 7], [0, 9, 3, 3]])), 'the picture reads what the child wrote');
-    await p.click('#leave'); await open('alloc'); expect(await p.inputValue('#ol03'), /^46$/, 'the boxes are kept'); await p.fill('#ol03', '47'); await check(); ok(await done('alloc'), 'power allocation passes with every block used');
+    ok(!(await p.locator('#toy input').count()), 'no boxes to type in');
+    const T = async k => { const pt = await p.evaluate(k => { const c = widget.geoB.tcols[k]; return [c.x + c.w / 2, c.y + c.h / 2]; }, k); await picTap(pt[0], pt[1]); };
+    const Bin = async (i, k) => { const pt = await p.evaluate(([i, k]) => { const B = widget.geoB.bins[i]; if (k < 0) return [B.x + B.w / 2, B.y + B.hh / 2]; const c = B.cols[k]; return [c.x + c.w / 2, c.y + c.h * .8]; }, [i, k]); await picTap(pt[0], pt[1]); };
+    const put = async (i, row) => { await Bin(i, -1); for (let k = 0; k < 4; k++) for (let n = 0; n < row[k]; n++) await T(k); }, bins = () => p.evaluate(() => JSON.stringify(S.olBins)), said = () => p.locator('#olsaid').innerText();
+    ok(await p.evaluate(() => JSON.stringify(olLeft(olBins())) === '[2,22,24,20]'), 'the table: two 1000s, twenty-two 100s, twenty-four 10s, twenty 1s');
+    await T(1); expect(await said(), /^First open a bin/, 'no bin open yet'); ok(await bins() === '[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]', 'nothing moved');
+    await p.click('#try'); expect(await msg(), /^The bins are empty\./, 'empty bins');
+    await put(0, [1, 2, 3, 7]); expect(await said(), /^A 1 block goes into the Engine Core bin\.$/, 'each tap says where the block went'); expect(await p.locator('#olhow').innerText(), /The Engine Core bin is open/, 'the open bin is named');
+    await put(1, [1, 1, 9, 3]); await put(2, [1, 0, 9, 7]); ok(await bins() === '[[1,2,3,7],[1,1,9,3],[0,0,9,7],[0,0,0,0]]', 'the third 1000 is not there to move: ' + await bins()); expect(await said(), /./, 'something is said');
+    await Bin(2, -1); await T(0); expect(await said(), /^There are no 1000 blocks left on the table\.$/, 'no 1000s left');
+    await p.click('#try'); expect(await msg(), /^The Shield Generator gets too little power\. The Weapon System gets too little power\. Some blocks are still on the table\.$/, 'the systems without exactly their units are named, without numbers');
+    ok(await p.evaluate(() => widget.bad.join() === '2,3'), 'their bins light up');
+    await Bin(0, 2); ok(await bins() === '[[1,2,2,7],[1,1,9,3],[0,0,9,7],[0,0,0,0]]', 'a tap on a block in a bin sends it back'); expect(await said(), /^A 10 block goes back to the table\.$/, 'back to the table');
+    await Bin(0, -1); await T(2); await T(2); await p.click('#try'); expect(await msg(), /^The Engine Core gets too much power\. The Shield Generator/, 'too much power');
+    await Bin(0, 2); await p.click('#leave'); await open('alloc'); ok(await bins() === '[[1,2,3,7],[1,1,9,3],[0,0,9,7],[0,0,0,0]]', 'leaving and coming back keeps the bins'); ok(await p.evaluate(() => widget.pic.kind === 'bench'), 'the example is not asked again');
+    await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(400); await open('alloc'); ok(await bins() === '[[1,2,3,7],[1,1,9,3],[0,0,9,7],[0,0,0,0]]', 'closing the game and opening it keeps the bins: ' + await bins());
+    ok(await p.evaluate(() => S.olOpen === 0), 'the open bin is kept too'); await put(2, [0, 10, 0, 0]); await put(3, [0, 9, 3, 3]);
+    ok(await p.evaluate(() => JSON.stringify(olLeft(olBins())) === '[0,0,0,0]'), 'every block is used'); await check(); ok(await done('alloc'), 'power allocation passes');
+    expect(await last(), /The Shield Generator runs on ten 100 blocks in place of a 1000\.[\s\S]*You passed Power Allocation/, 'the words name the system built from ten 100s');
+    expect(await p.evaluate(() => JSON.stringify(S.log[S.log.length - 1])), /Power Allocation.*building a thousand from ten hundreds.*"tries":1/, 'the log (tries count from the last opening, as in every station task)');
+    // 5,000 random taps anywhere in the picture: blocks are only ever moved, never made or lost
+    expect(await p.evaluate(() => { delete S.done.alloc; olStart('alloc'); const G = olGeoB(), out = []; widget.geoB = G; for (let n = 0; n < 5000; n++) { olBenchTap(Math.random() * vw, Math.random() * vh); const b = S.olBins, L = olLeft(b);
+      if (L.some((x, k) => x < 0 || x > OLHAVE[k]) || b.some(r => r.some(x => x < 0 || !Number.isInteger(x)))) { out.push(JSON.stringify(b)); break; } } closeToy(); S.done.alloc = true; return out.join() || 'kept'; }), /^kept$/, 'random taps keep every block');
+    // a cadet with typed values from 124.8 starts on the new table, with no error
+    await p.evaluate(() => { delete S.done.alloc; delete S.olBins; S.olAlloc = [['0', '10', '19', '46'], ['1', '1', '9', '3'], ['1', '0', '9', '7'], ['0', '9', '3', '3']]; S.olGemDone = true; save(); });
+    await p.reload(); await p.waitForTimeout(400); await open('alloc'); ok(await p.evaluate(() => widget.pic.kind === 'bench' && !S.olAlloc && JSON.stringify(olLeft(olBins())) === '[2,22,24,20]'), 'old typed values: the new table, full');
+    await p.click('#leave'); await p.evaluate(() => { S.done.alloc = true; save(); });
     // ---- the teacher switch
     await p.evaluate(() => { const c = $('realOn'); c.checked = true; c.onchange(); });      /* the switch sits in the teacher's closed notes */ ok(await p.evaluate(() => REALON.on && isReal(TASKS.find(t => t[0] === 'calib'))), 'the switch turns real-life tasks on');
     await p.evaluate(() => { delete S.done.calib; }); await open('calib'); expect(await p.locator('#toy').innerText(), /a real-life task[\s\S]*your teacher gives you a code/i, 'the real-life steps come back'); await p.click('#leave');

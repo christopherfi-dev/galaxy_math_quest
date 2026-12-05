@@ -494,7 +494,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.11</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.13</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -631,7 +631,7 @@ const SLIPS = {
   calib: { code: 479506, steps: s => [`Take the shield mat and ${s.tok} power tokens.`, 'The shield has 5 sections.', 'Share the tokens equally over the 5 sections.', 'Show your teacher. Say how many are on each section.'] },
   starmap: { code: 591289, steps: () => ['Your ship needs a shield against solar radiation. First, learn the kinds of star.', 'Paint a star map on dark paper. Use every kind of star.', 'Draw a path through at least 10 stars. Your teacher tells you what each colour is worth.', 'Add up the radiation on your path. Show your teacher.'] },      /* [Source: Marc, 2026-11-21, how he ran it in class] */
   target: { code: 516892, steps: () => ['Stand behind the line.', 'Throw at the wall of numbers, 1 to 9.', 'Write down each number you hit. Keep a running total.', 'Stop when your total is even, from 32 to 40. A total of 32 or 40 counts.'] },
-  alloc: { code: 636594, steps: () => ['Work with a partner. The ship has 4,460 units of power for four systems.', 'Build each one from base-ten blocks: Engine Core 1,237. Navigation 1,193. Shield 1,097. Weapons 933.', 'Use only these blocks: two 1000s, twenty 100s, forty 10s and sixty 1s. No system gets more or less than it needs.', 'Show your teacher.'] }      /* [Source: Marc's page 5-2] */
+  alloc: { code: 636594, steps: () => ['Work with a partner. The ship has 4,460 units of power for four systems.', 'Build each one from base-ten blocks: Engine Core 1,237. Navigation 1,193. Shield 1,097. Weapons 933.', 'Use only these blocks: two 1000s, twenty-two 100s, twenty-four 10s and twenty 1s. No system gets more or less than it needs.', 'Show your teacher.'] }      /* [Source: Marc's page 5-2; the blocks: Marc, 2026-12-05, "Agree" (v124.10)] */
 };
 const LEFT = [[29, 12], [30, 12], [31, 12], [30, 11]];   // the four crates left behind after the cargo is loaded
 
@@ -1173,7 +1173,7 @@ const DO = {
   grid: { look: () => S.done.grid ? 'The energy grid hums. Every section is full.' : 'The energy grid. Its sections are empty. Type: use grid.', use: () => { if (S.done.grid) return 'The grid is full.'; startGrid(); return 'The grid lights up.'; }, open: () => DO.grid.use(), push: () => DO.grid.use(), take: 'It is part of the wall.' },
   mat: { look: () => S.done.calib ? 'The token mat. You passed the calibration.' : 'A round mat with 5 sections, for power tokens. ' + (REALON.on ? 'This one is a real-life task. ' : '') + 'Type: use mat.', use: () => slipFor('calib'), open: () => slipFor('calib'), take: 'It is stuck to the floor.', push: 'It does not slide.' },
   rack: { look: () => S.done.racks ? 'The ammo racks. Every rack is even.' : 'Five ammo racks. Each must hold an even number. Type: use racks.', use: () => { if (S.done.racks) return 'Every rack is even.'; startRacks(); return 'The racks slide out.'; }, open: () => DO.rack.use(), push: () => DO.rack.use(), take: 'They are fixed to the wall.' },
-  bench: { look: () => S.done.alloc ? 'The block bench. You passed the power build.' : 'A bench with base-ten blocks. ' + (REALON.on ? 'This one is a real-life task. ' : '') + 'Type: use bench.', use: () => slipFor('alloc'), open: () => slipFor('alloc'), take: 'The blocks stay on the bench.', push: 'It is heavy.' },
+  bench: { look: () => S.done.alloc ? 'The block bench. You passed the power build.' : (REALON.on ? 'A bench with base-ten blocks. ' : 'A bench piled with power blocks. ') + (REALON.on ? 'This one is a real-life task. ' : '') + 'Type: use bench.', use: () => slipFor('alloc'), open: () => slipFor('alloc'), take: 'The blocks stay on the bench.', push: 'It is heavy.' },
   cells: { look: () => S.done.blocks ? 'The power cells glow a steady green.' : 'Emergency power cells. Their blocks flicker. Type: use cells.', use: () => { if (S.done.blocks) return 'The power is steady.'; startBlocks(); return 'The cells show their blocks.'; }, open: () => DO.cells.use(), push: () => DO.cells.use(), take: 'They are part of the wall.' }
 };
 const NOPE = { look: 'You see nothing special.', take: 'You cannot take that.', open: 'It does not open.', push: 'It does not move.', use: 'Nothing happens.', talk: 'It does not answer.' };
@@ -2289,6 +2289,7 @@ function olStarCv(k, x, y, z) { if (k < 0) { cx.setLineDash([3, 3]); cx.strokeSt
   cx.fill(); cx.stroke(); }
 function olPic() { const W = widget, k = W.pic.kind; olSpace();
   if (k === 'bench') return olBench();
+  if (k === 'gems') return olGems();
   if (k === 'stars') { const sky = W.sky, sm = olSm(), g = olGeo(340, 220), X = p => g.ox + p[0] * g.s, Y = p => g.oy + p[1] * g.s, z = Math.max(7, g.s * 7);
     cx.strokeStyle = 'rgba(143,163,200,.35)'; cx.lineWidth = 1; rr(g.ox, g.oy, 340 * g.s, 220 * g.s, 10); cx.stroke();
     if (sm.path) { cx.strokeStyle = '#e8eef8'; cx.lineWidth = Math.max(2, g.s * 2); cx.setLineDash([g.s * 6, g.s * 4]); cx.beginPath(); sm.path.forEach((i, n) => n ? cx.lineTo(X(sky[i]), Y(sky[i])) : cx.moveTo(X(sky[i]), Y(sky[i]))); cx.stroke(); cx.setLineDash([]); }
@@ -2301,6 +2302,7 @@ function olPic() { const W = widget, k = W.pic.kind; olSpace();
       cx.fillStyle = INK; cx.font = `700 ${Math.round(r * .62)}px "Chakra Petch", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(n, X, Y + 2); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
       for (let m = 0; m < (cnt[n] || 0); m++) { const a = m * 2.4 + n, d = r * (.35 + .1 * (m % 3)); cx.fillStyle = '#1a2550'; circ(X + Math.cos(a) * d, Y + Math.sin(a) * d, Math.max(3, r * .07)); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 1.5; cx.stroke(); } })); } }
 function olPicTap(e) { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, W = widget, k = W.pic.kind;
+  if (k === 'bench') return olBenchTap(mx, my); if (k === 'gems') return olGemTap(mx, my);
   if (k === 'stars' && !olSm().path) { const g = olGeo(340, 220), sx = (mx - g.ox) / g.s, sy = (my - g.oy) / g.s; let best = -1, bd = 18; W.sky.forEach((p, i) => { const d = Math.hypot(p[0] - sx, p[1] - sy); if (d < bd) { bd = d; best = i; } }); if (best >= 0) W.paint(best); }
   else if (k === 'mat' && W.geo) { const g = W.geo, dx = mx - g.ccx, dy = my - g.ccy; if (Math.hypot(dx, dy) > g.R) return; let a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += 2 * Math.PI; W.tapMat(Math.min(4, Math.floor(a / (2 * Math.PI / 5)))); }
   else if (k === 'wall' && W.geo) { const g = W.geo, i = Math.floor((mx - g.ox) / g.c), j = Math.floor((my - g.oy) / g.c); if (i >= 0 && i < 3 && j >= 0 && j < 3) W.throwAt(OL9[j][i]); } }
@@ -2359,43 +2361,166 @@ function olTarget() { const W = widget; W.hits = W.hits || []; W.pic = { kind: '
   $('try').onclick = () => { const v = $('ans').value, sum = W.hits.reduce((a, b) => a + b, 0); if (!W.hits.length) return olMsg('Throw first.'); if (v === '') return olMsg('Type your total.'); W.tries++;
     if (+v !== sum) return olMsg('Add your hits again.'); if (sum > 40) return olMsg('Your total is past 40. The round is lost. Tap New round.'); if (sum < 32) return olMsg('Keep throwing. Your total must reach 32.'); if (sum % 2) return olMsg('Your total is odd. Keep throwing, but do not pass 40.');
     olWin('target', 'Adding a running total; even and odd (AERO 3.OA.9; the adding is within 100, Grade 2, 2.NBT.5)', `${W.hits.length} throws. Your total is ${sum}: even, and from 32 to 40. That is ${sum / 2} for each cannon. You passed Target Practice!`); }; show(); }
-/* Power Allocation, as Marc wrote it.  [Source: Marc's page 5-2: "We have a total power capacity of 4460 units to distribute among... the Engine Core, Navigation
+/* Power Allocation.  [Source: Marc's page 5-2: "We have a total power capacity of 4460 units to distribute among... the Engine Core, Navigation
    System, Shield Generator, and Weapon System." Engine Core 1237, Navigation System 1193, Shield Generator 1097, Weapon System 933. "You need to ensure that no
-   system gets more or less than its required units." Available: two 1000 blocks, twenty 100 blocks, forty 10 blocks, sixty 1 blocks.]
-   The table holds exactly 4,460, so every block is used. The usual way (fewest blocks) needs 3 thousands, so children must break blocks into smaller ones.
-   checks/power_allocation_check.py finds 680 ways, and every one uses every block. [Proposal: the gem example, the picture of the table and the four bins.]
-   The picture shows the blocks on the table and in each bin, as piles. It never shows how much a bin adds up to: that is the child's work. */
-const OLALLOC = [['Engine Core', 1237], ['Navigation System', 1193], ['Shield Generator', 1097], ['Weapon System', 933]], OLHAVE = [2, 20, 40, 60], OLKV = [1000, 100, 10, 1];
-const olAllocVals = () => OLALLOC.map((p, i) => [0, 1, 2, 3].map(j => { const a = $('ol' + i + j); return a ? +a.value || 0 : 0; }));
-function olAlloc() { const col = ['1000s', '100s', '10s', '1s'], W = widget; W.pic = { kind: 'bench', title: 'The power table' };
-  toy(`${olHead('alloc')}<p class="story">Power Engineers! After the storm, the ship has 4,460 units of power left. Four systems need it. Each must get exactly its units, no more and no less. Use only the blocks on the table.</p>
-    <p class="note"><b>A finished example.</b> A trader needs small bags, but has one 1000-gem bag. She swaps it for ten 100-gem bags. A 100 bag can be swapped for ten 10s, and a 10 for ten 1s.</p>
-    <p class="note">Write how many of each block go to each system. The picture shows your blocks.</p>
-    <table class="tt fct" style="flex:none"><tr><th></th>${col.map(c => `<th>${c}</th>`).join('')}</tr>${OLALLOC.map((p, i) => `<tr><td><b>${p[0]}</b><br><span class="note">${p[1].toLocaleString('en')} units</span></td>${col.map((c, j) => `<td><input id="ol${i}${j}" class="sm" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="${p[0]}, ${c}"></td>`).join('')}</tr>`).join('')}</table>
-    <div class="field"><button class="btn" type="button" id="try">Send the power</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
-  if (S.olAlloc) S.olAlloc.forEach((r, i) => r.forEach((v, j) => { const a = $('ol' + i + j); if (a && v !== '') a.value = v; }));
-  OLALLOC.forEach((p, i) => [0, 1, 2, 3].forEach(j => { const a = $('ol' + i + j); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 2); S.olAlloc = OLALLOC.map((q, r) => [0, 1, 2, 3].map(k => $('ol' + r + k).value)); save(); }; }));
-  $('leave').onclick = () => { closeToy(); say('You step back from the power table. Your blocks stay where you put them.'); };
-  $('try').onclick = () => { const raw = OLALLOC.map((p, i) => [0, 1, 2, 3].map(j => $('ol' + i + j).value)); if (raw.some(r => r.some(x => x === ''))) return olMsg('Fill every box. Write 0 for none.'); widget.tries++;
-    const v = raw.map(r => r.map(Number)), over = [0, 1, 2, 3].find(k => v.reduce((a, r) => a + r[k], 0) > OLHAVE[k]);
-    if (over != null) { const used = v.reduce((a, r) => a + r[over], 0); return olMsg(`The table has only ${OLHAVE[over]} ${OLKV[over]}-blocks. You used ${used}.`); }
-    const w = OLALLOC.filter((p, i) => v[i].reduce((a, n, k) => a + n * OLKV[k], 0) !== p[1]).length;
-    if (w) return olMsg(`${w} of the 4 systems ${w === 1 ? 'does' : 'do'} not get exactly their units.`);
-    olWin('alloc', 'Place value: building numbers with thousands, hundreds, tens and ones, and breaking blocks into smaller ones (AERO 3.NBT)', 'Every system gets exactly its units, and every block on the table is used. Power flows through the whole ship. You passed Power Allocation!'); }; }
-/* the blocks, drawn as real piles: a thousand is a cube, a hundred a flat plate, a ten a rod, a one a small cube */
-function olPile(k, n, x, y, w, h, ghost) { if (n <= 0) return; const col = ['#ffb23e', '#6db3ff', '#6fd08a', '#ff9db0'][k], line = ghost ? '#ff5a4d' : INK; cx.save(); if (ghost) cx.globalAlpha = .45;
-  if (k === 0) { const c = Math.min(w * .7, h * .42); for (let i = 0; i < Math.min(n, 4); i++) { const X = x + (w - c) / 2 + i * 4, Y = y + h - c - i * (c * .55); cx.fillStyle = col; cx.fillRect(X, Y, c, c); cx.strokeStyle = line; cx.lineWidth = 1.5; cx.strokeRect(X, Y, c, c);
-    cx.fillStyle = 'rgba(255,255,255,.35)'; cx.beginPath(); cx.moveTo(X, Y); cx.lineTo(X + c * .25, Y - c * .25); cx.lineTo(X + c * 1.25, Y - c * .25); cx.lineTo(X + c, Y); cx.closePath(); cx.fill(); cx.stroke(); cx.strokeStyle = 'rgba(11,19,34,.35)'; cx.lineWidth = 1; for (let q = 1; q < 4; q++) { cx.beginPath(); cx.moveTo(X + c * q / 4, Y); cx.lineTo(X + c * q / 4, Y + c); cx.moveTo(X, Y + c * q / 4); cx.lineTo(X + c, Y + c * q / 4); cx.stroke(); } } }
-  else if (k === 3) { const per = Math.max(4, Math.floor(w / 7)), s = Math.min(6, w / per - 1); for (let i = 0; i < n; i++) { const X = x + (i % per) * (s + 1), Y = y + h - (Math.floor(i / per) + 1) * (s + 1); if (Y < y) break; cx.fillStyle = col; cx.fillRect(X, Y, s, s); cx.strokeStyle = line; cx.lineWidth = .8; cx.strokeRect(X, Y, s, s); } }
-  else { const th = k === 1 ? 4 : 3, cols = Math.max(1, Math.ceil(n * (th + 1) / h)), cw = w / cols - 3; for (let i = 0; i < n; i++) { const c = Math.floor(i / Math.ceil(n / cols)), r = i % Math.ceil(n / cols), X = x + c * (cw + 3), Y = y + h - (r + 1) * (th + 1);
-    cx.fillStyle = col; cx.fillRect(X, Y, cw, th); cx.strokeStyle = line; cx.lineWidth = .8; cx.strokeRect(X, Y, cw, th); if (k === 2) { cx.strokeStyle = 'rgba(11,19,34,.4)'; for (let q = 1; q < 10; q++) { cx.beginPath(); cx.moveTo(X + cw * q / 10, Y); cx.lineTo(X + cw * q / 10, Y + th); cx.stroke(); } } } }
+   system gets more or less than its required units."]
+   [Marc, 2026-12-05, "Agree" to the main thread's option A with tapping] His page's table (two 1000s, twenty 100s, forty 10s, sixty 1s) needed two breaks and
+   had 680 ways, and the children were lost ("they're getting confused about how many extra tens and hundreds there are"). Now the table holds two 1000s,
+   twenty-two 100s, twenty-four 10s and twenty 1s: 4,460, so every block is used. The one idea: there are only two 1000s, so one of the three big systems is
+   built from ten 100s. Exactly 3 ways (checks/power_allocation_check.py). No swap or break is needed: the ten 100s are already on the table.
+   [v124.10] The child moves blocks by tapping, never by typing. Tap a system's bin to open it; each tap on the table puts one block of that kind into the open
+   bin; a tap on a block in a bin sends it back. A block that is not on the table cannot be moved, so "too many" cannot happen.
+   [Proposal, v124.10] The 20 small cubes: each tap is one cube and lands at once (no waiting, no confirm); the open bin stays open, so the child taps only the
+   table; cubes, plates and rods land in rows of five with a gap after ten, so 7 reads as 5 and 2 without counting again.
+   The picture never shows what a bin adds up to, and shows no counts: the blocks are there to be counted, like real blocks.
+   [Proposal, v124.10] First an example done together (Marc, 2026-12-02): a gem trader packs 1,040 gems with no 1000-bag left. She puts in five 100-bags,
+   the child puts in five more while she counts, and the child finishes with the 10-bags alone. */
+const OLALLOC = [['Engine Core', 1237], ['Navigation System', 1193], ['Shield Generator', 1097], ['Weapon System', 933]], OLHAVE = [2, 22, 24, 20], OLKV = [1000, 100, 10, 1];
+const OLCOL = ['#ffb23e', '#6db3ff', '#6fd08a', '#ff9db0'], OLCW = [.18, .34, .27, .21];
+const olVal = r => r.reduce((a, n, k) => a + n * OLKV[k], 0);
+function olBins() { const b = S.olBins, ok = Array.isArray(b) && b.length === 4 && b.every(r => Array.isArray(r) && r.length === 4 && r.every(n => Number.isInteger(n) && n >= 0)) && [0, 1, 2, 3].every(k => b.reduce((a, r) => a + r[k], 0) <= OLHAVE[k]);
+  if (!ok) S.olBins = OLALLOC.map(() => [0, 0, 0, 0]); if (!(S.olOpen >= 0 && S.olOpen < 4)) S.olOpen = -1; return S.olBins; }
+const olLeft = b => OLHAVE.map((h, k) => h - b.reduce((a, r) => a + r[k], 0));
+let olSaveT = 0; const olSave = () => { clearTimeout(olSaveT); olSaveT = setTimeout(save, 400); };      /* many quick taps: one save after them */
+const olSaid = t => { const e = $('olsaid'); if (e) e.textContent = t; };
+function olAlloc() { delete S.olAlloc;      /* [v124.10] the typed boxes of 124.8 and before are gone; a child with old values starts on the new table */
+  olBins(); if (!S.olGemDone) return olGem(); olBenchTask(); }
+function olBenchTask() { const W = widget; W.pic = { kind: 'bench', title: 'The power table' }; W.fly = []; W.bad = []; olBins();
+  toy(`${olHead('alloc')}<p class="story">After the storm, the ship has 4,460 units of power left. Four systems need it. Each must get exactly its units, no more and no less. The power is in the blocks on the table.</p>
+    <p class="q" id="olhow"></p><p class="note" id="olsaid" aria-live="polite"></p>
+    <div class="field"><button class="btn" type="button" id="try">Send the power</button><button class="btn quiet" type="button" id="olclear">Empty the bins</button></div>
+    <div class="field"><button class="btn quiet" type="button" id="olgem">The gem trader again</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
+  olHow(); let clr = 0;
+  $('leave').onclick = () => { clearTimeout(olSaveT); save(); closeToy(); say('You step back from the power table. Your blocks stay where you put them.'); };
+  $('olgem').onclick = () => { clearTimeout(olSaveT); S.olGem = null; save(); olGem(); };
+  $('olclear').onclick = () => { if (!clr) { clr = 1; $('olclear').textContent = 'Tap again to empty them'; setTimeout(() => { clr = 0; const c = $('olclear'); if (c) c.textContent = 'Empty the bins'; }, 3000); return; }
+    clr = 0; $('olclear').textContent = 'Empty the bins'; S.olBins = OLALLOC.map(() => [0, 0, 0, 0]); W.fly = []; W.bad = []; $('msg').textContent = ''; olSaid('Every block goes back to the table.'); beep(380, .05); save(); };
+  $('try').onclick = () => { const b = olBins(); clearTimeout(olSaveT); save(); if (b.every(r => olVal(r) === 0)) return olMsg('The bins are empty. Open a bin, then tap the blocks on the table.');
+    widget.tries++; const off = OLALLOC.map((p, i) => olVal(b[i]) - p[1]), bad = off.map((d, i) => d ? i : -1).filter(i => i >= 0);
+    if (bad.length) { W.bad = bad; W.badT = performance.now(); const left = olLeft(b).some(n => n > 0);
+      return olMsg(bad.map(i => `The ${OLALLOC[i][0]} gets too ${off[i] < 0 ? 'little' : 'much'} power.`).join(' ') + (left ? ' Some blocks are still on the table.' : '')); }
+    const ten = OLALLOC.findIndex((p, i) => b[i][0] === 0 && p[1] >= 1000);
+    olWin('alloc', 'Place value: building numbers from thousands, hundreds, tens and ones, and building a thousand from ten hundreds when there is no thousand left (AERO 3.NBT)',
+      `Every system gets exactly its units, and every block on the table is used. The ${OLALLOC[ten][0]} runs on ten 100 blocks in place of a 1000. Power flows through the whole ship. You passed Power Allocation!`); }; }
+function olHow() { const e = $('olhow'); if (!e) return; const o = S.olOpen; e.textContent = o >= 0 ? `The ${OLALLOC[o][0]} bin is open. Tap blocks on the table to put them in. Tap a block in a bin to send it back.` : 'Tap a system\'s bin to open it. Then tap the blocks on the table to put them in.'; }
+/* where things are in the picture: the table on top, the four bins below, two by two; inside each, a place for each kind of block */
+function olCols(x, y, w, h) { let x0 = x; return OLCW.map(c => { const r = { x: x0, y, w: w * c, h }; x0 += w * c; return r; }); }
+function olGeoB() { const top = 58, pad = 10, f = Math.max(11, Math.min(15, vw * .02)), small = vh < 420, Wd = vw - 2 * pad, av = vh - top - 10, Ht = av * (small ? .32 : .3), g = small ? 5 : 8, lab = small ? 4 : f + 8, foot = small ? 2 : f + 4;
+  const tab = { x: pad, y: top, w: Wd, h: Ht }, tcols = olCols(pad + 6, top + lab, Wd - 12, Ht - lab - foot);
+  const bw = (Wd - g) / 2, bh = (av - Ht - 2 * g) / 2, hh = small ? f + 4 : f + 12, short = bw < 260;
+  const bins = OLALLOC.map((p, i) => { const x = pad + (i % 2) * (bw + g), y = top + Ht + g + Math.floor(i / 2) * (bh + g); return { x, y, w: bw, h: bh, hh, cols: olCols(x + 6, y + hh, bw - 12, bh - hh - 4), name: short ? p[0].split(' ')[0] : p[0] }; });
+  const cs = [tcols, bins[0].cols], fit = (F, c) => { const u = Math.max(3, Math.min(13, F * .42)), rw = Math.max(2.5, F * .2), gW = 5 * (rw + 1.5), gpr = Math.max(1, Math.floor((c[2].w + 6) / (gW + 6))), gr = Math.ceil(5 / gpr);
+    return 5 * F * 1.12 <= c[1].w && 5 * F * 1.12 + 8 <= c[1].h && gW <= c[2].w && gr * (F * 1.6 + 5) <= c[2].h + 5 && 5 * u * 1.2 <= c[3].w && 4 * u * 1.2 + 4 <= c[3].h; };
+  let F = 26; while (F > 3 && !cs.every(c => fit(F, c))) F -= .5;
+  const T = Math.max(6, Math.min(...cs.map(c => Math.min(c[0].w * .85, c[0].h * .96 / (c === tcols && c[0].w >= 2.3 * c[0].h ? 1 : 2.08)) / 1.22), F * 3.2));
+  return { f, small, tab, tcols, bins, sz: { F, u: Math.max(3, Math.min(13, F * .42)), rw: Math.max(2.5, F * .2), L: F * 1.6, T } }; }
+/* where the block with this number sits in a pile: in rows of five, a gap after ten; the first block at the bottom */
+function olSpot(k, i, c, s) {
+  if (k === 0) { const bw = s.T * 1.22, side = 2 * bw * 1.06 <= c.w; return side ? { x: c.x + (c.w - 2 * bw * 1.06) / 2 + i * bw * 1.06, y: c.y + c.h - bw, w: bw, h: bw } : { x: c.x + (c.w - bw) / 2, y: c.y + c.h - (i + 1) * bw * 1.04, w: bw, h: bw }; }
+  if (k === 1 || k === 3) { const z = k === 1 ? s.F : s.u, p = z * (k === 1 ? 1.12 : 1.2), r = Math.floor(i / 5), q = i % 5; return { x: c.x + (c.w - 5 * p) / 2 + q * p, y: c.y + c.h - (r + 1) * p - Math.floor(r / 2) * 4, w: z, h: z }; }
+  const gW = 5 * (s.rw + 1.5), gpr = Math.max(1, Math.min(5, Math.floor((c.w + 6) / (gW + 6)))), g = Math.floor(i / 5), j = i % 5, gr = Math.floor(g / gpr), gc = g % gpr;
+  return { x: c.x + (c.w - (gpr * gW + (gpr - 1) * 6)) / 2 + gc * (gW + 6) + j * (s.rw + 1.5), y: c.y + c.h - (gr + 1) * (s.L + 5) + 5, w: s.rw, h: s.L }; }
+/* one block, drawn as the real thing: a thousand is a cube, a hundred a flat plate of 10 by 10, a ten a rod of 10, a one a small cube */
+function olBlock(k, r) { const col = OLCOL[k]; cx.save(); cx.lineJoin = 'round';
+  if (k === 0) { const T = r.w / 1.22, d = T * .22, x = r.x, y = r.y + d;
+    cx.fillStyle = col; cx.fillRect(x, y, T, T);
+    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + d, y - d); cx.lineTo(x + T + d, y - d); cx.lineTo(x + T, y); cx.closePath(); cx.fillStyle = col; cx.fill(); cx.fillStyle = 'rgba(255,255,255,.4)'; cx.fill(); cx.strokeStyle = INK; cx.lineWidth = 1.2; cx.stroke();
+    cx.beginPath(); cx.moveTo(x + T, y); cx.lineTo(x + T + d, y - d); cx.lineTo(x + T + d, y + T - d); cx.lineTo(x + T, y + T); cx.closePath(); cx.fillStyle = col; cx.fill(); cx.fillStyle = 'rgba(0,0,0,.28)'; cx.fill(); cx.stroke();
+    if (T >= 20) { cx.strokeStyle = 'rgba(11,19,34,.3)'; cx.lineWidth = .8; cx.beginPath(); for (let q = 1; q < 10; q++) { cx.moveTo(x + T * q / 10, y); cx.lineTo(x + T * q / 10, y + T); cx.moveTo(x, y + T * q / 10); cx.lineTo(x + T, y + T * q / 10); } cx.stroke(); }
+    cx.strokeStyle = INK; cx.lineWidth = 1.4; cx.strokeRect(x, y, T, T); }
+  else { cx.fillStyle = col; cx.fillRect(r.x, r.y, r.w, r.h); cx.strokeStyle = 'rgba(11,19,34,.32)'; cx.lineWidth = .7; cx.beginPath();
+    if (k === 1 && r.w >= 12) for (let q = 1; q < 10; q++) { cx.moveTo(r.x + r.w * q / 10, r.y); cx.lineTo(r.x + r.w * q / 10, r.y + r.h); cx.moveTo(r.x, r.y + r.h * q / 10); cx.lineTo(r.x + r.w, r.y + r.h * q / 10); }
+    if (k === 2 && r.h >= 14) for (let q = 1; q < 10; q++) { cx.moveTo(r.x, r.y + r.h * q / 10); cx.lineTo(r.x + r.w, r.y + r.h * q / 10); }
+    cx.stroke(); if (k === 3) { cx.fillStyle = 'rgba(255,255,255,.45)'; cx.fillRect(r.x + 1, r.y + 1, r.w * .45, r.h * .3); }
+    cx.strokeStyle = INK; cx.lineWidth = r.w < 6 ? .7 : 1.1; cx.strokeRect(r.x, r.y, r.w, r.h); }
   cx.restore(); }
-function olBench() { const v = olAllocVals(), used = [0, 1, 2, 3].map(k => v.reduce((a, r) => a + r[k], 0)), top = 60, pad = 10, W = vw - 2 * pad, Htab = (vh - top) * .3, Hbin = vh - top - Htab - 20, f = Math.max(11, Math.min(15, vw * .02));
-  const box = (x, y, w, h, t) => { cx.fillStyle = 'rgba(20,32,60,.85)'; rr(x, y, w, h, 10); cx.fill(); cx.strokeStyle = '#33476a'; cx.lineWidth = 1.5; cx.stroke(); cx.fillStyle = '#e8eef8'; cx.font = `700 ${f}px "Chakra Petch", sans-serif`; cx.textAlign = 'left'; cx.fillText(t, x + 8, y + f + 4); };
-  const cols = (x, y, w, h, counts, label) => { const cw = w / 4; counts.forEach((n, k) => { olPile(k, Math.max(0, n), x + k * cw + 4, y, cw - 8, h - 16, false); cx.fillStyle = n < 0 ? '#ff7a6b' : '#a9b9d0'; cx.font = `${f - 2}px "Andika", sans-serif`; cx.textAlign = 'center'; cx.fillText(label(k, n), x + k * cw + cw / 2, y + h - 2); cx.textAlign = 'left'; }); };
-  box(pad, top, W, Htab, 'On the table'); cols(pad + 6, top + f + 10, W - 12, Htab - f - 12, OLHAVE.map((h, k) => h - used[k]), (k, n) => n < 0 ? `${OLKV[k]}s: only ${OLHAVE[k]}!` : `${OLKV[k]}s left: ${n}`);
-  const bw = (W - 3 * 8) / 4; OLALLOC.forEach((p, i) => { const x = pad + i * (bw + 8), y = top + Htab + 12; box(x, y, bw, Hbin, bw < 150 ? p[0].split(' ')[0] : p[0]); cx.fillStyle = '#ffd25e'; cx.font = `700 ${f}px "Chakra Petch", sans-serif`; cx.fillText(`needs ${p[1].toLocaleString('en')}`, x + 8, y + 2 * f + 8);
-    cols(x + 2, y + 2 * f + 16, bw - 4, Hbin - 2 * f - 18, v[i], (k, n) => n ? String(n) : ''); }); }
+function olBench() { const W = widget, G = olGeoB(), b = olBins(), left = olLeft(b), now = performance.now(), f = G.f, s = G.sz; W.geoB = G;
+  W.fly = (W.fly || []).filter(q => now - q.t0 < 230); const flying = (to, k) => W.fly.filter(q => q.to === to && q.k === k).length;
+  const panel = (r, edge, lw) => { cx.fillStyle = 'rgba(20,32,60,.88)'; rr(r.x, r.y, r.w, r.h, 10); cx.fill(); cx.strokeStyle = edge || '#33476a'; cx.lineWidth = lw || 1.5; cx.stroke(); };
+  panel(G.tab); cx.fillStyle = '#e8eef8'; cx.font = `700 ${f}px "Chakra Petch", sans-serif`; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; if (!G.small) cx.fillText('On the table', G.tab.x + 8, G.tab.y + f + 3);
+  G.tcols.forEach((c, k) => { for (let i = 0; i < left[k] - flying(-1, k); i++) olBlock(k, olSpot(k, i, c, s));
+    if (!G.small) { cx.fillStyle = '#a9b9d0'; cx.font = `${f - 2}px "Andika", sans-serif`; cx.textAlign = 'center'; cx.fillText(`${OLKV[k]}s`, c.x + c.w / 2, G.tab.y + G.tab.h - 5); cx.textAlign = 'left'; } });
+  const badOn = W.bad && W.bad.length && now - W.badT < 2600, pulse = .5 + .5 * Math.sin(now / 120);
+  G.bins.forEach((B, i) => { const open = S.olOpen === i, bad = badOn && W.bad.indexOf(i) >= 0;
+    panel(B, bad ? `rgba(255,122,107,${(.4 + .6 * pulse).toFixed(2)})` : open ? '#ffd25e' : '#33476a', open || bad ? 3 : 1.5);
+    if (open) { cx.fillStyle = 'rgba(255,210,94,.26)'; rr(B.x + 1.5, B.y + 1.5, B.w - 3, B.hh - 2, 9); cx.fill(); }
+    cx.font = `700 ${f}px "Chakra Petch", sans-serif`; cx.fillStyle = '#e8eef8'; cx.textAlign = 'left'; const ny = B.y + (B.hh + f * .7) / 2; cx.fillText(B.name, B.x + 8, ny);
+    cx.fillStyle = '#ffd25e'; cx.textAlign = 'right'; cx.fillText(`needs ${OLALLOC[i][1].toLocaleString('en')}`, B.x + B.w - 8, ny); cx.textAlign = 'left';
+    B.cols.forEach((c, k) => { for (let n = 0; n < b[i][k] - flying(i, k); n++) olBlock(k, olSpot(k, n, c, s)); }); });
+  W.fly.forEach(q => { const t = Math.min(1, (now - q.t0) / 220), e = t * (2 - t), r = { x: q.a.x + (q.b.x - q.a.x) * e, y: q.a.y + (q.b.y - q.a.y) * e - Math.sin(t * Math.PI) * 30, w: q.a.w, h: q.a.h }; olBlock(q.k, r); }); }
+function olBenchTap(mx, my) { const W = widget, G = W.geoB || olGeoB(), b = olBins(), s = G.sz, inR = r => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h, colAt = cols => { const k = cols.findIndex(c => mx >= c.x && mx < c.x + c.w); return k >= 0 ? k : mx < cols[0].x ? 0 : 3; };
+  if (inR(G.tab)) { const o = S.olOpen; if (!(o >= 0)) { beep(140, .1, 'square'); return olSaid('First open a bin: tap the system you want to build.'); }
+    const k = colAt(G.tcols), left = olLeft(b); if (!left[k]) { beep(200, .06); return olSaid(`There are no ${OLKV[k]} blocks left on the table.`); }
+    const a = olSpot(k, left[k] - 1, G.tcols[k], s), to = olSpot(k, b[o][k], G.bins[o].cols[k], s); b[o][k]++; W.fly.push({ k, to: o, a, b: to, t0: performance.now() }); W.bad = [];
+    beep(620 - k * 60, .03); olSaid(`A ${OLKV[k]} block goes into the ${OLALLOC[o][0]} bin.`); return olSave(); }
+  const i = G.bins.findIndex(inR); if (i < 0) return; const B = G.bins[i];
+  if (my > B.y + B.hh) { const k = colAt(B.cols); if (b[i][k] > 0) { b[i][k]--; const left = olLeft(b), a = olSpot(k, b[i][k], B.cols[k], s), to = olSpot(k, left[k] - 1, G.tcols[k], s);
+    W.fly.push({ k, to: -1, a, b: to, t0: performance.now() }); W.bad = []; if (S.olOpen !== i) { S.olOpen = i; olHow(); } beep(380, .03); olSaid(`A ${OLKV[k]} block goes back to the table.`); return olSave(); } }
+  if (S.olOpen !== i) { S.olOpen = i; olHow(); beep(520, .04); olSaid(`The ${OLALLOC[i][0]} bin is open.`); olSave(); } }
+/* the example done together: the gem trader at the next bench  [Proposal, v124.10; Marc, 2026-12-02: "the worked example should be one that we are trying to do
+   together... we did the first one or the second one and then we need to complete it."] Gems, bags and a crate: a different quantity from the power.
+   Step 0: she puts in five 100-bags and counts. Step 1: the child puts in five more while she counts, to 1,000. Step 2: the child finishes alone (four 10-bags). */
+const GEMHAVE = [12, 9], GEMKV = [100, 10], GEMNEED = 1040;
+function olGemS() { const g = S.olGem; if (!g || !(g.step >= 0 && g.step <= 2) || !Array.isArray(g.c) || g.c.length !== 2 || g.c.some((n, k) => !Number.isInteger(n) || n < 0 || n > GEMHAVE[k])) S.olGem = { step: 0, c: [0, 0] };
+  if (S.olGem.step === 0) S.olGem.c = [0, 0]; if (S.olGem.step === 1 && S.olGem.c[0] < 5) S.olGem.c = [5, 0]; return S.olGem; }
+function olGem() { const W = widget, g = olGemS(); W.pic = { kind: 'gems', title: 'The gem trader\'s crate' }; W.fly = []; W.bub = '';
+  toy(`${olHead('alloc')}<p class="story">At the next bench, a gem trader is packing a crate. "A buyer wants 1,040 gems," she says. "But I have no 1000-bag left. Only 100-bags and 10-bags."</p>
+    <p class="q" id="gemq"></p><div class="field" id="gemdo"></div><div class="field"><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
+  $('leave').onclick = () => { clearInterval(W.auto); save(); closeToy(); say('You step back from the power table.'); };
+  W.gemTap = gemTap; gemStep(); }
+function gemSay(t) { widget.bub = t; widget.bubT = performance.now(); }
+function gemStep() { const W = widget, g = S.olGem, q = $('gemq'), d = $('gemdo'); if (!q) return; clearInterval(W.auto); d.innerHTML = ''; W.gemWait = false;
+  if (g.step === 0) { q.textContent = '"Watch," she says. "I start with 100-bags."'; let n = 0;
+    W.auto = setInterval(() => { if (widget !== W) return clearInterval(W.auto); if (n < 5) { n++; gemMove(0, 1); gemSay(`${n * 100}`); return; }
+      clearInterval(W.auto); g.step = 1; W.gemWait = true; save(); setTimeout(() => { if (widget === W) gemStep(); }, 700); }, 650); }
+  else if (g.step === 1) { q.textContent = '"Five more 100-bags make 1,000," she says. "You put them in. I will count." Tap the 100-bags on her table.'; gemSay('500'); }
+  else { q.textContent = '"Now you finish it," she says. "The buyer wants 1,040 gems." Put in what is still missing. Tap a bag in the crate to take it out.';
+    d.innerHTML = '<button class="btn" type="button" id="gemok">Close the crate</button>'; $('gemok').onclick = gemCheck; } }
+function gemMove(k, dir) { const W = widget, g = S.olGem, G = W.geoG; if (dir > 0 && g.c[k] >= GEMHAVE[k]) return false; if (dir < 0 && !g.c[k]) return false;
+  const a = G ? (dir > 0 ? gemSpot('t', k, GEMHAVE[k] - g.c[k] - 1, G) : gemSpot('c', k, g.c[k] - 1, G)) : null; g.c[k] += dir;
+  if (G) W.fly.push({ k, to: dir > 0 ? 'c' : 't', a, b: dir > 0 ? gemSpot('c', k, g.c[k] - 1, G) : gemSpot('t', k, GEMHAVE[k] - g.c[k] - 1, G), t0: performance.now() });
+  beep(dir > 0 ? 600 - k * 80 : 380, .03); return true; }
+function gemTap(where, k) { const W = widget, g = S.olGem;
+  if (g.step === 0 || g.step === 3 || W.gemWait) return;      /* [v124.13] no bag moves until her words for the next step are on the screen (taps in the 0.7 s after "500", or the 1.8 s after "1,000!", moved bags while she still said "Watch") */
+  if (g.step === 1) { if (where !== 't' || k !== 0) return gemSay(where === 't' ? 'The 100-bags first. Count with me.' : 'Leave those in. Add more.');
+    gemMove(0, 1); gemSay(`${g.c[0] * 100}`); if (g.c[0] >= 10) { gemSay('1,000!'); $('gemq').textContent = '"Ten 100-bags," she says. "That is as many gems as one 1000-bag!"'; g.step = 2; W.gemWait = true; save(); setTimeout(() => { if (widget === W) gemStep(); }, 1800); } else save(); return; }
+  if (where === 't') { if (!gemMove(k, 1)) gemSay(`No ${GEMKV[k]}-bags left.`); } else gemMove(k, -1); $('msg').textContent = ''; olSave(); }
+function gemCheck() { const W = widget, g = S.olGem, v = g.c[0] * 100 + g.c[1] * 10; W.tries++;
+  if (v < GEMNEED) { gemSay('Not yet!'); return olMsg('"Not yet," she says. "The buyer would get too few gems."'); }
+  if (v > GEMNEED) { gemSay('Too many!'); return olMsg('"Too many," she says. "I would give away gems. Take some out."'); }
+  gemSay('1,040!'); chime(); S.olGemDone = true; g.step = 3; save();      /* the crate stays packed in the picture */ olMsg('"Exactly 1,040," she says. "No 1000-bag, and the buyer gets every gem. Ten 100-bags did the job of a 1000-bag."', true);
+  $('gemq').textContent = 'Now the power. The blocks on your table are like her bags.'; $('gemdo').innerHTML = '<button class="btn" type="button" id="gemgo">Go to the power table</button>';
+  $('gemgo').onclick = () => { widget.tries = 0; olBenchTask(); }; }
+/* the gem picture: her table of bags on the left, the buyer's crate on the right, and the trader herself */
+function olGeoG() { const top = 58, pad = 12, av = vh - top - 10, wide = vw > 1.2 * av, f = Math.max(11, Math.min(15, vw * .02));
+  const tab = wide ? { x: pad, y: top + av * .28, w: vw * .5 - pad * 1.5, h: av * .72 } : { x: pad, y: top + av * .2, w: vw - 2 * pad, h: av * .36 };
+  const crate = wide ? { x: vw * .5 + pad * .5, y: top + av * .28, w: vw * .5 - pad * 1.5, h: av * .72 } : { x: pad, y: top + av * .6, w: vw - 2 * pad, h: av * .4 };
+  const s = Math.max(16, Math.min(40, vh * .07)); cx.font = `700 ${f}px "Chakra Petch", sans-serif`; const two = cx.measureText('The buyer\'s cratewants 1,040 gems').width + 30 > crate.w, head = 2 * f + 14 + (two ? f + 3 : 0);
+  const bag = Math.max(10, Math.min(tab.w / 7, crate.w / 5.8, (crate.h - head) / 6.1, (tab.h - f - 16) / 3.6)), split = crate.y + head - 8 + 3 * bag * 1.15 + bag * .15;      /* in the crate: 100-bags in three rows of five, 10-bags in two rows below */
+  return { f, wide, tab, crate, bag, s, two, head, split, who: { x: tab.x + tab.w * .62, y: tab.y - 1.85 * s } }; }
+function gemSpot(where, k, i, G) { const B = G.bag, z = k ? B * .72 : B, r = where === 't' ? G.tab : G.crate, half = r.w / 2;
+  if (where === 't') { const per = 3, row = Math.floor(i / per), col = i % per, x0 = r.x + k * half + (half - per * z * 1.15) / 2; return { x: x0 + col * z * 1.15, y: r.y + r.h - 8 - (row + 1) * z * (k ? .62 : .6) - z * .4, w: z, h: z }; }
+  const row = Math.floor(i / 5), col = i % 5, x0 = r.x + (r.w - 5 * z * 1.12) / 2, y0 = k ? G.split + B * .2 : r.y + G.head - 8; return { x: x0 + col * z * 1.12, y: y0 + row * (k ? z * 1.1 : z * 1.15), w: z, h: z }; }
+function gemBag(k, r) { const x = r.x, y = r.y, w = r.w, h = r.h; cx.save();
+  cx.fillStyle = k ? '#5ad1c8' : '#b388ff'; cx.beginPath(); cx.moveTo(x + w * .3, y + h * .22); cx.quadraticCurveTo(x - w * .02, y + h * .55, x + w * .08, y + h * .9); cx.quadraticCurveTo(x + w * .5, y + h * 1.02, x + w * .92, y + h * .9); cx.quadraticCurveTo(x + w * 1.02, y + h * .55, x + w * .7, y + h * .22); cx.closePath(); cx.fill(); cx.strokeStyle = INK; cx.lineWidth = 1.4; cx.stroke();
+  cx.fillStyle = '#7a5a3a'; cx.fillRect(x + w * .3, y + h * .14, w * .4, h * .1); cx.strokeRect(x + w * .3, y + h * .14, w * .4, h * .1);
+  [[.36, .06, '#ffd25e'], [.52, .02, '#ff6b9a'], [.64, .07, '#9fe0ff']].forEach(([gx, gy, c]) => { cx.fillStyle = c; cx.beginPath(); cx.moveTo(x + w * gx, y + h * gy); cx.lineTo(x + w * (gx + .06), y + h * (gy + .07)); cx.lineTo(x + w * gx, y + h * (gy + .14)); cx.lineTo(x + w * (gx - .06), y + h * (gy + .07)); cx.closePath(); cx.fill(); cx.lineWidth = .8; cx.stroke(); });
+  cx.fillStyle = INK; cx.font = `700 ${Math.max(8, Math.round(w * (k ? .36 : .3)))}px "Chakra Petch", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(GEMKV[k], x + w * .5, y + h * .62); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.restore(); }
+function olGems() { const W = widget, G = olGeoG(), g = S.olGem || { c: [0, 0] }, now = performance.now(), f = G.f; W.geoG = G;
+  W.fly = (W.fly || []).filter(q => now - q.t0 < 260); const flying = (to, k) => W.fly.filter(q => q.to === to && q.k === k).length;
+  const panel = (r, fill, t, t2) => { cx.fillStyle = fill; rr(r.x, r.y, r.w, r.h, 10); cx.fill(); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); cx.fillStyle = '#e8eef8'; cx.font = `700 ${f}px "Chakra Petch", sans-serif`; cx.textAlign = 'left'; cx.fillText(t, r.x + 8, r.y + f + 5);
+    if (t2) { const two = G.two; cx.fillStyle = '#ffd25e'; cx.textAlign = two ? 'left' : 'right'; cx.fillText(t2, two ? r.x + 8 : r.x + r.w - 8, r.y + f + 5 + (two ? f + 3 : 0)); cx.textAlign = 'left'; } };
+  panel(G.tab, '#5b4632', 'Her table'); panel(G.crate, '#7a5a34', 'The buyer\'s crate', 'wants 1,040 gems');
+  cx.strokeStyle = 'rgba(0,0,0,.25)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(G.crate.x + 4, G.split); cx.lineTo(G.crate.x + G.crate.w - 4, G.split); cx.stroke();      /* one divider: big bags above, small bags below */
+  [0, 1].forEach(k => { for (let i = 0; i < GEMHAVE[k] - g.c[k] - flying('t', k); i++) gemBag(k, gemSpot('t', k, i, G)); for (let i = 0; i < g.c[k] - flying('c', k); i++) gemBag(k, gemSpot('c', k, i, G)); });
+  W.fly.forEach(q => { const t = Math.min(1, (now - q.t0) / 250), e = t * (2 - t); gemBag(q.k, { x: q.a.x + (q.b.x - q.a.x) * e, y: q.a.y + (q.b.y - q.a.y) * e - Math.sin(t * Math.PI) * 36, w: q.a.w, h: q.a.h }); });
+  const p = G.who, s = G.s;      /* the trader: a round head, a green scarf, a wide hat */
+  cx.fillStyle = '#3f7d5a'; rr(p.x - s * .7, p.y + s * .55, s * 1.4, s * 1.3, 8); cx.fill(); ol(2); cx.fillStyle = '#c98b5e'; circ(p.x, p.y + s * .15, s * .55); cx.fill(); ol(2);
+  cx.fillStyle = '#2b2440'; cx.beginPath(); cx.ellipse(p.x, p.y - s * .28, s * .95, s * .2, 0, 0, 7); cx.fill(); ol(1.5); cx.fillRect(p.x - s * .45, p.y - s * .8, s * .9, s * .5); cx.strokeRect(p.x - s * .45, p.y - s * .8, s * .9, s * .5);
+  if (W.bub && now - W.bubT < 3200) { const t = W.bub; cx.font = `700 ${f + 3}px "Andika", sans-serif`; const tw = cx.measureText(t).width + 22, bx = p.x + s * 1.1, by = p.y - s * .9, bh = f + 16;
+    cx.fillStyle = '#fff7dc'; rr(bx, by, tw, bh, 10); cx.fill(); ol(2); cx.beginPath(); cx.moveTo(bx + 8, by + bh - 2); cx.lineTo(bx - 6, by + bh + 8); cx.lineTo(bx + 20, by + bh - 2); cx.closePath(); cx.fill(); cx.fillStyle = INK; cx.textAlign = 'left'; cx.fillText(t, bx + 11, by + bh - 9); } }
+function olGemTap(mx, my) { const W = widget, G = W.geoG || olGeoG(), inR = r => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h;
+  if (inR(G.tab)) return W.gemTap('t', mx < G.tab.x + G.tab.w / 2 ? 0 : 1); if (inR(G.crate)) return W.gemTap('c', my < G.split ? 0 : 1); }
 /* A REAL-LIFE TASK. The student does it away from the screen. The teacher watches, then gives a code. */
 const scramble = n => (n * 7919 + 104729) % 1000003;
 function slipFor(id) { const t = TASKS.find(t => t[0] === id); if (S.done[id]) return `You passed ${t[2]} already.`; if (!REALON.on) { olStart(id); return `${t[2]}. Read the task.`; } startSlip(id); return 'A real-life task. Read the steps.'; }
