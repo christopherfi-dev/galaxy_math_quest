@@ -463,4 +463,5 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
     - `battle_wired_test.js`: **stale**: it read version 88's `MUS.timer`, which is gone. Its two "stops during the battle" lines had passed only because that name no longer existed. Now it reads Music v2 (on, its level up, the sound running; and its level down during the battle, after its 0.6 s fade). Passes twice. No game fault.
     - `server_wiring_test.js`, `server_class_link_login_test.js`: failed in the busy lanes (pictures and the music measure ran beside them); both pass run alone. Load, not a fault.
     - `server_zip_test.js`: fails only at its class-link step (the zip carries 124.19, the class link 124.7), as expected.
+    - `tally_guide_test.js`, run alone afterwards: PASS (1,324 s).
     - Not run: `bigworld_play_test.js` (it plays `big_world.html`, which 124.19 does not touch).
