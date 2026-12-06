@@ -1639,3 +1639,10 @@ These are Marc's words, tidied. They are not on the form above.
   - Neutron Reactor, "The most resilient core": 25 HP, but the Stellar Reactor has 40. Also untrue before (15 against 30).
   - Proton Generator, "The top choice for durability": 30 HP, the same as the Quantum Dynamo, and less than the Galaxy Battery (40). Also so before.
   - The red parts of Engine, Weapons and Power are called "Below the middle" on the reveal card, but they are now equal to the green (middle) one in HP + AP.
+
+### 6 December — job 6 measured: turn cards (the battles-end builder; nothing built)
+
+- **Marc's words:** "We should have a few wormhole zips or even cards that do something similar. Like... cloaking... a card like that, played in the right moment, could turn the game, which is part of the strategy I want for these kids."
+- **Delivered:** `proposals/GMQ_Turn_Cards_v1_2026-12-06.md` (and its zip; the measure script `proposals/GMQ_Turn_Cards_v1_measure.js`). All [Proposal]. No card is in `cards.json`.
+- **Found:** Wormhole Zip is worth about +20 wins in 100, but it is best played at once; it does not teach timing. Twelve ideas measured. Two are real turn cards (big gain when timed, a loss when played carelessly): **Trap Net** (epic: "If the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round.") 38 at once, 64 at its moment; **Shadow Cloak** (common: "If the enemy's hit is 40 or more, it misses you, and you add 10 to your attack. If it is less, you do not fire this round.") 26 at once, 51 at its moment. Base 41. Bounce Ring (half back) is good but not a turn card. Eight others do not work.
+- **Waiting on Marc:** which cards, if any; one in the practice deck or not; Shadow Cloak's kind (common with two numbers, or rare).
