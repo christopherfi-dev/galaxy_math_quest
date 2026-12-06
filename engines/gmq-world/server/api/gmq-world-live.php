@@ -61,13 +61,13 @@ function liveSeat(array $s, array $prefs): array { return stationDone($s) ? live
 /* [friendly] The ship a child fitted at the station (the Lucky Draw: S.pv[part].i is the tier, 0 red .. 3 gold), as five battle parts. Sent with every friendly
    battle [Source: Marc, 30 November, decision 10: "Once they finish the KIS space station initial quests they should have their own ship that they battle with."]; $CONFIG['friendly_ship'] => false turns it off.
    The numbers are the game's PVER table, copied here (checks/friendly_ship_table_check.js compares the two), so a page cannot claim a better ship.
-   [6 December] They are the battle's numbers (one set everywhere: the station shows them, the battle flies them as they are). [124.15] Marc's option (d): four HP numbers moved so the four levels rise.
+   [6 December] They are the battle's numbers (one set everywhere: the station shows them, the battle flies them as they are). [124.15] Marc's option (d): four HP numbers moved so the four levels rise. [124.16] Pulsar Phaser 9/10 (Marc): no single Spy can take a fitted Weapons.
    Off, or a ship not fully fitted: the battle uses the child's part cards, as before. */
 const STATION_PVER = [
     'Engine Core' => [['Neutron Reactor', 23, 0], ['Standard Reactor', 20, 5], ['Quantum Reactor', 18, 10], ['Stellar Reactor', 40, 5]],
     'Navigation' => [['Astrolabe Navigator', 5, 5], ['Standard Navigator', 15, 5], ['Celestial Cartographer', 25, 0], ['Cosmic Navigator', 20, 10]],
     'Shield' => [['Quantum Deflector', 25, 5], ['Standard Shield', 30, 5], ['Neutron Wall', 40, 5], ['Nova Shield', 50, 10]],
-    'Weapons' => [['Pulsar Phaser', 3, 15], ['Standard Arsenal', 10, 10], ['Proton Launcher', 15, 10], ['Supernova Arsenal', 15, 20]],
+    'Weapons' => [['Pulsar Phaser', 9, 10], ['Standard Arsenal', 10, 10], ['Proton Launcher', 15, 10], ['Supernova Arsenal', 15, 20]],
     'Power' => [['Proton Generator', 28, 0], ['Standard Battery', 25, 5], ['Quantum Dynamo', 30, 10], ['Galaxy Battery', 40, 10]]];
 const STATION_PTIER = [['red', '#ff5a4d'], ['green', '#3fd06a'], ['light blue', '#7fd3ff'], ['gold', '#ffd25e']];
 function friendlyShipOn(): bool { global $CONFIG; return !array_key_exists('friendly_ship', $CONFIG) || !empty($CONFIG['friendly_ship']); }      // Marc, 30 November: yes (on by default; 'friendly_ship' => false turns it off)
