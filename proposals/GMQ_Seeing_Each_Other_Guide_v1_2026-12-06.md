@@ -1,6 +1,6 @@
 # Seeing each other: a guide for the teacher
 
-For Marc. Game version 124.18, server 0.4.4. One page.
+For Marc. Game version 124.20 (the one update), server 0.4.4. One page.
 
 ## 1. Switching it on and off
 
