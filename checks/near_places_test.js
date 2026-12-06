@@ -50,7 +50,8 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('Nova sees Orbit in the Docking Bay as Orbit\'s own painted cadet (cadet 5), named', await until(A, () => TALLY.api.matesAt().length === 1 && /cadet_5_/.test(document.querySelector('.rm-stage .spr.mate img').src) && document.querySelector('.rm-mate').textContent === 'Cadet Orbit', null, 15000),
       await A.p.evaluate(() => JSON.stringify([TALLY.api.matesAt(), (document.querySelector('.rm-mate') || {}).textContent])));
     want('Nova never sees Lyra (another class); Lyra sees nobody', await A.p.evaluate(() => !NEAR.mates.some(m => /Lyra/.test(m.cadet))) && await C.p.evaluate(() => TALLY.api.matesAt().length === 0));
-    want('Orbit drawn where Orbit stands (plain floor)', await A.p.evaluate(() => { const o = TALLY.api.matesAt()[0]; return Math.abs(o.x - 1300) < 2 && Math.abs(o.y - 820) < 2; }), await A.p.evaluate(() => JSON.stringify(TALLY.api.matesAt())));
+    want('Orbit drawn where Orbit stands (plain floor), within the next position updates', await until(A, () => { const o = TALLY.api.matesAt()[0]; return !!o && Math.abs(o.x - 1300) < 2 && Math.abs(o.y - 820) < 2; }, null, 15000),      /* [main thread, 6 Dec] Orbit is seen first where Orbit landed; the placed spot arrives with the next update (about 3 s) */
+      await A.p.evaluate(() => JSON.stringify(TALLY.api.matesAt())));
     await shot(A, '1_tally_ipad'); await shot(B, '1_tally_upright');
     await toTally(B, 'galley', 1000, 800);
     want('Orbit goes to the Galley: gone from Nova\'s Docking Bay', await until(A, () => TALLY.api.matesAt().length === 0));
