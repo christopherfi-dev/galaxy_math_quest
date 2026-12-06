@@ -3768,10 +3768,12 @@ const NEARTILE = {
     keep: () => FINDS.chrono.map(f => f.at).concat([[17, 2], [17, 10]]) },      /* every find, the TimeTweak tree, the buried sundial */
   xylo: { on: () => true, open: (x, y) => xOpen(x, y), seen: (x, y) => XY().seen[y * XW + x] === '1', me: () => [Math.round(XM.px), Math.round(XM.py)],
     keep: () => { const k = [XDIG].concat(XTREE, [[30, 7], [31, 7], [35, 9], [35, 10]]); for (let y = 21; y <= 23; y++) for (let x = 31; x <= 35; x++) k.push([x, y]); return k; } },      /* the leaf print's dig, the cactus ring, Leafgrove's hidden trees and their gaps */
-  star: { on: () => true, open: (x, y) => sOpen(x, y), seen: (x, y) => { const r = sRoomAt(x, y); return r === 'hall' || SD().seen.indexOf(r) >= 0; }, me: () => [Math.round(SM.px), Math.round(SM.py)], keep: () => [] } };      /* the mission ship hides nothing on its floor: a room this child has not been in stays dark, and nobody is drawn there */
+  star: { on: () => true, area: (x, y) => sRoomAt(x, y), open: (x, y) => sOpen(x, y), seen: (x, y) => { const r = sRoomAt(x, y); return r === 'hall' || SD().seen.indexOf(r) >= 0; }, me: () => [Math.round(SM.px), Math.round(SM.py)], keep: () => [] } };      /* the mission ship hides nothing on its floor: a room this child has not been in stays dark, and nobody is drawn there */
 const NEARTL = {};
 function nearTileSpot(T, x, y, taken) { const keep = T.keep(), me = T.me(); taken = taken || [];
-  const ok = (tx, ty) => T.open(tx, ty) && T.seen(tx, ty) && !(tx === me[0] && ty === me[1]) && !taken.some(t => t[0] === tx && t[1] === ty) && !keep.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
+  const x00 = Math.round(x), y00 = Math.round(y); if (!T.seen(x00, y00)) return null;      /* standing where this child has not seen (fog, a dark room): never drawn, not even moved out */
+  const area = T.area ? T.area(x00, y00) : null;
+  const ok = (tx, ty) => (!T.area || T.area(tx, ty) === area) && T.open(tx, ty) && T.seen(tx, ty) && !(tx === me[0] && ty === me[1]) && !taken.some(t => t[0] === tx && t[1] === ty) && !keep.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
   const x0 = Math.round(x), y0 = Math.round(y); if (ok(x0, y0)) return [x0, y0];
   for (let r = 1; r <= 5; r++) { let best = null, bd = 1e9; for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const d = dx * dx + dy * dy; if (d < bd && ok(x0 + dx, y0 + dy)) { bd = d; best = [x0 + dx, y0 + dy]; } } if (best) return best; }
   return null; }      /* moved at most 5 tiles (a crowd at a start point); otherwise not drawn; never into the fog (seen() above) */
