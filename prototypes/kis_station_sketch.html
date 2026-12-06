@@ -494,7 +494,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.15</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.18</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -1848,7 +1848,7 @@ async function netStart() { if (!/^https?:$/.test(location.protocol)) return net
 function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); mine = sessionStorage.getItem(NETKEY) === r.name && (had < 0 || had >= (r.rev || 0)); } catch (e) {}      /* [server 0.3] keep this device's game only if it is at least as new as the server's */
   if (!mine) {                                                   /* this device may hold another cadet's game, or none. Take the server's, then start the page again with it. */
     return netFirst(r); }
-  NET.liveUsed = +r.live_used || 0; netAfter(); NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
+  NET.liveUsed = +r.live_used || 0; netAfter(); NET.on = true; nearSet(!!(r.share && r.share.near === 'on')); NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
@@ -1896,6 +1896,7 @@ function netLogin(msg) { netShut(); clearTimeout(NETGATE.tm); widget = { kind: '
   $('try').onclick = go; ['lc', 'ln', 'lp'].forEach(id => $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); $('lp').oninput = () => $('lp').value = $('lp').value.replace(/[^0-9]/g, '').slice(0, 4); }
 function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind === 'moved')) netMoved(); return; } clearTimeout(NET.tm); const send = async () => { $('netstate').textContent = 'saving…'; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); }); const r = await netCall({ action: 'save', state: S, rev: NET.rev, caps: ['rev', 'cards'] });
     if (r && r.ok && r.live_used != null) NET.liveUsed = +r.live_used || 0;
+    if (r && r.ok && r.near != null) nearSet(r.near === 'on');      /* [124.18] the Desk's "Seeing each other" switch */
     if (r && r.ok) { $('netstate').textContent = 'saved'; netRevSet(NET.name, r.rev); if (r.cards) { S.cards = r.cards; save(); drawCards(); if (typeof cardsSoon === 'function') cardsSoon(); } netShip(r.ship); netNews(r.news); }
     else if (r && r.status === 409 && r.moved) netMoved();
     else if (r && r.status === 409 && r.newer) { NET.on = false; netCall({ action: 'load' }).then(x => { if (x && x.ok) netTake(x, 'Your Commander changed your game.'); }); }
@@ -3124,6 +3125,139 @@ const GAL = {
 const SP = { x: .5, y: .6, to: null, ang: -Math.PI / 2, zoom: 0 };
 const GHOSTS = [{ a: 'numerix', b: 'databa', n: 'Cadet 4', p: 0 }, { a: 'metrica', b: 'geometrica', n: 'Cadet 9', p: 2 }];
 const ghostPos = g => { const k = .5 + .5 * Math.sin(tNow * .12 + g.p), A = GAL[g.a], B = GAL[g.b]; return [A.x + (B.x - A.x) * k, A.y + (B.y - A.y) * k + Math.sin(tNow * .3 + g.p) * .03, Math.cos(tNow * .12 + g.p) > 0 ? 1 : -1]; };
+/* [124.18] SEEING EACH OTHER, step 1: classmates' own ships on the space map. [Source: Marc, 6 December: "Yes to having them see each other. And being able
+   to battle that way in space." The plan: proposals/GMQ_Seeing_Each_Other_Plan_v1_2026-12-06.md, agreed by the main thread; the battle from space and the
+   places wait on Marc's answers.] Only with a server and the Desk's switch "Seeing each other" on (NEAR.on: the server says so in its answers). Then, every
+   2 seconds while the page is showing, the iPad says where it is (action 'near': a galaxy, a flight, or a place, and busy) and gets back the classmates seen in
+   the last 10 seconds: a hidden id, the name (the server's own records), the ship's name, five part colours, where, busy. Nothing a child types is sent.
+   With no server (the preview), or the switch off: no calls at all, and the two pretend ships fly as before. */
+const NEAR = { on: false, live: false, mates: [], tm: 0, calling: false, sent: false, sel: '', show: {}, lay: {}, drawn: [] };
+const NEARPLACE = { station: 'on the KIS Station', planet: 'on Planet Voltara', world: 'on a small world', chrono: 'on Planet Chronosia', xylo: 'on Planet Xylophora', len: 'on Planet Brindaro', tally: 'on Tally Station', star: 'on the mission ship', trade: 'at the trade market' };
+const NEARGAL = { station: 'station', planet: 'numerix', world: 'numerix', trade: 'numerix', chrono: 'metrica', xylo: 'metrica', len: 'metrica', tally: 'databa', star: 'databa' };
+const NEARTIER = ['#ff5a4d', '#3fd06a', '#7fd3ff', '#ffd25e'];      /* the part colours: red, green, light blue, gold (PTIER) */
+/* where this iPad is: only ids from fixed lists */
+function nearWhere() {
+  if (S.mode === 'space') {
+    if (widget && (widget.kind === 'market' || widget.kind === 'trade')) return { where: 'place', g: 'numerix', place: 'trade', busy: true };
+    if (SP.to && SP.from && GAL[SP.from] && SP.from !== SP.to) { const A = GAL[SP.from], B = GAL[SP.to], tot = Math.hypot(B.x - A.x, B.y - A.y) || 1, left = Math.hypot(B.x - SP.x, B.y - SP.y); return { where: 'fly', from: SP.from, to: SP.to, part: Math.round(Math.max(0, Math.min(1, 1 - left / tot)) * 1000) / 1000, busy: true }; }
+    const g = SP.to || S.at; if (!g || !GAL[g]) return null;
+    return { where: 'galaxy', g, busy: !!(widget || SP.to) }; }
+  const place = NEARPLACE[S.mode] && S.mode !== 'trade' ? S.mode : null; if (!place) return null;
+  return { where: 'place', g: S.at && GAL[S.at] ? S.at : NEARGAL[place], place, busy: true }; }
+function nearSoon(ms) { clearTimeout(NEAR.tm); NEAR.tm = setTimeout(nearTick, ms == null ? 2000 : ms); }
+function nearOff() { clearTimeout(NEAR.tm); NEAR.live = false; NEAR.mates = []; NEAR.sel = ''; NEAR.drawn = []; }
+function nearSet(on) { const was = NEAR.on; NEAR.on = !!on; if (!NEAR.on) { if (NEAR.sent) { NEAR.sent = false; } nearOff(); } else if (!was) nearSoon(300); }
+async function nearTick() { clearTimeout(NEAR.tm);
+  if (!NET.on || !NEAR.on) return nearOff();      /* no calls: netAdopt and the save answers start it again */
+  if (document.hidden) return;      /* the page is hidden: no calls; visibilitychange starts it again */
+  const w = nearWhere();
+  if (!w) { if (NEAR.sent) { NEAR.sent = false; netCall({ action: 'near', here: false }); } NEAR.live = false; return nearSoon(3000); }      /* the start of the game, the cadet picker: a timer here, no call */
+  if (NEAR.calling) return nearSoon(); NEAR.calling = true; let r = null;
+  try { r = await netCall(Object.assign({ action: 'near' }, w)); } finally { NEAR.calling = false; }
+  if (r && r.ok && r.on === false) return nearSet(false);
+  if (r && r.ok) { NEAR.sent = true; nearTake(r.mates || []); }
+  nearSoon(r && r.ok && r.every ? r.every * 1000 : 4000); }
+function nearTake(list) { const now = tNow, keep = {};
+  NEAR.mates = list.filter(m => m && m.id && GAL[m.g || m.to]).map(m => { keep[m.id] = 1; const o = Object.assign({}, m, { got: now }), sh = NEAR.show[m.id];
+    if (m.where === 'fly' && sh && sh.from === m.from && sh.to === m.to) {} else NEAR.show[m.id] = { from: m.from, to: m.to, p: m.where === 'fly' ? +m.part || 0 : 0 };
+    return o; });
+  Object.keys(NEAR.show).forEach(k => { if (!keep[k]) delete NEAR.show[k]; }); if (NEAR.sel && !keep[NEAR.sel]) NEAR.sel = '';
+  NEAR.live = true; }
+document.addEventListener('visibilitychange', () => { if (!NEAR.on || !NET.on) return; if (document.hidden) { clearTimeout(NEAR.tm); if (NEAR.sent) { NEAR.sent = false; netCall({ action: 'near', here: false }); } } else nearSoon(50); });
+/* parked ships: free spots near a point, each at least 46 px from the next (a 44 px tap target each), away from the galaxies, their names, and the child's own ship */
+function nearSpots(ax, ay, n, avoid, rects, s, gap, near, lab) { gap = gap || 46; const out = [], step = 12, mg = 22, cand = [], up = s * .65 + 4, dn = s * .9 + 4, sd = s * .45 + 4;      /* the ship's own size keeps it off every name */
+  for (let y = mg; y <= vh - mg; y += step) for (let x = mg; x <= vw - mg; x += step) {
+    if (avoid.some(a => Math.hypot(x - a[0], y - a[1]) < a[2]) || rects.some(b => x > b[0] - sd && x < b[2] + sd && y > b[1] - dn && y < b[3] + up)) continue;
+    if (lab) { const L = [x - 56, y - s * .62 - 40, x + 56, y - s * .62]; if (L[0] < 2 || L[2] > vw - 2 || L[1] < 2 || rects.some(b => L[0] < b[2] && L[2] > b[0] && L[1] < b[3] && L[3] > b[1]) || avoid.some(a => Math.hypot(Math.max(L[0], Math.min(a[0], L[2])) - a[0], Math.max(L[1], Math.min(a[1], L[3])) - a[1]) < a[2] * .8)) continue; }      /* room for the ship's name above it */ cand.push([x, y, Math.hypot(x - ax, y - ay)]); }
+  cand.sort((a, b) => a[2] - b[2]);
+  for (const c of cand) { if (near && c[2] > near) break; if (out.length >= n) break; if (out.every(o => Math.hypot(o[0] - c[0], o[1] - c[1]) >= gap)) out.push(c); }
+  return out; }
+function nearPillBox(text, X, Y, big) { cx.font = `700 ${big ? Math.max(14, vw * .022) : Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(text).width + 14, h = big ? 26 : 22; return [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]; }
+function nearTitle() { const e = $('place'); if (!e || !e.offsetWidth) return []; const a = e.getBoundingClientRect(), c = cv.getBoundingClientRect(); return [[a.left - c.left, a.top - c.top, a.right - c.left, a.bottom - c.top]]; }      /* the place's name, over the picture's corner */
+function nearMapAvoid(R) { const avoid = [], rects = nearTitle();
+  for (const [id, g] of Object.entries(GAL)) { const X = g.x * vw, Y = g.y * vh, ly = Y + (id === 'station' ? R * .62 : R * .98); avoid.push([X, Y, id === 'station' ? R * .75 : R * .85, id]); rects.push(nearPillBox(g.name, X, ly, true));
+    if (vw >= 520 || S.at === id) { cx.font = `${Math.max(12, vw * .017)}px "Andika", sans-serif`; const tw2 = cx.measureText(g.line).width + 12; rects.push([X - tw2 / 2, ly + 15, X + tw2 / 2, ly + 35]); } }
+  avoid.push([SP.x * vw, SP.y * vh, Math.max(48, R * .95)]);      /* the child's own ship stays clearly theirs */ if (S.ship) rects.push(nearPillBox(S.ship, SP.x * vw, SP.y * vh - R * .46));
+  if (S.pullZone) avoid.push([GAL.databa.x * vw + R * 1.55, GAL.databa.y * vh + R * .35, R * .55]);
+  rects.push([(GAL.station.x + GAL.patternox.x) / 2 * vw - 12, (GAL.station.y + GAL.patternox.y) / 2 * vh - 12, (GAL.station.x + GAL.patternox.x) / 2 * vw + 12, (GAL.station.y + GAL.patternox.y) / 2 * vh + 12]);      /* the red cross on the broken way to Patternox */
+  return [avoid, rects]; }
+function nearZoomAvoid() { const m = Math.min(vw, vh); return [[[vw * .56, vh * .5, m * .36], [vw * .2, vh * .26, m * .12], [vw * .17, vh * .76, m * .16]], nearTitle().concat([nearPillBox('Trade beacon (silent)', vw * .2, vh * .26 + m * .0625), nearPillBox('Planet Voltara', vw * .56, vh * .5 + m * .41, true), nearPillBox('Tap the planet, or type: land', vw * .56, vh * .5 + m * .41 + 32)])]; }
+/* one classmate's ship: the same rocket as everyone's, a little smaller, with its five part colours under it */
+function nearShip(m, x, y, ang, s, fly) { const dim = m.where === 'place'; cx.globalAlpha = dim ? .42 : 1;
+  if (m.id === NEAR.sel) { cx.strokeStyle = '#f5c242'; cx.lineWidth = 3; circ(x, y, s * .95); cx.stroke(); }
+  rocket(x, y, s, ang, { flame: fly && !calm, col: '#c4cfdf', col2: '#5f7aa8' });
+  const t = m.tiers || [], bw = Math.max(5, s * .14), by = y + s * .62; for (let i = 0; i < 5; i++) { cx.fillStyle = t[i] == null ? '#55607a' : NEARTIER[t[i]]; cx.fillRect(x - bw * 2.5 + i * bw, by, bw - 1, Math.max(4, bw * .7)); }
+  cx.globalAlpha = 1; NEAR.drawn.push({ id: m.id, x, y }); }
+function nearChip(g, rest, x, y) { const t = `+${rest.length} ships`; cx.font = `700 ${Math.max(12, vw * .016)}px "Andika", "Trebuchet MS", sans-serif`; const w = Math.max(44, cx.measureText(t).width + 16);
+  cx.fillStyle = 'rgba(20,32,62,.92)'; rr(x - w / 2, y - 16, w, 32, 16); cx.fill(); cx.strokeStyle = '#7cc4ff'; cx.lineWidth = 2; rr(x - w / 2, y - 16, w, 32, 16); cx.stroke();
+  cx.fillStyle = '#dfe6f0'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, x, y + 1); cx.textBaseline = 'alphabetic'; NEAR.drawn.push({ chip: g, ids: rest.map(m => m.id), x, y }); }
+const nearName1 = m => m.ship ? `the ${m.ship}${m.cadet ? ` (${m.cadet})` : ''}` : m.cadet ? `${m.cadet}'s ship` : 'a classmate\'s ship';
+function nearChipWords(o) { const ms = o.ids.map(id => NEAR.mates.find(m => m.id === id)).filter(Boolean), ns = ms.map(nearName1);
+  return `${ms.length} more ships are parked by ${GAL[o.chip].name}: ${ns.length > 1 ? ns.slice(0, -1).join(', ') + ' and ' + ns[ns.length - 1] : ns[0]}.`; }
+/* names: drawn only where they cover nothing (no other name, no galaxy's name); the chosen ship's first. The rest show when tapped. */
+function nearLabels(list, rects) { const placed = rects.slice(), body = o => [o.x - o.s * .4, o.y - o.s * .6, o.x + o.s * .4, o.y + o.s * .8], ships = list.map(body).concat([body({ x: SP.zoom > .6 ? vw * .17 : SP.x * vw, y: SP.zoom > .6 ? vh * .76 : SP.y * vh, s: Math.min(vw, vh) * .135 * .9 })]);      /* a name never covers a ship */
+  const fs = Math.max(11, Math.min(14, vw * .013)); cx.font = `700 ${fs}px "Andika", "Trebuchet MS", sans-serif`;
+  list.sort((a, b) => (b.m.id === NEAR.sel) - (a.m.id === NEAR.sel)).forEach(o => { const ls = [o.m.ship, o.m.cadet].filter(Boolean); if (!ls.length) ls.push('A classmate');
+    const w = Math.max(...ls.map(t => cx.measureText(t).width)) + 12, h = ls.length * (fs + 3) + 4, mine = body(o), hit = b => p => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1];
+    /* above the ship, or below it; moved in from the edge of the picture */
+    const tries = [o.y - o.s * .62 - h / 2 - 2, o.y + o.s * .85 + h / 2 + 2].map(Y => { const X = Math.max(w / 2 + 2, Math.min(vw - w / 2 - 2, o.x)); return [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]; });
+    const b = tries.find(b => b[1] >= 2 && b[3] <= vh - 2 && !placed.some(hit(b)) && !ships.some(p => p.join() !== mine.join() && hit(b)(p))); if (!b) return; placed.push(b);
+    cx.globalAlpha = o.m.where === 'place' ? .6 : 1; cx.fillStyle = 'rgba(6,9,18,.82)'; rr(b[0], b[1], w, h, 6); cx.fill(); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    ls.forEach((t, k) => { cx.fillStyle = k ? '#b8c6dc' : '#ffffff'; cx.fillText(t, (b[0] + b[2]) / 2, b[1] + 2 + (fs + 3) * (k + .5) + 1); }); cx.textBaseline = 'alphabetic'; cx.globalAlpha = 1; }); }
+/* the space map: classmates' ships where they are (or, with no server, the two pretend ships as before) */
+function nearDraw(R, dt) { NEAR.drawn = [];
+  if (!NEAR.live) { for (const gh of GHOSTS) { const [gx, gy, dir] = ghostPos(gh); rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' }); cx.font = `700 ${Math.max(11, vw * .015)}px "Chakra Petch", sans-serif`; cx.fillStyle = '#c4cfdf'; cx.textAlign = 'center'; cx.fillText(gh.n, gx * vw, gy * vh - R * .3); } return; }
+  const s = Math.max(22, R * .42), [avoid, rects] = nearMapAvoid(R), labs = [], byG = {};
+  NEAR.mates.forEach(m => { if (m.where !== 'fly') (byG[m.g] = byG[m.g] || []).push(m); });
+  Object.keys(byG).forEach(g => { const ms = byG[g], key = `${vw}x${vh}:${g}:${ms.map(m => m.id).join(',')}:${S.at}:${Math.round(SP.x * 100)}:${Math.round(SP.y * 100)}:${!!S.pullZone}`;
+    if (!NEAR.lay[g] || NEAR.lay[g].key !== key) { const av = avoid.map(a => a[3] === g ? [a[0], a[1], g === 'station' ? R * .75 : R * .35] : a), X0 = GAL[g].x * vw, Y0 = GAL[g].y * vh;
+      /* few ships: wide apart, so each has room for its name; a crowd: closer, 46 px at least */
+      let at = null; for (const gp of [100, 76]) { const t = nearSpots(X0, Y0, ms.length, av, rects, s, gp, R * 2.4, true); if (t.length >= ms.length) { at = t; break; } }
+      NEAR.lay[g] = { key, at: at || nearSpots(X0, Y0, ms.length, av, rects, s) }; }      /* a ship may park over its own galaxy's glow, so a crowd stays by its galaxy, even on a phone */
+    const at = NEAR.lay[g].at, X = GAL[g].x * vw, Y = GAL[g].y * vh, fit = at.filter(p => Math.hypot(p[0] - X, p[1] - Y) <= R * 3).length;
+    /* a crowd that does not fit beside its galaxy (16 ships on a phone): the ships that fit, and one sign for the rest, so no ship looks parked somewhere else */
+    if (fit >= ms.length) { ms.forEach((m, i) => { const p = at[i]; nearShip(m, p[0], p[1], -Math.PI / 2, s, false); labs.push({ m, x: p[0], y: p[1], s }); }); return; }
+    const clear = p => { const b = [p[0] - 40, p[1] - 18, p[0] + 40, p[1] + 18], near = a => Math.hypot(Math.max(b[0], Math.min(a[0], b[2])) - a[0], Math.max(b[1], Math.min(a[1], b[3])) - a[1]) < (a[3] === g ? R * .35 : a[2]);
+      return b[0] >= 4 && b[2] <= vw - 4 && b[1] >= 4 && b[3] <= vh - 4 && !avoid.some(near) && !rects.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]); };      /* the "+N ships" sign covers no galaxy, no name and no ship of the child's own */
+    let ci = -1; for (let i = 0; i < fit; i++) if (clear(at[i])) { ci = i; break; } if (ci < 0) ci = fit - 1;      /* the sign as near its galaxy as it fits */
+    const spots = at.slice(0, fit).filter((p, i) => i !== ci), shown = ms.slice(0, spots.length), rest = ms.slice(spots.length);
+    shown.forEach((m, i) => { const p = spots[i]; nearShip(m, p[0], p[1], -Math.PI / 2, s, false); labs.push({ m, x: p[0], y: p[1], s }); });
+    nearChip(g, rest, at[ci][0], at[ci][1]); });
+  NEAR.mates.forEach(m => { if (m.where !== 'fly') return; const A = GAL[m.from], B = GAL[m.to], sh = NEAR.show[m.id] || (NEAR.show[m.id] = { from: m.from, to: m.to, p: +m.part || 0 }), d = Math.hypot(B.x - A.x, B.y - A.y) || 1;
+    const want = Math.min(Math.max(0, 1 - .075 / d), (+m.part || 0) + (calm ? 0 : (tNow - m.got) * .2 / d)); sh.p = calm ? want : sh.p + (want - sh.p) * Math.min(1, (dt || .016) * 4);      /* smooth between updates; with "reduce motion", steps */
+    const x = (A.x + (B.x - A.x) * sh.p) * vw, y = (A.y + (B.y - A.y) * sh.p) * vh; nearShip(m, x, y, Math.atan2((B.y - A.y) * vh, (B.x - A.x) * vw), s, true); labs.push({ m, x, y, s }); });
+  nearLabels(labs, rects.concat(avoid.filter(a => a[3]).map(a => { const c = a[3] === 'station' ? R * .6 : R * .3; return [a[0] - c, a[1] - c, a[0] + c, a[1] + c]; }))); }      /* a name may lie over a galaxy's glow, never its centre or a name */
+/* the close view of Galaxy Numerix (Voltara and the trade beacon): the ships parked there, around the child's own */
+function nearDrawZoom() { if (!NEAR.live) return; NEAR.drawn = [];      /* the map's ships are under the close view now: only these can be tapped */
+  const ms = NEAR.mates.filter(m => m.where !== 'fly' && m.g === 'numerix'); if (!ms.length) return; const mm = Math.min(vw, vh), s = Math.max(22, mm * .135 * .42), [avoid, rects] = nearZoomAvoid(), key = `${vw}x${vh}:z:${ms.map(m => m.id).join(',')}`;
+  if (!NEAR.lay.zoom || NEAR.lay.zoom.key !== key) { let at = null; for (const gp of [100, 76]) { const t = nearSpots(vw * .17, vh * .76, ms.length, avoid, rects, s, gp, 0, true); if (t.length >= ms.length) { at = t; break; } } NEAR.lay.zoom = { key, at: at || nearSpots(vw * .17, vh * .76, ms.length, avoid, rects, s) }; }
+  const labs = []; ms.forEach((m, i) => { const p = NEAR.lay.zoom.at[i]; if (!p) return; nearShip(m, p[0], p[1], -.5, s, false); labs.push({ m, x: p[0], y: p[1], s }); }); nearLabels(labs, rects.concat(avoid.map(a => [a[0] - a[2] * .8, a[1] - a[2] * .8, a[0] + a[2] * .8, a[1] + a[2] * .8]))); }
+function nearHit(px, py) { let best = null, bd = 26; NEAR.drawn.forEach(o => { const d = Math.hypot(px - o.x, py - o.y); if (d < bd) { bd = d; best = o; } }); return !best ? null : best.chip ? best : NEAR.mates.find(m => m.id === best.id) || null; }
+/* the words: Grade 3, the server's names only */
+function nearAbout(m) { const whose = m.cadet ? `${m.cadet}'s ship` : 'a classmate\'s ship', head = m.ship ? `The ${m.ship}, ${whose}.` : `${whose[0].toUpperCase() + whose.slice(1)}.`, who = m.cadet || 'Its cadet';
+  if (m.where === 'fly') return `${head} It is flying to ${GAL[m.to].name}.`;
+  if (m.where === 'place') return `${head} It is parked by ${GAL[m.g].name}. ${who} is ${NEARPLACE[m.place] || 'inside'} now.`;
+  if (m.g !== S.at || SP.to) return `${head} It is at ${GAL[m.g].name}. Fly there to meet it.`;
+  if (m.busy) return `${head} It is right here, but ${m.cadet || 'its cadet'} is busy now.`;
+  return `${head} It is right here, beside your ship. Battles with other cadets come later. A practice battle waits in the station's Launch Bay.`; }
+function nearLookAt(prep, m) { const n = m.ship ? `the ${m.ship}` : m.cadet ? `${m.cadet}'s ship` : 'that ship', N = n[0].toUpperCase() + n.slice(1);
+  if (prep === 'under') return `You look under ${n}. There is nothing under it but stars, far away.`;
+  if (prep === 'behind') return m.where === 'fly' ? `Behind ${n}, its engine leaves a trail of sparks.` : `Behind ${n}, its engine is cool and quiet.`;
+  if (prep === 'in') return m.where === 'place' ? `You peek in a window of ${n}. Nobody is on board. ${m.cadet || 'Its cadet'} is ${NEARPLACE[m.place] || 'away'}.` : `You peek in a window of ${n}. ${m.cadet || 'Its cadet'} is at the controls.`;
+  return nearAbout(m); }
+/* typed: "look at nova", "look under the swift comet", "look at the ships" */
+function nearTyped(tk) { if (!NEAR.live) return null; const words = m => ((m.cadet || '').replace(/^Cadet /, '') + ' ' + (m.ship || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
+  let m = null, bs = 0; NEAR.mates.forEach(q => { const sc = words(q).filter(w => tk.includes(w)).length; if (sc > bs) { bs = sc; m = q; } });
+  const looks = tk.some(t => ['look', 'see', 'examine', 'check', 'tap', 'peek', 'l'].includes(t)), prep = tk.includes('under') ? 'under' : tk.includes('behind') ? 'behind' : tk.some(t => ['in', 'inside', 'into'].includes(t)) ? 'in' : 'at';
+  if (m && looks) { NEAR.sel = m.id; return nearLookAt(prep, m); }
+  if (looks && tk.some(t => ['ship', 'ships', 'classmate', 'classmates', 'cadet', 'cadets', 'rocket', 'rockets'].includes(t))) { const one = NEAR.mates.find(q => q.id === NEAR.sel);
+    if (one && !tk.includes('ships') && !tk.includes('classmates') && !tk.includes('cadets')) return nearLookAt(prep, one);
+    if (prep === 'under') return 'You look under the ships. There is nothing but stars, far away.';
+    return nearSum() + (NEAR.mates.length ? ' Tap a ship to see whose it is.' : ''); }
+  return null; }
+function nearSum() { const n = NEAR.mates.length; if (!n) return 'No classmates\' ships are out now.';
+  const here = NEAR.mates.filter(m => m.where !== 'fly' && m.g === S.at && !SP.to).length, fly = NEAR.mates.filter(m => m.where === 'fly').length;
+  return `${n === 1 ? 'One classmate\'s ship is' : `${n} classmates' ships are`} out in space.` + (here ? ` ${here === 1 ? 'One is' : `${here} are`} here, by your galaxy.` : '') + (fly ? ` ${fly === 1 ? 'One is' : `${fly} are`} flying.` : ''); }
 function pill(text, X, Y, big) { cx.font = `700 ${big ? Math.max(14, vw * .022) : Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(text).width + 14, h = big ? 26 : 22; cx.fillStyle = 'rgba(6,9,18,.86)'; rr(X - w / 2, Y - h / 2, w, h, 7); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(text, X, Y + 1); cx.textBaseline = 'alphabetic'; }
 const TRAIL = [];
 const NEB = [[.22, .3, '#7a3fd0', .42], [.8, .26, '#4a2f9e', .36], [.82, .76, '#1f5fd0', .44], [.2, .8, '#1f9e6a', .38], [.5, .12, '#d0503f', .36], [.5, .56, '#c98a2f', .3], [.6, .9, '#a02f7a', .4]];
@@ -3176,7 +3310,7 @@ function drawSpace(dt) {
   if (S.pullZone) { const g = GAL.databa, X = g.x * vw + R * 1.55, Y = g.y * vh + R * .35, rz = R * .55, gr = cx.createRadialGradient(X, Y, 0, X, Y, rz);      /* [v120] the pull's trail end: a shaded zone near Galaxy Databa [Scope §5a, trail 4] */
     gr.addColorStop(0, 'rgba(190,90,255,.45)'); gr.addColorStop(1, 'rgba(190,90,255,0)'); cx.fillStyle = gr; circ(X, Y, rz); cx.fill(); cx.setLineDash([4, 6]); cx.strokeStyle = 'rgba(220,170,255,.8)'; cx.lineWidth = 2; circ(X, Y, rz * .8); cx.stroke(); cx.setLineDash([]);
     cx.font = `${Math.max(12, vw * .016)}px "Andika", sans-serif`; cx.fillStyle = '#e9d6ff'; cx.textAlign = 'center'; cx.fillText('the pull', X, Y + 5); }
-  for (const gh of GHOSTS) { const [gx, gy, dir] = ghostPos(gh); rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' }); cx.font = `700 ${Math.max(11, vw * .015)}px "Chakra Petch", sans-serif`; cx.fillStyle = '#c4cfdf'; cx.textAlign = 'center'; cx.fillText(gh.n, gx * vw, gy * vh - R * .3); }
+  nearDraw(R, dt);      /* [124.18] classmates' ships (with no server: the two pretend ships, as before) */
   if (SP.to) { const T = GAL[SP.to], dx = T.x - SP.x, dy = T.y - SP.y, d = Math.hypot(dx, dy), step = .2 * dt; SP.ang = Math.atan2(dy * vh, dx * vw); TRAIL.push([SP.x, SP.y, 1]);
     if (d <= step + .075) { const id = SP.to; SP.to = null; S.at = id; delete S.fly; save(); beep(520, .15); if (id === 'metrica') wordsSet(true);      /* [v99] Metrica's planets are landed on by name: show the names */
       say(id === 'numerix' ? 'Galaxy Numerix. One planet shines here: Voltara. A trade beacon floats beside it. Tap the planet to land. Or tap the beacon to trade.' : id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : `${GAL[id].name}. ${GAL[id].line} ${{ metrica: 'Planets Chronosia, Xylophora and Brindaro are open. Tap a planet\'s name to land.', geometrica: 'One planet waits here: Zephyron. It is not built yet.', databa: 'Tally Station floats here, dark and quiet: Operation Stardust. Tap the galaxy again to dock. Or type: dock.' }[id] || ''}`); }
@@ -3188,6 +3322,7 @@ function drawSpace(dt) {
   if (SP.zoom > 0) { const k = SP.zoom * SP.zoom * (3 - 2 * SP.zoom), m = Math.min(vw, vh); spaceBack(k); cx.globalAlpha = k; voltaraBall(vw * .56, vh * .5, k * m * .33); cx.globalAlpha = 1;
     if (k > .9) { rocket(vw * .17 + Math.sin(tNow * .6) * 6, vh * .76 + Math.cos(tNow * .5) * 4, m * .2, -.5, { flame: true }); pill('Planet Voltara', vw * .56, vh * .5 + m * .41, true); pill('Tap the planet, or type: land', vw * .56, vh * .5 + m * .41 + 32);
       { const bx = vw * .2, by = vh * .26, z = m * .05, open = tradeOpen(), blink = open && Math.sin(tNow * 5) > 0; cx.fillStyle = '#5f7aa8'; cx.fillRect(bx - z * 1.7, by - z * .22, z * 1.1, z * .44); cx.fillRect(bx + z * .6, by - z * .22, z * 1.1, z * .44); cx.fillStyle = '#c4cfdf'; rr(bx - z * .5, by - z * .5, z, z, z * .2); cx.fill(); ol(2); cx.fillStyle = blink ? '#ffe58a' : open ? '#a8862f' : '#39415c'; circ(bx, by - z * .78, z * .2); cx.fill(); if (blink) { cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,229,138,.35)'; circ(bx, by - z * .78, z * .6); cx.fill(); cx.globalCompositeOperation = 'source-over'; } pill(open ? 'Trade beacon' : 'Trade beacon (silent)', bx, by + z * 1.25); } } }
+  if (SP.zoom > 0 && SP.zoom * SP.zoom * (3 - 2 * SP.zoom) > .9) nearDrawZoom();      /* [124.18] */
 }
 /* SPACE HAZARDS: quick sums on the way. [Source: Marc, 2026-11-18: asteroids, space worms, solar winds, a wormhole; four addition levels; a speed to hit; tens first; a record for each player]
    Since version 107 the flights between galaxies meet the asteroid belt below, not these four. HAZ, FLU() and fluQ stay: the mud rats and the time wisps
@@ -3354,7 +3489,7 @@ function flyTo(id, out) {
   const home = HAZON.on && id === 'station' && !BELT().home; if (home) BELT().home = 1;
   if (!widget) closeToy(); hazFly(id); out(`You fly to ${galName(id)}.` + (home ? ' The station keeps the way home clear of rocks.' : ''));
 }
-function hazFly(id) { SP.to = id; S.at = null; S.fly = id; beep(200, .4, 'sawtooth'); }      /* [v107] S.fly: where the ship is going, so a game closed on the way opens there (the belt is already behind it) */
+function hazFly(id) { SP.from = S.at || SP.from || null; SP.to = id; S.at = null; S.fly = id; beep(200, .4, 'sawtooth'); }      /* [v107] S.fly: where the ship is going, so a game closed on the way opens there (the belt is already behind it) */
 /* ===== GMQ FLY-IN: start =====
    The arrival at Planet Voltara. One entry point:  GMQFlyin.play(canvas, opts, done)
      canvas  a canvas of its own, laid over the game's picture (the game's own canvas is 2D and cannot be shared)
@@ -3818,8 +3953,9 @@ function actSpace(text, out) {
   if (tk.some(t => ['glow', 'stone'].includes(t))) return out(tradeStone());
   if (tk.some(t => ['trade', 'beacon', 'routes', 'route', 'trader', 'traders', 'gems'].includes(t))) return out(tradeTry());
   if (tk.some(t => ['hint', 'help'].includes(t))) return out(S.at === 'numerix' && !SP.to ? (tradeOpen() ? 'Tap the trade beacon to trade. Or tap the planet to land on Voltara.' : 'Tap the planet to land on Voltara.') : 'Tap Galaxy Numerix to fly there.');
+  { const nt = nearTyped(tk); if (nt) return out(nt); }      /* [124.18] "look at nova", "look under the ships" */
   if (id) return flyTo(id, out);
-  if (tk[0] === 'look') return out('Space. Five galaxies glow around the station. Other cadets fly past.');
+  if (tk[0] === 'look') return out(NEAR.live ? `Space. Five galaxies glow around the station. ${nearSum()}` : 'Space. Five galaxies glow around the station. Other cadets fly past.');
   if (tk.some(t => ['battle', 'fight', 'attack', 'cadet', 'shoot'].includes(t))) return out("Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");      /* [v105] */
   out('Tap a galaxy. Or type: fly to numerix.');
 }
@@ -3830,7 +3966,8 @@ function tapSpace(e) {
   if (widget && widget.kind === 'haz') return;
   if (S.at === 'numerix' && SP.zoom > .6 && Math.hypot((x - .2) * vw, (y - .26) * vh) < Math.min(vw, vh) * .1) return say(tradeTry());
   if (S.at === 'numerix' && SP.zoom > .6 && Math.hypot((x - .56) * vw, (y - .5) * vh) < Math.min(vw, vh) * .34) return landSay('You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around.', say);
-  if (GHOSTS.some(g => { const [gx, gy] = ghostPos(g); return Math.hypot(x - gx, y - gy) < .05; })) return say("Another cadet. Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");
+  { const nm = nearHit(x * vw, y * vh); if (nm && nm.chip) { beep(520, .04); return say(nearChipWords(nm)); } if (nm) { NEAR.sel = nm.id; beep(520, .04); return say(nearAbout(nm)); } }      /* [124.18] a classmate's ship */
+  if (!NEAR.live && GHOSTS.some(g => { const [gx, gy] = ghostPos(g); return Math.hypot(x - gx, y - gy) < .05; })) return say("Another cadet. Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");
   const id = Object.keys(GAL).find(g => Math.hypot(x - GAL[g].x, (y - GAL[g].y) * vh / vw) < .11); if (id === 'databa' && S.at === 'databa' && !SP.to) return landTally(); if (id === 'metrica' && S.at === 'metrica' && !SP.to) { wordsSet(true); return say('Three planets are open here. Tap a planet\'s name: land on Chronosia, Xylophora or Brindaro.'); } if (id) flyTo(id, s);
 }
 
