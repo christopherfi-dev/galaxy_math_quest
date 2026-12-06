@@ -5,7 +5,7 @@ For Marc. Game version 124.18, server 0.4.4. One page.
 ## 1. Switching it on and off
 
 - Open the Commander's Desk and choose your class.
-- Find **"Seeing each other (classmates' ships in space)"**. Choose **on** or **off**. Then tap **"Save these settings"**.
+- Find **"Seeing each other (in space and in places)"**. Choose **on** or **off**. Then tap **"Save these settings"**.
 - After the server update it starts **off**. Nothing changes for the children until you turn it on.
 - The Desk also shows how many cadets are **in space now** and **in places**.
 - Battles in space need **"Live battles in the battle room"** to be on as well (it is on today).
