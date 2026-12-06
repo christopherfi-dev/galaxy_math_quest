@@ -29,6 +29,8 @@ body { display: flex; flex-direction: column; overflow: hidden; -webkit-tap-high
 .room .bg.lit { opacity: 0; transition: opacity 1.4s ease; }
 .room.on .bg.lit { opacity: 1; }
 .spr { position: absolute; pointer-events: none; transform-origin: 50% 100%; }
+/* [124.18] a classmate's name, over their head (the game's seeing each other; unused on this test page) */
+.rm-mate { position: absolute; transform: translate(-50%, -100%); font: 700 30px "Andika", "Trebuchet MS", sans-serif; color: #fff; background: rgba(6,9,18,.8); padding: 2px 14px; border-radius: 12px; white-space: nowrap; pointer-events: none; z-index: 9000; }
 .spr img { display: block; width: 100%; height: 100%; transition: filter 1.4s ease; }
 /* the cadet, alive [Proposal, 30 November]: one cut-out cut by the game into a body and two legs (clip-path), moved by transform only */
 .spr .cad { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: filter 1.4s ease; transform-origin: 50% 100%; }
@@ -1711,7 +1713,7 @@ var GMQRooms = (function () {
       }
     }
     animPuffs(dt);
-    drawAll(bob);
+    drawAll(bob); drawMates(dt);      /* [124.18] */
     if (walk || S.robotAwake) { frameTimes.push(dt * 1000); workTimes.push(performance.now() - w0); }
     if (frameTimes.length > 2000) { frameTimes.shift(); workTimes.shift(); }
     requestAnimationFrame(tick);
@@ -1739,6 +1741,7 @@ var GMQRooms = (function () {
     if (els.close.classList.contains('show')) { closeUp(); return; }
     var p = toLogical(ev), x = p[0], y = p[1];
     if (y >= BAR) return;                                // the bar belongs to the game
+    var mk = hitMate(x, y); if (mk && HOST && HOST.mateTap) { HOST.mateTap(mk); return; }      // [124.18] a classmate
     var k = hitThing(x, y);
     if (k) {
       var st = k === 'robot' ? [S.rx - 90, S.ry + 40] : THINGS[k].stand;
@@ -2085,6 +2088,30 @@ var GMQRooms = (function () {
   }
   if (!HOST) { var start = function () { if (webpKnown) init(); else webpWait.push(init); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); }
 
+  // [124.18] CLASSMATES IN THIS ROOM [Source: Marc, 6 December, decisions 2 and 3 (a): "Your proposals work."]: each as their own painted cadet (a still
+  // cut-out, facing the way they face), where they stand. The host has already moved each one off any secret's spot and onto the floor of THIS child's room.
+  // They walk to each new spot; with "reduce motion" they step there at once. A tap on one goes to the host (HOST.mateTap).
+  var mates = {};
+  function mateSpec(look, face) { var C = CADETS[look] || CADETS[1], v = C[face] || C.front; return typeof v[0] === 'string' ? [v[0], v[1]] : ['cadet_' + look + '_' + face, v[0] / v[1]]; }
+  function setMates(list) { var keep = {}; if (!S || !rooms) return;      // the rooms are not built until Tally Station opens
+    (list || []).forEach(function (m) { keep[m.id] = 1; var o = mates[m.id], first = !o;
+      if (!o) o = mates[m.id] = { x: m.x, y: m.y };
+      if (o.look !== m.look || o.face !== m.face) { if (o.d) { o.d.remove(); o.d._shadow.remove(); } var sp = mateSpec(m.look, m.face); o.d = makeSprite(sp[0], sp[1]); o.d.classList.add('mate'); o.look = m.look; o.face = m.face; }
+      if (!o.tag) { o.tag = document.createElement('div'); o.tag.className = 'rm-mate'; }
+      o.tag.textContent = m.name; if (o.room !== m.room) first = true; o.room = m.room; o.tx = m.x; o.ty = m.y; if (first || ALIVE.reduce) { o.x = m.x; o.y = m.y; } });      // a classmate who comes into the room appears at their spot
+    Object.keys(mates).forEach(function (k) { if (!keep[k]) { var o = mates[k]; if (o.d) { o.d.remove(); o.d._shadow.remove(); } if (o.tag) o.tag.remove(); delete mates[k]; } });
+    drawMates(0); }
+  function drawMates(dt) { if (!S) return; var R = ROOMS[S.room], el = rooms[S.room]; if (!el || !R) return;
+    Object.keys(mates).forEach(function (k) { var o = mates[k], on = o.room === S.room;
+      o.d.style.display = o.d._shadow.style.display = o.tag.style.display = on ? '' : 'none'; if (!on) return;
+      if (o.d.parentNode !== el) { el.appendChild(o.d); el.appendChild(o.d._shadow); el.appendChild(o.tag); }
+      var dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), step = 430 * depthH(R, o.y) / R.depth.hFront * dt;
+      if (ALIVE.reduce || d > 700) { o.x = o.tx; o.y = o.ty; } else if (d > 0.5 && step > 0) { var f = Math.min(1, step / d); o.x += dx * f; o.y += dy * f; }
+      var h = depthH(R, o.y); placeSprite(o.d, R, o.x, o.y, h, false, 0); o.d._img.style.filter = lightFilter(S.room);
+      o.tag.style.left = o.x + 'px'; o.tag.style.top = (o.y - h - 6) + 'px'; o.h = h; }); }
+  function hitMate(x, y) { var best = null; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room !== S.room || !o.h) return; var w = o.h * 0.42; if (x > o.x - w && x < o.x + w && y > o.y - o.h && y < o.y + 12) best = k; }); return best; }
+  function matesAt() { var out = []; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room === S.room) out.push({ id: k, x: o.x, y: o.y, h: o.h || 0 }); }); return out; }
+
   return {
     setDial: function (room, i, q) { var el = rooms[room], d = el && el._dials && el._dials[i]; if (!d) return false; d.innerHTML = dialSVG(q, 2 * ROOMS[room].dialR); return true; },   // J12: move a painted gauge's needle (q quarters full, 4 = FULL)
     init: init, setCadet: setCadet, refresh: function () { if (S) refreshRoom(); }, layout: layout, applyLight: function () { applyLight(); drawReadout(); }, openPanel: openPanel, closeUp: closeUp, take: take, drop: drop, wakeRobot: wakeRobot, get roomEls() { return rooms; }, get scale() { return view.scale; },
@@ -2092,7 +2119,8 @@ var GMQRooms = (function () {
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
     dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, doorSet: doorSet, get bookPx() { return els.bookbox._px; }, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
-    tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); }
+    tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); },
+    setMates: setMates, matesAt: matesAt, nearestWalk: nearestWalk, cadetSpec: mateSpec      // [124.18] classmates in this room
   };
 })();
 /* GMQ ROOMS: end */
