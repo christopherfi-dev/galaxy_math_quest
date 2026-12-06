@@ -710,7 +710,10 @@ function fresh() {
 }
 /* The game is saved in two places on the device. A browser can take a moment to write the main copy, and a page reloaded in that moment
    would find nothing and start again. The second copy lives with the tab and is there at once. The newer good copy wins. */
-function load() { let best = null; for (const store of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[store].getItem(KEY)); if (j && j.seen && ROOMS[j.room] && (!best || (j.t || 0) > (best.t || 0))) best = j; } catch (e) {} } return best || fresh(); }
+function load() { let best = null; for (const store of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[store].getItem(KEY)); if (j && j.seen && ROOMS[j.room] && (!best || (j.t || 0) > (best.t || 0))) best = j; } catch (e) {} } return tuneMark(best || fresh()); }
+/* [124.17; Source: Marc, 6 December, "your proposals work"] the part numbers changed (124.14 to 124.17). A child who had chosen a part before this version is told once, in My ship.
+   tuned: 1 = show the note, 0 = never (no part chosen yet when this version first opened the save), 2 = seen (the ship panel was closed after it showed). */
+function tuneMark(g) { if (g && g.tuned === undefined) g.tuned = Object.keys(g.pv || {}).length ? 1 : 0; return g; }
 function save() { let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
   try { S.t = Date.now(); if (c) { if (sub) { c.at = 'map'; c.sub = [sub, c.x, c.y]; } else delete c.sub; } j = JSON.stringify(S); } catch (e) { return; } finally { if (sub) c.at = sub; } try { localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage.setItem(KEY, j); } catch (e) {} if (typeof NET !== 'undefined' && (NET.on || NET.moved)) netPush(); }
 function rnd(n) { S.seed = (S.seed * 1664525 + 1013904223) % 4294967296; return Math.floor(S.seed / 4294967296 * n); }
@@ -956,7 +959,8 @@ const MENU = { open: null, seen: {} }, FIT = { ctl: 0, key: '' };
 function menuCounts() { return { cards: S.cards.length + (S.q4 || 0), ship: S.parts.length * 100 + tasksDone() }; }
 function drawMenu() { const p = $('panels'); if (!p || !S) return; const mhere = S.mode === 'tally' || (S.mode === 'star' && !!S.sd) || (S.mode === 'chrono' && !!S.c) || (S.mode === 'xylo' && !!S.xy) || (S.mode === 'len' && !!S.ln), mb = $('m_mission'); if (MENU.open === 'mission' && !S.v && !mhere) MENU.open = null; if (MENU.open) p.dataset.open = MENU.open; else delete p.dataset.open; mb.hidden = !(S.v || mhere); { const lab = mhere || S.mode === 'planet' ? 'Mission' : 'Voltara mission'; if (mb.textContent !== lab) mb.textContent = lab; }      /* away from Voltara the button says whose mission it holds */
   const n = menuCounts(); document.querySelectorAll('#menu .mbtn').forEach(b => { const k = b.dataset.m, on = k === MENU.open; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (n[k] != null) { if (on || MENU.seen[k] == null) MENU.seen[k] = n[k]; b.classList.toggle('new', n[k] > MENU.seen[k]); } }); }
-function menuOpen(k) { MENU.open = k || null; document.body.classList.toggle('menuopen', !!MENU.open); drawMenu(); fitSoon(); if (MENU.open) { const el = document.querySelector(`#panels > [data-m="${MENU.open}"]`); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: 'nearest' }), 30); } }
+function menuOpen(k) { if (MENU.open === 'ship' && k !== 'ship' && S && S.tuned === 1) { S.tuned = 2; save(); setTimeout(drawStatus, 0); }      /* [124.17] the tuning note is seen once the ship panel closes */
+  MENU.open = k || null; document.body.classList.toggle('menuopen', !!MENU.open); drawMenu(); fitSoon(); if (MENU.open) { const el = document.querySelector(`#panels > [data-m="${MENU.open}"]`); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: 'nearest' }), 30); } }
 /* with the controls under the picture, the picture takes the room that is left, so the box and the word rows are never below the edge of the screen */
 const DESK = { on: false, col: false };
 /* [124.6] THE iPAD KEYBOARD NEVER CHANGES THE LAYOUT. [Marc, 3 December, in class: "I couldn't tap in my name in the box in landscape. Kept glitching."]
@@ -999,7 +1003,7 @@ function drawStatus() { setTimeout(drawMenu, 0); fitSoon();
   $('status').innerHTML = (S.mode === 'tally' && S.tally ? `<span class="chip${tFound() ? ' on' : ''}">Tally Station secrets ${tFound()} of 25</span>` : `<span class="chip${secCount() ? ' on' : ''}">Secrets ${secCount()} of ${TOTAL_SECRETS}</span>`) +      /* [v118] one secret count on Tally Station: its own 25 */
     `<span class="chip${S.parts.length ? ' on' : ''}">Parts ${S.parts.length} of 5</span><span class="chip${tasksDone() ? ' on' : ''}">Tasks ${tasksDone()} of 15</span>${S.v ? `<span class="chip on">Mission ${STEPS.filter(x => vDone(x[0])).length} of ${STEPS.length}</span>` : ''}<span class="chip${S.cards.length ? ' on' : ''}">Cards ${S.cards.length}</span><span class="chip on">Battles left ${batLeft()}</span>${S.market && S.market.log && S.market.log.length ? `<span class="chip on">Gems ${num(S.market.gems)}</span>` : ''}${S.q4 ? `<span class="chip on">Credits ${fmtQ(S.q4)}</span>` : ''}${S.c ? `<span class="chip${Object.keys(S.c.done).length ? ' on' : ''}">Chronosia ${Object.keys(CQ).filter(q => S.c.done[q]).length} of ${Object.keys(CQ).length}</span>` : ''}${S.xy ? `<span class="chip${xCount() ? ' on' : ''}">Xylophora ${xCount()} of 5</span>` : ''}${S.sd ? `<span class="chip${sCount() ? ' on' : ''}">Stardust ${sCount()} of 5</span>` : ''}${S.w && S.w.seen.length ? `<span class="chip${S.w.finds.length ? ' on' : ''}">Star seeds ${S.w.finds.length} of 20</span>` : ''}`;
   drawMission();
-  $('partsbox').innerHTML = `<p class="shipline">Your ship's name: <b>${S.ship ? esc(S.ship) : 'none yet'}</b> <button class="btn quiet" type="button" data-shipname="1">${S.ship ? 'Change the name' : 'Name my ship'}</button></p>${S.cadet ? '<p class="shipline">Your cadet: <b>the one you picked</b> <button class="btn quiet" type="button" data-cadetpick="1">Change my cadet</button></p>' : ''}<h3>Your ship: ${S.parts.length} of 5 parts fitted</h3><p class="note">Each part needs three tasks. Each task gives a card. ${REALON.on ? 'Purple tasks are done in real life, with your teacher.' : 'Every task is played here.'}</p>` +
+  $('partsbox').innerHTML = `<p class="shipline">Your ship's name: <b>${S.ship ? esc(S.ship) : 'none yet'}</b> <button class="btn quiet" type="button" data-shipname="1">${S.ship ? 'Change the name' : 'Name my ship'}</button></p>${S.cadet ? '<p class="shipline">Your cadet: <b>the one you picked</b> <button class="btn quiet" type="button" data-cadetpick="1">Change my cadet</button></p>' : ''}<h3>Your ship: ${S.parts.length} of 5 parts fitted</h3>${tuneMark(S).tuned === 1 ? '<p class="note tuned"><b>The station\'s engineers tuned every part for battle. Your parts\' new numbers are below.</b></p>' : ''}<p class="note">Each part needs three tasks. Each task gives a card. ${REALON.on ? 'Purple tasks are done in real life, with your teacher.' : 'Every task is played here.'}</p>` +
     (S.parts.length ? `<div class="vmsg"><b>Voltara's message so far</b>${VMSG.slice(0, S.parts.length).map(m => `<p class="note">${m}</p>`).join('')}${S.parts.length < 5 ? '<p class="note"><i>Fit more parts to hear more.</i></p>' : ''}</div>` : '') +
     homeHtml() + (S.slog && Object.keys(S.slog).length ? `<div class="slog"><b>Ship's log</b><ul>${TASKS.filter(t => S.slog[t[0]]).map(t => `<li>${esc(S.slog[t[0]])}</li>`).join('')}</ul></div>` : '') +
     PARTS.map(p => `<div class="const"><span class="cn">${p}${S.parts.includes(p) ? ' ✓' : ''}</span>${tasksOf(p).map(t => `<span class="star ${S.done[t[0]] ? 'lit' : 'off'}${isReal(t) ? ' real' : ''}"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></svg>${t[2]}</span>`).join('')}${pvLine(p)}</div>`).join('');
@@ -2149,18 +2153,40 @@ function nextBoard() {
    [124.16; Source: Marc, 6 December, "I agree to recommendations", after the Spy measures] Pulsar Phaser 3/15 to 9/10: at 3 HP one Spy (Probe Drone, 3) took the
    Weapons for the whole battle, and that child won about 1 battle in 4 (1 in 20 against a classmate with a stronger Spy). Now no single Spy can take a fitted Weapons
    of any colour (the strongest single-part Spy, Night Owl, does 7). The red Weapons loses its extra AP: it is simply weaker than green (19 against 20 in HP + AP),
-   like the Astrolabe Navigator. Its 2023 words stay for now (Marc decides later). */
+   like the Astrolabe Navigator.
+   [124.17; Source: Marc, 6 December, "Your proposals work. Make new lines. 2023 is not the gospel."] The part lines are new (proposals/GMQ_Ship_Part_Numbers_v1_2026-12-06.md,
+   Decision 3): each is true of its numbers against the other three of its kind, in Grade 3 words. The 2023 lines, kept here as history:
+   Neutron Reactor: "The most resilient core, though lacking in offensive capability."
+   Standard Reactor: "The workhorse of the bunch. Reliable, sturdy, and balanced."
+   Quantum Reactor: "Sacrifices durability for a significant boost in power output."
+   Stellar Reactor: "The dream draw. A rare jewel among Engine Cores."
+   Astrolabe Navigator: "Designed for complex navigational calculations."
+   Standard Navigator: "The stalwart option for the practical captain."
+   Celestial Cartographer: "Ideal for explorers venturing into dangerous territories."
+   Cosmic Navigator: "The best of both worlds."
+   Quantum Deflector: "Greater energy absorption, at the cost of slight durability."
+   Standard Shield: "A balanced shielding option. Simple and reliable."
+   Neutron Wall: "A heavy-duty option, for resilience."
+   Nova Shield: "The best in both durability and absorption."
+   Pulsar Phaser: "The best defense is a strong offense."
+   Standard Arsenal: "The balanced choice. Reliable and versatile."
+   Proton Launcher: "The perfect balance between firepower and durability."
+   Supernova Arsenal: "Exceptional firepower and excellent durability."
+   Proton Generator: "The top choice for durability over power output."
+   Standard Battery: "A reliable and balanced power source."
+   Quantum Dynamo: "Cutting-edge power output and durability."
+   Galaxy Battery: "Exceptional durability and high power output." */
 const PVER = {
-  'Engine Core': [['Neutron Reactor', 23, 0, 'The most resilient core, though lacking in offensive capability.'], ['Standard Reactor', 20, 5, 'The workhorse of the bunch. Reliable, sturdy, and balanced.'],
-    ['Quantum Reactor', 18, 10, 'Sacrifices durability for a significant boost in power output.'], ['Stellar Reactor', 40, 5, 'The dream draw. A rare jewel among Engine Cores.']],
-  'Navigation': [['Astrolabe Navigator', 5, 5, 'Designed for complex navigational calculations.'], ['Standard Navigator', 15, 5, 'The stalwart option for the practical captain.'],
-    ['Celestial Cartographer', 25, 0, 'Ideal for explorers venturing into dangerous territories.'], ['Cosmic Navigator', 20, 10, 'The best of both worlds.']],
-  'Shield': [['Quantum Deflector', 25, 5, 'Greater energy absorption, at the cost of slight durability.'], ['Standard Shield', 30, 5, 'A balanced shielding option. Simple and reliable.'],
-    ['Neutron Wall', 40, 5, 'A heavy-duty option, for resilience.'], ['Nova Shield', 50, 10, 'The best in both durability and absorption.']],
-  'Weapons': [['Pulsar Phaser', 9, 10, 'The best defense is a strong offense.'], ['Standard Arsenal', 10, 10, 'The balanced choice. Reliable and versatile.'],
-    ['Proton Launcher', 15, 10, 'The perfect balance between firepower and durability.'], ['Supernova Arsenal', 15, 20, 'Exceptional firepower and excellent durability.']],
-  'Power': [['Proton Generator', 28, 0, 'The top choice for durability over power output.'], ['Standard Battery', 25, 5, 'A reliable and balanced power source.'],
-    ['Quantum Dynamo', 30, 10, 'Cutting-edge power output and durability.'], ['Galaxy Battery', 40, 10, 'Exceptional durability and high power output.']] };
+  'Engine Core': [['Neutron Reactor', 23, 0, 'Tough, but it adds no attack.'], ['Standard Reactor', 20, 5, 'Steady and strong. A good engine for any ship.'],
+    ['Quantum Reactor', 18, 10, 'Not as tough, but it adds more attack.'], ['Stellar Reactor', 40, 5, 'A rare find! The toughest engine of all.']],
+  'Navigation': [['Astrolabe Navigator', 5, 5, 'An old, small map-reader. It breaks easily.'], ['Standard Navigator', 15, 5, 'A good, steady guide for any trip.'],
+    ['Celestial Cartographer', 25, 0, 'The toughest navigator, but it adds no attack.'], ['Cosmic Navigator', 20, 10, 'Tough, and it adds the most attack.']],
+  'Shield': [['Quantum Deflector', 25, 5, 'A thin shield. It breaks more easily.'], ['Standard Shield', 30, 5, 'A good, simple shield you can trust.'],
+    ['Neutron Wall', 40, 5, 'A thick, heavy wall. Hard to break.'], ['Nova Shield', 50, 10, 'The strongest shield, with extra attack too.']],
+  'Weapons': [['Pulsar Phaser', 9, 10, 'Hits as hard as the Standard Arsenal, but breaks a bit sooner.'], ['Standard Arsenal', 10, 10, 'A good, steady weapon.'],
+    ['Proton Launcher', 15, 10, 'Hits as hard as the Standard Arsenal, and it is tougher.'], ['Supernova Arsenal', 15, 20, 'A rare find! It hits twice as hard as the Standard Arsenal.']],
+  'Power': [['Proton Generator', 28, 0, 'Tougher than the Standard Battery, but it adds no attack.'], ['Standard Battery', 25, 5, 'A good battery that keeps your ship going.'],
+    ['Quantum Dynamo', 30, 10, 'Tougher than the Standard Battery, with extra attack.'], ['Galaxy Battery', 40, 10, 'A rare find! The toughest battery, with extra attack.']] };
 const PTIER = [['red', '#ff5a4d', 20, 'Below the middle'], ['green', '#3fd06a', 50, 'The middle'], ['light blue', '#7fd3ff', 20, 'Above the middle'], ['gold', '#ffd25e', 10, 'The lucky draw']];
 /* THE BAG OF 10. [Source: Marc, 2026-11-20: gold 1, light blue 2, red 2, green 5, out of 10.] [Source: Marc, 2026-11-21: "if they get the worst one,
    I don't want them to constantly get the worse one"; "every kid [should] at least have one lucky draw if they do enter all of them. But no child could have
@@ -2225,7 +2251,7 @@ function pvShow(p, i, how) { const st = document.querySelector('.stage'); let fx
     `<div id="pvbig" style="position:absolute;left:0;right:0;top:8%;text-align:center;font:700 ${Math.max(30, W * .085)}px 'Chakra Petch',sans-serif;color:#ffd25e;text-shadow:0 0 18px #ff9db0,0 0 34px #ffd25e;opacity:0;pointer-events:none">LUCKY DRAW!</div>
     <div id="pvcard" style="position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:min(92%,460px);background:#0b1322;border:3px solid ${T[1]};border-radius:16px;padding:12px 14px;color:#e8eef8;display:none;gap:12px;align-items:center">
       <span>${pvArt(p, i, 84)}</span><span style="flex:1;min-width:0"><span style="font:700 .78rem 'Chakra Petch',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${T[1]}">Your new ${p} · ${T[3]}</span><br><b style="font:700 1.25rem 'Chakra Petch',sans-serif">${V[0]}</b><br><span style="font-size:.95rem;color:#c8d4e6">${V[3]}</span>
-      <br><span style="display:inline-block;margin-top:4px;font-weight:700">Health points (HP): ${V[1]} &nbsp; Attack points (AP): ${V[2]}</span></span><button class="btn" type="button" id="pvok" style="align-self:flex-end">Fit it</button></div>`;
+      <br><span style="display:inline-block;margin-top:4px;font-weight:700">Health points (HP): ${V[1]}<br>Attack points (AP): ${V[2]}</span></span><button class="btn" type="button" id="pvok" style="align-self:flex-end">Fit it</button></div>`;
   const cards = [...fx.querySelectorAll('.pvc')], sp = $('pvsp').getContext('2d'), parts = [], t0 = performance.now(), spin = calm || how === 'safe' ? 0 : 2400, cx = W / 2 - cw / 2, cy = H * .42 - ch / 2;
   const burst = (n, gold) => { for (let k = 0; k < n; k++) { const a = Math.random() * 6.283, v = 2 + Math.random() * 6; parts.push({ x: W / 2, y: H * .45, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, life: 1, hue: gold ? Math.random() * 360 : null }); } };
   let flipped = false, shown = false, last = 0;

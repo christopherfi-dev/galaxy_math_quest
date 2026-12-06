@@ -1683,3 +1683,21 @@ These are Marc's words, tidied. They are not on the form above.
 - **How Trap Net's hit meets a shield (6 December, for Marc):** the hit Trap Net fires back is treated like a plain attack, never like a higher attack card, so it never slips through a shield by the kind rule. Example: the enemy plays Twin Tens (30 + 20 = 50), and you answer with Trap Net, so 50 flies back. If their starting Main Shield has 40, it breaks and soaks up all 50. If their shield is 20 from a card, it stops 20 and the other 30 hits their parts. (The job-6 measure used this same rule.) `battle_engine_test.js` checks both cases.
 - **Pictures (6 December):** Trap Net and Shadow Cloak now have pictures of their own (a field `art` in the card list; they stay dodge cards for every rule): two small drones holding a net of light, with the enemy's bolt sent back out; and a ship flying into a dark cloud, only a faint outline left. Drawn in the shared card drawing (the battle page, the cards page, the game).
 - **A fault found and fixed (6 December):** the game keeps its own copy of the cards piece, which deals the station's 15 cards. In 124.17 (8858d9a) that copy did not have the starter pack's `leave_out`, so the station would have dealt a different pack from the battle for most children (483 of 500 seeds). Now the copy is the cards page's, and `battle_cards_set_check.py` fails if they ever differ again. The station and the battle now deal the same pack for every seed tried (0 of 500 differ).
+
+### 6 December — job 8: new part lines and the tuning note (124.17, the battles-end builder)
+
+- **Marc's words (through the main thread):** "Your proposals work. Make new lines. 2023 is not the gospel."
+- **Built:** the 20 station part lines are the new ones (`proposals/GMQ_Ship_Part_Numbers_v1_2026-12-06.md`, Decision 3), word for word. The builder checked each claim against the numbers ("toughest", "most attack", "twice as hard", "as hard as": all true). The 2023 lines stay as history in the PVER comment.
+- **"My ship", once:** "The station's engineers tuned every part for battle. Your parts' new numbers are below." Only a child who had chosen a part before this version sees it, until the ship panel closes. A child who chooses a first part afterwards never sees it.
+- **The reveal card** now puts Health points and Attack points on two lines (before, "9 Attack" wrapped together).
+- **Found, for Marc (not changed):**
+  - All 20 battle part cards (EC-1 … PM-4) have the same names as the 20 station parts, but 14 have other numbers and other words. For example: the Pulsar Phaser card is 5 HP / 15 AP, "All attack and very little armour."; the station's Pulsar Phaser is 9 / 10.
+  - Their colours follow another rule too: the card kinds Standard, Guardian, Striker, Lucky against the station's red, green, light blue, gold. The Neutron Reactor card is a blue Guardian; the station's Neutron Reactor is red.
+  - A child may meet both. The 2023 lines appear nowhere else (only in the game; `docs/lookdemo/worlds` holds an old copy of the game).
+- **Upgrades (measure only):** an upgrade card makes a part Level 2 for every battle: +4 HP and +3 AP. Children get upgrades from the worlds, not from planet cards: today only Operation Stardust gives one (U-EC). So after +10, +20 or +40 planet cards a child owns 0 upgrades from cards, and 1 if they finished Stardust. The plan is one per world, so at most 5. Two finished ships, 1,000 battles a row, where seat 0 owns:
+
+| Seat 0 owns | Upgrade +3 AP (today) | Upgrade +5 AP |
+|---|---|---|
+| no upgrade | 46.2 / 46.3 / 7.5 | (the same) |
+| U-EC only | 56.3 / 36.9 / 6.8 | 61.7 / 31.7 / 6.6 |
+| all five | 86.9 / 9.0 / 4.1 (12.0 rounds) | 95.7 / 2.9 / 1.4 (10.9 rounds) |
