@@ -20,6 +20,23 @@
 - **Never decide for Marc.** Lay out options with your pick, marked [Proposal].
 - **Keep your own context small.** Search big files; don't read them whole. Run long tests in the background.
 
+## 2a. Where things stand now (6 December, evening). Read this before section 2.
+
+| What | Version | Notes |
+|---|---|---|
+| **Class link** (`docs/index.html`) | **124.7**, with the `gmq-api` meta | Unchanged since 3 December. It moves to 124.20 only on Marc's words "The server is done. Move the class link to 124.20." |
+| **Preview** (`docs/next/index.html`) | **124.16** | Published 6 December on Marc's word (02e082c). Pages branch `claude/trusting-edison-vl78nc` at a57b757 (the old steps page says WAIT). |
+| **Marc's server** | server **0.4.2** | Marc has **not** updated (6 December: "do all this other stuff first"). **One update for everything**, when all is ready. |
+| **Work branch** (`claude/charming-darwin-bm6rjs`) | **124.20**, server 0.4.4, cards v1.4 | Everything for the one update: balance, four part levels (124.16), turn cards and new part lines (124.17), seeing each other in space and in places with the battle from space (124.18), the music (124.19), the crowd fix. Zip at 8b38d0d, sha256 c87f0531...e16c9. 72 of 74 checks pass (`server_zip_test` only at its class-link step). |
+
+**Waiting on Marc (only these two):**
+1. The upgrade cards: +5 AP (the battles-end builder makes cards v1.5, about 3 to 4 hours, then a new zip) or keep +3.
+2. "Yes, put 124.20 on the preview." Then, in one fast-forward push to the Pages branch: `docs/next` = the game, the test pages (`docs/battle`, `docs/cards`, `docs/rooms`) and the new steps.
+
+**Then:** write the final steps from the draft in the scratchpad (`steps_draft/Server_Update_Steps_124.20.md` and `make_steps.py`: `python3 make_steps.py REPO COMMIT SHA CARDS DATE` writes the md, txt and html into `docs/teacher`); the COMMIT is the one holding the final zip. Check the page as pictures. After Marc's server word: `docs/index.html` = the game plus line 3 (the `gmq-api` meta) from the current `docs/index.html`, verified as a one-line diff; push; check live; tell Marc. If the scratchpad is gone, the draft's content is described at the end of `INFO_FROM_MARC.md` (6 December, evening), and the 124.16 steps (`docs/teacher/Server_Update_Steps_124.16.md`) are the template.
+
+**Threads holding:** the seeing-each-other builder (`session_0175gYCUUFmv6pUqJdsVT7WW`, branch `claude/shared-traces-2026-12-06`, merged up to 497616d); the battles-end builder (`session_0175gYCTN8e5dUbQQ9yVfYKg`, branch `claude/battles-end-2026-12-05`, ready for cards v1.5).
+
 ## 2. Where things stand (3 December)
 
 | What | Version | Notes |
