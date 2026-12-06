@@ -3135,7 +3135,7 @@ const ghostPos = g => { const k = .5 + .5 * Math.sin(tNow * .12 + g.p), A = GAL[
    2 seconds while the page is showing, the iPad says where it is (action 'near': a galaxy, a flight, or a place, and busy) and gets back the classmates seen in
    the last 10 seconds: a hidden id, the name (the server's own records), the ship's name, five part colours, where, busy. Nothing a child types is sent.
    With no server (the preview), or the switch off: no calls at all, and the two pretend ships fly as before. */
-const NEAR = { on: false, live: false, mates: [], tm: 0, calling: false, sent: false, sel: '', show: {}, lay: {}, drawn: [] };
+const NEAR = { on: false, live: false, mates: [], tm: 0, calling: false, sent: false, sel: '', show: {}, lay: {}, drawn: [], r: null, ask: '', note: '', busy: false };
 const NEARPLACE = { station: 'on the KIS Station', planet: 'on Planet Voltara', world: 'on a small world', chrono: 'on Planet Chronosia', xylo: 'on Planet Xylophora', len: 'on Planet Brindaro', tally: 'on Tally Station', star: 'on the mission ship', trade: 'at the trade market' };
 const NEARGAL = { station: 'station', planet: 'numerix', world: 'numerix', trade: 'numerix', chrono: 'metrica', xylo: 'metrica', len: 'metrica', tally: 'databa', star: 'databa' };
 const NEARTIER = ['#ff5a4d', '#3fd06a', '#7fd3ff', '#ffd25e'];      /* the part colours: red, green, light blue, gold (PTIER) */
@@ -3145,11 +3145,11 @@ function nearWhere() {
     if (widget && (widget.kind === 'market' || widget.kind === 'trade')) return { where: 'place', g: 'numerix', place: 'trade', busy: true };
     if (SP.to && SP.from && GAL[SP.from] && SP.from !== SP.to) { const A = GAL[SP.from], B = GAL[SP.to], tot = Math.hypot(B.x - A.x, B.y - A.y) || 1, left = Math.hypot(B.x - SP.x, B.y - SP.y); return { where: 'fly', from: SP.from, to: SP.to, part: Math.round(Math.max(0, Math.min(1, 1 - left / tot)) * 1000) / 1000, busy: true }; }
     const g = SP.to || S.at; if (!g || !GAL[g]) return null;
-    return { where: 'galaxy', g, busy: !!(widget || SP.to) }; }
+    return { where: 'galaxy', g, busy: !!((widget && widget.kind !== 'nearask') || SP.to) }; }      /* asking for a battle is not a task */
   const place = NEARPLACE[S.mode] && S.mode !== 'trade' ? S.mode : null; if (!place) return null;
   return { where: 'place', g: S.at && GAL[S.at] ? S.at : NEARGAL[place], place, busy: true }; }
 function nearSoon(ms) { clearTimeout(NEAR.tm); NEAR.tm = setTimeout(nearTick, ms == null ? 2000 : ms); }
-function nearOff() { clearTimeout(NEAR.tm); NEAR.live = false; NEAR.mates = []; NEAR.sel = ''; NEAR.drawn = []; }
+function nearOff() { clearTimeout(NEAR.tm); NEAR.live = false; NEAR.mates = []; NEAR.sel = ''; NEAR.drawn = []; NEAR.r = null; NEAR.ask = ''; if (widget && widget.kind === 'nearask') closeToy(); }
 function nearSet(on) { const was = NEAR.on; NEAR.on = !!on; if (!NEAR.on) { if (NEAR.sent) { NEAR.sent = false; } nearOff(); } else if (!was) nearSoon(300); }
 async function nearTick() { clearTimeout(NEAR.tm);
   if (!NET.on || !NEAR.on) return nearOff();      /* no calls: netAdopt and the save answers start it again */
@@ -3159,7 +3159,7 @@ async function nearTick() { clearTimeout(NEAR.tm);
   if (NEAR.calling) return nearSoon(); NEAR.calling = true; let r = null;
   try { r = await netCall(Object.assign({ action: 'near' }, w)); } finally { NEAR.calling = false; }
   if (r && r.ok && r.on === false) return nearSet(false);
-  if (r && r.ok) { NEAR.sent = true; nearTake(r.mates || []); }
+  if (r && r.ok) { NEAR.sent = true; nearTake(r.mates || []); nearAnswer(r); }
   nearSoon(r && r.ok && r.every ? r.every * 1000 : 4000); }
 function nearTake(list) { const now = tNow, keep = {};
   NEAR.mates = list.filter(m => m && m.id && GAL[m.g || m.to]).map(m => { keep[m.id] = 1; const o = Object.assign({}, m, { got: now }), sh = NEAR.show[m.id];
@@ -3185,7 +3185,7 @@ function nearMapAvoid(R) { const avoid = [], rects = nearTitle();
   if (S.pullZone) avoid.push([GAL.databa.x * vw + R * 1.55, GAL.databa.y * vh + R * .35, R * .55]);
   rects.push([(GAL.station.x + GAL.patternox.x) / 2 * vw - 12, (GAL.station.y + GAL.patternox.y) / 2 * vh - 12, (GAL.station.x + GAL.patternox.x) / 2 * vw + 12, (GAL.station.y + GAL.patternox.y) / 2 * vh + 12]);      /* the red cross on the broken way to Patternox */
   return [avoid, rects]; }
-function nearZoomAvoid() { const m = Math.min(vw, vh); return [[[vw * .56, vh * .5, m * .36], [vw * .2, vh * .26, m * .12], [vw * .17, vh * .76, m * .16]], nearTitle().concat([nearPillBox('Trade beacon (silent)', vw * .2, vh * .26 + m * .0625), nearPillBox('Planet Voltara', vw * .56, vh * .5 + m * .41, true), nearPillBox('Tap the planet, or type: land', vw * .56, vh * .5 + m * .41 + 32)])]; }
+function nearZoomAvoid() { const m = Math.min(vw, vh); return [[[vw * .56, vh * .5, m * .36], [vw * .2, vh * .26, m * .12], [vw * .17, vh * .76, m * .16], [vw * .17 + m * .2, vh * .76 - m * .1, 34]], nearTitle().concat([nearPillBox('Trade beacon (silent)', vw * .2, vh * .26 + m * .0625), nearPillBox('Planet Voltara', vw * .56, vh * .5 + m * .41, true), nearPillBox('Tap the planet, or type: land', vw * .56, vh * .5 + m * .41 + 32)])]; }
 /* one classmate's ship: the same rocket as everyone's, a little smaller, with its five part colours under it */
 function nearShip(m, x, y, ang, s, fly) { const dim = m.where === 'place'; cx.globalAlpha = dim ? .42 : 1;
   if (m.id === NEAR.sel) { cx.strokeStyle = '#f5c242'; cx.lineWidth = 3; circ(x, y, s * .95); cx.stroke(); }
@@ -3212,8 +3212,11 @@ function nearLabels(list, rects) { const placed = rects.slice(), body = o => [o.
 function nearDraw(R, dt) { NEAR.drawn = [];
   if (!NEAR.live) { for (const gh of GHOSTS) { const [gx, gy, dir] = ghostPos(gh); rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' }); cx.font = `700 ${Math.max(11, vw * .015)}px "Chakra Petch", sans-serif`; cx.fillStyle = '#c4cfdf'; cx.textAlign = 'center'; cx.fillText(gh.n, gx * vw, gy * vh - R * .3); } return; }
   const s = Math.max(22, R * .42), [avoid, rects] = nearMapAvoid(R), labs = [], byG = {};
-  NEAR.mates.forEach(m => { if (m.where !== 'fly') (byG[m.g] = byG[m.g] || []).push(m); });
-  Object.keys(byG).forEach(g => { const ms = byG[g], key = `${vw}x${vh}:${g}:${ms.map(m => m.id).join(',')}:${S.at}:${Math.round(SP.x * 100)}:${Math.round(SP.y * 100)}:${!!S.pullZone}`;
+  const along = widget && widget.kind === 'nearask' && SP.zoom < .6 ? NEAR.mates.find(m => m.id === NEAR.ask && m.where === 'galaxy' && m.g === S.at) : null;
+  if (along) { const ox = SP.x * vw, dir = ox + R * 1.1 < vw - 30 ? 1 : -1; along.ax = ox + dir * R * 1.05; along.ay = SP.y * vh - R * .1; avoid.push([along.ax, along.ay, 40]); }      /* it comes alongside */
+  NEAR.mates.forEach(m => { if (m.where !== 'fly' && m !== along) (byG[m.g] = byG[m.g] || []).push(m); });
+  if (along) { nearShip(along, along.ax, along.ay, -Math.PI / 2, s, false); labs.push({ m: along, x: along.ax, y: along.ay, s }); }
+  Object.keys(byG).forEach(g => { const ms = byG[g], key = `${vw}x${vh}:${g}:${ms.map(m => m.id).join(',')}:${S.at}:${Math.round(SP.x * 100)}:${Math.round(SP.y * 100)}:${!!S.pullZone}:${along ? along.id : ''}`;
     if (!NEAR.lay[g] || NEAR.lay[g].key !== key) { const av = avoid.map(a => a[3] === g ? [a[0], a[1], g === 'station' ? R * .75 : R * .35] : a), X0 = GAL[g].x * vw, Y0 = GAL[g].y * vh;
       /* few ships: wide apart, so each has room for its name; a crowd: closer, 46 px at least */
       let at = null; for (const gp of [100, 76]) { const t = nearSpots(X0, Y0, ms.length, av, rects, s, gp, R * 2.4, true); if (t.length >= ms.length) { at = t; break; } }
@@ -3233,9 +3236,11 @@ function nearDraw(R, dt) { NEAR.drawn = [];
   nearLabels(labs, rects.concat(avoid.filter(a => a[3]).map(a => { const c = a[3] === 'station' ? R * .6 : R * .3; return [a[0] - c, a[1] - c, a[0] + c, a[1] + c]; }))); }      /* a name may lie over a galaxy's glow, never its centre or a name */
 /* the close view of Galaxy Numerix (Voltara and the trade beacon): the ships parked there, around the child's own */
 function nearDrawZoom() { if (!NEAR.live) return; NEAR.drawn = [];      /* the map's ships are under the close view now: only these can be tapped */
-  const ms = NEAR.mates.filter(m => m.where !== 'fly' && m.g === 'numerix'); if (!ms.length) return; const mm = Math.min(vw, vh), s = Math.max(22, mm * .135 * .42), [avoid, rects] = nearZoomAvoid(), key = `${vw}x${vh}:z:${ms.map(m => m.id).join(',')}`;
+  const along = widget && widget.kind === 'nearask' ? NEAR.mates.find(m => m.id === NEAR.ask && m.where === 'galaxy' && m.g === 'numerix') : null;
+  const ms = NEAR.mates.filter(m => m.where !== 'fly' && m.g === 'numerix' && m !== along); if (!ms.length && !along) return; const mm = Math.min(vw, vh), s = Math.max(22, mm * .135 * .42), [avoid, rects] = nearZoomAvoid(), key = `${vw}x${vh}:z:${ms.map(m => m.id).join(',')}`;
   if (!NEAR.lay.zoom || NEAR.lay.zoom.key !== key) { let at = null; for (const gp of [100, 76]) { const t = nearSpots(vw * .17, vh * .76, ms.length, avoid, rects, s, gp, 0, true); if (t.length >= ms.length) { at = t; break; } } NEAR.lay.zoom = { key, at: at || nearSpots(vw * .17, vh * .76, ms.length, avoid, rects, s) }; }
-  const labs = []; ms.forEach((m, i) => { const p = NEAR.lay.zoom.at[i]; if (!p) return; nearShip(m, p[0], p[1], -.5, s, false); labs.push({ m, x: p[0], y: p[1], s }); }); nearLabels(labs, rects.concat(avoid.map(a => [a[0] - a[2] * .8, a[1] - a[2] * .8, a[0] + a[2] * .8, a[1] + a[2] * .8]))); }
+  const labs = []; ms.forEach((m, i) => { const p = NEAR.lay.zoom.at[i]; if (!p) return; nearShip(m, p[0], p[1], -.5, s, false); labs.push({ m, x: p[0], y: p[1], s }); });
+  if (along) { const x = vw * .17 + mm * .2, y = vh * .76 - mm * .1; nearShip(along, x, y, -.5, s, false); labs.push({ m: along, x, y, s }); }      /* it comes alongside */ nearLabels(labs, rects.concat(avoid.map(a => [a[0] - a[2] * .8, a[1] - a[2] * .8, a[0] + a[2] * .8, a[1] + a[2] * .8]))); }
 function nearHit(px, py) { let best = null, bd = 26; NEAR.drawn.forEach(o => { const d = Math.hypot(px - o.x, py - o.y); if (d < bd) { bd = d; best = o; } }); return !best ? null : best.chip ? best : NEAR.mates.find(m => m.id === best.id) || null; }
 /* the words: Grade 3, the server's names only */
 function nearAbout(m) { const whose = m.cadet ? `${m.cadet}'s ship` : 'a classmate\'s ship', head = m.ship ? `The ${m.ship}, ${whose}.` : `${whose[0].toUpperCase() + whose.slice(1)}.`, who = m.cadet || 'Its cadet';
@@ -3243,7 +3248,7 @@ function nearAbout(m) { const whose = m.cadet ? `${m.cadet}'s ship` : 'a classma
   if (m.where === 'place') return `${head} It is parked by ${GAL[m.g].name}. ${who} is ${NEARPLACE[m.place] || 'inside'} now.`;
   if (m.g !== S.at || SP.to) return `${head} It is at ${GAL[m.g].name}. Fly there to meet it.`;
   if (m.busy) return `${head} It is right here, but ${m.cadet || 'its cadet'} is busy now.`;
-  return `${head} It is right here, beside your ship. Battles with other cadets come later. A practice battle waits in the station's Launch Bay.`; }
+  return `${head} It is right here, beside your ship.`; }
 function nearLookAt(prep, m) { const n = m.ship ? `the ${m.ship}` : m.cadet ? `${m.cadet}'s ship` : 'that ship', N = n[0].toUpperCase() + n.slice(1);
   if (prep === 'under') return `You look under ${n}. There is nothing under it but stars, far away.`;
   if (prep === 'behind') return m.where === 'fly' ? `Behind ${n}, its engine leaves a trail of sparks.` : `Behind ${n}, its engine is cool and quiet.`;
@@ -3259,6 +3264,43 @@ function nearTyped(tk) { if (!NEAR.live) return null; const words = m => ((m.cad
     if (prep === 'under') return 'You look under the ships. There is nothing but stars, far away.';
     return nearSum() + (NEAR.mates.length ? ' Tap a ship to see whose it is.' : ''); }
   return null; }
+/* [124.18] THE BATTLE FROM SPACE [Source: Marc, 6 December: "Meet in space. I agree. The card battle game. Always. It's the motivation to do more quests. Get more cards.
+   Get stronger."] Tap a classmate's ship at my galaxy (both on the map, not flying, not in a task): it comes alongside, and the desk asks "Battle Cadet Orbit?" with
+   the kinds the battle room offers (friendly: each own ship and own cards, as today). The classmate's desk asks them; a yes opens today's live battle; both come
+   back to space at the same galaxy. A "No thanks" stops the same ask for 5 minutes (the server says so). The battle room in the Launch Bay stays. */
+const nearCanAsk = m => !!(m && NEAR.live && S.mode === 'space' && !SP.to && S.at && m.where === 'galaxy' && m.g === S.at && !m.busy && (!widget || widget.kind === 'nearask'));
+const nearWho2 = m => m.cadet || (m.ship ? `the ${m.ship}` : 'your classmate');
+function nearAsk(m) { NEAR.ask = m.id; NEAR.note = ''; nearPanel(); }
+function nearAnswer(r) { NEAR.r = r;
+  if (r.battle && r.battle.id && !LIVE.gone[r.battle.id] && S.mode === 'space' && typeof GMQBattleOwn !== 'undefined' && !GMQBattleOwn.isOpen() && (!widget || widget.kind === 'nearask')) { NEAR.ask = ''; NEAR.waiting = false; return liveOpen(r.battle.id); }
+  if (NEAR.waiting && !r.sent && r.answer) { NEAR.waiting = false; NEAR.note = r.answer; }
+  if (S.mode === 'space' && (r.invites || []).length && (!widget || widget.kind === 'nearask')) return nearPanel();
+  if (widget && widget.kind === 'nearask') nearPanel(); }
+function nearPanel() { const r = NEAR.r || {}, inv = (r.invites || [])[0], sent = r.sent, me = r.me || {}, left = +r.left || 0, m = NEAR.mates.find(q => q.id === NEAR.ask);
+  if (!inv && !sent && !m && !NEAR.note) { if (widget && widget.kind === 'nearask') { closeToy(); widget = null; } return; }
+  const key = JSON.stringify([inv && inv.id, inv && inv.ends_in, sent && sent.id, sent && sent.ends_in, m && [m.id, m.busy, m.g, m.where], NEAR.note, r.live, left, me.own]); if (widget && widget.kind === 'nearask' && NEAR.pkey === key) return; NEAR.pkey = key;
+  widget = { kind: 'nearask' }; let h = `<p class="eyebrow">Space · ${esc(GAL[S.at] ? GAL[S.at].name : 'Deep Space')}</p>`;
+  const kinds = mm => { const fr = !!(me.own || mm.own); return (fr ? `<div class="field livekinds"><button class="btn" type="button" id="nearfr">Friendly battle</button><span class="note">${liveFlies(!!me.own, !!mm.own, esc(nearWho2(mm)))}</span></div>` : '')
+    + `<div class="field livekinds"><button class="btn${fr ? ' quiet' : ''}" type="button" id="nearpr">Practice battle</button><span class="note">${LIVEKIND.practice}</span></div>` + (fr ? '' : `<p class="note">${liveNoFriendly(me, mm)}</p>`); };
+  if (r.live === false) h += `<h3>Battles in space</h3><p class="q">Live battles are off today. Your Commander can turn them on.</p><div class="field"><button class="btn quiet" type="button" id="nearnot">Close</button></div>`;
+  else if (inv) { const f = inv.from; NEAR.ask = f.id;
+    h += `<h3>${esc(f.cadet)}'s ship comes alongside.</h3><p><b>${liveWho(f)} asks you for a ${inv.kind} battle.</b> <span class="note">(${inv.ends_in} seconds)</span></p><p class="note">${inv.kind === 'friendly' ? liveFlies(!!me.own, !!f.own, esc(f.cadet)) : LIVEKIND.practice}</p>`
+      + `<p class="note">${left > 0 ? batWords(left).replace('practice battle', 'battle') : 'You have no battles left.'}</p><div class="field"><button class="btn" type="button" id="nearyes">Yes, battle!</button><button class="btn quiet" type="button" id="nearno">No thanks</button></div>`; }
+  else if (sent) { NEAR.ask = sent.to.id; h += `<h3>You wait beside ${esc(sent.to.cadet)}'s ship.</h3><p>You asked ${liveWho(sent.to)} for a ${sent.kind} battle. Waiting for an answer… <span class="note">(${sent.ends_in} seconds)</span></p><div class="field"><button class="btn quiet" type="button" id="nearback">Take it back</button></div>`; }
+  else if (m && nearCanAsk(m)) { h += `<h3>Battle ${esc(nearWho2(m))}?</h3><p class="q">${m.ship ? `The ${esc(m.ship)} is right beside your ship.` : 'Their ship is right beside yours.'} ${left > 0 ? batWords(left).replace('practice battle', 'battle') : 'You have no battles left.'}</p>`
+      + (left > 0 ? kinds(m) : (r.next ? `<p class="note">${esc(r.next)}</p>` : '')) + `<div class="field"><button class="btn quiet" type="button" id="nearnot">Not now</button></div>`; }
+  else { h += `<h3>${m ? esc(nearWho2(m)) : 'Your classmate'}</h3><p class="q">${m ? esc(nearAbout(m)) : ''}</p><div class="field"><button class="btn quiet" type="button" id="nearnot">Close</button></div>`; }
+  toy(h + `<div class="msg" id="msg" role="status">${esc(NEAR.note)}</div>`);
+  const go = (id, body, then) => { const b = $(id); if (!b) return; b.onclick = async () => { if (NEAR.busy) return; NEAR.busy = true; b.disabled = true; const a = await netCall(body); NEAR.busy = false;
+    if (!a || !a.ok) { NEAR.note = a ? a.error || 'That did not work.' : 'The server did not answer. Try again.'; NEAR.pkey = ''; return nearPanel(); } then(a); }; };
+  const done = t => { NEAR.ask = ''; NEAR.note = ''; NEAR.pkey = ''; closeToy(); widget = null; if (t) say(t); };
+  const ask = kind => ({ action: 'invite', to: NEAR.ask, kind, from: 'space', ship: typeof GMQBattleOwn !== 'undefined' ? GMQBattleOwn.prefs() : null });
+  go('nearfr', ask('friendly'), () => { NEAR.waiting = true; NEAR.note = ''; nearSoon(200); });
+  go('nearpr', ask('practice'), () => { NEAR.waiting = true; NEAR.note = ''; nearSoon(200); });
+  go('nearback', { action: 'invite_cancel', id: sent && sent.id }, () => { NEAR.waiting = false; done('You take back your ask.'); nearSoon(200); });
+  go('nearno', { action: 'invite_answer', id: inv && inv.id, yes: false }, () => { done('You said no thanks.'); nearSoon(200); });
+  go('nearyes', { action: 'invite_answer', id: inv && inv.id, yes: true, ship: typeof GMQBattleOwn !== 'undefined' ? GMQBattleOwn.prefs() : null }, a => { NEAR.ask = ''; NEAR.pkey = ''; closeToy(); widget = null; if (a.battle && a.battle.id) liveOpen(a.battle.id); else nearSoon(200); });
+  if ($('nearnot')) $('nearnot').onclick = () => done(''); }
 function nearSum() { const n = NEAR.mates.length; if (!n) return 'No classmates\' ships are out now.';
   const here = NEAR.mates.filter(m => m.where !== 'fly' && m.g === S.at && !SP.to).length, fly = NEAR.mates.filter(m => m.where === 'fly').length;
   return `${n === 1 ? 'One classmate\'s ship is' : `${n} classmates' ships are`} out in space.` + (here ? ` ${here === 1 ? 'One is' : `${here} are`} here, by your galaxy.` : '') + (fly ? ` ${fly === 1 ? 'One is' : `${fly} are`} flying.` : ''); }
@@ -3960,7 +4002,8 @@ function actSpace(text, out) {
   { const nt = nearTyped(tk); if (nt) return out(nt); }      /* [124.18] "look at nova", "look under the ships" */
   if (id) return flyTo(id, out);
   if (tk[0] === 'look') return out(NEAR.live ? `Space. Five galaxies glow around the station. ${nearSum()}` : 'Space. Five galaxies glow around the station. Other cadets fly past.');
-  if (tk.some(t => ['battle', 'fight', 'attack', 'cadet', 'shoot'].includes(t))) return out("Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");      /* [v105] */
+  if (tk.some(t => ['battle', 'fight', 'attack', 'cadet', 'shoot'].includes(t))) { if (NEAR.live) { NEAR.sel = ''; const m = nearTyped(tk.concat('look')) && NEAR.mates.find(q => q.id === NEAR.sel); if (m && nearCanAsk(m)) { nearAsk(m); return out(nearAbout(m)); } if (m) return out(nearAbout(m)); return out(NEAR.mates.some(nearCanAsk) ? 'Tap a classmate\'s ship by your galaxy to ask for a battle.' : 'To battle a classmate here, fly to a galaxy where a classmate\'s ship is parked. Then tap it.'); }
+    return out("Battles with other cadets come later. A practice battle waits in the station's Launch Bay."); }      /* [v105] [124.18: with classmates' ships, a battle starts in space] */
   out('Tap a galaxy. Or type: fly to numerix.');
 }
 function tapSpace(e) {
@@ -3970,7 +4013,7 @@ function tapSpace(e) {
   if (widget && widget.kind === 'haz') return;
   if (S.at === 'numerix' && SP.zoom > .6 && Math.hypot((x - .2) * vw, (y - .26) * vh) < Math.min(vw, vh) * .1) return say(tradeTry());
   if (S.at === 'numerix' && SP.zoom > .6 && Math.hypot((x - .56) * vw, (y - .5) * vh) < Math.min(vw, vh) * .34) return landSay('You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around.', say);
-  { const nm = nearHit(x * vw, y * vh); if (nm && nm.chip) { beep(520, .04); return say(nearChipWords(nm)); } if (nm) { NEAR.sel = nm.id; beep(520, .04); return say(nearAbout(nm)); } }      /* [124.18] a classmate's ship */
+  { const nm = nearHit(x * vw, y * vh); if (nm && nm.chip) { beep(520, .04); return say(nearChipWords(nm)); } if (nm) { NEAR.sel = nm.id; beep(520, .04); say(nearAbout(nm)); if (nearCanAsk(nm)) nearAsk(nm); return; } }      /* [124.18] a classmate's ship; at my galaxy: ask for a battle */
   if (!NEAR.live && GHOSTS.some(g => { const [gx, gy] = ghostPos(g); return Math.hypot(x - gx, y - gy) < .05; })) return say("Another cadet. Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");
   const id = Object.keys(GAL).find(g => Math.hypot(x - GAL[g].x, (y - GAL[g].y) * vh / vw) < .11); if (id === 'databa' && S.at === 'databa' && !SP.to) return landTally(); if (id === 'metrica' && S.at === 'metrica' && !SP.to) { wordsSet(true); return say('Three planets are open here. Tap a planet\'s name: land on Chronosia, Xylophora or Brindaro.'); } if (id) flyTo(id, s);
 }
@@ -5854,7 +5897,8 @@ async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeo
   const a = await netCall({ action: 'live', battle: bid, seen: 0, wait: null });
   if (!a || !a.ok) { closeToy(); return say(a ? a.error || 'That battle cannot open.' : 'The server did not answer. Tap the training screen to try again.'); }
   if (a.status !== 'on') { closeToy(); return say('That battle has ended.'); }
-  LIVE.bid = bid; LIVE.seat = a.seat; LIVE.over = null; LIVE.foe = (a.names || [])[1 - a.seat] || {}; LIVE.kind = a.kind === 'friendly' ? 'friendly' : 'practice';      /* [friendly] */
+  LIVE.space = S.mode === 'space'; LIVE.bid = bid; LIVE.seat = a.seat;      /* [124.18] a battle asked for in space comes back to space */
+   LIVE.over = null; LIVE.foe = (a.names || [])[1 - a.seat] || {}; LIVE.kind = a.kind === 'friendly' ? 'friendly' : 'practice';      /* [friendly] */
   LIVE.pr = !!(LIVE.kind === 'friendly' && a.own && a.own[a.seat] && a.own[a.seat].practice);      /* [124.11] this child flies the station's practice ship in a friendly battle */
   closeToy(); readOk(true); try { $('cmd').blur(); } catch (e) {} kbHide(); musStop(); widget = { kind: 'cardbattle', live: bid }; save();
   GMQBattleOwn.open({
@@ -5862,14 +5906,14 @@ async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeo
     leave: () => { LIVE.gone[bid] = 1; netCall({ action: 'live_leave', battle: bid }); },
     over: r => { if (LIVE.over) return; LIVE.over = r; LIVE.gone[bid] = 1; netCall({ action: 'live_end', battle: bid, result: { winner: r.winner, rounds: r.rounds, rec: r.record } });
       const n = +r.rounds || 0; S.log.push({ what: 'Practice battle', skill: LIVE.kind === 'friendly' ? `A friendly battle ${LIVE.pr ? 'in the station\'s practice ship' : 'with your own ship'}, against ${LIVE.foe.cadet || 'a classmate'}` : `A live battle with the practice deck, against ${LIVE.foe.cadet || 'a classmate'}`, result: `${r.result === 'won' ? 'won' : r.result === 'lost' ? 'lost' : 'nobody won'}, ${n} round${n === 1 ? '' : 's'}` }); save(); }
-  }, { live: { battle: bid, seat: a.seat, seed: a.seed, deck: a.deck, own: a.own, cards_version: a.cards_version, names: a.names, seconds: a.seconds, moves: a.moves }, back: 'Back to the Launch Bay' }, liveDone);      /* [friendly] own: each seat's ship and cards, from the server */
+  }, { live: { battle: bid, seat: a.seat, seed: a.seed, deck: a.deck, own: a.own, cards_version: a.cards_version, names: a.names, seconds: a.seconds, moves: a.moves }, back: LIVE.space ? 'Back to space' : 'Back to the Launch Bay' }, liveDone);      /* [friendly] own: each seat's ship and cards, from the server */
   GMQBattleOwn.receive(a); LIVE.poll = setInterval(livePoll, 1000); }
 let livePolling = false;
 async function livePoll() { if (livePolling) return; if (!GMQBattleOwn.isOpen()) { clearInterval(LIVE.poll); return; } livePolling = true;
   try { const st = GMQBattleOwn.liveState(), a = await netCall({ action: 'live', battle: LIVE.bid, seen: st.seen, wait: st.wait }); if (a && a.ok && GMQBattleOwn.isOpen()) GMQBattleOwn.receive(a); } finally { livePolling = false; } }
 function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE.gone[LIVE.bid] = 1; widget = null; save(); if (MUS.on) musStart(); snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); netPush(true);
   const who = LIVE.foe && LIVE.foe.cadet ? LIVE.foe.cadet : 'your classmate';
-  say(r.why === 'finished' ? `You are back in the Launch Bay. ${r.result === 'won' ? `You won the battle with ${who}!` : r.result === 'lost' ? `${who} won this battle. Well flown.` : `Nobody won the battle with ${who}.`}${LIVE.pr && tasksDone() < 15 ? ' Finish all 15 station tasks, and you fly your own ship.' : ''}`      /* [124.11] for a child in the practice ship: one line that points ahead */
+  say(r.why === 'finished' ? `${LIVE.space ? `You are back in space, at ${GAL[S.at] ? GAL[S.at].name : 'your galaxy'}.` : 'You are back in the Launch Bay.'} ${r.result === 'won' ? `You won the battle with ${who}!` : r.result === 'lost' ? `${who} won this battle. Well flown.` : `Nobody won the battle with ${who}.`}${LIVE.pr && tasksDone() < 15 ? ' Finish all 15 station tasks, and you fly your own ship.' : ''}`      /* [124.11] for a child in the practice ship: one line that points ahead */
     : r.why === 'reload' ? 'Your iPad and your classmate\'s hold different cards. Please close the game and open it again. This battle does not count.'
     : r.why === 'broken' ? 'The battle went out of step. It does not count, and you both get your battle back.'
     : `You leave the battle. The computer flies your ship against ${who}.`); }
@@ -5877,7 +5921,7 @@ function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE
 async function liveResume() { if (!NET.on || typeof GMQBattleOwn === 'undefined') return; const r = await netCall({ action: 'room', here: false });
   if (r && r.ok && r.ended && !r.battle) { say(r.ended); return true; }      /* [124.9] it ended while this iPad was off: one clear sentence, once (the server marks it told) */
   if (!r || !r.ok || !r.battle || !r.battle.id || widget || GMQBattleOwn.isOpen()) return; const bid = r.battle.id; say(S.mode === 'station' && S.room === 'launch' ? 'You are in the Launch Bay.' : 'Your live battle waits for you.'); widget = { kind: 'liveback' };
-  toy(`<p class="eyebrow">Launch Bay · battle room</p><h3>Your live battle is still going.</h3><p class="q">Go back to it. While you were away, the computer flew your ship.</p><div class="field"><button class="btn" type="button" id="try">Back to my battle</button><button class="btn quiet" type="button" id="leave">Leave it</button></div><div class="msg" id="msg" role="status"></div>`);
+  toy(`<p class="eyebrow">${S.mode === 'space' ? 'Space' : 'Launch Bay · battle room'}</p><h3>Your live battle is still going.</h3><p class="q">Go back to it. While you were away, the computer flew your ship.</p><div class="field"><button class="btn" type="button" id="try">Back to my battle</button><button class="btn quiet" type="button" id="leave">Leave it</button></div><div class="msg" id="msg" role="status"></div>`);
   $('try').onclick = () => { widget = null; liveOpen(bid); };
   $('leave').onclick = () => { netCall({ action: 'live_leave', battle: bid }); closeToy(); say('You leave the battle. The computer flies your ship.'); }; }
 /* the game's keys do nothing under the battle (the battle's own keys are in its frame) */

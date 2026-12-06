@@ -46,7 +46,7 @@ function nearAction(array $in, string $code, string $id, array $class): void {
     $now = microtime(true); $here = !array_key_exists('here', $in) || !empty($in['here']);
     $at = $here ? nearWhere($in) : null; if ($here && !$at) fail('That place is not known.', 400);
     $me = needStudent(); $mine = null;
-    if ($here) $mine = ['t' => $now, 'at' => $at, 'busy' => !empty($in['busy']), 'hid' => liveHid($code, $id), 'tiers' => nearTiers($me)] + nearName($me, $class);
+    if ($here) $mine = ['t' => $now, 'at' => $at, 'busy' => !empty($in['busy']), 'hid' => liveHid($code, $id), 'tiers' => nearTiers($me), 'own' => stationDone($me)] + nearName($me, $class);
     $all = withLocks([nearLock($code)], static function () use ($code, $id, $mine, $now) {
         $n = readJson(nearPath($code)) ?? []; $n = is_array($n['c'] ?? null) ? $n['c'] : [];
         if ($mine) $n[$id] = $mine; else unset($n[$id]);
@@ -54,10 +54,39 @@ function nearAction(array $in, string $code, string $id, array $class): void {
         writeJson(nearPath($code), ['c' => $n]); return $n; });
     $mates = [];
     foreach ($all as $k => $v) { if ($k === $id || $now - (float)$v['t'] > nearSecs()) continue;
-        $mates[] = ['id' => (string)$v['hid'], 'cadet' => (string)$v['cadet'], 'ship' => (string)$v['ship'], 'tiers' => $v['tiers'], 'busy' => !empty($v['busy'])] + $v['at']; }
+        $mates[] = ['id' => (string)$v['hid'], 'cadet' => (string)$v['cadet'], 'ship' => (string)$v['ship'], 'tiers' => $v['tiers'], 'busy' => !empty($v['busy']), 'own' => !empty($v['own'])] + $v['at']; }
     usort($mates, static function ($a, $b) { return strcmp($a['cadet'] . $a['ship'], $b['cadet'] . $b['ship']); });
-    out(['ok' => true, 'on' => true, 'mates' => $mates, 'every' => 2]);
+    $bc = battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0));
+    out(['ok' => true, 'on' => true, 'mates' => $mates, 'every' => 2, 'live' => liveOn($class), 'me' => ['own' => stationDone($me)], 'left' => $bc['left'], 'next' => $bc['next']] + nearInvites($code, $id, $me, $now));
 }
+/* [0.4.4] the battle from space: the invites asked in space, as the battle room tells them (room.json), and the battle this cadet is in.
+   Only the cadets in an invite are read, never the whole class. */
+function nearInvites(string $code, string $id, array $me, float $now): array {
+    $r = readJson(roomPath($code)) ?? []; $who = []; $rec = static function (string $sid) use ($code, &$who) { if (!array_key_exists($sid, $who)) $who[$sid] = readJson(studentPath($code, $sid)); return $who[$sid]; };
+    $card = static function (string $sid) use ($code, $rec) { $s = $rec($sid); return $s ? ['id' => liveHid($code, $sid)] + liveName($s) + ['own' => stationDone($s)] : null; };
+    $invites = []; $sent = null; $answer = null;
+    foreach ((array)($r['invites'] ?? []) as $iid => $v) { if (($v['where'] ?? '') !== 'space') continue; $open = ($v['status'] ?? 'open') === 'open'; $live = $now <= (float)$v['ends'];
+        if ($v['to'] === $id && $open && $live && ($c = $card($v['from']))) $invites[] = ['id' => $iid, 'from' => $c, 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+        if ($v['from'] === $id && ($c = $card($v['to']))) { if ($open && $live) $sent = ['id' => $iid, 'to' => $c, 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+            elseif ($now > (float)$v['ends'] + 30) {}      // an old answer is not told again (the battle room drops it then too)
+            elseif (($v['status'] ?? '') === 'no') $answer = $c['cadet'] . ' said no thanks.'; elseif ($open && !$live) $answer = $c['cadet'] . ' did not answer in time.'; } }
+    $battle = null;
+    if (!empty($me['live'])) { $bb = liveFresh($code, (string)$me['live']); $seat = $bb ? array_search($id, $bb['seats'], true) : false;
+        if ($bb && $seat !== false && liveIn($bb, $id)) $battle = ['id' => $bb['id'], 'seat' => (int)$seat, 'with' => (string)($bb['names'][1 - (int)$seat]['cadet'] ?? '')]; }
+    return ['invites' => $invites, 'sent' => $sent, 'answer' => $answer, 'battle' => $battle];
+}
+/* [0.4.4] may this cadet ask that classmate for a battle in space? '' if yes; else the words why (Grade 3). Read from near.json, never from the page. */
+function nearCanMeet(string $code, string $id, array $to, array $class, float $now): string {
+    $who = liveName($to)['cadet'];
+    if (!nearOn($class)) return 'Seeing each other is off today.';
+    $n = readJson(nearPath($code)) ?? []; $n = is_array($n['c'] ?? null) ? $n['c'] : []; $a = $n[$id] ?? null; $b = $n[$to['id']] ?? null;
+    if (!$a || $now - (float)$a['t'] > nearSecs() || ($a['at']['where'] ?? '') !== 'galaxy' || !empty($a['busy'])) return 'Stop your ship by a galaxy first.';
+    if (!$b || $now - (float)$b['t'] > nearSecs() || ($b['at']['where'] ?? '') === 'place') return "$who is not out in space now.";
+    if (($b['at']['where'] ?? '') !== 'galaxy' || ($b['at']['g'] ?? '') !== ($a['at']['g'] ?? '')) return "$who's ship is not at your galaxy. Fly there to meet it.";
+    if (!empty($b['busy'])) return "$who is busy now.";
+    $r = readJson(roomPath($code)) ?? []; $no = (float)(($r['noes'] ?? [])[$id . '>' . $to['id']] ?? 0);
+    if ($no && $now - $no < liveCfg('near_block', 300)) return "$who said no thanks a moment ago. You can ask again in a few minutes.";
+    return ''; }
 
 /* the Desk: how many are in space and in places now (first names are not needed for this) */
 function teacherNear(string $code, array $class): void {

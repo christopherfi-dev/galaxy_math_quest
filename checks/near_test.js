@@ -69,9 +69,9 @@ const T = client();
     want('Nova never sees Lyra (another class)', !(await mates(A)).some(m => /Lyra/.test(m.cadet)), JSON.stringify(await mates(A)));
     want('Lyra, alone in that class, sees no ships; "look" says so', (await mates(C)).length === 0 && /No classmates' ships are out now\./.test(await type(C, 'look')), await last(C));
     want('the part colours come from the saved game (green, light blue, red, gold, green)', await A.p.evaluate(() => JSON.stringify(NEAR.mates[0].tiers) === '[1,2,0,3,1]'), await A.p.evaluate(() => JSON.stringify(NEAR.mates[0].tiers)));
-    want('the answer holds only ids, names, ship, colours, where and busy (nothing from a quest)', await A.p.evaluate(() => Object.keys(NEAR.mates[0]).sort().join(',') === 'busy,cadet,g,got,id,ship,tiers,where'), await A.p.evaluate(() => Object.keys(NEAR.mates[0]).sort().join(',')));
-    want('same galaxy, not busy: "right here, beside your ship"', /^The Swift Comet, Cadet Orbit's ship\. It is right here, beside your ship\. Battles with other cadets come later\./.test(await tapShip(A, 'Cadet Orbit')), await last(A));
-    await shot(A, '1_two_ipad');
+    want('the answer holds only ids, names, ship, colours, where, busy and "own ship or not" (as the battle room; nothing from a quest)', await A.p.evaluate(() => Object.keys(NEAR.mates[0]).sort().join(',') === 'busy,cadet,g,got,id,own,ship,tiers,where'), await A.p.evaluate(() => Object.keys(NEAR.mates[0]).sort().join(',')));
+    want('same galaxy, not busy: "right here, beside your ship", and the desk asks "Battle Cadet Orbit?"', /^The Swift Comet, Cadet Orbit's ship\. It is right here, beside your ship\.$/.test(await tapShip(A, 'Cadet Orbit')) && /Battle Cadet Orbit\?/.test(await A.p.evaluate(() => $('toy').innerText)), await last(A));
+    await shot(A, '1_two_ipad'); await A.p.click('#nearnot'); await sleep(200);
     // ---- 3. Orbit flies
     await B.p.evaluate(() => flyTo('numerix', say));
     want('Nova sees Orbit flying from Metrica to Numerix', await until(A, () => NEAR.mates.some(m => m.cadet === 'Cadet Orbit' && m.where === 'fly' && m.to === 'numerix')), JSON.stringify(await mates(A)));
