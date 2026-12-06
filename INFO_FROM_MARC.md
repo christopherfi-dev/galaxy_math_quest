@@ -1658,3 +1658,11 @@ These are Marc's words, tidied. They are not on the form above.
   - Proton Launcher, "The perfect balance between firepower and durability": 15 HP and 10 AP.
   - The rest read true (for example the Quantum Reactor, "sacrifices durability for a significant boost in power output": 18 HP and 10 AP against the Standard's 20 and 5).
 - **A finding after the build (for Marc):** a Pulsar Phaser of 3 HP is lost to one Probe Drone (the common Spy: 3 damage, past the shield, and the enemy chooses the part). A just-finished child with a red Weapons then wins only 24 in 100 against the practice side (91 at 4, 5 or 6 HP). [Proposal, the builder's, not built]: the Pulsar Phaser at 4 HP (4 + 15 = 19, still below green's 20).
+
+### 6 December — the Pulsar Phaser at 9 HP / 10 AP (124.16, the battles-end builder)
+
+- **Marc's words (through the main thread):** "I agree to recommendations" (after the Spy measures).
+- **Built:** the Pulsar Phaser is 9 HP and 10 AP (game PVER and server STATION_PVER). Weapons in HP + AP: red 19, green 20, light blue 25, gold 35.
+- **Why:** at 3 HP, one Spy (even the common Probe Drone, 3) took a child's Weapons, and that child could not attack for the rest of the battle. Now no single Spy can: the strongest single-part Spy, Night Owl, does 7. `lucky_draw_test` checks this against the card list, so a stronger Spy added later is caught.
+- **Not changed (Marc later):** the Pulsar Phaser's words, "The best defense is a strong offense." With 10 AP it has the same attack as the green Standard Arsenal.
+- **SHIP_FLOOR** stays 1 HP. Today no station part, part card or practice part has less than 5 HP, so it changes nothing.

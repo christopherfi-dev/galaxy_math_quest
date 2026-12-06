@@ -1,10 +1,10 @@
 // Friendly battles builder, 30 November. The ship fitted at the station flies in every battle with the child's own cards.
 // [Source: Marc, 30 November, decision 10: "Once they finish the KIS space station initial quests they should have their own ship that they battle with."]
 // The game's own-cards battle against the computer (batGo -> GMQBattleOwn.open) passes opts.ship (batShip(): the five parts from S.pv and PVER).
-// [124.15] a fitted part flies its station numbers (at least 1 HP; the red Pulsar Phaser has 3).
+// [124.15] a fitted part flies its station numbers (at least 1 HP; since 124.16 no part has less than 5).
 // Checked at iPad sideways, iPad upright and a phone:
 //   1. all five fitted, the red Pulsar Phaser among them: the first screen shows "Your ship, as you fitted it at the station", the five parts,
-//      the line "Your parts have the same HP and AP as at the station."; in the battle the Pulsar Phaser has 3 HP and its 15 AP
+//      the line "Your parts have the same HP and AP as at the station."; in the battle the Pulsar Phaser has 9 HP and its 10 AP
 //   2. the practice deck keeps five Standard parts
 //   3. a ship with only four parts fitted: no station ship (the part cards, as before), and no floor line
 // Run: node checks/friendly_own_ship_test.js [folder for pictures]      The last line is "ALL OK" or the list of what failed.
@@ -31,7 +31,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
         S.cards.push(GMQCards.record('U-EC', 'A test upgrade.')); save(); }, PV5);
       await p.waitForFunction(() => S.packSeed > 0, null, { timeout: 5000 });
       const ship = await p.evaluate(() => batShip());
-      want(name + ': batShip() gives the five fitted parts from S.pv (Stellar Reactor 40 HP ... Pulsar Phaser 3 HP, red: the station table of 124.15)', ship && ship.length === 5 && ship[0].name === 'Stellar Reactor' && ship[0].hp === 40 && ship[0].ap === 5 && ship[3].name === 'Pulsar Phaser' && ship[3].hp === 3 && ship[3].ap === 15 && ship[3].tier === 'red', JSON.stringify(ship));
+      want(name + ': batShip() gives the five fitted parts from S.pv (Stellar Reactor 40 HP ... Pulsar Phaser 9 HP, red: the station table of 124.16)', ship && ship.length === 5 && ship[0].name === 'Stellar Reactor' && ship[0].hp === 40 && ship[0].ap === 5 && ship[3].name === 'Pulsar Phaser' && ship[3].hp === 9 && ship[3].ap === 10 && ship[3].tier === 'red', JSON.stringify(ship));
       // ---- 1. the own-cards battle against the computer
       await p.evaluate(() => { closeToy(); batGo('own'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });
       const head = await fr.locator('#oshiph').textContent(), parts = await fr.locator('#oship').innerText(), deck = await fr.locator('#odeck').textContent();
@@ -44,7 +44,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await fr.locator('#ogo').click(); await p.waitForTimeout(400);
       const P = await inner(() => GMQB.U.S.P[0].parts.map(x => ({ part: x.part, name: x.name, hp: x.hp, ap: x.ap, lvl: x.lvl })));
       const wp = P.find(x => x.part === 'Weapons System'), ec = P.find(x => x.part === 'Engine Core');
-      want(name + ': the battle flies the station\'s numbers: the Pulsar Phaser (red) 3 HP and 15 AP; the Stellar Reactor (gold) 40 HP and 5 AP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 3 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 15 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0) && ec.ap === 5 + (ec.lvl === 2 ? 3 : 0), JSON.stringify(P));
+      want(name + ': the battle flies the station\'s numbers: the Pulsar Phaser (red) 9 HP and 10 AP; the Stellar Reactor (gold) 40 HP and 5 AP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 9 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 10 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0) && ec.ap === 5 + (ec.lvl === 2 ? 3 : 0), JSON.stringify(P));
       await shot('2_battle'); await leave();
       // ---- 2. the practice deck stays Standard
       await p.evaluate(() => { localStorage.removeItem('gmq_battle_own_v1'); batGo('practice'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });

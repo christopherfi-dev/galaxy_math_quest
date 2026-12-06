@@ -759,8 +759,8 @@ function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]
    saved deck flies); if none, Standard. The deck: ownDeck (one Spy, the one chosen if owned; borrowed cards up to 15; Station Guards; upgrades make parts Level 2).
    Answers { kinds, decks, lvl2, lent, own, spy } by seat. */
 /* the station ship as five battle parts { name, hp, ap, kind, tier, colour }, in battle order, or null. [Proposal, the friendly battles builder] a fitted part has
-   at least SHIP_FLOOR HP in battle: a part at 0 is lost before the battle starts (no attack at all). [124.15; Source: Marc, 6 December, option (d)] SHIP_FLOOR is 1:
-   the red Pulsar Phaser has 3 HP at the station and flies its 3 (a fragile Weapons the child protects when placing hits). */
+   at least SHIP_FLOOR HP in battle: a part at 0 is lost before the battle starts (no attack at all). SHIP_FLOOR is 1 (124.15). Since 124.16 no station part,
+   part card or practice part has less than 5 HP, so the floor changes nothing today; it only guards against an old page or server sending a 0. */
 var SHIP_FLOOR=1,SHIP_LONG={'Engine Core':'Engine Core','Navigation':'Navigation','Shield':'Shield Generator','Shield Generator':'Shield Generator','Weapons':'Weapons System','Weapons System':'Weapons System','Power':'Power Module','Power Module':'Power Module'};
 /* [6 December; Source: Marc, "I agree with your suggested proposals": one set of numbers everywhere] A station part flies with the numbers the station shows:
    the game's PVER table (and the server's copy, STATION_PVER) now holds the battle's numbers, worked out once on the battle's scale of 5 December
