@@ -1823,3 +1823,11 @@ These are Marc's words, tidied. They are not on the form above.
   - The Launch Bay's battle room is unchanged.
 - **Tested** (`checks/near_battle_test.js`, 27 checks, PASS): a ship at another galaxy or busy cannot be asked (game and server); the words on both iPads; a no thanks and the 5 minutes; a whole battle (that run: Nova won, Orbit lost); a child who leaves; a child whose game is closed (the other finishes; the closed one opens the game again in space and is told "Your battle with Cadet Nova ended while you were away. Nobody won.").
 - **Next:** classmates in places, Tally Station and the KIS Station first.
+
+### 6 December — classmates in places built (124.18; the seeing-each-other builder)
+
+- **[Source: Marc, decisions 2 and 3 (a)]** In every place a child sees the classmates who are in the same room or scene now, where they stand, each as their own painted cadet, with their name. The child's own figure is their painted cadet too, in every place.
+- **Never a giveaway [Proposal, as built]:** a classmate on or beside a spot where a secret or a find is hidden is drawn on plain floor nearby (Tally Station's 31 hidden spots, the KIS Station's 18 secret tiles, Voltara's six secrets, each small world's four possible star-seed spots, Chronosia's finds, Xylophora's dig, cactus ring and hidden trees). A classmate where this child cannot walk or has not been (the fog on Chronosia and Xylophora, a dark room on the mission ship, Voltara's far bank before the river is crossed) is not drawn at all. The server sends a classmate's spot only to a cadet in the same place and room.
+- **Words:** tap a classmate, or type "look at Orbit": "Cadet Orbit is here too, on their own job. Their ship is the Swift Comet." Look under: "You can't look under Cadet Orbit. Cadets stand on the floor, like you." Look behind: "You look behind Cadet Orbit. Only the room, and the way they came in." Look in: "You can't look inside a classmate! Look at them instead." No invites or messages in places (battles are in space).
+- **The server knows every place's rooms now**, so places need no later server update.
+- **One limit, for whoever opens the game as a file on a computer:** there the drawn astronaut stays (a picture would block the game's own picture checks). On the class link, the preview and Marc's server, the painted cadets show.
