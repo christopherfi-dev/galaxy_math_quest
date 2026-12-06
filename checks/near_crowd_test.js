@@ -68,6 +68,8 @@ const PLACES = [
       want(`${P.name}: each on their own spot (none on another)`, !r.dup, JSON.stringify(r.spots));
       want(`${P.name}: none on or beside a secret`, !r.secret, JSON.stringify(r.spots));
       want(`${P.name}: all on floor Nova can stand on`, r.floor, JSON.stringify(r.spots));
+      if (P.id !== 'tally') { const tk = await p.evaluate(() => NEAR.tagTaken || []), cover = r.tags.some(b => tk.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]));
+        want(`${P.name}: no name tag over or under the game's own words (door signs, labels, the minimap)`, !cover, JSON.stringify([r.tags, tk.length])); }
       want(`${P.name}: no name tag over another, at most four shown (${r.tags.length})`, !over && r.tags.length >= 1 && r.tags.length <= 4, JSON.stringify(r.tags));
       /* every classmate can be reached: tap each one, the words name that one */
       const pts = await p.evaluate(id => { const r = cv.getBoundingClientRect();
