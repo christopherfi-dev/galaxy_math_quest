@@ -1618,3 +1618,24 @@ These are Marc's words, tidied. They are not on the form above.
 - **For Marc, not changed:** the station shows each part's own numbers ('My ship', the Lucky Draw table, the sure part, the reveal card and "Your ... is fitted"). In a battle the same part now has other numbers (for example the Stellar Reactor: 30 HP and 10 AP at the station, 40 HP and 5 AP in a battle). Also, upgrade cards still add +4 HP and +3 AP: the 3 is not in fives.
 - **Also fixed:** against Chief Nok, a Spy said "Tap one enemy part." It now names him ("Tap one of Chief Nok's parts.").
 - **The main thread's review (6 December):** two more sentences said a lower shield card "still stops" the ship's own attack, with no limit: the help's "The cards" paragraph and the Rules switch. Both now add "up to its number".
+
+### 6 December — Marc agrees to the proposals; job 5 finished (124.14, the battles-end builder)
+
+- **Marc's words (through the main thread):** "I agree with your suggested proposals."
+- **Built [Source: Marc]:**
+  - The practice ship is the five Standard parts, 30 AP (`PRACTICE_AP = 'standard'`). Its words: "the practice ship: the five Standard parts".
+  - Shield Reborn stays the starting kind of shield (`REBORN_SHIELD = 'start'`).
+  - One set of numbers everywhere: the station's table (`PVER` in the game, `STATION_PVER` on the server) now holds the battle's numbers. 'My ship', the Lucky Draw's sure part, its four-colour table, the reveal card and "Your … is fitted" all show what the battle flies. The battle takes the numbers as they are. The station stores only the colour (tier) of each part, never its numbers, so no saved game changes.
+  - The battle's first screen says: "Your parts have the same HP and AP as at the station." (before: the line about the battle's scale).
+- **The new table (HP/AP), red, green, light blue, gold:**
+  - Engine Core: Neutron Reactor 25/0, Standard Reactor 20/5, Quantum Reactor 15/10, Stellar Reactor 40/5
+  - Navigation: Astrolabe Navigator 5/5, Standard Navigator 15/5, Celestial Cartographer 25/0, Cosmic Navigator 20/10
+  - Shield: Quantum Deflector 25/5, Standard Shield 30/5, Neutron Wall 40/5, Nova Shield 50/10
+  - Weapons: Pulsar Phaser 5/15, Standard Arsenal 10/10, Proton Launcher 15/10, Supernova Arsenal 15/20
+  - Power: Proton Generator 30/0, Standard Battery 25/5, Quantum Dynamo 30/10, Galaxy Battery 40/10
+- **[Conflict] for Marc:** his rule of 21 November ("There should be four levels") no longer holds for three parts, counting HP + AP: Engine Core 25, 25, 25, 45; Weapons 20, 20, 25, 35; Power 30, 30, 40, 50. Navigation and Shield still rise in four steps. Options were sent to the main thread (accept; or take 5 HP off the tied red parts; or change the AP table).
+- **Part descriptions the numbers now make untrue, or less true (for Marc; not changed):**
+  - Proton Launcher, "The perfect balance between firepower and durability": now 15 HP and 10 AP (before 15 and 15). New.
+  - Neutron Reactor, "The most resilient core": 25 HP, but the Stellar Reactor has 40. Also untrue before (15 against 30).
+  - Proton Generator, "The top choice for durability": 30 HP, the same as the Quantum Dynamo, and less than the Galaxy Battery (40). Also so before.
+  - The red parts of Engine, Weapons and Power are called "Below the middle" on the reveal card, but they are now equal to the green (middle) one in HP + AP.

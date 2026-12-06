@@ -168,12 +168,12 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
       const r3 = await N({ action: 'room' }); await N({ action: 'invite', to: r3.here.find(h => h.cadet === 'Cadet Orbit').id, kind: 'friendly', ship: { kinds: ['standard', 'standard', 'standard', 'striker', 'standard'] } });
       const o3 = await O({ action: 'room' }), y3 = await O({ action: 'invite_answer', id: o3.invites[0].id, yes: true, ship: { ship: [{ part: 'Weapons', name: 'Mega Gun', hp: 99, ap: 99 }] } });
       BID = y3.battle.id; const f3 = await N({ action: 'live', battle: BID, seen: 0, wait: null }), sh = f3.own[0].ship || [];
-      want('on by default: the server sends Nova\'s station ship, from her saved game (Stellar Reactor, Pulsar Phaser 0 HP ...)', sh.length === 5 && sh[0].name === 'Stellar Reactor' && sh[3].name === 'Pulsar Phaser' && sh[3].hp === 0 && sh[3].tier === 'red', JSON.stringify(sh));
+      want('on by default: the server sends Nova\'s station ship, from her saved game (Stellar Reactor 40/5, Pulsar Phaser 5/15 ...: the table of 6 December)', sh.length === 5 && sh[0].name === 'Stellar Reactor' && sh[0].hp === 40 && sh[0].ap === 5 && sh[3].name === 'Pulsar Phaser' && sh[3].hp === 5 && sh[3].ap === 15 && sh[3].tier === 'red', JSON.stringify(sh));
       want('on by default: Orbit fitted only four parts, so no station ship; a ship claimed in the request is ignored', !('ship' in f3.own[1]), JSON.stringify(f3.own[1].ship));
       const A = await iPad(0, N, [1180, 745]), Bp = await iPad(1, O, [820, 1180]);
       await A.fr.locator('#ownsetup.open').waitFor(); await Bp.fr.locator('#ownsetup.open').waitFor();
       const w3 = await words(A);
-      want('Nova\'s first screen: "Your ship, as you fitted it at the station", and the 5 HP floor in words', /as you fitted it at the station/.test(w3.ship) && /fly on the battle\u2019s scale: a green part is the Standard part[\s\S]*Every part has at least 5 HP\./.test(w3.deck), w3.ship + ' | ' + w3.deck);
+      want('Nova\'s first screen: "Your ship, as you fitted it at the station", and "Your parts have the same HP and AP as at the station."', /as you fitted it at the station/.test(w3.ship) && /Your parts have the same HP and AP as at the station\./.test(w3.deck), w3.ship + ' | ' + w3.deck);
       if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'friendly_station_ship_1180x745.png') });
       let looks = 0, worst = '', first3 = null;
       for (let t = 0; t < 8000 && !(A.over && Bp.over); t++) {

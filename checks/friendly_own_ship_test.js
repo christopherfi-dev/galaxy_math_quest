@@ -31,20 +31,20 @@ const { chromium } = require('playwright'); const path = require('path'), http =
         S.cards.push(GMQCards.record('U-EC', 'A test upgrade.')); save(); }, PV5);
       await p.waitForFunction(() => S.packSeed > 0, null, { timeout: 5000 });
       const ship = await p.evaluate(() => batShip());
-      want(name + ': batShip() gives the five fitted parts from S.pv (Stellar Reactor ... Pulsar Phaser 0 HP, red)', ship && ship.length === 5 && ship[0].name === 'Stellar Reactor' && ship[3].name === 'Pulsar Phaser' && ship[3].hp === 0 && ship[3].tier === 'red', JSON.stringify(ship));
+      want(name + ': batShip() gives the five fitted parts from S.pv (Stellar Reactor 40 HP ... Pulsar Phaser 5 HP, red: the station table of 6 December)', ship && ship.length === 5 && ship[0].name === 'Stellar Reactor' && ship[0].hp === 40 && ship[0].ap === 5 && ship[3].name === 'Pulsar Phaser' && ship[3].hp === 5 && ship[3].ap === 15 && ship[3].tier === 'red', JSON.stringify(ship));
       // ---- 1. the own-cards battle against the computer
       await p.evaluate(() => { closeToy(); batGo('own'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });
       const head = await fr.locator('#oshiph').textContent(), parts = await fr.locator('#oship').innerText(), deck = await fr.locator('#odeck').textContent();
       want(name + ': the first screen shows "Your ship, as you fitted it at the station"', head === 'Your ship, as you fitted it at the station', head);
       want(name + ': the five fitted parts are on it, the Pulsar Phaser with 5 HP', /Stellar Reactor/.test(parts) && /Pulsar Phaser/.test(parts) && /Neutron Wall/.test(parts), parts.replace(/\s+/g, ' ').slice(0, 200));
-      want(name + ': the line "In a battle, the parts you fitted fly on the battle\'s scale ... Every part has at least 5 HP."', /fly on the battle\u2019s scale: a green part is the Standard part[\s\S]*Every part has at least 5 HP\./.test(deck), deck);
+      want(name + ': the line "Your parts have the same HP and AP as at the station."', /Your parts have the same HP and AP as at the station\./.test(deck), deck);
       const fits = await fr.locator('#ownsetup').evaluate(e => e.scrollWidth <= e.clientWidth + 1);
       want(name + ': no sideways scroll on the first screen', fits);
       await shot('1_first_screen');
       await fr.locator('#ogo').click(); await p.waitForTimeout(400);
       const P = await inner(() => GMQB.U.S.P[0].parts.map(x => ({ part: x.part, name: x.name, hp: x.hp, ap: x.ap, lvl: x.lvl })));
       const wp = P.find(x => x.part === 'Weapons System'), ec = P.find(x => x.part === 'Engine Core');
-      want(name + ': on the battle\'s scale the Pulsar Phaser (red) has 5 HP (the floor) and 15 AP; the Stellar Reactor (gold) 40 HP and 5 AP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 5 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 15 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0) && ec.ap === 5 + (ec.lvl === 2 ? 3 : 0), JSON.stringify(P));
+      want(name + ': the battle flies the station\'s numbers: the Pulsar Phaser (red) 5 HP and 15 AP; the Stellar Reactor (gold) 40 HP and 5 AP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 5 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 15 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0) && ec.ap === 5 + (ec.lvl === 2 ? 3 : 0), JSON.stringify(P));
       await shot('2_battle'); await leave();
       // ---- 2. the practice deck stays Standard
       await p.evaluate(() => { localStorage.removeItem('gmq_battle_own_v1'); batGo('practice'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });
@@ -57,7 +57,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       want(name + ': with only four parts fitted, batShip() gives nothing', (await p.evaluate(() => batShip())) === undefined);
       await p.evaluate(() => { batGo('own'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });
       const head2 = await fr.locator('#oshiph').textContent(), deck2 = await fr.locator('#odeck').textContent();
-      want(name + ': four parts fitted: the part cards fly, as before (no "fitted at the station", no floor line)', !/fitted it at the station/.test(head2) && !/at least 5 HP/.test(deck2), head2);
+      want(name + ': four parts fitted: the part cards fly, as before (no "fitted at the station", no floor line)', !/fitted it at the station/.test(head2) && !/same HP and AP as at the station/.test(deck2), head2);
       await leave();
     } catch (e) { want(name + ': the test ran to the end', false, e && e.stack); }
     await ctx.close();

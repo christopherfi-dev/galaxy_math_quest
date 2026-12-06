@@ -45,7 +45,7 @@ for (let b = 0; b < N; b++) {
   const seed = 1 + Math.floor(ext() * 2147483000), A = iPad(own, seed, 0), Z = iPad(own, seed, 1), C = A.S, M = Z.S;
   ok(JSON.stringify(A.F) === JSON.stringify(Z.F), 'both iPads build the same two ships and decks');
   ok(A.F.practice[ps] === true && A.F.practice[1 - ps] === false, 'the practice seat is marked, the other is not');
-  ok(JSON.stringify(A.F.kinds[ps]) === JSON.stringify(B.practiceShip()) && A.F.kinds[ps].every(k => k.ap === 5) && A.F.decks[ps].join() === PD.join() && A.F.lvl2[ps].length === 0 && A.F.spy[ps] === null, 'the practice seat flies the practice ship (Standard HP, 5 AP in every part; 5 December) and the practice deck, nothing more (whatever else is sent)');
+  ok(JSON.stringify(A.F.kinds[ps]) === JSON.stringify(B.practiceShip()) && A.F.kinds[ps].every((k, j) => k.ap === DATA.parts.find(x => x.part === B.PARTS[j] && x.kind === 'standard').ap) && A.F.decks[ps].join() === PD.join() && A.F.lvl2[ps].length === 0 && A.F.spy[ps] === null, 'the practice seat flies the practice ship (the five Standard parts, 30 AP; Marc, 6 December) and the practice deck, nothing more (whatever else is sent)');
   ok(A.F.kinds[1 - ps].every(k => typeof k === 'object'), 'the other seat flies their station ship');
   let err = same(C, M); ok(!err, 'the two iPads start the same', err);
   const list = []; let guard = 0;

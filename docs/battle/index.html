@@ -761,21 +761,16 @@ function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]
 /* the station ship as five battle parts { name, hp, ap, kind, tier, colour }, in battle order, or null. [Proposal, the friendly battles builder] a fitted part has
    at least SHIP_FLOOR HP in battle: the red Pulsar Phaser has 0 HP at the station, and a part at 0 is lost before the battle starts (no attack at all). */
 var SHIP_FLOOR=5,SHIP_LONG={'Engine Core':'Engine Core','Navigation':'Navigation','Shield':'Shield Generator','Shield Generator':'Shield Generator','Weapons':'Weapons System','Weapons System':'Weapons System','Power':'Power Module','Power Module':'Power Module'};
-/* [5 December; Source: Marc chose it, through the main thread: "AP in fives", the main thread's option (a) for HP] A station part flies on the battle's scale.
-   HP: the battle's Standard part for its slot, moved by that part's difference from the station's green (middle) version: HP = Standard HP + (station HP - green HP),
-   at least SHIP_FLOOR. AP: in fives, by the part's colour (STATION_AP; Marc, 5 December: red 0,5,5,15,0; green = Standard 5,5,5,10,5; light blue 10,0,5,10,10;
-   gold 5,10,10,20,10, in battle order Engine Core, Navigation, Shield Generator, Weapons System, Power Module). Before, a station part flew with the station's own
-   numbers (an all-green ship had 70 HP and 40 AP, against the Standard ship's 100 and 55). STATION_GREEN is the station's green version of each part
-   [name, HP, AP], copied from the game's PVER (checks/friendly_ship_table_check.js compares them). */
-var STATION_GREEN={'Engine Core':['Standard Reactor',10,10],'Navigation':['Standard Navigator',15,5],'Shield Generator':['Standard Shield',20,0],'Weapons System':['Standard Arsenal',10,15],'Power Module':['Standard Battery',15,10]};
-var STATION_AP={'red':[0,5,5,15,0],'green':[5,5,5,10,5],'light blue':[10,0,5,10,10],'gold':[5,10,10,20,10]};
-function stationNums(pn,hp,ap,tier){var g=STATION_GREEN[pn],s=null,j=PARTS.indexOf(pn);(DATA&&DATA.parts||[]).forEach(function(p){if(p.part===pn&&p.kind==='standard')s=p;});
- var h=(g&&s)?s.hp+hp-g[1]:hp,a=STATION_AP[tier]&&j>=0?STATION_AP[tier][j]:((g&&s)?s.ap+ap-g[2]:ap);return [Math.max(SHIP_FLOOR,h),Math.max(0,a)];}
+/* [6 December; Source: Marc, "I agree with your suggested proposals": one set of numbers everywhere] A station part flies with the numbers the station shows:
+   the game's PVER table (and the server's copy, STATION_PVER) now holds the battle's numbers, worked out once on the battle's scale of 5 December
+   (HP = Standard HP + station HP - green HP; AP in fives by colour). So there is no second mapping here: the battle takes the numbers as they come,
+   keeping only the floor (at least SHIP_FLOOR HP, no AP below 0) in case an old page or server sends the old table. */
+function stationNums(pn,hp,ap,tier){return [Math.max(SHIP_FLOOR,+hp||0),Math.max(0,+ap||0)];}
 /* [5 December; Source: Marc: "The practice ships should not have more attacking power than someone with a finished ship. Maybe we just manually make it a little bit
-   lower."] The practice ship: the Standard parts' HP (100 in all), and 5 AP in every part (25 in all; a Standard ship has 30) [Proposal, the main thread's pick].
+   lower."] The practice ship: the Standard parts' HP (100 in all), and the AP of the setting PRACTICE_AP below (on 5 December the main thread proposed 5 a part, 25; Marc chose the Standard parts' own 30 on 6 December).
    Every practice battle flies it, on both sides: alone against the computer, live, and the practice seat of a mixed friendly battle. */
-var PRACTICE_AP=5;      /* THE ONE SETTING for the practice ship's attack: a number gives every part that AP (5: 25 in all); 'standard' gives the Standard parts' own AP (30). Its words follow (practiceWords in the page). Marc chooses [5 December]. */
-/* [5 December; Proposal, asked of Marc, not decided] REBORN_SHIELD: the shield that Shield Reborn and Star Harbour put back ("Your Main Shield goes back to full: 100 HP").
+var PRACTICE_AP='standard';      /* THE ONE SETTING for the practice ship's attack: a number gives every part that AP (5: 25 in all); 'standard' gives the Standard parts' own AP (30). Its words follow (practiceWords in the page). [6 December; Source: Marc, "I agree with your suggested proposals"] 'standard': the five Standard parts, 30 AP, as the main thread's option (b). */
+/* [5 December; decided 6 December, Marc: "I agree with your suggested proposals": 'start'] REBORN_SHIELD: the shield that Shield Reborn and Star Harbour put back ("Your Main Shield goes back to full: 100 HP").
    'start': the starting kind of shield, which takes the whole attack while it has HP (as the card's words "back to full" say). 'card': a card shield of 100, which
    stops only its own number (rule (c)). One setting; flip it here if Marc says so (and then the help list's line on the starting shield needs a word for Reborn). */
 var REBORN_SHIELD='start';
@@ -935,7 +930,7 @@ function autoRound(S){
  steps(S).forEach(function(st){var req=need(S,st),ch=req?cpuChoose(S,req):null;var R=run(S,st,ch);if(S.cur)S.cur.lines=S.cur.lines.concat(R.lines);});
 }
 return {PARTS:PARTS,SHORT:SHORT,SWITCHES:SWITCHES,defaults:defaults,load:load,card:card,newBattle:newBattle,startRound:startRound,canSwap:canSwap,doSwap:doSwap,swapBoth:swapBoth,steps:steps,need:need,validate:validate,run:run,
- cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,liveOwn:liveOwn,liveShipOf:liveShipOf,SHIP_FLOOR:SHIP_FLOOR,stationNums:stationNums,practiceShip:practiceShip,REBORN_SHIELD:REBORN_SHIELD,STATION_GREEN:STATION_GREEN,STATION_AP:STATION_AP,PRACTICE_AP:PRACTICE_AP,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
+ cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,liveOwn:liveOwn,liveShipOf:liveShipOf,SHIP_FLOOR:SHIP_FLOOR,stationNums:stationNums,practiceShip:practiceShip,REBORN_SHIELD:REBORN_SHIELD,PRACTICE_AP:PRACTICE_AP,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
 })();
 /* ENGINE-END */
 
@@ -1706,7 +1701,7 @@ function drawOwn(){
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(nsp>1&&sps.length===1)t+='\nYou have '+nsp+' copies of one Spy card. One goes in: one Spy in each deck.';
- if(mine&&!PRACTICE)t+='\nIn a battle, the parts you fitted fly on the battle\u2019s scale: a green part is the Standard part, and red, light blue and gold parts are weaker or stronger than it. Every part has at least '+B.SHIP_FLOOR+' HP.';   /* [5 December] the station ship on the battle's scale (B.stationNums) */   /* Marc, 30 November: the ship fitted at the station flies in every battle with your own cards */
+ if(mine&&!PRACTICE)t+='\nYour parts have the same HP and AP as at the station.';   /* [5 December] the station ship on the battle's scale (B.stationNums) */   /* Marc, 30 November: the ship fitted at the station flies in every battle with your own cards */
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';
  /* the Spy for this battle (the child chooses, decision 9): only the child's Spy cards, only when there is more than one */
  el('ospyrow').style.display=sps.length>1?'':'none';
@@ -1781,7 +1776,7 @@ function drawFriend(){
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(L.spy[me])t+='\nYour Spy for this battle: '+B.card(L.spy[me]).name+'.';
- if(st&&!L.practice[me])t+='\nIn a battle, the parts you fitted fly on the battle\u2019s scale: a green part is the Standard part, and red, light blue and gold parts are weaker or stronger than it. Every part has at least '+B.SHIP_FLOOR+' HP.';   /* [5 December] */
+ if(st&&!L.practice[me])t+='\nYour parts have the same HP and AP as at the station.';   /* [5 December] */
  t+='\nNothing is won or lost: it is a friendly battle.';
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';el('ospyrow').style.display='none';
  var on=L.lvl2[ot].length;
