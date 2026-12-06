@@ -3,7 +3,7 @@
 // Checked at iPad sideways, iPad upright and a phone, in the battle piece (docs/battle/own.html):
 //   1. the first screen: "A game of cards with Chief Nok", the story's words, "Nothing is won or lost", the child's own fitted ship, "Chief Nok's ship";
 //      no card of the Chief's named on it
-//   2. the battle: the child flies their own deck and ship (the Pulsar Phaser at 3 HP); the Chief flies the 20 cards of the practice deck with five
+//   2. the battle: the child flies their own deck and ship (the Pulsar Phaser at 9 HP); the Chief flies the 20 cards of the practice deck with five
 //      Standard parts; the top bar, the stage and the order card say "CHIEF NOK", never "ENEMY"
 //   3. leave half-way: done({ why: 'left', saved: true }); inProgress({ foe: 'Chief Nok' }) says so; the child's own-cards battle slot is untouched; open again: it goes on
 //   4. the end: done({ why: 'finished', winner, result: 'won' | 'lost' | 'tie', rounds }) and host.over; no "Battle again"; "CHIEF NOK WINS" when the Chief wins
@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, '..'), FILE = 'file://' + path.join(ROOT, '
 const CARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), 'utf8'));
 const STORY = "Chief Nok sets out her old practice deck at the crew's table. 'Ada, Teo and Ravi left three seats waiting. Sit down, Cadet: your ship against mine. Nothing won, nothing lost. Just a game.'";
 // the station's table of 6 December (the battle's numbers; the game's PVER)
-const SHIP = [['Engine Core', 'Stellar Reactor', 40, 5, 'gold', '#ffd25e'], ['Navigation', 'Standard Navigator', 15, 5, 'green', '#3fd06a'], ['Shield', 'Neutron Wall', 40, 5, 'light blue', '#7fd3ff'], ['Weapons', 'Pulsar Phaser', 3, 15, 'red', '#ff5a4d'], ['Power', 'Standard Battery', 25, 5, 'green', '#3fd06a']].map(a => ({ part: a[0], name: a[1], hp: a[2], ap: a[3], tier: a[4], colour: a[5] }));
+const SHIP = [['Engine Core', 'Stellar Reactor', 40, 5, 'gold', '#ffd25e'], ['Navigation', 'Standard Navigator', 15, 5, 'green', '#3fd06a'], ['Shield', 'Neutron Wall', 40, 5, 'light blue', '#7fd3ff'], ['Weapons', 'Pulsar Phaser', 9, 10, 'red', '#ff5a4d'], ['Power', 'Standard Battery', 25, 5, 'green', '#3fd06a']].map(a => ({ part: a[0], name: a[1], hp: a[2], ap: a[3], tier: a[4], colour: a[5] }));
 const byType = t => CARDS.cards.filter(c => c.type === t).map(c => c.id);
 const MINE = [].concat(byType('attack').slice(20, 28), byType('defence').slice(12, 17), byType('repair').slice(8, 11), byType('spy').slice(3, 4), byType('guard').slice(0, 1), ['U-EC']);
 const bad = []; const want = (label, ok, extra) => { console.log((ok ? 'ok   ' : 'FAIL ') + label + (extra !== undefined && !ok ? ': ' + String(extra).slice(0, 300) : '')); if (!ok) bad.push(label); };
@@ -45,7 +45,7 @@ const bad = []; const want = (label, ok, extra) => { console.log((ok ? 'ok   ' :
       await fr.locator('#ogo').click(); await p.waitForTimeout(300);
       const S = await inner(() => { const S = GMQB.U.S; return { me: S.P[0].parts.map(x => [x.part, x.name, x.hp, x.kind]), foe: S.P[1].parts.map(x => x.kind), foeN: S.P[1].deck.length + S.P[1].hand.length, start: S.start }; });
       want(name + ': the Chief flies the 20 cards of the practice deck with five Standard parts', S.foeN === 20 && S.foe.every(k => k === 'standard') && JSON.stringify(S.start.decks[1].slice().sort()) === JSON.stringify(CARDS.practice_deck.ids.slice().sort()), S.foeN + ' ' + S.foe);
-      want(name + ': the child flies their own fitted ship: the Pulsar Phaser at 3 HP (124.15), the Stellar Reactor Level 2 (40 HP, as at the station, + 4 from U-EC: 44 HP)', S.me[3][1] === 'Pulsar Phaser' && S.me[3][2] === 3 && S.me[0][1] === 'Stellar Reactor' && S.me[0][2] === 44, JSON.stringify(S.me));
+      want(name + ': the child flies their own fitted ship: the Pulsar Phaser at 9 HP (124.16), the Stellar Reactor Level 2 (40 HP, as at the station, + 4 from U-EC: 44 HP)', S.me[3][1] === 'Pulsar Phaser' && S.me[3][2] === 9 && S.me[0][1] === 'Stellar Reactor' && S.me[0][2] === 44, JSON.stringify(S.me));
       const lab = await inner(() => document.getElementById('eatk').textContent + ' | ' + document.getElementById('stagewrap').textContent);
       want(name + ': the top bar and the stage say "CHIEF NOK", never "ENEMY"', /CHIEF NOK/.test(lab.split(' | ')[0]) && /CHIEF NOK/.test(lab.split(' | ')[1]) && !/ENEMY/.test(lab), lab.slice(0, 160));
       const nonSpy = await inner(() => { const S = GMQB.U.S, B = GMQB.B; return Math.max(0, S.P[0].hand.findIndex(id => B.card(id).type !== 'spy')); });   /* a Spy would wait for a target; the check is about the words after a whole round */
