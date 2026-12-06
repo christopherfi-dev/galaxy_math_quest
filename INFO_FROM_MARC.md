@@ -1646,3 +1646,15 @@ These are Marc's words, tidied. They are not on the form above.
 - **Delivered:** `proposals/GMQ_Turn_Cards_v1_2026-12-06.md` (and its zip; the measure script `proposals/GMQ_Turn_Cards_v1_measure.js`). All [Proposal]. No card is in `cards.json`.
 - **Found:** Wormhole Zip is worth about +20 wins in 100, but it is best played at once; it does not teach timing. Twelve ideas measured. Two are real turn cards (big gain when timed, a loss when played carelessly): **Trap Net** (epic: "If the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round.") 38 at once, 64 at its moment; **Shadow Cloak** (common: "If the enemy's hit is 40 or more, it misses you, and you add 10 to your attack. If it is less, you do not fire this round.") 26 at once, 51 at its moment. Base 41. Bounce Ring (half back) is good but not a turn card. Eight others do not work.
 - **Waiting on Marc:** which cards, if any; one in the practice deck or not; Shadow Cloak's kind (common with two numbers, or rare).
+
+### 6 December — option (d) built (124.15, the battles-end builder)
+
+- **Marc's words:** "I agree with your first 2. and server update when all is ready" (the first two proposals of `proposals/GMQ_Ship_Part_Numbers_v1_2026-12-06.md`: option (d), and the Astrolabe Navigator left as it is).
+- **Built:** Neutron Reactor 23 HP / 0 AP; Quantum Reactor 18 / 10; Pulsar Phaser 3 / 15; Proton Generator 28 / 0. Everything else as 124.14. The battle's floor is now 1 HP, so the Pulsar Phaser flies its own 3 HP: one number at the station and in the battle.
+- **The four levels (HP + AP), red, green, light blue, gold:** Engine 23, 25, 28, 45; Navigation 10, 20, 25, 30; Shield 30, 35, 45, 60; Weapons 18, 20, 25, 35; Power 28, 30, 40, 50. Every part rises.
+- **Descriptions still untrue or less true (for Marc; not changed):**
+  - Neutron Reactor, "The most resilient core": 23 HP; the Stellar Reactor has 40 (untrue since 2023's numbers too).
+  - Proton Generator, "The top choice for durability over power output": 28 HP, now less than the Quantum Dynamo (30) and the Galaxy Battery (40).
+  - Proton Launcher, "The perfect balance between firepower and durability": 15 HP and 10 AP.
+  - The rest read true (for example the Quantum Reactor, "sacrifices durability for a significant boost in power output": 18 HP and 10 AP against the Standard's 20 and 5).
+- **A finding after the build (for Marc):** a Pulsar Phaser of 3 HP is lost to one Probe Drone (the common Spy: 3 damage, past the shield, and the enemy chooses the part). A just-finished child with a red Weapons then wins only 24 in 100 against the practice side (91 at 4, 5 or 6 HP). [Proposal, the builder's, not built]: the Pulsar Phaser at 4 HP (4 + 15 = 19, still below green's 20).

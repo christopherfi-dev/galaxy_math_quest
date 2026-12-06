@@ -28,10 +28,10 @@ const { chromium } = require('playwright'); const path = require('path');
       console.log('Odds over 100,000 draws (red, green, blue, gold): ' + d.c.join(', ') + '.');
       // [Source: Marc, 2026-11-21] four real levels; the bag changes with each child's luck. 20,000 children draw all five parts; 20,000 more sometimes take the sure part.
       const k = await p.evaluate(() => { const keep = [S.pv, S.pvN, S.parts.slice()], res = { bad: [], lucky: [0, 0, 0, 0, 0, 0], streak: 0 }; S.parts = PARTS.slice();
-        /* [Conflict, 6 December] on the battle's scale three parts no longer rise in four steps (HP + AP): Engine Core 25,25,25,45; Weapons 20,20,25,35; Power 30,30,40,50.
-           Reported to Marc through the main thread; these exact ties are known, any other break fails. */
-        const KNOWN = { 'Engine Core': '25,25,25,45', Weapons: '20,20,25,35', Power: '30,30,40,50' };
-        Object.keys(PVER).forEach(q => { const v = PVER[q], t = v.map(x => x[1] + x[2]); if (KNOWN[q] ? String(t) !== KNOWN[q] : !(t[0] < t[1] && t[1] < t[2] && t[2] < t[3])) res.bad.push(`${q}: the four do not rise: ${t}`); });
+        /* [124.15; Source: Marc, 21 November, kept on 6 December with option (d)] four levels for every part, no tie: red < green < light blue < gold in HP + AP */
+        Object.keys(PVER).forEach(q => { const v = PVER[q], t = v.map(x => x[1] + x[2]); if (!(t[0] < t[1] && t[1] < t[2] && t[2] < t[3])) res.bad.push(`${q}: the four do not rise: ${t}`); });
+        /* and each red part of option (d) keeps more of one thing than green: a trade, not just a worse part */
+        [['Engine Core', 1], ['Power', 1], ['Weapons', 2]].forEach(([q, k]) => { const r = PVER[q][0], g = PVER[q][1]; if (!(r[k] > g[k])) res.bad.push(`${q}: the red ${r[0]} should have more ${k === 1 ? 'HP' : 'AP'} than the green ${g[0]}: ${r[k]} against ${g[k]}`); });
         for (const mode of ['all', 'some']) for (let c = 0; c < 20000; c++) { S.pv = {}; S.pvN = 0; const order = PARTS.slice().sort(() => Math.random() - .5); let st = 0, top = 0;
           order.forEach(q => { if (mode === 'some' && Math.random() < .3) { S.pvN++; S.pv[q] = { i: 1, how: 'safe', n: S.pvN }; return; } const B = pvBag(q); if (B.reduce((a, b) => a + b, 0) !== 10 || B.some(x => x < 0)) res.bad.push('a bag without 10 tokens: ' + B);
             const i = pvPick(Math.random(), B); S.pvN++; S.pv[q] = { i, how: 'draw', n: S.pvN }; st = i === 0 ? st + 1 : 0; top = Math.max(top, st); });
