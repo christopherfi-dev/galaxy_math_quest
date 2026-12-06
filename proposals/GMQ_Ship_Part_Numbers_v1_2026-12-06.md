@@ -73,3 +73,36 @@ With AP in fives, three parts tie (HP + AP):
 - The four-level rule for (a) and (d): computed part by part.
 - In the build, `checks/friendly_ship_table_check.js` compares the game's table with the server's for all 20 parts. `checks/lucky_draw_test.js` lists exactly the three ties and fails on any new one.
 - What could prove this wrong: a place in the game that still shows the 2023 numbers. The main thread searched the game for every use of the table (five places) and found none left. The pictures are checked at three screen sizes before the preview.
+
+## Decision 2 (now): the red Weapons and the Spies (added later on 6 December)
+
+You chose (d) [Source: Marc, 6 December: "I agree with your first 2"]. Building it, the battle builder found a fault with the Pulsar Phaser at 3 HP.
+
+**The fault.**
+- A Spy card goes past the shield and hits one part. The enemy chooses the part, so the child cannot protect it.
+- If a Spy takes the Weapons, the child cannot attack for the rest of the battle. They lose about 90 to 95 battles in 100.
+- The Spies: Probe Drone 3, Sneak Circuit 4 (both common, about 1 child in 4 owns each after the station); Databa Hacker 6, Night Owl 7 (rare, from the planets).
+- A Station Guard helps only in the round it is played. Only two epic cards bring back a lost part.
+
+**The measures** (the battle builder, 1,000 battles a row; wins / losses / ties for the child with the red Weapons):
+
+| Pulsar Phaser (HP / AP) | Against the practice side (its Spy: 3) | Against a classmate with a Sneak Circuit (4) | Against a classmate with a Night Owl (7) |
+|---|---|---|---|
+| 3 / 15 (as built) | 24 / 72 / 4 | 5 / 88 / 7 | 5 / 86 / 9 |
+| 4 / 15 | 91 / 5 / 4 | 5 / 91 / 5 | 4 / 91 / 5 |
+| 5 / 15 (as before; ties with green) | 91 / 5 / 4 | 53 / 42 / 6 | 3 / 95 / 2 |
+| 9 / 10 | 83 / 13 / 4 | 47 / 48 / 5 | 39 / 55 / 5 |
+| Yardstick: a green Weapons (10 / 10) | 87 (all children) | 49 / 46 / 5 | 43 / 52 / 5 |
+
+How many children own a Spy that takes the Weapons in one hit (20,000 children, the game's odds; after the station / +10 / +20 / +40 planet cards):
+- at 3 HP: 50% / 79% / 93% / 100%
+- at 4 HP: 25% / 55% / 75% / 96%
+- at 5 HP: about 0% / 18% / 34% / 60%
+- at 9 HP: none. No single Spy does more than 7.
+
+**The choices:**
+- **9 HP / 10 AP [Proposal, the main thread's].** Your four levels hold (19 < 20). No single Spy can ever take a fitted Weapons, of any colour. In every case it is within 2 to 4 points of a green Weapons, a little weaker, as a red part should be. Costs: it loses its extra attack, so it is simply weaker than green (like the Astrolabe Navigator). Your 2023 words for it, "The best defense is a strong offense", no longer fit.
+- **5 HP / 15 AP (as in 124.14).** Keeps its extra attack and survives every common Spy. Costs: it ties with green (20 = 20), the one exception to your four levels. A rare Spy still takes it in one hit, and about 1 child in 3 owns one after 20 planet cards.
+- **4 HP or 3 HP: not recommended.** A common Spy takes it in one hit.
+
+Note: in these battles the computer always aims its Spy at a Weapons it can take. Children will learn to do the same.
