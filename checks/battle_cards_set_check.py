@@ -394,5 +394,14 @@ if '--csv' in sys.argv:
         for c in ups: w.writerow(['upgrade', c['id'], c['name'], c['part'], 'Level 2', 4, 3, c['badge'], c['text'], c['maths'], c['from'], RULES['upgrade'], c['pic'], c['picture'], '', 'decided: it lasts (Marc, 29 November)'])
         for c in ideas: w.writerow(['idea, not in the set', c['id'], c['name'], c['type'], c['rarity'], '', '', c['badge'], c['text'], c['maths'], c['from'], 'no rule yet', c['pic'], c['picture'], '' if c['id'] in OLD72 else 'new', c['ask']])
     print('     wrote', os.path.relpath(path))
+# [124.17] the game carries its own copy of the cards piece (GMQ CARDS block: the card book, and the station's starter cards). It must be the cards page's,
+# or a change (the starter pack's leave_out, a new card picture) reaches the battle but not the station. The station deals a child's 15 cards with it.
+GAME = os.path.join(HERE, '..', 'prototypes', 'kis_station_sketch.html')
+CPAGE = os.path.join(HERE, '..', 'docs', 'cards', 'index.html')
+if os.path.exists(GAME) and os.path.exists(CPAGE):
+    gb = re.search(r'/\* ===== GMQ CARDS: start =====.*?/\* ===== GMQ CARDS: end ===== \*/', open(GAME, encoding='utf-8').read(), re.S)
+    cb = re.search(r'/\* ===== GMQ CARDS: start =====.*?/\* ===== GMQ CARDS: end ===== \*/', open(CPAGE, encoding='utf-8').read(), re.S)
+    want('the game\'s cards piece (GMQ CARDS) is the cards page\'s, so the station deals the same starter cards as the battle', bool(gb and cb and gb.group(0) == cb.group(0)), True)
+
 print('ALL OK' if not bad else 'FAILED: ' + '; '.join(bad))
 sys.exit(1 if bad else 0)

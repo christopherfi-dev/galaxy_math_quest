@@ -163,7 +163,39 @@ function symDodge(x,y,s){
   +'<line x1="-74" y1="46" x2="72" y2="46" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><line x1="-74" y1="46" x2="72" y2="46" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>'
   +ship(16,-20,1,false)+'</g>';}
 function symUp(x,y,s){var o='<g transform="translate('+x+','+y+') scale('+s+')">';for(var i=0;i<3;i++){o+='<path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="#10162c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="'+(i===0?'#ffd84a':(i===1?'#ffb347':'#ff8a3d'))+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';}return o+'</g>';}
-var SYMBOL={attack:symGun,defence:symShield,repair:symHeart,guard:symPolice,spy:symSpy,upgrade:symUp,dodge:symDodge};
+/* [124.17] the turn cards' own pictures (art in cards.json); they stay dodge cards for every rule. Trap Net: a net of light strung between two small drones,
+   an enemy bolt caught in it and sent back out. Shadow Cloak: a ship fading into a dark cloud, only its outline left. */
+function symTrap(x,y,s){
+ var o='<g transform="translate('+x+','+y+') scale('+s+')">',k,t,xx,yt,yb,TOP=-18,BOT=16,SAG=26,L=-50,R=50;
+ function sag(t){return SAG*2*t*(1-t);}
+ o+='<path d="M'+L+','+TOP+' Q0,'+(TOP+SAG*2)+' '+R+','+TOP+' L'+R+','+BOT+' Q0,'+(BOT+SAG*2)+' '+L+','+BOT+' Z" fill="#2dd4bf" fill-opacity=".16"/>';
+ for(k=0;k<4;k++){var y0=TOP+k*(BOT-TOP)/3;o+='<path d="M'+L+','+y0+' Q0,'+(y0+SAG*2)+' '+R+','+y0+'" fill="none" stroke="#9ff3e6" stroke-width="3.5" stroke-linecap="round"/>';}
+ for(k=0;k<=8;k++){t=k/8;xx=L+(R-L)*t;yt=TOP+sag(t);yb=BOT+sag(t);o+='<line x1="'+xx.toFixed(1)+'" y1="'+yt.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#9ff3e6" stroke-width="3" stroke-linecap="round"/>';}
+ /* two small drones hold the net's corners: a body, two rotors on posts, a light underneath */
+ function drone(dx,dy){return '<g transform="translate('+dx+','+dy+')">'
+  +'<line x1="-11" y1="-6" x2="-11" y2="-12" stroke="#dfe6f5" stroke-width="3"/><line x1="11" y1="-6" x2="11" y2="-12" stroke="#dfe6f5" stroke-width="3"/>'
+  +'<ellipse cx="-11" cy="-13" rx="12" ry="3.5" fill="#dfe6f5" opacity=".9"/><ellipse cx="11" cy="-13" rx="12" ry="3.5" fill="#dfe6f5" opacity=".9"/>'
+  +'<rect x="-17" y="-7" width="34" height="13" rx="5" fill="#e9eefb" stroke="#10162c" stroke-width="3.5"/><circle cy="8" r="3.5" fill="#2dd4bf"/></g>';}
+ o+=drone(L-6,TOP-6)+drone(R+6,TOP-6);
+ /* the enemy's bolt, caught in the middle of the net and sent back out (down and to the left, away from the number) */
+ var cx=0,cy=TOP+SAG+6;
+ o+='<line x1="'+cx+'" y1="'+cy+'" x2="-50" y2="62" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><line x1="'+cx+'" y1="'+cy+'" x2="-50" y2="62" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>';
+ o+='<path d="M-66,74 L-40,66 L-56,48 Z" fill="#ff8a3d" stroke="#10162c" stroke-width="3" stroke-linejoin="round"/>';
+ o+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#fff3c4" stroke="#ff8a3d" stroke-width="3"/>';
+ return o+'</g>';}
+function symCloak(x,y,s){
+ var o='<g transform="translate('+x+','+y+') scale('+s+')">';
+ /* the ship, flying up into the cloud: only a faint body and its outline are left */
+ o+='<g transform="translate(-26,14) rotate(-32) scale(1.3)" opacity=".85"><path d="M-30,-9 L-48,-28 L-18,-16 Z M-30,9 L-48,28 L-18,16 Z" fill="#9ff3e6" fill-opacity=".25" stroke="#9ff3e6" stroke-width="3" stroke-linejoin="round"/>'
+  +'<path d="M-36,0 Q-12,-28 40,0 Q-12,28 -36,0 Z" fill="#9ff3e6" fill-opacity=".22" stroke="#9ff3e6" stroke-width="3.5" stroke-linejoin="round"/>'
+  +'<circle cx="8" cy="0" r="9" fill="none" stroke="#9ff3e6" stroke-width="3"/></g>';
+ o+='<path d="M-70,44 Q-58,40 -50,46 M-62,58 Q-50,54 -42,60" fill="none" stroke="#9ff3e6" stroke-width="3" stroke-linecap="round" opacity=".5"/>';
+ /* the dark cloud covers the ship's nose */
+ [[24,-4,30],[50,12,26],[8,20,22],[34,32,26],[62,36,20]].forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(c[2]+3)+'" fill="#10162c"/>';});
+ [[24,-4,30,'#3b3f6b'],[50,12,26,'#353a63'],[8,20,22,'#3b3f6b'],[34,32,26,'#30345a'],[62,36,20,'#3b3f6b']].forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+c[3]+'"/>';});
+ o+='<path d="M2,-18 Q20,-36 44,-24" fill="none" stroke="#7a80b8" stroke-width="4" stroke-linecap="round" opacity=".8"/>';
+ return o+'</g>';}
+var SYMBOL={attack:symGun,defence:symShield,repair:symHeart,guard:symPolice,spy:symSpy,upgrade:symUp,dodge:symDodge,trap:symTrap,cloak:symCloak};
 function symbol(type,x,y,s){return SYMBOL[type](x,y,s);}
 function partIcon(code,x,y,s,c){
  var g='<g transform="translate('+x+','+y+') scale('+s+')">';
@@ -192,7 +224,7 @@ function cardSVG(card,uid){
  o+='<rect x="15" y="15" width="220" height="38" rx="8" fill="'+edge+'"/><rect x="15" y="40" width="220" height="13" fill="'+edge+'"/>';
  o+='<text x="125" y="'+(34+nameSize(card.name)*0.34)+'" text-anchor="middle" font-size="'+nameSize(card.name)+'" font-weight="900" fill="#10162c" class="nm">'+esc(card.name)+'</text>';
  o+='<rect x="15" y="53" width="220" height="146" fill="'+t.d+'"/><circle cx="108" cy="126" r="66" fill="'+t.c+'" opacity=".22"/>';
- o+=symbol(look,card.type==='guard'?112:106,look==='dodge'?122:128,card.type==='upgrade'?0.9:1.0);
+ o+=symbol(card.art&&SYMBOL[card.art]?card.art:look,card.type==='guard'?112:106,look==='dodge'?122:128,card.type==='upgrade'?0.9:1.0);   /* [124.17] art: a card's own picture */
  var bl=card.badge.length,bf=bl<=2?32:(bl===3?27:(bl===4?21:17));
  o+='<circle cx="197" cy="186" r="34" fill="#fff" stroke="#10162c" stroke-width="5"/><text x="197" y="'+(186+bf*0.35)+'" text-anchor="middle" font-size="'+bf+'" font-weight="900" fill="#10162c" class="bd">'+esc(card.badge)+'</text>';
  o+='<text x="24" y="218" font-size="14" font-weight="900" fill="'+t.c+'" letter-spacing="1.5" class="ty">'+t.name+'</text>';
@@ -793,8 +825,8 @@ window.GMQC_LIST =
   {"id": "S09", "group": "battle card", "type": "spy", "rarity": "rare", "name": "Shadow Pair", "badge": "3+3", "text": "Spy! 3 damage to each of two enemy parts. You choose them.", "ops": [{"op": "spy", "n": 3, "parts": 2}], "maths": "two parts, each HP - 3", "from": "new, 26 November", "pic": "shadow-pair", "picture": "two shadow spies back to back"},
   {"id": "S10", "group": "battle card", "type": "spy", "rarity": "rare", "name": "Dust Mites", "badge": "2×3", "text": "Spy! 2 damage to each of three enemy parts. You choose them.", "ops": [{"op": "spy", "n": 2, "parts": 3}], "maths": "three parts, each HP - 2", "from": "new, 26 November", "pic": "dust-mites", "picture": "three dust mites"},
   {"id": "S11", "group": "battle card", "type": "spy", "rarity": "rare", "name": "Night Owl", "badge": "7", "text": "Spy! 7 damage to one enemy part. You choose it.", "ops": [{"op": "spy", "n": 7, "parts": 1}], "maths": "their part HP - 7", "from": "new, 26 November", "pic": "night-owl", "picture": "an owl drone with big eyes"},
-  {"id": "D28", "group": "battle card", "sym": "dodge", "type": "defence", "rarity": "epic", "name": "Trap Net", "badge": "net", "text": "Enemy plays an attack card? It misses you. You fire its hit back. If not, you do not fire.", "words": "If the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round.", "ops": [{"op": "trap"}], "maths": "is the enemy's order an attack card? their hit = their ship's AP + their card; you fire that number instead of your own", "from": "Marc, 6 December: \"cards that do something similar. Like... cloaking... played in the right moment, could turn the game\". proposals/GMQ_Turn_Cards_v1_2026-12-06.md, Idea A, version 2", "pic": "trap-net", "picture": "a net of light strung between two small drones, an enemy bolt caught in it and turning back", "foe": "Your attack card? It misses it. It fires your hit back at you. If not, it does not fire."},
-  {"id": "D29", "group": "battle card", "sym": "dodge", "type": "defence", "rarity": "common", "name": "Shadow Cloak", "badge": "40+", "text": "Hit of 40 or more? It misses you. Add 10 to your attack. Less? You do not fire.", "words": "If the enemy's hit is 40 or more, it misses you, and you add 10 to your attack. If it is less, you do not fire this round.", "ops": [{"op": "cloak", "n": 40, "add": 10}], "maths": "their hit = their ship's AP + their card; is it 40 or more? then your attack + 10", "from": "Marc, 6 December (as for Trap Net). proposals/GMQ_Turn_Cards_v1_2026-12-06.md, Idea B. Two numbers on a common card: a known exception to the number rule, accepted by Marc", "pic": "shadow-cloak", "picture": "a ship fading into a dark cloud, only its outline left", "foe": "Your hit 40 or more? It misses it. It adds 10 to its attack. If less, it does not fire."}
+  {"id": "D28", "group": "battle card", "sym": "dodge", "art": "trap", "type": "defence", "rarity": "epic", "name": "Trap Net", "badge": "net", "text": "Enemy plays an attack card? It misses you. You fire its hit back. If not, you do not fire.", "words": "If the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round.", "ops": [{"op": "trap"}], "maths": "is the enemy's order an attack card? their hit = their ship's AP + their card; you fire that number instead of your own", "from": "Marc, 6 December: \"cards that do something similar. Like... cloaking... played in the right moment, could turn the game\". proposals/GMQ_Turn_Cards_v1_2026-12-06.md, Idea A, version 2", "pic": "trap-net", "picture": "a net of light strung between two small drones, an enemy bolt caught in it and turning back", "foe": "Your attack card? It misses it. It fires your hit back at you. If not, it does not fire."},
+  {"id": "D29", "group": "battle card", "sym": "dodge", "art": "cloak", "type": "defence", "rarity": "common", "name": "Shadow Cloak", "badge": "40+", "text": "Hit of 40 or more? It misses you. Add 10 to your attack. Less? You do not fire.", "words": "If the enemy's hit is 40 or more, it misses you, and you add 10 to your attack. If it is less, you do not fire this round.", "ops": [{"op": "cloak", "n": 40, "add": 10}], "maths": "their hit = their ship's AP + their card; is it 40 or more? then your attack + 10", "from": "Marc, 6 December (as for Trap Net). proposals/GMQ_Turn_Cards_v1_2026-12-06.md, Idea B. Two numbers on a common card: a known exception to the number rule, accepted by Marc", "pic": "shadow-cloak", "picture": "a ship fading into a dark cloud, only its outline left", "foe": "Your hit 40 or more? It misses it. It adds 10 to its attack. If less, it does not fire."}
  ],
  "parts": [
   {"id": "EC-1", "group": "ship part", "part": "Engine Core", "kind": "standard", "name": "Standard Reactor", "hp": 20, "ap": 5, "text": "The workhorse. Steady and sturdy.", "pic": "standard-reactor", "picture": "a reactor core, grey and plain"},
