@@ -70,7 +70,7 @@
       <label>Classmates are shown by<select id="show"><option value="cadet">Cadet and first name, with the ship name</option><option value="ship">ship name only (for outside the class)</option><option value="first">first name only</option></select></label>
       <label>Real names to allow (if the kind-words check refuses one)<input id="allow" placeholder="for example: Porn, Fuk" maxlength="400"></label>
       <label>Live battles in the battle room<select id="live"><option value="on">on: practice deck</option><option value="off">off</option></select></label>
-      <label>Seeing each other (classmates' ships in space)<select id="near"><option value="off">off</option><option value="on">on</option></select></label>
+      <label>Seeing each other (in space and in places)<select id="near"><option value="off">off</option><option value="on">on</option></select></label>
       <label>Test page for cards and battles<select id="testtools"><option value="0">off</option><option value="1">on: pretend cadets only</option></select></label>
     </div>
     <div class="box note" id="sharenote"></div>
@@ -146,7 +146,7 @@ function shareNote() { const b = $('battles').value, show = $('show').value === 
     b === 'off' ? 'Battles are off.' : `A cadet battles a classmate's saved deck. The computer plays the deck, so nobody has to be online at the same time. Only a cadet who turns on "classmates may battle my deck" can be battled.` +
       (b === 'friendly' ? ' Nothing is at stake.' : b === 'swap' ? ' In a challenge, each side puts up one rare or epic card, picked at random. The winner takes both. The classmate who is away can lose a card.' : ' In a challenge, the challenger can lose their card. The classmate who is away never loses one: if the challenger wins, they get a copy.'),
     $('live').value === 'on' ? 'Live battles are on: two classmates in the battle room battle together, each on their own iPad, with the practice deck (the same 20 cards on both sides; nothing is won or lost). Each child uses one battle from their count. The game shows the battle room once the main thread wires it in.' : 'Live battles are off.',
-    $('near').value === 'on' ? 'Seeing each other is on: on the space map, each cadet sees classmates\' ships where they are now, with the ship name and the name as set above. A ship whose cadet is inside a place is dim. Nobody sees another cadet\'s answers, numbers or cards. Nothing a child types reaches another child.' + (NEARNOW ? ` ${NEARNOW}` : '') : 'Seeing each other is off: no classmates\' ships in space.',
+    $('near').value === 'on' ? 'Seeing each other is on: each cadet sees classmates\' ships in space where they are now (with the ship name and the name as set above; a ship whose cadet is inside a place is dim), and the classmates in the same room or scene in every place, each as their own cadet. A battle can start when two ships meet at a galaxy. Nobody sees another cadet\'s answers, numbers or cards. Nothing a child types reaches another child.' + (NEARNOW ? ` ${NEARNOW}` : '') : 'Seeing each other is off: no classmates in space or in places.',
     $('testtools').value === '1' ? 'The test page (cards-test.html) is on: a cadet can take a starter pack of 15 cards there, once, to try the board and battles before the game gives out the new cards. Use it with made-up cadets only, and turn it off before a class uses this folder.' : ''
   ].filter(Boolean).map(t => `<p style="margin:4px 0">${t}</p>`).join(''); }
 let NEARNOW = '';      /* [0.4.4] how many are in space and in places now */
