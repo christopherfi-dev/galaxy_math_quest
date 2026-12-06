@@ -1,9 +1,7 @@
-Server update: game 124.13, server 0.4.3
+Server update: game 124.16, server 0.4.3
 =========================================
 
-WAIT: do not use these steps. Marc chose one server update when everything is ready (6 December, later). New steps for game 124.15 will replace this page.
-
-For Marc's test folder (/gmq-test/). Updated 6 December 2026: game 124.13 and server 0.4.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks (on the class link, once the server is done). Seven steps, about 10 minutes. Do it between lessons.
+For Marc's test folder (/gmq-test/). Updated 6 December 2026: game 124.16, server 0.4.3 and card list v1.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks. Your new battle balance: AP halved in fives, the Main Shield 100, a shield from a card stops only its own number, the practice ship has 30 AP. The station shows the same part numbers as the battle, with four levels for every part. Seven steps, about 10 minutes. Do it between lessons, and write to the main thread straight after (step 7).
 
 Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.
 
@@ -50,20 +48,20 @@ You should see config.php. If not, stop.
 
 2. Back up the folder and the saved games.
 
-    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1205 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1205 && ls /root'
+    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1206 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1206 && ls /root'
 
-You should see gmq-test-backup-1205 and gmq-test-data-backup-1205.
+You should see gmq-test-backup-1206 and gmq-test-data-backup-1206.
 
 3. Download the new zip (about 80 MB; it downloads on the server, not on this computer).
 
-    ssh $S 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/213b6118cc651886bc59dee07c28864094bd8872/engines/gmq-world/GMQ_Server_Test_Folder.zip'
+    ssh $S 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/c3225288477f1a44004a408415197886addcebc5/engines/gmq-world/GMQ_Server_Test_Folder.zip'
 
 4. Check its fingerprint.
 
     ssh $S 'sha256sum /var/www/html/gmq-test.zip'
 
 It must print exactly:
-e3975d452903ac69a9b411a11b383be7bd9ba804bf2f1afb1df12c6fd4cb4577
+01489d5655df623bb7e0b1c459022de488ba814ed0aced273f44a9ddd9b0832a
 
 If it prints anything else, delete it and stop:
 
@@ -83,11 +81,11 @@ The last number should be 646 or more (the room pictures).
 
 - Your site + /gmq-test/teacher.html: every line green; the version says 0.4.3.
 
-- Your site + /gmq-test/: it says Sketch version 124.13.
+- Your site + /gmq-test/: it says Sketch version 124.16.
 
-- A battle on two iPads (about 5 minutes), on your site + /gmq-test/ (it already has 124.13). Log in as two cadets on two iPads, and start a live battle between them. On the first iPad, close the game in the middle of the battle. The second iPad goes on: the computer flies the first ship. Finish the battle. Then open the game again on the first iPad: it says once how the battle ended, and it can invite someone new straight away. Nobody is told "still in a battle".
+- A battle on two iPads (about 5 minutes), on your site + /gmq-test/ (it already has 124.16). Log in as two cadets on two iPads, and start a live battle between them. On the first iPad, close the game in the middle of the battle. The second iPad goes on: the computer flies the first ship. Finish the battle. Then open the game again on the first iPad: it says once how the battle ended, and it can invite someone new straight away. Nobody is told "still in a battle".
 
-- Then write to the main thread: "The server is done. Move the class link to 124.13." The class link moves to 124.13 after that, never before, so the new game never meets the old server. Each iPad gets it the next time the page is opened, and a child keeps their game.
+- Then write to the main thread: "The server is done. Move the class link to 124.16." The class link moves to 124.16 within minutes, never before, so the new game never meets the old server. Until it moves, a live battle on the class link asks the children to reload, because the server has the new card list. Each iPad gets 124.16 the next time the page is opened, and a child keeps their game.
 
 - If it still shows an old version after a minute, PHP may keep old code. Look first:
 
@@ -99,11 +97,11 @@ Then reload the one it names, for example:
 
 Undo (only if something went wrong):
 
-    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1205 /var/www/html/gmq-test'
+    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1206 /var/www/html/gmq-test'
 
 Only if the saved games look wrong too (the update never writes to them):
 
-    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1205 /var/www/gmq-test-data'
+    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1206 /var/www/gmq-test-data'
 
 Give the Mac its own key (optional, about 5 minutes)
 ----------------------------------------
