@@ -1,5 +1,7 @@
 # Server update: game 124.13, server 0.4.3 (6 December 2026)
 
+**WAIT: do not use these steps. Marc chose one server update when everything is ready (6 December, later). New steps for game 124.15 will replace this page.**
+
 The page with Copy buttons: https://christopherfi-dev.github.io/galaxy_math_quest/teacher/server-update.html
 
 

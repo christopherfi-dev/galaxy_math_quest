@@ -1,6 +1,8 @@
 Server update: game 124.13, server 0.4.3
 =========================================
 
+WAIT: do not use these steps. Marc chose one server update when everything is ready (6 December, later). New steps for game 124.15 will replace this page.
+
 For Marc's test folder (/gmq-test/). Updated 6 December 2026: game 124.13 and server 0.4.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks (on the class link, once the server is done). Seven steps, about 10 minutes. Do it between lessons.
 
 Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.

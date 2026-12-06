@@ -1667,3 +1667,13 @@ These are Marc's words, tidied. They are not on the form above.
   - Neutron Reactor, "The most resilient core": 25 HP, but the Stellar Reactor has 40. Also untrue before (15 against 30).
   - Proton Generator, "The top choice for durability": 30 HP, the same as the Quantum Dynamo, and less than the Galaxy Battery (40). Also so before.
   - The red parts of Engine, Weapons and Power are called "Below the middle" on the reveal card, but they are now equal to the green (middle) one in HP + AP.
+
+### 6 December, later — Marc chooses (d), and one server update
+
+- **Marc's words:** "I agree with your first 2. and server update when all is ready"
+- **Read as [the main thread's reading, told to Marc]:** the first two proposals in `proposals/GMQ_Ship_Part_Numbers_v1_2026-12-06.md`:
+  - **(d) for his four-level rule [Source: Marc]:** Neutron Reactor 23 HP / 0 AP, Quantum Reactor 18 / 10, Pulsar Phaser 3 / 15, Proton Generator 28 / 0. The battle's floor goes from 5 HP to 1 HP, so the Pulsar Phaser flies 3 (one set of numbers). Every part now has four levels.
+  - **The Astrolabe Navigator stays 5 / 5 [Source: Marc]:** his halving rule holds; it is simply weaker than green, like the Quantum Deflector.
+  - Still open, later: the three 2023 descriptions; a story line on "My ship" for the new numbers; the upgrade cards' +3 AP.
+- **"Server update when all is ready" [Source: Marc]:** no separate 124.13 update. One server update when the game with (d) (124.15), the checks, the zip and the steps are ready. Then the class link moves right after, on his words "The server is done. Move the class link to 124.15." Read as: the turn cards (job 6) come in a later update, because they need his choices first.
+- **The 124.14 lanes (6 December):** 64 checks in four lanes (the 54 plus 10 battle checks: battle_cards_set, battle_engine, friendly_ship_table, lucky_draw, battle_foe, battle_own, friendly_own_ship, battle_live, friendly_live_engine, server_zip). Results recorded in `checks/RUN_ALL.md`.
