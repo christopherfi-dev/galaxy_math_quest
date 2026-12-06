@@ -2108,9 +2108,10 @@ var GMQRooms = (function () {
       var dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), step = 430 * depthH(R, o.y) / R.depth.hFront * dt;
       if (ALIVE.reduce || d > 700) { o.x = o.tx; o.y = o.ty; } else if (d > 0.5 && step > 0) { var f = Math.min(1, step / d); o.x += dx * f; o.y += dy * f; }
       var h = depthH(R, o.y); placeSprite(o.d, R, o.x, o.y, h, false, 0); o.d._img.style.filter = lightFilter(S.room);
+      var fz = Math.max(30, 12 / (view.scale || 1)); o.tag.style.fontSize = fz + 'px'; o.fz = fz;      // [124.20] never smaller than about 12 px on the screen (a phone)
       o.tag.style.left = o.x + 'px'; o.tag.style.top = (o.y - h - 6) + 'px'; o.h = h; });
     var shown = [], ks = Object.keys(mates).filter(function (k) { return mates[k].room === S.room; }).sort(function (a, b) { var A = mates[a], B = mates[b]; return Math.hypot(A.x - S.x, A.y - S.y) - Math.hypot(B.x - S.x, B.y - S.y); });      // [124.20] the nearest few names, none over another
-    ks.forEach(function (k) { var o = mates[k], w = (o.tag.textContent || '').length * 17 + 30, t = o.y - o.h - 6, b = [o.x - w / 2, t - 46, o.x + w / 2, t];
+    ks.forEach(function (k) { var o = mates[k], f = (o.fz || 30) / 30, w = ((o.tag.textContent || '').length * 17 + 30) * f, t = o.y - o.h - 6, b = [o.x - w / 2, t - 46 * f, o.x + w / 2, t];
       var ok = shown.length < 4 && !shown.some(function (p) { return b[0] < p[2] + 6 && b[2] > p[0] - 6 && b[1] < p[3] + 4 && b[3] > p[1] - 4; }); if (ok) shown.push(b); o.tag.style.display = ok ? '' : 'none'; }); }
   function hitMate(x, y) { var best = null, bd = 1e9; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room !== S.room || !o.h) return; var w = o.h * 0.42, d = Math.hypot(x - o.x, y - (o.y - o.h / 2)); if (x > o.x - w && x < o.x + w && y > o.y - o.h && y < o.y + 12 && d < bd) { bd = d; best = k; } }); return best; }      // the one under the finger
   function matesAt() { var out = []; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room === S.room) out.push({ id: k, x: o.x, y: o.y, h: o.h || 0 }); }); return out; }

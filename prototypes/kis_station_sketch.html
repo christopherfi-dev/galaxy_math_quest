@@ -3742,14 +3742,22 @@ function nearLineSync() { const keep = {}, L = NEARLINE[S.mode], sc = L && L.roo
   Object.keys(NEARLN).forEach(k => { if (!keep[k]) delete NEARLN[k]; }); }
 /* [124.20] names: collected while the classmates are drawn, then drawn together: the nearest few to the child first, never one over another. The rest show their
    name when tapped or looked at. */
-const NEARTAGS = [];
+const NEARTAGS = [], NEARTXT = [];
+/* [124.20] every word the game itself writes on the picture (door signs, room and thing labels, the place's name...) is noted for a moment, so a classmate's
+   name is never drawn over or under one. Noted only while classmates are shown. */
+(function () { const f = cx.fillText.bind(cx); cx.fillText = function (t, x, y, mw) {
+  if (NEAR.live && !NEAR.inTag) try { const w = cx.measureText(t).width, m = /(\d+(?:\.\d+)?)px/.exec(cx.font), h = m ? +m[1] : 12, al = cx.textAlign, bl = cx.textBaseline,
+      x0 = al === 'center' ? x - w / 2 : (al === 'right' || al === 'end') ? x - w : x, y0 = bl === 'middle' ? y - h / 2 : (bl === 'top' || bl === 'hanging') ? y : bl === 'bottom' ? y - h : y - h * .8;
+    NEARTXT.push([x0 - 8, y0 - 5, x0 + w + 8, y0 + h + 5, tNow]); if (NEARTXT.length > 600) NEARTXT.splice(0, NEARTXT.length - 600); } catch (e) {}
+  return f(t, x, y, mw); }; })();
 function nearTag(X, top, name, fs) { NEARTAGS.push({ X, top, name, fs }); }
-function nearTagFlush(meX, meY) { const L = NEARTAGS.splice(0), placed = [];
-  L.sort((a, b) => Math.hypot(a.X - meX, a.top - meY) - Math.hypot(b.X - meX, b.top - meY));
+function nearTagFlush(meX, meY) { const L = NEARTAGS.splice(0), placed = [], taken = NEARTXT.filter(b => b[4] >= tNow - .2).concat(nearTitle());
+  if (S.mode === 'station') { const k = Math.max(2.4, Math.min(3.6, vw * .0045)), mw = W * k, mh = H * k; taken.push([vw - mw - 15, 5, vw - 5, mh + 24]); }      /* the station's minimap */
+  L.sort((a, b) => Math.hypot(a.X - meX, a.top - meY) - Math.hypot(b.X - meX, b.top - meY)); NEAR.inTag = true;
   for (const t of L) { if (placed.length >= 4) break; cx.font = `700 ${t.fs}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(t.name).width + 12; t.X = Math.max(w / 2 + 2, Math.min(vw - w / 2 - 2, t.X)); const b = [t.X - w / 2, t.top - t.fs * .8, t.X + w / 2, t.top + t.fs * .8];
-    if (placed.some(p => b[0] < p[2] + 3 && b[2] > p[0] - 3 && b[1] < p[3] + 2 && b[3] > p[1] - 2)) continue; placed.push(b);
+    const hit = p => b[0] < p[2] + 3 && b[2] > p[0] - 3 && b[1] < p[3] + 2 && b[3] > p[1] - 2; if (placed.some(hit) || taken.some(hit)) continue; placed.push(b);
     cx.fillStyle = 'rgba(6,9,18,.82)'; rr(b[0], b[1], w, t.fs * 1.6, 6); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t.name, t.X, t.top + 1); cx.textBaseline = 'alphabetic'; }
-  NEAR.tagsShown = placed.length; NEAR.tagBoxes = placed; }
+  NEAR.inTag = false; NEAR.tagsShown = placed.length; NEAR.tagBoxes = placed; NEAR.tagTaken = taken.map(b => b.slice(0, 4)); }      /* a name that would cover a word is not shown: the cadet can still be tapped */
 /* the classmates of this scene, then the child's own figure on top */
 function nearLineDraw(w, Y0, s) { const now = tNow; NEAR.lineDrawn = [];
   Object.keys(NEARLN).sort((a, b) => (NEARLN[b].row || 0) - (NEARLN[a].row || 0)).forEach(k => { const Y = Y0 - (NEARLN[k].row || 0) * s * .26;      /* back rows first, a little higher */ const o = NEARLN[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const d = o.tx - o.x;
@@ -12965,9 +12973,10 @@ var GMQRooms = (function () {
       var dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), step = 430 * depthH(R, o.y) / R.depth.hFront * dt;
       if (ALIVE.reduce || d > 700) { o.x = o.tx; o.y = o.ty; } else if (d > 0.5 && step > 0) { var f = Math.min(1, step / d); o.x += dx * f; o.y += dy * f; }
       var h = depthH(R, o.y); placeSprite(o.d, R, o.x, o.y, h, false, 0); o.d._img.style.filter = lightFilter(S.room);
+      var fz = Math.max(30, 12 / (view.scale || 1)); o.tag.style.fontSize = fz + 'px'; o.fz = fz;      // [124.20] never smaller than about 12 px on the screen (a phone)
       o.tag.style.left = o.x + 'px'; o.tag.style.top = (o.y - h - 6) + 'px'; o.h = h; });
     var shown = [], ks = Object.keys(mates).filter(function (k) { return mates[k].room === S.room; }).sort(function (a, b) { var A = mates[a], B = mates[b]; return Math.hypot(A.x - S.x, A.y - S.y) - Math.hypot(B.x - S.x, B.y - S.y); });      // [124.20] the nearest few names, none over another
-    ks.forEach(function (k) { var o = mates[k], w = (o.tag.textContent || '').length * 17 + 30, t = o.y - o.h - 6, b = [o.x - w / 2, t - 46, o.x + w / 2, t];
+    ks.forEach(function (k) { var o = mates[k], f = (o.fz || 30) / 30, w = ((o.tag.textContent || '').length * 17 + 30) * f, t = o.y - o.h - 6, b = [o.x - w / 2, t - 46 * f, o.x + w / 2, t];
       var ok = shown.length < 4 && !shown.some(function (p) { return b[0] < p[2] + 6 && b[2] > p[0] - 6 && b[1] < p[3] + 4 && b[3] > p[1] - 4; }); if (ok) shown.push(b); o.tag.style.display = ok ? '' : 'none'; }); }
   function hitMate(x, y) { var best = null, bd = 1e9; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room !== S.room || !o.h) return; var w = o.h * 0.42, d = Math.hypot(x - o.x, y - (o.y - o.h / 2)); if (x > o.x - w && x < o.x + w && y > o.y - o.h && y < o.y + 12 && d < bd) { bd = d; best = k; } }); return best; }      // the one under the finger
   function matesAt() { var out = []; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room === S.room) out.push({ id: k, x: o.x, y: o.y, h: o.h || 0 }); }); return out; }
