@@ -848,7 +848,7 @@ const chime = () => { beep(660, .12); setTimeout(() => beep(880, .14), 110); set
      GMQMusic.setup({ ctx: function () { return the game's AudioContext }, pick: function () { return a place id }, busy: function () { return true while a task is open } });
      GMQMusic.setOn(true or false); GMQMusic.wake() on every tap; GMQMusic.pause(); GMQMusic.moment('solved' | 'card' | 'launch' | 'land' | 'win').
      The style of each place comes from Marc's mix (MIX); setStyle('A' or 'B') plays one style everywhere (the listening page).
-   For iPads: no AudioWorklet; webkitAudioContext is the fallback; no ?. and no ??.
+   For iPads: no AudioWorklet; webkitAudioContext is the fallback; no optional chaining and no nullish operator (old iPads cannot read them).
    ===================================================================== */
 var GMQMusic = (function () {
   'use strict';

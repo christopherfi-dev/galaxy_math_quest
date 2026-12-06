@@ -81,7 +81,9 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await p.click('#leave'); ok(await p.evaluate(() => !widget && $('toy').hidden), 'Leave closes the words'); expect(await last(), /You step back from the training screen\./, 'Leave: its words');
       // ---- a battle: music, drawing, keys
       await tapTrainer(); await p.evaluate(() => { MUS.on = true; musStart(); window.__draws = 0; const d = window.drawObj; window.drawObj = function (id) { window.__draws++; return d(id); }; });
-      ok(await p.evaluate(() => !!MUS.timer), 'the game\'s music is on before the battle');
+      /* [124.19] the music is Music v2 (GMQMusic): playing = on and its level up; paused = its level down (v88's MUS.timer is gone) */
+      const musPlaying = () => p.evaluate(() => GMQMusic.isOn() && GMQMusic.stats().master > .05 && AC && AC.state === 'running'), musQuiet = () => p.evaluate(() => GMQMusic.stats().master < .01);
+      await p.waitForTimeout(1500); ok(await musPlaying(), 'the game\'s music is on before the battle');
       await openBattle();
       const box = await p.evaluate(() => { const r = document.getElementById('gmqbattle').getBoundingClientRect(); return [r.left, r.top, r.width, r.height, innerWidth, innerHeight]; });
       ok(box[0] === 0 && box[1] === 0 && Math.abs(box[2] - box[4]) < 1 && Math.abs(box[3] - box[5]) < 1, 'the battle covers the whole screen: ' + box.join(','));
@@ -92,8 +94,8 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await fr.locator('#olook').tap(); await fr.locator('#odeckv.open').waitFor({ timeout: 5000 });
       { const n = await fr.locator('#odeckv #ogrid .dc').count(); ok(n >= 15 && n <= 19, '"Look at my deck" shows the whole deck on its own screen: ' + n + ' cards'); }
       await fr.locator('#oclose').tap(); await fr.locator('#ownsetup.open').waitFor({ timeout: 5000 }); ok(!(await fr.locator('#odeckv.open').count()), 'and Back returns to the start screen');
-      ok(await p.evaluate(() => !MUS.timer), 'the game\'s music stops while the battle is open');
-      await p.evaluate(() => { document.dispatchEvent(new Event('pointerdown')); document.dispatchEvent(new Event('click')); }); ok(await p.evaluate(() => !MUS.timer), 'a tap does not wake the game\'s music under the battle');
+      await p.waitForTimeout(800); ok(await musQuiet(), 'the game\'s music stops while the battle is open (after its 0.6 s fade)');
+      await p.evaluate(() => { document.dispatchEvent(new Event('pointerdown')); document.dispatchEvent(new Event('click')); }); await p.waitForTimeout(800); ok(await musQuiet(), 'a tap does not wake the game\'s music under the battle');
       await p.evaluate(() => { window.__draws = 0; }); await p.waitForTimeout(400); ok(await p.evaluate(() => window.__draws === 0), 'the game draws nothing under the battle');
       { const n = await p.evaluate(() => lines.length); await p.evaluate(() => { $('cmd').value = ''; $('cmd').focus(); }); await p.keyboard.type('look ship'); await p.keyboard.press('Enter');
         ok(await p.evaluate(n => $('cmd').value === '' && lines.length === n && GMQBattleOwn.isOpen(), n), 'keys and the typing box do nothing underneath'); await p.evaluate(() => { $('cmd').blur(); act('look ship'); }); ok(await p.evaluate(n => lines.length === n, n), 'a command does nothing underneath'); }
@@ -105,7 +107,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await fr.locator('#bnew').click(); await closed();      // Leave, in the middle (the battle's confirm is accepted)
       let n = await bat(); ok(n.used === 0 && n.left === 3 && n.half, 'leaving in the middle does not count, and the battle is kept: ' + JSON.stringify(n));
       expect(await last(), /^You leave the battle\. It is saved\. Tap the training screen to go on with it\.$/, 'leaving: its words');
-      ok(await p.evaluate(() => !!MUS.timer), 'the game\'s music starts again after the battle'); await p.evaluate(() => { MUS.on = false; musStop(); });
+      await p.waitForTimeout(1500); ok(await musPlaying(), 'the game\'s music starts again after the battle'); await p.evaluate(() => { MUS.on = false; GMQMusic.setOn(false); });
       await p.evaluate(() => { window.__draws = 0; }); await p.waitForTimeout(300); ok(await p.evaluate(() => window.__draws > 0), 'the game draws again after the battle');
       // ---- closed and opened again: the half-finished battle is offered, and goes on
       await p.reload(); await p.waitForTimeout(600); await toLaunch();
