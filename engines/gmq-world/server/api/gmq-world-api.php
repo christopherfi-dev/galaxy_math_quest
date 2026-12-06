@@ -40,7 +40,7 @@
 declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0');
 
-const VERSION = '0.4.3';
+const VERSION = '0.4.4';
 $CONFIG = file_exists(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
 if (!is_array($CONFIG)) $CONFIG = [];
 $DATA = rtrim((string)($CONFIG['data_dir'] ?? (__DIR__ . '/data')), '/');
@@ -275,7 +275,7 @@ function cadetOut(array $s, array $class, array $more = []): array {
         'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))] + $more;      // [0.4] the game shows the same count      // the page may send this iPad's own game as the first save
 }
 function allowOf(array $class): string { return implode(', ', is_array($class['allow'] ?? null) ? $class['allow'] : []); }
-function shareOf(array $class): array { return ['board' => !empty($class['board']), 'battles' => (string)($class['battles'] ?? 'off'), 'show' => (string)($class['show'] ?? 'cadet'), 'live' => (string)($class['live'] ?? 'on'), 'test_tools' => !empty($class['test_tools'])]; }
+function shareOf(array $class): array { return ['board' => !empty($class['board']), 'battles' => (string)($class['battles'] ?? 'off'), 'show' => (string)($class['show'] ?? 'cadet'), 'live' => (string)($class['live'] ?? 'on'), 'near' => (string)($class['near'] ?? 'off'), 'test_tools' => !empty($class['test_tools'])]; }
 
 if ($action === 'health') {                                     // anyone may ask: it says what works, never a path, a key or a name
     $probe = ''; $word = '';
@@ -319,7 +319,7 @@ if ($action === 'join') {
 if ($action === 'logout') { $_SESSION = []; session_destroy(); out(['ok' => true]); }
 
 /* everything below needs a cadet who is logged in, or the teacher */
-if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 'deck', 'rivals', 'battle_start', 'battle_accept', 'battle_cancel', 'battle_end', 'news_seen', 'test_starter', 'ship_offer', 'ship_pick', 'room', 'invite', 'invite_cancel', 'invite_answer', 'live', 'live_move', 'live_leave', 'live_end'], true)) {
+if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 'deck', 'rivals', 'battle_start', 'battle_accept', 'battle_cancel', 'battle_end', 'news_seen', 'test_starter', 'ship_offer', 'ship_pick', 'room', 'invite', 'invite_cancel', 'invite_answer', 'live', 'live_move', 'live_leave', 'live_end', 'near'], true)) {
     $code = (string)($_SESSION['class'] ?? ''); $id = (string)($_SESSION['id'] ?? ''); needStudent();
     $class = readJson(classPath($code)) ?? ['name' => '']; $path = studentPath($code, $id);
 
@@ -364,6 +364,7 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
             return [200, ['ok' => true, 'saved_at' => $s['saved_at'], 'rev' => $s['rev'], 'ship' => $s['ship'], 'news' => array_values($s['news'] ?? []),
                 'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($state, (int)($s['live_used'] ?? 0))] + ($changed ? ['cards' => $state['cards']] : [])];      // [0.4] the count, with live battles
         });
+        if (!empty($res[1]['ok'])) $res[1]['near'] = (string)($class['near'] ?? 'off');      // [0.4.4] the Desk's "Seeing each other" switch: the game asks where classmates are only while it is on
         out($res[1], $res[0]);
     }
     if ($action === 'code') {                                     // a real-life task: the teacher's code is checked here, and is never sent to the page
@@ -389,6 +390,7 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
     if ($action === 'news_seen') { withLocks([cadetLock($code, $id)], static function () use ($path) { $s = needStudent(); $s['news'] = []; writeJson($path, $s); }); out(['ok' => true]); }
     if ($action === 'ask') askAI($class);
     if (in_array($action, ['room', 'invite', 'invite_cancel', 'invite_answer', 'live', 'live_move', 'live_leave', 'live_end'], true)) { require_once __DIR__ . '/gmq-world-cards.php'; require __DIR__ . '/gmq-world-live.php'; liveAction($action, $in, $code, $id, $class); }      // [0.4] live battles
+    if ($action === 'near') { require_once __DIR__ . '/gmq-world-cards.php'; require_once __DIR__ . '/gmq-world-live.php'; require __DIR__ . '/gmq-world-near.php'; nearAction($in, $code, $id, $class); }      // [0.4.4] seeing each other
     require_once __DIR__ . '/gmq-world-cards.php';                // the class card board and battles
     cardsAction($action, $in, $code, $id, $class);
 }
@@ -476,6 +478,7 @@ if (strpos($action, 't_') === 0) {
             if (isset($in['battles']) && in_array($in['battles'], ['off', 'friendly', 'swap', 'away-safe'], true)) $class['battles'] = $in['battles'];
             if (isset($in['show']) && in_array($in['show'], ['cadet', 'ship', 'first'], true)) $class['show'] = $in['show'];
             if (isset($in['live']) && in_array($in['live'], ['on', 'off'], true)) $class['live'] = $in['live'];          // [0.4] live battles in the battle room
+            if (isset($in['near']) && in_array($in['near'], ['on', 'off'], true)) $class['near'] = $in['near'];          // [0.4.4] seeing each other (off until the teacher turns it on)
             if (isset($in['test_tools'])) $class['test_tools'] = (bool)$in['test_tools'];
             if (isset($in['allow']) && is_string($in['allow'])) $class['allow'] = array_slice(array_values(array_unique(array_filter(array_map(static function ($n) { return cleanName($n, 16); }, explode(',', $in['allow']))))), 0, 60);   // real names the check refuses
             writeJson(classPath($code), $class);
@@ -484,6 +487,7 @@ if (strpos($action, 't_') === 0) {
     }
     if ($action === 't_board' || $action === 't_battles' || $action === 't_battle_record') { require __DIR__ . '/gmq-world-cards.php'; teacherCards($action, $code, $class); }
     if ($action === 't_live') { require_once __DIR__ . '/gmq-world-cards.php'; require __DIR__ . '/gmq-world-live.php'; teacherLive($code); }      // [0.4] the class's live battles
+    if ($action === 't_near') { require_once __DIR__ . '/gmq-world-cards.php'; require_once __DIR__ . '/gmq-world-live.php'; require __DIR__ . '/gmq-world-near.php'; teacherNear($code, $class); }      // [0.4.4]
     $id = slug((string)($in['id'] ?? '')); $path = studentPath($code, $id); if (!is_file($path)) fail('No such cadet.', 404);
     if ($action === 't_name') {
         $s = withLocks([cadetLock($code, $id)], static function () use ($path, $in) { $s = readJson($path); if (!$s) fail('No such cadet.', 404);

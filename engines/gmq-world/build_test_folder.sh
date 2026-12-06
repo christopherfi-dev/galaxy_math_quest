@@ -9,7 +9,7 @@ OUT="engines/gmq-world/GMQ_Server_Test_Folder.zip"
 TMP="$(mktemp -d)"; DIR="$TMP/gmq-test"
 mkdir -p "$DIR/api/constraints" "$DIR/tools"
 cp engines/gmq-world/server/index.html engines/gmq-world/server/teacher.html engines/gmq-world/server/cards-test.html "$DIR/"
-cp engines/gmq-world/server/api/gmq-world-api.php engines/gmq-world/server/api/gmq-world-cards.php engines/gmq-world/server/api/gmq-world-cardlist.php engines/gmq-world/server/api/gmq-world-shipnames.php engines/gmq-world/server/api/gmq-world-count.php engines/gmq-world/server/api/gmq-world-live.php engines/gmq-world/server/api/shipnames.json engines/gmq-world/server/api/config.sample.php "$DIR/api/"
+cp engines/gmq-world/server/api/gmq-world-api.php engines/gmq-world/server/api/gmq-world-cards.php engines/gmq-world/server/api/gmq-world-cardlist.php engines/gmq-world/server/api/gmq-world-shipnames.php engines/gmq-world/server/api/gmq-world-count.php engines/gmq-world/server/api/gmq-world-live.php engines/gmq-world/server/api/gmq-world-near.php engines/gmq-world/server/api/shipnames.json engines/gmq-world/server/api/config.sample.php "$DIR/api/"
 # the battle thread's card list, and its battle piece (GMQBattleOwn), copied as they are
 cp docs/battle/cards.json "$DIR/api/cards.json"
 sh engines/gmq-world/battle_piece.sh docs/battle/own.html > "$DIR/battle-piece.js"

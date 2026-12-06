@@ -199,12 +199,15 @@ function liveAction(string $action, array $in, string $code, string $id, array $
         if ($kind === 'friendly') { if (catalogue()['n'] === 0) fail('Friendly battles need the card list on the server (api/cards.json).', 503);
             if (!stationDone($me) && !stationDone($to)) fail('A friendly battle needs one of you to have your own ship: all 15 station tasks done. Try a practice battle.', 409); }
         foreach ([$me, $to] as $s) if (!empty($s['live']) && liveIn(liveFresh($code, (string)$s['live']), $s['id'])) fail($s['id'] === $id ? 'You are in a battle already.' : liveName($to)['cadet'] . ' is in a battle.', 409);      // [0.4.3] brought up to now
+        /* [0.4.4] a battle asked for in space [Source: Marc, 6 December: "Meet in space. ... The card battle game. Always."]: both ships at the same galaxy, on the map, not busy;
+           a "No thanks" stops the same classmate asking again for 5 minutes ('near_block'). In the battle room, as before: the classmate is in the room. */
+        $space = ($in['from'] ?? '') === 'space'; if ($space) { require_once __DIR__ . '/gmq-world-near.php'; $why = nearCanMeet($code, $id, $to, $class, $now); if ($why !== '') fail($why, 409); }
         $iid = token(8);
-        withLocks([roomLock($code)], static function () use ($code, $id, $to, $iid, $now, $kind, $prefs) {
+        withLocks([roomLock($code)], static function () use ($code, $id, $to, $iid, $now, $kind, $prefs, $space) {
             $r = readJson(roomPath($code)) ?? ['here' => [], 'invites' => []];
-            if ($now - (float)($r['here'][$to['id']] ?? 0) > liveCfg('room_seconds', 10)) fail(liveName($to)['cadet'] . ' is not in the battle room now.', 409);
+            if (!$space && $now - (float)($r['here'][$to['id']] ?? 0) > liveCfg('room_seconds', 10)) fail(liveName($to)['cadet'] . ' is not in the battle room now.', 409);
             foreach ((array)($r['invites'] ?? []) as $k => $v) if ($v['from'] === $id) unset($r['invites'][$k]);          // one invite at a time: a new one replaces the old
-            $r['invites'][$iid] = ['from' => $id, 'to' => $to['id'], 'at' => $now, 'ends' => $now + liveCfg('invite_seconds', 60), 'status' => 'open', 'kind' => $kind, 'prefs' => $prefs];
+            $r['invites'][$iid] = ['from' => $id, 'to' => $to['id'], 'at' => $now, 'ends' => $now + liveCfg('invite_seconds', 60), 'status' => 'open', 'kind' => $kind, 'prefs' => $prefs] + ($space ? ['where' => 'space'] : []);
             writeJson(roomPath($code), $r); });
         out(['ok' => true, 'invite' => ['id' => $iid, 'kind' => $kind, 'ends_in' => (int)round(liveCfg('invite_seconds', 60))]]);
     }
@@ -214,7 +217,7 @@ function liveAction(string $action, array $in, string $code, string $id, array $
             $r = readJson(roomPath($code)) ?? ['here' => [], 'invites' => []]; $v = $r['invites'][$iid] ?? null;
             if (!$v || ($v['status'] ?? 'open') !== 'open' || ($action === 'invite_cancel' ? $v['from'] : $v['to']) !== $id) fail('That invite is not open now.', 409);
             if ($action === 'invite_answer' && $now > (float)$v['ends']) fail('That invite has run out of time.', 409);
-            if ($action === 'invite_cancel') unset($r['invites'][$iid]); elseif (!$yes) $r['invites'][$iid]['status'] = 'no'; else unset($r['invites'][$iid]);
+            if ($action === 'invite_cancel') unset($r['invites'][$iid]); elseif (!$yes) { $r['invites'][$iid]['status'] = 'no'; $r['noes'] = (array)($r['noes'] ?? []); $r['noes'][$v['from'] . '>' . $id] = $now; foreach ($r['noes'] as $k => $t) if ($now - (float)$t > 600) unset($r['noes'][$k]); } else unset($r['invites'][$iid]);      // [0.4.4] when, for the 5 minutes
             writeJson(roomPath($code), $r); return $v; });
         if (!$yes) out(['ok' => true]);
         /* a yes: one battle from each child, then the battle */

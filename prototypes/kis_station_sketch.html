@@ -317,6 +317,7 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tallyview .room .bg.lit { opacity: 0; transition: opacity 1.4s ease; }
 #tallyview .room.on .bg.lit { opacity: 1; }
 #tallyview .spr { position: absolute; pointer-events: none; transform-origin: 50% 100%; }
+.rm-mate { position: absolute; transform: translate(-50%, -100%); font: 700 30px "Andika", "Trebuchet MS", sans-serif; color: #fff; background: rgba(6,9,18,.8); padding: 2px 14px; border-radius: 12px; white-space: nowrap; pointer-events: none; z-index: 9000; }      /* [124.18] a classmate's name, over their head */
 #tallyview .spr img { display: block; width: 100%; height: 100%; transition: filter 1.4s ease; }
 #tallyview .spr .cad { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: filter 1.4s ease; transform-origin: 50% 100%; }
 #tallyview .spr .cad img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: none; }
@@ -494,7 +495,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="dirs" hidden></div>
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.17</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 124.18</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -1249,6 +1250,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (rude(raw)) return say('Kind words only, cadet. Try a command like: look, take, open, push, use, go.', '…');
   let shown = echoSafe(raw); const out = s => { if (s) say(s, shown); else { lines.push({ you: shown }); drawLog(); } };
   if (S.mode === 'intro' || S.mode === 'arrive') return out('Tap Next to go on.');
+  if (!widget) { const nt = nearPlaceTyped(text); if (nt) return out(nt); }      /* [124.18] look at a classmate here */
   if (!widget && lookPrep(text, out)) return;      /* [124.5] look under, behind, in: the Tally way, on the station, Voltara, the small worlds and Xylophora */
   if (S.mode === 'space') return actSpace(text, out);
   if (S.mode === 'planet') return actPlanet(text, out);
@@ -1859,7 +1861,7 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
 /* [v124.2] once netAdopt has the cadet in (and their game is not open on another iPad), the game starts. A wrapper, so the server patch's own text
    (engines/gmq-world/wiring/net_v03.js, change 4) stays exactly as it made it. */
 { const adopt = netAdopt; netAdopt = function (r) { let note = ''; try { note = sessionStorage.getItem('gmq-net-note') || ''; if (note) sessionStorage.removeItem('gmq-net-note'); } catch (e) {}
-  const x = adopt(r);
+  const x = adopt(r); try { if (NET.on) nearSet(!!(r.share && r.share.near === 'on')); } catch (e) {}      /* [124.18] the Desk's "Seeing each other" switch, from the log-in answer */
   if (NET.on && !NET.moved) { if (note) { if (widget && widget.kind === 'netwait') closeToy(); say(note); } netOpen(); if (note && !lines.some(l => l.text === note)) say(note); }      /* and again if the game's opening cleared the strip (the cadet's faces do: server_wiring_test) */      /* [124.6] the server's note ("Your Commander changed your game.") first, on its reading card, and then the game's own opening, which queues after it (server_zip_test 8.5). The "Getting your game ready…" desk closes first: said under it, the note opened no card, and the ship-name picker covered it (124.2; battle_way_test 7) */
   else if (note) { try { if (!sessionStorage.getItem('gmq-net-note')) sessionStorage.setItem('gmq-net-note', note); } catch (e) {} }      /* the page starts again (netFirst): the note waits for it */
   return x; }; }
@@ -1900,6 +1902,7 @@ function netLogin(msg) { netShut(); clearTimeout(NETGATE.tm); widget = { kind: '
   $('try').onclick = go; ['lc', 'ln', 'lp'].forEach(id => $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); $('lp').oninput = () => $('lp').value = $('lp').value.replace(/[^0-9]/g, '').slice(0, 4); }
 function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind === 'moved')) netMoved(); return; } clearTimeout(NET.tm); const send = async () => { $('netstate').textContent = 'saving…'; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); }); const r = await netCall({ action: 'save', state: S, rev: NET.rev, caps: ['rev', 'cards'] });
     if (r && r.ok && r.live_used != null) NET.liveUsed = +r.live_used || 0;
+    if (r && r.ok && r.near != null) nearSet(r.near === 'on');      /* [124.18] the Desk's "Seeing each other" switch */
     if (r && r.ok) { $('netstate').textContent = 'saved'; netRevSet(NET.name, r.rev); if (r.cards) { S.cards = r.cards; save(); drawCards(); if (typeof cardsSoon === 'function') cardsSoon(); } netShip(r.ship); netNews(r.news); }
     else if (r && r.status === 409 && r.moved) netMoved();
     else if (r && r.status === 409 && r.newer) { NET.on = false; netCall({ action: 'load' }).then(x => { if (x && x.ok) netTake(x, 'Your Commander changed your game.'); }); }
@@ -3050,7 +3053,7 @@ function drawAstro(X, Y, s, moving, dir, step) {      // four facings, a leg and
   else { cx.strokeStyle = '#9fb0c8'; cx.lineWidth = s * .04; cx.beginPath(); cx.arc(X, Y - s * .26 - bob, s * .15, .25, Math.PI - .25); cx.stroke(); cx.fillStyle = '#8795ab'; rr(X - s * .12, Y - s * .16 - bob, s * .24, s * .12, 3); cx.fill(); ol(1.5); cx.fillStyle = '#c9d2df'; rr(X - s * .1, Y - s * .46 - bob, s * .2, s * .07, 3); cx.fill(); cx.fillStyle = '#ff5a4d'; circ(X, Y - s * .48 - bob, s * .04); cx.fill(); }
   if (has('badge') && dir !== 'up') { cx.fillStyle = '#f2c94c'; circ(X + (side ? fd * s * .06 : s * .11), Y + s * .02 - bob, s * .05); cx.fill(); ol(1); }
 }
-function drawPlayer() { drawAstro(sx(P.x) + ts / 2, sy(P.y) + ts / 2 - ts * .1, ts * 1.36, P.route.length > 0, P.dir, P.step); }
+function drawPlayer() { const X = sx(P.x) + ts / 2, Y = sy(P.y) + ts / 2 - ts * .1, s = ts * 1.36; if (!nearPaint(X, Y, s, myCadet(), P.dir, P.route.length > 0, P.step)) drawAstro(X, Y, s, P.route.length > 0, P.dir, P.step); }      /* [124.18] the child's own painted cadet (Marc's decision 3); the drawn astronaut until the picture loads */
 function rockAt(X, Y, R, seed) {
   cx.fillStyle = '#868d9c'; cx.beginPath(); for (let i = 0; i < 9; i++) { const an = i / 9 * 6.283, r = R * (.78 + .22 * Math.sin(seed * 12.9898 + i * 4.1)); cx[i ? 'lineTo' : 'moveTo'](X + Math.cos(an) * r, Y + Math.sin(an) * r); } cx.closePath(); cx.fill(); ol(1.5);
   cx.fillStyle = 'rgba(40,45,60,.45)'; cx.beginPath(); cx.arc(X, Y, R * .72, .3, 2.6); cx.fill(); cx.fillStyle = '#5f6675'; circ(X - R * .2, Y - R * .15, R * .2); cx.fill(); circ(X + R * .25, Y + R * .1, R * .13); cx.fill(); cx.fillStyle = 'rgba(255,255,255,.3)'; circ(X - R * .32, Y - R * .38, R * .12); cx.fill();
@@ -3120,7 +3123,7 @@ function frame1(now) {
   for (const d of DUST) { d.t -= dt; cx.fillStyle = `rgba(200,210,225,${Math.max(0, d.t) * .6})`; circ(sx(d.x), sy(d.y) - (.5 - d.t) * ts * .2, ts * (.05 + (.5 - d.t) * .12)); cx.fill(); } while (DUST.length && DUST[0].t <= 0) DUST.shift();
   // things and people, sorted so nearer ones overlap further ones
   const order = ['stack', 'crate', 'ship', 'locker', 'panel', 'robot', 'table', 'drawer', 'chair', 'console', 'trainer', 'chest', 'core', 'toolbox', 'cannon', 'ammo', 'junk', 'battery', 'easel', 'bench'].map(id => [objTiles(id)[0][1] + (id === 'ship' ? 2.4 : 0), () => drawObj(id)]);
-  order.push([10.4, drawCargo]); order.push([P.y, drawPlayer]); if (S.bot) order.push([BOT.y - .01, () => botDraw(sx(BOT.x) + ts / 2, sy(BOT.y) + ts / 2, true)]);
+  order.push([10.4, drawCargo]); order.push([P.y, drawPlayer]); Object.keys(NEARST).forEach(k => { const o = NEARST[k]; if (o.room === S.room) order.push([o.y - .005, () => nearStationDraw(o)]); });      /* [124.18] classmates in this room */ if (S.bot) order.push([BOT.y - .01, () => botDraw(sx(BOT.x) + ts / 2, sy(BOT.y) + ts / 2, true)]);
   order.sort((a, b) => a[0] - b[0]).forEach(o => o[1]());
   drawDrones(dt);
   if (battle) drawField();
@@ -3154,6 +3157,317 @@ const GAL = {
 const SP = { x: .5, y: .6, to: null, ang: -Math.PI / 2, zoom: 0 };
 const GHOSTS = [{ a: 'numerix', b: 'databa', n: 'Cadet 4', p: 0 }, { a: 'metrica', b: 'geometrica', n: 'Cadet 9', p: 2 }];
 const ghostPos = g => { const k = .5 + .5 * Math.sin(tNow * .12 + g.p), A = GAL[g.a], B = GAL[g.b]; return [A.x + (B.x - A.x) * k, A.y + (B.y - A.y) * k + Math.sin(tNow * .3 + g.p) * .03, Math.cos(tNow * .12 + g.p) > 0 ? 1 : -1]; };
+/* [124.18] SEEING EACH OTHER, step 1: classmates' own ships on the space map. [Source: Marc, 6 December: "Yes to having them see each other. And being able
+   to battle that way in space." The plan: proposals/GMQ_Seeing_Each_Other_Plan_v1_2026-12-06.md, agreed by the main thread; the battle from space and the
+   places wait on Marc's answers.] Only with a server and the Desk's switch "Seeing each other" on (NEAR.on: the server says so in its answers). Then, every
+   2 seconds while the page is showing, the iPad says where it is (action 'near': a galaxy, a flight, or a place, and busy) and gets back the classmates seen in
+   the last 10 seconds: a hidden id, the name (the server's own records), the ship's name, five part colours, where, busy. Nothing a child types is sent.
+   With no server (the preview), or the switch off: no calls at all, and the two pretend ships fly as before. */
+const NEAR = { on: false, live: false, mates: [], tm: 0, calling: false, sent: false, sel: '', show: {}, lay: {}, drawn: [], r: null, ask: '', note: '', busy: false };
+const NEARPLACE = { station: 'on the KIS Station', planet: 'on Planet Voltara', world: 'on a small world', chrono: 'on Planet Chronosia', xylo: 'on Planet Xylophora', len: 'on Planet Brindaro', tally: 'on Tally Station', star: 'on the mission ship', trade: 'at the trade market' };
+const NEARGAL = { station: 'station', planet: 'numerix', world: 'numerix', trade: 'numerix', chrono: 'metrica', xylo: 'metrica', len: 'metrica', tally: 'databa', star: 'databa' };
+const NEARTIER = ['#ff5a4d', '#3fd06a', '#7fd3ff', '#ffd25e'];      /* the part colours: red, green, light blue, gold (PTIER) */
+/* where this iPad is: only ids from fixed lists */
+function nearWhere() {
+  if (S.mode === 'space') {
+    if (widget && (widget.kind === 'market' || widget.kind === 'trade')) return { where: 'place', g: 'numerix', place: 'trade', busy: true };
+    if (SP.to && SP.from && GAL[SP.from] && SP.from !== SP.to) { const A = GAL[SP.from], B = GAL[SP.to], tot = Math.hypot(B.x - A.x, B.y - A.y) || 1, left = Math.hypot(B.x - SP.x, B.y - SP.y); return { where: 'fly', from: SP.from, to: SP.to, part: Math.round(Math.max(0, Math.min(1, 1 - left / tot)) * 1000) / 1000, busy: true }; }
+    const g = SP.to || S.at; if (!g || !GAL[g]) return null;
+    return { where: 'galaxy', g, busy: !!((widget && widget.kind !== 'nearask') || SP.to) }; }      /* asking for a battle is not a task */
+  const place = NEARPLACE[S.mode] && S.mode !== 'trade' ? S.mode : null; if (!place) return null;
+  const o = { where: 'place', g: S.at && GAL[S.at] ? S.at : NEARGAL[place], place, busy: true };
+  if (place === 'tally') { const t = TS(); if (TROOMS.indexOf(t.room) >= 0) Object.assign(o, { room: t.room, x: Math.round(t.x), y: Math.round(t.y), face: t.face || 'front' }); }      /* [124.18] places: the room and the spot */
+  if (NEARTILE[place] && NEARTILE[place].on()) { const me = place === 'chrono' ? [CM.px, CM.py] : place === 'xylo' ? [XM.px, XM.py] : [SM.px, SM.py]; Object.assign(o, { room: place === 'star' ? 'ship' : 'map', x: Math.round(me[0] * 10) / 10, y: Math.round(me[1] * 10) / 10, face: NEARFACE[(place === 'chrono' ? CM : place === 'xylo' ? XM : SM).dir] || 'front' }); }      /* [124.18] the tile maps: the tile */
+  else if (NEARLINE[place]) { const sc = NEARLINE[place].room(); if (sc) Object.assign(o, { room: sc, x: Math.round(PL.x * 1000) / 1000, y: 0, face: PL.face > 0 ? 'right' : 'left' }); }      /* [124.18] the scene and x along the ground */
+  if (place === 'station' && ['dock', 'shield', 'nav', 'launch', 'engine', 'weapons', 'power', 'store', 'tunnel'].indexOf(S.room) >= 0) Object.assign(o, { room: S.room, x: Math.round(P.x * 10) / 10, y: Math.round(P.y * 10) / 10, face: NEARFACE[P.dir] || 'front' });
+  return o; }
+function nearSoon(ms) { clearTimeout(NEAR.tm); NEAR.tm = setTimeout(nearTick, ms == null ? 2000 : ms); }
+function nearOff() { clearTimeout(NEAR.tm); NEAR.live = false; NEAR.mates = []; try { nearPlaceSync(); } catch (e) {} NEAR.sel = ''; NEAR.drawn = []; NEAR.r = null; NEAR.ask = ''; if (widget && widget.kind === 'nearask') closeToy(); }
+function nearSet(on) { const was = NEAR.on; NEAR.on = !!on; if (!NEAR.on) { if (NEAR.sent) { NEAR.sent = false; } nearOff(); } else if (!was) nearSoon(300); }
+async function nearTick() { clearTimeout(NEAR.tm);
+  if (!NET.on || !NEAR.on) return nearOff();      /* no calls: netAdopt and the save answers start it again */
+  if (document.hidden) return;      /* the page is hidden: no calls; visibilitychange starts it again */
+  const w = nearWhere();
+  if (!w) { if (NEAR.sent) { NEAR.sent = false; netCall({ action: 'near', here: false }); } NEAR.live = false; return nearSoon(3000); }      /* the start of the game, the cadet picker: a timer here, no call */
+  if (NEAR.calling) return nearSoon(); NEAR.calling = true; let r = null;
+  try { r = await netCall(Object.assign({ action: 'near' }, w)); } finally { NEAR.calling = false; }
+  if (r && r.ok && r.on === false) return nearSet(false);
+  if (r && r.ok) { NEAR.sent = true; nearTake(r.mates || []); nearPlaceSync(); nearAnswer(r); }
+  nearSoon(r && r.ok && r.every ? r.every * 1000 : 4000); }
+function nearTake(list) { const now = tNow, keep = {};
+  NEAR.mates = list.filter(m => m && m.id && GAL[m.g || m.to]).map(m => { keep[m.id] = 1; const o = Object.assign({}, m, { got: now }), sh = NEAR.show[m.id];
+    if (m.where === 'fly' && sh && sh.from === m.from && sh.to === m.to) {} else NEAR.show[m.id] = { from: m.from, to: m.to, p: m.where === 'fly' ? +m.part || 0 : 0 };
+    return o; });
+  Object.keys(NEAR.show).forEach(k => { if (!keep[k]) delete NEAR.show[k]; }); if (NEAR.sel && !keep[NEAR.sel]) NEAR.sel = '';
+  NEAR.live = true; }
+document.addEventListener('visibilitychange', () => { if (!NEAR.on || !NET.on) return; if (document.hidden) { clearTimeout(NEAR.tm); if (NEAR.sent) { NEAR.sent = false; netCall({ action: 'near', here: false }); } } else nearSoon(50); });
+/* parked ships: free spots near a point, each at least 46 px from the next (a 44 px tap target each), away from the galaxies, their names, and the child's own ship */
+function nearSpots(ax, ay, n, avoid, rects, s, gap, near, lab) { gap = gap || 46; const out = [], step = 12, mg = 22, cand = [], up = s * .65 + 4, dn = s * .9 + 4, sd = s * .45 + 4;      /* the ship's own size keeps it off every name */
+  for (let y = mg; y <= vh - mg; y += step) for (let x = mg; x <= vw - mg; x += step) {
+    if (avoid.some(a => Math.hypot(x - a[0], y - a[1]) < a[2]) || rects.some(b => x > b[0] - sd && x < b[2] + sd && y > b[1] - dn && y < b[3] + up)) continue;
+    if (lab) { const L = [x - 56, y - s * .62 - 40, x + 56, y - s * .62]; if (L[0] < 2 || L[2] > vw - 2 || L[1] < 2 || rects.some(b => L[0] < b[2] && L[2] > b[0] && L[1] < b[3] && L[3] > b[1]) || avoid.some(a => Math.hypot(Math.max(L[0], Math.min(a[0], L[2])) - a[0], Math.max(L[1], Math.min(a[1], L[3])) - a[1]) < a[2] * .8)) continue; }      /* room for the ship's name above it */ cand.push([x, y, Math.hypot(x - ax, y - ay)]); }
+  cand.sort((a, b) => a[2] - b[2]);
+  for (const c of cand) { if (near && c[2] > near) break; if (out.length >= n) break; if (out.every(o => Math.hypot(o[0] - c[0], o[1] - c[1]) >= gap)) out.push(c); }
+  return out; }
+function nearPillBox(text, X, Y, big) { cx.font = `700 ${big ? Math.max(14, vw * .022) : Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(text).width + 14, h = big ? 26 : 22; return [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]; }
+function nearTitle() { const e = $('place'); if (!e || !e.offsetWidth) return []; const a = e.getBoundingClientRect(), c = cv.getBoundingClientRect(); return [[a.left - c.left, a.top - c.top, a.right - c.left, a.bottom - c.top]]; }      /* the place's name, over the picture's corner */
+function nearMapAvoid(R) { const avoid = [], rects = nearTitle();
+  for (const [id, g] of Object.entries(GAL)) { const X = g.x * vw, Y = g.y * vh, ly = Y + (id === 'station' ? R * .62 : R * .98); avoid.push([X, Y, id === 'station' ? R * .75 : R * .85, id]); rects.push(nearPillBox(g.name, X, ly, true));
+    if (vw >= 520 || S.at === id) { cx.font = `${Math.max(12, vw * .017)}px "Andika", sans-serif`; const tw2 = cx.measureText(g.line).width + 12; rects.push([X - tw2 / 2, ly + 15, X + tw2 / 2, ly + 35]); } }
+  avoid.push([SP.x * vw, SP.y * vh, Math.max(48, R * .95)]);      /* the child's own ship stays clearly theirs */ if (S.ship) rects.push(nearPillBox(S.ship, SP.x * vw, SP.y * vh - R * .46));
+  if (S.pullZone) avoid.push([GAL.databa.x * vw + R * 1.55, GAL.databa.y * vh + R * .35, R * .55]);
+  rects.push([(GAL.station.x + GAL.patternox.x) / 2 * vw - 12, (GAL.station.y + GAL.patternox.y) / 2 * vh - 12, (GAL.station.x + GAL.patternox.x) / 2 * vw + 12, (GAL.station.y + GAL.patternox.y) / 2 * vh + 12]);      /* the red cross on the broken way to Patternox */
+  return [avoid, rects]; }
+function nearZoomAvoid() { const m = Math.min(vw, vh); return [[[vw * .56, vh * .5, m * .36], [vw * .2, vh * .26, m * .12], [vw * .17, vh * .76, m * .16], [vw * .17 + m * .2, vh * .76 - m * .1, 34]], nearTitle().concat([nearPillBox('Trade beacon (silent)', vw * .2, vh * .26 + m * .0625), nearPillBox('Planet Voltara', vw * .56, vh * .5 + m * .41, true), nearPillBox('Tap the planet, or type: land', vw * .56, vh * .5 + m * .41 + 32)])]; }
+/* one classmate's ship: the same rocket as everyone's, a little smaller, with its five part colours under it */
+function nearShip(m, x, y, ang, s, fly) { const dim = m.where === 'place'; cx.globalAlpha = dim ? .42 : 1;
+  if (m.id === NEAR.sel) { cx.strokeStyle = '#f5c242'; cx.lineWidth = 3; circ(x, y, s * .95); cx.stroke(); }
+  rocket(x, y, s, ang, { flame: fly && !calm, col: '#c4cfdf', col2: '#5f7aa8' });
+  const t = m.tiers || [], bw = Math.max(5, s * .14), by = y + s * .62; for (let i = 0; i < 5; i++) { cx.fillStyle = t[i] == null ? '#55607a' : NEARTIER[t[i]]; cx.fillRect(x - bw * 2.5 + i * bw, by, bw - 1, Math.max(4, bw * .7)); }
+  cx.globalAlpha = 1; NEAR.drawn.push({ id: m.id, x, y }); }
+function nearChip(g, rest, x, y) { const t = `+${rest.length} ships`; cx.font = `700 ${Math.max(12, vw * .016)}px "Andika", "Trebuchet MS", sans-serif`; const w = Math.max(44, cx.measureText(t).width + 16);
+  cx.fillStyle = 'rgba(20,32,62,.92)'; rr(x - w / 2, y - 16, w, 32, 16); cx.fill(); cx.strokeStyle = '#7cc4ff'; cx.lineWidth = 2; rr(x - w / 2, y - 16, w, 32, 16); cx.stroke();
+  cx.fillStyle = '#dfe6f0'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, x, y + 1); cx.textBaseline = 'alphabetic'; NEAR.drawn.push({ chip: g, ids: rest.map(m => m.id), x, y }); }
+const nearName1 = m => m.ship ? `the ${m.ship}${m.cadet ? ` (${m.cadet})` : ''}` : m.cadet ? `${m.cadet}'s ship` : 'a classmate\'s ship';
+function nearChipWords(o) { const ms = o.ids.map(id => NEAR.mates.find(m => m.id === id)).filter(Boolean), ns = ms.map(nearName1);
+  return `${ms.length} more ships are parked by ${GAL[o.chip].name}: ${ns.length > 1 ? ns.slice(0, -1).join(', ') + ' and ' + ns[ns.length - 1] : ns[0]}.`; }
+/* names: drawn only where they cover nothing (no other name, no galaxy's name); the chosen ship's first. The rest show when tapped. */
+function nearLabels(list, rects) { const placed = rects.slice(), body = o => [o.x - o.s * .4, o.y - o.s * .6, o.x + o.s * .4, o.y + o.s * .8], ships = list.map(body).concat([body({ x: SP.zoom > .6 ? vw * .17 : SP.x * vw, y: SP.zoom > .6 ? vh * .76 : SP.y * vh, s: Math.min(vw, vh) * .135 * .9 })]);      /* a name never covers a ship */
+  const fs = Math.max(11, Math.min(14, vw * .013)); cx.font = `700 ${fs}px "Andika", "Trebuchet MS", sans-serif`;
+  list.sort((a, b) => (b.m.id === NEAR.sel) - (a.m.id === NEAR.sel)).forEach(o => { const ls = [o.m.ship, o.m.cadet].filter(Boolean); if (!ls.length) ls.push('A classmate');
+    const w = Math.max(...ls.map(t => cx.measureText(t).width)) + 12, h = ls.length * (fs + 3) + 4, mine = body(o), hit = b => p => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1];
+    /* above the ship, or below it; moved in from the edge of the picture */
+    const tries = [o.y - o.s * .62 - h / 2 - 2, o.y + o.s * .85 + h / 2 + 2].map(Y => { const X = Math.max(w / 2 + 2, Math.min(vw - w / 2 - 2, o.x)); return [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]; });
+    const b = tries.find(b => b[1] >= 2 && b[3] <= vh - 2 && !placed.some(hit(b)) && !ships.some(p => p.join() !== mine.join() && hit(b)(p))); if (!b) return; placed.push(b);
+    cx.globalAlpha = o.m.where === 'place' ? .6 : 1; cx.fillStyle = 'rgba(6,9,18,.82)'; rr(b[0], b[1], w, h, 6); cx.fill(); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    ls.forEach((t, k) => { cx.fillStyle = k ? '#b8c6dc' : '#ffffff'; cx.fillText(t, (b[0] + b[2]) / 2, b[1] + 2 + (fs + 3) * (k + .5) + 1); }); cx.textBaseline = 'alphabetic'; cx.globalAlpha = 1; }); }
+/* the space map: classmates' ships where they are (or, with no server, the two pretend ships as before) */
+function nearDraw(R, dt) { NEAR.drawn = [];
+  if (!NEAR.live) { for (const gh of GHOSTS) { const [gx, gy, dir] = ghostPos(gh); rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' }); cx.font = `700 ${Math.max(11, vw * .015)}px "Chakra Petch", sans-serif`; cx.fillStyle = '#c4cfdf'; cx.textAlign = 'center'; cx.fillText(gh.n, gx * vw, gy * vh - R * .3); } return; }
+  const s = Math.max(22, R * .42), [avoid, rects] = nearMapAvoid(R), labs = [], byG = {};
+  const along = widget && widget.kind === 'nearask' && SP.zoom < .6 ? NEAR.mates.find(m => m.id === NEAR.ask && m.where === 'galaxy' && m.g === S.at) : null;
+  if (along) { const ox = SP.x * vw, dir = ox + R * 1.1 < vw - 30 ? 1 : -1; along.ax = ox + dir * R * 1.05; along.ay = SP.y * vh - R * .1; avoid.push([along.ax, along.ay, 40]); }      /* it comes alongside */
+  NEAR.mates.forEach(m => { if (m.where !== 'fly' && m !== along) (byG[m.g] = byG[m.g] || []).push(m); });
+  if (along) { nearShip(along, along.ax, along.ay, -Math.PI / 2, s, false); labs.push({ m: along, x: along.ax, y: along.ay, s }); }
+  Object.keys(byG).forEach(g => { const ms = byG[g], key = `${vw}x${vh}:${g}:${ms.map(m => m.id).join(',')}:${S.at}:${Math.round(SP.x * 100)}:${Math.round(SP.y * 100)}:${!!S.pullZone}:${along ? along.id : ''}`;
+    if (!NEAR.lay[g] || NEAR.lay[g].key !== key) { const av = avoid.map(a => a[3] === g ? [a[0], a[1], g === 'station' ? R * .75 : R * .35] : a), X0 = GAL[g].x * vw, Y0 = GAL[g].y * vh;
+      /* few ships: wide apart, so each has room for its name; a crowd: closer, 46 px at least */
+      let at = null; for (const gp of [100, 76]) { const t = nearSpots(X0, Y0, ms.length, av, rects, s, gp, R * 2.4, true); if (t.length >= ms.length) { at = t; break; } }
+      NEAR.lay[g] = { key, at: at || nearSpots(X0, Y0, ms.length, av, rects, s) }; }      /* a ship may park over its own galaxy's glow, so a crowd stays by its galaxy, even on a phone */
+    const at = NEAR.lay[g].at, X = GAL[g].x * vw, Y = GAL[g].y * vh, fit = at.filter(p => Math.hypot(p[0] - X, p[1] - Y) <= R * 3).length;
+    /* a crowd that does not fit beside its galaxy (16 ships on a phone): the ships that fit, and one sign for the rest, so no ship looks parked somewhere else */
+    if (fit >= ms.length) { ms.forEach((m, i) => { const p = at[i]; nearShip(m, p[0], p[1], -Math.PI / 2, s, false); labs.push({ m, x: p[0], y: p[1], s }); }); return; }
+    const clear = p => { const b = [p[0] - 40, p[1] - 18, p[0] + 40, p[1] + 18], near = a => Math.hypot(Math.max(b[0], Math.min(a[0], b[2])) - a[0], Math.max(b[1], Math.min(a[1], b[3])) - a[1]) < (a[3] === g ? R * .35 : a[2]);
+      return b[0] >= 4 && b[2] <= vw - 4 && b[1] >= 4 && b[3] <= vh - 4 && !avoid.some(near) && !rects.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]); };      /* the "+N ships" sign covers no galaxy, no name and no ship of the child's own */
+    let ci = -1; for (let i = 0; i < fit; i++) if (clear(at[i])) { ci = i; break; } if (ci < 0) ci = fit - 1;      /* the sign as near its galaxy as it fits */
+    const spots = at.slice(0, fit).filter((p, i) => i !== ci), shown = ms.slice(0, spots.length), rest = ms.slice(spots.length);
+    shown.forEach((m, i) => { const p = spots[i]; nearShip(m, p[0], p[1], -Math.PI / 2, s, false); labs.push({ m, x: p[0], y: p[1], s }); });
+    nearChip(g, rest, at[ci][0], at[ci][1]); });
+  NEAR.mates.forEach(m => { if (m.where !== 'fly') return; const A = GAL[m.from], B = GAL[m.to], sh = NEAR.show[m.id] || (NEAR.show[m.id] = { from: m.from, to: m.to, p: +m.part || 0 }), d = Math.hypot(B.x - A.x, B.y - A.y) || 1;
+    const want = Math.min(Math.max(0, 1 - .075 / d), (+m.part || 0) + (calm ? 0 : (tNow - m.got) * .2 / d)); sh.p = calm ? want : sh.p + (want - sh.p) * Math.min(1, (dt || .016) * 4);      /* smooth between updates; with "reduce motion", steps */
+    const x = (A.x + (B.x - A.x) * sh.p) * vw, y = (A.y + (B.y - A.y) * sh.p) * vh; nearShip(m, x, y, Math.atan2((B.y - A.y) * vh, (B.x - A.x) * vw), s, true); labs.push({ m, x, y, s }); });
+  nearLabels(labs, rects.concat(avoid.filter(a => a[3]).map(a => { const c = a[3] === 'station' ? R * .6 : R * .3; return [a[0] - c, a[1] - c, a[0] + c, a[1] + c]; }))); }      /* a name may lie over a galaxy's glow, never its centre or a name */
+/* the close view of Galaxy Numerix (Voltara and the trade beacon): the ships parked there, around the child's own */
+function nearDrawZoom() { if (!NEAR.live) return; NEAR.drawn = [];      /* the map's ships are under the close view now: only these can be tapped */
+  const along = widget && widget.kind === 'nearask' ? NEAR.mates.find(m => m.id === NEAR.ask && m.where === 'galaxy' && m.g === 'numerix') : null;
+  const ms = NEAR.mates.filter(m => m.where !== 'fly' && m.g === 'numerix' && m !== along); if (!ms.length && !along) return; const mm = Math.min(vw, vh), s = Math.max(22, mm * .135 * .42), [avoid, rects] = nearZoomAvoid(), key = `${vw}x${vh}:z:${ms.map(m => m.id).join(',')}`;
+  if (!NEAR.lay.zoom || NEAR.lay.zoom.key !== key) { let at = null; for (const gp of [100, 76]) { const t = nearSpots(vw * .17, vh * .76, ms.length, avoid, rects, s, gp, 0, true); if (t.length >= ms.length) { at = t; break; } } NEAR.lay.zoom = { key, at: at || nearSpots(vw * .17, vh * .76, ms.length, avoid, rects, s) }; }
+  const labs = []; ms.forEach((m, i) => { const p = NEAR.lay.zoom.at[i]; if (!p) return; nearShip(m, p[0], p[1], -.5, s, false); labs.push({ m, x: p[0], y: p[1], s }); });
+  if (along) { const x = vw * .17 + mm * .2, y = vh * .76 - mm * .1; nearShip(along, x, y, -.5, s, false); labs.push({ m: along, x, y, s }); }      /* it comes alongside */ nearLabels(labs, rects.concat(avoid.map(a => [a[0] - a[2] * .8, a[1] - a[2] * .8, a[0] + a[2] * .8, a[1] + a[2] * .8]))); }
+function nearHit(px, py) { let best = null, bd = 26; NEAR.drawn.forEach(o => { const d = Math.hypot(px - o.x, py - o.y); if (d < bd) { bd = d; best = o; } }); return !best ? null : best.chip ? best : NEAR.mates.find(m => m.id === best.id) || null; }
+/* the words: Grade 3, the server's names only */
+function nearAbout(m) { const whose = m.cadet ? `${m.cadet}'s ship` : 'a classmate\'s ship', head = m.ship ? `The ${m.ship}, ${whose}.` : `${whose[0].toUpperCase() + whose.slice(1)}.`, who = m.cadet || 'Its cadet';
+  if (m.where === 'fly') return `${head} It is flying to ${GAL[m.to].name}.`;
+  if (m.where === 'place') return `${head} It is parked by ${GAL[m.g].name}. ${who} is ${NEARPLACE[m.place] || 'inside'} now.`;
+  if (m.g !== S.at || SP.to) return `${head} It is at ${GAL[m.g].name}. Fly there to meet it.`;
+  if (m.busy) return `${head} It is right here, but ${m.cadet || 'its cadet'} is busy now.`;
+  return `${head} It is right here, beside your ship.`; }
+function nearLookAt(prep, m) { const n = m.ship ? `the ${m.ship}` : m.cadet ? `${m.cadet}'s ship` : 'that ship', N = n[0].toUpperCase() + n.slice(1);
+  if (prep === 'under') return `You look under ${n}. There is nothing under it but stars, far away.`;
+  if (prep === 'behind') return m.where === 'fly' ? `Behind ${n}, its engine leaves a trail of sparks.` : `Behind ${n}, its engine is cool and quiet.`;
+  if (prep === 'in') return m.where === 'place' ? `You peek in a window of ${n}. Nobody is on board. ${m.cadet || 'Its cadet'} is ${NEARPLACE[m.place] || 'away'}.` : `You peek in a window of ${n}. ${m.cadet || 'Its cadet'} is at the controls.`;
+  return nearAbout(m); }
+/* typed: "look at nova", "look under the swift comet", "look at the ships" */
+function nearTyped(tk) { if (!NEAR.live) return null; const words = m => ((m.cadet || '').replace(/^Cadet /, '') + ' ' + (m.ship || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
+  let m = null, bs = 0; NEAR.mates.forEach(q => { const sc = words(q).filter(w => tk.includes(w)).length; if (sc > bs) { bs = sc; m = q; } });
+  const looks = tk.some(t => ['look', 'see', 'examine', 'check', 'tap', 'peek', 'l'].includes(t)), prep = tk.includes('under') ? 'under' : tk.includes('behind') ? 'behind' : tk.some(t => ['in', 'inside', 'into'].includes(t)) ? 'in' : 'at';
+  if (m && looks) { NEAR.sel = m.id; return nearLookAt(prep, m); }
+  if (looks && tk.some(t => ['ship', 'ships', 'classmate', 'classmates', 'cadet', 'cadets', 'rocket', 'rockets'].includes(t))) { const one = NEAR.mates.find(q => q.id === NEAR.sel);
+    if (one && !tk.includes('ships') && !tk.includes('classmates') && !tk.includes('cadets')) return nearLookAt(prep, one);
+    if (prep === 'under') return 'You look under the ships. There is nothing but stars, far away.';
+    return nearSum() + (NEAR.mates.length ? ' Tap a ship to see whose it is.' : ''); }
+  return null; }
+/* [124.18] THE BATTLE FROM SPACE [Source: Marc, 6 December: "Meet in space. I agree. The card battle game. Always. It's the motivation to do more quests. Get more cards.
+   Get stronger."] Tap a classmate's ship at my galaxy (both on the map, not flying, not in a task): it comes alongside, and the desk asks "Battle Cadet Orbit?" with
+   the kinds the battle room offers (friendly: each own ship and own cards, as today). The classmate's desk asks them; a yes opens today's live battle; both come
+   back to space at the same galaxy. A "No thanks" stops the same ask for 5 minutes (the server says so). The battle room in the Launch Bay stays. */
+const nearCanAsk = m => !!(m && NEAR.live && S.mode === 'space' && !SP.to && S.at && m.where === 'galaxy' && m.g === S.at && !m.busy && (!widget || widget.kind === 'nearask'));
+const nearWho2 = m => m.cadet || (m.ship ? `the ${m.ship}` : 'your classmate');
+function nearAsk(m) { NEAR.ask = m.id; NEAR.note = ''; nearPanel(); }
+function nearAnswer(r) { NEAR.r = r;
+  if (r.battle && r.battle.id && !LIVE.gone[r.battle.id] && S.mode === 'space' && typeof GMQBattleOwn !== 'undefined' && !GMQBattleOwn.isOpen() && (!widget || widget.kind === 'nearask')) { NEAR.ask = ''; NEAR.waiting = false; return liveOpen(r.battle.id); }
+  if (NEAR.waiting && !r.sent && r.answer) { NEAR.waiting = false; NEAR.note = r.answer; }
+  if (S.mode === 'space' && (r.invites || []).length && (!widget || widget.kind === 'nearask')) return nearPanel();
+  if (widget && widget.kind === 'nearask') nearPanel(); }
+function nearPanel() { const r = NEAR.r || {}, inv = (r.invites || [])[0], sent = r.sent, me = r.me || {}, left = +r.left || 0, m = NEAR.mates.find(q => q.id === NEAR.ask);
+  if (!inv && !sent && !m && !NEAR.note) { if (widget && widget.kind === 'nearask') { closeToy(); widget = null; } return; }
+  const key = JSON.stringify([inv && inv.id, inv && inv.ends_in, sent && sent.id, sent && sent.ends_in, m && [m.id, m.busy, m.g, m.where], NEAR.note, r.live, left, me.own]); if (widget && widget.kind === 'nearask' && NEAR.pkey === key) return; NEAR.pkey = key;
+  widget = { kind: 'nearask' }; let h = `<p class="eyebrow">Space · ${esc(GAL[S.at] ? GAL[S.at].name : 'Deep Space')}</p>`;
+  const kinds = mm => { const fr = !!(me.own || mm.own); return (fr ? `<div class="field livekinds"><button class="btn" type="button" id="nearfr">Friendly battle</button><span class="note">${liveFlies(!!me.own, !!mm.own, esc(nearWho2(mm)))}</span></div>` : '')
+    + `<div class="field livekinds"><button class="btn${fr ? ' quiet' : ''}" type="button" id="nearpr">Practice battle</button><span class="note">${LIVEKIND.practice}</span></div>` + (fr ? '' : `<p class="note">${liveNoFriendly(me, mm)}</p>`); };
+  if (r.live === false) h += `<h3>Battles in space</h3><p class="q">Live battles are off today. Your Commander can turn them on.</p><div class="field"><button class="btn quiet" type="button" id="nearnot">Close</button></div>`;
+  else if (inv) { const f = inv.from; NEAR.ask = f.id;
+    h += `<h3>${esc(f.cadet)}'s ship comes alongside.</h3><p><b>${liveWho(f)} asks you for a ${inv.kind} battle.</b> <span class="note">(${inv.ends_in} seconds)</span></p><p class="note">${inv.kind === 'friendly' ? liveFlies(!!me.own, !!f.own, esc(f.cadet)) : LIVEKIND.practice}</p>`
+      + `<p class="note">${left > 0 ? batWords(left).replace('practice battle', 'battle') : 'You have no battles left.'}</p><div class="field"><button class="btn" type="button" id="nearyes">Yes, battle!</button><button class="btn quiet" type="button" id="nearno">No thanks</button></div>`; }
+  else if (sent) { NEAR.ask = sent.to.id; h += `<h3>You wait beside ${esc(sent.to.cadet)}'s ship.</h3><p>You asked ${liveWho(sent.to)} for a ${sent.kind} battle. Waiting for an answer… <span class="note">(${sent.ends_in} seconds)</span></p><div class="field"><button class="btn quiet" type="button" id="nearback">Take it back</button></div>`; }
+  else if (m && nearCanAsk(m)) { h += `<h3>Battle ${esc(nearWho2(m))}?</h3><p class="q">${m.ship ? `The ${esc(m.ship)} is right beside your ship.` : 'Their ship is right beside yours.'} ${left > 0 ? batWords(left).replace('practice battle', 'battle') : 'You have no battles left.'}</p>`
+      + (left > 0 ? kinds(m) : (r.next ? `<p class="note">${esc(r.next)}</p>` : '')) + `<div class="field"><button class="btn quiet" type="button" id="nearnot">Not now</button></div>`; }
+  else { h += `<h3>${m ? esc(nearWho2(m)) : 'Your classmate'}</h3><p class="q">${m ? esc(nearAbout(m)) : ''}</p><div class="field"><button class="btn quiet" type="button" id="nearnot">Close</button></div>`; }
+  toy(h + `<div class="msg" id="msg" role="status">${esc(NEAR.note)}</div>`);
+  const go = (id, body, then) => { const b = $(id); if (!b) return; b.onclick = async () => { if (NEAR.busy) return; NEAR.busy = true; b.disabled = true; if (body.action === 'invite') { const w = nearWhere(); if (w) await netCall(Object.assign({ action: 'near' }, w)); } const a = await netCall(body); NEAR.busy = false;      /* an ask first tells the server where this child is now */
+    if (!a || !a.ok) { NEAR.note = a ? a.error || 'That did not work.' : 'The server did not answer. Try again.'; NEAR.pkey = ''; return nearPanel(); } then(a); }; };
+  const done = t => { NEAR.ask = ''; NEAR.note = ''; NEAR.pkey = ''; closeToy(); widget = null; if (t) say(t); };
+  const ask = kind => ({ action: 'invite', to: NEAR.ask, kind, from: 'space', ship: typeof GMQBattleOwn !== 'undefined' ? GMQBattleOwn.prefs() : null });
+  go('nearfr', ask('friendly'), () => { NEAR.waiting = true; NEAR.note = ''; nearSoon(200); });
+  go('nearpr', ask('practice'), () => { NEAR.waiting = true; NEAR.note = ''; nearSoon(200); });
+  go('nearback', { action: 'invite_cancel', id: sent && sent.id }, () => { NEAR.waiting = false; done('You take back your ask.'); nearSoon(200); });
+  go('nearno', { action: 'invite_answer', id: inv && inv.id, yes: false }, () => { done('You said no thanks.'); nearSoon(200); });
+  go('nearyes', { action: 'invite_answer', id: inv && inv.id, yes: true, ship: typeof GMQBattleOwn !== 'undefined' ? GMQBattleOwn.prefs() : null }, a => { NEAR.ask = ''; NEAR.pkey = ''; closeToy(); widget = null; if (a.battle && a.battle.id) liveOpen(a.battle.id); else nearSoon(200); });
+  if ($('nearnot')) $('nearnot').onclick = () => done(''); }
+function nearSum() { const n = NEAR.mates.length; if (!n) return 'No classmates\' ships are out now.';
+  const here = NEAR.mates.filter(m => m.where !== 'fly' && m.g === S.at && !SP.to).length, fly = NEAR.mates.filter(m => m.where === 'fly').length;
+  return `${n === 1 ? 'One classmate\'s ship is' : `${n} classmates' ships are`} out in space.` + (here ? ` ${here === 1 ? 'One is' : `${here} are`} here, by your galaxy.` : '') + (fly ? ` ${fly === 1 ? 'One is' : `${fly} are`} flying.` : ''); }
+/* [124.18] CLASSMATES IN PLACES [Source: Marc, 6 December, decisions 2 and 3 (a): "Your proposals work."]. On Tally Station and the KIS Station, the classmates
+   in the same room are drawn where they really stand, each as their own painted cadet (the one they picked on day one). Never on or beside a secret's spot
+   (a classmate searching there would show where to search): they are drawn on the nearest plain spot instead. Never where this child's own room has a wall
+   or a closed door: only classmates in the same room are drawn, on floor this child can stand on. The server sends a classmate's spot only to a cadet in the
+   same room. On the KIS Station the child's own figure is their painted cadet too (decision 3). */
+const NEARHIDE_T = { entry: ['suit', 'rightFrame', 'tracks'], hangar: ['wheelBlock', 'floorHatch', 'glow', 'glowhand'], observatory: ['diary', 'vent'], greenhouse: ['vent'], listening: ['underDesk'],
+  control: ['adaNote', 'drawer'], power: ['plan', 'spareBox'], living: ['underBunk', 'ravisBunk', 'chiefLocker'], common: ['bike'], engine: ['speakingPipe', 'tallyWall'], water: ['drain'],
+  galley: ['tinShelf', 'wallPanel'], fuel: ['drumGap'], sickbay: ['underBed', 'heightChart', 'cupboard'], food: ['behindCrates'], docking: ['book'] };      /* Tally Station: the spots where a secret or a find is hidden */
+const NEARSEC_S = { gap: 'gap', vent: 'vent', locker: 'locker', keycard: 'grate', bot: 'robot', poster: 'poster', drawer: 'drawer', bolt: 'bolt', course: 'console', valve: 'valve', toolbox: 'toolbox',
+  junk: 'junk', ammo: 'ammo', fusebox: 'fusebox', plate: 'plate', chest: 'chest', wrench: 'ship' };      /* the KIS Station: each secret and the thing it is found at (SEC_ROOM) */
+const NEARST = {};      /* the KIS Station: the classmates drawn in this room, each walking to their spot */
+const nearPName = m => m.cadet || (m.ship ? `The cadet of the ${m.ship}` : 'A classmate');
+/* Tally Station: the floor around each hidden spot, kept clear */
+function nearTallyKeep(roomId) { const R = TALLY.api && TALLY.api.ROOMS[roomId]; if (!R) return []; const ids = NEARHIDE_T[roomId] || [], out = [];
+  R.spots.forEach(sp => { if (ids.indexOf(sp.id) < 0 || !sp.box) return; const b = sp.box; out.push([b[0] - 110, b[1] - 110, b[2] + 110, b[3] + 160]); if (sp.stand) out.push([sp.stand[0] - 230, sp.stand[1] - 170, sp.stand[0] + 230, sp.stand[1] + 170]); });
+  return out; }
+function nearTallySpot(roomId, x, y, me) { const api = TALLY.api, R = api && api.ROOMS[roomId]; if (!R) return null; const keep = nearTallyKeep(roomId);
+  const bad = (px, py) => !api.walkable(R, px, py) || keep.some(b => px > b[0] && px < b[2] && py > b[1] && py < b[3]) || (me && Math.hypot(px - me[0], (py - me[1]) * 1.6) < 110);
+  if (!bad(x, y)) return [x, y];
+  for (let r = 40; r <= 1600; r += 40) for (let k = 0; k < 32; k++) { const a = k / 32 * Math.PI * 2, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * .55; if (px > 40 && px < 1960 && py > 0 && py < 1125 && !bad(px, py)) return [Math.round(px), Math.round(py)]; }
+  return null; }
+/* the KIS Station: secret tiles, and the tiles beside them */
+let NEARSECT = null;
+function nearSecTiles() { if (NEARSECT) return NEARSECT; NEARSECT = []; Object.keys(NEARSEC_S).forEach(k => { try { (objTiles(NEARSEC_S[k]) || []).forEach(t => NEARSECT.push(t)); } catch (e) {} }); return NEARSECT; }
+function nearStationSpot(x, y) { const sec = nearSecTiles(), me = [Math.round(P.x), Math.round(P.y)];
+  const ok = (tx, ty) => G[ty] && G[ty][tx] && G[ty][tx].room === S.room && walkable(tx, ty) && !(tx === me[0] && ty === me[1]) && !sec.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
+  const x0 = Math.round(x), y0 = Math.round(y); if (ok(x0, y0)) return [x0, y0];
+  for (let r = 1; r <= 14; r++) { let best = null, bd = 1e9; for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const tx = x0 + dx, ty = y0 + dy, d = dx * dx + dy * dy; if (d < bd && ok(tx, ty)) { bd = d; best = [tx, ty]; } } if (best) return best; }
+  return null; }
+/* after each answer: the classmates of this room, placed */
+function nearPlaceSync() {
+  const api = TALLY.api;
+  if (api && api.setMates) { if (S.mode === 'tally' && NEAR.live) { const t = TS();
+      api.setMates(NEAR.mates.filter(m => m.place === 'tally' && m.room === t.room && m.x != null).map(m => { const p = nearTallySpot(t.room, m.x, m.y, [t.x, t.y]); return p && { id: m.id, look: m.look || 1, face: m.face || 'front', x: p[0], y: p[1], room: t.room, name: nearPName(m) }; }).filter(Boolean)); }
+    else api.setMates([]); }
+  const keep = {};
+  if (S.mode === 'station' && NEAR.live) NEAR.mates.forEach(m => { if (m.place !== 'station' || m.room !== S.room || m.x == null) return; const p = nearStationSpot(m.x, m.y); if (!p) return; keep[m.id] = 1;
+    const o = NEARST[m.id] && NEARST[m.id].room === S.room ? NEARST[m.id] : (NEARST[m.id] = { x: p[0], y: p[1] }); Object.assign(o, { tx: p[0], ty: p[1], look: m.look || 1, face: m.face || 'front', name: nearPName(m), room: S.room, m }); if (calm) { o.x = p[0]; o.y = p[1]; } });
+  Object.keys(NEARST).forEach(k => { if (!keep[k]) delete NEARST[k]; }); nearLineSync(); nearTileSync(); snap = true; }
+/* a painted cadet on the game's canvas (the KIS Station): the same pictures as Tally Station's. Until a picture has loaded, the drawn astronaut stands in. */
+const NEARIMG = {};
+function nearImg(look, face) { let sp; try { sp = GMQRooms.cadetSpec(look, face); } catch (e) { return null; } let o = NEARIMG[sp[0]];
+  if (!o) { o = NEARIMG[sp[0]] = { im: new Image(), ratio: sp[1], ok: false }; o.im.onload = () => { o.ok = true; snap = true; }; o.im.src = TALLY_IMG + sp[0] + (TWEBP.ok ? '.webp' : '.png'); } return o; }
+const NEARFACE = { down: 'front', up: 'back', left: 'left', right: 'right' };
+function nearPaint(X, Y, s, look, dir, moving, step) { if (location.protocol === 'file:') return false;      /* a game opened as a file: a picture would taint the canvas (checks read its pixels); the drawn astronaut stays. Served pages (Pages, the server) paint. */
+  const o = nearImg(look, NEARFACE[dir] || dir || 'front'); if (!o || !o.ok) return false;
+  const H = s * .95, w = H * o.ratio, bob = moving ? -Math.abs(Math.sin(step * 10)) * s * .05 : 0, foot = Y + s * .37;
+  cx.fillStyle = 'rgba(0,0,0,.32)'; cx.beginPath(); cx.ellipse(X, foot, s * .24, s * .08, 0, 0, 7); cx.fill();
+  cx.drawImage(o.im, X - w / 2, foot - H + bob, w, H); return true; }
+function nearStationDraw(o) { const now = tNow, dt = Math.min(.1, now - (o.t || now)); o.t = now; const dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), st = 4 * dt;
+  if (calm || d > 8) { o.x = o.tx; o.y = o.ty; } else if (d > .01) { const f = Math.min(1, st / d); o.x += dx * f; o.y += dy * f; o.step = (o.step || 0) + st; }
+  const X = sx(o.x) + ts / 2, Y = sy(o.y) + ts / 2 - ts * .1, s = ts * 1.36;
+  if (!nearPaint(X, Y, s, o.look, o.face, d > .01 && !calm, o.step || 0)) drawAstro(X, Y, s, false, { front: 'down', back: 'up' }[o.face] || o.face, 0);
+  cx.font = `700 ${Math.max(11, ts * .32)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(o.name).width + 12, ty = Y - s * .62; cx.fillStyle = 'rgba(6,9,18,.82)'; rr(X - w / 2, ty - 10, w, 20, 6); cx.fill();
+  cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(o.name, X, ty + 1); cx.textBaseline = 'alphabetic'; }
+function nearStationHit(fx, fy) { let best = null; Object.keys(NEARST).forEach(k => { const o = NEARST[k]; if (Math.abs(fx - o.x - .5) < .55 && fy > o.y - .7 && fy < o.y + 1.1) best = o.m; }); return best; }
+/* the words, Grade 3 */
+function nearPlaceLook(prep, m) { const n = nearPName(m), N = n;
+  if (prep === 'under') return `You can't look under ${n.replace(/^The /, 'the ')}. Cadets stand on the floor, like you.`;
+  if (prep === 'behind') return `You look behind ${n.replace(/^The /, 'the ')}. Only the room, and the way they came in.`;
+  if (prep === 'in') return `You can't look inside a classmate! Look at them instead.`;
+  return `${N} is here too, on their own job.${m.ship && m.cadet ? ` Their ship is the ${m.ship}.` : ''}`; }
+function nearPlaceShown() { if (S.mode === 'station') return Object.keys(NEARST).map(k => NEARST[k].m); if (NEARTILE[S.mode] && NEARTILE[S.mode].on()) return Object.keys(NEARTL).filter(k => NEARTL[k].mode === S.mode).map(k => NEARTL[k].m); if (NEARLINE[S.mode]) return Object.keys(NEARLN).filter(k => NEARLN[k].mode === S.mode).map(k => NEARLN[k].m); if (S.mode === 'tally' && TALLY.api && TALLY.api.matesAt) { const ids = TALLY.api.matesAt().map(o => o.id); return NEAR.mates.filter(m => ids.indexOf(m.id) >= 0); } return []; }
+function nearPlaceTyped(text) { if (!NEAR.live) return null; const shown = nearPlaceShown(); if (!shown.length) return null;
+  const tk = text.split(/\s+/), words = m => ((m.cadet || '').replace(/^Cadet /, '') + ' ' + (m.ship || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
+  let m = null, bs = 0; shown.forEach(q => { const sc = words(q).filter(w => tk.includes(w)).length; if (sc > bs) { bs = sc; m = q; } });
+  const any = !m && tk.some(t => ['classmate', 'classmates', 'cadets'].includes(t)); if (!m && !any) return null;
+  if (!tk.some(t => ['look', 'see', 'examine', 'check', 'l', 'peek', 'watch'].includes(t))) return null;
+  if (any) return shown.length === 1 ? nearPlaceLook('at', shown[0]) : `${shown.map(nearPName).join(' and ')} are here too, each on their own job.`;
+  const prep = tk.includes('under') ? 'under' : tk.includes('behind') ? 'behind' : tk.some(t => ['in', 'inside', 'into'].includes(t)) ? 'in' : 'at'; return nearPlaceLook(prep, m); }
+function nearMateTap(id) { const m = NEAR.mates.find(q => q.id === id); if (m) { beep(520, .04); say(nearPlaceLook('at', m)); } }
+/* [124.18] CLASSMATES ON THE WALKING-LINE PLACES (Marc's decisions 2 and 3 (a)): Voltara, the 20 small worlds, Brindaro and Chronosia's scenes. One scene shows
+   at a time, so "the same room" is the same scene. A classmate is drawn at their spot along the ground, as their own painted cadet, never on or beside a
+   secret's spot (a part of the width, kept clear) and never where this child cannot walk yet (Voltara's river before it is crossed). The child's own figure
+   is their painted cadet too. */
+const NEARLINE = {
+  planet: { room: () => V().sc, keep: { meadow: [.20, .77, .91], plaza: [.60], homes: [.69], shops: [.88], hollow: [.05] },
+    walk: (sc, x) => sc !== 'river' ? true : V().crossed ? (x <= .21 || x >= .79) : x <= .19 },
+  world: { room: () => WORLD().at, keep: { '*': [.40, .66, .78, .91] } },      /* the star seed hides under one of these four: all four kept clear */
+  len: { room: () => LEN().sc, keep: {} },
+  chrono: { room: () => C().at !== 'map' ? C().at : null, keep: { grove: [.84], ridge: [.60], cave: [.10], shop: [.37, .78, .93] } } };
+const NEARLN = {};
+function nearLineSpot(place, sc, x) { const L = NEARLINE[place], keep = (L.keep[sc] || L.keep['*'] || []), me = PL.x;
+  const ok = v => v >= .03 && v <= .97 && !keep.some(k => Math.abs(v - k) < .08) && Math.abs(v - me) > .07 && (!L.walk || L.walk(sc, v));
+  for (let d = 0; d <= .2; d += .01) { if (ok(x + d)) return x + d; if (ok(x - d)) return x - d; } return null; }      /* moved a little off a secret; never carried across a river this child cannot cross yet: then not drawn */
+function nearLineSync() { const keep = {}, L = NEARLINE[S.mode], sc = L && L.room();
+  if (L && sc && NEAR.live) NEAR.mates.forEach(m => { if (m.place !== S.mode || m.room !== sc || m.x == null) return; const x = nearLineSpot(S.mode, sc, +m.x); if (x == null) return; keep[m.id] = 1;
+    const o = NEARLN[m.id] && NEARLN[m.id].sc === sc && NEARLN[m.id].mode === S.mode ? NEARLN[m.id] : (NEARLN[m.id] = { x, sc, mode: S.mode }); Object.assign(o, { tx: x, look: m.look || 1, face: m.face || 'right', name: nearPName(m), m }); if (calm) o.x = x; });
+  Object.keys(NEARLN).forEach(k => { if (!keep[k]) delete NEARLN[k]; }); }
+function nearTag(X, top, name, fs) { cx.font = `700 ${fs}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(name).width + 12; cx.fillStyle = 'rgba(6,9,18,.82)'; rr(X - w / 2, top - fs * .8, w, fs * 1.6, 6); cx.fill();
+  cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(name, X, top + 1); cx.textBaseline = 'alphabetic'; }
+/* the classmates of this scene, then the child's own figure on top */
+function nearLineDraw(w, Y, s) { const now = tNow; NEAR.lineDrawn = [];
+  Object.keys(NEARLN).forEach(k => { const o = NEARLN[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const d = o.tx - o.x;
+    if (calm || Math.abs(d) > .5) o.x = o.tx; else if (Math.abs(d) > .002) { o.x += Math.sign(d) * Math.min(Math.abs(d), .22 * dt); o.step = (o.step || 0) + .22 * dt * 5; }
+    const X = o.x * w, mv = Math.abs(d) > .002 && !calm, dir = mv ? (d > 0 ? 'right' : 'left') : (o.face === 'left' || o.face === 'right' ? o.face : 'down');
+    if (!nearPaint(X, Y, s, o.look, dir, mv, o.step || 0)) drawAstro(X, Y, s, mv, dir, o.step || 0);
+    nearTag(X, Y - s * .66, o.name, Math.max(11, s * .2)); NEAR.lineDrawn.push({ m: o.m, X, Y, s }); }); }
+function nearMe(X, Y, s, moving, dir, step) { if (!nearPaint(X, Y, s, myCadet(), dir, moving, step)) drawAstro(X, Y, s, moving, dir, step); }
+function nearLineTap(e) { if (!NEAR.lineDrawn || !NEAR.lineDrawn.length) return false; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const o = NEAR.lineDrawn.find(q => Math.abs(px - q.X) < q.s * .32 && py > q.Y - q.s * .62 && py < q.Y + q.s * .42); if (!o) return false; beep(520, .04); say(nearPlaceLook('at', o.m)); return true; }
+/* [124.18] CLASSMATES ON THE TILE MAPS (Marc's decisions 2 and 3 (a)): Chronosia's map, Xylophora and the mission ship. The whole map shows at once, so a classmate
+   anywhere on it can be drawn, but never on a tile this child has not seen yet (that would show a place still in the fog, or a dark room), never on or beside a
+   secret's or a find's tile, and only on floor this child can walk on. They walk to each new tile; with "reduce motion" they step there. */
+const NEARTILE = {
+  chrono: { on: () => C().at === 'map', open: (x, y) => cOpen(x, y), seen: (x, y) => C().seen[y * CW + x] === '1', me: () => [Math.round(CM.px), Math.round(CM.py)],
+    keep: () => FINDS.chrono.map(f => f.at).concat([[17, 2], [17, 10]]) },      /* every find, the TimeTweak tree, the buried sundial */
+  xylo: { on: () => true, open: (x, y) => xOpen(x, y), seen: (x, y) => XY().seen[y * XW + x] === '1', me: () => [Math.round(XM.px), Math.round(XM.py)],
+    keep: () => { const k = [XDIG].concat(XTREE, [[30, 7], [31, 7], [35, 9], [35, 10]]); for (let y = 21; y <= 23; y++) for (let x = 31; x <= 35; x++) k.push([x, y]); return k; } },      /* the leaf print's dig, the cactus ring, Leafgrove's hidden trees and their gaps */
+  star: { on: () => true, open: (x, y) => sOpen(x, y), seen: (x, y) => { const r = sRoomAt(x, y); return r === 'hall' || SD().seen.indexOf(r) >= 0; }, me: () => [Math.round(SM.px), Math.round(SM.py)], keep: () => [] } };      /* the mission ship hides nothing on its floor: a room this child has not been in stays dark, and nobody is drawn there */
+const NEARTL = {};
+function nearTileSpot(T, x, y) { const keep = T.keep(), me = T.me();
+  const ok = (tx, ty) => T.open(tx, ty) && T.seen(tx, ty) && !(tx === me[0] && ty === me[1]) && !keep.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
+  const x0 = Math.round(x), y0 = Math.round(y); if (ok(x0, y0)) return [x0, y0];
+  for (let r = 1; r <= 3; r++) { let best = null, bd = 1e9; for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const d = dx * dx + dy * dy; if (d < bd && ok(x0 + dx, y0 + dy)) { bd = d; best = [x0 + dx, y0 + dy]; } } if (best) return best; }
+  return null; }      /* moved at most 3 tiles; otherwise not drawn (never carried into the fog) */
+function nearTileSync() { const keep = {}, T = NEARTILE[S.mode];
+  if (T && T.on() && NEAR.live) { const room = S.mode === 'star' ? 'ship' : 'map';
+    NEAR.mates.forEach(m => { if (m.place !== S.mode || m.room !== room || m.x == null) return; const p = nearTileSpot(T, +m.x, +m.y); if (!p) return; keep[m.id] = 1;
+      const o = NEARTL[m.id] && NEARTL[m.id].mode === S.mode ? NEARTL[m.id] : (NEARTL[m.id] = { x: p[0], y: p[1], mode: S.mode }); Object.assign(o, { tx: p[0], ty: p[1], look: m.look || 1, face: m.face || 'front', name: nearPName(m), m }); if (calm) { o.x = p[0]; o.y = p[1]; } }); }
+  Object.keys(NEARTL).forEach(k => { if (!keep[k]) delete NEARTL[k]; }); }
+/* drawn from inside each map's own drawing, with its own tile-to-screen functions */
+function nearTileDraw(Xf, Yf, ts) { NEAR.tileDrawn = []; const now = tNow;
+  Object.keys(NEARTL).forEach(k => { const o = NEARTL[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy);
+    if (calm || d > 8) { o.x = o.tx; o.y = o.ty; } else if (d > .01) { const f = Math.min(1, 4 * dt / d); o.x += dx * f; o.y += dy * f; o.step = (o.step || 0) + 4 * dt; }
+    const mv = d > .01 && !calm, dir = mv ? (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')) : ({ front: 'down', back: 'up' }[o.face] || o.face);
+    const X = Xf(o.x) + ts / 2, Y = Yf(o.y) + ts / 2 - ts * .1, s = ts * 1.3;
+    if (!nearPaint(X, Y, s, o.look, dir, mv, o.step || 0)) drawAstro(X, Y, s, mv, dir, o.step || 0);
+    nearTag(X, Y - s * .64, o.name, Math.max(10, ts * .3)); NEAR.tileDrawn.push({ m: o.m, X, Y, s }); }); }
+function nearTileTap(e) { if (!NEAR.tileDrawn || !NEAR.tileDrawn.length || !NEARTILE[S.mode]) return false; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const o = NEAR.tileDrawn.find(q => Math.abs(px - q.X) < Math.max(22, q.s * .32) && py > q.Y - q.s * .62 && py < q.Y + q.s * .42); if (!o) return false; beep(520, .04); say(nearPlaceLook('at', o.m)); return true; }
 function pill(text, X, Y, big) { cx.font = `700 ${big ? Math.max(14, vw * .022) : Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(text).width + 14, h = big ? 26 : 22; cx.fillStyle = 'rgba(6,9,18,.86)'; rr(X - w / 2, Y - h / 2, w, h, 7); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(text, X, Y + 1); cx.textBaseline = 'alphabetic'; }
 const TRAIL = [];
 const NEB = [[.22, .3, '#7a3fd0', .42], [.8, .26, '#4a2f9e', .36], [.82, .76, '#1f5fd0', .44], [.2, .8, '#1f9e6a', .38], [.5, .12, '#d0503f', .36], [.5, .56, '#c98a2f', .3], [.6, .9, '#a02f7a', .4]];
@@ -3206,7 +3520,7 @@ function drawSpace(dt) {
   if (S.pullZone) { const g = GAL.databa, X = g.x * vw + R * 1.55, Y = g.y * vh + R * .35, rz = R * .55, gr = cx.createRadialGradient(X, Y, 0, X, Y, rz);      /* [v120] the pull's trail end: a shaded zone near Galaxy Databa [Scope §5a, trail 4] */
     gr.addColorStop(0, 'rgba(190,90,255,.45)'); gr.addColorStop(1, 'rgba(190,90,255,0)'); cx.fillStyle = gr; circ(X, Y, rz); cx.fill(); cx.setLineDash([4, 6]); cx.strokeStyle = 'rgba(220,170,255,.8)'; cx.lineWidth = 2; circ(X, Y, rz * .8); cx.stroke(); cx.setLineDash([]);
     cx.font = `${Math.max(12, vw * .016)}px "Andika", sans-serif`; cx.fillStyle = '#e9d6ff'; cx.textAlign = 'center'; cx.fillText('the pull', X, Y + 5); }
-  for (const gh of GHOSTS) { const [gx, gy, dir] = ghostPos(gh); rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' }); cx.font = `700 ${Math.max(11, vw * .015)}px "Chakra Petch", sans-serif`; cx.fillStyle = '#c4cfdf'; cx.textAlign = 'center'; cx.fillText(gh.n, gx * vw, gy * vh - R * .3); }
+  nearDraw(R, dt);      /* [124.18] classmates' ships (with no server: the two pretend ships, as before) */
   if (SP.to) { const T = GAL[SP.to], dx = T.x - SP.x, dy = T.y - SP.y, d = Math.hypot(dx, dy), step = .2 * dt; SP.ang = Math.atan2(dy * vh, dx * vw); TRAIL.push([SP.x, SP.y, 1]);
     if (d <= step + .075) { const id = SP.to; SP.to = null; S.at = id; delete S.fly; save(); beep(520, .15); if (id === 'metrica') wordsSet(true);      /* [v99] Metrica's planets are landed on by name: show the names */
       say(id === 'numerix' ? 'Galaxy Numerix. One planet shines here: Voltara. A trade beacon floats beside it. Tap the planet to land. Or tap the beacon to trade.' : id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : `${GAL[id].name}. ${GAL[id].line} ${{ metrica: 'Planets Chronosia, Xylophora and Brindaro are open. Tap a planet\'s name to land.', geometrica: 'One planet waits here: Zephyron. It is not built yet.', databa: 'Tally Station floats here, dark and quiet: Operation Stardust. Tap the galaxy again to dock. Or type: dock.' }[id] || ''}`); }
@@ -3218,6 +3532,7 @@ function drawSpace(dt) {
   if (SP.zoom > 0) { const k = SP.zoom * SP.zoom * (3 - 2 * SP.zoom), m = Math.min(vw, vh); spaceBack(k); cx.globalAlpha = k; voltaraBall(vw * .56, vh * .5, k * m * .33); cx.globalAlpha = 1;
     if (k > .9) { rocket(vw * .17 + Math.sin(tNow * .6) * 6, vh * .76 + Math.cos(tNow * .5) * 4, m * .2, -.5, { flame: true }); pill('Planet Voltara', vw * .56, vh * .5 + m * .41, true); pill('Tap the planet, or type: land', vw * .56, vh * .5 + m * .41 + 32);
       { const bx = vw * .2, by = vh * .26, z = m * .05, open = tradeOpen(), blink = open && Math.sin(tNow * 5) > 0; cx.fillStyle = '#5f7aa8'; cx.fillRect(bx - z * 1.7, by - z * .22, z * 1.1, z * .44); cx.fillRect(bx + z * .6, by - z * .22, z * 1.1, z * .44); cx.fillStyle = '#c4cfdf'; rr(bx - z * .5, by - z * .5, z, z, z * .2); cx.fill(); ol(2); cx.fillStyle = blink ? '#ffe58a' : open ? '#a8862f' : '#39415c'; circ(bx, by - z * .78, z * .2); cx.fill(); if (blink) { cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,229,138,.35)'; circ(bx, by - z * .78, z * .6); cx.fill(); cx.globalCompositeOperation = 'source-over'; } pill(open ? 'Trade beacon' : 'Trade beacon (silent)', bx, by + z * 1.25); } } }
+  if (SP.zoom > 0 && SP.zoom * SP.zoom * (3 - 2 * SP.zoom) > .9) nearDrawZoom();      /* [124.18] */
 }
 /* SPACE HAZARDS: quick sums on the way. [Source: Marc, 2026-11-18: asteroids, space worms, solar winds, a wormhole; four addition levels; a speed to hit; tens first; a record for each player]
    Since version 107 the flights between galaxies meet the asteroid belt below, not these four. HAZ, FLU() and fluQ stay: the mud rats and the time wisps
@@ -3384,7 +3699,7 @@ function flyTo(id, out) {
   const home = HAZON.on && id === 'station' && !BELT().home; if (home) BELT().home = 1;
   if (!widget) closeToy(); hazFly(id); out(`You fly to ${galName(id)}.` + (home ? ' The station keeps the way home clear of rocks.' : ''));
 }
-function hazFly(id) { SP.to = id; S.at = null; S.fly = id; beep(200, .4, 'sawtooth'); }      /* [v107] S.fly: where the ship is going, so a game closed on the way opens there (the belt is already behind it) */
+function hazFly(id) { SP.from = S.at || SP.from || null; SP.to = id; S.at = null; S.fly = id; beep(200, .4, 'sawtooth'); }      /* [v107] S.fly: where the ship is going, so a game closed on the way opens there (the belt is already behind it) */
 /* ===== GMQ FLY-IN: start =====
    The arrival at Planet Voltara. One entry point:  GMQFlyin.play(canvas, opts, done)
      canvas  a canvas of its own, laid over the game's picture (the game's own canvas is 2D and cannot be shared)
@@ -3848,9 +4163,11 @@ function actSpace(text, out) {
   if (tk.some(t => ['glow', 'stone'].includes(t))) return out(tradeStone());
   if (tk.some(t => ['trade', 'beacon', 'routes', 'route', 'trader', 'traders', 'gems'].includes(t))) return out(tradeTry());
   if (tk.some(t => ['hint', 'help'].includes(t))) return out(S.at === 'numerix' && !SP.to ? (tradeOpen() ? 'Tap the trade beacon to trade. Or tap the planet to land on Voltara.' : 'Tap the planet to land on Voltara.') : 'Tap Galaxy Numerix to fly there.');
+  { const nt = nearTyped(tk); if (nt) return out(nt); }      /* [124.18] "look at nova", "look under the ships" */
   if (id) return flyTo(id, out);
-  if (tk[0] === 'look') return out('Space. Five galaxies glow around the station. Other cadets fly past.');
-  if (tk.some(t => ['battle', 'fight', 'attack', 'cadet', 'shoot'].includes(t))) return out("Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");      /* [v105] */
+  if (tk[0] === 'look') return out(NEAR.live ? `Space. Five galaxies glow around the station. ${nearSum()}` : 'Space. Five galaxies glow around the station. Other cadets fly past.');
+  if (tk.some(t => ['battle', 'fight', 'attack', 'cadet', 'shoot'].includes(t))) { if (NEAR.live) { NEAR.sel = ''; const m = nearTyped(tk.concat('look')) && NEAR.mates.find(q => q.id === NEAR.sel); if (m && nearCanAsk(m)) { nearAsk(m); return out(nearAbout(m)); } if (m) return out(nearAbout(m)); return out(NEAR.mates.some(nearCanAsk) ? 'Tap a classmate\'s ship by your galaxy to ask for a battle.' : 'To battle a classmate here, fly to a galaxy where a classmate\'s ship is parked. Then tap it.'); }
+    return out("Battles with other cadets come later. A practice battle waits in the station's Launch Bay."); }      /* [v105] [124.18: with classmates' ships, a battle starts in space] */
   out('Tap a galaxy. Or type: fly to numerix.');
 }
 function tapSpace(e) {
@@ -3860,7 +4177,8 @@ function tapSpace(e) {
   if (widget && widget.kind === 'haz') return;
   if (S.at === 'numerix' && SP.zoom > .6 && Math.hypot((x - .2) * vw, (y - .26) * vh) < Math.min(vw, vh) * .1) return say(tradeTry());
   if (S.at === 'numerix' && SP.zoom > .6 && Math.hypot((x - .56) * vw, (y - .5) * vh) < Math.min(vw, vh) * .34) return landSay('You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around.', say);
-  if (GHOSTS.some(g => { const [gx, gy] = ghostPos(g); return Math.hypot(x - gx, y - gy) < .05; })) return say("Another cadet. Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");
+  { const nm = nearHit(x * vw, y * vh); if (nm && nm.chip) { beep(520, .04); return say(nearChipWords(nm)); } if (nm) { NEAR.sel = nm.id; beep(520, .04); say(nearAbout(nm)); if (nearCanAsk(nm)) nearAsk(nm); return; } }      /* [124.18] a classmate's ship; at my galaxy: ask for a battle */
+  if (!NEAR.live && GHOSTS.some(g => { const [gx, gy] = ghostPos(g); return Math.hypot(x - gx, y - gy) < .05; })) return say("Another cadet. Battles with other cadets come later. A practice battle waits in the station's Launch Bay.");
   const id = Object.keys(GAL).find(g => Math.hypot(x - GAL[g].x, (y - GAL[g].y) * vh / vw) < .11); if (id === 'databa' && S.at === 'databa' && !SP.to) return landTally(); if (id === 'metrica' && S.at === 'metrica' && !SP.to) { wordsSet(true); return say('Three planets are open here. Tap a planet\'s name: land on Chronosia, Xylophora or Brindaro.'); } if (id) flyTo(id, s);
 }
 
@@ -5775,7 +6093,8 @@ async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeo
   const a = await netCall({ action: 'live', battle: bid, seen: 0, wait: null });
   if (!a || !a.ok) { closeToy(); return say(a ? a.error || 'That battle cannot open.' : 'The server did not answer. Tap the training screen to try again.'); }
   if (a.status !== 'on') { closeToy(); return say('That battle has ended.'); }
-  LIVE.bid = bid; LIVE.seat = a.seat; LIVE.over = null; LIVE.foe = (a.names || [])[1 - a.seat] || {}; LIVE.kind = a.kind === 'friendly' ? 'friendly' : 'practice';      /* [friendly] */
+  LIVE.space = S.mode === 'space'; LIVE.foeGone = false; LIVE.bid = bid; LIVE.seat = a.seat;      /* [124.18] a battle asked for in space comes back to space */
+   LIVE.over = null; LIVE.foe = (a.names || [])[1 - a.seat] || {}; LIVE.kind = a.kind === 'friendly' ? 'friendly' : 'practice';      /* [friendly] */
   LIVE.pr = !!(LIVE.kind === 'friendly' && a.own && a.own[a.seat] && a.own[a.seat].practice);      /* [124.11] this child flies the station's practice ship in a friendly battle */
   closeToy(); readOk(true); try { $('cmd').blur(); } catch (e) {} kbHide(); musStop(); widget = { kind: 'cardbattle', live: bid }; save();
   GMQBattleOwn.open({
@@ -5783,14 +6102,15 @@ async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeo
     leave: () => { LIVE.gone[bid] = 1; netCall({ action: 'live_leave', battle: bid }); },
     over: r => { if (LIVE.over) return; LIVE.over = r; LIVE.gone[bid] = 1; netCall({ action: 'live_end', battle: bid, result: { winner: r.winner, rounds: r.rounds, rec: r.record } });
       const n = +r.rounds || 0; S.log.push({ what: 'Practice battle', skill: LIVE.kind === 'friendly' ? `A friendly battle ${LIVE.pr ? 'in the station\'s practice ship' : 'with your own ship'}, against ${LIVE.foe.cadet || 'a classmate'}` : `A live battle with the practice deck, against ${LIVE.foe.cadet || 'a classmate'}`, result: `${r.result === 'won' ? 'won' : r.result === 'lost' ? 'lost' : 'nobody won'}, ${n} round${n === 1 ? '' : 's'}` }); save(); }
-  }, { live: { battle: bid, seat: a.seat, seed: a.seed, deck: a.deck, own: a.own, cards_version: a.cards_version, names: a.names, seconds: a.seconds, moves: a.moves }, back: 'Back to the Launch Bay' }, liveDone);      /* [friendly] own: each seat's ship and cards, from the server */
+  }, { live: { battle: bid, seat: a.seat, seed: a.seed, deck: a.deck, own: a.own, cards_version: a.cards_version, names: a.names, seconds: a.seconds, moves: a.moves }, back: LIVE.space ? 'Back to space' : 'Back to the Launch Bay' }, liveDone);      /* [friendly] own: each seat's ship and cards, from the server */
   GMQBattleOwn.receive(a); LIVE.poll = setInterval(livePoll, 1000); }
 let livePolling = false;
 async function livePoll() { if (livePolling) return; if (!GMQBattleOwn.isOpen()) { clearInterval(LIVE.poll); return; } livePolling = true;
-  try { const st = GMQBattleOwn.liveState(), a = await netCall({ action: 'live', battle: LIVE.bid, seen: st.seen, wait: st.wait }); if (a && a.ok && GMQBattleOwn.isOpen()) GMQBattleOwn.receive(a); } finally { livePolling = false; } }
-function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE.gone[LIVE.bid] = 1; widget = null; save(); if (MUS.on) musStart(); snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); netPush(true);
+  try { const st = GMQBattleOwn.liveState(), a = await netCall({ action: 'live', battle: LIVE.bid, seen: st.seen, wait: st.wait }); if (a && a.ok && a.away && a.away[1 - LIVE.seat]) LIVE.foeGone = true; if (a && a.ok && GMQBattleOwn.isOpen()) GMQBattleOwn.receive(a);      /* [124.18] the classmate left: the computer flies their ship */ } finally { livePolling = false; } }
+function liveDone(r) { r = r || {}; if (LIVE.space) setTimeout(() => nearSoon(50), 0);      /* [124.18] back in space: tell the server at once that this child is free */
+  clearInterval(LIVE.poll); if (LIVE.bid) LIVE.gone[LIVE.bid] = 1; widget = null; save(); if (MUS.on) musStart(); snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); netPush(true);
   const who = LIVE.foe && LIVE.foe.cadet ? LIVE.foe.cadet : 'your classmate';
-  say(r.why === 'finished' ? `You are back in the Launch Bay. ${r.result === 'won' ? `You won the battle with ${who}!` : r.result === 'lost' ? `${who} won this battle. Well flown.` : `Nobody won the battle with ${who}.`}${LIVE.pr && tasksDone() < 15 ? ' Finish all 15 station tasks, and you fly your own ship.' : ''}`      /* [124.11] for a child in the practice ship: one line that points ahead */
+  say(r.why === 'finished' ? `${LIVE.space ? `You are back in space, at ${GAL[S.at] ? GAL[S.at].name : 'your galaxy'}.` : 'You are back in the Launch Bay.'} ${r.result === 'won' ? `You won the battle with ${who}!` : r.result === 'lost' ? (LIVE.foeGone ? `${who}'s ship won this battle. The computer flew it after ${who} left.` : `${who} won this battle. You flew well.`) : `Nobody won the battle with ${who}.`}${LIVE.pr && tasksDone() < 15 ? ' Finish all 15 station tasks, and you fly your own ship.' : ''}`      /* [124.11] for a child in the practice ship: one line that points ahead */
     : r.why === 'reload' ? 'Your iPad and your classmate\'s hold different cards. Please close the game and open it again. This battle does not count.'
     : r.why === 'broken' ? 'The battle went out of step. It does not count, and you both get your battle back.'
     : `You leave the battle. The computer flies your ship against ${who}.`); }
@@ -5798,7 +6118,7 @@ function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE
 async function liveResume() { if (!NET.on || typeof GMQBattleOwn === 'undefined') return; const r = await netCall({ action: 'room', here: false });
   if (r && r.ok && r.ended && !r.battle) { say(r.ended); return true; }      /* [124.9] it ended while this iPad was off: one clear sentence, once (the server marks it told) */
   if (!r || !r.ok || !r.battle || !r.battle.id || widget || GMQBattleOwn.isOpen()) return; const bid = r.battle.id; say(S.mode === 'station' && S.room === 'launch' ? 'You are in the Launch Bay.' : 'Your live battle waits for you.'); widget = { kind: 'liveback' };
-  toy(`<p class="eyebrow">Launch Bay · battle room</p><h3>Your live battle is still going.</h3><p class="q">Go back to it. While you were away, the computer flew your ship.</p><div class="field"><button class="btn" type="button" id="try">Back to my battle</button><button class="btn quiet" type="button" id="leave">Leave it</button></div><div class="msg" id="msg" role="status"></div>`);
+  toy(`<p class="eyebrow">${S.mode === 'space' ? 'Space' : 'Launch Bay · battle room'}</p><h3>Your live battle is still going.</h3><p class="q">Go back to it. While you were away, the computer flew your ship.</p><div class="field"><button class="btn" type="button" id="try">Back to my battle</button><button class="btn quiet" type="button" id="leave">Leave it</button></div><div class="msg" id="msg" role="status"></div>`);
   $('try').onclick = () => { widget = null; liveOpen(bid); };
   $('leave').onclick = () => { netCall({ action: 'live_leave', battle: bid }); closeToy(); say('You leave the battle. The computer flies your ship.'); }; }
 /* the game's keys do nothing under the battle (the battle's own keys are in its frame) */
@@ -5887,7 +6207,7 @@ function actWorld(text, out) { if (widget) return out('Finish this first. Or tap
   FOCUS = { k: 'world:' + w.at, id: th.id };
   if (th.id === 'ship' ) return out(`Your ship${S.ship ? ', the ' + S.ship : ''}. It waits for you. To leave, type: fly.`);
   const doIt = () => out(verb === 'go' ? `You walk to the ${th.label}.` : wDo(k, th, verb)); if (Math.abs(PL.x - (th.x - .05)) < .03) return doIt(); PL.to = Math.max(.03, th.x - .05); PL.then = doIt; }
-function tapWorld(e) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
+function tapWorld(e) { if (!widget && nearLineTap(e)) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
   const k = wKit(WORLD().at), near = wThings(k).filter(t => Math.abs(t.x - x) < .065 && y > .3).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
   if (near) return act(`${/^(look|take|open|push|use|talk|touch)$/.test(draft) ? draft : near.id === 'creature' ? 'talk' : 'look'} ${near.words[0]}`); strayed(); PL.to = Math.max(.03, Math.min(.97, x)); PL.then = null; }
 function drawWorld(dt) { const w = vw, h = Math.max(220, vh), hz = h * .58, gy = h * .86, k = wKit(WORLD().at), m = Math.min(w, h), r = wrng(TR[k.n].i * 31 + 5);
@@ -5923,7 +6243,7 @@ function drawWorld(dt) { const w = vw, h = Math.max(220, vh), hz = h * .58, gy =
     cx.fillStyle = c.col; cx.beginPath(); if (c.body === 'ball') cx.arc(X, Y, z * .8, 0, 7); else if (c.body === 'long') cx.ellipse(X, Y, z * 1.3, z * .55, 0, 0, 7); else if (c.body === 'tri') { cx.moveTo(X - z, Y + z * .6); cx.lineTo(X, Y - z); cx.lineTo(X + z, Y + z * .6); cx.closePath(); } else cx.ellipse(X, Y + z * .1, z * .95, z * .7 + Math.sin(t * 2) * z * .05, 0, 0, 7); cx.fill(); ol(2);
     for (let j = 0; j < c.horns; j++) { const hx = X + (j - (c.horns - 1) / 2) * z * .6; cx.beginPath(); cx.moveTo(hx, Y - z * .6); cx.lineTo(hx + Math.sin(t * 2 + j) * z * .1, Y - z * 1.3); cx.stroke(); cx.fillStyle = '#ffe58a'; circ(hx + Math.sin(t * 2 + j) * z * .1, Y - z * 1.35, z * .12); cx.fill(); }
     for (let j = 0; j < c.eyes; j++) { const ex = X + (j - (c.eyes - 1) / 2) * z * .45, ey = Y - z * .12, blink = Math.sin(t * 1.7 + j * 2.1) > .96; cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(ex, ey, z * .17, blink ? z * .03 : z * .2, 0, 0, 7); cx.fill(); if (!blink) { cx.fillStyle = '#141a2e'; circ(ex + (PL.x * w > X ? 1 : -1) * z * .05, ey, z * .08); cx.fill(); } } }
-  drawAstro(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);
+  nearLineDraw(w, gy - s * .3, s); nearMe(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);      /* [124.18] classmates, then the child's own painted cadet */
   if (!widget) for (const t of wThings(k)) { if (Math.abs(PL.x - t.x) > .12) continue; pill(t.label, Math.max(50, Math.min(w - 50, t.x * w)), gy - h * .3); }
   pill(`Star seeds ${W.finds.length} of 20`, w - Math.max(70, w * .1), Math.max(16, h * .05)); }
 
@@ -6142,7 +6462,7 @@ function vWalkOut(d) { strayed(); const sc = V().sc, to = VSC[sc][d]; if (!to) r
   /* [Marc, 2026-11-22, agreed: V2 in GMQ_Secrets_Balance_v1] the glow stone helps, and is never needed: in the dark the cadet follows the cable, slowly */
   const feel = sc === 'tunnel' && !has('stone') ? 'You keep one hand on the humming cable and shuffle ' + (d === 'e' ? 'east' : 'west') + ' in the dark. It is slow. ' : '';
   PL.to = d === 'e' ? 1.02 : -.02; PL.then = () => { vGo(to, d === 'e' ? (to === 'hall' ? .1 : .05) : (sc === 'hall' ? .8 : .95)); const nw = !V().been.includes(to) && !(to !== 'hall' && VSC[to].k && V().plan); if (!V().been.includes(to)) { V().been.push(to); save(); } say(`You reach ${VSC[to].at}.${nw && VSEE[to] ? ' ' + VSEE[to] : ''}`); }; return feel || `You walk ${d === 'e' ? 'east' : 'west'}.`; }
-function tapPlanet(e) {
+function tapPlanet(e) { if (!widget && nearLineTap(e)) return;      /* [124.18] a classmate */
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = V().sc;
   if (widget) return say('Finish this first. Or tap Leave.');
   if (x > .93 && VSC[sc].e) return say(vWalkOut('e')); if (x < .07 && VSC[sc].w) return say(vWalkOut('w'));
@@ -6507,7 +6827,7 @@ function drawPlanet(dt) { ratsTick(); const slowDark = V().sc === 'tunnel' && !h
   VDRAW[sc](w, h, hz, gy, par);
   if (v.smoke && sc !== 'hall' && sc !== 'tunnel' && sc !== 'hollow') { const g = cx.createLinearGradient(0, 0, 0, gy), al = Math.min(.62, .12 + v.smoke / 260); g.addColorStop(0, `rgba(84,62,44,${al})`); g.addColorStop(.7, `rgba(96,76,58,${al * .7})`); g.addColorStop(1, 'rgba(96,76,58,0)'); cx.fillStyle = g; cx.fillRect(0, 0, w, gy); }   /* smoke from the Factory: the more days it ran, the browner the sky */
   const s = Math.max(48, h * .15), hopping = sc === 'river' && PL.to != null && PL.x > .2 && PL.x < .8, ay = hopping ? -Math.abs(Math.sin(PL.x * 26)) * h * .05 : 0;
-  drawAstro(PL.x * w, gy - s * .3 + ay + (sc === 'river' && PL.x > .24 && PL.x < .76 ? h * .012 : 0), s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);
+  nearLineDraw(w, gy - s * .3, s); nearMe(PL.x * w, gy - s * .3 + ay + (sc === 'river' && PL.x > .24 && PL.x < .76 ? h * .012 : 0), s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);      /* [124.18] */
   if (sc === 'meadow') frontMeadow(w, h, hz, gy, par);
   if (sc === 'tunnel') { const X = PL.x * w, Y = gy - s * .5, R = vLit() ? Math.max(w, h) * .95 : h * .13, g = cx.createRadialGradient(X, Y, R * .25, X, Y, R); g.addColorStop(0, vLit() ? 'rgba(150,255,230,.1)' : 'rgba(0,0,0,0)'); g.addColorStop(1, vLit() ? 'rgba(2,2,8,.8)' : 'rgba(2,2,8,.97)'); cx.fillStyle = g; cx.fillRect(0, 0, w, vh); }
   if (!widget) { const worn = VSC[sc].k && streetNames(w, CITY[VSC[sc].k].places.length); for (const t of vThings()) { if (t.x == null || Math.abs(PL.x - t.x) > (t.spot ? .07 : .11) || (t.spot && worn) || (t.id === 'board' && V().met && !V().need[VSC[sc].k])) continue; pill(t.label, Math.max(50, Math.min(w - 50, t.x * w)), t.spot ? gy + h * .045 : sc === 'hall' && t.id === 'council' ? gy - h * .42 : gy - h * .27 - (t.id === 'tree' ? h * .28 : t.id === 'tower' ? h * .2 : 0)); }
@@ -7052,7 +7372,7 @@ function actChrono(text, out) { if (widget) return out('Finish this first. Or ta
   CMEM = th.id; const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb === 'talk' && !th.talk ? 'notalk' : verb === 'take' || verb === 'eat' ? 'no' : verb === 'swim' ? 'noswim' : verb;
   const doIt = () => { let r = v === 'go' ? (th.go ? th.go(rest, out) : `You walk to the ${th.label}.`) : v === 'noswim' ? `You cannot swim in the ${th.label}.` : v === 'notalk' ? `The ${th.label} does not answer.` : v === 'no' ? (verb === 'eat' ? 'You cannot eat that.' : th.who || th.talk ? 'You cannot take that. It is not yours.' : 'It stays where it is.') : typeof th[v] === 'function' ? th[v](rest, out) : th[v]; if (r === false) return; if (r === undefined) r = 'Nothing happens.'; if (r === null) r = 'That is done already.'; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } out(r); };
   if (Math.abs(PL.x - (th.x - .06)) < .03) return doIt(); PL.to = Math.max(.03, th.x - .06); PL.then = doIt; }
-function tapChrono(e) { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = C(), draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
+function tapChrono(e) { if (!widget && (nearLineTap(e) || nearTileTap(e))) return; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = C(), draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
   if (c.at === 'map') { const g = cGeo(), tx = Math.floor((mx - g.ox) / g.ts), ty = Math.floor((my - g.oy) / g.ts); if (tx < 0 || ty < 0 || tx >= CW || ty >= CH) return; strayed();
     { const fd = fTapAt('chrono', tx, ty); if (fd) return act((fNear('chrono', fd) ? 'use ' : 'go ') + fd.words[0]); }
     { const o = WISPON.on && CWISP.filter(o => cSeen(o.x, o.y) && Math.abs(o.x - tx) + Math.abs(o.y - ty) <= 1).sort((a, b) => Math.hypot(a.x - tx, a.y - ty) - Math.hypot(b.x - tx, b.y - ty))[0]; if (o) return wispChase(o); }
@@ -7095,7 +7415,7 @@ function drawCMap(dt) { const c = C(), g = cGeo(), ts = g.ts, w = vw, h = vh; if
   if ((c.fk || {}).guard && cSeen(17, 7)) cCougar(X(17) + ts / 2, Y(7) + ts * .62, ts * .42, true);
   { const tx = 12.5 + Math.sin(tNow * .25) * 1.6, ty = 4; if (cSeen(Math.round(tx), ty)) cTortoise(X(tx) + ts / 2, Y(ty) + ts * .55, ts * .32, Math.cos(tNow * .25) > 0 ? -1 : 1); }
   Object.keys(CPL).sort((a, b) => CPL[a].y - CPL[b].y).forEach(k => { const p = CPL[k]; if (!cSeen(p.x, p.y)) return; cIcon(k, X(p.x) + ts / 2, Y(p.y) + ts * .55, ts); });
-  drawAstro(X(CM.px) + ts / 2, Y(CM.py) + ts / 2 - ts * .1, ts * 1.3, CM.route.length > 0, CM.dir, CM.step);
+  nearTileDraw(X, Y, ts); nearMe(X(CM.px) + ts / 2, Y(CM.py) + ts / 2 - ts * .1, ts * 1.3, CM.route.length > 0, CM.dir, CM.step);      /* [124.18] classmates, then the child's own painted cadet */
   CWISP.forEach(o => { if (!cSeen(o.x, o.y)) return; const wx = X(o.px) + ts / 2, wy = Y(o.py) + ts / 2 + Math.sin(tNow * 3 + o.hue) * ts * .08, col = ['#ffe58a', '#9fe8ff', '#ffb3e6'][o.hue]; cx.globalCompositeOperation = 'lighter'; const g2 = cx.createRadialGradient(wx, wy, 0, wx, wy, ts * .55); g2.addColorStop(0, 'rgba(255,255,255,.7)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = g2; circ(wx, wy, ts * .55); cx.fill(); cx.globalCompositeOperation = 'source-over';
     cx.strokeStyle = col; cx.lineWidth = Math.max(2, ts * .07); cx.lineCap = 'round'; cx.beginPath(); for (let a = 0; a < 9; a += .3) { const q = ts * .04 * a, px = wx + Math.cos(a + tNow * 4) * q, py = wy + Math.sin(a + tNow * 4) * q; a ? cx.lineTo(px, py) : cx.moveTo(px, py); } cx.stroke(); cx.lineCap = 'butt'; cx.fillStyle = '#fff'; circ(wx, wy, ts * .08); cx.fill(); });
   for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { if (cSeen(x, y)) continue; const px = X(x), py = Y(y), e = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(d => x + d[0] >= 0 && y + d[1] >= 0 && x + d[0] < CW && y + d[1] < CH && cSeen(x + d[0], y + d[1])); cx.fillStyle = e ? '#2a3260' : '#1a2046'; cx.fillRect(px, py, ts + 1, ts + 1); if ((x + y) % 2 === 0) { cx.fillStyle = 'rgba(190,200,255,.07)'; cx.beginPath(); cx.ellipse(px + ts * (.6 + .3 * Math.sin(tNow * .3 + x * 1.7 + y)), py + ts * (.5 + .2 * Math.cos(tNow * .25 + y * 1.3 + x)), ts * .8, ts * .3, 0, 0, 7); cx.fill(); } }
@@ -7138,7 +7458,7 @@ function drawCScene(dt) { const c = C(), sc = CSC[c.at], w = vw, h = Math.max(22
       { const lx = px - pr * .25 + Math.sin(tNow * .3) * pr * .05, ly = py - h * .05 - Math.sin(tNow * .2) * h * .006; cx.fillStyle = '#e07a2a'; cx.beginPath(); cx.ellipse(lx, ly, 7, 3.5, .5 + Math.sin(tNow * .4) * .3, 0, 7); cx.fill(); ol(1); } }
     cTortoise(X(.52) + Math.sin(tNow * .4) * w * .012, gy - m * .03, m * .09, -1); }
   else if (c.at === 'ridge') { cx.fillStyle = '#8f8aa8'; cx.beginPath(); cx.ellipse(X(.6), gy, w * .16, h * .05, 0, 0, 7); cx.fill(); ol(2.5); for (const tx of [.2, .25, .31]) { cx.fillStyle = '#e8a25a'; cx.beginPath(); cx.ellipse(X(tx), gy, w * .028, h * .018, 0, 0, 7); cx.fill(); ol(1.5); } cx.strokeStyle = 'rgba(255,190,120,.55)'; cx.lineWidth = 2; for (const tx of [.21, .25, .29]) { cx.beginPath(); for (let i = 0; i <= 8; i++) { const yy = gy - h * .03 - i * h * .012, xx = X(tx) + Math.sin(i * 1.3 + tNow * 3 + tx * 40) * w * .005; i ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); } if (!CK().guard) cCougar(X(.6), gy - h * .12, m * .13, !!D.cougar); }
-  const s = Math.max(40, m * .2); drawAstro(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);
+  const s = Math.max(40, m * .2); nearLineDraw(w, gy - s * .3, s); nearMe(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);      /* [124.18] */
   if (c.at === 'cave') cCaveDark(w, h, gy, s);
   if (c.at === 'cave' && widget && widget.kind === 'gear2') { cx.fillStyle = '#0a0814'; cx.fillRect(0, 0, w, vh); cGearPair(w, vh, widget.g, widget.an); return; }
   if (!widget) cThings(c.at).forEach(t => { const open = (t.q && cQuestOpen(t.q)) || (t.q2 && cQuestOpen(t.q2)), near = Math.abs(PL.x - t.x) < .1, ty = gy - h * (t.my || .3) - 14;
@@ -8013,7 +8333,7 @@ function xAct(text, out) { if (widget) return out('Finish this first. Or tap Lea
   const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb;
   const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `The ${th.label} does not answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that. It is not yours.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
   const sp = xSpot(th); if (verb === 'look' && xDist(th) <= 5.5) { out(null); return doIt(); } if (!sp) return out('You cannot reach it.'); if (sp[0] === c.x && sp[1] === c.y) { out(null); return doIt(); } out(`You walk to the ${th.label}.`); xGo(sp[0], sp[1], doIt); }
-function xTap(e) { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = XY(), draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
+function xTap(e) { if (!widget && nearTileTap(e)) return; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = XY(), draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
   const tx = Math.floor((mx - XM.ox) / XM.ts + XM.cx), ty = Math.floor((my - XM.oy) / XM.ts + XM.cy); if (tx < 0 || ty < 0 || tx >= XW || ty >= XH) return; if (!xSeen(tx, ty)) { if (XM.mark) { XM.mark = null; say('You stop marking.'); } xGo(tx, ty); return; } strayed();
   if (XM.mark) return xMarkTap(tx, ty);
   if (XBK.some(b => c.fl[b] && xIn(c.fl[b], tx, ty)) && !/^(look|talk|push|use|build)$/.test(draft)) { const near = XBK.find(b => c.fl[b] && xIn(c.fl[b], tx, ty)), f = c.fl[near], d = Math.hypot(Math.max(f[0] - c.x, 0, c.x - (f[0] + f[2] - 1)), Math.max(f[1] - c.y, 0, c.y - (f[1] + f[3] - 1))); const go = () => xLayAt(tx, ty, draft === 'take'); if (draft === 'take') { $('cmd').value = ''; mark(); } if (d <= 2.5) return void go(); const sp = xSpot({ rect: f }); return void xGo(sp[0], sp[1], go); }
@@ -8081,7 +8401,7 @@ function drawXylo(dt) { const c = XY(), w = vw, h = vh, v = xNums(c.seed); if (c
   if (xSeen(11, 16)) { xPerson(Xs(11) + ts / 2, Ys(16) + ts * .6, ts, '#e0a04a'); if (c.told !== xToldKey() && (xStage() !== 'roofs' || c.told.indexOf('roofs') < 0)) { const by = Ys(16) - ts * 1.05 - Math.abs(Math.sin(tNow * 3)) * 5; cx.fillStyle = '#ffd25e'; circ(Xs(11) + ts / 2, by, Math.max(8, ts * .24)); cx.fill(); ol(2); cx.fillStyle = INK; cx.font = `700 ${Math.max(11, ts * .34)}px "Chakra Petch", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('!', Xs(11) + ts / 2, by + 1); cx.textBaseline = 'alphabetic'; cx.textAlign = 'left'; } }
   if (xSeen(33, 18)) xHerder(Xs(33) + ts / 2, Ys(18) + ts * .55, ts);
   if (xSeen(XSHIP[0], XSHIP[1])) rocket(Xs(XSHIP[0]) + ts / 2, Ys(XSHIP[1]) + ts * .45, ts * 1.5, -Math.PI / 2, {});
-  drawAstro(Xs(XM.px) + ts / 2, Ys(XM.py) + ts / 2 - ts * .1, ts * 1.3, XM.route.length > 0, XM.dir, XM.step);
+  nearTileDraw(Xs, Ys, ts); nearMe(Xs(XM.px) + ts / 2, Ys(XM.py) + ts / 2 - ts * .1, ts * 1.3, XM.route.length > 0, XM.dir, XM.step);      /* [124.18] */
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { if (xSeen(x, y)) continue; const px = Xs(x), py = Ys(y), e = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(d => x + d[0] >= 0 && y + d[1] >= 0 && x + d[0] < XW && y + d[1] < XH && xSeen(x + d[0], y + d[1])); cx.fillStyle = e ? '#2a3260' : '#1a2046'; cx.fillRect(px, py, ts + 1, ts + 1); if ((x + y) % 2 === 0) { cx.fillStyle = 'rgba(190,200,255,.07)'; cx.beginPath(); cx.ellipse(px + ts * (.6 + .3 * Math.sin(tNow * .3 + x * 1.7 + y)), py + ts * (.5 + .2 * Math.cos(tNow * .25 + y * 1.3 + x)), ts * .8, ts * .3, 0, 0, 7); cx.fill(); } }
   lab('Site Chief', 11, 16); lab('order board', 11, 14); if (c.done.floors && !c.done.shapes) lab('offcuts', 13, 15); lab('survey post', 9, 12); lab('herder', 33, 18);
   if (PL.fade > 0) { cx.fillStyle = `rgba(4,6,14,${Math.min(1, PL.fade)})`; cx.fillRect(0, 0, w, h); PL.fade -= dt * 2.4; } }
@@ -8196,7 +8516,7 @@ function lAct(text, out) { if (widget) return out('Finish this first. Or tap Lea
   const v = verb === 'go' ? 'look' : verb || 'look', h = th[v] || (v === 'use' ? th.talk : v === 'talk' ? null : th.look), run = () => { const r = typeof h === 'function' ? h() : h; if (r) say(r); };
   if (!h) return out(v === 'talk' ? 'It does not answer.' : 'Nothing happens.');
   out(null); if (Math.abs(PL.x - th.x) < .06) return run(); PL.to = th.x + (PL.x < th.x ? -.05 : .05); PL.then = run; }
-function lTap(e) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = LEN().sc;
+function lTap(e) { if (!widget && nearLineTap(e)) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = LEN().sc;
   if (widget) return say('Finish this first. Or tap Leave.');
   if (x > .93 && LSC[sc].e) return say(lWalkOut('e')); if (x < .07 && LSC[sc].w) return say(lWalkOut('w'));
   const near = lThings().filter(t => Math.abs(t.x - x) < .07 && y > .2).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
@@ -8382,7 +8702,7 @@ function drawLen(dt) { const c = LEN(), w = vw, h = Math.max(220, vh), hz = h * 
   const who = { strip: [.5, '#7fd3c4'], shop: [.25, '#e7a35b'], hall: [.16, '#9fb6ff'] }[sc]; if (who) { const X = w * who[0], Y = gy - s * .55, R = s * .45;      /* a Measuronian: a measuring tape curls behind it like a tail */
     cx.strokeStyle = '#f2c94c'; cx.lineWidth = Math.max(4, R * .16); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(X + R * .5, Y + R * .6); cx.quadraticCurveTo(X + R * 1.6, Y + R * 1.1, X + R * 1.4, Y + R * .1); cx.stroke(); cx.lineCap = 'butt';
     alienGuy(X, Y, R, who[1], 2, tNow); if (sc === 'strip') { cx.fillStyle = '#f7e9a8'; rr(X - R * 1.5, Y + R * .1, R * 1.1, R * .26, 3); cx.fill(); ol(1.5); cx.fillStyle = '#e3b778'; rr(X - R * 1.4, Y - R * .15, R * .9, R * .16, 3); cx.fill(); ol(1.5); } }
-  drawAstro(PL.x * w, gy - s * .45, s * 1.1, PL.to != null, PL.face > 0 ? 'right' : 'left', PL.step);
+  nearLineDraw(w, gy - s * .45, s * 1.1); nearMe(PL.x * w, gy - s * .45, s * 1.1, PL.to != null, PL.face > 0 ? 'right' : 'left', PL.step);      /* [124.18] */
   lThings().forEach(t => { if (t.id !== 'ship' || true) pill(t.label, w * t.x, gy + h * .08); });
   cx.font = `700 ${Math.max(12, Math.min(16, w * .02))}px "Chakra Petch", sans-serif`; for (const [d, X, al] of [['e', w - 10, 'right'], ['w', 10, 'left']]) { const to = LSC[sc][d]; if (!to) continue; const t = d === 'e' ? `${LSC[to].name} »` : `« ${LSC[to].name}`, tw = cx.measureText(t).width + 16; cx.fillStyle = 'rgba(6,9,18,.82)'; const ey = Math.max(64, h * .11); rr(d === 'e' ? X - tw : X, ey, tw, 24, 7); cx.fill(); cx.fillStyle = '#ffcf5a'; cx.textAlign = al; cx.textBaseline = 'middle'; cx.fillText(t, d === 'e' ? X - 8 : X + 8, ey + 13);      /* under the place's title, clear of the labels on the ground */ cx.textBaseline = 'alphabetic'; } cx.textAlign = 'left';
   if (PL.fade > 0) { PL.fade = Math.max(0, PL.fade - dt * 1.6); cx.fillStyle = `rgba(6,9,18,${PL.fade})`; cx.fillRect(0, 0, w, vh); } }
@@ -10365,7 +10685,7 @@ function tjSpot(id) { const t = TS(), J = TJ();
 
 window.GMQ_ROOMS_HOST = { world: 'station', img: TALLY_IMG, get el() { return $('tallyview'); }, only: TROOMS, things: TTHINGS, ratio: TRATIO, 
   state: () => TS(), save: () => save(), say: (text, btns) => tSay(text, btns), spot: id => tSpot(id), thing: k => tThing(k), arrive: (to, from) => tArrive(to, from), shut: id => tShut(id),
-  paused: () => !S || S.mode !== 'tally' || !!(NET && NET.moved),      /* under the box "Your game is open on another iPad" nothing moves (moved_box_test.js) */ cadet: () => myCadet(), walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
+  paused: () => !S || S.mode !== 'tally' || !!(NET && NET.moved),      /* under the box "Your game is open on another iPad" nothing moves (moved_box_test.js) */ mateTap: id => nearMateTap(id), cadet: () => myCadet(), walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
 /* TALLY-END */
 
 /* GMQ ROOMS: start */
@@ -11926,7 +12246,7 @@ var GMQRooms = (function () {
       }
     }
     animPuffs(dt);
-    drawAll(bob);
+    drawAll(bob); drawMates(dt);      /* [124.18] */
     if (walk || S.robotAwake) { frameTimes.push(dt * 1000); workTimes.push(performance.now() - w0); }
     if (frameTimes.length > 2000) { frameTimes.shift(); workTimes.shift(); }
     requestAnimationFrame(tick);
@@ -11954,6 +12274,7 @@ var GMQRooms = (function () {
     if (els.close.classList.contains('show')) { closeUp(); return; }
     var p = toLogical(ev), x = p[0], y = p[1];
     if (y >= BAR) return;                                // the bar belongs to the game
+    var mk = hitMate(x, y); if (mk && HOST && HOST.mateTap) { HOST.mateTap(mk); return; }      // [124.18] a classmate
     var k = hitThing(x, y);
     if (k) {
       var st = k === 'robot' ? [S.rx - 90, S.ry + 40] : THINGS[k].stand;
@@ -12300,6 +12621,30 @@ var GMQRooms = (function () {
   }
   if (!HOST) { var start = function () { if (webpKnown) init(); else webpWait.push(init); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); }
 
+  // [124.18] CLASSMATES IN THIS ROOM [Source: Marc, 6 December, decisions 2 and 3 (a): "Your proposals work."]: each as their own painted cadet (a still
+  // cut-out, facing the way they face), where they stand. The host has already moved each one off any secret's spot and onto the floor of THIS child's room.
+  // They walk to each new spot; with "reduce motion" they step there at once. A tap on one goes to the host (HOST.mateTap).
+  var mates = {};
+  function mateSpec(look, face) { var C = CADETS[look] || CADETS[1], v = C[face] || C.front; return typeof v[0] === 'string' ? [v[0], v[1]] : ['cadet_' + look + '_' + face, v[0] / v[1]]; }
+  function setMates(list) { var keep = {}; if (!S || !rooms) return;      // the rooms are not built until Tally Station opens
+    (list || []).forEach(function (m) { keep[m.id] = 1; var o = mates[m.id], first = !o;
+      if (!o) o = mates[m.id] = { x: m.x, y: m.y };
+      if (o.look !== m.look || o.face !== m.face) { if (o.d) { o.d.remove(); o.d._shadow.remove(); } var sp = mateSpec(m.look, m.face); o.d = makeSprite(sp[0], sp[1]); o.d.classList.add('mate'); o.look = m.look; o.face = m.face; }
+      if (!o.tag) { o.tag = document.createElement('div'); o.tag.className = 'rm-mate'; }
+      o.tag.textContent = m.name; if (o.room !== m.room) first = true; o.room = m.room; o.tx = m.x; o.ty = m.y; if (first || ALIVE.reduce) { o.x = m.x; o.y = m.y; } });      // a classmate who comes into the room appears at their spot
+    Object.keys(mates).forEach(function (k) { if (!keep[k]) { var o = mates[k]; if (o.d) { o.d.remove(); o.d._shadow.remove(); } if (o.tag) o.tag.remove(); delete mates[k]; } });
+    drawMates(0); }
+  function drawMates(dt) { if (!S) return; var R = ROOMS[S.room], el = rooms[S.room]; if (!el || !R) return;
+    Object.keys(mates).forEach(function (k) { var o = mates[k], on = o.room === S.room;
+      o.d.style.display = o.d._shadow.style.display = o.tag.style.display = on ? '' : 'none'; if (!on) return;
+      if (o.d.parentNode !== el) { el.appendChild(o.d); el.appendChild(o.d._shadow); el.appendChild(o.tag); }
+      var dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), step = 430 * depthH(R, o.y) / R.depth.hFront * dt;
+      if (ALIVE.reduce || d > 700) { o.x = o.tx; o.y = o.ty; } else if (d > 0.5 && step > 0) { var f = Math.min(1, step / d); o.x += dx * f; o.y += dy * f; }
+      var h = depthH(R, o.y); placeSprite(o.d, R, o.x, o.y, h, false, 0); o.d._img.style.filter = lightFilter(S.room);
+      o.tag.style.left = o.x + 'px'; o.tag.style.top = (o.y - h - 6) + 'px'; o.h = h; }); }
+  function hitMate(x, y) { var best = null; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room !== S.room || !o.h) return; var w = o.h * 0.42; if (x > o.x - w && x < o.x + w && y > o.y - o.h && y < o.y + 12) best = k; }); return best; }
+  function matesAt() { var out = []; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room === S.room) out.push({ id: k, x: o.x, y: o.y, h: o.h || 0 }); }); return out; }
+
   return {
     setDial: function (room, i, q) { var el = rooms[room], d = el && el._dials && el._dials[i]; if (!d) return false; d.innerHTML = dialSVG(q, 2 * ROOMS[room].dialR); return true; },   // J12: move a painted gauge's needle (q quarters full, 4 = FULL)
     init: init, setCadet: setCadet, refresh: function () { if (S) refreshRoom(); }, layout: layout, applyLight: function () { applyLight(); drawReadout(); }, openPanel: openPanel, closeUp: closeUp, take: take, drop: drop, wakeRobot: wakeRobot, get roomEls() { return rooms; }, get scale() { return view.scale; },
@@ -12307,7 +12652,8 @@ var GMQRooms = (function () {
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
     dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, doorSet: doorSet, get bookPx() { return els.bookbox._px; }, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
-    tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); }
+    tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); },
+    setMates: setMates, matesAt: matesAt, nearestWalk: nearestWalk, cadetSpec: mateSpec      // [124.18] classmates in this room
   };
 })();
 /* GMQ ROOMS: end */
@@ -12591,7 +12937,7 @@ function sAct(text, out) { const c = SD(), pick = SM.pick; SM.pick = null; if (w
   const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb;
   const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `You talk to the ${th.label}. No answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
   const sp = sSpot(th); if (!sp) return out('You cannot reach it.'); if (sp[0] === c.x && sp[1] === c.y) { out(null); return doIt(); } out(`You walk to the ${th.label}.`); sGo(sp[0], sp[1], doIt); }
-function sTap(e) { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = SD(), draft = $('cmd').value.trim().toLowerCase(); if (c.at === 'chart' && widget) return sChartTap(mx, my); if ((c.at === 'old' || c.at === 'glass') && widget) return; if ((c.at === 'fuel' || c.at === 'eaten') && widget && SM.one) { SM.flip = !SM.flip; beep(620, .03); return; } if (widget) return say('Finish this first. Or tap Step back.', null, 'sbusy');
+function sTap(e) { if (!widget && nearTileTap(e)) return; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = SD(), draft = $('cmd').value.trim().toLowerCase(); if (c.at === 'chart' && widget) return sChartTap(mx, my); if ((c.at === 'old' || c.at === 'glass') && widget) return; if ((c.at === 'fuel' || c.at === 'eaten') && widget && SM.one) { SM.flip = !SM.flip; beep(620, .03); return; } if (widget) return say('Finish this first. Or tap Step back.', null, 'sbusy');
   const tx = Math.floor(mx / SM.ts + SM.cx), ty = Math.floor(my / SM.ts + SM.cy); if (tx < 0 || ty < 0 || tx >= SW || ty >= SH) return; strayed();
   const th = ST.find(t => t.at[0] === tx && t.at[1] === ty && c.seen.indexOf(sThingRoom(t)) >= 0); if (th) { SM.pick = th; return act(`${/^(look|take|push|use|talk)$/.test(draft) ? draft : th.who ? 'talk' : th.use ? 'use' : 'look'} ${th.words[0]}`); }
   if (!sGo(tx, ty) && !sOpen(tx, ty)) say('A wall.', null, 'swall'); }
@@ -12658,7 +13004,7 @@ function drawStar(dt) { const c = SD(), w = vw, h = vh, v = sNums(c.seed); if (c
   { const pe = $('place'), pb = pe ? pe.getBoundingClientRect() : null, cb = pb ? cv.getBoundingClientRect() : null; Object.keys(SRM).forEach(k => { if (k === 'hall' || c.seen.indexOf(k) < 0) return; const r = SRM[k].r, px = Xs(r[0] + r[2] / 2), py = Ys(r[1] + r[3]) - 12; if (pb && px - 80 < pb.right - cb.left && py - 14 < pb.bottom - cb.top) return; if (px > 50 && px < w - 50 && py > 14 && py < h - 4) pill(SRM[k].n, px, py); }); }
   { const mark = (x, y) => { if (Xs(x) < -ts || Xs(x) > w || Ys(y) < 0 || Ys(y) > h) return; const by = Ys(y) - ts * .12 - Math.abs(Math.sin(tNow * 3)) * 5, rad = Math.max(8, ts * .24); cx.fillStyle = '#ffd25e'; circ(Xs(x) + ts / 2, by, rad); cx.fill(); ol(2); cx.fillStyle = INK; cx.font = `700 ${Math.max(11, ts * .34)}px "Chakra Petch", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('!', Xs(x) + ts / 2, by + 1); cx.textBaseline = 'alphabetic'; cx.textAlign = 'left'; };
     if (!c.done.launch && c.seen.indexOf('control') >= 0 && c.told !== sMKey()) mark(4, 1); if (c.seen.indexOf('food') >= 0 && c.toldC !== sCKey()) mark(4, 13); }
-  drawAstro(Xs(SM.px) + ts / 2, Ys(SM.py) + ts / 2 - ts * .1, ts * 1.3, SM.route.length > 0, SM.dir, SM.step);
+  nearTileDraw(Xs, Ys, ts); nearMe(Xs(SM.px) + ts / 2, Ys(SM.py) + ts / 2 - ts * .1, ts * 1.3, SM.route.length > 0, SM.dir, SM.step);      /* [124.18] */
   if (PL.fade > 0) { cx.fillStyle = `rgba(4,6,14,${Math.min(1, PL.fade)})`; cx.fillRect(0, 0, w, h); PL.fade -= dt * 2.4; } }
 /* STAR-END */
 
@@ -12686,6 +13032,7 @@ cv.addEventListener('pointerdown', e => {
     const i = PILE.findIndex(p => fx >= p[0] && fx <= p[0] + 1 && fy >= p[1] && fy <= p[1] + 1); if (i >= 0 && !widget.on.has(i)) cargoToggle(i); return; }
   if (widget && widget.kind === 'drones') { const r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / ts + cam.x, fy = (e.clientY - r.top) / ts + cam.y; let best = -1, bd = .85; DSLOT.forEach((p, i) => { const d = Math.hypot(fx - p[0] - .5, fy - p[1] - .42); if (d < bd && !widget.d[i].hit) { bd = d; best = i; } }); if (best >= 0) droneTap(best); return; }
   if (S.ended) return; const [x, y] = tileOf(e), id = thingAt(x, y), draft = $('cmd').value.trim().toLowerCase();
+  if (!widget && Object.keys(NEARST).length) { const r = cv.getBoundingClientRect(), nm = nearStationHit((e.clientX - r.left) / ts + cam.x, (e.clientY - r.top) / ts + cam.y); if (nm) { beep(520, .04); return say(nearPlaceLook('at', nm)); } }      /* [124.18] a classmate */
   if (S.bot && !widget) { const r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / ts + cam.x, fy = (e.clientY - r.top) / ts + cam.y; if (Math.abs(fx - BOT.x - .5) < .6 && Math.abs(fy - BOT.y - .5) < .7) return act('talk robot'); }
   if (id && id !== 'grate' || id === 'grate' && draft) { const w = OBJ[id].words[0]; return act(draft && /^(look|take|open|push|use)( \w+ on)?$/.test(draft) ? `${draft} ${w}` : `look ${w}`); }
   if (widget) return say('Finish this first. Or tap Leave.');

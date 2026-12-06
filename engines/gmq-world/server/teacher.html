@@ -70,6 +70,7 @@
       <label>Classmates are shown by<select id="show"><option value="cadet">Cadet and first name, with the ship name</option><option value="ship">ship name only (for outside the class)</option><option value="first">first name only</option></select></label>
       <label>Real names to allow (if the kind-words check refuses one)<input id="allow" placeholder="for example: Porn, Fuk" maxlength="400"></label>
       <label>Live battles in the battle room<select id="live"><option value="on">on: practice deck</option><option value="off">off</option></select></label>
+      <label>Seeing each other (classmates' ships in space)<select id="near"><option value="off">off</option><option value="on">on</option></select></label>
       <label>Test page for cards and battles<select id="testtools"><option value="0">off</option><option value="1">on: pretend cadets only</option></select></label>
     </div>
     <div class="box note" id="sharenote"></div>
@@ -145,12 +146,14 @@ function shareNote() { const b = $('battles').value, show = $('show').value === 
     b === 'off' ? 'Battles are off.' : `A cadet battles a classmate's saved deck. The computer plays the deck, so nobody has to be online at the same time. Only a cadet who turns on "classmates may battle my deck" can be battled.` +
       (b === 'friendly' ? ' Nothing is at stake.' : b === 'swap' ? ' In a challenge, each side puts up one rare or epic card, picked at random. The winner takes both. The classmate who is away can lose a card.' : ' In a challenge, the challenger can lose their card. The classmate who is away never loses one: if the challenger wins, they get a copy.'),
     $('live').value === 'on' ? 'Live battles are on: two classmates in the battle room battle together, each on their own iPad, with the practice deck (the same 20 cards on both sides; nothing is won or lost). Each child uses one battle from their count. The game shows the battle room once the main thread wires it in.' : 'Live battles are off.',
+    $('near').value === 'on' ? 'Seeing each other is on: on the space map, each cadet sees classmates\' ships where they are now, with the ship name and the name as set above. A ship whose cadet is inside a place is dim. Nobody sees another cadet\'s answers, numbers or cards. Nothing a child types reaches another child.' + (NEARNOW ? ` ${NEARNOW}` : '') : 'Seeing each other is off: no classmates\' ships in space.',
     $('testtools').value === '1' ? 'The test page (cards-test.html) is on: a cadet can take a starter pack of 15 cards there, once, to try the board and battles before the game gives out the new cards. Use it with made-up cadets only, and turn it off before a class uses this folder.' : ''
   ].filter(Boolean).map(t => `<p style="margin:4px 0">${t}</p>`).join(''); }
-['board', 'battles', 'show', 'live', 'testtools'].forEach(id => $(id).onchange = shareNote);
+let NEARNOW = '';      /* [0.4.4] how many are in space and in places now */
+['board', 'battles', 'show', 'live', 'near', 'testtools'].forEach(id => $(id).onchange = shareNote);
 async function openClass(code) { const r = await call({ action: 't_class', class: code }); if (!r.ok) { $('classmsg').textContent = r.error; return; } current = code; rows = r.cadets; $('class').hidden = false; $('classname').textContent = r.class.name; $('classcode').textContent = r.class.code.toUpperCase();
   $('codes').innerHTML = Object.keys(TASKS).map(k => `<label>${esc(TASKS[k])}<input inputmode="numeric" maxlength="4" data-k="${k}" value="${esc(r.class.codes[k])}"></label>`).join('');
-  $('names').value = 'approve'; $('closed').value = r.class.closed ? '1' : '0'; $('board').value = r.class.board ? '1' : '0'; $('battles').value = r.class.battles || 'off'; $('show').value = r.class.show || 'cadet'; $('live').value = r.class.live || 'on'; $('testtools').value = r.class.test_tools ? '1' : '0'; $('allow').value = r.class.allow || ''; shareNote();
+  $('names').value = 'approve'; $('closed').value = r.class.closed ? '1' : '0'; $('board').value = r.class.board ? '1' : '0'; $('battles').value = r.class.battles || 'off'; $('show').value = r.class.show || 'cadet'; $('live').value = r.class.live || 'on'; $('near').value = r.class.near || 'off'; $('testtools').value = r.class.test_tools ? '1' : '0'; $('allow').value = r.class.allow || ''; shareNote();
   $('cadets').innerHTML = r.cadets.length ? r.cadets.map(c => { const s = c.summary || {}, ship = c.ship || {}, k = s.card_kinds || {};
     const ff = c.first_from && c.first_from.summary;
     return `<tr><td><b>${esc(c.name)}</b>${c.locked ? ' <span class="warn">locked</span>' : ''}${ff ? `<br><span class="note">brought the game from their iPad: ${ff.tasks} tasks, ${ff.cards} cards</span>` : ''}</td><td>${when(c.saved_at)}</td><td>${s.tasks == null ? '<span class="note">not started</span>' : `${s.tasks} of 15 tasks · ${s.parts} of 5 parts`}</td>
@@ -163,6 +166,7 @@ async function openClass(code) { const r = await call({ action: 't_class', class
   document.querySelectorAll('#cadets button').forEach(b => b.onclick = () => cadetAct(b.dataset.a, b.dataset.id, b.dataset.n));
   const bt = await call({ action: 't_battles', class: code }), all = bt.ok ? bt.open.concat(bt.done) : [];
   $('battlebox').hidden = !all.length && (r.class.battles || 'off') === 'off';
+  const nr = await call({ action: 't_near', class: code }); NEARNOW = nr.ok && nr.on ? `In space now: ${nr.space}. In places: ${nr.places}.` : ''; shareNote();      /* [0.4.4] */
   const lv = await call({ action: 't_live', class: code }), lr = lv.ok ? lv.live : [];      /* [0.4] live battles: first names, for you only */
   $('livebox').hidden = !lr.length; $('livelist').innerHTML = lr.map(b => { const w = b.result && b.result.winner === -1 ? 'a tie' : b.result && b.result.winner != null ? b.first_names[b.result.winner] + ' won' : b.result ? 'no winner known' : '';
     const how = { on: 'still going', over: `over: ${w}${b.result && b.result.one_side ? ' (one iPad told the end; the other had left)' : ''}`, disputed: 'the two iPads told different winners', broken: 'the iPads went out of step: it did not count, and both got the battle back', unfinished: 'not finished' }[b.status] || b.status;
@@ -237,7 +241,7 @@ async function showCopies(id, name) { const r = await call({ action: 't_backups'
   $('closecopies').onclick = () => { box.hidden = true; };
   box.querySelectorAll('button[data-n]').forEach(b => b.onclick = async () => { if (!confirm(`Bring back this copy of ${name}'s game?`)) return; const x = await call({ action: 't_restore', class: current, id, n: Number(b.dataset.n) }); $('cadetmsg').textContent = x.ok ? '' : x.error; box.hidden = true; openClass(current); }); }
 $('savecodes').onclick = async () => { const codes = {}; document.querySelectorAll('#codes input').forEach(i => codes[i.dataset.k] = i.value.trim());
-  const r = await call({ action: 't_set', class: current, codes, names: $('names').value, closed: $('closed').value === '1', board: $('board').value === '1', battles: $('battles').value, show: $('show').value, live: $('live').value, test_tools: $('testtools').value === '1', allow: $('allow').value }); $('codesmsg').textContent = r.ok ? 'Saved.' : r.error; openClass(current); };
+  const r = await call({ action: 't_set', class: current, codes, names: $('names').value, closed: $('closed').value === '1', board: $('board').value === '1', battles: $('battles').value, show: $('show').value, live: $('live').value, near: $('near').value, test_tools: $('testtools').value === '1', allow: $('allow').value }); $('codesmsg').textContent = r.ok ? 'Saved.' : r.error; openClass(current); };
 $('refresh').onclick = () => { listClasses(); openClass(current); };
 (async () => { const h = await health(); if (!h) return; const r = await call({ action: 't_classes' }); if (r.ok) return showClasses();
   if (!h.teacher_set) { $('setup').hidden = !h.setup_ready; return; } $('login').hidden = false; })();
