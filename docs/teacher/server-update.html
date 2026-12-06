@@ -29,8 +29,8 @@
 </head>
 <body>
 <main>
-  <h1>Server update: game 124.7, server 0.4.2</h1>
-  <p class="sub">For Marc's test folder (<code>/gmq-test/</code>). Updated 3 December 2026, afternoon: game 124.7 (typing sideways on the iPad, and the first move of a live battle). The server stays 0.4.2. <b>Did step 7 this morning? Skip it.</b><br>
+  <h1>Server update: game 124.13, server 0.4.3</h1>
+  <p class="sub">For Marc's test folder (<code>/gmq-test/</code>). Updated 6 December 2026: game 124.13 and server 0.4.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks. Seven steps, about 10 minutes. <b>Do it between lessons.</b><br>
   Type one command at a time. Tap <b>Copy</b>, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.</p>
 
   <div class="step">
@@ -67,19 +67,19 @@
 
   <div class="step">
     <p><span class="num">2. Back up the folder and the saved games.</span></p>
-    <div class="cmd"><pre>ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1203b &amp;&amp; cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1203b &amp;&amp; ls /root'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">You should see gmq-test-backup-1203b and gmq-test-data-backup-1203b.</span></p>
+    <div class="cmd"><pre>ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1205 &amp;&amp; cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1205 &amp;&amp; ls /root'</pre><button type="button">Copy</button></div>
+    <p><span class="expect">You should see gmq-test-backup-1205 and gmq-test-data-backup-1205.</span></p>
   </div>
 
   <div class="step">
     <p><span class="num">3. Download the new zip</span> (about 80 MB; it downloads on the server, not on this computer).</p>
-    <div class="cmd"><pre>ssh $S 'cd /var/www/html &amp;&amp; curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/e1b73b3a9441aa86ea5cff50bb87cd50ab61a342/engines/gmq-world/GMQ_Server_Test_Folder.zip'</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>ssh $S 'cd /var/www/html &amp;&amp; curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/213b6118cc651886bc59dee07c28864094bd8872/engines/gmq-world/GMQ_Server_Test_Folder.zip'</pre><button type="button">Copy</button></div>
   </div>
 
   <div class="step">
     <p><span class="num">4. Check its fingerprint.</span></p>
     <div class="cmd"><pre>ssh $S 'sha256sum /var/www/html/gmq-test.zip'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">It must print exactly:</span><br><code>789290dfad6611936b8a80c2d766689f2f32a4cba80aeb7eed918654189c1625</code></p>
+    <p><span class="expect">It must print exactly:</span><br><code>e3975d452903ac69a9b411a11b383be7bd9ba804bf2f1afb1df12c6fd4cb4577</code></p>
     <p class="warn">If it prints anything else, delete it and stop:</p>
     <div class="cmd"><pre>ssh $S 'rm /var/www/html/gmq-test.zip'</pre><button type="button">Copy</button></div>
   </div>
@@ -96,30 +96,12 @@
   </div>
 
   <div class="step">
-    <p class="warn">Done this morning (3 December)? Skip step 7 and go to step 8.</p>
-    <p><span class="num">7. Let the class link use your server.</span> This adds one line to your settings file. It backs the file up first, and prints nothing secret.</p>
-    <div class="cmd"><pre>ssh $S 'cd /var/www/html/gmq-test/api &amp;&amp; cp config.php /root/config-backup-1203.php &amp;&amp; sed -i "s|^\( *\)// *\(.allow_origin.\)|\1\2|" config.php &amp;&amp; grep -c "^ *.allow_origin" config.php &amp;&amp; php -l config.php'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">It should print 1, then "No syntax errors detected".</span></p>
-    <p><b>It printed 1? Step 7 is done.</b> Go on to step 8.</p>
-    <details><summary class="warn">Only if it printed 0: tap here.</summary>
-    <p>Your file has no such line yet. Use this one instead (once):</p>
-    <div class="cmd"><pre>ssh $S 'cd /var/www/html/gmq-test/api &amp;&amp; sed -i "0,/return \[/s//return [ \x27allow_origin\x27 =&gt; \x27https:\/\/christopherfi-dev.github.io\x27,/" config.php &amp;&amp; grep -c "allow_origin" config.php &amp;&amp; php -l config.php'</pre><button type="button">Copy</button></div>
-    <p><span class="expect">It should print 1, then "No syntax errors detected".</span> (If it prints 2, the line is in twice, with the same address. That is fine.)</p>
-    </details>
+    <p><span class="num">7. Check in the browser.</span></p>
     <ul>
-      <li><span class="warn">It says "Parse error":</span> run the undo line just below at once, then tell the main thread.</li>
-      <li>It says "php: command not found": that is fine. Step 8 checks it instead.</li>
-    </ul>
-    <p class="small">From this moment, children who open the class link are asked to log in. Do it between lessons. To undo this step only:</p>
-    <div class="cmd"><pre>ssh $S 'cp /root/config-backup-1203.php /var/www/html/gmq-test/api/config.php'</pre><button type="button">Copy</button></div>
-  </div>
-
-  <div class="step">
-    <p><span class="num">8. Check in the browser.</span></p>
-    <ul>
-      <li>Your site + <code>/gmq-test/teacher.html</code>: every line green; the version says <b>0.4.2</b>.</li>
-      <li>Your site + <code>/gmq-test/</code>: it says <b>Sketch version 124.7</b>.</li>
-      <li>The class link on an iPad: it asks <b>Who is flying today?</b> Log in as a child would. Their game on that iPad comes along.</li>
+      <li>Your site + <code>/gmq-test/teacher.html</code>: every line green; the version says <b>0.4.3</b>.</li>
+      <li>Your site + <code>/gmq-test/</code>: it says <b>Sketch version 124.13</b>.</li>
+      <li>The class link has 124.13 too. Each iPad gets it the next time the page is opened, and a child keeps their game.</li>
+      <li><b>A battle on two iPads</b> (about 5 minutes). Log in as two cadets on two iPads, and start a live battle between them. On the first iPad, close the game in the middle of the battle. The second iPad goes on: the computer flies the first ship. Finish the battle. Then open the game again on the first iPad: it says once how the battle ended, and it can invite someone new straight away. Nobody is told "still in a battle".</li>
       <li>If it still shows an old version after a minute, PHP may keep old code. Look first:</li>
     </ul>
     <div class="cmd"><pre>ssh $S 'systemctl list-units --type=service | grep -i fpm'</pre><button type="button">Copy</button></div>
@@ -129,12 +111,10 @@
 
   <div class="step">
     <p><span class="num">Undo</span> (only if something went wrong):</p>
-    <div class="cmd"><pre>ssh $S 'rm -r /var/www/html/gmq-test &amp;&amp; cp -a /root/gmq-test-backup-1203b /var/www/html/gmq-test'</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>ssh $S 'rm -r /var/www/html/gmq-test &amp;&amp; cp -a /root/gmq-test-backup-1205 /var/www/html/gmq-test'</pre><button type="button">Copy</button></div>
     <p>Only if the saved games look wrong too (the update never writes to them):</p>
-    <div class="cmd"><pre>ssh $S 'rm -r /var/www/gmq-test-data &amp;&amp; cp -a /root/gmq-test-data-backup-1203b /var/www/gmq-test-data'</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>ssh $S 'rm -r /var/www/gmq-test-data &amp;&amp; cp -a /root/gmq-test-data-backup-1205 /var/www/gmq-test-data'</pre><button type="button">Copy</button></div>
   </div>
-
-  <p class="small">After step 7: the class link logs children in to your server. A child's first log-in brings the game already on that iPad. If your server does not answer within about 8 seconds, the game plays on the iPad, as before.</p>
 
   <h2>Give the Mac its own key (optional, about 5 minutes)</h2>
   <div class="step">

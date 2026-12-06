@@ -1,7 +1,7 @@
-Server update: game 124.7, server 0.4.2
-========================================
+Server update: game 124.13, server 0.4.3
+=========================================
 
-For Marc's test folder (/gmq-test/). Updated 3 December 2026, afternoon: game 124.7 (typing sideways on the iPad, and the first move of a live battle). The server stays 0.4.2. Did step 7 this morning? Skip it.
+For Marc's test folder (/gmq-test/). Updated 6 December 2026: game 124.13 and server 0.4.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks. Seven steps, about 10 minutes. Do it between lessons.
 
 Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.
 
@@ -48,20 +48,20 @@ You should see config.php. If not, stop.
 
 2. Back up the folder and the saved games.
 
-    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1203b && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1203b && ls /root'
+    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-1205 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-1205 && ls /root'
 
-You should see gmq-test-backup-1203b and gmq-test-data-backup-1203b.
+You should see gmq-test-backup-1205 and gmq-test-data-backup-1205.
 
 3. Download the new zip (about 80 MB; it downloads on the server, not on this computer).
 
-    ssh $S 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/e1b73b3a9441aa86ea5cff50bb87cd50ab61a342/engines/gmq-world/GMQ_Server_Test_Folder.zip'
+    ssh $S 'cd /var/www/html && curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/213b6118cc651886bc59dee07c28864094bd8872/engines/gmq-world/GMQ_Server_Test_Folder.zip'
 
 4. Check its fingerprint.
 
     ssh $S 'sha256sum /var/www/html/gmq-test.zip'
 
 It must print exactly:
-789290dfad6611936b8a80c2d766689f2f32a4cba80aeb7eed918654189c1625
+e3975d452903ac69a9b411a11b383be7bd9ba804bf2f1afb1df12c6fd4cb4577
 
 If it prints anything else, delete it and stop:
 
@@ -77,36 +77,15 @@ The last number should be 646 or more (the room pictures).
 
     ssh $S 'ls -la /var/www/html/gmq-test/api/config.php'
 
-7. Let the class link use your server.
+7. Check in the browser.
 
-Done this morning (3 December)? Skip step 7 and go to step 8. This adds one line to your settings file. It backs the file up first, and prints nothing secret.
+- Your site + /gmq-test/teacher.html: every line green; the version says 0.4.3.
 
-    ssh $S 'cd /var/www/html/gmq-test/api && cp config.php /root/config-backup-1203.php && sed -i "s|^\( *\)// *\(.allow_origin.\)|\1\2|" config.php && grep -c "^ *.allow_origin" config.php && php -l config.php'
+- Your site + /gmq-test/: it says Sketch version 124.13.
 
-It should print 1, then "No syntax errors detected".
+- The class link has 124.13 too. Each iPad gets it the next time the page is opened, and a child keeps their game.
 
-It printed 1? Step 7 is done. Go on to step 8.
-
-Only if it printed 0 (your file has no such line yet), use this one instead, once:
-
-    ssh $S 'cd /var/www/html/gmq-test/api && sed -i "0,/return \[/s//return [ \x27allow_origin\x27 => \x27https:\/\/christopherfi-dev.github.io\x27,/" config.php && grep -c "allow_origin" config.php && php -l config.php'
-
-It should print 1, then "No syntax errors detected". (If it prints 2, the line is in twice, with the same address. That is fine.)
-
-- It says "Parse error": run the undo line just below at once, then tell the main thread.
-- It says "php: command not found": that is fine. Step 8 checks it instead.
-
-From this moment, children who open the class link are asked to log in. Do it between lessons. To undo this step only:
-
-    ssh $S 'cp /root/config-backup-1203.php /var/www/html/gmq-test/api/config.php'
-
-8. Check in the browser.
-
-- Your site + /gmq-test/teacher.html: every line green; the version says 0.4.2.
-
-- Your site + /gmq-test/: it says Sketch version 124.7.
-
-- The class link on an iPad: it asks "Who is flying today?" Log in as a child would. Their game on that iPad comes along.
+- A battle on two iPads (about 5 minutes). Log in as two cadets on two iPads, and start a live battle between them. On the first iPad, close the game in the middle of the battle. The second iPad goes on: the computer flies the first ship. Finish the battle. Then open the game again on the first iPad: it says once how the battle ended, and it can invite someone new straight away. Nobody is told "still in a battle".
 
 - If it still shows an old version after a minute, PHP may keep old code. Look first:
 
@@ -118,13 +97,11 @@ Then reload the one it names, for example:
 
 Undo (only if something went wrong):
 
-    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1203b /var/www/html/gmq-test'
+    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-1205 /var/www/html/gmq-test'
 
 Only if the saved games look wrong too (the update never writes to them):
 
-    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1203b /var/www/gmq-test-data'
-
-After step 7: the class link logs children in to your server. A child's first log-in brings the game already on that iPad. If your server does not answer within about 8 seconds, the game plays on the iPad, as before.
+    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-1205 /var/www/gmq-test-data'
 
 Give the Mac its own key (optional, about 5 minutes)
 ----------------------------------------
