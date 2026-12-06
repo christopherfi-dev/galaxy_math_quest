@@ -23,14 +23,14 @@ const TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones'
 (async () => {
   const srv = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', WEB], { stdio: 'ignore', env: Object.assign({}, process.env, { PHP_CLI_SERVER_WORKERS: '8' }) }); await sleep(900);
   const browser = await chromium.launch(); let CODE = ''; const all = [];
-  async function iPad(name, w, h, own) {
+  async function iPad(name, w, h, own, reopen) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/40[0-9]|Failed to load resource/.test(m.text())) errs.push(m.text()); }); p.on('dialog', d => d.accept());
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-flyin', 'gmq-rats', 'gmq-wisps'].forEach(k => localStorage.setItem(k, 'off')); localStorage.setItem('gmq-words', 'open'); } catch (e) {} });
     await p.goto(URL + '/play.html'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 10000 });
     await p.fill('#lc', CODE); await p.fill('#ln', name); await p.fill('#lp', '2468'); await p.click('#try');
     await p.waitForFunction(() => typeof NET !== 'undefined' && NET.on, null, { timeout: 15000 });
-    await p.evaluate(([own, tasks]) => { skipIntro(); S.storyTold = true; S.cadetAsked = true; S.cadet = S.cadet || 2; S.pv = { 'Engine Core': { i: 1 }, Navigation: { i: 2 }, Shield: { i: 0 }, Weapons: { i: 3 }, Power: { i: 1 } };
+    if (!reopen) await p.evaluate(([own, tasks]) => { skipIntro(); S.storyTold = true; S.cadetAsked = true; S.cadet = S.cadet || 2; S.pv = { 'Engine Core': { i: 1 }, Navigation: { i: 2 }, Shield: { i: 0 }, Weapons: { i: 3 }, Power: { i: 1 } };
       if (own) { S.done = S.done || {}; tasks.forEach(t => { S.done[t] = true; }); } save(); netPush(true); }, [own, TASKS]); await sleep(900);
     const me = { name, p, ctx, errs, fr: p.frameLocator('#gmqbattle iframe') };
     me.inner = async fn => { const f = p.frames().find(x => x !== p.mainFrame() && /srcdoc/.test(x.url())); return f ? f.evaluate(fn) : null; };
@@ -59,12 +59,12 @@ const TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones'
     await B.p.evaluate(() => netCall({ action: 'ship_pick', name: 'Swift Comet' })); await A.p.evaluate(() => netCall({ action: 'ship_pick', name: 'Brave Nebula' }));
     for (const me of [A, B, C]) { await me.p.evaluate(() => { save(); netPush(true); }); await toSpace(me, me === C ? 'numerix' : 'metrica'); }
     // ---- 1. who can be asked
-    await until(A, () => NEAR.mates.length === 2, null, 15000);
+    await until(A, () => NEAR.mates.length === 2 && NEAR.mates.every(m => m.where === 'galaxy'), null, 15000);      /* both ships out in space, not still on the station */
     await tapShip(A, 'Cadet Lyra'); want('a ship at another galaxy: no "Battle ...?" on the desk', !(await A.p.evaluate(() => widget && widget.kind === 'nearask')) && /Fly there to meet it\./.test(await last(A)), await last(A));
     const far = await A.p.evaluate(() => netCall({ action: 'invite', to: NEAR.mates.find(m => m.cadet === 'Cadet Lyra').id, kind: 'practice', from: 'space' }));
     want('the server refuses an ask from space to a ship at another galaxy', !far.ok && /not at your galaxy\. Fly there to meet it\./.test(far.error), JSON.stringify(far));
     await B.p.evaluate(() => actSpace('practice belt', say));
-    await until(A, () => NEAR.mates.some(m => m.cadet === 'Cadet Orbit' && m.busy));
+    await until(A, () => NEAR.mates.some(m => m.cadet === 'Cadet Orbit' && m.busy && m.where === 'galaxy'));
     await tapShip(A, 'Cadet Orbit'); want('a ship whose cadet is busy (in the asteroid belt): no "Battle ...?"', !(await A.p.evaluate(() => widget && widget.kind === 'nearask')) && /busy now\./.test(await last(A)), await last(A));
     const busy = await A.p.evaluate(() => netCall({ action: 'invite', to: NEAR.mates.find(m => m.cadet === 'Cadet Orbit').id, kind: 'practice', from: 'space' }));
     want('the server refuses an ask to a busy classmate', !busy.ok && /Cadet Orbit is busy now\./.test(busy.error), JSON.stringify(busy));
@@ -122,7 +122,7 @@ const TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones'
     await B.ctx.close(); all.splice(all.indexOf(B), 1);
     for (let t = 0; t < 12000 && await isOpen(A); t++) { const s = await child(A); if (s === 'over') await A.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); await sleep(50); }
     want('Orbit\'s game closed: Nova finishes (the computer flies Orbit\'s ship) and is back in space', !(await isOpen(A)) && /^You are back in space, at Galaxy Metrica\./.test(await last(A)) && await inSpace(A), await last(A));
-    const B2 = await iPad('Orbit', 820, 1180, false); await sleep(1500);
+    const B2 = await iPad('Orbit', 820, 1180, false, true); await sleep(2500);      /* as a child: log in again, nothing else */
     const lb2 = await last(B2), d2 = await desk(B2);
     want('Orbit opens the game again: back in space, told how the battle ended (or offered it back)', await B2.p.evaluate(() => S.mode === 'space' && S.at === 'metrica') && (/ended|won|Nobody won|computer/.test(lb2) || /Your live battle is still going\./.test(d2)), lb2 + ' | ' + d2);
     await shot(B2, '5_reopened_upright');
