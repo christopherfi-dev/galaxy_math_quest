@@ -204,7 +204,7 @@ button{font-family:inherit}
   <h2>How to play</h2>
   <h3>The cards</h3>
   <div class="keyrow" id="keyrow"></div>
-  <p>The <b>rim</b> of a card is its kind: <b style="color:#7ed957">green is common</b>, <b style="color:#b388ff">purple is rare</b>, <b style="color:#ffd23f">gold is epic</b>. A shield card of a lower kind still stops the other ship's own attack. It cannot stop the part that a higher attack card adds.</p>
+  <p>The <b>rim</b> of a card is its kind: <b style="color:#7ed957">green is common</b>, <b style="color:#b388ff">purple is rare</b>, <b style="color:#ffd23f">gold is epic</b>. A shield card of a lower kind still stops the other ship's own attack, up to its number. It cannot stop the part that a higher attack card adds.</p>
   <h3>A round</h3>
   <ol>
     <li>You hold 5 cards. When you play one, you draw the next card from your deck, and the card you played goes to the bottom of your deck. Nobody chooses the order.</li>
@@ -406,7 +406,7 @@ var SWITCHES=[
  {key:'upgrades',label:'Level 2 upgrade cards are in the decks',from:'a guess',values:[[true,'Yes'],[false,'No']]},
  {key:'roundLimit',label:'A battle ends with no winner after',from:'a guess',values:[[60,'60 rounds'],[30,'30 rounds']]},
  {key:'kindBlock',label:'A block card stops an attack card only of its own kind, or a lower one',from:'Marc, 22 November: common cannot block rare; common and rare cannot block epic',values:[[true,'Yes'],[false,'No: any block card works']]},
- {key:'shieldKind',label:'Against a higher attack card, a lower shield card',from:'Marc, 22 November: the shield still stops the regular AP; the part the higher card adds gets through',values:[[true,'still stops the ship\'s own AP. Only the part the higher card adds gets past it. A shield a card put up has that card\'s kind.'],[false,'does nothing at all (a block card), or stops everything (a shield already up)']]},
+ {key:'shieldKind',label:'Against a higher attack card, a lower shield card',from:'Marc, 22 November: the shield still stops the regular AP; the part the higher card adds gets through',values:[[true,'still stops the ship\'s own AP, up to its number. Only the part the higher card adds gets past it. A shield a card put up has that card\'s kind.'],[false,'does nothing at all (a block card), or stops everything (a shield already up)']]},
  {key:'kindGuard',label:'The same for a Guard against a Spy card',from:'Marc, 22 November: any Guard stops any Spy',values:[[false,'No: any Guard stops any Spy'],[true,'Yes: a common Guard stops only a common Spy']]},
  {key:'cpu',label:'The computer player',from:'not a rule: how hard the enemy plays',values:[['gentle','Gentle: it picks its cards and its targets at random'],['clever','Clever: it plays its best card, and its Spy goes for your Weapons']]}
 ];

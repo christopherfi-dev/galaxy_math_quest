@@ -285,7 +285,7 @@ async function act(page, name, flags, size) {
     pass(name + ': the log lists every round', lg >= st.round - 1, lg + ' for ' + (st.round - 1));
     await page.locator('#lclose').tap();
     await page.locator('#bhelp').tap();
-    pass(name + ': "How" says both attacks land together, and that a lower shield card still stops the ship\'s own attack', /Both attacks land together/.test(await page.locator('#hturn').textContent()) && /still stops the other ship's own attack/.test(await page.locator('#help').textContent()));
+    pass(name + ': "How" says both attacks land together, and that a lower shield card still stops the ship\'s own attack', /Both attacks land together/.test(await page.locator('#hturn').textContent()) && /still stops the other ship's own attack, up to its number\./.test(await page.locator('#help').textContent()));
     pass(name + ': "How" shows the seven symbols, the dodge among them, and the lost-part rules', await page.locator('#keyrow svg').count() === 7 && /Dodge/.test(await page.locator('#keyrow').textContent()) && /cannot attack/.test(await page.locator('#help').textContent()));
     await shot(page, name + '_8_how');
     await page.locator('#hclose').tap();
