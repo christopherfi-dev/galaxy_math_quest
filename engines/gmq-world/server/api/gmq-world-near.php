@@ -68,7 +68,8 @@ function nearAction(array $in, string $code, string $id, array $class): void {
     $mates = [];
     foreach ($all as $k => $v) { if ($k === $id || $now - (float)$v['t'] > nearSecs()) continue;
         $at2 = $v['at']; if (!$at || ($at['place'] ?? '') !== ($at2['place'] ?? '') || ($at['room'] ?? null) === null || ($at['room'] ?? '') !== ($at2['room'] ?? '')) unset($at2['room'], $at2['x'], $at2['y'], $at2['face']);      // a classmate's spot goes only to a cadet in the same room
-        $mates[] = ['id' => (string)$v['hid'], 'cadet' => (string)$v['cadet'], 'ship' => (string)$v['ship'], 'tiers' => $v['tiers'], 'busy' => !empty($v['busy']), 'own' => !empty($v['own'])] + $at2 + (isset($at2['room']) ? ['look' => (int)($v['look'] ?? 1)] : []); }
+        $here = $at && ($at['where'] ?? '') === 'galaxy' && ($v['at']['where'] ?? '') === 'galaxy' && ($v['at']['g'] ?? '') === ($at['g'] ?? '');      // "own ship or not" only for the ships that can be asked: at my galaxy
+        $mates[] = ['id' => (string)$v['hid'], 'cadet' => (string)$v['cadet'], 'ship' => (string)$v['ship'], 'tiers' => $v['tiers'], 'busy' => !empty($v['busy'])] + ($here ? ['own' => !empty($v['own'])] : []) + $at2 + (isset($at2['room']) ? ['look' => (int)($v['look'] ?? 1)] : []); }
     usort($mates, static function ($a, $b) { return strcmp($a['cadet'] . $a['ship'], $b['cadet'] . $b['ship']); });
     $bc = battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0));
     out(['ok' => true, 'on' => true, 'mates' => $mates, 'every' => 2, 'live' => liveOn($class), 'me' => ['own' => stationDone($me)], 'left' => $bc['left'], 'next' => $bc['next']] + nearInvites($code, $id, $me, $now));
@@ -94,7 +95,10 @@ function nearCanMeet(string $code, string $id, array $to, array $class, float $n
     $who = liveName($to)['cadet'];
     if (!nearOn($class)) return 'Seeing each other is off today.';
     $n = readJson(nearPath($code)) ?? []; $n = is_array($n['c'] ?? null) ? $n['c'] : []; $a = $n[$id] ?? null; $b = $n[$to['id']] ?? null;
-    if (!$a || $now - (float)$a['t'] > nearSecs() || ($a['at']['where'] ?? '') !== 'galaxy' || !empty($a['busy'])) return 'Stop your ship by a galaxy first.';
+    $me = readJson(studentPath($code, $id)) ?? [];
+    if (!empty($me['live']) && liveIn(liveFresh($code, (string)$me['live']), $id)) return 'Finish your battle first.';      // the words fit what the asker is doing
+    if (!$a || $now - (float)$a['t'] > nearSecs() || ($a['at']['where'] ?? '') !== 'galaxy') return 'Stop your ship by a galaxy first.';
+    if (!empty($a['busy'])) return 'Finish what you are doing first.';
     if (!$b || $now - (float)$b['t'] > nearSecs() || ($b['at']['where'] ?? '') === 'place') return "$who is not out in space now.";
     if (($b['at']['where'] ?? '') !== 'galaxy' || ($b['at']['g'] ?? '') !== ($a['at']['g'] ?? '')) return "$who's ship is not at your galaxy. Fly there to meet it.";
     if (!empty($b['busy'])) return "$who is busy now.";

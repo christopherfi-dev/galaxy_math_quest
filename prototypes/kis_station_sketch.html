@@ -3296,7 +3296,7 @@ function nearPanel() { const r = NEAR.r || {}, inv = (r.invites || [])[0], sent 
       + (left > 0 ? kinds(m) : (r.next ? `<p class="note">${esc(r.next)}</p>` : '')) + `<div class="field"><button class="btn quiet" type="button" id="nearnot">Not now</button></div>`; }
   else { h += `<h3>${m ? esc(nearWho2(m)) : 'Your classmate'}</h3><p class="q">${m ? esc(nearAbout(m)) : ''}</p><div class="field"><button class="btn quiet" type="button" id="nearnot">Close</button></div>`; }
   toy(h + `<div class="msg" id="msg" role="status">${esc(NEAR.note)}</div>`);
-  const go = (id, body, then) => { const b = $(id); if (!b) return; b.onclick = async () => { if (NEAR.busy) return; NEAR.busy = true; b.disabled = true; const a = await netCall(body); NEAR.busy = false;
+  const go = (id, body, then) => { const b = $(id); if (!b) return; b.onclick = async () => { if (NEAR.busy) return; NEAR.busy = true; b.disabled = true; if (body.action === 'invite') { const w = nearWhere(); if (w) await netCall(Object.assign({ action: 'near' }, w)); } const a = await netCall(body); NEAR.busy = false;      /* an ask first tells the server where this child is now */
     if (!a || !a.ok) { NEAR.note = a ? a.error || 'That did not work.' : 'The server did not answer. Try again.'; NEAR.pkey = ''; return nearPanel(); } then(a); }; };
   const done = t => { NEAR.ask = ''; NEAR.note = ''; NEAR.pkey = ''; closeToy(); widget = null; if (t) say(t); };
   const ask = kind => ({ action: 'invite', to: NEAR.ask, kind, from: 'space', ship: typeof GMQBattleOwn !== 'undefined' ? GMQBattleOwn.prefs() : null });
@@ -5972,7 +5972,7 @@ async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeo
   const a = await netCall({ action: 'live', battle: bid, seen: 0, wait: null });
   if (!a || !a.ok) { closeToy(); return say(a ? a.error || 'That battle cannot open.' : 'The server did not answer. Tap the training screen to try again.'); }
   if (a.status !== 'on') { closeToy(); return say('That battle has ended.'); }
-  LIVE.space = S.mode === 'space'; LIVE.bid = bid; LIVE.seat = a.seat;      /* [124.18] a battle asked for in space comes back to space */
+  LIVE.space = S.mode === 'space'; LIVE.foeGone = false; LIVE.bid = bid; LIVE.seat = a.seat;      /* [124.18] a battle asked for in space comes back to space */
    LIVE.over = null; LIVE.foe = (a.names || [])[1 - a.seat] || {}; LIVE.kind = a.kind === 'friendly' ? 'friendly' : 'practice';      /* [friendly] */
   LIVE.pr = !!(LIVE.kind === 'friendly' && a.own && a.own[a.seat] && a.own[a.seat].practice);      /* [124.11] this child flies the station's practice ship in a friendly battle */
   closeToy(); readOk(true); try { $('cmd').blur(); } catch (e) {} kbHide(); musStop(); widget = { kind: 'cardbattle', live: bid }; save();
@@ -5985,10 +5985,11 @@ async function liveOpen(bid) { LIVE.on = false; clearTimeout(LIVE.tm); if (typeo
   GMQBattleOwn.receive(a); LIVE.poll = setInterval(livePoll, 1000); }
 let livePolling = false;
 async function livePoll() { if (livePolling) return; if (!GMQBattleOwn.isOpen()) { clearInterval(LIVE.poll); return; } livePolling = true;
-  try { const st = GMQBattleOwn.liveState(), a = await netCall({ action: 'live', battle: LIVE.bid, seen: st.seen, wait: st.wait }); if (a && a.ok && GMQBattleOwn.isOpen()) GMQBattleOwn.receive(a); } finally { livePolling = false; } }
-function liveDone(r) { r = r || {}; clearInterval(LIVE.poll); if (LIVE.bid) LIVE.gone[LIVE.bid] = 1; widget = null; save(); if (MUS.on) musStart(); snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); netPush(true);
+  try { const st = GMQBattleOwn.liveState(), a = await netCall({ action: 'live', battle: LIVE.bid, seen: st.seen, wait: st.wait }); if (a && a.ok && a.away && a.away[1 - LIVE.seat]) LIVE.foeGone = true; if (a && a.ok && GMQBattleOwn.isOpen()) GMQBattleOwn.receive(a);      /* [124.18] the classmate left: the computer flies their ship */ } finally { livePolling = false; } }
+function liveDone(r) { r = r || {}; if (LIVE.space) setTimeout(() => nearSoon(50), 0);      /* [124.18] back in space: tell the server at once that this child is free */
+  clearInterval(LIVE.poll); if (LIVE.bid) LIVE.gone[LIVE.bid] = 1; widget = null; save(); if (MUS.on) musStart(); snap = true; drawStatus(); drawWords(); drawCards(); fitSoon(); netPush(true);
   const who = LIVE.foe && LIVE.foe.cadet ? LIVE.foe.cadet : 'your classmate';
-  say(r.why === 'finished' ? `${LIVE.space ? `You are back in space, at ${GAL[S.at] ? GAL[S.at].name : 'your galaxy'}.` : 'You are back in the Launch Bay.'} ${r.result === 'won' ? `You won the battle with ${who}!` : r.result === 'lost' ? `${who} won this battle. Well flown.` : `Nobody won the battle with ${who}.`}${LIVE.pr && tasksDone() < 15 ? ' Finish all 15 station tasks, and you fly your own ship.' : ''}`      /* [124.11] for a child in the practice ship: one line that points ahead */
+  say(r.why === 'finished' ? `${LIVE.space ? `You are back in space, at ${GAL[S.at] ? GAL[S.at].name : 'your galaxy'}.` : 'You are back in the Launch Bay.'} ${r.result === 'won' ? `You won the battle with ${who}!` : r.result === 'lost' ? (LIVE.foeGone ? `${who}'s ship won this battle. The computer flew it after ${who} left.` : `${who} won this battle. You flew well.`) : `Nobody won the battle with ${who}.`}${LIVE.pr && tasksDone() < 15 ? ' Finish all 15 station tasks, and you fly your own ship.' : ''}`      /* [124.11] for a child in the practice ship: one line that points ahead */
     : r.why === 'reload' ? 'Your iPad and your classmate\'s hold different cards. Please close the game and open it again. This battle does not count.'
     : r.why === 'broken' ? 'The battle went out of step. It does not count, and you both get your battle back.'
     : `You leave the battle. The computer flies your ship against ${who}.`); }

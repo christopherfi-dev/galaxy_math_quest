@@ -69,7 +69,11 @@ const TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones'
     const busy = await A.p.evaluate(() => netCall({ action: 'invite', to: NEAR.mates.find(m => m.cadet === 'Cadet Orbit').id, kind: 'practice', from: 'space' }));
     want('the server refuses an ask to a busy classmate', !busy.ok && /Cadet Orbit is busy now\./.test(busy.error), JSON.stringify(busy));
     await B.p.evaluate(() => { tidy(); closeToy(); widget = null; });
-    // ---- 2. Nova asks
+    const own = await A.p.evaluate(() => { const l = NEAR.mates.find(m => m.cadet === 'Cadet Lyra'); return l ? 'own' in l : null; });
+    want('"own ship or not" is sent only for ships at your own galaxy (not for Lyra at Numerix)', own === false, own);
+    const busyMe = await A.p.evaluate(async () => { await netCall({ action: 'near', where: 'galaxy', g: 'metrica', busy: true }); const r = await netCall({ action: 'invite', to: NEAR.mates.find(m => m.cadet === 'Cadet Orbit').id, kind: 'practice', from: 'space' }); await netCall({ action: 'near', where: 'galaxy', g: 'metrica', busy: false }); return r; });
+    want('an asker who is busy is told so in their own words: "Finish what you are doing first."', !busyMe.ok && busyMe.error === 'Finish what you are doing first.', JSON.stringify(busyMe));
+    // ---- 2. Nova asks (the panels also at phone size, 390 x 844)
     await until(A, () => NEAR.mates.some(m => m.cadet === 'Cadet Orbit' && !m.busy));
     await tapShip(A, 'Cadet Orbit');
     const dA = await desk(A);
@@ -77,19 +81,20 @@ const TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones'
     want('Nova: the friendly battle says who flies which ship and cards', /Friendly battle You fly your own ship\. Cadet Orbit flies the station's practice ship\. Nothing is won or lost\./.test(dA), dA);
     want('Nova: the practice battle says the same 20 cards and five parts', /Practice battle You both fly the practice deck and the practice ship: the same 20 cards and the same five parts\./.test(dA), dA);
     want('the ship comes alongside Nova\'s own', await A.p.evaluate(() => { const m = NEAR.mates.find(q => q.cadet === 'Cadet Orbit'), d = NEAR.drawn.find(o => o.id === m.id); return d && Math.hypot(d.x - SP.x * vw, d.y - SP.y * vh) < Math.min(vw, vh) * .135 * 1.3; }));
-    await shot(A, '1_ask_ipad');
+    await shot(A, '1_ask_ipad'); await A.p.setViewportSize({ width: 390, height: 844 }); await sleep(500); await shot(A, '1_ask_phone'); await A.p.setViewportSize({ width: 1180, height: 745 }); await sleep(300);
     await A.p.click('#nearfr');
     want('Nova waits: "You asked Cadet Orbit (Swift Comet) for a friendly battle. Waiting for an answer…"', await waitDesk(A, /You asked Cadet Orbit \(Swift Comet\) for a friendly battle\. Waiting for an answer…/), await desk(A));
     // ---- 3. Orbit's side, and a no thanks
     want('Orbit: "Cadet Nova\'s ship comes alongside." and who flies what, from Orbit\'s side', await waitDesk(B, /Cadet Nova's ship comes alongside\. Cadet Nova \(Brave Nebula\) asks you for a friendly battle\. \(\d+ seconds\) Cadet Nova flies their own ship\. You fly the station's practice ship\. Nothing is won or lost\./, 15000), await desk(B));
-    await shot(B, '2_asked_upright');
+    await shot(B, '2_asked_upright'); await B.p.setViewportSize({ width: 390, height: 844 }); await sleep(500); await shot(B, '2_asked_phone'); await B.p.setViewportSize({ width: 820, height: 1180 }); await sleep(300);
     await B.p.click('#nearno');
     want('Nova is told "Cadet Orbit said no thanks."', await waitDesk(A, /Cadet Orbit said no thanks\./, 10000), await desk(A));
     if (await A.p.$('#nearfr')) await A.p.click('#nearfr');
     want('asking again at once: "Cadet Orbit said no thanks a moment ago. You can ask again in a few minutes."', await waitDesk(A, /Cadet Orbit said no thanks a moment ago\. You can ask again in a few minutes\./, 8000), await desk(A));
     await A.p.click('#nearnot').catch(() => {});
     // ---- 4. a whole battle (Orbit asks Nova: the block is only Nova to Orbit)
-    const askB = async () => { await until(B, () => NEAR.mates.some(m => m.cadet === 'Cadet Nova' && m.where === 'galaxy' && m.g === 'metrica' && !m.busy), null, 15000);
+    /* Orbit asks Nova: only once BOTH are free (the asker too: back in space, the server's answer has no battle for them) */
+    const askB = async () => { await until(B, () => !GMQBattleOwn.isOpen() && (!widget || widget.kind === 'nearask') && NEAR.r && !NEAR.r.battle && NEAR.mates.some(m => m.cadet === 'Cadet Nova' && m.where === 'galaxy' && m.g === 'metrica' && !m.busy), null, 20000);
       const at = await B.p.evaluate(() => { const m = NEAR.mates.find(q => q.cadet === 'Cadet Nova'), d = m && NEAR.drawn.find(o => o.id === m.id), r = cv.getBoundingClientRect(); return d ? [r.left + d.x, r.top + d.y] : null; }); if (at) await B.p.mouse.click(at[0], at[1]); await sleep(250);
       await B.p.click('#nearfr'); return waitDesk(A, /comes alongside/, 15000); };
     want('Orbit asks Nova (Orbit has no ship of their own: friendly is open because Nova has one)', await askB(), await desk(A));
@@ -104,24 +109,30 @@ const TASKS = ['battle', 'grid', 'calib', 'core', 'species', 'starmap', 'drones'
       if (sb === 'over') await B.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); await sleep(60); }
     want('the battle ends; the last screen says "Back to space"', !(await isOpen(A)) && !(await isOpen(B)) && /Back to space/.test(backLabel), backLabel);
     const la = await last(A), lb = await last(B);
-    want('both are back in space, at Galaxy Metrica, told who won (a win on one iPad, a loss on the other, or a tie)', /^You are back in space, at Galaxy Metrica\. (You won the battle with Cadet Orbit!|Cadet Orbit won this battle\. Well flown\.|Nobody won the battle with Cadet Orbit\.)/.test(la) && /^You are back in space, at Galaxy Metrica\. (You won the battle with Cadet Nova!|Cadet Nova won this battle\. Well flown\.|Nobody won the battle with Cadet Nova\.)/.test(lb) && await inSpace(A) && await inSpace(B), la + ' | ' + lb);
+    want('both are back in space, at Galaxy Metrica, told who won (a win on one iPad, a loss on the other, or a tie)', /^You are back in space, at Galaxy Metrica\. (You won the battle with Cadet Orbit!|Cadet Orbit won this battle\. You flew well\.|Nobody won the battle with Cadet Orbit\.)/.test(la) && /^You are back in space, at Galaxy Metrica\. (You won the battle with Cadet Nova!|Cadet Nova won this battle\. You flew well\.|Nobody won the battle with Cadet Nova\.)/.test(lb) && await inSpace(A) && await inSpace(B), la + ' | ' + lb);
     const won = /You won/.test(la) ? 'Nova' : /You won/.test(lb) ? 'Orbit' : 'nobody'; console.log('      (the winner: ' + won + ')');
     want('one battle used each: 2 left', await until(A, () => NEAR.r && NEAR.r.left === 2) && await until(B, () => NEAR.r && NEAR.r.left === 2));
     want('and each sees the other again at Metrica, not busy', await until(A, () => NEAR.mates.some(m => m.cadet === 'Cadet Orbit' && m.g === 'metrica' && m.where === 'galaxy' && !m.busy)) && await until(B, () => NEAR.mates.some(m => m.cadet === 'Cadet Nova' && m.g === 'metrica' && !m.busy)));
     await shot(B, '4_back_upright');
     // ---- 5. Nova leaves a battle
-    await askB(); await A.p.click('#nearyes'); await A.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {}); await B.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {});
+    want('step 5: Orbit can ask Nova again at once after the first battle (both free)', await askB(), await desk(B) + ' | ' + await desk(A));
+    await A.p.click('#nearyes'); await A.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {}); await B.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {});
     for (let t = 0; t < 600 && (await nMoves(A)) < 4; t++) { await child(A); await child(B); await sleep(60); }
     await A.fr.locator('#bnew').click(); await sleep(900);
     want('Nova leaves: "The computer flies your ship against Cadet Orbit." and Nova is back in space', /You leave the battle\. The computer flies your ship against Cadet Orbit\./.test(await last(A)) && await inSpace(A), await last(A));
     for (let t = 0; t < 9000 && await isOpen(B); t++) { const s = await child(B); if (s === 'over') await B.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); await sleep(50); }
-    want('Orbit finishes alone and is back in space, at Galaxy Metrica', !(await isOpen(B)) && /^You are back in space, at Galaxy Metrica\./.test(await last(B)) && await inSpace(B), await last(B));
+    const l5 = await last(B);
+    want('Orbit finishes alone and is back in space, at Galaxy Metrica; a loss says the computer flew Nova\'s ship', !(await isOpen(B)) && /^You are back in space, at Galaxy Metrica\. (You won the battle with Cadet Nova!|Cadet Nova's ship won this battle\. The computer flew it after Cadet Nova left\.|Nobody won the battle with Cadet Nova\.)/.test(l5) && await inSpace(B), l5);
+    want('Orbit is free at once: the server\'s answer has no battle for Orbit within 3 seconds', await until(B, () => NEAR.r && !NEAR.r.battle, null, 3000), await B.p.evaluate(() => JSON.stringify(NEAR.r && NEAR.r.battle)));
     // ---- 6. Orbit's game is closed in a battle
-    await askB(); await A.p.click('#nearyes'); await A.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {}); await B.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {});
+    want('step 6: Orbit asks Nova again right after finishing alone', await askB(), await desk(B) + ' | ' + await desk(A));
+    await A.p.click('#nearyes'); await A.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {}); await B.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {});
     for (let t = 0; t < 600 && (await nMoves(A)) < 4; t++) { await child(A); await child(B); await sleep(60); }
     await B.ctx.close(); all.splice(all.indexOf(B), 1);
     for (let t = 0; t < 12000 && await isOpen(A); t++) { const s = await child(A); if (s === 'over') await A.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); await sleep(50); }
     want('Orbit\'s game closed: Nova finishes (the computer flies Orbit\'s ship) and is back in space', !(await isOpen(A)) && /^You are back in space, at Galaxy Metrica\./.test(await last(A)) && await inSpace(A), await last(A));
+    want('and Nova is free at once (no battle in the server\'s answer within 3 seconds)', await until(A, () => NEAR.r && !NEAR.r.battle, null, 3000));
+    await A.p.setViewportSize({ width: 1180, height: 745 }); await shot(A, '6_back_line_ipad');
     const B2 = await iPad('Orbit', 820, 1180, false, true); await sleep(2500);      /* as a child: log in again, nothing else */
     const lb2 = await last(B2), d2 = await desk(B2);
     want('Orbit opens the game again: back in space, told how the battle ended (or offered it back)', await B2.p.evaluate(() => S.mode === 'space' && S.at === 'metrica') && (/ended|won|Nobody won|computer/.test(lb2) || /Your live battle is still going\./.test(d2)), lb2 + ' | ' + d2);

@@ -99,7 +99,7 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('the battle ends and both are back in the Launch Bay', !(await isOpen(A)) && !(await isOpen(B)));
     want('nobody left the battle, so the computer chose nothing (S.lv.cpu is [0,0] on both iPads)', JSON.stringify(cpu.A) === '[0,0]' && JSON.stringify(cpu.B) === '[0,0]', cpu);
     const la = await last(A), lb = await last(B);
-    want('each is told who won', /You are back in the Launch Bay\. (You won the battle with Cadet Orbit!|Cadet Orbit won this battle\. Well flown\.|Nobody won the battle with Cadet Orbit\.)/.test(la) && /You are back in the Launch Bay\. (You won the battle with Cadet Nova!|Cadet Nova won this battle\. Well flown\.|Nobody won the battle with Cadet Nova\.)/.test(lb), la + ' | ' + lb);
+    want('each is told who won', /You are back in the Launch Bay\. (You won the battle with Cadet Orbit!|Cadet Orbit won this battle\. You flew well\.|Nobody won the battle with Cadet Orbit\.)/.test(la) && /You are back in the Launch Bay\. (You won the battle with Cadet Nova!|Cadet Nova won this battle\. You flew well\.|Nobody won the battle with Cadet Nova\.)/.test(lb), la + ' | ' + lb);
     want('one log line each, "Practice battle" (not counted as a job)', (await A.p.evaluate(() => S.log.filter(l => l.what === 'Practice battle' && /live battle/.test(l.skill)).length)) === 1 && (await B.p.evaluate(() => S.log.filter(l => l.what === 'Practice battle' && /live battle/.test(l.skill)).length)) === 1);
     const desk1 = await T({ action: 't_live', class: CODE }); const row1 = (desk1.live || [])[0] || {};
     want('the server closed it as over (both reported the same winner)', row1.status === 'over', JSON.stringify(row1).slice(0, 300));
