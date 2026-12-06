@@ -19,10 +19,15 @@ const NEAR_GALAXIES = ['station', 'numerix', 'metrica', 'geometrica', 'databa', 
 const NEAR_PLACES = ['station', 'planet', 'world', 'chrono', 'xylo', 'len', 'tally', 'star', 'trade'];      // the game's S.mode values, and the trade market
 const NEAR_PARTS = ['Engine Core', 'Navigation', 'Shield', 'Weapons', 'Power'];
 /* [0.4.4, places: Marc, 6 December, decisions 2 and 3 (a)] the rooms of the places where classmates are drawn, as the game names them; and the size of each picture.
-   Tally Station: painted rooms, 2000 x 1125. The KIS Station: tiles. Other places: the place only, no room (none is drawn yet). */
+   Tally Station: painted rooms, 2000 x 1125. The KIS Station: tiles. [0.4.4, every place] Voltara, the small worlds, Brindaro and Chronosia's scenes: a scene and x along the ground; Chronosia's map, Xylophora and the mission ship: tiles. All here now, so no later place needs a server update. */
 const NEAR_ROOMS = ['tally' => ['observatory', 'listening', 'control', 'power', 'greenhouse', 'living', 'common', 'engine', 'water', 'galley', 'entry', 'fuel', 'sickbay', 'food', 'docking', 'hangar'],
-    'station' => ['dock', 'shield', 'nav', 'launch', 'engine', 'weapons', 'power', 'store', 'tunnel']];
-const NEAR_SIZE = ['tally' => [2000, 1125], 'station' => [37, 20]];      // the station's tile grid is 37 x 20
+    'station' => ['dock', 'shield', 'nav', 'launch', 'engine', 'weapons', 'power', 'store', 'tunnel'],
+    'planet' => ['meadow', 'river', 'plaza', 'homes', 'shops', 'works', 'hall', 'tunnel', 'hollow'],      // Voltara's scenes (VSC); x is a part of the width, 0 to 1
+    'world' => ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T'],      // the 20 small worlds, one scene each
+    'len' => ['strip', 'shop', 'hall', 'matrix', 'rift'],      // Brindaro's scenes (LSC)
+    'chrono' => ['map', 'tower', 'quake', 'hall', 'grove', 'ridge', 'cave', 'shop', 'stair'],      // Chronosia: the map (tiles) and its scenes (CSC; x a part of the width)
+    'xylo' => ['map'], 'star' => ['ship']];      // Xylophora's map and the mission ship: one tile map each (the game hides a classmate on a tile this child has not seen)
+const NEAR_SIZE = ['tally' => [2000, 1125], 'station' => [37, 20], 'planet' => [1, 1], 'world' => [1, 1], 'len' => [1, 1], 'chrono' => [20, 13], 'xylo' => [40, 26], 'star' => [28, 18]];      // tiles, or parts of the width
 const NEAR_FACES = ['front', 'back', 'left', 'right'];
 
 function nearOn(array $class): bool { return ($class['near'] ?? 'off') === 'on'; }

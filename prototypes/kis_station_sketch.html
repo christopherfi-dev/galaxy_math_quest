@@ -3177,6 +3177,7 @@ function nearWhere() {
   const place = NEARPLACE[S.mode] && S.mode !== 'trade' ? S.mode : null; if (!place) return null;
   const o = { where: 'place', g: S.at && GAL[S.at] ? S.at : NEARGAL[place], place, busy: true };
   if (place === 'tally') { const t = TS(); if (TROOMS.indexOf(t.room) >= 0) Object.assign(o, { room: t.room, x: Math.round(t.x), y: Math.round(t.y), face: t.face || 'front' }); }      /* [124.18] places: the room and the spot */
+  if (NEARLINE[place]) { const sc = NEARLINE[place].room(); if (sc) Object.assign(o, { room: sc, x: Math.round(PL.x * 1000) / 1000, y: 0, face: PL.face > 0 ? 'right' : 'left' }); }      /* [124.18] the scene and x along the ground */
   if (place === 'station' && ['dock', 'shield', 'nav', 'launch', 'engine', 'weapons', 'power', 'store', 'tunnel'].indexOf(S.room) >= 0) Object.assign(o, { room: S.room, x: Math.round(P.x * 10) / 10, y: Math.round(P.y * 10) / 10, face: NEARFACE[P.dir] || 'front' });
   return o; }
 function nearSoon(ms) { clearTimeout(NEAR.tm); NEAR.tm = setTimeout(nearTick, ms == null ? 2000 : ms); }
@@ -3373,7 +3374,7 @@ function nearPlaceSync() {
   const keep = {};
   if (S.mode === 'station' && NEAR.live) NEAR.mates.forEach(m => { if (m.place !== 'station' || m.room !== S.room || m.x == null) return; const p = nearStationSpot(m.x, m.y); if (!p) return; keep[m.id] = 1;
     const o = NEARST[m.id] && NEARST[m.id].room === S.room ? NEARST[m.id] : (NEARST[m.id] = { x: p[0], y: p[1] }); Object.assign(o, { tx: p[0], ty: p[1], look: m.look || 1, face: m.face || 'front', name: nearPName(m), room: S.room, m }); if (calm) { o.x = p[0]; o.y = p[1]; } });
-  Object.keys(NEARST).forEach(k => { if (!keep[k]) delete NEARST[k]; }); snap = true; }
+  Object.keys(NEARST).forEach(k => { if (!keep[k]) delete NEARST[k]; }); nearLineSync(); snap = true; }
 /* a painted cadet on the game's canvas (the KIS Station): the same pictures as Tally Station's. Until a picture has loaded, the drawn astronaut stands in. */
 const NEARIMG = {};
 function nearImg(look, face) { let sp; try { sp = GMQRooms.cadetSpec(look, face); } catch (e) { return null; } let o = NEARIMG[sp[0]];
@@ -3396,8 +3397,8 @@ function nearPlaceLook(prep, m) { const n = nearPName(m), N = n;
   if (prep === 'behind') return `You look behind ${n.replace(/^The /, 'the ')}. Only the room, and the way they came in.`;
   if (prep === 'in') return `You can't look inside a classmate! Look at them instead.`;
   return `${N} is here too, on their own job.${m.ship && m.cadet ? ` Their ship is the ${m.ship}.` : ''}`; }
-function nearPlaceShown() { if (S.mode === 'station') return Object.keys(NEARST).map(k => NEARST[k].m); if (S.mode === 'tally' && TALLY.api && TALLY.api.matesAt) { const ids = TALLY.api.matesAt().map(o => o.id); return NEAR.mates.filter(m => ids.indexOf(m.id) >= 0); } return []; }
-function nearPlaceTyped(text) { if (!NEAR.live || (S.mode !== 'station' && S.mode !== 'tally')) return null; const shown = nearPlaceShown(); if (!shown.length) return null;
+function nearPlaceShown() { if (S.mode === 'station') return Object.keys(NEARST).map(k => NEARST[k].m); if (NEARLINE[S.mode]) return Object.keys(NEARLN).filter(k => NEARLN[k].mode === S.mode).map(k => NEARLN[k].m); if (S.mode === 'tally' && TALLY.api && TALLY.api.matesAt) { const ids = TALLY.api.matesAt().map(o => o.id); return NEAR.mates.filter(m => ids.indexOf(m.id) >= 0); } return []; }
+function nearPlaceTyped(text) { if (!NEAR.live) return null; const shown = nearPlaceShown(); if (!shown.length) return null;
   const tk = text.split(/\s+/), words = m => ((m.cadet || '').replace(/^Cadet /, '') + ' ' + (m.ship || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
   let m = null, bs = 0; shown.forEach(q => { const sc = words(q).filter(w => tk.includes(w)).length; if (sc > bs) { bs = sc; m = q; } });
   const any = !m && tk.some(t => ['classmate', 'classmates', 'cadets'].includes(t)); if (!m && !any) return null;
@@ -3405,6 +3406,36 @@ function nearPlaceTyped(text) { if (!NEAR.live || (S.mode !== 'station' && S.mod
   if (any) return shown.length === 1 ? nearPlaceLook('at', shown[0]) : `${shown.map(nearPName).join(' and ')} are here too, each on their own job.`;
   const prep = tk.includes('under') ? 'under' : tk.includes('behind') ? 'behind' : tk.some(t => ['in', 'inside', 'into'].includes(t)) ? 'in' : 'at'; return nearPlaceLook(prep, m); }
 function nearMateTap(id) { const m = NEAR.mates.find(q => q.id === id); if (m) { beep(520, .04); say(nearPlaceLook('at', m)); } }
+/* [124.18] CLASSMATES ON THE WALKING-LINE PLACES (Marc's decisions 2 and 3 (a)): Voltara, the 20 small worlds, Brindaro and Chronosia's scenes. One scene shows
+   at a time, so "the same room" is the same scene. A classmate is drawn at their spot along the ground, as their own painted cadet, never on or beside a
+   secret's spot (a part of the width, kept clear) and never where this child cannot walk yet (Voltara's river before it is crossed). The child's own figure
+   is their painted cadet too. */
+const NEARLINE = {
+  planet: { room: () => V().sc, keep: { meadow: [.20, .77, .91], plaza: [.60], homes: [.69], shops: [.88], hollow: [.05] },
+    walk: (sc, x) => sc !== 'river' ? true : V().crossed ? (x <= .21 || x >= .79) : x <= .19 },
+  world: { room: () => WORLD().at, keep: { '*': [.40, .66, .78, .91] } },      /* the star seed hides under one of these four: all four kept clear */
+  len: { room: () => LEN().sc, keep: {} },
+  chrono: { room: () => C().at !== 'map' ? C().at : null, keep: { grove: [.84], ridge: [.60], cave: [.10], shop: [.37, .78, .93] } } };
+const NEARLN = {};
+function nearLineSpot(place, sc, x) { const L = NEARLINE[place], keep = (L.keep[sc] || L.keep['*'] || []), me = PL.x;
+  const ok = v => v >= .03 && v <= .97 && !keep.some(k => Math.abs(v - k) < .08) && Math.abs(v - me) > .07 && (!L.walk || L.walk(sc, v));
+  for (let d = 0; d <= .2; d += .01) { if (ok(x + d)) return x + d; if (ok(x - d)) return x - d; } return null; }      /* moved a little off a secret; never carried across a river this child cannot cross yet: then not drawn */
+function nearLineSync() { const keep = {}, L = NEARLINE[S.mode], sc = L && L.room();
+  if (L && sc && NEAR.live) NEAR.mates.forEach(m => { if (m.place !== S.mode || m.room !== sc || m.x == null) return; const x = nearLineSpot(S.mode, sc, +m.x); if (x == null) return; keep[m.id] = 1;
+    const o = NEARLN[m.id] && NEARLN[m.id].sc === sc && NEARLN[m.id].mode === S.mode ? NEARLN[m.id] : (NEARLN[m.id] = { x, sc, mode: S.mode }); Object.assign(o, { tx: x, look: m.look || 1, face: m.face || 'right', name: nearPName(m), m }); if (calm) o.x = x; });
+  Object.keys(NEARLN).forEach(k => { if (!keep[k]) delete NEARLN[k]; }); }
+function nearTag(X, top, name, fs) { cx.font = `700 ${fs}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(name).width + 12; cx.fillStyle = 'rgba(6,9,18,.82)'; rr(X - w / 2, top - fs * .8, w, fs * 1.6, 6); cx.fill();
+  cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(name, X, top + 1); cx.textBaseline = 'alphabetic'; }
+/* the classmates of this scene, then the child's own figure on top */
+function nearLineDraw(w, Y, s) { const now = tNow; NEAR.lineDrawn = [];
+  Object.keys(NEARLN).forEach(k => { const o = NEARLN[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const d = o.tx - o.x;
+    if (calm || Math.abs(d) > .5) o.x = o.tx; else if (Math.abs(d) > .002) { o.x += Math.sign(d) * Math.min(Math.abs(d), .22 * dt); o.step = (o.step || 0) + .22 * dt * 5; }
+    const X = o.x * w, mv = Math.abs(d) > .002 && !calm, dir = mv ? (d > 0 ? 'right' : 'left') : (o.face === 'left' || o.face === 'right' ? o.face : 'down');
+    if (!nearPaint(X, Y, s, o.look, dir, mv, o.step || 0)) drawAstro(X, Y, s, mv, dir, o.step || 0);
+    nearTag(X, Y - s * .66, o.name, Math.max(11, s * .2)); NEAR.lineDrawn.push({ m: o.m, X, Y, s }); }); }
+function nearMe(X, Y, s, moving, dir, step) { if (!nearPaint(X, Y, s, myCadet(), dir, moving, step)) drawAstro(X, Y, s, moving, dir, step); }
+function nearLineTap(e) { if (!NEAR.lineDrawn || !NEAR.lineDrawn.length) return false; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const o = NEAR.lineDrawn.find(q => Math.abs(px - q.X) < q.s * .32 && py > q.Y - q.s * .62 && py < q.Y + q.s * .42); if (!o) return false; beep(520, .04); say(nearPlaceLook('at', o.m)); return true; }
 function pill(text, X, Y, big) { cx.font = `700 ${big ? Math.max(14, vw * .022) : Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(text).width + 14, h = big ? 26 : 22; cx.fillStyle = 'rgba(6,9,18,.86)'; rr(X - w / 2, Y - h / 2, w, h, 7); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(text, X, Y + 1); cx.textBaseline = 'alphabetic'; }
 const TRAIL = [];
 const NEB = [[.22, .3, '#7a3fd0', .42], [.8, .26, '#4a2f9e', .36], [.82, .76, '#1f5fd0', .44], [.2, .8, '#1f9e6a', .38], [.5, .12, '#d0503f', .36], [.5, .56, '#c98a2f', .3], [.6, .9, '#a02f7a', .4]];
@@ -6144,7 +6175,7 @@ function actWorld(text, out) { if (widget) return out('Finish this first. Or tap
   FOCUS = { k: 'world:' + w.at, id: th.id };
   if (th.id === 'ship' ) return out(`Your ship${S.ship ? ', the ' + S.ship : ''}. It waits for you. To leave, type: fly.`);
   const doIt = () => out(verb === 'go' ? `You walk to the ${th.label}.` : wDo(k, th, verb)); if (Math.abs(PL.x - (th.x - .05)) < .03) return doIt(); PL.to = Math.max(.03, th.x - .05); PL.then = doIt; }
-function tapWorld(e) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
+function tapWorld(e) { if (!widget && nearLineTap(e)) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
   const k = wKit(WORLD().at), near = wThings(k).filter(t => Math.abs(t.x - x) < .065 && y > .3).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
   if (near) return act(`${/^(look|take|open|push|use|talk|touch)$/.test(draft) ? draft : near.id === 'creature' ? 'talk' : 'look'} ${near.words[0]}`); strayed(); PL.to = Math.max(.03, Math.min(.97, x)); PL.then = null; }
 function drawWorld(dt) { const w = vw, h = Math.max(220, vh), hz = h * .58, gy = h * .86, k = wKit(WORLD().at), m = Math.min(w, h), r = wrng(TR[k.n].i * 31 + 5);
@@ -6180,7 +6211,7 @@ function drawWorld(dt) { const w = vw, h = Math.max(220, vh), hz = h * .58, gy =
     cx.fillStyle = c.col; cx.beginPath(); if (c.body === 'ball') cx.arc(X, Y, z * .8, 0, 7); else if (c.body === 'long') cx.ellipse(X, Y, z * 1.3, z * .55, 0, 0, 7); else if (c.body === 'tri') { cx.moveTo(X - z, Y + z * .6); cx.lineTo(X, Y - z); cx.lineTo(X + z, Y + z * .6); cx.closePath(); } else cx.ellipse(X, Y + z * .1, z * .95, z * .7 + Math.sin(t * 2) * z * .05, 0, 0, 7); cx.fill(); ol(2);
     for (let j = 0; j < c.horns; j++) { const hx = X + (j - (c.horns - 1) / 2) * z * .6; cx.beginPath(); cx.moveTo(hx, Y - z * .6); cx.lineTo(hx + Math.sin(t * 2 + j) * z * .1, Y - z * 1.3); cx.stroke(); cx.fillStyle = '#ffe58a'; circ(hx + Math.sin(t * 2 + j) * z * .1, Y - z * 1.35, z * .12); cx.fill(); }
     for (let j = 0; j < c.eyes; j++) { const ex = X + (j - (c.eyes - 1) / 2) * z * .45, ey = Y - z * .12, blink = Math.sin(t * 1.7 + j * 2.1) > .96; cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(ex, ey, z * .17, blink ? z * .03 : z * .2, 0, 0, 7); cx.fill(); if (!blink) { cx.fillStyle = '#141a2e'; circ(ex + (PL.x * w > X ? 1 : -1) * z * .05, ey, z * .08); cx.fill(); } } }
-  drawAstro(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);
+  nearLineDraw(w, gy - s * .3, s); nearMe(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);      /* [124.18] classmates, then the child's own painted cadet */
   if (!widget) for (const t of wThings(k)) { if (Math.abs(PL.x - t.x) > .12) continue; pill(t.label, Math.max(50, Math.min(w - 50, t.x * w)), gy - h * .3); }
   pill(`Star seeds ${W.finds.length} of 20`, w - Math.max(70, w * .1), Math.max(16, h * .05)); }
 
@@ -6399,7 +6430,7 @@ function vWalkOut(d) { strayed(); const sc = V().sc, to = VSC[sc][d]; if (!to) r
   /* [Marc, 2026-11-22, agreed: V2 in GMQ_Secrets_Balance_v1] the glow stone helps, and is never needed: in the dark the cadet follows the cable, slowly */
   const feel = sc === 'tunnel' && !has('stone') ? 'You keep one hand on the humming cable and shuffle ' + (d === 'e' ? 'east' : 'west') + ' in the dark. It is slow. ' : '';
   PL.to = d === 'e' ? 1.02 : -.02; PL.then = () => { vGo(to, d === 'e' ? (to === 'hall' ? .1 : .05) : (sc === 'hall' ? .8 : .95)); const nw = !V().been.includes(to) && !(to !== 'hall' && VSC[to].k && V().plan); if (!V().been.includes(to)) { V().been.push(to); save(); } say(`You reach ${VSC[to].at}.${nw && VSEE[to] ? ' ' + VSEE[to] : ''}`); }; return feel || `You walk ${d === 'e' ? 'east' : 'west'}.`; }
-function tapPlanet(e) {
+function tapPlanet(e) { if (!widget && nearLineTap(e)) return;      /* [124.18] a classmate */
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = V().sc;
   if (widget) return say('Finish this first. Or tap Leave.');
   if (x > .93 && VSC[sc].e) return say(vWalkOut('e')); if (x < .07 && VSC[sc].w) return say(vWalkOut('w'));
@@ -6764,7 +6795,7 @@ function drawPlanet(dt) { ratsTick(); const slowDark = V().sc === 'tunnel' && !h
   VDRAW[sc](w, h, hz, gy, par);
   if (v.smoke && sc !== 'hall' && sc !== 'tunnel' && sc !== 'hollow') { const g = cx.createLinearGradient(0, 0, 0, gy), al = Math.min(.62, .12 + v.smoke / 260); g.addColorStop(0, `rgba(84,62,44,${al})`); g.addColorStop(.7, `rgba(96,76,58,${al * .7})`); g.addColorStop(1, 'rgba(96,76,58,0)'); cx.fillStyle = g; cx.fillRect(0, 0, w, gy); }   /* smoke from the Factory: the more days it ran, the browner the sky */
   const s = Math.max(48, h * .15), hopping = sc === 'river' && PL.to != null && PL.x > .2 && PL.x < .8, ay = hopping ? -Math.abs(Math.sin(PL.x * 26)) * h * .05 : 0;
-  drawAstro(PL.x * w, gy - s * .3 + ay + (sc === 'river' && PL.x > .24 && PL.x < .76 ? h * .012 : 0), s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);
+  nearLineDraw(w, gy - s * .3, s); nearMe(PL.x * w, gy - s * .3 + ay + (sc === 'river' && PL.x > .24 && PL.x < .76 ? h * .012 : 0), s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);      /* [124.18] */
   if (sc === 'meadow') frontMeadow(w, h, hz, gy, par);
   if (sc === 'tunnel') { const X = PL.x * w, Y = gy - s * .5, R = vLit() ? Math.max(w, h) * .95 : h * .13, g = cx.createRadialGradient(X, Y, R * .25, X, Y, R); g.addColorStop(0, vLit() ? 'rgba(150,255,230,.1)' : 'rgba(0,0,0,0)'); g.addColorStop(1, vLit() ? 'rgba(2,2,8,.8)' : 'rgba(2,2,8,.97)'); cx.fillStyle = g; cx.fillRect(0, 0, w, vh); }
   if (!widget) { const worn = VSC[sc].k && streetNames(w, CITY[VSC[sc].k].places.length); for (const t of vThings()) { if (t.x == null || Math.abs(PL.x - t.x) > (t.spot ? .07 : .11) || (t.spot && worn) || (t.id === 'board' && V().met && !V().need[VSC[sc].k])) continue; pill(t.label, Math.max(50, Math.min(w - 50, t.x * w)), t.spot ? gy + h * .045 : sc === 'hall' && t.id === 'council' ? gy - h * .42 : gy - h * .27 - (t.id === 'tree' ? h * .28 : t.id === 'tower' ? h * .2 : 0)); }
@@ -7309,7 +7340,7 @@ function actChrono(text, out) { if (widget) return out('Finish this first. Or ta
   CMEM = th.id; const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb === 'talk' && !th.talk ? 'notalk' : verb === 'take' || verb === 'eat' ? 'no' : verb === 'swim' ? 'noswim' : verb;
   const doIt = () => { let r = v === 'go' ? (th.go ? th.go(rest, out) : `You walk to the ${th.label}.`) : v === 'noswim' ? `You cannot swim in the ${th.label}.` : v === 'notalk' ? `The ${th.label} does not answer.` : v === 'no' ? (verb === 'eat' ? 'You cannot eat that.' : th.who || th.talk ? 'You cannot take that. It is not yours.' : 'It stays where it is.') : typeof th[v] === 'function' ? th[v](rest, out) : th[v]; if (r === false) return; if (r === undefined) r = 'Nothing happens.'; if (r === null) r = 'That is done already.'; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } out(r); };
   if (Math.abs(PL.x - (th.x - .06)) < .03) return doIt(); PL.to = Math.max(.03, th.x - .06); PL.then = doIt; }
-function tapChrono(e) { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = C(), draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
+function tapChrono(e) { if (!widget && nearLineTap(e)) return; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = C(), draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('Finish this first. Or tap Leave.');
   if (c.at === 'map') { const g = cGeo(), tx = Math.floor((mx - g.ox) / g.ts), ty = Math.floor((my - g.oy) / g.ts); if (tx < 0 || ty < 0 || tx >= CW || ty >= CH) return; strayed();
     { const fd = fTapAt('chrono', tx, ty); if (fd) return act((fNear('chrono', fd) ? 'use ' : 'go ') + fd.words[0]); }
     { const o = WISPON.on && CWISP.filter(o => cSeen(o.x, o.y) && Math.abs(o.x - tx) + Math.abs(o.y - ty) <= 1).sort((a, b) => Math.hypot(a.x - tx, a.y - ty) - Math.hypot(b.x - tx, b.y - ty))[0]; if (o) return wispChase(o); }
@@ -7395,7 +7426,7 @@ function drawCScene(dt) { const c = C(), sc = CSC[c.at], w = vw, h = Math.max(22
       { const lx = px - pr * .25 + Math.sin(tNow * .3) * pr * .05, ly = py - h * .05 - Math.sin(tNow * .2) * h * .006; cx.fillStyle = '#e07a2a'; cx.beginPath(); cx.ellipse(lx, ly, 7, 3.5, .5 + Math.sin(tNow * .4) * .3, 0, 7); cx.fill(); ol(1); } }
     cTortoise(X(.52) + Math.sin(tNow * .4) * w * .012, gy - m * .03, m * .09, -1); }
   else if (c.at === 'ridge') { cx.fillStyle = '#8f8aa8'; cx.beginPath(); cx.ellipse(X(.6), gy, w * .16, h * .05, 0, 0, 7); cx.fill(); ol(2.5); for (const tx of [.2, .25, .31]) { cx.fillStyle = '#e8a25a'; cx.beginPath(); cx.ellipse(X(tx), gy, w * .028, h * .018, 0, 0, 7); cx.fill(); ol(1.5); } cx.strokeStyle = 'rgba(255,190,120,.55)'; cx.lineWidth = 2; for (const tx of [.21, .25, .29]) { cx.beginPath(); for (let i = 0; i <= 8; i++) { const yy = gy - h * .03 - i * h * .012, xx = X(tx) + Math.sin(i * 1.3 + tNow * 3 + tx * 40) * w * .005; i ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); } if (!CK().guard) cCougar(X(.6), gy - h * .12, m * .13, !!D.cougar); }
-  const s = Math.max(40, m * .2); drawAstro(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);
+  const s = Math.max(40, m * .2); nearLineDraw(w, gy - s * .3, s); nearMe(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);      /* [124.18] */
   if (c.at === 'cave') cCaveDark(w, h, gy, s);
   if (c.at === 'cave' && widget && widget.kind === 'gear2') { cx.fillStyle = '#0a0814'; cx.fillRect(0, 0, w, vh); cGearPair(w, vh, widget.g, widget.an); return; }
   if (!widget) cThings(c.at).forEach(t => { const open = (t.q && cQuestOpen(t.q)) || (t.q2 && cQuestOpen(t.q2)), near = Math.abs(PL.x - t.x) < .1, ty = gy - h * (t.my || .3) - 14;
@@ -8453,7 +8484,7 @@ function lAct(text, out) { if (widget) return out('Finish this first. Or tap Lea
   const v = verb === 'go' ? 'look' : verb || 'look', h = th[v] || (v === 'use' ? th.talk : v === 'talk' ? null : th.look), run = () => { const r = typeof h === 'function' ? h() : h; if (r) say(r); };
   if (!h) return out(v === 'talk' ? 'It does not answer.' : 'Nothing happens.');
   out(null); if (Math.abs(PL.x - th.x) < .06) return run(); PL.to = th.x + (PL.x < th.x ? -.05 : .05); PL.then = run; }
-function lTap(e) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = LEN().sc;
+function lTap(e) { if (!widget && nearLineTap(e)) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = LEN().sc;
   if (widget) return say('Finish this first. Or tap Leave.');
   if (x > .93 && LSC[sc].e) return say(lWalkOut('e')); if (x < .07 && LSC[sc].w) return say(lWalkOut('w'));
   const near = lThings().filter(t => Math.abs(t.x - x) < .07 && y > .2).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
@@ -8639,7 +8670,7 @@ function drawLen(dt) { const c = LEN(), w = vw, h = Math.max(220, vh), hz = h * 
   const who = { strip: [.5, '#7fd3c4'], shop: [.25, '#e7a35b'], hall: [.16, '#9fb6ff'] }[sc]; if (who) { const X = w * who[0], Y = gy - s * .55, R = s * .45;      /* a Measuronian: a measuring tape curls behind it like a tail */
     cx.strokeStyle = '#f2c94c'; cx.lineWidth = Math.max(4, R * .16); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(X + R * .5, Y + R * .6); cx.quadraticCurveTo(X + R * 1.6, Y + R * 1.1, X + R * 1.4, Y + R * .1); cx.stroke(); cx.lineCap = 'butt';
     alienGuy(X, Y, R, who[1], 2, tNow); if (sc === 'strip') { cx.fillStyle = '#f7e9a8'; rr(X - R * 1.5, Y + R * .1, R * 1.1, R * .26, 3); cx.fill(); ol(1.5); cx.fillStyle = '#e3b778'; rr(X - R * 1.4, Y - R * .15, R * .9, R * .16, 3); cx.fill(); ol(1.5); } }
-  drawAstro(PL.x * w, gy - s * .45, s * 1.1, PL.to != null, PL.face > 0 ? 'right' : 'left', PL.step);
+  nearLineDraw(w, gy - s * .45, s * 1.1); nearMe(PL.x * w, gy - s * .45, s * 1.1, PL.to != null, PL.face > 0 ? 'right' : 'left', PL.step);      /* [124.18] */
   lThings().forEach(t => { if (t.id !== 'ship' || true) pill(t.label, w * t.x, gy + h * .08); });
   cx.font = `700 ${Math.max(12, Math.min(16, w * .02))}px "Chakra Petch", sans-serif`; for (const [d, X, al] of [['e', w - 10, 'right'], ['w', 10, 'left']]) { const to = LSC[sc][d]; if (!to) continue; const t = d === 'e' ? `${LSC[to].name} »` : `« ${LSC[to].name}`, tw = cx.measureText(t).width + 16; cx.fillStyle = 'rgba(6,9,18,.82)'; const ey = Math.max(64, h * .11); rr(d === 'e' ? X - tw : X, ey, tw, 24, 7); cx.fill(); cx.fillStyle = '#ffcf5a'; cx.textAlign = al; cx.textBaseline = 'middle'; cx.fillText(t, d === 'e' ? X - 8 : X + 8, ey + 13);      /* under the place's title, clear of the labels on the ground */ cx.textBaseline = 'alphabetic'; } cx.textAlign = 'left';
   if (PL.fade > 0) { PL.fade = Math.max(0, PL.fade - dt * 1.6); cx.fillStyle = `rgba(6,9,18,${PL.fade})`; cx.fillRect(0, 0, w, vh); } }
