@@ -1740,3 +1740,16 @@ These are Marc's words, tidied. They are not on the form above.
   - Off, or no server (the preview): no calls at all; the two pretend ships fly as before.
 - **Held for Marc:** the battle invite from space (decision 1 and the check), and classmates in places (decisions 2 and 3).
 - **Measured:** 16 pretend iPads every 2 s for 10 minutes on a local PHP server, saved games padded to 150 KB: 4,786 calls, 8 a second; answers in 3.6 ms (median), 8.4 ms (95%), 13.3 ms (99%), the slowest 467 ms; no errors, no classmate lost or doubled; near.json 7 KB. Marc's host will be slower than this machine.
+
+### 6 December — the battle from space built (124.18, server 0.4.4; the seeing-each-other builder)
+
+- **Marc's words (through the main thread):** "Your proposals work. ... Meet in space. I agree. The card battle game. Always. It's the motivation to do more quests. Get more cards. Get stronger." Decisions 1 (a), 2 (a), 3 (a) of the plan; the check: a battle in space is always today's card battle.
+- **Built [Source: Marc; the words are Proposal]:**
+  - Tap a classmate's ship at your galaxy (both on the map, not flying, not in a task). It comes alongside your ship. The desk: "Battle Cadet Orbit? The Swift Comet is right beside your ship. You have 3 battles left." Friendly battle ("You fly your own ship. Cadet Orbit flies the station's practice ship. Nothing is won or lost.") and Practice battle ("You both fly the practice deck and the practice ship..."), or why friendly is not open. "Not now".
+  - The classmate's desk: "Cadet Nova's ship comes alongside. Cadet Nova (Brave Nebula) asks you for a friendly battle. (59 seconds)", who flies which ship and cards from their side, their battles left. "Yes, battle!" / "No thanks".
+  - A yes: today's live battle, the same engine and rules, one battle from each child's count. A child with their own ship flies it with their own cards (the friendly battle of today). The last screen says "Back to space"; both come back to the same galaxy: "You are back in space, at Galaxy Metrica. You won the battle with Cadet Orbit!"
+  - "No thanks": the asker is told; the same ask is refused kindly for 5 minutes ("Cadet Orbit said no thanks a moment ago. You can ask again in a few minutes.").
+  - The server checks every ask from space itself: both ships at the same galaxy, fresh, on the map, not busy.
+  - The Launch Bay's battle room is unchanged.
+- **Tested** (`checks/near_battle_test.js`, 27 checks, PASS): a ship at another galaxy or busy cannot be asked (game and server); the words on both iPads; a no thanks and the 5 minutes; a whole battle (that run: Nova won, Orbit lost); a child who leaves; a child whose game is closed (the other finishes; the closed one opens the game again in space and is told "Your battle with Cadet Nova ended while you were away. Nobody won.").
+- **Next:** classmates in places, Tally Station and the KIS Station first.
