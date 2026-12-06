@@ -1,5 +1,7 @@
 # Server update: game 124.16, server 0.4.3 (6 December 2026)
 
+**WAIT: do not use these steps yet. Marc has not updated the server, and chose to wait until everything is ready (6 December): the turn cards, the new part lines and seeing each other come in the same update. New steps will replace this page.**
+
 The page with Copy buttons: https://christopherfi-dev.github.io/galaxy_math_quest/teacher/server-update.html
 
 

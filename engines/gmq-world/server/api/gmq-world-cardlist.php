@@ -27,9 +27,10 @@ function starterPack(int $seed): array {
     $cat = catalogue(); if (!$cat['starter'] || !is_array($cat['starter']['slots'] ?? null)) return [];
     $s = (abs($seed) % 2147483646) + 1; $used = []; $out = [];
     $r = static function () use (&$s): float { $s = ($s * 16807) % 2147483647; return ($s - 1) / 2147483646; };
+    $leave = is_array($cat['starter']['leave_out'] ?? null) ? $cat['starter']['leave_out'] : [];   // [124.17] cards kept out of the pack (the same pack for every child when cards are added)
     foreach ($cat['starter']['slots'] as $sl) {
         $types = is_array($sl['type'] ?? null) ? $sl['type'] : [(string)($sl['type'] ?? '')];
-        $pool = array_values(array_filter($cat['cards'], static function ($c) use ($types, $sl, &$used) { return in_array($c['type'], $types, true) && $c['rarity'] === (string)($sl['rarity'] ?? '') && empty($used[$c['id']]); }));
+        $pool = array_values(array_filter($cat['cards'], static function ($c) use ($types, $sl, &$used, $leave) { return in_array($c['type'], $types, true) && $c['rarity'] === (string)($sl['rarity'] ?? '') && empty($used[$c['id']]) && !in_array($c['id'], $leave, true); }));
         for ($k = 0; $k < (int)($sl['count'] ?? 0) && count($pool); $k++) { $i = (int)floor($r() * count($pool)); $c = array_splice($pool, $i, 1)[0]; $used[$c['id']] = 1; $out[] = $c['id']; }
     }
     return $out;

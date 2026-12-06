@@ -37,17 +37,18 @@ function play(opts, k0, k1, sd, keep) {
       // the card played was in the hand
       ok(before.hand[i].indexOf(L.card[i]) >= 0, 'the card played came from the hand');
       // Weapons lost: no attack, whatever the card
-      ok(L.snap.wep[i] ? L.atk[i] >= 5 : L.atk[i] === 0,      /* [5 December] the smallest Weapons AP is now 5 (the Guardian's) */ 'a ship without Weapons does not attack; every other ship does, a ship that dodges too', JSON.stringify(L.atk));
-      ok(!L.away[i] || (c.ops.some(o => o.op === 'block_dodge') && L.snap.sg[i]), 'a ship dodges only when it played a dodge card and has its Shield Generator');
+      const turnC = c.ops.some(o => o.op === 'trap' || o.op === 'cloak') && L.snap.sg[i];   // [124.17] a turn card at the wrong moment: no fire
+      ok(L.snap.wep[i] ? (L.atk[i] >= 5 || (turnC && L.atk[i] === 0)) : L.atk[i] === 0,      /* [5 December] the smallest Weapons AP is now 5 (the Guardian's) */ 'a ship without Weapons does not attack; every other ship does, a ship that dodges too (a turn card at the wrong moment: no fire)', JSON.stringify(L.atk));
+      ok(!L.away[i] || (c.ops.some(o => o.op === 'block_dodge' || o.op === 'trap' || o.op === 'cloak') && L.snap.sg[i]), 'a ship dodges only when it played a dodge card (or a turn card) and has its Shield Generator');
       if (c.ops.some(o => o.op === 'block_dodge') && L.snap.sg[i] && !(opts.kindBlock && !opts.shieldKind && B.card(L.card[d]).type === 'attack' && B.rank(L.card[i]) < B.rank(L.card[d]))) ok(L.away[i], 'a dodge card that works makes the ship dodge');
       // Shield Generator lost: no block
       ok(L.snap.sg[i] || L.block[i] === 0, 'a ship without its Shield Generator cannot block');
       // Marc, 22 November: a lower card cannot block a higher attack card
       if (opts.kindBlock && B.card(L.card[d]).type === 'attack' && B.rank(L.card[i]) < B.rank(L.card[d])) {
-        if (!opts.shieldKind) ok(L.block[i] === 0, 'with the old rule switched on, a lower block card does not block a higher attack card at all', B.card(L.card[i]).name + ' against ' + B.card(L.card[d]).name);
+        if (!opts.shieldKind) ok(L.block[i] === 0 || B.card(L.card[i]).ops.some(o => o.op === 'trap'), 'with the old rule switched on, a lower block card does not block a higher attack card at all', B.card(L.card[i]).name + ' against ' + B.card(L.card[d]).name);
         else ok(L.block[i] >= 0 && L.block[i] <= Math.max(0, L.atk[d] - L.special[d]), 'a lower block card blocks no more than the ship\'s own attack: never the part a higher attack card adds', JSON.stringify([L.block[i], L.atk[d], L.special[d]]));
       }
-      { const cd = B.card(L.card[d]), mult = cd.ops.some(o => o.op === 'atk_double' || o.op === 'atk_round100'); ok(L.atk[d] === 0 || L.special[d] === (mult ? L.atk[d] : L.bonus[d]), 'the card\'s part of an attack is what it adds, or the whole attack when it doubles or rounds up the AP', JSON.stringify([cd.name, L.atk[d], L.bonus[d], L.special[d]])); }
+      { const cd = B.card(L.card[d]), mult = cd.ops.some(o => o.op === 'atk_double' || o.op === 'atk_round100' || (o.op === 'trap' && L.snap.sg[d])); /* [124.17] Trap Net's hit fired back is all the card's (when it works: it needs the Shield Generator) */ ok(L.atk[d] === 0 || L.special[d] === (mult ? L.atk[d] : L.bonus[d]), 'the card\'s part of an attack is what it adds, or the whole attack when it doubles or rounds up the AP', JSON.stringify([cd.name, L.atk[d], L.bonus[d], L.special[d]])); }
       ok(!L.capped[i] || (opts.shieldKind && opts.kindBlock && B.rank(L.card[i]) < B.rank(L.card[d])), 'a block is only held to the ship\'s own attack when the attack card is of a higher kind');
       if (!opts.kindBlock && L.snap.sg[i] && c.ops.some(o => o.op === 'block')) ok(L.block[i] > 0 || L.raised[i] > 0, 'with the rule off, any block card blocks, or puts the shield back up');
       // Marc's idea of 22 November: a block card on a broken shield puts the shield back up, when that choice is on
@@ -234,8 +235,8 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
     const S = B.newBattle(Object.assign({}, D, { spies: 7, guard: 'swap' }, opts || {}), STD, STD, 99);
     if (setup) setup(S);
     const h = [c0, c1].map((id, i) => { const p = S.P[i]; let x = p.hand.indexOf(id); if (x < 0) { const d = p.deck.indexOf(id); p.deck.splice(d, 1); p.deck.push(p.hand[0]); p.hand[0] = id; x = 0; } return x; });
-    B.startRound(S, h[0], h[1]); B.steps(S).forEach(st => { const req = B.need(S, st); B.run(S, st, req ? B.cpuChoose(S, req) : null); });
-    return S.log[0];
+    const lines = []; B.startRound(S, h[0], h[1]); B.steps(S).forEach(st => { const req = B.need(S, st); lines.push.apply(lines, B.run(S, st, req ? B.cpuChoose(S, req) : null).lines); });
+    return Object.assign({}, S.log[0], { lines: S.log[0].lines.concat(lines) });
   }
   // Marc, 22 November (evening): a lower shield card still stops the ship's regular AP; only the part a higher card adds gets past it
   // "unless the gold card is multiplying the normal AP attack": then the whole attack is the card's, and a lower card stops none of it
@@ -256,6 +257,29 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
   L = duel('A08', 'D12'); ok(L.through[1] === 0, 'Triple Illusion (rare) against Twin Tens (rare): the whole attack misses');
   L = duel('A11', 'D12'); ok(L.through[1] === 60 && L.block[1] === 0, 'Triple Illusion (rare) against Doubling Drive (epic, doubles the AP): the whole 60 still hits');
   L = duel('A01', 'D11', S => { S.P[1].parts[2].hp = 0; }); ok(L.through[1] === 35 && L.atk[1] > 0 && !L.away[1], 'with its Shield Generator lost, a ship cannot dodge: it is hit, and it fires as usual', JSON.stringify([L.through, L.atk]));
+  // [124.17; Source: Marc, 6 December] the turn cards, each at its moment and at the wrong moment, against their words (seat 1 plays the turn card)
+  const has = (L, re) => re.test(L.lines.join(' '));
+  L = duel('A08', 'D28'); ok(L.through[1] === 0 && L.atk[1] === 50 && L.away[1] && L.through[0] === 50 && has(L, /Trap Net: you played an attack card\. Its hit of 50 misses the enemy\. The enemy fires it back: 50\./), 'Trap Net against Twin Tens (30 + 20): the 50 misses, and 50 is fired back instead of the ship\'s own 30', JSON.stringify([L.through, L.atk, L.lines]));
+  L = duel('A11', 'D28'); ok(L.through[1] === 0 && L.atk[1] === 60 && L.through[0] === 60, 'Trap Net (epic) against Doubling Drive (epic): the 60 misses, and 60 goes back', JSON.stringify([L.through, L.atk]));
+  L = duel('A06', 'D28'); ok(L.through[1] === 0 && L.atk[1] === 40, 'Trap Net against Tens Torpedo (common, 30 + 10): 40 misses, 40 goes back', JSON.stringify([L.through, L.atk]));
+  L = duel('D02', 'D28'); ok(L.atk[1] === 0 && L.through[1] === 30 && !L.away[1] && has(L, /Trap Net: you played no attack card, so the enemy does not fire this round\./), 'Trap Net against a block card (the wrong moment): no fire, and the 30 still hits', JSON.stringify([L.atk, L.through, L.lines]));
+  L = duel('R01', 'D28'); ok(L.atk[1] === 0 && L.through[1] === 30, 'Trap Net against a repair card: no fire, and the ship\'s 30 still hits');
+  L = duel('A08', 'D28', S => { S.P[1].parts[2].hp = 0; }); ok(!L.away[1] && L.through[1] === 50 && L.atk[1] === 25 && has(L, /no Shield Gen: Trap Net does nothing/), 'with its Shield Generator lost, Trap Net does nothing: the 50 hits, and the ship fires its own 25 as usual', JSON.stringify([L.through, L.atk, L.lines]));
+  L = duel('A06', 'D29'); ok(L.through[1] === 0 && L.atk[1] === 40 && L.away[1] && has(L, /Shadow Cloak: the hit of 40 is 40 or more\. It misses the enemy\. The enemy attacks for 30 \+ 10 = 40\./), 'Shadow Cloak against a hit of exactly 40 (30 + 10, common): it misses, and the ship fires 30 + 10 = 40', JSON.stringify([L.through, L.atk, L.lines]));
+  L = duel('A01', 'D29'); ok(L.through[1] === 35 && L.atk[1] === 0 && !L.away[1] && has(L, /Shadow Cloak: the hit of 35 is less than 40, so it does not miss\. The enemy does not fire this round\./), 'Shadow Cloak against a hit of 35 (the wrong moment): the 35 hits, and no fire', JSON.stringify([L.through, L.atk, L.lines]));
+  L = duel('R01', 'D29'); ok(L.through[1] === 30 && L.atk[1] === 0, 'Shadow Cloak against a plain 30: less than 40, so no fire');
+  L = duel('A08', 'D29'); ok(L.block[1] === 30 && L.through[1] === 20 && L.atk[1] === 40 && L.capped[1], 'the kind rule: Shadow Cloak (common) against Twin Tens (rare, 30 + 20 = 50): the ship\'s 30 misses, the card\'s 20 still hits; the cloak still adds 10', JSON.stringify([L.block, L.through, L.atk]));
+  L = duel('A11', 'D29'); ok(L.block[1] === 0 && L.through[1] === 60 && L.atk[1] === 40, 'the kind rule: Shadow Cloak (common) against Doubling Drive (epic, 60): the whole 60 still hits; the cloak still adds 10', JSON.stringify([L.block, L.through, L.atk]));
+  // Trap Net's hit fired back is a defence card's hit, not an attack card's: it never goes through a shield by the kind rule. It meets the shield as a plain attack does.
+  { const hp = L => 0; const T = (setup) => { const S0 = []; return duel('A08', 'D28', setup); };
+    L = T(S => { S.P[0].shield = 40; }); ok(L.through[1] === 0 && L.atk[1] === 50 && L.pierce[0] === 0 && has(L, /Your Main Shield breaks\. It soaks up the whole attack\./), 'Trap Net fires 50 back at a starting Main Shield of 40: the shield breaks and soaks up all 50', JSON.stringify([L.pierce, L.lines]));
+    L = T(S => { S.P[0].shield = 20; S.P[0].skind = 1; S.P[0].cm = true; }); ok(L.pierce[0] === 0 && has(L, /Your Main Shield stops 20, and breaks\. 30 gets through\./), 'Trap Net fires 50 back at a shield of 20 from a rare card: it stops 20, and 30 gets through (rule (c)); nothing goes through by the kind rule', JSON.stringify([L.pierce, L.lines])); }
+  L = duel('D28', 'D29'); ok(L.atk[0] === 0 && L.atk[1] === 0 && L.through[0] === 0 && L.through[1] === 0, 'Trap Net against Shadow Cloak: neither is an attack card, and 30 is less than 40: nobody fires', JSON.stringify([L.atk, L.through]));
+  // the computer plays a turn card only at its moment (it answers, and sees the order)
+  { const S = B.newBattle(Object.assign({}, D), STD, STD, 7); S.P[1].hand[0] = 'D28'; S.P[0].hand[0] = 'A08'; const lead = B.cpuPick(Object.assign(JSON.parse(JSON.stringify(S)), {}), 1, null), ans = B.cpuPick(JSON.parse(JSON.stringify(S)), 1, 'A08'), no = B.cpuPick(JSON.parse(JSON.stringify(S)), 1, 'D02');
+    ok(lead !== 0 && ans === 0 && no !== 0, 'the computer holds Trap Net when it leads or sees no attack card, and plays it against an attack card', JSON.stringify([lead, ans, no])); }
+  { const S = B.newBattle(Object.assign({}, D), STD, STD, 7); S.P[1].hand[0] = 'D29'; const ans = B.cpuPick(JSON.parse(JSON.stringify(S)), 1, 'A06'), no = B.cpuPick(JSON.parse(JSON.stringify(S)), 1, 'A01'), lead = B.cpuPick(JSON.parse(JSON.stringify(S)), 1, null);
+    ok(ans === 0 && no !== 0 && lead !== 0, 'the computer plays Shadow Cloak against a hit of 40 or more, and holds it against 35 and when it leads', JSON.stringify([ans, no, lead])); }
   // the old rule, kept on the switch
   L = duel('A12', 'D02', null, { shieldKind: false }); ok(L.block[1] === 0 && L.through[1] === 100, 'with the old rule switched on: a common block card does not block an epic attack card at all');
   L = duel('A08', 'D02', null, { shieldKind: false }); ok(L.block[1] === 0 && L.through[1] === 50, 'with the old rule switched on: a common block card does not block a rare attack card at all');
@@ -331,6 +355,10 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
   }
   ok(bad1 === 0, '10,000 starter packs: 15 different cards, 1 Spy, 1 Policeman, 1 epic, 1 rare', bad1 + ' wrong');
   ok(bad2 === 0, 'the same child always gets the same starter pack');
+  { // [124.17] the cards kept out of the pack (starter_pack.leave_out: Trap Net, Shadow Cloak) change no child's pack: the same 15 as a list without them (catalogue v1.3)
+    const lo = (DATA.starter_pack.leave_out || []), OLD = Object.assign({}, DATA, { cards: DATA.cards.filter(c => lo.indexOf(c.id) < 0) }); let diff = 0;
+    for (let sd = 1; sd <= 2000; sd++) if (B.starterPack(DATA, sd).join() !== B.starterPack(OLD, sd).join()) diff++;
+    ok(lo.join() === 'D28,D29' && diff === 0, '2,000 starter packs are the same as before Trap Net and Shadow Cloak were added (a child part-way through the station keeps their pack)', lo.join() + ' / ' + diff + ' differ'); }
   // the same pack as the Python check makes for seed 1 (checks/battle_cards_set_check.py prints it)
   ok(B.starterPack(DATA, 1).map(id => C[id].name).join(', ') === 'Probe Drone, Station Guard, Repair Bay, Star Mechanic, Spark Shot, Tens Torpedo, Comet Jab, Pebble Popper, Wormhole Zip, Bubble Patch, Moon Rock Wall, Dust Screen, Bolt Beetles, Quick Patch, Hull Tape', 'the battle page and the set check make the same starter pack', B.starterPack(DATA, 1).join(','));
   // a child's own deck, for 4,000 made-up children: from no cards to 150, with repeats, extra Spies, upgrades, ship parts and unknown names

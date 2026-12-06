@@ -20,7 +20,8 @@ let n = 0; const u = () => 'm' + (++n) + 'abcdef';
   try {
     const T = client(); await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code;
     await T({ action: 't_set', class: CODE, names: 'auto', show: 'ship', board: true, battles: 'swap' });
-    ok((await client()({ action: 'health' })).card_list === 118, 'the server check counts the card list', (await client()({ action: 'health' })).card_list);
+    { const CJ = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'battle', 'cards.json'), 'utf8')), n = CJ.cards.length + CJ.parts.length + CJ.upgrades.length;   // [124.17] read from the list (120 with cards v1.4)
+      ok((await client()({ action: 'health' })).card_list === n, 'the server check counts the card list (' + n + ')', (await client()({ action: 'health' })).card_list); }
     const join = async (name, ship) => { const c = client(); await c({ action: 'join', class: CODE, name, pin: '4242' }); await c({ action: 'name', ship }); return c; };
     const A = await join('Nova', 'Calm Lark'), B = await join('Orbit', 'Kind Fox'), C = await join('Pixel', 'Wise Owl');
     const commonAtk = pick('attack', 'common')[0], rareDef = pick('defence', 'rare')[0], epicRep = pick('repair', 'epic')[0], part = LIST.parts[3], upg = LIST.upgrades[0];

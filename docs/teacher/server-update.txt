@@ -1,6 +1,8 @@
 Server update: game 124.16, server 0.4.3
 =========================================
 
+WAIT: do not use these steps yet. Marc has not updated the server, and chose to wait until everything is ready (6 December): the turn cards, the new part lines and seeing each other come in the same update. New steps will replace this page.
+
 For Marc's test folder (/gmq-test/). Updated 6 December 2026: game 124.16, server 0.4.3 and card list v1.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks. Your new battle balance: AP halved in fives, the Main Shield 100, a shield from a card stops only its own number, the practice ship has 30 AP. The station shows the same part numbers as the battle, with four levels for every part. Seven steps, about 10 minutes. Do it between lessons, and write to the main thread straight after (step 7).
 
 Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.

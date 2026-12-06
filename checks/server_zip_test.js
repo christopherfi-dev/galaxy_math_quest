@@ -41,7 +41,7 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(); p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + '/'); ok(/Sketch version \d+/.test(await p.textContent('#gamever')), 'the front page says which game version is inside', await p.textContent('#gamever'));
     await p.goto(BASE + '/teacher.html'); await p.waitForTimeout(1000); const checks = await p.textContent('#checks');
-    ok(/The card list is there: 118 cards/.test(checks), 'step 5: the card list is in the folder', checks);
+    ok(new RegExp('The card list is there: ' + (() => { const CJ = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'battle', 'cards.json'), 'utf8')); return CJ.cards.length + CJ.parts.length + CJ.upgrades.length; })() + ' cards').test(checks), 'step 5: the card list is in the folder', checks);
     ok(/Saved games can be written/.test(checks) && /outside the web folder/.test(checks) && /config\.php is there/.test(checks) && /A log in lasts 10 hours/.test(checks), 'step 5: the server check is green', checks);
     ok(!/✗/.test(checks), 'step 5: no red line', checks);
     // step 6

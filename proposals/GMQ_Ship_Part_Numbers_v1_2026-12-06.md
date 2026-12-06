@@ -106,3 +106,34 @@ How many children own a Spy that takes the Weapons in one hit (20,000 children, 
 - **4 HP or 3 HP: not recommended.** A common Spy takes it in one hit.
 
 Note: in these battles the computer always aims its Spy at a Weapons it can take. Children will learn to do the same.
+
+## Decision 3: new part lines (Marc, 6 December: "Make new lines. 2023 is not the gospel.")
+
+[Proposal, the main thread's] New lines for all 20 parts. Each one is true of its numbers, compared with the other three of its kind. Grade 3 words (the 2023 lines used "resilient", "stalwart", "durability"). Five 2023 lines were no longer true (marked *); the other 15 are rewritten for reading level and one voice. "Tough" means more HP; "attack" means AP.
+
+| Part | HP / AP | New line | 2023 line |
+|---|---|---|---|
+| Neutron Reactor (red) * | 23 / 0 | Tough, but it adds no attack. | The most resilient core, though lacking in offensive capability. |
+| Standard Reactor (green) | 20 / 5 | Steady and strong. A good engine for any ship. | The workhorse of the bunch. Reliable, sturdy, and balanced. |
+| Quantum Reactor (light blue) | 18 / 10 | Not as tough, but it adds more attack. | Sacrifices durability for a significant boost in power output. |
+| Stellar Reactor (gold) | 40 / 5 | A rare find! The toughest engine of all. | The dream draw. A rare jewel among Engine Cores. |
+| Astrolabe Navigator (red) | 5 / 5 | An old, small map-reader. It breaks easily. | Designed for complex navigational calculations. |
+| Standard Navigator (green) | 15 / 5 | A good, steady guide for any trip. | The stalwart option for the practical captain. |
+| Celestial Cartographer (light blue) | 25 / 0 | The toughest navigator, but it adds no attack. | Ideal for explorers venturing into dangerous territories. |
+| Cosmic Navigator (gold) | 20 / 10 | Tough, and it adds the most attack. | The best of both worlds. |
+| Quantum Deflector (red) * | 25 / 5 | A thin shield. It breaks more easily. | Greater energy absorption, at the cost of slight durability. |
+| Standard Shield (green) | 30 / 5 | A good, simple shield you can trust. | A balanced shielding option. Simple and reliable. |
+| Neutron Wall (light blue) | 40 / 5 | A thick, heavy wall. Hard to break. | A heavy-duty option, for resilience. |
+| Nova Shield (gold) | 50 / 10 | The strongest shield, with extra attack too. | The best in both durability and absorption. |
+| Pulsar Phaser (red) * | 9 / 10 | Hits as hard as the Standard Arsenal, but breaks a bit sooner. | The best defense is a strong offense. |
+| Standard Arsenal (green) | 10 / 10 | A good, steady weapon. | The balanced choice. Reliable and versatile. |
+| Proton Launcher (light blue) * | 15 / 10 | Hits as hard as the Standard Arsenal, and it is tougher. | The perfect balance between firepower and durability. |
+| Supernova Arsenal (gold) | 15 / 20 | A rare find! It hits twice as hard as the Standard Arsenal. | Exceptional firepower and excellent durability. |
+| Proton Generator (red) * | 28 / 0 | Tougher than the Standard Battery, but it adds no attack. | The top choice for durability over power output. |
+| Standard Battery (green) | 25 / 5 | A good battery that keeps your ship going. | A reliable and balanced power source. |
+| Quantum Dynamo (light blue) | 30 / 10 | Tougher than the Standard Battery, with extra attack. | Cutting-edge power output and durability. |
+| Galaxy Battery (gold) | 40 / 10 | A rare find! The toughest battery, with extra attack. | Exceptional durability and high power output. |
+
+Checked: every "toughest", "most", "tougher", "twice" and "as hard as" against the four numbers of its kind. A child can check them too, on the Lucky Draw table.
+
+**"My ship", once after the update [Source: Marc, "your proposals work"]:** "The station's engineers tuned every part for battle. Your parts' new numbers are below." Shown once, only to a child who had a part fitted before the update.

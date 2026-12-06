@@ -216,6 +216,7 @@ button{font-family:inherit}
     <li>An attack hits the Main Shield first. The shield you start with: if the attack is bigger than the shield, the shield breaks and soaks up all of it.</li>
     <li><b>A shield that a card puts up has the colour of that card:</b> green, purple or gold. It stops the other ship's own attack, up to its own number. But if the other player's attack card is of a higher kind, the part that card adds goes through to your parts. If that higher card doubles the attack, or rounds it up, the whole attack goes through. A block card works the same way: it takes its number off the ship's own attack, whatever card the other player used. The shield you start with stops everything.</li>
     <li><b>Dodge cards</b> make the other ship's attack miss you. You still fire. Against Wormhole Zip and Triple Illusion, a higher attack card can still hit with the part it adds. Nothing gets past Vanishing Act, except a Spy.</li>
+    <li><b>Turn cards: Trap Net and Shadow Cloak.</b> You choose their moment. Trap Net: if the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round. Shadow Cloak: if the enemy's hit is 40 or more, it misses you, and you add 10 to your attack. If it is less, you do not fire this round. A rare or epic card can still hit through Shadow Cloak with what it adds. Play them when you answer: then you can see the enemy's order first.</li>
     <li><b>A broken shield can come back.</b> Play a shield card: a new shield goes up, as strong as the number on the card. It stops only its own number: if the attack is bigger, the rest goes through to your parts. In your hand, such a card is marked "shield back".</li>
     <li>With no shield, <b>you choose which of your parts take the hit</b>. The view moves in on your ship. The hit comes as blocks of ten, five and one. Tap a part to send it the lit block: its HP goes down as you tap. Tap another block to light it. "Break a block" makes the lit block into smaller ones. If a tap would destroy a part, the page asks first: tap again to give that part up.</li>
   </ol>
@@ -233,13 +234,13 @@ button{font-family:inherit}
 
 <script id="carddata" type="application/json">
 {
- "version": "catalogue v1.3, 2026-12-05",
- "about": ["The GMQ card catalogue. One list for the battle, the card pop-up, the card book and the game. The battle thread owns it.", "Edit this file, then run: python3 checks/battle_cards_sync.py (it copies the list into docs/battle/index.html and docs/battle/cards.html and their prototypes), then python3 checks/battle_cards_set_check.py.", "Every card is a Proposal for Marc. The rules are his.", "v1.1 (29 November): the practice deck (practice_deck) and the lasting upgrades' words. A live battle checks that both iPads hold the same version, so it changes whenever the list changes.", "5 December (Marc chose it, through the main thread): every part's AP is in fives and about half of before. Standard 5, 5, 5, 10, 5 = 30 (it was 5, 10, 5, 20, 15 = 55). The part cards keep their kind's rule (Guardian 5 less AP, Striker and Lucky Draw 5 more), never below 0. HP unchanged. The practice ship is the five Standard parts, 30 AP (Marc, 6 December)."],
+ "version": "catalogue v1.4, 2026-12-06",
+ "about": ["The GMQ card catalogue. One list for the battle, the card pop-up, the card book and the game. The battle thread owns it.", "Edit this file, then run: python3 checks/battle_cards_sync.py (it copies the list into docs/battle/index.html and docs/battle/cards.html and their prototypes), then python3 checks/battle_cards_set_check.py.", "Every card is a Proposal for Marc. The rules are his.", "v1.1 (29 November): the practice deck (practice_deck) and the lasting upgrades' words. A live battle checks that both iPads hold the same version, so it changes whenever the list changes.", "5 December (Marc chose it, through the main thread): every part's AP is in fives and about half of before. Standard 5, 5, 5, 10, 5 = 30 (it was 5, 10, 5, 20, 15 = 55). The part cards keep their kind's rule (Guardian 5 less AP, Striker and Lucky Draw 5 more), never below 0. HP unchanged. The practice ship is the five Standard parts, 30 AP (Marc, 6 December).", "v1.4 (6 December; Source: Marc, \"I agree to recommendations\", \"yes to the others\"): two turn cards, Trap Net (D28, epic) and Shadow Cloak (D29, common), whose value comes from when they are played; Shadow Cloak takes Ten-Tile Wall's place in the practice deck. A card's face holds 4 lines, so each has short face words (text) and Marc's full words (words), shown in the help and when the card is opened."],
  "fields": {"id": "never changes once a card exists. Saved games and Marc's picks use it.", "group": "battle card, ship part, upgrade, or idea (an idea waits for a rule from Marc and is not in any deck).", "name": "the name on the card", "rarity": "common, rare or epic. Ship parts and upgrades have none yet (Marc's decision).", "type": "attack, defence, repair, spy, guard or upgrade: the big symbol on the card. sym \"dodge\" changes the symbol to the dodge picture.", "kind": "ship parts only: standard, guardian, striker or lucky (the border colour).", "badge": "the one big number in the white circle", "text": "the words on the card", "ops": "what the card does, for the battle engine. Each op names its numbers (n, parts, hp, ap).", "hp": "ship parts: HP", "ap": "ship parts: AP", "needs": "only on a card with two effects: the two parts it needs", "maths": "what the child works out", "from": "where the card came from", "pic": "the picture key, one for each card", "picture": "what the picture shows, in a few words, for the visual design thread", "ask": "ideas only: the rule it needs from Marc", "foe": "the words in the enemy's order box, when the computer plays a card whose words cannot simply be turned round (the dodge cards)"},
- "number_rule": {"in_words": "Common: one small number. Rare: about double, or two things at once. Epic: it does something no other card does.", "steps": [["Attack: add to your attack", "4 to 14; 2 for each working part", "15 to 30; 4 or 5 for each working part; or two things", "double it; round it up to the next hundred"], ["Defence: block an attack", "6 to 15; 3 for each card in your hand", "18 to 30; 4 for each card; or two things", "the whole attack"], ["Dodge: the ship's attack misses", "Wormhole Zip", "Triple Illusion", "Vanishing Act"], ["Main Shield: add to it", "8 to 15; 3 for each card in your hand", "20 to 30; 5 for each card", "back to full (100); full shield and full parts"], ["Repair parts", "5 to 12 on one part; 2 or 3 on every part; share 10; move 5", "15 or 20 on one part; 4 or 5 on every part; share 20 or 25; round up; move 10", "bring a part back; bring every lost part back; every part to full"], ["Spy: damage past the shield", "3 or 4 in all", "6 to 9 in all", "20 in all"], ["Station Guard: stop a Spy", "stop it", "", ""]], "also": ["No two battle cards do the same thing.", "Every rare beats every common of its kind.", "Each half of a two-thing card is no bigger than a common card.", "An attack card and a block card of the same size cancel."]},
+ "number_rule": {"in_words": "Common: one small number. Rare: about double, or two things at once. Epic: it does something no other card does.", "steps": [["Attack: add to your attack", "4 to 14; 2 for each working part", "15 to 30; 4 or 5 for each working part; or two things", "double it; round it up to the next hundred"], ["Defence: block an attack", "6 to 15; 3 for each card in your hand", "18 to 30; 4 for each card; or two things", "the whole attack"], ["Dodge: the ship's attack misses", "Wormhole Zip", "Triple Illusion", "Vanishing Act"], ["Main Shield: add to it", "8 to 15; 3 for each card in your hand", "20 to 30; 5 for each card", "back to full (100); full shield and full parts"], ["Repair parts", "5 to 12 on one part; 2 or 3 on every part; share 10; move 5", "15 or 20 on one part; 4 or 5 on every part; share 20 or 25; round up; move 10", "bring a part back; bring every lost part back; every part to full"], ["Spy: damage past the shield", "3 or 4 in all", "6 to 9 in all", "20 in all"], ["Station Guard: stop a Spy", "stop it", "", ""]], "also": ["No two battle cards do the same thing.", "Every rare beats every common of its kind.", "Each half of a two-thing card is no bigger than a common card.", "An attack card and a block card of the same size cancel.", "Known exception (Marc, 6 December): Shadow Cloak is a common card with two numbers (40 and +10)."]},
  "deck_rules": {"source": "Marc, 22 November: one Spy card in each deck; at least as many Station Guards as Spies (his Policemen). Rules sheet section 1: a deck has no limit on size or kind.", "own_deck": "A battle with a child's own cards: every battle card they own goes in. If they own more than one Spy card, one goes in: the one the child chooses on the first screen (at first, one drawn at random). If the deck has fewer Guards than Spies, the station lends a Station Guard. If they own fewer than 15 battle cards, the station lends cards from their own starter pack until there are 15 (a Spy only with room for its Guard). [Proposal]", "computer_deck": "The computer gets a deck of the same shape: for each of the child's cards, a card of the same type and kind (common, rare, epic), drawn at random. [Proposal]"},
- "starter_pack": {"source": "Marc, 23 November: \"Every kid gets 1 spy, 1 policeman, 1 epic, and 1 rare in their space station initial 15 starter pack.\"", "size": 15, "slots": [{"count": 1, "type": ["spy"], "rarity": "common", "why": "the Spy (Marc). Common: the rare and the epic are the two below. [Proposal]"}, {"count": 1, "type": ["guard"], "rarity": "common", "why": "the Station Guard (Marc's Policeman; the name is his choice of 28 November)"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "epic", "why": "the epic (Marc), never a Spy"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "rare", "why": "the rare (Marc), never a Spy"}, {"count": 4, "type": ["attack"], "rarity": "common", "why": "so the first deck can fight [Proposal]"}, {"count": 4, "type": ["defence"], "rarity": "common", "why": "so the first deck can bring a shield back [Proposal]"}, {"count": 3, "type": ["repair"], "rarity": "common", "why": "so the first deck can mend [Proposal]"}], "how": "Fill the slots in order. In each slot, draw that many battle cards at random from those of its type and rarity. No card twice in one pack. The draw uses the child's own seed, so a child always gets the same pack and two children get different ones. The battle page does it in starterPack() (checks/battle_engine_test.js tests it on 10,000 seeds)."},
- "practice_deck": {"source": "Marc, 29 November: \"for the battle, can we have like a practice one with like 20 cards one spy, one station guard, two epic and four rare, the rest common cards. All engine parts are standard. They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?\"", "size": 20, "ship": "standard", "ids": ["S01", "G01", "A11", "R13", "A07", "D06", "R12", "R23", "A01", "A04", "A06", "A15", "D01", "D02", "D05", "R05", "R01", "R03", "R19", "R21"], "why": ["The counts are Marc's: 1 Spy, 1 Station Guard, 2 epic, 4 rare, 12 common. [Source]", "Which 20 is the battle thread's pick, Marc's to change: 6 attack, 6 defence (4 block, 2 Main Shield), 6 repair, the Spy and its Guard. [Proposal]", "Each card does one thing, with one number, and the numbers differ: attack 5, 8, 10, 12, 15 and double; block 8, 10, 15, 20; Main Shield 10 and 25; repair 6, 10, 15, 2 on every part, and 10 to share. So the child adds and takes away with a new number each time. [Proposal]", "It shows the rules a child meets in every deck: the Spy and the Guard that stops it; a rare attack that a common block cannot stop (Marc's kind rule); a card for every working part (Bolt Beetles); a hit to share out (Patch Pack); and two epics. [Proposal]", "Left out on purpose: dodge cards (two rules on one card), cards that count your hand, cards with two jobs, and Spies with two or three targets. The child meets them in their own cards. [Proposal]", "The two epics: Doubling Drive (AP + AP) and Stellar Revival (a lost part comes back with 5 HP). With Stellar Revival, none of 8,000 battles played by the computer on both sides stalled at 60 rounds; with Shield Reborn or Repair Bay in its place, a few did, because both ships had lost their Weapons and nobody could attack. [Proposal]"], "how": "Both sides get these 20 cards and the practice ship (the five Standard parts, with 5 AP each: 25 AP; since 5 December), whatever the child owns. No upgrades, no part cards, nothing borrowed. Each deck is shuffled at the start of each battle from the battle's seed, so the two decks come out in different orders; a played card goes to the bottom. Nothing is won or lost. The battle page does it in practiceDeck(); checks/battle_cards_set_check.py checks the counts."},
+ "starter_pack": {"source": "Marc, 23 November: \"Every kid gets 1 spy, 1 policeman, 1 epic, and 1 rare in their space station initial 15 starter pack.\"", "size": 15, "slots": [{"count": 1, "type": ["spy"], "rarity": "common", "why": "the Spy (Marc). Common: the rare and the epic are the two below. [Proposal]"}, {"count": 1, "type": ["guard"], "rarity": "common", "why": "the Station Guard (Marc's Policeman; the name is his choice of 28 November)"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "epic", "why": "the epic (Marc), never a Spy"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "rare", "why": "the rare (Marc), never a Spy"}, {"count": 4, "type": ["attack"], "rarity": "common", "why": "so the first deck can fight [Proposal]"}, {"count": 4, "type": ["defence"], "rarity": "common", "why": "so the first deck can bring a shield back [Proposal]"}, {"count": 3, "type": ["repair"], "rarity": "common", "why": "so the first deck can mend [Proposal]"}], "how": "Fill the slots in order. In each slot, draw that many battle cards at random from those of its type and rarity. No card twice in one pack. The draw uses the child's own seed, so a child always gets the same pack and two children get different ones. The battle page does it in starterPack() (checks/battle_engine_test.js tests it on 10,000 seeds).", "leave_out": ["D28", "D29"], "leave_out_why": "[Proposal, 124.17] Trap Net and Shadow Cloak are kept out of the starter pack, so every child's 15 station cards stay exactly as they were before the cards were added (a child part-way through the station gets the pack they were promised). Children meet Shadow Cloak in the practice deck, and both cards on the planets."},
+ "practice_deck": {"source": "Marc, 29 November: \"for the battle, can we have like a practice one with like 20 cards one spy, one station guard, two epic and four rare, the rest common cards. All engine parts are standard. They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?\"", "size": 20, "ship": "standard", "ids": ["S01", "G01", "A11", "R13", "A07", "D06", "R12", "R23", "A01", "A04", "A06", "A15", "D01", "D29", "D05", "R05", "R01", "R03", "R19", "R21"], "why": ["The counts are Marc's: 1 Spy, 1 Station Guard, 2 epic, 4 rare, 12 common. [Source]", "Which 20 is the battle thread's pick, Marc's to change: 6 attack, 6 defence (3 block, 1 dodge, 2 Main Shield), 6 repair, the Spy and its Guard. [Proposal]", "Each card does one thing, with one number, and the numbers differ: attack 5, 8, 10, 12, 15 and double; block 8, 15, 20; a dodge on a hit of 40 or more; Main Shield 10 and 25; repair 6, 10, 15, 2 on every part, and 10 to share. So the child adds and takes away with a new number each time. [Proposal]", "It shows the rules a child meets in every deck: the Spy and the Guard that stops it; a rare attack that a common block cannot stop (Marc's kind rule); a card for every working part (Bolt Beetles); a hit to share out (Patch Pack); and two epics. [Proposal]", "Left out on purpose: cards that count your hand, cards with two jobs, and Spies with two or three targets. The child meets them in their own cards. [Proposal] Shadow Cloak is in (Marc, 6 December): a dodge whose moment the child chooses.", "The two epics: Doubling Drive (AP + AP) and Stellar Revival (a lost part comes back with 5 HP). With Stellar Revival, none of 8,000 battles played by the computer on both sides stalled at 60 rounds; with Shield Reborn or Repair Bay in its place, a few did, because both ships had lost their Weapons and nobody could attack. [Proposal]"], "how": "Both sides get these 20 cards and the practice ship (the five Standard parts, 30 AP; Marc, 6 December), whatever the child owns. No upgrades, no part cards, nothing borrowed. Each deck is shuffled at the start of each battle from the battle's seed, so the two decks come out in different orders; a played card goes to the bottom. Nothing is won or lost. The battle page does it in practiceDeck(); checks/battle_cards_set_check.py checks the counts."},
  "standard_ship": {"hp": 100, "ap": 30},
  "kinds": [
   {"key": "standard", "name": "Standard", "colour": "#9aa6b8", "rule": "The middle. A fair share of HP and of AP.", "hp": 0, "ap": 0},
@@ -340,7 +341,9 @@ button{font-family:inherit}
   {"id": "S08", "group": "battle card", "type": "spy", "rarity": "common", "name": "Tick Bug", "badge": "1×3", "text": "Spy! 1 damage to each of three enemy parts. You choose them.", "ops": [{"op": "spy", "n": 1, "parts": 3}], "maths": "three parts, each HP - 1", "from": "new, 26 November", "pic": "tick-bug", "picture": "a tiny bug with a ticking clock"},
   {"id": "S09", "group": "battle card", "type": "spy", "rarity": "rare", "name": "Shadow Pair", "badge": "3+3", "text": "Spy! 3 damage to each of two enemy parts. You choose them.", "ops": [{"op": "spy", "n": 3, "parts": 2}], "maths": "two parts, each HP - 3", "from": "new, 26 November", "pic": "shadow-pair", "picture": "two shadow spies back to back"},
   {"id": "S10", "group": "battle card", "type": "spy", "rarity": "rare", "name": "Dust Mites", "badge": "2×3", "text": "Spy! 2 damage to each of three enemy parts. You choose them.", "ops": [{"op": "spy", "n": 2, "parts": 3}], "maths": "three parts, each HP - 2", "from": "new, 26 November", "pic": "dust-mites", "picture": "three dust mites"},
-  {"id": "S11", "group": "battle card", "type": "spy", "rarity": "rare", "name": "Night Owl", "badge": "7", "text": "Spy! 7 damage to one enemy part. You choose it.", "ops": [{"op": "spy", "n": 7, "parts": 1}], "maths": "their part HP - 7", "from": "new, 26 November", "pic": "night-owl", "picture": "an owl drone with big eyes"}
+  {"id": "S11", "group": "battle card", "type": "spy", "rarity": "rare", "name": "Night Owl", "badge": "7", "text": "Spy! 7 damage to one enemy part. You choose it.", "ops": [{"op": "spy", "n": 7, "parts": 1}], "maths": "their part HP - 7", "from": "new, 26 November", "pic": "night-owl", "picture": "an owl drone with big eyes"},
+  {"id": "D28", "group": "battle card", "sym": "dodge", "art": "trap", "type": "defence", "rarity": "epic", "name": "Trap Net", "badge": "net", "text": "Enemy plays an attack card? It misses you. You fire its hit back. If not, you do not fire.", "words": "If the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round.", "ops": [{"op": "trap"}], "maths": "is the enemy's order an attack card? their hit = their ship's AP + their card; you fire that number instead of your own", "from": "Marc, 6 December: \"cards that do something similar. Like... cloaking... played in the right moment, could turn the game\". proposals/GMQ_Turn_Cards_v1_2026-12-06.md, Idea A, version 2", "pic": "trap-net", "picture": "a net of light strung between two small drones, an enemy bolt caught in it and turning back", "foe": "Your attack card? It misses it. It fires your hit back at you. If not, it does not fire."},
+  {"id": "D29", "group": "battle card", "sym": "dodge", "art": "cloak", "type": "defence", "rarity": "common", "name": "Shadow Cloak", "badge": "40+", "text": "Hit of 40 or more? It misses you. Add 10 to your attack. Less? You do not fire.", "words": "If the enemy's hit is 40 or more, it misses you, and you add 10 to your attack. If it is less, you do not fire this round.", "ops": [{"op": "cloak", "n": 40, "add": 10}], "maths": "their hit = their ship's AP + their card; is it 40 or more? then your attack + 10", "from": "Marc, 6 December (as for Trap Net). proposals/GMQ_Turn_Cards_v1_2026-12-06.md, Idea B. Two numbers on a common card: a known exception to the number rule, accepted by Marc", "pic": "shadow-cloak", "picture": "a ship fading into a dark cloud, only its outline left", "foe": "Your hit 40 or more? It misses it. It adds 10 to its attack. If less, it does not fire."}
  ],
  "parts": [
   {"id": "EC-1", "group": "ship part", "part": "Engine Core", "kind": "standard", "name": "Standard Reactor", "hp": 20, "ap": 5, "text": "The workhorse. Steady and sturdy.", "pic": "standard-reactor", "picture": "a reactor core, grey and plain"},
@@ -456,7 +459,7 @@ function cardCount(pl){return pl.deck.length+pl.hand.length;}
 /* which part an effect leans on (the board: "If HP = 0") */
 function needOf(S,op){
  if(/^atk_/.test(op))return 'Weapons System';
- if(/^block/.test(op))return 'Shield Generator';
+ if(/^block/.test(op)||op==='trap'||op==='cloak')return 'Shield Generator';   /* [124.17] Trap Net and Shadow Cloak are dodges: they need the Shield Generator, as Wormhole Zip does */
  if(/^shield_/.test(op))return S.opts.shieldIsHealing?'Power Module':'Shield Generator';
  if(/^(repair_|round_up10|move_hp|revive)/.test(op))return 'Power Module';
  return '';
@@ -615,7 +618,7 @@ function run0(S,st,ch){
   for(i=0;i<2;i++){
    me=S.P[i];c=CARD[cur.card[i]];var ap=shipAP(me),bonus=0,blk=0,how='',away=false;
    c.ops.forEach(function(q){
-    if(!opWorks(S,me,q)){if(/^(atk_|block)/.test(q.op))R.lines.push((i?'The enemy has':'You have')+' no '+SHORT[needOf(S,q.op)]+': '+c.name+(c.ops.length>1?' does only part of its job.':' does nothing.'));return;}
+    if(!opWorks(S,me,q)){if(/^(atk_|block|trap|cloak)/.test(q.op))R.lines.push((i?'The enemy has':'You have')+' no '+SHORT[needOf(S,q.op)]+': '+c.name+(c.ops.length>1?' does only part of its job.':' does nothing.'));return;}
     if(q.op==='atk_add'){bonus+=q.n;how='add';}
     else if(q.op==='atk_per_part'){bonus+=q.n*aliveIdx(me).length;how='perpart';}
     else if(q.op==='atk_double'){bonus+=ap;how='double';}
@@ -626,12 +629,32 @@ function run0(S,st,ch){
     else if(q.op==='block_per_card'){blk+=q.n*otherCards(S,i);}
     else if(q.op==='block_all'){blk=-1;}
     else if(q.op==='block_dodge'){blk=-1;away=true;}   /* Wormhole Zip, Triple Illusion: the other ship's attack misses. Marc, 23 November: the ship that dodges still fires. */
+    else if(q.op==='trap'||q.op==='cloak'){cur.turn=cur.turn||[null,null];cur.turn[i]=q;}   /* [124.17] Trap Net, Shadow Cloak: worked out below, once both attacks are known */
    });
    if(!has(me,'Weapons System')){cur.atk[i]=0;cur.bonus[i]=0;cur.special[i]=0;R.lines.push((i?'The enemy has':'You have')+' no Weapons: no attack.');}
    else{cur.atk[i]=ap+bonus;cur.bonus[i]=bonus;cur.special[i]=(how==='double'||how==='round100')?cur.atk[i]:bonus;   /* a card that multiplies the AP leaves no regular AP: the whole attack is the card's */
-    R.lines.push((i?'The enemy attacks':'You attack')+' for '+cur.atk[i]+'.');sum(i,'attack','attack',ap,bonus,cur.atk[i],how||'plain');}
+    if(!(cur.turn&&cur.turn[i])){R.lines.push((i?'The enemy attacks':'You attack')+' for '+cur.atk[i]+'.');sum(i,'attack','attack',ap,bonus,cur.atk[i],how||'plain');}}
    cur.away[i]=away;
    cur.block[i]=blk;cur.ap=cur.ap||[0,0];cur.ap[i]=ap;
+  }
+  /* [124.17; Source: Marc, 6 December: "I agree to recommendations", "yes to the others"] the two turn cards. Each looks at the other ship's attack as it was
+     before either turn card worked (A0), so the order of the two players does not matter.
+     Trap Net (epic): if the other player's card is an attack card, its hit misses, and this ship fires that hit back instead of its own attack. If not, no fire.
+     Shadow Cloak (common): if the other ship's hit is 40 or more, it misses (a dodge: the kind rule below still lets a rare or epic card's extra through),
+     and this ship adds 10 to its attack. If less, no fire. Both need the Shield Generator (needOf), as every dodge does. */
+  var A0=[cur.atk[0],cur.atk[1]];
+  for(i=0;i<2;i++){var tq=cur.turn&&cur.turn[i];if(!tq)continue;var nm=(i?'The enemy\'s ':'Your ')+CARD[cur.card[i]].name+': ',hw=has(S.P[i],'Weapons System'),ap2=cur.ap[i];
+   if(tq.op==='trap'){
+    if(CARD[cur.card[1-i]].type==='attack'&&A0[1-i]>0){cur.block[i]=-1;cur.away[i]=true;R.lines.push(nm+(i?'you':'the enemy')+' played an attack card. Its hit of '+A0[1-i]+' misses '+(i?'the enemy':'you')+'.');
+     if(hw){cur.atk[i]=A0[1-i];cur.bonus[i]=0;cur.special[i]=A0[1-i];R.lines.push((i?'The enemy fires':'You fire')+' it back: '+A0[1-i]+'.');sum(i,'attack','attack',A0[1-i],0,cur.atk[i],'trap');}}
+    else{cur.atk[i]=0;cur.bonus[i]=0;cur.special[i]=0;R.lines.push(nm+(CARD[cur.card[1-i]].type==='attack'?(i?'you have':'the enemy has')+' no attack this round':(i?'you':'the enemy')+' played no attack card')+', so '+(i?'the enemy does':'you do')+' not fire this round.');}
+   }
+   else if(tq.op==='cloak'&&outranked(S,cur.card[i],cur.card[1-i])&&!S.opts.shieldKind){R.lines.push(nm+'it is '+KINDWORD[CARD[cur.card[i]].rarity]+'. It cannot stop '+AKIND[CARD[cur.card[1-i]].rarity]+' attack card, so it does nothing.');R.lines.push((i?'The enemy attacks':'You attack')+' for '+cur.atk[i]+'.');sum(i,'attack','attack',ap2,0,cur.atk[i],'plain');}   /* the old rule, on its switch */
+   else if(tq.op==='cloak'){
+    if(A0[1-i]>=tq.n){cur.block[i]=-1;cur.away[i]=true;R.lines.push(nm+'the hit of '+A0[1-i]+' is '+tq.n+' or more. It misses '+(i?'the enemy':'you')+'.');
+     if(hw){cur.atk[i]=ap2+tq.add;cur.bonus[i]=tq.add;cur.special[i]=tq.add;R.lines.push((i?'The enemy attacks':'You attack')+' for '+ap2+' + '+tq.add+' = '+cur.atk[i]+'.');sum(i,'attack','attack',ap2,tq.add,cur.atk[i],'add');}}
+    else{cur.atk[i]=0;cur.bonus[i]=0;cur.special[i]=0;R.lines.push(nm+'the hit of '+A0[1-i]+' is less than '+tq.n+', so it does not miss. '+(i?'The enemy does':'You do')+' not fire this round.');}
+   }
   }
   cur.snap={hp:[S.P[0].parts.map(function(q){return q.hp;}),S.P[1].parts.map(function(q){return q.hp;})],shield:[S.P[0].shield,S.P[1].shield],cm:[!!S.P[0].cm,!!S.P[1].cm],shieldOn:[shieldWorks(S,S.P[0]),shieldWorks(S,S.P[1])],skind:[shieldKindOf(S.P[0]),shieldKindOf(S.P[1])],wep:[has(S.P[0],'Weapons System'),has(S.P[1],'Weapons System')],sg:[has(S.P[0],'Shield Generator'),has(S.P[1],'Shield Generator')],pm:[has(S.P[0],'Power Module'),has(S.P[1],'Power Module')]};
   for(i=0;i<2;i++){var a=cur.atk[1-i],b=cur.block[i];
@@ -691,7 +714,7 @@ function starterPack(data,seed){
  var s=(Math.abs(Math.floor(seed||0))%2147483646)+1,used={},out=[];
  function r(){s=(s*16807)%2147483647;return (s-1)/2147483646;}
  data.starter_pack.slots.forEach(function(sl){
-  var pool=data.cards.filter(function(c){return sl.type.indexOf(c.type)>=0&&c.rarity===sl.rarity&&!used[c.id];});
+  var pool=data.cards.filter(function(c){return sl.type.indexOf(c.type)>=0&&c.rarity===sl.rarity&&!used[c.id]&&(data.starter_pack.leave_out||[]).indexOf(c.id)<0;});   /* [124.17] leave_out: cards kept out of the pack, so every child's pack stays the same when cards are added */
   for(var k=0;k<sl.count&&pool.length;k++){var c=pool.splice(Math.floor(r()*pool.length),1)[0];used[c.id]=1;out.push(c.id);}
  });
  return out;
@@ -862,10 +885,12 @@ function replayLive(start,moves){
 var VALUE={'Weapons System':5,'Power Module':3,'Engine Core':2,'Navigation':2,'Shield Generator':1};
 /* when a block card can put the shield back up, the Shield Generator is worth keeping */
 function worth(S,name){return (name==='Shield Generator'&&S.opts.shieldRebuild==='blocks')?4:VALUE[name];}
+/* [124.17] the hit a ship will make with this card, as the player who answers can work it out from the order they see (used for the turn cards' moment) */
+function hitWith(S,side,id){var pl=S.P[side];if(!has(pl,'Weapons System'))return 0;var ap=shipAP(pl),h=ap;if(id)CARD[id].ops.forEach(function(q){if(!opWorks(S,pl,q))return;if(q.op==='atk_add')h+=q.n;else if(q.op==='atk_per_part')h+=q.n*aliveIdx(pl).length;else if(q.op==='atk_double')h+=ap;else if(q.op==='atk_round100')h+=(100-ap%100)%100;});return h;}
 function cpuPick(S,i,seen){
  var me=S.P[i],foe=S.P[1-i],best=-1,bestScore=-1e9,myAP=shipAP(me),foeAP=has(foe,'Weapons System')?shipAP(foe):0;
  me.hand.forEach(function(id,h){
-  var c=CARD[id],s=0;
+  var c=CARD[id],s=0,turnNow=false;
   c.ops.forEach(function(o){
    if(!opWorks(S,me,o))return;var v=0,miss=0,m=0;
    me.parts.forEach(function(p){if(p.hp>0){miss+=Math.max(0,p.max-p.hp);m=Math.max(m,p.max-p.hp);}});
@@ -880,6 +905,9 @@ function cpuPick(S,i,seen){
    else if(o.op==='block_per_card')v=foeAP?6+Math.min(o.n*otherCards(S,i),foeAP):0;
    else if(o.op==='block_all')v=foeAP?10+foeAP*0.7:0;
    else if(o.op==='block_dodge')v=foeAP?10+foeAP*0.7:0;
+   /* [124.17] the turn cards: played only at their moment (the computer answers and sees the order), never as a dead card. Leading, it is a guess: held. */
+   else if(o.op==='trap'){var th=seen&&CARD[seen].type==='attack'?hitWith(S,1-i,seen):0;v=th>0?14+th*1.2:-60;turnNow=v>0;}
+   else if(o.op==='cloak'){var ch=seen?hitWith(S,1-i,seen):0;v=(seen&&ch>=o.n)?10+ch*0.7+o.add:-60;turnNow=v>0;}
    else if(o.op==='repair_one')v=m?4+Math.min(o.n,m)*1.3:0;
    else if(o.op==='repair_share')v=miss?4+Math.min(o.n,miss)*1.2:0;
    else if(o.op==='repair_all'){var g=0;me.parts.forEach(function(p){if(p.hp>0)g+=Math.min(o.n,Math.max(0,p.max-p.hp));});v=g?4+g*1.2:0;}
@@ -894,7 +922,7 @@ function cpuPick(S,i,seen){
    else if(o.op==='guard')v=(seen&&isSpy(seen)&&!guardTooLow(S,id,seen))?200:(S.opts.guard==='blind'?7:0.5);
    s+=v;
   });
-  if(S.opts.cpu==='gentle'){s=(s>1?10:(s>0?4:0))+rand(S)*10;if(seen&&isSpy(seen)&&c.type==='guard'&&!guardTooLow(S,id,seen))s=200;}else{s+=rand(S)*6;}
+  if(S.opts.cpu==='gentle'){s=(s>1?10:(s>0?4:0))+rand(S)*10+(turnNow?8:0);   /* [124.17] a gentle computer still plays a turn card at its moment, most of the time */if(seen&&isSpy(seen)&&c.type==='guard'&&!guardTooLow(S,id,seen))s=200;}else{s+=rand(S)*6;}
   if(s>bestScore){bestScore=s;best=h;}
  });
  return best;
@@ -1011,7 +1039,39 @@ function symDodge(x,y,s){
   +'<line x1="-74" y1="46" x2="72" y2="46" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><line x1="-74" y1="46" x2="72" y2="46" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>'
   +ship(16,-20,1,false)+'</g>';}
 function symUp(x,y,s){var o='<g transform="translate('+x+','+y+') scale('+s+')">';for(var i=0;i<3;i++){o+='<path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="#10162c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="'+(i===0?'#ffd84a':(i===1?'#ffb347':'#ff8a3d'))+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';}return o+'</g>';}
-var SYMBOL={attack:symGun,defence:symShield,repair:symHeart,guard:symPolice,spy:symSpy,upgrade:symUp,dodge:symDodge};
+/* [124.17] the turn cards' own pictures (art in cards.json); they stay dodge cards for every rule. Trap Net: a net of light strung between two small drones,
+   an enemy bolt caught in it and sent back out. Shadow Cloak: a ship fading into a dark cloud, only its outline left. */
+function symTrap(x,y,s){
+ var o='<g transform="translate('+x+','+y+') scale('+s+')">',k,t,xx,yt,yb,TOP=-18,BOT=16,SAG=26,L=-50,R=50;
+ function sag(t){return SAG*2*t*(1-t);}
+ o+='<path d="M'+L+','+TOP+' Q0,'+(TOP+SAG*2)+' '+R+','+TOP+' L'+R+','+BOT+' Q0,'+(BOT+SAG*2)+' '+L+','+BOT+' Z" fill="#2dd4bf" fill-opacity=".16"/>';
+ for(k=0;k<4;k++){var y0=TOP+k*(BOT-TOP)/3;o+='<path d="M'+L+','+y0+' Q0,'+(y0+SAG*2)+' '+R+','+y0+'" fill="none" stroke="#9ff3e6" stroke-width="3.5" stroke-linecap="round"/>';}
+ for(k=0;k<=8;k++){t=k/8;xx=L+(R-L)*t;yt=TOP+sag(t);yb=BOT+sag(t);o+='<line x1="'+xx.toFixed(1)+'" y1="'+yt.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#9ff3e6" stroke-width="3" stroke-linecap="round"/>';}
+ /* two small drones hold the net's corners: a body, two rotors on posts, a light underneath */
+ function drone(dx,dy){return '<g transform="translate('+dx+','+dy+')">'
+  +'<line x1="-11" y1="-6" x2="-11" y2="-12" stroke="#dfe6f5" stroke-width="3"/><line x1="11" y1="-6" x2="11" y2="-12" stroke="#dfe6f5" stroke-width="3"/>'
+  +'<ellipse cx="-11" cy="-13" rx="12" ry="3.5" fill="#dfe6f5" opacity=".9"/><ellipse cx="11" cy="-13" rx="12" ry="3.5" fill="#dfe6f5" opacity=".9"/>'
+  +'<rect x="-17" y="-7" width="34" height="13" rx="5" fill="#e9eefb" stroke="#10162c" stroke-width="3.5"/><circle cy="8" r="3.5" fill="#2dd4bf"/></g>';}
+ o+=drone(L-6,TOP-6)+drone(R+6,TOP-6);
+ /* the enemy's bolt, caught in the middle of the net and sent back out (down and to the left, away from the number) */
+ var cx=0,cy=TOP+SAG+6;
+ o+='<line x1="'+cx+'" y1="'+cy+'" x2="-50" y2="62" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><line x1="'+cx+'" y1="'+cy+'" x2="-50" y2="62" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>';
+ o+='<path d="M-66,74 L-40,66 L-56,48 Z" fill="#ff8a3d" stroke="#10162c" stroke-width="3" stroke-linejoin="round"/>';
+ o+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#fff3c4" stroke="#ff8a3d" stroke-width="3"/>';
+ return o+'</g>';}
+function symCloak(x,y,s){
+ var o='<g transform="translate('+x+','+y+') scale('+s+')">';
+ /* the ship, flying up into the cloud: only a faint body and its outline are left */
+ o+='<g transform="translate(-26,14) rotate(-32) scale(1.3)" opacity=".85"><path d="M-30,-9 L-48,-28 L-18,-16 Z M-30,9 L-48,28 L-18,16 Z" fill="#9ff3e6" fill-opacity=".25" stroke="#9ff3e6" stroke-width="3" stroke-linejoin="round"/>'
+  +'<path d="M-36,0 Q-12,-28 40,0 Q-12,28 -36,0 Z" fill="#9ff3e6" fill-opacity=".22" stroke="#9ff3e6" stroke-width="3.5" stroke-linejoin="round"/>'
+  +'<circle cx="8" cy="0" r="9" fill="none" stroke="#9ff3e6" stroke-width="3"/></g>';
+ o+='<path d="M-70,44 Q-58,40 -50,46 M-62,58 Q-50,54 -42,60" fill="none" stroke="#9ff3e6" stroke-width="3" stroke-linecap="round" opacity=".5"/>';
+ /* the dark cloud covers the ship's nose */
+ [[24,-4,30],[50,12,26],[8,20,22],[34,32,26],[62,36,20]].forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(c[2]+3)+'" fill="#10162c"/>';});
+ [[24,-4,30,'#3b3f6b'],[50,12,26,'#353a63'],[8,20,22,'#3b3f6b'],[34,32,26,'#30345a'],[62,36,20,'#3b3f6b']].forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+c[3]+'"/>';});
+ o+='<path d="M2,-18 Q20,-36 44,-24" fill="none" stroke="#7a80b8" stroke-width="4" stroke-linecap="round" opacity=".8"/>';
+ return o+'</g>';}
+var SYMBOL={attack:symGun,defence:symShield,repair:symHeart,guard:symPolice,spy:symSpy,upgrade:symUp,dodge:symDodge,trap:symTrap,cloak:symCloak};
 function symbol(type,x,y,s){return SYMBOL[type](x,y,s);}
 function partIcon(code,x,y,s,c){
  var g='<g transform="translate('+x+','+y+') scale('+s+')">';
@@ -1040,7 +1100,7 @@ function cardSVG(card,uid){
  o+='<rect x="15" y="15" width="220" height="38" rx="8" fill="'+edge+'"/><rect x="15" y="40" width="220" height="13" fill="'+edge+'"/>';
  o+='<text x="125" y="'+(34+nameSize(card.name)*0.34)+'" text-anchor="middle" font-size="'+nameSize(card.name)+'" font-weight="900" fill="#10162c" class="nm">'+esc(card.name)+'</text>';
  o+='<rect x="15" y="53" width="220" height="146" fill="'+t.d+'"/><circle cx="108" cy="126" r="66" fill="'+t.c+'" opacity=".22"/>';
- o+=symbol(look,card.type==='guard'?112:106,look==='dodge'?122:128,card.type==='upgrade'?0.9:1.0);
+ o+=symbol(card.art&&SYMBOL[card.art]?card.art:look,card.type==='guard'?112:106,look==='dodge'?122:128,card.type==='upgrade'?0.9:1.0);   /* [124.17] art: a card's own picture */
  var bl=card.badge.length,bf=bl<=2?32:(bl===3?27:(bl===4?21:17));
  o+='<circle cx="197" cy="186" r="34" fill="#fff" stroke="#10162c" stroke-width="5"/><text x="197" y="'+(186+bf*0.35)+'" text-anchor="middle" font-size="'+bf+'" font-weight="900" fill="#10162c" class="bd">'+esc(card.badge)+'</text>';
  o+='<text x="24" y="218" font-size="14" font-weight="900" fill="'+t.c+'" letter-spacing="1.5" class="ty">'+t.name+'</text>';
@@ -1168,13 +1228,14 @@ function upBy(id){
  return S.opts.shieldCap?Math.min(100,n):n;
 }
 function foretell(h){
- var S=U.S,id=S.P[0].hand[h],c=B.card(id),me=plain(0,id),A=ahead(h),t=[];
+ var S=U.S,id=S.P[0].hand[h],c=B.card(id),me=plain(0,id),A=ahead(h),t=[],tq=null;
+ c.ops.forEach(function(o){if((o.op==='trap'||o.op==='cloak')&&B.opWorks(S,S.P[0],o))tq=o;});   /* [124.17] a turn card */
  if(A){
   if(A.foe<=0){t.push('The enemy cannot attack this round.');}
   else{
    var sp=c.type==='spy'?' (if your Spy does not change it)':'';
-   if(A.blk<0)t.push('The enemy\'s hit is '+A.foe+sp+'. '+(me.away?'It misses you.':'This card blocks all of it.'));
-   else if(A.blk>0&&me.away)t.push('The enemy\'s hit is '+A.foe+sp+'. The ship\'s own '+Math.min(A.blk,A.foe)+' misses you. What its '+B.KINDWORD[A.fk]+' card adds still hits: '+A.through+'.');
+   if(A.blk<0)t.push('The enemy\'s hit is '+A.foe+sp+'. '+(me.away||tq?'It misses you.':'This card blocks all of it.'));
+   else if(A.blk>0&&(me.away||tq))t.push('The enemy\'s hit is '+A.foe+sp+'. The ship\'s own '+Math.min(A.blk,A.foe)+' misses you. What its '+B.KINDWORD[A.fk]+' card adds still hits: '+A.through+'.');
    else if(A.blk>0)t.push('The enemy\'s hit is '+A.foe+sp+'. This card blocks '+Math.min(A.blk,A.foe)+(A.capped?' of the ship\'s own attack':'')+': '+(A.through>0?A.through+' gets through.':'nothing gets through.'));
    else t.push('The enemy\'s hit is '+A.foe+sp+'.'+((A.capped&&!A.up)?' Its '+B.KINDWORD[A.fk]+' card works on the whole attack, so this card stops none of it.':''));
    if(A.up)t.push('This card puts your Main Shield back up: '+A.up+'.');
@@ -1192,8 +1253,14 @@ function foretell(h){
    }
   }
   if(A.mine>0)t.push('Your attack: '+(A.bonus?(A.mine-A.bonus)+' + '+A.bonus+' = ':'')+A.mine+'.');
+  /* [124.17] a turn card says, after the enemy's hit, whether this is its moment */
+  if(tq){var ec=B.card(S.P[1].hand[U.cpuLead]),tl;
+   if(tq.op==='trap')tl=(ec.type==='attack'&&A.foe>0)?'The enemy\'s order is an attack card, so '+c.name+' works: you fire its hit back instead of your own attack.':'The enemy\'s order is not an attack card'+(ec.type==='attack'?' that can hit':'')+', so '+c.name+' does nothing, and you do not fire this round.';
+   else tl=A.foe>=tq.n?'That is '+tq.n+' or more, so '+c.name+' works: you add '+tq.add+' to your attack.':'That is less than '+tq.n+', so '+c.name+' does nothing, and you do not fire this round.';
+   t.splice(1,0,tl);}
  }else{
   if(me.isA&&me.atk>0&&me.bonus>0)t.push('Your attack will be '+me.ap+' + '+me.bonus+' = '+me.atk+'.');
+  if(c.words)t.push(c.words,'You go first, so you cannot see the enemy\'s order yet. It is safer to keep this card until you answer.');   /* [124.17] a turn card, played as the leader, is a guess */
   var up=upBy(id);
   if(up)t.push('It puts your Main Shield back up: '+up+'. It stops '+up+' of a hit; the rest goes through to your parts.');
   else if(me.all)t.push('No attack will hit you this round, whatever card the enemy plays. You still fire. A Spy can still reach you.');

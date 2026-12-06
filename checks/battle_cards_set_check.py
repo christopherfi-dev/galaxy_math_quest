@@ -27,12 +27,12 @@ cards, parts, ups, ideas = D['cards'], D['parts'], D['upgrades'], D['ideas']
 
 # ---------- 1. the set ----------
 want('the cards page carries cards.json', json.loads(re.search(r'<script id="carddata" type="application/json">(.*?)</script>', html, re.S).group(1)), D)
-want('battle cards', len(cards), 93)
+want('battle cards', len(cards), 95)   # [124.17] + Trap Net (D28) and Shadow Cloak (D29)
 want('ship part cards', len(parts), 20)
 want('upgrade cards', len(ups), 5)
-want('cards in all, without the ideas', len(cards) + len(parts) + len(ups), 118)
+want('cards in all, without the ideas', len(cards) + len(parts) + len(ups), 120)
 want('ideas waiting for a rule from Marc', len(ideas), 9)
-want('by type', dict(Counter(c['type'] for c in cards)), {'attack': 27, 'defence': 32, 'repair': 22, 'spy': 11, 'guard': 1})
+want('by type', dict(Counter(c['type'] for c in cards)), {'attack': 27, 'defence': 34, 'repair': 22, 'spy': 11, 'guard': 1})
 want('the 72 cards and 7 ideas of 22 November are all still there, with the same ids', all(i in {c['id'] for c in cards + parts + ups + ideas} for i in OLD72), True)
 want('every entry says its group', sorted({(k, c['group']) for k in ('cards', 'parts', 'upgrades', 'ideas') for c in D[k]}), [('cards', 'battle card'), ('ideas', 'idea'), ('parts', 'ship part'), ('upgrades', 'upgrade')])
 want('every card has its own picture key, and words for the picture', len({c['pic'] for c in cards + parts + ups + ideas}) == len(cards + parts + ups + ideas) and all(c.get('picture') for c in cards + parts + ups + ideas), True)
@@ -43,7 +43,7 @@ want('no two battle cards do the same thing', [k for k, n in sig.items() if n > 
 want('every card that adds to the Main Shield is a shield card', [c['id'] for c in cards if any(o['op'].startswith('shield_') for o in c['ops']) and c['type'] != 'defence'], [])
 want('no heart card touches the Main Shield', [c['id'] for c in cards if c['type'] == 'repair' and any(o['op'].startswith('shield_') or o['op'].startswith('block') for o in c['ops'])], [])
 mix = Counter(c['rarity'] for c in cards)
-want('common, rare, epic', [mix['common'], mix['rare'], mix['epic']], [44, 40, 9])
+want('common, rare, epic', [mix['common'], mix['rare'], mix['epic']], [45, 40, 10])
 print('     that is', [round(100.0 * mix[k] / len(cards)) for k in ('common', 'rare', 'epic')], 'in a hundred; the 2023 target was 50, 35, 15')
 everything = cards + parts + ups + ideas
 want('every id is used once', len(set(c['id'] for c in everything)), len(everything))
@@ -62,7 +62,8 @@ RULES = {  # op: where the rules sheet carries it
     'atk_round100': 'section 3: a bonus from the card', 'block': 'section 5: defence cards', 'block_all': 'section 5: defence cards',
     'repair_one': 'section 5: healing HP', 'repair_share': 'section 5: healing HP', 'repair_all': 'section 5: healing HP', 'repair_full': 'section 5: healing HP',
     'round_up10': 'section 5: healing HP', 'move_hp': 'section 5: healing HP', 'revive': 'section 5: revival', 'shield_add': 'section 5: defence cards',
-    'shield_per_card': 'section 5: defence cards', 'shield_rebuild': 'section 5: defence cards', 'block_per_card': 'section 5: defence cards', 'block_dodge': 'section 5: defence cards', 'revive_all': 'section 5: revival', 'spy': 'section 6: Spy', 'guard': 'section 6: Policeman', 'upgrade': 'section 9: upgrades'}
+    'shield_per_card': 'section 5: defence cards', 'shield_rebuild': 'section 5: defence cards', 'block_per_card': 'section 5: defence cards', 'block_dodge': 'section 5: defence cards', 'revive_all': 'section 5: revival',
+    'trap': 'Marc, 6 December: a turn card (Trap Net)', 'cloak': 'Marc, 6 December: a turn card (Shadow Cloak)', 'spy': 'section 6: Spy', 'guard': 'section 6: Policeman', 'upgrade': 'section 9: upgrades'}
 want('ops outside the rules sheet (set)', sorted({o['op'] for c in cards + ups for o in c['ops']} - set(RULES)), [])
 want('a Guard has one job (rules sheet, section 6)', [c['id'] for c in cards if c['type'] == 'guard' and c['ops'] != [{'op': 'guard'}]], [])
 want('idea cards are kept out of the set', all(c['ops'] == [{'op': 'x'}] and c.get('ask') for c in ideas), True)
@@ -99,7 +100,9 @@ for c in cards:
     elif o['op'] in ('atk_add', 'block', 'repair_one', 'shield_add'): out.append(c['id'] + ' has no step for its kind')
     elif o['op'] in ('atk_double', 'atk_round100', 'block_all', 'repair_full') and c['rarity'] != 'epic': out.append(c['id'] + ' should be epic')
     elif o['op'] in ('round_up10',) and c['rarity'] != 'rare': out.append(c['id'] + ' should be rare')
-    elif o['op'] not in ('block_dodge', 'guard', 'atk_double', 'atk_round100', 'block_all', 'repair_full', 'round_up10'): out.append('%s %s has no step at %s' % (c['id'], o['op'], c['rarity']))
+    elif o['op'] == 'trap' and c['rarity'] != 'epic': out.append(c['id'] + ' should be epic')
+    elif o['op'] == 'cloak' and (c['rarity'] != 'common' or (o.get('n'), o.get('add')) != (40, 10)): out.append(c['id'] + ' Shadow Cloak: common, 40 and +10 (the known exception, Marc 6 December)')
+    elif o['op'] not in ('block_dodge', 'guard', 'atk_double', 'atk_round100', 'block_all', 'repair_full', 'round_up10', 'trap', 'cloak'): out.append('%s %s has no step at %s' % (c['id'], o['op'], c['rarity']))
 want('cards outside the number rule', out, [])
 # an epic does something no other card does: no other card has its op (or its pair of ops)
 for c in cards:
@@ -143,10 +146,12 @@ want('every repair of parts says working, lost or damaged', [c['id'] for c in ca
 want('every card that adds to the Main Shield says a broken shield comes back', [c['id'] for c in cards if any(o['op'] in ('shield_add', 'shield_per_card', 'shield_rebuild') for o in c['ops']) and 'A broken shield comes back' not in c['text']], [])
 want('every block card says a broken shield comes back, and how strong', [c['id'] for c in cards if any(o['op'] in ('block', 'block_per_card') for o in c['ops']) and not re.search(r'A broken shield comes back with (\d+|that many) HP', c['text'])], [])
 want('no card offers a choice it does not have ("Or bring back")', [c['id'] for c in cards if re.search(r'\bor bring back\b', c['text'], re.I)], [])
-want('a dodge card says what can still hit it', [c['id'] for c in cards if c.get('sym') == 'dodge' and c['rarity'] != 'epic' and 'can still hit' not in c['text']], [])
-want('a dodge card, and only a dodge card, carries the dodge picture', [c['id'] for c in cards if (c.get('sym') == 'dodge') != any(o['op'] in ('block_dodge', 'block_all') for o in c['ops'])], [])
-want('the three dodge cards are one of each kind', sorted(c['rarity'] for c in cards if c.get('sym') == 'dodge'), ['common', 'epic', 'rare'])
-want('every dodge card says you still fire', [c['id'] for c in cards if c.get('sym') == 'dodge' and 'You still fire' not in c['text']], [])
+TURN = {c['id'] for c in cards if any(o['op'] in ('trap', 'cloak') for o in c['ops'])}   # [124.17] the turn cards: a short face (4 lines), Marc's full words in 'words'
+want('a dodge card says what can still hit it (a turn card says it in the help list and the opened card)', [c['id'] for c in cards if c.get('sym') == 'dodge' and c['rarity'] != 'epic' and 'can still hit' not in c['text'] and c['id'] not in TURN], [])
+want('a dodge card, and only a dodge card, carries the dodge picture', [c['id'] for c in cards if (c.get('sym') == 'dodge') != any(o['op'] in ('block_dodge', 'block_all', 'trap', 'cloak') for o in c['ops'])], [])
+want('the three plain dodge cards are one of each kind', sorted(c['rarity'] for c in cards if c.get('sym') == 'dodge' and c['id'] not in TURN), ['common', 'epic', 'rare'])
+want('the turn cards: Trap Net epic, Shadow Cloak common, each with its full words, and a face of at most 4 lines', sorted((c['name'], c['rarity'], bool(c.get('words'))) for c in cards if c['id'] in TURN), [('Shadow Cloak', 'common', True), ('Trap Net', 'epic', True)])
+want('every plain dodge card says you still fire; a turn card says when you do not fire', [c['id'] for c in cards if c.get('sym') == 'dodge' and ('You still fire' not in c['text'] if c['id'] not in TURN else 'you do not fire' not in c['text'].lower())], [])
 want('no card still says "if it is still up"', [c['id'] for c in cards if 'still up' in c['text']], [])
 want('a card with two effects names both parts it needs', [c['id'] for c in cards if len(c['ops']) > 1 and ' and ' not in c.get('needs', '')], [])
 want('longest card text (letters)', max(len(c['text']) for c in cards + ups + ideas) <= 90, True)
@@ -355,7 +360,7 @@ want('the practice deck: 1 Spy and 1 Station Guard (Marc)', (pt['spy'], pt['guar
 want('the practice deck: 2 epic, 4 rare, 12 common besides the Spy and the Guard (Marc)', (pr['epic'], pr['rare'], pr['common']), (2, 4, 12))
 want('the practice deck: the Spy and the Guard are common, so the counts read as Marc said them', sorted({CARDS[i]['rarity'] for i in pdi if i in CARDS and CARDS[i]['type'] in ('spy', 'guard')}), ['common'])
 want('the practice deck: attack, defence and repair 6 each [pick]', (pt['attack'], pt['defence'], pt['repair']), (6, 6, 6))
-want('the practice deck: no dodge card, no card that counts the hand, no card with two jobs, a Spy with one target [pick]',
+want('the practice deck: no plain dodge card (Shadow Cloak is in: Marc, 6 December), no card that counts the hand, no card with two jobs, a Spy with one target [pick]',
      [i for i in pdi if i in CARDS and (len(CARDS[i]['ops']) > 1 or CARDS[i]['ops'][0]['op'] in ('block_dodge', 'block_per_card', 'shield_per_card', 'block_all') or (CARDS[i]['type'] == 'spy' and CARDS[i]['ops'][0].get('parts', 1) != 1))], [])
 want('the practice deck: the ship is Standard', PD.get('ship'), 'standard')
 print('     the practice deck:', [CARDS[i]['name'] for i in pdi if i in CARDS])
@@ -389,5 +394,14 @@ if '--csv' in sys.argv:
         for c in ups: w.writerow(['upgrade', c['id'], c['name'], c['part'], 'Level 2', 4, 3, c['badge'], c['text'], c['maths'], c['from'], RULES['upgrade'], c['pic'], c['picture'], '', 'decided: it lasts (Marc, 29 November)'])
         for c in ideas: w.writerow(['idea, not in the set', c['id'], c['name'], c['type'], c['rarity'], '', '', c['badge'], c['text'], c['maths'], c['from'], 'no rule yet', c['pic'], c['picture'], '' if c['id'] in OLD72 else 'new', c['ask']])
     print('     wrote', os.path.relpath(path))
+# [124.17] the game carries its own copy of the cards piece (GMQ CARDS block: the card book, and the station's starter cards). It must be the cards page's,
+# or a change (the starter pack's leave_out, a new card picture) reaches the battle but not the station. The station deals a child's 15 cards with it.
+GAME = os.path.join(HERE, '..', 'prototypes', 'kis_station_sketch.html')
+CPAGE = os.path.join(HERE, '..', 'docs', 'cards', 'index.html')
+if os.path.exists(GAME) and os.path.exists(CPAGE):
+    gb = re.search(r'/\* ===== GMQ CARDS: start =====.*?/\* ===== GMQ CARDS: end ===== \*/', open(GAME, encoding='utf-8').read(), re.S)
+    cb = re.search(r'/\* ===== GMQ CARDS: start =====.*?/\* ===== GMQ CARDS: end ===== \*/', open(CPAGE, encoding='utf-8').read(), re.S)
+    want('the game\'s cards piece (GMQ CARDS) is the cards page\'s, so the station deals the same starter cards as the battle', bool(gb and cb and gb.group(0) == cb.group(0)), True)
+
 print('ALL OK' if not bad else 'FAILED: ' + '; '.join(bad))
 sys.exit(1 if bad else 0)
