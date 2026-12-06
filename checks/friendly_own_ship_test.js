@@ -37,14 +37,14 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       const head = await fr.locator('#oshiph').textContent(), parts = await fr.locator('#oship').innerText(), deck = await fr.locator('#odeck').textContent();
       want(name + ': the first screen shows "Your ship, as you fitted it at the station"', head === 'Your ship, as you fitted it at the station', head);
       want(name + ': the five fitted parts are on it, the Pulsar Phaser with 5 HP', /Stellar Reactor/.test(parts) && /Pulsar Phaser/.test(parts) && /Neutron Wall/.test(parts), parts.replace(/\s+/g, ' ').slice(0, 200));
-      want(name + ': the line "In a battle, every part you fitted has at least 5 HP."', /In a battle, every part you fitted has at least 5 HP\./.test(deck), deck);
+      want(name + ': the line "In a battle, the parts you fitted fly on the battle\'s scale ... Every part has at least 5 HP."', /fly on the battle\u2019s scale: a green part is the Standard part[\s\S]*Every part has at least 5 HP\./.test(deck), deck);
       const fits = await fr.locator('#ownsetup').evaluate(e => e.scrollWidth <= e.clientWidth + 1);
       want(name + ': no sideways scroll on the first screen', fits);
       await shot('1_first_screen');
       await fr.locator('#ogo').click(); await p.waitForTimeout(400);
       const P = await inner(() => GMQB.U.S.P[0].parts.map(x => ({ part: x.part, name: x.name, hp: x.hp, ap: x.ap, lvl: x.lvl })));
       const wp = P.find(x => x.part === 'Weapons System'), ec = P.find(x => x.part === 'Engine Core');
-      want(name + ': in the battle the Pulsar Phaser has 5 HP and 20 AP; the Stellar Reactor 30 HP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 5 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 20 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 30 + (ec.lvl === 2 ? 4 : 0), JSON.stringify(P));
+      want(name + ': on the battle\'s scale the Pulsar Phaser (red) has 5 HP (the floor) and 15 AP; the Stellar Reactor (gold) 40 HP and 5 AP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 5 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 15 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0) && ec.ap === 5 + (ec.lvl === 2 ? 3 : 0), JSON.stringify(P));
       await shot('2_battle'); await leave();
       // ---- 2. the practice deck stays Standard
       await p.evaluate(() => { localStorage.removeItem('gmq_battle_own_v1'); batGo('practice'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });

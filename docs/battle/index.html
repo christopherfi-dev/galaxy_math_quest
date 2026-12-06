@@ -214,7 +214,7 @@ button{font-family:inherit}
     <li>Both ships attack. Your attack is the AP of all your working parts, plus your card. The page adds it up.</li>
     <li id="hturn">Both attacks land together.</li>
     <li>An attack hits the Main Shield first. The shield you start with: if the attack is bigger than the shield, the shield breaks and soaks up all of it.</li>
-    <li><b>A shield that a card puts up has the colour of that card:</b> green, purple or gold. It always stops the other ship's own attack. But if the other player's attack card is of a higher kind, the part that card adds goes through to your parts. If that higher card doubles the attack, or rounds it up, the whole attack goes through. A block card works the same way: it takes its number off the ship's own attack, whatever card the other player used. The shield you start with stops everything.</li>
+    <li><b>A shield that a card puts up has the colour of that card:</b> green, purple or gold. It stops the other ship's own attack, up to its own number. But if the other player's attack card is of a higher kind, the part that card adds goes through to your parts. If that higher card doubles the attack, or rounds it up, the whole attack goes through. A block card works the same way: it takes its number off the ship's own attack, whatever card the other player used. The shield you start with stops everything.</li>
     <li><b>Dodge cards</b> make the other ship's attack miss you. You still fire. Against Wormhole Zip and Triple Illusion, a higher attack card can still hit with the part it adds. Nothing gets past Vanishing Act, except a Spy.</li>
     <li><b>A broken shield can come back.</b> Play a shield card: a new shield goes up, as strong as the number on the card. It stops only its own number: if the attack is bigger, the rest goes through to your parts. In your hand, such a card is marked "shield back".</li>
     <li>With no shield, <b>you choose which of your parts take the hit</b>. The view moves in on your ship. The hit comes as blocks of ten, five and one. Tap a part to send it the lit block: its HP goes down as you tap. Tap another block to light it. "Break a block" makes the lit block into smaller ones. If a tap would destroy a part, the page asks first: tap again to give that part up.</li>
@@ -348,7 +348,7 @@ button{font-family:inherit}
   {"id": "EC-3", "group": "ship part", "part": "Engine Core", "kind": "striker", "name": "Quantum Reactor", "hp": 15, "ap": 10, "text": "Less armour, more power.", "pic": "quantum-reactor", "picture": "a reactor core, red and sharp"},
   {"id": "EC-4", "group": "ship part", "part": "Engine Core", "kind": "lucky", "name": "Stellar Reactor", "hp": 25, "ap": 10, "text": "As tough as the Neutron. As strong as the Quantum.", "pic": "stellar-reactor", "picture": "a reactor core, gold and shining"},
   {"id": "NS-1", "group": "ship part", "part": "Navigation", "kind": "standard", "name": "Standard Navigator", "hp": 15, "ap": 5, "text": "A steady hand on a steady course.", "pic": "standard-navigator", "picture": "a navigation dish, grey and plain"},
-  {"id": "NS-2", "group": "ship part", "part": "Navigation", "kind": "guardian", "name": "Celestial Cartographer", "hp": 20, "ap": 0, "text": "Built to last on dangerous routes.", "pic": "celestial-cartographer", "picture": "a navigation dish, blue and thick-walled"},
+  {"id": "NS-2", "group": "ship part", "part": "Navigation", "kind": "guardian", "name": "Celestial Cartographer", "hp": 20, "ap": 0, "text": "Built to last on dangerous routes. It adds nothing to your attack.", "pic": "celestial-cartographer", "picture": "a navigation dish, blue and thick-walled"},
   {"id": "NS-3", "group": "ship part", "part": "Navigation", "kind": "striker", "name": "Astrolabe Navigator", "hp": 10, "ap": 10, "text": "Quick sums behind thin walls.", "pic": "astrolabe-navigator", "picture": "a navigation dish, red and sharp"},
   {"id": "NS-4", "group": "ship part", "part": "Navigation", "kind": "lucky", "name": "Cosmic Navigator", "hp": 20, "ap": 10, "text": "Tough and clever: the best of both.", "pic": "cosmic-navigator", "picture": "a navigation dish, gold and shining"},
   {"id": "SG-1", "group": "ship part", "part": "Shield Generator", "kind": "standard", "name": "Standard Shield", "hp": 30, "ap": 5, "text": "Simple and reliable.", "pic": "standard-shield", "picture": "a shield generator, grey and plain"},
@@ -356,11 +356,11 @@ button{font-family:inherit}
   {"id": "SG-3", "group": "ship part", "part": "Shield Generator", "kind": "striker", "name": "Quantum Deflector", "hp": 25, "ap": 10, "text": "A lighter wall with more firepower.", "pic": "quantum-deflector", "picture": "a shield generator, red and sharp"},
   {"id": "SG-4", "group": "ship part", "part": "Shield Generator", "kind": "lucky", "name": "Nova Shield", "hp": 35, "ap": 10, "text": "A heavy wall with firepower too.", "pic": "nova-shield", "picture": "a shield generator, gold and shining"},
   {"id": "WS-1", "group": "ship part", "part": "Weapons System", "kind": "standard", "name": "Standard Arsenal", "hp": 10, "ap": 10, "text": "Reliable firepower.", "pic": "standard-arsenal", "picture": "a weapon turret, grey and plain"},
-  {"id": "WS-2", "group": "ship part", "part": "Weapons System", "kind": "guardian", "name": "Proton Launcher", "hp": 15, "ap": 5, "text": "Balanced: as much armour as firepower.", "pic": "proton-launcher", "picture": "a weapon turret, blue and thick-walled"},
+  {"id": "WS-2", "group": "ship part", "part": "Weapons System", "kind": "guardian", "name": "Proton Launcher", "hp": 15, "ap": 5, "text": "More armour, less firepower.", "pic": "proton-launcher", "picture": "a weapon turret, blue and thick-walled"},
   {"id": "WS-3", "group": "ship part", "part": "Weapons System", "kind": "striker", "name": "Pulsar Phaser", "hp": 5, "ap": 15, "text": "All attack and very little armour.", "pic": "pulsar-phaser", "picture": "a weapon turret, red and sharp"},
   {"id": "WS-4", "group": "ship part", "part": "Weapons System", "kind": "lucky", "name": "Supernova Arsenal", "hp": 15, "ap": 15, "text": "The Launcher's armour and the Phaser's fire.", "pic": "supernova-arsenal", "picture": "a weapon turret, gold and shining"},
   {"id": "PM-1", "group": "ship part", "part": "Power Module", "kind": "standard", "name": "Standard Battery", "hp": 25, "ap": 5, "text": "Steady power for a steady captain.", "pic": "standard-battery", "picture": "a power battery, grey and plain"},
-  {"id": "PM-2", "group": "ship part", "part": "Power Module", "kind": "guardian", "name": "Proton Generator", "hp": 30, "ap": 0, "text": "More armour, less power.", "pic": "proton-generator", "picture": "a power battery, blue and thick-walled"},
+  {"id": "PM-2", "group": "ship part", "part": "Power Module", "kind": "guardian", "name": "Proton Generator", "hp": 30, "ap": 0, "text": "More armour. It adds nothing to your attack.", "pic": "proton-generator", "picture": "a power battery, blue and thick-walled"},
   {"id": "PM-3", "group": "ship part", "part": "Power Module", "kind": "striker", "name": "Quantum Dynamo", "hp": 20, "ap": 10, "text": "Less armour, more power.", "pic": "quantum-dynamo", "picture": "a power battery, red and sharp"},
   {"id": "PM-4", "group": "ship part", "part": "Power Module", "kind": "lucky", "name": "Galaxy Battery", "hp": 30, "ap": 10, "text": "The Generator's armour and the Dynamo's power.", "pic": "galaxy-battery", "picture": "a power battery, gold and shining"}
  ],
@@ -633,7 +633,7 @@ function run0(S,st,ch){
    cur.away[i]=away;
    cur.block[i]=blk;cur.ap=cur.ap||[0,0];cur.ap[i]=ap;
   }
-  cur.snap={hp:[S.P[0].parts.map(function(q){return q.hp;}),S.P[1].parts.map(function(q){return q.hp;})],shield:[S.P[0].shield,S.P[1].shield],shieldOn:[shieldWorks(S,S.P[0]),shieldWorks(S,S.P[1])],skind:[shieldKindOf(S.P[0]),shieldKindOf(S.P[1])],wep:[has(S.P[0],'Weapons System'),has(S.P[1],'Weapons System')],sg:[has(S.P[0],'Shield Generator'),has(S.P[1],'Shield Generator')],pm:[has(S.P[0],'Power Module'),has(S.P[1],'Power Module')]};
+  cur.snap={hp:[S.P[0].parts.map(function(q){return q.hp;}),S.P[1].parts.map(function(q){return q.hp;})],shield:[S.P[0].shield,S.P[1].shield],cm:[!!S.P[0].cm,!!S.P[1].cm],shieldOn:[shieldWorks(S,S.P[0]),shieldWorks(S,S.P[1])],skind:[shieldKindOf(S.P[0]),shieldKindOf(S.P[1])],wep:[has(S.P[0],'Weapons System'),has(S.P[1],'Weapons System')],sg:[has(S.P[0],'Shield Generator'),has(S.P[1],'Shield Generator')],pm:[has(S.P[0],'Power Module'),has(S.P[1],'Power Module')]};
   for(i=0;i<2;i++){var a=cur.atk[1-i],b=cur.block[i];
    /* Marc, 22 November: a lower block card still stops the ship's regular AP, never the part a higher attack card adds */
    if(b!==0&&S.opts.shieldKind&&outranked(S,cur.card[i],cur.card[1-i])){var own=Math.max(0,a-cur.special[1-i]);if(b<0||b>own){b=own;cur.block[i]=b;cur.capped[i]=true;R.lines.push((i?'The enemy\'s ':'Your ')+CARD[cur.card[i]].name+' is '+KINDWORD[CARD[cur.card[i]].rarity]+'. '+(own>0?'It stops the ship\'s own attack, not what the '+KINDWORD[CARD[cur.card[1-i]].rarity]+' card adds.':'The '+KINDWORD[CARD[cur.card[1-i]].rarity]+' card works on the whole attack, so it stops none of it.'));}}
@@ -774,13 +774,13 @@ function stationNums(pn,hp,ap,tier){var g=STATION_GREEN[pn],s=null,j=PARTS.index
 /* [5 December; Source: Marc: "The practice ships should not have more attacking power than someone with a finished ship. Maybe we just manually make it a little bit
    lower."] The practice ship: the Standard parts' HP (100 in all), and 5 AP in every part (25 in all; a Standard ship has 30) [Proposal, the main thread's pick].
    Every practice battle flies it, on both sides: alone against the computer, live, and the practice seat of a mixed friendly battle. */
-var PRACTICE_AP=5;
+var PRACTICE_AP=5;      /* THE ONE SETTING for the practice ship's attack: a number gives every part that AP (5: 25 in all); 'standard' gives the Standard parts' own AP (30). Its words follow (practiceWords in the page). Marc chooses [5 December]. */
 /* [5 December; Proposal, asked of Marc, not decided] REBORN_SHIELD: the shield that Shield Reborn and Star Harbour put back ("Your Main Shield goes back to full: 100 HP").
    'start': the starting kind of shield, which takes the whole attack while it has HP (as the card's words "back to full" say). 'card': a card shield of 100, which
    stops only its own number (rule (c)). One setting; flip it here if Marc says so (and then the help list's line on the starting shield needs a word for Reborn). */
 var REBORN_SHIELD='start';
 function practiceShip(){return PARTS.map(function(pn,j){var p=null;(DATA&&DATA.parts||[]).forEach(function(x){if(x.part===pn&&x.kind==='standard')p=x;});
- return {name:p?p.name:pn,hp:p?p.hp:10,ap:PRACTICE_AP,kind:'standard',tier:'practice',colour:'#9aa6b8',station:false};});}
+ return {name:p?p.name:pn,hp:p?p.hp:10,ap:PRACTICE_AP==='standard'?(p?p.ap:5):PRACTICE_AP,kind:'standard',tier:'practice',colour:'#9aa6b8',station:false};});}
 function liveShipOf(list){
  if(!Array.isArray(list)||list.length!==5)return null;var out=[];
  for(var j=0;j<PARTS.length;j++){var q=null;list.forEach(function(x){if(x&&SHIP_LONG[x.part]===PARTS[j])q=x;});
@@ -1101,7 +1101,7 @@ function tween(ms,fn){return new Promise(function(res){if(FAST){fn(1);res();retu
 /* in a friendly battle and a named opponent's game the other ship has a name (Marc, 30 November): every "the enemy" in the page's own words becomes it */
 function named(t){if(!t||!(FRIEND||FOE))return t;var n,ns;if(FOE){n=String(FOE.name);ns=n+'\u2019s ship';}else{var sh=liveShip(1-LIVE.seat);n=sh?'the '+sh:liveName();ns=sh?n:n+'\u2019s ship';}
  var cap=function(x,up){return up?x.charAt(0).toUpperCase()+x.slice(1):x;};
- return String(t).replace(/\bfive enemy parts\b/g,function(){return 'five of '+n+'\u2019s parts';}).replace(/\b([Tt])he enemy ship\b/g,function(m,T){return cap(ns,T==='T');}).replace(/\b([Tt])he enemy\b/g,function(m,T){return cap(n,T==='T');});}
+ return String(t).replace(/\bfive enemy parts\b/g,function(){return 'five of '+n+'\u2019s parts';}).replace(/\bone enemy part\b/g,function(){return 'one of '+n+'\u2019s parts';}).replace(/\b(\d+) enemy parts\b/g,function(m,k){return k+' of '+n+'\u2019s parts';}).replace(/\b([Tt])he enemy ship\b/g,function(m,T){return cap(ns,T==='T');}).replace(/\b([Tt])he enemy\b/g,function(m,T){return cap(n,T==='T');});}
 function say(t){el('msg').textContent=named(t)||'';}
 function cardInner(c,uid){return cardSVG(c,uid).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');}
 
@@ -1576,7 +1576,7 @@ function askChoice(st,req,done){
  }
  if(req.type==='amounts'){
   U.phase='alloc';U.alloc={req:req,among:req.among,total:req.total,limit:!!req.limit,cells:cellsOf(req.total),placed:{},order:[],arm:-1,zoomed:false,done:done};
-  say(req.limit?c.name+': share '+req.total+' HP between your parts.':(req.stopped&&!req.pierce?'Your shield stops '+req.stopped+'. The rest gets through: '+req.total+'. You choose which parts take it.':req.pierce?'The enemy\'s '+B.KINDWORD[B.card(S.cur.card[1]).rarity]+' card goes through your shield: '+req.total+'. You choose which parts take it.':'Incoming hit: '+req.total+'. Your shield is down. You choose which parts take it.'));
+  say(req.limit?c.name+': share '+req.total+' HP between your parts.':(req.stopped?'Your shield stops only '+req.stopped+' of the '+(req.total+req.stopped)+': '+req.total+' gets through. You choose which parts take it.':req.pierce?'The enemy\'s '+B.KINDWORD[B.card(S.cur.card[1]).rarity]+' card goes through your shield: '+req.total+'. You choose which parts take it.':'Incoming hit: '+req.total+'. Your shield is down. You choose which parts take it.'));
   render();return;
  }
  if(req.type==='move'){
@@ -1678,7 +1678,7 @@ function drawPractice(){
 function shipOf(list){if(!list||list.length!==5)return null;return B.PARTS.map(function(pn,j){var q=list[j],key='own'+j+(q.tier||'');if(!KIND[key])KIND[key]={key:key,name:q.tier||'Your part',colour:q.colour||'#9aa6b8'};var n=B.stationNums(pn,+q.hp,+q.ap,q.tier);return {id:'S'+(j+1),part:pn,kind:key,name:q.name,hp:n[0],ap:n[1],text:q.text||''};});}   /* [Proposal] a fitted part has at least SHIP_FLOOR HP in a battle (the red Pulsar Phaser has 0 at the station) */
 /* [5 December] the practice ship (B.practiceShip), as pictures and in words */
 function practiceParts(){return B.practiceShip().map(function(k,j){return {id:'S'+(j+1),part:B.PARTS[j],kind:k.kind,name:k.name,hp:k.hp,ap:k.ap,text:''};});}
-function practiceWords(){return 'the practice ship: the five Standard parts, with 5 AP each';}
+function practiceWords(){return B.PRACTICE_AP==='standard'?'the practice ship: the five Standard parts':'the practice ship: the five Standard parts, with '+B.PRACTICE_AP+' AP each';}   /* follows B.PRACTICE_AP, the one setting */
 /* a named opponent in the story (the Stardust builder, for Chief Nok, 1 December): the story's own words; nothing is won or lost; the opponent's cards stay hidden */
 function drawFoe(){
  var nm=FOE.name;
