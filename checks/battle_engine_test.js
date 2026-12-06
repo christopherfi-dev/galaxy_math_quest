@@ -37,7 +37,7 @@ function play(opts, k0, k1, sd, keep) {
       // the card played was in the hand
       ok(before.hand[i].indexOf(L.card[i]) >= 0, 'the card played came from the hand');
       // Weapons lost: no attack, whatever the card
-      ok(L.snap.wep[i] ? L.atk[i] >= 15 : L.atk[i] === 0, 'a ship without Weapons does not attack; every other ship does, a ship that dodges too', JSON.stringify(L.atk));
+      ok(L.snap.wep[i] ? L.atk[i] >= 5 : L.atk[i] === 0,      /* [5 December] the smallest Weapons AP is now 5 (the Guardian's) */ 'a ship without Weapons does not attack; every other ship does, a ship that dodges too', JSON.stringify(L.atk));
       ok(!L.away[i] || (c.ops.some(o => o.op === 'block_dodge') && L.snap.sg[i]), 'a ship dodges only when it played a dodge card and has its Shield Generator');
       if (c.ops.some(o => o.op === 'block_dodge') && L.snap.sg[i] && !(opts.kindBlock && !opts.shieldKind && B.card(L.card[d]).type === 'attack' && B.rank(L.card[i]) < B.rank(L.card[d]))) ok(L.away[i], 'a dodge card that works makes the ship dodge');
       // Shield Generator lost: no block
@@ -81,15 +81,21 @@ function play(opts, k0, k1, sd, keep) {
         ok(opts.shieldKind && opts.kindBlock && L.snap.shieldOn[i] && L.snap.skind[i] >= 0 && B.card(L.card[d]).type === 'attack' && B.rank(L.card[d]) > L.snap.skind[i], 'an attack goes through a shield only when a card put that shield up and the attack card is of a higher kind', JSON.stringify([L.snap.skind, B.card(L.card[d]).name]));
         ok(pc <= L.special[d] && pc <= thr, 'only the card\'s part goes through: what it adds, or the whole attack if it multiplies the AP', pc + ' of ' + L.special[d]);
         const held = thr - pc, took = hpAfter.reduce((s, h, x) => s + (L.snap.hp[i][x] - h), 0);
-        ok(me.shield === (held > L.snap.shield[i] ? 0 : L.snap.shield[i] - held), 'the ship\'s own AP goes into the shield, and nothing of it carries over', JSON.stringify([L.snap.shield[i], held, me.shield]));
-        ok(took > 0 && took <= pc && hpAfter.every((h, x) => h <= L.snap.hp[i][x]), 'what goes through lands on the parts, and no more than that', took + ' of ' + pc);
+        const over = L.snap.cm[i] ? Math.max(0, held - L.snap.shield[i]) : 0;      // [5 December, rule (c)] a card-made shield stops only its number: the rest of the ship's own AP goes through too
+        ok(me.shield === (held > L.snap.shield[i] ? 0 : L.snap.shield[i] - held), 'the ship\'s own AP goes into the shield (a card-made shield: what it cannot stop goes on to the parts)', JSON.stringify([L.snap.shield[i], held, me.shield]));
+        ok(took > 0 && took <= pc + over && hpAfter.every((h, x) => h <= L.snap.hp[i][x]), 'what goes through lands on the parts, and no more than that', took + ' of ' + (pc + over));
         if (keep) { stats.pierced++; stats.piercedBy += pc; }
       } else if (L.noStrike[i]) {
         ok(thr > 0 && S.P[d].parts.every(q => q.hp === 0), 'a strike is held back only when the ship that fired it has lost its last part');
         ok(hpAfter.every((h, x) => h === L.snap.hp[i][x]) && me.shield === L.snap.shield[i], 'a ship beaten first does not strike back: the other ship is not touched');
         ok(S.over && S.over.winner === i, 'the ship whose attack landed first wins', JSON.stringify(S.over));
+      } else if (L.snap.shieldOn[i] && L.snap.cm[i]) {      // [5 December, rule (c)] a shield a card put up stops only its own number; the rest goes through to the parts
+        const took = hpAfter.reduce((t, h, x) => t + (L.snap.hp[i][x] - h), 0), rest = Math.max(0, thr - L.snap.shield[i]);
+        ok(me.shield === Math.max(0, L.snap.shield[i] - thr), 'a card-made shield stops what it can', L.snap.shield[i] + ' - ' + thr + ' gave ' + me.shield);
+        ok(took <= rest && (rest === 0 || L.snap.hp[i].every(h => h <= 0) ? took === 0 : took > 0), 'what a card-made shield cannot stop goes on to the parts, and no more than that', took + ' of ' + rest);
+        if (keep) { stats.cardShieldThrough = (stats.cardShieldThrough || 0) + (rest > 0 ? 1 : 0); }
       } else if (L.snap.shieldOn[i]) {
-        ok(hpAfter.every((h, x) => h === L.snap.hp[i][x]), 'while the shield stands, no part is hit by an attack');
+        ok(hpAfter.every((h, x) => h === L.snap.hp[i][x]), 'while the starting shield (or Shield Reborn\'s) stands, no part is hit by an attack');
         ok(me.shield === (thr > L.snap.shield[i] ? 0 : L.snap.shield[i] - thr), 'the shield takes the hit, and nothing carries over', L.snap.shield[i] + ' - ' + thr + ' gave ' + me.shield);
       } else {
         const taken = hpAfter.reduce((t, h, x) => t + (L.snap.hp[i][x] - h), 0);
@@ -202,14 +208,16 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
 // the rules by hand: four small cases with known answers
 (function () {
   const S = B.newBattle(Object.assign({}, D, { spies: 7, guard: 'blind', shieldRebuild: 'reborn' }), STD, STD, 7);
-  ok(B.shipAP(S.P[0]) === 55 && S.P[0].parts.reduce((t, q) => t + q.hp, 0) === 100, 'a Standard ship has 100 HP and 55 AP');
+  ok(B.shipAP(S.P[0]) === 30 && S.P[0].parts.reduce((t, q) => t + q.hp, 0) === 100, 'a Standard ship has 100 HP and 30 AP (Marc, 5 December: AP in fives; it was 55)');
   function force(i, id) { const p = S.P[i]; let h = p.hand.indexOf(id); if (h < 0) { const d = p.deck.indexOf(id); p.deck.splice(d, 1); p.deck.push(p.hand[0]); p.hand[0] = id; h = 0; } return h; }
   function round(c0, c1, ch) { B.startRound(S, force(0, c0), force(1, c1)); B.doSwap(S, 0); B.doSwap(S, 1); B.steps(S).forEach(st => { const req = B.need(S, st); B.run(S, st, req ? (ch && ch[st.k + (st.a === undefined ? st.d : st.a)]) || B.cpuChoose(S, req) : null); }); return S.log[S.log.length - 1]; }
   let L = round('A06', 'D02');   // +10 against block 10
-  ok(L.atk[0] === 65 && L.through[1] === 55 && S.P[1].shield === 45, 'Tens Torpedo against Ten-Tile Wall: 65, less 10, leaves the shield at 45', JSON.stringify([L.atk, L.through, S.P[1].shield]));
-  ok(L.atk[1] === 55 && S.P[0].shield === 45, 'a plain attack of 55 leaves a shield of 45');
-  L = round('A01', 'A01');       // 60 each against shields of 45: both break, nothing carries over
-  ok(S.P[0].shield === 0 && S.P[1].shield === 0 && S.P[0].parts.every(q => q.hp === q.max), 'an attack bigger than the shield breaks it and is soaked up whole');
+  ok(L.atk[0] === 40 && L.through[1] === 30 && S.P[1].shield === 70, 'Tens Torpedo against Ten-Tile Wall: 40, less 10, leaves the shield at 70', JSON.stringify([L.atk, L.through, S.P[1].shield]));
+  ok(L.atk[1] === 30 && S.P[0].shield === 70, 'a plain attack of 30 leaves a shield of 70');
+  L = round('A01', 'A01');       // 35 each against shields of 70: 35 left
+  ok(S.P[0].shield === 35 && S.P[1].shield === 35, 'Spark Shot each: 35 against 70 leaves 35', JSON.stringify([S.P[0].shield, S.P[1].shield]));
+  L = round('A06', 'A06');       // 40 each against shields of 35: both break, nothing carries over (the starting shield)
+  ok(S.P[0].shield === 0 && S.P[1].shield === 0 && S.P[0].parts.every(q => q.hp === q.max), 'an attack bigger than the starting shield breaks it and is soaked up whole');
   L = round('R05', 'S02', { spy1: [3] });   // shield card on a broken shield; Spy of 4 on Weapons
   ok(S.P[0].shield === 0, 'with "Shield Reborn only", a plain shield card does not rebuild a broken shield');
   ok(S.P[0].parts[3].hp === 6 - Math.min(6, 0) || S.P[0].parts[3].hp <= 6, 'a Spy hits the part its owner chooses');
@@ -232,25 +240,25 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
   // Marc, 22 November (evening): a lower shield card still stops the ship's regular AP; only the part a higher card adds gets past it
   // "unless the gold card is multiplying the normal AP attack": then the whole attack is the card's, and a lower card stops none of it
   let L = duel('A12', 'D02'); ok(L.atk[0] === 100 && L.special[0] === 100 && L.block[1] === 0 && L.capped[1] && L.through[1] === 100, 'Ten-Tile Wall (common) against Hundred Cannon (epic, works on the AP itself): it stops none of the 100', JSON.stringify([L.atk, L.block, L.through]));
-  L = duel('A11', 'D06'); ok(L.atk[0] === 110 && L.block[1] === 0 && L.through[1] === 110, 'Meteor Net (rare) against Doubling Drive (epic, doubles the AP): it stops none of the 110');
-  L = duel('A08', 'D02'); ok(L.block[1] === 10 && L.through[1] === 65, 'Ten-Tile Wall (common) against Twin Tens (rare): it still blocks 10');
-  L = duel('A08', 'D06'); ok(L.block[1] === 20 && L.through[1] === 55, 'a rare block card blocks a rare attack card');
-  L = duel('A01', 'D06'); ok(L.block[1] === 20 && L.through[1] === 40, 'a rare block card blocks a common attack card');
-  L = duel('A01', 'D02'); ok(L.block[1] === 10 && L.through[1] === 50, 'a common block card blocks a common attack card');
-  L = duel('R01', 'D02'); ok(L.block[1] === 10 && L.through[1] === 45, 'any block card blocks a plain attack, when no attack card is played');
+  L = duel('A11', 'D06'); ok(L.atk[0] === 60 && L.block[1] === 0 && L.through[1] === 60, 'Meteor Net (rare) against Doubling Drive (epic, doubles the AP): it stops none of the 60');
+  L = duel('A08', 'D02'); ok(L.block[1] === 10 && L.through[1] === 40, 'Ten-Tile Wall (common) against Twin Tens (rare): it still blocks 10');
+  L = duel('A08', 'D06'); ok(L.block[1] === 20 && L.through[1] === 30, 'a rare block card blocks a rare attack card');
+  L = duel('A01', 'D06'); ok(L.block[1] === 20 && L.through[1] === 15, 'a rare block card blocks a common attack card');
+  L = duel('A01', 'D02'); ok(L.block[1] === 10 && L.through[1] === 25, 'a common block card blocks a common attack card');
+  L = duel('R01', 'D02'); ok(L.block[1] === 10 && L.through[1] === 20, 'any block card blocks a plain attack, when no attack card is played');
   L = duel('A12', 'D09'); ok(L.atk[0] === 100 && L.through[1] === 0, 'the epic block card blocks an epic attack card whole');
-  L = duel('A12', 'A10'); ok(L.block[1] === 0 && L.atk[1] === 65, 'Hit and Hide (rare) against Hundred Cannon (epic): its block stops nothing, and it still adds 10 to its own attack');
-  L = duel('A08', 'A10'); ok(L.block[1] === 10 && L.through[1] === 65, 'Hit and Hide (rare) against Twin Tens (rare): blocks its 10');
+  L = duel('A12', 'A10'); ok(L.block[1] === 0 && L.atk[1] === 40, 'Hit and Hide (rare) against Hundred Cannon (epic): its block stops nothing, and it still adds 10 to its own attack');
+  L = duel('A08', 'A10'); ok(L.block[1] === 10 && L.through[1] === 40, 'Hit and Hide (rare) against Twin Tens (rare): blocks its 10');
   // dodge cards (Marc, 22 and 23 November): Wormhole Zip (common) and Triple Illusion (rare)
-  L = duel('A01', 'D11'); ok(L.through[1] === 0 && L.atk[1] === 55 && L.through[0] === 55 && L.away[1], 'Wormhole Zip (common) against Spark Shot (common): the whole attack misses, and the ship that dodged still fires its 55', JSON.stringify([L.through, L.atk]));
-  L = duel('R01', 'D11'); ok(L.through[1] === 0 && L.atk[1] === 55, 'Wormhole Zip against a plain attack: it misses, and the dodger fires');
-  L = duel('A08', 'D11'); ok(L.block[1] === 55 && L.through[1] === 20 && L.atk[1] === 55, 'Wormhole Zip (common) against Twin Tens (rare, 55 + 20): the ship\'s 55 misses, the card\'s 20 still hits', JSON.stringify([L.block, L.through]));
+  L = duel('A01', 'D11'); ok(L.through[1] === 0 && L.atk[1] === 30 && L.through[0] === 30 && L.away[1], 'Wormhole Zip (common) against Spark Shot (common): the whole attack misses, and the ship that dodged still fires its 30', JSON.stringify([L.through, L.atk]));
+  L = duel('R01', 'D11'); ok(L.through[1] === 0 && L.atk[1] === 30, 'Wormhole Zip against a plain attack: it misses, and the dodger fires');
+  L = duel('A08', 'D11'); ok(L.block[1] === 30 && L.through[1] === 20 && L.atk[1] === 30, 'Wormhole Zip (common) against Twin Tens (rare, 30 + 20): the ship\'s 30 misses, the card\'s 20 still hits', JSON.stringify([L.block, L.through]));
   L = duel('A08', 'D12'); ok(L.through[1] === 0, 'Triple Illusion (rare) against Twin Tens (rare): the whole attack misses');
-  L = duel('A11', 'D12'); ok(L.through[1] === 110 && L.block[1] === 0, 'Triple Illusion (rare) against Doubling Drive (epic, doubles the AP): the whole 110 still hits');
-  L = duel('A01', 'D11', S => { S.P[1].parts[2].hp = 0; }); ok(L.through[1] === 60 && L.atk[1] > 0 && !L.away[1], 'with its Shield Generator lost, a ship cannot dodge: it is hit, and it fires as usual', JSON.stringify([L.through, L.atk]));
+  L = duel('A11', 'D12'); ok(L.through[1] === 60 && L.block[1] === 0, 'Triple Illusion (rare) against Doubling Drive (epic, doubles the AP): the whole 60 still hits');
+  L = duel('A01', 'D11', S => { S.P[1].parts[2].hp = 0; }); ok(L.through[1] === 35 && L.atk[1] > 0 && !L.away[1], 'with its Shield Generator lost, a ship cannot dodge: it is hit, and it fires as usual', JSON.stringify([L.through, L.atk]));
   // the old rule, kept on the switch
   L = duel('A12', 'D02', null, { shieldKind: false }); ok(L.block[1] === 0 && L.through[1] === 100, 'with the old rule switched on: a common block card does not block an epic attack card at all');
-  L = duel('A08', 'D02', null, { shieldKind: false }); ok(L.block[1] === 0 && L.through[1] === 75, 'with the old rule switched on: a common block card does not block a rare attack card at all');
+  L = duel('A08', 'D02', null, { shieldKind: false }); ok(L.block[1] === 0 && L.through[1] === 50, 'with the old rule switched on: a common block card does not block a rare attack card at all');
 })();
 // Marc's idea of 22 November, by hand: a shield card on a broken shield
 (function () {
@@ -264,23 +272,23 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
   const lostHP = S => S.P[0].parts.reduce((s, q) => s + (q.max - q.hp), 0);
   let S = one({ shieldRebuild: 'reborn' }, 'R05', 'A01'); ok(!whole(S) && S.P[0].shield === 0, 'with "Shield Reborn only": Shield Spark on a broken shield does nothing, and the hit lands on the parts');
   ok(B.defaults().shieldRebuild === 'blocks', 'the page starts on Marc\'s rule: any shield card puts a broken shield back up');
-  S = one({}, 'D10', 'A01'); ok(whole(S) && S.log[0].raised[0] === 16 && S.P[0].shield === 0, 'the page as it starts: Card Wall with four other cards puts up a shield of 16, and the whole hit goes into it', JSON.stringify([S.log[0].raised, S.P[0].shield]));
-  S = one({}, 'R15', 'A01'); ok(whole(S) && S.log[0].snap.shield[0] === 100 && S.P[0].shield === 40, 'Shield Reborn on a broken shield puts it back to full, 100; a hit of 60 then leaves 40', JSON.stringify([S.log[0].snap.shield, S.P[0].shield]));
+  S = one({}, 'D10', 'A01'); ok(S.log[0].raised[0] === 16 && S.P[0].shield === 0 && lostHP(S) === 19, 'Card Wall with four other cards puts up a shield of 16; under rule (c) it stops 16 of the 35, and 19 goes through', JSON.stringify([S.log[0].raised, S.P[0].shield, lostHP(S)]));
+  S = one({}, 'R15', 'A01'); ok(whole(S) && S.log[0].snap.shield[0] === 100 && S.P[0].shield === 65, 'Shield Reborn on a broken shield puts it back to full, 100 (the starting kind: it takes the whole hit); a hit of 35 then leaves 65', JSON.stringify([S.log[0].snap.shield, S.P[0].shield]));
   S = one({ shieldRebuild: 'reborn' }, 'R15', 'A01'); ok(S.log[0].snap.shield[0] === 100, 'Shield Reborn goes back to full under every choice of the switch');
   (function () { const T = B.newBattle(Object.assign({}, D, { guard: 'blind' }), STD, STD, 78); T.P[0].shield = 35; const p = T.P[0]; let x = p.hand.indexOf('R15'); if (x < 0) { const d = p.deck.indexOf('R15'); p.deck.splice(d, 1); p.deck.push(p.hand[0]); p.hand[0] = 'R15'; x = 0; } let y = T.P[1].hand.indexOf('R01'); if (y < 0) { const d = T.P[1].deck.indexOf('R01'); T.P[1].deck.splice(d, 1); T.P[1].deck.push(T.P[1].hand[0]); T.P[1].hand[0] = 'R01'; y = 0; } B.startRound(T, x, y); B.steps(T).forEach(st => { const req = B.need(T, st); B.run(T, st, req ? B.cpuChoose(T, req) : null); }); ok(T.log[0].snap.shield[0] === 100, 'Shield Reborn on a shield of 35 puts it to 100, not 135 and not 85', String(T.log[0].snap.shield[0])); })();
-  S = one({}, 'R06', 'A01'); ok(whole(S) && S.log[0].snap.shield[0] === 12 && S.P[0].shield === 0, 'the page as it starts: Nano Shield with four other cards puts up a shield of 12, and the whole hit goes into it', JSON.stringify([S.log[0].snap.shield, S.P[0].shield]));
-  S = one({ shieldRebuild: 'any' }, 'R05', 'A01'); ok(whole(S) && S.P[0].shield === 0 && S.log[0].snap.shield[0] === 10, 'with "only a card that adds to the Main Shield": Shield Spark puts up a shield of 10, it soaks the whole hit of 60, and breaks', JSON.stringify([S.P[0].shield, S.log[0].snap.shield]));
+  S = one({}, 'R06', 'A01'); ok(S.log[0].snap.shield[0] === 12 && S.P[0].shield === 0 && lostHP(S) === 23, 'Nano Shield with four other cards puts up a shield of 12; it stops 12 of the 35, and 23 goes through', JSON.stringify([S.log[0].snap.shield, S.P[0].shield, lostHP(S)]));
+  S = one({ shieldRebuild: 'any' }, 'R05', 'A01'); ok(S.P[0].shield === 0 && S.log[0].snap.shield[0] === 10 && lostHP(S) === 25, 'with "only a card that adds to the Main Shield": Shield Spark puts up a shield of 10; it stops 10 of the 35, and 25 goes through', JSON.stringify([S.log[0].snap.shield, S.P[0].shield, lostHP(S)]));
   S = one({ shieldRebuild: 'any' }, 'D01', 'A01'); ok(!whole(S) && S.log[0].block[0] === 8 && S.log[0].raised[0] === 0, 'with "only a card that adds to the Main Shield": a block card still only blocks');
-  S = one({ shieldRebuild: 'blocks' }, 'D01', 'A01'); ok(whole(S) && S.P[0].shield === 0 && S.log[0].raised[0] === 8 && S.log[0].block[0] === 0 && S.log[0].through[0] === 60, 'Marc\'s rule: Dust Screen puts up a shield of 8, it soaks the whole hit of 60, and breaks', JSON.stringify([S.P[0].shield, S.log[0].raised, S.log[0].through]));
-  S = one({ shieldRebuild: 'blocks', shieldKind: false }, 'D01', 'A08'); ok(!whole(S) && S.log[0].raised[0] === 0 && lostHP(S) === 75, 'with the kind-of-shield switch off: a common block card does nothing against a rare attack card, and all 75 lands');
+  S = one({ shieldRebuild: 'blocks' }, 'D01', 'A01'); ok(S.P[0].shield === 0 && S.log[0].raised[0] === 8 && S.log[0].block[0] === 0 && S.log[0].through[0] === 35 && lostHP(S) === 27, 'Marc\'s rule, with rule (c) (5 December): Dust Screen puts up a shield of 8; it stops 8 of the 35 and breaks; 27 goes through', JSON.stringify([S.log[0].raised, S.log[0].through, S.P[0].shield, lostHP(S)]));
+  S = one({ shieldRebuild: 'blocks', shieldKind: false }, 'D01', 'A08'); ok(!whole(S) && S.log[0].raised[0] === 0 && lostHP(S) === 50, 'with the kind-of-shield switch off: a common block card does nothing against a rare attack card, and all 50 lands');
   // Marc's example: a common shield of 8, a rare card that adds 20: the ship's 55 goes into the shield, the 20 goes through
-  S = one({}, 'D01', 'A08'); ok(S.log[0].raised[0] === 8 && S.log[0].snap.skind[0] === 0 && S.log[0].pierce[0] === 20 && S.P[0].shield === 0 && lostHP(S) === 20, 'Dust Screen (common) against Twin Tens (rare, +20): the shield of 8 soaks the ship\'s 55, and exactly 20 goes through to the parts', JSON.stringify([S.log[0].raised, S.log[0].pierce, S.P[0].shield, lostHP(S)]));
-  S = one({}, 'D01', 'A01'); ok(S.log[0].pierce[0] === 0 && lostHP(S) === 0, 'Dust Screen (common) against Spark Shot (common): stopped whole');
-  S = one({}, 'D06', 'A08'); ok(S.log[0].snap.skind[0] === 1 && S.log[0].pierce[0] === 0 && lostHP(S) === 0, 'Meteor Net (rare) against Twin Tens (rare): stopped whole');
-  S = one({}, 'D06', 'A11'); ok(S.log[0].pierce[0] === 110 && S.P[0].shield === 20 && lostHP(S) > 0, 'a rare shield of 20 against Doubling Drive (epic, doubles the AP): the whole 110 goes through, and the shield is not touched', JSON.stringify([S.log[0].pierce, S.P[0].shield, lostHP(S)]));
+  S = one({}, 'D01', 'A08'); ok(S.log[0].raised[0] === 8 && S.log[0].snap.skind[0] === 0 && S.log[0].pierce[0] === 20 && S.P[0].shield === 0 && lostHP(S) === 42, 'Dust Screen (common) against Twin Tens (rare, +20): the card\'s 20 goes through; the shield of 8 stops 8 of the ship\'s 30, and the other 22 goes through too (rule (c)): 42 in all', JSON.stringify([S.log[0].pierce, S.P[0].shield, lostHP(S)]));
+  S = one({}, 'D01', 'A01'); ok(S.log[0].pierce[0] === 0 && lostHP(S) === 27, 'Dust Screen (common) against Spark Shot (common): the shield of 8 stops 8 of the 35; 27 goes through', String(lostHP(S)));
+  S = one({}, 'D06', 'A08'); ok(S.log[0].snap.skind[0] === 1 && S.log[0].pierce[0] === 0 && lostHP(S) === 30, 'Meteor Net (rare) against Twin Tens (rare): nothing pierces; the shield of 20 stops 20 of the 50, and 30 goes through', String(lostHP(S)));
+  S = one({}, 'D06', 'A11'); ok(S.log[0].pierce[0] === 60 && S.P[0].shield === 20 && lostHP(S) > 0, 'a rare shield of 20 against Doubling Drive (epic, doubles the AP): the whole 60 goes through, and the shield is not touched', JSON.stringify([S.log[0].pierce, S.P[0].shield]));
   S = one({}, 'R15', 'A12'); ok(S.log[0].snap.skind[0] === 2 && S.log[0].pierce[0] === 0 && lostHP(S) === 0, 'Shield Reborn makes an epic shield: nothing goes through it, not even Hundred Cannon');
   S = one({}, 'R05', 'A12'); ok(S.log[0].snap.skind[0] === 0 && S.log[0].pierce[0] === 100 && S.P[0].shield === 10 && lostHP(S) > 0, 'a common shield of 10 against Hundred Cannon (epic, works on the AP itself): the whole 100 goes through', JSON.stringify([S.log[0].pierce, S.P[0].shield]));
-  (function () { const T = B.newBattle(Object.assign({}, D, { guard: 'blind' }), STD, STD, 79); const pick = ['R01', 'A11'].map((id, i) => { const p = T.P[i]; let x = p.hand.indexOf(id); if (x < 0) { const dd = p.deck.indexOf(id); p.deck.splice(dd, 1); p.deck.push(p.hand[0]); p.hand[0] = id; x = 0; } return x; }); B.startRound(T, pick[0], pick[1]); B.steps(T).forEach(st => { const req = B.need(T, st); B.run(T, st, req ? B.cpuChoose(T, req) : null); }); ok(T.log[0].pierce[0] === 0 && T.P[0].shield === 0 && T.P[0].parts.every(q => q.hp === q.max), 'the shield a battle starts with has no kind: Doubling Drive (110) breaks it and is soaked up whole', JSON.stringify([T.log[0].pierce, T.P[0].shield])); })();
+  (function () { const T = B.newBattle(Object.assign({}, D, { guard: 'blind' }), STD, STD, 79); T.P[0].shield = 50; const pick = ['R01', 'A11'].map((id, i) => { const p = T.P[i]; let x = p.hand.indexOf(id); if (x < 0) { const dd = p.deck.indexOf(id); p.deck.splice(dd, 1); p.deck.push(p.hand[0]); p.hand[0] = id; x = 0; } return x; }); B.startRound(T, pick[0], pick[1]); B.steps(T).forEach(st => { const req = B.need(T, st); B.run(T, st, req ? B.cpuChoose(T, req) : null); }); ok(T.log[0].pierce[0] === 0 && T.P[0].shield === 0 && T.P[0].parts.every(q => q.hp === q.max), 'the shield a battle starts with has no kind: Doubling Drive (60) breaks a starting shield of 50 and is soaked up whole', JSON.stringify([T.log[0].pierce, T.P[0].shield])); })();
   S = one({ shieldRebuild: 'blocks' }, 'D09', 'A01'); ok(whole(S) && S.log[0].raised[0] === 0 && S.log[0].through[0] === 0, 'Vanishing Act still blocks everything and puts up no shield');
 })();
 // Marc's ruling of 22 November: attacks land in turn order; a ship that loses its last part does not strike back
@@ -304,8 +312,8 @@ ok(JSON.stringify(a.log) === JSON.stringify(b.log), 'the same seed gives the sam
   S = last({ guard: 'blind', bothFall: 'turn' }, 0, null, 'A01', 'A01');
   ok(S.over && S.over.winner === -1, 'with both cards put down together there is no leader, so both attacks land together', JSON.stringify(S.over));
   // the first hit takes the other ship's Weapons but not its last part: it had already fired, so its attack still lands
-  S = last({ bothFall: 'turn' }, 0, T => { T.P[0].shield = 100; T.P[1].parts[0].hp = 20; }, 'A01', 'A01', { land1: [0, 0, 0, 25, 0] });
-  ok(!S.over && S.P[1].parts[3].hp === 0 && S.P[1].parts[0].hp === 20 && S.P[0].shield === 100 - S.log[0].atk[1] && S.log[0].atk[1] === 30 && !S.log[0].noStrike[0], 'a ship that loses its Weapons, but not its last part, to the first hit still strikes back that round', JSON.stringify([S.over, hp(S, 1), S.P[0].shield, S.log[0].atk]));
+  S = last({ bothFall: 'turn' }, 0, T => { T.P[0].shield = 100; T.P[1].parts[0].hp = 20; }, 'A01', 'A01', { land1: [0, 0, 0, 15, 0] });      /* [5 December] the attack is 15 now (Weapons 10 + 5) */
+  ok(!S.over && S.P[1].parts[3].hp === 0 && S.P[1].parts[0].hp === 20 && S.P[0].shield === 100 - S.log[0].atk[1] && S.log[0].atk[1] === 20 && !S.log[0].noStrike[0], 'a ship that loses its Weapons, but not its last part, to the first hit still strikes back that round', JSON.stringify([S.over, hp(S, 1), S.P[0].shield, S.log[0].atk]));
   // two Spies: the leader's acts first
   S = last({ bothFall: 'turn' }, 1, null, 'spy', 'spy');
   ok(S.over && S.over.winner === 1 && hp(S, 1) === '0,0,0,1,0' && /Your ship is beaten\. Its Spy does nothing/.test(S.said.join(' ')), 'two Spies and one part each: the Spy of the player who went first acts first, and the other Spy does nothing', JSON.stringify([S.over, hp(S, 0), hp(S, 1), S.said]));

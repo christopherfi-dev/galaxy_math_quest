@@ -70,7 +70,7 @@ const station = cards => ({ done: Object.fromEntries(TASKS.map(t => [t, true])),
     // ---- 2. the two kinds
     await tapMate(A, 'Cadet Orbit');
     const d1 = await desk(A);
-    want('a classmate tapped: "Practice battle" and "Friendly battle", each with one plain sentence', /Invite Cadet Orbit \(Swift Comet\) to a battle\. Which kind\? Practice battle You both fly the practice deck: the same 20 cards and five Standard parts\. Friendly battle You each fly your own ship, with your own cards and upgrades\. Nothing is won or lost\./.test(d1), d1);
+    want('a classmate tapped: "Practice battle" and "Friendly battle", each with one plain sentence', /Invite Cadet Orbit \(Swift Comet\) to a battle\. Which kind\? Practice battle You both fly the practice deck and the practice ship: the same 20 cards and the same five parts\. Friendly battle You each fly your own ship, with your own cards and upgrades\. Nothing is won or lost\./.test(d1), d1);
     want('the desk holds the words and buttons; the classmates stay in the picture', !(await A.p.evaluate(() => !!document.querySelector('#toy [data-mate]'))) && await A.p.evaluate(() => !!document.querySelector('#stageview [data-mate]')));
     await shot(A, '1_kinds_1180x745'); want('no sideways scroll at 1180 x 745', await fits(A));
     await tapMate(A, 'Cadet Lyra');
@@ -117,18 +117,20 @@ const station = cards => ({ done: Object.fromEntries(TASKS.map(t => [t, true])),
     await L.p.click('#liveyes');
     for (const me of [A, L]) await me.p.waitForFunction(() => GMQBattleOwn.isOpen(), null, { timeout: 15000 }).catch(() => {});
     await A.fr.locator('#ownsetup.open').waitFor({ timeout: 10000 }).catch(() => {}); await L.fr.locator('#ownsetup.open').waitFor({ timeout: 10000 }).catch(() => {});
+    // the practice ship's words follow the one setting B.PRACTICE_AP (5 each = 25, or 'standard' = the Standard parts' own 30)
+    const PAP = await A.inner(() => GMQB.B.PRACTICE_AP).catch(() => 5), PW = PAP === 'standard' ? 'the practice ship: the five Standard parts' : 'the practice ship: the five Standard parts, with ' + PAP + ' AP each';
     const sA = await A.fr.locator('#ostory').textContent().catch(() => ''), sL = await L.fr.locator('#ostory').textContent().catch(() => '');
-    want('Nova\'s first screen: "You fly your own ship ... Cadet Lyra flies the station\'s practice ship"', /You fly your own ship, with your own cards and your own upgrades\. Cadet Lyra flies the station’s practice ship: five Standard parts and the practice deck\./.test(sA), sA);
-    want('Lyra\'s first screen: "Cadet Nova flies their own ship. You fly the station\'s practice ship"', /Cadet Nova flies their own ship\. You fly the station’s practice ship: five Standard parts and the practice deck\./.test(sL), sL);
+    want('Nova\'s first screen: "You fly your own ship ... Cadet Lyra flies the station\'s practice ship"', sA.indexOf('You fly your own ship, with your own cards and your own upgrades. Cadet Lyra flies ' + PW + ', and the practice deck.') >= 0, sA);
+    want('Lyra\'s first screen: "Cadet Nova flies their own ship. You fly the station\'s practice ship"', sL.indexOf('Cadet Nova flies their own ship. You fly ' + PW + ', and the practice deck.') >= 0, sL);
     const hL = await L.fr.locator('#oshiph').textContent().catch(() => ''), dL = await L.fr.locator('#odeck').textContent().catch(() => ''), eA = await A.fr.locator('#oenemy').textContent().catch(() => '');
-    want('Lyra flies five Standard parts and the practice deck (20 cards)', /practice ship, five Standard parts/.test(hL) && /^Your deck: the practice deck, the same 20 cards for everyone/.test(dL), hL + ' | ' + dL);
-    want('Nova is told Lyra flies the practice ship', /Cadet Lyra flies the station’s practice ship/.test(eA), eA);
+    want('Lyra flies five Standard parts and the practice deck (20 cards)', hL === 'Your ship, ' + PW && /^Your deck: the practice deck, the same 20 cards for everyone/.test(dL), hL + ' | ' + dL);
+    want('Nova is told Lyra flies the practice ship', eA.indexOf('Cadet Lyra flies ' + PW + ', and the practice deck') === 0, eA);
     await shot(A, '6_mixed_first_1180x745'); await shot(L, '7_mixed_first_390x844'); want('no sideways scroll on the phone, first screen', await fits(L));
-    for (let t = 0; t < 4000; t++) { const a = await child(A), b = await child(L); if (a === 'over' && b === 'over') break; await sleep(40); }
+    for (let t = 0; t < 8000; t++) { const a = await child(A), b = await child(L); if (a === 'over' && b === 'over') break; await sleep(40); }
     const ships = await Promise.all([A, L].map(me => me.inner(() => JSON.stringify(GMQB.U.S.start.kinds)).catch(() => '')));
     want('both iPads built the same battle (start, by seat)', ships[0] && ships[0] === ships[1], ships.join(' / '));
     const st = ships[0] ? JSON.parse(ships[0]) : [[], []];
-    want('seat 1 (Lyra) flies five Standard parts; seat 0 (Nova) her own part card (Striker Weapons)', st[1].every(k => k === 'standard') && st[0][3] === 'striker', ships[0]);
+    want('seat 1 (Lyra) flies five Standard parts; seat 0 (Nova) her own part card (Striker Weapons)', st[1].length === 5 && st[1].every(k => k && k.kind === 'standard' && k.tier === 'practice' && (PAP === 'standard' || k.ap === PAP)) && st[0][3] === 'striker', ships[0]);
     await sleep(1500);
     for (const me of [A, L]) { await me.fr.locator('#goback, #ownback, button:has-text("Back to the Launch Bay")').first().click({ timeout: 5000 }).catch(() => {}); }
     for (const me of [A, L]) await me.p.waitForFunction(() => !GMQBattleOwn.isOpen(), null, { timeout: 8000 }).catch(() => {});

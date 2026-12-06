@@ -165,10 +165,10 @@ for part, v in by.items():
 want('parts that break the kind rule', out, [])
 def ship(kind): return (sum(by[p][kind]['hp'] for p in by), sum(by[p][kind]['ap'] for p in by))
 want('a ship of five Standard parts (HP, AP)', ship('standard'), (D['standard_ship']['hp'], D['standard_ship']['ap']))
-want('... and the rules sheet says', ship('standard'), (100, 55))
-want('five Guardian parts', ship('guardian'), (125, 30))
-want('five Striker parts', ship('striker'), (75, 80))
-want('five Lucky Draw parts', ship('lucky'), (125, 80))
+want('... and Marc\'s 5 December numbers (AP in fives, about half of the rules sheet\'s 55)', ship('standard'), (100, 30))
+want('five Guardian parts', ship('guardian'), (125, 5))
+want('five Striker parts', ship('striker'), (75, 55))
+want('five Lucky Draw parts', ship('lucky'), (125, 55))
 # the words on each part, against its numbers
 out = []
 for part, v in by.items():
@@ -189,9 +189,9 @@ CHAT = {'Standard Reactor': (20, 5), 'Neutron Reactor': (25, 0), 'Quantum Reacto
         'Standard Arsenal': (10, 20), 'Proton Launcher': (15, 15), 'Pulsar Phaser': (5, 25), 'Supernova Arsenal': (15, 30), 'Standard Battery': (25, 15), 'Proton Generator': (30, 10),
         'Quantum Dynamo': (20, 20), 'Galaxy Battery': (35, 20)}
 want('all 20 part names are Marc\'s', sorted(p['name'] for p in parts), sorted(CHAT))
-same = [p['name'] for p in parts if p['kind'] != 'lucky' and CHAT[p['name']] == (p['hp'], p['ap'])]
-want('Standard, Guardian and Striker numbers equal to the chat table (of 15)', len(same), 13)
-print('     the two that differ:', [(p['name'], (p['hp'], p['ap']), CHAT[p['name']]) for p in parts if p['kind'] != 'lucky' and p['name'] not in same])
+same = [p['name'] for p in parts if p['kind'] != 'lucky' and CHAT[p['name']][0] == p['hp']]      # [5 December] AP is Marc's new scale (in fives, about half); HP is still the chat table's
+want('Standard, Guardian and Striker HP equal to the chat table (of 15)', len(same), 13)
+print('     the two whose HP differs:', [(p['name'], (p['hp'], p['ap']), CHAT[p['name']]) for p in parts if p['kind'] != 'lucky' and p['name'] not in same])
 print('     Lucky Draw, new against chat table:', [(p['name'], (p['hp'], p['ap']), CHAT[p['name']]) for p in parts if p['kind'] == 'lucky'])
 want('every Level 2 upgrade is HP +4, AP +3', all(u['ops'] == [{'op': 'upgrade', 'hp': 4, 'ap': 3}] for u in ups) and sorted(u['part'] for u in ups) == sorted(by), True)
 

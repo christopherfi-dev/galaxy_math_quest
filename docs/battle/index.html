@@ -204,7 +204,7 @@ button{font-family:inherit}
   <h2>How to play</h2>
   <h3>The cards</h3>
   <div class="keyrow" id="keyrow"></div>
-  <p>The <b>rim</b> of a card is its kind: <b style="color:#7ed957">green is common</b>, <b style="color:#b388ff">purple is rare</b>, <b style="color:#ffd23f">gold is epic</b>. A shield card of a lower kind still stops the other ship's own attack. It cannot stop the part that a higher attack card adds.</p>
+  <p>The <b>rim</b> of a card is its kind: <b style="color:#7ed957">green is common</b>, <b style="color:#b388ff">purple is rare</b>, <b style="color:#ffd23f">gold is epic</b>. A shield card of a lower kind still stops the other ship's own attack, up to its number. It cannot stop the part that a higher attack card adds.</p>
   <h3>A round</h3>
   <ol>
     <li>You hold 5 cards. When you play one, you draw the next card from your deck, and the card you played goes to the bottom of your deck. Nobody chooses the order.</li>
@@ -213,10 +213,10 @@ button{font-family:inherit}
     <li>Hearts repair.</li>
     <li>Both ships attack. Your attack is the AP of all your working parts, plus your card. The page adds it up.</li>
     <li id="hturn">Both attacks land together.</li>
-    <li>An attack hits the Main Shield first. If the attack is bigger than the shield, the shield breaks and soaks up all of it.</li>
-    <li><b>A shield that a card puts up has the colour of that card:</b> green, purple or gold. It always stops the other ship's own attack. But if the other player's attack card is of a higher kind, the part that card adds goes through to your parts. If that higher card doubles the attack, or rounds it up, the whole attack goes through. A block card works the same way: it takes its number off the ship's own attack, whatever card the other player used. The shield you start with stops everything.</li>
+    <li>An attack hits the Main Shield first. The shield you start with: if the attack is bigger than the shield, the shield breaks and soaks up all of it.</li>
+    <li><b>A shield that a card puts up has the colour of that card:</b> green, purple or gold. It stops the other ship's own attack, up to its own number. But if the other player's attack card is of a higher kind, the part that card adds goes through to your parts. If that higher card doubles the attack, or rounds it up, the whole attack goes through. A block card works the same way: it takes its number off the ship's own attack, whatever card the other player used. The shield you start with stops everything.</li>
     <li><b>Dodge cards</b> make the other ship's attack miss you. You still fire. Against Wormhole Zip and Triple Illusion, a higher attack card can still hit with the part it adds. Nothing gets past Vanishing Act, except a Spy.</li>
-    <li><b>A broken shield can come back.</b> Play a shield card: a new shield goes up, as strong as the number on the card. Even a small one soaks up one whole attack. In your hand, such a card is marked "shield back".</li>
+    <li><b>A broken shield can come back.</b> Play a shield card: a new shield goes up, as strong as the number on the card. It stops only its own number: if the attack is bigger, the rest goes through to your parts. In your hand, such a card is marked "shield back".</li>
     <li>With no shield, <b>you choose which of your parts take the hit</b>. The view moves in on your ship. The hit comes as blocks of ten, five and one. Tap a part to send it the lit block: its HP goes down as you tap. Tap another block to light it. "Break a block" makes the lit block into smaller ones. If a tap would destroy a part, the page asks first: tap again to give that part up.</li>
   </ol>
   <h3>A lost part</h3>
@@ -233,14 +233,14 @@ button{font-family:inherit}
 
 <script id="carddata" type="application/json">
 {
- "version": "catalogue v1.1, 2026-11-29",
- "about": ["The GMQ card catalogue. One list for the battle, the card pop-up, the card book and the game. The battle thread owns it.", "Edit this file, then run: python3 checks/battle_cards_sync.py (it copies the list into docs/battle/index.html and docs/battle/cards.html and their prototypes), then python3 checks/battle_cards_set_check.py.", "Every card is a Proposal for Marc. The rules are his.", "v1.1 (29 November): the practice deck (practice_deck) and the lasting upgrades' words. A live battle checks that both iPads hold the same version, so it changes whenever the list changes."],
+ "version": "catalogue v1.3, 2026-12-05",
+ "about": ["The GMQ card catalogue. One list for the battle, the card pop-up, the card book and the game. The battle thread owns it.", "Edit this file, then run: python3 checks/battle_cards_sync.py (it copies the list into docs/battle/index.html and docs/battle/cards.html and their prototypes), then python3 checks/battle_cards_set_check.py.", "Every card is a Proposal for Marc. The rules are his.", "v1.1 (29 November): the practice deck (practice_deck) and the lasting upgrades' words. A live battle checks that both iPads hold the same version, so it changes whenever the list changes.", "5 December (Marc chose it, through the main thread): every part's AP is in fives and about half of before. Standard 5, 5, 5, 10, 5 = 30 (it was 5, 10, 5, 20, 15 = 55). The part cards keep their kind's rule (Guardian 5 less AP, Striker and Lucky Draw 5 more), never below 0. HP unchanged. The practice ship has 5 AP in every part (25)."],
  "fields": {"id": "never changes once a card exists. Saved games and Marc's picks use it.", "group": "battle card, ship part, upgrade, or idea (an idea waits for a rule from Marc and is not in any deck).", "name": "the name on the card", "rarity": "common, rare or epic. Ship parts and upgrades have none yet (Marc's decision).", "type": "attack, defence, repair, spy, guard or upgrade: the big symbol on the card. sym \"dodge\" changes the symbol to the dodge picture.", "kind": "ship parts only: standard, guardian, striker or lucky (the border colour).", "badge": "the one big number in the white circle", "text": "the words on the card", "ops": "what the card does, for the battle engine. Each op names its numbers (n, parts, hp, ap).", "hp": "ship parts: HP", "ap": "ship parts: AP", "needs": "only on a card with two effects: the two parts it needs", "maths": "what the child works out", "from": "where the card came from", "pic": "the picture key, one for each card", "picture": "what the picture shows, in a few words, for the visual design thread", "ask": "ideas only: the rule it needs from Marc", "foe": "the words in the enemy's order box, when the computer plays a card whose words cannot simply be turned round (the dodge cards)"},
  "number_rule": {"in_words": "Common: one small number. Rare: about double, or two things at once. Epic: it does something no other card does.", "steps": [["Attack: add to your attack", "4 to 14; 2 for each working part", "15 to 30; 4 or 5 for each working part; or two things", "double it; round it up to the next hundred"], ["Defence: block an attack", "6 to 15; 3 for each card in your hand", "18 to 30; 4 for each card; or two things", "the whole attack"], ["Dodge: the ship's attack misses", "Wormhole Zip", "Triple Illusion", "Vanishing Act"], ["Main Shield: add to it", "8 to 15; 3 for each card in your hand", "20 to 30; 5 for each card", "back to full (100); full shield and full parts"], ["Repair parts", "5 to 12 on one part; 2 or 3 on every part; share 10; move 5", "15 or 20 on one part; 4 or 5 on every part; share 20 or 25; round up; move 10", "bring a part back; bring every lost part back; every part to full"], ["Spy: damage past the shield", "3 or 4 in all", "6 to 9 in all", "20 in all"], ["Station Guard: stop a Spy", "stop it", "", ""]], "also": ["No two battle cards do the same thing.", "Every rare beats every common of its kind.", "Each half of a two-thing card is no bigger than a common card.", "An attack card and a block card of the same size cancel."]},
  "deck_rules": {"source": "Marc, 22 November: one Spy card in each deck; at least as many Station Guards as Spies (his Policemen). Rules sheet section 1: a deck has no limit on size or kind.", "own_deck": "A battle with a child's own cards: every battle card they own goes in. If they own more than one Spy card, one goes in: the one the child chooses on the first screen (at first, one drawn at random). If the deck has fewer Guards than Spies, the station lends a Station Guard. If they own fewer than 15 battle cards, the station lends cards from their own starter pack until there are 15 (a Spy only with room for its Guard). [Proposal]", "computer_deck": "The computer gets a deck of the same shape: for each of the child's cards, a card of the same type and kind (common, rare, epic), drawn at random. [Proposal]"},
  "starter_pack": {"source": "Marc, 23 November: \"Every kid gets 1 spy, 1 policeman, 1 epic, and 1 rare in their space station initial 15 starter pack.\"", "size": 15, "slots": [{"count": 1, "type": ["spy"], "rarity": "common", "why": "the Spy (Marc). Common: the rare and the epic are the two below. [Proposal]"}, {"count": 1, "type": ["guard"], "rarity": "common", "why": "the Station Guard (Marc's Policeman; the name is his choice of 28 November)"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "epic", "why": "the epic (Marc), never a Spy"}, {"count": 1, "type": ["attack", "defence", "repair"], "rarity": "rare", "why": "the rare (Marc), never a Spy"}, {"count": 4, "type": ["attack"], "rarity": "common", "why": "so the first deck can fight [Proposal]"}, {"count": 4, "type": ["defence"], "rarity": "common", "why": "so the first deck can bring a shield back [Proposal]"}, {"count": 3, "type": ["repair"], "rarity": "common", "why": "so the first deck can mend [Proposal]"}], "how": "Fill the slots in order. In each slot, draw that many battle cards at random from those of its type and rarity. No card twice in one pack. The draw uses the child's own seed, so a child always gets the same pack and two children get different ones. The battle page does it in starterPack() (checks/battle_engine_test.js tests it on 10,000 seeds)."},
- "practice_deck": {"source": "Marc, 29 November: \"for the battle, can we have like a practice one with like 20 cards one spy, one station guard, two epic and four rare, the rest common cards. All engine parts are standard. They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?\"", "size": 20, "ship": "standard", "ids": ["S01", "G01", "A11", "R13", "A07", "D06", "R12", "R23", "A01", "A04", "A06", "A15", "D01", "D02", "D05", "R05", "R01", "R03", "R19", "R21"], "why": ["The counts are Marc's: 1 Spy, 1 Station Guard, 2 epic, 4 rare, 12 common. [Source]", "Which 20 is the battle thread's pick, Marc's to change: 6 attack, 6 defence (4 block, 2 Main Shield), 6 repair, the Spy and its Guard. [Proposal]", "Each card does one thing, with one number, and the numbers differ: attack 5, 8, 10, 12, 15 and double; block 8, 10, 15, 20; Main Shield 10 and 25; repair 6, 10, 15, 2 on every part, and 10 to share. So the child adds and takes away with a new number each time. [Proposal]", "It shows the rules a child meets in every deck: the Spy and the Guard that stops it; a rare attack that a common block cannot stop (Marc's kind rule); a card for every working part (Bolt Beetles); a hit to share out (Patch Pack); and two epics. [Proposal]", "Left out on purpose: dodge cards (two rules on one card), cards that count your hand, cards with two jobs, and Spies with two or three targets. The child meets them in their own cards. [Proposal]", "The two epics: Doubling Drive (AP + AP) and Stellar Revival (a lost part comes back with 5 HP). With Stellar Revival, none of 8,000 battles played by the computer on both sides stalled at 60 rounds; with Shield Reborn or Repair Bay in its place, a few did, because both ships had lost their Weapons and nobody could attack. [Proposal]"], "how": "Both sides get these 20 cards and five Standard parts, whatever the child owns. No upgrades, no part cards, nothing borrowed. Each deck is shuffled at the start of each battle from the battle's seed, so the two decks come out in different orders; a played card goes to the bottom. Nothing is won or lost. The battle page does it in practiceDeck(); checks/battle_cards_set_check.py checks the counts."},
- "standard_ship": {"hp": 100, "ap": 55},
+ "practice_deck": {"source": "Marc, 29 November: \"for the battle, can we have like a practice one with like 20 cards one spy, one station guard, two epic and four rare, the rest common cards. All engine parts are standard. They have the same card[s], [same] everything. The people could do to practice against each other or just practice before they have any cards?\"", "size": 20, "ship": "standard", "ids": ["S01", "G01", "A11", "R13", "A07", "D06", "R12", "R23", "A01", "A04", "A06", "A15", "D01", "D02", "D05", "R05", "R01", "R03", "R19", "R21"], "why": ["The counts are Marc's: 1 Spy, 1 Station Guard, 2 epic, 4 rare, 12 common. [Source]", "Which 20 is the battle thread's pick, Marc's to change: 6 attack, 6 defence (4 block, 2 Main Shield), 6 repair, the Spy and its Guard. [Proposal]", "Each card does one thing, with one number, and the numbers differ: attack 5, 8, 10, 12, 15 and double; block 8, 10, 15, 20; Main Shield 10 and 25; repair 6, 10, 15, 2 on every part, and 10 to share. So the child adds and takes away with a new number each time. [Proposal]", "It shows the rules a child meets in every deck: the Spy and the Guard that stops it; a rare attack that a common block cannot stop (Marc's kind rule); a card for every working part (Bolt Beetles); a hit to share out (Patch Pack); and two epics. [Proposal]", "Left out on purpose: dodge cards (two rules on one card), cards that count your hand, cards with two jobs, and Spies with two or three targets. The child meets them in their own cards. [Proposal]", "The two epics: Doubling Drive (AP + AP) and Stellar Revival (a lost part comes back with 5 HP). With Stellar Revival, none of 8,000 battles played by the computer on both sides stalled at 60 rounds; with Shield Reborn or Repair Bay in its place, a few did, because both ships had lost their Weapons and nobody could attack. [Proposal]"], "how": "Both sides get these 20 cards and the practice ship (the five Standard parts, with 5 AP each: 25 AP; since 5 December), whatever the child owns. No upgrades, no part cards, nothing borrowed. Each deck is shuffled at the start of each battle from the battle's seed, so the two decks come out in different orders; a played card goes to the bottom. Nothing is won or lost. The battle page does it in practiceDeck(); checks/battle_cards_set_check.py checks the counts."},
+ "standard_ship": {"hp": 100, "ap": 30},
  "kinds": [
   {"key": "standard", "name": "Standard", "colour": "#9aa6b8", "rule": "The middle. A fair share of HP and of AP.", "hp": 0, "ap": 0},
   {"key": "guardian", "name": "Guardian", "colour": "#3b82f6", "rule": "Tougher: 5 more HP, 5 less AP.", "hp": 5, "ap": -5},
@@ -347,22 +347,22 @@ button{font-family:inherit}
   {"id": "EC-2", "group": "ship part", "part": "Engine Core", "kind": "guardian", "name": "Neutron Reactor", "hp": 25, "ap": 0, "text": "A tough core. It adds nothing to your attack.", "pic": "neutron-reactor", "picture": "a reactor core, blue and thick-walled"},
   {"id": "EC-3", "group": "ship part", "part": "Engine Core", "kind": "striker", "name": "Quantum Reactor", "hp": 15, "ap": 10, "text": "Less armour, more power.", "pic": "quantum-reactor", "picture": "a reactor core, red and sharp"},
   {"id": "EC-4", "group": "ship part", "part": "Engine Core", "kind": "lucky", "name": "Stellar Reactor", "hp": 25, "ap": 10, "text": "As tough as the Neutron. As strong as the Quantum.", "pic": "stellar-reactor", "picture": "a reactor core, gold and shining"},
-  {"id": "NS-1", "group": "ship part", "part": "Navigation", "kind": "standard", "name": "Standard Navigator", "hp": 15, "ap": 10, "text": "A steady hand on a steady course.", "pic": "standard-navigator", "picture": "a navigation dish, grey and plain"},
-  {"id": "NS-2", "group": "ship part", "part": "Navigation", "kind": "guardian", "name": "Celestial Cartographer", "hp": 20, "ap": 5, "text": "Built to last on dangerous routes.", "pic": "celestial-cartographer", "picture": "a navigation dish, blue and thick-walled"},
-  {"id": "NS-3", "group": "ship part", "part": "Navigation", "kind": "striker", "name": "Astrolabe Navigator", "hp": 10, "ap": 15, "text": "Quick sums behind thin walls.", "pic": "astrolabe-navigator", "picture": "a navigation dish, red and sharp"},
-  {"id": "NS-4", "group": "ship part", "part": "Navigation", "kind": "lucky", "name": "Cosmic Navigator", "hp": 20, "ap": 15, "text": "Tough and clever: the best of both.", "pic": "cosmic-navigator", "picture": "a navigation dish, gold and shining"},
+  {"id": "NS-1", "group": "ship part", "part": "Navigation", "kind": "standard", "name": "Standard Navigator", "hp": 15, "ap": 5, "text": "A steady hand on a steady course.", "pic": "standard-navigator", "picture": "a navigation dish, grey and plain"},
+  {"id": "NS-2", "group": "ship part", "part": "Navigation", "kind": "guardian", "name": "Celestial Cartographer", "hp": 20, "ap": 0, "text": "Built to last on dangerous routes. It adds nothing to your attack.", "pic": "celestial-cartographer", "picture": "a navigation dish, blue and thick-walled"},
+  {"id": "NS-3", "group": "ship part", "part": "Navigation", "kind": "striker", "name": "Astrolabe Navigator", "hp": 10, "ap": 10, "text": "Quick sums behind thin walls.", "pic": "astrolabe-navigator", "picture": "a navigation dish, red and sharp"},
+  {"id": "NS-4", "group": "ship part", "part": "Navigation", "kind": "lucky", "name": "Cosmic Navigator", "hp": 20, "ap": 10, "text": "Tough and clever: the best of both.", "pic": "cosmic-navigator", "picture": "a navigation dish, gold and shining"},
   {"id": "SG-1", "group": "ship part", "part": "Shield Generator", "kind": "standard", "name": "Standard Shield", "hp": 30, "ap": 5, "text": "Simple and reliable.", "pic": "standard-shield", "picture": "a shield generator, grey and plain"},
   {"id": "SG-2", "group": "ship part", "part": "Shield Generator", "kind": "guardian", "name": "Neutron Wall", "hp": 35, "ap": 0, "text": "A heavy wall. It adds nothing to your attack.", "pic": "neutron-wall", "picture": "a shield generator, blue and thick-walled"},
   {"id": "SG-3", "group": "ship part", "part": "Shield Generator", "kind": "striker", "name": "Quantum Deflector", "hp": 25, "ap": 10, "text": "A lighter wall with more firepower.", "pic": "quantum-deflector", "picture": "a shield generator, red and sharp"},
   {"id": "SG-4", "group": "ship part", "part": "Shield Generator", "kind": "lucky", "name": "Nova Shield", "hp": 35, "ap": 10, "text": "A heavy wall with firepower too.", "pic": "nova-shield", "picture": "a shield generator, gold and shining"},
-  {"id": "WS-1", "group": "ship part", "part": "Weapons System", "kind": "standard", "name": "Standard Arsenal", "hp": 10, "ap": 20, "text": "Reliable firepower.", "pic": "standard-arsenal", "picture": "a weapon turret, grey and plain"},
-  {"id": "WS-2", "group": "ship part", "part": "Weapons System", "kind": "guardian", "name": "Proton Launcher", "hp": 15, "ap": 15, "text": "Balanced: as much armour as firepower.", "pic": "proton-launcher", "picture": "a weapon turret, blue and thick-walled"},
-  {"id": "WS-3", "group": "ship part", "part": "Weapons System", "kind": "striker", "name": "Pulsar Phaser", "hp": 5, "ap": 25, "text": "All attack and very little armour.", "pic": "pulsar-phaser", "picture": "a weapon turret, red and sharp"},
-  {"id": "WS-4", "group": "ship part", "part": "Weapons System", "kind": "lucky", "name": "Supernova Arsenal", "hp": 15, "ap": 25, "text": "The Launcher's armour and the Phaser's fire.", "pic": "supernova-arsenal", "picture": "a weapon turret, gold and shining"},
-  {"id": "PM-1", "group": "ship part", "part": "Power Module", "kind": "standard", "name": "Standard Battery", "hp": 25, "ap": 15, "text": "Steady power for a steady captain.", "pic": "standard-battery", "picture": "a power battery, grey and plain"},
-  {"id": "PM-2", "group": "ship part", "part": "Power Module", "kind": "guardian", "name": "Proton Generator", "hp": 30, "ap": 10, "text": "More armour, less power.", "pic": "proton-generator", "picture": "a power battery, blue and thick-walled"},
-  {"id": "PM-3", "group": "ship part", "part": "Power Module", "kind": "striker", "name": "Quantum Dynamo", "hp": 20, "ap": 20, "text": "Less armour, more power.", "pic": "quantum-dynamo", "picture": "a power battery, red and sharp"},
-  {"id": "PM-4", "group": "ship part", "part": "Power Module", "kind": "lucky", "name": "Galaxy Battery", "hp": 30, "ap": 20, "text": "The Generator's armour and the Dynamo's power.", "pic": "galaxy-battery", "picture": "a power battery, gold and shining"}
+  {"id": "WS-1", "group": "ship part", "part": "Weapons System", "kind": "standard", "name": "Standard Arsenal", "hp": 10, "ap": 10, "text": "Reliable firepower.", "pic": "standard-arsenal", "picture": "a weapon turret, grey and plain"},
+  {"id": "WS-2", "group": "ship part", "part": "Weapons System", "kind": "guardian", "name": "Proton Launcher", "hp": 15, "ap": 5, "text": "More armour, less firepower.", "pic": "proton-launcher", "picture": "a weapon turret, blue and thick-walled"},
+  {"id": "WS-3", "group": "ship part", "part": "Weapons System", "kind": "striker", "name": "Pulsar Phaser", "hp": 5, "ap": 15, "text": "All attack and very little armour.", "pic": "pulsar-phaser", "picture": "a weapon turret, red and sharp"},
+  {"id": "WS-4", "group": "ship part", "part": "Weapons System", "kind": "lucky", "name": "Supernova Arsenal", "hp": 15, "ap": 15, "text": "The Launcher's armour and the Phaser's fire.", "pic": "supernova-arsenal", "picture": "a weapon turret, gold and shining"},
+  {"id": "PM-1", "group": "ship part", "part": "Power Module", "kind": "standard", "name": "Standard Battery", "hp": 25, "ap": 5, "text": "Steady power for a steady captain.", "pic": "standard-battery", "picture": "a power battery, grey and plain"},
+  {"id": "PM-2", "group": "ship part", "part": "Power Module", "kind": "guardian", "name": "Proton Generator", "hp": 30, "ap": 0, "text": "More armour. It adds nothing to your attack.", "pic": "proton-generator", "picture": "a power battery, blue and thick-walled"},
+  {"id": "PM-3", "group": "ship part", "part": "Power Module", "kind": "striker", "name": "Quantum Dynamo", "hp": 20, "ap": 10, "text": "Less armour, more power.", "pic": "quantum-dynamo", "picture": "a power battery, red and sharp"},
+  {"id": "PM-4", "group": "ship part", "part": "Power Module", "kind": "lucky", "name": "Galaxy Battery", "hp": 30, "ap": 10, "text": "The Generator's armour and the Dynamo's power.", "pic": "galaxy-battery", "picture": "a power battery, gold and shining"}
  ],
  "upgrades": [
   {"id": "U-EC", "group": "upgrade", "type": "upgrade", "rarity": "", "part": "Engine Core", "name": "Booster Upgrade", "badge": "L2", "text": "Level 2 in every battle. HP +4 and AP +3 for your Engine Core.", "ops": [{"op": "upgrade", "hp": 4, "ap": 3}], "maths": "HP + 4, AP + 3", "from": "your Level 2 card", "pic": "booster-upgrade", "picture": "an engine with three arrows up"},
@@ -401,12 +401,12 @@ var SWITCHES=[
  {key:'cannotDefend',label:'Shield Generator lost: "cannot defend"',from:'rules sheet 5',values:[['cards','Defence cards stop working'],['cardsAndShield','Defence cards and the Main Shield stop']]},
  {key:'repairCap',label:'A repair may lift a part above its full HP',from:'a guess',values:[[true,'No'],[false,'Yes']]},
  {key:'shieldCap',label:'The Main Shield may pass 100',from:'a guess',values:[[true,'No'],[false,'Yes']]},
- {key:'shieldRebuild',label:'A broken Main Shield is put back up by',from:'Marc, 22 November: a shield card puts the shield back up, and the whole attack goes into it',values:[['blocks','any block card, and any card that adds to the Main Shield (the shield has the card\'s own number)'],['any','only a card that adds to the Main Shield'],['reborn','Shield Reborn only']]},
+ {key:'shieldRebuild',label:'A broken Main Shield is put back up by',from:'Marc, 22 November: a shield card puts the shield back up (5 December, Marc chose rule (c): that shield stops only its own number; the shield you start with and Shield Reborn still take the whole attack)',values:[['blocks','any block card, and any card that adds to the Main Shield (the shield has the card\'s own number)'],['any','only a card that adds to the Main Shield'],['reborn','Shield Reborn only']]},
  {key:'shieldIsHealing',label:'Cards that add to the Main Shield are',from:'Marc, 22 November: a card that gives shield shows a shield; hearts repair the HP of parts',values:[[false,'shield cards (they need the Shield Generator)'],[true,'heart cards (they need the Power Module)']]},
  {key:'upgrades',label:'Level 2 upgrade cards are in the decks',from:'a guess',values:[[true,'Yes'],[false,'No']]},
  {key:'roundLimit',label:'A battle ends with no winner after',from:'a guess',values:[[60,'60 rounds'],[30,'30 rounds']]},
  {key:'kindBlock',label:'A block card stops an attack card only of its own kind, or a lower one',from:'Marc, 22 November: common cannot block rare; common and rare cannot block epic',values:[[true,'Yes'],[false,'No: any block card works']]},
- {key:'shieldKind',label:'Against a higher attack card, a lower shield card',from:'Marc, 22 November: the shield still stops the regular AP; the part the higher card adds gets through',values:[[true,'still stops the ship\'s own AP. Only the part the higher card adds gets past it. A shield a card put up has that card\'s kind.'],[false,'does nothing at all (a block card), or stops everything (a shield already up)']]},
+ {key:'shieldKind',label:'Against a higher attack card, a lower shield card',from:'Marc, 22 November: the shield still stops the regular AP; the part the higher card adds gets through',values:[[true,'still stops the ship\'s own AP, up to its number. Only the part the higher card adds gets past it. A shield a card put up has that card\'s kind.'],[false,'does nothing at all (a block card), or stops everything (a shield already up)']]},
  {key:'kindGuard',label:'The same for a Guard against a Spy card',from:'Marc, 22 November: any Guard stops any Spy',values:[[false,'No: any Guard stops any Spy'],[true,'Yes: a common Guard stops only a common Spy']]},
  {key:'cpu',label:'The computer player',from:'not a rule: how hard the enemy plays',values:[['gentle','Gentle: it picks its cards and its targets at random'],['clever','Clever: it plays its best card, and its Spy goes for your Weapons']]}
 ];
@@ -545,10 +545,11 @@ function need(S,st){
  }
  if(st.k==='land'){
   var d=st.d,inc=S.cur.through[d],pc=pierce(S,d);me=S.P[d];
-  if(inc<=0||(shieldWorks(S,me)&&!pc))return null;
+  var cmS=shieldWorks(S,me)&&me.cm?me.shield:0,tot=pc?pc+(cmS?Math.max(0,inc-pc-cmS):0):(cmS?inc-cmS:inc);   /* [5 December, rule (c)] a card-made shield stops only its own number */
+  if(inc<=0||tot<=0||(shieldWorks(S,me)&&!pc&&!cmS))return null;
   if(turnOrder(S)&&beaten(S.P[1-d]))return null;
   al=aliveIdx(me);if(al.length<=1)return null;
-  return {who:d,type:'amounts',side:d,among:al,total:pc||inc,limit:false,verb:'split',pierce:pc,held:pc?inc-pc:0};
+  return {who:d,type:'amounts',side:d,among:al,total:tot,limit:false,verb:'split',pierce:pc,held:pc?inc-pc:0,stopped:cmS?Math.min(cmS,inc-pc):0};
  }
  return null;
 }
@@ -604,8 +605,8 @@ function run0(S,st,ch){
    var n=o.op==='shield_per_card'?o.n*otherCards(S,st.a):o.n;before=me.shield;
    if(me.shield<=0&&o.op!=='shield_rebuild'&&S.opts.shieldRebuild==='reborn'){R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield is broken: '+c.name+' does nothing.');}
    /* Marc, 22 November: Shield Reborn, the epic one, puts the shield back to full. It sets the shield; the other cards add to it. */
-   else if(o.op==='shield_rebuild'){me.shield=Math.max(me.shield,n);me.skind=rank(cur.card[st.a]);R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield: '+before+' to '+me.shield+'.');sum(st.a,'shield','Main Shield',before,me.shield-before,me.shield,'shield');}
-   else{me.shield=S.opts.shieldCap?Math.min(100,me.shield+n):me.shield+n;if(before<=0&&me.shield>0)me.skind=rank(cur.card[st.a]);R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield: '+before+' to '+me.shield+'.');sum(st.a,'shield','Main Shield',before,n,me.shield,o.op==='shield_per_card'?'percard':'shield');}
+   else if(o.op==='shield_rebuild'){me.shield=Math.max(me.shield,n);me.skind=rank(cur.card[st.a]);me.cm=REBORN_SHIELD==='card';R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield: '+before+' to '+me.shield+'.');sum(st.a,'shield','Main Shield',before,me.shield-before,me.shield,'shield');}
+   else{me.shield=S.opts.shieldCap?Math.min(100,me.shield+n):me.shield+n;if(before<=0&&me.shield>0){me.skind=rank(cur.card[st.a]);me.cm=true;}R.lines.push((st.a?'The enemy\'s':'Your')+' Main Shield: '+before+' to '+me.shield+'.');sum(st.a,'shield','Main Shield',before,n,me.shield,o.op==='shield_per_card'?'percard':'shield');}
   }
   else if(o.op==='upgrade'){p=part(me,c.part);if(p.hp>0&&p.lvl<2){p.lvl=2;p.max+=o.hp;p.hp+=o.hp;p.ap+=o.ap;R.lines.push((st.a?'The enemy\'s ':'Your ')+SHORT[p.part]+' is now Level 2: HP '+p.hp+', AP '+p.ap+'.');}else{R.lines.push(c.name+' does nothing: '+(p.hp>0?'that part is already Level 2.':'that part is lost.'));}}
   return R;
@@ -620,7 +621,7 @@ function run0(S,st,ch){
     else if(q.op==='atk_double'){bonus+=ap;how='double';}
     else if(q.op==='atk_round100'){bonus+=(100-ap%100)%100;how='round100';}
     else if(/^block/.test(q.op)&&outranked(S,cur.card[i],cur.card[1-i])&&!S.opts.shieldKind){R.lines.push((i?'The enemy\'s ':'Your ')+c.name+' is '+KINDWORD[c.rarity]+'. It cannot block '+AKIND[CARD[cur.card[1-i]].rarity]+' attack card.');}
-    else if((q.op==='block'||q.op==='block_per_card')&&S.opts.shieldRebuild==='blocks'&&me.shield<=0){var up=q.op==='block'?q.n:q.n*otherCards(S,i);if(up>0){me.shield=S.opts.shieldCap?Math.min(100,up):up;cur.raised[i]=me.shield;me.skind=rank(cur.card[i]);R.lines.push((i?'The enemy\'s ':'Your ')+c.name+' puts '+(i?'its':'your')+' Main Shield back up: '+me.shield+'.');}}
+    else if((q.op==='block'||q.op==='block_per_card')&&S.opts.shieldRebuild==='blocks'&&me.shield<=0){var up=q.op==='block'?q.n:q.n*otherCards(S,i);if(up>0){me.shield=S.opts.shieldCap?Math.min(100,up):up;cur.raised[i]=me.shield;me.skind=rank(cur.card[i]);me.cm=true;R.lines.push((i?'The enemy\'s ':'Your ')+c.name+' puts '+(i?'its':'your')+' Main Shield back up: '+me.shield+'.');}}
     else if(q.op==='block'){blk+=q.n;}
     else if(q.op==='block_per_card'){blk+=q.n*otherCards(S,i);}
     else if(q.op==='block_all'){blk=-1;}
@@ -632,7 +633,7 @@ function run0(S,st,ch){
    cur.away[i]=away;
    cur.block[i]=blk;cur.ap=cur.ap||[0,0];cur.ap[i]=ap;
   }
-  cur.snap={hp:[S.P[0].parts.map(function(q){return q.hp;}),S.P[1].parts.map(function(q){return q.hp;})],shield:[S.P[0].shield,S.P[1].shield],shieldOn:[shieldWorks(S,S.P[0]),shieldWorks(S,S.P[1])],skind:[shieldKindOf(S.P[0]),shieldKindOf(S.P[1])],wep:[has(S.P[0],'Weapons System'),has(S.P[1],'Weapons System')],sg:[has(S.P[0],'Shield Generator'),has(S.P[1],'Shield Generator')],pm:[has(S.P[0],'Power Module'),has(S.P[1],'Power Module')]};
+  cur.snap={hp:[S.P[0].parts.map(function(q){return q.hp;}),S.P[1].parts.map(function(q){return q.hp;})],shield:[S.P[0].shield,S.P[1].shield],cm:[!!S.P[0].cm,!!S.P[1].cm],shieldOn:[shieldWorks(S,S.P[0]),shieldWorks(S,S.P[1])],skind:[shieldKindOf(S.P[0]),shieldKindOf(S.P[1])],wep:[has(S.P[0],'Weapons System'),has(S.P[1],'Weapons System')],sg:[has(S.P[0],'Shield Generator'),has(S.P[1],'Shield Generator')],pm:[has(S.P[0],'Power Module'),has(S.P[1],'Power Module')]};
   for(i=0;i<2;i++){var a=cur.atk[1-i],b=cur.block[i];
    /* Marc, 22 November: a lower block card still stops the ship's regular AP, never the part a higher attack card adds */
    if(b!==0&&S.opts.shieldKind&&outranked(S,cur.card[i],cur.card[1-i])){var own=Math.max(0,a-cur.special[1-i]);if(b<0||b>own){b=own;cur.block[i]=b;cur.capped[i]=true;R.lines.push((i?'The enemy\'s ':'Your ')+CARD[cur.card[i]].name+' is '+KINDWORD[CARD[cur.card[i]].rarity]+'. '+(own>0?'It stops the ship\'s own attack, not what the '+KINDWORD[CARD[cur.card[1-i]].rarity]+' card adds.':'The '+KINDWORD[CARD[cur.card[1-i]].rarity]+' card works on the whole attack, so it stops none of it.'));}}
@@ -650,10 +651,14 @@ function run0(S,st,ch){
    /* a higher attack card against a lower shield: the ship's AP goes into the shield, the card's part goes through */
    var ac=CARD[cur.card[1-d]],ap0=inc-pc,sb0=me.shield,sk=shieldKindOf(me);
    R.lines.push((d?'Your ':'The enemy\'s ')+ac.name+' is '+KINDWORD[ac.rarity]+'. '+(d?'Their':'Your')+' shield is '+['common','rare','epic'][sk]+'. '+(ap0>0?pc+' goes through it.':'It works on the whole attack: all '+pc+' goes through.'));
-   if(ap0>0){if(ap0>sb0){me.shield=0;R.lines.push(whose+' Main Shield breaks. It soaks up the other '+ap0+'.');}else{me.shield=sb0-ap0;R.lines.push(whose+' Main Shield: '+sb0+' to '+me.shield+'.');}sum(d,'shield','Main Shield',sb0,-ap0,me.shield,'land');}
-   cur.pierce[d]=pc;inc=pc;how='pierce';
+   var held0=0;
+   if(ap0>0&&me.cm){held0=Math.min(sb0,ap0);me.shield=sb0-held0;if(me.shield<=0){me.shield=0;me.cm=false;}R.lines.push(whose+' Main Shield stops '+held0+(me.shield?': '+sb0+' to '+me.shield+'.':', and breaks.')+(ap0>held0?' The other '+(ap0-held0)+' gets through too.':''));sum(d,'shield','Main Shield',sb0,-held0,me.shield,'stop');}   /* [5 December, rule (c)] a shield a card put up stops only its own number */
+   else if(ap0>0){if(ap0>sb0){me.shield=0;R.lines.push(whose+' Main Shield breaks. It soaks up the other '+ap0+'.');}else{me.shield=sb0-ap0;R.lines.push(whose+' Main Shield: '+sb0+' to '+me.shield+'.');}sum(d,'shield','Main Shield',sb0,-ap0,me.shield,'land');}
+   cur.pierce[d]=pc;inc=pc+(me.cm||held0?ap0-held0:0);how='pierce';
   }
-  else if(shieldWorks(S,me)){var sb=me.shield;if(inc>sb){me.shield=0;R.lines.push(whose+' Main Shield breaks. It soaks up the whole attack.');}else{me.shield=sb-inc;R.lines.push(whose+' Main Shield: '+sb+' to '+me.shield+'.');}sum(d,'shield','Main Shield',sb,-inc,me.shield,'land');return R;}
+  else if(shieldWorks(S,me)&&me.cm){var sc=me.shield,st0=Math.min(sc,inc);me.shield=sc-st0;inc-=st0;if(me.shield<=0){me.shield=0;me.cm=false;}   /* [5 December; Marc chose rule (c)] a shield a card put back up stops only its own number; the rest goes through to the parts */
+   R.lines.push(whose+' Main Shield stops '+st0+(me.shield?': '+sc+' to '+me.shield+'.':', and breaks.')+(inc>0?' '+inc+' gets through.':''));sum(d,'shield','Main Shield',sc,-st0,me.shield,'stop');if(inc<=0)return R;}
+  else if(shieldWorks(S,me)){var sb=me.shield;if(inc>sb){me.shield=0;me.cm=false;R.lines.push(whose+' Main Shield breaks. It soaks up the whole attack.');}else{me.shield=sb-inc;R.lines.push(whose+' Main Shield: '+sb+' to '+me.shield+'.');}sum(d,'shield','Main Shield',sb,-inc,me.shield,'land');return R;}
   var al2=aliveIdx(me),alloc=[0,0,0,0,0];if(al2.length===1){alloc[al2[0]]=inc;}else if(al2.length>1){alloc=ch;}
   me.parts.forEach(function(q,ix){if(alloc[ix]>0){r=hit(S,d,ix,alloc[ix]);R.lines.push(whose+' '+SHORT[q.part]+' takes '+alloc[ix]+': '+r.before+' to '+r.after+'.');sum(d,'hp',SHORT[q.part],r.before,-alloc[ix],r.after,how);}});
   return R;
@@ -744,7 +749,7 @@ function foeDeck(deck,seed){
  return out;
 }
 
-/* The practice deck (Marc, 29 November): the same 20 cards for everyone, practice_deck in cards.json. Both sides fly it, with five Standard parts. */
+/* The practice deck (Marc, 29 November): the same 20 cards for everyone, practice_deck in cards.json. Both sides fly it, with the practice ship (practiceShip: the Standard parts, 5 AP each since 5 December). */
 function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]).filter(function(id){return !!CARD[id]&&CARD[id].type!=='upgrade';});}
 
 /* A friendly live battle (Marc, 30 November: "battling their own friends with their own ships for fun"): each child flies their own ship, with their own
@@ -756,21 +761,36 @@ function practiceDeck(){var pd=DATA&&DATA.practice_deck;return ((pd&&pd.ids)||[]
 /* the station ship as five battle parts { name, hp, ap, kind, tier, colour }, in battle order, or null. [Proposal, the friendly battles builder] a fitted part has
    at least SHIP_FLOOR HP in battle: the red Pulsar Phaser has 0 HP at the station, and a part at 0 is lost before the battle starts (no attack at all). */
 var SHIP_FLOOR=5,SHIP_LONG={'Engine Core':'Engine Core','Navigation':'Navigation','Shield':'Shield Generator','Shield Generator':'Shield Generator','Weapons':'Weapons System','Weapons System':'Weapons System','Power':'Power Module','Power Module':'Power Module'};
+/* [6 December; Source: Marc, "I agree with your suggested proposals": one set of numbers everywhere] A station part flies with the numbers the station shows:
+   the game's PVER table (and the server's copy, STATION_PVER) now holds the battle's numbers, worked out once on the battle's scale of 5 December
+   (HP = Standard HP + station HP - green HP; AP in fives by colour). So there is no second mapping here: the battle takes the numbers as they come,
+   keeping only the floor (at least SHIP_FLOOR HP, no AP below 0) in case an old page or server sends the old table. */
+function stationNums(pn,hp,ap,tier){return [Math.max(SHIP_FLOOR,+hp||0),Math.max(0,+ap||0)];}
+/* [5 December; Source: Marc: "The practice ships should not have more attacking power than someone with a finished ship. Maybe we just manually make it a little bit
+   lower."] The practice ship: the Standard parts' HP (100 in all), and the AP of the setting PRACTICE_AP below (on 5 December the main thread proposed 5 a part, 25; Marc chose the Standard parts' own 30 on 6 December).
+   Every practice battle flies it, on both sides: alone against the computer, live, and the practice seat of a mixed friendly battle. */
+var PRACTICE_AP='standard';      /* THE ONE SETTING for the practice ship's attack: a number gives every part that AP (5: 25 in all); 'standard' gives the Standard parts' own AP (30). Its words follow (practiceWords in the page). [6 December; Source: Marc, "I agree with your suggested proposals"] 'standard': the five Standard parts, 30 AP, as the main thread's option (b). */
+/* [5 December; decided 6 December, Marc: "I agree with your suggested proposals": 'start'] REBORN_SHIELD: the shield that Shield Reborn and Star Harbour put back ("Your Main Shield goes back to full: 100 HP").
+   'start': the starting kind of shield, which takes the whole attack while it has HP (as the card's words "back to full" say). 'card': a card shield of 100, which
+   stops only its own number (rule (c)). One setting; flip it here if Marc says so (and then the help list's line on the starting shield needs a word for Reborn). */
+var REBORN_SHIELD='start';
+function practiceShip(){return PARTS.map(function(pn,j){var p=null;(DATA&&DATA.parts||[]).forEach(function(x){if(x.part===pn&&x.kind==='standard')p=x;});
+ return {name:p?p.name:pn,hp:p?p.hp:10,ap:PRACTICE_AP==='standard'?(p?p.ap:5):PRACTICE_AP,kind:'standard',tier:'practice',colour:'#9aa6b8',station:false};});}
 function liveShipOf(list){
  if(!Array.isArray(list)||list.length!==5)return null;var out=[];
  for(var j=0;j<PARTS.length;j++){var q=null;list.forEach(function(x){if(x&&SHIP_LONG[x.part]===PARTS[j])q=x;});
   if(!q)return null;var hp=Math.floor(+q.hp),ap=Math.floor(+q.ap);if(!(hp>=0&&hp<=99&&ap>=0&&ap<=99))return null;
-  var tier=String(q.tier||'').slice(0,14);out.push({name:String(q.name||PARTS[j]).slice(0,24),hp:Math.max(SHIP_FLOOR,hp),ap:ap,kind:'own'+j+tier,tier:tier,colour:/^#[0-9a-fA-F]{3,6}$/.test(q.colour)?q.colour:'#9aa6b8',station:true});}
+  var tier=String(q.tier||'').slice(0,14),n=stationNums(PARTS[j],hp,ap,tier);out.push({name:String(q.name||PARTS[j]).slice(0,24),hp:n[0],ap:n[1],kind:'own'+j+tier,tier:tier,colour:/^#[0-9a-fA-F]{3,6}$/.test(q.colour)?q.colour:'#9aa6b8',station:true});}
  return out;
 }
 /* [5 December; Source: Marc: "the students with their own ships ... battle against the default standard weaker ship that the students who have not finished
-   the tasks would fly"] a seat { practice: true }: a child without their own ship yet flies the station's practice ship, five Standard parts and the practice
+   the tasks would fly"] a seat { practice: true }: a child without their own ship yet flies the station's practice ship (practiceShip) and the practice
    deck, as in a practice battle. out.practice[seat] says so. */
 function liveOwn(own){
  var out={kinds:[],decks:[],lvl2:[],lent:[],own:[],spy:[],practice:[]};
  [0,1].forEach(function(s){
   var o=(own&&own[s])||{};
-  if(o.practice===true){out.kinds.push(['standard','standard','standard','standard','standard']);out.decks.push(practiceDeck());out.lvl2.push([]);out.lent.push([]);out.own.push(0);out.spy.push(null);out.practice.push(true);return;}
+  if(o.practice===true){out.kinds.push(practiceShip());out.decks.push(practiceDeck());out.lvl2.push([]);out.lent.push([]);out.own.push(0);out.spy.push(null);out.practice.push(true);return;}
   out.practice.push(false);var ids=(Array.isArray(o.cards)?o.cards:[]).map(function(x){return String(x);}),pk=Array.isArray(o.kinds)?o.kinds:[],k=[];
   PARTS.forEach(function(pn,i){var have=['standard'];ids.forEach(function(id){DATA.parts.forEach(function(p){if(p.id===id&&p.part===pn&&have.indexOf(p.kind)<0)have.push(p.kind);});});
    k.push(have.indexOf(pk[i])>=0?pk[i]:(have[1]||'standard'));});
@@ -910,7 +930,7 @@ function autoRound(S){
  steps(S).forEach(function(st){var req=need(S,st),ch=req?cpuChoose(S,req):null;var R=run(S,st,ch);if(S.cur)S.cur.lines=S.cur.lines.concat(R.lines);});
 }
 return {PARTS:PARTS,SHORT:SHORT,SWITCHES:SWITCHES,defaults:defaults,load:load,card:card,newBattle:newBattle,startRound:startRound,canSwap:canSwap,doSwap:doSwap,swapBoth:swapBoth,steps:steps,need:need,validate:validate,run:run,
- cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,liveOwn:liveOwn,liveShipOf:liveShipOf,SHIP_FLOOR:SHIP_FLOOR,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
+ cpuPick:cpuPick,cpuChoose:cpuChoose,replay:replay,starterPack:starterPack,ownDeck:ownDeck,foeDeck:foeDeck,practiceDeck:practiceDeck,liveOwn:liveOwn,liveShipOf:liveShipOf,SHIP_FLOOR:SHIP_FLOOR,stationNums:stationNums,practiceShip:practiceShip,REBORN_SHIELD:REBORN_SHIELD,PRACTICE_AP:PRACTICE_AP,seatOf:seatOf,sideOf:sideOf,liveStart:liveStart,liveWait:liveWait,liveApply:liveApply,liveStep:liveStep,replayLive:replayLive,autoRound:autoRound,shipAP:shipAP,has:has,aliveIdx:aliveIdx,handSize:handSize,shieldWorks:shieldWorks,cardCount:cardCount,needOf:needOf,opWorks:opWorks,isSpy:isSpy,isGuard:isGuard,canHurt:canHurt,rank:rank,outranked:outranked,guardTooLow:guardTooLow,KINDWORD:KINDWORD,AKIND:AKIND,turnOrder:turnOrder,pierce:pierce,shieldKindOf:shieldKindOf,roomOf:roomOf,otherCards:otherCards,rand:rand};
 })();
 /* ENGINE-END */
 
@@ -1054,7 +1074,7 @@ var B=GMQBattle;B.load(DATA);
 var el=function(id){return document.getElementById(id);};
 /* A battle with a child's own cards. The game sets GMQ_OWN before this page runs (see docs/battle/own.html):
    {cards:[card ids], parts:[ship part ids], seed:n, upgrades:'lasting' (the default, Marc 29 November)|'card' (the old way), back:'words on the way out'}. Without it, this is Marc's practice battle.
-   deck:'practice' (Marc, 29 November): both sides fly the practice deck, the same 20 cards, with five Standard parts; the child's own cards, parts and upgrades are not used. */
+   deck:'practice' (Marc, 29 November): both sides fly the practice deck, the same 20 cards, with the practice ship; the child's own cards, parts and upgrades are not used. */
 var OWN=window.GMQ_OWN||null,LIVE=OWN&&OWN.live?OWN.live:null,FRIEND=!!(LIVE&&LIVE.deck==='own'),PRACTICE=!!(OWN&&(OWN.deck==='practice'||(LIVE&&!FRIEND)));   /* FRIEND: a friendly live battle, each child with their own ship and cards (Marc, 30 November) */   /* LIVE: a live battle against a classmate on another iPad (Marc, 29 November: the practice deck first) */
 function tell(m){try{if(OWN&&window.parent&&window.parent!==window)window.parent.postMessage(m,'*');}catch(e){}}
 var RIVAL=OWN&&OWN.rival&&!PRACTICE&&!LIVE?OWN.rival:null,FOE=OWN&&OWN.foe&&!PRACTICE&&!LIVE&&!RIVAL?OWN.foe:null,BID=RIVAL?'rival:'+(RIVAL.battle||''):(FOE?'foe:'+FOE.name:(PRACTICE?'practice-deck':'practice')),PKEY='gmq_battle_prefs_v1';   /* a battle against a classmate's saved deck (the server's battle_start) */
@@ -1076,7 +1096,7 @@ function tween(ms,fn){return new Promise(function(res){if(FAST){fn(1);res();retu
 /* in a friendly battle and a named opponent's game the other ship has a name (Marc, 30 November): every "the enemy" in the page's own words becomes it */
 function named(t){if(!t||!(FRIEND||FOE))return t;var n,ns;if(FOE){n=String(FOE.name);ns=n+'\u2019s ship';}else{var sh=liveShip(1-LIVE.seat);n=sh?'the '+sh:liveName();ns=sh?n:n+'\u2019s ship';}
  var cap=function(x,up){return up?x.charAt(0).toUpperCase()+x.slice(1):x;};
- return String(t).replace(/\bfive enemy parts\b/g,function(){return 'five of '+n+'\u2019s parts';}).replace(/\b([Tt])he enemy ship\b/g,function(m,T){return cap(ns,T==='T');}).replace(/\b([Tt])he enemy\b/g,function(m,T){return cap(n,T==='T');});}
+ return String(t).replace(/\bfive enemy parts\b/g,function(){return 'five of '+n+'\u2019s parts';}).replace(/\bone enemy part\b/g,function(){return 'one of '+n+'\u2019s parts';}).replace(/\b(\d+) enemy parts\b/g,function(m,k){return k+' of '+n+'\u2019s parts';}).replace(/\b([Tt])he enemy ship\b/g,function(m,T){return cap(ns,T==='T');}).replace(/\b([Tt])he enemy\b/g,function(m,T){return cap(n,T==='T');});}
 function say(t){el('msg').textContent=named(t)||'';}
 function cardInner(c,uid){return cardSVG(c,uid).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');}
 
@@ -1130,7 +1150,7 @@ function ahead(h){
   var T=JSON.parse(JSON.stringify(S)),q,i,st,req;T.cur=null;B.startRound(T,h,U.cpuLead);q=B.steps(T);
   for(i=0;i<q.length;i++){st=q[i];if(st.k==='land'||st.k==='end')break;if(st.k==='spy'&&st.a===0)continue;req=B.need(T,st);T.opts.cpu=(req&&req.who===0)?'clever':S.opts.cpu;B.run(T,st,req?B.cpuChoose(T,req):null);}
   if(!T.cur||!T.cur.snap)return null;
-  return {foe:T.cur.atk[1],mine:T.cur.atk[0],bonus:T.cur.bonus[0],blk:T.cur.block[0],through:T.cur.through[0],capped:T.cur.capped[0],up:(S.P[0].shield<=0&&T.P[0].shield>0)?T.P[0].shield:0,pc:B.pierce(T,0),sk:B.shieldKindOf(T.P[0]),fk:B.card(T.cur.card[1]).rarity,shield:T.P[0].shield,on:B.shieldWorks(T,T.P[0]),alive:B.aliveIdx(T.P[0]).length};
+  return {foe:T.cur.atk[1],mine:T.cur.atk[0],bonus:T.cur.bonus[0],blk:T.cur.block[0],through:T.cur.through[0],capped:T.cur.capped[0],up:(S.P[0].shield<=0&&T.P[0].shield>0)?T.P[0].shield:0,pc:B.pierce(T,0),sk:B.shieldKindOf(T.P[0]),fk:B.card(T.cur.card[1]).rarity,shield:T.P[0].shield,cm:!!T.P[0].cm,on:B.shieldWorks(T,T.P[0]),alive:B.aliveIdx(T.P[0]).length};
  }catch(e){return null;}
 }
 /* the shield this card would put up on your broken Main Shield, with the rule that is switched on; 0 if none */
@@ -1160,10 +1180,12 @@ function foretell(h){
    if(A.through>0&&A.pc>0){
     var held=A.through-A.pc;
     t.push(held>0?'Your shield is '+KWORD[A.sk]+'. The enemy\'s card is '+B.KINDWORD[A.fk]+': the '+A.pc+' it adds goes through to your parts.':'Your shield is '+KWORD[A.sk]+'. The enemy\'s card is '+B.KINDWORD[A.fk]+' and works on its whole attack: all '+A.pc+' goes through to your parts.');
-    if(held>0)t.push('The ship\'s own '+held+' goes into your shield'+(held>A.shield?', and breaks it.':': '+A.shield+' to '+(A.shield-held)+'.'));
+    if(held>0&&A.cm&&held>A.shield)t.push('The ship\'s own '+held+' hits your shield: it stops '+A.shield+' and breaks. The other '+(held-A.shield)+' gets through too.');   /* [5 December, rule (c)] */
+    else if(held>0)t.push('The ship\'s own '+held+' goes into your shield'+(held>A.shield?', and breaks it.':': '+A.shield+' to '+(A.shield-held)+'.'));
    }
    else if(A.through>0){
-    if(A.on&&A.through>A.shield)t.push((A.up?'':'Your Main Shield has '+A.shield+'. ')+'It will break, and soak up the whole hit.');
+    if(A.on&&A.through>A.shield&&A.cm)t.push((A.up?'':'Your Main Shield has '+A.shield+'. ')+'It will stop '+A.shield+' and break. '+(A.through-A.shield)+' gets through to your parts.');   /* [5 December, rule (c)] */
+    else if(A.on&&A.through>A.shield)t.push((A.up?'':'Your Main Shield has '+A.shield+'. ')+'It will break, and soak up the whole hit.');
     else if(A.on)t.push('Your Main Shield goes from '+A.shield+' to '+(A.shield-A.through)+'.');
     else t.push(A.alive>1?'You have no shield: you will choose the parts that take it.':'You have no shield: your last part takes it.');
    }
@@ -1172,7 +1194,7 @@ function foretell(h){
  }else{
   if(me.isA&&me.atk>0&&me.bonus>0)t.push('Your attack will be '+me.ap+' + '+me.bonus+' = '+me.atk+'.');
   var up=upBy(id);
-  if(up)t.push('It puts your Main Shield back up: '+up+'. A shield of any size soaks up one whole hit.');
+  if(up)t.push('It puts your Main Shield back up: '+up+'. It stops '+up+' of a hit; the rest goes through to your parts.');
   else if(me.all)t.push('No attack will hit you this round, whatever card the enemy plays. You still fire. A Spy can still reach you.');
   else if(me.away)t.push('The enemy ship\'s own attack will miss you. You still fire. A higher attack card can still hit with what it adds.');
   else if(me.isB&&me.blk>0)t.push('It blocks '+me.blk+' of the enemy\'s attack.');
@@ -1512,10 +1534,10 @@ function animate(st,R){
    var isSh=s.what==='shield',ix=isSh?-1:ixOf(s.side,s.label),target=isSh?facing(s.side):podXY(s.side,ix),from,txt;
    if(s.kind==='spy'){from={x:U.L.ship[1-s.side].cx,y:U.L.ship[1-s.side].cy-40};say((s.side?'Your':'The enemy\'s')+' Spy slips past the shield...');snd('spy');
     return flyIcon(from,target,SPYPOD,1100,U.L.land?230:40).then(function(){boom(target,60,'#c4b5fd');shake(s.side,ix);snd(s.answer===0?'boom':'hit');if(s.answer===0)debris(target,12,'#fdba74');floatText(target,'−'+(-s.change),'#ddd6fe');say((s.side?'Your':'The enemy\'s')+' Spy hits '+(s.side?'their ':'your ')+s.label+': '+s.before+' to '+s.answer+'.');return wait(700);});}
-   if(s.kind==='land'||s.kind==='pierce'){var thru=s.kind==='pierce';from=turret(1-s.side);var broke=isSh&&s.answer===0&&-s.change>s.before;say(thru?(s.side?'Your card\'s attack goes through their shield!':'The enemy\'s card goes through your shield!'):(s.side?'Your laser fires!':'The enemy\'s laser fires!'));snd('laser');
+   if(s.kind==='land'||s.kind==='pierce'||s.kind==='stop'){var thru=s.kind==='pierce',stop=s.kind==='stop';   /* [5 December] stop: a card-made shield stops its own number */from=turret(1-s.side);var broke=isSh&&s.answer===0&&-s.change>s.before;say(thru?(s.side?'Your card\'s attack goes through their shield!':'The enemy\'s card goes through your shield!'):(s.side?'Your laser fires!':'The enemy\'s laser fires!'));snd('laser');
     boom(from,30,'#fff');return bolt(from,target,thru?'#ffd23f':(s.side?'#38bdf8':'#fb7185'),460).then(function(){boom(target,isSh?90:70,s.side?'#7dd3fc':'#fda4af');if(isSh){flash(s.side);snd(broke?'boom':'shield');}else{shake(s.side,ix);quake();snd(s.answer===0?'boom':'hit');if(s.answer===0)debris(target,12,'#fdba74');}
-     floatText(target,broke?'SHIELD DOWN':'−'+(-s.change),'#fecaca',broke?44:50);
-     say(isSh?((s.side?'Their':'Your')+' Main Shield: '+s.before+' to '+s.answer+'.'+(broke?' It breaks, and soaks up the whole hit.':'')):((s.side?'Their ':'Your ')+s.label+' takes '+(-s.change)+': '+s.before+' to '+s.answer+'.'));return wait(750);});}
+     floatText(target,broke||(stop&&s.answer===0)?'SHIELD DOWN':'−'+(-s.change),'#fecaca',broke||(stop&&s.answer===0)?44:50);
+     say(isSh&&stop?((s.side?'Their':'Your')+' Main Shield stops '+(-s.change)+': '+s.before+' to '+s.answer+'.'+(s.answer===0?' It breaks. The rest goes through.':'')):isSh?((s.side?'Their':'Your')+' Main Shield: '+s.before+' to '+s.answer+'.'+(broke?' It breaks, and soaks up the whole hit.':'')):((s.side?'Their ':'Your ')+s.label+' takes '+(-s.change)+': '+s.before+' to '+s.answer+'.'));return wait(750);});}
    from=podXY(s.side,ixOf(s.side,isSh?'Shield Gen':'Power'));txt=(s.answer-s.before>=0?'+':'−')+Math.abs(s.answer-s.before);
    if(isSh)target={x:U.L.ship[s.side].cx,y:U.L.ship[s.side].cy-150};
    say((s.side?'Their ':'Your ')+(isSh?'Main Shield':s.label)+': '+s.before+' to '+s.answer+'.');
@@ -1549,7 +1571,7 @@ function askChoice(st,req,done){
  }
  if(req.type==='amounts'){
   U.phase='alloc';U.alloc={req:req,among:req.among,total:req.total,limit:!!req.limit,cells:cellsOf(req.total),placed:{},order:[],arm:-1,zoomed:false,done:done};
-  say(req.limit?c.name+': share '+req.total+' HP between your parts.':(req.pierce?'The enemy\'s '+B.KINDWORD[B.card(S.cur.card[1]).rarity]+' card goes through your shield: '+req.total+'. You choose which parts take it.':'Incoming hit: '+req.total+'. Your shield is down. You choose which parts take it.'));
+  say(req.limit?c.name+': share '+req.total+' HP between your parts.':(req.stopped?'Your shield stops only '+req.stopped+' of the '+(req.total+req.stopped)+': '+req.total+' gets through. You choose which parts take it.':req.pierce?'The enemy\'s '+B.KINDWORD[B.card(S.cur.card[1]).rarity]+' card goes through your shield: '+req.total+'. You choose which parts take it.':'Incoming hit: '+req.total+'. Your shield is down. You choose which parts take it.'));
   render();return;
  }
  if(req.type==='move'){
@@ -1643,12 +1665,15 @@ function drawRival(){
 function drawPractice(){
  if(LIVE)return drawLive();
  el('otitle').textContent='A practice battle with the practice deck';
- el('ostory').textContent='Another crew from the KIS Station has asked for a practice battle. Both ships fly the practice deck and five Standard parts, so nobody has better cards. In this training run their ship is "the enemy". No ship is really harmed. You win when all five of the enemy\u2019s parts are at 0.';
+ el('ostory').textContent='Another crew from the KIS Station has asked for a practice battle. Both ships fly the practice deck and '+practiceWords()+', so nobody has better cards. In this training run their ship is "the enemy". No ship is really harmed. You win when all five of the enemy\u2019s parts are at 0.';
  el('ostake').style.display='none';el('ogo').textContent='Start the battle';
- el('oenemy').textContent='The enemy has the same '+B.practiceDeck().length+' cards and the same five Standard parts. Its deck is shuffled too, so its cards come out in a different order.';
+ el('oenemy').textContent='The enemy has the same '+B.practiceDeck().length+' cards and the same practice ship. Its deck is shuffled too, so its cards come out in a different order.';
 }
 /* the ship a child repaired at the station, if the game gives it (OWN.ship: five parts with their own numbers). Which numbers rule is Marc's choice. */
-function shipOf(list){if(!list||list.length!==5)return null;return B.PARTS.map(function(pn,j){var q=list[j],key='own'+j+(q.tier||'');if(!KIND[key])KIND[key]={key:key,name:q.tier||'Your part',colour:q.colour||'#9aa6b8'};return {id:'S'+(j+1),part:pn,kind:key,name:q.name,hp:Math.max(B.SHIP_FLOOR,q.hp),ap:q.ap,text:q.text||''};});}   /* [Proposal] a fitted part has at least SHIP_FLOOR HP in a battle (the red Pulsar Phaser has 0 at the station) */
+function shipOf(list){if(!list||list.length!==5)return null;return B.PARTS.map(function(pn,j){var q=list[j],key='own'+j+(q.tier||'');if(!KIND[key])KIND[key]={key:key,name:q.tier||'Your part',colour:q.colour||'#9aa6b8'};var n=B.stationNums(pn,+q.hp,+q.ap,q.tier);return {id:'S'+(j+1),part:pn,kind:key,name:q.name,hp:n[0],ap:n[1],text:q.text||''};});}   /* [Proposal] a fitted part has at least SHIP_FLOOR HP in a battle (the red Pulsar Phaser has 0 at the station) */
+/* [5 December] the practice ship (B.practiceShip), as pictures and in words */
+function practiceParts(){return B.practiceShip().map(function(k,j){return {id:'S'+(j+1),part:B.PARTS[j],kind:k.kind,name:k.name,hp:k.hp,ap:k.ap,text:''};});}
+function practiceWords(){return B.PRACTICE_AP==='standard'?'the practice ship: the five Standard parts':'the practice ship: the five Standard parts, with '+B.PRACTICE_AP+' AP each';}   /* follows B.PRACTICE_AP, the one setting */
 /* a named opponent in the story (the Stardust builder, for Chief Nok, 1 December): the story's own words; nothing is won or lost; the opponent's cards stay hidden */
 function drawFoe(){
  var nm=FOE.name;
@@ -1663,8 +1688,8 @@ function drawOwn(){
  if(RIVAL)drawRival();
  if(FOE)drawFoe();
  if(PRACTICE)drawPractice();
- var mine=PRACTICE?null:shipOf(OWN.ship);
- if(mine){U.kinds=mine.slice();el('oship').innerHTML=mine.map(function(p,i){return '<button type="button" data-i="'+i+'">'+partSVG(p,'O'+i)+'</button>';}).join('');el('oshiph').textContent='Your ship, as you fitted it at the station';}
+ var mine=PRACTICE?practiceParts():shipOf(OWN.ship);
+ if(mine){U.kinds=PRACTICE?B.practiceShip():mine.slice();el('oship').innerHTML=mine.map(function(p,i){return '<button type="button" data-i="'+i+'">'+partSVG(p,'O'+i)+'</button>';}).join('');el('oshiph').textContent=PRACTICE?'Your ship, '+practiceWords()+'. The same for everyone':'Your ship, as you fitted it at the station';}
  var any=[],h='';if(!mine)U.kinds.forEach(function(k,i){var ks=ownKinds(i);if(ks.indexOf(k)<0)U.kinds[i]='standard';if(ks.length>1)any.push(B.PARTS[i]);var p=DATA.parts.filter(function(x){return x.part===B.PARTS[i]&&x.kind===U.kinds[i];})[0];h+='<button type="button" data-i="'+i+'">'+partSVG(p,'O'+i)+'</button>';});
  if(!mine){el('oship').innerHTML=h;el('oshiph').textContent=PRACTICE?'Your ship: five Standard parts, the same for everyone':any.length?'Your ship. You have more than one '+any.join(' and more than one ')+': tap '+(any.length>1?'them':'it')+' to change.':'Your ship';
  var bs=el('oship').children;for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){var j=+this.getAttribute('data-i'),ks=ownKinds(j);U.kinds[j]=ks[(ks.indexOf(U.kinds[j])+1)%ks.length];save();drawOwn();});}}
@@ -1676,7 +1701,7 @@ function drawOwn(){
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(nsp>1&&sps.length===1)t+='\nYou have '+nsp+' copies of one Spy card. One goes in: one Spy in each deck.';
- if(mine&&OWN.ship.some(function(q){return q&&+q.hp<B.SHIP_FLOOR;}))t+='\nIn a battle, every part you fitted has at least '+B.SHIP_FLOOR+' HP.';   /* Marc, 30 November: the ship fitted at the station flies in every battle with your own cards */
+ if(mine&&!PRACTICE)t+='\nYour parts have the same HP and AP as at the station.';   /* [5 December] the station ship on the battle's scale (B.stationNums) */   /* Marc, 30 November: the ship fitted at the station flies in every battle with your own cards */
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';
  /* the Spy for this battle (the child chooses, decision 9): only the child's Spy cards, only when there is more than one */
  el('ospyrow').style.display=sps.length>1?'':'none';
@@ -1699,7 +1724,7 @@ function closeDeck(){show('odeckv',false);el('ogrid').innerHTML='';}
 function ownBattle(seed){
  if(LIVE)return liveBegin();
  var mine=PRACTICE?null:shipOf(OWN.ship);if(mine)U.kinds=mine.slice();
- if(PRACTICE)U.kinds=['standard','standard','standard','standard','standard'];   /* all five parts Standard, for both ships (Marc, 29 November) */
+ if(PRACTICE)U.kinds=B.practiceShip();   /* the practice ship, the same for both ships (Marc, 29 November; 5 AP in every part since 5 December) */
  var P=ownPlan(),foe,fk=U.kinds.slice(),fl=P.lvl2;
  if(FOE){foe=FOE.deck.slice();fk=['standard','standard','standard','standard','standard'];fl=[];}   /* a named opponent in the story (Chief Nok): their own fixed deck, five Standard parts */
  else if(RIVAL){seed=RIVAL.seed||seed;var R=rivalPlan(seed);foe=R.deck;fk=shipOf(RIVAL.ship)||rivalParts();fl=R.lvl2;}   /* the classmate's own deck, ship and upgrades; the server's seed, so the deal can be played again */
@@ -1723,9 +1748,9 @@ function livePost(){if(!LV)return;var S=U.S,w=(LV.begun&&!U.anim&&!LV.hold&&S&&!
 function drawLive(){
  var nm=liveName(),sh=liveShip(1-LIVE.seat);
  el('otitle').textContent='A live battle with '+nm;
- el('ostory').textContent=nm+' is in the Launch Bay too, on another iPad. You each fly your own ship and make your own choices. Both ships fly the practice deck and five Standard parts. You have '+(LIVE.seconds||60)+' seconds for each choice; if time runs out, the computer chooses for you. If you leave, the computer flies your ship to the end. You win when all five of the other ship’s parts are at 0.';
+ el('ostory').textContent=nm+' is in the Launch Bay too, on another iPad. You each fly your own ship and make your own choices. Both ships fly the practice deck and '+practiceWords()+'. You have '+(LIVE.seconds||60)+' seconds for each choice; if time runs out, the computer chooses for you. If you leave, the computer flies your ship to the end. You win when all five of the other ship’s parts are at 0.';
  el('ostake').style.display='none';el('ogo').textContent='Start the battle';el('oback').textContent='Leave';
- el('oenemy').textContent=nm+'’s ship'+(sh?' ('+sh+')':'')+' has the same '+B.practiceDeck().length+' cards and the same five Standard parts. In the battle it is called "the enemy".';
+ el('oenemy').textContent=nm+'’s ship'+(sh?' ('+sh+')':'')+' has the same '+B.practiceDeck().length+' cards and the same practice ship. In the battle it is called "the enemy".';
  if(LIVE.cards_version&&DATA.version&&LIVE.cards_version!==DATA.version){   /* the two iPads must hold the same cards */
   el('otitle').textContent='Please reload the game';el('ostory').textContent='The cards have changed since this game was opened. Close the game, open it again, and go back to the Launch Bay.';
   el('ogo').style.display='none';el('oback').textContent='Back';LV.stopped=true;
@@ -1739,23 +1764,23 @@ function drawFriend(){
  var nm=liveName(),sh=liveShip(1-LIVE.seat),F=friendPlan(),me=F.me,ot=1-me,L=F.L,P=F.mine,pm=!!L.practice[me],po=!!L.practice[ot];
  el('otitle').textContent='A friendly battle with '+nm;
  /* [5 December] one child without their own ship yet: say plainly who flies what, on each iPad */
- var who=pm?nm+' flies their own ship. You fly the station\u2019s practice ship: five Standard parts and the practice deck.':po?'You fly your own ship, with your own cards and your own upgrades. '+nm+' flies the station\u2019s practice ship: five Standard parts and the practice deck.':'You each fly your own ship, with your own cards and your own upgrades.';
+ var who=pm?nm+' flies their own ship. You fly '+practiceWords()+', and the practice deck.':po?'You fly your own ship, with your own cards and your own upgrades. '+nm+' flies '+practiceWords()+', and the practice deck.':'You each fly your own ship, with your own cards and your own upgrades.';
  el('ostory').textContent=nm+' is in the Launch Bay too, on another iPad. '+who+' Nothing is won or lost: no card moves, whoever wins. It is a friendly battle, for fun. You have '+(LIVE.seconds||60)+' seconds for each choice; if time runs out, the computer chooses for you. If you leave, the computer flies your ship to the end. You win when all five of the other ship’s parts are at 0.';
  el('ostake').style.display='none';el('ogo').textContent='Start the battle';el('oback').textContent='Leave';
  el('oenemyh').textContent=sh?'The '+sh+', '+nm+'’s ship':nm+'’s ship';
  U.kinds=L.kinds[me].slice();
  el('oship').innerHTML=U.kinds.map(function(k,i){var p=typeof k==='object'?{id:'S'+(i+1),part:B.PARTS[i],kind:k.kind,name:k.name,hp:k.hp,ap:k.ap,text:''}:DATA.parts.filter(function(x){return x.part===B.PARTS[i]&&x.kind===k;})[0];return '<button type="button" data-i="'+i+'" tabindex="-1">'+partSVG(p,'O'+i)+'</button>';}).join('');
  var st=L.kinds[me].some(function(k){return typeof k==='object';});
- el('oshiph').textContent=pm?'Your ship: the station\u2019s practice ship, five Standard parts':'Your ship'+(liveShip(LIVE.seat)?', the '+liveShip(LIVE.seat):'')+(st?', as you fitted it at the station':(L.kinds[me].some(function(k){return k!=='standard';})?', with your own part cards':''));
+ el('oshiph').textContent=pm?'Your ship, '+practiceWords():'Your ship'+(liveShip(LIVE.seat)?', the '+liveShip(LIVE.seat):'')+(st?', as you fitted it at the station':(L.kinds[me].some(function(k){return k!=='standard';})?', with your own part cards':''));
  var t=(pm?'Your deck: the practice deck, the same '+P.deck.length+' cards for everyone, shuffled.':'Your deck: '+P.deck.length+' cards, shuffled.')+' You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
  if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
  if(L.spy[me])t+='\nYour Spy for this battle: '+B.card(L.spy[me]).name+'.';
- if(st&&L.kinds[me].some(function(k,i){var q=(LIVE.own[me].ship||[]).filter(function(x){return x&&x.name===k.name;})[0];return q&&+q.hp<B.SHIP_FLOOR;}))t+='\nIn a battle, every part you fitted has at least '+B.SHIP_FLOOR+' HP.';
+ if(st&&!L.practice[me])t+='\nYour parts have the same HP and AP as at the station.';   /* [5 December] */
  t+='\nNothing is won or lost: it is a friendly battle.';
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';el('ospyrow').style.display='none';
  var on=L.lvl2[ot].length;
- el('oenemy').textContent=po?nm+' flies the station\u2019s practice ship'+(sh?' (called the '+sh+' in the battle)':'')+': five Standard parts and the practice deck, '+L.decks[ot].length+' cards, shuffled. You see '+nm+'\u2019s cards only when they are played.':nm+'’s ship'+(sh?' ('+sh+')':'')+' flies '+nm+'’s own deck: '+L.decks[ot].length+' cards, shuffled'+(on?', and '+on+' part'+(on===1?'':'s')+' at Level 2':'')+'. You see '+nm+'’s cards only when they are played.'+(sh?' In the battle it is called the '+sh+'.':'');
+ el('oenemy').textContent=po?nm+' flies '+practiceWords()+(sh?' (called the '+sh+' in the battle)':'')+', and the practice deck, '+L.decks[ot].length+' cards, shuffled. You see '+nm+'\u2019s cards only when they are played.':nm+'’s ship'+(sh?' ('+sh+')':'')+' flies '+nm+'’s own deck: '+L.decks[ot].length+' cards, shuffled'+(on?', and '+on+' part'+(on===1?'':'s')+' at Level 2':'')+'. You see '+nm+'’s cards only when they are played.'+(sh?' In the battle it is called the '+sh+'.':'');
  liveVersion();
 }
 /* the two iPads must hold the same cards */
@@ -1764,7 +1789,7 @@ function liveVersion(){if(LIVE.cards_version&&DATA.version&&LIVE.cards_version!=
   el('ogo').style.display='none';el('oback').textContent='Back';LV.stopped=true;}}
 function liveBegin(){
  if(LV.stopped)return;
- var pd=B.practiceDeck(),STD5=['standard','standard','standard','standard','standard'],K=[STD5,STD5],D=[pd,pd],L2=[[],[]];
+ var pd=B.practiceDeck(),PS=B.practiceShip(),K=[PS,PS],D=[pd,pd],L2=[[],[]];   /* [5 December] the practice ship on both seats */
  if(FRIEND){var F=friendPlan().L;K=F.kinds;D=F.decks;L2=F.lvl2;}   /* a friendly battle: each seat's own ship and deck, the same on both iPads */
  var me=LIVE.seat===1?1:0,ot=1-me;
  U.opts=B.defaults();U.kinds=K[me].slice();

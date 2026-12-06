@@ -135,12 +135,12 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
     if (look) { await A.fr.locator('#olook').click(); await sleep(200); const g = await A.fr.locator('#ogrid').innerText().catch(() => ''); const n = await A.fr.locator('#ogrid .dc').count();
       want('"Look at my deck" shows Nova\'s own 20 cards', n === 20, n); await A.fr.locator('#odeckv button').first().click().catch(() => {}); await A.inner(() => { document.getElementById('odeckv').className = 'ov'; }); }
     let looks = 0, worst = '';
-    for (let t = 0; t < 4000 && !(A.over && Bp.over); t++) {
+    for (let t = 0; t < 8000 && !(A.over && Bp.over); t++) {
       await poll(A); await poll(Bp); await child(A); await child(Bp);
       if (t % 3 === 2) { const x = await state(A), y = await state(Bp); if (x && y && x.n === y.n) { looks++; const m = mirror(x, y); if (m) worst = m + ' at move ' + x.n; } }
       if (t === 30) { if (SHOTS) { await A.page.screenshot({ path: path.join(SHOTS, 'friendly_battle_1180x745.png') }); await Bp.page.screenshot({ path: path.join(SHOTS, 'friendly_battle_820x1180.png') }); }
         const la = await A.inner(() => document.getElementById('eatk').textContent + ' | ' + document.getElementById('stagewrap').textContent).catch(() => ''), lb = await Bp.inner(() => document.getElementById('eatk').textContent).catch(() => '');
-        want('in the battle the top bar and the stage name the classmate\'s ship ("THE KIND FOX"), never "ENEMY"', /THE KIND FOX ATTACK/.test(la) && /THE KIND FOX/.test(la.split(' | ')[1] || '') && !/ENEMY/.test(la) && /CADET NOVA/.test(lb), la.slice(0, 200) + ' / ' + lb); }
+        want('in the battle the top bar and the stage name the classmate\'s ship ("THE KIND FOX"), never "ENEMY"', /THE KIND FOX ATTACK/.test(la) && /THE KIND FOX/.test(la.split(' | ')[1] || '') && !/ENEMY/.test(la) && (/CADET NOVA/.test(lb) || lb === 'NO ATTACK'), la.slice(0, 200) + ' / ' + lb); }   /* 'NO ATTACK': at that moment Nova's ship fired nothing that round (the bar then names no one), seen once on 124.14 */
       await sleep(30);
     }
     const sa = await state(A);
@@ -168,21 +168,21 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
       const r3 = await N({ action: 'room' }); await N({ action: 'invite', to: r3.here.find(h => h.cadet === 'Cadet Orbit').id, kind: 'friendly', ship: { kinds: ['standard', 'standard', 'standard', 'striker', 'standard'] } });
       const o3 = await O({ action: 'room' }), y3 = await O({ action: 'invite_answer', id: o3.invites[0].id, yes: true, ship: { ship: [{ part: 'Weapons', name: 'Mega Gun', hp: 99, ap: 99 }] } });
       BID = y3.battle.id; const f3 = await N({ action: 'live', battle: BID, seen: 0, wait: null }), sh = f3.own[0].ship || [];
-      want('on by default: the server sends Nova\'s station ship, from her saved game (Stellar Reactor, Pulsar Phaser 0 HP ...)', sh.length === 5 && sh[0].name === 'Stellar Reactor' && sh[3].name === 'Pulsar Phaser' && sh[3].hp === 0 && sh[3].tier === 'red', JSON.stringify(sh));
+      want('on by default: the server sends Nova\'s station ship, from her saved game (Stellar Reactor 40/5, Pulsar Phaser 5/15 ...: the table of 6 December)', sh.length === 5 && sh[0].name === 'Stellar Reactor' && sh[0].hp === 40 && sh[0].ap === 5 && sh[3].name === 'Pulsar Phaser' && sh[3].hp === 5 && sh[3].ap === 15 && sh[3].tier === 'red', JSON.stringify(sh));
       want('on by default: Orbit fitted only four parts, so no station ship; a ship claimed in the request is ignored', !('ship' in f3.own[1]), JSON.stringify(f3.own[1].ship));
       const A = await iPad(0, N, [1180, 745]), Bp = await iPad(1, O, [820, 1180]);
       await A.fr.locator('#ownsetup.open').waitFor(); await Bp.fr.locator('#ownsetup.open').waitFor();
       const w3 = await words(A);
-      want('Nova\'s first screen: "Your ship, as you fitted it at the station", and the 5 HP floor in words', /as you fitted it at the station/.test(w3.ship) && /every part you fitted has at least 5 HP/.test(w3.deck), w3.ship + ' | ' + w3.deck);
+      want('Nova\'s first screen: "Your ship, as you fitted it at the station", and "Your parts have the same HP and AP as at the station."', /as you fitted it at the station/.test(w3.ship) && /Your parts have the same HP and AP as at the station\./.test(w3.deck), w3.ship + ' | ' + w3.deck);
       if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'friendly_station_ship_1180x745.png') });
       let looks = 0, worst = '', first3 = null;
-      for (let t = 0; t < 4000 && !(A.over && Bp.over); t++) {
+      for (let t = 0; t < 8000 && !(A.over && Bp.over); t++) {
         await poll(A); await poll(Bp); await child(A); await child(Bp);
         if (t % 3 === 2) { const x = await state(A), y = await state(Bp); if (!first3 && x) first3 = x; if (x && y && x.n === y.n) { looks++; const m = mirror(x, y); if (m) worst = m + ' at move ' + x.n; } }
         await sleep(30);
       }
       const P0 = first3 && first3.start.kinds[0];
-      want('in the battle Nova flies the station ship: the Pulsar Phaser has 5 HP (the floor), the Stellar Reactor 30 + 4 for her Level 2 Engine', P0 && P0[3].name === 'Pulsar Phaser' && P0[3].hp === 5 && P0[0].name === 'Stellar Reactor' && first3.P[0].parts[0].max === 34, JSON.stringify(P0 && P0.map(k => [k.name, k.hp])));
+      want('in the battle Nova flies the station ship: the Pulsar Phaser has 5 HP (the floor), the Stellar Reactor 40 (gold, on the battle\'s scale) + 4 for her Level 2 Engine', P0 && P0[3].name === 'Pulsar Phaser' && P0[3].hp === 5 && P0[0].name === 'Stellar Reactor' && first3.P[0].parts[0].max === 44, JSON.stringify(P0 && P0.map(k => [k.name, k.hp])));
       want('Orbit (no full station ship) flies his part cards, the same on both iPads', first3 && first3.start.kinds[1][1] === 'lucky', JSON.stringify(first3 && first3.start.kinds[1]));
       want('on by default: the battle ends on both iPads, exact mirrors all through (' + looks + ' looks)', !!(A.over && Bp.over) && looks > 3 && !worst, worst);
       want('no error on either page (on by default)', !A.errs.length && !Bp.errs.length, A.errs.concat(Bp.errs).join(' | '));
