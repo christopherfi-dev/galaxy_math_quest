@@ -1,3 +1,7 @@
+// RETIRED (version 113, 30 November; moved here on 6 December). It played the old six-room mission ship, which Tally Station replaced in version 113:
+// a save on the old ship is moved to Tally Station when it loads, and nothing in the game calls goStardustShip() (only station_online_test.js and
+// still_picture_test.js reach the old ship that way, to check its pictures). Tally Station is checked by checks/tally_*_test.js (tally_test.js took this one's
+// place). Kept for its history; it is not run. If it is run, it fails, because the ship's rooms and words it expects are gone.
 // Plays the whole of Operation Stardust (the mission ship in Galaxy Databa) in prototypes/kis_station_sketch.html.   [Proposal]
 //
 // NUMBERS (once, on the iPad screen):
@@ -35,7 +39,7 @@ const CHECK = 26692101;      // the same number is in checks/stardust_quest_chec
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(name + ': ' + m.text()); });
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); localStorage.setItem('gmq-words', 'open'); localStorage.setItem('gmq-rats', 'off'); localStorage.setItem('gmq-wisps', 'off'); } catch (e) {} });
-    await p.goto('file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html')); await p.waitForTimeout(300);
+    await p.goto('file://' + path.resolve(__dirname, '..', '..', 'prototypes', 'kis_station_sketch.html')); await p.waitForTimeout(300);
     const ok = (c, what) => { if (!c) bad.push(`${name}: ${what}`); }, expect = (got, re, what) => { if (!re.test(String(got))) bad.push(`${name}: ${what}: got "${String(got).slice(0, 240)}"`); };
     const last = () => p.evaluate(() => lines[lines.length - 1].text || '');
     const idle = async () => { for (let i = 0; i < 250; i++) { if (await p.evaluate(() => !SM.route.length && !SM.then)) return; await p.waitForTimeout(80); } bad.push(name + ': still walking'); };
