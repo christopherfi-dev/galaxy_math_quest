@@ -3,7 +3,7 @@
 The page with Copy buttons: https://christopherfi-dev.github.io/galaxy_math_quest/teacher/server-update.html
 
 
-For Marc's test folder (/gmq-test/). Updated 6 December 2026: game 124.13 and server 0.4.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks. Seven steps, about 10 minutes. Do it between lessons.
+For Marc's test folder (/gmq-test/). Updated 6 December 2026: game 124.13 and server 0.4.3. Battles end when a child leaves or their iPad goes off, so classmates are free to start a new one. A finished ship can battle a classmate who is not finished yet. Power Allocation is played by tapping blocks (on the class link, once the server is done). Seven steps, about 10 minutes. Do it between lessons.
 
 Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.
 
@@ -85,9 +85,9 @@ The last number should be 646 or more (the room pictures).
 
 - Your site + /gmq-test/: it says Sketch version 124.13.
 
-- The class link has 124.13 too. Each iPad gets it the next time the page is opened, and a child keeps their game.
+- A battle on two iPads (about 5 minutes), on your site + /gmq-test/ (it already has 124.13). Log in as two cadets on two iPads, and start a live battle between them. On the first iPad, close the game in the middle of the battle. The second iPad goes on: the computer flies the first ship. Finish the battle. Then open the game again on the first iPad: it says once how the battle ended, and it can invite someone new straight away. Nobody is told "still in a battle".
 
-- A battle on two iPads (about 5 minutes). Log in as two cadets on two iPads, and start a live battle between them. On the first iPad, close the game in the middle of the battle. The second iPad goes on: the computer flies the first ship. Finish the battle. Then open the game again on the first iPad: it says once how the battle ended, and it can invite someone new straight away. Nobody is told "still in a battle".
+- Then write to the main thread: "The server is done. Move the class link to 124.13." The class link moves to 124.13 after that, never before, so the new game never meets the old server. Each iPad gets it the next time the page is opened, and a child keeps their game.
 
 - If it still shows an old version after a minute, PHP may keep old code. Look first:
 
