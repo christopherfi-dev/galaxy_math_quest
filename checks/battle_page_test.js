@@ -424,6 +424,37 @@ async function act(page, name, flags, size) {
       await idle(page);
       await page.locator('#bnew').tap();
 
+      // ---- [124.17; Source: Marc, 6 December] the turn cards: the opened card says whether this is the moment (the enemy leads, so its order is seen)
+      for (const [enemy, card, want, label] of [
+        ['A08', 'D28', ["The enemy's hit is 50. It misses you.", "The enemy's order is an attack card, so Trap Net works: you fire its hit back instead of your own attack.", 'Your attack: 50.'], 'Trap Net against Twin Tens (an attack card): it works, and you fire its 50 back'],
+        ['D02', 'D28', ["The enemy's order is not an attack card, so Trap Net does nothing, and you do not fire this round."], 'Trap Net against a block card: it does nothing, and you do not fire'],
+        ['A06', 'D29', ["The enemy's hit is 40.", 'That is 40 or more, so Shadow Cloak works: you add 10 to your attack.', 'Your attack: 30 + 10 = 40.'], 'Shadow Cloak against a hit of 40: it works'],
+        ['A01', 'D29', ["The enemy's hit is 35.", 'That is less than 40, so Shadow Cloak does nothing, and you do not fire this round.'], 'Shadow Cloak against a hit of 35: it does nothing, and you do not fire']]) {
+        await page.evaluate(() => window.GMQB.setSeed(5));
+        await page.locator('#sgo').tap();
+        await page.evaluate('(function(){' + PUT + 'var U=window.GMQB.U,S=U.S;S.leader=1;put(S.P[1],"' + enemy + '",0);put(S.P[0],"' + card + '",0);U.cpuLead=0;})()');
+        await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+        await page.locator('.hc.mine').nth(0).tap();
+        st = await state(page);
+        pass(name + ': ' + label, want.every(w => st.fore.indexOf(w) >= 0), st.fore);
+        if (enemy === 'A08' || enemy === 'A01') await shot(page, name + '_9f_turn_' + card + '_' + enemy);
+        await page.locator('#playit').tap();
+        let g7 = 0; while (g7++ < 60) { st = await state(page); if (st.phase === 'roundend' || st.over) break; await act(page, name, flags, size); }
+        await idle(page);
+        await page.locator('#bnew').tap();
+      }
+      // leading, the turn card is a guess: the opened card gives Marc's full words, and says to keep it until you answer
+      await page.evaluate(() => window.GMQB.setSeed(5));
+      await page.locator('#sgo').tap();
+      await page.evaluate('(function(){' + PUT + 'var U=window.GMQB.U,S=U.S;S.leader=0;put(S.P[0],"D28",0);U.cpuLead=-1;})()');
+      await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+      await page.locator('.hc.mine').nth(0).tap();
+      st = await state(page);
+      pass(name + ': leading with Trap Net: the opened card gives its full words and says to keep it until you answer', st.fore.indexOf('If the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round.') >= 0 && st.fore.indexOf('You go first, so you cannot see the enemy\'s order yet. It is safer to keep this card until you answer.') >= 0, st.fore);
+      await shot(page, name + '_9g_turn_lead');
+      await page.locator('#popx').tap();
+      await page.locator('#bnew').tap();
+
       // ---- Marc's rule of 22 November: a shield card puts a broken Main Shield back up. It is how the page starts; the two narrower rules are switches.
       for (const [idx, cardId, upN, works, what] of [[0, 'R05', 10, true, 'as the page starts, a card that adds to the Main Shield'], [0, 'D01', 8, true, 'as the page starts, a block card'], [1, 'D01', 8, false, 'with the switch on "only a card that adds to the Main Shield", a block card'], [2, 'R05', 10, false, 'with the switch on "Shield Reborn only", Shield Spark']]) {
         await page.locator('#srules').tap();

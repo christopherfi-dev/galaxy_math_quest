@@ -1666,3 +1666,17 @@ These are Marc's words, tidied. They are not on the form above.
 - **Why:** at 3 HP, one Spy (even the common Probe Drone, 3) took a child's Weapons, and that child could not attack for the rest of the battle. Now no single Spy can: the strongest single-part Spy, Night Owl, does 7. `lucky_draw_test` checks this against the card list, so a stronger Spy added later is caught.
 - **Not changed (Marc later):** the Pulsar Phaser's words, "The best defense is a strong offense." With 10 AP it has the same attack as the green Standard Arsenal.
 - **SHIP_FLOOR** stays 1 HP. Today no station part, part card or practice part has less than 5 HP, so it changes nothing.
+
+### 6 December — the turn cards built (124.17, cards v1.4, the battles-end builder)
+
+- **Marc's words (through the main thread):** "I agree to recommendations", then "yes to the others".
+- **Built:** Trap Net (D28, epic) and Shadow Cloak (D29, common), as in `proposals/GMQ_Turn_Cards_v1_2026-12-06.md` (Trap Net version 2; Shadow Cloak with the +10). Shadow Cloak replaces Ten-Tile Wall in the practice deck. The card list is catalogue v1.4.
+- **Card faces:** a face holds 4 lines of words, and Marc's full words take 6 and 7. So the faces read:
+  - Trap Net: "Enemy plays an attack card? It misses you. You fire its hit back. If not, you do not fire."
+  - Shadow Cloak: "Hit of 40 or more? It misses you. Add 10 to your attack. Less? You do not fire." (it must also fit the order box over a ship: 3 lines of 30 letters)
+  - Marc's full words are in the help list, and on the opened card when the child leads. [Proposal: Marc may want other short words.]
+- **Pictures:** both cards use the dodge picture (the same as Wormhole Zip). A net of light or a ship in a dark cloud would need new symbols in the shared card drawing; not made yet.
+- **What the child reads, when the enemy leads and the card is opened:** "The enemy's hit is 50. It misses you. The enemy's order is an attack card, so Trap Net works: you fire its hit back instead of your own attack. Your attack: 50." Or: "The enemy's hit is 35. That is less than 40, so Shadow Cloak does nothing, and you do not fire this round." When the child leads: Marc's full words, then "You go first, so you cannot see the enemy's order yet. It is safer to keep this card until you answer."
+- **[Proposal] kept out of the starter pack** (`starter_pack.leave_out` in the card list): so every child's 15 station cards stay exactly as before. Without this, adding cards changes which 15 cards a seed deals, and a child part-way through the station could get a different pack. Both cards are earned on the planets (Trap Net at the epic rate), and every child meets Shadow Cloak in the practice deck.
+- **Both cards need the Shield Generator** (as Wormhole Zip does): without it, the card does nothing and the ship fires as usual.
+- **Measures (1,000 battles a row):** two finished ships, where one also owns the new card: Trap Net 56 wins in 100, Shadow Cloak 53, both 59 (against 42 when the extra card is a plain Ten-Tile Wall). Practice v practice with the new deck: 45.6/40.2/14.2, 14.1 rounds (old deck 41.4/41.6/17.0). A just-finished child v the practice side: 77 (old deck 84).

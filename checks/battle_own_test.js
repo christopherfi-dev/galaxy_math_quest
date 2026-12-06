@@ -70,7 +70,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     // 3. the end of today's game: 86 cards, 76 in the deck (one Spy of eleven)
     await openFor('end');
     t = await fr.locator('#odeck').textContent() + ' ' + await fr.locator('#ospyp').textContent();
-    want(name + ': a cadet with 86 cards: every battle card is in, with one Spy', /Your deck: 76 cards/.test(t) && /You have 11 Spy cards\. One goes in your deck/.test(t), t);
+    want(name + ': a cadet with 86 cards: every battle card is in, with one Spy', /Your deck: 77 cards/.test(t) && /You have 10 Spy cards\. One goes in your deck/.test(t), t);
     want(name + ': 86 cards, and still no deck on the start screen', await inner(() => document.querySelectorAll('#ownsetup .dc').length === document.querySelectorAll('#ospies .dc').length));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_4_end.png') });
     await fr.locator('#oback').click(); await closed();
