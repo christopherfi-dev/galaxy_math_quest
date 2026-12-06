@@ -1848,14 +1848,14 @@ async function netStart() { if (!/^https?:$/.test(location.protocol)) return net
 function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); mine = sessionStorage.getItem(NETKEY) === r.name && (had < 0 || had >= (r.rev || 0)); } catch (e) {}      /* [server 0.3] keep this device's game only if it is at least as new as the server's */
   if (!mine) {                                                   /* this device may hold another cadet's game, or none. Take the server's, then start the page again with it. */
     return netFirst(r); }
-  NET.liveUsed = +r.live_used || 0; netAfter(); NET.on = true; nearSet(!!(r.share && r.share.near === 'on')); NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
+  NET.liveUsed = +r.live_used || 0; netAfter(); NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
   try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
 /* [v124.2] once netAdopt has the cadet in (and their game is not open on another iPad), the game starts. A wrapper, so the server patch's own text
    (engines/gmq-world/wiring/net_v03.js, change 4) stays exactly as it made it. */
 { const adopt = netAdopt; netAdopt = function (r) { let note = ''; try { note = sessionStorage.getItem('gmq-net-note') || ''; if (note) sessionStorage.removeItem('gmq-net-note'); } catch (e) {}
-  const x = adopt(r);
+  const x = adopt(r); try { if (NET.on) nearSet(!!(r.share && r.share.near === 'on')); } catch (e) {}      /* [124.18] the Desk's "Seeing each other" switch, from the log-in answer */
   if (NET.on && !NET.moved) { if (note) { if (widget && widget.kind === 'netwait') closeToy(); say(note); } netOpen(); if (note && !lines.some(l => l.text === note)) say(note); }      /* and again if the game's opening cleared the strip (the cadet's faces do: server_wiring_test) */      /* [124.6] the server's note ("Your Commander changed your game.") first, on its reading card, and then the game's own opening, which queues after it (server_zip_test 8.5). The "Getting your game ready…" desk closes first: said under it, the note opened no card, and the ship-name picker covered it (124.2; battle_way_test 7) */
   else if (note) { try { if (!sessionStorage.getItem('gmq-net-note')) sessionStorage.setItem('gmq-net-note', note); } catch (e) {} }      /* the page starts again (netFirst): the note waits for it */
   return x; }; }
