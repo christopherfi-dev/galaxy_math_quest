@@ -10,7 +10,8 @@ For Marc. Game version 124.18, server 0.4.4. One page.
 - The Desk also shows how many cadets are **in space now** and **in places**.
 - Battles in space need **"Live battles in the battle room"** to be on as well (it is on today).
 - **When it is off:** the game is as it was. The space map shows two pretend ships, as before. No classmate is drawn anywhere. The iPads do not ask the server anything about it.
-- A child sees the change the next time their game saves (within a minute or so).
+- Switching it on or off reaches each iPad within about a minute (the next time its game saves). A battle already running goes on.
+- **Before the first lesson, check the Desk's names setting.** With "ship name only", a child who has no ship name yet shows as "A classmate".
 
 ## 2. What a child sees
 
@@ -48,6 +49,7 @@ For Marc. Game version 124.18, server 0.4.4. One page.
 ## 5. Known limits
 
 - **On a phone**, the map is small. If 16 ships park at one galaxy, some are shown as one sign, "+9 ships". Tap it to hear their names.
+- Many classmates on one spot (everyone arrives at the same place) are spread a little apart. Only the nearest few show their names; tap any cadet to hear who it is.
 - A classmate standing at a secret's spot is drawn a little to the side, so nobody learns where to search. A classmate in a part this child has not reached yet is not drawn.
 - **A page opened as a file on a computer** shows the old drawn astronaut, not the picked cadet. This never happens in class (the class link and the server show the cadets).
 - **No chat.** Nothing a child types ever reaches another child. Only names, ships, part colours and where they stand are shared.

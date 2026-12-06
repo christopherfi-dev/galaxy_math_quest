@@ -3435,7 +3435,7 @@ function frame1(now) {
   for (const d of DUST) { d.t -= dt; cx.fillStyle = `rgba(200,210,225,${Math.max(0, d.t) * .6})`; circ(sx(d.x), sy(d.y) - (.5 - d.t) * ts * .2, ts * (.05 + (.5 - d.t) * .12)); cx.fill(); } while (DUST.length && DUST[0].t <= 0) DUST.shift();
   // things and people, sorted so nearer ones overlap further ones
   const order = ['stack', 'crate', 'ship', 'locker', 'panel', 'robot', 'table', 'drawer', 'chair', 'console', 'trainer', 'chest', 'core', 'toolbox', 'cannon', 'ammo', 'junk', 'battery', 'easel', 'bench'].map(id => [objTiles(id)[0][1] + (id === 'ship' ? 2.4 : 0), () => drawObj(id)]);
-  order.push([10.4, drawCargo]); order.push([P.y, drawPlayer]); Object.keys(NEARST).forEach(k => { const o = NEARST[k]; if (o.room === S.room) order.push([o.y - .005, () => nearStationDraw(o)]); });      /* [124.18] classmates in this room */ if (S.bot) order.push([BOT.y - .01, () => botDraw(sx(BOT.x) + ts / 2, sy(BOT.y) + ts / 2, true)]);
+  order.push([10.4, drawCargo]); order.push([P.y, drawPlayer]); Object.keys(NEARST).forEach(k => { const o = NEARST[k]; if (o.room === S.room) order.push([o.y - .005, () => nearStationDraw(o)]); }); if (Object.keys(NEARST).length) order.push([1e9, () => nearTagFlush(sx(P.x) + ts / 2, sy(P.y))]);      /* [124.18] classmates in this room */ if (S.bot) order.push([BOT.y - .01, () => botDraw(sx(BOT.x) + ts / 2, sy(BOT.y) + ts / 2, true)]);
   order.sort((a, b) => a[0] - b[0]).forEach(o => o[1]());
   drawDrones(dt);
   if (battle) drawField();
@@ -3665,16 +3665,16 @@ const nearPName = m => m.cadet || (m.ship ? `The cadet of the ${m.ship}` : 'A cl
 function nearTallyKeep(roomId) { const R = TALLY.api && TALLY.api.ROOMS[roomId]; if (!R) return []; const ids = NEARHIDE_T[roomId] || [], out = [];
   R.spots.forEach(sp => { if (ids.indexOf(sp.id) < 0 || !sp.box) return; const b = sp.box; out.push([b[0] - 110, b[1] - 110, b[2] + 110, b[3] + 160]); if (sp.stand) out.push([sp.stand[0] - 230, sp.stand[1] - 170, sp.stand[0] + 230, sp.stand[1] + 170]); });
   return out; }
-function nearTallySpot(roomId, x, y, me) { const api = TALLY.api, R = api && api.ROOMS[roomId]; if (!R) return null; const keep = nearTallyKeep(roomId);
-  const bad = (px, py) => !api.walkable(R, px, py) || keep.some(b => px > b[0] && px < b[2] && py > b[1] && py < b[3]) || (me && Math.hypot(px - me[0], (py - me[1]) * 1.6) < 110);
+function nearTallySpot(roomId, x, y, me, taken) { const api = TALLY.api, R = api && api.ROOMS[roomId]; if (!R) return null; const keep = nearTallyKeep(roomId); taken = taken || [];
+  const bad = (px, py) => !api.walkable(R, px, py) || keep.some(b => px > b[0] && px < b[2] && py > b[1] && py < b[3]) || (me && Math.hypot(px - me[0], (py - me[1]) * 1.6) < 110) || taken.some(t => Math.hypot(px - t[0], (py - t[1]) * 1.6) < 125);      /* [124.20] never on another classmate: a pile at a start point spreads out */
   if (!bad(x, y)) return [x, y];
   for (let r = 40; r <= 1600; r += 40) for (let k = 0; k < 32; k++) { const a = k / 32 * Math.PI * 2, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * .55; if (px > 40 && px < 1960 && py > 0 && py < 1125 && !bad(px, py)) return [Math.round(px), Math.round(py)]; }
   return null; }
 /* the KIS Station: secret tiles, and the tiles beside them */
 let NEARSECT = null;
 function nearSecTiles() { if (NEARSECT) return NEARSECT; NEARSECT = []; Object.keys(NEARSEC_S).forEach(k => { try { (objTiles(NEARSEC_S[k]) || []).forEach(t => NEARSECT.push(t)); } catch (e) {} }); return NEARSECT; }
-function nearStationSpot(x, y) { const sec = nearSecTiles(), me = [Math.round(P.x), Math.round(P.y)];
-  const ok = (tx, ty) => G[ty] && G[ty][tx] && G[ty][tx].room === S.room && walkable(tx, ty) && !(tx === me[0] && ty === me[1]) && !sec.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
+function nearStationSpot(x, y, taken) { const sec = nearSecTiles(), me = [Math.round(P.x), Math.round(P.y)]; taken = taken || [];
+  const ok = (tx, ty) => G[ty] && G[ty][tx] && G[ty][tx].room === S.room && walkable(tx, ty) && !(tx === me[0] && ty === me[1]) && !taken.some(t => t[0] === tx && t[1] === ty) && !sec.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
   const x0 = Math.round(x), y0 = Math.round(y); if (ok(x0, y0)) return [x0, y0];
   for (let r = 1; r <= 14; r++) { let best = null, bd = 1e9; for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const tx = x0 + dx, ty = y0 + dy, d = dx * dx + dy * dy; if (d < bd && ok(tx, ty)) { bd = d; best = [tx, ty]; } } if (best) return best; }
   return null; }
@@ -3682,10 +3682,10 @@ function nearStationSpot(x, y) { const sec = nearSecTiles(), me = [Math.round(P.
 function nearPlaceSync() {
   const api = TALLY.api;
   if (api && api.setMates) { if (S.mode === 'tally' && NEAR.live) { const t = TS();
-      api.setMates(NEAR.mates.filter(m => m.place === 'tally' && m.room === t.room && m.x != null).map(m => { const p = nearTallySpot(t.room, m.x, m.y, [t.x, t.y]); return p && { id: m.id, look: m.look || 1, face: m.face || 'front', x: p[0], y: p[1], room: t.room, name: nearPName(m) }; }).filter(Boolean)); }
+      const taken = []; api.setMates(NEAR.mates.filter(m => m.place === 'tally' && m.room === t.room && m.x != null).sort((a, b) => a.id < b.id ? -1 : 1).map(m => { const p = nearTallySpot(t.room, m.x, m.y, [t.x, t.y], taken); if (p) taken.push(p); return p && { id: m.id, look: m.look || 1, face: m.face || 'front', x: p[0], y: p[1], room: t.room, name: nearPName(m) }; }).filter(Boolean)); }
     else api.setMates([]); }
   const keep = {};
-  if (S.mode === 'station' && NEAR.live) NEAR.mates.forEach(m => { if (m.place !== 'station' || m.room !== S.room || m.x == null) return; const p = nearStationSpot(m.x, m.y); if (!p) return; keep[m.id] = 1;
+  const takenS = []; if (S.mode === 'station' && NEAR.live) NEAR.mates.slice().sort((a, b) => a.id < b.id ? -1 : 1).forEach(m => { if (m.place !== 'station' || m.room !== S.room || m.x == null) return; const p = nearStationSpot(m.x, m.y, takenS); if (!p) return; takenS.push(p); keep[m.id] = 1;
     const o = NEARST[m.id] && NEARST[m.id].room === S.room ? NEARST[m.id] : (NEARST[m.id] = { x: p[0], y: p[1] }); Object.assign(o, { tx: p[0], ty: p[1], look: m.look || 1, face: m.face || 'front', name: nearPName(m), room: S.room, m }); if (calm) { o.x = p[0]; o.y = p[1]; } });
   Object.keys(NEARST).forEach(k => { if (!keep[k]) delete NEARST[k]; }); nearLineSync(); nearTileSync(); snap = true; }
 /* a painted cadet on the game's canvas (the KIS Station): the same pictures as Tally Station's. Until a picture has loaded, the drawn astronaut stands in. */
@@ -3702,9 +3702,8 @@ function nearStationDraw(o) { const now = tNow, dt = Math.min(.1, now - (o.t || 
   if (calm || d > 8) { o.x = o.tx; o.y = o.ty; } else if (d > .01) { const f = Math.min(1, st / d); o.x += dx * f; o.y += dy * f; o.step = (o.step || 0) + st; }
   const X = sx(o.x) + ts / 2, Y = sy(o.y) + ts / 2 - ts * .1, s = ts * 1.36;
   if (!nearPaint(X, Y, s, o.look, o.face, d > .01 && !calm, o.step || 0)) drawAstro(X, Y, s, false, { front: 'down', back: 'up' }[o.face] || o.face, 0);
-  cx.font = `700 ${Math.max(11, ts * .32)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(o.name).width + 12, ty = Y - s * .62; cx.fillStyle = 'rgba(6,9,18,.82)'; rr(X - w / 2, ty - 10, w, 20, 6); cx.fill();
-  cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(o.name, X, ty + 1); cx.textBaseline = 'alphabetic'; }
-function nearStationHit(fx, fy) { let best = null; Object.keys(NEARST).forEach(k => { const o = NEARST[k]; if (Math.abs(fx - o.x - .5) < .55 && fy > o.y - .7 && fy < o.y + 1.1) best = o.m; }); return best; }
+  nearTag(X, Y - s * .62, o.name, Math.max(11, ts * .32)); }
+function nearStationHit(fx, fy) { let best = null, bd = 1e9; Object.keys(NEARST).forEach(k => { const o = NEARST[k], d = Math.hypot(fx - o.x - .5, fy - o.y - .2); if (Math.abs(fx - o.x - .5) < .55 && fy > o.y - .7 && fy < o.y + 1.1 && d < bd) { bd = d; best = o.m; } }); return best; }      /* the one under the finger */
 /* the words, Grade 3 */
 function nearPlaceLook(prep, m) { const n = nearPName(m), N = n;
   if (prep === 'under') return `You can't look under ${n.replace(/^The /, 'the ')}. Cadets stand on the floor, like you.`;
@@ -3731,25 +3730,36 @@ const NEARLINE = {
   len: { room: () => LEN().sc, keep: {} },
   chrono: { room: () => C().at !== 'map' ? C().at : null, keep: { grove: [.84], ridge: [.60], cave: [.10], shop: [.37, .78, .93] } } };
 const NEARLN = {};
-function nearLineSpot(place, sc, x) { const L = NEARLINE[place], keep = (L.keep[sc] || L.keep['*'] || []), me = PL.x;
-  const ok = v => v >= .03 && v <= .97 && !keep.some(k => Math.abs(v - k) < .08) && Math.abs(v - me) > .07 && (!L.walk || L.walk(sc, v));
-  for (let d = 0; d <= .2; d += .01) { if (ok(x + d)) return x + d; if (ok(x - d)) return x - d; } return null; }      /* moved a little off a secret; never carried across a river this child cannot cross yet: then not drawn */
+function nearLineSpot(place, sc, x, taken) { const L = NEARLINE[place], keep = (L.keep[sc] || L.keep['*'] || []), me = PL.x; taken = taken || [];
+  /* [124.20] never on another classmate: up to four rows, each a little further back (a crowd at the landing spot) */
+  for (let row = 0; row < 4; row++) { const ok = v => v >= .03 && v <= .97 && !keep.some(k => Math.abs(v - k) < .08) && (row > 0 || Math.abs(v - me) > .07) && !taken.some(t => t.row === row ? Math.abs(v - t.x) < .045 : t.row < row && Math.abs(v - t.x) < .02) &&      /* a back row stands between the front ones */
+    (!L.walk || L.walk(sc, v));
+    for (let d = 0; d <= .5; d += .005) { if (ok(x + d)) return { x: x + d, row }; if (ok(x - d)) return { x: x - d, row }; } }      /* within half the width; the river rule (walk) is checked for every spot */
+  return null; }      /* moved a little off a secret; never carried across a river this child cannot cross yet: then not drawn */
 function nearLineSync() { const keep = {}, L = NEARLINE[S.mode], sc = L && L.room();
-  if (L && sc && NEAR.live) NEAR.mates.forEach(m => { if (m.place !== S.mode || m.room !== sc || m.x == null) return; const x = nearLineSpot(S.mode, sc, +m.x); if (x == null) return; keep[m.id] = 1;
-    const o = NEARLN[m.id] && NEARLN[m.id].sc === sc && NEARLN[m.id].mode === S.mode ? NEARLN[m.id] : (NEARLN[m.id] = { x, sc, mode: S.mode }); Object.assign(o, { tx: x, look: m.look || 1, face: m.face || 'right', name: nearPName(m), m }); if (calm) o.x = x; });
+  const takenL = []; if (L && sc && NEAR.live) NEAR.mates.slice().sort((a, b) => a.id < b.id ? -1 : 1).forEach(m => { if (m.place !== S.mode || m.room !== sc || m.x == null) return; const sp = nearLineSpot(S.mode, sc, +m.x, takenL); if (sp == null) return; takenL.push(sp); const x = sp.x; keep[m.id] = 1;
+    const o = NEARLN[m.id] && NEARLN[m.id].sc === sc && NEARLN[m.id].mode === S.mode ? NEARLN[m.id] : (NEARLN[m.id] = { x, sc, mode: S.mode }); Object.assign(o, { tx: x, row: sp.row, look: m.look || 1, face: m.face || 'right', name: nearPName(m), m }); if (calm) o.x = x; });
   Object.keys(NEARLN).forEach(k => { if (!keep[k]) delete NEARLN[k]; }); }
-function nearTag(X, top, name, fs) { cx.font = `700 ${fs}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(name).width + 12; cx.fillStyle = 'rgba(6,9,18,.82)'; rr(X - w / 2, top - fs * .8, w, fs * 1.6, 6); cx.fill();
-  cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(name, X, top + 1); cx.textBaseline = 'alphabetic'; }
+/* [124.20] names: collected while the classmates are drawn, then drawn together: the nearest few to the child first, never one over another. The rest show their
+   name when tapped or looked at. */
+const NEARTAGS = [];
+function nearTag(X, top, name, fs) { NEARTAGS.push({ X, top, name, fs }); }
+function nearTagFlush(meX, meY) { const L = NEARTAGS.splice(0), placed = [];
+  L.sort((a, b) => Math.hypot(a.X - meX, a.top - meY) - Math.hypot(b.X - meX, b.top - meY));
+  for (const t of L) { if (placed.length >= 4) break; cx.font = `700 ${t.fs}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(t.name).width + 12; t.X = Math.max(w / 2 + 2, Math.min(vw - w / 2 - 2, t.X)); const b = [t.X - w / 2, t.top - t.fs * .8, t.X + w / 2, t.top + t.fs * .8];
+    if (placed.some(p => b[0] < p[2] + 3 && b[2] > p[0] - 3 && b[1] < p[3] + 2 && b[3] > p[1] - 2)) continue; placed.push(b);
+    cx.fillStyle = 'rgba(6,9,18,.82)'; rr(b[0], b[1], w, t.fs * 1.6, 6); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t.name, t.X, t.top + 1); cx.textBaseline = 'alphabetic'; }
+  NEAR.tagsShown = placed.length; NEAR.tagBoxes = placed; }
 /* the classmates of this scene, then the child's own figure on top */
-function nearLineDraw(w, Y, s) { const now = tNow; NEAR.lineDrawn = [];
-  Object.keys(NEARLN).forEach(k => { const o = NEARLN[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const d = o.tx - o.x;
+function nearLineDraw(w, Y0, s) { const now = tNow; NEAR.lineDrawn = [];
+  Object.keys(NEARLN).sort((a, b) => (NEARLN[b].row || 0) - (NEARLN[a].row || 0)).forEach(k => { const Y = Y0 - (NEARLN[k].row || 0) * s * .26;      /* back rows first, a little higher */ const o = NEARLN[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const d = o.tx - o.x;
     if (calm || Math.abs(d) > .5) o.x = o.tx; else if (Math.abs(d) > .002) { o.x += Math.sign(d) * Math.min(Math.abs(d), .22 * dt); o.step = (o.step || 0) + .22 * dt * 5; }
     const X = o.x * w, mv = Math.abs(d) > .002 && !calm, dir = mv ? (d > 0 ? 'right' : 'left') : (o.face === 'left' || o.face === 'right' ? o.face : 'down');
     if (!nearPaint(X, Y, s, o.look, dir, mv, o.step || 0)) drawAstro(X, Y, s, mv, dir, o.step || 0);
-    nearTag(X, Y - s * .66, o.name, Math.max(11, s * .2)); NEAR.lineDrawn.push({ m: o.m, X, Y, s }); }); }
-function nearMe(X, Y, s, moving, dir, step) { if (!nearPaint(X, Y, s, myCadet(), dir, moving, step)) drawAstro(X, Y, s, moving, dir, step); }
+    nearTag(X, Y - s * .66, o.name, Math.max(11, s * .2)); NEAR.lineDrawn.push({ m: o.m, X, Y, s }); }); NEAR.tagMe = [PL.x * w, Y0 - s * .66]; }      /* the names: after the child's own figure (nearMe) */
+function nearMe(X, Y, s, moving, dir, step) { if (!nearPaint(X, Y, s, myCadet(), dir, moving, step)) drawAstro(X, Y, s, moving, dir, step); if (NEARTAGS.length) nearTagFlush((NEAR.tagMe || [X, Y])[0], (NEAR.tagMe || [X, Y])[1]); }      /* [124.20] classmates' names on top of everything, the child's own figure too */
 function nearLineTap(e) { if (!NEAR.lineDrawn || !NEAR.lineDrawn.length) return false; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-  const o = NEAR.lineDrawn.find(q => Math.abs(px - q.X) < q.s * .32 && py > q.Y - q.s * .62 && py < q.Y + q.s * .42); if (!o) return false; beep(520, .04); say(nearPlaceLook('at', o.m)); return true; }
+  const o = NEAR.lineDrawn.slice().reverse().find(q => Math.abs(px - q.X) < q.s * .3 && py > q.Y - q.s * .62 && py < q.Y + q.s * .42); if (!o) return false;      /* the one under the finger: the top-most drawn */ beep(520, .04); say(nearPlaceLook('at', o.m)); return true; }
 /* [124.18] CLASSMATES ON THE TILE MAPS (Marc's decisions 2 and 3 (a)): Chronosia's map, Xylophora and the mission ship. The whole map shows at once, so a classmate
    anywhere on it can be drawn, but never on a tile this child has not seen yet (that would show a place still in the fog, or a dark room), never on or beside a
    secret's or a find's tile, and only on floor this child can walk on. They walk to each new tile; with "reduce motion" they step there. */
@@ -3760,26 +3770,26 @@ const NEARTILE = {
     keep: () => { const k = [XDIG].concat(XTREE, [[30, 7], [31, 7], [35, 9], [35, 10]]); for (let y = 21; y <= 23; y++) for (let x = 31; x <= 35; x++) k.push([x, y]); return k; } },      /* the leaf print's dig, the cactus ring, Leafgrove's hidden trees and their gaps */
   star: { on: () => true, open: (x, y) => sOpen(x, y), seen: (x, y) => { const r = sRoomAt(x, y); return r === 'hall' || SD().seen.indexOf(r) >= 0; }, me: () => [Math.round(SM.px), Math.round(SM.py)], keep: () => [] } };      /* the mission ship hides nothing on its floor: a room this child has not been in stays dark, and nobody is drawn there */
 const NEARTL = {};
-function nearTileSpot(T, x, y) { const keep = T.keep(), me = T.me();
-  const ok = (tx, ty) => T.open(tx, ty) && T.seen(tx, ty) && !(tx === me[0] && ty === me[1]) && !keep.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
+function nearTileSpot(T, x, y, taken) { const keep = T.keep(), me = T.me(); taken = taken || [];
+  const ok = (tx, ty) => T.open(tx, ty) && T.seen(tx, ty) && !(tx === me[0] && ty === me[1]) && !taken.some(t => t[0] === tx && t[1] === ty) && !keep.some(t => Math.abs(t[0] - tx) <= 1 && Math.abs(t[1] - ty) <= 1);
   const x0 = Math.round(x), y0 = Math.round(y); if (ok(x0, y0)) return [x0, y0];
-  for (let r = 1; r <= 3; r++) { let best = null, bd = 1e9; for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const d = dx * dx + dy * dy; if (d < bd && ok(x0 + dx, y0 + dy)) { bd = d; best = [x0 + dx, y0 + dy]; } } if (best) return best; }
-  return null; }      /* moved at most 3 tiles; otherwise not drawn (never carried into the fog) */
+  for (let r = 1; r <= 5; r++) { let best = null, bd = 1e9; for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const d = dx * dx + dy * dy; if (d < bd && ok(x0 + dx, y0 + dy)) { bd = d; best = [x0 + dx, y0 + dy]; } } if (best) return best; }
+  return null; }      /* moved at most 5 tiles (a crowd at a start point); otherwise not drawn; never into the fog (seen() above) */
 function nearTileSync() { const keep = {}, T = NEARTILE[S.mode];
   if (T && T.on() && NEAR.live) { const room = S.mode === 'star' ? 'ship' : 'map';
-    NEAR.mates.forEach(m => { if (m.place !== S.mode || m.room !== room || m.x == null) return; const p = nearTileSpot(T, +m.x, +m.y); if (!p) return; keep[m.id] = 1;
+    const takenT = []; NEAR.mates.slice().sort((a, b) => a.id < b.id ? -1 : 1).forEach(m => { if (m.place !== S.mode || m.room !== room || m.x == null) return; const p = nearTileSpot(T, +m.x, +m.y, takenT); if (!p) return; takenT.push(p); keep[m.id] = 1;
       const o = NEARTL[m.id] && NEARTL[m.id].mode === S.mode ? NEARTL[m.id] : (NEARTL[m.id] = { x: p[0], y: p[1], mode: S.mode }); Object.assign(o, { tx: p[0], ty: p[1], look: m.look || 1, face: m.face || 'front', name: nearPName(m), m }); if (calm) { o.x = p[0]; o.y = p[1]; } }); }
   Object.keys(NEARTL).forEach(k => { if (!keep[k]) delete NEARTL[k]; }); }
 /* drawn from inside each map's own drawing, with its own tile-to-screen functions */
 function nearTileDraw(Xf, Yf, ts) { NEAR.tileDrawn = []; const now = tNow;
-  Object.keys(NEARTL).forEach(k => { const o = NEARTL[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy);
+  Object.keys(NEARTL).sort((a, b) => NEARTL[a].y - NEARTL[b].y).forEach(k => {      /* back to front */ const o = NEARTL[k]; if (o.mode !== S.mode) return; const dt = Math.min(.1, now - (o.t || now)); o.t = now; const dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy);
     if (calm || d > 8) { o.x = o.tx; o.y = o.ty; } else if (d > .01) { const f = Math.min(1, 4 * dt / d); o.x += dx * f; o.y += dy * f; o.step = (o.step || 0) + 4 * dt; }
     const mv = d > .01 && !calm, dir = mv ? (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')) : ({ front: 'down', back: 'up' }[o.face] || o.face);
     const X = Xf(o.x) + ts / 2, Y = Yf(o.y) + ts / 2 - ts * .1, s = ts * 1.3;
     if (!nearPaint(X, Y, s, o.look, dir, mv, o.step || 0)) drawAstro(X, Y, s, mv, dir, o.step || 0);
-    nearTag(X, Y - s * .64, o.name, Math.max(10, ts * .3)); NEAR.tileDrawn.push({ m: o.m, X, Y, s }); }); }
+    nearTag(X, Y - s * .64, o.name, Math.max(10, ts * .3)); NEAR.tileDrawn.push({ m: o.m, X, Y, s }); }); { const T = NEARTILE[S.mode], me = T ? T.me() : [0, 0]; NEAR.tagMe = [Xf(me[0]) + ts / 2, Yf(me[1])]; } }
 function nearTileTap(e) { if (!NEAR.tileDrawn || !NEAR.tileDrawn.length || !NEARTILE[S.mode]) return false; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-  const o = NEAR.tileDrawn.find(q => Math.abs(px - q.X) < Math.max(22, q.s * .32) && py > q.Y - q.s * .62 && py < q.Y + q.s * .42); if (!o) return false; beep(520, .04); say(nearPlaceLook('at', o.m)); return true; }
+  const o = NEAR.tileDrawn.slice().reverse().find(q => Math.abs(px - q.X) < Math.max(22, q.s * .3) && py > q.Y - q.s * .62 && py < q.Y + q.s * .42); if (!o) return false;      /* the top-most drawn under the finger */ beep(520, .04); say(nearPlaceLook('at', o.m)); return true; }
 function pill(text, X, Y, big) { cx.font = `700 ${big ? Math.max(14, vw * .022) : Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`; const w = cx.measureText(text).width + 14, h = big ? 26 : 22; cx.fillStyle = 'rgba(6,9,18,.86)'; rr(X - w / 2, Y - h / 2, w, h, 7); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(text, X, Y + 1); cx.textBaseline = 'alphabetic'; }
 const TRAIL = [];
 const NEB = [[.22, .3, '#7a3fd0', .42], [.8, .26, '#4a2f9e', .36], [.82, .76, '#1f5fd0', .44], [.2, .8, '#1f9e6a', .38], [.5, .12, '#d0503f', .36], [.5, .56, '#c98a2f', .3], [.6, .9, '#a02f7a', .4]];
@@ -12953,8 +12963,11 @@ var GMQRooms = (function () {
       var dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), step = 430 * depthH(R, o.y) / R.depth.hFront * dt;
       if (ALIVE.reduce || d > 700) { o.x = o.tx; o.y = o.ty; } else if (d > 0.5 && step > 0) { var f = Math.min(1, step / d); o.x += dx * f; o.y += dy * f; }
       var h = depthH(R, o.y); placeSprite(o.d, R, o.x, o.y, h, false, 0); o.d._img.style.filter = lightFilter(S.room);
-      o.tag.style.left = o.x + 'px'; o.tag.style.top = (o.y - h - 6) + 'px'; o.h = h; }); }
-  function hitMate(x, y) { var best = null; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room !== S.room || !o.h) return; var w = o.h * 0.42; if (x > o.x - w && x < o.x + w && y > o.y - o.h && y < o.y + 12) best = k; }); return best; }
+      o.tag.style.left = o.x + 'px'; o.tag.style.top = (o.y - h - 6) + 'px'; o.h = h; });
+    var shown = [], ks = Object.keys(mates).filter(function (k) { return mates[k].room === S.room; }).sort(function (a, b) { var A = mates[a], B = mates[b]; return Math.hypot(A.x - S.x, A.y - S.y) - Math.hypot(B.x - S.x, B.y - S.y); });      // [124.20] the nearest few names, none over another
+    ks.forEach(function (k) { var o = mates[k], w = (o.tag.textContent || '').length * 17 + 30, t = o.y - o.h - 6, b = [o.x - w / 2, t - 46, o.x + w / 2, t];
+      var ok = shown.length < 4 && !shown.some(function (p) { return b[0] < p[2] + 6 && b[2] > p[0] - 6 && b[1] < p[3] + 4 && b[3] > p[1] - 4; }); if (ok) shown.push(b); o.tag.style.display = ok ? '' : 'none'; }); }
+  function hitMate(x, y) { var best = null, bd = 1e9; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room !== S.room || !o.h) return; var w = o.h * 0.42, d = Math.hypot(x - o.x, y - (o.y - o.h / 2)); if (x > o.x - w && x < o.x + w && y > o.y - o.h && y < o.y + 12 && d < bd) { bd = d; best = k; } }); return best; }      // the one under the finger
   function matesAt() { var out = []; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room === S.room) out.push({ id: k, x: o.x, y: o.y, h: o.h || 0 }); }); return out; }
 
   return {
