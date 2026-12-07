@@ -1767,9 +1767,9 @@ function drawOwn(){
  var t=(PRACTICE?'The practice deck: the same '+P.deck.length+' cards for everyone. Your deck is shuffled.':'Your deck: '+P.deck.length+' cards, shuffled.')+' You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';
  if(PRACTICE)t+='\nNothing is won or lost: it is practice.';   /* Marc, 29 November: played cards go to the bottom of the deck */
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
- if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
+ if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2'+(mine&&!PRACTICE?': more HP and AP than at the station.':'.');
  if(nsp>1&&sps.length===1)t+='\nYou have '+nsp+' copies of one Spy card. One goes in: one Spy in each deck.';
- if(mine&&!PRACTICE)t+='\nYour parts have the same HP and AP as at the station.';   /* [5 December] the station ship on the battle's scale (B.stationNums) */   /* Marc, 30 November: the ship fitted at the station flies in every battle with your own cards */
+ if(mine&&!PRACTICE&&P.lvl2.length<5)t+=P.lvl2.length?'\nYour other parts have the same HP and AP as at the station.':'\nYour parts have the same HP and AP as at the station.';   /* [124.21; main thread, 7 December] with an upgrade, the line must not read as if nothing changes */   /* [5 December] the station ship on the battle's scale (B.stationNums) */   /* Marc, 30 November: the ship fitted at the station flies in every battle with your own cards */
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';
  /* the Spy for this battle (the child chooses, decision 9): only the child's Spy cards, only when there is more than one */
  el('ospyrow').style.display=sps.length>1?'':'none';
@@ -1842,9 +1842,9 @@ function drawFriend(){
  el('oshiph').textContent=pm?'Your ship, '+practiceWords():'Your ship'+(liveShip(LIVE.seat)?', the '+liveShip(LIVE.seat):'')+(st?', as you fitted it at the station':(L.kinds[me].some(function(k){return k!=='standard';})?', with your own part cards':''));
  var t=(pm?'Your deck: the practice deck, the same '+P.deck.length+' cards for everyone, shuffled.':'Your deck: '+P.deck.length+' cards, shuffled.')+' You hold 5. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom.';
  if(P.lent.length)t+='\nYou have '+P.own+' card'+(P.own===1?'':'s')+' of your own, so you borrow '+P.lent.length+' from the station for this battle.';
- if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2.';
+ if(P.lvl2.length)t+='\nYour upgrades make '+P.lvl2.map(function(pn){return 'your '+B.SHORT[pn];}).join(' and ')+' Level 2'+(st&&!L.practice[me]?': more HP and AP than at the station.':'.');
  if(L.spy[me])t+='\nYour Spy for this battle: '+B.card(L.spy[me]).name+'.';
- if(st&&!L.practice[me])t+='\nYour parts have the same HP and AP as at the station.';   /* [5 December] */
+ if(st&&!L.practice[me]&&P.lvl2.length<5)t+=P.lvl2.length?'\nYour other parts have the same HP and AP as at the station.':'\nYour parts have the same HP and AP as at the station.';   /* [124.21] */   /* [5 December] */
  t+='\nNothing is won or lost: it is a friendly battle.';
  el('odeck').textContent=t;el('odeck').style.whiteSpace='pre-line';el('ospyrow').style.display='none';
  var on=L.lvl2[ot].length;

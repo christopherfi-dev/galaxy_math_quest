@@ -121,7 +121,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const uec0 = await p.evaluate(() => S.cards.filter(c => c.id === 'U-EC').length);
     await place('hangar'); await spot('console'); await sleep(200);
     const l0 = await panel();
-    want(`${name}: the launch begins with the Chief and the Engine upgrade: Level 2, HP +4, AP +5 (Marc, 7 December), in every battle with your own cards`, /Engine Core was Standard\. Now it is Level 2: HP \+4 and AP \+5\. It stays with your ship in every battle with your own cards\./.test(l0), l0.slice(0, 300));
+    want(`${name}: the launch begins with the Chief and the Engine upgrade: Level 2, HP +4, AP +5 (Marc, 7 December), in every battle with your own cards`, /Engine Core is now Level 2: HP \+4 and AP \+5\. It stays with your ship in every battle with your own cards\./.test(l0), l0.slice(0, 300));
     want(`${name}: the upgrade card U-EC is given once`, (await p.evaluate(() => S.cards.filter(c => c.id === 'U-EC').length)) === uec0 + 1);
     await shot('8_engine');
     const words = []; for (let k = 0; k < 4; k++) { await button(/^Next$/); await sleep(200); words.push(await panel()); if (k === 1) await shot('9_launch'); if (k === 2) await shot('10_nourish'); }
