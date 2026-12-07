@@ -1866,3 +1866,10 @@ These are Marc's words, tidied. They are not on the form above.
   - Noted, not changed [Proposal, small]: at Voltara's landing a crowd stands in front of the child's own ship (the HERE row still offers "your ship"; a tap on the crowd names a classmate).
 - **The new server steps are drafted (the main thread), not published.** They replace the WAIT page when Marc answers: game 124.20, server 0.4.4, the card list (v1.4, or v1.5 with +5 AP), backups named "before-124-20", and in step 7 the Desk's names setting, the "Seeing each other" switch, a two-iPad check (ships at one galaxy, a battle from space with one iPad closing mid-battle, both in one place) and the music on the oldest iPad. The commit and sha256 are filled in from the final zip.
 - **Still waiting on Marc:** (1) the upgrade cards: +5 AP or keep +3; (2) "Yes, put 124.20 on the preview".
+
+### 7 December — "+5. Yes. Push it." and the steps from his Mac
+
+- **Marc's words:** "+5. Yes. Push it. And then tell me how to update server from my Mac. Make an html that I can open at the GitHub where I can just click a copy button for each command"
+- **Read as [the main thread]:** (1) upgrade cards give +5 AP (HP stays +4; he was asked only about the AP); (2) yes, 124.20 on the preview, pushed now; (3) the server steps as a page with a Copy button for each command (the page `docs/teacher/server-update.html` is that format), for the one update, so with the +5 in it.
+- **Done: the preview is 124.20** (227d163 on the Pages branch, fast-forward). Checked live: the preview says Sketch version 124.20 and is the game file byte for byte; the class link still says 124.7; the test pages carry card list v1.4. The old steps page now says new steps for 124.21 come today.
+- **Job 11 sent to the battles-end builder:** cards v1.5, every upgrade card +4 HP and +5 AP, in every copy (the game, the test pages, the server's card list, every word a child reads), label 124.21. Then the main thread merges, runs every check, rebuilds the zip, writes the steps for 124.21 with its commit and sha256, publishes them, and tells Marc.

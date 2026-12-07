@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Write the 124.20 server steps (md, txt, html) from the draft md and the old html.
+"""Write the 124.21 server steps (md, txt, html) from the draft md and the old html.
 usage: make_steps.py REPO COMMIT SHA CARDS DATE   (writes into REPO/docs/teacher)"""
 import sys, re, html, os
 repo, commit, sha, cards, date = sys.argv[1:6]
 here = os.path.dirname(os.path.abspath(__file__))
-md = open(os.path.join(here, 'Server_Update_Steps_124.20.md')).read()
+md = open(os.path.join(here, 'Server_Update_Steps_124.21.md')).read()
 for k, v in (('{{COMMIT}}', commit), ('{{SHA}}', sha), ('{{CARDS}}', cards), ('{{DATE}}', date)):
     md = md.replace(k, v)
 assert '{{' not in md
 T = os.path.join(repo, 'docs/teacher')
-open(os.path.join(T, 'Server_Update_Steps_124.20.md'), 'w').write(md)
+open(os.path.join(T, 'Server_Update_Steps_124.21.md'), 'w').write(md)
 # the txt: the md without the page link line and with the plain title
 txt = md.replace('# Server update', 'Server update', 1)
 txt = re.sub(r'\nThe page with Copy buttons: [^\n]*\n', '\n', txt, count=1)

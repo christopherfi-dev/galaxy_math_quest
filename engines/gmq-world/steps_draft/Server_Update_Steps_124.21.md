@@ -1,13 +1,14 @@
-# Server update: game 124.20, server 0.4.4 (the one update)
+# Server update: game 124.21, server 0.4.4 (the one update)
 
 The page with Copy buttons: https://christopherfi-dev.github.io/galaxy_math_quest/teacher/server-update.html
 
 
-For Marc's test folder (/gmq-test/). Updated {{DATE}}: game 124.20, server 0.4.4 and card list {{CARDS}}. This is the one update you asked for ("when all is ready"). It brings everything since 124.7:
+For Marc's test folder (/gmq-test/). Updated {{DATE}}: game 124.21, server 0.4.4 and card list {{CARDS}}. This is the one update you asked for ("when all is ready"). It brings everything since 124.7:
 
 - Your battle balance: AP halved in fives, the Main Shield 100, a card's shield stops only its own number, the practice ship has 30 AP.
 - Four levels for every ship part, with the same numbers on the station and in the battle.
 - Two new battle cards: Trap Net and Shadow Cloak.
+- Upgrade cards give +4 HP and +5 AP (your choice, 7 December).
 - New part lines, and one line about "My ship" shown once.
 - Battles end when a child leaves or their iPad goes off. A finished ship can battle a classmate who is not finished yet.
 - Seeing each other: classmates' ships in space, classmates in the same place, and a battle in space. It stays off until you switch it on at the Desk (step 7).
@@ -60,9 +61,9 @@ You should see config.php. If not, stop.
 
 2. Back up the folder and the saved games.
 
-    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-before-124-20 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-before-124-20 && ls /root'
+    ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-before-124-21 && cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-before-124-21 && ls /root'
 
-You should see gmq-test-backup-before-124-20 and gmq-test-data-backup-before-124-20.
+You should see gmq-test-backup-before-124-21 and gmq-test-data-backup-before-124-21.
 
 3. Download the new zip (about 80 MB; it downloads on the server, not on this computer).
 
@@ -93,7 +94,7 @@ The last number should be 646 or more (the room pictures).
 
 - Your site + /gmq-test/teacher.html: every line green; the version says 0.4.4.
 
-- Your site + /gmq-test/: it says Sketch version 124.20.
+- Your site + /gmq-test/: it says Sketch version 124.21.
 
 - On the Desk (teacher.html), under "Names and sharing": look at "Classmates are shown by". It decides the name each child sees on a classmate. Then set "Seeing each other (in space and in places)" to on, and tap "Save these settings". It reaches each iPad within about a minute.
 
@@ -105,7 +106,7 @@ The last number should be 646 or more (the room pictures).
 
 - **Then choose:** leave "Seeing each other" on for the class, or set it to off and Save. Nothing else changes when it is off.
 
-- **Then write to the main thread: "The server is done. Move the class link to 124.20."** The class link moves to 124.20 within minutes, never before, so the new game never meets the old server. Until it moves, a live battle on the class link asks the children to reload, because the server has the new card list. Each iPad gets 124.20 the next time the page is opened, and a child keeps their game.
+- **Then write to the main thread: "The server is done. Move the class link to 124.21."** The class link moves to 124.21 within minutes, never before, so the new game never meets the old server. Until it moves, a live battle on the class link asks the children to reload, because the server has the new card list. Each iPad gets 124.21 the next time the page is opened, and a child keeps their game.
 
 - If it still shows an old version after a minute, PHP may keep old code. Look first:
 
@@ -117,11 +118,11 @@ Then reload the one it names, for example:
 
 Undo (only if something went wrong):
 
-    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-before-124-20 /var/www/html/gmq-test'
+    ssh $S 'rm -r /var/www/html/gmq-test && cp -a /root/gmq-test-backup-before-124-21 /var/www/html/gmq-test'
 
 Only if the saved games look wrong too (the update never writes to them):
 
-    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-before-124-20 /var/www/gmq-test-data'
+    ssh $S 'rm -r /var/www/gmq-test-data && cp -a /root/gmq-test-data-backup-before-124-21 /var/www/gmq-test-data'
 
 Give the Mac its own key (optional, about 5 minutes)
 ----------------------------------------
