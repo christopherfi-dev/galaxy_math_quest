@@ -173,7 +173,7 @@ const game = (cards, station, pack, pv) => ({ pv: pv || {}, mode: 'station', don
       const A = await iPad(0, N, [1180, 745]), Bp = await iPad(1, O, [820, 1180]);
       await A.fr.locator('#ownsetup.open').waitFor(); await Bp.fr.locator('#ownsetup.open').waitFor();
       const w3 = await words(A);
-      want('Nova\'s first screen: "Your ship, as you fitted it at the station", and "Your parts have the same HP and AP as at the station."', /as you fitted it at the station/.test(w3.ship) && /Your parts have the same HP and AP as at the station\./.test(w3.deck), w3.ship + ' | ' + w3.deck);
+      want('Nova\'s first screen: "Your ship, as you fitted it at the station"; she owns two upgrades, so "… Level 2: more HP and AP than at the station." and "Your other parts have the same HP and AP as at the station." (124.21)', /as you fitted it at the station/.test(w3.ship) && /Level 2: more HP and AP than at the station\.[\s\S]*Your other parts have the same HP and AP as at the station\./.test(w3.deck) && !/Your parts have the same HP and AP/.test(w3.deck), w3.ship + ' | ' + w3.deck);
       if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'friendly_station_ship_1180x745.png') });
       let looks = 0, worst = '', first3 = null;
       for (let t = 0; t < 8000 && !(A.over && Bp.over); t++) {

@@ -46,7 +46,7 @@ for f in FILES:
     old = [m.group(0) for m in re.finditer(r'.{0,40}(AP \+ ?3\b|AP \+3|\+3 AP).{0,20}', unescape(s)) if 'it was AP +3' not in m.group(0)]
     want(f'{f}: no words say AP +3 any more', not old, old[:3])
 g = open(os.path.join(ROOT, 'prototypes/kis_station_sketch.html'), encoding='utf-8').read()
-want('the end of Operation Stardust says Level 2: HP +4 and AP +5', "Now it is Level 2: HP +4 and AP +5." in g)
+want('the end of Operation Stardust says Level 2: HP +4 and AP +5', "Engine Core is now Level 2: HP +4 and AP +5." in g)
 want('and its drawn card says HP +4 · AP +5', 'HP +4 · AP +5</text>' in g)
 want('the game says 124.21 or later', bool(re.search(r'Sketch version 124\.(2[1-9]|[3-9]\d)', g)))
 for f in ['docs/index.html', 'docs/next/index.html']:

@@ -4,7 +4,7 @@
 // [124.15] a fitted part flies its station numbers (at least 1 HP; since 124.16 no part has less than 5).
 // Checked at iPad sideways, iPad upright and a phone:
 //   1. all five fitted, the red Pulsar Phaser among them: the first screen shows "Your ship, as you fitted it at the station", the five parts,
-//      the line "Your parts have the same HP and AP as at the station."; in the battle the Pulsar Phaser has 9 HP and its 10 AP
+//      the lines "Your upgrades make your Engine Level 2: more HP and AP than at the station." and "Your other parts have the same HP and AP as at the station." (it owns U-EC; 124.21); in the battle the Pulsar Phaser has 9 HP and its 10 AP
 //   2. the practice deck keeps five Standard parts
 //   3. a ship with only four parts fitted: no station ship (the part cards, as before), and no floor line
 // Run: node checks/friendly_own_ship_test.js [folder for pictures]      The last line is "ALL OK" or the list of what failed.
@@ -37,7 +37,8 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       const head = await fr.locator('#oshiph').textContent(), parts = await fr.locator('#oship').innerText(), deck = await fr.locator('#odeck').textContent();
       want(name + ': the first screen shows "Your ship, as you fitted it at the station"', head === 'Your ship, as you fitted it at the station', head);
       want(name + ': the five fitted parts are on it, the Pulsar Phaser with 5 HP', /Stellar Reactor/.test(parts) && /Pulsar Phaser/.test(parts) && /Neutron Wall/.test(parts), parts.replace(/\s+/g, ' ').slice(0, 200));
-      want(name + ': the line "Your parts have the same HP and AP as at the station."', /Your parts have the same HP and AP as at the station\./.test(deck), deck);
+      /* [124.21; main thread, 7 December] this child owns U-EC: the line must not read as if nothing changes */
+      want(name + ': with the Engine upgrade: "Your upgrades make your Engine Level 2: more HP and AP than at the station." then "Your other parts have the same HP and AP as at the station.", and not "Your parts have the same…"', /Your upgrades make your Engine Level 2: more HP and AP than at the station\.[\s\S]*Your other parts have the same HP and AP as at the station\./.test(deck) && !/Your parts have the same HP and AP/.test(deck), deck);
       const fits = await fr.locator('#ownsetup').evaluate(e => e.scrollWidth <= e.clientWidth + 1);
       want(name + ': no sideways scroll on the first screen', fits);
       await shot('1_first_screen');
