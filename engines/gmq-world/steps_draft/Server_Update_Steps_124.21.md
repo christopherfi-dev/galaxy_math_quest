@@ -96,12 +96,13 @@ The last number should be 646 or more (the room pictures).
 
 - Your site + /gmq-test/: it says Sketch version 124.21.
 
-- On the Desk (teacher.html), under "Names and sharing": look at "Classmates are shown by". It decides the name each child sees on a classmate. Then set "Seeing each other (in space and in places)" to on, and tap "Save these settings". It reaches each iPad within about a minute.
+- On the Desk (teacher.html), under "Names and sharing": look at "Classmates are shown by". It decides the name each child sees on a classmate. Then set "Seeing each other (in space and in places)" to on, and tap "Save these settings". It reaches each iPad within about a minute. A battle in space also needs "Live battles in the battle room" on (it is on now).
 
-- **Two iPads** (about 10 minutes), on your site + /gmq-test/. Log in as two cadets, one on each iPad.
-  - Both launch, and fly to the same galaxy. Each iPad shows the other's ship, with its name.
-  - On one iPad, tap the other ship. It asks "Battle ...?". Say yes on the other iPad. Play a few turns, then close the game on the first iPad. The second iPad goes on: the computer flies the first ship. Finish the battle. Open the game again on the first iPad: it says once how the battle ended. Both cadets are back in space.
-  - Both go into the same place (for example, land at the same planet). Each iPad shows the other cadet standing there, with a name. Tap the classmate: the game says who it is.
+- **Two iPads** (about 10 minutes). Use two test cadets, never a child's: the shortcut below changes that cadet's game.
+  - On each iPad, open your site + /gmq-test/?teacher (the ?teacher shows a Teacher button) and log in as one test cadet.
+  - On both, tap Teacher (in the More row), then "Go to space". Both are now at Galaxy Numerix. Each iPad shows the other's ship, with its name.
+  - On one iPad, tap the other ship: it asks "Battle ...?". Tap "Practice battle" (it works for any cadet). On the other iPad, tap "Yes, battle!". Play a few turns, then close the game on the first iPad. The second iPad goes on: the computer flies the first ship. Finish the battle. Open the game again on the first iPad: it says once how the battle ended. Both cadets are back in space.
+  - On both, tap the planet Voltara to land. Each iPad shows the other cadet standing there, with a name. Tap the classmate: the game says who it is.
   - On the oldest iPad, tap "Music: off" to switch the music on. It plays. Tap it again to switch it off.
 
 - **Then choose:** leave "Seeing each other" on for the class, or set it to off and Save. Nothing else changes when it is off.

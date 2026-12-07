@@ -24,7 +24,7 @@ E = html.escape
 def inline(s):
     s = E(s, quote=False)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
-    s = re.sub(r'(/gmq-test/[a-z.]*)', r'<code>\1</code>', s)
+    s = re.sub(r'(/gmq-test/[a-z.?]*)', r'<code>\1</code>', s)
     return s
 lines = md.split('\n')
 out, i, in_step, in_ul = [], 0, False, False
