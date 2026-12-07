@@ -44,7 +44,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       await fr.locator('#ogo').click(); await p.waitForTimeout(400);
       const P = await inner(() => GMQB.U.S.P[0].parts.map(x => ({ part: x.part, name: x.name, hp: x.hp, ap: x.ap, lvl: x.lvl })));
       const wp = P.find(x => x.part === 'Weapons System'), ec = P.find(x => x.part === 'Engine Core');
-      want(name + ': the battle flies the station\'s numbers: the Pulsar Phaser (red) 9 HP and 10 AP; the Stellar Reactor (gold) 40 HP and 5 AP', wp && wp.name === 'Pulsar Phaser' && wp.hp === 9 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 10 + (wp.lvl === 2 ? 3 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0) && ec.ap === 5 + (ec.lvl === 2 ? 3 : 0), JSON.stringify(P));
+      want(name + ': the battle flies the station\'s numbers: the Pulsar Phaser (red) 9 HP and 10 AP; the Stellar Reactor (gold) 40 HP and 5 AP; Level 2 adds 4 HP and 5 AP (124.21)', wp && wp.name === 'Pulsar Phaser' && wp.hp === 9 + (wp.lvl === 2 ? 4 : 0) && wp.ap === 10 + (wp.lvl === 2 ? 5 : 0) && ec.name === 'Stellar Reactor' && ec.hp === 40 + (ec.lvl === 2 ? 4 : 0) && ec.ap === 5 + (ec.lvl === 2 ? 5 : 0), JSON.stringify(P));
       await shot('2_battle'); await leave();
       // ---- 2. the practice deck stays Standard
       await p.evaluate(() => { localStorage.removeItem('gmq_battle_own_v1'); batGo('practice'); }); await opened(); await fr.locator('#ownsetup.open').waitFor({ timeout: 15000 });

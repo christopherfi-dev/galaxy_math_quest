@@ -163,13 +163,13 @@ function Server(seed, seconds) {
     want('live: Back then tells the game why (reload), and the server hears the child left', !!A.done && A.done.why === 'reload' && A.left, JSON.stringify(A.done));
     await A.ctx.close();
   }
-  // [124.17] across the card version change: an iPad with cards v1.4 against a server (or a classmate's game) still on v1.3 is told to reload, and does not start
+  // [124.17; 124.21] across the card version change: an iPad with cards v1.5 against a server (or a classmate's game) still on v1.4 is told to reload, and does not start
   {
     const server = Server(5, 3);
-    const A = await iPad(0, 820, 1180, server, { version: 'catalogue v1.3, 2026-12-05' });
+    const A = await iPad(0, 820, 1180, server, { version: 'catalogue v1.4, 2026-12-06' });
     await A.fr.locator('#ownsetup.open').waitFor();
     const mine = await A.page.evaluate(() => GMQBattleOwn.cardList().version);
-    want('live: across the card change (this iPad ' + mine + ', the battle v1.3): "Please reload the game", and no Start', /v1\.4/.test(mine) && (await A.fr.locator('#otitle').textContent()) === 'Please reload the game' && !(await A.fr.locator('#ogo').isVisible()));
+    want('live: across the card change (this iPad ' + mine + ', the battle v1.4): "Please reload the game", and no Start', /v1\.5/.test(mine) && (await A.fr.locator('#otitle').textContent()) === 'Please reload the game' && !(await A.fr.locator('#ogo').isVisible()));
     await A.ctx.close();
   }
   await browser.close();

@@ -198,7 +198,7 @@ same = [p['name'] for p in parts if p['kind'] != 'lucky' and CHAT[p['name']][0] 
 want('Standard, Guardian and Striker HP equal to the chat table (of 15)', len(same), 13)
 print('     the two whose HP differs:', [(p['name'], (p['hp'], p['ap']), CHAT[p['name']]) for p in parts if p['kind'] != 'lucky' and p['name'] not in same])
 print('     Lucky Draw, new against chat table:', [(p['name'], (p['hp'], p['ap']), CHAT[p['name']]) for p in parts if p['kind'] == 'lucky'])
-want('every Level 2 upgrade is HP +4, AP +3', all(u['ops'] == [{'op': 'upgrade', 'hp': 4, 'ap': 3}] for u in ups) and sorted(u['part'] for u in ups) == sorted(by), True)
+want('every Level 2 upgrade is HP +4, AP +5 (Marc, 7 December: "+5"; it was +3), and its words say so', all(u['ops'] == [{'op': 'upgrade', 'hp': 4, 'ap': 5}] and 'HP +4 and AP +5' in u['text'] and u['maths'] == 'HP + 4, AP + 5' for u in ups) and sorted(u['part'] for u in ups) == sorted(by), True)
 
 # ---------- 6. the number rules, played on 20,000 random ships ----------
 # Working guesses, each to be a switch in step C: a part is never repaired above its starting HP; the Main Shield never passes 100.
@@ -391,7 +391,7 @@ if '--csv' in sys.argv:
         w.writerow(['group', 'id', 'name', 'what it is', 'kind', 'HP', 'AP', 'badge', 'words on the card', 'what the child works out', 'it grew from', 'rules sheet', 'picture key', 'the picture', 'new on 26 November', 'needs from Marc'])
         for p in parts: w.writerow(['ship part', p['id'], p['name'], p['part'], K[p['kind']]['name'], p['hp'], p['ap'], '', p['text'], '', 'your 2023 name', 'section 1', p['pic'], p['picture'], '', 'how a child gets one'])
         for c in cards: w.writerow(['battle card', c['id'], c['name'], c.get('sym') or c['type'], c['rarity'], '', '', c['badge'], c['text'], c['maths'], c['from'], '; '.join(sorted({RULES[o['op']] for o in c['ops']})), c['pic'], c['picture'], '' if c['id'] in OLD72 else 'new', ''])
-        for c in ups: w.writerow(['upgrade', c['id'], c['name'], c['part'], 'Level 2', 4, 3, c['badge'], c['text'], c['maths'], c['from'], RULES['upgrade'], c['pic'], c['picture'], '', 'decided: it lasts (Marc, 29 November)'])
+        for c in ups: w.writerow(['upgrade', c['id'], c['name'], c['part'], 'Level 2', c['ops'][0]['hp'], c['ops'][0]['ap'], c['badge'], c['text'], c['maths'], c['from'], RULES['upgrade'], c['pic'], c['picture'], '', 'decided: it lasts (Marc, 29 November)'])
         for c in ideas: w.writerow(['idea, not in the set', c['id'], c['name'], c['type'], c['rarity'], '', '', c['badge'], c['text'], c['maths'], c['from'], 'no rule yet', c['pic'], c['picture'], '' if c['id'] in OLD72 else 'new', c['ask']])
     print('     wrote', os.path.relpath(path))
 # [124.17] the game carries its own copy of the cards piece (GMQ CARDS block: the card book, and the station's starter cards). It must be the cards page's,

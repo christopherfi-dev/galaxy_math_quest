@@ -6,7 +6,7 @@
 //     first; the right answer, then the Chief's game: the battle opens with "A game of cards with Chief Nok" (the first game free); leaving it
 //     counts nothing; a rematch says it uses one practice battle.
 //   The launch: the console says what is still needed until the road is done; then the Chief hands over the Engine upgrade (U-EC, Level 2,
-//     HP +4, AP +3) once; Mission Control: "Operation Stardust is go"; the space doors open; Planet Nourish, the crew safe; back at the station.
+//     HP +4, AP +5 since 124.21; it was +3) once; Mission Control: "Operation Stardust is go"; the space doors open; Planet Nourish, the crew safe; back at the station.
 //     A cadet who already owns U-EC gets no second one.
 //   The pull's end: the two notes shown to the Chief, then Mission Control on the Control Room screen: a shaded zone on the space map.
 //   The birthday hunt's end: Ravi's recorder in the radio: a tally, then a bar graph; when every bar is set, the picture. No card (the epic card is Marc's).
@@ -121,7 +121,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const uec0 = await p.evaluate(() => S.cards.filter(c => c.id === 'U-EC').length);
     await place('hangar'); await spot('console'); await sleep(200);
     const l0 = await panel();
-    want(`${name}: the launch begins with the Chief and the Engine upgrade: Level 2, HP +4, AP +3, in every battle with your own cards`, /Engine Core was Standard\. Now it is Level 2: HP \+4 and AP \+3\. It stays with your ship in every battle with your own cards\./.test(l0), l0.slice(0, 300));
+    want(`${name}: the launch begins with the Chief and the Engine upgrade: Level 2, HP +4, AP +5 (Marc, 7 December), in every battle with your own cards`, /Engine Core was Standard\. Now it is Level 2: HP \+4 and AP \+5\. It stays with your ship in every battle with your own cards\./.test(l0), l0.slice(0, 300));
     want(`${name}: the upgrade card U-EC is given once`, (await p.evaluate(() => S.cards.filter(c => c.id === 'U-EC').length)) === uec0 + 1);
     await shot('8_engine');
     const words = []; for (let k = 0; k < 4; k++) { await button(/^Next$/); await sleep(200); words.push(await panel()); if (k === 1) await shot('9_launch'); if (k === 2) await shot('10_nourish'); }
