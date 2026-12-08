@@ -40,6 +40,8 @@
     2. 542 of the 1,180 look answers say "nothing" (one line is used 158 times): an `invites` field, rewrites, and wrong generic fills to fix; every line marked as a draft;
     3. the far lantern seen from TC02 stays dark after TC07b;
     4. Ilvo's size wording.
+  - The thread's cfb6747 crossed with that message. It fixed (1): the help pairs are 4 and 10 → 20, 6 and 9 → 18, 6 and 10 → 30, and the example 4 and 6 → 12, all recomputed here; the examples work either way. It also marks every line as a draft, and its check now fails on digits, maths words and orders in child lines.
+  - Still to do, and sent back: 495 "nothing" answers (reworded, not rethought), the far lantern's state, and Ilvo's size wording.
   - Not merged yet. When the fixed commit comes, check it, then put D1 to D3 to Marc.
 
 **8 December: all live.** Marc updated his server to 124.21 (server 0.4.4, cards v1.5), did step 7 on the Desk, and said "I changed the setting. Push it to the live class." The class link is 124.21 (966ee2c, Pages branch fast-forwarded). **Next [Proposal]: server 0.4.5** in the next server update: the Desk log-in fix (a call with the `X-GMQ-Session` header does not use the cookie; tested locally), and the Desk clears its "not the teacher password" line after a good log-in. Until then: the Desk in a private window, or with the game's tabs closed (Marc confirmed the private window works).
