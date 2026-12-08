@@ -8,7 +8,7 @@
 ## 0. Context
 
 - **Who:** Marc teaches Grade 3 at KIS International School in Bangkok. He builds AI "engines" for classrooms on top of constraint architectures. Each engine is a constraint file that defines the AI's whole reality, plus a small PHP API and a web page.
-- **Where they run:** tools.constraintlayer.ai, a rented server running nginx and PHP 8.0, at IP 129.121.98.193. The AI model is DeepSeek (`deepseek-flash`). Explorer, Word Web, Curiosity and Math Skills already run there. Marc uploads files with PowerShell and `scp`.
+- **Where they run:** Marc's server, a rented server running nginx and PHP 8.0 (its address is kept out of the repository). The AI model is DeepSeek (`deepseek-flash`). Explorer, Word Web, Curiosity and Math Skills already run there. Marc uploads files with PowerShell and `scp`.
 - **Project:** the Claude Project "Engines And constraints" holds every engine's current files. The most relevant one here is **`novus_txt v3_4 — Novus Expedition Constraint Architecture.md`**.
 
 ---
@@ -144,7 +144,7 @@ The nightly director costs a few calls a night, which is pennies. Check DeepSeek
 
 | Option | Cost | For | Against |
 |---|---|---|---|
-| **The current server** (tools.constraintlayer.ai) | Nothing extra at classroom scale | Already runs the engines; same PHP setup; same upload process | Shares the machine with the live engines. A game bug or heavy load could slow Explorer and the others. |
+| **The current server** (Marc's server) | Nothing extra at classroom scale | Already runs the engines; same PHP setup; same upload process | Shares the machine with the live engines. A game bug or heavy load could slow Explorer and the others. |
 | **Amazon Lightsail** (Amazon's simple rented servers) | One third-party guide (updated March 2026) lists $5 a month with a public IPv4 address and $3.50 IPv6-only, with 3 months free on some plans. **Confirm on AWS's pricing page.** | Keeps the game separate from the school engines | A second server to set up, secure and update |
 | **Marc's home computer, left on** | Electricity | Good for building and testing | It must never sleep or lose power or internet. Many home connections don't accept incoming connections without a tunnel service. It would expose a home machine and network to outside traffic, and student data would sit on a personal computer. **Not suitable for students.** |
 

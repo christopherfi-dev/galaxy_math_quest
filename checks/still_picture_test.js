@@ -94,7 +94,7 @@ const path = require('path');
     // The mission ship (Operation Stardust): walking with the camera; a thermometer drawn big in the picture (a number); the wall chart (taps on the picture);
     // last trip's chart, then a new one; the fuel log (two charts in the picture); the locker (a table with six boxes); the fuel pump (three boxes)
     const settle = async () => { await p.waitForTimeout(200); for (let i = 0; i < 300; i++) { if (await p.evaluate(() => !SM.route.length && !SM.then)) break; await p.waitForTimeout(100); } await p.waitForTimeout(400); };      /* wait until the cadet has arrived, however long the walk takes */
-    await p.evaluate(() => goStardust()); await p.waitForTimeout(600); verbs0 = (await look()).verbs; await step('on the mission ship');
+    await p.evaluate(() => goStardustShip());      /* [v113] the old six-room ship, kept until part 3 */ await p.waitForTimeout(600); verbs0 = (await look()).verbs; await step('on the mission ship');
     await p.evaluate(() => { SD().seen = Object.keys(SRM); sGo(4, 4); }); await settle(); verbs0 = (await look()).verbs; await step('walking on the mission ship');
     await p.evaluate(() => { SD().heardM = true; act('use thermometer'); }); await settle(); await step('a thermometer', { task: true, pad: true });      /* Mission Control has asked, so the thermometer has its box */
     await p.click('#leave'); await p.waitForTimeout(200); verbs0 = (await look()).verbs; await step('the thermometer left');

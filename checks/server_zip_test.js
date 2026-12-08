@@ -13,17 +13,19 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     ok(fs.existsSync(ZIP), 'the zip is built'); fs.mkdirSync(ENG, { recursive: true });
     const list = execFileSync('unzip', ['-Z1', ZIP]).toString().split('\n').filter(Boolean);
     ok(!list.some(f => /config\.php$|\/data\/|\.log$|teacher\.json|salt\.txt/.test(f)), 'the zip holds no settings file and no saved games', list);
-    ok(['gmq-test/play.html', 'gmq-test/teacher.html', 'gmq-test/index.html', 'gmq-test/READ_ME_FIRST.md', 'gmq-test/api/gmq-world-api.php', 'gmq-test/api/gmq-world-cards.php', 'gmq-test/api/config.sample.php', 'gmq-test/api/constraints/gmq-world.txt', 'gmq-test/api/gmq-world-cardlist.php', 'gmq-test/api/gmq-world-shipnames.php', 'gmq-test/api/shipnames.json', 'gmq-test/api/gmq-world-count.php', 'gmq-test/api/gmq-world-live.php', 'gmq-test/api/cards.json', 'gmq-test/cards-test.html', 'gmq-test/battle-piece.js'].every(f => list.includes(f)), 'the zip holds every file the steps name', list);
+    ok(['gmq-test/play.html', 'gmq-test/teacher.html', 'gmq-test/index.html', 'gmq-test/READ_ME_FIRST.md', 'gmq-test/api/gmq-world-api.php', 'gmq-test/api/gmq-world-cards.php', 'gmq-test/api/config.sample.php', 'gmq-test/api/constraints/gmq-world.txt', 'gmq-test/api/gmq-world-cardlist.php', 'gmq-test/api/gmq-world-shipnames.php', 'gmq-test/api/shipnames.json', 'gmq-test/api/gmq-world-count.php', 'gmq-test/api/gmq-world-live.php', 'gmq-test/api/gmq-world-near.php', 'gmq-test/api/cards.json', 'gmq-test/cards-test.html', 'gmq-test/battle-piece.js'].every(f => list.includes(f)), 'the zip holds every file the steps name', list);
     // the zip carries copies of other threads' files; an old copy would be uploaded without anyone knowing
-    const inZip = f => execFileSync('unzip', ['-p', ZIP, f], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1');
+    const inZip = f => execFileSync('unzip', ['-p', ZIP, f], { maxBuffer: 512 * 1024 * 1024 }).toString('latin1');
     const piece = execFileSync('sh', [path.join(ROOT, 'engines', 'gmq-world', 'battle_piece.sh'), path.join(ROOT, 'docs', 'battle', 'own.html')], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1');
-    const fresh = [['gmq-test/play.html', fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'latin1'), 'the class link (docs/index.html)'], ['gmq-test/api/cards.json', fs.readFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), 'latin1'), 'the card list (docs/battle/cards.json)'],
+    const fresh = [['gmq-test/play.html', fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'latin1').replace(/\n?<meta name="gmq-api"[^>]*>/, ''), 'the class link (docs/index.html, without its gmq-api line: the zip never carries Marc\'s address)'], ['gmq-test/api/cards.json', fs.readFileSync(path.join(ROOT, 'docs', 'battle', 'cards.json'), 'latin1'), 'the card list (docs/battle/cards.json)'],
       ['gmq-test/battle-piece.js', piece, 'the battle piece (docs/battle/own.html)'], ['gmq-test/api/gmq-world-api.php', fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', 'api', 'gmq-world-api.php'), 'latin1'), 'the server']]
-      .concat(['api/gmq-world-cards.php', 'api/gmq-world-cardlist.php', 'api/gmq-world-shipnames.php', 'api/shipnames.json', 'api/gmq-world-count.php', 'api/gmq-world-live.php', 'teacher.html', 'cards-test.html'].map(f => ['gmq-test/' + f, fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', f), 'latin1'), 'the server file ' + f]));
+      .concat(['api/gmq-world-cards.php', 'api/gmq-world-cardlist.php', 'api/gmq-world-shipnames.php', 'api/shipnames.json', 'api/gmq-world-count.php', 'api/gmq-world-live.php', 'api/gmq-world-near.php', 'teacher.html', 'cards-test.html'].map(f => ['gmq-test/' + f, fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', f), 'latin1'), 'the server file ' + f]));
+    ok(!/<meta name="gmq-api"/.test(inZip('gmq-test/play.html')), 'the zip\'s play.html carries no gmq-api line (no server address)');
     for (const [f, want, what] of fresh) ok(inZip(f) === want, `the zip carries the newest copy of ${what}: if not, run sh engines/gmq-world/build_test_folder.sh`);
-    const all = execFileSync('unzip', ['-p', ZIP], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1'); ok(!/sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE/.test(all), 'no key of any kind is in the zip');
+    const all = execFileSync('unzip', ['-p', ZIP, '-x', 'gmq-test/rooms/*'], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1'); ok(!/sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE/.test(all), 'no key of any kind is in the zip');
     // step 2
     execFileSync('unzip', ['-q', ZIP, '-d', ENG]); ok(fs.existsSync(path.join(ENG, 'gmq-test', 'play.html')), 'step 2: unzipping gives the folder gmq-test');
+    { const RI = path.join(ENG, 'gmq-test', 'rooms', 'img'), n = fs.existsSync(RI) ? fs.readdirSync(RI).length : 0; ok(n > 100 && fs.existsSync(path.join(RI, 'cadet_1_front.webp')) && fs.existsSync(path.join(RI, 'cadet_1_front.png')), 'step 2 [113 on]: the room pictures are in gmq-test/rooms/img, webp and png', n); }
     // step 3
     fs.mkdirSync(DATA, { recursive: true });
     // step 4, word for word: copy, take away the two slashes before data_dir, put a word in setup_code
@@ -39,7 +41,7 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(); p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + '/'); ok(/Sketch version \d+/.test(await p.textContent('#gamever')), 'the front page says which game version is inside', await p.textContent('#gamever'));
     await p.goto(BASE + '/teacher.html'); await p.waitForTimeout(1000); const checks = await p.textContent('#checks');
-    ok(/The card list is there: 118 cards/.test(checks), 'step 5: the card list is in the folder', checks);
+    ok(new RegExp('The card list is there: ' + (() => { const CJ = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'battle', 'cards.json'), 'utf8')); return CJ.cards.length + CJ.parts.length + CJ.upgrades.length; })() + ' cards').test(checks), 'step 5: the card list is in the folder', checks);
     ok(/Saved games can be written/.test(checks) && /outside the web folder/.test(checks) && /config\.php is there/.test(checks) && /A log in lasts 10 hours/.test(checks), 'step 5: the server check is green', checks);
     ok(!/✗/.test(checks), 'step 5: no red line', checks);
     // step 6

@@ -1,0 +1,129 @@
+The Lantern Keepers of Tamber
+
+Character Pass
+Everything in this pass is a [Proposal] unless it already appears in the surface or Night Hall
+drafts.
+
+
+
+
+Ilvo, the Dusk Strider [Proposal]
+What it is. Ilvo is as tall as three Humming Houses and walks on four thin legs that end in
+wide, flat pads. Its body is a shallow dish carrying a layer of water on its back. The sun-
+facing side of that water steams, and the night-facing side freezes. Ilvo can only live where
+the sun sits low, so it walks around the whole world at exactly the speed Tamber turns,
+keeping the line between ice and steam across the middle of its back. It has no head. Its
+voice comes up as ripples across the water, and you hear them more than see them.
+
+Why it is here. The low-sun band is crossing this valley, and Ilvo crosses with it. It passes
+through once every Tamber day, always at dusk, and never stops for long. The player first
+sees it stepping carefully between the Frost Combs on the shadow slope.
+
+Its own interest. Ilvo has seen this valley thousands of times, but only ever at dusk. It has
+never seen noon, and it has never seen dawn. It wonders about both.
+
+Its small goal. Ilvo wants to see noon. On its last dusk with the Oshari, a small one stood on
+the Lantern Road and held up a brand-new lantern full of daylight. Ilvo has thought about it
+ever since. The player can fill a lantern in a sun cradle before the sun is gone, hum it bright,
+and give it to Ilvo, who will carry it on around the world. In return, Ilvo describes what it saw
+at dusk: the lanterns going down the road, the whole village walking the stream path, and
+the last one in line turning to hum toward it from the knoll. Because Ilvo never sees dawn, it
+cannot say whether the Oshari ever came back out.
+
+How it speaks. Slowly, and it measures time in dusks.
+
+   "I have crossed this valley at every dusk since these hills were sharp. Not once at noon.
+   Tell me, small one, is noon very loud?"
+
+
+
+
+Fessk, the Silt [Proposal]
+What it is. Fessk is not one creature but a colony of thousands of rust-red grains that cling
+together with a crackle of static. Together they can pile into a heap, stretch into a rope, or
+pour themselves into a hole. Two pebbles they carry with them serve as eyes. Frost is
+dangerous to them, because it freezes the grains into a crust that can't move. Sound is
+dangerous too, because a steady hum shakes the grains apart.
+
+Why it is here. Fessk is the dust packed into the silent domes. The colony crawled into the
+roof holes to shelter from the wind before the Long Night, and those houses stopped
+singing because Fessk is inside them.
+
+Its own interest. Quiet. Fessk does not care about the chord at all, and it wishes the other
+houses would stop.
+
+Its small goal. Fessk needs a new shelter that is out of the wind, away from the humming,
+and free of frost. If the player clears the silent domes before helping Fessk, the colony
+scatters and has to be found again. If the player helps first, the domes are freed without a
+fight. The places the player might suggest each teach something about the valley:
+
+   the frost-free circles around the glowing terrace panels
+   the lantern hollows on the Lantern Road's rest stones
+   the Breathing Stone
+
+The Breathing Stone is a trap. Its cap pulls air down into the hill, so Fessk would be sucked
+down and clog the shaft. The player learns why the Oshari built the cap to keep dust out.
+
+How it speaks. It talks as "we," in short hissing bursts, and only when the wind drops.
+
+   "Ssst. Not the singing. Singing shakes us loose. We want a hole the wind forgets."
+
+The player can talk to Ilvo or Fessk first, or ignore both and explore. Neither goal requires
+entering the cave, and neither changes the cave route or its puzzles.
+
+
+
+
+The Curl Child (Oshari, from the past)
+The player never meets this child, only the things they left. The player doesn't learn their
+name and can give them one. [Proposal]
+
+Evidence already in the drafts:
+
+   The first-watch tile on the far ledge: the curl sign, a small three-fingered handprint,
+   and a scratched jar mark.
+   The smallest lantern in the curl column: still glowing, with a sharp, barely worn rim,
+   and the same small handprint.
+   The low worn step at the share balance in the Cold Store, and the low seat beside the
+   keeper's seat.
+   A humming top on the sleeping shelves.
+
+Evidence that could be added above ground [Proposal]:
+
+   The smallest bead on the curl family's door cord in the Humming Houses.
+   A child-sized sun cradle at the end of the curl row on the Sun Terraces.
+
+What a student can work out from any two finds, whichever one they find first:
+
+   Lantern and tile. The same small hand made both. This child poured a first lantern just
+   before the Long Night and kept a first watch soon after.
+   Tile and low step. The jar mark means the child's job was the shares. The step shows
+   they were too short to reach the balance without it.
+   Door-cord bead and lantern. Both are the newest of their kind. The child had only just
+   become a full member of the family.
+   Humming top and tile. This was a young child who still played with toys, and yet the
+   village trusted them with a keeper's job.
+   Child-sized cradle and lantern. This is where the child filled that first lantern. It could
+   also be the lantern Ilvo remembers.
+
+What stays open: why the child's tile ended up face down on the steps instead of in its
+slot. The four-fingered print stays unexplained.
+
+
+
+
+New Lore in This Pass
+ 1. Dusk Striders exist. They walk around Tamber with the low-sun band and only ever see
+   dusk. Ilvo is one.
+ 2. Silts are colonies of grains held together by static. Frost freezes them and humming
+   scatters them. Fessk's colony is what silenced the domes.
+ 3. The Oshari hummed toward the Strider from the knoll every dusk before going
+   underground.
+ 4. On the last dusk, a small Oshari showed Ilvo a new lantern on the Lantern Road.
+ 5. The player can fill a lantern for Ilvo, who then carries it away, so the cave stays as
+   written.
+ 6. The curl family's door cord has a newest, smallest bead, and the curl row on the
+   terraces ends in a child-sized cradle.
+ 7. Oshari names are not recorded anywhere the player can read, so the player names the
+curl child.
+

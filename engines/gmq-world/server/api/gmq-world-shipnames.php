@@ -1,6 +1,6 @@
 <?php
 /* Ship names, picked from a list. [Source: Marc, 29 November 2026: "We can give the random choices for their ship name"; a generator
-   "that give them a TON of names to choose from"; in class, classmates see "Cadet Mikayla"; outside the class, only ship names.]
+   "that give them a TON of names to choose from"; in class, classmates see "Cadet" and a first name; outside the class, only ship names.]
    - A name is one word from "first" and one from "second" in shipnames.json (60 x 60), less the pairs in "never" and the pairs whose two
      words start with the same four letters (Cosmic Cosmos). About 3,580 names. Every pair is read by the server's name check
      (checks/server_shipnames_check.py), and the words were chosen to be original, kind and easy to read.

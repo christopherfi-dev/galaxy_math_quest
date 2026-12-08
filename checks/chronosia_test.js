@@ -62,7 +62,7 @@ const { chromium } = require('playwright'); const path = require('path');
     // ---- play
     await p.evaluate(() => { skipIntro(); goSpace(); }); await p.waitForTimeout(200);
     await say('fly to metrica'); for (let i = 0; i < 100; i++) { if (await p.evaluate(() => S.at === 'metrica' && !SP.to)) break; await p.waitForTimeout(100); }
-    expect(await last(), /Planets Chronosia, Xylophora and Lengthar are open\./, 'arriving at Metrica (version 86 named Lengthar too)'); ok(await p.evaluate(() => hereWords().some(x => x[0] === 'land')), 'a "land on Chronosia" word at Metrica');
+    expect(await last(), /Planets Chronosia, Xylophora and Brindaro are open\./, 'arriving at Metrica (version 86 named Lengthar too)'); ok(await p.evaluate(() => hereWords().some(x => x[0] === 'land')), 'a "land on Chronosia" word at Metrica');
     expect(await say('land'), /You land on Planet Chronosia/, 'landing from space'); ok(await p.evaluate(() => S.mode === 'chrono' && C().at === 'map' && C().x === 7 && C().y === 10), 'should be on the map by the ship');
     ok(await p.evaluate(() => !cFound('K') && !cFound('G') && !cFound('H') && cSeen(8, 10)), 'at the start the places are hidden in mist'); expect(await say('go to tower'), /not found that place yet/, 'a place in the mist cannot be named');
     if (out) await p.screenshot({ path: path.join(out, `chronosia_${name}_1_land.png`) });
@@ -140,7 +140,7 @@ const { chromium } = require('playwright'); const path = require('path');
     // leaving a finished planet asks for a report home [decision 15]: answer it, and it is kept
     await p.waitForTimeout(1200); expect(await p.evaluate(() => widget && widget.kind), /^home$/, 'the report home opens on leaving'); await p.click('[data-v="2"]'); await p.click('[data-f="0"]'); await p.click('#try'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => !widget && S.home && S.home.chrono && S.home.chrono.v === 'No'), 'the report home is kept');
-    expect(await say('land'), /You land on Planet Chronosia/, 'land again'); expect(await say('hint'), /Every job on Chronosia is done/, 'the hint when all is done'); expect(await say('go to hall'), /The Council Hall\. A hall of tall pillars/, 'found places stay found');
+    expect(await say('land'), /You land on Planet Chronosia/, 'land again'); expect(await say('hint'), /The jobs out in the open are done\. The cave in the hills is still dark\./, 'the hint when all is done, with the cave still ahead (124.5: never "Every job on Chronosia is done" while the cave is dark; false endings note 2.3)'); expect(await say('go to hall'), /The Council Hall\. A hall of tall pillars/, 'found places stay found');
     } catch (e) { bad.push(`${name}: the test stopped: ${String(e.message).split('\n')[0]} (last words: "${await last().catch(() => '?')}")`); }
     await ctx.close();
   }

@@ -1,4 +1,4 @@
-# Galaxy Math Quest: the test folder (server version 0.4.0)
+# Galaxy Math Quest: the test folder (server version 0.4.1)
 
 **For:** Marc. **Time:** about 20 minutes. **Who plays:** made-up cadets only, never a child.
 Everything here is **[Proposal]**. Nothing on your site changes until you upload it yourself.
@@ -12,6 +12,7 @@ Everything here is **[Proposal]**. Nothing on your site changes until you upload
   - the game, as `play.html` (its version is written on the folder's front page, `index.html`)
   - the Commander's Desk, as `teacher.html`
   - the server, in `api/`
+  - the painted rooms' pictures (Tally Station and the eight cadets), in `rooms/img/`, next to `play.html` (version 113 on)
 - **What you can try:**
   - a cadet's game kept on the server, and opened on any device
   - real-life task codes checked by the server

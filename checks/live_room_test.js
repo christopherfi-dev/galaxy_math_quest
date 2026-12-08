@@ -1,6 +1,7 @@
 // Version 112: the battle room at the Launch Bay, played as children on two (and three) iPads, through the real PHP server (engines/gmq-world/server, 0.4.0 or later).
 // [Source: Marc, 29 November, decision 1: live battles go, the practice deck first; 1 minute to choose; a child who leaves: the computer flies their ship;
 //  a live battle uses one battle from the same count. Decision 3: in class, "Cadet Mia (Swift Comet)".]
+// [friendly, 30 November] the room now offers two kinds (Practice battle, Friendly battle); these made-up cadets have no ship of their own, so only Practice shows.
 // The game here does its own polling and carries the moves (the wiring note, section 15). This test only taps, as a child would:
 //   1. both open the room from the training screen: each sees the other in the picture as "Cadet ..." with the ship name; battles left on the desk
 //   2. wrong taps: Invite before choosing (no button), a classmate tapped twice; a no thanks ("Cadet Orbit said no thanks.")
@@ -67,11 +68,11 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('before a classmate is chosen there is no Invite button, and the desk says to tap one', !(await A.p.$('#liveinv')) && /Tap a classmate in the picture to choose them\./.test(await desk(A)));
     await shot(A, '1_room_ipad'); await shot(B, '1_room_upright');
     await tapMate(A, 'Cadet Orbit'); await tapMate(A, 'Cadet Orbit');
-    want('a tap on a classmate chooses them (twice is the same as once)', /Invite Cadet Orbit \(Swift Comet\) to a practice battle\?/.test(await desk(A)) && !!(await A.p.$('#liveinv')), await desk(A));
+    want('a tap on a classmate chooses them (twice is the same as once)', /Invite Cadet Orbit \(Swift Comet\) to a battle\. Which kind\? Practice battle You both fly the practice deck/.test(await desk(A)) && !!(await A.p.$('#liveinv')), await desk(A));
     await shot(A, '2_chosen_ipad');
     await A.p.click('#liveinv'); await A.p.click('#liveinv').catch(() => {});
-    want('A: "You invited Cadet Orbit. Waiting for an answer…" with the seconds', await waitDesk(A, /You invited Cadet Orbit \(Swift Comet\)\. Waiting for an answer… \(\d+ seconds\)/), await desk(A));
-    want('B: "Cadet Nova invites you to a practice battle." Yes / No thanks', await waitDesk(B, /Cadet Nova invites you to a practice battle\. \(\d+ seconds\) Yes No thanks/), await desk(B));
+    want('A: "You invited Cadet Orbit. Waiting for an answer…" with the seconds', await waitDesk(A, /You invited Cadet Orbit \(Swift Comet\) to a practice battle\. Waiting for an answer… \(\d+ seconds\)/), await desk(A));
+    want('B: "Cadet Nova invites you to a practice battle." Yes / No thanks', await waitDesk(B, /Cadet Nova invites you to a practice battle\. \(\d+ seconds\) You both fly the practice deck and the practice ship: the same 20 cards and the same five parts\. Yes No thanks/), await desk(B));
     await shot(B, '3_invited_upright');
     await B.p.click('#liveno');
     want('A is told "Cadet Orbit said no thanks."', await waitDesk(A, /Cadet Orbit said no thanks\./), await desk(A));
@@ -82,13 +83,23 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     await A.fr.locator('#ownsetup.open').waitFor({ timeout: 15000 }).catch(() => {});
     want('the first screen names the classmate ("A live battle with Cadet Orbit")', (await A.fr.locator('#otitle').textContent().catch(() => '')) === 'A live battle with Cadet Orbit', await A.fr.locator('#otitle').textContent().catch(() => ''));
     await shot(A, '4_battle_ipad');
-    for (let t = 0; t < 4000 && (await isOpen(A) || await isOpen(B)); t++) {
+    /* [124.7] the very first move (Marc's class, 3 December: "All of his cards were grayed out on the very first start"): both tap Start; the child who
+       goes first can choose a card within 2 s, their hand not grey, "You go first". Before, move 0 counted as already sent, and the computer chose it after 60 s. */
+    await A.fr.locator('#ogo').click({ timeout: 5000 }).catch(() => {}); await B.fr.locator('#ogo').click({ timeout: 5000 }).catch(() => {}); const t0 = Date.now(); let lead = null, both = null;
+    for (let i = 0; i < 40 && !lead; i++) { both = await Promise.all([A, B].map(me => me.inner(() => { const U = GMQB.U, LV = GMQB.LV, w = U.S && LV && LV.begun ? GMQB.B.liveWait(U.S) : null; if (!w) return null;
+        return { lead: w.seat === GMQB.own.live.seat, n: w.n, phase: U.phase, dim: document.querySelectorAll('.hc.mine.dim').length, mine: document.querySelectorAll('.hc.mine').length, msg: ((document.getElementById('msg') || {}).textContent || '').slice(0, 80) }; }).catch(() => null)));
+      const L = both.find(x => x && x.lead); if (L && L.phase === 'pick') lead = L; else await sleep(100); }
+    want('the first move: the child who goes first can choose a card within 2 s (hand not grey, "You go first")', !!lead && Date.now() - t0 < 2500 && lead.n === 0 && lead.dim === 0 && lead.mine > 0 && /You go first/.test(lead.msg), both);
+    const cpu = {};
+    for (let t = 0; t < 8000 && (await isOpen(A) || await isOpen(B)); t++) {      /* [5 December] practice battles are longer at 5 AP a part */
       const sa = await child(A), sb = await child(B);
+      for (const [k, me, st] of [['A', A, sa], ['B', B, sb]]) if (st === 'over' && !cpu[k]) cpu[k] = await me.inner(() => GMQB.U.S.lv.cpu.slice()).catch(() => null);
       if (sa === 'over') await A.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); if (sb === 'over') await B.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {});
       await sleep(60); }
     want('the battle ends and both are back in the Launch Bay', !(await isOpen(A)) && !(await isOpen(B)));
+    want('nobody left the battle, so the computer chose nothing (S.lv.cpu is [0,0] on both iPads)', JSON.stringify(cpu.A) === '[0,0]' && JSON.stringify(cpu.B) === '[0,0]', cpu);
     const la = await last(A), lb = await last(B);
-    want('each is told who won', /You are back in the Launch Bay\. (You won the battle with Cadet Orbit!|Cadet Orbit won this battle\. Well flown\.|Nobody won the battle with Cadet Orbit\.)/.test(la) && /You are back in the Launch Bay\. (You won the battle with Cadet Nova!|Cadet Nova won this battle\. Well flown\.|Nobody won the battle with Cadet Nova\.)/.test(lb), la + ' | ' + lb);
+    want('each is told who won', /You are back in the Launch Bay\. (You won the battle with Cadet Orbit!|Cadet Orbit won this battle\. You flew well\.|Nobody won the battle with Cadet Orbit\.)/.test(la) && /You are back in the Launch Bay\. (You won the battle with Cadet Nova!|Cadet Nova won this battle\. You flew well\.|Nobody won the battle with Cadet Nova\.)/.test(lb), la + ' | ' + lb);
     want('one log line each, "Practice battle" (not counted as a job)', (await A.p.evaluate(() => S.log.filter(l => l.what === 'Practice battle' && /live battle/.test(l.skill)).length)) === 1 && (await B.p.evaluate(() => S.log.filter(l => l.what === 'Practice battle' && /live battle/.test(l.skill)).length)) === 1);
     const desk1 = await T({ action: 't_live', class: CODE }); const row1 = (desk1.live || [])[0] || {};
     want('the server closed it as over (both reported the same winner)', row1.status === 'over', JSON.stringify(row1).slice(0, 300));
@@ -106,7 +117,7 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('B is back in the same battle, at the same move as A', caught);
     await A.fr.locator('#bnew').click(); await sleep(800);
     want('A leaves: "You leave the battle. The computer flies your ship against Cadet Orbit."', /You leave the battle\. The computer flies your ship against Cadet Orbit\./.test(await last(A)), await last(A));
-    const said = new Set(); for (let t = 0; t < 3000 && await isOpen(B); t++) { const s = await child(B); if (s === 'over') await B.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); if (t % 5 === 0) said.add(await B.fr.locator('#msg').textContent().catch(() => '')); await sleep(50); }
+    const said = new Set(); for (let t = 0; t < 8000 && await isOpen(B); t++) { const s = await child(B); if (s === 'over') await B.fr.locator('#goback').click({ timeout: 1500 }).catch(() => {}); if (t % 5 === 0) said.add(await B.fr.locator('#msg').textContent().catch(() => '')); await sleep(50); }
     want('B finishes the battle alone, and was told the computer flies Cadet Nova\'s ship', !(await isOpen(B)) && [...said].some(x => /Cadet Nova is away: the computer flies their ship\./.test(x)), [...said].slice(0, 4).join(' | '));
     // ---- 5. a child with 0 battles left
     const C = await iPad('Vega', 390, 844, { bat: { used: 3 } }); await toRoom(C); await toRoom(A);

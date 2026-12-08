@@ -9,7 +9,7 @@ Run:  python3 checks/standards_tracker_build.py      (standard library only)
 Then: python3 checks/standards_tracker_check.py      (every row against the game)
 
 Where the rows come from: the game file itself (version 108, the class link), read on
-29 November 2026; brought to version 110 the same day (110 changed two labels only), and to version 112 on 30 November, plus the Algora test page and the design notes for planned work.
+29 November 2026; brought to version 110 the same day (110 changed two labels only), to version 112 on 30 November, to version 118 on 1 December, to version 120.1 later that day, and to version 123.2 on 2 December (no maths changed), plus the Algora test page and the design notes for planned work.
 The AERO codes are this thread's matching [Proposal]. Where the game's own log label
 names other codes, the note column says so.
 """
@@ -35,7 +35,7 @@ def r(id, place, galaxy, name, does, maths, g3, other, dok, status, own, test, n
                                 own, test, needs, earns, note, "", anchor, file])))
 
 
-L = "live v112"
+L = "live v123.2"
 # ---------------------------------------------------------------- the station
 P = "KIS Station"
 r("ST-1", P + " · Engine Bay", "Station", "Alien Artifacts (Engine Core)",
@@ -272,8 +272,8 @@ r("CH-13", C + " · cave", "Metrica", "The gear door",
   "Big wheel a × k teeth, small wheel a teeth: how many turns?", "Division as an unknown factor (to 72 ÷ 9).",
   "3.OA.6, 3.OA.4", "", 2, L, "yes (seeded)", "lantern_chain_test.js", "the tide", "epic card", "cGearsN")
 
-# ---------------------------------------------------------------- Lengthar
-LG = "Planet Lengthar"
+# ---------------------------------------------------------------- Brindaro
+LG = "Planet Brindaro (was Lengthar)"
 r("LE-1", LG + " · Landing Strip", "Metrica", "Worked example: measure a peg", "Watches a peg measured in three steps.",
   "Read a centimetre ruler.", "3.MD.4", "", 1, L, "yes", "lengthar_test.js", "none", "opens the rest", "lExample")
 r("LE-2", LG + " · Workshop", "Metrica", "The measuring rod", "Taps ½, ¼, ¾, 2/4 and 4/4 on a 1-metre rod; which is longer, ¼ or ¾?",
@@ -336,7 +336,88 @@ r("XY-12", X + " · the camp", "Metrica", "Sorting the offcuts",
   "Version 112 (Marc's decision 2a). All of 3.G.1, including drawing an example that is in no group. A wrong sort is told by a count, never by which piece.")
 
 # ---------------------------------------------------------------- Stardust
-SD = "Operation Stardust (the mission ship)"
+# Stardust on Tally Station, versions 119 and 120: added after the first rows (see below)
+# ---------------------------------------------------------------- Stardust on Tally Station (versions 113 to 118)
+T, TS_ = "Operation Stardust on Tally Station", "tally_jobs_check.py (20,000 seeds); tally_jobs_test.js"
+for ch, nm, m in [(1, "Chapter 1: tally marks", "Read and make tally marks in fives."),
+                  (2, "Chapter 2: picture graphs with a key", "Read a picture graph where one picture stands for several."),
+                  (3, "Chapter 3: bar graphs with a scale", "Read a bar graph with a scale."),
+                  (4, "Chapter 4: how many more, in two steps", "How many more from a scaled bar graph, in two steps (water used in each room).")]:
+    r(f"TA-H{ch}", T + " · the Station Handbook", "Databa", f"Handbook {nm}",
+      "A worked page first, about another quantity; then an offered check.", m, "3.MD.3" if ch > 1 else "3.MD.3 (part)",
+      "2.MD.10 (below)" if ch == 1 else "", 1, L, "yes", "tally_jobs_test.js", "the welcome crate (chapter 4: before the power board)",
+      "a stamp and ¼ credit (no card)", "THB", "Versions 114 and 115.")
+r("TA-2", T + " · Docking Bay", "Databa", "J2: The visitors' book",
+  "Tallies the ships that visited each month, makes a picture graph with a key of 2, finds the month the visits stopped.",
+  "Tally; a picture graph, one stamp = 2 visits (2 to 8 a month).", "3.MD.3", "", 2, L, "yes (seeded)", TS_,
+  "the story's first screens", "— (opens the warmth chart)", "tjJ2Win", "Version 114. The game's first picture graph with a key.")
+r("TA-3", T + " · Hangar", "Databa", "J3: The shuttle's log",
+  "Reads two bar graphs together, fuel and distance by day, to find the day the shuttle was pulled off course.",
+  "Read and compare two scaled graphs (fuel 0 to 60, distance 20 to 180, steps of 10).", "3.MD.3", "", 3, L, "yes (seeded)",
+  TS_, "none (any time)", "card", "tjJ3Win", "Version 114. Exactly one other day burned as much fuel, so one graph alone cannot answer.")
+r("TA-4", T + " · Control Room and five rooms", "Databa", "J4: The warmth chart, then the power",
+  "Reads each room's thermometer against its sign, sets the chart by taps, finds the stuck heater and by how much; then the Power Room lever.",
+  "Read a scale; draw and read a scaled bar graph; outside a range, by how much.", "3.MD.3", "2.MD.6 (below: the thermometers)", 2, L,
+  "yes (seeded)", "stardust_quest_check.py; tally_jobs_test.js", "J2", "card; the power comes back, the sealed doors open", "tjWarmOf",
+  "Version 114. The six-room ship's warmth rule. After 3 wrong tries Mission Control offers help through a fine room.")
+r("TA-5", T + " · Power Room", "Databa", "J5: The power board",
+  "After chapter 4: turns the two biggest rooms down to the safe line until the launch has enough, then says how much was freed.",
+  "Five rooms, 40 to 100 in tens; a safe line at 30; how many more, in two steps.", "3.MD.3, 3.OA.8, 3.NBT.2", "", 3, L,
+  "yes (seeded)", TS_, "the power back; Handbook chapter 4", "— (no card: a small job)", "tjJ5Win", "Version 115.")
+r("TA-6", T + " · Listening Room", "Databa", "J6: The star count",
+  "Tallies the dish's coloured signals live as they come, then makes a picture graph, one dot = 2.",
+  "A live tally (4 colours, 2 to 10 each, 16 to 28 in all); a picture graph with a key of 2.", "3.MD.3", "", 2, L,
+  "yes (seeded)", TS_, "the power back", "— (no card)", "tjJ6Win", "Version 115. If the tally is off, Mission Control's rough count names a colour.")
+r("TA-7", T + " · Food Storage", "Databa", "J7: Sorting the sealed stores",
+  "After the Chief's own sort of the medicine shelf: sorts 8 food packs by food group, then by how long they last.",
+  "Sort the same things two ways; read a 'good until' month.", "", "K.MD.3 (below: sorting)", 2, L, "yes (seeded)", TS_,
+  "the Chief freed", "— (no card)", "tjJ7Win", "Version 116. No Grade 3 standard; it prepares J9.")
+r("TA-8", T + " · Galley", "Databa", "J8: What the crew ate",
+  "After the Galley's drinks chart: which food on both charts fell the most, and by how much.",
+  "How many fewer, across two scaled graphs (steps of 50; a fall of 150 to 300).", "3.MD.3", "", 2, L, "yes (seeded)",
+  "stardust_quest_check.py; tally_jobs_test.js", "the Chief freed", "— (no card; a welcome crate)", "tjJ8Win", "Version 116.")
+r("TA-9", T + " · Food Storage", "Databa", "J9: Packing the food (two crates)",
+  "After the Chief's battery plan: reads her health list (cartons per person per month), reads the labels, tallies by food group, checks; then the trip plays out month by month.",
+  "Per group: cartons a month × 5 people × 3 months (1 or 2 → 15 or 30); read labels; tally; check against the list.",
+  "3.OA.3, 3.OA.8, 3.MD.3", "", 3, L, "yes (seeded)", "tally_jobs_check.py; tally_jobs_test.js; tally_wrong_test.js",
+  "J7", "card", "tjJ9Win",
+  "Versions 117, 117.1 and 118. Marc, in class: \"We've had to pack like 10 times because there's no actual guidance.\" From the second failed trip the Chief says how to start, one food group at a time. 118: bigger coloured group tags and date stamps.")
+r("TA-12", T + " · Hangar and Fuel Store", "Databa", "J12: The tanks",
+  "After the glass test tank: reads each gauge (cut into equal parts), writes notes, then pumps the litres that fill each tank exactly.",
+  "Fractions on a line; then the litres missing: (b − k)/b of 200, 50 or 20 L.", "3.NF.1, 3.NF.2, 3.MD.2",
+  "4.NF.4 (above: a fraction of an amount)", 2, L, "yes (seeded)", "stardust_quest_check.py; tally_jobs_test.js",
+  "J7 (Mission Control asks)", "card", "tj12Gauge", "Version 117. The six-room ship's tank rule. Can be done with Grade 3 tools: 200 ÷ 5, then × 3.")
+r("TA-14", T + " · Greenhouse and Water Room", "Databa", "J14: The plants (side job)",
+  "Beds × litres each; the can holds C litres. How many full cans?", "Two steps: × then ÷ (product to 48).",
+  "3.MD.2, 3.OA.8", "", 2, L, "yes (seeded)", "stardust_quest_check.py; tally_jobs_test.js", "none", "— (no card)", "tjJ14Win",
+  "Version 116. The six-room ship's numbers.")
+
+r("TA-H5", T + " · the Station Handbook", "Databa", "Handbook Chapter 5: reading a line graph",
+  "A worked page (the Galley oven's heat, hour by hour), then its own check.", "Read a line graph (a stretch).", "",
+  "line graphs: above Grade 3", 1, L, "yes", "tally_jobs_test.js", "the food packed (J9)", "a stamp (no card)", "Chapter 5. Reading a line graph",
+  "Version 119. Before J10.")
+r("TA-10", T + " · Greenhouse", "Databa", "J10: The grow-light",
+  "Reads the light's line graph over a day: when it went on and off, and how many hours, across noon; sets the seed tray's timer.",
+  "Read a line graph; hours from morning to evening (on 5 to 8 am, off 5 to 9 pm: 9 to 16 hours).", "3.MD.1", "line graphs: above Grade 3",
+  2, L, "yes (seeded)", "tally_jobs_check.py; tally_jobs_test.js", "Handbook chapter 5", "— (no card)", "tjJ10Win", "Version 119. Not needed for launch.")
+r("TA-11", T + " · Greenhouse", "Databa", "J11: The seedlings",
+  "After the bean-pod line plot: measures each seedling to the half centimetre, makes a line plot, says how many are at least T.",
+  "Measure 4 to 9½ cm to the nearest ½ cm; a line plot; 'at least' (3 to 6, one exactly T).", "3.MD.4", "", 3, L, "yes (seeded)",
+  "tally_jobs_check.py; tally_jobs_test.js", "the food packed (J9)", "— (no card)", "tjJ11Win",
+  "Version 119. A second place for 3.MD.4 besides Brindaro. 'At least' can be read two ways by a child; the game counts one exactly T.")
+r("TA-13", T + " · Listening Room", "Databa", "J13: The map in the beeps",
+  "After the old printout: finds the pattern in the dots and plots the last two on a grid; it points to Planet Nourish.",
+  "A pattern; points on a grid (across, up).", "3.OA.9 (part)", "5.G.1 (above, a stretch)", 2, L, "yes (seeded)",
+  "tally_jobs_test.js", "the power back", "card", "tjJ13Win", "Version 120.")
+r("TA-15", T + " · Common Room", "Databa", "J15: The crew's scoreboard",
+  "Reads the crew's picture graph of their card games (one star = several wins): who won more, and by how many; then the Chief's card game.",
+  "A picture graph with a key; how many more.", "3.MD.3", "", 2, L, "yes (seeded)", "tally_jobs_test.js",
+  "Handbook chapter 2; the crew's cards at the table", "— (the Chief's game; the first is free)", "tjJ15Win", "Version 120.")
+r("TA-R", T + " · Ravi's recorder", "Databa", "Ravi's recording (the birthday hunt's end)",
+  "Tallies the bursts of the recorded signal, then draws the bars; the bars draw a stranded ship and a waving figure.",
+  "A tally, then a bar graph (8 bars).", "3.MD.3", "", 2, L, "yes (seeded)", "tally_jobs_test.js",
+  "the birthday hunt (secrets)", "— (no card; the epic card is Marc's)", "tjRaviStart", "Version 120. The end of a secret trail.")
+SD = "Operation Stardust (the six-room mission ship, retired)"
 r("SD-1", SD + " · five rooms", "Databa", "Thermometers", "Reads each thermometer; writes it on the clipboard.",
   "Read a scale 0 to 40, a tick every degree.", "", "2.MD.6 (below: a number-line scale)", 1, L, "yes",
   "stardust_test.js", "Mission Control has asked", "(feeds the chart)", "sTherm", "Temperature is not in AERO Grade 3.")
@@ -489,6 +570,26 @@ def write():
     return len(ROWS)
 
 
+
+# ---------------------------------------------------------------- version 113: Tally Station replaces the six-room ship
+BUILT_ON_TALLY = {"J1", "J2", "J3", "J5", "J6", "J7", "J9", "J10", "J11", "J13", "J15"}
+ROWS[:] = [x for x in ROWS if not (x["id"].startswith("SD-J") and x["id"][3:] in BUILT_ON_TALLY)]
+for x in ROWS:
+    if x["id"] == "SD-J1":
+        x["name"] = "J1: Station Handbook, chapter 5 (chapters 1 to 4 are built: rows TA-H1 to TA-H4)"
+        x["the maths"] = "Read a line graph (a stretch)."
+        x["AERO Grade 3"] = ""
+    elif x["id"] == "SD-10":
+        x["place"], x["galaxy"] = "My ship · Project Second Home", "any"
+        x["needs first"] = "a report sent home from a planet"
+        x["note"] = "Opened from My ship, so it stayed when the six-room ship was retired (version 113)."
+    elif x["id"].startswith("SD-") and not x["id"].startswith("SD-J"):
+        x["status"] = "retired (v113)"
+        x["note"] = ("Retired in version 113: Tally Station replaced the six-room ship. Its code is still in the file; no child can reach it. "
+                     + ({"SD-2": "Its chart lives on in TA-4.", "SD-5": "Its tanks live on in TA-12.", "SD-7": "Lives on in TA-8.",
+                         "SD-8": "Lives on in TA-14.", "SD-3": "Its idea lives on in TA-3.", "SD-6": "J9 (TA-9) replaces the locker."}.get(x["id"], ""))).strip()
+
+
 # The skills bank: each of the 72 skills, matched by its name [Proposal]. Not one is asked of a child today.
 BANK = {"count_on": "2.NBT.2 (below)", "count_back": "2.NBT.2 (below)", "add_1digit": "2.OA.2 (below)",
         "sub_1digit": "2.OA.2 (below)", "add_2digit_plain": "2.NBT.5 (below)", "sub_2digit_plain": "2.NBT.5 (below)",
@@ -532,17 +633,19 @@ HEAD = ["#", "Task", "What the child does", "The maths", "AERO Grade 3", "Below 
 TITLES = ["1. The KIS Station (15 tasks, a secret, the battle)", "2. The asteroid belt (14 levels)",
           "3. Quick practice on the planets", "4. Planet Voltara (Galaxy Numerix)",
           "5. Galactic Trade and the 20 small worlds (Galaxy Numerix)", "6. Planet Chronosia (Galaxy Metrica)",
-          "7. Planet Lengthar (Galaxy Metrica)", "8. Planet Xylophora (Galaxy Metrica)",
+          "7. Planet Brindaro (was Lengthar) (Galaxy Metrica)", "8. Planet Xylophora (Galaxy Metrica)",
           "9. Operation Stardust (Galaxy Databa)",
           "10. Algora, the big world (Galaxy Patternox): a test page, not on the class link",
-          "11. Planned: designed, not built"]
+          "11. Planned: designed, not built", "12. Retired: no longer reachable"]
 
 
 def grp(x):
     i = x["id"]
     if x["status"].startswith("designed"):
         return 10
-    for n, pre in enumerate(["ST-", "BELT-", "QP-", "VO-", ("TR-", "SW-"), "CH-", "LE-", "XY-", "SD-", "AL-"]):
+    if x["status"].startswith("retired"):
+        return 11
+    for n, pre in enumerate(["ST-", "BELT-", "QP-", "VO-", ("TR-", "SW-"), "CH-", "LE-", "XY-", ("TA-", "SD-"), "AL-"]):
         if i.startswith(pre):
             return n
     return None
@@ -568,7 +671,7 @@ def write_md():
     bank += [f"| {l[1]} (`{l[0]}`) | {l[3]} | {cell(l[5])} | {BANK[l[0]]} |" for l in lad]
     sb = [x for x in ROWS if x["id"] == "SB"][0]
     head = open(os.path.join(HERE, "standards_tracker_intro.md"), encoding="utf-8").read()
-    body = head + "\n" + "\n".join(parts) + "\n## 12. The skills bank: built, tested, asked of no child\n\n" + \
+    body = head + "\n" + "\n".join(parts) + "\n## 13. The skills bank: built, tested, 2 of 72 asked\n\n" + \
         f"{sb['what the child does']} It is checked by {sb['checked by']}. Its 72 skills, each matched to AERO by its name and band only (I did not read every question) [Proposal]:\n\n" + \
         "\n".join(bank) + "\n"
     open(OUT_MD, "w", encoding="utf-8").write(body)

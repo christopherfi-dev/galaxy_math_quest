@@ -78,7 +78,30 @@ def main():
     game = open(os.path.join(HERE, "..", "prototypes", "kis_station_sketch.html"), encoding="utf-8").read()
     gl = [l for l in game.split("\n") if l.startswith("const BANK = [")]
     if len(gl) != 1 or json.loads(gl[0][len("const BANK = "):].rstrip().rstrip(";")) != BANK: bad.append("the game's BANK is not the same as content/scenario_bank_numerix.json")
-    if "BANK.push(" in game: bad.append("the game adds lines to BANK outside the content file")
+    # [6 December] the game adds six lines in code (v120: Operation Stardust's Station Handbook graphs, BANK.push), outside the content file. Allowed only if they
+    # are checked here too, the same way: each line, filled with every Stardust graph topic and every question the game can ask, keeps every sentence to 15 words,
+    # no long word slips in, and it uses only what the game's graph rules give it ({topic}, {cat}, {q}). Any other BANK.push fails, as before.
+    pushes = re.findall(r"^\[([^\]]*)\]\.forEach\(rule => BANK\.push\(", game, re.M)
+    if game.count("BANK.push(") != len(pushes) or len(pushes) != 1: bad.append("the game adds lines to BANK outside the content file (not the checked Stardust graph lines)")
+    else:
+        import subprocess
+        i0, i1 = game.index("THEMES.stardust = ["), game.index("function graphData(")
+        js = "const THEMES = {}, BANK = [];\n" + game[i0:i1] + "\nconst out = []; BANK.forEach(s => THEMES.stardust.forEach(th => th.cats.forEach(a => th.cats.forEach(b => { if (a === b) return; const A = { label: a[0], name: a[1] }, B = { label: b[0], name: b[1] };\n  [thOne(th, A), thMore(th, A, B), thBoth(th, A, B)].forEach(q => out.push({ rule: s.rule, text: s.text, ask: s.ask, full: (s.text + ' ' + s.ask).replace(/\\{topic\\}/g, th.topic).replace(/\\{cat\\}/g, A.name).replace(/\\{q\\}/g, q) })); }))));\nconsole.log(JSON.stringify(out));"
+        try:
+            filled = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60).stdout)
+        except Exception as e:
+            filled = []; bad.append("the game's Stardust graph lines could not be filled in to check: " + str(e)[:80])
+        rules = sorted({f["rule"] for f in filled})
+        for f in filled:
+            tag = "the game's Stardust line " + f["rule"]
+            if f["rule"] not in NEEDS: bad.append(tag + ": unknown rule")
+            used = set(re.findall(r"\{(\w+)\}", f["text"] + " " + f["ask"]))
+            if not used <= {"topic", "cat", "q"}: bad.append(f"{tag}: uses {sorted(used)}, the graph rules give topic, cat and q")
+            for sent in re.split(r"(?<=[.?!])\s+", f["full"]):
+                if len(sent.split()) > 15: bad.append(f"{tag}: {len(sent.split())} words in one sentence: {sent}")
+            for w in re.findall(r"[A-Za-z][A-Za-z'-]+", f["full"]):
+                if len(w) > 9 and w.lower() not in OK_LONG: bad.append(f"{tag}: long word '{w}'")
+        print(f"The game's own Stardust graph lines: {len(rules)} rules ({', '.join(rules)}), {len(filled)} filled lines checked.")
     for rule in NEEDS:
         if per[rule] < 3: bad.append(f"{rule}: only {per[rule]} scenarios")
     words = [len(re.split(r"(?<=[.?!])\s+", s["text"])[0].split()) for s in BANK]

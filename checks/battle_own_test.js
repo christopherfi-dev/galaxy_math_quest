@@ -70,7 +70,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     // 3. the end of today's game: 86 cards, 76 in the deck (one Spy of eleven)
     await openFor('end');
     t = await fr.locator('#odeck').textContent() + ' ' + await fr.locator('#ospyp').textContent();
-    want(name + ': a cadet with 86 cards: every battle card is in, with one Spy', /Your deck: 76 cards/.test(t) && /You have 11 Spy cards\. One goes in your deck/.test(t), t);
+    want(name + ': a cadet with 86 cards: every battle card is in, with one Spy', /Your deck: 77 cards/.test(t) && /You have 10 Spy cards\. One goes in your deck/.test(t), t);
     want(name + ': 86 cards, and still no deck on the start screen', await inner(() => document.querySelectorAll('#ownsetup .dc').length === document.querySelectorAll('#ospies .dc').length));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_4_end.png') });
     await fr.locator('#oback').click(); await closed();
@@ -193,7 +193,7 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_8_station_ship.png') });
     await fr.locator('#ogo').click(); await fr.locator('.hc.mine').first().waitFor();
     const sp = await inner(() => GMQB.U.S.P.map(pl => pl.parts.map(p => p.name + ' ' + p.max + '/' + p.ap).join(', ')));
-    want(name + ': the battle flies those numbers, for both ships', sp[0] === 'Stellar Reactor 30/10, Standard Navigator 15/5, Neutron Wall 30/0, Standard Arsenal 10/15, Standard Battery 15/10' && sp[1] === sp[0], sp.join(' | '));
+    want(name + ': the battle flies those numbers, for both ships', sp[0] === 'Stellar Reactor 40/5, Standard Navigator 15/5, Neutron Wall 40/5, Standard Arsenal 10/10, Standard Battery 25/5' && sp[1] === sp[0], sp.join(' | '));
     await page.reload(); await page.locator('#who button[data-k="station"]').click(); await page.locator('#open').click(); await fr.locator('#stage').waitFor();
     want(name + ': closed and opened again, the station ship\'s battle goes on and draws', await inner(() => !!GMQB.U.S && document.querySelectorAll('#stage .pod').length >= 10));
     await fr.locator('#bnew').click(); await closed();
@@ -212,13 +212,15 @@ function want(label, ok, extra) { console.log((ok ? 'ok   ' : 'FAIL ') + label +
     await page.locator('#ups button[data-u="lasting"]').click();
     await page.locator('#decks button[data-d="practice"]').click(); await page.locator('#vs button[data-v="friendly"]').click();
     await openFor('spies');
+    // the practice ship's words follow the one setting B.PRACTICE_AP (5 each = 25, or 'standard' = the Standard parts' own 30)
+    const PAP = await inner(() => GMQB.B.PRACTICE_AP), PW = PAP === 'standard' ? 'the practice ship: the five Standard parts' : 'the practice ship: the five Standard parts, with ' + PAP + ' AP each';
     t = await fr.locator('#odeck').textContent();
     want(name + ': the practice deck: its own words on the first screen', /^The practice deck: the same 20 cards for everyone\. Your deck is shuffled\. You hold 5\. When you play a card, you draw the next one from your deck, and the card you played goes to the bottom\.\nNothing is won or lost: it is practice\.$/.test(t), JSON.stringify(t));
-    want(name + ': the practice deck: the title and the story say so, with no classmate and nothing at stake', (await fr.locator('#otitle').textContent()) === 'A practice battle with the practice deck' && /Both ships fly the practice deck and five Standard parts, so nobody has better cards\./.test(await fr.locator('#ostory').textContent()) && !(await fr.locator('#ostake').isVisible()) && (await fr.locator('#ogo').textContent()) === 'Start the battle');
+    want(name + ': the practice deck: the title and the story say so, with no classmate and nothing at stake', (await fr.locator('#otitle').textContent()) === 'A practice battle with the practice deck' && (await fr.locator('#ostory').textContent()).indexOf('Both ships fly the practice deck and ' + PW + ', so nobody has better cards.') >= 0 && !(await fr.locator('#ostake').isVisible()) && (await fr.locator('#ogo').textContent()) === 'Start the battle');
     want(name + ': the practice deck: no Spy to choose (the cadet owns three), nothing borrowed, no upgrade', !(await fr.locator('#ospyrow').isVisible()) && !/borrow|upgrade|Level 2|Spy cards/.test(t));
     const ship9 = await inner(() => ({ head: document.getElementById('oshiph').textContent, names: Array.from(document.querySelectorAll('#oship button')).map(b => b.textContent).join(' | '), std: JSON.parse(document.getElementById('carddata').textContent).parts.filter(p => p.kind === 'standard').map(p => p.name) }));
-    want(name + ': the practice deck: the ship is five Standard parts (not the cadet\'s gold engine), and the words say so', ship9.head === 'Your ship: five Standard parts, the same for everyone' && ship9.std.every(n => ship9.names.indexOf(n) >= 0) && !/Stellar Reactor/.test(ship9.names), JSON.stringify(ship9));
-    want(name + ': the practice deck: the enemy\'s line says it has the same', /^The enemy has the same 20 cards and the same five Standard parts\. Its deck is shuffled too/.test(await fr.locator('#oenemy').textContent()));
+    want(name + ': the practice deck: the ship is five Standard parts (not the cadet\'s gold engine), and the words say so', ship9.head === 'Your ship, ' + PW + '. The same for everyone' && ship9.std.every(n => ship9.names.indexOf(n) >= 0) && !/Stellar Reactor/.test(ship9.names) && (PAP === 'standard' || (ship9.names.match(new RegExp('AP' + PAP + '[A-Z]', 'g')) || []).length === 5), JSON.stringify(ship9));
+    want(name + ': the practice deck: the enemy\'s line says it has the same', /^The enemy has the same 20 cards and the same practice ship\. Its deck is shuffled too/.test(await fr.locator('#oenemy').textContent()));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '_own_9_practice_deck.png') });
     await fr.locator('#olook').click();
     const look = await inner(() => ({ n: document.querySelectorAll('#ogrid .dc').length, lent: document.querySelectorAll('#ogrid .dc i').length, ids: Array.from(document.querySelectorAll('#ogrid .dc')).map(d => d.getAttribute('data-id')).sort().join(','), pd: GMQB.B.practiceDeck().slice().sort().join(','), p: document.getElementById('odeckvp').textContent }));

@@ -10,7 +10,7 @@
 ## 0. Context
 
 - **Who:** Marc teaches Grade 3 at KIS International School in Bangkok. He builds AI engines on constraint architectures: a constraint file that defines the AI's whole reality, a small PHP API and a web page.
-- **Where engines run:** tools.constraintlayer.ai, a VPS at `129.121.98.193` (AlmaLinux, nginx, PHP 8.0). Marc uploads with PowerShell, `ssh` and `scp`. The Claude Project "Engines And constraints" holds every engine's current files.
+- **Where engines run:** Marc's server, a VPS (its address is kept out of the repository; AlmaLinux, nginx, PHP 8.0). Marc uploads with PowerShell, `ssh` and `scp`. The Claude Project "Engines And constraints" holds every engine's current files.
 - **Galaxy Math Quest (GMQ):** Marc built it and ran it with his Grade 3 class in 2023–24. It turns the Grade 3 math curriculum into a space adventure:
   - Students first repair their ship on the Space Station: 15 tasks, three for each of five ship parts.
   - Then they take quests on planets in five galaxies.

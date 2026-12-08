@@ -1,0 +1,344 @@
+{
+  "status": "Reference examples for the proposed implementation",
+  "gutter": {
+    "units": "quarter_metres",
+    "length": 5,
+    "available": [
+      1,
+      2,
+      3
+    ],
+    "cases": [
+      {
+        "pieces": [
+          1,
+          3
+        ],
+        "result": "short"
+      },
+      {
+        "pieces": [
+          2,
+          3
+        ],
+        "result": "fitted"
+      },
+      {
+        "pieces": [
+          3,
+          2
+        ],
+        "result": "fitted"
+      },
+      {
+        "pieces": [
+          1,
+          2,
+          3
+        ],
+        "result": "long"
+      }
+    ]
+  },
+  "bridge": {
+    "nonmatches_before_support": 2,
+    "main_periods": [
+      6,
+      8
+    ],
+    "teaching_periods": [
+      3,
+      4
+    ],
+    "fresh_periods": [
+      6,
+      9
+    ],
+    "repeat_periods": [
+      4,
+      10
+    ],
+    "cases": [
+      {
+        "periods": [
+          6,
+          8
+        ],
+        "guess": 0,
+        "positions": [
+          0,
+          0
+        ],
+        "result": "start",
+        "uses_miss": false
+      },
+      {
+        "periods": [
+          6,
+          8
+        ],
+        "guess": 12,
+        "positions": [
+          0,
+          4
+        ],
+        "result": "no_match",
+        "uses_miss": true
+      },
+      {
+        "periods": [
+          6,
+          8
+        ],
+        "guess": 14,
+        "positions": [
+          2,
+          6
+        ],
+        "result": "no_match",
+        "uses_miss": true
+      },
+      {
+        "periods": [
+          6,
+          8
+        ],
+        "guess": 24,
+        "positions": [
+          0,
+          0
+        ],
+        "result": "first_match",
+        "uses_miss": false
+      },
+      {
+        "periods": [
+          6,
+          8
+        ],
+        "guess": 48,
+        "positions": [
+          0,
+          0
+        ],
+        "result": "later_match",
+        "uses_miss": false
+      },
+      {
+        "periods": [
+          3,
+          4
+        ],
+        "guess": 12,
+        "positions": [
+          0,
+          0
+        ],
+        "result": "first_match",
+        "uses_miss": false
+      },
+      {
+        "periods": [
+          6,
+          9
+        ],
+        "guess": 18,
+        "positions": [
+          0,
+          0
+        ],
+        "result": "first_match",
+        "uses_miss": false
+      },
+      {
+        "periods": [
+          6,
+          9
+        ],
+        "guess": 54,
+        "positions": [
+          0,
+          0
+        ],
+        "result": "later_match",
+        "uses_miss": false
+      },
+      {
+        "periods": [
+          4,
+          10
+        ],
+        "guess": 20,
+        "positions": [
+          0,
+          0
+        ],
+        "result": "first_match",
+        "uses_miss": false
+      }
+    ]
+  },
+  "shutter": {
+    "close_starts": 6,
+    "cases": [
+      {
+        "path": "steep",
+        "steps": 3,
+        "beats_each": 2,
+        "total": 6,
+        "clears": false
+      },
+      {
+        "path": "level",
+        "steps": 5,
+        "beats_each": 1,
+        "total": 5,
+        "clears": true
+      }
+    ]
+  },
+  "lift": {
+    "platform": 12,
+    "explorer_plus_gear": 20,
+    "insert": 4,
+    "stones": [
+      16,
+      16,
+      8,
+      4,
+      4,
+      2,
+      2,
+      1,
+      1
+    ],
+    "cases": [
+      {
+        "bin": [
+          8,
+          4
+        ],
+        "carry": [],
+        "can_raise": false,
+        "can_descend": false,
+        "can_return_with_insert": false
+      },
+      {
+        "bin": [
+          16,
+          16
+        ],
+        "carry": [],
+        "can_raise": true,
+        "can_descend": true,
+        "can_return_with_insert": false
+      },
+      {
+        "bin": [
+          16,
+          16,
+          2,
+          1
+        ],
+        "carry": [
+          2,
+          1
+        ],
+        "can_raise": true,
+        "can_descend": true,
+        "can_return_with_insert": false
+      },
+      {
+        "bin": [
+          16,
+          16,
+          4
+        ],
+        "carry": [
+          4
+        ],
+        "can_raise": true,
+        "can_descend": true,
+        "can_return_with_insert": true
+      },
+      {
+        "bin": [
+          16,
+          16,
+          8
+        ],
+        "carry": [
+          4,
+          4
+        ],
+        "can_raise": true,
+        "can_descend": true,
+        "can_return_with_insert": true
+      },
+      {
+        "bin": [
+          16,
+          16,
+          4,
+          4
+        ],
+        "carry": [
+          8
+        ],
+        "can_raise": true,
+        "can_descend": true,
+        "can_return_with_insert": false
+      }
+    ]
+  },
+  "panes": {
+    "frame": [
+      6,
+      4
+    ],
+    "available": [
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "cases": [
+      {
+        "pieces": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "area": 24,
+        "can_tile": true
+      },
+      {
+        "pieces": [
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "area": 24,
+        "can_tile": false
+      }
+    ]
+  }
+}

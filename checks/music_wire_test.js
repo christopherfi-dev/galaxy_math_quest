@@ -2,6 +2,8 @@
 //   Off at first, and a tap with music off makes no sound; the Music button turns it on and the station's song plays (station A);
 //   every place plays its song in Marc's mix (space A, Voltara B, the small worlds B, Chronosia B, its cave A, Xylophora B, the mission ship A, Lengthar B, the start screens B);
 //   softer while a task box is open, and back after; a moment plays while the music is on; musStop() (the card battle) pauses it and a tap wakes it;
+//   [124.19] the five moments at the game's own places: a task done, a card won, the launch, every landing (Voltara, a small world, Chronosia, Xylophora,
+//   Brindaro, Tally Station, Operation Stardust, docking), a battle won (practice and live; none when lost or left), never during a card battle or while off;
 //   off stops it and is remembered after closing; no errors on the page. It cannot check how it sounds, and it runs on Chromium, not an iPad.
 // Run: node checks/music_wire_test.js [game file; default prototypes/kis_station_sketch.html]
 const { chromium } = require('playwright'), path = require('path');
@@ -29,6 +31,29 @@ const FILE = path.resolve(process.argv[2] || path.join(__dirname, '..', 'prototy
   await p.evaluate(() => musStop()); await w(900); const pz = await p.evaluate(() => [GMQMusic.isOn(), GMQMusic.stats().master]);
   ok(pz[0] && pz[1] < .01, 'musStop() (the card battle) does not pause it: ' + pz);
   await p.mouse.click(590, 60); await w(1600); ok(await p.evaluate(() => GMQMusic.stats().master > .1), 'a tap does not wake it after a pause');
+  /* [124.19] THE FIVE MOMENTS at the game's own places (Music v2 §4), each after the game's sound; none while off or during a card battle */
+  await p.evaluate(() => { window.MOMLOG = []; const m = GMQMusic.moment; GMQMusic.moment = n => { const d = m(n); MOMLOG.push([n, d]); return d; }; });
+  const mom = async (label, fn, want, wait) => { await w(3600); await p.evaluate(() => { MOMLOG.length = 0; }); await p.evaluate(fn); await w(wait || 900);
+    const got = await p.evaluate(() => MOMLOG.slice()); ok(want ? got.length === 1 && got[0][0] === want && got[0][1] > 0 : got.length === 0, `${label}: wanted ${want || 'no moment'}, got ${JSON.stringify(got)}`); return got; };
+  await mom('a station task finished (taskDone)', () => { taskDone('fuel'); }, 'solved');
+  await mom('a won card shown (cardsSoon)', () => { window.GMQ_NO_CARDPOP = false; widget = null; card(true, 'For the test.'); }, 'card', 1500);
+  await p.evaluate(() => { if (GMQCards.isOpen()) document.querySelectorAll('button').forEach(x => { if (/Add to/.test(x.textContent)) x.click(); }); widget = null; window.GMQ_NO_CARDPOP = true; S.mode = 'station'; });
+  await mom('the launch (the launch console)', () => { S.parts = PARTS.slice(); S.room = 'launch'; DO.console.use(); }, 'launch', 1800);
+  await p.evaluate(() => { $('report').hidden = true; FLYON.on = false; });
+  for (const [label, fn] of [['landing on Voltara', () => { land(); }], ['landing on a small world', () => { landWorld(Object.keys(TR)[0]); }], ['landing on Chronosia', () => { landChrono(); }],
+    ['landing on Xylophora', () => { landXylo(); }], ['landing on Brindaro', () => { landLen(); }], ['landing on Tally Station', () => { landTally(); }], ['landing at Operation Stardust', () => { landStar(); }],
+    ['docking at the station', () => { dockStation(() => {}); }]]) await mom(label, fn, 'land');
+  await mom('a practice battle won (batDone)', () => { widget = { kind: 'cardbattle' }; batDone({ why: 'finished', winner: 0, rounds: 5 }); }, 'win', 2300);
+  await mom('a practice battle lost: no moment', () => { widget = { kind: 'cardbattle' }; batDone({ why: 'finished', winner: 1, rounds: 5 }); }, null, 2300);
+  await mom('a live battle won (liveDone)', () => { widget = { kind: 'cardbattle' }; liveDone({ why: 'finished', result: 'won' }); }, 'win', 2300);
+  await mom('a live battle left half-way: no moment', () => { widget = { kind: 'cardbattle' }; liveDone({ why: 'left' }); }, null, 2300);
+  await mom('during a card battle: no moment', () => { widget = { kind: 'cardbattle' }; musMoment('land', 0); }, null);
+  await p.evaluate(() => { widget = null; S.mode = 'station'; });
+  await mom('two at once: the second waits for the first', () => { musMoment('solved', 0); musMoment('card', 100); }, 'solved', 400);
+  await w(2800); ok(await p.evaluate(() => MOMLOG.map(x => x[0]).join() === 'solved,card'), 'two moments at once do not follow each other: ' + await p.evaluate(() => JSON.stringify(MOMLOG)));
+  await p.evaluate(() => { MOMLOG.length = 0; MUS.on = false; GMQMusic.setOn(false); musMoment('land', 0); }); await w(600);
+  ok(await p.evaluate(() => MOMLOG.length === 0), 'a moment is asked for while the music is off');
+  await p.evaluate(() => { MUS.on = true; GMQMusic.setOn(true); }); await w(2200);
   await p.evaluate(() => $('mus').click()); await w(1000); const off = await p.evaluate(() => [$('mus').textContent, GMQMusic.isOn(), localStorage.getItem('gmq-music'), GMQMusic.stats().master]);
   ok(off[0] === 'Music: off' && !off[1] && off[2] === 'off' && off[3] < .01, 'off does not stop it: ' + off);
   ok(await p.evaluate(() => GMQMusic.moment('card') === 0), 'a moment plays while the music is off');

@@ -1,0 +1,129 @@
+The Lantern Keepers of Tamber
+
+The Night Hall: Part One
+
+The Door Behind You
+At the bottom of the spiral ramp, the stone under your foot sinks with a click. Behind you, a
+round slab as tall as a house rolls across the entrance and settles with a deep thoom. The
+daylight is gone, and there is no handle on this side.
+
+When the Long Night began, the last Oshari down the ramp stepped on this stone and
+sealed the warmth in for weeks. A few lanterns still glow honey-gold in the walls ahead, and
+somewhere in the dark, a slow sound repeats: tunk... tunk...
+
+
+The Lantern Wall
+The walls of the huge round hall rise far above you, honeycombed with thousands of lantern
+niches in tall columns. A family sign is carved above each column: a curl, a ladder, three
+dots, a leaf.
+
+Hum low and steady. The nearest dark lanterns flicker, and the glowing ones brighten while
+you hold the note. If your voice wobbles, the glow fades. Every lantern rim carries a three-
+fingered handprint.
+
+If you have visited the Humming Houses, you know these signs from the door cords. Under
+the curl, there is one lantern for every bead on that family's cord.
+
+As the light spreads, you see a still, dark pool, and past it, a chasm that splits the hall in two.
+On the far side, a huge dark lantern stands on a ledge, and beyond it, steps lead down to a
+round door. Gold glowsap seals its seams and fills a four-fingered handprint at its center.
+From here, you cannot reach it.
+
+
+The Sleeping Shelves
+Wide stone shelves ring the pool. Each family's block carries its sign and worn reed mats,
+and a child's humming top lies in one corner. The whole village slept here, close to the
+lanterns' warmth.
+
+Here you find the sound. Where the pool spills over, water drips slowly into a stone bowl
+balanced on a pivot. When it fills, it tips with a tunk, empties into a channel, and swings
+back. It seems to be just a drain, carrying the pool's extra water toward the chasm.
+
+
+The Turning Bridge
+At the chasm's edge, the water spills over the side, but a lever can turn it onto two stone
+wheels below. Each wheel turns a long stone arm, and each arm is half a bridge. Docked,
+the near arm reaches from your landing to a pillar mid-chasm, and the far arm reaches from
+the pillar to the far ledge. A chime stone hangs at each docking mark, one high and one low,
+both chipped from countless strikes.
+
+Now the bowl makes sense. Each tunk is one cave minute, and each tip that reaches the
+wheels pushes both forward one notch. The near wheel has 6 notches, so its arm comes
+home every 6 cave minutes. The far wheel has 8, so its arm comes home every 8. With no
+sun to watch for weeks, the Oshari built a clock of water and stone. The high chime told
+each family to hum its lanterns bright. The double chime joined the arms into one path, and
+the keeper on the far ledge crossed back while the next one went out.
+
+If you have stood on the Sun Terraces, you know these notches from the sun cradle rims. Up
+there, they counted sunlight. Down here, they count water.
+
+A stone gate taller than you blocks the landing. It rises only when both chimes strike at
+once, so no one could step onto half a bridge. Its face is polished where keepers' hands
+rested while they waited.
+
+Both arms rest at their marks, the gate is shut, and nothing moves until you are ready.
+Around the lever is a counting ring with one hole for each cave minute. Put the catch peg in
+the hole for any minute, then pull the lever. The arms turn and stop at that minute, showing
+where each one lands. Your goal is a minute when both come home together. Lift the peg,
+and they swing back.
+
+If your catch misses twice, a knee-high panel glows, woken by the rumble of the turning
+arms. Behind it is a tiny bridge with 3-notch and 4-notch wheels. One arm comes home at
+3, 6, 9 and 12, the other at 4, 8 and 12, so 12 is the first minute they meet. Above ground,
+Oshari children learned to read the sky. Down here, they learned to read the arms.
+
+A rack beside the lever holds spare wheel-stones with different numbers of notches, their
+grips worn by three fingers. The Oshari swapped them to lengthen or shorten a watch. Once
+the small bridge has lit, you can fit a new pair and try again.
+
+
+The Far Ledge
+When both chimes ring together, the gate rises. You cross the dark, past the pillar, onto the
+far ledge.
+The huge lantern stands beside a worn keeper's seat. Keepers hummed it bright at each
+change of watch so the sleepers could see someone was awake. Behind the seat, an air
+shaft no wider than your arm rises into the rock, with an ice scraper hanging beside it. With
+the entrance sealed, keepers scraped away frost so the whole village could breathe.
+
+Along the wall, clay tiles stamped with family signs record the order of the watch. Every
+family took its turn.
+
+The tiles end at the top of the steps down to the four-fingered door, with one slot empty.
+Three steps down, a single tile lies face down on the stone.
+
+
+
+
+Notes for the Next Pass
+
+New facts invented
+ 1. The entrance is a rolling slab that closes when someone steps on the threshold stone,
+    and it has no handle on the inside.
+ 2. A chasm lies past the pool and splits the Night Hall. The sealed door is beyond it, down
+    steps from the far ledge.
+ 3. A slow-dripping bowl fed by the pool's overflow measures cave minutes. When the lever
+    turns the water onto the wheels, each tip moves both wheels one notch, so a wheel's
+    notch count equals its return time.
+ 4. The turning bridge was the Night Hall's clock. The high chime meant each family should
+    hum its lanterns bright. The double chime meant a change of watch, and only the double
+    chime opens the gate, so no one could step onto half a bridge.
+ 5. The keeper's job on the far ledge was to keep frost out of the air shaft and to hum the
+    great lantern bright at each change of watch. Watch tiles in family order show that every
+    family took turns.
+ 6. Spare wheel-stones changed the length of a watch, and a child-sized 3-and-4 model
+    taught Oshari children to read the arms.
+
+
+Problems to decide
+    The starting position. Both arms start docked, so the bridge looks complete at minute
+    zero. The tall gate that opens only on the double chime is what stops the player, so the
+    game art needs to show it clearly.
+    Where the door is. The first document puts the sealed door "past the edge of the water
+    pool" and doesn't mention a chasm. It needs one line saying the chasm lies between the
+    pool and the door.
+Time scale. If a cave minute matched an Earth minute, the high chime would wake
+families every 6 minutes and a watch would last only 24. The slow drip implies a cave
+minute is much longer. If you want, a later pass can say so outright.
+The air shaft. It is too narrow to climb, so it doesn't decide the later escape. You could
+still use it as a clue in that escape.
+

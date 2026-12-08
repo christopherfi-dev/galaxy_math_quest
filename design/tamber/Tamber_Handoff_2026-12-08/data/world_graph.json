@@ -1,0 +1,258 @@
+{
+  "status": "Proposed design; stable handoff IDs, not repository schema",
+  "surface": {
+    "T01": "Pine Ridge landing",
+    "T02": "Sunpine fork",
+    "T03": "Sun Terraces",
+    "T04": "Upper cradles",
+    "T05": "Humming Houses",
+    "T06": "Washing stones",
+    "T07": "Frost Combs",
+    "T08": "Quiet rest alcove",
+    "T09": "Lantern Road",
+    "T10": "Spiral approach",
+    "T11": "Breathing Stone",
+    "T12": "Fog ridge"
+  },
+  "cave": {
+    "C01": "Entrance ramp",
+    "C02": "Lantern wall",
+    "C03": "Shelves and pool",
+    "C04": "Sledge bay",
+    "C05": "Listening nook",
+    "C06": "Bridge landing",
+    "C07": "Keeper’s ledge",
+    "C08": "Watch steps",
+    "C09": "Cold Store",
+    "C10": "Lift Well",
+    "C11": "Deep Store",
+    "C12": "Service passage"
+  },
+  "routes": [
+    {
+      "from": "T01",
+      "to": "T02",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T02",
+      "to": "T03",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T02",
+      "to": "T05",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T03",
+      "to": "T04",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T03",
+      "to": "T07",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T05",
+      "to": "T06",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T06",
+      "to": "T10",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T03",
+      "to": "T09",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T07",
+      "to": "T09",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T09",
+      "to": "T08",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T09",
+      "to": "T10",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T10",
+      "to": "T11",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T11",
+      "to": "T12",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C01",
+      "to": "C02",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C02",
+      "to": "C03",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C02",
+      "to": "C04",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C04",
+      "to": "C05",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C03",
+      "to": "C06",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C05",
+      "to": "C06",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C07",
+      "to": "C08",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "C09",
+      "to": "C10",
+      "two_way": true,
+      "requires": []
+    },
+    {
+      "from": "T10",
+      "to": "C01",
+      "two_way": false,
+      "requires": [],
+      "note": "First approach closes the entrance; safe pause/resume is managed separately."
+    },
+    {
+      "from": "C06",
+      "to": "C07",
+      "two_way": true,
+      "requires": [
+        "water_feed_repaired",
+        "bridge_locked"
+      ]
+    },
+    {
+      "from": "C07",
+      "to": "C09",
+      "two_way": true,
+      "requires": [
+        "pantry_passed"
+      ],
+      "note": "Successful crossing sets keeper catch on entry."
+    },
+    {
+      "from": "C10",
+      "to": "C11",
+      "two_way": true,
+      "requires": [
+        "valid_lift_trip"
+      ],
+      "note": "Evaluated on each trip; not a permanent unlock. The lift is the return route."
+    },
+    {
+      "from": "C09",
+      "to": "C12",
+      "two_way": true,
+      "requires": [
+        "service_latch_open"
+      ]
+    },
+    {
+      "from": "C12",
+      "to": "C05",
+      "two_way": true,
+      "requires": [
+        "side_bolt_open"
+      ],
+      "note": "Bolt initially operated in C12."
+    },
+    {
+      "from": "C12",
+      "to": "T10",
+      "two_way": false,
+      "requires": [
+        "service_latch_open"
+      ],
+      "note": "First traversal sets outlet_discovered and records escape."
+    },
+    {
+      "from": "T10",
+      "to": "C12",
+      "two_way": false,
+      "requires": [
+        "outlet_discovered"
+      ],
+      "note": "Re-entry at the known service outlet."
+    }
+  ],
+  "starts": {
+    "planet": "T01",
+    "cave": "C01"
+  },
+  "surface_quests": {
+    "ilvo": {
+      "meet": "T07",
+      "charge_lantern": "T03",
+      "finish": "T07",
+      "requires_cave": false
+    },
+    "fessk": {
+      "meet": "T05",
+      "inspect_shelter": "T08",
+      "finish": "T05",
+      "requires_cave": false
+    }
+  },
+  "future_hooks": {
+    "fog": "T12",
+    "sealed_door": "C08"
+  },
+  "escape_event": {
+    "from": "C12",
+    "to": "T10",
+    "set": [
+      "outlet_discovered",
+      "cave_escaped"
+    ]
+  }
+}

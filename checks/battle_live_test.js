@@ -115,8 +115,8 @@ function Server(seed, seconds) {
     if (A.over && Bp.over) {
       want('live: both iPads report the same winner, by seat (what the server compares)', A.over.winner === Bp.over.winner, A.over.winner + ' and ' + Bp.over.winner);
       want('live: each child is told the result from their own side (won and lost, or both a tie)', (A.over.winner === -1 && A.over.result === 'tie' && Bp.over.result === 'tie') || (A.over.result === (A.over.winner === 0 ? 'won' : 'lost') && Bp.over.result === (Bp.over.winner === 1 ? 'won' : 'lost')), A.over.result + ' / ' + Bp.over.result);
-      want('live: the record is the server\'s list, and GMQBattle.replayLive plays it to the same winner', await A.page.evaluate(r => { const f = document.querySelector('#gmqbattle iframe').contentWindow, B = f.GMQBattle, pd = B.practiceDeck(), S5 = ['standard', 'standard', 'standard', 'standard', 'standard'];
-        const R = B.replayLive({ seed: r.record.start.seed, opts: B.defaults(), kinds: [S5, S5], decks: [pd, pd.slice()], lvl2: [[], []] }, r.record.moves); return !!R.over && (R.over.winner < 0 ? -1 : B.seatOf(R, R.over.winner)) === r.winner && r.record.moves.length > 10; }, A.over));
+      want('live: the record is the server\'s list, and GMQBattle.replayLive plays it to the same winner', await A.page.evaluate(r => { const f = document.querySelector('#gmqbattle iframe').contentWindow, B = f.GMQBattle, pd = B.practiceDeck();   /* both seats fly the practice ship (B.practiceShip, the one setting) */
+        const R = B.replayLive({ seed: r.record.start.seed, opts: B.defaults(), kinds: [B.practiceShip(), B.practiceShip()], decks: [pd, pd.slice()], lvl2: [[], []] }, r.record.moves); return !!R.over && (R.over.winner < 0 ? -1 : B.seatOf(R, R.over.winner)) === r.winner && r.record.moves.length > 10; }, A.over));
       want('live: no "Battle again" at the end (a new battle starts in the Launch Bay)', await A.fr.locator('#again').count() === 0 && await A.fr.locator('#goback').count() === 1);
       if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'live_end_ipad_sideways.png') });
       await A.fr.locator('#goback').click(); await sleep(300);
@@ -161,6 +161,15 @@ function Server(seed, seconds) {
     if (SHOTS) await A.page.screenshot({ path: path.join(SHOTS, 'live_reload_ipad_upright.png') });
     await A.fr.locator('#oback').click(); await sleep(300);
     want('live: Back then tells the game why (reload), and the server hears the child left', !!A.done && A.done.why === 'reload' && A.left, JSON.stringify(A.done));
+    await A.ctx.close();
+  }
+  // [124.17; 124.21] across the card version change: an iPad with cards v1.5 against a server (or a classmate's game) still on v1.4 is told to reload, and does not start
+  {
+    const server = Server(5, 3);
+    const A = await iPad(0, 820, 1180, server, { version: 'catalogue v1.4, 2026-12-06' });
+    await A.fr.locator('#ownsetup.open').waitFor();
+    const mine = await A.page.evaluate(() => GMQBattleOwn.cardList().version);
+    want('live: across the card change (this iPad ' + mine + ', the battle v1.4): "Please reload the game", and no Start', /v1\.5/.test(mine) && (await A.fr.locator('#otitle').textContent()) === 'Please reload the game' && !(await A.fr.locator('#ogo').isVisible()));
     await A.ctx.close();
   }
   await browser.close();

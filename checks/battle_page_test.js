@@ -222,7 +222,7 @@ async function act(page, name, flags, size) {
     pass(name + ': each ship has its five parts on it', [0, 1].every(s => st.pods[s].every(p => p && p.box && p.box.w > 20)));
     pass(name + ': no part of one ship lies over a part of the other', st.pods[0].every(a => st.pods[1].every(b => a.box.r <= b.box.l + 1 || b.box.r <= a.box.l + 1 || a.box.b <= b.box.t + 1 || b.box.b <= a.box.t + 1)));
     pass(name + ': your shield is a bubble that is lit, with its number on it', st.bub[0] && st.shl[0] === 'MAIN SHIELD 100' && inScreen(st.shlBox[0], st), st.shl[0]);
-    pass(name + ': your attack points are in the top corner', st.myatk.l < st.vw * 0.2 && st.myatk.t < 70 && /(YOUR ATTACK|YOU)\s*55/.test(st.myatkText), st.myatkText);
+    pass(name + ': your attack points are in the top corner', st.myatk.l < st.vw * 0.2 && st.myatk.t < 70 && /(YOUR ATTACK|YOU)\s*30/.test(st.myatkText), st.myatkText);
     pass(name + ': the buttons at the top are inside the screen', inScreen(st.btns, st), JSON.stringify(st.btns));
     pass(name + ': each of your parts shows what you lose with it, as on the battle board', st.pods[0].every((p, ix) => p.rule === BOARD[st.names[ix]]), JSON.stringify(st.pods[0].map(p => p.rule)));
     pass(name + ': the HP numbers are large enough to read', [0, 1].every(s => st.pods[s].every(p => p.hpBox.h >= hpPx)), String(Math.round(st.pods[0][0].hpBox.h)));
@@ -285,7 +285,7 @@ async function act(page, name, flags, size) {
     pass(name + ': the log lists every round', lg >= st.round - 1, lg + ' for ' + (st.round - 1));
     await page.locator('#lclose').tap();
     await page.locator('#bhelp').tap();
-    pass(name + ': "How" says both attacks land together, and that a lower shield card still stops the ship\'s own attack', /Both attacks land together/.test(await page.locator('#hturn').textContent()) && /still stops the other ship's own attack/.test(await page.locator('#help').textContent()));
+    pass(name + ': "How" says both attacks land together, and that a lower shield card still stops the ship\'s own attack', /Both attacks land together/.test(await page.locator('#hturn').textContent()) && /still stops the other ship's own attack, up to its number\./.test(await page.locator('#help').textContent()));
     pass(name + ': "How" shows the seven symbols, the dodge among them, and the lost-part rules', await page.locator('#keyrow svg').count() === 7 && /Dodge/.test(await page.locator('#keyrow').textContent()) && /cannot attack/.test(await page.locator('#help').textContent()));
     await shot(page, name + '_8_how');
     await page.locator('#hclose').tap();
@@ -324,11 +324,11 @@ async function act(page, name, flags, size) {
       await shot(page, name + '_9_block_rule');
       await page.locator('.hc.mine').nth(0).tap();
       st = await state(page);
-      pass(name + ': the opened card carries no warning, and says it blocks 10 of the 75: 65 gets through', !/cannot block/i.test(st.note + st.fore) && st.fore.indexOf('The enemy\'s hit is 75. This card blocks 10: 65 gets through.') >= 0, st.note + ' | ' + st.fore);
+      pass(name + ': the opened card carries no warning, and says it blocks 10 of the 50: 40 gets through', !/cannot block/i.test(st.note + st.fore) && st.fore.indexOf('The enemy\'s hit is 50. This card blocks 10: 40 gets through.') >= 0, st.note + ' | ' + st.fore);
       await page.locator('#playit').tap();
       let g2 = 0; while (g2++ < 60) { st = await state(page); if (st.phase === 'roundend' || st.over) break; await act(page, name, flags, size); }
       const L = await page.evaluate(() => { const S = window.GMQB.U.S, l = S.log[S.log.length - 1]; return { atk: l.atk, block: l.block, through: l.through, lines: l.lines.join(' ') }; });
-      pass(name + ': played, the common card blocks its 10 of the ship\'s own attack', L.block[0] === 10 && L.through[0] === L.atk[1] - 10 && L.atk[1] === 75, JSON.stringify(L).slice(0, 200));
+      pass(name + ': played, the common card blocks its 10 of the ship\'s own attack', L.block[0] === 10 && L.through[0] === L.atk[1] - 10 && L.atk[1] === 50, JSON.stringify(L).slice(0, 200));
       await idle(page);
       await page.locator('#bnew').tap();
 
@@ -354,16 +354,16 @@ async function act(page, name, flags, size) {
       pass(name + ': against a rare order, a common shield card on a broken shield is not marked "cannot block": it is marked "shield back"', k0.cards[0].id === 'D01' && k0.cards[0].tag === '' && k0.cards[0].plus === 'shield back', JSON.stringify(k0.cards[0]));
       await page.locator('.hc.mine').nth(0).tap();
       st = await state(page);
-      pass(name + ': the opened card says the ship\'s 55 goes into the shield and the card\'s 20 goes through', st.fore.indexOf('This card puts your Main Shield back up: 8.') >= 0 && st.fore.indexOf('Your shield is common. The enemy\'s card is rare: the 20 it adds goes through to your parts.') >= 0 && st.fore.indexOf('The ship\'s own 55 goes into your shield, and breaks it.') >= 0, st.fore);
+      pass(name + ': the opened card says the card\'s 20 goes through, and the shield of 8 (put back by a card) stops only 8 of the ship\'s 30: 22 more gets through', st.fore.indexOf('This card puts your Main Shield back up: 8.') >= 0 && st.fore.indexOf('Your shield is common. The enemy\'s card is rare: the 20 it adds goes through to your parts.') >= 0 && st.fore.indexOf('The ship\'s own 30 hits your shield: it stops 8 and breaks. The other 22 gets through too.') >= 0, st.fore);
       await shot(page, name + '_9c_goes_through_card');
       await page.locator('#playit').tap();
       await page.waitForFunction(() => window.GMQB.U.phase === 'alloc', null, { timeout: 8000 });
       st = await state(page);
-      pass(name + ': you are asked to place exactly the 20 that went through, with your green shield still up', st.alloc.total === 20 && /card goes through your shield: 20\./.test(st.msg) && st.shl[0] === 'COMMON SHIELD 8' && st.bubColour[0] === '#7ed957', st.msg + ' | ' + st.shl[0] + ' | ' + st.bubColour[0]);
+      pass(name + ': you are asked to place exactly the 42 that went through (20 from the card, 22 past the shield of 8), with your green shield still up', st.alloc.total === 42 && /^Your shield stops only 8 of the 50: 42 gets through\. You choose which parts take it\./.test(st.msg) && st.shl[0] === 'COMMON SHIELD 8' && st.bubColour[0] === '#7ed957', st.msg + ' | ' + st.shl[0] + ' | ' + st.bubColour[0]);
       await shot(page, name + '_9c_goes_through_place');
       let g4 = 0; while (g4++ < 60) { st = await state(page); if (st.phase === 'roundend' || st.over) break; await act(page, name, flags, size); }
       const thru = await page.evaluate(() => { const S = window.GMQB.U.S, l = S.log[S.log.length - 1]; return { pierce: l.pierce[0], raised: l.raised[0], lines: l.lines.join(' ') }; });
-      pass(name + ': played: the shield of 8 soaks the ship\'s 55 and breaks, and your parts lose exactly 20', thru.pierce === 20 && thru.raised === 8 && st.shield[0] === 0 && k0.hp[0].reduce((a, b) => a + b, 0) - st.hp[0].reduce((a, b) => a + b, 0) === 20 && /20 goes through it/.test(thru.lines), JSON.stringify([thru, st.shield[0], st.hp[0]]));
+      pass(name + ': played: the shield of 8 stops only 8 of the ship\'s 30 and breaks, and your parts lose exactly 42 (20 + 22)', thru.pierce === 20 && thru.raised === 8 && st.shield[0] === 0 && k0.hp[0].reduce((a, b) => a + b, 0) - st.hp[0].reduce((a, b) => a + b, 0) === 42 && /20 goes through it\. Your Main Shield stops 8, and breaks\. The other 22 gets through too\./.test(thru.lines), JSON.stringify([thru, st.shield[0], st.hp[0]]));
       await page.evaluate(() => { const S = window.GMQB.U.S; S.P[0].shield = 20; S.P[0].skind = 1; S.P[1].shield = 100; S.P[1].skind = 2; window.dispatchEvent(new Event('resize')); });
       st = await state(page);
       pass(name + ': a rare shield is purple and says RARE SHIELD; an epic one is gold and says EPIC SHIELD', st.shl[0] === 'RARE SHIELD 20' && st.bubColour[0] === '#b388ff' && st.shl[1] === 'EPIC SHIELD 100' && st.bubColour[1] === '#ffd23f', JSON.stringify([st.shl, st.bubColour]));
@@ -378,15 +378,15 @@ async function act(page, name, flags, size) {
       await page.evaluate(() => window.dispatchEvent(new Event('resize')));
       await page.locator('.hc.mine').nth(0).tap();
       st = await state(page);
-      pass(name + ': against Doubling Drive (epic), a rare shield card says the whole 110 will go through', st.fore.indexOf('This card puts your Main Shield back up: 20.') >= 0 && st.fore.indexOf('Your shield is rare. The enemy\'s card is epic and works on its whole attack: all 110 goes through to your parts.') >= 0, st.fore);
+      pass(name + ': against Doubling Drive (epic), a rare shield card says the whole 60 will go through', st.fore.indexOf('This card puts your Main Shield back up: 20.') >= 0 && st.fore.indexOf('Your shield is rare. The enemy\'s card is epic and works on its whole attack: all 60 goes through to your parts.') >= 0, st.fore);
       await shot(page, name + '_9d_multiplier_card');
       await page.locator('#playit').tap();
       await page.waitForFunction(() => window.GMQB.U.phase === 'alloc', null, { timeout: 8000 });
       st = await state(page);
-      pass(name + ': you are asked to place all 110, and the purple shield stays up', st.alloc.total === 110 && st.shl[0] === 'RARE SHIELD 20' && st.bubColour[0] === '#b388ff', st.alloc.total + ' | ' + st.shl[0]);
+      pass(name + ': you are asked to place all 60, and the purple shield stays up', st.alloc.total === 60 && st.shl[0] === 'RARE SHIELD 20' && st.bubColour[0] === '#b388ff', st.alloc.total + ' | ' + st.shl[0]);
       let g5 = 0; while (g5++ < 80) { st = await state(page); if (st.phase === 'roundend' || st.over) break; await act(page, name, flags, size); }
       const mul = await page.evaluate(() => { const S = window.GMQB.U.S, l = S.log[S.log.length - 1]; return { pierce: l.pierce[0], special: l.special[1], atk: l.atk[1], lines: l.lines.join(' ') }; });
-      pass(name + ': played: all 110 goes through, and the shield of 20 is not touched', mul.pierce === 110 && mul.special === 110 && st.shield[0] === 20 && /all 110 goes through/.test(mul.lines), JSON.stringify([mul.pierce, st.shield[0]]));
+      pass(name + ': played: all 60 goes through, and the shield of 20 is not touched', mul.pierce === 60 && mul.special === 60 && st.shield[0] === 20 && /all 60 goes through/.test(mul.lines), JSON.stringify([mul.pierce, st.shield[0]]));
       await idle(page);
       await page.locator('#bnew').tap();
       // the same card against a shield that is still up, with a lower block card
@@ -410,18 +410,49 @@ async function act(page, name, flags, size) {
       const z0 = await state(page);
       await page.locator('.hc.mine').nth(1).tap();
       const va = await state(page);
-      pass(name + ': Vanishing Act is a dodge card: it says DODGE, shows the dodge picture, and says the whole 75 misses you', await page.evaluate(() => { const svg = document.querySelector('#pop.open .big svg'); return !!svg && svg.querySelector('.ty').textContent === 'DODGE' && svg.querySelectorAll('.dg').length === 2; }) && va.fore.indexOf('The enemy\'s hit is 75. It misses you.') >= 0, va.fore);
+      pass(name + ': Vanishing Act is a dodge card: it says DODGE, shows the dodge picture, and says the whole 50 misses you', await page.evaluate(() => { const svg = document.querySelector('#pop.open .big svg'); return !!svg && svg.querySelector('.ty').textContent === 'DODGE' && svg.querySelectorAll('.dg').length === 2; }) && va.fore.indexOf('The enemy\'s hit is 50. It misses you.') >= 0, va.fore);
       await page.locator('#popx').tap();
       await page.locator('.hc.mine').nth(0).tap();
       st = await state(page);
-      pass(name + ': Wormhole Zip says the ship\'s 55 will miss, the rare card\'s 20 will still hit, and that you still attack for 55', st.fore.indexOf('The enemy\'s hit is 75. The ship\'s own 55 misses you. What its rare card adds still hits: 20.') >= 0 && st.fore.indexOf('Your attack: 55.') >= 0 && !/do not fire/.test(st.fore), st.fore);
+      pass(name + ': Wormhole Zip says the ship\'s 30 will miss, the rare card\'s 20 will still hit, and that you still attack for 30', st.fore.indexOf('The enemy\'s hit is 50. The ship\'s own 30 misses you. What its rare card adds still hits: 20.') >= 0 && st.fore.indexOf('Your attack: 30.') >= 0 && !/do not fire/.test(st.fore), st.fore);
       pass(name + ': a dodge card says DODGE and shows its own picture, not the shield', await page.evaluate(() => { const svg = document.querySelector('#pop.open .big svg'); return !!svg && svg.querySelector('.ty').textContent === 'DODGE' && /dodge/.test(svg.getAttribute('aria-label')) && svg.querySelectorAll('.dg').length === 2; }));
       await shot(page, name + '_9e_wormhole_zip');
       await page.locator('#playit').tap();
       let g6 = 0; while (g6++ < 60) { st = await state(page); if (st.phase === 'roundend' || st.over) break; await act(page, name, flags, size); }
       const zip = await page.evaluate(() => { const S = window.GMQB.U.S, l = S.log[S.log.length - 1]; return { atk: l.atk, through: l.through, away: l.away }; });
-      pass(name + ': played: only the 20 hits your shield (100 to 80), and your ship still fires its 55 at the enemy\'s shield (100 to 45)', zip.through[0] === 20 && zip.atk[0] === 55 && zip.away[0] && st.shield[0] === 80 && z0.shield[1] === 100 && st.shield[1] === 45, JSON.stringify([zip, st.shield]));
+      pass(name + ': played: only the 20 hits your shield (100 to 80), and your ship still fires its 30 at the enemy\'s shield (100 to 70)', zip.through[0] === 20 && zip.atk[0] === 30 && zip.away[0] && st.shield[0] === 80 && z0.shield[1] === 100 && st.shield[1] === 70, JSON.stringify([zip, st.shield]));
       await idle(page);
+      await page.locator('#bnew').tap();
+
+      // ---- [124.17; Source: Marc, 6 December] the turn cards: the opened card says whether this is the moment (the enemy leads, so its order is seen)
+      for (const [enemy, card, want, label] of [
+        ['A08', 'D28', ["The enemy's hit is 50. It misses you.", "The enemy's order is an attack card, so Trap Net works: you fire its hit back instead of your own attack.", 'Your attack: 50.'], 'Trap Net against Twin Tens (an attack card): it works, and you fire its 50 back'],
+        ['D02', 'D28', ["The enemy's order is not an attack card, so Trap Net does nothing, and you do not fire this round."], 'Trap Net against a block card: it does nothing, and you do not fire'],
+        ['A06', 'D29', ["The enemy's hit is 40.", 'That is 40 or more, so Shadow Cloak works: you add 10 to your attack.', 'Your attack: 30 + 10 = 40.'], 'Shadow Cloak against a hit of 40: it works'],
+        ['A01', 'D29', ["The enemy's hit is 35.", 'That is less than 40, so Shadow Cloak does nothing, and you do not fire this round.'], 'Shadow Cloak against a hit of 35: it does nothing, and you do not fire']]) {
+        await page.evaluate(() => window.GMQB.setSeed(5));
+        await page.locator('#sgo').tap();
+        await page.evaluate('(function(){' + PUT + 'var U=window.GMQB.U,S=U.S;S.leader=1;put(S.P[1],"' + enemy + '",0);put(S.P[0],"' + card + '",0);U.cpuLead=0;})()');
+        await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+        await page.locator('.hc.mine').nth(0).tap();
+        st = await state(page);
+        pass(name + ': ' + label, want.every(w => st.fore.indexOf(w) >= 0), st.fore);
+        if (enemy === 'A08' || enemy === 'A01') await shot(page, name + '_9f_turn_' + card + '_' + enemy);
+        await page.locator('#playit').tap();
+        let g7 = 0; while (g7++ < 60) { st = await state(page); if (st.phase === 'roundend' || st.over) break; await act(page, name, flags, size); }
+        await idle(page);
+        await page.locator('#bnew').tap();
+      }
+      // leading, the turn card is a guess: the opened card gives Marc's full words, and says to keep it until you answer
+      await page.evaluate(() => window.GMQB.setSeed(5));
+      await page.locator('#sgo').tap();
+      await page.evaluate('(function(){' + PUT + 'var U=window.GMQB.U,S=U.S;S.leader=0;put(S.P[0],"D28",0);U.cpuLead=-1;})()');
+      await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+      await page.locator('.hc.mine').nth(0).tap();
+      st = await state(page);
+      pass(name + ': leading with Trap Net: the opened card gives its full words and says to keep it until you answer', st.fore.indexOf('If the enemy plays an attack card, it misses you, and you fire its hit back at them instead of your own attack. If not, you do not fire this round.') >= 0 && st.fore.indexOf('You go first, so you cannot see the enemy\'s order yet. It is safer to keep this card until you answer.') >= 0, st.fore);
+      await shot(page, name + '_9g_turn_lead');
+      await page.locator('#popx').tap();
       await page.locator('#bnew').tap();
 
       // ---- Marc's rule of 22 November: a shield card puts a broken Main Shield back up. It is how the page starts; the two narrower rules are switches.
@@ -437,13 +468,13 @@ async function act(page, name, flags, size) {
         pass(name + ': ' + what + (works ? ' is marked "shield back" in the hand when your shield is broken' : ' is not marked "shield back"'), (b4.cards[0].plus === 'shield back') === works, b4.cards[0].id + ' ' + b4.cards[0].plus);
         await page.locator('.hc.mine').nth(0).tap();
         st = await state(page);
-        if (works) pass(name + ': ' + what + ' says it will put the broken shield back up, and that the hit will be soaked', st.fore.indexOf('This card puts your Main Shield back up: ' + upN + '.') >= 0 && /It will break, and soak up the whole hit/.test(st.fore), st.fore);
+        if (works) pass(name + ': ' + what + ' says it will put the broken shield back up, and that it stops only its own ' + upN + ' of the 35 (rule (c), Marc 5 December)', st.fore.indexOf('This card puts your Main Shield back up: ' + upN + '.') >= 0 && st.fore.indexOf('It will stop ' + upN + ' and break. ' + (35 - upN) + ' gets through to your parts.') >= 0 && !/soak/.test(st.fore), st.fore);
         else pass(name + ': ' + what + ' does not say the shield comes back, and says why', st.fore.indexOf('back up') < 0 && /A rule you switched on/.test(st.note), st.fore + ' | ' + st.note);
         if (works) await shot(page, name + '_9b_shield_back_up_' + cardId);
         await page.locator('#playit').tap();
         let g3 = 0; while (g3++ < 60) { st = await state(page); if (st.phase === 'roundend' || st.over) break; await act(page, name, flags, size); }
         const up = await page.evaluate(() => { const S = window.GMQB.U.S, l = S.log[S.log.length - 1]; return { was: l.snap.shield[0], hit: l.through[0] }; });
-        if (works) pass(name + ': played, it puts up a shield of ' + upN + ', the whole hit goes into it, and no part is touched', up.was === upN && up.hit > upN && st.shield[0] === 0 && JSON.stringify(st.hp[0]) === JSON.stringify(b4.hp[0]), JSON.stringify([up, st.shield[0], st.hp[0]]));
+        if (works) pass(name + ': played, it puts up a shield of ' + upN + ', which stops only ' + upN + ' of the 35 and breaks: the parts lose exactly ' + (35 - upN), up.was === upN && up.hit === 35 && st.shield[0] === 0 && b4.hp[0].reduce((a, b) => a + b, 0) - st.hp[0].reduce((a, b) => a + b, 0) === 35 - upN, JSON.stringify([up, st.shield[0], st.hp[0]]));
         else pass(name + ': played, no shield goes up and the hit lands on the parts', up.was === 0 && JSON.stringify(st.hp[0]) !== JSON.stringify(b4.hp[0]), JSON.stringify([up, st.hp[0]]));
         await idle(page);
         await page.locator('#bnew').tap();

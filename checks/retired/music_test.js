@@ -1,3 +1,7 @@
+// RETIRED (version 124.19, 6 December). It checked version 88's music: TUNES, musParse and MUS.count in the game, which are gone. In 124.19 the music
+// thread's GMQMusic (Music v2, docs/music/index.html) was wired into the game by checks/music_wire.py, as Marc decided on 29 November (decision 8).
+// checks/music_wire_test.js took this one's place (it plays the wired game: off at first, every place's song, softer in a task, the five moments,
+// the card battle pause); checks/music_v2_test.js checks the tunes as data. Kept for its history; it is not run. If it is run, it fails.
 // Music (version 88).   [Source: Marc, 2026-11-22: "Do music... Each world or each place get their own music ..for now."]   [Proposal: the tunes are ours, written in the game]
 //   THE TUNES, as data: every voice of a tune has the same number of eighths; every token is a note, "-", "." or "x"; every note is in the tune's key
 //     (its pitch classes) and in a range a speaker can play (MIDI 30 to 100); every tune has a speed from 50 to 140; every voice has a sound in it.

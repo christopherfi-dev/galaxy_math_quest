@@ -109,9 +109,9 @@ With them: **19 outdoor screens and 7 places to step into: 26 screens.**
 |---|---|---|---|
 | 1 | The board | 16 screens where the map is now (above) · fewer, bigger screens | **16**, so each screen holds one or two things, like the station's rooms |
 | 2 | Evening | Gemini copies for every screen · the game's tint for all · Gemini for the five busiest, tint for the rest | **the five busiest by Gemini** |
-| 3 | The two short corners | a ford upstream of the dock, on a shelf of stones, as the story thread changed it · leave them short | **the ford**, if the pictures keep it clearly away from the boat |
+| 3 | The two short corners | a ford upstream of the dock, on a shelf of stones, as the story thread changed it · leave them short | **the ford**, if the pictures keep it clearly away from the boat. **Decided: the ford** (Marc, 8 December: "I agree"). The pictures keep it away: on KD4 and KC4 the stones are on the left, the boat's post far out on the right. |
 | 4 | New screens | all three · some · none for now | **all three now**: the story thread said yes to each and wrote Tick Lane's people (29 November) |
-| 5 | The old map of squares | keep it as the big map (the one a child opens to see where they are) · drop it | **keep it as the big map**: the screens are what a child walks; the squares become the overview |
+| 5 | The old map of squares | keep it as the big map (the one a child opens to see where they are) · drop it | **keep it as the big map**: the screens are what a child walks; the squares become the overview. **Decided: keep it as the big map** (Marc, 8 December: "I agree"). |
 
 ## 6. What could prove this wrong
 

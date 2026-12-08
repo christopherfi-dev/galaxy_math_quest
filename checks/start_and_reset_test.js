@@ -9,7 +9,10 @@
 // Run: node checks/start_and_reset_test.js [old copy, default docs/index.html] [new copy, default prototypes/kis_station_sketch.html]
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const os = require('os');
 (async () => {
-  const OLD = path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html')), NEW = path.resolve(process.argv[3] || path.join(__dirname, '..', 'prototypes', 'kis_station_sketch.html'));
+  /* [main thread, 3 December] the class copy carries Marc's server address (the gmq-api meta, his choice A). Taken out here, so a test never calls his real server. */
+  const OLD0 = path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html')), OLD = path.join(require('os').tmpdir(), 'gmq-class-copy-' + process.pid + '.html');
+  require('fs').writeFileSync(OLD, require('fs').readFileSync(OLD0, 'utf8').replace(/\n?<meta name="gmq-api"[^>]*>/, ''));
+  const NEW = path.resolve(process.argv[3] || path.join(__dirname, '..', 'prototypes', 'kis_station_sketch.html'));
   const b = await chromium.launch(), bad = [], ok = (c, what) => { if (!c) bad.push(what); };
   // 1. a normal start
   { const p = await b.newPage(); let seen = false; await p.goto('file://' + NEW); for (let i = 0; i < 22; i++) { if (await p.isVisible('#toold')) seen = true; await p.waitForTimeout(500); }

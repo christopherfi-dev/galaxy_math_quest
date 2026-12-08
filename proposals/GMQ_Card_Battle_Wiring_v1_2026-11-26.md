@@ -256,3 +256,53 @@ GMQBattleOwn.receive(answer);                 // the answer as it is
 - One battle at a time; it counts as one of the child's battles (the server counts it).
 - Tests: `checks/battle_live_engine_test.js` (3,000 battles, both ways at once) and `checks/battle_live_test.js` (two pages, a stand-in server).
 - **29 November, later:** the piece counts moves from 0 (a move's n is how many moves came before it; `seen` is how many moves the iPad holds). The server follows whichever the piece uses (2ad2439). The card list is version "catalogue v1.1, 2026-11-29": copy the piece when the server thread rebuilds its copy of `cards.json`, so both say the same, or a live battle shows "Please reload the game". End-to-end test against the real server: `checks/battle_live_server_test.js` (it is the best example of the game's part).
+
+---
+
+## 16. Added 30 November: the friendly live battle (own ships, own cards)
+
+[Source: Marc, 30 November: "After they have their own ship with their own battles, they can battle each other ... just the fun battles with each other ... they should have their upgrades in their ship with their own cards."] Built by the friendly battles builder. The build note is `proposals/GMQ_Friendly_Battles_Build_2026-12-01.md`.
+
+**What it is.** A live battle in which each child flies their own ship with their own deck. The ship means their part cards and their lasting upgrades (Level 2). Nothing is won or lost. The first screen says so.
+
+**How the game opens it.** The call is the same as in section 15, with two fields passed on from the server's `live` answer:
+```js
+{ live: { battle, seat, seed, deck: a.deck /* 'own' */, own: a.own /* [seat 0, seat 1] */, cards_version, names, seconds, moves }, back: 'Back to the Launch Bay' }
+```
+- `own[seat]` is `{ cards, pack, spy, kinds }`. `cards` is the child's whole card book as the server holds it (catalogue ids). `pack` is their `packSeed`. `spy` is the Spy they chose, or null. `kinds` is the part kind they chose for each of the five parts.
+- Both iPads build both sides with `GMQBattle.liveOwn(own)`. That runs `ownDeck`: one Spy, borrowed cards up to 15 from the child's own starter pack, Station Guards, and lasting upgrades. A part flies as the kind the child chose, if they own that part card. If not, it flies as the first part card they own for that part (the same rule as a classmate's saved deck), or as Standard.
+- `GMQBattleOwn.prefs()` gives `{ spy, kinds }`: the choices kept on this iPad from the training screen. The game sends them with `invite` and with the yes.
+- The Spy row and the part taps are locked in a live battle. Both iPads must hold the same battle, so these choices are fixed when the battle is made.
+- `record.start` now carries `kinds`, `decks` and `lvl2` by seat, for practice live battles too, so `GMQBattle.replayLive(record.start, the server's moves)` plays any live battle again.
+- The classmate's deck is never shown: only how many cards it holds, and how many parts are at Level 2. Both iPads hold both decks in memory, as they already hold both hands. A deck is hidden on the screen only.
+
+**Tests:** `checks/friendly_live_engine_test.js` (3,000 battles), `checks/friendly_live_server_test.js` (the real server, two made-up cadets), `checks/friendly_room_test.js` (the game).
+
+**The station ship (added the same day, switched off).** The server's flag `'friendly_ship' => true` (in `api/config.php`) adds `ship` to each seat of a friendly battle. `ship` is the five parts the child fitted at the station, built by the server from `S.pv` and the game's PVER table. `GMQBattle.liveShipOf` turns it into battle parts. It replaces the part cards; upgrades still add Level 2. [Proposal] A fitted part has at least `SHIP_FLOOR` = 5 HP in a battle, because of the red Pulsar Phaser's 0 HP. The game needs no change for this: the piece reads `ship` from the server's answer.
+
+**Marc said yes (30 November, decision 10).**
+- The flag is now on by default. `'friendly_ship' => false` turns it off.
+- The game's own-cards battle against the computer passes `ship: batShip()`: the five parts fitted at the station, or nothing until all five are fitted. The piece gives a fitted part at least 5 HP there too [Proposal].
+- In a friendly battle, the classmate's ship is shown by its name, not as "the enemy": in the top bar, on the stage, on their order card, in the winner banner and on the first screen (`foeLabel()`).
+
+---
+
+## 17. Added 1 December: a named opponent in the story (Chief Nok's game of cards)
+
+The Stardust builder asked for this for version 119: at the end of the crew's-game trail, Chief Nok offers a game of cards. The rules are Marc's, unchanged.
+
+**The call:**
+```js
+GMQBattleOwn.open({ over: r => { /* the result, at the end */ } },
+  { cards: S.cards, seed: S.packSeed, ship: batShip(),
+    foe: { name: 'Chief Nok', deck: 'practice', story: 'Chief Nok sets out her old practice deck ...' },
+    back: 'Back to the Chief', again: false }, done);
+```
+- **The child** flies their own cards, their fitted ship (with the 5 HP floor [Proposal]) and their lasting upgrades.
+- **The opponent** flies `deck` with five Standard parts. `deck` is `'practice'` (the 20 cards of the practice deck) or a list of catalogue ids.
+- **The first screen** reads "A game of cards with Chief Nok", then the story's words, then "You fly your own ship with your own cards. Nothing is won or lost." The opponent's cards stay hidden; the screen says only how many there are.
+- **Names, not "the enemy":** in a friendly battle and in this game, every place that would say "the enemy" uses the opponent's name instead. That covers the top bar, the stage, both order boxes, the winner banner, the message line, the tray and "The battle so far". The game's card words, and the log sent to the teacher (`logText`), are unchanged.
+- **The end:** `done(r)` and `host.over(r)` work as for every battle: `r.why` is 'finished' or 'left'; `r.winner` is 0 (the child), 1 (the opponent) or -1; `r.result` is 'won', 'lost' or 'tie'; `r.rounds`; and `r.saved` when the child left half-way.
+- **Left half-way:** the game is kept in its own slot (`gmq_battle_foe_v1`), so it never wipes the own-cards battle. `GMQBattleOwn.inProgress({ foe: 'Chief Nok' })` says whether one is waiting. Opening the same call again goes on with it.
+- **The count:** use your own `done`, not `batGo` or `batDone`. Those count the battle and talk about the Launch Bay. [Proposal] The first game with the Chief is free; a rematch uses a battle from the count (decision 5). This is Marc's call.
+- **Test:** `checks/battle_foe_test.js`, at three sizes.

@@ -5,6 +5,7 @@
 //      typed again next to it: it lights up at once; "go to battle" does the same
 //   4. without the server, no line about classmates
 //   5. the server thread's 11 wiring changes are all still in the game (apply.js finds every one)
+//   7. a note to read at log-in ("Your Commander changed your game.") stays on screen; the picker opens once it is read (found by the server day-1 thread)
 //   6. a name from the server (the teacher's "names: auto") closes a picker that is open (found by server_wiring_test.js)
 // Made-up cadets only, with the real PHP server. Run: node checks/battle_way_test.js [game file]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'), os = require('os'), path = require('path');
@@ -32,7 +33,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await p.waitForFunction(() => NET.on, null, { timeout: 15000 }); await sleep(1200);
       const vis = await p.evaluate(() => { const s = $('skipintro'); return !!s && s.offsetParent !== null; });
       if (!vis) await p.evaluate(() => { S.mode = 'intro'; S.beat = 0; save(); location.reload(); }).catch(() => {}), await sleep(1500);
+      if (await p.locator('#cadpick').count()) { await p.click('#cadpick [data-cad="1"]'); await sleep(300); }      /* [v114] a new game picks its cadet first */
       await p.click('#skipintro'); await sleep(900);
+      if (await p.locator('#cadpick').count()) { await p.click('#cadpick [data-cad="1"]'); await sleep(600); }      /* [v114] or Skip asks for the cadet first */
       want(name + ': 1. Skip on the story: the ship-name picker opens', await p.evaluate(() => widget && widget.kind === 'shippick'));
       const row = (await T({ action: 't_class', class: CODE })).cadets.find(c => c.name === cadet) || {};
       want(name + ': 1. the game reached the server at once (the Desk has the cadet)', !!row.name, JSON.stringify(row).slice(0, 200));
@@ -51,6 +54,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       want(name + ': no page error', !errs.length, errs.join(' | '));
       await ctx.close();
     }
+    { // 7. a cadet with no ship name; the Desk brought back an older copy: "Your Commander changed your game." is read before the picker opens over it
+      const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true }), p = await ctx.newPage(); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; });
+      await p.goto(URL + '/play.html'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 10000 });
+      await p.fill('#lc', CODE); await p.fill('#ln', 'Nebula'); await p.fill('#lp', '2468'); await p.click('#try'); await p.waitForFunction(() => NET.on, null, { timeout: 15000 }); await sleep(1200);
+      await p.evaluate(() => { skipIntro(); closeToy(); readOk(true); S.storyTold = true; S.ship = ''; save(); netPush(true); sessionStorage.setItem('gmq-net-note', 'Your Commander changed your game.'); }); await sleep(900);
+      await p.reload(); await p.waitForFunction(() => NET.on, null, { timeout: 15000 }); await sleep(1600);
+      const n1 = await p.evaluate(() => ({ read: READ.open, card: $('card').hidden ? '' : $('card').innerText, w: widget && widget.kind, ship: S.ship }));
+      want('7. "Your Commander changed your game." is on screen, and no picker over it', n1.read && /Your Commander changed your game\./.test(n1.card) && n1.w !== 'shippick' && !n1.ship, JSON.stringify(n1));
+      await p.evaluate(() => { let k = 0; while (READ.open && k++ < 20) readOk(); });
+      want('7. once it is read, the picker opens', await p.waitForFunction(() => widget && widget.kind === 'shippick', null, { timeout: 5000 }).then(() => true, () => false));
+      await ctx.close(); }
     const p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(); await p.goto('file://' + G); await sleep(500);
     const r = await p.evaluate(() => { skipIntro(); battleTip(); return lines.map(l => l.text || '').join(' | '); });
     want('4. without the server, no line about classmates', !/classmate/.test(r), r.slice(-200));

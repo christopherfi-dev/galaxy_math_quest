@@ -26,7 +26,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
     const inner = async fn => { const f = p.frames().find(x => x !== p.mainFrame() && /srcdoc/.test(x.url())); return f.evaluate(fn); };
     try {
       await p.evaluate(() => { skipIntro(); S.storyTold = true; save(); });
-      ok(await p.evaluate(() => /Sketch version 11[2-9]/.test($('t_ver').textContent) && tasksDone() === 0 && !S.parts.length), 'a new cadet on version 112 or later');
+      ok(await p.evaluate(() => parseFloat(($('t_ver').textContent.match(/\d+(\.\d+)?/) || ['0'])[0]) >= 112 && tasksDone() === 0 && !S.parts.length), 'a new cadet on version 112 or later');
       await cmd('go launch bay'); expect(await last(), /You walk to the Launch Bay\./, '"go launch bay" with no parts');
       ok(await p.evaluate(() => S.room === 'launch'), 'the cadet is in the Launch Bay'); await shot('1_bay');
       await cmd('use console'); expect(await last(), /The ship cannot fly yet\. It still needs: /, 'the launch console still needs every part');

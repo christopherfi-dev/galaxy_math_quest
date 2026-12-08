@@ -42,7 +42,7 @@ The page itself changes in only one way: it hides `[CHECK:…]` tags from studen
 This command is read-only. Compare each hash with the two tables above.
 
 ```
-ssh root@129.121.98.193 "cd /var/www/html/educational-engines && sha256sum math-skills.html math-login.html api/math-skills-api.php api/constraints/math-skills.txt api/constraints/solon.txt"
+ssh root@YOUR-SERVER-ADDRESS "cd /var/www/html/educational-engines && sha256sum math-skills.html math-login.html api/math-skills-api.php api/constraints/math-skills.txt api/constraints/solon.txt"
 ```
 
 ## Not included

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Server update steps</title>
+<style>
+  :root { --bg: #f6f7fb; --card: #ffffff; --ink: #1d2433; --soft: #5a6477; --line: #d9deea; --code: #0f1726; --codeink: #e8eef8; --btn: #1f5fbf; --ok: #1f8a4c; --warn: #9a5b00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1420; --card: #171e2d; --ink: #e8eef8; --soft: #a7b2c6; --line: #2b354a; --code: #0a0f19; --codeink: #e8eef8; --btn: #4a8ef0; --ok: #57c98a; --warn: #f0b45a; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+  p { margin: 6px 0; }
+  .sub { color: var(--soft); margin-bottom: 18px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .num { font-weight: 700; }
+  .cmd { display: flex; gap: 8px; align-items: stretch; margin: 8px 0; }
+  code { word-break: break-all; }
+  pre { flex: 1; min-width: 0; margin: 0; background: var(--code); color: var(--codeink); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; }
+  button { flex: none; border: 0; border-radius: 8px; background: var(--btn); color: #fff; font: 600 15px -apple-system, sans-serif; padding: 0 16px; min-width: 76px; cursor: pointer; }
+  button.done { background: var(--ok); }
+  .expect { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  .small { color: var(--soft); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Server update: game 124.21, server 0.4.4 (the one update)</h1>
+  <p class="sub">For Marc's test folder (<code>/gmq-test/</code>). Updated 7 December 2026: game 124.21, server 0.4.4 and card list v1.5. This is the one update you asked for ("when all is ready"). It brings everything since 124.7:</p>
+  <ul class="sub"><li>Your battle balance: AP halved in fives, the Main Shield 100, a card's shield stops only its own number, the practice ship has 30 AP.</li><li>Four levels for every ship part, with the same numbers on the station and in the battle.</li><li>Two new battle cards: Trap Net and Shadow Cloak.</li><li>Upgrade cards give +4 HP and +5 AP (your choice, 7 December).</li><li>New part lines, and one line about "My ship" shown once.</li><li>Battles end when a child leaves or their iPad goes off. A finished ship can battle a classmate who is not finished yet.</li><li>Seeing each other: classmates' ships in space, classmates in the same place, and a battle in space. It stays off until you switch it on at the Desk (step 7).</li><li>The music, off until a child switches it on.</li></ul>
+  <p class="sub">Seven steps, about 20 minutes with the two-iPad check. <b>Do it between lessons, and write to the main thread straight after (step 7).</b><br>
+  Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one.</p>
+  <div class="step">
+    <p><span class="num">0. Open Terminal</span> (Mac): press Cmd + Space, type Terminal, press Enter. (On the Windows PC: open PowerShell.)</p>
+    <p><span class="num">Then tell Terminal your server, once.</span> Type this yourself, with your own ssh address after <code>root@</code>, no spaces. It is never written on this page.</p>
+    <p>On the Mac (Terminal):</p>
+    <div class="cmd"><pre>S=root@YOUR-SERVER-ADDRESS</pre><button type="button">Copy</button></div>
+    <p>On the Windows PC (PowerShell):</p>
+    <div class="cmd"><pre>$S = 'root@YOUR-SERVER-ADDRESS'</pre><button type="button">Copy</button></div>
+    <p>If you gave the Mac the short name gmq on 2 December (the Mac's own key), type this instead. It is all you need:</p>
+    <div class="cmd"><pre>S=gmq</pre><button type="button">Copy</button></div>
+    <p>If you close the Terminal window, type this line again in the new one.</p>
+    <p>Test the login.</p>
+    <div class="cmd"><pre>ssh $S 'echo ok'</pre><button type="button">Copy</button></div>
+    <ul>
+      <li>"Are you sure you want to continue connecting?" (the first time from a new computer): type yes, Enter.</li>
+      <li>It asks for a password: type the server's root password. Nothing shows as you type. Enter.</li>
+      <li>It prints ok: go on to step 1.</li>
+      <li>"Permission denied (publickey)": this computer has no key for your server. Use the Windows PC, or see "Give the Mac its own key" at the bottom.</li>
+      <li>It waits, then "Operation timed out" or "Connection refused": the school network may block ssh. Try your phone's hotspot, or do it from home.</li>
+    </ul>
+  </div>
+  <h2>The update</h2>
+  <div class="step">
+    <p><span class="num">1. Look first. (File names only.)</span></p>
+    <div class="cmd"><pre>ssh $S 'ls -la /var/www/html/gmq-test/api'</pre><button type="button">Copy</button></div>
+    <p><span class="expect">You should see config.php. If not, stop.</span></p>
+  </div>
+  <div class="step">
+    <p><span class="num">2. Back up the folder and the saved games.</span></p>
+    <div class="cmd"><pre>ssh $S 'cp -a /var/www/html/gmq-test /root/gmq-test-backup-before-124-21 &amp;&amp; cp -a /var/www/gmq-test-data /root/gmq-test-data-backup-before-124-21 &amp;&amp; ls /root'</pre><button type="button">Copy</button></div>
+    <p><span class="expect">You should see gmq-test-backup-before-124-21 and gmq-test-data-backup-before-124-21.</span></p>
+  </div>
+  <div class="step">
+    <p><span class="num">3. Download the new zip (about 80 MB; it downloads on the server, not on this computer).</span></p>
+    <div class="cmd"><pre>ssh $S 'cd /var/www/html &amp;&amp; curl -L -o gmq-test.zip https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/09321b47b0822e065edafe741af309630f45e13f/engines/gmq-world/GMQ_Server_Test_Folder.zip'</pre><button type="button">Copy</button></div>
+  </div>
+  <div class="step">
+    <p><span class="num">4. Check its fingerprint.</span></p>
+    <div class="cmd"><pre>ssh $S 'sha256sum /var/www/html/gmq-test.zip'</pre><button type="button">Copy</button></div>
+    <p><span class="expect">It must print exactly:</span><br><code>295f3c17eedf12c772b832b7a3ddfc4d23912fcf8f41f413c0634c182baeda24</code></p>
+    <p>If it prints anything else, delete it and stop:</p>
+    <div class="cmd"><pre>ssh $S 'rm /var/www/html/gmq-test.zip'</pre><button type="button">Copy</button></div>
+  </div>
+  <div class="step">
+    <p><span class="num">5. Unpack it over the old folder. (The zip has no config.php and no saved games.)</span></p>
+    <div class="cmd"><pre>ssh $S 'cd /var/www/html &amp;&amp; unzip -o -q gmq-test.zip &amp;&amp; rm gmq-test.zip &amp;&amp; ls gmq-test/rooms/img | wc -l'</pre><button type="button">Copy</button></div>
+    <p><span class="expect">The last number should be 646 or more</span> (the room pictures).</p>
+  </div>
+  <div class="step">
+    <p><span class="num">6. Check the settings file is still there.</span></p>
+    <div class="cmd"><pre>ssh $S 'ls -la /var/www/html/gmq-test/api/config.php'</pre><button type="button">Copy</button></div>
+  </div>
+  <div class="step">
+    <p><span class="num">7. Check in the browser.</span></p>
+    <ul>
+      <li>Your site + <code>/gmq-test/teacher.html</code>: every line green; the version says 0.4.4.</li>
+      <li>Your site + <code>/gmq-test/</code>: it says Sketch version 124.21.</li>
+      <li>On the Desk (teacher.html), under "Names and sharing": look at "Classmates are shown by". It decides the name each child sees on a classmate. Then set "Seeing each other (in space and in places)" to on, and tap "Save these settings". It reaches each iPad within about a minute. A battle in space also needs "Live battles in the battle room" on (it is on now).</li>
+      <li><b>Two iPads</b> (about 10 minutes). Use two test cadets, never a child's: the shortcut below changes that cadet's game.<ul><li>On each iPad, open your site + <code>/gmq-test/?teacher</code> (the ?teacher shows a Teacher button) and log in as one test cadet.</li><li>On both, tap Teacher (in the More row), then "Go to space". Both are now at Galaxy Numerix. Each iPad shows the other's ship, with its name.</li><li>On one iPad, tap the other ship: it asks "Battle ...?". Tap "Practice battle" (it works for any cadet). On the other iPad, tap "Yes, battle!". Play a few turns, then close the game on the first iPad. The second iPad goes on: the computer flies the first ship. Finish the battle. Open the game again on the first iPad: it says once how the battle ended. Both cadets are back in space.</li><li>On both, tap the planet Voltara to land. Each iPad shows the other cadet standing there, with a name. Tap the classmate: the game says who it is.</li><li>On the oldest iPad, tap "Music: off" to switch the music on. It plays. Tap it again to switch it off.</li></ul></li>
+      <li><b>Then choose:</b> leave "Seeing each other" on for the class, or set it to off and Save. Nothing else changes when it is off.</li>
+      <li><b>Then write to the main thread: "The server is done. Move the class link to 124.21."</b> The class link moves to 124.21 within minutes, never before, so the new game never meets the old server. Until it moves, a live battle on the class link asks the children to reload, because the server has the new card list. Each iPad gets 124.21 the next time the page is opened, and a child keeps their game.</li>
+      <li>If it still shows an old version after a minute, PHP may keep old code. Look first:</li>
+    </ul>
+    <div class="cmd"><pre>ssh $S 'systemctl list-units --type=service | grep -i fpm'</pre><button type="button">Copy</button></div>
+    <p>Then reload the one it names, for example:</p>
+    <div class="cmd"><pre>ssh $S 'systemctl reload php-fpm'</pre><button type="button">Copy</button></div>
+  </div>
+  <div class="step">
+    <p><span class="num">Undo</span> (only if something went wrong):</p>
+    <div class="cmd"><pre>ssh $S 'rm -r /var/www/html/gmq-test &amp;&amp; cp -a /root/gmq-test-backup-before-124-21 /var/www/html/gmq-test'</pre><button type="button">Copy</button></div>
+    <p>Only if the saved games look wrong too (the update never writes to them):</p>
+    <div class="cmd"><pre>ssh $S 'rm -r /var/www/gmq-test-data &amp;&amp; cp -a /root/gmq-test-data-backup-before-124-21 /var/www/gmq-test-data'</pre><button type="button">Copy</button></div>
+  </div>
+  <h2>Give the Mac its own key (optional, about 5 minutes)</h2>
+  <div class="step">
+    <p><span class="num">On the Mac:</span> make a key. Press Enter for the place to save it; then a passphrase is a good idea on a school laptop.</p>
+    <div class="cmd"><pre>ssh-keygen -t ed25519 -C school-mac</pre><button type="button">Copy</button></div>
+    <p>Show its public half (one line starting with ssh-ed25519; it is safe to email to yourself):</p>
+    <div class="cmd"><pre>cat ~/.ssh/id_ed25519.pub</pre><button type="button">Copy</button></div>
+    <p>On the Windows PC (where the login already works), add that line to the server. Replace the capital words with the whole line you emailed:</p>
+    <div class="cmd"><pre>ssh $S 'echo PASTE-THE-WHOLE-LINE-HERE &gt;&gt; /root/.ssh/authorized_keys'</pre></div>
+    <p>After that, the Mac logs in like the PC.</p>
+  </div>
+  <p class="small">Never type your server address, a password or a key into a chat. This page holds none of them.</p>
+</main>
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      var done = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+  });
+  function fallback(text) { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); }
+</script>
+</body>
+</html>

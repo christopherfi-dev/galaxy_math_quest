@@ -1,0 +1,191 @@
+{
+  "scope": "Tamber Claude Code handoff",
+  "checks": "Route and puzzle-case verification bundled; game integration and classroom testing pending.",
+  "files": [
+    {
+      "path": "CLAUDE_CODE_PROMPT.md",
+      "bytes": 2237,
+      "sha256": "1df2d00149cbd6f4800d752fe3310024ad9d929ab901ad7bd9ebf5d16dbf50b6"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 3493,
+      "sha256": "9e123b8271f828d1988d49a1f8d69f3d7c236dc81e916df1409e668e50d69733"
+    },
+    {
+      "path": "data/puzzle_cases.json",
+      "bytes": 5267,
+      "sha256": "9c8d6c14549371bd7c4b905aef12f9d6d4d55dc0727de1d954981099a21afe83"
+    },
+    {
+      "path": "data/verify_handoff.py",
+      "bytes": 4337,
+      "sha256": "ee629b6a1ba4394f8212701970423596cde03b024f2b0476a6c27a386119ec51"
+    },
+    {
+      "path": "data/world_graph.json",
+      "bytes": 4849,
+      "sha256": "c9fb366c21c2c0f82b14418452dc14e6f313b21d2965d50582ad3bde359f6692"
+    },
+    {
+      "path": "design/HOW_WE_DESIGNED_TAMBER.md",
+      "bytes": 12721,
+      "sha256": "f98479857f2bf9e863cdb0f3b46f5faf7c2a6a91cbb50046b00b3080e32d2d3f"
+    },
+    {
+      "path": "design/IMPLEMENTATION_AND_QA.md",
+      "bytes": 6629,
+      "sha256": "2a4b2b0cefa27925c95d5bafaed56507607cfa03a0f7ef059f6ffe9ad11fcec6"
+    },
+    {
+      "path": "design/MAP_AND_CONTENT.md",
+      "bytes": 7365,
+      "sha256": "54396c748c30c6ede7e4a3e01dc8515cbb35fd8827a5ec48f805943974083922"
+    },
+    {
+      "path": "design/PUZZLES_AND_SCOPE_SEQUENCE.md",
+      "bytes": 7578,
+      "sha256": "1b862e390f35ecb809077d4aaf468d03b159795be00e4ffbd40218ef47b4bf0c"
+    },
+    {
+      "path": "design/WORLD_AND_STORY.md",
+      "bytes": 7479,
+      "sha256": "1ca5356ac49c8f659dfee77e06c4ca1784d37e32b989894f3085ee7ec84e37d5"
+    },
+    {
+      "path": "sources/SOURCE_INDEX.md",
+      "bytes": 1461,
+      "sha256": "6d8f666cbcc28889a30ccd454c073c6ec4996b5bc80493575696be1ce2d893e3"
+    },
+    {
+      "path": "sources/author_drafts/Tamber Characters.pdf",
+      "bytes": 33819,
+      "sha256": "6e418114a40ab8bb6f51d6585592d6800f36a6e9393d67ad8451929a9f05f156"
+    },
+    {
+      "path": "sources/author_drafts/Tamber Surface The Valley.pdf",
+      "bytes": 43119,
+      "sha256": "73585b506cc9485a732612e8d939cdfd8cd275bfdc25147ea2b3de7e0715e88f"
+    },
+    {
+      "path": "sources/author_drafts/The Lantern Keepers of Tamber.pdf",
+      "bytes": 42794,
+      "sha256": "a5c34f55f3ee63d7e914339a84b5ecc35897bba83493a2d027b24c652e599949"
+    },
+    {
+      "path": "sources/author_drafts/The Night Hall Part One 2.pdf",
+      "bytes": 46122,
+      "sha256": "4fffd9d2f6cc63ba854d5505b42c5947b56cb9d5b71e23cf93958441c54b20d6"
+    },
+    {
+      "path": "sources/author_drafts/The Night Hall Part One.pdf",
+      "bytes": 36647,
+      "sha256": "7f261e8a1ea8ac5d39205bf9bf1d7209febabb99b378a72c406e201aec98b071"
+    },
+    {
+      "path": "sources/author_drafts/The Night Hall Part Two.pdf",
+      "bytes": 35969,
+      "sha256": "0887bf81bfa8507fc62b66823ff8912fb8abc4c9b43a3e7f84c45d31952b5b57"
+    },
+    {
+      "path": "sources/inspiration/The Doorbell of Vey.pdf",
+      "bytes": 10394,
+      "sha256": "d36f6decf1d9b98f7ff1ea25eab7d4f211c7ae8893a6379dbed3c8ffc9aee4d9"
+    },
+    {
+      "path": "sources/inspiration/The_Far_Door_Cave_Quest.md",
+      "bytes": 12993,
+      "sha256": "11956590b2d54624270b1205aa41f1ec4441de4950e963ff4528c5ddf093e52a"
+    },
+    {
+      "path": "sources/inspiration/The_Listening_Quarry.md",
+      "bytes": 6392,
+      "sha256": "e38273e70abc2c8bb1dd8abb2f9ce990d0052c067a42bd012f8290de45761df6"
+    },
+    {
+      "path": "sources/inspiration/The_Ring_Beneath_the_Bells.pdf",
+      "bytes": 136720,
+      "sha256": "5443d8848404d4b4c4a3979bcf6100f8de7d865346ad4a606f6481fd56f267d9"
+    },
+    {
+      "path": "sources/inspiration/The_Singing_Flats_of_Taroa___Explorer_s_Region_Guide.pdf",
+      "bytes": 182641,
+      "sha256": "3e6e99b1f70b07b6d575f75da8be055bd2e77958844b0486ef594e2d7fdfed59"
+    },
+    {
+      "path": "sources/prior_design/Galaxy_Math_Quest_Tamber_Writer_Brief.md",
+      "bytes": 5701,
+      "sha256": "3ff13abe9eb2443a7040647effaa47e9110bb8f0909f8d2cbf324036d0310912"
+    },
+    {
+      "path": "sources/prior_design/Tamber_Night_Hall_Embedded_Puzzles.md",
+      "bytes": 11202,
+      "sha256": "12fe3180aaceeb013860dedffe77e4d4079497c0b391197633127e5e7b114adc"
+    },
+    {
+      "path": "sources/prior_design/Tamber_Night_Hall_Room_Map_and_Puzzles.md",
+      "bytes": 13427,
+      "sha256": "b6e52e9a4d4bf097a2324734b0b7c9ddaea1f2551871efc090b5b5dfd7796fc9"
+    },
+    {
+      "path": "sources/text/Tamber Characters.txt",
+      "bytes": 6281,
+      "sha256": "d9a0a15115d9e6426af23ac8a4572d13aec0cfaa7ced661c72143c0e9d75dc08"
+    },
+    {
+      "path": "sources/text/Tamber Surface The Valley.txt",
+      "bytes": 10829,
+      "sha256": "3208553c5957f854cf6fc6f1358e25ead30f95dd80df3e88875370daccdd6122"
+    },
+    {
+      "path": "sources/text/The Lantern Keepers of Tamber.txt",
+      "bytes": 11131,
+      "sha256": "e11eea6ffb8bdaf6e45c306086a7f4a1d85382c69ab5a0e3029ed9b601450933"
+    },
+    {
+      "path": "sources/text/The Night Hall Part One 2.txt",
+      "bytes": 10494,
+      "sha256": "404c61aee24d8ab1299551ff36ad80e26406f62db190c35a288e2979658ce239"
+    },
+    {
+      "path": "sources/text/The Night Hall Part One.txt",
+      "bytes": 6872,
+      "sha256": "89d11c1c07493eb8475984b910cb38745fc9e314bed43fc84327f2ce3ce0d3c5"
+    },
+    {
+      "path": "sources/text/The Night Hall Part Two.txt",
+      "bytes": 8570,
+      "sha256": "a632922775c809d4a785878620c642eb0d2b944d81077380e4a0aa2c46fb80c8"
+    },
+    {
+      "path": "visuals/ART_INDEX.md",
+      "bytes": 1854,
+      "sha256": "19aeb389cfeb183e7e4b2d5edb165db44449a0aa37035d798743018790e9c41f"
+    },
+    {
+      "path": "visuals/Fessk_Humming_Houses_IMG_8138.jpeg",
+      "bytes": 673037,
+      "sha256": "3955d32a20fa783699e238c34ebf44fc72e53ea6fc464568e4080ae5efd7e284"
+    },
+    {
+      "path": "visuals/Ilvo_Frost_Combs_IMG_8137.jpeg",
+      "bytes": 824439,
+      "sha256": "6d3e6abfb33974862f6d5c5ce9909025a5ec4f49e49ad0691525afc48a7c489e"
+    },
+    {
+      "path": "visuals/Night_Hall_Cutaway_Concept.png",
+      "bytes": 3218489,
+      "sha256": "3470c13c9e0ac62db6fd1fa90cacd5dadcd939772b844a57ac074e50a023f6db"
+    },
+    {
+      "path": "visuals/Tamber_Night_Hall_Flowchart.png",
+      "bytes": 214038,
+      "sha256": "2c0fcfa63ffd9e984913e11bfda7e3255a8f8e416862500ea7f6190af2b214fb"
+    },
+    {
+      "path": "visuals/Tamber_Surface_Route_Map.png",
+      "bytes": 247764,
+      "sha256": "61a7e407789cfa274ee7cf45c0c1b92f236bbb86d9e1963a17c7c5ea7955ab5d"
+    }
+  ]
+}
