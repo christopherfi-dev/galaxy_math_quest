@@ -38,7 +38,7 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     expect(await say('hint'), /ship|hatch/i, 'first hint');
     expect(await say('name ship shit'), /will not stick|Kind words only/, 'rude name');
     expect(await say('open hatch'), /wrench/i, 'hatch');
-    expect(await say('read sign'), /open locker/, 'the sign says what to do');
+    expect(await say('read sign'), /points to a grey locker/, 'the sign says where the locker is (v125: it no longer teaches typing)');
     const m = (await say('look crates')).match(/(\d+) rows\. (\d+) crates/), code = m[1] * m[2];
     expect(await say(String(code + 1)), /stays shut/, 'wrong locker code typed alone');
     expect(await say(String(code)), /magnet/i, 'locker code typed alone'); if (!(await onScreen('locker'))) bad.push(name + ': the locker is off the screen when you stand at it');

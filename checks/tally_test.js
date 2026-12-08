@@ -161,9 +161,9 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     want('station: Mop behind the drums, battery flat', /MOP\. Its battery is flat/.test(await lastLine(p)) && await p.evaluate(() => !!S.tally.found.mop), await lastLine(p));
     await goTo(p, 'engine'); await tap(p, 'speakingPipe'); await btn(p, /Put your ear/);
     want('station: the speaking pipe: a beep from under the Hangar', await p.evaluate(() => !!S.tally.found.pipe) && /under the Hangar floor/.test(await lastLine(p)), await lastLine(p));
-    await goTo(p, 'power'); await tap(p, 'spareBox'); await btn(p, /Take the battery/); await tap(p, 'plan'); await btn(p, /Pull it out/);
+    await goTo(p, 'power'); await tap(p, 'spareBox'); await btn(p, /Take the battery/); await tap(p, 'plan'); await sleep(300); await p.evaluate(() => { const e = document.getElementById('tjplan'); if (e) e.click(); }); await sleep(200);      /* [v125] the board's edge opens the close-up; its "Look behind the board" finds the plan */
     want('station: the Power Room: the battery and the plan', await p.evaluate(() => S.tally.pocket.indexOf('battery') >= 0 && !!S.tally.found.plan));
-    await tap(p, 'lever'); want('station: the power lever trips while the heater is stuck (v114)', /trip off/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'lever'); await btn(p, /Pull the lever/); want('station: the power lever trips while the heater is stuck (v114; v125: its own button)', /clunks back down by itself/.test(await lastLine(p)), await lastLine(p));
     await goTo(p, 'engine'); await goTo(p, 'fuel'); await tap(p, 'drumGap'); await btn(p, /Put in the battery/); await sleep(300);
     want('station: Mop wakes', await p.evaluate(() => S.tally.robotAwake));
     await goTo(p, 'hangar'); await sleep(1500);

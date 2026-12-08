@@ -95,7 +95,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (v.stop < 5) { await click('tjm' + (v.stop + 1)); want(`${name}: a later empty month: when did they stop?`, /none came the month before it either/.test(await msg()), await msg()); }
     await click('tjm' + v.stop);
     want(`${name}: when a job closes, the words come back`, await p.evaluate(() => getComputedStyle(document.querySelector('.log')).visibility === 'visible'));
-    want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Read the five thermometers/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Something on this station is eating the power.*Can you get to the Power Room and tell me what you see\?/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
     await readAll();
     // J3, the shuttle's log
     const cardsJ3 = await p.evaluate(() => S.cards.length);
@@ -107,13 +107,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await click('tjd' + v.pull);
     want(`${name}: J3 right: the first leg is set, and a card`, await p.evaluate(() => TJ().done.j3) && await p.evaluate(() => S.cards.length) === cardsJ3 + 1);
     await readAll();
-    // J4: the example, chapter 3, the thermometers, the chart
+    // J4: the example, chapter 3, the thermometers, the chart. [v125] The Power Room, the report and Mission Control's diagnosis (A5, A6) come first: played in story_sample_test.js; here the report is given
+    await p.evaluate(() => { TJ().diag = 1; save(); });
     await p.evaluate(() => { TS().room = 'control'; tjChart(); }); await sleep(200);
     want(`${name}: J4: the station's own chart (reports sent) first`, /reports sent to Mission Control/.test(await desk())); await shot('8_reports');
     await click('tjgo'); want(`${name}: then the Handbook's chapter 3 worked page`, /Chapter 3\. Bar graphs with a scale/.test(await p.evaluate(() => $('tjob').innerText)));
     await click('tjgo'); await click('tjno'); await shot('9_chart');
     const W = await p.evaluate(() => [0, 1, 2, 3, 4].map(i => tjWarmOf(i)));
-    await click('tjdone'); want(`${name}: an empty chart: 5 bars off`, /5 of the 5 bars do not match/.test(await msg()), await msg());
+    await click('tjdone'); want(`${name}: an empty chart: 5 bars off`, /But 5 of the bars don't match your notes/.test(await msg()), await msg());
     await click('tjdone'); await click('tjdone'); await sleep(2600);
     want(`${name}: Mission Control's offer after 3 wrong tries walks through a fine room only`, await p.evaluate(() => TJ().offered) && /Want to go through one room with me/.test(await desk()) && !new RegExp(W.find(x => x.bad) ? ['Control Room', 'Living Quarters', 'Greenhouse', 'Food Storage', 'Engine Room'][W.findIndex(x => x.bad)] : 'zzz').test(await desk()), await desk());
     await click('tjyes'); want(`${name}: the walk-through reads one thermometer against its sign`, /inside its safe range.*Now you do the other four/.test(await desk()), await desk()); await shot('10_offer'); await click('tjno');
@@ -125,11 +126,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { TS().room = 'control'; tjChart(); }); await sleep(200);
     for (let i = 0; i < 5; i++) { const box = await p.evaluate(i => { const svg = $('tjob').querySelector('svg'), m = svg.getScreenCTM(), t = W => { const pt = svg.createSVGPoint(); pt.x = W[0]; pt.y = W[1]; const q = pt.matrixTransform(m); return [q.x, q.y]; }; const x0 = 60, bw = (560 - 60 - 20) / 5, val = tjWarmOf(i).t; return t([x0 + i * bw + bw / 2, 280 - 250 * val / 36]); }, i); await p.mouse.click(box[0], box[1]); await sleep(120); }
     want(`${name}: tapping the chart sets each bar to the tapped height`, JSON.stringify(await p.evaluate(() => TJ().j4.bars)) === JSON.stringify(W.map(x => x.t)), await p.evaluate(() => JSON.stringify(TJ().j4.bars)) + ' vs ' + JSON.stringify(W.map(x => x.t)));
-    await click('tjdone'); want(`${name}: the right chart: Mission Control asks for the dial`, await p.evaluate(() => TJ().j4.chartOk) && /turn it back by that many degrees/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    await click('tjdone'); want(`${name}: the right chart: Mission Control asks for the dial`, await p.evaluate(() => TJ().j4.chartOk) && /Go and turn its dial back by that much/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
     await readAll();
     // the lever before the fix
-    await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(200);
-    want(`${name}: the lever trips while the heater is stuck`, /trip off/.test(await p.evaluate(() => lines[lines.length - 1].text)) && await p.evaluate(() => !TS().power));
+    await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(200); await readAll(); await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => b.textContent === 'Pull the lever'); if (b) b.click(); }); await sleep(200);      /* [v125] a tap looks; its own button pulls */
+    want(`${name}: the lever trips while the heater is stuck`, /clunks back down by itself/.test(await p.evaluate(() => lines[lines.length - 1].text)) && await p.evaluate(() => !TS().power));
     await p.evaluate(() => { TS().room = 'food'; tSpot('heaterDial'); }); await sleep(150);
     want(`${name}: Food Storage's heater controls open its thermometer and dial`, await p.evaluate(() => /Food Storage/i.test($('toy').innerText) && !!$('tjback')), await desk());
     await p.evaluate(() => tjClose());
@@ -142,7 +143,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(r => { TS().room = r; tjTherm(r); }, rooms[bi]); for (let k = 0; k < W[bi].off; k++) await click('tjback'); if (name === 'upright') await shot('12_dial'); await click('tjset');
     want(`${name}: turned back by the right amount, the heater is fixed`, await p.evaluate(() => TJ().j4.fixed));
     await readAll(); const cardsJ4 = await p.evaluate(() => S.cards.length);
-    await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(1200);
+    await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(200); await readAll(); await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => b.textContent === 'Pull the lever'); if (b) b.click(); }); await sleep(1200);      /* [v125] the lever's own button */
     want(`${name}: then the lever brings the power back, with a card, and the sealed doors open`, await p.evaluate(() => TS().power && TS().doorsOpen && TJ().done.j4) && await p.evaluate(() => S.cards.length) === cardsJ4 + 1);
     await sleep(500);
     // ---- version 115a: J5 the power board, J6 the star count, Handbook chapter 4
