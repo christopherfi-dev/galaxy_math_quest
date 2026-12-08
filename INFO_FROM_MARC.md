@@ -1962,3 +1962,14 @@ These are Marc's words, tidied. They are not on the form above.
     - Nok's first words matched to the power (her door slip).
   - **Choice made by the main thread, told to Marc:** the stuck room can still be too hot or too cold (Food Storage always too hot), as the number rule has it now. The lines say the room's "warmth unit" is overheating from working flat out, so both cases fit his "it's overheating". The cold cases are kept because they are half the seeds and also teach "below the safe range".
 - **Still open:** maths words (7d.1), who writes (7d.2), examples first or help after a miss, Tamber Grade 4 or 3, and Tamber D1 to D3.
+
+### 8 December, late — version 125, the story sample, on the preview
+
+- **Done (the main thread):** 125 checked, fixed and put on the preview (`docs/next/index.html`). The class link and the try link are not changed (124.21).
+  - Sent back to the builder once: the KIS station's task things still said "Type: use map." and the like, which is the typing Marc complained about. Each of the ten now has its own button ("Find the key part", "Fill the grid", ...). A thermometer's line before the report talked about the game ("Mission Control hasn't asked for these yet"); it now only says what is there.
+  - The full test run found one real fault, fixed: on a phone, the new "Call Mission Control" button worked under the box "Your game is open on another iPad".
+  - Two of the builder's lines said Mission Control "her". Mission Control has never been a he or a she, so they say "call back with what you see".
+- **Told to Marc, how to reach the warmth job:** a private window on the iPad, so the game starts fresh and nothing else on the iPad is touched. Pick a cadet, tap Skip, tap Later on the ship names (or pick one), then type `teacher stardust`. Take the Handbook from the welcome crate, then do the visitors' book in the Docking Bay. At its end Mission Control asks for help with the power. (In a normal window, a game that was already asked for the warmth job in 124.21 goes straight to the hunt, and the new start is missed.)
+- **Told to Marc, what to look for:** the ask (no list of rooms, no "make a chart"); the Power Room's board close-up; calling Mission Control and what to say; the hunt, the chart, "don't touch any dials until I've seen it", the lever; one tap on a thing, at most two buttons, a hint before each hidden find; Nok's Talk choices in the Observatory; on the KIS station, "Try the lock", "Crawl in", "Use the wrench on it?" and the task buttons.
+- **Still teaching typing, outside the brief, left until Marc has played 125:** "Type: launch." (the KIS station's last line) and Xylophora's "Type: build home."
+- **Waiting on Marc:** his play of 125. Still open as before: maths words (7d.1), who writes (7d.2), examples first or help after a miss, Tamber Grade 4 or 3, Tamber D1 to D3.
