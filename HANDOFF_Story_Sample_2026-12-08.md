@@ -334,3 +334,59 @@ Commit on `claude/story-sample-2026-12-08`. Then message the main thread with:
 - the KIS pair list;
 - which light is red, and why that gives nothing away;
 - any shortcut.
+
+---
+
+## 9. Version 125.1: Marc's correction to "Use the X on it?" (8 December, late)
+
+**Marc's words** [Source: Marc, 8 December, late, on "The KIS station vent offers 'Use the wrench on it?'"]:
+> "No. ... they see there's a glowing dot behind there. They know the vent is locked for some reason. So they try the wrench or they try the card or they try the magnet. And then they have that feeling of success when they actually figure out which thing they found works for this secret. That's how things should be where they know for sure there's something here. But if they know there's a secret there and you just tell them which one to use that's kind of stupid. I'm talking about where there is not clearly a secret. Like where I wanted them to look behind the picture or something like that. On the KIS station said that the picture is tilted or something you say look or something or maybe the commands are wrong you know maybe you should be like move the picture or take this because you are not enough take as a command either"
+
+The main thread's pick A said "Use the wrench on it?" when the child carries what fits. That part was wrong. These three rules replace it.
+
+### The rules
+
+1. **A clear secret: the child chooses the item.** The child can see that something is there and that it is locked, stuck or broken: a vent with screws and something shining, a card under a grate, a broken robot arm, a locked drawer with a card slot, a burnt fuse, a thin slot. The puzzle is which thing to use. **Never name the item.**
+   - Button: **"Try something from your Bag"**, shown only when the Bag holds something, whatever is in it.
+   - Then one button for each carried thing, and "Never mind".
+   - A wrong thing gets the thing's own answer ("That does not work on the vent."). The right one works as now. Which items work does not change.
+2. **Not clearly a secret: the thing's own verb.** Nothing says for sure that something is there, but the words invite a touch: a corner sticks out, cold air comes from behind, a plate sits high. Then the button is what a child would naturally do to it: **"Move the poster"**. That is the help. The child no longer has to guess a command.
+3. **Typed words: the natural verbs work.** "straighten", "tilt", "roll", "shift", "nudge" and "drag" mean push (move); "move" and "lift" already work. Today "straighten the poster" answers "Start with a doing word: look, take, open, push or use."
+
+### The KIS station
+
+| Thing | 125 | 125.1 |
+|---|---|---|
+| vent | "Use the wrench on it?" | "Try something from your Bag" |
+| repair robot | "Use the wrench on it?" | "Try something from your Bag" |
+| locked drawer (card slot) | "Use the key card on it?" | "Try something from your Bag" |
+| fuse box | "Use the fuse on it?" | "Try something from your Bag" |
+| launch console (thin slot) | "Use the star chart on it?" | "Try something from your Bag" |
+| grate, old drone | "Use something from your Bag..." | "Try something from your Bag" |
+| poster ("One corner sticks out") | no button | **"Move the poster"**, until it is moved |
+| loose crate ("Cold air comes from behind it") | no button | **"Push the crate"**, until it is pushed |
+| ship ("A small hatch sits under the wing") | no button | **"Open the hatch"**, until the wrench is found |
+| floor plate ("sits a little high", once it can be seen) | no button | **"Lift the plate"**, until it is lifted |
+| ammo box ("Counters rattle inside") | no button | **"Open the box"**, until it is opened |
+| old chest | no button | **"Open the chest"**, until it is opened |
+| chair on wheels | no button | **"Roll the chair"**, until it is rolled |
+| bolt ("A shiny bolt on the floor") | no button | **"Take the bolt"** |
+| locker, gap, the ten task things | as in 125 | no change |
+
+- At most two buttons on a thing, as before. Each button goes once its find is made.
+- The vent's line that names the answer goes: "The screws are tight. A wrench would turn them." becomes **"The screws are tight. Your fingers can't turn them."** Look for any other line that names the item a clear secret needs, and list it.
+- The old drone's "Try oil" after the wrench fails stays: it is help after a miss, not before. List it.
+
+### Tally Station and the mission ship (the same rule)
+
+- Nok's locker (a thin slot "just the size of a card"): "Use the key card" becomes "Try something from your Bag", with Tally's carried things.
+- The mission ship: the robot's "Give it the battery" and the console's "Use the key card" become "Try something from your Bag". A wrong thing gets a plain answer in the thing's voice; list each one you write as a draft.
+- **Not changed:** Nok's "Give her the first-aid kit". She is hurt, and giving the kit is kindness, not a puzzle. [Proposal: the main thread asks Marc.]
+
+### Before you say it is done
+
+- Pictures at iPad sideways, upright and a phone: the poster with "Move the poster"; the vent's three steps (the button, the Bag's things, a wrong try, the right one).
+- Play it as a child: wrong items first, leaving and coming back, a reload in the middle of a pick.
+- No button anywhere names the item that opens a clear secret. Check every KIS, Tally and mission-ship thing in code, not only these.
+- `story_sample_test.js` changed for the new buttons; also run `moved_box_test.js`, `station_playthrough_test.js`, `tally_test.js`, `tally_jobs_test.js`, `tally_guide_test.js` (give it 50 minutes), `station_online_test.js`, `parse_check.js`.
+- The game says "Sketch version 125.1". Send back: the commit, the table as built, every new line marked DRAFT, the tests run and not run.
