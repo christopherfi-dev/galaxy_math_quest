@@ -49,6 +49,16 @@
     - The far views change after TC07b, and the TP1 size wording is fixed.
     - tamber_promptbook_test PASS.
   - **Next:** Marc's D1 (the look; pick C), D2 (Ilvo's size; pick A) and D3 (all now, or sittings 1 and 2 first; pick B). Then he makes the pictures, and the main thread checks them.
+- **Marc: "I agree" (8 December, evening):** touching things A (7d.4), and the warmth job rebuilt his way as the first story sample (7d.3 A).
+  - New thread: the **story sample builder** (`session_0175gYCSr1fCL3NiWysGuWnP`, branch `claude/story-sample-2026-12-08`). Its brief is `HANDOFF_Story_Sample_2026-12-08.md`.
+  - It builds **125 for the preview only**:
+    - J4 told as a story (the Power Room close-up, the radio report, the hunt);
+    - "Call Mission Control" and Nok's Talk choices;
+    - touching things A on every Tally room (no generic look buttons; a hint before each find);
+    - "Use the wrench on it?" on the KIS station;
+    - Nok's first words matched to the power.
+  - Every new child line was written by the main thread, in the brief's §4. The builder marks its own lines as drafts.
+  - **When it reports:** merge it, run the tests, look at it at three sizes, play it as a child (the brief's §7), read every DRAFT line, check that no line or picture gives away the stuck room, check old saves mid-J4, then put it on the preview and tell Marc.
 
 **8 December: all live.** Marc updated his server to 124.21 (server 0.4.4, cards v1.5), did step 7 on the Desk, and said "I changed the setting. Push it to the live class." The class link is 124.21 (966ee2c, Pages branch fast-forwarded). **Next [Proposal]: server 0.4.5** in the next server update: the Desk log-in fix (a call with the `X-GMQ-Session` header does not use the cookie; tested locally), and the Desk clears its "not the teacher password" line after a good log-in. Until then: the Desk in a private window, or with the game's tabs closed (Marc confirmed the private window works).
 
@@ -173,6 +183,7 @@
 | **Log-in fixes builder** (new, 3 December) | `session_0175gYCVwg4dHT3VU4zSo3Hd` | Jobs 1 and 2 of `HANDOFF_Server_Login_Fixes_2026-12-03.md`: log in before the cadet choice, and the iPad held sideways. Sends back 124.2. Job 3 waits on Marc (P1). | `claude/server-login-fixes-2026-12-03` |
 | **Design review** (new, 3 December) | `session_0175gYCVYHeTNKynLcKQq6YS` | Writes two notes, builds nothing: false endings (the Xylophora sand clue and others), and a second required place for the five thin standards. `HANDOFF_Design_Review_2026-12-03.md`. | `claude/design-review-2026-12-03` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 121 to 124.1 done. Idle, waiting on Marc's answers (questions 4 to 6 above). Its notes: `proposals/GMQ_Stardust_Build_12*_v1_2026-12-02.md`. | `claude/stardust-build-2026-11-30` |
+| **Story sample builder** (new, 8 December) | `session_0175gYCSr1fCL3NiWysGuWnP` | Version 125 for the preview: the warmth job as a story, talking choices, touching things A (Marc, 8 December). Brief: `HANDOFF_Story_Sample_2026-12-08.md`. | `claude/story-sample-2026-12-08` |
 | **Tamber** (new, 8 December) | `session_0175gYCUamSeBadW9RcrESVG` | Marc's Tamber package (`design/tamber/Tamber_Handoff_2026-12-08/`, from a ChatGPT thread). First the pictures: a short review, then the Tamber prompt book in the Tally Station format, the visible-things list for 24 screens, and a check. Not building in the game yet. `HANDOFF_Tamber_2026-12-08.md`. | `claude/tamber-2026-12-08` |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`. Done: `docs/rooms/tally_visible_things.json` (302 things), the cut-outs for the six things and the vitamins, the grow-light, the bike chart and the height marks. | `claude/painted-rooms-2026-11-30` |
 | **Stardust story** | `session_0175gYCU7EyaZyKSW793cgMS` | Writes only. Checks every new line for Tally Station (the finds, Nok's answers). Its rule: the birthday hunt stays a surprise, so Nok never says trail, quest, secret or birthday. | — |
