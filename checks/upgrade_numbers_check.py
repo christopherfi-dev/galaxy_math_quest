@@ -48,7 +48,7 @@ for f in FILES:
 g = open(os.path.join(ROOT, 'prototypes/kis_station_sketch.html'), encoding='utf-8').read()
 want('the end of Operation Stardust says Level 2: HP +4 and AP +5', "Engine Core is now Level 2: HP +4 and AP +5." in g)
 want('and its drawn card says HP +4 · AP +5', 'HP +4 · AP +5</text>' in g)
-want('the game says 124.21 or later', bool(re.search(r'Sketch version 124\.(2[1-9]|[3-9]\d)', g)))
+want('the game says 124.21 or later', bool(re.search(r'Sketch version (124\.(2[1-9]|[3-9]\d)|12[5-9](\.\d+)?\b|1[3-9]\d)', g)))      # [v125] 125 and later count too
 for f in ['docs/index.html', 'docs/next/index.html']:
     p = os.path.join(ROOT, f)
     if os.path.exists(p):
