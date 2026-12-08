@@ -3,12 +3,18 @@
 // before this version (S.pv not empty when the save is first opened by it). A child who chooses their first part afterwards never sees it.
 //   1. a save with two parts chosen and no mark: the note shows in My ship; once the panel closes it is seen; it stays gone after a reload
 //   2. a save with no part chosen: no note, and none after the child chooses a part (the Lucky Draw) either
-//   3. an old save made by the class link's game (docs/index.html, 124.7) with parts chosen: the note shows, with the new lines and numbers
+//   3. an old save made by the class link's game of 124.7 (from git, 966ee2c^; the class link is 124.21 since 8 December) with parts chosen: the note shows, with the new lines and numbers
 // Run: node checks/tune_note_test.js        The last line is "RESULT: PASS" or "RESULT: FAIL".
 const { chromium } = require('playwright'); const path = require('path');
 const NOTE = "The station's engineers tuned every part for battle. Your parts' new numbers are below.";
 (async () => {
-  const GAME = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), CLASS = 'file://' + path.resolve(__dirname, '..', 'docs', 'index.html');
+  /* [8 December, the main thread] Part 3 needs a game from before 124.17. The class link was 124.7 until 8 December; it is 124.21 now and writes the
+     mark itself, so part 3 failed. The 124.7 class game is taken from git (966ee2c^, docs/index.html), without its gmq-api line, into a temp file.
+     In a clone too shallow to hold it, the class link is used, and part 3 fails, as it should: it cannot be checked. */
+  const fs = require('fs'), os = require('os'); let OLD = null;
+  try { const h = require('child_process').execSync('git show 966ee2c^:docs/index.html', { cwd: path.resolve(__dirname, '..'), maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+    OLD = path.join(os.tmpdir(), 'gmq_tune_note_124_7.html'); fs.writeFileSync(OLD, '<base href="file://' + path.resolve(__dirname, '..', 'docs') + '/">' + h.replace(/<meta[^>]*name="gmq-api"[^>]*>/i, ''));      /* its pictures load from docs/, as on the site */ } catch (e) { OLD = null; }
+  const GAME = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), CLASS = 'file://' + (OLD || path.resolve(__dirname, '..', 'docs', 'index.html'));
   const b = await chromium.launch(), bad = [], errs = [];
   const want = (label, ok, extra) => { console.log((ok ? 'ok   ' : 'FAIL ') + label + (ok || extra === undefined ? '' : ': ' + String(extra).slice(0, 300))); if (!ok) bad.push(label); };
   const ctxOf = async () => { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 } }), p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
