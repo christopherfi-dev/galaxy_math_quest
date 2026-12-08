@@ -166,6 +166,35 @@ These are samples to judge the voice, not final lines.
 - Rules: no option ever gives an answer away; every option is answered in the person's voice; nothing a child taps reaches another child.
 - It suits Tamber well: Ilvo speaks in ripples and words, Fessk as a colony ("we").
 
+### 7c-ter. Touching things (Marc, 8 December)
+
+[Source: Marc] "2023 is not the gospel. We're just trying to make it better."
+[Source: Marc] On the KIS station: "you touch something then afterwards you have to go use it as well and that isn't really user-friendly... it should pop up a button: do you want to use this now?" On Tally Station: "we touch a bed and it gives two or three options... look under the bed: nothing's there. Look behind the bed: nothing's there... It looks almost too obvious and still not very fun."
+
+**What the game does now:**
+- **KIS station:** a tap only looks. To use a thing, the child must remember to pick or type "use", then tap again.
+- **Tally Station:** a tap shows the thing and the same kind of buttons on almost everything (Look under, Look behind, Take), and most answer "nothing there". Marc chose to keep these buttons on 2 December; he has now played with them and finds them a chore.
+
+**Why both feel wrong:** they hand the child a text adventure's bookkeeping (remember the verb; search every side of every thing). On an iPad, for an 8-year-old, that is a chore, not curiosity. A row of "Look under" buttons tells the child where to look before anything makes them wonder; and "nothing there" ten times teaches them to stop looking.
+
+**[Proposal] One tap does the natural thing; the world shows where to look:**
+1. **A tap on a thing** describes it and offers **at most two buttons**, only for what makes sense for that thing now, in its own words:
+   - something you can carry: "Take it";
+   - something that a thing you carry fits: "Use the wrench on it?" (Marc's "do you want to use this now?"); when the choice of thing is itself the puzzle: "Use something from your bag..." and the child picks;
+   - something with a find hidden in or under it: one button in that thing's own verb ("Lift the pillow", "Open the drawer", "Peek behind the poster").
+   - A person: "Talk" (choices, 7c-bis). A door: tap goes through, or says why it won't.
+2. **The picture and the words hint first.** A corner of paper under the mattress; a glint behind the vent; a sock poking out; Mop bumping something in the next room. The hint makes the child wonder; the button lets them act on it; the find is still theirs (Marc's rule of 2 December: looking at the bed never looks under it for the child).
+3. **No button where nothing is hidden.** A child who types "look under the bed" anyway still gets an answer (everything seen is really there), and it is a small story, not "nothing": "Dust, and one sock with rockets on it. There's a name tag: TEO."
+4. **"Nothing there" becomes rare.** Most things answer with something about the people who used them.
+
+**How to test it:** one room on Tally Station and the KIS station's wrench and vent, done this way, on the preview. Marc plays them; then two or three children, watching whether they poke at the hints without being told.
+
+**Cost:** the KIS station's change is moderate (each thing already knows what it can be used with). Tally Station's 302 things need sorting (which have a hint and a button) and their "nothing" answers rewritten: a job for the story editor, not the builder.
+
+### 7c-quater. A story slip Marc found
+
+[Source: Marc] "She isn't shut in when you go through the vent. The door is open then." Checked: the door stays sealed until the power is back, and the pictures show it shut. But if a child gets the power back *before* finding Nok, her door stands open, and she still says "The door shut me in two days ago, when the power failed." Her first words must depend on the power. (My own draft line in 7c-bis, "the sooner I'm out of here", is only right while the power is off.)
+
 ### 7d. Decisions for Marc
 
 1. **The maths words** [Conflict]. You asked on 16 November: "Be very explicit about maths vocabulary." A box at the top of a task screen names the maths before the story does.
@@ -180,3 +209,7 @@ These are samples to judge the voice, not final lines.
    - A. The warmth job, rebuilt your way (7c-bis), with talking choices, as one sample on the preview. You play it and judge the voice before we change everything else. Then the rest of Tally Station. My pick: the class plays Tally Station now, and one finished sample shows whether the voice is right.
    - B. Tamber first.
    - C. Every world's first lines first.
+4. **Touching things** (7c-ter).
+   - A. One tap does the natural thing; at most two buttons, only where the thing invites it; "Use the wrench on it?" when you carry what fits; hints in the picture and the words. My pick.
+   - B. Keep the buttons as they are (your choice of 2 December).
+   - C. No buttons: a tap only describes; looking under or using only by typing.
