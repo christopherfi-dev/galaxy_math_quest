@@ -170,7 +170,7 @@
 8. **Galaxy Metrica and Zephyron:** `proposals/GMQ_Metrica_Measurement_Worlds_v1_2026-12-01.md` §7. Lengthar is kept and renamed Brindaro.
 9. **Brindaro's story** (3 December: add ChatGPT's option to choice 1c, the plank cutter's measuring rod snapped in the storm, in place of "the numbers shaken off every ruler"): `proposals/GMQ_Lengthar_Story_v3_2026-12-01.md` §8, choices 1b to 8. These are names, the festival, the order, the boxes and the 10 screens. Choice 1 is done: renamed Brindaro on 1 December.
 10. **Any sentence and the shared world:** `proposals/GMQ_Interaction_And_Shared_World_v1_2026-12-01.md` §6, choices 2 to 6. These cover the AI narrator on his server, classmates seen in the world, notes left behind, and moving the class to the server.
-11. **"Go" on painted Chronosia** and the next prompt books. Which world is painted next (an order of work only; children choose any world).
+11. ~~**"Go" on painted Chronosia**~~ **Go given (8 December): the painted Chronosia builder.** Still open from its book: the ford (decision 3) and the old map as the big map (decision 5). And the next prompt books. Which world is painted next (an order of work only; children choose any world).
 
 **Older, still open (search `INFO_FROM_MARC.md` before asking):**
 12. **J9's Chief line** ("one food group at a time…"): keep or drop. My pick: keep.
@@ -192,6 +192,7 @@
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 121 to 124.1 done. Idle, waiting on Marc's answers (questions 4 to 6 above). Its notes: `proposals/GMQ_Stardust_Build_12*_v1_2026-12-02.md`. | `claude/stardust-build-2026-11-30` |
 | **Story sample builder** (new, 8 December) | `session_0175gYCSr1fCL3NiWysGuWnP` | Version 125 for the preview: the warmth job as a story, talking choices, touching things A (Marc, 8 December). Brief: `HANDOFF_Story_Sample_2026-12-08.md`. | `claude/story-sample-2026-12-08` |
 | **Tamber** (new, 8 December) | `session_0175gYCUamSeBadW9RcrESVG` | Marc's Tamber package (`design/tamber/Tamber_Handoff_2026-12-08/`, from a ChatGPT thread). First the pictures: a short review, then the Tamber prompt book in the Tally Station format, the visible-things list for 24 screens, and a check. Not building in the game yet. `HANDOFF_Tamber_2026-12-08.md`. | `claude/tamber-2026-12-08` |
+| **Painted Chronosia builder** (new, 8 December) | `session_0175gYCWDcmU4w7kPv1dMHtc` | Marc: "Go" (8 December). All of Chronosia painted and walkable, then in the game in place of the map of squares, as 126 for the preview. Step 1: the test page and the visible-things list, no game change; reviewed before step 2. Brief: `HANDOFF_Chronosia_Painted_2026-12-08.md`. | `claude/chronosia-painted-2026-12-08` |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*`. Done: `docs/rooms/tally_visible_things.json` (302 things), the cut-outs for the six things and the vitamins, the grow-light, the bike chart and the height marks. | `claude/painted-rooms-2026-11-30` |
 | **Stardust story** | `session_0175gYCU7EyaZyKSW793cgMS` | Writes only. Checks every new line for Tally Station (the finds, Nok's answers). Its rule: the birthday hunt stays a surprise, so Nok never says trail, quest, secret or birthday. | — |
 | **Standards and tracker** | `session_0175gYCTrzUYZKtPjotMiHhF` | Tracker at 123.2. Tell it when 124.1 is live. | — |
