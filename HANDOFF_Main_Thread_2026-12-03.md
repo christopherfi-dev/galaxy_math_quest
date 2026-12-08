@@ -31,6 +31,16 @@
 | **Work branch** (`claude/charming-darwin-bm6rjs`) | **124.21**, server 0.4.4, cards v1.5 | Zip at 09321b4, sha256 295f3c17...baeda24 (the one on Marc's server). Earlier, 124.20 with cards v1.4: | Everything for the one update: balance, four part levels (124.16), turn cards and new part lines (124.17), seeing each other in space and in places with the battle from space (124.18), the music (124.19), the crowd fix. Zip at 8b38d0d, sha256 c87f0531...e16c9. 72 of 74 checks pass (`server_zip_test` only at its class-link step). |
 
 **8 December, later:** the try-out link `try.html` is live (Marc chose C; he keeps the Teacher menu on it). **Tamber:** Marc's package checked (viable, with changes to fit his rules) and given to a new Tamber thread (`session_0175gYCUamSeBadW9RcrESVG`) for the review and the prompt book first. **Asked Marc:** Tamber for Grade 4, or brought to Grade 3? When the review comes: check it against `CLAUDE.md`, recompute any new number, pass his decisions on (at most three).
+**8 December, evening:**
+- **The storytelling report is complete and sent to Marc** (`proposals/GMQ_Storytelling_Audit_v1_2026-12-08.md`). Section 6 holds the research on other games. Its four decisions are in 7d: maths words, who writes, where to start, touching things.
+- **The Tamber thread delivered the prompt book** (96667d6 on `claude/tamber-2026-12-08`: 44 pictures, the visible-things list, the check; PASS here).
+  - The main thread read it. The prop sheets are more detailed than the Tally Station book, and nothing asks Gemini to paint words or numbers.
+  - Sent back four fixes:
+    1. the 3-and-4 help pair (still in the review), and the example wording, which is pending Marc;
+    2. 542 of the 1,180 look answers say "nothing" (one line is used 158 times): an `invites` field, rewrites, and wrong generic fills to fix; every line marked as a draft;
+    3. the far lantern seen from TC02 stays dark after TC07b;
+    4. Ilvo's size wording.
+  - Not merged yet. When the fixed commit comes, check it, then put D1 to D3 to Marc.
 
 **8 December: all live.** Marc updated his server to 124.21 (server 0.4.4, cards v1.5), did step 7 on the Desk, and said "I changed the setting. Push it to the live class." The class link is 124.21 (966ee2c, Pages branch fast-forwarded). **Next [Proposal]: server 0.4.5** in the next server update: the Desk log-in fix (a call with the `X-GMQ-Session` header does not use the cookie; tested locally), and the Desk clears its "not the teacher password" line after a good log-in. Until then: the Desk in a private window, or with the game's tabs closed (Marc confirmed the private window works).
 
