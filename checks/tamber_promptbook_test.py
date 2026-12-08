@@ -95,6 +95,8 @@ for c, h, b, a in boxes:
 # ---- 4. the visible-things list ------------------------------------------------------------------------------------------
 want = [f'TS{i:02d}' for i in range(1, 13)] + [f'TC{i:02d}' for i in range(1, 13)]
 if sorted(V['screens']) != sorted(want): bad(f'visible list screens: {sorted(V["screens"])}')
+MATHS = re.compile(r'\b(measur\w*|fractions?|multiples?|multipl\w*|quarters?|area|equals?|total|sum|subtract\w*|divid\w*|plus|minus|metres?|lcm|common multiples?)\b', re.I)
+ORDERS = re.compile(r"^(Type|Tap|Pull|Push|Turn|Go|Climb|Try|Take|Put|Use|Look|Find|Help|Hum|Press|Lift|Walk|Come|Bring|Give|Choose|Pick|Fit|Fill|Set|Count|Match|Remember)\b")
 n = 0
 for sc, s in V['screens'].items():
     if sc not in BOX: bad(f'{sc}: a screen with no box'); continue
@@ -117,6 +119,15 @@ for sc, s in V['screens'].items():
         if t['carry'] != 'gap':
             for w in ('Under it', 'under it:', 'Underneath:'):
                 if w in t['at']: bad(f'{sc}/{t["id"]}: "look at" tells what is under it')
+        # the lines a child reads: drafts in the drafts' voice; no builder notes, numbers, maths words or orders
+        if t.get('draft') != 'story editor': bad(f'{sc}/{t["id"]}: not marked as a draft for the story editor')
+        lines = [t['at'], t['under'], t['behind'], t['in']] + list(t.get('states', {}).values())
+        for line in lines:
+            if '(the game' in line or 'game draws' in line: bad(f'{sc}/{t["id"]}: a builder note in a child\'s line: {line[:60]}')
+            if re.search(r'\d', line): bad(f'{sc}/{t["id"]}: a digit in a child\'s line: {line[:60]}')
+            if MATHS.search(line): bad(f'{sc}/{t["id"]}: names the maths: {line[:60]}')
+            for sent in re.split(r'(?<=[.!?:])\s+', line):
+                if ORDERS.match(sent): bad(f'{sc}/{t["id"]}: an order or a job ask: {sent[:60]}')
     for k in s.get('states', []):
         if k not in BOX: bad(f'{sc}: state {k} has no box')
 if n < 240: bad(f'only {n} visible things')
@@ -134,6 +145,10 @@ for c, h, b, a in boxes:
             bad(f'{c}: asks for "{m.group(0)}" in: {clause.strip()[:110]}')
     digits = re.sub(r'16:9|\d+%', '', body)
     if re.search(r'\d', digits): bad(f'{c}: a digit in the box: {re.findall(r".{20}\d.{10}", digits)[:2]}')
+
+for c, h, b, a in boxes:
+    cap = a.split('\n\n')[0]
+    if MATHS.search(cap): bad(f'{c}: the caption under the box names the maths: {MATHS.search(cap).group(0)}')
 
 # ---- 6. the ways out ----------------------------------------------------------------------------------------------------------
 def mapcode(x): return ('TS' if x[0] == 'T' else 'TC') + x[1:]
