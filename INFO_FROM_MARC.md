@@ -1984,3 +1984,13 @@ These are Marc's words, tidied. They are not on the form above.
 - **Checked first:** on 125, a tap on the KIS poster gives "A poster of five galaxies. One corner sticks out from the wall." and no button; "straighten the poster" answers "Start with a doing word: look, take, open, push or use." The pick A that Marc agreed to had "Use the wrench on it?" in it; that part was the main thread's mistake.
 - **Done:** sent to the story sample builder as version 125.1 (`HANDOFF_Story_Sample_2026-12-08.md`, section 9, with a table for every KIS thing, Nok's locker and the mission ship's robot and console). It goes on the preview when checked.
 - **Asked:** Nok's "Give her the first-aid kit" is left as it is (kindness, not a puzzle) unless Marc says otherwise.
+
+### 8 December, late — Tamber stays Grade 4; help after a miss
+
+- **Marc's words:** "Tamber can be for high achieving students or at that border between grade 3 and grade 4. It's fine. Because at least common multiple is also similar to Skip counting but it's just one extra step of recognizing where they are the same. And yes 'Tamber for Grade 4 or Grade 3, and examples first or help after a miss.' for the help after a miss"
+- **Decided:**
+  1. **Tamber is for the Grade 3 to 4 border and high achievers.** The package's Grade 4 numbers stay (common multiples, adding fractions).
+  2. **Help after a miss (choice A of 8 December).** The first try is the child's own. After a miss, the game says what the child's answer did. After a second miss, or when the child asks ("Show me"), the example is done together, about a different quantity on smaller numbers. Then the child goes back to the job. A new tool gets a short show-how in the story, without the answer.
+- **Done (the main thread):** `CLAUDE.md`'s checklist line now says help comes after a miss (it said "an example first, done together"). `HANDOFF_Tamber_2026-12-08.md` points 1 and 2 are marked decided. The Tamber thread is told. The main thread handoff §4 notes how this changes questions 5 and 6.
+- **Asked Marc [Proposal]:** Tally Station's 13 examples come first now (version 122). When to move them to after a miss? The main thread's pick: the warmth job now, in 125.1, so the sample shows his whole way; the other 12 after he has played it.
+- **Still open:** Tamber D1 to D3 (the look, Ilvo's size, all pictures now or the first part first), maths words (7d.1), who writes (7d.2), Nok's "Give her the first-aid kit".

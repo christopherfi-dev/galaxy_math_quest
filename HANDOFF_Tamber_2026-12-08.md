@@ -6,7 +6,7 @@
 
 ## 0. Read first, in this order
 
-1. `CLAUDE.md` (the standing rules). Every rule applies to you. Above all: "the picture shows the task", "the maths is inside the story", "everything the child can see, or read about, is really there", "an example first, done together", and the two checklists.
+1. `CLAUDE.md` (the standing rules). Every rule applies to you. Above all: "the picture shows the task", "the maths is inside the story", "everything the child can see, or read about, is really there", "help after a miss, then the example done together", and the two checklists.
 2. This file.
 3. The end of `INFO_FROM_MARC.md` (8 December): Marc's words about Tamber.
 4. **The Tamber package** (Marc's, made with a ChatGPT/Codex thread): `design/tamber/Tamber_Handoff_2026-12-08/`. Read `START_HERE.md`, the five files in `design/`, `visuals/ART_INDEX.md`, the two JSON files in `data/`, and look at the five pictures in `visuals/`. Open the drafts in `sources/` only as you need them (the `.txt` copies are searchable). Its `CLAUDE_CODE_PROMPT.md` was written without knowing this repository: where it differs from this file or `CLAUDE.md`, this file and `CLAUDE.md` win.
@@ -34,8 +34,8 @@
 
 ## 3. Where the package differs from Marc's rules (adapt these; say how in your review)
 
-1. **Grade 4.** The package is written for Grade 4. Marc's class is Grade 3. Several puzzles are Grade 3 already (elapsed time, area, mass); adding fractions and common multiples are Grade 4 ideas. **The main thread is asking Marc.** The pictures do not depend on the answer: start them now.
-2. **An example first, done together.** In the package, the bridge's teaching wall (3 and 4) comes only after two misses. `CLAUDE.md` wants an example about a different quantity done together before every real job: the game shows the first step, does the next with the child, the child finishes it. Plan where each example lives in the world (for the bridge, the tipping bowl's small model is a natural place) and what it needs in the pictures.
+1. **Grade 4: decided, keep it.** [Source: Marc, 8 December, late: "Tamber can be for high achieving students or at that border between grade 3 and grade 4. It's fine. Because at least common multiple is also similar to Skip counting but it's just one extra step of recognizing where they are the same."] The numbers stay as the package has them.
+2. **Help after a miss: decided.** [Source: Marc, 8 December, late, choice A: "for the help after a miss".] The package's way stands: the first try is the child's own; after a miss, say what the answer did; after a second miss, or on "Show me", the example done together, about a different quantity on smaller numbers (the bridge's teaching wall, with arms 4 and 6, not 3 and 4); then back to the job. Each puzzle still needs a place in the world for its example (for the bridge, the tipping bowl's small model) and what it needs in the pictures. `CLAUDE.md` now says this.
 3. **The picture shows the task.** Each puzzle fills the picture area as a close-up drawn by the game (the channel and its rack, the two arms and their tracks, the shutter's beat lights, the lift's bin, needle and stones, the map frame). No number or word is ever painted. The prompt book asks Gemini for the room and the props; the game draws the readings.
 4. **Everything visible is really there.** Every thing drawn in a picture, and every thing a description names, answers look at, look under, look behind and look in. Plan that list before the pictures: a `tamber_visible_things` list like the station's, kept in `design/tamber/`.
 5. **Take, use and leave.** The child takes things: the spare lantern, the channel pieces, the stones, the insert, a runner tag. Each one needs a cut-out (and a "placed" look where it goes into the scene).
