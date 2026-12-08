@@ -15,7 +15,7 @@
 - **Marc decides. The other threads build. You conduct.**
   - Brief the threads, review what they send, and carry decisions both ways.
   - Put tested work into the one game file, `prototypes/kis_station_sketch.html`.
-  - Copy it to the preview (`docs/next/index.html`), and to the class link (`docs/index.html`) only on Marc's word.
+  - Copy it to the preview (`docs/next/index.html`), and to the class link (`docs/index.html`) only on Marc's word. **The try-out link (`docs/try.html`) moves with the class link:** the same file without the `gmq-api` line (`grep -v '^<meta name="gmq-api"' docs/index.html > docs/try.html`), then `checks/try_link_test.js`.
 - **Review means:** merge it, run its checks, look at it as pictures at three sizes, and play it as a child (wrong answers, leaving, reloading).
 - **Never decide for Marc.** Lay out options with your pick, marked [Proposal].
 - **Keep your own context small.** Search big files; don't read them whole. Run long tests in the background.
@@ -25,6 +25,7 @@
 | What | Version | Notes |
 |---|---|---|
 | **Class link** (`docs/index.html`) | **124.21**, with the `gmq-api` meta | 8 December (966ee2c) on Marc's "I changed the setting. Push it to the live class." The game file plus line 3 (the meta), a one-line diff. Before it: 124.7 from 3 December. |
+| **Try-out link** (`docs/try.html`) | **124.21**, no meta | 8 December on Marc's "do C": for people outside a class, no log-in, saved on that iPad. The class version without the `gmq-api` line; it moves with the class link. |
 | **Preview** (`docs/next/index.html`) | **124.21** | 7 December: 124.20 on Marc's "Yes. Push it.", then 124.21 (with +5) together with the steps for 124.21. Pages branch `claude/trusting-edison-vl78nc`. |
 | **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Marc ran the steps for 124.21 from his Mac (7 December). Checked 8 December without printing the address: health ok, 0.4.4, card list 120, https, config, data writable; its `api/cards.json` = `docs/battle/cards.json` byte for byte; `/gmq-test/` says Sketch version 124.21. Backups on his server: `before-124-21`. Marc: "I changed the setting" (step 7 on the Desk; which one he did not say, and only a logged-in cadet can read it, so not checked). |
 | **Work branch** (`claude/charming-darwin-bm6rjs`) | **124.21**, server 0.4.4, cards v1.5 | Zip at 09321b4, sha256 295f3c17...baeda24 (the one on Marc's server). Earlier, 124.20 with cards v1.4: | Everything for the one update: balance, four part levels (124.16), turn cards and new part lines (124.17), seeing each other in space and in places with the battle from space (124.18), the music (124.19), the crowd fix. Zip at 8b38d0d, sha256 c87f0531...e16c9. 72 of 74 checks pass (`server_zip_test` only at its class-link step). |
@@ -80,7 +81,7 @@
    - the end of `INFO_FROM_MARC.md`;
    - §2 of this file.
 5. Push both branches: `git push origin HEAD:claude/trusting-edison-vl78nc` (GitHub Pages serves `docs/` from it), then your own branch. Merge `origin/claude/trusting-edison-vl78nc` first; other threads push there too.
-6. **Class link only on Marc's word** for that version. Run the wider set, copy to `docs/index.html`, push, then curl the live page until it shows the new "Sketch version".
+6. **Class link only on Marc's word** for that version. Run the wider set, copy to `docs/index.html` (with the `gmq-api` line), and the same file without that line to `docs/try.html`; run `checks/try_link_test.js`; push, then curl both live pages until they show the new "Sketch version".
 7. **A new server zip** only when Marc asks: `sh engines/gmq-world/build_test_folder.sh` (it takes `docs/index.html` by default). Give him the commit and sha256. Update `proposals/GMQ_Class_Battles_Guide_2026-12-01.md` §1, and the steps in `docs/teacher/server-update.html`, `.txt` and `Server_Update_Steps_*.md`.
 
 ## 4. Questions waiting on Marc (ask in one short list, each with a pick; never during class)
