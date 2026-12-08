@@ -178,3 +178,48 @@ Marked "to be rewritten by the story editor": the "What should I do?" (after the
   - `station_playthrough_test.js`: the sign now names the locker without "type".
 - Which ran and passed: see the message to the main thread and `checks/RUN_ALL.md`.
 - **Not run:** an iPad, WebKit; the full set of every check.
+
+---
+
+## 10. Version 125.1: Marc's correction (8 December, late)
+
+[Source: Marc] "if they know there's a secret there and you just tell them which one to use that's kind of stupid." The brief is section 9 of `HANDOFF_Story_Sample_2026-12-08.md`.
+
+### The table as built
+
+| Thing | 125 | 125.1 |
+|---|---|---|
+| vent | "Use the wrench on it?" | "Try something from your Bag" (only when the Bag holds something), then each carried thing and "Never mind" |
+| repair robot | "Use the wrench on it?" | the same |
+| locked drawer (card slot) | "Use the key card on it?" | the same |
+| fuse box | "Use the fuse on it?" | the same |
+| launch console (thin slot) | "Use the star chart on it?" | the same; a wrong thing gets a **DRAFT** line: "You try the {thing} in the thin slot. It doesn't fit." (The console's own "use" would launch the ship with any item but the chart, so the picker answers itself. Typing is unchanged.) |
+| grate, old drone | "Use something from your Bag..." | "Try something from your Bag" |
+| poster | none | "Move the poster", until moved |
+| loose crate | none | "Push the crate", until pushed |
+| ship | none | "Open the hatch", until the wrench is found |
+| floor plate (once the fuse is in) | none | "Lift the plate", until lifted |
+| ammo box | none | "Open the box", until opened |
+| old chest | none | "Open the chest", until opened |
+| chair on wheels | none | "Roll the chair", until rolled |
+| bolt | none | "Take the bolt" |
+| locker, gap, the ten task things | | unchanged |
+| **Tally:** Nok's locker | "Use the key card" | "Try something from your Bag" (while it is locked and the Bag holds something). **DRAFT:** "You look in your Bag. What will you try in the thin slot?" Wrong thing, **DRAFT:** "You try {the thing} in the thin slot. It doesn't fit. The gold padlock stays shut." |
+| **Tally:** Nok's "Give her the first-aid kit" | | unchanged, as asked |
+
+- **Wrong things** answer in the thing's own words, as before: "That does not work on the vent.", "That does not fix the robot.", "That does not fit the slot.", "That does not fit.", "That does not reach the card.", "That does not help."
+- **The vent:** "The screws are tight. A wrench would turn them." became "The screws are tight. Your fingers can't turn them." With no tool in the Bag it still says "The screws are tight. You need a tool."
+- **Typed:** "straighten", "tilt", "roll", "shift", "nudge" and "drag" now mean push on the KIS station. On Tally Station the first five were added to push; "drag" was already pull there.
+
+### Lines that still name, or point to, a clear secret's item (listed, not changed)
+
+- Locked drawer: "It is locked. It needs a card." / "It needs a card." (open or use with nothing).
+- Fuse box: "One fuse is burnt. You need a new one." / "It needs a new fuse." (the look already says a fuse is burnt).
+- Old drone: "The rotor is stuck. It needs oil." (use with nothing). "The wrench slips. The rust is too thick. Try oil." after the wrench: help after a miss; kept, as the brief says.
+- Repair robot: "It is broken. It needs a tool." (a kind of thing, not the item).
+- The items' own words: the wrench "Good for screws and loose arms."; the oil can, when found: "Good for rusty things."
+- Tally, Nok's locker: "a thin slot, just the size of a card".
+
+### Not done, and why: the mission ship's robot and console
+
+"Give it the battery" and "Use the key card" live only inside the GMQ ROOMS piece. That piece is the painted rooms thread's test page (`docs/rooms/index.html`), copied into the game byte for byte (`tally_rooms_sync.py` checks it). In the game, every tap in those rooms goes to the game's own code (`HOST.spot` → `tSpot`, `HOST.thing` → `tThing`), so a child never sees those two buttons. Changing them belongs to the painted rooms thread, in `docs/rooms/index.html`, then a sync.

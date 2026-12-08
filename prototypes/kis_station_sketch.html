@@ -497,7 +497,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 125</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 125.1</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -687,7 +687,7 @@ const ITEMS = { sruler: 'ship\'s ruler', tape: 'measuring tape', wrench: 'wrench
 const ITEM_WORDS = { printstone: ['print', 'fossil', 'flat'], sruler: ['ruler'], tape: ['tape', 'measuring'], wrench: ['wrench', 'spanner', 'tool'], magnet: ['magnet'], keycard: ['keycard', 'key', 'card'], chart: ['chart'], badge: ['badge'], oil: ['oil', 'can', 'oilcan'], fuse: ['fuse'], burst: ['flavorburst', 'fruit', 'burst'], stone: ['stone', 'glow', 'light'], ckey: ['key', 'crystal'], clkey: ['key', 'clockmaker', 'brass'], wstone: ['warm', 'stone', 'pebble'], cnote: ['note', 'letter', 'bottle'], blantern: ['lantern', 'broken', 'tag'], lantern: ['lantern', 'lamp'], sand: ['sand', 'sack'], spring: ['spring', 'coil'] };
 const VERBS = {
   look: ['look', 'l', 'examine', 'x', 'read', 'see', 'check', 'inspect', 'search', 'watch'],
-  take: ['take', 'get', 'grab', 'pick', 'lift', 'eat', 'bite', 'taste'], open: ['open', 'unlock'], push: ['push', 'pull', 'move', 'shove', 'slide'],
+  take: ['take', 'get', 'grab', 'pick', 'lift', 'eat', 'bite', 'taste'], open: ['open', 'unlock'], push: ['push', 'pull', 'move', 'shove', 'slide', 'straighten', 'tilt', 'roll', 'shift', 'nudge', 'drag'],      /* [v125.1] Marc: the natural verbs */
   use: ['use', 'put', 'fix', 'mend', 'press', 'turn', 'start', 'wake', 'play', 'launch'], go: ['go', 'walk', 'run', 'enter', 'crawl', 'climb'],
   talk: ['talk', 'say', 'hello', 'hi', 'ask', 'train', 'practise', 'practice', 'quiz'], bag: ['bag', 'inventory', 'i'], help: ['help'], name: ['name', 'call'],
   dig: ['dig'], hint: ['hint', 'stuck', 'clue', 'lost'], silly: ['jump', 'dance', 'spin', 'sing', 'wave', 'sleep', 'sit'], close: ['close', 'shut']
@@ -1433,7 +1433,7 @@ const DO = {
   gap: { look: 'A dark gap in the wall. You could crawl in.', go: () => { if (!S.poster) { walkTo((x, y) => x === 15 && y === 14); return 'You crawl one step into the gap. It is pitch dark. You cannot see a thing, so you go no further.'; } walkTo((x, y) => x === 15 && y === 16); return 'You crawl in. The lights are on in here. They hum.'; }, use: () => DO.gap.go() },
   sign: { look: () => S.locker ? 'The sign says: LOCKER CODE. COUNT THE STACKED CRATES. You did that.' : 'The sign says: LOCKER CODE. COUNT THE STACKED CRATES. An arrow points to a grey locker in the east corner.', take: 'It is fixed to the wall.' },
   vent: { look: () => S.vent ? 'The vent is open. It is empty now.' : 'A vent in the wall. Four screws hold it shut. Something shines inside.',
-    open: () => S.vent ? 'It is open.' : has('wrench') ? 'The screws are tight. A wrench would turn them.' : 'The screws are tight. You need a tool.',
+    open: () => S.vent ? 'It is open.' : has('wrench') ? 'The screws are tight. Your fingers can\'t turn them.' : 'The screws are tight. You need a tool.',
     use: it => { if (S.vent) return 'It is open.'; if (!it) return DO.vent.open(); if (it !== 'wrench') return 'That does not work on the vent.'; S.vent = true; save(); secret('vent', 'You turn the screws. A lost star chip falls out!'); card(); } },
   locker: { look: () => S.locker ? 'The locker is open and empty.' : 'A grey locker with a number lock.',
     open: () => { if (S.locker) return 'It is open.'; startLocker(); return 'The lock waits for a code.'; }, use: () => DO.locker.open() },
@@ -1499,20 +1499,23 @@ const DO = {
 /* [v125] "USE THE ... ON IT?" ON THE KIS STATION (Marc, 8 December: "you touch something then afterwards you have to go use it as well and that isn't
    really user-friendly... a button: do you want to use this now?"). A tap still looks; then at most two buttons: the item that works there, when the child
    carries it, and the thing's own verb where it does something itself. Where choosing the item is the puzzle (the grate, the old drone), no item is named:
-   "Use something from your Bag..." lets the child choose. Typing works exactly as before. */
-const SUSE = { vent: ['wrench', () => !S.vent], robot: ['wrench', () => !S.bot], drawer: ['keycard', () => !S.drawer], fusebox: ['fuse', () => !S.fuse], console: ['chart', () => !S.course] };      /* thing: the item that works on it */
-const SPICK = { grate: () => !S.grate, junk: () => !S.junk };      /* the item is the puzzle here: the child picks from the Bag */
+   "Try something from your Bag" lets the child choose (125.1). Typing works exactly as before. */
+/* [v125.1] Marc, 8 December, late: "they try the wrench or they try the card or they try the magnet. And then they have that feeling of success when they actually
+   figure out which thing they found works for this secret... if they know there's a secret there and you just tell them which one to use that's kind of stupid."
+   A clear secret (something is there, and locked, stuck or broken): never name the item. "Try something from your Bag" lists every carried thing. */
+const SPICK = { vent: () => !S.vent, robot: () => !S.bot, drawer: () => !S.drawer, fusebox: () => !S.fuse, console: () => !S.course, grate: () => !S.grate, junk: () => !S.junk };
 const SVERB = { locker: ['Try the lock', () => !S.locker, 'open locker'], gap: ['Crawl in', () => true, 'use gap'],      /* the thing's own verb */
+  poster: ['Move the poster', () => !S.poster, 'push poster'], crate: ['Push the crate', () => !S.crate, 'push crate'], ship: ['Open the hatch', () => !S.secrets.includes('wrench'), 'open ship'],      /* [v125.1] not clearly a secret, but the words invite a touch: the thing's own verb (Marc: "maybe you should be like move the picture") */
+  plate: ['Lift the plate', () => !S.plate, 'lift plate'], ammo: ['Open the box', () => !S.ammo, 'open ammo'], chest: ['Open the chest', () => !S.chest, 'open chest'], chair: ['Roll the chair', () => !S.chair, 'push chair'], bolt: ['Take the bolt', () => !S.bolt, 'take bolt'],
   table: ['Find the key part', () => !S.done.hop, null], gauge: ['Make the fuel plan', () => !S.done.fuel, null], wall9: ['Try the targets', () => !S.done.target, null],
   scanner: ['Study the aliens', () => !S.done.species, null], easel: ['Paint your star map', () => !S.done.starmap, null], grid: ['Fill the grid', () => !S.done.grid, null],
   mat: ['Place the tokens', () => !S.done.calib, null], rack: ['Load the racks', () => !S.done.racks, null], bench: ['Build with the blocks', () => !S.done.alloc, null], cells: ['Fix the cells', () => !S.done.blocks, null] };      /* [v125, the main thread's labels] the ten task things: the button starts the task (Marc: "you touch something then afterwards you have to go use it") */
-function sOffer(thing) { if (S.mode !== 'station' || widget || S.ended) return sBtnsHide(); const B = [], w = OBJ[thing] && OBJ[thing].words[0];
-  const u = SUSE[thing]; if (u && u[1]() && has(u[0])) B.push([`Use the ${ITEMS[u[0]]} on it?`, () => act(`use ${sItemWord(u[0])} on ${w}`)]);
-  if (SPICK[thing] && SPICK[thing]() && S.inv.length) B.push(['Use something from your Bag...', () => sPick(thing)]);
-  const v = SVERB[thing]; if (v && v[1]()) B.push([v[0], () => act(v[2] || `use ${w}`)]);
+function sOffer(thing) { if (S.mode !== 'station' || widget || S.ended) return sBtnsHide(); const B = [];
+  if (SPICK[thing] && SPICK[thing]() && S.inv.length) B.push(['Try something from your Bag', () => sPick(thing)]);
+  const v = SVERB[thing]; if (v && v[1]()) B.push([v[0], () => act(v[2] || `use ${OBJ[thing].words[0]}`)]);
   if (B.length) sBtns(B.slice(0, 2)); }
 const sItemWord = i => (ITEM_WORDS[i] || [i]).find(x => !S.inv.some(j => j !== i && (ITEM_WORDS[j] || []).indexOf(x) >= 0)) || (ITEM_WORDS[i] || [i])[0];      /* a word only this carried thing answers to ("key" is three keys) */
-function sPick(thing) { const w = OBJ[thing].words[0]; sBtns(S.inv.map(i => [ITEMS[i][0].toUpperCase() + ITEMS[i].slice(1), () => act(`use ${sItemWord(i)} on ${w}`)]).concat([['Never mind', () => {}, 1]])); }      /* DRAFT label: main thread to check ("Never mind") */
+function sPick(thing) { const w = OBJ[thing].words[0]; sBtns(S.inv.map(i => [ITEMS[i][0].toUpperCase() + ITEMS[i].slice(1), () => thing === 'console' && i !== 'chart' ? say(`You try the ${ITEMS[i]} in the thin slot. It doesn't fit.`) /* DRAFT line: main thread to check (the console's own "use" would launch the ship) */ : act(`use ${sItemWord(i)} on ${w}`)]).concat([['Never mind', () => {}, 1]])); }      /* DRAFT label: main thread to check ("Never mind") */
 function sBtns(B) { const el = $('sbtns'); if (!el) return; const my = sBtns.n = (sBtns.n || 0) + 1;      /* a row on the desk, beside the typing box: typing works as before while it shows */
   const show = () => { if (sBtns.n !== my || S.mode !== 'station') return; el.innerHTML = B.map((b, i) => `<button class="btn${b[2] ? ' quiet' : ''}" type="button" data-sb="${i}">${esc(b[0])}</button>`).join(''); el.hidden = false;
     el.querySelectorAll('[data-sb]').forEach(e => e.onclick = () => { const f = B[+e.dataset.sb]; sBtnsHide(); if (f) f[1](); }); try { fit(); } catch (e) {} };
@@ -9280,7 +9283,7 @@ function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.s
     case 'underBunk': if (!t.found.tin) B.push(['Lift the loose panel', () => { tFind('tin'); tSay('Under the bunk, a loose panel. Behind it: the crew\'s hidden snack tin! Crumbs, and a sticky note: "Teo\'s card is in the hangar. Don\'t tell him."'); }, 1]); else return out('The loose panel. Only crumbs behind it now.'), true; break;
     case 'ceiling': if (t.found.stars || tStarsShow()) { tFind('stars'); return out('Glow-in-the-dark stars on the ceiling! The crew\'s four names are written in stars: RAVI, ADA, TEO, NOK. And a line of stars makes an arrow, pointing down at Ravi\'s bunk.'), true; } break;
     case 'ravisBunk': if (t.found.stars && !t.taken.mapA) B.push(['Look under the mattress', () => { tGive('mapA'); tSay('Under the mattress: half a star map. On the back: "The other half is where we eat."'); }, 1]); break;
-    case 'chiefLocker': if (tHas('keycard') && !t.gave.locker) B.push(['Use the key card', () => { t.gave.locker = true; tGive('stick'); save(); tSay('Click. The locker opens. Inside: a walking stick. You take it.'); }, 1]); break;
+    case 'chiefLocker': if (!t.gave.locker && (t.pocket || []).length) B.push(['Try something from your Bag', tLockerPick, 1]); break;      /* [v125.1] a clear secret: the child chooses (Marc, 8 December, late) */
     case 'bike': B.push(['Pedal the bike', tFilm, 1]); break;
     case 'cardTable': break;
     case 'tallyWall': if (!t.power) return out('A wall of pipes and panels. Something is scratched on it, but it is too dim to make out.'), true; tFind('tally'); return out('Chalk tally marks on the wall, in fives. Somebody counted the days since the supply ship last came. It was a long time ago.'), true;
@@ -9298,6 +9301,9 @@ function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.s
   }
   const w = tWords(id) || tVisSaysOf(id); if (!w && !B.length) return false;
   const C = B.concat(tChoicesOk(id) ? tChoices(id, B) : []); out((w || `${tThe(id)[0].toUpperCase() + tThe(id).slice(1)}. Nothing more to see there now.`) + tPlacedWords(id) + tHint(id, C), C); return true; }
+function tLockerPick() { const t = TS(); tSay('You look in your Bag. What will you try in the thin slot?' /* DRAFT line: main thread to check */, t.pocket.map(k => [tPName(k)[0].toUpperCase() + tPName(k).slice(1), () => {
+    if (k === 'keycard') { t.gave.locker = true; tGive('stick'); save(); return tSay('Click. The locker opens. Inside: a walking stick. You take it.'); }
+    tSay(`You try ${tPName(k)} in the thin slot. It doesn't fit. The gold padlock stays shut.` /* DRAFT line: main thread to check */); }, 0]).concat([['Never mind', () => {}, 0]])); }
 function tExitOf(id) { const R = TALLY.api && TALLY.api.ROOMS[TS().room]; const sp = R && R.spots.find(s => s.id === id); return sp && sp.exit ? sp.exit : (id === 'cargo' ? { to: TSEALED[TS().room] } : null); }
 const tStarsShow = () => TS().room === 'living' && TS().charged && !TS().lit;
 
@@ -9538,7 +9544,7 @@ const THOLD = { fridge: 'in', lockers: 'in', chiefLocker: 'in', cupboard: 'in', 
 /* the verbs a child types, and the one each means */
 const TV = { take: ['take', 'get', 'grab', 'pick', 'collect', 'steal', 'carry'], drop: ['drop', 'dump', 'leave'], put: ['put', 'place', 'set', 'store', 'hide', 'stick'], give: ['give', 'hand', 'offer'],
   eat: ['eat', 'bite', 'taste', 'lick', 'munch', 'chew'], drink: ['drink', 'sip', 'gulp'], wear: ['wear', 'dress'], sit: ['sit', 'perch'], lie: ['lie', 'lay', 'sleep', 'nap', 'rest'],
-  open: ['open', 'unlock'], close: ['close', 'shut', 'lock'], push: ['push', 'press', 'shove', 'kick', 'move'], pull: ['pull', 'tug', 'yank', 'drag'], smell: ['smell', 'sniff'], touch: ['touch', 'feel', 'pat', 'stroke', 'rub', 'poke', 'hug'],
+  open: ['open', 'unlock'], close: ['close', 'shut', 'lock'], push: ['push', 'press', 'shove', 'kick', 'move', 'straighten', 'tilt', 'roll', 'shift', 'nudge'], pull: ['pull', 'tug', 'yank', 'drag'], smell: ['smell', 'sniff'], touch: ['touch', 'feel', 'pat', 'stroke', 'rub', 'poke', 'hug'],
   listen: ['listen', 'hear'], knock: ['knock', 'bang', 'hit'], climb: ['climb', 'jump', 'stand', 'hop'], read: ['read'] };
 const TVC = {}; Object.keys(TV).forEach(c => TV[c].forEach(w => { TVC[w] = c; }));
 const TSTOP = ['the', 'a', 'an', 'to', 'at', 'on', 'in', 'into', 'onto', 'inside', 'with', 'my', 'your', 'some', 'of', 'up', 'down', 'from', 'off', 'under', 'it', 'this', 'that', 'there', 'here', 'please'];

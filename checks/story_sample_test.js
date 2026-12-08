@@ -14,7 +14,7 @@
 //   F. OLD SAVES from 124.21 (docs/index.html) at four J4 stages, opened in 125: the hunt goes on, nothing asked twice, notes and chart kept.
 //   G. EVERY TALLY THING, power off and on: at most two buttons; no generic look; a find button only with a hint in its words; gone once found.
 //   H. THE KIS STATION: each pair (thing and item) offers "Use the ... on it?" only while it works; the grate and the old drone offer
-//      "Use something from your Bag..."; the locker's "Try the lock", the gap's "Crawl in"; the sign and the locker no longer teach typing;
+//      [v125.1] "Try something from your Bag" at every clear secret (never the item's name); the thing's own verb where it is invited; the locker's "Try the lock", the gap's "Crawl in"; the sign and the locker no longer teach typing;
 //      typing works as before.
 //   I. THE NEW LINES: none names the maths, says "Tap", "Your job" or "You earn a card"; none gives away the stuck room.
 // Run: node checks/story_sample_test.js [folder for pictures]
@@ -223,28 +223,56 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       let r = await look('locker'); want(`${name}: the locker: "A grey locker with a number lock." and "Try the lock"`, r.said === 'A grey locker with a number lock.' && JSON.stringify(r.b) === '["Try the lock"]', r);
       await T.press('Try the lock'); want(`${name}: "Try the lock" opens the lock`, await p.evaluate(() => !!widget), await T.said(1)); await p.evaluate(() => closeToy());
       r = await look('sign'); want(`${name}: the sign no longer teaches typing`, /An arrow points to a grey locker in the east corner\.$/.test(r.said) && !/type/i.test(r.said), r.said);
-      r = await look('vent'); want(`${name}: the vent without the wrench: no button`, r.b.length === 0, r);
-      await p.evaluate(() => { if (!has('wrench')) give('wrench'); }); r = await look('vent');
+      r = await look('vent'); want(`${name}: the vent with an empty Bag: no button`, r.b.length === 0, r);
+      // [v125.1] Marc: a clear secret is the child's puzzle. Never name the item: "Try something from your Bag", then every carried thing.
+      await p.evaluate(() => { ['wrench', 'magnet'].forEach(i => { if (!has(i)) give(i); }); }); r = await look('vent');
       want(`${name}: the typing box stays while the buttons show`, await p.evaluate(() => { const r = $('cmd').getBoundingClientRect(); return r.height > 20 && !$('sbtns').hidden; }));
-      want(`${name}: the vent with the wrench: "Use the wrench on it?"`, JSON.stringify(r.b) === '["Use the wrench on it?"]' && /Four screws hold it shut\. Something shines inside\./.test(r.said), r);
-      await T.shot(`story_${name}_kis_vent`);
-      await T.press('Use the wrench on it?'); await sleep(300); await T.readAll();
+      want(`${name}: the vent: "Try something from your Bag", the item never named`, JSON.stringify(r.b) === '["Try something from your Bag"]' && /Four screws hold it shut\. Something shines inside\./.test(r.said), r);
+      await T.shot(`story_${name}_vent1`);
+      await T.press('Try something from your Bag'); let pk = await T.btns();
+      want(`${name}: the vent's picker: each carried thing, then "Never mind"`, JSON.stringify(pk) === '["Wrench","Magnet","Never mind"]', pk); await T.shot(`story_${name}_vent2`);
+      await T.press('Magnet'); await T.readAll(); want(`${name}: a wrong thing gets the vent's own answer`, /That does not work on the vent\./.test(await T.said(1)) && await p.evaluate(() => !S.vent), await T.said(1)); await T.shot(`story_${name}_vent3`);
+      if (full) { r = await look('vent'); await T.press('Try something from your Bag'); await p.reload(); await sleep(1500); await T.readAll();
+        want('a reload in the middle of a pick: nothing used, no picker left, the vent still shut', await p.evaluate(() => !S.vent && $('sbtns').hidden && has('wrench') && has('magnet'))); }
+      r = await look('vent'); await T.press('Try something from your Bag'); await T.press('Wrench'); await sleep(300); await T.readAll();
       want(`${name}: the wrench opens the vent`, await p.evaluate(() => !!S.vent) && /A lost star chip falls out!/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+      await T.shot(`story_${name}_vent4`);
       r = await look('vent'); want(`${name}: the open vent: no button`, r.b.length === 0, r);
+      // [v125.1] not clearly a secret, but invited: the thing's own verb, until it is done
+      for (const [th, lab, flag] of [['ship', 'Open the hatch', null], ['crate', 'Push the crate', 'crate'], ['poster', 'Move the poster', 'poster']]) {
+        if (th === 'ship') await p.evaluate(() => { S.secrets = S.secrets.filter(x => x !== 'wrench'); save(); });
+        r = await look(th); want(`${name}: the ${th}: "${lab}"`, r.b.indexOf(lab) >= 0, r);
+        if (th === 'poster') await T.shot(`story_${name}_poster`);
+        await T.press(lab); await sleep(400); await T.readAll();
+        want(`${name}: "${lab}" does it`, await p.evaluate(([th, f]) => f ? !!S[f] : S.secrets.includes('wrench'), [th, flag]), await T.said(1));
+        r = await look(th); want(`${name}: the ${th}, done: no "${lab}"`, r.b.indexOf(lab) < 0, r); }
       if (full) {
-        await p.evaluate(() => { ['magnet', 'oil', 'keycard', 'fuse', 'chart'].forEach(i => { if (!has(i)) give(i); }); S.gap = true; S.crate = true; save(); });
-        r = await look('grate'); want('the grate: "Use something from your Bag..." (the magnet is the puzzle)', JSON.stringify(r.b) === '["Use something from your Bag..."]', r);
-        await T.press('Use something from your Bag...'); let pk = await T.btns(); want('the Bag picker lists what is carried', pk.indexOf('Magnet') >= 0 && pk.indexOf('Wrench') >= 0 && pk.indexOf('Never mind') >= 0, pk);
-        await T.press('Wrench'); await T.readAll(); want('a wrong item gets the thing\'s own answer', /That does not reach the card\./.test(await T.said(1)) && await p.evaluate(() => !S.grate), await T.said(1));
-        r = await look('grate'); await T.press('Use something from your Bag...'); await T.press('Magnet'); await T.readAll(); want('the magnet from the picker', await p.evaluate(() => !!S.grate), await T.said(1));
-        r = await look('junk'); want('the old drone: the picker, not "oil"', JSON.stringify(r.b) === '["Use something from your Bag..."]', r);
-        for (const [th, it, lab] of [['robot', 'wrench', 'Use the wrench on it?'], ['drawer', 'keycard', 'Use the key card on it?'], ['fusebox', 'fuse', 'Use the fuse on it?'], ['console', 'chart', 'Use the star chart on it?']]) {
+        await p.evaluate(() => { ['oil', 'keycard', 'fuse', 'chart'].forEach(i => { if (!has(i)) give(i); }); S.gap = true; save(); });
+        r = await look('grate'); want('the grate: "Try something from your Bag"', JSON.stringify(r.b) === '["Try something from your Bag"]', r);
+        await T.press('Try something from your Bag'); pk = await T.btns(); want('the Bag picker lists what is carried', pk.indexOf('Magnet') >= 0 && pk.indexOf('Wrench') >= 0 && pk.indexOf('Never mind') >= 0, pk);
+        await T.press('Wrench'); await T.readAll(); want('the grate, a wrong thing: its own answer', /That does not reach the card\./.test(await T.said(1)) && await p.evaluate(() => !S.grate), await T.said(1));
+        r = await look('grate'); await T.press('Try something from your Bag'); await T.press('Magnet'); await T.readAll(); want('the magnet opens the grate', await p.evaluate(() => !!S.grate), await T.said(1));
+        for (const [th, wrong, right, fl, re] of [['robot', 'Magnet', 'Wrench', 'bot', /That does not fix the robot\./], ['drawer', 'Wrench', 'Key card', 'drawer', /That does not fit the slot\./], ['fusebox', 'Oil can', 'Fuse', 'fuse', /That does not fit\./],
+          ['console', 'Wrench', 'Star chart', 'course', /It doesn't fit\./], ['junk', 'Magnet', 'Oil can', 'junk', /That does not help\./]]) {
+          r = await look(th); want(`the ${th}: "Try something from your Bag", no item named`, r.b[0] === 'Try something from your Bag' && !r.b.some(x => /^Use /.test(x)), r);
+          await T.press('Try something from your Bag'); await T.press(wrong); await sleep(300); await T.readAll();
+          want(`the ${th}: a wrong thing answers, nothing opens or launches`, re.test(await T.said(1)) && await p.evaluate(fl => !S[fl] && S.mode === 'station' && !S.launched, fl), await T.said(1));
+          r = await look(th); await T.press('Try something from your Bag'); await T.press(right); await sleep(400); await T.readAll(); await p.evaluate(() => { try { closeToy(); } catch (e) {} });
+          want(`the ${th}: the right thing works`, await p.evaluate(fl => !!S[fl], fl), await T.said(1));
+          if (th !== 'robot') { r = await look(th); want(`the ${th}, done: no picker`, r.b.indexOf('Try something from your Bag') < 0, r); } }
+        for (const [th, lab, fl, pre] of [['chair', 'Roll the chair', 'chair'], ['bolt', 'Take the bolt', 'bolt'], ['ammo', 'Open the box', 'ammo'], ['plate', 'Lift the plate', 'plate'], ['chest', 'Open the chest', 'chest', true]]) {
+          if (pre) await p.evaluate(() => { S.poster = true; save(); });
           r = await look(th); want(`the ${th}: "${lab}"`, r.b.indexOf(lab) >= 0 && r.b.length <= 2, r);
-          await T.press(lab); await sleep(400); await T.readAll(); await p.evaluate(() => { try { closeToy(); } catch (e) {} });
-          const done = await p.evaluate(th => ({ robot: S.bot, drawer: S.drawer, fusebox: S.fuse, console: S.course })[th], th);
-          want(`the ${th}: the button uses it`, !!done, await T.said(1));
-          if (th !== 'console' || true) { r = await look(th); want(`the ${th}, done: no "Use" button`, !r.b.some(x => /^Use /.test(x)), r); } }
-        r = await look('gap'); want('the gap: "Crawl in"', JSON.stringify(r.b) === '["Crawl in"]', r);
+          await T.press(lab); await sleep(400); await T.readAll(); want(`"${lab}" does it`, await p.evaluate(fl => !!S[fl], fl), await T.said(1));
+          if (th !== 'bolt') { r = await look(th); want(`the ${th}, done: no "${lab}"`, r.b.indexOf(lab) < 0, r); } }
+        // no button anywhere on the KIS station names an item (checked in code, every thing, every state the game can be in here)
+        const named = await p.evaluate(() => { const bad = []; Object.keys(OBJ).forEach(th => { const B = []; const o = window.sBtns; window.sBtns = b => b.forEach(x => B.push(x[0])); try { sOffer(th); } finally { window.sBtns = o; }
+          B.forEach(l => { if (/^Use |^Give /.test(l) || Object.keys(ITEMS).some(i => l.toLowerCase().indexOf(ITEMS[i].toLowerCase()) >= 0 && l !== 'Take the bolt')) bad.push(th + ': ' + l); }); }); return bad; });
+        want('no KIS button names an item', !named.length, named.join('; '));
+        // typed: the natural verbs mean push
+        await p.evaluate(() => { S.poster = false; save(); });
+        for (const v of ['straighten', 'tilt', 'roll', 'shift', 'nudge', 'drag']) { const said = await p.evaluate(v => { S.room = OBJ.poster.room; const tl = OBJ.poster.stand; P.x = tl[0]; P.y = tl[1]; S.poster = false; let x = ''; const o = window.say; window.say = function (t) { if (t) x = String(t); return o.apply(this, arguments); }; act(v + ' the poster'); window.say = o; return x; }, v);
+          await p.waitForFunction(() => !!S.poster, null, { timeout: 6000 }).catch(() => {}); want(`typed "${v} the poster" moves it`, await p.evaluate(() => !!S.poster), said); }
         // [v125, the main thread] the ten task things: a button in its own verb starts the task; no typing taught; once done, no button
         const TASKS = [['table', 'Find the key part', 'hop'], ['gauge', 'Make the fuel plan', 'fuel'], ['wall9', 'Try the targets', 'target'], ['scanner', 'Study the aliens', 'species'], ['easel', 'Paint your star map', 'starmap'],
           ['grid', 'Fill the grid', 'grid'], ['mat', 'Place the tokens', 'calib'], ['rack', 'Load the racks', 'racks'], ['bench', 'Build with the blocks', 'alloc'], ['cells', 'Fix the cells', 'blocks']];
@@ -255,9 +283,9 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
           await p.evaluate(() => { try { closeToy(); } catch (e) {} });
           await p.evaluate(dk => { S.done[dk] = true; save(); }, dk); r = await look(th); want(`the ${th}, done: no button, its done line`, r.b.length === 0 && r.said.length > 5, r); }
         await p.evaluate(() => { S.vent = false; save(); }); await T.readAll(); await p.evaluate(() => { const o = OBJ.vent, tl = o.stand || o.tiles[0]; S.room = o.room; P.x = tl[0]; P.y = tl[1]; S.inv = S.inv.filter(i => i !== 'wrench'); act('open vent'); }); await sleep(1500); await T.readAll();
-        want('the vent, opened without a tool: "A wrench would turn them."', /^The screws are tight\. (A wrench would turn them|You need a tool)\.$/.test(await T.said(1)), await T.said(1));
+        want('the vent, opened without a tool', /^The screws are tight\. You need a tool\.$/.test(await T.said(1)), await T.said(1));
         await p.evaluate(() => give('wrench')); await p.evaluate(() => act('open vent')); await sleep(1200); await T.readAll();
-        want('the vent, opened with the wrench in the Bag: "A wrench would turn them."', (await T.said(1)) === 'The screws are tight. A wrench would turn them.', await T.said(1));
+        want('the vent, opened with the wrench in the Bag, never names it: "Your fingers can\'t turn them."', (await T.said(1)) === 'The screws are tight. Your fingers can\'t turn them.', await T.said(1));
         if (OUT) for (const [nm, w2, h2] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) { await p.setViewportSize({ width: w2, height: h2 }); await sleep(400); await p.evaluate(() => { delete S.done.grid; save(); }); await look('grid'); await sleep(300); await p.screenshot({ path: path.join(OUT, `story_${nm}_kis_task.png`) }); }
         // typing works exactly as before
         await T.readAll(); const tp = await p.evaluate(() => { S.vent = false; S.room = OBJ.vent.room; const o0 = OBJ.vent, tl = o0.stand || (o0.tiles && o0.tiles[0]); if (tl) { P.x = tl[0]; P.y = tl[1]; } let said = ''; const o = window.say; window.say = function (x) { if (x) said = String(x); return o.apply(this, arguments); }; act('use wrench on vent'); window.say = o; return said; });
