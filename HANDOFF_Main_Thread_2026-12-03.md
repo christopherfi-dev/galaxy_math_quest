@@ -20,14 +20,16 @@
 - **Never decide for Marc.** Lay out options with your pick, marked [Proposal].
 - **Keep your own context small.** Search big files; don't read them whole. Run long tests in the background.
 
-## 2a. Where things stand now (6 December, evening). Read this before section 2.
+## 2a. Where things stand now (8 December). Read this before section 2.
 
 | What | Version | Notes |
 |---|---|---|
-| **Class link** (`docs/index.html`) | **124.7**, with the `gmq-api` meta | Unchanged since 3 December. It moves to 124.20 only on Marc's words "The server is done. Move the class link to 124.20." |
+| **Class link** (`docs/index.html`) | **124.21**, with the `gmq-api` meta | 8 December (966ee2c) on Marc's "I changed the setting. Push it to the live class." The game file plus line 3 (the meta), a one-line diff. Before it: 124.7 from 3 December. |
 | **Preview** (`docs/next/index.html`) | **124.21** | 7 December: 124.20 on Marc's "Yes. Push it.", then 124.21 (with +5) together with the steps for 124.21. Pages branch `claude/trusting-edison-vl78nc`. |
-| **Marc's server** | server **0.4.2** | Marc has **not** updated (6 December: "do all this other stuff first"). **One update for everything**, when all is ready. |
-| **Work branch** (`claude/charming-darwin-bm6rjs`) | **124.20**, server 0.4.4, cards v1.4 | Everything for the one update: balance, four part levels (124.16), turn cards and new part lines (124.17), seeing each other in space and in places with the battle from space (124.18), the music (124.19), the crowd fix. Zip at 8b38d0d, sha256 c87f0531...e16c9. 72 of 74 checks pass (`server_zip_test` only at its class-link step). |
+| **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Marc ran the steps for 124.21 from his Mac (7 December). Checked 8 December without printing the address: health ok, 0.4.4, card list 120, https, config, data writable; its `api/cards.json` = `docs/battle/cards.json` byte for byte; `/gmq-test/` says Sketch version 124.21. Backups on his server: `before-124-21`. Marc: "I changed the setting" (step 7 on the Desk; which one he did not say, and only a logged-in cadet can read it, so not checked). |
+| **Work branch** (`claude/charming-darwin-bm6rjs`) | **124.21**, server 0.4.4, cards v1.5 | Zip at 09321b4, sha256 295f3c17...baeda24 (the one on Marc's server). Earlier, 124.20 with cards v1.4: | Everything for the one update: balance, four part levels (124.16), turn cards and new part lines (124.17), seeing each other in space and in places with the battle from space (124.18), the music (124.19), the crowd fix. Zip at 8b38d0d, sha256 c87f0531...e16c9. 72 of 74 checks pass (`server_zip_test` only at its class-link step). |
+
+**8 December: all live.** Marc updated his server to 124.21 (server 0.4.4, cards v1.5), did step 7 on the Desk, and said "I changed the setting. Push it to the live class." The class link is 124.21 (966ee2c, Pages branch fast-forwarded). **Next [Proposal]: server 0.4.5** in the next server update: the Desk log-in fix (a call with the `X-GMQ-Session` header does not use the cookie; tested locally), and the Desk clears its "not the teacher password" line after a good log-in. Until then: the Desk in a private window, or with the game's tabs closed (Marc confirmed the private window works).
 
 **Marc answered (7 December): "+5. Yes. Push it."** **Done:** 124.21 (job 11) merged and checked (09321b4, 75 of 77; the two expected), the steps for 124.21 published. **Now waiting on Marc's server update and his words "The server is done. Move the class link to 124.21."** Then: `docs/index.html` = the game plus line 3 (the `gmq-api` meta) of the current `docs/index.html`, a one-line diff; push the Pages branch; check live; tell Marc. Earlier: job 11 (the battles-end builder): every upgrade card +4 HP and +5 AP, cards v1.5, label 124.21. When it comes: review, merge, every check, rebuild the zip, then the steps for 124.21 (Marc wants them today, as the page with a Copy button for each command), publish the preview (124.21), the test pages and the steps together, and tell Marc.
 
