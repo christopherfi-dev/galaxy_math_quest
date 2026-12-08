@@ -256,3 +256,15 @@ Chronosia's rooms are never built; the game's own code is unchanged.
 asked for) and `checks/chronosia_visible_check.py`. **Faults the new walk check found and I fixed:** the cadet could walk through
 every person and creature standing on open ground (the runners, the Council, the family...): each now has a footprint, only while
 it is shown.
+
+### The run (8 December, late, on the merged tree: the work branch and the painted rooms thread's 55bab62 merged in)
+
+- **PASS:** `tally_rooms_sync.py` (the game's copy is byte for byte the piece), `chronosia_visible_check.py`, `chronosia_walk_test.js`,
+  `rooms_test.js`, `rooms_dress_test.js`, `rooms_alive_test.js`, `rooms_life_test.js`, `rooms_doors_book_test.js`,
+  `rooms_stardust_walk_test.js`, `tally_look_test.js`, `tally_test.js`, `moved_box_test.js`, `station_playthrough_test.js`,
+  `story_sample_test.js` (375 checks), `chronosia_test.js`, `chronosia_story_test.js`, `parse_check.js`, `upgrade_numbers_check.py`.
+- **PASS before the last merge** (the merge touched only the rooms piece and rooms_test; not run again): `chronosia_t1` to `t4`
+  number checks (10,000 seeds each), `chronosia_links_test.js`, `case_test.js` (5,000 cases), `finds_test.js`, `time_wisps_test.js`,
+  `one_screen_test.js`, `small_keyboard_test.js`.
+- **Not run:** nothing on a real iPad. The step 2 tests (saves from 124.21, the game's Chronosia on painted screens) wait for step 2.
+- **Shortcut:** the visible-things lines were drafted by three helpers and checked by me and the checker, not each read aloud.
