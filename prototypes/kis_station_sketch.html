@@ -9269,10 +9269,10 @@ function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.s
     case 'chief': return tChief(), true;
     case 'underDesk': if (!t.found.ravi) B.push(['Feel in the dark', () => { tFind('ravi'); tGive('ravi'); tSay('In the dark under the desk: a card. Ravi\'s note: "Our game isn\'t finished. Three seats are waiting."'); }, 1]); else return out('The dark space under the desk. Empty now.'), true; break;
     case 'adaNote': tFind('note'); return out('A note stuck to the screen: "Back in 6 days. Water the plants! —A."'), true;
-    case 'drawer': if (!t.found.ada) { B.push(['Open the drawer', () => { tFind('ada'); tGive('ada'); tSay('In the drawer: Ada\'s best card. Her note: "Ravi never leaves his desk. Look under it."'); }, 1]); return out('A drawer in the desk, shut.' /* DRAFT line: main thread to check (it said "Nothing more to see there now" before it was opened) */ + tHint(id, B), B), true; } else return out('The desk drawer. Pens, and a ruler.'), true;
+    case 'drawer': if (!t.found.ada) { B.push(['Open the drawer', () => { tFind('ada'); tGive('ada'); tSay('In the drawer: Ada\'s best card. Her note: "Ravi never leaves his desk. Look under it."'); }, 1]); return out('A drawer in the desk, shut.' /* checked by the main thread, 8 December (it said "Nothing more to see there now" before it was opened) */ + tHint(id, B), B), true; } else return out('The desk drawer. Pens, and a ruler.'), true;
     case 'plan': if (t.found.plan) return out('The station plan. Mop\'s sweep ends in the Fuel Store.'), true;
       if (!t.power && !TAUTO) return tjBoard0(), true;      /* [v125] the board's edge, before the fix: the close-up, with the curl of paper */
-      return out('The edge of the power board. When you lean on it, something papery crackles behind it.' /* DRAFT line: main thread to check (the hint after the power; the picture shows no paper) */, [['Look behind the board', tjPlanFind, 1]]), true;
+      return out('The edge of the power board. When you lean on it, something papery crackles behind it.' /* checked by the main thread, 8 December (the hint after the power; the picture shows no paper) */, [['Look behind the board', tjPlanFind, 1]]), true;
     case 'cable': return out('A charging cable on the floor, unplugged. A tag on it: "MOP".'), true;
     case 'spareBox': if (!t.taken.battery) B.push(['Take the battery', () => { tGive('battery'); tSay('You take a spare battery. It hums in your hand.'); }, 1]); break;
     case 'vent': return tVent(), true;
@@ -9292,7 +9292,7 @@ function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.s
     case 'underBed': if (!t.found.notebook) B.push(['Look under the bed', () => { tFind('notebook'); tSay('In the dark under the bed: Ravi\'s notebook. "The new beeps aren\'t counting. I think they are a map." And a page for Nok: "Clue 1. Look up, in the dark, where we sleep."'); }, 1]); else return out('Under the bed. Dust.'), true; break;
     case 'heightChart': if (!t.found.height) { B.push(['Look closely', () => { tFind('height'); tSay('You lean close. Faint pencil marks, one for each of the crew, too light to see from far away. And one more, very low down: "Mop, age 1. Charges in the Power Room!"'); }, 1]); return out('A tall measuring chart on the wall, with lines like a ruler.', B), true; } return out('You lean close. Faint pencil marks, one for each of the crew, too light to see from far away. And one more, very low down: "Mop, age 1. Charges in the Power Room!"'), true;
     case 'cupboard': if (!t.taken.firstaid) B.push(['Take the first-aid kit', () => { tGive('firstaid'); tSay('You take the first-aid kit.'); }, 1]); break;
-    case 'behindCrates': if (!t.found.seeds) { B.push(['Look behind the crates', () => { tFind('seeds'); tGive('seeds'); tSay('Behind the crates: a packet of apple seeds. You take it.'); }, 1]); return out('A narrow gap behind the crates.' /* DRAFT line: main thread to check (it said "Behind the crates: dust." before the find) */ + tHint(id, B), B), true; } break;
+    case 'behindCrates': if (!t.found.seeds) { B.push(['Look behind the crates', () => { tFind('seeds'); tGive('seeds'); tSay('Behind the crates: a packet of apple seeds. You take it.'); }, 1]); return out('A narrow gap behind the crates.' /* checked by the main thread, 8 December (it said "Behind the crates: dust." before the find) */ + tHint(id, B), B), true; } break;
     case 'switch': if (TS().room === 'living' || TS().room === 'hangar') { if (t.power) B.push([t.lit ? 'Switch the lights off' : 'Switch the lights on', () => { t.off[t.room] = !!t.lit; tLight(); tSay(t.lit ? 'Clunk. The lights come on.' : 'Clunk. The lights go off.' + (tStarsShow() || (t.room === 'hangar' && t.charged) ? ' Something glows in the dark.' : '')); }, 1]); } break;
     case 'ship': B.push(['Fly away', tLeave, 0]); break;
   }
@@ -9350,8 +9350,9 @@ function tCallChoices() { const t = TS(), J = TJ(), C = [];
   const asked = J.callAsked || {}; return C.filter(k => !asked[k]).concat(C.filter(k => asked[k])).slice(0, 4); }
 function tCallBtns() { return tCallChoices().map(k => [TCALL[k][0], () => tCallAnswer(k), 0]).concat([['Goodbye.', () => tCallBye(), 0]]); }
 function tCallBye() { lines.push({ you: 'Goodbye.' }); tSay('Mission Control: "Mission Control, out."'); }
-function tCall() { if (S.mode !== 'tally') return; if ($('tjob') && !$('tjob').hidden) tjClose();
-  tSay('You call Mission Control on your radio. "Mission Control here. Go ahead, Cadet."' /* DRAFT line: main thread to check (the call's opening) */, tCallBtns()); }
+function tCall() { if (S.mode !== 'tally') return; if (NETGATE.on || (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved'))) return;      /* [v125] not under "Your game is open on another iPad" or the log-in (moved_box_test) */
+  if ($('tjob') && !$('tjob').hidden) tjClose();
+  tSay('You call Mission Control on your radio. "Mission Control here. Go ahead, Cadet."' /* checked by the main thread, 8 December (the call's opening) */, tCallBtns()); }
 function tCallAnswer(k) { const J = TJ(); J.callAsked = J.callAsked || {}; J.callAsked[k] = 1; lines.push({ you: TCALL[k][0] });
   if (k === 'red') { J.diag = 1; save(); say(TCALL.red[1]); return tSay(TCALL.red[2], tCallBtns()); }      /* lines A5 and A6: the hunt begins */
   save(); tSay(k === 'after' ? tOpenText() /* to be rewritten by the story editor: the game's present hint text, for now */ : TCALL[k][1], tCallBtns()); }
@@ -9385,7 +9386,7 @@ function tChief() { const t = TS(), first = !tMetNok(); t.metNok = 1; save();
   if (t.chief === 'bandaged' && t.power) { t.chief = 'free'; save(); tLight(); TALLY.api.refresh(); return tSay('Chief Nok: "The door is open! Thank you, Cadet. I\'ll go down to Food Storage and get the Stardust\'s crates ready."'); }
   const hi = first ? (t.power ? 'A woman sits on a nest of blankets by the telescope. "A cadet! Oh, thank goodness. I\'m Nok, the Supply Chief. That door kept me shut in for two days, until the power came back. Then I hurried for the ladder and twisted my ankle. Silly me."'
       : 'A woman sits on a nest of blankets by the telescope. "A cadet! Oh, thank goodness. I\'m Nok, the Supply Chief. That door shut me in when the power failed, two days ago. And then I twisted my ankle on the ladder. Silly me."')      /* lines C1 and C2: her first words match the power (Marc, 8 December) */
-    : t.chief === 'bandaged' ? 'Chief Nok: "My ankle is better. But I can\'t get out until the power is back."' : 'Nok looks up from her blankets. "Hello again, Cadet."' /* DRAFT line: main thread to check (a later visit, before her ankle is wrapped) */;
+    : t.chief === 'bandaged' ? 'Chief Nok: "My ankle is better. But I can\'t get out until the power is back."' : 'Nok looks up from her blankets. "Hello again, Cadet."' /* checked by the main thread, 8 December (a later visit, before her ankle is wrapped) */;
   tSay(hi, tNokBtns(tNokGifts())); }
 function tChiefGift(k) { const t = TS(); tDrop(k); t.gave[k] = true; save(); if (k === 'stick') { tLight(); TALLY.api.refresh(); }
   tSay({ cocoa: 'Chief Nok: "Cocoa! I\'ve eaten dried peas for two days." She makes two cups. "Before the supply ship stopped coming, its pilot said something kept pulling at it. I think it\'s the same pull that took the shuttle."',
@@ -9890,7 +9891,7 @@ function tChoices(id, have) { const B = [], n = tVThe(id), said = (have || []).m
   tHidPreps(id).forEach(p => { if (said.some(x => x.indexOf('look ' + p) === 0 || (p === 'under' && /under/.test(x)) || (p === 'behind' && /behind/.test(x)) || (p === 'in' && /^(open|look in|feel in|reach)/.test(x)))) return; B.push([`Look ${p} ${n}`, () => tLookAt(p, { spot: { id } }, tSay), 1, 'f']); });
   const it = tVis(id); if (it && it.carry === 'carry') B.push([`Take ${n}`, () => tSay(tVTake(id)), 0, 'c']);
   return B.slice(0, Math.max(0, 2 - (have || []).length)); }
-/* the hint in a thing's words, while its find is still there (C3). [DRAFT lines: main thread to check] A hint is a feeling, a sound or a thought
+/* the hint in a thing's words, while its find is still there (C3). [checked by the main thread, 8 December] A hint is a feeling, a sound or a thought
    when the picture does not show it; a hint the words or the story already give is not repeated here (see the report's list). */
 const THINT = {
   'sickbay.bed': 'Something under it crinkles when you lean on it, like paper.', 'listening.desk': 'Something under it shifts with a papery whisper when you bump it.',
@@ -9900,7 +9901,7 @@ const THINT = {
   'living.pillowLeftTop': 'Something hard and flat is under it. You can feel its edge.', 'living.pillowRightBottom': 'Something under it is soft, and something else is pointy.',
   'common.seat1': 'Something hard is under the cushion. You feel it when you press.', 'common.seat2': 'Something hard is under the cushion. You feel it when you press.', 'common.seat3': 'Something hard is under the cushion. You feel it when you press.',
   'water.cleaner': 'From behind it comes a tiny squeak whenever the water gurgles.', 'galley.drawer': 'Something wooden rolls inside it when you tap it.',
-  'sickbay.pillow': 'It feels lumpy. Something small and flat is under it.', 'sickbay.trayTable': 'When you bump it, something small rolls about underneath.' };      /* DRAFT lines: main thread to check (every hint in this table) */
+  'sickbay.pillow': 'It feels lumpy. Something small and flat is under it.', 'sickbay.trayTable': 'When you bump it, something small rolls about underneath.' };      /* checked by the main thread, 8 December (every hint in this table) */
 const tHint = (id, btns) => { if (!(btns || []).some(b => b[3] !== 'c')) return ''; const it = tVis(id), h = THINT[TS().room + '.' + (it ? it.id : id)] || THINT[TS().room + '.' + tAlias(id)]; return h ? ' ' + h : ''; };
 /* look <prep> <thing>: the one place that answers every looking word */
 function tLookAt(prep, m, out) { const t = TS(), id = m.spot.id, it = tVis(id), part = m.spot.part, base = part || id, words = (it ? it.words : [tSName(id) || ''].concat((TVSYN[t.room] || {})[id] || [])).concat(TSYN[id] || TSYN[tAlias(id)] || []).join(' ').toLowerCase();
@@ -10514,7 +10515,7 @@ function tjChart() { const J = TJ(); if (!tjJ4Asked()) return false; if (!J.seen
   tjOn('tjleave', () => tjClose('You step back from the wall chart.'));
   tjOn('tjdone', () => { const off = s.bars.filter((b, i) => b !== tjWarmOf(i).t).length; if (off) { J.tries.j4 = (J.tries.j4 || 0) + 1; save(); tjOffer(tjChart);
       const offN = s.bars.filter((b, i) => b !== (J.rec[i] != null ? J.rec[i] : tjWarmOf(i).t)).length;      /* [v125] A9 says the bars don't match the notes: true only when they don't. Bars that match wrong notes get the notes line */
-      $('tjmsg').textContent = (offN ? `Mission Control: "I can see it. But ${offN === 1 ? 'one of the bars doesn\'t' : offN + ' of the bars don\'t'} match your notes. Check them against what you wrote."` : `Mission Control: "I can see it, and your bars match your notes. But ${off === 1 ? 'one of your notes doesn\'t' : off + ' of your notes don\'t'} match the thermometers. Can you read them again?"` /* DRAFT line: main thread to check (the notes are wrong, the bars match them) */) + tjHelp(J, 'j4chart', 'Try this: set one bar at a time. Find its number on the scale first, then tap there.', `Start with the ${TJROOMS[s.bars.findIndex((b, i) => b !== tjWarmOf(i).t)][2]} bar. Does it match its thermometer?`); return; }
+      $('tjmsg').textContent = (offN ? `Mission Control: "I can see it. But ${offN === 1 ? 'one of the bars doesn\'t' : offN + ' of the bars don\'t'} match your notes. Check them against what you wrote."` : `Mission Control: "I can see it, and your bars match your notes. But ${off === 1 ? 'one of your notes doesn\'t' : off + ' of your notes don\'t'} match the thermometers. Can you read them again?"` /* checked by the main thread, 8 December (the notes are wrong, the bars match them) */) + tjHelp(J, 'j4chart', 'Try this: set one bar at a time. Find its number on the scale first, then tap there.', `Start with the ${TJROOMS[s.bars.findIndex((b, i) => b !== tjWarmOf(i).t)][2]} bar. Does it match its thermometer?`); return; }
     s.chartOk = true; save(); beep(700, .1); tjClose(); tSay('Mission Control: "There it is. Now I can see the whole station at once. Which room is out of its safe range, and by how much? Go and turn its dial back by that much."'); });      /* [v125] line A10 */
   return true; }
 /* decision 16: Mission Control's offer, after 3 wrong tries on J4. It walks through one room that is fine, never the stuck one. */
@@ -10842,7 +10843,7 @@ function tNext() { const t = TS(), J = TJ(), rec = J.rec || {};
   if (!J.done.j2) return { job: 'j2', text: 'Mission Control wants the visitors\' book read: the book on its stand in the Docking Bay.', room: 'docking', spot: 'book' };
   if (!J.done.j3) return { job: 'j3', text: 'Mission Control is waiting for the shuttle\'s log: the big screen in the Hangar.', room: 'hangar', spot: 'logscreen' };
   if (!J.done.j4) { const s4 = J.j4 || {};
-    if (tjJ4Told() && !tjJ4Asked()) return { job: 'j4', text: 'Mission Control asked you to look in the Power Room, and tell her what you see.', room: 'power', spot: 'board' };      /* DRAFT line: main thread to check */ /* [v125] before the report */
+    if (tjJ4Told() && !tjJ4Asked()) return { job: 'j4', text: 'Mission Control asked you to look in the Power Room, and call back with what you see.', room: 'power', spot: 'board' };      /* checked by the main thread, 8 December (Mission Control has no he or she) */ /* [v125] before the report */
     if (!s4.chartOk) { const left = TJROOMS.map((r, i) => i).filter(i => rec[i] == null);
       if (left.length) { const here = t.room, d = i => { const w = tWay(here, TJROOMS[i][1]); return w ? w.length : 99; }, i = left.slice().sort((a, b) => d(a) - d(b))[0];
         return { job: 'j4', text: `The warmth chart: read the thermometer in ${tTo(TJROOMS[i][1])}. Still to read: ${left.map(k => TJROOMS[k][2]).join(', ')}.`, room: TJROOMS[i][1], spot: 'thermo' }; }
@@ -10869,7 +10870,7 @@ function tNext() { const t = TS(), J = TJ(), rec = J.rec || {};
 function tOpenJobs() { const t = TS(), J = TJ(), rec = J.rec || {}, o = [], add = (job, what, room, spot) => o.push({ job, what, room, spot });
   if (!J.done.j2) add('j2', 'the visitors\' book', 'docking', 'book');
   if (!J.done.j3) add('j3', 'the shuttle\'s log, on the big screen', 'hangar', 'logscreen');
-  if (J.asked4 && !J.done.j4 && !tjJ4Asked()) add('j4', 'the Power Room: tell Mission Control what you see', 'power', 'board');      /* DRAFT line: main thread to check */ /* [v125] */
+  if (J.asked4 && !J.done.j4 && !tjJ4Asked()) add('j4', 'the Power Room: tell Mission Control what you see', 'power', 'board');      /* checked by the main thread, 8 December */ /* [v125] */
   else if (J.asked4 && !J.done.j4) { const s4 = J.j4 || {};
     if (!s4.chartOk) { const left = TJROOMS.map((r, i) => i).filter(i => rec[i] == null); left.forEach(i => add('j4', 'the warmth chart: a thermometer to read', TJROOMS[i][1], 'thermo')); if (!left.length) add('j4', 'the warmth chart: make it on the wall', 'control', 'wallChart'); }
     else if (!s4.fixed) add('j4', 'the stuck heater: your chart on the wall shows which room', 'control', 'wallChart');
@@ -10922,7 +10923,7 @@ function tCues() { if (!TALLY.api) return; const R = TALLY.api.ROOMS, o = tOpenJ
 function tMissionRows() { const J = TJ(), rec = J.rec || {}, read = TJROOMS.filter((r, i) => rec[i] != null).length, left = TJROOMS.filter((r, i) => rec[i] == null).map(r => r[2]), s12 = J.j12 || {};
   return [['j2', 'The visitors\' book: the first month with no visits. <i>The book on its stand, in the Docking Bay.</i>', J.askedJ2 || true],
     ['j3', 'The shuttle\'s log: when did the pull begin? <i>The big screen in the Hangar.</i>', true],
-    ['j4', !J.done.j4 && J.asked4 && !tjJ4Asked() ? 'The power. <i>Mission Control asked: go to the Power Room, and tell her what you see.</i>' /* DRAFT line: main thread to check */ : `The warmth chart, the stuck heater, and the power. <i>Read the 5 thermometers (Control Room, Living Quarters, Greenhouse, Food Storage, Engine Room), then make the chart on the Control Room wall.</i>${!J.done.j4 && J.asked4 ? `<br><span class="note">Thermometers read: ${read} of 5.${left.length ? ' Still to read: ' + left.join(', ') + '.' : ''}</span>` : ''}`, J.asked4],
+    ['j4', !J.done.j4 && J.asked4 && !tjJ4Asked() ? 'The power. <i>Mission Control asked: go to the Power Room, and call back with what you see.</i>' /* checked by the main thread, 8 December */ : `The warmth chart, the stuck heater, and the power. <i>Read the 5 thermometers (Control Room, Living Quarters, Greenhouse, Food Storage, Engine Room), then make the chart on the Control Room wall.</i>${!J.done.j4 && J.asked4 ? `<br><span class="note">Thermometers read: ${read} of 5.${left.length ? ' Still to read: ' + left.join(', ') + '.' : ''}</span>` : ''}`, J.asked4],
     ['j5', 'The power board: power to spare for the launch. <i>The Power Room.</i>', J.asked56], ['j6', 'The star count: the dish\'s report. <i>The Listening Room.</i>', J.asked56],
     ['j7', 'The sealed stores: sorted two ways. <i>The heap in Food Storage.</i>', J.askedC], ['j8', 'What the crew ate: which food fell the most. <i>The charts on the Galley wall.</i>', J.askedC],
     ['j14', 'The plants: enough water for every bed. <i>The watering can, in the Greenhouse.</i>', J.asked14],

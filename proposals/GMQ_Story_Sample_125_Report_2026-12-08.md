@@ -10,8 +10,8 @@ Every line from the brief's section 4 is used word for word. Every line of mine 
 
 ## 1. The warmth job, told as a story (Part A)
 
-1. **The ask.** At J2's win, Mission Control keeps her two sentences about the month. Then A1, then A2, as two more speech bubbles. The list of rooms, "Make a chart" and "That is where the stuck heater is" are gone.
-2. **Before the report,** a thermometer says "Mission Control hasn't asked for these yet", and the wall chart waits. The hint, the Mission list and the glowing doorway now point to the Power Room.
+1. **The ask.** At J2's win, Mission Control keeps its two sentences about the month. Then A1, then A2, as two more speech bubbles. The list of rooms, "Make a chart" and "That is where the stuck heater is" are gone.
+2. **Before the report,** a thermometer says "A thermometer on the wall, with a small sign above it." (changed in c63f81a after the main thread's review: it first said "Mission Control hasn't asked for these yet", which talks about the game, not the room), and the wall chart waits. The hint, the Mission list and the glowing doorway now point to the Power Room.
 3. **The Power Room.**
    - A tap on the board (or typed "look at the gauges") opens a close-up, drawn by the game, filling the picture:
      - the big gauge's needle sinks, wobbles, sinks again, then slowly creeps back and sinks once more (an 11-second loop);
@@ -117,9 +117,15 @@ Typed only, as in 124.21 (no tap ever reached them): the boot (Entry Hall bench)
 - **the grate** (a card shines under it; the magnet is the idea to have);
 - **the old drone** (the wrench fails and says "Try oil"; the oil can is the idea).
 
-**Other KIS lines that teach typing** (listed only, not changed; each needs its own-verb button first, for example "Use the map"):
+**Other KIS lines that taught typing** (changed in c63f81a, after the main thread's review: "Type: use X." taught typing, the heart of Marc's complaint). Each task thing now has its own button, shown while its task is not done, and the "Type:" sentence is gone:
+- star map table "Find the key part"; fuel gauge "Make the fuel plan"; target wall "Try the targets"; scanner "Study the aliens"; easel "Paint your star map";
+- energy grid "Fill the grid"; token mat "Place the tokens"; ammo racks "Load the racks"; block bench "Build with the blocks"; power cells "Fix the cells".
 
-| Thing | Now | Draft, once a button exists |
+Pictures: `proposals/pictures_story_sample_125/kis_task_*.png` (the energy grid, three sizes).
+
+**Still teaching typing, outside the brief, left for after Marc plays 125** [main thread, 8 December]: the KIS station's last line, "Your ship is ready. Go to the Launch Bay. Type: launch.", and Xylophora's "You may lay a floor again in a new shape. Type: build home."
+
+| Thing | Was | Now |
 |---|---|---|
 | star map table | "...A key part is lost on it. Type: use map." | "...A key part is lost on it." |
 | fuel gauge | "...The trip needs a fuel plan. Type: use gauge." | "...The trip needs a fuel plan." |
@@ -153,6 +159,8 @@ Typed only, as in 124.21 (no tap ever reached them): the boot (Entry Hall bench)
 9. Food Storage: "A narrow gap behind the crates."
 10. The 18 hints in section 3 (`THINT`).
 11. The KIS picker's last button: "Never mind".
+
+**Checked by the main thread (8 December, evening).** All accepted, with one change: lines 1 and 3 said "tell her what you see". Mission Control has never been a he or a she in the game, so both now say "call back with what you see". Line 2 stands. The game's comments now read "checked by the main thread, 8 December".
 
 Marked "to be rewritten by the story editor": the "What should I do?" (after the power) and Nok's "What should I do next?" answers, which are the game's hint text (`tOpenText`).
 
