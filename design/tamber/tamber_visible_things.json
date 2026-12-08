@@ -10,57 +10,6 @@
    "states": [],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC01",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC01",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC01",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "round_door",
      "words": [
       "doorway",
@@ -73,9 +22,10 @@
      "painted_in": "TC01",
      "paint": "a huge round doorway",
      "at": "A huge round doorway, with the last of the daylight beyond it.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
-     "in": "The ramp, curling up to the dusk.",
+     "under": "A deep sill, worn by many feet.",
+     "behind": "The ramp, curling up to the dusk.",
+     "in": "The last of the daylight.",
+     "invites": null,
      "note": "after the first descent the slab (TP6) has rolled across it: 'The great slab fills it. There is no handle on this side.'",
      "draft": "story editor"
     },
@@ -90,9 +40,10 @@
      "painted_in": "TC01",
      "paint": "a deep curved groove in the floor",
      "at": "A deep curved groove in the floor, worn smooth by something heavy rolling.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Smooth stone, deeper at the middle.",
+     "behind": "It curves round to the doorway.",
      "in": "Smooth stone.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -110,7 +61,8 @@
      "at": "A round slab of stone as tall as a house. There is no handle on this side.",
      "under": "It sits in its groove.",
      "behind": "Behind it, the ramp, and the dusk.",
-     "in": "Solid stone.",
+     "in": "Stone right through, heavier than a house.",
+     "invites": null,
      "note": "cut-out on sheet TP6; it rolls shut on the first descent (thoom)",
      "draft": "story editor"
     },
@@ -127,9 +79,10 @@
      "painted_in": "TC01",
      "paint": "a round flat stone, sunk",
      "at": "A round flat stone in the floor, sunk a little. It clicked under your foot.",
-     "under": "It is set in the floor.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "It is set in the floor, a little loose.",
+     "behind": "Its edge is a thin dark ring.",
+     "in": "It goes down a little when you step on it.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -144,9 +97,10 @@
      "painted_in": "TC01",
      "paint": "Two smooth runner grooves",
      "at": "The runner grooves from the road run on into the cave.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Polished smooth.",
+     "behind": "They come down the ramp behind you.",
+     "in": "Smooth runner tracks.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -159,9 +113,10 @@
      "painted_in": "TC01",
      "paint": "a wide ramp",
      "at": "A wide ramp curls up towards the surface.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Its paving is worn smooth.",
+     "behind": "It curls up out of sight.",
+     "in": "Two runner grooves, side by side.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -175,9 +130,10 @@
      "painted_in": "TC01",
      "paint": "Small glowsap lanterns",
      "at": "Small lanterns sit in niches high on the walls, glowing dimly.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Their niches are cut deep into the rock.",
+     "behind": "The back of each niche, blackened a little by old light.",
      "in": "Old glowsap, still holding a little light.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -195,6 +151,7 @@
      "under": "It is only a sound, somewhere ahead in the dark.",
      "behind": "It is only a sound, somewhere ahead in the dark.",
      "in": "It is only a sound, somewhere ahead in the dark.",
+     "invites": null,
      "note": "a sound, no picture",
      "draft": "story editor"
     }
@@ -212,57 +169,6 @@
    ],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC02",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC02",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC02",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "lantern_wall",
      "words": [
       "wall",
@@ -274,9 +180,10 @@
      "painted_in": "TC02",
      "paint": "a honeycomb of small six-sided niches",
      "at": "The walls of the great round hall rise far above you, honeycombed with thousands of lantern niches in tall columns.",
-     "under": "You find nothing underneath.",
+     "under": "At its foot, the floor is worn into dips.",
      "behind": "Solid rock.",
-     "in": "You find nothing inside.",
+     "in": "Thousands of niches, each holding one lantern.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -291,8 +198,13 @@
      "paint": "one round glowsap lantern",
      "at": "Round glowsap lanterns, one in each niche. Most are dark. Scattered across the wall, a few still glow a soft honey-gold, like the last embers of a fire. Every rim carries a three-fingered print.",
      "under": "Each sits in its niche.",
-     "behind": "You find nothing behind it.",
+     "behind": "The back of each niche is smooth rock.",
      "in": "Glowsap, dark or faintly gold.",
+     "invites": {
+      "verb": "Hum",
+      "hint": "A few lanterns still glow, like embers.",
+      "find": "The nearest dark lanterns flicker, and the glowing ones brighten while you hold the note."
+     },
      "note": "the game draws them up close",
      "draft": "story editor",
      "states": {
@@ -310,9 +222,10 @@
      "painted_in": "TC02",
      "paint": "tall columns",
      "at": "The niches are set in tall columns, one column for each family.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Each column starts at a worn dip in the floor.",
+     "behind": "The hall's curved wall, holding them all.",
+     "in": "Lanterns, one above the other, far up.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -328,9 +241,10 @@
      "painted_in": "TC02",
      "paint": "a small smooth square stone plaque",
      "at": "Above each column, a family sign is carved into the rock: a curl, a ladder, three dots, a leaf.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Each sits at the top of its column.",
+     "behind": "Rock, with tool marks still in it.",
+     "in": "Each sign is cut deep and sharp.",
+     "invites": null,
      "note": "the game draws them: a curl, a ladder, three dots, a leaf",
      "draft": "story editor"
     },
@@ -346,9 +260,10 @@
      "painted_in": "TC02",
      "paint": "the floor is worn into a shallow dip",
      "at": "At the foot of each column, the floor is worn into a shallow dip, where someone knelt again and again to hum.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Solid floor.",
+     "behind": "The column rises behind it.",
      "in": "Smooth, worn stone.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -363,9 +278,10 @@
      "painted_in": null,
      "paint": null,
      "at": "One of the smallest lanterns in the curl column, still glowing. Its rim is sharp, hardly worn, and pressed into it is a small three-fingered print.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "A little steady light.",
+     "under": "Its niche is low, within reach of a child.",
+     "behind": "The niche's smooth back.",
+     "in": "Glowsap, glowing a little and steadily.",
+     "invites": null,
      "note": "drawn by the game in the column's close-up",
      "draft": "story editor"
     },
@@ -382,9 +298,13 @@
      "painted_in": "TC02",
      "paint": "a ledge with one huge dark lantern",
      "at": "Across a chasm, a ledge, and on it a huge dark lantern. From here, you cannot reach it.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "The chasm, under it.",
+     "behind": "Steps, going down out of sight.",
+     "in": "Too far to see into.",
+     "invites": null,
+     "after": {
+      "TC07b": "Across the chasm, the great lantern glows now, lighting the far ledge."
+     },
      "draft": "story editor"
     }
    ]
@@ -397,57 +317,6 @@
    },
    "states": [],
    "things": [
-    {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC03",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC03",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC03",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
     {
      "id": "shelves",
      "words": [
@@ -462,8 +331,9 @@
      "paint": "Wide stone sleeping shelves",
      "at": "Wide stone shelves ring the pool. The whole village slept here, close to the lanterns' warmth.",
      "under": "Solid stone blocks.",
-     "behind": "The wall.",
+     "behind": "The wall, warm from the lanterns nearby.",
      "in": "Mats, and dust.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -479,8 +349,13 @@
      "paint": "worn, faded striped reed mats",
      "at": "Worn reed mats with faded stripes, stuck to the stone with age.",
      "under": "Under one mat, in the back corner: a small humming top.",
-     "behind": "Nothing hides behind it.",
+     "behind": "The shelf's back edge.",
      "in": "Woven reed.",
+     "invites": {
+      "verb": "Lift the mat",
+      "hint": "One corner of a mat bulges a little.",
+      "find": "A small humming top."
+     },
      "draft": "story editor"
     },
     {
@@ -495,9 +370,10 @@
      "painted_in": "TC03",
      "paint": "a smooth blank stone plaque",
      "at": "Each family's shelf carries its sign.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Each is set into its shelf's front.",
+     "behind": "The shelf.",
+     "in": "Each sign is cut deep.",
+     "invites": null,
      "note": "the game draws them",
      "draft": "story editor"
     },
@@ -513,9 +389,14 @@
      "painted_in": "TP4",
      "paint": "A small spinning top",
      "at": "A small spinning top of stone and glowsap. When it spins, it hums.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Its point is worn smooth from spinning.",
+     "behind": "A glowsap band runs right round it.",
+     "in": "Stone, with a ring of glowsap.",
+     "invites": {
+      "verb": "Spin the top",
+      "hint": "Its band of glowsap catches the light.",
+      "find": "It hums, low and steady, and the nearest lanterns brighten."
+     },
      "note": "cut-out on sheet TP4",
      "draft": "story editor"
     },
@@ -531,8 +412,9 @@
      "paint": "a round pool of still dark water",
      "at": "A deep pool of stored water, still and dark, full of gold reflections.",
      "under": "Water.",
-     "behind": "You find nothing behind it.",
+     "behind": "Its far rim, and the shelves.",
      "in": "Deep, clear, very cold.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -547,9 +429,10 @@
      "painted_in": "TC03",
      "paint": "a small stone lip where water drips",
      "at": "Where the pool spills over, water drips slowly from a stone lip.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "A stone bowl balanced on a pivot.",
+     "behind": "The pool.",
+     "in": "Wet stone, worn by drips.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -564,9 +447,10 @@
      "painted_in": "TC03",
      "paint": "an empty stone pivot",
      "at": "A stone pivot under the drip, with a stone bowl balanced on it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "It is set in the floor.",
+     "behind": "The channel leads away.",
+     "in": "A smooth socket for the bowl to rock in.",
+     "invites": null,
      "note": "the game draws the tipping bowl",
      "draft": "story editor"
     },
@@ -581,9 +465,10 @@
      "painted_in": "TP4",
      "paint": "A stone bowl on a short pivot",
      "at": "A stone bowl balanced on a pivot. Water drips in. When it fills, it tips with a tunk, empties into a channel, and swings back.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
+     "under": "Its pivot.",
+     "behind": "The channel.",
      "in": "Water, slowly filling.",
+     "invites": null,
      "note": "cut-out on sheet TP4, upright and tipped",
      "draft": "story editor"
     },
@@ -598,9 +483,10 @@
      "painted_in": "TC03",
      "paint": "a stone channel",
      "at": "A stone channel runs from the bowl towards the chasm.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Fitted stone.",
+     "behind": "It runs on towards the chasm.",
      "in": "Water, as far as the gap.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -616,9 +502,10 @@
      "painted_in": "TC03",
      "paint": "a clear gap where a long piece of the channel is missing",
      "at": "A long piece of the channel is missing. The water spills out here and is lost.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Wet floor.",
+     "behind": "The channel goes on beyond it, dry.",
      "in": "Wet stone. The water soaks away.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -632,9 +519,10 @@
      "painted_in": "TC03",
      "paint": "a puddle of water",
      "at": "A puddle spreads from the leak.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Wet stone.",
+     "behind": "It spreads towards the wall.",
      "in": "Shallow water.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -649,9 +537,10 @@
      "painted_in": "TC03",
      "paint": "a short clay spout",
      "at": "A small clay spout runs from the pool to a wash basin. It has a short gap too.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Clay, cracked.",
+     "behind": "The basin.",
      "in": "Dry.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -665,9 +554,10 @@
      "painted_in": "TC03",
      "paint": "a shallow stone wash basin",
      "at": "A shallow wash basin, dry, because the spout is broken.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Stone, set in the floor.",
+     "behind": "The pool.",
      "in": "Dry stone.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -681,57 +571,6 @@
    "states": [],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC04",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC04",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC04",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "sledges",
      "words": [
       "sledges",
@@ -744,8 +583,9 @@
      "paint": "Three old wooden sledges",
      "at": "Old wooden sledges stand in a row, each with a rack of lantern hoops.",
      "under": "Runners, resting in their grooves.",
-     "behind": "Nothing hides behind it.",
+     "behind": "Their ropes hang from pegs in the wall.",
      "in": "Empty hoops.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -761,8 +601,13 @@
      "paint": "One more spare sledge lies upside down",
      "at": "A spare sledge lies upside down, its runners in the air.",
      "under": "In the dark gap under it: a small clay tag, fallen from a runner.",
-     "behind": "Nothing hides behind it.",
+     "behind": "Its hoops lie on the floor.",
      "in": "Its hoops are empty.",
+     "invites": {
+      "verb": "Look under the sledge",
+      "hint": "There is a dark gap under it.",
+      "find": "A small clay tag."
+     },
      "draft": "story editor"
     },
     {
@@ -777,9 +622,10 @@
      "painted_in": "TP6",
      "paint": "A small clay tag",
      "at": "A small clay tag with a hole for a cord. A family sign is stamped on it.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Its back is plain.",
+     "behind": "Its cord hole is worn round.",
+     "in": "Baked clay.",
+     "invites": null,
      "note": "cut-out on sheet TP6; optional find; the game draws it",
      "draft": "story editor"
     },
@@ -795,9 +641,10 @@
      "painted_in": "TC04",
      "paint": "a stone rack with three empty shelves",
      "at": "A stone rack. Spare pieces of stone channel rest on it: a short one, a middle one and a long one.",
-     "under": "You find nothing underneath.",
-     "behind": "The wall.",
-     "in": "You find nothing inside.",
+     "under": "Its lowest shelf sits on the floor.",
+     "behind": "A cold wall, with a crack running up it.",
+     "in": "Spare pieces of channel, waiting.",
+     "invites": null,
      "note": "the game draws them: short, middle and long",
      "draft": "story editor"
     },
@@ -815,9 +662,10 @@
      "painted_in": "TP4",
      "paint": "three spare pieces of stone channel",
      "at": "Spare pieces of stone channel, cool and heavy, worn smooth inside.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
+     "under": "Smooth outside, worn inside.",
+     "behind": "Their ends are cut square.",
      "in": "A U-shaped trough, dry.",
+     "invites": null,
      "note": "cut-outs on sheet TP4; taking one never uses it up: it can go back on the rack",
      "draft": "story editor"
     },
@@ -832,9 +680,10 @@
      "painted_in": "TC04",
      "paint": "Runner grooves in the floor",
      "at": "Runner grooves lead in across the floor.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Polished stone.",
+     "behind": "They lead back to the hall.",
+     "in": "Smooth runner tracks.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -851,57 +700,6 @@
    ],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC05",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC05",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC05",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "grille",
      "words": [
       "grille",
@@ -913,9 +711,10 @@
      "painted_in": "TC05",
      "paint": "a tall stone grille of thick upright bars",
      "at": "A tall stone grille. Through its bars: the chasm, and the far wall.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Its bars go down into the floor.",
+     "behind": "The chasm, and cold air rising from it.",
      "in": "The chasm. Cold air rises.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -930,9 +729,14 @@
      "painted_in": "TC05",
      "paint": "long stone chime bars",
      "at": "Long stone chime bars hang beyond the grille. Their sound carries here, high and low.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The chasm falls away beneath them.",
+     "behind": "The far wall.",
+     "in": "Long stone bars, chipped at their ends.",
+     "invites": {
+      "verb": "Listen",
+      "hint": "Their sound carries here.",
+      "find": "One high, one low, now and then."
+     },
      "note": "the sound of the bridge's chimes",
      "draft": "story editor"
     },
@@ -947,9 +751,10 @@
      "painted_in": "TC05",
      "paint": "a view into a dark chasm",
      "at": "A dark chasm splits the hall.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "Dark.",
+     "behind": "The far wall.",
+     "in": "Cold air, rising.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -964,8 +769,13 @@
      "paint": "a low stone bench",
      "at": "A low stone bench, worn smooth.",
      "under": "In the dark under the bench: a small clay tile.",
-     "behind": "The wall.",
-     "in": "You find nothing inside.",
+     "behind": "The nook's round wall, close and quiet.",
+     "in": "Solid stone, worn smooth on top.",
+     "invites": {
+      "verb": "Look under the bench",
+      "hint": "The bench has a dark gap under it.",
+      "find": "A small clay tile."
+     },
      "draft": "story editor"
     },
     {
@@ -980,9 +790,10 @@
      "painted_in": "TP6",
      "paint": "one smaller tile",
      "at": "A small clay tile, pressed by a small hand.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Its back is rough clay.",
+     "behind": "Its edges are a little uneven.",
+     "in": "Baked clay.",
+     "invites": null,
      "note": "cut-out on sheet TP6; found here or shown by the lit map, given once only; the game draws its marks",
      "draft": "story editor"
     },
@@ -998,9 +809,10 @@
      "painted_in": "TC05",
      "paint": "a heavy round stone door, shut",
      "at": "A heavy stone door, shut fast. There is no handle on this side.",
-     "under": "You find nothing underneath.",
+     "under": "A worn stone sill.",
      "behind": "Something holds it from the other side.",
-     "in": "You find nothing inside.",
+     "in": "It is shut.",
+     "invites": null,
      "note": "state TC05b: the door stands open, after it is unbolted from the passage",
      "draft": "story editor",
      "states": {
@@ -1019,57 +831,6 @@
    "states": [],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC06",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC06",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC06",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "chasm",
      "words": [
       "chasm",
@@ -1081,9 +842,10 @@
      "painted_in": "TC06",
      "paint": "a deep chasm",
      "at": "A deep chasm splits the hall in two. You cannot see the bottom.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Dark, and far down, a still water wheel.",
+     "behind": "The far ledge.",
      "in": "Cold air, and darkness.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1097,9 +859,10 @@
      "painted_in": "TC06",
      "paint": "a tall round stone pillar",
      "at": "A tall stone pillar rises out of the depths. Two long arms turn on collars at its top.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Far down, the water wheel.",
+     "behind": "The far ledge.",
+     "in": "Solid stone, wet near its foot.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1114,9 +877,10 @@
      "painted_in": "TC06",
      "paint": "two stone collars",
      "at": "Two stone collars, each cut with notches, the upper one and the lower one.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The pillar.",
+     "behind": "The pillar's far side.",
+     "in": "Stone, cut with notches all round.",
+     "invites": null,
      "note": "the game draws them up close: six on the upper, eight on the lower",
      "draft": "story editor"
     },
@@ -1133,9 +897,10 @@
      "painted_in": "TC06",
      "paint": "a long stone arm reaches straight towards us",
      "at": "The near arm rides high. It reaches this landing.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "A long way down into the dark.",
+     "behind": "The pillar.",
+     "in": "Solid stone, worn smooth on top by feet.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1150,9 +915,10 @@
      "painted_in": "TC06",
      "paint": "a second long arm reaches away",
      "at": "The far arm rides low. It reaches the far ledge.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Darkness, and a cold draft rising.",
+     "behind": "The far ledge.",
+     "in": "Solid stone. Its far end is a row of stone teeth.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1166,9 +932,10 @@
      "painted_in": "TC06",
      "paint": "Three worn steps on the pillar",
      "at": "Three worn steps on the pillar lead down from one arm to the other.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Nothing but the drop.",
+     "behind": "The pillar.",
+     "in": "Three worn steps.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1183,9 +950,10 @@
      "painted_in": "TC06",
      "paint": "an empty stone frame like a doorway",
      "at": "A stone gate, taller than you, shut. Its face is polished where hands rested while someone waited.",
-     "under": "You find nothing underneath.",
+     "under": "A stone sill, grooved for the gate.",
      "behind": "The bridge arm.",
-     "in": "You find nothing inside.",
+     "in": "The gate.",
+     "invites": null,
      "note": "the gate is a cut-out (TP4) that rises when the bridge latches",
      "draft": "story editor"
     },
@@ -1199,9 +967,10 @@
      "painted_in": "TP4",
      "paint": "A tall, flat stone gate slab",
      "at": "A stone gate, shut, its face polished smooth.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
-     "in": "There is nothing inside.",
+     "under": "Its foot sits in a groove.",
+     "behind": "The bridge arm.",
+     "in": "Heavy stone, polished on one face.",
+     "invites": null,
      "note": "cut-out on sheet TP4",
      "draft": "story editor"
     },
@@ -1216,9 +985,10 @@
      "painted_in": "TC06",
      "paint": "a stone water wheel, still",
      "at": "Far down at the pillar's foot, a water wheel. It is not turning.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "Dark water, far down.",
+     "behind": "The pillar's foot.",
+     "in": "Too far down to see clearly.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1231,9 +1001,10 @@
      "painted_in": "TC06",
      "paint": "a stone lever as tall as a child",
      "at": "A stone lever beside the gate. Nothing moves until it is pulled.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Its foot sits in the counting ring.",
+     "behind": "The gate.",
+     "in": "Solid stone, its handle polished by hands.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1249,9 +1020,10 @@
      "painted_in": "TC06",
      "paint": "a flat stone ring set in the floor",
      "at": "Around the lever runs a counting ring, with one hole for each cave minute, and a stone marker sitting at the start.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Floor stone.",
+     "behind": "The lever.",
      "in": "Small round holes, each worn smooth.",
+     "invites": null,
      "note": "the game draws them up close",
      "draft": "story editor"
     },
@@ -1266,9 +1038,10 @@
      "painted_in": "TC06",
      "paint": "a stone flap where a channel ends, dry",
      "at": "At the chasm's edge, a stone flap where the channel ends. It is dry.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The drop, where the water would fall.",
+     "behind": "The channel's end.",
+     "in": "Dry stone.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1283,9 +1056,10 @@
      "painted_in": "TC06",
      "paint": "a dry stain along the floor",
      "at": "A dry water stain runs back across the floor, the way the channel came.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Floor stone.",
+     "behind": "It leads back towards the sleeping shelves.",
+     "in": "A pale line, where water used to run.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1301,9 +1075,10 @@
      "painted_in": "TC06",
      "paint": "a small square stone table",
      "at": "On a knee-high stone table, a tiny bridge: two little arms on one little pillar. Its stone is polished by small hands.",
-     "under": "Solid stone.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "A low stone foot, worn by small knees.",
+     "behind": "The lever.",
+     "in": "A tiny bridge, two little arms on one little pillar.",
+     "invites": null,
      "note": "the game draws it",
      "draft": "story editor"
     },
@@ -1319,9 +1094,10 @@
      "painted_in": "TC06",
      "paint": "a single chime stone, chipped",
      "at": "A high chime stone, chipped from countless strikes. It faces the sleeping shelves.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The chime hangs out over the drop.",
+     "behind": "Its post.",
+     "in": "Chipped stone.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1337,9 +1113,13 @@
      "painted_in": "TC06",
      "paint": "On the far ledge",
      "at": "On the far ledge: a huge dark lantern, and a grate over a dark opening, breathing cold.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "The chasm wall, sheer and dark.",
+     "behind": "The rock wall.",
+     "in": "Too far to see into.",
+     "invites": null,
+     "after": {
+      "TC07b": "On the far ledge, the great lantern glows now."
+     },
      "draft": "story editor"
     }
    ]
@@ -1357,57 +1137,6 @@
    ],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC07",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC07",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC07",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "bridge_end",
      "words": [
       "bridge",
@@ -1419,9 +1148,10 @@
      "painted_in": "TC07",
      "paint": "the end of a stone bridge arm",
      "at": "The far arm of the bridge, locked in place. The way back is open.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Empty air, and far below, the wheel.",
+     "behind": "The pillar.",
+     "in": "Stone, scuffed by many crossings.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1436,9 +1166,10 @@
      "painted_in": "TC07",
      "paint": "stone steps curving down",
      "at": "Steps curve down along the chasm wall, towards a gold glow.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The chasm's edge runs along them.",
+     "behind": "They curve away out of sight.",
+     "in": "Each step is worn in the middle.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1457,6 +1188,7 @@
      "under": "A trough, worn smooth by melted ice.",
      "behind": "The air shaft.",
      "in": "A shaft going up into the dark. You have seen this grate before, from above.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1469,9 +1201,10 @@
      "painted_in": "TC07",
      "paint": "a stone trough worn smooth",
      "at": "A stone trough, worn smooth by melted ice.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Floor stone.",
+     "behind": "The grate.",
      "in": "A little ice.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1484,9 +1217,10 @@
      "painted_in": "TC07",
      "paint": "an empty stone hook",
      "at": "A stone hook. A hand scraper hangs on it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The trough.",
+     "behind": "A wet patch on the wall, from the shaft.",
+     "in": "Stone, worn smooth where a handle hung.",
+     "invites": null,
      "note": "the game draws it",
      "draft": "story editor"
     },
@@ -1501,9 +1235,10 @@
      "painted_in": "TP4",
      "paint": "A hand scraper",
      "at": "A hand scraper: a flat stone blade on a short wooden handle. For the frost the teeth missed.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Its blade is worn thin.",
+     "behind": "Its handle is wrapped in cord.",
+     "in": "Stone and wood.",
+     "invites": null,
      "note": "cut-out on sheet TP4",
      "draft": "story editor"
     },
@@ -1521,8 +1256,13 @@
      "paint": "a huge round glowsap lantern",
      "at": "A huge lantern, as tall as two of you. Dark.",
      "under": "A heavy stone stand.",
-     "behind": "Nothing hides behind it.",
+     "behind": "The keeper's seat.",
      "in": "Dark glowsap, deep as a pond.",
+     "invites": {
+      "verb": "Hum",
+      "hint": "It is so big. It must have lit the whole ledge.",
+      "find": "The glow comes slowly, rising from its base like water filling a jar."
+     },
      "note": "state TC07b: bright after the hum",
      "draft": "story editor",
      "states": {
@@ -1541,9 +1281,10 @@
      "painted_in": "TC07",
      "paint": "a keeper's stone seat",
      "at": "A keeper's seat, worn smooth by long watches.",
-     "under": "You find nothing underneath.",
+     "under": "Its foot is carved from the ledge itself.",
      "behind": "The lantern's stand.",
-     "in": "You find nothing inside.",
+     "in": "Worn into a smooth hollow by sitting.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1558,9 +1299,10 @@
      "painted_in": "TC07",
      "paint": "a lower stone step",
      "at": "A low stone step beside the seat, worn smooth. Just the right height for a child to sit on.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "It is part of the ledge.",
+     "behind": "The seat.",
+     "in": "Worn smooth on top.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1576,9 +1318,10 @@
      "painted_in": "TC07",
      "paint": "a long row of small square clay tiles",
      "at": "Along the wall, clay tiles stamped with family signs record the watches in order. Every family took its turn.",
-     "under": "You find nothing underneath.",
-     "behind": "The wall.",
-     "in": "You find nothing inside.",
+     "under": "The floor.",
+     "behind": "Each tile sits snug in its slot in the wall.",
+     "in": "Tiles, set side by side, each in its slot.",
+     "invites": null,
      "note": "the game draws the signs",
      "draft": "story editor"
     },
@@ -1594,9 +1337,10 @@
      "painted_in": "TC07",
      "paint": "one empty slot",
      "at": "At the end of the row, one slot is empty.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "The slot's floor, dusty.",
+     "behind": "The slot's back is smooth and clean.",
      "in": "Empty. A tile is missing.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1612,8 +1356,13 @@
      "paint": "one face down",
      "at": "A single clay tile lies face down on the steps.",
      "under": "Its face is pressed against the stone.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "behind": "The steps.",
+     "in": "Baked clay.",
+     "invites": {
+      "verb": "Turn the tile over",
+      "hint": "Only its plain back shows.",
+      "find": "The curl sign, a small three-fingered handprint, and a jar, scratched in one corner."
+     },
      "note": "cut-out on sheet TP6, face down and face up; it can go into the empty slot",
      "draft": "story editor"
     },
@@ -1629,9 +1378,10 @@
      "painted_in": "TC07",
      "paint": "A narrow groove in the floor",
      "at": "A groove in the floor. The cold draft from the shaft slides along it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Floor stone.",
+     "behind": "It runs to the low doorway.",
+     "in": "A cold draft, sliding along.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1646,9 +1396,10 @@
      "painted_in": "TC07",
      "paint": "doorway can only just be made out",
      "at": "A low doorway at the end of the ledge, with a shape carved above it: the outline of a jar.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "A stone sill.",
+     "behind": "A long, low, cold room.",
      "in": "The shutter is down. Colder air seeps under it.",
+     "invites": null,
      "note": "state TC07c: the shutter is held open; the run itself is the close-up TU3; the game draws it: a jar",
      "draft": "story editor",
      "states": {
@@ -1667,9 +1418,10 @@
      "painted_in": "TC07",
      "paint": "a smooth blank stone panel above it",
      "at": "Above the doorway, the outline of a jar is carved into the rock.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The doorway.",
+     "behind": "The ledge's back wall.",
+     "in": "The jar is cut clean and deep.",
+     "invites": null,
      "note": "the game draws it",
      "draft": "story editor"
     },
@@ -1686,7 +1438,8 @@
      "at": "A heavy stone shutter fills the low doorway.",
      "under": "It sits tight on the sill.",
      "behind": "A long, low, cold room.",
-     "in": "You find nothing inside.",
+     "in": "Heavy stone, cold through.",
+     "invites": null,
      "note": "state TC07c: held open by the keeper's catch",
      "draft": "story editor",
      "states": {
@@ -1704,9 +1457,10 @@
      "painted_in": "TC07",
      "paint": "stone lever beside it",
      "at": "A stone lever beside the doorway, its handle worn by many hands.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Its foot is set in the floor.",
+     "behind": "The doorway's edge.",
+     "in": "Solid stone, its handle worn by many hands.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1722,9 +1476,10 @@
      "painted_in": "TC07",
      "paint": "a few flat stepping stones and some higher steps",
      "at": "Flat stones and higher steps in the floor between the seat and the lantern, worn by small feet. Someone played here.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Floor stone.",
+     "behind": "The great lantern.",
+     "in": "Small worn patches, where feet landed again and again.",
+     "invites": null,
      "note": "the game shows it up close",
      "draft": "story editor"
     }
@@ -1738,57 +1493,6 @@
    "states": [],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC08",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC08",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC08",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "sealed_door",
      "words": [
       "door",
@@ -1800,9 +1504,10 @@
      "painted_in": "TC08",
      "paint": "a huge round stone door",
      "at": "A huge round door, taller than two Oshari. No handle, no gap, nothing to push.",
-     "under": "You find nothing underneath.",
+     "under": "A round stone landing.",
      "behind": "Nobody knows.",
      "in": "It is sealed.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1818,9 +1523,14 @@
      "painted_in": "TC08",
      "paint": "sealed with thick layers of golden glowsap",
      "at": "The seal around the door is made of thin rings of glowsap, built up like the rings inside a sunpine trunk. Someone added a new layer again and again.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The door.",
+     "behind": "The rock.",
      "in": "Ring after ring after ring.",
+     "invites": {
+      "verb": "Hum",
+      "hint": "The seal glows faintly already.",
+      "find": "The seal brightens, layer by layer, from the edge in."
+     },
      "note": "the game draws the glow",
      "draft": "story editor"
     },
@@ -1837,9 +1547,10 @@
      "painted_in": "TC08",
      "paint": "a smooth round patch, blank",
      "at": "At the door's centre, a handprint with four fingers glows steadily. No layer touches it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The door.",
+     "behind": "The door.",
+     "in": "The print is pressed deep, and glows.",
+     "invites": null,
      "note": "the game draws it",
      "draft": "story editor"
     },
@@ -1854,9 +1565,10 @@
      "painted_in": "TC08",
      "paint": "the steps climb up and away",
      "at": "The steps climb back up along the chasm wall to the ledge.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "On one side, the steep drop.",
+     "behind": "The rock wall.",
+     "in": "Each step is worn in the middle.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1872,9 +1584,10 @@
      "painted_in": "TC08",
      "paint": "a neat stack of clay tiles tied with cord",
      "at": "Niches line the wall, each holding a neat stack of clay tiles tied with cord. Near the top they look fresh. Lower down they are paler, and their cords have crumbled to dust.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The steps.",
+     "behind": "The back of each niche is dusty.",
      "in": "Family signs, in order, over and over.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1888,9 +1601,10 @@
      "painted_in": "TC08",
      "paint": "a stone pot",
      "at": "A stone pot, crusted with hardened glowsap.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
+     "under": "The floor, stained gold.",
+     "behind": "Gold drips, dried on the wall.",
      "in": "Hardened glowsap, gold and dull.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -1903,9 +1617,10 @@
      "painted_in": "TC08",
      "paint": "a long-handled ladle",
      "at": "A long-handled ladle, crusted gold. It is stuck fast to the pot.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
-     "in": "There is nothing inside.",
+     "under": "The pot.",
+     "behind": "A gold smear on the wall.",
+     "in": "Its bowl is full of hard gold.",
+     "invites": null,
      "note": "stuck: not carried",
      "draft": "story editor"
     },
@@ -1922,9 +1637,10 @@
      "painted_in": "TC08",
      "paint": "a flat empty stone frame",
      "at": "An empty frame in a niche, with a pale back that glows faintly. Thin glowing panes lean beside it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The niche's floor.",
+     "behind": "A faint light glows behind it.",
      "in": "A faint light from behind.",
+     "invites": null,
      "note": "the game shows them up close",
      "draft": "story editor"
     }
@@ -1942,57 +1658,6 @@
    ],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC09",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC09",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC09",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "store_shelves",
      "words": [
       "shelves",
@@ -2003,9 +1668,10 @@
      "painted_in": "TC09",
      "paint": "Stone shelves run the length of the back wall",
      "at": "Stone shelves run the length of the room, a section for each family.",
-     "under": "You find nothing underneath.",
+     "under": "Frost on the floor.",
      "behind": "Frosted wall.",
-     "in": "You find nothing inside.",
+     "in": "Jars, row after row.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2021,8 +1687,13 @@
      "paint": "rows of round stone jars with golden glowsap lids",
      "at": "Round stone jars with glowsap lids, furred with frost.",
      "under": "The shelf.",
-     "behind": "Nothing hides behind it.",
+     "behind": "More jars.",
      "in": "Under a lid: dried sunpine nuts, still crisp, packed between layers of reed. Another holds flat dark cakes of boiled sap.",
+     "invites": {
+      "verb": "Lift a lid",
+      "hint": "The lids are glowsap, faintly warm.",
+      "find": "Dried sunpine nuts, still crisp, between layers of reed."
+     },
      "draft": "story editor"
     },
     {
@@ -2037,9 +1708,10 @@
      "painted_in": "TP5",
      "paint": "full of dried nuts",
      "at": "Dried sunpine nuts, still crisp.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Reed.",
+     "behind": "More nuts.",
+     "in": "Each nut is crisp and dry.",
+     "invites": null,
      "note": "from 'lid off, full of dried nuts' on sheet TP5",
      "draft": "story editor"
     },
@@ -2054,9 +1726,10 @@
      "painted_in": "TP5",
      "paint": "A flat dark cake",
      "at": "A flat dark cake of boiled-down sap. Sweet, and very hard.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Reed.",
+     "behind": "More cakes, stacked.",
+     "in": "Dark and sticky in the middle.",
+     "invites": null,
      "note": "cut-out on sheet TP5",
      "draft": "story editor"
     },
@@ -2072,9 +1745,10 @@
      "painted_in": "TC09",
      "paint": "three jars split open by cold",
      "at": "On the lowest shelf, jars split open by cold. The keeper had to keep this room cold, but not too cold.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
+     "under": "Frost.",
+     "behind": "Frost, thick on the back of the shelf.",
      "in": "Frozen, spoiled.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2089,9 +1763,10 @@
      "painted_in": "TC09",
      "paint": "a smooth blank plaque",
      "at": "A family sign marks each section of shelf.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The shelf.",
+     "behind": "The shelf's end.",
+     "in": "Each sign is cut deep.",
+     "invites": null,
      "note": "the game draws them",
      "draft": "story editor"
     },
@@ -2106,9 +1781,10 @@
      "painted_in": "TC09",
      "paint": "a heavy stone shutter held up",
      "at": "The shutter, held up by the keeper's catch. The way back stays open.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The doorway.",
+     "behind": "The ledge, and the chasm.",
+     "in": "Solid stone, heavy.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2124,9 +1800,10 @@
      "painted_in": "TC09",
      "paint": "a stone post as high as a child",
      "at": "The share balance: a long stone beam on a post, with a wide pan at each end.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Its foot is set in the floor.",
+     "behind": "The weight rack.",
+     "in": "Stone, cold to the touch.",
+     "invites": null,
      "note": "the game draws the beam",
      "draft": "story editor"
     },
@@ -2143,9 +1820,10 @@
      "painted_in": "TP5",
      "paint": "A share balance",
      "at": "A long stone beam with a wide pan hanging at each end. The pans are wide enough for you to stand in.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
+     "under": "Its post.",
+     "behind": "The weight rack.",
      "in": "Empty pans, worn smooth.",
+     "invites": null,
      "note": "cut-out on sheet TP5",
      "draft": "story editor"
     },
@@ -2161,9 +1839,10 @@
      "painted_in": "TC09",
      "paint": "a stone rack with empty round hollows",
      "at": "A rack of stone weights of different sizes, each marked with notches that show how heavy it is.",
-     "under": "You find nothing underneath.",
-     "behind": "The wall.",
-     "in": "You find nothing inside.",
+     "under": "The floor.",
+     "behind": "The frosted wall of the store.",
+     "in": "Weights, each in its own hollow.",
+     "invites": null,
      "note": "the game draws them",
      "draft": "story editor"
     },
@@ -2180,9 +1859,10 @@
      "painted_in": "TP5",
      "paint": "five rounded blocks of grey stone",
      "at": "Stone weights, cold and heavy, each marked with notches that show how heavy it is.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Their bottoms are flat.",
+     "behind": "Their backs are plain.",
+     "in": "Heavy stone, all the way through.",
+     "invites": null,
      "note": "cut-outs on sheet TP5; the lift's whole supply",
      "draft": "story editor"
     },
@@ -2197,9 +1877,10 @@
      "painted_in": "TC09",
      "paint": "a low worn step",
      "at": "At the end of the balance, a low worn step, the same height as the child's step on the ledge.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "It is part of the floor.",
+     "behind": "The balance.",
+     "in": "Worn smooth on top.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2214,9 +1895,10 @@
      "painted_in": "TC09",
      "paint": "two flat stone flaps",
      "at": "Two stone flaps in the floor groove by the door. The cold draft spills through them.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The groove, running under the door.",
+     "behind": "The doorway.",
      "in": "Cold air, pouring in.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2231,9 +1913,10 @@
      "painted_in": "TC09",
      "paint": "a narrow heavy stone door, white with thick frost",
      "at": "A narrow door, frozen shut under thick frost.",
-     "under": "You find nothing underneath.",
+     "under": "A frozen sill.",
      "behind": "Frozen fast.",
-     "in": "You find nothing inside.",
+     "in": "Frost, thick as a blanket.",
+     "invites": null,
      "note": "state TC09b: thawed and open",
      "draft": "story editor",
      "states": {
@@ -2251,9 +1934,10 @@
      "painted_in": "TC09",
      "paint": "a round empty socket",
      "at": "A round socket is cut into the stone beside the frozen door. Something warm was kept in it once.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Frost.",
+     "behind": "The frozen door.",
      "in": "Empty, and frosted.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2268,9 +1952,10 @@
      "painted_in": "TC09",
      "paint": "cold mist sinking over an edge",
      "at": "At the end of the room, cold air pours over an edge and sinks into the dark.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Cold air, sinking.",
+     "behind": "A great wheel, above a well.",
      "in": "A deep well.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -2284,57 +1969,6 @@
    "states": [],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC10",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC10",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC10",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "well",
      "words": [
       "well",
@@ -2346,9 +1980,10 @@
      "painted_in": "TC10",
      "paint": "a deep square well",
      "at": "The floor ends at the rim of a square well. Far below, a few lanterns still glow.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "A long way down, a second storeroom.",
+     "behind": "The wheel.",
      "in": "A long way down, a second storeroom.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2363,9 +1998,10 @@
      "painted_in": "TC10",
      "paint": "a great stone wheel on a thick axle",
      "at": "A great stone wheel turns on an axle above the well, with braided cords running over it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The well.",
+     "behind": "The rock wall.",
+     "in": "Solid stone, grooved for the cords.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2380,9 +2016,10 @@
      "painted_in": "TC10",
      "paint": "braided cords",
      "at": "Thick braided cords: the platform hangs on one side, the counterweight bin on the other.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "They run down into the well.",
+     "behind": "The wheel.",
+     "in": "Thick braids, stiff with cold.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2396,9 +2033,10 @@
      "painted_in": "TC10",
      "paint": "a large round stone dial face",
      "at": "A stone needle on the axle leans towards whichever side is heavier.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The axle.",
+     "behind": "The wheel.",
+     "in": "A round stone face behind the needle.",
+     "invites": null,
      "note": "the game draws the needle",
      "draft": "story editor"
     },
@@ -2413,9 +2051,10 @@
      "painted_in": "TC10",
      "paint": "a narrow side shaft",
      "at": "A narrow side shaft, right beside you. The counterweight bin hangs in it.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "A long drop.",
+     "behind": "The shaft's wall, slick with frost.",
      "in": "The bin, or its cords.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2430,9 +2069,10 @@
      "painted_in": "TP5",
      "paint": "A counterweight bin",
      "at": "The counterweight bin, a stone box on braided cords.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
+     "under": "Its cords, and the shaft.",
+     "behind": "The shaft's wall.",
      "in": "Stone, cold and bare.",
+     "invites": null,
      "note": "cut-out on sheet TP5",
      "draft": "story editor"
     },
@@ -2448,9 +2088,10 @@
      "painted_in": "TP5",
      "paint": "A lift platform",
      "at": "The lift platform: a square deck of sunpine wood in a stone frame, with notches cut into its frame.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
-     "in": "There is nothing inside.",
+     "under": "The well.",
+     "behind": "Its cords.",
+     "in": "Sunpine planks, worn smooth.",
+     "invites": null,
      "note": "cut-out on sheet TP5; the game draws them",
      "draft": "story editor"
     },
@@ -2466,9 +2107,10 @@
      "painted_in": "TC10",
      "paint": "a tall stone brake lever",
      "at": "A brake lever beside the wheel. It holds everything still.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Its foot is set in the floor.",
+     "behind": "The wheel.",
+     "in": "Stone, its handle polished bright.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2482,9 +2124,10 @@
      "painted_in": "TC10",
      "paint": "a crank handle",
      "at": "A crank on the wheel. It turns only when the two sides are nearly even.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The wheel.",
+     "behind": "The axle.",
+     "in": "Its handle is worn by hands.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2499,9 +2142,10 @@
      "painted_in": "TC10",
      "paint": "a lower room glows faintly",
      "at": "Far below: another storeroom, larger, with rows and rows of jars.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "Darker still.",
+     "behind": "More shelves.",
+     "in": "Too far down to see clearly.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -2514,57 +2158,6 @@
    "states": [],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC11",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC11",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC11",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "deep_shelves",
      "words": [
       "shelves",
@@ -2575,9 +2168,10 @@
      "painted_in": "TC11",
      "paint": "Rows of stone shelves with many round jars",
      "at": "Rows and rows of jars. Most of the Long Night's food was kept down here, where the coldest air settles.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
+     "under": "Frost.",
+     "behind": "The coldest rock in the whole cave.",
      "in": "Nuts and sap cakes, frozen hard.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2592,9 +2186,10 @@
      "painted_in": "TC11",
      "paint": "a square stone landing",
      "at": "The lift's landing. The cords rise far above you into the dark.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The bottom of the well.",
+     "behind": "The cords.",
+     "in": "The well rises far above.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2610,8 +2205,9 @@
      "paint": "a heap of old grey weight stones, frozen together",
      "at": "A heap of old weight stones, left by keepers who rode up with jars. They are frozen together, and to the floor.",
      "under": "Frozen fast.",
-     "behind": "You find nothing behind it.",
+     "behind": "A corner, thick with frost.",
      "in": "Frost between the stones.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2626,9 +2222,10 @@
      "painted_in": "TC11",
      "paint": "a low stone shelf, empty",
      "at": "A low shelf beside the heap.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The floor.",
+     "behind": "The store's back wall.",
      "in": "Bare stone.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2643,9 +2240,10 @@
      "painted_in": "TC11",
      "paint": "a small stone holder shaped like a cradle",
      "at": "A small holder shaped like a cradle. A short round plug of stone rests in it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "The floor.",
+     "behind": "The shelf.",
+     "in": "A short round plug of stone.",
+     "invites": null,
      "note": "the game draws it",
      "draft": "story editor"
     },
@@ -2661,9 +2259,10 @@
      "painted_in": "TP5",
      "paint": "A warming insert",
      "at": "A short round plug of stone with a glowsap core. It is warm, and notches are cut into its side.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Its base is flat.",
+     "behind": "Its far side is the same.",
+     "in": "A glowsap core, warm.",
+     "invites": null,
      "note": "cut-out on sheet TP5, cold and warm",
      "draft": "story editor"
     },
@@ -2678,9 +2277,10 @@
      "painted_in": "TC11",
      "paint": "a few small lanterns glow dimly",
      "at": "A few small lanterns, still glowing.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Their niches.",
+     "behind": "The back of each niche, warm.",
+     "in": "Old glowsap, still holding a little light.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -2697,57 +2297,6 @@
    ],
    "things": [
     {
-     "id": "walls",
-     "words": [
-      "wall",
-      "walls",
-      "rock",
-      "stone"
-     ],
-     "where": "all round",
-     "carry": "fixed",
-     "painted_in": "TC12",
-     "paint": "purple-grey stone, carved smooth",
-     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
-     "under": "You find nothing underneath.",
-     "behind": "Solid rock.",
-     "in": "Solid rock, cool under your palm.",
-     "draft": "story editor"
-    },
-    {
-     "id": "floor",
-     "words": [
-      "floor",
-      "ground"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TC12",
-     "paint": "the floor runs to the bottom edge",
-     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "glow",
-     "words": [
-      "glow",
-      "glowsap",
-      "light"
-     ],
-     "where": "in the walls",
-     "carry": "fixed",
-     "painted_in": "TC12",
-     "paint": "warm honey-gold glow from glowsap",
-     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
-     "draft": "story editor"
-    },
-    {
      "id": "stair12",
      "words": [
       "stair",
@@ -2759,9 +2308,10 @@
      "painted_in": "TC12",
      "paint": "a steep stone stair",
      "at": "A steep stair climbs towards a line of daylight.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "It is cut from the rock itself.",
+     "behind": "The passage, sloping down.",
+     "in": "Steep steps, worn in the middle.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2777,9 +2327,14 @@
      "painted_in": "TC12",
      "paint": "a round opening in the ceiling",
      "at": "A round hatch at the top of the stair, with a thin line of daylight round its edge.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "The stair.",
+     "behind": "The dusk, and the pale knoll.",
      "in": "The dusk, and the pale knoll.",
+     "invites": {
+      "verb": "Push the hatch",
+      "hint": "A thin line of daylight shows round its edge.",
+      "find": "It rolls aside. Cold air and dusk light pour in."
+     },
      "note": "the hatch is a cut-out (TP6, the outlet slab, seen from inside)",
      "draft": "story editor"
     },
@@ -2795,9 +2350,10 @@
      "painted_in": "TC12",
      "paint": "a heavy stone door, shut",
      "at": "A heavy stone door, barred shut from this side.",
-     "under": "You find nothing underneath.",
+     "under": "A worn sill.",
      "behind": "A nook, perhaps. Cold air seeps through.",
-     "in": "You find nothing inside.",
+     "in": "It is shut.",
+     "invites": null,
      "note": "state TC12b: open",
      "draft": "story editor",
      "states": {
@@ -2817,8 +2373,13 @@
      "paint": "a thick stone bar resting across it",
      "at": "A thick stone bar rests across the door in two stone hooks.",
      "under": "The hooks.",
-     "behind": "Nothing hides behind it.",
-     "in": "There is nothing inside.",
+     "behind": "The door.",
+     "in": "Solid stone, heavy.",
+     "invites": {
+      "verb": "Lift the bar",
+      "hint": "It rests in two hooks.",
+      "find": "It comes up, and the door is free."
+     },
      "draft": "story editor",
      "states": {
       "TC12b": "The stone bar leans against the wall."
@@ -2835,9 +2396,10 @@
      "painted_in": "TC12",
      "paint": "a tall narrow stone locker",
      "at": "A tall, narrow stone locker, frosted shut.",
-     "under": "You find nothing underneath.",
-     "behind": "The wall.",
+     "under": "Frost.",
+     "behind": "The passage wall.",
      "in": "Frost has sealed its door.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -2849,75 +2411,6 @@
    },
    "states": [],
    "things": [
-    {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS01",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS01",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS01",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS01",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
     {
      "id": "sunpines",
      "words": [
@@ -2932,9 +2425,10 @@
      "painted_in": "TS01",
      "paint": "Three sunpines",
      "at": "Tall, twisted sunpines lean away from the wind. Their bark is dark red-brown.",
-     "under": "Roots grip the cracks in the rock.",
-     "behind": "Only the wind, and the ridge dropping away.",
-     "in": "The bark is too hard to see into.",
+     "under": "Roots grip the cracks, twisted like the trunks.",
+     "behind": "The ridge drops away. The wind pushes at your back.",
+     "in": "The bark is too hard to see into. Old cuts spiral round it.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2950,9 +2444,10 @@
      "painted_in": "TS01",
      "paint": "old spiral cuts",
      "at": "Old cuts spiral round the trunks. Someone made these long ago, carefully, one beside the next.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The cuts run right down to the roots.",
+     "behind": "Round the far side of the trunk, the spiral goes on.",
      "in": "The cuts are shallow. A little gold shines at the bottom of one.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2966,9 +2461,10 @@
      "painted_in": "TS01",
      "paint": "dark needles",
      "at": "Dark, stiff needles. They rattle in the wind.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Only more needles.",
+     "under": "A soft brown carpet of old needles, frosted.",
+     "behind": "More needles, and the grey sky.",
+     "in": "Each needle is stiff and dark, with a pale tip.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -2985,9 +2481,10 @@
      "painted_in": "TS01",
      "paint": "a wide flat patch of bare rock",
      "at": "A wide flat patch of bare rock. Your ship stands here, ticking as it cools.",
-     "under": "Solid rock.",
-     "behind": "You find nothing behind it.",
+     "under": "Bare rock, scorched a little where you landed.",
+     "behind": "Beyond your ship, the ridge falls away to the valley.",
      "in": "Your ship's door stands open.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3003,9 +2500,10 @@
      "painted_in": "TS01",
      "paint": "wide terraced steps",
      "at": "Far off on the left slope, wide steps climb the hill. Every sunlit edge flashes gold.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "From up here, you cannot see below them.",
+     "behind": "The hill rises behind them, darker.",
+     "in": "Gold glints in every step, even from here.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3021,9 +2519,13 @@
      "painted_in": "TS01",
      "paint": "small round grey stone domes",
      "at": "Round grey domes huddle in the hollow, already in shadow. A low chord drifts up from them on the wind.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "The hollow is deep in blue shadow.",
+     "behind": "The stream runs behind them.",
+     "in": "Too far to see inside. You can only hear them.",
+     "invites": null,
+     "after": {
+      "TS05b": "The chord from the domes has one more note in it now."
+     },
      "draft": "story editor"
     },
     {
@@ -3038,9 +2540,10 @@
      "painted_in": "TS01",
      "paint": "a thin stream",
      "at": "A thin stream runs down the valley in a channel of fitted stone.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "Its bed is fitted stone, even from here.",
+     "behind": "Beyond it, the frosty slope.",
+     "in": "A thin thread of water, flashing now and then.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3057,9 +2560,10 @@
      "painted_in": "TS01",
      "paint": "a rounded knoll of pale smooth stone",
      "at": "At the head of the valley, a rounded knoll of pale stone, smooth, not like the cracked rock everywhere else. A column of mist rises at its foot, glowing orange.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "At its foot, the mist rises from a round pit.",
+     "behind": "The valley ends behind it.",
+     "in": "From here it looks smooth as an egg.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3075,9 +2579,10 @@
      "painted_in": "TS01",
      "paint": "rows of thin standing stones",
      "at": "Across the stream, the slope is already white with frost. Thin stones stand in rows on it, like the teeth of a comb.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "Their shadows are long and white with frost.",
+     "behind": "The slope climbs on into shadow.",
+     "in": "Too far to see the ridges on them.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3092,9 +2597,10 @@
      "painted_in": "TS01",
      "paint": "a low bank of grey fog",
      "at": "A grey bank of fog on the far horizon. The hills beyond it are already dark.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "You cannot tell what is under it.",
+     "behind": "Whatever is behind it is hidden.",
+     "in": "It looks thick as wool.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3109,9 +2615,10 @@
      "painted_in": "TS01",
      "paint": "A zigzag path",
      "at": "A path zigzags down off the ridge into the valley.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Flat purple paving, worn smooth.",
+     "under": "Flat purple paving, laid stone by stone.",
+     "behind": "It zigzags down and out of sight.",
+     "in": "Its stones are worn smoothest in the middle.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -3126,75 +2633,6 @@
    "states": [],
    "things": [
     {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS02",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS02",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS02",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS02",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
-    {
      "id": "sunpine",
      "words": [
       "sunpine",
@@ -3208,7 +2646,8 @@
      "at": "A big twisted sunpine. Its bark is scarred with spiral cuts.",
      "under": "Roots, and red dust between them.",
      "behind": "The wind, and the slope beyond.",
-     "in": "You find nothing inside.",
+     "in": "The bark is thick and scarred. Gold shows in the deepest cut.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3224,9 +2663,10 @@
      "painted_in": "TS02",
      "paint": "old spiral cuts",
      "at": "Tapping cuts spiral down the trunk, side by side. Each groove is as narrow as a small finger.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "They lead down to a dribble of gold.",
+     "behind": "On the far side of the trunk, the grooves go round again.",
      "in": "The grooves all lead down to where the sap gathered.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3242,9 +2682,14 @@
      "painted_in": "TS02",
      "paint": "a dribble of hardened golden sap",
      "at": "A dribble of hardened golden sap glows faintly at the bottom of the cuts. It is warm.",
-     "under": "Bark.",
-     "behind": "You find nothing behind it.",
+     "under": "The bark under it is stained gold.",
+     "behind": "Only bark.",
      "in": "Clear gold, like honey gone hard. A small chip of it is loose.",
+     "invites": {
+      "verb": "Break off a chip",
+      "hint": "A small chip of the sap sticks out, loose.",
+      "find": "A chip of glowsap, warm in your hand."
+     },
      "draft": "story editor"
     },
     {
@@ -3259,9 +2704,10 @@
      "painted_in": "TP3",
      "paint": "small chip of hardened",
      "at": "A small chip of hardened glowsap. It glows faintly, and it is warm in your hand.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
+     "under": "Its underside is rough where it broke away.",
+     "behind": "Light shines through its edge.",
      "in": "Light seems to live inside it.",
+     "invites": null,
      "note": "taken from the sap: the sheet's 'small chip of hardened glowsap'",
      "draft": "story editor"
     },
@@ -3279,9 +2725,10 @@
      "painted_in": "TS02",
      "paint": "two short stone posts",
      "at": "Two short stone posts where the path splits. A carved sun on one face, a carved dome on the other.",
-     "under": "You find nothing underneath.",
+     "under": "Each post is sunk deep in the rock.",
      "behind": "Each post looks down one path.",
-     "in": "You find nothing inside.",
+     "in": "Solid stone, carved by careful hands.",
+     "invites": null,
      "note": "the game draws them: a sun, and a dome",
      "draft": "story editor"
     },
@@ -3298,9 +2745,10 @@
      "painted_in": "TS02",
      "paint": "the path climbs towards a glint of gold",
      "at": "To the left, the path climbs towards a glint of gold.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Flat paving, climbing.",
+     "under": "Flat paving, climbing.",
+     "behind": "It bends out of sight towards the gold.",
+     "in": "Its stones are warm where the sun still reaches.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3316,9 +2764,10 @@
      "painted_in": "TS02",
      "paint": "it drops towards blue shadow",
      "at": "To the right, the path drops into blue shadow. A low hum rises from down there.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Flat paving, going down.",
+     "under": "Flat paving, going down into shadow.",
+     "behind": "It drops out of sight towards the hum.",
+     "in": "Frost already edges its stones.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -3334,75 +2783,6 @@
    "states": [],
    "things": [
     {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS03",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS03",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS03",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS03",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
-    {
      "id": "terraces",
      "words": [
       "terraces",
@@ -3414,9 +2794,10 @@
      "painted_in": "TS03",
      "paint": "Wide stone steps climb the hill",
      "at": "Wide stone steps climb the hill like a giant's stair. Every step is covered in gold.",
-     "under": "You find nothing underneath.",
+     "under": "Each step is built on the one below, like a stair for giants.",
      "behind": "More steps, higher and higher, to the top of the valley.",
-     "in": "You find nothing inside.",
+     "in": "The steps are packed with panels, edge to edge.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3433,8 +2814,9 @@
      "paint": "honeycomb panels of glowsap",
      "at": "Honeycomb panels of glowsap. The sunlit ones flash so brightly you squint. The shady ones glow amber with the light they stored. You lay a hand on one: warm.",
      "under": "It is set into the stone. Underneath, the stone is warm and dry.",
-     "behind": "You find nothing behind it.",
+     "behind": "Behind each panel, the step's stone wall, warm to touch.",
      "in": "Six-sided cells of clear gold, full of light.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3450,9 +2832,10 @@
      "painted_in": "TS03",
      "paint": "a small circle of bare dark stone",
      "at": "Around every glowing panel, a circle of bare stone where frost cannot form.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Dry stone, warm as a hearth.",
+     "behind": "Beyond each circle, the frost begins again.",
      "in": "Just warm, dry stone.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3468,9 +2851,10 @@
      "painted_in": "TS03",
      "paint": "the gap is dark and white with frost",
      "at": "Where a panel cracked or fell out, the gap is dark and full of frost.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Frost, packed hard in the empty socket.",
+     "behind": "The step's bare stone, cold.",
      "in": "Frost, and a few sharp gold flakes.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3487,8 +2871,9 @@
      "paint": "a row of four sun cradles",
      "at": "Sun cradles: stone bowls on pivots, each with a thin rod at its edge. All of them face the low sun, the last way anyone turned them.",
      "under": "Each sits on a stone pivot, frozen stiff.",
-     "behind": "You find nothing behind it.",
+     "behind": "Their long shadows lie behind them on the step.",
      "in": "An empty hollow, just the size of a lantern, rimed with frost.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3504,9 +2889,10 @@
      "painted_in": "TS03",
      "paint": "thin rod standing up from its edge",
      "at": "Each cradle has a thin stone rod. Its long shadow falls across the cradle's rim.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "Solid stone.",
+     "under": "Each rod is set into the cradle's edge.",
+     "behind": "Its shadow stretches far behind it.",
+     "in": "Solid stone, thin as a finger.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3521,9 +2907,10 @@
      "painted_in": "TS03",
      "paint": "a small square stone plaque",
      "at": "At the end of the row, a small square plaque with a family sign carved on it.",
-     "under": "You find nothing underneath.",
+     "under": "It stands on a short stone foot.",
      "behind": "Frost.",
-     "in": "You find nothing inside.",
+     "in": "The sign is cut deep, so frost cannot fill it.",
+     "invites": null,
      "note": "the game draws the sign",
      "draft": "story editor"
     },
@@ -3539,9 +2926,10 @@
      "painted_in": "TS03",
      "paint": "a bare stone pivot",
      "at": "A stone pivot, with a sun cradle on it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "A round stone foot, polished by turning.",
+     "behind": "Bare rock, and the edge of the terrace.",
+     "in": "Its socket is smooth and dry.",
+     "invites": null,
      "note": "the game draws the working cradle, which turns",
      "draft": "story editor"
     },
@@ -3558,8 +2946,13 @@
      "paint": "A sun cradle",
      "at": "A sun cradle like the others, but this one moves when you lean on it. It swivels with a low grinding sound.",
      "under": "It turns on its pivot, smooth and worn.",
-     "behind": "Nothing hides behind it.",
+     "behind": "Its shadow swings when it turns.",
      "in": "An empty hollow, the size of a lantern.",
+     "invites": {
+      "verb": "Turn the cradle",
+      "hint": "This cradle rocks a little when you brush it.",
+      "find": "It swivels with a low grinding sound."
+     },
      "note": "cut-out: 'A sun cradle' on sheet TP3, turned left or right, and with the lantern in it",
      "draft": "story editor"
     },
@@ -3577,7 +2970,12 @@
      "at": "A low, flat rest stone.",
      "under": "It is set into the ground.",
      "behind": "Tucked behind it, out of the wind: a lantern, dark and empty.",
-     "in": "You find nothing inside.",
+     "in": "A shallow dip on top, worn by things set down.",
+     "invites": {
+      "verb": "Look behind the stone",
+      "hint": "Something dark shows past its edge.",
+      "find": "A lantern, dark and empty."
+     },
      "draft": "story editor"
     },
     {
@@ -3592,9 +2990,10 @@
      "painted_in": "TP3",
      "paint": "a portable Oshari lantern",
      "at": "A portable lantern: a cage of dark stone ribs filled with honeycomb glowsap, and a braided cord to carry it by.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
+     "under": "Its base is flat, made to stand in a cradle.",
+     "behind": "Its cord is knotted at the back.",
      "in": "Its glowsap is dark. It holds no light now.",
+     "invites": null,
      "note": "cut-out: 'a portable Oshari lantern' on sheet TP3, half hidden",
      "draft": "story editor"
     },
@@ -3610,9 +3009,10 @@
      "painted_in": "TS03",
      "paint": "A steep stone stair",
      "at": "A steep stair climbs straight up the terraces. The Oshari carried their empty lanterns up this way.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Each step is worn hollow by small feet.",
+     "behind": "It climbs on to the top terrace.",
      "in": "Stone steps, worn hollow in the middle.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3627,9 +3027,10 @@
      "painted_in": "TS03",
      "paint": "a wide pale road",
      "at": "A wide pale road curves away round the hill.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Paving, laid flat and even.",
+     "behind": "It curves away round the hill.",
      "in": "Two long grooves run along it.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -3641,75 +3042,6 @@
    },
    "states": [],
    "things": [
-    {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS04",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS04",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS04",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS04",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
     {
      "id": "great_cradle",
      "words": [
@@ -3724,8 +3056,9 @@
      "paint": "one great sun cradle",
      "at": "One great sun cradle, much bigger than the rest. It still holds the full sun, the last light in the valley.",
      "under": "A massive pivot, frozen still.",
-     "behind": "You find nothing behind it.",
+     "behind": "Its shadow reaches all the way down the terrace.",
      "in": "A hollow far too big for any lantern you have seen.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3742,9 +3075,10 @@
      "painted_in": "TS04",
      "paint": "a smooth bare patch on the rim",
      "at": "Pressed into the great cradle's rim: a handprint with four fingers. Every other print you have seen has three.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The rim is thick and smooth under it.",
+     "behind": "The far side of the rim has no print.",
      "in": "The print is pressed deep, as if the stone was soft once.",
+     "invites": null,
      "note": "the game draws it",
      "draft": "story editor"
     },
@@ -3759,9 +3093,10 @@
      "painted_in": "TS04",
      "paint": "a row of ordinary sun cradles",
      "at": "A row of sun cradles, all turned to the sun.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Each sits on its own pivot.",
+     "behind": "Their shadows fall in a neat line.",
      "in": "Each holds an empty, frosted lantern hollow.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3777,8 +3112,9 @@
      "paint": "one small cradle, half their size",
      "at": "At the end of the row, a small cradle, half the size of the others, with its own small rod.",
      "under": "It sits on its own small pivot, frozen now.",
-     "behind": "You find nothing behind it.",
+     "behind": "A little shadow, beside the big ones.",
      "in": "A small lantern hollow. Its rim is worn smooth by small hands.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3793,9 +3129,10 @@
      "painted_in": "TS04",
      "paint": "A small square stone plaque",
      "at": "A plaque at the end of the row, with a family sign: a curl.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Its foot is cracked with frost.",
+     "behind": "The valley, far below.",
+     "in": "The curl is cut deep and clean.",
+     "invites": null,
      "note": "the game draws it: the curl",
      "draft": "story editor"
     },
@@ -3812,9 +3149,10 @@
      "painted_in": "TS04",
      "paint": "the whole valley far below",
      "at": "The whole valley lies below you. This is the last place the sun will leave.",
-     "under": "It is too far away. From here you see only its shape.",
+     "under": "Far below, the domes, tiny in shadow.",
      "behind": "The edge drops away steeply.",
-     "in": "It is too far away to see into.",
+     "in": "The whole valley, from the terraces to the fog.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -3830,75 +3168,6 @@
    ],
    "things": [
     {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS05",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS05",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS05",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS05",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
-    {
      "id": "domes",
      "words": [
       "domes",
@@ -3911,9 +3180,10 @@
      "painted_in": "TS05",
      "paint": "Round houses of grey stone blocks",
      "at": "Round stone houses with domed roofs. Each one hums its own steady note in the wind. Together they make one long, slow chord.",
-     "under": "You find nothing underneath.",
+     "under": "Each dome sits on a ring of big fitted blocks.",
      "behind": "More frost, and the stream.",
      "in": "Dark and cold inside: a low hearth with a flat cooking stone, and a sleeping shelf.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3928,9 +3198,10 @@
      "painted_in": "TS05",
      "paint": "dotted with small round holes",
      "at": "Small round holes all over each roof. The wind sings through them.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The holes go right through the roof.",
+     "behind": "Wind comes out the far side, singing.",
      "in": "Wind, and a low hum.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -3946,9 +3217,10 @@
      "painted_in": "TS05",
      "paint": "one large dome, its roof holes packed shut",
      "at": "A large dome that does not sing. Its roof holes are packed with rust-red dust.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Red dust has drifted round its foot.",
+     "behind": "Its shady side is thick with frost.",
      "in": "Dark and still. A low hearth, a sleeping shelf, and red dust on the floor.",
+     "invites": null,
      "note": "state TS05b: the holes are clear, and the dome sings again",
      "draft": "story editor",
      "states": {
@@ -3967,9 +3239,14 @@
      "painted_in": "TS05",
      "paint": "red dust spilled down its side",
      "at": "Rust-red dust packed into the holes. You look closely. Some of the grains are moving.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "More red dust, packed tight.",
+     "behind": "The dust fills the holes right through.",
      "in": "The grains crackle, very softly, like a whisper.",
+     "invites": {
+      "verb": "Brush the dust",
+      "hint": "Some of the grains are moving.",
+      "find": "The grains scatter, hissing, and pour away to a pile nearby."
+     },
      "draft": "story editor",
      "states": {
       "TS05b": "gone in this state"
@@ -3988,9 +3265,10 @@
      "painted_in": "TS05",
      "paint": "a round arched doorway",
      "at": "A round arched doorway, just tall enough for you.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "A worn stone sill, hollowed by feet.",
+     "behind": "Inside, the dark.",
      "in": "A low hearth, with a flat cooking stone over a hollow made for a lantern. The stone is worn smooth in the middle and scratched round the edges.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4009,6 +3287,11 @@
      "under": "The ground, and a little frost.",
      "behind": "The cord hangs from a stone peg.",
      "in": "Each bead holds a tiny three-fingered print.",
+     "invites": {
+      "verb": "Count the beads",
+      "hint": "Some beads are large, and some are very small.",
+      "find": "One bead on the curl cord is the smallest of all, and the newest."
+     },
      "note": "the game draws them",
      "draft": "story editor"
     },
@@ -4025,9 +3308,10 @@
      "painted_in": "TS05",
      "paint": "a small clay tag",
      "at": "Clay tags stamped with family signs: a curl, a ladder, three dots, a leaf. They clack together in the wind.",
-     "under": "You find nothing underneath.",
+     "under": "Each tag hangs from the top of its cord.",
      "behind": "Only the door frame.",
-     "in": "You find nothing inside.",
+     "in": "Each sign is pressed into the clay before it was baked.",
+     "invites": null,
      "note": "the game draws it: a curl, a ladder, three dots, a leaf",
      "draft": "story editor"
     },
@@ -4044,8 +3328,9 @@
      "paint": "A stream runs across the back",
      "at": "A thin stream in a channel of fitted stone, iced at its edges.",
      "under": "Pale pebbles on the bottom, very cold.",
-     "behind": "You find nothing behind it.",
+     "behind": "Beyond it, the frosty slope.",
      "in": "Very cold water, running fast.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4062,8 +3347,9 @@
      "paint": "Fessk, from the attached",
      "at": "Rust-red grains, thousands of them, clinging together. Two striped pebbles blink at you.",
      "under": "Grains, and more grains.",
-     "behind": "Nothing hides behind it.",
+     "behind": "The grains reach back into the roof holes.",
      "in": "The grains shift, and crackle. Ssst.",
+     "invites": null,
      "note": "cut-out on sheet TP2; in the roof (TS05) it shows as the packed holes and the trickle",
      "draft": "story editor"
     }
@@ -4077,75 +3363,6 @@
    },
    "states": [],
    "things": [
-    {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS06",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS06",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS06",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS06",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
     {
      "id": "washing_stones",
      "words": [
@@ -4161,8 +3378,9 @@
      "paint": "a row of flat grey washing stones",
      "at": "Flat washing stones line the bank, each worn into a shallow bowl by years of scrubbing.",
      "under": "The bank, and running water.",
-     "behind": "You find nothing behind it.",
+     "behind": "The stream, sliding past.",
      "in": "A shallow bowl, rubbed smooth.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4176,9 +3394,10 @@
      "painted_in": "TS06",
      "paint": "a bare dry bowl",
      "at": "The nearest washing stone. A scrubbing stone still sits in its bowl.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The bank, firm and stony.",
+     "behind": "The water, very close.",
      "in": "Dry. A little frost.",
+     "invites": null,
      "note": "the game draws it",
      "draft": "story editor"
     },
@@ -4193,9 +3412,10 @@
      "painted_in": "TP3",
      "paint": "A flat scrubbing stone",
      "at": "A scrubbing stone, with three finger grooves worn into its top.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
-     "in": "There is nothing inside.",
+     "under": "Smooth and flat, made to rub cloth against.",
+     "behind": "Its back is rough and plain.",
+     "in": "Solid stone, worn thin in the middle.",
+     "invites": null,
      "note": "cut-out 'a flat scrubbing stone' on sheet TP3; the game draws them: three",
      "draft": "story editor"
     },
@@ -4210,9 +3430,10 @@
      "painted_in": "TP3",
      "paint": "A reed basket",
      "at": "A reed basket, its weave gone stiff and grey. Someone meant to come back and finish the washing.",
-     "under": "Only the ground where it lay.",
-     "behind": "Nothing behind it.",
+     "under": "Its bottom is woven tight, still whole.",
+     "behind": "Its handle is cracked.",
      "in": "Empty, except for frost.",
+     "invites": null,
      "note": "cut-out 'A reed basket' on sheet TP3",
      "draft": "story editor"
     },
@@ -4229,8 +3450,9 @@
      "paint": "The stream runs across the back",
      "at": "The stream runs wider here, with thin ice at its edges.",
      "under": "Pale pebbles on the bottom, very cold.",
-     "behind": "You find nothing behind it.",
+     "behind": "The far bank, and the domes beyond.",
      "in": "Cold, clear water over pale stones.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4245,9 +3467,10 @@
      "painted_in": "TS06",
      "paint": "low grey-green bushes",
      "at": "Low bushes, stiff with frost. They crackle when the wind moves them.",
-     "under": "Only bare ground, and a little frost.",
+     "under": "Roots in the red dust.",
      "behind": "Bare rock.",
      "in": "Twigs, and frost.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4261,9 +3484,10 @@
      "painted_in": "TS06",
      "paint": "The domes stand small at the back",
      "at": "The round houses, back up the hollow. Their chord drifts down to you.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "The hollow, in shadow.",
+     "behind": "The ridge you came down.",
+     "in": "Too far to see in. Their chord drifts down to you.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -4276,75 +3500,6 @@
    },
    "states": [],
    "things": [
-    {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS07",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS07",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS07",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS07",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
     {
      "id": "combs",
      "words": [
@@ -4361,7 +3516,8 @@
      "at": "Thin stone slabs, taller than you, stand in rows like the teeth of a giant comb.",
      "under": "Each slab is sunk deep in the rock.",
      "behind": "The next row, and the next, all white.",
-     "in": "You find nothing inside.",
+     "in": "Solid stone, thin as a door.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4376,9 +3532,10 @@
      "painted_in": "TS07",
      "paint": "carved ridges, thick with frost",
      "at": "Fine ridges are carved into each slab's shady face. Frost grows thickest along them. As you watch, new crystals spread.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The lowest ridges end at the gutter.",
+     "behind": "The sunny face is smooth, with no frost.",
      "in": "Frost, growing.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4393,9 +3550,10 @@
      "painted_in": "TS07",
      "paint": "a narrow stone gutter lined with pale moss",
      "at": "At the foot of the slabs, a stone gutter lined with pale moss.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Fitted stone, sloping gently downhill.",
+     "behind": "The slabs above them, white.",
      "in": "Moss, damp underneath. Water ran here once.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4409,9 +3567,10 @@
      "painted_in": "TS07",
      "paint": "one stone channel",
      "at": "The gutters join into one channel. It runs away towards the pale knoll.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Stone, sloping down towards the knoll.",
+     "behind": "It runs on round the hill.",
      "in": "Dry now, and frosted.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4426,9 +3585,10 @@
      "painted_in": "TS07",
      "paint": "bare cold ground with no shelter",
      "at": "Open ground, with no shelter at all. The wind cuts across it, and frost grows fast.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Cracked rock, and frost thick in every crack.",
+     "behind": "Nothing stops the wind here.",
+     "in": "Cold, bare rock.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4442,9 +3602,10 @@
      "painted_in": "TS07",
      "paint": "golden terraces glitter",
      "at": "Across the stream, the terraces glitter.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "Across the stream, the foot of the steps.",
+     "behind": "The hill rises behind them.",
+     "in": "Gold, glinting in the last sun.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4463,6 +3624,7 @@
      "under": "Its legs end in wide flat pads.",
      "behind": "Steam drifting off into the dusk.",
      "in": "Its water ripples, as if it is about to speak.",
+     "invites": null,
      "note": "cut-out on sheet TP1",
      "draft": "story editor"
     }
@@ -4476,75 +3638,6 @@
    "states": [],
    "things": [
     {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS08",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS08",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS08",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS08",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
-    {
      "id": "alcove",
      "words": [
       "alcove",
@@ -4557,9 +3650,10 @@
      "painted_in": "TS08",
      "paint": "a deep recess, wind-sheltered",
      "at": "A deep recess in the rock, out of the wind. No frost inside. No hum. Only quiet.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Its floor is dry, dusted with red.",
+     "behind": "The back of the recess, smooth and warm.",
      "in": "Still air, a little warmth from the panel, and silence.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4575,8 +3669,9 @@
      "paint": "one still glowsap panel",
      "at": "One glowsap panel, glowing low and steady. It is warm, and it makes no sound at all.",
      "under": "It is set into the rock.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "behind": "Warm rock all round it.",
+     "in": "Old glowsap, holding the last of its light.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4591,9 +3686,10 @@
      "painted_in": "TS08",
      "paint": "a rest stone",
      "at": "A rest stone, with a lantern-shaped hollow on top where a carrier could set a lantern down.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "It is set in the ground.",
+     "behind": "The recess, sheltered.",
      "in": "A hollow just the shape of a lantern. Empty.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4608,9 +3704,10 @@
      "painted_in": "TS08",
      "paint": "a low rock bank",
      "at": "A low bank of rock. Behind it, the wind goes by without you.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Rock, cracked and frosted.",
+     "behind": "Behind it, the wind goes by without you.",
+     "in": "Solid rock.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4625,9 +3722,10 @@
      "painted_in": "TP2",
      "paint": "settled in a smooth, calm dome",
      "at": "Fessk has settled into a smooth, low mound. Its pebble eyes are half closed.",
-     "under": "Only bare ground, and a little frost.",
-     "behind": "Nothing hides behind it.",
+     "under": "Grains, settled and still.",
+     "behind": "The warm back of the recess.",
      "in": "The grains are very still.",
+     "invites": null,
      "note": "cut-out on sheet TP2, settled",
      "draft": "story editor"
     }
@@ -4644,75 +3742,6 @@
    "states": [],
    "things": [
     {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS09",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS09",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS09",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS09",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
-    {
      "id": "road9",
      "words": [
       "road",
@@ -4725,8 +3754,9 @@
      "paint": "a wide pale paved road",
      "at": "A wide pale road. It curves gently round the hill instead of plunging down.",
      "under": "Paving stones, set deep.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "behind": "It curves on round the shoulder of the hill.",
+     "in": "Its stones are worn smooth by sledges.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4741,9 +3771,10 @@
      "painted_in": "TS09",
      "paint": "Two smooth grooves",
      "at": "Two smooth grooves run side by side, worn into the paving by sledge runners. They lead all the way to the Spiral.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Smooth stone, polished by runners.",
+     "behind": "They run on, side by side, out of sight.",
      "in": "Smooth, worn by thousands of trips.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4759,9 +3790,10 @@
      "painted_in": "TS09",
      "paint": "two rest stones",
      "at": "Rest stones stand beside the road, each with a lantern-shaped hollow on top.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Each is set deep beside the road.",
+     "behind": "Frost on their shady side.",
      "in": "An empty, frosted hollow.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4776,8 +3808,9 @@
      "paint": "an old wooden sledge",
      "at": "An old wooden sledge lies on its side in the frost. One runner is cracked. Its rack of lantern hoops is empty.",
      "under": "Frost, and the grooves it slid out of.",
-     "behind": "Nothing hides behind it.",
+     "behind": "Its broken runner sticks out behind.",
      "in": "Empty hoops.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4791,9 +3824,10 @@
      "painted_in": "TS09",
      "paint": "one runner cracked",
      "at": "A cracked runner. The sledge could not go on.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "The frost under it is undisturbed.",
+     "behind": "The crack shows on both sides.",
      "in": "The crack runs right through.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4807,9 +3841,10 @@
      "painted_in": "TS09",
      "paint": "its rack of round lantern hoops empty",
      "at": "Round hoops to hold lanterns on the ride. All empty.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Their bottoms are worn by lantern bases.",
+     "behind": "The sledge's rack, bare wood.",
+     "in": "Empty, each just the size of a lantern.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4823,9 +3858,10 @@
      "painted_in": "TS09",
      "paint": "A narrow side path",
      "at": "A narrow path goes down to a sheltered spot.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Smaller paving, uneven.",
+     "behind": "It goes down to a sheltered spot.",
+     "in": "Frost lies thinner here.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -4842,75 +3878,6 @@
    "states": [],
    "things": [
     {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS10",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS10",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS10",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS10",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
-    {
      "id": "pit",
      "words": [
       "pit",
@@ -4923,9 +3890,14 @@
      "painted_in": "TS10",
      "paint": "a wide round pit",
      "at": "A wide round pit opens in the rock. A ramp curls down its wall into the dark. Warm air rises out of it.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "The ramp curls down and down into the dark.",
+     "behind": "The pale knoll rises behind it.",
      "in": "Far down at the bottom: a dark round doorway, and beside it a great round slab, rolled back and waiting.",
+     "invites": {
+      "verb": "Lean over the edge",
+      "hint": "Mist curls up out of it.",
+      "find": "The warmth touches your face."
+     },
      "draft": "story editor"
     },
     {
@@ -4941,8 +3913,9 @@
      "paint": "warm mist rises from it",
      "at": "Warm mist, glowing orange where the low sun catches it. You lean over the edge, and the warmth touches your face.",
      "under": "Warm air, rising from far below.",
-     "behind": "You find nothing behind it.",
+     "behind": "The knoll, blurred by mist.",
      "in": "Warm, damp air.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4956,9 +3929,10 @@
      "painted_in": "TS10",
      "paint": "Two smooth grooves run across the ground",
      "at": "The same two runner grooves from the road curl down the ramp and vanish below.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "They follow the ramp all the way down.",
+     "behind": "They come from the road behind you.",
+     "in": "Polished smooth by sledge runners.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4973,9 +3947,10 @@
      "painted_in": "TS10",
      "paint": "a rounded knoll of pale, smooth stone",
      "at": "Pale, smooth stone, rounded like a loaf. Nothing else in the valley looks like it.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Its foot is wet where the mist settles.",
+     "behind": "The valley ends behind it.",
+     "in": "Solid pale stone, smooth as an egg.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -4989,9 +3964,10 @@
      "painted_in": "TS10",
      "paint": "short steps cut into it",
      "at": "Short steps are cut into the knoll, up to the stone cap on top.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Each step is cut into the knoll itself.",
+     "behind": "They climb to the top.",
+     "in": "Shallow steps, worn in the middle.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5006,9 +3982,10 @@
      "painted_in": "TS10",
      "paint": "a squat mushroom-shaped stone cap",
      "at": "On top of the knoll, a squat stone shape like a mushroom.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "It sits right above the pit.",
+     "behind": "Sky.",
+     "in": "Too far up to see into.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5025,9 +4002,10 @@
      "painted_in": "TS10",
      "paint": "a round dark doorway the size of a door",
      "at": "A round slab of pale stone, set into the knoll's face. There is no handle on this side.",
-     "under": "You find nothing underneath.",
+     "under": "It sits in a curved groove in the rock.",
      "behind": "Only the knoll.",
      "in": "It is shut fast.",
+     "invites": null,
      "note": "the slab is a cut-out (TP6, 'the outlet slab'); after the first escape it is rolled aside and the doorway stands open",
      "draft": "story editor"
     },
@@ -5042,9 +4020,10 @@
      "painted_in": "TS10",
      "paint": "A stone channel runs along the foot of the knoll",
      "at": "The stone channel from the combs runs along the foot of the knoll.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
+     "under": "Fitted stone, sloping down.",
+     "behind": "It runs on into the hill.",
      "in": "Dry, frosted.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5059,9 +4038,14 @@
      "painted_in": "TS10",
      "paint": "a round stone mouth",
      "at": "The channel disappears into the hill through a round stone mouth.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "The channel slides into it.",
+     "behind": "The hill.",
      "in": "Dark. Far inside, water drips, and something goes tunk.",
+     "invites": {
+      "verb": "Listen at the mouth",
+      "hint": "A faint sound comes out of it now and then.",
+      "find": "Tunk... tunk... far away inside the hill."
+     },
      "draft": "story editor"
     }
    ]
@@ -5074,75 +4058,6 @@
    },
    "states": [],
    "things": [
-    {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS11",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS11",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS11",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS11",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
     {
      "id": "cap",
      "words": [
@@ -5159,6 +4074,7 @@
      "under": "Under the cap, a round grate is set into the rock.",
      "behind": "The night wind, cold, from the dark side of the sky.",
      "in": "Wind rushes into its holes and is pushed down.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5171,9 +4087,10 @@
      "painted_in": "TS11",
      "paint": "four short stone legs",
      "at": "Four short stone legs, frosted on their windward side.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "Each leg stands on the pale rock.",
+     "behind": "Wind whistles between them.",
+     "in": "Solid stone, short and thick.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5186,9 +4103,10 @@
      "painted_in": "TS11",
      "paint": "a ring of round holes",
      "at": "Round holes, only on the wind's side.",
-     "under": "It is a space. There is nothing to lift.",
-     "behind": "The space ends in rock.",
+     "under": "Each hole slants downward.",
+     "behind": "The other side of the rim has no holes at all.",
      "in": "Wind rushes in, cold.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5204,8 +4122,13 @@
      "paint": "a round stone grate with exactly three thick stone bars",
      "at": "A round grate. Its three stone bars meet in the middle like a three-fingered hand spread flat. You hold your hand over it: cold air is pulling down into the hill.",
      "under": "A shaft, going down into the hill.",
-     "behind": "You find nothing behind it.",
+     "behind": "The cap's shadow.",
      "in": "Dark. You put your ear close. From very far below: tunk... tunk...",
+     "invites": {
+      "verb": "Listen at the grate",
+      "hint": "Cold air pulls at your hand.",
+      "find": "From very far below: tunk... tunk..."
+     },
      "draft": "story editor"
     },
     {
@@ -5220,8 +4143,9 @@
      "paint": null,
      "at": "Specks of dust drift towards the grate and slip down into it.",
      "under": "The grate.",
-     "behind": "You find nothing behind it.",
+     "behind": "More dust, drifting in.",
      "in": "Only drifting dust.",
+     "invites": null,
      "note": "drawn by the game: the moving dust",
      "draft": "story editor"
     },
@@ -5236,9 +4160,10 @@
      "painted_in": "TS11",
      "paint": "The valley lies far below",
      "at": "The whole valley lies far below.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "The Spiral's mist, right below you.",
+     "behind": "The ridge where you landed.",
+     "in": "The domes, the terraces, the combs, all small.",
+     "invites": null,
      "draft": "story editor"
     }
    ]
@@ -5251,75 +4176,6 @@
    "states": [],
    "things": [
     {
-     "id": "ground",
-     "words": [
-      "ground",
-      "rock",
-      "plates",
-      "stone"
-     ],
-     "where": "everywhere",
-     "carry": "fixed",
-     "painted_in": "TS12",
-     "paint": "dark purple-grey rock cracked into wide flat plates",
-     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
-     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
-     "behind": "The plates run on and on, the same in every direction.",
-     "in": "It is solid rock.",
-     "draft": "story editor"
-    },
-    {
-     "id": "dust",
-     "words": [
-      "dust",
-      "red dust",
-      "cracks"
-     ],
-     "where": "in the cracks",
-     "carry": "fixed",
-     "painted_in": "TS12",
-     "paint": "rust-red dust packed in the cracks",
-     "at": "Rust-red dust, packed hard into every crack.",
-     "under": "Hard rock under the dust.",
-     "behind": "You find nothing behind it.",
-     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
-     "draft": "story editor"
-    },
-    {
-     "id": "frost",
-     "words": [
-      "frost",
-      "ice",
-      "white"
-     ],
-     "where": "along every shadow",
-     "carry": "fixed",
-     "painted_in": "TS12",
-     "paint": "white frost outlines every shadow",
-     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
-     "under": "Cold rock under a thin white crust.",
-     "behind": "You find nothing behind it.",
-     "in": "A thin crust. It crunches under your fingertip.",
-     "draft": "story editor"
-    },
-    {
-     "id": "sun",
-     "words": [
-      "sun",
-      "sky",
-      "sunset"
-     ],
-     "where": "low on the left",
-     "carry": "far",
-     "painted_in": "TS12",
-     "paint": "huge dim orange sun",
-     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
-     "under": "It is far, far away.",
-     "behind": "Only sky behind it, going violet.",
-     "in": "It is too bright to look into for long.",
-     "draft": "story editor"
-    },
-    {
      "id": "fog",
      "words": [
       "fog",
@@ -5331,9 +4187,10 @@
      "painted_in": "TS12",
      "paint": "a thick, still bank of grey-white fog",
      "at": "A thick bank of fog. It does not move, even in this wind.",
-     "under": "It is too far away. From here you see only its shape.",
+     "under": "It fills the valley right to the bottom.",
      "behind": "You cannot see past it.",
      "in": "Grey, and grey, and grey.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5349,9 +4206,10 @@
      "painted_in": "TS12",
      "paint": "one faint, blurred smudge of cold blue",
      "at": "For a moment, a cold blue light, deep inside the fog. Then it is gone.",
-     "under": "It is too far away. From here you see only its shape.",
-     "behind": "It is too far away to see behind.",
-     "in": "It is too far away to see into.",
+     "under": "Fog.",
+     "behind": "Fog, and more fog.",
+     "in": "You cannot tell what it is.",
+     "invites": null,
      "note": "a lead for a future visit (open)",
      "draft": "story editor"
     },
@@ -5367,9 +4225,10 @@
      "painted_in": "TS12",
      "paint": "A few frosted boulders",
      "at": "Frosted boulders, rounded by wind.",
-     "under": "Only bare ground, and a little frost.",
+     "under": "Frozen to the rock.",
      "behind": "Frost, and wind.",
-     "in": "There is nothing inside.",
+     "in": "Solid, and very cold.",
+     "invites": null,
      "draft": "story editor"
     },
     {
@@ -5384,9 +4243,149 @@
      "painted_in": "TS12",
      "paint": "a rocky edge above the fog",
      "at": "The ground ends at a rocky edge. Below it, only fog.",
-     "under": "You find nothing underneath.",
-     "behind": "You find nothing behind it.",
-     "in": "You find nothing inside.",
+     "under": "A long drop into the fog.",
+     "behind": "The fog bank.",
+     "in": "Cracked rock, crumbling at the lip.",
+     "invites": null,
+     "draft": "story editor"
+    }
+   ]
+  }
+ },
+ "everywhere": {
+  "outdoor": {
+   "painted_in_every": "TS screens (the style paragraph)",
+   "things": [
+    {
+     "id": "ground",
+     "words": [
+      "ground",
+      "rock",
+      "plates",
+      "stone"
+     ],
+     "where": "everywhere",
+     "carry": "fixed",
+     "painted_in": "TS01",
+     "paint": "dark purple-grey rock cracked into wide flat plates",
+     "at": "Dark purple-grey rock, cracked into wide flat plates. It is cold through your boots.",
+     "under": "You prise up a loose edge. More rock underneath, and a breath of colder air.",
+     "behind": "The plates run on and on, the same in every direction.",
+     "in": "It is solid rock.",
+     "invites": null,
+     "draft": "story editor"
+    },
+    {
+     "id": "dust",
+     "words": [
+      "dust",
+      "red dust",
+      "cracks"
+     ],
+     "where": "in the cracks",
+     "carry": "fixed",
+     "painted_in": "TS01",
+     "paint": "rust-red dust packed in the cracks",
+     "at": "Rust-red dust, packed hard into every crack.",
+     "under": "Hard rock under the dust.",
+     "behind": "More cracks, more dust, as far as you can see.",
+     "in": "You press a finger into it. It is packed tight, and it crackles, very softly.",
+     "invites": null,
+     "draft": "story editor"
+    },
+    {
+     "id": "frost",
+     "words": [
+      "frost",
+      "ice",
+      "white"
+     ],
+     "where": "along every shadow",
+     "carry": "fixed",
+     "painted_in": "TS01",
+     "paint": "white frost outlines every shadow",
+     "at": "White frost runs along the edge of every shadow. You watch a while: it creeps forward as the sun sinks.",
+     "under": "Cold rock under a thin white crust.",
+     "behind": "The shadow it outlines, cold and blue.",
+     "in": "A thin crust. It crunches under your fingertip.",
+     "invites": null,
+     "draft": "story editor"
+    },
+    {
+     "id": "sun",
+     "words": [
+      "sun",
+      "sky",
+      "sunset"
+     ],
+     "where": "low on the left",
+     "carry": "far",
+     "painted_in": "TS01",
+     "paint": "huge dim orange sun",
+     "at": "A huge, dim orange sun rests low over the hills. It has been setting for days, and it will take days more.",
+     "under": "It is far, far away.",
+     "behind": "Only sky behind it, going violet.",
+     "in": "It is too bright to look into for long.",
+     "invites": null,
+     "draft": "story editor"
+    }
+   ]
+  },
+  "cave": {
+   "painted_in_every": "TC screens (the style paragraph)",
+   "things": [
+    {
+     "id": "walls",
+     "words": [
+      "wall",
+      "walls",
+      "rock",
+      "stone"
+     ],
+     "where": "all round",
+     "carry": "fixed",
+     "painted_in": "TC02",
+     "paint": "purple-grey stone, carved smooth",
+     "at": "Purple-grey stone, carved smooth where hands worked it, rough higher up.",
+     "under": "The floor meets it in a worn curve.",
+     "behind": "Solid rock, and more rock.",
+     "in": "Solid rock, cool under your palm.",
+     "invites": null,
+     "draft": "story editor"
+    },
+    {
+     "id": "floor",
+     "words": [
+      "floor",
+      "ground"
+     ],
+     "where": "everywhere",
+     "carry": "fixed",
+     "painted_in": "TC02",
+     "paint": "the floor runs to the bottom edge",
+     "at": "Smooth, worn stone. Many feet walked here, for a very long time.",
+     "under": "Solid rock.",
+     "behind": "Dust, swept into the corners long ago.",
+     "in": "Stone right down, as far as anyone ever dug.",
+     "invites": null,
+     "draft": "story editor"
+    },
+    {
+     "id": "glow",
+     "words": [
+      "glow",
+      "glowsap",
+      "light"
+     ],
+     "where": "in the walls",
+     "carry": "fixed",
+     "painted_in": "TC02",
+     "paint": "warm honey-gold glow from glowsap",
+     "at": "Honey-gold glowsap, glowing softly. When you hold your hand near it, it is warm, like a stone left in the sun.",
+     "under": "It is set deep into the rock.",
+     "behind": "Rock, warmed a little by it.",
+     "in": "Clear gold, like hardened honey. Light seems to live inside it.",
+     "invites": null,
      "draft": "story editor"
     }
    ]

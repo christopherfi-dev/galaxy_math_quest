@@ -130,7 +130,34 @@ for sc, s in V['screens'].items():
                 if ORDERS.match(sent): bad(f'{sc}/{t["id"]}: an order or a job ask: {sent[:60]}')
     for k in s.get('states', []):
         if k not in BOX: bad(f'{sc}: state {k} has no box')
-if n < 240: bad(f'only {n} visible things')
+if n < 200: bad(f'only {n} visible things')
+# the shared things, listed once
+for where, code in (('outdoor', 'TS01'), ('cave', 'TC02')):
+    e = V.get('everywhere', {}).get(where)
+    if not e: bad(f'no everywhere list for {where}'); continue
+    for t in e['things']:
+        for key in ('at', 'under', 'behind', 'in'):
+            if not (t.get(key) or '').strip(): bad(f'everywhere/{t["id"]}: no answer for look {key}')
+        if t['paint'] not in BOX[code]: bad(f'everywhere/{t["id"]}: "{t["paint"]}" is not in the style words')
+        if t.get('draft') != 'story editor': bad(f'everywhere/{t["id"]}: not marked as a draft')
+# no answer repeated more than five times, and none that only says nothing is there
+from collections import Counter
+allrows = [t for s in V['screens'].values() for t in s['things']] + [t for e in V.get('everywhere', {}).values() for t in e['things']]
+cnt = Counter(t[k] for t in allrows for k in ('at', 'under', 'behind', 'in'))
+for line, k in cnt.items():
+    if k > 5: bad(f'a line used {k} times: {line[:60]}')
+    if re.fullmatch(r"You find nothing\b.*|Nothing (is |hides )?(under|behind|inside|in)\b.*|There is nothing (inside|under|behind).*|Nothing behind it\.", line):
+        bad(f'an answer that only says nothing: {line}')
+# invites: null or verb, hint, find; after: a real picture code
+for sc, s in V['screens'].items():
+    for t in s['things']:
+        if 'invites' not in t: bad(f'{sc}/{t["id"]}: no invites field')
+        elif t['invites'] is not None and not all((t['invites'].get(k) or '').strip() for k in ('verb', 'hint', 'find')):
+            bad(f'{sc}/{t["id"]}: invites needs a verb, a hint and a find')
+        for k in t.get('after', {}):
+            if k not in BOX: bad(f'{sc}/{t["id"]}: after {k}, which is no picture')
+nb = sum(1 for s in V['screens'].values() for t in s['things'] if t.get('invites'))
+if nb > 2 * len(V['screens']): bad(f'{nb} invites: more than two buttons a screen on average')
 
 # ---- 5. nothing asks for a word, a number, a sign or a mark ---------------------------------------------------------------
 FORBID = re.compile(r'\b(writ\w*|label\w*|letter\w*|words?|numbers?|numerals?|digits?|text|signs?|symbols?|hand ?prints?|'
