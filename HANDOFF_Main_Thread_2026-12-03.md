@@ -42,7 +42,13 @@
     4. Ilvo's size wording.
   - The thread's cfb6747 crossed with that message. It fixed (1): the help pairs are 4 and 10 → 20, 6 and 9 → 18, 6 and 10 → 30, and the example 4 and 6 → 12, all recomputed here; the examples work either way. It also marks every line as a draft, and its check now fails on digits, maths words and orders in child lines.
   - Still to do, and sent back: 495 "nothing" answers (reworded, not rethought), the far lantern's state, and Ilvo's size wording.
-  - Not merged yet. When the fixed commit comes, check it, then put D1 to D3 to Marc.
+  - **fcb47fc fixed the rest, and it is merged into the work branch** (5f3e728).
+    - Every look answer is now specific. No answer only says "nothing", and no line is used more than 5 times (844 answers, 777 of them different).
+    - Shared things are listed once, under `everywhere`.
+    - 20 `invites` (a verb, a hint and a find; about one per screen), ready for Marc's touching-things decision.
+    - The far views change after TC07b, and the TP1 size wording is fixed.
+    - tamber_promptbook_test PASS.
+  - **Next:** Marc's D1 (the look; pick C), D2 (Ilvo's size; pick A) and D3 (all now, or sittings 1 and 2 first; pick B). Then he makes the pictures, and the main thread checks them.
 
 **8 December: all live.** Marc updated his server to 124.21 (server 0.4.4, cards v1.5), did step 7 on the Desk, and said "I changed the setting. Push it to the live class." The class link is 124.21 (966ee2c, Pages branch fast-forwarded). **Next [Proposal]: server 0.4.5** in the next server update: the Desk log-in fix (a call with the `X-GMQ-Session` header does not use the cookie; tested locally), and the Desk clears its "not the teacher password" line after a good log-in. Until then: the Desk in a private window, or with the game's tabs closed (Marc confirmed the private window works).
 

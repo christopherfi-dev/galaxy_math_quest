@@ -1944,3 +1944,4 @@ These are Marc's words, tidied. They are not on the form above.
   - Delivered by the Tamber thread (96667d6): 44 pictures, about 91 minutes, in look C.
   - Its prop boxes are detailed, as Marc asked ("very detailed descriptions for the image props like we did before"). They give sizes against a child, materials, each state, and the names of the cut-outs.
   - Four fixes were sent back before it goes to Marc. The biggest: 542 of its 1,180 look answers say "nothing", the thing Marc found not fun on Tally Station the same day.
+  - Fixed by the Tamber thread (fcb47fc) and merged on 8 December. No look answer only says "nothing" now, and none is used more than five times. About 20 things invite a single action, each with a hint (for example "Lift the mat": one corner bulges). Sent to Marc with D1 to D3.
