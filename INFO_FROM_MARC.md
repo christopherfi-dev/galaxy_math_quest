@@ -2028,3 +2028,22 @@ These are Marc's words, tidied. They are not on the form above.
   - Options: (A) change those three to say what is wrong without naming the item, as the drone now does; (B) keep them.
   - Pick: A.
   - Either way, keep the items' own words: the wrench "Good for screws and loose arms", the oil can "Good for rusty things", Nok's locker "a thin slot, just the size of a card". They are clues the child connects for themselves, by choosing to look at a thing they carry.
+
+### 8 December, late — the same question for Tally Station (one answer for both stations)
+
+- **The Stardust builder asked** (through the old main thread): Tally Station still has buttons that name the thing a secret or a quest needs. In the game now (checked by the main thread):
+  - Mop: "Put in the battery" (Mop's look: "Its battery is flat.");
+  - the empty plant bed: "Plant the apple seeds";
+  - the radio: "Plug in Ravi's recorder" (Ravi's note: "play this on the radio");
+  - the card table: "Put a card at each empty seat";
+  - the Chief: "Show her the two notes", "Give her the first-aid kit", and the gifts (cocoa, presents, badge, walking stick).
+  - Nok's locker was already changed in 125.1. The robot's and console's "Use the key card" are on the painted rooms test page only (the game never shows them); changed there (55bab62).
+- **Asked Marc [Proposal], one answer for both stations** (it takes the place of the drawer, fuse box and robot question above):
+  - **(A) The rule for clear secrets only.** Where the child sees something is wrong and must work out which thing helps, the button becomes "Try something from your Bag", and the thing's own line stops naming the item:
+    - on KIS: the drawer, the fuse box, the repair robot;
+    - on Tally: Mop's flat battery, the empty plant bed.
+    - Where the story has already asked for a thing by name, the button stays: Ravi's recorder, the cards at the seats, the two notes, the first-aid kit (kindness, not a puzzle), and the gifts (already the child's choice).
+  - **(B) Every button that names an item** becomes "Try something from your Bag", even where the story asked for it.
+  - **(C) Tally stays as it is;** only the three KIS lines change.
+  - Pick: A.
+  - Cost: about half a day with tests for the Stardust builder (Tally), and an hour for the KIS lines. Then a new version for the preview.
