@@ -1945,3 +1945,20 @@ These are Marc's words, tidied. They are not on the form above.
   - Its prop boxes are detailed, as Marc asked ("very detailed descriptions for the image props like we did before"). They give sizes against a child, materials, each state, and the names of the cut-outs.
   - Four fixes were sent back before it goes to Marc. The biggest: 542 of its 1,180 look answers say "nothing", the thing Marc found not fun on Tally Station the same day.
   - Fixed by the Tamber thread (fcb47fc) and merged on 8 December. No look answer only says "nothing" now, and none is used more than five times. About 20 things invite a single action, each with a hint (for example "Lift the mat": one corner bulges). Sent to Marc with D1 to D3.
+
+### 8 December, evening — "I agree": touching things A, and the warmth job as the first story sample
+
+- **Marc's words:** "I agree", quoting the main thread's two picks from the storytelling report:
+  1. **Touching things, 7d.4 A.** One tap does the natural thing. At most two buttons, and only where something invites it, in the thing's own verb. "Use the wrench on it?" when the child carries what fits. Hints in the picture and the words come first.
+  2. **Where to start, 7d.3 A.** The warmth job on Tally Station is rebuilt his way, with talking choices, as one sample on the preview. Marc plays it before anything else changes.
+- **Done (the main thread):**
+  - A new builder thread, the story sample builder, with `HANDOFF_Story_Sample_2026-12-08.md`. It builds version 125 for the preview only.
+  - The main thread wrote every new line a child reads in the handoff's section 4. The builder uses them word for word and marks any line of its own as a draft.
+  - What the sample holds:
+    - the warmth job told as a story: the Power Room, the radio report, the hunt;
+    - "Call Mission Control" with choices, and Talk with Chief Nok;
+    - touching things A on every Tally Station room;
+    - "Use the wrench on it?" on the KIS station;
+    - Nok's first words matched to the power (her door slip).
+  - **Choice made by the main thread, told to Marc:** the stuck room can still be too hot or too cold (Food Storage always too hot), as the number rule has it now. The lines say the room's "warmth unit" is overheating from working flat out, so both cases fit his "it's overheating". The cold cases are kept because they are half the seeds and also teach "below the safe range".
+- **Still open:** maths words (7d.1), who writes (7d.2), examples first or help after a miss, Tamber Grade 4 or 3, and Tamber D1 to D3.
