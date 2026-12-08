@@ -11,6 +11,7 @@ Marked **[Source]** (Marc's own material or words), **[Proposal]** (mine), **[Co
 - **In most worlds it is poor.** You are right. The places are described like lists, the worlds are introduced by their maths topic, and the jobs are asked for like a worksheet.
 - **It is not poor everywhere.** Tally Station's characters have real voices, and some room lines tell a story through things. The good parts show the problem is fixable.
 - **Tamber is not ruined yet.** Nothing a child reads has been written for it. But if its lines are written the way the rest of the game's lines are, it will be. Section 5 says how to stop that.
+- **The research agrees with you, with one warning** (section 6). Maths built into what the child does helps children learn and keeps them playing. But a thicker story is not the fix: rich stories can distract. The fix is a story told lightly, in people's voices, with the maths as the thing the child does to move it on.
 - **The cause is how we work, not one bad writer** (section 4). Nobody owns the voice. Builders write the lines while they code. Reviews (mine included) check numbers, giveaways and layout. Nobody reads the lines aloud as a story.
 
 ---
@@ -93,7 +94,95 @@ Marked **[Source]** (Marc's own material or words), **[Proposal]** (mine), **[Co
 
 ## 6. What the research says (other games, writers for children)
 
-[Filled in from the research below.]
+A research helper read studies of maths games for children, interviews with the writers of well-loved games, and guides to writing room descriptions. What it could not read is listed at the end. **The short version:** building the maths into what the child does works. A thick story laid on top does not help, and can get in the way. Good games tell their story in small pieces, in people's voices, and let the world react.
+
+### 6a. Maths inside the game, or bolted on
+
+- **Zombie Division** (Habgood and Ainsworth, 2011; children aged 7 to 11). Division was the way you fought the skeletons, not a quiz between fights. 58 children learned more with it. Given a free choice, 16 children played it about 7 times longer than the quiz version. (Only the summary could be read.)
+- **The same authors (2005):** the story's fantasy matters less than you would think. What matters is that the maths *is* the action the player takes.
+- **Cordova and Lepper (1996), primary children:** a context that means something to the child, their own name in it, and choices, "all produced dramatic increases" in motivation and learning.
+- **Bruckman (1999)** called fun painted over a lesson "chocolate-dipped broccoli". (Quoted from others; her paper is a scan the helper could not read.)
+- **The evidence the other way (it matters):**
+  - Clark and others (2016), a review of many studies: games with *richer* story and pictures did slightly *worse* for learning. A thick story can distract. They also write: "Some thin narratives are incredibly engaging."
+  - Adams and others (2012, adults): taking the story out of a game changed nothing.
+  - Vandercruysse and others (2017, 64 older students): the bolted-on version did better.
+  - Richey and others (2025, 481 students in Grades 5 and 6): two different stories for the same decimal game taught equally well. The gentle story lowered maths worry; the battle story did not.
+- **What this means for us:** Marc's rule is right ("the math is embedded within the story"). But a longer story is not the goal. The goal is a story the child cares about, told lightly, with the maths as the thing they do to move it on. At the moment of the maths, the story should step back.
+
+### 6b. How good games write short text
+
+- **Zoombinis** (a maths game, TERC): trolls won't let you pass until they are fed pizza. They say only "I want more toppings!" The makers: "there are no instructions: just a challenging obstacle." A wrong pizza is the clue.
+- **Professor Layton:** a person hands you each puzzle, but critics call the links "jarring, tenuous": a shopkeeper "demands you solve a puzzle about sorting pies". **A warning for us:** a character asking for the maths is not enough if any other sum would fit just as well.
+- **A Short Hike:** the writer "broke sentences up into little snippets". He gave the hero a voice too, because "conversations flow much more naturally when two people are talking."
+- **Animal Crossing:** each villager has one personality and one catchphrase, and they are "meant to talk and act like people you know". They are friendly by default, and they ask you for things.
+- **Night in the Woods:** "You don't want to put up too much for people to read." Short, but funny and in character.
+- **80 Days:** "you say something, the game says something back", so players feel "listened to". This is Marc's talking choices (7c-bis).
+- **Monument Valley 2:** the play carries the meaning first; words were added late, and few.
+
+### 6c. Writing for 7 to 9 year olds
+
+- **Reading level:** typical Grade 3 readers measure 415L to 760L (Lexile); Grade 3 books, 520L to 820L. The measure is mostly word frequency and sentence length. Children read above their level when they care about the topic.
+- **Magic Tree House** (books 1 to 28) sits at 490L to 590L. Mary Pope Osborne: "There's just not that many words." Her readers say they were "filling in all the blanks". Short text leaves room for the child's own pictures.
+- **Talk to the child.** Text with "I" and "you" beat third person in five experiments, one of them a game (Moreno and Mayer, 2000). A review of many studies found a medium-sized gain in using what was learned (Ginns and others, 2013; read in a summary). Its example of polite wording: "Why don't we save the factory now?"
+- **Words you can picture** were "overwhelmingly" the most understood and remembered (Sadoski and others, 1993; the helper did not check the ages tested).
+- **Humour:** by 6 or 7, children discover that one word can mean two things, and they love it. Small jokes and wordplay are within reach.
+- **Not found:** any published target for words per sentence in early chapter books. My "6 to 12 words" in 7b is a judgement, not a research figure. The reading level (520L to 820L, lower for children still learning English) is the better check.
+
+### 6d. Describing a place
+
+- **Graham Nelson** (Inform, the tool many text adventures are written in): a room usually has "one to three essentials to get across". Use senses other than sight. Use specific nouns ("lopsided wooden dresser"). Avoid jokes in rooms the player sees again and again.
+- **Granade, "Descriptions Constructed":**
+  - Players examine whatever you mention. ("Avoid describing unimplemented objects": this is Marc's rule of 2 December, found independently.)
+  - Readers remember the first sentence best.
+  - Name only what the player knows so far.
+  - Keep the room sketchy; give the detail when the player looks at a thing.
+  - Players skim a description after one or two reads.
+- **Wheeler:** the minimum is where you are and where you can go. Then sound, smell, texture and a narrator's voice. Descriptions get shorter as the pace rises.
+- **Ingold:** a puzzle is any moment where the next step is not obvious. After solving one, players read more closely.
+- **Zork:** "There is a small mailbox here." One place, one thing to touch.
+
+### 6e. Ten writing rules from the research [Proposal]
+
+These would go into the voice guide (7b, change 1).
+1. A person who wants something asks for every job, and says what happens next ("The gate won't open until...").
+2. The maths is the action that gets them what they want. If any other sum would fit just as well, rewrite it (the Layton warning).
+3. Keep the story thin at the moment the maths happens.
+4. Talk to the child with "you", "we" and questions ("Shall we try the blue crate?"), not commands.
+5. One idea per speech bubble, in one or two sentences. Check the text against 520L to 820L, and aim lower for children still learning English.
+6. Each person has one personality and one way of speaking, and is friendly by default.
+7. Places: one to three essentials, the key thing first, one sense other than sight, one odd detail.
+8. Name only what the child knows. Detail waits until they look at a thing.
+9. Never name a thing that cannot be looked at, under and in.
+10. A wrong answer gets a reaction in the world that works as a clue, never just "Incorrect" or "Not yet."
+
+**How we could be wrong:** most of these studies are short, small, or with older students. None tested a typed text world on iPads. The real test is Marc's class: whether children read the lines, ask for more, and come back. The sample in 7d.3 (A) is where to watch for that.
+
+**What the helper could not read or check:** Habgood's full paper (blocked; summary only), Bruckman's paper (a scan), Ginns's paper (paywalled; a summary only), the "Iwata Asks" interviews (a server error), and a piece by Emily Short on room descriptions (not found). Sources, with links, are below.
+
+**Sources:**
+- Habgood and Ainsworth 2011: https://doi.org/10.1080/10508406.2010.508029
+- Habgood, Ainsworth and Benford 2005: https://doi.org/10.1177/1046878105282276
+- Cordova and Lepper 1996: https://doi.org/10.1037/0022-0663.88.4.715
+- Bruckman 1999: https://faculty.cc.gatech.edu/~asb/papers/conference/bruckman-gdc99.pdf
+- Clark and others 2016: https://pmc.ncbi.nlm.nih.gov/articles/PMC4748544
+- Adams and others 2012: https://doi.org/10.1037/a0025595
+- Vandercruysse and others 2017: https://research.utwente.nl/en/publications/content-integration-as-a-factor-in-math-game-effectiveness-3/
+- Richey and others 2025: https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/bmclaren/pubs/RicheyEtAl-ImpactOfDLGNarratives-ICCE2025.pdf
+- Zoombinis: https://www.terc.edu/edge/wp-content/uploads/sites/30/2021/03/zoombinisandmathplay-1.pdf
+- Professor Layton: https://www.gamedeveloper.com/game-platforms/opinion-professor-layton-and-the-unrelated-story-
+- A Short Hike: https://gamepilgrim.com/2020/02/26/developer-interview-adam-robinson-yu/
+- Animal Crossing: https://www.siliconera.com/?p=320029 and https://gamedeveloper.com/design/an-inviting-mini-world-how-nintendo-made-i-animal-crossing-i-
+- Night in the Woods: https://www.engadget.com/2014/06/17/night-in-the-woods-snappy-dialogue-inspired-by-twitter/
+- 80 Days: https://gamedeveloper.com/business/-i-80-days-i-building-the-perfect-text-adventure-for-mobile
+- Monument Valley 2: https://gamedeveloper.com/design/telling-an-emotional-tale-through-mechanics-in-i-monument-valley-2-i-
+- Lexile and grade levels: https://lexile.com/wp-content/uploads/2017/08/T1.4.FAQ_LM-and-Grade-Levels.pdf
+- Magic Tree House levels: https://www.mthclassroomadventures.org/reading-levels-guide ; Osborne interview: https://www.readingrockets.org/books/interviews/osborne/transcript/
+- Moreno and Mayer 2000: https://doi.org/10.1037/0022-0663.92.4.724
+- Ginns and others 2013 (summary): https://www.teachermagazine.com/au_en/articles/engaging-students-through-a-conversational-writing-style
+- Sadoski and others 1993: https://doi.org/10.1037/0022-0663.85.2.291
+- McGhee on humour: https://www.laughterremedy.com/2011/02/childrens-riddles-first-sign-of-an-adult-sense-of-humor/
+- Nelson, Inform manual section 51: https://inform-fiction.org/manual/html/s51.html
+- Granade, Wheeler, Ingold (IF Theory Reader): https://www.inform-fiction.org/manual/if_theory_reader.pdf
 
 ---
 
@@ -128,7 +217,8 @@ These are samples to judge the voice, not final lines.
    - People ask for help because they need something, in their own voice. Never "Your job". Never a title instead of a name.
    - Help comes from the person who asked, points at the picture, and never names the operation ("take away", "add them up").
    - Feedback says what happened in the world.
-   - Rhythm: mostly 6 to 12 words, some longer; 2 to 4 sentences on a screen ("Read to me" reads it aloud).
+   - Rhythm: mostly 6 to 12 words, some longer; 2 to 4 sentences on a screen ("Read to me" reads it aloud). The 6 to 12 is my judgement; the research gives a reading level to check against instead (6c).
+   - The ten writing rules in 6e.
    - Test: read the whole place aloud, start to finish. If it sounds like a worksheet, rewrite it.
 2. **One story editor owns the voice:** a writing thread that writes or rewrites every line a child reads, for every world. Builders leave their lines marked as drafts. My reviews add the read-aloud check.
 3. **Culture first, for every world that lacks one.** One page per world before its lines are rewritten: who lives there, what they need, what they made, what broke, what a child can find. The maths stays where it is, inside things those people built. This is how Tamber was made.
