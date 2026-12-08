@@ -2020,7 +2020,7 @@ These are Marc's words, tidied. They are not on the form above.
     - The doing words no longer jump when a thing offers a button. Before, they dropped a row and came back; 125 already did it with the crate. Marc, 19 November: "It keeps jumping around."
     - The old drone no longer says "It needs oil." before any try. It says "The rotor is stuck fast. Your hands cannot turn it." Oil is named only after the wrench slips ("Try oil."): help after a miss.
 - **Tests:** 38 runs, all pass after the fix (`checks/RUN_ALL.md`). **On the preview** (fdb9260); not on the class link or the try link.
-- **To see it:** a private window on the iPad, then the preview link. Pick a cadet, tap Skip, tap Later on the ship names. Then tap the ship, the crate or the vent.
+- **To see it:** a private window on the iPad, then the preview link. Pick a cadet, tap Skip, tap Later on the ship names. Tap the ship: "Open the hatch" finds the wrench. Then tap the vent: "Try something from your Bag" lists the wrench and "Never mind". (Before the Bag holds anything, the vent offers no button.) Checked on the live preview, which serves 125.1 byte for byte.
 - **Asked Marc [Proposal]:** three of the station's own lines still name the item a child needs before they try anything:
   - the drawer, "It needs a card.";
   - the fuse box, "One fuse is burnt. You need a new one.";
