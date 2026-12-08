@@ -2009,3 +2009,22 @@ These are Marc's words, tidied. They are not on the form above.
   2. **The old map of squares: keep it as the big map.** A child opens it to see where they are; the painted screens are what they walk.
 - **Checked by the main thread:** the pictures keep the ford clearly away from the boat. On KD4 and KC4 the stepping stones are on the left, about a third of the way across. The boat's post is far over on the right of KD4, out in the water (KD4 was redrawn on 29 November for this). One thing for the builder to check: on KD4 the post stands nearer the far bank, which is KC4's side, and KC4 doesn't show it. The post must stay out of reach from both banks, and its words must match the picture.
 - **Done:** written in `HANDOFF_Chronosia_Painted_2026-12-08.md` §3, the book's decision table (`proposals/GMQ_Chronosia_Painted_v1_2026-11-29.md` §5) and the main thread handoff (question 11). The painted Chronosia builder is told.
+
+### 8 December, late — 125.1 on the preview (Marc's "No", as built)
+
+- **What changed from 125** [Source: Marc's "No" of 8 December]:
+  - **A clear secret never names its item.** The vent, the robot, the drawer, the fuse box, the console, the grate and the old drone offer "Try something from your Bag". The child picks a carried thing, or "Never mind". On Tally Station, Nok's locker works the same way.
+  - **A thing that only invites a touch gets its own verb:** "Move the poster", "Push the crate", "Open the hatch", "Lift the plate", "Open the box", "Open the chest", "Roll the chair", "Take the bolt".
+  - **Typed words:** "straighten", "tilt", "roll", "shift", "nudge" and "drag" now mean push.
+  - **The main thread's review:**
+    - The doing words no longer jump when a thing offers a button. Before, they dropped a row and came back; 125 already did it with the crate. Marc, 19 November: "It keeps jumping around."
+    - The old drone no longer says "It needs oil." before any try. It says "The rotor is stuck fast. Your hands cannot turn it." Oil is named only after the wrench slips ("Try oil."): help after a miss.
+- **Tests:** 38 runs, all pass after the fix (`checks/RUN_ALL.md`). **On the preview** (fdb9260); not on the class link or the try link.
+- **To see it:** a private window, then the preview link. Pick a cadet, then Skip. Tap the vent, the ship or the crate.
+- **Asked Marc [Proposal]:** three of the station's own lines still name the item a child needs before they try anything:
+  - the drawer, "It needs a card.";
+  - the fuse box, "One fuse is burnt. You need a new one.";
+  - the robot, "It is broken. It needs a tool."
+  - Options: (A) change those three to say what is wrong without naming the item, as the drone now does; (B) keep them.
+  - Pick: A.
+  - Either way, keep the items' own words: the wrench "Good for screws and loose arms", the oil can "Good for rusty things", Nok's locker "a thin slot, just the size of a card". They are clues the child connects for themselves, by choosing to look at a thing they carry.
