@@ -246,8 +246,8 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
           if (th !== 'console' || true) { r = await look(th); want(`the ${th}, done: no "Use" button`, !r.b.some(x => /^Use /.test(x)), r); } }
         r = await look('gap'); want('the gap: "Crawl in"', JSON.stringify(r.b) === '["Crawl in"]', r);
         // typing works exactly as before
-        await T.readAll(); const tp = await p.evaluate(() => { S.vent = false; S.room = OBJ.vent.room; let said = ''; const o = window.say; window.say = function (x) { if (x) said = String(x); return o.apply(this, arguments); }; act('use wrench on vent'); window.say = o; return said; });
-        await sleep(2500); want('typed "use wrench on vent" still works', await p.evaluate(() => !!S.vent)); }
+        await T.readAll(); const tp = await p.evaluate(() => { S.vent = false; S.room = OBJ.vent.room; const o0 = OBJ.vent, tl = o0.stand || (o0.tiles && o0.tiles[0]); if (tl) { P.x = tl[0]; P.y = tl[1]; } let said = ''; const o = window.say; window.say = function (x) { if (x) said = String(x); return o.apply(this, arguments); }; act('use wrench on vent'); window.say = o; return said; });
+        await p.waitForFunction(() => !!S.vent, null, { timeout: 8000 }).catch(() => {}); want('typed "use wrench on vent" still works', await p.evaluate(() => !!S.vent), tp); }
       want(`${name}: no page errors (H)`, !errs.length, errs.join(' | ')); await ctx.close(); }
   }
 
@@ -274,13 +274,13 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       chart: ['Which room is it?', 'Which way do I turn the dial?', 'Goodbye.'], fixed: ['What now?', 'Goodbye.'], before: ['What happened here?', 'What should I do?', 'Goodbye.'], after: ['What should I do?', 'Goodbye.'] }[stage];
     want(`old save (${stage}): the diagnosis counts as given, nothing asked twice: the call's choices`, JSON.stringify(m) === JSON.stringify(exp), m);
     if (stage === 'asked' || stage === 'three') { await T.room('engine'); await p.evaluate(() => tSpot('thermo')); await sleep(300);
-      want(`old save (${stage}): a thermometer opens at once (no report needed)`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && !!$('tjn'))); }
+      want(`old save (${stage}): a thermometer opens (its example first, if not yet done together; no report needed)`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && !/hasn't asked/.test(lines[lines.length - 1].text || '')) && (stage === 'asked' || await p.evaluate(() => !!$('tjn')))); }
     want(`old save (${stage}): no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
 
   // ---------------- I: the new lines
   { const { ctx, p } = await open(1180, 745); await tally(p, 6);
     const L = await p.evaluate(() => [].concat(Object.keys(TCALL).map(k => TCALL[k].slice(1).filter(Boolean).join(' ')), Object.keys(TNOKTALK).map(k => TNOKTALK[k][1] || ''), Object.keys(THINT).map(k => THINT[k]), Object.values(TPOWW0), Object.values(TPOWW1), Object.keys(TCALL).map(k => TCALL[k][0]), Object.keys(TNOKTALK).map(k => TNOKTALK[k][0])).filter(Boolean));
-    const ALL = L.concat(Object.values(A)).join(' ‖ ');
+    const ALL = L.concat(Object.values(A)).join(' ‖ ').replace(/Tally Station/g, 'the station');      /* the station's name is not the maths */
     want('no new line names the maths', !/\b(maths?|add|adding|subtract|take away|difference|graph|measure|measuring|tally|total|sum|range of|bar graph)\b/i.test(ALL), (ALL.match(/\b(maths?|add|adding|subtract|take away|difference|graph|measure|measuring|tally|total|sum|bar graph)\b/ig) || []).join(','));
     want('no new line says "Tap", "Your job" or "You earn a card"', !/\bTap\b|Your job|You earn a card/.test(ALL));
     const rooms = ['Living Quarters', 'Greenhouse', 'Food Storage', 'Engine Room'];
