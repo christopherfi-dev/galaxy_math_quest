@@ -78,7 +78,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       await T.press("Where's the Power Room?"); want(`${name}: where the Power Room is`, /The Power Room is the next one along\./.test(await T.said()));
       await T.press('Goodbye.');
       await T.room('control'); await p.evaluate(() => tSpot('thermo')); await T.readAll();
-      want(`${name}: a thermometer waits until Mission Control has asked for it`, /Mission Control hasn't asked for these yet/.test(await T.said(1)) && await p.evaluate(() => !$('tjob') || $('tjob').hidden));
+      want(`${name}: a thermometer waits until Mission Control has asked for it`, (await T.said(1)) === 'A thermometer on the wall, with a small sign above it.' && await p.evaluate(() => !$('tjob') || $('tjob').hidden));
       want(`${name}: the open job points to the Power Room`, await p.evaluate(() => tOpenJobs().some(o => o.job === 'j4' && o.room === 'power') && !tOpenJobs().some(o => o.spot === 'thermo')));
       // C: the Power Room
       await T.room('power');
@@ -245,6 +245,20 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
           want(`the ${th}: the button uses it`, !!done, await T.said(1));
           if (th !== 'console' || true) { r = await look(th); want(`the ${th}, done: no "Use" button`, !r.b.some(x => /^Use /.test(x)), r); } }
         r = await look('gap'); want('the gap: "Crawl in"', JSON.stringify(r.b) === '["Crawl in"]', r);
+        // [v125, the main thread] the ten task things: a button in its own verb starts the task; no typing taught; once done, no button
+        const TASKS = [['table', 'Find the key part', 'hop'], ['gauge', 'Make the fuel plan', 'fuel'], ['wall9', 'Try the targets', 'target'], ['scanner', 'Study the aliens', 'species'], ['easel', 'Paint your star map', 'starmap'],
+          ['grid', 'Fill the grid', 'grid'], ['mat', 'Place the tokens', 'calib'], ['rack', 'Load the racks', 'racks'], ['bench', 'Build with the blocks', 'alloc'], ['cells', 'Fix the cells', 'blocks']];
+        for (const [th, lab, dk] of TASKS) {
+          await p.evaluate(dk => { delete S.done[dk]; save(); }, dk); r = await look(th);
+          want(`the ${th}: "${lab}", and its look teaches no typing`, JSON.stringify(r.b) === JSON.stringify([lab]) && !/Type:|Try: use/.test(r.said), r);
+          await T.press(lab); await sleep(500); want(`the ${th}: "${lab}" starts its task`, await p.evaluate(() => !!widget && widget.kind !== 'sbtn'), await T.said(1));
+          await p.evaluate(() => { try { closeToy(); } catch (e) {} });
+          await p.evaluate(dk => { S.done[dk] = true; save(); }, dk); r = await look(th); want(`the ${th}, done: no button, its done line`, r.b.length === 0 && r.said.length > 5, r); }
+        await p.evaluate(() => { S.vent = false; save(); }); await T.readAll(); await p.evaluate(() => { const o = OBJ.vent, tl = o.stand || o.tiles[0]; S.room = o.room; P.x = tl[0]; P.y = tl[1]; S.inv = S.inv.filter(i => i !== 'wrench'); act('open vent'); }); await sleep(1500); await T.readAll();
+        want('the vent, opened without a tool: "A wrench would turn them."', /^The screws are tight\. (A wrench would turn them|You need a tool)\.$/.test(await T.said(1)), await T.said(1));
+        await p.evaluate(() => give('wrench')); await p.evaluate(() => act('open vent')); await sleep(1200); await T.readAll();
+        want('the vent, opened with the wrench in the Bag: "A wrench would turn them."', (await T.said(1)) === 'The screws are tight. A wrench would turn them.', await T.said(1));
+        if (OUT) for (const [nm, w2, h2] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) { await p.setViewportSize({ width: w2, height: h2 }); await sleep(400); await p.evaluate(() => { delete S.done.grid; save(); }); await look('grid'); await sleep(300); await p.screenshot({ path: path.join(OUT, `story_${nm}_kis_task.png`) }); }
         // typing works exactly as before
         await T.readAll(); const tp = await p.evaluate(() => { S.vent = false; S.room = OBJ.vent.room; const o0 = OBJ.vent, tl = o0.stand || (o0.tiles && o0.tiles[0]); if (tl) { P.x = tl[0]; P.y = tl[1]; } let said = ''; const o = window.say; window.say = function (x) { if (x) said = String(x); return o.apply(this, arguments); }; act('use wrench on vent'); window.say = o; return said; });
         await p.waitForFunction(() => !!S.vent, null, { timeout: 8000 }).catch(() => {}); want('typed "use wrench on vent" still works', await p.evaluate(() => !!S.vent), tp); }
@@ -274,7 +288,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       chart: ['Which room is it?', 'Which way do I turn the dial?', 'Goodbye.'], fixed: ['What now?', 'Goodbye.'], before: ['What happened here?', 'What should I do?', 'Goodbye.'], after: ['What should I do?', 'Goodbye.'] }[stage];
     want(`old save (${stage}): the diagnosis counts as given, nothing asked twice: the call's choices`, JSON.stringify(m) === JSON.stringify(exp), m);
     if (stage === 'asked' || stage === 'three') { await T.room('engine'); await p.evaluate(() => tSpot('thermo')); await sleep(300);
-      want(`old save (${stage}): a thermometer opens (its example first, if not yet done together; no report needed)`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && !/hasn't asked/.test(lines[lines.length - 1].text || '')) && (stage === 'asked' || await p.evaluate(() => !!$('tjn')))); }
+      want(`old save (${stage}): a thermometer opens (its example first, if not yet done together; no report needed)`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && !/^A thermometer on the wall, with a small sign above it\.$/.test(lines[lines.length - 1].text || '')) && (stage === 'asked' || await p.evaluate(() => !!$('tjn')))); }
     want(`old save (${stage}): no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
 
   // ---------------- I: the new lines
