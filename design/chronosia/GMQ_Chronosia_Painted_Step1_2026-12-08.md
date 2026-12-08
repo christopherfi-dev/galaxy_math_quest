@@ -80,6 +80,11 @@ Everything is **[Proposal]** unless it says [Source] or [Built] (in the class ga
   started in front of the Hollow Tree's family.
 - **The Keeper's back view is mirrored** (his keys were on the wrong side) [Status note 4B]. The Watcher's and the Council's
   views are as painted.
+- **Fixed after the helpers' read:** the broken lantern was behind a gate that needed a light; the story puts it in the daylight
+  by the cave's way in. Now the Cave Mouth leads into the Dark Cave at once; the game draws the dark past the daylight (rule R18)
+  until the cadet carries the lantern. The Rapids' stone tap was off the painted stones (it sat at 380 to 545 across; the stones are
+  at 550 to 760): moved. The tower top's taps were measured on the wrong scale: re-measured. The boat sat on the near bank's grass:
+  now in the water by the post. The cadet started in front of the tin box: moved.
 - **Not placed, on purpose:** the rope and hook (Task 16's throw, a task to build); the capsule (it is at the top of the mountain,
   in an earlier year: not a screen); the glow stone (Voltara); the key (inside the tin box); the map (Sara carries it); the bottle
   (at the bottom of the pond: a find); the fruit (painted on the TimeTweak tree; the cut-out is for the Bag); the warm stones
@@ -142,24 +147,44 @@ more than five times; no line names the maths or the game; at most two buttons; 
    section 8). In the game (step 2), the piece should build only the screen the child is in and the screens next to it.
 7. **The painted paths that lead off the board:** Tick Lane's back and front, the Lookout's path down. Taps that turn the cadet back
    (as now), or new screens later (the story thread's).
-8. **The ford** (Marc's decision 3, still open): see section 7.
-9. **The old map of squares** (Marc's decision 5): step 2 keeps it as the big map, "Where am I?", as the main thread picked. On the
-   test page a "Where am I?" button says the screen's name, its board code and its ways out.
+8. **The ford: decided** [Source: Marc, 8 December, late: "I agree"]. Built on (section 7). The test page keeps a switch only to test.
+9. **The old map of squares: decided, keep it as the big map** [Source: Marc, 8 December, late]. Step 2. On the test page a
+   "Where am I?" button says the screen's name, its board code and its ways out.
+11. **KD4's river is a narrow stream, so the boat looks reachable** [Conflict, found while checking the ford]. Measured on KD4: the
+    water runs from about 525 to 595 down the picture (70 units, where a cadet standing there is about 135 tall: roughly a metre
+    of water). The post stands in it at x 1570, a little nearer the far bank (about 25 units) than the near one (about 45). The
+    game's words, "far out in the deep water", and Task 16's hook throw both want a boat clearly out of reach.
+    - (a) A Gemini redo of KD4 with a wide river at the back (one picture; the ford, the wheel and the nest stay where they are).
+    - (b) The words change: the water is deep and the bank crumbles at the edge, so a child cannot step close (true to nothing in
+      the picture, so weaker).
+    - (c) Keep it, and let Task 16 be a short throw (the maths does not need distance). The cheapest; Marc decides if it reads right.
+12. **The faces the helpers found unpainted** (the game's words name them, the pictures do not show them): the portal's dial
+    and "log book hanging beside it" (KC4 has a book on a stand: the list treats it as the log); "papers wait on" the Council's
+    round table (painted bare); a "note" on the danger meter's post; the tin box's "number lock" (KX5 draws a plain catch); the
+    spring's "label"; "gears turn on every wall" in the workshop (painted still). Each is in the list's `note`. Step 2 either draws
+    them or changes the words (the words are the story thread's).
+13. **People drawn differently from the words** [Conflict]: the climber stands (the words said "sits": fixed); the baker reads as
+    a man in KQ4 while the story says "her"; the Council's eyes on KQ2 (Sara 3, Alex 2, Zara 3) differ from the game's data (2, 3, 2).
+14. **Story things neither painted nor drawn** (Proposals, from the helpers): the valley plates under the eight clocks and the
+    year wheel at the tower top (story 2d); the Keeper's rope to the great clock (after the clocks, before the quake); a glint in the
+    grove's pond until the bottle is found; the leaf that never lands on the pond.
 10. **The tin box rolls onto the grass at C3, upstream of the boat at D4** [Conflict, small]: the river is slow in the east and
     runs west to east (R2), so the box would float away from C3, not to it. The words could say the box washes up "by the bank" at
     D4, or the box is placed at KC3 by the boat's drift and the river's direction is not named. The story thread's.
 
 ## 7. The ford: what I see
 
-[Marc's decision 3. The story thread's condition: "If the pictures cannot keep the ford clearly away from the boat, the corners stay
+[Marc's decision 3, decided 8 December: the ford. The story thread's condition: "If the pictures cannot keep the ford clearly away from the boat, the corners stay
 short."] Measured on KC4 (Marc's redo, its sky softened) and KD4 (Marc's redo):
 - **KC4:** a shelf of flat stones crosses the river on the left (x 300 to 700 of 2000), down off the bottom edge. The portal, the
   count stone and the book are on the right (x 1200 to 1770). No boat on this screen.
 - **KD4:** the ford crosses the river at the back left (x 600 to 900). The boat's post stands far out in the water on the right
   (x 1570), beside the water wheel (x 1320 to 1450). **About 700 units apart: a third of the picture.** The boat (KX6) is placed at
   the post.
-- **So yes: the pictures keep the ford clearly away from the boat.** Both screens are built for both answers: the test page's
-  **Ford** switch turns it on (C4 3 ways out, D4 2) or off (the stones are a tap: C4 2 ways, D4 1). In the game it is one flag.
+- **So yes: the pictures keep the ford clearly away from the boat**, and the main thread saw the same. **Marc chose the ford**
+  (8 December, late). It is built: C4 has 3 ways out, D4 2. The test page's Ford switch is kept only for testing.
+- **The main thread asked me to check the post.** It cannot be reached: the walk map stops at the near bank's edge, and the post's
+  tap says "You cannot reach it from here." But the river at KD4 is narrow, so a child may feel it is close: decision 11.
 
 ## 8. Load size (measured on the files; nothing has run on an iPad)
 

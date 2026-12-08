@@ -63,3 +63,30 @@ Marc, 2 December: "Anything that mentions in a description... it must be somethi
 
 The helpers who drafted the lines, and I, found these. Each is also in its thing's `note`. The test page's words were changed where they named something the picture does not show (marked *fixed*).
 
+**Words of the test page that named something not painted (fixed):** the hut's sign "and the date of today" (rule R20 too); the
+hut's log book in the first look (moved to "look in"); the climber "sits" (she stands); "one side still stands" of the arch (both
+pillars stand); the stone door "round" seen from KA4 (it looks arch-topped there); the Quake Station's window "the hilltop grass"
+(only bright light); "two drawers"; the danger meter's reading in the first look (it is the case's clue); Tick Lane's "garden
+walls" and "chickens"; the runners "counting on her fingers" and "sitting"; the children "runs past" and "spinning"; the
+dragonfly; "the sun has not moved" (no sun is painted: now "the light"); the workshop's "small barred window" (there are four);
+the gear door's "handle"; the hatchling "blinking" (KX1 shows it tucked in its shell).
+
+**Still open, for the main thread or the story thread** (the game's words, not the test page's):
+- KA2: the sundial is on Quake Hill in the game and the picture; the story's 2d puts it in the ring of stones (both exist in the game).
+- KA4: "the arch stands whole" after its find, but the picture is broken. KA4's fruit "glows orange, then green" on today's map; painted plain.
+- KA3: "A note says: Past one half..." on the meter's post: no note painted.
+- KP4: the leaf that never lands and the glint in the pond are not painted (the game could draw both).
+- KC4: the portal's dial and "a log book hangs beside it": no dial; the book is on a stand.
+- KC3: "a tin box with a number lock": KX5 draws a plain catch. The box rolls up at C3, upstream of the boat (D4).
+- KD4: the nest needs "warm sand" (FINDS) or warm stones (story 2d).
+- KP3: "papers wait on" the round table: painted bare. The Council's eyes on KQ2 differ from the game's data.
+- KP5: the wall table of times is cut in the slab (task 9): the slab is painted blank (the game must draw it when the lantern is lit).
+- KP6: "gears turn on every wall" (painted still); the spring's label; no pinned paper shows the cougar plan.
+- KQ1, KQ4: the Watcher and the baker are "her" in the words; the sheets read as men. The list uses "the Watcher" and "the baker".
+- KN2: the doors' evening state (shut or open) is not settled.
+
+**Not in any picture, but in the story** (Proposals): the valley plates under the eight clocks; the year wheel at the tower top; the
+Keeper's rope to the great clock; Sara's old map to the Bag "when the cadet agrees to help".
+
+**How it was made:** three helpers drafted the lines from one brief (each looked at every picture and cut-out it wrote about), and
+I merged, fixed and checked them. The checker cannot judge a dull line; read a few screens aloud.

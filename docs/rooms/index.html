@@ -654,7 +654,7 @@ var GMQRooms = (function () {
       blocks: [[[1510,690],[1600,668],[1760,672],[1840,720],[1820,800],[1640,830],[1530,800]]],   // the big nest (measured)
       start: { x: 300, y: 850, face: 'right' },
       spots: [
-        { id: 'ringFord', box: [540,530,900,612], stand: [700,640], face: 'back', gate: 'ford', exit: { to: 'portal', dx: 0, dy: -1, enter: [560,790], walkIn: [600,720] } },   // the ford [Marc's decision 3, still open: the test page's Ford switch]
+        { id: 'ringFord', box: [540,530,900,612], stand: [700,640], face: 'back', gate: 'ford', exit: { to: 'portal', dx: 0, dy: -1, enter: [560,790], walkIn: [600,720] } },   // the ford [Source: Marc, 8 December, late: "I agree": the ford]; the gate is only the test page's switch
         { id: 'ringPost', box: [1520,500,1600,560], stand: [1560,650], face: 'back' },
         { id: 'ringWheel', box: [1310,420,1450,560], stand: [1380,650], face: 'back' },
         { id: 'ringStones', box: [710,700,1280,890], stand: [1000,920], face: 'back' },
@@ -667,7 +667,7 @@ var GMQRooms = (function () {
       life: { sky: [40, 330], clouds: [[250, 90, 260], [1350, 60, 300]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
       dress: [['pine', 40, 630], ['pinkbush', 1960, 620, 1], ['reeds', 590, 1000]],
       draws: [{ kind: 'eggs', x: 1675, y: 738, rx: 120, ry: 34, n: 11, only: 'notlater' }],   // the nest is painted empty: the game lays the eggs (status 4B: KX1's nest shows 3; the task shares its own number)
-      props: [{ id: 'boat', img: 'kx6_boat', x: 1655, y: 604, cm: 58, r: 1.858, stand: [1560, 650], face: 'back' },   // KX6: the Clockmaker's boat, moored at the post out in the deep water (the boat's lock; Task 16)
+      props: [{ id: 'boat', img: 'kx6_boat', x: 1478, y: 584, cm: 45, r: 1.858, stand: [1560, 650], face: 'back' },   // KX6: the Clockmaker's boat, moored at the post out in the deep water (the boat's lock; Task 16)
               { id: 'hatchling', img: 'kx1_tucked', x: 1450, y: 820, cm: 26, r: 1.467, only: 'later', stand: [1340, 860], face: 'right' }]   // KX1: a tiny tortoise by the nest once the eggs hatch [Built: FINDS nest, done]
     },
     portal: {  // Chronosia, KC4 (Marc's redo, batch 4, its sky softened by code): the bank between the trees and the river; the ford on the left.
@@ -1331,7 +1331,7 @@ var GMQRooms = (function () {
     wheelBlock: function () { return 'Two yellow wheel blocks on the floor of the empty bay.'; },
     floorHatch: function () { return 'A grate in the floor. Under it, a small dark space.'; },
     glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
-    ringFord: function () { return 'Flat stones cross the river at the back. (The ford is Marc\'s choice: the test page\'s Ford switch is off.)'; },
+    ringFord: function () { return 'Flat stones cross the river at the back. (The test page\'s Ford switch is off.)'; },
     ringPost: function () { return 'A short wooden post, far out in the deep water. Off the ford, the water is deep and slow. You cannot reach it.'; },
     ringWheel: function () { return 'A small water wheel, turned by the river. It has a round dial with no hands.'; },
     ringStones: function () { return 'A ring of old grey stones around a flat patch of earth.'; },
@@ -1346,7 +1346,7 @@ var GMQRooms = (function () {
     portalRing: function () { return 'A tall ring of carved stone. Inside it, the air shimmers.'; },
     countStone: function () { return 'A tall stone with one flat, smooth face.'; },
     portalBook: function () { return 'A big book on a stand. It is shut.'; },
-    pfFord: function () { return 'Flat stones cross the river here. (The ford is Marc\'s choice: the test page\'s Ford switch is off.)'; },
+    pfFord: function () { return 'Flat stones cross the river here. (The test page\'s Ford switch is off.)'; },
     pfBack: function () { return ''; },
     pfWest: function () { return ''; },
     pfEastNo: function () { return 'Trees and the river. No way on.'; },
@@ -1521,7 +1521,7 @@ var GMQRooms = (function () {
     ttValleys: function (s) { return s.evening ? 'Eight valleys, each under its own stripe of sky. Lamps are lit in every one.' : 'Beyond the hills, more valleys: eight in all, each under its own stripe of sky.'; },
     ttSky: function () { return 'The sky is in stripes, each one a different colour.'; },
     ttDown: function () { return ''; },
-    boat: function () { return 'A little boat, tied to a post far out in the deep water. You cannot reach it from here.'; },
+    boat: function () { return 'A little boat, tied to a post in the water. You cannot reach it from here.'; },
     hatchling: function () { return 'A tiny tortoise, tucked into its shell, sits by the nest.'; },
     guard: function () { return 'The Clockwork Cougar sits by the portal, on guard. Tick. Tock.'; },
     diggerSun: function () { return 'The digger sits outside its burrow, in the last of the sun. It waves a paw.'; },
@@ -2709,7 +2709,7 @@ var GMQRooms = (function () {
       LIGHT.cur = {}; refreshProps(); drawLightBtns(); });
     var laB = document.getElementById('laterBtn'), owB = document.getElementById('openWaysBtn'), foB = document.getElementById('fordBtn'), mpB = document.getElementById('mapBtn');   // [8 December] painted Chronosia's state switches
     var drawStory = function () { laB.classList.toggle('on', !!S.later); laB.textContent = 'Later finds: ' + (S.later ? 'shown (the tin box, the cougar on guard, the sundial\'s shadow, a hatchling)' : 'hidden');
-      owB.classList.toggle('on', !!S.allOpen); owB.textContent = 'Locked ways: ' + (S.allOpen ? 'all open (test)' : 'as the story starts'); foB.classList.toggle('on', !S.noFord); foB.textContent = 'Ford: ' + (S.noFord ? 'off (the corners stay short)' : 'on'); };
+      owB.classList.toggle('on', !!S.allOpen); owB.textContent = 'Locked ways: ' + (S.allOpen ? 'all open (test)' : 'as the story starts'); foB.classList.toggle('on', !S.noFord); foB.textContent = 'Ford: ' + (S.noFord ? 'off (test only: Marc chose the ford)' : 'on (Marc chose it, 8 December)'); };
     laB.addEventListener('click', function () { S.later = !S.later; save(); refreshProps(); drawStory(); });
     owB.addEventListener('click', function () { S.allOpen = !S.allOpen; save(); drawStory(); say(S.allOpen ? 'Every way the story holds shut is open, for this test: the cave, the gear door, the bolted door, the tower stair.' : 'The ways are shut again, as when the story starts.'); });
     foB.addEventListener('click', function () { S.noFord = !S.noFord; save(); drawStory(); });
