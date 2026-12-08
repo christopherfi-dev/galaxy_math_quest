@@ -1,0 +1,172 @@
+"""Check the Tamber prompt book and the visible-things list (the Tamber thread, 8 December 2026).
+Run from the repo root:  python3 -I checks/tamber_promptbook_test.py
+It does not use the generator. It reads the files as Marc and the builder have them, and proves:
+  1. every picture code is unique, and every grey box sits under its own header (code, Attach, Save as) with a check line;
+  2. every box is complete: a screen box carries the whole style paragraph and its ways out; a second picture says
+     "change nothing else"; a sheet is on magenta; a close-up says it is one;
+  3. every picture a header asks to attach is in the attach zip or made earlier in the book;
+  4. every thing in the visible-things list (24 screens) answers look at / under / behind / in, and is asked for, in
+     its own words, in the box of the picture it names (a screen, or a magenta sheet), or is marked as drawn by the game;
+  5. no box asks Gemini to paint a word, a number, a sign, a handprint or a mark: outside "no ..." clauses, no such
+     words, and no digits except 16:9 and percentages;
+  6. the ways out match the package's world_graph.json, and a way out on one screen's left is the other's right;
+  7. the counting table adds up to the boxes in the book."""
+import re, json, sys, os, zipfile
+
+BOOK = 'proposals/GMQ_Tamber_Prompts_v1_2026-12-08.md'
+VJ = 'design/tamber/tamber_visible_things.json'
+GRAPH = 'design/tamber/Tamber_Handoff_2026-12-08/data/world_graph.json'
+ZIP = 'proposals/GMQ_Tamber_Prompts_v1_2026-12-08_attach.zip'
+ATTACH_FILES = ['Ilvo_Frost_Combs.jpeg', 'Fessk_Humming_Houses.jpeg', 'CT1_new_chat.webp', 'docking_dark.jpg']
+md = open(BOOK).read()
+V = json.load(open(VJ))
+G = json.load(open(GRAPH))
+fails = []
+def bad(m): fails.append(m)
+
+# ---- 1. headers and boxes ------------------------------------------------------------------------------------------
+parts = md.split('```\n')
+boxes = []   # (code, header line, box, text after)
+for k in range(1, len(parts), 2):
+    before = [l for l in parts[k - 1].strip().split('\n') if l.strip()]
+    head = before[-1] if before else ''
+    m = re.search(r'Save as `([A-Za-z0-9_]+)\.png`', head)
+    if not m:
+        bad(f'a box with no "Save as" header: {head[:80]}'); continue
+    code = m.group(1)
+    after = parts[k + 1] if k + 1 < len(parts) else ''
+    boxes.append((code, head, parts[k].rstrip('\n'), after))
+codes = [b[0] for b in boxes]
+book_codes = [c for c in codes if not c.startswith('sample_')]
+dups = {c for c in codes if codes.count(c) > 1}
+if dups: bad(f'codes used twice: {sorted(dups)}')
+for c in book_codes:
+    if not re.fullmatch(r'T[SC]\d\d[a-z]?|T[UP]\d', c): bad(f'{c}: not a Tamber code')
+BOX = {c: b for c, h, b, a in boxes}
+HEAD = {c: h for c, h, b, a in boxes}
+for c, h, b, a in boxes:
+    if not h.startswith(f'**{c} ') and not c.startswith('sample_') and not h.startswith(f'**Sample'):
+        bad(f'{c}: the header does not start with its code')
+    if 'Attach ' not in h: bad(f'{c}: no Attach in the header')
+    if not c.startswith('sample_') and not a.lstrip().startswith('*Check:*'): bad(f'{c}: no check line under the box')
+
+# ---- 2. every box complete -------------------------------------------------------------------------------------------
+NEG = 'No text, letters, numbers, signs, symbols or handprints anywhere'
+for c, h, b, a in boxes:
+    if NEG not in b: bad(f'{c}: the no-text sentence is missing')
+    if '(outdoor screen)' in h or '(cave screen)' in h or c.startswith('sample_'):
+        for need in ['The look:', 'The light:', 'The camera:', 'Wide 16:9 picture', 'The bottom eighth of the picture is plain',
+                     'The place:', 'Ways out:', 'no part of the picture is black' if ('outdoor' in h or c.startswith('sample_')) else 'never black']:
+            if need not in b: bad(f'{c}: missing "{need}"')
+        if '(outdoor screen)' in h and '37% of the way down' not in b: bad(f'{c}: the outdoor camera line is missing')
+        if '(cave screen)' in h and '40% of the way down' not in b: bad(f'{c}: the cave camera line is missing')
+    elif '(the same picture changed)' in h:
+        for need in ['Draw exactly the attached picture again', 'exactly the same camera', 'Change nothing else']:
+            if need not in b: bad(f'{c}: missing "{need}"')
+        base = re.search(r'Attach `([A-Za-z0-9]+)` only', h)
+        prev = c[:-1] if c.endswith('b') else c[:-1] + chr(ord(c[-1]) - 1)
+        if not base or base.group(1) != prev: bad(f'{c}: a changed picture must attach only the one before it ({prev})')
+    elif '(magenta sheet)' in h:
+        for need in ['plain, flat, bright magenta background', 'Spread out and not touching', 'No shadows on the background']:
+            if need not in b: bad(f'{c}: missing "{need}"')
+    elif '(close-up backdrop)' in h:
+        for need in ['This is a close-up', 'Wide 16:9 picture', 'The place:']:
+            if need not in b: bad(f'{c}: missing "{need}"')
+    else:
+        bad(f'{c}: the header does not say what kind of picture it is')
+
+# ---- 3. attachments exist or were made earlier -------------------------------------------------------------------------
+zipped = set()
+if os.path.exists(ZIP):
+    zipped = {os.path.basename(n) for n in zipfile.ZipFile(ZIP).namelist()}
+    for f in ATTACH_FILES:
+        if f not in zipped: bad(f'the attach zip lacks {f}')
+else:
+    bad(f'{ZIP} is missing')
+made = set()
+for c, h, b, a in boxes:
+    att = h.split('Attach ', 1)[1].split('Save as')[0]
+    for name in re.findall(r'`([^`]+)`', att):
+        if name in ATTACH_FILES: continue
+        if c.startswith('sample_') and name in ATTACH_FILES: continue
+        if name not in made: bad(f'{c}: attaches {name}, which is not made before it')
+    if not c.startswith('sample_'): made.add(c)
+
+# ---- 4. the visible-things list ------------------------------------------------------------------------------------------
+want = [f'TS{i:02d}' for i in range(1, 13)] + [f'TC{i:02d}' for i in range(1, 13)]
+if sorted(V['screens']) != sorted(want): bad(f'visible list screens: {sorted(V["screens"])}')
+n = 0
+for sc, s in V['screens'].items():
+    if sc not in BOX: bad(f'{sc}: a screen with no box'); continue
+    ids = [t['id'] for t in s['things']]
+    if len(ids) != len(set(ids)): bad(f'{sc}: a thing id used twice')
+    for t in s['things']:
+        n += 1
+        for key in ('at', 'under', 'behind', 'in'):
+            if not (t.get(key) or '').strip(): bad(f'{sc}/{t["id"]}: no answer for look {key}')
+        if t['carry'] not in ('carry', 'big', 'fixed', 'gap', 'far'): bad(f'{sc}/{t["id"]}: carry is {t["carry"]}')
+        if not t['words']: bad(f'{sc}/{t["id"]}: no words a child might type')
+        src = t['painted_in']
+        if src is None:
+            if '(the game draw' not in t['at'] and not t.get('note'): bad(f'{sc}/{t["id"]}: not painted, and no note saying who draws it')
+            continue
+        if src not in BOX: bad(f'{sc}/{t["id"]}: painted in {src}, which has no box'); continue
+        if not t['paint'] or t['paint'] not in BOX[src]: bad(f'{sc}/{t["id"]}: "{t["paint"]}" is not in the box of {src}')
+        if src.startswith('TP') and t['carry'] == 'fixed': bad(f'{sc}/{t["id"]}: a cut-out marked fixed')
+        # looking at a thing never gives away a find under it
+        if t['carry'] != 'gap':
+            for w in ('Under it', 'under it:', 'Underneath:'):
+                if w in t['at']: bad(f'{sc}/{t["id"]}: "look at" tells what is under it')
+    for k in s.get('states', []):
+        if k not in BOX: bad(f'{sc}: state {k} has no box')
+if n < 240: bad(f'only {n} visible things')
+
+# ---- 5. nothing asks for a word, a number, a sign or a mark ---------------------------------------------------------------
+FORBID = re.compile(r'\b(writ\w*|label\w*|letter\w*|words?|numbers?|numerals?|digits?|text|signs?|symbols?|hand ?prints?|'
+                    r'prints?|notch\w*|marks?|marked|tall(y|ies)|arrows?|initials?|names?|stamp\w*|carved with)\b', re.I)
+NEGWORDS = re.compile(r'(^|\s)(no|not|nothing|without|never|blank)\b', re.I)
+for c, h, b, a in boxes:
+    body = b.replace(NEG, '')
+    for clause in re.split(r'[.;:]\s', body):
+        for m in FORBID.finditer(clause):
+            pre = clause[:m.start()]
+            if NEGWORDS.search(pre): continue
+            bad(f'{c}: asks for "{m.group(0)}" in: {clause.strip()[:110]}')
+    digits = re.sub(r'16:9|\d+%', '', body)
+    if re.search(r'\d', digits): bad(f'{c}: a digit in the box: {re.findall(r".{20}\d.{10}", digits)[:2]}')
+
+# ---- 6. the ways out ----------------------------------------------------------------------------------------------------------
+def mapcode(x): return ('TS' if x[0] == 'T' else 'TC') + x[1:]
+EX = {sc: s['exits'] for sc, s in V['screens'].items()}
+pairs = set()
+for r in G['routes']:
+    a, b2 = mapcode(r['from']), mapcode(r['to'])
+    pairs.add((a, b2))
+    if r['two_way']: pairs.add((b2, a))
+for a, b2 in pairs:
+    if b2 not in EX.get(a, {}).values(): bad(f'{a} has no way out to {b2} (world_graph.json)')
+for sc, ex in EX.items():
+    for side, d in ex.items():
+        if (sc, d) not in pairs: bad(f'{sc}: a way out to {d} that world_graph.json does not have')
+OPP = {'left': 'right', 'right': 'left', 'back': 'bottom', 'bottom': 'back'}
+for sc, ex in EX.items():
+    for side, d in ex.items():
+        if side not in OPP or sc[:2] != d[:2]: continue
+        back = EX.get(d, {}).get(OPP[side])
+        if back != sc: bad(f'{sc} {side} leads to {d}, but {d} {OPP[side]} leads to {back}')
+
+# ---- 7. counting -------------------------------------------------------------------------------------------------------------
+m = re.search(r'\| \*\*All\*\* \| \*\*(\d+)\*\* \| \*\*(\d+) minutes\*\* \|', md)
+if not m or int(m.group(1)) != len(book_codes): bad(f'the counting table says {m and m.group(1)}, the book has {len(book_codes)} boxes')
+rows = re.findall(r'^\| Sitting \d[^|]*\| (\d+) \| (\d+) minutes \|$', md, re.M)
+if m and rows:
+    if sum(int(r[0]) for r in rows) != int(m.group(1)): bad('the sittings do not add up to the total')
+    if sum(int(r[1]) for r in rows) != int(m.group(2)): bad('the minutes do not add up')
+heads = re.findall(r'^## \d+\. (Sitting \d[^(]*)\((\d+) pictures', md, re.M)
+for title, k in heads:
+    pass
+
+print(f'{len(book_codes)} pictures, {n} visible things in {len(V["screens"])} screens, {len(pairs)} one-way path steps checked')
+if fails:
+    print('FAIL'); [print(' -', f) for f in fails]; sys.exit(1)
+print('PASS')

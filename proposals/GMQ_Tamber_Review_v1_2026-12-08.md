@@ -34,7 +34,7 @@ Everything is **[Proposal]** unless it says [Source] or [Conflict].
 3. **The picture shows the task.** Each puzzle fills the picture as a close-up: Gemini paints a plain backdrop (stone, the chasm from above, the passage), and the game draws every mark, arm, light, needle and number on it. No number or word is ever painted.
 4. **Everything visible is really there.** `design/tamber/tamber_visible_things.json` lists every thing in every screen with what it answers to look at, under, behind and in. Every name in it is asked for in a picture box, and the check proves it.
 5. **Take, use and leave.** Every thing a child can carry is on a magenta sheet, with its "placed" look where it goes into the scene.
-6. **States.** Tamber stays at one dusk. A change is a second picture that lines up exactly only when the whole room changes (the lantern wall lit, the great lantern lit, a door opened). Anything that moves is a cut-out the game moves (the entrance slab, the bowl, the gate, the shutter, the lift, Ilvo, Fessk). Running water is drawn by the game.
+6. **States.** Tamber stays at one dusk. A change is a second picture that lines up exactly when the whole room changes or a door opens (the lantern wall lit, the great lantern lit, the shutter held open, a door opened). Anything that moves while the child watches is a cut-out the game moves (the entrance slab, the bowl, the gate, the lift, Ilvo, Fessk); the shutter's run is a close-up. Running water is drawn by the game.
 7. **Darkness.** The cave is painted dim and warm, never black: glowsap gold, readable edges, every thing to tap visible. The game adds no extra dark layer in the cave.
 8. **Signs and handprints are drawn by the game.** The clue is that two marks match, and that a hand has three fingers or four. Gemini cannot repeat a curl exactly, and often draws five fingers. So the pictures leave smooth blank patches (plaques, rims, tags), and the game draws the marks. Found in Marc's Fessk picture: the curl tag reads like a question mark. The game's curl should be a spiral that cannot be read as a letter or a sign.
 9. **The shutter, read one way only.** "It starts down at beat 6" lets a child argue that a 6-beat route slips under. Proposal: the shutter stays open for 5 beats (five lights, one goes out each beat), and the two ways take 6 beats (3 high treads of 2) and 4 beats (4 flat slabs of 1). No way ends on the edge, so there is nothing to argue. The longer way, with more steps, is still the faster one. Recomputed: 3 × 2 = 6 > 5; 4 × 1 = 4 < 5.
@@ -65,13 +65,13 @@ Each screen is a stage: seen from the front and a little above, open ground in t
 
 | Code | Screen | Left | Right | Back | Bottom | What a child taps |
 |---|---|---|---|---|---|---|
-| TC01 | Entrance ramp | | TC02 | the round doorway, up to TS10 (the slab is a cut-out that rolls shut) | | runner grooves, the click stone, the tunk sound |
+| TC01 | Entrance ramp | | TC02 | the round doorway, the way in (the slab is a cut-out that rolls shut; no way back up) | | runner grooves, the click stone, the tunk sound |
 | TC02 | Lantern wall | TC01 | TC03 | | TC04 | the niches (dim, then bright after Hum: two pictures), blank sign plaques, the kneeling dips, a glimpse of the far ledge |
 | TC03 | Shelves and pool | TC02 | TC06 | | | sleeping shelves, mats, the pool, the tipping bowl (cut-out), the broken channel, the drip spout, the humming top |
 | TC04 | Sledge bay | | TC05 | TC02 | | sledges, the rack of channel pieces, the spare sledge (the runner tag under it) |
 | TC05 | Listening nook | TC04 | TC12 (bolted door: two pictures) | TC06 | | the grille, the chimes, the bench (the practice tile under it) |
 | TC06 | Bridge landing | TC03 | | TC07, over the bridge | TC05 | the arms at home, the pillar, the gate (cut-out), the lever, the counting ring (blank), the model bridge, the high chime |
-| TC07 | Keeper's ledge | TC08 | | TC09 (the jar doorway, back right; the shutter is a cut-out) | TC06 | the great lantern (dark, then bright: two pictures), the air grate, the trough, the scraper, the seat and low step, the tile row and its empty slot, the face-down tile |
+| TC07 | Keeper's ledge | TC08 | TC09 (the low doorway with the shutter: a third picture holds it open) | | TC06 | the great lantern (dark, then bright: two pictures), the air grate, the trough, the scraper, the seat and low step, the tile row and its empty slot, the face-down tile |
 | TC08 | Watch steps | | TC07 | the sealed door | | the tile niches, the pot and ladle, the seal, the blank map frame |
 | TC09 | Cold Store | TC07 | TC10 | TC12 (the frosted latch door: two pictures) | | shelves, jars, the share balance (cut-out), the weight rack, the floor flaps, the split jars |
 | TC10 | Lift Well | TC09 | | | down: TC11 | the wheel, the bin (cut-out), the platform (cut-out), the brake, the cranks, the needle's blank dial |
@@ -91,9 +91,9 @@ Each screen is a stage: seen from the front and a little above, open ground in t
 - **B. As in the draft.** Only its legs fit TS07; its whole body shows only far off (TS01, TS03); it lowers its dish to take the lantern. Cost: more cut-outs (legs close up, whole body far), and a child may not see that the legs are a creature.
 - My pick: **A**. The book is written for A.
 
-**D3. All the pictures now, or the first part first.** 43 pictures in all (30 screens, 7 close-up backdrops, 6 sheets), about an hour and a half in four sittings.
+**D3. All the pictures now, or the first part first.** 44 pictures in all (31 screen pictures, 7 close-up backdrops, 6 sheets), about an hour and a half in four sittings.
 - **A. All four sittings now.** Cost: if the look or the camera is wrong in the game, more redos.
-- **B. Sittings 1 and 2 first** (the landing to the far ledge, and every sheet: 26 pictures, about 55 minutes). The main thread puts them on a test page, then sittings 3 and 4. This is the package's own advice (build the slice to the bridge first). Cost: two rounds instead of one.
+- **B. Sittings 1 and 2 first** (the landing to the far ledge, and every sheet: 27 pictures, about 57 minutes). The main thread puts them on a test page, then sittings 3 and 4. This is the package's own advice (build the slice to the bridge first). Cost: two rounds instead of one.
 - My pick: **B**.
 
 ## 5. What could prove this wrong
