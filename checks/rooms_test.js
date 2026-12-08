@@ -197,16 +197,19 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     await p.mouse.click(b[0] + 1960 * b[2], b[1] + 880 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'cave', null, { timeout: 15000 });
     ok(await p.evaluate(() => GMQRooms.state.room === 'cave'), 'Chronosia: the path on the right leads to the Cave Mouth (KD3)');
     await p.waitForTimeout(400);
-    await p.mouse.click(b[0] + 1265 * b[2], b[1] + 470 * b[2]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 15000 });
-    ok(/light/.test(await p.textContent('#say')), 'Chronosia: tapping the cave walks to it: it is too dark to go in');
+    // [8 December] the cave mouth leads into the Dark Cave: daylight at the way in, black beyond (rule R18); a light is needed only further in
+    await p.mouse.click(b[0] + 1265 * b[2], b[1] + 470 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'darkcave', null, { timeout: 15000 }); await p.waitForTimeout(400);
+    ok(/black/.test(await p.textContent('#say')) && await p.evaluate(() => !!document.querySelector('[data-room="darkcave"] [data-draw="black"]')), 'Chronosia: tapping the cave walks in: daylight behind, black ahead');
     await p.screenshot({ path: path.join(OUT, 'chrono_cave.png') });
-    // east to the Ring of Stones (the board's way), over the ford to the Portal Terrace, and its back path to Tower Square (test only)
+    await p.mouse.click(b[0] + 150 * b[2], b[1] + 500 * b[2]); await p.waitForFunction(() => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === 'cave', null, { timeout: 15000 }); await p.waitForTimeout(400);
+    // east to the Ring of Stones, over the ford to the Portal Terrace, back to the Council Hall and west past the Chart House to Tower Square
+    // [8 December, painted Chronosia step 1: the test-only joins are gone; every way is the board's]
     const go = async (x, y, room) => { await p.mouse.click(b[0] + x * b[2], b[1] + y * b[2]); await p.waitForFunction(r => !GMQRooms.walking && !GMQRooms.busy && GMQRooms.state.room === r, room, { timeout: 15000 }); await p.waitForTimeout(400); };
     await go(1960, 900, 'ring'); ok(await p.evaluate(() => GMQRooms.state.room === 'ring'), 'Chronosia: the Cave Mouth\'s right-hand path leads to the Ring of Stones (KD4)');
     await p.mouse.click(b[0] + 1560 * b[2], b[1] + 530 * b[2]); await p.waitForFunction(() => !GMQRooms.walking, null, { timeout: 15000 });
     ok(/cannot reach/.test(await p.textContent('#say')), 'Chronosia: the boat\'s post is out of reach, and the words say so');
     await go(720, 570, 'portal'); ok(true, 'Chronosia: the ford crosses to the Portal Terrace (KC4)');
-    await go(890, 520, 'square'); ok(await p.evaluate(() => GMQRooms.state.room === 'square'), 'Chronosia: the Portal Terrace\'s back path leads to Tower Square (test only)');
+    await go(890, 520, 'hall'); await go(40, 880, 'chart'); await go(40, 880, 'square'); ok(await p.evaluate(() => GMQRooms.state.room === 'square'), 'Chronosia: the Portal Terrace\'s back path leads to the Council Hall (KB4), and west past the Chart House (KB3) to Tower Square (KB2), as on the board');
     // read the time from the drawn hands, not from words: the minute hand must sit ON the 4th minute tick (so it cannot be read as 5:05)
     const readClock = (sel) => p.evaluate((sel) => { const c = document.querySelector(sel); if (!c) return null;
       const m = +c.querySelector('[data-hand="minute"]').dataset.angle, h = +c.querySelector('[data-hand="hour"]').dataset.angle;
@@ -222,14 +225,14 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     ok(!/\d/.test(await p.textContent('#say')), 'Chronosia: the words do not say the time (the child reads it)');
     await p.screenshot({ path: path.join(OUT, 'chrono_clock_closeup.png') });
     await p.locator('#acts button', { hasText: /Back/ }).click(); await p.waitForTimeout(200);
-    // west to Tick Lane (test only): its six door clocks are covered by the game's blank faces with 5:04
-    await go(40, 860, 'lane');
+    // west past the Hollow Tree to Tick Lane: its six door clocks are covered by the game's blank faces with 5:04
+    await go(40, 860, 'hollow'); await go(40, 880, 'lane');
     const doors = await p.evaluate(() => [...document.querySelectorAll('[data-room="lane"] [data-clock^="door"]')].map(c => ({ m: +c.querySelector('[data-hand="minute"]').dataset.angle / 6, h: Math.floor(+c.querySelector('[data-hand="hour"]').dataset.angle / 30), face: !!c.querySelector('circle[fill="#f6eedb"]') })));
     ok(doors.length === 6 && doors.every(d => d.m === 4 && d.h === 5 && d.face), `Chronosia: Tick Lane's six door clocks get blank faces and read 5:04 (${JSON.stringify(doors.slice(0, 2))}...)`);
     await p.screenshot({ path: path.join(OUT, 'chrono_lane.png') });
-    // and back: the lane east, the square's down path, the ford, the Ring of Stones west, the Cave Mouth west
-    await go(1960, 870, 'square'); await go(1000, 975, 'portal'); await go(500, 900, 'ring'); await go(40, 850, 'cave'); await go(40, 800, 'landing');
-    ok(await p.evaluate(() => GMQRooms.state.room === 'landing'), 'Chronosia: and back through the Cave Mouth to the Landing Field');
+    // and back: the lane east, the Hollow Tree east, the square's down path to the River Walk, west to the Bridge, over it to the Still Pool, east to the Landing Field
+    await go(1960, 870, 'hollow'); await go(1960, 858, 'square'); await go(1000, 975, 'riverwalk'); await go(40, 735, 'bridge'); await go(1000, 975, 'pool'); await go(1960, 880, 'landing');
+    ok(await p.evaluate(() => GMQRooms.state.room === 'landing'), 'Chronosia: and back over the bridge and past the Still Pool to the Landing Field');
     ok(errs.length === 0, 'Chronosia: no errors');
     await p.close();
   }
