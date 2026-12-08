@@ -146,6 +146,26 @@ These are samples to judge the voice, not final lines.
 - When Tamber is built, its lines come from your drafts, adapted by the story editor, never written fresh by the builder.
 - I'll tell the Tamber thread this now: its prompt book keeps the drafts' words for things (glowsap, sunpines, the thoom of the slab, the tunk of the bowl).
 
+### 7c-bis. Marc's own example: the warmth job on Tally Station
+
+[Source: Marc, 8 December] "That's a good task, but I don't understand why we're doing it." His version: someone says we can't start the launch, something is messing with the power; go to the Power Room and tell me what you see; you report back by radio; then she says one of the rooms is using too much power, draining it and overheating; figure out which room; go to the rooms and find the temperatures; "if you're not sure where to go, ask me". And talking to people with choices to tap.
+
+**What the game does now** (124.21), in one speech from Mission Control: "Now, Cadet, the station itself. The sensors are dead. Something is pulling too much power. Read the five thermometers, in the Control Room, the Living Quarters, the Greenhouse, Food Storage and the Engine Room. Make a chart on the Control Room wall. Then find the room outside its safe range, and by how much. That is where the stuck heater is."
+- The reason is there, but buried. The rest is a procedure, five rooms to remember, and the answer's place given away ("That is where the stuck heater is").
+- The story around it already exists and is never connected: Chief Nok is shut in "until the power is back", and fixing the hot room lets you pull the big lever ("The lights come up... Two doors open... the radio crackles").
+
+**Marc's version, step by step** [Proposal for the words; the order is his]:
+1. **The reason.** Mission Control, on the radio: "Cadet, the Stardust won't start. Something is eating the station's power. Can you get to the Power Room? Tell me what you see." (If Nok has been found, she adds through her door: "And the sooner the power's back, the sooner I'm out of here.")
+2. **Look, then report.** In the Power Room the board shows it: the main needle sinking, one line glowing hot. The child taps the radio and picks what to report, from three things they could have seen: "The needle keeps dropping." / "One line on the board is glowing red." / "The big lever won't stay up." Each gets its own answer from Mission Control. If the child reports something that is not there, Mission Control says so and asks them to look again.
+3. **The puzzle, as a problem, not a procedure.** Mission Control: "That's it. One room is pulling too much power. It's running hot, and it's draining everything else. Every room has a thermometer, with a sign that says what's safe. Find the room that's too hot. If you're not sure where to go, call me."
+4. **The chart gets a reason.** Mission Control: "Our camera can only see the Control Room wall. Put the temperatures on the chart there, and I'll see them too." [Proposal]
+5. **The fix shows in the world:** the dial turned back, the needle climbs, the child pulls the big lever, the lights come up, Nok's door opens.
+
+**Talking with choices** (Marc: "multiple-choice options to talk to people"). A "Talk" button on any person (and "Call" on the radio) opens 2 to 4 things to say, tapped, changing as the story moves on: what happened here, what do you need, where should I go, a joke or a memory, goodbye.
+- Why it fits Grade 3 on iPads: tapping is easier than typing; the child chooses what to ask (they lead, the game follows); help comes when the child asks, in the person's voice (it fits "try first, help when needed"); a child who wants the story can ask for more of it, and a child who doesn't can skip.
+- Rules: no option ever gives an answer away; every option is answered in the person's voice; nothing a child taps reaches another child.
+- It suits Tamber well: Ilvo speaks in ripples and words, Fessk as a colony ("we").
+
 ### 7d. Decisions for Marc
 
 1. **The maths words** [Conflict]. You asked on 16 November: "Be very explicit about maths vocabulary." A box at the top of a task screen names the maths before the story does.
@@ -157,6 +177,6 @@ These are samples to judge the voice, not final lines.
    - B. A writer for each world.
    - C. The builders, with the voice guide.
 3. **Where to start.**
-   - A. Tally Station's job asks and help lines. My pick: the class plays them now.
+   - A. The warmth job, rebuilt your way (7c-bis), with talking choices, as one sample on the preview. You play it and judge the voice before we change everything else. Then the rest of Tally Station. My pick: the class plays Tally Station now, and one finished sample shows whether the voice is right.
    - B. Tamber first.
    - C. Every world's first lines first.
