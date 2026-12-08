@@ -769,7 +769,7 @@ var GMQRooms = (function () {
       life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
       dress: [['twisted', 30, 600], ['birch', 1950, 600, 1], ['flowers', 1530, 1000]],
       props: [['peach', 330, 935], ['rose', 480, 885], ['lilac', 620, 860], ['blue', 715, 790], ['mint', 470, 968], ['gold', 392, 988], ['coral', 1675, 850], ['teal', 1700, 760]].map(function (q) {   // KQ3: the eight runners, waiting for the evening time to carry home (story 2c)
-        return { id: 'runner_' + q[0], img: 'kq3_runner_' + q[0], x: q[1], y: q[2], cm: 150, r: { peach: .383, rose: .395, lilac: .368, blue: .388, mint: .415, gold: .51, coral: .4, teal: .383 }[q[0]], only: 'day', stand: q[1] < 1000 ? [q[1] + 120, Math.min(985, q[2] + 20)] : [q[1], Math.min(985, q[2] + 30)], face: q[1] < 1000 ? 'left' : 'back' }; })
+        return { id: 'runner_' + q[0], img: 'kq3_runner_' + q[0], x: q[1], y: q[2], cm: 150, r: { peach: .383, rose: .395, lilac: .368, blue: .388, mint: .415, gold: .51, coral: .4, teal: .383 }[q[0]], only: 'day', stand: q[1] < 1000 ? [820, 930] : [1560, 905], face: q[1] < 1000 ? 'left' : 'right' }; })   // one clear place to stand in front of each group (every runner has a footprint)
     },
     /* CHRONOSIA PAINTED: start [8 December, the painted Chronosia builder, step 1: the whole board on the test page]
        The board [Source: Marc ran the prompt book's boxes, 29 and 30 November]: 16 screens where the map of squares is, three new ones
@@ -1076,7 +1076,7 @@ var GMQRooms = (function () {
         { id: 'qsRoll', box: [920,470,1080,598], stand: [1000,640], face: 'back' },
         { id: 'qsSwitch', box: [1505,540,1605,690], stand: [1420,820], face: 'right' },
         { id: 'qsStab', box: [1500,318,1885,937], stand: [1420,840], face: 'right' },
-        { id: 'qsWindow', box: [190,240,400,610], stand: [600,760], face: 'left' },
+        { id: 'qsWindow', box: [190,240,400,610], stand: [570,830], face: 'left' },
         { id: 'qsOut', box: [500,940,1500,1000], stand: [1000,975], face: 'front', exit: { to: 'quakehill', dx: 0, dy: 1, enter: [995,650], walkIn: [995,740] } }
       ],
       draws: [{ kind: 'wild', box: [950,480,1050,580] }, { kind: 'dials', dials: [[1650,640,34],[1660,745,34]] }],   // six wild lines on the roll (the six quakes); the Stabilizer's ON and OFF dials
@@ -1578,6 +1578,7 @@ var GMQRooms = (function () {
     if (y >= BAR - 10) return false;
     if (!inPoly(x, y, R.floor)) return false;
     for (var i = 0; i < R.blocks.length; i++) if (inPoly(x, y, R.blocks[i])) return false;
+    if (R.feet) for (var f = 0; f < R.feet.length; f++) { var F = R.feet[f]; if (x >= F.b[0] && x <= F.b[2] && y >= F.b[1] && y <= F.b[3] && propOn(F.p)) return false; }   // [8 December] a person or creature standing on the ground: the cadet walks round it, never through
     return true;
   }
   var CELL = 25;
@@ -1948,6 +1949,7 @@ var GMQRooms = (function () {
   function stateIs(k) { return !k ? true : k === 'evening' ? !!S.evening : k === 'day' ? !S.evening : k === 'later' ? !!S.later : k === 'notlater' ? !S.later : true; }
   function propOn(p) { if (HOST && HOST.propOn) return !!HOST.propOn(p.id, S, p); return stateIs(p.only); }
   function refreshProps() {
+    Object.keys(ROOMS).forEach(function (k) { if (ROOMS[k].feet) ROOMS[k]._grid = null; });   // who stands where changed: the walk grids are built again
     var el = rooms[S.room]; if (!el) return;
     if (el._props) Object.keys(el._props).forEach(function (k) { var o = el._props[k]; o.d.style.display = propOn(o.p) ? '' : 'none'; });
     if (el._draws) el._draws.forEach(function (g) { g.el.style.display = (HOST && HOST.drawOn ? HOST.drawOn(g.d.kind, S, g.d) : stateIs(g.d.only)) ? '' : 'none'; });
@@ -1956,7 +1958,8 @@ var GMQRooms = (function () {
   function initProps() {
     Object.keys(ROOMS).forEach(function (id) { var R = ROOMS[id]; if (!R.props) return;
       R.props.forEach(function (p) { var b = propBox(R, p), pad = 20;
-        R.spots.unshift({ id: p.id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], stand: p.stand, face: p.face, prop: true, when: function () { return propOn(p); } }); }); });
+        R.spots.unshift({ id: p.id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], stand: p.stand, face: p.face, prop: true, when: function () { return propOn(p); } });
+        if (!p.box && !p.hidden && inPoly(p.x, p.y - 3, R.floor)) { var fw = (b[2] - b[0]) * 0.34, fd = Math.max(12, (b[3] - b[1]) * 0.07); (R.feet = R.feet || []).push({ p: p, b: [p.x - fw, p.y - fd, p.x + fw, p.y + 6] }); } }); });   // [8 December] its footprint on the walk floor
   }
   function buildProps(el, id) {
     var R = ROOMS[id]; el._props = {};
@@ -2725,7 +2728,7 @@ var GMQRooms = (function () {
       ALIVE.look = null; drawAlive(); });
     drawAlive();
     if (WORLD !== 'chrono') document.getElementById('tests').appendChild(aB.parentNode);
-    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the whole painted board (19 screens, 7 places, the tower top)'; document.getElementById('note').innerHTML = 'A test page: <b>all of painted Chronosia</b> (8 December), every screen joined as on the board: rows A to D, the Rapids west of the bridge (both banks), Tick Lane west of the Hollow Tree, the Lookout east of the White Arch, and the places you step into. The people and creatures stand where the story puts them. <b>Evening</b> turns the day (the runners go home, the children come out, the baker and the family meet at the Hollow Tree); six screens have Marc\'s evening pictures, the rest the game\'s dusk. <b>Later finds</b> shows what changes when a find is done. <b>Locked ways</b> opens, for testing, the ways the story holds shut (the cave needs a light; the gear door, the bolt, the tower stair). <b>Ford</b> is Marc\'s open choice. Faces Gemini painted blank are drawn by the game: the eight clocks, the great clock at 5:04, the birth clocks, the signs and boards (as faint writing: a child reads it close up). Numbers here are samples.'; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
+    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the whole painted board (19 screens, 7 places, the tower top)'; document.getElementById('note').innerHTML = 'A test page: <b>all of painted Chronosia</b> (8 December), every screen joined as on the board: rows A to D, the Rapids west of the bridge (both banks), Tick Lane west of the Hollow Tree, the Lookout east of the White Arch, and the places you step into. The people and creatures stand where the story puts them. <b>Evening</b> turns the day (the runners go home, the children come out, the baker and the family meet at the Hollow Tree); six screens have Marc\'s evening pictures, the rest the game\'s dusk. <b>Later finds</b> shows what changes when a find is done. <b>Locked ways</b> opens, for testing, the ways the story holds shut (the cave needs a light; the gear door, the bolt, the tower stair). <b>Ford</b>: Marc chose the ford (8 December); the switch is only for testing. Faces Gemini painted blank are drawn by the game: the eight clocks, the great clock at 5:04, the birth clocks, the signs and boards (as faint writing: a child reads it close up). Numbers here are samples.'; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
     window.addEventListener('resize', function () { layout(); });

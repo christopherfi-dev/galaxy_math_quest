@@ -172,6 +172,16 @@ more than five times; no line names the maths or the game; at most two buttons; 
     runs west to east (R2), so the box would float away from C3, not to it. The words could say the box washes up "by the bank" at
     D4, or the box is placed at KC3 by the boat's drift and the river's direction is not named. The story thread's.
 
+15. **Two story calls the painted rooms thread asked me to lay out, not decide** [Proposal]:
+    - **Can the cadet step over the Ring of Stones' low ring?** Now yes: the ring is a tap, and the floor runs through it. Keeping
+      it walkable costs nothing; blocking it makes the cadet walk round (and the dig, if it stays there, needs a stand point inside).
+    - **Where each found thing lies:** section 3's table is my placement, from the game's map squares and the story's 2d. Each
+      is one line of data to move.
+16. **ringPost's words, DRAFT for the main thread** (I have not changed them): now "A short wooden post, far out in the deep
+    water. Off the ford, the water is deep and slow. You cannot reach it." True to KD4: "A short wooden post stands in the water,
+    nearer the far bank. Off the ford, the river is deep and slow. You cannot reach it from here." (See decision 11: the river is
+    narrow, so "far out" overstates it.)
+
 ## 7. The ford: what I see
 
 [Marc's decision 3, decided 8 December: the ford. The story thread's condition: "If the pictures cannot keep the ford clearly away from the boat, the corners stay
@@ -237,5 +247,12 @@ evening and the "later" states of the screens that change.
 
 ## 12. Tests: which ran, and which did not
 
-See the send-back message and `checks/RUN_ALL.md` for the commands. Step 1 changes only the rooms piece, the test page's switches
-and words, and new files; the game's own code is unchanged.
+See the send-back message and `checks/RUN_ALL.md`. Step 1 changes the rooms piece (data, and generic code: props shown by the
+story's state, a box for things on a wall, footprints for people and creatures, game-drawn faces, a view room, gates, wisps, the
+dusk), the test page's switches and words, and new files. The piece is copied into the game (`tally_rooms_sync.py --write`), where
+Chronosia's rooms are never built; the game's own code is unchanged.
+
+**New checks:** `checks/chronosia_walk_test.js` (a Chronosia version of the furniture and walk checks the painted rooms thread
+asked for) and `checks/chronosia_visible_check.py`. **Faults the new walk check found and I fixed:** the cadet could walk through
+every person and creature standing on open ground (the runners, the Council, the family...): each now has a footprint, only while
+it is shown.
