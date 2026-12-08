@@ -1773,6 +1773,13 @@ var GMQRooms = (function () {
     });
   }
   function has(k) { return S.pocket.indexOf(k) >= 0; }
+  // [Marc, 8 December: no button names the thing for a secret] "Try something from your Bag": the child picks the thing; the right one works
+  function tryBag(right, then) {
+    return ['Try something from your Bag', function () {
+      if (!S.pocket.length) { say('Your Bag is empty.'); return; }
+      say('Which thing?', S.pocket.map(function (k) { var n = NAMES[k] || k; return [n.charAt(0).toUpperCase() + n.slice(1), function () { if (k === right) then(); else say('You try the ' + n + '. Nothing happens.'); }, 1]; }));
+    }, 1];
+  }
   function drawPocket() {
     if (!els.pocket) return;
     var box = els.pocket; box.innerHTML = '';
@@ -1797,10 +1804,10 @@ var GMQRooms = (function () {
       S.tinOpen = true; save();
       say('You lift the lid. Only crumbs. Someone ate the snacks.');
     }, 1]);
-    if (k === 'robot' && !S.robotAwake && has('battery')) b.push(['Give it the battery', function () {
+    if (k === 'robot' && !S.robotAwake && S.pocket.length) b.push(tryBag('battery', function () {
       drop('battery'); S.robotAwake = true; save(); wakeRobot();
       say('Click. Whirr. The robot opens its eyes. "Beep!" It rolls after you.');
-    }, 1]);
+    }));
     say(w, b);
   }
   function showSpot(id) {
@@ -1819,9 +1826,9 @@ var GMQRooms = (function () {
       say('In a pocket you find a key card! You put it in your pocket.');
     }, 1]);
     if (id === 'dutyBoard' && S.lit) b.push(['Look closely', openDuty, 1]);
-    if (id === 'console' && has('card')) b.push(['Use the key card', function () {
+    if (id === 'console' && S.pocket.length) b.push(tryBag('card', function () {
       say(S.lit ? 'Beep. The console says hello. (Launching is not in this test.)' : 'You hold up the key card. Nothing. The console has no power.');
-    }, 1]);
+    }));
     if (id === 'tanks') b.push(['Look closely', openTanks, 1]);
     if (id === 'book') b.push(['Open the book', openBook, 1]);
     if (id === 'tempbox') b.push(['Look closely', openGauge, 1]);
