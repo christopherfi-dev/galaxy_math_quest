@@ -124,7 +124,11 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     await tap(1000, 960);                                             // south: the walkway between the wall ends
     ok((await st()).room === 'docking', `${tag}: the Entry Hall's south gap leads to the Docking Bay`);
     s = await st();
-    await tap(s.rx, s.ry - 50); await btn(/Give it the battery/);
+    await tap(s.rx, s.ry - 50);
+    ok(!(await p.locator('#acts button', { hasText: /battery|key card/i }).count()), `${tag}: no button names the thing to use (Marc, 8 December)`);
+    await btn(/Try something from your Bag/); const wrong = await p.locator('#acts button').filter({ hasNotText: /battery/i }).count();
+    if (wrong) { await p.locator('#acts button').filter({ hasNotText: /battery/i }).first().click(); await p.waitForTimeout(60); await idle(); ok(/Nothing happens/.test(await said()) && !(await st()).robotAwake, `${tag}: the wrong thing from the Bag does nothing`); }
+    await tap(s.rx, s.ry - 50); await btn(/Try something from your Bag/); await btn(/battery/i);
     ok((await st()).robotAwake && !(await st()).pocket.includes('battery'), `${tag}: the robot wakes and the battery is used`);
     await tap(1720, 600);                                             // east: the Hangar
     s = await st();
@@ -134,7 +138,7 @@ function ok(c, msg) { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails+
     const q = await p.evaluate(() => [0, 1, 2].map(i => document.querySelectorAll('#gauge svg')[i] ? 1 : 0).reduce((a, b) => a + b, 0));
     ok(q === 3, `${tag}: the three gauges are drawn by the game in the close-up`);
     await shot('9_tanks'); await btn(/Step back/);
-    await tap(540, 540); await btn(/Use the key card/);
+    await tap(540, 540); await btn(/Try something from your Bag/); await btn(/key card/i);
     ok(/hello/.test(await said()), `${tag}: the key card wakes the launch console`);
     await tap(800, 900); await p.waitForTimeout(1200);                // the robot follows
     s = await st();
