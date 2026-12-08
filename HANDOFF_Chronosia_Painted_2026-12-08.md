@@ -36,10 +36,10 @@ The pictures are in `proposals/pictures_chronosia_painted_2026-11-29/` and the c
 - **Help after a miss** (Marc, 8 December). Don't change Chronosia's tasks or examples in this job (section 5). Do list each task's example and how it would work after a miss.
 - **Tamber is a separate moon** near Chronosia; it is not part of this job.
 
-## 3. Still with Marc (build around them; the main thread asks)
+## 3. Marc's two choices (decided 8 December, late: "I agree" to both picks)
 
-1. **The two short corners** (book, decision 3): a ford upstream of the dock, on a shelf of stones (the story thread's change), or leave C4 and D4 short. Look first: do KC4 and KD4 as painted show a crossing that is clearly away from the boat? Say what you see. Build the rest; leave the ford for last.
-2. **The old map of squares** (book, decision 5): keep it as the big map a child opens to see where they are, or drop it. The main thread's pick: keep it as the big map. Build so it can be dropped with one change.
+1. **Decided: the ford.** [Source: Marc, 8 December, late: "I agree".] The main thread looked at KD4 and KC4: the stepping stones are on the left of both, about a third of the way across; the boat's post is far over on the right of KD4, in the water. Build the ford as a shelf of stones from KD4 to KC4. Check that the post can't be reached from either bank, and that its words ("far out in the deep water") match the picture: on KD4 the post stands nearer the far bank (KC4's side), and KC4 doesn't show it. Was: **The two short corners** (book, decision 3): a ford upstream of the dock, on a shelf of stones (the story thread's change), or leave C4 and D4 short. Look first: do KC4 and KD4 as painted show a crossing that is clearly away from the boat? Say what you see. Build the rest; leave the ford for last.
+2. **Decided: keep the old map as the big map.** [Source: Marc, 8 December, late: "I agree".] A child opens it to see where they are and what they have found; the painted screens are what they walk. Was: **The old map of squares** (book, decision 5): keep it as the big map a child opens to see where they are, or drop it. The main thread's pick: keep it as the big map. Build so it can be dropped with one change.
 
 ## 4. The work, in two steps (send each back before the next)
 
