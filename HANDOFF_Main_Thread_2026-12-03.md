@@ -170,7 +170,7 @@
 8. **Galaxy Metrica and Zephyron:** `proposals/GMQ_Metrica_Measurement_Worlds_v1_2026-12-01.md` §7. Lengthar is kept and renamed Brindaro.
 9. **Brindaro's story** (3 December: add ChatGPT's option to choice 1c, the plank cutter's measuring rod snapped in the storm, in place of "the numbers shaken off every ruler"): `proposals/GMQ_Lengthar_Story_v3_2026-12-01.md` §8, choices 1b to 8. These are names, the festival, the order, the boxes and the 10 screens. Choice 1 is done: renamed Brindaro on 1 December.
 10. **Any sentence and the shared world:** `proposals/GMQ_Interaction_And_Shared_World_v1_2026-12-01.md` §6, choices 2 to 6. These cover the AI narrator on his server, classmates seen in the world, notes left behind, and moving the class to the server.
-11. ~~**"Go" on painted Chronosia**~~ **Go given (8 December): the painted Chronosia builder.** Still open from its book: the ford (decision 3) and the old map as the big map (decision 5). And the next prompt books. Which world is painted next (an order of work only; children choose any world).
+11. ~~**"Go" on painted Chronosia**~~ **Go given (8 December): the painted Chronosia builder.** Its book's two choices decided (8 December, late, Marc: "I agree"): the ford (decision 3), and the old map kept as the big map (decision 5). And the next prompt books. Which world is painted next (an order of work only; children choose any world).
 
 **Older, still open (search `INFO_FROM_MARC.md` before asking):**
 12. **J9's Chief line** ("one food group at a time…"): keep or drop. My pick: keep.
