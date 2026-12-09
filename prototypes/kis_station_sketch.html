@@ -14301,7 +14301,7 @@ function landTamber(text) { closeToy(); flyStop(); S.mode = 'tamber'; const p = 
   save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); drawBag(); tmView(); setTimeout(() => tmSay(text || TMW.land), 0); }
 function leaveTamber(out) { const p = TM(); if (TMR[p.room] && TMR[p.room].cave) return out(TMW.noFly); closeToy(); TAM.job = null; tmJobClose(); S.mode = 'space'; S.at = 'metrica'; SP.to = null; SP.x = GAL.metrica.x + .06; SP.y = GAL.metrica.y + .04;
   const v = $('tallyview'); if (v) v.hidden = true; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); drawBag(); out('You lift off from Tamber. Galaxy Metrica glows around you.'); }      /* DRAFT */
-function goTamber() { flyStop(); S.ended = true; S.beat = 0; tidy(); landTamber('Teacher shortcut. ' + TMW.land); $('place').scrollIntoView({ block: 'nearest' }); }
+function goTamber() { flyStop(); S.ended = true; S.beat = 0; tidy(); landTamber(TMW.land);      /* [the main thread, 9 December: students press it to test; story words only] */ $('place').scrollIntoView({ block: 'nearest' }); }
 
 /* ---------- what each tap does ---------- */
 const tmBase = id => id.replace(/\$\d+$/, '');
