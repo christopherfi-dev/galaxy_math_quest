@@ -55,6 +55,10 @@ const CASES = [
     await p.evaluate(() => $('tjgo').click()); await sleep(350); r = await st();
     want(`${label}: its last button goes back to the same job, where the child left it`, r.job === job && !r.tog && await p.evaluate(j => tjMisses(j), job) === tries0, JSON.stringify(r));
     want(`${label}: back in the job, the offer waits for two more misses`, r.btn === 'Show me' && !r.offer, JSON.stringify(r)); }
+  // [v128.1, the main thread] J3 asks when something started pulling the shuttle: no wrong day's line may say "pull" (the slingshot day said "a planet's pull")
+  { const L = await p.evaluate(() => { try { tjClose(); } catch (e) {} TJ().tries.j3 = 0; TJ().done.j3 = false; save(); tjJ3(); const v = tjNums(), out = []; v.kinds.forEach((k, i) => { if (i === v.pull) return; $('tjd' + i).click(); out.push([k, $('tjmsg').textContent]); }); tjClose(); return out; });
+    want('J3: no wrong day\'s line says "pull" (on any day kind)', L.length >= 3 && L.every(([k, m]) => !/pull/i.test(m)), JSON.stringify(L));
+    want('J3: the easy-flying day says nothing of a push, a pull or being caught', L.filter(([k]) => k === 'grav').every(([k, m]) => !/pull|push|caught/i.test(m)), JSON.stringify(L.filter(([k]) => k === 'grav'))); }
   want('all 13 examples are reached from their jobs', met.size === 13, [...met].join());
   // an example left half-way, then a reload: it opens where the child left it
   await p.evaluate(() => { try { tjClose(); } catch (e) {} const J = TJ(); delete J.tog.meds; J.j7 = null; J.done.j7 = false; J.askedC = true; TS().chief = 'free'; save(); tjJ7Start(); }); await sleep(250);

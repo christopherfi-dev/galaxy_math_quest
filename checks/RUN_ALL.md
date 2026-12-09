@@ -541,3 +541,4 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
     - tally_jobs_check.py, tally_rooms_sync.py, tally_vis_sync.py.
   - tally_jobs, story_sample, tally_test, tally_help, tally_end and tally_wrong were run again after the last change (the offer after the job's own line): PASS.
   - **Not run:** the rest of the full run (not Tally); an iPad; WebKit.
+- **Version 128.1 (9 December, night, the Stardust builder):** J3's easy-flying day no longer says "pull". `tally_help_test.js` now checks every wrong day's line for "pull", and checks the easy-flying day for "push" and "caught". PASS. `tally_jobs_test.js` matches the new line. Re-run: see the report to the main thread.

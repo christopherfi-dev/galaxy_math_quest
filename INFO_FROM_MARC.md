@@ -2208,3 +2208,12 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc:** "once you finish these, I need you to make a handoff for the next master thread because you've done very well, but you have compacted several times and you're very super long using up tokens." [Source]
 - **Done:** `HANDOFF_Main_Thread_2026-12-10.md` (replaces the 3 December one; `CLAUDE.md` points to it). It is finished after the three pictures are checked and sent to the builder.
 
+
+### 9 December, night — 128.1 (the Stardust builder)
+
+- **The main thread asked** (after merging 128): J3's line for the slingshot day said "a planet's pull helped it along". The question asks "On which day did something start pulling the shuttle?", so the question could be read two ways.
+- **Done:** the line is now "On Day N it went far on little fuel: smooth, easy flying, with the engines nearly off. That was a good day."
+- **Checked:**
+  - no other wrong day's line says "pull";
+  - the drift day's "Something caught it before that day" points to the right day on purpose (help after a miss);
+  - `tally_help_test.js` now checks both.
