@@ -7,7 +7,8 @@ import os
 SRC = 'proposals/pictures_chronosia_painted_2026-11-29/'
 OUT = 'docs/rooms/img/'
 SCREENS = {   # the test page's picture name: Marc's picture
-    'ka1': 'KA1', 'ka2': 'KA2', 'ka3': 'KA3', 'ka4': 'KA4',
+    'ka1': 'KA1', 'ka2': 'KA2', 'ka3': 'KA3', 'ka4': 'KA4', 'ka4w': 'KA4-whole',   # ka4w: the arch mended (Marc, 9 December)
+   
     'kb1': 'KB1', 'kb1e': 'KB1-evening', 'kb3': 'KB3', 'kb4': 'KB4', 'kb4e': 'KB4-evening',
     'kc1': 'KC1', 'kc2': 'KC2', 'kc3': 'KC3', 'kn3': 'KN3',
     'kp1': 'KP1', 'kp2': 'KP2', 'kp3': 'KP3', 'kp4': 'KP4', 'kp6': 'KP6', 'kp7': 'KP7', 'kp8': 'KP8', 'kp8e': 'KP8-evening'}
