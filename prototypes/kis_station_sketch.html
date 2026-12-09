@@ -13960,17 +13960,17 @@ function cpArrive(to, from) { const c = C(), p = CPS(), R = CPAINT.api.ROOMS[to]
     if (to === 'towertop') return cpSay((CSC.tower.things.find(t => t.id === 'door').use)());
     if (pid === 'cave') return cpSay(`${R.name}. ${cCaveSee()}`);
     return cpSay(`${CSC[pid].name}. ${cSeeOf(pid)}`); }
-  c.at = 'map'; if (CPSQ[to]) { c.x = CPSQ[to][0]; c.y = CPSQ[to][1]; cSee(); } save(); drawWords(); drawStatus();
+  c.at = 'map'; if (CPSQ[to]) { c.x = CPSQ[to][0]; c.y = CPSQ[to][1]; CM.px = c.x; CM.py = c.y; CM.route = []; cSee(); } save(); drawWords(); drawStatus();      /* the big map's figure stands on this screen's square */
   cpSay(R.arrive || R.name + '.'); }
 /* the visible things (design/chronosia/chronosia_visible_things.json, synced by checks/chronosia_vis_sync.py): a typed look at, under, behind or in */
 function cpVisRoom() { return (typeof CVIS !== 'undefined' && CVIS[CPS().room]) || []; }
 function cpVisAt(spot) { const t = cpVisRoom().find(q => q[2] === spot); return t ? t[3] : null; }
 function cpVisLook(prep, rest) { const w = rest.filter(r => ['under', 'behind', 'in', 'inside', 'into', 'at'].indexOf(r) < 0).join(' '); if (!w) return null;
-  const t = cpVisRoom().find(q => q[1].split('|').some(x => x === w || w.split(' ').indexOf(x) >= 0)); if (!t) return null; return t[{ at: 3, under: 4, behind: 5, in: 6 }[prep]]; }
+  const ws = w.split(' '), score = q => Math.max(...q[1].split('|').map(x => x === w ? 100 : x.split(' ').every(y => ws.indexOf(y) >= 0) ? x.split(' ').length : 0)), t = cpVisRoom().map(q => [score(q), q]).filter(z => z[0] > 0).sort((a, b) => b[0] - a[0]).map(z => z[1])[0]; if (!t) return null;      /* the whole name first: "flat rock" before "rock" */ return t[{ at: 3, under: 4, behind: 5, in: 6 }[prep]]; }
 /* typed words while the painted screens show [the map of squares' words still work; directions follow the screen's ways out] */
-function cpTyped(verb, rest, tk, text, out) { const c = C(), api = CPAINT.api; if (!api) return undefined;
+function cpTyped(verb, rest, tk, text, out0) { const c = C(), api = CPAINT.api; if (!api) return undefined; const out = s => { out0(s); return true; };      /* handled: true (out0 itself returns nothing) */
   if (tk[0] === 'map' || (verb === 'look' && rest[0] === 'map')) return cpBig(true);
-  if (verb === 'fly' || (verb === 'use' && rest.some(r => ['ship', 'rocket'].indexOf(r) >= 0))) { if (c.at !== 'map') return out('Step back outside first.'); return leaveChrono(out); }      /* DRAFT: no ship is drawn (Marc, 9 December); fly works on any screen outside */
+  if (verb === 'fly' || (verb === 'use' && rest.some(r => ['ship', 'rocket'].indexOf(r) >= 0))) { if (c.at !== 'map') return out('Step back outside first.'); leaveChrono(out0); return true; }      /* DRAFT: no ship is drawn (Marc, 9 December); fly works on any screen outside */
   if (rest.some(r => ['ship', 'rocket'].indexOf(r) >= 0)) return out('Your ship waits up above the stripes of sky. When you are ready to leave, type fly.');      /* DRAFT */
   if (verb === 'leave' && c.at === 'map') return out('To leave Chronosia, type fly.');      /* DRAFT */
   const dir = CDIR[tk[verb === 'go' ? 1 : 0]];
@@ -13978,6 +13978,8 @@ function cpTyped(verb, rest, tk, text, out) { const c = C(), api = CPAINT.api; i
     if (!ex) return out('There is no way on in that direction.'); api.tapAt((ex.box[0] + ex.box[2]) / 2, (ex.box[1] + ex.box[3]) / 2); return out(`You walk ${tk[verb === 'go' ? 1 : 0]}.`); }
   const prep = tk.indexOf('under') >= 0 ? 'under' : tk.indexOf('behind') >= 0 ? 'behind' : /\b(in|inside|into)\b/.test(text) && verb === 'look' ? 'in' : null;
   if (verb === 'look' && prep) { const v = cpVisLook(prep, rest); if (v) return out(v); }
+  if (verb === 'look' && !prep && rest.length) { const knows = c.at === 'map' ? fList('chrono').some(f => rest.some(r => f.words.indexOf(r) >= 0)) || Object.keys(CPL).some(k => rest.some(r => CPL[k].words.indexOf(r) >= 0)) : cThings(c.at).some(t => rest.some(r => t.words.indexOf(r) >= 0));
+    if (!knows) { const v = cpVisLook('at', rest); if (v) return out(v); } }      /* a painted thing the game had no words for: the visible-things list */
   if (c.at === 'map') { const f = fList('chrono').find(q => rest.some(r => q.words.indexOf(r) >= 0)); if (f && cpRoomOfFind(f.id) === CPS().room) { const st = fStand('chrono', f); if (st) cpWalk(st); } }      /* a find on this screen: the child stands by it */
   return undefined; }
 function cpGo(tx, ty, then) { const c = C(); CM.chase = null; CM.route = []; const rr = cpSqRoom(tx, ty);      /* [126] "go to the tower": the cadet is taken to that screen */
