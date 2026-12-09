@@ -68,3 +68,47 @@ Keep the middle of the road open and empty. Keep the ways out clear: the road at
 **If it fails:** I say what went wrong, change the words, and you run it again. Nothing in the game changes until it passes.
 
 Everything here is **[Proposal]** except Marc's choices in the concepts doc.
+
+---
+
+## First try: what came back (9 December)
+
+The pictures and the checks: `proposals/pictures_chronosians_test_2026-12-09/`.
+
+**The family: their own species. Two things are weak.**
+- **Works:** with the colour out, every figure reads as a tailed creature, not as a person. The round tail weight is the strongest shape. Quick and slow are easy to tell apart: slim with a curled-up tail, against bulky and mossy with a tail on the ground. The style matches the painted screens.
+- **Weak, the lean:** they stand upright like people. The tail trails behind instead of balancing a body tipped forward. Marc's body plan asked for "a forward-leaning torso".
+- **Weak, the child:** the same face, skin and build as the quick parent, only smaller. In the game, people get smaller further back, so size alone cannot tell them apart.
+- **Weak, the chair:** an ordinary chair. The tail hangs out under the seat; the chair has no gap built for it.
+- Small: the hands have four fingers, not three. That does not matter.
+
+**Tick Lane: it lines up exactly, but the changes are too quiet.**
+- **Works:** the same size and layout as the old lane, with no shift, so the game's walk map, door clocks and things to look at should still fit. The sundial has a marked plate and no painted shadow. The bakery has a small hatch and a wide counter. No faces at the windows.
+- **Weak:** the small doors are about a third of the big door's height, so they read as pet doors. The benches are ordinary benches, with no tail gap. The "tail rests" look like drainpipes. The long stone bench has no worn hollows. At a glance, it is the same human village.
+- **Small:** each door clock has one painted hand. The game covers the faces with its own blank ones, so it does not matter.
+
+## Run 2 (only if Marc chooses it) [Proposal]
+
+Each in a **new chat** again.
+
+**Run 2a, the family.** Attach `KN2.jpeg` and the first try's `TEST-people`. Save as `TEST2-people.png`.
+
+```
+Redraw the second attached picture: the same three people, with the same faces, colours, clothes and scarves, in the same layout, in the same style, on the same flat magenta (#FF00FF) background. No shadows, no text. Make three changes:
+
+1. The body leans forward. Seen from the side, the body is tipped forward, with the head and chest out in front of the feet, and the tail stretched out straight behind at hip height, like the other end of a seesaw. Without the heavy tail they would fall forward. The quick parent leans the most. The slow parent leans less, and the end of their long tail rests on the ground behind.
+2. The child is the child of both parents. Their skin is mottled, half warm sand and half grey-green, with one small patch of moss on one shoulder. Their tail is of middle length, and their body is rounder and softer than the quick parent's, with a big head.
+3. The chair. The chair's backrest is split in two, with a clear gap down the middle of the backrest and the back of the seat, made for a tail. The slow parent's tail passes through the gap.
+```
+
+**Run 2b, Tick Lane.** Attach the first try's `TEST-KN2` and your `TEST2-people.png` (or the first `TEST-people`). Save as `TEST2-KN2.png`.
+
+```
+Redraw the first attached picture exactly: the same camera, the same layout, everything in the same place, in the same style. Make the changes bolder, so a child can see at a glance that the people in the second picture live here:
+- The small doors are for quick grown-ups, who are about two-thirds as tall as slow folk. Make each small door about two-thirds the height of the big door beside it, and narrow, with its own small steep steps. Not a tiny pet door.
+- Every wooden bench has a clear gap in the middle of its backrest and seat, shaped for a tail, and a round hollow in the ground behind it where a tail weight rests.
+- Replace the grey pipes beside the big doors with a low stone post by each big door, with a round cup on top, just the size of a tail weight.
+- The long stone bench at the front has three deep, smooth, rounded hollows worn into the seat, and a long groove worn into the ground behind it, where heavy tails lay.
+- The coats and tunics on the washing line each have a clear slit at the back.
+Keep: one small round clock over each house's doors, with a blank face and no hands; the sundial plate with no shadow on it; no people, no animals, no faces at the windows; the road at the back, the open front, and the path off the right edge; no text, letters or numbers anywhere.
+```

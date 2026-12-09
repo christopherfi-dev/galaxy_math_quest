@@ -2145,3 +2145,9 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc:** "do both, every new day, Safari" [Source]. So the 10 hours run out each night; nothing is wrong with Safari.
   - **A (Marc does it, on his server):** the steps page `docs/teacher/stay-logged-in.html` (Copy buttons, Mac Terminal, about 3 minutes): it backs up config.php, sets `'session_hours' => 720`, and checks it. Tested on copies of the settings file (the line commented out, switched on, or missing) and on a local server: with 10 hours a log-in 11 hours old is refused; with 720 it is kept (`checks/server_session_hours_check.js`). No new zip, no new game.
   - **B (built, 126.3):** the iPad remembers the class code and name after a good log-in; when a log-in runs out, only the secret number is typed. On the preview; it reaches the class with the next class update (the class link moves only on Marc's word).
+
+### 9 December — Chronosia's people: the test pictures came back
+
+- **Marc sent** Archive_20: `TEST-people.jpeg` (the family) and `Test.jpeg` (Tick Lane). Saved with the main thread's checks in `proposals/pictures_chronosians_test_2026-12-09/` (README).
+- **Found, by code and by eye:** the family reads as its own species with the colour out (the tail weight is the strongest shape), and quick and slow are easy to tell apart. Weak: they stand upright (no forward lean); the child is a small copy of the quick parent; the chair has no tail gap. Tick Lane lines up exactly with the old one (the game's walk map should still fit), with the sundial and the two-way bakery, but the rest is too quiet: pet-sized small doors, ordinary benches, rails that look like pipes.
+- **Asked of Marc [Proposal]:** A, take the family as it is and redo only the lane; B, one more run of each (prompts ready in the test doc, "Run 2"); C, take both as they are. Pick: B.
