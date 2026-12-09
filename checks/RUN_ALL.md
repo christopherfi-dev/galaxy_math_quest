@@ -537,6 +537,7 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - **PASS:**
     - tally_help, tally_bagpick, tally_look, tally_things, tally_end, tally_give, tally_test, tally_wrong, tally_jobs (three sizes);
     - story_sample (376 checks), rooms_stardust_walk, brindaro_rename, lengthar, report_on_load, chronosia_story;
-    - tally_update (class copy `docs/index.html`, 124.21 → 128);
+    - tally_guide (about 50 minutes); tally_update (class copy `docs/index.html`, 124.21 → 128);
     - tally_jobs_check.py, tally_rooms_sync.py, tally_vis_sync.py.
+  - tally_jobs, story_sample, tally_test, tally_help, tally_end and tally_wrong were run again after the last change (the offer after the job's own line): PASS.
   - **Not run:** the rest of the full run (not Tally); an iPad; WebKit.
