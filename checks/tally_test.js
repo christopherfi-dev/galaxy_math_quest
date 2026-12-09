@@ -181,6 +181,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     want('station: power back: the Chief is free and waits in Food Storage; the sealed doors show open', await p.evaluate(() => S.tally.chief === 'free' && GMQRooms.THINGS.chief.room === 'food' && GMQRooms.roomEls.observatory.querySelector('.bg.lit').getAttribute('src').indexOf('/' + GMQRooms.ROOMS.observatory.open + '_') >= 0), await p.evaluate(() => S.tally.chief));
     await goTo(p, 'listening'); want('station: the Observatory door opens with the power', await p.evaluate(() => S.tally.room === 'listening'));
     await goTo(p, 'living'); await tap(p, 'chiefLocker'); await btn(p, /Try something from your Bag/); await btn(p, /key card/i);      /* [v125.1] a clear secret: the child chooses */
+    want('station: the key card opens Nok\'s locker: her walking stick', await p.evaluate(() => !!S.tally.gave.locker && S.tally.pocket.indexOf('stick') >= 0), await p.evaluate(() => JSON.stringify([S.tally.pocket, (lines[lines.length - 1] || {}).text, [...document.querySelectorAll('#toy [data-tb]')].map(b => b.textContent)])));
     await tap(p, 'switch'); await btn(p, /lights off/); await sleep(1600);
     want('station: the Living Quarters dark again: the glow stars show', await p.evaluate(() => !S.tally.lit && getComputedStyle(GMQRooms.roomEls.living.querySelector('.onlyDark')).display !== 'none' && getComputedStyle(GMQRooms.roomEls.living.querySelector('.onlyDark')).opacity > 0.5));
     await shot(p, 'tally_station_glow_stars');
