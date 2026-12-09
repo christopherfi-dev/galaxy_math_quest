@@ -2174,3 +2174,46 @@ These are Marc's words, tidied. They are not on the form above.
 - **Checked by code:** every figure cuts out cleanly (even magenta, whole, separate, none at an edge, 507 to 755 px tall); L1 lines up exactly with KN2 and L2 with L1, so the walk map should still fit. L1 now shows the two speeds: taller quick doors, split benches with a hollow behind, the long bench with hollows, stone cups for tails.
 - **Faults:** the Keeper, Sara and the family's slow parent wear the same brown coat and teal scarf, so they look like one person; Tim looks like the family's quick parent; the newborn has a human baby's face. (The main thread's prompts gave the Keeper the slow parent's teal scarf, and Gemini copied the test sheet's clothes.) Small, fixed by code: the runners' badges show clock hands; L1's sundial plate has a faint shadow.
 - **Done:** three fix prompts (P1b, P2b, P5b: redraw the sheet with only the clothes or the baby changed), at the end of the cast prompts doc, with the three sheets sent named. The painted Chronosia builder starts now as version 129 (`HANDOFF_Chronosians_Build_2026-12-09.md`), with the current sheets, and swaps in the three when they come.
+
+### 9 December — a lead document for Gemini; updating a page on his tools website
+
+- **Marc:** "give me a lead document cause I'm gonna just paste document into each thread. And I'll say to one thread you are the first one... Make it easier for me." And: "I need a handoff or instructions because I have other things on my tools website. Trying to update a game on there through my MacBook... I need you to give me a handoff with all the correct commands... It's just a simple HTML updated directly to my website." [Source]
+- **Done:**
+  - `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md`: one document holding the three fixes (P1b, P2b, P5b) as jobs 1 to 3; a table for Marc (which sheet to attach, "You are number N", the name to save).
+  - `docs/teacher/Update_A_Page_On_Your_Website.md`: replace or add one HTML file on his website from the MacBook through `gmq` (the Mac's short name for the whole server): test, name the file, find its folder (skipping `gmq-test`), back up to `/root/lesson-backups`, `scp`, `chmod 644`, check in Safari, undo. No address in it. Every command run here on a pretend server (bash, not zsh; the Mac's own shell was not tried).
+
+### 10 December (Bangkok, early) — Gemini's job 2; a handoff for a new main thread
+
+- **Marc:** Gemini said job 2's sheet was missing. "Is there a disconnect somewhere?" Then he sent a screenshot of the two job 2 pictures in this chat: "These 2 look the same to me?"
+- **Found and told:** the two pictures were the same file (sent again as `P2_Sara_and_Tim.jpeg`). Sara (P2) and the Keeper (P1) look almost the same, with the same brown coat and teal scarf; only what they hold differs. That is what jobs 1 and 2 fix, and why Gemini took Sara for the Keeper. The lead doc's job 2 now says the top row is Sara.
+- **Gemini asked** (job 2) whether the robe is open or closed, where the moss goes, the scarf shape, what "work overall" means, how many pockets, and the peach scarf's shape. **Decided by the main thread** [Proposal made decision], taking Gemini's own defaults: a closed knee-length robe with a tail vent, warm deep red (never pink or purple); moss on her head and a little on the cream shawl; a snug mint triangle neckerchief; Tim in dark-blue bib overalls, shorts length, over a light-grey tee, three pockets with one or two plain paper tubes each, his neckerchief in one even peach. Written into the lead doc.
+- **Marc:** "once you finish these, I need you to make a handoff for the next master thread because you've done very well, but you have compacted several times and you're very super long using up tokens." [Source]
+- **Done:** `HANDOFF_Main_Thread_2026-12-10.md` (replaces the 3 December one; `CLAUDE.md` points to it). It is finished after the three pictures are checked and sent to the builder.
+
+
+### 9 December, night — version 128 built (the Stardust builder)
+
+- **Built, from Marc's "A. And yes."** [Source]: see `proposals/GMQ_Stardust_Build_128_v1_2026-12-09.md`.
+  - **Item buttons, choice A.**
+    - KIS: the drawer, the fuse box and the robot no longer name the card, the fuse or the tool.
+    - Tally: Mop and the empty plant bed now offer "Try something from your Bag".
+    - The buttons for things the story asks for by name stay.
+  - **Help after a miss on all 13 Tally examples.**
+    - Every job opens first, with a quiet "Show me".
+    - After a miss, the job's line says what the answer did.
+    - After a second miss, the job offers "Do one together".
+    - The example (I do, we do, you do) goes back to the job.
+- **Waiting on Marc [Proposal]** (details in the build note):
+  - the offer after the second miss is a button, not a screen that opens by itself;
+  - the job's numbers stay (they are the station's facts);
+  - J4 keeps Mission Control's walk-through after 3 misses, as well as the new offer after 2;
+  - the new lines are DRAFTS for the main thread to check.
+
+### 9 December, night — 128.1 (the Stardust builder)
+
+- **The main thread asked** (after merging 128): J3's line for the slingshot day said "a planet's pull helped it along". The question asks "On which day did something start pulling the shuttle?", so the question could be read two ways.
+- **Done:** the line is now "On Day N it went far on little fuel: smooth, easy flying, with the engines nearly off. That was a good day."
+- **Checked:**
+  - no other wrong day's line says "pull";
+  - the drift day's "Something caught it before that day" points to the right day on purpose (help after a miss);
+  - `tally_help_test.js` now checks both.
