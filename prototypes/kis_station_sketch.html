@@ -13866,7 +13866,7 @@ const CPSQ = { mountain: [1, 2], quakehill: [5, 2], meterwood: [9, 3], arch: [16
 const cpSqRoom = (x, y) => { let best = 'landing', bd = 1e9; Object.keys(CPSQ).forEach(r => { if (r === 'rapids' || r === 'rapidsFar' || r === 'lane' || r === 'lookout') return; const q = CPSQ[r], d = Math.hypot(q[0] - x, (q[1] - y) * 1.3) + (y >= 9 !== q[1] >= 9 ? 9 : 0); if (d < bd) { bd = d; best = r; } }); return best; };      /* the river divides the board: a square south of it belongs to row D */
 /* the state the piece walks in: kept in C().pr, so it travels with the save */
 function CPS() { const c = C(); if (!c.pr) { const r = c.at !== 'map' ? (CPROOMOF[c.at] || 'landing') : cpSqRoom(c.x, c.y); c.pr = { v: 1, room: r, x: null, y: null, face: 'front', pocket: [], taken: {}, seed: c.seed || 1 }; }      /* a game saved before 126 opens on the screen of its square, or in its place */
-  const p = c.pr; p.evening = cDayTurns(); p.lit = false; p.darkOpt = 'painted'; return p; }
+  const p = c.pr; p.evening = cDayTurns(); p.archWhole = cpFD('arch');      /* [Marc, 9 December] the mended arch's picture (KA4-whole), once it comes: ROOMS.arch.alt */ p.lit = false; p.darkOpt = 'painted'; return p; }
 function cpView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'chrono'; v.hidden = false; return v; }
 function cpEnsure() { if (CPAINT.api) return CPAINT.api; const p = CPS(); CPAINT.api = GMQRoomsMake(CHRONO_HOST); const R = CPAINT.api.ROOMS[p.room]; if (p.x == null || !R || !CPAINT.api.walkable(R, p.x, p.y)) { const R2 = R || CPAINT.api.ROOMS.landing; p.room = R ? p.room : 'landing'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
   CPAINT.api.init(); return CPAINT.api; }
@@ -13894,11 +13894,12 @@ const CPFB = { burrow: 'Kneel by the burrow', pool: 'Touch the water', stone: 'R
   boat: 'Untie the knots', tin: 'Try the lock', case: 'Open your casebook' };      /* DRAFT, for the main thread: each find's own verb */
 /* DRAFT [Source: Marc, 9 December: "the boat is tied by a time spell. [When your] Engine Core reaches level six, come back and see if you can break it."; the main thread's proposal: the spell holds the boat itself] */
 const CPBOAT = { before: 'A little wooden boat, tied to a post in the water. The air round it shimmers, and it does not bob at all. A time spell holds it to its post. Its ropes are tied in knots.',
+  drift: 'Then the boat drifts back to its post, as if something pulls it. The time spell still holds it.',
   after: 'The little boat is back at its post. The time spell holds it there. When your Engine Core reaches level six, come back and see if you can break it.' };
 function cpFindLook(fid) { const f = fList('chrono').find(q => q.id === fid); if (!f) return ''; if (fid === 'boat') return fDone('chrono', f) ? CPBOAT.after : CPBOAT.before; return fLook('chrono', f); }
 function cpFind(fid) { const f = fList('chrono').find(q => q.id === fid); if (!f) return false; const st = fStand('chrono', f); if (st) cpWalk(st);
   const done = fDone('chrono', f), shown = fShown('chrono', f), lab = CPFB[fid];
-  const go = () => { if (st) cpWalk(st); fUse('chrono', f, '', s => cpSay(s)); };
+  const go = () => { if (st) cpWalk(st); fUse('chrono', f, '', s => cpSay(fid === 'boat' && fDone('chrono', f) && /knots fall loose/.test(s) ? s + ' ' + CPBOAT.drift : s)); };
   const btn = !lab || !shown ? null : f.reads || f.clue || f.board || f.prob ? [lab, go, 1] : f.lock ? (done ? null : [lab, go, 1]) : f.open ? (done ? null : [lab, go, 1]) : f.no ? [lab, go] : null;
   cpSay(cpFindLook(fid), btn ? [btn] : []); return true; }
 /* a place's thing (CSC), run as actChrono runs it: its look, then each button's verb */
