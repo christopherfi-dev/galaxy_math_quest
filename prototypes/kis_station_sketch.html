@@ -405,6 +405,8 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tamjob .tmj-in { position: relative; }
 #tamjob .tmj-bg, #tamjob .tmj-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 #tamjob .tmj-svg [data-k] { cursor: pointer; }
+.toy .tmjsay { display: none; }
+@media (max-width: 600px) and (orientation: portrait) { .toy .tmjsay { display: block; margin: 0 0 8px; } }      /* [127] on a phone the toy hides the words: Tamber's buttons carry them */
 /* [v113] Tally Station: the painted rooms (the GMQ ROOMS piece's own styles, scoped to #tallyview), and the cadet picker */
 #tallyview { position: absolute; inset: 0; z-index: 3; background: #050a12; overflow: hidden; }
 #tallyview[hidden] { display: none; }
@@ -14227,7 +14229,7 @@ function tmRefresh() { if (TAM.api) { TM(); TAM.sig = ''; TAM.api.refresh(); } }
 
 /* the desk: words, and the buttons of the thing the child tapped (Marc, 8 December: a tap looks; at most two buttons, in the thing's own verb) */
 function tmSay(text, btns) { if (!tmOn()) return; if (widget && widget.kind === 'tamber') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = TAM.said = TAM.said + 1;
-  const show = () => { widget = { kind: 'tamber', btns }; toy(`<div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tmb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+  const show = () => { widget = { kind: 'tamber', btns }; toy(`<p class="story tmjsay">${tEsc(String(text || (lines.slice(-1)[0] || {}).text || ''))}</p><div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tmb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
     $('toy').querySelectorAll('[data-tmb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = widget && widget.btns && widget.btns[+b.dataset.tmb]; if (f) { closeToy(); f[1](); } }); };
   if (READ.open) { widget = { kind: 'tamber', btns: [] }; const tm = setInterval(() => { if (TAM.said !== my || !tmOn()) return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'tamber') show(); } }, 250); return; }
   show(); }
@@ -14290,7 +14292,7 @@ function tmView() { const v = $('tallyview'); if (!v) return null; v.dataset.mod
 function tmEnsure() { if (TAM.api) return TAM.api; const p = TM(); TM_HOST.rooms = tmBuildRooms(); TAM.api = GMQRoomsMake(TM_HOST); const R = TAM.api.ROOMS[p.room];
   if (p.x == null || !R || !TAM.api.walkable(R, p.x, p.y)) { const R2 = R || TAM.api.ROOMS.ts01; p.room = R ? p.room : 'ts01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
   TM(); TAM.api.init(); return TAM.api; }
-function tmDraw() { const v = tmView(); if (!v) return; const api = tmEnsure(); api.layout(); if (TAM.job) tmJobFit(); const p = TM(), sig = [JSON.stringify(p.f), p.bag.join(), p.b.locked, p.l.up, p.sh.done].join('|'); if (sig !== TAM.sig && !api.walking && !api.busy) { TAM.sig = sig; api.refresh(); }
+function tmDraw() { const v = tmView(); if (!v) return; const api = tmEnsure(); api.layout(); if (TAM.job) { tmJobFit(); const w = document.querySelector('#toy .tmjsay'), t = (lines.slice(-1)[0] || {}).text || ''; if (w && w.textContent !== t) w.textContent = t; }      /* the latest words, in the toy too (a phone hides the log while a puzzle is open) */ const p = TM(), sig = [JSON.stringify(p.f), p.bag.join(), p.b.locked, p.l.up, p.sh.done].join('|'); if (sig !== TAM.sig && !api.walking && !api.busy) { TAM.sig = sig; api.refresh(); }
   cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tmPlaceName() { const p = TM(), R = TMR[p.room]; return R ? 'Tamber · ' + R.name : 'Moon Tamber'; }
 
@@ -14398,13 +14400,13 @@ function tmHand(x, y, s, fingers, col) { const c = col || '#5a3518', n = fingers
 function tmJar(x, y, s, col) { return `<path d="M${x - s * .35} ${y - s * .5} h${s * .7} M${x - s * .25} ${y - s * .5} c${-s * .5} ${s * .2} ${-s * .55} ${s * .9} ${-s * .1} ${s} h${s * .7} c${s * .45} ${-s * .1} ${s * .4} ${-s * .8} ${-s * .1} ${-s}" fill="none" stroke="${col || '#5a3518'}" stroke-width="${s * .1}" stroke-linecap="round"/>`; }
 function tmCloseUp(kind, text) { TAM.job = { kind: 'look' }; let svg = '<rect width="2000" height="1125" fill="rgba(10,8,6,.55)"/>';
   if (kind === 'tile') svg += tmImg('tp6_tile_up', 700, 260, 600, 600) + tmCurl(880, 470, 110) + tmHand(1110, 520, 70, 3) + tmJar(1150, 760, 90);
-  tmJobShow('tu3', svg); widget = { kind: 'tamjob' }; toy(`<div class="row"><button class="btn" type="button" id="tmback">Back</button></div>`); $('tmback').onclick = () => { closeToy(); tmJobClose(); };
+  tmJobShow('tu3', svg); widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p><div class="row"><button class="btn" type="button" id="tmback">Back</button></div>`); $('tmback').onclick = () => { closeToy(); tmJobClose(); };
   say(text); }
 /* ---------- the four puzzles: each fills the picture; the desk holds only words and buttons ----------
    [Source: the package's puzzles (PUZZLES_AND_SCOPE_SEQUENCE.md, puzzle_cases.json); the review's changes (GMQ_Tamber_Review_v1, 2.2 and 2.9).]
    Help after a miss [Marc, 8 December, choice A]: the first try is the child's own; after a miss, what the answer did; after a second miss,
    or "Show me", the example done together (the game shows the first step, does the next with the child, the child finishes it); then back. */
-function tmJobDesk(btns, note) { widget = { kind: 'tamjob' }; toy(`${note ? `<p class="note">${note}</p>` : ''}<div class="row">${btns.filter(Boolean).map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tjb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+function tmJobDesk(btns, note) { widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p>${note ? `<p class="note">${note}</p>` : ''}<div class="row">${btns.filter(Boolean).map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tjb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
   const list = btns.filter(Boolean); $('toy').querySelectorAll('[data-tjb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = list[+b.dataset.tjb]; if (f) f[1](); }); }
 function tmJobTap(e) { if (!TAM.job || !TAM.job.tap || TAM.job.busy || (NET && NET.moved)) return; let t = e.target; while (t && t !== e.currentTarget && !(t.dataset && t.dataset.k)) t = t.parentNode; if (t && t.dataset && t.dataset.k) { beep(520, .04); TAM.job.tap(t.dataset.k); } }
 function tmLeaveJob(text) { closeToy(); tmJobClose(); if (text) tmSay(text); tmRefresh(); }
@@ -14473,7 +14475,7 @@ function tmBridgeOpen() { const p = TM(), B = p.b;
   TAM.job = { kind: 'bridge', t: 0 }; tmJobShow('tu2', tmBridgeSvg(0)); tmBridgeDesk();
   const pr = TMPAIRS[B.pair]; say(`The bridge from above. The near arm turns on a collar with ${pr[0]} notches; the far arm on one with ${pr[1]}. Each tunk turns both one notch. The gate opens only when both arms come home together. Put the peg in a minute, then pull the lever.`); }      /* DRAFT, from the package's Part One 2 */
 function tmBridgeDesk() { const B = TM().b; widget = { kind: 'tamjob' };
-  toy(`<div class="row"><span class="note">Peg in minute</span><button class="btn quiet" type="button" id="tmbm">−</button><input id="tmbp" type="number" min="1" max="60" inputmode="numeric" value="${B.peg}" style="width:4.2em;font-size:1.3rem;text-align:center"><button class="btn quiet" type="button" id="tmbu">+</button></div><div class="row"><button class="btn" type="button" id="tmbgo">Pull the lever</button>${B.miss > 0 ? '<button class="btn quiet" type="button" id="tmbh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmbx">Leave it</button></div>`);
+  toy(`<p class="story tmjsay"></p><div class="row"><span class="note">Peg in minute</span><button class="btn quiet" type="button" id="tmbm">−</button><input id="tmbp" type="number" min="1" max="60" inputmode="numeric" value="${B.peg}" style="width:4.2em;font-size:1.3rem;text-align:center"><button class="btn quiet" type="button" id="tmbu">+</button></div><div class="row"><button class="btn" type="button" id="tmbgo">Pull the lever</button>${B.miss > 0 ? '<button class="btn quiet" type="button" id="tmbh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmbx">Leave it</button></div>`);
   const set = v => { B.peg = Math.max(1, Math.min(60, Math.round(+v || 1))); $('tmbp').value = B.peg; save(); tmJobSvg(tmBridgeSvg(0)); };
   $('tmbm').onclick = () => set(B.peg - 1); $('tmbu').onclick = () => set(B.peg + 1); $('tmbp').onchange = () => set($('tmbp').value);
   $('tmbgo').onclick = () => { if (NET && NET.moved) return; set($('tmbp').value); tmBridgeRun(); }; if ($('tmbh')) $('tmbh').onclick = () => tmBridgeHelp(); $('tmbx').onclick = () => tmLeaveJob(); }
