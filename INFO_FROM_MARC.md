@@ -2181,3 +2181,12 @@ These are Marc's words, tidied. They are not on the form above.
 - **Done:**
   - `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md`: one document holding the three fixes (P1b, P2b, P5b) as jobs 1 to 3; a table for Marc (which sheet to attach, "You are number N", the name to save).
   - `docs/teacher/Update_A_Page_On_Your_Website.md`: replace or add one HTML file on his website from the MacBook through `gmq` (the Mac's short name for the whole server): test, name the file, find its folder (skipping `gmq-test`), back up to `/root/lesson-backups`, `scp`, `chmod 644`, check in Safari, undo. No address in it. Every command run here on a pretend server (bash, not zsh; the Mac's own shell was not tried).
+
+### 10 December (Bangkok, early) — Gemini's job 2; a handoff for a new main thread
+
+- **Marc:** Gemini said job 2's sheet was missing. "Is there a disconnect somewhere?" Then he sent a screenshot of the two job 2 pictures in this chat: "These 2 look the same to me?"
+- **Found and told:** the two pictures were the same file (sent again as `P2_Sara_and_Tim.jpeg`). Sara (P2) and the Keeper (P1) look almost the same, with the same brown coat and teal scarf; only what they hold differs. That is what jobs 1 and 2 fix, and why Gemini took Sara for the Keeper. The lead doc's job 2 now says the top row is Sara.
+- **Gemini asked** (job 2) whether the robe is open or closed, where the moss goes, the scarf shape, what "work overall" means, how many pockets, and the peach scarf's shape. **Decided by the main thread** [Proposal made decision], taking Gemini's own defaults: a closed knee-length robe with a tail vent, warm deep red (never pink or purple); moss on her head and a little on the cream shawl; a snug mint triangle neckerchief; Tim in dark-blue bib overalls, shorts length, over a light-grey tee, three pockets with one or two plain paper tubes each, his neckerchief in one even peach. Written into the lead doc.
+- **Marc:** "once you finish these, I need you to make a handoff for the next master thread because you've done very well, but you have compacted several times and you're very super long using up tokens." [Source]
+- **Done:** `HANDOFF_Main_Thread_2026-12-10.md` (replaces the 3 December one; `CLAUDE.md` points to it). It is finished after the three pictures are checked and sent to the builder.
+

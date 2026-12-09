@@ -1,5 +1,7 @@
 # Handoff: the main thread (conductor), 3 December 2026
 
+> **Replaced on 10 December by `HANDOFF_Main_Thread_2026-12-10.md`.** Open this one only to look up an old detail.
+
 **For:** the next main thread.
 **From:** the main thread of 1 to 2 December (session `session_0175gYCXEKhgQk3VUTHq5fc4`, branch `claude/nice-keller-lr30jo`).
 **Why a new thread:** the old one grew too long to show (Marc, 3 December). This file replaces `HANDOFF_Main_Thread_2026-12-01.md`. Open that one only to look up an old detail (its §8 has the older lessons).
