@@ -37,6 +37,8 @@ SHEETS = {   # names in reading order: row by row, left to right
   'C5': ['dry_a', 'dry_corn', 'dry_b', 'green_a', 'green_corn', 'green_b', 'sprout'],
   'C6': ['badge', 'sticky', 'sheets', 'strip'],
   'C7': ['crew_photo'],
+  'KQ1': ['keeper_front', 'keeper_back', 'keeper_left', 'keeper_right', 'watcher_front', 'watcher_back', 'watcher_left', 'watcher_right'],   # [8 December] the Keeper's back view has the keys on the wrong side: the game mirrors it
+  'KQ2': ['sara', 'tim', 'alex', 'zara'],   # [8 December] the Council; Alex's robot dog touches his boots, so it is part of his piece
   'KQ4': ['family', 'baker', 'child_wave', 'child_green', 'child_points', 'child_pink'],
   'C8': ['map_left', 'map_right', 'diary', 'notebook', 'beeper', 'recorder', 'card', 'present_blue', 'present_red', 'present_green'],   # the birthday hunt (batch 4); the diary is green (the Chief's), the notebook orange (Ravi's)
 }
@@ -117,6 +119,10 @@ def cut(code, names):
         for ext in ('webp', 'png'):
             im = Image.open(f'{OUT}c4_right.png').transpose(Image.FLIP_LEFT_RIGHT)
             im.save(f'{OUT}c4_left.{ext}', **({'quality': 86, 'method': 6} if ext == 'webp' else {'optimize': True}))
+    if code == 'KQ1':    # [8 December] the Keeper's back view has the ring of keys on his right hip; from behind they belong on the left (the front and side views agree)
+        for ext in ('webp', 'png'):
+            im = Image.open(f'{OUT}kq1_keeper_back.png').transpose(Image.FLIP_LEFT_RIGHT)
+            im.save(f'{OUT}kq1_keeper_back.{ext}', **({'quality': 86, 'method': 6} if ext == 'webp' else {'optimize': True}))
     print(f'{code}: key {tuple(int(v) for v in key)}, {len(out)} pieces')
     for name, size, pink in out: print(f'   {name:14s} {size}  rim pixels still key-coloured: {pink}%')
 

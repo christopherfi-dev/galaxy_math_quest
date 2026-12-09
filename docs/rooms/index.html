@@ -123,6 +123,8 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
 @keyframes gmqSway2 { from { transform: skewX(-4deg); } to { transform: skewX(4deg); } }
 #stage.still .dress img { animation: none; }
 #stage.nodress .dress { display: none; }
+/* [8 December] the day has turned: a screen with no Gemini evening copy gets the game's dusk (Marc's six copies: KD2, KB2, KN2, KB1, KB4, KP8) */
+.room.dusk > .bg, .room.dusk .frontImg, .room.dusk .dress img { filter: brightness(.68) saturate(.8) sepia(.22) hue-rotate(-12deg); }
 @media (prefers-reduced-motion: reduce) { .dress img { animation: none !important; } }
 </style>
 </head>
@@ -150,19 +152,21 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
       <div class="row"><button id="dressBtn" class="on">Trees and rocks: on</button><button id="swayBtn" class="on">Swaying: on</button></div>
       <div class="row"><button id="aliveBtn" class="on">Cadet: alive</button></div>
       <div class="row"><button id="lightBtn" class="on">Light from the scene: on</button><button id="eveBtn">Evening: off</button><button id="caveBtn">Visit the Dark Cave (test)</button></div>
+      <div class="row"><button id="laterBtn">Later finds: hidden</button><button id="openWaysBtn">Locked ways: as the story starts</button><button id="fordBtn" class="on">Ford: on</button><button id="mapBtn">Where am I?</button></div>
     </div>
     <div id="note">A test page. Four of Marc's Gemini rooms. The Docking Bay, the Entry Hall (north) and the Hangar (east) are joined as on Tally Station. The Greenhouse is joined to the Entry Hall <b>for this test only</b>: on Tally Station it is far away. The cadet, the robot, the battery, the tin and the key card are cut out and placed by the game. The game writes every word and number, and draws the Hangar's three gauges over the painted ones.</div>
   </div>
 </div>
 <script>
 /* GMQ ROOMS: start */
-var GMQRooms = (function () {
+var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one for Tally Station and one for Chronosia; the test page, one (GMQRooms below)
   'use strict';
-  var HOST = (typeof window !== 'undefined' && window.GMQ_ROOMS_HOST) || null;   // [HOST] embedded in the game: the game gives the stage, the state, the words and the cadet; no HOST: the test page, as before
+  var HOST = HOST_IN !== undefined ? HOST_IN : ((typeof window !== 'undefined' && window.GMQ_ROOMS_HOST) || null);   // [HOST] embedded in the game: the game gives the stage, the state, the words and the cadet; no HOST: the test page, as before
   var W = 2000, H = 1125, BAR = 1000;           // logical picture; below BAR is the game's bar
   var WORLD = HOST ? (HOST.world || 'station') : /[?&]world=chronosia/.test(location.search) ? 'chrono' : 'station';   // ?world=chronosia: Chronosia's first painted screen
   var KEY = WORLD === 'chrono' ? 'gmqRoomsTest_chrono_v1' : 'gmqRoomsTest_v1';
   var IMG = HOST ? HOST.img : 'img/';
+  var IDP = (HOST && HOST.idp) || '';   // [126] two pieces in one page: each names its light filters apart
   var webp = false;   // decode a tiny webp: Safari says no to canvas.toDataURL('image/webp') even when it can show webp (server thread, 30 November)
   var webpKnown = false, webpWait = [];   // the test page builds its rooms at load, so it waits for the answer (at most 300 ms)
   (function () { var done = function () { if (webpKnown) return; webpKnown = true; webpWait.forEach(function (f) { f(); }); }; setTimeout(done, 300);
@@ -555,7 +559,7 @@ var GMQRooms = (function () {
       ]
     },
     landing: {  // Chronosia, KD2 (CT1_new_chat): the outdoor camera rule and the outdoor size rule (12% at 50% down, 27% at 88%)
-      world: 'chrono', name: 'The Landing Field', dark: 'ct1', lit: null, big: 2360, evening: 'kd2e',
+      world: 'chrono', arrive: 'The Landing Field. The grass is soft, and nothing moves.', name: 'The Landing Field', dark: 'ct1', lit: null, big: 2360, evening: 'kd2e',
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(200,172,120,.75)',   // dust puffs at each footfall
       floor: [[230,560],[1770,560],[1900,800],[2000,820],[2000,935],[1960,990],[40,990],[0,935],[0,820],[100,800]],
@@ -573,10 +577,11 @@ var GMQRooms = (function () {
       ],
       life: { sky: [40, 330], clouds: [[100, 60, 280], [900, 150, 220], [1550, 40, 320]], leafTrees: [[150, 330, 700], [1840, 330, 680]] },
       dress: [['pine', 120, 650], ['weeping', 1890, 640, 1], ['flowers', 420, 1000], ['boulder', 1560, 1000]],
-      props: [{ id: 'digger', img: 'kx4_digger_peek', x: 1662, y: 778, cm: 40, r: 600 / 242, hidden: true, stand: [1450, 840], face: 'right' }]   // KX4: peeks out when the burrow is tapped   // KX8 [Proposal]: piece, base x, base y, mirrored, held still
+      props: [{ id: 'digger', img: 'kx4_digger_peek', x: 1662, y: 778, cm: 40, r: 600 / 242, hidden: true, only: 'day', stand: [1450, 840], face: 'right' },
+              { id: 'diggerSun', img: 'kx4_digger_sit', x: 1470, y: 790, cm: 45, r: 1.519, only: 'evening', stand: [1350, 850], face: 'right' }]   // [Built: FINDS burrow] when the day turns it sits outside, in the sun   // KX4: peeks out when the burrow is tapped   // KX8 [Proposal]: piece, base x, base y, mirrored, held still
     },
     cave: {  // Chronosia, KD3 (Marc's redo of CT3): the river only far at the back left; ground runs off both side edges
-      world: 'chrono', name: 'The Cave Mouth', dark: 'kd3', lit: null, big: 2360,
+      world: 'chrono', arrive: 'The Cave Mouth. A dark cave in the rock.', name: 'The Cave Mouth', dark: 'kd3', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(210,182,130,.8)',   // dust puffs at each footfall
       floor: [[0,690],[160,660],[320,600],[620,580],[860,570],[1000,560],[1200,552],[1400,560],[1700,560],[1900,570],[2000,590],[2000,935],[1960,990],[40,990],[0,935]],
@@ -588,10 +593,11 @@ var GMQRooms = (function () {
       ],
       start: { x: 300, y: 800, face: 'right' },
       spots: [
-        { id: 'caveIn', box: [1180,385,1350,550], stand: [1270,585], face: 'back' },
+        { id: 'caveIn', box: [1180,385,1350,550], stand: [1270,585], face: 'back', exit: { to: 'darkcave', dx: 0, dy: -1, enter: [200,740], walkIn: [360,770] } },   // [8 December] the board: into the Dark Cave. Daylight reaches only the way in (rule R18): the broken lantern lies there; the passage needs a light
         { id: 'flatRock', box: [1310,590,1930,800], stand: [1600,840], face: 'back' },
         { id: 'farRiver', box: [180,500,620,575], stand: [520,640], face: 'back' },
         { id: 'cliff', box: [880,120,2000,380], stand: [1000,620], face: 'back' },
+        { id: 'skyC', box: [0,0,880,330], stand: [1000,620], face: 'back' },
         { id: 'cvWest', box: [0,700,90,900], stand: [40,800], face: 'left', exit: { to: 'landing', dx: -1, dy: 0, enter: [1960,880], walkIn: [1680,880] } },
         { id: 'cvEast', box: [1910,800,2000,990], stand: [1960,890], face: 'right', exit: { to: 'ring', dx: 1, dy: 0, enter: [40,850], walkIn: [300,850] } }   // the board's own way: the Ring of Stones is east
       ],
@@ -599,10 +605,10 @@ var GMQRooms = (function () {
       dress: [['pinkbush', 60, 640], ['twisted', 1940, 560, 1], ['rocks', 1600, 1000]],
       fronts: [{ base: 730, poly: [[1310,700],[1340,640],[1500,598],[1800,596],[1935,690],[1905,792],[1700,810],[1320,770]] },   // the big flat rock
                { base: 745, poly: [[378,728],[560,662],[694,708],[652,775],[418,780]] }],                                          // the rocks on the left
-      props: [{ id: 'cougar', img: 'kx2_sit', x: 1590, y: 668, cm: 125, r: 400 / 600, stand: [1380, 830], face: 'right' }]   // KX2: the Clockwork Cougar on Cougar Rock; the cadet stands beside it, not in front; still as a statue
+      props: [{ id: 'cougar', img: 'kx2_sit', x: 1590, y: 668, cm: 125, r: 400 / 600, only: 'notlater', stand: [1380, 830], face: 'right' }]   // KX2: the Clockwork Cougar on Cougar Rock; the cadet stands beside it, not in front; still as a statue
     },
     pool: {  // Chronosia, KD1 (Marc's batch 3): the near bank; the bridge lands at the back; the still pool on the left. West of the Landing Field.
-      world: 'chrono', name: 'The Still Pool', dark: 'kd1', lit: null, big: 2360,
+      world: 'chrono', arrive: 'The Still Pool. Everything here is very still.', name: 'The Still Pool', dark: 'kd1', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',   // dust puffs at each footfall
       floor: [[0,690],[180,652],[800,652],[815,565],[1175,565],[1190,652],[1800,645],[2000,655],[2000,935],[1960,990],[40,990],[0,935]],
@@ -610,7 +616,7 @@ var GMQRooms = (function () {
       start: { x: 1000, y: 860, face: 'front' },
       spots: [
         { id: 'stillPool', box: [265,682,705,785], stand: [480,830], face: 'back' },
-        { id: 'bridgeUp', box: [800,530,1190,660], stand: [995,640], face: 'back' },
+        { id: 'bridgeUp', box: [800,530,1190,660], stand: [995,640], face: 'back', exit: { to: 'bridge', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } },   // [8 December] the board: over the bridge to its north end (KC1)
         { id: 'riverL', box: [360,598,790,648], stand: [760,690], face: 'back' },
         { id: 'riverR', box: [1210,598,1660,648], stand: [1400,680], face: 'back' },
         { id: 'pdWest', box: [0,800,90,960], stand: [40,880], face: 'left', exit: { to: 'rapids', dx: -1, dy: 0, enter: [1960,860], walkIn: [1680,860] } },
@@ -623,14 +629,14 @@ var GMQRooms = (function () {
       dress: [['birch', 110, 640], ['weeping', 1890, 630, 1], ['rocks', 1300, 1000]]
     },
     rapids: {  // Chronosia, KN1 (Marc's batch 3): the river rushes across the middle; the near bank is the walking ground. West of the Still Pool.
-      world: 'chrono', name: 'The Rapids', dark: 'kn1', lit: null, big: 2360,
+      world: 'chrono', arrive: 'The Rapids. The water roars past.', name: 'The Rapids', dark: 'kn1', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',   // dust puffs at each footfall
       floor: [[0,860],[300,840],[650,812],[800,790],[1300,772],[1700,742],[2000,732],[2000,935],[1960,990],[40,990],[0,935]],
       blocks: [[[195,850],[260,820],[360,830],[385,870],[300,890],[205,885]]],   // the big rock on the near bank (measured)
       start: { x: 1600, y: 880, face: 'left' },
       spots: [
-        { id: 'stones', box: [380,680,545,795], stand: [480,840], face: 'back' },     // found by exploring, never by a number (the story's rule)
+        { id: 'stones', box: [530,665,770,800], stand: [650,850], face: 'back' },     // found by exploring, never by a number (the story's rule); [8 December] the box moved onto the painted stones (550 to 760)
         { id: 'rapidsW', box: [100,630,1720,770], stand: [1000,820], face: 'back' },
         { id: 'farBank', box: [300,480,1720,625], stand: [1000,820], face: 'back' },
         { id: 'rpWestNo', box: [0,860,90,990], stand: [60,920], face: 'left' },
@@ -638,18 +644,18 @@ var GMQRooms = (function () {
         { id: 'treesL', box: [0,150,310,620], stand: [420,860], face: 'left' },
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,860], face: 'back' }
       ],
-      life: { sky: [40, 330], clouds: [[300, 80, 260], [1300, 60, 300]], leafTrees: [[150, 330, 660]], fish: { x: [700, 1650], y: 720, h: 110 } },   // fish never over the stones (380 to 545 across)
+      life: { sky: [40, 330], clouds: [[300, 80, 260], [1300, 60, 300]], leafTrees: [[150, 330, 660]], fish: { x: [880, 1650], y: 720, h: 110 } },   // fish never over the stones (530 to 770 across)
       dress: [['pine', 1930, 660, 1], ['boulder', 1450, 1000], ['rocks', 700, 1000]]
     },
     ring: {  // Chronosia, KD4 (Marc's redo, batch 4): the river at the back, the ford on the left, the post out in the water. East of the Cave Mouth.
-      world: 'chrono', name: 'The Ring of Stones', dark: 'kd4', lit: null, big: 2360,
+      world: 'chrono', arrive: 'The Ring of Stones. The river runs slow here.', name: 'The Ring of Stones', dark: 'kd4', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(200,172,120,.6)',   // dust puffs at each footfall
       floor: [[0,640],[200,622],[560,615],[900,608],[1500,608],[1750,612],[2000,640],[2000,935],[1960,990],[40,990],[0,935]],
       blocks: [[[1510,690],[1600,668],[1760,672],[1840,720],[1820,800],[1640,830],[1530,800]]],   // the big nest (measured)
       start: { x: 300, y: 850, face: 'right' },
       spots: [
-        { id: 'ringFord', box: [540,530,900,612], stand: [700,640], face: 'back', exit: { to: 'portal', dx: 0, dy: -1, enter: [560,790], walkIn: [600,720] } },   // the ford, as on the board
+        { id: 'ringFord', box: [540,530,900,612], stand: [700,640], face: 'back', gate: 'ford', exit: { to: 'portal', dx: 0, dy: -1, enter: [560,790], walkIn: [600,720] } },   // the ford [Source: Marc, 8 December, late: "I agree": the ford]; the gate is only the test page's switch
         { id: 'ringPost', box: [1520,500,1600,560], stand: [1560,650], face: 'back' },
         { id: 'ringWheel', box: [1310,420,1450,560], stand: [1380,650], face: 'back' },
         { id: 'ringStones', box: [710,700,1280,890], stand: [1000,920], face: 'back' },
@@ -660,10 +666,13 @@ var GMQRooms = (function () {
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,760], face: 'back' }
       ],
       life: { sky: [40, 330], clouds: [[250, 90, 260], [1350, 60, 300]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
-      dress: [['pine', 40, 630], ['pinkbush', 1960, 620, 1], ['reeds', 590, 1000]]
+      dress: [['pine', 40, 630], ['pinkbush', 1960, 620, 1], ['reeds', 590, 1000]],
+      draws: [{ kind: 'eggs', x: 1675, y: 738, rx: 120, ry: 34, n: 11, only: 'notlater' }],   // the nest is painted empty: the game lays the eggs (status 4B: KX1's nest shows 3; the task shares its own number)
+      props: [{ id: 'boat', img: 'kx6_boat', x: 1478, y: 584, cm: 45, r: 1.858, stand: [1560, 650], face: 'back' },   // KX6: the Clockmaker's boat, moored at the post out in the deep water (the boat's lock; Task 16)
+              { id: 'hatchling', img: 'kx1_tucked', x: 1450, y: 820, cm: 26, r: 1.467, only: 'later', stand: [1340, 860], face: 'right' }]   // KX1: a tiny tortoise by the nest once the eggs hatch [Built: FINDS nest, done]
     },
     portal: {  // Chronosia, KC4 (Marc's redo, batch 4, its sky softened by code): the bank between the trees and the river; the ford on the left.
-      world: 'chrono', name: 'The Portal Terrace', dark: 'kc4', lit: null, big: 2360,
+      world: 'chrono', arrive: 'The Portal Terrace. Something shimmers.', name: 'The Portal Terrace', dark: 'kc4', lit: null, big: 2360,
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none',
       floor: [[0,690],[250,645],[560,578],[820,560],[1160,580],[1180,665],[1520,670],[1800,700],[2000,700],[2000,795],[1000,802],[650,800],[0,795]],
@@ -673,18 +682,20 @@ var GMQRooms = (function () {
         { id: 'portalRing', box: [1210,310,1480,600], stand: [1340,690], face: 'back' },
         { id: 'countStone', box: [1530,460,1660,700], stand: [1600,730], face: 'back' },
         { id: 'portalBook', box: [1660,560,1770,750], stand: [1720,775], face: 'back' },
-        { id: 'pfFord', box: [300,800,700,990], stand: [560,790], face: 'front', exit: { to: 'ring', dx: 0, dy: 1, enter: [700,640], walkIn: [700,720] } },
-        { id: 'pfBack', box: [780,490,1000,560], stand: [890,590], face: 'back', exit: { to: 'square', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } },   // test only: really the Council Hall
-        { id: 'pfWest', box: [0,690,90,800], stand: [40,750], face: 'left' },
+        { id: 'pfFord', box: [300,800,700,990], stand: [560,790], face: 'front', gate: 'ford', exit: { to: 'ring', dx: 0, dy: 1, enter: [700,640], walkIn: [700,720] } },
+        { id: 'pfBack', box: [780,490,1000,560], stand: [890,590], face: 'back', exit: { to: 'hall', dx: 0, dy: -1, enter: [1025,975], walkIn: [1025,865] } },   // [8 December] the board: back to the Council Hall
+        { id: 'pfWest', box: [0,690,90,800], stand: [40,750], face: 'left', exit: { to: 'tinbank', dx: -1, dy: 0, enter: [1960,745], walkIn: [1700,745] } },
         { id: 'pfEastNo', box: [1910,690,2000,800], stand: [1950,750], face: 'right' },
         { id: 'pfRiver', box: [700,820,1700,990], stand: [1100,790], face: 'front' },
         { id: 'skyC', box: [0,0,2000,420], stand: [900,640], face: 'back' }
       ],
       life: { sky: [40, 330], clouds: [[200, 90, 260], [1300, 70, 300]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
-      dress: [['birch', 60, 640]]   // no rocks at the front: in the water they looked like a second way across
+      dress: [['birch', 60, 640]],   // no rocks at the front: in the water they looked like a second way across
+      draws: [{ kind: 'carved', box: [1572,520,1628,660] }, { kind: 'dial', x: 1458, y: 470, r: 22 }],   // [126] the portal's dial, where its last trip shows (FINDS portal)   // the count stone: the Keeper's count of night trips, one number a year (the game carves each child's numbers)
+      props: [{ id: 'guard', img: 'kx2_guard', x: 1250, y: 770, cm: 110, r: 0.807, only: 'later', stand: [1120, 790], face: 'right' }]   // KX2: the cougar on guard by night, once wound, set and given its key (story 5c)
     },
     lane: {  // Chronosia, KN2 Tick Lane (Marc's batch 4, its own trees): a lane of small houses; a clock over every door (painted with hands: the game covers them)
-      world: 'chrono', name: 'Tick Lane', dark: 'kn2', lit: null, big: 2360, evening: 'kn2e',
+      world: 'chrono', arrive: 'Tick Lane. A clock hangs over every door.', name: 'Tick Lane', dark: 'kn2', lit: null, big: 2360, evening: 'kn2e',
       depth: { yBack: 562, hBack: 95, yFront: 990, hFront: 213 },   // its own size: Gemini drew the houses small (the front door is 230 tall at 925 down; the outdoor rule's cadet there would be 280). At 0.7 the door is 1.2 cadets tall
       dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',
       floor: [[640,700],[760,660],[930,615],[1100,612],[1240,640],[1330,690],[1450,740],[1650,775],[2000,790],[2000,935],[1960,990],[250,990],[260,950],[330,930],[420,870],[560,800],[600,770]],
@@ -709,11 +720,15 @@ var GMQRooms = (function () {
         { id: 'washing', box: [660,600,800,700], stand: [760,720], face: 'back' },
         { id: 'lnBack', box: [950,520,1060,612], stand: [1000,630], face: 'back' },
         { id: 'lnDown', box: [600,955,1500,1000], stand: [1000,975], face: 'front' },
-        { id: 'lnEast', box: [1910,790,2000,960], stand: [1960,870], face: 'right', exit: { to: 'square', dx: 1, dy: 0, enter: [40,860], walkIn: [320,860] } },   // test only: really the Hollow Tree
+        { id: 'lnEast', box: [1910,790,2000,960], stand: [1960,870], face: 'right', exit: { to: 'hollow', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },   // [8 December] the board: east to the Hollow Tree
         { id: 'skyC', box: [0,0,2000,380], stand: [1000,760], face: 'back' }
       ],
       life: { sky: [40, 300], clouds: [[300, 90, 240], [1350, 70, 280]], leafTrees: [] },
-      props: [{ id: 'cat', img: 'kx4_cat_sleep', tapImg: 'kx4_cat_yawn', x: 300, y: 936, cm: 36, r: 600 / 352, flip: true, stand: [420, 960], face: 'left' }],   // KX4: asleep on the step; yawns when tapped
+      props: [{ id: 'cat', img: 'kx4_cat_sleep', tapImg: 'kx4_cat_yawn', x: 300, y: 936, cm: 36, r: 600 / 352, flip: true, stand: [420, 960], face: 'left' },   // KX4: asleep on the step; yawns when tapped
+              { id: 'childWave', img: 'kq4_child_wave', x: 760, y: 880, cm: 110, r: 0.763, only: 'evening', stand: [880, 900], face: 'left' },   // KQ4: the children pour out when the day turns (story 14a)
+              { id: 'childGreen', img: 'kq4_child_green', x: 1080, y: 820, cm: 110, r: 0.747, only: 'evening', stand: [1200, 860], face: 'left' },
+              { id: 'childPoints', img: 'kq4_child_points', x: 1380, y: 880, cm: 110, r: 0.642, only: 'evening', stand: [1260, 900], face: 'right' },
+              { id: 'childPink', img: 'kq4_child_pink', x: 1640, y: 840, cm: 105, r: 0.848, only: 'evening', stand: [1520, 880], face: 'right' }],
       dress: []   // Tick Lane has its own trees (the fresh frame); a piece at its corners hid the cadet walking in
     },
     darkcave: {  // Chronosia, KP5 The Dark Cave (Marc's batch 4). Reached for the test only, from the switch (the story needs a light first).
@@ -724,25 +739,28 @@ var GMQRooms = (function () {
       blocks: [[[650,600],[840,600],[840,690],[650,690]]],   // the water clock
       start: { x: 330, y: 760, face: 'right' },
       spots: [
-        { id: 'dcOut', box: [80,340,220,700], stand: [200,740], face: 'left' },
+        { id: 'dcOut', box: [80,340,220,700], stand: [200,740], face: 'left', exit: { to: 'cave', dx: 0, dy: 1, enter: [1270,585], walkIn: [1270,690] } },
         { id: 'slab', box: [470,320,670,690], stand: [600,720], face: 'back' },
         { id: 'waterClock', box: [650,480,840,690], stand: [760,720], face: 'back' },
-        { id: 'gearDoor', box: [1660,370,1940,800], stand: [1600,800], face: 'right' }
-      ]
+        { id: 'gearDoor', box: [1660,370,1940,800], stand: [1600,800], face: 'right', gate: 'gears', exit: { to: 'shop', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } }
+      ],
+      draws: [{ kind: 'black', only: 'notlater', x: 190, y: 640, r: 520 }],   // rule R18: daylight reaches the way in and no further; the game lifts it when the cadet carries the lantern (on the test page, 'Later finds')
+      arrive: 'The Dark Cave. Daylight comes in behind you. Ahead, it is black.',
+      props: [{ id: 'blantern', img: 'kx5_lantern_broken', x: 430, y: 700, cm: 40, r: 0.478, only: 'notlater', stand: [560, 740], face: 'left' }]   // KX5: the broken lantern, in the daylight by the way in (story 2d)
     },
     square: {  // Chronosia, KB2 (Marc's redo of CT2): the low walls are gone; wide cobbled paths run off both side edges
-      world: 'chrono', name: 'Tower Square', dark: 'kb2', lit: null, big: 2360, evening: 'kb2e',
+      world: 'chrono', arrive: 'Tower Square. The great clock looks down. It is not ticking.', name: 'Tower Square', dark: 'kb2', lit: null, big: 2360, evening: 'kb2e',
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 },
       dimFilter: 'none', litFilter: 'none',
       floor: [[0,720],[400,650],[700,598],[790,590],[800,690],[1200,690],[1370,690],[1390,640],[1325,590],[1315,535],[1390,505],[1425,560],[1475,630],[1480,690],[2000,748],[2000,935],[1960,990],[40,990],[0,935]],
       blocks: [[[385,700],[560,700],[560,790],[395,790]], [[1485,700],[1670,700],[1650,790],[1495,790]]],   // the two benches' feet
       start: { x: 1000, y: 860, face: 'back' },
       spots: [
-        { id: 'sqWest', box: [0,730,90,990], stand: [40,860], face: 'left', exit: { to: 'lane', dx: -1, dy: 0, enter: [1960,870], walkIn: [1700,870] } },   // test only: really the Hollow Tree, then Tick Lane
-        { id: 'sqEast', box: [1910,770,2000,990], stand: [1960,880], face: 'right' },
-        { id: 'sqBack', box: [1280,480,1440,575], stand: [1370,560], face: 'back' },
-        { id: 'sqDown', box: [700,955,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'portal', dx: 0, dy: 1, enter: [890,590], walkIn: [900,680] } },   // test only: really the River Walk
-        { id: 'towerDoor', box: [925,450,1080,690], stand: [1005,720], face: 'back' },
+        { id: 'sqWest', box: [0,730,90,990], stand: [40,860], face: 'left', exit: { to: 'hollow', dx: -1, dy: 0, enter: [1960,858], walkIn: [1700,858] } },   // [8 December] the board: west to the Hollow Tree
+        { id: 'sqEast', box: [1910,770,2000,990], stand: [1960,880], face: 'right', exit: { to: 'chart', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
+        { id: 'sqBack', box: [1280,480,1440,575], stand: [1370,560], face: 'back', exit: { to: 'quakehill', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,865] } },
+        { id: 'sqDown', box: [700,955,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'riverwalk', dx: 0, dy: 1, enter: [1020,570], walkIn: [1020,660] } },   // [8 December] the board: south to the River Walk
+        { id: 'towerDoor', box: [925,450,1080,690], stand: [1005,720], face: 'back', exit: { to: 'tower', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } },
         { id: 'greatClock', box: [880,90,1120,330], stand: [1005,720], face: 'back' },
         { id: 'benchL', box: [370,630,570,800], stand: [600,830], face: 'left' },
         { id: 'benchR', box: [1475,630,1680,800], stand: [1440,830], face: 'right' }
@@ -750,8 +768,412 @@ var GMQRooms = (function () {
       fronts: [{ base: 770, poly: [[368,632],[578,632],[578,800],[368,800]] }, { base: 770, poly: [[1470,632],[1685,632],[1685,800],[1470,800]] }],   // the two benches
       clock: { x: 1000, y: 205, r: 72 },     // the painted face is blank: the game draws the stopped hands (5:04, rule R14)
       life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
-      dress: [['birch', 110, 640], ['twisted', 1910, 650, 1], ['flowers', 310, 1000, 0, 'still'], ['flowers', 1690, 1000, 1, 'still']]
+      dress: [['twisted', 30, 600], ['birch', 1950, 600, 1], ['flowers', 1530, 1000]],
+      props: [['peach', 330, 935], ['rose', 480, 885], ['lilac', 620, 860], ['blue', 715, 790], ['mint', 470, 968], ['gold', 392, 988], ['coral', 1675, 850], ['teal', 1700, 760]].map(function (q) {   // KQ3: the eight runners, waiting for the evening time to carry home (story 2c)
+        return { id: 'runner_' + q[0], img: 'kq3_runner_' + q[0], x: q[1], y: q[2], cm: 150, r: { peach: .383, rose: .395, lilac: .368, blue: .388, mint: .415, gold: .51, coral: .4, teal: .383 }[q[0]], only: 'day', stand: q[1] < 1000 ? [820, 930] : [1560, 905], face: q[1] < 1000 ? 'left' : 'right' }; })   // one clear place to stand in front of each group (every runner has a footprint)
     },
+    /* CHRONOSIA PAINTED: start [8 December, the painted Chronosia builder, step 1: the whole board on the test page]
+       The board [Source: Marc ran the prompt book's boxes, 29 and 30 November]: 16 screens where the map of squares is, three new ones
+       (the Rapids, Tick Lane, the Lookout), seven places you step into and the view from the tower top. Every walk map is measured on
+       Marc's picture (2000 x 1125 units). Ways out follow the board (GMQ_Chronosia_Painted_v1_2026-11-29.md, section 2a).
+       gate: a way the story holds shut ('clocks', 'lantern', 'gears', 'unbolt', 'ford'); the game says when it opens (HOST.shut);
+       the test page opens them with its switch. only: 'day' (the day stuck at 5:04), 'evening' (the day has turned), 'later'
+       (a find is done), 'notlater'. draws: faces the game paints over a blank painted face (see drawFaces). [Proposal: all of it] */
+    mountain: {  // KA1 Mountain Foot (row A, west corner): the Backward Mountain at the back left, its trail, the climbers' hut and its blank sign
+      world: 'chrono', board: 'KA1', name: 'Mountain Foot', dark: 'ka1', lit: null, big: 2360, arrive: 'Mountain Foot. The Backward Mountain rises over you.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.6)',
+      floor: [[0,720],[180,690],[300,600],[560,565],[680,550],[760,550],[1060,525],[1450,525],[1480,620],[1800,640],[2000,700],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[1470,650],[1690,650],[1690,805],[1480,805]], [[1680,780],[1800,780],[1800,832],[1680,832]]],   // the hut, the sign's posts
+      fronts: [{ base: 805, poly: [[1455,525],[1790,525],[1790,650],[1695,650],[1695,808],[1478,808],[1478,650],[1455,650]] }, { base: 830, poly: [[1665,688],[1812,688],[1812,832],[1665,832]] }],
+      start: { x: 1000, y: 860, face: 'front' },
+      spots: [
+        { id: 'maTrail', box: [560,380,840,560], stand: [720,590], face: 'back' },
+        { id: 'maMountain', box: [340,90,1060,540], stand: [640,620], face: 'back' },
+        { id: 'maSign', box: [1665,688,1812,832], stand: [1740,870], face: 'back' },
+        { id: 'maHut', box: [1455,520,1700,808], stand: [1560,850], face: 'back' },
+        { id: 'treesL', box: [0,120,330,700], stand: [280,760], face: 'left' },
+        { id: 'treesR', box: [1700,120,2000,640], stand: [1880,720], face: 'right' },
+        { id: 'maEast', box: [1910,820,2000,930], stand: [1960,875], face: 'right', exit: { to: 'quakehill', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
+        { id: 'maSouth', box: [700,955,1200,1000], stand: [950,975], face: 'front', exit: { to: 'hollow', dx: 0, dy: 1, enter: [1060,585], walkIn: [1060,680] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
+      ],
+      draws: [{ kind: 'lines', box: [1690,705,1795,770], n: 3, color: '#5a3d1e' }],   // the sign: the game writes how high the top is today (FINDS mountain, prob.sign)
+      life: { sky: [40, 300], clouds: [[150, 60, 260], [1300, 110, 300]], leafTrees: [[150, 330, 680]] },
+      dress: [['rocks', 40, 700, 0], ['birch', 1890, 660, 1]],
+      props: [{ id: 'climber', img: 'kq3_climber', x: 430, y: 640, cm: 150, r: 0.56, stand: [560, 700], face: 'left' }]   // KQ3: the old climber at the foot of her mountain [Built: FINDS mountain]
+    },
+    quakehill: {  // KA2 Quake Hill: the Quake Station's tall door at the back, the old stump, the sundial with no shadow
+      world: 'chrono', board: 'KA2', name: 'Quake Hill', dark: 'ka2', lit: null, big: 2360, arrive: 'Quake Hill. A round stone hut stands on the top.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.6)',
+      floor: [[0,700],[150,690],[300,595],[600,565],[800,565],[815,615],[1185,615],[1200,565],[1500,565],[1700,600],[2000,700],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[280,720],[500,720],[515,790],[285,790]], [[600,770],[740,770],[740,822],[600,822]]],   // the stump, the sundial's foot
+      fronts: [{ base: 790, poly: [[260,640],[530,640],[530,795],[260,795]] }, { base: 820, poly: [[595,595],[745,595],[745,825],[595,825]] }],
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'qhSundial', box: [595,595,745,825], stand: [680,870], face: 'back' },
+        { id: 'qhStump', box: [260,640,530,795], stand: [400,840], face: 'back' },
+        { id: 'qhDoor', box: [920,400,1070,615], stand: [995,650], face: 'back', exit: { to: 'quake', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } },
+        { id: 'qhAerial', box: [1030,150,1150,290], stand: [1100,650], face: 'back' },
+        { id: 'qhStation', box: [800,190,1190,615], stand: [995,650], face: 'back' },
+        { id: 'treesL', box: [0,120,330,700], stand: [200,800], face: 'left' },
+        { id: 'treesR', box: [1680,120,2000,640], stand: [1800,700], face: 'right' },
+        { id: 'qhWest', box: [0,830,90,940], stand: [40,880], face: 'left', exit: { to: 'mountain', dx: -1, dy: 0, enter: [1960,875], walkIn: [1700,875] } },
+        { id: 'qhEast', box: [1910,840,2000,950], stand: [1960,895], face: 'right', exit: { to: 'meterwood', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
+        { id: 'qhSouth', box: [850,955,1150,1000], stand: [1000,975], face: 'front', exit: { to: 'square', dx: 0, dy: 1, enter: [1370,560], walkIn: [1400,620] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
+      ],
+      draws: [{ kind: 'shadow', only: 'later', from: [672,612], to: [628,632], w: 7 }],   // rule R13: no shadow while the day is stuck; the game draws it once the find is done
+      life: { sky: [40, 300], clouds: [[300, 80, 260], [1350, 100, 280]], leafTrees: [[1850, 330, 680]] },
+      dress: [['pinkbush', 80, 620, 0], ['rocks', 1670, 1000]]
+    },
+    meterwood: {  // KA3 The Meter Wood: one dark gap between two old trees at the back (to Tortoise Grove), the danger meter on its post
+      world: 'chrono', board: 'KA3', name: 'The Meter Wood', dark: 'ka3', lit: null, big: 2360, arrive: 'The Meter Wood. The trees stand close and quiet.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',
+      floor: [[0,700],[200,680],[300,600],[700,580],[900,600],[960,575],[1050,575],[1100,600],[1500,580],[1700,620],[2000,700],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[1598,800],[1662,800],[1662,832],[1598,832]]],   // the meter's post
+      fronts: [{ base: 830, poly: [[1560,488],[1702,488],[1702,835],[1560,835]] }],
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'mwMeter', box: [1560,488,1702,640], stand: [1540,870], face: 'right' },
+        { id: 'mwPost', box: [1590,640,1670,835], stand: [1540,870], face: 'right' },
+        { id: 'mwGap', box: [900,450,1110,600], stand: [1005,610], face: 'back', exit: { to: 'grove', dx: 0, dy: -1, enter: [40,880], walkIn: [320,870] } },
+        { id: 'mwOldTrees', box: [700,280,1300,600], stand: [1005,680], face: 'back' },
+        { id: 'treesL', box: [0,120,330,700], stand: [280,760], face: 'left' },
+        { id: 'treesR', box: [1720,120,2000,640], stand: [1850,720], face: 'right' },
+        { id: 'mwWest', box: [0,830,90,940], stand: [40,880], face: 'left', exit: { to: 'quakehill', dx: -1, dy: 0, enter: [1960,895], walkIn: [1700,895] } },
+        { id: 'mwEast', box: [1910,840,2000,950], stand: [1960,895], face: 'right', exit: { to: 'arch', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
+        { id: 'mwSouth', box: [800,955,1150,1000], stand: [975,975], face: 'front', exit: { to: 'chart', dx: 0, dy: 1, enter: [1270,570], walkIn: [1200,660] } },
+        { id: 'skyC', box: [0,0,2000,300], stand: [1000,700], face: 'back' }
+      ],
+      draws: [{ kind: 'needle', x: 1626, y: 567, r: 46, angle: 74 }, { kind: 'note', box: [1604,650,1656,700] }],   // [126] the note pinned to the meter's post (FINDS meter: "A note says...")   // the danger meter's needle: "past one half, something big is coming" (FINDS meter: a clue; the reading is the case's)
+      life: { sky: [40, 260], clouds: [[250, 70, 240], [1250, 90, 300]], leafTrees: [[150, 330, 680], [1860, 330, 680]] },
+      dress: [['twisted', 50, 630], ['rocks', 1600, 1000]]
+    },
+    arch: {  // KA4 White Arch: the broken white arch and its fallen blocks, the TimeTweak tree, the shut stone door in the hill far back
+      world: 'chrono', board: 'KA4', name: 'White Arch', dark: 'ka4', lit: null, big: 2360, arrive: 'The White Arch. White blocks lie in the grass.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.6)',
+      floor: [[0,700],[200,680],[300,600],[500,580],[630,565],[1000,565],[1300,545],[1500,545],[1560,580],[1700,590],[2000,690],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[630,600],[740,560],[1000,560],[1240,575],[1240,630],[1050,650],[920,700],[800,700],[630,660]], [[1620,760],[1720,760],[1720,805],[1620,805]]],   // the arch and its blocks; the tree's trunk
+      fronts: [{ base: 690, poly: [[620,250],[1110,250],[1110,560],[1250,560],[1250,640],[930,705],[630,670]] }, { base: 800, poly: [[1535,495],[1815,495],[1815,700],[1725,700],[1725,808],[1615,808],[1615,700],[1535,700]] }],
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'arStoneDoor', box: [1335,425,1430,515], stand: [1380,560], face: 'back', gate: 'unbolt', exit: { to: 'lamp', dx: 0, dy: -1, enter: [330,680], walkIn: [560,720] } },
+        { id: 'arHill', box: [1240,390,1620,520], stand: [1380,580], face: 'back' },
+        { id: 'arBlocks', box: [620,540,1250,705], stand: [930,760], face: 'back' },
+        { id: 'arArch', box: [620,240,1120,560], stand: [880,760], face: 'back' },
+        { id: 'arTree', box: [1535,495,1815,808], stand: [1520,850], face: 'right' },
+        { id: 'treesL', box: [0,120,330,700], stand: [280,760], face: 'left' },
+        { id: 'treesR', box: [1830,120,2000,640], stand: [1880,720], face: 'right' },
+        { id: 'arWest', box: [0,830,90,940], stand: [40,880], face: 'left', exit: { to: 'meterwood', dx: -1, dy: 0, enter: [1960,895], walkIn: [1700,895] } },
+        { id: 'arEast', box: [1910,800,2000,920], stand: [1960,855], face: 'right', exit: { to: 'lookout', dx: 1, dy: 0, enter: [40,840], walkIn: [300,840] } },
+        { id: 'arSouth', box: [900,955,1200,1000], stand: [1050,975], face: 'front', exit: { to: 'hall', dx: 0, dy: 1, enter: [1400,560], walkIn: [1420,640] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
+      ],
+      draws: [{ kind: 'notches', box: [1042,380,1088,560] }],   // the Shadow Age's notches on the shorter, broken pillar: 9 rows of 10 and 4 more, then a small clock (story 2d)
+      life: { sky: [40, 300], clouds: [[200, 80, 260], [1350, 90, 280]], leafTrees: [[150, 330, 680]] },
+      dress: [['weeping', 110, 560], ['pinkbush', 1920, 660, 1]]
+    },
+    hollow: {  // KB1 Hollow Tree (row B, west): the huge old tree and its hollow of tiny clocks (the birth clocks), paths four ways
+      world: 'chrono', board: 'KB1', name: 'Hollow Tree', dark: 'kb1', lit: null, big: 2360, evening: 'kb1e', arrive: 'The Hollow Tree. Something ticks inside it.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.6)',
+      floor: [[0,700],[250,700],[300,760],[420,800],[700,800],[860,770],[1000,720],[1000,600],[1060,565],[1500,565],[1700,600],[2000,690],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [],
+      fronts: [{ base: 800, poly: [[260,240],[1000,240],[1000,720],[860,780],[700,812],[420,812],[260,770]] }],
+      start: { x: 1150, y: 880, face: 'back' },
+      spots: [
+        { id: 'hbHollow', box: [590,390,770,650], stand: [700,840], face: 'back' },
+        { id: 'hbTree', box: [260,0,1000,800], stand: [760,850], face: 'back' },
+        { id: 'treesR', box: [1680,120,2000,640], stand: [1800,700], face: 'right' },
+        { id: 'hbWest', box: [0,830,90,930], stand: [40,880], face: 'left', exit: { to: 'lane', dx: -1, dy: 0, enter: [1960,870], walkIn: [1700,870] } },
+        { id: 'hbEast', box: [1910,815,2000,900], stand: [1960,858], face: 'right', exit: { to: 'square', dx: 1, dy: 0, enter: [40,860], walkIn: [300,860] } },
+        { id: 'hbNorth', box: [1000,500,1120,580], stand: [1060,585], face: 'back', exit: { to: 'mountain', dx: 0, dy: -1, enter: [950,975], walkIn: [950,870] } },
+        { id: 'hbSouth', box: [800,955,1150,1000], stand: [975,975], face: 'front', exit: { to: 'bridge', dx: 0, dy: 1, enter: [1000,575], walkIn: [1000,660] } },
+        { id: 'skyC', box: [1000,0,2000,420], stand: [1300,700], face: 'back' }
+      ],
+      draws: [{ kind: 'birthClocks', clocks: [[619,536,13],[635,480,9],[657,509,15],[676,458,9],[695,487,12],[695,548,13],[718,509,8]] }],   // painted with hands: the game covers each face and draws its own; each ticks with its person (rule R21)
+      life: { sky: [40, 300], clouds: [[1150, 80, 260], [1600, 140, 220]], leafTrees: [[1860, 330, 680]] },
+      dress: [['pinkbush', 80, 700, 0], ['birch', 1970, 560, 1]],
+      props: [{ id: 'family', img: 'kq4_family', x: 1420, y: 680, cm: 165, r: 0.762, stand: [1270, 750], face: 'right' },   // KQ4: a family with a newborn, waiting for the baby's first sunset (story 2c)
+              { id: 'baker', img: 'kq4_baker', x: 1560, y: 720, cm: 160, r: 0.532, only: 'evening', stand: [1440, 780], face: 'right' }]   // after the seventh quake she carries her loaf to the Hollow Tree (story 14a)
+    },
+    chart: {  // KB3 Chart House: a crossing of paths; the little round house with its door open, maps glimpsed inside
+      world: 'chrono', board: 'KB3', name: 'Chart House', dark: 'kb3', lit: null, big: 2360, arrive: 'The Chart House. Four paths meet here.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.7)',
+      floor: [[0,700],[200,690],[300,600],[550,580],[800,580],[815,665],[1185,665],[1200,580],[1220,540],[1320,540],[1450,560],[1700,600],[2000,690],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [],
+      fronts: [{ base: 665, poly: [[795,250],[1205,250],[1205,668],[795,668]] }],
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'chDoor', box: [940,470,1095,665], stand: [1015,700], face: 'back' },
+        { id: 'chHouse', box: [795,250,1205,668], stand: [1015,700], face: 'back' },
+        { id: 'treesL', box: [0,120,330,700], stand: [280,760], face: 'left' },
+        { id: 'treesR', box: [1680,120,2000,640], stand: [1800,700], face: 'right' },
+        { id: 'chWest', box: [0,830,90,930], stand: [40,880], face: 'left', exit: { to: 'square', dx: -1, dy: 0, enter: [1960,880], walkIn: [1700,880] } },
+        { id: 'chEast', box: [1910,840,2000,930], stand: [1960,885], face: 'right', exit: { to: 'hall', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
+        { id: 'chNorth', box: [1200,480,1330,560], stand: [1270,570], face: 'back', exit: { to: 'meterwood', dx: 0, dy: -1, enter: [975,975], walkIn: [975,870] } },
+        { id: 'chSouth', box: [760,955,1180,1000], stand: [970,975], face: 'front', exit: { to: 'tinbank', dx: 0, dy: 1, enter: [995,570], walkIn: [995,660] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
+      ],
+      life: { sky: [40, 300], clouds: [[350, 70, 260], [1300, 100, 300]], leafTrees: [[150, 330, 680], [1860, 330, 680]] },
+      dress: [['boulder', 40, 620, 0], ['weeping', 1930, 560, 1], ['boulder', 1670, 1000]]
+    },
+    hall: {  // KB4 Council Hall: the hall of pillars, its tall doorway at the top of the steps, the case board, the notice post
+      world: 'chrono', board: 'KB4', name: 'Council Hall', dark: 'kb4', lit: null, big: 2360, evening: 'kb4e', arrive: 'The Council Hall. White pillars, and wide steps up.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(210,185,135,.7)',
+      floor: [[0,700],[200,690],[300,620],[600,600],[660,665],[820,665],[830,690],[1170,690],[1180,665],[1340,665],[1340,600],[1360,540],[1420,505],[1460,560],[1700,600],[2000,690],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[395,785],[580,785],[580,815],[395,815]], [[1590,815],[1650,815],[1650,838],[1590,838]]],   // the case board's legs, the notice's post
+      fronts: [{ base: 812, poly: [[378,595],[592,595],[592,815],[378,815]] }, { base: 836, poly: [[1572,662],[1668,662],[1668,840],[1572,840]] }],
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'haCase', box: [378,595,592,815], stand: [490,860], face: 'back' },
+        { id: 'haNotice', box: [1572,662,1668,840], stand: [1560,880], face: 'back' },
+        { id: 'haDoor', box: [935,320,1065,600], stand: [1000,700], face: 'back', exit: { to: 'council', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } },
+        { id: 'haHall', box: [650,110,1350,665], stand: [1000,710], face: 'back' },
+        { id: 'treesL', box: [0,120,330,700], stand: [280,760], face: 'left' },
+        { id: 'treesR', box: [1700,120,2000,640], stand: [1850,720], face: 'right' },
+        { id: 'haWest', box: [0,830,90,930], stand: [40,880], face: 'left', exit: { to: 'chart', dx: -1, dy: 0, enter: [1960,885], walkIn: [1700,885] } },
+        { id: 'haNorth', box: [1340,470,1440,560], stand: [1400,560], face: 'back', exit: { to: 'arch', dx: 0, dy: -1, enter: [1050,975], walkIn: [1050,870] } },
+        { id: 'haSouth', box: [800,955,1250,1000], stand: [1025,975], face: 'front', exit: { to: 'portal', dx: 0, dy: 1, enter: [890,590], walkIn: [900,680] } },
+        { id: 'haEastNo', box: [1910,700,2000,990], stand: [1940,850], face: 'right' },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,760], face: 'back' }
+      ],
+      draws: [{ kind: 'note', box: [440,640,520,705] }, { kind: 'lines', box: [1595,684,1648,744], n: 4, color: '#4a3a2a' }],   // the case board's pinned note; the Council notice (its words are the game's: FINDS notice)
+      life: { sky: [40, 300], clouds: [[200, 70, 240], [1500, 110, 280]], leafTrees: [[150, 330, 680], [1860, 330, 680]] },
+      dress: [['twisted', 70, 560], ['pine', 1930, 630, 1]]
+    },
+    bridge: {  // KC1 The Bridge, north end: the river across the front, rushing white on the left; the old stone bridge runs off the bottom edge
+      world: 'chrono', board: 'KC1', name: 'The Bridge', dark: 'kc1', lit: null, big: 2360, arrive: 'The north end of the old bridge. The river rushes below.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',
+      floor: [[0,690],[200,650],[300,600],[700,580],[960,570],[960,510],[1040,510],[1040,570],[1400,580],[1700,600],[2000,650],[2000,790],[1120,790],[1145,990],[855,990],[880,790],[0,790]],
+      blocks: [],
+      start: { x: 1000, y: 720, face: 'front' },
+      spots: [
+        { id: 'brDown', box: [860,880,1140,1000], stand: [1000,975], face: 'front', exit: { to: 'pool', dx: 0, dy: 1, enter: [995,640], walkIn: [995,740] } },
+        { id: 'brBridge', box: [740,720,1260,880], stand: [1000,770], face: 'front' },
+        { id: 'brRapids', box: [0,800,640,1000], stand: [480,770], face: 'front' },
+        { id: 'brRiver', box: [1260,800,2000,1000], stand: [1500,770], face: 'front' },
+        { id: 'treesL', box: [0,120,330,690], stand: [280,720], face: 'left' },
+        { id: 'treesR', box: [1680,120,2000,640], stand: [1800,700], face: 'right' },
+        { id: 'brWest', box: [0,690,90,790], stand: [40,740], face: 'left', exit: { to: 'rapidsFar', dx: -1, dy: 0, enter: [1960,575], walkIn: [1700,575] } },
+        { id: 'brEast', box: [1910,650,2000,790], stand: [1960,730], face: 'right', exit: { to: 'riverwalk', dx: 1, dy: 0, enter: [40,735], walkIn: [300,735] } },
+        { id: 'brNorth', box: [950,470,1060,560], stand: [1000,575], face: 'back', exit: { to: 'hollow', dx: 0, dy: -1, enter: [975,975], walkIn: [975,870] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
+      ],
+      life: { sky: [40, 300], clouds: [[300, 80, 260], [1400, 60, 300]], leafTrees: [[150, 330, 660]] },
+      dress: [['weeping', 50, 560], ['twisted', 1930, 560, 1]]
+    },
+    riverwalk: {  // KC2 River Walk: a quiet bank, the slow river across the front; the time wisps drift over the water [Built: catching wisps]
+      world: 'chrono', board: 'KC2', name: 'River Walk', dark: 'kc2', lit: null, big: 2360, arrive: 'The River Walk. The river slides by, slow and quiet.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',
+      floor: [[0,690],[200,660],[300,600],[700,580],[980,560],[990,510],[1060,510],[1080,560],[1400,580],[1700,600],[2000,660],[2000,850],[0,850]],
+      blocks: [],
+      start: { x: 1000, y: 760, face: 'front' },
+      spots: [
+        { id: 'rwRiver', box: [0,860,2000,1000], stand: [1000,840], face: 'front' },
+        { id: 'rwReeds', box: [230,780,500,880], stand: [380,830], face: 'front' },
+        { id: 'rwReeds2', box: [1500,780,1720,880], stand: [1600,830], face: 'front' },
+        { id: 'treesL', box: [0,120,330,690], stand: [280,720], face: 'left' },
+        { id: 'treesR', box: [1680,120,2000,640], stand: [1800,700], face: 'right' },
+        { id: 'rwWest', box: [0,690,90,780], stand: [40,735], face: 'left', exit: { to: 'bridge', dx: -1, dy: 0, enter: [1960,730], walkIn: [1700,730] } },
+        { id: 'rwEast', box: [1910,690,2000,780], stand: [1960,735], face: 'right', exit: { to: 'tinbank', dx: 1, dy: 0, enter: [40,745], walkIn: [300,745] } },
+        { id: 'rwNorth', box: [960,470,1080,560], stand: [1020,570], face: 'back', exit: { to: 'square', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
+      ],
+      wisps: { n: 3, x: [150, 1850], y: [875, 975] },   // over the water only; a tap catches one (the game: HOST.spot('wisp'))
+      life: { sky: [40, 300], clouds: [[200, 90, 260], [1250, 70, 300]], leafTrees: [[150, 330, 660], [1860, 330, 660]] },
+      dress: [['reeds', 40, 620, 0], ['birch', 1970, 560, 1]]
+    },
+    tinbank: {  // KC3 Tin Box Bank: a sunny bank by the river, an empty patch of short grass in the middle (the tin box is a cut-out: it is taken)
+      world: 'chrono', board: 'KC3', name: 'Tin Box Bank', dark: 'kc3', lit: null, big: 2360, arrive: 'A sunny bank by the river.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.55)',
+      floor: [[0,700],[150,680],[300,640],[500,600],[700,580],[930,560],[940,510],[1050,510],[1060,560],[1300,580],[1650,620],[1850,660],[2000,700],[2000,820],[0,820]],
+      blocks: [],
+      start: { x: 1000, y: 780, face: 'front' },
+      spots: [
+        { id: 'tbRiver', box: [0,830,2000,1000], stand: [1000,810], face: 'front' },
+        { id: 'tbRocksL', box: [120,560,320,680], stand: [330,720], face: 'left' },
+        { id: 'tbRocksR', box: [1680,560,1850,670], stand: [1660,720], face: 'right' },
+        { id: 'treesL', box: [0,120,330,560], stand: [280,720], face: 'left' },
+        { id: 'treesR', box: [1680,120,2000,560], stand: [1800,720], face: 'right' },
+        { id: 'tbWest', box: [0,690,90,800], stand: [40,745], face: 'left', exit: { to: 'riverwalk', dx: -1, dy: 0, enter: [1960,735], walkIn: [1700,735] } },
+        { id: 'tbEast', box: [1910,690,2000,800], stand: [1960,745], face: 'right', exit: { to: 'portal', dx: 1, dy: 0, enter: [40,750], walkIn: [300,750] } },
+        { id: 'tbNorth', box: [920,470,1070,560], stand: [995,570], face: 'back', exit: { to: 'chart', dx: 0, dy: -1, enter: [970,975], walkIn: [970,870] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
+      ],
+      life: { sky: [40, 300], clouds: [[250, 80, 260], [1350, 110, 260]], leafTrees: [[150, 330, 660]] },
+      dress: [['pinkbush', 40, 620, 0], ['twisted', 1930, 560, 1]],
+      draws: [{ kind: 'numlock', box: [1282,672,1318,690], only: 'later', on: 'tin' }],   // [126] the tin box's number lock (FINDS tin)
+      props: [{ id: 'tin', img: 'kx5_tin', x: 1300, y: 700, cm: 24, r: 1.285, only: 'later', stand: [1300, 750], face: 'back' }]   // KX5: the tin box rolls onto the grass when the boat is freed [Built: FINDS boat, tin]
+    },
+    lookout: {  // KN3 The Lookout (new): the cliff edge, the fence's gap, one far valley under its own stripe of sky; one windswept tree
+      world: 'chrono', board: 'KN3', name: 'The Lookout', dark: 'kn3', lit: null, big: 2360, arrive: 'The Lookout. The wind is cool up here.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.6)',
+      floor: [[0,770],[100,750],[400,705],[700,672],[780,660],[1000,668],[1220,660],[1300,672],[1500,690],[1700,710],[2000,740],[2000,935],[1960,990],[40,990],[0,935]],
+      blocks: [[[1560,770],[1800,770],[1830,860],[1590,865]], [[1800,830],[1960,830],[1960,880],[1800,880]], [[520,940],[660,940],[660,978],[520,978]], [[1350,950],[1500,950],[1500,988],[1350,988]]],   // the tree's roots, the rocks
+      fronts: [{ base: 860, poly: [[1330,100],[1960,100],[1960,560],[1840,560],[1840,866],[1555,866],[1555,560],[1330,560]] }],
+      start: { x: 900, y: 860, face: 'back' },
+      spots: [
+        { id: 'loEdge', box: [780,560,1220,662], stand: [1000,700], face: 'back' },
+        { id: 'loValley', box: [740,420,1220,560], stand: [1000,700], face: 'back' },
+        { id: 'loFenceL', box: [0,560,780,770], stand: [500,760], face: 'back' },
+        { id: 'loFenceR', box: [1220,560,1560,720], stand: [1400,740], face: 'back' },
+        { id: 'loTree', box: [1330,90,1960,866], stand: [1480,900], face: 'right' },
+        { id: 'loCliffs', box: [0,330,740,560], stand: [500,760], face: 'back' },
+        { id: 'loDown', box: [650,955,1150,1000], stand: [900,975], face: 'front' },
+        { id: 'loWest', box: [0,780,90,890], stand: [40,840], face: 'left', exit: { to: 'arch', dx: -1, dy: 0, enter: [1960,855], walkIn: [1700,855] } },
+        { id: 'skyC', box: [0,0,1330,330], stand: [900,760], face: 'back' }
+      ],
+      life: { sky: [40, 300], clouds: [[150, 120, 260], [800, 200, 200]], leafTrees: [] },   // its own tree and clouds (the fresh frame)
+      dress: []
+    },
+    rapidsFar: {  // KN1 The Rapids, the FAR bank (the same picture as the near bank): reached from the Bridge's west path; the stones lead down
+      world: 'chrono', board: 'KN1', name: 'The Rapids, far bank', dark: 'kn1', lit: null, big: 2360, arrive: 'The far bank of the Rapids. The water roars below you.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(205,180,130,.5)',
+      floor: [[340,560],[700,532],[1100,525],[1500,530],[1880,545],[2000,555],[2000,612],[1880,618],[1500,612],[1100,605],[700,612],[420,622],[340,612]],
+      blocks: [],
+      start: { x: 1700, y: 575, face: 'left' },
+      spots: [
+        { id: 'rfStones', box: [500,640,760,800], stand: [640,600], face: 'front' },
+        { id: 'rapidsW', box: [100,630,1720,770], stand: [1100,600], face: 'front' },
+        { id: 'rfNear', box: [0,800,2000,1000], stand: [1100,600], face: 'front' },
+        { id: 'rfEast', box: [1910,520,2000,612], stand: [1960,575], face: 'right', exit: { to: 'bridge', dx: 1, dy: 0, enter: [40,740], walkIn: [300,740] } },
+        { id: 'skyC', box: [0,0,2000,420], stand: [1100,580], face: 'back' }
+      ],
+      life: { sky: [40, 330], clouds: [[300, 80, 260], [1300, 60, 300]], leafTrees: [], fish: { x: [800, 1650], y: 720, h: 110 } },
+      dress: []
+    },
+    tower: {  // KP1 The Clock Tower, inside: the board of eight blank clocks (the game draws each), the brass gears, the shut stair door
+      world: 'chrono', board: 'KP1', name: 'The Clock Tower', dark: 'kp1', lit: null, big: 2360, inside: true, arrive: 'The Clock Tower. It smells of old stone and oil.',
+      depth: { yBack: 450, hBack: 235, yFront: 990, hFront: 405 },   // its own size: Gemini drew the furniture big (the stair door is 600 tall at 830 down)
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[400,445],[1600,445],[1640,540],[1620,600],[1600,860],[1780,860],[1800,990],[200,990],[240,860],[330,640],[390,520]],
+      blocks: [[[170,820],[332,820],[332,896],[170,896]], [[440,480],[622,480],[622,540],[440,540]]],   // the stool, the cupboard
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'twBoard', box: [775,140,1225,380], stand: [1000,520], face: 'back' },
+        { id: 'twGears', box: [790,0,1220,140], stand: [1000,520], face: 'back' },
+        { id: 'twStairDoor', box: [1600,230,1840,840], stand: [1560,800], face: 'right', gate: 'clocks', exit: { to: 'towertop', dx: 0, dy: -1, enter: [1000,900], walkIn: [1000,900] } },
+        { id: 'twCupboard', box: [420,190,625,540], stand: [530,600], face: 'back' },
+        { id: 'twStool', box: [160,640,345,896], stand: [400,840], face: 'left' },
+        { id: 'twLamp', box: [60,300,230,520], stand: [400,700], face: 'left' },
+        { id: 'twWindows', box: [600,40,720,240], stand: [660,520], face: 'back' },
+        { id: 'twOut', box: [300,940,1700,1000], stand: [1000,975], face: 'front', exit: { to: 'square', dx: 0, dy: 1, enter: [1005,720], walkIn: [1005,810] } }
+      ],
+      draws: [{ kind: 'eightClocks', clocks: [[850,215,37],[950,215,37],[1050,215,37],[1150,215,37],[850,315,37],[950,315,37],[1050,315,37],[1150,315,37]] }],
+      props: [{ id: 'keeper', img: 'kq1_keeper_front', x: 1330, y: 640, cm: 160, r: 0.478, stand: [1200, 700], face: 'right' },   // KQ1: the Tower Keeper, by the stair door
+              { id: 'pendulum', img: 'kx7_pendulum', box: [1236,138,1296,322], stand: [1260, 520], face: 'back', still: true }]   // KX7: it hangs still while the great clock is stopped (rule R14; status note 4D)
+    },
+    quake: {  // KP2 The Quake Station, inside (Marc's redo: its dials are blank): the log book on the desk, the needle and its blank roll, the Time Stabilizer
+      world: 'chrono', board: 'KP2', name: 'The Quake Station', dark: 'kp2', lit: null, big: 2360, inside: true, arrive: 'The Quake Station. A needle scratches softly on paper.',
+      depth: { yBack: 570, hBack: 230, yFront: 990, hFront: 360 },   // set by the desk: about 80 cm beside a 130 cm cadet
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[330,575],[1580,575],[1700,640],[1860,800],[1900,990],[100,990],[150,800],[200,700]],
+      blocks: [[[160,700],[545,700],[545,925],[160,925]], [[1530,700],[1760,700],[1870,830],[1830,935],[1530,860]], [[840,515],[1160,515],[1160,598],[840,598]]],   // the desk, the Stabilizer, the needle's table
+      fronts: [{ base: 922, poly: [[150,588],[552,588],[552,927],[150,927]] }, { base: 930, poly: [[1500,318],[1885,318],[1885,937],[1500,937]] }, { base: 596, poly: [[838,300],[1162,300],[1162,598],[838,598]] }],
+      start: { x: 1000, y: 860, face: 'back' },
+      spots: [
+        { id: 'qsLog', box: [290,595,470,700], stand: [600,820], face: 'left' },
+        { id: 'qsDesk', box: [150,690,552,925], stand: [600,860], face: 'left' },
+        { id: 'qsNeedle', box: [880,300,1130,470], stand: [1000,640], face: 'back' },
+        { id: 'qsRoll', box: [920,470,1080,598], stand: [1000,640], face: 'back' },
+        { id: 'qsSwitch', box: [1505,540,1605,690], stand: [1420,820], face: 'right' },
+        { id: 'qsStab', box: [1500,318,1885,937], stand: [1420,840], face: 'right' },
+        { id: 'qsWindow', box: [190,240,400,610], stand: [570,830], face: 'left' },
+        { id: 'qsOut', box: [500,940,1500,1000], stand: [1000,975], face: 'front', exit: { to: 'quakehill', dx: 0, dy: 1, enter: [995,650], walkIn: [995,740] } }
+      ],
+      draws: [{ kind: 'wild', box: [950,480,1050,580] }, { kind: 'dials', dials: [[1650,640,34],[1660,745,34]] }],   // six wild lines on the roll (the six quakes); the Stabilizer's ON and OFF dials
+      props: [{ id: 'watcher', img: 'kq1_watcher_front', x: 650, y: 760, cm: 165, r: 0.453, stand: [790, 800], face: 'left' }]   // KQ1: the Quake Watcher, by the log book
+    },
+    council: {  // KP3 The Council Hall, inside: the round table and four chairs, the big book on its stand, the blank timetable board, Sara's long blank wall
+      world: 'chrono', board: 'KP3', name: 'The Council Hall', dark: 'kp3', lit: null, big: 2360, inside: true, arrive: 'Inside the Council Hall. Your steps echo.',
+      depth: { yBack: 380, hBack: 160, yFront: 990, hFront: 360 },   // set by the chairs and the book stand (a first try at 420 made the cadet taller than the doorway's pillars looked)
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[330,365],[1220,365],[1520,560],[1730,800],[1740,990],[250,990],[250,800],[330,600]],
+      blocks: [[[770,440],[1230,440],[1230,560],[1110,695],[890,695],[770,560]], [[205,740],[405,740],[405,805],[205,805]]],   // the table and chairs, the book stand
+      fronts: [{ base: 690, poly: [[770,345],[1230,345],[1230,700],[770,700]] }, { base: 800, poly: [[170,410],[412,410],[412,807],[170,807]] }],
+      start: { x: 1000, y: 880, face: 'back' },
+      spots: [
+        { id: 'coTable', box: [770,345,1230,700], stand: [1000,770], face: 'back' },
+        { id: 'coBook', box: [170,410,412,807], stand: [470,800], face: 'left' },
+        { id: 'coTimetable', box: [790,140,1210,330], stand: [1000,420], face: 'back' },
+        { id: 'coWall', box: [1530,160,1860,670], stand: [1500,700], face: 'right' },
+        { id: 'coWindow', box: [120,170,310,450], stand: [450,600], face: 'left' },
+        { id: 'coPillars', box: [60,0,250,950], stand: [400,900], face: 'left' },
+        { id: 'coOut', box: [400,940,1600,1000], stand: [1000,975], face: 'front', exit: { to: 'hall', dx: 0, dy: 1, enter: [1000,700], walkIn: [1000,800] } }
+      ],
+      draws: [{ kind: 'papers', z: 692, rects: [[905,465,975,505],[1000,470,1075,512],[960,520,1040,560]] }, { kind: 'lines', box: [830,175,1170,300], n: 6, color: '#3c3328', table: true }, { kind: 'history', quad: [[1555,215],[1830,345],[1830,625],[1555,505]] }],   // the timetable; Sara's history wall: two marks only (story 2d)
+      props: [{ id: 'sara', img: 'kq2_sara', x: 500, y: 560, cm: 160, r: 0.44, stand: [640, 640], face: 'left' },
+              { id: 'tim', img: 'kq2_tim', x: 650, y: 750, cm: 165, r: 0.395, stand: [780, 800], face: 'left' },
+              { id: 'alex', img: 'kq2_alex', x: 1360, y: 750, cm: 165, r: 0.532, stand: [1240, 800], face: 'right' },
+              { id: 'zara', img: 'kq2_zara', x: 1440, y: 560, cm: 165, r: 0.482, stand: [1340, 640], face: 'right' }]   // KQ2: the Council of Timekeepers around the round table
+    },
+    grove: {  // KP4 Tortoise Grove: the hidden glade, the very old tree, the still dark pond; the way out is a gap at the front left
+      world: 'chrono', board: 'KP4', name: 'Tortoise Grove', dark: 'kp4', lit: null, big: 2360, inside: true, arrive: 'A quiet glade, hidden by the trees.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none', dust: 'rgba(160,170,110,.4)',
+      floor: [[650,620],[1500,600],[1700,650],[2000,700],[2000,935],[1960,990],[40,990],[0,935],[0,820],[250,800],[500,760],[650,700]],
+      blocks: [[[1100,700],[1400,690],[1750,700],[2000,720],[2000,975],[1600,975],[1250,950],[1100,860]]],   // the pond
+      start: { x: 700, y: 880, face: 'right' },
+      spots: [
+        { id: 'grPond', box: [1100,690,2000,975], stand: [1050,860], face: 'right' },
+        { id: 'grOldTree', box: [0,0,700,800], stand: [620,830], face: 'left' },
+        { id: 'grFerns', box: [1620,440,1960,640], stand: [1500,680], face: 'right' },
+        { id: 'grTrees', box: [700,250,1600,600], stand: [1000,650], face: 'back' },
+        { id: 'grOut', box: [0,820,90,930], stand: [40,875], face: 'left', exit: { to: 'meterwood', dx: 0, dy: 1, enter: [1005,610], walkIn: [1005,700] } }
+      ],
+      life: { sky: [10, 120], clouds: [[1000, 60, 200]], leafTrees: [[350, 300, 700]] },
+      props: [{ id: 'tortoise', img: 'kx1_left', x: 880, y: 760, cm: 60, r: 1.571, stand: [1040, 820], face: 'left' }]   // KX1: the Temporal Tortoise, by her pond [Source: the creature]
+    },
+    shop: {  // KP6 The Clockmaker's Workshop: gears on every wall, the wall of pinned papers, the dusty workbench, the empty chair and coat, the small door, the stone panel
+      world: 'chrono', board: 'KP6', name: "The Clockmaker's Workshop", dark: 'kp6', lit: null, big: 2360, inside: true, arrive: 'A low room under the hill. Dust lies on everything.',
+      depth: { yBack: 600, hBack: 125, yFront: 990, hFront: 360 },   // set by the small door (about 190 cm) and the bench
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[460,610],[1300,610],[1480,640],[1590,770],[1760,860],[1880,990],[90,990],[180,880],[350,720]],
+      blocks: [[[590,600],[885,600],[885,628],[590,628]], [[895,605],[1005,605],[1005,660],[895,660]]],   // the workbench, the chair
+      start: { x: 1000, y: 880, face: 'back' },
+      spots: [
+        { id: 'spBench', box: [590,450,885,628], stand: [740,690], face: 'back' },
+        { id: 'spChair', box: [895,495,1010,660], stand: [960,710], face: 'back' },
+        { id: 'spPapers', box: [640,320,1260,530], stand: [1100,680], face: 'back' },
+        { id: 'spSmallDoor', box: [1600,430,1740,770], stand: [1560,800], face: 'right', gate: 'unbolt', exit: { to: 'lamp', dx: 0, dy: -1, enter: [1260,370], walkIn: [1000,500] } },
+        { id: 'spPanel', box: [1740,500,1840,690], stand: [1660,830], face: 'right' },
+        { id: 'spGearsL', box: [60,280,520,800], stand: [420,800], face: 'left' },
+        { id: 'spGearsR', box: [1180,280,1600,620], stand: [1300,680], face: 'back' },
+        { id: 'spSkylight', box: [150,110,340,240], stand: [600,800], face: 'back' },
+        { id: 'spOut', box: [400,940,1600,1000], stand: [1000,975], face: 'front', exit: { to: 'darkcave', dx: 0, dy: 1, enter: [1600,800], walkIn: [1450,800] } }
+      ],
+      draws: [{ kind: 'cover', color: '#c9b185', rects: [[748,366,795,430],[833,386,870,440],[1034,444,1084,509]] }, { kind: 'marks', box: [1752,520,1828,676] }, { kind: 'tag', x: 834, y: 520, only: 'notlater', on: 'spring' }],   // [126] and the spring's label
+      props: [{ id: 'spring', img: 'kx5_spring', box: [798,497,830,556], stand: [800, 690], face: 'back', only: 'notlater' }]   // KX5: the Long Spring on the workbench [Built: CSC shop, spring]
+    },
+    lamp: {  // KP7 The Lamp Room: the lamp on the wall, the round stone door standing open to the hills, the stair down behind the rail
+      world: 'chrono', board: 'KP7', name: 'The Lamp Room', dark: 'kp7', lit: null, big: 2360, inside: true, arrive: 'A small stone room at the top of a stair.',
+      depth: { yBack: 340, hBack: 150, yFront: 990, hFront: 420 },   // set by the stone door (about 190 cm)
+      dimFilter: 'none', litFilter: 'none',
+      floor: [[700,345],[1230,345],[1300,350],[1300,385],[1240,392],[1080,470],[1060,600],[1080,800],[1130,990],[100,990],[60,850],[220,650],[320,615],[700,615]],
+      blocks: [],
+      start: { x: 700, y: 800, face: 'back' },
+      spots: [
+        { id: 'lpLamp', box: [930,50,1080,265], stand: [1000,420], face: 'back' },
+        { id: 'lpSlab', box: [300,190,700,612], stand: [560,680], face: 'left' },
+        { id: 'lpStair', box: [1300,230,1820,950], stand: [1260,370], face: 'right', exit: { to: 'shop', dx: 0, dy: 1, enter: [1560,800], walkIn: [1400,800] } },
+        { id: 'lpRail', box: [1060,370,1300,1000], stand: [980,700], face: 'right' },
+        { id: 'lpDoor', box: [90,190,300,640], stand: [330,690], face: 'left', exit: { to: 'arch', dx: 0, dy: 1, enter: [1380,560], walkIn: [1380,650] } }
+      ]
+    },
+    towertop: {  // KP8 The tower top: the view (not a walk). Eight valleys under eight stripes of sky; our valley near; a parapet along the bottom
+      world: 'chrono', board: 'KP8', name: 'The Tower Top', dark: 'kp8', lit: null, big: 2360, evening: 'kp8e', view: true, inside: true, arrive: 'The top of the Clock Tower. The wind pulls at your sleeves.',
+      depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none',
+      floor: [[900,880],[1100,880],[1100,960],[900,960]], blocks: [],
+      start: { x: 1000, y: 900, face: 'front' },
+      spots: [
+        { id: 'ttHall', box: [1100,640,1265,790], stand: [1000,900], face: 'front' },
+        { id: 'ttBridge', box: [795,810,1040,905], stand: [1000,900], face: 'front' },
+        { id: 'ttRiver', box: [680,600,1260,940], stand: [1000,900], face: 'front' },
+        { id: 'ttValleys', box: [0,440,2000,700], stand: [1000,900], face: 'front' },
+        { id: 'ttSky', box: [0,0,2000,440], stand: [1000,900], face: 'front' },
+        { id: 'ttDown', box: [0,945,2000,1000], stand: [1000,900], face: 'front', exit: { to: 'tower', dx: 0, dy: 1, enter: [1560,800], walkIn: [1450,800] } }
+      ]
+    },
+    /* CHRONOSIA PAINTED: end */
     hangar: {  // R15, Marc's batch 1
       name: 'Hangar', dark: 'hangar_dark', lit: 'hangar_lit', open: 'hangar_open', openWith: 'launched', big: 1344,   // open: R15x, the space doors open (lit); they open at launch (S.launched), not with the power
       lamps: [[734,119],[1305,119],[406,168],[1579,168],[60,424],[1957,424]],
@@ -911,14 +1333,14 @@ var GMQRooms = (function () {
     wheelBlock: function () { return 'Two yellow wheel blocks on the floor of the empty bay.'; },
     floorHatch: function () { return 'A grate in the floor. Under it, a small dark space.'; },
     glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
-    ringFord: function () { return ''; },
+    ringFord: function () { return 'Flat stones cross the river at the back. (The test page\'s Ford switch is off.)'; },
     ringPost: function () { return 'A short wooden post, far out in the deep water. Off the ford, the water is deep and slow. You cannot reach it.'; },
     ringWheel: function () { return 'A small water wheel, turned by the river. It has a round dial with no hands.'; },
     ringStones: function () { return 'A ring of old grey stones around a flat patch of earth.'; },
     ringNest: function () { return 'A big nest of twigs on the ground. It is empty.'; },
     ringRiver: function () { return 'The river runs slow and deep here.'; },
     rgWest: function () { return ''; },
-    dcOut: function () { return 'Daylight, back the way you came. (In this test, use the switch to go back.)'; },
+    dcOut: function () { return ''; },
     slab: function () { return 'A smooth, flat slab of rock on the wall. Nothing is written on it yet.'; },
     waterClock: function () { return 'A little stone water clock. Drip, drip. The water still runs.'; },
     gearDoor: function () { return 'A round door made of big gears. It does not move.'; },
@@ -926,9 +1348,9 @@ var GMQRooms = (function () {
     portalRing: function () { return 'A tall ring of carved stone. Inside it, the air shimmers.'; },
     countStone: function () { return 'A tall stone with one flat, smooth face.'; },
     portalBook: function () { return 'A big book on a stand. It is shut.'; },
-    pfFord: function () { return ''; },
+    pfFord: function () { return 'Flat stones cross the river here. (The test page\'s Ford switch is off.)'; },
     pfBack: function () { return ''; },
-    pfWest: function () { return 'The bank path goes on along the river. (Not in this test.)'; },
+    pfWest: function () { return ''; },
     pfEastNo: function () { return 'Trees and the river. No way on.'; },
     pfRiver: function () { return 'The river. Only the stepping stones cross it.'; },
     doorClock: function () { return ''; }, doorClock2: function () { return ''; }, doorClock3: function () { return ''; }, doorClock4: function () { return ''; }, doorClock5: function () { return ''; }, doorClock6: function () { return ''; },
@@ -941,14 +1363,14 @@ var GMQRooms = (function () {
     windowL: function () { return 'Two children press their faces to the window. They wave.'; },
     windowR: function () { return 'Faces at the window. They watch you go by.'; },
     washing: function () { return 'Washing on a line. It is still dripping.'; },
-    lnBack: function () { return 'The lane winds on between the houses. (Not in this test.)'; },
-    lnDown: function () { return 'The lane goes on. (Not in this test.)'; },
+    lnBack: function () { return 'The lane winds on between more houses. Every door is shut, and every clock says the same.'; },
+    lnDown: function () { return 'The lane bends away between the houses and out of sight.'; },
     lnEast: function () { return ''; },
     sqWest: function () { return ''; },
-    sqEast: function () { return 'The cobbles go on towards the chart house. (Not in this test.)'; },
-    sqBack: function () { return 'The path winds up towards Quake Hill. (Not in this test.)'; },
+    sqEast: function () { return ''; },
+    sqBack: function () { return ''; },
     sqDown: function () { return ''; },
-    towerDoor: function () { return 'The Clock Tower\'s big wooden door. Inside, the Tower Keeper waits. (The inside comes with Marc\'s next pictures.)'; },
+    towerDoor: function () { return ''; },
     greatClock: function () { return 'The great clock. Its hands have stopped. The day is stuck.'; },
     benchL: function () { return 'A wooden bench. Nobody sits here today.'; },
     benchR: function () { return 'A wooden bench, warm from the still sun.'; },
@@ -962,14 +1384,14 @@ var GMQRooms = (function () {
     treesR: function () { return 'Old trees, very still in the afternoon sun.'; },
     westC: function () { return ''; },
     stillPool: function () { return 'A small pool, perfectly still. The striped sky lies in it. Your face looks back at you, a moment late.'; },
-    bridgeUp: function () { return 'The old stone bridge goes up and over the river. (The far side is not in this test.)'; },
+    bridgeUp: function () { return ''; },
     riverL: function () { return 'The river, slow and wide here.'; },
     riverR: function () { return 'The river slides by. It makes no sound at all.'; },
     pdWest: function () { return ''; },
     pdEast: function () { return ''; },
-    stones: function () { return 'Flat stones, half hidden in the foam. They wander across the rushing water. (Crossing them comes later.)'; },
+    stones: function () { return 'Flat stones, half hidden in the foam. They wander across the rushing water. (Crossing them: the story thread\'s, later.)'; },
     rapidsW: function () { return 'The river rushes here, white and loud. A leaf thrown in would be gone in a blink.'; },
-    farBank: function () { return 'The far bank. Green and quiet. How would you get there?'; },
+    farBank: function () { return 'The far bank. Green and quiet. A path runs along it from the bridge.'; },
     rpWestNo: function () { return 'Tall reeds and deep water. The bank ends here.'; },
     rpEast: function () { return ''; },
     eastC: function () { return ''; },
@@ -979,7 +1401,143 @@ var GMQRooms = (function () {
     cliff: function () { return 'Grey rock, high above the cave. Grass grows along the top.'; },
     cvWest: function () { return ''; },
     cvEast: function () { return ''; },
-    skyC: function () { return 'A sky of coloured stripes. The sun has not moved since you landed.'; },
+    skyC: function () { return 'A sky of coloured stripes. The light has not changed since you landed.'; },
+    /* CHRONOSIA WORDS: start [8 December, the painted Chronosia builder: DRAFTS for the main thread. A tap looks; the four looks of
+       every thing (at, under, behind, in) are in design/chronosia/chronosia_visible_things.json. Words for a way out are said only
+       when it is shut. The story's facts: GMQ_Chronosia_Story_v1_2026-11-23.md and the game (CSC, FINDS.chrono).] */
+    wisp: function () { return 'You cup your hands round a time wisp. It tingles, warm, and then it is gone. Another drifts in over the water.'; },
+    maTrail: function () { return 'A narrow trail zig-zags up the mountain. Near the top, the trees are small and new.'; },
+    maMountain: function () { return 'The Backward Mountain. Its foot is old grey rock. Its top is green and young, with baby trees.'; },
+    maSign: function () { return 'A wooden sign by the hut. Something is chalked on it.'; },
+    maHut: function () { return 'A tiny wooden hut, its door wide open. Inside, it is dim.'; },
+    climber: function () { return 'An old climber stands at the foot of the mountain, leaning on a stick. She smiles at you.'; },
+    maEast: function () { return ''; }, maSouth: function () { return ''; },
+    qhSundial: function (s) { return s.later ? 'An old sundial. Its shadow is back, and it points across the river.' : 'An old sundial on a short pillar. The sun is out, but it has no shadow at all.'; },
+    qhStump: function () { return 'An old tree stump, wide and flat. Rings and rings and rings.'; },
+    qhDoor: function () { return ''; },
+    qhAerial: function () { return 'A thin aerial on the roof. It trembles a little, though there is no wind.'; },
+    qhStation: function () { return 'The Quake Station: a round stone hut with a tall wooden door. Two little lamps hang by it.'; },
+    qhWest: function () { return ''; }, qhEast: function () { return ''; }, qhSouth: function () { return ''; },
+    mwMeter: function () { return 'A round dial on a tall post, with a red needle.'; },
+    mwPost: function () { return 'A wooden post, worn smooth where hands have leaned on it.'; },
+    mwGap: function () { return ''; },
+    mwOldTrees: function () { return 'Two old trees with thick twisted trunks. Between them, a dark gap you could just walk into.'; },
+    mwWest: function () { return ''; }, mwEast: function () { return ''; }, mwSouth: function () { return ''; },
+    arStoneDoor: function () { return 'A small door in the hill, far off. It will not open from this side.'; },
+    arHill: function () { return 'A grey hill at the back of the field. A small round door is set into its side.'; },
+    arBlocks: function () { return 'Big white blocks lie in the grass, smooth and heavy. They fell from the arch this afternoon.'; },
+    arArch: function () { return 'A broken arch of white stone. Its top has fallen. Tiny notches cover one pillar.'; },
+    arTree: function () { return 'A small tree with round golden-orange fruit. It smells sweet, like honey and rain.'; },
+    arWest: function () { return ''; }, arEast: function () { return ''; }, arSouth: function () { return ''; },
+    hbHollow: function () { return 'A big hollow in the trunk. Tiny clocks hang inside on strings, ticking, each to its own time.'; },
+    hbTree: function () { return 'A huge old tree. Its roots spread out like great brown fingers. Something ticks inside it.'; },
+    family: function (s) { return s.evening ? 'The family stands by the Hollow Tree. The baby yawns at the sunset, her first one.' : 'A family waits by the Hollow Tree, holding a tiny baby. "She has never seen a sunset," says her father.'; },
+    baker: function () { return 'The baker has carried a round loaf here. It is still warm. "Now the evening is ready too."'; },
+    hbWest: function () { return ''; }, hbEast: function () { return ''; }, hbNorth: function () { return ''; }, hbSouth: function () { return ''; },
+    chDoor: function () { return 'The door is open. Inside, maps cover every wall: coloured shapes, rivers and roads.'; },
+    chHouse: function () { return 'A little round house with a pointed roof and round windows. It smells of paper and ink.'; },
+    chWest: function () { return ''; }, chEast: function () { return ''; }, chNorth: function () { return ''; }, chSouth: function () { return ''; },
+    haCase: function () { return 'A wooden board on two posts. A note is pinned to it.'; },
+    haNotice: function () { return 'A small notice on a post. It is from the Council.'; },
+    haDoor: function () { return ''; },
+    haHall: function () { return 'The Council Hall: tall white pillars, wide steps, and a tall dark doorway.'; },
+    haEastNo: function () { return 'Trees, thick and close. No path goes on this way.'; },
+    haWest: function () { return ''; }, haNorth: function () { return ''; }, haSouth: function () { return ''; },
+    brDown: function () { return ''; },
+    brBridge: function () { return 'The old stone bridge. Its stones are worn smooth by many feet.'; },
+    brRapids: function () { return 'On the left the river crashes down over rocks, white and loud.'; },
+    brRiver: function () { return 'The river runs wide and blue under the bridge.'; },
+    brWest: function () { return ''; }, brEast: function () { return ''; }, brNorth: function () { return ''; },
+    rwRiver: function () { return 'The river slides by, slow and wide. Little lights drift low over the water.'; },
+    rwReeds: function () { return 'Tall reeds with brown tops, standing in the shallow water.'; }, rwReeds2: function () { return 'Reeds at the water\'s edge, standing very still.'; },
+    rwWest: function () { return ''; }, rwEast: function () { return ''; }, rwNorth: function () { return ''; },
+    tbRiver: function () { return 'The river, slow and smooth as glass here.'; },
+    tbRocksL: function () { return 'Two grey rocks, warm from the still sun.'; }, tbRocksR: function () { return 'Grey rocks under the trees. Moss grows on the shady side.'; },
+    tin: function () { return 'A tin box on the grass, rolled up from the river. It has a number lock.'; },
+    tbWest: function () { return ''; }, tbEast: function () { return ''; }, tbNorth: function () { return ''; },
+    loEdge: function () { return 'You step up to the gap in the fence and stop. The cliff drops away under your boots.'; },
+    loValley: function () { return 'Far away, one more valley lies under its own stripe of sky. Tiny houses, tiny fields.'; },
+    loFenceL: function () { return 'A low wooden fence along the cliff edge. It creaks when you lean on it.'; },
+    loFenceR: function () { return 'The fence runs on along the edge, to the windswept tree.'; },
+    loTree: function () { return 'One windswept tree, leaning out over the edge. Long strands of moss hang from it.'; },
+    loCliffs: function () { return 'Tall cliffs of yellow rock. The valley floor is a long way down.'; },
+    loDown: function () { return 'The path goes down a little, then stops at a steep drop. No way down here.'; },
+    loWest: function () { return ''; },
+    rfStones: function () { return 'Flat stones in the foam, wandering across the rushing water.'; },
+    rfNear: function () { return 'The near bank, across the rushing water. A sandy path runs along it.'; },
+    rfEast: function () { return ''; },
+    twBoard: function () { return 'A big wooden board of eight small clocks. Some show times that cannot be, like 3:67.'; },
+    twGears: function () { return 'Big brass gears behind the board. None of them turns.'; },
+    twStairDoor: function () { return 'A heavy door to the stair. It is held shut by eight still gears.'; },
+    twCupboard: function () { return 'A tall wooden cupboard with two doors.'; },
+    twStool: function () { return 'A wooden stool. Its seat is worn smooth.'; },
+    twLamp: function () { return 'A lamp on an iron arm. It glows softly.'; },
+    twWindows: function () { return 'Tall narrow windows. Warm light falls through them onto the floor.'; },
+    keeper: function () { return 'The Tower Keeper. Old, with kind eyes. A ring of tower keys hangs at the belt.'; },
+    pendulum: function () { return 'A long brass pendulum hangs from the gears. It does not swing.'; },
+    twOut: function () { return ''; },
+    qsLog: function () { return 'A thick log book on the desk.'; },
+    qsDesk: function () { return 'A wooden desk with a small drawer.'; },
+    qsNeedle: function () { return 'A needle rests on a roll of paper, after six wild lines.'; },
+    qsRoll: function () { return 'A long roll of paper hanging down to the floor. Six wild lines, then calm.'; },
+    qsSwitch: function () { return 'One big switch on the side of the machine.'; },
+    qsStab: function () { return 'The Time Stabilizer. Brass coils, a big switch, and two dials: ON and OFF.'; },
+    qsWindow: function () { return 'A round-topped window, full of bright light.'; },
+    watcher: function () { return 'The Quake Watcher. Three eyes, all of them tired. A pencil sits behind one ear.'; },
+    qsOut: function () { return ''; },
+    coTable: function () { return 'A round table with four chairs. Papers wait on it.'; },
+    coBook: function () { return 'A big book on a stand: "Council of Timekeepers: Annual Timetable".'; },
+    coTimetable: function () { return 'The Annual Timetable hangs on the wall.'; },
+    coWall: function () { return 'A very long board on the wall. It is nearly empty: two marks, far apart.'; },
+    coWindow: function () { return 'A tall arched window full of sunlight.'; },
+    coPillars: function () { return 'Tall white pillars, smooth and cool to touch.'; },
+    sara: function () { return 'Sara, the Senior Historian. She carries a very old map.'; },
+    tim: function () { return 'Tim, the Head of Astro-Tech Development. One big eye, and star charts in every pocket.'; },
+    alex: function () { return 'Alex, the Chief of Prehistoric and Robotic Studies. A small robot dog sits at his feet. It is watching you.'; },
+    zara: function () { return 'Zara, the Quantum Physics Director. She looks at things that are not there yet.'; },
+    coOut: function () { return ''; },
+    grPond: function () { return 'A still, dark pond. A leaf has been falling into it since you arrived. It has not landed yet.'; },
+    grOldTree: function () { return 'A very old tree. Or a very young one. On Chronosia it is hard to tell.'; },
+    grFerns: function () { return 'Big curly ferns by the water.'; },
+    grTrees: function () { return 'Trees all round, close together. The glade is hidden from the path.'; },
+    tortoise: function () { return 'A Temporal Tortoise. Its shell has rings, like a clock with no hands. It walks backward.'; },
+    grOut: function () { return ''; },
+    spBench: function () { return 'A long workbench, deep in dust. Tools hang behind it. A page lies on top.'; },
+    spChair: function () { return 'An empty chair. A dusty coat still hangs on it.'; },
+    spPapers: function () { return 'A whole wall of pinned papers: plans, drawings, notes.'; },
+    spSmallDoor: function () { return 'A small door in the far wall. A bolt holds it shut, on this side.'; },
+    spPanel: function () { return 'A smooth stone panel by the door. Six small marks are cut into it.'; },
+    spGearsL: function () { return 'Gears cover the wall, big and small. None of them turns.'; },
+    spGearsR: function () { return 'More gears, and a long arm that once moved something.'; },
+    spSkylight: function () { return 'Small barred windows high up. Dust floats in the light.'; },
+    spring: function () { return 'A coiled spring of bright metal, on the bench. It hums very softly.'; },
+    spOut: function () { return ''; },
+    lpLamp: function () { return 'An old lamp, fixed to the wall. It lights this room, and no more.'; },
+    lpSlab: function () { return 'The round stone door stands open against the wall. Grass and sky beyond.'; },
+    lpStair: function () { return ''; },
+    lpRail: function () { return 'A stone rail curls round the top of the stair.'; },
+    lpDoor: function () { return ''; },
+    ttHall: function () { return 'Far below, the Council Hall: a little white building with pillars.'; },
+    ttBridge: function () { return 'The old bridge, small as a toy from up here.'; },
+    ttRiver: function () { return 'The river winds through the valley, fast at one end and slow at the other.'; },
+    ttValleys: function (s) { return s.evening ? 'Eight valleys, each under its own stripe of sky. Lamps are lit in every one.' : 'Beyond the hills, more valleys: eight in all, each under its own stripe of sky.'; },
+    ttSky: function () { return 'The sky is in stripes, each one a different colour.'; },
+    ttDown: function () { return ''; },
+    boat: function () { return 'A little boat, tied to a post in the water. You cannot reach it from here.'; },
+    hatchling: function () { return 'A tiny tortoise, tucked into its shell, sits by the nest.'; },
+    guard: function () { return 'The Clockwork Cougar sits by the portal, on guard. Tick. Tock.'; },
+    diggerSun: function () { return 'The digger sits outside its burrow, in the last of the sun. It waves a paw.'; },
+    childWave: function () { return 'A boy waves at you, grinning. "The day turned!"'; },
+    childGreen: function () { return 'A girl stands with her arms out wide, laughing.'; },
+    childPoints: function () { return 'A girl points at her own shadow, long on the ground. "It moved!"'; },
+    childPink: function () { return 'A small child in a purple coat, grinning up at the sky.'; },
+    blantern: function () { return 'A broken lantern lies in the daylight by the way in. Its glass is smashed. A tag hangs on it.'; },
+    runner_peach: function () { return 'A runner in a peach coat, stretching. "When the clock strikes, I carry the time home."'; },
+    runner_rose: function () { return 'A runner in rose, tapping a foot. Waiting.'; }, runner_lilac: function () { return 'A runner in lilac, looking up at the great clock.'; },
+    runner_blue: function () { return 'A runner in blue. "My valley is the far one. I run fast."'; }, runner_mint: function () { return 'A runner in mint, rolling one ankle, then the other.'; },
+    runner_gold: function () { return 'A runner in gold, eyes on the great clock.'; }, runner_coral: function () { return 'A runner in coral. "Eight of us, one for each valley."'; },
+    runner_teal: function () { return 'A runner in teal, very still, listening for the bell.'; },
+    /* CHRONOSIA WORDS: end */
     suit: function (s) { return s.suitLooked ? 'The space suit. Its pockets are empty now.' : 'A space suit still hangs on its hook. The other hooks are empty. Somebody did not leave.'; },
     dutyBoard: function (s) { return s.lit ? 'The big screen is on. It shows the duty board.' : 'A big screen. It is dark. No power.'; },
     leftFrame: function () { return 'An empty frame on the wall.'; },
@@ -1022,6 +1580,7 @@ var GMQRooms = (function () {
     if (y >= BAR - 10) return false;
     if (!inPoly(x, y, R.floor)) return false;
     for (var i = 0; i < R.blocks.length; i++) if (inPoly(x, y, R.blocks[i])) return false;
+    if (R.feet) for (var f = 0; f < R.feet.length; f++) { var F = R.feet[f]; if (x >= F.b[0] && x <= F.b[2] && y >= F.b[1] && y <= F.b[3] && propOn(F.p)) return false; }   // [8 December] a person or creature standing on the ground: the cadet walks round it, never through
     return true;
   }
   var CELL = 25;
@@ -1248,19 +1807,21 @@ var GMQRooms = (function () {
       });
     }
     if (R.life) el._life = buildLife(el, R.life);
+    if (R.draws) buildDraws(el, R);
+    if (R.wisps) el._wisps = buildWisps(el, R.wisps);
     if (R.dress) buildDress(el, id);
     if (R.props) buildProps(el, id);
     if (R.clock) {   // hands AND minute ticks drawn by the game on a blank painted face: Gemini paints only the 12 hour marks,
                      // and with those alone a child counting by fives reads 5:04 as 5:05 (found by the main thread, 29 Nov)
       var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none';
-      sv.innerHTML = clockMarks(R.clock.x, R.clock.y, R.clock.r, STUCK[0], STUCK[1], { ticks: true, numbers: false, face: false });
+      sv.innerHTML = clockMarks(R.clock.x, R.clock.y, R.clock.r, clockNow()[0], clockNow()[1], { ticks: true, numbers: false, face: false });
       sv.setAttribute('data-clock', 'small'); el.appendChild(sv);
     }
     if (R.clocks) R.clocks.forEach(function (c, i) {   // Tick Lane: the painted faces have hands, so the game covers each with a blank face first
       var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none';
-      sv.innerHTML = clockMarks(c.x, c.y, c.r, STUCK[0], STUCK[1], { ticks: true, numbers: false, face: true });
+      sv.innerHTML = clockMarks(c.x, c.y, c.r, clockNow()[0], clockNow()[1], { ticks: true, numbers: false, face: true });
       sv.setAttribute('data-clock', 'door' + i); el.appendChild(sv);
     });
     if (R.onlyLit === 'tracks') el.appendChild(svgLayer('onlyLit', tracksSVG()));
@@ -1286,6 +1847,7 @@ var GMQRooms = (function () {
 
   // ---------- clocks the game draws (the great clock; later Tick Lane's door clocks and the tower's eight) ----------
   var STUCK = [5, 4];   // rule R14: the great clock stopped at 5:04, when the sixth quake ended
+  function clockNow() { return (HOST && HOST.clockTime && HOST.clockTime()) || STUCK; }   // [126] the game says when the great clock runs again (the day turned); every clock that listens for it follows (rule R12)
   function clockMarks(cx, cy, r, h, m, o) {
     var out = '', i, a;
     if (o.face) out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f6eedb" stroke="#6b4a1a" stroke-width="' + (r * 0.06) + '"/>';
@@ -1305,7 +1867,7 @@ var GMQRooms = (function () {
     return out;
   }
   function openClock(words) {    // the picture shows the task: the clock fills the picture, big enough to count minutes
-    openPanel('<svg data-clock="big" viewBox="0 0 400 400" width="520" height="520">' + clockMarks(200, 200, 190, STUCK[0], STUCK[1], { ticks: true, numbers: true, face: true }) + '</svg>');
+    openPanel('<svg data-clock="big" viewBox="0 0 400 400" width="520" height="520">' + clockMarks(200, 200, 190, clockNow()[0], clockNow()[1], { ticks: true, numbers: true, face: true }) + '</svg>');
     els.gauge.querySelector('.scr').style.cssText = 'top:20px;bottom:20px;height:auto;background:#d9cdb0;box-shadow:none';
     els.gauge.querySelector('.knobs').style.display = 'none';     // the panel's knobs would sit on the clock's 6 and 7
     say(words || 'The great clock, up close. Its hands have stopped. The day is stuck.', [['Back', function () { els.gauge.querySelector('.scr').style.cssText = ''; els.gauge.querySelector('.knobs').style.display = ''; closeUp(); }, 1]]);
@@ -1384,22 +1946,104 @@ var GMQRooms = (function () {
   // A prop: { id, img, x, y (its base), cm (real height; the cadet is 130), r (width/height), flip, hidden (shown only when
   // tapped), tapImg (shown for a moment when tapped) }. Each prop is also a tap spot, listed before the room's own spots,
   // so a tap on the creature reaches the creature, not the rock under it.
-  function propBox(R, p) { var h = depthH(R, p.y) * p.cm / 130, w = h * p.r; return [p.x - w / 2, p.y - h, p.x + w / 2, p.y]; }
+  function propBox(R, p) { if (p.box) return p.box; var h = depthH(R, p.y) * p.cm / 130, w = h * p.r; return [p.x - w / 2, p.y - h, p.x + w / 2, p.y]; }   // box: a thing on a wall or a bench [8 December]
+  // [8 December] the story's state, for the things the game shows or hides (only: 'day' | 'evening' | 'later' | 'notlater').
+  // The game answers through HOST.propOn(id, S, p) and HOST.drawOn(kind, S, d); the test page uses its switches (Evening, Later finds).
+  function stateIs(k) { return !k ? true : k === 'evening' ? !!S.evening : k === 'day' ? !S.evening : k === 'later' ? !!S.later : k === 'notlater' ? !S.later : true; }
+  function propOn(p) { if (HOST && HOST.propOn) return !!HOST.propOn(p.id, S, p); return stateIs(p.only); }
+  function refreshProps() {
+    Object.keys(ROOMS).forEach(function (k) { if (ROOMS[k].feet) ROOMS[k]._grid = null; });   // who stands where changed: the walk grids are built again
+    var el = rooms[S.room]; if (!el) return;
+    if (el._props) Object.keys(el._props).forEach(function (k) { var o = el._props[k]; o.d.style.display = propOn(o.p) ? '' : 'none'; });
+    if (el._draws) el._draws.forEach(function (g) { g.el.style.display = (HOST && HOST.drawOn ? HOST.drawOn(g.d.kind, S, g.d) : stateIs(g.d.only)) ? '' : 'none'; });
+    el.classList.toggle('dusk', !!(S.evening && !ROOMS[S.room].evening && !ROOMS[S.room].inside));
+    { var R0 = ROOMS[S.room]; if (R0.evening || R0.alt) { var want = bgSrc(dayPic(R0), R0.big), bg = el.querySelector('.bg:not(.lit)');   // [126] the day turned (or a find mended a thing) while this screen was built: its picture follows
+      if (bg && bg.getAttribute('src') !== want) { bg.src = want; el.querySelectorAll('.frontImg').forEach(function (im) { im.src = want; }); } } }   // the day has turned: a screen with no evening copy gets the game's dusk
+  }
   function initProps() {
     Object.keys(ROOMS).forEach(function (id) { var R = ROOMS[id]; if (!R.props) return;
       R.props.forEach(function (p) { var b = propBox(R, p), pad = 20;
-        R.spots.unshift({ id: p.id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], stand: p.stand, face: p.face, prop: true }); }); });
+        R.spots.unshift({ id: p.id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], stand: p.stand, face: p.face, prop: true, when: function () { return propOn(p); } });
+        if (!p.box && !p.hidden && inPoly(p.x, p.y - 3, R.floor)) { var fw = (b[2] - b[0]) * 0.34, fd = Math.max(12, (b[3] - b[1]) * 0.07); (R.feet = R.feet || []).push({ p: p, b: [p.x - fw, p.y - fd, p.x + fw, p.y + 6] }); } }); });   // [8 December] its footprint on the walk floor
   }
   function buildProps(el, id) {
     var R = ROOMS[id]; el._props = {};
     R.props.forEach(function (p) {
       var b = propBox(R, p), d = document.createElement('div'); d.className = 'dress prop'; d.dataset.prop = p.id; d.dataset.bx = p.x; d.dataset.by = p.y;
-      d.style.cssText = 'left:' + b[0].toFixed(1) + 'px;top:' + b[1].toFixed(1) + 'px;width:' + (b[2] - b[0]).toFixed(1) + 'px;height:' + (b[3] - b[1]).toFixed(1) + 'px;z-index:' + Math.round(p.y) + (p.flip ? ';transform:scaleX(-1)' : '') + (p.hidden ? ';opacity:0;transition:opacity .35s' : '');
+      d.style.cssText = 'left:' + b[0].toFixed(1) + 'px;top:' + b[1].toFixed(1) + 'px;width:' + (b[2] - b[0]).toFixed(1) + 'px;height:' + (b[3] - b[1]).toFixed(1) + 'px;z-index:' + Math.round(p.box ? p.box[3] : p.y) + (p.flip ? ';transform:scaleX(-1)' : '') + (p.hidden ? ';opacity:0;transition:opacity .35s' : '');
+      if (p.box) { d.dataset.bx = (b[0] + b[2]) / 2; d.dataset.by = b[3]; }
       var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = sprSrc(p.img); d.appendChild(im);
       if (p.tapImg) { var im2 = new Image(); im2.src = sprSrc(p.tapImg); }      // load the second pose now, so the swap is instant
       el.appendChild(d); el._props[p.id] = { d: d, im: im, p: p };
     });
   }
+  // ---------- faces the game paints [8 December, painted Chronosia, step 1] ----------
+  // Gemini paints every face blank (no numbers, no words, no hands). The game draws what is on it, so it is the same for every child
+  // where it should be, and each child's own where the story says. On the test page the numbers are samples; in the game, the HOST
+  // gives the child's own (step 2). Writing is drawn as faint lines: a child reads it in the close-up, never as tiny text in the scene.
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function faceSVG(d) {
+    var o = '', i, k;
+    var lines = function (b, n, col) { var s = '', h = (b[3] - b[1]) / (n + 0.5); for (var j = 0; j < n; j++) { var y = b[1] + h * (j + 0.75), w = (b[2] - b[0]) * (j % 3 === 2 ? 0.62 : j % 2 ? 0.86 : 0.94);
+      s += '<line x1="' + (b[0] + 3) + '" y1="' + y.toFixed(1) + '" x2="' + (b[0] + 3 + w - 6).toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + col + '" stroke-opacity=".55" stroke-width="' + Math.max(1.6, h * 0.22).toFixed(1) + '" stroke-linecap="round"/>'; } return s; };
+    if (d.kind === 'lines') o = lines(d.box, d.n || 3, d.color || '#3b2a1a') + (d.table ? '<line x1="' + (d.box[0] + (d.box[2] - d.box[0]) * 0.32) + '" y1="' + d.box[1] + '" x2="' + (d.box[0] + (d.box[2] - d.box[0]) * 0.32) + '" y2="' + d.box[3] + '" stroke="#3c3328" stroke-opacity=".4" stroke-width="2"/>' : '');
+    else if (d.kind === 'note') { var b = d.box; o = '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + (b[2] - b[0]) + '" height="' + (b[3] - b[1]) + '" fill="#f3ead2" stroke="#8a7350" stroke-width="2" transform="rotate(-4 ' + ((b[0] + b[2]) / 2) + ' ' + ((b[1] + b[3]) / 2) + ')"/>' +
+      '<circle cx="' + ((b[0] + b[2]) / 2) + '" cy="' + (b[1] + 6) + '" r="5" fill="#b33b2e"/>' + lines([b[0] + 6, b[1] + 14, b[2] - 6, b[3] - 4], 4, '#3b2a1a'); }
+    else if (d.kind === 'needle') { var a = (d.angle - 90) * Math.PI / 180; o = '<line x1="' + d.x + '" y1="' + d.y + '" x2="' + (d.x + Math.cos(a) * d.r * 0.85).toFixed(1) + '" y2="' + (d.y + Math.sin(a) * d.r * 0.85).toFixed(1) + '" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/><circle cx="' + d.x + '" cy="' + d.y + '" r="6" fill="#3b2a1a"/>'; }
+    else if (d.kind === 'shadow') o = '<line x1="' + d.from[0] + '" y1="' + d.from[1] + '" x2="' + d.to[0] + '" y2="' + d.to[1] + '" stroke="#2b2418" stroke-opacity=".45" stroke-width="' + d.w + '" stroke-linecap="round"/>';
+    else if (d.kind === 'notches') { var nb = d.box, cw = (nb[2] - nb[0]) / 10, rh = (nb[3] - nb[1]) / 11;   // 9 rows of 10, a row of 4, then a small clock (story 2d)
+      for (i = 0; i < 94; i++) { var cx = nb[0] + cw * (i % 10 + 0.5), cy = nb[1] + rh * (Math.floor(i / 10) + 0.5); o += '<line x1="' + cx.toFixed(1) + '" y1="' + (cy - rh * 0.3).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (cy + rh * 0.3).toFixed(1) + '" stroke="#6d6a62" stroke-opacity=".7" stroke-width="1.4"/>'; }
+      o += '<circle cx="' + (nb[0] + cw * 6) + '" cy="' + (nb[1] + rh * 9.5) + '" r="' + (rh * 0.38).toFixed(1) + '" fill="none" stroke="#6d6a62" stroke-width="1.4"/>'; }
+    else if (d.kind === 'carved') { var cb = d.box, nr = 7, rr = (cb[3] - cb[1]) / nr; for (i = 0; i < nr - 1; i++) o += '<line x1="' + (cb[0] + 6) + '" y1="' + (cb[1] + rr * (i + 0.5)).toFixed(1) + '" x2="' + (cb[2] - 6 - (i % 2) * 10) + '" y2="' + (cb[1] + rr * (i + 0.5)).toFixed(1) + '" stroke="#55534d" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>'; }   // the carved rows; the worn last row is left smooth
+    else if (d.kind === 'marks') { var mb = d.box, mh = (mb[3] - mb[1]) / 6; for (i = 0; i < 6; i++) { var my = mb[1] + mh * (i + 0.5); o += '<circle cx="' + (mb[0] + 12) + '" cy="' + my.toFixed(1) + '" r="7" fill="none" stroke="#4d4a44" stroke-width="2"/>';
+      if (i < 5) for (k = 0; k < 5; k++) o += '<line x1="' + (mb[0] + 28 + k * 8) + '" y1="' + (my - 7).toFixed(1) + '" x2="' + (mb[0] + 28 + k * 8) + '" y2="' + (my + 7).toFixed(1) + '" stroke="#4d4a44" stroke-opacity=".7" stroke-width="1.6"/>'; } }   // six makers' marks; a tally of years beside five (story 2d)
+    else if (d.kind === 'cover') d.rects.forEach(function (r) { o += '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + (r[2] - r[0]) + '" height="' + (r[3] - r[1]) + '" fill="' + d.color + '"/>'; });
+    else if (d.kind === 'wild') { var wb = d.box; for (i = 0; i < 6; i++) { var wy = wb[1] + (wb[3] - wb[1]) * (i + 0.5) / 6, pts = []; for (k = 0; k <= 14; k++) pts.push((wb[0] + (wb[2] - wb[0]) * k / 14).toFixed(1) + ',' + (wy + (k % 2 ? -1 : 1) * (2 + ((i * 7 + k * 3) % 5)) * (k > 3 && k < 11 ? 1 : 0.3)).toFixed(1));
+      o += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#3b3550" stroke-width="1.6"/>'; } }   // six wild lines: the six quakes
+    else if (d.kind === 'dials') d.dials.forEach(function (c, j) { o += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (c[2] * 0.86).toFixed(1) + '" fill="#f6eedb"/>';   // the Stabilizer's two dials, ON and OFF: not yet set (the task sets them)
+      for (k = 0; k < 12; k++) { var ka = k * Math.PI / 6; o += '<line x1="' + (c[0] + Math.sin(ka) * c[2] * 0.62).toFixed(1) + '" y1="' + (c[1] - Math.cos(ka) * c[2] * 0.62).toFixed(1) + '" x2="' + (c[0] + Math.sin(ka) * c[2] * 0.78).toFixed(1) + '" y2="' + (c[1] - Math.cos(ka) * c[2] * 0.78).toFixed(1) + '" stroke="#3b2a1a" stroke-width="1.6"/>'; }
+      o += '<line x1="' + c[0] + '" y1="' + c[1] + '" x2="' + c[0] + '" y2="' + (c[1] - c[2] * 0.55).toFixed(1) + '" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/><text x="' + c[0] + '" y="' + (c[1] + c[2] * 0.42).toFixed(1) + '" font-size="' + (c[2] * 0.36).toFixed(0) + '" font-family="Chakra Petch, sans-serif" font-weight="700" text-anchor="middle" fill="#3b2a1a">' + (j ? 'OFF' : 'ON') + '</text>'; });
+    else if (d.kind === 'eggs') { for (i = 0; i < d.n; i++) { var ea = i * 2.39996, er = Math.sqrt((i + 0.5) / d.n); o += '<ellipse cx="' + (d.x + Math.cos(ea) * er * d.rx * 0.75).toFixed(1) + '" cy="' + (d.y + Math.sin(ea) * er * d.ry * 0.6 - 6).toFixed(1) + '" rx="13" ry="10" fill="#efe9d8" stroke="#8b7b5a" stroke-width="1.5"/>'; } }
+    else if (d.kind === 'history') { var q = d.quad; o = '<line x1="' + (q[0][0] + 20) + '" y1="' + (q[0][1] + 150) + '" x2="' + (q[1][0] - 20) + '" y2="' + (q[1][1] + 150) + '" stroke="#3c3328" stroke-opacity=".5" stroke-width="3"/>';
+      [[0.62, 'portal'], [0.92, 'now']].forEach(function (m) { var x = q[0][0] + 20 + (q[1][0] - q[0][0] - 40) * m[0], y = q[0][1] + 150 + (q[1][1] - q[0][1]) * m[0]; o += '<line x1="' + x.toFixed(1) + '" y1="' + (y - 16).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (y + 16).toFixed(1) + '" stroke="#3c3328" stroke-width="3"/>' + lines([x - 18, y + 22, x + 18, y + 44], 2, '#3c3328'); }); }   // two marks only: "The portal: Year 184" and "Now: Year 267" (story 2d), read in the close-up
+    else if (d.kind === 'black') o = '<defs><radialGradient id="cvday" cx="' + d.x + '" cy="' + d.y + '" r="' + d.r + '" gradientUnits="userSpaceOnUse"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".96"/></radialGradient></defs><rect width="2000" height="1125" fill="url(#cvday)"/>';
+    else if (d.kind === 'papers') d.rects.forEach(function (r, j) { o += '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + (r[2] - r[0]) + '" height="' + (r[3] - r[1]) + '" fill="#f3ead2" stroke="#8a7350" stroke-width="1.5" transform="rotate(' + (j % 2 ? 6 : -5) + ' ' + ((r[0] + r[2]) / 2) + ' ' + ((r[1] + r[3]) / 2) + ')"/>' + lines([r[0] + 6, r[1] + 6, r[2] - 6, r[3] - 4], 3, '#3b2a1a'); });   // [126] papers on the round table
+    else if (d.kind === 'dial') o = '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + d.r + '" fill="#e9e1cc" stroke="#55534d" stroke-width="3"/><line x1="' + d.x + '" y1="' + d.y + '" x2="' + (d.x + d.r * 0.55) + '" y2="' + (d.y - d.r * 0.5) + '" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/><circle cx="' + d.x + '" cy="' + d.y + '" r="3" fill="#3b2a1a"/>';
+    else if (d.kind === 'numlock') { var nl = d.box; o = '<rect x="' + nl[0] + '" y="' + nl[1] + '" width="' + (nl[2] - nl[0]) + '" height="' + (nl[3] - nl[1]) + '" rx="3" fill="#2b2418" stroke="#c9a94a" stroke-width="1.5"/>'; for (i = 0; i < 3; i++) o += '<rect x="' + (nl[0] + 4 + i * (nl[2] - nl[0] - 8) / 3) + '" y="' + (nl[1] + 3) + '" width="' + ((nl[2] - nl[0] - 8) / 3 - 2) + '" height="' + (nl[3] - nl[1] - 6) + '" fill="#e9d89a"/>'; }   // three number wheels, no digits (the lock's numbers are read up close)
+    else if (d.kind === 'tag') o = '<line x1="' + (d.x - 8) + '" y1="' + (d.y - 4) + '" x2="' + d.x + '" y2="' + d.y + '" stroke="#6b5a3a" stroke-width="1.5"/><rect x="' + d.x + '" y="' + (d.y - 2) + '" width="26" height="14" rx="2" fill="#f3ead2" stroke="#8a7350" stroke-width="1.5" transform="rotate(8 ' + d.x + ' ' + d.y + ')"/>';   // the spring's label
+    else if (d.kind === 'eightClocks') d.clocks.forEach(function (c, j) { var t = ((HOST && HOST.drawText && HOST.drawText(d)) || d.times || ['3:67', '12:15', '14:75', '9:42', '25:00', '7:99', '5:30', '00:90'])[j];   // [Source: Marc's eight clocks; the game: CLK]
+      o += '<g data-clock="eight' + j + '"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (c[2] * 0.9) + '" fill="#f6eedb"/><rect x="' + (c[0] - c[2] * 0.74).toFixed(1) + '" y="' + (c[1] - c[2] * 0.34).toFixed(1) + '" width="' + (c[2] * 1.48).toFixed(1) + '" height="' + (c[2] * 0.68).toFixed(1) + '" rx="4" fill="#2b2418"/>' +
+        '<text x="' + c[0] + '" y="' + (c[1] + c[2] * 0.22).toFixed(1) + '" font-size="' + (c[2] * 0.56).toFixed(0) + '" font-family="Chakra Petch, sans-serif" font-weight="700" text-anchor="middle" fill="#ffd48a">' + t + '</text></g>'; });   // round frames, but times like 3:67 cannot be shown by hands: a window of slipped number wheels (rule R11) [Proposal]
+    else if (d.kind === 'birthClocks') d.clocks.forEach(function (c, j) { o += '<g data-birth="' + j + '">' + clockMarks(c[0], c[1], c[2] * 0.92, 0, 0, { ticks: false, numbers: false, face: true }) + '</g>'; });
+    return o;
+  }
+  function buildDraws(el, R) {
+    el._draws = R.draws.map(function (d) {
+      var g = document.createElementNS(SVGNS, 'svg'); g.setAttribute('viewBox', '0 0 2000 1125'); g.setAttribute('data-draw', d.kind);
+      g.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + (d.z || 1); g.innerHTML = faceSVG(d); el.appendChild(g); return { el: g, d: d };   // z: a face on a thing the room redraws in front of the cadet (the round table) sits above it
+    });
+  }
+  function tickBirth(t) {   // rule R21: each birth clock ticks with its own person; each keeps its own time, so each shows a different one
+    var el = rooms[S.room]; if (!el || !el._draws) return;
+    el._draws.forEach(function (g) { if (g.d.kind !== 'birthClocks') return;
+      g.d.clocks.forEach(function (c, j) { var m = (t / 60 + j * 137) % 720, hd = g.el.querySelector('[data-birth="' + j + '"]'); if (!hd) return;
+        var ha = m * 0.5, ma = (m % 60) * 6; var hh = hd.querySelector('[data-hand="hour"]'), mm = hd.querySelector('[data-hand="minute"]');
+        if (hh) hh.setAttribute('transform', 'rotate(' + ha.toFixed(1) + ' ' + c[0] + ' ' + c[1] + ')'); if (mm) mm.setAttribute('transform', 'rotate(' + ma.toFixed(1) + ' ' + c[0] + ' ' + c[1] + ')'); }); });
+  }
+  // ---------- time wisps over the River Walk [Built: catching wisps; story R16: crumbs of loose time] ----------
+  function buildWisps(el, Wd) {
+    var out = []; for (var i = 0; i < Wd.n; i++) { var d = document.createElement('div'); d.className = 'wisp';
+      d.style.cssText = 'position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;z-index:2;will-change:transform;background:radial-gradient(closest-side,rgba(255,252,220,.95),rgba(190,230,255,.55) 45%,rgba(190,230,255,0))';
+      el.appendChild(d); out.push({ d: d, seed: i * 1.7 + 0.3, gone: 0 }); }
+    return out;
+  }
+  function wispAt(w, Wd, t) { var u = (Math.sin(t * 0.07 + w.seed * 3.1) + 1) / 2, v = (Math.sin(t * 0.23 + w.seed * 5.3) + 1) / 2; return [Wd.x[0] + (Wd.x[1] - Wd.x[0]) * u, Wd.y[0] + (Wd.y[1] - Wd.y[0]) * v]; }
+  function animWisps(t) { var el = rooms[S.room], R = ROOMS[S.room]; if (!el || !el._wisps) return;
+    el._wisps.forEach(function (w) { var q = wispAt(w, R.wisps, ALIVE.reduce ? 0 : t), on = t > w.gone && !(HOST && HOST.wispsOff && HOST.wispsOff()); w.d.style.display = on ? '' : 'none'; if (on) w.d.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; w.at = q; }); }
+  function hitWisp(x, y) { var el = rooms[S.room]; if (!el || !el._wisps) return null; var t = performance.now() / 1000;
+    return el._wisps.filter(function (w) { return w.at && t > w.gone && !(HOST && HOST.wispsOff && HOST.wispsOff()) && Math.hypot(w.at[0] - x, w.at[1] - y) < 60; })[0] || null; }
+  function gateOpen(g) { if (HOST) return true; return g === 'ford' ? !S.noFord : !!S.allOpen; }   // [HOST] the game holds its own ways shut (HOST.shut); the test page: its switches
+
   function tapProp(id) {     // the creature answers: the digger peeks out, the cat yawns
     var el = rooms[S.room], o = el && el._props && el._props[id]; if (!o) return;
     var p = o.p, still = ALIVE.reduce;
@@ -1459,12 +2103,12 @@ var GMQRooms = (function () {
     return [0, 1, 2].map(function (c) { return Math.max(lo * 0.9, Math.min(1.1, bri * (1 + LIGHT.mix * (tint[c] / L - 1)))); }).concat([bri]);
   }
   function lightFilterFor(key, m, h) {
-    var defs = els.defs || document.querySelector('#lightDefs defs'), f = document.getElementById('lf-' + key);
-    if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = 'lf-' + key; f.setAttribute('color-interpolation-filters', 'sRGB');
+    var defs = els.defs || document.querySelector('#lightDefs defs'), f = document.getElementById('lf-' + IDP + key);
+    if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = 'lf-' + IDP + key; f.setAttribute('color-interpolation-filters', 'sRGB');
       var cm = document.createElementNS('http://www.w3.org/2000/svg', 'feColorMatrix'); cm.setAttribute('type', 'matrix'); f.appendChild(cm); defs.appendChild(f); }
     var v = m[0].toFixed(3) + ' 0 0 0 0 0 ' + m[1].toFixed(3) + ' 0 0 0 0 0 ' + m[2].toFixed(3) + ' 0 0 0 0 0 1 0';
     if (f.firstChild.getAttribute('values') !== v) f.firstChild.setAttribute('values', v);
-    return 'url(#lf-' + key + ') drop-shadow(0 0 ' + Math.max(0.6, h * 0.004).toFixed(1) + 'px rgba(45,32,26,.5))';
+    return 'url(#lf-' + IDP + key + ') drop-shadow(0 0 ' + Math.max(0.6, h * 0.004).toFixed(1) + 'px rgba(45,32,26,.5))';
   }
   function litSprite(d, key, id, x, y, h, smooth) {   // light one cut-out from the floor under it; returns the multipliers or null
     var el = d._img || d, R = ROOMS[id];
@@ -1611,7 +2255,12 @@ var GMQRooms = (function () {
     els.stage.classList.toggle('noB', !S.showB); els.stage.classList.toggle('noC', !S.showC);
     darkKey = ''; drawDark();
   }
+  // [126] HOST.lazy: only the screen the child is in and the screens next to it are built (their pictures loaded); the rest are let go
+  function need(id) { if (id && !rooms[id] && ROOMS[id]) buildRoom(id); }
+  function keepNear() { if (!(HOST && HOST.lazy)) return; var keep = {}; keep[S.room] = 1; ROOMS[S.room].spots.forEach(function (s) { if (s.exit) keep[s.exit.to] = 1; });
+    Object.keys(keep).forEach(need); Object.keys(rooms).forEach(function (id) { if (!keep[id]) { rooms[id].remove(); delete rooms[id]; } }); }
   function refreshRoom() {
+    need(S.room); keepNear();
     Object.keys(rooms).forEach(function (id) { rooms[id].style.display = id === S.room ? '' : 'none'; rooms[id].style.transform = ''; });
     var el = rooms[S.room];
     el.classList.toggle('on', !!(ROOMS[S.room].lit && S.lit));
@@ -1621,6 +2270,7 @@ var GMQRooms = (function () {
       if (show) { el.appendChild(d); el.appendChild(d._shadow); d.style.display = d._shadow.style.display = ''; }
       else { d.style.display = d._shadow.style.display = 'none'; }
     });
+    refreshProps();
     drawAll(0);
     applyLight();
     drawReadout();
@@ -1645,7 +2295,7 @@ var GMQRooms = (function () {
     drawDark(); nearPatches();
     var shown = (!walk && ALIVE.look) ? ALIVE.look : S.face;      // a look to one side, while standing, never changes S.face
     ['front', 'back', 'left', 'right'].forEach(function (f) {
-      var on = f === shown;
+      var on = f === shown && !R.view;      // [8 December] a view (the tower top) shows no cadet
       cadet[f].style.display = cadet[f]._shadow.style.display = on ? '' : 'none';
       if (on) { var h = depthH(R, S.y); cadet[f]._face = f; var dn = cadet[f]._wf && ALIVE.mode === 'drawn' && !(cadet[f]._standRig && (!walk || !ALIVE.on || ALIVE.reduce)); if (cadet[f]._wf) cadet[f]._ratio = dn ? cadet[f]._ratioDrawn : cadet[f]._ratioCut;
         placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob * (dn ? 0.4 : 1) : 0);
@@ -1682,6 +2332,8 @@ var GMQRooms = (function () {
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
     var w0 = performance.now();
     if (rooms[S.room] && rooms[S.room]._life && !busy) animLife(rooms[S.room]._life, ROOMS[S.room], dt, now / 1000);
+    if (rooms[S.room] && rooms[S.room]._wisps && !busy) animWisps(now / 1000);
+    if (rooms[S.room] && rooms[S.room]._draws && now - (rooms[S.room]._bt || -1e9) > 1000) { rooms[S.room]._bt = now; tickBirth(Date.now() / 1000); }   // the birth clocks: once a second is plenty
     var R = ROOMS[S.room], bob = 0;
     if (walk) {
       var tgt = walk.path[0], dx = tgt[0] - S.x, dy = tgt[1] - S.y, d = Math.hypot(dx, dy);
@@ -1748,13 +2400,16 @@ var GMQRooms = (function () {
       walkTo(st[0], st[1], function () { S.face = faceFor((k === 'robot' ? S.rx : THINGS[k].x) - S.x, -1); showThing(k); });
       return;
     }
-    var spots = ROOMS[S.room].spots;
+    var wp = hitWisp(x, y);
+    if (wp) { wp.gone = performance.now() / 1000 + 12; if (!(HOST && HOST.spot && HOST.spot('wisp', S))) say(WORDS.wisp(S)); return; }   // [8 December] a time wisp: caught, and another drifts in later
+    var spots = ROOMS[S.room].spots, RV = ROOMS[S.room];
     for (var i = 0; i < spots.length; i++) {
       var sp = spots[i];
       if (sp.when && !sp.when(S)) continue;
+      if (inBox(x, y, sp.box) && RV.view) { if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); return; }   // [8 December] a view: no walking
       if (inBox(x, y, sp.box)) {
         walkTo(sp.stand[0], sp.stand[1], function () { S.face = sp.face;
-          var shut = (sp.sealed && !(S.lit && S.doorsOpen)) || !!(sp.exit && HOST && HOST.shut && HOST.shut(sp.id, S));   // [HOST] the game may hold a way shut too   // a sealed way (the Observatory door, the cargo door) opens with the power and the story
+          var shut = (sp.sealed && !(S.lit && S.doorsOpen)) || !!(sp.exit && HOST && HOST.shut && HOST.shut(sp.id, S)) || !!(sp.exit && sp.gate && !gateOpen(sp.gate));   // [8 December] a gate: a way the story holds shut   // [HOST] the game may hold a way shut too   // a sealed way (the Observatory door, the cargo door) opens with the power and the story
           if (sp.exit && shut) showSpot(sp.id);
           else if (sp.exit && sp.door) { busy = true; var wait = doorSet(S.room, sp.door, true); setTimeout(function () { busy = false; goThrough(sp.exit, sp.door); }, wait + 120); }
           else if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); });
@@ -1776,6 +2431,13 @@ var GMQRooms = (function () {
     });
   }
   function has(k) { return S.pocket.indexOf(k) >= 0; }
+  // [Marc, 8 December: no button names the thing for a secret] "Try something from your Bag": the child picks the thing; the right one works
+  function tryBag(right, then) {
+    return ['Try something from your Bag', function () {
+      if (!S.pocket.length) { say('Your Bag is empty.'); return; }
+      say('Which thing?', S.pocket.map(function (k) { var n = NAMES[k] || k; return [n.charAt(0).toUpperCase() + n.slice(1), function () { if (k === right) then(); else say('You try the ' + n + '. Nothing happens.'); }, 1]; }));
+    }, 1];
+  }
   function drawPocket() {
     if (!els.pocket) return;
     var box = els.pocket; box.innerHTML = '';
@@ -1800,10 +2462,10 @@ var GMQRooms = (function () {
       S.tinOpen = true; save();
       say('You lift the lid. Only crumbs. Someone ate the snacks.');
     }, 1]);
-    if (k === 'robot' && !S.robotAwake && has('battery')) b.push(['Give it the battery', function () {
+    if (k === 'robot' && !S.robotAwake && S.pocket.length) b.push(tryBag('battery', function () {
       drop('battery'); S.robotAwake = true; save(); wakeRobot();
       say('Click. Whirr. The robot opens its eyes. "Beep!" It rolls after you.');
-    }, 1]);
+    }));
     say(w, b);
   }
   function showSpot(id) {
@@ -1822,13 +2484,13 @@ var GMQRooms = (function () {
       say('In a pocket you find a key card! You put it in your pocket.');
     }, 1]);
     if (id === 'dutyBoard' && S.lit) b.push(['Look closely', openDuty, 1]);
-    if (id === 'console' && has('card')) b.push(['Use the key card', function () {
+    if (id === 'console' && S.pocket.length) b.push(tryBag('card', function () {
       say(S.lit ? 'Beep. The console says hello. (Launching is not in this test.)' : 'You hold up the key card. Nothing. The console has no power.');
-    }, 1]);
+    }));
     if (id === 'tanks') b.push(['Look closely', openTanks, 1]);
     if (id === 'book') b.push(['Open the book', openBook, 1]);
     if (id === 'tempbox') b.push(['Look closely', openGauge, 1]);
-    if (id === 'greatClock' || /^doorClock/.test(id)) { openClock(id === 'greatClock' ? null : 'A door clock, up close. Its hands have stopped too.'); return; }
+    if (id === 'greatClock' || /^doorClock/.test(id)) { openClock(HOST && HOST.clockWords ? HOST.clockWords(id) : id === 'greatClock' ? null : 'A door clock, up close. Its hands have stopped too.'); return; }
     say(w, b);
   }
 
@@ -1911,7 +2573,7 @@ var GMQRooms = (function () {
   // ---------- going through a doorway: the picture slides ----------
   function goThrough(ex, leftBy) {
     busy = true; if (darkCv) darkCv.style.opacity = '0';
-    var from = rooms[S.room], fromId = S.room, toId = ex.to, to = rooms[toId], dx = ex.dx, dy = ex.dy;
+    need(ex.to); var from = rooms[S.room], fromId = S.room, toId = ex.to, to = rooms[toId], dx = ex.dx, dy = ex.dy;
     var inBy = arrivalDoor(toId, ex.enter); if (inBy) doorSet(toId, inBy, true, true);   // the door you come in by is open as the room slides in
     var robotCame = S.robotAwake && S.robotRoom === S.room;
     to.style.display = ''; to.style.transition = 'none'; from.style.transition = 'none';
@@ -1928,7 +2590,7 @@ var GMQRooms = (function () {
       busy = false; darkKey = ''; refreshRoom(); save();
       if (leftBy) doorSet(fromId, leftBy, false, true);                                  // the door you left by is shut again (off screen)
       if (inBy) setTimeout(function () { doorSet(toId, inBy, false); }, 650);           // and slides shut behind you as you walk in
-      if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
+      if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else if (ROOMS[toId].arrive) say(ROOMS[toId].arrive); else say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
       walkTo(ex.walkIn[0], ex.walkIn[1]);
     }, 570);
   }
@@ -1967,7 +2629,7 @@ var GMQRooms = (function () {
 
   function hostInit() {   // [HOST] build the stage inside the game's box; no test switches
     var mk = function (tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; (parent || els.stage).appendChild(e); return e; };
-    els.wrap = mk('div', 'rm-wrap', HOST.el); els.stage = mk('div', 'rm-stage', els.wrap);
+    els.wrap = mk('div', 'rm-wrap', HOST.el); els.wrap.setAttribute('data-world', WORLD); els.stage = mk('div', 'rm-stage', els.wrap);
     els.bar = mk('div', 'rm-bar'); els.close = mk('div', 'rm-close');
     els.bookbox = mk('div', 'rm-bookbox', els.close); els.bookbox.innerHTML = '<img alt=""><div class="page"></div><div class="page"></div>';
     els.pgL = els.bookbox.children[1]; els.pgR = els.bookbox.children[2];
@@ -1976,7 +2638,7 @@ var GMQRooms = (function () {
     var ld = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ld.setAttribute('width', '0'); ld.setAttribute('height', '0'); ld.style.cssText = 'position:absolute;width:0;height:0'; ld.innerHTML = '<defs></defs>'; els.stage.appendChild(ld); els.defs = ld.firstChild;
     S = HOST.state(); if (S.darkOpt == null) { S.darkOpt = 'a1'; S.showB = true; S.showC = true; }
     layout(); initProps();
-    Object.keys(ROOMS).filter(function (id) { return (ROOMS[id].world || 'station') === WORLD && (!HOST.only || HOST.only.indexOf(id) >= 0); }).forEach(buildRoom);
+    if (!HOST.lazy) Object.keys(ROOMS).filter(function (id) { return (ROOMS[id].world || 'station') === WORLD && (!HOST.only || HOST.only.indexOf(id) >= 0); }).forEach(buildRoom);   // [126] HOST.lazy: built when needed (need)
     darkCv = document.createElement('canvas'); darkCv.className = 'rm-dark'; darkCv.width = 500; darkCv.height = 281; darkCv.style.width = '2000px'; darkCv.style.height = '1125px'; darkCtx = darkCv.getContext('2d');
     els.stage.insertBefore(darkCv, els.bar);
     setCadet(HOST.cadet ? HOST.cadet() : 1);
@@ -2068,7 +2730,15 @@ var GMQRooms = (function () {
     eB.addEventListener('click', function () { S.evening = !S.evening; save();      // the evening copies (KD2, KB2, KN2): same walk map, the picture swapped
       Object.keys(rooms).forEach(function (id) { var R = ROOMS[id]; if (!R.evening) return; var src = bgSrc(dayPic(R), R.big);
         rooms[id].querySelector('.bg').src = src; rooms[id].querySelectorAll('.frontImg').forEach(function (im) { im.src = src; }); });
-      LIGHT.cur = {}; drawLightBtns(); });
+      LIGHT.cur = {}; refreshProps(); drawLightBtns(); });
+    var laB = document.getElementById('laterBtn'), owB = document.getElementById('openWaysBtn'), foB = document.getElementById('fordBtn'), mpB = document.getElementById('mapBtn');   // [8 December] painted Chronosia's state switches
+    var drawStory = function () { laB.classList.toggle('on', !!S.later); laB.textContent = 'Later finds: ' + (S.later ? 'shown (the tin box, the cougar on guard, the sundial\'s shadow, a hatchling)' : 'hidden');
+      owB.classList.toggle('on', !!S.allOpen); owB.textContent = 'Locked ways: ' + (S.allOpen ? 'all open (test)' : 'as the story starts'); foB.classList.toggle('on', !S.noFord); foB.textContent = 'Ford: ' + (S.noFord ? 'off (test only: Marc chose the ford)' : 'on (Marc chose it, 8 December)'); };
+    laB.addEventListener('click', function () { S.later = !S.later; save(); refreshProps(); drawStory(); });
+    owB.addEventListener('click', function () { S.allOpen = !S.allOpen; save(); drawStory(); say(S.allOpen ? 'Every way the story holds shut is open, for this test: the cave, the gear door, the bolted door, the tower stair.' : 'The ways are shut again, as when the story starts.'); });
+    foB.addEventListener('click', function () { S.noFord = !S.noFord; save(); drawStory(); });
+    mpB.addEventListener('click', function () { var R = ROOMS[S.room]; say(R.name + ' (' + (R.board || 'test') + '). Ways out: ' + R.spots.filter(function (q) { return q.exit; }).map(function (q) { return ROOMS[q.exit.to].name + (q.gate ? ' (' + q.gate + ')' : ''); }).join(', ') + '.'); });
+    drawStory();
     cB.addEventListener('click', function () { if (busy) return; if (S.room === 'darkcave') { S.room = 'cave'; S.x = 1270; S.y = 600; } else { S.room = 'darkcave'; S.x = 330; S.y = 760; } walk = null; LIGHT.cur = {}; refreshRoom(); save(); say(S.room === 'darkcave' ? 'The Dark Cave. (In the story you need a light to come here.)' : 'Back at the Cave Mouth.'); });
     drawLightBtns();
     if (WORLD !== 'chrono') { eB.style.display = 'none'; cB.style.display = 'none'; document.getElementById('tests').appendChild(lB.parentNode); }
@@ -2079,7 +2749,7 @@ var GMQRooms = (function () {
       ALIVE.look = null; drawAlive(); });
     drawAlive();
     if (WORLD !== 'chrono') document.getElementById('tests').appendChild(aB.parentNode);
-    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: Marc\'s painted screens (KN1, KD1, KD2, KD3, KD4, KC4, KB2, KN2)'; document.getElementById('note').innerHTML = 'A test page: Chronosia\'s first painted screens, Marc\'s KN1 (the Rapids) and KD1 (the Still Pool), west of KD2 (the Landing Field), KD3 (the Cave Mouth, east of it), all four as on the board, and KB2 (Tower Square), with the outdoor size rule and the moving sky. <b>New (30 November):</b> the trees, bushes, rocks and flowers standing in front of the painted ones are cut from <b>Marc\'s KX8 sheet</b>: each screen gets its own set, so no two look alike, and a few sway. Switch them off below to compare. East of the Cave Mouth is the Ring of Stones (KD4); its ford crosses to the Portal Terrace (KC4), as on the board. <b>For this test only:</b> the Portal Terrace\'s back path leads to Tower Square, and the square\'s left path to Tick Lane (KN2); on Chronosia, the Council Hall and the Hollow Tree lie between. The great clock\'s hands are drawn by the game. '; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
+    if (WORLD === 'chrono') { document.getElementById('tests').style.display = 'none'; document.querySelector('#top span').textContent = 'Chronosia: the whole painted board (19 screens, 7 places, the tower top)'; document.getElementById('note').innerHTML = 'A test page: <b>all of painted Chronosia</b> (8 December), every screen joined as on the board: rows A to D, the Rapids west of the bridge (both banks), Tick Lane west of the Hollow Tree, the Lookout east of the White Arch, and the places you step into. The people and creatures stand where the story puts them. <b>Evening</b> turns the day (the runners go home, the children come out, the baker and the family meet at the Hollow Tree); six screens have Marc\'s evening pictures, the rest the game\'s dusk. <b>Later finds</b> shows what changes when a find is done. <b>Locked ways</b> opens, for testing, the ways the story holds shut (the cave needs a light; the gear door, the bolt, the tower stair). <b>Ford</b>: Marc chose the ford (8 December); the switch is only for testing. Faces Gemini painted blank are drawn by the game: the eight clocks, the great clock at 5:04, the birth clocks, the signs and boards (as faint writing: a child reads it close up). Numbers here are samples.'; say(S.room === 'landing' && S.x === ROOMS.landing.start.x && S.y === ROOMS.landing.start.y ? 'You land on Planet Chronosia, under a sky of coloured stripes. Tap the grass to walk. Tap anything to look at it. Watch the sky.' : 'You are back where you left off.'); } else
     say(S.x === ROOMS.docking.start.x && S.room === 'docking' && !S.lit ? 'You step off your ship into the Docking Bay. The power is off. Only the small lamps glow. Tap the floor to walk. Tap anything to look at it.' : 'You are back where you left off.');
     els.wrap.addEventListener('click', onTap);
     window.addEventListener('resize', function () { layout(); });
@@ -2126,7 +2796,8 @@ var GMQRooms = (function () {
     tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); },
     setMates: setMates, matesAt: matesAt, nearestWalk: nearestWalk, cadetSpec: mateSpec      // [124.18] classmates in this room
   };
-})();
+};
+var GMQRooms = GMQRoomsMake();
 /* GMQ ROOMS: end */
 </script>
 </body>
