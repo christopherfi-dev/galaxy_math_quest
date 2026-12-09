@@ -81,11 +81,12 @@ Everything is **[Proposal]** unless it says [Source] or [Built]. Every new line 
 [Source: Marc, 9 December: "1) a 2) a 3) yes", through the main thread.] The lock numbers and the answer checks are unchanged. Every new line is DRAFT.
 
 **1. The White Arch** (the picture shows only a few blocks; the lock counts 101 to 498 in each pile)
-- The question now opens with the story: "The Council's builders stacked the fallen blocks in two piles, out of sight. One pile has 366 blocks. The other has 269. How many blocks in all?"
+- The question now opens with the story: "The Council's builders piled up the fallen blocks. The two piles are out of sight. One pile has 366 blocks. The other has 269. How many blocks in all?"
 - The look at the arch: "A broken arch of white stone. A few big blocks lie in the grass." (It said "Blocks lie all around.")
-- A tap on the blocks: "...They fell from the arch this afternoon. The Council's builders stacked the rest in two piles, out of sight."
+- A tap on the blocks: "...They fell from the arch this afternoon. The Council's builders piled up the rest. The two piles are out of sight."
 - The blocks in the visible-things list say the same. "look at piles" now finds them.
 - Once mended, the look at the blocks: "The grass is plain where the blocks lay, and the two piles are gone. Every block is back in the arch."
+- The game's own check caught my first version: one sentence had 13 words (questions keep each sentence to 10 or fewer). It is two sentences now.
 - The lock's own open line already agrees: "The blocks roll back into place. The arch stands again."
 - To check: the question still begins with the game's own "Every block has its place. First you must count them." A child counts the piles by adding, not by looking. If Marc wants the word "count" gone there, it is one line.
 
@@ -100,4 +101,37 @@ Pictures of both questions at three sizes: `proposals/pictures_chronosia_painted
 
 ## 5. Tests
 
-See section 6, filled in after the run.
+**New**
+- `checks/chronosia_painted_near_test.js` (about 3 minutes; the real PHP server 0.4.4, four pretend iPads). It checks:
+  - classmates on the same screen and on other screens;
+  - a place (the Council Hall), and the tower against the top of the tower;
+  - clear of a find's stand point, and nobody in the black cave without a lantern;
+  - a tap and "look at orbit";
+  - a game on the map of squares, both ways;
+  - pictures at three sizes.
+- `chronosia_painted_test.js` section J (14 checks): the mended arch, as listed in section 1, kept after closing and opening the game.
+
+**Changed:** `chronosia_visible_check.py` checks the mended lines by the same rules as the others. `chronosia_vis_sync.py` carries them into the game.
+
+**Passed**
+- On 126.1 before Marc's answers, three lanes:
+  - the painted tests: `chronosia_painted_test` (235 checks) and `chronosia_painted_near_test`;
+  - the Chronosia tests: `chronosia_test`, `chronosia_story_test`, `chronosia_links_test`, `case_test`, `finds_test`, `lantern_chain_test`, `time_wisps_test`, `false_endings_test` and `chronosia_walk_test`;
+  - the rooms tests: `rooms_test`, `rooms_dress_test`, `rooms_alive_test`, `rooms_life_test`, `rooms_doors_book_test` and `rooms_stardust_walk_test`;
+  - the near tests: `near_tile_test`, `near_places_test` and `near_crowd_test`;
+  - the layout and play tests: `tally_test`, `tally_look_test`, `story_sample_test` (375 checks), `moved_box_test`, `one_screen_test`, `still_picture_test`, `small_keyboard_test` and `tap_words_test`;
+  - the sync and number checks: `tally_rooms_sync.py`, `chronosia_vis_sync.py`, `chronosia_visible_check.py` and `parse_check`.
+  - `setMates` is still 2.
+- After Marc's answers: `chronosia_painted_test` (235), `chronosia_test`, `chronosia_story_test`, `chronosia_links_test`, `standards_build_clock_test`, `rooms_test` and `chronosia_walk_test`.
+- `finds_test` failed once: **the game's own check** found the arch question's 13-word sentence. I fixed it, and it now passes.
+- After that fix: `finds_test`, `chronosia_visible_check.py`, both syncs and `parse_check`.
+
+**Not run**
+- `class_update_test`: it compares the class copy with the new copy, before the class link changes, which is your step.
+- The battle, server, live, Voltara, Xylophora and Tally-jobs tests: this work doesn't touch them.
+- `near_test` and `near_line_test`: they cover other places; Chronosia's map and places are covered by `near_tile_test`, `near_places_test` and the new test.
+- A real iPad, and WebKit (Safari's engine).
+
+**Shortcuts**
+- The classmates test uses the server on this machine (PHP's own web server), not Marc's site.
+- The tests' classmates stand still while they are checked. Walking between spots is the rooms piece's own, as on Tally Station.
