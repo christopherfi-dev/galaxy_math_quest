@@ -513,6 +513,7 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - **Full run, version 126 (9 December, the main thread):** 122 play tests in three lanes and 53 number checks. All pass but `voltara_quest_test`, which timed out once under load and passes alone; `standards_tracker_check.py` as before 125. `class_update_test.js docs/index.html prototypes/kis_station_sketch.html` (124.21) and `docs/next/index.html` (125.1): both pass. After the review's fixes, `chronosia_painted_test` (221 checks), `chronosia_story_test` and `lantern_chain_test` again: pass. Not run: the bigworld and trade pages' own tests, `battle_page_test`, `battle_engine_test`, `battle_cards_page_test` (their pages did not change), a real iPad, WebKit.
 - **Full run, version 126.2 (9 December, the main thread):** 122 play tests in three lanes and 53 number checks. All pass but three, each timing under load: `login_wait_test` (a race in the test: the game reloads after a join, and the test asked for `NET` mid-reload; now `typeof NET`, passes), `near_test` and `live_room_test` (pass alone). `class_update_test` from 124.21 (`docs/index.html`) and from 126 (`docs/next/index.html`): pass. Other tests still wait for `NET.on` without `typeof` (`battle_way_test`, `battle_count_wired_test`, `ship_picker_test`, `tally_test`); they passed, but can hit the same race.
 - **Version 126.3, the iPad remembers who logged in (9 December, the main thread):** new `node checks/login_remember_test.js [game file]` (the class link's way: the game on one site, the real PHP server on another; a fresh iPad, the next day with only the secret number, a wrong number, another child, a refused log-in, the form at three sizes; `SHOTS=folder` keeps pictures). It fails on 126.2 and passes on 126.3. New `node checks/server_session_hours_check.js` (about 10 s): with no `session_hours`, a log-in 11 hours old is refused after the clean-up; with 720 it is kept; the steps page's commands give 720 on a settings file with the line commented out, switched on, or missing. Then 32 log-in, server, live and near tests in three lanes on 126.3: **all 32 pass** (`server_*`, `login_*`, `live_*`, `near_*`, `world_teacher_page_test`). **Not run on 126.3:** the other play tests (126.3 changes only the log-in form, which shows only with a server); an iPad; WebKit.
+<<<<<<< HEAD
 
 ## Tamber, part 1, in the game (127, the Tamber builder, 9 December)
 
@@ -521,3 +522,33 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - `python3 -I checks/tamber_visible_check.py`: the game's copy of the visible-things list is the list; every box to tap is a thing of its screen; every thing answers four looks; no line used more than five times; every invitation has the game's answer. Prints the things that answer typed words only.
 - `python3 -I checks/tamber_vis_sync.py [--write]`: the game's `TMVIS` is `design/tamber/tamber_visible_things.json`.
 - `python3 -I checks/tamber_make_images.py [screens|sheets|demagenta]`: Marc's Tamber pictures into `docs/rooms/img/tm_*` (1180 and 2360, WebP and JPEG), his six sheets cut into `tp1_` to `tp6_` pieces, their magenta rims made ink.
+=======
+- **Version 128, the child chooses from the Bag; help after a miss (9 December, the Stardust builder):**
+  - **New tests:**
+    - `node checks/tally_help_test.js` (about 2 minutes): all 13 Tally examples, reached from their jobs. Each job:
+      - opens first, with a quiet "Show me";
+      - first miss: the job's own line;
+      - second miss: "Do one together", under that line;
+      - the example: I do, we do, you do;
+      - then back to the same job, with its misses kept.
+      - Also checked: an example left half-way, then a reload, opens where the child left it.
+    - `node checks/tally_bagpick_test.js`: Mop and the empty plant bed take "Try something from your Bag". Checked:
+      - nothing names the item;
+      - a wrong thing answers in the story;
+      - a reload keeps the state;
+      - typing ("put the battery in the robot", "plant the apple seeds") works.
+  - **Changed tests:**
+    - `story_sample_test.js`: the drawer's, fuse box's and robot's lines never name the card, fuse or tool. Its stub for the job panel now also opens the real panel.
+    - `tally_jobs_test.js`, `tally_end_test.js`, `tally_test.js`: jobs open first; the Handbook is opened from the Bag. Also:
+      - J5's and J15's first miss say what the answer did;
+      - the locker's button is "Key card";
+      - `btn()` drops the `i` flag, so match its case;
+      - the end test now says what a grid tap hit.
+  - **PASS:**
+    - tally_help, tally_bagpick, tally_look, tally_things, tally_end, tally_give, tally_test, tally_wrong, tally_jobs (three sizes);
+    - story_sample (376 checks), rooms_stardust_walk, brindaro_rename, lengthar, report_on_load, chronosia_story;
+    - tally_guide (about 50 minutes); tally_update (class copy `docs/index.html`, 124.21 → 128);
+    - tally_jobs_check.py, tally_rooms_sync.py, tally_vis_sync.py.
+  - tally_jobs, story_sample, tally_test, tally_help, tally_end and tally_wrong were run again after the last change (the offer after the job's own line): PASS.
+  - **Not run:** the rest of the full run (not Tally); an iPad; WebKit.
+>>>>>>> origin/claude/charming-darwin-bm6rjs

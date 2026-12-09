@@ -195,7 +195,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     if (full) { const { ctx, p, errs } = await open(w, h); await tally(p, 6);
       for (const pw of ['off', 'on']) {
         const res = await p.evaluate(pw => { const out = []; const t = TS(); if (pw === 'on') { tPowerBack(true); t.chief = 'free'; }
-          const o = window.tSay, oj = window.tjOpen; let cap = null; window.tSay = (x, b) => { cap = { x, b: (b || []).map(q => ({ l: q[0], k: q[3] || '' })) }; }; window.tjOpen = () => { cap = { x: '[panel]', b: [] }; };
+          const o = window.tSay, oj = window.tjOpen; let cap = null; window.tSay = (x, b) => { cap = { x, b: (b || []).map(q => ({ l: q[0], k: q[3] || '' })) }; }; window.tjOpen = function () { cap = { x: '[panel]', b: [] }; return oj.apply(this, arguments); };      /* [v128] the real panel too: a job now opens itself (no example first), and draws into it */
           Object.keys(TVIS).forEach(r => { t.room = r; const R = TALLY.api.ROOMS[r]; (R.spots || []).forEach(s => { if (s.exit || s.prop || (s.when && !s.when(t)) || s.id === 'chief') return; cap = null; try { tSpot(s.id); } catch (e) { cap = { x: 'EXC ' + e.message, b: [] }; } try { tjClose(); } catch (e) {} if (cap) out.push({ r, id: s.id, x: cap.x, b: cap.b }); }); });
           window.tSay = o; window.tjOpen = oj; return out; }, pw);
         const many = res.filter(x => x.b.length > 2), generic = res.filter(x => x.b.some(q => q.k === 'f' && !/^Look (under|behind|in) /.test(q.l)) || x.b.some(q => q.k === 'c' && !/^Take /.test(q.l))), exc = res.filter(x => /^EXC/.test(x.x));
@@ -252,6 +252,10 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
         await T.press('Try something from your Bag'); pk = await T.btns(); want('the Bag picker lists what is carried', pk.indexOf('Magnet') >= 0 && pk.indexOf('Wrench') >= 0 && pk.indexOf('Never mind') >= 0, pk);
         await T.press('Wrench'); await T.readAll(); want('the grate, a wrong thing: its own answer', /That does not reach the card\./.test(await T.said(1)) && await p.evaluate(() => !S.grate), await T.said(1));
         r = await look('grate'); await T.press('Try something from your Bag'); await T.press('Magnet'); await T.readAll(); want('the magnet opens the grate', await p.evaluate(() => !!S.grate), await T.said(1));
+        { // [v128] choice A (Marc, 9 December): the drawer, the fuse box and the repair robot never name the item that helps, in any of their lines
+          const L = await p.evaluate(() => { const o = { drawer: S.drawer, fuse: S.fuse, bot: S.bot }; S.drawer = S.fuse = S.bot = false; const f = x => typeof x === 'function' ? x() : x;
+            const r = [f(DO.drawer.look), f(DO.drawer.open), DO.drawer.use(), f(DO.fusebox.look), f(DO.fusebox.open), DO.fusebox.use(), f(DO.robot.look), DO.robot.use(), f(DO.robot.talk), f(DO.robot.push)]; Object.assign(S, o); return r; });
+          want('the drawer, fuse box and robot lines never name the card, the fuse or the tool (v128, choice A)', L.every(x => !/needs a card|key card|new fuse|need a new one|needs a tool|wrench/i.test(String(x))), L); }
         for (const [th, wrong, right, fl, re] of [['robot', 'Magnet', 'Wrench', 'bot', /That does not fix the robot\./], ['drawer', 'Wrench', 'Key card', 'drawer', /That does not fit the slot\./], ['fusebox', 'Oil can', 'Fuse', 'fuse', /That does not fit\./],
           ['console', 'Wrench', 'Star chart', 'course', /It doesn't fit\./], ['junk', 'Magnet', 'Oil can', 'junk', /That does not help\./]]) {
           r = await look(th); want(`the ${th}: "Try something from your Bag", no item named`, r.b[0] === 'Try something from your Bag' && !r.b.some(x => /^Use /.test(x)), r);

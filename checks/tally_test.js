@@ -63,7 +63,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     want(`${name}: the visitors' book: the pilot's note found, the Voltara page too faint in the dark`, bk.f.pilot && !bk.f.voltara && bk.panel && /Too dim/.test(bk.txt) && !/Nomad/.test(bk.txt), JSON.stringify(bk.f));
     await p.evaluate(() => tjClose()); await sleep(200);
     await tap(p, 'book'); await btn(p, /Read the visitors' log/);
-    want(`${name}: the book's other button opens the visitors' book job (the Handbook's page first), never a dead panel`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && /Chapter 1/.test($('tjob').innerText)));
+    want(`${name}: the book's other button opens the visitors' book job itself (v128: no Handbook first), never a dead panel`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && /Read each month's page/.test($('toy').innerText)));
     await p.evaluate(() => tjClose()); await sleep(200);
     want(`${name}: closing the job brings the menu back`, await p.evaluate(() => $('toy').hidden && !widget && $('wbtn').offsetParent !== null));
     // to the Entry Hall through the sliding door
@@ -158,13 +158,15 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await goTo(p, 'galley'); await tap(p, 'tinShelf'); await btn(p, /Reach to the back/); await tap(p, 'wallPanel'); await btn(p, /Pull the corner/);
     want('station: the Galley: the cocoa and a half map', await p.evaluate(() => S.tally.found.cocoa && S.tally.found.panel && S.tally.pocket.indexOf('mapB') >= 0));
     await goTo(p, 'entry'); await goTo(p, 'fuel'); await tap(p, 'drumGap');
-    want('station: Mop behind the drums, battery flat', /MOP\. Its battery is flat/.test(await lastLine(p)) && await p.evaluate(() => !!S.tally.found.mop), await lastLine(p));
+    want('station: Mop behind the drums; his line does not name the battery (v128, choice A)', /MOP\./.test(await lastLine(p)) && !/battery/i.test(await lastLine(p)) && await p.evaluate(() => !!S.tally.found.mop), await lastLine(p));
     await goTo(p, 'engine'); await tap(p, 'speakingPipe'); await btn(p, /Put your ear/);
     want('station: the speaking pipe: a beep from under the Hangar', await p.evaluate(() => !!S.tally.found.pipe) && /under the Hangar floor/.test(await lastLine(p)), await lastLine(p));
     await goTo(p, 'power'); await tap(p, 'spareBox'); await btn(p, /Take the battery/); await tap(p, 'plan'); await sleep(300); await p.evaluate(() => { const e = document.getElementById('tjplan'); if (e) e.click(); }); await sleep(200);      /* [v125] the board's edge opens the close-up; its "Look behind the board" finds the plan */
     want('station: the Power Room: the battery and the plan', await p.evaluate(() => S.tally.pocket.indexOf('battery') >= 0 && !!S.tally.found.plan));
     await tap(p, 'lever'); await btn(p, /Pull the lever/); want('station: the power lever trips while the heater is stuck (v114; v125: its own button)', /clunks back down by itself/.test(await lastLine(p)), await lastLine(p));
-    await goTo(p, 'engine'); await goTo(p, 'fuel'); await tap(p, 'drumGap'); await btn(p, /Put in the battery/); await sleep(300);
+    await goTo(p, 'engine'); await goTo(p, 'fuel'); await tap(p, 'drumGap'); await btn(p, /Try something from your Bag/); await sleep(300); await btn(p, /Walking stick|First-aid kit|Cocoa tin/); await sleep(300);
+    want('station: a wrong thing does not wake Mop (v128)', await p.evaluate(() => !S.tally.robotAwake) && /Nothing happens/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'drumGap'); await btn(p, /Try something from your Bag/); await sleep(300); await btn(p, /Spare battery/); await sleep(300);
     want('station: Mop wakes', await p.evaluate(() => S.tally.robotAwake));
     await goTo(p, 'hangar'); await sleep(1500);
     want('station: Mop follows into the Hangar', await p.evaluate(() => S.tally.robotRoom === 'hangar'), await p.evaluate(() => S.tally.robotRoom));
@@ -178,7 +180,8 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await p.evaluate(() => tPowerBack()); await sleep(1500);
     want('station: power back: the Chief is free and waits in Food Storage; the sealed doors show open', await p.evaluate(() => S.tally.chief === 'free' && GMQRooms.THINGS.chief.room === 'food' && GMQRooms.roomEls.observatory.querySelector('.bg.lit').getAttribute('src').indexOf('/' + GMQRooms.ROOMS.observatory.open + '_') >= 0), await p.evaluate(() => S.tally.chief));
     await goTo(p, 'listening'); want('station: the Observatory door opens with the power', await p.evaluate(() => S.tally.room === 'listening'));
-    await goTo(p, 'living'); await tap(p, 'chiefLocker'); await btn(p, /Try something from your Bag/); await btn(p, /key card/i);      /* [v125.1] a clear secret: the child chooses */
+    await goTo(p, 'living'); await tap(p, 'chiefLocker'); await btn(p, /Try something from your Bag/); await btn(p, /Key card/);      /* [v128: the button is "Key card"; btn() drops the i flag] [v125.1] a clear secret: the child chooses */
+    want('station: the key card opens Nok\'s locker: her walking stick', await p.evaluate(() => !!S.tally.gave.locker && S.tally.pocket.indexOf('stick') >= 0), await p.evaluate(() => JSON.stringify([S.tally.pocket, (lines[lines.length - 1] || {}).text, [...document.querySelectorAll('#toy [data-tb]')].map(b => b.textContent)])));
     await tap(p, 'switch'); await btn(p, /lights off/); await sleep(1600);
     want('station: the Living Quarters dark again: the glow stars show', await p.evaluate(() => !S.tally.lit && getComputedStyle(GMQRooms.roomEls.living.querySelector('.onlyDark')).display !== 'none' && getComputedStyle(GMQRooms.roomEls.living.querySelector('.onlyDark')).opacity > 0.5));
     await shot(p, 'tally_station_glow_stars');

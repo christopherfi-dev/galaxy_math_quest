@@ -1,8 +1,8 @@
 // Version 120: the end of the road on Tally Station, played as a child, at iPad sideways, iPad upright and a phone.
-//   J13 the map in the beeps: Mission Control asks once the star count is done, and says where; the radio shows the old printout first, done together (v122)
+//   J13 the map in the beeps: Mission Control asks once the star count is done, and says where; the radio opens the job first; "Show me" does the old printout together and comes back (v128)
 //     (a finished example about a different signal); real taps on the grid: a wrong dot says it does not fit the rule; the last two right dots
 //     close the outline: Planet Nourish, with water; a card. Kept after a reload.
-//   The crew's game: the card table without the cards answers in the story; with the three cards, the scoreboard lights (J15); Handbook chapter 2
+//   The crew's game: the card table without the cards answers in the story; with the three cards, the scoreboard lights (J15), with no Handbook first (v128)
 //     first; the right answer, then the Chief's game: the battle opens with "A game of cards with Chief Nok" (the first game free); leaving it
 //     counts nothing; a rematch says it uses one practice battle.
 //   The launch: the console says what is still needed until the road is done; then the Chief hands over the Engine upgrade (U-EC, Level 2,
@@ -37,7 +37,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const spot = id => p.evaluate(id => { const R = GMQRooms.ROOMS[S.tally.room], sp = R.spots.find(s => s.id === id); tSpot(sp.id); return !!sp; }, id);
     const button = re => p.evaluate(src => { const re = new RegExp(src), bt = [...document.querySelectorAll('#toy button, #tjob button')].find(b => re.test(b.textContent)); if (bt) { bt.click(); return true; } return false; }, re.source);
     const minFont = () => p.evaluate(() => { let m = 99; document.querySelectorAll('#tjob svg text').forEach(t => { const r = t.getBoundingClientRect(); if (r.height > 0 && t.textContent.trim()) m = Math.min(m, r.height); }); return m; });
-    const gridTap = (x, y) => p.evaluate(([x, y]) => { const svg = $('tjob').querySelector('.tjwide svg'), g = svg.querySelector('[data-t="grid"]'), pt = svg.createSVGPoint(); { const r0 = svg.getBoundingClientRect(), Lb = $('tjob'); const px = r0.left + (50 + x * 44) / 520 * r0.width, py = r0.top + (470 - y * 44) / 520 * r0.height; if (px < 0 || px > innerWidth || py < 0 || py > innerHeight) { Lb.scrollLeft += px - innerWidth / 2; Lb.scrollTop += py - innerHeight / 2; } } pt.x = 50 + x * 44; pt.y = 470 - y * 44; const q = pt.matrixTransform(svg.getScreenCTM()); const el = document.elementFromPoint(q.x, q.y); (el && el.closest && el.closest('[data-t="grid"]') ? el : g).dispatchEvent(new MouseEvent('click', { clientX: q.x, clientY: q.y, bubbles: true })); return el === g; }, [x, y]);
+    const gridTap = (x, y) => p.evaluate(([x, y]) => { const svg = $('tjob').querySelector('.tjwide svg'), g = svg.querySelector('[data-t="grid"]'), pt = svg.createSVGPoint(); { const r0 = svg.getBoundingClientRect(), Lb = $('tjob'); const px = r0.left + (50 + x * 44) / 520 * r0.width, py = r0.top + (470 - y * 44) / 520 * r0.height; if (px < 0 || px > innerWidth || py < 0 || py > innerHeight) { Lb.scrollLeft += px - innerWidth / 2; Lb.scrollTop += py - innerHeight / 2; } } pt.x = 50 + x * 44; pt.y = 470 - y * 44; const q = pt.matrixTransform(svg.getScreenCTM()); const el = document.elementFromPoint(q.x, q.y); (el && el.closest && el.closest('[data-t="grid"]') ? el : g).dispatchEvent(new MouseEvent('click', { clientX: q.x, clientY: q.y, bubbles: true })); return el === g ? true : 'hit ' + (el ? el.tagName + '.' + (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) + '#' + el.id : 'nothing') + ' at ' + Math.round(q.x) + ',' + Math.round(q.y) + ' (window ' + innerWidth + 'x' + innerHeight + ', scrollY ' + scrollY + ')'; }, [x, y]);
     await readAll();
     // the road so far: every job but J13 and the launch
     await p.evaluate(() => { const t = TS(), J = TJ(); ['j2', 'j3', 'j4', 'j5', 'j7', 'j8', 'j9', 'j12'].forEach(k => J.done[k] = true); J.asked4 = J.asked56 = J.askedC = J.asked9 = J.asked12 = true; J.j6 = { tries: 0 }; tPowerBack(true); t.chief = 'free'; save(); tjJ6Win(); });
@@ -50,16 +50,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: the launch console says what is still needed, in the story, and what is open`, /Not ready\. Needed: a course/.test(c0) && /Open jobs: /.test(c0), c0);
     // J13
     await place('listening'); await spot('radio'); await sleep(200);
-    want(`${name}: the radio shows Ravi's old printout first, done together (v122)`, /an example, together/i.test(await panel()) && /First burst: steps across/.test(await panel()), (await panel()).slice(0, 200));
+    want(`${name}: [v128] the radio opens J13 first, with a quiet "Show me" (no example in front of it)`, !/an example, together/i.test(await panel()) && await p.evaluate(() => !!$('tjshowme') && $('tjshowme').classList.contains('quiet')), (await panel()).slice(0, 200));
+    await p.evaluate(() => $('tjshowme').click()); await sleep(250);
+    want(`${name}: "Show me": Ravi's old printout, done together`, /an example, together/i.test(await panel()) && /First burst: steps across/.test(await panel()), (await panel()).slice(0, 200));
     await shot('1_printout'); const pl = await togPlay(p); want(`${name}: the printout: the game's dot, one with help, two alone`, pl.length === 1 && pl[0].key === 'printout' && pl[0].steps.join(' ') === 'i we you you', JSON.stringify(pl));
     want(`${name}: then the star joins up`, /drew a star/.test(await panel()), (await panel()).slice(0, 200)); await button(/Now the radio/); await sleep(200);
+    want(`${name}: the example's last button goes back to the radio's job`, await p.evaluate(() => widget && widget.job === 'j13' && !!$('tjshowme')));
     want(`${name}: J13 fills the picture with the radio's grid and the new beeps`, await p.evaluate(() => !!$('tjob').querySelector('.tjwide svg [data-t="grid"]') && document.querySelectorAll('#tjob .tj13done, #tjob .tj13big').length >= 8 && document.querySelectorAll('#tjob .tj13big .tj13bs i').length >= 4));
     want(`${name}: J13's labels are at least 12 px`, (await minFont()) >= 12, await minFont());
     await shot('2_j13');
     const v = await p.evaluate(() => tjNums5()), n = v.dots.length, a = v.dots[n - 2], bdot = v.dots[n - 1];
     const wrong = [a[0] === 1 ? 2 : a[0] - 1, a[1]];
     const hitGrid = await gridTap(wrong[0], wrong[1]); await sleep(150);
-    want(`${name}: a real tap lands on the grid`, hitGrid);
+    want(`${name}: a real tap lands on the grid`, hitGrid === true, hitGrid);
     const wm = await p.evaluate(() => $('tjmsg').textContent);
     want(`${name}: a wrong dot shows at once, and does not fit the rule`, /That dot doesn't fit the rule/.test(wm) && (await p.evaluate(() => TJ().j13.got)) === 0, wm);
     await gridTap(a[0], a[1]); await sleep(150); await gridTap(bdot[0], bdot[1]); await sleep(250);
@@ -76,14 +79,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await spot('cardTable'); await button(/Put a card at each empty seat/); const t1 = await last();
     want(`${name}: with the three cards, the scoreboard lights, and J15 opens`, /scoreboard flickers and lights up/.test(t1) && await p.evaluate(() => TJ().asked15 && tOpenJobs().some(x => x.job === 'j15')), t1);
     await p.evaluate(() => { TJ().seen.ch2 = false; save(); }); await spot('cardTable'); await sleep(150);
-    want(`${name}: J15 shows Handbook chapter 2 first`, /Station Handbook/i.test(await panel()), (await panel()).slice(0, 120));
-    await togPlay(p); await button(/^Go on$/); await sleep(150); await readAll(); if (!/scoreboard/.test(await panel())) { await button(/Not now|No thanks|Close|Go on/); await sleep(150); }
+    want(`${name}: [v128] J15 opens first, even when the Handbook's chapter 2 was never read`, !/Station Handbook/i.test(await panel()) && await p.evaluate(() => !!$('tjshowme')), (await panel()).slice(0, 120));
     if (!/scoreboard/.test(await panel())) await p.evaluate(() => tjJ15Start());
     want(`${name}: J15 fills the picture: the scoreboard, a key`, /Card games won/.test(await panel()) || await p.evaluate(() => /Card games won/.test($('tjob').querySelector('svg').textContent)));
     want(`${name}: J15's labels are at least 12 px`, (await minFont()) >= 12, await minFont());
     await shot('4_j15');
     await p.evaluate(() => { const v = tjNums5(); $(v.more === 'Nok' ? 'tjteo' : 'tjnok').click(); $('tjn').value = String(v.by); $('tjok').click(); });
-    want(`${name}: the wrong name: "Ha! Count again."`, /Ha! Count again\./.test(await p.evaluate(() => $('tjmsg').textContent)));
+    want(`${name}: the wrong name: "Ha! ... won fewer games. Count again." (v128: says what the answer did)`, /Ha! \w+ won fewer games\. Count again\.|Me\? Ha! I won fewer games\. Count again\./.test(await p.evaluate(() => $('tjmsg').textContent)));
     await p.evaluate(() => { const v = tjNums5(); $(v.more === 'Nok' ? 'tjnok' : 'tjteo').click(); $('tjn').value = String(v.by); $('tjok').click(); }); await readAll();
     const j15 = await last();
     want(`${name}: the right answer: she laughs, and offers a game of cards`, /laughs out loud/.test(j15) && /A game of cards, Cadet\?/.test(j15), j15);

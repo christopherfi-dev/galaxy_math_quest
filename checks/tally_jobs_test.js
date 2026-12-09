@@ -1,7 +1,7 @@
 // Version 114: Operation Stardust, part 2: the Station Handbook (chapters 1 to 3), J2 the visitors' book, J3 the shuttle's log,
 // J4 the warmth chart with the stuck heater's dial, and the power coming back. Played as a child would, at three sizes:
 //   NUMBERS: the game's tNums for seeds 1 to 2,000 give the same check number as checks/tally_jobs_check.py
-//   THE HANDBOOK: on the welcome crate; in the Bag; its worked page opens before J2 (chapters 1 and 2) and J4 (chapter 3), for every child;
+//   THE HANDBOOK: on the welcome crate; in the Bag; [v128] opened by the child (no job puts it first: help after a miss, checks/tally_help_test.js);
 //     the check is a choice ("Not now" goes on to the job); chapter 1's check: a wrong answer explains and asks a new one, three right
 //     in a row passes; a pass gives a quarter credit and a stamp (and no card); chapter 2 runs the skills bank's picto_multi in
 //     Tally Station's own words
@@ -57,9 +57,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => /Take the Handbook/.test(b.textContent)); if (b) b.click(); }); await sleep(200);
     want(`${name}: the Handbook is taken from the welcome crate, into the Bag`, await p.evaluate(() => tHas('handbook') && !![...document.querySelectorAll('#bag [data-tp]')].find(b => b.dataset.tp === 'handbook')));
     want(`${name}: and it is gone from the crate's lid`, await p.evaluate(() => !TALLY.api.roomEls.docking.querySelector('.t-tface').innerHTML.includes('#1f3a6e')));
-    // J2: the worked pages first
+    // [v128] help after a miss: J2 opens first, with "Show me"; the Handbook is in the Bag, to open any time
     await p.evaluate(() => tjJ2Start()); await sleep(300);
-    want(`${name}: before J2, the Handbook's chapter 1 worked page fills the picture`, /Chapter 1\. Tally marks/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2 && a.height >= b.height - 2; }));
+    want(`${name}: J2 opens first: no example in front of it, and a quiet "Show me"`, /Read each month's page/.test(await desk()) && !/an example, together/.test(await desk()) && await p.evaluate(() => !!$('tjshowme') && $('tjshowme').classList.contains('quiet') && $('tjshowme').textContent === 'Show me'), await desk());
+    await click('tjleave'); await p.evaluate(() => tjHandbook(1, null)); await sleep(300);
+    want(`${name}: the Handbook's chapter 1 (from the Bag) fills the picture`, /Chapter 1\. Tally marks/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2 && a.height >= b.height - 2; }));
     want(`${name}: the room's name and its last words hide while a job fills the picture`, await p.evaluate(() => getComputedStyle($('place')).visibility === 'hidden' && getComputedStyle(document.querySelector('.log')).visibility === 'hidden'));
     await shot('1_hb1');
     want(`${name}: the worked page opens without reading itself aloud`, await p.evaluate(() => window.__spoke === 0), await p.evaluate(() => window.__spoke));
@@ -73,9 +75,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const q4b = await p.evaluate(() => S.q4 || 0);
     want(`${name}: chapter 1 passed: a quarter credit and a stamp, and no card`, q4b === q4a + 1 && await p.evaluate(() => !!TJ().stamps.ch1) && await p.evaluate(() => S.cards.length) === cards0, `${q4a} -> ${q4b}`);
     await sleep(300);
-    want(`${name}: then chapter 2's worked page`, /Chapter 2\. Picture graphs with a key/.test(await p.evaluate(() => ($('tjob') || {}).innerText || '')));
+    await p.evaluate(() => tjHandbook(2, tjJ2Start)); await sleep(300); want(`${name}: chapter 2, from the Bag`, /Chapter 2\. Picture graphs with a key/.test(await p.evaluate(() => ($('tjob') || {}).innerText || '')));
     await click('tjgo'); await click('tjno');
-    want(`${name}: "Not now" goes straight on to the visitors' book`, /Read each month's page/.test(await desk()));
+    want(`${name}: "Not now" goes on to the visitors' book`, /Read each month's page/.test(await desk()));
     await shot('3_j2_tally');
     // a wrong tally, leaving, coming back, a reload
     await p.evaluate(() => { [...$('tjob').querySelectorAll('[data-t="ta0"]')][0].click(); }); await sleep(150);
@@ -100,8 +102,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // J3, the shuttle's log
     const cardsJ3 = await p.evaluate(() => S.cards.length);
     await p.evaluate(() => { TS().room = 'hangar'; tjJ3Start(); }); await sleep(200);
-    want(`${name}: J3: the bike's chart first, as the finished example`, /The crew's bike chart/.test(await desk())); await shot('6_bike');
-    await click('tjgo'); await shot('7_j3');
+    want(`${name}: J3 opens first (the bike's chart comes after a miss, or on "Show me")`, !/The crew's bike chart/.test(await desk()) && await has('tjshowme'), await desk()); await shot('7_j3');
     for (let i = 0; i < v.fuel.length; i++) { if (i === v.pull) continue; await click('tjd' + i); const m = await msg(), k = v.kinds[i];
       want(`${name}: J3: a wrong day (${k}) says what kind of day it was`, k === 'drift' ? /no fuel at all/.test(m) : k === 'long' ? /long, good run/.test(m) : k === 'grav' ? /planet's pull helped/.test(m) : /ordinary day/.test(m), m); }
     await click('tjd' + v.pull);
@@ -110,9 +111,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // J4: the example, chapter 3, the thermometers, the chart. [v125] The Power Room, the report and Mission Control's diagnosis (A5, A6) come first: played in story_sample_test.js; here the report is given
     await p.evaluate(() => { TJ().diag = 1; save(); });
     await p.evaluate(() => { TS().room = 'control'; tjChart(); }); await sleep(200);
-    want(`${name}: J4: the station's own chart (reports sent) first`, /reports sent to Mission Control/.test(await desk())); await shot('8_reports');
-    await click('tjgo'); want(`${name}: then the Handbook's chapter 3 worked page`, /Chapter 3\. Bar graphs with a scale/.test(await p.evaluate(() => $('tjob').innerText)));
-    await click('tjgo'); await click('tjno'); await shot('9_chart');
+    want(`${name}: J4: the wall chart opens first (no example in front of it)`, /Tap the chart to set each bar/.test(await desk()) && !/reports sent to Mission Control/.test(await desk()) && await has('tjshowme'), await desk()); await shot('9_chart');
     const W = await p.evaluate(() => [0, 1, 2, 3, 4].map(i => tjWarmOf(i)));
     await click('tjdone'); want(`${name}: an empty chart: 5 bars off`, /But 5 of the bars don't match your notes/.test(await msg()), await msg());
     await click('tjdone'); await click('tjdone'); await sleep(2600);
@@ -151,8 +150,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: once the power is back, Mission Control asks for the power board and the dish`, /power board: the Stardust's launch needs power to spare.*the dish is awake again/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))) && await p.evaluate(() => TJ().asked56));
     const P = await p.evaluate(() => tjNums2()), order = P.power.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     await p.evaluate(() => { TS().room = 'power'; tSpot('board'); }); await sleep(250);
-    want(`${name}: J5: the Handbook's chapter 4 worked page comes first (water, not power)`, /Chapter 4\. How many more, in two steps/.test(await p.evaluate(() => $('tjob').innerText)) && /Water used in each room/.test(await p.evaluate(() => $('tjob').innerText)));
-    await click('tjgo'); await click('tjno'); if (name === 'ipad') await shot('13_j5');
+    want(`${name}: J5 opens first (its example comes after a miss, or on "Show me")`, !/Chapter 4\./.test(await p.evaluate(() => ($('tjob') || {}).innerText + ' ' + $('toy').innerText)) && await has('tjshowme'), await desk());
+    if (name === 'ipad') await shot('13_j5');
     want(`${name}: J5: the board fills the picture; the words give the need and no total`, /needs \d+ units of power to spare.*Which two rooms use the most/.test(await desk()) && !/used now|in all|total/i.test(await desk()) && await p.evaluate(() => { const a = $('tjob').getBoundingClientRect(), b = $('tallyview').getBoundingClientRect(); return a.width >= b.width - 2; }));
     const tapBar = async (i, val) => { const pt = await p.evaluate(([i, val]) => { const svg = $('tjob').querySelector('svg'), m = svg.getScreenCTM(), q = svg.createSVGPoint(); q.x = 60 + i * 96 + 48; q.y = 342 - 312 * val / 100; const r = q.matrixTransform(m); return [r.x, r.y]; }, [i, val]); await p.mouse.click(pt[0], pt[1]); await sleep(150); };
     await tapBar(order[0], 10);
@@ -168,14 +167,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: J5: the two biggest rooms down to the safe line: the board holds, and asks how much was freed`, /How many units of power did you free up/.test(await desk()));
     const freed = P.power[order[0]] + P.power[order[1]] - 60;
     await p.evaluate(() => { $('tjn').value = String(tjNums2().need === 0 ? 1 : 999); $('tjok').click(); }); await sleep(150);
-    want(`${name}: J5: a wrong number says how to find it, in two steps, and gives no number`, /how much it came down.*Then add the two/.test(await msg()) && !/\d/.test(await msg()), await msg());
+    want(`${name}: J5: a wrong number says how to find it, in two steps, and gives no number but the child's own (v128: says what the answer did)`, /how much it came down.*Then add the two/.test(await msg()) && !/\d/.test((await msg()).replace(/\b999\b/g, '')), await msg());
     await p.evaluate(f => { $('tjn').value = String(f); $('tjok').click(); }, freed); await sleep(300);
     want(`${name}: J5: right: Mission Control has the power for the launch; no card (a small job)`, await p.evaluate(() => TJ().done.j5) && new RegExp(freed + ' units to spare').test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
     await readAll();
     // J6, the star count
     const D = P; await p.evaluate(() => { TS().room = 'listening'; tSpot('dish'); }); await sleep(250);
-    want(`${name}: J6: the Handbook's chapter 2 worked page comes first`, /Chapter 2\. Picture graphs with a key/.test(await p.evaluate(() => $('tjob').innerText)));
-    await click('tjgo'); await click('tjno');
+    want(`${name}: J6 opens first (its example comes after a miss, or on "Show me")`, !/Chapter 2\./.test(await p.evaluate(() => ($('tjob') || {}).innerText + ' ' + $('toy').innerText)) && await has('tjshowme'), await desk());
+
     want(`${name}: J6: the dish fills the picture; the words say how to tally`, /Each time it beeps, one lamp lights/.test(await desk()) && await p.evaluate(() => !!$('tj6lamps')));
     want(`${name}: J6: each signal has a shape and a place, not only a colour (lamps, rows, words)`, await p.evaluate(() => { const L = $('tj6lamps').innerHTML; return /<rect/.test(L) && /<path/.test(L) && /<circle/.test(L) && $('tjob').querySelectorAll('.tj6n svg').length === 4; }) && /red circle, the blue square, the green triangle or the yellow star/.test(await desk()));
     await click('tjslow'); want(`${name}: J6: the child can choose slower before it plays`, await p.evaluate(() => TJ().j6.slow) && /one every 3 seconds/.test(await desk())); await click('tjslow');
@@ -213,8 +212,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: the Chief, once free, asks for the sorting and the food charts`, /sealed stores came out of their lockers in a heap.*food charts/.test(await p.evaluate(() => lines[lines.length - 1].text)) && await p.evaluate(() => TJ().askedC));
     await readAll();
     await p.evaluate(() => tSpot('stores')); await sleep(200);
-    want(`${name}: J7: the Chief's clipboard first: her medicine shelf, sorted two ways (not food)`, /The Chief's clipboard/.test(await p.evaluate(() => $('tjob').innerText)) && /sorted the Sick Bay's shelf/.test(await desk()));
-    await click('tjgo');
+    want(`${name}: J7 opens first (its example comes after a miss, or on "Show me")`, !/The Chief's clipboard/.test(await p.evaluate(() => ($('tjob') || {}).innerText + ' ' + $('toy').innerText)) && await has('tjshowme'), await desk());
+
     want(`${name}: J7: the heap and four group bins fill the picture`, await p.evaluate(() => $('tjob').querySelectorAll('.tj7bin').length === 4 && $('tjob').querySelectorAll('.tj7heap .tj7p').length === 8));
     await p.evaluate(() => document.querySelector('[data-t="b0"]').click()); await sleep(100);
     want(`${name}: J7: a bin tapped with no pack chosen says what to do`, /Tap a pack on the heap first/.test(await msg()));
@@ -236,8 +235,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await readAll();
     // J8
     await p.evaluate(() => { TS().room = 'galley'; tSpot('foodChart'); }); await sleep(200);
-    want(`${name}: J8: the Galley's drinks chart first, done together (it starts with tea)`, /Tea: 10 in the first month, then 9/.test(await desk()));
-    await click('tjgo'); if (name === 'upright') await shot('16_j8');
+    want(`${name}: J8 opens first (its example comes after a miss, or on "Show me")`, !/Tea: 10 in the first month/.test(await p.evaluate(() => ($('tjob') || {}).innerText + ' ' + $('toy').innerText)) && await has('tjshowme'), await desk());
+    if (name === 'upright') await shot('16_j8');
     const E = await p.evaluate(() => { const v = tjWarm(); return { fell: v.fell, by: v.by }; }), kinds = await p.evaluate(() => [...new Set([...TJ8A, ...TJ8B])]);
     await click('tjk' + kinds.indexOf('Fruits')); await p.evaluate(() => { $('tjn').value = '100'; $('tjok').click(); }); await sleep(100);
     const minText = () => p.evaluate(() => Math.min(...[...$('tjob').querySelectorAll('svg text')].map(t => t.getBoundingClientRect().height).filter(h => h > 0)));
@@ -272,8 +271,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: once the stores are sorted, the Chief asks for the packing and Mission Control for the tanks`, await p.evaluate(() => TJ().asked9 && TJ().asked12));
     const setIn = (id, val) => p.evaluate(([id, val]) => { const x = $(id); x.value = String(val); x.dispatchEvent(new Event('input')); }, [id, val]);
     await p.evaluate(() => { TS().room = 'food'; tSpot('crate2'); }); await sleep(200);
-    want(`${name}: J9: the Chief's battery plan first (people × months, not food)`, /torch batteries/.test(await p.evaluate(() => $('tjob').innerText)) && /4 times 2 is 8/.test(await desk()));
-    await click('tjgo');
+    want(`${name}: J9 opens first (its example comes after a miss, or on "Show me")`, !/torch batteries/.test(await p.evaluate(() => ($('tjob') || {}).innerText + ' ' + $('toy').innerText)) && await has('tjshowme'), await desk());
+
     const V9 = await p.evaluate(() => { const v = tjNums3(); return { packs: v.packs, months: v.months, need: v.need, cap: v.cap, grp: v.packs.map(i => TFOOD[i][1]), fresh: v.packs.map(i => TFOOD[i][2]) }; });
     want(`${name}: J9: the health list (per person, per month; 5 people; 3 months a crate, said plainly [v118.1]) and the crate's size fill the picture, and no crate total is worked out for the child`, /Each person needs this much food every month/.test(await p.evaluate(() => $('tjob').innerText)) && /5 people are flying home/.test(await p.evaluate(() => $('tjob').innerText)) && /feed all 5 people for 3 months/.test(await p.evaluate(() => $('tjob').innerText)) && new RegExp(`holds ${V9.cap} cartons`).test(await p.evaluate(() => $('tjob').innerText)) && !/needs \d+ cartons of/.test(await p.evaluate(() => $('tjob').innerText)));
     await click('tjdone'); want(`${name}: J9: an empty crate cannot be finished`, /is still empty/.test(await msg()));
@@ -313,10 +312,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await readAll();
     // J12
     await p.evaluate(() => { TS().room = 'hangar'; tSpot('tanks'); }); await sleep(150);
-    want(`${name}: J12: the gauges send the child to the glass test tank first`, /glass test tank in the Fuel Store/.test(await p.evaluate(() => lines[lines.length - 1].text)));
+    want(`${name}: J12: the gauges open first (the glass test tank comes after a miss, or on "Show me")`, /fuel gauges/i.test(await desk()) && await has('tjshowme'), await desk()); await click('tjleave');
     await p.evaluate(() => { TS().room = 'fuel'; tSpot('pump'); }); await sleep(200);
-    want(`${name}: J12: the glass test tank, done together: 5 parts of 2 litres`, /each part is 2 litres/.test(await desk()));
-    await click('tjgo');
+    want(`${name}: J12 (the pump) opens first (its example comes after a miss, or on "Show me")`, !/each part is 2 litres/.test(await p.evaluate(() => ($('tjob') || {}).innerText + ' ' + $('toy').innerText)) && await has('tjshowme'), await desk());
+
     const T = await p.evaluate(() => tjWarm().tanks.map(t => t.need));
     want(`${name}: J12: the pump fills the picture; the dials ask "litres?"`, /FUEL PUMP/.test(await p.evaluate(() => $('tjob').innerText)) && await p.evaluate(() => !!$('tjp0')));
     await click('tjleave'); await p.evaluate(() => { TS().room = 'hangar'; tSpot('tanks'); }); await sleep(200); if (name === 'upright') await shot('18_gauges');
@@ -334,8 +333,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // ---- version 118: the Greenhouse jobs, asked when the food is packed
     want(`${name}: once the food is packed, the Chief asks for the grow-light and the seedlings`, await p.evaluate(() => TJ().asked1011));
     const tapSvg = sel => p.evaluate(sel => document.querySelector('#tjob ' + sel).dispatchEvent(new MouseEvent('click', { bubbles: true })), sel);
-    await p.evaluate(() => { TS().room = 'greenhouse'; tSpot('bed1'); }); await sleep(200);
-    want(`${name}: J10: the Handbook's chapter 5 first: the oven's heat, a line graph, read aloud only on a tap`, /Chapter 5\. Reading a line graph/.test(await p.evaluate(() => $('tjob').innerText)) && /At 8 o'clock the line is at 20 degrees/.test(await desk()));
+    await p.evaluate(() => { TS().room = 'greenhouse'; tjHandbook(5, () => tSpot('bed1')); }); await sleep(200);
+    want(`${name}: J10: the Handbook's chapter 5 (from the Bag): the oven's heat, a line graph, read aloud only on a tap`, /Chapter 5\. Reading a line graph/.test(await p.evaluate(() => $('tjob').innerText)) && /At 8 o'clock the line is at 20 degrees/.test(await desk()));
     await click('tjgo'); await click('tjyes'); const ch5 = await p.evaluate(() => $('tjob').innerText);
     await p.evaluate(() => { $('tjn').value = '99'; $('tjok').click(); }); await sleep(150);
     want(`${name}: chapter 5's check: a wrong answer shows where the line is flat at the top, then a new graph`, /The line is flat at the top from \d+ o'clock to \d+ o'clock\. From \d+ to \d+ is \d+ hours?\. Here is a new one\./.test(await desk()), await desk());
@@ -352,8 +351,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await readAll();
     // J11
     await p.evaluate(() => { TS().room = 'greenhouse'; tSpot('bed2'); }); await sleep(200);
-    want(`${name}: J11: last season's bean pods first, done together`, /that pod was 5 centimetres long/.test(await desk()));
-    await click('tjgo'); if (name === 'ipad') await shot('19_j11');
+    want(`${name}: J11 opens first (its example comes after a miss, or on "Show me")`, !/that pod was 5 centimetres long/.test(await p.evaluate(() => ($('tjob') || {}).innerText + ' ' + $('toy').innerText)) && await has('tjshowme'), await desk());
+    if (name === 'ipad') await shot('19_j11');
     want(`${name}: J11: the seedling, its ruler and the line plot fill the picture; every label at least 12 px`, await p.evaluate(() => !!$('tjob').querySelector('[data-t="v0"]')) && await minText() >= 12, await minText());
     for (let k = 0; k < 8; k++) { await tapSvg(`[data-t="s${k}"]`); await sleep(80); const val = k === 2 ? V10.h[k] + 0.5 > 10 ? V10.h[k] - 0.5 : V10.h[k] + 0.5 : V10.h[k]; await tapSvg(`[data-t="v${(val - 4) * 2}"]`); await sleep(80); }
     await click('tjdone'); want(`${name}: J11: one X half a centimetre off: "1 of the 8 X's is not at its seedling's height"`, /1 of the 8 X's is not at its seedling's height/.test(await msg()), await msg());
@@ -374,7 +373,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: in the whole play-through, the game spoke only when the child tapped Read to me`, await p.evaluate(() => window.__spoke <= window.__readTaps), await p.evaluate(() => window.__spoke + ' spoken, ' + window.__readTaps + ' taps'));
     // [v122] each example met on the road asked the child: the game's step first, then one with help, then the child alone
     console.log(`${name}: examples done together: ${TOG.map(x => x.key + ' [' + x.steps.join(' ') + ']').join(', ')}`);
-    want(`${name}: the examples on the road were done together (at least 10 met)`, new Set(TOG.map(x => x.key)).size >= 10, TOG.map(x => x.key).join());
+    want(`${name}: [v128] on the road, no example came before its job: the only ones met are the Handbook chapters the child opened from the Bag`, TOG.every(x => ['ch1', 'ch2', 'ch5'].indexOf(x.key) >= 0), TOG.map(x => x.key).join());      // all 13 after a miss and on "Show me": checks/tally_help_test.js
     want(`${name}: each example: I do, then we do, then you do`, TOG.every(x => x.steps[0] === 'i' && x.steps.indexOf('we') > 0 && x.steps[x.steps.length - 1] === 'you' && x.steps.indexOf('you') > x.steps.indexOf('we')), JSON.stringify(TOG));
     if (name === 'ipad') {      // [v122.1, the main thread] "we do" never shows the answer: no number written in the picture equals it, and on the grid no glow sits on the answer's dot
       const EXS = { ch1: 'tjHandbook(1, null)', ch2: 'tjHandbook(2, null)', ch3: 'tjHandbook(3, null)', ch4: 'tjHandbook(4, null)', ch5: 'tjHandbook(5, null)', bike: 'tjBike(null)', reports: 'tjReports(null)', meds: 'tjMeds(null)', drinks: 'tjDrinks(null)', batt: 'tjBatteries(null)', glass: 'tjGlass(null)', pods: 'tjPods(null)', printout: 'tjPrintout(null)' };

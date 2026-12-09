@@ -1,0 +1,198 @@
+# Handoff: the main thread (conductor), 10 December 2026
+
+**For:** the next main thread.
+**From:** the main thread of 3 to 9 December (session `session_0175gYCWiETTR8dvt8EJ3WSL`, branch `claude/charming-darwin-bm6rjs`).
+**Why a new thread:** Marc, 10 December: "you've done very well, but you have compacted several times and you're very super long using up tokens."
+**This file replaces** `HANDOFF_Main_Thread_2026-12-03.md`. Open that one only to look up an old detail. Its §4 holds the older open questions, and its §5 the older threads.
+
+---
+
+## 0. The line that starts you
+
+> You are the new main thread (conductor) for Galaxy Math Quest. Read CLAUDE.md, then HANDOFF_Main_Thread_2026-12-10.md, and do what it says, in order.
+
+## 1. Your job, in short
+
+- **Marc decides. The builder threads build. You conduct.**
+  - Brief the builders, review what they send, and carry decisions both ways.
+  - Merge tested work into the one game file, `prototypes/kis_station_sketch.html`.
+  - Copy it to the preview (`docs/next/index.html`). The class link (`docs/index.html`) moves only on Marc's word for that version.
+- **Don't wait** (Marc, 9 December: "We never stopped... you can run multiple builders at a time... I'm waiting on you to tell me to make that decision").
+  - When work is ready, start a builder at once. Builders run side by side.
+  - When a decision is needed, ask Marc at once: short, with your pick.
+- **Keep answers to Marc short** (Marc, 9 December). Explain every name plainly (he asked "What is Ilvo?").
+- **When Marc says "You have to do. What's best."** decide, mark it "[Proposal made decision]" in `INFO_FROM_MARC.md`, and tell him in one line.
+- **Review means:**
+  - merge it and run its checks plus the wider set;
+  - look at it as pictures at 1180×745, 820×1180 and a phone;
+  - play it as a child: wrong answers, leaving, reloading;
+  - read every line marked DRAFT.
+- **Keep your own context small.** Search big files; don't read them whole. Run long tests in the background. This thread grew long by reading whole files and builder reports.
+
+## 2. Where things stand (10 December, early)
+
+| What | Version | Notes |
+|---|---|---|
+| **Class link** (`docs/index.html`) | **124.21**, with the `gmq-api` meta | Since 8 December (966ee2c). Line 3 is the meta holding his server's address: never print it, never copy it into a note or a zip. |
+| **Try-out link** (`docs/try.html`) | **124.21**, no meta | Moves with the class link: `grep -v '^<meta name="gmq-api"' docs/index.html > docs/try.html`, then `checks/try_link_test.js`. |
+| **Preview** (`docs/next/index.html`) | **126.3** | Painted Chronosia with the mended arch and classmates; the iPad remembers the class code and name. Pages branch `claude/trusting-edison-vl78nc` at 2d63993. |
+| **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Updated by Marc on 7 December from his Mac (`S=gmq`). |
+| **Work branch** (`claude/charming-darwin-bm6rjs`) | **128** (126.3 plus 128) | Everything above, plus the Chronosians pictures, prompts, the Gemini lead doc and the website steps. |
+
+**Publish the preview:** copy the game file to `docs/next/index.html`, commit, then `git push origin claude/charming-darwin-bm6rjs:claude/trusting-edison-vl78nc`. It's a fast-forward; merge `origin/claude/trusting-edison-vl78nc` first if another thread pushed there. Check live with curl until the page shows the new "Sketch version".
+
+## 3. In flight now (do these first, in order)
+
+### 3.1 Tell the builders your session id
+The three builders below send their reports to the old main thread (`session_0175gYCWiETTR8dvt8EJ3WSL`). Send each one a short message right away: "The main thread is now session `<yours>`. Send your reports here." Use `send_message` with their session ids (§5).
+
+### 3.2 Marc's three fixed pictures (P1b, P2b, P5b)
+- **What they are:** Gemini redraws of three Chronosians cast sheets, with only the clothes (or the baby) changed:
+  - **P1b:** the Keeper in a bottle-green coat with brass buttons, a brass-rimmed cap and a gold scarf.
+  - **P2b:** Sara in a deep-red robe; Tim in dark-blue overalls.
+  - **P5b:** the family's newborn drawn as a tiny Chronosian, not a human baby.
+- **Why:** in the first runs the Keeper, Sara and the family's slow parent all wore the same brown coat and teal scarf, so they looked like one person.
+- **The prompts:** `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md` (one document, jobs 1 to 3; Marc pastes it into a fresh Gemini chat for each job and types "You are number N"). Job 2's clothes were locked on 10 December after Gemini asked questions: a closed knee-length robe; bib overalls in shorts over a grey tee; three pockets; the same neckerchief shapes.
+- **State:**
+  - Marc showed P1b in chat, and it looked right: green coat, brass buttons, cap, gold scarf, nest and keys, the Watcher's row unchanged.
+  - P2b is being made (the first try mixed up the attached picture).
+  - P5b: not seen yet.
+  - Marc will send all three in one zip.
+- **When the zip comes:**
+  1. Unzip into a new empty folder in the scratchpad (untrusted files).
+  2. Check by code against `proposals/pictures_chronosians_2026-12-09/P1.webp`, `P2.webp` and `P5.webp`:
+     - even magenta background;
+     - the same number of figures in the same places;
+     - none touching an edge;
+     - a difference image that shows only the asked changes.
+  3. Look at each at a size you can read.
+  4. Save as `P1b.webp`, `P2b.webp` and `P5b.webp` (quality 92) in `proposals/pictures_chronosians_2026-12-09/`, and add a line each to its README (his file name → P code).
+  5. Commit and push the work branch.
+  6. Send them to the painted Chronosia builder. Its cutter (`checks/chronosians_cut.py`, `EXTRA = {'P1': 'P1b', ...}`) uses a b-sheet when one is there. Ask it to re-run `python3 -I checks/chronosians_cut.py P1 P2 P5` and look at the contact sheet.
+- **If Marc needs the attach pictures again:** make JPEGs from the webp files above (P1, P2, P5). Name them so they can't be confused (for example `P2_Sara_and_Tim.jpeg`); on 9 December he attached the family test sheet by mistake.
+
+### 3.3 Version 127: Tamber, part 1 (Tamber builder)
+- **What:** Tamber is a moon in Galaxy Metrica, for Grade 4 or strong Grade 3. Part 1 covers arriving, the cave, and the escape with four puzzles: the water feed (TC03), the bridge (TC06), the shutter (TC07) and the lift (TC09). "Go to Tamber" is in the Teacher menu.
+- **Brief:** `HANDOFF_Tamber_Build_2026-12-09.md`.
+- **Report:** `design/tamber/GMQ_Tamber_Build_127_2026-12-09.md`.
+- **Head:** 3470957.
+  - tamber_test 122/122, tamber_number_check 60, tamber_visible_check 1059.
+  - "Teacher shortcut" removed from the first story box.
+  - **"127 ready" has not come yet:** the shared-engine tests were still running.
+- **When it comes:** review it (§1), merge it, run everything, then put it on the preview.
+- **Then bring Marc:**
+  - [Proposal] the shutter can be solved by guessing. Ask "How many beats will this way take?" before it runs. Pick: yes.
+  - The lift's stones are small on a phone (iPads are fine).
+  - Not drawn yet: the water flowing, the four-fingered print.
+
+### 3.4 Version 128: item buttons A and Tally's examples after a miss (Stardust builder)
+- **Marc, 9 December: "A. And yes."**
+  - **Become "Try something from your Bag":** the buttons that name the thing a secret needs. On the KIS station: the drawer, the fuse box and the repair robot. On Tally Station: Mop's battery and the empty plant bed.
+  - **Stay as they are:** Ravi's recorder, the cards at the seats, the two notes, the first-aid kit and the gifts.
+  - **All 13 Tally examples come after a miss:**
+    - the first try is the child's own;
+    - after a miss, say what the answer did;
+    - after a second miss, or "Show me", the example is done together, on smaller numbers.
+- **"128 ready" came (10 December, early):** head 6c8d4cf. Build note: `proposals/GMQ_Stardust_Build_128_v1_2026-12-09.md`. Pictures: `proposals/pictures_stardust_128_2026-12-09/`.
+- **Merged into the work branch** (f40755c; the notes conflict kept both sides). The game says "Sketch version 128".
+- **Full test run started** by the old main thread: logs in its scratchpad `run128/` (not visible to you). If no result is recorded in `checks/RUN_ALL.md`, run it again: every `checks/*_test.js` in three lanes, the Python checks, then `class_update_test.js` from `docs/index.html` and from `docs/next/index.html`.
+- **Pictures and DRAFT lines looked at:** fine.
+- **Sent back as 128.1:** J3 (the shuttle's log) asks "On which day did something start pulling the shuttle?", but a wrong day's line says "a planet's pull helped it along", so the question reads two ways. Reword it, and add a check that no wrong day's line says "pull".
+- **After 128.1:** merge it, run the Tally set, put it on the preview, then tell Marc. Bring him the build note's four [Proposal]s, in one short list:
+  1. The offer after the second miss is a button, not a screen that opens by itself.
+  2. The job's numbers stay after the example.
+  3. J4 keeps Mission Control's walk-through after 3 misses, as well as the new offer after 2.
+  4. J9's "back to packing" counts as a miss.
+- **Known, not fixed:** on a phone, J3's charts are small, and the number pad can cover "Step back" (it can be moved).
+
+### 3.5 Version 129: Chronosia's people (painted Chronosia builder)
+- **What:** Marc's Chronosians, quick folk and slow folk with weighted tails, replace the old stand-in people (kq1 to kq4).
+- **Brief:** `HANDOFF_Chronosians_Build_2026-12-09.md`.
+- **Steps done:**
+  - d83a0fe: the cut-outs;
+  - 050d3e4: turning, talking, swaying, the runners running home, the children running out once;
+  - 5f54453: Tick Lane is L1/L2, and the sundial's shadow is stuck until the great clock runs;
+  - 91ca8ee: the people's lines, rewritten as DRAFT;
+  - c69ca64: pictures at three sizes.
+- **Watch:** 5f54453 changed the shared typed-look code: a thing named in full on this screen wins, and small words are ignored on both sides. **Run the whole suite, not only Chronosia's.**
+- **Bring Marc [Proposal]:** sizes. A quick grown-up is about two-thirds as tall as a slow one (the `PEOPLE` table in the rooms piece). The runners go from 100 to 165 cm, and the cadet is 130 cm.
+- Read every DRAFT line in its words.
+
+### 3.6 Merging three versions into one file
+127, 128 and 129 all change `prototypes/kis_station_sketch.html`.
+- Merge whichever is ready first, then tell the other two builders to merge the work branch before their next change.
+- Keep one "Sketch version" label: the newest version merged.
+- Write one line per version in `HANDOFF_2026-11-20.md` §1, and an entry in `checks/RUN_ALL.md`.
+- The notes conflict on almost every merge. Keep both sides, in time order.
+
+### 3.7 Waiting on Marc, no work needed now
+- **Stay logged in for 30 days:**
+  - Marc runs `docs/teacher/stay-logged-in.html` on his server (it sets `session_hours` to 720).
+  - When he says it's done, ask whether the children stayed logged in the next day.
+  - Checks: `checks/server_session_hours_check.js` and `checks/login_remember_test.js`.
+- **126.3 and later reach the class only on Marc's word.**
+  - 126.3's remembered class code and name needs no server change.
+  - Before the class link moves, check whether 127 to 129 need anything on his server. None was planned to.
+- **Marc's tools website:** `docs/teacher/Update_A_Page_On_Your_Website.md` (steps to replace one HTML page from his MacBook through `gmq`). Tested in bash with a pretend server; his Mac's shell (zsh) was not tried. If he reports a problem, start there.
+- **Marc plays 125 and 125.1** (the warmth job told as a story). His words decide how the other jobs are rewritten. How to reach it: `INFO_FROM_MARC.md`, 8 December, late.
+
+## 4. Questions waiting on Marc (bring at most two or three at a time, each with a pick)
+
+**Next, as each version is reviewed:**
+1. Chronosians' heights (129): a quick grown-up is about two-thirds of a slow one. Pick: yes.
+2. Tamber's shutter (127): ask "How many beats will this way take?" before it runs. Pick: yes.
+3. Server 0.4.5 in the next server update: the Desk's log-in fix. Pick: yes.
+
+**Then:**
+- **The 17 finished examples elsewhere** (KIS Station, Voltara, Chronosia, Xylophora, Brindaro, the planet judging) become done-together help after a miss, like Tally. Pick: yes, next. The list: `proposals/GMQ_Stardust_Build_122_v1_2026-12-02.md` §4.
+- **Painted Chronosia, decisions 10 and 14** (`design/chronosia/GMQ_Chronosia_Painted_Step1_2026-12-08.md`, lines 168 to 175): the tin box's drift, and story things neither painted nor drawn. Decision 3 (the ford) was decided on 8 December.
+- **The storytelling report, 7d.1 and 7d.2** (`proposals/GMQ_Storytelling_Audit_v1_2026-12-08.md`): the maths words, and who writes.
+- **Still teaching typing:** "Type: launch." (the KIS station's last line) and Xylophora's "Type: build home.". Left until Marc has played 125.
+- **Nok's "Give her the first-aid kit"** is left as it is (kindness, not a puzzle) unless Marc says otherwise.
+- **The older list:** `HANDOFF_Main_Thread_2026-12-03.md` §4. Search `INFO_FROM_MARC.md` before asking any of it; much is answered.
+
+## 5. The threads (message with `send_message`; read replies with `ReadNotifications`)
+
+| Thread | Session id | State | Branch |
+|---|---|---|---|
+| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127, final tests running | `claude/tamber-build-2026-12-09` |
+| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 merged (f40755c); 128.1 (the J3 "pull" line) sent back | `claude/stardust-build-2026-11-30` |
+| **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129, step 4 done; next the full test run; then the b-sheets | `claude/chronosia-painted-2026-12-08` |
+| **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done: the book, all 45 pictures checked. Part 2 (surface quests, map panes TC08) comes later. | `claude/tamber-2026-12-08` |
+| **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; holds until Marc has played them | `claude/story-sample-2026-12-08` |
+| **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*` | `claude/painted-rooms-2026-11-30` |
+| **Battles-end builder** | `session_0175gYCTN8e5dUbQQ9yVfYKg` | Holds: the 20 part cards wait on Marc | `claude/battles-end-2026-12-05` |
+| **Seeing-each-other builder** | `session_0175gYCUUFmv6pUqJdsVT7WW` | Done (124.18 to 124.20); holds | `claude/shared-traces-2026-12-06` |
+
+The older threads are in `HANDOFF_Main_Thread_2026-12-03.md` §5, and `list_sessions` shows them all. Start a new thread with its own `HANDOFF_*.md` rather than reviving a long one.
+
+## 6. Pictures from Gemini (how it goes)
+
+- Marc makes every picture in Gemini from prompts the threads write. He sends them as a zip, named by Gemini.
+- **Check every picture by code, then by eye:**
+  - **people sheets:** 2720×1530, magenta about (254, 1, 252); each figure whole, separate, not at an edge;
+  - **scenes:** the edges line up with the old picture (KN2 → L1 scored 0.86, no shift).
+- **Save:** webp q92 in `proposals/pictures_*/`, with a README that maps his file names to codes.
+- **What went wrong, and the rule it gives:**
+  - Gemini copies the clothes of any people sheet attached as a guide. Give each character clothes in words that differ from everyone on the attached sheets.
+  - Gemini asks questions when a word can be read two ways (robe open or closed; "overall"). Lock shapes, lengths and counts in the prompt.
+  - Marc picks files from his Downloads, where names look alike. Send pictures with names that say what is on them.
+  - One fresh Gemini chat per job, with only that job's picture. An old chat keeps its earlier pictures.
+
+## 7. Standing lessons
+
+- **Don't wait; short answers** (9 December). See §1.
+- **Type Marc's exact words into the game before you answer him.** Wrap `window.say` and count the lines.
+- **Help after a miss** (Marc, 8 December, choice A): the first try is the child's own. Never a finished example only to look at.
+- **A clear secret is the child's puzzle** (Marc, 8 December): never a button naming the item; a hidden thing gets its own verb ("Move the poster").
+- **Everything seen or named is really there,** and answers look at, under, behind and in. Looking at a thing never does the looking under.
+- **Tests:** `checks/RUN_ALL.md` lists every check and its last results.
+  - Run with `NODE_PATH=/opt/node-tools/node_modules`, in three lanes in the background (about 25 minutes for the wider set).
+  - Never run: an iPad, or WebKit (Chromium only).
+  - `stardust_test.js` fails by design (retired in 113).
+- **Privacy and safety (absolute):**
+  - No real child's name in any test (use Nova, Orbit, Lyra, Vega).
+  - Never open student files, his real `config.php` or "API information".
+  - Never write his server address, the class code or a password into a file or output.
+  - Never edit his server or Drive. Marc runs the server steps himself.
+- **Commit footers name this session.** One commit (57cd0ca) wrongly names the Stardust session; it is left as it is (no history rewrite).
