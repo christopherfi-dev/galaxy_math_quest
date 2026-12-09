@@ -211,6 +211,10 @@
 
 The older threads are done; `list_sessions` shows them all. Marc says long threads cost too much: start a new thread with its own `HANDOFF_*.md` rather than reviving a long one.
 
+## 6a. Lesson of 9 December (Marc)
+
+- **Don't wait.** "We never stopped. There's no reason to stop new things because you can run multiple builders at a time... I'm waiting on you to tell me to make that decision." When work is ready, start a builder. When a decision is needed, ask Marc at once, short, with a pick.
+
 ## 6. Lessons from 1 to 2 December
 
 - **Type Marc's exact words into the game before you answer him.** Wrap `window.say` and count the lines (the game keeps only 4). The probes in this thread found every fault Marc had seen, and more.
