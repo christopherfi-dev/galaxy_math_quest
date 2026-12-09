@@ -35,7 +35,21 @@ def sheets():
     import rooms_sheet_cut as rc
     rc.D = SRC
     for code, names in SHEETS.items(): rc.cut(code, names)
+    demagenta()
+def demagenta():
+    """The cutter leaves a thin magenta cast along every piece's outline and on thin ropes (2 to 6 in 100 of the shown pixels, found by
+    the Tamber builder on 9 December by looking at the pieces on the dark close-ups). Each such pixel takes its own green value on all three
+    channels, a little warmed: the dark ink outline it was mixed from. The piece's shape and opacity do not change."""
+    import glob, numpy as np
+    for code, names in SHEETS.items():
+        for name in names:
+            fn = OUT + f'{code.lower()}_{name}'; a = np.asarray(Image.open(fn + '.png').convert('RGBA')).astype(float)
+            r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]; m = (al > 0) & (r - g > 40) & (b - g > 40)
+            a[..., 0] = np.where(m, np.minimum(255, g * 1.08), r); a[..., 1] = np.where(m, g, g); a[..., 2] = np.where(m, g * 0.92, b)
+            im = Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA'); im.save(fn + '.png', optimize=True); im.save(fn + '.webp', quality=86, method=6)
+            print(f'{code.lower()}_{name}: {int(m.sum())} magenta pixels made ink')
 if __name__ == '__main__':
     what = sys.argv[1:] or ['screens', 'sheets']
     if 'screens' in what: screens()
     if 'sheets' in what: sheets()
+    if 'demagenta' in what: demagenta()
