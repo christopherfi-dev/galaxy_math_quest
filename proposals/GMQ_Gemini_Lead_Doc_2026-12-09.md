@@ -24,7 +24,7 @@ Change only the top row, the Tower Keeper. Instead of the brown coat: a long bot
 
 ## Job number 2: Sara's and Tim's clothes
 
-Change only their clothes. Top row, Sara: instead of the brown coat, a long deep-red robe with wide sleeves, a cream shawl over her shoulders, and a light mint-green scarf. Keep her spectacles, the rolled map, the moss and the tiny flowers. Bottom row, Tim: instead of the khaki outfit, a dark-blue work overall with many pockets, each stuffed with rolled-up star charts, and a peach scarf. Keep his goggles.
+The attached sheet is this job's sheet. Its top row is Sara: her brown coat and teal scarf make her look like the Keeper, and that is why her clothes change. Change only their clothes. Top row, Sara: instead of the brown coat, a long deep-red robe with wide sleeves, a cream shawl over her shoulders, and a light mint-green scarf. Keep her spectacles, the rolled map, the moss and the tiny flowers. Bottom row, Tim: instead of the khaki outfit, a dark-blue work overall with many pockets, each stuffed with rolled-up star charts, and a peach scarf. Keep his goggles.
 
 ## Job number 3: the baby
 
