@@ -148,6 +148,38 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`H ${ver}, ${stage}: tasks, finds and the Bag kept`, now.kept === kept, [now.kept, kept]);
     want(`H ${ver}, ${stage}: no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
 
+  // ---------------- J [126.1]: the White Arch mended (Marc's KA4-whole): the picture, the walk floor, the fronts, the words; kept after closing
+  { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true }); let { p, errs } = await open(1180, 745, null, ctx); await land(p); let t = T(p);
+    const answer = fid => p.evaluate(fid => { const f = fList('chrono').find(q => q.id === fid), q = fQ('chrono', f); const a = $('ans'); if (!a) return null; a.value = String(q.a); $('try').click(); return q.a; }, fid);
+    const look = () => p.evaluate(() => { const A = CPAINT.api, R = A.ROOMS.arch, el = A.roomEls.arch, bg = el && el.querySelector('.bg:not(.lit)');
+      return { bg: bg ? bg.getAttribute('src') : '', fronts: el ? el.querySelectorAll('.front').length : 0, frontPics: el ? [...el.querySelectorAll('.frontImg')].map(i => i.getAttribute('src')).join() : '',
+        through: A.walkable(R, 960, 610), pillar: A.walkable(R, 850, 615), whole: !!CPS().archWhole,
+        notchesOver: (() => { const g = el && el.querySelector('[data-draw="notches"]'); if (!g) return false; const z = +g.style.zIndex, fz = [...el.querySelectorAll('.front')].filter(f => { const xs = (f.style.clipPath.match(/[\d.]+px [\d.]+px/g) || []).map(q => parseFloat(q)); return xs.length && Math.min(...xs) <= 1067 && Math.max(...xs) >= 1067; }).map(f => +f.style.zIndex);      /* the fronts over the notches' pillar */ return fz.every(f => z > f) && z < 700; })() }; });
+    await t.place('arch'); await t.idle(); let v = await look();
+    want('J arch: before the find, the broken arch (ka4) and its fallen blocks block the way between the pillars', /ka4_/.test(v.bg) && !v.through && !v.whole && v.fronts === 2, v);
+    want('J arch: the notches show on the pillar (above its front, below a cadet in front of it)', v.notchesOver, v);
+    const bx = await p.evaluate(() => CPAINT.api.ROOMS.arch.spots.find(s => s.id === 'arArch').box); await t.tap((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2); await t.idle(); await t.press('Try to lift a block'); await t.idle();
+    await answer('arch'); await sleep(600); await p.evaluate(() => { try { closeToy(); } catch (e) {} }); await t.idle(); v = await look();
+    want('J arch: once mended, the picture is KA4-whole, the fronts follow it', /ka4w_/.test(v.bg) && v.whole && v.fronts === 3 && v.frontPics.split(',').every(x => /ka4w_/.test(x)), v);
+    want('J arch: once mended, the notches still show on the pillar', v.notchesOver, v);
+    want('J arch: once mended, the grass between the pillars is open and a pillar\'s base is not', v.through && !v.pillar, v);
+    if (OUT) for (const [name, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) { await p.setViewportSize({ width: w, height: h }); await sleep(500); await p.screenshot({ path: path.join(OUT, `arch_whole_${name}.png`) }); }
+    await p.setViewportSize({ width: 1180, height: 745 }); await sleep(400);
+    await t.place('arch', 960, 820); await t.idle(); await t.tap(960, 585); await t.idle(); await sleep(500);
+    const at = await p.evaluate(() => ({ x: CPAINT.api.state.x, y: CPAINT.api.state.y })); want('J arch: the cadet walks through the mended arch', at.y < 640 && Math.abs(at.x - 960) < 80, at);
+    const sayOf = async w => { await p.evaluate(w => act(w), w); await sleep(400); return t.last(); };
+    want('J arch: "look at blocks" says they are back in the arch', /back in the arch/.test(await sayOf('look at blocks')), await t.last());
+    want('J arch: "look under left pillar" says plain grass', /plain grass/.test(await sayOf('look under left pillar')), await t.last());
+    want('J arch: "look at notches" is unchanged', /tiny clock/.test(await sayOf('look at notches')), await t.last());
+    const ab = await p.evaluate(() => CPAINT.api.ROOMS.arch.spots.find(s => s.id === 'arBlocks').box); await t.place('arch'); await t.idle(); await t.tap((ab[0] + ab[2]) / 2, ab[3] - 20); await t.idle();
+    const at2 = await p.evaluate(() => ({ x: CPAINT.api.state.x, y: CPAINT.api.state.y })); want('J arch: a tap where the blocks lay walks there (no blocks to look at)', Math.abs(at2.y - (ab[3] - 20)) < 40, at2);
+    await t.place('meterwood'); await t.idle(); const ex = await p.evaluate(() => CPAINT.api.ROOMS.meterwood.spots.find(s => s.id === 'mwEast').box); await t.tap((ex[0] + ex[2]) / 2, (ex[1] + ex[3]) / 2); await t.idle(); await sleep(400);
+    want('J arch: arriving says it stands whole (DRAFT)', (await t.st()).room === 'arch' && /stands whole/.test(await t.last()), await t.last());
+    want('J arch: no page errors', !errs.length, errs.join(' | '));
+    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await sleep(2000); await t.place('arch'); await t.idle(); v = await look();
+    want('J arch: after closing and opening the game, still mended', /ka4w_/.test(v.bg) && v.through && v.fronts === 3, v);
+    want('J arch: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
+
   await b.close();
   console.log(bad.length ? `\n${bad.length} of ${n} checks FAILED` : `\nok: painted Chronosia, ${n} checks passed`); process.exit(bad.length ? 1 : 0);
 })();

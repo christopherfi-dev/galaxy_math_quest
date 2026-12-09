@@ -75,6 +75,15 @@ def main():
                 for b in BAD:
                     if re.search(b, v, re.I): fails.append(f'{room}.{t["id"]}.{k}: "{v}" ({b})')
             for k, v in (t.get('states') or {}).items(): lines[v] += 1; where[v].append(f'{room}.{t["id"]}.{k}')
+            al = t.get('alt')   # [126.1] the lines once a flag is on (the mended White Arch): the same rules as the thing's own lines
+            if al:
+                if not al.get('flag'): fails.append(f'{room}.{t["id"]}: alt without a flag')
+                for k in ('at', 'under', 'behind', 'in'):
+                    v = (al.get(k) or '').strip()
+                    if not v: continue
+                    lines[v] += 1; where[v].append(f'{room}.{t["id"]}.alt.{k}')
+                    for b in BAD:
+                        if re.search(b, v, re.I): fails.append(f'{room}.{t["id"]}.alt.{k}: "{v}" ({b})')
             b = t.get('box')
             if not (isinstance(b, list) and len(b) == 4 and 0 <= b[0] < b[2] <= 2000 and 0 <= b[1] < b[3] <= 1125): fails.append(f'{room}.{t["id"]}: box {b}')
             if t.get('carry') not in ('carry', 'big', 'fixed', 'gap', 'far'): fails.append(f'{room}.{t["id"]}: carry {t.get("carry")}')

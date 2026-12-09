@@ -1,5 +1,5 @@
 {
- "about": "Every thing a child can see on each painted Chronosia screen, or read about in its words, with what it answers to look at, look under, look behind and look in. Boxes are in the test page's picture units (2000 x 1125). carry: carry / big / fixed / gap / far. painted_in: the board code of the screen, or the sheet of a cut-out; null: the game draws it. spot: the test page's tap it is (or is part of). invites [Marc, 8 December]: null, or a button in the thing's own verb, or 'Try something from your Bag' for a clear secret. states: the 'at' line after the day turns (evening) or once a find is done (later). Every line is a DRAFT for the main thread. The painted Chronosia builder, 8 December 2026.",
+ "about": "Every thing a child can see on each painted Chronosia screen, or read about in its words, with what it answers to look at, look under, look behind and look in. Boxes are in the test page's picture units (2000 x 1125). carry: carry / big / fixed / gap / far. painted_in: the board code of the screen, or the sheet of a cut-out; null: the game draws it. spot: the test page's tap it is (or is part of). invites [Marc, 8 December]: null, or a button in the thing's own verb, or 'Try something from your Bag' for a clear secret. states: the 'at' line after the day turns (evening) or once a find is done (later). Every line is a DRAFT for the main thread. The painted Chronosia builder, 8 December 2026. alt [126.1]: the lines that change once the flag is on (archWhole: Marc's KA4-whole, the mended White Arch); a missing line keeps its own.",
  "look": "A tap looks (at). Under, behind and in are typed, or a button where a thing invites it. Looking at a thing never does the looking under.",
  "screens": {
   "mountain": {
@@ -1841,7 +1841,13 @@
      "states": {
       "later": "The white arch stands whole again. Its curve joins the two pillars."
      },
-     "note": "CONFLICT: the spot words say 'One side still stands'; the picture shows both pillars standing, the left one holding part of the curve, the right one broken at the top. The later line follows FINDS arch done ('The white arch stands whole'); the painted picture does not change, so the builder must draw the whole arch or drop the later state."
+     "note": "Marc's KA4-whole (9 December) is the picture once the find is done: the alt lines follow it. The old CONFLICT (the later line with no picture) is settled.",
+     "alt": {
+      "flag": "archWhole",
+      "at": "The white arch stands whole. Its curve joins the two pillars.",
+      "behind": "Through the arch, you see far hills and the grey hill.",
+      "in": "You can walk right through it, under the curve. The stone is smooth and cool, a little chalky."
+     }
     },
     {
      "id": "leftPillar",
@@ -1866,7 +1872,12 @@
      "in": "Solid white stone, with long grooves down it.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "at": "The left pillar holds up one end of the curve.",
+      "under": "Its wide flat base sits in plain grass."
+     }
     },
     {
      "id": "rightPillar",
@@ -1892,7 +1903,13 @@
      "in": "It is solid stone. A crack runs down from the broken top.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "at": "The right pillar holds up the other end of the curve. Rows of tiny notches are cut into its side.",
+      "under": "Its wide flat base sits in plain grass.",
+      "in": "It is solid stone, with long grooves down it."
+     }
     },
     {
      "id": "notches",
@@ -1947,7 +1964,14 @@
      "states": {
       "later": "No blocks lie in the grass now. Each one is back in the arch."
      },
-     "note": "The blocks are a find (FINDS arch: a sum lock). Never say how many."
+     "note": "The blocks are a find (FINDS arch: a sum lock). Never say how many.",
+     "alt": {
+      "flag": "archWhole",
+      "at": "No blocks lie in the grass now. Each one is back in the arch.",
+      "under": "Only flattened grass, where they lay.",
+      "behind": "Behind that spot, the arch stands whole.",
+      "in": "Every block is back in its place in the curve."
+     }
     },
     {
      "id": "chips",
@@ -1973,7 +1997,14 @@
      "in": "Each chip is white all the way through, like chalk.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "at": "The little chips of stone are gone too. Only grass.",
+      "under": "Cool earth.",
+      "behind": "Behind, the arch stands whole.",
+      "in": "Nothing but grass."
+     }
     },
     {
      "id": "hill",
@@ -2234,7 +2265,11 @@
      "in": "A white chip of stone lies in the dust.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "behind": "Behind it, the white arch."
+     }
     },
     {
      "id": "wayWest",
@@ -2334,7 +2369,11 @@
      "in": "Little tufts and tiny clover leaves.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "under": "Cool earth, and tiny clover roots."
+     }
     },
     {
      "id": "sky",
@@ -2383,7 +2422,11 @@
      "in": "They look soft, but they are far too high.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "under": "Below them, the white arch."
+     }
     },
     {
      "id": "farHills",

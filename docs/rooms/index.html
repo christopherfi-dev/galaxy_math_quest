@@ -859,7 +859,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       spots: [
         { id: 'arStoneDoor', box: [1335,425,1430,515], stand: [1380,560], face: 'back', gate: 'unbolt', exit: { to: 'lamp', dx: 0, dy: -1, enter: [330,680], walkIn: [560,720] } },
         { id: 'arHill', box: [1240,390,1620,520], stand: [1380,580], face: 'back' },
-        { id: 'arBlocks', box: [620,540,1250,705], stand: [930,760], face: 'back' },
+        { id: 'arBlocks', box: [620,540,1250,705], stand: [930,760], face: 'back', when: function (S) { return !S.archWhole; } },   // [126.1] once mended the blocks are gone: a tap on that grass walks
         { id: 'arArch', box: [620,240,1120,560], stand: [880,760], face: 'back' },
         { id: 'arTree', box: [1535,495,1815,808], stand: [1520,850], face: 'right' },
         { id: 'treesL', box: [0,120,330,700], stand: [280,760], face: 'left' },
@@ -869,7 +869,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'arSouth', box: [900,955,1200,1000], stand: [1050,975], face: 'front', exit: { to: 'hall', dx: 0, dy: 1, enter: [1400,560], walkIn: [1420,640] } },
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
       ],
-      draws: [{ kind: 'notches', box: [1042,380,1088,560] }],   // the Shadow Age's notches on the shorter, broken pillar: 9 rows of 10 and 4 more, then a small clock (story 2d)
+      alt: { flag: 'archWhole', dark: 'ka4w', arrive: 'The White Arch. It stands whole again.',   // [Marc, 9 December] KA4-whole, once the arch's find is done: only the arch changed; the fallen blocks are gone (DRAFT arrive line)
+        blocks: [[[806,598],[905,598],[905,632],[806,632]], [[1020,588],[1118,588],[1118,614],[1020,614]], [[1620,760],[1720,760],[1720,805],[1620,805]]],   // the two pillars' bases; the tree's trunk. The grass between them is open: the cadet can walk through the arch
+        fronts: [{ base: 630, poly: [[806,380],[905,380],[905,632],[806,632]] }, { base: 612, poly: [[1020,384],[1118,384],[1118,614],[1020,614]] }, { base: 800, poly: [[1535,495],[1815,495],[1815,700],[1725,700],[1725,808],[1615,808],[1615,700],[1535,700]] }] },
+      draws: [{ kind: 'notches', box: [1044,410,1090,575], z: 691, zAlt: 613 }],   // [126.1] on the shaft, below the capital; just above the pillar's front (base 690 broken, 612 mended), below a cadet standing in front of it   // the Shadow Age's notches on the shorter, broken pillar: 9 rows of 10 and 4 more, then a small clock (story 2d)
       life: { sky: [40, 300], clouds: [[200, 80, 260], [1350, 90, 280]], leafTrees: [[150, 330, 680]] },
       dress: [['weeping', 110, 560], ['pinkbush', 1920, 660, 1]]
     },
@@ -1425,8 +1428,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     mwWest: function () { return ''; }, mwEast: function () { return ''; }, mwSouth: function () { return ''; },
     arStoneDoor: function () { return 'A small door in the hill, far off. It will not open from this side.'; },
     arHill: function () { return 'A grey hill at the back of the field. A small round door is set into its side.'; },
-    arBlocks: function () { return 'Big white blocks lie in the grass, smooth and heavy. They fell from the arch this afternoon.'; },
-    arArch: function () { return 'A broken arch of white stone. Its top has fallen. Tiny notches cover one pillar.'; },
+    arBlocks: function () { return S.archWhole ? 'The grass is plain where the blocks lay. Every block is back in the arch.' : 'Big white blocks lie in the grass, smooth and heavy. They fell from the arch this afternoon.'; },   // [126.1] once mended (DRAFT)
+    arArch: function () { return S.archWhole ? 'The white arch stands whole. Its curve joins the two pillars. Tiny notches cover one pillar.' : 'A broken arch of white stone. Its top has fallen. Tiny notches cover one pillar.'; },
     arTree: function () { return 'A small tree with round golden-orange fruit. It smells sweet, like honey and rain.'; },
     arWest: function () { return ''; }, arEast: function () { return ''; }, arSouth: function () { return ''; },
     hbHollow: function () { return 'A big hollow in the trunk. Tiny clocks hang inside on strings, ticking, each to its own time.'; },
@@ -1577,6 +1580,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     return c;
   }
   function walkable(R, x, y) {
+    if (R.alt && R.alt.blocks) applyShapes(R);   // [126.1] the mended arch's floor, even before its screen is built
     if (y >= BAR - 10) return false;
     if (!inPoly(x, y, R.floor)) return false;
     for (var i = 0; i < R.blocks.length; i++) if (inPoly(x, y, R.blocks[i])) return false;
@@ -1768,8 +1772,23 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     return (R.lit && S.lit) ? R.litFilter : R.dimFilter;
   }
 
+  // [126.1] a room whose alt picture changes its shape (the mended White Arch): alt.blocks and alt.fronts take the place of its own while the flag is on
+  function altOn(R) { return !!(S && R.alt && S[R.alt.flag]); }
+  function applyShapes(R) { if (!R.alt || !(R.alt.blocks || R.alt.fronts)) return false;
+    if (!R._base) R._base = { blocks: R.blocks, fronts: R.fronts };
+    var on = altOn(R), b = (on && R.alt.blocks) || R._base.blocks, f = (on && R.alt.fronts) || R._base.fronts;
+    if (R.blocks === b && R.fronts === f) return false; R.blocks = b; R.fronts = f; R._grid = null; return true; }
+  function makeFronts(el, R, src) {
+    if (R.fronts) R.fronts.forEach(function (f) {   // the painted object again, clipped to its shape, drawn over the cadet when it stands behind
+      var d = document.createElement('div'); d.className = 'front';
+      d.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + f.base + ';clip-path:polygon(' + f.poly.map(function (q) { return q[0] + 'px ' + q[1] + 'px'; }).join(',') + ')';
+      var im = document.createElement('img'); im.alt = ''; im.className = 'frontImg'; im.src = src; im.style.cssText = 'width:2000px;height:1125px;display:block'; d.appendChild(im);
+      if (R.lit) { var il = document.createElement('img'); il.alt = ''; il.className = 'bg lit frontLit'; il.src = bgSrc(litPic(R), R.big); d.appendChild(il); }   // the lit copy fades in with the lights, as the room's own does
+      el.appendChild(d);
+    });
+  }
   function buildRoom(id) {
-    var R = ROOMS[id], el = document.createElement('div');
+    var R = ROOMS[id], el = document.createElement('div'); applyShapes(R);
     el.className = 'room'; el.dataset.room = id;
     var a = document.createElement('img'); a.className = 'bg'; a.alt = ''; a.src = bgSrc(dayPic(R), R.big); el.appendChild(a);
     a.addEventListener('load', function () { el._sampDark = takeSample(a); relightStatic(id); });
@@ -1787,13 +1806,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         L._side = side; d.appendChild(L); return L; });
       d._w = w; d.style.visibility = 'hidden'; el.appendChild(d); el._doors[k] = d;   // hidden while shut: the painted door shows
     }); }
-    if (R.fronts) R.fronts.forEach(function (f) {   // the painted object again, clipped to its shape, drawn over the cadet when it stands behind
-      var d = document.createElement('div'); d.className = 'front';
-      d.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + f.base + ';clip-path:polygon(' + f.poly.map(function (q) { return q[0] + 'px ' + q[1] + 'px'; }).join(',') + ')';
-      var im = document.createElement('img'); im.alt = ''; im.className = 'frontImg'; im.src = a.src; im.style.cssText = 'width:2000px;height:1125px;display:block'; d.appendChild(im);
-      if (R.lit) { var il = document.createElement('img'); il.alt = ''; il.className = 'bg lit frontLit'; il.src = bgSrc(litPic(R), R.big); d.appendChild(il); }   // the lit copy fades in with the lights, as the room's own does
-      el.appendChild(d);
-    });
+    makeFronts(el, R, a.src);
     if (R.readout) {
       var r = document.createElement('div'); r.id = 'readout'; var o = R.readout;
       r.style.left = o.x + 'px'; r.style.top = o.y + 'px'; r.style.width = '100px'; r.style.height = '100px';
@@ -1957,8 +1970,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     if (el._props) Object.keys(el._props).forEach(function (k) { var o = el._props[k]; o.d.style.display = propOn(o.p) ? '' : 'none'; });
     if (el._draws) el._draws.forEach(function (g) { g.el.style.display = (HOST && HOST.drawOn ? HOST.drawOn(g.d.kind, S, g.d) : stateIs(g.d.only)) ? '' : 'none'; });
     el.classList.toggle('dusk', !!(S.evening && !ROOMS[S.room].evening && !ROOMS[S.room].inside));
-    { var R0 = ROOMS[S.room]; if (R0.evening || R0.alt) { var want = bgSrc(dayPic(R0), R0.big), bg = el.querySelector('.bg:not(.lit)');   // [126] the day turned (or a find mended a thing) while this screen was built: its picture follows
-      if (bg && bg.getAttribute('src') !== want) { bg.src = want; el.querySelectorAll('.frontImg').forEach(function (im) { im.src = want; }); } } }   // the day has turned: a screen with no evening copy gets the game's dusk
+    Object.keys(rooms).forEach(function (k) { var R0 = ROOMS[k], e0 = rooms[k]; if (!R0.evening && !R0.alt) return; var want = bgSrc(dayPic(R0), R0.big), bg = e0.querySelector('.bg:not(.lit)');   // [126] the day turned (or a find mended a thing) while this screen was built: its picture follows; [126.1] every built screen, not only this one
+      if (bg && bg.getAttribute('src') !== want) { bg.src = want; e0.querySelectorAll('.frontImg').forEach(function (im) { im.src = want; }); }
+      if (applyShapes(R0)) { e0.querySelectorAll('.front').forEach(function (d) { d.remove(); }); makeFronts(e0, R0, want); if (e0._draws) e0._draws.forEach(function (g) { g.el.style.zIndex = drawZ(R0, g.d); }); } });   // [126.1] the mended arch: its walk blocks and its fronts change with it
+    Object.keys(ROOMS).forEach(function (k) { if (!rooms[k]) applyShapes(ROOMS[k]); });   // the day has turned: a screen with no evening copy gets the game's dusk
   }
   function initProps() {
     Object.keys(ROOMS).forEach(function (id) { var R = ROOMS[id]; if (!R.props) return;
@@ -2017,10 +2032,11 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     else if (d.kind === 'birthClocks') d.clocks.forEach(function (c, j) { o += '<g data-birth="' + j + '">' + clockMarks(c[0], c[1], c[2] * 0.92, 0, 0, { ticks: false, numbers: false, face: true }) + '</g>'; });
     return o;
   }
+  function drawZ(R, d) { return (d.zAlt && altOn(R) ? d.zAlt : d.z) || 1; }   // [126.1] zAlt: while the room's alt picture shows (the mended arch's pillar stands further back)
   function buildDraws(el, R) {
     el._draws = R.draws.map(function (d) {
       var g = document.createElementNS(SVGNS, 'svg'); g.setAttribute('viewBox', '0 0 2000 1125'); g.setAttribute('data-draw', d.kind);
-      g.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + (d.z || 1); g.innerHTML = faceSVG(d); el.appendChild(g); return { el: g, d: d };   // z: a face on a thing the room redraws in front of the cadet (the round table) sits above it
+      g.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + drawZ(R, d); g.innerHTML = faceSVG(d); el.appendChild(g); return { el: g, d: d };   // z: a face on a thing the room redraws in front of the cadet (the round table) sits above it
     });
   }
   function tickBirth(t) {   // rule R21: each birth clock ticks with its own person; each keeps its own time, so each shows a different one
@@ -2590,7 +2606,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       busy = false; darkKey = ''; refreshRoom(); save();
       if (leftBy) doorSet(fromId, leftBy, false, true);                                  // the door you left by is shut again (off screen)
       if (inBy) setTimeout(function () { doorSet(toId, inBy, false); }, 650);           // and slides shut behind you as you walk in
-      if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else if (ROOMS[toId].arrive) say(ROOMS[toId].arrive); else say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
+      if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else if (ROOMS[toId].arrive) say((altOn(ROOMS[toId]) && ROOMS[toId].alt.arrive) || ROOMS[toId].arrive); else say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
       walkTo(ex.walkIn[0], ex.walkIn[1]);
     }, 570);
   }
@@ -2734,7 +2750,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     var laB = document.getElementById('laterBtn'), owB = document.getElementById('openWaysBtn'), foB = document.getElementById('fordBtn'), mpB = document.getElementById('mapBtn');   // [8 December] painted Chronosia's state switches
     var drawStory = function () { laB.classList.toggle('on', !!S.later); laB.textContent = 'Later finds: ' + (S.later ? 'shown (the tin box, the cougar on guard, the sundial\'s shadow, a hatchling)' : 'hidden');
       owB.classList.toggle('on', !!S.allOpen); owB.textContent = 'Locked ways: ' + (S.allOpen ? 'all open (test)' : 'as the story starts'); foB.classList.toggle('on', !S.noFord); foB.textContent = 'Ford: ' + (S.noFord ? 'off (test only: Marc chose the ford)' : 'on (Marc chose it, 8 December)'); };
-    laB.addEventListener('click', function () { S.later = !S.later; save(); refreshProps(); drawStory(); });
+    laB.addEventListener('click', function () { S.later = !S.later; S.archWhole = S.later; save(); refreshProps(); drawStory(); });
     owB.addEventListener('click', function () { S.allOpen = !S.allOpen; save(); drawStory(); say(S.allOpen ? 'Every way the story holds shut is open, for this test: the cave, the gear door, the bolted door, the tower stair.' : 'The ways are shut again, as when the story starts.'); });
     foB.addEventListener('click', function () { S.noFord = !S.noFord; save(); drawStory(); });
     mpB.addEventListener('click', function () { var R = ROOMS[S.room]; say(R.name + ' (' + (R.board || 'test') + '). Ways out: ' + R.spots.filter(function (q) { return q.exit; }).map(function (q) { return ROOMS[q.exit.to].name + (q.gate ? ' (' + q.gate + ')' : ''); }).join(', ') + '.'); });
