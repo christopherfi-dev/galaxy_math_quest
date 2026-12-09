@@ -62,3 +62,19 @@ Everything here is **[Proposal]**. The places, tasks and numbers in the game sta
    - Then every person: the Keeper, the Watcher, Sara, Tim, Alex, Zara, the climber, the baker, the family, the eight runners and the four children. Each is drawn from four sides with a talking pose, and the runners and children get running steps.
    - About 13 Gemini runs in all, on magenta as before, with a painted Chronosia screen attached for the style. The old prompts attached the station's Docking Bay, which is part of why they came out flat.
 3. **The painted Chronosia builder swaps them in.** They turn to face the cadet, change pose when they talk, and move a little; the runners run home and the children run out to play. Their story lines and looks are rewritten to match, marked DRAFT for you.
+
+---
+
+## Decided (Marc, 9 December)
+
+**A's story, with C's body.** Marc: "The quick and slow valleys give Chronosia a reason to exist as a world. The pendulum tail gives its people a chance to look like a species of their own."
+
+- **The story:** the best part is a quick parent and a slow parent in the same family. That makes the clock personal.
+- **One change to the story:** not "before the clock, they could never meet", but **"they could meet, but arranging to meet was hard."** The Great Clock gave the valleys one shared time: to open the bakery, or to start the runners together. Since the quake, each valley still keeps its own time, but shared plans fall apart. A child sees two people arrive for the same thing at different moments.
+- **One body plan:** a forward-leaning body, broad planted feet, and a long tail with a heavy weight at the end that balances the body.
+  - **Quick-valley folk:** a shorter tail, sharper movements.
+  - **Slow-valley folk:** a long sweeping tail, moss on the shoulders.
+  - The tail is part of how they sit, stand and turn. Chairs have a gap at the back.
+- **B's frozen shadows stay, in the setting:** a shadow marker stuck at 5:04 that moves again when the clock is mended.
+- **Test first, as with Tamber:** one sheet (a quick adult, a slow adult and a child), plus Tick Lane showing what they built for both speeds. The test passes if the shapes read clearly without the valley colours, and the street looks like somewhere these people would live.
+- **The prompts:** `proposals/GMQ_Chronosians_Test_Prompts_2026-12-09.md`.
