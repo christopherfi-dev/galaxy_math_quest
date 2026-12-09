@@ -12,7 +12,7 @@ Marc, 2 December: "Anything that mentions in a description... it must be somethi
 
 - `carry`: **carry** (the child can take it), **big** (it moves or can be used, but is too big to take), **fixed**, **gap** (a space to look into), **far** (seen across the valley or the chasm).
 - `painted_in`: the picture whose box asks for it. A thing on a magenta sheet (TP1 to TP6) is a cut-out the game places, moves or takes away. `null`: the game draws it (a sign, a handprint, a needle, a sound), or Gemini painted it though no box asked for it (its `note` says so; for example the bench in TC10).
-- `states`: what a thing says in a second picture of the same screen (TS05b, TC02b, TC05b, TC07b, TC07c, TC09b, TC12b).
+- `states`: what a thing says in a second picture of the same screen (TS05b, TS10x, TC02b, TC05b, TC07b, TC07c, TC09b, TC12b).
 - **Signs, handprints, notches and beads are drawn by the game,** so they match everywhere (the review, section 2.8).
 - **Finds under things** (the lantern behind the rest stone, the top under a mat, the tag under the sledge, the tile under the bench) are in `under` or `behind` only.
 - **Every line is a draft for the story editor** (Marc, 8 December: Tamber has a real story and culture). They use the drafts' own words (glowsap, sunpines, the Long Day, the tunk, the family cords and beads, the kneeling dips), second person and present: what you see, hear and touch, and a sign of who lived here. No job asks, no help, no feedback, and no line names the maths: those come later from Marc's drafts.
@@ -412,7 +412,7 @@ Ways out: left → TS10, right → TS03, back → TS07, bottom → TS08.
 
 ## TS10 Spiral approach
 
-Ways out: left → TS06, right → TS09, back → TS11, down → TC01, outlet → TC12.
+Ways out: left → TS06, right → TS09, back → TS11, down → TC01, outlet → TC12. Second pictures: TS10x.
 
 | Thing | Words | Carry | In picture | Look at | Under | Behind | In |
 |---|---|---|---|---|---|---|---|
@@ -422,7 +422,7 @@ Ways out: left → TS06, right → TS09, back → TS11, down → TC01, outlet �
 | knoll | knoll, hill, pale stone | fixed | TS10 | Pale, smooth stone, rounded like a loaf. Nothing else in the valley looks like it. | Its foot is wet where the mist settles. | The valley ends behind it. | Solid pale stone, smooth as an egg. |
 | steps10 | steps, stair | fixed | TS10 | Short steps are cut into the knoll, up to the stone cap on top. | Each step is cut into the knoll itself. | They climb to the top. | Shallow steps, worn in the middle. |
 | cap_far | cap, mushroom, breathing stone | far | TS10 | On top of the knoll, a squat stone shape like a mushroom. | It sits right above the pit. | Sky. | Too far up to see into. |
-| outlet | round doorway, doorway, outlet, slab, round stone | fixed | TS10 | A round slab of pale stone, set into the knoll's face. There is no handle on this side. <br>*Note:* the slab is a cut-out (TP6, 'the outlet slab'); after the first escape it is rolled aside and the doorway stands open | It sits in a curved groove in the rock. | Only the knoll. | It is shut fast. |
+| outlet | round doorway, doorway, outlet, slab, round stone | fixed | TS10 | A round slab of pale stone, set into the knoll's face. There is no handle on this side. <br>*TS10x:* The round slab stands rolled aside. The doorway is open: the way you came up from the Night Hall. <br>*Note:* Marc's TS10 shows the slab shut; after the first escape the game shows TS10x (the slab rolled aside, the doorway open) | It sits in a curved groove in the rock. | Only the knoll. | It is shut fast. |
 | channel10 | channel, water | fixed | TS10 | The stone channel from the combs runs along the foot of the knoll. | Fitted stone, sloping down. | It runs on into the hill. | Dry, frosted. |
 | mouth | mouth, round mouth, drain | gap | TS10 | The channel disappears into the hill through a round stone mouth. <br>*Invites:* Listen at the mouth: A faint sound comes out of it now and then. → Tunk... tunk... far away inside the hill. | The channel slides into it. | The hill. | Dark. Far inside, water drips, and something goes tunk. |
 

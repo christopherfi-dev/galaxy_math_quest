@@ -3892,7 +3892,9 @@
     "down": "TC01",
     "outlet": "TC12"
    },
-   "states": [],
+   "states": [
+    "TS10x"
+   ],
    "things": [
     {
      "id": "pit",
@@ -4023,8 +4025,11 @@
      "behind": "Only the knoll.",
      "in": "It is shut fast.",
      "invites": null,
-     "note": "the slab is a cut-out (TP6, 'the outlet slab'); after the first escape it is rolled aside and the doorway stands open",
-     "draft": "story editor"
+     "note": "Marc's TS10 shows the slab shut; after the first escape the game shows TS10x (the slab rolled aside, the doorway open)",
+     "draft": "story editor",
+     "states": {
+      "TS10x": "The round slab stands rolled aside. The doorway is open: the way you came up from the Night Hall."
+     }
     },
     {
      "id": "channel10",

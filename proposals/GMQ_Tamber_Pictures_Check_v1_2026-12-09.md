@@ -180,3 +180,15 @@ The small wall lamps look like metal lanterns with little flames, not glowsap. T
 | TC11 | The low shelf is drawn as a bench. |
 | TS01 | No drawn zigzag path. |
 | TC06 | The near arm looks like a stair. |
+
+## 8. The redos (Archive_18, checked 9 December)
+
+| Code | Verdict | Why |
+|---|---|---|
+| TS05 | **pass** | Every tag is plain clay (checked up close), the cords are knotted, no beads, and the big dome's holes are still red and packed. |
+| TS05b | **pass** | It lines up with the new TS05 at a 0-pixel shift; 0.7% changed, only the holes, now clear. |
+| TS10 (shut) | **pass** | It lines up with TS10x at a 0-pixel shift; 0.5% changed: the slab fills the round doorway, with bare rock where it stood. |
+| TS02 | **pass** | Paved paths run off the left edge (towards the terraces), off the right, and up the back. The sunpine with its glowing sap and the two blank posts are as before. |
+
+- **TS10x is now a changed copy of TS10** in the book's table (its own box, after TS10): the book has 45 pictures. The outlet slab is no longer a cut-out on this screen; the game switches TS10 to TS10x after the first escape.
+- **Still missing:** TU7 (the cradle rim without joins). Nothing else.

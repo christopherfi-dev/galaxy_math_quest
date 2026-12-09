@@ -8,8 +8,8 @@
 
 ## 0. The short version
 
-- **44 pictures** in 4 sittings: 31 screen pictures (24 screens, and 7 more pictures of a screen that changes), 7 close-up backdrops (the picture fills with the task) and 6 magenta sheets (Ilvo, Fessk and every thing a child can take, use or move).
-- **About 91 minutes** in all (a picture takes Gemini about a minute, plus a minute to look and save; a sheet a little longer).
+- **45 pictures** in 4 sittings: 32 screen pictures (24 screens, and 8 more pictures of a screen that changes), 7 close-up backdrops (the picture fills with the task) and 6 magenta sheets (Ilvo, Fessk and every thing a child can take, use or move).
+- **About 93 minutes** in all (a picture takes Gemini about a minute, plus a minute to look and save; a sheet a little longer).
 - **One new Gemini chat for all of Tamber.** Not the station's chat or Chronosia's: Tamber has its own colours.
 - **The first two pictures are the anchors:** TS01 (outdoors) and TC02 (the cave). Every later picture attaches one of them, so the look holds. If either fails twice, stop and tell the main thread.
 - **Copy one grey box at a time.** Each box is complete.
@@ -61,7 +61,7 @@ The look: a storybook painting with clean, even, dark outlines around every shap
 - **"The bottom eighth plain":** the game's bar covers it.
 - **One fixed dusk:** Tamber stays at the end of its long day [Source: the package], so the surface has no day and night copies.
 
-## 4. Sitting 1: the way in (the landing to the far ledge) (17 pictures, about 34 minutes)
+## 4. Sitting 1: the way in (the landing to the far ledge) (18 pictures, about 36 minutes)
 
 **TS01 Pine Ridge** (outdoor screen). Ways out: bottom to TS02. Attach `Ilvo_Frost_Combs.jpeg` (the look) and `CT1_new_chat.webp` (the camera). Save as `TS01.png`.
 ```
@@ -101,6 +101,12 @@ Draw exactly the attached picture again, from exactly the same camera, with ever
 The look: a storybook painting with clean, even, dark outlines around every shape (like the outlines in the attached Tamber picture) and soft painted shading, in the colours and light of the attached Tamber picture. The light: Tamber is a cold moon at the very end of its long day. The light comes low from the left, from a huge dim orange sun near the horizon. Every sunlit edge glows orange; every shadow is deep blue-violet, and white frost outlines every shadow's edge. Amber-gold glowsap (hardened golden tree sap that glows softly) glows wherever it is set into stone. The ground: dark purple-grey rock cracked into wide flat plates, with rust-red dust packed in the cracks. The camera: as in the attached Landing Field picture, seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture, behind hills. Open ground runs from about halfway down the picture to the bottom edge. Tall things stand only at the sides and the back; the middle of the ground is open and empty. NOTHING blocks an edge where a path leaves. The bottom eighth of the picture is plain ground. Everything can be seen clearly: no part of the picture is black. Wide 16:9 picture. No people, no animals, no creatures, no small loose objects. No text, letters, numbers, signs, symbols or handprints anywhere: every plaque, tag, rim, panel and dial face is smooth and blank. The place: the head of the valley, at the foot of a rounded knoll of pale, smooth stone, quite unlike the cracked purple rock everywhere else. In the open ground, a little back from the middle, a wide round pit opens in the rock, as wide as a house, with a ramp cut into its wall, curling down into the dark; warm mist rises from it, glowing orange where the low sun catches it. Two smooth grooves run across the ground and down into the pit along the ramp. The knoll rises at the back, with short steps cut into it, climbing to a squat mushroom-shaped stone cap on its top. In the knoll's face on the left, a round dark doorway the size of a door, with a shallow curved groove in the rock beside it where a round slab could roll. A stone channel runs along the foot of the knoll and into a round stone mouth in the hillside on the right. Ways out: a path runs beside a stream off the LEFT edge of the picture, about three quarters of the way down; a wide pale road runs off the RIGHT edge of the picture, about three quarters of the way down; short steps climb the knoll at the back.
 ```
 *Check:* the pit is in the open ground, not at an edge; the round doorway in the knoll's face is on the left, with a curved groove beside it; the steps go up the knoll at the back; paths leave by the left and right edges.
+
+**TS10x Spiral approach, the outlet open (after the escape)** (the same picture changed). Attach `TS10` only (the picture to change). Save as `TS10x.png`.
+```
+Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but the round stone slab has rolled out of the round doorway in the knoll and stands beside it, and the doorway is open and dark. Change nothing else. No text, letters, numbers, signs, symbols or handprints anywhere: every plaque, tag, rim, panel and dial face is smooth and blank.
+```
+*Check:* only the slab moved: beside the doorway, which is open. (Marc's Gemini made this one first; TS10, shut, was made from it.)
 
 **TC02 Lantern wall** (cave screen). Ways out: left to TC01, right to TC03, bottom to TC04. Attach `Fessk_Humming_Houses.jpeg` (the colours) and `docking_dark.jpg` (the camera). Save as `TC02.png`.
 ```
@@ -377,13 +383,13 @@ The look: a storybook painting with clean, even, dark outlines around every shap
 
 | Sitting | Pictures | About |
 |---|---|---|
-| Sitting 1: the way in (the landing to the far ledge) | 17 | 34 minutes |
+| Sitting 1: the way in (the landing to the far ledge) | 18 | 36 minutes |
 | Sitting 2: Ilvo, Fessk, the things and four close-ups | 10 | 23 minutes |
 | Sitting 3: the rest of the valley and the far hall | 14 | 28 minutes |
 | Sitting 4: the last three close-ups | 3 | 6 minutes |
-| **All** | **44** | **91 minutes** |
+| **All** | **45** | **93 minutes** |
 
-- Screens: TC01, TC02, TC03, TC04, TC05, TC06, TC07, TC08, TC09, TC10, TC11, TC12, TS01, TS02, TS03, TS04, TS05, TS06, TS07, TS08, TS09, TS10, TS11, TS12 (24), and the second pictures TS05b, TC02b, TC05b, TC07b, TC07c, TC09b, TC12b.
+- Screens: TC01, TC02, TC03, TC04, TC05, TC06, TC07, TC08, TC09, TC10, TC11, TC12, TS01, TS02, TS03, TS04, TS05, TS06, TS07, TS08, TS09, TS10, TS11, TS12 (24), and the second pictures TS05b, TS10x, TC02b, TC05b, TC07b, TC07c, TC09b, TC12b.
 - Close-ups: TU1, TU2, TU3, TU4, TU5, TU6, TU7.
 - Sheets: TP1, TP2, TP3, TP4, TP5, TP6.
 - **Not asked of Gemini, on purpose:** every sign, handprint, notch, bead, needle, beat light, bridge arm in motion, the water, and every number. The game draws them.
