@@ -1944,7 +1944,8 @@
       "blocks",
       "stones",
       "white blocks",
-      "pile"
+      "pile",
+      "piles"
      ],
      "box": [
       620,
@@ -1956,7 +1957,7 @@
      "carry": "big",
      "painted_in": "KA4",
      "spot": "arBlocks",
-     "at": "Big white blocks lie tumbled in the grass. They fell from the arch this afternoon.",
+     "at": "Big white blocks lie tumbled in the grass. They fell from the arch this afternoon. The Council's builders stacked the rest in two piles, out of sight.",
      "under": "You push one. It is far too heavy to lift.",
      "behind": "Small chips of white stone are scattered behind them.",
      "in": "Solid stone all through. A fresh crack shows bright white inside one block.",
@@ -1964,10 +1965,10 @@
      "states": {
       "later": "No blocks lie in the grass now. Each one is back in the arch."
      },
-     "note": "The blocks are a find (FINDS arch: a sum lock). Never say how many.",
+     "note": "The blocks are a find (FINDS arch: a sum lock of two piles). [Marc, 9 December: '1) a'] the piles are out of sight; the picture shows only a few. Never say how many.",
      "alt": {
       "flag": "archWhole",
-      "at": "No blocks lie in the grass now. Each one is back in the arch.",
+      "at": "No blocks lie in the grass now, and the two piles are gone. Every block is back in the arch.",
       "under": "Only flattened grass, where they lay.",
       "behind": "Behind that spot, the arch stands whole.",
       "in": "Every block is back in its place in the curve."
@@ -4163,7 +4164,7 @@
      "at": "A huge old tree, wider than a house. Somewhere inside it, something ticks.",
      "under": "Under the tree, great roots grip the ground like brown fingers.",
      "behind": "Behind the trunk, more trees stand in the grass.",
-     "in": "There is a big hole in the trunk. Tiny clocks hang in the dark there.",
+     "in": "There is a big hole in the trunk. A few tiny clocks hang in the dark there.",
      "invites": null,
      "states": {
       "evening": "The huge old tree, dark against the evening sky. The ticking inside sounds louder now."
@@ -4191,7 +4192,7 @@
      "at": "A tall hole in the trunk, dark inside. You hear soft ticking, many ticks at once.",
      "under": "Under the hollow, the bark is smooth, as if many hands have touched it.",
      "behind": "Behind the hanging clocks, the inside of the trunk is dark and smells of damp wood.",
-     "in": "Tiny clocks hang inside on strings, like fruit. Each one ticks to its own time.",
+     "in": "A few tiny clocks hang inside on strings, like fruit. Most hang higher up the trunk, out of sight.",
      "invites": null,
      "states": null,
      "note": "The 'in' line is the game's own start of the hollow find (FINDS chrono 'hollow', ask: 'You look in. Tiny clocks hang like fruit.'). Never give how many clocks: the count is the task."
@@ -4215,7 +4216,7 @@
      "carry": "fixed",
      "painted_in": null,
      "spot": "hbHollow",
-     "at": "Little round clocks on thin strings, each ticking at its own speed. Each one has a name on it.",
+     "at": "Little round clocks on thin strings, each ticking at its own speed. Each one has a name on it. You see only a few: most hang higher up the trunk, out of sight.",
      "under": "Under the clocks, the floor of the hollow is soft with old leaves.",
      "behind": "Behind them, only the dark wood of the trunk.",
      "in": "You cannot open a clock this small. Its tick is as quick as a heartbeat.",

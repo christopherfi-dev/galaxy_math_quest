@@ -76,11 +76,27 @@ Everything is **[Proposal]** unless it says [Source] or [Built]. Every new line 
 
 **The big map** still shows classmates on their squares, as before.
 
-## 4. Decisions waiting on Marc (not changed, as the main thread asked)
+## 4. Marc's answers to findings 1 to 3
 
-- **Finding 1:** the arch's lock counts 101 to 498 blocks, but the picture shows about eight. Now that the mended picture is in, the blocks are only in the "before" picture.
-- **Finding 2:** the Hollow Tree's lock is a 6 × 6 kind of question, but the picture shows 7 clocks.
-- **Finding 3:** the great clock shows 6:10 after the day turns.
+[Source: Marc, 9 December: "1) a 2) a 3) yes", through the main thread.] The lock numbers and the answer checks are unchanged. Every new line is DRAFT.
+
+**1. The White Arch** (the picture shows only a few blocks; the lock counts 101 to 498 in each pile)
+- The question now opens with the story: "The Council's builders stacked the fallen blocks in two piles, out of sight. One pile has 366 blocks. The other has 269. How many blocks in all?"
+- The look at the arch: "A broken arch of white stone. A few big blocks lie in the grass." (It said "Blocks lie all around.")
+- A tap on the blocks: "...They fell from the arch this afternoon. The Council's builders stacked the rest in two piles, out of sight."
+- The blocks in the visible-things list say the same. "look at piles" now finds them.
+- Once mended, the look at the blocks: "The grass is plain where the blocks lay, and the two piles are gone. Every block is back in the arch."
+- The lock's own open line already agrees: "The blocks roll back into place. The arch stands again."
+- To check: the question still begins with the game's own "Every block has its place. First you must count them." A child counts the piles by adding, not by looking. If Marc wants the word "count" gone there, it is one line.
+
+**2. The Hollow Tree** (the picture shows 7 clocks; the lock is a "groups of" question)
+- Looking in: "You look in. A few tiny clocks hang like fruit. Most hang higher up the trunk, out of sight."
+- The question: "Up there, they hang on branches. There are 9 branches. Each has 7 clocks. How many clocks in all?" My first try said "out of sight" twice in a row, so I shortened it.
+- A tap on the hollow, and the clocks, the hollow and the tree in the visible-things list, say the same: a few can be seen, and most hang higher up.
+
+**3. The great clock:** 6:10 after the day turns, as built. Its close-up line is approved. No change.
+
+Pictures of both questions at three sizes: `proposals/pictures_chronosia_painted_126_1/` (`arch_lock_*`, `hollow_lock_*`).
 
 ## 5. Tests
 
