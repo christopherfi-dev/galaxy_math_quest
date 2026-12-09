@@ -195,7 +195,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     if (full) { const { ctx, p, errs } = await open(w, h); await tally(p, 6);
       for (const pw of ['off', 'on']) {
         const res = await p.evaluate(pw => { const out = []; const t = TS(); if (pw === 'on') { tPowerBack(true); t.chief = 'free'; }
-          const o = window.tSay, oj = window.tjOpen; let cap = null; window.tSay = (x, b) => { cap = { x, b: (b || []).map(q => ({ l: q[0], k: q[3] || '' })) }; }; window.tjOpen = () => { cap = { x: '[panel]', b: [] }; };
+          const o = window.tSay, oj = window.tjOpen; let cap = null; window.tSay = (x, b) => { cap = { x, b: (b || []).map(q => ({ l: q[0], k: q[3] || '' })) }; }; window.tjOpen = function () { cap = { x: '[panel]', b: [] }; return oj.apply(this, arguments); };      /* [v128] the real panel too: a job now opens itself (no example first), and draws into it */
           Object.keys(TVIS).forEach(r => { t.room = r; const R = TALLY.api.ROOMS[r]; (R.spots || []).forEach(s => { if (s.exit || s.prop || (s.when && !s.when(t)) || s.id === 'chief') return; cap = null; try { tSpot(s.id); } catch (e) { cap = { x: 'EXC ' + e.message, b: [] }; } try { tjClose(); } catch (e) {} if (cap) out.push({ r, id: s.id, x: cap.x, b: cap.b }); }); });
           window.tSay = o; window.tjOpen = oj; return out; }, pw);
         const many = res.filter(x => x.b.length > 2), generic = res.filter(x => x.b.some(q => q.k === 'f' && !/^Look (under|behind|in) /.test(q.l)) || x.b.some(q => q.k === 'c' && !/^Take /.test(q.l))), exc = res.filter(x => /^EXC/.test(x.x));

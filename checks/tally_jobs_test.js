@@ -167,7 +167,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`${name}: J5: the two biggest rooms down to the safe line: the board holds, and asks how much was freed`, /How many units of power did you free up/.test(await desk()));
     const freed = P.power[order[0]] + P.power[order[1]] - 60;
     await p.evaluate(() => { $('tjn').value = String(tjNums2().need === 0 ? 1 : 999); $('tjok').click(); }); await sleep(150);
-    want(`${name}: J5: a wrong number says how to find it, in two steps, and gives no number`, /how much it came down.*Then add the two/.test(await msg()) && !/\d/.test(await msg()), await msg());
+    want(`${name}: J5: a wrong number says how to find it, in two steps, and gives no number but the child's own (v128: says what the answer did)`, /how much it came down.*Then add the two/.test(await msg()) && !/\d/.test((await msg()).replace(/\b999\b/g, '')), await msg());
     await p.evaluate(f => { $('tjn').value = String(f); $('tjok').click(); }, freed); await sleep(300);
     want(`${name}: J5: right: Mission Control has the power for the launch; no card (a small job)`, await p.evaluate(() => TJ().done.j5) && new RegExp(freed + ' units to spare').test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
     await readAll();

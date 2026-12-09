@@ -63,7 +63,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     want(`${name}: the visitors' book: the pilot's note found, the Voltara page too faint in the dark`, bk.f.pilot && !bk.f.voltara && bk.panel && /Too dim/.test(bk.txt) && !/Nomad/.test(bk.txt), JSON.stringify(bk.f));
     await p.evaluate(() => tjClose()); await sleep(200);
     await tap(p, 'book'); await btn(p, /Read the visitors' log/);
-    want(`${name}: the book's other button opens the visitors' book job (the Handbook's page first), never a dead panel`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && /Chapter 1/.test($('tjob').innerText)));
+    want(`${name}: the book's other button opens the visitors' book job itself (v128: no Handbook first), never a dead panel`, await p.evaluate(() => !!$('tjob') && !$('tjob').hidden && /Read each month's page/.test($('toy').innerText)));
     await p.evaluate(() => tjClose()); await sleep(200);
     want(`${name}: closing the job brings the menu back`, await p.evaluate(() => $('toy').hidden && !widget && $('wbtn').offsetParent !== null));
     // to the Entry Hall through the sliding door

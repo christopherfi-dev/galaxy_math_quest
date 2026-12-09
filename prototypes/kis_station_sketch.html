@@ -10224,7 +10224,10 @@ const tjOffered = job => { const J = TJ(); J.exAt = J.exAt || {}; return TJHELP[
 const TJOFFERLINE = 'Stuck? We can do a smaller one together first.' /* DRAFT line: main thread to check */;
 function tjHelpRow(kind, desk) { const J = TJ(); if (!TJHELP[kind] || J.done[kind] || (kind === 'j4' && J.j4 && J.j4.fixed)) return desk;
   TJHELPNOW = kind; const off = tjOffered(kind);
-  return desk + `<div class="row tjhelprow">${off ? `<p class="note tjoffer">${TJOFFERLINE}</p>` : ''}${tjBtn('tjshowme', off ? 'Do one together' : 'Show me', !off)}</div>`; }
+  const btn = tjBtn('tjshowme', off ? 'Do one together' : 'Show me', !off), note = off ? `<p class="note tjoffer">${TJOFFERLINE}</p>` : '';
+  const i = desk.lastIndexOf('<div class="row'), j = i < 0 ? -1 : desk.indexOf('</div>', i);      /* in the job's own last row of buttons: a new row would take picture space on a phone */
+  if (j < 0) return desk + `<div class="row tjhelprow">${note}${btn}</div>`;
+  return desk.slice(0, i) + note + desk.slice(i, j) + btn + desk.slice(j); }
 let TJHELPNOW = null, TJ4AT = null;      /* TJ4AT: the warmth job's screen the child was on (the chart, or a thermometer) */
 function tjShowMe(job) { const J = TJ(), h = TJHELP[job]; if (!h) return; J.exAt = J.exAt || {}; J.exAt[job] = tjMisses(job); const key = h[1](J), back = () => { try { h[2](); } catch (e) {} };
   J.tog = J.tog || {}; const old = J.tog[key]; if (!old || old.done) J.tog[key] = { k: 0, h: {}, done: !!(old && old.done) }; save(); tj6Stop();      /* one left half-way opens where the child left it */
@@ -10232,7 +10235,7 @@ function tjShowMe(job) { const J = TJ(), h = TJHELP[job]; if (!h) return; J.exAt
   TJEXRUN[key](back); }
 /* after any tap or Enter on a job screen: a second miss turns "Show me" into the offer, under the job's own line about the answer */
 function tjMissWatch() { setTimeout(() => { const b = $('tjshowme'), job = widget && widget.kind === 'tjob' && widget.job; if (!b || !TJHELP[job]) return;
-    if (tjOffered(job) && b.textContent !== 'Do one together') { b.textContent = 'Do one together'; b.classList.remove('quiet'); const r = b.parentNode; if (r && !r.querySelector('.tjoffer')) { const n = document.createElement('p'); n.className = 'note tjoffer'; n.textContent = TJOFFERLINE; r.insertBefore(n, b); } }
+    if (tjOffered(job) && b.textContent !== 'Do one together') { b.textContent = 'Do one together'; b.classList.remove('quiet'); const r = b.parentNode; if (r && !document.querySelector('#toy .tjoffer')) { const n = document.createElement('p'); n.className = 'note tjoffer'; n.textContent = TJOFFERLINE; r.parentNode.insertBefore(n, r); } }
     b.onclick = () => tjShowMe(job); }, 60); }
 document.addEventListener('click', tjMissWatch); document.addEventListener('keyup', e => { if (e.key === 'Enter') tjMissWatch(); });      /* for the tests: the step the child is on, and what it wants */
 const tjTogDone = key => { const J = TJ(); return !!(J.tog && J.tog[key] && J.tog[key].done); };
