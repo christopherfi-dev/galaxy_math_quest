@@ -144,7 +144,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.goto(FILE); await sleep(2500);
     const now = await p.evaluate(() => ({ ver: $('t_ver').textContent, mode: S.mode, at: C().at, room: CPAINT.api ? CPS().room : null, shown: !$('tallyview').hidden, kept: JSON.stringify({ done: C().done, fk: fSt('chrono').fk, inv: S.inv }) }));
     const room = { 'map by the tower': 'square', 'in the Quake Station': 'quake', 'in the black cave': 'darkcave', 'at Cougar Rock': 'cave', 'finds done, in the grove': 'grove' }[stage];
-    want(`H ${ver} (${v}), ${stage}: opens in 126 on its painted screen (${room})`, /126/.test(now.ver) && now.mode === 'chrono' && now.room === room && now.shown, now);
+    want(`H ${ver} (${v}), ${stage}: opens in 126 or later on its painted screen (${room})`, /12[6-9]/.test(now.ver) && now.mode === 'chrono' && now.room === room && now.shown, now);
     want(`H ${ver}, ${stage}: tasks, finds and the Bag kept`, now.kept === kept, [now.kept, kept]);
     want(`H ${ver}, ${stage}: no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
 

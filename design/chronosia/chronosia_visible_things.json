@@ -133,15 +133,15 @@
      ],
      "where": "at the mountain's foot, by the trail",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P4",
      "spot": "climber",
-     "at": "An old climber with kind eyes and two feelers in her grey hair. Clock shapes dot her coat, and a coil of rope hangs on her shoulder.",
-     "under": "You can't look under a person! Her boots are scuffed from many climbs.",
-     "behind": "A rolled blanket is tied on her back.",
+     "at": "An old climber, slow and strong, with kind eyes and moss on her shoulders. A coil of rope hangs over one shoulder, and she leans on a walking stick.",
+     "under": "You can't look under a person! Her boots are scuffed from many climbs, and her tail's heavy weight rests on the ground like an anchor.",
+     "behind": "Behind her, the long tail, and the trail up the mountain.",
      "in": "You can't look inside a person. She smiles and leans on her stick.",
      "invites": null,
      "states": null,
-     "note": "CONFLICT: the spot words say she 'sits' at the foot; Marc's KQ3 cut-out stands, leaning on a stick. Lines here say she stands. The game names her 'she' (FINDS mountain story), so 'her' is used. Her coat clocks have tiny painted hands: decoration, never a task (status 4)."
+     "note": "CONFLICT: the spot words say she 'sits' at the foot; Marc's KQ3 cut-out stands, leaning on a stick. Lines here say she stands. The game names her 'she' (FINDS mountain story), so 'her' is used. Her coat clocks have tiny painted hands: decoration, never a task (status 4). [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "rope",
@@ -160,13 +160,13 @@
      "carry": "fixed",
      "painted_in": "KQ3",
      "spot": "climber",
-     "at": "A long climbing rope, coiled neatly over her shoulder.",
+     "at": "A long climbing rope, coiled over her shoulder and across her coat.",
      "under": "Under the coil, her coat is worn thin.",
-     "behind": "It loops round behind her arm.",
+     "behind": "It loops round behind her back.",
      "in": "The rope is tight and strong. It smells of dust and sunshine.",
      "invites": null,
      "states": null,
-     "note": "Belongs to the climber; not for taking."
+     "note": "Belongs to the climber; not for taking. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "stick",
@@ -190,33 +190,6 @@
      "under": "Its tip is muddy from the trail.",
      "behind": "It is just one stick. Nothing hides behind it.",
      "in": "It is solid wood, with a knot near the top.",
-     "invites": null,
-     "states": null,
-     "note": null
-    },
-    {
-     "id": "blanket",
-     "words": [
-      "blanket",
-      "bedroll",
-      "pack",
-      "backpack",
-      "roll"
-     ],
-     "box": [
-      377,
-      475,
-      405,
-      560
-     ],
-     "where": "on the climber's back",
-     "carry": "fixed",
-     "painted_in": "KQ3",
-     "spot": "climber",
-     "at": "A rolled blanket on her back, tied with string.",
-     "under": "It rests on her pack, snug and tight.",
-     "behind": "Behind it, the grass and the trail.",
-     "in": "It is rolled up tight. It looks warm.",
      "invites": null,
      "states": null,
      "note": null
@@ -2967,15 +2940,15 @@
      ],
      "where": "left of middle, by the desk",
      "carry": "big",
-     "painted_in": "KQ1",
+     "painted_in": "P1",
      "spot": "watcher",
-     "at": "The Quake Watcher. Three eyes, all of them tired. A pencil sits behind one ear.",
-     "under": "You can't look under a person! The Watcher's boots are dusty.",
+     "at": "The Quake Watcher. Small and quick, but very tired: drooping eyes with dark rings under them. A thick log book is tucked under one arm.",
+     "under": "Small bare feet, and a short tail that droops low.",
      "behind": "Behind the Watcher, the round stone wall.",
-     "in": "You can't look inside a person. Small clock shapes are stitched on the Watcher's coat.",
+     "in": "You can't look inside a person! A pencil is tucked into the scarf.",
      "invites": null,
      "states": null,
-     "note": "CONFLICT kept from the brief: the game says 'her' (CSC quake see), Marc's KQ1 draws a man. Lines say 'the Watcher'. The words list keeps 'man' only if Marc decides the Watcher is a man."
+     "note": "CONFLICT kept from the brief: the game says 'her' (CSC quake see), Marc's KQ1 draws a man. Lines say 'the Watcher'. The words list keeps 'man' only if Marc decides the Watcher is a man. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "pencil",
@@ -2992,13 +2965,13 @@
      "carry": "fixed",
      "painted_in": "KQ1",
      "spot": "watcher",
-     "at": "A yellow pencil, tucked behind one ear. Its tip is worn short.",
-     "under": "Under it, messy brown hair.",
-     "behind": "It is tucked right behind the ear.",
+     "at": "A yellow pencil, tucked into the Watcher's red scarf. Its tip is worn short.",
+     "under": "Under it, the scarf's knot.",
+     "behind": "It is tucked deep into the scarf.",
      "in": "Just wood and a grey point, chewed a little at the end.",
      "invites": null,
      "states": null,
-     "note": "Belongs to the Watcher; not for taking."
+     "note": "Belongs to the Watcher; not for taking. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "desk",
@@ -4626,17 +4599,21 @@
      ],
      "where": "right of middle, on the grass",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P5",
      "spot": "family",
-     "at": "A family waits by the Hollow Tree, holding a tiny baby. They wear long coats with clock shapes on them.",
-     "under": "Under their feet, the soft grass.",
+     "at": "A family waits by the Hollow Tree: a tall, slow parent holding a tiny baby, and a small, quick parent beside them. They are waiting for the baby's first sunset.",
+     "under": "Under their feet, the soft grass. Two tails rest on it, one long and one short.",
      "behind": "Behind them, the open field and the far hills.",
-     "in": "No peeking inside people! Their coats have deep pockets, all buttoned up.",
+     "in": "No peeking inside people! The tall parent's coat has deep pockets.",
      "invites": null,
      "states": {
       "evening": "The family stands close together, faces turned to the setting sun."
      },
-     "note": "Prop kq4_family at 1420, 680 (box from propBox). Sheet: a one-eyed father in green, a blue parent in gold, the baby in a white wrap. The game's prop words name only 'her father'; this line uses 'family' and 'they'. Today's prop words say 'She has never seen a sunset,' which is the baby."
+     "note": "Prop kq4_family at 1420, 680 (box from propBox). Sheet: a one-eyed father in green, a blue parent in gold, the baby in a white wrap. The game's prop words name only 'her father'; this line uses 'family' and 'they'. Today's prop words say 'She has never seen a sunset,' which is the baby. [129] rewritten for Marc's Chronosians (DRAFT).",
+     "alt": {
+      "flag": "evening",
+      "at": "The family stands by the Hollow Tree in the sunset light. It is the baby's first one."
+     }
     },
     {
      "id": "baby",
@@ -4655,15 +4632,15 @@
      "carry": "big",
      "painted_in": "KQ4",
      "spot": null,
-     "at": "A tiny baby, fast asleep in a white wrap.",
-     "under": "Under the baby, two gentle arms.",
-     "behind": "Behind the baby, a parent's warm coat.",
+     "at": "A tiny baby, fast asleep in a cream wrap.",
+     "under": "Under the baby, two big gentle hands.",
+     "behind": "Behind the baby, the tall parent's coat.",
      "in": "The wrap is soft and warm. The baby sleeps on.",
      "invites": null,
      "states": {
       "evening": "The baby's eyes are open, looking at the colours in the sky."
      },
-     "note": "Part of the kq4_family cutout. Story 2c: waiting for her first sunset; her birth clock starts then (R21)."
+     "note": "Part of the kq4_family cutout. Story 2c: waiting for her first sunset; her birth clock starts then (R21). [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "baker",
@@ -4681,15 +4658,15 @@
      ],
      "where": "right, beside the family",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P4",
      "spot": "baker",
-     "at": "The baker from Tick Lane, in a white apron, holding a big round loaf.",
-     "under": "Under the baker's boots, a little flour has fallen on the grass.",
-     "behind": "Behind the baker, the evening field.",
+     "at": "The baker from Tick Lane, small and quick, in a flour-dusted apron, holding a big round loaf. \"I opened when the great clock struck, and everyone came at once.\"",
+     "under": "Under the baker's bare feet, a little flour has fallen on the grass.",
+     "behind": "Behind the baker, a short tail, dusted with flour too.",
      "in": "People don't open like boxes. The apron is dusted with flour.",
      "invites": null,
      "states": null,
-     "note": "Prop kq4_baker, only: evening. Conflict: the prop words and story 14a call the baker 'her'; Marc's KQ4 sheet draws a stout baker who reads as a man to me. Lines here avoid he and she.",
+     "note": "Prop kq4_baker, only: evening. Conflict: the prop words and story 14a call the baker 'her'; Marc's KQ4 sheet draws a stout baker who reads as a man to me. Lines here avoid he and she. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "evening"
     },
     {
@@ -5236,15 +5213,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P8",
      "spot": "runner_peach",
-     "at": "A runner in a peach shirt and shorts, with one big eye. They stretch their legs, ready to go.",
-     "under": "Under their quick feet, the warm cobbles.",
-     "behind": "Behind them, a wooden bench.",
-     "in": "You can't look inside a person! Their shirt has a little clock badge on it.",
+     "at": "A runner in peach, the smallest and quickest of all. They stretch one arm high. \"We all start together when the great clock strikes. Not before!\"",
+     "under": "Under their quick bare feet, the warm cobbles.",
+     "behind": "Behind them, a short tail that flicks up.",
+     "in": "You can't look inside a person! A plain round badge is pinned on the peach tunic.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_peach, only: day (they run home when the day turns). Prop words: stretching. Sheet: one eye, a clock badge, shirt and shorts (not a coat).",
+     "note": "Prop kq3_runner_peach, only: day (they run home when the day turns). Prop words: stretching. Sheet: one eye, a clock badge, shirt and shorts (not a coat). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5264,15 +5241,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P8",
      "spot": "runner_rose",
-     "at": "A runner in rose pink, with curly hair. One foot taps the cobbles.",
-     "under": "Under the tapping foot, a loose cobble clicks.",
+     "at": "A runner in rose pink, small and quick, with a short tail held up. They cannot keep still.",
+     "under": "Under their tapping foot, a loose cobble clicks.",
      "behind": "Behind them, the cobbled path to the west.",
-     "in": "No pockets on a running shirt. Just a clock badge.",
+     "in": "No pockets on a running tunic. Just a plain round badge.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_rose, only: day (they run home when the day turns). Prop words: tapping a foot. The sheet shows the runner standing; the tap would be the game's animation.",
+     "note": "Prop kq3_runner_rose, only: day (they run home when the day turns). Prop words: tapping a foot. The sheet shows the runner standing; the tap would be the game's animation. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5292,15 +5269,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P9",
      "spot": "runner_lilac",
-     "at": "A runner in lilac, with three eyes, all looking up at the great clock.",
+     "at": "A runner in lilac, a little taller than the quickest ones, looking up at the great clock.",
      "under": "Under them, the cobbles of the square.",
-     "behind": "Behind them, a tree and the grass.",
-     "in": "Inside a runner? Just more runner! They wear a clock badge, like the others.",
+     "behind": "Behind them, a bench and the grass.",
+     "in": "Inside a runner? Just more runner! They wear a round badge, like the others.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_lilac, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_lilac, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5320,15 +5297,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P9",
      "spot": "runner_blue",
-     "at": "A runner in blue, with two little feelers on top. Long legs, made for running far.",
-     "under": "Under their shoes, a crack between two stones.",
-     "behind": "Behind them, the bushes at the foot of the tower.",
-     "in": "A runner's shirt has no pockets. Only a round clock badge.",
+     "at": "A runner in sky blue, slim and fairly quick, bouncing on their toes.",
+     "under": "Under their bare feet, a crack between two stones.",
+     "behind": "Behind them, the tower and its door.",
+     "in": "A running tunic has no pockets. Only a plain round badge.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_blue, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_blue, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5348,15 +5325,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P10",
      "spot": "runner_mint",
-     "at": "A runner in mint green, with one big eye. They look tired of waiting.",
+     "at": "A runner in mint green, in between quick and slow. Their tail's weight just touches the ground.",
      "under": "Under them, the cobbles, smooth from many feet.",
-     "behind": "Behind them, the other runners stand in a loose line.",
-     "in": "There's no looking inside a runner. A clock badge sits on their shirt.",
+     "behind": "Behind them, the bench on the right.",
+     "in": "There's no looking inside a runner. A badge sits on their tunic.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_mint, only: day (they run home when the day turns). Conflict: the prop words say 'sitting down to rest. Then standing up again'; the KQ3 sheet draws this runner standing.",
+     "note": "Prop kq3_runner_mint, only: day (they run home when the day turns). Conflict: the prop words say 'sitting down to rest. Then standing up again'; the KQ3 sheet draws this runner standing. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5376,15 +5353,15 @@
      ],
      "where": "on the cobbles, right",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P10",
      "spot": "runner_gold",
-     "at": "A runner in gold, round and smiling, with three eyes and two feelers.",
-     "under": "Under them, the cobbles by the right-hand bench.",
+     "at": "A runner in gold, round and smiling, with hands on hips. Their long tail rests on the cobbles.",
+     "under": "Under them, the cobbles by the path.",
      "behind": "Behind them, the old trees on the right.",
-     "in": "No pockets here. A clock badge shines on the gold shirt.",
+     "in": "No pockets here. A round badge shines on the gold tunic.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_gold, only: day (they run home when the day turns). Conflict: the prop words say 'counting the minutes on her fingers'; the KQ3 sheet draws the arms at the sides. The prop words also use 'her'.",
+     "note": "Prop kq3_runner_gold, only: day (they run home when the day turns). Conflict: the prop words say 'counting the minutes on her fingers'; the KQ3 sheet draws the arms at the sides. The prop words also use 'her'. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5404,15 +5381,15 @@
      ],
      "where": "on the cobbles, right",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P11",
      "spot": "runner_coral",
-     "at": "A runner in coral, with pointed ears and a wide grin.",
+     "at": "A runner in coral, tall and slow, with a wide grin. Their long, heavy tail rests on the ground.",
      "under": "Under them, a tuft of grass pokes up between the stones.",
      "behind": "Behind them, the path to the east.",
-     "in": "You can't look inside a person! Their clock badge is pinned on straight.",
+     "in": "You can't look inside a person! Their badge is pinned on straight.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_coral, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_coral, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5432,15 +5409,15 @@
      ],
      "where": "on the cobbles, right",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P11",
      "spot": "runner_teal",
-     "at": "A runner in teal, with three eyes and two feelers. Very still, listening.",
-     "under": "Under them, the edge of the cobbles meets the grass.",
-     "behind": "Behind them, a bench and the trees.",
-     "in": "A running shirt, a clock badge, and nothing else.",
+     "at": "A runner in teal, the tallest and slowest of all, with moss on the shoulders. Very still, eyes closed, listening.",
+     "under": "Under them, a very long tail on the cobbles.",
+     "behind": "Behind them, the bench and the trees.",
+     "in": "A running tunic, a plain badge, and a little moss. Nothing else.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_teal, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_teal, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     }
    ]
@@ -6691,7 +6668,7 @@
      "carry": "fixed",
      "painted_in": "L1",
      "spot": "bakery",
-     "at": "The bakery. Loaves sit on shelves in its big window. The sign over it is blank.",
+     "at": "The bakery. Loaves sit on shelves in its big window. The sign over it is blank. Nobody knows when it opens now.",
      "under": "Under the window, a little striped awning keeps off the sun.",
      "behind": "Behind the bakery, the road winds on into the hills.",
      "in": "Through the window: round loaves on shelves. The smell of warm bread drifts out.",
@@ -6699,7 +6676,11 @@
      "states": {
       "evening": "The bakery window glows. The shelves are nearly empty."
      },
-     "note": "Story 14a: the baker of slow bread; the loaf is for the baby's first sunset. Evening shelves 'nearly empty' because the baker carried the loaf to the Hollow Tree: Proposal."
+     "note": "Story 14a: the baker of slow bread; the loaf is for the baby's first sunset. Evening shelves 'nearly empty' because the baker carried the loaf to the Hollow Tree: Proposal.",
+     "alt": {
+      "flag": "evening",
+      "at": "The bakery is open at last. Everyone in the lane came for bread at the same time."
+     }
     },
     {
      "id": "loaves",
@@ -8152,17 +8133,17 @@
      ],
      "where": "right, by the stair door",
      "carry": "big",
-     "painted_in": "KQ1",
+     "painted_in": "P1",
      "spot": "keeper",
-     "at": "The Tower Keeper. Old, with kind eyes and a white beard. A ring of tower keys hangs at the belt.",
-     "under": "Under the Keeper's boots, a worn spot in the floor.",
-     "behind": "Behind the Keeper, the heavy stair door.",
-     "in": "You can't look inside a person! A small bag hangs at the belt, too.",
+     "at": "The Tower Keeper. Old and slow, very tall and broad, with kind, sleepy eyes. Moss and tiny flowers grow on the shoulders. A ring of tower keys hangs at the belt.",
+     "under": "Big bare feet on the worn floor, and the round weight at the end of a long tail.",
+     "behind": "Behind the Keeper, a little empty nest sits in the moss on one shoulder.",
+     "in": "You can't look inside a person! The coat has deep, mossy pockets.",
      "invites": null,
      "states": {
       "later": "The Tower Keeper holds a rope that runs up into the gears above."
      },
-     "note": "Prop kq1_keeper_front at 1330, 640. CSC uses no he or she; neither does this line. The 'later' look (CSC keeper): after the clocks and before the quakes, one hand holds a rope to the great clock."
+     "note": "Prop kq1_keeper_front at 1330, 640. CSC uses no he or she; neither does this line. The 'later' look (CSC keeper): after the clocks and before the quakes, one hand holds a rope to the great clock. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "keys",
@@ -8579,15 +8560,15 @@
      ],
      "where": "left of the table, at the back",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P2",
      "spot": "sara",
-     "at": "Sara, the Senior Historian. She has three eyes and grey braids. She carries a very old map.",
-     "under": "Under Sara's feet, the bright stone floor.",
+     "at": "Sara, the Senior Historian. Old, slow and tall, with small round spectacles and moss on her shoulders. She carries a very old map.",
+     "under": "Under Sara, big bare feet and the heavy weight of her tail on the bright floor.",
      "behind": "Behind Sara, a white pillar.",
-     "in": "You can't look inside a person! A leather bag hangs at her side.",
+     "in": "You can't look inside a person! The map is rolled up tight in both hands.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_sara. Conflict: CWHO in the game says Sara has 2 eyes; KQ2 draws three (a third on the forehead)."
+     "note": "Prop kq2_sara. Conflict: CWHO in the game says Sara has 2 eyes; KQ2 draws three (a third on the forehead). [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "oldMap",
@@ -8631,15 +8612,15 @@
      ],
      "where": "front left of the table",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P2",
      "spot": "tim",
-     "at": "Tim, the Head of Astro-Tech Development. One big eye, and star charts in every pocket.",
-     "under": "Under Tim's boots, the cool floor.",
+     "at": "Tim, the Head of Astro-Tech Development. Small and quick, with brass goggles pushed up on his head, and star charts in every pocket.",
+     "under": "Under Tim, quick bare feet, and a short tail that flicks up.",
      "behind": "Behind Tim, the round table.",
      "in": "No looking inside Tim! Rolled-up charts stick out of every pocket.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_tim. One eye: matches CWHO."
+     "note": "Prop kq2_tim. One eye: matches CWHO. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "starCharts",
@@ -8660,12 +8641,12 @@
      "painted_in": "KQ2",
      "spot": null,
      "at": "Rolled-up star charts poke out of Tim's pockets.",
-     "under": "Under them, the pockets of a blue coat.",
-     "behind": "Behind them, Tim's coat.",
+     "under": "Under them, the pockets of Tim's vest.",
+     "behind": "Behind them, Tim's vest.",
      "in": "They are rolled tight. You see only dots and lines on the edges.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": "[129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "alex",
@@ -8684,15 +8665,15 @@
      ],
      "where": "front right of the table",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P3",
      "spot": "alex",
-     "at": "Alex, the Chief of Prehistoric and Robotic Studies. A small robot dog sits at his feet. It is watching you.",
-     "under": "Under Alex's boots, the stone floor.",
-     "behind": "Behind Alex, a big pack with straps.",
-     "in": "No looking inside Alex! His pack is full and buckled shut.",
+     "at": "Alex, the Chief of Prehistoric and Robotic Studies. Sturdy and cheerful, with small tools in the loops of a field vest. A small brass robot dog sits at his feet. It is watching you.",
+     "under": "Under Alex, wide bare feet on the stone floor.",
+     "behind": "Behind Alex, a long tail with a round weight at the end.",
+     "in": "No looking inside Alex! The vest's pockets are full of little tools.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_alex. Conflict: CWHO says Alex has 3 eyes; KQ2 draws two."
+     "note": "Prop kq2_alex. Conflict: CWHO says Alex has 3 eyes; KQ2 draws two. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "robotDog",
@@ -8712,13 +8693,13 @@
      "carry": "big",
      "painted_in": "KQ2",
      "spot": null,
-     "at": "A small robot dog made of brass. Its glass eyes follow you.",
+     "at": "A small robot dog made of brass. Its round eyes follow you.",
      "under": "Under the robot dog, four little metal paws.",
-     "behind": "Behind it, Alex's boots.",
+     "behind": "Behind it, Alex's long tail.",
      "in": "You can't open it. Something inside whirs quietly.",
      "invites": null,
      "states": null,
-     "note": "Part of kq2_alex. CWHO: Alex worries the robot is getting too smart."
+     "note": "Part of kq2_alex. CWHO: Alex worries the robot is getting too smart. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "zara",
@@ -8736,15 +8717,15 @@
      ],
      "where": "right of the table, at the back",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P3",
      "spot": "zara",
-     "at": "Zara, the Quantum Physics Director. She looks at things that are not there yet.",
-     "under": "Under Zara's feet, the hem of a long purple robe.",
+     "at": "Zara, the Quantum Physics Director. Tall and thin, in a long white coat and a lilac scarf. She looks at things that are not there yet.",
+     "under": "Under Zara, the hem of the long white coat, and a tail curled on the floor.",
      "behind": "Behind Zara, the long board on the wall.",
-     "in": "No looking inside Zara! Little clocks are sewn on her robe.",
+     "in": "No looking inside Zara! The coat has deep pockets, and her hands are in them.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_zara. Conflict: CWHO says Zara has 2 eyes; KQ2 draws three."
+     "note": "Prop kq2_zara. Conflict: CWHO says Zara has 2 eyes; KQ2 draws three. [129] rewritten for Marc's Chronosians (DRAFT)."
     }
    ]
   },
