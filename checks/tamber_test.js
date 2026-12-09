@@ -45,7 +45,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       return { shown: !tv.hidden && tv.dataset.mode === 'tamber', wrap: !!mw && getComputedStyle(mw).display !== 'none', others: others.every(o => getComputedStyle(o).display === 'none'), fill: r ? Math.max(r.width / box.width, r.height / box.height) : 0, room: TM().room, place: $('place').textContent, ver: $('t_ver').textContent }; });
     want(`A ${name}: Pine Ridge shows, painted, filling the picture box`, v.shown && v.wrap && v.room === 'ts01' && v.fill > 0.97, v);
     want(`A ${name}: no other world's stage shows`, v.others, v);
-    want(`A ${name}: the place name and the version`, v.place === 'Tamber · Pine Ridge' && /127/.test(v.ver), v);
+    want(`A ${name}: the place name and the version`, v.place === 'Tamber · Pine Ridge' && parseFloat((String(v.ver).match(/\d+(\.\d+)?/) || ['0'])[0]) >= 127, v);      /* 127 or later (the main thread, 10 December: 127 and 128 merged as 128) */
     await t.shot('A_land_' + name); want(`A ${name}: no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
 
   const { ctx, p, errs } = await open(1180, 745); await go(p); const t = T(p); await t.read();
