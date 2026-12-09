@@ -210,3 +210,24 @@ The main thread checks each sheet by code: the magenta cut out cleanly, every fi
 - the runners run home and the children run out when the day turns;
 - the story lines are rewritten for quick and slow folk ("they could meet, but arranging to meet was hard"), marked DRAFT for Marc;
 - the sundial's shadow stuck at 5:04, moving again when the clock is mended.
+
+---
+
+## Fixes after the first runs (9 December) [Proposal]
+
+What came back is in `proposals/pictures_chronosians_2026-12-09/` (README). Everything is usable except three things, each fixed by redrawing the sheet itself with one change. **Each in a new chat; attach only the sheet named** (the main thread sends them named).
+
+### P1b: the Keeper's clothes. Attach `P1.jpeg` only. Save as `P1b.png`.
+```
+Redraw the attached character sheet exactly: the same two people, the same poses, the same layout, the same style, on the same flat magenta background. No shadows, no text. Change only the top row, the Tower Keeper: instead of the brown coat, a long bottle-green keeper's coat with a high collar and two rows of brass buttons, a round brass-rimmed cap, and a gold scarf. Keep the moss and tiny flowers. In all four views, a small empty bird's nest sits on the left shoulder, and a big ring of old brass keys hangs at the belt. Do not change the bottom row.
+```
+
+### P2b: Sara's and Tim's clothes. Attach `P2.jpeg` only. Save as `P2b.png`.
+```
+Redraw the attached character sheet exactly: the same two people, the same poses, the same layout, the same style, on the same flat magenta background. No shadows, no text. Change only their clothes. Top row, Sara: instead of the brown coat, a long deep-red robe with wide sleeves, a cream shawl over her shoulders, and a light mint-green scarf. Keep her spectacles, the rolled map, the moss and the tiny flowers. Bottom row, Tim: instead of the khaki outfit, a dark-blue work overall with many pockets, each stuffed with rolled-up star charts, and a peach scarf. Keep his goggles.
+```
+
+### P5b: the baby. Attach `P5.jpeg` only. Save as `P5b.png`.
+```
+Redraw the attached character sheet exactly: the same family, the same poses, the same layout, the same style, on the same flat magenta background. No shadows, no text. Change only the baby: the newborn is a tiny Chronosian, not a human baby. A smooth, round, hairless head the colour of the quick parent's skin, big closed eyes, a tiny smile, and a tiny tail with a tiny round weight peeking out of the cream blanket.
+```
