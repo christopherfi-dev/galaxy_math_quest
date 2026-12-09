@@ -2061,3 +2061,11 @@ These are Marc's words, tidied. They are not on the form above.
   - [Proposal] Keep that find. The spell holds the boat itself: after the knots, the box tumbles out and the boat drifts back to its post, still held. The line about Level 6 is said only after that (DRAFT lines to come from the builder).
   - **Parts have four levels today** (124.16), so Level 6 is a promise of a later update, not a goal a child can reach yet.
 - **Still open:** (3) the White Arch after its find.
+
+### 9 December — the White Arch gets a mended picture; the boat's find and its spell work together
+
+- **Marc (verbatim):** "3) that seems weird? Should we not have another picture where it's fixed? About the arch. If there's something already there, then we don't need to worry about it. I thought you said that the boat look like they could reach it. But if they work together, then that would be even better"
+- **Decided:**
+  - **The White Arch: a new picture, mended** (choice A). Marc makes it in Gemini from `proposals/GMQ_Chronosia_Arch_Prompt_2026-12-09.md`, saved as `KA4-whole.png`. The game shows it once the arch's find is done.
+  - **The boat:** yes, the river is narrow, so the boat looks within reach. The time spell is why a child cannot wade out to it. The built find stays (count the knots; the tin box tumbles out), and the spell still holds the boat after it: "if they work together, then that would be even better".
+- **Done:** the prompt file sent to Marc. The painted Chronosia builder is told: swap in KA4-whole after the find (an alt picture by a state flag, as the piece already does), and line it up with KA4 as the evening copies were.
