@@ -2161,3 +2161,9 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc:** "Ok. Do option B. We never stopped. There's no reason to stop new things because you can run multiple builders at a time. It seems like I need to make a decision. Basically, I'm waiting on you to tell me to make that decision." [Source; "read" read as "run", "a video" as "I"]
 - **The lesson (standing):** when work is ready, start it. Builders run side by side; nothing waits for another job to finish. When a decision is needed, bring it to Marc at once, short, with a pick. Don't leave ready work sitting until he asks.
 - **Done:** `HANDOFF_Tamber_Build_2026-12-09.md` and a new Tamber builder thread (version 127, branch `claude/tamber-build-2026-12-09`): a one-page plan first, then building straight away; "Go to Tamber" in the Teacher menu for testers.
+
+### 9 December — item buttons A; Tally's examples after a miss
+
+- **Asked:** (1) buttons that name the thing a secret needs: A, B or C (pick A); (2) move Tally Station's 13 examples to after a miss now (pick yes).
+- **Marc:** "A. And yes." [Source]
+- **Done:** sent to the Stardust builder (`session_0175gYCWnyxqqYBiFJF6o86W`) as version 128: A on both stations (KIS: the drawer, the fuse box, the repair robot; Tally: Mop's battery, the empty plant bed become "Try something from your Bag"; Ravi's recorder, the cards, the two notes, the first-aid kit and the gifts stay), and all 13 Tally examples after a miss, the warmth job included if not already.
