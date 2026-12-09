@@ -13066,7 +13066,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
   function buildDraws(el, R) {
     el._draws = R.draws.map(function (d) {
       var g = document.createElementNS(SVGNS, 'svg'); g.setAttribute('viewBox', '0 0 2000 1125'); g.setAttribute('data-draw', d.kind);
-      g.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + (d.z || 1);   // z: a face on a thing the room redraws in front of the cadet (the round table) sits above it g.innerHTML = faceSVG(d); el.appendChild(g); return { el: g, d: d };
+      g.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + (d.z || 1); g.innerHTML = faceSVG(d); el.appendChild(g); return { el: g, d: d };   // z: a face on a thing the room redraws in front of the cadet (the round table) sits above it
     });
   }
   function tickBirth(t) {   // rule R21: each birth clock ticks with its own person; each keeps its own time, so each shows a different one
