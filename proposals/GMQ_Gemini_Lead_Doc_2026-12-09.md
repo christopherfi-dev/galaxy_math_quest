@@ -24,7 +24,9 @@ Change only the top row, the Tower Keeper. Instead of the brown coat: a long bot
 
 ## Job number 2: Sara's and Tim's clothes
 
-The attached sheet is this job's sheet. Its top row is Sara: her brown coat and teal scarf make her look like the Keeper, and that is why her clothes change. Change only their clothes. Top row, Sara: instead of the brown coat, a long deep-red robe with wide sleeves, a cream shawl over her shoulders, and a light mint-green scarf. Keep her spectacles, the rolled map, the moss and the tiny flowers. Bottom row, Tim: instead of the khaki outfit, a dark-blue work overall with many pockets, each stuffed with rolled-up star charts, and a peach scarf. Keep his goggles.
+The attached sheet is this job's sheet. Its top row is Sara: her brown coat and teal scarf make her look like the Keeper, and that is why her clothes change. Change only their clothes, the same in all four views. Top row, Sara: instead of the brown coat, a closed knee-length robe with wide sleeves and a back vent for her tail, in a warm deep red like brick (never pink or purple); a cream shawl over her shoulders, with the moss and tiny flowers on her head and a little on top of the shawl; and a light mint-green scarf tied as a snug triangle neckerchief, the same shape as her teal one now. Keep her spectacles and the rolled map. Bottom row, Tim: instead of the khaki outfit, dark-blue bib overalls, shorts length, over a plain light-grey short-sleeved tee, with a tail opening at the back; three pockets (one on the chest, two at the hips), each holding one or two plain rolled paper tubes; and the same tied neckerchief he wears now, in one even peach in all four views. Keep his goggles. Crisp dark outlines on every clothing edge.
+
+[Added 9 December, after Gemini asked: these are Gemini's own suggested defaults, locked by the main thread.]
 
 ## Job number 3: the baby
 
