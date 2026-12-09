@@ -50,8 +50,10 @@ Everything is **[Proposal]** unless it says [Source] or [Built]. The plan: `desi
 ## 4. Found while building (for you or Marc)
 
 1. **The White Arch's blocks and its lock** [Conflict]. The lock asks a sum of two piles of **101 to 498 blocks each** [Built: FLOCK sum]. KA4 paints about eight big blocks on the grass. A child who counts the painted blocks gets a number far from the question's. Options: (a) the question's words say the blocks were carried off and piled out of sight ("the Council's builders stacked the fallen stones in two yards"); (b) small stones, not blocks, in the words; (c) a different lock for the arch (the story thread's). The mended picture (Marc's KA4-whole) swaps in by a flag once it comes (`C().pr.archWhole`, `ROOMS.arch.alt`).
-2. **Classmates on Chronosia** (124.18) were drawn on the map of squares; on the painted screens they are **not drawn yet**. The piece can show them (as on Tally Station); the game must place each classmate on their painted screen. Not built in 126.
-3. **Two sundials, the tin box's drift, story things not painted** (decisions 3, 10, 14): unchanged, as you asked.
+2. **The Hollow Tree's clocks and its lock** [Conflict, the same kind]. The lock asks "There are 6 branches. Each has 6 clocks. How many clocks in all?" (2 to 9 of each) [Built: FLOCK times]; KB1 paints seven tiny clocks in the hollow, which the game draws ticking. A child who counts sees 7. Options as for the arch: the words say most clocks hang out of sight, higher up the trunk; or the game draws the task's own number of clocks while the task is open.
+3. **The great clock after the day turns** [Proposal]: it shows 6:10 (just after the seventh quake, 5:34 to 6:09) and its close-up says "It runs again. Tick, tock." (DRAFT). Tick Lane's door clocks follow it (rule R12). Marc may want a different time.
+4. **Classmates on Chronosia** (124.18) were drawn on the map of squares; on the painted screens they are **not drawn yet**. The piece can show them (as on Tally Station); the game must place each classmate on their painted screen. Not built in 126.
+5. **Two sundials, the tin box's drift, story things not painted** (decisions 3, 10, 14): unchanged, as you asked.
 
 ## 5. Tests
 

@@ -13933,7 +13933,7 @@ const CPT = {
   ringStones: () => { cpWalk([17, 10]); return cpSay(C().finds.indexOf('sundial') >= 0 ? cDial() : 'A ring of old stones round a patch of bare earth. The ground sounds hollow here.', [['Dig in the ring', () => cpSay(cDig()), 1]]); },
   wisp: () => { if (!WISPON.on) return cpSay('A faint glimmer over the water. It is gone before you can reach it.'); startWisp({ x: 8, y: 8, painted: 1 }); }
 };
-function cpSpot(id) { if ((NET && NET.moved) || (widget && widget.kind !== 'cpaint')) return true;      /* nothing answers under the box "Your game is open on another iPad", or while a task is open */ if (CPT[id]) { CPT[id](); return true; } if (CPF[id]) return cpFind(CPF[id]);
+function cpSpot(id) { if ((NET && NET.moved) || (widget && widget.kind !== 'cpaint')) return true;      /* nothing answers under the box "Your game is open on another iPad", or while a task is open */ if (id === 'greatClock' || /^doorClock/.test(id)) return false;      /* the clock opens big, in the picture (the piece's close-up) */ if (CPT[id]) { CPT[id](); return true; } if (CPF[id]) return cpFind(CPF[id]);
   const v = cpVisAt(id); if (v) { cpSay(v); return true; } return false; }
 /* ways the story holds shut [Built: CSC tower door, the gear door, the bolt; FINDS door] */
 function cpShut(id) { const k = CK();
@@ -13991,7 +13991,7 @@ function cpBig(open) { CPAINT.big = !!open; const v = $('tallyview'); if (v) v.h
   return ''; }
 const CHRONO_HOST = { world: 'chrono', idp: 'c-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {},
   state: () => CPS(), save: () => save(), say: (text, btns) => cpSay(text, (btns || []).map(b => [b[0], b[1], b[2]])), spot: id => cpSpot(id), thing: () => true, arrive: (to, from) => cpArrive(to, from), shut: id => cpShut(id),
-  propOn: id => cpPropOn(id), drawOn: (k, s, d) => cpDrawOn(k, d), drawText: d => d.kind === 'eightClocks' ? cpClockTimes() : null, wispsOff: () => !WISPON.on,
+  propOn: id => cpPropOn(id), drawOn: (k, s, d) => cpDrawOn(k, d), drawText: d => d.kind === 'eightClocks' ? cpClockTimes() : null, clockTime: () => cDayTurns() ? [6, 10] : null, clockWords: id => cDayTurns() ? (id === 'greatClock' ? 'The great clock, up close. It runs again. Tick, tock.' : 'A door clock, up close. It ticks with the great clock.') : (id === 'greatClock' ? 'The great clock, up close. Its hands have stopped. The day is stuck.' : 'A door clock, up close. Its hands have stopped too.'),      /* DRAFT */      /* [Proposal] once the day turns the great clock runs: it shows 6:10, just after the seventh quake (5:34 to 6:09) */ wispsOff: () => !WISPON.on,
   paused: () => !S || !cpOn() || CPAINT.big || !!(NET && NET.moved), cadet: () => myCadet(), walk: () => { CPAINT.said++; if (widget && widget.kind === 'cpaint') closeToy(); } };
 /* CHRONO PAINTED: end */
 
