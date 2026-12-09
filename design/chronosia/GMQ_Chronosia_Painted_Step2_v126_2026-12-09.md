@@ -57,5 +57,38 @@ Everything is **[Proposal]** unless it says [Source] or [Built]. The plan: `desi
 
 ## 5. Tests
 
-See section 6 of the send-back. New: `checks/chronosia_painted_test.js` (in the spirit of `story_sample_test.js`): landing at three sizes; all 70 ways out walked in the game, the shut ones answering until the story opens them; every find tapped where it lies, its verb, its task opened and answered with the game's own `fQ`; the key trail (sundial, boat, tin box); the places; the day turning; typed words; the big map; closing and reopening; old saves from 124.21 and 125.1 at five stages; the moved box.
-**Changed:** the tests of the map of squares and its model (`chronosia_test`, `chronosia_story_test`, `chronosia_links_test`, `case_test`, `finds_test`, `lantern_chain_test`, `time_wisps_test`, `near_tile_test`, `false_endings_test`, `standards_build_clock_test`, `standards_build_stretch_test`, `music_wire_test`, `tap_words_test`) now switch the painted view off (`gmq-cpaint`), because they walk the map of squares; the model they check is unchanged. Painted Chronosia is checked by the new test.
+**New**
+- `checks/chronosia_painted_test.js` (221 checks, in the spirit of `story_sample_test.js`):
+  - landing at three sizes, and all 70 ways out walked in the game (the shut ones answer until the story opens them);
+  - every find tapped where it lies, with its verb, and its task opened and answered with the game's own `fQ`;
+  - the key trail (sundial, boat, tin box), the places, the day turning, typed words and the big map;
+  - closing and reopening, old saves from 124.21 and 125.1 at five stages, and the moved box.
+- `checks/chronosia_walk_test.js`: the furniture check the painted rooms thread asked for (every stand and every way out can be reached on foot; nobody stands inside a thing).
+- `checks/chronosia_vis_sync.py`: the game's `CVIS` is the visible-things list.
+
+**Changed, and why**
+- The tests of the map of squares and its model now switch the painted view off (`gmq-cpaint`), because they walk the map of squares. The model they check is unchanged. Painted Chronosia is checked by the new test. They are `chronosia_test`, `chronosia_story_test`, `chronosia_links_test`, `case_test`, `finds_test`, `lantern_chain_test`, `time_wisps_test`, `near_tile_test`, `false_endings_test`, `standards_build_clock_test`, `standards_build_stretch_test`, `music_wire_test`, `tap_words_test` and `small_keyboard_test` (its Go buttons on Chronosia's map).
+- `story_sample_test`: an old save must open "in 125 or later" (it asked for 125; the game now says 126).
+- `rooms_test`: the board route; the cave now leads into the dark cave.
+- `rooms_sheet_cut.py`: KQ1 and KQ2 (the papers), and the mirrored keeper_back.
+
+**Passed** (on 1b5689d; the merge of `claude/charming-darwin-bm6rjs` brought no change to the game, the rooms piece or the checks):
+- the painted tests: `chronosia_painted_test` and `chronosia_walk_test`;
+- the rooms tests: `rooms_test`, `rooms_dress_test`, `rooms_alive_test`, `rooms_life_test`, `rooms_doors_book_test` and `rooms_stardust_walk_test`;
+- the Chronosia tests: `chronosia_test`, `chronosia_story_test`, `chronosia_links_test`, `case_test`, `finds_test`, `time_wisps_test`, `lantern_chain_test` and `false_endings_test`;
+- the near tests: `near_tile_test`, `near_crowd_test` and `near_places_test`;
+- the layout and play tests: `moved_box_test`, `one_screen_test`, `small_keyboard_test`, `still_picture_test`, `tap_words_test`, `tally_test`, `tally_look_test`, `station_playthrough_test`, `story_sample_test` (375 checks), `standards_build_clock_test`, `standards_build_stretch_test` and `music_wire_test`;
+- the number and sync checks: `tally_rooms_sync.py`, `chronosia_vis_sync.py`, `chronosia_visible_check.py`, `upgrade_numbers_check`, `chronosia_t1_check` to `chronosia_t4_check` and `parse_check`.
+- `setMates` is still 2 in `docs/rooms/index.html`.
+
+**Found by the tests and fixed**
+- My change for "papers above the table" had turned the end of one line into a comment, so **no screen with drawings could be built**. `chronosia_painted_test`, `rooms_test` and `rooms_dress_test` caught it. It is fixed, all three were run again and pass, and the play pictures were made again after the fix.
+
+**Not run**
+- `class_update_test`: it needs the class copy and the new copy (it runs before the class link is updated, which is the main thread's step).
+- The rest of the full set: battle, server, live, Voltara, Xylophora, small worlds and the other Tally jobs tests. This work touches only Chronosia and the rooms piece.
+- A real iPad, and WebKit (Safari's engine). All runs are on Chromium on Linux.
+
+**Shortcuts**
+- `music_wire_test` checks Chronosia's music on the map of squares. With the painted view on, I did not check by ear that the Chronosia music still plays.
+- Two lanes ran side by side. No test failed only for timing.
