@@ -1228,6 +1228,7 @@ B += ["# Tamber in Gemini: the prompt book", "",
       "(`design/tamber/tamber_visible_things.md`) comes from the same table. Everything is **[Proposal]**. The places, things and "
       "creatures are yours [Source: your Tamber package]: the screens and paths from `MAP_AND_CONTENT.md` and `world_graph.json`, the "
       "looks from the drafts in `sources/text/` and your two pictures.",
+      "**Where Tamber is [Source: Marc, 9 December]:** a moon in Galaxy Metrica, with Chronosia and Xylophora (\"Tamber will be a moon in the Chronosia galaxy\").",
       f"**The look in this copy: {LOOK}, {L['name']}.** It waits on your decision D1 (`GMQ_Tamber_Review_v1_2026-12-08.md`, section 4). "
       "If you choose another, the main thread runs the script again and every box changes at once.", "", "---", "",
       "## 0. The short version", "",

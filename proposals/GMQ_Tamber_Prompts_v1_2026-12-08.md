@@ -2,6 +2,7 @@
 
 **Date:** 8 December 2026. **From:** the Tamber thread. **For:** Marc, to run in Google Gemini.
 **Made by** `checks/tamber_promptbook.py` from one table, so every box carries the same style words, and the visible-things list (`design/tamber/tamber_visible_things.md`) comes from the same table. Everything is **[Proposal]**. The places, things and creatures are yours [Source: your Tamber package]: the screens and paths from `MAP_AND_CONTENT.md` and `world_graph.json`, the looks from the drafts in `sources/text/` and your two pictures.
+**Where Tamber is [Source: Marc, 9 December]:** a moon in Galaxy Metrica, with Chronosia and Xylophora ("Tamber will be a moon in the Chronosia galaxy").
 **The look in this copy: C, a middle way: Marc's Tamber colours and light, with the game's clean outlines.** It waits on your decision D1 (`GMQ_Tamber_Review_v1_2026-12-08.md`, section 4). If you choose another, the main thread runs the script again and every box changes at once.
 
 ---

@@ -3,6 +3,7 @@
 **Date:** 8 December 2026. **From:** the Tamber thread. **For:** the main thread, then Marc.
 **Read:** Marc's package (`design/tamber/Tamber_Handoff_2026-12-08/`: the five design files, the two JSON files, the five pictures, and the drafts in `sources/text/`), `CLAUDE.md`, and the Tally Station and Chronosia prompt books.
 Everything is **[Proposal]** unless it says [Source] or [Conflict].
+**Decided since [Source: Marc, 9 December]:** Tamber is a moon in Galaxy Metrica, with Chronosia and Xylophora. The main thread decided D1 to D3 for him (C, A, A), and he chose Grade 4 and help after a miss.
 
 ---
 
