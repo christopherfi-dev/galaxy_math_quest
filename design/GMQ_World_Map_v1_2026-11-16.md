@@ -46,6 +46,7 @@ UNIVERSE
 │       ├── Task 2: Efficient Use of Alien Resources
 │       ├── Task 3: Roofing Challenge
 │       └── Task 4: Designing the Xylophora Colony
+│   └── Moon Tamber ........... [Source: Marc, 9 December: "Tamber will be a moon in the Chronosia galaxy"] (design/tamber/; the Tamber thread)
 │
 ├── GALAXY GEOMETRICA (Shapes)
 │   └── Planet Zephyron ....... Quest 1: Stranded on Zephyron: The Engine Core Quest
@@ -58,6 +59,8 @@ UNIVERSE
         ├── Task 1: Food Shopping (Levels 1–2)
         └── Task 2: Graphing our Data (Levels 1–4)
 ```
+
+**Many worlds in each galaxy** [Source: Marc, 9 December: "The goal is to have multiple planets/moons in each galaxy eventually"]. Tamber, a moon in Galaxy Metrica, is the first one added.
 
 **Where the names come from**
 - **Galaxies, planets, quests and task titles:** [Source] the student site's menus and pages.

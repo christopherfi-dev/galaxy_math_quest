@@ -2106,3 +2106,18 @@ These are Marc's words, tidied. They are not on the form above.
 - **Sent:** `proposals/GMQ_Chronosia_Arch_Prompt_2026-12-09.md` and `KA4.jpeg` to attach. One picture: KA4-whole, the White Arch mended.
 - **Received, Archive_18 (5 files):** TS05, TS05b, TS10 (shut) and TS02, checked and saved by code in `proposals/pictures_tamber_2026-12-09/` (README). Passed to the Tamber thread. The fifth file was TP4 again, the same picture as before, so **TU7 (a smooth rim) is still needed**; asked again.
 - **Received, Archive_19 (2 files):** **KA4-whole** (the arch mended) and **TU7** (the rim one smooth ring). Both line up with the pictures they change (difference images: only the arch, only the rim). KA4-whole saved as `proposals/pictures_chronosia_painted_2026-11-29/KA4-whole.webp` and made into the game's sizes (`docs/rooms/img/ka4w_*`, `checks/chronosia_make_images.py`); the painted Chronosia builder wires it in. TU7 saved by code. **Every Tamber picture and every Chronosia picture asked for is now here.**
+
+### 9 December — Tamber's place: a moon in Chronosia's galaxy
+
+- **Marc:** "Tamber will be a moon in the Chronosia galaxy. The goal is to have multiple planets/moons in each galaxy eventually"
+- **Recorded:** Tamber is a moon in Galaxy Metrica, with Chronosia and Xylophora (the main thread's [Proposal] of 8 December, now decided). His aim, many planets and moons in every galaxy, is written into `design/GMQ_World_Map_v1_2026-11-16.md` (the map's tree and a line under it). Told to the Tamber thread.
+
+### 9 December — 126 (painted Chronosia) on the preview
+
+- **Done:** 126 reviewed, tested and on the preview. Chronosia walks through the painted screens; "map" opens the big map; no ship is drawn anywhere (the big map drew one; fixed). Every test passes (see `checks/RUN_ALL.md`).
+- **Asked of Marc [Proposal], short:** (1) the arch's lock adds two piles of 101 to 498 blocks, but the picture shows about 8 blocks; (2) the Hollow Tree asks for up to 9 × 9 clocks, but the picture shows 7; (3) after the day turns, the great clock reads 6:10.
+- **Marc answered:** "1) a 2) a 3) yes".
+  - **The arch:** the words say the builders stacked the fallen stones in two piles, out of sight. The lock's numbers are unchanged.
+  - **The Hollow Tree:** the words say most clocks hang higher up the trunk, out of sight. The lock's numbers are unchanged.
+  - **The great clock** reads 6:10 after the day turns (as built).
+  - Passed to the painted Chronosia builder for 126.1, with the mended arch and classmates on the painted screens.
