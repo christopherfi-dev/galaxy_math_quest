@@ -2047,3 +2047,17 @@ These are Marc's words, tidied. They are not on the form above.
   - **(C) Tally stays as it is;** only the three KIS lines change.
   - Pick: A.
   - Cost: about half a day with tests for the Stardust builder (Tally), and an hour for the KIS lines. Then a new version for the preview.
+
+### 9 December — painted Chronosia: the ship and the boat
+
+- **Asked by the main thread:** three things from the painted Chronosia builder's step 1 that change what a child sees: (1) no ship on the Landing Field; (2) KD4's river is narrow, so the boat looks within reach; (3) the White Arch stays broken in the picture after the story says it stands whole.
+- **Marc (verbatim, dictated):** "1) is fine 2). three notches had touch on it and have it described the boat and they say the boat is tight by a time spell. New engine core reaches level six, come back and see if you can break it. So a potential like Easter egg for future updates that we can do where they could maybe get on the boat in the river and go explore the parts of the world"
+- **As the main thread reads it** (dictation; "tight" is read as "tied", "new" as "when"):
+  1. **No ship on the Landing Field: fine.** Nothing is drawn. No line may say the ship is on the field.
+  2. **The boat: no new picture.** A tap on the boat describes it and says a time spell holds it to its post. That is why a child cannot wade out to it. Its words end, roughly: "When your Engine Core reaches Level 6, come back and see if you can break it."
+  3. **An idea for a later update (Marc's):** a child gets on the boat and explores other parts of the world along the river.
+- **Checked by the main thread:**
+  - **The boat's find must still work.** Today's boat is a step on the cougar's key trail (`FINDS` boat): the child counts the knots on its ropes, "The knots fall loose. The boat bumps the bank. A tin box rolls onto the grass."
+  - [Proposal] Keep that find. The spell holds the boat itself: after the knots, the box tumbles out and the boat drifts back to its post, still held. The line about Level 6 is said only after that (DRAFT lines to come from the builder).
+  - **Parts have four levels today** (124.16), so Level 6 is a promise of a later update, not a goal a child can reach yet.
+- **Still open:** (3) the White Arch after its find.
