@@ -37,7 +37,7 @@
 | **Try-out link** (`docs/try.html`) | **124.21**, no meta | Moves with the class link: `grep -v '^<meta name="gmq-api"' docs/index.html > docs/try.html`, then `checks/try_link_test.js`. |
 | **Preview** (`docs/next/index.html`) | **126.3** | Painted Chronosia with the mended arch and classmates; the iPad remembers the class code and name. Pages branch `claude/trusting-edison-vl78nc` at 2d63993. |
 | **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Updated by Marc on 7 December from his Mac (`S=gmq`). |
-| **Work branch** (`claude/charming-darwin-bm6rjs`) | **128** (126.3 plus 128) | Everything above, plus the Chronosians pictures, prompts, the Gemini lead doc and the website steps. |
+| **Work branch** (`claude/charming-darwin-bm6rjs`) | **128.1** (126.3 plus Tamber 127, 128 and 128.1; one label) | Everything above, plus the Chronosians pictures, prompts, the Gemini lead doc and the website steps. Not yet on the preview. |
 
 **Publish the preview:** copy the game file to `docs/next/index.html`, commit, then `git push origin claude/charming-darwin-bm6rjs:claude/trusting-edison-vl78nc`. It's a fast-forward; merge `origin/claude/trusting-edison-vl78nc` first if another thread pushed there. Check live with curl until the page shows the new "Sketch version".
 
@@ -78,7 +78,7 @@ The three builders below send their reports to the old main thread (`session_017
 - **Head:** 3470957.
   - tamber_test 122/122, tamber_number_check 60, tamber_visible_check 1059.
   - "Teacher shortcut" removed from the first story box.
-  - **"127 ready" has not come yet:** the shared-engine tests were still running.
+  - **"127 ready" came (10 December, early):** 32d3cd1, on top of 128 (take 32d3cd1, never e6da248: that one has conflict markers). Merged into the work branch with 128 and 128.1 (see 3.6). The main thread played tamber_test with pictures (122/122) and looked at them at iPad size: fine.
 - **When it comes:** review it (§1), merge it, run everything, then put it on the preview.
 - **Then bring Marc:**
   - [Proposal] the shutter can be solved by guessing. Ask "How many beats will this way take?" before it runs. Pick: yes.
@@ -95,10 +95,10 @@ The three builders below send their reports to the old main thread (`session_017
     - after a second miss, or "Show me", the example is done together, on smaller numbers.
 - **"128 ready" came (10 December, early):** head 6c8d4cf. Build note: `proposals/GMQ_Stardust_Build_128_v1_2026-12-09.md`. Pictures: `proposals/pictures_stardust_128_2026-12-09/`.
 - **Merged into the work branch** (f40755c; the notes conflict kept both sides). The game says "Sketch version 128".
-- **Full test run started** by the old main thread: logs in its scratchpad `run128/` (not visible to you). If no result is recorded in `checks/RUN_ALL.md`, run it again: every `checks/*_test.js` in three lanes, the Python checks, then `class_update_test.js` from `docs/index.html` and from `docs/next/index.html`.
+- **Full test run:** the first two runs were lost (one stopped to merge 127, one to a container restart). A third run on 128.1 (with 127) was started by the old main thread in its scratchpad `run1281/`. If `checks/RUN_ALL.md` has no 128.1 full-run entry, run it again yourself: every `checks/*_test.js` in three lanes, the Python checks, then `class_update_test.js` from `docs/index.html` and from `docs/next/index.html`.
 - **Pictures and DRAFT lines looked at:** fine.
 - **Sent back as 128.1:** J3 (the shuttle's log) asks "On which day did something start pulling the shuttle?", but a wrong day's line says "a planet's pull helped it along", so the question reads two ways. Reword it, and add a check that no wrong day's line says "pull".
-- **After 128.1:** merge it, run the Tally set, put it on the preview, then tell Marc. Bring him the build note's four [Proposal]s, in one short list:
+- **128.1 came and is merged** (3c4e167; the work branch 53bba99). **Next:** when the full run passes, put 128.1 on the preview, then tell Marc. Bring him the build note's four [Proposal]s, in one short list:
   1. The offer after the second miss is a button, not a screen that opens by itself.
   2. The job's numbers stay after the example.
   3. J4 keeps Mission Control's walk-through after 3 misses, as well as the new offer after 2.
@@ -119,6 +119,8 @@ The three builders below send their reports to the old main thread (`session_017
 - Read every DRAFT line in its words.
 
 ### 3.6 Merging three versions into one file
+
+**Done for 127 and 128 (10 December, early):** both merged, under one label, **"Sketch version 128.1"** (it holds Tamber 127). `tamber_test.js` now accepts 127 or later. Only 129 is still to come: it must merge the work branch first (told).
 127, 128 and 129 all change `prototypes/kis_station_sketch.html`.
 - Merge whichever is ready first, then tell the other two builders to merge the work branch before their next change.
 - Keep one "Sketch version" label: the newest version merged.
@@ -155,8 +157,8 @@ The three builders below send their reports to the old main thread (`session_017
 
 | Thread | Session id | State | Branch |
 |---|---|---|---|
-| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127, final tests running | `claude/tamber-build-2026-12-09` |
-| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 merged (f40755c); 128.1 (the J3 "pull" line) sent back | `claude/stardust-build-2026-11-30` |
+| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127 merged (in 128.1); waits for Marc's words after he plays it; part 2 later | `claude/tamber-build-2026-12-09` |
+| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); holds | `claude/stardust-build-2026-11-30` |
 | **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129, step 4 done; next the full test run; then the b-sheets | `claude/chronosia-painted-2026-12-08` |
 | **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done: the book, all 45 pictures checked. Part 2 (surface quests, map panes TC08) comes later. | `claude/tamber-2026-12-08` |
 | **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; holds until Marc has played them | `claude/story-sample-2026-12-08` |
