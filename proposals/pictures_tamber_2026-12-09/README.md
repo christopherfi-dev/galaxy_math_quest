@@ -11,7 +11,9 @@ Made by Marc in Gemini from `proposals/GMQ_Tamber_Prompts_v1_2026-12-08.md`, sen
 - **TS02** (`Gemini_Generated_Image_2vt0b12vt0b12vt0 (1).jpeg`): paved paths now drawn, off the left edge, off the right edge, and up through the back.
 The first tries of TS05, TS05b and TS02 are in the git history.
 
-**Still to come from Marc:** TU7 again (a smooth rim). The fifth file in Archive_18 (`Gemini_Generated_Image_d8i7rvd8i7rvd8i7.jpeg`) is TP4 again, the same picture as before (not kept).
+The fifth file in Archive_18 (`Gemini_Generated_Image_d8i7rvd8i7rvd8i7.jpeg`) was TP4 again, the same picture as before (not kept).
+
+**TU7 again (Archive_19, 9 December):** `Gemini_Generated_Image_x3a7gpx3a7gpx3a7.jpeg` (2720 x 1531, saved at 2720 x 1530). The rim is one smooth ring, with no joins; it lines up with the first TU7 (only the rim changed). **All of the book's pictures are now here.**
 
 | Code | Marc's file (Gemini's name) | Was here as |
 |---|---|---|
