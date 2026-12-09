@@ -11,7 +11,7 @@ Marc, 2 December: "Anything that mentions in a description... it must be somethi
 ## The rules of the list
 
 - `carry`: **carry** (the child can take it), **big** (it moves or can be used, but is too big to take), **fixed**, **gap** (a space to look into), **far** (seen across the valley or the chasm).
-- `painted_in`: the picture whose box asks for it. A thing on a magenta sheet (TP1 to TP6) is a cut-out the game places, moves or takes away. `null`: the game draws it (a sign, a handprint, a needle, a sound).
+- `painted_in`: the picture whose box asks for it. A thing on a magenta sheet (TP1 to TP6) is a cut-out the game places, moves or takes away. `null`: the game draws it (a sign, a handprint, a needle, a sound), or Gemini painted it though no box asked for it (its `note` says so; for example the bench in TC10).
 - `states`: what a thing says in a second picture of the same screen (TS05b, TC02b, TC05b, TC07b, TC07c, TC09b, TC12b).
 - **Signs, handprints, notches and beads are drawn by the game,** so they match everywhere (the review, section 2.8).
 - **Finds under things** (the lantern behind the rest stone, the top under a mat, the tag under the sledge, the tile under the bench) are in `under` or `behind` only.
@@ -34,7 +34,7 @@ Marc, 2 December: "Anything that mentions in a description... it must be somethi
 | TC07 Keeper's ledge | 18 | 2 | 2 | 0 |
 | TC08 Watch steps | 8 | 0 | 0 | 0 |
 | TC09 Cold Store | 16 | 3 | 4 | 0 |
-| TC10 Lift Well | 10 | 0 | 2 | 0 |
+| TC10 Lift Well | 11 | 0 | 2 | 1 |
 | TC11 Deep Store | 7 | 1 | 1 | 0 |
 | TC12 Service passage | 5 | 0 | 0 | 0 |
 | TS01 Pine Ridge | 11 | 0 | 0 | 0 |
@@ -49,7 +49,7 @@ Marc, 2 December: "Anything that mentions in a description... it must be somethi
 | TS10 Spiral approach | 9 | 0 | 0 | 0 |
 | TS11 Breathing Stone | 6 | 0 | 0 | 1 |
 | TS12 Fog ridge | 4 | 0 | 0 | 0 |
-| **All 24** | **211** | **14** | **24** | **3** |
+| **All 24** | **212** | **14** | **24** | **4** |
 
 The things every screen shares (outdoors: the ground, the red dust, the frost, the sun; in the cave: the walls, the floor, the glow) are listed once, under **Everywhere**, below.
 
@@ -116,8 +116,8 @@ Ways out: left → TC02, right → TC06.
 | channel3 | channel, drain | fixed | TC03 | A stone channel runs from the bowl towards the chasm. | Fitted stone. | It runs on towards the chasm. | Water, as far as the gap. |
 | gap3 | gap, leak, broken, missing piece | gap | TC03 | A long piece of the channel is missing. The water spills out here and is lost. | Wet floor. | The channel goes on beyond it, dry. | Wet stone. The water soaks away. |
 | puddle | puddle, wet stone | fixed | TC03 | A puddle spreads from the leak. | Wet stone. | It spreads towards the wall. | Shallow water. |
-| spout | spout, clay spout, small gap | fixed | TC03 | A small clay spout runs from the pool to a wash basin. It has a short gap too. | Clay, cracked. | The basin. | Dry. |
-| basin | basin, wash basin | fixed | TC03 | A shallow wash basin, dry, because the spout is broken. | Stone, set in the floor. | The pool. | Dry stone. |
+| spout | spout, clay spout | fixed | TC03 | A small clay spout runs from the pool to a wash basin. Water trickles along it. | Clay, cracked. | The basin. | A trickle of clear water. |
+| basin | basin, wash basin | fixed | TC03 | A shallow wash basin. Water trickles in from the spout. | Stone, set in the floor. | The pool. | A little clear, cold water. |
 
 ## TC04 Sledge bay
 
@@ -126,7 +126,7 @@ Ways out: back → TC02, right → TC05.
 | Thing | Words | Carry | In picture | Look at | Under | Behind | In |
 |---|---|---|---|---|---|---|---|
 | sledges | sledges, sledge, sleds | big | TC04 | Old wooden sledges stand in a row, each with a rack of lantern hoops. | Runners, resting in their grooves. | Their ropes hang from pegs in the wall. | Empty hoops. |
-| spare_sledge | spare sledge, upside down sledge, sledge | big | TC04 | A spare sledge lies upside down, its runners in the air. <br>*Invites:* Look under the sledge: There is a dark gap under it. → A small clay tag. | In the dark gap under it: a small clay tag, fallen from a runner. | Its hoops lie on the floor. | Its hoops are empty. |
+| spare_sledge | spare sledge, flat sledge, sledge | big | TC04 | A spare sledge lies flat on the floor, apart from the others. <br>*Invites:* Look under the sledge: There is a dark gap under it. → A small clay tag. | In the dark gap under it: a small clay tag, fallen from a runner. | Its hoops lie on the floor. | Its hoops are empty. |
 | runner_tag | tag, runner tag, clay tag | carry | TP6 | A small clay tag with a hole for a cord. A family sign is stamped on it. <br>*Note:* cut-out on sheet TP6; optional find; the game draws it | Its back is plain. | Its cord hole is worn round. | Baked clay. |
 | rack | rack, shelves, channel pieces | fixed | TC04 | A stone rack. Spare pieces of stone channel rest on it: a short one, a middle one and a long one. <br>*Note:* the game draws them: short, middle and long | Its lowest shelf sits on the floor. | A cold wall, with a crack running up it. | Spare pieces of channel, waiting. |
 | pieces | pieces, channel piece, short piece, long piece, middle piece | carry | TP4 | Spare pieces of stone channel, cool and heavy, worn smooth inside. <br>*Note:* cut-outs on sheet TP4; taking one never uses it up: it can go back on the rack | Smooth outside, worn inside. | Their ends are cut square. | A U-shaped trough, dry. |
@@ -154,7 +154,7 @@ Ways out: left → TC03, bottom → TC05, back → TC07.
 | chasm | chasm, drop, edge | gap | TC06 | A deep chasm splits the hall in two. You cannot see the bottom. | Dark, and far down, a still water wheel. | The far ledge. | Cold air, and darkness. |
 | pillar | pillar, column | fixed | TC06 | A tall stone pillar rises out of the depths. Two long arms turn on collars at its top. | Far down, the water wheel. | The far ledge. | Solid stone, wet near its foot. |
 | collars | collars, collar, notches | fixed | TC06 | Two stone collars, each cut with notches, the upper one and the lower one. <br>*Note:* the game draws them up close: six on the upper, eight on the lower | The pillar. | The pillar's far side. | Stone, cut with notches all round. |
-| near_arm | near arm, arm, bridge, upper arm | fixed | TC06 | The near arm rides high. It reaches this landing. | A long way down into the dark. | The pillar. | Solid stone, worn smooth on top by feet. |
+| near_arm | near arm, arm, bridge, upper arm | fixed | TC06 | The near arm rides high. Its end climbs like a stair from this landing up to the pillar. | A long way down into the dark. | The pillar. | Solid stone, worn smooth on top by feet. |
 | far_arm | far arm, lower arm, teeth | fixed | TC06 | The far arm rides low. It reaches the far ledge. | Darkness, and a cold draft rising. | The far ledge. | Solid stone. Its far end is a row of stone teeth. |
 | pillar_steps | steps, pillar steps | fixed | TC06 | Three worn steps on the pillar lead down from one arm to the other. | Nothing but the drop. | The pillar. | Three worn steps. |
 | gate_frame | frame, gate, gateway | fixed | TC06 | A stone gate, taller than you, shut. Its face is polished where hands rested while someone waited. <br>*Note:* the gate is a cut-out (TP4) that rises when the bridge latches | A stone sill, grooved for the gate. | The bridge arm. | The gate. |
@@ -244,6 +244,7 @@ Ways out: left → TC09, down → TC11.
 | side_shaft | side shaft, bin shaft | gap | TC10 | A narrow side shaft, right beside you. The counterweight bin hangs in it. | A long drop. | The shaft's wall, slick with frost. | The bin, or its cords. |
 | bin | bin, counterweight, box | big | TP5 | The counterweight bin, a stone box on braided cords. <br>*Note:* cut-out on sheet TP5 | Its cords, and the shaft. | The shaft's wall. | Stone, cold and bare. |
 | platform | platform, lift, deck | big | TP5 | The lift platform: a square deck of sunpine wood in a stone frame, with notches cut into its frame. <br>*Note:* cut-out on sheet TP5; the game draws them | The well. | Its cords. | Sunpine planks, worn smooth. |
+| bench10 | bench, seat | fixed | game | A low stone bench by the wall, worn smooth where keepers sat and waited for the lift. <br>*Note:* seen in the picture (TC10.webp), not asked by its box | Frost, swept into the corner. | The well room's cold wall. | Solid stone, cold to sit on. |
 | brake | brake, lever, brake lever | fixed | TC10 | A brake lever beside the wheel. It holds everything still. | Its foot is set in the floor. | The wheel. | Stone, its handle polished bright. |
 | crank | crank, handle | fixed | TC10 | A crank on the wheel. It turns only when the two sides are nearly even. | The wheel. | The axle. | Its handle is worn by hands. |
 | below | below, deep store, jars | far | TC10 | Far below: another storeroom, larger, with rows and rows of jars. | Darker still. | More shelves. | Too far down to see clearly. |
@@ -257,7 +258,7 @@ Ways out: up → TC10.
 | deep_shelves | shelves, jars | big | TC11 | Rows and rows of jars. Most of the Long Night's food was kept down here, where the coldest air settles. | Frost. | The coldest rock in the whole cave. | Nuts and sap cakes, frozen hard. |
 | landing11 | landing, lift, cords | fixed | TC11 | The lift's landing. The cords rise far above you into the dark. | The bottom of the well. | The cords. | The well rises far above. |
 | heap | heap, old stones, pile | fixed | TC11 | A heap of old weight stones, left by keepers who rode up with jars. They are frozen together, and to the floor. | Frozen fast. | A corner, thick with frost. | Frost between the stones. |
-| exchange_shelf | shelf, exchange shelf, low shelf | fixed | TC11 | A low shelf beside the heap. | The floor. | The store's back wall. | Bare stone. |
+| exchange_shelf | shelf, exchange shelf, low shelf | fixed | TC11 | A low stone shelf, long like a bench, beside the heap. | The floor. | The store's back wall. | Bare stone. |
 | holder | holder, cradle, insert holder | fixed | TC11 | A small holder shaped like a cradle. A short round plug of stone rests in it. <br>*Note:* the game draws it | The floor. | The shelf. | A short round plug of stone. |
 | insert | insert, warming insert, plug | carry | TP5 | A short round plug of stone with a glowsap core. It is warm, and notches are cut into its side. <br>*Note:* cut-out on sheet TP5, cold and warm | Its base is flat. | Its far side is the same. | A glowsap core, warm. |
 | lanterns11 | lanterns, lantern | fixed | TC11 | A few small lanterns, still glowing. | Their niches. | The back of each niche, warm. | Old glowsap, still holding a little light. |
@@ -290,7 +291,7 @@ Ways out: bottom → TS02.
 | knoll_far | knoll, hill, pale stone, mist, pit | far | TS01 | At the head of the valley, a rounded knoll of pale stone, smooth, not like the cracked rock everywhere else. A column of mist rises at its foot, glowing orange. | At its foot, the mist rises from a round pit. | The valley ends behind it. | From here it looks smooth as an egg. |
 | combs_far | comb, combs, standing stones, slope | far | TS01 | Across the stream, the slope is already white with frost. Thin stones stand in rows on it, like the teeth of a comb. | Their shadows are long and white with frost. | The slope climbs on into shadow. | Too far to see the ridges on them. |
 | fog_far | fog, cloud, horizon | far | TS01 | A grey bank of fog on the far horizon. The hills beyond it are already dark. | You cannot tell what is under it. | Whatever is behind it is hidden. | It looks thick as wool. |
-| path | path, zigzag, way down | fixed | TS01 | A path zigzags down off the ridge into the valley. | Flat purple paving, laid stone by stone. | It zigzags down and out of sight. | Its stones are worn smoothest in the middle. |
+| path | path, zigzag, way down | fixed | TS01 | The ground slopes away off the ridge, down into the valley. | Flat purple paving, laid stone by stone. | The ridge drops away out of sight. | Red dust in the cracks, and a little frost. |
 
 ## TS02 Sunpine fork
 
@@ -377,8 +378,8 @@ Ways out: back → TS03, bottom → TS09.
 |---|---|---|---|---|---|---|---|
 | combs | combs, comb, slabs, slab, standing stones | fixed | TS07 | Thin stone slabs, taller than you, stand in rows like the teeth of a giant comb. | Each slab is sunk deep in the rock. | The next row, and the next, all white. | Solid stone, thin as a door. |
 | ridges | ridges, frost, crystals | fixed | TS07 | Fine ridges are carved into each slab's shady face. Frost grows thickest along them. As you watch, new crystals spread. | The lowest ridges end at the gutter. | The sunny face is smooth, with no frost. | Frost, growing. |
-| gutters | gutter, gutters, moss | fixed | TS07 | At the foot of the slabs, a stone gutter lined with pale moss. | Fitted stone, sloping gently downhill. | The slabs above them, white. | Moss, damp underneath. Water ran here once. |
-| channel7 | channel, water channel | fixed | TS07 | The gutters join into one channel. It runs away towards the pale knoll. | Stone, sloping down towards the knoll. | It runs on round the hill. | Dry now, and frosted. |
+| gutters | gutter, gutters, moss | fixed | TS07 | At the foot of the slabs, a stone gutter lined with pale moss. A thin trickle of meltwater runs along it. | Fitted stone, sloping gently downhill. | The slabs above them, white. | Cold water, sliding over the moss. |
+| channel7 | channel, water channel | fixed | TS07 | The gutters join into one channel, a thin stream running away towards the pale knoll. | Stone, sloping down towards the knoll. | It runs on round the hill. | A thin cold trickle, edged with frost. |
 | open_ground | open ground, bare ground, shelter | fixed | TS07 | Open ground, with no shelter at all. The wind cuts across it, and frost grows fast. | Cracked rock, and frost thick in every crack. | Nothing stops the wind here. | Cold, bare rock. |
 | terraces7 | terraces, gold | far | TS07 | Across the stream, the terraces glitter. | Across the stream, the foot of the steps. | The hill rises behind them. | Gold, glinting in the last sun. |
 | ilvo | ilvo, strider, dish, creature | big | TP1 | A wide dish on four thin legs steps carefully between the combs. One half of its water steams. The other half is ice. <br>*Note:* cut-out on sheet TP1 | Its legs end in wide flat pads. | Steam drifting off into the dusk. | Its water ripples, as if it is about to speak. |
