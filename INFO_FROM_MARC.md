@@ -2116,3 +2116,8 @@ These are Marc's words, tidied. They are not on the form above.
 
 - **Done:** 126 reviewed, tested and on the preview. Chronosia walks through the painted screens; "map" opens the big map; no ship is drawn anywhere (the big map drew one; fixed). Every test passes (see `checks/RUN_ALL.md`).
 - **Asked of Marc [Proposal], short:** (1) the arch's lock adds two piles of 101 to 498 blocks, but the picture shows about 8 blocks; (2) the Hollow Tree asks for up to 9 × 9 clocks, but the picture shows 7; (3) after the day turns, the great clock reads 6:10.
+- **Marc answered:** "1) a 2) a 3) yes".
+  - **The arch:** the words say the builders stacked the fallen stones in two piles, out of sight. The lock's numbers are unchanged.
+  - **The Hollow Tree:** the words say most clocks hang higher up the trunk, out of sight. The lock's numbers are unchanged.
+  - **The great clock** reads 6:10 after the day turns (as built).
+  - Passed to the painted Chronosia builder for 126.1, with the mended arch and classmates on the painted screens.
