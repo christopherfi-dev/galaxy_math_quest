@@ -725,10 +725,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       ],
       life: { sky: [40, 300], clouds: [[300, 90, 240], [1350, 70, 280]], leafTrees: [] },
       props: [{ id: 'cat', img: 'kx4_cat_sleep', tapImg: 'kx4_cat_yawn', x: 300, y: 936, cm: 36, r: 600 / 352, flip: true, stand: [420, 960], face: 'left' },   // KX4: asleep on the step; yawns when tapped
-              { id: 'childWave', img: 'kq4_child_wave', x: 760, y: 880, cm: 110, r: 0.763, only: 'evening', stand: [880, 900], face: 'left' },   // KQ4: the children pour out when the day turns (story 14a)
-              { id: 'childGreen', img: 'kq4_child_green', x: 1080, y: 820, cm: 110, r: 0.747, only: 'evening', stand: [1200, 860], face: 'left' },
-              { id: 'childPoints', img: 'kq4_child_points', x: 1380, y: 880, cm: 110, r: 0.642, only: 'evening', stand: [1260, 900], face: 'right' },
-              { id: 'childPink', img: 'kq4_child_pink', x: 1640, y: 840, cm: 105, r: 0.848, only: 'evening', stand: [1520, 880], face: 'right' }],
+              { id: 'childWave', who: 'child_toddler', x: 760, y: 880, runIn: [610, 805], only: 'evening', stand: [880, 900], face: 'left' },   // [129] P6: the slow toddler, waving; the children run out when the day turns (story 14a)
+              { id: 'childGreen', who: 'child_rope', x: 1080, y: 820, runIn: [880, 690], only: 'evening', stand: [1200, 860], face: 'left' },   // P7: the girl with the skipping rope
+              { id: 'childPoints', who: 'child_points', x: 1380, y: 880, runIn: [1350, 730], only: 'evening', stand: [1260, 900], face: 'right' },   // P6: the girl pointing at the ground
+              { id: 'childPink', who: 'child_ball', x: 1640, y: 840, runIn: [1560, 800], only: 'evening', stand: [1520, 880], face: 'right' }],   // P7: the boy with the ball
       dress: []   // Tick Lane has its own trees (the fresh frame); a piece at its corners hid the cadet walking in
     },
     darkcave: {  // Chronosia, KP5 The Dark Cave (Marc's batch 4). Reached for the test only, from the switch (the story needs a light first).
@@ -769,8 +769,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       clock: { x: 1000, y: 205, r: 72 },     // the painted face is blank: the game draws the stopped hands (5:04, rule R14)
       life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
       dress: [['twisted', 30, 600], ['birch', 1950, 600, 1], ['flowers', 1530, 1000]],
-      props: [['peach', 330, 935], ['rose', 480, 885], ['lilac', 620, 860], ['blue', 715, 790], ['mint', 470, 968], ['gold', 392, 988], ['coral', 1675, 850], ['teal', 1700, 760]].map(function (q) {   // KQ3: the eight runners, waiting for the evening time to carry home (story 2c)
-        return { id: 'runner_' + q[0], img: 'kq3_runner_' + q[0], x: q[1], y: q[2], cm: 150, r: { peach: .383, rose: .395, lilac: .368, blue: .388, mint: .415, gold: .51, coral: .4, teal: .383 }[q[0]], only: 'day', stand: q[1] < 1000 ? [820, 930] : [1560, 905], face: q[1] < 1000 ? 'left' : 'right' }; })   // one clear place to stand in front of each group (every runner has a footprint)
+      props: [['peach', 250, 930], ['rose', 420, 880], ['lilac', 590, 840], ['blue', 720, 790], ['mint', 1530, 900], ['gold', 1700, 960], ['coral', 1840, 860], ['teal', 1730, 800]].map(function (q) {   // KQ3: the eight runners, waiting for the evening time to carry home (story 2c)
+        return { id: 'runner_' + q[0], who: 'runner_' + q[0], x: q[1], y: q[2], runOut: q[1] < 1000 ? [-260, 900] : [2260, 880], only: 'day', stand: q[1] < 1000 ? [820, 930] : [1560, 905], face: q[1] < 1000 ? 'left' : 'right' }; })   // one clear place to stand in front of each group (every runner has a footprint)
     },
     /* CHRONOSIA PAINTED: start [8 December, the painted Chronosia builder, step 1: the whole board on the test page]
        The board [Source: Marc ran the prompt book's boxes, 29 and 30 November]: 16 screens where the map of squares is, three new ones
@@ -800,7 +800,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       draws: [{ kind: 'lines', box: [1690,705,1795,770], n: 3, color: '#5a3d1e' }],   // the sign: the game writes how high the top is today (FINDS mountain, prob.sign)
       life: { sky: [40, 300], clouds: [[150, 60, 260], [1300, 110, 300]], leafTrees: [[150, 330, 680]] },
       dress: [['rocks', 40, 700, 0], ['birch', 1890, 660, 1]],
-      props: [{ id: 'climber', img: 'kq3_climber', x: 430, y: 640, cm: 150, r: 0.56, stand: [560, 700], face: 'left' }]   // KQ3: the old climber at the foot of her mountain [Built: FINDS mountain]
+      props: [{ id: 'climber', who: 'climber', x: 430, y: 640, stand: [560, 700], face: 'left' }]   // KQ3: the old climber at the foot of her mountain [Built: FINDS mountain]
     },
     quakehill: {  // KA2 Quake Hill: the Quake Station's tall door at the back, the old stump, the sundial with no shadow
       world: 'chrono', board: 'KA2', name: 'Quake Hill', dark: 'ka2', lit: null, big: 2360, arrive: 'Quake Hill. A round stone hut stands on the top.',
@@ -896,8 +896,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       draws: [{ kind: 'birthClocks', clocks: [[619,536,13],[635,480,9],[657,509,15],[676,458,9],[695,487,12],[695,548,13],[718,509,8]] }],   // painted with hands: the game covers each face and draws its own; each ticks with its person (rule R21)
       life: { sky: [40, 300], clouds: [[1150, 80, 260], [1600, 140, 220]], leafTrees: [[1860, 330, 680]] },
       dress: [['pinkbush', 80, 700, 0], ['birch', 1970, 560, 1]],
-      props: [{ id: 'family', img: 'kq4_family', x: 1420, y: 680, cm: 165, r: 0.762, stand: [1270, 750], face: 'right' },   // KQ4: a family with a newborn, waiting for the baby's first sunset (story 2c)
-              { id: 'baker', img: 'kq4_baker', x: 1560, y: 720, cm: 160, r: 0.532, only: 'evening', stand: [1440, 780], face: 'right' }]   // after the seventh quake she carries her loaf to the Hollow Tree (story 14a)
+      props: [{ id: 'family', who: 'family', x: 1420, y: 680, stand: [1270, 750], face: 'right' },   // KQ4: a family with a newborn, waiting for the baby's first sunset (story 2c)
+              { id: 'baker', who: 'baker', x: 1600, y: 720, only: 'evening', stand: [1440, 780], face: 'right' }]   // after the seventh quake she carries her loaf to the Hollow Tree (story 14a)
     },
     chart: {  // KB3 Chart House: a crossing of paths; the little round house with its door open, maps glimpsed inside
       world: 'chrono', board: 'KB3', name: 'Chart House', dark: 'kb3', lit: null, big: 2360, arrive: 'The Chart House. Four paths meet here.',
@@ -1063,7 +1063,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'twOut', box: [300,940,1700,1000], stand: [1000,975], face: 'front', exit: { to: 'square', dx: 0, dy: 1, enter: [1005,720], walkIn: [1005,810] } }
       ],
       draws: [{ kind: 'eightClocks', clocks: [[850,215,37],[950,215,37],[1050,215,37],[1150,215,37],[850,315,37],[950,315,37],[1050,315,37],[1150,315,37]] }],
-      props: [{ id: 'keeper', img: 'kq1_keeper_front', x: 1330, y: 640, cm: 160, r: 0.478, stand: [1200, 700], face: 'right' },   // KQ1: the Tower Keeper, by the stair door
+      props: [{ id: 'keeper', who: 'keeper', x: 1330, y: 640, stand: [1200, 700], face: 'right' },   // KQ1: the Tower Keeper, by the stair door
               { id: 'pendulum', img: 'kx7_pendulum', box: [1236,138,1296,322], stand: [1260, 520], face: 'back', still: true }]   // KX7: it hangs still while the great clock is stopped (rule R14; status note 4D)
     },
     quake: {  // KP2 The Quake Station, inside (Marc's redo: its dials are blank): the log book on the desk, the needle and its blank roll, the Time Stabilizer
@@ -1085,7 +1085,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'qsOut', box: [500,940,1500,1000], stand: [1000,975], face: 'front', exit: { to: 'quakehill', dx: 0, dy: 1, enter: [995,650], walkIn: [995,740] } }
       ],
       draws: [{ kind: 'wild', box: [950,480,1050,580] }, { kind: 'dials', dials: [[1650,640,34],[1660,745,34]] }],   // six wild lines on the roll (the six quakes); the Stabilizer's ON and OFF dials
-      props: [{ id: 'watcher', img: 'kq1_watcher_front', x: 650, y: 760, cm: 165, r: 0.453, stand: [790, 800], face: 'left' }]   // KQ1: the Quake Watcher, by the log book
+      props: [{ id: 'watcher', who: 'watcher', x: 650, y: 760, stand: [790, 800], face: 'left' }]   // KQ1: the Quake Watcher, by the log book
     },
     council: {  // KP3 The Council Hall, inside: the round table and four chairs, the big book on its stand, the blank timetable board, Sara's long blank wall
       world: 'chrono', board: 'KP3', name: 'The Council Hall', dark: 'kp3', lit: null, big: 2360, inside: true, arrive: 'Inside the Council Hall. Your steps echo.',
@@ -1105,10 +1105,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'coOut', box: [400,940,1600,1000], stand: [1000,975], face: 'front', exit: { to: 'hall', dx: 0, dy: 1, enter: [1000,700], walkIn: [1000,800] } }
       ],
       draws: [{ kind: 'papers', z: 692, rects: [[905,465,975,505],[1000,470,1075,512],[960,520,1040,560]] }, { kind: 'lines', box: [830,175,1170,300], n: 6, color: '#3c3328', table: true }, { kind: 'history', quad: [[1555,215],[1830,345],[1830,625],[1555,505]] }],   // the timetable; Sara's history wall: two marks only (story 2d)
-      props: [{ id: 'sara', img: 'kq2_sara', x: 500, y: 560, cm: 160, r: 0.44, stand: [640, 640], face: 'left' },
-              { id: 'tim', img: 'kq2_tim', x: 650, y: 750, cm: 165, r: 0.395, stand: [780, 800], face: 'left' },
-              { id: 'alex', img: 'kq2_alex', x: 1360, y: 750, cm: 165, r: 0.532, stand: [1240, 800], face: 'right' },
-              { id: 'zara', img: 'kq2_zara', x: 1440, y: 560, cm: 165, r: 0.482, stand: [1340, 640], face: 'right' }]   // KQ2: the Council of Timekeepers around the round table
+      props: [{ id: 'sara', who: 'sara', x: 500, y: 560, stand: [640, 640], face: 'left' },
+              { id: 'tim', who: 'tim', x: 650, y: 750, stand: [780, 800], face: 'left' },
+              { id: 'alex', who: 'alex', x: 1360, y: 750, stand: [1240, 800], face: 'right' },
+              { id: 'zara', who: 'zara', x: 1440, y: 560, stand: [1340, 640], face: 'right' }]   // KQ2: the Council of Timekeepers around the round table
     },
     grove: {  // KP4 Tortoise Grove: the hidden glade, the very old tree, the still dark pond; the way out is a gap at the front left
       world: 'chrono', board: 'KP4', name: 'Tortoise Grove', dark: 'kp4', lit: null, big: 2360, inside: true, arrive: 'A quiet glade, hidden by the trees.',
@@ -1967,7 +1967,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
   function refreshProps() {
     Object.keys(ROOMS).forEach(function (k) { if (ROOMS[k].feet) ROOMS[k]._grid = null; });   // who stands where changed: the walk grids are built again
     var el = rooms[S.room]; if (!el) return;
-    if (el._props) Object.keys(el._props).forEach(function (k) { var o = el._props[k]; o.d.style.display = propOn(o.p) ? '' : 'none'; });
+    if (el._props) Object.keys(el._props).forEach(function (k) { var o = el._props[k], on = propOn(o.p); if (o.p._person && personShown(o, on)) return; o.d.style.display = on ? '' : 'none'; });   // [129] a person may run out or in first
     if (el._draws) el._draws.forEach(function (g) { g.el.style.display = (HOST && HOST.drawOn ? HOST.drawOn(g.d.kind, S, g.d) : stateIs(g.d.only)) ? '' : 'none'; });
     el.classList.toggle('dusk', !!(S.evening && !ROOMS[S.room].evening && !ROOMS[S.room].inside));
     Object.keys(rooms).forEach(function (k) { var R0 = ROOMS[k], e0 = rooms[k]; if (!R0.evening && !R0.alt) return; var want = bgSrc(dayPic(R0), R0.big), bg = e0.querySelector('.bg:not(.lit)');   // [126] the day turned (or a find mended a thing) while this screen was built: its picture follows; [126.1] every built screen, not only this one
@@ -1976,11 +1976,63 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     Object.keys(ROOMS).forEach(function (k) { if (!rooms[k]) applyShapes(ROOMS[k]); });   // the day has turned: a screen with no evening copy gets the game's dusk
   }
   function initProps() {
+    initPeople();
     Object.keys(ROOMS).forEach(function (id) { var R = ROOMS[id]; if (!R.props) return;
       R.props.forEach(function (p) { var b = propBox(R, p), pad = 20;
         R.spots.unshift({ id: p.id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], stand: p.stand, face: p.face, prop: true, when: function () { return propOn(p); } });
         if (!p.box && !p.hidden && inPoly(p.x, p.y - 3, R.floor)) { var fw = (b[2] - b[0]) * 0.34, fd = Math.max(12, (b[3] - b[1]) * 0.07); (R.feet = R.feet || []).push({ p: p, b: [p.x - fw, p.y - fd, p.x + fw, p.y + 6] }); } }); });   // [8 December] its footprint on the walk floor
   }
+  // ---------- Chronosia's people [129, Marc's Chronosians, 9 December; the painted Chronosia builder] ----------
+  // A prop with who: one of Marc's people (docs/rooms/img/cp_<who>_<view>, cut by checks/chronosians_cut.py). It turns to face the
+  // cadet (front, side, back), takes the talking pose while it talks, sways a little (a quick one quicker), and can run:
+  // runOut [x, y]: when the story hides it (the runners at the day's turn) it runs there first; runIn [x, y]: the first time it shows,
+  // it runs from there to its spot (the children, out of their doors). cm: the person's height in their tallest view (the cadet is 130);
+  // a quick grown-up is about two-thirds as tall as a slow one (the handoff, 3.2). quick: 1 the quickest, 0 the slowest. [Proposal]
+  /* CHRONOSIANS META: start */ var CPMETA = {"alex":{"back":[0.797,1.0,0.255],"front":[0.894,0.963,0.715],"right":[1.118,0.95,0.645],"right_left":[1.118,0.95,0.355],"talk":[0.974,0.96,0.601],"talk_left":[0.974,0.96,0.399]},"baker":{"back":[0.747,0.99,0.65],"front":[0.678,0.998,0.672],"right":[0.986,0.985,0.57],"right_left":[0.986,0.985,0.43],"talk":[0.86,1.0,0.459],"talk_left":[0.86,1.0,0.541]},"child_ball":{"front":[0.763,1.0,0.526],"right":[0.771,0.997,0.625],"right_left":[0.771,0.997,0.375],"run1":[1.181,0.865,0.817],"run1_left":[1.181,0.865,0.183],"run2":[1.056,0.893,0.878],"run2_left":[1.056,0.893,0.122]},"child_points":{"front":[0.88,0.99,0.57],"right":[0.733,1.0,0.72],"right_left":[0.733,1.0,0.28],"run1":[1.111,0.977,0.778],"run1_left":[1.111,0.977,0.222],"run2":[0.998,0.983,0.449],"run2_left":[0.998,0.983,0.551]},"child_rope":{"front":[0.728,1.0,0.68],"right":[0.693,1.0,0.594],"right_left":[0.693,1.0,0.406],"run1":[1.073,0.908,0.801],"run1_left":[1.073,0.908,0.199],"run2":[1.016,0.955,0.809],"run2_left":[1.016,0.955,0.191]},"child_toddler":{"front":[0.796,0.995,0.425],"right":[0.767,1.0,0.675],"right_left":[0.767,1.0,0.325],"run1":[1.061,0.933,0.529],"run1_left":[1.061,0.933,0.471],"run2":[0.966,0.935,0.592],"run2_left":[0.966,0.935,0.408]},"climber":{"back":[0.737,1.0,0.854],"front":[0.932,0.933,0.583],"right":[0.961,0.907,0.575],"right_left":[0.961,0.907,0.425],"talk":[0.969,0.907,0.531],"talk_left":[0.969,0.907,0.469]},"family":{"back":[1.477,1.0,0.28],"front":[1.41,0.983,0.518],"right":[1.67,0.965,0.454],"right_left":[1.67,0.965,0.546],"talk":[1.588,0.99,0.509],"talk_left":[1.588,0.99,0.491]},"keeper":{"back":[0.745,1.0,0.802],"front":[0.941,0.908,0.425],"right":[0.884,0.907,0.503],"right_left":[0.884,0.907,0.497],"talk":[0.995,0.918,0.495],"talk_left":[0.995,0.918,0.505]},"runner_blue":{"front":[0.682,1.0,0.639],"right":[0.83,1.0,0.721],"right_left":[0.83,1.0,0.279],"run1":[0.996,0.817,0.442],"run1_left":[0.996,0.817,0.558],"run2":[1.181,0.855,0.795],"run2_left":[1.181,0.855,0.205]},"runner_coral":{"front":[0.858,1.0,0.415],"right":[0.79,0.99,0.466],"right_left":[0.79,0.99,0.534],"run1":[1.079,0.868,0.681],"run1_left":[1.079,0.868,0.319],"run2":[1.175,0.837,0.572],"run2_left":[1.175,0.837,0.428]},"runner_gold":{"front":[0.857,1.0,0.542],"right":[0.88,1.0,0.515],"right_left":[0.88,1.0,0.485],"run1":[1.083,0.902,0.758],"run1_left":[1.083,0.902,0.242],"run2":[1.178,0.908,0.752],"run2_left":[1.178,0.908,0.248]},"runner_lilac":{"front":[0.735,1.0,0.626],"right":[0.826,0.995,0.73],"right_left":[0.826,0.995,0.27],"run1":[0.996,0.818,0.443],"run1_left":[0.996,0.818,0.557],"run2":[1.175,0.848,0.796],"run2_left":[1.175,0.848,0.204]},"runner_mint":{"front":[0.687,1.0,0.4],"right":[0.75,1.0,0.622],"right_left":[0.75,1.0,0.378],"run1":[0.996,0.882,0.442],"run1_left":[0.996,0.882,0.558],"run2":[1.103,0.862,0.788],"run2_left":[1.103,0.862,0.212]},"runner_peach":{"front":[0.588,1.0,0.657],"right":[0.705,0.87,0.716],"right_left":[0.705,0.87,0.284],"run1":[1.013,0.78,0.441],"run1_left":[1.013,0.78,0.559],"run2":[1.164,0.793,0.811],"run2_left":[1.164,0.793,0.189]},"runner_rose":{"front":[0.647,1.0,0.64],"right":[0.714,0.99,0.716],"right_left":[0.714,0.99,0.284],"run1":[1.004,0.86,0.443],"run1_left":[1.004,0.86,0.557],"run2":[1.117,0.908,0.814],"run2_left":[1.117,0.908,0.186]},"runner_teal":{"front":[0.816,0.998,0.552],"right":[0.953,1.0,0.463],"right_left":[0.953,1.0,0.537],"run1":[1.084,0.89,0.66],"run1_left":[1.084,0.89,0.34],"run2":[1.137,0.888,0.597],"run2_left":[1.137,0.888,0.403]},"sara":{"back":[0.902,1.0,0.095],"front":[0.913,0.877,0.408],"right":[1.021,0.873,0.54],"right_left":[1.021,0.873,0.46],"talk":[1.027,0.875,0.489],"talk_left":[1.027,0.875,0.511]},"tim":{"back":[0.805,0.977,0.606],"front":[0.796,0.987,0.604],"right":[0.94,0.975,0.498],"right_left":[0.94,0.975,0.502],"talk":[0.887,1.0,0.472],"talk_left":[0.887,1.0,0.528]},"watcher":{"back":[0.579,0.993,0.378],"front":[0.633,0.987,0.6],"right":[0.816,0.98,0.56],"right_left":[0.816,0.98,0.44],"talk":[0.8,1.0,0.496],"talk_left":[0.8,1.0,0.504]},"zara":{"back":[0.55,1.0,0.354],"front":[0.561,0.98,0.658],"right":[0.739,0.978,0.674],"right_left":[0.739,0.978,0.326],"talk":[0.791,0.998,0.506],"talk_left":[0.791,0.998,0.494]}}; /* CHRONOSIANS META: end */
+  var PEOPLE = {
+    keeper: { cm: 175, quick: 0 }, watcher: { cm: 114, quick: 1 }, sara: { cm: 168, quick: 0.1 }, tim: { cm: 110, quick: 1 },
+    alex: { cm: 140, quick: 0.5 }, zara: { cm: 158, quick: 0.5 }, climber: { cm: 170, quick: 0 }, baker: { cm: 112, quick: 1 },
+    family: { cm: 168, quick: 0.3 },
+    child_points: { cm: 80, quick: 1 }, child_toddler: { cm: 64, quick: 0 }, child_ball: { cm: 82, quick: 1 }, child_rope: { cm: 80, quick: 0.7 },
+    runner_peach: { cm: 110, quick: 1 }, runner_rose: { cm: 100, quick: 0.9 }, runner_lilac: { cm: 108, quick: 0.75 }, runner_blue: { cm: 104, quick: 0.7 },
+    runner_mint: { cm: 118, quick: 0.5 }, runner_gold: { cm: 128, quick: 0.3 }, runner_coral: { cm: 148, quick: 0.15 }, runner_teal: { cm: 165, quick: 0 }
+  };
+  function personView(who, v) { var m = CPMETA[who] || {}; if (m[v]) return v; var b = v.replace('_left', ''); if (b === 'back' || b === 'talk') return m.front ? 'front' : b; if (b !== v && m[b]) return b; return 'front'; }
+  function initPeople() { Object.keys(ROOMS).forEach(function (id) { (ROOMS[id].props || []).forEach(function (p) { if (!p.who || p._person) return; var m = CPMETA[p.who], P = PEOPLE[p.who]; if (!m || !P) return;
+    p._person = true; p.img = 'cp_' + p.who + '_front'; p.r = m.front[0]; p.cm = P.cm * m.front[1]; }); }); }
+  function placePerson(R, o, view) {      // one view's picture, feet where they stand
+    var p = o.p, m = CPMETA[p.who][view], P = PEOPLE[p.who], x = o.x, y = o.y, h = depthH(R, y) * P.cm / 130 * m[1], w = h * m[0];
+    o.d.style.left = (x - w * m[2]).toFixed(1) + 'px'; o.d.style.top = (y - h).toFixed(1) + 'px'; o.d.style.width = w.toFixed(1) + 'px'; o.d.style.height = h.toFixed(1) + 'px'; o.d.style.zIndex = Math.round(y);
+    if (o.view !== view) { o.view = view; o.im.src = sprSrc('cp_' + p.who + '_' + view); } }
+  function personFacing(o) {      // toward the cadet: the side, the front, or the back when the cadet is behind them
+    var dx = S.x - o.x, dy = S.y - o.y;
+    if (Math.abs(dx) > 160 && Math.abs(dx) > Math.abs(dy) * 2.2) return dx > 0 ? 'right' : 'right_left';
+    return dy < -60 ? 'back' : 'front'; }
+  function lifePeople(dt, t) { var el = rooms[S.room], R = ROOMS[S.room]; if (!el || !el._props) return;
+    Object.keys(el._props).forEach(function (k) { var o = el._props[k], p = o.p; if (!p._person || o.d.style.display === 'none') return;
+      var P = PEOPLE[p.who], v;
+      if (o.run) {      // running: two steps, a quick one quicker and with shorter steps
+        var r = o.run, ddx = r.to[0] - o.x, ddy = r.to[1] - o.y, dd = Math.hypot(ddx, ddy), sp = (260 + 640 * P.quick) * depthH(R, o.y) / R.depth.hFront, st = sp * dt;
+        if (st >= dd) { o.x = r.to[0]; o.y = r.to[1]; o.run = null; if (r.out) { o.d.style.display = 'none'; o.gone = true; return; } }
+        else { o.x += ddx / dd * st; o.y += ddy / dd * st; }
+        r.ph = (r.ph || 0) + dt * (2.2 + 3.2 * P.quick); v = (Math.floor(r.ph * 2) % 2 ? 'run2' : 'run1') + (ddx < 0 ? '_left' : '');
+        o.im.style.transform = '';
+      } else {
+        if (o.talkUntil && Math.hypot(S.x - o.x, (S.y - o.y) * 1.6) > 520) o.talkUntil = 0;      // the cadet walked away: the talk is over
+        v = (o.talkUntil && t < o.talkUntil) ? (S.x < o.x ? 'talk' : 'talk_left') : (S.room === o.room0 ? personFacing(o) : 'front');
+        if (o.want !== v) { o.want = v; o.wantT = t; } v = (t - o.wantT > 0.35 || !o.view) ? o.want : o.view;      // a turn holds for a moment, so it never flickers
+        if (!ALIVE.reduce) { var per = 5.5 - 3 * P.quick, a = Math.sin(t * 2 * Math.PI / per + o.seed) * (0.5 + 0.5 * P.quick), b = 1 + Math.sin(t * 2 * Math.PI / per * 0.5 + o.seed) * 0.006;
+          o.im.style.transformOrigin = '50% 100%'; o.im.style.transform = 'rotate(' + a.toFixed(2) + 'deg) scaleY(' + b.toFixed(4) + ')'; }      // a slow sway, a breath: never enough to pull the eye from a task
+      }
+      placePerson(R, o, personView(p.who, v)); }); }
+  function personShown(o, on, first) {      // [129] the story shows or hides a person: they run out, or run in, where they can
+    var p = o.p, here = o.room0 === S.room;
+    if (!on && o.shown && p.runOut && here && !ALIVE.reduce) { o.run = { to: p.runOut, out: true }; o.runs = (o.runs || 0) + 1; o.d.style.display = ''; o.shown = false; return true; }
+    if (on && !o.shown && p.runIn && here && !ALIVE.reduce && !(S.ran && S.ran[p.id])) { S.ran = S.ran || {}; S.ran[p.id] = 1; o.x = p.runIn[0]; o.y = p.runIn[1]; o.run = { to: [p.x, p.y] }; o.runs = (o.runs || 0) + 1; o.d.style.display = ''; o.shown = true; o.gone = false; save(); return true; }
+    if (on && !o.shown) { S.ran = S.ran || {}; if (p.runIn) S.ran[p.id] = 1; }
+    if (o.run && o.run.out && !on) return true;      // still running home
+    o.shown = on; if (on) { o.gone = false; if (!o.run) { o.x = p.x; o.y = p.y; } } return false; }
+  function talkPerson(id, ms) { var el = rooms[S.room], o = el && el._props && el._props[id]; if (o && o.p._person) o.talkUntil = performance.now() / 1000 + Math.min(6500, ms || 2600) / 1000; }   // at most 6.5 s a line: a long line is read, not acted
   function buildProps(el, id) {
     var R = ROOMS[id]; el._props = {};
     R.props.forEach(function (p) {
@@ -1989,7 +2041,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       if (p.box) { d.dataset.bx = (b[0] + b[2]) / 2; d.dataset.by = b[3]; }
       var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = sprSrc(p.img); d.appendChild(im);
       if (p.tapImg) { var im2 = new Image(); im2.src = sprSrc(p.tapImg); }      // load the second pose now, so the swap is instant
-      el.appendChild(d); el._props[p.id] = { d: d, im: im, p: p };
+      el.appendChild(d); el._props[p.id] = { d: d, im: im, p: p, x: p.x, y: p.y, room0: id, seed: (p.x * 7 + p.y * 3) % 6.28 };
+      if (p._person) { d.classList.add('person'); el._props[p.id].view = 'front'; }
     });
   }
   // ---------- faces the game paints [8 December, painted Chronosia, step 1] ----------
@@ -2064,6 +2117,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     var el = rooms[S.room], o = el && el._props && el._props[id]; if (!o) return;
     var p = o.p, still = ALIVE.reduce;
     if (p.hidden) { o.d.style.opacity = '1'; clearTimeout(o.t); o.t = setTimeout(function () { o.d.style.opacity = '0'; }, still ? 2500 : 2200); }
+    if (p._person) talkPerson(id, 2600);      // [129] they answer: the talking pose
     if (p.tapImg && !still) { o.im.src = sprSrc(p.tapImg); clearTimeout(o.t2); o.t2 = setTimeout(function () { o.im.src = sprSrc(p.img); }, 1600); }
   }
   function buildDress(el, id) {
@@ -2349,6 +2403,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     var w0 = performance.now();
     if (rooms[S.room] && rooms[S.room]._life && !busy) animLife(rooms[S.room]._life, ROOMS[S.room], dt, now / 1000);
     if (rooms[S.room] && rooms[S.room]._wisps && !busy) animWisps(now / 1000);
+    if (rooms[S.room] && rooms[S.room]._props) lifePeople(dt, now / 1000);      /* [129] Chronosia's people */
     if (rooms[S.room] && rooms[S.room]._draws && now - (rooms[S.room]._bt || -1e9) > 1000) { rooms[S.room]._bt = now; tickBirth(Date.now() / 1000); }   // the birth clocks: once a second is plenty
     var R = ROOMS[S.room], bob = 0;
     if (walk) {
@@ -2810,6 +2865,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
     dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, doorSet: doorSet, get bookPx() { return els.bookbox._px; }, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
     tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); },
+    talk: talkPerson, people: PEOPLE, peopleMeta: CPMETA,      // [129]
     setMates: setMates, matesAt: matesAt, nearestWalk: nearestWalk, cadetSpec: mateSpec      // [124.18] classmates in this room
   };
 };

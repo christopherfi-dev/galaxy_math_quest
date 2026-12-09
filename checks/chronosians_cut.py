@@ -9,7 +9,8 @@ rooms_sheet_cut.py does: a pixel half-way between the key and the figure keeps t
 One scale for all the views of a person: their tallest view is 600 px, so the body keeps its size when it turns or runs.
 Writes docs/rooms/img/cp_<who>_<view>.webp and .png; the side view faces right, and '<view>_left' is it mirrored. The runners'
 badges have clock hands painted on them: the white face is filled plain (the handoff, 3.5).
-Writes docs/rooms/img/chronosians.json: for each person and view, [width / height, height / the person's tallest view, feet x / width]."""
+Writes docs/rooms/img/chronosians.json: for each person and view, [width / height, height / the person's tallest view, feet x / width],
+and the same table into the rooms piece (CPMETA in docs/rooms/index.html)."""
 import sys, os, json
 import numpy as np
 from PIL import Image, ImageFilter
@@ -88,6 +89,13 @@ def cut(code):
             cc = a[y0:y1, x0:x1]; dd = d[y0:y1, x0:x1]
             al = np.clip((dd - 40) / 70, 0, 1) * mine[y0:y1, x0:x1]
             fg = (cc - (1 - al[..., None]) * key) / np.maximum(al[..., None], 0.05)
+            # the sheets were saved compressed, so magenta bleeds a few pixels into the dark outline: in a thin band along the edge,
+            # take the spill out (magenta is red and blue over green) and pull the edge in by one pixel
+            clear = (al < 0.5).astype('uint8') * 255
+            band = np.asarray(Image.fromarray(clear).filter(ImageFilter.MaxFilter(11))) > 0
+            spill = np.clip(np.minimum(fg[..., 0], fg[..., 2]) - fg[..., 1], 0, None) * band
+            fg[..., 0] -= spill; fg[..., 2] -= spill
+            al = np.minimum(al, np.asarray(Image.fromarray((al * 255).astype('uint8')).filter(ImageFilter.MinFilter(3))).astype(float) / 255 + 0.35)
             rgba = np.dstack([np.clip(fg, 0, 255), al * 255]).astype('uint8')
             pc = Image.fromarray(rgba, 'RGBA'); pc = pc.crop(pc.getbbox())
             who, views = people[r] if R == len(people) else people[r]
@@ -118,12 +126,18 @@ def main():
                     if not nm: continue
                     fn = f'{OUT}cp_{who}_{nm}'; img.save(fn + '.webp', quality=86, method=6); img.save(fn + '.png', optimize=True)
                     meta[who][nm] = [round(img.size[0] / img.size[1], 3), round(img.size[1] / 600, 3), round(f, 3)]
-                rim = (q[..., 3] > 20) & (q[..., 3] < 200); tint = np.sqrt(((q[..., :3][rim].astype(float) - np.array([254, 1, 252])) ** 2).sum(-1)) if rim.any() else np.array([999])
-                every[(who, view)] = (pc.size, round(float((tint < 80).mean()) * 100, 1), badge)
+                edge = (q[..., 3] > 20) & (np.asarray(Image.fromarray(((q[..., 3] < 20) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(7))) > 0)   # the visible pixels within 3 of the outside
+                qq = q[..., :3][edge].astype(float); mag = (np.minimum(qq[:, 0], qq[:, 2]) - qq[:, 1] > 40) if len(qq) else np.array([False])
+                every[(who, view)] = (pc.size, round(float(mag.mean()) * 100, 1), badge)
         print(f'{code}: {len(pcs)} views')
     json.dump(meta, open(meta_path, 'w'), indent=0, sort_keys=True)
+    # the rooms piece carries the same table (CPMETA), so the game needs no extra file; then run tally_rooms_sync.py --write
+    pg = 'docs/rooms/index.html'; t = open(pg).read(); A, Z = '/* CHRONOSIANS META: start */', '/* CHRONOSIANS META: end */'
+    if A in t:
+        a = t.index(A) + len(A); z = t.index(Z); t = t[:a] + ' var CPMETA = ' + json.dumps(meta, separators=(',', ':'), sort_keys=True) + '; ' + t[z:]; open(pg, 'w').write(t)
+        print('the rooms piece\'s CPMETA is written (now run: python3 -I checks/tally_rooms_sync.py --write)')
     for (who, view), (size, pink, badge) in every.items():
-        print(f'   {who:15s} {view:6s} {size}  rim still pink: {pink}%' + ('' if badge is None else f'  badge blanked: {badge}'))
+        print(f'   {who:15s} {view:6s} {size}  edge pixels still magenta: {pink}%' + ('' if badge is None else f'  badge blanked: {badge}'))
     if '--sheet' in sys.argv:
         names = [k for k in every]; cw, ch = 220, 260; cols = 8; rows = (len(names) + cols - 1) // cols
         sheet = Image.new('RGB', (cols * cw, rows * ch), (120, 150, 110))
