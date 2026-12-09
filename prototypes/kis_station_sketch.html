@@ -12148,7 +12148,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'coOut', box: [400,940,1600,1000], stand: [1000,975], face: 'front', exit: { to: 'hall', dx: 0, dy: 1, enter: [1000,700], walkIn: [1000,800] } }
       ],
       draws: [{ kind: 'papers', rects: [[905,465,975,505],[1000,470,1075,512],[960,520,1040,560]] }, { kind: 'lines', box: [830,175,1170,300], n: 6, color: '#3c3328', table: true }, { kind: 'history', quad: [[1555,215],[1830,345],[1830,625],[1555,505]] }],   // the timetable; Sara's history wall: two marks only (story 2d)
-      props: [{ id: 'sara', img: 'kq2_sara', x: 560, y: 560, cm: 160, r: 0.44, stand: [640, 640], face: 'left' },
+      props: [{ id: 'sara', img: 'kq2_sara', x: 500, y: 560, cm: 160, r: 0.44, stand: [640, 640], face: 'left' },
               { id: 'tim', img: 'kq2_tim', x: 650, y: 750, cm: 165, r: 0.395, stand: [780, 800], face: 'left' },
               { id: 'alex', img: 'kq2_alex', x: 1360, y: 750, cm: 165, r: 0.532, stand: [1240, 800], face: 'right' },
               { id: 'zara', img: 'kq2_zara', x: 1440, y: 560, cm: 165, r: 0.482, stand: [1340, 640], face: 'right' }]   // KQ2: the Council of Timekeepers around the round table
@@ -12478,7 +12478,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     hbHollow: function () { return 'A big hollow in the trunk. Tiny clocks hang inside on strings, ticking, each to its own time.'; },
     hbTree: function () { return 'A huge old tree. Its roots spread out like great brown fingers. Something ticks inside it.'; },
     family: function (s) { return s.evening ? 'The family stands by the Hollow Tree. The baby yawns at the sunset, her first one.' : 'A family waits by the Hollow Tree, holding a tiny baby. "She has never seen a sunset," says her father.'; },
-    baker: function () { return 'The baker has carried her round loaf here. It is still warm. "Now the evening is ready too," she says.'; },
+    baker: function () { return 'The baker has carried a round loaf here. It is still warm. "Now the evening is ready too."'; },
     hbWest: function () { return ''; }, hbEast: function () { return ''; }, hbNorth: function () { return ''; }, hbSouth: function () { return ''; },
     chDoor: function () { return 'The door is open. Inside, maps cover every wall: coloured shapes, rivers and roads.'; },
     chHouse: function () { return 'A little round house with a pointed roof and round windows. It smells of paper and ink.'; },
@@ -13001,7 +13001,9 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     var el = rooms[S.room]; if (!el) return;
     if (el._props) Object.keys(el._props).forEach(function (k) { var o = el._props[k]; o.d.style.display = propOn(o.p) ? '' : 'none'; });
     if (el._draws) el._draws.forEach(function (g) { g.el.style.display = (HOST && HOST.drawOn ? HOST.drawOn(g.d.kind, S, g.d) : stateIs(g.d.only)) ? '' : 'none'; });
-    el.classList.toggle('dusk', !!(S.evening && !ROOMS[S.room].evening && !ROOMS[S.room].inside));   // the day has turned: a screen with no evening copy gets the game's dusk
+    el.classList.toggle('dusk', !!(S.evening && !ROOMS[S.room].evening && !ROOMS[S.room].inside));
+    { var R0 = ROOMS[S.room]; if (R0.evening || R0.alt) { var want = bgSrc(dayPic(R0), R0.big), bg = el.querySelector('.bg:not(.lit)');   // [126] the day turned (or a find mended a thing) while this screen was built: its picture follows
+      if (bg && bg.getAttribute('src') !== want) { bg.src = want; el.querySelectorAll('.frontImg').forEach(function (im) { im.src = want; }); } } }   // the day has turned: a screen with no evening copy gets the game's dusk
   }
   function initProps() {
     Object.keys(ROOMS).forEach(function (id) { var R = ROOMS[id]; if (!R.props) return;
