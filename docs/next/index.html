@@ -502,7 +502,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 126.2</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 126.3</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -2236,15 +2236,19 @@ function netAfter() { setTimeout(async () => { if (!NET.on || NET.moved) return;
 function netShip(ship) { if (!ship) return; const nm = ship.name || ''; if (nm !== S.ship) { const was = S.ship; S.ship = nm; save(); if (nm && !was) { say(`The name ${nm} is painted on your hull.`); if (widget && widget.kind === 'shippick') { const th = SHIPPICK.then; closeToy(); if (th) th(''); } } }      /* [v112] a name from the server closes an open picker (found by server_wiring_test) */
   if (ship.status === 'refused' && S.wantShip) { S.wantShip = ''; save(); say('Your Commander said no to that ship name. Pick another one: name ship, then the name.'); } else if (ship.status === 'ok') S.wantShip = ''; }
 function netLogin(msg) { netShut(); clearTimeout(NETGATE.tm); widget = { kind: 'login' };
-  toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Who is flying today?</h3><p class="q">Log in, and your own game comes with you.</p>
+  toy(`<p class="eyebrow">Galaxy Math Quest</p><h3>Who is flying today?</h3><p class="q" id="lq">Log in, and your own game comes with you.</p>
     <div class="field codes"><label class="code"><span class="note">class code</span><input id="lc" maxlength="8" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label class="code"><span class="note">your first name</span><input id="ln" maxlength="16" autocomplete="off" spellcheck="false"></label>
     <label class="code"><span class="note">secret number, 4 digits</span><input id="lp" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn" type="button" id="try">Start</button></div>
     <p class="note">New here? Choose any 4-digit number. Remember it. It is your key.</p><div class="msg bad" id="msg" role="status">${msg || ''}</div>`);
+  { let w = null; try { w = JSON.parse(localStorage.getItem('gmq-net-who') || 'null'); } catch (e) {}      /* [126.3, Marc 9 December: "do both"] this iPad remembers the class code and name of the last good log-in: the child types only the secret number */
+    if (w && typeof w.c === 'string' && typeof w.n === 'string' && w.c && w.n) { $('lc').value = w.c.slice(0, 8); $('ln').value = w.n.slice(0, 16); $('lq').textContent = `Welcome back, ${w.n.slice(0, 16)}. Type your secret number.`; } }
   let going = false;
   const go = async () => { if (going) return; const m = $('msg'), b = $('try'), name = $('ln').value, pin = $('lp').value; m.textContent = '';      /* [server 0.3.1] the server checks the name: whole words only, so real names such as Siriporn, Pornthip or Poo are not refused */
     going = true; b.disabled = true; b.textContent = 'Logging you in…';      /* [v112] a slow school network: the child sees it is working, and a second tap does nothing */
     const back = t => { going = false; b.disabled = false; b.textContent = 'Start'; m.className = 'msg bad'; m.textContent = t; };
-    const r = await netCall({ action: 'join', class: $('lc').value, name, pin }); if (!r) return back('The server did not answer. Try again.'); if (!r.ok) { $('lp').value = ''; return back(r.error || 'That did not work.'); } netAdopt(r); };
+    const r = await netCall({ action: 'join', class: $('lc').value, name, pin }); if (!r) return back('The server did not answer. Try again.'); if (!r.ok) { $('lp').value = ''; return back(r.error || 'That did not work.'); }
+    try { localStorage.setItem('gmq-net-who', JSON.stringify({ c: $('lc').value.trim(), n: typeof r.name === 'string' && r.name ? r.name : name.trim() })); } catch (e) {}      /* [126.3] only after a good log-in; another child can type over both boxes */
+    netAdopt(r); };
   $('try').onclick = go; ['lc', 'ln', 'lp'].forEach(id => $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); $('lp').oninput = () => $('lp').value = $('lp').value.replace(/[^0-9]/g, '').slice(0, 4); }
 function netPush(now) { if (!NET.on) { if (NET.moved && !(widget && widget.kind === 'moved')) netMoved(); return; } clearTimeout(NET.tm); const send = async () => { $('netstate').textContent = 'saving…'; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) c.u = netMark(); }); const r = await netCall({ action: 'save', state: S, rev: NET.rev, caps: ['rev', 'cards'] });
     if (r && r.ok && r.live_used != null) NET.liveUsed = +r.live_used || 0;
