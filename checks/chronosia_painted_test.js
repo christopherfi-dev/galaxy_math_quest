@@ -209,11 +209,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // the children run out of their doors the first time the cadet sees Tick Lane in the evening, then play
     await t.place('lane', 1000, 940); await sleep(150); v = await pv('lane', 'childWave');
     want('K lane: the children run out of their doors (once each)', v.runs === 1 && (!v.run || /_run[12]/.test(v.src)), v);
-    await sleep(4500); v = await pv('lane', 'childPink'); want('K lane: then they stand where they play', !v.run && v.x === 1640 && v.y === 840, v);
+    await sleep(4500); v = await pv('lane', 'childPink'); want('K lane: then they stand where they play', !v.run && v.x === 1720 && v.y === 885, v);
     if (OUT) await p.screenshot({ path: path.join(OUT, 'people_lane_evening.png') });
     want('K: no page errors', !errs.length, errs.join(' | '));
     await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await sleep(2000); await t.place('lane', 1000, 940); await sleep(600);
-    v = await pv('lane', 'childPink'); want('K lane: after closing and opening the game, the children do not run out again', v && !v.runs && v.x === 1640, v);
+    v = await pv('lane', 'childPink'); want('K lane: after closing and opening the game, the children do not run out again', v && !v.runs && v.x === 1720, v);
     want('K: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
 
   await b.close();

@@ -6398,17 +6398,17 @@
    ]
   },
   "lane": {
-   "board": "KN2",
+   "board": "L1",
    "name": "Tick Lane",
    "things": [
     {
      "id": "doorTeal",
      "words": [
-      "teal door",
-      "green-blue door",
+      "big door",
+      "brown door",
       "first door",
       "door",
-      "doors"
+      "big doors"
      ],
      "box": [
       225,
@@ -6418,9 +6418,9 @@
      ],
      "where": "left, the nearest house",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor",
-     "at": "A green-blue door with a brass handle. It is shut.",
+     "at": "A big brown door with a round top and a brass handle. It is shut.",
      "under": "Under the door, a flat stone step. A cat is asleep on it.",
      "behind": "Behind the door, you hear quiet voices.",
      "in": "The door is shut tight. You can't see in.",
@@ -6460,10 +6460,9 @@
     {
      "id": "windowTeal",
      "words": [
+      "arched window",
       "window",
-      "faces",
-      "children",
-      "kids"
+      "high window"
      ],
      "box": [
       140,
@@ -6473,9 +6472,9 @@
      ],
      "where": "left, by the nearest door",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "windowL",
-     "at": "Two children press their faces to the window. They wave.",
+     "at": "An arched window, high in the front house's wall.",
      "under": "Under the window, a little stone sill.",
      "behind": "Behind the children, a cosy room you can just see.",
      "in": "Inside, the two children grin and fog the glass with their breath.",
@@ -6483,13 +6482,18 @@
      "states": {
       "evening": "The window glows. The children are not in it now; they are out in the lane."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "An arched window. A warm light glows inside."
+     }
     },
     {
      "id": "doorRed",
      "words": [
-      "red door",
+      "big door",
       "second door",
+      "brown door",
       "door"
      ],
      "box": [
@@ -6500,9 +6504,9 @@
      ],
      "where": "left of middle",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor2",
-     "at": "A red door. Nobody comes.",
+     "at": "A big brown door in an arched stone frame. Nobody comes.",
      "under": "Under the door, a worn step.",
      "behind": "Behind the door, it is very quiet.",
      "in": "It is shut. A tiny line of light shows under it.",
@@ -6540,8 +6544,7 @@
      "id": "windowRed",
      "words": [
       "window",
-      "faces",
-      "children",
+      "second window",
       "curtain"
      ],
      "box": [
@@ -6552,38 +6555,42 @@
      ],
      "where": "left of the red door",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": null,
-     "at": "Two small faces peep out of this window too.",
+     "at": "A small arched window by the big brown door.",
      "under": "Under the window, a wooden chest sits by the wall.",
      "behind": "Behind the faces, a curtain.",
      "in": "The children inside smile at you, then duck down.",
      "invites": null,
      "states": null,
-     "note": "Painted children in a window that has no tap spot. Proposal: give it a spot."
+     "note": "Painted children in a window that has no tap spot. Proposal: give it a spot.",
+     "alt": {
+      "flag": "evening",
+      "at": "A small arched window. A light glows in it."
+     }
     },
     {
      "id": "chest",
      "words": [
+      "barrel",
       "chest",
       "box",
-      "crate",
-      "barrel"
+      "tub"
      ],
      "box": [
-      385,
-      755,
-      440,
-      800
+      384,
+      745,
+      442,
+      804
      ],
      "where": "under the window by the red door",
      "carry": "fixed",
-     "painted_in": "KN2",
-     "spot": null,
-     "at": "A small wooden chest against the wall.",
-     "under": "Under the chest, a little dry earth.",
-     "behind": "Behind it, the stone wall of the house.",
-     "in": "Its lid is shut. It belongs to the family inside.",
+     "painted_in": "L1",
+     "spot": "lnBarrel",
+     "at": "A small wooden barrel against the wall.",
+     "under": "It sits on the cobbles.",
+     "behind": "Only the wall.",
+     "in": "Its lid is on tight.",
      "invites": null,
      "states": null,
      "note": "Painted in KN2. No find. 'carry' is fixed on purpose: it is somebody's."
@@ -6591,7 +6598,7 @@
     {
      "id": "doorGreen",
      "words": [
-      "green door",
+      "red door",
       "third door",
       "door"
      ],
@@ -6603,9 +6610,9 @@
      ],
      "where": "middle left, far back",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor3",
-     "at": "A green door at the far house. It is shut.",
+     "at": "A red door at the far house. It is shut.",
      "under": "Under the door, a step of grey stone.",
      "behind": "Behind the door, someone hums a tune.",
      "in": "It is shut, and the window beside it is dark.",
@@ -6656,12 +6663,12 @@
      ],
      "where": "between two poles, middle left",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "washing",
-     "at": "Washing on a line: blue trousers, a white shirt and a pink top. It is still dripping.",
-     "under": "Under the washing, the grass is wet. Drip, drip, drip.",
-     "behind": "Behind it, the far house with the green door.",
-     "in": "The clothes are soaking wet. They have dripped since morning.",
+     "at": "Washing on a line: blue trousers, a white pair and a pink top. Each pair of trousers has a slit at the back, for a tail.",
+     "under": "The grass under the line is damp.",
+     "behind": "Behind it, the far house with the red door.",
+     "in": "Only cloth. The pockets are empty.",
      "invites": null,
      "states": null,
      "note": "Story 14 and 14a: washing in the lane's one slow patch, still dripping since morning (R1)."
@@ -6682,9 +6689,9 @@
      ],
      "where": "far end of the lane, middle",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "bakery",
-     "at": "The bakery. Round loaves sit in the window. The sign is blank.",
+     "at": "The bakery. Loaves sit on shelves in its big window. The sign over it is blank.",
      "under": "Under the window, a little striped awning keeps off the sun.",
      "behind": "Behind the bakery, the road winds on into the hills.",
      "in": "Through the window: round loaves on shelves. The smell of warm bread drifts out.",
@@ -6720,11 +6727,11 @@
      "note": null
     },
     {
-     "id": "awning",
+     "id": "shutters",
      "words": [
-      "awning",
-      "stripes",
-      "shade"
+      "shutters",
+      "window shutters",
+      "small window"
      ],
      "box": [
       1060,
@@ -6734,12 +6741,12 @@
      ],
      "where": "over the bakery window",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "bakery",
-     "at": "A red and white striped awning over the bakery window.",
-     "under": "Under the awning, the window of loaves.",
-     "behind": "Behind it, the bakery wall.",
-     "in": "Just cloth, stretched tight.",
+     "at": "Wooden shutters stand open beside a small window in the bakery.",
+     "under": "A stone sill.",
+     "behind": "Behind the window, the bakery is warm and dim.",
+     "in": "You smell warm bread.",
      "invites": null,
      "states": null,
      "note": null
@@ -6770,30 +6777,6 @@
      "note": null
     },
     {
-     "id": "bakeryDoor",
-     "words": [
-      "bakery door",
-      "shop door"
-     ],
-     "box": [
-      1185,
-      560,
-      1235,
-      645
-     ],
-     "where": "right side of the bakery",
-     "carry": "fixed",
-     "painted_in": "KN2",
-     "spot": "bakery",
-     "at": "The bakery's brown door, with a little window in it.",
-     "under": "Under the door, a low step.",
-     "behind": "Behind it, the shop, warm and quiet.",
-     "in": "Through its little window you see a loaf on a shelf.",
-     "invites": null,
-     "states": null,
-     "note": "No tap spot of its own; part of 'bakery'."
-    },
-    {
      "id": "clockBakery",
      "words": [
       "clock",
@@ -6810,7 +6793,7 @@
      "carry": "fixed",
      "painted_in": null,
      "spot": "doorClock4",
-     "at": "A round clock over the bakery door, quite still.",
+     "at": "A round clock on the bakery wall, quite still.",
      "under": "Under the clock, the bakery door.",
      "behind": "Behind it, a short iron arm.",
      "in": "The glass is dusty with flour.",
@@ -6874,7 +6857,8 @@
     {
      "id": "doorBlue",
      "words": [
-      "blue door",
+      "big brown door",
+      "last door",
       "sixth door",
       "door"
      ],
@@ -6886,9 +6870,9 @@
      ],
      "where": "right, the near house",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor6",
-     "at": "A blue door. A child looks out of the window next to it.",
+     "at": "A big brown door with a round top. It is shut.",
      "under": "Under the door, a stone step.",
      "behind": "Behind the door, quick little footsteps.",
      "in": "It stays closed. The child at the window smiles at you.",
@@ -6926,8 +6910,8 @@
      "id": "windowBlue",
      "words": [
       "window",
-      "child",
-      "face"
+      "arched window",
+      "side window"
      ],
      "box": [
       1600,
@@ -6937,22 +6921,26 @@
      ],
      "where": "right of the blue door",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor6",
-     "at": "An arched window. One small face looks out.",
+     "at": "An arched window beside the big brown door. It is dark inside.",
      "under": "Under the window, a stone sill.",
      "behind": "Behind the child, a dim room.",
      "in": "The child waves one hand, very fast.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "An arched window beside the big brown door. A light is on inside."
+     }
     },
     {
      "id": "roundWindow",
      "words": [
       "round window",
-      "window",
-      "faces"
+      "big window",
+      "window"
      ],
      "box": [
       1720,
@@ -6962,9 +6950,9 @@
      ],
      "where": "right, the near house",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "windowR",
-     "at": "Faces at a big round window. They watch you go by.",
+     "at": "A big round window with a curtain inside.",
      "under": "Under the window, a wide sill.",
      "behind": "Behind the faces, a warm, dim room.",
      "in": "Two children press close to the glass to see you.",
@@ -6972,7 +6960,11 @@
      "states": {
       "evening": "The round window glows warm. The faces are gone; they are outside now."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "The big round window glows with warm light."
+     }
     },
     {
      "id": "houses",
@@ -6992,9 +6984,9 @@
      ],
      "where": "both sides of the lane",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": null,
-     "at": "Little stone houses with red tile roofs and round windows. Each one has a clock over its door.",
+     "at": "Little stone houses with red tile roofs. Each one has a big door and a small door, and a clock over the big one.",
      "under": "Under the houses, stone steps and cobble paths.",
      "behind": "Behind the houses, gardens and trees.",
      "in": "Every door is shut. Faces peep from some windows.",
@@ -7045,9 +7037,9 @@
      ],
      "where": "the middle",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": null,
-     "at": "A wide sandy lane winds between the houses. It is empty.",
+     "at": "A wide sandy lane winds between the houses. Nobody is out.",
      "under": "Under the lane, hard earth and a few flat stones.",
      "behind": "Behind you, the lane runs on.",
      "in": "Just sand and stones, and no footprints but yours.",
@@ -7055,7 +7047,11 @@
      "states": {
       "evening": "The lane is full of children, running and laughing."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "A wide sandy lane winds between the houses. Children are out, playing."
+     }
     },
     {
      "id": "laneFar",
@@ -7282,7 +7278,7 @@
      ],
      "where": "top",
      "carry": "far",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "skyC",
      "at": "The sky is in stripes of peach, lilac and blue. The sun hangs still above the lane.",
      "under": "Under the sky, the red roofs of the lane.",
@@ -7292,7 +7288,11 @@
      "states": {
       "evening": "The sky is purple and pink now. The sun has gone down."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "The sky is turning violet. Evening has come at last."
+     }
     },
     {
      "id": "pathEast",
@@ -7323,11 +7323,12 @@
     {
      "id": "childWave",
      "words": [
-      "child",
-      "kid",
-      "boy",
+      "toddler",
+      "little one",
+      "small child",
       "waving child",
-      "children"
+      "child",
+      "kid"
      ],
      "box": [
       701,
@@ -7337,12 +7338,12 @@
      ],
      "where": "middle left, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P6",
      "spot": "childWave",
-     "at": "A child in a blue coat, with one big eye, waves at you and grins.",
-     "under": "Under their feet, the sandy lane.",
-     "behind": "Behind them, the washing line.",
-     "in": "You can't look inside a person! Their coat has clock shapes for buttons.",
+     "at": "A very small, round toddler with grey-green skin and a stubby tail waves one hand, slowly.",
+     "under": "Two small feet, and the stubby tail's round weight on the ground.",
+     "behind": "Behind them, the open doors of the houses.",
+     "in": "No peeking inside people! The smock has one deep pocket.",
      "invites": null,
      "states": null,
      "note": "Prop kq4_child_wave, only: evening. The prop words say 'A boy'.",
@@ -7351,11 +7352,12 @@
     {
      "id": "childGreen",
      "words": [
-      "child",
-      "kid",
-      "green child",
+      "girl with the rope",
+      "skipping rope",
+      "rope",
       "girl",
-      "children"
+      "child",
+      "kid"
      ],
      "box": [
       1027,
@@ -7365,12 +7367,12 @@
      ],
      "where": "middle, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P7",
      "spot": "childGreen",
-     "at": "A green child with pointed ears holds both arms out wide and laughs.",
-     "under": "Under them, the lane.",
-     "behind": "Behind them, the bakery.",
-     "in": "No peeking inside a person! Their green coat has a little clock on it.",
+     "at": "A girl with a skipping rope smiles shyly. Her tail curls round one ankle.",
+     "under": "The rope trails on the sand.",
+     "behind": "Behind her, the lane and the far houses.",
+     "in": "No peeking inside people! Her tunic has a small pocket.",
      "invites": null,
      "states": null,
      "note": "Conflict: the prop words say 'A girl runs past, laughing.' The KQ4 sheet draws this child standing, arms out.",
@@ -7379,12 +7381,12 @@
     {
      "id": "childPoints",
      "words": [
-      "child",
-      "kid",
-      "girl",
+      "girl pointing",
+      "pointing girl",
       "pointing child",
-      "shadow",
-      "children"
+      "girl",
+      "child",
+      "kid"
      ],
      "box": [
       1330,
@@ -7394,12 +7396,12 @@
      ],
      "where": "right of middle, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P6",
      "spot": "childPoints",
-     "at": "A child with braids and three eyes points at a long shadow on the ground.",
-     "under": "Under the pointing finger, the shadow stretches far across the sand.",
-     "behind": "Behind the child, the yellow door.",
-     "in": "That's a child, not a cupboard! The orange coat has clock buttons.",
+     "at": "A girl points at the ground by her feet, puzzled, as if her shadow is doing something strange.",
+     "under": "Only the sandy lane under her feet.",
+     "behind": "Behind her, the houses with their two doors.",
+     "in": "No peeking inside people! Her tunic has a pocket with nothing in it.",
      "invites": null,
      "states": null,
      "note": "Prop kq4_child_points. The shadow is drawn by the game (status 4B, KQ4: the pointing girl's shadow). Prop words say 'A girl'.",
@@ -7408,11 +7410,11 @@
     {
      "id": "childPink",
      "words": [
+      "boy",
+      "ball",
+      "boy with the ball",
       "child",
-      "kid",
-      "small child",
-      "spinning child",
-      "children"
+      "kid"
      ],
      "box": [
       1581,
@@ -7422,16 +7424,344 @@
      ],
      "where": "right, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P7",
      "spot": "childPink",
-     "at": "A small child in a purple coat spins round and round, arms out.",
-     "under": "Under them, the sandy lane, scuffed by their feet.",
-     "behind": "Behind them, the blue door.",
-     "in": "You can't look inside a spinning child! Their coat flaps as they go round.",
+     "at": "A quick boy hops on one foot, holding a small ball. His tail flicks up.",
+     "under": "One foot on the sand, one in the air.",
+     "behind": "Behind him, the cat on its step.",
+     "in": "No peeking inside people! The ball is small and soft.",
      "invites": null,
      "states": null,
      "note": "Conflict: the prop id is 'childPink' and the prop words say 'A small girl'; the KQ4 sheet draws a bald child in a purple coat.",
      "only": "evening"
+    },
+    {
+     "id": "smallDoor",
+     "words": [
+      "small door",
+      "little door",
+      "narrow door",
+      "small doors",
+      "quick door"
+     ],
+     "box": [
+      148,
+      745,
+      212,
+      930
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor",
+     "at": "A small, narrow door beside the big one, with its own steep little steps. It is just the right size for a quick one.",
+     "under": "Three tiny steep steps lead up to it.",
+     "behind": "Behind it, the same house. Big folk and small folk live in it together.",
+     "in": "It is shut. A little brass knob sits low down.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor2",
+     "words": [
+      "small door 2"
+     ],
+     "box": [
+      488,
+      664,
+      522,
+      780
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor2",
+     "at": "Another small door beside the big one, with steep little steps of its own.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor3",
+     "words": [
+      "small door 3"
+     ],
+     "box": [
+      810,
+      600,
+      835,
+      670
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor3",
+     "at": "A small door beside the red one.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor5",
+     "words": [
+      "small door 5"
+     ],
+     "box": [
+      1310,
+      592,
+      1337,
+      672
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor5",
+     "at": "A small door beside the yellow one.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor6",
+     "words": [
+      "small door 6"
+     ],
+     "box": [
+      1476,
+      630,
+      1512,
+      750
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor6",
+     "at": "A small door beside the big brown one, with three steep steps.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "sundial",
+     "words": [
+      "sundial",
+      "dial",
+      "shadow",
+      "sun clock"
+     ],
+     "box": [
+      722,
+      700,
+      842,
+      772
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "lnSundial",
+     "at": "A round stone sundial on the grass. Its shadow lies still. It has not moved all afternoon.",
+     "under": "It stands on a flat stone, deep in the grass.",
+     "behind": "Behind it, the washing line.",
+     "in": "The plate is solid stone, with little marks for the hours.",
+     "invites": null,
+     "states": null,
+     "note": "[129] The game draws the plate and the shadow (stuck at 5:04 until the great clock runs; then it moves slowly). B's frozen shadow (Marc, 9 December). Never say the time it shows.",
+     "alt": {
+      "flag": "evening",
+      "at": "The sundial's shadow is moving again, very slowly."
+     }
+    },
+    {
+     "id": "splitBench",
+     "words": [
+      "bench",
+      "benches",
+      "split bench",
+      "seat",
+      "wooden bench"
+     ],
+     "box": [
+      600,
+      698,
+      684,
+      772
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnBench",
+     "at": "A wooden bench in two halves, with a gap in the middle. The gap is for a tail.",
+     "under": "Under the gap, a smooth hollow in the grass, where tails have rested.",
+     "behind": "Behind it, the house wall.",
+     "in": "Just wood, warm from the sun.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "splitBench2",
+     "words": [
+      "small bench",
+      "far bench"
+     ],
+     "box": [
+      880,
+      624,
+      936,
+      672
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnBench2",
+     "at": "A little split bench by the red door, with a gap for a tail.",
+     "under": "A worn patch of grass.",
+     "behind": "Behind it, the wall of the far house.",
+     "in": "Just wood, a little grey.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "splitBench3",
+     "words": [
+      "bench by the door",
+      "right bench",
+      "last bench"
+     ],
+     "box": [
+      1556,
+      740,
+      1656,
+      840
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnBench3",
+     "at": "A split bench by the big brown door.",
+     "under": "Its legs stand in the grass.",
+     "behind": "Behind it, a round hollow is worn into the grass, just the size of a tail's weight.",
+     "in": "Just wood, a little worn where people sit.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "hollows",
+     "words": [
+      "hollow",
+      "hollows",
+      "dent",
+      "dip",
+      "tail hollow"
+     ],
+     "box": [
+      1520,
+      816,
+      1564,
+      842
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "",
+     "at": "Round hollows worn into the grass behind the benches. Tails rest there while their owners sit.",
+     "under": "Packed earth.",
+     "behind": "Only grass.",
+     "in": "Nothing in them now.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "stoneBench",
+     "words": [
+      "stone bench",
+      "long bench",
+      "long stone bench"
+     ],
+     "box": [
+      574,
+      826,
+      718,
+      928
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnStoneBench",
+     "at": "A long stone bench. Its seat has two smooth hollows, worn by slow folk who sat there a long time.",
+     "under": "Two thick stone legs hold it up.",
+     "behind": "Behind it, the grass and a muddy little ditch.",
+     "in": "The hollows in the seat are cool and smooth.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "stoneCup",
+     "words": [
+      "cup",
+      "stone cup",
+      "cups",
+      "stone cups",
+      "tail cup"
+     ],
+     "box": [
+      352,
+      838,
+      414,
+      912
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnCup",
+     "at": "A stone cup by the door, as high as your knee. A slow one rests the weight of their tail in it.",
+     "under": "It stands on the grass.",
+     "behind": "Only the house wall.",
+     "in": "It is empty, and very smooth inside.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "stoneCup2",
+     "words": [
+      "cup by the yellow door",
+      "other cup"
+     ],
+     "box": [
+      1366,
+      668,
+      1408,
+      714
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnCup2",
+     "at": "Another stone cup, by the yellow door.",
+     "under": "It stands on the cobbles.",
+     "behind": "Behind it, the yellow house.",
+     "in": "Empty and smooth.",
+     "invites": null,
+     "states": null,
+     "note": null
     }
    ]
   },
