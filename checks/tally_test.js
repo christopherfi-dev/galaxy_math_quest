@@ -158,13 +158,15 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
     await goTo(p, 'galley'); await tap(p, 'tinShelf'); await btn(p, /Reach to the back/); await tap(p, 'wallPanel'); await btn(p, /Pull the corner/);
     want('station: the Galley: the cocoa and a half map', await p.evaluate(() => S.tally.found.cocoa && S.tally.found.panel && S.tally.pocket.indexOf('mapB') >= 0));
     await goTo(p, 'entry'); await goTo(p, 'fuel'); await tap(p, 'drumGap');
-    want('station: Mop behind the drums, battery flat', /MOP\. Its battery is flat/.test(await lastLine(p)) && await p.evaluate(() => !!S.tally.found.mop), await lastLine(p));
+    want('station: Mop behind the drums; his line does not name the battery (v128, choice A)', /MOP\./.test(await lastLine(p)) && !/battery/i.test(await lastLine(p)) && await p.evaluate(() => !!S.tally.found.mop), await lastLine(p));
     await goTo(p, 'engine'); await tap(p, 'speakingPipe'); await btn(p, /Put your ear/);
     want('station: the speaking pipe: a beep from under the Hangar', await p.evaluate(() => !!S.tally.found.pipe) && /under the Hangar floor/.test(await lastLine(p)), await lastLine(p));
     await goTo(p, 'power'); await tap(p, 'spareBox'); await btn(p, /Take the battery/); await tap(p, 'plan'); await sleep(300); await p.evaluate(() => { const e = document.getElementById('tjplan'); if (e) e.click(); }); await sleep(200);      /* [v125] the board's edge opens the close-up; its "Look behind the board" finds the plan */
     want('station: the Power Room: the battery and the plan', await p.evaluate(() => S.tally.pocket.indexOf('battery') >= 0 && !!S.tally.found.plan));
     await tap(p, 'lever'); await btn(p, /Pull the lever/); want('station: the power lever trips while the heater is stuck (v114; v125: its own button)', /clunks back down by itself/.test(await lastLine(p)), await lastLine(p));
-    await goTo(p, 'engine'); await goTo(p, 'fuel'); await tap(p, 'drumGap'); await btn(p, /Put in the battery/); await sleep(300);
+    await goTo(p, 'engine'); await goTo(p, 'fuel'); await tap(p, 'drumGap'); await btn(p, /Try something from your Bag/); await sleep(300); await btn(p, /Walking stick|First-aid kit|Cocoa tin/); await sleep(300);
+    want('station: a wrong thing does not wake Mop (v128)', await p.evaluate(() => !S.tally.robotAwake) && /Nothing happens/.test(await lastLine(p)), await lastLine(p));
+    await tap(p, 'drumGap'); await btn(p, /Try something from your Bag/); await sleep(300); await btn(p, /Spare battery/); await sleep(300);
     want('station: Mop wakes', await p.evaluate(() => S.tally.robotAwake));
     await goTo(p, 'hangar'); await sleep(1500);
     want('station: Mop follows into the Hangar', await p.evaluate(() => S.tally.robotRoom === 'hangar'), await p.evaluate(() => S.tally.robotRoom));

@@ -2167,3 +2167,21 @@ These are Marc's words, tidied. They are not on the form above.
 - **Asked:** (1) buttons that name the thing a secret needs: A, B or C (pick A); (2) move Tally Station's 13 examples to after a miss now (pick yes).
 - **Marc:** "A. And yes." [Source]
 - **Done:** sent to the Stardust builder (`session_0175gYCWnyxqqYBiFJF6o86W`) as version 128: A on both stations (KIS: the drawer, the fuse box, the repair robot; Tally: Mop's battery, the empty plant bed become "Try something from your Bag"; Ravi's recorder, the cards, the two notes, the first-aid kit and the gifts stay), and all 13 Tally examples after a miss, the warmth job included if not already.
+
+### 9 December, night — version 128 built (the Stardust builder)
+
+- **Built, from Marc's "A. And yes."** [Source]: see `proposals/GMQ_Stardust_Build_128_v1_2026-12-09.md`.
+  - **Item buttons, choice A.**
+    - KIS: the drawer, the fuse box and the robot no longer name the card, the fuse or the tool.
+    - Tally: Mop and the empty plant bed now offer "Try something from your Bag".
+    - The buttons for things the story asks for by name stay.
+  - **Help after a miss on all 13 Tally examples.**
+    - Every job opens first, with a quiet "Show me".
+    - After a miss, the job's line says what the answer did.
+    - After a second miss, the job offers "Do one together".
+    - The example (I do, we do, you do) goes back to the job.
+- **Waiting on Marc [Proposal]** (details in the build note):
+  - the offer after the second miss is a button, not a screen that opens by itself;
+  - the job's numbers stay (they are the station's facts);
+  - J4 keeps Mission Control's walk-through after 3 misses, as well as the new offer after 2;
+  - the new lines are DRAFTS for the main thread to check.

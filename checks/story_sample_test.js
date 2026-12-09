@@ -252,6 +252,10 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
         await T.press('Try something from your Bag'); pk = await T.btns(); want('the Bag picker lists what is carried', pk.indexOf('Magnet') >= 0 && pk.indexOf('Wrench') >= 0 && pk.indexOf('Never mind') >= 0, pk);
         await T.press('Wrench'); await T.readAll(); want('the grate, a wrong thing: its own answer', /That does not reach the card\./.test(await T.said(1)) && await p.evaluate(() => !S.grate), await T.said(1));
         r = await look('grate'); await T.press('Try something from your Bag'); await T.press('Magnet'); await T.readAll(); want('the magnet opens the grate', await p.evaluate(() => !!S.grate), await T.said(1));
+        { // [v128] choice A (Marc, 9 December): the drawer, the fuse box and the repair robot never name the item that helps, in any of their lines
+          const L = await p.evaluate(() => { const o = { drawer: S.drawer, fuse: S.fuse, bot: S.bot }; S.drawer = S.fuse = S.bot = false; const f = x => typeof x === 'function' ? x() : x;
+            const r = [f(DO.drawer.look), f(DO.drawer.open), DO.drawer.use(), f(DO.fusebox.look), f(DO.fusebox.open), DO.fusebox.use(), f(DO.robot.look), DO.robot.use(), f(DO.robot.talk), f(DO.robot.push)]; Object.assign(S, o); return r; });
+          want('the drawer, fuse box and robot lines never name the card, the fuse or the tool (v128, choice A)', L.every(x => !/needs a card|key card|new fuse|need a new one|needs a tool|wrench/i.test(String(x))), L); }
         for (const [th, wrong, right, fl, re] of [['robot', 'Magnet', 'Wrench', 'bot', /That does not fix the robot\./], ['drawer', 'Wrench', 'Key card', 'drawer', /That does not fit the slot\./], ['fusebox', 'Oil can', 'Fuse', 'fuse', /That does not fit\./],
           ['console', 'Wrench', 'Star chart', 'course', /It doesn't fit\./], ['junk', 'Magnet', 'Oil can', 'junk', /That does not help\./]]) {
           r = await look(th); want(`the ${th}: "Try something from your Bag", no item named`, r.b[0] === 'Try something from your Bag' && !r.b.some(x => /^Use /.test(x)), r);
