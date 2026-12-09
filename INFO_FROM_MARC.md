@@ -2111,3 +2111,8 @@ These are Marc's words, tidied. They are not on the form above.
 
 - **Marc:** "Tamber will be a moon in the Chronosia galaxy. The goal is to have multiple planets/moons in each galaxy eventually"
 - **Recorded:** Tamber is a moon in Galaxy Metrica, with Chronosia and Xylophora (the main thread's [Proposal] of 8 December, now decided). His aim, many planets and moons in every galaxy, is written into `design/GMQ_World_Map_v1_2026-11-16.md` (the map's tree and a line under it). Told to the Tamber thread.
+
+### 9 December — 126 (painted Chronosia) on the preview
+
+- **Done:** 126 reviewed, tested and on the preview. Chronosia walks through the painted screens; "map" opens the big map; no ship is drawn anywhere (the big map drew one; fixed). Every test passes (see `checks/RUN_ALL.md`).
+- **Asked of Marc [Proposal], short:** (1) the arch's lock adds two piles of 101 to 498 blocks, but the picture shows about 8 blocks; (2) the Hollow Tree asks for up to 9 × 9 clocks, but the picture shows 7; (3) after the day turns, the great clock reads 6:10.
