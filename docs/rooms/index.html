@@ -783,9 +783,9 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       fronts: [{ base: 770, poly: [[368,632],[578,632],[578,800],[368,800]] }, { base: 770, poly: [[1470,632],[1685,632],[1685,800],[1470,800]] }],   // the two benches
       clock: { x: 1000, y: 205, r: 72 },     // the painted face is blank: the game draws the stopped hands (5:04, rule R14)
       life: { sky: [40, 300], clouds: [[150, 70, 260], [1200, 120, 220], [1700, 40, 280]], leafTrees: [[150, 330, 680], [1850, 330, 680]] },
-      dress: [['twisted', 30, 600], ['birch', 1950, 600, 1], ['flowers', 1530, 1000]],
-      props: [['peach', 250, 930], ['rose', 420, 880], ['lilac', 610, 775], ['blue', 720, 790], ['mint', 1530, 900], ['gold', 1700, 960], ['coral', 1840, 860], ['teal', 1730, 800]].map(function (q) {   // KQ3: the eight runners, waiting for the evening time to carry home (story 2c)
-        return { id: 'runner_' + q[0], who: 'runner_' + q[0], x: q[1], y: q[2], runOut: q[1] < 1000 ? [-260, 900] : [2260, 880], only: 'day', stand: q[1] < 1000 ? [820, 930] : [1420, 880], face: q[1] < 1000 ? 'left' : 'right' }; })   // one clear place to stand in front of each group (every runner has a footprint)
+      dress: [['twisted', 30, 600], ['birch', 1950, 600, 1], ['flowers', 1515, 1000]],
+      props: [['peach', 1670, 905], ['rose', 1680, 875], ['lilac', 650, 760], ['blue', 1685, 815], ['mint', 690, 890], ['gold', 380, 975], ['coral', 560, 860], ['teal', 380, 800]].map(function (q) {   // KQ3: the eight runners, waiting for the evening time to carry home (story 2c)
+        return { id: 'runner_' + q[0], who: 'runner_' + q[0], x: q[1], y: q[2], runOut: q[1] < 1000 ? [-300, 900] : [2300, 880], only: 'day', stand: q[1] < 1000 ? [820, 930] : [1500, 900], face: q[1] < 1000 ? 'left' : 'right' }; })   // one clear place to stand in front of each group (every runner has a footprint)
     },
     /* CHRONOSIA PAINTED: start [8 December, the painted Chronosia builder, step 1: the whole board on the test page]
        The board [Source: Marc ran the prompt book's boxes, 29 and 30 November]: 16 screens where the map of squares is, three new ones
@@ -911,8 +911,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       draws: [{ kind: 'birthClocks', clocks: [[619,536,13],[635,480,9],[657,509,15],[676,458,9],[695,487,12],[695,548,13],[718,509,8]] }],   // painted with hands: the game covers each face and draws its own; each ticks with its person (rule R21)
       life: { sky: [40, 300], clouds: [[1150, 80, 260], [1600, 140, 220]], leafTrees: [[1860, 330, 680]] },
       dress: [['pinkbush', 80, 700, 0], ['birch', 1970, 560, 1]],
-      props: [{ id: 'family', who: 'family', x: 1420, y: 680, stand: [1270, 750], face: 'right' },   // KQ4: a family with a newborn, waiting for the baby's first sunset (story 2c)
-              { id: 'baker', who: 'baker', x: 1600, y: 720, only: 'evening', stand: [1440, 780], face: 'right' }]   // after the seventh quake she carries her loaf to the Hollow Tree (story 14a)
+      props: [{ id: 'family', who: 'family', x: 1500, y: 680, stand: [1300, 760], face: 'right' },   // KQ4: a family with a newborn, waiting for the baby's first sunset (story 2c)
+              { id: 'baker', who: 'baker', x: 1700, y: 740, only: 'evening', stand: [1560, 800], face: 'right' }]   // after the seventh quake she carries her loaf to the Hollow Tree (story 14a)
     },
     chart: {  // KB3 Chart House: a crossing of paths; the little round house with its door open, maps glimpsed inside
       world: 'chrono', board: 'KB3', name: 'Chart House', dark: 'kb3', lit: null, big: 2360, arrive: 'The Chart House. Four paths meet here.',
@@ -926,7 +926,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'chHouse', box: [795,250,1205,668], stand: [1015,700], face: 'back' },
         { id: 'treesL', box: [0,120,330,700], stand: [280,760], face: 'left' },
         { id: 'treesR', box: [1680,120,2000,640], stand: [1800,700], face: 'right' },
-        { id: 'chWest', box: [0,830,90,930], stand: [40,880], face: 'left', exit: { to: 'square', dx: -1, dy: 0, enter: [1960,880], walkIn: [1700,880] } },
+        { id: 'chWest', box: [0,830,90,930], stand: [40,880], face: 'left', exit: { to: 'square', dx: -1, dy: 0, enter: [1960,880], walkIn: [1560,930] } },
         { id: 'chEast', box: [1910,840,2000,930], stand: [1960,885], face: 'right', exit: { to: 'hall', dx: 1, dy: 0, enter: [40,880], walkIn: [300,880] } },
         { id: 'chNorth', box: [1200,480,1330,560], stand: [1270,570], face: 'back', exit: { to: 'meterwood', dx: 0, dy: -1, enter: [975,975], walkIn: [975,870] } },
         { id: 'chSouth', box: [760,955,1180,1000], stand: [970,975], face: 'front', exit: { to: 'tinbank', dx: 0, dy: 1, enter: [995,570], walkIn: [995,660] } },
@@ -1078,7 +1078,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'twOut', box: [300,940,1700,1000], stand: [1000,975], face: 'front', exit: { to: 'square', dx: 0, dy: 1, enter: [1005,720], walkIn: [1005,810] } }
       ],
       draws: [{ kind: 'eightClocks', clocks: [[850,215,37],[950,215,37],[1050,215,37],[1150,215,37],[850,315,37],[950,315,37],[1050,315,37],[1150,315,37]] }],
-      props: [{ id: 'keeper', who: 'keeper', x: 1330, y: 640, stand: [1200, 700], face: 'right' },   // KQ1: the Tower Keeper, by the stair door
+      props: [{ id: 'keeper', who: 'keeper', x: 1200, y: 650, stand: [1060, 720], face: 'right' },   // KQ1: the Tower Keeper, by the stair door
               { id: 'pendulum', img: 'kx7_pendulum', box: [1236,138,1296,322], stand: [1260, 520], face: 'back', still: true }]   // KX7: it hangs still while the great clock is stopped (rule R14; status note 4D)
     },
     quake: {  // KP2 The Quake Station, inside (Marc's redo: its dials are blank): the log book on the desk, the needle and its blank roll, the Time Stabilizer
