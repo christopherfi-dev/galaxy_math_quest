@@ -192,3 +192,8 @@ The small wall lamps look like metal lanterns with little flames, not glowsap. T
 
 - **TS10x is now a changed copy of TS10** in the book's table (its own box, after TS10): the book has 45 pictures. The outlet slab is no longer a cut-out on this screen; the game switches TS10 to TS10x after the first escape.
 - **Still missing:** TU7 (the cradle rim without joins). Nothing else.
+
+## 9. TU7 again (Archive_19, checked 9 December)
+
+- **TU7: pass.** The rim is one smooth ring now, with no joins, so the game's notches will be the only marks on it. A few faint cracks are left inside the bowl, below the rim, where they are not read as notches.
+- **All 45 pictures in the book are here** (`proposals/pictures_tamber_2026-12-09/`, 45 files named by code). Nothing is missing, and nothing is waiting for a redo.
