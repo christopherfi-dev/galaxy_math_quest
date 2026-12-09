@@ -502,7 +502,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 126</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 126.1</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -3523,7 +3523,8 @@ function nearWhere() {
   const place = NEARPLACE[S.mode] && S.mode !== 'trade' ? S.mode : null; if (!place) return null;
   const o = { where: 'place', g: S.at && GAL[S.at] ? S.at : NEARGAL[place], place, busy: true };
   if (place === 'tally') { const t = TS(); if (TROOMS.indexOf(t.room) >= 0) Object.assign(o, { room: t.room, x: Math.round(t.x), y: Math.round(t.y), face: t.face || 'front' }); }      /* [124.18] places: the room and the spot */
-  if (NEARTILE[place] && NEARTILE[place].on()) { const me = place === 'chrono' ? [CM.px, CM.py] : place === 'xylo' ? [XM.px, XM.py] : [SM.px, SM.py]; Object.assign(o, { room: place === 'star' ? 'ship' : 'map', x: Math.round(me[0] * 10) / 10, y: Math.round(me[1] * 10) / 10, face: NEARFACE[(place === 'chrono' ? CM : place === 'xylo' ? XM : SM).dir] || 'front' }); }      /* [124.18] the tile maps: the tile */
+  if (place === 'chrono' && cpOn() && CPAINT.api) Object.assign(o, cpNearWhere());      /* [126.1] painted Chronosia: the screen and the spot, in the server's own terms */
+  else if (NEARTILE[place] && NEARTILE[place].on()) { const me = place === 'chrono' ? [CM.px, CM.py] : place === 'xylo' ? [XM.px, XM.py] : [SM.px, SM.py]; Object.assign(o, { room: place === 'star' ? 'ship' : 'map', x: Math.round(me[0] * 10) / 10, y: Math.round(me[1] * 10) / 10, face: NEARFACE[(place === 'chrono' ? CM : place === 'xylo' ? XM : SM).dir] || 'front' }); }      /* [124.18] the tile maps: the tile */
   else if (NEARLINE[place]) { const sc = NEARLINE[place].room(); if (sc) Object.assign(o, { room: sc, x: Math.round(PL.x * 1000) / 1000, y: 0, face: PL.face > 0 ? 'right' : 'left' }); }      /* [124.18] the scene and x along the ground */
   if (place === 'station' && ['dock', 'shield', 'nav', 'launch', 'engine', 'weapons', 'power', 'store', 'tunnel'].indexOf(S.room) >= 0) Object.assign(o, { room: S.room, x: Math.round(P.x * 10) / 10, y: Math.round(P.y * 10) / 10, face: NEARFACE[P.dir] || 'front' });
   return o; }
@@ -3714,6 +3715,7 @@ function nearStationSpot(x, y, taken) { const sec = nearSecTiles(), me = [Math.r
   return null; }
 /* after each answer: the classmates of this room, placed */
 function nearPlaceSync() {
+  { const ca = CPAINT.api; if (ca && ca.setMates) ca.setMates(S.mode === 'chrono' && cpOn() && NEAR.live ? cpMates() : []); }      /* [126.1] classmates on painted Chronosia */
   const api = TALLY.api;
   if (api && api.setMates) { if (S.mode === 'tally' && NEAR.live) { const t = TS();
       const taken = []; api.setMates(NEAR.mates.filter(m => m.place === 'tally' && m.room === t.room && m.x != null).sort((a, b) => a.id < b.id ? -1 : 1).map(m => { const p = nearTallySpot(t.room, m.x, m.y, [t.x, t.y], taken); if (p) taken.push(p); return p && { id: m.id, look: m.look || 1, face: m.face || 'front', x: p[0], y: p[1], room: t.room, name: nearPName(m) }; }).filter(Boolean)); }
@@ -3744,7 +3746,8 @@ function nearPlaceLook(prep, m) { const n = nearPName(m), N = n;
   if (prep === 'behind') return `You look behind ${n.replace(/^The /, 'the ')}. Only the room, and the way they came in.`;
   if (prep === 'in') return `You can't look inside a classmate! Look at them instead.`;
   return `${N} is here too, on their own job.${m.ship && m.cadet ? ` Their ship is the ${m.ship}.` : ''}`; }
-function nearPlaceShown() { if (S.mode === 'station') return Object.keys(NEARST).map(k => NEARST[k].m); if (NEARTILE[S.mode] && NEARTILE[S.mode].on()) return Object.keys(NEARTL).filter(k => NEARTL[k].mode === S.mode).map(k => NEARTL[k].m); if (NEARLINE[S.mode]) return Object.keys(NEARLN).filter(k => NEARLN[k].mode === S.mode).map(k => NEARLN[k].m); if (S.mode === 'tally' && TALLY.api && TALLY.api.matesAt) { const ids = TALLY.api.matesAt().map(o => o.id); return NEAR.mates.filter(m => ids.indexOf(m.id) >= 0); } return []; }
+function nearPlaceShown() { if (S.mode === 'chrono' && cpOn() && CPAINT.api && CPAINT.api.matesAt) { const ids = CPAINT.api.matesAt().map(o => o.id); return NEAR.mates.filter(m => ids.indexOf(m.id) >= 0); }      /* [126.1] */
+  if (S.mode === 'station') return Object.keys(NEARST).map(k => NEARST[k].m); if (NEARTILE[S.mode] && NEARTILE[S.mode].on()) return Object.keys(NEARTL).filter(k => NEARTL[k].mode === S.mode).map(k => NEARTL[k].m); if (NEARLINE[S.mode]) return Object.keys(NEARLN).filter(k => NEARLN[k].mode === S.mode).map(k => NEARLN[k].m); if (S.mode === 'tally' && TALLY.api && TALLY.api.matesAt) { const ids = TALLY.api.matesAt().map(o => o.id); return NEAR.mates.filter(m => ids.indexOf(m.id) >= 0); } return []; }
 function nearPlaceTyped(text) { if (!NEAR.live) return null; const shown = nearPlaceShown(); if (!shown.length) return null;
   const tk = text.split(/\s+/), words = m => ((m.cadet || '').replace(/^Cadet /, '') + ' ' + (m.ship || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
   let m = null, bs = 0; shown.forEach(q => { const sc = words(q).filter(w => tk.includes(w)).length; if (sc > bs) { bs = sc; m = q; } });
@@ -13973,7 +13976,7 @@ function cpDrawOn(kind, d) { if (d.on === 'tin') return cpFD('boat'); if (d.on =
 /* the eight clocks' windows: each clock as the child left it, or as it shows (CLK) */
 const cpClockTimes = () => CLK.map((k, i) => { const c = C(); if (c.done.clocks && k[1]) return `${k[1][0][0]}:${z2(k[1][0][1])}`; return c.cl && c.cl[i] ? `${c.cl[i][0]}:${z2(c.cl[i][1])}` : k[0]; });
 /* arriving on a screen: the place's own words, as the map of squares said them */
-function cpArrive(to, from) { const c = C(), p = CPS(), R = CPAINT.api.ROOMS[to];
+function cpArrive(to, from) { const c = C(), p = CPS(), R = CPAINT.api.ROOMS[to]; setTimeout(() => { try { nearPlaceSync(); } catch (e) {} }, 0);      /* [126.1] the classmates on this screen */
   if (CPPLACE[to]) { const pid = CPPLACE[to]; c.at = pid; PL.x = .5; save(); drawWords();
     if (to === 'towertop') return cpSay((CSC.tower.things.find(t => t.id === 'door').use)());
     if (pid === 'cave') return cpSay(`${R.name}. ${cCaveSee()}`);
@@ -14011,10 +14014,35 @@ function cpRoomOfFind(fid) { const R = CPAINT.api && CPAINT.api.ROOMS; if (!R) r
 /* the big map: the map of squares, with the mist, over the picture (Marc, 8 December: keep it as the big map) */
 function cpBig(open) { CPAINT.big = !!open; const v = $('tallyview'); if (v) v.hidden = CPAINT.big; if (open) { widget = { kind: 'cpaint', btns: [] }; toy('<p class="q">The big map of Chronosia. You are the small figure. The mist hides what you have not seen.</p><div class="row"><button class="btn" type="button" id="cpback">Back</button></div>'); $('cpback').onclick = () => { closeToy(); cpBig(false); say('You fold the map away.'); }; }
   return ''; }
+/* [126.1] classmates on the painted screens (the main thread, 9 December: "as Tally Station does"). The server (0.4.4) knows Chronosia's map in squares
+   (0 to 20, 0 to 13) and its places as scenes (x a part of the width), so a painted game says where it is in those terms:
+   - outside: room 'map', its screen's own square plus the spot on the screen, at most 0.45 of a square away (a game on the map of squares rounds it to that square);
+   - in a place: room = the place, x = across the screen (0 to 1), y = which of the place's screens (tower 0, top of the tower 1) plus the height on it.
+   The server keeps one decimal: a spot is told to about 220 by 125 picture points; the classmate is then stood on the nearest open floor. */
+function cpNearWhere() { const c = C(), p = CPS(), st = CPAINT.api.state, face = ['front', 'back', 'left', 'right'].indexOf(st.face) >= 0 ? st.face : 'front', r1 = v => Math.round(v * 10) / 10;
+  if (c.at === 'map') { const q = CPSQ[p.room]; if (!q) return {}; return { room: 'map', x: r1(Math.min(20, Math.max(0, q[0] + (st.x / 2000 - .5) * .9))), y: r1(Math.min(13, Math.max(0, q[1] + (st.y / 1125 - .5) * .9))), face }; }
+  const list = Object.keys(CPPLACE).filter(r => CPPLACE[r] === c.at); let k = list.indexOf(p.room); if (k < 0) k = 0;
+  return { room: c.at, x: Math.round(Math.min(1, Math.max(0, st.x / 2000)) * 1000) / 1000, y: Math.round((k + Math.min(1, Math.max(0, st.y / 1125)) * .9) * 1000) / 1000, face }; }
+function cpMateAt(m) {      /* a classmate's [screen, x, y]; x or y null: not told (a game on the map of squares, or a scene's line) */
+  if (m.room === 'map') { const rx = Math.round(m.x), ry = Math.round(m.y), room = Object.keys(CPSQ).find(r => CPSQ[r][0] === rx && CPSQ[r][1] === ry);
+    if (!room) return [cpSqRoom(m.x, m.y), null, null]; const q = CPSQ[room]; return [room, ((m.x - q[0]) / .9 + .5) * 2000, ((m.y - q[1]) / .9 + .5) * 1125]; }
+  if (m.room === 'ridge') return ['cave', m.x * 2000, null];      /* Cougar Rock is the Cave Mouth's rock */
+  const list = Object.keys(CPPLACE).filter(r => CPPLACE[r] === m.room); if (!list.length) return null;
+  const y = +m.y || 0, k = Math.min(list.length - 1, Math.floor(y)); return [list[k], m.x * 2000, y > 0 ? (y - k) / .9 * 1125 : null]; }
+function cpMateKeep(R) { const out = []; R.spots.forEach(sp => { if (!CPF[sp.id] && !sp.prop) return; const b = sp.box; out.push([b[0] - 40, b[1] - 40, b[2] + 40, b[3] + 60]); if (sp.stand) out.push([sp.stand[0] - 120, sp.stand[1] - 90, sp.stand[0] + 120, sp.stand[1] + 90]); }); return out; }      /* never on a find, its stand, or a person or creature of the story */
+function cpMateSpot(R, x, y, me, taken) { const api = CPAINT.api, keep = cpMateKeep(R);
+  const bad = (px, py) => !api.walkable(R, px, py) || keep.some(b => px > b[0] && px < b[2] && py > b[1] && py < b[3]) || Math.hypot(px - me[0], (py - me[1]) * 1.6) < 110 || taken.some(t => Math.hypot(px - t[0], (py - t[1]) * 1.6) < 125);
+  if (!bad(x, y)) return [Math.round(x), Math.round(y)];
+  for (let r = 40; r <= 1600; r += 40) for (let k = 0; k < 32; k++) { const a = k / 32 * Math.PI * 2, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * .55; if (px > 40 && px < 1960 && py > 0 && py < 1125 && !bad(px, py)) return [Math.round(px), Math.round(py)]; }
+  return null; }
+function cpMates() { const api = CPAINT.api, p = CPS(), st = api.state, taken = []; if (p.room === 'darkcave' && !cLamp()) return [];      /* in the black cave with no lantern, nobody can be seen */
+  return NEAR.mates.filter(m => m.place === 'chrono' && m.room != null && m.x != null).sort((a, b) => a.id < b.id ? -1 : 1).map(m => { const a = cpMateAt(m); if (!a || a[0] !== p.room) return null;
+    const R = api.ROOMS[a[0]], at = cpMateSpot(R, a[1] == null ? R.start.x : a[1], a[2] == null ? R.start.y : a[2], [st.x, st.y], taken); if (!at) return null; taken.push(at);
+    return { id: m.id, look: m.look || 1, face: m.face || 'front', x: at[0], y: at[1], room: a[0], name: nearPName(m) }; }).filter(Boolean); }
 const CHRONO_HOST = { world: 'chrono', idp: 'c-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {},
   state: () => CPS(), save: () => save(), say: (text, btns) => cpSay(text, (btns || []).map(b => [b[0], b[1], b[2]])), spot: id => cpSpot(id), thing: () => true, arrive: (to, from) => cpArrive(to, from), shut: id => cpShut(id),
   propOn: id => cpPropOn(id), drawOn: (k, s, d) => cpDrawOn(k, d), drawText: d => d.kind === 'eightClocks' ? cpClockTimes() : null, clockTime: () => cDayTurns() ? [6, 10] : null, clockWords: id => cDayTurns() ? (id === 'greatClock' ? 'The great clock, up close. It runs again. Tick, tock.' : 'A door clock, up close. It ticks with the great clock.') : (id === 'greatClock' ? 'The great clock, up close. Its hands have stopped. The day is stuck.' : 'A door clock, up close. Its hands have stopped too.'),      /* DRAFT */      /* [Proposal] once the day turns the great clock runs: it shows 6:10, just after the seventh quake (5:34 to 6:09) */ wispsOff: () => !WISPON.on,
-  paused: () => !S || !cpOn() || CPAINT.big || !!(NET && NET.moved), cadet: () => myCadet(), walk: () => { CPAINT.said++; if (widget && widget.kind === 'cpaint') closeToy(); } };
+  paused: () => !S || !cpOn() || CPAINT.big || !!(NET && NET.moved), cadet: () => myCadet(), mateTap: id => nearMateTap(id), walk: () => { CPAINT.said++; if (widget && widget.kind === 'cpaint') closeToy(); } };
 /* CHRONO PAINTED: end */
 
 
