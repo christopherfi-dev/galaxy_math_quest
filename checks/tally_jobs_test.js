@@ -104,7 +104,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { TS().room = 'hangar'; tjJ3Start(); }); await sleep(200);
     want(`${name}: J3 opens first (the bike's chart comes after a miss, or on "Show me")`, !/The crew's bike chart/.test(await desk()) && await has('tjshowme'), await desk()); await shot('7_j3');
     for (let i = 0; i < v.fuel.length; i++) { if (i === v.pull) continue; await click('tjd' + i); const m = await msg(), k = v.kinds[i];
-      want(`${name}: J3: a wrong day (${k}) says what kind of day it was`, k === 'drift' ? /no fuel at all/.test(m) : k === 'long' ? /long, good run/.test(m) : k === 'grav' ? /planet's pull helped/.test(m) : /ordinary day/.test(m), m); }
+      want(`${name}: J3: a wrong day (${k}) says what kind of day it was`, k === 'drift' ? /no fuel at all/.test(m) : k === 'long' ? /long, good run/.test(m) : k === 'grav' ? /smooth, easy flying/.test(m) : /ordinary day/.test(m), m); }
     await click('tjd' + v.pull);
     want(`${name}: J3 right: the first leg is set, and a card`, await p.evaluate(() => TJ().done.j3) && await p.evaluate(() => S.cards.length) === cardsJ3 + 1);
     await readAll();

@@ -2208,3 +2208,12 @@ These are Marc's words, tidied. They are not on the form above.
   - the job's numbers stay (they are the station's facts);
   - J4 keeps Mission Control's walk-through after 3 misses, as well as the new offer after 2;
   - the new lines are DRAFTS for the main thread to check.
+
+### 9 December, night — 128.1 (the Stardust builder)
+
+- **The main thread asked** (after merging 128): J3's line for the slingshot day said "a planet's pull helped it along". The question asks "On which day did something start pulling the shuttle?", so the question could be read two ways.
+- **Done:** the line is now "On Day N it went far on little fuel: smooth, easy flying, with the engines nearly off. That was a good day."
+- **Checked:**
+  - no other wrong day's line says "pull";
+  - the drift day's "Something caught it before that day" points to the right day on purpose (help after a miss);
+  - `tally_help_test.js` now checks both.
