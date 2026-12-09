@@ -2106,3 +2106,8 @@ These are Marc's words, tidied. They are not on the form above.
 - **Sent:** `proposals/GMQ_Chronosia_Arch_Prompt_2026-12-09.md` and `KA4.jpeg` to attach. One picture: KA4-whole, the White Arch mended.
 - **Received, Archive_18 (5 files):** TS05, TS05b, TS10 (shut) and TS02, checked and saved by code in `proposals/pictures_tamber_2026-12-09/` (README). Passed to the Tamber thread. The fifth file was TP4 again, the same picture as before, so **TU7 (a smooth rim) is still needed**; asked again.
 - **Received, Archive_19 (2 files):** **KA4-whole** (the arch mended) and **TU7** (the rim one smooth ring). Both line up with the pictures they change (difference images: only the arch, only the rim). KA4-whole saved as `proposals/pictures_chronosia_painted_2026-11-29/KA4-whole.webp` and made into the game's sizes (`docs/rooms/img/ka4w_*`, `checks/chronosia_make_images.py`); the painted Chronosia builder wires it in. TU7 saved by code. **Every Tamber picture and every Chronosia picture asked for is now here.**
+
+### 9 December — Tamber's place: a moon in Chronosia's galaxy
+
+- **Marc:** "Tamber will be a moon in the Chronosia galaxy. The goal is to have multiple planets/moons in each galaxy eventually"
+- **Recorded:** Tamber is a moon in Galaxy Metrica, with Chronosia and Xylophora (the main thread's [Proposal] of 8 December, now decided). His aim, many planets and moons in every galaxy, is written into `design/GMQ_World_Map_v1_2026-11-16.md` (the map's tree and a line under it). Told to the Tamber thread.
