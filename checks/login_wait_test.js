@@ -21,7 +21,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await p.goto(URL + '/play.html'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 10000 });
       const cadet = 'Pixel' + name.length;
       await p.fill('#lc', CODE); await p.fill('#ln', cadet); await p.fill('#lp', '1357'); await p.click('#try'); await sleep(1500);      /* the cadet is made with 1357 */
-      await p.waitForFunction(() => NET.on, null, { timeout: 15000 }); await p.click('#netout'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 15000 }); joins = 0;
+      await p.waitForFunction(() => typeof NET !== 'undefined' && NET.on, null, { timeout: 15000 });      /* [126.2, the main thread] the game reloads after a join: checked mid-reload, NET is not yet defined (as the right-number check below) */ await p.click('#netout'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 15000 }); joins = 0;
       await p.fill('#lc', CODE); await p.fill('#ln', cadet); await p.fill('#lp', '2468'); await p.tap('#try'); await sleep(200);
       const s1 = await p.evaluate(() => ({ t: $('try').textContent, d: $('try').disabled, m: $('msg').textContent }));
       want(name + ': a tap on Start: "Logging you in…", and Start cannot be tapped again', s1.t === 'Logging you in…' && s1.d, JSON.stringify(s1));
