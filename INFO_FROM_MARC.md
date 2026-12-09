@@ -2099,3 +2099,9 @@ These are Marc's words, tidied. They are not on the form above.
 - **Renamed by code** in `proposals/pictures_tamber_2026-12-09/` (README maps each to Marc's own file name).
 - **Asked of Marc:** 5 pictures, in `proposals/GMQ_Tamber_Redos_2026-12-09.md`, with the 4 pictures to attach sent already named: TS05 and TS05b (blank door tags, no beads), TS10 (shut), TU7 (a smooth rim), TS02 (its paths drawn).
 - **Decided by the main thread** (Marc: "You have to do. What's best."): the cave rooms keep their pictures, each with its own floor line (no redo of seven); the game draws the round great lantern over the far ledge's view (TC02, TC06); TP4 and TS11 are kept as they are; TS02 is asked again, since a child must see where its paths go.
+
+### 9 December — the Chronosia prompt as a file; four Tamber redos arrive
+
+- **Marc:** "Again, which scene do you still need for chronosia? Give that to me and they marked down document if you know what they are so I can give it to Gemini"
+- **Sent:** `proposals/GMQ_Chronosia_Arch_Prompt_2026-12-09.md` and `KA4.jpeg` to attach. One picture: KA4-whole, the White Arch mended.
+- **Received, Archive_18 (5 files):** TS05, TS05b, TS10 (shut) and TS02, checked and saved by code in `proposals/pictures_tamber_2026-12-09/` (README). Passed to the Tamber thread. The fifth file was TP4 again, the same picture as before, so **TU7 (a smooth rim) is still needed**; asked again.

@@ -1,0 +1,153 @@
+// [126] Painted Chronosia in the game (the painted Chronosia builder, step 2). Run from the repo root:  node checks/chronosia_painted_test.js [outdir]
+//   A. Landing, at three sizes: the painted Landing Field fills the picture box; Tally Station's stage is hidden; no ship is drawn or named.
+//   B. EVERY WAY OUT of every screen, walked in the game (a tap on it): it leads where the board says; the ways the story holds shut answer
+//      and stay shut until the story opens them (the tower stair, the gear door, the bolt, the stone door).
+//   C. EVERY FIND, tapped where it lies: its look, its own verb (at most two buttons), the task it opens; the answer checked by the game's own fQ.
+//      The key trail in order: the sundial, the boat (Marc's time spell), the tin box.
+//   D. THE PLACES: the Keeper, the eight clocks' sheet; the Watcher, the Stabilizer waits; the Council, the book; the tortoise; the cave black
+//      until the lantern; the workshop; the Lamp Room and the stone door out.
+//   E. THE DAY TURNS: the runners go home, the children come out, the evening pictures; the cougar goes on guard.
+//   F. TYPED WORDS: go east, look under (the visible-things list), map (the big map) and Back, fly.
+//   G. CLOSE AND REOPEN: the same screen, the same place.
+//   H. OLD SAVES from 124.21 (docs/index.html) and 125.1 (docs/next/index.html), at five stages, opened in 126.
+//   I. Under the box "Your game is open on another iPad", a tap does nothing.
+const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OLD = 'file://' + path.resolve(__dirname, '..', 'docs', 'index.html'), NEXT = 'file://' + path.resolve(__dirname, '..', 'docs', 'next', 'index.html'), OUT = process.argv[2];
+if (OUT) fs.mkdirSync(OUT, { recursive: true });
+const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push(l); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300) : '')); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  const open = async (w, h, file, keepStore) => { const ctx = keepStore || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.goto(file || FILE); await sleep(700); return { ctx, p, errs }; };
+  const T = p => ({
+    read: () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }),
+    last: () => p.evaluate(() => lines.slice(-1)[0].text || ''),
+    st: () => p.evaluate(() => ({ room: CPS().room, at: C().at, x: CPS().x, y: CPS().y, widget: widget && widget.kind })),
+    idle: async () => { for (let i = 0; i < 120; i++) { await sleep(120); if (await p.evaluate(() => CPAINT.api && !CPAINT.api.walking && !CPAINT.api.busy)) break; } await sleep(250); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(300); },
+    place: (r, x, y) => p.evaluate(([r, x, y]) => { closeToy(); const R = CPAINT.api.ROOMS[r], c = C(); if (CPPLACE[r]) c.at = CPPLACE[r]; else { c.at = 'map'; c.x = CPSQ[r][0]; c.y = CPSQ[r][1]; } CPS().room = r; CPAINT.api.place(r, x == null ? R.start.x : x, y == null ? R.start.y : y); save(); }, [r, x, y]),
+    tap: async (x, y) => { await p.evaluate(([x, y]) => CPAINT.api.tapAt(x, y), [x, y]); },
+    btns: () => p.evaluate(() => [...document.querySelectorAll('#toy [data-cpb]')].map(e => e.textContent)),
+    press: label => p.evaluate(l => { const e = [...document.querySelectorAll('#toy [data-cpb]')].find(x => x.textContent === l); if (e) e.click(); return !!e; }, label) });
+  const land = async p => { await p.evaluate(() => { skipIntro(); goChronosia(); }); await sleep(2200); };
+
+  // ---------------- A: landing, three sizes
+  for (const [name, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) {
+    const { ctx, p, errs } = await open(w, h); await land(p); const t = T(p); await t.read();
+    const v = await p.evaluate(() => { const tv = $('tallyview'), cw = tv.querySelector('.rm-wrap[data-world="chrono"]'), sw = tv.querySelector('.rm-wrap[data-world="station"]'), r = cw && cw.getBoundingClientRect(), box = tv.getBoundingClientRect();
+      return { shown: !tv.hidden && tv.dataset.mode === 'chrono', wrap: !!cw && getComputedStyle(cw).display !== 'none', station: !sw || getComputedStyle(sw).display === 'none', fill: r ? Math.max(r.width / box.width, r.height / box.height) : 0, room: CPS().room, words: lines.map(l => l.text || '').join(' ') }; });
+    want(`A ${name}: the painted Landing Field shows in the picture box`, v.shown && v.wrap && v.room === 'landing' && v.fill > 0.97, v);
+    want(`A ${name}: Tally Station's stage is not shown`, v.station);
+    want(`A ${name}: no line says the ship is on the field`, !/ship (is |waits )?(out )?on the (landing )?field|walk (back )?to your ship/i.test(v.words), v.words);
+    if (OUT) await p.screenshot({ path: path.join(OUT, `land_${name}.png`) });
+    want(`A ${name}: no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  // ---------------- B: every way out, walked
+  { const { ctx, p, errs } = await open(1180, 745); await land(p); const t = T(p);
+    const exits = await p.evaluate(() => { const o = []; for (const id in CPAINT.api.ROOMS) { const R = CPAINT.api.ROOMS[id]; if (R.world !== 'chrono') continue; R.spots.filter(s => s.exit).forEach(s => o.push({ room: id, id: s.id, to: s.exit.to, box: s.box, gate: s.gate || null })); } return o; });
+    const SHUT = { twStairDoor: 'clocks', gearDoor: 'gears', spSmallDoor: 'unbolt', lpStair: 'unbolt', arStoneDoor: 'unbolt' };
+    let walked = 0;
+    for (const e of exits) {
+      if (SHUT[e.id]) { await p.evaluate(() => { const c = C(); c.done.clocks = false; const k = CK(); k.gears = 0; k.unbolt = 0; k.door = 0; save(); }); await t.place(e.room); await t.idle(); await t.tap((e.box[0] + e.box[2]) / 2, (e.box[1] + e.box[3]) / 2); await t.idle();
+        const s1 = await t.st(); want(`B ${e.room}.${e.id}: shut while the story holds it (${SHUT[e.id]}), and it answers`, s1.room === e.room && (await t.last()).length > 10, s1);
+        await p.evaluate(k => { if (k === 'clocks') C().done.clocks = true; else CK()[k] = 1; save(); }, SHUT[e.id]); }
+      await t.place(e.room); await t.idle(); await t.tap((e.box[0] + e.box[2]) / 2, (e.box[1] + e.box[3]) / 2); await t.idle(); await sleep(400);
+      const s = await t.st(); want(`B ${e.room}.${e.id} leads to ${e.to}`, s.room === e.to, s); if (s.room === e.to) walked++;
+      await p.evaluate(() => { closeToy(); }); }
+    console.log(`B: ${walked} of ${exits.length} ways out walked`);
+    await p.evaluate(() => { const c = C(); c.done.clocks = false; save(); });
+    want('B: no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  // ---------------- C: every find, where it lies
+  { const { ctx, p, errs } = await open(1180, 745); await land(p); const t = T(p);
+    const spot = (room, id) => p.evaluate(([room, id]) => { const sp = CPAINT.api.ROOMS[room].spots.find(s => s.id === id); return sp ? sp.box : null; }, [room, id]);
+    const doFind = async (room, sid, fid, label) => { await t.place(room); await t.idle(); const bx = await spot(room, sid); await t.tap((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2); await t.idle();
+      const look = await t.last(), bs = await t.btns(); want(`C ${room}.${sid}: a tap looks (${fid})`, look.length > 15 && !/^undefined/.test(look), look);
+      want(`C ${room}.${sid}: at most two buttons, never "Look under" or "Look behind"`, bs.length <= 2 && !bs.some(x => /^Look (under|behind)/.test(x)), bs);
+      if (label) { want(`C ${room}.${sid}: its own verb "${label}"`, bs.indexOf(label) >= 0, bs); if (bs.indexOf(label) >= 0) { await t.press(label); await t.idle(); } }
+      return { look, bs }; };
+    const answer = fid => p.evaluate(fid => { const f = fList('chrono').find(q => q.id === fid), q = fQ('chrono', f); const a = $('ans'); if (!a) return null; a.value = String(q.a); $('try').click(); return q.a; }, fid);
+    for (const [room, sid, fid, label] of [['quakehill', 'qhSundial', 'sundial', 'Read the words round its edge'], ['hollow', 'hbHollow', 'hollow', 'Look into the hollow'], ['arch', 'arArch', 'arch', 'Try to lift a block'],
+      ['landing', 'burrow', 'burrow', 'Kneel by the burrow'], ['portal', 'countStone', 'stone', 'Read the stone'], ['ring', 'ringNest', 'nest', 'Warm the eggs']]) {
+      await doFind(room, sid, fid, label); const w = await t.st(); want(`C ${room}.${sid}: its task opens (${fid})`, w.widget === 'fask', w);
+      const a = await answer(fid); await sleep(500); want(`C ${room}.${sid}: the game's own answer (${a}) opens it`, await p.evaluate(fid => fDone('chrono', fList('chrono').find(q => q.id === fid)), fid), await t.last()); }
+    // the key trail: the boat shows its time spell; after the sundial its knots; then the tin box on the bank
+    { const r = await doFind('ring', 'ringPost', 'boat', 'Untie the knots'); want('C ring: the boat is held by a time spell (Marc, 9 December)', /time spell/.test(r.look), r.look);
+      const a = await answer('boat'); await sleep(500); want('C ring: the boat\'s knots open (the key trail)', await p.evaluate(() => fDone('chrono', fList('chrono').find(q => q.id === 'boat'))), a);
+      await t.place('ring'); await t.idle(); const bx = await spot('ring', 'ringPost'); await t.tap((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2); await t.idle(); want('C ring: after its knots, the boat says Marc\'s level six', /level six/.test(await t.last()), await t.last());
+      await t.place('tinbank'); await t.idle(); want('C tinbank: the tin box lies on the grass now', await p.evaluate(() => { const d = CPAINT.api.roomEls.tinbank.querySelector('[data-prop="tin"]'); return !!d && d.style.display !== 'none'; }));
+      await doFind('tinbank', 'tin', 'tin', 'Try the lock'); await answer('tin'); await sleep(500); want('C tinbank: the guard key is in the Bag', await p.evaluate(() => has('clkey'))); }
+    for (const [room, sid, fid, label] of [['mountain', 'maHut', 'hut', 'Read the log book'], ['hall', 'haNotice', 'notice', 'Read the notice'], ['pool', 'stillPool', 'pool', 'Touch the water'], ['quakehill', 'qhStump', 'stump', 'Look at the rings'],
+      ['portal', 'portalRing', 'portal', 'Read the portal\'s log'], ['chart', 'chDoor', 'chart', 'Study the big map'], ['meterwood', 'mwMeter', 'meter', 'Read the dial'], ['hall', 'haCase', 'case', 'Open your casebook'], ['mountain', 'climber', 'mountain', 'Talk to the climber']]) {
+      await doFind(room, sid, fid, label); await p.evaluate(() => { try { closeToy(); } catch (e) {} }); }
+    // the TimeTweak tree and the dig
+    { await t.place('arch'); await t.idle(); const bx = await spot('arch', 'arTree'); await t.tap((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2); await t.idle(); want('C arch: the TimeTweak tree offers a taste', (await t.btns()).indexOf('Taste a fruit') >= 0, await t.btns()); await t.press('Taste a fruit'); await sleep(300); want('C arch: the fruit\'s words', /TimeTweak fruit/.test(await t.last()), await t.last()); }
+    want('C: no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  // ---------------- D: the places
+  { const { ctx, p, errs } = await open(1180, 745); await land(p); const t = T(p);
+    const tapSpot = async (room, id) => { const bx = await p.evaluate(([room, id]) => CPAINT.api.ROOMS[room].spots.find(s => s.id === id).box, [room, id]); await t.tap((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2); await t.idle(); };
+    await t.place('tower'); await t.idle(); await tapSpot('tower', 'keeper'); want('D tower: talk to the Keeper', (await t.btns()).indexOf('Talk to the Keeper') >= 0, await t.btns());
+    await tapSpot('tower', 'twBoard'); await t.press('Set the clocks'); await t.idle(); want('D tower: the eight clocks\' sheet opens', (await t.st()).widget === 'cq', await t.st()); await p.evaluate(() => closeToy());
+    want('D tower: the clock windows show the clocks as they stand', await p.evaluate(() => [...CPAINT.api.roomEls.tower.querySelectorAll('[data-clock^="eight"] text')].map(e => e.textContent).join(',') === cpClockTimes().join(',')));
+    await t.place('quake'); await t.idle(); await tapSpot('quake', 'qsStab'); await t.press('Use the Stabilizer'); await t.idle(); want('D quake: the Stabilizer waits while the day is stuck', /cannot come/.test(await t.last()), await t.last());
+    await t.place('council'); await t.idle(); await tapSpot('council', 'coBook'); await t.press('Open the book'); await t.idle(); want('D council: the Council\'s book opens', (await t.st()).widget === 'book', await t.st()); await p.evaluate(() => closeToy());
+    await tapSpot('council', 'sara'); want('D council: talk to Sara', (await t.btns()).indexOf('Talk to Sara') >= 0, await t.btns());
+    await t.place('grove'); await t.idle(); await tapSpot('grove', 'tortoise'); await t.press('Talk to the tortoise'); await t.idle(); want('D grove: the tortoise\'s quest opens', (await t.st()).widget === 'cq', await t.st()); await p.evaluate(() => closeToy());
+    await t.place('darkcave'); await t.idle(); want('D darkcave: black past the daylight, without a lantern', await p.evaluate(() => { const g = CPAINT.api.roomEls.darkcave.querySelector('[data-draw="black"]'); return !!g && g.style.display !== 'none'; }));
+    await tapSpot('darkcave', 'blantern'); await t.press('Pick it up'); await t.idle(); want('D darkcave: the broken lantern is taken', await p.evaluate(() => has('blantern')), await t.last());
+    await p.evaluate(() => { give('lantern'); CPAINT.api.refresh(); }); await t.idle(); want('D darkcave: the lantern lights the cave', await p.evaluate(() => CPAINT.api.roomEls.darkcave.querySelector('[data-draw="black"]').style.display === 'none'));
+    await tapSpot('darkcave', 'slab'); await t.press('Read the wall'); await t.idle(); want('D darkcave: the tide table opens', (await t.st()).widget === 'tide', await t.st()); await p.evaluate(() => closeToy());
+    await p.evaluate(() => { CK().tide = 1; CK().gears = 1; save(); }); await t.place('darkcave'); await t.idle(); await tapSpot('darkcave', 'gearDoor'); await sleep(600); await t.idle(); want('D darkcave: the open gear door leads to the workshop', (await t.st()).room === 'shop' && (await t.st()).at === 'shop', await t.st());
+    await tapSpot('shop', 'spSmallDoor'); want('D shop: the small door is bolted: "Slide the bolt"', (await t.btns()).indexOf('Slide the bolt') >= 0, await t.btns()); await t.press('Slide the bolt'); await t.idle();
+    await tapSpot('shop', 'spSmallDoor'); await sleep(600); await t.idle(); want('D shop: through the small door to the Lamp Room', (await t.st()).room === 'lamp' && (await t.st()).at === 'stair', await t.st());
+    await tapSpot('lamp', 'lpDoor'); await sleep(600); await t.idle(); want('D lamp: out by the stone door to the White Arch', (await t.st()).room === 'arch' && (await t.st()).at === 'map', await t.st());
+    await p.evaluate(() => { C().done.clocks = true; save(); }); await t.place('tower'); await t.idle(); await tapSpot('tower', 'twStairDoor'); await sleep(600); await t.idle(); want('D tower: the stair to the top, once the clocks are true', (await t.st()).room === 'towertop' && /valleys/.test(await t.last()), [await t.st(), await t.last()]);
+    want('D: no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  // ---------------- E: the day turns; F: typed words; G: close and reopen; I: the moved box
+  { const { ctx, p, errs } = await open(1180, 745); await land(p); const t = T(p);
+    const shown = (room, id) => p.evaluate(([room, id]) => { const d = CPAINT.api.roomEls[room] && CPAINT.api.roomEls[room].querySelector(`[data-prop="${id}"]`); return !!d && d.style.display !== 'none'; }, [room, id]);
+    await t.place('square'); await t.idle(); want('E square: the runners wait while the day is stuck', await shown('square', 'runner_peach'));
+    await p.evaluate(() => { C().done.clocks = true; C().done.quakes = true; CK().guard = 1; save(); CPAINT.api.refresh(); }); await t.place('square'); await t.idle();
+    want('E square: the runners have gone home once the day turns', !(await shown('square', 'runner_peach')));
+    want('E square: the evening picture', await p.evaluate(() => /kb2e_/.test(CPAINT.api.roomEls.square.querySelector('.bg').src)));
+    await t.place('lane'); await t.idle(); want('E lane: the children are out', await shown('lane', 'childWave'));
+    await t.place('portal'); await t.idle(); want('E portal: the cougar on guard', await shown('portal', 'guard')); await t.place('cave'); await t.idle(); want('E cave: the rock is empty', !(await shown('cave', 'cougar')));
+    if (OUT) await p.screenshot({ path: path.join(OUT, 'evening_cave.png') });
+    await t.place('landing'); await t.idle(); await p.evaluate(() => act('go east')); await t.idle(); await sleep(500); want('F: "go east" walks to the Cave Mouth', (await t.st()).room === 'cave', await t.st());
+    await t.read(); const look = await p.evaluate(() => { act('look under flat rock'); return [lines.slice(-1)[0].text || '', CVIS.cave.find(q => q[0] === 'flatRock')[4]]; }); want('F: "look under" a thing answers from the visible-things list', look[0] === look[1], look);
+    await t.read(); const look2 = await p.evaluate(() => { act('look at cliff'); return [lines.slice(-1)[0].text || '', CVIS.cave.find(q => q[0] === 'cliff')[3]]; }); want('F: "look at" a painted thing the game had no words for', look2[0] === look2[1], look2);
+    await p.evaluate(() => act('map')); await sleep(500); want('F: "map" opens the big map (the map of squares)', await p.evaluate(() => CPAINT.big && $('tallyview').hidden && !!$('cpback')));
+    if (OUT) await p.screenshot({ path: path.join(OUT, 'big_map.png') });
+    await p.evaluate(() => $('cpback').click()); await sleep(500); want('F: Back returns to the painted screens', await p.evaluate(() => !CPAINT.big && !$('tallyview').hidden));
+    await t.place('hollow', 1400, 860); await t.idle(); await p.reload(); await sleep(2500);
+    const re = await p.evaluate(() => ({ mode: S.mode, room: CPS().room, x: Math.round(CPS().x), shown: !$('tallyview').hidden })); want('G: closed and reopened: the same screen', re.mode === 'chrono' && re.room === 'hollow' && Math.abs(re.x - 1400) < 30 && re.shown, re);
+    await p.evaluate(() => { NET.moved = true; }); const before = await p.evaluate(() => lines.length); await p.evaluate(() => CPAINT.api.tapAt(700, 500)); await sleep(1500);
+    want('I: under the moved box, a tap does nothing', await p.evaluate(b => lines.length === b && !widget, before)); await p.evaluate(() => { NET.moved = false; });
+    await p.evaluate(() => act('fly')); await sleep(500); want('F: "fly" leaves Chronosia, with no ship on the screen', await p.evaluate(() => S.mode === 'space'), await t.last());
+    want('E-I: no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  // ---------------- H: old saves
+  for (const [ver, file] of [['124.21', OLD], ['125.1', NEXT]]) for (const stage of ['map by the tower', 'in the Quake Station', 'in the black cave', 'at Cougar Rock', 'finds done, in the grove']) {
+    const ctx = await b.newContext({ viewport: { width: 1180, height: 745 } }); const { p, errs } = await open(1180, 745, file, ctx);
+    const v = await p.evaluate(() => $('t_ver').textContent);
+    const kept = await p.evaluate(stage => { skipIntro(); goChronosia(); const c = C();
+      if (stage === 'map by the tower') { c.x = 4; c.y = 6; }
+      if (stage === 'in the Quake Station') { c.at = 'quake'; }
+      if (stage === 'in the black cave') { c.x = 12; c.y = 10; c.at = 'cave'; give('blantern'); }
+      if (stage === 'at Cougar Rock') { c.at = 'ridge'; }
+      if (stage === 'finds done, in the grove') { const k = fSt('chrono').fk; k.sundial = 1; k.boat = 1; c.done.tortoise = true; c.at = 'grove'; give('wstone'); }
+      save(); return JSON.stringify({ done: c.done, fk: fSt('chrono').fk, inv: S.inv }); }, stage);
+    await p.goto(FILE); await sleep(2500);
+    const now = await p.evaluate(() => ({ ver: $('t_ver').textContent, mode: S.mode, at: C().at, room: CPAINT.api ? CPS().room : null, shown: !$('tallyview').hidden, kept: JSON.stringify({ done: C().done, fk: fSt('chrono').fk, inv: S.inv }) }));
+    const room = { 'map by the tower': 'square', 'in the Quake Station': 'quake', 'in the black cave': 'darkcave', 'at Cougar Rock': 'cave', 'finds done, in the grove': 'grove' }[stage];
+    want(`H ${ver} (${v}), ${stage}: opens in 126 on its painted screen (${room})`, /126/.test(now.ver) && now.mode === 'chrono' && now.room === room && now.shown, now);
+    want(`H ${ver}, ${stage}: tasks, finds and the Bag kept`, now.kept === kept, [now.kept, kept]);
+    want(`H ${ver}, ${stage}: no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  await b.close();
+  console.log(bad.length ? `\n${bad.length} of ${n} checks FAILED` : `\nok: painted Chronosia, ${n} checks passed`); process.exit(bad.length ? 1 : 0);
+})();

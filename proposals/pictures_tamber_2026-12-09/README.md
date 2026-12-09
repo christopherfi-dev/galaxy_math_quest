@@ -4,7 +4,14 @@ Made by Marc in Gemini from `proposals/GMQ_Tamber_Prompts_v1_2026-12-08.md`, sen
 
 **Named by code** from the Tamber thread's check (`proposals/GMQ_Tamber_Pictures_Check_v1_2026-12-09.md` on `claude/tamber-2026-12-08`, sections 2 and 7), matched by content. **TS10x** is the knoll's doorway open (Gemini painted the slab rolled aside); TS10, closed, is still to come. Four first tries (in21 to in24) were dropped: Marc had already made them again (TC10, TC11, TC12, TC12b).
 
-**Still to come from Marc (9 December):** TS05 and TS05b again (blank door tags, no beads), TS10 (closed), TU7 again (a smooth rim), TS02 again (its paths drawn).
+**The redos (9 December, Archive_18):** four arrived and replace the first tries, matched by content and checked by the main thread:
+- **TS05** (`Gemini_Generated_Image_t51uy9t51uy9t51u.jpeg`): the door tags blank, the cords knotted, no beads; the large dome still has its red dust and red roof holes.
+- **TS05b** (`Gemini_Generated_Image_2vt0b12vt0b12vt0.jpeg`): the same camera as TS05; only the large dome changed (its roof holes clear, the red dust gone).
+- **TS10** (`Gemini_Generated_Image_t51uy9t51uy9t51u (1).jpeg`): the same camera as TS10x; only the doorway changed (the round slab fills it).
+- **TS02** (`Gemini_Generated_Image_2vt0b12vt0b12vt0 (1).jpeg`): paved paths now drawn, off the left edge, off the right edge, and up through the back.
+The first tries of TS05, TS05b and TS02 are in the git history.
+
+**Still to come from Marc:** TU7 again (a smooth rim). The fifth file in Archive_18 (`Gemini_Generated_Image_d8i7rvd8i7rvd8i7.jpeg`) is TP4 again, the same picture as before (not kept).
 
 | Code | Marc's file (Gemini's name) | Was here as |
 |---|---|---|

@@ -309,7 +309,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       save(); return JSON.stringify({ rec: J.rec, j4: J.j4 }); }, stage);
     await p.goto(FILE); await sleep(1500); const T = tools(p); await T.readAll();
     const now = await p.evaluate(() => ({ ver: $('t_ver').textContent, mode: S.mode, hunt: tjJ4Asked(), told: tjJ4Told(), rec: TJ().rec, j4: TJ().j4, power: TS().power }));
-    want(`old save (${ver}, ${stage}): opens in 125 on Tally Station`, /125/.test(now.ver) && now.mode === 'tally' && /124\.21/.test(ver), now);
+    want(`old save (${ver}, ${stage}): opens in 125 or later on Tally Station`, /12[5-9]/.test(now.ver) && now.mode === 'tally' && /124\.21/.test(ver), now);
     if (st) want(`old save (${stage}): notes and chart kept`, JSON.stringify({ rec: now.rec, j4: now.j4 }) === st, JSON.stringify(now));
     const m = await T.call();
     const exp = { asked: ['Where should I look?', 'What does the sign mean?', 'What do I do with the numbers?', 'Goodbye.'], three: ['Where should I look?', 'What does the sign mean?', 'What do I do with the numbers?', 'Goodbye.'],

@@ -15,7 +15,7 @@ const GAME = 'file://' + (process.env.GAME ? path.resolve(process.env.GAME) : pa
 const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(what + (extra !== undefined ? ': ' + JSON.stringify(extra).slice(0, 400) : '')); };
 (async () => { const b = await chromium.launch();
   const page = async () => { const p = await (await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true })).newPage(); p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; try { ['gmq-cards', 'gmq-flyin', 'gmq-hazards', 'gmq-rats', 'gmq-wisps'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.addInitScript(() => { try { localStorage.setItem('gmq-cpaint', 'off'); } catch (e) {}      /* [126] this test checks Chronosia's map of squares and its model; painted Chronosia is checked by chronosia_painted_test.js */  window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; try { ['gmq-cards', 'gmq-flyin', 'gmq-hazards', 'gmq-rats', 'gmq-wisps'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
     await p.goto(GAME); await p.waitForTimeout(800); await p.evaluate(() => { skipIntro(); closeToy(); S.cadetAsked = true; S.cadet = 1; S.storyTold = true; try { readOk(true); } catch (e) {} }); return p; };
   const said = p => p.evaluate(() => (lines.filter(l => l.text).slice(-1)[0] || {}).text || '');
   const say = async (p, t) => { await p.evaluate(t => { try { readOk(true); } catch (e) {} act(t); }, t); await p.waitForTimeout(250); await p.evaluate(() => { try { readOk(true); } catch (e) {} }); return said(p); };
