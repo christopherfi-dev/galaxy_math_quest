@@ -7442,7 +7442,7 @@
      "carry": "fixed",
      "painted_in": null,
      "spot": "twBoard",
-     "at": "Small round clocks in two rows of four. Their hands are stopped.",
+     "at": "Small round clocks in two rows of four. Each has a little window of number wheels in its face.",
      "under": "Under each clock, a little patch of bare wood.",
      "behind": "Behind each one, a gear waits.",
      "in": "You can't open them. The glass is cool and a little dusty.",
@@ -7550,7 +7550,7 @@
      "carry": "fixed",
      "painted_in": "KP1",
      "spot": "twStairDoor",
-     "at": "A heavy door with long iron straps and an iron ring. It is held shut by eight still gears.",
+     "at": "A heavy wooden door with long iron straps and an iron ring. It does not move.",
      "under": "Under the door, a gap too thin for a finger.",
      "behind": "Behind the door, you hear wind whistling far above.",
      "in": "You can't see through thick wood. It smells of old oak.",
@@ -7558,7 +7558,7 @@
      "states": {
       "later": "The heavy door stands open. A stone stair winds up."
      },
-     "note": "Gate 'clocks'. The stair (a thing below) is seen only once the door opens."
+     "note": "Gate 'clocks'. The stair (a thing below) is seen only once the door opens. The words say eight still gears hold it shut (CSC tower door); KP1 shows straps and a ring, no gears: the game's line is the story's to change (sent as a DRAFT)."
     },
     {
      "id": "stair",
@@ -7897,7 +7897,7 @@
      "states": {
       "later": "The round table. The plan for the perfect week lies on it."
      },
-     "note": "Conflict: the words (spot and CSC) say papers wait on it; KP3 paints a bare table. The papers are a thing below; the game must draw them, or the words change."
+     "note": "Conflict: the words (spot and CSC) say papers wait on it; KP3 paints a bare table. The papers are a thing below; the game must draw them, or the words change. Step 2 draws the papers on the table (main thread, 9 December, decision 12)."
     },
     {
      "id": "papers",
@@ -12553,8 +12553,8 @@
      "carry": "far",
      "painted_in": "KD4",
      "spot": "ringPost",
-     "at": "A short wooden post stands far out in the deep water. The little boat is tied to it.",
-     "under": "Deep, slow water hides its foot.",
+     "at": "A short wooden post stands in the water, nearer the far bank. The little boat is tied to it.",
+     "under": "Slow water hides its foot.",
      "behind": "Past the post, the far bank.",
      "in": "Its top is worn smooth by rope.",
      "invites": null,
@@ -12580,13 +12580,13 @@
      "carry": "far",
      "painted_in": "KX6",
      "spot": "boat",
-     "at": "A little wooden boat, tied to the post far out in the deep water. Its ropes are tied in knots.",
-     "under": "Deep, slow water. You cannot see the bottom.",
+     "at": "A little wooden boat, tied to the post. The air round it shimmers, like heat over a road. Its ropes are tied in knots.",
+     "under": "Slow water. The boat does not bob at all, not even a little.",
      "behind": "Behind the boat, the post and the far bank.",
-     "in": "A small tin box sits in the boat, tied down with rope.",
+     "in": "From the bank you can see a small tin box in the bottom of the boat.",
      "invites": null,
      "states": null,
-     "note": "Marc's KX6 shows the tin box in the boat, so 'in' says so. The knots are the boat's lock (FINDS boat; or Task 16's hook): a task, not a touch, so no button. Never the number of knots."
+     "note": "Marc's KX6 shows the tin box in the boat, so 'in' says so. The knots are the boat's lock (FINDS boat; or Task 16's hook): a task, not a touch, so no button. Never the number of knots. [Source: Marc, 9 December] a time spell holds the boat to its post; that is why a child cannot wade out. Step 2: the find's lines are the main thread's DRAFTs."
     },
     {
      "id": "wheel",
