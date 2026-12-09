@@ -37,7 +37,7 @@
 | **Try-out link** (`docs/try.html`) | **124.21**, no meta | Moves with the class link: `grep -v '^<meta name="gmq-api"' docs/index.html > docs/try.html`, then `checks/try_link_test.js`. |
 | **Preview** (`docs/next/index.html`) | **126.3** | Painted Chronosia with the mended arch and classmates; the iPad remembers the class code and name. Pages branch `claude/trusting-edison-vl78nc` at 2d63993. |
 | **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Updated by Marc on 7 December from his Mac (`S=gmq`). |
-| **Work branch** (`claude/charming-darwin-bm6rjs`) | **126.3** plus notes | Everything above, plus the Chronosians pictures, prompts, the Gemini lead doc and the website steps. |
+| **Work branch** (`claude/charming-darwin-bm6rjs`) | **128** (126.3 plus 128) | Everything above, plus the Chronosians pictures, prompts, the Gemini lead doc and the website steps. |
 
 **Publish the preview:** copy the game file to `docs/next/index.html`, commit, then `git push origin claude/charming-darwin-bm6rjs:claude/trusting-edison-vl78nc`. It's a fast-forward; merge `origin/claude/trusting-edison-vl78nc` first if another thread pushed there. Check live with curl until the page shows the new "Sketch version".
 
@@ -93,12 +93,17 @@ The three builders below send their reports to the old main thread (`session_017
     - the first try is the child's own;
     - after a miss, say what the answer did;
     - after a second miss, or "Show me", the example is done together, on smaller numbers.
-- **Head:** ae4958f (3bf39cd builds it; 144943c puts "Show me" in the job's own row so a phone keeps its picture space). No "128 ready" yet.
-- **When it comes, check:**
-  - no button names an item on a clear secret;
-  - every Tally job: miss once, then miss twice, then "Show me";
-  - no help before the first try;
-  - pictures at three sizes.
+- **"128 ready" came (10 December, early):** head 6c8d4cf. Build note: `proposals/GMQ_Stardust_Build_128_v1_2026-12-09.md`. Pictures: `proposals/pictures_stardust_128_2026-12-09/`.
+- **Merged into the work branch** (f40755c; the notes conflict kept both sides). The game says "Sketch version 128".
+- **Full test run started** by the old main thread: logs in its scratchpad `run128/` (not visible to you). If no result is recorded in `checks/RUN_ALL.md`, run it again: every `checks/*_test.js` in three lanes, the Python checks, then `class_update_test.js` from `docs/index.html` and from `docs/next/index.html`.
+- **Pictures and DRAFT lines looked at:** fine.
+- **Sent back as 128.1:** J3 (the shuttle's log) asks "On which day did something start pulling the shuttle?", but a wrong day's line says "a planet's pull helped it along", so the question reads two ways. Reword it, and add a check that no wrong day's line says "pull".
+- **After 128.1:** merge it, run the Tally set, put it on the preview, then tell Marc. Bring him the build note's four [Proposal]s, in one short list:
+  1. The offer after the second miss is a button, not a screen that opens by itself.
+  2. The job's numbers stay after the example.
+  3. J4 keeps Mission Control's walk-through after 3 misses, as well as the new offer after 2.
+  4. J9's "back to packing" counts as a miss.
+- **Known, not fixed:** on a phone, J3's charts are small, and the number pad can cover "Step back" (it can be moved).
 
 ### 3.5 Version 129: Chronosia's people (painted Chronosia builder)
 - **What:** Marc's Chronosians, quick folk and slow folk with weighted tails, replace the old stand-in people (kq1 to kq4).
@@ -151,7 +156,7 @@ The three builders below send their reports to the old main thread (`session_017
 | Thread | Session id | State | Branch |
 |---|---|---|---|
 | **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127, final tests running | `claude/tamber-build-2026-12-09` |
-| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128, built, not yet reported | `claude/stardust-build-2026-11-30` |
+| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 merged (f40755c); 128.1 (the J3 "pull" line) sent back | `claude/stardust-build-2026-11-30` |
 | **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129, step 4 done; next the full test run; then the b-sheets | `claude/chronosia-painted-2026-12-08` |
 | **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done: the book, all 45 pictures checked. Part 2 (surface quests, map panes TC08) comes later. | `claude/tamber-2026-12-08` |
 | **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; holds until Marc has played them | `claude/story-sample-2026-12-08` |
