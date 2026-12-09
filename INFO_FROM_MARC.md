@@ -2167,3 +2167,10 @@ These are Marc's words, tidied. They are not on the form above.
 - **Asked:** (1) buttons that name the thing a secret needs: A, B or C (pick A); (2) move Tally Station's 13 examples to after a miss now (pick yes).
 - **Marc:** "A. And yes." [Source]
 - **Done:** sent to the Stardust builder (`session_0175gYCWnyxqqYBiFJF6o86W`) as version 128: A on both stations (KIS: the drawer, the fuse box, the repair robot; Tally: Mop's battery, the empty plant bed become "Try something from your Bag"; Ravi's recorder, the cards, the two notes, the first-aid kit and the gifts stay), and all 13 Tally examples after a miss, the warmth job included if not already.
+
+### 9 December — the cast pictures came back
+
+- **Marc sent** Archive_21: 11 sheets (Gemini's own names) plus L1 and L2. Matched to P1 to P11 by what is drawn and saved in `proposals/pictures_chronosians_2026-12-09/` (README).
+- **Checked by code:** every figure cuts out cleanly (even magenta, whole, separate, none at an edge, 507 to 755 px tall); L1 lines up exactly with KN2 and L2 with L1, so the walk map should still fit. L1 now shows the two speeds: taller quick doors, split benches with a hollow behind, the long bench with hollows, stone cups for tails.
+- **Faults:** the Keeper, Sara and the family's slow parent wear the same brown coat and teal scarf, so they look like one person; Tim looks like the family's quick parent; the newborn has a human baby's face. (The main thread's prompts gave the Keeper the slow parent's teal scarf, and Gemini copied the test sheet's clothes.) Small, fixed by code: the runners' badges show clock hands; L1's sundial plate has a faint shadow.
+- **Done:** three fix prompts (P1b, P2b, P5b: redraw the sheet with only the clothes or the baby changed), at the end of the cast prompts doc, with the three sheets sent named. The painted Chronosia builder starts now as version 129 (`HANDOFF_Chronosians_Build_2026-12-09.md`), with the current sheets, and swaps in the three when they come.
