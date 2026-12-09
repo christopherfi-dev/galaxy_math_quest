@@ -2028,3 +2028,36 @@ These are Marc's words, tidied. They are not on the form above.
   - Options: (A) change those three to say what is wrong without naming the item, as the drone now does; (B) keep them.
   - Pick: A.
   - Either way, keep the items' own words: the wrench "Good for screws and loose arms", the oil can "Good for rusty things", Nok's locker "a thin slot, just the size of a card". They are clues the child connects for themselves, by choosing to look at a thing they carry.
+
+### 8 December, late — the same question for Tally Station (one answer for both stations)
+
+- **The Stardust builder asked** (through the old main thread): Tally Station still has buttons that name the thing a secret or a quest needs. In the game now (checked by the main thread):
+  - Mop: "Put in the battery" (Mop's look: "Its battery is flat.");
+  - the empty plant bed: "Plant the apple seeds";
+  - the radio: "Plug in Ravi's recorder" (Ravi's note: "play this on the radio");
+  - the card table: "Put a card at each empty seat";
+  - the Chief: "Show her the two notes", "Give her the first-aid kit", and the gifts (cocoa, presents, badge, walking stick).
+  - Nok's locker was already changed in 125.1. The robot's and console's "Use the key card" are on the painted rooms test page only (the game never shows them); changed there (55bab62).
+- **Asked Marc [Proposal], one answer for both stations** (it takes the place of the drawer, fuse box and robot question above):
+  - **(A) The rule for clear secrets only.** Where the child sees something is wrong and must work out which thing helps, the button becomes "Try something from your Bag", and the thing's own line stops naming the item:
+    - on KIS: the drawer, the fuse box, the repair robot;
+    - on Tally: Mop's flat battery, the empty plant bed.
+    - Where the story has already asked for a thing by name, the button stays: Ravi's recorder, the cards at the seats, the two notes, the first-aid kit (kindness, not a puzzle), and the gifts (already the child's choice).
+  - **(B) Every button that names an item** becomes "Try something from your Bag", even where the story asked for it.
+  - **(C) Tally stays as it is;** only the three KIS lines change.
+  - Pick: A.
+  - Cost: about half a day with tests for the Stardust builder (Tally), and an hour for the KIS lines. Then a new version for the preview.
+
+### 9 December — painted Chronosia: the ship and the boat
+
+- **Asked by the main thread:** three things from the painted Chronosia builder's step 1 that change what a child sees: (1) no ship on the Landing Field; (2) KD4's river is narrow, so the boat looks within reach; (3) the White Arch stays broken in the picture after the story says it stands whole.
+- **Marc (verbatim, dictated):** "1) is fine 2). three notches had touch on it and have it described the boat and they say the boat is tight by a time spell. New engine core reaches level six, come back and see if you can break it. So a potential like Easter egg for future updates that we can do where they could maybe get on the boat in the river and go explore the parts of the world"
+- **As the main thread reads it** (dictation; "tight" is read as "tied", "new" as "when"):
+  1. **No ship on the Landing Field: fine.** Nothing is drawn. No line may say the ship is on the field.
+  2. **The boat: no new picture.** A tap on the boat describes it and says a time spell holds it to its post. That is why a child cannot wade out to it. Its words end, roughly: "When your Engine Core reaches Level 6, come back and see if you can break it."
+  3. **An idea for a later update (Marc's):** a child gets on the boat and explores other parts of the world along the river.
+- **Checked by the main thread:**
+  - **The boat's find must still work.** Today's boat is a step on the cougar's key trail (`FINDS` boat): the child counts the knots on its ropes, "The knots fall loose. The boat bumps the bank. A tin box rolls onto the grass."
+  - [Proposal] Keep that find. The spell holds the boat itself: after the knots, the box tumbles out and the boat drifts back to its post, still held. The line about Level 6 is said only after that (DRAFT lines to come from the builder).
+  - **Parts have four levels today** (124.16), so Level 6 is a promise of a later update, not a goal a child can reach yet.
+- **Still open:** (3) the White Arch after its find.
