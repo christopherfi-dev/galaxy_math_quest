@@ -88,3 +88,95 @@ The style guide keeps the floor line between 36% and 44%, because the game works
 
 - Small marks at full size on every plaque and tile. I looked at the plaques in TS04 and TC09 and the tiles in TC08 at a reduced size, and saw no marks.
 - Whether the cut-outs read well at their real size in a screen. That needs the test page.
+
+---
+
+## 7. The second batch, in25 to in48 (checked 9 December)
+
+**Order:** second tries of TC10, TC11, TC12 and TC12b, then sitting 4 (TU4, TU5, TU6), then all of sitting 1 in the book's order. Every pair lines up with its first picture at a 0-pixel shift:
+
+| Pair | Changed |
+|---|---|
+| TC12/b | 1.3% |
+| TS05/b | 0.8% |
+| TC02/b | 2.7% |
+| TC05/b | 2.1% |
+| TC07/b | 4.1% |
+| TC07b/c | 1.7% |
+
+| Here | Code | Verdict | Why |
+|---|---|---|---|
+| in25_w9md-0 | TC10 Lift Well (2nd try) | **pass, keep** (drop in21) | The well in the middle, the wheel and axle, a big blank dial, the cords, the side shaft on the left, the brake and the crank, the Deep Store glowing below. A bench on the right is new: I'll add it to the list. |
+| in26_w9md-1 | TC11 Deep Store (2nd try) | **pass, keep** (drop in22) | Jar shelves, the lift landing with cords at the back middle, the frozen heap on the right, a low shelf (drawn as a bench) and the cradle holder. |
+| in27_w9md-2 | TC12 Service passage (2nd try) | **pass, keep** (drop in23) | The stair up to daylight at the back, the barred door on the left, the locker on the right. The bar and the locker look a little like wood and metal: acceptable. |
+| in28_w9md-3 | TC12b (2nd try) | **pass, keep** (drop in24) | The bar leans against the wall and the door is open onto the nook with its bench. |
+| in29_w9md-4 | TU4 share balance close-up | **pass** | The post with its empty bracket, a rack with five hollows of different sizes, the jars behind, a plain floor. |
+| in30_w9md-5 | TU5 lift close-up | **pass** | The wheel and axle, a big blank dial, cords, the shaft and the well empty, the brake. |
+| in31_w9md-6 | TU6 map frame | **pass** | Wider than tall, plain and glowing. |
+| in32_hz7t-0 | TS01 Pine Ridge | **pass** | Sunpines on the left and back right with glowing cuts. The terraces, domes, stream, knoll with the misty pit, comb slope and fog all show. The right side is flat and open for the ship. The zigzag path is not drawn, but the ground runs off the bottom. |
+| in33_hz7t-1 | TS02 Sunpine fork | **pass, optional redo** | The big sunpine with cuts and glowing sap, two blank posts. The two paths are not drawn, only open ground, so a child may not see that this is a fork. |
+| in34_hz7t-2 | TS03 Sun Terraces | **pass** | The panels, the stair up the middle, four cradles on the left, a blank plaque (looked at up close), the bare pivot and the rest stone on the right. |
+| in35_hz7t-3 | TS05 Humming Houses | **redo** | The large dome's red holes are right. But **the door tag shows a question-mark curl** (as in Marc's first Fessk picture), and **beads are painted on the cords**. The game draws both, so they always match the cave (looked at up close). |
+| in36_hz7t-4 | TS05b | **redo after TS05** | It lines up, and only the holes changed, but it has the same tag and beads. |
+| in37_4i9k-0 | TS10 Spiral approach | **keep as TS10x, and make a closed copy** | The pit with its ramp, the mist, the knoll with steps up to the cap, the channel into a round mouth, the stream path, the road. **Gemini painted the round slab rolled aside beside the doorway.** That is the open look, after the escape. So keep this picture as `TS10x` (the open outlet), and ask for one closed copy as `TS10`. |
+| in38_4i9k-1 | TC02 Lantern wall | **pass** | The honeycomb wall, most lanterns dark, a few glowing, blank plaques at the tops, dips at the foot of the columns, archways left and right. Notes: the far ledge's lantern (through the right arch) is a different shape from the great lantern in TC07 (in46). The back wall meets the floor about 70% down. |
+| in39_4i9k-2 | TC02b | **pass** | The lower half of the wall lit, nothing else changed. |
+| in40_4i9k-3 | TC01 Entrance ramp | **pass** | The round doorway to daylight at the back, the curved groove, runner grooves to the right archway, the round click stone, lamps up high. The camera is right: about 37%. |
+| in41_4i9k-4 | TC03 Shelves and pool | **pass** | Shelves with mats and blank plaques, the pool, the drip and pivot on the right, the channel with its leak towards the right archway, the clay spout and basin on the left. The spout has no gap; the game shows the example's gap in its close-up. |
+| in42_ers8-0 | TC04 Sledge bay | **pass** | Sledges on the left, the empty rack, the back archway with its grooves, the right archway. The spare sledge lies flat, not upside down; the gap under it still holds the tag. I'll change the list's words. |
+| in43_ers8-1 | TC05 Listening nook | **pass** | Archways left and back-left, the bench, a stone grille with chime bars beyond, the round stone door shut on the right. |
+| in44_ers8-2 | TC05b | **pass** | Only the round door is open, onto steps going up. |
+| in45_ers8-3 | TC06 Bridge landing | **pass** | The chasm, the pillar, an empty gate frame, the water wheel, the lever with its ring, the knee-high table, the dry flap and channel, the chime on its post, the far ledge with its grate. Notes: the near arm reads as a stair up to the pillar; the far ledge's lantern has the same shape problem as in TC02. |
+| in46_ers8-4 | TC07 Keeper's ledge | **pass** | Very close to the box. The grate has exactly three bars. Also there: the trough, the dark great lantern, the seat, the tile row with one empty slot at the left, the floor groove, the shutter down in the right wall with its blank panel and lever, the stepping stones, the steps down on the left. Note: the hook's plate looks like a letter J. The scraper cut-out hangs over it; once the child takes the scraper, the game should cover the hook with a small patch. |
+| in47_chsu-0 | TC07b | **pass** | Only the great lantern is lit. |
+| in48_chsu-1 | TC07c | **pass** | Only the shutter is up, onto the frosty Cold Store. |
+
+### Which to keep where there are two tries
+
+Keep in25, in26, in27 and in28. Drop in21, in22, in23 and in24.
+
+### Still to come from Marc
+
+**Needed:**
+1. **TS05 again** (attach in35), then **TS05b** again from the new TS05 (attach it, and paste the TS05b box):
+```
+Try again. Keep everything exactly the same, but every clay tag on every door cord is smooth and blank, with no mark, curl or sign on it, and the cords have knots but no beads.
+```
+2. **TS10, the closed copy** (attach in37):
+```
+Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but the round stone slab has rolled into the round doorway in the knoll and fills it completely; where the slab stood beside the doorway is now bare pale rock. Change nothing else. No text, letters, numbers, signs, symbols or handprints anywhere.
+```
+3. **TU7 again** (from the first batch; attach in04):
+```
+Try again. Keep everything exactly the same, but the rim is one smooth, unbroken ring of stone, with no joins and no cracks across it.
+```
+
+**Optional:**
+- **TS02** (attach in33):
+```
+Try again. Keep everything exactly the same, but draw two clear paved paths of flat purple stones: one climbing off the LEFT edge of the picture towards a glint of gold, and one going down off the RIGHT edge into blue shadow, with a third path going back up through a gap at the back.
+```
+- **The far ledge's lantern**, in TC02 and TC02b, and in TC06. Instead of a redo, the game can draw the round great lantern over it, since it draws that view's glow anyway (my pick).
+- **TP4 and TS11**: as in section 3.
+
+### The camera in the cave [Proposal]
+
+The floor line varies: about 37% (TC01) and 45–52% (TC03, TC04, TC06, TC07), but about 60–70% in TC02, TC05, TC08, TC09, TC10, TC11 and TC12.
+- **My pick: keep them all, and give each Tamber room its own floor line in the game.** Redoing seven or more pictures would cost more, and Gemini drifts on the camera.
+- Cost: in a low-camera room the cadet walks only in the lower part of the picture, and is drawn a little smaller.
+
+### Seen in many cave pictures, accepted [Proposal]
+
+The small wall lamps look like metal lanterns with little flames, not glowsap. Too many pictures have them to redo. The list's words already say "small lanterns glowing", which fits.
+
+### List words to change once the files are renamed (mine to do)
+
+| Screen | What changes in the list |
+|---|---|
+| TS07 | The gutters run with water. |
+| TC04 | The spare sledge lies flat. |
+| TC03 | The clay spout has no gap. |
+| TC10 | Add the bench. |
+| TC11 | The low shelf is drawn as a bench. |
+| TS01 | No drawn zigzag path. |
+| TC06 | The near arm looks like a stair. |
