@@ -2077,3 +2077,9 @@ These are Marc's words, tidied. They are not on the form above.
 - **Received:** Archive_12, 13 and 14: 24 pictures (JPEG, 2720 x 1530, Gemini's names). Saved as WebP (13.5 MB, from 55 MB) in `proposals/pictures_tamber_2026-12-09/` under temporary names, with a README. Passed to the Tamber thread to name by code and check against the prompt book. The rest are coming.
 - **Received, the last of them:** Archive_15, 16 and 17 (sent twice; the same bytes, kept once): 24 more, **48 in all for the book's 44** (some look like second tries). Saved the same way (14.9 MB). The Tamber thread names, checks and picks.
 - **The main thread's reading, to confirm with Marc:** he ran the book as written, so the look is C (D1) and all the pictures came at once (D3 A). Ilvo's size (D2) is still open.
+
+### 9 December — shorter answers; the Chronosia prompt again
+
+- **Marc:** "All of your responses are quite long right now. In this thread. Also I need the specific prompts for the images that are still need to be done for the. Chronosia"
+- **Done:** answers in this thread kept short from now on. The one Chronosia picture still to make (KA4-whole, the mended arch) sent again, as a prompt in the chat. A second may come only if Marc keeps both sundials (step 1, decision 3, not yet asked).
+- **Asked, plainly:** Tamber's look is C (his colours, the game's outlines) and Ilvo is the size in his picture (D2 A), since he ran the book as written?
