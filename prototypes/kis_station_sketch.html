@@ -13870,7 +13870,8 @@ function CPS() { const c = C(); if (!c.pr) { const r = c.at !== 'map' ? (CPROOMO
 function cpView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'chrono'; v.hidden = false; return v; }
 function cpEnsure() { if (CPAINT.api) return CPAINT.api; const p = CPS(); CPAINT.api = GMQRoomsMake(CHRONO_HOST); const R = CPAINT.api.ROOMS[p.room]; if (p.x == null || !R || !CPAINT.api.walkable(R, p.x, p.y)) { const R2 = R || CPAINT.api.ROOMS.landing; p.room = R ? p.room : 'landing'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
   CPAINT.api.init(); return CPAINT.api; }
-function cpDraw() { const v = cpView(); if (!v) return; const api = cpEnsure(); cpFollow(); api.layout(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
+function cpDraw() { const v = cpView(); if (!v) return; { const c = C(); if (c.at === 'ridge') { c.at = 'map'; c.x = CPSQ.cave[0]; c.y = CPSQ.cave[1]; } }      /* Cougar Rock was a place of its own: now it is the Cave Mouth's rock */
+  const api = cpEnsure(); cpFollow(); api.layout(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 /* the screen follows the story: a typed "leave", a task that ends inside a place (the gear door into the workshop), a save from before 126 */
 function cpFollow() { const api = CPAINT.api, c = C(), p = CPS(); if (!api || api.walking || api.busy) return; const want = c.at === 'map' ? (CPPLACE[p.room] ? CPOUT[p.room] : p.room) : c.at === 'tower' && p.room === 'towertop' ? 'towertop' : CPROOMOF[c.at] || p.room;
   if (want !== p.room) { const R = api.ROOMS[want], back = R.spots.find(s => s.exit && s.exit.to === p.room), at = back ? back.stand : [R.start.x, R.start.y]; api.place(want, at[0], at[1], back ? back.face : R.start.face); if (c.at === 'map' && CPSQ[want]) { c.x = CPSQ[want][0]; c.y = CPSQ[want][1]; cSee(); } save(); drawWords(); } }
@@ -13929,7 +13930,7 @@ const CPT = {
   ringStones: () => { cpWalk([17, 10]); return cpSay(C().finds.indexOf('sundial') >= 0 ? cDial() : 'A ring of old stones round a patch of bare earth. The ground sounds hollow here.', [['Dig in the ring', () => cpSay(cDig()), 1]]); },
   wisp: () => { if (!WISPON.on) return cpSay('A faint glimmer over the water. It is gone before you can reach it.'); startWisp({ x: 8, y: 8, painted: 1 }); }
 };
-function cpSpot(id) { if (widget && widget.kind !== 'cpaint') return true; if (CPT[id]) { CPT[id](); return true; } if (CPF[id]) return cpFind(CPF[id]);
+function cpSpot(id) { if ((NET && NET.moved) || (widget && widget.kind !== 'cpaint')) return true;      /* nothing answers under the box "Your game is open on another iPad", or while a task is open */ if (CPT[id]) { CPT[id](); return true; } if (CPF[id]) return cpFind(CPF[id]);
   const v = cpVisAt(id); if (v) { cpSay(v); return true; } return false; }
 /* ways the story holds shut [Built: CSC tower door, the gear door, the bolt; FINDS door] */
 function cpShut(id) { const k = CK();
