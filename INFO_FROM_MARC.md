@@ -2061,3 +2061,19 @@ These are Marc's words, tidied. They are not on the form above.
   - [Proposal] Keep that find. The spell holds the boat itself: after the knots, the box tumbles out and the boat drifts back to its post, still held. The line about Level 6 is said only after that (DRAFT lines to come from the builder).
   - **Parts have four levels today** (124.16), so Level 6 is a promise of a later update, not a goal a child can reach yet.
 - **Still open:** (3) the White Arch after its find.
+
+### 9 December — the White Arch gets a mended picture; the boat's find and its spell work together
+
+- **Marc (verbatim):** "3) that seems weird? Should we not have another picture where it's fixed? About the arch. If there's something already there, then we don't need to worry about it. I thought you said that the boat look like they could reach it. But if they work together, then that would be even better"
+- **Decided:**
+  - **The White Arch: a new picture, mended** (choice A). Marc makes it in Gemini from `proposals/GMQ_Chronosia_Arch_Prompt_2026-12-09.md`, saved as `KA4-whole.png`. The game shows it once the arch's find is done.
+  - **The boat:** yes, the river is narrow, so the boat looks within reach. The time spell is why a child cannot wade out to it. The built find stays (count the knots; the tin box tumbles out), and the spell still holds the boat after it: "if they work together, then that would be even better".
+- **Done:** the prompt file sent to Marc. The painted Chronosia builder is told: swap in KA4-whole after the find (an alt picture by a state flag, as the piece already does), and line it up with KA4 as the evening copies were.
+
+### 9 December — the Tamber pictures arrive
+
+- **Marc:** "Images done for tamber. The zip files like 125 MB I cannot share that. Should I just upload the images individually to a folder into the repository? Or how to do it? It's on my school MacBook at the moment"
+- **Answered:** smaller zips (under about 25 MB) in the chat. Not a direct GitHub upload: the repository is near 770 MB (GitHub suggests under about 1 GB), and GitHub's upload page defaults to the live site's branch.
+- **Received:** Archive_12, 13 and 14: 24 pictures (JPEG, 2720 x 1530, Gemini's names). Saved as WebP (13.5 MB, from 55 MB) in `proposals/pictures_tamber_2026-12-09/` under temporary names, with a README. Passed to the Tamber thread to name by code and check against the prompt book. The rest are coming.
+- **Received, the last of them:** Archive_15, 16 and 17 (sent twice; the same bytes, kept once): 24 more, **48 in all for the book's 44** (some look like second tries). Saved the same way (14.9 MB). The Tamber thread names, checks and picks.
+- **The main thread's reading, to confirm with Marc:** he ran the book as written, so the look is C (D1) and all the pictures came at once (D3 A). Ilvo's size (D2) is still open.
