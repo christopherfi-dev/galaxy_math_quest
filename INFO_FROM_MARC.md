@@ -2127,3 +2127,7 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc:** "The aliens in chronosia... they seem a bit… Simple? Did I approve these?" Then: "do they fit the style of the artwork?", "they just look like flat cut outs", "Be creative... they're not just people that are just painted a different color", and "The story that exists right now does not need to be the gospel. Did you see how we created a world for that new mood [moon]. We can do things like that."
 - **Found and told:** Gemini drew them (KQ1 to KQ4, 29 and 30 November) from the main thread's prompt words, marked [Proposal] and never approved as a look. Those prompts attached the station's Docking Bay as the style, not a painted Chronosia screen. The runners came out as children in T-shirts, not as asked. The cadets already have four views and drawn steps; people can too.
 - **Done:** `proposals/GMQ_Chronosians_Concepts_v1_2026-12-09.md`. Three ideas, each from Chronosia's rule (time runs at different speeds): A, quick folk and slow folk (the main thread's pick); B, the sundial folk; C, the pendulum folk. After his pick: a people guide picture first, then about 13 Gemini runs (four views, a talking pose, running steps).
+
+### 9 December — 126.2 on the preview
+
+- **Done:** 126.1 and 126.2 reviewed, tested and on the preview: the mended arch (his KA4-whole), the arch and hollow words he chose, the 6:10 clock, classmates on the painted screens standing clear of story people. The class link is unchanged (124.21).
