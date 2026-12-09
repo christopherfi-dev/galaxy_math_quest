@@ -87,7 +87,9 @@ The pictures and the checks: `proposals/pictures_chronosians_test_2026-12-09/`.
 - **Weak:** the small doors are about a third of the big door's height, so they read as pet doors. The benches are ordinary benches, with no tail gap. The "tail rests" look like drainpipes. The long stone bench has no worn hollows. At a glance, it is the same human village.
 - **Small:** each door clock has one painted hand. The game covers the faces with its own blank ones, so it does not matter.
 
-## Run 2 (only if Marc chooses it) [Proposal]
+## Run 2
+
+**Marc, 9 December:** "I think the family is good enough for now." So **only Run 2b** (Tick Lane) is run; Run 2a stays here in case it is wanted later.
 
 Each in a **new chat** again.
 
@@ -101,7 +103,7 @@ Redraw the second attached picture: the same three people, with the same faces, 
 3. The chair. The chair's backrest is split in two, with a clear gap down the middle of the backrest and the back of the seat, made for a tail. The slow parent's tail passes through the gap.
 ```
 
-**Run 2b, Tick Lane.** Attach the first try's `TEST-KN2` and your `TEST2-people.png` (or the first `TEST-people`). Save as `TEST2-KN2.png`.
+**Run 2b, Tick Lane.** In a new chat, attach two pictures in this order: first the new Tick Lane (`Test.jpeg`), then the family (`TEST-people.jpeg`). Save as `TEST2-KN2.png`.
 
 ```
 Redraw the first attached picture exactly: the same camera, the same layout, everything in the same place, in the same style. Make the changes bolder, so a child can see at a glance that the people in the second picture live here:
