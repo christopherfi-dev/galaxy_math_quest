@@ -2083,3 +2083,19 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc:** "All of your responses are quite long right now. In this thread. Also I need the specific prompts for the images that are still need to be done for the. Chronosia"
 - **Done:** answers in this thread kept short from now on. The one Chronosia picture still to make (KA4-whole, the mended arch) sent again, as a prompt in the chat. A second may come only if Marc keeps both sundials (step 1, decision 3, not yet asked).
 - **Asked, plainly:** Tamber's look is C (his colours, the game's outlines) and Ilvo is the size in his picture (D2 A), since he ran the book as written?
+
+### 9 December — Tamber's look and Ilvo's size: the main thread decides
+
+- **Marc:** "What is livo? I don't know this. You have to do. What's best."
+- **Told:** Ilvo is the tall walking creature in his Tamber package: a dish of ice and steam on long legs, roaming the line between day and night, longing to see noon. The child gives it a lantern. It is on his picture `Ilvo_Frost_Combs.jpeg` and on the TP1 sheet he made.
+- **Decided by the main thread, on Marc's word "You have to do. What's best."** [Proposal made decision]:
+  - **D1, the look: C** (his colours and light, the game's clean outlines), as he ran it;
+  - **D2, Ilvo's size: A, as in his picture**, about three times a child, so Ilvo fits a screen beside the cadet and takes the lantern from the child's hand;
+  - **D3: all the pictures now** (done).
+
+### 9 December — the Tamber pictures named; 5 more asked of Marc
+
+- **The Tamber thread matched all 48 by content:** every one of the book's 44 codes is present. Four were first tries Marc had already made again (dropped). Gemini drew the knoll's doorway open, so that picture is kept as TS10x (open), and TS10 (shut) is still needed.
+- **Renamed by code** in `proposals/pictures_tamber_2026-12-09/` (README maps each to Marc's own file name).
+- **Asked of Marc:** 5 pictures, in `proposals/GMQ_Tamber_Redos_2026-12-09.md`, with the 4 pictures to attach sent already named: TS05 and TS05b (blank door tags, no beads), TS10 (shut), TU7 (a smooth rim), TS02 (its paths drawn).
+- **Decided by the main thread** (Marc: "You have to do. What's best."): the cave rooms keep their pictures, each with its own floor line (no redo of seven); the game draws the round great lantern over the far ledge's view (TC02, TC06); TP4 and TS11 are kept as they are; TS02 is asked again, since a child must see where its paths go.
