@@ -502,7 +502,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 126.1</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 126.2</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -14030,8 +14030,10 @@ function cpMateAt(m) {      /* a classmate's [screen, x, y]; x or y null: not to
   const list = Object.keys(CPPLACE).filter(r => CPPLACE[r] === m.room); if (!list.length) return null;
   const y = +m.y || 0, k = Math.min(list.length - 1, Math.floor(y)); return [list[k], m.x * 2000, y > 0 ? (y - k) / .9 * 1125 : null]; }
 function cpMateKeep(R) { const out = []; R.spots.forEach(sp => { if (!CPF[sp.id] && !sp.prop) return; const b = sp.box; out.push([b[0] - 40, b[1] - 40, b[2] + 40, b[3] + 60]); if (sp.stand) out.push([sp.stand[0] - 120, sp.stand[1] - 90, sp.stand[0] + 120, sp.stand[1] + 90]); }); return out; }      /* never on a find, its stand, or a person or creature of the story */
-function cpMateSpot(R, x, y, me, taken) { const api = CPAINT.api, keep = cpMateKeep(R);
-  const bad = (px, py) => !api.walkable(R, px, py) || keep.some(b => px > b[0] && px < b[2] && py > b[1] && py < b[3]) || Math.hypot(px - me[0], (py - me[1]) * 1.6) < 110 || taken.some(t => Math.hypot(px - t[0], (py - t[1]) * 1.6) < 125);
+function cpMateBody(R, x, y) { const d = R.depth, k = Math.max(0, Math.min(1.2, (y - d.yBack) / (d.yFront - d.yBack))), h = d.hBack + k * (d.hFront - d.hBack), w = h * .42; return [x - w / 2, y - h, x + w / 2, y]; }      /* a cadet's picture on the floor at x, y: a cadet is 130 cm, as the piece draws one */
+function cpPropsShown(R) { const S0 = CPAINT.api.state; return R.spots.filter(sp => sp.prop && (!sp.when || sp.when(S0))).map(sp => sp.box); }      /* [126.2] the story's people and creatures shown on this screen now */
+function cpMateSpot(R, x, y, me, taken) { const api = CPAINT.api, keep = cpMateKeep(R), shown = cpPropsShown(R), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const bad = (px, py) => !api.walkable(R, px, py) || keep.some(b => px > b[0] && px < b[2] && py > b[1] && py < b[3]) || shown.some(b => hit(cpMateBody(R, px, py), b))      /* [126.2] never in front of or inside a story person (the main thread, 9 December) */ || Math.hypot(px - me[0], (py - me[1]) * 1.6) < 110 || taken.some(t => Math.hypot(px - t[0], (py - t[1]) * 1.6) < 125);
   if (!bad(x, y)) return [Math.round(x), Math.round(y)];
   for (let r = 40; r <= 1600; r += 40) for (let k = 0; k < 32; k++) { const a = k / 32 * Math.PI * 2, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * .55; if (px > 40 && px < 1960 && py > 0 && py < 1125 && !bad(px, py)) return [Math.round(px), Math.round(py)]; }
   return null; }

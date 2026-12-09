@@ -44,6 +44,10 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
   const drawn = me => me.p.evaluate(() => (CPAINT.api ? CPAINT.api.matesAt() : []).map(o => { const m = NEAR.mates.find(q => q.id === o.id) || {}; return { name: m.cadet || '', x: Math.round(o.x), y: Math.round(o.y), room: CPS().room }; }));
   const sees = (me, name, near, ms) => until(me, ([name, near]) => { const d = (CPAINT.api ? CPAINT.api.matesAt() : []).map(o => [NEAR.mates.find(q => q.id === o.id), o]).filter(z => z[0] && z[0].cadet === name);
     return d.length === 1 && (!near || Math.hypot(d[0][1].x - near[0], (d[0][1].y - near[1]) * 1.6) < near[2]); }, [name, near], ms || 15000);
+  /* [126.2] no classmate drawn in front of or inside a story person shown on this screen: their feet, and their whole picture, clear of each shown prop */
+  const clear = me => me.p.evaluate(() => { const R = CPAINT.api.ROOMS[CPS().room], shown = cpPropsShown(R), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    const bad = cpMates().map(o => [o, cpMateBody(R, o.x, o.y)])      /* where the game stands each one (a classmate walking there crosses the floor in a straight line) */.filter(z => shown.some(b => hit(z[1], b) || (z[0].x > b[0] && z[0].x < b[2] && z[0].y > b[1] && z[0].y < b[3])));
+    return bad.length ? JSON.stringify(bad.map(z => [CPS().room, Math.round(z[0].x), Math.round(z[0].y)])) : ''; });
   const seesNone = async (me, name) => { await sleep(4500); return !(await drawn(me)).some(d => d.name === name); };
   try {
     await T({ action: 't_login', password: 'orbit-teacher-77' }); const CODE = (await T({ action: 't_new_class', name: 'Pretend 3C' })).code; await T({ action: 't_set', class: CODE, near: 'on', show: 'cadet' });
@@ -55,6 +59,8 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('1. Nova sees Orbit on Tower Square, near where Orbit stands (1300, 800)', await sees(A, 'Cadet Orbit', [1300, 800, 300]), JSON.stringify(await drawn(A)));
     want('1. Orbit sees Nova on Tower Square, near (400, 900)', await sees(B, 'Cadet Nova', [400, 900, 300]), JSON.stringify(await drawn(B)));
     want('1. the cadet pictures loaded', await until(A, () => [...document.querySelectorAll('.rm-wrap[data-world="chrono"] .mate img')].some(i => i.complete && i.naturalWidth > 0), null, 15000));
+    await sleep(2500); want('1. on Tower Square no classmate stands in front of or inside a runner (Nova\'s iPad)', !(await clear(A)), await clear(A));
+    want('1. ... nor on Orbit\'s iPad', !(await clear(B)), await clear(B)); want('1. ... nor on Lyra\'s iPad', !(await clear(L)), await clear(L));
     await shot(A, 'square_ipad'); await shot(B, 'square_upright'); await shot(L, 'square_phone');
     const mp = await A.p.evaluate(() => { const o = CPAINT.api.matesAt().find(q => (NEAR.mates.find(m => m.id === q.id) || {}).cadet === 'Cadet Orbit'); return o ? [o.x, o.y] : null; });
     if (mp) { await A.p.evaluate(([x, y]) => CPAINT.api.tapAt(x, y - 60), mp); await sleep(400); }
@@ -81,6 +87,18 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     await A.p.evaluate(() => { S.inv = S.inv.filter(k => k !== 'lantern' && k !== 'blantern'); save(); });
     await put(B, 'darkcave', dc[0] + 300, dc[1]); await put(A, 'darkcave', dc[0], dc[1]);
     want('3. in the black cave with no lantern, Nova sees nobody', await seesNone(A, 'Cadet Orbit'), JSON.stringify(await drawn(A)));
+
+    // 3b. [126.2] every screen with story people: Orbit sent to stand on each one shown; Nova there sees Orbit clear of them all
+    await A.p.evaluate(() => { give('lantern'); save(); });
+    const withProps = await A.p.evaluate(() => Object.keys(CPAINT.api.ROOMS).filter(r => CPAINT.api.ROOMS[r].world === 'chrono' && (CPAINT.api.ROOMS[r].props || []).length));
+    let checked = 0;
+    for (const r of withProps) {
+      await put(A, r, ...(await A.p.evaluate(r => { const R = CPAINT.api.ROOMS[r]; return [R.start.x, R.start.y]; }, r)));
+      const targets = await A.p.evaluate(() => { const R = CPAINT.api.ROOMS[CPS().room]; return cpPropsShown(R).map(b => [Math.round((b[0] + b[2]) / 2), Math.round(b[3] - 20)]); });
+      for (const t of targets.slice(0, 3)) {
+        await put(B, r, t[0], t[1]); await until(A, () => CPAINT.api.matesAt().length > 0, null, 9000); await sleep(1200);
+        const c = await clear(A); want(`3b. ${r}: Orbit sent to a story person at ${t}: drawn clear of every one shown`, !c, c); checked++; } }
+    console.log(`3b: ${checked} spots on ${withProps.length} screens with story people`);
 
     // 5. a game on the map of squares (an older game)
     const V = await iPad('Vega', 1180, 745, CODE, 4, true);

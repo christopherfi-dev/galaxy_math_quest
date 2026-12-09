@@ -135,3 +135,27 @@ Pictures of both questions at three sizes: `proposals/pictures_chronosia_painted
 **Shortcuts**
 - The classmates test uses the server on this machine (PHP's own web server), not Marc's site.
 - The tests' classmates stand still while they are checked. Walking between spots is the rooms piece's own, as on Tally Station.
+
+---
+
+## 6. Version 126.2: classmates clear of story people
+
+[Source: the main thread's review of 126.1, 9 December: "classmates stand inside story people".]
+
+**The fault:** in the 126.1 pictures, Cadet Lyra stood in front of the coral and teal runners, and Cadet Nova in front of the peach runner. The game kept a classmate's feet off a person's box, but not their whole picture.
+
+**The fix**
+- A classmate is stood only where their whole picture is clear of every story person or creature shown on that screen right now.
+- That covers the runners, the baker and the family, the children, the climber, the cougar, the hatchling, the digger and the others.
+- If they are not clear, the game stands them on the nearest open floor that is.
+
+**The check** (in `chronosia_painted_near_test.js`)
+- On Tower Square, on each of the three iPads, no classmate stands in front of or inside a runner.
+- On every screen with story people (15 screens), Orbit is sent to stand on up to three of them, 17 spots in all. Each time, Nova sees Orbit clear of every one.
+- PASS.
+
+**Still true, not changed (a limit to know)**
+- A classmate who moves walks to the new spot in a straight line, as on Tally Station. On the way, they can pass in front of a story person for a moment.
+- **Options:** (a) leave it; (b) make a classmate step straight to the new spot when the line crosses a person. Option (b) changes the shared rooms piece, so the painted rooms thread would be told.
+
+**Tests on 126.2:** `chronosia_painted_near_test` (with the new checks) and `chronosia_painted_test` (235 checks) pass. `parse_check` passes. The results of `near_tile_test` and `near_places_test` are in the send-back.
