@@ -116,6 +116,11 @@ The three builders below send their reports to the old main thread (`session_017
 - Write one line per version in `HANDOFF_2026-11-20.md` §1, and an entry in `checks/RUN_ALL.md`.
 - The notes conflict on almost every merge. Keep both sides, in time order.
 
+### 3.6b Keep the builders working (Marc, 10 December: "were they finish, you are letting them just sit idle?")
+- When a builder sends "ready": review it, then give it its next job in the same reply. Never leave one holding without saying why.
+- A builder holds only when its next job waits on Marc. Then bring that decision to Marc at once, with a pick.
+- Asked Marc on 10 December, to free three holding builders: (1) painted Chronosia: draw the things the words name (and decision 10, the tin box); (2) Tamber part 2 now; (3) the story sample: has he played 125?
+
 ### 3.7 Waiting on Marc, no work needed now
 - **Stay logged in for 30 days:**
   - Marc runs `docs/teacher/stay-logged-in.html` on his server (it sets `session_hours` to 720).
@@ -155,7 +160,7 @@ When he answers, record it at the end of `INFO_FROM_MARC.md` and pass it to the 
 |---|---|---|---|
 | **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127 merged (in 128.1); **building 130** (the shutter asks the beats first, 10 December); part 2 later | `claude/tamber-build-2026-12-09` |
 | **Help-after-a-miss builder** | `session_0175gYCUbUcP4DzpcZhkkj9g` | Building 131 (the KIS Station's seven and the planet judging), then 132 (Voltara, Chronosia, Xylophora, Brindaro). Brief: `HANDOFF_Help_After_Miss_Build_2026-12-10.md` | `claude/help-after-miss-2026-12-10` |
-| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); holds | `claude/stardust-build-2026-11-30` |
+| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); **building 133** (Tally on a phone: J3's charts, the number pad covering "Step back"; 10 December) | `claude/stardust-build-2026-11-30` |
 | **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129 on the preview; **129.1 built** (ee68a57, the re-cut), its tests running; sends "129.1 ready" | `claude/chronosia-painted-2026-12-08` |
 | **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done: the book, all 45 pictures checked. Part 2 (surface quests, map panes TC08) comes later. | `claude/tamber-2026-12-08` |
 | **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; holds until Marc has played them | `claude/story-sample-2026-12-08` |
