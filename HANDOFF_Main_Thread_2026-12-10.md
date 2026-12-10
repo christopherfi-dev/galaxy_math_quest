@@ -264,6 +264,8 @@ The three builders below send their reports to the old main thread (`session_017
 
 ## 4. Questions waiting on Marc (bring at most two or three at a time, each with a pick)
 
+**Newest (11 December): `MORNING_2026-12-11.md`.** It lists what the main thread decided on Marc's word, most significant first, and the six things waiting on him, each with a pick. Give him that file when he comes back.
+
 **Answered on 10 December: Marc agreed with all four picks** (`INFO_FROM_MARC.md`, the last entry). The baby and the heights stay; 128 stays as built; Tamber's shutter went to the Tamber builder as **version 130**.
 
 **Asked on 10 December (the four, now answered):**
