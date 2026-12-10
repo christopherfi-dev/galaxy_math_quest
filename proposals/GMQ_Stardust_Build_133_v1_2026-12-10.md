@@ -1,0 +1,85 @@
+# Version 133: Tally Station on a phone
+
+Built by the Stardust builder on 10 December, for the main thread (session `session_0175gYCWnqmhimTPLRgn4xeh`).
+- Branch: `claude/stardust-build-2026-11-30`. Merged first: `claude/laughing-meitner-hyofwx` (129).
+- Not touched: Tamber (130), the KIS Station's examples (131), Chronosia, and `docs/`.
+
+These were the two faults known after 128.
+
+## 1. The number pad hid the child's buttons on a phone
+
+**Measured on 129, every Tally screen with a number box, at three sizes:**
+- On both iPad sizes, nothing was hidden. On an iPad the pad lies beside or under the desk.
+- On a phone (390×844), something was hidden on every screen. The pad was 168×314 px and floated beside the answer box. It hid:
+  - the task's own button ("Set the timer", "Tell the Chief", "Write it down", "Water the beds");
+  - "Step back", "Show me" and "Stop";
+  - the second and third boxes (J12);
+  - the question itself.
+- **Why:** the pad kept clear only of the answer box and a button with the id `try`. Tally's buttons have other ids.
+
+**Now, on a phone only (480 px wide or less, no iPad desk):**
+- **The full pad is a strip along the bottom** of the screen: two rows of six keys, 144 px tall where it was 314.
+  - On a screen with its own buttons (Tally's jobs), the pad's own "Check" key is gone, not just made invisible.
+  - "Next box" stays when there are two or more boxes.
+- **The page moves up just enough** that the answer box and every button of the task sit above the strip. The page goes back when the pad leaves.
+  - The box itself never leaves the top of the screen.
+  - The page gets room at its foot while the pad shows.
+- **The strip can still be moved.** [Source: Marc, 17 November: "floating, they can move around".]
+  - Dragging its bar turns it into the small floating pad, under the child's finger.
+  - The place is remembered on that phone, as before. After that the pad floats where the child put it.
+- **iPads are unchanged.** The pad is shared code, so the whole game's phone pad changes, not only Tally's. This is why the wider test set was run (below).
+
+## 2. J3's charts were small on a phone
+
+**Measured on 129, at 390×844:**
+- J3's two charts were 298×130 px each, with labels 6.8 px high.
+- The bike chart (J3's example, done together) was the same, at 6.6 px.
+
+**Now, on a phone:**
+- The two charts stand one above the other, each the full width (298×283 px). Labels are 14.9 px.
+- Each day sits right above the same day in the other chart, so "read both charts together, one day at a time" still works.
+- The picture scrolls down to the second chart. Its top edge shows under the first chart, so the child can see there is more.
+- iPad sideways and upright: unchanged (17.0 px and 17.5 px, measured before and after).
+
+## Found, not changed: other small pictures on a phone [Proposal]
+
+Measured at 390×844 (the smallest label, in px):
+
+| Picture | Smallest label |
+|---|---|
+| J12, the fuel gauges | 6.8 ("EMPTY") |
+| J14, the plants | 7.1 |
+| Handbook ch. 2 | 8.5 |
+| J5, the power board | 9.0 |
+| J4, a thermometer | 9.2 |
+| J4 wall chart, J15 scoreboard | 10.6 |
+
+J8's two small charts are 4.3 px, but a tap opens each one big (14.9 px), so that is by design.
+
+These charts are drawn for a wide page. Two ways to fix them:
+- **(a)** the scrolling picture the phone already uses for J10, J11 and J13 (`tjwiden`: the chart is drawn 720 px wide and the picture scrolls);
+- **(b)** a phone drawing of each chart, with bigger words.
+
+(a) is quick, but the child must scroll sideways to see a whole gauge. (b) is better to read, and is a job for each chart. Marc's students use iPads, where all of these are 12 px or more. Not built: the main thread's choice.
+
+## Checks
+
+- **New `checks/tally_phone_test.js`.** At 1180×745, 820×1180 and 390×844 (touch):
+  - every Tally screen with a number box (15 screens, every box on each): the pad opens, nothing the child needs is under it, and the task's buttons and boxes are on the screen;
+  - J3 and the bike chart: two charts, every label at least 12 px.
+  - PASS. On 129 the same test fails 21 times, all on the phone.
+- **`checks/number_pad_test.js`** (the pad everywhere, three sizes): PASS. It found that the full-width strip could not be dragged sideways. Fixed: dragged, it becomes the floating pad.
+- **The wider set:** every play test in `checks/` that loads the game, in three lanes. The list of what passed is in `checks/RUN_ALL.md` (version 133).
+
+## Pictures
+
+`proposals/pictures_stardust_133_2026-12-10/`, at iPad sideways, iPad upright and a phone:
+1. J3;
+2. J3 scrolled down (phone);
+3. J10;
+4. J10 with the pad;
+5. J12;
+6. J12 with the pad;
+7. the pad after a drag (phone).
+
+Seen at all three sizes.
