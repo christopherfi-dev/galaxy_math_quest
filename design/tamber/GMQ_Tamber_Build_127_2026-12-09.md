@@ -64,3 +64,10 @@ Every new line is marked `DRAFT` in the code (search `TMW` and the TAMBER block)
 **Choices for Marc [Proposal]:**
 - **A. What a wrong count shows** (built): where those beats end, and "more" or "fewer" in words. Cost: the walker's spot hints at the answer (two treads for 4 beats). **B.** Only the words "That is not how many beats this way takes." Cost: the child learns less from the miss. **C.** Run the shutter anyway with the wrong count, so the child sees the truth. Cost: the run shows the real beats, so the count no longer matters.
 - **Whether watching the shutter needs counting too** (built: no; watching is free, as the package says).
+
+## 8. Version 130.1: the known gaps (10 December)
+
+- **Drawn now** (the game's layer over Marc's blank faces): the family signs on the plaques above the lantern columns, the shelves, the Cold Store sections, the terrace plaque, the curl plaque, the big dome's tag and the watch tiles; the four-fingered print on the great cradle's rim and at the sealed door's centre; the curl lantern's small three-fingered print (in its close-up); water in the mended channel (TC03) and down to the flap (TC06).
+- **On a phone** the balance's and the lift's stones are also buttons on the desk (50 px, with where each one is), and the places to put them. The desk scrolls a little on the lift (about 35 px at 390 x 844).
+- **Still not drawn:** the three-fingered prints on every lantern rim of the wall (too small to see at the wall's size; the curl lantern's close-up shows one); the tipping bowl tipping; the bridge arms in TC06 after the lock. Which column is the curl family's: the one at x 700 on the wall (the lit lantern under it is the "smallest lantern still glowing"). [Proposal]
+- New lines (DRAFT): the channel, the gap, the puddle and the flap once the water runs (`TMVLATE`); the phone's "Into the bin", "Into your Bag", "On the floor", "On the shelf".
