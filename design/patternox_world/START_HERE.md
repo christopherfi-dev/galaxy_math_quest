@@ -38,3 +38,15 @@
 ## Prompt books
 
 - `GMQ_Ossaline_Prompts_Slice1_2026-12-10.md` (12 pictures, about 30 minutes, with its attach zip) and `GMQ_Ossaline_Prompts_Slice2_2026-12-10.md` (10, about 25), built by `checks/promptbook_slice2_build.py`.
+
+## Built: version 140 (slice 1), 10 December
+
+- **In the game:** `prototypes/kis_station_sketch.html`, between `OSSA-BEGIN` and `OSSA-END`; the way in is `teacher ossaline`. Test: `checks/ossaline_test.js`.
+- **Placeholder pictures** (`checks/ossaline_placeholders.js`, `docs/rooms/img/os_*`) until Marc's Gemini pictures come. The game's boxes are measured on the placeholders; when Marc's pictures come, each room's boxes in `OSR` must be measured again on them.
+- **Choices the build made** [Proposal, for Marc]:
+  - **The Patternox wormhole stays closed** on the space map ("Wormhole broken. Closed."). Opening it so children can fly to Ossaline is Marc's decision.
+  - **The camera faces north, towards the Flats** ("back" is north). `data/world_graph.json` was rewired to match the pictures; the number check passes.
+  - **A tap looks, with at most two buttons** (Marc, 8 December): the thing's own verb, and "Look around it", which then offers under, behind and in, so looking under stays the child's own choice.
+  - **Ollops are drawn only in the watch picture** (they roll off a rim before each fire); the stage pictures show the rims bare.
+  - **The water skin** (slice 2) is not in slice 1, so the tubs answer "in" but give nothing yet.
+  - **Lines changed to fit a phone's words box:** Corvel's ask and his line about the gatherers are shorter; the ending is told in two parts with "Go on"; a second wrong patch says "The rim that fired is ringed in the picture".
