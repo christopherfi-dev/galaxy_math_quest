@@ -123,6 +123,17 @@ The three builders below send their reports to the old main thread (`session_017
 
 ### 3.6d The next full run
 - The full run on 130 + 129.1 is going (worktree). When it passes: the preview gets 130 (with 129.1). Then one full run on 131 with whatever else has come (130.1, 129.2, 133, 134), then the preview again.
+- **The run on 130 + 129.1 (285f9e9), three failures, none in the game:**
+  - `story_sample_test.js`: its label check took only 125 to 129. It was fixed in 131 (96bbe80).
+  - `tune_note_test.js` part 3: this session's clone was shallow, so `git show 966ee2c^` failed and the test fell back to the class link (124.21). After `git fetch --deepen=400 origin claude/laughing-meitner-hyofwx` it passes.
+  - `tally_guide_test.js`: stopped by the lane's 20-minute limit, as before. It needs about 50 minutes alone.
+- **135 (Tamber part 2) merged (0ebf308, label "Sketch version 135").** tamber_test 181/181, visible, numbers and parse all pass. Six fixes were sent as 135.1:
+  - three lines too tall for the 107 px text box;
+  - the panes' false miss line;
+  - cells that are not square (a [Proposal] of 8 by 4 for Marc);
+  - the tray is not to scale;
+  - the help's "you do" step ends in a failure;
+  - the cadet hides Fessk at TS08.
 
 ### 3.6c Marc's yes of 10 December ("I agree to your suggestions"), and what went where
 - Painted Chronosia: 129.2 (the cadet hidden behind Tim; a person's words shown in a room they are not in), then 129.3 (draw what the words name: decisions 10, 12, 14).
@@ -169,7 +180,7 @@ When he answers, record it at the end of `INFO_FROM_MARC.md` and pass it to the 
 
 | Thread | Session id | State | Branch |
 |---|---|---|---|
-| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 130, 130.1, 130.2 merged (130.2: 56ebfa5; clear number boxes, the visible-things sync, the 22 line rewrites). **Building part 2 as 135** (Ilvo, Fessk, the map panes), step by step | `claude/tamber-build-2026-12-09` |
+| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 135 merged (0ebf308). **Doing 135.1** (the six fixes in §3.6d), then 135.2 (the cradle's frost, the chord as sound). The upgrade locker and the fog are Marc's | `claude/tamber-build-2026-12-09` |
 | **Help-after-a-miss builder** | `session_0175gYCUbUcP4DzpcZhkkj9g` | **131 ready (96bbe80) and merged** (ab64032; label 131): the station's seven and the judging. Pictures looked at (fine, but the rover's example legs overlap: fix sent for 132). **Building 132** (Voltara, Chronosia, Xylophora, Brindaro, plus Brindaro's measuring rod). Its seven [Proposal]s (build note §7) go to Marc, pick: all as built. | `claude/help-after-miss-2026-12-10` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); **building 133** (Tally on a phone: J3's charts, the number pad covering "Step back"; 10 December) | `claude/stardust-build-2026-11-30` |
 | **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129.1 and 129.2 merged (129.2: 295b6c8; the cadet never hidden behind a person, checked by code at every stand point; the wrong-room words were only the picture script). **Building 129.3** (the valley plates, the year wheel, the Keeper's rope, the pond's glint and leaf, the tin box's words; the rest were already drawn) | `claude/chronosia-painted-2026-12-08` |
@@ -210,4 +221,6 @@ The older threads are in `HANDOFF_Main_Thread_2026-12-03.md` §5, and `list_sess
   - Never open student files, his real `config.php` or "API information".
   - Never write his server address, the class code or a password into a file or output.
   - Never edit his server or Drive. Marc runs the server steps himself.
+- **A fresh session's clone is shallow.** Before a full run, `git fetch --deepen=400 origin <work branch>`. Without it, `tune_note_test.js` part 3 cannot read the old class game from git and fails.
+- **Measure long lines.** The text box under the picture is 107 px at both iPad sizes and scrolls without a sign. Record every line a play test shows, then measure it in the box (scratch method in RUN_ALL, 135).
 - **Commit footers name this session.** One commit (57cd0ca) wrongly names the Stardust session; it is left as it is (no history rewrite).
