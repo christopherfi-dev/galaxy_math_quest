@@ -80,3 +80,15 @@ Every new line is marked `DRAFT` in the code (search `TMW` and the TAMBER block)
 - **Picks [Proposal], as sent:** Ilvo gives its memory only; no reward items; the alcove is TS08; Fessk is offered a place through "a few of us".
 - **Facts page:** every new line was read against the ten facts. Ilvo is "it" and never goes to noon. Fessk is "we". No living Oshari appears; Ilvo remembers one dusk and "That is all I know". There is no fire, no maths named, no school words.
 - **Not built:** a journal (the game has none; talking again repeats the memory); the cradle's frost on a turned-away hollow ("Turn a cradle away from the sun, and its lantern hollow slowly frosts over"); the village chord changing as music (only the words and the picture change).
+
+## Where I stopped (10 December, the Tamber builder)
+
+The conductor paused the work for the week (Marc's tokens). Its messages arrived after I had already built 135.2, so 135.2 is on the branch too.
+
+- **Head:** `a7f3734` on `claude/tamber-build-2026-12-09`. It holds 135.1 (`e320ec2`, merged by the conductor as noted) and, on top, 135.2 (`f358780`, `a7f3734`). 135.2 is **not merged** into the work branch. The next conductor decides whether to take it or leave it.
+- **Done:** Tamber parts 1 and 2 (127 to 135.1). 135.2 adds the frost in the cradle's hollow when turned away and the Humming Houses' chord as sound. `tamber_test.js` 192, `tamber_number_check.py` 64, `tamber_visible_check.py` and `parse_check.js` pass on the head.
+- **Waiting on Marc:**
+  - the map's 8 by 4 square cells [Proposal]; the package's 6 by 4 is kept in `TMPN_PKG` for a one-line change back;
+  - Ilvo's memory only, Fessk's grains place by place, and the alcove at TS08 [Proposal];
+  - the upgrade locker's reward; the fog ridge (T12).
+- **Left, not built:** a journal; the tipping bowl tipping; the bridge arms in TC06 after the lock; prints on every lantern rim of the wall. Not tested: a real iPad, WebKit, classmates on Tamber.
