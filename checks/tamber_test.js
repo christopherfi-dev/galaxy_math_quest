@@ -121,7 +121,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('F130 after one miss, Show me is offered at the ask', await p.evaluate(() => !!$('tmsh')));
   await t.press('Leave it'); await sleep(200); await t.spot('shutter_lever'); await t.idle();
   want('F130 left and came back: the same way, the same ask', await p.evaluate(() => TAM.job && TAM.job.ask === 'high' && !!$('tmsb')));
-  { const p3 = await ctx.newPage(); await p3.goto(FILE); await sleep(2000); await p3.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} tmShutterOpen(); }); await sleep(400);
+  { const p3 = await ctx.newPage(); await p3.goto(FILE); for (let i = 0; i < 200; i++) { await sleep(100); if (await p3.evaluate(() => typeof S !== 'undefined' && S && S.mode === 'tamber' && typeof TAM !== 'undefined' && !!TAM.api).catch(() => false)) break; }      /* [135.5] wait for the restore */
+    if (!(await p3.evaluate(() => S.mode === 'tamber').catch(() => false))) console.log('   F130 reopen: ' + JSON.stringify(await p3.evaluate(() => { const v = localStorage.getItem('gmq-station-sketch-v6'), j = v ? JSON.parse(v) : {}; return { mode: S.mode, room: S.room, keys: Object.keys(S).length, local: [v && v.length, j.t, j.mode, j.room, j.seen, !!j.tam], roomOk: !!ROOMS[j.room] }; }).catch(e => String(e)))); await p3.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} tmShutterOpen(); }); await sleep(400);
     want('F130 closed the game mid-ask and opened it again: the same ask, the miss kept', await p3.evaluate(() => TAM.job && TAM.job.ask === 'high' && TM().sh.miss === 1)); await p3.close(); }
   await beats(6); want('F130 the right count on the slow way runs; too slow, and no miss', /Your count was right: 6 beats/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done), await t.last()); await t.shot('F130_slow');
   await t.press('Go by the flat slabs'); await sleep(200); await beats(2);
@@ -180,8 +181,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.spot('toTC12'); await t.idle(); await sleep(300); want('H the knoll is a way back in', (await t.st()).room === 'tc12', await t.st());
   // ---------------- I: close and reopen; typed words
   const saved = await p.evaluate(() => { save(); return JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }); });
-  const p2 = await ctx.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); await p2.goto(FILE); await sleep(2200);
+  const p2 = await ctx.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); await p2.goto(FILE);
+  for (let i = 0; i < 200; i++) { await sleep(100); if (await p2.evaluate(() => typeof S !== 'undefined' && S && S.mode === 'tamber' && typeof TAM !== 'undefined' && !!TAM.api).catch(() => false)) break; }      /* [135.5] wait for the restore (up to 20 s), not a fixed time */
+  const why = async (q, tag) => console.log('   ' + tag + ': ' + JSON.stringify(await q.evaluate(k => { const st = n => { try { const v = window[n].getItem(k); const j = v ? JSON.parse(v) : null; return { len: v ? v.length : 0, t: j && j.t, mode: j && j.mode, room: j && j.room, seen: j && j.seen, tam: !!(j && j.tam) }; } catch (e) { return String(e); } };
+    return { mode: S.mode, room: S.room, keys: Object.keys(S).length, t: S.t, roomOk: !!ROOMS[S.room], local: st('localStorage'), session: st('sessionStorage') }; }, 'gmq-station-sketch-v6').catch(e => String(e))));
   const back = await p2.evaluate(() => JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }));
+  if (back !== saved) { await why(p2, 'I reopened page'); await why(p, 'I first page'); }
   want('I closed and opened again: the same screen and story', back === saved, [saved, back]);
   want('I it shows Tamber again', await p2.evaluate(() => S.mode === 'tamber' && !$('tallyview').hidden && $('tallyview').dataset.mode === 'tamber'));
   want('I reopened with no page errors', !errs2.length, errs2.join(' | '));
