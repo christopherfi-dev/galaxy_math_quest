@@ -286,6 +286,29 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await q.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1400);
       const tall = await q.evaluate(list => { try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); const out = []; list.forEach(x => { say(x); const L = $('log'), nw = L.querySelector('.new'); if (nw && nw.offsetHeight > L.parentNode.clientHeight + 1) out.push([Math.round(nw.offsetHeight), L.parentNode.clientHeight, x.slice(0, 70)]); }); return out; }, said);
       want(`M ${nm}: all ${said.length} lines fit the words box`, !tall.length, tall.slice(0, 8)); await c.close(); } }
+  // ---------------- N [135.4]: Tamber writes to the teacher's record (S.log), one row for each puzzle done, and the Mission report shows it
+  { const R = await p.evaluate(() => { const rows = S.log.filter(l => l && /^Tamber: /.test(l.what)), rec = JSON.parse(JSON.stringify(S.tam.rec || {}));
+      const whats = rows.map(l => l.what), bc = gmqBattleCount(S, 0), bad = rows.filter(l => !l.skill || !l.result || !/^done/.test(l.result));
+      const out = { rows: rows.map(l => l.what + ' | ' + l.result), n: rows.length, uniq: new Set(whats).size === whats.length, bad: bad.length, started: S.log.some(l => l && /started/.test(l.result || '')), rec };
+      showEnding(); out.rep = $('report').textContent; $('report').hidden = true;
+      const keep = JSON.stringify(S.tam.rec.cradle || null); S.tam.rec.cradle = { start: 1, miss: 2, help: 1, done: 0 }; showEnding(); out.open = $('report').textContent; out.openLog = S.log.some(l => l && /not done/.test(l.result || '')); $('report').hidden = true;
+      if (keep === 'null') delete S.tam.rec.cradle; else S.tam.rec.cradle = JSON.parse(keep);
+      const logKeep = S.log.slice(), recKeep = JSON.stringify(S.tam.rec); const fk = JSON.stringify([S.tam.f.fesskMoved, S.tam.f.fesskBrushed]); S.tam.f.fesskMoved = true;      /* section L later resets Fessk for its brush path: the old save had it settled */
+      S.log = S.log.filter(l => !/^Tamber: /.test(l.what)); S.tam.rec = {}; tmRecCatchUp(); [S.tam.f.fesskMoved, S.tam.f.fesskBrushed] = JSON.parse(fk);
+      out.catchUp = S.log.filter(l => /^Tamber: /.test(l.what)).map(l => l.what + ' | ' + l.result); S.log = logKeep; S.tam.rec = JSON.parse(recKeep); save();
+      return out; });
+    console.log('   N rows: ' + R.rows.join(' || '));
+    want('N the channel: one row, done on try 3 with help shown once', R.rows.some(r => /^Tamber: the broken channel \| done on try 3, help shown once; 2 pieces$/.test(r)), R.rows);
+    want('N the bridge: done on try 3, the minute and the notches written', R.rows.some(r => /^Tamber: the turning bridge \| done on try 3, help shown once; the peg in minute 18, arms of 6 and 9 notches$/.test(r)), R.rows);
+    want('N the shutter: the way and the beats written, counted first', R.rows.some(r => /^Tamber: the falling shutter \| done on try \d, help shown once; the flat slabs, 4 beats, counted first$/.test(r)), R.rows);
+    want('N the lift: the weight written', R.rows.some(r => /^Tamber: the counterweight lift \| done on try \d, (no help|help shown once); the bin as heavy as the platform side: \d+$/.test(r)), R.rows);
+    want('N the map panes: a row', R.rows.some(r => /^Tamber: the keeper's map \| done on try \d/.test(r)), R.rows);
+    want('N every row has what, skill and a result; each what once', !R.bad && R.uniq);
+    want('N no "started" row in S.log (the battle rule counts every what)', !R.started && !R.openLog);
+    want('N the Mission report shows Tamber', /Tamber: the broken channel/.test(R.rep) && /Tamber: the turning bridge/.test(R.rep));
+    want('N the Mission report lists a puzzle started and not done, with its misses and help', /Tamber: the sun crad.{0,120}started, not done yet; 2 misses, help shown once/.test(R.open));
+    want('N a game saved before 135.4: what is done is written once, marked', R.catchUp.length === R.n && R.catchUp.every(r => /done \(before this record began\)$/.test(r)), [R.catchUp.length, R.n, R.catchUp.map(r => r.slice(8, 30))]);
+    want('N the start, misses and help are kept in S.tam.rec', R.rec.water && R.rec.water.start > 0 && R.rec.water.miss === 2 && R.rec.water.help === 1); }
   // ---------------- J: the box "Your game is open on another iPad"
 
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);

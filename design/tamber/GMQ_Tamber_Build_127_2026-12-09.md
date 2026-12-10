@@ -106,3 +106,12 @@ The conductor paused the work for the week (Marc's tokens). Its messages arrived
 ## Where I stopped (10 December, after 135.3)
 
 The conductor paused again (Marc needs the shared usage). Head: `4c5be37` on `claude/tamber-build-2026-12-09`, holding everything to 135.3, all tests passing (section 10). Nothing is half done. Next, when Marc says go: the Numerix multiplying-and-dividing planet (writer, then builder), from the conductor's brief.
+
+## 135.4: Tamber writes to the teacher's record (10 December)
+
+- Each puzzle writes one S.log row when it is done: the channel, the bridge, the shutter, the lift, the map panes, the sun cradle, Fessk and Ilvo. The row gives the try it was done on, how often help was shown, and the beats, minute or weight where it matters.
+- The start, each miss and each help are kept in `S.tam.rec`.
+- **Why not a row for each event:** `gmqBattleCount` (and the server's twin) counts every different "what" as a finished job. A "started" row would earn practice battles for unfinished work.
+- The Mission report also lists puzzles started and not done (`tmReportOpen`), in the same three columns.
+- An old save gets one row for each puzzle already done, marked "done (before this record began)".
+- `tamber_test.js` part N.
