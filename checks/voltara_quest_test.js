@@ -78,7 +78,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     // ---- back to the hall: estimate, then the exact shortage
     await walk('west', 3); await say('enter hall'); await say('use table');
     const round100 = n => Math.floor((n + 50) / 100) * 100; let labels = await p.locator('#toy .code .note').allTextContents(); await fill(labels.map(l => round100(nums(l)[0])));
-    for (let i = 0; i < 4; i++) { const ex = (await q()).match(/([\d,]+(?: [+−] [\d,]+)+) =/)[1], parts = ex.split(' '); let v = +parts[0].replace(/,/g, ''); for (let k = 1; k < parts.length; k += 2) v += (parts[k] === '+' ? 1 : -1) * +parts[k + 1].replace(/,/g, ''); if (i === 1) await shot('8_estimate'); await fill([v]); }
+    for (let i = 0; i < 4; i++) { const ex = (await p.textContent('#toy .vsum')).match(/([\d,]+(?: [+−] [\d,]+)+) =/)[1]   /* [134.3] the table writes the sum; Lumi only asks */, parts = ex.split(' '); let v = +parts[0].replace(/,/g, ''); for (let k = 1; k < parts.length; k += 2) v += (parts[k] === '+' ? 1 : -1) * +parts[k + 1].replace(/,/g, ''); if (i === 1) await shot('8_estimate'); await fill([v]); }
     expect(await last(), /570 short/, 'the shortage'); if (totals['Home Street'] + totals['Market Street'] + totals['Factory Row'] - 1650 !== 570) bad.push(name + ': the board numbers do not make 570');
     // ---- the plan, day 1. The Council sets two goals first. Too much is refused. Unused energy is allowed: it is saved.
     expect(await say('talk council'), /600 more happy people than unhappy.*1,650 or more in the tower/, 'the Council sets the two goals before the plan'); expect(await say('use log'), /do not see/, 'the tower log is not there before a plan');

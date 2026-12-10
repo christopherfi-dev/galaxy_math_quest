@@ -108,7 +108,7 @@ async function run(b, size, w, h, seed, extra) {
       const g = (await st()).gems; await fill('ans', g - 300 + 100); await click('#try'); await nudge('a wrong change at Planet R'); await fill('ans', g - 300); await click('#try'); if (!(await bag()).stone) fail(size, 'the glow stone was not given'); await shot('14_stone_bought');
       stoneAt = trips; await click('#try'); await p.waitForFunction(() => ['plan', 'done'].indexOf(window.GMQ_PAGE.saved().state.step) >= 0); continue; }
     if (s.bought && !s.bought.supplies && s.gems >= 500) { await click('#trbuy'); await click('#trsup'); await fill('ans', s.gems - 400); await click('#try'); await nudge('a wrong change for the supplies'); await fill('ans', s.gems - 500); await click('#try');
-      d = await desk(); if (!/lights up/.test(d)) fail(size, 'Voltara does not light up'); await p.waitForTimeout(400); await shot('15_supplies'); await click('#try'); continue; }
+      d = await desk(); if (!/The tower is mended/.test(d) || /lights up/.test(d)) fail(size, 'the supplies mend Voltara\'s tower and light nothing (134.3, the main thread\'s decision 1)'); await p.waitForTimeout(400); await shot('15_supplies'); await click('#try'); continue; }
     if (s.step !== 'plan') { fail(size, 'expected the board, found ' + s.step); break; }
     const o = s.board.offers, loss = o.findIndex(x => x.pay < 2 * LY[x.n]);
     let pick = (await bestOf()).pick;
