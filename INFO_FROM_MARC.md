@@ -2297,3 +2297,11 @@ These are Marc's words, tidied. They are not on the form above.
 - **Its level** (the Common Core standards AERO follows): naming quadrilaterals is Grade 3 (3.G.1); parallel and perpendicular lines and kinds of angles are Grade 4 (4.G.1, 4.G.2); degrees and angles that add up are Grade 4 (4.MD.5–7); a triangle's angles adding to 180° is much later (8.G.5), here done informally.
 - **History to remember:** after Case 1 (20 November) a case of the same shape was built on Chronosia (version 57, the time portal case), and Marc said the samples were "to inspire you", not templates. So a Geometrica world takes the case's structure (a mystery; the maths turns evidence into clues; a payoff), not its setting or its steps.
 - **Put to Marc [Proposal]:** Geometrica's first world made culture-first, with a mystery as its main quest and his cases as the maths source. On screen: the child chooses what to measure (the written steps become help after a miss); evidence is found in the world (look under, behind) and suspects are talked to; a different hole and thief for each child (seeded, checked on thousands of seeds); every right answer accepted.
+
+### 10 December — version 131 built: help after a miss on the station and in the judging (the help-after-a-miss builder)
+
+- **From Marc's "Yes."** of 10 December (the finished examples become done-together help after a miss). [Source]
+- **Done (part A):** the KIS Station's seven tasks and the planet judging. Each opens first with a quiet "Show me"; after two misses, "Do one together". Each example is done together and goes back to the job. Build note: `proposals/GMQ_Help_After_Miss_Build_131_v1_2026-12-10.md`.
+- **Found:** one finished example the list missed: Brindaro's measuring rod (the foreman's rope). It goes in part B (version 132).
+- **For Marc [Proposal]** (build note §7): the job's numbers stay the same after the example (story facts); Mission Control tells most examples; Dorr rounds its temperature, not its day; the baker serves both emergency-power steps.
+
