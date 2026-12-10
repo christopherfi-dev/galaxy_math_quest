@@ -1,6 +1,6 @@
 # Server update: server 0.4.5 (the Desk stays logged in)
 
-DRAFT, for the main thread to check and to put on the steps page with Copy buttons.
+DRAFT, for the main thread to check and to put on the steps page with Copy buttons. The two download links were tried on 10 December: they give exactly the fingerprints below.
 
 For Marc's test folder (/gmq-test/). Server 0.4.5. The game does not change, and the class link does not change.
 
@@ -32,7 +32,7 @@ Four steps, about 5 minutes. Do it between lessons. Type one command at a time, 
 
 2. Download the two new files onto the server.
 
-       ssh $S 'cd /root && curl -L -o new-api.php https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/{{COMMIT}}/engines/gmq-world/server/api/gmq-world-api.php && curl -L -o new-teacher.html https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/{{COMMIT}}/engines/gmq-world/server/teacher.html'
+       ssh $S 'cd /root && curl -L -o new-api.php https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/17fac485db794178b520d2192426756b9ac40118/engines/gmq-world/server/api/gmq-world-api.php && curl -L -o new-teacher.html https://raw.githubusercontent.com/christopherfi-dev/galaxy_math_quest/17fac485db794178b520d2192426756b9ac40118/engines/gmq-world/server/teacher.html'
 
 3. Check their fingerprints.
 
