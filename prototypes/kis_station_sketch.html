@@ -511,7 +511,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 130</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 134</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -6789,7 +6789,14 @@ const VDO = {
   table: { look: () => V().plan ? `The plan table. It is day ${V().day}. The tower holds ${num(V().supply)}. ${V().planDay === V().day ? `Today's plan uses ${num(used())}.` : 'Today has no plan yet.'}` : 'The plan table. A small tower of light floats over it.',
     use: () => { const v = V(); if (!v.met) return 'Talk to the Council first.'; if (!v.count || !vDone('survey')) return 'The table is empty. The Council needs two things first: the energy in the tower, and what each street needs.';
       if (!v.short) { startShort(); return 'Numbers float up over the table.'; } startPlan(); return v.final ? 'The places float over the table. Nomad Hollow is among them now.' : 'All 21 places float over the table.'; }, open: () => VDO.table.use() },
-  council: { look: 'Three councillors. They look tired and kind.', talk: () => { const v = V(); if (!v.met) { v.met = true; give('ckey'); save(); drawStatus(); return 'The Council says: you came! Our city is dark. ' + councilSays(); } if (v.houses && !v.final) { startChoice(); return 'The Council listens.'; } return 'The Council says: ' + councilSays(); }, use: () => VDO.council.talk() },
+  council: { look: () => V().met ? 'Three councillors behind a long desk: one green, one pink, one blue. The pink one, Lumi, smiles at you.' /* DRAFT */ : 'Three councillors behind a long desk: one green, one pink, one blue. They look tired, and kind. The pink one keeps glancing at the door.' /* DRAFT line: story sample builder, 134 */,
+    talk: () => { const v = V(); if (!v.met) { v.met = true; give('ckey'); save(); drawStatus(); vLumiLater();      /* [v134] the first job told as a story: one councillor speaks, in her own voice, and says why (Marc's Energy Council; the name is a [Proposal]) */
+        say('The pink councillor jumps up. "You came! I\'m Lumi. Our whole city has gone dark, and we can\'t agree what to light first."' /* DRAFT line: story sample builder, 134 */);
+        say('"Before we choose, I need two numbers. How much energy is left in our tower? And how much does each street need?"' /* DRAFT line: story sample builder, 134 */);
+        return 'Lumi presses something cool into your hand: a crystal key. "This opens the tower. It\'s in the plaza, just outside."' /* DRAFT line: story sample builder, 134 */; }
+      if (v.houses && !v.final) { startChoice(); return 'The Council listens.'; }
+      if (!v.count || !vDone('survey')) { vLumiLater(); return !v.count ? 'Lumi: "Did you find the tower? It\'s in the plaza. The crystal key opens it."' /* DRAFT line: story sample builder, 134 */ : 'Lumi: "Now, what does each street need? Every street has a board at its west end."' /* DRAFT line: story sample builder, 134 */; }
+      return 'The Council says: ' + councilSays(); }, use: () => VDO.council.talk() },
   log: { look: () => `The tower log. It is day ${V().day}. The tower holds ${num(V().supply)}.${lastDay() ? ' ' + planetState() : ''}`, use: () => { const v = V(); if (v.planDay !== v.day) return `It is day ${v.day}. The tower holds ${num(v.supply)}. Make today's plan at the table first. The log reports in the morning.`; startLog(); return 'Night passes. You read the morning report.'; }, open: () => VDO.log.use() },
   cable: { look: () => has('stone') ? 'A thick cable. It hums. A thin wire is clipped to it and runs east.' : 'You feel a thick cable. It hums, and it runs east into the dark. With one hand on it, you can follow it.', take: 'It is bolted to the wall.', push: 'It hums a little louder.' },
   tinydoor: { look: 'The tiny door, from the inside. It leads up to the meadow.' },
@@ -6818,6 +6825,7 @@ function vCross() { PL.to = PL.x < .5 ? .84 : .16; return 'You hop across the st
 const PV = { look: VERBS.look, take: ['take', 'get', 'grab', 'pick', 'lift'], eat: ['eat', 'bite', 'taste'], open: VERBS.open, push: VERBS.push, use: ['use', 'put', 'give', 'feed', 'press', 'turn', 'ride', 'play', 'start', 'fix', 'read', 'count'],
   go: ['go', 'walk', 'run', 'enter', 'cross', 'climb', 'crawl', 'hop'], talk: VERBS.talk, dig: ['dig'], fly: ['fly', 'launch', 'blast'], bag: VERBS.bag, help: ['help'], hint: VERBS.hint, silly: ['jump', 'dance', 'spin', 'sing', 'wave', 'sleep', 'sit'], leave: ['leave', 'exit', 'out'] };
 function actPlanet(text, out) {
+  if (widget && widget.kind === 'vtalk') { vLumiLater.n = (vLumiLater.n || 0) + 1; closeToy(); }      /* [v134] Lumi's choices go when the child does anything else */
   if (widget) return out('Finish this first. Or tap Leave.');
   const v0 = V(), sc = v0.sc, tk = text.split(/\s+/).filter(t => !['the', 'a', 'an', 'my', 'at', 'to', 'by', 'in', 'into', 'under', 'of', 'around', 'up', 'please'].includes(t));
   let v = Object.keys(PV).find(k => PV[k].includes(tk[0])); if (tk[0] === 'read' || tk[0] === 'count') v = /board|log|house|list/.test(text) ? 'use' : 'look';
@@ -6854,6 +6862,7 @@ function vWalkOut(d) { strayed(); const sc = V().sc, to = VSC[sc][d]; if (!to) r
   PL.to = d === 'e' ? 1.02 : -.02; PL.then = () => { vGo(to, d === 'e' ? (to === 'hall' ? .1 : .05) : (sc === 'hall' ? .8 : .95)); const nw = !V().been.includes(to) && !(to !== 'hall' && VSC[to].k && V().plan); if (!V().been.includes(to)) { V().been.push(to); save(); } say(`You reach ${VSC[to].at}.${nw && VSEE[to] ? ' ' + VSEE[to] : ''}`); }; return feel || `You walk ${d === 'e' ? 'east' : 'west'}.`; }
 function tapPlanet(e) { if (!widget && nearLineTap(e)) return;      /* [124.18] a classmate */
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = V().sc;
+  if (widget && widget.kind === 'vtalk') { vLumiLater.n = (vLumiLater.n || 0) + 1; closeToy(); }
   if (widget) return say('Finish this first. Or tap Leave.');
   if (x > .93 && VSC[sc].e) return say(vWalkOut('e')); if (x < .07 && VSC[sc].w) return say(vWalkOut('w'));
   const near = vThings().filter(t => t.x != null && Math.abs(t.x - x) < (t.spot ? .045 : .06) && y > .2).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0], id = near || (y < .14 && !VSC[sc].inside ? { words: ['sky'] } : null);
@@ -6881,6 +6890,22 @@ function nextStone() { const w = widget; let lo; do { lo = 100 * (1 + rnd(8)); }
 const crate = (x, icon, n, lab) => `<rect x="${x}" y="8" width="78" height="62" rx="8" fill="${PK.deep}" stroke="${PK.line}" stroke-width="1.5"/>${icon(x + 39, 30)}` + TX(x + 39, 62, n, { s: 16 }) + TX(x + 39, 84, lab, { s: 10.5, f: PK.dim });
 const icBig = (x, y) => `<polygon points="${x},${y - 16} ${x + 11},${y - 6} ${x + 11},${y + 8} ${x},${y + 16} ${x - 11},${y + 8} ${x - 11},${y - 6}" fill="${PK.violet}" stroke="${PK.white}" stroke-width="1.5"/>`, icRod = (x, y) => `<rect x="${x - 3}" y="${y - 15}" width="6" height="30" rx="2" fill="${PK.green}" stroke="${PK.white}" stroke-width="1.2"/>`, icSpk = (x, y) => iconAt('star', x, y, 9, PK.amber);
 const store = (b, r, s) => SV(280, 90, crate(8, icBig, b, 'big crystals · 100 each') + crate(101, icRod, r, 'rods · 10 each') + crate(194, icSpk, s, 'sparks · 1 each'), `${b} big crystals, ${r} rods and ${s} sparks`);
+/* [v134] TALKING WITH LUMI (Marc, 8 December: "multiple-choice options to talk to people"). After her words, 2 to 4 things to say and "Goodbye."; an asked one comes
+   after the new ones; a tap on the picture or a typed word puts the choices away. No choice gives an answer away. Every line is a DRAFT for the main thread. */
+const VLUMI = {
+  why: ['Why is the city dark?', 'Lumi: "We used more energy than we made, day after day. Now the tower is low, and we must share what\'s left."'],
+  tower: ['What is in the tower?', 'Lumi: "Our energy: sparks, rods and big crystals. Nobody has counted it since the lights went out."'],
+  boards: ['Where are the boards?', 'Lumi: "At the west end of each street: Home Street, Market Street and Factory Row. Each board lists every place on its street, and what it needs."'],
+  need: ['Why do you need the numbers?', 'Lumi: "So we can plan fairly. If we guess, some homes stay cold and dark."'] };
+function vLumiChoices() { const v = V(), C = ['why']; C.push(!v.count ? 'tower' : 'boards'); C.push('need'); const a = v.lumiAsked || {}; return C.filter(k => !a[k]).concat(C.filter(k => a[k])); }
+function vLumiLater() { const my = vLumiLater.n = (vLumiLater.n || 0) + 1, go = () => { if (vLumiLater.n !== my || S.mode !== 'planet' || V().sc !== 'hall' || (widget && widget.kind !== 'vtalk')) return; if (READ.open) return setTimeout(go, 250); vLumiMenu(); }; setTimeout(go, 60); }
+function vLumiMenu() { const B = vLumiChoices().map(k => [VLUMI[k][0], () => { const v = V(); v.lumiAsked = v.lumiAsked || {}; v.lumiAsked[k] = 1; save(); say(VLUMI[k][1], VLUMI[k][0]); vLumiLater(); }]).concat([['Goodbye.', () => say('Lumi: "Come back soon. We\'ll keep the table ready."' /* DRAFT */, 'Goodbye.')]]);
+  widget = { kind: 'vtalk' }; toy(`<div class="row">${B.map((b, i) => `<button class="btn quiet" type="button" data-vt="${i}">${esc(b[0])}</button>`).join('')}</div>`);
+  $('toy').querySelectorAll('[data-vt]').forEach(e => e.onclick = () => { const f = B[+e.dataset.vt]; closeToy(); if (f) f[1](); }); }
+/* [v134] what the child's count did, in the store (DRAFT lines: story sample builder, 134) */
+function vCountSaw(step, a) { if (step === 0) { const r = a[0]; return r * 10 < 150 ? `You fill ${r} rod${r === 1 ? '' : 's'}. Sparks are still loose on the floor of the store.` : `${r} rods would need ${r * 10} sparks. The store has only 150.`; }
+  if (step === 1) { const c = a[0], l = a[1]; if (c * 10 > 85) return `${c} big crystals would need ${c * 10} rods. There are only 85.`; if (85 - c * 10 >= 10) return `You make ${c} big crystal${c === 1 ? '' : 's'}. There are enough rods left over for another one.`; return `${c} big crystals is right. Count the rods left over again.`; }
+  return `The tower's little meter flickers: "${num(a[0])}? I hold ${a[0] > 1650 ? 'less' : 'more'} than that."`; }
 function startCount() { widget = { kind: 'count', step: -1, tries: 0, miss: 0, bundled: false }; countStep(); }
 function countStep() { const w = widget, head = `<p class="mw"><b>Maths word: place value.</b> 10 ones make 1 ten. 10 tens make 1 hundred.</p><h3>The energy store</h3>`, btns = (t) => `<div class="field">${t}<button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`, box = (id, lab) => `<label class="code"><span class="note">${lab}</span><input id="${id}" inputmode="numeric" autocomplete="off"></label>`;
   if (w.step === -1) { let s = ''; if (!w.bundled) for (let i = 0; i < 12; i++) s += iconAt('star', 30 + (i % 6) * 40, 26 + Math.floor(i / 6) * 34, 11, PK.amber); else s = `<rect x="64" y="20" width="11" height="46" rx="3" fill="${PK.green}" stroke="${PK.white}" stroke-width="1.5"/>` + iconAt('star', 150, 42, 11, PK.amber) + iconAt('star', 190, 42, 11, PK.amber);
@@ -6888,20 +6913,20 @@ function countStep() { const w = widget, head = `<p class="mw"><b>Maths word: pl
     $('leave').onclick = leave; $('try').onclick = () => { beep(620, .08); if (w.bundled) w.step = 0; else w.bundled = true; countStep(); }; return; }
   const Q = [[store(8, 70, 150), 'The store holds 150 sparks. 10 sparks make 1 rod. How many rods do 150 sparks make?', box('c0', 'rods'), ['15'], 'Count in tens up to 150: 10, 20, 30... How many tens?'],
     [store(8, 85, 0), 'Now there are 70 + 15 = 85 rods. 10 rods make 1 big crystal. How many big crystals do 85 rods make? How many rods are left over?', box('c0', 'big crystals') + box('c1', 'rods left'), ['8', '5'], '85 is 8 tens and 5 ones. So 85 rods is 8 lots of ten rods, with 5 rods left.'],
-    [store(16, 5, 0), 'Now there are 8 + 8 = 16 big crystals, and 5 rods. A big crystal is 100. A rod is 10. How much energy is in the tower?', box('c0', 'energy'), ['1650'], '16 hundreds is 1,600. 5 tens is 50. Add them.']][w.step];
+    [store(16, 5, 0), 'Now there are 8 + 8 = 16 big crystals, and 5 rods. A big crystal is 100. A rod is 10. How much energy is in the tower?', box('c0', 'energy'), ['1650'], '16 hundreds is 1,600. 5 tens is 50. How much is that, all together?']][w.step];
   toy(`<p class="eyebrow">Count the tower's energy · step ${w.step + 1} of 3</p>${head}<div class="art">${Q[0]}</div><p class="q">${Q[1]}</p><div class="field codes">${Q[2]}</div>${btns('<button class="btn" type="button" id="try">Check</button>')}`);
   const ins = [...document.querySelectorAll('#toy .code input')]; ins.forEach(i => { i.oninput = () => i.value = i.value.replace(/[^0-9]/g, '').slice(0, 4); i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; }); ins[0].focus({ preventScroll: true });
   $('leave').onclick = leave; $('try').onclick = () => { const m = $('msg'); if (ins.some(i => i.value === '')) { m.className = 'msg bad'; m.textContent = 'Type your answer first.'; return; } w.tries++;
-    if (ins.some((i, k) => i.value !== Q[3][k])) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = 'Not yet. ' + Q[4]; return; } beep(880, .1); w.step++; if (w.step < 3) return countStep();
-    S.log.push({ what: 'Count the energy', skill: 'Place value: regroup', result: w.miss ? `${w.miss} to fix` : 'No mistakes ✓' }); vWin('count', 'The tower holds 1,650 energy. You write it down. Now: what does the city need? You earn a card.'); }; }
+    if (ins.some((i, k) => i.value !== Q[3][k])) { w.miss++; w.stepMiss = (w.stepMiss || 0) + 1; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = w.stepMiss < 2 ? vCountSaw(w.step, ins.map(i => +i.value)) : 'Lumi: "Let\'s look together. ' + Q[4] + '"'; return; } beep(880, .1); w.step++; w.stepMiss = 0; if (w.step < 3) return countStep();      /* [v134] help after a miss (DRAFT lines) */
+    S.log.push({ what: 'Count the energy', skill: 'Place value: regroup', result: w.miss ? `${w.miss} to fix` : 'No mistakes ✓' }); vWin('count', 'You write it down: 1,650. Across the plaza, Lumi waves from the hall door. "1,650? Then that\'s all we have. Now, what do the streets need?"' /* DRAFT line: story sample builder, 134 */); }; }
 function startSurvey(k) { const c = CITY[k], w = widget = { kind: 'survey', k, tries: 0, miss: 0 };
   toy(`<p class="eyebrow">What does the city need? · ${c.street}</p><p class="mw"><b>Maths word: total.</b> The total is what you get when you add everything up.</p><h3>${c.street}</h3><p class="chips">${c.places.map(p => `<span class="chip">${SPOT_ICON[p[0]]} ${p[0]} <b>${p[1]}</b></span>`).join('')}</p>
     <p class="q">How much energy does ${c.street} need in all?</p><div class="field"><label for="ans" class="note">Total</label><input id="ans" inputmode="numeric" autocomplete="off"><button class="btn" type="button" id="try">Check</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
   const a = $('ans'); a.oninput = () => a.value = a.value.replace(/[^0-9]/g, '').slice(0, 4); a.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; a.focus({ preventScroll: true }); $('leave').onclick = leave;
-  $('try').onclick = () => { const m = $('msg'); if (a.value === '') { m.className = 'msg bad'; m.textContent = 'Add the numbers. Type the total.'; return; } w.tries++;
-    if (+a.value !== c.total) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = w.miss < 2 ? 'Not yet. Add the hundreds first. Then add the tens.' : `Not yet. The hundreds make ${c.places.reduce((s, p) => s + Math.floor(p[1] / 100) * 100, 0)}. Now add the rest: ${c.places.map(p => p[1] % 100).filter(Boolean).join(' + ')}.`; return; }
+  $('try').onclick = () => { const m = $('msg'); if (a.value === '') { m.className = 'msg bad'; m.textContent = 'Type your number first.' /* DRAFT */; return; } w.tries++;
+    if (+a.value !== c.total) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = w.miss < 2 ? `The board's last line blinks: "${num(+a.value)}? This street needs ${+a.value < c.total ? 'more' : 'less'} than that."` /* DRAFT */ : w.miss < 3 ? 'Lumi: "Start with the hundreds on the board. Then the tens."' /* DRAFT */ : `Lumi: "The hundreds make ${c.places.reduce((s, p) => s + Math.floor(p[1] / 100) * 100, 0)}. Now the rest: ${c.places.map(p => p[1] % 100).filter(Boolean).join(' + ')}."`; return; }
     closeToy(); V().need[k] = true; S.log.push({ what: `${c.street} needs`, skill: 'Add many numbers', result: w.miss ? `${w.miss} to fix` : 'No mistakes ✓' }); save(); drawStatus(); chime();
-    if (vDone('survey')) { card(); say(`${c.street} needs ${c.total}. That is all three streets. Take the numbers to the Council Hall. You earn a card.`); } else say(`${c.street} needs ${c.total}. You write it down. ${'RCI'.split('').filter(x => !V().need[x]).length} more to read.`); }; }
+    if (vDone('survey')) { card(); say(`${c.street} needs ${c.total}. You write it down. That's every street! Lumi will want these numbers, back at the Council Hall.` /* DRAFT */); } else { const left = 'RCI'.split('').filter(x => !V().need[x]).length; say(`${c.street} needs ${c.total}. You write it down. ${left === 1 ? 'One more street' : left + ' more streets'} to go.` /* DRAFT */); } }; }
 function startShort() { widget = { kind: 'short', step: 0, tries: 0, miss: 0 }; shortStep(); }
 function shortStep() { const w = widget, box = (id, lab) => `<label class="code"><span class="note">${lab}</span><input id="${id}" inputmode="numeric" autocomplete="off"></label>`;
   const Q = [['<div class="art3">' + lineSvg(700, 750, 800) + lineSvg(800, 880, 900) + lineSvg(500, 590, 600) + '</div>', 'A quick answer first. Round each street to the nearest hundred.', box('c0', 'Home 750') + box('c1', 'Market 880') + box('c2', 'Factory 590'), ['800', '900', '600'], '750 is halfway. Halfway goes up. 880 is close to 900. 590 is close to 600.'],
@@ -9383,9 +9408,13 @@ const TCALL = {
   which: ['Which room is it?', 'Mission Control: "You tell me, Cadet! Look at each room on your chart, and at its sign."'],
   way: ['Which way do I turn the dial?', 'Mission Control: "Back towards safe. If the room\'s too hot, cooler. If it\'s too cold, warmer."'],
   now: ['What now?', 'Mission Control: "The big lever, in the Power Room. Give it a good pull."'],
-  after: ['What should I do?', null] };
+  after: ['What should I do?', null],
+  push: ['What is the big push for?', 'Mission Control: "To start the Stardust\'s engines. Once they turn, she makes her own power."' /* DRAFT */],
+  dials: ['Why do only two dials turn?', 'Mission Control: "The others jammed while the station was dark. Two still work. Choose them well."' /* DRAFT */],
+  redline: ['What is the red line?', 'Mission Control: "The least power a room can have and still keep its air fresh and warm. Never go under it."' /* DRAFT */],
+  dish: ['What does the dish hear?', 'Mission Control: "Signals from the stars, in four colours. Count them all as they come, then send us the report."' /* DRAFT */] };
 function tCallChoices() { const t = TS(), J = TJ(), C = [];
-  if (t.power) C.push('after');
+  if (t.power) { if (J.asked56 && !J.done.j5) C.push('push', 'dials', 'redline'); else if (tjAsked6() && !J.done.j6) C.push('dish'); C.push('after'); }      /* [v134] J5's and J6's own choices, then the hint text */
   else if (!J.asked4) { C.push('what'); if (!J.done.j2) C.push('do1'); else if (!J.done.j3) C.push('do2'); }
   else if (!tjJ4Asked()) { if (!J.seen.board0) C.push('where', 'why'); else C.push('needle', 'red'); if (J.leverTry) C.push('lever'); if (J.seen.board0) C.push('fine'); }      /* report choices only for what the child has seen */
   else if (!(J.j4 && J.j4.chartOk)) C.push('look', 'sign', 'nums');
@@ -10661,8 +10690,15 @@ function tjPlanFind() { const t = TS(); if (t.found.plan) return; tFind('plan');
     is being used', never which room".] [Proposal: the main thread's plan of 30 November: two dials, a safe line at 30; four colours, 1 dot = 2.]
    ===================================================================== */
 const tjNums2 = () => tNums2(TS().seed);
-function tjAsk56() { const J = TJ(); if (J.asked56 || !TS().power) return; J.asked56 = true; save();
-  tSay('Mission Control: "Two more jobs, now the power is back. In the Power Room, the power board: the Stardust\'s launch needs power to spare. And in the Listening Room, the dish is awake again: count what it hears, and send us a report."'); }
+/* [v134] J5 told as a story (the story sample's way): Mission Control asks for the power board on its own, with its reason; the dish (J6) is asked
+   on its own, later: when J5 is done, or when the child finds the dish awake. J.asked56 still means "J5 asked"; J.asked6 is new. A save from before 134
+   that was asked both at once (asked56, no story5) counts J6 as asked too. Every line here is a DRAFT for the main thread. */
+function tjAsk56() { const J = TJ(); if (J.asked56 || !TS().power) return; J.asked56 = true; J.story5 = 1; save();
+  say('Mission Control: "Now for the big one, Cadet. The Stardust\'s engines need one huge push of power to start. The station has to spare it, all at once."' /* DRAFT line: story sample builder, 134 */);
+  tSay('"The power board in the Power Room can do it. Go and see. Call me if you get stuck."' /* DRAFT line: story sample builder, 134 */); }
+const tjAsked6 = () => { const J = TJ(); return !!J.asked6 || (!!J.asked56 && !J.story5); };
+function tjAsk6() { const J = TJ(); if (tjAsked6() || !TS().power) return; J.asked6 = 1; save();
+  tSay('Mission Control: "Cadet, listen! The big dish in the Listening Room is awake. It\'s catching signals from the stars again. Count what it hears and send us a report, and we\'ll know the station can talk to us. Will you?"' /* DRAFT line: story sample builder, 134 */); }
 const TJ5ROOMS = ['Control', 'Living', 'Greenhouse', 'Engine', 'Listening'];
 function tjJ5Start() { const J = TJ(), t = TS();
   if (!t.power) return tSay('The power board. Its screen says: "Too much power is being used."');
@@ -10670,34 +10706,35 @@ function tjJ5Start() { const J = TJ(), t = TS();
   if (J.done.j5) return tSay('Done! ' + `The power board. Two rooms are turned down. The launch has its power to spare.` + ' ' + tOpenText());
   if (!J.j5) J.j5 = { bars: tjNums2().power.slice(), step: 'set', tries: 0 }; save(); tjJ5(); }
 function tjJ5() { const J = TJ(), s = J.j5, v = tjNums2(), orig = v.power, W = 560, H = 392, y0 = H - 50, y1 = 30, sc = x => y0 - (y0 - y1) * x / 100, bw = (W - 80) / 5;
-  let extra = `<line x1="60" y1="${sc(TJ5SAFE)}" x2="${W - 10}" y2="${sc(TJ5SAFE)}" stroke="#ff8a7a" stroke-width="3" stroke-dasharray="10 7"/><line x1="64" y1="${H - 8}" x2="104" y2="${H - 8}" stroke="#ff8a7a" stroke-width="3" stroke-dasharray="10 7"/><text x="112" y="${H - 2}" font-size="18" fill="#ff8a7a">= the lowest safe level: ${TJ5SAFE}</text>`;      /* the key sits under the chart, never over a bar (main thread's review) */
+  let extra = `<line x1="60" y1="${sc(TJ5SAFE)}" x2="${W - 10}" y2="${sc(TJ5SAFE)}" stroke="#ff8a7a" stroke-width="3" stroke-dasharray="10 7"/><line x1="64" y1="${H - 8}" x2="104" y2="${H - 8}" stroke="#ff8a7a" stroke-width="3" stroke-dasharray="10 7"/><text x="112" y="${H - 2}" font-size="18" fill="#ff8a7a">= the red line: ${TJ5SAFE}, the least a room can have</text>`;      /* the key sits under the chart, never over a bar (main thread's review) */
   orig.forEach((o, i) => { if (s.bars[i] < o) extra += `<rect x="${60 + i * bw + bw * .18}" y="${sc(o)}" width="${bw * .64}" height="${sc(s.bars[i]) - sc(o)}" fill="none" stroke="#bfe6ff" stroke-width="2" stroke-dasharray="6 5"/>`; });
   const svg = tjBars(TJ5ROOMS, s.bars, 10, 100, { W, H, ink: '#bfe6ff', col: '#f0b13a', tap: s.step === 'set' ? 'p' : null, lab: 10, title: 'Power each room uses (units)', lf: 17 }).replace('</svg>', `<g pointer-events="none">${extra}</g></svg>`);      /* the safe line and the old heights never catch a tap: a child aims right at the line */
   const head = `<p class="eyebrow">Tally Station · the power board</p>`;
   if (s.step === 'ask') {
-    tjOpen(`<div class="tjtwo tjone tjscreen"><div class="tjsheet tjwide">${svg}</div></div>`, `${head}<p class="q">Mission Control: "The board holds! How many units of power did you free up? I need the number for the launch log."</p><div class="field"><input id="tjn" type="text" inputmode="numeric" maxlength="3" aria-label="Units freed"><button class="btn" type="button" id="tjok">Tell Mission Control</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j5');
+    tjOpen(`<div class="tjtwo tjone tjscreen"><div class="tjsheet tjwide">${svg}</div></div>`, `${head}<p class="q">The board hums, and holds. Mission Control: "Yes! Now the Stardust's computer wants one number before she starts: how many units did you set free?"</p> /* DRAFT line: story sample builder, 134 */<div class="field"><input id="tjn" type="text" inputmode="numeric" maxlength="3" aria-label="Units freed"><button class="btn" type="button" id="tjok">Tell Mission Control</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j5');
     try { padShow && padShow($('tjn')); } catch (e) {}
     tjOn('tjleave', () => tjClose('You step back from the power board. It holds.'));
     tjOn('tjok', () => { const a = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10); if (isNaN(a)) return; const freed = orig.reduce((t, o, i) => t + o - s.bars[i], 0);
-      if (a === freed) return tjJ5Win(freed); s.tries++; save(); $('tjmsg').textContent = `Not quite. Together, the two rooms came down by ${freed > a ? 'more' : 'less'} than ${a}. For each room you turned down, find how much it came down: its old number take away its new one. Then add the two.`;      /* [v128] the first miss says what the answer did */ { const dn = orig.map((o, i) => i).filter(i => s.bars[i] < orig[i]); $('tjmsg').textContent += tjHelp(s, 'ask', 'The dashed boxes on the chart show how far each bar came down. Read the top and the bottom of each box.', dn.length ? `${TJ5ROOMS[dn[0]]}: it was ${orig[dn[0]]}, and now it is ${s.bars[dn[0]]}. How much is that? Then do the same for ${dn[1] != null ? TJ5ROOMS[dn[1]] : 'the other room'}.` : ''); } });
+      if (a === freed) return tjJ5Win(freed); s.tries++; save(); $('tjmsg').textContent = `The Stardust's computer beeps twice: "${a} units? My meters show ${freed > a ? 'more' : 'less'} than that."`;      /* [v128] the first miss says what the answer did; [v134] in the world, naming no operation (DRAFT line: story sample builder, 134) */ { const dn = orig.map((o, i) => i).filter(i => s.bars[i] < orig[i]); $('tjmsg').textContent += tjHelp(s, 'ask', 'Mission Control: "Look at the dashed boxes. Each one shows how far a room came down. Read the top and the bottom of each."', dn.length ? `Mission Control: "The ${TJ5ROOMS[dn[0]]} was at ${orig[dn[0]]}, and now it's at ${s.bars[dn[0]]}. How far did it come down? Now the ${dn[1] != null ? TJ5ROOMS[dn[1]] : 'other room'}. And both together?"` : ''); } });
     return; }
   tjOpen(`<div class="tjtwo tjone tjscreen"><div class="tjsheet tjwide">${svg}</div></div>`,
-    `${head}<p class="q">Mission Control: "The Stardust's launch needs ${v.need} units of power to spare. Two dials on the board are free. Which two rooms use the most? Turn them down. No room can go under the safe line."</p><p class="tjsmall">Tap a bar where you want it to end.</p><div class="row">${tjBtn('tjdone', 'The board is set')}${tjBtn('tjreset', 'Start again', 1)}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j5');
+    `${head}<p class="q">Mission Control: "The Stardust needs ${v.need} units to spare. Only two dials on the board still turn. Which two rooms can give the most? Keep every room above the red line, or its air stops."</p> /* DRAFT line: story sample builder, 134 */<p class="tjsmall">Tap a bar where you want it to end.</p><div class="row">${tjBtn('tjdone', 'The board is set')}${tjBtn('tjreset', 'Start again', 1)}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j5');
   const g = $('tjob').querySelector('svg'); g.querySelectorAll('[data-t]').forEach(e => e.onclick = ev => { ev.stopPropagation(); const pt = g.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
     const y = pt.matrixTransform(g.getScreenCTM().inverse()).y, i = +e.dataset.t.slice(1); let val = Math.round((y0 - y) / ((y0 - y1) / 100) / 10) * 10; const m = $('tjmsg');
     if (val >= orig[i]) { s.bars[i] = orig[i]; save(); beep(520, .03); tjJ5(); return; }
-    if (val < TJ5SAFE) { s.bars[i] = TJ5SAFE; save(); beep(300, .08); tjJ5(); $('tjmsg').textContent = `No room can go under ${TJ5SAFE}. That room is at the safe line.`; return; }
-    if (s.bars.filter((b, k) => k !== i && b < orig[k]).length >= 2) { m.textContent = 'Only two dials are free. Put a room back first: tap above its bar, or Start again.'; beep(300, .08); return; }
+    if (val < TJ5SAFE) { s.bars[i] = TJ5SAFE; save(); beep(300, .08); tjJ5(); $('tjmsg').textContent = `The dial stops at the red line, ${TJ5SAFE}. Any lower, and that room's air would stop.` /* DRAFT line: story sample builder, 134 */; return; }
+    if (s.bars.filter((b, k) => k !== i && b < orig[k]).length >= 2) { m.textContent = 'Only two dials still turn. Put one room back first: touch above its bar, or Start again.' /* DRAFT line: story sample builder, 134 */; beep(300, .08); return; }
     s.bars[i] = val; save(); beep(520, .03); tjJ5(); });
   tjOn('tjreset', () => { s.bars = orig.slice(); save(); tjJ5(); });
   tjOn('tjleave', () => tjClose('You step back from the power board. Your dials stay where you set them.'));
   tjOn('tjdone', () => { const m = $('tjmsg'), freed = orig.reduce((t, o, i) => t + o - s.bars[i], 0);
     if (!freed) { m.textContent = 'Turn two rooms down first: tap a bar lower.'; return; }
     if (freed < v.need) { s.tries++; save(); beep(160, .25, 'square'); const L = $('tjob'); L.classList.remove('tjtrip'); void L.offsetWidth; L.classList.add('tjtrip');
-      m.textContent = `The board hums... then trips. Its screen says: "Too much power is being used." The launch needs ${v.need} units to spare.` + tjHelp(s, 'trip', 'Turn down the two rooms that use the most. Take each one as far down as it can safely go.', `Find the two tallest bars. Take each one right down to the safe line, ${TJ5SAFE}. Is that ${v.need} units or more altogether?`); return; }
+      m.textContent = `The board hums... then trips. Its screen says: "Too much power is being used." The launch needs ${v.need} units to spare.` + tjHelp(s, 'trip', 'Mission Control: "Which rooms have the tallest bars? How far down can each one safely go?"', `Mission Control: "Try the two tallest bars. Take each one right down to the red line, ${TJ5SAFE}. Is that ${v.need} units or more?"`) /* DRAFT lines: story sample builder, 134 */; return; }
     s.step = 'ask'; save(); chime(); tjJ5(); }); }
 function tjJ5Win(freed) { const J = TJ(), v = tjNums2(); J.done.j5 = true; S.log.push({ what: 'Tally Station: the power board', skill: 'How many more, from a bar graph with a scale, in two steps (AERO 3.MD.3)', result: `${freed} units freed, the launch needed ${v.need}, in ${(J.j5.tries || 0) + 1} tries` }); save(); chime(); tjClose();
-  tSay(`Mission Control: "${freed} units to spare. That's enough for the launch. The Stardust will have the power it needs."`); }
+  say('From the Hangar comes a cough... then a deep, steady roar. The Stardust\'s engines are awake.' /* DRAFT line: story sample builder, 134 */);
+  tSay(`Mission Control: "${freed} units! That's the push she needed. Well done, Cadet."` /* DRAFT line: story sample builder, 134 */); setTimeout(tjAsk6, 1800); }
 
 /* ---- J6, the star count: the dish beeps; a lamp lights for each signal; the child tallies live, then makes a picture graph (1 dot = 2) */
 const TJ6C = [['Red', '#e0453a', 392, 'circle'], ['Blue', '#3f7fd0', 523, 'square'], ['Green', '#3aa35a', 659, 'triangle'], ['Yellow', '#e8c33a', 784, 'star']];      /* a shape and a place for each colour, not only a colour: about 1 in 12 boys can't tell red from green (main thread, 30 November) */
@@ -10710,7 +10747,7 @@ let TJ6T = null;
 function tj6Stop() { if (TJ6T) { clearInterval(TJ6T); TJ6T = null; } }
 function tjJ6Start() { const J = TJ(), t = TS();
   if (!t.power) return tSay('The big dish is dark. With no power, it hears nothing.');
-  if (!J.asked56) tjAsk56();
+  if (!tjAsked6()) tjAsk6();
   if (J.done.j6) return tSay('Done! ' + 'The dish listens. Your report went out: Tally Station is back on the air.' + ' ' + tOpenText());
   if (!J.j6) J.j6 = { pos: 0, tally: [0, 0, 0, 0], dots: [0, 0, 0, 0], step: 'tally', tries: 0, slow: false }; save(); tjJ6(); }
 function tj6Lamps(lit) { return TJ6C.map((c, i) => `<g transform="translate(${110 + (i % 2) * 200} ${100 + Math.floor(i / 2) * 190})"><circle r="66" fill="${i === lit ? '#fff7d6' : '#13293a'}" stroke="${c[1]}" stroke-width="7"/>${i === lit ? `<circle r="82" fill="none" stroke="${c[1]}" stroke-opacity=".6" stroke-width="8"/>` : ''}${tj6Shape(i, 0, 0, 38, i === lit ? c[1] : 'none', c[1])}<text y="${i === lit ? 114 : 102}" font-size="24" text-anchor="middle" fill="#bfe6ff">${c[0]} ${c[3]}</text></g>`).join(''); }
@@ -10960,7 +10997,7 @@ function tOpenJobs() { const t = TS(), J = TJ(), rec = J.rec || {}, o = [], add 
     if (!s4.chartOk) { const left = TJROOMS.map((r, i) => i).filter(i => rec[i] == null); left.forEach(i => add('j4', 'the warmth chart: a thermometer to read', TJROOMS[i][1], 'thermo')); if (!left.length) add('j4', 'the warmth chart: make it on the wall', 'control', 'wallChart'); }
     else if (!s4.fixed) add('j4', 'the stuck heater: your chart on the wall shows which room', 'control', 'wallChart');
     else add('j4', 'the big lever', 'power', 'lever'); }
-  if (t.power) { if (J.asked56 && !J.done.j5) add('j5', 'the power board', 'power', 'board'); if (J.asked56 && !J.done.j6) add('j6', 'the star count, at the dish', 'listening', 'dish');
+  if (t.power) { if (J.asked56 && !J.done.j5) add('j5', 'the power board', 'power', 'board'); if (tjAsked6() && !J.done.j6) add('j6', 'the star count, at the dish', 'listening', 'dish');
     if (t.chief !== 'free') { if (t.chief === 'stuck' && !tHas('firstaid')) add('chief', 'the first-aid kit, for whoever is calling from the Observatory', 'sickbay', 'cupboard'); else add('chief', 'Chief Nok', 'observatory', 'chief'); }
     else if (!J.askedC) add('chief', 'Chief Nok: she has a job for you', 'food', 'chief'); }
   if (J.askedC && !J.done.j7) add('j7', 'the sealed stores, to sort', 'food', 'stores');
@@ -11008,7 +11045,7 @@ function tMissionRows() { const J = TJ(), rec = J.rec || {}, read = TJROOMS.filt
   return [['j2', 'The visitors\' book: the first month with no visits. <i>The book on its stand, in the Docking Bay.</i>', J.askedJ2 || true],
     ['j3', 'The shuttle\'s log: when did the pull begin? <i>The big screen in the Hangar.</i>', true],
     ['j4', !J.done.j4 && J.asked4 && !tjJ4Asked() ? 'The power. <i>Mission Control asked: go to the Power Room, and call back with what you see.</i>' /* checked by the main thread, 8 December */ : `The warmth chart, the stuck heater, and the power. <i>Read the 5 thermometers (Control Room, Living Quarters, Greenhouse, Food Storage, Engine Room), then make the chart on the Control Room wall.</i>${!J.done.j4 && J.asked4 ? `<br><span class="note">Thermometers read: ${read} of 5.${left.length ? ' Still to read: ' + left.join(', ') + '.' : ''}</span>` : ''}`, J.asked4],
-    ['j5', 'The power board: power to spare for the launch. <i>The Power Room.</i>', J.asked56], ['j6', 'The star count: the dish\'s report. <i>The Listening Room.</i>', J.asked56],
+    ['j5', 'The power board: power to spare for the launch. <i>The Power Room.</i>', J.asked56], ['j6', 'The star count: the dish\'s report. <i>The Listening Room.</i>', tjAsked6()],
     ['j7', 'The sealed stores: sorted two ways. <i>The heap in Food Storage.</i>', J.askedC], ['j8', 'What the crew ate: which food fell the most. <i>The charts on the Galley wall.</i>', J.askedC],
     ['j14', 'The plants: enough water for every bed. <i>The watering can, in the Greenhouse.</i>', J.asked14],
     ['j9', 'Packing the food: two crates for the trip home. <i>The crates in Food Storage.</i>', J.asked9],

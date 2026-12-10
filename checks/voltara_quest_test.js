@@ -65,7 +65,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     await say('go east'); expect(await at(), /plaza/, 'reach the plaza'); await shot('4_plaza');
     expect(await say('read notice'), /SOS/, 'the notice'); expect(await say('open tower'), /locked/, 'the tower is locked first');
     await say('enter hall'); expect(await at(), /hall/, 'enter the hall'); expect(await say('use table'), /Talk to the Council first/, 'the table before the Council');
-    expect(await say('talk council'), /crystal key/, 'meet the Council'); expect(await say('use table'), /needs two things/, 'the table before the numbers'); await shot('5_hall');
+    expect(await say('talk council'), /crystal key/, 'meet the Council'); await p.waitForTimeout(300); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await p.waitForTimeout(400); if (!(await p.evaluate(() => !!widget && widget.kind === 'vtalk'))) bad.push(name + ': [v134] Lumi offers things to say after meeting'); await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-vt]')].find(e => e.textContent === 'Goodbye.'); if (b) b.click(); });      /* [v134] Lumi's choices, then Goodbye, as a child would */ expect(await say('use table'), /needs two things/, 'the table before the numbers'); await shot('5_hall');
     await say('leave'); expect(await at(), /plaza/, 'leave the hall');
     // ---- count the tower: 150 sparks, 70 rods and 8 big crystals, regrouped
     await say('open tower'); expect(await p.textContent('#toy .eyebrow'), /See it first/, 'bundling is shown first'); await p.click('#try'); await p.click('#try');
