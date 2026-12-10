@@ -34,11 +34,11 @@ const { chromium } = require('playwright'); const path = require('path');
       // the morning both goals are met: the chapter closes
       const cards0 = await p.evaluate(() => S.cards.length);
       const said = await report(1500, 400, 1700);
-      expect(said, /Lumi and the Council come out to the tower\. "Voltara shines![^"]*Other worlds need you, Commander\." Lumi presses a card into your hand\. Your ship waits in the Landing Meadow\. Fly on, or stay and plan another day\./, 'Lumi and the Council close the chapter');
+      expect(said, /Lumi and the Council come out to the tower\. "Voltara shines![^"]*Other worlds need you, Cadet\." Lumi presses a card into your hand\. Your ship waits in the Landing Meadow\. Fly on, or stay and plan another day\./, 'Lumi and the Council close the chapter');
       ok(await p.evaluate(n => V().shone && S.cards.length === n + 1 && /For making Voltara shine\./.test(S.cards[S.cards.length - 1].why), cards0), 'shone, and a card that says why');
       ok(await p.evaluate(() => vDone('shone') && STEPS.length === 10), 'the tenth mission step is done');
       await p.evaluate(() => { V().planDay = V().day - 1; }); expect(await p.evaluate(() => planetHint()), /^Voltara shines\. Your ship waits in the Landing Meadow: fly on when you are ready\./, 'the hint points to the ship');
-      expect(await p.evaluate(() => councilSays()), /We can make our own plans now, Commander\. Thank you\. Other worlds need you\./, 'the Council\'s words change');
+      expect(await p.evaluate(() => councilSays()), /We can make our own plans now, Cadet\. Thank you\. Other worlds need you\./, 'the Council\'s words change');
       // stay and plan another day
       await p.evaluate(() => { closeToy(); startPlan(); }); ok(await p.evaluate(() => widget && widget.kind === 'plan'), 'the plan table still opens'); await p.evaluate(() => closeToy());
       expect(await report(900, 600, 1500), /The city needs a plan for today\. Your ship waits in the Landing Meadow when you are ready\./, 'a later day missing a goal');
