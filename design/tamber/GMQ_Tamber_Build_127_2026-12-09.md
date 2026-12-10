@@ -102,3 +102,7 @@ The conductor paused the work for the week (Marc's tokens). Its messages arrived
   - Tamber's puzzles write nothing to the cadet's log (`S.log`), so the teacher's record does not show them. The package asks for first plan, preview, help used and completion as separate events. This is the main thread's call: it touches the teacher's reports.
   - Classmates do not see each other on Tamber (the server does not know it).
   - There is no journal for Ilvo's memory.
+
+## Where I stopped (10 December, after 135.3)
+
+The conductor paused again (Marc needs the shared usage). Head: `4c5be37` on `claude/tamber-build-2026-12-09`, holding everything to 135.3, all tests passing (section 10). Nothing is half done. Next, when Marc says go: the Numerix multiplying-and-dividing planet (writer, then builder), from the conductor's brief.
