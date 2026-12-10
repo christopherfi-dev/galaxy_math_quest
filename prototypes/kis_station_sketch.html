@@ -11345,7 +11345,7 @@ function tjJ7() { const J = TJ(), s = J.j7, v = tjNums3(), byG = s.step === 'gro
     tjJ7Win(); }); }
 function tjJ7Win() { const J = TJ(); J.done.j7 = true; setTimeout(tFaces, 0); S.log.push({ what: 'Tally Station: sorting the sealed stores', skill: 'Sort the same things two ways (by group, by how long they last)', result: `in ${(J.j7.tries || 0) + 1} tries` }); save(); chime(); tjClose();
   J.asked9 = true; J.asked12 = true; save();
-  tSay('Chief Nok: "Sorted two ways. Now I know what we have, and what must be eaten first. Next, we pack it: two crates for the trip home, one for each part. The packing crates are by the far wall." Then the radio crackles. Mission Control: "And Cadet: the Stardust\'s tanks. The gauges are in the Hangar, the pump is in the Fuel Store. Fill every tank to the top, and not a drop over."'); }
+  tSay(['Chief Nok: "Sorted two ways. Now I know what we have, and what must be eaten first. Next, we pack it: two crates for the trip home, one for each part. The packing crates are by the far wall."', 'Then the radio crackles. Mission Control: "And Cadet: the Stardust\'s tanks. The gauges are in the Hangar, the pump is in the Fuel Store. Fill every tank to the top, and not a drop over."']); }      /* [134.4] in parts, each fits the words box */
 
 /* ---- J8, what the crew ate (Galley). The numbers are the six-room ship's, checked in checks/stardust_quest_check.py. */
 const TDRINKS = { kinds: ['Tea', 'Cocoa', 'Juice'], first: [10, 12, 6], last: [9, 4, 5] };      /* [v122.1] tea 10 then 9: no reading equals cocoa's fall (8), the child's answer in "we do" */
@@ -11780,7 +11780,7 @@ const tjLaunchReady = () => { const J = TJ(); return TMAIN.every(k => J.done[k])
 function tjLaunch() { const J = TJ();
   if (J.done.launch) return tSay('The launch console is quiet. The Stardust has gone, and come back. The space doors stand open to the stars.');
   if (!tjLaunchReady()) { const need = [!J.done.j12 && 'fuel', !J.done.j9 && 'food', !J.done.j13 && 'a course (the radio\'s map)', !(J.done.j4 && J.done.j5 && J.done.j6) && 'power to spare'].filter(Boolean);
-    return tSay(`The launch console. Its screen says: "Not ready. Needed: ${need.length ? need.join(', ') : 'the last checks'}." ${tOpenText()}`); }
+    return tSay([`The launch console. Its screen says: "Not ready. Needed: ${need.length ? need.join(', ') : 'the last checks'}."`, tOpenText()]); }      /* [134.4] in parts */
   tjLaunchStep(0); }
 const TLAUNCH = [
   () => { const owns = (S.cards || []).some(c => c.id === 'U-EC'); return { pic: 'engine', words: owns ? 'Chief Nok: "Before we go, I checked your own ship in the Docking Bay. Your Engine Core is already Level 2. Good: it\'s ready for long trips."' : 'Chief Nok: "Before we go, one thing for your own ship. The station keeps spare engine parts for long trips, and I\'ve fitted them to your ship in the Docking Bay." Your ship\'s Engine Core is now Level 2: HP +4 and AP +5. It stays with your ship in every battle with your own cards.', give: !owns }; },

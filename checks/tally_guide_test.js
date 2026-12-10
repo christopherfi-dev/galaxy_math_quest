@@ -58,7 +58,7 @@ const STAGES = [
     await p.click('#cadpick [data-cad="6"]'); await sleep(200);
     await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1400);
     const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
-    const last = () => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
+    const last = () => p.evaluate(() => [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '));   // [134.4] with any parts waiting behind "Go on"
     const idle = () => p.waitForFunction(() => !GMQRooms.busy, null, { timeout: 15000 }).catch(() => {});
     const place = async r => { await p.evaluate(r => { try { tjClose(); } catch (e) {} TS().room = r; save(); TALLY.api.refresh(); tLight(); }, r); await sleep(250); await idle(); };
     const tap = async id => p.evaluate(id => { const R = GMQRooms.ROOMS[S.tally.room], sp = R.spots.find(s => s.id === id) || R.spots.find(s => tAlias(s.id) === id); if (!sp) return false;

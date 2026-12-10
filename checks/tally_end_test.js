@@ -30,7 +30,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.click('#cadpick [data-cad="6"]'); await sleep(200);
     await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1400);
     const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); for (let n = 0; SAYQ.length && n < 20; n++) { sayNextPart(); while (READ.open) readOk(true); } } catch (e) {} });   // [134.4] and "Go on" through a line in parts, as a child does
-    const last = () => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
+    const last = () => p.evaluate(() => [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '));   // [134.4] with any parts waiting behind "Go on"
     const panel = () => p.evaluate(() => $('tjob') && !$('tjob').hidden ? $('tjob').innerText + ' ' + ($('toy') ? $('toy').innerText : '') : '');
     const shot = async n => { if (OUT) { await sleep(250); await p.screenshot({ path: path.join(OUT, `end_${name}_${n}.png`) }); } };
     const place = r => p.evaluate(r => { try { tjClose(); } catch (e) {} TS().room = r; save(); TALLY.api.refresh(); tLight(); }, r);
