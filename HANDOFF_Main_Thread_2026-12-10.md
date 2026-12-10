@@ -44,6 +44,13 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
+- Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
+- **On "go":**
+  1. Fetch each builder's branch and read its stop note; resend the jobs in §3.00, which still stand.
+  2. Run `checks/conductor_full_run.sh` on the head, then publish the preview.
+  3. Tell Marc the decisions (`INFO_FROM_MARC.md`, the last two entries).
+
 ### 3.00 RESUMED on 10 December, night (Marc: limits reset, "Making decisions that need to be made")
 - The nine decisions the main thread made on his word are in `INFO_FROM_MARC.md` (the last entry). The most significant: maths words B (a word book; the boxes go); Geometrica's world, made culture-first with a mystery; one story editor.
 - **Merged:** 129.3 and 135.1 + 135.2 (866e2cf, label "Sketch version 135"). A full run on 866e2cf is going (`scratchpad/full2`, four lanes).
