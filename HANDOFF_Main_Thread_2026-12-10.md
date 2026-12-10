@@ -44,6 +44,46 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.0000 GO again, 10–11 December (Marc: "Go. Begin all.")
+- **Merged:** 135.3 (9722126) and Geometrica's design (62f1202). A full run on 9722126 is going (`scratchpad/full2`, task b3nwxguyk). Then the preview.
+- **Jobs:**
+  - Help builder: finish 0.4.5.
+  - Story builder: Voltara facts page, then 134.2 (maths words B), then jobs as story; also the story editor.
+  - Chronosia builder: 129.4 (the candle and snail), then its facts page.
+  - Stardust builder: finish 133.
+  - **Tamber builder:** 135.4 (Tamber in S.log), then **Orrindell slice 1** (placeholder backdrops; SVG task close-ups).
+  - **Geometrica writer** (`session_0175gYCUamSeBadW9RcrESVG`): Orrindell's slice-1 prompt book, then Numerix's planet.
+- **Done since:**
+  - **Server 0.4.5 merged** (1349758). Marc's steps: `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md`. The first cadet log-in's cookie stays as it is (decided; rare).
+  - Help builder next: 0.4.5.1 (the zip build strips the gmq-api line; the zip rebuilt), then the game-wide check for lines too tall for the words box.
+  - **Orrindell's prompt book merged:** `design/geometrica/GMQ_Orrindell_Prompts_Slice1_2026-12-10.md`, 12 pictures, about 30 minutes in Gemini, for Marc when he is well. G1's miss lines are templated in the design; "right angle" is said at the first fit.
+  - The writer is on Numerix now.
+  - **0.4.5.1 merged** (70ad903): the zip build strips the gmq-api line and stops if one is left; the zip is rebuilt with 0.4.5. Help builder next: the game-wide survey of lines too tall for the words box, then **Pomberra slice 1** (to brief when the survey is in).
+  - **Pomberra merged** (3a17068, `design/numerix_planet/`). Numerix's world for multiplying and dividing.
+    - Decided: Pomberra is the world; its reward is a keepsake card; Ossavel is kept for later.
+    - N1's "a full row" can be read two ways; sent back to the writer.
+    - The writer's next jobs: Pomberra's prompt book, then a Databa data world from a new kind of seed, with the avoid list in both prompts.
+    - Finding: fresh writers drift to the same ideas (a long night, glowing warmth, humming, knotted cords, the same names); one draft was sent back.
+  - **The writer's designs, all merged:**
+    - Orrindell slices 1 and 2, with the slice-1 prompt book;
+    - Pomberra slices 1 and 2, with the slice-1 prompt book;
+    - Hethra (Databa's second world): slices 1 and 2, with the slice-1 prompt book.
+    - Every number check passes on 10,000 seeds.
+    - Decided: Hethra's reward is a keepsake card; keep the 62/38 verdict split; the stick's unit is the world's own notch, in halves and quarters ([Proposal]).
+    - The writer's next jobs: the three slice-2 prompt books, `design/PICTURES_TO_MAKE.md`, then Patternox's world.
+  - **The words-box survey merged** (55aa16c; `proposals/GMQ_Words_Box_Survey_2026-12-10.md`).
+    - 180 lines are taller than the 107 px box: Tally 167, Chronosia 6, Xylophora 3, KIS 2, Voltara 2.
+    - Check: `node checks/words_box_fit_check.js` (51 s; --strict fails on any).
+    - Routed: the help builder does **136** (an engine "more" cue, plus the KIS and Xylophora lines), then **137, Pomberra slice 1**; the story builder takes Tally and Voltara after 134.2; the Chronosia builder takes its 6 after 129.4.
+  - **Ossaline (Patternox) chosen** (4783a09). Five geysers in a fixed order, one gone silent. The writer is doing its design, both slices and the prompt books.
+  - **Version numbers given:** 136 the words-box cue; 137 Pomberra slice 1; Orrindell slice 1 will be 138 (Tamber builder, after 135.4); Hethra slice 1 will be 139 (Stardust builder, after 133).
+  - **The container restarted** (10 December, evening). The run on 9722126 was lost at 53 of 128; it had two load timeouts (chronosia_painted, login_remember). A new full run is going on **5d2ed64** (`scratchpad/full3`).
+  - Full run on 9722126: chronosia_painted_test crashed waiting 20 s for CPAINT.api after reopening the page (load). Re-run it alone after the run.
+  - **Ossaline slice 2 and both Ossaline prompt books merged** (80a81c8). Checks PASS. `design/PICTURES_TO_MAKE.md`: 8 books, 97 pictures, about 3 h 55 min.
+  - **The worlds writer's next jobs** (decided by the main thread):
+    1. A sameness check across the five new worlds, `design/SAMENESS_CHECK_2026-12-10.md`. Already seen: Orrindell (Tib took the panel) and Ossaline (Pirro owns up to the salt block) both have a child culprit who owns up.
+    2. Then it builds **Ossaline slice 1 as 140** itself (`checks/ossaline_test.js`).
+
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
 - **Geometrica checkpoint 1 came during the pause** (dff40c0 on `claude/tamber-2026-12-08`, `design/geometrica/`):

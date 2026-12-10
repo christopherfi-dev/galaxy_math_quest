@@ -1,0 +1,24 @@
+{
+ "status": "Proposed design (the Numerix writer, 10 December 2026); stable codes, not repository schema",
+ "screens": {
+  "PM01": "Landing shelf", "PM02": "Upper grove", "PM03": "Lower terraces", "PM04": "Sorting Barn",
+  "PM05": "Wayhouse at Loamlip", "PM06": "Packing Room", "PM07": "Springmoss plain", "PM08": "Rib Path",
+  "PM09": "Reed Cut landing", "PM10": "Ondervale Fair Field", "PM11": "The Bare Orchard", "PM12": "Ondervale boat steps"
+ },
+ "exits": {
+  "PM01": {"bottom": "PM02"},
+  "PM02": {"back": "PM01", "left": "PM03", "bottom": "PM04"},
+  "PM03": {"right": "PM02"},
+  "PM04": {"back": "PM02", "right": "PM05", "left": "PM06"},
+  "PM05": {"left": "PM04", "back": "PM07", "right": "PM08", "bottom": "PM09"},
+  "PM06": {"right": "PM04"},
+  "PM07": {"bottom": "PM05", "back": "PM10"},
+  "PM08": {"left": "PM05", "back": "PM11"},
+  "PM09": {"back": "PM05", "boat": "PM12"},
+  "PM10": {"bottom": "PM07", "left": "PM11", "right": "PM12"},
+  "PM11": {"bottom": "PM08", "right": "PM10"},
+  "PM12": {"left": "PM10", "boat": "PM09"}
+ },
+ "start": "PM01",
+ "slice_1": ["PM01", "PM02", "PM03", "PM04", "PM06"]
+}

@@ -134,7 +134,7 @@ $('setupform').onsubmit = async e => { e.preventDefault(); const m = $('setupmsg
   const r = await call({ action: 't_setup', setup_code: $('sw').value, password: $('np1').value }); ['sw', 'np1', 'np2'].forEach(i => $(i).value = '');
   if (!r.ok) { m.textContent = r.error; return; } $('setup').hidden = true; await health(); showClasses(); };
 $('loginform').onsubmit = async e => { e.preventDefault(); const r = await call({ action: 't_login', password: $('pw').value }); $('pw').value = ''; if (!r.ok) { $('loginmsg').textContent = r.error; return; } showClasses(); };
-function showClasses() { $('login').hidden = true; $('classes').hidden = false; listClasses(); }
+function showClasses() { $('loginmsg').textContent = ''; $('login').hidden = true; $('classes').hidden = false; listClasses(); }      /* [0.4.5] a good log-in clears an old "not the teacher password" line, so it never shows when the log-in box comes back */
 async function listClasses() { const r = await call({ action: 't_classes' }); if (!r.ok) { if (r.status === 401) { $('login').hidden = false; $('classes').hidden = true; $('class').hidden = true; } return; }
   $('classlist').innerHTML = r.classes.length ? r.classes.map(c => `<button type="button" class="quiet" data-c="${esc(c.code)}">${esc(c.name)} · ${c.cadets} cadets</button>`).join('') : '<span class="note">No classes yet. Make one below.</span>';
   document.querySelectorAll('#classlist button').forEach(b => b.onclick = () => openClass(b.dataset.c)); }
