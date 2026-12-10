@@ -52,6 +52,7 @@ Start here when Marc resumes:
    - 133 (Stardust);
    - 134.1 (story sample, if done).
    - **129.3 finished before the pause:** head 006839e on `claude/chronosia-painted-2026-12-08`; chronosia_painted_test 279/279; pictures `proposals/pictures_chronosians_129/v129_3_*`. Not merged yet: merge it, then look at its pictures.
+   - **135.1 finished before the pause:** head e320ec2 on `claude/tamber-build-2026-12-09`. All six fixes are in: long lines in parts; a true miss line; 8 by 4 square cells (the [Proposal], with 6 by 4 kept in TMPN_PKG); a true-size outline; the help's child finishes it; the cadet beside Fessk. tamber_test 189 passes, and its new part M measures every line in the box. Not merged yet. 135.2 not started.
    Server 0.4.5 (help builder) was stopped before it was built, or partly built, as work in progress. Restart it only when Marc wants it.
 2. **Then one full run on the work branch's head:** `git fetch --deepen=400 origin claude/laughing-meitner-hyofwx`, then `git worktree add --detach <dir> HEAD`, then `checks/conductor_full_run.sh <dir> <logs>` (about 45 minutes; four lanes). When it passes, publish the preview (§1).
    - The head at the pause: "Sketch version 135" (1bc3844 and the notes after it), holding 129.1, 129.2, 130, 130.1, 130.2, 131, 132, 134 and 135.
