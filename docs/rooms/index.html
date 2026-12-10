@@ -843,7 +843,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'qhSouth', box: [850,955,1150,1000], stand: [1000,975], face: 'front', exit: { to: 'square', dx: 0, dy: 1, enter: [1370,560], walkIn: [1400,620] } },
         { id: 'skyC', box: [0,0,2000,420], stand: [1000,700], face: 'back' }
       ],
-      draws: [{ kind: 'shadow', only: 'later', from: [672,612], to: [628,632], w: 7 }],   // rule R13: no shadow while the day is stuck; the game draws it once the find is done
+      draws: [{ kind: 'sundial', bare: true, x: 678, y: 645, rx: 62, ry: 20, tip: [692, 602], z: 822 }],   // [129.6] the main thread's decision 1 (A): its shadow is there, stuck at 5:04 like Tick Lane's (R13: it does not move while the day is stuck); it moves after the day turns
       life: { sky: [40, 300], clouds: [[300, 80, 260], [1350, 100, 280]], leafTrees: [[1850, 330, 680]] },
       dress: [['pinkbush', 80, 620, 0], ['rocks', 1670, 1000]]
     },
@@ -1451,7 +1451,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     maHut: function () { return 'A tiny wooden hut, its door wide open. Inside, it is dim.'; },
     climber: function () { return 'An old climber, slow and strong, stands at the foot of the mountain, leaning on a stick. She smiles at you.'; },
     maEast: function () { return ''; }, maSouth: function () { return ''; },
-    qhSundial: function (s) { return s.later ? 'An old sundial. Its shadow is back, and it points across the river.' : 'An old sundial on a short pillar. The sun is out, but it has no shadow at all.'; },
+    qhSundial: function (s) { return s.evening ? 'An old sundial. Its shadow moves again, slowly round the dial.' : 'An old sundial on a short pillar. Its shadow lies still, stuck at 5:04. It points across the river.'; },      // [129.6] DRAFT
     qhStump: function () { return 'An old tree stump, wide and flat. Rings and rings and rings.'; },
     qhDoor: function () { return ''; },
     qhAerial: function () { return 'A thin aerial on the roof. It trembles a little, though there is no wind.'; },
@@ -2101,10 +2101,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       '<circle cx="' + ((b[0] + b[2]) / 2) + '" cy="' + (b[1] + 6) + '" r="5" fill="#b33b2e"/>' + lines([b[0] + 6, b[1] + 14, b[2] - 6, b[3] - 4], 4, '#3b2a1a'); }
     else if (d.kind === 'needle') { var a = (d.angle - 90) * Math.PI / 180; o = '<line x1="' + d.x + '" y1="' + d.y + '" x2="' + (d.x + Math.cos(a) * d.r * 0.85).toFixed(1) + '" y2="' + (d.y + Math.sin(a) * d.r * 0.85).toFixed(1) + '" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/><circle cx="' + d.x + '" cy="' + d.y + '" r="6" fill="#3b2a1a"/>'; }
     else if (d.kind === 'sundial') { var sd = sundialAngle(), sa = sd * Math.PI / 180, ex = d.x + Math.sin(sa) * d.rx * 0.86, ey = d.y - Math.cos(sa) * d.ry * 0.86;   // [129] L1's plate covered (its painted shadow too): the game's plate, the gnomon, the shadow
-      o = '<ellipse cx="' + d.x + '" cy="' + d.y + '" rx="' + d.rx + '" ry="' + d.ry + '" fill="#d8d3c4" stroke="#5b564c" stroke-width="2"/><ellipse cx="' + d.x + '" cy="' + d.y + '" rx="' + (d.rx * 0.82) + '" ry="' + (d.ry * 0.82) + '" fill="none" stroke="#8d877a" stroke-width="1.2"/>';
-      for (i = 0; i < 12; i++) { var ta = (i - 6) * 15 * Math.PI / 180; o += '<line x1="' + (d.x + Math.sin(ta) * d.rx * 0.7).toFixed(1) + '" y1="' + (d.y - Math.cos(ta) * d.ry * 0.7).toFixed(1) + '" x2="' + (d.x + Math.sin(ta) * d.rx * 0.8).toFixed(1) + '" y2="' + (d.y - Math.cos(ta) * d.ry * 0.8).toFixed(1) + '" stroke="#6b6559" stroke-width="1.4"/>'; }
+      o = d.bare ? '' : '<ellipse cx="' + d.x + '" cy="' + d.y + '" rx="' + d.rx + '" ry="' + d.ry + '" fill="#d8d3c4" stroke="#5b564c" stroke-width="2"/><ellipse cx="' + d.x + '" cy="' + d.y + '" rx="' + (d.rx * 0.82) + '" ry="' + (d.ry * 0.82) + '" fill="none" stroke="#8d877a" stroke-width="1.2"/>';      // [129.6] bare: the painted plate and pointer stay; only the shadow is drawn (Quake Hill)
+      for (i = 0; i < (d.bare ? 0 : 12); i++) { var ta = (i - 6) * 15 * Math.PI / 180; o += '<line x1="' + (d.x + Math.sin(ta) * d.rx * 0.7).toFixed(1) + '" y1="' + (d.y - Math.cos(ta) * d.ry * 0.7).toFixed(1) + '" x2="' + (d.x + Math.sin(ta) * d.rx * 0.8).toFixed(1) + '" y2="' + (d.y - Math.cos(ta) * d.ry * 0.8).toFixed(1) + '" stroke="#6b6559" stroke-width="1.4"/>'; }
       o += '<line data-sundial="shadow" x1="' + d.x + '" y1="' + d.y + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#2b2418" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>';
-      o += '<polygon points="' + (d.x - 6) + ',' + (d.y + 2) + ' ' + (d.x + 6) + ',' + (d.y + 2) + ' ' + d.tip[0] + ',' + d.tip[1] + '" fill="#9a958a" stroke="#4d4840" stroke-width="1.5"/>'; }
+      if (!d.bare) o += '<polygon points="' + (d.x - 6) + ',' + (d.y + 2) + ' ' + (d.x + 6) + ',' + (d.y + 2) + ' ' + d.tip[0] + ',' + d.tip[1] + '" fill="#9a958a" stroke="#4d4840" stroke-width="1.5"/>'; }
     else if (d.kind === 'plates') d.rects.forEach(function (b) { o += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + (b[2] - b[0]) + '" height="' + (b[3] - b[1]) + '" rx="2" fill="#c9a24a" stroke="#6b5220" stroke-width="1.4"/>' +
       '<line x1="' + (b[0] + 7) + '" y1="' + ((b[1] + b[3]) / 2) + '" x2="' + (b[2] - 7) + '" y2="' + ((b[1] + b[3]) / 2) + '" stroke="#5a4418" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>'; });   // [129.3] the valley plates: their words are cut small, read only as faint lines
     else if (d.kind === 'rope') o = '<path d="M' + d.from[0] + ',' + d.from[1] + ' Q' + ((d.from[0] + d.to[0]) / 2 + 18) + ',' + ((d.from[1] + d.to[1]) / 2) + ' ' + d.to[0] + ',' + d.to[1] + '" fill="none" stroke="#3b2a18" stroke-width="13" stroke-linecap="round"/><path d="M' + d.from[0] + ',' + d.from[1] + ' Q' + ((d.from[0] + d.to[0]) / 2 + 18) + ',' + ((d.from[1] + d.to[1]) / 2) + ' ' + d.to[0] + ',' + d.to[1] + '" fill="none" stroke="#b08a52" stroke-width="7" stroke-dasharray="9 6" stroke-linecap="round"/>';   // [129.3] a twisted rope

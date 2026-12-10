@@ -31,7 +31,7 @@
 
 ## The Chronosians
 
-- **One species with a tail.** A forward-leaning body, broad planted feet, stone-coloured skin and no hair. A long tail ends in a heavy round weight that balances the body. [Decided, 9 December]
+- **One species with a tail.** A forward-leaning body, broad planted feet, stone-coloured skin (greys, grey-greens and tans, as Marc's sheets draw them) and no hair. Two eyes. A long tail ends in a heavy round weight that balances the body. [Decided, 9 December]
 - **The tail is part of how they live.** It shapes how they sit, stand and turn. Their clothes are cut for it, and chairs have a gap at the back. [Decided]
 - **Quick folk and slow folk.** A Chronosian's body keeps the time of the valley they were born in. [Decided: Idea A's story]
   - **Quick folk** are small and slim, about two-thirds as tall as slow folk. Their tails are short and held up off the ground. They move and talk fast.
@@ -73,7 +73,7 @@
 - **The seventh quake would be 5:34 to 6:09.** [Source, recomputed: 5:04 + 30 minutes = 5:34; 30 + 5 = 35 minutes long]
 - **The clocks stopped at 5:04.** A quake's jolt made their wheels slip: the minutes run past 59 and the hour never turns. Each still holds a true time, written wrong (3:67 is 4:07). [Source: the clock sheet's impossible times. Story: why.]
 - **While the great clock is stopped, the day cannot turn.** The sun hangs in the afternoon. Minutes still pass in each place, but the day waits, and the seventh quake waits with it. The sundial's shadow does not move. [Source: "the day-night cycle is disrupted". Story: the rest.]
-- **Tick Lane's sundial has a shadow stuck at 5:04,** and it moves again when the day turns. [Decided, 9 December: B's frozen shadow] (The older sundial find on Quake Hill has no shadow at all: see the lines check.)
+- **Every sundial's shadow is stuck at 5:04** (Tick Lane's and Quake Hill's), and moves again only when the day turns. [Decided, 9 December: B's frozen shadow; 10 December, the main thread: Quake Hill's too (129.6)] The stuck shadow on Quake Hill points across the river, to the boat.
 - **Hold one quake from its first minute to its last, and the chain breaks.** It is written in the Clockmaker's notes. Nobody has tried it. [Story]
 - **The order:** set the eight clocks true; the Keeper holds the great clock; the cadet throws the Stabilizer's switch; 30 minutes of calm; the seventh quake at 5:34, held; the day turns, evening comes, the great clock strikes. [Story, built]
 
@@ -101,7 +101,7 @@
 - **The Backward Mountain:** the old climber, her hut and log book, the three trails, Sara's capsule at the top in an earlier year. [Source: the mountain. Built: the rest.]
 - **The Tortoise Grove:** the Temporal Tortoise, her eggs, the slow pond, the bottle with the Clockmaker's note. [Source: the tortoise. Built: the rest.]
 - **Cougar Rock:** the Clockwork Cougar, never wound since the Clockmaker left; the warm stones; the master clock sealed in the rock. [Source: the cougar. Built: the rest.]
-- **The black cave:** dark past the way in. A lantern (a glow stone behind Nomad glass) lights it. Fire is no use: the wet air puts it out. The tide table and the gear door are in its passage; the Clockmaker's workshop lies beyond them. [Source: Marc, 21 and 23 November, the special light from another planet. Story: the rest.]
+- **The black cave:** dark past the way in. A lantern (a glow stone behind Nomad glass) lights it. Fire is no use: the wet air puts it out. (The lamp room, up its own stair behind the stone door, is dry: its little flame burns there.) The tide table and the gear door are in its passage; the Clockmaker's workshop lies beyond them. [Source: Marc, 21 and 23 November, the special light from another planet. Story: the rest.]
 - **The white arch, the stone ring and its sundial:** the Shadow Age. [Story]
 
 ## What crosses to other planets
@@ -121,14 +121,22 @@
 - **Never** name the maths in a story line (elapsed time, duration, multiplying). [CLAUDE.md]
 - **Never** use school or score words in the story: worksheet, lesson, problem, question, correct, points. [CLAUDE.md]
 
+## Decided on the lines check (10 December, the main thread, on Marc's delegation; built in 129.6)
+
+1. **The Quake Hill sundial: A.** Its shadow is there and stuck at 5:04, like Tick Lane's; it moves only after the day turns. The stuck shadow points across the river, so the find still opens the boat before the seventh quake. Its lock: a child's chalk mark on the dial (3:05 to 4:55), and the stuck shadow at 5:04: how many minutes did the shadow walk? Checked: the seventh quake needs only the eight clocks; nothing behind the sundial waits for the quake. No loop.
+2. **Tower Square's lamps** are there only in the evening: by day, "You do not see that here." The list's "only: evening" and "only: day" now work for every thing (the runners by day, the children and the baker in the evening).
+3. **Two eyes** for Tim and Alex in the old canvas Council picture, as the painted Council draws them.
+4. **The lamp room's flame:** one line changed, its lamp's "in": "A small flame burns inside the glass. Up here, the air is dry." Zara's "measure a hole in time", the Meter Wood's "like a sunset that never ends" and the toddler's grey-green skin stay: none breaks a fact (her own work, not the child's maths; a likeness, not an evening; grey-green is a stone colour, and the picture's).
+5. **The two [Conflict]s stay for Marc:** the Engine Core or the Weapons System; Tim, the Head of Astro-Tech, or still a trainee.
+
 ## Ten facts a builder must never break
 
-1. **Chronosians have tails** ending in a heavy round weight, stone-coloured skin and no hair. No feelers, no extra eyes, no hair.
+1. **Chronosians have tails** ending in a heavy round weight, stone-coloured skin, two eyes and no hair. No feelers, no extra eyes, no hair.
 2. **Quick folk are small, slow folk are tall** (quick about two-thirds as tall). Moss and tiny flowers grow only on slow folk. Each person is always the same speed.
 3. **Meeting was always possible; arranging it was hard.** Never "they could not meet". The great clock gave everyone one shared time.
 4. **It is Year 267.** The portal came in Year 184. No line says today's date.
 5. **The quakes:** six this afternoon, 12:49 to 5:04, each 5 minutes longer, 30 minutes of calm between. The seventh is 5:34 to 6:09. The clocks stopped at 5:04.
-6. **The day cannot turn while the great clock is stopped.** Evening, sunset and the moving shadow come only after the seventh quake is held.
+6. **The day cannot turn while the great clock is stopped.** Evening, sunset, the evening lamps (Tower Square's, the valleys') and a moving shadow come only after the seventh quake is held. Every shadow is stuck at 5:04 until then.
 7. **The cause is the extra trips by night.** Eight missions a year the sky can mend. Every mission is by day.
 8. **The Council is Sara, Tim, Alex and Zara,** with Marc's roles, wishes and limits. Zara cannot do more than 45 minutes at a time.
 9. **The cave is black without the lantern.** Fire is no use there. The lantern's parts come from other planets.

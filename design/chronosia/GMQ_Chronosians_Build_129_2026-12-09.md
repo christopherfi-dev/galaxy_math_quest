@@ -226,3 +226,23 @@ Branch `claude/chronosia-painted-2026-12-08`. The main thread paused all work (M
 - Pictures: `proposals/pictures_chronosians_129/v129_5_*` (the Watcher, a wrong try), at 1180, 820 and 390.
 
 **Found, not changed (older than 129.5):** on a phone, while a painted screen's button offer shows, the words box is hidden (the desk takes its place). The reading box shows the words first, and it is on by default; with it off, a phone child sees only the button. This is true of every painted button offer (seen with a test offer on the landing). Worth a look by the main thread.
+
+---
+
+## 129.6: the lines check, decided and built (10 December)
+
+**Source:** the main thread's decisions on my lines check (10 December, on Marc's delegation). Numbered 129.6 because 129.5 was already the words-box fix. Recorded on the facts page, "Decided on the lines check".
+
+1. **The Quake Hill sundial (A).**
+   - Its shadow is there and stuck at 5:04, like Tick Lane's. The game draws it on the painted dial (`kind: 'sundial', bare: true`: only the shadow; the painted plate and pointer stay). It moves after the day turns. The old shadow drawn only after the find is gone.
+   - The find: "An old sundial. Its shadow lies still, stuck at 5:04." The ask: "Someone has chalked on the dial. Old words are cut round its edge. 'How long did my shadow walk?'" The lock (new kind `stuck`): "A child's chalk mark on the dial says 3:40. Now the shadow is stuck at 5:04. How many minutes did the shadow walk?" (start 3:05 to 4:55; answers 9 to 119; one reading only). The open: "Under the chalk, old words glow: 'Follow my shadow.' It points across the river. A boat waits on the far bank." All DRAFT.
+   - **The chain, checked:** the seventh quake needs only the eight clocks (the Watcher: "Make the eight clocks true first"). The sundial needs nothing; the boat needs the sundial; the tin box the boat; the guard key goes to the cougar. Nothing there waits for the quake, and the quake waits for none of it. No loop; the play order is unchanged.
+   - Its look lines (the list, and the painted words) say the same, with evening lines.
+2. **Tower Square's lamps** answer only in the evening; by day, "You do not see that here." The list's `only` ("day", "evening") was never read by the game; now it is (`chronosia_vis_sync.py` carries it; `cpVisThing` skips a thing that is not there now). So by day the evening-only children, baker and loaf are not there, and in the evening the runners (gone home) are not. The tower's two "later" things are unchanged.
+3. **CWHO:** Tim and Alex have two eyes, as the painted Council draws them (they had 1 and 3).
+4. **The lamp room:** one line, its lamp's "in": "A small flame burns inside the glass. Up here, the air is dry." Kept, as no fact is broken: Zara's "measure a hole in time" (her own work), "like a sunset that never ends" (a likeness), the toddler's grey-green skin (it is the picture's, and a stone colour). The facts page now says "two eyes" and "greys, grey-greens and tans".
+5. **The two [Conflict]s** stay on the page for Marc.
+
+**A correction (the painted test's flaky reopen).** I told the main thread it was headless animation frames. That was wrong. The note the test now prints fired on c7931c1 with `mode: intro`: the reopened game had started fresh. It is shared boot and save code, given to the Tamber builder (135.5). The test's comment says so. When 135.5 lands, run `chronosia_painted_test` a few times.
+
+**Pictures:** the sundial, day and evening, close up: `proposals/pictures_chronosians_129/v129_6_sundial_day_evening.png`.

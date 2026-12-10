@@ -857,15 +857,19 @@
      "carry": "fixed",
      "painted_in": "KA2",
      "spot": "qhSundial",
-     "at": "An old stone sundial on a short pillar. Its pointer sticks up, but there is no shadow at all.",
+     "at": "An old stone sundial on a short pillar. Its shadow lies still, stuck at 5:04.",
      "under": "Its pillar stands on a square stone base, sunk in the grass.",
      "behind": "Behind it, the grass runs up to the station.",
      "in": "Words are cut round the edge of its face, worn but clear.",
      "invites": null,
      "states": {
-      "later": "The old sundial has its shadow back. It points away across the river."
+      "evening": "Its shadow moves again, slowly round the dial."
      },
-     "note": "Rule R13: no shadow while the day is stuck. The shadow is drawn only after the find (draw 'shadow', only 'later'); the later line follows FINDS sundial done. The words round its edge (FINDS sundial, ask) are read in the close-up. CONFLICT (source): story 2d puts the sundial 'buried in the stone ring, by the river'; the game's FINDS and the painted KA2 put it on Quake Hill."
+     "note": "[129.6] the main thread's decision 1 (A): the shadow is there and stuck at 5:04, like Tick Lane's (drawn by the game, bare: the painted plate stays); it moves after the day turns. A child's chalk mark on the dial is the lock's start time. DRAFT.",
+     "alt": {
+      "flag": "evening",
+      "at": "An old stone sundial on a short pillar. Its shadow moves again, slowly round the dial."
+     }
     },
     {
      "id": "pointer",
@@ -886,12 +890,17 @@
      "painted_in": "KA2",
      "spot": "qhSundial",
      "at": "A stone fin sticks up from the sundial, like a little sail.",
-     "under": "Under it, the flat stone face, with no shadow on it.",
-     "behind": "Behind it, the sun shines down. Still no shadow.",
+     "under": "Under it, the flat stone face. Its shadow lies across it, quite still.",
+     "behind": "Behind it, the sun shines down. The shadow has not moved.",
      "in": "It is cool stone, with a sharp top edge.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "under": "Under it, the flat stone face. Its shadow creeps slowly round.",
+      "behind": "Behind it, the low sun shines down."
+     }
     },
     {
      "id": "stump",
@@ -3883,10 +3892,10 @@
      "at": "An old lamp, fixed to the wall. It lights this room, and no more.",
      "under": "Under it, a warm circle of light on the wall.",
      "behind": "Behind it, an iron bracket holds it to the stone.",
-     "in": "A small flame burns inside the glass, steady and gold.",
+     "in": "A small flame burns inside the glass. Up here, the air is dry.",
      "invites": null,
      "states": null,
-     "note": "'take lamp' in the game: 'It is fixed to the wall.'"
+     "note": "'take lamp' in the game: 'It is fixed to the wall.' [129.6] the main thread's decision 4: the lamp room is up its stair, out of the cave's wet air, so its flame can burn (the facts page: fire is no use in the cave)."
     },
     {
      "id": "stoneDoor",

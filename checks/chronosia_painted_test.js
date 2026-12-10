@@ -22,9 +22,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
     await p.goto(file || FILE); await sleep(700); return { ctx, p, errs }; };
-  /* After a reopen, the game builds its painted screens from its drawing loop (requestAnimationFrame: cpDraw, cpEnsure). Late in a long run, headless Chromium
-     sometimes gives a page opened just after another closed no animation frames at all, so the screens are never built (the flaky step at the reopen, 10 December).
-     A child's visible page always gets frames. So: wait up to 5 s; if nothing is built, record what the page says about itself, bring it to the front, and wait again. */
+  /* After a reopen, the game should come back on Chronosia and build its painted screens. The flaky step (10 December): sometimes it does not. The note below
+     first fired on c7931c1 with mode "intro" and frames arriving: the reopened game had started fresh, so it is the shared boot and save code (given to the
+     Tamber builder, 135.5), not animation frames (my first guess, wrong). Wait up to 5 s; if nothing is built, record what the page says, bring it to the
+     front, and wait again. */
   const built = async p => { const has = () => p.evaluate(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api)).catch(() => false);
     for (let i = 0; i < 20; i++) { if (await has()) return; await sleep(250); }
     const why = await p.evaluate(() => new Promise(res => { let f = 0; requestAnimationFrame(() => f++); setTimeout(() => res({ visible: document.visibilityState, focus: document.hasFocus(), frames: f, mode: S && S.mode }), 1000); })).catch(e => 'ERR ' + e.message);
