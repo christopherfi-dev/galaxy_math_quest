@@ -118,7 +118,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const whys = (await t.btns()).filter(x => x !== 'Leave it'); want(`F ${kind}: three reasons offered`, whys.length === 3, whys);
     const wrongWhy = await p.evaluate(k => Object.keys(OS_WHY).filter(z => z !== k).map(z => OS_WHY[z])[0], kind); await t.press(wrongWhy);
     want(`F ${kind}: a wrong reason gets its line`, /true of some numbers/.test(await t.last()), await t.last());
-    await t.press(await p.evaluate(k => OS_WHY[k], kind)); await t.press('Go on');
+    await t.press(await p.evaluate(k => OS_WHY[k], kind)); await t.press('Go on'); await t.press('Go on');
     want(`F ${kind}: the slice ends`, await p.evaluate(() => lines.some(l => /take the turning across/.test(l.text || ''))), await t.last());
     want(`F ${kind}: "even" in the word book`, await p.evaluate(() => !!(S.words && S.words.even)));
     want(`F ${kind}: no page errors`, errs.length === 0, errs); await ctx.close(); }
@@ -136,7 +136,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const r = await p.evaluate(() => { const L = [], add = x => { if (typeof x === 'string') L.push(x); };
       Object.values(OSW).forEach(v => typeof v === 'string' ? add(v) : typeof v === 'function' ? ['grumble', 'yawn', 'copperthroat'].forEach(k => { try { add(v(k)); } catch (e) {} try { add(v(23)); } catch (e) {} }) : Object.values(v).forEach(add));
       Object.values(OSVIS).forEach(a => a.forEach(t => [2, 3, 4, 5].forEach(i => add(t[i])))); Object.values(OS_WHY).forEach(add); Object.values(OS_RIGHT2).forEach(add);
-      ['grumble', 'featherfall', 'copperthroat', 'yawn', 'kettle'].forEach(k => add(`That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that? The rim it fired from is ringed in the picture: look at the stones that run to it.`));
+      ['grumble', 'featherfall', 'copperthroat', 'yawn', 'kettle'].forEach(k => { add(`That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); add(`That's ${OS_SP[k].name}'s colour. The rim that fired is ringed in the picture: look at the stones that run to it.`); });
       add('Quenna slides trays into the oven, always in turn: red, blue, white. "Tray 1 red, tray 2 blue, tray 3 white."'); add('"Together: tray 4 is red again. Tray 5 is blue." Now you finish: what colour is tray 7?');
       add('"Together: the 3rd is plain, the 4th is grey. Every second one." Now you: is the 7th stone grey?'); add('"Plain," Corvel says. "Grey ones are every second: 2, 4, 6. Never 7." Back to Yawn, with a new fire.');
       add(OSW.wrongYes(23) + ' It is ringed on your strip.');

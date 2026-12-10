@@ -16068,9 +16068,9 @@ const OSW = {
   kid: '"Kettle\'s quiet! Kettle\'s quiet!" A Thessli child runs past, ears twitching.',
   quenna: 'Quenna Dulse wipes floury hands. "Copperthroat\'s firing hard as a hammer. Black bread again! Black!"',
   corvel1: 'Corvel Wey turns, red scarf flying. "A traveller! The wheel always told the truth. Always. Now Kettle won\'t fire, and my arm points at nothing."',
-  corvel2: '"Six gatherers are out at the salt pans," Corvel says. "They\'ll look across and see the spouts all wrong. Nobody knows which stones are safe."',
+  corvel2: '"Six gatherers are out at the salt pans," Corvel says. "They\'ll see the spouts all wrong. Nobody knows which stones are safe."',
   corvelStrip: '"That\'s a gatherer\'s strip!" Corvel says. "Then one of them is over there without it."',
-  corvelAsk: '"Watch them, traveller. Tell me the turning as it is now. One patch for each fire, in the order they come." He hands you a blank strip and a pouch of patches.',
+  corvelAsk: '"Watch them, traveller. Tell me the turning as it is now: one patch for each fire, in order." He hands you a blank strip and patches.',
   showHow: 'Corvel lays a gatherer\'s strip beside your blank one. "One patch for each fire, in the order they come." Then he goes back to his wheel.',
   noBoots: 'The crust is too hot through your shoes. Crossing boots would help.',
   notYet: 'Corvel has asked everyone to stay off the Flats until the stones can be trusted.',
@@ -16088,7 +16088,8 @@ const OSW = {
   why: 'Why? Choose the reason.',
   wrongYes: m => `Lay your strip out to fire ${m}, and see what colour lands there.`,
   wrongWhy: '"That\'s true of some numbers," Corvel says. "Is it why?"',
-  end: 'Yawn puffs. The wash-house vent blows warm, and Quenna\'s aprons flap on the racks. Corvel looks at the six names on the slate. "Now someone has to take the turning across."',
+  end: 'Yawn puffs. The wash-house vent blows warm, and Quenna\'s aprons flap on the racks.',
+  end2: 'Corvel looks at the six names on the slate. "Now someone has to take the turning across."',
   noFly: 'You lift off from Ossaline. The flicker of the wormhole carries you back out to the stars.' };
 const OS_WHY = { odd: 'No. Yawn\'s fires go up in fours, and four is two twos, so Yawn\'s fires are always even. This one is odd.', two: 'No. This one is even, but Yawn fires only every fourth. On this fire, Featherfall fires.', four: 'Yes. Yawn is last in every turning: 4, 8, 12, and on. This fire is one of them.' };
 const OS_RIGHT2 = { odd: '"Always even," Corvel says. "I never thought why." Yawn\'s fires are even numbers, every one.', two: '"Featherfall\'s, then," Corvel says. "Even, but not Yawn\'s."', four: '"Every fourth," Corvel says. "And every fourth is even. Hang them out, Quenna."' };
@@ -16210,7 +16211,7 @@ function osGurgle(k) { const f = { grumble: 70, featherfall: 330, copperthroat: 
 function osLayDesk(text) { osJobSay(text, [['grey', () => osLay('grumble')], ['white', () => osLay('featherfall')], ['green', () => osLay('kettle')], ['orange', () => osLay('copperthroat')], ['yellow', () => osLay('yawn')], ['Leave it', () => osLeaveJob()]]); }
 function osLay(k) { const p = OSP(), want = OSS.job.fire; if (!want || OSS.job.busy) return;
   if (k !== want) { OSS.job.tries = (OSS.job.tries || 0) + 1; osGurgle(want); osJobSvg(osFlatsSvg(OSS.job.tries > 1 ? { glow: want } : {}));
-    return osLayDesk(`That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?` + (OSS.job.tries > 1 ? ' The rim it fired from is ringed in the picture: look at the stones that run to it.' : '')); }
+    return osLayDesk(OSS.job.tries > 1 ? `That's ${OS_SP[k].name}'s colour. The rim that fired is ringed in the picture: look at the stones that run to it.` : `That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); }
   p.p1.laid.push(k); p.p1.fire++; OSS.job.fire = null; save(); osJobSvg(osFlatsSvg());
   if (p.p1.laid.length >= 8) { p.p1.done = true; save(); osJobSay(OSW.found, [['Back to the hall', () => osLeaveJob('You roll up your strip. Corvel is waiting at the wheel.'), 1]]); return; }
   osJobSay(`${OS_SP[k].name}'s colour. Next.`, [['Wait for the next spout', () => osFire(), 1], ['Leave it', () => osLeaveJob()]]); }
@@ -16262,7 +16263,7 @@ function osAns2(yes) { const p = OSP(), q = osNum(p), right = q.kind === 'four';
   osJobSay(OSW.why, order.map(k => [OS_WHY[k], () => osWhy2(k)]).concat([['Leave it', () => osLeaveJob()]])); }
 function osWhy2(k) { const p = OSP(), q = osNum(p); if (k !== q.kind) { p.p2.miss++; save(); const opts = ['odd', 'two', 'four']; return osJobSay(OSW.wrongWhy, opts.map(z => [OS_WHY[z], () => osWhy2(z)]).concat([['Leave it', () => osLeaveJob()]])); }
   p.p2.solved = true; p.f.p1done = true; save(); beep(660, .2); learnWord('even', 'You worked out why Yawn only fires on even fires, at Ossaline\'s Wait-House.');
-  osJobSay(OS_RIGHT2[q.kind], [['Go on', () => osLeaveJob(OSW.end), 1]]); }
+  osJobSay(OS_RIGHT2[q.kind], [['Go on', () => { closeToy(); osJobClose(); osRefresh(); osSay(OSW.end, [['Go on', () => osSay(OSW.end2), 1]]); }, 1]]); }
 /* the example done together: the stones by the Wait-House door, every second one grey */
 function osPairs() { const svg = n => `<rect width="2000" height="1125" fill="rgba(20,14,8,.55)"/>` + [...Array(8)].map((_, i) => { const x = 220 + i * 222, grey = i % 2 === 1, on = i < n; return `<ellipse cx="${x}" cy="560" rx="84" ry="40" fill="${on ? (grey ? '#8d9096' : '#d8cdb6') : 'none'}" stroke="${on ? '#2a1d14' : '#e8dcc2'}" stroke-width="6" stroke-dasharray="${on ? '' : '14 10'}"/>`; }).join('');
   OSS.job = { kind: 'pairs' }; osJobShow('os06', svg(2));
