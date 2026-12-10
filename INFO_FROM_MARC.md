@@ -2408,3 +2408,16 @@ These are Marc's words, tidied. They are not on the form above.
   8. The "You earn a card" lines go, as long as the card pop-up shows the card.
   9. Lines that name a step of the maths before the first try become Lumi's questions; help after a miss may name the step.
   10. "Your teacher is the Commander": kept if it is Marc's own words (then the Council calls the child "Cadet"); otherwise changed.
+
+### 11 December — the sameness check and 133 merged (the main thread)
+
+- **The sameness check merged** (`design/SAMENESS_CHECK_2026-12-10.md`). The five new worlds were compared; the later world changed each time:
+  - Ossaline: nobody is to blame for the blocked spout (Orrindell already has a child who owns up).
+  - Renames, so four elders no longer start with O: Odda Venn → Gisla Pundy (Pomberra), Oolu → Hussa (Hethra), Odrin Wey → Corvel Wey (Ossaline).
+  - Pomberra's keeper is no longer an old keeper who can't do the job (Orrindell's Ostra is).
+  - Orrindell's people click their tongues instead of humming (Tamber's Oshari hum).
+  - Hethra: Weighing Stone → Grit Stone, Weighing Day → Hands Day (Pomberra weighs).
+  - Every number check still passes. `design/HOW_WE_MAKE_WORLDS.md` now has a sameness check before slices.
+- **133 merged** (Tally on a phone): the phone's number pad is a strip along the bottom, and the page moves up so no button is hidden; dragged, it floats. J3's two charts stack full width on a phone.
+- **Decided by the main thread:** other small charts on a phone scroll sideways, as J10, J11 and J13 already do. A phone drawing of each chart waits until Marc wants phones. Why: the class plays on iPads, where every chart label is 12 px or more.
+- **Builders:** the Stardust builder builds Hethra slice 1 as 139; the worlds writer builds Ossaline slice 1 as 140; the Chronosia builder finds why chronosia_painted_test sometimes times out after reopening the game.
