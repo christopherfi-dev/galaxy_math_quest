@@ -134,3 +134,30 @@ See the message to the main thread, and `checks/RUN_ALL.md`.
 - **Tests after these changes:** not run to the end. I stopped the runs when asked. The last full pass was 134 (`62fcb64`, all green). Run `story_sample_test.js`, `voltara_quest_test.js`, `finds_test.js` and `parse_check.js` before merging.
 - **The facts page's line check:** checking every Voltara line in the game against the page was started (a helper agent), then stopped. No result. Still to do: that check, and the list of lines that break a fact.
 - **The facts page itself:** a first draft, not reviewed.
+
+## Where I stopped, second time (10 December, night; the main thread asked to pause)
+
+**Head:** the commit that adds this section. It is merged with `claude/laughing-meitner-hyofwx` (`bd66de9`; the game says "Sketch version 135").
+
+**Since the first stop:**
+- Marc's decisions (`INFO_FROM_MARC.md`, 10 December, night) were received: "Lumi" stays; this thread is the story editor; maths words B.
+- **Step 1, tests after 134.1:** the story test, `voltara_quest_test`, `finds_test` and `parse_check` were started, then stopped at the pause, unfinished.
+- **Step 1, the Voltara line check:** started again (a helper agent), then stopped at the pause. No result.
+- **134.2, maths words B:** planned only; no code yet.
+  - **Voltara's boxes to remove:** 6 of them. They are in `startStones` and `nextStone` ("round"), the count ("place value"), the survey ("total"), `shortStep` ("estimate"), and `startHouses` ("array").
+  - **Voltara's 7th box, "gram":** in `startScale` (the glassmaker's scale), which the help builder (132) owns. Left for them.
+  - **Tally Station:** it has no "Maths word" boxes.
+  - **Who says each word, at the moment it is used:**
+    - the Gumblefish: "round";
+    - Lumi: "place value" and "estimate";
+    - the street board: "total";
+    - the elder: "array";
+    - Mission Control: "tally" (J2), "bar graph" (J3), "scale" (J4), "difference" (J5);
+    - Nok: "difference" (J8).
+  - **The word book:** a "Word book" button in the More row, beside "My cards". It shows each word, the child's own moment, and a tiny picture, and it saves in `S.words`.
+  - **Other worlds' boxes, for later:** the KIS station's tasks (lines ~2393–3146), the asteroid belt ("round", ~5007 and ~5039), the small worlds' shared box (~6979), Chronosia (~7881–7977), Xylophora (~8791–9052), Brindaro (~9391–9459), and the station's real-life and other tasks (~15551–15648).
+
+**To resume:**
+1. Run the four tests.
+2. Run the line check against `design/voltara/VOLTARA_Facts_To_Keep.md`.
+3. Then 134.2, as planned above.
