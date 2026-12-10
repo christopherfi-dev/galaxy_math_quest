@@ -46,6 +46,12 @@
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
+- **Geometrica checkpoint 1 came during the pause** (dff40c0 on `claude/tamber-2026-12-08`, `design/geometrica/`):
+  - two drafts: A, Vennaru (culture-first); B, Orrindell (place-first, a moonlit marsh);
+  - the writer chose B;
+  - the cases recomputed (`checks/geometrica_cases_check.py`).
+  - Finding for Marc: the culture-first draft, with no sight of Tamber, came back with Tamber's own shapes (door cords, an elder keeper). So run both prompts every time, and check new drafts against the worlds already made.
+  - Next on "go": its design files and slice 1.
 - **On "go":**
   1. Fetch each builder's branch and read its stop note; resend the jobs in §3.00, which still stand.
   2. Run `checks/conductor_full_run.sh` on the head, then publish the preview.
