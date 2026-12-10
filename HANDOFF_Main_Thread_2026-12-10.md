@@ -46,30 +46,15 @@
 ### 3.1 Tell the builders your session id
 The three builders below send their reports to the old main thread (`session_0175gYCWiETTR8dvt8EJ3WSL`). Send each one a short message right away: "The main thread is now session `<yours>`. Send your reports here." Use `send_message` with their session ids (§5).
 
-### 3.2 Marc's three fixed pictures (P1b, P2b, P5b)
-- **What they are:** Gemini redraws of three Chronosians cast sheets, with only the clothes (or the baby) changed:
-  - **P1b:** the Keeper in a bottle-green coat with brass buttons, a brass-rimmed cap and a gold scarf.
-  - **P2b:** Sara in a deep-red robe; Tim in dark-blue overalls.
-  - **P5b:** the family's newborn drawn as a tiny Chronosian, not a human baby.
-- **Why:** in the first runs the Keeper, Sara and the family's slow parent all wore the same brown coat and teal scarf, so they looked like one person.
-- **The prompts:** `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md` (one document, jobs 1 to 3; Marc pastes it into a fresh Gemini chat for each job and types "You are number N"). Job 2's clothes were locked on 10 December after Gemini asked questions: a closed knee-length robe; bib overalls in shorts over a grey tee; three pockets; the same neckerchief shapes.
-- **State:**
-  - Marc showed P1b in chat, and it looked right: green coat, brass buttons, cap, gold scarf, nest and keys, the Watcher's row unchanged.
-  - P2b is being made (the first try mixed up the attached picture).
-  - P5b: not seen yet.
-  - Marc will send all three in one zip.
-- **When the zip comes:**
-  1. Unzip into a new empty folder in the scratchpad (untrusted files).
-  2. Check by code against `proposals/pictures_chronosians_2026-12-09/P1.webp`, `P2.webp` and `P5.webp`:
-     - even magenta background;
-     - the same number of figures in the same places;
-     - none touching an edge;
-     - a difference image that shows only the asked changes.
-  3. Look at each at a size you can read.
-  4. Save as `P1b.webp`, `P2b.webp` and `P5b.webp` (quality 92) in `proposals/pictures_chronosians_2026-12-09/`, and add a line each to its README (his file name → P code).
-  5. Commit and push the work branch.
-  6. Send them to the painted Chronosia builder. Its cutter (`checks/chronosians_cut.py`, `EXTRA = {'P1': 'P1b', ...}`) uses a b-sheet when one is there. Ask it to re-run `python3 -I checks/chronosians_cut.py P1 P2 P5` and look at the contact sheet.
-- **If Marc needs the attach pictures again:** make JPEGs from the webp files above (P1, P2, P5). Name them so they can't be confused (for example `P2_Sara_and_Tim.jpeg`); on 9 December he attached the family test sheet by mistake.
+### 3.2 Marc's three fixed pictures (P1b, P2b, P5b): came 10 December
+
+- **Received** (Archive_22: `job 1.jpeg`, `job 2.jpeg`, `job 3.jpeg`). Checked by code, looked at, and saved as `proposals/pictures_chronosians_2026-12-09/P1b.webp`, `P2b.webp`, `P5b.webp` (a236496; README updated).
+  - **P1b, good:** the Keeper in a bottle-green coat with brass buttons, a brass cap and a gold scarf; the nest and keys in all four views.
+  - **P2b, good:** Sara in a deep-red robe with a cream shawl and mint scarf; Tim in blue bib overalls. Tim's neckerchief is coral-red in three views and orange in the talking view (left as it is).
+  - **P5b, weak:** the newborn hardly changed and still reads as a human baby.
+- **Sent to the painted Chronosia builder as 129.1:** re-cut P1, P2, P5 from the b-sheets; check every line about the Keeper's, Sara's and Tim's clothes; pictures; tests. **When "129.1 ready" comes:** merge, run the Chronosia and rooms tests (the full run if the shared code changed), look at the tower, the Council Hall, Sara and Tim at three sizes, put it on the preview, tell Marc.
+- **Asked Marc:** the baby. A, keep P5b (in the game the baby is a few pixels tall; pick); B, one more Gemini run, job 4 at the end of `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md` (attach his `job 3.jpeg`, save as `P5c.png`). If B: check it like the others, save it as `P5b.webp` in place of the first, and ask the builder to re-cut P5 only.
+- **Lessons for pictures:** see section 6.
 
 ### 3.3 Version 127: Tamber, part 1 (Tamber builder)
 - **What:** Tamber is a moon in Galaxy Metrica, for Grade 4 or strong Grade 3. Part 1 covers arriving, the cave, and the escape with four puzzles: the water feed (TC03), the bridge (TC06), the shutter (TC07) and the lift (TC09). "Go to Tamber" is in the Teacher menu.

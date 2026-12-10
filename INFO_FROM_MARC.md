@@ -2230,3 +2230,11 @@ These are Marc's words, tidied. They are not on the form above.
 - **To ask Marc [Proposal]:** the heights. A quick grown-up is about two-thirds as tall as a slow one (the `PEOPLE` table); the runners are 100 to 165 cm against the cadet's 130. Pick: keep. And: read the people's new lines (all DRAFT).
 - **Still to come:** P1b, P2b, P5b (the Keeper's, Sara's and Tim's clothes; the newborn). The builder re-cuts them; no other change.
 
+### 10 December — the three fixed pictures came (Archive_22)
+
+- **Marc sent** Archive_22 (`job 1.jpeg`, `job 2.jpeg`, `job 3.jpeg`): "Analysis. And then. Update whether you can for the new conductor." [Source]
+- **Checked by code and by eye:** P1b and P2b are what was asked (the Keeper in a green coat, brass cap and gold scarf; Sara in a deep-red robe, cream shawl, mint scarf; Tim in blue overalls); the same figures in the same places, clean magenta. P5b hardly changed: the baby still reads as a human baby. Tim's neckerchief drifts from coral-red to orange in the talking view, as before.
+- **Done:** saved as P1b, P2b, P5b (README); sent to the painted Chronosia builder as 129.1 (re-cut, clothes lines checked). A job 4 prompt for the baby is ready at the end of the Gemini lead doc.
+- **Asked Marc [Proposal]:** the baby: A, keep it (a few pixels tall in the game; pick), or B, one more run (job 4). And still open: the Chronosians' heights (pick: keep), Tamber's shutter (pick: yes), 128's four [Proposal]s (pick: all as built).
+- **The handoff for the new main thread** (`HANDOFF_Main_Thread_2026-12-10.md`) is up to date.
+
