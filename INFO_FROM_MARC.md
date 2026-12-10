@@ -2435,3 +2435,14 @@ These are Marc's words, tidied. They are not on the form above.
 - **Fixed at the merge:** four humming lines in Orrindell became tongue clicks and taps (the sameness check).
 - **Decided by the main thread:** Orrindell slice 2 is version 141 (the Tamber builder), and it adds the landing from Galaxy Geometrica, so Orrindell can be reached in play. This touches only the preview; the class link moves only on Marc's word.
 - **[Proposal] by the builder, kept for now:** a fourth panel, "the Dribbet" (one row taller than the gap), so that counting the sides matters. The writer may rename or drop it.
+
+### 11 December — 129.4 merged (the climber's candle and snail); Chronosia's story faults decided (the main thread)
+
+- **129.4 merged** (c7931c1): the old climber on the Backward Mountain. A wrong plan is told what it did ("After 30 minutes, you are 48 m up. The top is 66 m. You have not met yet."), never the answer. After two misses, or "Show me", her gran's candle and snail is done together (I do the first hour, we do the second, the child finishes), then back to her sheet with the child's own trail kept.
+- **chronosia_painted_test's reopen timeout:** the Chronosia builder found it is the test, not the game (a reopen builds the painted screens in about 0.2 s; headless Chromium sometimes gives a reopened page no animation frames). The test now waits, logs and brings the page to the front.
+- **Chronosia's facts page and line check merged** (`design/chronosia/CHRONOSIA_Facts_To_Keep.md`, `CHRONOSIA_Lines_Check_2026-12-10.md`).
+- **Decided by the main thread** (built as 129.5):
+  1. The Quake Hill sundial's shadow is there but stuck, like Tick Lane's; the stuck shadow points across the river, so the boat chain still opens before the quake; it swings only after the day turns. (One rule for every shadow in the valley, without changing the order of play.)
+  2. Tower Square's lamps are not there by day ("You do not see that here."); they answer only in the evening.
+  3. The old Council picture's eyes match the painted Council.
+  4. The two [Conflict]s stay for Marc: Engine Core vs Weapons System; Tim as head of Astro-Tech vs still a trainee.
