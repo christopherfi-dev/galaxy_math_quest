@@ -2375,7 +2375,6 @@ function startFuel() { if (!S.fuelP) { S.fuelP = fuelPlan(); S.fuelP.b = { r: ['
   const box = (k, i, lab) => `<li><span class="note">${lab}</span> <input class="sm" data-k="${k}" data-i="${i}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="${lab}"> <span class="note">units</span></li>`;
   toy(`<p class="eyebrow" data-top>Navigation System · task 1 of 3</p><p class="mw"><b>Maths word: difference.</b> The difference is the answer when you subtract.</p><h3>Fuel Calculation</h3>
     <div class="picrow"><div class="pic" id="pic"></div><div class="pictext">${storyP('fuel')}
-    <p class="note"><b>A finished example.</b> A hiker has 40 sips of water. The walk to the hut uses 15: 40 − 15 = 25 left. At the hut she fills up 20 more: 25 + 20 = 45. The walk home uses 30: 45 − 30 = 15 left.</p>
     <p class="q">Work out the fuel left after every leg. Then choose your way.</p>
     <p class="note"><b>Through the rocks</b></p><ul class="slip fueldays" style="list-style:none;padding-left:0">${box('r', 0, 'At the rock gate:')}${box('r', 1, 'Landing on Voltara:')}</ul>
     <p class="note"><b>By the fuel moon</b></p><ul class="slip fueldays" style="list-style:none;padding-left:0">${box('m', 0, 'Reaching the moon:')}${box('m', 1, 'After filling up:')}${box('m', 2, 'At the bend:')}${box('m', 3, 'Landing on Voltara:')}</ul>
@@ -2384,13 +2383,15 @@ function startFuel() { if (!S.fuelP) { S.fuelP = fuelPlan(); S.fuelP.b = { r: ['
   const m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; }, draw = () => { $('pic').innerHTML = fuelSvg(F, w.pick); }; draw();
   document.querySelectorAll('#toy .fueldays input').forEach(a => { const k = a.dataset.k, i = +a.dataset.i; a.value = F.b[k][i]; a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 3); F.b[k][i] = a.value; save(); }; });
   const pickW = p => { w.pick = p; $('wr').classList.toggle('on', p === 'rocks'); $('wm').classList.toggle('on', p === 'moon'); beep(440, .04); draw(); m.textContent = ''; };
-  $('wr').onclick = () => pickW('rocks'); $('wm').onclick = () => pickW('moon'); $('leave').onclick = leave;
+  $('wr').onclick = () => pickW('rocks'); $('wm').onclick = () => pickW('moon'); $('leave').onclick = leave; hxMount('fuel');
   const names = { r: ['the rock gate', 'landing, through the rocks'], m: ['the moon', 'after filling up', 'the bend', 'landing, by the moon'] };
   $('try').onclick = () => { const gap = ['r', 'm'].map(k => F.b[k].findIndex(v => v === '')).map((i, j) => [j ? 'm' : 'r', i]).find(x => x[1] >= 0);
     if (gap) return no(`Work out the fuel at ${names[gap[0]][gap[1]]}, and write it.`);
     w.tries++; for (const [k, want] of [['r', F.R1], ['m', F.R2]]) { const i = F.b[k].findIndex((v, j) => +v !== want[j]); if (i >= 0) { w.miss++;
-        const from = i ? `${F.b[k][i - 1]}` : `${F.T}`, step = k === 'm' && i === 1 ? `add the ${F.r} units from the moon` : `take away the ${k === 'r' ? [F.a1, F.a2][i] : [F.b1, 0, F.b2, F.b3][i]} units that leg uses`;
-        return no(`Check ${names[k][i]}: start from ${i ? 'the amount before it' : `the ${F.T} units in the tank`}, and ${step}.`); } }
+        const prev = i ? +F.b[k][i - 1] : F.T, v = +F.b[k][i], fill = k === 'm' && i === 1, use = k === 'r' ? [F.a1, F.a2][i] : [F.b1, 0, F.b2, F.b3][i];      /* [v131] the line says what the child's answer did */
+        const did = fill ? (v > prev ? `From ${prev} to ${v} adds ${v - prev} units. The moon gives ${F.r}.` : `From ${prev} to ${v} is not more fuel. The moon adds fuel to the tank.`)
+          : (v < prev ? `From ${prev} to ${v}, that leg would use ${prev - v} units. It uses ${use}.` : `From ${prev} to ${v} is not less fuel. That leg uses fuel.`);
+        return no(`Check ${names[k][i]}. ${did}`); } }
     if (!w.pick) return no('Your fuel is all worked out. Now choose your way.');
     const land = w.pick === 'rocks' ? F.R1[1] : F.R2[3];
     if (w.pick !== F.best) { w.miss++; return no(`That way lands with ${land} units. The rule is at least 10, for the trip home. Look at the other way.`); }
@@ -2455,10 +2456,9 @@ function wcodeSvg(C, done) { let s = ''; for (let i = 0; i < 36; i++) { const r 
 function startDrones() { if (!S.wcode) { S.wcode = wcodeMake(); save(); } const C = S.wcode, w = widget = { kind: 'wcode', tries: 0, miss: 0 };
   toy(`<p class="eyebrow">Weapon System · task 1 of 3</p><p class="mw"><b>Maths word: odd and even.</b> Even numbers end in 0, 2, 4, 6 or 8. Odd numbers end in 1, 3, 5, 7 or 9.</p><h3>Weapons Coding</h3>
     <div class="picrow"><div class="pic" id="pic"></div><div class="pictext">${storyP('drones')}
-    <p class="note"><b>A finished example.</b> Look only at the last digit. 58 ends in 8, so it is even. 203 ends in 3, so it is odd. 470 ends in 0, so it is even.</p>
     <p class="q">Light every odd number on the lock. Tap a number to light it. Tap it again to turn it off.</p>
     <div class="field"><button class="btn" type="button" id="try">Try the lock</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
-  const m = $('msg'), draw = d => { $('pic').innerHTML = wcodeSvg(C, d); }; draw(); $('leave').onclick = leave;
+  const m = $('msg'), draw = d => { $('pic').innerHTML = wcodeSvg(C, d); }; draw(); $('leave').onclick = leave; hxMount('drones');
   $('pic').onclick = e => { if (w.done) return; const t = e.target.closest('[data-c]'); if (!t) return; const i = +t.dataset.c, k = C.lit.indexOf(i); if (k >= 0) C.lit.splice(k, 1); else C.lit.push(i); save(); beep(k >= 0 ? 300 : 560, .04); m.textContent = ''; draw(); };
   $('try').onclick = () => { if (w.done) return; if (!C.lit.length) { m.className = 'msg bad'; m.textContent = 'Light the odd numbers first.'; return; } w.tries++;
     const evenLit = C.lit.filter(i => C.nums[i] % 2 === 0).length, oddDark = C.nums.filter((n, i) => n % 2 === 1 && !C.lit.includes(i)).length;
@@ -2789,20 +2789,19 @@ const olLeft = b => OLHAVE.map((h, k) => h - b.reduce((a, r) => a + r[k], 0));
 let olSaveT = 0; const olSave = () => { clearTimeout(olSaveT); olSaveT = setTimeout(save, 400); };      /* many quick taps: one save after them */
 const olSaid = t => { const e = $('olsaid'); if (e) e.textContent = t; };
 function olAlloc() { delete S.olAlloc;      /* [v124.10] the typed boxes of 124.8 and before are gone; a child with old values starts on the new table */
-  olBins(); if (!S.olGemDone) return olGem(); olBenchTask(); }
+  olBins(); olBenchTask(); }      /* [v131] help after a miss: the job opens first; the gem trader comes after two misses, or on "Show me" (HELP AFTER A MISS, ON THE STATION) */
 function olBenchTask() { const W = widget; W.pic = { kind: 'bench', title: 'The power table' }; W.fly = []; W.bad = []; olBins();
   toy(`${olHead('alloc')}<p class="story">After the storm, the ship has 4,460 units of power left. Four systems need it. Each must get exactly its units, no more and no less. The power is in the blocks on the table.</p>
     <p class="q" id="olhow"></p><p class="note" id="olsaid" aria-live="polite"></p>
     <div class="field"><button class="btn" type="button" id="try">Send the power</button><button class="btn quiet" type="button" id="olclear">Empty the bins</button></div>
-    <div class="field"><button class="btn quiet" type="button" id="olgem">The gem trader again</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
-  olHow(); let clr = 0;
+    <div class="field"><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
+  olHow(); let clr = 0; W.miss = W.miss || 0; hxMount('alloc');
   $('leave').onclick = () => { clearTimeout(olSaveT); save(); closeToy(); say('You step back from the power table. Your blocks stay where you put them.'); };
-  $('olgem').onclick = () => { clearTimeout(olSaveT); S.olGem = null; save(); olGem(); };
   $('olclear').onclick = () => { if (!clr) { clr = 1; $('olclear').textContent = 'Tap again to empty them'; setTimeout(() => { clr = 0; const c = $('olclear'); if (c) c.textContent = 'Empty the bins'; }, 3000); return; }
     clr = 0; $('olclear').textContent = 'Empty the bins'; S.olBins = OLALLOC.map(() => [0, 0, 0, 0]); W.fly = []; W.bad = []; $('msg').textContent = ''; olSaid('Every block goes back to the table.'); beep(380, .05); save(); };
   $('try').onclick = () => { const b = olBins(); clearTimeout(olSaveT); save(); if (b.every(r => olVal(r) === 0)) return olMsg('The bins are empty. Open a bin, then tap the blocks on the table.');
     widget.tries++; const off = OLALLOC.map((p, i) => olVal(b[i]) - p[1]), bad = off.map((d, i) => d ? i : -1).filter(i => i >= 0);
-    if (bad.length) { W.bad = bad; W.badT = performance.now(); const left = olLeft(b).some(n => n > 0);
+    if (bad.length) { W.miss = (W.miss || 0) + 1; W.bad = bad; W.badT = performance.now(); const left = olLeft(b).some(n => n > 0);
       return olMsg(bad.map(i => `The ${OLALLOC[i][0]} gets too ${off[i] < 0 ? 'little' : 'much'} power.`).join(' ') + (left ? ' Some blocks are still on the table.' : '')); }
     const ten = OLALLOC.findIndex((p, i) => b[i][0] === 0 && p[1] >= 1000);
     olWin('alloc', 'Place value: building numbers from thousands, hundreds, tens and ones, and building a thousand from ten hundreds when there is no thousand left (AERO 3.NBT)',
@@ -2868,13 +2867,13 @@ function olBenchTap(mx, my) { const W = widget, G = W.geoB || olGeoB(), b = olBi
 const GEMHAVE = [12, 9], GEMKV = [100, 10], GEMNEED = 1040;
 function olGemS() { const g = S.olGem; if (!g || !(g.step >= 0 && g.step <= 2) || !Array.isArray(g.c) || g.c.length !== 2 || g.c.some((n, k) => !Number.isInteger(n) || n < 0 || n > GEMHAVE[k])) S.olGem = { step: 0, c: [0, 0] };
   if (S.olGem.step === 0) S.olGem.c = [0, 0]; if (S.olGem.step === 1 && S.olGem.c[0] < 5) S.olGem.c = [5, 0]; return S.olGem; }
-function olGem() { const W = widget, g = olGemS(); W.pic = { kind: 'gems', title: 'The gem trader\'s crate' }; W.fly = []; W.bub = '';
+function olGem() { const W = widget, g = olGemS(); W.pic = { kind: 'gems', title: 'The gem trader\'s crate' }; W.fly = []; W.bub = ''; W.hxJob = null; HXNOW = { key: 'gems', k: g.step, who: ['i', 'we', 'you'][g.step] };
   toy(`${olHead('alloc')}<p class="story">At the next bench, a gem trader is packing a crate. "A buyer wants 1,040 gems," she says. "But I have no 1000-bag left. Only 100-bags and 10-bags."</p>
-    <p class="q" id="gemq"></p><div class="field" id="gemdo"></div><div class="field"><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
-  $('leave').onclick = () => { clearInterval(W.auto); save(); closeToy(); say('You step back from the power table.'); };
+    <p class="q" id="gemq"></p><div class="field" id="gemdo"></div><div class="field"><button class="btn quiet" type="button" id="leave">Back to the power table</button></div><div class="msg" id="msg" role="status"></div>`);
+  $('leave').onclick = () => { clearInterval(W.auto); save(); HXNOW = null; olBenchTask(); };      /* [v131] her crate stays as it is, for next time */
   W.gemTap = gemTap; gemStep(); }
 function gemSay(t) { widget.bub = t; widget.bubT = performance.now(); }
-function gemStep() { const W = widget, g = S.olGem, q = $('gemq'), d = $('gemdo'); if (!q) return; clearInterval(W.auto); d.innerHTML = ''; W.gemWait = false;
+function gemStep() { const W = widget, g = S.olGem, q = $('gemq'), d = $('gemdo'); if (!q) return; HXNOW = { key: 'gems', k: g.step, who: ['i', 'we', 'you'][g.step] }; clearInterval(W.auto); d.innerHTML = ''; W.gemWait = false;
   if (g.step === 0) { q.textContent = '"Watch," she says. "I start with 100-bags."'; let n = 0;
     W.auto = setInterval(() => { if (widget !== W) return clearInterval(W.auto); if (n < 5) { n++; gemMove(0, 1); gemSay(`${n * 100}`); return; }
       clearInterval(W.auto); g.step = 1; W.gemWait = true; save(); setTimeout(() => { if (widget === W) gemStep(); }, 700); }, 650); }
@@ -2890,12 +2889,12 @@ function gemTap(where, k) { const W = widget, g = S.olGem;
   if (g.step === 1) { if (where !== 't' || k !== 0) return gemSay(where === 't' ? 'The 100-bags first. Count with me.' : 'Leave those in. Add more.');
     gemMove(0, 1); gemSay(`${g.c[0] * 100}`); if (g.c[0] >= 10) { gemSay('1,000!'); $('gemq').textContent = '"Ten 100-bags," she says. "That is as many gems as one 1000-bag!"'; g.step = 2; W.gemWait = true; save(); setTimeout(() => { if (widget === W) gemStep(); }, 1800); } else save(); return; }
   if (where === 't') { if (!gemMove(k, 1)) gemSay(`No ${GEMKV[k]}-bags left.`); } else gemMove(k, -1); $('msg').textContent = ''; olSave(); }
-function gemCheck() { const W = widget, g = S.olGem, v = g.c[0] * 100 + g.c[1] * 10; W.tries++;
+function gemCheck() { const W = widget, g = S.olGem, v = g.c[0] * 100 + g.c[1] * 10; W.gemTries = (W.gemTries || 0) + 1;      /* [v131] her crate's tries are not the power table's */
   if (v < GEMNEED) { gemSay('Not yet!'); return olMsg('"Not yet," she says. "The buyer would get too few gems."'); }
   if (v > GEMNEED) { gemSay('Too many!'); return olMsg('"Too many," she says. "I would give away gems. Take some out."'); }
   gemSay('1,040!'); chime(); S.olGemDone = true; g.step = 3; save();      /* the crate stays packed in the picture */ olMsg('"Exactly 1,040," she says. "No 1000-bag, and the buyer gets every gem. Ten 100-bags did the job of a 1000-bag."', true);
-  $('gemq').textContent = 'Now the power. The blocks on your table are like her bags.'; $('gemdo').innerHTML = '<button class="btn" type="button" id="gemgo">Go to the power table</button>';
-  $('gemgo').onclick = () => { widget.tries = 0; olBenchTask(); }; }
+  $('gemq').textContent = 'Now the power. The blocks on your table are like her bags.'; $('gemdo').innerHTML = '<button class="btn" type="button" id="gemgo">Back to the power table</button>'; HXNOW = { key: 'gems', k: 3, who: 'end' }; const H = HX(); H.ex.gems = { k: 3, h: {}, done: true }; save();
+  $('leave').hidden = true; $('gemgo').onclick = () => { HXNOW = null; olBenchTask(); }; }
 /* the gem picture: her table of bags on the left, the buyer's crate on the right, and the trader herself */
 function olGeoG() { const top = 58, pad = 12, av = vh - top - 10, wide = vw > 1.2 * av, f = Math.max(11, Math.min(15, vw * .02));
   const tab = wide ? { x: pad, y: top + av * .28, w: vw * .5 - pad * 1.5, h: av * .72 } : { x: pad, y: top + av * .2, w: vw - 2 * pad, h: av * .36 };
@@ -2946,33 +2945,40 @@ function alienSvg(k, x, y, r, col) { const sh = ALIENS[k][1]; let b;
   if (sh === 'round') b = `<circle cx="${x}" cy="${y}" r="${r}"`; else if (sh === 'square') b = `<rect x="${x - r * .9}" y="${y - r * .9}" width="${r * 1.8}" height="${r * 1.8}" rx="3"`;
   else if (sh === 'tri') b = `<polygon points="${x},${y - r * 1.15} ${x + r * 1.1},${y + r * .9} ${x - r * 1.1},${y + r * .9}"`; else { let p = ''; for (let i = 0; i < 10; i++) { const a = (i * 36 - 90) * Math.PI / 180, q = i % 2 ? r * .62 : r * 1.25; p += `${f1(x + Math.cos(a) * q)},${f1(y + Math.sin(a) * q)} `; } b = `<polygon points="${p}"`; }
   const ey = sh === 'tri' ? y + r * .2 : y - r * .1; return `${b} fill="${col}" stroke="#0e1626" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${x - r * .32}" cy="${ey}" r="${r * .24}" fill="#fff"/><circle cx="${x + r * .32}" cy="${ey}" r="${r * .24}" fill="#fff"/><circle cx="${x - r * .28}" cy="${ey}" r="${r * .1}" fill="#0e1626"/><circle cx="${x + r * .36}" cy="${ey}" r="${r * .1}" fill="#0e1626"/>`; }
-function startSpecies() {
-  const cnt = [], slots = []; while (cnt.length < 4) { const n = 2 + rnd(7); if (!cnt.includes(n)) cnt.push(n); }
-  for (let j = 0; j < 4; j++) for (let i = 0; i < 8; i++) slots.push([i, j]); for (let i = slots.length - 1; i > 0; i--) { const j = rnd(i + 1); [slots[i], slots[j]] = [slots[j], slots[i]]; }
-  let k = 0, art = ''; cnt.forEach((n, a) => { for (let i = 0; i < n; i++) { const [gx, gy] = slots[k++]; art += alienSvg(a, 20 + gx * 34 + rnd(9) - 4, 19 + gy * 33 + rnd(7) - 3, 10.5, COLS[a]); } });
-  const w = widget = { kind: 'species', tries: 0, miss: 0, cnt, st: { h: [0, 0, 0, 0] } }, bar = { t: 'bar', cats: ALIENS.map((a, i) => ({ label: a[0], n: cnt[i] })), step: 1, top: 8 }, draw = () => $('pic').innerHTML = drawPic(bar, w.st);
+function startSpecies() {      /* [v131] the aliens the scanner sees are kept in the save (S.spec) until the graph is done, so going to the example and back, or leaving, keeps them */
+  let P = S.spec; if (!P || !Array.isArray(P.cnt) || P.cnt.length !== 4 || !Array.isArray(P.pos) || !Array.isArray(P.h)) { const cnt = [], slots = [], pos = []; while (cnt.length < 4) { const n = 2 + rnd(7); if (!cnt.includes(n)) cnt.push(n); }
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 8; i++) slots.push([i, j]); for (let i = slots.length - 1; i > 0; i--) { const j = rnd(i + 1); [slots[i], slots[j]] = [slots[j], slots[i]]; }
+    let k = 0; cnt.forEach((n, a) => { for (let i = 0; i < n; i++) { const [gx, gy] = slots[k++]; pos.push([a, 20 + gx * 34 + rnd(9) - 4, 19 + gy * 33 + rnd(7) - 3]); } });
+    P = S.spec = { cnt, pos, h: [0, 0, 0, 0], phase: 1 }; save(); }
+  const cnt = P.cnt, art = P.pos.map(([a, x, y]) => alienSvg(a, x, y, 10.5, COLS[a])).join('');
+  const w = widget = { kind: 'species', tries: 0, miss: 0, cnt, st: { h: P.h } }, bar = { t: 'bar', cats: ALIENS.map((a, i) => ({ label: a[0], n: cnt[i] })), step: 1, top: 8 }, draw = () => $('pic').innerHTML = drawPic(bar, w.st);
   toy(`<p class="eyebrow">Engine Core · task 2 of 3</p><p class="mw"><b>Maths word: bar graph.</b> A bar graph uses bars to show how many.</p><h3>Alien Species</h3>
     <div class="picrow"><div class="pic"><svg class="picsvg" viewBox="0 0 280 138" style="aspect-ratio:280/138" role="img" aria-label="Aliens of four kinds, mixed up"><rect width="280" height="138" rx="8" fill="#0e1a2e"/>${art}</svg>
     <p class="note">${ALIENS.map((a, i) => `<svg viewBox="0 0 26 26" width="20" height="20" style="vertical-align:middle" aria-hidden="true">${alienSvg(i, 13, 13, 9, COLS[i])}</svg> ${a[0]}`).join(' &nbsp; ')}</p></div>
-    <div class="pictext">${storyP('species')}<p class="note"><b>A finished example.</b> A farmer counts 5 hens and 3 goats. The hens' bar goes up to 5. The goats' bar goes up to 3. The hens' bar is 2 taller, so there are 2 more hens than goats.</p><p class="q" id="spq">Count each kind. Then tap the graph to build each bar.</p><div id="pic"></div><div id="spask"></div>
+    <div class="pictext">${storyP('species')}<p class="q" id="spq">Count each kind. Then tap the graph to build each bar.</p><div id="pic"></div><div id="spask"></div>
     <div class="field"><button class="btn" type="button" id="try">Save the graph</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
-  draw(); $('leave').onclick = leave;
-  $('pic').onclick = e => { if (w.phase === 2) return; const t = e.target.closest('[data-t]'); if (!t) return; const [i, v] = t.dataset.t.slice(2).split(',').map(Number); w.st.h[i] = w.st.h[i] === v ? v - 1 : v; beep(520, .04); draw(); };
+  draw(); $('leave').onclick = leave; hxMount('species');
+  $('pic').onclick = e => { if (w.phase === 2) return; const t = e.target.closest('[data-t]'); if (!t) return; const [i, v] = t.dataset.t.slice(2).split(',').map(Number); w.st.h[i] = w.st.h[i] === v ? v - 1 : v; save(); beep(520, .04); draw(); };
   $('try').onclick = () => { const m = $('msg'); if (w.st.h.every(h => !h)) { m.className = 'msg bad'; m.textContent = 'Tap the graph to build the bars.'; return; } w.tries++; const ok = w.st.h.filter((h, i) => h === cnt[i]).length;
     if (ok < 4) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = `${ok} of 4 bars are right. Count each kind again.`; return; }
     /* [Marc, 2026-11-21, agreed: Station Story v2, item 13] the graph now answers the crew's questions: which kind is most, and how many more. [v110, Marc's "all picks" of 29 November, the standards map's decision 1] one square for each alien is Grade 2 (2.MD.10), not 3.MD.3, which asks for a scaled graph */
-    w.phase = 2; chime(); m.className = 'msg good'; m.textContent = 'The scanner saves your graph. Now it can answer the crew.'; $('try').hidden = true;
-    const most = cnt.indexOf(Math.max(...cnt)), pairs = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if (cnt[a] > cnt[b]) pairs.push([a, b]); const [pa, pb] = pairs[rnd(pairs.length)];
+    chime(); m.className = 'msg good'; m.textContent = 'The scanner saves your graph. Now it can answer the crew.'; ask2(); };
+  const ask2 = () => { w.phase = 2; $('try').hidden = true; P.phase = 2; if (!P.pair) { const pairs = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if (cnt[a] > cnt[b]) pairs.push([a, b]); P.pair = pairs[rnd(pairs.length)]; } save();
+    const most = cnt.indexOf(Math.max(...cnt)), [pa, pb] = P.pair, m = $('msg');
     $('spq').textContent = 'Your graph is right. Use it to answer the crew.';
     $('spask').innerHTML = `<p class="q">Which creature will the crew meet most?</p><div class="field">${ALIENS.map((a, i) => `<button class="word" type="button" data-q1="${i}" style="text-transform:none">${a[0]}</button>`).join('')}</div><div id="spq2"></div>`;
-    $('spask').querySelectorAll('[data-q1]').forEach(b => b.onclick = () => { if (w.q1) return; w.tries++; if (+b.dataset.q1 !== most) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = `Not the ${a0(b.dataset.q1)}. Look for the tallest bar.`; return; }
-      w.q1 = true; b.classList.add('on'); beep(620, .06); m.className = 'msg good'; m.textContent = `Yes: the ${ALIENS[most][0]}.`;
+    const pick1 = b => { const i = +b.dataset.q1; if (w.q1) return; w.tries++; if (i !== most) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = `Not the ${a0(i)}: the ${a0(i)} bar is not the tallest. Look for the tallest bar.`; return; }
+      w.q1 = true; P.q1 = true; save(); b.classList.add('on'); beep(620, .06); m.className = 'msg good'; m.textContent = `Yes: the ${ALIENS[most][0]}.`; q2(); };
+    $('spask').querySelectorAll('[data-q1]').forEach(b => b.onclick = () => pick1(b));
+    const q2 = () => {
       $('spq2').innerHTML = `<p class="q">How many more ${ALIENS[pa][0]} than ${ALIENS[pb][0]}?</p><div class="field"><input id="ans" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="how many more"><button class="btn" type="button" id="sptry">Check</button></div>`;
       const an = $('ans'); an.oninput = () => { an.value = an.value.replace(/[^0-9]/g, '').slice(0, 1); }; an.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('sptry').click(); } };
       $('sptry').onclick = () => { if (an.value === '') { m.className = 'msg bad'; m.textContent = 'Write how many more.'; return; } w.tries++;
-        if (+an.value !== cnt[pa] - cnt[pb]) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = `Find the ${ALIENS[pa][0]} bar and the ${ALIENS[pb][0]} bar. How much taller is one than the other?`; return; }
-        taskWon('species', 'Count and graph, then read it: most, and how many more (Grade 2, 2.MD.10: one square for each; it leads to AERO 3.MD.3)', w.tries, w.miss, `${cnt[pa] - cnt[pb]} more ${ALIENS[pa][0]} than ${ALIENS[pb][0]}. Your crew knows who they will meet most on Voltara: the ${ALIENS[most][0]}.`); }; }); };
+        if (+an.value !== cnt[pa] - cnt[pb]) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = `Not ${+an.value}. Find the ${ALIENS[pa][0]} bar and the ${ALIENS[pb][0]} bar. How much taller is one than the other?`; return; }
+        delete S.spec; save(); taskWon('species', 'Count and graph, then read it: most, and how many more (Grade 2, 2.MD.10: one square for each; it leads to AERO 3.MD.3)', w.tries, w.miss, `${cnt[pa] - cnt[pb]} more ${ALIENS[pa][0]} than ${ALIENS[pb][0]}. Your crew knows who they will meet most on Voltara: the ${ALIENS[most][0]}.`); }; };
+    if (P.q1) { w.q1 = true; const b = $('spask').querySelector(`[data-q1="${most}"]`); if (b) b.classList.add('on'); q2(); } };
   const a0 = i => ALIENS[+i][0];
+  if (P.phase === 2) { $('spq').textContent = 'Your graph is right. Use it to answer the crew.'; ask2(); }      /* back from the example, or a reload: where the child left it */
 }
 /* 2-2 COORDINATE PLOTTING: follow the route, day by day, and mark the hidden star.
    [Source: Marc's page 2-2: "Space Cadets, our Navigation System's key part is lost. Retrieve it through a star map." His page wrote each point as sums, like (2+3, 5-2).]
@@ -2999,14 +3005,13 @@ function startHop() { if (!S.hopR) { S.hopR = hopRoute(); save(); } const R = S.
   const w = widget = { kind: 'hop', tries: 0, miss: 0, trail: R.t || (R.t = []), r: R };
   toy(`<p class="eyebrow" data-top>Navigation System · task 2 of 3</p><p class="mw"><b>Maths word: coordinates.</b> Two numbers for a point: along first, then up.</p><h3>Coordinate Plotting</h3>
     <div class="picrow"><div class="pic" id="pic"></div><div class="pictext"><p class="story">Space Cadets, the storm blew our Navigation System's key part off the station. Mission Control tracked it, day by day, to a hidden star. Here is its route.</p>
-    <p class="note"><b>A finished example.</b> A rover starts at (1, 1). Day 1: 2 right and 3 up. Now it is at (3, 4). Day 2: 1 left and 2 down. Now it is at (2, 2).</p>
     <p class="q">The station is at (${R.start[0]}, ${R.start[1]}).</p>
     <p class="note">After each day, tap where the part is on the chart. Write its two numbers. Your last tap marks the star.</p>
     <ul class="slip hopdays" style="list-style:none;padding-left:0">${R.days.map((d, i) => `<li><b>Day ${i + 1}:</b> ${hopWords(d)}. <span class="hpt"><span class="note">${i === n - 1 ? 'The star is at' : 'Now at'} (</span><input class="sm" data-d="${i}" data-k="0" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Day ${i + 1}, along"><span class="sep">,</span><input class="sm" data-d="${i}" data-k="1" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Day ${i + 1}, up"><span class="note">)</span></span></li>`).join('')}</ul>
     <div class="field"><button class="btn" type="button" id="try">Check my route</button><button class="btn quiet" type="button" id="hopundo">Undo a tap</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
   const draw = () => { $('pic').innerHTML = hopSvg(w); }, m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; }; draw();
   document.querySelectorAll('#toy .hopdays input').forEach(a => { const d = +a.dataset.d, k = +a.dataset.k; a.value = R.b[d][k]; a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 2); R.b[d][k] = a.value; save(); }; });
-  $('leave').onclick = leave; $('hopundo').onclick = () => { w.trail.pop(); save(); beep(380, .03); draw(); };
+  $('leave').onclick = leave; hxMount('hop'); $('hopundo').onclick = () => { w.trail.pop(); save(); beep(380, .03); draw(); };
   $('pic').onclick = e => { const t = e.target.closest('[data-t]'); if (!t || w.found) return; const p = t.dataset.t.slice(2).split(',').map(Number), l = w.trail[w.trail.length - 1]; if ((l && l[0] === p[0] && l[1] === p[1]) || w.trail.length >= 12) return; w.trail.push(p); save(); beep(520, .04); draw(); };
   $('try').onclick = () => { if (w.found) return; const B = R.b, same = (a, b) => a[0] === b[0] && a[1] === b[1], gap = B.findIndex(p => p[0] === '' || p[1] === '');
     if (gap === 0 && !w.trail.length && B.every(p => p[0] === '' && p[1] === '')) return no(`Start at the station, at (${R.start.join(', ')}). Follow Day 1. Tap where the part is, and write its two numbers.`);
@@ -3079,15 +3084,14 @@ function empShow() { const E = S.emp, w = widget = { kind: 'emp', tries: S.emp.t
     : `${E.r === 1 ? 'Life support' : 'The air pumps'} need${E.r === 1 ? 's' : ''} exactly ${E.need} units. Move blocks into the bin. Tap a block to move it. Tap it in the bin to take it back.`;
   toy(`<p class="eyebrow">Power Module · task 3 of 3 · round ${E.r} of 2</p><p class="mw"><b>Maths word: regroup.</b> To regroup is to swap 1 ten for 10 ones, or 1 hundred for 10 tens. The amount stays the same.</p><h3>Emergency Power</h3>
     <div class="picrow"><div class="pic" id="pic"></div><div class="pictext">${E.r === 1 && E.step === 'read' ? storyP('blocks') : E.r === 2 && E.step === 'read' ? '<p class="story">Life support is on. Then a second alarm: the air pumps are failing too.</p>' : ''}
-    ${E.step === 'send' ? '<p class="note"><b>A finished example.</b> A baker has 2 trays of 10 rolls and 3 single rolls. A customer wants 7. The baker opens one tray: now 1 tray and 13 single rolls. She hands over 7. Left: 1 tray and 6 rolls, which is 16.</p>' : ''}
     <p class="q">${q}</p>
     ${E.step === 'read' ? `<div class="field"><input id="ans" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="units"><span class="note">units</span></div>` : '<div class="field"><button class="btn quiet" type="button" id="brk" aria-pressed="false">Break a block</button><button class="btn quiet" type="button" id="empre">Start this round again</button></div>'}
     <div class="field"><button class="btn" type="button" id="try">${E.step === 'read' ? 'Check' : `Send the power to ${who}`}</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
   const m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; }, draw = f => { $('pic').innerHTML = empSvg(E, f); }, keep = () => { E.tries = w.tries; E.miss = w.miss; save(); }; draw();
-  $('leave').onclick = leave;
+  $('leave').onclick = leave; hxMount('blocks');
   if (E.step === 'read') { const a = $('ans'); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 4); }; a.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } };
     $('try').onclick = () => { if (a.value === '') return no('Count the blocks. Write how many units.'); w.tries++; keep();
-      if (+a.value !== empVal(E.store)) { w.miss++; keep(); return no('Count again. A big square is 1 hundred. A rod is 1 ten. A small cube is 1 one.'); }
+      if (+a.value !== empVal(E.store)) { w.miss++; keep(); return no(`${+a.value} is ${+a.value > empVal(E.store) ? 'more' : 'less'} than the cells hold. Count again. A big square is 1 hundred. A rod is 1 ten. A small cube is 1 one.`); }
       E.step = 'send'; save(); chime(); empShow(); }; return; }
   const brk = $('brk'); brk.onclick = () => { w.brk = !w.brk; brk.setAttribute('aria-pressed', w.brk ? 'true' : 'false'); brk.classList.toggle('on', w.brk); m.className = 'msg'; m.textContent = w.brk ? 'Tap a hundred or a ten in the cells to break it.' : ''; };
   $('empre').onclick = () => { E.store = { ...E.start }; E.bin = { h: 0, t: 0, o: 0 }; save(); beep(300, .05); m.textContent = ''; draw(); };
@@ -3124,11 +3128,10 @@ function cargoToggle(i) { const w = widget; if (!w || w.kind !== 'cargo' || w.do
 function startCargo() { const w = widget = { kind: 'cargo', on: new Set(S.cargoTry || []), tries: 0, miss: 0 };      /* the crates in the hold are kept if the cadet leaves */
   toy(`<p class="eyebrow">Navigation System · task 3 of 3</p><p class="mw"><b>Maths word: sum.</b> The sum is the answer when you add.</p><h3>Cargo Load</h3>
     <div class="picrow"><div class="pic" id="pic"></div><div class="pictext"><p class="story">Pack your ship for the flight to Voltara. Before the message broke, Voltara sent a supply list for its power tower: <b>energy cells</b> and <b>spare parts</b>. They have a star in the picture.</p><p class="story">Your hold has 7 places. The lift engines are set for exactly 30 tons. Heavier, and the ship cannot take off. Lighter, and it spins off course.</p>
-    <p class="note"><b>A finished example.</b> A trader must pack 3 bags that weigh exactly 10 kilograms. She tries 4, 2 and 3. That is 9: too light. She swaps the 3 for a 4. 4 + 2 + 4 = 10. Exactly 10.</p>
     <p class="q">Load 7 crates that weigh exactly 30 tons together. Voltara's two must be among them.</p><p class="note">Tap a crate to load it. Tap it in the hold to take it out. Add the weights yourself.</p>
     <div class="field"><span class="note">My 7 crates weigh</span><input id="ans" class="sm" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="My 7 crates weigh how many tons"><span class="note">tons.</span></div>
     <div class="field"><button class="btn" type="button" id="try">Check the load</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
-  $('pic').innerHTML = cargoSvg(w); $('leave').onclick = leave; const a = $('ans'), m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; };
+  $('pic').innerHTML = cargoSvg(w); $('leave').onclick = leave; hxMount('cargo'); const a = $('ans'), m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; };
   a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 2); };
   $('pic').onclick = e => { const t = e.target.closest('[data-c],[data-h]'); if (t) cargoToggle(+(t.dataset.c != null ? t.dataset.c : t.dataset.h))      /* [v91] no double question mark here: iPads older than iOS 13.4 cannot read it, and then the whole game stops before it starts (Marc, 2026-11-23, a student's iPad) */; };
   $('try').onclick = () => { if (w.done) return; const n = w.on.size; if (n < 7) return no(`The hold has 7 places. ${n ? `You loaded ${n}.` : 'It is empty.'} Fill all 7.`);
@@ -3139,6 +3142,214 @@ function startCargo() { const w = widget = { kind: 'cargo', on: new Set(S.cargoT
     const miss = CARGO_NEED.filter(i => !w.on.has(i)).map(i => CARGO[i][0].toLowerCase()); if (miss.length) { w.miss++; return no(`30 tons exactly. But Voltara's list asks for ${miss.join(' and ')}. Swap crates so ${miss.length > 1 ? 'they come' : 'it comes'} too, and keep the load at 30.`); }
     w.done = true; S.cargoPick = [...w.on]; delete S.cargoTry; $('pic').innerHTML = cargoSvg(w); chime(); m.className = 'msg good'; m.textContent = '30 tons exactly. The lift engines are ready.';
     setTimeout(() => { if (widget === w) taskWon('cargo', 'Adding weights to make exactly 30', w.tries, w.miss, 'The crates go aboard: 30 tons exactly. And look: a door was hiding behind the pile!'); }, 1200); }; }
+/* =====================================================================
+   [v131] HELP AFTER A MISS, ON THE STATION AND IN THE PLANET JUDGING  [Source: Marc, 10 December: "Yes." (the finished examples outside Tally
+   Station become help after a miss, done together); Marc, 8 December, choice A; Marc, 2 December; CLAUDE.md]. The same shape as Tally Station's
+   (version 128, see HELP AFTER A MISS there), so a child meets the same help everywhere:
+   1. The job opens straight away, with a quiet "Show me" beside Leave. No example comes first.
+   2. A miss: the job's own line says what the child's answer did.
+   3. A second miss: that line stays in view. Under it, the offer line and a "Do one together" button. It never opens by itself.
+   4. The example, done together: I do (the game does the first step, and says why), we do (the child, with the help in view), you do (the child alone).
+      Someone in the world tells it (Mission Control, the gem trader), about a different quantity, on smaller numbers. Its picture fills the picture area.
+   5. Its last button goes back to the same job, where the child left it. The offer comes again after two more misses.
+   6. An example left half-way opens where the child left it, even after the game is closed (S.hx.ex).
+   The misses are kept in the save (S.hx.miss), so leaving a job and coming back does not lose them. A job counts a miss where it always did (widget.miss).
+   ===================================================================== */
+const HXOFFER = 'Stuck? We can do a smaller one together first.' /* DRAFT line (the same as Tally Station's): main thread to check */;
+const HX = () => { const h = S.hx = S.hx || {}; h.miss = h.miss || {}; h.at = h.at || {}; h.ex = h.ex || {}; return h; };
+const hxMisses = job => HX().miss[job] || 0;
+const hxOffered = job => hxMisses(job) - (HX().at[job] || 0) >= 2;
+/* job: [the example, how to go back to the job] */
+const HXJOB = { fuel: ['hiker', () => startFuel()], drones: ['oddlock', () => startDrones()], alloc: ['gems', () => olStart('alloc')], species: ['farm', () => startSpecies()],
+  hop: ['rover', () => startHop()], blocks: ['baker', () => empShow()], cargo: ['bags', () => startCargo()], judge: ['dorr', () => startJudge()] };
+let HXNOW = null;      /* for the tests: the example open now, the step, and whose turn */
+function hxMount(job) { HXNOW = null; const w = widget; if (!w) return; w.hxJob = job; w.hxSeen = w.miss || 0; hxDraw(); }
+/* the quiet "Show me" sits beside Leave; after a second miss it moves under the job's line, with the offer */
+function hxDraw() { const w = widget, job = w && w.hxJob, L = $('leave'); if (!job || !L) return; const off = hxOffered(job); let b = $('hxshow'), row = document.querySelector('#toy .hxoffer');
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'hxshow'; b.onclick = () => hxShowMe(job); }
+  b.className = 'btn' + (off ? '' : ' quiet'); b.textContent = off ? 'Do one together' : 'Show me';
+  if (off) { if (!row) { row = document.createElement('div'); row.className = 'hxoffer'; row.innerHTML = `<p class="q hxline">${HXOFFER}</p><div class="field"></div>`; const m = $('msg'); m.parentNode.insertBefore(row, m.nextSibling); }
+    if (b.parentNode !== row.lastChild) row.lastChild.appendChild(b); }
+  else { if (row) row.remove(); if (b.nextSibling !== L) L.parentNode.insertBefore(b, L); } }
+/* after any tap or Enter: a new miss is kept, and a second one brings the offer */
+function hxWatch() { setTimeout(() => { const w = widget; if (!w || !w.hxJob) return; const d = (w.miss || 0) - (w.hxSeen || 0); if (d > 0) { HX().miss[w.hxJob] = hxMisses(w.hxJob) + d; w.hxSeen = w.miss; save(); } hxDraw(); }, 30); }
+document.addEventListener('click', hxWatch); document.addEventListener('keyup', e => { if (e.key === 'Enter') hxWatch(); });
+function hxShowMe(job) { const H = HX(), J = HXJOB[job]; if (!J) return; H.at[job] = hxMisses(job); const key = J[0], old = H.ex[key];
+  if (!old || old.done) H.ex[key] = { k: 0, h: {}, done: !!(old && old.done) }; if (HXNUM[key] && !H.ex[key].n) H.ex[key].n = HXNUM[key](); save(); try { speechSynthesis.cancel(); } catch (e) {}
+  if (key === 'gems') { if (old && old.done) S.olGem = null; return olGem(); }      /* the gem trader is drawn on the whole screen (v124.10); she keeps her own place in S.olGem */
+  HXEX[key](J[1]); }
+/* [v131] the example's numbers are never this child's numbers: each example takes the first set that shares no number with the child's own job.
+   Checked on 20,000 cadets in checks/help_after_miss_test.js. Kept with the example (S.hx.ex[key].n), so an example left half-way keeps its numbers. */
+const HXNUM = {
+  hiker: () => { const F = S.fuelP, bad = new Set(F ? [F.T, ...F.R1, ...F.R2, F.a1, F.a2, F.b1, F.b2, F.b3, F.r] : []), T = F ? F.T : 99;      /* a hike smaller than the tank, none of its 7 numbers the child's */
+    for (const a of [40, 50, 30, 45, 35, 55, 60, 42, 48, 52, 36, 44, 38, 46, 54, 58]) { if (a >= T || bad.has(a)) continue;
+      for (let u1 = 11; u1 <= 19; u1++) for (let f = 10; f <= 25; f++) for (let u2 = 21; u2 <= 39; u2++) { const b1 = a - u1, b2 = b1 + f, b3 = b2 - u2; if (b3 < 5) continue;
+        if (![u1, f, u2, b1, b2, b3].some(v => bad.has(v)) && new Set([a, u1, f, u2, b1, b2, b3]).size === 7) return [a, u1, f, u2]; } }
+    return [40, 15, 20, 30]; },
+  oddlock: () => { const on = new Set(S.wcode ? S.wcode.nums : []), pick = (pref, e) => pref.concat(Array.from({ length: 99 }, (_, i) => (i + 1) * 10 + e)).find(v => !on.has(v));      /* the same last digits as 58, 203, 96, 125, 34 */
+    return [pick([58, 48, 78], 8), pick([203, 213, 243], 3), pick([96, 86, 76], 6), pick([125, 135, 165], 5), pick([34, 44, 64], 4)]; },
+  farm: () => { const P = S.spec, cnt = P && P.cnt || [], d = P && P.pair ? cnt[P.pair[0]] - cnt[P.pair[1]] : -1, free = [2, 3, 4, 5, 6, 7, 8].filter(v => !cnt.includes(v)), out = [];
+    for (const h of free.slice().reverse()) for (const g of free) if (h > g && h - g !== d && !cnt.includes(h - g)) out.push([h, g]);
+    for (const h of free.slice().reverse()) for (const g of free) if (h > g && h - g !== d) out.push([h, g]);
+    return out[0] || [5, 3]; },
+  dorr: () => { const J = S.judge, ps = J ? J.ps : [], has = (k, v) => ps.some(P => P[k] === v);
+    const t = [41, 43, 44, 46, 47, 48, 52, 53, 54, 56].find(v => !has('t', v)) || 41, d = [23, 22, 24, 21, 26, 27, 19, 28].find(v => !has('d', v)) || 23, w = [2, 1, 0, 4, 6, 7, 8, 9].find(v => !has('w', v));
+    return [t, d, w === undefined ? 2 : w]; } };
+const hxBtn = (id, label, quiet) => `<button class="btn${quiet ? ' quiet' : ''}" type="button" id="${id}">${label}</button>`;
+/* one example, done together. o: key, eyebrow, title, intro, steps [{ who: 'i'|'we'|'you', say | ask, show, kind: 'num'|'pick'|'tap'|'pair', ans, opts, help: [3], got }],
+   end, go (the last button's words), pic(k, st) (the picture for step k: st.did, st.glow, st.bad) */
+function hxTog(o, back) { const H = HX(), s = H.ex[o.key] = H.ex[o.key] || { k: 0, h: {} }, n = o.steps.length; widget = { kind: 'hxex', key: o.key, tries: 0, miss: 0 };
+  const head = `<p class="eyebrow">${o.eyebrow}${s.k >= n ? '' : ' · an example, together'}</p><h3>${o.title}</h3>`;
+  const got = s.k ? `<div class="tjgot">${o.steps.slice(0, s.k).map(st => `<p>✓ ${st.got || st.say}</p>`).join('')}</div>` : '';
+  const page = (pic, desk) => toy(`${head}<div class="picrow"><div class="pic hxpic" id="hxpic">${pic}</div><div class="pictext">${got}${desk}</div></div>`);
+  const read = t => { try { speak(t); } catch (e) {} }, on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+  const goBack = () => { HXNOW = null; try { speechSynthesis.cancel(); } catch (e) {} save(); back(); };
+  if (s.k >= n) { HXNOW = { key: o.key, k: n, who: 'end' }; if (!s.done) { s.done = true; save(); }      /* done: the picture the child finished, and the way back */
+    page(o.pic(n, {}), `<p class="q"><b>${o.end}</b></p><div class="field">${hxBtn('hxgo', o.go)}${hxBtn('hxagain', 'Do it again', 1)}${hxBtn('hxread', 'Read to me', 1)}</div>`);
+    on('hxread', () => read(o.end)); on('hxgo', goBack); on('hxagain', () => { s.k = 0; s.h = {}; s.msg = ''; save(); hxTog(o, back); }); return; }
+  const st = o.steps[s.k];
+  if (st.who === 'i') { HXNOW = { key: o.key, k: s.k, who: 'i' }; const words = (s.k === 0 && o.intro ? o.intro + ' ' : '') + st.say;      /* I do: the game does it, and says why */
+    page(o.pic(s.k + 1, { did: s.k }), `${s.k === 0 && o.intro ? `<p class="story">${o.intro}</p>` : ''}<p class="q tjido">${st.say}</p><div class="field">${hxBtn('hxnext', 'Your turn')}${hxBtn('hxread', 'Read to me', 1)}${hxBtn('hxleave', 'Back to the job', 1)}</div>`);
+    on('hxread', () => read(words)); on('hxnext', () => { s.k++; save(); hxTog(o, back); }); on('hxleave', goBack); return; }
+  /* we do / you do: the child answers */
+  const kind = st.kind || 'num', we = st.who === 'we'; HXNOW = { key: o.key, k: s.k, who: st.who, kind, ans: st.ans };
+  const box = kind === 'num' ? `<div class="field"><input id="hxn" class="sm" inputmode="numeric" maxlength="4" aria-label="Your answer" autocomplete="off"><button class="btn" type="button" id="hxok">Check</button></div>`
+    : kind === 'pair' ? `<div class="field"><span class="note" style="display:inline">(</span><input id="hxa" class="sm" inputmode="numeric" maxlength="2" aria-label="along" autocomplete="off"><span class="sep">,</span><input id="hxb" class="sm" inputmode="numeric" maxlength="2" aria-label="up" autocomplete="off"><span class="note" style="display:inline">)</span><button class="btn" type="button" id="hxok">Check</button></div>`
+    : kind === 'pick' ? `<div class="field">${st.opts.map((x, i) => `<button class="btn quiet" type="button" data-hxpick="${i}">${x}</button>`).join('')}</div>` : '';
+  const words = st.ask + (we && st.show ? ' ' + st.show : '');
+  page(o.pic(s.k, { glow: we, bad: s.bad }), `<p class="tjwho">${we ? 'Now you, with help' : 'Now on your own'}</p><p class="q">${st.ask}</p>${we && st.show ? `<p class="tjshow">${st.show}</p>` : ''}${box}<div class="msg bad" id="hxmsg" role="status">${s.msg || ''}</div><div class="field">${hxBtn('hxread', 'Read to me', 1)}${hxBtn('hxleave', 'Back to the job', 1)}</div>`);
+  on('hxread', () => read(words)); on('hxleave', () => { s.msg = ''; s.bad = null; goBack(); });
+  const check = (val, shown) => { const ok = kind === 'pair' ? val[0] === st.ans[0] && val[1] === st.ans[1] : val === st.ans;
+    if (ok) { s.k++; s.msg = ''; s.bad = null; save(); beep(700, .08); return hxTog(o, back); }
+    const c = s.h[s.k] = (s.h[s.k] || 0) + 1; s.msg = (shown ? shown + ' ' : '') + st.help[Math.min(c, st.help.length) - 1]; if (kind === 'tap') s.bad = val; save(); beep(160, .2, 'square'); hxTog(o, back); };
+  if (kind === 'num') { const go = () => { const raw = ($('hxn').value || '').replace(/[^0-9]/g, ''); if (raw === '') return; check(+raw, `Not ${+raw}.`); };
+    on('hxok', go); $('hxn').oninput = () => { $('hxn').value = $('hxn').value.replace(/[^0-9]/g, '').slice(0, 4); }; $('hxn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }
+  if (kind === 'pair') { const go = () => { const a = ($('hxa').value || '').replace(/[^0-9]/g, ''), b = ($('hxb').value || '').replace(/[^0-9]/g, ''); if (a === '' || b === '') return; check([+a, +b], `Not (${+a}, ${+b}).`); };
+    on('hxok', go); ['hxa', 'hxb'].forEach(id => { $(id).oninput = () => { $(id).value = $(id).value.replace(/[^0-9]/g, '').slice(0, 2); }; $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }); }
+  if (kind === 'pick') document.querySelectorAll('#toy [data-hxpick]').forEach(b => b.onclick = () => check(st.opts[+b.dataset.hxpick], ''));
+  if (kind === 'tap') { const p = $('hxpic'); if (p) p.onclick = e => { const t = e.target.closest('[data-hxt]'); if (t) check(t.dataset.hxt, st.said ? st.said(t.dataset.hxt) : ''); }; } }
+/* the pictures' small marks, on the station's dark screens */
+const hxT = (x, y, t, o) => { o = o || {}; return `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 16}" font-weight="700" style="fill:${o.f || '#e8eef8'}"${o.stroke ? ' stroke="#0b1322" stroke-width="4" paint-order="stroke"' : ''}>${t}</text>`; };
+const hxGlow = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#ffe36b" fill-opacity=".14" stroke="#ffb23e" stroke-width="3" stroke-dasharray="7 5"/>`;
+const hxSv = (W, H, label, s) => `<svg class="picsvg" data-big viewBox="0 0 ${W} ${H}" style="aspect-ratio:${W}/${H};touch-action:manipulation" role="img" aria-label="${label}"><rect width="${W}" height="${H}" rx="12" fill="#0b1322"/>${s}</svg>`;
+const HXEX = {
+  /* ---- the fuel plan: a hiker's water, one walk at a time (40, 15, 20, 30: smaller than any tank) ---- */
+  hiker: back => { const [a, u1, f, u2] = HX().ex.hiker.n || [40, 15, 20, 30], b1 = a - u1, b2 = b1 + f, b3 = b2 - u2; hxTog({ key: 'hiker', eyebrow: 'Navigation System · Mission Control', title: 'A hiker\'s water', go: 'Back to the fuel plan',
+    intro: 'Mission Control says: "Plan it like a hike. A hiker keeps track of her water, one walk at a time."',
+    steps: [{ who: 'i', say: `She starts at camp with ${a} sips of water. The walk to the hut uses ${u1} sips. So she has ${b1} sips when she gets there.`, got: `At the hut: ${b1} sips.` },
+      { who: 'we', ask: `At the hut she fills her bottle with ${f} more sips. How many sips has she now?`, show: `She had ${b1}. Filling up gives her more: ${b1}, and ${f} more.`, ans: b2, got: `After filling up: ${b2} sips.`,
+        help: [`Filling up gives her more water, not less. Start from the ${b1} at the hut.`, `${b1} and ${f} more. Add the tens first, then the ones.`, `Check: start from ${b1}, then add the ${f} sips from the hut.`] },
+      { who: 'you', ask: `The walk home uses ${u2} sips. How many sips are left when she gets home?`, ans: b3, got: `At home: ${b3} sips left.`,
+        help: [`The walk uses water, so she has less. Start from ${b2}.`, `${b2} take away ${u2}. Take away the tens first, then the ones.`, `Check: start from the ${b2} sips after filling up.`] }],
+    end: `She gets home with ${b3} sips to spare. She worked out every walk, one after the other, from what was left before it.`,
+    pic: (k, st) => { const node = (x, y, lab, v, on) => `<circle cx="${x}" cy="${y}" r="17" fill="${on ? '#ffd25e' : '#9fe0d0'}" stroke="#0b1322" stroke-width="3"/>${hxT(x, y + 38, lab, { s: 15 })}` + (v !== '' ? `<rect x="${x - 34}" y="${y - 66}" width="68" height="32" rx="8" fill="#101a2c" stroke="#6db3ff" stroke-width="2"/>${hxT(x, y - 44, v, { s: 18, f: '#ffd25e' })}` : ''),
+        leg = (x1, y1, x2, y2, t, on, dy) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on ? '#ffb23e' : '#5a6d90'}" stroke-width="${on ? 5 : 3}" stroke-dasharray="${on ? '' : '8 6'}"/>${hxT((x1 + x2) / 2, (y1 + y2) / 2 + dy, t, { s: 15, f: '#ffd25e', stroke: 1 })}`;
+      return hxSv(640, 330, 'A hiker\'s walk: from camp to the hut, then home, with her water written at each stop',
+        `${hxT(320, 30, 'A hiker\'s water, in sips')}${leg(80, 250, 320, 130, 'uses ' + u1, st.did === 0, -16)}${leg(320, 130, 560, 250, 'uses ' + u2, k === 2, -16)}
+        ${node(80, 250, 'Camp', String(a))}${node(320, 130, 'The hut', k >= 1 ? String(b1) : '', k === 1)}${k >= 1 ? hxT(320, 196, 'fills up: + ' + f, { s: 15, f: '#9fc7ff' }) : ''}${k >= 2 ? `<rect x="360" y="48" width="98" height="32" rx="8" fill="#101a2c" stroke="#6fd08a" stroke-width="2"/>${hxT(409, 70, 'then ' + b2, { s: 17, f: '#6fd08a' })}` : ''}
+        ${node(560, 250, 'Home', k >= 3 ? String(b3) : '', k === 2)}${k === 1 && st.glow ? hxGlow(250, 40, 220, 180) : ''}`); } }, back); },
+  /* ---- the cannons' lock: a practice lock of five numbers; only the last digit matters ---- */
+  oddlock: back => { const N = HX().ex.oddlock.n || [58, 203, 96, 125, 34], [e, o, , o2] = N, ld = v => String(v).slice(-1); hxTog({ key: 'oddlock', eyebrow: 'Weapon System · Mission Control', title: 'A practice lock', go: 'Back to the cannons\' lock',
+    intro: 'Mission Control sends a small practice lock to your screen: "Cadets train on this one. Light the odd numbers, and it opens."',
+    steps: [{ who: 'i', say: `Look only at the last digit. ${e} ends in ${ld(e)}. ${ld(e)} is even, so ${e} stays dark.`, got: `${e} ends in ${ld(e)}: even. It stays dark.` },
+      { who: 'we', ask: `${o} ends in ${ld(o)}. Is ${o} odd or even?`, kind: 'pick', opts: ['Odd', 'Even'], ans: 'Odd', show: `Only the last digit matters: the ${ld(o)}. Odd numbers end in 1, 3, 5, 7 or 9.`, got: `${o} ends in ${ld(o)}: odd. It lights up.`,
+        help: [`Look only at the ${ld(o)} at the end. Is ${ld(o)} odd or even?`, `Odd numbers end in 1, 3, 5, 7 or 9. Is ${ld(o)} one of them?`, `Check: the last digit of ${o} is ${ld(o)}.`] },
+      { who: 'you', ask: 'One number in the bottom row is odd. Which one?', kind: 'pick', opts: [N[2], N[3], N[4]].map(String), ans: String(o2), got: `${o2} ends in ${ld(o2)}: odd. It lights up.`,
+        help: ['Look only at the last digit of each number.', `${N[2]} ends in ${ld(N[2])}, and ${N[4]} ends in ${ld(N[4])}. What does ${o2} end in?`, 'Find the one whose last digit is 1, 3, 5, 7 or 9.'] }],
+    end: `${o} and ${o2} glow, and the practice lock clicks open. Each number was judged by its last digit alone.`,
+    pic: (k, st) => { const lit = i => (i === 1 && k >= 2) || (i === 3 && k >= 3), look = i => (i === 0 && k >= 1) || (i === 1 && k === 1 && st.glow);
+      const tile = (i, x, y) => { const t = String(N[i]), on = lit(i); return `<rect x="${x}" y="${y}" width="150" height="70" rx="10" fill="${on ? '#6db3ff' : '#101a2c'}" stroke="#5a6d90" stroke-width="2"/><text x="${x + 75}" y="${y + 47}" text-anchor="middle" font-size="34" font-weight="700" style="fill:${on ? '#0b1322' : '#e8eef8'}">${t.slice(0, -1)}<tspan style="fill:${look(i) ? '#ffd25e' : on ? '#0b1322' : '#e8eef8'}">${t.slice(-1)}</tspan></text>` + (look(i) ? `<circle cx="${x + 75 + (t.length - 1) * 9.5}" cy="${y + 35}" r="22" fill="none" stroke="#ffd25e" stroke-width="3"/>` : ''); };
+      return hxSv(640, 300, `A practice lock: ${N[0]} and ${N[1]} on top, ${N[2]}, ${N[3]} and ${N[4]} below`, `${hxT(320, 30, 'THE PRACTICE LOCK', { s: 15, f: '#9fc7ff' })}${tile(0, 150, 60)}${tile(1, 340, 60)}${tile(2, 55, 170)}${tile(3, 245, 170)}${tile(4, 435, 170)}${k === 2 ? hxGlow(45, 160, 550, 90) : ''}`); } }, back); },
+  /* ---- the species scanner: a farmer's hens and goats, and her bar graph ---- */
+  farm: back => { const [nh, ng] = HX().ex.farm.n || [5, 3]; hxTog({ key: 'farm', eyebrow: 'Engine Core · Mission Control', title: 'A farmer\'s graph', go: 'Back to the scanner',
+    intro: 'Mission Control says: "A farmer on Earth made a graph like yours, of her hens and her goats."',
+    steps: [{ who: 'i', say: `She counts her hens: ${nh}. So the hens' bar goes up to ${nh}.`, got: `Hens: ${nh}. The bar goes up to ${nh}.` },
+      { who: 'we', kind: 'tap', ask: 'Count the goats. Then tap the graph where the goats\' bar should stop.', show: 'Count the goats in the yard, one at a time. The goats\' bar stops at that number.', ans: String(ng), got: `Goats: ${ng}. The bar goes up to ${ng}.`,
+        said: v => `That bar stops at ${v}.`, help: ['Count the goats again: touch each one once.', 'Tap in the goats\' column, at the number of goats you counted.', 'Check: the goats are grey, with horns.'] },
+      { who: 'you', ask: 'How many more hens than goats?', ans: nh - ng, got: `${nh - ng} more hens than goats.`,
+        help: ['Look at the two bars. How much taller is the hens\' bar?', 'Count up from the top of the goats\' bar to the top of the hens\' bar.', 'Check: read where each bar stops.'] }],
+    end: `Her graph shows it at a glance: ${nh - ng} more hens than goats. The taller bar is the bigger group.`,
+    pic: (k, st) => { const hen = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="12" fill="#f3e3b5" stroke="#0b1322" stroke-width="2"/><circle cx="${x + 14}" cy="${y - 10}" r="7" fill="#f3e3b5" stroke="#0b1322" stroke-width="2"/><path d="M${x + 20} ${y - 11} l7 2 -7 2z" fill="#ffb23e"/><path d="M${x + 12} ${y - 18} l3 -5 3 5z" fill="#ff7a6b"/>`,
+        goat = (x, y) => `<rect x="${x - 20}" y="${y - 12}" width="40" height="22" rx="9" fill="#a9b4c4" stroke="#0b1322" stroke-width="2"/><circle cx="${x + 20}" cy="${y - 14}" r="8" fill="#a9b4c4" stroke="#0b1322" stroke-width="2"/><path d="M${x + 17} ${y - 21} q-4 -8 3 -11 M${x + 23} ${y - 21} q2 -8 7 -9" stroke="#e8eef8" stroke-width="2.5" fill="none"/><path d="M${x - 14} ${y + 10} v9 M${x + 12} ${y + 10} v9" stroke="#0b1322" stroke-width="3"/>`;
+      let s = `<rect x="12" y="44" width="290" height="276" rx="10" fill="#1d3322" stroke="#5a6d90"/>${hxT(157, 34, 'The yard', { s: 15 })}`;
+      for (let i = 0; i < nh; i++) s += hen(44 + (i % 4) * 66 + (Math.floor(i / 4) % 2) * 14, 84 + Math.floor(i / 4) * 50);
+      for (let i = 0; i < ng; i++) s += goat(44 + (i % 4) * 66 + (Math.floor(i / 4) % 2) * 10, 214 + Math.floor(i / 4) * 56);
+      const gx = 380, gy = 290, top = 8, uh = 30, bw = 80, X = i => gx + 30 + i * 110, h = [k >= 1 ? nh : 0, k >= 2 ? ng : 0];
+      for (let v = 0; v <= top; v++) s += `<line x1="${gx}" y1="${gy - v * uh}" x2="${gx + 240}" y2="${gy - v * uh}" stroke="${v ? '#33476a' : '#e8eef8'}" stroke-width="${v ? 1 : 2}"/>${hxT(gx - 10, gy - v * uh + 6, v, { a: 'end', s: 15 })}`;
+      s += `<line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy - top * uh - 10}" stroke="#e8eef8" stroke-width="2"/>${hxT(gx + 120, 34, 'Her graph', { s: 15 })}`;
+      ['Hens', 'Goats'].forEach((l, i) => { if (h[i]) s += `<rect x="${X(i)}" y="${gy - h[i] * uh}" width="${bw}" height="${h[i] * uh}" rx="3" fill="${i ? '#a9b4c4' : '#f3e3b5'}"/>`; s += hxT(X(i) + bw / 2, gy + 22, l, { s: 15 }); });
+      if (st.did === 0) s += hxGlow(X(0) - 8, gy - top * uh - 6, bw + 16, top * uh + 12);
+      if (k === 1) { s += hxGlow(X(1) - 8, gy - top * uh - 6, bw + 16, top * uh + 12); if (st.bad) s += `<rect x="${X(1)}" y="${gy - +st.bad * uh}" width="${bw}" height="${+st.bad * uh}" rx="3" fill="#ff7a6b" fill-opacity=".45"/>`;
+        for (let v = 1; v <= top; v++) s += `<rect data-hxt="${v}" x="${X(1) - 6}" y="${gy - v * uh - uh / 2}" width="${bw + 12}" height="${uh}" fill="transparent" style="cursor:pointer"/>`; }
+      return hxSv(640, 330, `A yard with ${nh} hens and ${ng} goats, and a bar graph of hens and goats`, s); } }, back); },
+  /* ---- the star hop: a rover's days on a small grid, 0 to 6 ---- */
+  rover: back => hxTog({ key: 'rover', eyebrow: 'Navigation System · Mission Control', title: 'A rover\'s route', go: 'Back to the star chart',
+    intro: 'Mission Control says: "Our test rover drove a route like yours, on a small grid."',
+    steps: [{ who: 'i', say: 'The rover starts at (1, 1). Day 1: 2 right and 3 up. Now it is at (3, 4): 3 along, and 4 up.', got: 'Day 1: (3, 4).' },
+      { who: 'we', kind: 'tap', ask: 'Day 2: 1 left and 2 down. Tap where the rover is now.', show: 'Start at (3, 4), where Day 1 ended. 1 left: along goes back to 2. 2 down: up goes down to 2.', ans: '2,2', got: 'Day 2: (2, 2).',
+        said: v => { const [a, b] = v.split(','); return `That dot is ${a} along, ${b} up.`; }, help: ['Start from where Day 1 ended, at (3, 4).', 'Left and right change the first number. Up and down change the second.', 'Check: 1 left from 3 along, then 2 down from 4 up.'] },
+      { who: 'you', kind: 'pair', ask: 'Day 3: 3 right and 1 up. Where is the rover now? Write along first, then up.', ans: [5, 3], got: 'Day 3: (5, 3).',
+        help: ['Start from where Day 2 ended, at (2, 2).', 'Right adds to the first number. Up adds to the second.', 'Check: along first, then up.'] }],
+    end: 'The rover\'s route ends at (5, 3). Each day starts where the day before ended.',
+    pic: (k, st) => { const X = x => 120 + x * 66, Y = y => 440 - y * 66, P = [[1, 1], [3, 4], [2, 2], [5, 3]]; let s = '';
+      for (let i = 0; i <= 6; i++) s += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(6)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1.5 : 2.5}"/><line x1="${X(0)}" y1="${Y(i)}" x2="${X(6)}" y2="${Y(i)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1.5 : 2.5}"/>${hxT(X(i), Y(0) + 28, i, { s: 18 })}${hxT(X(0) - 20, Y(i) + 6, i, { s: 18 })}`;
+      const n = Math.min(k, 3), pts = P.slice(0, n + 1); if (n) s += `<polyline points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="none" stroke="#ffb23e" stroke-width="4" stroke-linejoin="round"/>`;
+      pts.forEach((p, i) => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i === pts.length - 1 ? 11 : 7}" fill="${i ? '#ffb23e' : '#9fe0d0'}" stroke="#0b1322" stroke-width="2"/>`; if (i) s += hxT(X(p[0]) + 26, Y(p[1]) - 14, `(${p.join(', ')})`, { s: 17, f: '#ffd25e', stroke: 1 }); });
+      if (k === 1 && st.glow) s += `<path d="M${X(3)} ${Y(4)} H${X(2)} V${Y(2)}" fill="none" stroke="#ffd25e" stroke-width="3" stroke-dasharray="8 6"/>`;
+      if (st.bad && k === 1) { const [a, b] = st.bad.split(',').map(Number); s += `<circle cx="${X(a)}" cy="${Y(b)}" r="11" fill="none" stroke="#ff7a6b" stroke-width="4"/>`; }
+      if (k === 1) for (let x = 0; x <= 6; x++) for (let y = 0; y <= 6; y++) s += `<circle data-hxt="${x},${y}" cx="${X(x)}" cy="${Y(y)}" r="26" fill="transparent" style="cursor:pointer"/>`;
+      s += `<rect x="${X(0) - 8}" y="12" width="14" height="14" rx="3" fill="#9fe0d0"/>${hxT(X(0) + 12, 25, '= where the rover starts', { a: 'start', s: 15, f: '#9fe0d0' })}`;
+      return hxSv(600, 490, 'A small grid from 0 to 6, with the rover\'s route drawn day by day', s); } }, back),
+  /* ---- emergency power: a baker's trays of 10 rolls, and a customer who wants 7 ---- */
+  baker: back => hxTog({ key: 'baker', eyebrow: 'Power Module · Mission Control', title: 'A baker\'s rolls', go: 'Back to the power cells',
+    intro: 'Mission Control says: "A baker has the same problem as you, with bread rolls. Her trays hold 10 rolls each."',
+    steps: [{ who: 'i', say: 'She has 2 trays of 10 rolls and 3 single rolls: 23 rolls. A customer wants 7. There are only 3 single rolls, so she opens one tray. Now she has 1 tray and 13 single rolls. Still 23 rolls.', got: 'She opens a tray: 1 tray and 13 single rolls.' },
+      { who: 'we', ask: 'She hands the customer 7 single rolls. How many single rolls are left?', show: 'There are 13 single rolls. 7 go into the customer\'s bag.', ans: 6, got: '6 single rolls are left.',
+        help: ['Count the single rolls on the counter. Take away the 7 in the bag.', '13 take away 7. Take away 3 to make 10, then 4 more.', 'Check: only the single rolls, not the tray.'] },
+      { who: 'you', ask: 'How many rolls has the baker now, the tray and the single rolls together?', ans: 16, got: 'She has 16 rolls left.',
+        help: ['The tray holds 10 rolls. Add the single rolls.', '10, and the 6 single rolls.', 'Check: 1 tray of 10, and 6 single rolls.'] }],
+    end: 'Opening a tray did not change how many rolls she had. It let her hand over exactly 7.',
+    pic: (k, st) => { const roll = (x, y, c) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="10" fill="${c || '#e0a85a'}" stroke="#5b3a12" stroke-width="2"/><path d="M${x - 6} ${y - 3} q6 -5 12 0" stroke="#5b3a12" stroke-width="1.5" fill="none"/>`,
+        tray = (x, y, n, open) => { let s = `<rect x="${x}" y="${y}" width="170" height="80" rx="8" fill="${open ? '#3a2a1a' : '#6b4a2a'}" stroke="#e8eef8" stroke-width="2" stroke-dasharray="${open ? '6 5' : ''}"/>`; for (let i = 0; i < n; i++) s += roll(x + 22 + (i % 5) * 31, y + 24 + Math.floor(i / 5) * 32); return s; };
+      const opened = k >= 1, singles = k >= 2 ? 6 : opened ? 13 : 3, bag = k >= 2 ? 7 : 0; let s = `${hxT(170, 34, 'Her counter', { s: 15 })}`;
+      s += tray(30, 50, 10, false) + (opened ? tray(220, 50, 0, true) + hxT(305, 96, 'empty tray', { s: 13, f: '#93a6c4' }) : tray(220, 50, 10, false));
+      for (let i = 0; i < singles; i++) s += roll(48 + (i % 7) * 36, 175 + Math.floor(i / 7) * 34, i >= 3 && opened && k < 2 ? '#f0c27a' : '');
+      s += `<path d="M450 160 h120 l-14 120 h-92z" fill="#c9b48a" stroke="#0b1322" stroke-width="2"/>${hxT(510, 150, 'The customer\'s bag', { s: 14 })}`; for (let i = 0; i < bag; i++) s += roll(478 + (i % 3) * 30, 195 + Math.floor(i / 3) * 26);
+      if (k === 1 && st.glow) s += hxGlow(26, 152, 270, 90);
+      return hxSv(640, 300, 'A baker\'s counter: trays of 10 rolls, single rolls, and a customer\'s bag', s); } }, back),
+  /* ---- the cargo scale: a trader packs 3 bags that weigh exactly 10 kilograms ---- */
+  bags: back => hxTog({ key: 'bags', eyebrow: 'Navigation System · Mission Control', title: 'A trader\'s bags', go: 'Back to the cargo',
+    intro: 'Mission Control says: "A trader at the dock packs like you do. Her buyer wants 3 bags that weigh exactly 10 kilograms."',
+    steps: [{ who: 'i', say: 'She tries the 4, the 2 and the 3. 4 and 2 make 6. 6 and 3 make 9. That is 9 kilograms: 1 too light.', got: '4 + 2 + 3 = 9: too light, by 1.' },
+      { who: 'we', ask: 'She swaps the 3 for another bag. Which bag makes exactly 10?', kind: 'pick', opts: ['2 kg', '4 kg', '5 kg'], ans: '4 kg', show: '9 is 1 kilogram too light. The new bag must be 1 kilogram heavier than the 3.', got: '4 + 2 + 4 = 10. Exactly 10.',
+        help: ['9 was 1 too light. Which bag is 1 heavier than the 3?', 'Add it up: 4, and 2, and the new bag. Which one makes 10?', 'Check: the new bag must make the load heavier, by just 1.'] },
+      { who: 'you', ask: 'A second buyer wants 3 bags of exactly 10 kilograms too. She packs the 5 and the 2. Which bag is the third?', kind: 'pick', opts: ['2 kg', '3 kg', '4 kg'], ans: '3 kg', got: '5 + 2 + 3 = 10.',
+        help: ['Add the 5 and the 2 first. How many more make 10?', '5 and 2 make 7. What do you add to 7 to make 10?', 'Check: the three bags together must make 10.'] }],
+    end: 'Both buyers get exactly 10 kilograms. She added the bags herself, then swapped one when the total was off.',
+    pic: (k, st) => { const bag = (x, y, t, c) => `<path d="M${x} ${y + 14} q0 -14 14 -14 h44 q14 0 14 14 v52 q0 10 -10 10 h-52 q-10 0 -10 -10z" fill="${c || '#cf9a55'}" stroke="#2b1a00" stroke-width="2"/><rect x="${x + 16}" y="${y + 26}" width="40" height="28" rx="5" fill="rgba(6,9,18,.86)"/>${hxT(x + 36, y + 47, t, { s: 17 })}`;
+      const crate = (x, y, ws, glow) => { let s = `<rect x="${x}" y="${y}" width="290" height="110" rx="10" fill="#101a2c" stroke="${glow ? '#ffb23e' : '#5a6d90'}" stroke-width="${glow ? 3 : 2}" stroke-dasharray="7 5"/>`; ws.forEach((w, i) => s += w ? bag(x + 14 + i * 92, y + 16, w + ' kg') : `<rect x="${x + 14 + i * 92}" y="${y + 16}" width="72" height="76" rx="10" fill="none" stroke="#5a6d90" stroke-width="2" stroke-dasharray="5 5"/>${hxT(x + 50 + i * 92, y + 62, '?', { s: 24, f: '#93a6c4' })}`); return s; };
+      let s = `${hxT(320, 30, 'Her bench: bags of 2, 3, 4 and 5 kilograms')}`; [2, 3, 4, 5].forEach((w, i) => s += bag(130 + i * 100, 44, w + ' kg'));
+      s += hxT(170, 150, 'The first buyer', { s: 15 }) + crate(25, 160, k >= 2 ? [4, 2, 4] : [4, 2, 3], k === 1 && st.glow);
+      if (k >= 1) s += hxT(170, 296, k >= 2 ? '10 kg' : '9 kg: too light', { s: 16, f: k >= 2 ? '#6fd08a' : '#ff9486' });
+      s += hxT(470, 150, 'The second buyer', { s: 15 }) + crate(325, 160, k >= 3 ? [5, 2, 3] : [5, 2, 0], k === 2); if (k >= 3) s += hxT(470, 296, '10 kg', { s: 16, f: '#6fd08a' });
+      return hxSv(640, 310, 'A trader\'s bench of bags, and two buyers\' crates of three bags each', s); } }, back),
+  /* ---- the judging: Planet Dorr, an old probe card ---- */
+  dorr: back => { const [t, d, w] = HX().ex.dorr.n || [41, 23, 2], wOk = w >= 3, r10 = Math.round(t / 10) * 10, lo = Math.floor(t / 10) * 10; hxTog({ key: 'dorr', eyebrow: 'Project Second Home · Mission Control', title: 'An old probe card', go: 'Back to the probe\'s planets',
+    intro: 'Mission Control shows you an old probe card: "Planet Dorr. We judged it last year. Judge it with me."',
+    steps: [{ who: 'i', say: `Dorr is ${t} °C. People need 0 to 30 °C. ${t} is more than 30, so its temperature gets ✗.`, got: `Temperature: ${t} °C. ✗` },
+      { who: 'we', ask: `A day on Dorr lasts ${d} hours. People need a day from 18 to 30 hours. Does it fit?`, kind: 'pick', opts: ['✓ It fits', '✗ It does not'], ans: '✓ It fits', show: `Is ${d} at least 18? Is it at most 30?`, got: `Day: ${d} hours. ✓`,
+        help: [`${d} is more than 18. Is it more than 30?`, `A day from 18 to 30 hours fits. ${d} is between them.`, `Check: compare ${d} with 18, then with 30.`] },
+      { who: 'you', ask: `Dorr has water on ${w} of its 10 parts. People need water on at least 3. Does it fit?`, kind: 'pick', opts: ['✓ It fits', '✗ It does not'], ans: wOk ? '✓ It fits' : '✗ It does not', got: `Water: ${w} parts. ${wOk ? '✓' : '✗'}`,
+        help: [`At least 3 means 3 or more. Is ${w} that many?`, `Compare ${w} with 3. Is it 3 or more?`, `Check: compare ${w} with 3.`] },
+      { who: 'you', ask: `For the report, round Dorr's temperature of ${t} °C to the nearest 10.`, ans: r10, got: `About ${r10} °C.`,
+        help: [`${t} is between ${lo} and ${lo + 10}. Which is it nearer?`, `From ${lo} up to ${t} is ${t - lo}. From ${t} up to ${lo + 10} is ${lo + 10 - t}.`, `Check: the ten nearest to ${t}.`] }],
+    end: `Dorr has ${wOk ? 'a ✗ mark' : 'two ✗ marks'}, so it is not worth a closer look. Each fact was compared with what people need, one at a time.`,
+    pic: (k, st) => { const row = (y, lab, v, mark, glow) => `${glow ? hxGlow(60, y - 30, 520, 44) : ''}${hxT(80, y, lab, { a: 'start', s: 20, f: '#9fb0c8' })}${hxT(420, y, v, { a: 'end', s: 22 })}` + (mark ? hxT(520, y + 2, mark, { s: 30, f: mark === '✓' ? '#6fd08a' : '#ff7a6b' }) : `<rect x="500" y="${y - 24}" width="40" height="34" rx="6" fill="none" stroke="#5a6d90" stroke-width="2"/>`);
+      let s = `<rect x="40" y="48" width="560" height="282" rx="14" fill="#101a2c" stroke="#5a6d90" stroke-width="2"/><circle cx="96" cy="100" r="30" fill="#b86a4a" stroke="#0b1322" stroke-width="2"/>${hxT(140, 110, 'Dorr', { a: 'start', s: 28 })}`;
+      s += row(180, 'Temperature', t + ' °C', k >= 1 ? '✗' : '', st.did === 0) + row(240, 'One day lasts', d + ' hours', k >= 2 ? '✓' : '', k === 1 && st.glow) + row(300, 'Water', w + ' of 10 parts', k >= 3 ? (wOk ? '✓' : '✗') : '', k === 2);
+      s += hxT(320, 30, 'People need: 0 to 30 °C · a day from 18 to 30 hours · water on at least 3 of 10 parts', { s: 14, f: '#9fc7ff' });
+      if (k === 3) s += hxT(320, 365, 'The temperature, rounded to the nearest 10: ?', { s: 18, f: '#ffd25e' }); if (k >= 4) s += hxT(320, 365, `The temperature, rounded to the nearest 10: about ${r10} °C`, { s: 18, f: '#6fd08a' });
+      return hxSv(640, 390, 'An old probe card for Planet Dorr: its temperature, its day and its water', s); } }, back); } };
 function cargoCrate(X, Y, z, i) {
   crateBox(X, Y, z, ['#cf9a55', '#b98042', '#a8743a', '#c08a48'][i % 4]); cx.fillStyle = 'rgba(6,9,18,.86)'; rr(X + z * .16, Y + z * .3, z * .68, z * .4, 4); cx.fill();
   cx.fillStyle = '#fff'; cx.font = `700 ${z * .3}px "Chakra Petch", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(CARGO[i][1] + ' t', X + z * .5, Y + z * .51); cx.textBaseline = 'alphabetic';
@@ -14965,25 +15176,26 @@ function jSvg(J) { const card = (P, i) => { const x = 14 + i * 210; return `<g><
   J.ps.forEach((P, i) => { const X = gx + 40 + i * 150; bars += `<rect x="${X}" y="${gy + gh - P.w * gh / 10}" width="${bw}" height="${P.w * gh / 10}" fill="#4fa3e0"/><text x="${X + bw / 2}" y="${gy + gh + 20}" text-anchor="middle" font-size="14" font-weight="700" style="fill:#e8eef8">${P.n}</text>`; });
   return `<svg class="picsvg" viewBox="0 0 650 400" style="aspect-ratio:650/400" role="img" aria-label="Data cards for three planets, and a bar graph of their water"><rect width="650" height="400" rx="12" fill="#0b1322"/><text x="325" y="28" text-anchor="middle" font-size="15" font-weight="700" style="fill:#9fc7ff">PROBE DATA · PROJECT SECOND HOME</text>${J.ps.map(card).join('')}
     <text x="${gx}" y="${gy - 14}" font-size="14" font-weight="700" style="fill:#e8eef8">Water: how many of 10 parts of the planet are water</text>${bars}<line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy + gh}" stroke="#e8eef8" stroke-width="2"/><line x1="${gx}" y1="${gy + gh}" x2="${gx + 450}" y2="${gy + gh}" stroke="#e8eef8" stroke-width="2"/></svg>`; }
-function startJudge() { if (!S.judge || S.judge.done) { const prev = S.judge; S.judge = jMake((S.seed || 7) + ((prev && prev.round) || 0) * 101); S.judge.round = prev ? (prev.round || 0) + 1 : 0; save(); } const J = S.judge, w = widget = { kind: 'judge', tries: 0, miss: 0 }, F = ['t', 'd', 'w'], FN = { t: 'temperature', d: 'day', w: 'water' };
+function startJudge() { if (!S.judge || S.judge.done) { const prev = S.judge; S.judge = jMake((S.seed || 7) + ((prev && prev.round) || 0) * 101); S.judge.round = prev ? (prev.round || 0) + 1 : 0; const H = HX(); H.miss.judge = 0; H.at.judge = 0; delete H.ex.dorr; save(); }      /* [v131] new planets: the misses start again, and Dorr's numbers are chosen again */ const J = S.judge, w = widget = { kind: 'judge', tries: 0, miss: 0 }, F = ['t', 'd', 'w'], FN = { t: 'temperature', d: 'day', w: 'water' };
   const markRow = (P, i) => `<tr><td><b>${P.n}</b></td>${F.map((k, j) => `<td><button class="word" type="button" data-m="${i * 3 + j}" style="min-width:2.6em">${J.marks[i * 3 + j] === true ? '✓' : J.marks[i * 3 + j] === false ? '✗' : '?'}</button></td>`).join('')}</tr>`;
   toy(`<p class="eyebrow" data-top>Project Second Home · the probe</p><p class="mw"><b>Maths word: compare.</b> To compare is to find which is more, which is less, or if they are the same.</p><h3>Judge a planet</h3><div class="picrow"><div class="pic" id="pic"></div><div class="pictext">
     <p class="story">Mission Control's probe found three new planets. Earth wants to know: is any of them worth a closer look? Read the probe's data.</p>
     <p class="note"><b>What people need:</b> a temperature from 0 to 30 °C. A day from 18 to 30 hours. Water on at least 3 of 10 parts.</p>
-    <p class="note"><b>A finished example.</b> Planet Dorr: 41 °C, a day of 20 hours, water on 5 parts. 41 is more than 30, so its temperature gets ✗. 20 is from 18 to 30, so its day gets ✓. 5 is at least 3, so its water gets ✓.</p>
     <p class="q">Mark each fact. Tap a box to change it: ✓ if it fits what people need, ✗ if it does not.</p>
     <table class="tt fct" style="flex:none"><tr><th></th><th>Temperature</th><th>Day</th><th>Water</th></tr>${J.ps.map(markRow).join('')}</table>
     <div id="jnext"></div><div class="field"><button class="btn" type="button" id="try">Check my marks</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
-  $('pic').innerHTML = jSvg(J); $('leave').onclick = leave; const m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; };
+  $('pic').innerHTML = jSvg(J); $('leave').onclick = leave; hxMount('judge'); const m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; };
   document.querySelectorAll('#toy [data-m]').forEach(b => b.onclick = () => { if (J.step !== 'mark') return; const i = +b.dataset.m; J.marks[i] = J.marks[i] === true ? false : J.marks[i] === false ? null : true; b.textContent = J.marks[i] === true ? '✓' : J.marks[i] === false ? '✗' : '?'; save(); beep(500, .03); });
   const chooseStep = () => { $('try').hidden = true; $('jnext').innerHTML = `<p class="q">Which planet is worth a closer look?</p><div class="field">${J.ps.map((P, i) => `<button class="btn quiet" type="button" data-j="${i}">${P.n}</button>`).join('')}</div><div id="jround"></div>`;
     document.querySelectorAll('#toy [data-j]').forEach(b => b.onclick = () => { if (J.step !== 'choose') return; w.tries++; const i = +b.dataset.j; if (i !== J.best) { w.miss++; const k = F.find(k => !jFit(J.ps[i], k)); return no(`Not ${J.ps[i].n}: its ${FN[k]} does not fit what people need.`); }
-      J.step = 'round'; save(); b.classList.add('on'); m.className = 'msg good'; m.textContent = `${J.ps[i].n}: every fact fits.`; const P = J.ps[J.best];
+      J.step = 'round'; save(); b.classList.add('on'); m.className = 'msg good'; m.textContent = `${J.ps[i].n}: every fact fits.`; roundStep(); });
+    if (J.step === 'round') { const b = document.querySelector(`#toy [data-j="${J.best}"]`); if (b) b.classList.add('on'); roundStep(); } };      /* [v131] back at the rounding (from the example, or after leaving): it opens there; before, its buttons did nothing */
+  const roundStep = () => { const P = J.ps[J.best];
       $('jround').innerHTML = `<p class="q">For the report: round ${P.n}'s day of ${P.d} hours to the nearest 10 hours.</p><div class="field"><input id="ans" class="sm" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="hours"><span class="note">hours</span><button class="btn" type="button" id="jsend">Send to Earth</button></div>`;
       const a = $('ans'); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 2); };
-      $('jsend').onclick = () => { if (a.value === '') return no('Round the day, and write it.'); w.tries++; const R = Math.round(P.d / 10) * 10; if (+a.value !== R) { w.miss++; const lo = Math.floor(P.d / 10) * 10; return no(`${P.d} is between ${lo} and ${lo + 10}. Which ten is it nearer?`); }
+      $('jsend').onclick = () => { if (a.value === '') return no('Round the day, and write it.'); w.tries++; const R = Math.round(P.d / 10) * 10; if (+a.value !== R) { w.miss++; const lo = Math.floor(P.d / 10) * 10; return no(`Not ${+a.value}. ${P.d} is between ${lo} and ${lo + 10}. Which ten is it nearer?`); }
         J.done = true; S.home = S.home || {}; S.home['probe' + (J.round || 0)] = { v: `${P.n} is worth a closer look`, f: `${P.t} °C, a day of about ${R} hours, water on ${P.w} of 10 parts` }; S.log.push({ what: `Project Second Home: judge a planet (${P.n})`, skill: 'Read a table and a bar graph; compare; round to the nearest 10 (AERO 3.MD.3, 3.NBT.1)', result: `${w.miss ? w.miss + ' to fix' : 'No mistakes ✓'}` }); save();
-        closeToy(); if (!J.round) card(); drawStatus(); chime(); say(`Your report flies home: "${P.n}: worth a closer look. About ${R} hours in a day." Project Second Home adds ${P.n} to its list.${J.round ? '' : ' You earn a card.'}`); }; }); };
+        closeToy(); if (!J.round) card(); drawStatus(); chime(); say(`Your report flies home: "${P.n}: worth a closer look. About ${R} hours in a day." Project Second Home adds ${P.n} to its list.${J.round ? '' : ' You earn a card.'}`); }; };
   if (J.step !== 'mark') { chooseStep(); }
   $('try').onclick = () => { if (J.marks.some(x => x === null)) return no('Mark every fact first: ✓ or ✗.'); w.tries++; const wrong = J.marks.filter((v, i) => v !== jFit(J.ps[Math.floor(i / 3)], F[i % 3])).length;
     if (wrong) { w.miss++; return no(`${wrong} of your 9 marks ${wrong > 1 ? 'are' : 'is'} wrong. Check each fact against what people need.`); }
