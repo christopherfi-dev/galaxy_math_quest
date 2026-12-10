@@ -161,3 +161,48 @@ See the message to the main thread, and `checks/RUN_ALL.md`.
 1. Run the four tests.
 2. Run the line check against `design/voltara/VOLTARA_Facts_To_Keep.md`.
 3. Then 134.2, as planned above.
+
+---
+
+## 134.2: maths words B on Tally Station and Voltara (10 December, night)
+
+**Decided** (the main thread, on Marc's word, 10 December): a character says the word at the moment the child has just used it. A word book the child can open collects every word met. The "Maths word" boxes go.
+
+**Who says each word, and when** (every line is a DRAFT):
+
+| World | Word | Who, and when | The line |
+|---|---|---|---|
+| Voltara | round | the Gumblefish, when the river is crossed | "Four hops, four nearest hundreds! You rounded every one." |
+| Voltara | place value | Lumi, when the tower is counted | "1,650? Ten sparks to a rod, ten rods to a crystal: you counted it by place value! ..." |
+| Voltara | total | the street board, when a street is added up | "Home Street needs 750. The board lights up its TOTAL line." |
+| Voltara | estimate | Lumi, when the shortage is found | "Your 600 was a good estimate: quick, and close enough to plan with. ..." |
+| Voltara | array | the Nomad elder, when the houses are counted | "Rows and rows, the same in each: our builders call that an array. ..." |
+| Tally | tally marks | Mission Control, at J2's win | "... Your tally marks made it easy to see." |
+| Tally | bar graph, scale | Mission Control, when J4's chart is right | "Your bar graph is right: every bar sits on its number on the scale." |
+| Tally | key | Mission Control, at J6's win | "... One dot for every two signals: your key made the picture graph easy to read. ..." |
+| Tally | difference | Nok, at J8's win | "... Down by N packs: that's the difference between the start and the end. ..." |
+
+**Not on Tally's J3:** it belongs to the Stardust builder (133).
+
+**The word book:**
+- **Where:** "Word book" in the More row, beside "My cards". It gets a dot when a new word arrives.
+- **What it shows:** for each word, a tiny picture, the word, and the child's own moment ("You found the difference, at the food charts."), in the order met. When it is empty, it says so in one line.
+- **Saving:** `S.words` saves with the game.
+- **The code:** `WORDBOOK`, `learnWord`, `drawWordBook`.
+
+**Removed on Voltara:** the six boxes (round ×2, place value, total, estimate, array). Removing them took out the "You earn a card" lines in those wins too.
+
+**Kept on Voltara:** "gram", at the glassmaker's scale. It is in `startScale`, which the help builder (132) owns.
+
+**Tally Station** has no boxes.
+
+**Other worlds' boxes, for later** (game line, function, word):
+- **KIS station tasks:** 2414 `startFuel` difference; 2468 `startCore` count; 2495 `startDrones` odd and even; 2521 `nextBoard` place value; 2993 `startSpecies` bar graph; 3044 `startHop` coordinates; 3070 `nextGrid` equal groups; 3081 `startRacks` even; 3123 `empShow` regroup; 3167 `startCargo` sum.
+- **The skills bank:** 2066 `askSkill`, from each skill's own word.
+- **Galactic Trade:** 5028 `tradeDemo` round; 5060 `tradeScan` round. (In Marc's site, Trade is part of the Voltara quest. It could go next.)
+- **The small worlds:** 7001 `wLockShow`, each lock's word.
+- **Voltara:** 7634 `startScale` gram (the help builder's).
+- **Chronosia:** 7903 `startClocks` minute; 7912 `startMatch` mission; 7918 `startDay` timetable; 7999 `cqShow`, each quest's word.
+- **Xylophora:** 8786 `xPost` area; 8813 `xBoard` perimeter; 8845 `XEX` perimeter; 8911 `xShare` equal parts; 8949 `startPaths` total; 9074 `xShBoard` quadrilateral; 9094 `xShNames` rectangle, rhombus, square.
+- **Brindaro:** 9413 `lExample` centimetre; 9431 `lRod` metre; 9481 `lPlot` line plot.
+- **The old mission ship (station online tasks):** 15585 and 15587 `sChart` bar graph; 15601 `sLocker` table; 15612 `sFuelLog` scale; 15618 `sTank` and 15620 `sGlass` fraction; 15682 `startJudge` compare; 15728 `sWater` litre.
