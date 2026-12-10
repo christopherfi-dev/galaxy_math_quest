@@ -566,3 +566,13 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - **Looked at:** the builder's pictures (`proposals/pictures_chronosians_129/`): the square by day and evening, Tick Lane in the evening, the tower, the Council Hall, the Hollow Tree, two phone screens and the sundial. Fine. The Keeper, Sara and the newborn still wear the first sheets until Marc's P1b, P2b and P5b come.
 - **Not run:** an iPad, WebKit; `checks/chronosians_cut.py` (a picture maker, not a check).
 
+- **Version 133, Tally Station on a phone (10 December, the Stardust builder; stopped before the end, see the build note):**
+  - **New:** `node checks/tally_phone_test.js` (about 2 minutes). At three sizes:
+    - every Tally screen with a number box: the pad hides nothing the child needs;
+    - J3 and the bike chart: labels at least 12 px.
+    - PASS (it fails 21 times on 129).
+  - `number_pad_test.js`: PASS.
+  - **The wider run, 132 play tests that load the game:** 130 PASS. This counts story_sample, after its version check was fixed to read the version as a number.
+    - **FAIL:** `battle_live_test.js` (a classmate's turn and the clock bar) and `chronosia_painted_test.js` (TimeoutError).
+    - **Not yet compared with 129.**
+  - **Not run:** the `bigworld_*` tests (their own page), the number checks (no number changed), an iPad, WebKit.

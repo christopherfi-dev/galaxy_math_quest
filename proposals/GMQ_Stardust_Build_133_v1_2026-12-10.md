@@ -83,3 +83,25 @@ These charts are drawn for a wide page. Two ways to fix them:
 7. the pad after a drag (phone).
 
 Seen at all three sizes.
+
+## Where I stopped (10 December; the main thread said to stop, Marc's tokens for the week)
+
+**Done and pushed:**
+- both fixes (the phone pad strip; J3's charts stacked on a phone);
+- `tally_phone_test.js` (PASS; it fails 21 times on 129);
+- `number_pad_test.js` (PASS);
+- the pictures, this note, the HANDOFF line and the RUN_ALL entry.
+
+**The wider run** (132 play tests that load the game, three lanes):
+- 130 pass. This counts story_sample: it passes 376 checks, after its check was fixed to read the version as a number.
+- 2 fail:
+  - `battle_live_test.js`: "a classmate's turn says so, with their name, and shows the clock bar";
+  - `chronosia_painted_test.js`: a TimeoutError at line 180.
+- Neither test touches the number pad or J3's charts. I was running both on the untouched 129 work branch (29d743e) to see if they failed there too. **That comparison did not finish.**
+
+**Left for the next thread:**
+1. Run those two tests on 129 and on this branch.
+   - If they fail on 129 too, they are not 133's faults.
+   - If they pass on 129, find what 133 changed for them. The only shared changes are the pad's CSS and `padShow`/`padPlace`/`padHide`.
+2. Then send "133 ready" to the main thread.
+3. The small phone charts listed above (J12, J14, ch. 2, J5, J4) wait for the main thread's choice, (a) or (b).
