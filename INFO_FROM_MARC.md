@@ -2463,3 +2463,13 @@ These are Marc's words, tidied. They are not on the form above.
   - "even" goes into the word book after the child has used it.
   - ossaline_test: 322 checks pass, with every line measured in the words box at three sizes.
 - **Next:** Ossaline slice 2 as 142 (its writer); Orrindell slice 2 as 141 (the Tamber builder, after the reopen fault, 135.5); Pomberra slice 1 as 137 (the help builder); Hethra slice 1 as 139 (the Stardust builder).
+
+### 11 December — the preview updated to 135 (the main thread)
+
+- **The preview (docs/next) now shows "Sketch version 135"** (from 5d2ed64, checked live). It was 129. New for Marc to try there:
+  - Tamber (Teacher > Go to Tamber);
+  - help after a miss on the station and the planets (131, 132);
+  - the story sample's Voltara (134);
+  - Orrindell's and the other new worlds' designs are not in it yet.
+- **Why 135 and not 140:** 5d2ed64 is the newest build with a full run. 127 of 130 play tests pass; the three that failed are one timing failure under load and two out-of-date tests, all since fixed. A full run on 140 has started; the preview moves to 140 when it is clean.
+- **The class link is unchanged** (docs/index.html, docs/try.html). It moves only on Marc's word.
