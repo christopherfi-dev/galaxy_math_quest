@@ -71,6 +71,12 @@
     - Every number check passes on 10,000 seeds.
     - Decided: Hethra's reward is a keepsake card; keep the 62/38 verdict split; the stick's unit is the world's own notch, in halves and quarters ([Proposal]).
     - The writer's next jobs: the three slice-2 prompt books, `design/PICTURES_TO_MAKE.md`, then Patternox's world.
+  - **The words-box survey merged** (55aa16c; `proposals/GMQ_Words_Box_Survey_2026-12-10.md`).
+    - 180 lines are taller than the 107 px box: Tally 167, Chronosia 6, Xylophora 3, KIS 2, Voltara 2.
+    - Check: `node checks/words_box_fit_check.js` (51 s; --strict fails on any).
+    - Routed: the help builder does **136** (an engine "more" cue, plus the KIS and Xylophora lines), then **137, Pomberra slice 1**; the story builder takes Tally and Voltara after 134.2; the Chronosia builder takes its 6 after 129.4.
+  - **Ossaline (Patternox) chosen** (4783a09). Five geysers in a fixed order, one gone silent. The writer is doing its design, both slices and the prompt books.
+  - **Version numbers given:** 136 the words-box cue; 137 Pomberra slice 1; Orrindell slice 1 will be 138 (Tamber builder, after 135.4); Hethra slice 1 will be 139 (Stardust builder, after 133).
   - **The container restarted** (10 December, evening). The run on 9722126 was lost at 53 of 128; it had two load timeouts (chronosia_painted, login_remember). A new full run is going on **5d2ed64** (`scratchpad/full3`).
   - Full run on 9722126: chronosia_painted_test crashed waiting 20 s for CPAINT.api after reopening the page (load). Re-run it alone after the run.
 
