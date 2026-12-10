@@ -30,6 +30,8 @@
 
 ## Decided
 
+- **This writer builds Ossaline, end to end** (the conductor, on Marc's delegation, 10 December). Slice 1 is to be version 140.
+
 - Ossaline is the choice; the reward is a keepsake card (the conductor, 10 December).
 - Kept from Algora: the flickering wormhole as the reason the cadet comes; Marc's 25 November rule (a pattern is how the world works).
 
