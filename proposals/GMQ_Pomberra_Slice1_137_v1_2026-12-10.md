@@ -23,7 +23,7 @@ Every new line a child reads is **DRAFT**.
 - the pod clusters on the trees;
 - the rake, the basket and Ondervale's message in PM02;
 - the crate and its cells in PM04;
-- the weighing hook on its post, with the pointer and the red mark (its use is slice 2);
+- the weighing hook on its post, with the pointer and the red mark (its use is slice 2) — **not yet: see "Where I stopped"**;
 - the moss strip, whole, and torn at the end;
 - things the child has put down.
 
@@ -76,7 +76,7 @@ Every new line a child reads is **DRAFT**.
 
 - **The nest example showed the child's crate, not the nest box.** The crate's pour timer drew over the example. Now the crate's timers never draw while an example is open.
 - **The nest's "second pair" box ran off the box** when a row held only three hollows. Now its two hollows are marked one by one.
-- **The weighing hook was a box to tap with nothing drawn in it.** Tamsin looks at it in the ending. It is now drawn.
+- **The weighing hook is a box to tap with nothing drawn in it.** Tamsin looks at it in the ending. The drawing is written but not yet applied (see "Where I stopped").
 
 ## Known and left
 
@@ -97,4 +97,16 @@ Every new line a child reads is **DRAFT**.
 - `python3 -I checks/pomberra_numbers_check.py`: 38 cases, 10,000 seeds, 12 map screens. PASS.
 - The wider run on the merged file: see the results below.
 
-RESULTS_PLACEHOLDER
+**The wider run on the merged file (label 140, commit 3bb4c02), all PASS:**
+- `pomberra_test.js`, `ossaline_test.js`, `tamber_test.js`
+- `help_after_miss_test.js`, `help_after_miss_planets_test.js`, `log_more_test.js`
+- `story_sample_test.js` (536 checks), `one_screen_test.js`, `still_picture_test.js`, `station_playthrough_test.js`
+- `pomberra_numbers_check.py`, `ossaline_numbers_check.py`
+
+**Not run:** an iPad, WebKit, the rest of the full list. The reopen fault (135.5) did not show.
+
+## Where I stopped (WIP, paused on Marc's word, 10 December)
+
+- **Not done:** the weighing hook's drawing. The edit is ready in `proposals/pomberra_137_hook_edit_WIP.py` (run it from the repository root; it adds one line in `pmMarks` for PM04). After applying: rerun `pomberra_test.js` and look at `pom_10_end` at three sizes.
+- **Not done:** the RUN_ALL entry, the HANDOFF §1 line and the INFO_FROM_MARC entry; the zip beside this note; the "137 ready" report.
+
