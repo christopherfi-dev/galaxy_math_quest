@@ -575,3 +575,4 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - `story_sample_test.js`: its old-save check accepted only labels 125 to 129; now "125 or later" (the label is 131). PASS.
   - Also PASS: `tally_help_test.js`, `tally_end_test.js`, `coordinate_route_check.js`, `emergency_power_check.js`, `fuel_route_check.js`, `station_playthrough_test.js`, `one_screen_test.js`, `station_dock_test.js`, `still_picture_test.js`, `judge_planet_check.js`, `weapons_code_check.js`, `number_pad_test.js`. Run in three lanes, Chromium.
   - Not run: the rest of the full list, an iPad, WebKit.
+- **Version 130.2, Tamber's words and boxes (10 December, the Tamber builder):** `tamber_test.js` 150 checks, `tamber_visible_check.py` (the list updated by the Tamber thread, synced), `tamber_number_check.py`, `parse_check.js`: all pass. The boxes looked at, at 1180 x 745, 820 x 1180 and a phone.

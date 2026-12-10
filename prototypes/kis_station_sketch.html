@@ -406,6 +406,10 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tamjob .tmj-bg, #tamjob .tmj-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 #tamjob .tmj-svg [data-k] { cursor: pointer; }
 .toy .tmjsay { display: none; }
+.toy .tmnum { margin-right: 10px; font-size: 1.05rem; color: #f3ead6; }      /* [130.2] the number boxes: a light box with a border, its label set apart (the main thread) */
+.toy input.tmbox { width: 4.6em; min-height: 48px; font-size: 1.35rem; text-align: center; background: #fffdf6; color: #1b1308; border: 3px solid #c9a46a; border-radius: 10px; padding: 4px 6px; }
+.toy #tmbm, .toy #tmbu { min-width: 44px; min-height: 44px; font-size: 1.3rem; }
+.toy input.tmbox:focus { outline: 3px solid #ffd34d; outline-offset: 2px; }
 .toy .tmpad .tmstones { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .toy .tmpad .tmstone { min-width: 50px; min-height: 52px; padding: 3px; border-radius: 10px; border: 2px solid #c9a46a; background: #241a12; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .toy .tmpad .tmstone.on { border-color: #ffd34d; box-shadow: 0 0 0 3px #ffd34d; }
@@ -14522,7 +14526,7 @@ const TMR = {
     start: [400, 880, 'right'], ways: [['toTC09', [100,320,300,780], 'left', 'tc09']],
     props: [{ id: 'binProp', img: 'tp5_bin', box: [510,560,650,760], when: p => !p.l.up },
             { id: 'platformProp', img: 'tp5_platform', box: [720,640,1280,900], when: p => p.l.up && p.l.at === 'top' }],
-    things: { dial: [940,380,1060,500], crank: [1300,500,1400,580], brake: [1300,600,1400,800], side_shaft: [500,200,660,800], cords: [820,400,1200,880], wheel10: [700,180,1300,700], well: [700,780,1300,900] } },
+    things: { bench10: [1600,670,1890,830], dial: [940,380,1060,500], crank: [1300,500,1400,580], brake: [1300,600,1400,800], side_shaft: [500,200,660,800], cords: [820,400,1200,880], wheel10: [700,180,1300,700], well: [700,780,1300,900] } },
   tc11: { name: 'Deep Store', cave: 1, floor: [[150,740],[1650,720],[1800,800],[1900,990],[100,990]], blocks: [[[1380,640],[1660,640],[1660,760],[1380,760]], [[1640,690],[1900,690],[1900,840],[1640,840]], [[1560,780],[1720,780],[1720,880],[1560,880]]],
     start: [1000, 820, 'front'], ways: [],
     props: [{ id: 'insertProp', img: 'tp5_insert_warm', box: [1600,760,1680,820], when: p => !tmHas('insert') && !p.f.insertIn }],
@@ -14605,17 +14609,17 @@ const TMPREP = { at: 2, under: 3, behind: 4, in: 5 };
 
 /* ---------- the story's lines (DRAFT unless marked [Source]) ---------- */
 const TMW = {
-  land: 'You land on Tamber, a small moon in Galaxy Metrica. It is the end of a very long day. The sun hangs low, and frost creeps along every shadow. Far below, round houses hum in the valley.',      /* DRAFT */
-  arrive: { ts01: 'Pine Ridge. Cold wind, and a view of the whole valley.', ts02: 'The Sunpine fork. The path splits here.', ts03: 'The Sun Terraces. Gold light flashes on every step.', ts04: 'The Upper cradles. The last of the sun is up here.',
-    ts05: 'The Humming Houses. Round stone houses, each humming its own low note.', ts06: 'The Washing stones, down by the stream.', ts07: 'The Frost Combs. Rows of thin stone slabs, white with frost.', ts08: 'A quiet alcove, out of the wind.',
-    ts09: 'The Lantern Road. Two smooth grooves run along it.', ts10: 'The Spiral approach. A wide pit opens in the rock, and warm mist rises from it.', ts11: 'The Breathing Stone. The wind is strong up here.', ts12: 'The Fog ridge. A bank of fog hides everything beyond.',
-    tc01: 'The Entrance ramp. The round slab is shut. Somewhere ahead: tunk... tunk...', tc02: 'The Lantern Wall. Thousands of lantern niches rise above you.', tc03: 'The Sleeping Shelves, round a still pool. Here is the sound: tunk.', tc04: 'The Sledge bay.',
-    tc05: 'A listening nook. Cold air comes through a tall grille.', tc06: 'The Bridge landing, at the edge of a deep chasm.', tc07: 'The Keeper\'s ledge.', tc08: 'The Watch steps, down to a round door.', tc09: 'The Cold Store. The air is sharp with frost.',
-    tc10: 'The Lift Well. A great wheel hangs over a square well.', tc11: 'The Deep Store. Rows and rows of jars.', tc12: 'A narrow service passage. A stair climbs towards a line of daylight.' },
+  land: 'You land on Tamber, a small moon in Galaxy Metrica. Here one day lasts for weeks, and this one, the Long Day, is ending. The sun hangs low, and frost creeps along every shadow. Far below, round stone houses hum in the wind. The people who built them, the Oshari, are gone. What they left still glows.',      /* [130.2] the lines review, DRAFT */      /* DRAFT */
+  arrive: { ts01: 'Pine Ridge. Cold wind, and a view of the whole valley.', ts02: 'The Sunpine fork. The path splits here.', ts03: 'The Sun Terraces. Gold light flashes on every step. Here the Oshari filled their lanterns, before the Long Night came.', ts04: 'The Upper cradles. The last of the sun is up here.',
+    ts05: 'The Humming Houses, where the Oshari lived. Each round stone house hums its own low note.', ts06: 'The Washing stones, down by the stream.', ts07: 'The Frost Combs. Rows of thin stone slabs, white with frost. On Tamber, frost was the only sure water.', ts08: 'A quiet alcove, out of the wind.',
+    ts09: 'The Lantern Road. Two smooth grooves run along it, worn by the sledges that carried full lanterns down to the Night Hall.', ts10: 'The Spiral approach. A wide pit opens in the rock, and warm mist rises from it.', ts11: 'The Breathing Stone. The wind is strong up here, and the stone drinks it in.', ts12: 'The Fog ridge. A bank of fog hides everything beyond.',
+    tc01: 'The Entrance ramp. The round slab is shut. Somewhere ahead: tunk... tunk...', tc02: 'The Lantern Wall. Thousands of lantern niches rise above you, in tall columns, one column for each family.', tc03: 'The Sleeping Shelves, round a still pool. Here the whole village slept through the Long Night. And here is the sound: tunk.', tc04: 'The Sledge bay, where the lantern sledges were kept between Long Nights.',
+    tc05: 'A listening nook. Cold air comes through a tall grille.', tc06: 'The Bridge landing, at the edge of a deep chasm.', tc07: 'The Keeper\'s ledge. Someone sat awake here, through the Long Night, while the village slept.', tc08: 'The Watch steps, down to a round door.', tc09: 'The Cold Store. The air is sharp with frost. Here the Oshari kept their food for the Long Night.',
+    tc10: 'The Lift Well. A great wheel hangs over a square well.', tc11: 'The Deep Store, where the coldest air settles. Rows and rows of jars.', tc12: 'A narrow service passage. A stair climbs towards a line of daylight.' },
   /* [Source: the package, The Night Hall Part One, "The Door Behind You", in shorter sentences] */
-  shut: 'At the bottom of the ramp, the stone under your foot sinks with a click. Behind you, a round slab as tall as a house rolls across the doorway. Thoom. The daylight is gone, and there is no handle on this side. Somewhere ahead in the dark, a slow sound repeats: tunk... tunk...',
+  shut: 'At the bottom of the ramp, the stone under your foot sinks with a click. Behind you, a round slab as tall as a house rolls across the doorway. Thoom. The daylight is gone, and there is no handle on this side. Somewhere ahead in the dark, a slow sound repeats: tunk... tunk... When the Long Night began, the last Oshari down the ramp stepped on this stone, and sealed the warmth in for weeks.',
   pitShut: 'At the bottom of the ramp, the round slab stands shut. There is no way in here now.',      /* DRAFT */
-  noFly: 'You are deep under the ground. Find a way out first.',      /* DRAFT */
+  noFly: 'You are deep in the Night Hall, under the ground. Find a way out first.',      /* DRAFT */
   /* [Source: the package's first draft lines for Ilvo and Fessk]; their "not yet" (part 2): DRAFT */
   ilvo: '"I have crossed this valley at every dusk since these hills were sharp. Not once at noon. Tell me, small one, is noon very loud?"',
   ilvoNot: 'You do not know what to tell it yet. Ilvo\'s dish ripples, and it steps on between the combs.',
@@ -14625,7 +14629,7 @@ const TMW = {
   cradleNot: 'It swivels with a low grinding sound, then stops. It is waiting for something to hold.',
   frameNot: 'Thin glowing panes lean beside the frame. Whatever map they make, it can wait for another day.',
   locker: 'A tall, narrow stone locker, frosted shut. It does not open, not today.',
-  escape: 'You push. The round hatch swings up, and cold air rushes in. You climb out into the last light of the day. Behind you, the round slab in the knoll\'s face has rolled aside. You are out of the Night Hall!'
+  escape: 'You push. The round hatch swings up, and cold air rushes in. You climb out into the last light of the day. Behind you, the round slab in the knoll\'s face has rolled aside. You are out of the Night Hall, into the last light of the Long Day.'
 };
 
 /* ---------- the host: what the rooms piece asks the game ---------- */
@@ -14667,7 +14671,9 @@ const TMMARKS = {
   tc09: () => [[871, 455], [1195, 455], [871, 550], [1195, 550]].map((q, i) => tmSign(TMFAM[i], q[0], q[1], 8)).join(''),
   ts03: () => tmSign('ladder', 840, 597, 11),
   ts04: () => tmSign('curl', 1868, 835, 20) + tmHand(1218, 294, 13, 4, '#4a3622'),
-  ts05: () => tmSign('leaf', 1584, 585, 9) };
+  ts05: () => tmSign('leaf', 1584, 585, 9),
+  tc04: () => TM().f.sledgeLooked && !tmHas('runner_tag') ? tmSign('ladder', 580, 976, 8) : '',      /* the runner tag's sign */
+  tc05: () => TM().f.benchLooked && !tmHas('practice_tile') ? tmHand(440, 816, 6, 3, '#3a2616') : '' };      /* the practice tile: a small hand */
 function tmWaterTC03() { return `<path d="M1566 726 L1640 714 L1640 750 L1566 762 Z" fill="#9a9086" stroke="#2b241e" stroke-width="4"/><path d="M1432 746 L1567 737 L1636 727 L1816 705" stroke="#5fb6e8" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>`; }
 function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.roomEls; Object.keys(els).forEach(id => { const f = TMMARKS[id]; if (!f) return; const el = els[id]; let sv = el.querySelector('svg.tmmarks');
     if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'tmmarks'); sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:3'; el.appendChild(sv); }
@@ -14715,13 +14721,13 @@ const TMT = {
   'tc01.round_door': () => tmSay(TM().f.slabShut ? tmLook('entrance_slab') : tmLook('round_door')),
   entrance_slab: () => tmSay(tmLook('entrance_slab')),
   'tc02.lanterns': () => tmHum('hum2', 'You hum, low and steady. The nearest dark lanterns flicker. The glowing ones brighten while you hold the note. Light spreads across the whole wall.'),      /* [Source: the package, shortened] */
-  'tc02.curl_lantern': () => tmCloseUp('lantern', tmLook('curl_lantern') + (TM().f.tileTurned ? ' It is the same small print as the one on the fallen tile.' : '')),      /* [130.1] a close-up: the print drawn; DRAFT: the match */
+  'tc02.curl_lantern': () => tmCloseUp('lantern', tmLook('curl_lantern') + (TM().f.tileTurned ? ' It is the same small print as the one on the fallen tile. Its rim is sharper than its neighbours\', hardly worn at all. It was poured not long before this Long Night.' : '')),      /* [130.1] a close-up: the print drawn; DRAFT: the match */
   'tc03.mats': () => { const p = TM(); tmSay(tmLook('mats') + (p.f.matLifted ? '' : ' One corner of a mat, in the back, bulges a little.'), [!p.f.matLifted && ['Lift the mat', () => { p.f.matLifted = true; save(); tmRefresh(); tmSay('Under the mat, in the back corner: a small humming top.'); }, 1]]); },
   humming_top: () => tmSay(tmLook('humming_top'), [['Take the top', () => tmTake('humming_top', 'You take the humming top.'), 1]]),
   tipping_bowl: () => tmSay(tmLook('tipping_bowl')), 'tc03.bowl_pivot': () => tmSay(tmLook('tipping_bowl')),
   'tc03.gap3': () => tmWaterOpen(), 'tc03.channel3': () => tmWaterOpen(), 'tc03.puddle': () => tmWaterOpen(),
   'tc03.spout': () => tmSay(tmLook('spout')), 'tc03.basin': () => tmSay(tmLook('basin')),
-  'tc04.spare_sledge': () => { const p = TM(); tmSay(tmLook('spare_sledge'), [!p.f.sledgeLooked && ['Look under the sledge', () => { p.f.sledgeLooked = true; save(); tmRefresh(); tmSay('Under the sledge: a small clay tag with a hole for a cord.'); }, 1]]); },
+  'tc04.spare_sledge': () => { const p = TM(); tmSay(tmLook('spare_sledge') + (p.f.sledgeLooked ? '' : ' There is a dark gap under it.'), [!p.f.sledgeLooked && ['Look under the sledge', () => { p.f.sledgeLooked = true; save(); tmRefresh(); tmSay('Under the sledge: a small clay tag with a hole for a cord.'); }, 1]]); },
   runner_tag: () => tmSay(tmLook('runner_tag'), [['Take the tag', () => tmTake('runner_tag', 'You take the runner tag.'), 1]]),
   'tc04.pieces': () => tmPieces(), piece1: () => tmPieces(), piece2: () => tmPieces(), piece3: () => tmPieces(), 'tc04.rack': () => tmPieces(),
   'tc05.chimes': () => tmSay(tmLook('chimes'), [['Listen', () => tmSay(TM().b.locked ? 'The chimes hang still. Far off, the bridge waits, locked.' : 'The chimes are silent now. Nothing on the bridge is turning.'), 1]]),      /* DRAFT */
@@ -14738,7 +14744,7 @@ const TMT = {
   'tc07.stepping': () => tmSay(tmLook('stepping')),
   'tc07.shutter_lever': () => tmShutterOpen(), toTC09: () => { const p = TM(); if (p.room === 'tc07') return tmShutterOpen(); },
   /* the watch steps */
-  'tc08.seal': () => tmSay(tmLook('seal'), [['Hum', () => tmSay('You hum. The seal brightens, ring by ring, layer on layer. The four-fingered handprint glows steadily. The door does not move.'), 1]]),      /* [Source: the package, shortened] */
+  'tc08.seal': () => tmSay(tmLook('seal'), [['Hum', () => tmSay('You hum. The seal brightens, ring by ring, layer on layer: one new layer, it seems, for every Long Night. The four-fingered handprint glows steadily. The door does not move.'), 1]]),      /* [Source: the package, shortened] */
   'tc08.map_frame': () => tmSay(tmLook('map_frame') + ' ' + TMW.frameNot),
   /* the cold store */
   'tc09.jars': () => { const p = TM(); tmSay(tmLook('jars'), [['Lift a lid', () => { const got = !tmHas('nuts') ? 'nuts' : !tmHas('sap_cake') ? 'sap_cake' : null; if (!got) return tmSay('More nuts, and more sap cakes, packed between layers of reed.'); tmTake(got, got === 'nuts' ? 'You pry off a lid. Inside: dried sunpine nuts, still crisp. You take a handful.' : 'Another jar holds flat, dark cakes of boiled-down sap. You take one.'); }, 1]]); },      /* [Source: the package, Part Two] */
@@ -14849,7 +14855,7 @@ function tmWaterHelp() { const p = TM(), W = p.w, X = 640, U = 150; let step = 0
   TAM.job = { kind: 'waterHelp', tap: k => { if (step === 1 && k === 'sp1') { laid = [1]; step = 2; tmJobSvg(svg(0)); say('Together: the quarter piece goes in first. One quarter is filled. Two quarters are still open. Which piece fills the rest? Tap it.'); tmJobDesk([]); }
       else if (step === 1) say('Start with the quarter piece, the short one.');
       else if (step === 2 && k === 'sp2') { laid = [1, 2]; step = 3; beep(660, .25); tmJobSvg(svg(0)); say('It fits! A half is the same as two quarters. One quarter and two quarters make three quarters: the whole gap.'); tmJobDesk([['Back to the channel', () => { W.help++; W.miss = 0; W.laid = []; save(); tmWaterOpen(); }, 1]]); } } };      /* DRAFT */
-  tmJobShow('tu1', svg(0)); say('Beside the pool, a little clay spout has a gap too. Count the quarters with me.'); tmJobDesk([['Count', () => { let i = 0; const go = () => { i++; tmJobSvg(svg(i)); beep(400 + i * 80, .1); if (i < 3) return setTimeout(go, 700);
+  tmJobShow('tu1', svg(0)); say('First, a smaller gap: a little clay spout like the one by the pool, with a piece missing. Count the quarters with me.'); tmJobDesk([['Count', () => { let i = 0; const go = () => { i++; tmJobSvg(svg(i)); beep(400 + i * 80, .1); if (i < 3) return setTimeout(go, 700);
       step = 1; say('One quarter, two quarters, three quarters. The gap is three quarters of a metre. Let us lay the quarter piece together. Tap it.'); tmJobDesk([]); }; go(); }, 1]]); }      /* DRAFT */
 
 /* ===== 2. THE TURNING BRIDGE (TC06, on TU2). Near arm n1 notches, far arm n2; first shared return lcm. Pairs: 6 and 8 (24), then 6 and 9 (18), then 6 and 10 (30). ===== */
@@ -14874,7 +14880,7 @@ function tmBridgeOpen() { const p = TM(), B = p.b;
   TAM.job = { kind: 'bridge', t: 0 }; tmJobShow('tu2', tmBridgeSvg(0)); tmBridgeDesk();
   const pr = TMPAIRS[B.pair]; say(`The bridge from above. The near arm turns on a collar with ${pr[0]} notches; the far arm on one with ${pr[1]}. Each tunk turns both one notch. The gate opens only when both arms come home together. Put the peg in a minute, then pull the lever.`); }      /* DRAFT, from the package's Part One 2 */
 function tmBridgeDesk() { const B = TM().b; widget = { kind: 'tamjob' };
-  toy(`<p class="story tmjsay"></p><div class="row"><span class="note">Peg in minute</span><button class="btn quiet" type="button" id="tmbm">−</button><input id="tmbp" type="number" min="1" max="60" inputmode="numeric" value="${B.peg}" style="width:4.2em;font-size:1.3rem;text-align:center"><button class="btn quiet" type="button" id="tmbu">+</button></div><div class="row"><button class="btn" type="button" id="tmbgo">Pull the lever</button>${B.miss > 0 ? '<button class="btn quiet" type="button" id="tmbh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmbx">Leave it</button></div>`);
+  toy(`<p class="story tmjsay"></p><div class="row"><label class="tmnum" for="tmbp">Peg in minute</label><button class="btn quiet" type="button" id="tmbm" aria-label="One less">−</button><input id="tmbp" class="tmbox" type="number" min="1" max="60" inputmode="numeric" value="${B.peg}"><button class="btn quiet" type="button" id="tmbu">+</button></div><div class="row"><button class="btn" type="button" id="tmbgo">Pull the lever</button>${B.miss > 0 ? '<button class="btn quiet" type="button" id="tmbh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmbx">Leave it</button></div>`);
   const set = v => { B.peg = Math.max(1, Math.min(60, Math.round(+v || 1))); $('tmbp').value = B.peg; save(); tmJobSvg(tmBridgeSvg(0)); };
   $('tmbm').onclick = () => set(B.peg - 1); $('tmbu').onclick = () => set(B.peg + 1); $('tmbp').onchange = () => set($('tmbp').value);
   $('tmbgo').onclick = () => { if (NET && NET.moved) return; set($('tmbp').value); tmBridgeRun(); }; if ($('tmbh')) $('tmbh').onclick = () => tmBridgeHelp(); $('tmbx').onclick = () => tmLeaveJob(); }
@@ -14901,7 +14907,7 @@ function tmBridgeHelp() { const p = TM(), B = p.b, ex = B.help ? [4, 10] : [4, 6
   const next2 = ex[1] * 2, opts = [next2 - ex[0], next2, next2 + ex[1]].sort((a, b) => a - b);
   tmJobDesk([['Next', () => { step = 1; tmJobSvg(svg([ex[1]])); say(`Now the second arm, together. It comes home first at ${ex[1]}. When does it come home next?`);
     tmJobDesk(opts.map(o => [String(o), () => { if (o !== next2) return say(`Count on ${ex[1]} more notches from ${ex[1]}.`); step = 2; tmJobSvg(svg(a2)); beep(660, .15);
-      const meet = [ex[1], L, ex[0] * ex[1]].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b); say(`Yes, ${next2}. Now you: at which minute do both little arms first come home together?`);
+      const meet = [ex[1], L, ex[0] * ex[1]].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b); say(`Yes, ${next2}. Your turn: at which minute do both little arms first come home together?`);
       tmJobDesk(meet.map(m => [String(m), () => { if (m !== L) return say(m < L ? `At ${m}, only one little arm is home. Look at both lists.` : `They are both home at ${m}, but look at the lists: they meet before that.`);
         beep(660, .2); setTimeout(() => beep(880, .3), 180); say(`Yes! ${L} is in both lists: the first minute both little arms come home together.`);
         tmJobDesk([['Back to the bridge', () => { B.help++; B.miss = 0; B.pair = Math.min(B.pair + 1, TMPAIRS.length - 1); B.peg = 6; save(); const pr = TMPAIRS[B.pair]; tmBridgeOpen(); say(`Two new collars glow on the rack by the lever. You fit them. Now the near arm has ${pr[0]} notches, and the far arm ${pr[1]}.`); }, 1]]); }, 1])); }, 1])); }, 1]]); }      /* DRAFT */
@@ -14928,7 +14934,7 @@ function tmShutterDesk() { const p = TM(); p.sh.way = null; if (TAM.job) TAM.job
    short of the door or past it, never the count. A right count runs: the slow way is too slow (no miss: the count was right), the quick way is through. */
 function tmShutterAsk(way, quiet) { const p = TM(); p.sh.way = way; save(); TAM.job.ask = way; if (!quiet) tmJobSvg(tmShutterSvg({ pick: way }));
   if (!quiet) say(way === 'high' ? 'The high treads. Before you pull the lever: how many beats will this way take, from the lever to the door?' : 'The flat slabs. Before you pull the lever: how many beats will this way take, from the lever to the door?');      /* DRAFT */
-  widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p><div class="row"><span class="note">Beats</span><input id="tmsb" type="number" min="1" max="30" inputmode="numeric" style="width:4.2em;font-size:1.3rem;text-align:center"><button class="btn" type="button" id="tmsgo">Pull the lever</button></div><div class="row"><button class="btn quiet" type="button" id="tmsother">Choose again</button>${p.sh.miss > 0 ? '<button class="btn quiet" type="button" id="tmsh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmsx">Leave it</button></div>`);
+  widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p><div class="row"><label class="tmnum" for="tmsb">Beats</label><input id="tmsb" class="tmbox" type="number" min="1" max="30" inputmode="numeric"><button class="btn" type="button" id="tmsgo">Pull the lever</button></div><div class="row"><button class="btn quiet" type="button" id="tmsother">Choose again</button>${p.sh.miss > 0 ? '<button class="btn quiet" type="button" id="tmsh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmsx">Leave it</button></div>`);
   const go = () => { if (NET && NET.moved) return; tmShutterCount($('tmsb').value); };
   $('tmsgo').onclick = go; $('tmsb').onkeydown = e => { if (e.key === 'Enter') go(); }; $('tmsother').onclick = () => { tmJobSvg(tmShutterSvg()); say('Which way will you take?'); tmShutterDesk(); };      /* DRAFT */
   if ($('tmsh')) $('tmsh').onclick = () => { p.sh.way = null; save(); tmShutterHelp(); }; $('tmsx').onclick = () => tmLeaveJob(); }
@@ -14965,7 +14971,7 @@ function tmShutterHelp() { const p = TM(); let counted = 0;
     for (let i = 0; i < 3; i++) { s += `<rect x="${430 + i * 400}" y="660" width="360" height="50" rx="12" fill="#b3a691" stroke="#1c140c" stroke-width="6" data-k="st${i}"/><circle cx="${610 + i * 400}" cy="685" r="14" fill="${litB > i ? '#ffd34d' : '#3a3026'}" stroke="#1c140c" stroke-width="4"/>`; }
     return s; };
   TAM.job = { kind: 'shutterHelp', tap: k => { if (!/^st/.test(k) || +k.slice(2) !== counted) return; counted++; beep(300 + counted * 60, .1); tmJobSvg(svg(4, counted)); say(`${counted} beat${counted > 1 ? 's' : ''}.`);
-      if (counted === 3) { say('Three beats for the flat stones. Now you: which way is sooner?'); tmJobDesk([['The high steps', () => say('The high steps took four beats. The flat stones took three. Which is fewer?')], ['The flat stones', () => { beep(660, .2); say('Yes! Three beats is sooner than four, even with more stones. Count the beats, not the stones.'); tmJobDesk([['Back to the shutter', () => { p.sh.help++; p.sh.miss = 0; save(); tmShutterOpen(); }, 1]]); }]]); } } };      /* DRAFT */
+      if (counted === 3) { say('Three beats for the flat stones. Your turn: which way is sooner?'); tmJobDesk([['The high steps', () => say('The high steps took four beats. The flat stones took three. Which is fewer?')], ['The flat stones', () => { beep(660, .2); say('Yes! Three beats is sooner than four, even with more stones. The keepers\' children knew it: it is the beats that tell, not the stones.'); tmJobDesk([['Back to the shutter', () => { p.sh.help++; p.sh.miss = 0; save(); tmShutterOpen(); }, 1]]); }]]); } } };      /* DRAFT */
   tmJobShow('tu3', svg(0, 0)); say('Worn into the ledge floor, between the keeper\'s seat and the great lantern: a children\'s stepping game. Two high steps, or three flat stones. I will time the high steps.');      /* DRAFT */
   tmJobDesk([['Watch', () => { let b = 0; const go = () => { b++; beep(300, .08); tmJobSvg(svg(b, 0)); if (b < 4) return setTimeout(go, 600);
       say('Two beats, and two more: four beats for the high steps. Now the flat stones, together: tap each stone as you step on it.'); tmJobDesk([]); }; go(); }, 1]]); }      /* DRAFT */
@@ -14990,7 +14996,7 @@ function tmBalanceOpen() { const p = TM(), L = p.l; const pool = () => L.rack.co
     s += tmRow(pan, B.R[0] - tmRowW(pan) / 2, B.R[1], 'pan', null, 6);
     s += tmRow(pool().filter(i => pan.indexOf(i) < 0), 120, 1060, 'pool'); return s; };
   TAM.job = { kind: 'balance', tap: k => { const i = +k.replace(/\D+/, ''); if (/^pool/.test(k)) pan.push(i); else pan = pan.filter(q => q !== i); tmJobSvg(svg()); const w = tmSum(pan); if (w === 20 && pan.length) { L.weighed = true; save(); beep(660, .2); say('The beam hangs level. You and your gear weigh as much as the stones in the other pan.'); } } };      /* DRAFT */
-  tmJobShow('tu4', svg()); say(pool().length ? 'The share balance. You step into one pan; it sinks. Tap stones to put them in the other pan, until the beam hangs level.' : 'The share balance. You step into one pan; it sinks. The weight stones are not here.');      /* DRAFT */
+  tmJobShow('tu4', svg()); say(pool().length ? 'The share balance. Every watch, the keeper weighed out each family\'s share here. You step into one pan; it sinks. Tap stones to put them in the other pan, until the beam hangs level.' : 'The share balance. Every watch, the keeper weighed out each family\'s share here. You step into one pan; it sinks. The weight stones are not here.');      /* DRAFT */
   tmJobDesk([['Step out', () => tmLeaveJob('You step out of the pan.'), 1]]); }      /* DRAFT */
 /* the lift itself (TU5) */
 function tmLiftSvg(sel) { const p = TM(), L = p.l, top = L.at === 'top', bw = tmSum(L.bin), side = 12 + 20 + tmSum(L.bag) + (tmHas('insert') ? 4 : 0), lean = Math.max(-50, Math.min(50, (side - bw) * 3));
@@ -15036,10 +15042,10 @@ function tmLiftHelp() { const p = TM(), L = p.l; let right = [], left = 'jar', s
   TAM.job = { kind: 'liftHelp', tap: k => { const i = +k.replace(/\D+/, '');
       if (step === 1 && k === 'a5') { right.push(5); step = 2; tmJobSvg(svg()); say('Together, we add the 2. Still the jar is heavier. Now you: which stone makes the beam level?'); return tmJobDesk([]); }
       if (step === 1) return say('Together: tap the 2 first.');
-      if (step === 2 && /^a/.test(k)) { right.push(i); tmJobSvg(svg()); if (tmSum(right) === 7) { step = 3; beep(660, .2); say('Level! 4 and 2 and 1 weigh as much as the jar. Now swap: take the jar out, and put in stones just as heavy. Tap stones for the jar\'s pan.'); left = []; tmJobSvg(svg()); return tmJobDesk([]); }
+      if (step === 2 && /^a/.test(k)) { right.push(i); tmJobSvg(svg()); if (tmSum(right) === 7) { step = 3; beep(660, .2); say('Level! 4 and 2 and 1 weigh as much as the jar. Your turn to swap: take the jar out, and put in stones just as heavy. Tap stones for the jar\'s pan.'); left = []; tmJobSvg(svg()); return tmJobDesk([]); }
         say('Too heavy: the beam tips the other way.'); right = right.filter(q => q !== i); setTimeout(() => tmJobSvg(svg()), 900); return; }
       if (step === 3 && /^a/.test(k)) { left.push(i); tmJobSvg(svg()); const w = tmSum(left); if (w === 7) { beep(660, .2); setTimeout(() => beep(880, .3), 180); say('The beam stays level. You swapped the jar for stones just as heavy, and nothing changed. The keepers did the same at the lift: take something up, and leave stones just as heavy behind.');
-          return tmJobDesk([['Back to the lift', () => { L.help++; L.miss = 0; save(); tmLiftOpen(); }, 1]]); } if (w > 7) { say('Too heavy. Try again.'); left = []; setTimeout(() => tmJobSvg(svg()), 900); } } } };      /* DRAFT */
+          return tmJobDesk([['Back to the lift', () => { L.help++; L.miss = 0; save(); tmLiftOpen(); }, 1]]); } if (w > 7) { say('Too heavy: the beam tips the other way.'); left = []; setTimeout(() => tmJobSvg(svg()), 900); } } } };      /* DRAFT */
   tmJobShow('tu4', svg()); say((L.at === 'bottom' ? 'Think back to the share balance in the Cold Store. ' : '') + 'The share balance. A jar of nuts sits in one pan. I add the first stone: the 4.'); right = [3]; setTimeout(() => { tmJobSvg(svg()); step = 1; say('The jar is still heavier. Together, we add the next one: tap the 2.'); }, 900); tmJobDesk([]); }      /* DRAFT */
 
 /* ---------- typed words on Tamber ---------- */
@@ -15049,7 +15055,7 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
     if (/\bhigh\b|\btreads?\b/.test(text)) { out(null); return tmShutterAsk('high'); } if (/\bflat\b|\bslabs?\b/.test(text)) { out(null); return tmShutterAsk('flat'); } if (/\bwatch\b/.test(text) && !TAM.job.ask) { out(null); return tmShutterWatch(); } }
   if (TAM.job) return out('Finish this first. Or tap Leave it.');
   if (verb === 'fly' || (verb === 'leave' && TMR[p.room] && TMR[p.room].out)) return leaveTamber(out);
-  if (/^(hum|sing)$/.test(verb)) { if (p.room === 'tc02') return (out(null), TMT['tc02.lanterns']()); if (p.room === 'tc07') return (out(null), TMT['tc07.great_lantern']()); if (p.room === 'tc08') return (out(null), TMT['tc08.seal']()); return out('You hum, low and steady. The wind carries it away.'); }      /* DRAFT */
+  if (/^(hum|sing)$/.test(verb)) { if (p.room === 'tc02') return (out(null), TMT['tc02.lanterns']()); if (p.room === 'tc07') return (out(null), TMT['tc07.great_lantern']()); if (p.room === 'tc08') return (out(null), TMT['tc08.seal']()); return out(TMR[p.room].cave ? 'You hum, low and steady. The sound rolls away through the hall.' : 'You hum, low and steady. The wind carries it away, and somewhere below a dome answers with a note of its own.'); }      /* DRAFT */
   const dir = { north: 'back', south: 'bottom', west: 'left', east: 'right', up: 'back', down: 'bottom', back: 'back', left: 'left', right: 'right' }[verb === 'go' ? rest[0] : verb];
   if (dir && (verb === 'go' || rest.length === 0)) { const w = (TMR[p.room].ways || []).find(v => v[2] === dir || (dir === 'bottom' && v[2] === 'down')); if (!w) return out('There is no way on in that direction.'); const b = w[1]; out(null); TAM.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }
   if (/^(look|l|check|peek|search|examine|x)$/.test(verb)) { let i = 1; if (tk[i] === 'at') i++; const prep = ['under', 'behind', 'in', 'inside', 'into'].indexOf(tk[i]) >= 0 ? (tk[i] === 'under' ? 'under' : tk[i] === 'behind' ? 'behind' : 'in') : 'at'; const words = tk.slice(prep === 'at' ? i : i + 1);
