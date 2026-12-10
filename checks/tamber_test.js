@@ -181,6 +181,33 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => act('go west')); await t.idle(); await sleep(300); want('I go west: through the left way', (await t.st()).room === 'tc02', await t.st());
   await t.place('ts01'); await p.evaluate(() => act('fly')); await sleep(300); want('I fly from the surface: back in Galaxy Metrica', await p.evaluate(() => S.mode === 'space' && S.at === 'metrica' && $('tallyview').hidden));
   await p.evaluate(() => act('land tamber')); await sleep(800); want('I land tamber from Galaxy Metrica', await p.evaluate(() => S.mode === 'tamber' && TM().room === 'ts01'));
+  // ---------------- K [130.1]: what the words name is drawn; water runs once mended; the stones on a phone
+  const marks = async r => { await t.place(r); await t.idle(); await sleep(300); return p.evaluate(r => { const sv = TAM.api.roomEls[r].querySelector('svg.tmmarks'); return sv ? { html: sv.innerHTML, n: sv.children.length } : null; }, r); };
+  { const m2 = await marks('tc02'); want('K the Lantern Wall: a sign above each column', m2 && (m2.html.match(/<path d="M[^"]*" fill="none" stroke="#3a2616"/g) || []).length >= 2 && m2.n >= 9, m2 && m2.n);
+    const m8 = await marks('tc08'); want('K the sealed door: a print with four fingers at its centre', m8 && (m8.html.match(/<line /g) || []).length === 4, m8 && m8.html.slice(0, 200));
+    await p.evaluate(() => act('look at print')); want('K typed "look at print" at the sealed door', /four fingers/.test(await t.last()), await t.last());
+    const m4 = await marks('ts04'); want('K the great cradle\'s rim: four fingers; the plaque: a curl', m4 && (m4.html.match(/<line /g) || []).length === 4 && /<path d="M18[67]\d/.test(m4.html), m4 && m4.html.slice(0, 120));
+    await p.evaluate(() => act('look at sign')); want('K typed "look at sign" at the Upper cradles: a curl', /a curl/.test(await t.last()), await t.last());
+    const m7 = await marks('tc07'); want('K the watch tiles: signs, the empty slot, two small prints with a jar', m7 && (m7.html.match(/<ellipse /g) || []).length === 2 && /<rect x="463"/.test(m7.html), m7 && m7.n);
+    const m9 = await marks('tc09'); want('K the Cold Store: a sign on each shelf section', m9 && m9.n >= 4);
+    for (const r of ['tc03', 'ts03', 'ts05']) { const m = await marks(r); want(`K ${r}: signs drawn on the blank plaques or tags`, m && m.n >= 1); }
+    await p.evaluate(() => { TM().w.done = false; }); const dry = await marks('tc03'); await p.evaluate(() => { TM().w.done = true; save(); }); await t.place('tc06'); await t.idle(); const wet = await marks('tc03');
+    want('K the mended channel: no water drawn before, water after', dry && !/5fb6e8/.test(dry.html) && wet && /5fb6e8/.test(wet.html));
+    await p.evaluate(() => act('look in channel')); want('K typed "look in channel" once mended: water all the way', /all the way/.test(await t.last()), await t.last());
+    const w6 = await marks('tc06'); want('K the bridge landing: water in the channel to the flap', w6 && /4aa8e0/.test(w6.html));
+    await t.place('tc02'); await t.spot('curl_lantern'); await t.idle(); want('K the curl lantern opens close up, its print drawn (three fingers)', await p.evaluate(() => !$('tamjob').hidden && ($('tamjob').innerHTML.match(/<line /g) || []).length === 3) && /three-fingered print/.test(await t.last()), await t.last());
+    await t.press('Back'); await sleep(200); }
+  { const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true }), q = await c2.newPage(); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(800);
+    await q.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1500);
+    await q.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); const P = TM(); P.bag = ['stones']; P.l.bag = [0, 1, 2, 3, 4, 5, 6, 7, 8]; P.l.rack = []; const R = TAM.api.ROOMS.tc10; TAM.api.place('tc10', R.start.x, R.start.y); tmLiftOpen(); }); await sleep(900);
+    const pad = await q.evaluate(() => [...document.querySelectorAll('#toy [data-pk]')].map(b => { const r = b.getBoundingClientRect(); return [b.dataset.pk, r.width, r.height]; }));
+    want('K phone: every stone and every place to put it is a button at least 44 px', pad.length === 12 && pad.every(x => x[1] >= 44 && x[2] >= 44), pad);
+    await q.evaluate(() => { document.querySelector('#toy [data-pk="bag2"]').click(); }); await q.evaluate(() => { document.querySelector('#toy [data-pk="zbin"]').click(); }); await sleep(200);
+    want('K phone: a stone button, then "Into the bin", puts the stone in the bin', await q.evaluate(() => JSON.stringify(TM().l.bin) === '[2]'));
+    await c2.close();
+    const c3 = await b.newContext({ viewport: { width: 1180, height: 745 } }), q3 = await c3.newPage(); await q3.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q3.goto(FILE); await sleep(800);
+    await q3.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1500); await q3.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); const P = TM(); P.bag = ['stones']; P.l.bag = [0, 1]; P.l.rack = []; const R = TAM.api.ROOMS.tc10; TAM.api.place('tc10', R.start.x, R.start.y); tmLiftOpen(); }); await sleep(900);
+    want('K iPad: no stone buttons on the desk (the picture is big enough)', await q3.evaluate(() => !document.querySelector('#toy .tmpad'))); await c3.close(); }
   // ---------------- J: the box "Your game is open on another iPad"
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
   want('J under the box, a tap does nothing', !(await t.btns()).length); await p.evaluate(() => { NET.moved = false; });
