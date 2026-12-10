@@ -119,7 +119,7 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 | OR12 | Granny's chair | "A reed chair, much mended." | "A blanket, folded." | "The house wall." | "A cushion." | no |
 | OR12 | the old round mirror | (after G2) "Leaning by the door: a round mirror, dusty." | "Dust." | "The wall." | "The moon, round." | no (Tib puts it back on the pole at Darkfall) |
 | OR04 | cutting board | "A flat board with a square glass on it, scored in small squares." | "Glass dust." | "The mending table." | (it fills the picture: G4) | no |
-| Bag | the four coils (from OR12, with Tib) | "Four coils of binding cord, wound on four spools the same size." | "Your hands." | "The Bag." | "Each coil is wound tight; you can't tell its length until you lay it." | yes (Tib brings them; they go in the Bag) |
+| Bag | the four coils (from OR12, with Tib) | "Four coils of binding cord, wound on four spools the same size. Each has a tag." | "Your hands." | "The Bag." | "Each coil is wound tight. Ostra's tag says how long it is." | yes (Tib brings them; they go in the Bag) |
 
 (Where a "look" has nothing more to show, its line says so in the story's voice, as above. None is blank.)
 
@@ -145,7 +145,7 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 | OU3 | Close-up: the cutting board | A plain square glass on a board, **no scores** (the game draws the 4-by-4 scores and the cuts) |
 | OU4 | Close-up: a doorstep | Plain planks, seen from above (the game draws the patch) |
 | OP3 | Sheet: the Dasks and neighbours | Tib (4 views), Bram (4 views), Granny Wenna sitting, a Moss and an Orrow villager |
-| OP4 | Sheet: things | The Long Window (plain long glass, no cells), the same in its sling, the wrapped panel, four cord coils wound on four spools of the same size (so no coil's size gives its length away), the helper stand standing and fallen, its cracked mirror, Tib's glove, a toy reed skeeler, a dribbet, the old round mirror |
+| OP4 | Sheet: things | The Long Window (plain long glass, no cells), the same in its sling, the wrapped panel, four cord coils wound on four spools of the same size, each with a plain blank tag (the game draws each tag's number; no coil's size gives its length away), the helper stand standing and fallen, its cracked mirror, Tib's glove, a toy reed skeeler, a dribbet, the old round mirror |
 
 **About 15 pictures, roughly 35 minutes.** A full prompt book (grey boxes) follows when Marc is ready for slice 2's pictures.
 
@@ -162,7 +162,7 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 | First try the child's own; help after a miss? | Yes, every puzzle, with a together example for G3 and G4. G2 and the lie are looking, so their second help is a pointer, not a worked example. |
 | Copied from Marc's samples? | No. |
 | Marc's decisions? | The keepsake card's picture (proposed: the Moonwell at Darkfall). |
-| Answer given away? | The patches carry no numbers. The coils are not labelled. No piece shows a cell count. |
+| Answer given away? | The patches carry no numbers. The coils' tags give each cord's length, not which is right: the child must count the way round to choose. No piece shows a cell count. |
 | Read two ways? | "Equal" pieces: settled as "the same glass in each" (equal cells), said by Ostra. "Once round": "not a hair over" is said only after; the miss lines show short and long. |
 
 ## Acceptance checks (for the builder's test)
@@ -186,4 +186,4 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 ## Settled after the 141 build (11 December)
 
 1. **The coils travel with Tib** (step 7). The OR04 table's coil row was the slip; it is now a Bag row.
-2. **The coils must not give the answer away** [Proposal, from the builder's note in `GMQ_Orrindell_Build_141_2026-12-11.md` §6]: a coil drawn bigger for a longer cord lets a child learn "the second biggest" (two over is always the longest; the right one always second). **The coils are wound on four spools of the same size;** a cord's length shows only when it is laid in the groove. The game change: draw the four coils the same size (and the same thickness), in an order from the seed.
+2. **The coils must not give the answer away** [Proposal, from the builder's note in `GMQ_Orrindell_Build_141_2026-12-11.md` §6]: a coil drawn bigger for a longer cord lets a child learn "the second biggest" (two over is always the longest; the right one always second). **The coils are wound on four spools of the same size, and each spool carries Ostra's tag with its length in cell edges** [Decided: the conductor, 11 December: without tags, G3 would be trial and error]. The child counts the way round the marked groove and picks the matching tag; laying a coil still shows what it did (short, the cells' count, two over). The game draws the four spools the same size and thickness, in an order from the seed, each with a plain tag whose number the game draws (never painted). Built as 141.1 by the Tamber builder.
