@@ -113,3 +113,18 @@ Seen at all three sizes.
   - It may be flaky, but this is not proven. **Next:** run it 3 times on each; if 133 keeps failing, look at what the pad change does at page load.
 
 **Paused again (10 December, about 12:10 UTC; the main thread asked).** Work restarted from b6e3a5d. I started 2 more runs of `chronosia_painted_test.js` on 133 to see if the failure repeats, and stopped them when the pause came; no result. **Still to do:** repeat that (and battle_live); explain or fix chronosia_painted; merge `origin/claude/laughing-meitner-hyofwx` (it holds 131, 132, 134, 135); re-run the tests touched plus chronosia_painted; send "ready" with the head.
+
+## Finished (10 December, evening; the main thread said "go")
+
+- **Merged** `origin/claude/laughing-meitner-hyofwx` (9722126: 129.3, 131, 132, 134, 135, 135.2).
+  - Four files had a conflict: the game, `story_sample_test.js`, `RUN_ALL.md` and the HANDOFF.
+  - **The game:** only the label line. It keeps the work branch's "Sketch version 135", so the label never goes back; the main thread relabels when it merges.
+  - **story_sample:** the main thread had made the same version fix; theirs is kept.
+  - **The notes:** both sides kept.
+- **`chronosia_painted_test.js` is not 133's fault.** Each run was alone:
+  - on the work branch without 133 (9722126): failed once, passed once;
+  - on 133 merged (27703e1): passed twice.
+  - Every failure is a timeout at the same step, line 180: the page is closed and the game opened again in the same storage, then `t.place` waits.
+  - It is a flaky step in that test. It belongs to the painted Chronosia builder.
+- **`battle_live_test.js`:** passes (on 129, on 133, and on 133 merged). Its one failure was in a run with three lanes at once.
+- **PASS on the merged file:** tally_phone, number_pad, battle_live, tally_help, tally_bagpick, tally_end, tally_wrong, tally_test, story_sample (487 checks), tally_jobs (three sizes).
