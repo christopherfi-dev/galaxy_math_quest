@@ -20,7 +20,7 @@ Everything is **[Proposal]**. Lines are **DRAFT**. Facts: `OSSALINE_Facts_To_Kee
 | 2 | OS08 | The middle of the Flats. **Little Kettle's rim:** cold, no ollops, a slow bubbling far below; looking in shows a white plug deep in the throat (the game draws it). **A lost crossing boot** near Copperthroat. Orange crust spreading. (The child can't fix Kettle yet: "Whatever's down there won't move for poking.") Three more fires (P3 again) to the far edge. |
 | 3 | OS09 | The marker post's small wheel, its arm on green. The child can lift its Kettle carving too. |
 | 4 | OS10 | **The gatherers.** Ivet, Pirro and four more by the salt pans, sacks ready. **P4, part 1:** Ivet doubts the new strip. The child lays four rounds of the old strip beside five rounds of the new; the lines end together. Ivet counts: "Twenty. And twenty." |
-| 5 | OS10 | **P4, part 2:** Corvel's whistle-horn from across the Flats: three long blasts and *g* short ones (the Thessli count turnings that way). Ivet: "*g* turnings of four we've waited. How many fires is that?" |
+| 5 | OS10 | **P4, part 2:** Corvel's whistle-horn from across the Flats: three long blasts and *g* short ones (the Thessli count turnings that way). Ivet: "Corvel says *g* turnings of four since we left. How many fires is that?" (was: "*g* turnings of four we've waited. How many fires is that?" |
 | 6 | OS10 | **The salt crust.** Pirro sees his boot (if the child brought it) and his strip (if the child has it), and grins. The child tells what is in Kettle's throat. Ivet: "Salt crust. Spray from the pans, once in a long while. Salt melts in hot water." Pirro asks to come and pour. |
 | 7 | OS08 | **P5, part 1.** The child fills the water skin (from a tub, the Wait-House jar, or the salt pans' fresh-water barrel) and pours it into Kettle's throat right after Featherfall fires, when Kettle would bubble up. Too early or late: "The water just sits on the salt. Kettle isn't pushing yet." Right: a deep gurgle, a hiss, then a rattle. |
 | 8 | OS08 | Kettle fires, short and quick. The ollops crowd back onto its rim. Green stones warm again. |
@@ -58,10 +58,10 @@ Everything is **[Proposal]**. Lines are **DRAFT**. Facts: `OSSALINE_Facts_To_Kee
 | Grumble's mist on the ledge | — | "Old Grumble's mist rolls up the valley side and swallows the path. You wait." |
 | Kettle's rim | — | "Little Kettle's rim is cold. No ollops. Far down, something white sits in its throat, and below it, a slow bubbling." |
 | OS10 arrival | — | "White salt pans stretch away. Six gatherers sit by a small fire, sacks ready, watching the spouts with frowns." |
-| Ivet | Ivet | "Our strips have gone round four times since we came. Your strip goes in fours. How do I know your fires and ours are the same fires?" |
+| Ivet | Ivet | (laying out four rounds of her strip) "Lay yours beside four rounds of ours. Yours goes in fours. How do I know your fires and ours are the same fires?" |
 | The strips laid | Ivet | (counting along) "Twenty. And twenty. Huh." |
 | The horn | — | "Across the Flats, Corvel's whistle-horn: three long blasts, then *g* short." |
-| P4 ask | Ivet | "*g* turnings of four we've waited. How many fires is that?" |
+| P4 ask | Ivet | "Corvel says *g* turnings of four since we left. How many fires is that?" |
 | The crust | Ivet | "Salt crust. Spray from the pans settles in a sleeping spout, once in a long while." |
 | Pirro | Pirro | "My boot! Can I pour? Please?" |
 | Ivet | Ivet | "Salt melts in hot water. Kettle's full of it, if it would only push." |
@@ -84,7 +84,7 @@ Everything is **[Proposal]**. Lines are **DRAFT**. Facts: `OSSALINE_Facts_To_Kee
 | OS09 | marker post | "A post with a small wheel nailed on, its arm on green." | "The post's foot in grit." | "The salt pans." | "Kettle's carving, pegged on." | no |
 | OS10 | salt pans | "Wide white pans, crusted and shining." | "Salt, thick and hard." | "The valley's far wall." | "Salt crystals like little cubes." | a pinch: yes |
 | OS10 | sacks of salt | "Sacks, tied and ready." | "The ground." | "The fire." | "Salt." | no ("Ivet: 'Those are Kettlestep's.'") |
-| OS10 | the camp fire | "A small fire of brindle twigs." | "Ash." | "The sacks." | "Embers." | no |
+| OS10 | the camp fire | "A small fire of dry twigs and salt-grass." (brindle bark does not burn) | "Ash." | "The sacks." | "Embers." | no |
 | OS10 | fresh-water barrel | "A barrel of rain water." | "Wet ground." | "A sack." | "Clear water." | fill a water skin |
 | OS10 | scrapers | "Flat scrapers with bark handles." | "Salt dust." | "The sacks." | "Nothing." | no |
 | OS11 | brindletrees | "Tall trees with bark peeling in sheets." | "Fallen bark." | "The rim's edge." | "Bark, thick and springy." | a strip: yes |

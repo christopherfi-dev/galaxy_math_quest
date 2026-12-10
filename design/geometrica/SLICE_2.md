@@ -8,7 +8,7 @@ Everything is **[Proposal]**. Every line a child reads is **DRAFT**, for the sto
 
 - **Screens, added:** OR05 Dark-step lane, OR06 Rope bridges, OR08 Leaning Stones, OR10 Helpers' slope, OR11 Reed Beds, OR12 Dask porch. Slice 1's screens stay, with new states (below). Every way out on the map is open by the end.
 - **Puzzles:** G2 (where is it now?), the lie, G3 (putting the panel home), G4 (sharing the light).
-- **It ends** at Darkfall: the moon sets, the Moonwell throws its light, every step in Hollowreach glows, the Dasks climb home, and Ostra gives the keepsake card.
+- **It ends** at Darkfall: the moon sets, the Moonwell throws its light, every step in Hollowreach glows, the Dasks come out on their porch, and Ostra gives the keepsake card.
 - **About 30 to 40 minutes** for a child, with looking around.
 
 ## The child's way through
@@ -21,12 +21,12 @@ Everything is **[Proposal]**. Every line a child reads is **DRAFT**, for the sto
 | 4 | OR05 | **The lie.** Bram Dask, at the foot of his ladder: "That's our old round mirror. Been there years." The child picks a reply (below). The right one makes Bram look away. "…Go up, then." The ladder to the porch is free. |
 | 5 | OR12 | Granny Wenna in her chair; Tib by the pole; the long glass in its sling. **Tib owns up** (his lines below): the helper stand fell, their step went dark, Granny's ladder was sinking; at Darkfall he climbed the Moonwell and slid out the Long Window; its setting piece fell and he hid it at the Landing. If the child already has the notched glass: "You found it. Under the stone." If not: "Under the loose stone, by the hut. I'm sorry." |
 | 6 | OR12 → OR09 | Tib unhooks the sling. He and the child carry the Long Window (it goes in the Bag as "the Long Window, wrapped"). Either way to the Moonwell: the Causeway (OR07, long and safe) or the Leaning Stones (OR08, short, shadows to cross: hand mirror, splaywalks, or wait for the moon). On OR08, Tib's glove lies by a stone. |
-| 7 | OR09 | **G3.** The notched glass goes into the notched peg hole (only it fits). The Long Window sits on it, true. Ostra has sent the four binding coils with Tib: they come into the Bag at the porch (OR12), with the Long Window, and travel with you. [Settled 11 December: step 7 is right; the OR04 row that had the coils on the mending table "after Tib brings them" is changed to a Bag row. The mending table's own cord coils are Ostra's spares and still answer as in slice 1.] The child chooses the coil that goes exactly once round. |
+| 7 | OR09 | **G3.** The notched glass goes into the notched peg hole (only it fits). The Long Window sits on it, true. Tib has four of Ostra's binding coils: he took them from the mending table that night, meaning to bind the panel back himself, and could not do it alone. They come into the Bag at the porch (OR12), with the Long Window, and travel with you. [Changed 11 December, the line check: Ostra cannot have sent them, or she would have known who took the panel.] [Settled 11 December: step 7 is right; the OR04 row that had the coils on the mending table "after Tib brings them" is changed to a Bag row. The mending table's own cord coils are Ostra's spares and still answer as in slice 1.] The child chooses the coil that goes exactly once round. |
 | 8 | OR10 | The fallen helper stand, face down at the foot of the slope. The child and Tib lift it. Its frame holds **four slots**; its mirror is cracked and useless. "Four panes, all the same, or one throws a weaker light, and someone's step goes soft." |
 | 9 | OR04 | **G4.** Ostra's spare square glass on the cutting board, scored 4 by 4. The child cuts it into four equal pieces. A second way earns Ostra's pleased line. |
 | 10 | OR10 | The child fits the four pieces in the slots. The helper stands again, tilted towards Hollowreach. |
 | 11 | OR09 or OR10 | **Darkfall.** "Wait" at the rest stone (OR09's or OR10's). The moon slides behind the hills. The Moonwell catches its last light and throws it to the roofs; the helper passes its share down. Darkfall pictures of OR03 and OR09. |
-| 12 | OR03 | Every step glows blue. The Dasks climb home; Granny Wenna last. Ostra, at the Lodge door, gives the **keepsake card** (the Moonwell, whole, at Darkfall). |
+| 12 | OR03 | Every step glows blue. The Dasks come out on their porch: Bram, Tib, and Granny Wenna, slow and smiling. Tib puts the old round mirror back on its pole. Ostra, at the Lodge door, gives the **keepsake card** (the Moonwell, whole, at Darkfall). |
 
 ## The lie (step 4)
 
@@ -35,7 +35,7 @@ The game offers three replies; the story editor words them. The child picks one.
 | Reply | What happens |
 |---|---|
 | "A round mirror makes a round patch. This one has four square corners." | **Right.** Bram looks at the step. Then away. "…Go up, then." |
-| "Your mirror is too small for that patch." | Bram: "Is it now?" He does not move. The line after the miss says what the reply did: "Bram shrugs. Size won't prove anything. What does a round mirror's light look like?" |
+| "Your mirror is too small for that patch." | Bram: "Is it now?" He does not move. The line after the miss says what the reply did: "Bram shrugs. 'You've never seen my mirror.' You need something you can see right here." |
 | "Can I see your old mirror?" | Bram: "No." The line after the miss: "Bram won't show you. You need a reason he can't argue with." |
 
 After two misses, or "Show me": a lit round step nearby. "Look at the Hollins' step. Their mirror is round. Its light is…?" (round). Then back to Bram. (A looking example, not a working one, as G2 is looking.)
@@ -51,7 +51,7 @@ After two misses, or "Show me": a lit round step nearby. "Look at the Hollins' s
 **G3 (laying the wrong coil):**
 - w + h: "The cord stops halfway round. There is still groove left, along two sides."
 - N (the cells' count): "N is how many cells are inside the panel. The cord goes round the outside." (When N happens to be shorter than the way round, the cord also stops short, and the line says so first.)
-- 2 × (w + h) + 2: "The cord goes all the way round and two edges more. A loose end lets the frost in."
+- 2 × (w + h) + 2: "The cord goes all the way round and two edges more. A loose end lets the marsh damp in."
 - **Example done together** (after a second miss, or "Show me"), on Ostra's practice frame: a single cell: the game counts its 4 edges. Together, a 1-by-2 piece: 6 edges. The child counts a 2-by-2: 8. Then back to the Long Window.
 
 **G4 (a cut that does not give four equal pieces):**
@@ -76,7 +76,7 @@ After two misses, or "Show me": a lit round step nearby. "Look at the Hollins' s
 | The piece | Tib | "The little notched bit fell out. I hid it at the Landing. Where helpers come." |
 | Granny Wenna | Wenna | "The mud has been at my ladder like a hungry dribbet. He meant well. Meaning well is not the same as asking." |
 | G3, glass in | — | "The notched glass slides into the peg hole. Only it fits. The Long Window settles on it and sits true." |
-| G3 right | Ostra | (from below) "All the way round, and not a hair over. That will keep the frost out." |
+| G3 right | Ostra | (from below) "All the way round, and not a hair over. That will keep the marsh damp out." |
 | The helper | Tib | "It's the stand that fell. Its glass is cracked right across." |
 | G4 ask | Ostra | "Four panes, all the same, or one throws a weaker light, and someone's step goes soft." |
 | G4 right | Ostra | "Four quarters. Half of a half, each one." |
@@ -104,7 +104,7 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 | OR06 | rope bridge | "Reed rope, tight and creaking." | "A long way down to the pool." | "The next roof." | "The rope's twist." | no |
 | OR08 | leaning stones | "Tall tipped stones, each laying a long shadow over the path." | "Ironslate, firm." | "Another stone, another shadow." | "A crack with dribbet slime." | no |
 | OR08 | scratch marks | "Scratches on a stone: small, as if someone climbed it." | "Mud." | "The stone's back, smooth." | "Glimmer dust in the scratches." | no |
-| OR08 | Tib's glove | "A small woven glove, damp." | "Dry mud: dropped before the moon moved." | "A stone." | "A splinter of reed-wood." | yes (Tib: "My glove!") |
+| OR08 | Tib's glove | "A small woven glove, damp." | "Mud pressed flat, as if a hand slipped here." | "A stone." | "A splinter of reed-wood." | yes (Tib: "My glove!") |
 | OR08 | stuck dribbet | "A dribbet halfway up a rock, stuck in its own slime." | "Its silver trail." | "The rock." | "Its shell: it pulls its head in." | no (help it down: "It slides off happily.") |
 | OR08 | rest stone | "Ironslate. Wait here, and the moon moves." | "Firm rock." | "Reeds." | "Solid stone." | no |
 | OR10 | helper stands | "Small mirror stands on brass pegs, each tilted to pass light on." | "Their pegs, deep in ironslate." | "The Moonwell, up the hill." | "In each mirror, the moon." | no |
@@ -153,7 +153,7 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 
 | The question | Slice 2 |
 |---|---|
-| The story reason, told before the maths? | G2: Ostra's "every light keeps its mirror's shape". G3: "a panel sits true only with its setting piece… or the frost gets in". G4: "or someone's step goes soft". Each is said before the task. |
+| The story reason, told before the maths? | G2: Ostra's "every light keeps its mirror's shape". G3: "a panel sits true only with its setting piece… or the marsh damp gets in". G4: "or someone's step goes soft". Each is said before the task. |
 | The maths inside the story, never named? | Yes. Ostra says "quarters" and "half of a half" when the pieces are stacked, the way a glass-cutter would. |
 | Take, use, leave? | The long glass, the coils, the glove, the button, the toy skeeler, the pieces. |
 | Everything seen is really there? | The table above gives all four looks for every thing. |

@@ -55,7 +55,7 @@ Six screens and one puzzle. It is enough to test the world's look, its rule (sha
 |---|---|---|---|---|
 | OR01 | hut bench | "A reed-wood bench in the lean-to, worn smooth." | under: "A loose stone, a little tipped." | no |
 | OR01 | loose stone | "A flat stone that rocks when you touch it." | under: "Something wrapped in reed cloth." | no (the glass under it, yes) |
-| OR01 | the notched glass | "A thick piece of blue glass, the size of your palm. One edge has a notch cut in it. The others are smoothed." | in: "Held to the moon, it throws a small, bright patch of blue." | yes |
+| OR01 | the notched glass | "A thick piece of blue glass, the size of your palm. One edge has a notch cut in it. The others are smoothed." | in: "Held to the moon, it throws a small blue patch, with a notch in one edge." | yes |
 | OR01 | hand mirror | "A round mirror on a reed handle, its back worn by fingers." | behind: "The hook it hangs on." | yes |
 | OR01 | splaywalks | "Wide woven shoes, like baskets for your feet." | in: "Dry reed, and a little old mud." | yes |
 | OR01 | tide pole | (line above) | behind: "The marsh, shining away." | no |

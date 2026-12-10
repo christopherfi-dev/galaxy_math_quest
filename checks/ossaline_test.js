@@ -84,7 +84,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     for (let i = 0; i < 8; i++) { await t.press('Wait for the next spout'); await sleep(1400); await t.idle();
       if (i === 0) { const mid = await p.evaluate(() => OSS.job && OSS.job.fire); want(`D ${seed}: the first fire is Grumble`, mid === 'grumble', mid);
         await t.press('green'); want(`D ${seed}: a wrong patch: its line`, /Little Kettle's colour\. Listen again/.test(await t.last()), await t.last());
-        await t.press('white'); want(`D ${seed}: a second wrong patch rings the rim`, /ringed in the picture/.test(await t.last()) && await p.evaluate(() => /f0b13a/.test(document.querySelector('#ossjob .osj-svg').innerHTML)), await t.last()); }
+        await t.press('white'); want(`D ${seed}: a second wrong patch replays the fire (nothing ringed)`, await p.evaluate(() => lines.some(l => /Watch it again/.test(l.text || '')) && !/f0b13a/.test(document.querySelector('#ossjob .osj-svg').innerHTML)), await t.last()); await sleep(1400); await t.idle(); }
       if (i === 2 && seed === 11) await t.shot('D_fire3');
       await t.press(COL[order[i % 4]]); }
     want(`D ${seed}: eight patches, the turning is four`, await p.evaluate(() => OSP().p1.done && OSP().p1.laid.join() === 'grumble,featherfall,copperthroat,yawn,grumble,featherfall,copperthroat,yawn'), await p.evaluate(() => OSP().p1.laid));
@@ -100,9 +100,9 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     const other = ['grumble', 'featherfall', 'copperthroat', 'yawn'].find(x => x !== q.four && x !== q.five);
     if (q.five !== 'kettle') { await t.k('c_' + q.five); want(`E ${seed}: the old turning's answer, its own line`, /old turning, with Kettle in it/.test(await t.last()), await t.last()); }
     else { await t.k('c_' + other); want(`E ${seed}: another wrong answer: lay it out`, /Lay your strip out round by round/.test(await t.last()), await t.last()); }
-    await t.k('c_' + other); want(`E ${seed}: second miss brings the example`, /smaller one together/.test(await t.last()), await t.last()); await t.press('Go on');
+    await t.k('c_' + other); want(`E ${seed}: second miss brings the example`, /has an idea/.test(await t.last()), await t.last()); await t.press('Go on');
     want(`E ${seed}: the trays example fills the picture`, await p.evaluate(() => OSS.job && OSS.job.kind === 'trays'));
-    await t.press('Go on'); await t.press('blue'); want(`E ${seed}: in the example, a wrong colour gets a hint`, /starts the turn again/.test(await t.last()), await t.last()); await t.press('red');
+    await t.press('Go on'); await t.press('blue'); want(`E ${seed}: in the example, a wrong colour gets a hint`, /You finish: what colour is tray 7/.test(await t.last()), await t.last()); await t.press('red');
     want(`E ${seed}: the example ends, a fresh fire`, /new fire/.test(await t.last()), await t.last()); await t.press('Back to the wheel');
     const q2 = await p.evaluate(() => { const N = osNum(OSP()).N; return { N, four: osAt(OS_FOUR, N) }; });
     want(`E ${seed}: a fresh N after the example`, q2.N !== q.N, [q.N, q2.N]);
@@ -119,7 +119,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     if (kind === 'odd') await t.shot('F_yawn');
     const right = kind === 'four'; await t.press(right ? 'No' : 'Yes');
     want(`F ${kind}: a wrong yes/no rings fire M`, /Lay your strip out to fire/.test(await t.last()) && await p.evaluate(() => /f0b13a/.test(document.querySelector('#ossjob .osj-svg').innerHTML)), await t.last());
-    await t.press(right ? 'No' : 'Yes'); want(`F ${kind}: second miss brings the pairs example`, /smaller one together/.test(await t.last()), await t.last()); await t.press('Go on');
+    await t.press(right ? 'No' : 'Yes'); want(`F ${kind}: second miss brings the pairs example`, /has an idea/.test(await t.last()), await t.last()); await t.press('Go on');
     await t.press('Go on'); await t.press('Yes'); want(`F ${kind}: in the example, a wrong answer counts on`, /Count on/.test(await t.last()), await t.last()); await t.press('No'); await t.press('Back to Yawn');
     const M2 = await p.evaluate(() => osNum(OSP()).M); want(`F ${kind}: a fresh M of the same kind`, M2 !== M || kind === 'four', [M, M2]);
     await t.press(right ? 'Yes' : 'No');
@@ -166,7 +166,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     await t.press('Listen'); const g = await p.evaluate(() => osNum(OSP()).g); want(`J ${seed}: the horn's question names g`, (await t.last()).indexOf(g + ' turnings of four') >= 0, await t.last());
     if (seed === 11) await t.shot('J_count');
     await num(5 * g); want(`J ${seed}: 5g gets "turnings of five"`, /turnings of five/.test(await t.last()), await t.last());
-    await num(20); want(`J ${seed}: a second miss brings the batches example`, /smaller one together/.test(await t.last()), await t.last()); await t.press('Go on');
+    await num(20); want(`J ${seed}: a second miss brings the batches example`, /has an idea/.test(await t.last()), await t.last()); await t.press('Go on');
     await t.press('Go on'); await t.press('10'); want(`J ${seed}: in the example, a nudge`, /Nine, and one more/.test(await t.last()), await t.last()); await t.press('12'); await t.press('Back to Ivet'); await sleep(200); await t.read();
     const g2 = await p.evaluate(() => osNum(OSP()).g); want(`J ${seed}: a fresh g`, g2 !== g, [g, g2]);
     await num(4 * g2); want(`J ${seed}: 4g: same fires`, await p.evaluate(() => OSP().p4.done), await t.last()); await t.press('Go on'); await t.read();
@@ -182,7 +182,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     if (seed === 11) await t.shot('J_grumble');
     const r5 = await p.evaluate(K => ({ right: osGrumbleNext(K, 5), four: osGrumbleNext(K, 4) }), K);
     if (r5.four !== r5.right) { await num(r5.four); want(`J ${seed}: the four-turning's answer, its line`, /turning of four/.test(await t.last()), await t.last()); } else { await num(K + 1); want(`J ${seed}: K+1, its line`, /very next fire/.test(await t.last()), await t.last()); }
-    await num(K + 1 === r5.right ? K + 2 : K + 1); want(`J ${seed}: a second miss brings the loaves example`, /smaller one together/.test(await t.last()), await t.last()); await t.press('Go on'); await t.press('Go on'); await t.press('16'); await t.press('Back to the wheel'); await sleep(200); await t.read();
+    await num(K + 1 === r5.right ? K + 2 : K + 1); want(`J ${seed}: a second miss brings the loaves example`, /has an idea/.test(await t.last()), await t.last()); await t.press('Go on'); await t.press('Go on'); await t.press('16'); await t.press('Back to the wheel'); await sleep(200); await t.read();
     const K2 = await p.evaluate(() => osNum(OSP()).K); want(`J ${seed}: a fresh K`, K2 !== K, [K, K2]);
     await num(await p.evaluate(K => osGrumbleNext(K, 5), K2)); await t.press('Grumble fires on every odd number.'); want(`J ${seed}: a wrong reason`, /true of some numbers/.test(await t.last()), await t.last());
     await t.press(await p.evaluate(() => OS_WHY5[0])); await t.press('Go on'); await t.press('Go on'); await t.press('Go on');
@@ -199,9 +199,9 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     const r = await p.evaluate(said => { const L = said.slice(), add = x => { if (typeof x === 'string') L.push(x); };
       Object.values(OSW).forEach(v => typeof v === 'string' ? add(v) : typeof v === 'function' ? ['grumble', 'yawn', 'copperthroat'].forEach(k => { try { add(v(k)); } catch (e) {} try { add(v(23)); } catch (e) {} }) : Object.values(v).forEach(add));
       Object.values(OSVIS).forEach(a => a.forEach(t => [2, 3, 4, 5].forEach(i => add(t[i])))); Object.values(OS_WHY).forEach(add); Object.values(OS_RIGHT2).forEach(add);
-      ['grumble', 'featherfall', 'copperthroat', 'yawn', 'kettle'].forEach(k => { add(`That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); add(`That's ${OS_SP[k].name}'s colour. The rim that fired is ringed in the picture: look at the stones that run to it.`); });
+      ['grumble', 'featherfall', 'copperthroat', 'yawn', 'kettle'].forEach(k => { add(`That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); add(`That's ${OS_SP[k].name}'s colour. Watch it again: which rim do the ollops roll off?`); });
       add('Quenna slides trays into the oven, always in turn: red, blue, white. "Tray 1 red, tray 2 blue, tray 3 white."'); add('"Together: tray 4 is red again. Tray 5 is blue." Now you finish: what colour is tray 7?');
-      add('"Together: the 3rd is plain, the 4th is grey. Every second one." Now you: is the 7th stone grey?'); add('"Plain," Corvel says. "Grey ones are every second: 2, 4, 6. Never 7." Back to Yawn, with a new fire.');
+      add('"Together: the 3rd is plain, the 4th is red. Every second one." Now you: is the 7th stone red?'); add('"Plain," Corvel says. "Red ones are every second: 2, 4, 6. Never 7." Back to Yawn, with a new fire.');
       add(OSW.wrongYes(23) + ' It is ringed on your strip.');
       try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); const lg = $('log'), box = lg.parentNode.clientHeight, out = [];
       L.forEach(x => { say(x); const nw = lg.querySelector('.new'); if (nw && nw.offsetHeight > box + 1) out.push([Math.round(nw.offsetHeight), box, x]); }); return { n: L.length, box, out }; }, [...SAID]);

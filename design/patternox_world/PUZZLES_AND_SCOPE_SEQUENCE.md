@@ -50,7 +50,7 @@
 
 ## P4. The gatherers' strip (slice 2; 3.OA.5)
 
-**Story reason:** Ivet won't cross on a stranger's word. "Our strips have gone round four times since we came. Your strip goes in fours. How do I know your fires and ours are the same fires?"
+**Story reason:** Ivet won't cross on a stranger's word. "Lay yours beside four rounds of ours. Yours goes in fours. How do I know your fires and ours are the same fires?"
 **Part 1:** the child lays four rounds of the old strip (five patches each) in a line, and five rounds of the new strip (four patches each) beside it. The two lines end together. Ivet: "Twenty fires on mine. Twenty on yours." (She counts; the game shows no number until she says it.)
 **Part 2:** Corvel's count, called across by whistle-horn: the gatherers have waited *g* turnings of four (*g* from 6 to 9, per child). "How many fires is that?" The child may count on, or use the strips: five turnings are the 20 already laid; then *g* − 5 turnings more.
 - **Answer:** 4 × *g*.

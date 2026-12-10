@@ -17000,13 +17000,13 @@ const OSVIS = {
     ['bench', 'bench', 'A bench by the Bakehouse door.', 'Something is lying under it.', 'The wall.', 'Just its slats.'],
     ['strip', 'strip|cloth|patches', 'A strip of cloth. Five coloured patches in a row, then the same five again, and again.', 'Its back is plain.', 'The bench.', 'The stitches are small and neat.'],
     ['wash_house', 'wash|wash house|racks|rack', 'A wash-house: wooden racks over a grate in the ground.', 'The grate.', 'A wall.', 'The racks are empty.'],
-    ['vent', 'vent|grate', 'A round grate in the ground, under the racks.', 'A warm breath comes up, now and then.', 'The racks.', 'Dark, and far down.'],
+    ['vent', 'vent|grate', 'A round grate in the ground, under the racks. Cold now.', 'It breathes warm only when Yawn puffs.', 'The racks.', 'Dark, and far down.'],
     ['shelf4', 'shelf', 'A long cooling shelf, empty now. Quenna took the loaves in.', 'The ground.', 'The wall.', 'Crumbs.']],
   os05: [['oven', 'oven', 'A stone box set over a crack in the ground, with an iron door.', 'The crack, breathing heat.', 'The Bakehouse wall.', 'Trays of black bread.'],
     ['crack5', 'crack', 'A crack in the floor. Heat comes up it.', 'Deep down, a far rumble.', 'The oven.', 'Too hot to put a hand near.'],
     ['tables5', 'table|tables|flour', 'Long tables, white with flour.', 'Flour on the floor.', 'The wall.', 'A ball of dough.'],
     ['trays', 'tray|trays|bread', 'Empty baking trays, stacked.', 'The table.', 'The wall.', 'Black crumbs.'],
-    ['paddle_peg', 'peg|paddle', 'An empty peg, where Quenna\'s bread paddle hangs.', 'The wall.', 'The wall.', 'Nothing.'],
+    ['paddle_peg', 'peg|paddle', 'An empty peg, where Quenna\'s bread paddle should hang.', 'The wall.', 'The wall.', 'Nothing.'],
     ['quenna', 'quenna|baker', 'Quenna Dulse, the baker. Flour on her sleeves.', 'Her boots.', 'The trays.', 'Her apron pocket: a spoon.']],
   os06: [['wheel', 'wheel|wait wheel|disc', 'A great wooden disc with five carved spouts round its edge, and one long arm.', 'Its post.', 'The hall\'s far side.', 'Kettle\'s carving is pegged on, like the rest.'],
     ['slate', 'slate|names', 'A slate with chalk marks for names. Six have not been rubbed off.', 'Chalk dust.', 'The post.', 'Smudges of old names.'],
@@ -17016,8 +17016,8 @@ const OSVIS = {
     ['jar', 'jar|water', 'A tall clay jar, filled by the roof.', 'A wet floor.', 'A post.', 'Cool water.'],
     ['roof6', 'roof|tiles', 'A steep roof of overlapping clay tiles.', 'The hall.', 'The sky.', 'Spray runs off it.'],
     ['corvel', 'corvel|keeper|man', 'Corvel Wey, keeper of the wait-wheel. A loud voice and a red scarf.', 'His boots.', 'The wheel.', 'A pocket with chalk in it.']],
-  os07: [['spouts', 'spout|spouts|hole|holes', 'Five dark holes in a curve, each with a low warm rim.', 'Warm crust.', 'The valley\'s far rim.', 'Dark. Something gurgles far down.'],
-    ['stones', 'stone|stones|painted stones', 'Flat painted stones in lines, grey, white, green, orange and yellow. Each colour runs towards one spout.', 'Firm.', 'More stones.', 'Paint, worn by boots.'],
+  os07: [['spouts', 'spout|spouts|hole|holes', 'Five dark holes in a curve. Four rims are warm. One is cold.', 'Warm crust.', 'The valley\'s far rim.', 'Dark. Something gurgles far down.'],
+    ['stones', 'stone|stones|painted stones', 'Flat painted stones in lines, grey, white, green, orange and yellow. Each colour runs towards one spout. The green ones are cold and cracked.', 'Firm.', 'More stones.', 'Paint, worn by boots.'],
     ['flats', 'flats|crust|ground', 'Pale cracked ground, steaming in thin wisps.', 'Warm crust.', 'The spouts.', 'Cracks breathing steam.']],
   os08: [['kettle_rim', 'kettle|little kettle|rim|throat|cold rim', 'Little Kettle\'s rim is cold. No ollops.', 'Cold crust.', 'Copperthroat, steaming.', 'Far down, something white sits in its throat, and below it, a slow bubbling.'],
     ['copper_rim', 'copperthroat|orange rim', 'Copperthroat\'s rim, crusted bright orange.', 'Hot crust.', 'The far edge.', 'Orange water, churning.'],
@@ -17029,7 +17029,7 @@ const OSVIS = {
     ['wall9', 'wall|rock|valley wall', 'The valley\'s rocky wall, rising. A path climbs it on the left.', 'Rock.', 'The rim, high up.', 'A crack with an ollop asleep in it.'],
     ['stones9', 'stone|stones', 'The last painted stones, at the edge of the Flats.', 'Firm.', 'The Flats.', 'Paint, worn by boots.']],
   os10: [['pans', 'pans|salt|salt pans', 'Wide white salt pans, crusted and shining.', 'Salt, thick and hard.', 'The valley\'s far wall.', 'Salt crystals like little cubes.'],
-    ['campfire', 'fire|campfire', 'A small fire of bark twigs.', 'Ash.', 'The sacks.', 'Embers.'],
+    ['campfire', 'fire|campfire', 'A small fire of dry twigs and salt-grass.', 'Ash.', 'The sacks.', 'Embers.'],
     ['sacks', 'sack|sacks', 'Sacks of salt, tied and ready.', 'The ground.', 'The fire.', 'Salt.'],
     ['barrel', 'barrel|water', 'A barrel of rain water.', 'Wet ground.', 'A sack.', 'Clear water.'],
     ['scrapers', 'scraper|scrapers', 'Flat scrapers with bark handles.', 'Salt dust.', 'The sacks.', 'Nothing.'],
@@ -17071,11 +17071,11 @@ const OSW = {
   corvel2: '"Six gatherers are out at the salt pans," Corvel says. "They\'ll see the spouts all wrong. Nobody knows which stones are safe."',
   corvelStrip: '"That\'s a gatherer\'s strip!" Corvel says. "Then one of them is over there without it."',
   corvelAsk: '"Watch them, traveller. Tell me the turning as it is now: one patch for each fire, in order." He hands you a blank strip and patches.',
-  showHow: 'Corvel lays a gatherer\'s strip beside your blank one. "One patch for each fire, in the order they come." Then he goes back to his wheel.',
+  showHow: 'Corvel lays an old strip from his pocket beside your blank one. "One patch for each fire, in the order they come." Then he goes back to his wheel.',
   noBoots: 'The crust is too hot through your shoes. Crossing boots would help.',
   notYet: 'Corvel has asked everyone to stay off the Flats until the stones can be trusted.',
   rimNot: 'A Thessli on the path shakes their head. "Corvel wants everyone off the rim till the turning\'s known."',
-  waitWhy: 'Wait for the next spout. Listen for its gurgle, and watch which rim the mist rises from.',
+  waitWhy: 'Wait for the next spout. Listen for its gurgle, and watch which rim the ollops roll off.',
   found: '"Grey, white, orange, yellow. And round again." Corvel looks at your strip. "Four. Come to the wheel."',
   lift: '"Lift Kettle off. Gently. It\'s coming back, one day."',
   lifted: 'You lift Kettle\'s green carving off its peg. Now the arm will step over its place.',
@@ -17155,7 +17155,7 @@ function osSpot(id) { if ((NET && NET.moved) || OSS.job || (widget && widget.kin
   const t = osVis(k); if (t) { osSay(t[2], osLooks(t)); return true; } return false; }
 const OST = {
   kid: () => { const t = osVis('kid'); osSay(OSW.kid, osLooks(t)); },
-  strip: () => { const t = osVis('strip'); osSay(t[2], osLooks(t, [['Take the strip', () => osTake('strip', 'You take the strip. Someone dropped it on the road.'), 1]])); },
+  strip: () => { const t = osVis('strip'); osSay(t[2], osLooks(t, [['Take the strip', () => osTake('strip', 'You take the strip. Someone dropped it here, on the way out.'), 1]])); },
   'os04.bench': () => { const t = osVis('bench'), u = t.slice(); u[3] = osHas('strip') ? 'Just the ground now.' : 'Under the bench: a strip of cloth, grubby from the road.'; osSay(t[2], osLooks(u)); },
   bread3: () => { const t = osVis('bread3'); osSay(t[2], osLooks(t, [['Take the bread', () => osTake('bread', 'You take the loaf. It is still a little warm.'), 1]])); },
   boots: () => { const t = osVis('boots'); osSay(t[2], osLooks(t, [['Take the boots', () => osTake('boots', 'You pull on a pair of crossing boots. The bark soles are thick and springy.'), 1]])); },
@@ -17163,7 +17163,7 @@ const OST = {
   'os08.kettle_rim': () => { const p = OSP(), t = osVis('kettle_rim'); if (p.f.kettleBack) return osSay('Little Kettle\'s rim is warm again, and the ollops are back on it.');
     osSay(t[2], [p.f.crustTold && osHas('skin_full') && ['Pour into Kettle', () => osPourOpen(), 1], ['Look in', () => { p.f.sawPlug = true; save(); osSay(t[5] + (p.f.crustTold ? '' : ' Whatever\'s down there won\'t move for poking.'), osLooksAgain(t)); }], !(p.f.crustTold && osHas('skin_full')) && ['Look around it', () => osSay('Where do you look?', osLooksAgain(t))]]); },
   ivet: () => osIvet(), pirro: () => { const p = OSP(); if (osHas('lostboot')) { p.bag = p.bag.filter(k => k !== 'lostboot'); p.f.bootBack = true; save(); drawBag(); osRefresh(); return osSay('"My boot!" Pirro pulls it on and grins. "I lost it on the way out. Thank you."'); } osSay('Pirro looks at his bare foot. "Lost my boot on the way out. And my strip."', osLooks(osVis('pirro'))); },
-  'os04.strip': () => { const t = osVis('strip'); osSay(t[2], osLooks(t, [['Take the strip', () => osTake('strip', 'You take the strip. Someone dropped it on the road.'), 1]])); },
+  'os04.strip': () => { const t = osVis('strip'); osSay(t[2], osLooks(t, [['Take the strip', () => osTake('strip', 'You take the strip. Someone dropped it here, on the way out.'), 1]])); },
   barrel: () => { const t = osVis('barrel'); osSay(t[2], [osHas('skin') && ['Fill the water skin', () => { const p = OSP(); p.bag = p.bag.filter(k => k !== 'skin'); p.bag.push('skin_full'); save(); drawBag(); osSay('You fill the water skin. It is heavy and cool.'); }, 1], ['Look around it', () => osSay('Where do you look?', osLooksAgain(t))]]); },
   quenna: () => osQuenna(), corvel: () => osCorvel(), 'os06.wheel': () => osWheelTap(), 'os07.spouts': () => osFlatsTap(), 'os07.flats': () => osFlatsTap(), 'os07.stones': () => osFlatsTap(true) };
 function osQuenna() { const p = OSP(); if (p.p1.solved && !p.p2.solved) return osAsk2();
@@ -17217,12 +17217,13 @@ function osFire() { const p = OSP(), k = OS_FOUR[p.p1.fire % 4], q = OS_SP[k], f
   const step = (st, ms, f) => setTimeout(() => { if (!OSS.job || OSS.job.kind !== 'watch') return; osJobSvg(osFlatsSvg(st)); if (f) f(); }, fast ? ms / 4 : ms);
   say('A gurgle rises: ' + { grumble: 'a deep growl.', featherfall: 'a soft fluttering.', copperthroat: 'a hard, hot knock.', yawn: 'a slow, lazy sigh.' }[k]); osGurgle(k);
   step({ fire: k, stage: 1 }, 700); step({ fire: k, stage: 2 }, 1500, () => beep(90, .5, 'sawtooth')); step({ fire: k, stage: 2, mist: .55 }, 2600); step({ fire: k, stage: 0, mist: .3 }, 3400);
-  step({}, 4200, () => { OSS.job.busy = false; OSS.job.tries = 0; osLayDesk('Which spout fired? Lay its patch.'); }); }
+  step({}, 4200, () => { OSS.job.busy = false; if (!OSS.job.replay) OSS.job.tries = 0; OSS.job.replay = false; osLayDesk('Which spout fired? Lay its patch.'); }); }
 function osGurgle(k) { const f = { grumble: 70, featherfall: 330, copperthroat: 150, yawn: 110 }[k]; [0, 1, 2].forEach(i => setTimeout(() => beep(f + i * 12, .18, 'sine'), i * 160)); }
 function osLayDesk(text) { osJobSay(text, [['grey', () => osLay('grumble')], ['white', () => osLay('featherfall')], ['green', () => osLay('kettle')], ['orange', () => osLay('copperthroat')], ['yellow', () => osLay('yawn')], ['Leave it', () => osLeaveJob()]]); }
 function osLay(k) { const p = OSP(), want = OSS.job.fire; if (!want || OSS.job.busy) return;
   if (k !== want) { OSS.job.tries = (OSS.job.tries || 0) + 1; osGurgle(want); osJobSvg(osFlatsSvg(OSS.job.tries > 1 ? { glow: want } : {}));
-    return osLayDesk(OSS.job.tries > 1 ? `That's ${OS_SP[k].name}'s colour. The rim that fired is ringed in the picture: look at the stones that run to it.` : `That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); }
+    if (OSS.job.tries > 1) { OSS.job.replay = true; say(`That's ${OS_SP[k].name}'s colour. Watch it again: which rim do the ollops roll off?`); return osFire(); }      /* [142.1] the second help replays the fire; nothing is ringed */
+    return osLayDesk(`That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); }
   p.p1.laid.push(k); p.p1.fire++; OSS.job.fire = null; save(); osJobSvg(osFlatsSvg());
   if (p.p1.laid.length >= 8) { p.p1.done = true; save(); osJobSay(OSW.found, [['Back to the hall', () => osLeaveJob('You roll up your strip. Corvel is waiting at the wheel.'), 1]]); return; }
   osJobSay(`${OS_SP[k].name}'s colour. Next.`, [['Wait for the next spout', () => osFire(), 1], ['Leave it', () => osLeaveJob()]]); }
@@ -17246,7 +17247,7 @@ function osAsk1() { const p = OSP(), n = osNum(p).N; OSS.job.tap = k => osAnswer
 function osAnswer1(s) { const p = OSP(), n = osNum(p).N, want = osAt(OS_FOUR, n);
   if (s === want) { p.p1.solved = true; save(); beep(660, .2); osJobSvg(osWheelSvg({ hi: s })); return osJobSay(OSW.right1(s), [['Go on', () => osLeaveJob('"Quenna will want to hear," Corvel says. "Her aprons won\'t dry without Yawn."'), 1]]); }
   p.p1.ans++; save(); osJobSvg(osWheelSvg({ hi: s }));
-  if (p.p1.ans >= 2 && p.p1.ans % 2 === 0) return osJobSay((s === osAt(OS_FIVE, n) ? OSW.oldTurn + ' ' : '') + 'Let\'s try a smaller one together first.', [['Go on', () => osTrays(), 1]]);
+  if (p.p1.ans >= 2 && p.p1.ans % 2 === 0) return osJobSay((s === osAt(OS_FIVE, n) ? OSW.oldTurn + ' ' : '') + 'Quenna has an idea. Come and see her trays.', [['Go on', () => osTrays(), 1]]);
   if (s === osAt(OS_FIVE, n)) return osJobSay(OSW.oldTurn, [['Lay another round', () => osMoreRounds(), 0], ['Show me', () => osTrays(), 0], ['Leave it', () => osLeaveJob()]]);
   osJobSay(OSW.other1(n), [['Lay another round', () => osMoreRounds(), 1], ['Show me', () => osTrays(), 0], ['Leave it', () => osLeaveJob()]]); }
 function osMoreRounds() { const p = OSP(); OSS.job.rounds = Math.min(6, (OSS.job.rounds || 2) + 1); const cols = []; for (let i = 0; i < OSS.job.rounds * 4; i++) cols.push(OS_FOUR[i % 4]);
@@ -17256,7 +17257,7 @@ function osTrays() { const T = ['#c94a3a', '#3a6ec9', '#f4f1ea'], N = ['red', 'b
   const svg = n => `<rect width="2000" height="1125" fill="rgba(20,14,8,.6)"/>` + [...Array(7)].map((_, i) => { const x = 230 + i * 240, on = i < n; return `<g${i === 6 ? ' data-k="t7"' : ''}><rect x="${x - 95}" y="430" width="190" height="120" rx="16" fill="${on ? T[i % 3] : 'none'}" stroke="${on ? '#2a1d14' : '#e8dcc2'}" stroke-width="6" stroke-dasharray="${on ? '' : '14 10'}"/></g>`; }).join('');
   OSS.job = { kind: 'trays' }; osJobShow('os05', svg(3));
   osJobSay('Quenna slides trays into the oven, always in turn: red, blue, white. "Tray 1 red, tray 2 blue, tray 3 white."', [['Go on', () => { shown = 5; osJobSvg(svg(5)); osJobSay('"Together: tray 4 is red again. Tray 5 is blue." Now you finish: what colour is tray 7?', [['red', () => ans(0)], ['blue', () => ans(1)], ['white', () => ans(2)]]); }, 1]]);
-  const ans = i => { if (i !== 0) { osJobSvg(svg(6)); return osJobSay(`Tray 6 is white, so tray 7 starts the turn again. Which colour starts it?`, [['red', () => ans(0)], ['blue', () => ans(1)], ['white', () => ans(2)]]); }
+  const ans = i => { if (i !== 0) { osJobSvg(svg(6)); return osJobSay(`Tray 6 is white. You finish: what colour is tray 7?`, [['red', () => ans(0)], ['blue', () => ans(1)], ['white', () => ans(2)]]); }
     osJobSvg(svg(7)); const p = OSP(); p.p1.help++; p.p1.fresh++; p.p1.ans = 0; save(); osJobSay('"Red!" Quenna laughs. "Round and round." Now back to the wheel, with a new fire.', [['Back to the wheel', () => { osJobClose(); osWheelOpen(); }, 1]]); }; }
 /* ===== P2: will Yawn fire on fire M, and why (Quenna's aprons; the strip laid out) ===== */
 function osAsk2() { const p = OSP(), m = osNum(p).M; OSS.job = { kind: 'yawn', rounds: 2 }; p.p2.yes = null; osJobShow(p.room, osYawnSvg());      /* the screen the child stands in */
@@ -17268,7 +17269,7 @@ function osYawnSvg(hi) { const r = (OSS.job && OSS.job.rounds) || 2, cols = []; 
 function osYawnRound() { if (!OSS.job) return; OSS.job.rounds = Math.min(6, OSS.job.rounds + 1); osJobSvg(osYawnSvg()); say('You lay out another round of your strip.'); }
 function osAns2(yes) { const p = OSP(), q = osNum(p), right = q.kind === 'four';
   if (yes !== right) { p.p2.miss++; save(); if (OSS.job) { OSS.job.rounds = Math.max(OSS.job.rounds, Math.ceil(q.M / 4)); osJobSvg(osYawnSvg(q.M)); }
-    if (p.p2.miss >= 2 && p.p2.miss % 2 === 0) return osJobSay('Let\'s try a smaller one together first.', [['Go on', () => osPairs(), 1]]);
+    if (p.p2.miss >= 2 && p.p2.miss % 2 === 0) return osJobSay('Corvel has an idea. Come and see the stones by the door.', [['Go on', () => osPairs(), 1]]);
     return osJobSay(OSW.wrongYes(q.M) + ' It is ringed on your strip.', [['Yes', () => osAns2(true), 1], ['No', () => osAns2(false), 1], ['Show me', () => osPairs()], ['Leave it', () => osLeaveJob()]]); }
   p.p2.yes = yes; save(); const opts = ['odd', 'two', 'four'], order = [opts[(p.seed + 1) % 3], opts[(p.seed + 2) % 3], opts[p.seed % 3]];
   osJobSay(OSW.why, order.map(k => [OS_WHY[k], () => osWhy2(k)]).concat([['Leave it', () => osLeaveJob()]])); }
@@ -17276,11 +17277,11 @@ function osWhy2(k) { const p = OSP(), q = osNum(p); if (k !== q.kind) { p.p2.mis
   p.p2.solved = true; p.f.p1done = true; save(); beep(660, .2); learnWord('even', 'You worked out why Yawn only fires on even fires, at Ossaline\'s Wait-House.');
   osJobSay(OS_RIGHT2[q.kind], [['Go on', () => { closeToy(); osJobClose(); osRefresh(); osSay(OSW.end, [['Go on', () => osSay(OSW.end2), 1]]); }, 1]]); }
 /* the example done together: the stones by the Wait-House door, every second one grey */
-function osPairs() { const svg = n => `<rect width="2000" height="1125" fill="rgba(20,14,8,.55)"/>` + [...Array(8)].map((_, i) => { const x = 220 + i * 222, grey = i % 2 === 1, on = i < n; return `<ellipse cx="${x}" cy="560" rx="84" ry="40" fill="${on ? (grey ? '#8d9096' : '#d8cdb6') : 'none'}" stroke="${on ? '#2a1d14' : '#e8dcc2'}" stroke-width="6" stroke-dasharray="${on ? '' : '14 10'}"/>`; }).join('');
+function osPairs() { const svg = n => `<rect width="2000" height="1125" fill="rgba(20,14,8,.55)"/>` + [...Array(8)].map((_, i) => { const x = 220 + i * 222, grey = i % 2 === 1, on = i < n; return `<ellipse cx="${x}" cy="560" rx="84" ry="40" fill="${on ? (grey ? '#c94a3a' : '#d8cdb6') : 'none'}" stroke="${on ? '#2a1d14' : '#e8dcc2'}" stroke-width="6" stroke-dasharray="${on ? '' : '14 10'}"/>`; }).join('');
   OSS.job = { kind: 'pairs' }; osJobShow('os06', svg(2));
-  osJobSay('By the Wait-House door, the stones go plain, grey, plain, grey. "The 2nd stone is grey."', [['Go on', () => { osJobSvg(svg(4)); osJobSay('"Together: the 3rd is plain, the 4th is grey. Every second one." Now you: is the 7th stone grey?', [['Yes', () => fin(false)], ['No', () => fin(true)]]); }, 1]]);
-  const fin = ok => { osJobSvg(svg(7)); if (!ok) return osJobSay('Count on: the 5th plain, the 6th grey, the 7th…? Is it grey?', [['Yes', () => fin(false)], ['No', () => fin(true)]]);
-    const p = OSP(); p.p2.help++; p.p2.fresh++; p.p2.miss = 0; save(); osJobSay('"Plain," Corvel says. "Grey ones are every second: 2, 4, 6. Never 7." Back to Yawn, with a new fire.', [['Back to Yawn', () => { osJobClose(); osAsk2(); }, 1]]); }; }
+  osJobSay('By the Wait-House door, the doorstep stones go plain, red, plain, red. "The 2nd stone is red."', [['Go on', () => { osJobSvg(svg(4)); osJobSay('"Together: the 3rd is plain, the 4th is red. Every second one." Now you: is the 7th stone red?', [['Yes', () => fin(false)], ['No', () => fin(true)]]); }, 1]]);
+  const fin = ok => { osJobSvg(svg(7)); if (!ok) return osJobSay('Count on from the 4th: the 5th, the 6th, the 7th…? Is it red?', [['Yes', () => fin(false)], ['No', () => fin(true)]]);
+    const p = OSP(); p.p2.help++; p.p2.fresh++; p.p2.miss = 0; save(); osJobSay('"Plain," Corvel says. "Red ones are every second: 2, 4, 6. Never 7." Back to Yawn, with a new fire.', [['Back to Yawn', () => { osJobClose(); osAsk2(); }, 1]]); }; }
 /* =====================================================================
    [142] OSSALINE, slice 2: across the Flats to Kettle's rattle. [Source: design/patternox_world/SLICE_2.md, PUZZLES_AND_SCOPE_SEQUENCE.md
    (P3, P4, P5), after the sameness check: nobody is to blame for Kettle's salt crust.] P3: cross the Flats stone by stone (or the Rim Ledge);
@@ -17320,13 +17321,13 @@ function osIvet() { const p = OSP();
   if (p.p5.done) return osSay('Ivet shoulders a sack. "Home on the old stones. Thank you, traveller."');
   if (p.p4.done) return p.f.sawPlug ? osCrust() : osSay('"Something\'s wrong with Kettle," Ivet says. "Did you look in its throat?"');
   OSS.job = { kind: 'strips', n: 0 }; osJobShow('os10', osStripsSvg(0));
-  osJobSay('Ivet frowns at your strip. "Ours has gone round four times since we came. Yours goes in fours. How do I know your fires and ours are the same fires?" Her strip lies laid out.', [['Lay a round of yours', () => osStripLay(1), 1], ['Done', () => osStripDone()], ['Leave it', () => osLeaveJob()]]); }
+  osJobSay('Ivet lays out four rounds of her strip. "Lay yours beside four rounds of ours. Yours goes in fours. How do I know your fires and ours are the same fires?"', [['Lay a round of yours', () => osStripLay(1), 1], ['Done', () => osStripDone()], ['Leave it', () => osLeaveJob()]]); }
 function osStripLay(d) { const j = OSS.job; j.n = Math.max(0, Math.min(7, j.n + d)); osJobSvg(osStripsSvg(j.n)); say(d > 0 ? 'You lay another round of your strip under hers.' : 'You take a round back.'); }
 function osStripDone() { const j = OSS.job, p = OSP();
   if (j.n !== 5) { p.p4.miss++; save(); return osJobSay(j.n < 5 ? 'Your line is shorter than Ivet\'s. Her strip went round four times.' : 'Your line is longer than Ivet\'s now. Take a round back?', [['Lay a round of yours', () => osStripLay(1), 1], ['Take one back', () => osStripLay(-1)], ['Done', () => osStripDone()], ['Leave it', () => osLeaveJob()]]); }
   p.p4.strips = true; save(); beep(660, .15); osJobSay('Ivet runs her finger along both lines, counting. "Twenty. And twenty. Huh." Across the Flats, Corvel\'s whistle-horn sounds.', [['Listen', () => osHorn(), 1]]); }
 function osHorn() { const p = OSP(), g = osNum(p).g; [0, 1, 2].forEach(i => setTimeout(() => beep(220, .5, 'sine'), i * 600)); for (let i = 0; i < g; i++) setTimeout(() => beep(440, .12, 'sine'), 1900 + i * 250);
-  osNumAsk(`Three long blasts, then ${g} short. Ivet: "${g} turnings of four we've waited. How many fires is that?"`, v => osAns4(v)); }
+  osNumAsk(`Three long blasts, then ${g} short. Ivet: "Corvel says ${g} turnings of four since we left. How many fires is that?"`, v => osAns4(v)); }
 function osNumAsk(text, f, extra) { say(text); widget = { kind: 'ossjob' }; const list = (extra || []).concat([['Leave it', () => osLeaveJob()]]);
   toy(`<p class="story tmjsay"></p><div class="field"><label for="ans" class="note">Your answer</label><input id="ans" inputmode="numeric" autocomplete="off" maxlength="3"><button class="btn" type="button" id="osok">Check</button></div><div class="row">${list.map((b, i) => `<button class="btn quiet" type="button" data-ojb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
   const w = document.querySelector('#toy .tmjsay'); if (w) w.textContent = text; const inp = $('ans'); inp.oninput = () => inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 3);
@@ -17335,7 +17336,7 @@ function osNumAsk(text, f, extra) { say(text); widget = { kind: 'ossjob' }; cons
 function osAns4(v) { const p = OSP(), g = osNum(p).g, right = 4 * g;
   if (v === right) { p.p4.done = true; save(); beep(660, .2); return osJobSay(`"${right} fires," Ivet says. "Same fires, counted two ways."` + (p.f.sawPlug ? '' : ' "But what\'s wrong with Kettle? Did anyone look in its throat?"'), [['Go on', () => { osLeaveJob(); if (p.f.sawPlug) osCrust(); else osSay('Ivet hands you an empty water skin. "Fill it at the barrel. You may need it."', []); osGiveSkin(); }, 1]]); }
   p.p4.miss++; save(); const line = v === 5 * g ? '"That\'s turnings of five," Ivet says. "The turning is four now."' : v === 20 ? `"That's five turnings, the strips you laid. Corvel blew ${g}."` : (v === 4 + g || v === g) ? '"That\'s not fires. Each turning is four fires."' : '"Five turnings make the 20 you laid. How many more turnings, and how many fires in those?"';
-  if (p.p4.miss >= 2 && p.p4.miss % 2 === 0) return osJobSay(line + ' Let\'s try a smaller one together first.', [['Go on', () => osBatches(), 1]]);
+  if (p.p4.miss >= 2 && p.p4.miss % 2 === 0) return osJobSay(line + ' Quenna has an idea. Come and see her trays.', [['Go on', () => osBatches(), 1]]);
   osNumAsk(line, w => osAns4(w), [['Show me', () => osBatches()]]); }
 function osGiveSkin() { const p = OSP(); if (!osHas('skin') && !osHas('skin_full')) { p.bag.push('skin'); save(); drawBag(); osRefresh(); } }
 /* the example done together: Quenna's trays in batches of three (smaller, a different thing), then back with a fresh g */
@@ -17345,7 +17346,7 @@ function osBatches() { const svg = n => `<rect width="2000" height="1125" fill="
   const fin = ok => { if (!ok) return osJobSay('Nine, and one more batch of three…?', [['10', () => fin(false)], ['12', () => fin(true)], ['16', () => fin(false)]]);
     osJobSvg(svg(4)); const p = OSP(); p.p4.fresh++; p.p4.miss = 0; save(); osJobSay('"Twelve!" Quenna says. Back to Ivet, and a new count from Corvel\'s horn.', [['Back to Ivet', () => { osJobClose(); OSS.job = { kind: 'strips', n: 5 }; osJobShow('os10', osStripsSvg(5)); osHorn(); }, 1]]); }; }
 function osCrust() { const p = OSP(); p.f.crustTold = true; save(); osGiveSkin();
-  osSay('You tell Ivet about the white plug in Kettle\'s throat. "Salt crust," she says. "Spray from the pans settles in a sleeping spout, once in a long while. Salt melts in hot water."', [['Go on', () => osSay('Pirro grins. "Can I pour? Please? Fill the skin at the barrel, and pour when Kettle would fire."'), 1]]); }
+  osSay('You tell Ivet about the white plug in Kettle\'s throat. "Salt crust," she says. "Spray from the pans settles in a sleeping spout, once in a long while. Kettle is full of hot water, if it would only push. That melts salt."', [['Go on', () => osSay('Pirro grins. "Can I pour? Please? Fill the skin at the barrel, and pour when Kettle would fire."'), 1]]); }
 /* ===== P5, part 1: pour at Kettle's moment (right after Featherfall fires) ===== */
 function osPourSvg(st) { st = st || {}; let s = '';
   Object.keys(OS_SP8).forEach(k => { const [x, y] = OS_SP8[k], big = k === 'kettle' || k === 'copperthroat'; if (k === 'kettle' && !st.kettle) return;
@@ -17374,7 +17375,7 @@ function osAsk5() { const p = OSP(), K = osNum(p).K; OSS.job.tap = null; osJobSv
 function osAns5(v) { const p = OSP(), K = osNum(p).K, right = osGrumbleNext(K, 5), four = osGrumbleNext(K, 4);
   if (v === right) { p.p5.ans = true; save(); beep(660, .2); return osJobSay('"' + right + '. And why does Grumble always land there?"', OS_WHY5.map((t, i) => [t, () => osWhy5(i)]).concat([['Leave it', () => osLeaveJob()]])); }
   p.p5.miss++; save(); const line = v === four && four !== right ? '"That\'s the turning of four," Corvel says. "Kettle\'s back: the turning is five."' : v === K + 1 ? '"That\'s the very next fire. Is it Grumble\'s?"' : '"Grumble fires first in every turning of five. Lay your strip: 1, then five more…"';
-  if (p.p5.miss >= 2 && p.p5.miss % 2 === 0) return osJobSay(line + ' Let\'s try a smaller one together first.', [['Go on', () => osLoaves(), 1]]);
+  if (p.p5.miss >= 2 && p.p5.miss % 2 === 0) return osJobSay(line + ' Quenna has an idea. Come and see her loaves.', [['Go on', () => osLoaves(), 1]]);
   osNumAsk(line, w => osAns5(w), [['Show me', () => osLoaves()]]); }
 function osGrumbleNext(K, n) { for (let i = K + 1; i < K + 20; i++) if ((i - 1) % n === 0) return i; return -1; }
 function osWhy5(i) { const p = OSP(); if (i !== 0) { p.p5.miss++; save(); return osJobSay('"That\'s true of some numbers," Corvel says. "Is it why?"', OS_WHY5.map((t, j) => [t, () => osWhy5(j)]).concat([['Leave it', () => osLeaveJob()]])); }
@@ -17405,7 +17406,7 @@ function osAct(text, out) { const p = OSP(), tk = text.split(/\s+/), verb = tk[0
     if (prep === 'at') { const f = OST[p.room + '.' + t[0]] || OST[t[0]]; if (f) { out(null); return f(); } }
     if (prep === 'under' && t[0] === 'bench' && p.room === 'os04') return out(osHas('strip') ? 'Just the ground now.' : 'Under the bench: a strip of cloth, grubby from the road.');
     return out(t[OSPREP[prep]]); }
-  if (/^(take|get|grab|pick)$/.test(verb)) { const t = osVisThing(rest.filter(r => r !== 'up')); if (t && osPropOn(t[0])) { const f = OST[t[0]]; if (f && ['strip', 'boots', 'bread3'].indexOf(t[0]) >= 0) { out(null); return osTake(t[0] === 'bread3' ? 'bread' : t[0], { strip: 'You take the strip. Someone dropped it on the road.', boots: 'You pull on a pair of crossing boots.', bread3: 'You take the loaf. It is still a little warm.' }[t[0]]); } } return out('You cannot take that.'); }
+  if (/^(take|get|grab|pick)$/.test(verb)) { const t = osVisThing(rest.filter(r => r !== 'up')); if (t && osPropOn(t[0])) { const f = OST[t[0]]; if (f && ['strip', 'boots', 'bread3'].indexOf(t[0]) >= 0) { out(null); return osTake(t[0] === 'bread3' ? 'bread' : t[0], { strip: 'You take the strip. Someone dropped it here, on the way out.', boots: 'You pull on a pair of crossing boots.', bread3: 'You take the loaf. It is still a little warm.' }[t[0]]); } } return out('You cannot take that.'); }
   if (verb === 'pour' && p.room === 'os08') { out(null); return OST['os08.kettle_rim'](); }
   if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'os10') return (out(null), osIvet()); if (p.room === 'os06') return (out(null), osCorvel()); if (p.room === 'os05') return (out(null), osQuenna()); if (p.room === 'os02' && osPropOn('kid')) return out(OSW.kid); return out('Nobody here answers.'); }
   if (verb === 'watch' && p.room === 'os07') { out(null); return osFlatsTap(); }

@@ -48,7 +48,7 @@ Small round creatures with ridged shells, the size of a fist. They bask on warm 
 - **Little Kettle has gone silent.** Old Grumble fired, Featherfall fired, then no rattle: Copperthroat fired instead, early and too strong. The turning is now **four**.
 - **Corvel Wey's wait-wheel no longer tells the truth.** Nobody knows which stones are safe.
 - **Copperthroat fires harder.** Quenna Dulse's bread came out black twice. The wash-house vent goes cold. The pipes knock.
-- **Six salt-gatherers wait on the far side.** Their salt keeps Kettlestep's bread and fish good through the cold months. They are not lost: they wait at the far edge, because their wheel and their strips show the old turning. One of them dropped her strip under the Bakehouse bench on the way out [Proposal: they are waiting, not missing].
+- **Six salt-gatherers wait on the far side.** Their salt keeps Kettlestep's bread and fish good through the cold months. They are not lost: they wait at the far edge, because their wheel and their strips show the old turning. Pirro, the youngest, dropped his strip under the Bakehouse bench on the way out.
 - **Why Kettle is silent** [Proposal; the draft left it open; changed after the sameness check, 10 December, so that no child is to blame, as Tib is in Orrindell]: once in a long while, when the wind blows from the salt pans, salt spray settles in a resting spout's throat and crusts hard. This time it crusted in Little Kettle. Far below, Kettle still bubbles. The gatherers know the old saying: "Salt melts in hot water." Poured water, at the moment Kettle should fire, will melt the plug.
 
 ## The main quest: the Broken Turning
