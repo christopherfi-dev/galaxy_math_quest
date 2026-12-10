@@ -1,4 +1,13 @@
-# Server 0.4.5: work in progress (stopped)
+# Server 0.4.5: work in progress (paused)
+
+## Where I stopped (10 December, second pause)
+
+- Resumed on the main thread's word, then paused again (Marc needs the shared usage). Merged `origin/claude/laughing-meitner-hyofwx` first (clean); the 0.4.5 code is intact after the merge.
+- **Marc's steps are finished:** `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md` now names the commit `17fac485db794178b520d2192426756b9ac40118`. Both download links were tried: they give exactly the fingerprints in the steps.
+- **Second test run, on the merged branch:** PASS: `server_session_hours_check.js`, `world_teacher_page_test.js`, `server_game_test.js`, `server_class_test.js`, `login_remember_test.js`, `server_cross_site_test.js`, `near_test.js`. `login_wait_test.js` failed on its very last line ("widget is not defined", every check before it ok), at about the moment I stopped the run. It passed in the first run, on the same server code. **Rerun it first.**
+- **Next:** rerun `login_wait_test.js`, then run the 16 tests listed under "Left"; then the notes (HANDOFF §1, `checks/RUN_ALL.md`, `INFO_FROM_MARC.md`) and "ready" to the main thread.
+
+## Before the second pause
 
 **From:** the help-after-a-miss builder, 10 December 2026. **Branch:** `claude/help-after-miss-2026-12-10`.
 **Stopped** on the main thread's word: Marc's tokens are nearly used up for the week. The head is in the last commit on this branch.
