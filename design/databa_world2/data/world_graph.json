@@ -1,0 +1,24 @@
+{
+ "status": "Proposed design (the Databa writer, 10 December 2026); stable codes, not repository schema",
+ "screens": {
+  "HE01": "Landing shelf", "HE02": "Hollowside lane", "HE03": "The Grit Stone square", "HE04": "Teffin's home",
+  "HE05": "Grandmother Hussa's home", "HE06": "The gumbal fold", "HE07": "The fork below the village", "HE08": "Lowfold mouth",
+  "HE09": "Lowfold floor", "HE10": "The ridge path", "HE11": "Thornmouth", "HE12": "Thornmouth's far end"
+ },
+ "exits": {
+  "HE01": {"bottom": "HE02"},
+  "HE02": {"back": "HE01", "left": "HE04", "right": "HE05", "bottom": "HE03"},
+  "HE03": {"back": "HE02", "left": "HE06", "bottom": "HE07"},
+  "HE04": {"right": "HE02"},
+  "HE05": {"left": "HE02"},
+  "HE06": {"right": "HE03"},
+  "HE07": {"back": "HE03", "left": "HE08", "right": "HE10"},
+  "HE08": {"right": "HE07", "back": "HE09"},
+  "HE09": {"bottom": "HE08"},
+  "HE10": {"left": "HE07", "back": "HE11"},
+  "HE11": {"bottom": "HE10", "back": "HE12"},
+  "HE12": {"bottom": "HE11"}
+ },
+ "start": "HE01",
+ "slice_1": ["HE01", "HE02", "HE03", "HE04", "HE05", "HE06"]
+}

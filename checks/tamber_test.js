@@ -167,7 +167,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.spot('toTC12'); await t.idle(); want('H the service passage', (await t.st()).room === 'tc12');
   await t.spot('bar'); await t.idle(); await t.press('Lift the bar'); await sleep(300); await t.spot('toTC05'); await t.idle(); want('H the side door opens to the listening nook', (await t.st()).room === 'tc05');
   await t.spot('toTC12'); await t.idle(); want('H and back', (await t.st()).room === 'tc12');
-  await t.spot('hatch_opening'); await t.idle(); await t.press('Push the hatch'); await sleep(600);
+  await t.spot('locker'); await t.idle(); want('H [135.3] before the hatch, the locker stays frosted shut', /frosted shut/.test(await t.last()) && !(await t.btns()).length);
+  await t.spot('hatch_opening'); await t.idle(); await t.press('Push the hatch'); await sleep(300);
+  want('H [135.3] the hatch opens; the light makes the locker\'s frost drip; Climb out offered', /frost on the narrow locker begins to drip/.test(await t.last()) && (await t.btns()).indexOf('Climb out') >= 0, await t.last());
+  await p.evaluate(() => closeToy()); await t.spot('locker'); await t.idle(); await t.press('Open the locker'); await sleep(300);
+  want('H [135.3] the locker opens: a Tamber keepsake card, no battle numbers, given once', await p.evaluate(() => { const c = S.cards.filter(x => x && x.id === 'TM-KEEPERS'); return c.length === 1 && c[0].keep === 1 && /Long Night/.test(c[0].tx); }) && /You keep it/.test(await t.last()), await t.last());
+  await p.evaluate(() => tmCardGive()); want('H [135.3] the card is never given twice', await p.evaluate(() => S.cards.filter(x => x && x.id === 'TM-KEEPERS').length === 1));
+  await t.spot('locker'); await t.idle(); want('H [135.3] the locker is empty after', /empty now/.test(await t.last()));
+  await t.spot('hatch_opening'); await t.idle(); await t.press('Climb out'); await sleep(600);
   want('H out at the knoll, the escape told', (await t.st()).room === 'ts10' && /out of the Night Hall/.test(await t.all()), await t.st()); await t.shot('H_out');
   want('H the knoll shows open (TS10x)', await p.evaluate(() => TAM.api.roomEls.ts10.querySelector('.bg').getAttribute('src').indexOf('tm_ts10x') >= 0));
   await t.spot('toTC12'); await t.idle(); await sleep(300); want('H the knoll is a way back in', (await t.st()).room === 'tc12', await t.st());
@@ -181,6 +188,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => { closeToy(); const R = TAM.api.ROOMS.tc03; TAM.api.place('tc03', R.start.x, R.start.y); act('look under mat'); });
   want('I typed look under: the visible-things list answers', /humming top/.test(await t.last()), await t.last());
   await p.evaluate(() => act('go west')); await t.idle(); await sleep(300); want('I go west: through the left way', (await t.st()).room === 'tc02', await t.st());
+  want('I [135.3] the Go words are the screen\'s ways out; the typing box\'s example is Tamber\'s', await p.evaluate(() => JSON.stringify(dirWords()) === JSON.stringify(['left', 'right', 'down']) && /look under/.test($('cmd').placeholder)), await p.evaluate(() => [dirWords(), $('cmd').placeholder]));
+  await p.evaluate(() => { const b = [...document.querySelectorAll('#dirs button')].find(x => x.textContent === 'down'); if (b) b.click(); }); await t.idle(); await sleep(300); want('I [135.3] the down button goes down (the Sledge bay)', (await t.st()).room === 'tc04', await t.st());
   await t.place('ts01'); await p.evaluate(() => act('fly')); await sleep(300); want('I fly from the surface: back in Galaxy Metrica', await p.evaluate(() => S.mode === 'space' && S.at === 'metrica' && $('tallyview').hidden));
   await p.evaluate(() => act('land tamber')); await sleep(800); want('I land tamber from Galaxy Metrica', await p.evaluate(() => S.mode === 'tamber' && TM().room === 'ts01'));
   // ---------------- K [130.1]: what the words name is drawn; water runs once mended; the stones on a phone
@@ -277,6 +286,29 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await q.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1400);
       const tall = await q.evaluate(list => { try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); const out = []; list.forEach(x => { say(x); const L = $('log'), nw = L.querySelector('.new'); if (nw && nw.offsetHeight > L.parentNode.clientHeight + 1) out.push([Math.round(nw.offsetHeight), L.parentNode.clientHeight, x.slice(0, 70)]); }); return out; }, said);
       want(`M ${nm}: all ${said.length} lines fit the words box`, !tall.length, tall.slice(0, 8)); await c.close(); } }
+  // ---------------- N [135.4]: Tamber writes to the teacher's record (S.log), one row for each puzzle done, and the Mission report shows it
+  { const R = await p.evaluate(() => { const rows = S.log.filter(l => l && /^Tamber: /.test(l.what)), rec = JSON.parse(JSON.stringify(S.tam.rec || {}));
+      const whats = rows.map(l => l.what), bc = gmqBattleCount(S, 0), bad = rows.filter(l => !l.skill || !l.result || !/^done/.test(l.result));
+      const out = { rows: rows.map(l => l.what + ' | ' + l.result), n: rows.length, uniq: new Set(whats).size === whats.length, bad: bad.length, started: S.log.some(l => l && /started/.test(l.result || '')), rec };
+      showEnding(); out.rep = $('report').textContent; $('report').hidden = true;
+      const keep = JSON.stringify(S.tam.rec.cradle || null); S.tam.rec.cradle = { start: 1, miss: 2, help: 1, done: 0 }; showEnding(); out.open = $('report').textContent; out.openLog = S.log.some(l => l && /not done/.test(l.result || '')); $('report').hidden = true;
+      if (keep === 'null') delete S.tam.rec.cradle; else S.tam.rec.cradle = JSON.parse(keep);
+      const logKeep = S.log.slice(), recKeep = JSON.stringify(S.tam.rec); const fk = JSON.stringify([S.tam.f.fesskMoved, S.tam.f.fesskBrushed]); S.tam.f.fesskMoved = true;      /* section L later resets Fessk for its brush path: the old save had it settled */
+      S.log = S.log.filter(l => !/^Tamber: /.test(l.what)); S.tam.rec = {}; tmRecCatchUp(); [S.tam.f.fesskMoved, S.tam.f.fesskBrushed] = JSON.parse(fk);
+      out.catchUp = S.log.filter(l => /^Tamber: /.test(l.what)).map(l => l.what + ' | ' + l.result); S.log = logKeep; S.tam.rec = JSON.parse(recKeep); save();
+      return out; });
+    console.log('   N rows: ' + R.rows.join(' || '));
+    want('N the channel: one row, done on try 3 with help shown once', R.rows.some(r => /^Tamber: the broken channel \| done on try 3, help shown once; 2 pieces$/.test(r)), R.rows);
+    want('N the bridge: done on try 3, the minute and the notches written', R.rows.some(r => /^Tamber: the turning bridge \| done on try 3, help shown once; the peg in minute 18, arms of 6 and 9 notches$/.test(r)), R.rows);
+    want('N the shutter: the way and the beats written, counted first', R.rows.some(r => /^Tamber: the falling shutter \| done on try \d, help shown once; the flat slabs, 4 beats, counted first$/.test(r)), R.rows);
+    want('N the lift: the weight written', R.rows.some(r => /^Tamber: the counterweight lift \| done on try \d, (no help|help shown once); the bin as heavy as the platform side: \d+$/.test(r)), R.rows);
+    want('N the map panes: a row', R.rows.some(r => /^Tamber: the keeper's map \| done on try \d/.test(r)), R.rows);
+    want('N every row has what, skill and a result; each what once', !R.bad && R.uniq);
+    want('N no "started" row in S.log (the battle rule counts every what)', !R.started && !R.openLog);
+    want('N the Mission report shows Tamber', /Tamber: the broken channel/.test(R.rep) && /Tamber: the turning bridge/.test(R.rep));
+    want('N the Mission report lists a puzzle started and not done, with its misses and help', /Tamber: the sun crad.{0,120}started, not done yet; 2 misses, help shown once/.test(R.open));
+    want('N a game saved before 135.4: what is done is written once, marked', R.catchUp.length === R.n && R.catchUp.every(r => /done \(before this record began\)$/.test(r)), [R.catchUp.length, R.n, R.catchUp.map(r => r.slice(8, 30))]);
+    want('N the start, misses and help are kept in S.tam.rec', R.rec.water && R.rec.water.start > 0 && R.rec.water.miss === 2 && R.rec.water.help === 1); }
   // ---------------- J: the box "Your game is open on another iPad"
 
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);

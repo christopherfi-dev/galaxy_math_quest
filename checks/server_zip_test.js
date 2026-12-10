@@ -21,6 +21,9 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
       ['gmq-test/battle-piece.js', piece, 'the battle piece (docs/battle/own.html)'], ['gmq-test/api/gmq-world-api.php', fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', 'api', 'gmq-world-api.php'), 'latin1'), 'the server']]
       .concat(['api/gmq-world-cards.php', 'api/gmq-world-cardlist.php', 'api/gmq-world-shipnames.php', 'api/shipnames.json', 'api/gmq-world-count.php', 'api/gmq-world-live.php', 'api/gmq-world-near.php', 'teacher.html', 'cards-test.html'].map(f => ['gmq-test/' + f, fs.readFileSync(path.join(ROOT, 'engines', 'gmq-world', 'server', f), 'latin1'), 'the server file ' + f]));
     ok(!/<meta name="gmq-api"/.test(inZip('gmq-test/play.html')), 'the zip\'s play.html carries no gmq-api line (no server address)');
+    { const txt = list.filter(f => /\.(html|js|php|json|md|txt)$/.test(f)), hit = txt.filter(f => /<meta name="gmq-api"/.test(inZip(f)));      /* [0.4.5.1] no file in the zip holds a server line; only file names are printed, never the line */
+      ok(!hit.length, '0.4.5.1: no file in the zip holds a gmq-api server line', hit);
+      ok(/VERSION = '0\.4\.5'/.test(inZip('gmq-test/api/gmq-world-api.php')), '0.4.5.1: the zip holds server 0.4.5'); }
     for (const [f, want, what] of fresh) ok(inZip(f) === want, `the zip carries the newest copy of ${what}: if not, run sh engines/gmq-world/build_test_folder.sh`);
     const all = execFileSync('unzip', ['-p', ZIP, '-x', 'gmq-test/rooms/*'], { maxBuffer: 64 * 1024 * 1024 }).toString('latin1'); ok(!/sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE/.test(all), 'no key of any kind is in the zip');
     // step 2

@@ -1,5 +1,6 @@
 // The Commander's Desk (engines/gmq-world/server/teacher.html), in a real browser, on this machine only.
 //   - log in, make a class, see its code; a cadet joins and saves; the teacher sees them and their ship name (from the list, server 0.4), changes a code, gives a new secret number
+//   - [0.4.5] a good log-in clears the wrong-password line; the game's calls in another tab of the same browser leave the Desk logged in
 // Run: node checks/world_teacher_page_test.js [folder for a screenshot]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gmqdesk-')), WEB = path.join(TMP, 'web'), DATA = path.join(TMP, 'data'), PORT = 9100 + Math.floor(Math.random() * 90), URL = `http://127.0.0.1:${PORT}`;
@@ -13,7 +14,7 @@ let cookie = ''; const cadet = async body => { const r = await fetch(URL + '/api
     const p = await (await b.newContext({ viewport: { width: 1100, height: 800 } })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept(d.type() === 'prompt' ? '2468' : undefined));
     await p.goto(URL + '/teacher.html'); await p.waitForTimeout(400); ok(await p.isVisible('#login') && !(await p.isVisible('#classes')), 'the desk asks for the teacher password first');
     await p.fill('#pw', 'wrong'); await p.click('#loginform button'); await p.waitForTimeout(400); ok(/not the teacher password/.test(await p.textContent('#loginmsg')), 'a wrong password is refused');
-    await p.fill('#pw', 'orbit-teacher-77'); await p.click('#loginform button'); await p.waitForTimeout(500); ok(await p.isVisible('#classes'), 'the teacher is in');
+    await p.fill('#pw', 'orbit-teacher-77'); await p.click('#loginform button'); await p.waitForTimeout(500); ok(await p.isVisible('#classes'), 'the teacher is in'); ok((await p.textContent('#loginmsg')).trim() === '', '0.4.5: a good log-in clears the "not the teacher password" line');
     await p.fill('#newname', '3B Comets'); await p.click('#newclass button'); await p.waitForTimeout(600); const code = (await p.textContent('#classcode')).trim().toLowerCase(); ok(/^[a-z2-9]{5}$/.test(code) && (await p.textContent('#classname')) === '3B Comets', 'a new class shows its code', code);
     ok(/No cadets have joined yet/.test(await p.textContent('#cadets')), 'an empty class says so'); ok((await p.inputValue('#codes input[data-k="calib"]')) === '805', 'the codes for the real-life tasks are shown to the teacher');
     // a cadet joins, saves a game, passes a code and asks for a ship name
@@ -26,6 +27,13 @@ let cookie = ''; const cadet = async body => { const r = await fetch(URL + '/api
     await p.click('#cadets button[data-a="number"]'); await p.waitForTimeout(500); cookie = ''; ok((await cadet({ action: 'join', class: code, name: 'Mia', pin: '2468' })).ok, 'a new secret number from the desk works'); cookie = ''; ok(!(await cadet({ action: 'join', class: code, name: 'Mia', pin: '4821' })).ok, 'the old secret number stops working');
     await p.click('#cadets button[data-a="game"]'); await p.waitForTimeout(500); ok(/not started|never/.test((await p.textContent('#cadets'))), 'Clear game empties the cadet\'s game'); await p.click('#cadets button[data-a="remove"]'); await p.waitForTimeout(500); ok(/No cadets have joined yet/.test(await p.textContent('#cadets')), 'Remove takes the cadet out of the class');
     await p.reload(); await p.waitForTimeout(500); ok(await p.isVisible('#classes') && !(await p.isVisible('#login')), 'after a reload the teacher is still logged in');
+    /* [0.4.5] the game open in another tab of the same browser (Marc, 7 December): its calls carry a cadet's token, and the browser sends the Desk's cookie with them.
+       The Desk must stay logged in. Before 0.4.5, those calls got a cadet's cookie back, which replaced the Desk's: "Teacher log in needed." */
+    { cookie = ''; const j = await cadet({ action: 'join', class: code, name: 'Nova', pin: '1357' }); const tok = j.session || ''; ok(j.ok && tok, 'a made-up cadet (Nova) joins and gets a token', j);
+      const g = await p.context().newPage(); await g.goto(URL + '/index.html').catch(() => {}); const got = await g.evaluate(async tok => { const out = []; for (let i = 0; i < 4; i++) { const r = await fetch('/api/gmq-world-api.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-GMQ-Session': tok }, body: '{"action":"load"}' }); out.push((await r.json()).ok); } return out; }, tok); await g.close();
+      ok(got.every(Boolean), '0.4.5: the game\'s calls in another tab work by their token', got);
+      const d = await p.evaluate(async () => { const r = await fetch('/api/gmq-world-api.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{"action":"t_classes"}' }); return r.json(); }); ok(d.ok, '0.4.5: with the game open in another tab, the Desk is still logged in', d);
+      await p.reload(); await p.waitForTimeout(600); ok(await p.isVisible('#classes') && !(await p.isVisible('#login')), '0.4.5: and after a reload of the Desk'); }
   } finally { await b.close(); srv.kill(); fs.rmSync(TMP, { recursive: true, force: true }); }
   for (const t of bad) console.log('  PROBLEM', t); console.log('page errors:', errs.length ? errs : 'none'); console.log('RESULT:', !bad.length && !errs.length ? 'PASS' : 'FAIL');
 })().catch(e => { console.error('FAILED', e.message.split('\n')[0], '| at', (String(e.stack).match(/world_teacher_page_test.js:\d+:\d+/) || [''])[0]); process.exit(1); });

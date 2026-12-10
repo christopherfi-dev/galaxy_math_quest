@@ -92,3 +92,26 @@ The conductor paused the work for the week (Marc's tokens). Its messages arrived
   - Ilvo's memory only, Fessk's grains place by place, and the alcove at TS08 [Proposal];
   - the upgrade locker's reward; the fog ridge (T12).
 - **Left, not built:** a journal; the tipping bowl tipping; the bridge arms in TC06 after the lock; prints on every lantern rim of the wall. Not tested: a real iPad, WebKit, classmates on Tamber.
+
+## 10. Version 135.3: the keepers' locker, and Tamber played again (10 December)
+
+- **The locker** [Decided: the main thread on Marc's word]: after the hatch is pushed, its light melts the locker's frost; "Open the locker" gives **The Lantern Keepers**, a keepsake card (no battle numbers; its id is not in the battle list). It is given once, shown when the picture is free, and reads "What it is" in the card book. When: once the cave is done (the hatch pushed), so a child who has escaped can also come back in by the knoll and open it.
+- **Played again, at 1180 x 745, 820 x 1180 and a phone,** every screen looked at. **Found and fixed:** the typing box's example said "like: push crate"; no Go words showed on Tamber (now the screen's ways out: left, right, back, down); the escape line said "the last light" twice.
+- **Found, not fixed:**
+  - On a phone the cadet is small on the outdoor screens (as on Chronosia).
+  - Tamber's puzzles write nothing to the cadet's log (`S.log`), so the teacher's record does not show them. The package asks for first plan, preview, help used and completion as separate events. This is the main thread's call: it touches the teacher's reports.
+  - Classmates do not see each other on Tamber (the server does not know it).
+  - There is no journal for Ilvo's memory.
+
+## Where I stopped (10 December, after 135.3)
+
+The conductor paused again (Marc needs the shared usage). Head: `4c5be37` on `claude/tamber-build-2026-12-09`, holding everything to 135.3, all tests passing (section 10). Nothing is half done. Next, when Marc says go: the Numerix multiplying-and-dividing planet (writer, then builder), from the conductor's brief.
+
+## 135.4: Tamber writes to the teacher's record (10 December)
+
+- Each puzzle writes one S.log row when it is done: the channel, the bridge, the shutter, the lift, the map panes, the sun cradle, Fessk and Ilvo. The row gives the try it was done on, how often help was shown, and the beats, minute or weight where it matters.
+- The start, each miss and each help are kept in `S.tam.rec`.
+- **Why not a row for each event:** `gmqBattleCount` (and the server's twin) counts every different "what" as a finished job. A "started" row would earn practice battles for unfinished work.
+- The Mission report also lists puzzles started and not done (`tmReportOpen`), in the same three columns.
+- An old save gets one row for each puzzle already done, marked "done (before this record began)".
+- `tamber_test.js` part N.

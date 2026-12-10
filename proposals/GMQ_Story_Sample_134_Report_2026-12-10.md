@@ -8,7 +8,7 @@ Every new line is marked in the game with `DRAFT` (story sample builder, 134). T
 
 ---
 
-## 0. Voltara: the facts my lines rely on (the start of Voltara's "facts to keep" page)
+## 0. Voltara: the facts my lines rely on (now `design/voltara/VOLTARA_Facts_To_Keep.md`)
 
 | Fact | Where it comes from |
 |---|---|
@@ -16,7 +16,7 @@ Every new line is marked in the game with `DRAFT` (story sample builder, 134). T
 | The Energy Council looks after the city's energy, and asked the cadet to help. | [Source] VOLTARA-T1: "We have been asked to join Voltara's Energy Council!" |
 | The Council is three councillors behind a long desk: one green, one pink, one blue. | The game's Hall picture (checked by eye, 10 December). |
 | One of them, the pink one, is **Lumi**, and speaks for the three. | **[Proposal]** (DRAFT). No councillor has a name in Marc's pages, the game or the notes. "Lumi" is used nowhere else in the game. |
-| Why the city is dark: they used more energy than they made, day after day. The tower is low, and they must share what is left. | [Source] VOLTARA-T1: "we only have so much energy to share!" The words "more than we made" are mine (DRAFT). The solar plant stands silent (the game's Factory Row). |
+| Why the city is dark: the storm hit the power tower, and it gets weaker every night; they cannot light everything, and must share what is left. | [Built] the station's story and Voltara's message (`VMSG`): "the storm hit our power tower… it gets weaker every night…". The words are mine (DRAFT). 134.1: my first line ("We used more energy than we made") broke this; fixed. |
 | The tower in the Power Plaza holds the city's energy, as sparks, rods and big crystals. Nobody has counted it since the lights went out. | [Source] the energy in place value blocks (VOLTARA-T1, "energy units"); the game's tower and its store. "Nobody has counted it" is mine (DRAFT). |
 | The crystal key opens the tower. The Council holds it, and gives it to the cadet. | The game (version 104 and before); the quest guide v3, step 3. |
 | Each street has a board at its west end, listing every place and what it needs. | The game; [Source] the City List doc. |
@@ -102,7 +102,7 @@ All the lines quoted in sections 1 and 2, the call answers below, and the note f
 - "Signals from the stars, in four colours. Count them all as they come, then send us the report."
 
 **Lumi's answers:**
-- "We used more energy than we made, day after day. Now the tower is low, and we must share what's left."
+- "The storm hit our power tower. Now it gets weaker every night, and we can't light everything. We must share what's left." (134.1: it said "We used more energy than we made", which broke the station's story)
 - "Our energy: sparks, rods and big crystals. Nobody has counted it since the lights went out."
 - "At the west end of each street: Home Street, Market Street and Factory Row. Each board lists every place on its street, and what it needs."
 - "So we can plan fairly. If we guess, some homes stay cold and dark."
@@ -115,3 +115,94 @@ All the lines quoted in sections 1 and 2, the call answers below, and the note f
 ## 5. Tests
 
 See the message to the main thread, and `checks/RUN_ALL.md`.
+
+---
+
+## Where I stopped (10 December, 134.1; the main thread asked to stop: Marc's tokens for the week)
+
+**Head:** the commit that adds this section, on `claude/story-sample-2026-12-08`. It builds on `2d5d8e1`.
+
+**Done and pushed:**
+- **134.1, fix 1:** the energy store's labels are now two short lines each, under their own box ("big crystals" over "100 each"). Checked by eye at 1180×745, 820×1180 and 390×844.
+- **134.1, fix 2:** at the Council, the cadet stands beside the desk (x 0.91), so "ENERGY COUNCIL" and all three councillors show. Checked by eye at the three sizes.
+- **Pictures:** `proposals/pictures_story_sample_134/store_*.png` and `lumi_*.png`.
+- **Checks:** both were added to `story_sample_test.js`.
+- **A fault in my own 134 line, fixed:** Lumi's "Why is the city dark?" said "We used more energy than we made". That broke the game's own story (the station's story and Voltara's message: the storm hit the power tower). It now says: "The storm hit our power tower. Now it gets weaker every night, and we can't light everything. We must share what's left."
+- **Started before the stop:** a first draft of Voltara's facts page, `design/voltara/VOLTARA_Facts_To_Keep.md`. It has the never-break list, the facts with their sources, and five conflicts found in the game.
+
+**Not done:**
+- **Tests after these changes:** not run to the end. I stopped the runs when asked. The last full pass was 134 (`62fcb64`, all green). Run `story_sample_test.js`, `voltara_quest_test.js`, `finds_test.js` and `parse_check.js` before merging.
+- **The facts page's line check:** checking every Voltara line in the game against the page was started (a helper agent), then stopped. No result. Still to do: that check, and the list of lines that break a fact.
+- **The facts page itself:** a first draft, not reviewed.
+
+## Where I stopped, second time (10 December, night; the main thread asked to pause)
+
+**Head:** the commit that adds this section. It is merged with `claude/laughing-meitner-hyofwx` (`bd66de9`; the game says "Sketch version 135").
+
+**Since the first stop:**
+- Marc's decisions (`INFO_FROM_MARC.md`, 10 December, night) were received: "Lumi" stays; this thread is the story editor; maths words B.
+- **Step 1, tests after 134.1:** the story test, `voltara_quest_test`, `finds_test` and `parse_check` were started, then stopped at the pause, unfinished.
+- **Step 1, the Voltara line check:** started again (a helper agent), then stopped at the pause. No result.
+- **134.2, maths words B:** planned only; no code yet.
+  - **Voltara's boxes to remove:** 6 of them. They are in `startStones` and `nextStone` ("round"), the count ("place value"), the survey ("total"), `shortStep` ("estimate"), and `startHouses` ("array").
+  - **Voltara's 7th box, "gram":** in `startScale` (the glassmaker's scale), which the help builder (132) owns. Left for them.
+  - **Tally Station:** it has no "Maths word" boxes.
+  - **Who says each word, at the moment it is used:**
+    - the Gumblefish: "round";
+    - Lumi: "place value" and "estimate";
+    - the street board: "total";
+    - the elder: "array";
+    - Mission Control: "tally" (J2), "bar graph" (J3), "scale" (J4), "difference" (J5);
+    - Nok: "difference" (J8).
+  - **The word book:** a "Word book" button in the More row, beside "My cards". It shows each word, the child's own moment, and a tiny picture, and it saves in `S.words`.
+  - **Other worlds' boxes, for later:** the KIS station's tasks (lines ~2393–3146), the asteroid belt ("round", ~5007 and ~5039), the small worlds' shared box (~6979), Chronosia (~7881–7977), Xylophora (~8791–9052), Brindaro (~9391–9459), and the station's real-life and other tasks (~15551–15648).
+
+**To resume:**
+1. Run the four tests.
+2. Run the line check against `design/voltara/VOLTARA_Facts_To_Keep.md`.
+3. Then 134.2, as planned above.
+
+---
+
+## 134.2: maths words B on Tally Station and Voltara (10 December, night)
+
+**Decided** (the main thread, on Marc's word, 10 December): a character says the word at the moment the child has just used it. A word book the child can open collects every word met. The "Maths word" boxes go.
+
+**Who says each word, and when** (every line is a DRAFT):
+
+| World | Word | Who, and when | The line |
+|---|---|---|---|
+| Voltara | round | the Gumblefish, when the river is crossed | "Four hops, four nearest hundreds! You rounded every one." |
+| Voltara | place value | Lumi, when the tower is counted | "1,650? Ten sparks to a rod, ten rods to a crystal: you counted it by place value! ..." |
+| Voltara | total | the street board, when a street is added up | "Home Street needs 750. The board chimes: "TOTAL: 750."" |
+| Voltara | estimate | Lumi, when the shortage is found | "Your 600 was a good estimate: quick, and close enough to plan with. ..." |
+| Voltara | array | the Nomad elder, when the houses are counted | "Rows and rows, the same in each: our builders call that an array. ..." |
+| Tally | tally marks | Mission Control, at J2's win | "... Your tally marks made it easy to see." |
+| Tally | bar graph, scale | Mission Control, when J4's chart is right | "Your bar graph is right: every bar sits on its number on the scale." |
+| Tally | key | Mission Control, at J6's win | "... One dot for every two signals: your key made the picture graph easy to read. ..." |
+| Tally | difference | Nok, at J8's win | "... Down by N packs: that's the difference between the start and the end. ..." |
+
+**Not on Tally's J3:** it belongs to the Stardust builder (133).
+
+**The word book:**
+- **Where:** "Word book" in the More row, beside "My cards". It gets a dot when a new word arrives.
+- **What it shows:** for each word, a tiny picture, the word, and the child's own moment ("You found the difference, at the food charts."), in the order met. When it is empty, it says so in one line.
+- **Saving:** `S.words` saves with the game.
+- **The code:** `WORDBOOK`, `learnWord`, `drawWordBook`.
+
+**Removed on Voltara:** the six boxes (round ×2, place value, total, estimate, array). Removing them took out the "You earn a card" lines in those wins too.
+
+**Kept on Voltara:** "gram", at the glassmaker's scale. It is in `startScale`, which the help builder (132) owns.
+
+**Tally Station** has no boxes.
+
+**Other worlds' boxes, for later** (game line, function, word):
+- **KIS station tasks:** 2414 `startFuel` difference; 2468 `startCore` count; 2495 `startDrones` odd and even; 2521 `nextBoard` place value; 2993 `startSpecies` bar graph; 3044 `startHop` coordinates; 3070 `nextGrid` equal groups; 3081 `startRacks` even; 3123 `empShow` regroup; 3167 `startCargo` sum.
+- **The skills bank:** 2066 `askSkill`, from each skill's own word.
+- **Galactic Trade:** 5028 `tradeDemo` round; 5060 `tradeScan` round. (In Marc's site, Trade is part of the Voltara quest. It could go next.)
+- **The small worlds:** 7001 `wLockShow`, each lock's word.
+- **Voltara:** 7634 `startScale` gram (the help builder's).
+- **Chronosia:** 7903 `startClocks` minute; 7912 `startMatch` mission; 7918 `startDay` timetable; 7999 `cqShow`, each quest's word.
+- **Xylophora:** 8786 `xPost` area; 8813 `xBoard` perimeter; 8845 `XEX` perimeter; 8911 `xShare` equal parts; 8949 `startPaths` total; 9074 `xShBoard` quadrilateral; 9094 `xShNames` rectangle, rhombus, square.
+- **Brindaro:** 9413 `lExample` centimetre; 9431 `lRod` metre; 9481 `lPlot` line plot.
+- **The old mission ship (station online tasks):** 15585 and 15587 `sChart` bar graph; 15601 `sLocker` table; 15612 `sFuelLog` scale; 15618 `sTank` and 15620 `sGlass` fraction; 15682 `startJudge` compare; 15728 `sWater` litre.

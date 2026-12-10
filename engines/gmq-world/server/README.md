@@ -53,6 +53,7 @@ A small PHP server, built like your Math Skills engine: one API, flat JSON files
 - The same three things open the same game on any device.
 - **The newest log in saves.** When a cadet logs in on a second device, the first one can no longer save. Its game is not lost: if it held more than the server's, the server keeps it as an older copy you can bring back.
 - A log in lasts a school day (10 hours) [pick], kept in the data folder. Version 0.1 lost log ins after 24 minutes without use.
+- **(0.4.5) The game's calls use only its token.** A call that carries the token (the header `X-GMQ-Session`) reads and sends no log-in cookie. Before, in one browser, the game's calls replaced the Desk's cookie, and the Desk asked to log in again (Marc, 7 December). The Desk also clears its "not the teacher password" line after a good log-in. Checked by `checks/server_session_hours_check.js` and `checks/world_teacher_page_test.js` (both fail on 0.4.4). Marc's steps: `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md`.
 - Five wrong secret numbers lock that name for ten minutes. You can give a cadet a new number.
 - The server stores the number only as a hash, as your Math Skills engine stores passwords.
 - Two cadets with the same first name in one class cannot both be "Mia". The second adds a letter: "Mia B".

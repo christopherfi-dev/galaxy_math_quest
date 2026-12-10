@@ -2370,3 +2370,68 @@ These are Marc's words, tidied. They are not on the form above.
 
 - **Marc:** "We may need to pause things again. My wife is using Claude... I don't want to waste [the] entire five hour limit while she's using it. So we may need to find a natural stopping point for this project until I come back and say go..."
 - **Done:** every thread was told to commit, note where it stopped, push and stop. The full run was stopped. The restart steps are in the main handoff §3.000.
+
+
+## 10–11 December: "Go. Begin all." (Marc)
+
+- **Marc:** "Go. Begin all."
+- **Done (the main thread):**
+  - Every thread restarted.
+  - Merged Tamber 135.3 (9722126) and Geometrica's design (62f1202).
+  - A full run on 9722126 is going.
+- **Decided by the main thread** (on his word of 10 December, night):
+  - Tamber's puzzles write to the teacher's record (S.log) like the other worlds: 135.4.
+  - **Orrindell (Geometrica)**: the Tamber builder builds it, and the Geometrica writer stays its writer. Its end reward is a keepsake card. It uses placeholder backdrops until Marc's Gemini pictures come, from a prompt book the writer writes first. Vennaru is kept for a later Geometrica world.
+  - **Galaxy Numerix's multiplying-and-dividing planet**: the Geometrica writer writes it the same way. Both prompts go to fresh writers, and each draft is checked against the worlds already made, because draft A drifted back to Tamber.
+
+### 10 December, evening — server 0.4.5 built (the help-after-a-miss builder)
+
+- **From Marc's "Yes to both"** of 10 December, and "Go. Begin all." [Source]
+- **Done:** the game's calls no longer replace the Desk's log-in cookie (the fault of 7 December), and the Desk clears its "not the teacher password" line after a good log-in. The checks fail on 0.4.4 and pass on 0.4.5. All 24 server tests pass.
+- **Marc's steps:** `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md`: two files, back them up, download, check fingerprints, put them in place, check on the Desk with the game open in another tab.
+- **Still open [Proposal]:** the very first cadet log-in in a browser that has never had one still logs the Desk out once (found by reading the code; not tested). Option: no cookie for a cadet's log-in at all; cost: every test and tool that logs a cadet in by cookie must change.
+
+
+### 11 December — Ossaline slice 2 merged; who builds Ossaline (the main thread)
+
+- **Merged:** Ossaline slice 2 and the prompt books for both Ossaline slices (69c4ddc, merge 80a81c8). Checks: `ossaline_numbers_check.py` PASS on 10,000 seeds; `promptbook_slice2_build.py` PASS.
+- **Pictures to make:** 8 books, 97 pictures, about 3 h 55 min (four sittings of about an hour, one per world). See `design/PICTURES_TO_MAKE.md`.
+- **Decided by the main thread** (on Marc's word of 10 December, night):
+  - The worlds writer builds Ossaline itself, as version 140. One thread then owns that world from first draft to game.
+  - First, the writer runs a **sameness check** across the five new worlds (Tamber, Orrindell, Pomberra, Hethra, Ossaline): pressure, place, tool, culprit, helpers, payoff, names, sense words. The later world changes, never the earlier one. Small changes to Orrindell or Pomberra slice 1 are listed at the top of their START_HERE, so their builders see them. Why: fresh writers drift to Tamber's ideas, and four worlds came from one writer in one day.
+
+### 11 December — 134.1 and 134.2 merged (the word book); Voltara's story faults decided (the main thread)
+
+- **Merged** (b44b1b6): 134.1 (the energy store's labels fit; the cadet stands beside the Council) and 134.2 (maths words B on Tally and Voltara, and the word book in More). Voltara's six "Maths word" boxes are gone. Every new Voltara line fits the 107 px words box; two Tally lines grew too tall and go into the story builder's Tally pass.
+- **Decided by the main thread** (on Marc's word of 10 December, night), from the story builder's Voltara line check (`design/voltara/VOLTARA_Facts_To_Keep.md`). Built in 134.3:
+  1. Buying supplies at the trade beacon mends the tower so it stops getting weaker. It does not light the city; the lights still wait for the cadet's plan. No numbers change.
+  2. The landing line follows the city as the cadet left it.
+  3. Nomad Hollow stays east, past Factory Row (the child walks the map); the door's words change.
+  4. "You choose" stays: the child decides, and the Council lives with the choice.
+  5. Two storms: the Nomads came in one long ago and drew a little power quietly; the new storm weakened the tower, so now there is not enough for everyone.
+  6. Voltara's message says "some of our energy is going missing" (not "people"), and the Council waits in the Council Hall.
+  7. Lumi speaks for the Council in every step.
+  8. The "You earn a card" lines go, as long as the card pop-up shows the card.
+  9. Lines that name a step of the maths before the first try become Lumi's questions; help after a miss may name the step.
+  10. "Your teacher is the Commander": kept if it is Marc's own words (then the Council calls the child "Cadet"); otherwise changed.
+
+### 11 December — the sameness check and 133 merged (the main thread)
+
+- **The sameness check merged** (`design/SAMENESS_CHECK_2026-12-10.md`). The five new worlds were compared; the later world changed each time:
+  - Ossaline: nobody is to blame for the blocked spout (Orrindell already has a child who owns up).
+  - Renames, so four elders no longer start with O: Odda Venn → Gisla Pundy (Pomberra), Oolu → Hussa (Hethra), Odrin Wey → Corvel Wey (Ossaline).
+  - Pomberra's keeper is no longer an old keeper who can't do the job (Orrindell's Ostra is).
+  - Orrindell's people click their tongues instead of humming (Tamber's Oshari hum).
+  - Hethra: Weighing Stone → Grit Stone, Weighing Day → Hands Day (Pomberra weighs).
+  - Every number check still passes. `design/HOW_WE_MAKE_WORLDS.md` now has a sameness check before slices.
+- **133 merged** (Tally on a phone): the phone's number pad is a strip along the bottom, and the page moves up so no button is hidden; dragged, it floats. J3's two charts stack full width on a phone.
+- **Decided by the main thread:** other small charts on a phone scroll sideways, as J10, J11 and J13 already do. A phone drawing of each chart waits until Marc wants phones. Why: the class plays on iPads, where every chart label is 12 px or more.
+- **Builders:** the Stardust builder builds Hethra slice 1 as 139; the worlds writer builds Ossaline slice 1 as 140; the Chronosia builder finds why chronosia_painted_test sometimes times out after reopening the game.
+
+### 11 December — Tamber 135.4 and Orrindell slice 1 merged as 138 (the main thread)
+
+- **135.4:** each Tamber puzzle writes one row in the teacher's record when it is done (the try, how often help was shown, and what the child found). Misses and help are kept inside Tamber's own record, not as rows, because each different row counts as a finished job for battles.
+- **Orrindell slice 1, merged as version 138** (the builder called it 136; 136 and 137 were already given). Preview only for now: Teacher > Go to Orrindell. Six screens on game-drawn placeholders ("Placeholder: painting to come"); Marc's paintings drop in by name. G1, the Moonwell gap, with help after a miss built from the child's own numbers, and Ostra's practice frame done together.
+- **Fixed at the merge:** four humming lines in Orrindell became tongue clicks and taps (the sameness check).
+- **Decided by the main thread:** Orrindell slice 2 is version 141 (the Tamber builder), and it adds the landing from Galaxy Geometrica, so Orrindell can be reached in play. This touches only the preview; the class link moves only on Marc's word.
+- **[Proposal] by the builder, kept for now:** a fourth panel, "the Dribbet" (one row taller than the gap), so that counting the sides matters. The writer may rename or drop it.
