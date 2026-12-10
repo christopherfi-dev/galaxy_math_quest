@@ -44,6 +44,17 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.00 RESUMED on 10 December, night (Marc: limits reset, "Making decisions that need to be made")
+- The nine decisions the main thread made on his word are in `INFO_FROM_MARC.md` (the last entry). The most significant: maths words B (a word book; the boxes go); Geometrica's world, made culture-first with a mystery; one story editor.
+- **Merged:** 129.3 and 135.1 + 135.2 (866e2cf, label "Sketch version 135"). A full run on 866e2cf is going (`scratchpad/full2`, four lanes).
+- **Jobs given:**
+  - Tamber builder: 135.3 (the locker's Tamber card; a fresh child's play of all Tamber), then Numerix's multiplying planet as writer and builder.
+  - Prompt-book thread: Geometrica's writer (two drafts, choose one, design files, slice 1).
+  - Help builder: finish server 0.4.5.
+  - Story builder: Voltara facts page, then 134.2 (maths words B on Tally and Voltara), then more jobs as story; it is also the story editor.
+  - Chronosia builder: 129.4 (the climber's candle and snail, B), then Chronosia's facts page.
+  - Stardust builder: finish 133 (chronosia_painted failing on 133 only).
+
 ### 3.0 PAUSED on 10 December, late (Marc: "Find a stopping place... My token usage is at 98.5% for the week")
 Start here when Marc resumes:
 1. **Fetch each builder's branch** (the §5 rows) and read its "where I stopped" note. Each was told to stop at a clean place and push; none was asked to reply. Merge what is finished:
