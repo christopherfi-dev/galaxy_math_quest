@@ -15175,7 +15175,7 @@ function tmPanesTap(k) { const p = TM(), P = p.pn, J = TAM.job;
   if (/^p\d+$/.test(k)) { P.placed.splice(+k.slice(1), 1); save(); tmJobSvg(tmPanesSvg(J)); return tmPanesDesk(); }
   const m = /^c(\d)_(\d)$/.exec(k); if (!m || J.sel == null) return; const d = TMPN.panes[J.sel], o = P.turn[J.sel] ? [d[1], d[0]] : d, x = +m[1], y = +m[2];
   if (!tmPaneFits(P.placed, o[0], o[1], x, y)) {
-    if (!tmPaneAnywhere(P.placed, o[0], o[1]) && P.placed.length) { P.miss++; save(); beep(140, .25, 'square'); say('The pane will not fit anywhere in the space that is left. The glass you have is as much as the frame, but a long bare strip stays open.'); if (P.miss >= 2) return setTimeout(() => tmPanesHelp(), 1800); return tmPanesDesk(); }      /* DRAFT: what the try did */
+    if (!tmPaneAnywhere(P.placed, o[0], o[1]) && P.placed.length) { P.miss++; save(); beep(140, .25, 'square'); say('The pane will not fit anywhere in the space that is left. A long, thin bare strip stays open.'); if (P.miss >= 2) return setTimeout(() => tmPanesHelp(), 1800); return tmPanesDesk(); }      /* DRAFT: what the try did */
     return say('It does not fit there. Try another square, or turn the pane.'); }      /* DRAFT */
   P.placed.push({ id: J.sel, x, y, w: o[0], h: o[1] }); J.sel = null; save(); beep(400, .08);
   if (tmPaneCells(P.placed).length === TMPN.W * TMPN.H) { P.lit = true; save(); beep(660, .25); setTimeout(() => beep(880, .3), 180); tmJobSvg(tmPanesSvg(J));

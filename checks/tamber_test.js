@@ -250,13 +250,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // the map panes
     await t.place('tc08'); await t.spot('map_frame'); await t.idle(); want('L the map frame fills the picture (TU6)', await p.evaluate(() => TAM.job && TAM.job.kind === 'panes'));
     await t.k('t2'); await t.k('c0_0'); await t.k('t0'); await t.k('c0_2');
-    want('L the long pane and a square: as much glass, but it will not fit (a miss)', /will not fit anywhere/.test(await t.last()) && await p.evaluate(() => TM().pn.miss === 1), await t.last()); await t.shot('L_panes_miss');
+    want('L the 6 by 2 pane, then a 3 by 4: it will not fit anywhere (a miss), and no line names how much glass', /will not fit anywhere/.test(await t.last()) && !/as much|12|square/.test(await t.last()) && await p.evaluate(() => TM().pn.miss === 1), await t.last()); await t.shot('L_panes_miss');
     want('L Show me offered after the miss', (await t.btns()).indexOf('Show me') >= 0);
     await t.k('c1_2'); await sleep(2100); want('L a second miss: the small frame done together', await p.evaluate(() => TAM.job.kind === 'panesHelp'));
     await t.k('sq'); await sleep(100); await t.press('Now the long one'); await sleep(100); await t.k('sq2'); want('L the child finds the shape matters', /The shape matters/.test(await t.last()), await t.last());
     await t.press('Back to the keeper\'s map'); await sleep(200); want('L back to the map, the panes lifted out', await p.evaluate(() => TAM.job.kind === 'panes' && TM().pn.placed.length === 0 && TM().pn.miss === 0));
     await t.k('t0'); await t.k('c0_0'); await t.k('t1'); await t.k('c3_0');
-    want('L the two square-ish panes fill it: the map lights, and shows the mark under the bench', await p.evaluate(() => TM().pn.lit) && /under its bench/.test(await t.last()), await t.last()); await t.shot('L_panes_lit');
+    want('L the two 3 by 4 panes fill it: the map lights, and shows the mark under the bench', await p.evaluate(() => TM().pn.lit) && /under its bench/.test(await t.last()), await t.last()); await t.shot('L_panes_lit');
     await t.press('Back'); await sleep(200); }
   // ---------------- J: the box "Your game is open on another iPad"
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
