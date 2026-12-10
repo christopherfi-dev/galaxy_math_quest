@@ -109,8 +109,27 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.spot('toTC08'); await t.idle(); want('F the watch steps', (await t.st()).room === 'tc08'); await t.spot('map_frame'); await t.idle(); want('F the map frame waits (part 2), in story words', /another day/.test(await t.last()));
   await t.spot('toTC07'); await t.idle(); await t.spot('toTC09'); await t.idle(); want('F the shutter fills the picture', await p.evaluate(() => TAM.job && TAM.job.kind === 'shutter'));
   await t.press('Watch the shutter'); await t.idle(); want('F watching costs nothing', /Beat 5/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 0));
-  await t.press('Go by the high treads'); await t.idle(); want('F the high treads: the shutter falls at beat 5, one beat to go (a miss)', /still had 1 beat/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1), await t.last()); await t.shot('F_high');
-  await t.press('Go by the flat slabs'); await t.idle(); want('F the flat slabs: through at beat 4', /Beat 4: you duck under/.test(await t.last()) && await p.evaluate(() => TM().sh.done), await t.last());
+  /* [130] the beats first: a way, then its count, then the run */
+  const beats = async n => { await p.evaluate(n => { $('tmsb').value = n; $('tmsgo').click(); }, n); await t.idle(); await sleep(200); };
+  const noTotal = async () => p.evaluate(() => !/\b(6|4) beats\b/.test($('tamjob').textContent + $('toy').textContent));
+  await t.press('Go by the high treads'); await sleep(200);
+  want('F130 the high treads picked: the box asks the beats; nothing runs yet', await p.evaluate(() => !!$('tmsb') && TAM.job.ask === 'high' && !TAM.job.busy) && /how many beats/.test(await t.last()), await t.last());
+  want('F130 nothing on the screen adds up the beats', await noTotal()); await t.shot('F130_ask_high');
+  await beats(8); want('F130 a count too big (8): past the door', /fewer beats than that/.test(await t.last()), await t.last()); await p.evaluate(() => { TM().sh.miss = 0; save(); tmShutterAsk('high'); }); await sleep(200); await beats(4); want('F130 a wrong count (4) on the high treads: no run, short of the door, never the count (a miss)', /more beats than that/.test(await t.last()) && !/\b6\b/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done && TAM.job.ask === 'high'), await t.last()); await t.shot('F130_wrong');
+  want('F130 after one miss, Show me is offered at the ask', await p.evaluate(() => !!$('tmsh')));
+  await t.press('Leave it'); await sleep(200); await t.spot('shutter_lever'); await t.idle();
+  want('F130 left and came back: the same way, the same ask', await p.evaluate(() => TAM.job && TAM.job.ask === 'high' && !!$('tmsb')));
+  { const p3 = await ctx.newPage(); await p3.goto(FILE); await sleep(2000); await p3.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} tmShutterOpen(); }); await sleep(400);
+    want('F130 closed the game mid-ask and opened it again: the same ask, the miss kept', await p3.evaluate(() => TAM.job && TAM.job.ask === 'high' && TM().sh.miss === 1)); await p3.close(); }
+  await beats(6); want('F130 the right count on the slow way runs; too slow, and no miss', /Your count was right: 6 beats/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done), await t.last()); await t.shot('F130_slow');
+  await t.press('Go by the flat slabs'); await sleep(200); await beats(2);
+  want('F130 a wrong count (2) on the flat slabs: short of the door (second miss)', /more beats than that/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 2), await t.last()); await sleep(2700);
+  want('F130 after the second miss: the stepping game done together', await p.evaluate(() => TAM.job && TAM.job.kind === 'shutterHelp'));
+  await t.press('Watch'); await sleep(3000); await t.k('st0'); await t.k('st1'); await t.k('st2'); await t.press('The flat stones'); await sleep(200); await t.press('Back to the shutter'); await sleep(300);
+  want('F130 back to the shutter, misses cleared, choosing again', await p.evaluate(() => TAM.job.kind === 'shutter' && !TAM.job.ask && TM().sh.miss === 0));
+  await p.evaluate(() => act('flat')); await sleep(200); want('F130 typed "flat" picks the flat slabs', await p.evaluate(() => TAM.job.ask === 'flat'));
+  await p.evaluate(() => act('4')); await t.idle(); await sleep(300);
+  want('F130 typed 4: the right count, the run, through at beat 4', /Beat 4: you duck under/.test(await t.last()) && await p.evaluate(() => TM().sh.done), await t.last()); await t.shot('F130_through');
   await t.press('Into the Cold Store'); await t.idle(); want('F into the Cold Store', (await t.st()).room === 'tc09'); want('F the shutter held open behind (TC07c)', await p.evaluate(() => TAM.api.ROOMS.tc07.alt.dark === 'tm_tc07c'));
   // ---------------- G: the lift
   await t.spot('weight_rack'); await t.idle(); await t.press('Take the stones'); await sleep(200); want('G the nine stones carried', await p.evaluate(() => TM().l.bag.length === 9));
