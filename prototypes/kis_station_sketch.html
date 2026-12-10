@@ -461,6 +461,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 .tjgot { margin: 4px 0; padding: 4px 8px; border-left: 4px solid #5aa36a; background: rgba(90,163,106,.10); border-radius: 6px; } .tjgot p { margin: 2px 0; font-size: .98rem; }
 .tjwho { margin: 6px 0 0; font-weight: 700; color: #b5541c; } .tjshow { margin: 4px 0; padding: 6px 10px; border: 2px dashed #e8a33a; border-radius: 10px; background: rgba(255,227,107,.18); }
 .tjido { font-weight: 600; } .tjpick { flex-wrap: wrap; gap: 6px; }
+/* [v129.4] the climber's sheet: Tell her, Hint, Show me and Leave stay on one line */ .toy .fsheetbtns { flex-wrap: nowrap; gap: 6px; } .toy .fsheetbtns .btn { padding-left: 9px; padding-right: 9px; white-space: nowrap; }
 /* [v131] the station's examples, done together, on its dark desk */ .toy .tjwho { color: #ffb23e; } .toy .tjgot { background: rgba(111,208,138,.10); border-left-color: #6fd08a; } .toy .tjshow { border-color: #ffb23e; background: rgba(255,178,62,.10); } .toy .hxoffer .hxline { margin: 4px 0 0; } @media (max-width: 560px), (max-height: 560px) { .toy #hxshow.quiet { padding: 5px 9px; font-size: .82rem; } .toy .field:has(> #hxshow.quiet):not(:has(input)) { flex-wrap: nowrap; } }      /* [v132] the quiet "Show me" never pushes a job's buttons onto a second line on a phone (the picture keeps its room) */
 #tjob .tjpage .tjbatt { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } @media (max-width: 600px) { #tjob .tjbatt .tj9folk, #tjob .tjbatt .tj9cals { display: none; } #tjob .tjbatt .tjline { font-size: 1rem; padding: 2px 0; } } #tjob .tjpage .tj7exs { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } #tjob .tjitem { margin: 4px 0; font-size: 1.25rem; } #tjob .tjitem b { background: #fffdf6; border: 2px solid #8a6a3a; border-radius: 8px; padding: 2px 10px; } #tjob .tjbin { font-size: 1.15rem; padding: 8px 10px; min-height: 64px !important; } #tjob .tjbin span { font-size: 1.05rem; } #tjob .tjbatt .tjline { font-size: 1.35rem; padding: 6px 0; } #tjob .tjbatt .tj9box { flex: 1 1 0; } #tjob .tjbin[data-t] { cursor: pointer; outline: 3px dashed #e8a33a; outline-offset: -3px; } #tjob .tjbin { min-height: 44px; }
 #tjob .tjline { font-size: 1.1rem; padding: 2px 0; border-bottom: 1px dashed #c9b48a; } #tjob .tjempty { opacity: .7; font-style: italic; }
@@ -3224,7 +3225,8 @@ const hxOffered = job => hxMisses(job) - (HX().at[job] || 0) >= 2;
 /* job: [the example, how to go back to the job] */
 const HXJOB = { fuel: ['hiker', () => startFuel()], drones: ['oddlock', () => startDrones()], alloc: ['gems', () => olStart('alloc')], species: ['farm', () => startSpecies()],
   hop: ['rover', () => startHop()], blocks: ['baker', () => empShow()], cargo: ['bags', () => startCargo()], judge: ['dorr', () => startJudge()],
-  scale: ['jar', () => startScale()], tide: ['gate', () => startTide()], gear: ['toywheel', () => startGear()], coug3: ['cclock', () => cqStart('cougar')], split: ['mat', () => xSplit()], paths: ['garden', () => startPaths()], shapes: ['tri', () => xShBoard()], hall: ['peg', () => lHall()], rod: ['rope', () => lRod()] };
+  scale: ['jar', () => startScale()], tide: ['gate', () => startTide()], gear: ['toywheel', () => startGear()], coug3: ['cclock', () => cqStart('cougar')], split: ['mat', () => xSplit()], paths: ['garden', () => startPaths()], shapes: ['tri', () => xShBoard()], hall: ['peg', () => lHall()], rod: ['rope', () => lRod()],
+  climb: ['candle', () => fSheet('chrono', FINDS.chrono.find(f => f.id === 'mountain'))] };
 let HXNOW = null;      /* for the tests: the example open now, the step, and whose turn */
 function hxMount(job) { HXNOW = null; const w = widget; if (!w) return; w.hxJob = job; w.hxSeen = w.miss || 0; hxDraw(); }
 /* the quiet "Show me" sits beside Leave; after a second miss it moves under the job's line, with the offer */
@@ -3246,7 +3248,16 @@ function hxShowMe(job) { const H = HX(), J = HXJOB[job]; if (!J) return; H.at[jo
 /* [v132] the rover's routes: a start, then three days. No leg runs over or beside another (checked in checks/help_after_miss_test.js); each has a left or a down */
 const HXROVER0 = [[[1, 1], [3, 1], [-1, 3], [2, -1]], [[5, 1], [-3, 1], [1, 3], [2, -1]], [[1, 5], [3, -1], [-1, -3], [2, 1]], [[5, 5], [-3, -1], [1, -3], [2, 2]], [[1, 2], [3, 2], [1, -3], [-2, 1]], [[2, 1], [3, 1], [-1, 3], [-3, 1]]];
 const HXROVER = [c => c, c => [[6 - c[0][0], c[0][1]], ...c.slice(1).map(d => [-d[0], d[1]])], c => [[c[0][0], 6 - c[0][1]], ...c.slice(1).map(d => [d[0], -d[1]])], c => [[6 - c[0][0], 6 - c[0][1]], ...c.slice(1).map(d => [-d[0], -d[1]])]].flatMap(f => HXROVER0.map(f));      /* and their mirror images */
+/* [v129.4] the old climber's gran: a candle T cm tall burns down b cm each hour; a snail climbs r cm each hour; they meet after T / (b + r) hours.
+   Her own 20, 2, 3 first; then, kindest first: both 2 or more and unlike, at most 6 hours, at most 40 cm; then at most 8 hours and 48 cm; then up to 12 hours and 60 cm. */
+const HXCANDLE = (() => { const tier = (T, b, r, n) => b >= 2 && r >= 2 && b !== r && n <= 6 && T <= 40 ? 1 : b !== r && n <= 8 && T <= 48 ? 2 : 3, L = [];
+  for (let n = 3; n <= 12; n++) for (let b = 1; b <= 9; b++) for (let r = 1; r <= 9; r++) { const T = (b + r) * n; if (T >= 12 && T <= 60) L.push([T, b, r]); }
+  L.sort((p, q) => tier(p[0], p[1], p[2], p[0] / (p[1] + p[2])) - tier(q[0], q[1], q[2], q[0] / (q[1] + q[2])) || p[0] - q[0]); return [[20, 2, 3]].concat(L); })();
 const HXNUM = {
+  candle: () => { const m = FPROB.climb(C().seed), mine = new Set([m.H, m.s, m.y, m.K, ...m.c]), steps = new Set();      /* never a number the child reads or answers: the top, the log book's two, the notice, the three trails, the nine answers */
+    m.ans.forEach(a => { mine.add(a.min); mine.add(a.top); mine.add(a.yrs); steps.add(a.min / 10); });
+    const fits = ([T, b, r]) => { const n = T / (b + r); return ![T, b, r, n, r * n].some(v => mine.has(v)); };
+    return HXCANDLE.find(e => fits(e) && !steps.has(e[0] / (e[1] + e[2]))) || HXCANDLE.find(fits) || [20, 2, 3]; },      /* and, where it can, its hours are not the child's count of 10-minute steps */
   mat: () => { const o = xSplitN(XY().seed), ans = new Set([o.P, o.a * o.b1, o.a * o.b2]), sides = new Set([o.a, o.b, o.b1, o.b2]), C = [];      /* its square counts are never the skin's answers; not the skin's rectangle; smaller; sides unlike the skin's where it can */
     for (let a = 2; a <= 4; a++) for (let x = 2; x <= 4; x++) for (let y = 2; y <= 5; y++) if (x !== y && a * (x + y) < o.P && ![a * x, a * y, a * (x + y)].some(v => ans.has(v)) && !((a === o.a && x + y === o.b) || (a === o.b && x + y === o.a))) C.push([a, x, y]);
     C.sort((p, q) => [p[0], p[1], p[2], p[1] + p[2]].filter(v => sides.has(v)).length - [q[0], q[1], q[2], q[1] + q[2]].filter(v => sides.has(v)).length || p[0] * (p[1] + p[2]) - q[0] * (q[1] + q[2]));
@@ -3296,11 +3307,11 @@ function hxTog(o, back) { const H = HX(), s = H.ex[o.key] = H.ex[o.key] || { k: 
     : kind === 'pick' ? `<div class="field">${st.opts.map((x, i) => `<button class="btn quiet" type="button" data-hxpick="${i}">${x}</button>`).join('')}</div>` : '';
   const words = st.ask + (we && st.show ? ' ' + st.show : '');
   page(o.pic(s.k, { glow: we, bad: s.bad }), `<p class="tjwho">${we ? 'Now you, with help' : 'Now on your own'}</p><p class="q">${st.ask}</p>${we && st.show ? `<p class="tjshow">${st.show}</p>` : ''}${box}<div class="msg bad" id="hxmsg" role="status">${s.msg || ''}</div><div class="field">${hxBtn('hxread', 'Read to me', 1)}${hxBtn('hxleave', 'Back to the job', 1)}</div>`);
-  on('hxread', () => read(words)); on('hxleave', () => { s.msg = ''; s.bad = null; goBack(); });
+  on('hxread', () => read(words)); on('hxleave', () => { s.msg = ''; s.bad = null; goBack(); }); if (s.msg) setTimeout(() => { try { $('hxmsg').scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 40);      /* [v129.4] a miss line is never below the desk's edge (seen on a phone) */
   const check = (val, shown) => { const ok = kind === 'pair' || kind === 'time' ? val[0] === st.ans[0] && val[1] === st.ans[1] : val === st.ans;
     if (ok) { s.k++; s.msg = ''; s.bad = null; save(); beep(700, .08); return hxTog(o, back); }
     const c = s.h[s.k] = (s.h[s.k] || 0) + 1; s.msg = (shown ? shown + ' ' : '') + st.help[Math.min(c, st.help.length) - 1]; if (kind === 'tap') s.bad = val; save(); beep(160, .2, 'square'); hxTog(o, back); };
-  if (kind === 'num') { const go = () => { const raw = ($('hxn').value || '').replace(/[^0-9]/g, ''); if (raw === '') return; check(+raw, `Not ${+raw}.`); };
+  if (kind === 'num') { const go = () => { const raw = ($('hxn').value || '').replace(/[^0-9]/g, ''); if (raw === '') return; check(+raw, st.said ? st.said(+raw) : `Not ${+raw}.`); };
     on('hxok', go); $('hxn').oninput = () => { $('hxn').value = $('hxn').value.replace(/[^0-9]/g, '').slice(0, 4); }; $('hxn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }
   if (kind === 'pair' || kind === 'time') { const go = () => { const a = ($('hxa').value || '').replace(/[^0-9]/g, ''), b = ($('hxb').value || '').replace(/[^0-9]/g, ''); if (a === '' || b === '') return; check([+a, +b], kind === 'time' ? `Not ${+a}:${b.padStart(2, '0')}.` : `Not (${+a}, ${+b}).`); };
     on('hxok', go); ['hxa', 'hxb'].forEach(id => { $(id).oninput = () => { $(id).value = $(id).value.replace(/[^0-9]/g, '').slice(0, 2); }; $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }); }
@@ -3487,6 +3498,34 @@ const HXEX = {
       if (st.did === 0 || k >= 1) { const [x, y] = P(48, N * 5); c += `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#e8a33a" stroke-width="2.5"/>`; }
       if ((k === 1 && st.glow) || k >= 2) for (let m = N * 5 + 1; m <= E; m++) { const [x, y] = P(52, m); c += `<circle cx="${x}" cy="${y}" r="2.6" fill="#c0392b"/>`; }
       return `<svg class="picsvg" data-big viewBox="0 0 120 120" role="img" aria-label="The Clockmaker's little clock, scratched in the rock" style="aspect-ratio:1;max-height:100%">${c}</svg>`; } }, back); },
+  /* ---- Chronosia: the old climber's gran's candle and snail (v129.4). I do the first hour; we do the second (the game gives the snail, the child the candle); you do: when they meet ---- */
+  candle: back => { const [T, b, r] = HX().ex.candle.n || [20, 2, 3], n = T / (b + r), h = r * n; hxTog({ key: 'candle', eyebrow: 'Planet Chronosia · The Backward Mountain', title: 'Her gran\'s candle and snail', go: 'Back to the mountain',
+    intro: 'The old climber says: "My gran taught me with a candle and a snail. Let us do it together."',
+    steps: [{ who: 'i', say: `The candle starts ${T} cm tall. The snail starts at 0. After 1 hour, the candle burns down ${b} cm: it is ${T - b} cm. The snail climbs ${r} cm: it is ${r} cm up.`, got: `After 1 hour: the snail ${r} cm, the candle ${T - b} cm.` },
+      { who: 'we', ask: `After 2 hours, the snail is ${2 * r} cm up. How tall is the candle?`, show: `The candle was ${T - b} cm. It burns down ${b} cm more.`, ans: T - 2 * b, got: `After 2 hours: the snail ${2 * r} cm, the candle ${T - 2 * b} cm.`,
+        said: x => x >= T - b ? `${x} cm is not shorter than before. A burning candle gets shorter.` : `Not ${x}.`,
+        help: [`Start from ${T - b}. Take away the ${b} cm it burns.`, `${T - b} take away ${b}.`, `Check: each hour, the candle is ${b} cm shorter.`] },
+      { who: 'you', ask: 'Keep going, one hour at a time. After how many hours do they meet?', ans: n, got: `After ${n} hours, both are ${h} cm. They meet.`,
+        said: x => { const sn = r * x, cd = T - b * x; return !x ? 'At the start, the snail is at 0.' : cd <= 0 ? `After ${x} hours, the candle has burned away.` : sn < cd ? `After ${x} hours, the snail is ${sn} cm up. The candle is ${cd} cm. Not met yet.` : `After ${x} hours, the snail is ${sn} cm up. The candle is only ${cd} cm. It went past.`; },
+        help: ['Add a row for each hour: the snail, then the candle.', 'They meet when the two numbers are the same.', `Check each row: the snail up ${r}, the candle down ${b}.`] }],
+    end: `After ${n} hours, the snail and the candle are both ${h} cm. One row for each hour shows when they meet.`,
+    pic: (k, st) => { const hc = k >= 3 ? n : k, sc = 250 / T, base = 318, ch = T - b * hc, sn = r * hc, cy = base - ch * sc, sy = base - sn * sc, met = k >= 3;
+      let g = `<rect x="10" y="${base}" width="240" height="12" rx="4" fill="#6b4a34"/>`;      /* big marks: the picture is read on a phone too */
+      g += `<rect x="86" y="${base - T * sc}" width="50" height="${T * sc}" rx="4" fill="none" stroke="#7d8aa6" stroke-width="2" stroke-dasharray="6 5"/>`;
+      g += `<rect x="86" y="${cy}" width="50" height="${ch * sc}" rx="4" fill="#f4e6c4" stroke="#0b1322" stroke-width="2"/><line x1="113" y1="${cy}" x2="113" y2="${cy - 7}" stroke="#0b1322" stroke-width="2"/><ellipse cx="113" cy="${cy - 15}" rx="7" ry="11" fill="#ffb23e"/><ellipse cx="113" cy="${cy - 13}" rx="3.5" ry="6" fill="#fff3b0"/>`;
+      g += hxT(78, cy + 8, String(ch), { a: 'end', s: 24, f: '#ffd25e' });
+      g += `<rect x="186" y="${base - T * sc - 12}" width="8" height="${T * sc + 12}" rx="3" fill="#8a7a6a"/>`;
+      g += `<g transform="translate(190 ${sy}) scale(1.3)"><path d="M-14 0 Q-16 -6 -10 -8 L8 -8 Q16 -6 16 0 Z" fill="#c9b07a" stroke="#0b1322" stroke-width="1.5"/><circle cx="2" cy="-15" r="10" fill="#d98a52" stroke="#0b1322" stroke-width="2"/><path d="M2 -15 m-4 0 a4 4 0 1 0 4 -4" fill="none" stroke="#0b1322" stroke-width="1.5"/></g>`;
+      g += hxT(216, sy - 6, String(sn), { a: 'start', s: 24, f: '#9fe0d0' });
+      if (met) g += `<line x1="136" y1="${cy}" x2="178" y2="${cy}" stroke="#6fd08a" stroke-width="3" stroke-dasharray="5 4"/>`;
+      const rows = met ? n + 1 : k === 1 && st.glow ? 3 : k + 1, extra = !met && k === 2 ? 1 : 0, rh = Math.min(40, 270 / (rows + extra)), X = [318, 438, 566], fs = Math.min(24, Math.round(rh * .75));
+      g += `<rect x="262" y="8" width="372" height="${40 + rh * (rows + extra) + 8}" rx="10" fill="#101a2c" stroke="#5a6d90" stroke-width="2"/>`;
+      ['Hour', 'Snail cm', 'Candle cm'].forEach((t, i) => { g += hxT(X[i], 38, t, { s: 21, f: '#9fc7ff' }); });
+      for (let i = 0; i < rows; i++) { const y = 50 + rh * i, last = met && i === n, blank = !met && k === 1 && st.glow && i === 2;
+        if (last) g += `<rect x="268" y="${y}" width="360" height="${rh}" rx="6" fill="#6fd08a" fill-opacity=".22"/>`;
+        g += hxT(X[0], y + rh * .72, String(i), { s: fs }) + hxT(X[1], y + rh * .72, String(r * i), { s: fs, f: '#9fe0d0' }) + (blank ? hxGlow(X[2] - 40, y + 2, 80, rh - 4) : hxT(X[2], y + rh * .72, String(T - b * i), { s: fs, f: '#ffd25e' })); }
+      if (extra) g += hxT(X[0], 50 + rh * rows + rh * .72, '…', { s: fs }) + hxGlow(270, 50 + rh * rows, 356, rh);
+      return hxSv(640, 340, `Her gran's candle, ${ch} cm tall, and a snail ${sn} cm up a stick beside it, with a table of the hours`, g); } }, back); },
   /* ---- Xylophora: the cutters' practice mat (they cut it in two, the same way) ---- */
   mat: back => { const [a, x, y] = HX().ex.mat.n || [3, 2, 4], b = x + y; hxTog({ key: 'mat', eyebrow: 'Planet Xylophora · the giant’s skin', title: 'The cutters’ mat', go: 'Back to the strips',
     intro: `A cutter unrolls a practice mat: "We learn on this one. It is ${a} by ${b}. We cut it in two, the same way."`,
@@ -8427,7 +8466,7 @@ const FINDS = { chrono: [
   { id: 'notice', at: [16, 5], kind: 'notice', name: 'council notice', words: ['notice', 'poster', 'capsule'], see: 'A notice on a post. It is from the Council.',
     reads: 'The notice says: "Time Capsule Unveiling, Oct 6. Sara buried the capsule {ago} years ago. It lies on top of the Backward Mountain. Nobody has brought it down."' },
   { id: 'mountain', at: [0, 2], kind: 'peak', name: 'backward mountain', title: 'The Backward Mountain', words: ['mountain', 'climber', 'trail', 'trails', 'peak'], card: true, see: 'The Backward Mountain. An old climber stands at its foot.',
-    story: 'The old climber says: "This mountain ages backward. Climb, and it grows younger. A younger mountain is a smaller mountain." She smiles. "My gran taught me with a candle and a snail. The candle was 20 cm tall. It burned down 2 cm each hour. The snail climbed 3 cm each hour. After 4 hours the snail was 12 cm up. The candle was 12 cm tall. They met."',
+    story: 'The old climber says: "This mountain ages backward. Climb, and it grows younger. A younger mountain is a smaller mountain." She smiles. "Talk to me again when you are ready to climb."',      /* [v129.4, Marc's word of 10 December: "B"] her first words stay; her gran's candle and snail are help after a miss, done together (HXEX.candle). DRAFT line */
     prob: { kind: 'climb', trails: ['the Stair', 'the Ramp', 'the Long Way'], sign: 'A sign: the top is {top} metres up today.', ask: 'She says: "My log book is in the hut. Tell me your plan. Then you may climb."', boxes: ['Minutes to the top', 'How tall is the top then?', 'How many years younger?'] },
     nudges: ['Make a table. Give it one row for every 10 minutes.', 'Write two heights in each row: yours, and the top\'s.', 'Watch the two heights. When they match, you are there.', 'The hut and the Council notice hold the other facts.'],
     outs: { top: { text: 'The capsule is here, half buried in young rock.', leave: 'You leave the capsule where it is. You climb back down to today.' },
@@ -8483,13 +8522,23 @@ function fSheet(p, f) { const c = fSt(p), m = FPROB[f.prob.kind](c.seed), P = f.
     <text x="178" y="206" font-size="14" font-weight="700" style="fill:#ff9db0">${tr[0]}</text><text x="112" y="152" font-size="14" font-weight="700" text-anchor="end" style="fill:#ffd25e">${tr[1]}</text><text x="18" y="229" font-size="14" font-weight="700" style="fill:#9fd3ff">${tr[2]}</text><text x="186" y="20" font-size="14" font-weight="700" style="fill:#e8eef8">top: ${m.H} m today</text></svg>`;
   toy(`<p class="eyebrow">Planet ${FW[p].name}</p><h3>${f.title}</h3>${mtn}<p class="story">${fFill(p, P.sign)}</p><div class="field" style="flex-direction:column;align-items:stretch;gap:5px">${P.trails.map((t, i) => `<button class="word wire" type="button" data-t="${i}" style="text-transform:none;text-align:left;white-space:normal">${t[0].toUpperCase() + t.slice(1)}: up ${m.c[i]} metres every 10 minutes</button>`).join('')}</div><p class="q">${P.ask}</p>
     ${P.boxes.map((b, i) => `<div class="field"><span class="note" style="flex:1 1 9em">${b}</span><input id="ans${i ? i + 1 : ''}" class="sm" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="${b}"></div>`).join('')}
-    <div class="field"><button class="btn" type="button" id="try">Tell her</button><button class="btn quiet" type="button" id="fhint">Hint</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
+    <div class="field fsheetbtns"><button class="btn" type="button" id="try">Tell her</button><button class="btn quiet" type="button" id="fhint">Hint</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
   const ids = ['ans', 'ans2', 'ans3'], m2 = $('msg'), tell = (t, cls) => { m2.className = 'msg ' + (cls || 'bad'); m2.textContent = t; };
-  ids.forEach(id => { const a = $(id); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 3); }; }); document.querySelectorAll('#toy .wire').forEach(b => b.onclick = () => { widget.t = +b.dataset.t; document.querySelectorAll('#toy .wire').forEach(x => x.classList.toggle('on', x === b)); beep(520, .04); });
+  if (!c.fd) c.fd = {}; const fd = c.fd[f.id] = c.fd[f.id] || { t: -1, v: ['', '', ''] }, keep = () => { fd.t = widget.t; fd.v = ids.map(id => $(id).value); save(); };      /* [v129.4] the child's trail and numbers are kept until the climb, so the example (or leaving) loses nothing */
+  const pickT = t => { widget.t = t; document.querySelectorAll('#toy .wire').forEach(x => x.classList.toggle('on', +x.dataset.t === t)); };
+  ids.forEach((id, i) => { const a = $(id); a.value = fd.v[i] || ''; a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 3); keep(); }; }); if (fd.t >= 0) pickT(fd.t); document.querySelectorAll('#toy .wire').forEach(b => b.onclick = () => { pickT(+b.dataset.t); keep(); beep(520, .04); });
   $('leave').onclick = () => { closeToy(); say('You step back from the mountain.'); };
   $('fhint').onclick = () => { const n = c.fn[f.id] || 0; if (n >= f.nudges.length) return tell('She has no more to tell you. The rest is yours.', ''); c.fn[f.id] = n + 1; save(); tell(f.nudges[n], ''); };
   $('try').onclick = () => { const t = widget.t, v = ids.map(id => $(id).value); if (t < 0) return tell('Tap a trail first.'); if (v.some(x => x === '')) return tell('Fill in all three boxes.'); c.ft[f.id] = (c.ft[f.id] || 0) + 1;
-    const A = m.ans[t], w = [A.min, A.top, A.yrs].filter((a, i) => +v[i] !== a).length; if (w) { save(); beep(140, .2, 'square'); return tell(`${w} of your 3 numbers ${w === 1 ? 'does' : 'do'} not fit ${P.trails[t]}.`); } fClimb(p, f, m, t); }; }
+    const A = m.ans[t], w = [A.min, A.top, A.yrs].filter((a, i) => +v[i] !== a).length; if (w) { widget.miss = (widget.miss || 0) + 1; save(); beep(140, .2, 'square'); return tell(fClimbMiss(m, t, v.map(Number))); } delete c.fd[f.id]; save(); fClimb(p, f, m, t); };
+  if (P.kind === 'climb') hxMount('climb'); }      /* [v129.4] help after a miss: "Show me" beside Leave; after two misses, her gran's candle and snail, done together */
+/* [v129.4] a miss on the climber's sheet says what the child's plan did: where they and the top would be at their minutes, or which box does not fit. Never the answer. DRAFT lines */
+function fClimbMiss(m, t, v) { const A = m.ans[t], mi = v[0], up = m.c[t] * mi / 10, top = m.H - m.s * mi / 10;
+  if (mi !== A.min) { if (!mi) return 'At 0 minutes, you have not started yet.'; if (mi % 10) return `You climb in steps of 10 minutes. ${mi} minutes is not a step.`;
+    if (top <= 0) return `After ${mi} minutes, the top would be gone. That is too long.`;
+    return up < top ? `After ${mi} minutes, you are ${up} m up. The top is ${top} m. You have not met yet.` : `After ${mi} minutes, you would be ${up} m up. The top is only ${top} m. You went past it.`; }
+  if (v[1] !== A.top) return `Your minutes fit. But after ${mi} minutes, the top is not ${v[1]} m.`;
+  return `Your minutes and height fit. But after ${mi} minutes, it is not ${v[2]} years younger.`; }
 function fClimb(p, f, m, t) { const c = fSt(p), A = m.ans[t], P = f.prob, nd = (c.fn || {})[f.id] || 0, lead = `You climb ${P.trails[t]}. It takes ${A.min} minutes. The mountain is ${A.top} metres tall now. It is ${A.yrs} years younger.`;
   const log = res => S.log.push({ what: `${FW[p].name}: the ${f.name}`, skill: m.skill, result: `${res}, on try ${c.ft[f.id]}, with ${nd} nudge${nd === 1 ? '' : 's'}`, tries: c.ft[f.id], need: 1 });
   if (t > 0) { const k = t === 1 ? 'early' : 'first'; if (!c.fk[f.id + '_' + k]) { c.fk[f.id + '_' + k] = 1; log(`climbed ${P.trails[t]}: the top was bare`); } closeToy(); save(); beep(500, .1); return say(lead + ' ' + f.outs[k].text); }
