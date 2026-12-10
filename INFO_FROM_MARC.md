@@ -2256,3 +2256,11 @@ These are Marc's words, tidied. They are not on the form above.
 - **Done:**
   - (1) A new builder thread, with its brief `HANDOFF_Help_After_Miss_Build_2026-12-10.md`: part A (version 131) the KIS Station's seven and the planet judging; part B (version 132) Voltara, Chronosia, Xylophora, Brindaro. A fresh thread, not the Stardust builder: that thread is very long, and a fresh one costs less to run. It follows Tally's code and tests.
   - (2) Noted for the next server update. The server in the repository is still 0.4.4 (`VERSION` in `api/gmq-world-api.php`); the fix is written up in this file, 8 December (the `X-GMQ-Session` header call does not use the cookie). Build and test it when the next server update is made.
+
+### 10 December — version 131 built: help after a miss on the station and in the judging (the help-after-a-miss builder)
+
+- **From Marc's "Yes."** of 10 December (the finished examples become done-together help after a miss). [Source]
+- **Done (part A):** the KIS Station's seven tasks and the planet judging. Each opens first with a quiet "Show me"; after two misses, "Do one together". Each example is done together and goes back to the job. Build note: `proposals/GMQ_Help_After_Miss_Build_131_v1_2026-12-10.md`.
+- **Found:** one finished example the list missed: Brindaro's measuring rod (the foreman's rope). It goes in part B (version 132).
+- **For Marc [Proposal]** (build note §7): the job's numbers stay the same after the example (story facts); Mission Control tells most examples; Dorr rounds its temperature, not its day; the baker serves both emergency-power steps.
+

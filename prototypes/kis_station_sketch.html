@@ -433,6 +433,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 .tjgot { margin: 4px 0; padding: 4px 8px; border-left: 4px solid #5aa36a; background: rgba(90,163,106,.10); border-radius: 6px; } .tjgot p { margin: 2px 0; font-size: .98rem; }
 .tjwho { margin: 6px 0 0; font-weight: 700; color: #b5541c; } .tjshow { margin: 4px 0; padding: 6px 10px; border: 2px dashed #e8a33a; border-radius: 10px; background: rgba(255,227,107,.18); }
 .tjido { font-weight: 600; } .tjpick { flex-wrap: wrap; gap: 6px; }
+/* [v131] the station's examples, done together, on its dark desk */ .toy .tjwho { color: #ffb23e; } .toy .tjgot { background: rgba(111,208,138,.10); border-left-color: #6fd08a; } .toy .tjshow { border-color: #ffb23e; background: rgba(255,178,62,.10); } .toy .hxoffer .hxline { margin: 4px 0 0; }
 #tjob .tjpage .tjbatt { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } @media (max-width: 600px) { #tjob .tjbatt .tj9folk, #tjob .tjbatt .tj9cals { display: none; } #tjob .tjbatt .tjline { font-size: 1rem; padding: 2px 0; } } #tjob .tjpage .tj7exs { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } #tjob .tjitem { margin: 4px 0; font-size: 1.25rem; } #tjob .tjitem b { background: #fffdf6; border: 2px solid #8a6a3a; border-radius: 8px; padding: 2px 10px; } #tjob .tjbin { font-size: 1.15rem; padding: 8px 10px; min-height: 64px !important; } #tjob .tjbin span { font-size: 1.05rem; } #tjob .tjbatt .tjline { font-size: 1.35rem; padding: 6px 0; } #tjob .tjbatt .tj9box { flex: 1 1 0; } #tjob .tjbin[data-t] { cursor: pointer; outline: 3px dashed #e8a33a; outline-offset: -3px; } #tjob .tjbin { min-height: 44px; }
 #tjob .tjline { font-size: 1.1rem; padding: 2px 0; border-bottom: 1px dashed #c9b48a; } #tjob .tjempty { opacity: .7; font-style: italic; }
 #tjob .tjturn { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; }
@@ -511,7 +512,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 129</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 131</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -3168,7 +3169,7 @@ function hxMount(job) { HXNOW = null; const w = widget; if (!w) return; w.hxJob 
 function hxDraw() { const w = widget, job = w && w.hxJob, L = $('leave'); if (!job || !L) return; const off = hxOffered(job); let b = $('hxshow'), row = document.querySelector('#toy .hxoffer');
   if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'hxshow'; b.onclick = () => hxShowMe(job); }
   b.className = 'btn' + (off ? '' : ' quiet'); b.textContent = off ? 'Do one together' : 'Show me';
-  if (off) { if (!row) { row = document.createElement('div'); row.className = 'hxoffer'; row.innerHTML = `<p class="q hxline">${HXOFFER}</p><div class="field"></div>`; const m = $('msg'); m.parentNode.insertBefore(row, m.nextSibling); }
+  if (off) { if (!row) { row = document.createElement('div'); row.className = 'hxoffer'; row.innerHTML = `<p class="q hxline">${HXOFFER}</p><div class="field"></div>`; const m = $('msg'); m.parentNode.insertBefore(row, m.nextSibling); setTimeout(() => { try { row.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 40); }      /* the offer is never below the desk's edge */
     if (b.parentNode !== row.lastChild) row.lastChild.appendChild(b); }
   else { if (row) row.remove(); if (b.nextSibling !== L) L.parentNode.insertBefore(b, L); } }
 /* after any tap or Enter: a new miss is kept, and a second one brings the offer */
