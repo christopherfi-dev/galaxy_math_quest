@@ -28,10 +28,10 @@
 3. Taps the panel in the book that fits.
 
 **What it tests:** that **the same number of cells can make different shapes**, and that sides and square corners tell them apart.
-**After a miss:**
-- **A strip:** "The Reed Stalk is six cells too, but it is one cell wide. The gap is wider than that."
-- **An L:** "The Heron has six cells, but it has six corners. Count the gap's corners."
-- **The other rectangle:** "Four square corners, yes. But the Wide Pane's sides are 1 and 6. Count along the gap's sides."
+**After a miss** (each line is built from the child's own numbers: the gap is w by h, with N = w × h cells):
+- **The strip (1 by N):** "The Reed Stalk has N cells too, but it is one cell wide. The gap is w cells wide."
+- **The L-shape (N cells):** "The Heron has N cells, but it has six corners. Count the gap's corners."
+- **The other rectangle, only when N has one** (12 cells: 2 by 6 against 3 by 4): "Four square corners, yes. But the Wide Pane is p cells by q. Count along the gap's sides." For 6, 8, 10 and 15 cells there is no second rectangle, so this line never appears.
 **Example done together** (after a second miss, or "Show me"): **Ostra's practice frame** on the mending table (OR04). It has a gap of 2 by 2 cells, with two pieces of 4 cells each: a 2-by-2 square and a 1-by-4 strip.
 1. The game counts the gap's cells: 4.
 2. Together, they hold the corner glass to two corners: both square.

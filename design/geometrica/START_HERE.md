@@ -17,6 +17,7 @@ Everything is **[Proposal]** unless marked [Source] or [Draft B].
 | `MAP_AND_CONTENT.md` | The 12 screens, their ways out, things to take, and what changes in the pictures. Machine copy: `data/world_graph.json`. |
 | `PUZZLES_AND_SCOPE_SEQUENCE.md` | The four puzzles (G1 to G4), help after a miss, the examples done together, the levels, and where Grade 4 is used. |
 | `ORRINDELL_Facts_To_Keep.md` | The facts every writer and builder must keep, and ten never to break. |
+| `GMQ_Orrindell_Prompts_Slice1_2026-12-10.md` | The slice-1 prompt book for Marc's Gemini pictures: 12 pictures, about 30 minutes, with its attach zip. |
 | `SLICE_1.md` | **For the builder:** the first six screens and G1, with DRAFT lines, the things in each screen, the pictures needed, the "Before you build" list checked, and acceptance checks. |
 
 ## Checks
@@ -39,7 +40,7 @@ Grade 4 appears once: the word "right angle" for a square corner (4.MD.5), said 
 
 - **The reward** at the end (a card, as Tamber's locker; or a ship effect: Marc's battle rules).
 - **Which worlds follow** in Galaxy Geometrica, and whether Draft A's Vennaru becomes one.
-- **The pictures:** a prompt book for slice 1 (about 12 pictures), in the Tamber format, once the main thread says go.
+- **Decided (the main thread, 10 December):** the end reward is a keepsake card (like Tamber's locker); Vennaru is kept as a possible later world; the Tamber builder builds Orrindell, and this writer answers its questions.
 
 ## Status
 
