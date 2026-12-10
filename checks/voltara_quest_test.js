@@ -45,7 +45,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     const fill = async (vals) => { const ins = p.locator('#toy input'); for (let i = 0; i < vals.length; i++) await ins.nth(i).fill(String(vals[i])); await p.click('#try'); await p.waitForTimeout(140); };
     const walk = async (dir, n) => { for (let i = 0; i < n; i++) await say('go ' + dir); };
 
-    expect(await say('land'), /city across the river is dark/, 'landing');
+    expect(await say('land'), /far across the river\. Every window is dark/, 'landing (134.3: the far city\'s own words)');
     await shot('1_meadow');
     // ---- the meadow and the river: a hungry fish, then rounding to cross
     expect(await say('talk butterfly'), /dig by the tall tree/, 'butterfly');
@@ -134,7 +134,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     await say('go west'); await walk('west', 5); expect(await at(), /meadow/, 'back at the meadow'); await say('look tree'); expect(await say('dig'), /glow stone/, 'dig up the glow stone'); expect(await say('push rock'), /tiny door/, 'the rock'); expect(await say('open door'), /tiny voices/, 'the tiny door'); await say('take fruit');
     await walk('east', 3); expect(await say('give fruit to zebra'), /happy dance/, 'feed the zebra'); await say('go east'); expect(await say('ride wheel'), /ride the big wheel/, 'ride the wheel, lit by the plan');
     await say('go east'); await say('open hatch'); expect(await at(), /tunnel/, 'the tunnel'); await shot('12_tunnel'); await say('go east'); expect(await at(), /hollow/, 'the hidden town'); await p.waitForTimeout(400); await shot('13_hollow');
-    await say('talk elder'); await fill([29]); expect(await msg(), /Count one row/, 'a wrong count'); await fill([5 * 6]); await fill([30 * 1]); expect(await last(), /missing energy/, 'the mystery solved');
+    await say('talk elder'); await fill([29]); expect(await msg(), /Count one row/, 'a wrong count'); await fill([5 * 6]); await fill([30 * 1]); expect(await p.evaluate(() => lines.slice(-2).map(l => l.text || '').join(' ')), /missing energy[\s\S]*long ago, long before this new one/, 'the mystery solved, and the elder\'s two storms (134.3: in two parts)');
     // DAY 2: yesterday's plan no longer fits the weaker tower. The quick fix: run the Factory. It gives power, and smoke.
     await walk('west', 5); await say('enter hall'); await say('use table'); await p.click('#try'); expect(await msg(), /Too much.*only 950/, 'yesterday\'s plan no longer fits the weaker tower');
     const quick = ['Factory', 'Round Houses', 'Stilt Houses', 'Hospital', 'Supermarket', 'Schools', 'Bus Stop', 'Recycling Plant', 'Swimming Pool'];
