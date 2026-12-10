@@ -21,6 +21,7 @@
 - a strip one cell wide;
 - an L-shape;
 - and, when the cells allow, another rectangle with the same count.
+- **the Dribbet** [Proposal: the builder of version 138; kept by the writer, 10 December]: the gap's width, one row taller (w by h + 1). Its cells are never N and it never fits, so counting the sides matters, not only the cells. Its line after a miss: "The Dribbet has four square corners too, but it is one row too tall. Its top row sticks out above the gap."
 
 **What the child does:**
 1. Taps cells to count them (each tap leaves a small chalk dot, drawn by the game).

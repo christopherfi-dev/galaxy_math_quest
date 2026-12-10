@@ -667,3 +667,5 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - Darkfall waiting for the panel, cord and helper;
   - the card given once, the S.log rows, and a close and reopen after Darkfall.
 - Part A takes pictures of the six new screens and of G2, G3 and G4 at three sizes. New part M checks that every line the play showed fits the 107 px words box at both iPad sizes.
+
+- `node checks/ossaline_pictures.js [outdir]` — [142] pictures of each Ossaline slice-2 job at 1180x745, 820x1180 and 390x844 (number pad open on the phone) into proposals/pictures_ossaline_142/. `OS_ONLY=J node checks/ossaline_test.js` runs one part of the Ossaline test (A, B, D, F, G, J, H).
