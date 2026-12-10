@@ -22,11 +22,11 @@ Everything is **[Proposal]**. The places come from `WORLD_AND_STORY.md` and `MAP
 
 ## 2. Why the style words say what they say
 
-- **"No text, letters, numbers, marks or signs":** the game draws the year lines on the Weighing Stone, the signs on the jars and the board's rows, every pebble, and the streamer's direction. Each child has their own storms, so the picture must never hold a count.
+- **"No text, letters, numbers, marks or signs":** the game draws the year lines on the Grit Stone, the signs on the jars and the board's rows, every pebble, and the streamer's direction. Each child has their own storms, so the picture must never hold a count.
 - **"No streamer on the pole":** the streamer is a cut-out (sheet HP2). The game turns it away from each storm.
 - **"Plain jars, plain board":** the game draws the four side signs (rising sun, setting sun, frost, flame) and every pebble.
 - **"Sky ends about 37% down":** the cadet's size comes from it. Inside a home, the back wall ends about 40% down, as in Tamber's cave.
-- **"No people, no creatures, no loose things":** Teffin, Oolu, the families, Nub, the gumbals and every thing a child can take come on magenta, so the game can move them.
+- **"No people, no creatures, no loose things":** Teffin, Hussa, the families, Nub, the gumbals and every thing a child can take come on magenta, so the game can move them.
 - **"The bottom eighth plain":** the game's bar covers it.
 
 ## 3. The sitting (12 pictures)
@@ -43,7 +43,7 @@ The look: a storybook painting with clean, even, dark outlines around every shap
 ```
 *Check:* both near doors are open; the back doors are shut and all face the same way; the peg is empty (the grit-hood is a cut-out); the stones under the bench are tied, not loose.
 
-**HE03 The Weighing Stone square** (outdoor screen). Ways out: back to HE02, left to HE06, bottom to HE07. Attach `HE01` (the look) and `CT1_new_chat.webp` (the camera). Save as `HE03.png`.
+**HE03 The Grit Stone square** (outdoor screen). Ways out: back to HE02, left to HE06, bottom to HE07. Attach `HE01` (the look) and `CT1_new_chat.webp` (the camera). Save as `HE03.png`.
 ```
 The look: a storybook painting with clean, even, dark outlines around every shape and soft painted shading, in the colours and light of the attached Hethra picture. Draw an OUTDOOR scene in the afternoon on Hethra. The light: warm, hazy, orange-gold sunlight. The camera: as in the attached Landing Field picture, seen from the front and a little above, like a stage. The sky ends about 37% of the way down the picture. Open ground runs from about halfway down to the bottom edge. Tall things stand only at the sides and the back; the middle is open. Nothing blocks a way out. The bottom eighth of the picture is plain ground. Everything can be seen: no part of the picture is black. Wide 16:9 picture. No people, no animals, no creatures, no small loose objects. No text, letters, numbers, marks or signs anywhere. The place: a round open square of packed red earth, ringed by rock fins. At the back, a little left of the middle, a tall standing stone, taller than a person, with one smooth flat face turned towards us, completely plain. Beside it, on the right, a tall thin wooden pole with nothing tied to it. At the foot of the pole, in a row, four plain round clay jars with wide mouths, all the same size, all plain brown clay. On the right, under a low flat stone roof on four short legs, a long flat stone slab with four straight rows of eight small round holes, all empty, and a plain clay bowl beside it. Ways out: a lane runs back into the distance at the back right; a path runs off the LEFT edge, about three quarters of the way down; a path runs down off the BOTTOM edge in the middle, towards distant red hills.
 ```
@@ -61,11 +61,11 @@ The look: a storybook painting with clean, even, dark outlines around every shap
 ```
 *Check:* the shelf and hook are empty (the grass stick and pouch are cut-outs); the jar by the fire is plain (the chalk is a cut-out).
 
-**HE05 Grandmother Oolu's home** (indoor screen). Ways out: left to HE02. Attach `HE04` (the look). Save as `HE05.png`.
+**HE05 Grandmother Hussa's home** (indoor screen). Ways out: left to HE02. Attach `HE04` (the look). Save as `HE05.png`.
 ```
 The look: a storybook painting with clean, even, dark outlines around every shape and soft painted shading, in the colours and light of the attached home picture. Draw an INDOOR scene: an older, smaller home dug into red rock. The light: warm firelight from a small fire, and orange daylight from a round doorway. The camera: seen from the front and a little above, like a stage. The back wall ends about 40% of the way down the picture. Things stand only at the sides and the back; the middle of the floor is open. The bottom eighth of the picture is plain floor. Everything can be seen: no part of the picture is black. Wide 16:9 picture. No people, no animals, no creatures, no small loose objects. No text, letters, numbers, marks or signs anywhere. The place: smooth red rock walls, worn and old. A small fire in a ring of stones at the back right, with a low stool beside it. On the right, a wooden loom with half a blanket woven on it, in blue and red stripes. On a ledge, a wide bowl with a small stone tied under it. A patched, folded reed hood on the ledge. Ways out: a round doorway on the LEFT, about three quarters of the way down.
 ```
-*Check:* the stool is empty (Oolu is a cut-out); the loom's stripes are plain bands of blue and red.
+*Check:* the stool is empty (Hussa is a cut-out); the loom's stripes are plain bands of blue and red.
 
 **HE06 The gumbal fold** (outdoor screen). Ways out: right to HE03. Attach `HE01` (the look) and `CT1_new_chat.webp` (the camera). Save as `HE06.png`.
 ```
@@ -87,9 +87,9 @@ The look: a storybook painting with clean, even, dark outlines and soft painted 
 
 **HP1 The people and the herd** (magenta sheet). Attach `HE01` (the look). Save as `HP1.png`.
 ```
-In the same storybook style as the attached picture, with clean, even, dark outlines and soft painted shading, on a plain, flat, bright magenta background, draw these people of Hethra, the Ammick: each about as tall as an eight-year-old child, short and broad, with long ears that hang down their backs, long gripping toes on bare feet, warm brown-red skin, round faces, in simple tunics of curly orange woollen cloth with reed hoods pushed back. First, Teffin Garl, the herd-keeper: young and strong, a short crook in one hand, an eager face; draw him four times, from the front, the back, the left side and the right side, all the same size. Then Grandmother Oolu, the oldest of them: small and bent, white ear-tufts, sharp dark eyes, a patched shawl; draw her four times, from the front, the back, the left side and the right side, all the same size, and once more pressing one hand flat on the ground. Then two other Ammick, a man and a woman, each from the front, and the same two kneeling with one hand pressed flat on the ground. Then the herd animals, gumbals: big, slow, round-bodied animals with FOUR short legs, thick curly orange fur, a flat friendly face and a soft nose; draw one standing from the side, one sleeping, one looking thin with its fur hanging loose, one looking round and full. Then a gumbal calf, small and fluffy, from the side and from the front. Spread out and not touching. No shadows on the background. No text, letters, numbers, marks or signs anywhere.
+In the same storybook style as the attached picture, with clean, even, dark outlines and soft painted shading, on a plain, flat, bright magenta background, draw these people of Hethra, the Ammick: each about as tall as an eight-year-old child, short and broad, with long ears that hang down their backs, long gripping toes on bare feet, warm brown-red skin, round faces, in simple tunics of curly orange woollen cloth with reed hoods pushed back. First, Teffin Garl, the herd-keeper: young and strong, a short crook in one hand, an eager face; draw him four times, from the front, the back, the left side and the right side, all the same size. Then Grandmother Hussa, the oldest of them: small and bent, white ear-tufts, sharp dark eyes, a patched shawl; draw her four times, from the front, the back, the left side and the right side, all the same size, and once more pressing one hand flat on the ground. Then two other Ammick, a man and a woman, each from the front, and the same two kneeling with one hand pressed flat on the ground. Then the herd animals, gumbals: big, slow, round-bodied animals with FOUR short legs, thick curly orange fur, a flat friendly face and a soft nose; draw one standing from the side, one sleeping, one looking thin with its fur hanging loose, one looking round and full. Then a gumbal calf, small and fluffy, from the side and from the front. Spread out and not touching. No shadows on the background. No text, letters, numbers, marks or signs anywhere.
 ```
-*Check:* every gumbal has **four** legs; Teffin and Oolu each look the same in all views; the thin and the full gumbal are clearly different; nobody looks like a real, known person or a character from a film or game.
+*Check:* every gumbal has **four** legs; Teffin and Hussa each look the same in all views; the thin and the full gumbal are clearly different; nobody looks like a real, known person or a character from a film or game.
 
 **HP2 Things to take, and the streamer** (magenta sheet). Attach `HE04` (the look). Save as `HP2.png`.
 ```
@@ -102,7 +102,7 @@ In the same storybook style as the attached picture, with clean, even, dark outl
 1. The ways out are where the header says, and nothing blocks them.
 2. The sky ends about 37% down outdoors; the back wall about 40% down indoors; the middle is open.
 3. **No words, letters, numbers, marks or signs, even small ones,** on the stone, the jars, the board or the stick.
-4. The Weighing Stone's face, the jars and the board are plain. The board has four rows of eight holes.
+4. The Grit Stone's face, the jars and the board are plain. The board has four rows of eight holes.
 5. No streamer on the pole. No person, gumbal or loose thing in a screen.
 6. Nothing that matters in the bottom eighth. Nothing black.
 7. The changed copy (HE03s): flick between it and HE03. Only the air changed, with no clear wind direction.
@@ -119,4 +119,4 @@ In the same storybook style as the attached picture, with clean, even, dark outl
 | **All** | **12, about 30 minutes** |
 
 - **Not asked of Gemini, on purpose:** the year lines, the jar signs, the board's row signs, every pebble, the streamer's direction in a storm, the stick's halves and quarters, any number. The game draws them.
-- **Later slices** add HE07 to HE12, the drift poles, the count pole, the plank and Weighing Day.
+- **Later slices** add HE07 to HE12, the drift poles, the count pole, the plank and Hands Day.

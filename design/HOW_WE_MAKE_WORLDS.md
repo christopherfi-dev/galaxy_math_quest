@@ -18,7 +18,12 @@
 8. **Search every name** in the repository's text files and `drive/` (skipping the files `CLAUDE.md` forbids).
 9. **Choose, and say why** in a table, with the changes to the chosen draft.
 10. **Write the design files:** world and story, map (12 screens and a machine copy), puzzles with per-child numbers and help after a miss, a one-page facts page, slices, a number check on 10,000 seeds that is shown to fail on a planted fault.
-11. **The number check also tests the help:** every named wrong answer must differ from the right one and from each other, for every child's numbers (learned in Pomberra N4 and Hethra D2–D3, where real clashes were found).
+11. **Before writing slices, run a sameness check** against every world made (learned 10 December, `design/SAMENESS_CHECK_2026-12-10.md`): one table of pressure, main place, main tool, what broke and who broke it, helpers' roles, payoff, card, names (sounds and endings) and repeated sense words. Mark every pair a child would find too alike a week apart. Fix the later world. The first check found: two boys who own up (Orrindell, Ossaline); four old keepers named O-; an old keeper who can't do the job, twice; humming in Orrindell (Tamber's); "weighing" in Pomberra and Hethra.
+12. **The number check also tests the help:** every named wrong answer must differ from the right one and from each other, for every child's numbers (learned in Pomberra N4 and Hethra D2–D3, where real clashes were found).
+
+## The avoid list must also name roles and shapes, not only things
+
+Drift is not only in places and tools. It is in **who** helps and **how** the trouble began: an old keeper who can't do the job; a village child who owns up; a gathering of the whole village at the end; names that start or end the same way. Put these in the avoid list too.
 
 ## Where each world's avoid list lives
 

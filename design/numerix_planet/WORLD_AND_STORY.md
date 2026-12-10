@@ -61,7 +61,7 @@
 
 ### What the child does (the main quest, in the order the story needs)
 
-1. **The order.** At the grove, **Odda Venn**, the grove-keeper, reads Ondervale's message: so many families, and each will plant a full row. One pod in a hole grows one tree, and a row is ten trees, as in the grove. How many pods must Crag Hollin send? (N1)
+1. **The order.** At the grove, **Gisla Pundy**, the grove-keeper, reads Ondervale's message: so many families, and each will plant a full row. One pod in a hole grows one tree, and a row is ten trees, as in the grove. How many pods must Crag Hollin send? (N1)
 2. **Fill a crate.** At the Sorting Barn, **Tamsin Brack**, the head packer, shows a crate: rows of cells, one pod to a cell. It must be full, or the pods knock and crack on the road. How many clusters must the child pick to fill it exactly? The child rakes them down in the grove and fills it. (N2)
 3. **How many crates?** The whole order, in crates. (N3)
 4. **Too heavy for the moss.** A full crate tears springmoss. The child splits its pods into bundle sacks a walker can carry, as many in each as the weighing hook's red mark allows (N4). Then the run needs a route.
@@ -78,7 +78,7 @@
 
 | Who | Who they are | How they speak |
 |---|---|---|
-| **Odda Venn** [Draft B2] | The grove-keeper of Crag Hollin. Flour-white hair. | "A voice like a gust of wind": loud, quick, warm. |
+| **Gisla Pundy** [Draft B2] | The grove-keeper of Crag Hollin. Wild red hair, middle-aged, always busy [changed after the sameness check: not another old keeper]. | "A voice like a gust of wind": loud, quick, warm. |
 | **Tamsin Brack** [Proposal: the draft's "Bram", renamed] | The head packer. A bad leg; sits on a high stool. Knows every crate by its rows. | Slow and exact: "Four rows of five. Full, or it cracks." |
 | **Fenn** [Draft B2] | The sproddle-minder. Young, cheerful, muddy to the knees. | Chatty, full of sproddle facts. |
 | **The Ondervale families** [Proposal] | Waiting at the Fair Field with their trowels. | A line or two each, and a cheer. |

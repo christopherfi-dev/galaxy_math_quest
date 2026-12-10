@@ -16,7 +16,7 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 | Step | Where | What happens |
 |---|---|---|
 | 1 | PM04 | After the torn moss (slice 1). Tamsin: "Ondervale wants *T*. A crate holds *C*. How many crates do I make ready?" **N3** on her ledger board (PM06, or the tally in the side panel). |
-| 2 | PM04 → PM02 | N3 right: Tamsin nails up *T ÷ C* crate frames. Odda whistles down the hill; the town's children come up to pick ("Now we know how many, we can all pick."). The crates fill while the child works on N4 (the game shows the stack grow). |
+| 2 | PM04 → PM02 | N3 right: Tamsin nails up *T ÷ C* crate frames. Gisla whistles down the hill; the town's children come up to pick ("Now we know how many, we can all pick."). The crates fill while the child works on N4 (the game shows the stack grow). |
 | 3 | PM04 | **N4, the hook.** "A walker's sack must weigh no more than the red mark, or the moss tears under it." The child drops pods into a sack, one at a time, and hangs it. The pointer: below the mark ("Light. The moss would hold more."), at the mark ("Right on the mark."), past it ("Too heavy. That would tear the moss."). The sack that sits **on** the mark holds *k* pods. |
 | 4 | PM04 | **N4, the sacks.** Tamsin: "Then how many sacks from one crate?" (*C ÷ k*). Then: "And from all the crates?" (*S*). |
 | 5 | PM04 → PM05 | N4 right: the barn's right-hand ramp comes down. The sacks go down to the Wayhouse on hand-carts along the rock path. |
@@ -25,7 +25,7 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 | 8 | PM07, PM08 or PM09 → PM10 | **The run** plays out as the child walks with it: walkers in a line with gaps over the moss; sproddles plodding the ridges; boats slipping down the reeds to PM12. A wrong share shows on the way (below) and sends the child back to PM05 with nothing lost. |
 | 9 | PM10 | The Fair Field. Ondervale's families, trowels ready. Ma Wenlow, who sent the message, counts the sacks in by family. |
 | 10 | PM11 | **The Planting Fair.** In the Bare Orchard, each family plants its row of ten. The game draws the seedlings row by row as the families plant: *f* rows of ten, exactly the child's order. |
-| 11 | PM10 | Ma Wenlow gives the **keepsake card** (the new orchard, in rows). Odda arrives last, on Fenn's slowest sproddle: "Every pod in the ground. Not one short." |
+| 11 | PM10 | Ma Wenlow gives the **keepsake card** (the new orchard, in rows). Gisla arrives last, on Fenn's slowest sproddle: "Every pod in the ground. Not one short." |
 
 ## N3, N4, N5: the help after a miss, in full (templated on the child's numbers)
 
@@ -61,8 +61,8 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 | When | Who | Line |
 |---|---|---|
 | N3 ask | Tamsin | "Ondervale wants *T*. A crate holds *C*. How many crates do I make ready?" |
-| N3 right | Tamsin | "*T ÷ C*." (she nails the first frame) "Odda! Send me hands!" |
-| The pickers | Odda | (a long whistle) "Now we know how many, we can all pick." |
+| N3 right | Tamsin | "*T ÷ C*." (she nails the first frame) "Gisla! Send me hands!" |
+| The pickers | Gisla | (a long whistle) "Now we know how many, we can all pick." |
 | N4 ask | Tamsin | "A walker's sack must weigh no more than the red mark, or the moss tears under it. Find me the sack that sits on the mark." |
 | Hook: light | — | "The pointer stops below the mark. Light. The moss would hold more." |
 | Hook: on | — | "The pointer stops right on the red mark." |
@@ -72,14 +72,14 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 | PM05 arrival | — | "The Wayhouse: a long low shed on stone legs at the edge of the plain. Sproddles chew. Beyond the ramp, the springmoss runs to the far hill." |
 | Fenn | Fenn | "Three ways over! Straight across, quick but the moss is touchy. The Rib Path, slow and safe, but my sproddles need harnesses. Or the Reed Cut, if you don't mind boats." |
 | The harness | Fenn | "See the gap? A ring goes there. Ours cracked. Without one, that sproddle stays home." |
-| The ring | Fenn | (when the child gives it) "Where did you find that? Under Odda's nets? Ha! It's been missing for years." |
+| The ring | Fenn | (when the child gives it) "Where did you find that? Under Gisla's nets? Ha! It's been missing for years." |
 | N5 ask | Fenn | "*S* sacks and *d* [walkers / sproddles / boats]. Same on each, or someone's in trouble. How many each?" |
 | N5 right | Fenn | "*S ÷ d* each. Off you go!" |
 | PM10 arrival | — | "Ondervale's green, on its low hill. Families wait in a crowd, trowels ready." |
 | Ma Wenlow | Ma Wenlow | "You came! We scored the families on the board, the old way. Did they read it right up there?" |
 | The planting | — | "Each family kneels at its row. Ten holes. One pod in each. Row after row." |
 | The card | Ma Wenlow | "Every family has its row. Take this. When these trees bear, there's a basket with your name on it." |
-| Odda | Odda | (on the slowest sproddle) "Every pod in the ground. Not one short." |
+| Gisla | Gisla | (on the slowest sproddle) "Every pod in the ground. Not one short." |
 
 ## Things in each slice-2 screen (all four looks, DRAFT)
 

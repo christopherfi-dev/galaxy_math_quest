@@ -5,9 +5,9 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 
 ## What slice 1 is
 
-- **Screens:** OS01 to OS07. (OS07's way onto the Flats, and OS02's way up to the Rim Ledge, are shut: "Not until the stones can be trusted." / "Odrin's asked everyone to stay off the rim till the turning's known.")
+- **Screens:** OS01 to OS07. (OS07's way onto the Flats, and OS02's way up to the Rim Ledge, are shut: "Not until the stones can be trusted." / "Corvel's asked everyone to stay off the rim till the turning's known.")
 - **Jobs:** P1 (the new turning) and P2 (Yawn's fires).
-- **It ends** when Odrin's wheel tells the truth again and Quenna hangs her aprons on Yawn's puff. Odrin looks at the slate's six names: "Now someone has to take the turning across." (Slice 2.)
+- **It ends** when Corvel's wheel tells the truth again and Quenna hangs her aprons on Yawn's puff. Corvel looks at the slate's six names: "Now someone has to take the turning across." (Slice 2.)
 - **About 20 minutes**, with looking around.
 
 ## The child's way through
@@ -16,11 +16,11 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 2. **OS02.** Round houses, gutters, pipes knocking. A Thessli child runs past: "Kettle's quiet! Kettle's quiet!"
 3. **OS03 (any time).** Inside a home: the peg board by the hearth, its pegs moved wrongly ("Ma moved it twice. Or not at all.").
 4. **OS04 / OS05.** The bench (under it: the cloth strip; take it). Quenna in the Bakehouse with black bread: "Copperthroat's firing hard as a hammer. Black bread again!"
-5. **OS06.** Odrin and the wheel. He tells the trouble in his own words: Kettle silent, the wheel wrong, the six names on the slate. If the child has the cloth strip: "That's a gatherer's strip! Then one of them's over there without it." He gives the blank strip and the patches, and boots.
+5. **OS06.** Corvel and the wheel. He tells the trouble in his own words: Kettle silent, the wheel wrong, the six names on the slate. If the child has the cloth strip: "That's a gatherer's strip! Then one of them's over there without it." He gives the blank strip and the patches, and boots.
 6. **OS07.** **P1:** "Wait for the next spout", eight times, laying a patch for each. The turning is four.
-7. **OS06.** The child lifts Kettle's carving off the wheel. Odrin asks P1's question (fire *N*).
-8. **OS04 / OS06.** **P2:** Quenna wants to dry her aprons on Yawn's puff. Odrin: "Will Yawn fire on fire *M*?" The child answers and gives the reason.
-9. **The end.** Yawn puffs (or the child waits to the next Yawn fire if the answer was no); the wash-house vent blows warm; aprons flap. Odrin, at the slate: "Now someone has to take the turning across."
+7. **OS06.** The child lifts Kettle's carving off the wheel. Corvel asks P1's question (fire *N*).
+8. **OS04 / OS06.** **P2:** Quenna wants to dry her aprons on Yawn's puff. Corvel: "Will Yawn fire on fire *M*?" The child answers and gives the reason.
+9. **The end.** Yawn puffs (or the child waits to the next Yawn fire if the answer was no); the wash-house vent blows warm; aprons flap. Corvel, at the slate: "Now someone has to take the turning across."
 
 ## Lines (DRAFT, for the story editor)
 
@@ -29,18 +29,18 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 | Landing | — | "Your ship settles on a warm grey slope. The ground ticks under your boots. Below, five dark holes lie in a curve across a pale valley. One coughs, and a white column bursts into the air." |
 | OS02 | a Thessli child | "Kettle's quiet! Kettle's quiet!" |
 | Quenna | Quenna | "Copperthroat's firing hard as a hammer. Black bread again! Black!" |
-| Odrin, first | Odrin | "A traveller! In boots, I hope. The wheel always told the truth. Always. Now Kettle won't fire, and my arm points at nothing." |
-| The slate | Odrin | "Six gatherers out at the salt pans. They'll look across and see the spouts all wrong." |
-| The strip found | Odrin | "That's a gatherer's strip! Then one of them's over there without it." |
-| The ask | Odrin | "Watch them, traveller. Tell me the turning as it is now. One patch for each fire, in the order they come." |
+| Corvel, first | Corvel | "A traveller! In boots, I hope. The wheel always told the truth. Always. Now Kettle won't fire, and my arm points at nothing." |
+| The slate | Corvel | "Six gatherers out at the salt pans. They'll look across and see the spouts all wrong." |
+| The strip found | Corvel | "That's a gatherer's strip! Then one of them's over there without it." |
+| The ask | Corvel | "Watch them, traveller. Tell me the turning as it is now. One patch for each fire, in the order they come." |
 | A fire, right patch | — | "[Spout]'s colour. Next." |
-| Turning found | Odrin | (looking at the strip) "Grey, white, orange, yellow. And round again. Four." |
-| The carving | Odrin | "Lift Kettle off. Gently. It's coming back, one day." |
-| P1 ask | Odrin | "From Grumble, count one. Which spout fires on fire *N*?" |
-| P1 right | Odrin | "*[Spout]*. And so it does." (the game plays it if the child waits) |
-| P2 ask | Quenna / Odrin | "My aprons want Yawn's warm puff." / "Will Yawn fire on fire *M*?" |
-| P2 right | Odrin | (for each reason) "Always even. I never thought why." / "Featherfall's, then. Even, but not Yawn's." / "Every fourth. Hang them out, Quenna." |
-| The end | Odrin | "Now someone has to take the turning across." |
+| Turning found | Corvel | (looking at the strip) "Grey, white, orange, yellow. And round again. Four." |
+| The carving | Corvel | "Lift Kettle off. Gently. It's coming back, one day." |
+| P1 ask | Corvel | "From Grumble, count one. Which spout fires on fire *N*?" |
+| P1 right | Corvel | "*[Spout]*. And so it does." (the game plays it if the child waits) |
+| P2 ask | Quenna / Corvel | "My aprons want Yawn's warm puff." / "Will Yawn fire on fire *M*?" |
+| P2 right | Corvel | (for each reason) "Always even. I never thought why." / "Featherfall's, then. Even, but not Yawn's." / "Every fourth. Hang them out, Quenna." |
+| The end | Corvel | "Now someone has to take the turning across." |
 
 ## Things in each slice-1 screen (all four looks, DRAFT)
 
@@ -72,13 +72,13 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 
 ## Pictures needed for slice 1
 
-OS01, OS02, OS03, OS04, OS05, OS06, OS07; close-ups OU1 (the wait-wheel face, plain), OU2 (a blank strip on cloth); sheets OP1 (Odrin, Quenna, a Thessli child), OP2 (strip patches in five colours, the old strip, boots, water skin, bread, ollops, the five spout columns as cut-outs). In `GMQ_Ossaline_Prompts_Slice1_2026-12-10.md`.
+OS01, OS02, OS03, OS04, OS05, OS06, OS07; close-ups OU1 (the wait-wheel face, plain), OU2 (a blank strip on cloth); sheets OP1 (Corvel, Quenna, a Thessli child), OP2 (strip patches in five colours, the old strip, boots, water skin, bread, ollops, the five spout columns as cut-outs). In `GMQ_Ossaline_Prompts_Slice1_2026-12-10.md`.
 
 ## Before you build: `CLAUDE.md`'s list, checked against slice 1
 
 | Question | Answer |
 |---|---|
-| Story reason, told before the maths? | Yes: the wheel is wrong, nobody knows which stones are safe, six gatherers wait. Told by Odrin before the first fire is laid. |
+| Story reason, told before the maths? | Yes: the wheel is wrong, nobody knows which stones are safe, six gatherers wait. Told by Corvel before the first fire is laid. |
 | Maths inside the story, never named? | Yes: turning, fire, every fourth. |
 | Take, use, leave? | Strip, boots, bread, water skin. |
 | Everything seen is there? | The table above. |
@@ -87,7 +87,7 @@ OS01, OS02, OS03, OS04, OS05, OS06, OS07; close-ups OU1 (the wait-wheel face, pl
 | Help after a miss? | Yes, with together examples (Quenna's trays; the paired stones). |
 | Copied from Marc's samples? | No. Algora's ideas kept are Marc's: the wormhole, the 25 November rule. |
 | Marc's decisions? | None open. |
-| Gives the answer away? | The strip and wheel show no numbers. Odrin counts aloud only after the child answers. |
+| Gives the answer away? | The strip and wheel show no numbers. Corvel counts aloud only after the child answers. |
 | Read two ways? | "Fire *N*": "From Grumble, count one" fixes the start. "Will Yawn fire on *M*?": yes/no plus a reason. |
 
 ## Acceptance checks

@@ -84,11 +84,11 @@ The look: a storybook painting with clean, even, dark outlines and soft painted 
 ```
 *Check:* the strip is plain (the game lays the child's patches on it).
 
-**OP1 Odrin, Quenna and a Thessli child** (magenta sheet). Attach OS01 (the look). Save as `OP1.png`.
+**OP1 Corvel, Quenna and a Thessli child** (magenta sheet). Attach OS01 (the look). Save as `OP1.png`.
 ```
-In the same storybook style as the attached picture, with clean, even, dark outlines and soft painted shading, on a plain, flat, bright magenta background, draw these people of Ossaline, the Thessli, spread out and not touching: round, squat people about as tall as an eight-year-old, with warm brown skin, wide hands, big ears that twitch, and thick-soled bark boots. First, Odrin Wey, the wheel keeper: broad, with a loud open face and a long red scarf; draw him four times, from the front, the back, the left side and the right side, all the same size. Then Quenna Dulse, the baker: brisk, floury, sleeves rolled up, holding a long wooden bread paddle; four times, from the front, the back, the left side and the right side. Then a small Thessli child running, from the side. No shadows on the background. No text, letters, numbers, marks or signs anywhere.
+In the same storybook style as the attached picture, with clean, even, dark outlines and soft painted shading, on a plain, flat, bright magenta background, draw these people of Ossaline, the Thessli, spread out and not touching: round, squat people about as tall as an eight-year-old, with warm brown skin, wide hands, big ears that twitch, and thick-soled bark boots. First, Corvel Wey, the wheel keeper: broad, with a loud open face and a long red scarf; draw him four times, from the front, the back, the left side and the right side, all the same size. Then Quenna Dulse, the baker: brisk, floury, sleeves rolled up, holding a long wooden bread paddle; four times, from the front, the back, the left side and the right side. Then a small Thessli child running, from the side. No shadows on the background. No text, letters, numbers, marks or signs anywhere.
 ```
-*Check:* Odrin and Quenna each look the same in all views; nobody looks like a real, known person or a character from a film or game.
+*Check:* Corvel and Quenna each look the same in all views; nobody looks like a real, known person or a character from a film or game.
 
 **OP2 Things, ollops and spouts** (magenta sheet). Attach OS07 (the look). Save as `OP2.png`.
 ```

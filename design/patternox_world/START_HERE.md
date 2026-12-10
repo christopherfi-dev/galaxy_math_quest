@@ -3,6 +3,11 @@
 **Date:** 10 December 2026. **From:** the writer of Orrindell, Pomberra and Hethra, now Patternox's.
 **What this is:** Patternox's world, for 3.OA.9 (patterns in the tables, and why they hold) and 3.OA.5 (properties), made the Tamber way. **Asked by** the conductor, 10 December. Everything is **[Proposal]** unless marked.
 
+
+## Changed after the sameness check (10 December)
+
+- **Odrin Wey is Corvel Wey** (four old "O" keepers across the worlds). **Nobody is to blame for Kettle:** salt spray from the pans crusts in a resting spout's throat once in a long while (a child owning up is Orrindell's Tib). Pirro only lost his strip and a boot. No number changes; the check passes.
+
 ## Read in this order
 
 | File | What it is |
@@ -24,6 +29,8 @@
 - `python3 -I checks/ossaline_numbers_check.py`: P1–P5 rules on 10,000 seeds (the old turning's answer is never right for P1; Yawn's fires are always every fourth and even; Featherfall takes the even fires that are not Yawn's; the crossing's safe stones; 4 × g = 20 + 4 × (g − 5) and never 5 × g; Grumble's five-turning fires end in 1 or 6), and the map. PASS. Shown to fail when the P1 rule is removed.
 
 ## Decided
+
+- **This writer builds Ossaline, end to end** (the conductor, on Marc's delegation, 10 December). Slice 1 is to be version 140.
 
 - Ossaline is the choice; the reward is a keepsake card (the conductor, 10 December).
 - Kept from Algora: the flickering wormhole as the reason the cadet comes; Marc's 25 November rule (a pattern is how the world works).
