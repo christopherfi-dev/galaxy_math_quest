@@ -44,6 +44,44 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
+- Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
+- **Geometrica checkpoint 1 came during the pause** (dff40c0 on `claude/tamber-2026-12-08`, `design/geometrica/`):
+  - two drafts: A, Vennaru (culture-first); B, Orrindell (place-first, a moonlit marsh);
+  - the writer chose B;
+  - the cases recomputed (`checks/geometrica_cases_check.py`).
+  - Finding for Marc: the culture-first draft, with no sight of Tamber, came back with Tamber's own shapes (door cords, an elder keeper). So run both prompts every time, and check new drafts against the worlds already made.
+  - Next on "go": its design files and slice 1.
+  - **Then slice 1 was finished, before my "wait" reached it** (3e4302c, `design/geometrica/START_HERE.md`, with a zip):
+    - The mystery: a Moonwell panel is gone. Young Tib took it to save his granny's step; no villain.
+    - Puzzles G1 to G4, all Grade 3 (area by cells, shapes by sides and corners, perimeter as the binding cord, equal parts).
+    - 12 screens. Slice 1: OR01–04, OR07, OR09 and G1, needing about 12 pictures.
+    - `checks/geometrica_numbers_check.py` passes on 10,000 seeds.
+    - Open: the end reward; the next Geometrica worlds; go-ahead for a slice-1 prompt book (pictures).
+    - On "go": review it (read START_HERE and SLICE_1 against CLAUDE.md), then decide who builds it (the Tamber builder after 135.3, or a new builder).
+- **Tamber 135.3 came during the pause** (4c5be37 on `claude/tamber-build-2026-12-09`; to merge on go):
+  - The upgrade locker gives "The Lantern Keepers", a keepsake card (TM-KEEPERS, not in the battle list), once, after the hatch.
+  - Changed shared code: the card module's plainSVG and infoOf, for keepsakes only.
+  - A fresh play at three sizes fixed: the Tamber typing hint, the Go words, and a repeated line.
+  - Found, not fixed: Tamber's puzzles write nothing to S.log, so the teacher's record misses them (to decide); the cadet is small on a phone outdoors; classmates are not seen on Tamber.
+  - tamber_test 199 and the cards tests pass.
+  - The Tamber builder is ready for the Numerix brief on go.
+- **On "go":**
+  1. Fetch each builder's branch and read its stop note; resend the jobs in §3.00, which still stand.
+  2. Run `checks/conductor_full_run.sh` on the head, then publish the preview.
+  3. Tell Marc the decisions (`INFO_FROM_MARC.md`, the last two entries).
+
+### 3.00 RESUMED on 10 December, night (Marc: limits reset, "Making decisions that need to be made")
+- The nine decisions the main thread made on his word are in `INFO_FROM_MARC.md` (the last entry). The most significant: maths words B (a word book; the boxes go); Geometrica's world, made culture-first with a mystery; one story editor.
+- **Merged:** 129.3 and 135.1 + 135.2 (866e2cf, label "Sketch version 135"). A full run on 866e2cf is going (`scratchpad/full2`, four lanes).
+- **Jobs given:**
+  - Tamber builder: 135.3 (the locker's Tamber card; a fresh child's play of all Tamber), then Numerix's multiplying planet as writer and builder.
+  - Prompt-book thread: Geometrica's writer (two drafts, choose one, design files, slice 1).
+  - Help builder: finish server 0.4.5.
+  - Story builder: Voltara facts page, then 134.2 (maths words B on Tally and Voltara), then more jobs as story; it is also the story editor.
+  - Chronosia builder: 129.4 (the climber's candle and snail, B), then Chronosia's facts page.
+  - Stardust builder: finish 133 (chronosia_painted failing on 133 only).
+
 ### 3.0 PAUSED on 10 December, late (Marc: "Find a stopping place... My token usage is at 98.5% for the week")
 Start here when Marc resumes:
 1. **Fetch each builder's branch** (the §5 rows) and read its "where I stopped" note. Each was told to stop at a clean place and push; none was asked to reply. Merge what is finished:

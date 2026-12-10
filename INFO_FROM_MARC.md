@@ -2358,3 +2358,9 @@ These are Marc's words, tidied. They are not on the form above.
   - anything on his server (he runs those steps);
   - the battle rules;
   - the ship upgrade's numbers.
+
+
+## 10 December, night: pause again (Marc)
+
+- **Marc:** "We may need to pause things again. My wife is using Claude... I don't want to waste [the] entire five hour limit while she's using it. So we may need to find a natural stopping point for this project until I come back and say go..."
+- **Done:** every thread was told to commit, note where it stopped, push and stop. The full run was stopped. The restart steps are in the main handoff §3.000.
