@@ -83,6 +83,12 @@
   - **The worlds writer's next jobs** (decided by the main thread):
     1. A sameness check across the five new worlds, `design/SAMENESS_CHECK_2026-12-10.md`. Already seen: Orrindell (Tib took the panel) and Ossaline (Pirro owns up to the salt block) both have a child culprit who owns up.
     2. Then it builds **Ossaline slice 1 as 140** itself (`checks/ossaline_test.js`).
+  - **11 December, merged:**
+    - 134.1 and 134.2 (b44b1b6): the word book; Voltara's "Maths word" boxes are gone. Voltara's story faults were decided (INFO, 11 December), to be built as 134.3 by the story builder.
+    - The sameness check (4a7f9d3): renames Gisla Pundy, Hussa, Corvel Wey, Grit Stone, Hands Day; Ossaline is nobody's fault.
+    - 133 (d660969): Tally on a phone. The label stays "Sketch version 135".
+  - **Briefed:** the Stardust builder builds Hethra slice 1 as 139. The writer builds Ossaline as 140 from d660969. The Chronosia builder finds the chronosia_painted reopen timeout after 129.4.
+  - **Full run on 5d2ed64** (`scratchpad/full3`): flyin_test (a skip took 0.7 s under load; re-run alone) and login_wait_test (fixed: a typeof guard, fac1349; it passes alone).
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
