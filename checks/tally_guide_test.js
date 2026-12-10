@@ -102,7 +102,7 @@ const STAGES = [
           want(`${name}: [${label}] at ${here.room}, tapping the ${here.spot} starts the job or answers (no "comes soon", no dead end)`, (st.job || st.line !== before || st.btns) && !/comes soon/.test(st.line) && !/Tap a thing/.test(st.line), JSON.stringify(st).slice(0, 200));
           if (k === 4 && name === 'ipad' && OUT) await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_chart.png') });
           await p.evaluate(() => { try { tjClose(); } catch (e) {} try { closeToy(); } catch (e) {} }); await readAll(); } }
-      if (k === 0) { const ask = await p.evaluate(() => tjJ2Ask); want(`${name}: Mission Control's first words say where the shuttle's log is, in the story`, /log home\. It's on the big screen in the Hangar/.test(ask), ask);
+      if (k === 0) { const ask = await p.evaluate(() => [tjJ2Ask, tjJ2Ask2, tjJ2Ask3].join(' '));   // [134.4] in three parts want(`${name}: Mission Control's first words say where the shuttle's log is, in the story`, /log home\. It's on the big screen in the Hangar/.test(ask), ask);
         if (OUT) { await place('entry'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_entry_cue.png') }); } }
       if (k === 1 && OUT) { await place('hangar'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_logwaiting.png') }); }
       if (k === 3) { const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));

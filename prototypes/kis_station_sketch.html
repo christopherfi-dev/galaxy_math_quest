@@ -10021,14 +10021,14 @@ function tArrive(id, from) { const t = TS(); setTimeout(() => { try { tCues(); }
 /* ---- arrival: the cadet picker [Proposal], then the story's three screens (§2b), read aloud */
 function landTally(text) { tidy(); const t = TS(); S.mode = 'tally'; if (!t.told) { t.room = 'docking'; t.x = 1000; t.y = 760; } save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); tShow();
   if (!t.told) return tIntro();
-  if (!TJ().askedJ2) { TJ().askedJ2 = true; save(); return tSay((text || 'You dock at Tally Station again.') + ' ' + tjJ2Ask); }      /* [v114] a cadet who came aboard in 113 */
+  if (!TJ().askedJ2) { TJ().askedJ2 = true; save(); return tSay([(text || 'You dock at Tally Station again.') + ' ' + tjJ2Ask, tjJ2Ask2, tjJ2Ask3]); }      /* [v114] a cadet who came aboard in 113 */
   tSay(text || 'You dock at Tally Station again.'); }
 function goStardust() { S.ended = true; S.beat = 0; landTally('Teacher shortcut. You dock at Tally Station.'); $('place').scrollIntoView({ block: 'nearest' }); }
 function tIntro() { const t = TS(); t.told = 1; save();
   say('This is Tally Station. It listens to the stars. Four people live here.');
   say('Six days ago, its shuttle flew off to follow a strange signal. Then the shuttle went quiet. Two days ago, the station went quiet too.');
   say('Mission Control, on your radio: "We don\'t know who flew and who stayed. Nobody answers, Cadet. Go aboard. Find out what happened. Find the crew. The station\'s Handbook is on the welcome crate by the door: take it."');
-  TJ().askedJ2 = true; save(); tSay(tjJ2Ask + ' Tap the floor to walk. Tap anything to look at it.'); }
+  TJ().askedJ2 = true; save(); tSay([tjJ2Ask, tjJ2Ask2, tjJ2Ask3 + ' Tap the floor to walk. Tap anything to look at it.']); }
 /* [v114; Marc, 30 November: "every child picks once, on day one, before the KIS station"] The cadet picker fills the picture area, anywhere in the
    game: at the start (before the story), once for a saved game with no cadet, and from My ship ("Change my cadet"). The cadet is S.cadet. */
 const myCadet = () => S.cadet || (S.tally && S.tally.cadet) || 1;
@@ -11071,7 +11071,9 @@ function tjHandbookMenu() { const J = TJ(); tjOpen(tjPage(`<h3>The Station Handb
   THB.forEach((c, i) => tjOn('tjc' + (i + 1), () => tjHandbook(i + 1, null))); tjOn('tjx', () => tjClose('You close the Handbook.')); }
 
 /* ---- J2, the visitors' book (Docking Bay). Mission Control asks first. Handbook chapters 1 and 2 first. */
-const tjJ2Ask = 'Mission Control, on your radio: "First, the visitors\' book on its stand, there in the Docking Bay. We were only told the supply ship was \'delayed\'. Tally the visits each month. Then make a picture graph. What was the first month with no visits at all? And when you can: the shuttle sent its log home. It\'s on the big screen in the Hangar, through the big doors to the east of this bay."';
+const tjJ2Ask = 'Mission Control, on your radio: "First, the visitors\' book on its stand, there in the Docking Bay. We were only told the supply ship was \'delayed\'."',
+  tjJ2Ask2 = '"Tally the visits each month. Then make a picture graph. What was the first month with no visits at all?"',
+  tjJ2Ask3 = '"And when you can: the shuttle sent its log home. It\'s on the big screen in the Hangar, through the big doors to the east of this bay."';      /* [134.4] the same words, in three parts: each fits the words box */
 function tjJ2Start() { const J = TJ(); if (J.done.j2) return tSay('Done! ' + 'The visitors\' log. The first month with no visits: ' + TMONTHS[tjNums().stop] + '.' + ' ' + tOpenText());
   if (!J.j2) J.j2 = { page: 0, tally: [0, 0, 0, 0, 0, 0], stamps: [0, 0, 0, 0, 0, 0], step: 'tally', tries: 0 }; save(); tjJ2(); }
 function tjJ2() { const J = TJ(), s = J.j2, v = tjNums(), pg = s.page, rows = v.book.filter(e => e[0] === pg);
