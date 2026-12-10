@@ -2415,3 +2415,13 @@ These are Marc's words, tidied. They are not on the form above.
 - **Why:** the class plays on iPads, where every label is 12 px or more.
 - If Marc wants phones, a phone drawing of each chart (b) comes then.
 - Not built yet (133 is merged as d660969).
+
+### 10 December, night — version 139: Hethra slice 1 built (the Stardust builder)
+
+- **Built,** from the main thread's brief and the Databa writer's package: see `proposals/GMQ_Hethra_Build_139_v1_2026-12-10.md`.
+  - HE01–HE06 and D1, the storm watch, played through with help after a miss.
+  - Placeholder backdrops under the prompt book's names, so Marc's Gemini pictures drop in.
+- **[Proposal] the builder's choices,** in the build note:
+  - Hethra is reached from Galaxy Databa beside Tally Station, open from the start;
+  - the four jars stand on the four sides of the pole (sunrise right, sunset left, cold at the back, warm in front);
+  - the placeholder picture files are in `docs/rooms/img/` (pictures only; no page in `docs/` changed).

@@ -409,6 +409,10 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tallyview[data-mode="tally"] .rm-wrap[data-world="chrono"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="station"], #tallyview[data-mode="chrono"] #tjob { display: none !important; }
 /* [127] a third painted world, Tamber: each mode shows its own stage; a Tamber puzzle fills the picture (#tamjob) */
 #tallyview[data-mode="tally"] .rm-wrap[data-world="tamber"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="tamber"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="station"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="chrono"], #tallyview[data-mode="tamber"] #tjob, #tallyview:not([data-mode="tamber"]) #tamjob { display: none !important; }
+/* [139] a fourth painted world, Hethra: its own stage; a Hethra close-up fills the picture (#hejob) */
+#tallyview:not([data-mode="hethra"]) .rm-wrap[data-world="hethra"], #tallyview[data-mode="hethra"] .rm-wrap:not([data-world="hethra"]), #tallyview[data-mode="hethra"] #tjob, #tallyview[data-mode="hethra"] #tamjob, #tallyview:not([data-mode="hethra"]) #hejob { display: none !important; }
+#hejob { position: absolute; inset: 0; z-index: 16; background: #050a12; display: flex; align-items: center; justify-content: center; } #hejob[hidden] { display: none; }
+#hejob .tmj-in { position: relative; } #hejob .tmj-bg, #hejob .tmj-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; } #hejob .tmj-svg [data-k] { cursor: pointer; }
 #tamjob { position: absolute; inset: 0; z-index: 16; background: #050a12; display: flex; align-items: center; justify-content: center; }
 #tamjob[hidden] { display: none; }
 #tamjob .tmj-in { position: relative; }
@@ -533,7 +537,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 135</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 139</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -543,7 +547,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <section class="box" id="cards" data-m="cards" aria-label="Your cards"></section>
   <section class="box" id="wordbook" data-m="words" aria-label="Your word book"></section>
   <div id="teacherbox" data-m="teacher">
-  <p class="tbar"><span class="lab">Teacher</span><button class="word" type="button" id="t_volt">Go to Voltara</button><button class="word" type="button" id="t_stn">Go to the station</button><button class="word" type="button" id="t_space">Go to space</button><button class="word" type="button" id="t_chr">Go to Chronosia</button><button class="word" type="button" id="t_tam">Go to Tamber</button><button class="word" type="button" id="t_xyl">Go to Xylophora</button><button class="word" type="button" id="t_len">Go to Brindaro</button><button class="word" type="button" id="t_std">Go to Stardust</button><button class="word" type="button" id="t_tpow">Tally: power back</button><span class="note" id="t_now"></span></p>
+  <p class="tbar"><span class="lab">Teacher</span><button class="word" type="button" id="t_volt">Go to Voltara</button><button class="word" type="button" id="t_stn">Go to the station</button><button class="word" type="button" id="t_space">Go to space</button><button class="word" type="button" id="t_chr">Go to Chronosia</button><button class="word" type="button" id="t_tam">Go to Tamber</button><button class="word" type="button" id="t_heth">Go to Hethra</button><button class="word" type="button" id="t_xyl">Go to Xylophora</button><button class="word" type="button" id="t_len">Go to Brindaro</button><button class="word" type="button" id="t_std">Go to Stardust</button><button class="word" type="button" id="t_tpow">Tally: power back</button><span class="note" id="t_now"></span></p>
   <section class="box" id="stars" aria-label="Your star chart"></section>
   <details class="box">
     <summary>For the teacher: what this sketch shows</summary>
@@ -1271,9 +1275,10 @@ function hereWords() { if (!S || widget || S.mode === 'intro' || S.mode === 'arr
   if (S.mode === 'len') return lHere();
   if (S.mode === 'tally') return tHere();
   if (S.mode === 'tamber') return tmHere();      /* [127] */
+  if (S.mode === 'hethra') return heHere();      /* [139] */
   if (S.mode === 'star') return sHere();
   if (S.mode === 'world') return wThings(wKit(WORLD().at)).map(t => [t.words[t.words.length - 1].indexOf(' ') > 0 ? t.words[0] : t.words[0], t.label]);
-  return S.at === 'numerix' && !SP.to ? [['land', 'land on Voltara'], ['trade', 'trade beacon'], ['practice', 'belt practice']].concat(tradeOpen() && (has('blantern') || (S.lant || {}).glass) && !has('stone') && !has('lantern') ? [['trade glow stone', 'glow stones']] : []).concat(worldsOpen().length ? [['land small worlds', 'small worlds']] : []).concat(Object.keys(GAL).filter(g => g !== 'numerix').map(g => ['fly to ' + g, GAL[g].name])) : (S.at === 'metrica' && !SP.to ? [['land', 'land on Chronosia'], ['land xylophora', 'land on Xylophora'], ['land brindaro', 'land on Brindaro'], ['land tamber', 'land on Tamber']] : S.at === 'databa' && !SP.to ? [['dock', 'dock at Tally Station']] : S.at === 'station' && !SP.to ? [['dock', 'dock at the station']] : []).concat(Object.keys(GAL).filter(g => SP.to || g !== S.at).map(g => ['fly to ' + g, GAL[g].name])); }
+  return S.at === 'numerix' && !SP.to ? [['land', 'land on Voltara'], ['trade', 'trade beacon'], ['practice', 'belt practice']].concat(tradeOpen() && (has('blantern') || (S.lant || {}).glass) && !has('stone') && !has('lantern') ? [['trade glow stone', 'glow stones']] : []).concat(worldsOpen().length ? [['land small worlds', 'small worlds']] : []).concat(Object.keys(GAL).filter(g => g !== 'numerix').map(g => ['fly to ' + g, GAL[g].name])) : (S.at === 'metrica' && !SP.to ? [['land', 'land on Chronosia'], ['land xylophora', 'land on Xylophora'], ['land brindaro', 'land on Brindaro'], ['land tamber', 'land on Tamber']] : S.at === 'databa' && !SP.to ? [['dock', 'dock at Tally Station'], ['land hethra', 'land on Hethra']] : S.at === 'station' && !SP.to ? [['dock', 'dock at the station']] : []).concat(Object.keys(GAL).filter(g => SP.to || g !== S.at).map(g => ['fly to ' + g, GAL[g].name])); }
 /* ways to go, as words to tap [Source: Marc, 2026-11-19: "Can you also add West East north and south as buttons to tap?"] */
 function dirWords() { if (!S || widget) return []; return S.mode === 'station' ? ['north', 'south', 'east', 'west'] : S.mode === 'len' ? ['west', 'east'].filter(d => LSC[LEN().sc][d[0]]) : S.mode === 'planet' || S.mode === 'world' ? ['west', 'east'] : (S.mode === 'chrono' && C().at === 'map') || S.mode === 'xylo' || (S.mode === 'star' && SD().at === 'map') ? ['north', 'south', 'east', 'west'] : S.mode === 'tally' ? [['n', 'north'], ['s', 'south'], ['e', 'east'], ['w', 'west'], ['u', 'up'], ['d', 'down']].filter(d => (TBOARD[TS().room] || {})[d[0]]).map(d => d[1]) : S.mode === 'tamber' && !TAM.job ? ['left', 'right', 'back', 'down'].filter(d => (TMR[TM().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : []; }      /* [135.3] Tamber's ways out as Go words (found playing: none were shown) */
 function drawDirs() { const el = $('dirs'); let d = []; try { d = dirWords(); } catch (e) {} const sig = d.join(); if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.hidden = !d.length; el.innerHTML = '<span class="lab">Go</span>' + d.map(x => `<button class="word dir" type="button" data-d="${x}">${x}</button>`).join(''); el.querySelectorAll('button').forEach(b => b.onclick = () => act('go ' + b.dataset.d)); }
@@ -1402,9 +1407,9 @@ function drawBag() { { const sb = $('sbtns'); if (sb) sb.classList.toggle('keep'
     CHIPN = ''; $('cmd').value = v + ' '; mark(); if (v === 'go') say(S.mode === 'station' ? 'Go where? Type north, south, east or west. Or tap the floor.' : 'Go where? Tap a word below. Or tap the picture.'); });
   /* [Marc, 2026-11-21, agreed: Bag Options, choice C] The bag folds: things from this place first, then "+ N more" for the rest. A tap opens them. The row stays short however much a cadet carries. */
   { if (bagMode !== S.mode) { bagOpen = false; bagMode = S.mode; } const home = BAGHOME[S.mode] || [], mine = S.inv.filter(i => home.includes(i)), rest = S.inv.filter(i => !home.includes(i)), chip = i => `<button class="word item" type="button" data-i="${i}">${ITEMS[i]}</button>`;
-    const xl = (S.mode === 'xylo' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length) ? (bagOpen || S.tally.pocket.length <= 5 ? S.tally.pocket : S.tally.pocket.slice(0, 4)).map(k => `<button class="word item" type="button" data-tp="${k}">${k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k}</button>`).join('') : '') + (S.mode === 'tamber' && S.tam && S.tam.bag.length ? S.tam.bag.map(k => `<button class="word item" type="button" data-tm="${k}">${tmItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'tally' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && S.tally.pocket.length > 5 && !S.inv.length ? `<button class="word fold" type="button" data-fold="1">${bagOpen ? 'fewer' : '+ ' + (S.tally.pocket.length - 4) + ' more'}</button>` : '');      /* [v121] the Bag goes between worlds, and folds when it is full */      /* [v113] what the cadet carries on Tally Station */
+    const xl = (S.mode === 'xylo' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length) ? (bagOpen || S.tally.pocket.length <= 5 ? S.tally.pocket : S.tally.pocket.slice(0, 4)).map(k => `<button class="word item" type="button" data-tp="${k}">${k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k}</button>`).join('') : '') + (S.mode === 'tamber' && S.tam && S.tam.bag.length ? S.tam.bag.map(k => `<button class="word item" type="button" data-tm="${k}">${tmItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'hethra' && S.he && S.he.bag.length ? S.he.bag.map(k => `<button class="word item" type="button" data-he="${k}">${(HEITEM[k] || k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'tally' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && S.tally.pocket.length > 5 && !S.inv.length ? `<button class="word fold" type="button" data-fold="1">${bagOpen ? 'fewer' : '+ ' + (S.tally.pocket.length - 4) + ' more'}</button>` : '');      /* [v121] the Bag goes between worlds, and folds when it is full */      /* [v113] what the cadet carries on Tally Station */
     $('bag').innerHTML = '<span class="lab">Bag</span>' + (S.inv.length || xl ? mine.map(chip).join('') + xl + (rest.length ? (bagOpen ? rest.map(chip).join('') + '<button class="word fold" type="button" data-fold="1">fewer</button>' : `<button class="word fold" type="button" data-fold="1">+ ${rest.length} more</button>`) : '') : '<span class="note">Empty. Find things and take them.</span>'); }
-  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.tm ? (!widget || widget.kind === 'tamber' ? tmBagItem(b.dataset.tm) : say(`You carry ${tmItemName(b.dataset.tm)}.`)) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : S.mode === 'tally' ? tBagItem(b.dataset.tp) : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
+  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.tm ? (!widget || widget.kind === 'tamber' ? tmBagItem(b.dataset.tm) : say(`You carry ${tmItemName(b.dataset.tm)}.`)) : b.dataset.he ? (!widget || widget.kind === 'hethra' ? heBagItem(b.dataset.he) : say(`You carry ${HEITEM[b.dataset.he] || b.dataset.he}.`)) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : S.mode === 'tally' ? tBagItem(b.dataset.tp) : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
   mark();
 }
 function mark() { const v = $('cmd').value.trim().split(' ')[0].toLowerCase(); $('verbs').querySelectorAll('.word').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
@@ -1641,8 +1646,9 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
   if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
-  if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust|tamber)$/.test(text)) return readNudge();
+  if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust|tamber|hethra)$/.test(text)) return readNudge();
   if (text === 'teacher tamber') { $('cmd').value = ''; return goTamber(); }      /* [127] */
+  if (text === 'teacher hethra') { $('cmd').value = ''; return goHethra(); }      /* [139] */
   if (/^teacher (voltara|station|space|chronosia|xylophora|stardust|lengthar|brindaro)$/.test(text)) { $('cmd').value = ''; return text.endsWith('lengthar') || text.endsWith('brindaro') ? goLengthar() : text.endsWith('voltara') ? goVoltara() : text.endsWith('space') ? goSpace() : text.endsWith('chronosia') ? goChronosia() : text.endsWith('xylophora') ? goXylophora() : text.endsWith('stardust') ? goStardust() : goStation(); }
   $('cmd').value = ''; mark();
   sBtnsHide();      /* [v125] the KIS station's buttons go when the child does anything else */
@@ -1659,6 +1665,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (S.mode === 'len') return lAct(text, out);
   if (S.mode === 'tally') return tAct(text, out);
   if (S.mode === 'tamber') return tmAct(text, out);      /* [127] */
+  if (S.mode === 'hethra') return heAct(text, out);      /* [139] */
   if (S.mode === 'star') return sAct(text, out);
   if (widget && widget.kind === 'drones' && /^\D*\d+\D*$/.test(text)) { const i = widget.d.findIndex(d => d.n === +text.match(/\d+/)[0] && !d.hit); out(null); return i < 0 ? say('No drone shows that number.') : droneTap(i); }
   if (widget) return out('Finish this first. Or tap Leave.');
@@ -2319,6 +2326,7 @@ function netName(nm, tell) { netCall({ action: 'name', ship: nm }).then(r => { i
 function worldSlice() { const bag = S.inv.map(i => ITEMS[i] || i).join(', ') || 'nothing';
   if (S.mode === 'planet') { const sc = V().sc; return `PLACE: ${VSC[sc].name}, on Planet Voltara. FACTS: ${VSEE[sc] || ''} THINGS HERE: ${vThings().filter(t => t.x != null).map(t => t.label).join(', ')}. CADET CARRIES: ${bag}.`; }
   if (S.mode === 'chrono') { const c = C(); return c.at === 'map' ? `PLACE: Planet Chronosia, seen from above. FACTS: The sky is in stripes of colour. ${c.done.clocks && c.done.quakes ? 'The day turns again.' : 'Time Quakes stopped the clocks, and the day is stuck.'} A river cuts the land in two. PLACES FOUND: ${Object.keys(CPL).filter(k => cFound(k)).map(k => CPL[k].name).join(', ')}. THINGS SEEN: ${fList('chrono').filter(f => fVis('chrono', f)).map(f => f.name + (fDone('chrono', f) ? ' (done)' : '')).join(', ') || 'none'}. CADET CARRIES: ${bag}.` : `PLACE: ${CSC[c.at].name}, on Planet Chronosia. FACTS: ${cSeeOf(c.at)} THINGS HERE: ${cThings(c.at).map(t => t.label).join(', ')}. CADET CARRIES: ${bag}.`; }
+  if (S.mode === 'hethra') return `PLACE: ${hePlaceName()}, on Hethra, a world of red rock in Galaxy Databa. FACTS: A gritty afternoon wind, the Scour, blows every day. The Ammick live in rock fins and keep a herd of gumbals. They will not guess which valley is safe: they watch the storms. Never tell a count or an answer. THINGS NEAR: ${heHere().map(h => h[1]).join(', ')}.`;      /* [139] */
   if (S.mode === 'tally') return `PLACE: ${tPlaceName()}, on Tally Station, in Galaxy Databa. FACTS: The station listens to the stars. Four people live here. Six days ago three of the crew flew off in the shuttle after a strange signal; the shuttle went quiet. Two days ago the main power failed and two doors sealed themselves. The Supply Chief, Nok, is shut in the Observatory. The cadet does not know this yet unless they found it. Never tell a secret or an answer. THINGS NEAR: ${tHere().map(h => h[1]).join(', ')}.`;
   if (S.mode === 'star') return `PLACE: ${sPlaceName()}, on the mission ship of Operation Stardust, in Galaxy Databa, seen from above. FACTS: The ship leaves at dawn on a year-long trip, to follow a strange signal. It has a crew of four. Mission Control is on a screen in the Control Room. The Supply Chief is in Food Storage. THINGS NEAR: ${sHere().filter(h => h[0] !== 'fly').map(h => h[1]).join(', ') || 'a corridor with six doors'}.`;
   if (S.mode === 'xylo') return `PLACE: ${xPlaceName()}, on Planet Xylophora, seen from above. FACTS: The ground is a patchwork of squares. A giant sleeps in the north. A crew from Earth has a camp here. THINGS NEAR: ${xHere().filter(h => h[0] !== 'fly').map(h => h[1]).join(', ') || 'grass'}. CADET CARRIES: ${XY().bag ? XY().bag + ' square leaves' : 'nothing'}.`;
@@ -3630,7 +3638,7 @@ function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 const ol = w => { cx.strokeStyle = INK; cx.lineWidth = w || 2; cx.stroke(); };
 const circ = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, 7); };
-function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
+function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'hethra' ? hePlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'hethra' ? 'like: look under bench' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
 function tState(c) { if (c.t === 'void') return 0; if (!S.poster && c.rooms.length && c.rooms.every(r => ROOMS[r].secret) && c !== G[14][15]) return 0;   /* the dark passage is not drawn at all, so its shape gives nothing away */ if (!c.rooms.some(r => S.seen.includes(r))) return c.rooms.some(r => !ROOMS[r].secret) ? 1 : 0; return c.rooms.includes(S.room) ? 3 : 2; }
 
 function drawFloor(x, y) {
@@ -3880,7 +3888,7 @@ function frame(now) { try { frame1(now); } catch (e) { drawOops(e); requestAnima
 function frame1(now) {
   const dt = Math.min(.05, (now - (frame.last || now)) / 1000); frame.last = now; tNow += dt; zap = Math.max(0, zap - dt); setPlace();
   if (cv.clientWidth !== vw || cv.clientHeight !== vh) size();
-  { const tv = $('tallyview'); if (tv && S.mode !== 'tally' && S.mode !== 'tamber' && !(cpOn() && !CPAINT.big) && !tv.hidden) tv.hidden = true; }      /* [126] and painted Chronosia's screens while the cadet is there */      /* [v113] the painted station shows only while the cadet is on it */
+  { const tv = $('tallyview'); if (tv && S.mode !== 'tally' && S.mode !== 'tamber' && S.mode !== 'hethra' && !(cpOn() && !CPAINT.big) && !tv.hidden) tv.hidden = true; }      /* [126] and painted Chronosia's screens while the cadet is there */      /* [v113] the painted station shows only while the cadet is on it */
   if (widget && widget.kind === 'cardbattle') return requestAnimationFrame(frame);      /* [v105] the practice battle covers the whole screen: nothing is drawn under it */
   if (S.mode === 'intro' || S.mode === 'arrive') { drawIntro(dt); return requestAnimationFrame(frame); }
   if (S.mode === 'space') { drawSpace(dt); return requestAnimationFrame(frame); }
@@ -3891,6 +3899,7 @@ function frame1(now) {
   if (S.mode === 'len') { try { drawLen(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (S.mode === 'tally') { try { drawTally(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (S.mode === 'tamber') { try { tmDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }      /* [127] */
+  if (S.mode === 'hethra') { try { heDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }      /* [139] */
   if (S.mode === 'star') { try { drawStar(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (olPicOn()) { try { olPic(); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (P.route.length) { const [tx, ty] = P.route[0], dx = tx - P.x, dy = ty - P.y, d = Math.hypot(dx, dy), stepLen = 4.6 * dt; P.step += dt; P.idle = 0;
@@ -4969,6 +4978,8 @@ function actSpace(text, out) {
   if (/\b(hazard|hazards|practice|practise|sums|asteroid|asteroids|belt|worm|worms|wormhole)\b/.test(text) && !/\b(battle|battles|fight)\b/.test(text)) { if (widget || SP.to) return out('Finish this first.');      /* [v107] a practice run of the belt: the child's own level, or an old one ("practice 3") */
     const top = BELT().lvl, want = +(text.match(/\b\d{1,2}\b/) || [0])[0]; out('You steer into the asteroid belt, for practice.'); return startHaz(want && want <= top ? want : top, null); }
   const tk = text.split(/\s+/), id = Object.keys(GAL).find(g => tk.some(t => t.length > 2 && GAL[g].name.toLowerCase().split(' ').some(w => w !== 'galaxy' && w.startsWith(t))));
+  if (S.at === 'databa' && !SP.to && tk.includes('hethra')) return landHethra();      /* [139] Hethra, Databa's second world [Proposal: the smallest way, beside Tally Station] */
+  if (tk.includes('hethra')) return out('Hethra is a world in Galaxy Databa. Fly there first.');      /* DRAFT */
   if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally'].some(t => tk.includes(t))) return landTally();      /* [v113] Tally Station, never the old ship */
   if (S.at === 'station' && !SP.to && ['dock', 'land', 'enter', 'inside', 'home'].some(t => tk.includes(t))) return dockStation(out);      /* [v98] the station's dock */
   if (tk.includes('stardust') || tk.includes('dock')) return out(tk.includes('station') ? 'Fly to the KIS Station first. Then dock.' : 'Tally Station is in Galaxy Databa. Fly there first. To go into the KIS Station, fly there and dock.');
@@ -15508,6 +15519,409 @@ function tmPanesHelp() { const p = TM(), X = 600, Y = 380, c = 200; let step = 0
       else if (step === 4 && k === 'sq2') say('The square will not go in. Try the other pane.'); } };      /* DRAFT */
   tmJobShow('tu6', svg()); placed = [[0, 0, 2, 2]]; step = 1; tmJobSvg(svg()); say('A smaller frame first, in the niche: four squares long, two tall. I lay one square pane on the left. Together: tap the other square pane.'); tmJobDesk([]); }      /* DRAFT */
 /* TAMBER: end */
+/* HETHRA: start
+   =====================================================================
+   [139] HETHRA, slice 1: the landing to the full pebble board (HE01 to HE06, and D1, the storm watch).
+   [Source: the Databa writer's package, design/databa_world2/ (START_HERE.md, SLICE_1.md, HETHRA_Facts_To_Keep.md, MAP_AND_CONTENT.md,
+   PUZZLES_AND_SCOPE_SEQUENCE.md D1); the main thread's brief, 10 December. Everything is [Proposal]; lines marked DRAFT are for the story editor.]
+   A fourth copy of the rooms piece (GMQRoomsMake, world 'hethra'), as Tamber. The backdrops are placeholders (docs/rooms/img/he_*), drawn from
+   design/databa_world2/data/hethra_placeholder_layout.json, under the prompt book's own names, so Marc's pictures drop in; every box is then
+   measured again on them. The game draws the people, the herd, the jar signs, the year lines, the streamer, the storm and every pebble.
+   The numbers: the same rule as checks/hethra_numbers_check.py (D1), from the cadet's own seed. Help comes after a miss (Marc, 8 December).
+   ===================================================================== */
+const HEDATA = { api: null, said: 0, sig: '', job: null };
+const HESIDES = ['sunrise', 'sunset', 'cold', 'warm'], HEOPP = [1, 0, 3, 2], HEFROM = ['right', 'left', 'back', 'front'];      /* [Proposal] in the square: sunrise on the right, sunset on the left, the cold side at the back, the warm side in front */
+function heRng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/* D1, as checks/hethra_numbers_check.py: four storm counts, even, all different, 2 to 16, the largest 10 or more; three live storms; every jar
+   holds at least one pebble before the live storms */
+function heD1(seed) { const r = heRng(seed * 7919 + 17), pick = n => Math.floor(r() * n);
+  for (let k = 0; k < 5000; k++) { const pool = [2, 4, 6, 8, 10, 12, 14, 16], c = []; while (c.length < 4) { const i = pick(pool.length); c.push(pool.splice(i, 1)[0]); }
+    if (Math.max(...c) < 10) continue; const live = [pick(4), pick(4), pick(4)], before = c.map((x, i) => x - live.filter(s => s === i).length);
+    if (Math.min(...before) < 1) continue; return { counts: c, live, before }; }
+  return { counts: [6, 14, 4, 10], live: [1, 0, 3], before: [5, 13, 4, 9] }; }
+function HE() { if (!S.he) S.he = { v: 1, room: 'he01', x: null, y: null, face: 'front', bag: [], f: {}, seed: 1 + Math.floor(Math.random() * 99990),
+    st: { n: 0, on: false, miss: 0 }, cl: { i: 0, got: [null, null, null, null], miss: 0, marks: {} }, bd: { rows: [0, 0, 0, 0], miss: 0, help: 0, done: false },
+    q: { one: false, oneMiss: 0, two: false, twoMiss: 0, help: 0 } };
+  const p = S.he; p.lit = false; p.darkOpt = 'painted'; return p; }
+const heOn = () => !!(S && S.mode === 'hethra');
+const heHas = k => !!(S && S.he && S.he.bag.indexOf(k) >= 0);
+const heNums = () => heD1(HE().seed);
+const heJarNow = i => { const p = HE(), d = heNums(); return p.f.emptied ? 0 : d.before[i] + d.live.slice(0, p.st.n).filter(s => s === i).length; };
+const HEITEM = { pouch: 'the pebble pouch', hood: 'a grit-hood', chalk: 'the marking chalk', stick: 'the grass stick', pebble: 'a lost pebble' };
+const HEHOME = { pouch: 'he04', hood: 'he02', chalk: 'he04', stick: 'he04', pebble: 'he06' };      /* put back, a thing goes home */
+const heName = s => ({ sunrise: 'the sunrise side', sunset: 'the sunset side', cold: 'the cold side', warm: 'the warm side' })[s];
+
+/* ---------- the six screens (2000 x 1125; the same boxes as the placeholders) ---------- */
+const HE_OUT = { yBack: 600, hBack: 150, yFront: 990, hFront: 300 }, HE_IN = { yBack: 680, hBack: 190, yFront: 990, hFront: 300 };
+const HER = {
+  he01: { name: 'Landing shelf', out: 1, floor: [[0,700],[2000,700],[2000,990],[0,990]], blocks: [[[190,770],[420,770],[420,860],[190,860]], [[1300,780],[1800,780],[1800,900],[1300,900]]],
+    start: [900, 860, 'front'], ways: [['toHE02', [700,930,1300,1000], 'bottom', 'he02']],
+    things: { streamer_far: [890,540,990,610], drift: [180,700,420,860], ship: [1250,560,1820,900], fins_far: [0,520,2000,700] } },
+  he02: { name: 'Hollowside lane', out: 1, floor: [[0,830],[380,820],[380,620],[1620,620],[1620,820],[2000,830],[2000,990],[0,990]], blocks: [[[850,760],[1150,760],[1150,820],[850,820]]],
+    start: [1000, 880, 'front'], ways: [['toHE01', [800,480,1200,600], 'back', 'he01'], ['toHE04', [110,520,300,780], 'left', 'he04'], ['toHE05', [1700,520,1890,780], 'right', 'he05'], ['toHE03', [700,930,1300,1000], 'bottom', 'he03']],
+    things: { hood: [430,560,510,660], teffin: [310,560,430,830], doors_shut: [600,400,740,540], doors_shut$2: [1260,400,1400,540], bench: [850,720,1150,820], fins: [0,180,380,820], fins$2: [1620,180,2000,820] } },
+  he03: { name: 'The Grit Stone square', out: 1, floor: [[0,640],[2000,640],[2000,990],[0,990]], blocks: [[[180,640],[580,640],[580,760],[180,760]], [[1260,700],[1500,700],[1500,790],[1260,790]], [[640,660],[1000,660],[1000,900],[640,900]]],
+    start: [1100, 900, 'front'], ways: [['toHE02', [1000,330,1200,430], 'back', 'he02'], ['toHE06', [0,660,90,950], 'left', 'he06'], ['toHE07', [700,930,1300,1000], 'bottom', null]],
+    things: { jar_sunset: [640,700,740,800], jar_sunrise: [900,700,1000,800], jar_cold: [770,630,860,705], jar_warm: [770,810,870,905], year_lines: [1300,420,1460,760], teffin: [1040,380,1170,640], hussa: [1540,520,1660,820],
+      family: [1700,560,1990,830], streamer: [760,150,980,330], pole: [800,330,840,630], board: [210,590,550,740], shelter: [180,500,580,590], stone: [1260,300,1500,780] } },
+  he04: { name: "Teffin's home", out: 0, floor: [[0,700],[2000,660],[2000,990],[0,990]], blocks: [[[420,760],[760,760],[760,820],[420,820]], [[1400,700],[1600,700],[1600,770],[1400,770]]],
+    start: [1700, 860, 'left'], ways: [['toHE02', [1910,560,2000,900], 'right', 'he02']],
+    things: { pouch: [590,420,690,530], chalk: [1290,640,1380,735], stick: [900,370,1200,425], cup: [520,690,630,745], teffin: [1000,480,1140,820], shelf: [860,425,1240,455], table: [420,745,760,820], fire: [1400,640,1600,760], blankets: [80,200,400,600], blankets$2: [1640,200,1960,560] } },
+  he05: { name: "Grandmother Hussa's home", out: 0, floor: [[0,700],[2000,680],[2000,990],[0,990]], blocks: [[[1500,700],[1700,700],[1700,770],[1500,770]]],
+    start: [300, 860, 'right'], ways: [['toHE02', [0,560,90,900], 'left', 'he02']],
+    things: { bowl: [900,710,1020,790], old_hood: [1150,690,1300,760], hussa: [1330,460,1480,820], loom: [300,300,700,760], fire: [1500,620,1700,760] } },
+  he06: { name: 'The gumbal fold', out: 1, floor: [[0,600],[2000,600],[2000,990],[0,990]], blocks: [[[1300,740],[1600,740],[1600,800],[1300,800]]],
+    start: [1600, 880, 'left'], ways: [['toHE03', [1880,560,2000,900], 'right', 'he03']],
+    things: { nub: [1180,760,1340,910], fur: [1650,760,1850,860], trough: [1300,700,1600,800], gumbals: [200,560,700,760], gumbals$2: [800,580,1150,740], wall: [0,420,2000,560] } } };
+const HEDIR = { left: [-1, 0], right: [1, 0], back: [0, -1], bottom: [0, 1], down: [0, 1] };
+function heBuildRooms() { const out = {};
+  Object.keys(HER).forEach(id => { const T = HER[id], R = { world: 'hethra', name: T.name, dark: 'he_' + id, lit: null, big: 2360, depth: T.out ? HE_OUT : HE_IN, dimFilter: 'none', litFilter: 'none', inside: !T.out,
+      floor: T.floor, blocks: T.blocks || [], start: { x: T.start[0], y: T.start[1], face: T.start[2] }, spots: [], props: [] }; if (T.out) R.dust = 'rgba(214,120,70,.7)'; out[id] = R; });
+  Object.keys(HER).forEach(id => { const T = HER[id], R = out[id];
+    T.ways.forEach(w => { const st = tmStandFor(R, w[1]); if (!w[3]) { R.spots.push({ id: w[0], box: w[1], stand: st, face: 'front', exit: { to: id, dx: 0, dy: 1, enter: st, walkIn: st } }); return; }
+      const B = HER[w[3]], back = B.ways.find(v => v[3] === id), RB = out[w[3]], d = HEDIR[w[2]], en = back ? tmStandFor(RB, back[1]) : [RB.start.x, RB.start.y];
+      R.spots.push({ id: w[0], box: w[1], stand: st, face: w[2] === 'left' ? 'left' : w[2] === 'right' ? 'right' : w[2] === 'bottom' ? 'front' : 'back', exit: { to: w[3], dx: d[0], dy: d[1], enter: en, walkIn: en } }); });
+    Object.keys(T.things).forEach(k => { const b = T.things[k], st = tmStandFor(R, b), base = k.replace(/\$\d+$/, ''), w = HEWHEN[id + '.' + base] || HEWHEN[base];
+      R.spots.push(Object.assign({ id: k, box: b, stand: st, face: Math.abs(st[0] - (b[0] + b[2]) / 2) < 200 ? 'back' : st[0] < (b[0] + b[2]) / 2 ? 'right' : 'left' }, w ? { when: w } : {})); });
+    R.spots.sort((a, b) => (a.exit ? 1 : 0) - (b.exit ? 1 : 0) || (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]) - (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]));      /* small things first, the ways last */
+  });
+  return out; }
+/* where the people are, and things that can be taken away */
+const heTeffinAt = () => { const p = HE(); return !p.f.met ? (p.f.inHE04 ? 'he04' : 'he02') : 'he03'; };
+const heHussaAt = () => HE().st.n >= 3 ? 'he03' : 'he05';
+const HEWHEN = { 'he02.teffin': p => heTeffinAt() === 'he02' && (p.f.he02n || 0) >= 2, 'he03.teffin': () => heTeffinAt() === 'he03', 'he04.teffin': () => heTeffinAt() === 'he04',
+  'he03.hussa': () => heHussaAt() === 'he03', 'he05.hussa': () => heHussaAt() === 'he05', family: p => p.st.n >= 3,
+  hood: p => !p.bag.includes('hood') && !p.f.usedHood, pouch: p => !p.bag.includes('pouch') && !p.f.met, chalk: p => !p.bag.includes('chalk'), stick: p => !p.bag.includes('stick'), nub: p => !p.f.nub };
+
+/* ---------- every thing seen or named: look at, under, behind, in (DRAFT lines from SLICE_1.md; the rest the builder's, DRAFT) ---------- */
+const HEV = {
+  'he01.ship': ['ship|spaceship|rocket', 'Your ship, on red stone. Grit is already heaping against one leg.', 'Its legs stand in grit.', 'A drift of red grit, piled on the sheltered side.', 'Your seat, and the controls. You can fly away from here.'],
+  'he01.drift': ['grit|drift|drifts|rock|rocks|sand', 'Red grit, heaped on one side of every rock.', 'More grit, and the rock is smooth beneath.', 'The bare side. No grit at all.', 'Fine red grit, all the way down.'],
+  'he01.streamer_far': ['streamer|flag', 'A long strip of dyed grass, snapping in the wind.', 'Too far away.', 'Too far away.', 'Too far away.'],
+  'he01.fins_far': ['fins|rock fins|roofs|village|houses|doors', 'Tall red rock fins below, with round doors on one side of each.', 'Too far away.', 'Too far away.', 'Too far away.'],
+  'he02.doors_shut': ['door|doors|round door|round doors', 'Flat stone discs in grooves. Every door is on the same side of its rock.', 'A groove worn smooth in the stone.', 'Rock.', 'Rolled shut. The family is inside, out of the grit.'],
+  'he02.bench': ['bench|seat', 'A stone bench, worn smooth.', 'A stone tied to each leg with cord, so the Scour can\'t take it.', 'Grit, heaped on one side.', 'It is a bench: there is no inside.'],
+  'he02.hood': ['hood|grit-hood|grit hood|peg', 'A hood of woven reed, child-sized, on a peg.', 'Grit has gathered under the peg.', 'Rock wall.', 'Reed, woven close. It would keep grit out of your eyes.'],
+  'he02.fins': ['fin|fins|rock|wall', 'Tall red rock, with homes dug into the sheltered side.', 'Bedrock.', 'Grit, heaped high on the windward side.', 'Homes, behind the round doors.'],
+  'he03.stone': ['grit stone|stone|tall stone', 'Taller than an Ammick. Lines carved up one face, one above another.', 'Bedrock.', 'Plain stone, scoured smooth.', 'It is solid stone.'],
+  'he03.year_lines': ['lines|year lines|marks|carvings', 'Lines carved across the stone, some low, one nearly as high as your knee.', 'The lowest line is almost worn away.', 'Plain stone, scoured smooth.', 'Each line is cut deep, so the grit cannot wear it off.'],
+  'he03.pole': ['pole|streamer pole|post', 'A tall pole, set deep in the stone of the square.', 'Bedrock, and four jars at its foot.', 'The square, and the Grit Stone.', 'It is a solid pole.'],
+  'he03.streamer': ['streamer|flag', 'A long strip of dyed grass at the top of the pole.', 'The pole, and the jars at its foot.', 'Sky.', 'Grass, woven thin, dyed red and yellow.'],
+  'he03.board': ['board|pebble board|slab|holes', 'A slab with four rows of eight holes, a sign at the start of each row.', 'A bowl of board pebbles, smooth and dark.', 'The shelter\'s back legs.', 'Each hole is just the size of a pebble.'],
+  'he03.shelter': ['shelter|roof', 'A low stone roof on four short legs.', 'The pebble board, out of the grit.', 'Grit, heaped against the back legs.', 'The board, kept dry and clean.'],
+  'he03.family': ['family|families|ammick|people', 'The families, come out to watch. They greet you with a hand flat on the ground.', 'Long gripping toes, curled on the stone.', 'Their homes, in the rock fins.', 'Their hoods are pulled up against the grit.'],
+  'he04.cup': ['cup|wide cup|mug', 'A wide, low cup on the table.', 'A stone, tied beneath it with cord.', 'The table\'s edge.', 'A little sweet gumbal milk.'],
+  'he04.table': ['table|low table', 'A low table. Its legs are tied to stones.', 'Stones, tied to each leg.', 'The wall.', 'It is a table: there is no inside.'],
+  'he04.shelf': ['shelf', 'A stone shelf cut into the wall.', 'The floor, sloping to the door.', 'Rock wall.', 'Dust, and a little grit.'],
+  'he04.stick': ['stick|grass stick', 'A straight stick, marked with notches, and smaller marks between them.', 'The shelf.', 'Rock wall.', 'It is solid wood.'],
+  'he04.chalk': ['chalk|marking chalk|jar', 'A jar of white marking chalk, by the cooking fire.', 'The floor.', 'The fire\'s warm stones.', 'Sticks of soft white chalk.'],
+  'he04.pouch': ['pouch|pebble pouch|hook|pebbles', 'A leather pouch on a hook, heavy with pebbles.', 'The floor.', 'Rock wall.', 'Smooth round pebbles, a handful.'],
+  'he04.fire': ['fire|cooking fire', 'A small cooking fire, glowing low.', 'Warm stones.', 'Rock wall, black with old smoke.', 'Embers.'],
+  'he04.blankets': ['blanket|blankets|orange blankets', 'Orange blankets on the walls, woven from gumbal fur.', 'The floor.', 'The rock wall.', 'Soft, thick fur.'],
+  'he05.loom': ['loom|blanket|thread', 'A loom with half a blanket on it, blue and red.', 'Spare thread, in skeins.', 'The wall.', 'Blue thread, and red.'],
+  'he05.bowl': ['bowl', 'A wooden bowl.', 'A stone, tied beneath it with cord.', 'The floor.', 'Empty.'],
+  'he05.old_hood': ['hood|old hood|grit-hood', 'A very old grit-hood, folded. Patched many times.', 'The floor.', 'The wall.', 'Reed, worn thin in places.'],
+  'he05.fire': ['fire', 'A small fire, glowing low.', 'Warm stones.', 'Rock wall, black with old smoke.', 'Embers.'],
+  'he06.gumbals': ['gumbal|gumbals|herd', 'Big, slow, orange and curly. One snores.', 'Four legs each, folded under them.', 'The fold\'s wall.', 'Their fur is thick enough to hide your hand.'],
+  'he06.trough': ['trough|water', 'A stone trough.', 'Stone.', 'The wall.', 'Water, with grit at the bottom.'],
+  'he06.fur': ['fur|shorn fur|pile', 'A pile of shorn fur, orange and curly.', 'Fur, fur... and a pebble, lost in it.', 'The fold\'s wall.', 'Soft, warm fur.'],
+  'he06.wall': ['wall|fold|gate', 'A low stone wall around the fold, with a gate.', 'Stone.', 'The red rock fin.', 'The fold: the herd, the trough, the fur.'],
+  'he03.teffin': ['teffin|ammick|him|herd-keeper', 'Teffin Garl, the herd-keeper. Long folding ears, long gripping toes, his hood pushed back.', 'His long toes grip the stone.', 'The square.', 'He looks hopeful.'],
+  'he05.hussa': ['hussa|grandmother|her', 'Grandmother Hussa, the oldest. She sits close to the fire.', 'A folded rug.', 'The wall.', 'She looks into the fire.'],
+  'he03.hussa': ['hussa|grandmother|her', 'Grandmother Hussa, by the Grit Stone, watching.', 'Her long toes grip the stone.', 'The Grit Stone.', 'She is watching the board.'],
+  'he03.jar_sunrise': ['sunrise jar|jar', 'A clay jar with a rising sun painted on it.', 'Stone.', 'The pole.', 'Pebbles, loose.'],
+  'he03.jar_sunset': ['sunset jar|jar', 'A clay jar with a setting sun painted on it.', 'Stone.', 'The pole.', 'Pebbles, loose.'],
+  'he03.jar_cold': ['cold jar|jar', 'A clay jar with a frost sign painted on it.', 'Stone.', 'The pole.', 'Pebbles, loose.'],
+  'he03.jar_warm': ['warm jar|jar', 'A clay jar with a flame painted on it.', 'Stone.', 'The pole.', 'Pebbles, loose.'],
+  'he06.nub': ['nub|calf', 'A gumbal calf, small and very curly. It watches you.', 'Four small feet.', 'The herd.', 'Soft fur.'] };
+const heV = (room, k) => HEV[room + '.' + k] || HEV[Object.keys(HEV).find(x => x.endsWith('.' + k))] || null;
+function heWordsFind(words) { const p = HE(), w = words.join(' '); let best = null, bs = 0;
+  Object.keys(HEV).filter(k => k.startsWith(p.room + '.')).forEach(k => { const base = k.split('.')[1], R = HER[p.room], has = Object.keys(R.things).some(t => t.replace(/\$\d+$/, '') === base); if (!has) return;
+    const sp = (HEDATA.api ? HEDATA.api.ROOMS[p.room].spots : []).find(s => s.id.replace(/\$\d+$/, '') === base); if (sp && sp.when && !sp.when(p)) return;
+    HEV[k][0].split('|').forEach(n => { if ((' ' + w + ' ').indexOf(' ' + n + ' ') >= 0 && n.length > bs) { best = base; bs = n.length; } }); });
+  return best; }
+
+/* ---------- the words ---------- */
+const HEW = {
+  land: 'You land on Hethra, a world of red rock in Galaxy Databa. Grit hisses across the stone. Far below, a streamer snaps above the rooftops.',      /* DRAFT */
+  arrive: { he01: 'The landing shelf. Grit hisses across the red stone.', he02: 'Hollowside lane. Round doors roll shut as the wind rises.', he03: 'The Grit Stone square. A tall pole, four jars, and a stone with lines carved up its face.',
+    he04: 'Teffin\'s home. The floor slopes down to the door. Orange blankets hang on the walls.', he05: 'Grandmother Hussa\'s home. Smaller, older. A loom stands by the wall.', he06: 'The gumbal fold. Big orange animals snore in the shelter of the wall.' },      /* DRAFT */
+  teffinOut: 'A round door rolls open. An Ammick with long folding ears steps out, hood up against the grit.',      /* DRAFT */
+  meet: ['Teffin: "You walk well in the Scour. Most visitors fall over."',
+    'Teffin: "The herd must go to one valley for the Scour Moons. Lowfold or Thornmouth. Once the storms come, no moving them."',
+    'Teffin: "Hussa says Lowfold. I say Lowfold is filling with grit. The families say: we will not guess. We watch."'],
+  pouch: 'Teffin: "Will you help us watch? Here. Pebbles." He gives you the pebble pouch. "Meet me at the Grit Stone square."',      /* DRAFT: the last sentence */
+  pouchHad: 'Teffin: "Will you help us watch? You found my pouch already. Good. Meet me at the Grit Stone square."',      /* DRAFT */
+  hussa: 'Hussa: "Lowfold. Always Lowfold. The storms come mostly from the cold side. They always have."',
+  hussaQuiet: 'Hussa looks into the fire and says nothing.',      /* DRAFT */
+  showHow: 'Teffin: "The streamer flies away from the storm, the way your hood flaps behind you when you walk into the wind. The pebble goes in the jar the grit comes from."',
+  noPouch: 'Teffin: "You\'ll need pebbles. My pouch hangs on its hook, at home."',      /* DRAFT */
+  storm: 'The Scour comes! Red grit streams across the square. The families roll their doors shut. Which jar gets the pebble?',      /* DRAFT */
+  right: 'Teffin: "Good. That one\'s counted."',
+  missOpp: 'That\'s the side the streamer is flying toward. The grit is coming from the other side. The pebble comes back out.',
+  missSide: 'The grit isn\'t coming from that side. Watch where it streams in. The pebble comes back out.',      /* DRAFT */
+  dayEnd: 'The wind drops. The families come out and sweep their doors. The day ends.',      /* DRAFT */
+  nextDay: 'Another afternoon. Teffin is at the pole.',      /* DRAFT */
+  three: 'Teffin: "Three storms. Now we empty the jars, with everyone watching."',      /* DRAFT */
+  noWalk: 'Not in the Scour! Read the storm first.',      /* DRAFT */
+  shut7: 'Not in the Scour, not without knowing which way.',
+  cloth: n => `The ${n} jar, poured out on the cloth. How many pebbles? Each pebble is one storm.`,      /* DRAFT */
+  board: s => `Hussa counts the holes. "Eight holes in a row. That ${s} jar would never fit."`,
+  agree: 'A family: "One pebble for two storms. Hands down on it." Every hand goes flat on the ground.',
+  fill: 'Fill the board: one pebble for two storms. Tap a row to put a pebble in.',      /* DRAFT */
+  full: 'Teffin: "There. The whole season, on one stone."',
+  q1: 'Teffin: "Which side brought the most storms?"',      /* DRAFT: Teffin asks */
+  q2: s => `Hussa: "How many more storms came from ${s} than from the side with the fewest?"`,      /* DRAFT: Hussa asks */
+  end: ['Hussa stands by the Grit Stone and puts her hand on the highest line. "That was the year we nearly lost them. I chose that year. I chose by guessing."'],
+  sunset: 'Hussa looks at the board. "Sunset. Into Lowfold\'s mouth."', notSunset: 'Hussa looks at the board. "Not the sunset. Lowfold\'s mouth is sheltered, this year."',
+  then: 'Teffin: "Storms are one thing. Grit is another. Then we go and look at the grit."',
+  after: 'Teffin: "Tomorrow we go down to the valleys. Not yet."' };      /* DRAFT */
+
+/* ---------- the desk: words, and the buttons of the thing the child tapped ---------- */
+function heSay(text, btns) { if (!heOn()) return; if (widget && widget.kind === 'hethra') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = HEDATA.said = HEDATA.said + 1;
+  const show = () => { widget = { kind: 'hethra', btns }; toy(`<p class="story tmjsay">${tEsc(String(text || (lines.slice(-1)[0] || {}).text || ''))}</p><div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-heb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+    $('toy').querySelectorAll('[data-heb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = widget && widget.btns && widget.btns[+b.dataset.heb]; if (f) { closeToy(); f[1](); } }); };
+  if (READ.open) { widget = { kind: 'hethra', btns: [] }; const tm = setInterval(() => { if (HEDATA.said !== my || !heOn()) return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'hethra') show(); } }, 250); return; }
+  show(); }
+function heSayParts(parts, label, end) { const go = i => heSay(parts[i], i < parts.length - 1 ? [[label, () => go(i + 1), 1]] : (end || [])); go(0); }
+function heTake(k, text) { const p = HE(); if (p.bag.indexOf(k) < 0) p.bag.push(k); save(); drawBag(); heRefresh(); if (text) heSay(text); }
+function heRefresh() { if (HEDATA.api) { HE(); HEDATA.sig = ''; HEDATA.api.refresh(); heMarksAll(); } }
+
+/* ---------- what the game draws: the people, the herd, signs, year lines, the streamer, the storm ---------- */
+function hePerson(x, y, col, ears, h) { h = h || 300; const s = h / 300; return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-4" rx="54" ry="12" fill="#000" opacity=".25"/><path d="M-46 0 L-40 -150 Q0 -175 40 -150 L46 0 Z" fill="${col}" stroke="#2a140a" stroke-width="6"/>`
+  + `<circle cx="0" cy="-200" r="48" fill="#d9a77a" stroke="#2a140a" stroke-width="6"/><path d="M-40 -215 Q-110 -200 -${ears} -150 M40 -215 Q110 -200 ${ears} -150" stroke="#c98d5e" stroke-width="18" fill="none" stroke-linecap="round"/>`
+  + `<circle cx="-16" cy="-205" r="6" fill="#2a140a"/><circle cx="16" cy="-205" r="6" fill="#2a140a"/><path d="M-30 0 l-26 6 M30 0 l26 6" stroke="#2a140a" stroke-width="8" stroke-linecap="round"/></g>`; }
+function heGumbal(x, y, s, asleep) { return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-60" rx="130" ry="70" fill="#e8802a" stroke="#5a2a0e" stroke-width="6"/>${[-80, -30, 20, 70].map(dx => `<circle cx="${dx}" cy="-100" r="26" fill="#f0943e"/>`).join('')}`
+  + `<ellipse cx="120" cy="-70" rx="44" ry="38" fill="#f0943e" stroke="#5a2a0e" stroke-width="6"/><circle cx="148" cy="-64" r="9" fill="#8a4a2a"/>${asleep ? '<path d="M110 -82 q8 6 16 0" stroke="#2a140a" stroke-width="5" fill="none"/>' : '<circle cx="118" cy="-80" r="6" fill="#2a140a"/>'}`
+  + `${[-90, -40, 40, 90].map(dx => `<rect x="${dx - 10}" y="-10" width="20" height="16" rx="6" fill="#8a4a2a"/>`).join('')}</g>`; }
+function heSign(i, x, y, r) { const c = '#2a140a';      /* rising sun, setting sun, a frost sign, a flame */
+  if (i === 0) return `<g stroke="${c}" stroke-width="5" fill="#ffd25e"><path d="M${x - r} ${y + r * .3} A${r} ${r} 0 0 1 ${x + r} ${y + r * .3} Z"/><path d="M${x} ${y - r * .9} v-${r * .5} M${x - r} ${y - r * .3} l-${r * .4} -${r * .3} M${x + r} ${y - r * .3} l${r * .4} -${r * .3}" fill="none"/><path d="M${x - r * .3} ${y - r * 1.2} l${r * .3} -${r * .35} l${r * .3} ${r * .35}" fill="none"/></g>`;
+  if (i === 1) return `<g stroke="${c}" stroke-width="5" fill="#f07a3a"><path d="M${x - r} ${y + r * .3} A${r} ${r} 0 0 1 ${x + r} ${y + r * .3} Z"/><path d="M${x - r * .3} ${y - r * 1.5} l${r * .3} ${r * .35} l${r * .3} -${r * .35}" fill="none"/></g>`;
+  if (i === 2) return `<g stroke="#2a5a9a" stroke-width="6" stroke-linecap="round">${[0, 60, 120].map(a => `<line x1="${x - Math.cos(a * Math.PI / 180) * r}" y1="${y - Math.sin(a * Math.PI / 180) * r}" x2="${x + Math.cos(a * Math.PI / 180) * r}" y2="${y + Math.sin(a * Math.PI / 180) * r}"/>`).join('')}</g>`;
+  return `<path d="M${x} ${y - r * 1.2} Q${x + r} ${y - r * .2} ${x + r * .6} ${y + r * .6} Q${x} ${y + r} ${x - r * .6} ${y + r * .6} Q${x - r} ${y - r * .2} ${x} ${y - r * 1.2} Z" fill="#e0453a" stroke="${c}" stroke-width="5"/>`; }
+const HEJARXY = [[950, 748], [690, 748], [815, 668], [820, 858]];      /* the jars' middles: sunrise (right), sunset (left), cold (back), warm (front) */
+function heStreamer(dir) { const [x, y] = [820, 232], L = 150, d = { right: [1, 0], left: [-1, 0], back: [.35, -.6], front: [.35, .7] }[dir] || [1, .1];
+  return `<path d="M${x} ${y} q${d[0] * L * .5} ${d[1] * L * .5 - 18} ${d[0] * L} ${d[1] * L} l${-d[1] * 18} ${d[0] * 18} q${-d[0] * L * .5} ${-d[1] * L * .5 + 18} ${-d[0] * L} ${-d[1] * L} Z" fill="#e8b23a" stroke="#7a3a0e" stroke-width="5"/>`; }
+function heStorm(side) { const from = HEFROM[side], dx = from === 'right' ? -1 : from === 'left' ? 1 : 0, dy = from === 'back' ? 1 : from === 'front' ? -1 : 0, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+  let streaks = ''; for (let i = 0; i < 46; i++) { const r = heRng(i * 31 + side)(), r2 = heRng(i * 17 + 5)(); streaks += `<line x1="${Math.round(r * 2200 - 100)}" y1="${Math.round(r2 * 1125)}" x2="${Math.round(r * 2200 - 100 + 160)}" y2="${Math.round(r2 * 1125)}" stroke="#7a1e08" stroke-width="${3 + (i % 4) * 2}" opacity="${.35 + (i % 3) * .15}"/>`; }
+  const edge = { right: 'M2000 0 L1820 0 L1820 1125 L2000 1125 Z', left: 'M0 0 L180 0 L180 1125 L0 1125 Z', back: 'M0 0 L2000 0 L2000 200 L0 200 Z', front: 'M0 1125 L2000 1125 L2000 960 L0 960 Z' }[from];
+  return `<style>.hegrit{animation:heGrit 1.1s linear infinite}@keyframes heGrit{from{transform:translate(0,0)}to{transform:translate(${dx * 220}px,${dy * 220}px)}}@media (prefers-reduced-motion: reduce){.hegrit{animation:none}}</style>`
+    + `<rect width="2000" height="1125" fill="#b8401a" opacity=".38"/><path d="${edge}" fill="#7a1e08" opacity=".55"/><g class="hegrit"><g transform="rotate(${ang} 1000 562)">${streaks}</g></g>`; }
+const HEMARKS = {
+  he01: () => `<path d="M930 560 q30 -14 60 2 l-4 12 q-28 -14 -56 0 Z" fill="#e8b23a" stroke="#7a3a0e" stroke-width="3"/>`,
+  he02: () => heTeffinAt() === 'he02' && (HE().f.he02n || 0) >= 2 ? hePerson(370, 820, '#4a7a5a', 150, 260) : '',
+  he03: () => { const p = HE(), on = p.st.on, side = on ? heNums().live[p.st.n] : -1; let s = '';
+    s += [[1290, 752], [1296, 730], [1292, 712], [1298, 694], [1294, 676], [1290, 610]].map((q, i) => `<line x1="${q[0]}" y1="${q[1]}" x2="${q[0] + 150 + (i % 2) * 10}" y2="${q[1] - 3}" stroke="#3a2a22" stroke-width="7" stroke-linecap="round"/>`).join('');      /* the year lines: one far higher than the rest */
+    HEJARXY.forEach((q, i) => s += heSign(i, q[0], q[1] + 8, 18));
+    s += heStreamer(on ? HEFROM[HEOPP[side]] : 'right');
+    if (heTeffinAt() === 'he03') s += hePerson(1105, 640, '#4a7a5a', 150, 250);
+    if (heHussaAt() === 'he03') s += hePerson(1600, 820, '#7a4a8a', 130, 260);
+    if (p.st.n >= 3) s += hePerson(1760, 830, '#8a6a3a', 140, 220) + hePerson(1900, 830, '#5a6a8a', 140, 210);
+    if (p.bd.done) for (let r = 0; r < 4; r++) for (let i = 0; i < p.bd.rows[r]; i++) s += `<circle cx="${210 + 70 + i * 30}" cy="${612 + r * 30}" r="10" fill="#2a1c14"/>`;      /* the child's own board, in the square */
+    if (on) s += heStorm(side); return s; },
+  he04: () => (heTeffinAt() === 'he04' ? hePerson(1070, 820, '#4a7a5a', 150, 300) : '') + (!heHas('pouch') && !HE().f.met ? `<path d="M610 440 L670 440 L680 520 Q640 540 600 520 Z" fill="#8a5a36" stroke="#2a140a" stroke-width="5"/>` : '')
+    + (!heHas('stick') ? `<rect x="910" y="392" width="280" height="14" rx="5" fill="#c9a160" stroke="#2a140a" stroke-width="4"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="${930 + i * 40}" y1="392" x2="${930 + i * 40}" y2="${i % 2 ? 400 : 406}" stroke="#2a140a" stroke-width="3"/>`).join('')}` : '')
+    + (!heHas('chalk') ? `<rect x="1318" y="632" width="14" height="40" fill="#f6f2e8" stroke="#2a140a" stroke-width="3"/>` : ''),
+  he05: () => heHussaAt() === 'he05' ? hePerson(1405, 820, '#7a4a8a', 130, 290) : '',
+  he06: () => heGumbal(450, 760, 1.2, true) + heGumbal(980, 740, 1, true) + (!HE().f.nub ? heGumbal(1260, 900, .55, false) : '') };
+function heMarksAll() { const api = HEDATA.api; if (!api) return; const els = api.roomEls, p = HE(); Object.keys(els).forEach(id => { const f = HEMARKS[id]; let sv = els[id].querySelector('svg.hemarks');
+    if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'hemarks'); sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:3'; els[id].appendChild(sv); }
+    let html = f ? f() : ''; if (p.f.nub && id === p.room && p.x != null) html += heGumbal(p.x + 130, p.y, .45, false);      /* Nub follows */
+    if (sv._h !== html) { sv.innerHTML = html; sv._h = html; } }); }
+
+const HE_HOST = { world: 'hethra', idp: 'h-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {}, rooms: null,
+  state: () => HE(), save: () => save(), say: (text, btns) => heSay(text, (btns || []).map(b => [b[0], b[1], b[2]])), spot: id => heSpot(id), thing: () => true, arrive: (to, from) => heArrive(to, from), shut: id => heShut(id),
+  propOn: () => true, drawOn: () => true, room: () => heMarksAll(), paused: () => !S || !heOn() || !!(NET && NET.moved) || !!HEDATA.job, cadet: () => myCadet(), mateTap: id => nearMateTap(id), walk: () => { HEDATA.said++; if (widget && widget.kind === 'hethra') closeToy(); heMarksAll(); } };
+function heView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'hethra'; v.hidden = false; return v; }
+function heEnsure() { if (HEDATA.api) return HEDATA.api; const p = HE(); HE_HOST.rooms = heBuildRooms(); HEDATA.api = GMQRoomsMake(HE_HOST); const R = HEDATA.api.ROOMS[p.room];
+  if (p.x == null || !R || !HEDATA.api.walkable(R, p.x, p.y)) { const R2 = R || HEDATA.api.ROOMS.he01; p.room = R ? p.room : 'he01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
+  HE(); HEDATA.api.init(); heMarksAll(); return HEDATA.api; }
+function heDraw() { const v = heView(); if (!v) return; const api = heEnsure(); api.layout(); if (HEDATA.job) heJobFit(); const p = HE(); if (p.f.nub) { const k = Math.round(p.x) + ',' + Math.round(p.y); if (k !== HEDATA.nubAt) { HEDATA.nubAt = k; heMarksAll(); } }
+  cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
+function hePlaceName() { const p = HE(), R = HER[p.room]; return R ? 'Hethra · ' + R.name : 'Hethra'; }
+
+/* ---------- landing and leaving: from Galaxy Databa [Proposal, the smallest choice: "land on Hethra" beside "dock at Tally Station"] ---------- */
+function landHethra(text) { closeToy(); flyStop(); S.mode = 'hethra'; const p = HE(); p.room = 'he01'; p.x = 900; p.y = 860; p.face = 'front'; if (HEDATA.api) HEDATA.api.place(p.room, p.x, p.y, p.face);
+  save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); drawBag(); heView(); setTimeout(() => heSay(text || HEW.land), 0); }
+function leaveHethra(out) { closeToy(); heJobClose(); S.mode = 'space'; S.at = 'databa'; SP.to = null; SP.x = GAL.databa.x + .06; SP.y = GAL.databa.y + .04;
+  const v = $('tallyview'); if (v) v.hidden = true; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); drawBag(); out('You lift off from Hethra. Galaxy Databa glows around you.'); }      /* DRAFT */
+function goHethra() { flyStop(); S.ended = true; S.beat = 0; tidy(); landHethra(HEW.land); $('place').scrollIntoView({ block: 'nearest' }); }
+
+/* ---------- arriving, shut ways ---------- */
+function heArrive(to, from) { const p = HE(); if (to === 'he04' && !p.f.met) p.f.inHE04 = true; save(); drawWords(); drawStatus(); heRefresh();
+  if (to === 'he02' && !p.f.met) { p.f.he02n = (p.f.he02n || 0) + 1; save(); heRefresh();      /* Teffin's door stands open; he comes out if the child doesn't go in */
+    if (p.f.he02n === 1) return heSay(HEW.arrive.he02 + ' One round door, on the left, stands open.');      /* DRAFT */
+    if (heTeffinAt() === 'he02') return heSay(HEW.arrive.he02 + ' ' + HEW.teffinOut, [['Talk to him', heMeet, 1]]); }
+  if (to === 'he03' && p.st.n >= 3 && !p.f.emptied) return heSay(HEW.arrive.he03 + ' The families are gathered round the jars.', [['Empty the jars', heClothStart, 1]]);      /* DRAFT */
+  heSay(HEW.arrive[to]); }
+function heShut(id) { const p = HE(); if (id === 'toHE07') return true; if (p.room === 'he03' && p.st.on) return true; return false; }
+
+/* ---------- each thing, tapped ---------- */
+const heBase = id => id.replace(/\$\d+$/, '');
+function heLookAt(k) { const v = heV(HE().room, k); return v ? v[1] : ''; }
+function heSpot(id) { if ((NET && NET.moved) || HEDATA.job || (widget && widget.kind !== 'hethra')) return true;
+  const p = HE(), k = heBase(id);
+  if (id === 'toHE07') return heSay(HEW.shut7), true;
+  if (/^to/.test(id) && p.room === 'he03' && p.st.on) return heSay(HEW.noWalk), true;
+  const f = HET[p.room + '.' + k] || HET[k]; if (f) { f(); return true; }
+  const v = heV(p.room, k); if (v) { heSay(v[1]); return true; } return false; }
+const HET = {
+  'he01.ship': () => heSay(heLookAt('ship'), [['Fly away', () => leaveHethra(t => heSay(t)), 0]]),
+  teffin: () => { const p = HE(); if (!p.f.met) return heMeet(); if (p.f.done1) return heSay(HEW.after); if (p.st.n >= 3 && !p.f.emptied) return heSay(HEW.three, [['Empty the jars', heClothStart, 1]]);
+    if (p.f.emptied && !p.bd.done) return heSay('Teffin: "The board is waiting."', [['Fill the board', heBoardOpen, 1]]);      /* DRAFT */
+    if (p.bd.done && !p.f.done1) return heSay('Teffin: "Your board. Let\'s read it."', [['Look at the board', heBoardOpen, 1]]);      /* DRAFT */
+    if (!p.f.showHow) return heShowHow(); heSay('Teffin: "Watch the streamer. When the Scour comes, read it."', heWaitBtn()); },      /* DRAFT */
+  'he05.hussa': () => { const p = HE(); if (!p.f.hussa) { p.f.hussa = true; save(); return heSay(HEW.hussa); } heSay(HEW.hussaQuiet); },
+  'he03.hussa': () => { const p = HE(); if (p.f.done1) return heSay('Hussa: "One drift is not a year."'); if (!p.f.emptied) return heSay('Hussa: "Pour them out. I want to see."', [['Empty the jars', heClothStart, 1]]); heSay('Hussa: "The board, child."', [['Look at the board', heBoardOpen, 1]]); },      /* DRAFT: "Pour them out..."; "One drift is not a year." is Hussa's voice (the facts page) */
+  pole: () => { const p = HE(); if (p.f.met && !p.f.showHow) return heShowHow(); heSay(heLookAt('pole'), heWaitBtn()); },
+  streamer: () => { const p = HE(); if (p.f.met && !p.f.showHow) return heShowHow(); heSay(heLookAt('streamer') + (p.st.on ? ' It snaps out hard, away from the storm.' : ''), heWaitBtn()); },
+  board: () => { const p = HE(); if (p.f.emptied) return heBoardOpen(); heSay(heLookAt('board'), [['Look under the board', () => heSay(heV('he03', 'board')[2]), 0]]); },
+  hood: () => heSay(heLookAt('hood'), [['Take the hood', () => heTake('hood', 'You take the grit-hood. It fits.'), 1]]),      /* DRAFT */
+  pouch: () => heSay(heLookAt('pouch'), [['Take the pouch', () => heTake('pouch', 'You take the pebble pouch. It clicks softly.'), 1]]),      /* DRAFT */
+  chalk: () => heSay(heLookAt('chalk'), [['Take the chalk', () => heTake('chalk', 'You take a stick of marking chalk.'), 1]]),      /* DRAFT */
+  stick: () => heSay(heLookAt('stick'), [['Take the stick', () => heTake('stick', 'You take the grass stick.'), 1]]),      /* DRAFT */
+  fur: () => { const p = HE(); heSay(heLookAt('fur'), !p.f.pebble ? [['Look under the fur', () => { p.f.furLooked = true; save(); heSay(heV('he06', 'fur')[2], [['Take the pebble', () => { p.f.pebble = true; heTake('pebble', 'You take the lost pebble. Smooth and grey.'); }, 1]]); }, 0]] : []); },      /* DRAFT */
+  nub: () => { const p = HE(); p.f.nub = true; save(); heRefresh(); heSay('Nub sniffs your hand and snorts. When you walk on, Nub trots after you.'); },      /* DRAFT */
+  'he06.gumbals': () => heSay(heLookAt('gumbals')),
+  family: () => heSay(heLookAt('family')) };
+HESIDES.forEach((s, i) => { HET['jar_' + s] = () => heJar(i); });
+function heWaitBtn() { const p = HE(); if (!p.f.met || p.st.n >= 3 || p.st.on) return []; return [['Wait for the Scour', heWait, 1]]; }
+
+/* ---------- Teffin and the trouble ---------- */
+function heMeet() { const p = HE(); heSayParts(HEW.meet, 'Teffin goes on', [['Teffin goes on', () => { const had = heHas('pouch'); p.f.met = true; if (!had) heTake('pouch'); save(); heRefresh(); heSay(had ? HEW.pouchHad : HEW.pouch); }, 1]]); }      /* DRAFT label */
+function heShowHow() { const p = HE(); p.f.showHow = true; save(); heSay(HEW.showHow, heWaitBtn()); }
+
+/* ---------- D1, part 1: three live storms ---------- */
+function heWait() { const p = HE(); if (p.room !== 'he03') return heSay('The Scour is watched from the Grit Stone square.');      /* DRAFT */
+  if (!heHas('pouch')) return heSay(HEW.noPouch); if (p.st.n >= 3 || p.st.on) return;
+  p.st.on = true; save(); heRefresh(); beep(180, .6, 'sawtooth'); heSay(HEW.storm, heNarrowJars()); }
+const heNarrow = () => { const v = $('tallyview'); return !!v && v.clientWidth > 0 && v.clientWidth < 600; };
+function heNarrowJars() { return heNarrow() ? HESIDES.map((s, i) => ['The ' + s + ' jar', () => heJar(i), 0]) : []; }      /* on a phone the jars are small: the desk shows them too (Tamber's way) */
+function heJar(i) { const p = HE(); if (!p.st.on) { const n = heJarNow(i); return heSay(`A clay jar with a ${['rising sun', 'setting sun', 'frost sign', 'flame'][i]} painted on it: the ${HESIDES[i]} jar.`, n ? [['Look in the jar', () => heJarLook(i), 0]] : []); }      /* DRAFT */
+  const side = heNums().live[p.st.n];
+  if (i !== side) { p.st.miss++; save(); beep(160, .2, 'square'); return heSay(i === HEOPP[side] ? HEW.missOpp : HEW.missSide, heNarrowJars()); }
+  p.st.on = false; p.st.n++; save(); chime(); heRefresh();
+  if (p.st.n < 3) return heSayParts([HEW.right, HEW.dayEnd], 'Go on', [['Go on', () => heSay(HEW.nextDay, heWaitBtn()), 1]]);      /* DRAFT label */
+  heSayParts([HEW.right, HEW.dayEnd, HEW.three], 'Go on', [['Empty the jars', heClothStart, 1]]); }
+function heJarLook(i) { const n = heJarNow(i); heJobShow('he03', heJarSvg(i, n)); HEDATA.job = { kind: 'jar' }; heJobDesk(`The ${HESIDES[i]} jar. Loose pebbles, one for each storm.`, '', [['Step back', heJobBack, 0]]); }      /* DRAFT */
+function heJarSvg(i, n) { let s = `<rect width="2000" height="1125" fill="#1a0c06" opacity=".72"/><path d="M760 260 L1240 260 Q1420 560 1260 960 L740 960 Q580 560 760 260 Z" fill="#c98a58" stroke="#2a140a" stroke-width="10"/><ellipse cx="1000" cy="262" rx="240" ry="40" fill="#3a1d10"/>` + heSign(i, 1000, 420, 46);
+  heLoose(i + 11, n, [800, 520, 1200, 920], 34).forEach(q => s += `<circle cx="${q[0]}" cy="${q[1]}" r="30" fill="#6c625a" stroke="#2a1c14" stroke-width="5"/>`); return s; }
+function heLoose(seed, n, b, rad) { const r = heRng(HE().seed * 13 + seed), pts = []; let k = 0;      /* loose, never in rows or groups */
+  while (pts.length < n && k++ < 6000) { const x = b[0] + rad + r() * (b[2] - b[0] - 2 * rad), y = b[1] + rad + r() * (b[3] - b[1] - 2 * rad); if (pts.every(q => Math.hypot(q[0] - x, q[1] - y) > rad * 2.3)) pts.push([Math.round(x), Math.round(y)]); }
+  while (pts.length < n) pts.push([b[0] + 40 + pts.length * 10, b[3] - 40]); return pts; }
+
+/* ---------- the close-up (fills the picture while the child counts or fills the board) ---------- */
+function heJobEl() { let el = $('hejob'); const v = $('tallyview'); if (!el && v) { el = document.createElement('div'); el.id = 'hejob'; el.hidden = true; el.addEventListener('click', heJobTap); v.appendChild(el); } return el; }
+function heJobShow(back, svg) { const el = heJobEl(); if (!el) return; el.hidden = false; const src = TALLY_IMG + 'he_' + back + ((el.clientWidth || 1000) * (window.devicePixelRatio || 1) > 1300 ? '_2360' : '_1180') + (TWEBP && TWEBP.ok ? '.webp' : '.jpg');
+  el.innerHTML = `<div class="tmj-in"><img class="tmj-bg" alt="" src="${src}"><svg class="tmj-svg" viewBox="0 0 2000 1125" preserveAspectRatio="xMidYMid meet">${svg}</svg></div>`; heJobFit(); }
+function heJobSvg(svg) { const s = document.querySelector('#hejob .tmj-svg'); if (s) s.innerHTML = svg; }
+function heJobFit() { const el = $('hejob'), v = $('tallyview'); if (!el || !v) return; const w = v.clientWidth, h = v.clientHeight, sc = Math.min(w / 2000, h / 1125), inn = el.querySelector('.tmj-in'); if (!inn) return; inn.style.width = Math.floor(2000 * sc) + 'px'; inn.style.height = Math.floor(1125 * sc) + 'px'; }
+function heJobClose() { const el = $('hejob'); if (el) { el.hidden = true; el.innerHTML = ''; } HEDATA.job = null; }
+function heJobBack() { heJobClose(); closeToy(); heRefresh(); }
+function heJobTap(ev) { const j = HEDATA.job; if (!j || !j.tap || (NET && NET.moved)) return; const t = ev.target.closest ? ev.target.closest('[data-k]') : null; if (t) { beep(520, .04); j.tap(t.dataset.k); } }
+/* the desk during a close-up: the words, an optional answer box, the buttons */
+function heJobDesk(text, box, btns, onAns) { if (text) say(text); widget = { kind: 'hethra', btns };
+  toy(`<p class="story tmjsay">${tEsc(String(text || (lines.slice(-1)[0] || {}).text || ''))}</p>${box ? `<div class="field"><span class="tmnum">${box}</span><input id="hen" class="tmbox" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="${tEsc(box)}"><button class="btn" type="button" id="heok">Tell them</button></div>` : ''}<div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-heb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+  $('toy').querySelectorAll('[data-heb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = btns[+b.dataset.heb]; if (f) f[1](); });
+  if (box) { const go = () => { const v = parseInt(($('hen').value || '').replace(/\D/g, ''), 10); if (isNaN(v)) return; onAns(v); }; $('heok').onclick = go; $('hen').onkeydown = e => { if (e.key === 'Enter') go(); }; } }
+
+/* ---------- D1, part 2: the jars on the cloth (the child counts each) ---------- */
+function heClothStart() { const p = HE(); if (p.st.n < 3) return; if (p.f.emptied) return heBoardOpen(); heRefresh(); heClothShow(); }
+function heClothSvg() { const p = HE(), d = heNums(), i = p.cl.i, n = d.counts[i], pts = heLoose(i + 1, n, [300, 260, 1700, 920], 36); let s = heSign(i, 1000, 230, 34);
+  pts.forEach((q, k) => { const m = p.cl.marks[i + ':' + k]; s += `<g data-k="pb${k}"><circle cx="${q[0]}" cy="${q[1]}" r="38" fill="#6c625a" stroke="#2a1c14" stroke-width="5"/>${m ? `<circle cx="${q[0]}" cy="${q[1]}" r="11" fill="#f6f2e8"/>` : ''}<circle cx="${q[0]}" cy="${q[1]}" r="52" fill="transparent"/></g>`; }); return s; }
+function heClothShow(note) { const p = HE(); HEDATA.job = { kind: 'cloth', tap: k => { const m = /^pb(\d+)$/.exec(k); if (!m) return; const key = p.cl.i + ':' + m[1]; p.cl.marks[key] = !p.cl.marks[key]; save(); heJobSvg(heClothSvg()); } };
+  heJobShow('hu2', heClothSvg()); heJobDesk((note ? note + ' ' : '') + HEW.cloth(HESIDES[p.cl.i]), 'Pebbles:', [['Step back', heJobBack, 0]], heClothAns); }
+function heClothAns(v) { const p = HE(), d = heNums(), i = p.cl.i, c = d.counts[i];
+  if (v !== c) { p.cl.miss++; save(); beep(160, .2, 'square'); return heJobDesk(`You said ${v}. That's ${v < c ? 'fewer' : 'more'} than the pebbles on the cloth. Tap each pebble as you count it: a chalk dot marks it, so none is counted twice.`, 'Pebbles:', [['Step back', heJobBack, 0]], heClothAns); }      /* DRAFT */
+  p.cl.got[i] = v; p.cl.i++; save(); chime();
+  if (p.cl.i < 4) return heClothShow(`${v}. Hussa nods.`);      /* DRAFT */
+  p.f.emptied = true; save(); heJobClose(); heRefresh(); const big = HESIDES[d.counts.indexOf(Math.max(...d.counts))];
+  heSayParts([HEW.board(big), HEW.agree], 'Go on', [['Fill the board', heBoardOpen, 1]]); }
+
+/* ---------- D1, part 2: the board (one pebble for two storms) ---------- */
+const HEROWY = r => 300 + r * 180, HEHOLEX = i => 720 + i * 95;
+function heBoardSvg(o) { o = o || {}; const p = HE(), d = heNums(); let s = '';
+  for (let r = 0; r < 4; r++) { s += heSign(r, 575, HEROWY(r) + 6, 30) + `<text x="672" y="${HEROWY(r) + 58}" font-size="48" fill="#2a1c14" stroke="#e8dccb" stroke-width="6" paint-order="stroke" text-anchor="end" font-family="Patrick Hand, Andika, sans-serif">${p.cl.got[r] != null ? p.cl.got[r] : ''}</text>`;      /* the child's own count, from the cloth */
+    s += `<rect data-k="row${r}" x="680" y="${HEROWY(r) - 70}" width="800" height="140" fill="transparent"/>`;
+    for (let i = 0; i < p.bd.rows[r]; i++) s += `<circle data-k="peb${r}" cx="${HEHOLEX(i)}" cy="${HEROWY(r)}" r="30" fill="#2a1c14" stroke="#0e0804" stroke-width="4"/>`; }
+  if (o.glow != null) s += `<rect x="680" y="${HEROWY(o.glow) - 70}" width="800" height="140" rx="20" fill="none" stroke="#ffd34d" stroke-width="8"/>`; return s; }
+function heBoardOpen() { const p = HE(); if (!p.f.emptied) return; if (p.f.done1) { HEDATA.job = { kind: 'board', tap: null }; heJobShow('hu1', heBoardSvg()); return heJobDesk('Your board. The whole season, on one stone.', '', [['Step back', heJobBack, 0]]); }      /* DRAFT */
+  if (p.bd.done) return heQ1Open(); HEDATA.job = { kind: 'board', tap: heBoardTap }; heJobShow('hu1', heBoardSvg()); heBoardDesk(HEW.fill); }
+function heBoardDesk(text) { const p = HE(), off = p.bd.miss - (p.bd.helpAt || 0) >= 2;
+  const btns = [["That's the board", heBoardCheck, 1], [off ? 'Do one together' : 'Show me', heCalves, off], ['Step back', heJobBack, 0]];
+  heJobDesk(text + (off ? ' Stuck? We can do a smaller one together first.' : ''), '', btns);      /* DRAFT, as Tally's offer */
+  if (heNarrow()) { const t = $('toy'), pad = document.createElement('div'); pad.className = 'row'; pad.innerHTML = HESIDES.map((s, r) => `<button class="btn quiet" type="button" data-her="${r}">+ ${s}</button><button class="btn quiet" type="button" data-hem="${r}">−</button>`).join(''); t.appendChild(pad);
+    pad.querySelectorAll('[data-her]').forEach(b => b.onclick = () => heBoardTap('row' + b.dataset.her)); pad.querySelectorAll('[data-hem]').forEach(b => b.onclick = () => heBoardTap('peb' + b.dataset.hem)); } }
+function heBoardTap(k) { const p = HE(), m = /^(row|peb)(\d)$/.exec(k); if (!m || p.bd.done) return; const r = +m[2];
+  if (m[1] === 'peb') { p.bd.rows[r] = Math.max(0, p.bd.rows[r] - 1); save(); return heJobSvg(heBoardSvg()); }
+  if (p.bd.rows[r] >= 8) { p.bd.miss++; save(); beep(160, .2, 'square'); return heBoardDesk('The row is full and there are still storms left. The families said one pebble for two.'); }
+  p.bd.rows[r]++; save(); heJobSvg(heBoardSvg()); }
+function heBoardCheck() { const p = HE(), c = p.cl.got, bad = [0, 1, 2, 3].find(r => p.bd.rows[r] * 2 !== c[r]);
+  if (bad == null) { p.bd.done = true; save(); chime(); learnWord('key', 'You used one pebble for two storms on the pebble board, on Hethra.');      /* [134.2] the word named after the child has done it */
+    heRefresh(); return heSayParts([HEW.full, 'Teffin: "Your people call that a key, I think: one pebble for two storms. We just say hands-down."'], 'Go on', [['Go on', heQ1Open, 1]]); }      /* DRAFT: the key line */
+  p.bd.miss++; save(); beep(160, .2, 'square'); const n = p.bd.rows[bad], s = HESIDES[bad];
+  heBoardDesk(n === c[bad] ? `The ${s} row: that's one for each storm. The families said one for two.` : `The ${s} row shows ${n * 2} storms. The jar held ${c[bad]}.`); }
+/* help after a miss, done together (I do, we do, you do): Nub's friends, six calves */
+function heCalves() { const p = HE(); p.bd.helpAt = p.bd.miss; p.bd.help++; save(); const st = { k: 0, n: 1 };
+  const svg = () => { let s = `<rect width="2000" height="1125" fill="#f3d9b0" opacity=".92"/>`; for (let i = 0; i < 6; i++) s += heGumbal(420 + i * 230, 520, .55, false);
+    for (let i = 0; i < 3; i++) if (i < st.n) s += `<rect x="${290 + i * 460}" y="300" width="440" height="260" rx="40" fill="none" stroke="#e8a33a" stroke-width="10" stroke-dasharray="${i < st.n ? '0' : '20 14'}"/>`;
+    s += `<rect x="560" y="700" width="880" height="140" rx="30" fill="#9a8a7a" stroke="#2a140a" stroke-width="8"/>`; for (let i = 0; i < 8; i++) s += `<circle data-k="ch${i}" cx="${620 + i * 108}" cy="770" r="34" fill="${i < st.n ? '#2a1c14' : '#4a3a30'}" stroke="#2a140a" stroke-width="4"/>`;
+    if (st.k === 1 && st.n === 1) s += `<circle cx="${620 + 108}" cy="770" r="46" fill="none" stroke="#ffd34d" stroke-width="8"/>`; return s; };
+  const I = () => { st.k = 0; heJobShow('hu1', svg()); HEDATA.job = { kind: 'calves', tap: null }; heJobDesk('Nub\'s friends: six calves. One pebble for two calves. Here\'s one pebble: two calves.', '', [['Your turn', W, 1], ['Step back', heBoardOpen, 0]]); };      /* DRAFT, from the package */
+  const W = () => { st.k = 1; heJobSvg(svg()); HEDATA.job = { kind: 'calves', tap: k => { if (!/^ch/.test(k)) return; st.n = Math.min(8, st.n + 1); heJobSvg(svg()); if (st.n === 2) Y(); } }; heJobDesk('Together: two more calves, a second pebble. Tap the next hole.', '', [['Step back', heBoardOpen, 0]]); };
+  const Y = () => { st.k = 2; HEDATA.job = { kind: 'calves', tap: k => { if (!/^ch/.test(k)) return; st.n = Math.min(8, st.n + 1); heJobSvg(svg()); } };
+    heJobDesk('Now you finish: the last calves. Then say when.', '', [["That's all the calves", () => { if (st.n === 3) { chime(); return heJobDesk('Three pebbles: six calves. One pebble for every two.', '', [['Back to the board', heBoardOpen, 1]]); } heJobDesk(`That row shows ${st.n * 2} calves. There are six.`, '', [['Start again', () => { st.n = 1; I(); }, 1], ['Step back', heBoardOpen, 0]]); }, 1], ['Step back', heBoardOpen, 0]]); };      /* DRAFT */
+  I(); }
+
+/* ---------- D1, part 3: read it ---------- */
+function heQ1Open() { const p = HE(); if (p.q.one) return heQ2Open(); HEDATA.job = { kind: 'q1', tap: k => { const m = /^(row|peb)(\d)$/.exec(k); if (m) heQ1(+m[2]); } }; heJobShow('hu1', heBoardSvg());
+  heJobDesk(HEW.q1, '', HESIDES.map((s, i) => ['The ' + s + ' side', () => heQ1(i), 0]).concat([['Step back', heJobBack, 0]])); }
+function heQ1(r) { const p = HE(), c = p.cl.got, top = c.indexOf(Math.max(...c));
+  if (r !== top) { p.q.oneMiss++; save(); beep(160, .2, 'square'); return heJobDesk(`The ${HESIDES[r]} row is shorter than another. Look along the rows: which one reaches furthest?`, '', HESIDES.map((s, i) => ['The ' + s + ' side', () => heQ1(i), 0]).concat([['Step back', heJobBack, 0]])); }      /* DRAFT */
+  p.q.one = true; save(); chime(); heQ2Open(); }
+function heQ2Open(note) { const p = HE(), c = p.cl.got, top = HESIDES[c.indexOf(Math.max(...c))], off = p.q.twoMiss - (p.q.helpAt || 0) >= 2; HEDATA.job = { kind: 'q2', tap: null }; heJobShow('hu1', heBoardSvg());
+  heJobDesk((note ? note + ' ' : '') + HEW.q2(heName(top)) + (off ? ' Stuck? We can do a smaller one together first.' : ''), 'Storms:', [[off ? 'Do one together' : 'Show me', heLoom, off], ['Step back', heJobBack, 0]], heQ2); }
+function heQ2(v) { const p = HE(), c = p.cl.got, mx = Math.max(...c), mn = Math.min(...c), ans = mx - mn;
+  if (v === ans) { p.q.two = true; p.f.done1 = true; save(); chime(); learnWord('difference', 'You found how many more storms came from one side, on Hethra.');
+    S.log.push({ what: 'Hethra: the storm watch', skill: 'A picture graph with a key of 2; how many more (AERO 3.MD.3)', result: `${HESIDES[c.indexOf(mx)]} brought the most, ${ans} more than ${HESIDES[c.indexOf(mn)]}, in ${p.st.miss + p.cl.miss + p.bd.miss + p.q.oneMiss + p.q.twoMiss + 1} tries` }); save();
+    heJobClose(); heRefresh(); const sunsetTop = c.indexOf(mx) === 1;
+    return heSayParts([`Hussa: "${ans}. Teffin calls that the difference. I call it trouble."`, HEW.end[0], sunsetTop ? HEW.sunset : HEW.notSunset, HEW.then], 'Go on'); }      /* DRAFT: the difference line */
+  p.q.twoMiss++; save(); beep(160, .2, 'square');
+  heQ2Open(v * 2 === ans ? "That's how many more pebbles. Each pebble stands for two storms." : v === mx ? `That's all the storms from ${heName(HESIDES[c.indexOf(mx)])}. How many more than the side with the fewest?` : 'Count the extra pebbles in the longer row, then think what each pebble stands for.'); }
+/* help after a miss, done together: Hussa's loom (four pebbles for blue thread, two for red; each pebble is two skeins) */
+function heLoom() { const p = HE(); p.q.helpAt = p.q.twoMiss; p.q.help++; save();
+  const svg = (k) => { let s = `<rect width="2000" height="1125" fill="#f3d9b0" opacity=".92"/>`; [['#4a6ac8', 4], ['#c84a3a', 2]].forEach((r, j) => { s += `<rect x="420" y="${330 + j * 240}" width="140" height="120" rx="20" fill="${r[0]}" stroke="#2a140a" stroke-width="6"/>`; for (let i = 0; i < 8; i++) s += `<circle cx="${680 + i * 110}" cy="${390 + j * 240}" r="36" fill="${i < r[1] ? '#2a1c14' : '#4a3a30'}" stroke="#2a140a" stroke-width="4"/>`; });
+    if (k >= 1) s += `<rect x="${680 + 2 * 110 - 52}" y="330" width="${2 * 110 + 4}" height="120" rx="24" fill="none" stroke="#ffd34d" stroke-width="8"/>`; if (k === 1) s += `<circle cx="${680 + 2 * 110}" cy="390" r="50" fill="none" stroke="#e8a33a" stroke-width="10"/>`; return s; };
+  const I = () => { heJobShow('he05', svg(0)); HEDATA.job = { kind: 'loom', tap: null }; heJobDesk('Hussa\'s loom. Four pebbles for blue thread, two for red. Each pebble is two skeins. Blue has two more pebbles.', '', [['Your turn', W, 1], ['Step back', () => heQ2Open(), 0]]); };      /* from the package */
+  const W = () => { heJobSvg(svg(1)); heJobDesk('Together: the first extra pebble. How many skeins is it?', 'Skeins:', [['Step back', () => heQ2Open(), 0]], v => v === 2 ? Y() : heJobDesk('Each pebble is two skeins. The first extra pebble: how many skeins?', 'Skeins:', [['Step back', () => heQ2Open(), 0]], v2 => v2 === 2 ? Y() : null)); };      /* DRAFT */
+  const Y = () => { heJobSvg(svg(2)); heJobDesk('Two skeins. Now you: both extra pebbles. How many more skeins of blue than red?', 'Skeins:', [['Step back', () => heQ2Open(), 0]], v => v === 4 ? (chime(), heJobDesk('Four more skeins of blue. Two pebbles, two skeins each.', '', [['Back to the board', () => heQ2Open(), 1]])) : heJobDesk(`That's ${v}. Each of the two extra pebbles is two skeins.`, 'Skeins:', [['Step back', () => heQ2Open(), 0]], v2 => v2 === 4 ? heJobDesk('Four more skeins of blue.', '', [['Back to the board', () => heQ2Open(), 1]]) : null)); };      /* DRAFT */
+  I(); }
+
+/* ---------- the Bag, and typed words on Hethra ---------- */
+function heBagItem(k) { const p = HE(); heSay(`You carry ${HEITEM[k] || k}.`, [k === 'hood' ? ['Put it on', () => heSay('You pull the grit-hood up. The grit hisses past your ears.'), 0] : null, ['Put it back', () => { p.bag = p.bag.filter(q => q !== k); if (k === 'pebble') p.f.pebble = false; save(); drawBag(); heRefresh(); heSay(`You put ${HEITEM[k] || k} back where you found it.`); }, 0]]); }      /* DRAFT */
+const HEPREP = { at: 1, under: 2, behind: 3, in: 4 };
+function heAct(text, out) { const p = HE(), tk = text.split(/\s+/), verb = tk[0], rest = tk.slice(1).filter(w => ['the', 'a', 'an', 'to', 'at', 'with'].indexOf(w) < 0);
+  if (HEDATA.job) return out('Finish here first, or tap Step back.');      /* DRAFT */
+  if (verb === 'fly' || (verb === 'leave' && p.room === 'he01')) return leaveHethra(out);
+  if (/^(wait|watch)$/.test(verb)) { out(null); return heWait(); }
+  const dir = { north: 'back', south: 'bottom', west: 'left', east: 'right', up: 'back', down: 'bottom', back: 'back', left: 'left', right: 'right' }[verb === 'go' ? rest[0] : verb];
+  if (dir && (verb === 'go' || rest.length === 0)) { const w = (HER[p.room].ways || []).find(v => v[2] === dir); if (!w) return out('There is no way on in that direction.'); const b = w[1]; out(null); HEDATA.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }
+  if (/^(look|l|check|peek|search|examine|x)$/.test(verb)) { let i = 1; if (tk[i] === 'at') i++; const prep = ['under', 'behind', 'in', 'inside', 'into'].indexOf(tk[i]) >= 0 ? (tk[i] === 'under' ? 'under' : tk[i] === 'behind' ? 'behind' : 'in') : 'at'; const words = tk.slice(prep === 'at' ? i : i + 1).filter(w => w !== 'the');
+    if (!words.length) return out(HEW.arrive[p.room]);
+    const jar = words.join(' ').match(/(sunrise|sunset|cold|warm) jar|jar/); if (jar && p.room === 'he03') { const s = HESIDES.indexOf((jar[1] || '')); if (s >= 0) { out(null); return prep === 'in' ? heJarLook(s) : heJar(s); } }
+    if (p.f.nub && words.some(w => /^(nub|calf)$/.test(w))) return out(prep === 'at' ? 'Nub, close at your heels, curly and orange.' : HEV['he06.nub'][HEPREP[prep]]);      /* Nub follows: looked at anywhere (DRAFT) */
+    const k = heWordsFind(words); if (!k) return out('You do not see that here.');
+    if (k === 'fur' && prep === 'under') { out(null); p.f.furLooked = true; save(); return heSay(heV('he06', 'fur')[2], !p.f.pebble ? [['Take the pebble', () => { p.f.pebble = true; heTake('pebble', 'You take the lost pebble. Smooth and grey.'); }, 1]] : []); }
+    if (prep === 'at') { const f = HET[p.room + '.' + k] || HET[k]; if (f) { out(null); return f(); } }
+    return out(heV(p.room, k)[HEPREP[prep]]); }
+  if (/^(take|get|grab|pick)$/.test(verb)) { const k = heWordsFind(rest.filter(r => r !== 'up')); if (k && HEITEM[k] && !heHas(k)) { out(null); return heTake(k, `You take ${HEITEM[k]}.`); } if (k === 'pebble' || (k === 'fur' && p.f.furLooked && !p.f.pebble)) { out(null); p.f.pebble = true; return heTake('pebble', 'You take the lost pebble. Smooth and grey.'); } return out(k ? 'You cannot take that.' : 'You do not see that here.'); }
+  if (/^(drop|leave|put)$/.test(verb)) { const k = Object.keys(HEITEM).find(q => heHas(q) && rest.some(r => HEITEM[q].indexOf(r) >= 0)); if (!k) return out('You are not carrying that.'); out(null); p.bag = p.bag.filter(q => q !== k); if (k === 'pebble') p.f.pebble = false; save(); drawBag(); heRefresh(); return heSay(`You put ${HEITEM[k]} back where you found it.`); }      /* DRAFT */
+  if (/^(talk|speak|ask|greet)$/.test(verb)) { if (heTeffinAt() === p.room && (p.room !== 'he02' || (p.f.he02n || 0) >= 2) && (!rest.length || rest.some(r => /teffin|him/.test(r)))) { out(null); return HET.teffin(); } if (heHussaAt() === p.room && (!rest.length || rest.some(r => /hussa|grandmother|her/.test(r)))) { out(null); return HET[p.room + '.hussa'](); } if (p.room === 'he06' && rest.some(r => /nub|calf/.test(r))) { out(null); return HET.nub(); } return out('Nobody here answers.'); }
+  if (verb === 'use' || verb === 'open') { const k = heWordsFind(rest); if (k) { const f = HET[p.room + '.' + k] || HET[k]; if (f) { out(null); return f(); } } }
+  return out('Tap the picture to walk and to look. Or type look and a thing you see.'); }      /* DRAFT */
+function heHere() { const p = HE(); return Object.keys(HER[p.room].things).map(heBase).filter((k, i, a) => a.indexOf(k) === i && HEV[p.room + '.' + k]).slice(0, 8).map(k => { const n = HEV[p.room + '.' + k][0].split('|')[0]; return [n, n]; }); }
+/* HETHRA: end */
+
 
 
 
@@ -15877,7 +16291,7 @@ cv.addEventListener('pointerdown', e => {
   if (S.mode === 'planet') return tapPlanet(e);
   if (S.mode === 'world') return tapWorld(e);
   if (S.mode === 'chrono') return tapChrono(e);
-  if (S.mode === 'tamber') return;      /* [127] the painted screens take their own taps */
+  if (S.mode === 'tamber' || S.mode === 'hethra') return;      /* [127] the painted screens take their own taps */
   if (S.mode === 'xylo') return xTap(e);
   if (S.mode === 'len') return lTap(e);
   if (olPicOn()) return olPicTap(e);
@@ -15956,7 +16370,7 @@ function tidy() { try { speechSynthesis.cancel(); } catch (e) {} try { GMQCards.
 function goVoltara() { const again = !!(S.v && S.v.crossed); S.mode = 'planet'; S.ended = true; S.at = 'numerix'; S.beat = 0; V().sc = 'meadow'; PL.x = .13; PL.fade = 1; SP.x = GAL.numerix.x + .07; SP.y = GAL.numerix.y + .04; SP.to = null; SP.zoom = 0; tidy();
   say(again ? 'Teacher shortcut. You are back on Planet Voltara, in the Landing Meadow.' : 'Teacher shortcut. You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around.'); $('place').scrollIntoView({ block: 'nearest' }); }
 function goStation() { S.mode = 'station'; S.ended = false; S.beat = 0; if (S.tut == null) S.tut = 3; tidy(); P.x = S.x; P.y = S.y; say(`Teacher shortcut. You are on the KIS Station, in the ${ROOMS[S.room].name}.`); $('place').scrollIntoView({ block: 'nearest' }); }
-$('tovolt').onclick = $('t_volt').onclick = goVoltara; $('t_stn').onclick = goStation; $('t_space').onclick = goSpace; $('t_chr').onclick = goChronosia; $('t_tam').onclick = goTamber; $('t_xyl').onclick = goXylophora; $('t_len').onclick = goLengthar; $('t_std').onclick = goStardust; $('t_tpow').onclick = tPowerBack;      /* [v113] review only (main thread, 30 November): in part 2 a job brings the power back */
+$('tovolt').onclick = $('t_volt').onclick = goVoltara; $('t_stn').onclick = goStation; $('t_space').onclick = goSpace; $('t_chr').onclick = goChronosia; $('t_tam').onclick = goTamber; $('t_heth').onclick = goHethra; $('t_xyl').onclick = goXylophora; $('t_len').onclick = goLengthar; $('t_std').onclick = goStardust; $('t_tpow').onclick = tPowerBack;      /* [v113] review only (main thread, 30 November): in part 2 a job brings the power back */
 window.addEventListener('resize', size); window.addEventListener('resize', fitTurn); window.addEventListener('orientationchange', turnStart);      /* [v124.2] fitTurn: again once Safari has settled */
 try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', turnStart); } catch (e) {}
 try { new MutationObserver(fitSoon).observe($('netbar'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}      /* the "Flying as" bar shows or hides: the heights change */
@@ -15977,9 +16391,10 @@ if (S.xy && S.mode === 'xylo') setTimeout(() => { if (!widget && S.mode === 'xyl
 if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len' && lIntroDue()) lIntro(0); }, 400);
 if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (!TS().told) tIntro(); }, 0);
 if (S.mode === 'tamber') setTimeout(() => { if (S.mode === 'tamber') tmView(); }, 0);      /* [127] */
+if (S.mode === 'hethra') setTimeout(() => { if (S.mode === 'hethra') heView(); }, 0);      /* [139] */
 if (!S.cadet && !S.cadetAsked && S.mode !== 'intro' && S.mode !== 'arrive') { let n = 0; const tm = setInterval(() => { if (++n > 300 || S.cadet || S.cadetAsked) return clearInterval(tm); if (!READ.open && !widget && !(NET && NET.moved)) { clearInterval(tm); S.cadetAsked = true; save(); tPick(true); } }, 400); }      /* [v114] a saved game with no cadet sees the picker once, when nothing else is open */
 try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}      /* [v109; the server thread, 29 November] a game the Commander changed says so first, before Mission Control and the room's own lines */
-say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'tamber' ? 'You are on Tamber. ' + (TMW.arrive[TM().room] || '') : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
+say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'tamber' ? 'You are on Tamber. ' + (TMW.arrive[TM().room] || '') : S.mode === 'hethra' ? 'You are on Hethra. ' + (HEW.arrive[HE().room] || '') : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
 else if (S.mode === 'station' && !S.ended && !S.storyTold && !S.launched) { S.storyTold = true; save(); say('Mission Control: "A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up. Yours is the only ship that can be fixed. Fit its parts, and you will hear more of the message."'); }
 if (S.ended && (S.mode === 'station' || S.mode === 'space')) showEnding();      /* [v121, the main thread] the KIS station's Mission report opens on load only at the station or in space, never on a world (its secret count is the station's) */

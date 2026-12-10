@@ -1,0 +1,17 @@
+{
+  "_about": "Version 139: the placeholder backdrops' layout (2000x1125 stage). The same boxes are the game's tap boxes (HER in the game). When Marc's pictures come, every box is measured again on them. [Proposal: the Stardust builder, 10 December]",
+  "HE01": { "kind": "out", "sky": "#e7a26b", "ground": "#b5603a",
+    "shapes": [["fins", [0,520,2000,700]], ["shelf", [0,640,2000,1125]], ["rock", [180,700,420,860]], ["rock", [1500,740,1640,820]], ["ship", [1250,560,1820,900]]] },
+  "HE02": { "kind": "out", "sky": "#e2955e", "ground": "#c47548",
+    "shapes": [["finL", [0,180,380,820]], ["finR", [1620,180,2000,820]], ["finBack", [420,300,1580,560]], ["door", [110,520,300,780]], ["door", [1700,520,1890,780]], ["doorShut", [600,400,740,540]], ["doorShut", [1260,400,1400,540]], ["path", [850,300,1150,420]], ["bench", [850,720,1150,820]], ["peg", [440,560,500,660]]] },
+  "HE03": { "kind": "out", "sky": "#e09a63", "ground": "#c07045",
+    "shapes": [["finBack", [0,260,2000,520]], ["path", [1000,330,1200,430]], ["gritStone", [1260,300,1500,780]], ["pole", [806,230,834,770]], ["jar", [640,700,740,800]], ["jar", [900,700,1000,800]], ["jar", [770,630,860,705]], ["jar", [770,810,870,905]], ["shelter", [180,500,580,590]], ["board", [210,590,550,740]], ["pathDown", [700,930,1300,1000]]] },
+  "HE04": { "kind": "in", "wall": "#8a4a2c", "ground": "#a7623d",
+    "shapes": [["blanket", [80,200,400,600]], ["blanket", [1640,200,1960,560]], ["shelf", [860,420,1240,450]], ["hook", [620,400,660,430]], ["table", [420,740,760,820]], ["fire", [1400,640,1600,760]], ["chalkJar", [1300,660,1370,730]], ["doorway", [1910,560,2000,900]]] },
+  "HE05": { "kind": "in", "wall": "#7a4228", "ground": "#99593a",
+    "shapes": [["loom", [300,300,700,760]], ["fire", [1500,620,1700,760]], ["bowl", [900,720,1020,790]], ["oldHood", [1150,700,1300,760]], ["doorway", [0,560,90,900]]] },
+  "HE06": { "kind": "out", "sky": "#e5a066", "ground": "#b9733f",
+    "shapes": [["finBack", [0,200,2000,420]], ["wall", [0,420,2000,560]], ["trough", [1300,700,1600,800]], ["fur", [1650,760,1850,860]], ["gate", [1880,560,2000,900]]] },
+  "HU1": { "kind": "close", "ground": "#6e4a32", "shapes": [["boardBig", [500,200,1500,950]]] },
+  "HU2": { "kind": "close", "ground": "#6e4a32", "shapes": [["cloth", [200,180,1800,980]]] }
+}

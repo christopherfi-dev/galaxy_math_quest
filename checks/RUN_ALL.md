@@ -632,3 +632,17 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - `python3 -I checks/promptbook_slice2_build.py` — rebuilds the slice-2 prompt books (Orrindell, Pomberra, Hethra; Ossaline's books too, once added) and checks every box has the no-text line and the camera. Expect PASS.
 
 - **134.1 and 134.2 (10 December, night, the story sample builder):** `story_sample_test.js` now also checks the store's labels (each under its own box), where the cadet stands at the Council, that the count's and the boards' screens name no maths before the first try, the words said ("tally", "bar graph" and "scale", "place value", "total"), and the word book (it opens from More, shows each word with the child's moment and a tiny picture, and keeps them after a reload). Changed: `one_screen_test.js` (the More row has "Word book"). PASS on 13b738f: `story_sample_test.js` (515 checks), `one_screen_test.js`, `voltara_quest_test.js`; and on 2db91e3: `tally_jobs_test.js`, `tally_test.js`, `finds_test.js`, `parse_check.js`, `tally_end_test.js`, `trainer_paths_test.js`. Not run: the full set, an iPad, WebKit.
+- **Version 139, Hethra slice 1 (10 December, the Stardust builder):**
+  - **New:** `node checks/hethra_test.js [folder for pictures]` (about 3 minutes). It covers SLICE_1's acceptance checks 1 to 9, plus:
+    - the way there from Databa;
+    - every look in every screen;
+    - take and put back;
+    - every miss line and both examples done together;
+    - no number shown before the cloth;
+    - a reload mid-storm and mid-count;
+    - the phone's buttons;
+    - the game's D1 rule on 10,000 seeds;
+    - the Python check.
+    - PASS (five runs in a row).
+  - **The words box:** `SAID_OUT=<dir>/hethra.jsonl node -r ./checks/said_recorder.js checks/hethra_test.js`, then `node checks/words_box_fit_check.js <dir>`: 147 lines, 0 too tall.
+  - **The placeholders:** `node design/databa_world2/data/hethra_draw_placeholders.js` draws `docs/rooms/img/he_*` again from the layout.

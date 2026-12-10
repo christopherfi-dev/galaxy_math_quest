@@ -5,7 +5,7 @@ const lines = new Map();      // text -> { mode, src }
 if (!D) for (const o of JSON.parse(fs.readFileSync(path.join(__dirname, 'visible_data', 'said_lines_2026-12-10.json'), 'utf8'))) if (o.t && o.t.length >= 20 && !lines.has(o.t)) lines.set(o.t, { mode: o.mode || 'station', src: o.src, live: [] });
 if (D) for (const f of fs.readdirSync(D).filter(f => f.endsWith('.jsonl'))) for (const l of fs.readFileSync(path.join(D, f), 'utf8').split('\n')) { if (!l) continue; let o; try { o = JSON.parse(l); } catch (e) { continue; }
   if (!o.t || o.t.length < 20) continue; const k = o.t; if (!lines.has(k)) lines.set(k, { mode: o.mode || 'station', src: f.replace('.jsonl', ''), live: [] }); if (o.h != null && o.box && ((o.vw === 1180 && o.vh === 745) || (o.vw === 820 && o.vh === 1180))) lines.get(k).live.push([o.vw, o.h, o.box]); }
-const ENTER = { station: 'goStation()', planet: 'goVoltara()', chrono: 'goChronosia()', xylo: 'goXylophora()', len: 'goLengthar()', tally: 'S.storyTold = true; goStardust()', tamber: 'goTamber()', star: 'goStardustShip()', world: 'landWorld(0)', space: 'goSpace()' };
+const ENTER = { station: 'goStation()', planet: 'goVoltara()', chrono: 'goChronosia()', xylo: 'goXylophora()', len: 'goLengthar()', tally: 'S.storyTold = true; goStardust()', tamber: 'goTamber()', hethra: 'goHethra()', star: 'goStardustShip()', world: 'landWorld(0)', space: 'goSpace()' };
 (async () => { const b = await chromium.launch(), out = [], boxes = {};
   const byMode = {}; for (const [t, o] of lines) { const m = ENTER[o.mode] ? o.mode : 'station'; (byMode[m] = byMode[m] || []).push(t); }
   for (const [W, H] of [[1180, 745], [820, 1180]]) for (const [mode, list] of Object.entries(byMode)) {
