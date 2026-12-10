@@ -2248,3 +2248,32 @@ These are Marc's words, tidied. They are not on the form above.
   3. **Tamber's shutter (TC07): yes.** Before the run, the game asks "How many beats will this way take?" (a box), and only then runs it. Sent to the Tamber builder as version 130.
   4. **128's four [Proposal]s: all as built.** The offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss. Nothing to change.
 - **The new main thread** is session `session_0175gYCWnqmhimTPLRgn4xeh`; its work branch is `claude/laughing-meitner-hyofwx` (it replaces `claude/charming-darwin-bm6rjs`). The builders were told.
+
+### 10 December — Marc: "Yes to both"
+
+- **Asked by the main thread** (each with its pick): (1) the 17 finished examples outside Tally Station become done-together help after a miss, like Tally; start now. (2) Server 0.4.5 (the Desk stays logged in while the game is open in another tab) goes into the next server update.
+- **Marc said:** "Yes to both." [Source]
+- **Done:**
+  - (1) A new builder thread, with its brief `HANDOFF_Help_After_Miss_Build_2026-12-10.md`: part A (version 131) the KIS Station's seven and the planet judging; part B (version 132) Voltara, Chronosia, Xylophora, Brindaro. A fresh thread, not the Stardust builder: that thread is very long, and a fresh one costs less to run. It follows Tally's code and tests.
+  - (2) Noted for the next server update. The server in the repository is still 0.4.4 (`VERSION` in `api/gmq-world-api.php`); the fix is written up in this file, 8 December (the `X-GMQ-Session` header call does not use the cookie). Build and test it when the next server update is made.
+
+### 10 December — "Are the builders staying faithful to the civilization?"
+
+- **Marc's words:** "Did you understood the process we did with ChatGPT to create the world and the culture of the people before we actually started building things? Like we did for tambor. Did that seem to work? Are the builders trying to stay faithful to the civilization that was created?" [Source]
+- **Checked (the main thread):** the process is `design/tamber/Tamber_Handoff_2026-12-08/design/HOW_WE_DESIGNED_TAMBER.md`; the facts are in `WORLD_AND_STORY.md` beside it. In the game (130 in progress):
+  - Faithful: the look answers tell the Oshari's life through things (the grate "scraped bright in a curve, at just the height of the far arm", the hand scraper on its hook, steps "worn hollow by small feet", three-fingered prints, the Long Night's food in the Cold Store). The four-fingered print stays a mystery ("Nobody knows"), as the package asks. Every puzzle number in the package was right.
+  - Weak: "Oshari" is in the game 3 times and "the Long Night" once, all in look answers. A child can escape the cave without learning who built it or why. The puzzle lines are the builder's own and more mechanical than the world's lines. Ilvo and Fessk, where the culture is most alive, are part 2 (not built).
+  - Nothing checks faithfulness: the build brief says "the package's story", but no test or review step compares new lines with the world's facts.
+  - The older worlds (KIS Station, Voltara, Xylophora, Brindaro, Tally Station) were built maths first, from the 2023 tasks; Chronosia's people came later (Marc's Chronosians, 9 December). The storytelling report (8 December) names "maths planned first" as a cause of the weak lines.
+- **Put to Marc [Proposal]:** (A) a short "facts to keep" page per world, named in every builder brief, and the main thread reads each new line against it before merging; (B) Tamber: a child who plays straight through still learns who the Oshari were and why they built the cave, told by things and one or two moments, not a reading screen (with part 2); (C) Marc's culture-first process for the older worlds, one world at a time.
+
+### 10 December — "Which of the galaxies need another planet?"
+
+- **Marc's words:** "Which of the galaxies need another planet which strands from a scoop and sequence I'd like to try it again with another one see what we can do and see how possible this is to do it repeatedly and get unique and creative ideas of stuff" [Source]. Read as: which galaxy and which strand of the scope and sequence lack a planet, so he can run Tamber's culture-first process again on a new one, to test whether it repeats and stays creative.
+- **Found (the main thread)** from `design/GMQ_World_Map_v1_2026-11-16.md`, `proposals/GMQ_AERO_Map_v2_2026-11-29.md` §5–6 (decision 7: the 2023 strand plan is the map of the galaxies, AERO the checklist) and `proposals/GMQ_Thin_Standards_v1_2026-12-03.md`:
+  - Numerix: Voltara, Trade, the small worlds (place value, adding and taking away). **Multiplying and dividing (3.OA.1–7, 3.NBT.3), the largest Grade 3 group and the one area needs first, has no planet:** only the station's Shield Bay, the belt levels and Chronosia's locks.
+  - Patternox: closed; Algora (its first planet) is on a test page only.
+  - Metrica: Chronosia, Xylophora, Brindaro, Tamber. The fullest.
+  - Geometrica: **empty.** Zephyron (2023) is maps, scales and coordinates, mostly not Grade 3. Shapes (3.G.1) are only on Xylophora's offcuts.
+  - Databa: Tally Station (Operation Stardust), 13 jobs on graphs and data.
+- **Put to Marc [Proposal]:** pick Numerix, a planet for multiplying and dividing; second choice Geometrica, shapes. To test that the process repeats, run each starting prompt in two fresh chats and compare.
