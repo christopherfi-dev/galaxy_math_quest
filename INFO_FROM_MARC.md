@@ -2474,3 +2474,19 @@ These are Marc's words, tidied. They are not on the form above.
 - **Why 135 and not 140:** 5d2ed64 is the newest build with a full run. 127 of 130 play tests pass; the three that failed are one timing failure under load and two out-of-date tests, all since fixed. A full run on 140 has started; the preview moves to 140 when it is clean.
 - **The reopen fault (135.5) is in this build too.** It is older than 135 (seen on 9722126), so updating the preview does not add it. It has been seen only in long tests so far.
 - **The class link is unchanged** (docs/index.html, docs/try.html). It moves only on Marc's word.
+
+### 11 December — 141 (Orrindell slice 2), 135.5 and 142 (Ossaline slice 2) merged (the main thread)
+
+- **141, Orrindell slice 2:** six more screens on placeholders. Orrindell can now be reached from Galaxy Geometrica (preview only). The puzzles:
+  - G2, which step the light patch fell on;
+  - the lie;
+  - G3, the binding cord (the way round);
+  - G4, cutting the spare glass into equal parts.
+  - Then Darkfall, and the keepsake card. "quarter" and "right angle" go in the word book.
+- **135.5:** the reopen fault could not be made to happen again in 5 Tamber runs. tamber_test now waits for the restore and records what the store held, so the next failure will show the cause. The keepsake card's code moved outside the battle cards block, which again matches the cards page byte for byte.
+- **142, Ossaline slice 2:** crossing the Flats by reading the strip; the old and new strips (20 and 20); unblocking Kettle; "When does Grumble fire next?" and why; "pattern" goes in the word book; the keepsake card "The Turning". Nobody is to blame for the blocked spout.
+- **Decided by the main thread:**
+  1. **A save guard (135.6):** a fresh game must never save over a save with progress, except through Start again, the Teacher reset or the server's "Bring it here". Why: if the reopen fault is real on an iPad, a child would lose everything; the guard stops that whatever the cause.
+  2. **G3's coils:** the right coil is not always the same size rank, so a child cannot win by "picking the second biggest".
+  3. **The coils travelling with Tib [Conflict]:** for the writer, who owns Orrindell.
+- Label: "Sketch version 142".
