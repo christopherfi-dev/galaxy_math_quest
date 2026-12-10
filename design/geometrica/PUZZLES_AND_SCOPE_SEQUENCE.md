@@ -69,8 +69,8 @@ There is no example here: it is looking, not working, and G1 has taught the corn
 ## G3. Putting the panel home (OR09; the cord from OR04)
 
 **The story:** "A panel sits true only with its setting piece. Then the binding goes all the way round, or the frost gets in."
-**In the picture:** the gap with the Long Window back in it. The setting piece goes in first: it is **the Notched Glass**. If the child hasn't found it, Tib says where he hid it. Then the **binding cord**: four coils hang on the mending table, each a different length, and the frame's groove is marked at every cell edge.
-**What the child does:** chooses the cord that goes **exactly** once round the panel's edge. Too short leaves a gap in the groove; too long leaves a loose end. The game shows either one when the cord is laid.
+**In the picture:** the gap with the Long Window back in it. The setting piece goes in first: it is **the Notched Glass**. If the child hasn't found it, Tib says where he hid it. Then the **binding cord**: four coils, sent by Ostra with Tib, wound on four spools the same size. Each spool has Ostra's tag with its length in cell edges (the game draws the number). The frame's groove is marked at every cell edge. [Changed 11 December: the coils travel with Tib; same-size spools with tags, decided by the conductor, so the child counts rather than tries every coil.]
+**What the child does:** counts the way round the marked groove and chooses the coil whose tag matches: the cord that goes **exactly** once round the panel's edge. Too short leaves a gap in the groove; too long leaves a loose end. The game shows either one when the cord is laid.
 **The numbers (per child):**
 - The right cord is the way round: 2 × (w + h) cell edges.
 - The other coils:
