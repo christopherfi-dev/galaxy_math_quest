@@ -2472,4 +2472,5 @@ These are Marc's words, tidied. They are not on the form above.
   - the story sample's Voltara (134);
   - Orrindell's and the other new worlds' designs are not in it yet.
 - **Why 135 and not 140:** 5d2ed64 is the newest build with a full run. 127 of 130 play tests pass; the three that failed are one timing failure under load and two out-of-date tests, all since fixed. A full run on 140 has started; the preview moves to 140 when it is clean.
+- **The reopen fault (135.5) is in this build too.** It is older than 135 (seen on 9722126), so updating the preview does not add it. It has been seen only in long tests so far.
 - **The class link is unchanged** (docs/index.html, docs/try.html). It moves only on Marc's word.
