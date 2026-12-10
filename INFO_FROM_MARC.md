@@ -2487,6 +2487,6 @@ These are Marc's words, tidied. They are not on the form above.
 - **142, Ossaline slice 2:** crossing the Flats by reading the strip; the old and new strips (20 and 20); unblocking Kettle; "When does Grumble fire next?" and why; "pattern" goes in the word book; the keepsake card "The Turning". Nobody is to blame for the blocked spout.
 - **Decided by the main thread:**
   1. **A save guard (135.6):** a fresh game must never save over a save with progress, except through Start again, the Teacher reset or the server's "Bring it here". Why: if the reopen fault is real on an iPad, a child would lose everything; the guard stops that whatever the cause.
-  2. **G3's coils:** the right coil is not always the same size rank, so a child cannot win by "picking the second biggest".
-  3. **The coils travelling with Tib [Conflict]:** for the writer, who owns Orrindell.
+  2. **G3's coils (changed after the writer's answer):** four spools of the same size, each with Ostra's tag giving its length in cell edges. The child counts the way round the marked groove and picks the matching tag. Why: no coil showed its length, so a child could lay coils until one fitted without working out the way round; same-size spools with no tags would make that pure trial and error.
+  3. **The coils travel with Tib:** the writer settled it; step 7 was right, and the OR04 table is fixed. No game change.
 - Label: "Sketch version 142".
