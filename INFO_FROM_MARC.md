@@ -2277,3 +2277,15 @@ These are Marc's words, tidied. They are not on the form above.
   - Geometrica: **empty.** Zephyron (2023) is maps, scales and coordinates, mostly not Grade 3. Shapes (3.G.1) are only on Xylophora's offcuts.
   - Databa: Tally Station (Operation Stardust), 13 jobs on graphs and data.
 - **Put to Marc [Proposal]:** pick Numerix, a planet for multiplying and dividing; second choice Geometrica, shapes. To test that the process repeats, run each starting prompt in two fresh chats and compare.
+
+### 10 December — "I agree to your suggestions"; Geometrica from his class's worksheets?
+
+- **Marc's words:** "I have not played the warmth job. I agree to your suggestions." [Source] Read as yes to the main thread's open picks:
+  - **Painted Chronosia (decisions 10, 12, 14):** the game draws the things the words name but the painting doesn't show; where a drawing would look wrong, the words change; the tin box washes up by the bank next to the boat. → the painted Chronosia builder, 129.3 (after 129.2, the cadet hidden behind Tim).
+  - **Tamber part 2 now,** after 130.1 → the Tamber builder, version 135. With it: a child who plays straight through learns who the Oshari were and why they built the cave (told by things and one or two moments).
+  - **The warmth job not played:** the story sample builder rewrites two more jobs the same way now (version 134); Marc judges all three together.
+  - **The shutter's wrong count: A,** as built.
+  - **A "facts to keep" page per world** (from "Are the builders staying faithful?", proposal A): Tamber's first, by the Tamber prompt-book thread (`design/tamber/TAMBER_Facts_To_Keep.md`), with a check of the built Tamber lines against it. Proposal C (the culture-first process for the older worlds) is not read as decided.
+- **Marc's words, then:** "For geometrical. I'm not saying that's what we do next, but I'm doing my class at the moment you make things like this. I feel like these things could kind of connect. It could kind of be Maid 2 quests on planets or moods or whatever... It's just an option or an idea, but we'd have to somehow make a purpose for the bath. Which have not forced to do for these sorts of worksheets because Kaem is on paper it's not necessarily something that must be done as a fun quest with an engaging payoff. Analysis?" [Source]
+  - Read as: the geometry worksheets his class is doing now could be made into quests on planets or moons in Galaxy Geometrica; on paper a worksheet needs no purpose, but in the game each needs a reason and a payoff. ("bath" = "math"; "Kaem is on paper" = "it's on paper".) **No attachment came with the message**; asked him to send the worksheets.
+  - **Put to Marc [Proposal]:** yes, as the second test of the culture-first process, with the worksheets as what the world's people need done (the skills and the decisions, not the worksheet text). Risks said plainly: copying a worksheet makes the maths the story (the 2023 problem); worksheets repeat one kind of item, while a quest needs a few big decisions that change the world (repetition goes to practice); the class may finish the unit before the world is built.

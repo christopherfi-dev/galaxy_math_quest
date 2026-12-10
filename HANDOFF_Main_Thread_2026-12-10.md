@@ -121,6 +121,14 @@ The three builders below send their reports to the old main thread (`session_017
 - A builder holds only when its next job waits on Marc. Then bring that decision to Marc at once, with a pick.
 - Asked Marc on 10 December, to free three holding builders: (1) painted Chronosia: draw the things the words name (and decision 10, the tin box); (2) Tamber part 2 now; (3) the story sample: has he played 125?
 
+### 3.6c Marc's yes of 10 December ("I agree to your suggestions"), and what went where
+- Painted Chronosia: 129.2 (the cadet hidden behind Tim; a person's words shown in a room they are not in), then 129.3 (draw what the words name: decisions 10, 12, 14).
+- Tamber: 130.1 (draw the signs, the four-fingered print, the running water; the lift's stones and the Beats box on a phone), then part 2 as 135 (Ilvo, Fessk, the map panes; the child learns who the Oshari were).
+- Tamber prompt-book thread: `design/tamber/TAMBER_Facts_To_Keep.md`, and a check of the built Tamber lines against it.
+- Story sample builder: 134, two more jobs told as a story; it names the two first.
+- Full run on 130 with 129.1: started 10 December in a worktree (`scratchpad/wt_full`, runner `scratchpad/full_run.sh`); then the preview.
+- Geometrica from Marc's class worksheets: an idea, not decided. Waiting for the worksheets (the attachment did not come).
+
 ### 3.7 Waiting on Marc, no work needed now
 - **Stay logged in for 30 days:**
   - Marc runs `docs/teacher/stay-logged-in.html` on his server (it sets `session_hours` to 720).
@@ -161,9 +169,9 @@ When he answers, record it at the end of `INFO_FROM_MARC.md` and pass it to the 
 | **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 130 ready (a8894cd) and merged into the work branch; **building 130.1** (draw the family signs, the four-fingered print and the running water; the lift's stones on a phone); part 2 waits on Marc | `claude/tamber-build-2026-12-09` |
 | **Help-after-a-miss builder** | `session_0175gYCUbUcP4DzpcZhkkj9g` | Building 131 (the KIS Station's seven and the planet judging), then 132 (Voltara, Chronosia, Xylophora, Brindaro). Brief: `HANDOFF_Help_After_Miss_Build_2026-12-10.md` | `claude/help-after-miss-2026-12-10` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); **building 133** (Tally on a phone: J3's charts, the number pad covering "Step back"; 10 December) | `claude/stardust-build-2026-11-30` |
-| **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129 on the preview; **129.1 built** (ee68a57, the re-cut), its tests running; sends "129.1 ready" | `claude/chronosia-painted-2026-12-08` |
-| **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done: the book, all 45 pictures checked. Part 2 (surface quests, map panes TC08) comes later. | `claude/tamber-2026-12-08` |
-| **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; holds until Marc has played them | `claude/story-sample-2026-12-08` |
+| **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129.1 merged (7b30d36, with 130); **building 129.2** (the cadet behind Tim), then 129.3 (draw what the words name) | `claude/chronosia-painted-2026-12-08` |
+| **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | **Writing `design/tamber/TAMBER_Facts_To_Keep.md`** and checking the built Tamber lines against it (10 December) | `claude/tamber-2026-12-08` |
+| **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; **building 134** (two more jobs as a story; Marc has not played 125 and judges all three together) | `claude/story-sample-2026-12-08` |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*` | `claude/painted-rooms-2026-11-30` |
 | **Battles-end builder** | `session_0175gYCTN8e5dUbQQ9yVfYKg` | Holds: the 20 part cards wait on Marc | `claude/battles-end-2026-12-05` |
 | **Seeing-each-other builder** | `session_0175gYCUUFmv6pUqJdsVT7WW` | Done (124.18 to 124.20); holds | `claude/shared-traces-2026-12-06` |
