@@ -2408,3 +2408,10 @@ These are Marc's words, tidied. They are not on the form above.
   8. The "You earn a card" lines go, as long as the card pop-up shows the card.
   9. Lines that name a step of the maths before the first try become Lumi's questions; help after a miss may name the step.
   10. "Your teacher is the Commander": kept if it is Marc's own words (then the Council calls the child "Cadet"); otherwise changed.
+
+### 10 December, evening — small Tally charts on a phone: (a) for now
+
+- **Decided by the main thread, on Marc's delegation:** the Tally charts still small on a phone after 133 (J12 gauges, J14, Handbook ch. 2, J5, the J4 thermometer) get the scrolling picture (`tjwiden`, as J10, J11 and J13), not a phone drawing of each chart.
+- **Why:** the class plays on iPads, where every label is 12 px or more.
+- If Marc wants phones, a phone drawing of each chart (b) comes then.
+- Not built yet (133 is merged as d660969).

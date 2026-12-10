@@ -128,3 +128,7 @@ Seen at all three sizes.
   - It is a flaky step in that test. It belongs to the painted Chronosia builder.
 - **`battle_live_test.js`:** passes (on 129, on 133, and on 133 merged). Its one failure was in a run with three lanes at once.
 - **PASS on the merged file:** tally_phone, number_pad, battle_live, tally_help, tally_bagpick, tally_end, tally_wrong, tally_test, story_sample (487 checks), tally_jobs (three sizes).
+
+## Decided (10 December, evening)
+
+**The other small charts on a phone: (a), the scrolling picture, for now.** The main thread decided, on Marc's delegation. Reason: Marc's class plays on iPads, where every label is 12 px or more, and a phone drawing of each chart is real work for a device the class does not use. If Marc wants phones, (b) then. 133 was merged into the work branch as d660969.
