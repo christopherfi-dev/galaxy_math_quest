@@ -2238,3 +2238,13 @@ These are Marc's words, tidied. They are not on the form above.
 - **Asked Marc [Proposal]:** the baby: A, keep it (a few pixels tall in the game; pick), or B, one more run (job 4). And still open: the Chronosians' heights (pick: keep), Tamber's shutter (pick: yes), 128's four [Proposal]s (pick: all as built).
 - **The handoff for the new main thread** (`HANDOFF_Main_Thread_2026-12-10.md`) is up to date.
 
+
+### 10 December — Marc: "I agree with all 4 picks" (to the new main thread)
+
+- **Marc said:** "You are the new conductor. I agree with all 4 picks. Let's move forward." [Source]
+- **Decided** (each was the main thread's pick):
+  1. **The baby (P5b): keep it.** No job 4 run. The newborn is a few pixels tall in the game.
+  2. **The Chronosians' heights: keep.** A quick grown-up is about two-thirds as tall as a slow one (the `PEOPLE` table).
+  3. **Tamber's shutter (TC07): yes.** Before the run, the game asks "How many beats will this way take?" (a box), and only then runs it. Sent to the Tamber builder as version 130.
+  4. **128's four [Proposal]s: all as built.** The offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss. Nothing to change.
+- **The new main thread** is session `session_0175gYCWnqmhimTPLRgn4xeh`; its work branch is `claude/laughing-meitner-hyofwx` (it replaces `claude/charming-darwin-bm6rjs`). The builders were told.
