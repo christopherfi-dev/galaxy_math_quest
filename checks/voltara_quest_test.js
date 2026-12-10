@@ -69,12 +69,12 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     await say('leave'); expect(await at(), /plaza/, 'leave the hall');
     // ---- count the tower: 150 sparks, 70 rods and 8 big crystals, regrouped
     await say('open tower'); expect(await p.textContent('#toy .eyebrow'), /See it first/, 'bundling is shown first'); await p.click('#try'); await p.click('#try');
-    let t = await q(); await fill([nums(t)[0] / 10]); t = await q(); const rods = nums(t).find(x => x === 85) || nums(t)[2]; await fill([Math.floor(rods / 10), rods % 10 + 1]); expect(await msg(), /Not yet/, 'a wrong regroup'); await shot('6_tower'); await fill([Math.floor(rods / 10), rods % 10]);
+    let t = await q(); await fill([nums(t)[0] / 10]); t = await q(); const rods = nums(t).find(x => x === 85) || nums(t)[2]; await fill([Math.floor(rods / 10), rods % 10 + 1]); expect(await msg(), /Count the rods left over again/, 'a wrong regroup (v134: says what the answer did)'); await shot('6_tower'); await fill([Math.floor(rods / 10), rods % 10]);
     t = await q(); const m3 = t.match(/= (\d+) big crystals, and (\d+) rods/); await fill([m3[1] * 100 + m3[2] * 10]); expect(await last(), /1,650/, 'the tower total');
     // ---- the three streets: read each board and add
     const totals = {};
     for (const street of ['Home Street', 'Market Street', 'Factory Row']) { await say('go east'); await say('use board'); const needs = (await p.locator('#toy .chips .chip').allTextContents()).map(c => nums(c).pop()), sum = needs.reduce((a, c) => a + c, 0); totals[street] = sum;
-      if (street === 'Home Street') { await p.click('#leave'); expect(await say('look zoo'), /uses 30 energy.*dark/, 'a dark place'); await say('use board'); await fill([sum + 10]); expect(await msg(), /Not yet/, 'a wrong street total'); await shot('7_street_board'); } await fill([sum]); expect(await last(), new RegExp(`needs ${sum}`), street + ' total'); }
+      if (street === 'Home Street') { await p.click('#leave'); expect(await say('look zoo'), /uses 30 energy.*dark/, 'a dark place'); await say('use board'); await fill([sum + 10]); expect(await msg(), /This street needs less than that/, 'a wrong street total (v134: the board answers)'); await shot('7_street_board'); } await fill([sum]); expect(await last(), new RegExp(`needs ${sum}`), street + ' total'); }
     // ---- back to the hall: estimate, then the exact shortage
     await walk('west', 3); await say('enter hall'); await say('use table');
     const round100 = n => Math.floor((n + 50) / 100) * 100; let labels = await p.locator('#toy .code .note').allTextContents(); await fill(labels.map(l => round100(nums(l)[0])));
