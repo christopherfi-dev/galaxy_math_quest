@@ -2421,3 +2421,11 @@ These are Marc's words, tidied. They are not on the form above.
 - **133 merged** (Tally on a phone): the phone's number pad is a strip along the bottom, and the page moves up so no button is hidden; dragged, it floats. J3's two charts stack full width on a phone.
 - **Decided by the main thread:** other small charts on a phone scroll sideways, as J10, J11 and J13 already do. A phone drawing of each chart waits until Marc wants phones. Why: the class plays on iPads, where every chart label is 12 px or more.
 - **Builders:** the Stardust builder builds Hethra slice 1 as 139; the worlds writer builds Ossaline slice 1 as 140; the Chronosia builder finds why chronosia_painted_test sometimes times out after reopening the game.
+
+### 11 December — Tamber 135.4 and Orrindell slice 1 merged as 138 (the main thread)
+
+- **135.4:** each Tamber puzzle writes one row in the teacher's record when it is done (the try, how often help was shown, and what the child found). Misses and help are kept inside Tamber's own record, not as rows, because each different row counts as a finished job for battles.
+- **Orrindell slice 1, merged as version 138** (the builder called it 136; 136 and 137 were already given). Preview only for now: Teacher > Go to Orrindell. Six screens on game-drawn placeholders ("Placeholder: painting to come"); Marc's paintings drop in by name. G1, the Moonwell gap, with help after a miss built from the child's own numbers, and Ostra's practice frame done together.
+- **Fixed at the merge:** four humming lines in Orrindell became tongue clicks and taps (the sameness check).
+- **Decided by the main thread:** Orrindell slice 2 is version 141 (the Tamber builder), and it adds the landing from Galaxy Geometrica, so Orrindell can be reached in play. This touches only the preview; the class link moves only on Marc's word.
+- **[Proposal] by the builder, kept for now:** a fourth panel, "the Dribbet" (one row taller than the gap), so that counting the sides matters. The writer may rename or drop it.
