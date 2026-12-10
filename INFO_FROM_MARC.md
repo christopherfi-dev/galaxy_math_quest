@@ -2305,3 +2305,10 @@ These are Marc's words, tidied. They are not on the form above.
 - **Found:** one finished example the list missed: Brindaro's measuring rod (the foreman's rope). It goes in part B (version 132).
 - **For Marc [Proposal]** (build note §7): the job's numbers stay the same after the example (story facts); Mission Control tells most examples; Dorr rounds its temperature, not its day; the baker serves both emergency-power steps.
 
+### 10 December — version 132 built: help after a miss on the planets (the help-after-a-miss builder)
+
+- **From Marc's "Yes."** of 10 December. [Source]
+- **Done (part B):** Voltara, Chronosia, Xylophora, Brindaro: 9 jobs, each with "Show me" and a done-together example after two misses. Build note: `proposals/GMQ_Help_After_Miss_Build_132_v1_2026-12-10.md`.
+- **The main thread asked** (10 December): the station's rover route was hard to read. Redrawn in 132.
+- **For Marc [Proposal]** (build note §7, §8): Brindaro's strip keeps only the Measuronian's request (the peg moved to the Long Hall); the Chief's tool screens stay before the offcuts; and the old climber's candle and snail: A keep, B help after a miss (the pick), C her first nudge. Not built: waiting on Marc.
+
