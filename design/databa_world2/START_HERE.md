@@ -28,11 +28,9 @@
 - **Hethra is the choice** (the conductor, 10 December).
 - **The unit is the notch**, marked in halves and quarters, not called an inch: a length on a screen cannot match a real inch (Brindaro's ruler says the same). [Proposal, the conductor's decision; Marc can change it.]
 
-## Open for Marc
-
-- The Weighing Day reward (a keepsake card would match Orrindell and Pomberra).
-- The verdict's balance (62/38). It can be made 50/50 if Marc wants each side equally often.
+- **Weighing Day's reward is a keepsake card** (the conductor, 10 December).
+- **The verdict stays 62/38:** the child's own data decides, so either valley winning is the point (the conductor, 10 December).
 
 ## Status
 
-Design files, facts page, slice 1 and the number check written. No prompt book yet.
+Design files, facts page, slice 1 and the number check written. Slice-1 prompt book: `GMQ_Hethra_Prompts_Slice1_2026-12-10.md` (12 pictures, about 30 minutes), with its attach zip.
