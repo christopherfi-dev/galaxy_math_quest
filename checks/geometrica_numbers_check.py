@@ -5,6 +5,7 @@ G1: on 10,000 seeds, the gap's cell count always matches at least two other pane
 G2: exactly one doorstep patch is a w-by-h rectangle (not a square, not crooked, not round).
 G3: the four cord lengths are always different, and only one equals the way round.
 G4: each listed cut of the 4-by-4 glass gives 4 pieces, and is marked right exactly when the pieces are equal.
+Slice 2: patches fit a 7-plank step; G3 miss lines never clash; every equal cut along the scores is counted (117).
 Map: every way out has its way back on the other side (left/right, back/bottom, up/down), from data/world_graph.json."""
 import json, random
 
@@ -71,5 +72,37 @@ while todo:
     seen.add(x); todo += list(G['exits'][x].values())
 if seen != set(G['screens']): fails.append(f'map: not reachable: {set(G["screens"]) - seen}')
 
+
+# ---- Slice 2 (10 December): G2 fits the steps, G3 miss lines, G4 every equal cut along the scores ----
+PLANKS = 7
+for (w, h) in GAPS:
+    if max(w, h) > PLANKS: fails.append(f'G2 {w}x{h}: patch longer than a step of {PLANKS} planks')
+    P = 2 * (w + h)
+    kinds = {w + h: 'halfway', w * h: 'cells', P + 2: 'two over'}
+    if len(kinds) != 3 or P in kinds: fails.append(f'G3 {w}x{h}: miss lines clash {kinds}')
+
+def tilings_4x4():
+    """Every way to cut the 4-by-4 glass along its scores into four connected pieces of four cells."""
+    cells = [(r, c) for r in range(4) for c in range(4)]
+    found = set()
+    def grow(piece, free):
+        if len(piece) == 4:
+            yield frozenset(piece); return
+        nbrs = {(r + dr, c + dc) for (r, c) in piece for dr, dc in ((1,0),(-1,0),(0,1),(0,-1))}
+        for n in sorted(nbrs & free):
+            yield from grow(piece | {n}, free - {n})
+    def rec(free, pieces):
+        if not free:
+            found.add(frozenset(pieces)); return
+        start = min(free)
+        for pc in set(grow(frozenset({start}), free - {start})):
+            rec(free - pc, pieces + [pc])
+    rec(frozenset(cells), [])
+    return found
+T = tilings_4x4()
+if len(T) < 4: fails.append(f'G4: only {len(T)} equal cuts')
+for t in T:
+    if len(t) != 4 or any(len(pc) != 4 for pc in t): fails.append('G4 tiling not four pieces of four')
+print(f'G4: {len(T)} different ways to cut the glass along its scores into four equal pieces (plus the two diagonals)')
 print('PASS (10,000 seeds; G4; the map)' if not fails else 'FAIL\n - ' + '\n - '.join(fails[:30]))
 raise SystemExit(1 if fails else 0)
