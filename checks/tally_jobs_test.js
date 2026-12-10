@@ -47,7 +47,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const has = id => p.evaluate(id => !!document.getElementById(id), id);
     const desk = () => p.evaluate(() => ($('toy').innerText || '').replace(/\s+/g, ' '));
     const msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
-    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
+    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); for (let n = 0; SAYQ.length && n < 20; n++) { sayNextPart(); while (READ.open) readOk(true); } } catch (e) {} });   // [134.4] and "Go on" through a line in parts, as a child does
     await readAll();
     want(`${name}: Mission Control asks for the visitors' book first`, /visitors' book on its stand.*What was the first month with no visits at all\?/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
     // the painted rooms thread's faces: each SAFE sign shows its room's range; the Handbook lies on the welcome crate until taken
@@ -97,7 +97,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (v.stop < 5) { await click('tjm' + (v.stop + 1)); want(`${name}: a later empty month: when did they stop?`, /none came the month before it either/.test(await msg()), await msg()); }
     await click('tjm' + v.stop);
     want(`${name}: when a job closes, the words come back`, await p.evaluate(() => getComputedStyle(document.querySelector('.log')).visibility === 'visible'));
-    want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Something on this station is eating the power.*Can you get to the Power Room and tell me what you see\?/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Something on this station is eating the power.*Can you get to the Power Room and tell me what you see\?/.test(await p.evaluate(() => lines.map(l => l.text || '').concat(SAYQ).join(' '))));   // [134.4] with the parts waiting behind "Go on"
     await readAll();
     // J3, the shuttle's log
     const cardsJ3 = await p.evaluate(() => S.cards.length);

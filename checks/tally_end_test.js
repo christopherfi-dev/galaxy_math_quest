@@ -29,7 +29,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.goto(FILE); await sleep(700);
     await p.click('#cadpick [data-cad="6"]'); await sleep(200);
     await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1400);
-    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
+    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); for (let n = 0; SAYQ.length && n < 20; n++) { sayNextPart(); while (READ.open) readOk(true); } } catch (e) {} });   // [134.4] and "Go on" through a line in parts, as a child does
     const last = () => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
     const panel = () => p.evaluate(() => $('tjob') && !$('tjob').hidden ? $('tjob').innerText + ' ' + ($('toy') ? $('toy').innerText : '') : '');
     const shot = async n => { if (OUT) { await sleep(250); await p.screenshot({ path: path.join(OUT, `end_${name}_${n}.png`) }); } };

@@ -86,7 +86,7 @@ const STAGES = [
           const door = tCueDoor(r); return { open: o.length, here: here.length, blinks, door: door && door[1], reach: !o.length || o.some(x => x.room === cur), hops, names: o.map(x => TNAME[x.room]) }; });
         if (c.open) { want(`${name}: [${label}] from ${r}: the world shows a cue toward an open job (a blinking thing, or a glowing doorway)`, c.blinks > 0 && (c.here > 0 || !!c.door), JSON.stringify(c));
           want(`${name}: [${label}] from ${r}: following the glowing doorways reaches an open job`, c.reach, JSON.stringify(c)); }
-        await p.evaluate(() => act('hint')); const hint = await last(); await p.evaluate(() => act('look')); const look = await last();
+        await p.evaluate(() => act('hint')); const hint = await last(); const look = await p.evaluate(() => { act('look'); return [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '); });   // [134.4] the look comes in two parts
         want(`${name}: [${label}] from ${r}: Hint names every open job's room, and gives no route`, !ROUTE.test(hint) && (c.open ? /^Open jobs: /.test(hint) && c.names.every(n => hint.includes(n)) : /Operation Stardust is complete/.test(hint)), hint);
         want(`${name}: [${label}] from ${r}: look names the things, the ways out, and the open jobs`, /You see: .*Ways out: .*(Open jobs: |Operation Stardust is complete)/.test(look) && !ROUTE.test(look.split('Ways out:')[1].split('.').slice(1).join('.')), look); }
       // follow the glowing doorways with real taps from far rooms, then tap the job's thing
