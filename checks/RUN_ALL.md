@@ -635,3 +635,12 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 
 - **Version 135.4, Tamber writes to the teacher's record (10 December, the Tamber builder):** `tamber_test.js` 211 checks. New part N: one row for each puzzle done, with its try, help and beats; each "what" only once; no "started" row in S.log; the Mission report shows Tamber and the puzzles started and not done; an old save is caught up once.
 - **Version 138 (built as 136), Orrindell slice 1 (10 December, the builder):** `node checks/geometrica_test.js [folder]` (about 3 minutes), 123 checks. Three sizes with a picture of every screen and close-up; four looks for every thing; the glass kept after a close and open; the shadows (a sink, the moon, the mirror's spot, the splaywalks); Ostra and the book; G1 on all six gap sizes, each wrong panel's line checked against its cells and corners; the practice frame done together; the game's own number rules on 10,000 seeds; the teacher's record.
+- **Version 141, Orrindell slice 2 (11 December, the builder):** `geometrica_test.js` 191 checks (about 5 minutes). New part I plays slice 2 through:
+  - G2 on 400 seeds, and each wrong step's line;
+  - the lie's three replies and the looking example;
+  - Tib's two lines;
+  - G3's three wrong coils on the child's numbers, its help, and the coils on 10,000 seeds;
+  - G4's unequal, count and mixed cuts, all 117 equal cuts along the scores, the diagonals, a second way and the same way, and its help;
+  - Darkfall waiting for the panel, cord and helper;
+  - the card given once, the S.log rows, and a close and reopen after Darkfall.
+- Part A takes pictures of the six new screens and of G2, G3 and G4 at three sizes. New part M checks that every line the play showed fits the 107 px words box at both iPad sizes.

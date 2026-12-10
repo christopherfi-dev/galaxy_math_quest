@@ -45,13 +45,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want(`A ${nm}: the place name`, /Orrindell · Ironslate Landing/.test(A.place), A.place);
     want(`A ${nm}: the placeholder picture (no painting yet)`, A.ph);
     await t.shot(`${nm}_or01`);
-    for (const r of ['or02', 'or03', 'or04', 'or07', 'or09']) { await t.place(r); await sleep(600); await t.shot(`${nm}_${r}`); }
+    for (const r of ['or02', 'or03', 'or04', 'or07', 'or09', 'or05', 'or06', 'or08', 'or10', 'or11', 'or12']) { await t.place(r); await sleep(600); await t.shot(`${nm}_${r}`); }
     await p.evaluate(() => { const q = OR(); q.f.metOstra = true; orTake('panel_page'); orTake('corner_glass'); orTake('hand_mirror'); }); await t.place('or09'); await sleep(300);
     await p.evaluate(() => orG1Open()); await sleep(300); await p.evaluate(() => { ORR.job.glass = true; orG1Tap('k0'); orG1Tap('c0_0'); orG1Tap('c1_0'); orG1Tap('p1'); }); await sleep(200); await t.shot(`${nm}_g1`);
     if (nm === 'phone') { const pad = await t.btns(); want('A phone: the panels and corners repeated as desk buttons', pad.some(x => /Long Window|Reed Stalk|Heron|Dribbet/.test(x)) && pad.some(x => /corner/.test(x)), pad); }
     await p.evaluate(() => { orG1Help(); }); await sleep(4800); await t.shot(`${nm}_help`);
     await p.evaluate(() => { orJobClose(); closeToy(); orCrossOpen(true); ORR.job.spot = 0; orJobSvg(orCrossSvg()); }); await sleep(200); await t.shot(`${nm}_cross`);
     await p.evaluate(() => { orJobClose(); closeToy(); orBookOpen(false); }); await sleep(200); await t.shot(`${nm}_book`);
+    await p.evaluate(() => { orJobClose(); closeToy(); orG2Open(); ORR.job.glass = true; orG2Tap('g1_0'); orG2Tap('g2_0'); orG2Tap('st2'); }); await sleep(200); await t.shot(`${nm}_g2`);
+    if (nm === 'phone') { const pad = await t.btns(); want('A phone: G2\'s steps and corners as desk buttons', pad.some(x => /Dasks/.test(x)) && pad.some(x => /top left/.test(x)), pad); }
+    await p.evaluate(() => { orJobClose(); closeToy(); OR().f.panelIn = true; orG3Open(); ORR.job.sel = 1; orJobSvg(orG3Svg(orCoils(OR().seed)[1])); }); await sleep(200); await t.shot(`${nm}_g3`);
+    await p.evaluate(() => { orJobClose(); closeToy(); orG4Open(); ['h2_0', 'h2_1', 'h2_2', 'h2_3', 'v0_2', 'v1_2'].forEach(k => ORR.job.tap(k)); }); await sleep(200); await t.shot(`${nm}_g4`);
+    await p.evaluate(() => { OR().f.panelIn = false; }); 
     const fit = await p.evaluate(() => { const v = $('tallyview').getBoundingClientRect(), j = document.querySelector('#orjob .tmj-in').getBoundingClientRect(); return { v: [v.width, v.height], j: [j.width, j.height] }; });
     want(`A ${nm}: a close-up fills the picture`, Math.abs(fit.j[0] - fit.v[0]) < 3 || Math.abs(fit.j[1] - fit.v[1]) < 3, fit);
     want(`A ${nm}: no page errors`, !errs.length, errs);
@@ -191,6 +196,117 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('G 10,000 seeds: one panel fits, at least two others of the same cells, a line for every wrong one', !G.fails.length, G.fails);
     want('G every gap size is used', Object.keys(G.gaps).length === 6 && Object.values(G.gaps).every(v => v > 1200), G.gaps); }
 
+  // ---------------- I [141]: slice 2, played through: the steps, the lie, Tib, G3, G4, the helper, Darkfall, the card
+  { await t.place('or04'); await t.idle(); await t.spot('ostra'); await t.idle(); await t.press('Talk to Ostra'); await sleep(200);
+    want('I Ostra after G1: the steps, and the reason first', /Every light keeps its mirror's shape/.test(await t.last()));
+    await t.place('or03'); await t.idle(); await t.spot('toOR06'); await t.idle(); await sleep(800);
+    want('I the ladder is down; walking up says where you are', await p.evaluate(() => OR().room === 'or06') && /Up among the roofs/.test(await t.last()), await t.last());
+    await t.spot('toOR03'); await t.idle(); await sleep(800); want('I walking back down says Hollowreach', await p.evaluate(() => OR().room === 'or03') && /Hollowreach/.test(await t.last()));
+    await t.spot('toOR05'); await t.idle(); await sleep(800); want('I the hurdle is lifted: the dark-step lane, and its line', await p.evaluate(() => OR().room === 'or05') && /dark-step lane/.test(await t.last()));
+    await t.spot('bram'); await t.idle(); await t.press('Talk to Bram'); await sleep(200); want('I Bram before the steps are read: no lie yet', /Steps are steps/.test(await t.last()));
+    await t.spot('toOR12'); await t.idle(); want('I the ladder up is Bram\'s: shut', await p.evaluate(() => OR().room === 'or05'));
+    // G2's numbers, on every gap
+    const G2 = await p.evaluate(() => { const out = []; const keep = OR().seed; for (let s = 1; s < 400; s++) { OR().seed = s; const [w, h] = orGapOf(s), P = [0, 1, 2, 3].map(i => orG2Patch(i, s)), L = orG2Lay(0), c = L.c;
+        P.forEach((q, i) => { if (q.pts) { const xs = q.pts.map(z => z[0]), ys = q.pts.map(z => z[1]), x0 = orG2Lay(i).x0, y0 = orG2Lay(i).y0; if (Math.min(...xs) < x0 - .8 * c - 1 || Math.max(...xs) > x0 + 7 * c + .8 * c + 1 || Math.min(...ys) < y0 || Math.max(...ys) > y0 + 7 * c) out.push(s + ' off the step ' + q.k); } });
+        const match = P.filter(q => q.square && ((q.pw === w && q.ph === h) || (q.pw === h && q.ph === w)) && q.pw !== q.ph).map(q => q.k); if (match.join() !== 'dask') out.push(s + ' match ' + match);
+        const m = P.find(q => q.k === 'moss'); if (!(m.pw === m.ph && (m.pw === w || m.pw === h))) out.push(s + ' moss ' + m.pw); } OR().seed = keep; return out; });
+    want('I G2 on 400 seeds: only the Dasks\' patch is w by h with square corners; the Mosses\' is w by w or h by h; every patch fits its seven planks', !G2.length, G2);
+    await t.spot('orrow_step'); await t.idle(); await t.press('Look at the light'); await sleep(300);
+    want('I G2 fills the picture: four steps, no number drawn', await p.evaluate(() => ORR.job && ORR.job.kind === 'g2' && ![...document.querySelectorAll('#orjob text')].some(e => /\d/.test(e.textContent))));
+    await t.press('Hold up the corner glass'); await sleep(100); await t.k('g1_0'); await sleep(100); want('I the corner glass on the Orrows\' patch: it rocks', /rocks/.test(await t.last()));
+    await t.k('g2_1'); await sleep(100); want('I on the Dasks\' patch: it sits flat', /sits flat/.test(await t.last()));
+    await t.press('Put the glass away'); await sleep(100);
+    await t.k('st3'); await t.press('This step'); await sleep(200); want('I the round step: its own line', /That light is round/.test(await t.last()));
+    await t.k('st0'); await t.press('This step'); await sleep(200); want('I the Mosses\' step: its own line, and Ostra\'s pointer after the second miss', /all four sides are the same/.test(await t.last()) && /count the planks/.test(await t.last()));
+    await t.k('st1'); await t.press('This step'); await sleep(200); want('I the Orrows\' step: its own line', /look at its corners/.test(await t.last()));
+    await t.k('st2'); await t.press('This step'); await sleep(200);
+    const wh = await p.evaluate(() => orGap()); want('I the Dasks\' step: the child\'s own numbers', new RegExp(`^${wh[0]} planks by ${wh[1]}, and four square corners`).test(await t.last()), await t.last());
+    await t.press('Back'); await sleep(200);
+    // the lie
+    await t.spot('bram'); await t.idle(); await t.press('Talk to Bram'); await sleep(200); want('I Bram\'s lie, with three replies', /old round mirror/.test(await t.last()) && (await t.btns()).length === 3, await t.btns());
+    await t.press('Your mirror is too small for that patch.'); await sleep(200); want('I the size reply: its own line; the ladder still shut', /Size won't prove anything/.test(await t.last()) && await p.evaluate(() => !OR().f.lie));
+    await t.press('Answer Bram again'); await sleep(200); await t.press('Can I see your old mirror?'); await sleep(200); want('I the second miss: its line, then the looking example', /You need a reason/.test(await t.last()) && (await t.btns()).includes('Go on'));
+    await t.press('Go on'); await sleep(200); want('I the Hollins\' round step, as an example', /Hollins/.test(await t.last()));
+    await t.press('Long, with square corners'); await sleep(200); want('I the example: a wrong answer says what it did', /curves all the way round/.test(await t.last()));
+    await t.press('Look again'); await sleep(150); await t.press('Round'); await sleep(150); await t.press('Answer Bram'); await sleep(200);
+    await t.press('A round mirror makes a round patch. This one has four square corners.'); await sleep(200); want('I the right reply: "...Go up, then."', /Go up, then/.test(await t.last()) && await p.evaluate(() => OR().f.lie));
+    await t.spot('toOR12'); await t.idle(); await sleep(800); want('I up the ladder: the Dask porch, and its line', await p.evaluate(() => OR().room === 'or12') && /Dask porch/.test(await t.last()));
+    // Tib
+    await t.spot('tib'); await t.idle(); await t.press('Talk to Tib'); await sleep(200); want('I Tib owns up', /It was me/.test(await t.last()));
+    await t.press('Go on'); await sleep(200); want('I Tib\'s line about the piece follows what the child found', /You found it. Under the stone/.test(await t.last()), await t.last());
+    const other = await p.evaluate(() => { const q = OR(), g = q.got.notched_glass; q.got.notched_glass = false; const f = orTib.toString(); q.got.notched_glass = g; return /Under the loose stone, by the hut/.test(f); }); want('I ...and the other way, when the child has not found it', other);
+    await t.press('Go on'); await sleep(200); want('I the Long Window and the coils carried, Tib along', await p.evaluate(() => orHas('long_window') && orHas('coils') && OR().f.tib));
+    await t.spot('wenna'); await t.idle(); await t.press('Talk to Granny Wenna'); await sleep(200); want('I Granny Wenna', /hungry dribbet/.test(await t.last()));
+    // the short way: the Leaning Stones
+    await t.spot('toOR05'); await t.idle(); await sleep(800); await t.spot('toOR08'); await t.idle(); await sleep(800); want('I the Leaning Stones', await p.evaluate(() => OR().room === 'or08') && /Leaning Stones/.test(await t.last()));
+    await t.spot('tibs_glove'); await t.idle(); await t.press('Take the glove'); await sleep(200); want('I Tib\'s glove: "My glove!"', /My glove/.test(await t.last()));
+    await t.spot('stuck_dribbet'); await t.idle(); await t.press('Help it down'); await sleep(200); want('I the stuck dribbet helped down', /slides off happily/.test(await t.last()));
+    const moon = await p.evaluate(() => OR().moon); await t.spot('toOR10'); await t.idle(); await sleep(400);
+    if (await p.evaluate(() => !!ORR.job)) { await p.evaluate(() => { if (orHas('hand_mirror')) { ORR.job.spot = 0; } }); for (let i = 0; i < 4 && await p.evaluate(() => ORR.job && ORR.job.kind === 'cross'); i++) { await p.evaluate(() => { const J = ORR.job; if (J.pos < J.n) J.spot = J.pos; }); await t.press('Step forward'); await sleep(200); if ((await t.btns()).includes('Go on')) { await t.press('Go on'); break; } } }
+    await sleep(800); want('I over the stones to the Helpers\' slope (the moon was ' + moon + ')', await p.evaluate(() => OR().room === 'or10'));
+    await t.spot('rest_stone'); await t.idle(); await t.press('Wait for Darkfall'); await sleep(200); want('I Darkfall waits for the Moonwell to be whole', /Not yet|gap/.test(await t.last()) && await p.evaluate(() => !OR().f.darkfall));
+    await t.spot('fallen_helper'); await t.idle(); await t.press('Lift it with Tib'); await sleep(200); want('I the helper lifted with Tib: four slots', /four slots/.test(await t.last()) && await p.evaluate(() => OR().f.helperLifted));
+    // G3
+    await t.spot('toOR09'); await t.idle(); await sleep(800); await t.spot('gap'); await t.idle(); await t.press('Set the notched glass, then the panel'); await sleep(200);
+    want('I the notched glass and the panel go home', /Only it fits/.test(await t.last()) && await p.evaluate(() => OR().f.panelIn));
+    await t.press('Bind it'); await sleep(300);
+    const coils = await p.evaluate(() => orCoils(OR().seed)), [w, h] = await p.evaluate(() => orGap()), P = 2 * (w + h), N = w * h;
+    want('I G3: no number drawn; four coils', await p.evaluate(() => ![...document.querySelectorAll('#orjob text')].some(e => /\d/.test(e.textContent)) && document.querySelectorAll('#orjob [data-k^="co"]').length === 4));
+    const lay = async len => { await p.evaluate(() => { ORR.job.helped = true; }); await t.k('co' + coils.indexOf(len)); await t.press('Lay this cord'); await sleep(250); return t.last(); };
+    want('I G3 halfway: its line', /stops halfway round/.test(await lay(w + h)));
+    want('I G3 the cells\' count: the child\'s own N, and the outside', new RegExp(`${N} is how many cells are inside`).test(await lay(N)));
+    want('I G3 two over: a loose end', /two edges more/.test(await lay(P + 2)));
+    await t.press('Show me'); await sleep(300); await sleep(4000); want('I G3 help: the game counts one cell\'s four edges', /Four edges round one cell/.test(await t.last()) || /count the rest/.test(await t.last()), await t.last());
+    await sleep(3500); want('I G3 help: together, then the child', /count the rest/.test(await t.last()), await t.last());
+    const tapEdges = async () => { const ks = await p.evaluate(() => [...document.querySelectorAll('#orjob [data-k]')].map(e => e.dataset.k).filter(k => !/^i/.test(k))); for (const k of ks) await t.k(k); };
+    await tapEdges(); await sleep(200); want('I G3 help: six edges for two cells', /Six edges/.test(await t.last()));
+    await t.k('iv0'); await sleep(100); want('I G3 help: an inside line is not the way round', /inside the piece/.test(await t.last()));
+    await tapEdges(); await sleep(200); want('I G3 help: the child counts eight', /"Eight,"/.test(await t.last())); await t.press('Back to the Long Window'); await sleep(300);
+    want('I G3 the right coil: bound, Ostra\'s line', /not a hair over/.test(await lay(P)) && await p.evaluate(() => OR().f.bound)); await t.press('Back'); await sleep(200);
+    const G3 = await p.evaluate(() => { const out = []; for (let s = 1; s <= 10000; s++) { const [w, h] = orGapOf(s), L = orCoils(s), P = 2 * (w + h); if (new Set(L).size !== 4 || L.filter(x => x === P).length !== 1 || L.indexOf(w * h) < 0 || L.indexOf(w + h) < 0 || L.indexOf(P + 2) < 0) out.push(s); } return out; });
+    want('I G3 on 10,000 seeds: four different coils, one the way round', !G3.length, G3.slice(0, 5));
+    // G4
+    await t.place('or04'); await t.idle(); await t.spot('ostra'); await t.idle(); await t.press('Talk to Ostra'); await sleep(200); want('I Ostra\'s G4 ask, the reason first', /someone's step goes soft/.test(await t.last()));
+    await t.press('Look at the glass'); await sleep(300); want('I G4 fills the picture: the glass scored 4 by 4, no number', await p.evaluate(() => ORR.job && ORR.job.kind === 'g4' && document.querySelectorAll('#orjob [data-k^="h"], #orjob [data-k^="v"]').length === 24 && ![...document.querySelectorAll('#orjob text')].some(e => /\d/.test(e.textContent))));
+    const cut = async ks => { await p.evaluate(() => { ORR.job.helped = true; }); for (const k of ks) await t.k(k); await t.press('Cut the glass'); await sleep(250); const l = await t.last(); await sleep(1900); return l; };
+    want('I G4 unequal pieces: chalk dots, "more cells than that one"', /more cells than that one/.test(await cut(['h1_0', 'h1_1', 'h1_2', 'h1_3', 'v1_1', 'v2_1', 'v3_1', 'v1_2', 'v2_2', 'v3_2'])));
+    want('I G4 three pieces: "four slots. You would have 3"', /You would have 3 pieces/.test(await cut(['h1_0', 'h1_1', 'h1_2', 'h1_3', 'h2_0', 'h2_1', 'h2_2', 'h2_3'])));
+    want('I G4 a score and a diagonal at once: the clean-break line', /only along its scores, or from corner to corner/.test(await cut(['d0', 'h2_0'])));
+    const judge = await p.evaluate(() => { const out = []; const T = n => n; const cross = orG4Judge(['h2_0', 'h2_1', 'h2_2', 'h2_3', 'v0_2', 'v1_2', 'v2_2', 'v3_2']), strips = orG4Judge(['v0_1', 'v1_1', 'v2_1', 'v3_1', 'v0_2', 'v1_2', 'v2_2', 'v3_2', 'v0_3', 'v1_3', 'v2_3', 'v3_3']), Ls = orG4Judge(['v0_3', 'v1_3', 'h1_0', 'h1_1', 'h1_2', 'v1_1', 'v2_1', 'h2_1', 'h2_2', 'h3_1', 'h3_2', 'v2_3', 'h3_3', 'v3_1', 'v0_1']);
+      const diag = orG4Judge(['d0', 'd1']), off = orG4Judge(['h2_0', 'h2_1', 'v0_2', 'v1_2', 'v2_2', 'v3_2', 'h2_2', 'h2_3', 'v1_1']);
+      return { cross: cross.k, strips: strips.k, diag: diag.k, half: orG4Judge(['h2_0', 'h2_1', 'h2_2', 'h2_3']).k + orG4Judge(['h2_0', 'h2_1', 'h2_2', 'h2_3']).n, dangling: orG4Judge(['h2_0', 'h2_1', 'h2_2', 'h2_3', 'v0_2', 'v1_2', 'v2_2', 'v3_2', 'v0_1']).k }; });
+    want('I G4 judged: the cross, the strips and the diagonals are equal; a half is 2; a cut part way splits nothing', judge.cross === 'ok' && judge.strips === 'ok' && judge.diag === 'ok' && judge.half === 'count2' && judge.dangling === 'ok', judge);
+    const nT = await p.evaluate(() => { const tilings = new Set(), out = { n: 0, bad: 0 }, key = P => P.map(q => q.slice().sort((x, y) => x - y).join('.')).sort().join('|');
+        const nb = i => [i - 4, i + 4, i % 4 ? i - 1 : -1, i % 4 < 3 ? i + 1 : -1].filter(j => j >= 0 && j < 16);
+        const grow = (piece, free, acc) => { if (piece.length === 4) { acc.add(piece.slice().sort((x, y) => x - y).join('.')); return; } const ns = new Set(); piece.forEach(i => nb(i).forEach(j => { if (free.has(j)) ns.add(j); })); ns.forEach(j => { free.delete(j); grow(piece.concat([j]), free, acc); free.add(j); }); };
+        const rec = (free, pieces) => { if (!free.size) { tilings.add(key(pieces)); return; } const st = Math.min(...free); free.delete(st); const acc = new Set(); grow([st], free, acc); free.add(st);
+          acc.forEach(ps => { const pc = ps.split('.').map(Number); pc.forEach(i => free.delete(i)); rec(free, pieces.concat([pc])); pc.forEach(i => free.add(i)); }); };
+        rec(new Set([...Array(16).keys()]), []);
+        tilings.forEach(t => { const pid = {}; t.split('|').forEach((q, n) => q.split('.').forEach(i => { pid[i] = n; })); const marks = [];
+          for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const i = r * 4 + c; if (c < 3 && pid[i] !== pid[i + 1]) marks.push(`v${r}_${c + 1}`); if (r < 3 && pid[i] !== pid[i + 4]) marks.push(`h${r + 1}_${c}`); }
+          out.n++; if (orG4Judge(marks).k !== 'ok') out.bad++; }); return out; });
+    want('I G4: every one of the 117 ways to cut along the scores into four pieces of four cells is accepted (as the writer\'s check counts)', nT.n === 117 && nT.bad === 0, nT);
+    await t.press('Show me'); await sleep(2200); want('I G4 help: the game cuts a strip of two', /Lift one onto the other/.test(await t.last()));
+    await t.k('half'); await sleep(1600); want('I G4 help: the halves match; together a 2 by 2', /You cut across/.test(await t.last()));
+    await t.k('mid'); await sleep(200); want('I G4 help: four quarters, then back', /Four quarters/.test(await t.last()) && (await t.btns()).includes('Back to the big glass')); await t.press('Back to the big glass'); await sleep(300);
+    want('I G4 right: the cross; "Four quarters. Half of a half"; the word book gets "quarter"', /Half of a half/.test(await cut(['h2_0', 'h2_1', 'h2_2', 'h2_3', 'v0_2', 'v1_2', 'v2_2', 'v3_2'])) && await p.evaluate(() => !!(S.words && S.words.quarter && S.words.rightangle) && orHas('panes')));
+    await t.press('Cut another way'); await sleep(300); want('I a second way: "Glass can be shared many ways"', /shared many ways/.test(await cut(['d0', 'd1'])));
+    await t.press('Cut another way'); await sleep(300); want('I the same way again: "Another way?"', /same way as before/.test(await cut(['d0', 'd1']))); await t.press('Back'); await sleep(200);
+    // the helper, Darkfall, the card
+    await t.place('or10'); await t.idle(); await t.spot('fallen_helper'); await t.idle(); await t.press('Fit the four panes'); await sleep(200); want('I the panes in the helper; it stands again', /stands again/.test(await t.last()) && await p.evaluate(() => OR().f.helperUp));
+    await t.spot('rest_stone'); await t.idle(); await t.press('Wait for Darkfall'); await sleep(300); want('I Darkfall: the moon sets, the Moonwell throws its light', /moon slides down behind the hills/.test(await t.last()) && await p.evaluate(() => OR().f.darkfall));
+    await t.press('Go on'); await sleep(200); await t.shot('ipad_darkfall');
+    await t.place('or07'); await t.idle(); await t.spot('toOR03'); await t.idle(); await sleep(800); await t.idle(); want('I back in Hollowreach: every step glows', /doorsteps of Hollowreach glow blue/.test(await t.last()));
+    await t.press('Go on'); await sleep(200); want('I the Dasks climb home', /Granny Wenna last/.test(await t.last())); await t.press('Go on'); await sleep(300);
+    const card = await p.evaluate(() => { const c = S.cards.filter(x => x && x.id === 'OR-MOONWELL'); return { n: c.length, keep: c[0] && c[0].keep, svg: c[0] ? GMQCards.plainSVG ? '' : '' : '' }; });
+    want('I Ostra gives the keepsake card, once, with no battle numbers', card.n === 1 && card.keep && /four hands/.test(await t.last()), card);
+    await p.evaluate(() => { orHomecoming(); }); want('I the card is never given twice', await p.evaluate(() => S.cards.filter(x => x && x.id === 'OR-MOONWELL').length === 1));
+    const rows = await p.evaluate(() => S.log.filter(l => /^Orrindell/.test(l.what)).map(l => l.what));
+    want('I the teacher\'s record: G1, G2, the lie, G3, G4, each once', ['which panel is gone', 'whose step holds the light', 'Bram\'s round mirror', 'binding the panel home', 'sharing the light'].every(x => rows.filter(r => r.indexOf(x) >= 0).length === 1), rows);
+    { const q = await ctx.newPage(); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(1500);
+      const back = await q.evaluate(() => ({ mode: S.mode, f: S.orr && S.orr.f, card: S.cards.some(c => c && c.id === 'OR-MOONWELL') }));
+      want('I closed and opened again after Darkfall: the panel, the cord, the helper, Darkfall and the card kept', back.mode === 'orrindell' && back.f.panelIn && back.f.bound && back.f.helperUp && back.f.darkfall && back.card, back); await q.close(); } }
+
   // ---------------- H: typed words; the teacher's way only; the report
   await t.place('or01'); await t.idle();
   await t.type('look under bench'); want('H typed "look under bench"', /A loose stone/.test(await t.last()));
@@ -198,9 +314,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.type('look behind pole'); want('H typed "look behind pole"', /marsh/i.test(await t.last()));
   await t.type('go north'); await t.idle(); await sleep(600); want('H typed "go north": to the marsh path', await p.evaluate(() => OR().room === 'or02'));
   await t.type('fly'); want('H fly away from the ship: not here', /back at Ironslate Landing/.test(await t.last()));
-  await t.type('go west'); want('H the way to the reed beds: not yet', /Not yet/.test(await t.last()));
+  await t.type('go west'); await t.idle(); await sleep(600); want('H [141] typed "go west": the Reed Beds are open after G1', await p.evaluate(() => OR().room === 'or11') && /Reed Beds/.test(await t.last()));
   { const rep = await p.evaluate(() => { showEnding(); const r = $('report').textContent; $('report').hidden = true; return r; }); want('H the Mission report shows Orrindell', /Orrindell: which panel is gone/.test(rep)); }
-  { const sp = await p.evaluate(() => { S.mode = 'space'; S.at = 'geometrica'; SP.to = null; const out = []; const o = window.say; let got = ''; const f = x => { got = x; }; act('land orrindell'); return { mode: S.mode }; }); want('H no landing on Orrindell from space (preview only)', sp.mode !== 'orrindell', sp); }
+  { const sp = await p.evaluate(() => { S.mode = 'space'; S.at = 'metrica'; SP.to = null; act('land orrindell'); const a = S.mode; S.at = 'geometrica'; const here = hereWords().map(w => w[0]); act('land orrindell'); return { a, b: S.mode, here }; });
+    want('H [141] in play: Orrindell is landed on from Galaxy Geometrica, not from elsewhere', sp.a !== 'orrindell' && sp.b === 'orrindell' && sp.here.includes('land orrindell'), sp); }
+  // ---------------- M: every line the play showed fits the words box (107 px), at both iPad sizes
+  { const said = [...new Set(await p.evaluate(() => window.__said))].filter(x => x && x.length > 20);
+    for (const [nm, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180]]) { const c = await b.newContext({ viewport: { width: w, height: h } }), q = await c.newPage(); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(800);
+      await q.evaluate(() => { skipIntro(); goOrrindell(); }); await sleep(1400);
+      const tall = await q.evaluate(list => { try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); const out = []; list.forEach(x => { say(x); const L = $('log'), nw = L.querySelector('.new'); if (nw && nw.offsetHeight > L.parentNode.clientHeight + 1) out.push([Math.round(nw.offsetHeight), L.parentNode.clientHeight, x.slice(0, 70)]); }); return out; }, said);
+      want(`M ${nm}: all ${said.length} lines fit the words box`, !tall.length, tall.slice(0, 10)); await c.close(); } }
   want('H no page errors in the play-through', !errs.length, errs.join(' | '));
   await b.close();
   console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS'));
