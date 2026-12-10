@@ -409,6 +409,14 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tallyview[data-mode="tally"] .rm-wrap[data-world="chrono"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="station"], #tallyview[data-mode="chrono"] #tjob { display: none !important; }
 /* [127] a third painted world, Tamber: each mode shows its own stage; a Tamber puzzle fills the picture (#tamjob) */
 #tallyview[data-mode="tally"] .rm-wrap[data-world="tamber"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="tamber"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="station"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="chrono"], #tallyview[data-mode="tamber"] #tjob, #tallyview:not([data-mode="tamber"]) #tamjob { display: none !important; }
+/* [136] a fourth painted world, Orrindell (preview only): its own stage; its close-ups fill the picture (#orjob) */
+#tallyview[data-mode="tally"] .rm-wrap[data-world="orrindell"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="orrindell"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="orrindell"], #tallyview[data-mode="orrindell"] .rm-wrap:not([data-world="orrindell"]), #tallyview[data-mode="orrindell"] #tjob, #tallyview[data-mode="orrindell"] #tamjob, #tallyview:not([data-mode="orrindell"]) #orjob { display: none !important; }
+#orjob { position: absolute; inset: 0; z-index: 16; background: #050a12; display: flex; align-items: center; justify-content: center; }
+#orjob[hidden] { display: none; }
+#orjob .tmj-in { position: relative; }
+#orjob .tmj-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#orjob .tmj-svg [data-k] { cursor: pointer; }
+.toy .orpad .btn { min-height: 44px; } .toy .orpad .btn.on { border-color: #ffd34d; box-shadow: 0 0 0 3px #ffd34d; }
 #tamjob { position: absolute; inset: 0; z-index: 16; background: #050a12; display: flex; align-items: center; justify-content: center; }
 #tamjob[hidden] { display: none; }
 #tamjob .tmj-in { position: relative; }
@@ -533,7 +541,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 135</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 138</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -543,7 +551,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <section class="box" id="cards" data-m="cards" aria-label="Your cards"></section>
   <section class="box" id="wordbook" data-m="words" aria-label="Your word book"></section>
   <div id="teacherbox" data-m="teacher">
-  <p class="tbar"><span class="lab">Teacher</span><button class="word" type="button" id="t_volt">Go to Voltara</button><button class="word" type="button" id="t_stn">Go to the station</button><button class="word" type="button" id="t_space">Go to space</button><button class="word" type="button" id="t_chr">Go to Chronosia</button><button class="word" type="button" id="t_tam">Go to Tamber</button><button class="word" type="button" id="t_xyl">Go to Xylophora</button><button class="word" type="button" id="t_len">Go to Brindaro</button><button class="word" type="button" id="t_std">Go to Stardust</button><button class="word" type="button" id="t_tpow">Tally: power back</button><span class="note" id="t_now"></span></p>
+  <p class="tbar"><span class="lab">Teacher</span><button class="word" type="button" id="t_volt">Go to Voltara</button><button class="word" type="button" id="t_stn">Go to the station</button><button class="word" type="button" id="t_space">Go to space</button><button class="word" type="button" id="t_chr">Go to Chronosia</button><button class="word" type="button" id="t_tam">Go to Tamber</button><button class="word" type="button" id="t_orr">Go to Orrindell</button><button class="word" type="button" id="t_xyl">Go to Xylophora</button><button class="word" type="button" id="t_len">Go to Brindaro</button><button class="word" type="button" id="t_std">Go to Stardust</button><button class="word" type="button" id="t_tpow">Tally: power back</button><span class="note" id="t_now"></span></p>
   <section class="box" id="stars" aria-label="Your star chart"></section>
   <details class="box">
     <summary>For the teacher: what this sketch shows</summary>
@@ -1270,12 +1278,12 @@ function hereWords() { if (!S || widget || S.mode === 'intro' || S.mode === 'arr
   if (S.mode === 'xylo') return xHere();
   if (S.mode === 'len') return lHere();
   if (S.mode === 'tally') return tHere();
-  if (S.mode === 'tamber') return tmHere();      /* [127] */
+  if (S.mode === 'tamber') return tmHere(); if (S.mode === 'orrindell') return orHere();      /* [127] */
   if (S.mode === 'star') return sHere();
   if (S.mode === 'world') return wThings(wKit(WORLD().at)).map(t => [t.words[t.words.length - 1].indexOf(' ') > 0 ? t.words[0] : t.words[0], t.label]);
   return S.at === 'numerix' && !SP.to ? [['land', 'land on Voltara'], ['trade', 'trade beacon'], ['practice', 'belt practice']].concat(tradeOpen() && (has('blantern') || (S.lant || {}).glass) && !has('stone') && !has('lantern') ? [['trade glow stone', 'glow stones']] : []).concat(worldsOpen().length ? [['land small worlds', 'small worlds']] : []).concat(Object.keys(GAL).filter(g => g !== 'numerix').map(g => ['fly to ' + g, GAL[g].name])) : (S.at === 'metrica' && !SP.to ? [['land', 'land on Chronosia'], ['land xylophora', 'land on Xylophora'], ['land brindaro', 'land on Brindaro'], ['land tamber', 'land on Tamber']] : S.at === 'databa' && !SP.to ? [['dock', 'dock at Tally Station']] : S.at === 'station' && !SP.to ? [['dock', 'dock at the station']] : []).concat(Object.keys(GAL).filter(g => SP.to || g !== S.at).map(g => ['fly to ' + g, GAL[g].name])); }
 /* ways to go, as words to tap [Source: Marc, 2026-11-19: "Can you also add West East north and south as buttons to tap?"] */
-function dirWords() { if (!S || widget) return []; return S.mode === 'station' ? ['north', 'south', 'east', 'west'] : S.mode === 'len' ? ['west', 'east'].filter(d => LSC[LEN().sc][d[0]]) : S.mode === 'planet' || S.mode === 'world' ? ['west', 'east'] : (S.mode === 'chrono' && C().at === 'map') || S.mode === 'xylo' || (S.mode === 'star' && SD().at === 'map') ? ['north', 'south', 'east', 'west'] : S.mode === 'tally' ? [['n', 'north'], ['s', 'south'], ['e', 'east'], ['w', 'west'], ['u', 'up'], ['d', 'down']].filter(d => (TBOARD[TS().room] || {})[d[0]]).map(d => d[1]) : S.mode === 'tamber' && !TAM.job ? ['left', 'right', 'back', 'down'].filter(d => (TMR[TM().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : []; }      /* [135.3] Tamber's ways out as Go words (found playing: none were shown) */
+function dirWords() { if (!S || widget) return []; return S.mode === 'station' ? ['north', 'south', 'east', 'west'] : S.mode === 'len' ? ['west', 'east'].filter(d => LSC[LEN().sc][d[0]]) : S.mode === 'planet' || S.mode === 'world' ? ['west', 'east'] : (S.mode === 'chrono' && C().at === 'map') || S.mode === 'xylo' || (S.mode === 'star' && SD().at === 'map') ? ['north', 'south', 'east', 'west'] : S.mode === 'tally' ? [['n', 'north'], ['s', 'south'], ['e', 'east'], ['w', 'west'], ['u', 'up'], ['d', 'down']].filter(d => (TBOARD[TS().room] || {})[d[0]]).map(d => d[1]) : S.mode === 'orrindell' && !ORR.job ? ['left', 'right', 'back', 'down'].filter(d => (ORR_R[OR().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : S.mode === 'tamber' && !TAM.job ? ['left', 'right', 'back', 'down'].filter(d => (TMR[TM().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : []; }      /* [135.3] Tamber's ways out as Go words (found playing: none were shown) */
 function drawDirs() { const el = $('dirs'); let d = []; try { d = dirWords(); } catch (e) {} const sig = d.join(); if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.hidden = !d.length; el.innerHTML = '<span class="lab">Go</span>' + d.map(x => `<button class="word dir" type="button" data-d="${x}">${x}</button>`).join(''); el.querySelectorAll('button').forEach(b => b.onclick = () => act('go ' + b.dataset.d)); }
 function drawWords() { fitSoon(); drawDirs(); try { tRadioRow(); if (S && S.mode !== 'station') sBtnsHide(); } catch (e) {} if (S && drawWords.m !== S.mode) { drawWords.m = S.mode; try { drawBag(); } catch (e) {} }      /* the doing words fit the kind of place */
   let list = []; try { list = hereWords(); } catch (e) {} const el = $('nouns'), sig = S ? S.mode + '|' + list.map(x => x[0]).join(',') : ''; if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.hidden = !list.length;
@@ -1402,9 +1410,9 @@ function drawBag() { { const sb = $('sbtns'); if (sb) sb.classList.toggle('keep'
     CHIPN = ''; $('cmd').value = v + ' '; mark(); if (v === 'go') say(S.mode === 'station' ? 'Go where? Type north, south, east or west. Or tap the floor.' : 'Go where? Tap a word below. Or tap the picture.'); });
   /* [Marc, 2026-11-21, agreed: Bag Options, choice C] The bag folds: things from this place first, then "+ N more" for the rest. A tap opens them. The row stays short however much a cadet carries. */
   { if (bagMode !== S.mode) { bagOpen = false; bagMode = S.mode; } const home = BAGHOME[S.mode] || [], mine = S.inv.filter(i => home.includes(i)), rest = S.inv.filter(i => !home.includes(i)), chip = i => `<button class="word item" type="button" data-i="${i}">${ITEMS[i]}</button>`;
-    const xl = (S.mode === 'xylo' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length) ? (bagOpen || S.tally.pocket.length <= 5 ? S.tally.pocket : S.tally.pocket.slice(0, 4)).map(k => `<button class="word item" type="button" data-tp="${k}">${k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k}</button>`).join('') : '') + (S.mode === 'tamber' && S.tam && S.tam.bag.length ? S.tam.bag.map(k => `<button class="word item" type="button" data-tm="${k}">${tmItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'tally' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && S.tally.pocket.length > 5 && !S.inv.length ? `<button class="word fold" type="button" data-fold="1">${bagOpen ? 'fewer' : '+ ' + (S.tally.pocket.length - 4) + ' more'}</button>` : '');      /* [v121] the Bag goes between worlds, and folds when it is full */      /* [v113] what the cadet carries on Tally Station */
+    const xl = (S.mode === 'xylo' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length) ? (bagOpen || S.tally.pocket.length <= 5 ? S.tally.pocket : S.tally.pocket.slice(0, 4)).map(k => `<button class="word item" type="button" data-tp="${k}">${k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k}</button>`).join('') : '') + (S.mode === 'tamber' && S.tam && S.tam.bag.length ? S.tam.bag.map(k => `<button class="word item" type="button" data-tm="${k}">${tmItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'orrindell' && S.orr && S.orr.bag.length ? S.orr.bag.map(k => `<button class="word item" type="button" data-or="${k}">${orItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'tally' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && S.tally.pocket.length > 5 && !S.inv.length ? `<button class="word fold" type="button" data-fold="1">${bagOpen ? 'fewer' : '+ ' + (S.tally.pocket.length - 4) + ' more'}</button>` : '');      /* [v121] the Bag goes between worlds, and folds when it is full */      /* [v113] what the cadet carries on Tally Station */
     $('bag').innerHTML = '<span class="lab">Bag</span>' + (S.inv.length || xl ? mine.map(chip).join('') + xl + (rest.length ? (bagOpen ? rest.map(chip).join('') + '<button class="word fold" type="button" data-fold="1">fewer</button>' : `<button class="word fold" type="button" data-fold="1">+ ${rest.length} more</button>`) : '') : '<span class="note">Empty. Find things and take them.</span>'); }
-  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.tm ? (!widget || widget.kind === 'tamber' ? tmBagItem(b.dataset.tm) : say(`You carry ${tmItemName(b.dataset.tm)}.`)) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : S.mode === 'tally' ? tBagItem(b.dataset.tp) : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
+  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.tm ? (!widget || widget.kind === 'tamber' ? tmBagItem(b.dataset.tm) : say(`You carry ${tmItemName(b.dataset.tm)}.`)) : b.dataset.or ? (!widget || widget.kind === 'orrindell' ? orBagItem(b.dataset.or) : say(`You carry ${orItemName(b.dataset.or)}.`)) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : S.mode === 'tally' ? tBagItem(b.dataset.tp) : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
   mark();
 }
 function mark() { const v = $('cmd').value.trim().split(' ')[0].toLowerCase(); $('verbs').querySelectorAll('.word').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
@@ -1641,8 +1649,9 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
   if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
-  if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust|tamber)$/.test(text)) return readNudge();
-  if (text === 'teacher tamber') { $('cmd').value = ''; return goTamber(); }      /* [127] */
+  if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust|tamber|orrindell)$/.test(text)) return readNudge();
+  if (text === 'teacher tamber') { $('cmd').value = ''; return goTamber(); }
+  if (text === 'teacher orrindell') { $('cmd').value = ''; return goOrrindell(); }      /* [136] preview only */      /* [127] */
   if (/^teacher (voltara|station|space|chronosia|xylophora|stardust|lengthar|brindaro)$/.test(text)) { $('cmd').value = ''; return text.endsWith('lengthar') || text.endsWith('brindaro') ? goLengthar() : text.endsWith('voltara') ? goVoltara() : text.endsWith('space') ? goSpace() : text.endsWith('chronosia') ? goChronosia() : text.endsWith('xylophora') ? goXylophora() : text.endsWith('stardust') ? goStardust() : goStation(); }
   $('cmd').value = ''; mark();
   sBtnsHide();      /* [v125] the KIS station's buttons go when the child does anything else */
@@ -1658,7 +1667,8 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (S.mode === 'xylo') return xAct(text, out);
   if (S.mode === 'len') return lAct(text, out);
   if (S.mode === 'tally') return tAct(text, out);
-  if (S.mode === 'tamber') return tmAct(text, out);      /* [127] */
+  if (S.mode === 'tamber') return tmAct(text, out);
+  if (S.mode === 'orrindell') return orAct(text, out);      /* [136] */      /* [127] */
   if (S.mode === 'star') return sAct(text, out);
   if (widget && widget.kind === 'drones' && /^\D*\d+\D*$/.test(text)) { const i = widget.d.findIndex(d => d.n === +text.match(/\d+/)[0] && !d.hit); out(null); return i < 0 ? say('No drone shows that number.') : droneTap(i); }
   if (widget) return out('Finish this first. Or tap Leave.');
@@ -3593,7 +3603,7 @@ function drawCargo() {        // the cargo pile and the big scale, drawn in the 
   cx.globalAlpha = 1;
 }
 function showEnding() {
-  const rows = S.log.map(l => `<tr><td>${l.what}</td><td>${l.skill}</td><td>${l.result || (l.tries === l.need ? 'No mistakes ✓' : l.tries + ' tries')}</td></tr>`).join('');
+  const rows = S.log.concat(typeof tmReportOpen === 'function' ? tmReportOpen() : [], typeof orReportOpen === 'function' ? orReportOpen() : []).map(l => `<tr><td>${l.what}</td><td>${l.skill}</td><td>${l.result || (l.tries === l.need ? 'No mistakes ✓' : l.tries + ' tries')}</td></tr>`).join('');      /* [135.4] plus the Tamber puzzles started and not yet done (tmReportOpen) */
   const t = $('report'); t.hidden = false; t.innerHTML = `<h3>Mission report</h3><div class="tablewrap"><table class="report"><thead><tr><th>What you did</th><th>Math</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p><b>Secrets found: ${secCount()} of ${TOTAL_SECRETS}.</b> ${secCount() < TOTAL_SECRETS ? 'Eighteen are on the station. Six are on Voltara.' : 'You found them all!'}</p>
     <div class="field"><button class="btn quiet" type="button" id="again">Play again</button></div>`;
@@ -3630,7 +3640,7 @@ function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 const ol = w => { cx.strokeStyle = INK; cx.lineWidth = w || 2; cx.stroke(); };
 const circ = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, 7); };
-function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
+function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'orrindell' ? orPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'orrindell' ? 'like: look under stone' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
 function tState(c) { if (c.t === 'void') return 0; if (!S.poster && c.rooms.length && c.rooms.every(r => ROOMS[r].secret) && c !== G[14][15]) return 0;   /* the dark passage is not drawn at all, so its shape gives nothing away */ if (!c.rooms.some(r => S.seen.includes(r))) return c.rooms.some(r => !ROOMS[r].secret) ? 1 : 0; return c.rooms.includes(S.room) ? 3 : 2; }
 
 function drawFloor(x, y) {
@@ -3880,7 +3890,7 @@ function frame(now) { try { frame1(now); } catch (e) { drawOops(e); requestAnima
 function frame1(now) {
   const dt = Math.min(.05, (now - (frame.last || now)) / 1000); frame.last = now; tNow += dt; zap = Math.max(0, zap - dt); setPlace();
   if (cv.clientWidth !== vw || cv.clientHeight !== vh) size();
-  { const tv = $('tallyview'); if (tv && S.mode !== 'tally' && S.mode !== 'tamber' && !(cpOn() && !CPAINT.big) && !tv.hidden) tv.hidden = true; }      /* [126] and painted Chronosia's screens while the cadet is there */      /* [v113] the painted station shows only while the cadet is on it */
+  { const tv = $('tallyview'); if (tv && S.mode !== 'tally' && S.mode !== 'tamber' && S.mode !== 'orrindell' && !(cpOn() && !CPAINT.big) && !tv.hidden) tv.hidden = true; }      /* [126] and painted Chronosia's screens while the cadet is there */      /* [v113] the painted station shows only while the cadet is on it */
   if (widget && widget.kind === 'cardbattle') return requestAnimationFrame(frame);      /* [v105] the practice battle covers the whole screen: nothing is drawn under it */
   if (S.mode === 'intro' || S.mode === 'arrive') { drawIntro(dt); return requestAnimationFrame(frame); }
   if (S.mode === 'space') { drawSpace(dt); return requestAnimationFrame(frame); }
@@ -3890,7 +3900,8 @@ function frame1(now) {
   if (S.mode === 'xylo') { try { drawXylo(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (S.mode === 'len') { try { drawLen(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (S.mode === 'tally') { try { drawTally(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
-  if (S.mode === 'tamber') { try { tmDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }      /* [127] */
+  if (S.mode === 'tamber') { try { tmDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
+  if (S.mode === 'orrindell') { try { orDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }      /* [136] */      /* [127] */
   if (S.mode === 'star') { try { drawStar(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (olPicOn()) { try { olPic(); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (P.route.length) { const [tx, ty] = P.route[0], dx = tx - P.x, dy = ty - P.y, d = Math.hypot(dx, dy), stepLen = 4.6 * dt; P.step += dt; P.idle = 0;
@@ -14974,7 +14985,7 @@ function tmDraw() { const v = tmView(); if (!v) return; const api = tmEnsure(); 
 function tmPlaceName() { const p = TM(), R = TMR[p.room]; return R ? 'Tamber · ' + R.name : 'Moon Tamber'; }
 
 /* ---------- landing and leaving ---------- */
-function landTamber(text) { closeToy(); flyStop(); S.mode = 'tamber'; const p = TM(); if (!p.f.inCave || p.f.escaped) { p.room = 'ts01'; p.x = 1500; p.y = 860; p.face = 'front'; } if (TAM.api) TAM.api.place(p.room, p.x, p.y, p.face);
+function landTamber(text) { closeToy(); flyStop(); S.mode = 'tamber'; const p = TM(); tmRecCatchUp(); if (!p.f.inCave || p.f.escaped) { p.room = 'ts01'; p.x = 1500; p.y = 860; p.face = 'front'; } if (TAM.api) TAM.api.place(p.room, p.x, p.y, p.face);
   save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); drawBag(); tmView(); setTimeout(() => tmSay(text || TMW.land), 0); }
 function leaveTamber(out) { const p = TM(); if (TMR[p.room] && TMR[p.room].cave) return out(TMW.noFly); closeToy(); TAM.job = null; tmJobClose(); S.mode = 'space'; S.at = 'metrica'; SP.to = null; SP.x = GAL.metrica.x + .06; SP.y = GAL.metrica.y + .04;
   const v = $('tallyview'); if (v) v.hidden = true; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); drawBag(); out('You lift off from Tamber. Galaxy Metrica glows around you.'); }      /* DRAFT */
@@ -15111,6 +15122,33 @@ function tmJobDesk(btns, note) { widget = { kind: 'tamjob' }; toy(`<p class="sto
   const list = btns.filter(Boolean); $('toy').querySelectorAll('[data-tjb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = list[+b.dataset.tjb]; if (f) f[1](); }); tmPad(); }
 function tmJobMove(e) { if (!TAM.job || !TAM.job.move) return; const sv = document.querySelector('#tamjob .tmj-svg'), m = sv && sv.getScreenCTM && sv.getScreenCTM(); if (!m) return; const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); TAM.job.move(pt.x, pt.y); }
 function tmJobTap(e) { if (!TAM.job || !TAM.job.tap || TAM.job.busy || (NET && NET.moved)) return; let t = e.target; while (t && t !== e.currentTarget && !(t.dataset && t.dataset.k)) t = t.parentNode; if (t && t.dataset && t.dataset.k) { beep(520, .04); TAM.job.tap(t.dataset.k); } }
+/* [135.4] Tamber writes to the teacher's record (S.log), in the form the other worlds use: one row for each puzzle, written when it is done,
+   with the try it was done on, how often help was shown, and the beats, minute or weight where it matters. The start, each miss and each
+   help are kept in S.tam.rec. Why not a row for each of them: the battle rule (gmqBattleCount, and the server's twin) counts every different
+   "what" in S.log as a finished job, so a "started" row would earn battles for work not done. The Mission report also lists the puzzles a
+   cadet started and has not finished, read from S.tam.rec (tmReportOpen): no new columns, the same three. */
+const TMLOG = {
+  water: ['Tamber: the broken channel', 'Quarter metres: pieces that fill a gap of 1¼ m exactly'],
+  bridge: ['Tamber: the turning bridge', 'Multiples: the first minute two counts of notches meet'],
+  shutter: ['Tamber: the falling shutter', 'Beats for each way: stones × beats each, counted before the run'],
+  lift: ['Tamber: the counterweight lift', 'Equal weights: stones as heavy as you and your Bag'],
+  panes: ['Tamber: the keeper\'s map', 'Area: panes that fill a frame, and shapes with the same area'],
+  cradle: ['Tamber: the sun cradle', 'Turning: facing the cradle to the low sun'],
+  fessk: ['Tamber: a quiet place for Fessk', 'A quest: where is out of the wind, the singing and the frost?'],
+  ilvo: ['Tamber: a little of noon for Ilvo', 'A quest: the lantern filled with light'] };
+function tmRec(id, ev, x) { const p = TM(); if (!p.rec || typeof p.rec !== 'object') p.rec = {}; const r = p.rec[id] || (p.rec[id] = { start: 0, miss: 0, help: 0, done: 0 });
+  if (ev === 'start') { if (!r.start) r.start = Date.now(); return; }
+  if (ev === 'miss') { r.miss++; return; } if (ev === 'help') { r.help++; return; }
+  if (ev !== 'done' || r.done) return; r.done = Date.now(); if (!r.start) r.start = r.done; const L = TMLOG[id]; if (!L || !Array.isArray(S.log) || S.log.some(l => l && l.what === L[0])) return;
+  const help = r.help ? `help shown ${r.help === 1 ? 'once' : r.help + ' times'}` : 'no help';
+  S.log.push({ what: L[0], skill: L[1], result: r.old ? 'done (before this record began)' : `done on try ${r.miss + 1}, ${help}${x ? '; ' + x : ''}`, tries: r.miss + 1, need: 1 }); }
+/* a game saved before 135.4: what is already done is written once, marked as such */
+function tmRecCatchUp() { const p = TM(), f = p.f || {}, was = { water: p.w && p.w.done, bridge: p.b && p.b.locked, shutter: p.sh && p.sh.done, lift: p.l && p.l.at === 'bottom' || f.insertIn || (p.bag || []).indexOf('insert') >= 0,      /* down the well: the plug is only at the bottom */ panes: p.pn && p.pn.lit, cradle: f.lanternFull || f.ilvoGift, fessk: f.fesskMoved, ilvo: f.ilvoGift };
+  Object.keys(was).forEach(k => { if (!was[k]) return; if (!p.rec || !p.rec[k] || !p.rec[k].done) { tmRec(k, 'start'); p.rec[k].old = 1; tmRec(k, 'done'); } }); }
+/* the Mission report's rows for puzzles started and not yet done (never in S.log: see above) */
+function tmReportOpen() { const p = S.tam && S.tam.rec; if (!p || typeof p !== 'object') return [];
+  return Object.keys(TMLOG).filter(k => p[k] && p[k].start && !p[k].done).map(k => { const r = p[k];
+    return { what: TMLOG[k][0], skill: TMLOG[k][1], result: `started, not done yet; ${r.miss} miss${r.miss === 1 ? '' : 'es'}${r.help ? `, help shown ${r.help === 1 ? 'once' : r.help + ' times'}` : ''}` }; }); }
 function tmLeaveJob(text) { closeToy(); tmJobClose(); if (text) tmSay(text); tmRefresh(); }
 const tmQ = n => ({ 1: '¼', 2: '½', 3: '¾' })[n];      /* a length in quarter-metres, as the keepers marked it */
 const tmM = n => n % 4 === 0 ? `${n / 4} m` : n > 4 ? `1${tmQ(n - 4) || ''} m` : `${tmQ(n)} m`;
@@ -15132,19 +15170,19 @@ function tmWaterSvg(flow) { const p = TM(), W = p.w, X = TMWF.x0, U = TMWF.u; le
   if (!tmHas('pieces')) s += tmTxt('', 1000, 950, 40);
   return s; }
 function tmWaterOpen() { const p = TM(), W = p.w; if (W.done) return tmSay('Water runs along the mended channel now, all the way to the chasm.');      /* DRAFT */
-  TAM.job = { kind: 'water', tap: k => tmWaterTap(k) }; tmJobShow('tu1', tmWaterSvg()); tmWaterDesk();
+  tmRec('water', 'start'); TAM.job = { kind: 'water', tap: k => tmWaterTap(k) }; tmJobShow('tu1', tmWaterSvg()); tmWaterDesk();
   say(tmHas('pieces') ? 'The broken channel, close up. Water from the pool spills into the gap and is lost. The keepers\' rod lies beside it. Tap a piece to lay it in the gap.' : 'The broken channel, close up. Water from the pool spills into the gap and is lost. The keepers\' rod lies beside it. Your Bag has no pieces of channel.'); }      /* DRAFT */
 function tmWaterDesk() { const W = TM().w; tmJobDesk([W.laid.length && ['Let the water run', () => tmWaterRun(), 1], W.miss > 0 && ['Show me', () => tmWaterHelp()], ['Leave it', () => tmLeaveJob()]]); }
 function tmWaterTap(k) { const W = TM().w; if (/^tray/.test(k)) { const n = +k.slice(4); if (W.laid.indexOf(n) < 0) W.laid.push(n); } else if (/^laid/.test(k)) W.laid.splice(+k.slice(4), 1); save(); tmJobSvg(tmWaterSvg()); tmWaterDesk(); }
 function tmWaterRun() { const p = TM(), W = p.w, sum = W.laid.reduce((a, b) => a + b, 0);
-  if (sum === TMWF.gap) { W.done = true; save(); beep(660, .25); setTimeout(() => beep(880, .3), 200); tmJobSvg(tmWaterSvg('fit')); p.bag = p.bag.filter(q => q !== 'pieces'); if (W.laid.indexOf(1) < 0) p.bag.push('piece_q'); drawBag();
+  if (sum === TMWF.gap) { W.done = true; tmRec('water', 'done', W.laid.length + ' piece' + (W.laid.length === 1 ? '' : 's')); save(); beep(660, .25); setTimeout(() => beep(880, .3), 200); tmJobSvg(tmWaterSvg('fit')); p.bag = p.bag.filter(q => q !== 'pieces'); if (W.laid.indexOf(1) < 0) p.bag.push('piece_q'); drawBag();
     say(`The pieces drop into place with a clunk. The water runs across them, along the channel, and on towards the chasm. Far off, something starts to turn.`); return tmJobDesk([['Back', () => tmLeaveJob('The channel is mended. Water runs on towards the bridge landing.'), 1]]); }      /* DRAFT */
-  W.miss++; save(); beep(140, .25, 'square');
+  W.miss++; tmRec('water', 'miss'); save(); beep(140, .25, 'square');
   if (sum < TMWF.gap) { tmJobSvg(tmWaterSvg('short')); say('The water runs along your pieces, then spills over the end, into the gap that is left.'); }      /* DRAFT: what the answer did */
   else { tmJobSvg(tmWaterSvg()); say('The last piece will not drop in. It sticks up over the end of the channel, and the water spills under it.'); }      /* DRAFT */
   if (W.miss >= 2) return setTimeout(() => tmWaterHelp(), 1600); tmWaterDesk(); }
 /* the example done together: the pool's little clay spout, a gap of ¾ m; the game counts the quarters, together they lay the ¼ piece, the child finds the ½ piece fills the rest (the review, 2.2) */
-function tmWaterHelp() { const p = TM(), W = p.w, X = 640, U = 150; let step = 0, laid = [];
+function tmWaterHelp() { tmRec('water', 'help'); const p = TM(), W = p.w, X = 640, U = 150; let step = 0, laid = [];
   const svg = hi => { let s = '<rect width="2000" height="1125" fill="rgba(12,10,8,.5)"/>' + tmTrough(X - 360, 470, 360, 150, '#d7a273') + tmTrough(X + 3 * U, 470, 300, 150, '#d7a273');
     let at = 0; laid.forEach(n => { s += tmTrough(X + at * U, 470, n * U, 150, '#d7a273') + tmTxt(tmM(n), X + (at + n / 2) * U, 455, 46); at += n; });
     for (let i = 0; i < 3; i++) if (hi > i) s += `<rect x="${X + i * U + 6}" y="470" width="${U - 12}" height="150" fill="#ffd34d" opacity=".35"/>` + tmTxt(['one', 'two', 'three'][i], X + i * U + U / 2, 680, 40);
@@ -15174,7 +15212,7 @@ function tmBridgeSvg(t, glow) { const p = TM(), B = p.b, pr = TMPAIRS[B.pair], c
 function tmBridgeOpen() { const p = TM(), B = p.b;
   if (B.locked) return tmSay('The bridge is locked, its two arms one straight path. The gate stands open.');      /* DRAFT */
   if (!p.w.done) return tmSay(tmLook('lever'), [['Pull the lever', () => tmSay('You pull the lever. The flap at the edge stays dry. No water reaches the wheel, and nothing turns.'), 1]]);      /* DRAFT */
-  TAM.job = { kind: 'bridge', t: 0 }; tmJobShow('tu2', tmBridgeSvg(0)); tmBridgeDesk();
+  tmRec('bridge', 'start'); TAM.job = { kind: 'bridge', t: 0 }; tmJobShow('tu2', tmBridgeSvg(0)); tmBridgeDesk();
   const pr = TMPAIRS[B.pair]; say(`The bridge from above. The near arm turns on a collar with ${pr[0]} notches; the far arm on one with ${pr[1]}. Each tunk turns both one notch. The gate opens only when both arms come home together. Put the peg in a minute, then pull the lever.`); }      /* DRAFT, from the package's Part One 2 */
 function tmBridgeDesk() { const B = TM().b; widget = { kind: 'tamjob' };
   toy(`<p class="story tmjsay"></p><div class="row"><label class="tmnum" for="tmbp">Peg in minute</label><button class="btn quiet" type="button" id="tmbm" aria-label="One less">−</button><input id="tmbp" class="tmbox" type="number" min="1" max="60" inputmode="numeric" value="${B.peg}"><button class="btn quiet" type="button" id="tmbu">+</button></div><div class="row"><button class="btn" type="button" id="tmbgo">Pull the lever</button>${B.miss > 0 ? '<button class="btn quiet" type="button" id="tmbh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmbx">Leave it</button></div>`);
@@ -15187,13 +15225,13 @@ function tmBridgeRun() { const p = TM(), B = p.b, pr = TMPAIRS[B.pair], end = B.
     tmJobSvg(tmBridgeSvg(t, { near, far })); if (t < end) return setTimeout(go, step); TAM.job.busy = false; tmBridgeEnd(t); };
   setTimeout(go, step); }
 function tmBridgeEnd(t) { const p = TM(), B = p.b, pr = TMPAIRS[B.pair], r = tmBridgeJudge(pr[0], pr[1], t); B.tries.push([pr[0], pr[1], t, r]); if (B.tries.length > 30) B.tries.shift();
-  if (r === 'first_match') { save(); say(`At minute ${t}, both arms come home together, and both chimes ring at once. The latch drops with a heavy clunk, and the gate rises.`); return tmJobDesk([['Lock the bridge', () => { B.locked = true; save(); beep(330, .3); setTimeout(() => beep(495, .4), 200); tmLeaveJob('Both arms lock in place, one straight path over the chasm. The latch will hold them as long as you need. The way back stays open.'); }, 1]]); }      /* [Source: the package, shortened] */
+  if (r === 'first_match') { save(); say(`At minute ${t}, both arms come home together, and both chimes ring at once. The latch drops with a heavy clunk, and the gate rises.`); return tmJobDesk([['Lock the bridge', () => { B.locked = true; tmRec('bridge', 'done', `the peg in minute ${t}, arms of ${pr[0]} and ${pr[1]} notches`); save(); beep(330, .3); setTimeout(() => beep(495, .4), 200); tmLeaveJob('Both arms lock in place, one straight path over the chasm. The latch will hold them as long as you need. The way back stays open.'); }, 1]]); }      /* [Source: the package, shortened] */
   if (r === 'later_match') { save(); say(`At minute ${t}, both arms are home, and both chimes ring together. They really do line up! But the gate stays shut. Its latch catches only the first double chime of a run, and the first one came earlier. Look for a smaller minute.`); return tmBridgeAgain(); }      /* [Source: the package; no miss] */
-  B.miss++; save(); beep(140, .25, 'square'); say(`The arms stop at minute ${t}. ${tmArmWords(pr[0], t, 'near')} ${tmArmWords(pr[1], t, 'far')} The gate stays shut.`);      /* DRAFT: what the answer did */
+  B.miss++; tmRec('bridge', 'miss'); save(); beep(140, .25, 'square'); say(`The arms stop at minute ${t}. ${tmArmWords(pr[0], t, 'near')} ${tmArmWords(pr[1], t, 'far')} The gate stays shut.`);      /* DRAFT: what the answer did */
   if (B.miss >= 2) return setTimeout(() => tmBridgeHelp(), 2200); tmBridgeAgain(); }
 function tmBridgeAgain() { tmJobDesk([['Lift the peg', () => { tmJobSvg(tmBridgeSvg(0)); say('You lift the peg. Both arms swing back to their marks.'); tmBridgeDesk(); }, 1]]); }      /* DRAFT */
 /* the example done together, on the keepers' model bridge by the lever: 4 and 6 (first meet 12, not 24); a second time, 4 and 10 (20, not 40). Then a fresh pair on the real bridge (the review, 2.2) */
-function tmBridgeHelp() { const p = TM(), B = p.b, ex = B.help ? [4, 10] : [4, 6], L = tmLcm(ex[0], ex[1]); let step = 0;
+function tmBridgeHelp() { tmRec('bridge', 'help'); const p = TM(), B = p.b, ex = B.help ? [4, 10] : [4, 6], L = tmLcm(ex[0], ex[1]); let step = 0;
   const homes = (n, k) => Array.from({ length: k }, (_, i) => (i + 1) * n);
   const a1 = homes(ex[0], L / ex[0]), a2 = homes(ex[1], L / ex[1]);
   const svg = (show2) => { let s = '<rect width="2000" height="1125" fill="rgba(12,10,8,.6)"/>' + tmTxt('The model bridge', 1000, 150, 70);
@@ -15223,7 +15261,7 @@ function tmShutterSvg(st) { st = st || {}; const lights = st.lights == null ? TM
   if (st.walker) s += `<circle cx="${st.walker[0]}" cy="${st.walker[1]}" r="34" fill="#4aa8e0" stroke="#fff" stroke-width="6"/>`;
   return s; }
 function tmShutterOpen() { const p = TM(); if (p.sh.done) return tmSay('The shutter is held open by the keeper\'s catch. The way to the Cold Store is open.');      /* DRAFT */
-  TAM.job = { kind: 'shutter' }; tmJobShow('tu3', tmShutterSvg()); if (p.sh.way) return tmShutterAsk(p.sh.way);      /* [130] the child left (or closed the game) while counting: the same way, the same ask */ tmShutterDesk();
+  tmRec('shutter', 'start'); TAM.job = { kind: 'shutter' }; tmJobShow('tu3', tmShutterSvg()); if (p.sh.way) return tmShutterAsk(p.sh.way);      /* [130] the child left (or closed the game) while counting: the same way, the same ask */ tmShutterDesk();
   say('The low doorway, close up. Pull the lever, and the shutter lifts, then falls by itself: five lights over the door, and one goes out at each beat. Two ways lead to the door: three high treads, or four flat slabs. The keepers marked each stone with a dot for every beat it takes.'); }      /* DRAFT */
 function tmShutterDesk() { const p = TM(); p.sh.way = null; if (TAM.job) TAM.job.ask = null; tmJobDesk([['Watch the shutter', () => tmShutterWatch()], ['Go by the high treads', () => tmShutterAsk('high'), 1], ['Go by the flat slabs', () => tmShutterAsk('flat'), 1], p.sh.miss > 0 && ['Show me', () => tmShutterHelp()], ['Leave it', () => tmLeaveJob()]]); }
 /* [130] the beats first [Marc, 10 December: agreed to the builder's Proposal]: the child picks a way, says how many beats it will take, and only then runs it.
@@ -15239,7 +15277,7 @@ function tmShutterCount(v) { const p = TM(), way = p.sh.way; if (!way) return; c
   if (!(n >= 1)) return say('Type a number of beats first.');      /* DRAFT */
   const L = way === 'high' ? TMSH.high : TMSH.flat, right = L[0] * L[1];
   if (n === right) { p.sh.way = null; save(); TAM.job.ask = null; return tmShutterRun(way, n); }
-  p.sh.miss++; p.sh.counts = (p.sh.counts || []).concat([[way, n]]).slice(-20); save(); beep(140, .25, 'square');
+  p.sh.miss++; tmRec('shutter', 'miss'); p.sh.counts = (p.sh.counts || []).concat([[way, n]]).slice(-20); save(); beep(140, .25, 'square');
   const x0 = 300, w = (1560 - x0) / L[0], k = n / L[1], at = k >= L[0] ? [1600, way === 'high' ? 380 : 700] : [x0 + k * w, way === 'high' ? 380 : 700];
   tmJobSvg(tmShutterSvg({ pick: way, walker: at }));
   say(n < right ? `You step it out slowly, with no lever pulled. When your ${n} beat${n === 1 ? '' : 's'} are done, you are still on the ${way === 'high' ? 'treads' : 'slabs'}, short of the door. This way takes more beats than that.`
@@ -15253,16 +15291,16 @@ function tmShutterRun(way, counted) { const p = TM(), L = way === 'high' ? TMSH.
   const pos = beat => { const k = Math.min(L[0], beat / L[1]); return [x0 + k * w + (k < L[0] ? 0 : 60), y]; };
   tmJobSvg(tmShutterSvg({ lights: 5, down: 0, pulled: 1, walker: [200, y] })); say(way === 'high' ? 'You pull the lever, and run for the high treads.' : 'You pull the lever, and run for the flat slabs.');      /* DRAFT */
   const go = () => { b++; beep(300, .08); const arrived = b >= L[0] * L[1], shut = b >= TMSH.open;
-    if (arrived && !shut) { TAM.job.busy = false; p.sh.done = true; save(); tmJobSvg(tmShutterSvg({ lights: 5 - b, down: 0, pulled: 1, walker: [1760, 700] })); beep(660, .25); setTimeout(() => beep(880, .3), 180);
+    if (arrived && !shut) { TAM.job.busy = false; p.sh.done = true; tmRec('shutter', 'done', `${way === 'high' ? 'the high treads' : 'the flat slabs'}, ${b} beats${counted ? ', counted first' : ''}`); save(); tmJobSvg(tmShutterSvg({ lights: 5 - b, down: 0, pulled: 1, walker: [1760, 700] })); beep(660, .25); setTimeout(() => beep(880, .3), 180);
       say(`Beat ${b}: you duck under the shutter, with ${5 - b} light still glowing. More stones, but a quicker way! On the other side, you push up the keeper's catch. The shutter stays open.`);      /* DRAFT */
       return tmJobDesk([['Into the Cold Store', () => { tmLeaveJob(); TAM.api.place('tc09', 420, 880, 'right'); tmSay(TMW.arrive.tc09); }, 1]]); }
     tmJobSvg(tmShutterSvg({ lights: 5 - b, down: shut ? 1 : 0, pulled: 1, walker: pos(b) }));
-    if (shut) { TAM.job.busy = false; beep(70, .4, 'sawtooth'); if (!counted) p.sh.miss++; save(); say(counted ? `Your count was right: ${counted} beats. But at beat 5 the last light goes out, and the shutter thuds down in front of you. This way is too slow. You are safe on the ledge, and the lever springs back.` : `Beat 5: the last light goes out, and the shutter thuds down in front of you. You still had ${L[0] * L[1] - 5} beat to go. You are safe on the ledge, and the lever springs back.`);      /* DRAFT: what the answer did; [130] a right count on the slow way is not a miss */
+    if (shut) { TAM.job.busy = false; beep(70, .4, 'sawtooth'); if (!counted) { p.sh.miss++; tmRec('shutter', 'miss'); } save(); say(counted ? `Your count was right: ${counted} beats. But at beat 5 the last light goes out, and the shutter thuds down in front of you. This way is too slow. You are safe on the ledge, and the lever springs back.` : `Beat 5: the last light goes out, and the shutter thuds down in front of you. You still had ${L[0] * L[1] - 5} beat to go. You are safe on the ledge, and the lever springs back.`);      /* DRAFT: what the answer did; [130] a right count on the slow way is not a miss */
       if (p.sh.miss >= 2) return setTimeout(() => tmShutterHelp(), 2000); return tmShutterDesk(); }
     setTimeout(go, 650); };
   setTimeout(go, 650); }
 /* the example done together: the stepping game worn into the ledge floor, from the keeper's seat to the great lantern: two high steps of 2 beats, or three flat stones of 1 beat (the review, 2.2) */
-function tmShutterHelp() { const p = TM(); let counted = 0;
+function tmShutterHelp() { tmRec('shutter', 'help'); const p = TM(); let counted = 0;
   const svg = (litA, litB) => { let s = '<rect width="2000" height="1125" fill="rgba(12,10,8,.55)"/>' + tmTxt('The stepping game', 1000, 150, 70);
     for (let i = 0; i < 2; i++) { s += `<rect x="${500 + i * 520}" y="330" width="440" height="140" rx="12" fill="#9b8d7c" stroke="#1c140c" stroke-width="6"/>`; for (let d = 0; d < 2; d++) s += `<circle cx="${700 + i * 520 + d * 44}" cy="400" r="14" fill="${litA > i * 2 + d ? '#ffd34d' : '#3a3026'}" stroke="#1c140c" stroke-width="4"/>`; }
     for (let i = 0; i < 3; i++) { s += `<rect x="${430 + i * 400}" y="660" width="360" height="50" rx="12" fill="#b3a691" stroke="#1c140c" stroke-width="6" data-k="st${i}"/><circle cx="${610 + i * 400}" cy="685" r="14" fill="${litB > i ? '#ffd34d' : '#3a3026'}" stroke="#1c140c" stroke-width="4"/>`; }
@@ -15307,7 +15345,7 @@ function tmLiftSvg(sel) { const p = TM(), L = p.l, top = L.at === 'top', bw = tm
     s += tmTxt('the shelf', 1440, 840, 38) + `<rect x="1020" y="860" width="900" height="230" rx="18" fill="rgba(20,14,8,.55)" data-k="zshelf"/>` + tmRow(L.shelf, 1040, 1070, 'shelf', sel) + (p.f.insertDown ? `<g data-k="insertShelf">${tmImg('tp5_insert_warm', 1780, 920, 110, 100)}${tmTally(4, 1790, 1050, '#f0d9a0')}</g>` : ''); }
   return s; }
 function tmLiftOpen() { const p = TM(), L = p.l; if (p.f.insertIn && L.at === 'top') return tmSay('The lift hangs still. You have what you came for.');      /* DRAFT */
-  TAM.job = { kind: 'lift', sel: null, tap: k => tmLiftTap(k) }; tmJobShow('tu5', tmLiftSvg()); tmLiftDesk();
+  tmRec('lift', 'start'); TAM.job = { kind: 'lift', sel: null, tap: k => tmLiftTap(k) }; tmJobShow('tu5', tmLiftSvg()); tmLiftDesk();
   say(L.at === 'top' ? (L.up ? 'The lift, close up. The platform hangs beside you; the bin has sunk out of reach. The needle leans to the heavier side.' : 'The lift, close up. The empty bin hangs beside you. The platform rests far below, notches cut in its frame. The needle leans hard towards the platform. The share balance in the Cold Store can tell you what you weigh. Tap a stone, then tap where it goes.')
     : 'The lift, from the bottom. The keepers left stones here as heavy as the jars they took up. Tap a stone, then tap where it goes.'); }      /* DRAFT; [Source: the package for the heap] */
 function tmLiftDesk() { const p = TM(), L = p.l, top = L.at === 'top';
@@ -15321,15 +15359,15 @@ function tmLiftTap(k) { const p = TM(), L = p.l, J = TAM.job, lists = { bin: L.b
 function tmLiftRelease() { const p = TM(), L = p.l, bw = tmSum(L.bin); if (bw <= 12) { beep(140, .2, 'square'); return say(bw ? 'You let go of the brake. The needle stays leaning towards the platform. Nothing moves. You put the brake back on.' : 'You let go of the brake. Nothing moves: the bin is empty. You put the brake back on.'); }      /* DRAFT */
   L.up = true; save(); beep(200, .5, 'sawtooth'); tmJobSvg(tmLiftSvg()); say('The bin drops down its shaft, and the platform rushes up the well. You pull the brake, and it slows to a stop beside you. The bin is out of reach now.'); tmLiftDesk(); }      /* DRAFT */
 function tmLiftRide(dir) { const p = TM(), L = p.l, bw = tmSum(L.bin), side = 32 + tmSum(L.bag) + (tmHas('insert') ? 4 : 0);
-  if (bw === side) { beep(330, .3); setTimeout(() => beep(440, .3), 250); if (dir === 'down') { L.at = 'bottom'; L.up = false; save(); tmLeaveJob(); TAM.api.place('tc11', 1000, 800, 'front'); return tmSay('The needle stands straight up. You turn the crank, and the platform sinks gently down the well, past the frost, into the Deep Store.'); }      /* DRAFT */
+  if (bw === side) { beep(330, .3); setTimeout(() => beep(440, .3), 250); if (dir === 'down') { L.at = 'bottom'; L.up = false; tmRec('lift', 'done', `the bin as heavy as the platform side: ${side}`); save(); tmLeaveJob(); TAM.api.place('tc11', 1000, 800, 'front'); return tmSay('The needle stands straight up. You turn the crank, and the platform sinks gently down the well, past the frost, into the Deep Store.'); }      /* DRAFT */
     L.at = 'top'; L.up = true; save(); tmLeaveJob(); TAM.api.place('tc10', 900, 960, 'back'); return tmSay(tmHas('insert') ? 'The needle stands straight up. You crank the platform up the well, the warm plug in your Bag, and step off at the top.' : 'The needle stands straight up. You crank the platform back up the well, and step off at the top.'); }      /* DRAFT */
-  L.miss++; save(); beep(140, .25, 'square');
+  L.miss++; tmRec('lift', 'miss'); save(); beep(140, .25, 'square');
   say(bw < side ? (dir === 'down' ? 'You step aboard. The needle swings hard towards the platform: the bin is too light, and you would drop too fast. The brake holds. You step off.' : 'The needle leans towards the platform. The crank will not turn: the bin is too light to lift you.') : (dir === 'down' ? 'You step aboard. The needle still leans towards the bin: it is too heavy, and the crank will not move you. You step off.' : 'The needle leans towards the bin. The platform tugs upwards, too fast; the brake holds it.'));      /* DRAFT: what the answer did */
   if (L.miss >= 2) return setTimeout(() => tmLiftHelp(), 2000); tmLiftDesk(); }
 function tmLiftTakeInsert() { const p = TM(); if (p.l.at !== 'bottom') return; p.f.insertDown = false; tmTake('insert', 'You lift the warm plug out of its holder. Notches are cut into its side.'); }      /* DRAFT */
 /* the example done together, on the share balance (the review, 2.2): a jar of 7; the game adds the first stone (4), together the next (2), the child levels it (1);
    then the child swaps the jar for stones as heavy as it, and the beam stays level */
-function tmLiftHelp() { const p = TM(), L = p.l; let right = [], left = 'jar', step = 0;      /* TMSTONE indices: 3 and 4 are the 4s, 5 and 6 the 2s, 7 and 8 the 1s, 2 the 8 */
+function tmLiftHelp() { tmRec('lift', 'help'); const p = TM(), L = p.l; let right = [], left = 'jar', step = 0;      /* TMSTONE indices: 3 and 4 are the 4s, 5 and 6 the 2s, 7 and 8 the 1s, 2 the 8 */
   const AV = () => step < 2 ? [5].filter(i => right.indexOf(i) < 0) : step === 2 ? [7, 6, 4].filter(i => right.indexOf(i) < 0) : [4, 6, 8, 2].filter(i => left.indexOf(i) < 0);
   const svg = () => { const lw = left === 'jar' ? 7 : tmSum(left), rw = tmSum(right), d = Math.sign(lw - rw);
     const B = tmBal(d); let s = '<rect width="2000" height="1125" fill="rgba(12,10,8,.35)"/>' + B.svg;
@@ -15398,7 +15436,7 @@ function tmCradleSvg() { const p = TM(), k = p.f.cradleK == null ? 7 : p.f.cradl
   if (fr) { s += `<g opacity="${fr}" style="transition:opacity 2s"><circle cx="${TMCR.h[0]}" cy="${TMCR.h[1]}" r="150" fill="#eef6ff" opacity=".45"/>`; for (let i = 0; i < 14; i++) { const q = i / 14 * 2 * Math.PI, r0 = 90 + (i % 3) * 20; s += `<path d="M${TMCR.h[0] + Math.cos(q) * r0} ${TMCR.h[1] + Math.sin(q) * r0} l${Math.cos(q + .5) * 34} ${Math.sin(q + .5) * 34} M${TMCR.h[0] + Math.cos(q) * r0} ${TMCR.h[1] + Math.sin(q) * r0} l${Math.cos(q - .5) * 34} ${Math.sin(q - .5) * 34}" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>`; } s += '</g>'; }      /* [135.2] frost creeps into the hollow when the cradle looks away */
   s += tmImg(im, TMCR.h[0] - 95, TMCR.h[1] - 150, 190, 270) + `<circle cx="130" cy="160" r="78" fill="#ffd27a" opacity=".9"/>`;      /* the low sun, in the west */
   return s; }
-function tmCradleOpen() { const p = TM(); if (p.f.cradleK == null) p.f.cradleK = 7;      /* turned away from the sun */ TAM.job = { kind: 'cradle' }; tmJobShow('tu7', tmCradleSvg()); tmCradleDesk();
+function tmCradleOpen() { const p = TM(); if (p.f.cradleK == null) p.f.cradleK = 7;      /* turned away from the sun */ tmRec('cradle', 'start'); TAM.job = { kind: 'cradle' }; tmJobShow('tu7', tmCradleSvg()); tmCradleDesk();
   say('You set the dark lantern in the cradle\'s hollow. The low sun is in the west. The cradle\'s rod throws a long shadow across the bowl' + ((() => { const d = Math.abs(((p.f.cradleK - TMCR.sun) % 12 + 12) % 12); return Math.min(d, 12 - d) >= 4; })() ? ', and frost glints in the hollow.' : '.')); }      /* DRAFT; [135.2] the words match the frost */
 function tmCradleDesk() { const p = TM(), on = p.f.cradleK === TMCR.sun;
   tmJobDesk([['Turn it ↺', () => tmCradleTurn(-1), 1], ['Turn it ↻', () => tmCradleTurn(1), 1], on && p.f.lanternHalf && !p.f.lanternFull && ['Hum', () => tmCradleHum(), 1],
@@ -15408,12 +15446,12 @@ function tmCradleTurn(dk) { const p = TM(); p.f.cradleK = ((p.f.cradleK || 0) + 
   if (p.f.cradleK === TMCR.sun) { say('The cradle grinds round, and stops with its face to the sun. The rod\'s shadow shrinks to a stub. Light pours into the hollow.'); if (!p.f.lanternHalf) setTimeout(() => { if (!TAM.job || TAM.job.kind !== 'cradle' || p.f.cradleK !== TMCR.sun) return; p.f.lanternHalf = true; save(); tmJobSvg(tmCradleSvg()); say('Slowly, the lantern drinks in the light. Its honeycomb begins to glow.'); tmCradleDesk(); }, 1400); }      /* DRAFT */
   else { const d = Math.abs(((p.f.cradleK - TMCR.sun) % 12 + 12) % 12), far = Math.min(d, 12 - d) >= 4; say(far ? 'The cradle grinds round one notch, away from the sun. The rod\'s shadow reaches across the bowl, and frost begins to creep into the hollow.' : 'The cradle grinds round one notch. The rod\'s shadow swings across the bowl.'); }      /* DRAFT; [135.2] the frost */
   tmCradleDesk(); }
-function tmCradleHum() { const p = TM(); p.f.lanternFull = true; save(); beep(196, .9, 'sine'); tmJobSvg(tmCradleSvg()); say('You hum, low and steady, beside the lantern. Its glow rises until every cell of the honeycomb shines gold.'); tmCradleDesk(); }      /* DRAFT */
+function tmCradleHum() { const p = TM(); p.f.lanternFull = true; tmRec('cradle', 'done'); save(); beep(196, .9, 'sine'); tmJobSvg(tmCradleSvg()); say('You hum, low and steady, beside the lantern. Its glow rises until every cell of the honeycomb shines gold.'); tmCradleDesk(); }      /* DRAFT */
 function tmIlvo() { const p = TM();
   if (p.f.ilvoGift) return tmSay(tmLook('ilvo'), [['Listen to Ilvo', () => tmSayParts(TMW.ilvoMemory, 'Ilvo goes on'), 1]]);      /* talking again: the memory again */
   tmSay(tmLook('ilvo'), [['Talk to Ilvo', () => { p.f.ilvoMet = true; save(); tmSay(TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.', [p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i)), 1]]); }, 1]]); }      /* DRAFT: its waiting */
 function tmIlvoGive(i) { const p = TM();
-  if (i === 'lantern_full') { p.f.ilvoGift = true; tmDrop('lantern_full'); save(); tmRefresh(); beep(330, .4, 'sine'); setTimeout(() => beep(495, .5, 'sine'), 300); return tmSayParts([TMW.ilvoGive].concat(TMW.ilvoMemory), 'Ilvo goes on'); }
+  if (i === 'lantern_full') { p.f.ilvoGift = true; tmRec('ilvo', 'done'); tmDrop('lantern_full'); save(); tmRefresh(); beep(330, .4, 'sine'); setTimeout(() => beep(495, .5, 'sine'), 300); return tmSayParts([TMW.ilvoGive].concat(TMW.ilvoMemory), 'Ilvo goes on'); }
   if (i === 'spare_lantern') return tmSay(p.f.lanternHalf ? 'Ilvo\'s ripples quicken, then slow. "A glimmer. Only a glimmer, small one."' : 'Ilvo\'s ripples slow. "Dark. I know dark well, small one."');      /* DRAFT */
   tmSay(`You hold up ${tmItemName(i)}. Ilvo's dish ripples politely, and it waits.`); }      /* DRAFT */
 Object.assign(TMW, {
@@ -15437,12 +15475,12 @@ const TMFESSKW = { wind: 'You set the grains down. The wind snatches at them, an
   deep: 'In the dark, the grains huddle in your palm. "Too deep. Too far from home."' };      /* DRAFT, Fessk always "we" */
 function tmFessk() { const p = TM(); if (p.f.fesskMoved) return tmSay(p.room === 'ts08' ? TMW.fesskSettled : TMW.fesskHome);
   const look = p.f.fesskBrushed ? 'A pile of rust-red grains on the cold ground. Two striped pebbles in it watch you.' : tmLook('fessk');      /* DRAFT */
-  tmSay(look, [['Talk to the grains', () => tmSay(TMW.fessk + (tmHas('grains') ? ' ' + TMW.fesskHolding : ''), [!tmHas('grains') && ['Hold out your hand', () => { tmTake('grains'); tmSay(TMW.fesskTake); }, 1]]), 1]]); }      /* DRAFT label */
+  tmSay(look, [['Talk to the grains', () => tmSay(TMW.fessk + (tmHas('grains') ? ' ' + TMW.fesskHolding : ''), [!tmHas('grains') && ['Hold out your hand', () => { tmTake('grains'); tmRec('fessk', 'start'); tmSay(TMW.fesskTake); }, 1]]), 1]]); }      /* DRAFT label */
 function tmDust() { const p = TM(); if (p.f.fesskMoved || p.f.fesskBrushed) return tmSay(p.f.fesskMoved ? TMW.fesskHome : 'The holes are clear. The dome hums with the others.');      /* DRAFT */
   tmSay(tmLook('red_dust'), [['Brush the dust', () => { p.f.fesskBrushed = true; save(); tmRefresh(); tmChord(); tmSay(TMW.fesskScatter); }, 1]]); }
 function tmGrainsHere() { const p = TM(), why = TMR[p.room] && TMR[p.room].cave ? 'deep' : p.room === 'ts08' && p.x > 1250 ? 'ok' : TMFESSK[p.room] || 'wind';
-  if (why !== 'ok') return tmSay(TMFESSKW[why]);
-  p.f.fesskMoved = true; tmDrop('grains'); save(); tmRefresh(); beep(260, .3); setTimeout(tmChord, 700);
+  if (why !== 'ok') { tmRec('fessk', 'miss'); return tmSay(TMFESSKW[why]); }
+  p.f.fesskMoved = true; tmRec('fessk', 'done'); tmDrop('grains'); save(); tmRefresh(); beep(260, .3); setTimeout(tmChord, 700);
   tmSay('You set the grains down in the alcove, beside the warm, quiet panel. No wind. No singing. No frost. The grains settle at once. "Here. The wind forgets here." Far off, a long hiss rides the wind: the rest are coming. Back in the hollow, the silent dome begins to sing.'); }      /* DRAFT */
 function tmAlcoveLook() { const p = TM(); if (p.f.fesskMoved) return tmSay(TMW.fesskSettled); tmSay(tmLook('alcove'), [tmHas('grains') && ['Set the grains down here', () => tmGrainsHere(), 1]]); }
 /* ---- 3. Light the keeper's map (TC08, on TU6). [Source: the package: a 6 by 4 frame, two 3 by 4 panes and one 6 by 2 pane; rotation; the two
@@ -15476,7 +15514,7 @@ function tmPanesSvg(J) { const P = TM().pn, X = TMPN.x0, Y = TMPN.y0; let s = ''
   return s; }
 function tmPanesOpen() { const p = TM(); if (!p.pn) p.pn = { placed: [], turn: {}, miss: 0, help: 0, lit: false };
   if (p.pn.lit) return tmSay('The keeper\'s map glows in its frame: the hall, the chasm, the listening nook, and a small glowing mark under its bench.');      /* DRAFT */
-  TAM.job = { kind: 'panes', sel: null, tap: k => tmPanesTap(k), move: (x, y) => { const J = TAM.job, g = document.getElementById('tmghost'); if (J.sel == null || !g) return; J.gx = x; J.gy = y; g.setAttribute('transform', `translate(${x} ${y})`); } }; tmJobShow('tu6', tmPanesSvg(TAM.job)); tmPanesDesk();
+  tmRec('panes', 'start'); TAM.job = { kind: 'panes', sel: null, tap: k => tmPanesTap(k), move: (x, y) => { const J = TAM.job, g = document.getElementById('tmghost'); if (J.sel == null || !g) return; J.gx = x; J.gy = y; g.setAttribute('transform', `translate(${x} ${y})`); } }; tmJobShow('tu6', tmPanesSvg(TAM.job)); tmPanesDesk();
   say('An empty frame in a niche, its pale back glowing faintly. Three thin panes of glowing glass lean beside it. Tap a pane, then the square where its top corner goes.'); }      /* DRAFT */
 function tmPanesDesk() { const p = TM(), J = TAM.job; tmJobDesk([J && J.sel != null && ['Turn the pane', () => { p.pn.turn[J.sel] = !p.pn.turn[J.sel]; save(); tmJobSvg(tmPanesSvg(J)); say(TMPN.panes[J.sel][0] === TMPN.panes[J.sel][1] ? 'You turn the pane. It is square: it looks just the same.' : 'You turn the pane.'); }, 1], p.pn.miss > 0 && ['Show me', () => tmPanesHelp()], ['Leave it', () => tmLeaveJob()]]); }
 function tmPanesTap(k) { const p = TM(), P = p.pn, J = TAM.job;
@@ -15484,16 +15522,16 @@ function tmPanesTap(k) { const p = TM(), P = p.pn, J = TAM.job;
   if (/^p\d+$/.test(k)) { P.placed.splice(+k.slice(1), 1); save(); tmJobSvg(tmPanesSvg(J)); return tmPanesDesk(); }
   const m = /^c(\d)_(\d)$/.exec(k); if (!m || J.sel == null) return; const d = TMPN.panes[J.sel], o = P.turn[J.sel] ? [d[1], d[0]] : d, x = +m[1], y = +m[2];
   if (!tmPaneFits(P.placed, o[0], o[1], x, y)) {
-    if (!tmPaneAnywhere(P.placed, o[0], o[1]) && P.placed.length) { P.miss++; save(); beep(140, .25, 'square'); say('This pane has as much glass as the space that is left, but it will not fit. ' + tmPaneSpace(P.placed)); if (P.miss >= 2) return setTimeout(() => tmPanesHelp(), 1800); return tmPanesDesk(); }      /* DRAFT: what the try did */
+    if (!tmPaneAnywhere(P.placed, o[0], o[1]) && P.placed.length) { P.miss++; tmRec('panes', 'miss'); save(); beep(140, .25, 'square'); say('This pane has as much glass as the space that is left, but it will not fit. ' + tmPaneSpace(P.placed)); if (P.miss >= 2) return setTimeout(() => tmPanesHelp(), 1800); return tmPanesDesk(); }      /* DRAFT: what the try did */
     return say('It does not fit there. Try another square, or turn the pane.'); }      /* DRAFT */
   P.placed.push({ id: J.sel, x, y, w: o[0], h: o[1] }); J.sel = null; save(); beep(400, .08);
-  if (tmPaneCells(P.placed).length === TMPN.W * TMPN.H) { P.lit = true; save(); beep(660, .25); setTimeout(() => beep(880, .3), 180); tmJobSvg(tmPanesSvg(J));
+  if (tmPaneCells(P.placed).length === TMPN.W * TMPN.H) { P.lit = true; tmRec('panes', 'done'); save(); beep(660, .25); setTimeout(() => beep(880, .3), 180); tmJobSvg(tmPanesSvg(J));
     say('The last pane clicks in. Light shines through the glass, and lines appear: the hall, the chasm, the listening nook... and a small glowing mark under its bench.' + (tmHas('practice_tile') ? ' That is where you found the small tile.' : ''));      /* DRAFT; nothing given twice (the package) */
     return tmJobDesk([['Back', () => tmLeaveJob(), 1]]); }
   tmJobSvg(tmPanesSvg(J)); tmPanesDesk(); }
 /* the example done together: a small frame in the niche, 4 by 2. The game lays one square pane; together, the second fills it; then the child
    tries a long pane with a square: as much glass, but a strip stays open. Then back. (the review, 2.2) */
-function tmPanesHelp() { const p = TM(), X = 600, Y = 380, c = 200; let step = 0, placed = [];
+function tmPanesHelp() { tmRec('panes', 'help'); const p = TM(), X = 600, Y = 380, c = 200; let step = 0, placed = [];
   const svg = () => { let s = '<rect width="2000" height="1125" fill="rgba(12,10,8,.5)"/>' + `<rect x="${X - 20}" y="${Y - 20}" width="${4 * c + 40}" height="${2 * c + 40}" rx="16" fill="#f3e3c0" stroke="#7a6248" stroke-width="12"/>`;
     for (let i = 0; i <= 4; i++) s += `<line x1="${X + i * c}" y1="${Y}" x2="${X + i * c}" y2="${Y + 2 * c}" stroke="#a07a40" stroke-width="3"/>`; s += `<line x1="${X}" y1="${Y + c}" x2="${X + 4 * c}" y2="${Y + c}" stroke="#a07a40" stroke-width="3"/>`;
     placed.forEach(q => { s += `<rect x="${X + q[0] * c + 6}" y="${Y + q[1] * c + 6}" width="${q[2] * c - 12}" height="${q[3] * c - 12}" rx="10" fill="#9fd0e8" fill-opacity=".6" stroke="#2b4a5a" stroke-width="7"/>`; });
@@ -15508,6 +15546,479 @@ function tmPanesHelp() { const p = TM(), X = 600, Y = 380, c = 200; let step = 0
       else if (step === 4 && k === 'sq2') say('The square will not go in. Try the other pane.'); } };      /* DRAFT */
   tmJobShow('tu6', svg()); placed = [[0, 0, 2, 2]]; step = 1; tmJobSvg(svg()); say('A smaller frame first, in the niche: four squares long, two tall. I lay one square pane on the left. Together: tap the other square pane.'); tmJobDesk([]); }      /* DRAFT */
 /* TAMBER: end */
+/* ORRINDELL: start
+   =====================================================================
+   [136] ORRINDELL, slice 1: Galaxy Geometrica's first world, on the preview only (Teacher > Go to Orrindell; on no class path).
+   [Source: the main thread, 10 December, "Then Orrindell, slice 1": the Geometrica writer's design, design/geometrica/ (START_HERE.md,
+   SLICE_1.md, PUZZLES_AND_SCOPE_SEQUENCE.md G1, ORRINDELL_Facts_To_Keep.md), with the main thread's five review notes.]
+   Six screens (OR01 Ironslate Landing, OR02 Marsh path, OR03 Hollowreach, OR04 the Keeper's Lodge, OR07 Reed Causeway, OR09 the Moonwell)
+   and one puzzle, G1: which panel is gone. A fourth copy of the rooms piece (GMQRoomsMake, world 'orrindell'); the rooms come in through
+   HOST.rooms, so the piece itself is unchanged.
+   The pictures are not painted yet (review note 4: Marc makes them with Gemini, from the writer's prompt book). Until then every screen is
+   a plain placeholder drawn by the game and marked "placeholder"; each room's things and boxes are data (ORR_R), and a painting named
+   or_<code>_1180 / _2360 (.webp, .jpg) in rooms/img/ drops in by itself: the placeholder shows only when the painting will not load.
+   The task close-ups (the shadows on the path, the Panel Book, the gap, the corner glass, the practice frame) are drawn by the game in SVG.
+   Help comes after a miss (Marc, 8 December, choice A), done together on Ostra's 2-by-2 practice frame (review note 5).
+   Every line a child reads is DRAFT, for the story editor. [Proposal: the builder]
+   ===================================================================== */
+const ORR = { api: null, said: 0, job: null, sig: '' };
+const orOn = () => !!(S && S.mode === 'orrindell');
+function OR() { if (!S.orr || typeof S.orr !== 'object') S.orr = { v: 1, room: 'or01', x: null, y: null, face: 'front', bag: [], got: {}, drop: {}, f: {}, moon: 0, side02: 'near', taken: {}, pocket: [], rec: {},
+    seed: 1 + Math.floor(Math.random() * 99990), g1: { dots: [], glass: [], miss: 0, help: 0, picks: [], done: false } };
+  const p = S.orr; p.lit = false; p.darkOpt = 'painted'; if (!p.drop) p.drop = {}; if (!p.got) p.got = {}; if (!p.g1) p.g1 = { dots: [], glass: [], miss: 0, help: 0, picks: [], done: false }; return p; }
+const orHas = k => !!(S && S.orr && S.orr.bag.indexOf(k) >= 0);
+const ORITEM = { notched_glass: 'the notched glass', hand_mirror: 'a hand mirror', splaywalks: 'splaywalks', reed_pole: 'a reed pole', corner_glass: 'the corner glass', panel_page: 'the panel page' };
+const orItemName = k => ORITEM[k] || k;
+function orTake(k, text) { const p = OR(); if (p.bag.indexOf(k) < 0) p.bag.push(k); p.got[k] = true; delete p.drop[k]; save(); drawBag(); orRefresh(); if (text) orSay(text); }
+function orPut(k) { const p = OR(); p.bag = p.bag.filter(q => q !== k); p.drop[k] = p.room; save(); drawBag(); orRefresh(); orSay(`You put down ${orItemName(k)}.`); }      /* DRAFT */
+function orRefresh() { if (ORR.api) { OR(); ORR.sig = ''; ORR.api.refresh(); } }
+
+/* ---------- the seed: each cadet's own gap (PUZZLES_AND_SCOPE_SEQUENCE.md, G1: 2x3, 2x4, 2x5, 3x4, 3x5 or 2x6, always w < h) ---------- */
+const ORGAPS = [[2, 3], [2, 4], [2, 5], [3, 4], [3, 5], [2, 6]];
+function orGapOf(seed) { return ORGAPS[(Math.imul(seed | 0, 2654435761) >>> 0) % 6]; }
+function orRect(w, h) { const c = []; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) c.push([i, j]); return c; }
+/* the Heron: an L of a cells, a block cw by ch less its top right corner bw by bh (six corners) */
+function orHeronOf(a) { for (let ch = 3; ch <= 8; ch++) for (let cw = 2; cw <= 4; cw++) for (let bh = 1; bh < ch; bh++) for (let bw = 1; bw < cw; bw++) if (cw * ch - bw * bh === a) return orRect(cw, ch).filter(q => !(q[0] >= cw - bw && q[1] < bh)); return null; }
+/* the panel page: the right one (the Long Window), the strip, the L, another rectangle of the same cells when there is one (review note 2:
+   only 12 cells have one: 3x4 against 2x6), and one panel of a different count (the Dribbet, a row taller), in an order of the seed's own */
+function orPage(seed) { const [w, h] = orGapOf(seed), a = w * h, page = [{ k: 'long', name: 'the Long Window', cells: orRect(w, h), sides: [w, h] }, { k: 'stalk', name: 'the Reed Stalk', cells: orRect(1, a), sides: [1, a] },
+    { k: 'heron', name: 'the Heron', cells: orHeronOf(a), sides: null }];
+  for (let q = 2; q < a; q++) { const r = a / q; if (r === Math.floor(r) && q < r && !(q === w && r === h)) { page.push({ k: 'wide', name: 'the Wide Pane', cells: orRect(q, r), sides: [q, r] }); break; } }
+  page.push({ k: 'dribbet', name: 'the Dribbet', cells: orRect(w, h + 1), sides: [w, h + 1] });
+  let s = (Math.imul(seed | 0, 1103515245) + 12345) >>> 0; for (let i = page.length - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = s % (i + 1); [page[i], page[j]] = [page[j], page[i]]; }
+  return page; }
+function orGap() { return orGapOf(OR().seed); }
+/* after a miss: what the panel did, on this cadet's own numbers (review note 2; the writer's lines, made true for every gap) */
+function orMissLine(P, seed) { const [w, h] = orGapOf(seed), a = w * h;
+  if (P.k === 'stalk') return `The Reed Stalk has ${a} cells too, but it is only one cell wide. The gap is wider than that.`;
+  if (P.k === 'heron') return `The Heron has ${a} cells too, but it has six corners. Count the gap's corners.`;
+  if (P.k === 'wide') return `Four square corners, yes. But the Wide Pane's sides are ${P.sides[0]} and ${P.sides[1]}. Count along the gap's sides.`;
+  if (P.k === 'dribbet') return 'The Dribbet has four square corners too, but it is one row too tall. Its top row sticks out above the gap.';
+  return ''; }      /* DRAFT */
+
+/* ---------- the rooms (placeholders until the paintings come). Ways out: [spot id, box, direction, to]. things: id -> [box] or [box, stand].
+   The bottom eighth (below 1000) is the game's bar. The way to a screen of a later slice is a thing that says "not yet". ---------- */
+const OR_OUT = { yBack: 600, hBack: 140, yFront: 990, hFront: 300 };
+const ORR_R = {
+  or01: { name: 'Ironslate Landing', sky: '#0e1a33', ground: '#2b2f38', floor: [[0, 640], [2000, 640], [2000, 990], [0, 990]], blocks: [[[1460, 640], [1960, 640], [1960, 800], [1460, 800]], [[140, 640], [560, 640], [560, 720], [140, 720]]],
+    start: [1200, 880, 'front'], ways: [['toOR02', [860, 560, 1140, 650], 'back', 'or02']],
+    things: { loose_stone: [300, 790, 390, 830, 345, 880], notched_glass: [400, 795, 460, 835, 430, 880], hand_mirror: [585, 470, 655, 600, 620, 760], splaywalks: [690, 690, 790, 740, 740, 800], basket: [660, 680, 820, 790, 740, 820],
+      hut_bench: [170, 700, 540, 790, 360, 860], lean_to: [120, 380, 700, 700, 420, 780], hook: [600, 440, 640, 480, 620, 760], tide_pole: [930, 330, 990, 770], mooring_ring: [1250, 810, 1420, 890], ship: [1460, 420, 1960, 800], marsh: [0, 360, 2000, 620], moon: [0, 0, 2000, 340] } },
+  or02: { name: 'Marsh path', sky: '#0c1730', ground: '#3a4552', floor: [[0, 620], [2000, 620], [2000, 990], [0, 990]], blocks: [[[0, 712], [2000, 712], [2000, 800], [0, 800]]],
+    start: [1000, 900, 'back'], ways: [['toOR01', [780, 930, 1220, 1000], 'bottom', 'or01'], ['toOR03', [860, 560, 1140, 640], 'back', 'or03']],
+    things: { reed_pole: [1180, 880, 1480, 930], rest_stone: [480, 820, 720, 900], reed_shadows: [300, 712, 1700, 800, 1000, 870], reed_barrier: [0, 820, 120, 990, 200, 900], reeds: [0, 330, 640, 700, 500, 880], reeds$2: [1360, 330, 2000, 700, 1500, 880], glimmer_path: [700, 830, 1300, 930], moon: [0, 0, 2000, 320] } },
+  or03: { name: 'Hollowreach', sky: '#0d1934', ground: '#36414e', floor: [[0, 840], [2000, 840], [2000, 990], [0, 990]], blocks: [],
+    start: [1000, 920, 'back'], ways: [['toOR02', [780, 935, 1220, 1000], 'bottom', 'or02'], ['toOR04', [0, 850, 90, 990], 'left', 'or04'], ['toOR07', [880, 560, 1120, 640], 'back', 'or07']],
+    things: { glint: [960, 720, 1040, 780, 1000, 900], villager_a: [380, 640, 500, 900, 560, 910], villager_b: [1500, 380, 1600, 520, 1550, 900], lit_steps: [240, 520, 430, 570, 335, 900], lit_steps$2: [1480, 520, 1680, 570, 1580, 900],
+      dark_steps: [560, 500, 760, 550, 660, 900], dark_steps$2: [1240, 500, 1440, 550, 1340, 900], dribbet_trail: [560, 780, 760, 830, 660, 900], pulled_ladder: [1720, 300, 1800, 640, 1760, 900], reed_hurdle: [1900, 850, 2000, 990, 1820, 920],
+      roof_mirrors: [200, 120, 1800, 230], rope_bridges: [300, 240, 1700, 300], pool: [640, 650, 1360, 830], houses: [0, 230, 2000, 640], moon: [0, 0, 2000, 110] } },
+  or04: { name: 'The Keeper\'s Lodge', sky: '#101a2e', ground: '#3b3328', floor: [[0, 820], [2000, 820], [2000, 990], [0, 990]], blocks: [],
+    start: [1700, 900, 'left'], ways: [['toOR03', [1910, 830, 2000, 990], 'right', 'or03']],
+    things: { practice_frame: [560, 600, 700, 660, 630, 880], mirror_pieces: [330, 640, 430, 680, 380, 880], reed_glue: [450, 630, 520, 680, 485, 880], brass_pegs: [720, 640, 790, 680, 755, 880], cord_coils: [800, 620, 900, 690, 850, 880],
+      glass_dust: [400, 790, 520, 820, 460, 880], mending_table: [300, 680, 940, 800, 620, 880], ostra: [1040, 470, 1200, 850, 1000, 900], panel_book: [1300, 560, 1480, 820, 1390, 900], notice_post: [1600, 520, 1660, 830, 1560, 900],
+      roof_mirror: [1450, 60, 1950, 330], lodge: [0, 0, 2000, 560] } },
+  or07: { name: 'Reed Causeway', sky: '#0d1a36', ground: '#46525e', floor: [[300, 640], [1700, 640], [1800, 990], [200, 990]], blocks: [],
+    start: [1000, 900, 'back'], ways: [['toOR03', [780, 935, 1220, 1000], 'bottom', 'or03'], ['toOR09', [880, 560, 1120, 650], 'back', 'or09']],
+    things: { wait_stone: [1340, 770, 1520, 850, 1400, 900], skeelers: [760, 300, 1240, 500, 1000, 760], leaning_stones: [1650, 380, 1960, 600, 1650, 900], causeway: [400, 650, 1600, 930], marsh: [0, 330, 2000, 640], moon: [0, 0, 2000, 300] } },
+  or09: { name: 'The Moonwell', sky: '#0b1631', ground: '#3d4a55', floor: [[0, 860], [2000, 860], [2000, 990], [0, 990]], blocks: [],
+    start: [1000, 930, 'back'], ways: [['toOR07', [780, 935, 1220, 1000], 'bottom', 'or07']],
+    things: { peg_hole: [1062, 700, 1112, 750, 1080, 920], gap: [880, 560, 1050, 800, 960, 920], reed_ladder: [1180, 280, 1320, 860, 1240, 920], footprints: [620, 870, 900, 940, 760, 930], helpers_path: [1880, 760, 2000, 990, 1820, 930],
+      moonwell: [560, 0, 1440, 860, 1000, 930], garden: [0, 560, 2000, 860], moon: [1560, 0, 2000, 320] } }
+};
+const ORDIR = { left: [-1, 0], right: [1, 0], back: [0, -1], bottom: [0, 1] };
+/* things the game draws itself (they move or go): no box in the placeholder for them, and a spot only while they are there */
+const ORWHEN = { 'or01.notched_glass': p => p.f.stoneLooked && !p.got.notched_glass, 'or01.hand_mirror': p => !p.got.hand_mirror, 'or01.splaywalks': p => !p.got.splaywalks, 'or02.reed_pole': p => !p.got.reed_pole,
+  'or03.glint': () => true };
+const ORDROP = { or01: [1100, 900], or02: [1300, 960], or03: [1250, 920], or04: [1500, 920], or07: [800, 920], or09: [700, 950] };      /* where a thing put down lies */
+function orBuildRooms() { const out = {};
+  Object.keys(ORR_R).forEach(id => { const T = ORR_R[id], R = { world: 'orrindell', name: T.name, dark: 'or_' + id, lit: null, big: 2360, depth: OR_OUT, dimFilter: 'none', litFilter: 'none', inside: false,
+      floor: T.floor, blocks: T.blocks || [], start: { x: T.start[0], y: T.start[1], face: T.start[2] }, spots: [], props: [] }; out[id] = R; });
+  Object.keys(ORR_R).forEach(id => { const T = ORR_R[id], R = out[id];
+    T.ways.forEach(w => { const B = ORR_R[w[3]], back = B.ways.find(v => v[3] === id), RB = out[w[3]], d = ORDIR[w[2]], st = tmStandFor(R, w[1]);
+      const en = back ? tmStandFor(RB, back[1]) : [RB.start.x, RB.start.y];
+      R.spots.push({ id: w[0], box: w[1], stand: st, face: w[2] === 'left' ? 'left' : w[2] === 'right' ? 'right' : w[2] === 'bottom' ? 'front' : 'back', exit: { to: w[3], dx: d[0], dy: d[1], enter: en, walkIn: en } }); });
+    Object.keys(T.things).forEach(k => { const b = T.things[k].slice(0, 4), st = T.things[k].length >= 6 ? T.things[k].slice(4, 6) : tmStandFor(R, b), sp = { id: k, box: b, stand: st, face: Math.abs(st[0] - (b[0] + b[2]) / 2) < 200 ? 'back' : st[0] < (b[0] + b[2]) / 2 ? 'right' : 'left' };
+      const wh = ORWHEN[id + '.' + k]; if (wh) sp.when = wh; R.spots.push(sp); });
+    Object.keys(ORITEM).forEach(k => { const d = ORDROP[id]; R.spots.push({ id: 'drop_' + k, box: [d[0] - 50, d[1] - 60, d[0] + 50, d[1] + 20], stand: [d[0] - 90 < 40 ? d[0] + 90 : d[0] - 90, Math.min(985, d[1] + 10)], face: 'right', when: p => p.drop && p.drop[k] === id }); });
+    R.spots.sort((a, b) => (a.id.indexOf('drop_') === 0 ? 0 : 1) - (b.id.indexOf('drop_') === 0 ? 0 : 1) || (a.exit ? 0 : 1) - (b.exit ? 0 : 1)); });
+  return out; }
+
+/* ---------- the placeholder pictures: a night sky, the ground, and each thing as a plain labelled shape. Marked "placeholder". ---------- */
+const ORNOBOX = { moon: 1, marsh: 1, houses: 1, lodge: 1, garden: 1, causeway: 1, glimmer_path: 1, reeds: 1, moonwell: 1, notched_glass: 1, hand_mirror: 1, splaywalks: 1, reed_pole: 1, reed_shadows: 1, glint: 1, gap: 1, peg_hole: 1 };
+function orBgSvg(id) { const T = ORR_R[id], fl = T.floor.map(q => q.join(',')).join(' '); let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1125" width="2000" height="1125"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.sky}"/><stop offset="1" stop-color="#26385a"/></linearGradient></defs>`;
+  s += `<rect width="2000" height="1125" fill="url(#sk)"/>`;
+  for (let i = 0; i < 70; i++) { const x = (i * 733) % 2000, y = (i * 389) % 330; s += `<circle cx="${x}" cy="${y}" r="${1 + i % 3}" fill="#cfe0ff" opacity=".55"/>`; }
+  s += `<rect x="0" y="560" width="2000" height="440" fill="#9fb4c8" opacity=".35"/>`;      /* the pale marsh */
+  s += `<polygon points="${fl}" fill="${T.ground}"/>`;
+  if (id === 'or02') s += `<path d="M760 1000 L900 640 L1100 640 L1240 1000 Z" fill="#c9d8e6" opacity=".55"/>` + `<path d="M0 700 Q300 520 640 690 L640 760 L0 760 Z M1360 690 Q1700 520 2000 700 L2000 760 L1360 760 Z" fill="#20352b"/>`;
+  if (id === 'or07') s += `<path d="M300 640 L1700 640 L1800 990 L200 990 Z" fill="#c9d8e6" opacity=".45"/>`;
+  if (id === 'or03') s += `<ellipse cx="1000" cy="740" rx="360" ry="90" fill="#22405e" stroke="#0b1424" stroke-width="8"/>` + [120, 420, 700, 1260, 1540, 1820].map((x, i) => `<g><rect x="${x - 6}" y="${360 + (i % 2) * 20}" width="12" height="${280 - (i % 2) * 20}" fill="#15110d"/><rect x="${x + 90}" y="${360 + (i % 2) * 20}" width="12" height="${280 - (i % 2) * 20}" fill="#15110d"/><rect x="${x - 30}" y="${230 + (i % 2) * 20}" width="160" height="140" fill="#2a2420" stroke="#0e0a07" stroke-width="6"/></g>`).join('');
+  if (id === 'or09') { s += `<rect x="600" y="20" width="800" height="820" fill="#1d2a36" stroke="#0a0f15" stroke-width="14"/>`; for (let y = 40; y < 820; y += 130) for (let x = 620; x < 1380; x += 95) if (!(x >= 880 && x < 1050 && y >= 560 && y < 800)) s += `<rect x="${x}" y="${y}" width="85" height="120" fill="#7fa4c4" opacity=".8" stroke="#0a0f15" stroke-width="4"/>`;
+    s += `<rect x="880" y="560" width="170" height="240" fill="#0a0f15" stroke="#3a3328" stroke-width="6"/>`; }
+  Object.keys(T.things).forEach(k => { if (ORNOBOX[k.replace(/\$\d+$/, '')]) return; const b = T.things[k], w = b[2] - b[0], h = b[3] - b[1], nm = orVisName(k);
+    s += `<rect x="${b[0]}" y="${b[1]}" width="${w}" height="${h}" rx="14" fill="#c8b48c" fill-opacity=".22" stroke="#e8dcc0" stroke-opacity=".7" stroke-width="4" stroke-dasharray="14 8"/>`;
+    if (nm) s += `<text x="${b[0] + w / 2}" y="${b[1] + Math.min(h - 10, h / 2 + 12)}" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#f4ecd8" opacity=".85">${tEsc(nm)}</text>`; });
+  s += `<rect x="24" y="20" width="560" height="64" rx="12" fill="#000" fill-opacity=".55"/><text x="44" y="64" font-family="sans-serif" font-size="34" font-weight="700" fill="#ffd34d">Placeholder: painting to come</text>`;
+  return s + '</svg>'; }
+const OR_BG = {};
+function orBgUrl(id) { return OR_BG[id] || (OR_BG[id] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(orBgSvg(id))); }
+/* a painting that will not load (none is made yet): the placeholder instead */
+function orBgSwap() { const api = ORR.api; if (!api) return; Object.keys(api.roomEls).forEach(id => { const el = api.roomEls[id]; el.querySelectorAll('img.bg').forEach(im => { if (im._orph) return; im._orph = 1;
+    const ph = () => { if (!/^data:/.test(im.src)) im.src = orBgUrl(id); }; im.addEventListener('error', ph); if (im.complete && !im.naturalWidth) ph(); }); }); }
+
+/* ---------- what the game draws over the picture: the moon, the things that move or go, the shadows on the path ---------- */
+const ORMOON = [[1500, 120], [1700, 230], [1880, 330]];      /* high, middle, low */
+const ORSTRIPES = [[0.3, 0.7], [0.5], [0.2, 0.5, 0.8]];      /* how many stripes lie across the path at each moon: 2, 1, 3 */
+function orMarks(id) { const p = OR(); let s = '';
+  if (id !== 'or04') { const m = ORMOON[p.moon] || ORMOON[0]; s += `<circle cx="${m[0]}" cy="${m[1] * (id === 'or03' ? .35 : 1)}" r="48" fill="#bcd8ff"/><circle cx="${m[0]}" cy="${m[1] * (id === 'or03' ? .35 : 1)}" r="80" fill="#9cc4ff" opacity=".18"/>`; }
+  if (id === 'or01') { if (!p.got.hand_mirror) s += `<line x1="620" y1="460" x2="620" y2="500" stroke="#3a2d20" stroke-width="6"/><circle cx="620" cy="530" r="34" fill="#cfe4ff" stroke="#3a2d20" stroke-width="6"/><rect x="613" y="562" width="14" height="40" fill="#5a4630"/>`;
+    if (!p.got.splaywalks) s += `<ellipse cx="715" cy="715" rx="30" ry="16" fill="#a88d5c" stroke="#3a2d20" stroke-width="4"/><ellipse cx="765" cy="715" rx="30" ry="16" fill="#a88d5c" stroke="#3a2d20" stroke-width="4"/>`;
+    s += `<ellipse cx="345" cy="812" rx="44" ry="18" fill="#55524e" stroke="#1d1b19" stroke-width="4" transform="rotate(${p.f.stoneLooked ? -12 : -5} 345 812)"/>`;
+    if (p.f.stoneLooked && !p.got.notched_glass) s += `<rect x="402" y="800" width="54" height="30" rx="8" fill="#b9a77e" stroke="#4a3c26" stroke-width="4"/>`; }
+  if (id === 'or02') { (ORSTRIPES[p.moon] || ORSTRIPES[0]).forEach((f, i) => { const x = 300 + f * 1400; s += `<path d="M${x - 330} 712 L${x - 170} 712 L${x + 330} 800 L${x + 170} 800 Z" fill="#05080e" opacity=".72"/>`; });
+    if (!p.got.reed_pole) s += `<line x1="1200" y1="912" x2="1460" y2="895" stroke="#141a12" stroke-width="12" stroke-linecap="round"/>`; }
+  if (id === 'or03') s += `<circle cx="1000" cy="750" r="7" fill="#e8f4ff"/><circle cx="1000" cy="750" r="16" fill="#e8f4ff" opacity=".3"/>` + [[335, 545], [1580, 545]].map(q => `<ellipse cx="${q[0]}" cy="${q[1]}" rx="80" ry="18" fill="#7fb6ff" opacity=".6"/>`).join('');
+  if (id === 'or09' && p.g1.done) s += `<rect x="884" y="564" width="162" height="232" fill="none" stroke="#ffd34d" stroke-width="6" stroke-dasharray="16 10"/>`;
+  Object.keys(p.drop || {}).forEach(k => { if (p.drop[k] !== id) return; const d = ORDROP[id]; s += `<g><ellipse cx="${d[0]}" cy="${d[1] + 6}" rx="46" ry="12" fill="#000" opacity=".35"/>${orItemIcon(k, d[0], d[1] - 16)}</g>`; });
+  return s; }
+function orItemIcon(k, x, y) { if (k === 'hand_mirror') return `<circle cx="${x}" cy="${y - 8}" r="22" fill="#cfe4ff" stroke="#3a2d20" stroke-width="5"/><rect x="${x - 5}" y="${y + 12}" width="10" height="26" fill="#5a4630"/>`;
+  if (k === 'splaywalks') return `<ellipse cx="${x - 20}" cy="${y + 10}" rx="24" ry="12" fill="#a88d5c" stroke="#3a2d20" stroke-width="4"/><ellipse cx="${x + 20}" cy="${y + 10}" rx="24" ry="12" fill="#a88d5c" stroke="#3a2d20" stroke-width="4"/>`;
+  if (k === 'reed_pole') return `<line x1="${x - 60}" y1="${y + 18}" x2="${x + 60}" y2="${y + 4}" stroke="#141a12" stroke-width="10" stroke-linecap="round"/>`;
+  if (k === 'notched_glass') return `<path d="M${x - 22} ${y - 14} h18 l4 8 l4 -8 h18 v32 h-44 Z" fill="#3b6fd8" stroke="#0d1d3a" stroke-width="4"/>`;
+  if (k === 'corner_glass') return `<rect x="${x - 18}" y="${y - 18}" width="36" height="36" fill="#bfe0ff" fill-opacity=".7" stroke="#2a4a66" stroke-width="4"/>`;
+  return `<rect x="${x - 26}" y="${y - 20}" width="52" height="40" fill="#efe2c2" stroke="#6a5a3c" stroke-width="4"/>`; }
+function orMarksAll() { const api = ORR.api; if (!api) return; orBgSwap(); Object.keys(api.roomEls).forEach(id => { const el = api.roomEls[id]; let sv = el.querySelector('svg.ormarks');
+    if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'ormarks'); sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:3'; el.appendChild(sv); }
+    const html = orMarks(id); if (sv._h !== html) { sv.innerHTML = html; sv._h = html; } }); }
+
+/* ---------- the visible things: [id, names, look at, look under, look behind, look in]. From SLICE_1.md's table [the writer, DRAFT];
+   the looks the table left out, and the things the placeholder shows that it did not list, are the builder's DRAFT (review note 1), true
+   to the facts page (shadows are soft; ironslate is firm; glass is cut in cells; no fire). ---------- */
+const ORVIS = {
+  or01: [['hut_bench', 'bench|hut bench', 'A reed-wood bench in the lean-to, worn smooth.', 'A loose stone, a little tipped.', 'The lean-to\'s back wall of woven reed.', 'It is a bench. There is nothing in it.'],
+    ['loose_stone', 'stone|loose stone|flat stone', 'A flat stone that rocks when you touch it.', 'Something wrapped in reed cloth.', 'The dark rock of the floor, and the bench\'s legs.', 'It is solid stone all through.'],
+    ['notched_glass', 'glass|notched glass|reed cloth|cloth|bundle', 'A thick piece of blue glass, the size of your palm. One edge has a notch cut in it. The others are smoothed.', 'The stone it lay under.', 'Behind it, only the dark under the bench.', 'Held to the moon, it throws a small, bright patch of blue.'],
+    ['hand_mirror', 'mirror|hand mirror', 'A round mirror on a reed handle, its back worn by fingers.', 'The hook\'s shadow on the wall.', 'The hook it hangs on.', 'Your own face, and the blue moon over your shoulder.'],
+    ['hook', 'hook', 'A peg of black reed-wood, driven into the lean-to\'s post.', 'The basket, on the ground below.', 'The post it is driven into.', 'It is a solid peg.'],
+    ['splaywalks', 'splaywalks|shoes|woven shoes', 'Wide woven shoes, like baskets for your feet.', 'The bottom of the basket.', 'The basket\'s woven side.', 'Dry reed, and a little old mud.'],
+    ['basket', 'basket', 'A wide basket of woven reed by the lean-to\'s post.', 'Black rock, dry under the basket.', 'The post, and the hook above.', 'Splaywalks, and a little dry reed.'],
+    ['lean_to', 'lean-to|hut|lean to', 'A lean-to of reed-wood and woven reed, built against the wind. A bench, a hook, a basket.', 'Its posts stand on the black rock, not in the mud.', 'The marsh, shining away.', 'A bench, a hook with a mirror, and a basket.'],
+    ['tide_pole', 'pole|tide pole|post|striped post|mud line', 'A tall striped post. The mud has left a dark line on it, high up. Higher than it should be.', 'Its foot is set deep in the black rock.', 'The marsh, shining away.', 'It is solid reed-wood, banded in stripes.'],
+    ['mooring_ring', 'ring|rope|mooring ring|iron ring', 'A rope tied to an iron ring. Its end is cut clean, not torn.', 'Black rock, scratched by old ropes.', 'The edge of the landing, and the marsh below it.', 'The ring is empty. Whatever was tied here is gone.'],
+    ['ship', 'ship|my ship|your ship', 'Your ship, resting on the black rock. The rock does not give under it.', 'Black rock, firm as ever.', 'The marsh, and the moon on it.', 'Your seat, your Bag\'s home, and the way back to space.'],
+    ['marsh', 'marsh|mud|glimmerstone', 'Pale mud as far as you can see, hard and shining under the moon.', 'Glimmerstone, glassy and cold.', 'Far off, lights glow on tall legs.', 'Shining mud. Where a reed throws a shadow, it looks dull.'],
+    ['moon', 'moon|blue moon|sky', 'One bright blue moon, high over the marsh. Its light makes the mud shine.', 'The marsh, lit blue.', 'Dark sky, and a few stars.', 'It is too far away to look into.']],
+  or02: [['reed_shadows', 'shadow|shadows|reed shadows|stripes|stripe', 'Dark stripes across the path. Where the shadow lies, the mud looks dull.', 'Soft mud. You can see it tremble.', 'The rest of the path, shining under the moon.', 'Soft, dull mud.'],
+    ['rest_stone', 'rest stone|stone|hump|ironslate', 'A hump of black ironslate, always firm. A good place to wait for the moon.', 'More ironslate, running down into the ground.', 'Reeds, swaying.', 'It is solid rock.'],
+    ['reed_pole', 'pole|reed pole', 'A long pole of black reed, for testing the ground.', 'The hard, shining path.', 'Reeds, swaying.', 'It is hollow. You can see the moon through it.'],
+    ['reed_barrier', 'barrier|reed barrier|reeds left', 'A barrier of woven reed across the way to the left. Beyond it, tall reeds and soft mud. Not yet.', 'Its stakes go deep into the mud.', 'Tall reeds, and something like a swing of cord. Not today.', 'Through the weave: reeds, and more reeds.'],
+    ['reeds', 'reeds|reed', 'Tall black reeds, taller than you, swaying in the night wind.', 'Their roots in soft, dull mud. The reeds keep the moon off it.', 'More reeds, and the marsh beyond.', 'A skeeler or two, resting on a stalk.'],
+    ['glimmer_path', 'path|glimmerstone|glimmerstone path', 'A path of pale glimmerstone, hard and shining under the moon.', 'Glimmerstone, glassy and cold.', 'The reeds.', 'It is set hard, like glass.'],
+    ['moon', 'moon|blue moon|sky', 'The blue moon. Its light makes the path shine.', 'The marsh, lit blue.', 'Dark sky, and a few stars.', 'It is too far away to look into.']],
+  or03: [['pool', 'pool|round pool|water', 'A round pool that never hardens and never goes soft. It just ripples.', 'Deep water. Far down, something glints.', 'The houses across the pool, on their legs.', 'Your reflection, the houses on their legs, and far down, something glints.'],
+    ['glint', 'glint|something|shine', 'Far down in the pool, something small catches the moonlight. It is much too deep to reach.', 'Deep water.', 'The far side of the pool.', 'Only the glint, far down, and the ripples over it.'],
+    ['dark_steps', 'dark steps|dark doorsteps|dark step|ladders|ladder', 'These steps have no light on them. The mud has crept up the ladder beneath.', 'Soft mud, and the silvery trail of a dribbet.', 'A closed door. Someone inside is humming, very quietly.', 'The planks are dark and damp.'],
+    ['lit_steps', 'lit steps|lit doorsteps|lit step|doorsteps|steps', 'A round patch of blue light lies on this step, from the mirror on the roof.', 'A dry ladder, and hard, shining mud.', 'A door, and a Pellifer\'s splaywalks beside it.', 'The patch of light is round, like the mirror above it.'],
+    ['dribbet_trail', 'trail|dribbet|silvery trail|dribbet trail', 'A silvery trail loops through the soft mud under the dark steps, round and round.', 'Soft, trembling mud.', 'The trail goes on, under the next ladder.', 'It shines a little, like a snail\'s.'],
+    ['houses', 'houses|house|stilt houses|legs', 'Twenty houses stand on tall black legs round a round pool.', 'Their legs go down into the mud.', 'The marsh, all round the village.', 'Doors and windows, shut against the night.'],
+    ['roof_mirrors', 'roof mirrors|mirrors|roof mirror|mirror|roofs', 'Round mirrors on poles, high on the roofs. Each throws its light straight down.', 'The doorsteps they light.', 'The sky, and the moon.', 'Each one holds a small blue moon.'],
+    ['rope_bridges', 'bridges|rope bridges|bridge', 'Rope bridges swing between the houses, high up.', 'The pool, and the doorsteps.', 'More roofs.', 'Planks and rope.'],
+    ['pulled_ladder', 'pulled-up ladder|pulled ladder|high ladder|ladder to the bridges', 'A ladder to the rope bridges, pulled up out of reach. Not yet.', 'Its foot hangs high over the mud.', 'The house it belongs to.', 'Rungs of black reed.'],
+    ['reed_hurdle', 'hurdle|reed hurdle|lane', 'A reed hurdle bars the lane to the darker steps. Not yet.', 'Its stakes are set in soft mud.', 'The lane, and more dark doorsteps.', 'Through the weave: dark steps, and mud creeping up their ladders.'],
+    ['villager_a', 'pellifer|villager|person|people', 'A Pellifer by the pool, about your height, with long thin legs and big round eyes. It hums while it watches the dark steps.', 'Wide flat feet on hard mud.', 'The pool.', 'It holds its long arms tight.'],
+    ['villager_b', 'small pellifer|child|little pellifer', 'A small Pellifer peers down from a lit doorstep, big-eyed.', 'Its ladder, dry and firm.', 'Its door, open a crack.', 'It is holding a tiny hand mirror.'],
+    ['moon', 'moon|blue moon|sky', 'The blue moon, over the roofs.', 'The roofs, lit blue.', 'Dark sky.', 'It is too far away to look into.']],
+  or04: [['ostra', 'ostra|ostra vell|keeper|mirror keeper', 'Ostra Vell, the Mirror Keeper. Short, grey-green and sharp-eyed. She stands stiffly, one hand on her back.', 'Wide flat feet, planted firmly.', 'The mending table.', 'Her apron pocket holds a scrap of glass and a stub of chalk.'],
+    ['panel_book', 'book|panel book', 'A heavy book on a stand. Every page shows panels drawn on small squares, each with a name.', 'The stand\'s three legs.', 'The Lodge\'s wall.', 'It opens and fills your view.'],
+    ['mending_table', 'table|mending table', 'Mirror pieces, reed glue, brass pegs with heads of different shapes, coils of cord, and a small practice frame.', 'Glass dust, swept into a pile.', 'The Lodge\'s wall, hung with tools.', 'A drawer of chalk and spare pegs.'],
+    ['mirror_pieces', 'mirror pieces|pieces|glass pieces', 'Small pieces of mirror, each cut in neat squares.', 'The table\'s top, scratched.', 'The reed glue.', 'Each one shows a little of the roof.'],
+    ['reed_glue', 'glue|reed glue', 'A pot of reed glue, thick and green.', 'A ring of old glue on the table.', 'The mirror pieces.', 'Sticky green glue. It smells of the marsh.'],
+    ['brass_pegs', 'pegs|brass pegs|peg', 'Brass pegs with heads of different shapes: round, square, notched.', 'The table.', 'The coils of cord.', 'They are solid brass.'],
+    ['cord_coils', 'cord|coils|binding cord|coils of cord', 'Coils of binding cord, each a different length.', 'The table.', 'The Lodge\'s wall.', 'Tightly wound cord.'],
+    ['practice_frame', 'practice frame|frame|small frame', 'A small frame with a gap in it, and two pieces of glass beside it.', 'The table.', 'The coils of cord.', 'An empty gap, two cells by two.'],
+    ['glass_dust', 'dust|glass dust|pile', 'Glass dust, swept into a small glittering pile.', 'The floor planks.', 'The table\'s leg.', 'Tiny sparkles, too small to pick up.'],
+    ['notice_post', 'post|notice post|moons|scratched moons', 'A post by the door, scratched with rows of little moons. Someone has counted many nights here.', 'Its foot, set in the planks.', 'The door.', 'It is solid reed-wood.'],
+    ['roof_mirror', 'roof mirror|big mirror|mirror|great mirror', 'The Lodge\'s great roof mirror, the biggest in Hollowreach. It is tipped wrong, pointing at the sky.', 'The roof.', 'The sky.', 'It holds only stars.'],
+    ['lodge', 'lodge|house|room|walls', 'The Keeper\'s Lodge, the tallest house in Hollowreach. Tools hang on every wall.', 'Planks, and far below, the mud.', 'The marsh.', 'Tools, glass and books.']],
+  or07: [['causeway', 'causeway|bank|path', 'The Reed Causeway: a long bank of hard glimmerstone. No rock throws a shadow here. Every step is lit.', 'Glimmerstone, hard all the way down.', 'The marsh on both sides.', 'It is set hard, like glass.'],
+    ['skeelers', 'skeelers|wings|cloud', 'A cloud of tiny clear wings, dancing in the moonlight.', 'The causeway, lit.', 'The moon.', 'Each skeeler glows a little where the moon touches it.'],
+    ['wait_stone', 'wait stone|stone|ironslate', 'A hump of black ironslate halfway along. A good place to wait for the moon.', 'More ironslate, firm.', 'The marsh.', 'It is solid rock.'],
+    ['leaning_stones', 'leaning stones|stones|tall stones', 'Far off to the east, tall stones lean over the marsh, each throwing a long shadow. That way is not for today.', 'Their long shadows.', 'The hill beyond.', 'They are too far away to see into.'],
+    ['marsh', 'marsh|mud|glimmerstone', 'Pale mud on both sides of the causeway, shining under the moon.', 'Glimmerstone, glassy and cold.', 'More marsh.', 'Shining mud.'],
+    ['moon', 'moon|blue moon|sky', 'The blue moon. Every step here is lit.', 'The causeway, lit blue.', 'Dark sky.', 'It is too far away to look into.']],
+  or09: [['gap', 'gap|missing panel|hole', 'One panel is missing. The gap\'s edges are scored in small squares.', 'The frame\'s lowest beam.', 'The back of the frame, and the hill behind.', 'It fills your view.'],
+    ['peg_hole', 'peg hole|hole|notch', 'An empty peg hole. Its edge has a notch cut in it.', 'The beam below.', 'Reed-wood.', 'Empty.'],
+    ['reed_ladder', 'ladder|reed ladder|rung', 'A ladder leans on the frame. Its top rung is snapped.', 'Its feet in the hardened mud.', 'The frame\'s black reed-wood.', 'Rungs of reed. The top one hangs in two pieces.'],
+    ['footprints', 'footprints|prints|tracks', 'Prints in the hardened mud: small, with a woven pattern.', 'Hard mud.', 'They lead off down the hill.', 'Each print has the pattern of a woven sole.'],
+    ['moonwell', 'moonwell|frame|mirrors|panels', 'The Moonwell rises over you, taller than three houses: flat mirrors side by side, like the scales of a fish. Near the bottom, one is missing.', 'Its lowest beam, and the gap above it.', 'The hill, and the moon.', 'Each mirror holds the moon.'],
+    ['helpers_path', 'path right|helpers|helpers path|slope', 'A path climbs to the right, towards small mirrors on stands. Not yet.', 'Soft mud in the shadow of the frame.', 'Small stands on the slope.', 'Too far to see.'],
+    ['garden', 'garden|glimmer garden', 'The Glimmer Garden: hard, shining ground all round the Moonwell.', 'Glimmerstone.', 'The hill.', 'Shining ground.'],
+    ['moon', 'moon|blue moon|sky', 'The blue moon, low over the hill.', 'The Moonwell, lit blue.', 'Dark sky.', 'It is too far away to look into.']]
+};
+function orVisName(k) { const b = k.replace(/\$\d+$/, ''); for (const r in ORVIS) { const t = ORVIS[r].find(q => q[0] === b); if (t) return t[1].split('|')[0].replace(/^./, c => c.toUpperCase()); } return ''; }
+function orVis(id, room) { const r = room || OR().room; return (ORVIS[r] || []).find(t => t[0] === id.replace(/\$\d+$/, '')) || null; }
+function orVisThing(rest) { const w = rest.filter(r => ['under', 'behind', 'in', 'inside', 'into', 'at', 'the', 'a', 'an', 'up'].indexOf(r) < 0).join(' '); if (!w) return null; const ws = w.split(' ');
+  const score = q => Math.max(...q[1].split('|').map(x => x === w ? 100 : x.split(' ').every(y => ws.indexOf(y) >= 0) ? x.split(' ').length : 0));
+  return (ORVIS[OR().room] || []).filter(q => !(ORWHEN[OR().room + '.' + q[0]] && !ORWHEN[OR().room + '.' + q[0]](OR()))).map(q => [score(q), q]).filter(z => z[0] > 0).sort((a, b) => b[0] - a[0]).map(z => z[1])[0] || null; }
+const ORPREP = { at: 2, under: 3, behind: 4, in: 5 };
+
+/* ---------- the story's lines [Source: SLICE_1.md's DRAFT lines, the writer], the rest DRAFT (the builder) ---------- */
+const ORW = {
+  land: 'Your ship settles on a shelf of black rock. All around, a pale marsh shines under a blue moon. Far off, lights glow on tall legs.',
+  arrive: { or01: 'Ironslate Landing. Black rock, firm under your feet.', or02: 'A path of pale glimmerstone, hard and shining under the moon. Reed shadows lie across it like dark stripes.',
+    or03: 'Hollowreach. Twenty houses stand on tall black legs round a round pool. Some doorsteps glow blue. Some are dark, and the mud has crept up their ladders.',
+    or04: 'The Keeper\'s Lodge, the tallest house in Hollowreach. Under its great roof mirror, someone is humming one note.',
+    or07: 'The Reed Causeway: a long bank of hard glimmerstone. No rock throws a shadow here. Every step is lit.',
+    or09: 'The Glimmer Garden. The Moonwell rises over you, taller than three houses: flat mirrors side by side, like the scales of a fish. Near the bottom, one is missing.' },
+  sink: 'Your foot sinks to the ankle. You pull it out with a squelch and step back onto the moonlit ground.',
+  tilt: 'You tilt it to catch the moon. A spot of blue light lands on the shadow, and the mud under it sets hard.',
+  ostra1: '"A traveller. Good. My eyes are sharp, but my back is not. The Moonwell has lost a panel, and at Darkfall the steps it lights will go soft. Go and look at the gap, and tell me which panel I must ask for back."',
+  ostraGlass: 'Ostra puts a small square of glass in your hand. "A true corner. Hold it to a corner. If it sits flat, the corner is square."',      /* review note 3: the word comes later, at the first fit */
+  ostraBook: 'She turns to the heavy book on its stand. "The Panel Book. Every panel of the Moonwell, drawn and named."',
+  ostraPage: 'Ostra slides a loose page out of the back of the book. "The lowest row, where the gap is. Take it with you, traveller."',
+  ostraAgain: 'Ostra hums one note. "The gap, traveller. Which panel must I ask for back?"',
+  ostraDone: '"The Long Window shines somewhere in Hollowreach, traveller. A panel\'s light keeps its shape."',
+  rightNear: 'Ostra glances over. "Flat? Then the corner is square. We glass-cutters call that a right angle."',
+  rightFar: 'Far below, Ostra calls up the hill: "Does it sit flat, traveller? Then that corner is square. We glass-cutters call it a right angle."',
+  solved: 'Ostra\'s voice comes up the hill. "The Long Window. Of course. Then it shines somewhere in Hollowreach, traveller. A panel\'s light keeps its shape."',
+  villagerA: '"The mud has never come so high," says the Pellifer by the pool, hugging its long arms. "Something is wrong with the Moonwell. Ostra will know. She is at the Lodge."',
+  villagerB: 'The small Pellifer points across the pool. "Our step is hard. Theirs is not." It ducks back inside.',
+  notYet: 'Not yet.',
+  noFly: 'Your ship is back at Ironslate Landing.'
+};
+
+/* ---------- the desk: words, and at most two buttons (as Tamber's) ---------- */
+function orSay(text, btns) { if (!orOn()) return; if (widget && widget.kind === 'orrindell') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = ORR.said = ORR.said + 1;
+  const show = () => { widget = { kind: 'orrindell', btns }; toy(`<p class="story tmjsay">${tEsc(String(text || (lines.slice(-1)[0] || {}).text || ''))}</p><div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-orb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+    $('toy').querySelectorAll('[data-orb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = widget && widget.btns && widget.btns[+b.dataset.orb]; if (f) { closeToy(); f[1](); } }); };
+  if (READ.open) { widget = { kind: 'orrindell', btns: [] }; const tm = setInterval(() => { if (ORR.said !== my || !orOn()) return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'orrindell') show(); } }, 250); return; }
+  show(); }
+function orSayParts(parts, label, end) { const go = i => { const P = parts[i], t = typeof P === 'function' ? P() : P; orSay(t, i < parts.length - 1 ? [[label, () => go(i + 1), 1]] : (end || [])); }; go(0); }
+function orLook(id) { const t = orVis(id); return t ? t[2] : ''; }
+
+/* ---------- the close-ups: they fill the picture (#orjob), drawn in SVG; the desk holds only words and buttons ---------- */
+function orJobEl() { let el = $('orjob'); const v = $('tallyview'); if (!el && v) { el = document.createElement('div'); el.id = 'orjob'; el.hidden = true; el.addEventListener('click', orJobTap); v.appendChild(el); } return el; }
+function orJobShow(svg, bg) { const el = orJobEl(); if (!el) return; el.hidden = false; el.innerHTML = `<div class="tmj-in" style="background:${bg || '#0d1626'}"><svg class="tmj-svg" viewBox="0 0 2000 1125" preserveAspectRatio="xMidYMid meet">${svg}</svg></div>`; orJobFit(); }
+function orJobSvg(svg) { const s = document.querySelector('#orjob .tmj-svg'); if (s) s.innerHTML = svg; orPad(); }
+function orJobFit() { const el = $('orjob'), v = $('tallyview'); if (!el || !v) return; const w = v.clientWidth, h = v.clientHeight, sc = Math.min(w / 2000, h / 1125), inn = el.querySelector('.tmj-in'); if (!inn) return; inn.style.width = Math.floor(2000 * sc) + 'px'; inn.style.height = Math.floor(1125 * sc) + 'px'; }
+function orJobClose() { const el = $('orjob'); if (el) { el.hidden = true; el.innerHTML = ''; } ORR.job = null; }
+function orJobDesk(btns) { widget = { kind: 'orjob' }; toy(`<p class="story tmjsay"></p><div class="row">${btns.filter(Boolean).map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-ojb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+  const list = btns.filter(Boolean); $('toy').querySelectorAll('[data-ojb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; if (ORR.job && ORR.job.busy) return; const f = list[+b.dataset.ojb]; if (f) f[1](); }); orPad(); }
+function orJobTap(e) { if (!ORR.job || !ORR.job.tap || ORR.job.busy || (NET && NET.moved)) return; let t = e.target; while (t && t !== e.currentTarget && !(t.dataset && t.dataset.k)) t = t.parentNode; if (t && t.dataset && t.dataset.k) { beep(520, .04); ORR.job.tap(t.dataset.k); } }
+function orLeaveJob(text) { closeToy(); orJobClose(); if (text) orSay(text); orRefresh(); }
+/* on a phone the close-up is small: what can be tapped in it is repeated as buttons on the desk (as Tamber's tmPad) */
+function orPad() { const t = $('toy'); if (!t || !ORR.job || !ORR.job.pad) return; let pad = t.querySelector('.orpad'); const v = $('tallyview'); if (!(v && v.clientWidth < 600)) { if (pad) pad.remove(); return; }
+  const items = ORR.job.pad(); if (!pad) { pad = document.createElement('div'); pad.className = 'row orpad'; t.insertBefore(pad, t.querySelector('.row')); }
+  pad.innerHTML = items.map(q => `<button class="btn quiet${q[2] ? ' on' : ''}" type="button" data-opk="${tEsc(q[0])}">${tEsc(q[1])}</button>`).join('');
+  pad.querySelectorAll('[data-opk]').forEach(b => b.onclick = () => { if (ORR.job && ORR.job.tap && !ORR.job.busy) { beep(520, .04); ORR.job.tap(b.dataset.opk); } }); }
+const orTxt = (t, x, y, sz, col, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'middle'}" font-family="sans-serif" font-size="${sz}" fill="${col || '#f4ecd8'}">${tEsc(t)}</text>`;
+
+/* ---------- the teacher's record (S.log), as Tamber's (135.4): one row when done; the start, misses and help in S.orr.rec ---------- */
+const ORLOG = { g1: ['Orrindell: which panel is gone', 'Cells: the same number of cells in different shapes; sides and square corners (AERO 3.MD.5, 3.MD.6, 3.MD.8, 3.G.1)'] };
+function orRec(id, ev, x) { const p = OR(); if (!p.rec || typeof p.rec !== 'object') p.rec = {}; const r = p.rec[id] || (p.rec[id] = { start: 0, miss: 0, help: 0, done: 0 });
+  if (ev === 'start') { if (!r.start) r.start = Date.now(); return; } if (ev === 'miss') { r.miss++; return; } if (ev === 'help') { r.help++; return; }
+  if (ev !== 'done' || r.done) return; r.done = Date.now(); const L = ORLOG[id]; if (!L || !Array.isArray(S.log) || S.log.some(l => l && l.what === L[0])) return;
+  S.log.push({ what: L[0], skill: L[1], result: `done on try ${r.miss + 1}, ${r.help ? `help shown ${r.help === 1 ? 'once' : r.help + ' times'}` : 'no help'}${x ? '; ' + x : ''}`, tries: r.miss + 1, need: 1 }); }
+function orReportOpen() { const p = S.orr && S.orr.rec; if (!p || typeof p !== 'object') return []; return Object.keys(ORLOG).filter(k => p[k] && p[k].start && !p[k].done).map(k => ({ what: ORLOG[k][0], skill: ORLOG[k][1], result: `started, not done yet; ${p[k].miss} miss${p[k].miss === 1 ? '' : 'es'}${p[k].help ? `, help shown ${p[k].help === 1 ? 'once' : p[k].help + ' times'}` : ''}` })); }
+
+/* ---------- OR02: crossing the shadows (no maths: route and a new tool's show-how; SLICE_1.md step 4) ----------
+   The cadet stands on moonlit ground between the stripes. A step over a dark stripe sinks (no harm, no score). The mirror's spot of light sets
+   one stripe hard and stays until the child moves it (tap another stripe). The splaywalks carry you over one dark stripe, slowly. */
+function orCrossOpen(fwd) { const p = OR(), n = (ORSTRIPES[p.moon] || ORSTRIPES[0]).length; ORR.job = { kind: 'cross', fwd, n, pos: 0, spot: null, splay: false, splayUsed: false, tap: k => orCrossTap(k), pad: () => ORR.job.spot != null ? Array.from({ length: n }, (_, i) => ['s' + i, 'Light stripe ' + (i + 1), ORR.job.spot === i]) : [] };
+  orJobShow(orCrossSvg()); orCrossDesk(); say(fwd ? 'The path, from above. Dark reed shadows lie across it between you and Hollowreach.' : 'The path, from above. Dark reed shadows lie across it between you and the landing.'); }      /* DRAFT */
+function orCrossSvg(sink) { const J = ORR.job, p = OR(), st = ORSTRIPES[p.moon] || ORSTRIPES[0], y0 = 940, y1 = 140, ys = st.map(f => y0 - f * (y0 - y1)); let s = `<rect width="2000" height="1125" fill="#14202f"/>`;
+  s += `<rect x="0" y="0" width="2000" height="1125" fill="#1d3326"/><path d="M640 1125 L860 0 L1140 0 L1360 1125 Z" fill="#c9d8e6"/>`;      /* the reeds either side, the shining path between */
+  ys.forEach((y, i) => { s += `<g data-k="s${i}"><rect x="420" y="${y - 50}" width="1160" height="100" fill="#06090f" opacity="${J.spot === i ? .35 : .85}"/>${J.spot === i ? `<ellipse cx="1000" cy="${y}" rx="170" ry="46" fill="#8fd0ff" opacity=".9"/>` : ''}<rect x="420" y="${y - 60}" width="1160" height="120" fill="transparent"/></g>`; });
+  const gy = k => k === 0 ? 1030 : k > st.length ? 70 : (ys[k - 1] + (k < st.length ? ys[k] : 0)) / 2 + (k < st.length ? 0 : 0), my = J.pos === 0 ? 1010 : J.pos >= st.length ? 90 : (ys[J.pos - 1] + ys[J.pos]) / 2;
+  s += `<g transform="translate(1000 ${sink ? my - 70 : my})"><circle r="34" fill="#ffd34d" stroke="#3a2d10" stroke-width="6"/><circle cy="-52" r="22" fill="#ffd34d" stroke="#3a2d10" stroke-width="6"/></g>`;
+  if (sink) s += `<ellipse cx="1000" cy="${sink}" rx="60" ry="20" fill="#5b4a36"/>`;
+  if (J.splay) s += `<g transform="translate(1000 ${my + 44})"><ellipse cx="-22" cy="0" rx="22" ry="10" fill="#a88d5c"/><ellipse cx="22" cy="0" rx="22" ry="10" fill="#a88d5c"/></g>`;
+  return s; }
+function orCrossDesk() { const J = ORR.job, mirror = orHas('hand_mirror');
+  orJobDesk([['Step forward', () => orCrossStep(), 1], mirror && J.spot == null && ['Tilt the mirror', () => { J.spot = J.pos < J.n ? J.pos : J.n - 1; save(); orJobSvg(orCrossSvg()); say(OR().f.tilted ? 'You tilt the mirror. A spot of blue light lands on the stripe ahead, and the mud under it sets hard. Tap a stripe to move the spot.' : ORW.tilt + ' Tap a stripe to move the spot.'); OR().f.tilted = true; save(); orCrossDesk(); }, 1],
+    orHas('splaywalks') && !J.splay && ['Put on the splaywalks', () => { J.splay = true; orJobSvg(orCrossSvg()); say('You strap the splaywalks on. Your feet feel wide and light.'); orCrossDesk(); }],
+    orHas('reed_pole') && ['Test with the pole', () => { const s = J.pos < J.n ? J.pos : -1; say(s < 0 ? 'The pole knocks on hard, shining ground. It is all lit from here.' : J.spot === s ? 'The pole knocks on the lit stripe: hard as rock.' : 'The pole sinks into the dark stripe as if it were porridge. Soft.'); }],
+    ['Turn back', () => orLeaveJob(J.fwd ? 'You stay on this side of the stripes.' : 'You stay on this side of the stripes.')]]); }      /* DRAFT */
+function orCrossTap(k) { const J = ORR.job; const m = /^s(\d)$/.exec(k); if (!m) return; if (J.spot == null) return say(orHas('hand_mirror') ? 'Tilt the mirror first.' : 'A dark stripe. The mud under it looks dull.');      /* DRAFT */
+  J.spot = +m[1]; orJobSvg(orCrossSvg()); say('You tilt the mirror a little. The spot of light slides onto that stripe, and the mud there sets hard.'); orCrossDesk(); }      /* DRAFT */
+function orCrossStep() { const J = ORR.job, p = OR();
+  if (J.pos >= J.n) return orCrossDone();
+  const s = J.pos; if (J.spot === s) { J.pos++; beep(400, .06); orJobSvg(orCrossSvg()); say(J.pos >= J.n ? 'You step over the lit stripe. Hard as rock. The ground ahead is all lit.' : 'You step over the lit stripe. Hard as rock. Another dark stripe lies ahead.'); return J.pos >= J.n ? orCrossDone() : orCrossDesk(); }      /* DRAFT */
+  if (J.splay && !J.splayUsed) { J.splayUsed = true; J.pos++; beep(220, .2); orJobSvg(orCrossSvg()); say('The splaywalks spread your weight. You sink a little, slowly, and wade over the dark stripe. The reed soles are clogged with mud now.'); return J.pos >= J.n ? orCrossDone() : orCrossDesk(); }      /* DRAFT */
+  beep(140, .25, 'square'); const y0 = 940, st = ORSTRIPES[p.moon] || ORSTRIPES[0], y = y0 - st[s] * 800; orJobSvg(orCrossSvg(y)); say(ORW.sink); setTimeout(() => { if (ORR.job && ORR.job.kind === 'cross') { orJobSvg(orCrossSvg()); orCrossDesk(); } }, 900); }
+function orCrossDone() { const J = ORR.job, p = OR(); p.f.crossed = (p.f.crossed || 0) + 1; save(); orJobDesk([['Go on', () => { const to = J.fwd ? 'or03' : 'or01'; orJobClose(); closeToy(); p.side02 = J.fwd ? 'far' : 'near'; const R = ORR.api.ROOMS[to]; ORR.api.place(to, R.start.x, R.start.y, J.fwd ? 'back' : 'front'); orArrive(to, 'or02'); }, 1]]);
+  say('You step off the last stripe onto hard, shining ground.'); }      /* DRAFT */
+function orWait() { const p = OR(); if (p.moon >= 2) return orSay('The moon hangs low over the hills. Wait any longer, and it will be Darkfall. You get up. Not yet.');      /* DRAFT: the moon never goes back up; Darkfall is moonset (facts page) */
+  p.moon++; save(); orRefresh(); beep(260, .4, 'sine');
+  orSay(p.room === 'or02' ? 'You sit on the rest stone and wait. Slowly, the blue moon slides lower. The reed shadows swing across the path.' : 'You sit on the stone and wait. Slowly, the blue moon slides lower. On the causeway, every step is still lit.'); }      /* DRAFT */
+
+/* ---------- OR04: Ostra, the Panel Book, the corner glass ---------- */
+function orOstra() { const p = OR();
+  if (p.g1.done) return orSay(ORW.ostraDone);
+  if (p.f.metOstra) return orSay(ORW.ostraAgain);
+  orSayParts([ORW.ostra1, () => { if (!orHas('corner_glass')) orTake('corner_glass'); return ORW.ostraGlass; }, ORW.ostraBook], 'Go on', [['Look in the book', () => orBookOpen(true), 1]]); }
+const ORBOOK = [['the Skeeler', [[0, 0]]], ['the Moon Step', [[0, 0], [1, 0], [0, 1], [1, 1]]], ['the Ladder', [[0, 0], [0, 1], [0, 2]]], ['the Reed Gate', [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]]], ['the Pool', [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]]], ['the Dribbet Shell', [[0, 0], [0, 1], [1, 1], [0, 2], [1, 2]]]];      /* the other rows: none is a rectangle of the gaps' sizes */
+function orPanelSvg(cells, x, bottom, c, col, k) { const W = Math.max(...cells.map(q => q[0])) + 1, H = Math.max(...cells.map(q => q[1])) + 1; let s = k ? `<g data-k="${k}">` : '<g>';
+  cells.forEach(q => { s += `<rect x="${x + q[0] * c}" y="${bottom - (H - q[1]) * c}" width="${c}" height="${c}" fill="${col || '#9fd0e8'}" stroke="#2b4a5a" stroke-width="3"/>`; });
+  return s; }
+function orBookSvg() { let s = '<rect width="2000" height="1125" fill="#1a130c"/><rect x="160" y="110" width="1680" height="880" rx="20" fill="#efe2c2" stroke="#6a5a3c" stroke-width="10"/><line x1="1000" y1="120" x2="1000" y2="980" stroke="#b8a47c" stroke-width="8"/>';
+  ORBOOK.forEach((b, i) => { const x = (i < 3 ? 260 : 1100) + (i % 3) * 230, bottom = 560 + (i % 2) * 330; s += orPanelSvg(b[1], x, bottom, 46) + '</g>' + orTxt(b[0], x + 60, bottom + 50, 30, '#3a2c1a'); });
+  return s + `<rect x="1720" y="200" width="60" height="640" fill="#e2d2ae" stroke="#9a8660" stroke-width="4"/>`; }      /* a loose page tucked in at the back */
+function orBookOpen(first) { ORR.job = { kind: 'book' }; orJobShow(orBookSvg(), '#1a130c'); say(orLook('panel_book').replace('Every page', 'Page after page') + ' A loose page is tucked in at the back.');      /* DRAFT */
+  orJobDesk([['Close the book', () => { orLeaveJob(); const p = OR(); if (!p.f.metOstra) { p.f.metOstra = true; orTake('panel_page'); orSay(ORW.ostraPage); } }, 1]]); }
+
+/* the first time the corner glass sits flat in a square corner: Ostra says the word then (review note 3) */
+function orRightAngle(near) { const p = OR(); if (p.f.rightAngle) return ''; p.f.rightAngle = true; save(); return ' ' + (near ? ORW.rightNear : ORW.rightFar); }
+function orCornerTable() { return orSay('You hold the corner glass to a corner of the mending table. It sits flat, with no gap.' + (OR().room === 'or04' ? orRightAngle(true) : orRightAngle(false))); }      /* DRAFT */
+
+/* ---------- OR09: G1, which panel is gone (PUZZLES_AND_SCOPE_SEQUENCE.md) ----------
+   The gap fills the picture, w cells by h. Beside it, the panel page. The child taps cells (a chalk dot each; no count is ever shown), holds the
+   corner glass to the gap's corners, and taps the panel that fits. After a miss: what that panel did, on the child's own numbers, and its
+   outline over the gap. After a second miss, or "Show me": the practice frame, done together. */
+function orG1Lay() { const [w, h] = orGap(), c = Math.min(170, Math.floor(860 / h)), gx = 540 - w * c / 2, gy = 540 - h * c / 2; return { w, h, c, gx, gy }; }
+function orG1Svg(ghost) { const p = OR(), G = p.g1, L = orG1Lay(), J = ORR.job || {}, page = orPage(p.seed); let s = '<rect width="2000" height="1125" fill="#0f1a28"/>';
+  s += `<rect x="${L.gx - L.c - 20}" y="${L.gy - L.c - 20}" width="${L.w * L.c + 2 * L.c + 40}" height="${L.h * L.c + 2 * L.c + 40}" fill="#1d2a36"/>`;
+  for (let i = -1; i <= L.w; i++) for (let j = -1; j <= L.h; j++) if (i < 0 || j < 0 || i >= L.w || j >= L.h) s += `<rect x="${L.gx + i * L.c + 4}" y="${L.gy + j * L.c + 4}" width="${L.c - 8}" height="${L.c - 8}" fill="#7fa4c4" opacity="${(i + j) % 2 ? .7 : .85}"/>`;
+  s += `<rect x="${L.gx}" y="${L.gy}" width="${L.w * L.c}" height="${L.h * L.c}" fill="#070b11" stroke="#3a3328" stroke-width="10"/>`;
+  for (let i = 1; i < L.w; i++) s += `<line x1="${L.gx + i * L.c}" y1="${L.gy}" x2="${L.gx + i * L.c}" y2="${L.gy + L.h * L.c}" stroke="#5a4e3e" stroke-width="3" stroke-dasharray="10 8"/>`;
+  for (let j = 1; j < L.h; j++) s += `<line x1="${L.gx}" y1="${L.gy + j * L.c}" x2="${L.gx + L.w * L.c}" y2="${L.gy + j * L.c}" stroke="#5a4e3e" stroke-width="3" stroke-dasharray="10 8"/>`;
+  for (let j = 0; j < L.h; j++) for (let i = 0; i < L.w; i++) { const on = G.dots.indexOf(i + '_' + j) >= 0; s += `<g data-k="c${i}_${j}"><rect x="${L.gx + i * L.c}" y="${L.gy + j * L.c}" width="${L.c}" height="${L.c}" fill="transparent"/>${on ? `<circle cx="${L.gx + (i + .5) * L.c}" cy="${L.gy + (j + .5) * L.c}" r="${L.c * .12}" fill="#f4f1e6"/>` : ''}</g>`; }
+  const corners = [[L.gx, L.gy, 1, 1], [L.gx + L.w * L.c, L.gy, -1, 1], [L.gx + L.w * L.c, L.gy + L.h * L.c, -1, -1], [L.gx, L.gy + L.h * L.c, 1, -1]], gs = Math.round(L.c * .8);
+  G.glass.forEach(k => { const q = corners[k]; s += `<rect x="${q[2] > 0 ? q[0] : q[0] - gs}" y="${q[3] > 0 ? q[1] : q[1] - gs}" width="${gs}" height="${gs}" fill="#bfe0ff" fill-opacity=".55" stroke="#e8f6ff" stroke-width="5"/>`; });
+  if (J.glass) corners.forEach((q, k) => { s += `<g data-k="k${k}"><circle cx="${q[0]}" cy="${q[1]}" r="58" fill="#ffd34d" fill-opacity=".18" stroke="#ffd34d" stroke-width="5"/></g>`; });
+  if (ghost) { const P = ghost.P, H = Math.max(...P.cells.map(q => q[1])) + 1; P.cells.forEach(q => { s += `<rect x="${L.gx + q[0] * L.c + 6}" y="${L.gy + L.h * L.c - (H - q[1]) * L.c + 6}" width="${L.c - 12}" height="${L.c - 12}" fill="${ghost.ok ? '#ffd34d' : '#ff8a7a'}" fill-opacity=".35" stroke="${ghost.ok ? '#ffd34d' : '#ff8a7a'}" stroke-width="5" stroke-dasharray="${ghost.ok ? '0' : '14 8'}"/>`; }); }
+  if (orHas('panel_page') && p.f.metOstra) { s += `<rect x="1060" y="60" width="900" height="1000" rx="16" fill="#efe2c2" stroke="#6a5a3c" stroke-width="8"/>`;
+    const pc = Math.min(64, Math.floor(700 / Math.max(...page.map(P => Math.max(...P.cells.map(q => q[1])) + 1))), Math.floor(560 / page.reduce((a, P) => a + Math.max(...P.cells.map(q => q[0])) + 1, 0))), slots = page.map(P => Math.max((Math.max(...P.cells.map(q => q[0])) + 1) * pc, 150) + 26), tot = slots.reduce((a, b) => a + b, 0); let x = 1060 + (900 - tot) / 2;
+    page.forEach((P, i) => { const pw = (Math.max(...P.cells.map(q => q[0])) + 1) * pc, sel = J.sel === i, cx = x + slots[i] / 2, bx = cx - pw / 2;
+      s += `<g data-k="p${i}"><rect x="${x + 4}" y="90" width="${slots[i] - 8}" height="950" rx="12" fill="${sel ? '#ffd34d' : 'transparent'}" fill-opacity="${sel ? .35 : 0}" stroke="${sel ? '#b8860b' : 'none'}" stroke-width="6"/>`;
+      s += orPanelSvg(P.cells, bx, 860, pc) + '</g>'; const nm = P.name.split(' '), l1 = nm.length > 2 ? nm.slice(0, 2).join(' ') : nm[0], l2 = nm.length > 2 ? nm.slice(2).join(' ') : nm.slice(1).join(' ');
+      s += orTxt(l1, cx, 920, 30, '#3a2c1a') + orTxt(l2, cx, 958, 30, '#3a2c1a') + '</g>'; x += slots[i]; }); }
+  return s; }
+function orG1Open() { const p = OR(), G = p.g1;
+  if (G.done) return orSay('The gap waits for the Long Window. Ostra knows which panel to ask for now.');      /* DRAFT */
+  const ready = p.f.metOstra && orHas('panel_page');
+  ORR.job = { kind: 'g1', sel: null, glass: false, tap: k => orG1Tap(k), pad: () => ready ? orPage(p.seed).map((P, i) => ['p' + i, P.name.replace(/^the /, ''), ORR.job.sel === i]).concat(ORR.job.glass ? [0, 1, 2, 3].map(k => ['k' + k, ['Top left', 'Top right', 'Bottom right', 'Bottom left'][k] + ' corner']) : []) : [] };
+  if (ready) orRec('g1', 'start');
+  orJobShow(orG1Svg()); orG1Desk();
+  say(!p.f.metOstra ? orLook('gap') + ' The frame round it is scored in small squares, like the gap\'s edges.' : !orHas('panel_page') ? orLook('gap') + ' Without Ostra\'s panel page, you cannot tell which panel this was.' : 'The gap, close up, and Ostra\'s panel page beside it. Tap a square to mark it with chalk. Tap a panel on the page when you know which one fits.'); }      /* DRAFT */
+function orG1Desk() { const p = OR(), J = ORR.job, ready = p.f.metOstra && orHas('panel_page');
+  orJobDesk([ready && J.sel != null && ['This is the one', () => orG1Pick(), 1], orHas('corner_glass') && [J.glass ? 'Put the glass away' : 'Hold up the corner glass', () => { J.glass = !J.glass; orJobSvg(orG1Svg()); if (J.glass) say('Tap a corner of the gap to hold the corner glass in it.'); orG1Desk(); }, !J.glass && !ready],      /* DRAFT */
+    p.g1.dots.length && ['Wipe the chalk', () => { p.g1.dots = []; save(); orJobSvg(orG1Svg()); say('You wipe the chalk away.'); orG1Desk(); }],
+    ready && p.g1.miss > 0 && ['Show me', () => orG1Help()], ['Leave it', () => orLeaveJob()]]); }
+function orG1Tap(k) { const p = OR(), G = p.g1, J = ORR.job;
+  let m = /^c(\d)_(\d)$/.exec(k); if (m) { const id = m[1] + '_' + m[2], i = G.dots.indexOf(id); if (i >= 0) G.dots.splice(i, 1); else G.dots.push(id); save(); orJobSvg(orG1Svg()); return orG1Desk(); }      /* a chalk dot; never a count (review note 5) */
+  m = /^k(\d)$/.exec(k); if (m && J.glass) { const n = +m[1], first = !G.glass.length; if (G.glass.indexOf(n) < 0) G.glass.push(n); save(); orJobSvg(orG1Svg());
+    say((G.glass.length >= 4 ? 'The corner glass sits flat in all four corners of the gap.' : first ? 'You hold the corner glass into the corner. It sits flat, with no gap.' : 'It sits flat in this corner too.') + orRightAngle(false)); return orG1Desk(); }      /* DRAFT */
+  m = /^p(\d)$/.exec(k); if (m && p.f.metOstra && orHas('panel_page')) { J.sel = J.sel === +m[1] ? null : +m[1]; orJobSvg(orG1Svg()); if (J.sel != null) say(`${orPage(p.seed)[J.sel].name.replace(/^./, c => c.toUpperCase())}.`); return orG1Desk(); } }
+function orG1Pick() { const p = OR(), G = p.g1, J = ORR.job, P = orPage(p.seed)[J.sel], [w, h] = orGap(); if (!P) return; G.picks = (G.picks || []).concat([P.k]).slice(-20);
+  if (P.k === 'long') { G.done = true; orRec('g1', 'done', `the gap ${w} by ${h} cells`); save(); J.sel = null; orJobSvg(orG1Svg({ P, ok: true })); beep(660, .25); setTimeout(() => beep(880, .3), 180); say(ORW.solved);
+    return orJobDesk([['Back', () => orLeaveJob('Ostra will ask for the Long Window. Its light keeps its shape, and it shines somewhere in Hollowreach.'), 1]]); }      /* DRAFT; the slice ends here (SLICE_1.md step 10) */
+  G.miss++; orRec('g1', 'miss'); save(); beep(140, .25, 'square'); J.sel = null; orJobSvg(orG1Svg({ P, ok: false })); say(orMissLine(P, p.seed));
+  if (G.miss >= 2 && !J.helped) { J.helped = true; ORR.job.busy = true; orJobDesk([]); return setTimeout(() => { if (ORR.job && ORR.job.kind === 'g1') { ORR.job.busy = false; orG1Help(); } }, 2400); }
+  orG1Desk(); }
+/* the example done together (review note 5): Ostra's practice frame, a gap of 2 by 2, and two pieces of 4 cells: a 2-by-2 square and a 1-by-4 strip.
+   1. The game counts the gap's cells (it shows the dots one by one). 2. Together: the game holds the glass to one corner, the child to another.
+   3. The child picks the piece that fits. Then back to the real gap. */
+function orG1Help() { const p = OR(); orRec('g1', 'help'); p.g1.help++; save(); const X = 520, Y = 330, c = 170; let step = 0, dots = 0, glass = [], tried = null;
+  const svg = () => { let s = '<rect width="2000" height="1125" fill="#2a2116"/><rect x="200" y="140" width="1600" height="860" rx="20" fill="#5a4630"/>';
+    s += `<rect x="${X - 60}" y="${Y - 60}" width="${2 * c + 120}" height="${2 * c + 120}" fill="#3a2d20" stroke="#1d150c" stroke-width="8"/><rect x="${X}" y="${Y}" width="${2 * c}" height="${2 * c}" fill="#0b0805" stroke="#8a7a5a" stroke-width="6"/>`;
+    s += `<line x1="${X + c}" y1="${Y}" x2="${X + c}" y2="${Y + 2 * c}" stroke="#6a5a3c" stroke-width="3" stroke-dasharray="10 8"/><line x1="${X}" y1="${Y + c}" x2="${X + 2 * c}" y2="${Y + c}" stroke="#6a5a3c" stroke-width="3" stroke-dasharray="10 8"/>`;
+    [[0, 0], [1, 0], [0, 1], [1, 1]].slice(0, dots).forEach(q => { s += `<circle cx="${X + (q[0] + .5) * c}" cy="${Y + (q[1] + .5) * c}" r="18" fill="#f4f1e6"/>`; });
+    const cs = [[X, Y, 1, 1], [X + 2 * c, Y, -1, 1], [X + 2 * c, Y + 2 * c, -1, -1], [X, Y + 2 * c, 1, -1]];
+    glass.forEach(k => { const q = cs[k]; s += `<rect x="${q[2] > 0 ? q[0] : q[0] - 130}" y="${q[3] > 0 ? q[1] : q[1] - 130}" width="130" height="130" fill="#bfe0ff" fill-opacity=".55" stroke="#e8f6ff" stroke-width="5"/>`; });
+    if (step === 2) [1, 2, 3].filter(k => glass.indexOf(k) < 0).forEach(k => { const q = cs[k]; s += `<g data-k="hk${k}"><circle cx="${q[0]}" cy="${q[1]}" r="60" fill="#ffd34d" fill-opacity=".2" stroke="#ffd34d" stroke-width="6"/></g>`; });
+    if (step === 3) { s += `<g data-k="hsq"><rect x="1200" y="300" width="300" height="300" fill="transparent"/>${orPanelSvg([[0, 0], [1, 0], [0, 1], [1, 1]], 1240, 560, 110, '#9fd0e8')}</g></g>`;
+      s += `<g data-k="hst"><rect x="1560" y="140" width="160" height="820" fill="transparent"/>${orPanelSvg([[0, 0], [0, 1], [0, 2], [0, 3]], 1585, 900, 110, '#9fd0e8')}</g></g>`; }
+    if (tried) { const cells = tried === 'sq' ? [[0, 0], [1, 0], [0, 1], [1, 1]] : [[0, 0], [0, 1], [0, 2], [0, 3]]; cells.forEach(q => { s += `<rect x="${X + q[0] * c + 6}" y="${Y + 2 * c - (cells.length === 4 && tried === 'st' ? 4 - q[1] : 2 - q[1]) * c + 6}" width="${c - 12}" height="${c - 12}" fill="${tried === 'sq' ? '#ffd34d' : '#ff8a7a'}" fill-opacity=".4" stroke="${tried === 'sq' ? '#ffd34d' : '#ff8a7a'}" stroke-width="5"/>`; }); }
+    return s; };
+  ORR.job = { kind: 'g1help', tap: k => tap(k), pad: () => step === 2 ? [1, 2, 3].filter(k => glass.indexOf(k) < 0).map(k => ['hk' + k, ['', 'Top right', 'Bottom right', 'Bottom left'][k] + ' corner']) : step === 3 ? [['hsq', 'The square piece'], ['hst', 'The long piece']] : [] };
+  const desk = () => orJobDesk(step === 1 ? [['Go on', () => { step = 2; glass = [0]; orJobSvg(svg()); say('"Now the corners. I hold the glass to this one: it sits flat. A square corner." She hands you the glass. "You try another."'); desk(); }, 1]] : step >= 4 ? [['Back to the gap', () => { orJobClose(); orG1Open(); say('Back at the Moonwell, the real gap waits. It is yours, traveller.'); }, 1]] : []);      /* DRAFT */
+  const tap = k => { const m = /^hk(\d)$/.exec(k); if (step === 2 && m) { glass.push(+m[1]); step = 3; orJobSvg(svg()); say('It sits flat too.' + orRightAngle(true) + ' "Two pieces, four cells each. Which one fits my little gap?"'); return desk(); }      /* DRAFT; Ostra is beside you: the word, if not said yet */
+    if (step === 3 && (k === 'hsq' || k === 'hst')) { tried = k.slice(1); orJobSvg(svg()); if (k === 'hst') { say('The long piece has four cells too, but it is one cell wide. It sticks out far past the little gap. Try the other.'); return desk(); }      /* DRAFT: what the try did */
+      step = 4; say('The square piece drops in, flat and snug. "Four cells either way," says Ostra, "but only one sits in the gap. Sides and corners tell you which." She sets off down the hill, slowly.'); return desk(); } };      /* DRAFT */
+  orJobShow(svg(), '#2a2116'); step = 0; say('Ostra comes slowly up the hill, her practice frame under one arm. "A small one first, traveller. We do it together."');      /* DRAFT */
+  setTimeout(() => { if (!ORR.job || ORR.job.kind !== 'g1help') return; let i = 0; ORR.job.busy = true; const go = () => { if (!ORR.job || ORR.job.kind !== 'g1help') return; i++; dots = i; beep(500 + i * 60, .08); orJobSvg(svg());
+      if (i < 4) return setTimeout(go, 700); ORR.job.busy = false; step = 1; say('She taps each square with chalk. "One, two, three, four. Four cells in my little gap."'); desk(); }; go(); }, 1400); }      /* DRAFT: the game does the first step */
+
+/* ---------- the host: what the rooms piece asks the game ---------- */
+function orShut(id) { const p = OR(); if (p.room === 'or02' && id === 'toOR03') return p.side02 !== 'far'; if (p.room === 'or02' && id === 'toOR01') return p.side02 === 'far'; return false; }
+function orArrive(to, from) { const p = OR(); if (to === 'or02') p.side02 = from === 'or03' ? 'far' : from === 'or01' ? 'near' : p.side02; save(); drawWords(); drawStatus(); orSay(ORW.arrive[to] || ORR_R[to].name + '.'); }
+const OR_HOST = { world: 'orrindell', idp: 'o-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {}, rooms: null,
+  state: () => OR(), save: () => save(), say: (text, btns) => orSay(text, (btns || []).map(b => [b[0], b[1], b[2]])), spot: id => orSpot(id), thing: () => true, arrive: (to, from) => orArrive(to, from), shut: id => orShut(id),
+  propOn: () => true, drawOn: () => true, room: () => orMarksAll(), paused: () => !S || !orOn() || !!(NET && NET.moved) || !!ORR.job, cadet: () => myCadet(), mateTap: id => nearMateTap(id), walk: () => { ORR.said++; if (widget && widget.kind === 'orrindell') closeToy(); } };
+function orView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'orrindell'; v.hidden = false; return v; }
+function orEnsure() { if (ORR.api) return ORR.api; const p = OR(); OR_HOST.rooms = orBuildRooms(); ORR.api = GMQRoomsMake(OR_HOST); const R = ORR.api.ROOMS[p.room];
+  if (p.x == null || !R || !ORR.api.walkable(R, p.x, p.y)) { const R2 = R || ORR.api.ROOMS.or01; p.room = R ? p.room : 'or01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
+  OR(); ORR.api.init(); return ORR.api; }
+function orDraw() { const v = orView(); if (!v) return; const api = orEnsure(); api.layout(); if (ORR.job) { orJobFit(); const w = document.querySelector('#toy .tmjsay'), t = (lines.slice(-1)[0] || {}).text || ''; if (w && w.textContent !== t) w.textContent = t; }
+  const p = OR(), sig = [JSON.stringify(p.f), p.bag.join(), JSON.stringify(p.drop), p.moon, p.g1.done].join('|'); if (sig !== ORR.sig) { ORR.sig = sig; api.refresh(); orMarksAll(); }
+  cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
+function orPlaceName() { const p = OR(), R = ORR_R[p.room]; return R ? 'Orrindell · ' + R.name : 'Orrindell'; }
+
+/* ---------- landing and leaving (preview only: Teacher > Go to Orrindell, or typed "teacher orrindell") ---------- */
+function landOrrindell(text) { closeToy(); flyStop(); S.mode = 'orrindell'; const p = OR(); p.room = 'or01'; p.x = 1200; p.y = 880; p.face = 'front'; if (ORR.api) ORR.api.place(p.room, p.x, p.y, p.face);
+  save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); drawBag(); orView(); setTimeout(() => orSay(text || ORW.land), 0); }
+function leaveOrrindell(out) { const p = OR(); if (p.room !== 'or01') return out(ORW.noFly); closeToy(); orJobClose(); S.mode = 'space'; S.at = 'geometrica'; SP.to = null; SP.x = GAL.geometrica.x + .06; SP.y = GAL.geometrica.y - .04;
+  const v = $('tallyview'); if (v) v.hidden = true; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); drawBag(); out('You lift off from Orrindell. Galaxy Geometrica glows around you.'); }      /* DRAFT */
+function goOrrindell() { flyStop(); S.ended = true; S.beat = 0; tidy(); landOrrindell(ORW.land); $('place').scrollIntoView({ block: 'nearest' }); }
+
+/* ---------- what each tap does ---------- */
+const orBase = id => id.replace(/\$\d+$/, '');
+function orSpot(id) { if ((NET && NET.moved) || ORR.job || (widget && widget.kind !== 'orrindell')) return true;
+  const p = OR(), k = orBase(id);
+  if (k === 'toOR03' || k === 'toOR01') { if (p.room === 'or02') { orCrossOpen(k === 'toOR03'); return true; } }
+  const dm = /^drop_(.+)$/.exec(k); if (dm) { orSay(`${orItemName(dm[1]).replace(/^./, c => c.toUpperCase())}, where you put it down.`, [['Take it', () => orTake(dm[1], `You pick up ${orItemName(dm[1])}.`), 1]]); return true; }      /* DRAFT */
+  const f = ORT[p.room + '.' + k] || ORT[k]; if (f) { f(); return true; }
+  const t = orVis(k); if (t) { orSay(t[2], orLookBtns(k)); return true; } return false; }
+/* a tap looks at a thing; its buttons offer the other looks (Marc, 2 December: looking at never does the looking under for the child) */
+function orLookBtns(k) { return [['Look under', () => orSay(orVis(k)[3]), 1], ['Look behind', () => orSay(orVis(k)[4])]]; }      /* DRAFT labels; "look in" is typed, or offered where something is inside */
+const ORT = {
+  'or01.hut_bench': () => { const p = OR(); orSay(orLook('hut_bench'), [['Look under the bench', () => { p.f.benchLooked = true; save(); orSay(orVis('hut_bench')[3]); }, 1]]); },
+  'or01.loose_stone': () => { const p = OR(); orSay(orLook('loose_stone'), [['Look under the stone', () => { p.f.stoneLooked = true; save(); orRefresh(); orSay(p.got.notched_glass ? 'The hollow where the bundle lay. Empty now.' : orVis('loose_stone')[3]); }, 1]]); },      /* DRAFT */
+  'or01.notched_glass': () => orSay(orLook('notched_glass'), [['Take it', () => orTake('notched_glass', 'You unwrap the reed cloth and take the glass. It is cold, and heavier than it looks.'), 1]]),      /* DRAFT; nobody says what it is */
+  'or01.hand_mirror': () => orSay(orLook('hand_mirror'), [['Take the mirror', () => orTake('hand_mirror', 'You lift the hand mirror off its hook.'), 1]]),      /* DRAFT */
+  'or01.splaywalks': () => orSay(orLook('splaywalks'), [['Take them', () => orTake('splaywalks', 'You take the splaywalks. They are light, and smell of dry reed.'), 1]]),      /* DRAFT */
+  'or01.basket': () => orSay(orLook('basket'), [['Look in the basket', () => orSay(OR().got.splaywalks ? 'A little dry reed. Nothing else.' : orVis('basket')[5]), 1]]),
+  'or02.reed_pole': () => orSay(orLook('reed_pole'), [['Take the pole', () => orTake('reed_pole', 'You pick up the reed pole. It is long, and lighter than it looks.'), 1]]),      /* DRAFT */
+  'or02.rest_stone': () => orSay(orLook('rest_stone'), [['Wait for the moon', () => orWait(), 1]]),
+  'or02.reed_shadows': () => orCrossOpen(OR().side02 !== 'far'),
+  'or07.wait_stone': () => orSay(orLook('wait_stone'), [['Wait for the moon', () => orWait(), 1]]),
+  'or03.villager_a': () => orSay(orLook('villager_a'), [['Talk to the Pellifer', () => orSay(ORW.villagerA), 1]]),
+  'or03.villager_b': () => orSay(orLook('villager_b'), [['Wave', () => orSay(ORW.villagerB), 1]]),      /* DRAFT */
+  'or03.pool': () => orSay(orLook('pool'), [['Look in the pool', () => orSay(orVis('pool')[5]), 1]]),
+  'or04.ostra': () => orSay(orLook('ostra'), [['Talk to Ostra', () => orOstra(), 1]]),
+  'or04.panel_book': () => { const p = OR(); if (!p.f.metOstra) return orSay(orLook('panel_book'), [['Talk to Ostra', () => orOstra(), 1]]); orSay(orLook('panel_book'), [['Look in the book', () => orBookOpen(false), 1]]); },
+  'or04.mending_table': () => orSay(orLook('mending_table'), [['Look under the table', () => orSay(orVis('mending_table')[3]), 1], orHas('corner_glass') && ['Try the corner glass', () => orCornerTable()]]),
+  'or09.gap': () => orG1Open(),
+  'or09.peg_hole': () => orSay(orLook('peg_hole'), [orHas('notched_glass') && ['Hold up the notched glass', () => orSay('It fits the notch, but the hole is empty. Whatever sat here is gone.'), 1], ['Look in the hole', () => orSay(orVis('peg_hole')[5])]])      /* [Source: SLICE_1.md, a clue, not a use] */
+};
+function orBagItem(k) { const p = OR(), here = [];
+  if (k === 'notched_glass') here.push(p.room === 'or09' && ['Hold it to the peg hole', () => orSay('It fits the notch, but the hole is empty. Whatever sat here is gone.'), 1], ['Hold it up to the moon', () => orSay(orVis('notched_glass', 'or01')[5])]);
+  if (k === 'hand_mirror' && p.room === 'or02') here.push(['Use it on the shadows', () => orCrossOpen(p.side02 !== 'far'), 1]);
+  if (k === 'corner_glass') here.push(p.room === 'or09' && ['Hold it to the gap', () => orG1Open(), 1], p.room === 'or04' && ['Hold it to the table', () => orCornerTable(), 1]);
+  if (k === 'panel_page') here.push(['Read the page', () => orSay('The panels of the Moonwell\'s lowest row, each drawn on small squares, each with its name. Hold it beside the gap to compare.'), 1]);      /* DRAFT */
+  if (k === 'splaywalks' && p.room === 'or02') here.push(['Use them on the shadows', () => orCrossOpen(p.side02 !== 'far'), 1]);
+  const look = { notched_glass: orVis('notched_glass', 'or01')[2], hand_mirror: orVis('hand_mirror', 'or01')[2], splaywalks: orVis('splaywalks', 'or01')[2], reed_pole: orVis('reed_pole', 'or02')[2], corner_glass: 'A small square of glass from Ostra. A true corner.', panel_page: 'A loose page from the Panel Book: the panels of the Moonwell\'s lowest row, each drawn on small squares, each with its name.' }[k];      /* DRAFT */
+  const b = here.filter(Boolean).slice(0, 1); b.push(['Put it down here', () => orPut(k)]); orSay(look, b); }
+function orAct(text, out) { const p = OR(), tk = text.split(/\s+/), verb = tk[0], rest = tk.slice(1);
+  if (ORR.job) return out('Finish this first. Or tap Leave it.');
+  if (verb === 'fly' || verb === 'leave') return leaveOrrindell(out);
+  if (verb === 'wait' || verb === 'sit') { if (p.room === 'or02' || p.room === 'or07') return (out(null), orWait()); return out('There is nowhere firm to sit and wait here. An ironslate stone would do.'); }      /* DRAFT */
+  const dir = { north: 'back', south: 'bottom', west: 'left', east: 'right', up: 'back', down: 'bottom', back: 'back', left: 'left', right: 'right', forward: 'back' }[verb === 'go' ? rest[0] : verb];
+  if (dir && (verb === 'go' || rest.length === 0)) { const w = (ORR_R[p.room].ways || []).find(v => v[2] === dir); if (!w) { const ny = { or02: { left: 'reed_barrier' }, or03: { right: 'reed_hurdle' }, or09: { right: 'helpers_path' } }[p.room]; if (ny && ny[dir]) return out(orLook(ny[dir])); return out('There is no way on in that direction.'); } const b = w[1]; out(null); ORR.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }
+  if (/^(look|l|check|peek|search|examine|x)$/.test(verb)) { let i = 1; if (tk[i] === 'at') i++; const prep = ['under', 'behind', 'in', 'inside', 'into'].indexOf(tk[i]) >= 0 ? (tk[i] === 'under' ? 'under' : tk[i] === 'behind' ? 'behind' : 'in') : 'at'; const words = tk.slice(prep === 'at' ? i : i + 1);
+    if (!words.length) return out(ORW.arrive[p.room] || ORR_R[p.room].name);
+    const t = orVisThing(words); if (!t) return out('You do not see that here.');
+    if (prep === 'under' && t[0] === 'hut_bench') p.f.benchLooked = true; if (prep === 'under' && t[0] === 'loose_stone') { p.f.stoneLooked = true; save(); orRefresh(); }
+    if (prep === 'in' && (t[0] === 'gap' || t[0] === 'panel_book')) { out(null); return t[0] === 'gap' ? orG1Open() : orBookOpen(false); }
+    if (prep === 'at') { const f = ORT[p.room + '.' + t[0]]; if (f) { out(null); return f(); } }
+    return out(t[ORPREP[prep]]); }
+  if (/^(take|get|grab|pick)$/.test(verb)) { const t = orVisThing(rest); if (t && ['notched_glass', 'hand_mirror', 'splaywalks', 'reed_pole'].indexOf(t[0]) >= 0) { out(null); return ORT[p.room + '.' + t[0]](); } return out('You cannot take that.'); }
+  if (/^(talk|speak|ask|hello|hi)$/.test(verb)) { if (p.room === 'or04') return (out(null), orOstra()); if (p.room === 'or03') return (out(null), orSay(ORW.villagerA)); return out('Nobody here answers.'); }
+  if (/^(use|hold|tilt|put|drop)$/.test(verb)) { const it = Object.keys(ORITEM).find(k => orHas(k) && ORITEM[k].split(' ').some(w => w.length > 3 && rest.indexOf(w) >= 0)); if (it) { out(null); return (verb === 'put' || verb === 'drop') ? orPut(it) : orBagItem(it); } const t = orVisThing(rest); if (t) { const f = ORT[p.room + '.' + t[0]]; if (f) { out(null); return f(); } } }
+  return out('Tap the picture to walk and to look. Or type look and a thing you see.'); }      /* DRAFT */
+function orHere() { const p = OR(); return (ORVIS[p.room] || []).filter(t => !(ORWHEN[p.room + '.' + t[0]] && !ORWHEN[p.room + '.' + t[0]](p))).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
+/* ORRINDELL: end */
 
 
 
@@ -15877,7 +16388,7 @@ cv.addEventListener('pointerdown', e => {
   if (S.mode === 'planet') return tapPlanet(e);
   if (S.mode === 'world') return tapWorld(e);
   if (S.mode === 'chrono') return tapChrono(e);
-  if (S.mode === 'tamber') return;      /* [127] the painted screens take their own taps */
+  if (S.mode === 'tamber' || S.mode === 'orrindell') return;      /* [127] the painted screens take their own taps */
   if (S.mode === 'xylo') return xTap(e);
   if (S.mode === 'len') return lTap(e);
   if (olPicOn()) return olPicTap(e);
@@ -15956,7 +16467,7 @@ function tidy() { try { speechSynthesis.cancel(); } catch (e) {} try { GMQCards.
 function goVoltara() { const again = !!(S.v && S.v.crossed); S.mode = 'planet'; S.ended = true; S.at = 'numerix'; S.beat = 0; V().sc = 'meadow'; PL.x = .13; PL.fade = 1; SP.x = GAL.numerix.x + .07; SP.y = GAL.numerix.y + .04; SP.to = null; SP.zoom = 0; tidy();
   say(again ? 'Teacher shortcut. You are back on Planet Voltara, in the Landing Meadow.' : 'Teacher shortcut. You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around.'); $('place').scrollIntoView({ block: 'nearest' }); }
 function goStation() { S.mode = 'station'; S.ended = false; S.beat = 0; if (S.tut == null) S.tut = 3; tidy(); P.x = S.x; P.y = S.y; say(`Teacher shortcut. You are on the KIS Station, in the ${ROOMS[S.room].name}.`); $('place').scrollIntoView({ block: 'nearest' }); }
-$('tovolt').onclick = $('t_volt').onclick = goVoltara; $('t_stn').onclick = goStation; $('t_space').onclick = goSpace; $('t_chr').onclick = goChronosia; $('t_tam').onclick = goTamber; $('t_xyl').onclick = goXylophora; $('t_len').onclick = goLengthar; $('t_std').onclick = goStardust; $('t_tpow').onclick = tPowerBack;      /* [v113] review only (main thread, 30 November): in part 2 a job brings the power back */
+$('tovolt').onclick = $('t_volt').onclick = goVoltara; $('t_stn').onclick = goStation; $('t_space').onclick = goSpace; $('t_chr').onclick = goChronosia; $('t_tam').onclick = goTamber; $('t_orr').onclick = goOrrindell; $('t_xyl').onclick = goXylophora; $('t_len').onclick = goLengthar; $('t_std').onclick = goStardust; $('t_tpow').onclick = tPowerBack;      /* [v113] review only (main thread, 30 November): in part 2 a job brings the power back */
 window.addEventListener('resize', size); window.addEventListener('resize', fitTurn); window.addEventListener('orientationchange', turnStart);      /* [v124.2] fitTurn: again once Safari has settled */
 try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', turnStart); } catch (e) {}
 try { new MutationObserver(fitSoon).observe($('netbar'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}      /* the "Flying as" bar shows or hides: the heights change */
@@ -15976,10 +16487,11 @@ function gameBegin() {      /* [v124.2] what starts the game; on a server's page
 if (S.xy && S.mode === 'xylo') setTimeout(() => { if (!widget && S.mode === 'xylo' && xIntroDue()) xIntro(0); }, 400);      /* a cadet who reloads before the arrival screens are done sees them again */
 if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len' && lIntroDue()) lIntro(0); }, 400);
 if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (!TS().told) tIntro(); }, 0);
-if (S.mode === 'tamber') setTimeout(() => { if (S.mode === 'tamber') tmView(); }, 0);      /* [127] */
+if (S.mode === 'tamber') setTimeout(() => { if (S.mode === 'tamber') tmView(); }, 0);
+if (S.mode === 'orrindell') setTimeout(() => { if (S.mode === 'orrindell') orView(); }, 0);      /* [136] */      /* [127] */
 if (!S.cadet && !S.cadetAsked && S.mode !== 'intro' && S.mode !== 'arrive') { let n = 0; const tm = setInterval(() => { if (++n > 300 || S.cadet || S.cadetAsked) return clearInterval(tm); if (!READ.open && !widget && !(NET && NET.moved)) { clearInterval(tm); S.cadetAsked = true; save(); tPick(true); } }, 400); }      /* [v114] a saved game with no cadet sees the picker once, when nothing else is open */
 try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}      /* [v109; the server thread, 29 November] a game the Commander changed says so first, before Mission Control and the room's own lines */
-say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'tamber' ? 'You are on Tamber. ' + (TMW.arrive[TM().room] || '') : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
+say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'tamber' ? 'You are on Tamber. ' + (TMW.arrive[TM().room] || '') : S.mode === 'orrindell' ? 'You are on Orrindell. ' + (ORW.arrive[OR().room] || '') : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
 else if (S.mode === 'station' && !S.ended && !S.storyTold && !S.launched) { S.storyTold = true; save(); say('Mission Control: "A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up. Yours is the only ship that can be fixed. Fit its parts, and you will hear more of the message."'); }
 if (S.ended && (S.mode === 'station' || S.mode === 'space')) showEnding();      /* [v121, the main thread] the KIS station's Mission report opens on load only at the station or in space, never on a world (its secret count is the station's) */
