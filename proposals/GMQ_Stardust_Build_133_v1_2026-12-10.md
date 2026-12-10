@@ -105,3 +105,9 @@ Seen at all three sizes.
    - If they pass on 129, find what 133 changed for them. The only shared changes are the pad's CSS and `padShow`/`padPlace`/`padHide`.
 2. Then send "133 ready" to the main thread.
 3. The small phone charts listed above (J12, J14, ch. 2, J5, J4) wait for the main thread's choice, (a) or (b).
+
+**Later, the same day: the comparison finished.** Each test was run alone, on 129 (29d743e) and on 133 (87d476a):
+- `battle_live_test.js`: PASS on both. The earlier failure was a one-off, in a run with three lanes going at once.
+- `chronosia_painted_test.js`: PASS on 129, FAIL on 133. It is a TimeoutError at line 180: after closing and opening the game at 1180×745, it waits 20 s for `CPAINT.api`.
+  - 133 changes only the pad (its CSS, and `padShow`/`padPlace`/`padHide`/`padStrip`) and J3's phone layout. Neither should touch Chronosia's loading.
+  - It may be flaky, but this is not proven. **Next:** run it 3 times on each; if 133 keeps failing, look at what the pad change does at page load.

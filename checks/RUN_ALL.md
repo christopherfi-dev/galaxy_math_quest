@@ -574,5 +574,5 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - `number_pad_test.js`: PASS.
   - **The wider run, 132 play tests that load the game:** 130 PASS. This counts story_sample, after its version check was fixed to read the version as a number.
     - **FAIL:** `battle_live_test.js` (a classmate's turn and the clock bar) and `chronosia_painted_test.js` (TimeoutError).
-    - **Not yet compared with 129.**
+    - **Compared with 129, each test run alone:** battle_live passes on both (a one-off). chronosia_painted passes on 129 and fails on 133 (a TimeoutError at its reopen step). Not yet explained; see the build note.
   - **Not run:** the `bigworld_*` tests (their own page), the number checks (no number changed), an iPad, WebKit.
