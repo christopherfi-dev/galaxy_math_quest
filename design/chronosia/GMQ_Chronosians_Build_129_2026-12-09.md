@@ -206,3 +206,23 @@ Branch `claude/chronosia-painted-2026-12-08`. The main thread paused all work (M
 - **Stopped part-way, by the pause:** `chronosia_painted_test` (279 checks). Not run on 129.4: `chronosia_story_test`, `chronosia_test`, `chronosia_walk_test`, `case_test`, `lantern_chain_test`, `xylophora_shapes_test`, `lengthar_test`. Run these first when work resumes. 129.4 touches the climber's sheet and the help engine's typed answers and scroll; nothing else.
 - **"Ready" not yet sent** to the main thread for 129.4 or the facts page, because the run above did not finish.
 - **The three breaks' fixes** wait on the main thread (options and picks are in the lines check).
+
+---
+
+## 129.5: Chronosia's long lines fit the words box (10 December)
+
+**Asked by:** the main thread, from the help builder's survey (`proposals/GMQ_Words_Box_Survey_2026-12-10.md`, "Chronosia (6)": six lines 130 px tall in a 107 px box, at 1180 × 745 and 820 × 1180).
+
+**What changed (no word changed; the same lines, told in parts):**
+- **`cSayParts(parts, label)`:** a line told in parts, with a button between. On the painted screens the button is under the words (`cpSay`). On the old map, a small desk with the same button.
+- **The Watcher's first words** (before the seventh quake): three parts, the button "The Watcher goes on".
+- **The Stabilizer, a wrong try:** two parts: what happened ("…Too early."), then "Go on", then the crank winds back and the charges left.
+- **The Stabilizer, held:** two parts: the quake held ("…35 long minutes."), then "Go on", then the chain broken and the day turning. On the last job, a third part: the Timekeeper Cadet.
+- **Typing on** while a "Go on" waits (where the command bar shows) leaves the rest unsaid, like walking away. Other button offers keep their old behaviour.
+
+**Checked:**
+- `words_box_fit_check.js`, fed all 13 new parts (every result of a try, every charge line, the Watcher's three, the held quake, the last job): **0 too tall** at 1180 × 745 and 820 × 1180.
+- `chronosia_test`, `chronosia_story_test`: their helpers now press "Go on" and read the parts joined. **PASS.**
+- Pictures: `proposals/pictures_chronosians_129/v129_5_*` (the Watcher, a wrong try), at 1180, 820 and 390.
+
+**Found, not changed (older than 129.5):** on a phone, while a painted screen's button offer shows, the words box is hidden (the desk takes its place). The reading box shows the words first, and it is on by default; with it off, a phone child sees only the button. This is true of every painted button offer (seen with a test offer on the landing). Worth a look by the main thread.

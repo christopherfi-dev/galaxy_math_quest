@@ -22,7 +22,10 @@ const { chromium } = require('playwright'); const path = require('path');
     const ok = (c, what) => { if (!c) bad.push(`${name}: ${what}`); }, expect = (got, re, what) => { if (!re.test(String(got))) bad.push(`${name}: ${what}: got "${got}"`); }, no = (got, re, what) => { if (re.test(String(got))) bad.push(`${name}: ${what}: got "${got}"`); };
     const last = async () => { const t = await p.evaluate(() => lines[lines.length - 1].text || ''); said.push(t); return t; };
     const idle = async () => { for (let i = 0; i < 300; i++) { if (await p.evaluate(() => !CM.route.length && !CM.then && PL.to == null && !PL.then)) return; await p.waitForTimeout(80); } bad.push(name + ': still walking'); };
-    const say = async t => { await p.fill('#cmd', t); await p.press('#cmd', 'Enter'); await p.waitForTimeout(150); await idle(); await p.waitForTimeout(150); return last(); };
+    // [129.5] a long line may be told in parts, with a button between ("Go on", "The Watcher goes on"): press it, and return the parts joined
+    const goOn = async () => { const got = []; for (let k = 0; k < 4; k++) { await idle(); const b = await p.evaluate(() => { const x = [...document.querySelectorAll('#toy button')].find(e => /^(Go on|.* goes on)$/.test(e.textContent)); return x ? x.textContent : null; }); if (!b) break;
+      got.push(await p.evaluate(() => lines[lines.length - 1].text || '')); await p.evaluate(b => [...document.querySelectorAll('#toy button')].find(e => e.textContent === b).click(), b); await p.waitForTimeout(250); } return got; };
+    const say = async t => { await p.fill('#cmd', t); await p.press('#cmd', 'Enter'); await p.waitForTimeout(150); await idle(); await p.waitForTimeout(150); const parts = await goOn(); const l = await last(); return parts.length ? parts.concat([l]).join(' ') : l; };
     const shot = async n => { if (out) { await p.evaluate(() => { window.scrollTo(0, 0); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }); await p.waitForTimeout(500); await p.screenshot({ path: path.join(out, `story_${name}_${n}.png`) }); } };
     const D = () => p.evaluate(() => Object.assign({}, C().done)), mission = () => p.evaluate(() => cMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
     try {
@@ -57,7 +60,9 @@ const { chromium } = require('playwright'); const path = require('path');
       await p.evaluate(() => { C().seen = new Array(CW * CH).fill('1').join(''); save(); });
       // ---- the seventh quake: a wrong try, then the right one
       await say('go to quake'); { const w1 = await say('talk watcher'), w2 = await say('talk watcher'); expect(w1, /We fear the seventh will break Chronosia apart/, 'the Watcher sets the problem'); expect(w2, /hold one quake from its first minute to its last, and the chain breaks\. Nobody has ever tried it\./, 'the Watcher: the Clockmaker\'s notes (R10)'); }
-      const stab = async (a, b2, c2, d) => { if (!(await p.$('#ah'))) { await say('use stabilizer'); await p.waitForTimeout(200); } await p.fill('#ah', a); await p.fill('#am', b2); await p.fill('#bh', c2); await p.fill('#bm', d); await p.tap('#try'); await p.waitForTimeout(250); return last(); };
+      const stab = async (a, b2, c2, d) => { if (!(await p.$('#ah'))) { await say('use stabilizer'); await p.waitForTimeout(200); } await p.fill('#ah', a); await p.fill('#am', b2); await p.fill('#bh', c2); await p.fill('#bm', d); await p.tap('#try'); await p.waitForTimeout(250);
+  for (let k = 0; k < 4 && await p.evaluate(() => !!document.querySelector('#toy #cpgo, #toy [data-cpb]') && !$('ah')); k++) { await p.evaluate(() => document.querySelector('#toy #cpgo, #toy [data-cpb]').click()); await p.waitForTimeout(250); }      // [129.5] a result told in parts: press Go on
+  return p.evaluate(() => lines.slice(-3).filter(l => l.text).map(l => l.text).join(' ')); };
       { const t = await stab('5', '30', '6', '05'); expect(t, /You throw the switch\. Far off, the keeper lets the great clock go\. Time runs forward\.[\s\S]*Too early\. The Watcher turns the Stabilizer's crank\. Time winds back to 5:04, and the keeper holds the great clock again\./, 'a wrong try winds back to 5:04 (R15)'); no(t, /5:34|6:09|brass key/, 'a wrong try gives nothing away'); }
       await shot('3_quake_stabilizer');
       { const t = await stab('5', '34', '6', '09'); expect(t, /The chain is broken\. Far off, the great clock strikes, and the day turns at last\./, 'the quake held: the day turns (R14, state 4)'); no(t, /Chronosia is whole/, 'not "Chronosia is whole" (fault 9)'); }

@@ -1672,6 +1672,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (S.mode === 'orrindell') return orAct(text, out);      /* [136] */      /* [127] */
   if (S.mode === 'star') return sAct(text, out);
   if (widget && widget.kind === 'drones' && /^\D*\d+\D*$/.test(text)) { const i = widget.d.findIndex(d => d.n === +text.match(/\d+/)[0] && !d.hit); out(null); return i < 0 ? say('No drone shows that number.') : droneTap(i); }
+  cPartsAway();
   if (widget) return out('Finish this first. Or tap Leave.');
   const num = (text.match(/\b\d+\b/) || [])[0];
   if (num && S.room === 'dock' && !S.locker && !/crate|ship|sign|vent|name/.test(text)) { out(null); return tryLocker(num); }
@@ -8050,11 +8051,11 @@ function startStab() { const q = q7(); widget = { kind: 'stab' }; const box = (i
     if (off <= on) return no('It cannot switch off before it switches on.'); if (q.charge <= 0) return no(WISPON.on ? 'The Stabilizer is drained. A time wisp can recharge it. Catch one on the map.' : 'The Stabilizer is drained. It needs a minute to charge.');
     q.tries++; const said = `You set the Stabilizer: ON at ${h12(on)}, OFF at ${h12(off)}. You throw the switch. Far off, the keeper lets the great clock go. Time runs forward.`;
     if (on === Q7[0] && off === Q7[1]) { const c = C(); c.done.quakes = true; S.log.push({ what: 'Chronosia: the seventh quake', skill: CQ.quakes.skill, result: `solved on try ${q.tries}, with ${q.nudges} nudge${q.nudges === 1 ? '' : 's'}`, tries: q.tries, need: 1 }); closeToy(); save(); drawStatus(); chime(); card();
-      const end = `${said} At ${h12(on)} the ground begins to shake. The Stabilizer hums, and holds. ${Q7[1] - Q7[0]} long minutes. At ${h12(off)} the shaking stops, and you switch it off. The chain is broken. Far off, the great clock strikes, and the day turns at last. The Watcher cannot speak. You earn a card.`;
-      if (cAllDone() && !c.gold) { c.gold = true; questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); card('gold'); save(); return say(end + ' And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.'); } return say(end); }
+      const end = [`${said} At ${h12(on)} the ground begins to shake. The Stabilizer hums, and holds. ${Q7[1] - Q7[0]} long minutes.`, `At ${h12(off)} the shaking stops, and you switch it off. The chain is broken. Far off, the great clock strikes, and the day turns at last. The Watcher cannot speak. You earn a card.`];      /* [129.5] in parts, each fits the words box */
+      if (cAllDone() && !c.gold) { c.gold = true; questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); card('gold'); save(); return cSayParts(end.concat(['And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.'])); } return cSayParts(end); }
     q.charge--; if (q.charge <= 0) q.cool = Date.now() + 60000; save(); closeToy();
     const what = on < Q7[0] ? 'The Stabilizer roars. But the ground is still. It burns out before the quake begins. Too early.' : on > Q7[0] ? 'The ground is already shaking when the Stabilizer comes on. Too late.' : off < Q7[1] ? 'The quake begins, and the Stabilizer holds it! But it switches off, and the ground is still shaking. Too soon.' : 'The quake begins, and the Stabilizer holds it! The shaking stops. But the Stabilizer runs on, and burns out. Too long.';
-    say(`${said} ${what} The Watcher turns the Stabilizer's crank. Time winds back to 5:04, and the keeper holds the great clock again. ${q.charge > 0 ? `You may try again. Charges left: ${q.charge}.` : WISPON.on ? 'The Stabilizer is drained. A time wisp can recharge it. Catch one on the map.' : 'The Stabilizer is drained. It needs a minute to charge.'}`); }; }
+    cSayParts([`${said} ${what}`, `The Watcher turns the Stabilizer's crank. Time winds back to 5:04, and the keeper holds the great clock again. ${q.charge > 0 ? `You may try again. Charges left: ${q.charge}.` : WISPON.on ? 'The Stabilizer is drained. A time wisp can recharge it. Catch one on the map.' : 'The Stabilizer is drained. It needs a minute to charge.'}`]); }; }      /* [129.5] in two parts, each fits the words box */
 function cqStart(id) { const c = C(); if (c.done[id] || CQ[id].open) return; const steps = CQ[id].steps(); widget = { kind: 'cq', id, steps, i: Math.min(c.prog[id] || 0, steps.length - 1), tries: 0 }; cqShow(); }
 function cqShow() { const w = widget, q = w.q || CQ[w.id], s = w.steps[w.i], art = typeof s.art === 'function' ? s.art() : s.art, box = (id, lab) => `<input id="${id}" inputmode="numeric" autocomplete="off" maxlength="${s.kind === 'num' ? 3 : 2}" aria-label="${lab}">`;
   const field = s.kind === 'info' ? '<button class="btn" type="button" id="try">Next</button>' : s.kind === 'yn' ? `<button class="btn" type="button" id="yes">${s.yes}</button><button class="btn" type="button" id="no">${s.no}</button>`
@@ -8089,11 +8090,20 @@ function cKeeper() { const c = C(), D = c.done, k = CK();
   if (D.clocks) return 'The keeper says: "The great clock is ready. I hold it still. Start the day, and the seventh quake comes with it. Go to the Watcher first."';
   if (D.quakes) return 'The keeper says: "The quakes are over. Now let the day turn again. The great clock waits for these eight clocks."';      /* a game saved before version 94 may have held the quake first */
   const i = (c.kt || 0) % CKEEP.length; c.kt = i + 1; save(); return CKEEP[i]; }
+/* [129.5] a long Chronosia line told in parts, with a button between, so each part fits the words box (4 lines at 1180 x 745 and 820 x 1180; the help builder's survey of 10 December).
+   Painted screens: the button under the words (cpSay). The old map: a small desk with the same button. */
+const cPartsAway = () => { if (!widget) return; if (widget.kind === 'cparts' || (widget.kind === 'cpaint' && CPAINT.partsAt === CPAINT.said)) { CPAINT.said++; CPAINT.partsAt = -1; closeToy(); } };      /* typing on leaves the rest unsaid, like walking away */
+function cSayParts(parts, label) { const n = parts.length, go = i => { const more = i < n - 1, next = () => go(i + 1);
+    if (cpOn()) { cpSay(parts[i], more ? [[label || 'Go on', next, 1]] : []); CPAINT.partsAt = more ? CPAINT.said : -1; return; }      /* the button may wait for the reading box: CPAINT.said names it */
+    if (widget) closeToy(); say(parts[i]); if (!more) return; widget = { kind: 'cparts' }; toy(`<div class="row"><button class="btn" type="button" id="cpgo">${label || 'Go on'}</button></div>`); $('cpgo').onclick = () => { closeToy(); next(); }; };
+  go(0); }
 function cWatcher() { const c = C(), D = c.done; if (D.quakes) return 'The Watcher says: "You saved us. The needle draws a flat line, and the chain is broken. I will never forget the minute: 5:34."';
   if (!D.clocks) return 'The Watcher says: "Six Time Quakes came this afternoon, each worse than the last. Now the clocks are stopped, and the day is stuck. While it is stuck, the seventh quake cannot come. So it cannot be held. Make the eight clocks true first." The Watcher taps the log. "Study it, if you like."';      /* [129] no "she" for the Watcher (DRAFT) */
   const i = (c.wt || 0) % 2; c.wt = i + 1; save();
   return i ? 'The Watcher says: "The Clockmaker built this station, years ago, in case quakes came. The notes say: hold one quake from its first minute to its last, and the chain breaks. Nobody has ever tried it."'
-    : 'The Watcher says: "Six Time Quakes so far. Each one is worse. We fear the seventh will break Chronosia apart. The Time Stabilizer can hold it. But it must switch on at the very minute the quake begins, and off at the very minute it ends. Too early or too late, and it burns out. When will the seventh quake begin? When will it end? My log is all I have. If you are stuck, ask me for a hint."'; }
+    : (setTimeout(() => cSayParts(['The Watcher says: "Six Time Quakes so far. Each one is worse. We fear the seventh will break Chronosia apart. The Time Stabilizer can hold it."',
+      '"But it must switch on at the very minute the quake begins, and off at the very minute it ends. Too early or too late, and it burns out."',
+      '"When will the seventh quake begin? When will it end? My log is all I have. If you are stuck, ask me for a hint."'], 'The Watcher goes on'), 0), ''); }      /* [129.5] in three parts, each fits the words box */
 const cDo = q => () => { if (C().done[q]) return null; cqStart(q); return ''; };
 const CSC = {
   tower: { name: 'The Clock Tower', see: () => `A tall tower of old stone. ${cDayTurns() ? 'Its great clock runs.' : C().done.clocks ? 'Its great clock is ready, but held still.' : 'Its great clock has stopped.'} Eight small clocks hang on a board. The Keeper stands nearby.`, things: [
@@ -8242,7 +8252,7 @@ function cFruit() { const c = C(); if (c.finds.indexOf('fruit') < 0) { c.finds.p
 function cDig() { const c = C(); if (cTile(c.x, c.y) !== 'X') return softNone('dig'); if (c.finds.indexOf('sundial') >= 0) return 'You dug here before. ' + cDial(); c.finds.push('sundial'); S.log.push({ what: 'Chronosia: the buried sundial', skill: 'A secret', result: 'found' }); save(); chime(); card(); return `You dig. Clink! An old sundial, from before the clocks. ${cDayTurns() ? 'Its shadow moves slowly across the stone.' : 'Its shadow has not moved since the quakes.'} You earn a card.`; }
 /* [Proposal: rule R13] a shadow is how a child can see that the day is stuck, and that it turns again */
 const cDial = () => 'The old sundial stands in the stone ring. ' + (cDayTurns() ? 'Its shadow moves again.' : 'Its shadow has not moved since the quakes.');
-function actChrono(text, out) { if (widget) return out('Finish this first. Or tap Leave.'); const c = C(), tk = text.split(/\s+/).filter(t => ['the', 'a', 'an', 'my', 'at', 'to', 'by', 'in', 'on', 'into', 'of', 'up', 'please', 'with'].indexOf(t) < 0 || (t === 'up' && text.split(/\s+/).length <= 2)); if (!tk.length) return;
+function actChrono(text, out) { cPartsAway(); if (widget) return out('Finish this first. Or tap Leave.'); const c = C(), tk = text.split(/\s+/).filter(t => ['the', 'a', 'an', 'my', 'at', 'to', 'by', 'in', 'on', 'into', 'of', 'up', 'please', 'with'].indexOf(t) < 0 || (t === 'up' && text.split(/\s+/).length <= 2)); if (!tk.length) return;
   const verb = Object.keys(CVB).find(v => CVB[v].indexOf(tk[0]) >= 0), rest = verb ? tk.slice(1) : tk;
   if (verb === 'hint') return out(cHint());
   if (cpOn()) { const r = cpTyped(verb, rest, tk, text, out); if (r !== undefined) return r; }      /* [126] painted Chronosia: the big map, directions, looking under, behind and in */
