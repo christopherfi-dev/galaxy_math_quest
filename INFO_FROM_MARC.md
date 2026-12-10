@@ -2453,3 +2453,13 @@ These are Marc's words, tidied. They are not on the form above.
 - **136 merged:** a "▼ more" button in the words box whenever a line runs past its edge, in every world. Long lines on the station and on Xylophora come in two parts ("Go on"). On a phone the words box now scrolls (it did not before). The clock test follows help after a miss. Brindaro's gate no longer says the Measuronian "has shown you how". Lines too tall: 175 (Tally 167, Chronosia 6, Voltara 2).
 - **A reopen fault, being found (135.5, the Tamber builder):** late in long tests, a game closed and opened again sometimes starts fresh (intro), as if no save were there. Seen in tamber_test and chronosia_painted_test, and older than today's work. Not yet seen outside the tests, but a child would lose their progress, so it is treated as real until shown otherwise. The preview waits until it is understood.
 - **Decided by the main thread:** each Voltara win card says its own reason, not "For your work."
+
+### 11 December — Ossaline slice 1 merged as 140 (the main thread)
+
+- **140 merged** (db0d173): Ossaline, Galaxy Patternox's world. Seven screens on placeholder pictures; the way in is Teacher > "teacher ossaline", because the Patternox wormhole stays closed until Marc decides.
+  - P1: the child watches the spouts fire in the picture and lays each one's colour patch on a strip, then reads the wheel ("Which spout fires on fire N?").
+  - P2: "Will Yawn fire on fire M?", and why.
+  - Help after a miss: a miss line, then Quenna's trays or the paired stones done together.
+  - "even" goes into the word book after the child has used it.
+  - ossaline_test: 322 checks pass, with every line measured in the words box at three sizes.
+- **Next:** Ossaline slice 2 as 142 (its writer); Orrindell slice 2 as 141 (the Tamber builder, after the reopen fault, 135.5); Pomberra slice 1 as 137 (the help builder); Hethra slice 1 as 139 (the Stardust builder).
