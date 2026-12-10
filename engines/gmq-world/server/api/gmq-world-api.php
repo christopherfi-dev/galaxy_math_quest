@@ -40,7 +40,7 @@
 declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0');
 
-const VERSION = '0.4.4';
+const VERSION = '0.4.5';
 $CONFIG = file_exists(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
 if (!is_array($CONFIG)) $CONFIG = [];
 $DATA = rtrim((string)($CONFIG['data_dir'] ?? (__DIR__ . '/data')), '/');
@@ -127,7 +127,10 @@ session_name('gmqworld');
    from another site. So the log-in also travels as a token: join and t_login answer it as "session", and the page sends it back in
    the header X-GMQ-Session. Strict mode means only a log-in the server made can be used. */
 $hdr = (string)($_SERVER['HTTP_X_GMQ_SESSION'] ?? '');
-if ($hdr !== '' && preg_match('/^[A-Za-z0-9,-]{22,128}$/', $hdr)) session_id($hdr);
+if ($hdr !== '' && preg_match('/^[A-Za-z0-9,-]{22,128}$/', $hdr)) { ini_set('session.use_cookies', '0'); session_id($hdr); }
+/* [0.4.5] a call that carries the token uses only the token: no log-in cookie is read or sent. Before, PHP answered the game's call with a cookie
+   for the cadet's log-in, and in the same browser it replaced the Desk's cookie (same name, same folder): the Desk then asked to log in again
+   (Marc, 7 December: "it shows briefly like classes and then ... not the teacher password"). The game keeps working by its token. */
 session_set_cookie_params(['lifetime' => $HOURS * 3600, 'path' => $cpath, 'secure' => $https, 'httponly' => true, 'samesite' => !empty($CONFIG['allow_origin']) && $https ? 'None' : 'Lax']);
 session_start();
 
