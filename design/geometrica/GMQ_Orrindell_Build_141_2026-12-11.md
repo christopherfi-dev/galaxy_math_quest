@@ -116,13 +116,15 @@ Everything is **[Proposal]** unless marked. Every line a child reads is **DRAFT*
 
 ## 8. Version 141.1: the coils (11 December)
 
-[Decided: the main thread.] The right coil is the biggest, second, third or smallest of the four, about a quarter of children each, on every gap size. The wrong coils for each rank:
-
-| The right coil is | The wrong coils |
-|---|---|
-| the biggest | halfway; the cells; a little short (P − 2, or P − 1 when P − 2 is the cells) |
-| second | halfway; the cells; two over (the writer's set) |
-| third | the cells; two over; four over |
-| smallest | two over; four over; twice round |
-
-Each has its line on the child's numbers. The coils are drawn in proportion to the biggest. The test checks every rank on all six gaps (10,000 seeds).
+[Decided: the main thread, after the writer. This replaces the size-rank fix.]
+- **Four spools the same size and thickness**, in an order from the seed. There is no size cue.
+- **Each spool has Ostra's tag** with its length in cell edges ("14 edges"). The child compares these numbers.
+- **The groove stays marked** at every cell edge, so the child can count the way round and pick the tag that matches.
+- **The wrong coils are the writer's:** halfway (w + h), the cells (N), and two over.
+- **No miss line gives the way round away.** Two of the writer's lines would, now that the tags show the lengths:
+  - "halfway" (twice the tag is the way round) became "The cord stops before it meets its own end. There is still groove left."
+  - "two edges more" (the tag less two) became "The cord goes all the way round, and a loose end is left over."
+  - The cells' line, "N is how many cells are inside the panel", stays.
+- **The looks:** "Four coils of binding cord, wound on four spools the same size. Each has a tag." / "Each coil is wound tight. Ostra's tag says how long it is."
+- **The coils travel with Tib.** The writer settled the [Conflict]: step 7 is right.
+- **Checked on 10,000 seeds:** the four tags always differ, the right one is always 2 × (w + h), and its place in the order varies (each place about a quarter of the time).

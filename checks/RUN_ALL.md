@@ -651,4 +651,7 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a Teacher reset (a new key) saves;
   - "Bring it here" with a game and with none;
   - log out.
-- **Version 141.1 (the builder):** `geometrica_test.js` part I checks each wrong coil's line against the child's own numbers. On 10,000 seeds, the right coil takes every size rank on at least 20% of seeds, on all six gap sizes (24 pairs).
+- **Version 141.1 (the builder):** `geometrica_test.js` part I checks:
+  - the four spools are the same size, each with a tag that is the coil's own length, and no other number;
+  - each wrong coil's line, which never names or gives away the way round;
+  - on 10,000 seeds: four different tags, the right one 2 × (w + h), and its place among the four varied (each place at least 15%).

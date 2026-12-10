@@ -16136,7 +16136,7 @@ function orBagItem(k) { const p = OR(), here = [];
   if (k === 'coils' && p.room === 'or09' && p.f.panelIn) here.push(['Bind the panel', () => orG3Open(), 1]);
   if (k === 'panes' && p.room === 'or10' && p.f.helperLifted) here.push(['Fit them in the helper', () => orHelper(), 1]);
   if (k === 'glove' && p.room === 'or12') here.push(['Give it to Tib', () => orTib(), 1]);
-  const look2 = { long_window: 'The Long Window, wrapped in its sling: long glass with four square corners.', coils: 'Four coils of binding cord, each a different length. Nothing marks how long.', panes: 'Four panes of glass, the same glass in each, wrapped in reed cloth.', glove: 'A small woven glove, damp.', button: 'A little reed button. It does nothing.', toy_skeeler: 'A toy skeeler, carved of reed, its wings worn smooth by small hands.' }[k];      /* DRAFT */
+  const look2 = { long_window: 'The Long Window, wrapped in its sling: long glass with four square corners.', coils: 'Four coils of binding cord, wound on four spools the same size. Each has a tag. Each coil is wound tight. Ostra\'s tag says how long it is.', panes: 'Four panes of glass, the same glass in each, wrapped in reed cloth.', glove: 'A small woven glove, damp.', button: 'A little reed button. It does nothing.', toy_skeeler: 'A toy skeeler, carved of reed, its wings worn smooth by small hands.' }[k];      /* DRAFT */
   if (look2) { const b = here.filter(Boolean).slice(0, 1); b.push(['Put it down here', () => orPut(k)]); return orSay(look2, b); }
   const look = { notched_glass: orVis('notched_glass', 'or01')[2], hand_mirror: orVis('hand_mirror', 'or01')[2], splaywalks: orVis('splaywalks', 'or01')[2], reed_pole: orVis('reed_pole', 'or02')[2], corner_glass: 'A small square of glass from Ostra. A true corner.', panel_page: 'A loose page from the Panel Book: the panels of the Moonwell\'s lowest row, each drawn on small squares, each with its name.' }[k];      /* DRAFT */
   const b = here.filter(Boolean).slice(0, 1); b.push(['Put it down here', () => orPut(k)]); orSay(look, b); }
@@ -16233,18 +16233,14 @@ function orTib() { const p = OR();
 function orDropQuiet(k) { const p = OR(); p.bag = p.bag.filter(q => q !== k); save(); drawBag(); }
 
 /* ---------- G3: binding the panel home (OR09). The cord goes once round the panel's edge: 2 x (w + h) cell edges. ---------- */
-/* [141.1] the right coil's size rank changes from child to child (the main thread, 11 December): the biggest, second, third or smallest of the four,
-   so "pick the second biggest" never works. The wrong coils for each rank: 1 halfway, the cells, a little short; 2 halfway, the cells, two over;
-   3 the cells, two over, four over; 4 two over, four over, twice round. Every wrong coil has its line (orCoilLine). */
-function orCoilRank(seed) { return 1 + ((Math.imul(seed | 0, 2246822519) >>> 16) % 4); }      /* the high bits: independent of the gap size (the low bits are not) */
-function orCoilSet(seed) { const [w, h] = orGapOf(seed), P = 2 * (w + h), N = w * h, r = orCoilRank(seed), short = P - 2 === N ? P - 1 : P - 2;
-  return r === 1 ? [P, w + h, N, short] : r === 2 ? [P, w + h, N, P + 2] : r === 3 ? [P, N, P + 2, P + 4] : [P, P + 2, P + 4, 2 * P]; }
-function orCoilLine(len, seed) { const [w, h] = orGapOf(seed), P = 2 * (w + h), N = w * h, num = k => ['no', 'one', 'two', 'three', 'four', 'five'][k] || String(k);
-  if (len === w + h) return 'The cord stops halfway round. There is still groove left, along two sides.';
-  if (len === N) return `The cord stops before it meets its own end. ${N} is how many cells are inside the panel. The cord goes round the outside.`;
-  if (len === 2 * P) return 'The cord goes all the way round, and then all the way round again. Once round is enough; the rest hangs loose, and lets the frost in.';
-  if (len < P) return `The cord goes nearly all the way round, but stops ${num(P - len)} edge${P - len === 1 ? '' : 's'} short. There is still a gap in the groove.`;
-  return `The cord goes all the way round and ${num(len - P)} edge${len - P === 1 ? '' : 's'} more. A loose end lets the frost in.`; }      /* DRAFT, the writer's three lines kept [Source: SLICE_2.md] */
+/* [141.1] the coils (the main thread, 11 December, after the writer): four spools the same size and thickness, in an order from the seed, each with
+   Ostra's tag: its length in cell edges. The child counts the way round on the marked groove and picks the tag that matches. The wrong coils are
+   the writer's: halfway (w + h), the cells (N), two over. No miss line names or gives away the way round. */
+function orCoilSet(seed) { const [w, h] = orGapOf(seed), P = 2 * (w + h); return [P, w * h, w + h, P + 2]; }
+function orCoilLine(len, seed) { const [w, h] = orGapOf(seed), P = 2 * (w + h), N = w * h;
+  if (len === N) return `The cord stops before it meets its own end. ${N} is how many cells are inside the panel. The cord goes round the outside.`;      /* [Source: SLICE_2.md, templated] */
+  if (len < P) return 'The cord stops before it meets its own end. There is still groove left.';      /* DRAFT: "halfway" would give the way round away (twice the tag) */
+  return 'The cord goes all the way round, and a loose end is left over. A loose end lets the frost in.'; }      /* DRAFT: "two edges more" would give it away */
 function orCoils(seed) { const L = orCoilSet(seed); let s = (Math.imul(seed | 0, 22695477) + 1) >>> 0; for (let i = 3; i > 0; i--) { s = (Math.imul(s, 22695477) + 1) >>> 0; const j = s % (i + 1); [L[i], L[j]] = [L[j], L[i]]; } return L; }
 function orG3Edges(L) { const E = []; for (let i = 0; i < L.w; i++) E.push([[L.gx + i * L.c, L.gy], [L.gx + (i + 1) * L.c, L.gy]]); for (let j = 0; j < L.h; j++) E.push([[L.gx + L.w * L.c, L.gy + j * L.c], [L.gx + L.w * L.c, L.gy + (j + 1) * L.c]]);
   for (let i = L.w; i > 0; i--) E.push([[L.gx + i * L.c, L.gy + L.h * L.c], [L.gx + (i - 1) * L.c, L.gy + L.h * L.c]]); for (let j = L.h; j > 0; j--) E.push([[L.gx, L.gy + j * L.c], [L.gx, L.gy + (j - 1) * L.c]]); return E; }      /* clockwise from the top left */
@@ -16256,13 +16252,14 @@ function orG3Svg(laid) { const p = OR(), L = orG1Lay(), J = ORR.job || {}, coils
   if (laid) { const n = Math.min(laid, E.length); let d = `M${E[0][0][0]} ${E[0][0][1]}`; for (let k = 0; k < n; k++) d += ` L${E[k][1][0]} ${E[k][1][1]}`; s += `<path d="${d}" fill="none" stroke="#e0b84a" stroke-width="12" stroke-linejoin="round"/>`;
     if (laid < E.length) for (let k = laid; k < E.length; k++) s += `<line x1="${E[k][0][0]}" y1="${E[k][0][1]}" x2="${E[k][1][0]}" y2="${E[k][1][1]}" stroke="#ff8a7a" stroke-width="8" stroke-dasharray="14 10"/>`;
     if (laid > E.length) { const extra = (laid - E.length) * L.c; s += `<path d="M${L.gx} ${L.gy} q ${-extra * .3} ${extra * .2} ${-extra * .25} ${extra * .7}" fill="none" stroke="#e0b84a" stroke-width="12" stroke-linecap="round"/>`; } }      /* a loose end hangs out of the groove */
-  coils.forEach((len, i) => { const cx = 1200 + (i % 2) * 380, cy = 330 + Math.floor(i / 2) * 400, r = 40 + 120 * len / Math.max(...coils), sel = J.sel === i; let sp = '';
-    for (let t = 0; t < 4; t++) sp += `<circle cx="${cx}" cy="${cy}" r="${r - t * (r / 5)}" fill="none" stroke="#c9a46a" stroke-width="9"/>`;
-    s += `<g data-k="co${i}"><rect x="${cx - 180}" y="${cy - 180}" width="360" height="360" rx="20" fill="${sel ? '#ffd34d' : '#000'}" fill-opacity="${sel ? .22 : .01}" stroke="${sel ? '#ffd34d' : 'none'}" stroke-width="6"/>${sp}</g>`; });
+  coils.forEach((len, i) => { const cx = 1200 + (i % 2) * 380, cy = 330 + Math.floor(i / 2) * 400, r = 100, sel = J.sel === i; let sp = '';
+    for (let t = 0; t < 4; t++) sp += `<circle cx="${cx}" cy="${cy - 20}" r="${r - t * 18}" fill="none" stroke="#c9a46a" stroke-width="10"/>`;      /* four spools the same size: no size cue */
+    sp += `<circle cx="${cx}" cy="${cy - 20}" r="22" fill="#5a4630"/><rect x="${cx - 90}" y="${cy + 96}" width="180" height="52" rx="8" fill="#efe2c2" stroke="#6a5a3c" stroke-width="4"/>` + orTxt(len + ' edges', cx, cy + 133, 32, '#3a2c1a');      /* Ostra's tag */
+    s += `<g data-k="co${i}"><rect x="${cx - 180}" y="${cy - 170}" width="360" height="340" rx="20" fill="${sel ? '#ffd34d' : '#000'}" fill-opacity="${sel ? .22 : .01}" stroke="${sel ? '#ffd34d' : 'none'}" stroke-width="6"/>${sp}</g>`; });
   return s; }
 function orG3Open() { const p = OR(); if (!p.g3) p.g3 = { miss: 0, help: 0 };
-  orRec('g3', 'start'); ORR.job = { kind: 'g3', sel: null, tap: k => { const m = /^co(\d)$/.exec(k); if (!m) return; ORR.job.sel = ORR.job.sel === +m[1] ? null : +m[1]; orJobSvg(orG3Svg()); orG3Desk(); }, pad: () => [0, 1, 2, 3].map(i => ['co' + i, 'Coil ' + ['one', 'two', 'three', 'four'][i], ORR.job.sel === i]) };
-  orJobShow(orG3Svg()); orG3Desk(); say('The Long Window sits true in its place. The binding cord must go all the way round the groove, or the frost gets in. Pick a coil, and lay it.'); }      /* DRAFT; the story reason [Source: PUZZLES_AND_SCOPE_SEQUENCE.md, G3] */
+  orRec('g3', 'start'); ORR.job = { kind: 'g3', sel: null, tap: k => { const m = /^co(\d)$/.exec(k); if (!m) return; ORR.job.sel = ORR.job.sel === +m[1] ? null : +m[1]; orJobSvg(orG3Svg()); orG3Desk(); }, pad: () => orCoils(OR().seed).map((len, i) => ['co' + i, 'The coil tagged ' + len + ' edges', ORR.job.sel === i]) };
+  orJobShow(orG3Svg()); orG3Desk(); say('The Long Window sits true in its place. The binding cord must go all the way round the groove, or the frost gets in. Four coils, wound on four spools the same size. Each has Ostra\'s tag. Pick a coil, and lay it.'); }      /* DRAFT; the story reason [Source: PUZZLES_AND_SCOPE_SEQUENCE.md, G3] */
 function orG3Desk() { const p = OR(), J = ORR.job; orJobDesk([J.sel != null && ['Lay this cord', () => orG3Lay(), 1], p.g3.miss > 0 && ['Show me', () => orG3Help()], ['Leave it', () => orLeaveJob()]]); }
 function orG3Lay() { const p = OR(), J = ORR.job, len = orCoils(p.seed)[J.sel], [w, h] = orGap(), P = 2 * (w + h), N = w * h; J.sel = null; orJobSvg(orG3Svg(len));
   if (len === P) { p.f.bound = true; orDropQuiet('coils'); orRec('g3', 'done', `a cord of ${P} cell edges round a panel ${w} by ${h}`); save(); beep(660, .25); setTimeout(() => beep(880, .3), 180);
