@@ -1,5 +1,12 @@
 # Server 0.4.5: built (the Desk stays logged in)
 
+## 0.4.5.1 (10 December, evening): the zip never carries the live address
+
+- `engines/gmq-world/build_test_folder.sh` takes the class link's server line (`<meta name="gmq-api" ...>`) out of its copy of the game, wherever it is, and stops if any file in the folder still holds one. Checked by pattern only; the line is never printed.
+- The zip is rebuilt: game 124.21 (the class link, unchanged), server 0.4.5, sha256 `c3cbaa02b69cf7329c862efd04ef7df1f169a4614d67175ea1c54146a2de3602`.
+- `checks/server_zip_test.js` also checks: no file in the zip holds a gmq-api line; the zip holds server 0.4.5. **PASS.**
+- **Decided (the main thread):** the first cadet log-in's cookie stays as it is, a known case (rare; changing it costs every cookie-based test and tool).
+
 ## Finished (10 December, evening)
 
 - Resumed on Marc's "Go. Begin all." Merged `origin/claude/laughing-meitner-hyofwx` first (clean).
