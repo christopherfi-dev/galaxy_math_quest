@@ -37,6 +37,8 @@ def check_child(c):
     errs = []
     f, R, p, k, T, C, S = (c[x] for x in "f R p k T C S".split())
     if T != 10 * f or T > 100: errs.append("order")
+    n1 = [f, 10, f + 10, 10 * f, 10 * f * p]  # N1 answer and the misreadings its miss lines name
+    if len(set(n1)) != len(n1): errs.append("N1 answers not distinct")
     if C != 5 * R or C > 100: errs.append("crate")
     if T % C or not 1 <= T // C <= 10: errs.append("crates not whole/<=10")
     if C % p or not 2 <= C // p <= 10: errs.append("clusters")
