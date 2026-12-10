@@ -37,3 +37,14 @@ Its machinery for equal groups is good (beads in rows of cups, cups in pannier p
   - knotted cords;
   - the names "Pell" and "drumback" (both Numerix drafts, written apart).
 - **So the drift check is a needed step, not an extra.** An avoid list given at the start of a run may be better still. It costs a little freshness, and saves a redraft.
+
+## Draft B2: Pomberra (the place-first redraft, with the avoid list)
+
+**Clean of our worlds' cores: kept.**
+- Nothing from the fingerprints list is at its core: no long night, no glow, no hum, no cords, no keeper, no floating mats.
+- **Small fixes:**
+  - "Bram" (already Orrindell's Bram Dask) becomes a new name;
+  - a rain deadline (no clock pressure: the rain waits until the run is done).
+- **Its six-notch ring echoes Kettalune's load-wheel.** That is the same prompt's habit, not one of our worlds.
+- **Names searched** in the repository and `drive/` (10 December): Pomberra, springmoss, Querrans, tumblepods, tumbletrees, Ondervale, Crag Hollin, Odda Venn, sproddles, Loamlip, the Rib Path, the Reed Cut, Fenn and the Planting Fair are all new.
+- Of draft A's names, "Mirrow" is already in the game.
