@@ -2312,3 +2312,18 @@ These are Marc's words, tidied. They are not on the form above.
 - **The main thread asked** (10 December): the station's rover route was hard to read. Redrawn in 132.
 - **For Marc [Proposal]** (build note §7, §8): Brindaro's strip keeps only the Measuronian's request (the peg moved to the Long Hall); the Chief's tool screens stay before the offcuts; and the old climber's candle and snail: A keep, B help after a miss (the pick), C her first nudge. Not built: waiting on Marc.
 
+
+
+## 10 December, late: "Find a stopping place" (Marc)
+
+- **Marc:** "Great. After current tasks done. Find a stopping place for all running threads. My token usage is at 98.5% for the week."
+- **Done (the main thread):**
+  - Every builder was told to stop at a clean place: finish only if close, else commit what works; push; write "where I stopped" in its own note; no reply needed.
+  - The full run on 130 was stopped near its end. No game fault was found (see `checks/RUN_ALL.md`).
+  - The main handoff §3.0 says where everything stands.
+- **Asked, waiting on Marc** (each with a pick):
+  - Tamber's map panes: 8 by 4 square cells (pick).
+  - The cave's upgrade locker: a Tamber card now (pick).
+  - 132's six [Proposal]s: all as built (pick).
+  - The old climber's candle and snail: B, help after a miss (pick).
+  - The name "Lumi" (DRAFT).

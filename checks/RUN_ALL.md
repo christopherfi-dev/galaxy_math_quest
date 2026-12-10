@@ -591,3 +591,12 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - Not run: the rest of the full list, an iPad, WebKit.
 
 - **Version 134, two more jobs told as a story (10 December, the story sample builder):** `story_sample_test.js` now also plays J5 (the ask with its reason, the dish not in it; the call's choices; the board's lines; a dial under the red line; a wrong pair trips; help after a second miss naming no operation; a reload keeps the dials; the computer's answer to a wrong number; the engines wake; J6 asked on its own; a save from before 134) and Voltara's first job (Lumi before and after meeting, her three bubbles, her choices and Goodbye; a typed word puts them away; the count's misses as the store answers; help after a second miss; a reload; the street boards; no maths words, no "Tap", "Your job" or "You earn a card"; no builder's note on screen), at three sizes. Changed for 134: `tally_jobs_test.js` (J5's new lines), `voltara_quest_test.js` (says Goodbye to Lumi; the new miss lines). Run after merging 131 (62fcb64): PASS `story_sample_test.js` (487 checks), `voltara_quest_test.js`, `moved_box_test.js`, `help_after_miss_test.js`, `station_playthrough_test.js`, `station_online_test.js`, `tally_jobs_test.js`, `tally_test.js`, `tally_guide_test.js` (1,324 s), `parse_check.js`. Not run: the full set, an iPad, WebKit.
+
+
+- **The main thread's full run on 130 + 129.1 (10 December; worktree at 285f9e9; stopped near the end when Marc paused the week):** 128 tests in three lanes. **125 pass.** Python checks: 55 run, 53 pass. JS checks: 8 of 24 run, all pass; the other 16, and class_update, were not run.
+  - `story_sample_test.js`: a test fault (its label check took only 125 to 129), fixed in 131.
+  - `tune_note_test.js`: the session's clone was shallow. It passes after `git fetch --deepen=400 origin claude/laughing-meitner-hyofwx`.
+  - `tally_guide_test.js`: stopped at the lane's 20-minute limit; it needs about 50 minutes.
+  - `chronosia_t4_check.py`: the runner's `python3 -I` blocked its import. It passes without it.
+  - `standards_tracker_check.py`: names the retired `stardust_test.js`, as before 125.
+  - **No game fault found.** The runner is now `checks/conductor_full_run.sh <worktree> <log folder>`. It gives `tally_guide_test` its own lane, with an hour.
