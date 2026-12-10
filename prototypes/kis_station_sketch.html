@@ -7979,7 +7979,7 @@ const FINDS = { chrono: [
   { id: 'sundial', at: [5, 3], kind: 'sundial', name: 'old sundial', words: ['sundial', 'shadow'], see: 'An old sundial. It has no shadow, though the sun is out.', ask: 'Words are cut round its edge. "Tell me how long my shadow slept."', lock: { kind: 'mins', what: 'The shadow\'s sleep' },
     open: 'You say {n}. The shadow swings back. It points across the river. A boat waits on the far bank.', done: 'The sundial has its shadow. It points to the boat across the river.' },
   { id: 'boat', at: [17, 9], kind: 'boat', name: 'little boat', words: ['boat', 'rope', 'ropes', 'knots'], needs: 'sundial', see: 'A little boat by the river. Its ropes are tied in knots.', ask: 'First, count the knots on its ropes.', lock: { kind: 'times', groups: 'ropes', things: 'knots' },
-    open: 'You say {n}. The knots fall loose. The boat bumps the bank. A tin box tumbles out and washes up by the bank.', done: 'The little boat floats free. Its tin box lies on the grass.' },
+    open: 'You say {n}. The knots fall loose. A tin box tumbles out. It washes up by the bank.', done: 'The little boat floats free. Its tin box lies on the grass.' },
   { id: 'tin', at: [13, 7], kind: 'tin', name: 'tin box', words: ['tin', 'box', 'lock'], needs: 'boat', see: 'A tin box with a number lock.', ask: 'The lock shows numbers in a pattern. The last one is missing.', lock: { kind: 'next', lead: 'The lock reads' }, card: true,
     gives: 'clkey', open: 'You say {n}. Click! Inside is the guard key. It is brass, with a gear for a handle.', done: 'The tin box is open. It is empty now.' },
   { id: 'case', at: [12, 5], kind: 'board', name: 'case board', words: ['case', 'casebook', 'board'], board: true, card: true, see: 'A board by the Council Hall. A note is pinned to it.',
@@ -14109,12 +14109,13 @@ function cpFind(fid) { const f = fList('chrono').find(q => q.id === fid); if (!f
   const btn = !lab || !shown ? null : f.reads || f.clue || f.board || f.prob ? [lab, go, 1] : f.lock ? (done ? null : [lab, go, 1]) : f.open ? (done ? null : [lab, go, 1]) : f.no ? [lab, go] : null;
   cpSay(cpFindLook(fid), btn ? [btn] : []); return true; }
 /* a place's thing (CSC), run as actChrono runs it: its look, then each button's verb */
-function cpThing(pid, tid, btns) { const th = (CSC[pid].things || []).find(t => t.id === tid); if (!th) return false; const run = v => { if (v === 'talk' && CPAINT.api && CPAINT.api.people) CPAINT.talkId = tid;      /* [129] the one who talks takes the talking pose while their words show */ let r = typeof th[v] === 'function' ? th[v]([], s => cpSay(s)) : th[v]; if (r === undefined) r = 'Nothing happens.'; if (r === null) r = 'That is done already.'; cpOut(r); drawWords(); };
-  const look = typeof th.look === 'function' ? th.look() : th.look; CMEM = th.id; cpSay(look, (btns || []).map(b => b && (b[2] === 'bag' ? [b[0], () => cpBag(b[1])] : typeof b[1] === 'function' ? [b[0], b[1], 1] : [b[0], () => run(b[1]), 1]))); return true; }
+function cpThing(pid, tid, btns, say) { const th = (CSC[pid].things || []).find(t => t.id === tid); if (!th) return false; const run = v => { if (v === 'talk' && CPAINT.api && CPAINT.api.people) CPAINT.talkId = tid;      /* [129] the one who talks takes the talking pose while their words show */ let r = typeof th[v] === 'function' ? th[v]([], s => cpSay(s)) : th[v]; if (r === undefined) r = 'Nothing happens.'; if (r === null) r = 'That is done already.'; cpOut(r); drawWords(); };
+  const look = say || (typeof th.look === 'function' ? th.look() : th.look); CMEM = th.id;      /* [129.3] say: a part of the thing answers with its own words and the thing's buttons (the plates on the clock board) */ cpSay(look, (btns || []).map(b => b && (b[2] === 'bag' ? [b[0], () => cpBag(b[1])] : typeof b[1] === 'function' ? [b[0], b[1], 1] : [b[0], () => run(b[1]), 1]))); return true; }
 const cpDone = q => !!C().done[q];
 const CPT = {
   keeper: () => cpThing('tower', 'keeper', [['Talk to the Keeper', 'talk']]),
   twBoard: () => cpThing('tower', 'board', [!cpDone('clocks') && ['Set the clocks', 'use']]),
+  twPlates: () => cpThing('tower', 'board', [!cpDone('clocks') && ['Set the clocks', 'use']], cpVisAt('twPlates')), twPlates2: () => cpThing('tower', 'board', [!cpDone('clocks') && ['Set the clocks', 'use']], cpVisAt('twPlates2')),      /* [129.3] a tap between the clock rows can still set the clocks */
   twStairDoor: () => cpThing('tower', 'door', []),
   watcher: () => cpThing('quake', 'watcher', [['Talk to the Watcher', 'talk']]),
   qsNeedle: () => cpThing('quake', 'needle', [['Tap the glass', 'use']]), qsRoll: () => cpThing('quake', 'needle', [['Tap the glass', 'use']]),
