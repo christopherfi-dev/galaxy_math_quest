@@ -362,7 +362,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     want(`${name}: the cadet stands beside the desk, not in front of it (v134.1)`, await p.evaluate(() => Math.abs(PL.x - .91) < .02), await p.evaluate(() => PL.x));
     let m = await vbtns(); want(`${name}: then her choices`, JSON.stringify(m) === JSON.stringify(['Why is the city dark?', 'What is in the tower?', 'Why do you need the numbers?', 'Goodbye.']), m);
     await T.shot(`story_${name}_lumi`);
-    await vpress('Why is the city dark?'); want(`${name}: her answer`, /^Lumi: "We used more energy than we made, day after day\./.test(await T.said(1)), await T.said(1));
+    await vpress('Why is the city dark?'); want(`${name}: her answer`, /^Lumi: "The storm hit our power tower\. Now it gets weaker every night/.test(await T.said(1)), await T.said(1));
     m = await vbtns(); want(`${name}: the asked one goes last`, m[2] === 'Why is the city dark?' && m.length === 4, m);
     await vpress('Goodbye.'); want(`${name}: her goodbye`, /^Lumi: "Come back soon\./.test(await T.said(1)) && await p.evaluate(() => !widget));
     await p.evaluate(() => act('talk council')); m = await vbtns(); want(`${name}: talking again: one line, then the choices`, /^Lumi: "Did you find the tower\?/.test(await T.said(1)) && m.length === 4, [await T.said(1), m]);

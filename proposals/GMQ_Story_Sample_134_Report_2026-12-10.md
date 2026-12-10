@@ -8,7 +8,7 @@ Every new line is marked in the game with `DRAFT` (story sample builder, 134). T
 
 ---
 
-## 0. Voltara: the facts my lines rely on (the start of Voltara's "facts to keep" page)
+## 0. Voltara: the facts my lines rely on (now `design/voltara/VOLTARA_Facts_To_Keep.md`)
 
 | Fact | Where it comes from |
 |---|---|
@@ -16,7 +16,7 @@ Every new line is marked in the game with `DRAFT` (story sample builder, 134). T
 | The Energy Council looks after the city's energy, and asked the cadet to help. | [Source] VOLTARA-T1: "We have been asked to join Voltara's Energy Council!" |
 | The Council is three councillors behind a long desk: one green, one pink, one blue. | The game's Hall picture (checked by eye, 10 December). |
 | One of them, the pink one, is **Lumi**, and speaks for the three. | **[Proposal]** (DRAFT). No councillor has a name in Marc's pages, the game or the notes. "Lumi" is used nowhere else in the game. |
-| Why the city is dark: they used more energy than they made, day after day. The tower is low, and they must share what is left. | [Source] VOLTARA-T1: "we only have so much energy to share!" The words "more than we made" are mine (DRAFT). The solar plant stands silent (the game's Factory Row). |
+| Why the city is dark: the storm hit the power tower, and it gets weaker every night; they cannot light everything, and must share what is left. | [Built] the station's story and Voltara's message (`VMSG`): "the storm hit our power tower… it gets weaker every night…". The words are mine (DRAFT). 134.1: my first line ("We used more energy than we made") broke this; fixed. |
 | The tower in the Power Plaza holds the city's energy, as sparks, rods and big crystals. Nobody has counted it since the lights went out. | [Source] the energy in place value blocks (VOLTARA-T1, "energy units"); the game's tower and its store. "Nobody has counted it" is mine (DRAFT). |
 | The crystal key opens the tower. The Council holds it, and gives it to the cadet. | The game (version 104 and before); the quest guide v3, step 3. |
 | Each street has a board at its west end, listing every place and what it needs. | The game; [Source] the City List doc. |
@@ -102,7 +102,7 @@ All the lines quoted in sections 1 and 2, the call answers below, and the note f
 - "Signals from the stars, in four colours. Count them all as they come, then send us the report."
 
 **Lumi's answers:**
-- "We used more energy than we made, day after day. Now the tower is low, and we must share what's left."
+- "The storm hit our power tower. Now it gets weaker every night, and we can't light everything. We must share what's left." (134.1: it said "We used more energy than we made", which broke the station's story)
 - "Our energy: sparks, rods and big crystals. Nobody has counted it since the lights went out."
 - "At the west end of each street: Home Street, Market Street and Factory Row. Each board lists every place on its street, and what it needs."
 - "So we can plan fairly. If we guess, some homes stay cold and dark."
