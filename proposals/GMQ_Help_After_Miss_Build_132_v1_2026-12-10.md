@@ -84,7 +84,9 @@ Every new line is **DRAFT**.
 - **New `checks/help_after_miss_planets_test.js`:** the 9 jobs. Each: opens first with a quiet "Show me"; a first miss keeps it; a second miss brings the offer under the job's line; I do, we do, you do (a wrong answer in "we do" gets help); the picture fills the picture area; back to the same job, misses kept; two more misses, the offer again. Also: the rod's marks across a reload; the third clock's old saved place; no screen says "finished example"; the numbers on 20,000 cadets. **PASS.**
 - **`checks/help_after_miss_test.js`** (131) now also checks the rover's routes. **PASS.**
 - **`checks/lengthar_test.js`** updated: the strip asks for the ruler (one button, no example); the rod opens with the foreman's words; the half mark's line.
-- The other runs are listed in `checks/RUN_ALL.md`, version 132.
+- **Also updated:** `lantern_chain_test.js`, `xylophora_shapes_test.js`, `standards_build_split_test.js` (they expected the old examples first).
+- **A fault my change made, found by `xylophora_shapes_test.js` and fixed:** on a phone, the quiet "Show me" pushed the offcuts' buttons onto a second line, and the board shrank (its ring labels fell under 11 px). "Show me" is now compact on narrow screens, and a row of buttons stays on one line. No button spills off the desk at 390, 375 or 820 wide, on any of the 17 jobs.
+- **Final run, all 28 PASS** (listed in `checks/RUN_ALL.md`, version 132).
 
 ## 10. Pictures
 
