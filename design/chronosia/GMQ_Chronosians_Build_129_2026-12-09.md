@@ -131,16 +131,13 @@ The main thread stopped the work for the week (Marc's tokens). Branch: `claude/c
 - 129, 129.1 and 129.2 ("ready" sent for each).
 - 129.2 merged the work branch `claude/laughing-meitner-hyofwx` (285f9e9).
 
-**129.3 (Marc's decisions 10, 12, 14): built, not yet sent "ready".**
+**129.3 (Marc's decisions 10, 12, 14): done; "ready" sent.**
 - **Drawn, each with its own tap and lines:** the valley plates, the Keeper's rope, the year wheel (267), the pond's glint and the leaf. A tap on a plate also gives the board's "Set the clocks" button.
 - **Already there:** the dial, the note, the number lock, the papers and the label (drawn earlier); the gears (worded); the log book (painted).
 - **The tin box:** "A tin box tumbles out. It washes up by the bank." (DRAFT).
 - **Passing on the 129.3 game:** finds_test, case_test, chronosia_story_test, chronosia_walk_test, chronosia_visible_check and both syncs. Section L alone passed (28 checks).
 - **Earlier in the 129.3 run:** chronosia_painted_near_test, the rooms tests, chronosia_links, lantern_chain, time_wisps, false_endings and tally_test passed.
-- **Left:**
-  1. The full `chronosia_painted_test.js` run with the new reopen loop (a72b09a). It was running when I stopped; a debug run with a plain pause passed all 279 checks.
-  2. Send "129.3 ready" to the main thread with the head commit.
-  3. A HANDOFF section 1 line for 129.3 is written.
+- **Finished after this note:** the full `chronosia_painted_test.js` passed, 279 of 279 checks, with the new reopen loop. "129.3 ready" is sent to the main thread. A HANDOFF section 1 line for 129.3 is written.
 - **Pictures:** `proposals/pictures_chronosians_129/v129_3_*` at three sizes.
 
 **The game's label:** "Sketch version 130", from the merge. The main thread sets the final label.
