@@ -91,3 +91,47 @@
 3. **[Conflict] "We will wait for you at the Landing Meadow"** (the message). Nobody waits there: the butterfly greets the cadet, and the Council waits in the Hall.
 4. **[Conflict] The Council's voice:** from version 134, Lumi speaks for the first job; every later step still says "The Council says:". One voice, or both?
 5. **A stale number in the code:** `LANPRICE = 200` ("what a Voltaran trader asks for a glow stone") is unused. The child always reads 300 gems.
+
+## Facts the game relies on, added after the line check (10 December)
+
+| Fact | Tag |
+|---|---|
+| Lit, Nomad Hollow gives 100 energy back the next day: the Nomads mend one of the city's panels. | [Built: `MAKES`, the morning report, the elder] |
+| Each place has its people numbers (happy if lit, unhappy if dark), and some have a harm when dark ("The sick could not be treated."). | [Built: `VAL`; quest guide v3 §5] |
+| Smoke: each day the Factory runs, 50 more people are unhappy; each day it rests, 20 fewer. | [Built: `SMOKE_UP`, `SMOKE_DOWN`] |
+| Nomad Hollow has 30 tiny houses, 5 rows of 6; each uses 1 energy an hour; a night is 8 hours (so 240 a night). | [Built] |
+| The Nomads take the energy by a thin wire clipped to the city's humming cable. | [Built] |
+| Voltara asked the station for supplies for its power tower (energy cells and spare parts); at the trade beacon a supply ship sells them for 500 gems. | [Built: the station's cargo task; Galactic Trade] |
+| The fountain hides a lucky Voltara coin (after the first plan); the six-legged zebra eats a FlavorBurst and dances. | [Built: secrets] |
+| Mud rats can ambush the cadet in a fully dark street (a teacher switch, off at first). | [Built] |
+
+## Lines that break a fact (the line check, 10 December; not rewritten yet)
+
+Checked by a helper reading every Voltara line against this page; each item below was then checked by hand in the game.
+
+1. **Buying supplies lights the city.** Galactic Trade, line ~5378: "The supply ship flies the supplies down to Voltara. Window by window, the city lights up." The banner at ~5527 says the same: "Voltara's lights are back".
+   - This breaks "Light comes only from the cadet's own plan" and "only so much energy to share".
+   - [Proposal] The supplies fill the tower, or mend it, and the lights still wait for the plan.
+2. **The landing line never changes.** Line ~4950 (and ~4967): "You land on Planet Voltara. Rainbow skies! But the city across the river is dark. Look around." It says this even after the cadet has lit the streets.
+   - This breaks "Voltara stays as the cadet leaves it".
+   - [Proposal] Use the meadow's own words (`VDO.farcity` already checks the plan).
+3. **Where is Nomad Hollow?** The Hollow's tiny door (line ~7203): "It leads up to the meadow". The meadow's tiny door has a thin cable under it (~7174). But the places put the Hollow east of the tunnel, past the east end of Factory Row (`VSC`), and the strip map agrees.
+   - [Conflict] Either the hill runs under the whole city (and a line should say so), or the door's words should change.
+4. **"Decides with", or "you choose"?** The Council: "There is not enough. So you must choose... We live with your choice." (~7164). And at the Nomads: "...our tower is weak. Commander, you choose." (~7416).
+   - This page says the Council "decides with the cadet".
+   - [Conflict, small] It is a tension, not a clear break. The page should settle it.
+
+**Smaller things for the story editor (not fact breaks):**
+- **Two Commanders:** the Council calls the cadet "Commander", and the real-life step says "Your teacher is the Commander" (~7432).
+- **Lines that rely on things this page does not have:**
+  - "Tavi sells fruit at Voltara's market" (a practice bank, ~5275);
+  - "A clerk splits the number up" for the Energy Council (practice bank, ~1708);
+  - "Voltara Mission Control" (~15722);
+  - a Voltara trader's "Felt a tug near the hum" (Tally Station's visitors' book): is it the same hum as Factory Row's?
+- **"You earn a card" lines on Voltara:** at ~7290, 7343, 7361, 7382, 7389, 7406 and 7626 (the last is the glassmaker's scale, owned by the help builder). There are also "You earn an EPIC card" lines at ~7428 and 7435. 134.2 removes the ones in the lines it rewrites.
+- **Story lines that name an operation:**
+  - the morning help's "take away 240" (~7421);
+  - the trade help's "Take the price away" (~5374);
+  - the plan table's prompts "Round each street...", "Add your round numbers", "take away" (~7333–7369).
+
+  They are for the later Voltara rewrite (Lumi's voice).
