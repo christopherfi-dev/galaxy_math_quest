@@ -85,4 +85,38 @@
 
 ## 5. Tests
 
-See the send-back message for the final results.
+**New and changed**
+- `chronosia_painted_test.js` section K (16 checks):
+  - no old person picture is left;
+  - the sizes;
+  - people turn both ways, and talk, then stand again;
+  - the runners run home, quick ones first, until all are gone;
+  - the children run out once, and not again after a reload.
+- Sections E and K now wait while the runners run home. They follow the runners' new sides.
+- `chronosia_painted_near_test.js`: its test spots are on open ground (the runners and Marc's wider people now stand where they were).
+- `chronosians_cut.py` and `chronosia_make_images.py` (L1, L2) are new.
+- `chronosia_visible_check.py` checks the mended and evening lines too.
+
+**Run on 129 merged with 128** (8df7670 and after), four lanes side by side. All pass but two:
+- the Chronosia tests: `chronosia_painted_near_test`, `chronosia_test`, `chronosia_story_test`, `case_test`, `finds_test`, `standards_build_clock_test`, `chronosia_walk_test`, `chronosia_links_test`, `lantern_chain_test`, `time_wisps_test` and `false_endings_test`;
+- the rooms tests: `rooms_test`, `rooms_alive_test`, `rooms_life_test`, `rooms_doors_book_test` and `rooms_stardust_walk_test`;
+- 128's Tally tests: `tally_bagpick_test`, `tally_end_test`, `tally_things_test` and `tally_wrong_test`, plus `tally_test` and `tally_look_test` (the typed-look change touches only Chronosia);
+- the near tests: `near_tile_test` and `near_places_test`;
+- the play and layout tests: `story_sample_test` (376 checks), `moved_box_test`, `one_screen_test`, `still_picture_test`, `small_keyboard_test` and `tap_words_test`;
+- the sync and number checks: both syncs, `chronosia_visible_check` and `parse_check`. `setMates` is still 2.
+
+**The two that did not pass**
+- `chronosia_painted_test`: 3 checks failed, all from the runners changing sides and running home. The checks are updated, and the test was run again alone (results in the send-back).
+- `rooms_dress_test`: "the pieces add little to a frame" failed under the four lanes' load. Alone, it passes (16.7 ms a frame, pieces on or off).
+
+**Found by looking at the pictures, and fixed:** moving the Keeper clear of the stair door had put the Keeper in front of the eight clocks' board, hiding part of one clock. The Keeper now stands forward, with the head below the board. `rooms_dress_test` and `chronosia_walk_test` pass after the move.
+
+**Not run**
+- `class_update_test` (the main thread's step).
+- The battle, server, live, Voltara, Xylophora and Tally-jobs tests (this work doesn't touch them).
+- `tally_guide_test` (50 minutes).
+- A real iPad; WebKit.
+
+**Shortcuts**
+- **The children's run-in** plays only on the first evening visit, and only where the cadet can see it. Seeing the runners run home needs the child on the square when the day turns. Elsewhere, they are simply gone.
+- **Talking pose direction:** the talking view gestures toward the cadet's side, with one picture for each side. Some talking pictures gesture with both hands (Zara), so they look the same both ways.

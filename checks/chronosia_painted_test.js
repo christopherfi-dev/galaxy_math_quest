@@ -112,7 +112,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const shown = (room, id) => p.evaluate(([room, id]) => { const d = CPAINT.api.roomEls[room] && CPAINT.api.roomEls[room].querySelector(`[data-prop="${id}"]`); return !!d && d.style.display !== 'none'; }, [room, id]);
     await t.place('square'); await t.idle(); want('E square: the runners wait while the day is stuck', await shown('square', 'runner_peach'));
     await p.evaluate(() => { C().done.clocks = true; C().done.quakes = true; CK().guard = 1; save(); CPAINT.api.refresh(); }); await t.place('square'); await t.idle();
-    want('E square: the runners have gone home once the day turns', !(await shown('square', 'runner_peach')));
+    await p.waitForFunction(() => ['peach', 'teal'].every(c => CPAINT.api.roomEls.square._props['runner_' + c].d.style.display === 'none'), null, { timeout: 12000 }).catch(() => {});      /* [129] they run home first */
+    want('E square: the runners have gone home once the day turns', !(await shown('square', 'runner_peach')) && !(await shown('square', 'runner_teal')));
     want('E square: the evening picture', await p.evaluate(() => /kb2e_/.test(CPAINT.api.roomEls.square.querySelector('.bg').src)));
     await t.place('lane'); await t.idle(); want('E lane: the children are out', await shown('lane', 'childWave'));
     await t.place('portal'); await t.idle(); want('E portal: the cougar on guard', await shown('portal', 'guard')); await t.place('cave'); await t.idle(); want('E cave: the rock is empty', !(await shown('cave', 'cougar')));
@@ -190,8 +191,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('K: the runners go from quick (peach) to slow (teal)', P.runner_peach.quick > P.runner_mint.quick && P.runner_mint.quick > P.runner_teal.quick);
     // turning
     await t.place('square', 1000, 850); await t.idle(); await sleep(900);
-    let v = await pv('square', 'runner_teal'); want('K square: the runner in teal (right of the cadet) turns to face the cadet: its side view, facing left', /cp_runner_teal_right_left/.test(v.src), v);
-    v = await pv('square', 'runner_peach'); want('K square: the runner in peach (left of the cadet) faces right, toward the cadet', /cp_runner_peach_right\./.test(v.src), v);
+    let v = await pv('square', 'runner_teal'); want('K square: the runner in teal (left of the cadet) turns to face the cadet: its side view, facing right', /cp_runner_teal_right\./.test(v.src), v);
+    v = await pv('square', 'runner_peach'); want('K square: the runner in peach (right of the cadet) faces left, toward the cadet', /cp_runner_peach_right_left/.test(v.src), v);
     await t.place('tower', 1330, 900); await t.idle(); await sleep(900); v = await pv('tower', 'keeper'); want('K tower: the Keeper faces the cadet in front of them', /cp_keeper_front/.test(v.src), v);
     // talking
     await t.tap(1330, 520); await t.idle(); await t.press('Talk to the Keeper'); await sleep(700); v = await pv('tower', 'keeper'); want('K tower: talking, the Keeper takes the talking pose', /cp_keeper_talk/.test(v.src), v);
