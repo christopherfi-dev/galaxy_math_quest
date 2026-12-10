@@ -87,3 +87,14 @@ Built by the Stardust builder on 10 December, for the main thread (session `sess
 - **The drawn people are simple placeholder figures,** until the HP1 sheet comes.
 - **Pictures are screenshots at device scale 1,** not 2.
 - **The line "Your people call that a key, I think... We just say hands-down"** uses "key". The facts page says never to say "graph", "chart", "scale", "data", "measure" or "line plot" as a lesson. "Key" is not on that list, and it is said after the child has done it (134.2's way). It is a DRAFT for the story editor.
+
+## Where I stopped (10 December, paused by the main thread)
+
+**Ran and passed:**
+- hethra_test (5 runs in a row), the words-box fit, the numbers on 10,000 seeds and the Python check;
+- tamber_test (199), chronosia_painted_near, one_screen, small_keyboard, space_hazards, tally_test, story_sample (515), number_pad, tally_phone, class_update, tally_update, tamber_vis_sync, tally_rooms_sync;
+- the standards tracker check (6fe0928).
+
+**Open:** `chronosia_painted_test.js` failed in all 3 runs on 139, each a timeout at a `place` after the game is reopened. On the work branch without 139 it failed 1 of 2 (133's comparison). So it may be the same flaky step, or the fourth rooms copy may make it worse.
+
+**Next:** run it 3 times with `goHethra` and `HE_HOST` taken out, to see whether Hethra changes it. Then send "139 ready".
