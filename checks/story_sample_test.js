@@ -399,6 +399,19 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       await fillA(tot); await T.readAll(); }
     want(`${name}: every street: the last line sends the child back to Lumi`, /That's every street! Lumi will want these numbers, back at the Council Hall\.$/.test(await T.said(1)) && await p.evaluate(() => vDone('survey')), await T.said(1));
     want(`${name}: the new lines name no maths, and say no "Tap", "Your job" or "You earn a card"`, await p.evaluate(() => !/\b(add|adding|subtract|take away|sum|regroup|maths?)\b|\bTap\b|Your job|You earn a card/i.test(Object.values(VLUMI).map(x => x.join(' ')).join(' ') + ' ' + lines.map(l => l.text || '').join(' ').replace(/Maths word[^.]*\./g, ''))));
+    // [v134.3] the plan table, in Lumi's voice; help after a miss; the goals, chosen together
+    await p.evaluate(() => { try { closeToy(); } catch (e) {} vGo('hall', .5); act('talk council'); }); await p.waitForFunction(() => /You have both numbers/.test((lines[lines.length - 1] || {}).text || ''), null, { timeout: 8000 }).catch(() => {});
+    want(`${name}: Lumi, with both numbers: "Come to the plan table with me"`, /^Lumi: "You have both numbers! Come to the plan table with me\./.test(await T.said(1)), await T.said(1));
+    await p.evaluate(() => { try { closeToy(); } catch (e) {} act('use table'); }); await p.waitForFunction(() => !!widget && widget.kind === 'short', null, { timeout: 8000 }).catch(() => {}); await T.readAll();
+    want(`${name}: the plan table's first step: Lumi asks, and no maths word before the first try`, await p.evaluate(() => /Lumi: "A quick answer first\. What is each street, to its nearest hundred\?"/.test($('toy').innerText) && !/Maths word|Round each/i.test($('toy').innerText)), await p.evaluate(() => $('toy').innerText.slice(0, 200)));
+    const fillS = async vals => { await p.evaluate(vals => { const ins = [...document.querySelectorAll('#toy .code input')]; vals.forEach((v, i) => ins[i].value = String(v)); $('try').click(); }, vals); await sleep(150); return msg(); };
+    let s1 = await fillS([700, 900, 600]); want(`${name}: a first miss: Lumi says what the answer did`, s1 === 'Lumi tilts her head. "700? I think it\'s more than that."', s1);
+    s1 = await fillS([700, 900, 600]); want(`${name}: a second miss: help, in Lumi's voice`, /^Lumi: "Let's look together\. 750 is halfway\./.test(s1), s1);
+    for (const v of [[800, 900, 600], [2300], [600], [2220]]) await fillS(v);
+    s1 = await fillS([570]); await T.readAll(); want(`${name}: 570 short, and "estimate" said`, /^The city is 570 short\. Lumi nods\. "Your 600 was a good estimate/.test(await T.said(1)) && await p.evaluate(() => !!(S.words && S.words.estimate)), await T.said(1));
+    await p.evaluate(() => { try { closeToy(); } catch (e) {} act('talk council'); }); await p.waitForFunction(() => /1,650 or more in the tower/.test((lines[lines.length - 1] || {}).text || ''), null, { timeout: 8000 }).catch(() => {}); await sleep(200);
+    const goals = await p.evaluate(() => lines.slice(-2).map(l => l.text || ''));
+    want(`${name}: the goals, in two bubbles, chosen together (facts page: the Council decides with the cadet)`, /^Lumi: "There isn't enough for everyone\. So we must choose, together\./.test(goals[0]) && /^"Look at a place to learn about it\. We hope for 600 more happy people than unhappy people\. And 1,650 or more in the tower tomorrow\./.test(goals[1]), goals);
     const wb = await p.evaluate(() => S.words || {});
     want(`${name}: the word book holds "place value" and "total", each with the child's moment`, /place value/.test((wb.placevalue || {}).m || '') && /each street's total/.test((wb.total || {}).m || ''), JSON.stringify(wb));
     await p.evaluate(() => { try { closeToy(); } catch (e) {} }); await p.click('#m_words'); await sleep(300);
