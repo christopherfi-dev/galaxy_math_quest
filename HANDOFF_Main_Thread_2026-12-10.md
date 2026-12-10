@@ -35,9 +35,9 @@
 |---|---|---|
 | **Class link** (`docs/index.html`) | **124.21**, with the `gmq-api` meta | Since 8 December (966ee2c). Line 3 is the meta holding his server's address: never print it, never copy it into a note or a zip. |
 | **Try-out link** (`docs/try.html`) | **124.21**, no meta | Moves with the class link: `grep -v '^<meta name="gmq-api"' docs/index.html > docs/try.html`, then `checks/try_link_test.js`. |
-| **Preview** (`docs/next/index.html`) | **128.1** | 10 December (6411c36): 126.3 plus Tamber part 1 (127), item buttons from the Bag and Tally help after a miss (128, 128.1). Full run passes (`checks/RUN_ALL.md`). Pages branch `claude/trusting-edison-vl78nc`. |
+| **Preview** (`docs/next/index.html`) | **129** | 10 December (2e4a98a): 126.3 plus Tamber part 1 (127), item buttons from the Bag and Tally help after a miss (128, 128.1), Chronosia's people (129). Full run passes (`checks/RUN_ALL.md`). Pages branch `claude/trusting-edison-vl78nc`. |
 | **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Updated by Marc on 7 December from his Mac (`S=gmq`). |
-| **Work branch** (`claude/charming-darwin-bm6rjs`) | **128.1** | The same as the preview, plus the notes. |
+| **Work branch** (`claude/charming-darwin-bm6rjs`) | **129** | The same as the preview, plus the notes. |
 
 **Publish the preview:** copy the game file to `docs/next/index.html`, commit, then `git push origin claude/charming-darwin-bm6rjs:claude/trusting-edison-vl78nc`. It's a fast-forward; merge `origin/claude/trusting-edison-vl78nc` first if another thread pushed there. Check live with curl until the page shows the new "Sketch version".
 
@@ -106,6 +106,8 @@ The three builders below send their reports to the old main thread (`session_017
 - **Known, not fixed:** on a phone, J3's charts are small, and the number pad can cover "Step back" (it can be moved).
 
 ### 3.5 Version 129: Chronosia's people (painted Chronosia builder)
+
+**Done (10 December):** "129 ready" came (abb5501, on top of 128). Merged clean (56bcb2a), the full run passes, pictures looked at, **on the preview** (2e4a98a). Report: `design/chronosia/GMQ_Chronosians_Build_129_2026-12-09.md`. Pictures: `proposals/pictures_chronosians_129/`. **Asked Marc:** the heights (below). **Still to come:** the re-cut with P1b, P2b, P5b (3.2), then a small version (129.1) on the preview.
 - **What:** Marc's Chronosians, quick folk and slow folk with weighted tails, replace the old stand-in people (kq1 to kq4).
 - **Brief:** `HANDOFF_Chronosians_Build_2026-12-09.md`.
 - **Steps done:**
@@ -120,7 +122,7 @@ The three builders below send their reports to the old main thread (`session_017
 
 ### 3.6 Merging three versions into one file
 
-**Done for 127 and 128 (10 December, early):** both merged, under one label, **"Sketch version 128.1"** (it holds Tamber 127). `tamber_test.js` now accepts 127 or later. Only 129 is still to come: it must merge the work branch first (told).
+**Done for 127 and 128 (10 December, early):** both merged, under one label, **"Sketch version 128.1"** (it holds Tamber 127). `tamber_test.js` now accepts 127 or later. 129 came on top of 128 and is merged too (10 December).
 127, 128 and 129 all change `prototypes/kis_station_sketch.html`.
 - Merge whichever is ready first, then tell the other two builders to merge the work branch before their next change.
 - Keep one "Sketch version" label: the newest version merged.
@@ -159,7 +161,7 @@ The three builders below send their reports to the old main thread (`session_017
 |---|---|---|---|
 | **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127 merged (in 128.1); waits for Marc's words after he plays it; part 2 later | `claude/tamber-build-2026-12-09` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); holds | `claude/stardust-build-2026-11-30` |
-| **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129, step 4 done; next the full test run; then the b-sheets | `claude/chronosia-painted-2026-12-08` |
+| **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129 merged and on the preview; waits for P1b, P2b, P5b (re-cut only) | `claude/chronosia-painted-2026-12-08` |
 | **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done: the book, all 45 pictures checked. Part 2 (surface quests, map panes TC08) comes later. | `claude/tamber-2026-12-08` |
 | **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; holds until Marc has played them | `claude/story-sample-2026-12-08` |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*` | `claude/painted-rooms-2026-11-30` |
