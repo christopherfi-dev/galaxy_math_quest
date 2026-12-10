@@ -2248,3 +2248,11 @@ These are Marc's words, tidied. They are not on the form above.
   3. **Tamber's shutter (TC07): yes.** Before the run, the game asks "How many beats will this way take?" (a box), and only then runs it. Sent to the Tamber builder as version 130.
   4. **128's four [Proposal]s: all as built.** The offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss. Nothing to change.
 - **The new main thread** is session `session_0175gYCWnqmhimTPLRgn4xeh`; its work branch is `claude/laughing-meitner-hyofwx` (it replaces `claude/charming-darwin-bm6rjs`). The builders were told.
+
+### 10 December — Marc: "Yes to both"
+
+- **Asked by the main thread** (each with its pick): (1) the 17 finished examples outside Tally Station become done-together help after a miss, like Tally; start now. (2) Server 0.4.5 (the Desk stays logged in while the game is open in another tab) goes into the next server update.
+- **Marc said:** "Yes to both." [Source]
+- **Done:**
+  - (1) A new builder thread, with its brief `HANDOFF_Help_After_Miss_Build_2026-12-10.md`: part A (version 131) the KIS Station's seven and the planet judging; part B (version 132) Voltara, Chronosia, Xylophora, Brindaro. A fresh thread, not the Stardust builder: that thread is very long, and a fresh one costs less to run. It follows Tally's code and tests.
+  - (2) Noted for the next server update. The server in the repository is still 0.4.4 (`VERSION` in `api/gmq-world-api.php`); the fix is written up in this file, 8 December (the `X-GMQ-Session` header call does not use the cookie). Build and test it when the next server update is made.
