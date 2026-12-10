@@ -1355,11 +1355,6 @@
 "src": "station_playthrough_test"
 },
 {
-"t": "The crates go aboard: 30 tons exactly. And look: a door was hiding behind the pile! You earn a card. That is all three Navigation tasks. The Navigation part is fitted to your ship! Now choose which Navigation. Your route to Voltara is loaded into the launch console in the Launch Bay. The radio crackles. A little more of Voltara's message comes through: \"\u2026some of our people are missing\u2026 we hear a hum under the streets\u2026\"",
-"mode": "station",
-"src": "station_playthrough_test"
-},
-{
 "t": "You walk to the Power Bay.",
 "mode": "station",
 "src": "station_playthrough_test"
@@ -1396,11 +1391,6 @@
 },
 {
 "t": "The cells show their blocks.",
-"mode": "station",
-"src": "station_playthrough_test"
-},
-{
-"t": "The emergency is over. Life support and the air pumps are running. Mission Control knows exactly what is left. You earn a card. That is all three Power tasks. The Power part is fitted to your ship! Now choose which Power. The radio crackles. A little more of Voltara's message comes through: \"\u2026please come. We will wait for you at the Landing Meadow.\" Your ship has all five parts! Go to the Launch Bay and launch.",
 "mode": "station",
 "src": "station_playthrough_test"
 },
@@ -5620,11 +5610,6 @@
 "src": "xylophora_test"
 },
 {
-"t": "The cutters cut 16 pieces. The wall goes up, all the way round. No gap, and not one piece to spare. All four buildings stand! You earn a card. The crew stretches skin over the Home for a roof. In the night the skin sags, and the roof falls in. Skin is too soft for a roof. The colony needs something stiff and flat. And the rains are coming. Beside the camp, the cutters\u2019 offcuts lie in a heap.",
-"mode": "xylo",
-"src": "xylophora_test"
-},
-{
 "t": "The Site Chief says: \"Skin sags. We need something stiff and flat. I have seen nothing like that near the camp.\"",
 "mode": "xylo",
 "src": "xylophora_test"
@@ -6030,11 +6015,6 @@
 "src": "xylophora_test"
 },
 {
-"t": "The cutters cut 18 pieces. The wall goes up, all the way round. No gap, and not one piece to spare. All four buildings stand! You earn a card. The crew stretches skin over the Home for a roof. In the night the skin sags, and the roof falls in. Skin is too soft for a roof. The colony needs something stiff and flat. And the rains are coming. Beside the camp, the cutters\u2019 offcuts lie in a heap.",
-"mode": "xylo",
-"src": "xylophora_test"
-},
-{
 "t": "You lay a leaf on the Hospital. You carry 2.",
 "mode": "xylo",
 "src": "xylophora_test"
@@ -6130,11 +6110,6 @@
 "src": "xylophora_test"
 },
 {
-"t": "The cutters cut 20 pieces. The wall goes up, all the way round. No gap, and not one piece to spare. All four buildings stand! You earn a card. The crew stretches skin over the Home for a roof. In the night the skin sags, and the roof falls in. Skin is too soft for a roof. The colony needs something stiff and flat. And the rains are coming. Beside the camp, the cutters\u2019 offcuts lie in a heap.",
-"mode": "xylo",
-"src": "xylophora_test"
-},
-{
 "t": "Xylotrees. Their leaves are stiff green squares, each as big as 2 squares by 2 squares. There are 21 leaves on the trees.",
 "mode": "xylo",
 "src": "xylophora_test"
@@ -6173,5 +6148,170 @@
 "t": "The first rain comes. The families walk from the Home to the Hospital to the Food Store, and nobody's boots get muddy. 4 stones are left over. You earn a card.",
 "mode": "xylo",
 "src": "xylophora_test"
+},
+{
+"t": "Crates, stacked in rows. 4 rows. 3 crates in each row.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your teacher's code is right. You passed Shield Calibration! You earn a card. That is all three Shield tasks. The Shield part is fitted to your ship! Now choose which Shield.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "1 more Twinks than Zigs. Your crew knows who they will meet most on Voltara: the Boxos. You earn a card. 2 of 3 Engine Core tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your teacher's code is right. You passed Star Map! You earn a card. That is all three Engine Core tasks. The Engine Core part is fitted to your ship! Now choose which Engine Core.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your teacher's code is right. You passed Target Practice! You earn a card. That is all three Weapons tasks. The Weapons part is fitted to your ship! Now choose which Weapons.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your flight plan: through the rocks, landing with 19 units. The gauge turns green. You earn a card. 1 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The hidden star is at (1, 6). You have found the Navigation System key part! You earn a card. 2 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The crates go aboard: 30 tons exactly. And look: a door was hiding behind the pile! You earn a card. That is all three Navigation tasks. The Navigation part is fitted to your ship! Now choose which Navigation.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your route to Voltara is loaded into the launch console in the Launch Bay. The radio crackles. A little more of Voltara's message comes through: \"\u2026some of our people are missing\u2026 we hear a hum under the streets\u2026\"",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The board takes exactly 786. Power flows to your ship. You earn a card. 1 of 3 Power tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The emergency is over. Life support and the air pumps are running. Mission Control knows exactly what is left. You earn a card. That is all three Power tasks. The Power part is fitted to your ship! Now choose which Power.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The radio crackles. A little more of Voltara's message comes through: \"\u2026please come. We will wait for you at the Landing Meadow.\" Your ship has all five parts! Go to the Launch Bay and launch.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Crates, stacked in rows. 2 rows. 3 crates in each row.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "5 more Boxos than Bloops. Your crew knows who they will meet most on Voltara: the Boxos. You earn a card. 2 of 3 Engine Core tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your flight plan: by the fuel moon, landing with 36 units. The gauge turns green. You earn a card. 1 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The hidden star is at (3, 5). You have found the Navigation System key part! You earn a card. 2 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The board takes exactly 594. Power flows to your ship. You earn a card. 1 of 3 Power tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Crates, stacked in rows. 3 rows. 4 crates in each row.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "5 more Twinks than Zigs. Your crew knows who they will meet most on Voltara: the Twinks. You earn a card. 2 of 3 Engine Core tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your flight plan: through the rocks, landing with 32 units. The gauge turns green. You earn a card. 1 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The hidden star is at (3, 8). You have found the Navigation System key part! You earn a card. 2 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The cutters cut 16 pieces. The wall goes up, all the way round. No gap, and not one piece to spare. All four buildings stand! You earn a card.",
+"mode": "xylo",
+"src": "xylophora_test"
+},
+{
+"t": "The crew stretches skin over the Home for a roof. In the night the skin sags, and the roof falls in. Skin is too soft for a roof. The colony needs something stiff and flat. And the rains are coming. Beside the camp, the cutters\u2019 offcuts lie in a heap.",
+"mode": "xylo",
+"src": "xylophora_test"
+},
+{
+"t": "The cutters cut 18 pieces. The wall goes up, all the way round. No gap, and not one piece to spare. All four buildings stand! You earn a card.",
+"mode": "xylo",
+"src": "xylophora_test"
+},
+{
+"t": "The cutters cut 20 pieces. The wall goes up, all the way round. No gap, and not one piece to spare. All four buildings stand! You earn a card.",
+"mode": "xylo",
+"src": "xylophora_test"
+},
+{
+"t": "1 more Boxos than Twinks. Your crew knows who they will meet most on Voltara: the Bloops. You earn a card. 2 of 3 Engine Core tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your flight plan: by the fuel moon, landing with 59 units. The gauge turns green. You earn a card. 1 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The hidden star is at (7, 6). You have found the Navigation System key part! You earn a card. 2 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The board takes exactly 672. Power flows to your ship. You earn a card. 1 of 3 Power tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "2 more Boxos than Zigs. Your crew knows who they will meet most on Voltara: the Bloops. You earn a card. 2 of 3 Engine Core tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "Your flight plan: by the fuel moon, landing with 20 units. The gauge turns green. You earn a card. 1 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The hidden star is at (6, 4). You have found the Navigation System key part! You earn a card. 2 of 3 Navigation tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
+},
+{
+"t": "The board takes exactly 894. Power flows to your ship. You earn a card. 1 of 3 Power tasks done.",
+"mode": "station",
+"src": "station_playthrough_test"
 }
 ]

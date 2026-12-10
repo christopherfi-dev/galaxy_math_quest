@@ -115,6 +115,10 @@ button:focus-visible, input:focus-visible, canvas:focus-visible, summary:focus-v
 .log .you { font-family: var(--display); font-weight: 700; color: #6db3ff; text-transform: uppercase; letter-spacing: .04em; font-size: .86rem; }
 .log .old { color: #a9b9d0; font-size: .92rem; }
 .log .new { font-size: 1.12rem; color: #fff; }
+/* [136] the "more" cue: when the newest line is taller than the words box, a sign at the box's bottom edge (a 44 px tap target) scrolls to the rest. It goes when the end is in view. */
+.logmore { position: sticky; bottom: -9px; align-self: flex-end; flex: none; min-height: 44px; min-width: 88px; margin-top: -44px; padding: 0 14px; border: 2px solid #0b1322; border-radius: 22px; background: #ffb23e; color: #0b1322; font: 700 1rem var(--display); letter-spacing: .03em; box-shadow: 0 -6px 14px 6px rgba(11,19,34,.92); cursor: pointer; z-index: 2; }
+.logmore[hidden] { display: none; }
+.console .log { overflow-y: auto; min-height: 0; }      /* [136] on a phone the box had no scroll, and the panel around it cut off a long line's end: no way to reach it. Now the box scrolls in every layout. */
 .toy { background: #0b1322; border-top: 2px solid #ffb23e; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; max-height: 44vh; max-height: 44dvh; overflow: auto; }
 .toy h3 { font-size: .95rem; color: #ffb23e; }
 .toy .eyebrow { font-size: .68rem; }
@@ -510,7 +514,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
       <div id="card" hidden role="dialog" aria-live="polite" aria-label="Read this, then tap OK"><div id="cardbox"><div id="cardtext"></div><div id="cardrow"><button class="btn" type="button" id="cardok" disabled><span id="cardfill"></span><b id="cardlab">Read…</b></button></div></div></div>
     </div>
     <section id="toy" class="toy" hidden></section>
-    <div class="log" role="log" aria-live="polite"><div id="log"></div></div>
+    <div class="log" role="log" aria-live="polite"><div id="log"></div><button type="button" id="logmore" class="logmore" hidden aria-label="More words. Tap to read the rest.">▼ more</button></div>
   </div>
 
   <div id="side">
@@ -1251,7 +1255,7 @@ READ.on = getKeep('gmq-cards') !== 'off';
 const REALON = { on: /[?&]real\b/.test(location.search) || getKeep('gmq-real') === 'on' },      /* the link ending ?real turns them on for every iPad that opens it */ isReal = t => !!t[3] && REALON.on;      /* the station's real-life tasks: off means they are played on screen */
 const HAZON = { on: getKeep('gmq-hazards') !== 'off' };
 const hashT = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
-function say(text, you, key) { if (you) lines.push({ you }); lines.push({ text }); lines = lines.slice(-4); text = String(text);      /* key: words that change only by a number count as read once */
+function say(text, you, key) { if (!SAYKEEP) SAYQ = []; if (you) lines.push({ you }); lines.push({ text }); lines = lines.slice(-4); text = String(text);      /* key: words that change only by a number count as read once */
   if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive') { const seen = S.read || (S.read = []), h = hashT(key || text); if (seen.indexOf(h) < 0) { seen.push(h); if (seen.length > 700) seen.splice(0, 200); readShow(text); } }
   drawLog(); if (!READ.open) flashLog(); drawWords(); }
 /* TAP THE WORDS.  [Source: Marc, 2026-11-17: typing is hard for children on iPads. "When they touch the action word... it'd be nice to have
@@ -1302,7 +1306,20 @@ const TIPS = ['Tip: tap the floor to walk there.', 'Tip: tap LOOK, then tap your
 /* [v99] with the word rows folded, a tip that names a word says where it is */
 function wordsHid() { return typeof WFOLD !== 'undefined' && !WFOLD.always && !WFOLD.shown; }
 function tipText(n) { return n === 1 && wordsHid() ? 'Tip: tap Actions. Then tap LOOK, then your ship. Or type: look ship.' : TIPS[n]; }
-function drawLog() { const last = lines[lines.length - 1], prev = lines[lines.length - 2], tip = S && S.mode === 'station' && !widget && S.tut < 3 ? `<span class="tip">${tipText(S.tut)}</span>` : ''; $('log').innerHTML = tip + (prev && prev.you ? `<span class="you">&gt; ${esc(prev.you)}</span>` : '') + (last && last.text ? (READ.open ? '' : `<span class="new">${esc(last.text)}</span>`) : last && last.you ? `<span class="you">&gt; ${esc(last.you)}</span>` : ''); const L = $('log').parentNode, nw = $('log').querySelector('.new'); if (L) { L.scrollTop = L.scrollHeight; if (nw) L.scrollTop = Math.max(0, L.scrollTop + nw.getBoundingClientRect().top - L.getBoundingClientRect().top - 6); } }      /* [124.8] the newest sentence from its first word (before, the strip showed its end: "month. Then make a picture graph...") */
+function drawLog() { const last = lines[lines.length - 1], prev = lines[lines.length - 2], tip = S && S.mode === 'station' && !widget && S.tut < 3 ? `<span class="tip">${tipText(S.tut)}</span>` : ''; $('log').innerHTML = tip + (prev && prev.you ? `<span class="you">&gt; ${esc(prev.you)}</span>` : '') + (last && last.text ? (READ.open ? '' : `<span class="new">${esc(last.text)}</span>` + (SAYQ.length ? '<button type="button" class="word saynext" id="saynext">Go on</button>' : '')) : last && last.you ? `<span class="you">&gt; ${esc(last.you)}</span>` : ''); const L = $('log').parentNode, nw = $('log').querySelector('.new'); if (L) { L.scrollTop = L.scrollHeight; if (nw) L.scrollTop = Math.max(0, L.scrollTop + nw.getBoundingClientRect().top - L.getBoundingClientRect().top - 6); } logMore(); }      /* [124.8] the newest sentence from its first word (before, the strip showed its end: "month. Then make a picture graph...") */
+/* [136] the "more" cue [the main thread, 10 December: "A child must never miss the end of a line without a sign"]: shown while the end of the newest line
+   is below the words box's edge; a tap scrolls on by almost a box; it goes as soon as the end is in view (by tap, by finger, or a new line). */
+/* [136] a long line in parts [the main thread, 10 December: "every part fits in 4 lines"; as Tamber's tmSayParts]: the first part shows, with "Go on"
+   under it in the words box; each tap shows the next. Any other line clears what is waiting. */
+let SAYQ = [], SAYKEEP = false;
+function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return; SAYKEEP = true; SAYQ = parts.slice(1); try { say(parts[0]); } finally { SAYKEEP = false; } }
+function sayNextPart() { if (!SAYQ.length) return; const t = SAYQ.shift(); SAYKEEP = true; try { say(t); } finally { SAYKEEP = false; } }
+document.addEventListener('click', e => { if (e.target && e.target.id === 'saynext') { e.stopPropagation(); beep(520, .04); sayNextPart(); } }, true);
+function logMore() { const b = $('logmore'), L = $('log'), P = L && L.parentNode; if (!b || !P) return; const nw = L.querySelector('.new');
+  if (!nw || P.clientHeight < 10 || getComputedStyle(P).display === 'none') { b.hidden = true; return; }
+  const end = L.lastElementChild || nw; b.hidden = !(end.getBoundingClientRect().bottom > P.getBoundingClientRect().bottom - 8); }
+(() => { const b = $('logmore'), P = b && b.parentNode; if (!b || !P) return; b.onclick = e => { e.stopPropagation(); P.scrollBy({ top: Math.max(30, P.clientHeight - 34), behavior: 'smooth' }); setTimeout(logMore, 450); };
+  P.addEventListener('scroll', () => logMore(), { passive: true }); addEventListener('resize', () => setTimeout(logMore, 60)); })();
 const MENU = { open: null, seen: {} }, FIT = { ctl: 0, key: '' };
 function menuCounts() { return { cards: S.cards.length + (S.q4 || 0), ship: S.parts.length * 100 + tasksDone() }; }
 function drawMenu() { const p = $('panels'); if (!p || !S) return; const mhere = S.mode === 'tally' || (S.mode === 'star' && !!S.sd) || (S.mode === 'chrono' && !!S.c) || (S.mode === 'xylo' && !!S.xy) || (S.mode === 'len' && !!S.ln), mb = $('m_mission'); if (MENU.open === 'mission' && !S.v && !mhere) MENU.open = null; if (MENU.open) p.dataset.open = MENU.open; else delete p.dataset.open; mb.hidden = !(S.v || mhere); { const lab = mhere || S.mode === 'planet' ? 'Mission' : 'Voltara mission'; if (mb.textContent !== lab) mb.textContent = lab; }      /* away from Voltara the button says whose mission it holds */
@@ -1399,7 +1416,8 @@ function syncParts() { S.parts = PARTS.filter(p => tasksOf(p).every(t => S.done[
 function taskDone(id, w) { S.done[id] = true; const t = TASKS.find(t => t[0] === id); if (!t) return ''; musMoment('solved', 450); S.slog = S.slog || {}; if (SLOG[id]) S.slog[id] = SLOG[id](w); const had = S.parts.includes(t[1]); syncParts(); const n = tasksOf(t[1]).filter(x => S.done[x[0]]).length;
   if (n === 3 && !had) pvSoon(t[1]);
   return n === 3 && !had ? ` That is all three ${t[1]} tasks. The ${t[1]} part is fitted to your ship! Now choose which ${t[1]}.` + (t[1] === 'Navigation' ? ' Your route to Voltara is loaded into the launch console in the Launch Bay.' : '') + ` The radio crackles. A little more of Voltara's message comes through: ${VMSG[Math.min(4, S.parts.length - 1)]}` + whole() : ` ${n} of 3 ${t[1]} tasks done.`; }
-function taskWon(id, skill, tries, miss, text) { const w0 = widget; closeToy(); const tail = taskDone(id, w0); S.log.push({ what: TASKS.find(t => t[0] === id)[2], skill, result: miss ? `${miss} to fix` : 'No mistakes ✓', tries, need: tries }); save(); drawStatus(); chime(); const got = stationCard(id); say(text + (got ? ' You earn a card.' : ' Its card is already in your card book.') + tail); }
+function taskWon(id, skill, tries, miss, text) { const w0 = widget; closeToy(); const tail = taskDone(id, w0); S.log.push({ what: TASKS.find(t => t[0] === id)[2], skill, result: miss ? `${miss} to fix` : 'No mistakes ✓', tries, need: tries }); save(); drawStatus(); chime(); const got = stationCard(id), all = text + (got ? ' You earn a card.' : ' Its card is already in your card book.') + tail, cut = [' Your route to Voltara', ' The radio crackles.'].map(k => all.indexOf(k)).filter(i => i > 0).sort((a, b) => a - b)[0];
+  if (cut > 0) sayParts([all.slice(0, cut), all.slice(cut)]); else say(all); }      /* [136] a part fitted: the win, then the route and the radio, in two parts (each fits the words box) */
 const missing = () => PARTS.filter(p => !S.parts.includes(p));
 /* the next thing worth trying. A stuck child can always ask. */
 function hint() {
@@ -8758,7 +8776,7 @@ function xAsk(o) { widget = { kind: 'xask' };
   const a = $('ans'), m = $('msg'); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 3); }; a.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; a.focus({ preventScroll: true });
   $('leave').onclick = () => { closeToy(); say(o.bye || 'You step back.'); };
   $('try').onclick = () => { if (a.value === '') { m.className = 'msg bad'; m.textContent = 'Type a number first.'; return; } const r = o.on(+a.value); if (r) { m.className = 'msg bad'; m.textContent = r; a.value = ''; beep(140, .2, 'square'); } }; }
-function xWin(what, skill, k, text) { const c = XY(), t = c.tries[k] || 1, nd = c.nud[k] || 0; c.done[k] = true; S.log.push({ what: 'Xylophora: ' + what, skill, result: `solved on try ${t}, with ${nd} nudge${nd === 1 ? '' : 's'}`, tries: t, need: 1 }); closeToy(); save(); drawStatus(); chime(); card(); say(text); }
+function xWin(what, skill, k, text) { const c = XY(), t = c.tries[k] || 1, nd = c.nud[k] || 0; c.done[k] = true; S.log.push({ what: 'Xylophora: ' + what, skill, result: `solved on try ${t}, with ${nd} nudge${nd === 1 ? '' : 's'}`, tries: t, need: 1 }); closeToy(); save(); drawStatus(); chime(); card(); if (Array.isArray(text)) sayParts(text); else say(text); }
 
 /* QUEST 1, the skin [his Task 2]. How many squares? Two rectangles, joined. Nothing says so. */
 function xPost() { const c = XY(), v = xNums(c.seed); if (c.done.skin && !c.done.split) return xSplit(); if (c.done.skin) return `The survey post reads ${v.S}. The cutters are at work.`;
@@ -8833,7 +8851,7 @@ function xWalls(b) { const c = XY(), f = c.fl[b], nm = XB[b]; if (!f) return say
       delete c.gap[b]; c.wl[b] = true; if (n > P) { c.wtry[b] = (c.wtry[b] || 0) + 1; c.waste = (c.waste || 0) + (n - P); c.spare[b] = (c.spare[b] || 0) + (n - P); }
       const all = XBK.every(o => c.fl[o] && c.wl[o]); save(); closeToy();
       const said = n > P ? `The cutters cut ${n} pieces. The wall goes up, all the way round. But some pieces lie spare beside it, cut too short to use. That skin is wasted.` : `The cutters cut ${n} pieces. The wall goes up, all the way round. No gap, and not one piece to spare.`;
-      if (all && !c.done.floors) return void xWin('four buildings', 'Area and perimeter of rectangles (AERO 3.MD.7, 3.MD.8)', 'floors', `${said} All four buildings stand! You earn a card. The crew stretches skin over the Home for a roof. In the night the skin sags, and the roof falls in. Skin is too soft for a roof. The colony needs something stiff and flat. And the rains are coming. Beside the camp, the cutters’ offcuts lie in a heap.`);
+      if (all && !c.done.floors) return void xWin('four buildings', 'Area and perimeter of rectangles (AERO 3.MD.7, 3.MD.8)', 'floors', [`${said} All four buildings stand! You earn a card.`, `The crew stretches skin over the Home for a roof. In the night the skin sags, and the roof falls in. Skin is too soft for a roof. The colony needs something stiff and flat. And the rains are coming. Beside the camp, the cutters’ offcuts lie in a heap.`]);      /* [136] in two parts: the floors, then the roof (each fits the words box) */
       beep(520, .1); drawWords(); say(said, null, 'xwall'); } }); return ''; }
 function xWallOffer(b) { const c = XY(), nm = XB[b]; widget = { kind: 'xoffer' };
   toy(`<p class="eyebrow">Planet Xylophora · the building ground</p><h3>The ${nm} wall</h3><p class="story">The Site Chief kneels and scratches a little floor in the sand. "Walls are tricky. Want to try a smaller one first?"</p><div class="field"><button class="btn" type="button" id="small">A smaller one first</button><button class="btn quiet" type="button" id="same">The ${nm} wall</button></div>`);
