@@ -59,6 +59,13 @@
     - `checks/geometrica_numbers_check.py` passes on 10,000 seeds.
     - Open: the end reward; the next Geometrica worlds; go-ahead for a slice-1 prompt book (pictures).
     - On "go": review it (read START_HERE and SLICE_1 against CLAUDE.md), then decide who builds it (the Tamber builder after 135.3, or a new builder).
+- **Tamber 135.3 came during the pause** (4c5be37 on `claude/tamber-build-2026-12-09`; to merge on go):
+  - The upgrade locker gives "The Lantern Keepers", a keepsake card (TM-KEEPERS, not in the battle list), once, after the hatch.
+  - Changed shared code: the card module's plainSVG and infoOf, for keepsakes only.
+  - A fresh play at three sizes fixed: the Tamber typing hint, the Go words, and a repeated line.
+  - Found, not fixed: Tamber's puzzles write nothing to S.log, so the teacher's record misses them (to decide); the cadet is small on a phone outdoors; classmates are not seen on Tamber.
+  - tamber_test 199 and the cards tests pass.
+  - The Tamber builder is ready for the Numerix brief on go.
 - **On "go":**
   1. Fetch each builder's branch and read its stop note; resend the jobs in §3.00, which still stand.
   2. Run `checks/conductor_full_run.sh` on the head, then publish the preview.
