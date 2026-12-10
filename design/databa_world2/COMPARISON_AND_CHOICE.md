@@ -45,3 +45,9 @@
 ## What is kept for later
 
 Oskaloo's Pour, the dew-combs and the drip-gourd are good ideas. They are kept in `drafts/B_place_first.md` for a later world, without the stilt village.
+
+## A finding on the process, for Marc
+
+- **The new seed and the early avoid list worked for drift:** neither draft used anything on the avoid list.
+- **But the seed fixed the plot.** Without seeing each other, both writers built the same story: a herd moved to one of two pastures before a long bad season, an old one against a younger one, a council that says "watch first", striped poles and two colours of pebbles. The seed said "a decision coming that they cannot make by guessing", and both writers read that as "choose between two places".
+- **Next time, drop "a decision" from the seed** and let it fix less: for example, "the people must notice how things differ". Details: `DRIFT_CHECK.md`.
