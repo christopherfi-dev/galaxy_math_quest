@@ -1,0 +1,24 @@
+{
+ "status": "Proposed design (the Geometrica writer, 10 December 2026); stable codes, not repository schema",
+ "screens": {
+  "OR01": "Ironslate Landing", "OR02": "Marsh path", "OR03": "Hollowreach", "OR04": "The Keeper's Lodge",
+  "OR05": "Dark-step lane", "OR06": "Rope bridges", "OR07": "Reed Causeway", "OR08": "Leaning Stones",
+  "OR09": "Glimmer Garden: the Moonwell", "OR10": "Helpers' slope", "OR11": "Reed Beds", "OR12": "Dask porch"
+ },
+ "exits": {
+  "OR01": {"back": "OR02"},
+  "OR02": {"bottom": "OR01", "back": "OR03", "left": "OR11"},
+  "OR03": {"bottom": "OR02", "left": "OR04", "right": "OR05", "back": "OR07", "up": "OR06"},
+  "OR04": {"right": "OR03"},
+  "OR05": {"left": "OR03", "right": "OR08", "up": "OR12"},
+  "OR06": {"down": "OR03"},
+  "OR07": {"bottom": "OR03", "back": "OR09"},
+  "OR08": {"left": "OR05", "back": "OR10"},
+  "OR09": {"bottom": "OR07", "right": "OR10"},
+  "OR10": {"left": "OR09", "bottom": "OR08"},
+  "OR11": {"right": "OR02"},
+  "OR12": {"down": "OR05"}
+ },
+ "start": "OR01",
+ "slice_1": ["OR01", "OR02", "OR03", "OR04", "OR07", "OR09"]
+}
