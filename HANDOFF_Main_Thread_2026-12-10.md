@@ -127,10 +127,15 @@ The three builders below send their reports to the old main thread (`session_017
 
 ## 4. Questions waiting on Marc (bring at most two or three at a time, each with a pick)
 
-**Next, as each version is reviewed:**
-1. Chronosians' heights (129): a quick grown-up is about two-thirds of a slow one. Pick: yes.
+**Asked on 10 December, waiting for Marc's answer (each with the main thread's pick):**
+1. Chronosians' heights (129): a quick grown-up is about two-thirds of a slow one. Pick: keep.
 2. Tamber's shutter (127): ask "How many beats will this way take?" before it runs. Pick: yes.
-3. Server 0.4.5 in the next server update: the Desk's log-in fix. Pick: yes.
+3. 128's four [Proposal]s (the offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss). Pick: all as built.
+4. The baby (P5b): A, keep it; B, one more run (job 4). Pick: A.
+
+When he answers, record it at the end of `INFO_FROM_MARC.md` and pass it to the builder: Tamber's shutter to the Tamber builder (a new small version); 128's to the Stardust builder only if he changes one; the heights to the painted Chronosia builder only if he changes them.
+
+**Next to bring:** server 0.4.5 in the next server update (the Desk's log-in fix). Pick: yes.
 
 **Then:**
 - **The 17 finished examples elsewhere** (KIS Station, Voltara, Chronosia, Xylophora, Brindaro, the planet judging) become done-together help after a miss, like Tally. Pick: yes, next. The list: `proposals/GMQ_Stardust_Build_122_v1_2026-12-02.md` §4.
