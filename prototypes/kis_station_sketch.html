@@ -7584,7 +7584,7 @@ function cWatcher() { const c = C(), D = c.done; if (D.quakes) return 'The Watch
     : 'The Watcher says: "Six Time Quakes so far. Each one is worse. We fear the seventh will break Chronosia apart. The Time Stabilizer can hold it. But it must switch on at the very minute the quake begins, and off at the very minute it ends. Too early or too late, and it burns out. When will the seventh quake begin? When will it end? My log is all I have. If you are stuck, ask me for a hint."'; }
 const cDo = q => () => { if (C().done[q]) return null; cqStart(q); return ''; };
 const CSC = {
-  tower: { name: 'The Clock Tower', see: () => `A tall tower of old stone. ${cDayTurns() ? 'Its great clock runs.' : C().done.clocks ? 'Its great clock is ready, but held still.' : 'Its great clock has stopped.'} Eight small clocks hang on a board. A keeper sits by the door.`, things: [
+  tower: { name: 'The Clock Tower', see: () => `A tall tower of old stone. ${cDayTurns() ? 'Its great clock runs.' : C().done.clocks ? 'Its great clock is ready, but held still.' : 'Its great clock has stopped.'} Eight small clocks hang on a board. The Keeper stands nearby.`, things: [
     { id: 'keeper', x: .24, my: 0.24, label: 'Tower Keeper', words: ['keeper', 'person', 'alien'], look: () => 'The Tower Keeper. Old and slow, very tall and broad, with kind, sleepy eyes. A bottle-green coat with brass buttons, a little brass cap, and moss and tiny flowers on the shoulders. A ring of tower keys hangs at the side.' + (C().done.clocks && !C().done.quakes ? ' One hand holds a rope. It runs up to the great clock.' : ''), talk: () => cKeeper() },
     { id: 'board', x: .5, my: 0.44, label: 'board of clocks', words: ['board', 'clocks', 'clock', 'gears', 'gear'], q: 'clocks', look: () => C().done.clocks ? 'Eight clocks, all right. Eight gears turn behind them.' : 'A board of eight small clocks. Some show times that cannot be, like 3:67.', use: () => { if (C().done.clocks) return 'All eight clocks are right.'; startClocks(); return ''; } },
     { id: 'door', x: .8, my: 0.27, label: 'tower door', words: ['door', 'tower', 'great'], look: () => C().done.clocks ? `The door is open. High above, the great clock ${C().done.quakes ? 'ticks' : 'waits'}.` : 'A heavy door. It is held shut by eight still gears.', use: () => C().done.clocks ? 'You climb the stairs. From the top you can see all of Chronosia: the river, the hall, and a small glade hidden in the trees to the north-east. Beyond the hills lie seven more valleys, each under its own stripe of sky.' + (cCrack() ? ' The crack in the sky is widest over the time portal.' : '') : 'It will not move. Eight gears hold it shut. They turn only when the clocks are right.' }] },
@@ -11890,7 +11890,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'sqDown', box: [700,955,1300,1000], stand: [1000,975], face: 'front', exit: { to: 'riverwalk', dx: 0, dy: 1, enter: [1020,570], walkIn: [1020,660] } },   // [8 December] the board: south to the River Walk
         { id: 'towerDoor', box: [925,450,1080,690], stand: [1005,720], face: 'back', exit: { to: 'tower', dx: 0, dy: -1, enter: [1000,975], walkIn: [1000,860] } },
         { id: 'greatClock', box: [880,90,1120,330], stand: [1005,720], face: 'back' },
-        { id: 'benchL', box: [370,630,570,800], stand: [600,830], face: 'left' },
+        { id: 'benchL', box: [370,630,570,800], stand: [600,960], face: 'left' },   // [129.2] in front of the runners, never behind one
         { id: 'benchR', box: [1475,630,1680,800], stand: [1440,830], face: 'right' }
       ],
       fronts: [{ base: 770, poly: [[368,632],[578,632],[578,800],[368,800]] }, { base: 770, poly: [[1470,632],[1685,632],[1685,800],[1470,800]] }],   // the two benches
@@ -12192,7 +12192,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       ],
       draws: [{ kind: 'eightClocks', clocks: [[850,215,37],[950,215,37],[1050,215,37],[1150,215,37],[850,315,37],[950,315,37],[1050,315,37],[1150,315,37]] }],
       props: [{ id: 'keeper', who: 'keeper', x: 1250, y: 820, stand: [1000, 880], face: 'right' },   // [129] the Tower Keeper, forward: the head stays below the eight clocks' board, clear of the stair door and the way out
-              { id: 'pendulum', img: 'kx7_pendulum', box: [1236,138,1296,322], stand: [1260, 520], face: 'back', still: true }]   // KX7: it hangs still while the great clock is stopped (rule R14; status note 4D)
+              { id: 'pendulum', img: 'kx7_pendulum', box: [1236,138,1296,322], stand: [1540, 640], face: 'back', still: true }]   // KX7: it hangs still while the great clock is stopped (rule R14; status note 4D)
     },
     quake: {  // KP2 The Quake Station, inside (Marc's redo: its dials are blank): the log book on the desk, the needle and its blank roll, the Time Stabilizer
       world: 'chrono', board: 'KP2', name: 'The Quake Station', dark: 'kp2', lit: null, big: 2360, inside: true, arrive: 'The Quake Station. A needle scratches softly on paper.',
@@ -12209,7 +12209,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'qsRoll', box: [920,470,1080,598], stand: [1000,640], face: 'back' },
         { id: 'qsSwitch', box: [1505,540,1605,690], stand: [1420,820], face: 'right' },
         { id: 'qsStab', box: [1500,318,1885,937], stand: [1420,840], face: 'right' },
-        { id: 'qsWindow', box: [190,240,400,610], stand: [570,830], face: 'left' },
+        { id: 'qsWindow', box: [190,240,400,610], stand: [640,830], face: 'left' },   // [129.2] clear of the desk's front
         { id: 'qsOut', box: [500,940,1500,1000], stand: [1000,975], face: 'front', exit: { to: 'quakehill', dx: 0, dy: 1, enter: [995,650], walkIn: [995,740] } }
       ],
       draws: [{ kind: 'wild', box: [950,480,1050,580] }, { kind: 'dials', dials: [[1650,640,34],[1660,745,34]] }],   // six wild lines on the roll (the six quakes); the Stabilizer's ON and OFF dials
@@ -12225,18 +12225,18 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       start: { x: 1000, y: 880, face: 'back' },
       spots: [
         { id: 'coTable', box: [770,345,1230,700], stand: [1000,770], face: 'back' },
-        { id: 'coBook', box: [170,410,412,807], stand: [470,800], face: 'left' },
-        { id: 'coTimetable', box: [790,140,1210,330], stand: [1000,420], face: 'back' },
+        { id: 'coBook', box: [170,410,412,807], stand: [600,830], face: 'left' },   // [129.2] clear of Tim
+        { id: 'coTimetable', box: [790,140,1210,330], stand: [700,470], face: 'back' },   // [129.2] beside the table, not behind it
         { id: 'coWall', box: [1530,160,1860,670], stand: [1500,700], face: 'right' },
         { id: 'coWindow', box: [120,170,310,450], stand: [450,600], face: 'left' },
         { id: 'coPillars', box: [60,0,250,950], stand: [400,900], face: 'left' },
         { id: 'coOut', box: [400,940,1600,1000], stand: [1000,975], face: 'front', exit: { to: 'hall', dx: 0, dy: 1, enter: [1000,700], walkIn: [1000,800] } }
       ],
       draws: [{ kind: 'papers', z: 692, rects: [[905,465,975,505],[1000,470,1075,512],[960,520,1040,560]] }, { kind: 'lines', box: [830,175,1170,300], n: 6, color: '#3c3328', table: true }, { kind: 'history', quad: [[1555,215],[1830,345],[1830,625],[1555,505]] }],   // the timetable; Sara's history wall: two marks only (story 2d)
-      props: [{ id: 'sara', who: 'sara', x: 500, y: 560, stand: [640, 640], face: 'left' },
-              { id: 'tim', who: 'tim', x: 650, y: 750, stand: [780, 800], face: 'left' },
+      props: [{ id: 'sara', who: 'sara', x: 500, y: 560, stand: [610, 680], face: 'left' },   // [129.2] beside Sara: clear of Tim and of the book stand's front
+              { id: 'tim', who: 'tim', x: 420, y: 880, stand: [610, 910], face: 'left' },
               { id: 'alex', who: 'alex', x: 1360, y: 750, stand: [1240, 800], face: 'right' },
-              { id: 'zara', who: 'zara', x: 1440, y: 560, stand: [1340, 640], face: 'right' }]   // KQ2: the Council of Timekeepers around the round table
+              { id: 'zara', who: 'zara', x: 1440, y: 560, stand: [1570, 650], face: 'left' }]   // [129.2] beside Zara, not behind Alex   // KQ2: the Council of Timekeepers around the round table
     },
     grove: {  // KP4 Tortoise Grove: the hidden glade, the very old tree, the still dark pond; the way out is a gap at the front left
       world: 'chrono', board: 'KP4', name: 'Tortoise Grove', dark: 'kp4', lit: null, big: 2360, inside: true, arrive: 'A quiet glade, hidden by the trees.',
