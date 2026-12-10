@@ -44,6 +44,16 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.0000 GO again, 10–11 December (Marc: "Go. Begin all.")
+- **Merged:** 135.3 (9722126) and Geometrica's design (62f1202). A full run on 9722126 is going (`scratchpad/full2`, task b3nwxguyk). Then the preview.
+- **Jobs:**
+  - Help builder: finish 0.4.5.
+  - Story builder: Voltara facts page, then 134.2 (maths words B), then jobs as story; also the story editor.
+  - Chronosia builder: 129.4 (the candle and snail), then its facts page.
+  - Stardust builder: finish 133.
+  - **Tamber builder:** 135.4 (Tamber in S.log), then **Orrindell slice 1** (placeholder backdrops; SVG task close-ups).
+  - **Geometrica writer** (`session_0175gYCUamSeBadW9RcrESVG`): Orrindell's slice-1 prompt book, then Numerix's planet.
+
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
 - **Geometrica checkpoint 1 came during the pause** (dff40c0 on `claude/tamber-2026-12-08`, `design/geometrica/`):
