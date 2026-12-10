@@ -97,7 +97,8 @@ Every new line is **DRAFT**, for the main thread to check.
   - Also: "Show me" before a second miss; half-way, then the game closed and opened: the example opens where the child left it; the species job keeps its aliens; a right first try sees no help; the numbers check on 20,000 cadets each.
   - **PASS.**
 - **`station_online_test.js`** updated: the power table now opens first; the gem trader comes on "Show me"; her "Back to the power table" goes back to the job.
-- The other runs and their results are in `checks/RUN_ALL.md`, version 131.
+- **`story_sample_test.js`:** its old-save check took only labels 125 to 129. Now "125 or later". PASS.
+- Also PASS: `tally_help_test.js`, `tally_end_test.js`, `coordinate_route_check.js`, `emergency_power_check.js`, `fuel_route_check.js`, `station_playthrough_test.js`, `one_screen_test.js`, `station_dock_test.js`, `still_picture_test.js`, `judge_planet_check.js`, `weapons_code_check.js`, `number_pad_test.js`. The list is also in `checks/RUN_ALL.md`, version 131.
 
 ## 9. Pictures
 
