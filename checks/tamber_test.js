@@ -49,6 +49,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.shot('A_land_' + name); want(`A ${name}: no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
 
   const { ctx, p, errs } = await open(1180, 745); await go(p); const t = T(p); await t.read();
+  await p.evaluate(() => { window.__said = []; const o = window.say; window.say = function (txt) { try { window.__said.push(String(txt)); } catch (e) {} return o.apply(this, arguments); }; });      /* [135.1] every line the play shows, measured at the end */
   // ---------------- every way out on the surface, walked (the cave's are walked as the story opens them)
   { const ways = await p.evaluate(() => { const o = []; ['ts01', 'ts02', 'ts03', 'ts04', 'ts05', 'ts06', 'ts07', 'ts08', 'ts09', 'ts10', 'ts11', 'ts12'].forEach(r => TAM.api.ROOMS[r].spots.filter(s => s.exit).forEach(s => o.push({ room: r, id: s.id, to: s.exit.to, box: s.box }))); return o; });
     for (const e of ways) { if (e.to.startsWith('tc')) continue; await t.place(e.room); await t.idle(); await t.spot(e.id); await t.idle(); await sleep(300); const s = await t.st(); want(`walk ${e.room}.${e.id} leads to ${e.to}`, s.room === e.to, s); } }
@@ -58,7 +59,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('B still on the surface before the choice', (await t.st()).room === 'ts10');
   await t.press('Go down the ramp'); await t.idle(); await sleep(800);
   want('B down the ramp: the Entrance ramp, the slab shut', (await t.st()).room === 'tc01' && await p.evaluate(() => TM().f.slabShut), await t.st());
-  want('B the story says the slab rolls shut, and the tunk', /Thoom/.test(await t.all()) && /tunk/.test(await t.all()));
+  want('B the slab\'s story comes in two parts, with Go on between', /Thoom/.test(await t.last()) && (await t.btns()).indexOf('Go on') >= 0, await t.last()); await t.press('Go on'); await sleep(150);
+  want('B the story says the slab rolls shut, and the tunk', /Thoom/.test(await t.all()) && /tunk/.test(await t.all()) && /sealed the warmth in/.test(await t.last()));
   await t.shot('B_slab_shut');
   want('B fly does not work underground', await p.evaluate(() => { act('fly'); return S.mode === 'tamber' && /under the ground/.test(lines.slice(-1)[0].text); }));
   // ---------------- C: the near hall
@@ -223,10 +225,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.press('Hum'); await sleep(300); want('L a hum: the lantern full', await p.evaluate(() => TM().f.lanternFull)); await t.shot('L_cradle_full');
     await t.press('Take the lantern out'); await sleep(200); want('L the glowing lantern carried', await p.evaluate(() => tmHas('lantern_full') && !tmHas('spare_lantern')));
     await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to Ilvo'); await sleep(200); await t.press('Try something from your Bag'); await sleep(200); await t.press('Glowing lantern'); await sleep(400);
-    const memory = await t.last(); want('L Ilvo: a little of noon, then its memory of the Oshari going into the hill; nothing after that dusk', /a little of noon/.test(memory) && /Oshari/.test(memory) && /share their light through the Long Night/.test(memory) && /That is all I know/.test(memory), memory);
+    let memory = await t.last(); for (let i = 0; i < 3 && (await t.btns()).indexOf('Ilvo goes on') >= 0; i++) { await t.press('Ilvo goes on'); await sleep(150); memory += ' ' + await t.last(); } want('L Ilvo: a little of noon, then its memory of the Oshari going into the hill; nothing after that dusk', /a little of noon/.test(memory) && /Oshari/.test(memory) && /share their light through the Long Night/.test(memory) && /That is all I know/.test(memory), memory);
     want('L Ilvo never goes to noon, never knows the Oshari\'s fate', !/(took|takes|go|went) to noon|they died|never came|came back|were lost/i.test(memory), memory);
     want('L Ilvo holds the lantern now (its picture changes)', await p.evaluate(() => getComputedStyle(TAM.api.roomEls.ts07.querySelector('[data-prop="ilvoLantern"]')).display !== 'none' && getComputedStyle(TAM.api.roomEls.ts07.querySelector('[data-prop="ilvo"]')).display === 'none')); await t.shot('L_ilvo');
-    await t.spot('ilvoLantern'); await t.idle(); want('L talking again: the memory again', /One dusk, long ago/.test(await t.last()));
+    await t.spot('ilvoLantern'); await t.idle(); await t.press('Listen to Ilvo'); await sleep(150); want('L talking again: the memory again', /One dusk, long ago/.test(await t.last()));
     // Fessk
     await t.place('ts05'); await t.spot('fessk'); await t.idle(); await t.press('Talk to the grains'); await sleep(200);
     want('L Fessk: "we", and its want', /We want a hole the wind forgets/.test(await t.last()));
@@ -239,7 +241,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('L the grains still carried after every wrong place', await p.evaluate(() => tmHas('grains') && !TM().f.fesskMoved));
     await t.spot('alcove'); await t.idle(); await t.press('Set the grains down here'); await sleep(400);
     want('L the alcove: here; the rest come; the dome sings', /The wind forgets here/.test(await t.last()) && await p.evaluate(() => TM().f.fesskMoved && !tmHas('grains')), await t.last());
-    want('L Fessk settled in the alcove', await p.evaluate(() => getComputedStyle(TAM.api.roomEls.ts08.querySelector('[data-prop="fesskSettled"]')).display !== 'none')); await t.shot('L_fessk_settled');
+    want('L Fessk settled in the alcove, and the cadet beside it, not in front', await p.evaluate(() => { const d = TAM.api.roomEls.ts08.querySelector('[data-prop="fesskSettled"]'); return getComputedStyle(d).display !== 'none' && TM().x < 1600; }), await p.evaluate(() => TM().x)); await t.shot('L_fessk_settled');
     await t.place('ts05'); await sleep(300); want('L the Humming Houses: the dome clear (TS05b), Fessk gone from it', await p.evaluate(() => TAM.api.roomEls.ts05.querySelector('.bg').getAttribute('src').indexOf('tm_ts05b') >= 0 && getComputedStyle(TAM.api.roomEls.ts05.querySelector('[data-prop="fessk"]')).display === 'none'));
     await p.evaluate(() => act('look at silent dome')); want('L the silent dome\'s line follows', /sings again/.test(await t.last()), await t.last());
     // brushing first: recoverable
@@ -247,18 +249,32 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('L brushing first scatters them to a pile; the quest goes on', await p.evaluate(() => TM().f.fesskBrushed && getComputedStyle(TAM.api.roomEls.ts05.querySelector('[data-prop="fesskScatter"]')).display !== 'none') && /Cold ground/.test(await t.last()));
     await t.spot('fesskScatter'); await t.idle(); await t.press('Talk to the grains'); await sleep(200); want('L the scattered pile still asks, and gives a few', (await t.btns()).indexOf('Hold out your hand') >= 0, await t.btns());
     await p.evaluate(() => closeToy());
-    // the map panes
+    // the map panes [135.1: 8 by 4 square cells, two 4 by 4 square panes, one 8 by 2 long pane (Proposal)]
     await t.place('tc08'); await t.spot('map_frame'); await t.idle(); want('L the map frame fills the picture (TU6)', await p.evaluate(() => TAM.job && TAM.job.kind === 'panes'));
+    await t.k('t0'); want('L a picked pane shows at its true size, away from the frame\'s squares', await p.evaluate(() => { const g = document.getElementById('tmghost'), r = g && g.querySelector('rect'); return !!r && +r.getAttribute('width') === 4 * TMPN.cw && TAM.job.gx !== TMPN.x0 + 2 * TMPN.cw; }));
+    await t.shot('L_panes_ghost'); await t.press('Turn the pane'); want('L turning a square: it looks just the same', /looks just the same/.test(await t.last()), await t.last()); await t.k('t0');
     await t.k('t2'); await t.k('c0_0'); await t.k('t0'); await t.k('c0_2');
-    want('L the 6 by 2 pane, then a 3 by 4: it will not fit anywhere (a miss), and no line names how much glass', /will not fit anywhere/.test(await t.last()) && !/as much|12|square/.test(await t.last()) && await p.evaluate(() => TM().pn.miss === 1), await t.last()); await t.shot('L_panes_miss');
+    want('L the 8 by 2 pane, then a square: a miss; the line is true: as much glass as the space left, one long thin strip', /as much glass as the space that is left, but it will not fit\. The space left is one long, thin strip\./.test(await t.last()) && await p.evaluate(() => TM().pn.miss === 1), await t.last()); await t.shot('L_panes_miss');
     want('L Show me offered after the miss', (await t.btns()).indexOf('Show me') >= 0);
     await t.k('c1_2'); await sleep(2100); want('L a second miss: the small frame done together', await p.evaluate(() => TAM.job.kind === 'panesHelp'));
-    await t.k('sq'); await sleep(100); await t.press('Now the long one'); await sleep(100); await t.k('sq2'); want('L the child finds the shape matters', /The shape matters/.test(await t.last()), await t.last());
+    await t.k('sq'); await sleep(100); await t.press('Now the long one'); await sleep(100); await t.k('sq2'); want('L the square will not go: the shape matters', /The shape matters/.test(await t.last()), await t.last());
+    await t.k('long2'); want('L the child finishes it: a second long pane fills the strip', /The little frame is full/.test(await t.last()), await t.last()); await t.shot('L_panes_help');
     await t.press('Back to the keeper\'s map'); await sleep(200); want('L back to the map, the panes lifted out', await p.evaluate(() => TAM.job.kind === 'panes' && TM().pn.placed.length === 0 && TM().pn.miss === 0));
-    await t.k('t0'); await t.k('c0_0'); await t.k('t1'); await t.k('c3_0');
-    want('L the two 3 by 4 panes fill it: the map lights, and shows the mark under the bench', await p.evaluate(() => TM().pn.lit) && /under its bench/.test(await t.last()), await t.last()); await t.shot('L_panes_lit');
+    const space = await p.evaluate(() => { const out = []; for (let a = 0; a < 3; a++) for (const ta of [0, 1]) { const d = TMPN.panes[a], o = ta ? [d[1], d[0]] : d; for (let x = 0; x < TMPN.W; x++) for (let y = 0; y < TMPN.H; y++) { if (!tmPaneFits([], o[0], o[1], x, y)) continue; const pl = [{ id: a, x, y, w: o[0], h: o[1] }];
+        for (let b = 0; b < 3; b++) { if (b === a) continue; const e = TMPN.panes[b]; if (tmPaneAnywhere(pl, e[0], e[1])) continue; const left = TMPN.W * TMPN.H - o[0] * o[1]; out.push([a, x, y, ta, b, left === e[0] * e[1], tmPaneSpace(pl), o[0], o[1]]); } } } return out; });
+    want(`L every miss the rules allow (${space.length}): the pane tried has as much glass as the space left`, space.length > 0 && space.every(q => q[5]), space.filter(q => !q[5]));
+    want('L every miss: the words say the true shape of the space left', space.every(q => { const w = q[7], h = q[8]; const exp = w === 8 ? (q[2] === 0 || q[2] + h === 4 ? /one long, thin strip/ : /one above and one below/) : (q[1] === 0 || q[1] + w === 8 ? /square/ : /one on each side/); return exp.test(q[6]); }), space.map(q => q.join(' ')).slice(0, 6));
+    await t.k('t0'); await t.k('c0_0'); await t.k('t1'); await t.k('c4_0');
+    want('L the two square panes fill it: the map lights, and shows the mark under the bench', await p.evaluate(() => TM().pn.lit) && /under its bench/.test(await t.last()), await t.last()); await t.shot('L_panes_lit');
     await t.press('Back'); await sleep(200); }
+  // ---------------- M [135.1]: every line the play showed fits the words box under the picture, at both iPad sizes
+  { const said = [...new Set(await p.evaluate(() => window.__said))].filter(x => x && x.length > 20);
+    for (const [nm, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180]]) { const c = await b.newContext({ viewport: { width: w, height: h } }), q = await c.newPage(); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(800);
+      await q.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1400);
+      const tall = await q.evaluate(list => { try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); const out = []; list.forEach(x => { say(x); const L = $('log'), nw = L.querySelector('.new'); if (nw && nw.offsetHeight > L.parentNode.clientHeight + 1) out.push([Math.round(nw.offsetHeight), L.parentNode.clientHeight, x.slice(0, 70)]); }); return out; }, said);
+      want(`M ${nm}: all ${said.length} lines fit the words box`, !tall.length, tall.slice(0, 8)); await c.close(); } }
   // ---------------- J: the box "Your game is open on another iPad"
+
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
   want('J under the box, a tap does nothing', !(await t.btns()).length); await p.evaluate(() => { NET.moved = false; });
   want('no page errors in the play-through', !errs.length, errs.join(' | '));
