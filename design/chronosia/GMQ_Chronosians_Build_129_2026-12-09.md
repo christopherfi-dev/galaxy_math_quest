@@ -106,7 +106,7 @@
 - the sync and number checks: both syncs, `chronosia_visible_check` and `parse_check`. `setMates` is still 2.
 
 **The two that did not pass**
-- `chronosia_painted_test`: 3 checks failed, all from the runners changing sides and running home. The checks are updated, and the test was run again alone (results in the send-back).
+- `chronosia_painted_test`: 3 checks failed, all from the runners changing sides and running home. The checks are updated. Run again alone, the reopen step timed out; that was the test's own wait (it returned the game's rooms object, not a plain yes). It is fixed, and now **251 of 251 checks pass**.
 - `rooms_dress_test`: "the pieces add little to a frame" failed under the four lanes' load. Alone, it passes (16.7 ms a frame, pieces on or off).
 
 **Found by looking at the pictures, and fixed:** moving the Keeper clear of the stair door had put the Keeper in front of the eight clocks' board, hiding part of one clock. The Keeper now stands forward, with the head below the board. `rooms_dress_test` and `chronosia_walk_test` pass after the move.
