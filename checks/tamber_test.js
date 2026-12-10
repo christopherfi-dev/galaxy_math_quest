@@ -121,7 +121,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('F130 after one miss, Show me is offered at the ask', await p.evaluate(() => !!$('tmsh')));
   await t.press('Leave it'); await sleep(200); await t.spot('shutter_lever'); await t.idle();
   want('F130 left and came back: the same way, the same ask', await p.evaluate(() => TAM.job && TAM.job.ask === 'high' && !!$('tmsb')));
-  { const p3 = await ctx.newPage(); await p3.goto(FILE); await sleep(2000); await p3.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} tmShutterOpen(); }); await sleep(400);
+  { const p3 = await ctx.newPage(); await p3.addInitScript(() => { try { const v = localStorage.getItem('gmq-station-sketch-v6'), j = v ? JSON.parse(v) : {}; window.__boot = { len: v ? v.length : 0, t: j.t, mode: j.mode, room: j.room, seen: !!j.seen, tam: !!j.tam, at: Date.now() }; } catch (e) { window.__boot = String(e); } });      /* [135.5] what the store held at document start */ await p3.goto(FILE); for (let i = 0; i < 200; i++) { await sleep(100); if (await p3.evaluate(() => typeof S !== 'undefined' && S && S.mode === 'tamber' && typeof TAM !== 'undefined' && !!TAM.api).catch(() => false)) break; }      /* [135.5] wait for the restore */
+    if (!(await p3.evaluate(() => S.mode === 'tamber').catch(() => false))) console.log('   F130 reopen: ' + JSON.stringify(await p3.evaluate(() => { const v = localStorage.getItem('gmq-station-sketch-v6'), j = v ? JSON.parse(v) : {}; return { mode: S.mode, room: S.room, keys: Object.keys(S).length, boot: window.__boot, local: [v && v.length, j.t, j.mode, j.room, j.seen, !!j.tam], roomOk: !!ROOMS[j.room] }; }).catch(e => String(e)))); await p3.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} tmShutterOpen(); }); await sleep(400);
     want('F130 closed the game mid-ask and opened it again: the same ask, the miss kept', await p3.evaluate(() => TAM.job && TAM.job.ask === 'high' && TM().sh.miss === 1)); await p3.close(); }
   await beats(6); want('F130 the right count on the slow way runs; too slow, and no miss', /Your count was right: 6 beats/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done), await t.last()); await t.shot('F130_slow');
   await t.press('Go by the flat slabs'); await sleep(200); await beats(2);
@@ -172,6 +173,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('H [135.3] the hatch opens; the light makes the locker\'s frost drip; Climb out offered', /frost on the narrow locker begins to drip/.test(await t.last()) && (await t.btns()).indexOf('Climb out') >= 0, await t.last());
   await p.evaluate(() => closeToy()); await t.spot('locker'); await t.idle(); await t.press('Open the locker'); await sleep(300);
   want('H [135.3] the locker opens: a Tamber keepsake card, no battle numbers, given once', await p.evaluate(() => { const c = S.cards.filter(x => x && x.id === 'TM-KEEPERS'); return c.length === 1 && c[0].keep === 1 && /Long Night/.test(c[0].tx); }) && /You keep it/.test(await t.last()), await t.last());
+  { await p.evaluate(() => { const c = S.cards.find(x => x.id === 'TM-KEEPERS'); GMQCards.show(CARDS_HOST, c, c.why, () => {}); }); await sleep(900);
+    const kv = await p.evaluate(() => { const w = document.querySelector('.gmqc-words'), f = document.querySelector('.gmqc-face svg'); return { w: w && w.textContent, keep: !!(f && f.dataset.keep), from: f && /Tamber/.test(f.textContent) }; });
+    want('H [135.5] the card read: its own face and "What it is", drawn from outside GMQ CARDS', kv.keep && kv.from && /A keepsake card from Tamber/.test(kv.w) && /What it is/.test(kv.w) && !/What it does/.test(kv.w), kv); await p.evaluate(() => { try { GMQCards.close(); } catch (e) {} closeToy(); }); await sleep(300); }
   await p.evaluate(() => tmCardGive()); want('H [135.3] the card is never given twice', await p.evaluate(() => S.cards.filter(x => x && x.id === 'TM-KEEPERS').length === 1));
   await t.spot('locker'); await t.idle(); want('H [135.3] the locker is empty after', /empty now/.test(await t.last()));
   await t.spot('hatch_opening'); await t.idle(); await t.press('Climb out'); await sleep(600);
@@ -180,8 +184,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.spot('toTC12'); await t.idle(); await sleep(300); want('H the knoll is a way back in', (await t.st()).room === 'tc12', await t.st());
   // ---------------- I: close and reopen; typed words
   const saved = await p.evaluate(() => { save(); return JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }); });
-  const p2 = await ctx.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); await p2.goto(FILE); await sleep(2200);
+  const p2 = await ctx.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); await p2.addInitScript(() => { try { const v = localStorage.getItem('gmq-station-sketch-v6'), j = v ? JSON.parse(v) : {}; window.__boot = { len: v ? v.length : 0, t: j.t, mode: j.mode, room: j.room, seen: !!j.seen, tam: !!j.tam, at: Date.now() }; } catch (e) { window.__boot = String(e); } });      /* [135.5] what the store held at document start */ await p2.goto(FILE);
+  for (let i = 0; i < 200; i++) { await sleep(100); if (await p2.evaluate(() => typeof S !== 'undefined' && S && S.mode === 'tamber' && typeof TAM !== 'undefined' && !!TAM.api).catch(() => false)) break; }      /* [135.5] wait for the restore (up to 20 s), not a fixed time */
+  const why = async (q, tag) => console.log('   ' + tag + ': ' + JSON.stringify(await q.evaluate(k => { const st = n => { try { const v = window[n].getItem(k); const j = v ? JSON.parse(v) : null; return { len: v ? v.length : 0, t: j && j.t, mode: j && j.mode, room: j && j.room, seen: j && j.seen, tam: !!(j && j.tam) }; } catch (e) { return String(e); } };
+    return { mode: S.mode, room: S.room, keys: Object.keys(S).length, t: S.t, roomOk: !!ROOMS[S.room], boot: window.__boot, local: st('localStorage'), session: st('sessionStorage') }; }, 'gmq-station-sketch-v6').catch(e => String(e))));
   const back = await p2.evaluate(() => JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }));
+  if (back !== saved) { await why(p2, 'I reopened page'); await why(p, 'I first page'); }
   want('I closed and opened again: the same screen and story', back === saved, [saved, back]);
   want('I it shows Tamber again', await p2.evaluate(() => S.mode === 'tamber' && !$('tallyview').hidden && $('tallyview').dataset.mode === 'tamber'));
   want('I reopened with no page errors', !errs2.length, errs2.join(' | '));

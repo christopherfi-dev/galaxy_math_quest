@@ -657,3 +657,13 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - PASS on db0d173: `ossaline_test` (322).
 - **Saves carried across versions, re-run alone on 5d2ed64** (the run's own pass lost its folder): `class_update_test` from the class link (124.21) to 135, PASS; from the old preview (129) to 135, PASS.
 - **Open, the reopen fault (135.5):** a reopened game sometimes starts fresh (mode intro) late in long tests. It is seen in `tamber_test` (F130, I), `chronosia_painted_test` (K) and `geometrica_test` (C).
+
+- **Version 141, Orrindell slice 2 (11 December, the builder):** `geometrica_test.js` 191 checks (about 5 minutes). New part I plays slice 2 through:
+  - G2 on 400 seeds, and each wrong step's line;
+  - the lie's three replies and the looking example;
+  - Tib's two lines;
+  - G3's three wrong coils on the child's numbers, its help, and the coils on 10,000 seeds;
+  - G4's unequal, count and mixed cuts, all 117 equal cuts along the scores, the diagonals, a second way and the same way, and its help;
+  - Darkfall waiting for the panel, cord and helper;
+  - the card given once, the S.log rows, and a close and reopen after Darkfall.
+- Part A takes pictures of the six new screens and of G2, G3 and G4 at three sizes. New part M checks that every line the play showed fits the 107 px words box at both iPad sizes.
