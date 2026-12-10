@@ -762,7 +762,20 @@ function load() { let best = null; for (const store of ['localStorage', 'session
 /* [124.17; Source: Marc, 6 December, "your proposals work"] the part numbers changed (124.14 to 124.17). A child who had chosen a part before this version is told once, in My ship.
    tuned: 1 = show the note, 0 = never (no part chosen yet when this version first opened the save), 2 = seen (the ship panel was closed after it showed). */
 function tuneMark(g) { if (g && g.tuned === undefined) g.tuned = Object.keys(g.pv || {}).length ? 1 : 0; return g; }
-function save() { let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
+/* [135.6] THE SAVE GUARD. [Decided: the main thread on Marc's delegation, 11 December: "Build the guard".] Twice in long tests a reopened page found
+   no usable save and started a new game (mode intro) over the child's own. Whatever the cause, a game with no progress never saves over a
+   stored game that has progress and a later time. Start again (restart) is the one in-game way to a new game, and it says so (saveFresh).
+   A Teacher reset is a new save key (version 93): nothing is stored under it, so nothing is guarded. The server's "Bring it here" (netTake) and
+   log out write or remove the save themselves, then reload. [Proposal: the builder] */
+let saveFresh = false;
+function saveProgress(g) { if (!g || typeof g !== 'object') return 0; const n = a => Array.isArray(a) ? a.length : 0;
+  return n(g.log) + n(g.cards) + n(g.parts) + n(g.secrets) + Math.max(0, n(g.seen) - 1) + (g.ended ? 1 : 0) + (g.launched ? 1 : 0)
+    + ['tam', 'orr', 'tally', 'c', 'xy', 'sd', 'w', 'v', 'len', 'lant'].filter(k => g[k] && typeof g[k] === 'object').length; }
+function saveGuard() { if (saveFresh || saveProgress(S) > 0) return true; let o = null;
+  for (const st of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[st].getItem(KEY) || 'null'); if (j && (!o || (j.t || 0) > (o.t || 0))) o = j; } catch (e) {} }
+  if (o && saveProgress(o) > 0 && (o.t || 0) > (S.t || 0)) { try { console.warn('[135.6] a new game did not save over a stored game with progress'); } catch (e) {} return false; }
+  return true; }
+function save() { if (S && !saveGuard()) return; let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
   try { S.t = Date.now(); if (c) { if (sub) { c.at = 'map'; c.sub = [sub, c.x, c.y]; } else delete c.sub; } j = JSON.stringify(S); } catch (e) { return; } finally { if (sub) c.at = sub; } try { localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage.setItem(KEY, j); } catch (e) {} if (typeof NET !== 'undefined' && (NET.on || NET.moved)) netPush(); }
 function rnd(n) { S.seed = (S.seed * 1664525 + 1013904223) % 4294967296; return Math.floor(S.seed / 4294967296 * n); }
 const pick = a => a[rnd(a.length)];
@@ -3620,7 +3633,7 @@ function askRestart(btn) { if (!btn || btn.dataset.asking) return; btn.dataset.a
   const all = box.querySelector('[data-all]'); if (all) all.onclick = () => { if (!all.dataset.sure) { all.dataset.sure = '1'; all.textContent = 'Clear the cards too? Tap again'; return; } done(); restart(true); }; }
 function restart(all) { readOk(true); closeToy(); try { localStorage.removeItem(BAT_KEY); } catch (e) {}      /* [v105] a new cadet does not go on with the last cadet's practice battle */
   const keep = all ? null : { cards: S.cards || [], packSeed: S.packSeed, cardsMoved: S.cardsMoved, q4: S.q4, bat: S.bat };      /* [v106] the cards, the credits and the practice battles stay; restart(true) is a new cadet */
-  $('report').hidden = true; S = fresh(); if (keep) { S.cards = keep.cards; if (keep.packSeed) S.packSeed = keep.packSeed; if (keep.cardsMoved) S.cardsMoved = keep.cardsMoved; if (keep.q4) S.q4 = keep.q4; if (keep.bat) S.bat = keep.bat; } save(); build(); zapD = null; P.x = S.x; P.y = S.y; P.route = []; BOT.x = 9; BOT.y = 11; SP.x = GAL.station.x; SP.y = GAL.station.y; SP.to = null; SP.zoom = 0; PL.x = .1; PL.to = null; lines = []; drawStatus(); drawBag(); drawCards(); drawStars(); say('Earth needs your help!'); introPanel(); }
+  $('report').hidden = true; S = fresh(); saveFresh = true;      /* [135.6] Start again: a new game may save over the old one */ if (keep) { S.cards = keep.cards; if (keep.packSeed) S.packSeed = keep.packSeed; if (keep.cardsMoved) S.cardsMoved = keep.cardsMoved; if (keep.q4) S.q4 = keep.q4; if (keep.bat) S.bat = keep.bat; } save(); build(); zapD = null; P.x = S.x; P.y = S.y; P.route = []; BOT.x = 9; BOT.y = 11; SP.x = GAL.station.x; SP.y = GAL.station.y; SP.to = null; SP.zoom = 0; PL.x = .1; PL.to = null; lines = []; drawStatus(); drawBag(); drawCards(); drawStars(); say('Earth needs your help!'); introPanel(); }
 
 /* =====================================================================
    DRAWING THE STATION
@@ -16220,7 +16233,19 @@ function orTib() { const p = OR();
 function orDropQuiet(k) { const p = OR(); p.bag = p.bag.filter(q => q !== k); save(); drawBag(); }
 
 /* ---------- G3: binding the panel home (OR09). The cord goes once round the panel's edge: 2 x (w + h) cell edges. ---------- */
-function orCoils(seed) { const [w, h] = orGapOf(seed), P = 2 * (w + h), L = [P, w * h, w + h, P + 2]; let s = (Math.imul(seed | 0, 22695477) + 1) >>> 0; for (let i = 3; i > 0; i--) { s = (Math.imul(s, 22695477) + 1) >>> 0; const j = s % (i + 1); [L[i], L[j]] = [L[j], L[i]]; } return L; }
+/* [141.1] the right coil's size rank changes from child to child (the main thread, 11 December): the biggest, second, third or smallest of the four,
+   so "pick the second biggest" never works. The wrong coils for each rank: 1 halfway, the cells, a little short; 2 halfway, the cells, two over;
+   3 the cells, two over, four over; 4 two over, four over, twice round. Every wrong coil has its line (orCoilLine). */
+function orCoilRank(seed) { return 1 + ((Math.imul(seed | 0, 2246822519) >>> 16) % 4); }      /* the high bits: independent of the gap size (the low bits are not) */
+function orCoilSet(seed) { const [w, h] = orGapOf(seed), P = 2 * (w + h), N = w * h, r = orCoilRank(seed), short = P - 2 === N ? P - 1 : P - 2;
+  return r === 1 ? [P, w + h, N, short] : r === 2 ? [P, w + h, N, P + 2] : r === 3 ? [P, N, P + 2, P + 4] : [P, P + 2, P + 4, 2 * P]; }
+function orCoilLine(len, seed) { const [w, h] = orGapOf(seed), P = 2 * (w + h), N = w * h, num = k => ['no', 'one', 'two', 'three', 'four', 'five'][k] || String(k);
+  if (len === w + h) return 'The cord stops halfway round. There is still groove left, along two sides.';
+  if (len === N) return `The cord stops before it meets its own end. ${N} is how many cells are inside the panel. The cord goes round the outside.`;
+  if (len === 2 * P) return 'The cord goes all the way round, and then all the way round again. Once round is enough; the rest hangs loose, and lets the frost in.';
+  if (len < P) return `The cord goes nearly all the way round, but stops ${num(P - len)} edge${P - len === 1 ? '' : 's'} short. There is still a gap in the groove.`;
+  return `The cord goes all the way round and ${num(len - P)} edge${len - P === 1 ? '' : 's'} more. A loose end lets the frost in.`; }      /* DRAFT, the writer's three lines kept [Source: SLICE_2.md] */
+function orCoils(seed) { const L = orCoilSet(seed); let s = (Math.imul(seed | 0, 22695477) + 1) >>> 0; for (let i = 3; i > 0; i--) { s = (Math.imul(s, 22695477) + 1) >>> 0; const j = s % (i + 1); [L[i], L[j]] = [L[j], L[i]]; } return L; }
 function orG3Edges(L) { const E = []; for (let i = 0; i < L.w; i++) E.push([[L.gx + i * L.c, L.gy], [L.gx + (i + 1) * L.c, L.gy]]); for (let j = 0; j < L.h; j++) E.push([[L.gx + L.w * L.c, L.gy + j * L.c], [L.gx + L.w * L.c, L.gy + (j + 1) * L.c]]);
   for (let i = L.w; i > 0; i--) E.push([[L.gx + i * L.c, L.gy + L.h * L.c], [L.gx + (i - 1) * L.c, L.gy + L.h * L.c]]); for (let j = L.h; j > 0; j--) E.push([[L.gx, L.gy + j * L.c], [L.gx, L.gy + (j - 1) * L.c]]); return E; }      /* clockwise from the top left */
 function orG3Svg(laid) { const p = OR(), L = orG1Lay(), J = ORR.job || {}, coils = orCoils(p.seed), E = orG3Edges(L); let s = '<rect width="2000" height="1125" fill="#0f1a28"/>';
@@ -16231,7 +16256,7 @@ function orG3Svg(laid) { const p = OR(), L = orG1Lay(), J = ORR.job || {}, coils
   if (laid) { const n = Math.min(laid, E.length); let d = `M${E[0][0][0]} ${E[0][0][1]}`; for (let k = 0; k < n; k++) d += ` L${E[k][1][0]} ${E[k][1][1]}`; s += `<path d="${d}" fill="none" stroke="#e0b84a" stroke-width="12" stroke-linejoin="round"/>`;
     if (laid < E.length) for (let k = laid; k < E.length; k++) s += `<line x1="${E[k][0][0]}" y1="${E[k][0][1]}" x2="${E[k][1][0]}" y2="${E[k][1][1]}" stroke="#ff8a7a" stroke-width="8" stroke-dasharray="14 10"/>`;
     if (laid > E.length) { const extra = (laid - E.length) * L.c; s += `<path d="M${L.gx} ${L.gy} q ${-extra * .3} ${extra * .2} ${-extra * .25} ${extra * .7}" fill="none" stroke="#e0b84a" stroke-width="12" stroke-linecap="round"/>`; } }      /* a loose end hangs out of the groove */
-  coils.forEach((len, i) => { const cx = 1200 + (i % 2) * 380, cy = 330 + Math.floor(i / 2) * 400, r = 34 + len * 5, sel = J.sel === i; let sp = '';
+  coils.forEach((len, i) => { const cx = 1200 + (i % 2) * 380, cy = 330 + Math.floor(i / 2) * 400, r = 40 + 120 * len / Math.max(...coils), sel = J.sel === i; let sp = '';
     for (let t = 0; t < 4; t++) sp += `<circle cx="${cx}" cy="${cy}" r="${r - t * (r / 5)}" fill="none" stroke="#c9a46a" stroke-width="9"/>`;
     s += `<g data-k="co${i}"><rect x="${cx - 180}" y="${cy - 180}" width="360" height="360" rx="20" fill="${sel ? '#ffd34d' : '#000'}" fill-opacity="${sel ? .22 : .01}" stroke="${sel ? '#ffd34d' : 'none'}" stroke-width="6"/>${sp}</g>`; });
   return s; }
@@ -16243,7 +16268,7 @@ function orG3Lay() { const p = OR(), J = ORR.job, len = orCoils(p.seed)[J.sel], 
   if (len === P) { p.f.bound = true; orDropQuiet('coils'); orRec('g3', 'done', `a cord of ${P} cell edges round a panel ${w} by ${h}`); save(); beep(660, .25); setTimeout(() => beep(880, .3), 180);
     say('The cord goes all the way round and meets its own end. Ostra\'s voice comes up the hill: "All the way round, and not a hair over. That will keep the frost out."'); return orJobDesk([['Back', () => orLeaveJob('The Long Window is bound in. Its light will go where it should.'), 1]]); }      /* [Source: SLICE_2.md "G3 right"] */
   p.g3.miss++; orRec('g3', 'miss'); save(); beep(140, .25, 'square');
-  say((len === w + h ? 'The cord stops halfway round. There is still groove left, along two sides.' : len === N ? `The cord stops before it meets its own end. ${N} is how many cells are inside the panel. The cord goes round the outside.` : 'The cord goes all the way round and two edges more. A loose end lets the frost in.') + ' You pull it back out of the groove.');      /* [Source: SLICE_2.md, G3 after a miss, on the child's numbers] */
+  say(orCoilLine(len, p.seed) + ' You pull it back out of the groove.');      /* [Source: SLICE_2.md, G3 after a miss, on the child's numbers] */
   if (p.g3.miss >= 2 && !J.helped) { J.helped = true; J.busy = true; orJobDesk([]); return setTimeout(() => { if (ORR.job && ORR.job.kind === 'g3') { ORR.job.busy = false; orG3Help(); } }, 2600); }
   orG3Desk(); }
 /* the example done together (SLICE_2.md): a single cell, 4 edges (the game counts); a 1-by-2 piece, 6 (the game counts 3, the child the rest); a 2-by-2, 8 (the child) */

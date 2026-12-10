@@ -644,3 +644,11 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - Darkfall waiting for the panel, cord and helper;
   - the card given once, the S.log rows, and a close and reopen after Darkfall.
 - Part A takes pictures of the six new screens and of G2, G3 and G4 at three sizes. New part M checks that every line the play showed fits the 107 px words box at both iPad sizes.
+- **Version 135.6, the save guard (11 December, the builder):** `node checks/save_guard_test.js` (under a minute), 12 checks:
+  - a plain new game saves;
+  - a new game does not save over a stored game with progress, and a reopen brings that game back (with proof that it would have, without the guard);
+  - Start again saves over;
+  - a Teacher reset (a new key) saves;
+  - "Bring it here" with a game and with none;
+  - log out.
+- **Version 141.1 (the builder):** `geometrica_test.js` part I checks each wrong coil's line against the child's own numbers. On 10,000 seeds, the right coil takes every size rank on at least 20% of seeds, on all six gap sizes (24 pairs).

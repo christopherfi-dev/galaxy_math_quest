@@ -253,9 +253,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const coils = await p.evaluate(() => orCoils(OR().seed)), [w, h] = await p.evaluate(() => orGap()), P = 2 * (w + h), N = w * h;
     want('I G3: no number drawn; four coils', await p.evaluate(() => ![...document.querySelectorAll('#orjob text')].some(e => /\d/.test(e.textContent)) && document.querySelectorAll('#orjob [data-k^="co"]').length === 4));
     const lay = async len => { await p.evaluate(() => { ORR.job.helped = true; }); await t.k('co' + coils.indexOf(len)); await t.press('Lay this cord'); await sleep(250); return t.last(); };
-    want('I G3 halfway: its line', /stops halfway round/.test(await lay(w + h)));
-    want('I G3 the cells\' count: the child\'s own N, and the outside', new RegExp(`${N} is how many cells are inside`).test(await lay(N)));
-    want('I G3 two over: a loose end', /two edges more/.test(await lay(P + 2)));
+    for (const len of coils.filter(x => x !== P)) { const line = await lay(len), k = len === w + h ? 'halfway' : len === N ? 'cells' : len === 2 * P ? 'twice' : len < P ? 'short' : 'over', num = x => ['no', 'one', 'two', 'three', 'four'][x];
+      const ok = k === 'halfway' ? /stops halfway round/.test(line) : k === 'cells' ? new RegExp(`${N} is how many cells are inside`).test(line) : k === 'twice' ? /all the way round again/.test(line) : k === 'short' ? new RegExp(`stops ${num(P - len)} edges? short`).test(line) : new RegExp(`and ${num(len - P)} edges? more`).test(line);
+      want(`I G3 the ${k} coil (${len} edges, the way round ${P}): its own line, true on these numbers`, ok, line); }
     await t.press('Show me'); await sleep(300); await sleep(4000); want('I G3 help: the game counts one cell\'s four edges', /Four edges round one cell/.test(await t.last()) || /count the rest/.test(await t.last()), await t.last());
     await sleep(3500); want('I G3 help: together, then the child', /count the rest/.test(await t.last()), await t.last());
     const tapEdges = async () => { const ks = await p.evaluate(() => [...document.querySelectorAll('#orjob [data-k]')].map(e => e.dataset.k).filter(k => !/^i/.test(k))); for (const k of ks) await t.k(k); };
@@ -263,8 +263,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.k('iv0'); await sleep(100); want('I G3 help: an inside line is not the way round', /inside the piece/.test(await t.last()));
     await tapEdges(); await sleep(200); want('I G3 help: the child counts eight', /"Eight,"/.test(await t.last())); await t.press('Back to the Long Window'); await sleep(300);
     want('I G3 the right coil: bound, Ostra\'s line', /not a hair over/.test(await lay(P)) && await p.evaluate(() => OR().f.bound)); await t.press('Back'); await sleep(200);
-    const G3 = await p.evaluate(() => { const out = []; for (let s = 1; s <= 10000; s++) { const [w, h] = orGapOf(s), L = orCoils(s), P = 2 * (w + h); if (new Set(L).size !== 4 || L.filter(x => x === P).length !== 1 || L.indexOf(w * h) < 0 || L.indexOf(w + h) < 0 || L.indexOf(P + 2) < 0) out.push(s); } return out; });
-    want('I G3 on 10,000 seeds: four different coils, one the way round', !G3.length, G3.slice(0, 5));
+    const G3 = await p.evaluate(() => { const out = [], rank = { 1: 0, 2: 0, 3: 0, 4: 0 }, byGap = {}; for (let s = 1; s <= 10000; s++) { const [w, h] = orGapOf(s), L = orCoils(s), P = 2 * (w + h), r = [...L].sort((a, b) => b - a).indexOf(P) + 1; rank[r]++; byGap[w + 'x' + h + ':' + r] = 1;
+        if (new Set(L).size !== 4 || L.filter(x => x === P).length !== 1) out.push(s); L.filter(x => x !== P).forEach(x => { if (!orCoilLine(x, s)) out.push(s + ' no line'); }); } return { out, rank, pairs: Object.keys(byGap).length }; });
+    want('I G3 on 10,000 seeds: four different coils, one the way round, a line for each wrong one', !G3.out.length, G3.out.slice(0, 5));
+    want('I [141.1] the right coil is the biggest, second, third or smallest, each on at least 20% of seeds, on every gap size', Object.values(G3.rank).every(v => v >= 2000) && G3.pairs === 24, G3);
     // G4
     await t.place('or04'); await t.idle(); await t.spot('ostra'); await t.idle(); await t.press('Talk to Ostra'); await sleep(200); want('I Ostra\'s G4 ask, the reason first', /someone's step goes soft/.test(await t.last()));
     await t.press('Look at the glass'); await sleep(300); want('I G4 fills the picture: the glass scored 4 by 4, no number', await p.evaluate(() => ORR.job && ORR.job.kind === 'g4' && document.querySelectorAll('#orjob [data-k^="h"], #orjob [data-k^="v"]').length === 24 && ![...document.querySelectorAll('#orjob text')].some(e => /\d/.test(e.textContent))));

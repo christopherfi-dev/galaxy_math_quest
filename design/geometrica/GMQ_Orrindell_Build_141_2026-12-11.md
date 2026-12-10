@@ -113,3 +113,16 @@ Everything is **[Proposal]** unless marked. Every line a child reads is **DRAFT*
   - a journal;
   - Lodge's tipped mirror job (it is "another night");
   - a picture for the card (game-drawn for now).
+
+## 8. Version 141.1: the coils (11 December)
+
+[Decided: the main thread.] The right coil is the biggest, second, third or smallest of the four, about a quarter of children each, on every gap size. The wrong coils for each rank:
+
+| The right coil is | The wrong coils |
+|---|---|
+| the biggest | halfway; the cells; a little short (P − 2, or P − 1 when P − 2 is the cells) |
+| second | halfway; the cells; two over (the writer's set) |
+| third | the cells; two over; four over |
+| smallest | two over; four over; twice round |
+
+Each has its line on the child's numbers. The coils are drawn in proportion to the biggest. The test checks every rank on all six gaps (10,000 seeds).
