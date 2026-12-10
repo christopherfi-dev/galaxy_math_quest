@@ -13,9 +13,9 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 ## The child's way through
 
 1. **PM01.** The ship on the shelf. The child can look around at once: no locked reading. Far off, Ondervale's roofs; below, the grove. A Querran whistle, long and short, comes up the hill.
-2. **PM02.** Odda Venn by the trough, with a scored board. She calls out before the child asks: the pickers are sick, the crop is in, Ondervale has sent word. She reads it aloud: "A full row for each family. Send all you can." She holds out the board: "They count families in marks, the old way. My eyes are past small marks. How many pods do we send?" (N1)
+2. **PM02.** Odda Venn by the trough, with a scored board. She calls out before the child asks: the pickers are sick, the crop is in, Ondervale has sent word. She reads it aloud: "A full row for each family. Not a pod short." She holds up one pod: "One pod in a hole, one tree. That's planting." She holds out the board: "They count families in marks, the old way. My eyes are past small marks. How many pods do we send?" (N1)
    - The child can look at the board (the game draws f family marks; nothing else on it is a number).
-   - The child can look at a row of trees and count it: ten. Odda, if asked about rows: "A row's a row. Ten here, ten there. Ondervale learned planting from us."
+   - The child can look at a row of trees and count it: ten. Every row on both terraces is the same length. Odda, if asked about rows: "A row's a row. Every tree in it was one pod in a hole. Ondervale learned planting from us: their rows are as long as ours."
    - The child sets the order on the tally board in the side panel. Right: Odda whistles down the hill to the barn: "Tamsin! *T* pods!" A whistle comes back.
 3. **PM04.** Tamsin on her stool, the crates, the sorting table, the weighing hook. She shows a crate: "*R* rows of five. Full, or it cracks." She points at the cracked-pod bin: what knocking does. "The pickers are down. You pick. Fill me this one exactly, not a pod loose."
 4. **PM02 or PM03.** The child takes the rake and the basket, looks at a cluster (*p* pods), decides how many clusters, and picks them (each tap on a cluster rakes it down into the basket; the basket shows its clusters; the game counts nothing aloud). (N2)
@@ -27,9 +27,10 @@ Everything is **[Proposal]**. Lines are **DRAFT**, for the story editor. Facts: 
 | When | Who | Line |
 |---|---|---|
 | First at PM02 | Odda | "There you are! Off a ship, are you? Good. Every picker I have is sneezing on that bench." |
-| The message | Odda | "Ondervale's orchard rotted. Every tree. They've written: 'A full row for each family. Send all you can.'" |
+| The message | Odda | "Ondervale's orchard rotted. Every tree. They've written: 'A full row for each family. Not a pod short.'" |
+| The pod | Odda | (holding up one pod) "One pod in a hole, one tree. That's planting." |
 | The marks | Odda | "They count families in marks, the old way. My eyes are past small marks. How many pods do we send?" |
-| Asked about rows | Odda | "A row's a row. Ten here, ten there. Ondervale learned planting from us." |
+| Asked about rows | Odda | "A row's a row. Every tree in it was one pod in a hole. Ondervale learned planting from us: their rows are as long as ours." |
 | N1 right | Odda | "*T*! Tamsin! *T* pods!" (a whistle comes back up the hill) "Go down to the barn. She'll want hands." |
 | First at PM04 | Tamsin | "You're the hands? Good. Look here." |
 | The crate | Tamsin | "*R* rows of five. Full, or it cracks." |
@@ -84,18 +85,19 @@ Every thing answers look at, look under, look behind and look in. Looking at nev
 
 | Code | Picture |
 |---|---|
-| PM01 | Landing shelf, ship on it, terraces below, the plain and far roofs |
-| PM02 | Upper grove: tree rows, trough, nets, rake on wall, basket |
-| PM02b | The same, picked (fewer clusters) |
-| PM03 | Lower terraces, heaps, bench of sick pickers |
-| PM04 | Sorting Barn inside: table, bin, crates, hook, stool |
-| PM04b | The barn door with the springmoss strip, torn |
-| PM06 | Packing Room |
-| PU1 | Odda Venn (cut-out sheet) |
-| PU2 | Tamsin Brack (cut-out sheet) |
-| PU3 | A sick picker, a moss-hopper (cut-out sheet) |
-| PP1 | Objects: rake, basket, six-notch ring, sack, cracked pod (cut-out sheet) |
+| PM01 | Landing shelf, terraces below, the plain and far roofs |
+| PM02 | Upper grove: one front row of exactly ten trees (no pods painted), trough, nets, empty pegs |
+| PM03 | Lower terraces: a row of ten, pod heaps, cracked pods, empty bench |
+| PM04 | Sorting Barn inside: sloping table, bin, empty crate, stool, hook and post, side door with the moss strip |
+| PM04b | The same, the moss strip torn |
+| PM06 | Packing Room, with a blank ledger board |
+| PU1 | Close-up: Ondervale's message board, plain (the game scores the family marks) |
+| PU2 | Close-up: a crate from above, plain (the game draws dividers, cells and pods) |
+| PU3 | Close-up: the weighing hook and post (for slice 2) |
+| PP1 | Sheet: Odda (4 views), Tamsin (4 views and on her stool), two sick pickers, a moss-hopper |
+| PP2 | Sheet: rake, basket, six-notch ring, sack, pod, cracked pod, stone, clusters of 2, 3 and 5, one tree |
 
+The prompt book: `GMQ_Pomberra_Prompts_Slice1_2026-12-10.md`. The clusters are cut-outs the game hangs on the trees and removes as the child picks.
 The game draws: the family marks, the crate's cells and the pods in them, the clusters' pods if the builder wants them tappable, the tally, the ledger marks. Gemini never paints a number or a mark that counts.
 
 ## Before you build: `CLAUDE.md`'s list, checked against slice 1
@@ -113,11 +115,11 @@ The game draws: the family marks, the crate's cells and the pods in them, the cl
 | Copied from Marc's samples? | No sample used for these jobs. |
 | Marc's decision? | The reward (keepsake card?); whether Pomberra is the Numerix world. |
 | Gives the answer away? | The tree row must not show a "10". The crate shows cells, never a total. The basket shows clusters, never pods counted. |
-| Read two ways? | "A full row for each family": Odda's row line settles that a row is ten. "Fill exactly" means not one cell empty and not one pod loose. |
+| Read two ways? | "A full row for each family" could be read as a row of trees' worth of *clusters* (f × 10 × p). Settled before N1: Odda holds up one pod, "One pod in a hole, one tree", and every tree in a row "was one pod in a hole". If a child still answers f × 10 × p, its miss line says what that answer did. "Send all you can" was cut: it fought "exactly". "Fill exactly" means not one cell empty and not one pod loose. |
 
 ## Acceptance checks (for the builder's test)
 
-1. N1 accepts only 10 × f; each miss line in `PUZZLES_AND_SCOPE_SEQUENCE.md` fires for its answer.
+1. N1 accepts only 10 × f; each miss line in `PUZZLES_AND_SCOPE_SEQUENCE.md` fires for its answer, including f × 10 × p (so the dial must reach at least 450).
 2. N2: picking n clusters and pouring fills min(n×p, C) cells; extras go back to the basket; only n = C ÷ p ends the job.
 3. A child who leaves mid-N2 and comes back keeps the basket's clusters and the crate's filled cells; closing and reopening the game keeps them too.
 4. The seed gives the same f, R, p after reload.

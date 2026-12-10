@@ -24,7 +24,7 @@ No line, sign or opening names the maths. Querrans say loads by their parts ("th
 | Name | Meaning | Values | Where the child finds it |
 |---|---|---|---|
 | f | Ondervale families | 6, 7, 8 or 9 | Family marks scored on Ondervale's message (the game draws them) |
-| 10 | Holes in a row | always 10 | A grove row on PM02 (count the trees); Odda: "a row is a row, here or there" |
+| 10 | Holes in a row (one pod each) | always 10 | A grove row on PM02 (count the trees; every row is ten); Odda: "Every tree in it was one pod in a hole… their rows are as long as ours" |
 | R | Rows of cells in a crate | 2, 3 or 4 (5 cells in a row) | The crate in the picture (the game draws the cells) |
 | p | Pods in a cluster | 2, 3 or 5 | Look at a cluster |
 | k | Pods in one bundle sack | divides the crate; less than a crate | The red mark on the weighing hook (a sack heavier than k pods drops the pointer past it) |
@@ -40,14 +40,16 @@ No line, sign or opening names the maths. Querrans say loads by their parts ("th
 ## The jobs
 
 ### N1. The order (PM02; 3.OA.1, 3.NBT.3)
-**Story reason:** Odda Venn reads Ondervale's message aloud: "A full row for each family. Send all you can." The families are not written as a number: Ondervale scores one mark for each family, its old way. Odda's eyes are too old for small marks, so she asks the child to count what to send.
+**Story reason:** Odda Venn reads Ondervale's message aloud: "A full row for each family. Not a pod short." She holds up one pod: "One pod in a hole, one tree. That's planting." (This settles that a row of ten trees needs ten pods, not ten clusters.) The families are not written as a number: Ondervale scores one mark for each family, its old way. Odda's eyes are too old for small marks, so she asks the child to count what to send.
 **What the child does:** counts the family marks on the message, counts a grove row (ten trees), and sets the order on Tamsin's tally board (the game's number dial, in the side panel).
 **Answer:** T = 10 × f (60, 70, 80 or 90).
 **After a miss, the line says what the answer did:**
 - f + 10 → "That's a pod for each family and one more row. Each family wants a whole row."
 - f → "That's one pod for each family. A family plants a whole row."
+- f × 10 × p → "That's a whole cluster in every hole. One pod in a hole grows one tree." (the misreading of "a row" as a row of clusters)
 - 10 → "That's one family's row. Ondervale has more families than one."
 - other → "That's not the whole order. Count the families on the message again, and one row for each."
+**Read two ways?** The answers f, 10, f + 10, 10 × f and f × 10 × p are all different for every child's numbers (the check tests this).
 **Second miss, or "Show me" (together, smaller, different):** Fenn's sproddle stalls. "Three stalls, ten hay bundles each. One stall: ten. I'll do two with you: ten and ten more is…?" (twenty). "Now you finish three." (thirty). Then back to the message.
 
 ### N2. Fill a crate (PM02 → PM04; 3.OA.1, 3.OA.3, 3.OA.6)

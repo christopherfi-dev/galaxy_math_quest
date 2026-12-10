@@ -7,7 +7,7 @@ All facts are **[Proposal]** from Draft B2 (`drafts/B2_place_first_redraft.md`) 
 - **Pomberra** is in Galaxy Numerix, beside Voltara. The ship lands on a rocky shelf above Crag Hollin.
 - **Springmoss** covers the plain. It holds a spread-out weight. It tears under a weight on one small spot. A torn patch takes a season to grow back.
 - **Querrans** live here. Padded feet, long arms. They say loads by their parts: "three sacks of six". They **whistle** across the plain. They never hum.
-- **Tumbletrees** grow in straight rows on terraces. **A grove row is ten trees.** Ondervale's planting rows are ten holes, the same.
+- **Tumbletrees** grow in straight rows on terraces. **A grove row is ten trees.** Every row on both terraces is ten. Ondervale's planting rows are ten holes, the same, **one pod in each hole**.
 - **Tumblepods:** hard, round, dusty-red, plum-sized. They grow in **clusters of the same size on a tree**. They split if wet or knocked. A whole pod planted grows a tree. Empty husks make **husk bricks**.
 - **Sproddles:** shaggy, six-legged, wide-footed. They walk the Rib Path. A harness takes a **six-notch ring**: one sack hangs on each notch.
 - **Moss-hoppers:** small round jumpers that live in warm hollows and sneeze.

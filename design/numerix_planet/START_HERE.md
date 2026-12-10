@@ -32,10 +32,12 @@ Everything is **[Proposal]** unless marked [Source] or [Draft B2].
 - N4: sacks from a crate, then sacks in all (two steps), found with the weighing hook.
 - N5: the sacks shared evenly on the carriers of the route the child chooses.
 
-## Open decisions (not the writer's)
+## Decided (the conductor, on Marc's word of 10 December, night)
 
-- Is Pomberra Galaxy Numerix's multiplying world? (Ossavel, draft A, is kept for later.)
-- The reward at the Planting Fair (a keepsake card would match Orrindell).
+- **Pomberra is Numerix's world.** Ossavel is kept for later; "Mirrow" is renamed if it is ever used.
+- **The Planting Fair's reward:** a keepsake card, like Orrindell's.
+- **The builder:** the help-after-a-miss builder. The Numerix writer stays the writer.
+- **Fixed after review:** N1 could be read two ways (a row of trees' worth of clusters). Odda now holds up one pod ("One pod in a hole, one tree") before N1, and f × 10 × p has its own miss line.
 
 ## Status
 

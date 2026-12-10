@@ -61,7 +61,7 @@
 
 ### What the child does (the main quest, in the order the story needs)
 
-1. **The order.** At the grove, **Odda Venn**, the grove-keeper, reads Ondervale's message: so many families, and each will plant a row of ten. How many pods must Crag Hollin send? (N1)
+1. **The order.** At the grove, **Odda Venn**, the grove-keeper, reads Ondervale's message: so many families, and each will plant a full row. One pod in a hole grows one tree, and a row is ten trees, as in the grove. How many pods must Crag Hollin send? (N1)
 2. **Fill a crate.** At the Sorting Barn, **Tamsin Brack**, the head packer, shows a crate: rows of cells, one pod to a cell. It must be full, or the pods knock and crack on the road. How many clusters must the child pick to fill it exactly? The child rakes them down in the grove and fills it. (N2)
 3. **How many crates?** The whole order, in crates. (N3)
 4. **Too heavy for the moss.** A full crate tears springmoss. The child splits its pods into bundle sacks a walker can carry, as many in each as the weighing hook's red mark allows (N4). Then the run needs a route.
