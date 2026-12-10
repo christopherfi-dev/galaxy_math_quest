@@ -2364,3 +2364,11 @@ These are Marc's words, tidied. They are not on the form above.
 
 - **Marc:** "We may need to pause things again. My wife is using Claude... I don't want to waste [the] entire five hour limit while she's using it. So we may need to find a natural stopping point for this project until I come back and say go..."
 - **Done:** every thread was told to commit, note where it stopped, push and stop. The full run was stopped. The restart steps are in the main handoff §3.000.
+
+### 10 December, evening — server 0.4.5 built (the help-after-a-miss builder)
+
+- **From Marc's "Yes to both"** of 10 December, and "Go. Begin all." [Source]
+- **Done:** the game's calls no longer replace the Desk's log-in cookie (the fault of 7 December), and the Desk clears its "not the teacher password" line after a good log-in. The checks fail on 0.4.4 and pass on 0.4.5. All 24 server tests pass.
+- **Marc's steps:** `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md`: two files, back them up, download, check fingerprints, put them in place, check on the Desk with the game open in another tab.
+- **Still open [Proposal]:** the very first cadet log-in in a browser that has never had one still logs the Desk out once (found by reading the code; not tested). Option: no cookie for a cadet's log-in at all; cost: every test and tool that logs a cadet in by cookie must change.
+
