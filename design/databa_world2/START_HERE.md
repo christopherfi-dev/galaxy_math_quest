@@ -17,6 +17,7 @@
 | `MAP_AND_CONTENT.md` | 12 screens (HE01–HE12), ways out, things to take, picture states. Machine copy: `data/world_graph.json`. |
 | `PUZZLES_AND_SCOPE_SEQUENCE.md` | D1–D5: where the data lives in the world, the per-child numbers, help after a miss, and how the child's own data decides Weighing Day. |
 | `HETHRA_Facts_To_Keep.md` | One page of facts to keep. |
+| `SLICE_2.md` | **For the builder:** D2–D5 to Weighing Day and the keepsake card; all four looks for every thing; pictures to add; acceptance checks. |
 | `SLICE_1.md` | **For the builder:** HE01–HE06 and D1 (the storm watch), DRAFT lines, things with look lines, pictures, the "Before you build" list, acceptance checks. |
 
 ## Checks

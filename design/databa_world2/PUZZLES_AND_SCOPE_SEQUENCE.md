@@ -45,25 +45,25 @@ No line names graphs, scales or measuring as a lesson.
 
 **Story reason:** Teffin says Lowfold is filling with grit. Oolu: "One drift is not a year." The poles in each valley show how deep the grit is.
 **What the child does:** reads four poles in each valley, in hands (equal bands); plants the fresh pole; answers "Which valley's deepest grit is deeper, and by how many hands?"
-**Numbers:** each pole 1–8 hands; one deepest pole in each valley; the two valleys' deepest differ.
+**Numbers:** each pole has **nine** equal bands, so "bands still showing" (9 − *g*) can never equal the grit (*g*); grit 1–8 hands; one deepest pole in each valley; the two valleys' deepest differ, and the difference is never equal to either valley's deepest (so its miss lines never clash). [Updated by `SLICE_2.md`.]
 
 ## D3. The herd (slice 3; 3.MD.3, scale)
 
 **Story reason:** half the herd grazes a day in each valley; they come home full or thin.
 **What the child does:** sorts each half in the fold (full or thin), paints the count pole (one band for two gumbals; a pole has ten bands, so one band a gumbal would not fit), and answers "How many more came home full from Lowfold than from Thornmouth?" (or the other way round).
-**Numbers:** each half 12–20 gumbals (even); full and thin even, 2 or more; the two valleys' full counts differ.
+**Numbers:** each half 14–20 gumbals (even); full and thin even, 2 or more; at least one pen holds more than ten (so one band a gumbal cannot fit a ten-band pole); the two valleys' full counts differ, and the difference is never equal to either count. [Updated by `SLICE_2.md`.]
 
 ## D4. The grass (slice 3; 3.MD.4)
 
 **Story reason:** Lowfold's grass is sweet but short; Thornmouth's is tough but long. Will there be enough?
-**What the child does:** measures eight blades in each valley with the grass stick. Each blade ends exactly on a whole, half or quarter mark (the game draws them so; no rounding in this first line plot). On a marked plank, from 1 to 4 notches in quarters, the child sets a pebble above each length. Questions: the most common length; how many blades are longer than 2 notches; how much longer the longest blade is than the shortest.
+**What the child does:** measures eight blades in each valley with the grass stick. Each blade ends exactly on a whole, half or quarter mark (the game draws them so; no rounding in this first line plot). On a marked plank, from 1 to 4 notches in quarters, the child sets a pebble above each length. Questions: the most common length in each valley; how many of Thornmouth's blades reach three notches or more. (No "how much longer" question: subtracting quarters is beyond 3.MD.4.) [Updated by `SLICE_2.md`.]
 **Numbers:** Lowfold blades 1 to 2½ notches, Thornmouth 2 to 4 notches; each valley has one most common length.
 **After a miss** (a pebble on the wrong mark): the blade lies along the stick again and the game shows where its tip ends. **Show me:** a gumbal's ear tuft against the stick, together.
 
 ## D5. Weighing Day (slice 4; 3.MD.3)
 
 **Story reason:** the families choose.
-**What happens:** the child stands at the Weighing Stone with the board, the poles and the plank. Each family asks one question, answered from the child's data. Then the families press their hands flat on the ground and choose.
+**What happens:** the child stands at the Weighing Stone with the board, the poles and the planks. Four families ask four questions (all storms this season; the grit difference; all thin gumbals; whose grass is mostly longer), answered from the child's data; the questions and their help are in `SLICE_2.md`. Then the families press their hands flat on the ground and choose.
 **The verdict comes from the child's own data** [Proposal]: three findings each point to a valley (the storm side; the deeper grit; more full gumbals). The valley with two or three points is chosen. The check shows both valleys can win (about 6 seeds in 10 Lowfold, 4 in 10 Thornmouth). Oolu is right for some children and Teffin for others. The year line on the Weighing Stone is carved where this child's data says it will be.
 
 ## Order and levels

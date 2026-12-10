@@ -19,17 +19,20 @@ def d1(rng):
         if min(before) < 1: continue
         return dict(counts=c, live=live, before=before)
 
+POLE_BANDS = 9    # a drift pole has nine equal bands, so "bands showing" (9 - g) is never the grit (g)
+COUNT_BANDS = 10  # a count pole has ten bands, one band for two gumbals
+
 def d2(rng):
     while True:
         L = [rng.randint(1, 8) for _ in range(4)]; T = [rng.randint(1, 8) for _ in range(4)]
-        if max(L) != max(T) and L.count(max(L)) == 1 and T.count(max(T)) == 1:
+        if max(L) != max(T) and L.count(max(L)) == 1 and T.count(max(T)) == 1 and abs(max(L) - max(T)) not in (max(L), max(T)):
             return dict(lowfold=L, thornmouth=T)
 
 def d3(rng):
-    n = rng.choice(range(12, 21, 2))                # each half of the herd
+    n = rng.choice(range(14, 21, 2))                # each half of the herd (14 or more, so some count passes ten)
     while True:
         fl = rng.choice(range(2, n, 2)); ft = rng.choice(range(2, n, 2))
-        if fl != ft: return dict(n=n, full_low=fl, full_thorn=ft, thin_low=n - fl, thin_thorn=n - ft)
+        if fl != ft and max(fl, ft, n - fl, n - ft) > COUNT_BANDS and abs(fl - ft) not in (fl, ft): return dict(n=n, full_low=fl, full_thorn=ft, thin_low=n - fl, thin_thorn=n - ft)
 
 def d4(rng):
     def blades(lo, hi):
@@ -73,6 +76,20 @@ def check(ch):
         if any(not 4 <= x <= 16 for x in v): e.append("D4 range")
         m = Counter(v).most_common()
         if len(m) > 1 and m[0][1] == m[1][1]: e.append("D4 mode tie")
+    # Slice 2 (D2-D5)
+    for v in (g["lowfold"], g["thornmouth"]):
+        if any(POLE_BANDS - x == x for x in v): e.append("D2 bands showing = grit")
+    dd = abs(max(g["lowfold"]) - max(g["thornmouth"]))
+    if dd in (max(g["lowfold"]), max(g["thornmouth"])): e.append("D2 difference = a valley's deepest")
+    cnts = [h["full_low"], h["full_thorn"], h["thin_low"], h["thin_thorn"]]
+    if max(cnts) <= COUNT_BANDS: e.append("D3 one band a gumbal would fit")
+    if any(x // 2 > COUNT_BANDS for x in cnts): e.append("D3 count pole too short")
+    fd = abs(h["full_low"] - h["full_thorn"])
+    if fd == fd // 2 or fd in (h["full_low"], h["full_thorn"]): e.append("D3 difference answers clash")
+    long3 = sum(1 for x in d["thornmouth"] if x >= 12)
+    if any(x >= 12 for x in d["lowfold"]): e.append("D4 Lowfold blade 3 notches or more")
+    total = sum(c); thin = h["thin_low"] + h["thin_thorn"]
+    if total // 2 == total or thin == h["thin_low"] or thin == h["thin_thorn"]: e.append("D5 answers clash")
     w, votes = verdict(ch)
     if max(votes.values()) < 2: e.append("D5 no majority")
     return e, w
