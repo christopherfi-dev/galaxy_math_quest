@@ -21,7 +21,7 @@ Everything new here is **[Proposal]**. Facts kept from the draft are marked **[D
 
 ## The Pellifers [Draft B, with additions]
 
-- About as tall as an eight-year-old, with long thin legs, wide flat feet, and big round eyes that see well in blue light. Grey-green skin, like wet reeds. They speak softly and **hum while they work** [Draft B].
+- About as tall as an eight-year-old, with long thin legs, wide flat feet, and big round eyes that see well in blue light. Grey-green skin, like wet reeds. They speak softly and **click their tongues softly while they work** [Draft B had humming; changed after the sameness check, 10 December: humming is Tamber's].
 - They are careful and patient, and proud of their mirrors. **A Pellifer child learns to tilt a hand mirror before it learns to swim** [Draft B].
 - **They build tall.** Every home stands on tall legs of black reed-wood, and families pull the ladder up at Darkfall. Neighbours visit by rope bridges between the houses [Draft B].
 - **They steer light.**
@@ -74,7 +74,7 @@ In Hollowreach, doorsteps are going dark. Ostra Vell is worried and a little cro
 
 | Who | Who they are | How they speak |
 |---|---|---|
-| **Ostra Vell**, the Mirror Keeper | Old for a Pellifer, bent back, very bright eyes [Draft B]. Keeps the Moonwell and the Panel Book. | Short and exact. Proud. She hums one note when she is thinking. Calls the child "traveller". |
+| **Ostra Vell**, the Mirror Keeper | Old for a Pellifer, bent back, very bright eyes [Draft B]. Keeps the Moonwell and the Panel Book. | Short and exact. Proud. She taps her hand mirror with one finger when she is thinking. Calls the child "traveller". |
 | **Tib Dask** | A Pellifer boy, about the child's age, fast with a hand mirror. | Quick words that trip over each other; honest once he starts. |
 | **Bram Dask** | Tib's father, a reed-cutter. He covers for his son. | Gruff, few words. |
 | **Granny Wenna Dask** | Tib's grandmother. Her ladder sank first. | Slow, warm, in pictures: "the mud has been at my ladder like a hungry dribbet." |
@@ -84,7 +84,7 @@ All names are new to GMQ (searched on 10 December).
 
 ## Tone
 
-- Night-blue and silver, warm windows on stilts, the hum of working people.
+- Night-blue and silver, warm windows on stilts, the soft tongue-clicks of working people.
 - Never scary. The mud is sticky, never deadly: a wrong step means a muddy leg and a scramble back to firm ground [Draft B].
 - Second person, present tense, short sentences, in the drafts' words (glimmerstone, ironslate, Darkfall, splaywalks, skeelers, dribbets).
 

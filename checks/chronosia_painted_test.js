@@ -22,6 +22,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
     await p.goto(file || FILE); await sleep(700); return { ctx, p, errs }; };
+  /* After a reopen, the game builds its painted screens from its drawing loop (requestAnimationFrame: cpDraw, cpEnsure). Late in a long run, headless Chromium
+     sometimes gives a page opened just after another closed no animation frames at all, so the screens are never built (the flaky step at the reopen, 10 December).
+     A child's visible page always gets frames. So: wait up to 5 s; if nothing is built, record what the page says about itself, bring it to the front, and wait again. */
+  const built = async p => { const has = () => p.evaluate(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api)).catch(() => false);
+    for (let i = 0; i < 20; i++) { if (await has()) return; await sleep(250); }
+    const why = await p.evaluate(() => new Promise(res => { let f = 0; requestAnimationFrame(() => f++); setTimeout(() => res({ visible: document.visibilityState, focus: document.hasFocus(), frames: f, mode: S && S.mode }), 1000); })).catch(e => 'ERR ' + e.message);
+    await p.bringToFront(); for (let i = 0; i < 80; i++) { if (await has()) break; await sleep(250); }
+    console.log(`note: after a reopen, no painted screens in 5 s (${JSON.stringify(why)}); after bringing the page to the front: ${await has() ? 'built' : 'still none'}`); };
   const T = p => ({
     read: () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }),
     last: () => p.evaluate(() => lines.slice(-1)[0].text || ''),
@@ -177,7 +185,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.place('meterwood'); await t.idle(); const ex = await p.evaluate(() => CPAINT.api.ROOMS.meterwood.spots.find(s => s.id === 'mwEast').box); await t.tap((ex[0] + ex[2]) / 2, (ex[1] + ex[3]) / 2); await t.idle(); await sleep(400);
     want('J arch: arriving says it stands whole (DRAFT)', (await t.st()).room === 'arch' && /stands whole/.test(await t.last()), await t.last());
     want('J arch: no page errors', !errs.length, errs.join(' | '));
-    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); for (let i = 0; i < 80 && !(await p.evaluate(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api)).catch(() => false)); i++) await sleep(250);      /* the game builds its painted screens (a plain loop: waitForFunction stalled late in a long run) */ await sleep(600); await t.place('arch'); await t.idle(); v = await look();
+    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await built(p); await sleep(600); await t.place('arch'); await t.idle(); v = await look();
     want('J arch: after closing and opening the game, still mended', /ka4w_/.test(v.bg) && v.through && v.fronts === 3, v);
     want('J arch: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
 
@@ -213,7 +221,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(4500); v = await pv('lane', 'childPink'); want('K lane: then they stand where they play', !v.run && v.x === 1720 && v.y === 885, v);
     if (OUT) await p.screenshot({ path: path.join(OUT, 'people_lane_evening.png') });
     want('K: no page errors', !errs.length, errs.join(' | '));
-    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); for (let i = 0; i < 80 && !(await p.evaluate(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api)).catch(() => false)); i++) await sleep(250);      /* the game builds its painted screens (a plain loop: waitForFunction stalled late in a long run) */ await sleep(600); await t.place('lane', 1000, 940); await sleep(600);
+    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await built(p); await sleep(600); await t.place('lane', 1000, 940); await sleep(600);
     v = await pv('lane', 'childPink'); want('K lane: after closing and opening the game, the children do not run out again', v && !v.runs && v.x === 1720, v);
     want('K: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
 

@@ -46,28 +46,28 @@ Small round creatures with ridged shells, the size of a fist. They bask on warm 
 ## The trouble [Draft B, with changes]
 
 - **Little Kettle has gone silent.** Old Grumble fired, Featherfall fired, then no rattle: Copperthroat fired instead, early and too strong. The turning is now **four**.
-- **Odrin Wey's wait-wheel no longer tells the truth.** Nobody knows which stones are safe.
+- **Corvel Wey's wait-wheel no longer tells the truth.** Nobody knows which stones are safe.
 - **Copperthroat fires harder.** Quenna Dulse's bread came out black twice. The wash-house vent goes cold. The pipes knock.
 - **Six salt-gatherers wait on the far side.** Their salt keeps Kettlestep's bread and fish good through the cold months. They are not lost: they wait at the far edge, because their wheel and their strips show the old turning. One of them dropped her strip under the Bakehouse bench on the way out [Proposal: they are waiting, not missing].
-- **Why Kettle is silent** [Proposal; the draft left it open]: on the way out, a young gatherer, **Pirro**, slipped near Kettle's rim and a block of salt from the last trip rolled into its throat. Salt plugs it. Far below, Kettle still bubbles. Poured water, at the moment Kettle should fire, will melt the plug.
+- **Why Kettle is silent** [Proposal; the draft left it open; changed after the sameness check, 10 December, so that no child is to blame, as Tib is in Orrindell]: once in a long while, when the wind blows from the salt pans, salt spray settles in a resting spout's throat and crusts hard. This time it crusted in Little Kettle. Far below, Kettle still bubbles. The gatherers know the old saying: "Salt melts in hot water." Poured water, at the moment Kettle should fire, will melt the plug.
 
 ## The main quest: the Broken Turning
 
-1. **The new turning** (P1, slice 1). At the Flats' edge, the child watches the spouts fire, by the gurgles, the ollops and the mist, and lays the colour patches in order on a blank strip. The turning is four. The child sets Odrin's wheel to skip Kettle, and Odrin asks which spout will fire on a fire to come.
-2. **Yawn's fires** (P2, slice 1). Yawn is last in every turning of four. Odrin wonders aloud whether Yawn could fire on a certain fire, and why.
+1. **The new turning** (P1, slice 1). At the Flats' edge, the child watches the spouts fire, by the gurgles, the ollops and the mist, and lays the colour patches in order on a blank strip. The turning is four. The child sets Corvel's wheel to skip Kettle, and Corvel asks which spout will fire on a fire to come.
+2. **Yawn's fires** (P2, slice 1). Yawn is last in every turning of four. Corvel wonders aloud whether Yawn could fire on a certain fire, and why.
 3. **The crossing** (P3, slice 2). The child crosses the Flats stone by stone, standing on a safe colour before each fire; or takes the Rim Ledge, leaving when Grumble's mist has cleared.
-4. **The gatherers' strip** (P4, slice 2). The gatherers' old strip goes round in fives; the child's new strip in fours. The child shows them that four rounds of their strip and five rounds of the new one make the same number of fires. Then Odrin's count since they left: so many turnings of four, worked out as five turnings and the rest.
-5. **Little Kettle** (P5, slice 2). The child finds the salt plug. Water from the Wait-House jar, poured right after Featherfall fires (Kettle's place in the turning), melts it. Kettle rattles. The turning is five again. The child sets the wheel back, and Odrin asks when Old Grumble will next fire.
-6. **The payoff.** The gatherers cross home on the old safe stones. Quenna's bread comes out golden. Every pipe is warm. Odrin gives the **keepsake card**.
+4. **The gatherers' strip** (P4, slice 2). The gatherers' old strip goes round in fives; the child's new strip in fours. The child shows them that four rounds of their strip and five rounds of the new one make the same number of fires. Then Corvel's count since they left: so many turnings of four, worked out as five turnings and the rest.
+5. **Little Kettle** (P5, slice 2). The child finds the salt plug. Water from the Wait-House jar, poured right after Featherfall fires (Kettle's place in the turning), melts it. Kettle rattles. The turning is five again. The child sets the wheel back, and Corvel asks when Old Grumble will next fire.
+6. **The payoff.** The gatherers cross home on the old safe stones. Quenna's bread comes out golden. Every pipe is warm. Corvel gives the **keepsake card**.
 
 ## The characters
 
 | Name | Who | Voice |
 |---|---|---|
-| **Odrin Wey** [Draft B] | Keeper of the wait-wheel. Loud voice, red scarf. Worried. | Booming, then quiet when he is thinking: "The wheel always told the truth. Always." |
+| **Corvel Wey** [Draft B] | Keeper of the wait-wheel. Loud voice, red scarf. Worried. | Booming, then quiet when he is thinking: "The wheel always told the truth. Always." |
 | **Quenna Dulse** [Draft B] | The baker. Never needs a fire. | Brisk, floury, kind: "Black bread again. Black!" |
 | **Ivet** [Proposal] | Leader of the salt-gatherers. | Steady, practical. |
-| **Pirro** [Proposal] | The youngest gatherer; dropped the strip; knows about the salt block. | Embarrassed, then brave. |
+| **Pirro** [Proposal] | The youngest gatherer; dropped his strip and lost a boot on the way out. | Shy, then eager: he wants to help pour. |
 
 ## The voice
 

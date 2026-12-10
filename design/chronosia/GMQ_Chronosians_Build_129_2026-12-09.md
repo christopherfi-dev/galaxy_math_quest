@@ -141,3 +141,68 @@ The main thread stopped the work for the week (Marc's tokens). Branch: `claude/c
 - **Pictures:** `proposals/pictures_chronosians_129/v129_3_*` at three sizes.
 
 **The game's label:** "Sketch version 130", from the merge. The main thread sets the final label.
+
+---
+
+## 129.4: the old climber's candle and snail, help after a miss (10 December)
+
+**Source:** Marc, 10 December, night: the main thread decided "B" on Marc's word (`INFO_FROM_MARC.md`, the last entry, item 6). The layout: `proposals/GMQ_Help_After_Miss_Build_132_v1_2026-12-10.md` §8. The engine: version 132's (`hxTog`, `HXJOB`, `HXEX`).
+
+**What changed**
+- **Her first words stay.** "This mountain ages backward. Climb, and it grows younger. A younger mountain is a smaller mountain." She smiles. "Talk to me again when you are ready to climb." (The last sentence is new, DRAFT.) The candle and snail are gone from her first words.
+- **A miss** on her sheet is a plan that does not fit the trail chosen ("Tell her" with all three boxes filled). Taking a slower trail with the right numbers is not a miss: the child climbs and finds a bare top, as before.
+- **What a miss says** (it said only a count before, "2 of your 3 numbers do not fit"). All DRAFT:
+  - wrong minutes: "After 30 minutes, you are 30 m up. The top is 42 m. You have not met yet." Or: "… you would be 50 m up. The top is only 36 m. You went past it."
+  - minutes not in tens: "You climb in steps of 10 minutes. 25 minutes is not a step."; 0: "At 0 minutes, you have not started yet."; too long: "After 200 minutes, the top would be gone. That is too long."
+  - right minutes, wrong height: "Your minutes fit. But after 40 minutes, the top is not 36 m."
+  - right minutes and height, wrong years: "Your minutes and height fit. But after 40 minutes, it is not 12 years younger."
+- **Help after a miss:** a quiet "Show me" sits beside Leave from the start (as in every 131 and 132 job). After two misses, the offer line and "Do one together".
+- **Her gran's candle and snail, done together** (`HXEX.candle`, DRAFT): a candle T cm tall burns down b cm each hour; a snail climbs a stick beside it, r cm each hour. The picture: the candle, the snail and a table (Hour, Snail cm, Candle cm).
+  - I do: the first hour (both numbers).
+  - We do: the second hour. The game gives the snail; the child works out the candle.
+  - You do: "After how many hours do they meet?" A wrong answer says what it did: "After 3 hours, the snail is 9 cm up. The candle is 16 cm. Not met yet."
+  - Back to the mountain, where the child left it.
+- **Her nudges stay** (the "Hint" button: four nudges, only when asked), as the offcuts kept the Chief's in 132.
+- **The child's plan is kept** (`c.fd`): the trail and the three boxes stay through the example, leaving, and closing the game. The climb clears them. (Before, leaving the sheet lost them.)
+- **The engine, two small additions** (shared with the help builder):
+  - a typed answer in an example can say what it did (`said`, as a tap already could);
+  - an example's miss line is scrolled into view (on a phone it fell below the desk's edge).
+
+**The example's numbers are never the child's own**
+- **The child's own numbers:** every number the child reads or answers: the top, the three trails' climbs, the log book's two numbers, the notice's years and the nine answers (three trails × minutes, height, years).
+- **The rule:** none of the candle's height, the two hourly numbers, the hours to meet, or the meeting height is one of them. Checked on 20,000 cadets (`help_after_miss_planets_test.js`). Always smaller than the child's mountain.
+- **Kindest first** (shares on 20,000 cadets): her gran's own 20, 2, 3 when free (1%); then both hourly numbers 2 or more and unlike, at most 6 hours, at most 40 cm (53%); then at most 8 hours and 48 cm (41%); then up to 12 hours and 60 cm (5%).
+- **The child's count of 10-minute steps** (never written: the child writes minutes) is avoided too: the example's hours are never one of the three counts, on all 20,000 cadets. The code puts this second, after the rule above, so a cadet who had no such example would still get one; none did.
+- **The miss lines** never show the trail's right height or minutes (checked on 2.5 million lines; `chronosia_climber_help_test.js` checks 20,000 cadets). A height can equal a right number of years or minutes by chance (60 m and 60 minutes): a different unit, so not a giveaway.
+
+**For Marc [Proposal]**
+1. The sheet keeps four buttons: Tell her, Hint (her nudges), Show me and Leave. **Option:** drop Hint now that help after a miss exists. Cost: her own voice in the nudges is lost.
+2. Her new sentence, "Talk to me again when you are ready to climb.", tells the child how to start. **Option:** open the sheet straight after her first words. Cost: the plan opens before the child has looked for the hut and the notice.
+
+**Checks**
+- New `checks/chronosia_climber_help_test.js`: her first words; the miss lines on 20,000 cadets; the plan kept across the example and a reload, cleared by the climb. **PASS.**
+- `help_after_miss_planets_test.js`: the climber added as the tenth job (opens first, two misses, the example, back); the candle's numbers on 20,000 cadets. **PASS.**
+- `finds_test.js` updated: no finished example in her first words; the two new miss lines. **PASS.**
+- The wider run: see "Where I stopped" below.
+
+**Pictures:** `proposals/pictures_chronosians_129/v129_4_*`: the miss, the offer, every step of the example (with a miss in "we do" and in "you do"), the end, back to the sheet. At 1180, 820 and 390.
+
+**Not done, and shortcuts**
+- On a phone the example's picture is small (its table text is about 9 px), like the other examples in this engine. The desk's words carry the same numbers.
+- Not run: an iPad, WebKit, the whole list in `checks/RUN_ALL.md`.
+
+---
+
+## Where I stopped (10 December, later: paused by the main thread)
+
+Branch `claude/chronosia-painted-2026-12-08`. The main thread paused all work (Marc needs the shared usage). The 129.4 work is in `4f908c0`. This note is in the commit after it.
+
+**Done (both jobs of the main thread's brief):**
+- **129.4, the climber's candle and snail** (§129.4 above). Passing: `chronosia_climber_help_test`, `help_after_miss_planets_test` (with the climber and the step-count rule), `help_after_miss_test`, `finds_test`, `parse_check`.
+- **Chronosia's facts page:** `design/chronosia/CHRONOSIA_Facts_To_Keep.md`, with ten facts never to break.
+- **Every Chronosia line checked against it:** `design/chronosia/CHRONOSIA_Lines_Check_2026-12-10.md`. 3 breaks (the Quake Hill sundial's shadow moves before the day turns; Tower Square's lamps glow by day in words only; Tim with one eye and Alex with three in the old canvas Council picture), and 4 questions. Nothing fixed yet.
+
+**Not done:**
+- **Stopped part-way, by the pause:** `chronosia_painted_test` (279 checks). Not run on 129.4: `chronosia_story_test`, `chronosia_test`, `chronosia_walk_test`, `case_test`, `lantern_chain_test`, `xylophora_shapes_test`, `lengthar_test`. Run these first when work resumes. 129.4 touches the climber's sheet and the help engine's typed answers and scroll; nothing else.
+- **"Ready" not yet sent** to the main thread for 129.4 or the facts page, because the run above did not finish.
+- **The three breaks' fixes** wait on the main thread (options and picks are in the lines check).

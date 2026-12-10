@@ -22,14 +22,14 @@ All facts are **[Proposal]**, from Draft B and `WORLD_AND_STORY.md`, unless mark
 ## The people
 | Name | Who |
 |---|---|
-| Odrin Wey | Keeper of the wait-wheel; loud; red scarf |
+| Corvel Wey | Keeper of the wait-wheel; loud; red scarf |
 | Quenna Dulse | The baker |
 | Ivet | Leader of the salt-gatherers |
-| Pirro | The youngest gatherer; dropped the strip; the salt block was his |
+| Pirro | The youngest gatherer; dropped his strip and lost a boot. Nobody is to blame for Kettle: salt spray crusted in its throat |
 All names searched in the repository's text files and `drive/`, 10 December: new.
 
 ## Never
 - Never say "pattern", "multiple", "even number", "times table" or "multiply" as a lesson. The Thessli say turning, fire, every fourth, Yawn's fires.
 - Never show a filled-in table. The child lays strips, steps on stones and pours water.
-- Never draw a number on the wheel, the strips or the stones. Ivet or Odrin says a number aloud when they count.
+- Never draw a number on the wheel, the strips or the stones. Ivet or Corvel says a number aloud when they count.
 - Never use the avoid list (`WORLDS_ALREADY_MADE.md`): no dust-carrying wind, no machines of long-gone makers, no glowing stones, no two suns, no broken gate.
