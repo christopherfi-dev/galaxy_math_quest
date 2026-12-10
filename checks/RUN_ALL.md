@@ -655,4 +655,5 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - **On newer heads, run alone:**
   - PASS on a06eef0: `station_playthrough_test` (it failed on 26faf3e because the test was stale; fixed in 136), `log_more_test`, `voltara_quest_test`.
   - PASS on db0d173: `ossaline_test` (322).
+- **Saves carried across versions, re-run alone on 5d2ed64** (the run's own pass lost its folder): `class_update_test` from the class link (124.21) to 135, PASS; from the old preview (129) to 135, PASS.
 - **Open, the reopen fault (135.5):** a reopened game sometimes starts fresh (mode intro) late in long tests. It is seen in `tamber_test` (F130, I), `chronosia_painted_test` (K) and `geometrica_test` (C).
