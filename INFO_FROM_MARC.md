@@ -2393,3 +2393,18 @@ These are Marc's words, tidied. They are not on the form above.
 - **Decided by the main thread** (on Marc's word of 10 December, night):
   - The worlds writer builds Ossaline itself, as version 140. One thread then owns that world from first draft to game.
   - First, the writer runs a **sameness check** across the five new worlds (Tamber, Orrindell, Pomberra, Hethra, Ossaline): pressure, place, tool, culprit, helpers, payoff, names, sense words. The later world changes, never the earlier one. Small changes to Orrindell or Pomberra slice 1 are listed at the top of their START_HERE, so their builders see them. Why: fresh writers drift to Tamber's ideas, and four worlds came from one writer in one day.
+
+### 11 December — 134.1 and 134.2 merged (the word book); Voltara's story faults decided (the main thread)
+
+- **Merged** (b44b1b6): 134.1 (the energy store's labels fit; the cadet stands beside the Council) and 134.2 (maths words B on Tally and Voltara, and the word book in More). Voltara's six "Maths word" boxes are gone. Every new Voltara line fits the 107 px words box; two Tally lines grew too tall and go into the story builder's Tally pass.
+- **Decided by the main thread** (on Marc's word of 10 December, night), from the story builder's Voltara line check (`design/voltara/VOLTARA_Facts_To_Keep.md`). Built in 134.3:
+  1. Buying supplies at the trade beacon mends the tower so it stops getting weaker. It does not light the city; the lights still wait for the cadet's plan. No numbers change.
+  2. The landing line follows the city as the cadet left it.
+  3. Nomad Hollow stays east, past Factory Row (the child walks the map); the door's words change.
+  4. "You choose" stays: the child decides, and the Council lives with the choice.
+  5. Two storms: the Nomads came in one long ago and drew a little power quietly; the new storm weakened the tower, so now there is not enough for everyone.
+  6. Voltara's message says "some of our energy is going missing" (not "people"), and the Council waits in the Council Hall.
+  7. Lumi speaks for the Council in every step.
+  8. The "You earn a card" lines go, as long as the card pop-up shows the card.
+  9. Lines that name a step of the maths before the first try become Lumi's questions; help after a miss may name the step.
+  10. "Your teacher is the Commander": kept if it is Marc's own words (then the Council calls the child "Cadet"); otherwise changed.
