@@ -84,4 +84,21 @@ for case in P['lift']['cases']:
 want('lift: you (20) can be levelled on the balance with the nine stones', any(sum(c) == YOU for r in range(1, 10) for c in itertools.combinations(STONES, r)))
 want('lift example: a jar of 7 levels with 4 + 2 + 1, and 4 + 2 + 1 again from the second set (the swap)', 4 + 2 + 1 == 7 and STONES.count(4) >= 2 and STONES.count(2) >= 2 and STONES.count(1) >= 2)
 want('lift example: the wrong stones in its last step (2, 4) tip the beam (8, 10 > 7)', 4 + 2 + 2 > 7 and 4 + 2 + 4 > 7)
+# ---- 6. [135.1] the keeper's map as built: 8 by 4 square cells (the main thread's Proposal), two 4 by 4 panes and one 8 by 2 pane
+want('the game: the map frame 8 by 4, panes 4x4, 4x4, 8x2 (and the package\'s 6 by 4 kept in TMPN_PKG)', 'W: 8, H: 4, panes: [[4, 4], [4, 4], [8, 2]]' in G and "TMPN_PKG = { W: 6, H: 4, panes: [[3, 4], [3, 4], [6, 2]] }" in G)
+def tiles(W, H, panes):
+    def go(used, rest):
+        if len(used) == W * H: return True
+        if not rest: return False
+        p0, others = rest[0], rest[1:]
+        for w, h in {(p0[0], p0[1]), (p0[1], p0[0])}:
+            for x in range(W - w + 1):
+                for y in range(H - h + 1):
+                    cells = {(x + i, y + j) for i in range(w) for j in range(h)}
+                    if not cells & used and go(used | cells, others): return True
+        return go(used, others)
+    return go(set(), panes)
+want('map: two 4 by 4 squares cover the 8 by 4 frame', tiles(8, 4, [(4, 4), (4, 4)]))
+want('map: an 8 by 2 and a 4 by 4 have as much glass (32) but cannot cover it', 8 * 2 + 4 * 4 == 32 and not tiles(8, 4, [(8, 2), (4, 4)]))
+want('map: the package\'s 6 by 4 works the same way (3x4 + 3x4 yes; 6x2 + 3x4 no)', tiles(6, 4, [(3, 4), (3, 4)]) and not tiles(6, 4, [(6, 2), (3, 4)]))
 print(f'{n - len(bad)} of {n} checks passed'); print('RESULT: ' + ('FAIL' if bad else 'PASS')); sys.exit(1 if bad else 0)
