@@ -444,7 +444,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 .tjgot { margin: 4px 0; padding: 4px 8px; border-left: 4px solid #5aa36a; background: rgba(90,163,106,.10); border-radius: 6px; } .tjgot p { margin: 2px 0; font-size: .98rem; }
 .tjwho { margin: 6px 0 0; font-weight: 700; color: #b5541c; } .tjshow { margin: 4px 0; padding: 6px 10px; border: 2px dashed #e8a33a; border-radius: 10px; background: rgba(255,227,107,.18); }
 .tjido { font-weight: 600; } .tjpick { flex-wrap: wrap; gap: 6px; }
-/* [v131] the station's examples, done together, on its dark desk */ .toy .tjwho { color: #ffb23e; } .toy .tjgot { background: rgba(111,208,138,.10); border-left-color: #6fd08a; } .toy .tjshow { border-color: #ffb23e; background: rgba(255,178,62,.10); } .toy .hxoffer .hxline { margin: 4px 0 0; }
+/* [v131] the station's examples, done together, on its dark desk */ .toy .tjwho { color: #ffb23e; } .toy .tjgot { background: rgba(111,208,138,.10); border-left-color: #6fd08a; } .toy .tjshow { border-color: #ffb23e; background: rgba(255,178,62,.10); } .toy .hxoffer .hxline { margin: 4px 0 0; } @media (max-width: 560px), (max-height: 560px) { .toy #hxshow.quiet { padding: 5px 9px; font-size: .82rem; } .toy .field:has(> #hxshow.quiet):not(:has(input)) { flex-wrap: nowrap; } }      /* [v132] the quiet "Show me" never pushes a job's buttons onto a second line on a phone (the picture keeps its room) */
 #tjob .tjpage .tjbatt { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } @media (max-width: 600px) { #tjob .tjbatt .tj9folk, #tjob .tjbatt .tj9cals { display: none; } #tjob .tjbatt .tjline { font-size: 1rem; padding: 2px 0; } } #tjob .tjpage .tj7exs { overflow: auto; min-height: 0; flex: 1 1 auto; align-content: flex-start; } #tjob .tjitem { margin: 4px 0; font-size: 1.25rem; } #tjob .tjitem b { background: #fffdf6; border: 2px solid #8a6a3a; border-radius: 8px; padding: 2px 10px; } #tjob .tjbin { font-size: 1.15rem; padding: 8px 10px; min-height: 64px !important; } #tjob .tjbin span { font-size: 1.05rem; } #tjob .tjbatt .tjline { font-size: 1.35rem; padding: 6px 0; } #tjob .tjbatt .tj9box { flex: 1 1 0; } #tjob .tjbin[data-t] { cursor: pointer; outline: 3px dashed #e8a33a; outline-offset: -3px; } #tjob .tjbin { min-height: 44px; }
 #tjob .tjline { font-size: 1.1rem; padding: 2px 0; border-bottom: 1px dashed #c9b48a; } #tjob .tjempty { opacity: .7; font-style: italic; }
 #tjob .tjturn { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; }
@@ -3173,7 +3173,8 @@ const hxMisses = job => HX().miss[job] || 0;
 const hxOffered = job => hxMisses(job) - (HX().at[job] || 0) >= 2;
 /* job: [the example, how to go back to the job] */
 const HXJOB = { fuel: ['hiker', () => startFuel()], drones: ['oddlock', () => startDrones()], alloc: ['gems', () => olStart('alloc')], species: ['farm', () => startSpecies()],
-  hop: ['rover', () => startHop()], blocks: ['baker', () => empShow()], cargo: ['bags', () => startCargo()], judge: ['dorr', () => startJudge()] };
+  hop: ['rover', () => startHop()], blocks: ['baker', () => empShow()], cargo: ['bags', () => startCargo()], judge: ['dorr', () => startJudge()],
+  scale: ['jar', () => startScale()], tide: ['gate', () => startTide()], gear: ['toywheel', () => startGear()], coug3: ['cclock', () => cqStart('cougar')], split: ['mat', () => xSplit()], paths: ['garden', () => startPaths()], shapes: ['tri', () => xShBoard()], hall: ['peg', () => lHall()], rod: ['rope', () => lRod()] };
 let HXNOW = null;      /* for the tests: the example open now, the step, and whose turn */
 function hxMount(job) { HXNOW = null; const w = widget; if (!w) return; w.hxJob = job; w.hxSeen = w.miss || 0; hxDraw(); }
 /* the quiet "Show me" sits beside Leave; after a second miss it moves under the job's line, with the offer */
@@ -3192,7 +3193,21 @@ function hxShowMe(job) { const H = HX(), J = HXJOB[job]; if (!J) return; H.at[jo
   HXEX[key](J[1]); }
 /* [v131] the example's numbers are never this child's numbers: each example takes the first set that shares no number with the child's own job.
    Checked on 20,000 cadets in checks/help_after_miss_test.js. Kept with the example (S.hx.ex[key].n), so an example left half-way keeps its numbers. */
+/* [v132] the rover's routes: a start, then three days. No leg runs over or beside another (checked in checks/help_after_miss_test.js); each has a left or a down */
+const HXROVER0 = [[[1, 1], [3, 1], [-1, 3], [2, -1]], [[5, 1], [-3, 1], [1, 3], [2, -1]], [[1, 5], [3, -1], [-1, -3], [2, 1]], [[5, 5], [-3, -1], [1, -3], [2, 2]], [[1, 2], [3, 2], [1, -3], [-2, 1]], [[2, 1], [3, 1], [-1, 3], [-3, 1]]];
+const HXROVER = [c => c, c => [[6 - c[0][0], c[0][1]], ...c.slice(1).map(d => [-d[0], d[1]])], c => [[c[0][0], 6 - c[0][1]], ...c.slice(1).map(d => [d[0], -d[1]])], c => [[6 - c[0][0], 6 - c[0][1]], ...c.slice(1).map(d => [-d[0], -d[1]])]].flatMap(f => HXROVER0.map(f));      /* and their mirror images */
 const HXNUM = {
+  mat: () => { const o = xSplitN(XY().seed), ans = new Set([o.P, o.a * o.b1, o.a * o.b2]), sides = new Set([o.a, o.b, o.b1, o.b2]), C = [];      /* its square counts are never the skin's answers; not the skin's rectangle; smaller; sides unlike the skin's where it can */
+    for (let a = 2; a <= 4; a++) for (let x = 2; x <= 4; x++) for (let y = 2; y <= 5; y++) if (x !== y && a * (x + y) < o.P && ![a * x, a * y, a * (x + y)].some(v => ans.has(v)) && !((a === o.a && x + y === o.b) || (a === o.b && x + y === o.a))) C.push([a, x, y]);
+    C.sort((p, q) => [p[0], p[1], p[2], p[1] + p[2]].filter(v => sides.has(v)).length - [q[0], q[1], q[2], q[1] + q[2]].filter(v => sides.has(v)).length || p[0] * (p[1] + p[2]) - q[0] * (q[1] + q[2]));
+    return C[0] || [3, 2, 4]; },
+  toywheel: () => { const g = cGearsN(C().seed);      /* the toy's teeth, notches and turns are never the door's */
+    return [[4, 12], [3, 12], [5, 15], [2, 10], [3, 9], [5, 10], [2, 8], [4, 8], [3, 15]].find(([t, n]) => t !== g.a && n !== g.big && n / t !== g.k && 2 * t !== g.big && n / t !== g.a) || [3, 12]; },
+  jar: () => { const n = lanNums(), mine = new Set([n.p, n.L, 4 * n.p, 4 * n.p + n.L, 2 * n.p, 3 * n.p]), C = [];      /* a scoop, a lid; the jar and lid make 60 to 90 grams: one 50 and some 10s */
+    [[30, 20], [20, 30], [25, 10], [35, 20], [30, 10], [25, 20], [20, 20], [40, 10]].forEach(c => C.push(c)); for (let sc = 15; sc <= 40; sc += 5) for (let lid = 5; lid <= 40; lid += 5) if ([60, 70, 80, 90].includes(2 * sc + lid)) C.push([sc, lid]);
+    return C.find(([sc, lid]) => ![sc, 2 * sc, lid, 2 * sc + lid].some(v => mine.has(v))) || [30, 20]; },
+  rover: () => { const R = S.hopR, mine = new Set(R ? R.pts.map(q => q.join()) : []), pts = c => { const P = [c[0]]; c.slice(1).forEach(d => { const q = P[P.length - 1]; P.push([q[0] + d[0], q[1] + d[1]]); }); return P; };
+    return HXROVER.find(c => pts(c).slice(1).every(q => !mine.has(q.join()))) || HXROVER[0]; },
   hiker: () => { const F = S.fuelP, bad = new Set(F ? [F.T, ...F.R1, ...F.R2, F.a1, F.a2, F.b1, F.b2, F.b3, F.r] : []), T = F ? F.T : 99;      /* a hike smaller than the tank, none of its 7 numbers the child's */
     for (const a of [40, 50, 30, 45, 35, 55, 60, 42, 48, 52, 36, 44, 38, 46, 54, 58]) { if (a >= T || bad.has(a)) continue;
       for (let u1 = 11; u1 <= 19; u1++) for (let f = 10; f <= 25; f++) for (let u2 = 21; u2 <= 39; u2++) { const b1 = a - u1, b2 = b1 + f, b3 = b2 - u2; if (b3 < 5) continue;
@@ -3227,16 +3242,17 @@ function hxTog(o, back) { const H = HX(), s = H.ex[o.key] = H.ex[o.key] || { k: 
   const kind = st.kind || 'num', we = st.who === 'we'; HXNOW = { key: o.key, k: s.k, who: st.who, kind, ans: st.ans };
   const box = kind === 'num' ? `<div class="field"><input id="hxn" class="sm" inputmode="numeric" maxlength="4" aria-label="Your answer" autocomplete="off"><button class="btn" type="button" id="hxok">Check</button></div>`
     : kind === 'pair' ? `<div class="field"><span class="note" style="display:inline">(</span><input id="hxa" class="sm" inputmode="numeric" maxlength="2" aria-label="along" autocomplete="off"><span class="sep">,</span><input id="hxb" class="sm" inputmode="numeric" maxlength="2" aria-label="up" autocomplete="off"><span class="note" style="display:inline">)</span><button class="btn" type="button" id="hxok">Check</button></div>`
+    : kind === 'time' ? `<div class="field"><span class="tbox"><input id="hxa" inputmode="numeric" maxlength="2" aria-label="hour" autocomplete="off"><b>:</b><input id="hxb" inputmode="numeric" maxlength="2" aria-label="minutes" autocomplete="off"></span><button class="btn" type="button" id="hxok">Check</button></div>`
     : kind === 'pick' ? `<div class="field">${st.opts.map((x, i) => `<button class="btn quiet" type="button" data-hxpick="${i}">${x}</button>`).join('')}</div>` : '';
   const words = st.ask + (we && st.show ? ' ' + st.show : '');
   page(o.pic(s.k, { glow: we, bad: s.bad }), `<p class="tjwho">${we ? 'Now you, with help' : 'Now on your own'}</p><p class="q">${st.ask}</p>${we && st.show ? `<p class="tjshow">${st.show}</p>` : ''}${box}<div class="msg bad" id="hxmsg" role="status">${s.msg || ''}</div><div class="field">${hxBtn('hxread', 'Read to me', 1)}${hxBtn('hxleave', 'Back to the job', 1)}</div>`);
   on('hxread', () => read(words)); on('hxleave', () => { s.msg = ''; s.bad = null; goBack(); });
-  const check = (val, shown) => { const ok = kind === 'pair' ? val[0] === st.ans[0] && val[1] === st.ans[1] : val === st.ans;
+  const check = (val, shown) => { const ok = kind === 'pair' || kind === 'time' ? val[0] === st.ans[0] && val[1] === st.ans[1] : val === st.ans;
     if (ok) { s.k++; s.msg = ''; s.bad = null; save(); beep(700, .08); return hxTog(o, back); }
     const c = s.h[s.k] = (s.h[s.k] || 0) + 1; s.msg = (shown ? shown + ' ' : '') + st.help[Math.min(c, st.help.length) - 1]; if (kind === 'tap') s.bad = val; save(); beep(160, .2, 'square'); hxTog(o, back); };
   if (kind === 'num') { const go = () => { const raw = ($('hxn').value || '').replace(/[^0-9]/g, ''); if (raw === '') return; check(+raw, `Not ${+raw}.`); };
     on('hxok', go); $('hxn').oninput = () => { $('hxn').value = $('hxn').value.replace(/[^0-9]/g, '').slice(0, 4); }; $('hxn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }
-  if (kind === 'pair') { const go = () => { const a = ($('hxa').value || '').replace(/[^0-9]/g, ''), b = ($('hxb').value || '').replace(/[^0-9]/g, ''); if (a === '' || b === '') return; check([+a, +b], `Not (${+a}, ${+b}).`); };
+  if (kind === 'pair' || kind === 'time') { const go = () => { const a = ($('hxa').value || '').replace(/[^0-9]/g, ''), b = ($('hxb').value || '').replace(/[^0-9]/g, ''); if (a === '' || b === '') return; check([+a, +b], kind === 'time' ? `Not ${+a}:${b.padStart(2, '0')}.` : `Not (${+a}, ${+b}).`); };
     on('hxok', go); ['hxa', 'hxb'].forEach(id => { $(id).oninput = () => { $(id).value = $(id).value.replace(/[^0-9]/g, '').slice(0, 2); }; $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }); }
   if (kind === 'pick') document.querySelectorAll('#toy [data-hxpick]').forEach(b => b.onclick = () => check(st.opts[+b.dataset.hxpick], ''));
   if (kind === 'tap') { const p = $('hxpic'); if (p) p.onclick = e => { const t = e.target.closest('[data-hxt]'); if (t) check(t.dataset.hxt, st.said ? st.said(t.dataset.hxt) : ''); }; } }
@@ -3295,23 +3311,31 @@ const HXEX = {
         for (let v = 1; v <= top; v++) s += `<rect data-hxt="${v}" x="${X(1) - 6}" y="${gy - v * uh - uh / 2}" width="${bw + 12}" height="${uh}" fill="transparent" style="cursor:pointer"/>`; }
       return hxSv(640, 330, `A yard with ${nh} hens and ${ng} goats, and a bar graph of hens and goats`, s); } }, back); },
   /* ---- the star hop: a rover's days on a small grid, 0 to 6 ---- */
-  rover: back => hxTog({ key: 'rover', eyebrow: 'Navigation System · Mission Control', title: 'A rover\'s route', go: 'Back to the star chart',
+  rover: back => { const R = HX().ex.rover.n || HXROVER[0], P = [R[0]], D = R.slice(1); D.forEach(d => { const q = P[P.length - 1]; P.push([q[0] + d[0], q[1] + d[1]]); }); const pt = q => `(${q[0]}, ${q[1]})`;
+    hxTog({ key: 'rover', eyebrow: 'Navigation System · Mission Control', title: 'A rover\'s route', go: 'Back to the star chart',
     intro: 'Mission Control says: "Our test rover drove a route like yours, on a small grid."',
-    steps: [{ who: 'i', say: 'The rover starts at (1, 1). Day 1: 2 right and 3 up. Now it is at (3, 4): 3 along, and 4 up.', got: 'Day 1: (3, 4).' },
-      { who: 'we', kind: 'tap', ask: 'Day 2: 1 left and 2 down. Tap where the rover is now.', show: 'Start at (3, 4), where Day 1 ended. 1 left: along goes back to 2. 2 down: up goes down to 2.', ans: '2,2', got: 'Day 2: (2, 2).',
-        said: v => { const [a, b] = v.split(','); return `That dot is ${a} along, ${b} up.`; }, help: ['Start from where Day 1 ended, at (3, 4).', 'Left and right change the first number. Up and down change the second.', 'Check: 1 left from 3 along, then 2 down from 4 up.'] },
-      { who: 'you', kind: 'pair', ask: 'Day 3: 3 right and 1 up. Where is the rover now? Write along first, then up.', ans: [5, 3], got: 'Day 3: (5, 3).',
-        help: ['Start from where Day 2 ended, at (2, 2).', 'Right adds to the first number. Up adds to the second.', 'Check: along first, then up.'] }],
-    end: 'The rover\'s route ends at (5, 3). Each day starts where the day before ended.',
-    pic: (k, st) => { const X = x => 120 + x * 66, Y = y => 440 - y * 66, P = [[1, 1], [3, 4], [2, 2], [5, 3]]; let s = '';
+    steps: [{ who: 'i', say: `The rover starts at ${pt(P[0])}. Day 1: ${hopWords(D[0])}. Now it is at ${pt(P[1])}: ${P[1][0]} along, and ${P[1][1]} up.`, got: `Day 1: ${pt(P[1])}.` },
+      { who: 'we', kind: 'tap', ask: `Day 2: ${hopWords(D[1])}. Tap where the rover is now.`, show: `Start at ${pt(P[1])}, where Day 1 ended. ${Math.abs(D[1][0])} ${D[1][0] > 0 ? 'right' : 'left'}: along goes to ${P[2][0]}. ${Math.abs(D[1][1])} ${D[1][1] > 0 ? 'up' : 'down'}: up goes to ${P[2][1]}.`, ans: P[2].join(), got: `Day 2: ${pt(P[2])}.`,
+        said: v => { const [a, b] = v.split(','); return `That dot is ${a} along, ${b} up.`; }, help: [`Start from where Day 1 ended, at ${pt(P[1])}.`, 'Left and right change the first number. Up and down change the second.', `Check: from ${pt(P[1])}, go ${hopWords(D[1])}.`] },
+      { who: 'you', kind: 'pair', ask: `Day 3: ${hopWords(D[2])}. Where is the rover now? Write along first, then up.`, ans: P[3], got: `Day 3: ${pt(P[3])}.`,
+        help: [`Start from where Day 2 ended, at ${pt(P[2])}.`, 'Right and left change the first number. Up and down change the second.', 'Check: along first, then up.'] }],
+    end: `The rover's route ends at ${pt(P[3])}. Each day starts where the day before ended.`,
+    pic: (k, st) => { const X = x => 120 + x * 66, Y = y => 440 - y * 66; let s = '';
       for (let i = 0; i <= 6; i++) s += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(6)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1.5 : 2.5}"/><line x1="${X(0)}" y1="${Y(i)}" x2="${X(6)}" y2="${Y(i)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1.5 : 2.5}"/>${hxT(X(i), Y(0) + 28, i, { s: 18 })}${hxT(X(0) - 20, Y(i) + 6, i, { s: 18 })}`;
-      const n = Math.min(k, 3), pts = P.slice(0, n + 1); if (n) s += `<polyline points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="none" stroke="#ffb23e" stroke-width="4" stroke-linejoin="round"/>`;
-      pts.forEach((p, i) => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i === pts.length - 1 ? 11 : 7}" fill="${i ? '#ffb23e' : '#9fe0d0'}" stroke="#0b1322" stroke-width="2"/>`; if (i) s += hxT(X(p[0]) + 26, Y(p[1]) - 14, `(${p.join(', ')})`, { s: 17, f: '#ffd25e', stroke: 1 }); });
-      if (k === 1 && st.glow) s += `<path d="M${X(3)} ${Y(4)} H${X(2)} V${Y(2)}" fill="none" stroke="#ffd25e" stroke-width="3" stroke-dasharray="8 6"/>`;
+      s += '<defs><marker id="hxarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ffb23e"/></marker></defs>';
+      const n = Math.min(k, 3);      /* each day's leg: its own arrow, and its number in a ring, so the order is plain (the main thread, 10 December) */
+      for (let i = 0; i < n; i++) { const a = P[i], b = P[i + 1], x1 = X(a[0]), y1 = Y(a[1]), x2 = X(b[0]), y2 = Y(b[1]), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+        s += `<line x1="${x1 + ux * 12}" y1="${y1 + uy * 12}" x2="${x2 - ux * 14}" y2="${y2 - uy * 14}" stroke="#ffb23e" stroke-width="4" marker-end="url(#hxarr)"/>`;
+        const far = (cx, cy) => Math.min(...P.map(q => Math.hypot(X(q[0]) - cx, Y(q[1]) - cy)), ...P.slice(0, 3).map((q, l) => l === i ? 1e9 : Math.hypot((X(q[0]) + X(P[l + 1][0])) / 2 - cx, (Y(q[1]) + Y(P[l + 1][1])) / 2 - cy)));
+        let mx = (x1 + x2) / 2 - uy * 22, my = (y1 + y2) / 2 + ux * 22; if (far((x1 + x2) / 2 + uy * 22, (y1 + y2) / 2 - ux * 22) > far(mx, my)) { mx = (x1 + x2) / 2 + uy * 22; my = (y1 + y2) / 2 - ux * 22; }      /* the ring on the side away from the other legs */ s += `<circle cx="${mx}" cy="${my}" r="14" fill="#0b1322" stroke="#ffb23e" stroke-width="2.5"/>${hxT(mx, my + 6, i + 1, { s: 17, f: '#ffd25e' })}`; }
+      P.slice(0, n + 1).forEach((q, i) => { s += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${i ? 9 : 10}" fill="${i ? '#ffb23e' : '#9fe0d0'}" stroke="#0b1322" stroke-width="2"/>`; if (!i) return; const near = (cx, cy) => { let m = 1e9; for (let l = 0; l < n; l++) for (let t = 0; t <= 1; t += .1) m = Math.min(m, Math.hypot(X(P[l][0] + t * (P[l + 1][0] - P[l][0])) - cx, Y(P[l][1] + t * (P[l + 1][1] - P[l][1])) - cy)); return m; };
+        const spot = [[34, -16], [-34, -16], [34, 26], [-34, 26]].map(([dx, dy]) => [X(q[0]) + dx, Y(q[1]) + dy]).filter(([x, y]) => x > 60 && x < 580 && y > 48 && y < 432).sort((a, b) => near(b[0], b[1] - 6) - near(a[0], a[1] - 6))[0];      /* the label where no leg runs */
+        s += hxT(spot[0], spot[1], pt(q), { s: 17, f: '#ffd25e', stroke: 1 }); });
+      if (k === 1 && st.glow) s += `<path d="M${X(P[1][0])} ${Y(P[1][1])} H${X(P[2][0])} V${Y(P[2][1])}" fill="none" stroke="#ffd25e" stroke-width="3" stroke-dasharray="8 6"/>`;
       if (st.bad && k === 1) { const [a, b] = st.bad.split(',').map(Number); s += `<circle cx="${X(a)}" cy="${Y(b)}" r="11" fill="none" stroke="#ff7a6b" stroke-width="4"/>`; }
       if (k === 1) for (let x = 0; x <= 6; x++) for (let y = 0; y <= 6; y++) s += `<circle data-hxt="${x},${y}" cx="${X(x)}" cy="${Y(y)}" r="26" fill="transparent" style="cursor:pointer"/>`;
       s += `<rect x="${X(0) - 8}" y="12" width="14" height="14" rx="3" fill="#9fe0d0"/>${hxT(X(0) + 12, 25, '= where the rover starts', { a: 'start', s: 15, f: '#9fe0d0' })}`;
-      return hxSv(600, 490, 'A small grid from 0 to 6, with the rover\'s route drawn day by day', s); } }, back),
+      return hxSv(600, 490, 'A small grid from 0 to 6, with the rover\'s route drawn day by day, each day an arrow with its number', s); } }, back); },
   /* ---- emergency power: a baker's trays of 10 rolls, and a customer who wants 7 ---- */
   baker: back => hxTog({ key: 'baker', eyebrow: 'Power Module · Mission Control', title: 'A baker\'s rolls', go: 'Back to the power cells',
     intro: 'Mission Control says: "A baker has the same problem as you, with bread rolls. Her trays hold 10 rolls each."',
@@ -3345,6 +3369,154 @@ const HXEX = {
       if (k >= 1) s += hxT(170, 296, k >= 2 ? '10 kg' : '9 kg: too light', { s: 16, f: k >= 2 ? '#6fd08a' : '#ff9486' });
       s += hxT(470, 150, 'The second buyer', { s: 15 }) + crate(325, 160, k >= 3 ? [5, 2, 3] : [5, 2, 0], k === 2); if (k >= 3) s += hxT(470, 296, '10 kg', { s: 16, f: '#6fd08a' });
       return hxSv(640, 310, 'A trader\'s bench of bags, and two buyers\' crates of three bags each', s); } }, back),
+  /* ---- Voltara: the glassmaker weighs sand for a small jar first ---- */
+  jar: back => { const [sc, lid] = HX().ex.jar.n || [30, 20], j = 2 * sc, t = j + lid, k = (t - 50) / 10; hxTog({ key: 'jar', eyebrow: 'Planet Voltara · Nomad Hollow · the glassmaker', title: 'A small jar', go: 'Back to the scale',
+    intro: 'The glassmaker says: "Watch me weigh sand for a small jar first. Then you weigh it for the lantern."',
+    steps: [{ who: 'i', say: `The jar takes 2 scoops of sand. Each scoop is ${sc} grams. ${sc} and ${sc} make ${j} grams.`, got: `The jar: ${j} grams.` },
+      { who: 'we', ask: `Its lid takes ${lid} grams of sand. How many grams for the jar and its lid together?`, show: `${j} grams for the jar, and ${lid} more for the lid.`, ans: t, got: `The jar and its lid: ${t} grams.`,
+        help: [`Start from the jar's ${j} grams. The lid adds more.`, `${j} and ${lid} more. Count on in tens.`, `Check: the jar, then the lid.`] },
+      { who: 'you', ask: `She puts one 50 g weight on the scale. How many 10 g weights does she add, so the scale balances at ${t} grams?`, ans: k, got: `One 50 g and ${k} 10 g weights: ${t} grams.`,
+        help: [`From 50 up to ${t}. How many tens is that?`, `Count on from 50 in tens until you reach ${t}.`, 'Check: 50, then one 10 for each weight.'] }],
+    end: `The scale balances at ${t} grams. Into the furnace! A small, clear jar. "Weigh it first," she says, "and the glass comes out right."`,
+    pic: (k2, st) => { const W = [k2 >= 3 ? 50 : 0, ...Array.from({ length: k2 >= 3 ? k : 0 }, () => 10)].filter(Boolean); let s = '';
+      s += `<path d="M320 300 L300 330 h40z" fill="#7a5a3a"/><rect x="314" y="110" width="12" height="190" fill="#9a7a52"/><rect x="120" y="104" width="400" height="10" rx="5" fill="#c9b48a"/><circle cx="320" cy="108" r="10" fill="#e8c46a"/>`;
+      s += `<path d="M140 114 L110 190 M140 114 L170 190 M500 114 L470 190 M500 114 L530 190" stroke="#c9b48a" stroke-width="2"/><path d="M95 190 h90 q-10 22 -45 22 q-35 0 -45 -22z" fill="#6b5a3a" stroke="#c9b48a" stroke-width="2"/><path d="M455 190 h90 q-10 22 -45 22 q-35 0 -45 -22z" fill="#6b5a3a" stroke="#c9b48a" stroke-width="2"/>`;
+      s += `<rect x="112" y="140" width="56" height="48" rx="8" fill="#bfe6ff" fill-opacity=".35" stroke="#e8eef8" stroke-width="2"/>${k2 >= 2 ? '<rect x="106" y="132" width="68" height="10" rx="4" fill="#bfe6ff" fill-opacity=".5" stroke="#e8eef8" stroke-width="2"/>' : ''}<rect x="116" y="${k2 >= 1 ? 160 : 176}" width="48" height="${k2 >= 1 ? 26 : 10}" rx="4" fill="#e0c88a"/>`;
+      s += hxT(140, 240, k2 >= 2 ? `jar and lid: ${t} g` : k2 >= 1 ? `jar: ${j} g` : 'the jar', { s: 15, f: '#ffd25e' });
+      let x = 466; W.forEach((g, i) => { const h = g === 50 ? 30 : 20, w = g === 50 ? 34 : 22; s += `<rect x="${x}" y="${190 - h}" width="${w}" height="${h}" rx="4" fill="${g === 50 ? '#ffd25e' : '#ff9ec4'}" stroke="#0b1322" stroke-width="1.5"/>${hxT(x + w / 2, 190 - h - 6, g, { s: 11 })}`; x += w + 4; });
+      s += hxT(500, 240, k2 >= 3 ? `${t} g` : 'the weights', { s: 15, f: '#ffd25e' });
+      s += `<g>${[0, 1].map(i => `<path d="M${40 + i * 40} 300 q15 -24 30 0z" fill="#e0c88a" stroke="#7a5a3a" stroke-width="1.5"/>${hxT(55 + i * 40, 320, sc + ' g', { s: 12 })}`).join('')}${hxT(75, 282, 'scoops', { s: 12, f: '#93a6c4' })}</g>`;
+      if (st.did === 0 || (k2 === 1 && st.glow)) s += hxGlow(30, 120, 220, 210); if (k2 === 2) s += hxGlow(440, 120, 180, 135);
+      s += `<g transform="translate(560 40)"><rect x="0" y="0" width="36" height="20" rx="4" fill="#ffd25e"/>${hxT(18, 15, '50', { s: 12, f: '#0b1322' })}<rect x="0" y="28" width="24" height="16" rx="4" fill="#ff9ec4"/>${hxT(12, 40, '10', { s: 11, f: '#0b1322' })}</g>${hxT(320, 30, 'The glassmaker\'s scale')}`;
+      return hxSv(640, 340, 'A scale: a small jar of sand on one side, weights on the other', s); } }, back); },
+  /* ---- Chronosia: the bridge gate, scratched beside the tide table ---- */
+  gate: back => hxTog({ key: 'gate', eyebrow: 'Planet Chronosia · The Dark Cave', title: 'The bridge gate', go: 'Back to the table of times',
+    intro: 'Beside the table, the Clockmaker scratched a smaller one: "Like the bridge gate. Its times are easier. Try them first."',
+    steps: [{ who: 'i', say: 'The gate opens at 9:10 and shuts at 9:50. The cart takes 30 minutes to cross. If it starts at 9:10, 30 minutes later it is 9:40. It is across before the gate shuts.', got: 'Start at 9:10: across at 9:40. In time.' },
+      { who: 'we', kind: 'time', ask: 'If the cart starts at 9:25, at what time is it across?', show: '9:25, and 30 minutes more. Count on in tens: 9:35, 9:45, 9:55.', ans: [9, 55], got: 'Start at 9:25: across at 9:55. Too late: the gate shut at 9:50.',
+        help: ['Start at 9:25. Count on 30 minutes.', 'Three tens of minutes after 9:25.', 'Check: the hour stays 9. Only the minutes change.'] },
+      { who: 'you', kind: 'time', ask: 'What is the latest time the cart can start, and still be across when the gate shuts at 9:50?', ans: [9, 20], got: 'The latest start: 9:20.',
+        help: ['Work back from 9:50: the cart needs 30 minutes.', '30 minutes before 9:50. Count back in tens.', 'Check: start at your time, add 30 minutes. Is it 9:50?'] }],
+    end: 'Any start from 9:10 to 9:20 gets the cart across in time. The walk must fit between the opening and the shutting.',
+    pic: (k, st) => { const X = m => 70 + (m - 550) * 10, row = (y, a, b, col, lab) => `<rect x="${X(a)}" y="${y}" width="${X(b) - X(a)}" height="34" rx="8" fill="${col}" fill-opacity=".85"/>${hxT((X(a) + X(b)) / 2, y + 23, lab, { s: 15, f: '#0b1322' })}`;
+      let s = `<rect x="20" y="40" width="600" height="300" rx="14" fill="#2a2420" stroke="#7a6a5a" stroke-width="3"/>${hxT(320, 30, 'Scratched on the wall: the bridge gate')}`;
+      for (let m = 550; m <= 605; m += 5) s += `<line x1="${X(m)}" y1="80" x2="${X(m)}" y2="${m % 10 ? 300 : 306}" stroke="#7a6a5a" stroke-width="${m % 10 ? 1 : 2}"/>` + (m % 10 ? '' : hxT(X(m), 326, h12(m), { s: 15, f: '#e8dcc8' }));
+      s += row(92, 550, 590, '#6fd08a', 'the gate is open: 9:10 to 9:50');
+      const cart = (y, a, lab, ok) => row(y, a, a + 30, ok ? '#6db3ff' : '#ff9486', lab);
+      if (k >= 1) s += cart(150, 550, 'the cart: 9:10 to 9:40', true); if (k === 1 && st.glow) s += hxGlow(X(565) - 8, 196, X(595) - X(565) + 16, 46); if (k >= 2) s += cart(202, 565, 'the cart: 9:25 to 9:55', false);
+      if (k >= 3) s += cart(254, 560, 'the cart: 9:20 to 9:50', true); if (k === 2) s += hxGlow(X(560) - 8, 248, X(590) - X(560) + 16, 46);
+      s += `<line x1="${X(590)}" y1="84" x2="${X(590)}" y2="300" stroke="#ff7a6b" stroke-width="3" stroke-dasharray="6 5"/>${hxT(X(590) + 6, 76, 'shuts', { a: 'start', s: 13, f: '#ff9486' })}`;
+      return hxSv(640, 350, 'A small table scratched on the cave wall: when the bridge gate is open, and the cart\'s crossings', s); } }, back),
+  /* ---- Chronosia: the toy on the wall beside the gear door ---- */
+  toywheel: back => { const [t, n] = HX().ex.toywheel.n || [4, 12], m = n / t; hxTog({ key: 'toywheel', eyebrow: 'Planet Chronosia · The gear door', title: 'The toy on the wall', go: 'Back to the gear door',
+    intro: `On the wall hangs a toy: a little wheel with ${t} teeth, and a bar with ${n} notches. Its handle turns.`,
+    steps: [{ who: 'i', say: `One turn of the handle: each of the ${t} teeth pushes one notch. The bar slides ${t} notches.`, got: `1 turn: ${t} notches.` },
+      { who: 'we', ask: 'After 2 turns, how many notches has the bar slid?', show: `Each turn slides it ${t} notches: ${t}, then ${t} more.`, ans: 2 * t, got: `2 turns: ${2 * t} notches.`,
+        help: [`One turn is ${t} notches. Two turns is ${t}, and ${t} more.`, `Count on from ${t}, ${t} more.`, 'Check: the marks under the bar.'] },
+      { who: 'you', ask: `The bar has ${n} notches. How many turns slide it all the way across, and stop?`, ans: m, got: `${m} turns: ${n} notches. All the way.`,
+        help: [`Each turn is ${t} notches. Count in ${t}s up to ${n}.`, `${t}, ${2 * t}, ${3 * t}... How many ${t}s make ${n}?`, `Check: ${t} notches for each turn, and no notch over.`] }],
+    end: `${m} turns of ${t} teeth: the bar slides ${n} notches, and stops at the end. Not one turn more.`,
+    pic: (k, st) => { const moved = Math.min(n, (k >= 3 ? m : k >= 2 ? 2 : k >= 1 ? 1 : 0) * t), N0 = 90, dw = Math.min(26, 250 / n);      /* the bar and how far it slides both stay in the picture */ let s = hxT(320, 30, 'A toy on the wall');
+      s += `<rect x="${N0 - 10}" y="210" width="${n * dw + 20}" height="20" rx="4" fill="#5a4a3a"/>`;
+      s += `<g transform="translate(${moved * dw} 0)"><rect x="${N0}" y="160" width="${n * dw}" height="44" rx="6" fill="#d6a64a" stroke="#0b1322" stroke-width="2"/>${Array.from({ length: n }, (_, i) => `<path d="M${N0 + i * dw + 2} 204 l${dw / 2 - 2} 12 l${dw / 2 - 2} -12" fill="#b98a4a" stroke="#0b1322" stroke-width="1"/>`).join('')}</g>`;
+      for (let i = 0; i <= n; i++) s += `<line x1="${N0 + i * dw}" y1="250" x2="${N0 + i * dw}" y2="${i % t ? 262 : 272}" stroke="#e8eef8" stroke-width="${i % t ? 1.5 : 3}"/>` + (i && i % t === 0 && i <= moved ? hxT(N0 + i * dw, 292, i, { s: 15, f: '#ffd25e' }) : '');
+      const cx0 = N0 + moved * dw + 30, R = 26; s += `<circle cx="${Math.min(600, N0 + 20)}" cy="120" r="${R}" fill="#b98a4a" stroke="#0b1322" stroke-width="2"/>` + Array.from({ length: t }, (_, i) => { const a = i * 2 * Math.PI / t; return `<rect x="${N0 + 20 - 6}" y="${120 - R - 10}" width="12" height="12" fill="#b98a4a" stroke="#0b1322" transform="rotate(${a * 180 / Math.PI} ${N0 + 20} 120)"/>`; }).join('') + hxT(N0 + 20, 126, t, { s: 16, f: '#0b1322' });
+      { const tn = k >= 3 ? m : k >= 2 ? 2 : k >= 1 ? 1 : 0; s += hxT(N0 + 70, 126, `the little wheel: ${t} teeth · turned ${tn} time${tn === 1 ? '' : 's'}`, { a: 'start', s: 15 }) + hxT(N0, 314, 'notches slid', { a: 'start', s: 13, f: '#93a6c4' }); }
+      if (k === 1 && st.glow || k === 2) s += hxGlow(N0 - 14, 240, n * dw + 28, 64);
+      return hxSv(640, 320, `A toy: a little wheel with ${t} teeth slides a bar with ${n} notches`, s); } }, back); },
+  /* ---- Chronosia: the Clockmaker's little clock, scratched on the cougar's side (its time is never the cougar's: cCougEx) ---- */
+  cclock: back => { const g = cCoug(C().seed), [h, E] = cCougEx(C().seed, g[2]), N = Math.floor(E / 5), more = E - N * 5; hxTog({ key: 'cclock', eyebrow: 'Planet Chronosia · Cougar Rock', title: 'The Clockmaker\'s little clock', go: 'Back to the cougar',
+    intro: 'On the cougar\'s side, the Clockmaker scratched a little clock: "Each little mark is 1 minute. Read mine with me."',
+    steps: [{ who: 'i', say: `The long hand is past the ${cH12(N)}, before the ${cH12(N + 1)}. Each number is 5 minutes, so at the ${cH12(N)} it is ${N * 5} minutes.`, got: `Up to the ${cH12(N)}: ${N * 5} minutes.` },
+      { who: 'we', ask: `Now count on by ones: one minute for each little mark after the ${cH12(N)}. How many minutes does the long hand show?`, show: `Start at ${N * 5}. The long hand is ${more} little mark${more > 1 ? 's' : ''} past the ${cH12(N)}.`, ans: E, got: `The minutes: ${E}.`,
+        help: [`Start at ${N * 5}, and count the little marks after the ${cH12(N)}.`, `${N * 5}, then one more for each little mark: ${more} of them.`, 'Check: count only the little marks between the number and the long hand.'] },
+      { who: 'you', kind: 'time', ask: 'What time does the little clock show? The hour, then the minutes.', ans: [h, E], got: `The little clock says ${h}:${z2(E)}.`,
+        help: [`The short hand is past the ${h}, not yet at the ${cH12(h + 1)}. The hour is the number it has passed.`, `The hour is ${h}. The minutes you counted: ${E}.`, 'Check: the short hand for the hour, the long hand for the minutes.'] }],
+    end: `${h}:${z2(E)}. Fives to the number before the long hand, then ones for the little marks. The hour is the number the short hand has passed.`,
+    pic: (k, st) => { let c = cClock(h, E).replace(/<svg[^>]*>/, '').replace('</svg>', ''); const a = r => (r * 6 - 90) * Math.PI / 180, P = (r, m) => [60 + Math.cos(a(m)) * r, 60 + Math.sin(a(m)) * r];
+      if (st.did === 0 || k >= 1) { const [x, y] = P(48, N * 5); c += `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#e8a33a" stroke-width="2.5"/>`; }
+      if ((k === 1 && st.glow) || k >= 2) for (let m = N * 5 + 1; m <= E; m++) { const [x, y] = P(52, m); c += `<circle cx="${x}" cy="${y}" r="2.6" fill="#c0392b"/>`; }
+      return `<svg class="picsvg" data-big viewBox="0 0 120 120" role="img" aria-label="The Clockmaker's little clock, scratched in the rock" style="aspect-ratio:1;max-height:100%">${c}</svg>`; } }, back); },
+  /* ---- Xylophora: the cutters' practice mat (they cut it in two, the same way) ---- */
+  mat: back => { const [a, x, y] = HX().ex.mat.n || [3, 2, 4], b = x + y; hxTog({ key: 'mat', eyebrow: 'Planet Xylophora · the giant’s skin', title: 'The cutters’ mat', go: 'Back to the strips',
+    intro: `A cutter unrolls a practice mat: "We learn on this one. It is ${a} by ${b}. We cut it in two, the same way."`,
+    steps: [{ who: 'i', say: `They cut it into a ${a} by ${x} strip and a ${a} by ${y} strip. The first strip has ${a} rows of ${x}: ${a} × ${x} = ${a * x} squares.`, got: `${a} by ${x}: ${a * x} squares.` },
+      { who: 'we', ask: `The second strip is ${a} by ${y}. How many squares are in it?`, show: `${a} rows, with ${y} squares in each row.`, ans: a * y, got: `${a} by ${y}: ${a * y} squares.`,
+        help: [`Count ${y} squares in a row, ${a} times.`, `${a} × ${y}: ${a} rows of ${y}.`, 'Check: only the second strip.'] },
+      { who: 'you', ask: 'How many squares are in the whole mat?', ans: a * b, got: `The whole mat: ${a * b} squares.`,
+        help: ['The whole mat is both strips together.', `${a * x} squares, and ${a * y} more.`, 'Check: add the two strips.'] }],
+    end: `${a * x} and ${a * y} make ${a * b}. So the whole mat, ${a} by ${b}, has ${a * b} squares. Cutting it in two did not change how many squares it has.`,
+    pic: (k, st) => { const Z = 44, L = 150, T = 70, G = k >= 1 ? 16 : 0, W = b * Z; let s = hxT(320, 34, `The practice mat: ${a} by ${b}`);
+      const strip = (x0, w, col, lab, on) => { let t = `<rect x="${x0}" y="${T}" width="${w * Z}" height="${a * Z}" fill="${col}" stroke="#e8eef8" stroke-width="2.5"/>`; for (let i = 1; i < w; i++) t += `<line x1="${x0 + i * Z}" y1="${T}" x2="${x0 + i * Z}" y2="${T + a * Z}" stroke="#0b1322" stroke-opacity=".45"/>`; for (let r = 1; r < a; r++) t += `<line x1="${x0}" y1="${T + r * Z}" x2="${x0 + w * Z}" y2="${T + r * Z}" stroke="#0b1322" stroke-opacity=".45"/>`;
+        t += hxT(x0 + w * Z / 2, T + a * Z + 26, lab, { s: 16, f: '#ffd25e' }); if (on) t += hxGlow(x0 - 8, T - 8, w * Z + 16, a * Z + 16); return t; };
+      s += strip(L, x, '#7aa36a', k >= 1 ? `${a} by ${x}: ${a * x}` : '', st.did === 0) + strip(L + x * Z + G, y, '#a3c47a', k >= 2 ? `${a} by ${y}: ${a * y}` : k >= 1 ? `${a} by ${y}` : '', k === 1);
+      if (k >= 3) s += hxT(L + (W + G) / 2, T + a * Z + 62, `the whole mat: ${a * b} squares`, { s: 18, f: '#6fd08a' });
+      s += hxT(L - 14, T + a * Z / 2 + 6, a, { a: 'end', s: 18 });
+      return hxSv(640, T + a * Z + 90, `The cutters' practice mat, ${a} by ${b}, cut into two strips`, s); } }, back); },
+  /* ---- Xylophora: a gardener's short path (2 grass, 1 mud: 11 stones; every child's own paths need far more) ---- */
+  garden: back => hxTog({ key: 'garden', eyebrow: 'Xylophora · a side job', title: 'A gardener’s path', go: 'Back to the building ground',
+    intro: 'A gardener is laying a short path to her shed: "Grass takes 3 stones a square. Mud takes 5. Count them with me."',
+    steps: [{ who: 'i', say: 'Her path is 3 squares: 2 grass and 1 mud. The first grass square takes 3 stones.', got: 'The first grass square: 3 stones.' },
+      { who: 'we', ask: 'The second grass square takes 3 more. How many stones so far?', show: '3 stones, and 3 more.', ans: 6, got: 'Two grass squares: 6 stones.',
+        help: ['Count the stones on both grass squares.', '3 and 3 more.', 'Check: only the two grass squares so far.'] },
+      { who: 'you', ask: 'The mud square takes 5 stones. How many stones for her whole path?', ans: 11, got: 'The whole path: 11 stones.',
+        help: ['Add the mud square\'s stones to the 6 so far.', '6, and 5 more.', 'Check: two grass squares and one mud square.'] }],
+    end: '11 stones for her path: 3 for each grass square, 5 for the mud. She counted each square once.',
+    pic: (k, st) => { const Z = 96, X0 = 140, Y0 = 110, kinds = ['g', 'g', 'm']; let s = hxT(320, 34, 'Her path to the shed');
+      s += `<rect x="30" y="100" width="90" height="116" rx="8" fill="#c9a06a" stroke="#0b1322" stroke-width="2"/><path d="M20 104 L75 60 L130 104z" fill="#8a4a2a" stroke="#0b1322" stroke-width="2"/>${hxT(75, 236, 'her house', { s: 14 })}`;
+      s += `<rect x="${X0 + 3 * Z + 20}" y="120" width="90" height="96" rx="6" fill="#9a7a52" stroke="#0b1322" stroke-width="2"/>${hxT(X0 + 3 * Z + 65, 236, 'the shed', { s: 14 })}`;
+      kinds.forEach((t, i) => { const x = X0 + i * Z, laid = k >= 1 ? (i === 0 || (i === 1 && k >= 2) || (i === 2 && k >= 3)) : false; s += `<rect x="${x}" y="${Y0}" width="${Z}" height="${Z}" fill="${t === 'm' ? '#8a6a44' : '#74ba52'}" stroke="#2f4a2a" stroke-width="2"/>`;
+        const n = t === 'm' ? 5 : 3; if (laid) for (let j = 0; j < n; j++) s += `<rect x="${x + 10 + (j % 3) * 27}" y="${Y0 + 14 + Math.floor(j / 3) * 36}" width="22" height="26" rx="5" fill="#e9e2cf" stroke="#5a5040" stroke-width="1.5"/>`;
+        s += hxT(x + Z / 2, Y0 + Z + 24, t === 'm' ? 'mud: 5' : 'grass: 3', { s: 15, f: t === 'm' ? '#e0b880' : '#9fe08a' }); });
+      if (st.did === 0) s += hxGlow(X0 - 6, Y0 - 6, Z + 12, Z + 12); if (k === 1 && st.glow) s += hxGlow(X0 - 6, Y0 - 6, 2 * Z + 12, Z + 12); if (k === 2) s += hxGlow(X0 - 6, Y0 - 6, 3 * Z + 12, Z + 12);
+      if (k >= 1) s += hxT(320, 280, k >= 3 ? 'stones: 11' : k >= 2 ? 'stones so far: 6' : 'stones so far: 3', { s: 18, f: k >= 3 ? '#6fd08a' : '#ffd25e' });
+      return hxSv(640, 300, 'A gardener\'s path of three squares, two grass and one mud, from her house to the shed', s); } }, back),
+  /* ---- Xylophora: yesterday's triangles, sorted with the cutters (triangles, not the child's four-sided offcuts) ---- */
+  tri: back => { const T = [[[0, 0], [2, 0], [0, 2]], [[0, 0], [3, 0], [0, 2]], [[0, 0], [3, 0], [1, 2]], [[0, 0], [2, 0], [1, 3]]], AT = [[385, 600], [190, 600], [700, 484], [580, 600]], RING = ['Where the rings cross', 'The square-corner ring only', 'The equal-sides ring only', 'Outside both rings'];
+    hxTog({ key: 'tri', eyebrow: 'Planet Xylophora · the camp · the cutters', title: 'Yesterday’s triangles', go: 'Back to the offcuts',
+    intro: 'A cutter says: "Yesterday we sorted triangles, with two rings: a square corner, and two equal sides. Sort them with me."',
+    steps: [{ who: 'i', say: 'This triangle has a square corner: the set square fits. Two of its sides are the same: the string fits both. So it has both, and sits where the rings cross.', got: 'Square corner, two equal sides: where the rings cross.' },
+      { who: 'we', kind: 'pick', ask: 'This triangle has a square corner. Its three sides are all different. Where does it go?', opts: RING, ans: RING[1], show: 'It has a square corner, so it is in the square-corner ring. Does it have two equal sides?', got: 'Square corner only: the square-corner ring.',
+        help: ['The set square fits one corner. Are any two sides the same?', 'No two sides are the same, so not the equal-sides ring.', 'Check: in the square-corner ring, but not where they cross.'] },
+      { who: 'you', kind: 'pick', ask: 'This triangle has no square corner, and no two sides the same. Where does it go?', opts: RING, ans: RING[3], got: 'Neither: outside both rings.',
+        help: ['Does it have a square corner? Two equal sides?', 'It has neither, so it is in no ring.', 'Check: a piece goes in a ring only if it has that thing.'] },
+      { who: 'you', kind: 'pick', ask: 'The last one has two equal sides, but no square corner. Where does it go?', opts: RING, ans: RING[2], got: 'Two equal sides only: the equal-sides ring.',
+        help: ['It has two equal sides. Does it have a square corner?', 'No square corner, so not the square-corner ring.', 'Check: in the equal-sides ring, but not where they cross.'] }],
+    end: 'Every triangle has its place. A piece goes where the rings cross only when it has both things.',
+    pic: (k, st) => { let s = `<rect width="1000" height="830" rx="14" fill="#2f7d5a"/><text x="24" y="380" font-size="36" font-weight="700" style="fill:#bfe3ff">a square corner</text><text x="756" y="380" text-anchor="end" font-size="36" font-weight="700" style="fill:#ffe08a">two equal sides</text>`;
+      s += `<text x="500" y="70" text-anchor="middle" font-size="40" font-weight="700" style="fill:#fff3c4">Yesterday’s job: triangles</text>`;
+      s += `<rect x="12" y="432" width="760" height="390" rx="10" fill="#357f5c" stroke="#d9c29a" stroke-width="5" stroke-dasharray="18 8"/><circle cx="${XRG.L[0]}" cy="${XRG.L[1]}" r="${XRG.r}" fill="rgba(110,180,255,.18)" stroke="#bfe3ff" stroke-width="7"/><circle cx="${XRG.R[0]}" cy="${XRG.R[1]}" r="${XRG.r}" fill="rgba(255,210,90,.16)" stroke="#ffe08a" stroke-width="7"/>`;
+      const placed = Math.min(k, 4), cur = k < 4 ? k : -1, u = 34; T.forEach((t, i) => { const bb = xBB(t); if (i < placed) s += xPoly(t, AT[i][0] - bb[0] * u / 2, AT[i][1] - bb[1] * u / 2, u, XPC[i + 4], 3);
+        else if (i === cur) { const U = 56; s += `<rect x="${500 - bb[0] * U / 2 - 30}" y="${250 - bb[1] * U / 2 - 30}" width="${bb[0] * U + 60}" height="${bb[1] * U + 60}" rx="14" fill="none" stroke="#ffb23e" stroke-width="5" stroke-dasharray="14 10"/>` + xPoly(t, 500 - bb[0] * U / 2, 250 - bb[1] * U / 2, U, XPC[i + 4], 4); } });
+      if (cur >= 0) s += `<text x="500" y="130" text-anchor="middle" font-size="30" style="fill:#e9e2cf">${cur === 0 ? 'The cutter picks this one up' : 'This one next'}</text>`;
+      return `<svg class="picsvg" data-big viewBox="0 0 1000 830" role="img" aria-label="Two rope rings, a square corner and two equal sides, and the triangles sorted so far" style="aspect-ratio:1000/830">${s}</svg>`; } }, back); },
+  /* ---- Brindaro: the Measuronian's peg, measured with the cadet's ruler (its length is never one of the cadet's: lNums) ---- */
+  peg: back => { const v = lNums(LEN().seed), e = v.ex, n = Math.floor(e / 2), half = e % 2 === 1, opts = [`${n} cm`, `${n}½ cm`, `${n + 1} cm`];
+    hxTog({ key: 'peg', eyebrow: 'Planet Brindaro · the Long Hall · the Measuronian', title: 'Measure my peg with me', go: 'Back to the Long Hall',
+    intro: 'The Measuronian holds out its peg: "Measure mine with me first. Your ruler, my peg."',
+    steps: [{ who: 'i', say: 'Put the 0 of the ruler at one end of the peg. Exactly at the end. Not the edge of the ruler: the 0.', got: 'The 0 is at the end of the peg.' },
+      { who: 'we', ask: 'Look at the other end of the peg. Which number on the ruler has it reached, or just passed?', show: 'Follow the end of the peg straight down to the ruler. Read the number there, or the one just before it.', ans: n, got: `The end has reached the ${n}.`,
+        help: ['Look at the end of the peg, not its middle.', 'Follow the end straight down. Which number is at it, or just before it?', 'Check: the numbers count centimetres from the 0.'] },
+      { who: 'you', kind: 'pick', ask: half ? `The end is past the ${n}, on the middle mark. How long is the peg?` : `The end is right on the ${n}. How long is the peg?`, opts, ans: half ? opts[1] : opts[0], got: `The peg is ${lHalf(e)} cm long.`,
+        help: ['On a number: that many centimetres. On the middle mark after it: a half more.', `The middle mark between ${n} and ${n + 1} is a half.`, 'Check where the end of the peg is.'] }],
+    end: `The peg is ${lHalf(e)} centimetres. The 0 at one end, then read the other end. The middle mark between two numbers is a half.`,
+    pic: () => lMeasureSvg('peg', e, 0, 0, 'measuring peg').replace('<svg', '<svg data-big') }, back); },
+  /* ---- Brindaro: the foreman's rope, folded (a rope of 8 metres: never the rod's 1 metre) ---- */
+  rope: back => hxTog({ key: 'rope', eyebrow: 'Planet Brindaro · the Workshop · the foreman', title: 'The foreman’s rope', go: 'Back to the rod',
+    intro: 'The foreman picks up a rope, 8 metres long: "Before the rod, fold this with me."',
+    steps: [{ who: 'i', say: 'Fold the rope so its two ends meet. The fold is where the rope bends.', got: 'The two ends meet. The rope bends at the fold.' },
+      { who: 'we', kind: 'pick', ask: 'Open the rope again. Where is the fold?', opts: ['Near one end', 'In the middle', 'At an end'], ans: 'In the middle', show: 'The two ends met, so the two parts are the same length.', got: 'The fold is in the middle: two halves.',
+        help: ['The ends met. Are the two parts the same length?', 'Two parts the same length: the fold is in the middle.', 'Check: the same length on each side of the fold.'] },
+      { who: 'you', ask: 'The rope is 8 metres. How long is each half?', ans: 4, got: 'Each half: 4 metres.', help: ['Two halves, the same length, make 8.', 'What number, and the same again, makes 8?', 'Check: the two halves together are the whole rope.'] },
+      { who: 'you', ask: 'Fold each half again, the same way. Now there are four equal parts. How long is each part?', ans: 2, got: 'Each quarter: 2 metres.', help: ['Fold a 4-metre half in two.', 'Four parts, the same length, make 8.', 'Check: four of your parts make the whole rope.'] }],
+    end: 'One fold: two halves of 4 metres. Fold again: four quarters of 2 metres. Each fold makes equal parts.',
+    pic: (k, st) => { const X = f => 80 + f * 480, Y = 170; let s = hxT(320, 40, 'The foreman\'s rope: 8 metres');
+      if (k === 1 && !st.glow && st.did === 0) { s += `<path d="M${X(0)} ${Y - 30} H${X(.5) - 20} Q${X(.5) + 10} ${Y - 30} ${X(.5) + 10} ${Y} Q${X(.5) + 10} ${Y + 30} ${X(.5) - 20} ${Y + 30} H${X(0)}" fill="none" stroke="#c0574a" stroke-width="14" stroke-linecap="round"/>${hxT(X(.5) + 30, Y + 6, 'the fold', { a: 'start', s: 16, f: '#ffd25e' })}${hxT(X(0) - 10, Y - 40, 'the two ends meet', { a: 'start', s: 15 })}`; }
+      else { s += `<line x1="${X(0)}" y1="${Y}" x2="${X(1)}" y2="${Y}" stroke="#c0574a" stroke-width="14" stroke-linecap="round"/>${hxT(X(0), Y + 50, '0', { s: 16 })}${hxT(X(1), Y + 50, '8 m', { s: 16 })}`;
+        if (k >= 2) s += `<line x1="${X(.5)}" y1="${Y - 30}" x2="${X(.5)}" y2="${Y + 30}" stroke="#ffd25e" stroke-width="5"/>${hxT(X(.25), Y - 30, k >= 3 ? '4 m' : '½', { s: 18, f: '#ffd25e' })}${hxT(X(.75), Y - 30, k >= 3 ? '4 m' : '½', { s: 18, f: '#ffd25e' })}`;
+        if (k >= 4) s += [.25, .75].map(f => `<line x1="${X(f)}" y1="${Y - 18}" x2="${X(f)}" y2="${Y + 18}" stroke="#9fe0d0" stroke-width="4"/>`).join('') + [.125, .375, .625, .875].map(f => hxT(X(f), Y + 44, '2 m', { s: 15, f: '#9fe0d0' })).join('');
+        if (k === 1 && st.glow) s += hxGlow(X(.3), Y - 50, X(.7) - X(.3), 100); }
+      return hxSv(640, 260, 'The foreman\'s rope, 8 metres long, folded into halves and quarters', s); } }, back),
   /* ---- the judging: Planet Dorr, an old probe card ---- */
   dorr: back => { const [t, d, w] = HX().ex.dorr.n || [41, 23, 2], wOk = w >= 3, r10 = Math.round(t / 10) * 10, lo = Math.floor(t / 10) * 10; hxTog({ key: 'dorr', eyebrow: 'Project Second Home · Mission Control', title: 'An old probe card', go: 'Back to the probe\'s planets',
     intro: 'Mission Control shows you an old probe card: "Planet Dorr. We judged it last year. Judge it with me."',
@@ -7409,7 +7581,6 @@ function scaleSvg(on, n) { let s2 = '<rect x="0" y="0" width="420" height="300" 
 function startScale(note) { const L = LANT(), n = lanNums(); if (!L.on) L.on = [0, 0, 0]; const w = widget = { kind: 'scale' };
   toy(`<p class="eyebrow">Planet Voltara · Nomad Hollow · the furnace</p><p class="mw"><b>Maths word: gram.</b> A gram is a very small weight. A paper clip weighs about 1 gram.</p><p class="story">The glassmaker says: "Too little sand, and the glass runs out. Too much, and it comes out thick and cloudy. Weigh it first."</p>
     <svg id="lscale" data-big viewBox="0 0 420 300" role="img" aria-label="A scale. On one side, the sand. On the other, the weights you put on." style="width:100%;max-width:520px">${scaleSvg(L.on, n)}</svg>
-    <p class="note"><b>A finished example.</b> A jar takes 2 scoops of 30 grams. Its lid takes 20 grams. That is 80 grams: one 50 and three 10s.</p>
     <p class="q">Each pane takes ${n.p} grams of sand. The lantern has 4 panes. The lens takes ${n.L} grams. Put weights on the scale. Then pour.</p>
     <div class="field">${[100, 50, 10].map((g, i) => `<button class="word" type="button" data-add="${i}">+ ${g} g</button>`).join('')}</div><div class="field">${[100, 50, 10].map((g, i) => `<button class="word" type="button" data-sub="${i}" aria-label="take off a ${g} gram weight">− ${g} g</button>`).join('')}</div>
     <div class="field"><button class="btn" type="button" id="try">Pour the sand</button><button class="btn quiet" type="button" id="leave">Step back</button></div><div class="msg" id="msg" role="status"></div>`);
@@ -7417,9 +7588,9 @@ function startScale(note) { const L = LANT(), n = lanNums(); if (!L.on) L.on = [
   const redraw = () => { const sv = $('lscale'); if (sv) sv.innerHTML = scaleSvg(L.on, n); };
   document.querySelectorAll('#toy [data-add], #stageview [data-add]').forEach(b => b.onclick = () => { const i = +b.dataset.add; if (L.on[i] >= 9) return cNo('There are no more of those weights.'); L.on[i]++; save(); beep(560, .03); redraw(); $('msg').textContent = ''; });
   document.querySelectorAll('#toy [data-sub], #stageview [data-sub]').forEach(b => b.onclick = () => { const i = +b.dataset.sub; if (!L.on[i]) return; L.on[i]--; save(); beep(460, .03); redraw(); $('msg').textContent = ''; });
-  $('leave').onclick = () => { save(); closeToy(); say('You step back from the furnace. Your weights stay on the scale.'); };
+  $('leave').onclick = () => { save(); closeToy(); say('You step back from the furnace. Your weights stay on the scale.'); }; hxMount('scale');
   $('try').onclick = () => { const got = L.on[0] * 100 + L.on[1] * 50 + L.on[2] * 10, want = 4 * n.p + n.L; if (!got) return cNo('Put weights on the scale first.'); L.tries = (L.tries || 0) + 1; save();
-    if (got !== want) { beep(140, .2, 'square'); return startScale(got < want ? 'You pour sand until the scale balances. Into the furnace! The glass runs out before the last pane is whole. The Nomads crush it back to sand. Nothing is lost.' : 'You pour sand until the scale balances. Into the furnace! The panes come out thick and cloudy. Light cannot get through. The Nomads crush them back to sand. Nothing is lost.'); }
+    if (got !== want) { beep(140, .2, 'square'); HX().miss.scale = hxMisses('scale') + 1; save(); return startScale(got < want ? 'You pour sand until the scale balances. Into the furnace! The glass runs out before the last pane is whole. The Nomads crush it back to sand. Nothing is lost.' : 'You pour sand until the scale balances. Into the furnace! The panes come out thick and cloudy. Light cannot get through. The Nomads crush them back to sand. Nothing is lost.'); }
     L.glass = 1; S.inv = S.inv.filter(i => i !== 'sand'); S.log.push({ what: 'Voltara: glass for the Clockmaker\'s lantern', skill: 'Grams; times a ten; a problem of two steps (AERO 3.MD.2, 3.NBT.3, 3.OA.8)', result: `clear glass on try ${L.tries}`, tries: L.tries, need: 1 }); save(); drawBag(); chime(); card(); closeToy();
     say(`The scale balances. Into the furnace! Out come four clear panes and a round lens. "Clear as air," says the glassmaker. "But glass gives no light. The old stone is cracked. It needs a whole glow stone." You earn a card.${has('stone') ? ' You have a glow stone. Talk to the glassmaker again.' : ''}`); }; }
 function drawHollow(w, h, hz, gy, par) { const g = cx.createRadialGradient(w * .6, h * .4, h * .1, w * .6, h * .4, w * .7); g.addColorStop(0, '#3a2a66'); g.addColorStop(1, '#0d0a1c'); cx.fillStyle = g; cx.fillRect(0, 0, w, vh); vGround(w, h, gy - h * .01, '#3b3160', '#120e24');
@@ -7640,8 +7811,9 @@ function cCougSteps(seed) { const g = cCoug(seed), ex = cCougEx(seed, g[2]), E =
   const step = (t, i) => ({ kind: 'time', art: cClock(t[0], t[1]), q: i < 2 ? `Winding ${i + 1} of 3. What time does the clock show?` : 'Winding 3 of 3. This time the long hand stopped between two numbers. What time does the clock show?', ans: [[t[0], t[1]]],
     hint: t[1] >= 35 ? 'The short hand has not reached the next number yet. The long hand: each number is 5 minutes.' : 'The short hand shows the hour. The long hand shows the minutes. Each number is 5 minutes.',
     hintAt: i < 2 ? null : (x, y) => y !== t[1] ? cMinHint(t[1]) : 'The short hand is between two numbers. The hour is the number it has passed, not the one it is coming to.' });
-  return [{ kind: 'info', art: '', q: 'The Clockwork Cougar does not move. A clock in its chest has stopped. To wind it, you must read the time it shows. Three times.' }, step(g[0], 0), step(g[1], 1),
-    { kind: 'info', art: cClock(ex[0], ex[1]), q: `The third winding is harder. The clock slipped, and stopped between two numbers. On the cougar's side, the Clockmaker scratched a little clock and a note: "Each little mark is 1 minute. This clock says ${ex[0]}:${z2(E)}. The long hand is ${E - N * 5} little mark${E - N * 5 > 1 ? 's' : ''} past the ${cH12(N)}. The ${cH12(N)} is ${N * 5} minutes, so count on: ${say}. The short hand is past the ${ex[0]}, not yet at the ${cH12(ex[0] + 1)}, so the hour is ${ex[0]}."` }, step(g[2], 2)]; }
+  /* [v132] help after a miss: the Clockmaker's little clock was a finished note before the third winding; the child only read it. Now the third winding comes first,
+     and the little clock is done together after a miss, or on "Show me" (HXEX.cclock). A saved place on the old note (step 3) opens on the third winding. */
+  return [{ kind: 'info', art: '', q: 'The Clockwork Cougar does not move. A clock in its chest has stopped. To wind it, you must read the time it shows. Three times.' }, step(g[0], 0), step(g[1], 1), Object.assign(step(g[2], 2), { help: 'coug3' })]; }
 function cCoug(seed) { const r = wrng(seed * 11 + 5), n = (a, b) => a + Math.floor(r() * (b - a + 1)), out = [], used = {}; [[0, 30], [15, 45], CMIN1].forEach(ms => { let h; do { h = n(1, 12); } while (used[h]); used[h] = 1; out.push([h, ms[n(0, ms.length - 1)]]); }); return out; }
 
 /* ---- the six quests. A quest is a list of steps. kind: info, yn, num, time or pair. */
@@ -7775,7 +7947,8 @@ function cqShow() { const w = widget, q = w.q || CQ[w.id], s = w.steps[w.i], art
   toy(`<p class="eyebrow">Planet Chronosia · ${q.title} · ${w.i + 1} of ${w.steps.length}</p>${w.i === 0 && q.word ? `<p class="mw"><b>Maths word: ${q.word[0]}.</b> ${q.word[1]}</p>` : ''}${art ? `<div class="cart">${art}</div>` : ''}<p class="q">${s.q}</p><div class="field">${field}<button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
   $('leave').onclick = () => { if (w.wisp) return wispEnd(false, 'You step away. The wisp slips off into the mist.'); closeToy(); say('You step back. Your place is kept. You can go on later.'); };
   const right = () => { beep(880, .1); if (s.sk) skTally(s.sk, true, w.wisp ? 'time wisp' : 'quest', s.ev || s.q, !s.tr); w.i++; if (w.wisp) { if (w.i >= w.steps.length) return wispEnd(true, 'You catch the wisp!'); return cqShow(); } C().prog[w.id] = w.i; save(); if (w.i >= w.steps.length) return cqDone(); cqShow(); },
-    wrong = t => { if (s.sk) skTally(s.sk, false, w.wisp ? 'time wisp' : 'quest', s.ev || s.q, !s.tr); s.tr = 1; w.tries++; if (w.wisp) { w.slips++; if (w.slips >= 2) return wispEnd(false, 'Two slips. The wisp slips away, humming. Another will come.'); t += ' That was your one slip.'; } else C().miss[w.id] = (C().miss[w.id] || 0) + 1; beep(140, .2, 'square'); const m = $('msg'); m.className = 'msg bad'; m.textContent = t; save(); };
+    wrong = t => { if (s.sk) skTally(s.sk, false, w.wisp ? 'time wisp' : 'quest', s.ev || s.q, !s.tr); s.tr = 1; w.tries++; if (w.wisp) { w.slips++; if (w.slips >= 2) return wispEnd(false, 'Two slips. The wisp slips away, humming. Another will come.'); t += ' That was your one slip.'; } else C().miss[w.id] = (C().miss[w.id] || 0) + 1; beep(140, .2, 'square'); const m = $('msg'); m.className = 'msg bad'; m.textContent = t; if (s.help && !w.wisp) HX().miss[s.help] = hxMisses(s.help) + 1; save(); if (s.help) hxDraw(); };
+  if (s.help) { w.hxJob = s.help; w.hxSeen = 0; HXNOW = null; hxDraw(); }      /* [v132] help after a miss on this step */
   if (s.kind === 'info') { $('try').onclick = right; return; }
   if (s.kind === 'yn') { $('yes').onclick = () => s.ans ? right() : wrong(s.hint); $('no').onclick = () => !s.ans ? right() : wrong(s.hint); return; }
   const a = $('ah'), b = $('am'), ins = [a, b].filter(Boolean); ins.forEach(x => { x.oninput = () => { x.value = x.value.replace(/[^0-9]/g, ''); }; x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; }); a.focus({ preventScroll: true });
@@ -7897,14 +8070,13 @@ function tideSvg(T) { const row = (y, a, b, c2) => `<text x="16" y="${y}" font-s
     <rect x="120" y="198" width="160" height="64" rx="10" fill="#1d1a30" stroke="#9fd3ff" stroke-width="2"/><text x="200" y="222" font-size="13" text-anchor="middle" style="fill:#a9b9d0">The cave's water clock</text><text x="200" y="252" font-size="24" font-weight="700" text-anchor="middle" style="fill:#e8eef8">${h12(T.now)}</text></svg>`; }
 function startTide(note) { const k = CK(), T = cTide(C().seed); widget = { kind: 'tide' };
   toy(`<p class="eyebrow">Planet Chronosia · The Dark Cave</p><p class="story">By lantern light, the wall is a table of times. The Clockmaker cut it: "The slow river fills this passage by the clock. My walk down takes ${T.W} minutes."</p>${tideSvg(T)}
-    <p class="note"><b>A finished example</b>, scratched beside it: "Like the bridge gate. It opens at 9:10. It shuts at 9:50. My cart takes 30 minutes to cross. I start at 9:15. 9:15 and 30 minutes make 9:45. In time."</p>
     <p class="q">At what minute will you step into the passage?</p><div class="field"><span class="tbox"><input id="ah" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="hour"><b>:</b><input id="am" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="minutes"></span><button class="btn" type="button" id="try">Step in</button><button class="btn quiet" type="button" id="leave">Step back</button></div><div class="msg" id="msg" role="status"></div>`);
   if (note) { $('msg').className = 'msg bad'; $('msg').textContent = note; }
   const a = $('ah'), b = $('am'); [a, b].forEach(x => { x.oninput = () => { x.value = x.value.replace(/[^0-9]/g, ''); }; x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; }); a.focus({ preventScroll: true });
-  $('leave').onclick = () => { closeToy(); say('You step back from the wall.'); };
+  $('leave').onclick = () => { closeToy(); say('You step back from the wall.'); }; hxMount('tide');
   $('try').onclick = () => { if (a.value === '' || b.value === '') return cNo('Type the hour in the first box and the minutes in the second.'); const hh = +a.value, mm = +b.value; if (hh < 1 || hh > 12 || mm > 59) return cNo('That is not a time a clock can show.');
     const st = (hh % 12) * 60 + mm, dry = (T.out1 <= st && st < T.in2) || (T.out2 <= st && st < T.in3); k.tt = (k.tt || 0) + 1; save();
-    if (!tideOk(T, st)) { beep(140, .2, 'square'); return startTide(dry ? `You step in at ${h12(st)}. Half way down, the water comes in. It rises to your knees. You wade back.` : `You step in at ${h12(st)}. The passage is full of water. You wade back.`); }
+    if (!tideOk(T, st)) { beep(140, .2, 'square'); HX().miss.tide = hxMisses('tide') + 1; save(); return startTide(dry ? `You step in at ${h12(st)}. Half way down, the water comes in. It rises to your knees. You wade back.` : `You step in at ${h12(st)}. The passage is full of water. You wade back.`); }
     k.tide = 1; S.log.push({ what: 'Chronosia: the flooded passage', skill: 'Read a timetable; when a walk fits between two times (AERO 3.MD.1)', result: `dry on try ${k.tt}`, tries: k.tt, need: 1 }); save(); chime(); card(); closeToy();
     say(`You step in at ${h12(st)}. The floor is wet, but the water has gone. ${T.W} minutes later you are at the bottom, with dry feet. You know the dry times now. You earn a card.`); setTimeout(() => { if (widget || C().at !== 'cave') return; const r = cPassage(say); if (typeof r === 'string' && r) say(r); }, 60); }; }      /* on to the gear door, or straight down if it was opened before */
 /* THE GEAR DOOR (task 10): a real mechanism. [Proposal: the rule of the check script, part 2: the handle's wheel has a teeth (4 to 9), the big wheel a × k (k: 3 to 8).]
@@ -7912,14 +8084,13 @@ function startTide(note) { const k = CK(), T = cTide(C().seed); widget = { kind:
 function cGearsN(seed) { const r = wrng(seed * 547 + 41), a = 4 + Math.floor(r() * 6), k = 3 + Math.floor(r() * 6); return { a, k, big: a * k }; }
 function startGear(note) { const k = CK(), g = cGearsN(C().seed), w = widget = { kind: 'gear2', g, an: null };
   toy(`<p class="eyebrow">Planet Chronosia · The gear door</p><p class="story">At the bottom is a round door. Its bolt is on a big wheel with ${g.big} teeth. The big wheel must turn once, and stop. A handle turns a small wheel with ${g.a} teeth.</p>
-    <p class="note"><b>A finished example</b>, a toy on the wall: a small wheel with 4 teeth slides a bar with 12 notches. Each turn moves the bar 4 notches. Three turns, and the bar is across.</p>
     <p class="q">How many turns of the handle?</p><div class="field"><label for="ans" class="note">Turns</label><input id="ans" inputmode="numeric" autocomplete="off" maxlength="2"><button class="btn" type="button" id="try">Turn the handle</button><button class="btn quiet" type="button" id="leave">Step back</button></div><div class="msg" id="msg" role="status"></div>`);
   if (note) { $('msg').className = 'msg bad'; $('msg').textContent = note; }
   const a = $('ans'); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 2); }; a.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; a.focus({ preventScroll: true });
-  $('leave').onclick = () => { closeToy(); say('You step back up the passage.'); };
+  $('leave').onclick = () => { closeToy(); say('You step back up the passage.'); }; hxMount('gear');
   $('try').onclick = () => { if (w.an) return; if (a.value === '' || +a.value < 1) return cNo('Type how many turns.'); const n = +a.value; k.gt = (k.gt || 0) + 1; save(); w.an = { n, t0: tNow, dur: Math.min(4, .8 + n * .35) }; $('try').disabled = true;
     setTimeout(() => { if (widget !== w) return; const turned = n * g.a;
-      if (turned !== g.big) { beep(140, .2, 'square'); w.an = null; $('try').disabled = false; a.value = ''; return cNo(turned < g.big ? `${n} turns. The bolt stops short. The door stays shut.` : `${n} turns. The big wheel goes past the mark. The bolt springs back.`); }
+      if (turned !== g.big) { beep(140, .2, 'square'); w.an = null; HX().miss.gear = hxMisses('gear') + 1; save(); hxDraw(); $('try').disabled = false; a.value = ''; return cNo(turned < g.big ? `${n} turns. The bolt stops short. The door stays shut.` : `${n} turns. The big wheel goes past the mark. The bolt springs back.`); }
       const first = !k.gears; k.gears = 1; S.log.push({ what: 'Chronosia: the gear door', skill: 'Division as equal groups: how many turns (AERO 3.OA.6)', result: `opened on try ${k.gt}`, tries: k.gt, need: 1 }); save(); chime(); if (first) card('gold'); closeToy();
       say(`${n} turns. The big wheel turns once, and stops. The bolt slides back. The round door rolls aside.${first ? ' Inside, on a hook, hangs a gold card. You earn an EPIC card.' : ''}`); cEnter('shop', 'You go through.', say); }, w.an.dur * 1000 + 250); }; }
 function cGearPair(w, h, g, an) { const m = Math.min(w, h), R = m * .3, r = Math.max(m * .055, R * g.a / g.big), bx = w * .44 - r * .4, by = h * .5, sx = bx + R + r * .92, t = an ? Math.min(1, (tNow - an.t0) / an.dur) : 0, turns = an ? an.n * t : 0;
@@ -8577,11 +8748,12 @@ function xSplitSvg(o) { const Z = 30, L = 70, T = 44, G = 14, W = o.a * Z, H1 = 
   s += `<line x1="${L - 6}" y1="${T + H1 + G / 2}" x2="${L + W + 6}" y2="${T + H1 + G / 2}" stroke="#fff3c4" stroke-width="2" stroke-dasharray="7 6"/><text x="${L + W / 2}" y="${T - 14}" text-anchor="middle" font-size="26" font-weight="700" style="fill:#fff3c4">${o.a}</text>`;
   return `<svg data-big viewBox="0 0 ${VW} ${VH}" role="img" aria-label="The big rectangle of skin, cut into two strips: ${o.a} by ${o.b1}, and ${o.a} by ${o.b2}" style="width:100%;max-width:560px;height:auto;aspect-ratio:${VW}/${VH}"><rect width="${VW}" height="${VH}" rx="10" fill="#2f7d5a"/>${s}</svg>`; }
 function xSplit() { const c = XY(), o = xSplitN(c.seed), p1 = o.a * o.b1, p2 = o.a * o.b2;
-  xAsk({ where: 'the giant’s skin', mw: '<b>A finished example.</b> The cutters’ mat is 3 by 6. Cut it into 3 by 2 and 3 by 4: 3 × 2 = 6 and 3 × 4 = 12. 6 + 12 = 18 squares. So 3 × 6 is 18 too.', title: 'The cutters’ strips', pic: xSplitSvg(o),
+  xAsk({ where: 'the giant’s skin', title: 'The cutters’ strips', pic: xSplitSvg(o),      /* [v132] the cutters' mat comes after a miss, done together (HXEX.mat) */
     q: `The big rectangle of skin is too heavy to carry. The cutters cut it in two, in a straight line. They measured the strips: ${o.a} by ${o.b1}, and ${o.a} by ${o.b2}. How many squares are in the whole big rectangle? Use the two strips.`, unit: 'squares', go: 'Tell the cutters', bye: 'You step back. The cutters wait by the post.',
     on: n => { c.tries.split = (c.tries.split || 0) + 1; save();
       if (n === o.P) { const t = c.tries.split; c.done.split = true; S.log.push({ what: 'Xylophora: the cutters’ strips', skill: 'Split a rectangle to multiply (AERO 3.OA.5, 3.MD.7c)', result: `solved on try ${t}`, tries: t, need: 1 }); closeToy(); save(); drawStatus(); chime(); return void say(`Yes! ${o.a} × ${o.b1} = ${p1}, and ${o.a} × ${o.b2} = ${p2}. ${p1} + ${p2} = ${o.P}. The Site Chief’s plan says the big rectangle was ${o.a} by ${o.b}. So ${o.a} × ${o.b} = ${o.P} too. Cutting a rectangle in two does not change how many squares it has. The cutters carry the two strips to the building ground.`); }
-      return c.tries.split >= 3 ? `Not yet. ${o.a} × ${o.b1} = ${p1}. ${o.a} × ${o.b2} = ${p2}. The two strips together make the whole big rectangle.` : n === p1 || n === p2 ? 'That is one strip. The whole big rectangle is both strips together.' : `Not yet. Find the squares in each strip first: ${o.a} × ${o.b1}, and ${o.a} × ${o.b2}. The two strips together make the whole big rectangle.`; } }); return ''; }
+      HX().miss.split = hxMisses('split') + 1; save(); setTimeout(hxDraw, 0);
+      return c.tries.split >= 3 ? `Not yet. ${o.a} × ${o.b1} = ${p1}. ${o.a} × ${o.b2} = ${p2}. The two strips together make the whole big rectangle.` : n === p1 || n === p2 ? 'That is one strip. The whole big rectangle is both strips together.' : `Not yet. Find the squares in each strip first: ${o.a} × ${o.b1}, and ${o.a} × ${o.b2}. The two strips together make the whole big rectangle.`; } }); hxMount('split'); return ''; }
 
 /* QUEST 2, the floors [his Tasks 1 and 4]. Four orders. The cadet marks a rectangle on the ground: two taps, two corners. */
 function xOrders(v) { return [['Home', `A floor of ${v.h} squares. Any rectangle will do.`], ['Hospital', `A floor of ${v.p} squares. Skin is scarce: give it the shortest wall you can.`], ['Food Store', `${v.W} pieces of skin are set aside for its wall. Use them all. Make the floor as big as you can.`], ['Solar Factory', `A floor of ${v.f} squares. It must stand on the Sun Ledge.`]]; }
@@ -8725,17 +8897,16 @@ function startPaths() { const P = xpPlan(), w = widget = { kind: 'paths', tries:
   toy(`<p class="eyebrow" data-top>Xylophora · a side job</p><p class="mw"><b>Maths word: total.</b> The total is how many in all.</p><h3>Stone paths</h3><div class="picrow"><div class="pic" id="pic"></div><div class="pictext">
     <p class="story">The families arrive before the rains. Mud would come into every building. Lay stone paths to join the Home, the Hospital and the Food Store.</p>
     <p class="note"><b>Grass:</b> 3 stones a square. <b>Mud:</b> 5 stones a square. You carry <b>${P.carry}</b> stones.</p>
-    <p class="note"><b>A finished example.</b> A gardener lays 2 grass squares and 1 mud square. 3 + 3 + 5 = 11 stones.</p>
     <p class="q">Tap squares to lay stones. Tap again to lift them. Then count the stones your paths need.</p>
     <div class="field"><span class="note">My paths need</span><input id="ans" class="sm" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="stones"><span class="note">stones.</span></div>
     <div class="field"><button class="btn" type="button" id="try">Build the paths</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
-  const m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; }, draw = ok => { $('pic').innerHTML = xpSvg(P, ok); }; draw(); $('leave').onclick = leave;
+  const m = $('msg'), no = t => { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = t; }, draw = ok => { $('pic').innerHTML = xpSvg(P, ok); }; draw(); $('leave').onclick = leave; hxMount('paths');
   const a = $('ans'); a.oninput = () => { a.value = a.value.replace(/[^0-9]/g, '').slice(0, 3); };
   $('pic').onclick = e => { if (w.done) return; const t = e.target.closest('[data-p]'); if (!t) return; const k = t.dataset.p, i = P.paved.indexOf(k); if (i >= 0) P.paved.splice(i, 1); else P.paved.push(k); save(); beep(i >= 0 ? 300 : 520, .04); m.textContent = ''; draw(); };
   $('try').onclick = () => { if (w.done) return; if (!P.paved.length) return no('Tap squares to lay stones first.'); const paved = new Set(P.paved), j = xpJoined(paved), mud = new Set(P.mud);
     if (j.length < 3) { const lost = XPB.filter(b => !j.includes(b)).map(b => 'the ' + XB[b]); return no(`Not joined yet: ${lost.join(' and ')}. A path must touch each building. Stones join side to side, not at a corner.`); }
     if (a.value === '') return no('Count the stones your paths need. Write the total.'); w.tries++; const tot = [...paved].reduce((n, k) => n + (mud.has(k) ? XPM : XPG), 0);
-    if (+a.value !== tot) { w.miss++; return no('Count again. Grass squares need 3 stones each. Mud squares need 5.'); }
+    if (+a.value !== tot) { w.miss++; return no(`${+a.value} stones is ${+a.value > tot ? 'more' : 'less'} than your paths need. Count again. Grass squares need 3 stones each. Mud squares need 5.`); }
     if (tot > P.carry) { w.miss++; return no(`Your adding is right: ${tot} stones. You carry only ${P.carry}. Find a cheaper way: fewer squares, or less mud.`); }
     w.done = true; draw(true); chime(); m.className = 'msg good'; m.textContent = `${tot} stones. The paths are laid.`; const c = XY(); c.done.paths = true; c.paths = P.paved.slice(); delete c.pp; save();
     S.log.push({ what: 'Xylophora: stone paths', skill: 'Equal groups and a total; planning under a limit (AERO 3.OA.3, 3.OA.8)', result: `${tot} of ${P.carry} stones, on try ${w.tries}` });
@@ -8835,26 +9006,27 @@ function xExSvg() { const T = [[[[0, 0], [2, 0], [0, 2]], [385, 600]], [[[0, 0],
   return `<svg data-big viewBox="0 0 1000 830" role="img" aria-label="A finished example: four triangles sorted into two rings, a square corner and two equal sides" style="width:100%;max-width:820px;height:auto;aspect-ratio:1000/830;flex:none">${s}</svg>`; }
 /* ---- the job */
 function xOffcuts() { const c = XY(); if (c.done.shapes) return 'The heap is gone. The windows close tight, and the colony’s sign shines on the Home’s roof. A neat patch covers the leak.'; if (!c.done.floors) return 'The cutters have cut nothing yet.';
-  const h = XSH(); if (h.step < 4) return xShIntro(), ''; if (!h.sorted) return xShBoard(), ''; return h.named ? (xShPatch(), '') : (xShNames(), ''); }
+  const h = XSH(); if (h.step < 3) return xShIntro(), ''; if (!h.sorted) return xShBoard(), ''; return h.named ? (xShPatch(), '') : (xShNames(), ''); }
 function xShIntro() { const h = XSH(), N = xShapesN(XY().seed), D = N.demo, dk = xKindOf(D), allC = D.map((p, i) => xCorner(D, i)), m0 = { c: {}, s: {} }, m1 = { c: {}, s: {} }, m2 = { c: {}, s: {}, ref: 0 };
   D.forEach((p, i) => { m1.c[i] = allC[i]; m2.c[i] = allC[i]; if (i) m2.s[i] = xSq(p, D[(i + 1) % 4]) === xSq(D[0], D[1]); });
   const nC = allC.filter(Boolean).length, nS = 1 + Object.keys(m2.s).filter(k => m2.s[k]).length;
   const S2 = [['The offcuts', '', `The Site Chief walks over to a heap of skin offcuts. "The walls are up. Now the windows and the colony’s sign. A window needs a piece with four square corners, or its frame will not close. The sign on the roof is a pattern of pieces with four equal sides. The cutters laid two rope rings on the ground: the window ring and the sign ring. They overlap, because a piece can be right for both. Sort the offcuts into them. Pieces without four sides go to the scrap pile. Nothing on Xylophora is wasted."`],
-    ['A finished example', xExSvg(), 'Yesterday the cutters sorted triangles the same way, with two rings: "a square corner" and "two equal sides". One triangle has a square corner and two equal sides, so it sits where the rings cross. One has neither, so it sits outside both.'],
+    /* [v132] help after a miss: the cutters' triangles were a finished example here, before the child's try. They come after a miss now, done together (HXEX.tri).
+       The Chief's two screens stay: a short show-how of her tools (the set square, the string), on an offcut that is not the child's to sort. */
     ['The Chief shows you', xBenchSvg(D, m1, '#c9b48a'), `The Chief picks up an offcut. "First the corners." She lays her set square in each corner, one by one. ${nC === 4 ? 'It fits all four.' : nC ? `It fits ${nC} corner${nC > 1 ? 's' : ''}. At the other${4 - nC > 1 ? 's' : ''}, there is a gap.` : 'At every corner there is a gap.'} "${nC === 4 ? 'Four square corners: a window piece, so far.' : 'Not four square corners, so not for the windows.'}"`],
     ['The Chief shows you', xBenchSvg(D, m2, '#c9b48a'), `"Then the sides." She lays a string along one side, and carries it to each other side. ${nS === 4 ? 'All four are the same.' : `${nS === 1 ? 'No other side is' : `Only ${nS - 1} other side${nS > 2 ? 's are' : ' is'}`} the same.`} "${nS === 4 ? 'Four equal sides, too.' : 'Not four equal sides, so not for the sign.'} ${dk === 'box' ? 'It has four sides, so it goes in the box, outside both rings."' : 'Four square corners, sides not all equal: the window ring."'} She sets it down there. "Now you. Tap an offcut to pick it up and test it."`]];
-  const st = S2[h.step], last = h.step === 3; widget = { kind: 'xsh' };
-  toy(`<p class="eyebrow">Planet Xylophora · the camp · ${h.step + 1} of 4</p><h3>${st[0]}</h3>${st[1]}<p class="story">${st[2]}</p><div class="field"><button class="btn" type="button" id="go">${last ? 'Start sorting' : 'Next'}</button><button class="btn quiet" type="button" id="leave">Leave</button></div>`);
-  $('go').onclick = () => { h.step++; save(); beep(520, .05); if (h.step >= 4) return xShBoard(); xShIntro(); }; $('leave').onclick = () => { closeToy(); say('You step back. The heap waits for you.'); }; }
+  const st = S2[Math.min(h.step, 2)], last = h.step >= 2; widget = { kind: 'xsh' };
+  toy(`<p class="eyebrow">Planet Xylophora · the camp · ${h.step + 1} of 3</p><h3>${st[0]}</h3>${st[1]}<p class="story">${st[2]}</p><div class="field"><button class="btn" type="button" id="go">${last ? 'Start sorting' : 'Next'}</button><button class="btn quiet" type="button" id="leave">Leave</button></div>`);
+  $('go').onclick = () => { h.step = last ? 4 : h.step + 1; save(); beep(520, .05); if (h.step >= 3) return xShBoard(); xShIntro(); };      /* [v132] a finished intro is still step 4, as before */ $('leave').onclick = () => { closeToy(); say('You step back. The heap waits for you.'); }; }
 function xShBoard(note, bad) { const h = XSH(), P = xShapesN(XY().seed).pieces, left = P.length - Object.keys(h.at).length; widget = { kind: 'xsh' };
   toy(`<p class="eyebrow">Planet Xylophora · the camp</p><p class="mw"><b>Maths word: quadrilateral.</b> A quadrilateral is a shape with four straight sides.</p><h3>Sort the offcuts</h3>${xBoardSvg(P, h.at, -1)}<p class="q">Tap an offcut to pick it up, test it, and put it where it belongs. ${left ? `${left} still in the heap.` : 'Every offcut has a place.'}</p><div class="field"><button class="btn" type="button" id="try">Check the rings</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg${bad ? ' bad' : ''}" id="msg" role="status">${note || ''}</div>`);
-  $('leave').onclick = () => { closeToy(); say('You step back. The offcuts stay where you put them.'); };
+  $('leave').onclick = () => { closeToy(); say('You step back. The offcuts stay where you put them.'); }; hxMount('shapes');
   $('xshb').onclick = e => { const g = e.target.closest('[data-p]'); if (g) { beep(520, .04); xShBench(+g.dataset.p); } };
   $('try').onclick = () => { if (left) return xShBoard(`Every offcut needs a place first. ${left} still in the heap.`, 1); const c = XY(); h.checks++; c.tries.shapes = h.checks; const wrong = P.filter((pts, i) => h.at[i] !== xKindOf(pts)).length;
     if (!wrong) { h.sorted = 1; save(); chime(); return xShNames(); }
     let t = `The cutters try the pieces. ${wrong} offcut${wrong > 1 ? 's do' : ' does'} not fit where you put ${wrong > 1 ? 'them' : 'it'}: a window frame will not close, or the sign has a gap.`;
     const NUD = ['The Chief says: "Try the set square on every corner of each window piece."', 'The Chief says: "Try the string on every side of each sign piece."', 'The Chief says: "A piece with four square corners and four equal sides is right for both rings."'];
-    if (h.checks >= 2) { const i = c.nud.shapes || 0; if (i < NUD.length) { c.nud.shapes = i + 1; t += ' ' + NUD[i]; } } save(); beep(140, .2, 'square'); xShBoard(t, 1); }; }
+    if (h.checks >= 2) { const i = c.nud.shapes || 0; if (i < NUD.length) { c.nud.shapes = i + 1; t += ' ' + NUD[i]; } } HX().miss.shapes = hxMisses('shapes') + 1; save(); beep(140, .2, 'square'); xShBoard(t, 1); }; }      /* [v132] the Chief's nudges stay; "Do one together" comes too */
 function xShBench(i, note) { const h = XSH(), P = xShapesN(XY().seed).pieces, pts = P[i]; if (!h.m) h.m = {}; if (!h.m[i]) h.m[i] = { c: {}, s: {} }; const m = h.m[i], tool = h.tool || 'sq'; widget = { kind: 'xsh' };
   const where = h.at[i] ? `It is in ${XREG[h.at[i]]}.` : 'It is not placed yet.';
   toy(`<p class="eyebrow">Planet Xylophora · the camp · offcut ${XLET[i]}</p><h3>Offcut ${XLET[i]}</h3>${xBenchSvg(pts, m, XPC[i])}<div class="field"><span class="note">Tool:</span><button class="btn${tool === 'sq' ? '' : ' quiet'}" type="button" id="tsq">Set square</button><button class="btn${tool === 'st' ? '' : ' quiet'}" type="button" id="tst">String</button></div><p class="note" id="tip">${tool === 'sq' ? 'Tap a corner to lay the set square in it.' : m.ref != null ? 'Tap another side to hold the string against it. Tap the string’s side to take it off.' : 'Tap a side to lay the string along it.'}</p><p class="q">${where} Where does it belong?</p><div class="field">${Object.keys(XREG).map(k => `<button class="btn${h.at[i] === k ? '' : ' quiet'} wire" type="button" data-k="${k}">${cap(XREG[k].replace(/^the /, ''))}</button>`).join('')}</div><div class="field"><button class="btn quiet" type="button" id="back">Back to the rings</button></div><div class="msg" id="msg" role="status">${note || ''}</div>`);
@@ -9182,17 +9354,15 @@ function lWhy(w, got, want, mm, name) { if (w.off !== 0) return `Slide your rule
   if (Math.abs(got - want) === 1) return mm ? `Close. The end is not exactly on a mark. Which mark is it nearest to?` : `Close. Look at the end again: is it on a number, or on the half mark between two numbers?`;
   return `Look at where the ${name} ends, on your ruler. Read the number there.`; }
 
-/* THE LANDING STRIP: a finished example, about a different thing [CLAUDE.md: a finished example first] */
-function lExample() { const c = LEN(), v = lNums(c.seed), k = 0; widget = { kind: 'lex', step: 0 };
-  const steps = [`May I borrow your ship's ruler? Ours lost its numbers. I put the 0 of the ruler at one end of my peg. Exactly at the end. Not the edge of the ruler: the 0.`,
-    `I look at the other end of the peg. It is at ${lHalf(v.ex)}${v.ex % 2 ? ': past the ' + Math.floor(v.ex / 2) + ', on the middle mark before the ' + (Math.floor(v.ex / 2) + 1) : ''}.`,
-    `So my peg is ${lHalf(v.ex)} centimetres long.${v.ex % 2 ? ' The middle mark between two numbers is a half.' : ''} Your ruler is the only true one on Brindaro now. Will you help us?`];
-  const show = () => { const w = widget; toy(`<p class="eyebrow">Planet Brindaro · the Landing Strip</p><p class="mw"><b>Maths word: centimetre (cm).</b> A short length. Your little finger is about 1 centimetre wide.</p><h3>How a Measuronian measures</h3>
-      <div class="picrow"><div class="pic">${lMeasureSvg('peg', v.ex, 0, 0, 'measuring peg')}</div><div class="pictext"><p class="note"><b>A finished example.</b></p>${steps.slice(0, w.step + 1).map(t => `<p class="story">${t}</p>`).join('')}</div></div>
-      <div class="field"><button class="btn" type="button" id="next">${w.step < 2 ? 'Next' : 'I will help'}</button><button class="btn quiet" type="button" id="leave">Leave</button></div>`);
-    $('leave').onclick = () => { closeToy(); say('The Measuronian waits, ruler in hand.'); };
-    $('next').onclick = () => { if (w.step < 2) { w.step++; beep(520, .05); return show(); } c.done.ex = true; save(); closeToy(); drawWords(); say('"Thank you, cadet! Our workshop is east. Its measuring rod has lost every mark." The Measuronian points east.'); }; };
-  show(); }
+/* THE LANDING STRIP: the Measuronian asks to borrow the cadet's ruler (the story reason for every job on Brindaro).
+   [v132] help after a miss: its peg was a finished example here, done by the game a step at a time before the child had tried anything. The peg is now
+   the Long Hall's help after a miss, done together (HXEX.peg): the child lines up and reads it. The strip keeps only the request. */
+function lExample() { const c = LEN(); widget = { kind: 'lex', step: 0 };
+  toy(`<p class="eyebrow">Planet Brindaro · the Landing Strip</p><p class="mw"><b>Maths word: centimetre (cm).</b> A short length. Your little finger is about 1 centimetre wide.</p><h3>A Measuronian</h3>
+    <p class="story">"May I borrow your ship's ruler? The storm shook the numbers off ours. Without true lengths, we cannot build." It holds up a blank ruler, and a measuring peg.</p><p class="story">"Your ruler is the only true one on Brindaro now. Will you help us?"</p>
+    <div class="field"><button class="btn" type="button" id="next">I will help</button><button class="btn quiet" type="button" id="leave">Leave</button></div>`);
+  $('leave').onclick = () => { closeToy(); say('The Measuronian waits, ruler in hand.'); };
+  $('next').onclick = () => { c.done.ex = true; save(); closeToy(); drawWords(); say('"Thank you, cadet! The Long Hall is full of things to measure. And our workshop is east. Its measuring rod has lost every mark." The Measuronian points the way.'); }; }
 
 /* THE WORKSHOP: the measuring rod, one metre long [3.NF.2, 3.NF.3]. Tap where each mark goes. No centimetres here: that would be changing units. */
 const LROD = { '1/2': [.5, '½'], '1/4': [.25, '¼'], '3/4': [.75, '¾'], '2/4': [.5, '2/4'], '4/4': [1, '4/4'] };
@@ -9203,30 +9373,31 @@ function lRodSvg(w) { const X = f => 100 + f * 800, marks = w.marks.map(m => `<l
     <g transform="translate(0 40)"><rect x="${X(0)}" y="112" width="800" height="60" rx="8" fill="#d9a66b" stroke="${INK}" stroke-width="3"/><text x="${X(0)}" y="92" text-anchor="middle" font-size="32" font-weight="700" fill="${INK}">0</text><text x="${X(1)}" y="92" text-anchor="middle" font-size="32" font-weight="700" fill="${INK}">1 metre</text>
     ${marks}${pend}</g></svg>`; }
 function lRod() { const c = LEN(), v = lNums(c.seed); if (!c.done.ex) return 'The foreman looks at you. "Has the Measuronian on the strip shown you how we measure? Go back west first."'; if (c.done.rod) return 'The foreman taps the rod. "Halves and quarters, true again. Thank you."';
-  const order = ['1/2', v.rodOrder[0], v.rodOrder[1], '2/4', '4/4'], w = widget = { kind: 'lrod', step: -1, marks: [], tap: null, tries: 0 };
+  const order = ['1/2', v.rodOrder[0], v.rodOrder[1], '2/4', '4/4'], R = c.rodAt || { step: -1, marks: [] }, w = widget = { kind: 'lrod', step: R.step, marks: R.marks.slice(), tap: null, tries: 0 };      /* [v132] the marks are kept (c.rodAt), so the example and back, or leaving, keeps them */
+  const keep = () => { c.rodAt = { step: w.step, marks: w.marks.slice() }; save(); };
   const ask = { '1/2': 'Where does the half mark go? Tap the rod: one half of the way from 0 to 1.', '1/4': 'Now quarters: four equal parts. Tap where one quarter (¼) goes.', '3/4': 'Now quarters: four equal parts. Tap where three quarters (¾) goes.', '2/4': 'The foreman asks: "Where is two quarters, 2/4?" Tap it.', '4/4': 'And four quarters, 4/4. Where is that? Tap it.' };
   const draw = () => { if (w.step === -1) { toy(`<p class="eyebrow">Planet Brindaro · the Workshop · Space Ruler</p><p class="mw"><b>Maths word: metre.</b> A long length. A door is about 2 metres tall.</p><h3>Space Ruler</h3>
-        <div class="picrow"><div class="pic">${SV(1000, 400, `<rect width="1000" height="400" fill="#efe6d2"/><text x="250" y="60" text-anchor="middle" font-size="30" font-weight="700">1. Fold it: the ends meet</text><path d="M80,150 L400,150 Q440,150 440,185 Q440,220 400,220 L80,220" fill="none" stroke="#b55" stroke-width="16" stroke-linecap="round"/><text x="455" y="194" font-size="26">the fold</text>
-          <text x="750" y="60" text-anchor="middle" font-size="30" font-weight="700">2. Open it: the fold is the middle</text><path d="M560,210 L940,210" stroke="#b55" stroke-width="16" stroke-linecap="round"/><path d="M750,170 L750,250" stroke="${INK}" stroke-width="5"/><text x="655" y="290" text-anchor="middle" font-size="30" font-weight="700">½</text><text x="845" y="290" text-anchor="middle" font-size="30" font-weight="700">½</text><text x="750" y="350" text-anchor="middle" font-size="26">two halves, the same length</text>`, 'A rope folded so its ends meet, then opened: the fold is the middle, and the two halves are the same length')}</div>
-        <div class="pictext"><p class="story">"The storm shook every mark off our measuring rod. It is one metre long. Without its halves and quarters, we cannot build."</p><p class="note"><b>A finished example.</b> The foreman folds a rope so its two ends meet. Then it opens the rope. The fold is in the middle. Each part is one half (½) of the rope, and the two halves are the same length.</p></div></div>
+        <div class="picrow"><div class="pic">${lRodSvg(w)}</div>
+        <div class="pictext"><p class="story">"The storm shook every mark off our measuring rod. It is one metre long. Without its halves and quarters, we cannot build."</p></div></div>
         <div class="field"><button class="btn" type="button" id="go">Mark the rod</button><button class="btn quiet" type="button" id="leave">Leave</button></div>`);
-      $('go').onclick = () => { w.step = 0; draw(); }; $('leave').onclick = () => { closeToy(); say('The foreman waits by the rod.'); }; return; }
+      $('go').onclick = () => { w.step = 0; keep(); draw(); }; $('leave').onclick = () => { closeToy(); say('The foreman waits by the rod.'); }; return; }
     if (w.step >= order.length) { toy(`<p class="eyebrow">Planet Brindaro · the Workshop · Space Ruler</p><h3>One more question</h3><div class="picrow"><div class="pic">${lRodSvg(w)}</div><div class="pictext"><p class="q">Which is longer: one quarter (¼) of the rod, or three quarters (¾) of the rod?</p></div></div>
         <div class="field"><button class="btn" type="button" data-c="1/4">¼ of the rod</button><button class="btn" type="button" data-c="3/4">¾ of the rod</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
       $('leave').onclick = () => { closeToy(); say('The foreman waits by the rod.'); };
-      document.querySelectorAll('#toy [data-c]').forEach(b => b.onclick = () => { if (b.dataset.c === '3/4') { c.tries.rod = (c.tries.rod || 0) + w.tries + 1; return lWin('the measuring rod', 'Fractions on a number line; equal fractions (AERO 3.NF.2, 3.NF.3)', 'rod', '"¾ is longer: three of the four equal parts." The foreman hangs the rod on the wall, marked true again. You earn a card.'); }
+      document.querySelectorAll('#toy [data-c]').forEach(b => b.onclick = () => { if (b.dataset.c === '3/4') { delete c.rodAt; c.tries.rod = (c.tries.rod || 0) + w.tries + 1; return lWin('the measuring rod', 'Fractions on a number line; equal fractions (AERO 3.NF.2, 3.NF.3)', 'rod', '"¾ is longer: three of the four equal parts." The foreman hangs the rod on the wall, marked true again. You earn a card.'); }
         w.tries++; c.nud.rod = (c.nud.rod || 0) + 1; save(); $('msg').className = 'msg bad'; $('msg').textContent = 'Look at the rod. From 0, how far is ¼? How far is ¾? Which part is longer?'; }); return; }
     const m = order[w.step]; toy(`<p class="eyebrow">Planet Brindaro · the Workshop · Space Ruler · mark ${w.step + 1} of ${order.length}</p><h3>Space Ruler</h3><div class="picrow"><div class="pic">${lRodSvg(w)}</div><div class="pictext"><p class="q">${ask[m]}</p><p class="note">Tap the rod, then Check. You can tap again to move your mark.</p></div></div>
       <div class="field"><button class="btn" type="button" id="try">Check</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div>`);
     /* each tap redraws the rod, so the handler always reads the rod that was tapped, never an old one */
     const onTap = e => { const sv = e.currentTarget, q0 = sv.createSVGPoint(); q0.x = e.clientX; q0.y = e.clientY; const q = q0.matrixTransform(sv.getScreenCTM().inverse()); w.tap = Math.max(0, Math.min(1, (q.x - 100) / 800)); sv.parentNode.innerHTML = lRodSvg(w); $('lrod').onclick = onTap; };
     $('lrod').onclick = onTap;
-    $('leave').onclick = () => { closeToy(); say('The foreman waits by the rod.'); };
+    $('leave').onclick = () => { closeToy(); say('The foreman waits by the rod.'); }; hxMount('rod');
     $('try').onclick = () => { const msg = $('msg'); if (w.tap == null) { msg.className = 'msg'; msg.textContent = 'Tap the rod first, where the mark should go.'; return; }
-      if (Math.abs(w.tap - LROD[m][0]) <= .04) { w.marks.push(m); w.tap = null; w.step++; beep(700, .08);
+      if (Math.abs(w.tap - LROD[m][0]) <= .04) { w.marks.push(m); w.tap = null; w.step++; keep(); beep(700, .08);
         if (m === '2/4') say('2/4 lands exactly on ½. Two quarters and one half are the same length: 2/4 = ½.'); if (m === '4/4') say('4/4 is the whole rod: four quarters make 1 metre. 4/4 = 1.'); return draw(); }
-      w.tries++; c.nud.rod = (c.nud.rod || 0) + 1; save(); msg.className = 'msg bad';
-      msg.textContent = m === '1/2' ? 'Are the two parts the same length? The half mark makes two equal parts.' : m === '2/4' || m === '4/4' ? 'Count the quarters from 0: one quarter, two quarters…' : 'Four equal parts: the half mark splits the rod in two. Where would you split each half?'; }; };
+      w.tries++; c.nud.rod = (c.nud.rod || 0) + 1; HX().miss.rod = hxMisses('rod') + 1; save(); msg.className = 'msg bad'; setTimeout(hxDraw, 0);
+      const did = m === '1/2' ? `Your mark cuts the rod into two parts that are not the same length: the part from 0 is ${w.tap < .5 ? 'shorter' : 'longer'}. ` : `Your mark is ${w.tap < LROD[m][0] ? 'nearer to 0' : 'farther from 0'} than ${LROD[m][1]}. `;      /* [v132] what the child's mark did */
+      msg.textContent = did + (m === '1/2' ? 'The half mark makes two equal parts.' : m === '2/4' || m === '4/4' ? 'Count the quarters from 0: one quarter, two quarters…' : 'Four equal parts: the half mark splits the rod in two. Where would you split each half?'); }; };
   draw(); }
 
 /* THE LONG HALL: Unit Alignment [3.MD.4, metric]. Eight things, each measured to the nearest half centimetre. */
@@ -9236,12 +9407,12 @@ function lHall() { const c = LEN(), v = lNums(c.seed); if (!c.done.ex) return 'T
     toy(`<p class="eyebrow">Planet Brindaro · the Long Hall · Unit Alignment · thing ${i + 1} of 8</p><h3>How long is the ${nm[0]}?</h3>
       <div class="picrow"><div class="pic" id="lpic">${lMeasureSvg(nm[1], len, mm, w.off, nm[0])}</div><div class="pictext"><p class="note">Slide your ruler, or tap where its 0 should go. Then read the end, to the nearest half centimetre.</p>${i >= 4 ? '<p class="note">Some ends are not exactly on a mark. Choose the mark that is nearest.</p>' : ''}${i === 0 ? '<p class="note">These are picture centimetres. A real ruler held to the screen will not match.</p>' : ''}</div></div>${lAnswerBox('The ' + nm[0] + ' is')}`);
     const redraw = () => { $('lpic').innerHTML = lMeasureSvg(nm[1], len, mm, w.off, nm[0]); lRulerDrag(w, redraw); }; lRulerDrag(w, redraw);
-    const read = lReadBox(); $('leave').onclick = () => { closeToy(); say(`You put the ${nm[0]} down. ${i} of 8 measured.`); };
+    const read = lReadBox(); $('leave').onclick = () => { closeToy(); say(`You put the ${nm[0]} down. ${i} of 8 measured.`); }; hxMount('hall');
     $('try').onclick = () => { const got = read(), msg = $('msg'); if (got == null) { msg.className = 'msg'; msg.textContent = 'Write the number of centimetres. Tap "and a half" if it ends on a half mark.'; return; }
       if (got === len && w.off === 0) { c.meas[i] = len; c.i = i + 1; c.tries.hall = (c.tries.hall || 0) + w.tries; save(); beep(700, .08);
         if (c.i >= 8) { c.tries.hall = Math.max(1, Math.round(c.tries.hall / 8) + 1); return lWin('Unit Alignment, eight things measured', 'Measure lengths to the nearest half centimetre (AERO 3.MD.4, metric)', 'hall', '"Eight true lengths!" The keeper writes them all down. "Take them to the Unit Alignment Matrix, east of here." You earn a card.'); }
         say(`Yes: the ${nm[0]} is ${lHalf(len)} cm. ${c.i} of 8 measured.`); return show(); }
-      w.tries++; c.nud.hall = (c.nud.hall || 0) + 1; save(); msg.className = w.off !== 0 ? 'msg' : 'msg bad'; msg.textContent = lWhy(w, got, len, mm, nm[0]); }; };      /* before the ruler is lined up, the answer is never said to be right or wrong */
+      w.tries++; c.nud.hall = (c.nud.hall || 0) + 1; HX().miss.hall = hxMisses('hall') + 1; save(); msg.className = w.off !== 0 ? 'msg' : 'msg bad'; msg.textContent = lWhy(w, got, len, mm, nm[0]); hxDraw(); }; };      /* before the ruler is lined up, the answer is never said to be right or wrong */
   show(); }
 
 /* THE MATRIX: the line plot [3.MD.4]. An X for each length. Then one question, read from the plot. */
