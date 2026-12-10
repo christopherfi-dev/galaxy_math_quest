@@ -21,7 +21,7 @@ Everything is **[Proposal]**. Every line a child reads is **DRAFT**, for the sto
 | 4 | OR05 | **The lie.** Bram Dask, at the foot of his ladder: "That's our old round mirror. Been there years." The child picks a reply (below). The right one makes Bram look away. "…Go up, then." The ladder to the porch is free. |
 | 5 | OR12 | Granny Wenna in her chair; Tib by the pole; the long glass in its sling. **Tib owns up** (his lines below): the helper stand fell, their step went dark, Granny's ladder was sinking; at Darkfall he climbed the Moonwell and slid out the Long Window; its setting piece fell and he hid it at the Landing. If the child already has the notched glass: "You found it. Under the stone." If not: "Under the loose stone, by the hut. I'm sorry." |
 | 6 | OR12 → OR09 | Tib unhooks the sling. He and the child carry the Long Window (it goes in the Bag as "the Long Window, wrapped"). Either way to the Moonwell: the Causeway (OR07, long and safe) or the Leaning Stones (OR08, short, shadows to cross: hand mirror, splaywalks, or wait for the moon). On OR08, Tib's glove lies by a stone. |
-| 7 | OR09 | **G3.** The notched glass goes into the notched peg hole (only it fits). The Long Window sits on it, true. Ostra has sent the four binding coils with Tib. The child chooses the coil that goes exactly once round. |
+| 7 | OR09 | **G3.** The notched glass goes into the notched peg hole (only it fits). The Long Window sits on it, true. Ostra has sent the four binding coils with Tib: they come into the Bag at the porch (OR12), with the Long Window, and travel with you. [Settled 11 December: step 7 is right; the OR04 row that had the coils on the mending table "after Tib brings them" is changed to a Bag row. The mending table's own cord coils are Ostra's spares and still answer as in slice 1.] The child chooses the coil that goes exactly once round. |
 | 8 | OR10 | The fallen helper stand, face down at the foot of the slope. The child and Tib lift it. Its frame holds **four slots**; its mirror is cracked and useless. "Four panes, all the same, or one throws a weaker light, and someone's step goes soft." |
 | 9 | OR04 | **G4.** Ostra's spare square glass on the cutting board, scored 4 by 4. The child cuts it into four equal pieces. A second way earns Ostra's pleased line. |
 | 10 | OR10 | The child fits the four pieces in the slots. The helper stands again, tilted towards Hollowreach. |
@@ -119,7 +119,7 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 | OR12 | Granny's chair | "A reed chair, much mended." | "A blanket, folded." | "The house wall." | "A cushion." | no |
 | OR12 | the old round mirror | (after G2) "Leaning by the door: a round mirror, dusty." | "Dust." | "The wall." | "The moon, round." | no (Tib puts it back on the pole at Darkfall) |
 | OR04 | cutting board | "A flat board with a square glass on it, scored in small squares." | "Glass dust." | "The mending table." | (it fills the picture: G4) | no |
-| OR04 | the four coils | (after Tib brings them) "Four coils of binding cord, all different." | "The table." | "The wall." | "Each coil is wound tight." | yes |
+| Bag | the four coils (from OR12, with Tib) | "Four coils of binding cord, wound on four spools the same size." | "Your hands." | "The Bag." | "Each coil is wound tight; you can't tell its length until you lay it." | yes (Tib brings them; they go in the Bag) |
 
 (Where a "look" has nothing more to show, its line says so in the story's voice, as above. None is blank.)
 
@@ -145,7 +145,7 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 | OU3 | Close-up: the cutting board | A plain square glass on a board, **no scores** (the game draws the 4-by-4 scores and the cuts) |
 | OU4 | Close-up: a doorstep | Plain planks, seen from above (the game draws the patch) |
 | OP3 | Sheet: the Dasks and neighbours | Tib (4 views), Bram (4 views), Granny Wenna sitting, a Moss and an Orrow villager |
-| OP4 | Sheet: things | The Long Window (plain long glass, no cells), the same in its sling, the wrapped panel, four cord coils of clearly different sizes, the helper stand standing and fallen, its cracked mirror, Tib's glove, a toy reed skeeler, a dribbet, the old round mirror |
+| OP4 | Sheet: things | The Long Window (plain long glass, no cells), the same in its sling, the wrapped panel, four cord coils wound on four spools of the same size (so no coil's size gives its length away), the helper stand standing and fallen, its cracked mirror, Tib's glove, a toy reed skeeler, a dribbet, the old round mirror |
 
 **About 15 pictures, roughly 35 minutes.** A full prompt book (grey boxes) follows when Marc is ready for slice 2's pictures.
 
@@ -182,3 +182,8 @@ Every thing answers look at, under, behind and in. Looking at never does the loo
 1. G3's miss line "Six is how many cells are inside" is templated: "N is how many cells…".
 2. G3 gets a miss line for each wrong coil (halfway, cells, two over).
 3. G4's "equal" means equal cells (or the two diagonals), compared by chalk-dotting the cells, not only by stacking: stacking cannot compare an L with a square of the same cells.
+
+## Settled after the 141 build (11 December)
+
+1. **The coils travel with Tib** (step 7). The OR04 table's coil row was the slip; it is now a Bag row.
+2. **The coils must not give the answer away** [Proposal, from the builder's note in `GMQ_Orrindell_Build_141_2026-12-11.md` §6]: a coil drawn bigger for a longer cord lets a child learn "the second biggest" (two over is always the longest; the right one always second). **The coils are wound on four spools of the same size;** a cord's length shows only when it is laid in the groove. The game change: draw the four coils the same size (and the same thickness), in an order from the seed.
