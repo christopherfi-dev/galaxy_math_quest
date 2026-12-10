@@ -15,10 +15,10 @@
 
 ## Never break
 
-1. **One storm.** A cosmic storm knocked out Voltara's power. It hit the power tower, and the tower gets weaker every night. [Built: the station's story and Voltara's message, version 68]
-2. **The city is dark when the cadet lands,** across the river: not one window lit. Light comes only from the cadet's own plan. [Source; Built]
+1. **Two storms.** A new cosmic storm knocked out Voltara's power: it hit the power tower, and the tower gets weaker every night. Long ago an older storm stranded the Number Nomads here; they have drawn a little power quietly ever since. Only now is there not enough for everyone. [Built: the station's story and Voltara's message, version 68; the elder's line, 134.3. Decided: the main thread, 10 December, on Marc's delegation]
+2. **The city is dark when the cadet first lands,** across the river: not one window lit. Light comes only from the cadet's own plan (the trade supplies mend the tower so it stops getting weaker; they light nothing). After a plan, the landing line says the chosen streets shine. [Source; Built; 134.3]
 3. **There is only so much energy to share,** so the Council must choose, and someone stays dark. [Source: VOLTARA-T1, "we only have so much energy to share!"]
-4. **The Energy Council asked for help** and decides with the cadet; the cadet is "Commander". [Source: VOLTARA-T1, "We have been asked to join Voltara's Energy Council!"; "Space Commanders", "Commander"]
+4. **The Energy Council asked for help.** It asks the cadet to choose, and lives with the choice. Lumi speaks for the Council in every step. On Voltara the Council calls the child "Cadet"; the teacher is the Commander ("your Commander (your teacher)", Marc's own words). [Source: VOLTARA-T1, "We have been asked to join Voltara's Energy Council!"; BOSS, "your Commander (your teacher)". Decided: the main thread, 10 December]
 5. **The numbers are fixed:**
    - the tower holds **1,650** when the cadet arrives (8 big crystals, 70 rods, 150 sparks);
    - the streets need **750, 880 and 590** (2,220 in all);
@@ -84,7 +84,7 @@
 - **Never** say "Your job" or "You earn a card" in a new line.
 - Where a picture shows something, the words say only what it shows.
 
-## Conflicts and open questions (found in the game, 10 December)
+## Conflicts and open questions (found in the game, 10 December; all five decided by the main thread the same evening, on Marc's delegation, and built in 134.3)
 
 1. **[Conflict] One storm, or two?** The station says the storm hit Voltara's tower recently. The Nomad elder says "a cosmic storm stranded us here, **long ago**". Either the Nomads came in an older storm, or "long ago" should go.
 2. **[Conflict] "Some of our people are missing"** (Voltara's message to the station). In the game no Voltaran is missing: the Nomads were never Voltara's people, and nobody else disappears.
@@ -105,7 +105,7 @@
 | The fountain hides a lucky Voltara coin (after the first plan); the six-legged zebra eats a FlavorBurst and dances. | [Built: secrets] |
 | Mud rats can ambush the cadet in a fully dark street (a teacher switch, off at first). | [Built] |
 
-## Lines that break a fact (the line check, 10 December; not rewritten yet)
+## Lines that break a fact (the line check, 10 December; rewritten in 134.3)
 
 Checked by a helper reading every Voltara line against this page; each item below was then checked by hand in the game.
 
@@ -135,3 +135,19 @@ Checked by a helper reading every Voltara line against this page; each item belo
   - the plan table's prompts "Round each street...", "Add your round numbers", "take away" (~7333–7369).
 
   They are for the later Voltara rewrite (Lumi's voice).
+
+## Decisions on the line check (the main thread, 10 December, on Marc's delegation; built in 134.3, DRAFT lines)
+
+1. **Trade supplies:** they mend the tower, so it stops getting weaker. The lights still wait for the cadet's plan. No energy number changes. The trade scene ("The tower is mended"), its banner ("Voltara's tower is mended") and its pictures (the tower glows; every window stays dark) say so.
+2. **The landing line** follows the city as the cadet left it: it reads the far city's own words (`vLandLine`, from `VDO.farcity`). The tree's "climb" line does too.
+3. **Nomad Hollow:** the map wins (east, past Factory Row). The Hollow's tiny door now says a thin cable runs out under it into a long, low passage, far too small for the cadet, who came in by the Cable Tunnel.
+4. **"You choose" stays:** the Council asks the cadet to choose ("So we ask you to choose, Cadet." "Whatever you choose, we will live with it." "What do you choose, Cadet? We will live with your choice.").
+5. **Two storms** (see "Never break" 1). The elder: "A storm stranded us here long ago, long before this new one. Ever since, we have taken a little power, quietly."
+6. **Voltara's message:** "some of our energy is going missing" (it seeds the mystery); "The Council will wait for you in the Council Hall."
+7. **One voice:** Lumi speaks for the Council in every step.
+8. **The unused glow stone price** (`LANPRICE`) is gone.
+9. **No "You earn a card"** on Voltara: Lumi hands the card over in the story ("She hands you an EPIC card"), and the card pop-up shows the card and its rarity. The glassmaker "gives you a card, for the panes".
+10. **The plan table:** Lumi asks ("Which hundred is each street closest to?", "So about how much do all three streets need?"); the table writes the sum beside its box. Help after a miss may name the step.
+11. **Two Commanders:** "Your teacher is the Commander" is Marc's own (BOSS: "your Commander (your teacher)"). It stays; on Voltara the Council and Lumi call the child "Cadet".
+
+Checked by `checks/voltara_line_check_test.js`.

@@ -2446,3 +2446,31 @@ These are Marc's words, tidied. They are not on the form above.
   2. Tower Square's lamps are not there by day ("You do not see that here."); they answer only in the evening.
   3. The old Council picture's eyes match the painted Council.
   4. The two [Conflict]s stay for Marc: Engine Core vs Weapons System; Tim as head of Astro-Tech vs still a trainee.
+
+### 11 December — 134.3 and 136 merged; a reopen fault found (the main thread)
+
+- **134.3 merged:** Voltara's later steps in Lumi's voice, and the main thread's eleven Voltara decisions built. Supplies mend the tower but light nothing; the landing line follows the city; Lumi asks and the plan table shows the sum's parts; there are two storms; and the message says energy is going missing. "Your teacher is the Commander" is Marc's own [Source], so it stays, and on Voltara the child is "Cadet". [Conflict] The same site also calls the children "Space Commanders".
+- **136 merged:** a "▼ more" button in the words box whenever a line runs past its edge, in every world. Long lines on the station and on Xylophora come in two parts ("Go on"). On a phone the words box now scrolls (it did not before). The clock test follows help after a miss. Brindaro's gate no longer says the Measuronian "has shown you how". Lines too tall: 175 (Tally 167, Chronosia 6, Voltara 2).
+- **A reopen fault, being found (135.5, the Tamber builder):** late in long tests, a game closed and opened again sometimes starts fresh (intro), as if no save were there. Seen in tamber_test and chronosia_painted_test, and older than today's work. Not yet seen outside the tests, but a child would lose their progress, so it is treated as real until shown otherwise. The preview waits until it is understood.
+- **Decided by the main thread:** each Voltara win card says its own reason, not "For your work."
+
+### 11 December — Ossaline slice 1 merged as 140 (the main thread)
+
+- **140 merged** (db0d173): Ossaline, Galaxy Patternox's world. Seven screens on placeholder pictures; the way in is Teacher > "teacher ossaline", because the Patternox wormhole stays closed until Marc decides.
+  - P1: the child watches the spouts fire in the picture and lays each one's colour patch on a strip, then reads the wheel ("Which spout fires on fire N?").
+  - P2: "Will Yawn fire on fire M?", and why.
+  - Help after a miss: a miss line, then Quenna's trays or the paired stones done together.
+  - "even" goes into the word book after the child has used it.
+  - ossaline_test: 322 checks pass, with every line measured in the words box at three sizes.
+- **Next:** Ossaline slice 2 as 142 (its writer); Orrindell slice 2 as 141 (the Tamber builder, after the reopen fault, 135.5); Pomberra slice 1 as 137 (the help builder); Hethra slice 1 as 139 (the Stardust builder).
+
+### 11 December — the preview updated to 135 (the main thread)
+
+- **The preview (docs/next) now shows "Sketch version 135"** (from 5d2ed64, checked live). It was 129. New for Marc to try there:
+  - Tamber (Teacher > Go to Tamber);
+  - help after a miss on the station and the planets (131, 132);
+  - the story sample's Voltara (134);
+  - Orrindell's and the other new worlds' designs are not in it yet.
+- **Why 135 and not 140:** 5d2ed64 is the newest build with a full run. 127 of 130 play tests pass; the three that failed are one timing failure under load and two out-of-date tests, all since fixed. A full run on 140 has started; the preview moves to 140 when it is clean.
+- **The reopen fault (135.5) is in this build too.** It is older than 135 (seen on 9722126), so updating the preview does not add it. It has been seen only in long tests so far.
+- **The class link is unchanged** (docs/index.html, docs/try.html). It moves only on Marc's word.

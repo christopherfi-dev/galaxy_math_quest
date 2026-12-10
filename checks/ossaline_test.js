@@ -1,0 +1,147 @@
+// [140] Ossaline, slice 1, played as a child (the Ossaline builder, 10 December 2026). Run from the repo root:  node checks/ossaline_test.js [outdir]
+//   A. "teacher ossaline" lands on the slope at three sizes; Ossaline's stage fills the picture; other worlds' stages are hidden; no page errors.
+//   B. Every thing in every slice-1 screen answers look at, and Look around it -> under, behind, in (none empty); typed "look under bench".
+//   C. The ways: walking by a tap; the Flats and the rim say "not yet"; the bench hides the strip until you look under it; take the strip.
+//   D. Corvel's ask; the watch: eight fires played in the picture; a wrong patch gets its line and a second wrong one rings the rim; the turning is four.
+//   E. The wheel: a wrong carving; Kettle lifted; P1 on several seeds: the old turning's answer gets its own line; a second miss brings the
+//      trays example done together, then a fresh fire; the right carving solves it.
+//   F. P2 for each kind of M (odd, even not every fourth, every fourth): a wrong yes/no rings fire M; a wrong reason gets its line; the pairs
+//      example after a second miss; the right reason ends the slice; "even" goes in the word book.
+//   G. Close and reopen: the same screen, bag and progress.
+//   H. Every line Ossaline says fits the 107 px words box at 1180x745, 820x1180 and on a phone (390x844).
+const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2];
+if (OUT) fs.mkdirSync(OUT, { recursive: true });
+const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push(l); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300) : '')); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  const open = async (w, h, ctx0) => { const ctx = ctx0 || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.goto(FILE); await sleep(700); try { await p.click('#cadpick [data-cad="6"]', { timeout: 1500 }); } catch (e) {} return { ctx, p, errs }; };
+  const T = p => ({
+    read: () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }),
+    last: () => p.evaluate(() => lines.slice(-1)[0].text || ''),
+    btns: () => p.evaluate(() => [...document.querySelectorAll('#toy button')].map(e => e.textContent)),
+    press: async label => { const ok = await p.evaluate(l => { const e = [...document.querySelectorAll('#toy button')].find(x => x.textContent === l); if (e) e.click(); return !!e; }, label); await sleep(120); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); return ok; },
+    k: key => p.evaluate(k => { const e = document.querySelector(`#ossjob [data-k="${k}"]`); if (!e) return false; e.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; }, key),
+    place: r => p.evaluate(r => { closeToy(); osJobClose(); const R = OSS.api.ROOMS[r]; OSS.api.place(r, R.start.x, R.start.y); OSP().room = r; save(); }, r),
+    idle: async () => { for (let i = 0; i < 100; i++) { await sleep(100); if (await p.evaluate(() => OSS.api && !OSS.api.walking && !OSS.api.busy && !(OSS.job && OSS.job.busy))) break; } await sleep(150); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); },
+    shot: async name => { if (OUT) await p.screenshot({ path: path.join(OUT, name + '.png') }); } });
+  const go = async (p, seed) => { await p.evaluate(sd => { skipIntro(); if (sd) { S.oss = null; OSP().seed = sd; } goOssaline(); }, seed || 0); await sleep(1500); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); };
+
+  // ---------- A. landing at three sizes ----------
+  for (const [w, h, nm] of [[1180, 745, 'ipad_wide'], [820, 1180, 'ipad_tall'], [390, 844, 'phone']]) {
+    const { ctx, p, errs } = await open(w, h); await go(p); const t = T(p);
+    const st = await p.evaluate(() => { const v = $('tallyview'), r = v.getBoundingClientRect(), mine = [...v.querySelectorAll('.rm-wrap')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.dataset.world);
+      return { mode: S.mode, room: OSP().room, vis: !v.hidden, w: r.width, h: r.height, mine, place: $('place') ? $('place').textContent : '', ver: $('t_ver').textContent }; });
+    want(`A ${nm}: Ossaline mode on the slope`, st.mode === 'ossaline' && st.room === 'os01', st);
+    want(`A ${nm}: only Ossaline's stage shows`, st.mine.length >= 1 && st.mine.every(x => x === 'ossaline'), st.mine);
+    want(`A ${nm}: the picture has a size`, st.w > 200 && st.h > 100, st);
+    want(`A ${nm}: version 140`, /Sketch version 140/.test(st.ver), st.ver);
+    want(`A ${nm}: the landing line`, /warm grey slope/.test(await t.last()));
+    await t.shot('A_' + nm); want(`A ${nm}: no page errors`, errs.length === 0, errs); await ctx.close(); }
+
+  // ---------- B, C. every thing's four looks; the ways; the strip ----------
+  { const { ctx, p, errs } = await open(1180, 745); await go(p); const t = T(p);
+    const rooms = await p.evaluate(() => Object.keys(OSVIS));
+    for (const r of rooms) { await t.place(r); await sleep(300);
+      const ids = await p.evaluate(r => OSVIS[r].map(x => x[0]).filter(id => osPropOn(id)), r);
+      for (const id of ids) { await p.evaluate(id => { closeToy(); osSpot(id); }, id); await sleep(60); await t.read();
+        const at = await t.last(), bs = await t.btns(); want(`B ${r}.${id}: look at answers`, at && at.length > 3, at); want(`B ${r}.${id}: at most two buttons`, bs.length <= 2, bs);
+        if (bs.indexOf('Look around it') < 0) { if (!/^(corvel|quenna)$/.test(id)) want(`B ${r}.${id}: Look around it`, false, bs); continue; }
+        await t.press('Look around it');
+        for (const L of ['Look under', 'Look behind', 'Look in']) { const ok = await t.press(L); const said = await t.last(); want(`B ${r}.${id}: ${L}`, ok && said && said.length > 3 && said !== 'Where do you look?', [ok, said]); } } }
+    await t.place('os04'); await p.evaluate(() => { closeToy(); osAct('look under bench', x => x && say(x)); }); await t.read();
+    want('C typed look under bench finds the strip', /strip of cloth/.test(await t.last()), await t.last());
+    await p.evaluate(() => { closeToy(); osSpot('strip'); }); await t.press('Take the strip'); want('C the strip is in the Bag', await p.evaluate(() => osHas('strip')));
+    await p.evaluate(() => { closeToy(); osSpot('bench'); }); await t.press('Look around it'); await t.press('Look under'); want('C under the bench, now empty', /ground now/.test(await t.last()), await t.last());
+    await t.place('os07'); await p.evaluate(() => { closeToy(); osSpot('toOS08'); }); want('C the Flats need boots first', /boots/i.test(await t.last()), await t.last());
+    await t.place('os02'); await p.evaluate(() => { closeToy(); osSpot('toOS11'); }); want('C the rim is not yet', /rim/.test(await t.last()), await t.last());
+    await p.evaluate(() => { closeToy(); const s = OSS.api.ROOMS.os02.spots.find(q => q.id === 'toOS04'), b = s.box; OSS.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); }); await sleep(400); await t.idle(); await sleep(600); await t.idle();
+    want('C a tap on the lane walks to the Bakehouse yard', await p.evaluate(() => OSP().room) === 'os04', await p.evaluate(() => OSP().room));
+    await t.place('os06'); await p.evaluate(() => { closeToy(); osSpot('boots'); }); await t.press('Take the boots'); want('C boots taken', await p.evaluate(() => osHas('boots')));
+    await t.place('os07'); await p.evaluate(() => { closeToy(); osSpot('toOS08'); }); want('C with boots, the Flats are still "not yet" in slice 1', /stay off the Flats/.test(await t.last()), await t.last());
+    want('B C no page errors', errs.length === 0, errs); await ctx.close(); }
+
+  // ---------- D, E. the watch, the wheel and P1, on several seeds ----------
+  for (const seed of [11, 4242, 777]) { const { ctx, p, errs } = await open(1180, 745); await go(p, seed); const t = T(p);
+    await t.place('os06'); await p.evaluate(() => { closeToy(); osCorvel(); }); for (let i = 0; i < 5; i++) { const bs = await t.btns(); if (bs.indexOf('Go on') >= 0) await t.press('Go on'); else break; }
+    want(`D ${seed}: Corvel's ask`, await t.press('Take the strip and patches') && await p.evaluate(() => !!OSP().f.asked));
+    await t.place('os07'); await p.evaluate(() => { closeToy(); osSpot('spouts'); }); await t.press('Watch the spouts');
+    want(`D ${seed}: the watch fills the picture`, await p.evaluate(() => !$('ossjob').hidden && OSS.job && OSS.job.kind === 'watch'));
+    if (seed === 11) await t.shot('D_watch');
+    const order = ['grumble', 'featherfall', 'copperthroat', 'yawn'], COL = { grumble: 'grey', featherfall: 'white', copperthroat: 'orange', yawn: 'yellow' };
+    for (let i = 0; i < 8; i++) { await t.press('Wait for the next spout'); await sleep(1400); await t.idle();
+      if (i === 0) { const mid = await p.evaluate(() => OSS.job && OSS.job.fire); want(`D ${seed}: the first fire is Grumble`, mid === 'grumble', mid);
+        await t.press('green'); want(`D ${seed}: a wrong patch: its line`, /Little Kettle's colour\. Listen again/.test(await t.last()), await t.last());
+        await t.press('white'); want(`D ${seed}: a second wrong patch rings the rim`, /ringed in the picture/.test(await t.last()) && await p.evaluate(() => /f0b13a/.test(document.querySelector('#ossjob .osj-svg').innerHTML)), await t.last()); }
+      if (i === 2 && seed === 11) await t.shot('D_fire3');
+      await t.press(COL[order[i % 4]]); }
+    want(`D ${seed}: eight patches, the turning is four`, await p.evaluate(() => OSP().p1.done && OSP().p1.laid.join() === 'grumble,featherfall,copperthroat,yawn,grumble,featherfall,copperthroat,yawn'), await p.evaluate(() => OSP().p1.laid));
+    want(`D ${seed}: Corvel says four`, /Four\./.test(await t.last()), await t.last());
+    await t.press('Back to the hall');
+    await t.place('os06'); await p.evaluate(() => { closeToy(); osSpot('wheel'); }); await t.press('Go to the wheel');
+    want(`E ${seed}: the wheel fills the picture`, await p.evaluate(() => OSS.job && OSS.job.kind === 'wheel' && !$('ossjob').hidden));
+    await t.k('c_yawn'); want(`E ${seed}: a wrong carving`, /Yawn's carving\. Which spout didn't fire/.test(await t.last()), await t.last());
+    await t.k('c_kettle'); await sleep(1100); await t.read(); want(`E ${seed}: Kettle lifted`, await p.evaluate(() => OSP().p1.wheel));
+    const q = await p.evaluate(() => { const N = osNum(OSP()).N; return { N, four: osAt(OS_FOUR, N), five: osAt(OS_FIVE, N) }; });
+    want(`E ${seed}: the question names fire N`, (await t.last()).indexOf('fire ' + q.N) >= 0, await t.last());
+    if (seed === 11) await t.shot('E_wheel');
+    const other = ['grumble', 'featherfall', 'copperthroat', 'yawn'].find(x => x !== q.four && x !== q.five);
+    if (q.five !== 'kettle') { await t.k('c_' + q.five); want(`E ${seed}: the old turning's answer, its own line`, /old turning, with Kettle in it/.test(await t.last()), await t.last()); }
+    else { await t.k('c_' + other); want(`E ${seed}: another wrong answer: lay it out`, /Lay your strip out round by round/.test(await t.last()), await t.last()); }
+    await t.k('c_' + other); want(`E ${seed}: second miss brings the example`, /smaller one together/.test(await t.last()), await t.last()); await t.press('Go on');
+    want(`E ${seed}: the trays example fills the picture`, await p.evaluate(() => OSS.job && OSS.job.kind === 'trays'));
+    await t.press('Go on'); await t.press('blue'); want(`E ${seed}: in the example, a wrong colour gets a hint`, /starts the turn again/.test(await t.last()), await t.last()); await t.press('red');
+    want(`E ${seed}: the example ends, a fresh fire`, /new fire/.test(await t.last()), await t.last()); await t.press('Back to the wheel');
+    const q2 = await p.evaluate(() => { const N = osNum(OSP()).N; return { N, four: osAt(OS_FOUR, N) }; });
+    want(`E ${seed}: a fresh N after the example`, q2.N !== q.N, [q.N, q2.N]);
+    await t.k('c_' + q2.four); want(`E ${seed}: the right carving solves P1`, await p.evaluate(() => OSP().p1.solved), await t.last());
+    want(`D E ${seed}: no page errors`, errs.length === 0, errs); await ctx.close(); }
+
+  // ---------- F. P2 for each kind ----------
+  const kinds = {}; { const { ctx, p } = await open(800, 600); await go(p); for (let sd = 1; sd < 400 && Object.keys(kinds).length < 3; sd++) { const k = await p.evaluate(sd => { S.oss = null; OSP().seed = sd; return osNum(OSP()).kind; }, sd); if (!kinds[k]) kinds[k] = sd; } await ctx.close(); }
+  want('F all three kinds of M are reachable', Object.keys(kinds).length === 3, kinds);
+  for (const [kind, seed] of Object.entries(kinds)) { const { ctx, p, errs } = await open(1180, 745); await go(p, seed); const t = T(p);
+    await p.evaluate(() => { const q = OSP(); q.f.asked = true; q.p1.done = true; q.p1.wheel = true; q.p1.solved = true; q.p1.laid = ['grumble', 'featherfall', 'copperthroat', 'yawn', 'grumble', 'featherfall', 'copperthroat', 'yawn']; save(); });
+    await t.place('os05'); await p.evaluate(() => { closeToy(); osSpot('quenna'); }); await t.read();
+    const M = await p.evaluate(() => osNum(OSP()).M); want(`F ${kind}: the question names fire M`, (await t.last()).indexOf('fire ' + M) >= 0, await t.last());
+    if (kind === 'odd') await t.shot('F_yawn');
+    const right = kind === 'four'; await t.press(right ? 'No' : 'Yes');
+    want(`F ${kind}: a wrong yes/no rings fire M`, /Lay your strip out to fire/.test(await t.last()) && await p.evaluate(() => /f0b13a/.test(document.querySelector('#ossjob .osj-svg').innerHTML)), await t.last());
+    await t.press(right ? 'No' : 'Yes'); want(`F ${kind}: second miss brings the pairs example`, /smaller one together/.test(await t.last()), await t.last()); await t.press('Go on');
+    await t.press('Go on'); await t.press('Yes'); want(`F ${kind}: in the example, a wrong answer counts on`, /Count on/.test(await t.last()), await t.last()); await t.press('No'); await t.press('Back to Yawn');
+    const M2 = await p.evaluate(() => osNum(OSP()).M); want(`F ${kind}: a fresh M of the same kind`, M2 !== M || kind === 'four', [M, M2]);
+    await t.press(right ? 'Yes' : 'No');
+    const whys = (await t.btns()).filter(x => x !== 'Leave it'); want(`F ${kind}: three reasons offered`, whys.length === 3, whys);
+    const wrongWhy = await p.evaluate(k => Object.keys(OS_WHY).filter(z => z !== k).map(z => OS_WHY[z])[0], kind); await t.press(wrongWhy);
+    want(`F ${kind}: a wrong reason gets its line`, /true of some numbers/.test(await t.last()), await t.last());
+    await t.press(await p.evaluate(k => OS_WHY[k], kind)); await t.press('Go on'); await t.press('Go on');
+    want(`F ${kind}: the slice ends`, await p.evaluate(() => lines.some(l => /take the turning across/.test(l.text || ''))), await t.last());
+    want(`F ${kind}: "even" in the word book`, await p.evaluate(() => !!(S.words && S.words.even)));
+    want(`F ${kind}: no page errors`, errs.length === 0, errs); await ctx.close(); }
+
+  // ---------- G. close and reopen ----------
+  { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, reducedMotion: 'reduce' }); let o = await open(0, 0, ctx); await go(o.p, 99); const t = T(o.p);
+    await t.place('os04'); await o.p.evaluate(() => { closeToy(); osSpot('strip'); }); await t.press('Take the strip'); await o.p.evaluate(() => { OSP().f.asked = true; OSP().p1.laid = ['grumble', 'featherfall']; OSP().p1.fire = 2; save(); });
+    await o.p.close(); o = await open(0, 0, ctx); await sleep(1500); await T(o.p).read();
+    const st = await o.p.evaluate(() => ({ mode: S.mode, room: OSP().room, strip: osHas('strip'), laid: OSP().p1.laid.length, asked: OSP().f.asked, seed: OSP().seed, vis: !$('tallyview').hidden }));
+    want('G reopen: the same world, screen, Bag and progress', st.mode === 'ossaline' && st.room === 'os04' && st.strip && st.laid === 2 && st.asked && st.seed === 99 && st.vis, st);
+    want('G no page errors', o.errs.length === 0, o.errs); await ctx.close(); }
+
+  // ---------- H. every line fits the words box ----------
+  for (const [w, h] of [[1180, 745], [820, 1180], [390, 844]]) { const { ctx, p } = await open(w, h); await go(p);
+    const r = await p.evaluate(() => { const L = [], add = x => { if (typeof x === 'string') L.push(x); };
+      Object.values(OSW).forEach(v => typeof v === 'string' ? add(v) : typeof v === 'function' ? ['grumble', 'yawn', 'copperthroat'].forEach(k => { try { add(v(k)); } catch (e) {} try { add(v(23)); } catch (e) {} }) : Object.values(v).forEach(add));
+      Object.values(OSVIS).forEach(a => a.forEach(t => [2, 3, 4, 5].forEach(i => add(t[i])))); Object.values(OS_WHY).forEach(add); Object.values(OS_RIGHT2).forEach(add);
+      ['grumble', 'featherfall', 'copperthroat', 'yawn', 'kettle'].forEach(k => { add(`That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); add(`That's ${OS_SP[k].name}'s colour. The rim that fired is ringed in the picture: look at the stones that run to it.`); });
+      add('Quenna slides trays into the oven, always in turn: red, blue, white. "Tray 1 red, tray 2 blue, tray 3 white."'); add('"Together: tray 4 is red again. Tray 5 is blue." Now you finish: what colour is tray 7?');
+      add('"Together: the 3rd is plain, the 4th is grey. Every second one." Now you: is the 7th stone grey?'); add('"Plain," Corvel says. "Grey ones are every second: 2, 4, 6. Never 7." Back to Yawn, with a new fire.');
+      add(OSW.wrongYes(23) + ' It is ringed on your strip.');
+      try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); const lg = $('log'), box = lg.parentNode.clientHeight, out = [];
+      L.forEach(x => { say(x); const nw = lg.querySelector('.new'); if (nw && nw.offsetHeight > box + 1) out.push([Math.round(nw.offsetHeight), box, x]); }); return { n: L.length, box, out }; });
+    want(`H ${w}x${h}: all ${r.n} lines fit the ${r.box}px words box`, r.out.length === 0, r.out.slice(0, 4)); await ctx.close(); }
+
+  await b.close(); console.log(`${n} checks, ${bad.length} failed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0); })();
