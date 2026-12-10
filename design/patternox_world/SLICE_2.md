@@ -8,7 +8,7 @@ Everything is **[Proposal]**. Lines are **DRAFT**. Facts: `OSSALINE_Facts_To_Kee
 
 - **Screens, added:** OS08 the middle of the Flats, OS09 the far edge, OS10 the salt pans, OS11 and OS12 the Rim Ledge. Every way out is open by the end.
 - **Jobs:** P3 (the crossing), P4 (the gatherers' strip), P5 (Little Kettle).
-- **It ends** with Kettle firing again, the gatherers home on the old safe stones, golden bread, and Odrin's keepsake card.
+- **It ends** with Kettle firing again, the gatherers home on the old safe stones, golden bread, and Corvel's keepsake card.
 - **About 30 minutes**, with looking around.
 
 ## The child's way through
@@ -20,23 +20,23 @@ Everything is **[Proposal]**. Lines are **DRAFT**. Facts: `OSSALINE_Facts_To_Kee
 | 2 | OS08 | The middle of the Flats. **Little Kettle's rim:** cold, no ollops, a slow bubbling far below; looking in shows a white plug deep in the throat (the game draws it). **A lost crossing boot** near Copperthroat. Orange crust spreading. (The child can't fix Kettle yet: "Whatever's down there won't move for poking.") Three more fires (P3 again) to the far edge. |
 | 3 | OS09 | The marker post's small wheel, its arm on green. The child can lift its Kettle carving too. |
 | 4 | OS10 | **The gatherers.** Ivet, Pirro and four more by the salt pans, sacks ready. **P4, part 1:** Ivet doubts the new strip. The child lays four rounds of the old strip beside five rounds of the new; the lines end together. Ivet counts: "Twenty. And twenty." |
-| 5 | OS10 | **P4, part 2:** Odrin's whistle-horn from across the Flats: three long blasts and *g* short ones (the Thessli count turnings that way). Ivet: "*g* turnings of four we've waited. How many fires is that?" |
-| 6 | OS10 | **Pirro owns up.** He sees his boot (if the child brought it) and his strip (if the child has it): "I slipped by Kettle's rim. The salt block went right down its throat. I didn't dare say." Ivet: "Salt melts in hot water." |
+| 5 | OS10 | **P4, part 2:** Corvel's whistle-horn from across the Flats: three long blasts and *g* short ones (the Thessli count turnings that way). Ivet: "*g* turnings of four we've waited. How many fires is that?" |
+| 6 | OS10 | **The salt crust.** Pirro sees his boot (if the child brought it) and his strip (if the child has it), and grins. The child tells what is in Kettle's throat. Ivet: "Salt crust. Spray from the pans, once in a long while. Salt melts in hot water." Pirro asks to come and pour. |
 | 7 | OS08 | **P5, part 1.** The child fills the water skin (from a tub, the Wait-House jar, or the salt pans' fresh-water barrel) and pours it into Kettle's throat right after Featherfall fires, when Kettle would bubble up. Too early or late: "The water just sits on the salt. Kettle isn't pushing yet." Right: a deep gurgle, a hiss, then a rattle. |
 | 8 | OS08 | Kettle fires, short and quick. The ollops crowd back onto its rim. Green stones warm again. |
-| 9 | OS06 | The child pegs Kettle's carving back on the wheel. **P5, part 2:** Odrin: "From Grumble, count one. The last fire was *K*. When does Grumble fire next?" and why. |
+| 9 | OS06 | The child pegs Kettle's carving back on the wheel. **P5, part 2:** Corvel: "From Grumble, count one. The last fire was *K*. When does Grumble fire next?" and why. |
 | 10 | OS07 → OS10 → OS06 | The gatherers cross home on the old turning's stones, the child's patches leading. Names rubbed off the slate one by one. |
-| 11 | OS05, OS06 | Quenna's bread comes out golden. The pipes go quiet and warm. Odrin gives the **keepsake card** (the five spouts, each in its colour, in their turning). |
+| 11 | OS05, OS06 | Quenna's bread comes out golden. The pipes go quiet and warm. Corvel gives the **keepsake card** (the five spouts, each in its colour, in their turning). |
 
 ## The help after a miss, in full (templated on the child's numbers)
 
-**P3 (a stone of the coming spout's colour):** "That's [spout]'s stone, and [spout] is next. Step back!" The stone goes hot and soft; the child steps back. On a green stone: "Kettle's stones are cold and cracked. Not that one." **Second miss, or "Show me":** Odrin, shouting across: "What fired last? Then what comes after it on your strip?" (a pointer: the strip is the tool; the child does the rest).
+**P3 (a stone of the coming spout's colour):** "That's [spout]'s stone, and [spout] is next. Step back!" The stone goes hot and soft; the child steps back. On a green stone: "Kettle's stones are cold and cracked. Not that one." **Second miss, or "Show me":** Corvel, shouting across: "What fired last? Then what comes after it on your strip?" (a pointer: the strip is the tool; the child does the rest).
 
 **P4 part 1:** no wrong answer: the strips are laid; if the child lays the wrong number of rounds, the lines don't end together: "One line is longer. Ivet's strip went round four times."
 
 **P4 part 2 (answer 4 × *g*):**
 - 5 × *g*: "That's turnings of five. The turning is four now."
-- 20: "That's five turnings, the strips you laid. Odrin blew *g*."
+- 20: "That's five turnings, the strips you laid. Corvel blew *g*."
 - 4 + *g* or *g*: "That's not fires. Each turning is four fires."
 - Other: "Five turnings make the 20 you laid. How many more turnings, and how many fires in those?"
 - **Second miss, or "Show me":** Quenna's trays, three to a batch: "Two batches, six. Together: a third batch, nine. You: four batches?" (twelve). Then back to Ivet.
@@ -60,16 +60,17 @@ Everything is **[Proposal]**. Lines are **DRAFT**. Facts: `OSSALINE_Facts_To_Kee
 | OS10 arrival | — | "White salt pans stretch away. Six gatherers sit by a small fire, sacks ready, watching the spouts with frowns." |
 | Ivet | Ivet | "Our strips have gone round four times since we came. Your strip goes in fours. How do I know your fires and ours are the same fires?" |
 | The strips laid | Ivet | (counting along) "Twenty. And twenty. Huh." |
-| The horn | — | "Across the Flats, Odrin's whistle-horn: three long blasts, then *g* short." |
+| The horn | — | "Across the Flats, Corvel's whistle-horn: three long blasts, then *g* short." |
 | P4 ask | Ivet | "*g* turnings of four we've waited. How many fires is that?" |
-| Pirro | Pirro | "I slipped by Kettle's rim. The salt block went right down its throat. I didn't dare say." |
+| The crust | Ivet | "Salt crust. Spray from the pans settles in a sleeping spout, once in a long while." |
+| Pirro | Pirro | "My boot! Can I pour? Please?" |
 | Ivet | Ivet | "Salt melts in hot water. Kettle's full of it, if it would only push." |
 | Pouring, right | — | "You pour as Featherfall's mist clears. Deep down, a gurgle. A hiss. Then a rattle, like a lid on a pot." |
 | Kettle fires | — | "Little Kettle fires: short and quick. The ollops tumble back onto its warm rim." |
-| P5 ask | Odrin | "From Grumble, count one. The last fire was *K*. When does Grumble fire next?" |
-| Home | — | "The gatherers cross on the old stones, one fire at a time. Odrin rubs their names off the slate." |
+| P5 ask | Corvel | "From Grumble, count one. The last fire was *K*. When does Grumble fire next?" |
+| Home | — | "The gatherers cross on the old stones, one fire at a time. Corvel rubs their names off the slate." |
 | Bread | Quenna | "Golden! Look at it. Golden!" |
-| The card | Odrin | "The wheel tells the truth again. Take this. It's the turning: keep it, and you'll always know what comes next." |
+| The card | Corvel | "The wheel tells the truth again. Take this. It's the turning: keep it, and you'll always know what comes next." |
 
 ## Things in each slice-2 screen (all four looks, DRAFT)
 
@@ -100,7 +101,7 @@ OS08, OS09, OS10, OS11, OS12; OU3 (Kettle's throat close-up, plain dark throat; 
 
 | Question | Answer |
 |---|---|
-| Story reason first? | P3: take the turning across. P4: Ivet won't trust a stranger's strip. P5: Kettle's heat, the bread, the pipes. |
+| Story reason first? | P3: take the turning across. P4: Ivet won't trust a stranger's strip. P5: Kettle's heat, the bread, the pipes. Nobody is to blame for the salt crust (changed after the sameness check). |
 | Maths never named? | Yes. Turning, fire, round, strip. |
 | Take, use, leave? | Boot, salt, bark, water skin. |
 | Everything seen is there? | All four looks, above. |

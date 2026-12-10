@@ -3,6 +3,11 @@
 **Date:** 10 December 2026. **From:** the writer of Orrindell, Pomberra and Hethra, now Patternox's.
 **What this is:** Patternox's world, for 3.OA.9 (patterns in the tables, and why they hold) and 3.OA.5 (properties), made the Tamber way. **Asked by** the conductor, 10 December. Everything is **[Proposal]** unless marked.
 
+
+## Changed after the sameness check (10 December)
+
+- **Odrin Wey is Corvel Wey** (four old "O" keepers across the worlds). **Nobody is to blame for Kettle:** salt spray from the pans crusts in a resting spout's throat once in a long while (a child owning up is Orrindell's Tib). Pirro only lost his strip and a boot. No number changes; the check passes.
+
 ## Read in this order
 
 | File | What it is |

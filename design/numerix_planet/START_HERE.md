@@ -5,6 +5,15 @@
 **Asked by** the conductor, 10 December ("go").
 Everything is **[Proposal]** unless marked [Source] or [Draft B2].
 
+
+## Changed after the sameness check (10 December)
+
+- **The grove-keeper Odda Venn is now Gisla Pundy** (Odda, Ostra, Hussa's old name Oolu and Odrin were four old "O" keepers; "Venn" was too close to Orrindell's "Vell"). Every line's speaker changes; the words stay.
+- **She is middle-aged and busy, not old.** One slice-1 line changes: "My eyes are past small marks." becomes **"I've a grove of sneezers to see to. Count them for me: how many pods do we send?"** (an old keeper who can't do the job is Orrindell's Ostra).
+- **The prompt book's people sheet (PP1)** now draws her sturdy and middle-aged with wild red hair. If Marc has already made PP1, only her cut-out needs redoing.
+- No number, screen or puzzle changes. `checks/pomberra_numbers_check.py` passes.
+- Full reasons: `design/SAMENESS_CHECK_2026-12-10.md`.
+
 ## Read in this order
 
 | File | What it is |
@@ -38,7 +47,7 @@ Everything is **[Proposal]** unless marked [Source] or [Draft B2].
 - **Pomberra is Numerix's world.** Ossavel is kept for later; "Mirrow" is renamed if it is ever used.
 - **The Planting Fair's reward:** a keepsake card, like Orrindell's.
 - **The builder:** the help-after-a-miss builder. The Numerix writer stays the writer.
-- **Fixed after review:** N1 could be read two ways (a row of trees' worth of clusters). Odda now holds up one pod ("One pod in a hole, one tree") before N1, and f × 10 × p has its own miss line.
+- **Fixed after review:** N1 could be read two ways (a row of trees' worth of clusters). Gisla now holds up one pod ("One pod in a hole, one tree") before N1, and f × 10 × p has its own miss line.
 
 ## Status
 

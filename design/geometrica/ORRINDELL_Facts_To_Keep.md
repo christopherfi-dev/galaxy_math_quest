@@ -14,7 +14,7 @@
 
 ## The Pellifers
 
-- They are about a child's height, with long thin legs, wide flat feet and big round eyes. Grey-green skin like wet reeds. They speak softly and **hum while they work** [Draft B].
+- They are about a child's height, with long thin legs, wide flat feet and big round eyes. Grey-green skin like wet reeds. They speak softly and **click their tongues softly while they work** [Draft B had humming; changed after the sameness check, 10 December: humming is Tamber's].
 - **They steer light with mirrors.** A child learns to tilt a hand mirror before it learns to swim [Draft B].
 - **They build tall:** stilt houses of black reed-wood, ladders pulled up at Darkfall, rope bridges between houses [Draft B].
 - **A mirror's light keeps the mirror's shape.** A round mirror throws a round patch. Roof mirrors throw their light straight down [Proposal].
@@ -41,7 +41,7 @@
 
 ## Voices
 
-- **Ostra Vell,** the Mirror Keeper: short, exact and proud. She hums one note while thinking, and calls the child "traveller". She says a word only at the moment it is used ("a square corner: we glass-cutters call it a right angle") [Proposal].
+- **Ostra Vell,** the Mirror Keeper: short, exact and proud. She taps her hand mirror with one finger while thinking, and calls the child "traveller". She says a word only at the moment it is used ("a square corner: we glass-cutters call it a right angle") [Proposal].
 - **Tib Dask:** quick words that trip over each other; honest once he starts [Proposal].
 - **Granny Wenna Dask:** slow and warm, speaks in pictures ("the mud has been at my ladder like a hungry dribbet") [Proposal].
 

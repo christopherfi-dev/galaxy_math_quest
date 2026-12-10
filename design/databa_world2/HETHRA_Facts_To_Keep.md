@@ -21,20 +21,20 @@ All facts are **[Proposal]**, from Draft A and `WORLD_AND_STORY.md`, unless mark
 - **Nub** is the calf who follows the child.
 
 ## The tools (all shared by the village; none by a family's door)
-- **The streamer pole** in the Weighing Stone square. The streamer flies *away* from the storm.
+- **The streamer pole** in the Grit Stone square. The streamer flies *away* from the storm.
 - **Four storm jars** at its foot, one per side. One pebble for each storm.
 - **The pebble board:** four rows of **eight** holes. This year: **one pebble for every two storms.**
 - **Drift poles:** equal bands, one **hand** each, red, yellow, blue, white, repeating.
 - **The count pole:** ten bands; one band for two gumbals.
 - **The grass stick:** marked in **notches**, with halves and quarters. The notch is the unit; it is never called an inch [Proposal, the conductor's decision; reason in `PUZZLES_AND_SCOPE_SEQUENCE.md`].
-- **The year lines** carved on the **Weighing Stone**, one per past year. The highest is the year Oolu chose by guessing.
+- **The year lines** carved on the **Grit Stone**, one per past year. The highest is the year Hussa chose by guessing.
 
 ## The people
 | Name | Who | Voice |
 |---|---|---|
 | Teffin Garl | The herd-keeper. Thinks Lowfold is filling. | Quick, hopeful: "That is the part I cannot prove. Not yet." |
-| Grandmother Oolu | The oldest. Wants Lowfold. Chose by guessing once. | Short and dry: "One drift is not a year." |
-All names searched in the repository and `drive/`, 10 December: new ("Great Stone" was Tamber's, so it is the Weighing Stone).
+| Grandmother Hussa | The oldest. Wants Lowfold. Chose by guessing once. | Short and dry: "One drift is not a year." |
+All names searched in the repository and `drive/`, 10 December: new ("Great Stone" was Tamber's, so it is the Grit Stone).
 
 ## Never
 - Never say "graph", "chart", "scale", "data", "measure" or "line plot" as a lesson. The Ammick say watch, pebble, hand, notch.
