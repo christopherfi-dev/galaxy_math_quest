@@ -3181,7 +3181,12 @@ function hxShowMe(job) { const H = HX(), J = HXJOB[job]; if (!J) return; H.at[jo
   HXEX[key](J[1]); }
 /* [v131] the example's numbers are never this child's numbers: each example takes the first set that shares no number with the child's own job.
    Checked on 20,000 cadets in checks/help_after_miss_test.js. Kept with the example (S.hx.ex[key].n), so an example left half-way keeps its numbers. */
+/* [v132] the rover's routes: a start, then three days. No leg runs over or beside another (checked in checks/help_after_miss_test.js); each has a left or a down */
+const HXROVER0 = [[[1, 1], [3, 1], [-1, 3], [2, -1]], [[5, 1], [-3, 1], [1, 3], [2, -1]], [[1, 5], [3, -1], [-1, -3], [2, 1]], [[5, 5], [-3, -1], [1, -3], [2, 2]], [[1, 2], [3, 2], [1, -3], [-2, 1]], [[2, 1], [3, 1], [-1, 3], [-3, 1]]];
+const HXROVER = [c => c, c => [[6 - c[0][0], c[0][1]], ...c.slice(1).map(d => [-d[0], d[1]])], c => [[c[0][0], 6 - c[0][1]], ...c.slice(1).map(d => [d[0], -d[1]])], c => [[6 - c[0][0], 6 - c[0][1]], ...c.slice(1).map(d => [-d[0], -d[1]])]].flatMap(f => HXROVER0.map(f));      /* and their mirror images */
 const HXNUM = {
+  rover: () => { const R = S.hopR, mine = new Set(R ? R.pts.map(q => q.join()) : []), pts = c => { const P = [c[0]]; c.slice(1).forEach(d => { const q = P[P.length - 1]; P.push([q[0] + d[0], q[1] + d[1]]); }); return P; };
+    return HXROVER.find(c => pts(c).slice(1).every(q => !mine.has(q.join()))) || HXROVER[0]; },
   hiker: () => { const F = S.fuelP, bad = new Set(F ? [F.T, ...F.R1, ...F.R2, F.a1, F.a2, F.b1, F.b2, F.b3, F.r] : []), T = F ? F.T : 99;      /* a hike smaller than the tank, none of its 7 numbers the child's */
     for (const a of [40, 50, 30, 45, 35, 55, 60, 42, 48, 52, 36, 44, 38, 46, 54, 58]) { if (a >= T || bad.has(a)) continue;
       for (let u1 = 11; u1 <= 19; u1++) for (let f = 10; f <= 25; f++) for (let u2 = 21; u2 <= 39; u2++) { const b1 = a - u1, b2 = b1 + f, b3 = b2 - u2; if (b3 < 5) continue;
@@ -3284,23 +3289,31 @@ const HXEX = {
         for (let v = 1; v <= top; v++) s += `<rect data-hxt="${v}" x="${X(1) - 6}" y="${gy - v * uh - uh / 2}" width="${bw + 12}" height="${uh}" fill="transparent" style="cursor:pointer"/>`; }
       return hxSv(640, 330, `A yard with ${nh} hens and ${ng} goats, and a bar graph of hens and goats`, s); } }, back); },
   /* ---- the star hop: a rover's days on a small grid, 0 to 6 ---- */
-  rover: back => hxTog({ key: 'rover', eyebrow: 'Navigation System · Mission Control', title: 'A rover\'s route', go: 'Back to the star chart',
+  rover: back => { const R = HX().ex.rover.n || HXROVER[0], P = [R[0]], D = R.slice(1); D.forEach(d => { const q = P[P.length - 1]; P.push([q[0] + d[0], q[1] + d[1]]); }); const pt = q => `(${q[0]}, ${q[1]})`;
+    hxTog({ key: 'rover', eyebrow: 'Navigation System · Mission Control', title: 'A rover\'s route', go: 'Back to the star chart',
     intro: 'Mission Control says: "Our test rover drove a route like yours, on a small grid."',
-    steps: [{ who: 'i', say: 'The rover starts at (1, 1). Day 1: 2 right and 3 up. Now it is at (3, 4): 3 along, and 4 up.', got: 'Day 1: (3, 4).' },
-      { who: 'we', kind: 'tap', ask: 'Day 2: 1 left and 2 down. Tap where the rover is now.', show: 'Start at (3, 4), where Day 1 ended. 1 left: along goes back to 2. 2 down: up goes down to 2.', ans: '2,2', got: 'Day 2: (2, 2).',
-        said: v => { const [a, b] = v.split(','); return `That dot is ${a} along, ${b} up.`; }, help: ['Start from where Day 1 ended, at (3, 4).', 'Left and right change the first number. Up and down change the second.', 'Check: 1 left from 3 along, then 2 down from 4 up.'] },
-      { who: 'you', kind: 'pair', ask: 'Day 3: 3 right and 1 up. Where is the rover now? Write along first, then up.', ans: [5, 3], got: 'Day 3: (5, 3).',
-        help: ['Start from where Day 2 ended, at (2, 2).', 'Right adds to the first number. Up adds to the second.', 'Check: along first, then up.'] }],
-    end: 'The rover\'s route ends at (5, 3). Each day starts where the day before ended.',
-    pic: (k, st) => { const X = x => 120 + x * 66, Y = y => 440 - y * 66, P = [[1, 1], [3, 4], [2, 2], [5, 3]]; let s = '';
+    steps: [{ who: 'i', say: `The rover starts at ${pt(P[0])}. Day 1: ${hopWords(D[0])}. Now it is at ${pt(P[1])}: ${P[1][0]} along, and ${P[1][1]} up.`, got: `Day 1: ${pt(P[1])}.` },
+      { who: 'we', kind: 'tap', ask: `Day 2: ${hopWords(D[1])}. Tap where the rover is now.`, show: `Start at ${pt(P[1])}, where Day 1 ended. ${Math.abs(D[1][0])} ${D[1][0] > 0 ? 'right' : 'left'}: along goes to ${P[2][0]}. ${Math.abs(D[1][1])} ${D[1][1] > 0 ? 'up' : 'down'}: up goes to ${P[2][1]}.`, ans: P[2].join(), got: `Day 2: ${pt(P[2])}.`,
+        said: v => { const [a, b] = v.split(','); return `That dot is ${a} along, ${b} up.`; }, help: [`Start from where Day 1 ended, at ${pt(P[1])}.`, 'Left and right change the first number. Up and down change the second.', `Check: from ${pt(P[1])}, go ${hopWords(D[1])}.`] },
+      { who: 'you', kind: 'pair', ask: `Day 3: ${hopWords(D[2])}. Where is the rover now? Write along first, then up.`, ans: P[3], got: `Day 3: ${pt(P[3])}.`,
+        help: [`Start from where Day 2 ended, at ${pt(P[2])}.`, 'Right and left change the first number. Up and down change the second.', 'Check: along first, then up.'] }],
+    end: `The rover's route ends at ${pt(P[3])}. Each day starts where the day before ended.`,
+    pic: (k, st) => { const X = x => 120 + x * 66, Y = y => 440 - y * 66; let s = '';
       for (let i = 0; i <= 6; i++) s += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(6)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1.5 : 2.5}"/><line x1="${X(0)}" y1="${Y(i)}" x2="${X(6)}" y2="${Y(i)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1.5 : 2.5}"/>${hxT(X(i), Y(0) + 28, i, { s: 18 })}${hxT(X(0) - 20, Y(i) + 6, i, { s: 18 })}`;
-      const n = Math.min(k, 3), pts = P.slice(0, n + 1); if (n) s += `<polyline points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="none" stroke="#ffb23e" stroke-width="4" stroke-linejoin="round"/>`;
-      pts.forEach((p, i) => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i === pts.length - 1 ? 11 : 7}" fill="${i ? '#ffb23e' : '#9fe0d0'}" stroke="#0b1322" stroke-width="2"/>`; if (i) s += hxT(X(p[0]) + 26, Y(p[1]) - 14, `(${p.join(', ')})`, { s: 17, f: '#ffd25e', stroke: 1 }); });
-      if (k === 1 && st.glow) s += `<path d="M${X(3)} ${Y(4)} H${X(2)} V${Y(2)}" fill="none" stroke="#ffd25e" stroke-width="3" stroke-dasharray="8 6"/>`;
+      s += '<defs><marker id="hxarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ffb23e"/></marker></defs>';
+      const n = Math.min(k, 3);      /* each day's leg: its own arrow, and its number in a ring, so the order is plain (the main thread, 10 December) */
+      for (let i = 0; i < n; i++) { const a = P[i], b = P[i + 1], x1 = X(a[0]), y1 = Y(a[1]), x2 = X(b[0]), y2 = Y(b[1]), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+        s += `<line x1="${x1 + ux * 12}" y1="${y1 + uy * 12}" x2="${x2 - ux * 14}" y2="${y2 - uy * 14}" stroke="#ffb23e" stroke-width="4" marker-end="url(#hxarr)"/>`;
+        const far = (cx, cy) => Math.min(...P.map(q => Math.hypot(X(q[0]) - cx, Y(q[1]) - cy)), ...P.slice(0, 3).map((q, l) => l === i ? 1e9 : Math.hypot((X(q[0]) + X(P[l + 1][0])) / 2 - cx, (Y(q[1]) + Y(P[l + 1][1])) / 2 - cy)));
+        let mx = (x1 + x2) / 2 - uy * 22, my = (y1 + y2) / 2 + ux * 22; if (far((x1 + x2) / 2 + uy * 22, (y1 + y2) / 2 - ux * 22) > far(mx, my)) { mx = (x1 + x2) / 2 + uy * 22; my = (y1 + y2) / 2 - ux * 22; }      /* the ring on the side away from the other legs */ s += `<circle cx="${mx}" cy="${my}" r="14" fill="#0b1322" stroke="#ffb23e" stroke-width="2.5"/>${hxT(mx, my + 6, i + 1, { s: 17, f: '#ffd25e' })}`; }
+      P.slice(0, n + 1).forEach((q, i) => { s += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${i ? 9 : 10}" fill="${i ? '#ffb23e' : '#9fe0d0'}" stroke="#0b1322" stroke-width="2"/>`; if (!i) return; const near = (cx, cy) => { let m = 1e9; for (let l = 0; l < n; l++) for (let t = 0; t <= 1; t += .1) m = Math.min(m, Math.hypot(X(P[l][0] + t * (P[l + 1][0] - P[l][0])) - cx, Y(P[l][1] + t * (P[l + 1][1] - P[l][1])) - cy)); return m; };
+        const spot = [[34, -16], [-34, -16], [34, 26], [-34, 26]].map(([dx, dy]) => [X(q[0]) + dx, Y(q[1]) + dy]).filter(([x, y]) => x > 60 && x < 580 && y > 48 && y < 432).sort((a, b) => near(b[0], b[1] - 6) - near(a[0], a[1] - 6))[0];      /* the label where no leg runs */
+        s += hxT(spot[0], spot[1], pt(q), { s: 17, f: '#ffd25e', stroke: 1 }); });
+      if (k === 1 && st.glow) s += `<path d="M${X(P[1][0])} ${Y(P[1][1])} H${X(P[2][0])} V${Y(P[2][1])}" fill="none" stroke="#ffd25e" stroke-width="3" stroke-dasharray="8 6"/>`;
       if (st.bad && k === 1) { const [a, b] = st.bad.split(',').map(Number); s += `<circle cx="${X(a)}" cy="${Y(b)}" r="11" fill="none" stroke="#ff7a6b" stroke-width="4"/>`; }
       if (k === 1) for (let x = 0; x <= 6; x++) for (let y = 0; y <= 6; y++) s += `<circle data-hxt="${x},${y}" cx="${X(x)}" cy="${Y(y)}" r="26" fill="transparent" style="cursor:pointer"/>`;
       s += `<rect x="${X(0) - 8}" y="12" width="14" height="14" rx="3" fill="#9fe0d0"/>${hxT(X(0) + 12, 25, '= where the rover starts', { a: 'start', s: 15, f: '#9fe0d0' })}`;
-      return hxSv(600, 490, 'A small grid from 0 to 6, with the rover\'s route drawn day by day', s); } }, back),
+      return hxSv(600, 490, 'A small grid from 0 to 6, with the rover\'s route drawn day by day, each day an arrow with its number', s); } }, back); },
   /* ---- emergency power: a baker's trays of 10 rolls, and a customer who wants 7 ---- */
   baker: back => hxTog({ key: 'baker', eyebrow: 'Power Module · Mission Control', title: 'A baker\'s rolls', go: 'Back to the power cells',
     intro: 'Mission Control says: "A baker has the same problem as you, with bread rolls. Her trays hold 10 rolls each."',

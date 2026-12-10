@@ -89,7 +89,7 @@ const CASES = [
     return { offer: !!document.querySelector('#toy .hxoffer'), ex: HXNOW && HXNOW.key, good: /glow/.test($('msg').textContent) }; });
   want('a right first try: the job passes, and no example or offer is seen', clean.good && !clean.offer && !clean.ex, JSON.stringify(clean));
   // the examples' numbers are never the child's own, on 20,000 cadets each (v131: each example takes the first set of numbers that shares none with the child's job)
-  const over = await p.evaluate(() => { const out = [], keep = { f: S.fuelP, w: S.wcode, sp: S.spec, j: S.judge }, N = 20000;
+  const over = await p.evaluate(() => { const out = [], keep = { f: S.fuelP, w: S.wcode, sp: S.spec, j: S.judge, h: S.hopR }, N = 20000;
     for (let i = 0; i < N; i++) { const F = S.fuelP = fuelPlan(), mine = new Set([F.T, ...F.R1, ...F.R2, F.a1, F.a2, F.b1, F.b2, F.b3, F.r]), [a, u1, f, u2] = HXNUM.hiker(), b1 = a - u1, b2 = b1 + f, b3 = b2 - u2;
       if ([a, u1, f, u2, b1, b2, b3].some(v => mine.has(v))) out.push('fuel: a shared number'); if (b3 <= 0 || b1 <= 0 || a >= F.T) out.push('fuel: the hike is not smaller'); }
     for (let i = 0; i < N; i++) { const C = S.wcode = wcodeMake(), n = HXNUM.oddlock(); if (n.some(v => C.nums.includes(v))) out.push('lock: a number on the child\'s lock'); if (n.map(v => v % 2).join() !== '0,1,0,1,0') out.push('lock: the odd ones moved'); }
@@ -97,9 +97,15 @@ const CASES = [
       const pair = pairs[rnd(pairs.length)]; S.spec = { cnt, pair }; const [h, g] = HXNUM.farm(); if (cnt.includes(h) || cnt.includes(g)) out.push('farm: a count of the child\'s'); if (h - g === cnt[pair[0]] - cnt[pair[1]]) out.push('farm: the child\'s difference'); if (!(h > g && g >= 2 && h <= 8)) out.push('farm: bad counts'); }
     for (let i = 0; i < N; i++) { const J = S.judge = jMake(i + 1), [t, d, w] = HXNUM.dorr(); if (J.ps.some(P => P.t === t) || J.ps.some(P => P.d === d) || J.ps.some(P => P.w === w)) out.push('dorr: a fact of the child\'s planets');
       if (!(t > 30 && t % 10 !== 5 && d > 18 && d < 30)) out.push('dorr: a fact reads two ways'); if ([20, 30].includes(Math.round(t / 10) * 10)) out.push('dorr: its rounding is a job answer'); }
+    { const pts = c => { const P = [c[0]]; c.slice(1).forEach(d => { const q = P[P.length - 1]; P.push([q[0] + d[0], q[1] + d[1]]); }); return P; }, seg = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+      HXROVER.forEach((c, ci) => { const P = pts(c); if (P.some(q => q[0] < 0 || q[0] > 6 || q[1] < 0 || q[1] > 6) || new Set(P.map(q => q.join())).size !== 4) out.push('rover ' + ci + ': off the grid or a point twice');
+        if (!c.slice(1).some(d => d[0] < 0 || d[1] < 0)) out.push('rover ' + ci + ': no left or down');
+        P.forEach((q, i) => { for (let l = 0; l < 3; l++) if (i !== l && i !== l + 1 && seg(q, P[l], P[l + 1]) < .8) out.push(`rover ${ci}: point ${i} lies beside leg ${l + 1}`); });
+        for (let l = 0; l < 2; l++) { const a = [P[l][0] - P[l + 1][0], P[l][1] - P[l + 1][1]], b = [P[l + 2][0] - P[l + 1][0], P[l + 2][1] - P[l + 1][1]], ang = Math.acos((a[0] * b[0] + a[1] * b[1]) / Math.hypot(...a) / Math.hypot(...b)) * 180 / Math.PI; if (ang < 40) out.push(`rover ${ci}: legs ${l + 1} and ${l + 2} run beside each other`); } });
+      for (let i = 0; i < N; i++) { const R = S.hopR = hopRoute(), n = HXNUM.rover(), mine = new Set(R.pts.map(q => q.join())); if (pts(n).slice(1).some(q => mine.has(q.join()))) out.push('rover: a point of the child\'s route'); } S.hopR = keep.h; }
     for (let i = 0; i < N; i++) { const E = empRound1(); if ([6, 16, 23, 13, 7].includes(E.need) || [6, 16, 23, 13].includes(empVal(E.store))) out.push('blocks: a shared number'); }
     S.fuelP = keep.f; S.wcode = keep.w; S.spec = keep.sp; S.judge = keep.j; const c = {}; out.forEach(x => c[x] = (c[x] || 0) + 1); return Object.entries(c).map(([k, v]) => k + ' ×' + v); });
-  want('the examples\' numbers are never the child\'s own (fuel, lock, farm, Dorr, baker), on 20,000 cadets each', !over.length, over.join(' | '));
+  want('the examples\' numbers are never the child\'s own (fuel, lock, farm, Dorr, rover, baker; and the rover\'s legs never run over or beside each other), on 20,000 cadets each', !over.length, over.join(' | '));
   want('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close();
   console.log(bad.length ? `FAULTS (${bad.length}):\n  ` + bad.join('\n  ') : 'Station and judging: every job opens first; help comes after a miss or on "Show me"; all 8 examples, done together, go back to their jobs.');
