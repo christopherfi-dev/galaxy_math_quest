@@ -559,3 +559,10 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - **Looked at:** the Stardust builder's 128 pictures at three sizes; Tamber's own test pictures at iPad sideways (landing, water channel, bridge, shutter, scale). Fine.
 - **Not run:** an iPad, WebKit; classmates on Tamber (the server does not know Tamber); `server_session_hours_check.js` (server only, unchanged).
 
+## 129 on the preview (10 December, the main thread)
+
+- **What:** 128.1 plus Chronosia's people (129, the painted Chronosia builder): Marc's Chronosians in place of the old stand-ins, Tick Lane as L1 and L2, the stuck sundial. "Sketch version 129". The merge was clean.
+- **Full run on the final file, in three lanes:** every `checks/*_test.js` (the same 126 as for 128.1), **all pass**, `rooms_dress_test` included. Every Python check passes. `class_update_test.js` from the class link (124.21 → 129) and from the preview (128.1 → 129): PASS.
+- **Looked at:** the builder's pictures (`proposals/pictures_chronosians_129/`): the square by day and evening, Tick Lane in the evening, the tower, the Council Hall, the Hollow Tree, two phone screens and the sundial. Fine. The Keeper, Sara and the newborn still wear the first sheets until Marc's P1b, P2b and P5b come.
+- **Not run:** an iPad, WebKit; `checks/chronosians_cut.py` (a picture maker, not a check).
+

@@ -2224,3 +2224,9 @@ These are Marc's words, tidied. They are not on the form above.
 - **Found in review and fixed (128.1):** the shuttle job asks "On which day did something start pulling the shuttle?", but a wrong day's line said "a planet's pull helped it along", so the question read two ways. The line now says "smooth, easy flying, with the engines nearly off".
 - **To tell Marc:** how to reach Tamber (Teacher menu, "Go to Tamber"), and the choices: Tamber's shutter (ask the beats first; pick yes); 128's four [Proposal]s (the offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss; pick: all as built).
 
+### 10 December — 129 on the preview: Chronosia's people
+
+- **Done (the main thread):** 129 merged on top of 128.1, every test passes, on the preview (`docs/next/`). The class link is unchanged (124.21).
+- **To ask Marc [Proposal]:** the heights. A quick grown-up is about two-thirds as tall as a slow one (the `PEOPLE` table); the runners are 100 to 165 cm against the cadet's 130. Pick: keep. And: read the people's new lines (all DRAFT).
+- **Still to come:** P1b, P2b, P5b (the Keeper's, Sara's and Tim's clothes; the newborn). The builder re-cuts them; no other change.
+
