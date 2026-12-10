@@ -50,3 +50,13 @@
   - **Ollops are drawn only in the watch picture** (they roll off a rim before each fire); the stage pictures show the rims bare.
   - **The water skin** (slice 2) is not in slice 1, so the tubs answer "in" but give nothing yet.
   - **Lines changed to fit a phone's words box:** Corvel's ask and his line about the gatherers are shorter; the ending is told in two parts with "Go on"; a second wrong patch says "The rim that fired is ringed in the picture".
+
+## Built: version 142 (slice 2), 10 December
+
+- Slice 2 as `SLICE_2.md`, with the choices the build made [Proposal, for Marc]:
+  - **The crossing** shows three big stones before each fire (the coming spout's, Kettle's cold green one, and a safe one), so the child decides; the picture shows the stones, not the whole Flats.
+  - **P4's two lines:** Ivet's old strip is laid already (four rounds); the child lays rounds of the new strip until the two lines end together, so 4 × 5 = 5 × 4 is seen, not told.
+  - **Number boxes** for P4 (fires) and P5 (Grumble's next fire), with the game's number pad on a phone.
+  - **"pattern"** goes in the word book: Corvel says it just after the child explains why Grumble lands on 1 or 6.
+  - **The keepsake card** "The Turning" has placeholder art (`os_card`), until Marc's picture.
+  - **The water skin** comes from Ivet at the salt pans and is filled at the camp's barrel (the tubs in Kettlestep still give nothing).
