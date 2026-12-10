@@ -43,7 +43,8 @@ Six screens and one puzzle. It is enough to test the world's look, its rule (sha
 | OR02 arrival | "A path of pale glimmerstone, hard and shining under the moon. Reed shadows lie across it like dark stripes." |
 | OR03 arrival | "Hollowreach. Twenty houses stand on tall black legs round a round pool. Some doorsteps glow blue. Some are dark, and the mud has crept up their ladders." |
 | OR04 Ostra, first | "A traveller. Good. My eyes are sharp, but my back is not. The Moonwell has lost a panel, and at Darkfall the steps it lights will go soft. Go and look at the gap, and tell me which panel I must ask for back." |
-| OR04 the corner glass | "Ostra puts a small square of glass in your hand. 'A true corner. Hold it to a corner. If it sits flat, the corner is square. We glass-cutters call that a right angle.'" |
+| OR04 the corner glass | "Ostra puts a small square of glass in your hand. 'A true corner. Hold it to a corner. If it sits flat, the corner is square.'" |
+| G1, the first time the corner glass sits flat | "It sits flat. Ostra calls up the hill: 'Square! We glass-cutters call that a right angle.'" |
 | OR07 arrival | "The Reed Causeway: a long bank of hard glimmerstone. No rock throws a shadow here. Every step is lit." |
 | OR09 arrival | "The Glimmer Garden. The Moonwell rises over you, taller than three houses: flat mirrors side by side, like the scales of a fish. Near the bottom, one is missing." |
 | G1 solved | "Ostra's voice comes up the hill. 'The Long Window. Of course. Then it shines somewhere in Hollowreach, traveller. A panel's light keeps its shape.'" |
@@ -97,7 +98,7 @@ Six screens and one puzzle. It is enough to test the world's look, its rule (sha
 | The question | Slice 1 |
 |---|---|
 | The story reason, told before the maths? | Yes. Ostra's ask (the steps will sink at Darkfall; which panel must she ask for back) comes before the gap is seen. |
-| The maths inside the story, never named? | Yes. No line says area or shape. Ostra says "right angle" once, as a glass-cutter's word, at the moment the corner glass is used. |
+| The maths inside the story, never named? | Yes. No line says area or shape. Ostra says "right angle" once, as a glass-cutter's word, the first time the child fits the corner glass flat. |
 | No locked screens of reading before looking around? | Yes. The child lands and can look at everything. Ostra speaks only when visited. |
 | Can the child take, use and leave things? | Yes: the notched glass, the hand mirror, the splaywalks, the reed pole, the corner glass, the panel page. |
 | Is everything seen really there? | The things table above lists every drawn thing with its look line. The builder adds a box for anything else the pictures show (as Tamber's list was finished from Marc's pictures). |
