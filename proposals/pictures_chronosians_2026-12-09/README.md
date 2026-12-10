@@ -25,3 +25,17 @@ Marc's Gemini runs of `proposals/GMQ_Chronosians_Cast_Prompts_2026-12-09.md`, re
 - **The newborn (P5) has a human baby's face.** Run P5b changes only the baby.
 - The Keeper's nest and keys show in only some views (P1b asks for all four).
 - Small, for the game to cover by code: the runners' badges show clock hands; L1's sundial plate has a faint painted shadow (the game draws its own plate and the shadow stuck at 5:04, as it covers the door clocks).
+
+## The three fixes (Archive_22, 10 December)
+
+Marc's Gemini runs of `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md`, jobs 1 to 3. Gemini's sheets were 2720 × 1531 or 1532; the bottom row or two (magenta only) was cut to 2720 × 1530. Saved as WebP q92 by code.
+
+| File | Marc's file | What changed |
+|---|---|---|
+| P1b | `job 1.jpeg` | The Keeper: a bottle-green coat with brass buttons, a brass cap, a gold scarf; the nest and the keys in all four views. The Watcher's row is unchanged. |
+| P2b | `job 2.jpeg` | Sara: a deep-red robe, a cream shawl, a mint scarf; her spectacles and map kept. Tim: blue bib overalls in shorts over a light tee, rolled papers in the pockets; goggles kept. |
+| P5b | `job 3.jpeg` | Hardly changed: the newborn's skin is a little pinker and spotted, but its face still reads as a human baby's. |
+
+**Checked by code (the main thread):** the same number of figures as the first sheets (P1b 8, P2b 5, P5b 4), each in the same place (within 2 px across; the Keeper up to 22 px taller with the cap); even magenta (254, 1, 254); nothing touches an edge.
+
+**Left as it is:** Tim's neckerchief is coral-red in three views and orange in the talking view (the first sheet drifted the same way).
