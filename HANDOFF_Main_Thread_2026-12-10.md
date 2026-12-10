@@ -2,6 +2,7 @@
 
 **For:** the next main thread.
 **From:** the main thread of 3 to 9 December (session `session_0175gYCWiETTR8dvt8EJ3WSL`, branch `claude/charming-darwin-bm6rjs`).
+**Now held by:** the main thread from 10 December (session `session_0175gYCWnqmhimTPLRgn4xeh`, work branch `claude/laughing-meitner-hyofwx`). When a newer main thread takes over, it uses its own branch as the work branch and tells the builders.
 **Why a new thread:** Marc, 10 December: "you've done very well, but you have compacted several times and you're very super long using up tokens."
 **This file replaces** `HANDOFF_Main_Thread_2026-12-03.md`. Open that one only to look up an old detail. Its §4 holds the older open questions, and its §5 the older threads.
 
@@ -37,39 +38,25 @@
 | **Try-out link** (`docs/try.html`) | **124.21**, no meta | Moves with the class link: `grep -v '^<meta name="gmq-api"' docs/index.html > docs/try.html`, then `checks/try_link_test.js`. |
 | **Preview** (`docs/next/index.html`) | **129** | 10 December (2e4a98a): 126.3 plus Tamber part 1 (127), item buttons from the Bag and Tally help after a miss (128, 128.1), Chronosia's people (129). Full run passes (`checks/RUN_ALL.md`). Pages branch `claude/trusting-edison-vl78nc`. |
 | **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Updated by Marc on 7 December from his Mac (`S=gmq`). |
-| **Work branch** (`claude/charming-darwin-bm6rjs`) | **129** | The same as the preview, plus the notes. |
+| **Work branch** (`claude/laughing-meitner-hyofwx`, from 10 December; before it `claude/charming-darwin-bm6rjs`) | **129** | The same as the preview, plus the notes. |
 
-**Publish the preview:** copy the game file to `docs/next/index.html`, commit, then `git push origin claude/charming-darwin-bm6rjs:claude/trusting-edison-vl78nc`. It's a fast-forward; merge `origin/claude/trusting-edison-vl78nc` first if another thread pushed there. Check live with curl until the page shows the new "Sketch version".
+**Publish the preview:** copy the game file to `docs/next/index.html`, commit, then `git push origin claude/laughing-meitner-hyofwx:claude/trusting-edison-vl78nc`. It's a fast-forward; merge `origin/claude/trusting-edison-vl78nc` first if another thread pushed there. Check live with curl until the page shows the new "Sketch version".
 
 ## 3. In flight now (do these first, in order)
 
 ### 3.1 Tell the builders your session id
+**Done (10 December)** for the Tamber, Stardust and painted Chronosia builders, with the new work branch.
 The three builders below send their reports to the old main thread (`session_0175gYCWiETTR8dvt8EJ3WSL`). Send each one a short message right away: "The main thread is now session `<yours>`. Send your reports here." Use `send_message` with their session ids (§5).
 
-### 3.2 Marc's three fixed pictures (P1b, P2b, P5b)
-- **What they are:** Gemini redraws of three Chronosians cast sheets, with only the clothes (or the baby) changed:
-  - **P1b:** the Keeper in a bottle-green coat with brass buttons, a brass-rimmed cap and a gold scarf.
-  - **P2b:** Sara in a deep-red robe; Tim in dark-blue overalls.
-  - **P5b:** the family's newborn drawn as a tiny Chronosian, not a human baby.
-- **Why:** in the first runs the Keeper, Sara and the family's slow parent all wore the same brown coat and teal scarf, so they looked like one person.
-- **The prompts:** `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md` (one document, jobs 1 to 3; Marc pastes it into a fresh Gemini chat for each job and types "You are number N"). Job 2's clothes were locked on 10 December after Gemini asked questions: a closed knee-length robe; bib overalls in shorts over a grey tee; three pockets; the same neckerchief shapes.
-- **State:**
-  - Marc showed P1b in chat, and it looked right: green coat, brass buttons, cap, gold scarf, nest and keys, the Watcher's row unchanged.
-  - P2b is being made (the first try mixed up the attached picture).
-  - P5b: not seen yet.
-  - Marc will send all three in one zip.
-- **When the zip comes:**
-  1. Unzip into a new empty folder in the scratchpad (untrusted files).
-  2. Check by code against `proposals/pictures_chronosians_2026-12-09/P1.webp`, `P2.webp` and `P5.webp`:
-     - even magenta background;
-     - the same number of figures in the same places;
-     - none touching an edge;
-     - a difference image that shows only the asked changes.
-  3. Look at each at a size you can read.
-  4. Save as `P1b.webp`, `P2b.webp` and `P5b.webp` (quality 92) in `proposals/pictures_chronosians_2026-12-09/`, and add a line each to its README (his file name → P code).
-  5. Commit and push the work branch.
-  6. Send them to the painted Chronosia builder. Its cutter (`checks/chronosians_cut.py`, `EXTRA = {'P1': 'P1b', ...}`) uses a b-sheet when one is there. Ask it to re-run `python3 -I checks/chronosians_cut.py P1 P2 P5` and look at the contact sheet.
-- **If Marc needs the attach pictures again:** make JPEGs from the webp files above (P1, P2, P5). Name them so they can't be confused (for example `P2_Sara_and_Tim.jpeg`); on 9 December he attached the family test sheet by mistake.
+### 3.2 Marc's three fixed pictures (P1b, P2b, P5b): came 10 December
+
+- **Received** (Archive_22: `job 1.jpeg`, `job 2.jpeg`, `job 3.jpeg`). Checked by code, looked at, and saved as `proposals/pictures_chronosians_2026-12-09/P1b.webp`, `P2b.webp`, `P5b.webp` (a236496; README updated).
+  - **P1b, good:** the Keeper in a bottle-green coat with brass buttons, a brass cap and a gold scarf; the nest and keys in all four views.
+  - **P2b, good:** Sara in a deep-red robe with a cream shawl and mint scarf; Tim in blue bib overalls. Tim's neckerchief is coral-red in three views and orange in the talking view (left as it is).
+  - **P5b, weak:** the newborn hardly changed and still reads as a human baby.
+- **Sent to the painted Chronosia builder as 129.1:** re-cut P1, P2, P5 from the b-sheets; check every line about the Keeper's, Sara's and Tim's clothes; pictures; tests. **When "129.1 ready" comes:** merge, run the Chronosia and rooms tests (the full run if the shared code changed), look at the tower, the Council Hall, Sara and Tim at three sizes, put it on the preview, tell Marc.
+- **Asked Marc:** the baby. A, keep P5b (in the game the baby is a few pixels tall; pick); B, one more Gemini run, job 4 at the end of `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md` (attach his `job 3.jpeg`, save as `P5c.png`). If B: check it like the others, save it as `P5b.webp` in place of the first, and ask the builder to re-cut P5 only.
+- **Lessons for pictures:** see section 6.
 
 ### 3.3 Version 127: Tamber, part 1 (Tamber builder)
 - **What:** Tamber is a moon in Galaxy Metrica, for Grade 4 or strong Grade 3. Part 1 covers arriving, the cave, and the escape with four puzzles: the water feed (TC03), the bridge (TC06), the shutter (TC07) and the lift (TC09). "Go to Tamber" is in the Teacher menu.
@@ -129,6 +116,11 @@ The three builders below send their reports to the old main thread (`session_017
 - Write one line per version in `HANDOFF_2026-11-20.md` §1, and an entry in `checks/RUN_ALL.md`.
 - The notes conflict on almost every merge. Keep both sides, in time order.
 
+### 3.6b Keep the builders working (Marc, 10 December: "were they finish, you are letting them just sit idle?")
+- When a builder sends "ready": review it, then give it its next job in the same reply. Never leave one holding without saying why.
+- A builder holds only when its next job waits on Marc. Then bring that decision to Marc at once, with a pick.
+- Asked Marc on 10 December, to free three holding builders: (1) painted Chronosia: draw the things the words name (and decision 10, the tin box); (2) Tamber part 2 now; (3) the story sample: has he played 125?
+
 ### 3.7 Waiting on Marc, no work needed now
 - **Stay logged in for 30 days:**
   - Marc runs `docs/teacher/stay-logged-in.html` on his server (it sets `session_hours` to 720).
@@ -142,13 +134,20 @@ The three builders below send their reports to the old main thread (`session_017
 
 ## 4. Questions waiting on Marc (bring at most two or three at a time, each with a pick)
 
-**Next, as each version is reviewed:**
-1. Chronosians' heights (129): a quick grown-up is about two-thirds of a slow one. Pick: yes.
+**Answered on 10 December: Marc agreed with all four picks** (`INFO_FROM_MARC.md`, the last entry). The baby and the heights stay; 128 stays as built; Tamber's shutter went to the Tamber builder as **version 130**.
+
+**Asked on 10 December (the four, now answered):**
+1. Chronosians' heights (129): a quick grown-up is about two-thirds of a slow one. Pick: keep.
 2. Tamber's shutter (127): ask "How many beats will this way take?" before it runs. Pick: yes.
-3. Server 0.4.5 in the next server update: the Desk's log-in fix. Pick: yes.
+3. 128's four [Proposal]s (the offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss). Pick: all as built.
+4. The baby (P5b): A, keep it; B, one more run (job 4). Pick: A.
+
+When he answers, record it at the end of `INFO_FROM_MARC.md` and pass it to the builder: Tamber's shutter to the Tamber builder (a new small version); 128's to the Stardust builder only if he changes one; the heights to the painted Chronosia builder only if he changes them.
+
+**Answered on 10 December: "Yes to both":** server 0.4.5 goes into the next server update (not built yet: the repository's server is 0.4.4); the 17 examples went to a new builder (below).
 
 **Then:**
-- **The 17 finished examples elsewhere** (KIS Station, Voltara, Chronosia, Xylophora, Brindaro, the planet judging) become done-together help after a miss, like Tally. Pick: yes, next. The list: `proposals/GMQ_Stardust_Build_122_v1_2026-12-02.md` §4.
+- **The 17 finished examples elsewhere:** decided (yes, 10 December); building as 131 and 132 (§5, the help-after-a-miss builder).
 - **Painted Chronosia, decisions 10 and 14** (`design/chronosia/GMQ_Chronosia_Painted_Step1_2026-12-08.md`, lines 168 to 175): the tin box's drift, and story things neither painted nor drawn. Decision 3 (the ford) was decided on 8 December.
 - **The storytelling report, 7d.1 and 7d.2** (`proposals/GMQ_Storytelling_Audit_v1_2026-12-08.md`): the maths words, and who writes.
 - **Still teaching typing:** "Type: launch." (the KIS station's last line) and Xylophora's "Type: build home.". Left until Marc has played 125.
@@ -159,9 +158,10 @@ The three builders below send their reports to the old main thread (`session_017
 
 | Thread | Session id | State | Branch |
 |---|---|---|---|
-| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127 merged (in 128.1); waits for Marc's words after he plays it; part 2 later | `claude/tamber-build-2026-12-09` |
-| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); holds | `claude/stardust-build-2026-11-30` |
-| **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129 merged and on the preview; waits for P1b, P2b, P5b (re-cut only) | `claude/chronosia-painted-2026-12-08` |
+| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127 merged (in 128.1); **building 130** (the shutter asks the beats first, 10 December); part 2 later | `claude/tamber-build-2026-12-09` |
+| **Help-after-a-miss builder** | `session_0175gYCUbUcP4DzpcZhkkj9g` | Building 131 (the KIS Station's seven and the planet judging), then 132 (Voltara, Chronosia, Xylophora, Brindaro). Brief: `HANDOFF_Help_After_Miss_Build_2026-12-10.md` | `claude/help-after-miss-2026-12-10` |
+| **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); **building 133** (Tally on a phone: J3's charts, the number pad covering "Step back"; 10 December) | `claude/stardust-build-2026-11-30` |
+| **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129 on the preview; **129.1 built** (ee68a57, the re-cut), its tests running; sends "129.1 ready" | `claude/chronosia-painted-2026-12-08` |
 | **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done: the book, all 45 pictures checked. Part 2 (surface quests, map panes TC08) comes later. | `claude/tamber-2026-12-08` |
 | **Story sample builder** | `session_0175gYCSr1fCL3NiWysGuWnP` | 125 and 125.1 done; holds until Marc has played them | `claude/story-sample-2026-12-08` |
 | **Painted rooms** | `session_0175gYCTfdc2Z8A8SnJuuurC` | Owns `docs/rooms/*` | `claude/painted-rooms-2026-11-30` |

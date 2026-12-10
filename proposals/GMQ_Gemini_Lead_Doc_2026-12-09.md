@@ -31,3 +31,15 @@ The attached sheet is this job's sheet. Its top row is Sara: her brown coat and 
 ## Job number 3: the baby
 
 Change only the baby. The newborn is a tiny Chronosian, not a human baby: a smooth, round, hairless head the colour of the small parent's skin, big closed eyes, a tiny smile, and a tiny tail with a tiny round weight peeking out of the cream blanket.
+
+---
+
+## If Marc wants the baby run again (job 4, only on his word)
+
+**Why:** job 3 came back almost unchanged (Archive_22, 10 December): the newborn still has a human baby's face. In the game the baby is only a few pixels tall, so this is a choice, not a must.
+
+**New Gemini chat. Attach:** `job 3.jpeg` (Marc's own job 3 result). **Then paste:**
+
+> Redraw the attached sheet exactly: the same four groups, the same poses, the same layout, the same hand-drawn cartoon style, on the same flat, plain magenta background (#FF00FF). Change only the newborn in the big parent's arms. Right now it looks like a human baby; it must not, in any view. Make it a tiny newborn of the same species as its parents: a smooth, round head with no hair; no human nose, only two small nostril dots; a short, wide mouth like its parents'; big round eyes set wide apart (closed and sleepy is fine); greyish-green skin with small darker spots, like the big parent's; and a tiny tail with a small round weight at its tip, curling out of the blanket. Keep the same cream blanket. Nothing else moves or changes. No text anywhere.
+
+**Save as:** `P5c.png`. The main thread checks it like the others and saves it as `P5b.webp` in place of the first one (the cutter reads P5b).
