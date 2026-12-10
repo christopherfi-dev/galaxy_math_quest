@@ -17,6 +17,7 @@
 | `PUZZLES_AND_SCOPE_SEQUENCE.md` | P1–P5: where the patterns live, the per-child numbers, help after a miss. |
 | `OSSALINE_Facts_To_Keep.md` | One page of facts to keep. |
 | `SLICE_1.md` | **For the builder:** OS01–OS07, P1 and P2. |
+| `SLICE_2.md` | **For the builder:** OS08–OS12, P3–P5, Kettle's rattle, the keepsake card. |
 
 ## Checks
 
@@ -26,3 +27,7 @@
 
 - Ossaline is the choice; the reward is a keepsake card (the conductor, 10 December).
 - Kept from Algora: the flickering wormhole as the reason the cadet comes; Marc's 25 November rule (a pattern is how the world works).
+
+## Prompt books
+
+- `GMQ_Ossaline_Prompts_Slice1_2026-12-10.md` (12 pictures, about 30 minutes, with its attach zip) and `GMQ_Ossaline_Prompts_Slice2_2026-12-10.md` (10, about 25), built by `checks/promptbook_slice2_build.py`.

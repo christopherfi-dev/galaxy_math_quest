@@ -22,7 +22,7 @@ def child(seed):
     M = rng.choice([m for m in range(9, 25) if {"odd": m % 2 == 1, "two-mod-four": m % 4 == 2, "four": m % 4 == 0}[kind]])
     start = rng.randint(1, 4)                                   # the fire just past when the child steps onto the Flats
     g = rng.randint(6, 9)
-    K = rng.randint(7, 24)
+    K = rng.choice([k for k in range(7, 25) if k % 5 != 0])   # slice 2: Grumble is never simply the very next fire
     return dict(N=N, M=M, kind=kind, start=start, g=g, K=K)
 
 def check(c):
@@ -43,9 +43,12 @@ def check(c):
     if 4 * 5 != 5 * 4: e.append("P4")
     fires = 4 * g
     if fires != 4 * 5 + 4 * (g - 5) or fires == 5 * g or fires > 40: e.append("P4 split / clash")
+    named = [fires, 5 * g, 20, 4 + g, g]
+    if len(set(named)) != len(named): e.append("P4 named answers clash")
     # P5: Grumble fires on 1, 6, 11, ... in the five-turning; the next one after K
     nxt = next(n for n in range(K + 1, K + 6) if spout(FIVE, n) == "Grumble")
     if nxt % 5 != 1 or nxt % 10 not in (1, 6): e.append("P5 ends in 1 or 6")
+    if nxt == K + 1: e.append("P5 Grumble is the very next fire")
     if nxt == next(n for n in range(K + 1, K + 5) if spout(FOUR, n) == "Grumble"): pass   # may agree; the miss line only fires when it differs
     return e
 

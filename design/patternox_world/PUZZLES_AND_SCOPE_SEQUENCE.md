@@ -61,7 +61,7 @@
 
 **Story reason:** Kettle's heat should share Copperthroat's load. Without it, the bread burns and the pipes knock.
 **Part 1 (no numbers):** at Kettle's rim (OS08) the child looks in: a white plug far down (the salt block). Pirro owns up. Hot water melts salt, but only if poured when Kettle would fire, while it bubbles up. The child pours from the water skin right after Featherfall fires. Too early or late: "The water just sits on the salt. Kettle isn't pushing yet."
-**Part 2:** Kettle rattles and fires. The turning is five again. The child pegs Kettle's carving back on the wheel. Odrin: "From Grumble, count one. The last fire was *K*. When does Grumble fire next?" (*K* from 7 to 24.)
+**Part 2:** Kettle rattles and fires. The turning is five again. The child pegs Kettle's carving back on the wheel. Odrin: "From Grumble, count one. The last fire was *K*. When does Grumble fire next?" (*K* from 7 to 24, never a multiple of 5, so Grumble is never simply the very next fire; checked.)
 - **Answer:** the next number after *K* that ends in 1 or 6.
 - **Why** (the child picks one, worded by the story editor): "Grumble fires first in every turning of five: 1, 6, 11, 16… Each turning adds five, and five and five make ten, so the end goes 1, 6, 1, 6."
 - **After a miss:** the four-turning's next Grumble: "That's the turning of four. Kettle's back: the turning is five."

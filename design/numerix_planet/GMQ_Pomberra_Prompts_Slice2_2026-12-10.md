@@ -16,7 +16,7 @@
 | File | What it is for |
 |---|---|
 | `CT1_new_chat.webp` | Chronosia's Landing Field: **the camera**, for outdoor screens (in slice 1's attach zip). |
-| Your own slice-1 pictures (`PM01` and the others named in each box) | **The look** of Pomberra. |
+| Your own Pomberra pictures (`PM01` and the others named in each box) | **The look** of Pomberra. |
 
 ## 2. Why the style words say what they say
 
