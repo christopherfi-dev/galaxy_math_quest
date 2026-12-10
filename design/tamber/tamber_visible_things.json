@@ -552,11 +552,12 @@
      "carry": "fixed",
      "painted_in": "TC03",
      "paint": "a shallow stone wash basin",
-     "at": "A shallow wash basin. Water trickles in from the spout.",
+     "at": "A shallow wash basin. A thin trickle runs into it from the little clay spout.",
      "under": "Stone, set in the floor.",
      "behind": "The pool.",
-     "in": "A little clear, cold water.",
+     "in": "A little cold water, and a ring of gold glowsap dust round the edge.",
      "invites": null,
+     "note": "127, the builder: Marc's TC03 shows water in the basin",
      "draft": "story editor"
     }
    ]
@@ -2497,11 +2498,12 @@
      "carry": "fixed",
      "painted_in": "TS01",
      "paint": "a wide flat patch of bare rock",
-     "at": "A wide flat patch of bare rock. Your ship stands here, ticking as it cools.",
+     "at": "A wide flat patch of bare rock, where you set down. Your ship waits up above. When you want to leave, type fly.",
      "under": "Bare rock, scorched a little where you landed.",
      "behind": "Beyond your ship, the ridge falls away to the valley.",
      "in": "Your ship's door stands open.",
      "invites": null,
+     "note": "127, the builder: no ship is drawn (as on Chronosia)",
      "draft": "story editor"
     },
     {

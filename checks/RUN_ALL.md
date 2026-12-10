@@ -499,7 +499,71 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - `python3 -I checks/chronosia_make_images.py`: makes the 21 new screen pictures at 1180 and 2360 (WebP and JPEG). `python3 -I checks/rooms_sheet_cut.py KQ1 KQ2`: the Keeper, the Watcher and the Council (the Keeper's back view mirrored).
 - `rooms_test.js` now walks Chronosia by the board's own ways (the test-only joins are gone); `rooms_dress_test.js` covers all 19 outdoor screens and every person and creature.
 
+## Painted Chronosia in the game (126 and 126.1, the painted Chronosia builder)
+
+- `node checks/chronosia_painted_test.js [folder]` (about 10 minutes): painted Chronosia in the game. Landing at three sizes; all 70 ways out walked (the shut ones answer until the story opens them); every find tapped where it lies, its own verb, its task answered with the game's `fQ`; the key trail; the day turning; typed words; the big map; closing and reopening; old saves from 124.21 and 125.1. [126.1] J: the White Arch mended (KA4-whole): picture, walk floor, fronts, notches, words; kept after reopening.
+- `node checks/chronosia_painted_near_test.js [folder]` (about 3 minutes, the real PHP server): [126.1] classmates on the painted screens (same screen, other screens, a place, the tower and its top, clear of a find, the black cave), a tap and "look at orbit", a game on the map of squares both ways; pictures at three sizes.
+- `python3 -I checks/chronosia_vis_sync.py [--write]`: the game's `CVIS` is the visible-things list (with its [126.1] mended lines).
+- The tests of Chronosia's map of squares run with `gmq-cpaint` set to `off`: they check the model, which is unchanged.
+
   - **125.1, the main thread's run (8 December, late).** On the builder's 125.1 merged (ce18559), in two lanes side by side: `station_dock`, `tap_words`, `finds`, `false_endings`, `no_secret_needed`, `tally_look`, `tally_things`, `tally_give`, `tally_wrong`, `tally_end`, `class_update_test.js docs/index.html prototypes/kis_station_sketch.html`, `tally_update`, `one_screen`, `small_keyboard`, `commander_note`, `start_and_reset`, `practice_from_start`, `still_picture`, `words_side`, `battle_way`, `station_playthrough`, `upgrade_numbers_check.py`. All pass but one.
     - **A real fault, fixed (e7994b6):** `still_picture_test.js`: "More, My ship: the word rows moved: 792,92 became 792,142" on every desk screen. "look ship" now offers "Open the hatch", and the row pushed the word rows down (125 did the same with the crate; the test's commands never met it). The station's row now keeps its place when empty on the desk layouts.
     - **After the fix (e7994b6), all pass:** `still_picture` (and with `WORDSIDE=on`), `story_sample` (375 checks), `moved_box`, `station_playthrough`, `one_screen`, `small_keyboard`, `words_side`, `station_dock`, `tap_words`, `start_and_reset`, `no_secret_needed`, `finds`, `false_endings`, `practice_from_start`, `commander_note`.
     - **Not run on 125.1:** the rest of the 185 run on 125 (125.1 changes only the KIS station's touching and the Tally locker's picker); `tally_guide_test.js` (50 minutes); an iPad; WebKit.
+- **Full run, version 126 (9 December, the main thread):** 122 play tests in three lanes and 53 number checks. All pass but `voltara_quest_test`, which timed out once under load and passes alone; `standards_tracker_check.py` as before 125. `class_update_test.js docs/index.html prototypes/kis_station_sketch.html` (124.21) and `docs/next/index.html` (125.1): both pass. After the review's fixes, `chronosia_painted_test` (221 checks), `chronosia_story_test` and `lantern_chain_test` again: pass. Not run: the bigworld and trade pages' own tests, `battle_page_test`, `battle_engine_test`, `battle_cards_page_test` (their pages did not change), a real iPad, WebKit.
+- **Full run, version 126.2 (9 December, the main thread):** 122 play tests in three lanes and 53 number checks. All pass but three, each timing under load: `login_wait_test` (a race in the test: the game reloads after a join, and the test asked for `NET` mid-reload; now `typeof NET`, passes), `near_test` and `live_room_test` (pass alone). `class_update_test` from 124.21 (`docs/index.html`) and from 126 (`docs/next/index.html`): pass. Other tests still wait for `NET.on` without `typeof` (`battle_way_test`, `battle_count_wired_test`, `ship_picker_test`, `tally_test`); they passed, but can hit the same race.
+- **Version 126.3, the iPad remembers who logged in (9 December, the main thread):** new `node checks/login_remember_test.js [game file]` (the class link's way: the game on one site, the real PHP server on another; a fresh iPad, the next day with only the secret number, a wrong number, another child, a refused log-in, the form at three sizes; `SHOTS=folder` keeps pictures). It fails on 126.2 and passes on 126.3. New `node checks/server_session_hours_check.js` (about 10 s): with no `session_hours`, a log-in 11 hours old is refused after the clean-up; with 720 it is kept; the steps page's commands give 720 on a settings file with the line commented out, switched on, or missing. Then 32 log-in, server, live and near tests in three lanes on 126.3: **all 32 pass** (`server_*`, `login_*`, `live_*`, `near_*`, `world_teacher_page_test`). **Not run on 126.3:** the other play tests (126.3 changes only the log-in form, which shows only with a server); an iPad; WebKit.
+- **Version 128, the child chooses from the Bag; help after a miss (9 December, the Stardust builder):**
+  - **New tests:**
+    - `node checks/tally_help_test.js` (about 2 minutes): all 13 Tally examples, reached from their jobs. Each job:
+      - opens first, with a quiet "Show me";
+      - first miss: the job's own line;
+      - second miss: "Do one together", under that line;
+      - the example: I do, we do, you do;
+      - then back to the same job, with its misses kept.
+      - Also checked: an example left half-way, then a reload, opens where the child left it.
+    - `node checks/tally_bagpick_test.js`: Mop and the empty plant bed take "Try something from your Bag". Checked:
+      - nothing names the item;
+      - a wrong thing answers in the story;
+      - a reload keeps the state;
+      - typing ("put the battery in the robot", "plant the apple seeds") works.
+  - **Changed tests:**
+    - `story_sample_test.js`: the drawer's, fuse box's and robot's lines never name the card, fuse or tool. Its stub for the job panel now also opens the real panel.
+    - `tally_jobs_test.js`, `tally_end_test.js`, `tally_test.js`: jobs open first; the Handbook is opened from the Bag. Also:
+      - J5's and J15's first miss say what the answer did;
+      - the locker's button is "Key card";
+      - `btn()` drops the `i` flag, so match its case;
+      - the end test now says what a grid tap hit.
+  - **PASS:**
+    - tally_help, tally_bagpick, tally_look, tally_things, tally_end, tally_give, tally_test, tally_wrong, tally_jobs (three sizes);
+    - story_sample (376 checks), rooms_stardust_walk, brindaro_rename, lengthar, report_on_load, chronosia_story;
+    - tally_guide (about 50 minutes); tally_update (class copy `docs/index.html`, 124.21 → 128);
+    - tally_jobs_check.py, tally_rooms_sync.py, tally_vis_sync.py.
+  - tally_jobs, story_sample, tally_test, tally_help, tally_end and tally_wrong were run again after the last change (the offer after the job's own line): PASS.
+  - **Not run:** the rest of the full run (not Tally); an iPad; WebKit.
+
+## Tamber, part 1, in the game (127, the Tamber builder, 9 December)
+
+- `node checks/tamber_test.js [folder]` (about 8 minutes): Tamber played as a child. "Go to Tamber" at three sizes; every way out on the surface walked; the pit asks first, the slab rolls shut, no flying underground; Hum, the mat and the top, the sledge and its tag, the rack's pieces; the water feed (a short try, a long try, the example done together, the fit); the bridge (12, 48 with no miss, 14, the model 4 and 6 done together, the fresh pair 6 and 9, 18, Lock the bridge); the great lantern, the fallen tile; the shutter (watching is free, the high treads too slow, the flat slabs through); the lift (the balance, a wrong load, the reset rope, down, the plug, a wrong ride up, the share balance done together, stones worth 4 left, up); the socket (a wrong thing, the plug); the bar, the side door, the hatch, out at the knoll, the knoll a way back in; closed and opened again; typed look under, go west, fly, land tamber; nothing answers under the box "Your game is open on another iPad". 122 checks.
+- `python3 -I checks/tamber_number_check.py`: every number of the four puzzles worked out again, against the package's own cases and the game's tables: every set of pieces, every peg from 1 to 60 on every pair, the shutter's beats, all 512 bins and every way to carry the rest. 60 checks.
+- `python3 -I checks/tamber_visible_check.py`: the game's copy of the visible-things list is the list; every box to tap is a thing of its screen; every thing answers four looks; no line used more than five times; every invitation has the game's answer. Prints the things that answer typed words only.
+- `python3 -I checks/tamber_vis_sync.py [--write]`: the game's `TMVIS` is `design/tamber/tamber_visible_things.json`.
+- `python3 -I checks/tamber_make_images.py [screens|sheets|demagenta]`: Marc's Tamber pictures into `docs/rooms/img/tm_*` (1180 and 2360, WebP and JPEG), his six sheets cut into `tp1_` to `tp6_` pieces, their magenta rims made ink.
+- **Version 128.1 (9 December, night, the Stardust builder):** J3's easy-flying day no longer says "pull". `tally_help_test.js` now checks every wrong day's line for "pull", and checks the easy-flying day for "push" and "caught". PASS. `tally_jobs_test.js` matches the new line. Re-run: see the report to the main thread.
+
+## 128.1 on the preview (10 December, the main thread)
+
+- **What:** 126.3 plus Tamber 127, 128 (item buttons A; Tally help after a miss) and 128.1 (J3's easy-flying line), merged as one label, "Sketch version 128.1". `docs/next/index.html` is the game file (no `gmq-api` line).
+- **Full run on the final file, in three lanes (about 77 minutes):** every `checks/*_test.js` (126 of the 138; the same six skipped as before: bigworld, trade_market, the battle pages, class_update run separately), **all pass**. Every Python check passes, including `tamber_number_check.py` and `tamber_visible_check.py`. `class_update_test.js` from the class link (124.21 → 128.1) and from the old preview (126.3 → 128.1): PASS.
+- **Changed by the main thread:** `tamber_test.js` reads 127 or later as the version (it wanted /127/).
+- **Looked at:** the Stardust builder's 128 pictures at three sizes; Tamber's own test pictures at iPad sideways (landing, water channel, bridge, shutter, scale). Fine.
+- **Not run:** an iPad, WebKit; classmates on Tamber (the server does not know Tamber); `server_session_hours_check.js` (server only, unchanged).
+
+## 129 on the preview (10 December, the main thread)
+
+- **What:** 128.1 plus Chronosia's people (129, the painted Chronosia builder): Marc's Chronosians in place of the old stand-ins, Tick Lane as L1 and L2, the stuck sundial. "Sketch version 129". The merge was clean.
+- **Full run on the final file, in three lanes:** every `checks/*_test.js` (the same 126 as for 128.1), **all pass**, `rooms_dress_test` included. Every Python check passes. `class_update_test.js` from the class link (124.21 → 129) and from the preview (128.1 → 129): PASS.
+- **Looked at:** the builder's pictures (`proposals/pictures_chronosians_129/`): the square by day and evening, Tick Lane in the evening, the tower, the Council Hall, the Hollow Tree, two phone screens and the sundial. Fine. The Keeper, Sara and the newborn still wear the first sheets until Marc's P1b, P2b and P5b come.
+- **Not run:** an iPad, WebKit; `checks/chronosians_cut.py` (a picture maker, not a check).
+
+- **Version 130, Tamber's shutter asks the beats first (10 December, the Tamber builder):** `tamber_test.js` part F130 (11 new checks): the ask after picking a way, nothing adds up the beats on screen, a count too big (past the door) and too small (short of it), never the count, Show me after one miss, leaving and coming back and closing the game mid-ask (the same ask), the right count on the slow way (too slow, no miss), a second miss brings the stepping game, typed "flat" and "4" go through. 133 checks, all pass. Also ran: `tamber_number_check.py`, `tamber_visible_check.py`, `parse_check.js`, `moved_box_test.js`. Shortcut: one check sets the miss count back to 0 by code, to test the small count as a first miss.

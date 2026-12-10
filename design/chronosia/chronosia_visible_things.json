@@ -1,5 +1,5 @@
 {
- "about": "Every thing a child can see on each painted Chronosia screen, or read about in its words, with what it answers to look at, look under, look behind and look in. Boxes are in the test page's picture units (2000 x 1125). carry: carry / big / fixed / gap / far. painted_in: the board code of the screen, or the sheet of a cut-out; null: the game draws it. spot: the test page's tap it is (or is part of). invites [Marc, 8 December]: null, or a button in the thing's own verb, or 'Try something from your Bag' for a clear secret. states: the 'at' line after the day turns (evening) or once a find is done (later). Every line is a DRAFT for the main thread. The painted Chronosia builder, 8 December 2026.",
+ "about": "Every thing a child can see on each painted Chronosia screen, or read about in its words, with what it answers to look at, look under, look behind and look in. Boxes are in the test page's picture units (2000 x 1125). carry: carry / big / fixed / gap / far. painted_in: the board code of the screen, or the sheet of a cut-out; null: the game draws it. spot: the test page's tap it is (or is part of). invites [Marc, 8 December]: null, or a button in the thing's own verb, or 'Try something from your Bag' for a clear secret. states: the 'at' line after the day turns (evening) or once a find is done (later). Every line is a DRAFT for the main thread. The painted Chronosia builder, 8 December 2026. alt [126.1]: the lines that change once the flag is on (archWhole: Marc's KA4-whole, the mended White Arch); a missing line keeps its own.",
  "look": "A tap looks (at). Under, behind and in are typed, or a button where a thing invites it. Looking at a thing never does the looking under.",
  "screens": {
   "mountain": {
@@ -133,15 +133,15 @@
      ],
      "where": "at the mountain's foot, by the trail",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P4",
      "spot": "climber",
-     "at": "An old climber with kind eyes and two feelers in her grey hair. Clock shapes dot her coat, and a coil of rope hangs on her shoulder.",
-     "under": "You can't look under a person! Her boots are scuffed from many climbs.",
-     "behind": "A rolled blanket is tied on her back.",
+     "at": "An old climber, slow and strong, with kind eyes and moss on her shoulders. A coil of rope hangs over one shoulder, and she leans on a walking stick.",
+     "under": "You can't look under a person! Her boots are scuffed from many climbs, and her tail's heavy weight rests on the ground like an anchor.",
+     "behind": "Behind her, the long tail, and the trail up the mountain.",
      "in": "You can't look inside a person. She smiles and leans on her stick.",
      "invites": null,
      "states": null,
-     "note": "CONFLICT: the spot words say she 'sits' at the foot; Marc's KQ3 cut-out stands, leaning on a stick. Lines here say she stands. The game names her 'she' (FINDS mountain story), so 'her' is used. Her coat clocks have tiny painted hands: decoration, never a task (status 4)."
+     "note": "CONFLICT: the spot words say she 'sits' at the foot; Marc's KQ3 cut-out stands, leaning on a stick. Lines here say she stands. The game names her 'she' (FINDS mountain story), so 'her' is used. Her coat clocks have tiny painted hands: decoration, never a task (status 4). [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "rope",
@@ -160,13 +160,13 @@
      "carry": "fixed",
      "painted_in": "KQ3",
      "spot": "climber",
-     "at": "A long climbing rope, coiled neatly over her shoulder.",
+     "at": "A long climbing rope, coiled over her shoulder and across her coat.",
      "under": "Under the coil, her coat is worn thin.",
-     "behind": "It loops round behind her arm.",
+     "behind": "It loops round behind her back.",
      "in": "The rope is tight and strong. It smells of dust and sunshine.",
      "invites": null,
      "states": null,
-     "note": "Belongs to the climber; not for taking."
+     "note": "Belongs to the climber; not for taking. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "stick",
@@ -190,33 +190,6 @@
      "under": "Its tip is muddy from the trail.",
      "behind": "It is just one stick. Nothing hides behind it.",
      "in": "It is solid wood, with a knot near the top.",
-     "invites": null,
-     "states": null,
-     "note": null
-    },
-    {
-     "id": "blanket",
-     "words": [
-      "blanket",
-      "bedroll",
-      "pack",
-      "backpack",
-      "roll"
-     ],
-     "box": [
-      377,
-      475,
-      405,
-      560
-     ],
-     "where": "on the climber's back",
-     "carry": "fixed",
-     "painted_in": "KQ3",
-     "spot": "climber",
-     "at": "A rolled blanket on her back, tied with string.",
-     "under": "It rests on her pack, snug and tight.",
-     "behind": "Behind it, the grass and the trail.",
-     "in": "It is rolled up tight. It looks warm.",
      "invites": null,
      "states": null,
      "note": null
@@ -1841,7 +1814,13 @@
      "states": {
       "later": "The white arch stands whole again. Its curve joins the two pillars."
      },
-     "note": "CONFLICT: the spot words say 'One side still stands'; the picture shows both pillars standing, the left one holding part of the curve, the right one broken at the top. The later line follows FINDS arch done ('The white arch stands whole'); the painted picture does not change, so the builder must draw the whole arch or drop the later state."
+     "note": "Marc's KA4-whole (9 December) is the picture once the find is done: the alt lines follow it. The old CONFLICT (the later line with no picture) is settled.",
+     "alt": {
+      "flag": "archWhole",
+      "at": "The white arch stands whole. Its curve joins the two pillars.",
+      "behind": "Through the arch, you see far hills and the grey hill.",
+      "in": "You can walk right through it, under the curve. The stone is smooth and cool, a little chalky."
+     }
     },
     {
      "id": "leftPillar",
@@ -1866,7 +1845,12 @@
      "in": "Solid white stone, with long grooves down it.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "at": "The left pillar holds up one end of the curve.",
+      "under": "Its wide flat base sits in plain grass."
+     }
     },
     {
      "id": "rightPillar",
@@ -1892,7 +1876,13 @@
      "in": "It is solid stone. A crack runs down from the broken top.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "at": "The right pillar holds up the other end of the curve. Rows of tiny notches are cut into its side.",
+      "under": "Its wide flat base sits in plain grass.",
+      "in": "It is solid stone, with long grooves down it."
+     }
     },
     {
      "id": "notches",
@@ -1927,7 +1917,8 @@
       "blocks",
       "stones",
       "white blocks",
-      "pile"
+      "pile",
+      "piles"
      ],
      "box": [
       620,
@@ -1939,7 +1930,7 @@
      "carry": "big",
      "painted_in": "KA4",
      "spot": "arBlocks",
-     "at": "Big white blocks lie tumbled in the grass. They fell from the arch this afternoon.",
+     "at": "Big white blocks lie tumbled in the grass. They fell from the arch this afternoon. The Council's builders piled up the rest. The two piles are out of sight.",
      "under": "You push one. It is far too heavy to lift.",
      "behind": "Small chips of white stone are scattered behind them.",
      "in": "Solid stone all through. A fresh crack shows bright white inside one block.",
@@ -1947,7 +1938,14 @@
      "states": {
       "later": "No blocks lie in the grass now. Each one is back in the arch."
      },
-     "note": "The blocks are a find (FINDS arch: a sum lock). Never say how many."
+     "note": "The blocks are a find (FINDS arch: a sum lock of two piles). [Marc, 9 December: '1) a'] the piles are out of sight; the picture shows only a few. Never say how many.",
+     "alt": {
+      "flag": "archWhole",
+      "at": "No blocks lie in the grass now, and the two piles are gone. Every block is back in the arch.",
+      "under": "Only flattened grass, where they lay.",
+      "behind": "Behind that spot, the arch stands whole.",
+      "in": "Every block is back in its place in the curve."
+     }
     },
     {
      "id": "chips",
@@ -1973,7 +1971,14 @@
      "in": "Each chip is white all the way through, like chalk.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "at": "The little chips of stone are gone too. Only grass.",
+      "under": "Cool earth.",
+      "behind": "Behind, the arch stands whole.",
+      "in": "Nothing but grass."
+     }
     },
     {
      "id": "hill",
@@ -2234,7 +2239,11 @@
      "in": "A white chip of stone lies in the dust.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "behind": "Behind it, the white arch."
+     }
     },
     {
      "id": "wayWest",
@@ -2334,7 +2343,11 @@
      "in": "Little tufts and tiny clover leaves.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "under": "Cool earth, and tiny clover roots."
+     }
     },
     {
      "id": "sky",
@@ -2383,7 +2396,11 @@
      "in": "They look soft, but they are far too high.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "archWhole",
+      "under": "Below them, the white arch."
+     }
     },
     {
      "id": "farHills",
@@ -2923,15 +2940,15 @@
      ],
      "where": "left of middle, by the desk",
      "carry": "big",
-     "painted_in": "KQ1",
+     "painted_in": "P1",
      "spot": "watcher",
-     "at": "The Quake Watcher. Three eyes, all of them tired. A pencil sits behind one ear.",
-     "under": "You can't look under a person! The Watcher's boots are dusty.",
+     "at": "The Quake Watcher. Small and quick, but very tired: drooping eyes with dark rings under them. A thick log book is tucked under one arm.",
+     "under": "Small bare feet, and a short tail that droops low.",
      "behind": "Behind the Watcher, the round stone wall.",
-     "in": "You can't look inside a person. Small clock shapes are stitched on the Watcher's coat.",
+     "in": "You can't look inside a person! A pencil is tucked into the scarf.",
      "invites": null,
      "states": null,
-     "note": "CONFLICT kept from the brief: the game says 'her' (CSC quake see), Marc's KQ1 draws a man. Lines say 'the Watcher'. The words list keeps 'man' only if Marc decides the Watcher is a man."
+     "note": "CONFLICT kept from the brief: the game says 'her' (CSC quake see), Marc's KQ1 draws a man. Lines say 'the Watcher'. The words list keeps 'man' only if Marc decides the Watcher is a man. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "pencil",
@@ -2948,13 +2965,13 @@
      "carry": "fixed",
      "painted_in": "KQ1",
      "spot": "watcher",
-     "at": "A yellow pencil, tucked behind one ear. Its tip is worn short.",
-     "under": "Under it, messy brown hair.",
-     "behind": "It is tucked right behind the ear.",
+     "at": "A yellow pencil, tucked into the Watcher's red scarf. Its tip is worn short.",
+     "under": "Under it, the scarf's knot.",
+     "behind": "It is tucked deep into the scarf.",
      "in": "Just wood and a grey point, chewed a little at the end.",
      "invites": null,
      "states": null,
-     "note": "Belongs to the Watcher; not for taking."
+     "note": "Belongs to the Watcher; not for taking. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "desk",
@@ -4120,7 +4137,7 @@
      "at": "A huge old tree, wider than a house. Somewhere inside it, something ticks.",
      "under": "Under the tree, great roots grip the ground like brown fingers.",
      "behind": "Behind the trunk, more trees stand in the grass.",
-     "in": "There is a big hole in the trunk. Tiny clocks hang in the dark there.",
+     "in": "There is a big hole in the trunk. A few tiny clocks hang in the dark there.",
      "invites": null,
      "states": {
       "evening": "The huge old tree, dark against the evening sky. The ticking inside sounds louder now."
@@ -4148,7 +4165,7 @@
      "at": "A tall hole in the trunk, dark inside. You hear soft ticking, many ticks at once.",
      "under": "Under the hollow, the bark is smooth, as if many hands have touched it.",
      "behind": "Behind the hanging clocks, the inside of the trunk is dark and smells of damp wood.",
-     "in": "Tiny clocks hang inside on strings, like fruit. Each one ticks to its own time.",
+     "in": "A few tiny clocks hang inside on strings, like fruit. Most hang higher up the trunk, out of sight.",
      "invites": null,
      "states": null,
      "note": "The 'in' line is the game's own start of the hollow find (FINDS chrono 'hollow', ask: 'You look in. Tiny clocks hang like fruit.'). Never give how many clocks: the count is the task."
@@ -4172,7 +4189,7 @@
      "carry": "fixed",
      "painted_in": null,
      "spot": "hbHollow",
-     "at": "Little round clocks on thin strings, each ticking at its own speed. Each one has a name on it.",
+     "at": "Little round clocks on thin strings, each ticking at its own speed. Each one has a name on it. You see only a few: most hang higher up the trunk, out of sight.",
      "under": "Under the clocks, the floor of the hollow is soft with old leaves.",
      "behind": "Behind them, only the dark wood of the trunk.",
      "in": "You cannot open a clock this small. Its tick is as quick as a heartbeat.",
@@ -4582,17 +4599,21 @@
      ],
      "where": "right of middle, on the grass",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P5",
      "spot": "family",
-     "at": "A family waits by the Hollow Tree, holding a tiny baby. They wear long coats with clock shapes on them.",
-     "under": "Under their feet, the soft grass.",
+     "at": "A family waits by the Hollow Tree: a tall, slow parent holding a tiny baby, and a small, quick parent beside them. They are waiting for the baby's first sunset.",
+     "under": "Under their feet, the soft grass. Two tails rest on it, one long and one short.",
      "behind": "Behind them, the open field and the far hills.",
-     "in": "No peeking inside people! Their coats have deep pockets, all buttoned up.",
+     "in": "No peeking inside people! The tall parent's coat has deep pockets.",
      "invites": null,
      "states": {
       "evening": "The family stands close together, faces turned to the setting sun."
      },
-     "note": "Prop kq4_family at 1420, 680 (box from propBox). Sheet: a one-eyed father in green, a blue parent in gold, the baby in a white wrap. The game's prop words name only 'her father'; this line uses 'family' and 'they'. Today's prop words say 'She has never seen a sunset,' which is the baby."
+     "note": "Prop kq4_family at 1420, 680 (box from propBox). Sheet: a one-eyed father in green, a blue parent in gold, the baby in a white wrap. The game's prop words name only 'her father'; this line uses 'family' and 'they'. Today's prop words say 'She has never seen a sunset,' which is the baby. [129] rewritten for Marc's Chronosians (DRAFT).",
+     "alt": {
+      "flag": "evening",
+      "at": "The family stands by the Hollow Tree in the sunset light. It is the baby's first one."
+     }
     },
     {
      "id": "baby",
@@ -4611,15 +4632,15 @@
      "carry": "big",
      "painted_in": "KQ4",
      "spot": null,
-     "at": "A tiny baby, fast asleep in a white wrap.",
-     "under": "Under the baby, two gentle arms.",
-     "behind": "Behind the baby, a parent's warm coat.",
+     "at": "A tiny baby, fast asleep in a cream wrap.",
+     "under": "Under the baby, two big gentle hands.",
+     "behind": "Behind the baby, the tall parent's coat.",
      "in": "The wrap is soft and warm. The baby sleeps on.",
      "invites": null,
      "states": {
       "evening": "The baby's eyes are open, looking at the colours in the sky."
      },
-     "note": "Part of the kq4_family cutout. Story 2c: waiting for her first sunset; her birth clock starts then (R21)."
+     "note": "Part of the kq4_family cutout. Story 2c: waiting for her first sunset; her birth clock starts then (R21). [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "baker",
@@ -4637,15 +4658,15 @@
      ],
      "where": "right, beside the family",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P4",
      "spot": "baker",
-     "at": "The baker from Tick Lane, in a white apron, holding a big round loaf.",
-     "under": "Under the baker's boots, a little flour has fallen on the grass.",
-     "behind": "Behind the baker, the evening field.",
+     "at": "The baker from Tick Lane, small and quick, in a flour-dusted apron, holding a big round loaf. \"I opened when the great clock struck, and everyone came at once.\"",
+     "under": "Under the baker's bare feet, a little flour has fallen on the grass.",
+     "behind": "Behind the baker, a short tail, dusted with flour too.",
      "in": "People don't open like boxes. The apron is dusted with flour.",
      "invites": null,
      "states": null,
-     "note": "Prop kq4_baker, only: evening. Conflict: the prop words and story 14a call the baker 'her'; Marc's KQ4 sheet draws a stout baker who reads as a man to me. Lines here avoid he and she.",
+     "note": "Prop kq4_baker, only: evening. Conflict: the prop words and story 14a call the baker 'her'; Marc's KQ4 sheet draws a stout baker who reads as a man to me. Lines here avoid he and she. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "evening"
     },
     {
@@ -5192,15 +5213,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P8",
      "spot": "runner_peach",
-     "at": "A runner in a peach shirt and shorts, with one big eye. They stretch their legs, ready to go.",
-     "under": "Under their quick feet, the warm cobbles.",
-     "behind": "Behind them, a wooden bench.",
-     "in": "You can't look inside a person! Their shirt has a little clock badge on it.",
+     "at": "A runner in peach, the smallest and quickest of all. They stretch one arm high. \"We all start together when the great clock strikes. Not before!\"",
+     "under": "Under their quick bare feet, the warm cobbles.",
+     "behind": "Behind them, a short tail that flicks up.",
+     "in": "You can't look inside a person! A plain round badge is pinned on the peach tunic.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_peach, only: day (they run home when the day turns). Prop words: stretching. Sheet: one eye, a clock badge, shirt and shorts (not a coat).",
+     "note": "Prop kq3_runner_peach, only: day (they run home when the day turns). Prop words: stretching. Sheet: one eye, a clock badge, shirt and shorts (not a coat). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5220,15 +5241,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P8",
      "spot": "runner_rose",
-     "at": "A runner in rose pink, with curly hair. One foot taps the cobbles.",
-     "under": "Under the tapping foot, a loose cobble clicks.",
+     "at": "A runner in rose pink, small and quick, with a short tail held up. They cannot keep still.",
+     "under": "Under their tapping foot, a loose cobble clicks.",
      "behind": "Behind them, the cobbled path to the west.",
-     "in": "No pockets on a running shirt. Just a clock badge.",
+     "in": "No pockets on a running tunic. Just a plain round badge.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_rose, only: day (they run home when the day turns). Prop words: tapping a foot. The sheet shows the runner standing; the tap would be the game's animation.",
+     "note": "Prop kq3_runner_rose, only: day (they run home when the day turns). Prop words: tapping a foot. The sheet shows the runner standing; the tap would be the game's animation. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5248,15 +5269,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P9",
      "spot": "runner_lilac",
-     "at": "A runner in lilac, with three eyes, all looking up at the great clock.",
+     "at": "A runner in lilac, a little taller than the quickest ones, looking up at the great clock.",
      "under": "Under them, the cobbles of the square.",
-     "behind": "Behind them, a tree and the grass.",
-     "in": "Inside a runner? Just more runner! They wear a clock badge, like the others.",
+     "behind": "Behind them, a bench and the grass.",
+     "in": "Inside a runner? Just more runner! They wear a round badge, like the others.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_lilac, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_lilac, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5276,15 +5297,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P9",
      "spot": "runner_blue",
-     "at": "A runner in blue, with two little feelers on top. Long legs, made for running far.",
-     "under": "Under their shoes, a crack between two stones.",
-     "behind": "Behind them, the bushes at the foot of the tower.",
-     "in": "A runner's shirt has no pockets. Only a round clock badge.",
+     "at": "A runner in sky blue, slim and fairly quick, bouncing on their toes.",
+     "under": "Under their bare feet, a crack between two stones.",
+     "behind": "Behind them, the tower and its door.",
+     "in": "A running tunic has no pockets. Only a plain round badge.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_blue, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_blue, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5304,15 +5325,15 @@
      ],
      "where": "on the cobbles, left",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P10",
      "spot": "runner_mint",
-     "at": "A runner in mint green, with one big eye. They look tired of waiting.",
+     "at": "A runner in mint green, in between quick and slow. Their tail's weight just touches the ground.",
      "under": "Under them, the cobbles, smooth from many feet.",
-     "behind": "Behind them, the other runners stand in a loose line.",
-     "in": "There's no looking inside a runner. A clock badge sits on their shirt.",
+     "behind": "Behind them, the bench on the right.",
+     "in": "There's no looking inside a runner. A badge sits on their tunic.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_mint, only: day (they run home when the day turns). Conflict: the prop words say 'sitting down to rest. Then standing up again'; the KQ3 sheet draws this runner standing.",
+     "note": "Prop kq3_runner_mint, only: day (they run home when the day turns). Conflict: the prop words say 'sitting down to rest. Then standing up again'; the KQ3 sheet draws this runner standing. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5332,15 +5353,15 @@
      ],
      "where": "on the cobbles, right",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P10",
      "spot": "runner_gold",
-     "at": "A runner in gold, round and smiling, with three eyes and two feelers.",
-     "under": "Under them, the cobbles by the right-hand bench.",
+     "at": "A runner in gold, round and smiling, with hands on hips. Their long tail rests on the cobbles.",
+     "under": "Under them, the cobbles by the path.",
      "behind": "Behind them, the old trees on the right.",
-     "in": "No pockets here. A clock badge shines on the gold shirt.",
+     "in": "No pockets here. A round badge shines on the gold tunic.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_gold, only: day (they run home when the day turns). Conflict: the prop words say 'counting the minutes on her fingers'; the KQ3 sheet draws the arms at the sides. The prop words also use 'her'.",
+     "note": "Prop kq3_runner_gold, only: day (they run home when the day turns). Conflict: the prop words say 'counting the minutes on her fingers'; the KQ3 sheet draws the arms at the sides. The prop words also use 'her'. [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5360,15 +5381,15 @@
      ],
      "where": "on the cobbles, right",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P11",
      "spot": "runner_coral",
-     "at": "A runner in coral, with pointed ears and a wide grin.",
+     "at": "A runner in coral, tall and slow, with a wide grin. Their long, heavy tail rests on the ground.",
      "under": "Under them, a tuft of grass pokes up between the stones.",
      "behind": "Behind them, the path to the east.",
-     "in": "You can't look inside a person! Their clock badge is pinned on straight.",
+     "in": "You can't look inside a person! Their badge is pinned on straight.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_coral, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_coral, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
     {
@@ -5388,15 +5409,15 @@
      ],
      "where": "on the cobbles, right",
      "carry": "big",
-     "painted_in": "KQ3",
+     "painted_in": "P11",
      "spot": "runner_teal",
-     "at": "A runner in teal, with three eyes and two feelers. Very still, listening.",
-     "under": "Under them, the edge of the cobbles meets the grass.",
-     "behind": "Behind them, a bench and the trees.",
-     "in": "A running shirt, a clock badge, and nothing else.",
+     "at": "A runner in teal, the tallest and slowest of all, with moss on the shoulders. Very still, eyes closed, listening.",
+     "under": "Under them, a very long tail on the cobbles.",
+     "behind": "Behind them, the bench and the trees.",
+     "in": "A running tunic, a plain badge, and a little moss. Nothing else.",
      "invites": null,
      "states": null,
-     "note": "Prop kq3_runner_teal, only: day (they run home when the day turns).",
+     "note": "Prop kq3_runner_teal, only: day (they run home when the day turns). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     }
    ]
@@ -6354,17 +6375,17 @@
    ]
   },
   "lane": {
-   "board": "KN2",
+   "board": "L1",
    "name": "Tick Lane",
    "things": [
     {
      "id": "doorTeal",
      "words": [
-      "teal door",
-      "green-blue door",
+      "big door",
+      "brown door",
       "first door",
       "door",
-      "doors"
+      "big doors"
      ],
      "box": [
       225,
@@ -6374,9 +6395,9 @@
      ],
      "where": "left, the nearest house",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor",
-     "at": "A green-blue door with a brass handle. It is shut.",
+     "at": "A big brown door with a round top and a brass handle. It is shut.",
      "under": "Under the door, a flat stone step. A cat is asleep on it.",
      "behind": "Behind the door, you hear quiet voices.",
      "in": "The door is shut tight. You can't see in.",
@@ -6416,10 +6437,9 @@
     {
      "id": "windowTeal",
      "words": [
+      "arched window",
       "window",
-      "faces",
-      "children",
-      "kids"
+      "high window"
      ],
      "box": [
       140,
@@ -6429,9 +6449,9 @@
      ],
      "where": "left, by the nearest door",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "windowL",
-     "at": "Two children press their faces to the window. They wave.",
+     "at": "An arched window, high in the front house's wall.",
      "under": "Under the window, a little stone sill.",
      "behind": "Behind the children, a cosy room you can just see.",
      "in": "Inside, the two children grin and fog the glass with their breath.",
@@ -6439,13 +6459,18 @@
      "states": {
       "evening": "The window glows. The children are not in it now; they are out in the lane."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "An arched window. A warm light glows inside."
+     }
     },
     {
      "id": "doorRed",
      "words": [
-      "red door",
+      "big door",
       "second door",
+      "brown door",
       "door"
      ],
      "box": [
@@ -6456,9 +6481,9 @@
      ],
      "where": "left of middle",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor2",
-     "at": "A red door. Nobody comes.",
+     "at": "A big brown door in an arched stone frame. Nobody comes.",
      "under": "Under the door, a worn step.",
      "behind": "Behind the door, it is very quiet.",
      "in": "It is shut. A tiny line of light shows under it.",
@@ -6496,8 +6521,7 @@
      "id": "windowRed",
      "words": [
       "window",
-      "faces",
-      "children",
+      "second window",
       "curtain"
      ],
      "box": [
@@ -6508,38 +6532,42 @@
      ],
      "where": "left of the red door",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": null,
-     "at": "Two small faces peep out of this window too.",
+     "at": "A small arched window by the big brown door.",
      "under": "Under the window, a wooden chest sits by the wall.",
      "behind": "Behind the faces, a curtain.",
      "in": "The children inside smile at you, then duck down.",
      "invites": null,
      "states": null,
-     "note": "Painted children in a window that has no tap spot. Proposal: give it a spot."
+     "note": "Painted children in a window that has no tap spot. Proposal: give it a spot.",
+     "alt": {
+      "flag": "evening",
+      "at": "A small arched window. A light glows in it."
+     }
     },
     {
      "id": "chest",
      "words": [
+      "barrel",
       "chest",
       "box",
-      "crate",
-      "barrel"
+      "tub"
      ],
      "box": [
-      385,
-      755,
-      440,
-      800
+      384,
+      745,
+      442,
+      804
      ],
      "where": "under the window by the red door",
      "carry": "fixed",
-     "painted_in": "KN2",
-     "spot": null,
-     "at": "A small wooden chest against the wall.",
-     "under": "Under the chest, a little dry earth.",
-     "behind": "Behind it, the stone wall of the house.",
-     "in": "Its lid is shut. It belongs to the family inside.",
+     "painted_in": "L1",
+     "spot": "lnBarrel",
+     "at": "A small wooden barrel against the wall.",
+     "under": "It sits on the cobbles.",
+     "behind": "Only the wall.",
+     "in": "Its lid is on tight.",
      "invites": null,
      "states": null,
      "note": "Painted in KN2. No find. 'carry' is fixed on purpose: it is somebody's."
@@ -6547,7 +6575,7 @@
     {
      "id": "doorGreen",
      "words": [
-      "green door",
+      "red door",
       "third door",
       "door"
      ],
@@ -6559,9 +6587,9 @@
      ],
      "where": "middle left, far back",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor3",
-     "at": "A green door at the far house. It is shut.",
+     "at": "A red door at the far house. It is shut.",
      "under": "Under the door, a step of grey stone.",
      "behind": "Behind the door, someone hums a tune.",
      "in": "It is shut, and the window beside it is dark.",
@@ -6612,12 +6640,12 @@
      ],
      "where": "between two poles, middle left",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "washing",
-     "at": "Washing on a line: blue trousers, a white shirt and a pink top. It is still dripping.",
-     "under": "Under the washing, the grass is wet. Drip, drip, drip.",
-     "behind": "Behind it, the far house with the green door.",
-     "in": "The clothes are soaking wet. They have dripped since morning.",
+     "at": "Washing on a line: blue trousers, a white pair and a pink top. Each pair of trousers has a slit at the back, for a tail.",
+     "under": "The grass under the line is damp.",
+     "behind": "Behind it, the far house with the red door.",
+     "in": "Only cloth. The pockets are empty.",
      "invites": null,
      "states": null,
      "note": "Story 14 and 14a: washing in the lane's one slow patch, still dripping since morning (R1)."
@@ -6638,9 +6666,9 @@
      ],
      "where": "far end of the lane, middle",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "bakery",
-     "at": "The bakery. Round loaves sit in the window. The sign is blank.",
+     "at": "The bakery. Loaves sit on shelves in its big window. The sign over it is blank. Nobody knows when it opens now.",
      "under": "Under the window, a little striped awning keeps off the sun.",
      "behind": "Behind the bakery, the road winds on into the hills.",
      "in": "Through the window: round loaves on shelves. The smell of warm bread drifts out.",
@@ -6648,7 +6676,11 @@
      "states": {
       "evening": "The bakery window glows. The shelves are nearly empty."
      },
-     "note": "Story 14a: the baker of slow bread; the loaf is for the baby's first sunset. Evening shelves 'nearly empty' because the baker carried the loaf to the Hollow Tree: Proposal."
+     "note": "Story 14a: the baker of slow bread; the loaf is for the baby's first sunset. Evening shelves 'nearly empty' because the baker carried the loaf to the Hollow Tree: Proposal.",
+     "alt": {
+      "flag": "evening",
+      "at": "The bakery is open at last. Everyone in the lane came for bread at the same time."
+     }
     },
     {
      "id": "loaves",
@@ -6676,11 +6708,11 @@
      "note": null
     },
     {
-     "id": "awning",
+     "id": "shutters",
      "words": [
-      "awning",
-      "stripes",
-      "shade"
+      "shutters",
+      "window shutters",
+      "small window"
      ],
      "box": [
       1060,
@@ -6690,12 +6722,12 @@
      ],
      "where": "over the bakery window",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "bakery",
-     "at": "A red and white striped awning over the bakery window.",
-     "under": "Under the awning, the window of loaves.",
-     "behind": "Behind it, the bakery wall.",
-     "in": "Just cloth, stretched tight.",
+     "at": "Wooden shutters stand open beside a small window in the bakery.",
+     "under": "A stone sill.",
+     "behind": "Behind the window, the bakery is warm and dim.",
+     "in": "You smell warm bread.",
      "invites": null,
      "states": null,
      "note": null
@@ -6726,30 +6758,6 @@
      "note": null
     },
     {
-     "id": "bakeryDoor",
-     "words": [
-      "bakery door",
-      "shop door"
-     ],
-     "box": [
-      1185,
-      560,
-      1235,
-      645
-     ],
-     "where": "right side of the bakery",
-     "carry": "fixed",
-     "painted_in": "KN2",
-     "spot": "bakery",
-     "at": "The bakery's brown door, with a little window in it.",
-     "under": "Under the door, a low step.",
-     "behind": "Behind it, the shop, warm and quiet.",
-     "in": "Through its little window you see a loaf on a shelf.",
-     "invites": null,
-     "states": null,
-     "note": "No tap spot of its own; part of 'bakery'."
-    },
-    {
      "id": "clockBakery",
      "words": [
       "clock",
@@ -6766,7 +6774,7 @@
      "carry": "fixed",
      "painted_in": null,
      "spot": "doorClock4",
-     "at": "A round clock over the bakery door, quite still.",
+     "at": "A round clock on the bakery wall, quite still.",
      "under": "Under the clock, the bakery door.",
      "behind": "Behind it, a short iron arm.",
      "in": "The glass is dusty with flour.",
@@ -6830,7 +6838,8 @@
     {
      "id": "doorBlue",
      "words": [
-      "blue door",
+      "big brown door",
+      "last door",
       "sixth door",
       "door"
      ],
@@ -6842,9 +6851,9 @@
      ],
      "where": "right, the near house",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor6",
-     "at": "A blue door. A child looks out of the window next to it.",
+     "at": "A big brown door with a round top. It is shut.",
      "under": "Under the door, a stone step.",
      "behind": "Behind the door, quick little footsteps.",
      "in": "It stays closed. The child at the window smiles at you.",
@@ -6882,8 +6891,8 @@
      "id": "windowBlue",
      "words": [
       "window",
-      "child",
-      "face"
+      "arched window",
+      "side window"
      ],
      "box": [
       1600,
@@ -6893,22 +6902,26 @@
      ],
      "where": "right of the blue door",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "laneDoor6",
-     "at": "An arched window. One small face looks out.",
+     "at": "An arched window beside the big brown door. It is dark inside.",
      "under": "Under the window, a stone sill.",
      "behind": "Behind the child, a dim room.",
      "in": "The child waves one hand, very fast.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "An arched window beside the big brown door. A light is on inside."
+     }
     },
     {
      "id": "roundWindow",
      "words": [
       "round window",
-      "window",
-      "faces"
+      "big window",
+      "window"
      ],
      "box": [
       1720,
@@ -6918,9 +6931,9 @@
      ],
      "where": "right, the near house",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "windowR",
-     "at": "Faces at a big round window. They watch you go by.",
+     "at": "A big round window with a curtain inside.",
      "under": "Under the window, a wide sill.",
      "behind": "Behind the faces, a warm, dim room.",
      "in": "Two children press close to the glass to see you.",
@@ -6928,7 +6941,11 @@
      "states": {
       "evening": "The round window glows warm. The faces are gone; they are outside now."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "The big round window glows with warm light."
+     }
     },
     {
      "id": "houses",
@@ -6948,9 +6965,9 @@
      ],
      "where": "both sides of the lane",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": null,
-     "at": "Little stone houses with red tile roofs and round windows. Each one has a clock over its door.",
+     "at": "Little stone houses with red tile roofs. Each one has a big door and a small door, and a clock over the big one.",
      "under": "Under the houses, stone steps and cobble paths.",
      "behind": "Behind the houses, gardens and trees.",
      "in": "Every door is shut. Faces peep from some windows.",
@@ -7001,9 +7018,9 @@
      ],
      "where": "the middle",
      "carry": "fixed",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": null,
-     "at": "A wide sandy lane winds between the houses. It is empty.",
+     "at": "A wide sandy lane winds between the houses. Nobody is out.",
      "under": "Under the lane, hard earth and a few flat stones.",
      "behind": "Behind you, the lane runs on.",
      "in": "Just sand and stones, and no footprints but yours.",
@@ -7011,7 +7028,11 @@
      "states": {
       "evening": "The lane is full of children, running and laughing."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "A wide sandy lane winds between the houses. Children are out, playing."
+     }
     },
     {
      "id": "laneFar",
@@ -7238,7 +7259,7 @@
      ],
      "where": "top",
      "carry": "far",
-     "painted_in": "KN2",
+     "painted_in": "L1",
      "spot": "skyC",
      "at": "The sky is in stripes of peach, lilac and blue. The sun hangs still above the lane.",
      "under": "Under the sky, the red roofs of the lane.",
@@ -7248,7 +7269,11 @@
      "states": {
       "evening": "The sky is purple and pink now. The sun has gone down."
      },
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "at": "The sky is turning violet. Evening has come at last."
+     }
     },
     {
      "id": "pathEast",
@@ -7279,11 +7304,12 @@
     {
      "id": "childWave",
      "words": [
-      "child",
-      "kid",
-      "boy",
+      "toddler",
+      "little one",
+      "small child",
       "waving child",
-      "children"
+      "child",
+      "kid"
      ],
      "box": [
       701,
@@ -7293,12 +7319,12 @@
      ],
      "where": "middle left, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P6",
      "spot": "childWave",
-     "at": "A child in a blue coat, with one big eye, waves at you and grins.",
-     "under": "Under their feet, the sandy lane.",
-     "behind": "Behind them, the washing line.",
-     "in": "You can't look inside a person! Their coat has clock shapes for buttons.",
+     "at": "A very small, round toddler with grey-green skin and a stubby tail waves one hand, slowly.",
+     "under": "Two small feet, and the stubby tail's round weight on the ground.",
+     "behind": "Behind them, the open doors of the houses.",
+     "in": "No peeking inside people! The smock has one deep pocket.",
      "invites": null,
      "states": null,
      "note": "Prop kq4_child_wave, only: evening. The prop words say 'A boy'.",
@@ -7307,11 +7333,12 @@
     {
      "id": "childGreen",
      "words": [
-      "child",
-      "kid",
-      "green child",
+      "girl with the rope",
+      "skipping rope",
+      "rope",
       "girl",
-      "children"
+      "child",
+      "kid"
      ],
      "box": [
       1027,
@@ -7321,12 +7348,12 @@
      ],
      "where": "middle, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P7",
      "spot": "childGreen",
-     "at": "A green child with pointed ears holds both arms out wide and laughs.",
-     "under": "Under them, the lane.",
-     "behind": "Behind them, the bakery.",
-     "in": "No peeking inside a person! Their green coat has a little clock on it.",
+     "at": "A girl with a skipping rope smiles shyly. Her tail curls round one ankle.",
+     "under": "The rope trails on the sand.",
+     "behind": "Behind her, the lane and the far houses.",
+     "in": "No peeking inside people! Her tunic has a small pocket.",
      "invites": null,
      "states": null,
      "note": "Conflict: the prop words say 'A girl runs past, laughing.' The KQ4 sheet draws this child standing, arms out.",
@@ -7335,12 +7362,12 @@
     {
      "id": "childPoints",
      "words": [
-      "child",
-      "kid",
-      "girl",
+      "girl pointing",
+      "pointing girl",
       "pointing child",
-      "shadow",
-      "children"
+      "girl",
+      "child",
+      "kid"
      ],
      "box": [
       1330,
@@ -7350,12 +7377,12 @@
      ],
      "where": "right of middle, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P6",
      "spot": "childPoints",
-     "at": "A child with braids and three eyes points at a long shadow on the ground.",
-     "under": "Under the pointing finger, the shadow stretches far across the sand.",
-     "behind": "Behind the child, the yellow door.",
-     "in": "That's a child, not a cupboard! The orange coat has clock buttons.",
+     "at": "A girl points at the ground by her feet, puzzled, as if her shadow is doing something strange.",
+     "under": "Only the sandy lane under her feet.",
+     "behind": "Behind her, the houses with their two doors.",
+     "in": "No peeking inside people! Her tunic has a pocket with nothing in it.",
      "invites": null,
      "states": null,
      "note": "Prop kq4_child_points. The shadow is drawn by the game (status 4B, KQ4: the pointing girl's shadow). Prop words say 'A girl'.",
@@ -7364,11 +7391,11 @@
     {
      "id": "childPink",
      "words": [
+      "boy",
+      "ball",
+      "boy with the ball",
       "child",
-      "kid",
-      "small child",
-      "spinning child",
-      "children"
+      "kid"
      ],
      "box": [
       1581,
@@ -7378,16 +7405,344 @@
      ],
      "where": "right, in the lane",
      "carry": "big",
-     "painted_in": "KQ4",
+     "painted_in": "P7",
      "spot": "childPink",
-     "at": "A small child in a purple coat spins round and round, arms out.",
-     "under": "Under them, the sandy lane, scuffed by their feet.",
-     "behind": "Behind them, the blue door.",
-     "in": "You can't look inside a spinning child! Their coat flaps as they go round.",
+     "at": "A quick boy hops on one foot, holding a small ball. His tail flicks up.",
+     "under": "One foot on the sand, one in the air.",
+     "behind": "Behind him, the cat on its step.",
+     "in": "No peeking inside people! The ball is small and soft.",
      "invites": null,
      "states": null,
      "note": "Conflict: the prop id is 'childPink' and the prop words say 'A small girl'; the KQ4 sheet draws a bald child in a purple coat.",
      "only": "evening"
+    },
+    {
+     "id": "smallDoor",
+     "words": [
+      "small door",
+      "little door",
+      "narrow door",
+      "small doors",
+      "quick door"
+     ],
+     "box": [
+      148,
+      745,
+      212,
+      930
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor",
+     "at": "A small, narrow door beside the big one, with its own steep little steps. It is just the right size for a quick one.",
+     "under": "Three tiny steep steps lead up to it.",
+     "behind": "Behind it, the same house. Big folk and small folk live in it together.",
+     "in": "It is shut. A little brass knob sits low down.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor2",
+     "words": [
+      "small door 2"
+     ],
+     "box": [
+      488,
+      664,
+      522,
+      780
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor2",
+     "at": "Another small door beside the big one, with steep little steps of its own.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor3",
+     "words": [
+      "small door 3"
+     ],
+     "box": [
+      810,
+      600,
+      835,
+      670
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor3",
+     "at": "A small door beside the red one.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor5",
+     "words": [
+      "small door 5"
+     ],
+     "box": [
+      1310,
+      592,
+      1337,
+      672
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor5",
+     "at": "A small door beside the yellow one.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "smallDoor6",
+     "words": [
+      "small door 6"
+     ],
+     "box": [
+      1476,
+      630,
+      1512,
+      750
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnSmallDoor6",
+     "at": "A small door beside the big brown one, with three steep steps.",
+     "under": "Its own small steps lead up to it.",
+     "behind": "The same house as the big door beside it.",
+     "in": "It is shut tight.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "sundial",
+     "words": [
+      "sundial",
+      "dial",
+      "shadow",
+      "sun clock"
+     ],
+     "box": [
+      722,
+      700,
+      842,
+      772
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "lnSundial",
+     "at": "A round stone sundial on the grass. Its shadow lies still. It has not moved all afternoon.",
+     "under": "It stands on a flat stone, deep in the grass.",
+     "behind": "Behind it, the washing line.",
+     "in": "The plate is solid stone, with little marks for the hours.",
+     "invites": null,
+     "states": null,
+     "note": "[129] The game draws the plate and the shadow (stuck at 5:04 until the great clock runs; then it moves slowly). B's frozen shadow (Marc, 9 December). Never say the time it shows.",
+     "alt": {
+      "flag": "evening",
+      "at": "The sundial's shadow is moving again, very slowly."
+     }
+    },
+    {
+     "id": "splitBench",
+     "words": [
+      "bench",
+      "benches",
+      "split bench",
+      "seat",
+      "wooden bench"
+     ],
+     "box": [
+      600,
+      698,
+      684,
+      772
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnBench",
+     "at": "A wooden bench in two halves, with a gap in the middle. The gap is for a tail.",
+     "under": "Under the gap, a smooth hollow in the grass, where tails have rested.",
+     "behind": "Behind it, the house wall.",
+     "in": "Just wood, warm from the sun.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "splitBench2",
+     "words": [
+      "small bench",
+      "far bench"
+     ],
+     "box": [
+      880,
+      624,
+      936,
+      672
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnBench2",
+     "at": "A little split bench by the red door, with a gap for a tail.",
+     "under": "A worn patch of grass.",
+     "behind": "Behind it, the wall of the far house.",
+     "in": "Just wood, a little grey.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "splitBench3",
+     "words": [
+      "bench by the door",
+      "right bench",
+      "last bench"
+     ],
+     "box": [
+      1556,
+      740,
+      1656,
+      840
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnBench3",
+     "at": "A split bench by the big brown door.",
+     "under": "Its legs stand in the grass.",
+     "behind": "Behind it, a round hollow is worn into the grass, just the size of a tail's weight.",
+     "in": "Just wood, a little worn where people sit.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "hollows",
+     "words": [
+      "hollow",
+      "hollows",
+      "dent",
+      "dip",
+      "tail hollow"
+     ],
+     "box": [
+      1520,
+      816,
+      1564,
+      842
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "",
+     "at": "Round hollows worn into the grass behind the benches. Tails rest there while their owners sit.",
+     "under": "Packed earth.",
+     "behind": "Only grass.",
+     "in": "Nothing in them now.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "stoneBench",
+     "words": [
+      "stone bench",
+      "long bench",
+      "long stone bench"
+     ],
+     "box": [
+      574,
+      826,
+      718,
+      928
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnStoneBench",
+     "at": "A long stone bench. Its seat has two smooth hollows, worn by slow folk who sat there a long time.",
+     "under": "Two thick stone legs hold it up.",
+     "behind": "Behind it, the grass and a muddy little ditch.",
+     "in": "The hollows in the seat are cool and smooth.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "stoneCup",
+     "words": [
+      "cup",
+      "stone cup",
+      "cups",
+      "stone cups",
+      "tail cup"
+     ],
+     "box": [
+      352,
+      838,
+      414,
+      912
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnCup",
+     "at": "A stone cup by the door, as high as your knee. A slow one rests the weight of their tail in it.",
+     "under": "It stands on the grass.",
+     "behind": "Only the house wall.",
+     "in": "It is empty, and very smooth inside.",
+     "invites": null,
+     "states": null,
+     "note": null
+    },
+    {
+     "id": "stoneCup2",
+     "words": [
+      "cup by the yellow door",
+      "other cup"
+     ],
+     "box": [
+      1366,
+      668,
+      1408,
+      714
+     ],
+     "where": "in Tick Lane",
+     "carry": "fixed",
+     "painted_in": "L1",
+     "spot": "lnCup2",
+     "at": "Another stone cup, by the yellow door.",
+     "under": "It stands on the cobbles.",
+     "behind": "Behind it, the yellow house.",
+     "in": "Empty and smooth.",
+     "invites": null,
+     "states": null,
+     "note": null
     }
    ]
   },
@@ -7778,17 +8133,17 @@
      ],
      "where": "right, by the stair door",
      "carry": "big",
-     "painted_in": "KQ1",
+     "painted_in": "P1",
      "spot": "keeper",
-     "at": "The Tower Keeper. Old, with kind eyes and a white beard. A ring of tower keys hangs at the belt.",
-     "under": "Under the Keeper's boots, a worn spot in the floor.",
-     "behind": "Behind the Keeper, the heavy stair door.",
-     "in": "You can't look inside a person! A small bag hangs at the belt, too.",
+     "at": "The Tower Keeper. Old and slow, very tall and broad, with kind, sleepy eyes. A bottle-green coat with brass buttons, a little brass cap, and moss and tiny flowers on the shoulders. A ring of tower keys hangs at the side.",
+     "under": "Big bare feet on the worn floor, and the round weight at the end of a long tail.",
+     "behind": "Behind the Keeper, a little empty nest sits in the moss on one shoulder.",
+     "in": "You can't look inside a person! The coat has deep, mossy pockets.",
      "invites": null,
      "states": {
       "later": "The Tower Keeper holds a rope that runs up into the gears above."
      },
-     "note": "Prop kq1_keeper_front at 1330, 640. CSC uses no he or she; neither does this line. The 'later' look (CSC keeper): after the clocks and before the quakes, one hand holds a rope to the great clock."
+     "note": "Prop kq1_keeper_front at 1330, 640. CSC uses no he or she; neither does this line. The 'later' look (CSC keeper): after the clocks and before the quakes, one hand holds a rope to the great clock. [129] rewritten for Marc's Chronosians (DRAFT). [129.1] Marc's redrawn sheet (P1b, P2b): the new clothes (DRAFT)."
     },
     {
      "id": "keys",
@@ -7807,13 +8162,13 @@
      "carry": "fixed",
      "painted_in": "KQ1",
      "spot": null,
-     "at": "A ring of old iron keys at the Keeper's belt. They clink softly.",
-     "under": "Under the keys, the Keeper's long coat.",
-     "behind": "Behind them, the belt.",
-     "in": "Each key is different. They are the tower's keys, and they stay on the belt.",
+     "at": "A ring of old iron keys hangs at the Keeper's side. They clink softly.",
+     "under": "Under the keys, the Keeper's green coat.",
+     "behind": "Behind them, the coat's brass buttons.",
+     "in": "Each key is different. They are the tower's keys, and they stay with the Keeper.",
      "invites": null,
      "states": null,
-     "note": "Story 2c: the Keeper has no key for the cougar. Not for the bag."
+     "note": "Story 2c: the Keeper has no key for the cougar. Not for the bag. [129.1] Marc's redrawn sheet (P1b, P2b): the new clothes (DRAFT)."
     },
     {
      "id": "rope",
@@ -8205,15 +8560,15 @@
      ],
      "where": "left of the table, at the back",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P2",
      "spot": "sara",
-     "at": "Sara, the Senior Historian. She has three eyes and grey braids. She carries a very old map.",
-     "under": "Under Sara's feet, the bright stone floor.",
+     "at": "Sara, the Senior Historian. Old, slow and tall, in a deep-red robe and a cream shawl, with small round spectacles and moss on her shoulders. She carries a very old map.",
+     "under": "Under Sara, big bare feet and the heavy weight of her tail on the bright floor.",
      "behind": "Behind Sara, a white pillar.",
-     "in": "You can't look inside a person! A leather bag hangs at her side.",
+     "in": "You can't look inside a person! The map is rolled up tight in both hands.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_sara. Conflict: CWHO in the game says Sara has 2 eyes; KQ2 draws three (a third on the forehead)."
+     "note": "Prop kq2_sara. Conflict: CWHO in the game says Sara has 2 eyes; KQ2 draws three (a third on the forehead). [129] rewritten for Marc's Chronosians (DRAFT). [129.1] Marc's redrawn sheet (P1b, P2b): the new clothes (DRAFT)."
     },
     {
      "id": "oldMap",
@@ -8235,11 +8590,11 @@
      "spot": null,
      "at": "A very old map, rolled at both ends. Its paper is brown at the edges.",
      "under": "Under the map, Sara's careful hands.",
-     "behind": "Behind it, Sara's red coat.",
+     "behind": "Behind it, Sara's red robe.",
      "in": "It is rolled up. Sara holds it close.",
      "invites": null,
      "states": null,
-     "note": "Story 2d (Proposal): it goes to the bag when the cadet agrees to help. Not built in the game yet; no invite here."
+     "note": "Story 2d (Proposal): it goes to the bag when the cadet agrees to help. Not built in the game yet; no invite here. [129.1] Marc's redrawn sheet (P1b, P2b): the new clothes (DRAFT)."
     },
     {
      "id": "tim",
@@ -8257,15 +8612,15 @@
      ],
      "where": "front left of the table",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P2",
      "spot": "tim",
-     "at": "Tim, the Head of Astro-Tech Development. One big eye, and star charts in every pocket.",
-     "under": "Under Tim's boots, the cool floor.",
+     "at": "Tim, the Head of Astro-Tech Development. Small and quick, in blue overalls, with brass goggles pushed up on his head and star charts in every pocket.",
+     "under": "Under Tim, quick bare feet, and a short tail that flicks up.",
      "behind": "Behind Tim, the round table.",
      "in": "No looking inside Tim! Rolled-up charts stick out of every pocket.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_tim. One eye: matches CWHO."
+     "note": "Prop kq2_tim. One eye: matches CWHO. [129] rewritten for Marc's Chronosians (DRAFT). [129.1] Marc's redrawn sheet (P1b, P2b): the new clothes (DRAFT)."
     },
     {
      "id": "starCharts",
@@ -8286,12 +8641,12 @@
      "painted_in": "KQ2",
      "spot": null,
      "at": "Rolled-up star charts poke out of Tim's pockets.",
-     "under": "Under them, the pockets of a blue coat.",
-     "behind": "Behind them, Tim's coat.",
+     "under": "Under them, the pockets of Tim's overalls.",
+     "behind": "Behind them, Tim's blue overalls.",
      "in": "They are rolled tight. You see only dots and lines on the edges.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": "[129] rewritten for Marc's Chronosians (DRAFT). [129.1] Marc's redrawn sheet (P1b, P2b): the new clothes (DRAFT)."
     },
     {
      "id": "alex",
@@ -8310,15 +8665,15 @@
      ],
      "where": "front right of the table",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P3",
      "spot": "alex",
-     "at": "Alex, the Chief of Prehistoric and Robotic Studies. A small robot dog sits at his feet. It is watching you.",
-     "under": "Under Alex's boots, the stone floor.",
-     "behind": "Behind Alex, a big pack with straps.",
-     "in": "No looking inside Alex! His pack is full and buckled shut.",
+     "at": "Alex, the Chief of Prehistoric and Robotic Studies. Sturdy and cheerful, with small tools in the loops of a field vest. A small brass robot dog sits at his feet. It is watching you.",
+     "under": "Under Alex, wide bare feet on the stone floor.",
+     "behind": "Behind Alex, a long tail with a round weight at the end.",
+     "in": "No looking inside Alex! The vest's pockets are full of little tools.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_alex. Conflict: CWHO says Alex has 3 eyes; KQ2 draws two."
+     "note": "Prop kq2_alex. Conflict: CWHO says Alex has 3 eyes; KQ2 draws two. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "robotDog",
@@ -8338,13 +8693,13 @@
      "carry": "big",
      "painted_in": "KQ2",
      "spot": null,
-     "at": "A small robot dog made of brass. Its glass eyes follow you.",
+     "at": "A small robot dog made of brass. Its round eyes follow you.",
      "under": "Under the robot dog, four little metal paws.",
-     "behind": "Behind it, Alex's boots.",
+     "behind": "Behind it, Alex's long tail.",
      "in": "You can't open it. Something inside whirs quietly.",
      "invites": null,
      "states": null,
-     "note": "Part of kq2_alex. CWHO: Alex worries the robot is getting too smart."
+     "note": "Part of kq2_alex. CWHO: Alex worries the robot is getting too smart. [129] rewritten for Marc's Chronosians (DRAFT)."
     },
     {
      "id": "zara",
@@ -8362,15 +8717,15 @@
      ],
      "where": "right of the table, at the back",
      "carry": "big",
-     "painted_in": "KQ2",
+     "painted_in": "P3",
      "spot": "zara",
-     "at": "Zara, the Quantum Physics Director. She looks at things that are not there yet.",
-     "under": "Under Zara's feet, the hem of a long purple robe.",
+     "at": "Zara, the Quantum Physics Director. Tall and thin, in a long white coat and a lilac scarf. She looks at things that are not there yet.",
+     "under": "Under Zara, the hem of the long white coat, and a tail curled on the floor.",
      "behind": "Behind Zara, the long board on the wall.",
-     "in": "No looking inside Zara! Little clocks are sewn on her robe.",
+     "in": "No looking inside Zara! The coat has deep pockets, and her hands are in them.",
      "invites": null,
      "states": null,
-     "note": "Prop kq2_zara. Conflict: CWHO says Zara has 2 eyes; KQ2 draws three."
+     "note": "Prop kq2_zara. Conflict: CWHO says Zara has 2 eyes; KQ2 draws three. [129] rewritten for Marc's Chronosians (DRAFT)."
     }
    ]
   },

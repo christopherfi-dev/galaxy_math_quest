@@ -117,7 +117,7 @@ Ways out: left → TC02, right → TC06.
 | gap3 | gap, leak, broken, missing piece | gap | TC03 | A long piece of the channel is missing. The water spills out here and is lost. | Wet floor. | The channel goes on beyond it, dry. | Wet stone. The water soaks away. |
 | puddle | puddle, wet stone | fixed | TC03 | A puddle spreads from the leak. | Wet stone. | It spreads towards the wall. | Shallow water. |
 | spout | spout, clay spout | fixed | TC03 | A small clay spout runs from the pool to a wash basin. Water trickles along it. | Clay, cracked. | The basin. | A trickle of clear water. |
-| basin | basin, wash basin | fixed | TC03 | A shallow wash basin. Water trickles in from the spout. | Stone, set in the floor. | The pool. | A little clear, cold water. |
+| basin | basin, wash basin | fixed | TC03 | A shallow wash basin. A thin trickle runs into it from the little clay spout. <br>*Note:* 127, the builder: Marc's TC03 shows water in the basin | Stone, set in the floor. | The pool. | A little cold water, and a ring of gold glowsap dust round the edge. |
 
 ## TC04 Sledge bay
 
@@ -284,7 +284,7 @@ Ways out: bottom → TS02.
 | sunpines | sunpine, sunpines, tree, trees, pine | fixed | TS01 | Tall, twisted sunpines lean away from the wind. Their bark is dark red-brown. | Roots grip the cracks, twisted like the trunks. | The ridge drops away. The wind pushes at your back. | The bark is too hard to see into. Old cuts spiral round it. |
 | cuts | cuts, spiral, scars, bark | fixed | TS01 | Old cuts spiral round the trunks. Someone made these long ago, carefully, one beside the next. | The cuts run right down to the roots. | Round the far side of the trunk, the spiral goes on. | The cuts are shallow. A little gold shines at the bottom of one. |
 | needles | needles, branches | fixed | TS01 | Dark, stiff needles. They rattle in the wind. | A soft brown carpet of old needles, frosted. | More needles, and the grey sky. | Each needle is stiff and dark, with a pale tip. |
-| landing | landing, patch, ship, my ship, spaceship | fixed | TS01 | A wide flat patch of bare rock. Your ship stands here, ticking as it cools. | Bare rock, scorched a little where you landed. | Beyond your ship, the ridge falls away to the valley. | Your ship's door stands open. |
+| landing | landing, patch, ship, my ship, spaceship | fixed | TS01 | A wide flat patch of bare rock, where you set down. Your ship waits up above. When you want to leave, type fly. <br>*Note:* 127, the builder: no ship is drawn (as on Chronosia) | Bare rock, scorched a little where you landed. | Beyond your ship, the ridge falls away to the valley. | Your ship's door stands open. |
 | terraces_far | terraces, steps, gold, sun terraces | far | TS01 | Far off on the left slope, wide steps climb the hill. Every sunlit edge flashes gold. | From up here, you cannot see below them. | The hill rises behind them, darker. | Gold glints in every step, even from here. |
 | domes_far | domes, houses, village, hollow | far | TS01 | Round grey domes huddle in the hollow, already in shadow. A low chord drifts up from them on the wind. <br>*after TS05b:* The chord from the domes has one more note in it now. | The hollow is deep in blue shadow. | The stream runs behind them. | Too far to see inside. You can only hear them. |
 | stream_far | stream, water, river | far | TS01 | A thin stream runs down the valley in a channel of fitted stone. | Its bed is fitted stone, even from here. | Beyond it, the frosty slope. | A thin thread of water, flashing now and then. |

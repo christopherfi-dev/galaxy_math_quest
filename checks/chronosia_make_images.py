@@ -11,9 +11,12 @@ SCREENS = {   # the test page's picture name: Marc's picture
    
     'kb1': 'KB1', 'kb1e': 'KB1-evening', 'kb3': 'KB3', 'kb4': 'KB4', 'kb4e': 'KB4-evening',
     'kc1': 'KC1', 'kc2': 'KC2', 'kc3': 'KC3', 'kn3': 'KN3',
-    'kp1': 'KP1', 'kp2': 'KP2', 'kp3': 'KP3', 'kp4': 'KP4', 'kp6': 'KP6', 'kp7': 'KP7', 'kp8': 'KP8', 'kp8e': 'KP8-evening'}
+    'kp1': 'KP1', 'kp2': 'KP2', 'kp3': 'KP3', 'kp4': 'KP4', 'kp6': 'KP6', 'kp7': 'KP7', 'kp8': 'KP8', 'kp8e': 'KP8-evening',
+    'ln1': '../pictures_chronosians_2026-12-09/L1', 'ln1e': '../pictures_chronosians_2026-12-09/L2'}   # [129] Tick Lane built for both speeds (Marc's L1, L2): in place of KN2
+ONLY = [a for a in __import__('sys').argv[1:]]
 if __name__ == '__main__':
     for name, f in SCREENS.items():
+        if ONLY and name not in ONLY: continue
         im = Image.open(SRC + f + '.webp').convert('RGB')
         for w in (1180, 2360):
             h = round(im.height * w / im.width)

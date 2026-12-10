@@ -1,0 +1,190 @@
+// [127] Tamber, part 1, played as a child (the Tamber builder, 9 December 2026). Run from the repo root:  node checks/tamber_test.js [outdir]
+//   A. "Go to Tamber" lands on Pine Ridge, at three sizes: the painted screen fills the picture box; the other worlds' stages are hidden.
+//   B. The way down: the pit asks first; down the ramp, the slab rolls shut; the pit is closed from then on.
+//   C. The near hall: Hum at the lantern wall (its picture changes); the mat, the top; the sledge and its tag; the rack's pieces.
+//   D. The water feed: a short try, a long try (what each did), the example done together after the second miss, then the fit.
+//   E. The bridge: no water at first; minute 12 (what the arms did), 48 (both home, no miss), 14 (second miss), the model done together,
+//      a fresh pair (6 and 9), 18 opens the gate; Lock the bridge; the gate is a way through.
+//   F. The far ledge: the great lantern; the fallen tile turned over; the shutter: the high treads too slow (a miss), the flat slabs through.
+//   G. The lift: the balance tells you what you weigh; a wrong load (a miss), the reset rope; a right load down; the plug; a wrong ride up
+//      (second miss: the share balance done together); stones worth 4 left on the shelf; up; the plug in the socket; the frosted door.
+//   H. The escape: the bar, the side door to the listening nook, the hatch; out at the knoll; the knoll is a way back in.
+//   I. Close and reopen: the same screen, the same story. Typed words: look under, go west, fly (not underground).
+//   J. Under the box "Your game is open on another iPad", a tap does nothing.
+const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2];
+if (OUT) fs.mkdirSync(OUT, { recursive: true });
+const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push(l); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 400) : '')); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  const open = async (w, h, ctx0) => { const ctx = ctx0 || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.goto(FILE); await sleep(700); return { ctx, p, errs }; };
+  const T = p => ({
+    read: () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }),
+    last: () => p.evaluate(() => lines.slice(-1)[0].text || ''),
+    all: () => p.evaluate(() => lines.map(l => l.text || '').join(' / ')),
+    st: () => p.evaluate(() => ({ room: TM().room, widget: widget && widget.kind, job: TAM.job && TAM.job.kind })),
+    idle: async () => { for (let i = 0; i < 120; i++) { await sleep(100); if (await p.evaluate(() => TAM.api && !TAM.api.walking && !TAM.api.busy && !(TAM.job && TAM.job.busy))) break; } await sleep(200); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(200); },
+    place: (r, x, y) => p.evaluate(([r, x, y]) => { closeToy(); tmJobClose(); const R = TAM.api.ROOMS[r]; TAM.api.place(r, x == null ? R.start.x : x, y == null ? R.start.y : y); save(); }, [r, x, y]),
+    spot: async (id) => { const at = await p.evaluate(id => { const sp = TAM.api.ROOMS[TM().room].spots, s = sp.find(q => q.id === id); if (!s) return null; const b = s.box, i = sp.indexOf(s);      /* a point of its box that no spot before it covers (what a child's finger finds) */
+        for (let k = 0; k < 400; k++) { const x = b[0] + (b[2] - b[0]) * (.5 + ((k * 37) % 19 - 9) / 20), y = Math.min(990, b[1] + (b[3] - b[1]) * (.5 + ((k * 53) % 17 - 8) / 18)); if (!sp.slice(0, i).some(q => (!q.when || q.when(TM())) && x > q.box[0] && x < q.box[2] && y > q.box[1] && y < q.box[3])) return [x, y]; } return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }, id);
+      if (!at) return false; await p.evaluate(([x, y]) => TAM.api.tapAt(x, y), at); return true; },
+    btns: () => p.evaluate(() => [...document.querySelectorAll('#toy button')].map(e => e.textContent)),
+    press: label => p.evaluate(l => { const e = [...document.querySelectorAll('#toy button')].find(x => x.textContent === l); if (e) e.click(); return !!e; }, label),
+    k: key => p.evaluate(k => { const e = document.querySelector(`#tamjob [data-k="${k}"]`); if (!e) return false; e.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; }, key),
+    shot: async name => { if (OUT) await p.screenshot({ path: path.join(OUT, name + '.png') }); } });
+  const go = async p => { await p.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1800); };
+
+  // ---------------- A: landing, three sizes
+  for (const [name, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]) {
+    const { ctx, p, errs } = await open(w, h); await go(p); const t = T(p); await t.read(); await sleep(600);
+    const v = await p.evaluate(() => { const tv = $('tallyview'), mw = tv.querySelector('.rm-wrap[data-world="tamber"]'), others = [...tv.querySelectorAll('.rm-wrap:not([data-world="tamber"])')], r = mw && mw.getBoundingClientRect(), box = tv.getBoundingClientRect();
+      return { shown: !tv.hidden && tv.dataset.mode === 'tamber', wrap: !!mw && getComputedStyle(mw).display !== 'none', others: others.every(o => getComputedStyle(o).display === 'none'), fill: r ? Math.max(r.width / box.width, r.height / box.height) : 0, room: TM().room, place: $('place').textContent, ver: $('t_ver').textContent }; });
+    want(`A ${name}: Pine Ridge shows, painted, filling the picture box`, v.shown && v.wrap && v.room === 'ts01' && v.fill > 0.97, v);
+    want(`A ${name}: no other world's stage shows`, v.others, v);
+    want(`A ${name}: the place name and the version`, v.place === 'Tamber · Pine Ridge' && parseFloat((String(v.ver).match(/\d+(\.\d+)?/) || ['0'])[0]) >= 127, v);      /* 127 or later (the main thread, 10 December: 127 and 128 merged as 128) */
+    await t.shot('A_land_' + name); want(`A ${name}: no page errors`, !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  const { ctx, p, errs } = await open(1180, 745); await go(p); const t = T(p); await t.read();
+  // ---------------- every way out on the surface, walked (the cave's are walked as the story opens them)
+  { const ways = await p.evaluate(() => { const o = []; ['ts01', 'ts02', 'ts03', 'ts04', 'ts05', 'ts06', 'ts07', 'ts08', 'ts09', 'ts10', 'ts11', 'ts12'].forEach(r => TAM.api.ROOMS[r].spots.filter(s => s.exit).forEach(s => o.push({ room: r, id: s.id, to: s.exit.to, box: s.box }))); return o; });
+    for (const e of ways) { if (e.to.startsWith('tc')) continue; await t.place(e.room); await t.idle(); await t.spot(e.id); await t.idle(); await sleep(300); const s = await t.st(); want(`walk ${e.room}.${e.id} leads to ${e.to}`, s.room === e.to, s); } }
+  // ---------------- B: the way down
+  await t.place('ts10'); await t.idle(); await t.spot('toTC01'); await t.idle();
+  want('B the pit asks first (Go down the ramp, Lean over the edge)', JSON.stringify(await t.btns()) === JSON.stringify(['Go down the ramp', 'Lean over the edge']), await t.btns());
+  want('B still on the surface before the choice', (await t.st()).room === 'ts10');
+  await t.press('Go down the ramp'); await t.idle(); await sleep(800);
+  want('B down the ramp: the Entrance ramp, the slab shut', (await t.st()).room === 'tc01' && await p.evaluate(() => TM().f.slabShut), await t.st());
+  want('B the story says the slab rolls shut, and the tunk', /Thoom/.test(await t.all()) && /tunk/.test(await t.all()));
+  await t.shot('B_slab_shut');
+  want('B fly does not work underground', await p.evaluate(() => { act('fly'); return S.mode === 'tamber' && /under the ground/.test(lines.slice(-1)[0].text); }));
+  // ---------------- C: the near hall
+  await t.spot('toTC02'); await t.idle(); want('C to the Lantern Wall', (await t.st()).room === 'tc02');
+  await t.spot('lanterns'); await t.idle(); want('C the lanterns offer Hum', (await t.btns()).indexOf('Hum') >= 0, await t.btns());
+  await t.press('Hum'); await sleep(400); want('C Hum: the picture changes (TC02b)', await p.evaluate(() => TAM.api.roomEls.tc02.querySelector('.bg').getAttribute('src').indexOf('tm_tc02b') >= 0)); await t.shot('C_hum');
+  await t.spot('toTC04'); await t.idle(); want('C to the Sledge bay', (await t.st()).room === 'tc04');
+  await t.spot('spare_sledge'); await t.idle(); await t.press('Look under the sledge'); await sleep(300); await t.spot('runner_tag'); await t.idle(); await t.press('Take the tag'); await sleep(200);
+  want('C the runner tag found under the sledge, and carried', await p.evaluate(() => tmHas('runner_tag')));
+  await t.spot('rack'); await t.idle(); await t.press('Take the pieces'); await sleep(200); want('C the three channel pieces carried', await p.evaluate(() => tmHas('pieces')));
+  await t.spot('toTC02'); await t.idle(); await t.spot('toTC03'); await t.idle(); want('C to the Shelves and pool', (await t.st()).room === 'tc03');
+  await t.spot('mats'); await t.idle(); await t.press('Lift the mat'); await sleep(300); await t.spot('humming_top'); await t.idle(); await t.press('Take the top'); await sleep(200);
+  want('C the humming top under the mat, carried', await p.evaluate(() => tmHas('humming_top')));
+  // ---------------- D: the water feed
+  await t.spot('gap3'); await t.idle(); want('D the channel fills the picture', await p.evaluate(() => !$('tamjob').hidden && TAM.job.kind === 'water'));
+  await t.k('tray1'); await t.k('tray3'); await t.press('Let the water run'); await sleep(300);
+  want('D a short try: the water spills into the gap that is left (a miss)', /spills over the end/.test(await t.last()) && await p.evaluate(() => TM().w.miss === 1), await t.last()); await t.shot('D_short');
+  want('D after one miss, Show me is offered', (await t.btns()).indexOf('Show me') >= 0, await t.btns());
+  await t.k('tray2'); await t.press('Let the water run'); await sleep(300);
+  want('D a long try: the last piece will not drop in', /will not drop in/.test(await t.last()), await t.last()); await sleep(1900);
+  want('D after the second miss: the example done together (the spout)', await p.evaluate(() => TAM.job.kind === 'waterHelp'));
+  await t.press('Count'); await sleep(2600); want('D the game counts three quarters', /three quarters of a metre/.test(await t.last()), await t.last());
+  await t.k('sp2'); want('D the child cannot skip the step done together', /quarter piece/.test(await t.last()), await t.last());
+  await t.k('sp1'); await t.k('sp2'); want('D the child finishes it: a half is two quarters', /A half is the same as two quarters/.test(await t.last()), await t.last()); await t.shot('D_example');
+  await t.press('Back to the channel'); await sleep(300); want('D back to the job, the pieces lifted out', await p.evaluate(() => TAM.job.kind === 'water' && TM().w.laid.length === 0 && TM().w.miss === 0));
+  await t.k('tray2'); await t.k('tray3'); await t.press('Let the water run'); await sleep(300);
+  want('D ½ and ¾ fit: the water runs on', await p.evaluate(() => TM().w.done) && /drop into place/.test(await t.last()), await t.last()); await t.shot('D_fit');
+  await t.press('Back'); await sleep(300); want('D the short piece is left in the Bag', await p.evaluate(() => tmHas('piece_q') && !tmHas('pieces')));
+  // ---------------- E: the bridge
+  await t.spot('toTC06'); await t.idle(); want('E to the Bridge landing', (await t.st()).room === 'tc06');
+  await t.spot('gate'); await t.idle(); want('E the gate is shut', (await t.st()).room === 'tc06');
+  await t.spot('lever'); await t.idle(); want('E the bridge fills the picture', await p.evaluate(() => TAM.job && TAM.job.kind === 'bridge'));
+  const peg = async m => { await p.evaluate(m => { $('tmbp').value = m; $('tmbp').onchange(); $('tmbgo').click(); }, m); await t.idle(); await sleep(200); };
+  await peg(12); want('E minute 12: the near arm home, the far arm halfway (a miss)', /near arm is home\. The far arm has gone halfway round/.test(await t.last()) && await p.evaluate(() => TM().b.miss === 1), await t.last()); await t.shot('E_12');
+  await t.press('Lift the peg'); await peg(48); want('E minute 48: both home, the gate stays shut, no miss', /smaller minute/.test(await t.last()) && await p.evaluate(() => TM().b.miss === 1), await t.last());
+  await t.press('Lift the peg'); await peg(14); want('E minute 14: the near arm 2 past, the far arm 2 short', /near arm is 2 notches past its mark\. The far arm is 2 notches short/.test(await t.last()), await t.last()); await sleep(2500);
+  want('E after the second miss: the model bridge (4 and 6)', await p.evaluate(() => TAM.job.kind === 'bridgeHelp') && /4 and 6/.test(await t.all()));
+  await t.press('Next'); await sleep(200); await t.press('8'); await t.press('12'); await sleep(200); await t.press('24'); want('E 24 is not the first meeting on the model', /meet before that/.test(await t.last()), await t.last());
+  await t.press('12'); want('E the child finds 12', /12 is in both lists/.test(await t.last()), await t.last()); await t.shot('E_model');
+  await t.press('Back to the bridge'); await sleep(300); want('E a fresh pair on the real bridge: 6 and 9', await p.evaluate(() => TM().b.pair === 1) && /6 notches, and the far arm 9/.test(await t.last()), await t.last());
+  await peg(18); want('E minute 18: the gate rises', /gate rises/.test(await t.last()), await t.last()); await t.shot('E_18');
+  await t.press('Lock the bridge'); await sleep(300); want('E the bridge is locked', await p.evaluate(() => TM().b.locked && !TAM.job));
+  await t.spot('gate'); await t.idle(); await sleep(300); want('E over the bridge to the Keeper\'s ledge', (await t.st()).room === 'tc07', await t.st());
+  // ---------------- F: the far ledge
+  await t.spot('great_lantern'); await t.idle(); await t.press('Hum'); await sleep(400); want('F the great lantern lit (TC07b)', await p.evaluate(() => TAM.api.roomEls.tc07.querySelector('.bg').getAttribute('src').indexOf('tm_tc07b') >= 0));
+  await t.spot('face_down_tile'); await t.idle(); await t.press('Turn the tile over'); await sleep(300); want('F the tile turned over: the curl, a small three-fingered hand, a jar', /three-fingered handprint/.test(await t.last()) && await p.evaluate(() => !$('tamjob').hidden));
+  await t.shot('F_tile'); await t.press('Back'); await sleep(200);
+  await t.spot('toTC08'); await t.idle(); want('F the watch steps', (await t.st()).room === 'tc08'); await t.spot('map_frame'); await t.idle(); want('F the map frame waits (part 2), in story words', /another day/.test(await t.last()));
+  await t.spot('toTC07'); await t.idle(); await t.spot('toTC09'); await t.idle(); want('F the shutter fills the picture', await p.evaluate(() => TAM.job && TAM.job.kind === 'shutter'));
+  await t.press('Watch the shutter'); await t.idle(); want('F watching costs nothing', /Beat 5/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 0));
+  /* [130] the beats first: a way, then its count, then the run */
+  const beats = async n => { await p.evaluate(n => { $('tmsb').value = n; $('tmsgo').click(); }, n); await t.idle(); await sleep(200); };
+  const noTotal = async () => p.evaluate(() => !/\b(6|4) beats\b/.test($('tamjob').textContent + $('toy').textContent));
+  await t.press('Go by the high treads'); await sleep(200);
+  want('F130 the high treads picked: the box asks the beats; nothing runs yet', await p.evaluate(() => !!$('tmsb') && TAM.job.ask === 'high' && !TAM.job.busy) && /how many beats/.test(await t.last()), await t.last());
+  want('F130 nothing on the screen adds up the beats', await noTotal()); await t.shot('F130_ask_high');
+  await beats(8); want('F130 a count too big (8): past the door', /fewer beats than that/.test(await t.last()), await t.last()); await p.evaluate(() => { TM().sh.miss = 0; save(); tmShutterAsk('high'); }); await sleep(200); await beats(4); want('F130 a wrong count (4) on the high treads: no run, short of the door, never the count (a miss)', /more beats than that/.test(await t.last()) && !/\b6\b/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done && TAM.job.ask === 'high'), await t.last()); await t.shot('F130_wrong');
+  want('F130 after one miss, Show me is offered at the ask', await p.evaluate(() => !!$('tmsh')));
+  await t.press('Leave it'); await sleep(200); await t.spot('shutter_lever'); await t.idle();
+  want('F130 left and came back: the same way, the same ask', await p.evaluate(() => TAM.job && TAM.job.ask === 'high' && !!$('tmsb')));
+  { const p3 = await ctx.newPage(); await p3.goto(FILE); await sleep(2000); await p3.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} tmShutterOpen(); }); await sleep(400);
+    want('F130 closed the game mid-ask and opened it again: the same ask, the miss kept', await p3.evaluate(() => TAM.job && TAM.job.ask === 'high' && TM().sh.miss === 1)); await p3.close(); }
+  await beats(6); want('F130 the right count on the slow way runs; too slow, and no miss', /Your count was right: 6 beats/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done), await t.last()); await t.shot('F130_slow');
+  await t.press('Go by the flat slabs'); await sleep(200); await beats(2);
+  want('F130 a wrong count (2) on the flat slabs: short of the door (second miss)', /more beats than that/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 2), await t.last()); await sleep(2700);
+  want('F130 after the second miss: the stepping game done together', await p.evaluate(() => TAM.job && TAM.job.kind === 'shutterHelp'));
+  await t.press('Watch'); await sleep(3000); await t.k('st0'); await t.k('st1'); await t.k('st2'); await t.press('The flat stones'); await sleep(200); await t.press('Back to the shutter'); await sleep(300);
+  want('F130 back to the shutter, misses cleared, choosing again', await p.evaluate(() => TAM.job.kind === 'shutter' && !TAM.job.ask && TM().sh.miss === 0));
+  await p.evaluate(() => act('flat')); await sleep(200); want('F130 typed "flat" picks the flat slabs', await p.evaluate(() => TAM.job.ask === 'flat'));
+  await p.evaluate(() => act('4')); await t.idle(); await sleep(300);
+  want('F130 typed 4: the right count, the run, through at beat 4', /Beat 4: you duck under/.test(await t.last()) && await p.evaluate(() => TM().sh.done), await t.last()); await t.shot('F130_through');
+  await t.press('Into the Cold Store'); await t.idle(); want('F into the Cold Store', (await t.st()).room === 'tc09'); want('F the shutter held open behind (TC07c)', await p.evaluate(() => TAM.api.ROOMS.tc07.alt.dark === 'tm_tc07c'));
+  // ---------------- G: the lift
+  await t.spot('weight_rack'); await t.idle(); await t.press('Take the stones'); await sleep(200); want('G the nine stones carried', await p.evaluate(() => TM().l.bag.length === 9));
+  await t.spot('post'); await t.idle(); want('G the share balance fills the picture', await p.evaluate(() => TAM.job && TAM.job.kind === 'balance'));
+  await t.k('pool0'); await t.k('pool3'); want('G 16 and 4 level the beam: you weigh as much', /hangs level/.test(await t.last()), await t.last()); await t.shot('G_balance');
+  await t.press('Step out'); await sleep(200);
+  await t.spot('toTC10'); await t.idle(); want('G to the Lift Well', (await t.st()).room === 'tc10');
+  await t.spot('dial'); await t.idle(); want('G the lift fills the picture', await p.evaluate(() => TAM.job && TAM.job.kind === 'lift'));
+  const mv = async (from, i, to) => { await t.k(from + i); await t.k('z' + to); };
+  await mv('bag', 0, 'bin'); await mv('bag', 2, 'bin'); await t.press('Let go of the brake'); await sleep(200); want('G a bin of 24: the platform rushes up', await p.evaluate(() => TM().l.up));
+  await t.press('Step aboard and ride down'); await sleep(200); want('G carrying 30 more: too light, the brake holds (a miss)', /too light/.test(await t.last()) && await p.evaluate(() => TM().l.miss === 1), await t.last());
+  await t.press('Pull the reset rope'); await sleep(200); want('G the reset rope: the bin comes back up', await p.evaluate(() => !TM().l.up));
+  await mv('bin', 2, 'bag'); await mv('bag', 1, 'bin'); await mv('bag', 3, 'bin');      /* bin 16 + 16 + 4 */
+  for (const i of [2, 5, 6, 7, 8]) await mv('bag', i, 'floor');      /* carry one 4 */
+  want('G bin 36, carrying 4', await p.evaluate(() => tmSum(TM().l.bin) === 36 && tmSum(TM().l.bag) === 4), await p.evaluate(() => TM().l));
+  await t.press('Let go of the brake'); await sleep(200); await t.press('Step aboard and ride down'); await t.idle(); await sleep(300);
+  want('G the needle straight up: down to the Deep Store', (await t.st()).room === 'tc11', await t.st()); await t.shot('G_deep');
+  await t.spot('holder'); await t.idle(); await t.press('Take the plug'); await sleep(200); want('G the warm plug carried', await p.evaluate(() => tmHas('insert')));
+  await t.spot('landing11'); await t.idle(); await t.press('Ride up'); await sleep(300); want('G up with the plug and the 4 still carried: too light (a miss)', /too light/.test(await t.last()), await t.last()); await sleep(2200);
+  want('G after the second miss: the share balance done together', await p.evaluate(() => TAM.job.kind === 'liftHelp')); await sleep(1200);
+  await t.k('a7'); want('G the step done together comes first', /tap the 2/.test(await t.last()), await t.last());
+  await t.k('a5'); await t.k('a4'); await sleep(1000); await t.k('a7'); want('G the child levels the jar with the 1', /Level!/.test(await t.last()), await t.last());
+  await t.k('a4'); await t.k('a6'); await t.k('a8'); want('G the jar swapped for stones as heavy: still level', /stays level/.test(await t.last()), await t.last()); await t.shot('G_swap');
+  await t.press('Back to the lift'); await sleep(300); await mv('bag', 4, 'shelf'); want('G stones worth 4 left on the shelf', await p.evaluate(() => tmSum(TM().l.shelf) === 4));
+  await t.press('Ride up'); await t.idle(); await sleep(300); want('G up the well with the plug', (await t.st()).room === 'tc10' && await p.evaluate(() => tmHas('insert')), await t.st());
+  await t.spot('toTC09'); await t.idle(); await t.spot('toTC12'); await t.idle(); want('G the frosted door is shut', (await t.st()).room === 'tc09');
+  await t.spot('socket'); await t.idle(); await t.press('Try something from your Bag'); await sleep(200);
+  want('G the bag never names the right thing first; Never mind is there', (await t.btns()).indexOf('Never mind') >= 0, await t.btns());
+  await t.press('Humming top'); await sleep(200); want('G a wrong thing does not fit', /does not fit/.test(await t.last()), await t.last());
+  await t.spot('socket'); await t.idle(); await t.press('Try something from your Bag'); await sleep(200); await t.press('Warm plug'); await sleep(300);
+  want('G the plug in the socket: the frost melts, the door opens (TC09b)', await p.evaluate(() => TM().f.insertIn && TAM.api.roomEls.tc09.querySelector('.bg').getAttribute('src').indexOf('tm_tc09b') >= 0));
+  // ---------------- H: the escape
+  await t.spot('toTC12'); await t.idle(); want('H the service passage', (await t.st()).room === 'tc12');
+  await t.spot('bar'); await t.idle(); await t.press('Lift the bar'); await sleep(300); await t.spot('toTC05'); await t.idle(); want('H the side door opens to the listening nook', (await t.st()).room === 'tc05');
+  await t.spot('toTC12'); await t.idle(); want('H and back', (await t.st()).room === 'tc12');
+  await t.spot('hatch_opening'); await t.idle(); await t.press('Push the hatch'); await sleep(600);
+  want('H out at the knoll, the escape told', (await t.st()).room === 'ts10' && /out of the Night Hall/.test(await t.all()), await t.st()); await t.shot('H_out');
+  want('H the knoll shows open (TS10x)', await p.evaluate(() => TAM.api.roomEls.ts10.querySelector('.bg').getAttribute('src').indexOf('tm_ts10x') >= 0));
+  await t.spot('toTC12'); await t.idle(); await sleep(300); want('H the knoll is a way back in', (await t.st()).room === 'tc12', await t.st());
+  // ---------------- I: close and reopen; typed words
+  const saved = await p.evaluate(() => { save(); return JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }); });
+  const p2 = await ctx.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); await p2.goto(FILE); await sleep(2200);
+  const back = await p2.evaluate(() => JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }));
+  want('I closed and opened again: the same screen and story', back === saved, [saved, back]);
+  want('I it shows Tamber again', await p2.evaluate(() => S.mode === 'tamber' && !$('tallyview').hidden && $('tallyview').dataset.mode === 'tamber'));
+  want('I reopened with no page errors', !errs2.length, errs2.join(' | '));
+  await p.evaluate(() => { closeToy(); const R = TAM.api.ROOMS.tc03; TAM.api.place('tc03', R.start.x, R.start.y); act('look under mat'); });
+  want('I typed look under: the visible-things list answers', /humming top/.test(await t.last()), await t.last());
+  await p.evaluate(() => act('go west')); await t.idle(); await sleep(300); want('I go west: through the left way', (await t.st()).room === 'tc02', await t.st());
+  await t.place('ts01'); await p.evaluate(() => act('fly')); await sleep(300); want('I fly from the surface: back in Galaxy Metrica', await p.evaluate(() => S.mode === 'space' && S.at === 'metrica' && $('tallyview').hidden));
+  await p.evaluate(() => act('land tamber')); await sleep(800); want('I land tamber from Galaxy Metrica', await p.evaluate(() => S.mode === 'tamber' && TM().room === 'ts01'));
+  // ---------------- J: the box "Your game is open on another iPad"
+  await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
+  want('J under the box, a tap does nothing', !(await t.btns()).length); await p.evaluate(() => { NET.moved = false; });
+  want('no page errors in the play-through', !errs.length, errs.join(' | '));
+  await b.close();
+  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS'));
+})().catch(e => { console.log(e); console.log('RESULT: FAIL'); process.exit(1); });

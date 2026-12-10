@@ -2111,3 +2111,169 @@ These are Marc's words, tidied. They are not on the form above.
 
 - **Marc:** "Tamber will be a moon in the Chronosia galaxy. The goal is to have multiple planets/moons in each galaxy eventually"
 - **Recorded:** Tamber is a moon in Galaxy Metrica, with Chronosia and Xylophora (the main thread's [Proposal] of 8 December, now decided). His aim, many planets and moons in every galaxy, is written into `design/GMQ_World_Map_v1_2026-11-16.md` (the map's tree and a line under it). Told to the Tamber thread.
+
+### 9 December — 126 (painted Chronosia) on the preview
+
+- **Done:** 126 reviewed, tested and on the preview. Chronosia walks through the painted screens; "map" opens the big map; no ship is drawn anywhere (the big map drew one; fixed). Every test passes (see `checks/RUN_ALL.md`).
+- **Asked of Marc [Proposal], short:** (1) the arch's lock adds two piles of 101 to 498 blocks, but the picture shows about 8 blocks; (2) the Hollow Tree asks for up to 9 × 9 clocks, but the picture shows 7; (3) after the day turns, the great clock reads 6:10.
+- **Marc answered:** "1) a 2) a 3) yes".
+  - **The arch:** the words say the builders stacked the fallen stones in two piles, out of sight. The lock's numbers are unchanged.
+  - **The Hollow Tree:** the words say most clocks hang higher up the trunk, out of sight. The lock's numbers are unchanged.
+  - **The great clock** reads 6:10 after the day turns (as built).
+  - Passed to the painted Chronosia builder for 126.1, with the mended arch and classmates on the painted screens.
+
+### 9 December — Chronosia's people: three ideas
+
+- **Marc:** "The aliens in chronosia... they seem a bit… Simple? Did I approve these?" Then: "do they fit the style of the artwork?", "they just look like flat cut outs", "Be creative... they're not just people that are just painted a different color", and "The story that exists right now does not need to be the gospel. Did you see how we created a world for that new mood [moon]. We can do things like that."
+- **Found and told:** Gemini drew them (KQ1 to KQ4, 29 and 30 November) from the main thread's prompt words, marked [Proposal] and never approved as a look. Those prompts attached the station's Docking Bay as the style, not a painted Chronosia screen. The runners came out as children in T-shirts, not as asked. The cadets already have four views and drawn steps; people can too.
+- **Done:** `proposals/GMQ_Chronosians_Concepts_v1_2026-12-09.md`. Three ideas, each from Chronosia's rule (time runs at different speeds): A, quick folk and slow folk (the main thread's pick); B, the sundial folk; C, the pendulum folk. After his pick: a people guide picture first, then about 13 Gemini runs (four views, a talking pose, running steps).
+
+### 9 December — 126.2 on the preview
+
+- **Done:** 126.1 and 126.2 reviewed, tested and on the preview: the mended arch (his KA4-whole), the arch and hollow words he chose, the 6:10 clock, classmates on the painted screens standing clear of story people. The class link is unchanged (124.21).
+
+### 9 December — Chronosia's people: decided, test first
+
+- **Marc:** "I'd use A's story and borrow C's body shape. The quick and slow valleys give Chronosia a reason to exist as a world. The pendulum tail gives its people a chance to look like a species of their own." The best thing in A is "the quick parent and slow parent in the same family". Change "before the clock, they could never meet" to "they could meet, but arranging to meet was hard": the Great Clock gave the valleys a shared reference (opening the bakery, starting the runners together); since the quake, shared plans fall apart. One body plan: "a forward-leaning torso, broad planted feet, and a long weighted tail that visibly balances the body"; quick folk a shorter tail and sharper movements, slow folk a long sweep and moss on their shoulders; "the chair with a gap at the back" kept. B's frozen shadows kept for the setting: "a shadow marker is stuck at 5:04" and moves again when the clock is restored. First, "one sheet with a quick adult, a slow adult, and a child from the same species, plus a view of Tick Lane showing something they built to accommodate both rhythms. If the silhouettes read clearly without the valley colors, and the street looks like somewhere these people would live, we've got a design worth carrying across the game."
+- **Done:** a "Decided" section in `proposals/GMQ_Chronosians_Concepts_v1_2026-12-09.md`, and the two test prompts in `proposals/GMQ_Chronosians_Test_Prompts_2026-12-09.md` (attach `KN2.jpeg`, the painted Tick Lane). When the pictures come back, the main thread checks the shapes with the colour taken out (by code) and against Tick Lane's layout. The whole cast and the game changes wait until Marc passes the test.
+
+### 9 December — "log in every single time"
+
+- **Marc:** "My students need to enter their class code and login every single time. It can't be saved on their iPad? Like within their browser?"
+- **Found:** it is saved already. The class link keeps the log-in in the iPad's browser, for 10 hours after the last use (server `session_hours`, a [pick] in `engines/gmq-world/server/README.md`, never Marc's choice). Staying logged in across reloads is tested (`server_wiring_cross_site_test.js`, `server_class_link_login_test.js`). So the next school day, they log in again. If it happens within the same day, that is a fault: it depends on how they open the link (an app's built-in browser, private browsing or blocked cookies keep nothing).
+- **Asked of Marc [Proposal]:** A, he sets `'session_hours' => 720` (30 days, the most allowed) in his own config.php, no new version; B, the game remembers the class code and name on the iPad, so only the password is typed (a small version); pick: both. And: same day or next day? How do they open the link?
+- **Marc:** "do both, every new day, Safari" [Source]. So the 10 hours run out each night; nothing is wrong with Safari.
+  - **A (Marc does it, on his server):** the steps page `docs/teacher/stay-logged-in.html` (Copy buttons, Mac Terminal, about 3 minutes): it backs up config.php, sets `'session_hours' => 720`, and checks it. Tested on copies of the settings file (the line commented out, switched on, or missing) and on a local server: with 10 hours a log-in 11 hours old is refused; with 720 it is kept (`checks/server_session_hours_check.js`). No new zip, no new game.
+  - **B (built, 126.3):** the iPad remembers the class code and name after a good log-in; when a log-in runs out, only the secret number is typed. On the preview; it reaches the class with the next class update (the class link moves only on Marc's word).
+
+### 9 December — Chronosia's people: the test pictures came back
+
+- **Marc sent** Archive_20: `TEST-people.jpeg` (the family) and `Test.jpeg` (Tick Lane). Saved with the main thread's checks in `proposals/pictures_chronosians_test_2026-12-09/` (README).
+- **Found, by code and by eye:** the family reads as its own species with the colour out (the tail weight is the strongest shape), and quick and slow are easy to tell apart. Weak: they stand upright (no forward lean); the child is a small copy of the quick parent; the chair has no tail gap. Tick Lane lines up exactly with the old one (the game's walk map should still fit), with the sundial and the two-way bakery, but the rest is too quiet: pet-sized small doors, ordinary benches, rails that look like pipes.
+- **Asked of Marc [Proposal]:** A, take the family as it is and redo only the lane; B, one more run of each (prompts ready in the test doc, "Run 2"); C, take both as they are. Pick: B.
+- **Marc:** "Did you want the village image made in the same thread as the family? I think the family is good enough for now." [Source] So option A: the family is kept as it is; only Tick Lane is run again (Run 2b), in a new chat, with `Test.jpeg` first and `TEST-people.jpeg` second.
+- **Marc:** "Give me all prompts I need" [Source]. **Done:** `proposals/GMQ_Chronosians_Cast_Prompts_2026-12-09.md`, 13 Gemini runs: P1 to P11, the whole cast on magenta (two people a sheet: front, back, side and talking; the children and runners with two running steps instead of the back; the family with their newborn, from his family sheet), L1 (Tick Lane run 2, the same as Run 2b) and L2 (its evening copy, only if he keeps L1). Attach `KN2.jpeg` then `TEST-people.jpeg` for every people run. Who is quick and who is slow is [Proposal]: slow the Keeper, Sara, the climber; quick the Watcher (tired, tail drooping), Tim, the baker; Alex and Zara in between; the runners from peach (quickest) to teal (slowest).
+
+### 9 December — Tamber: build it, part 1 first; and don't wait on me
+
+- **Marc:** "How is the moon? Is it close to be playable for my students to test out for me?" Then: "Tamber is what I'm referring to."
+- **Told:** not playable; nothing of Tamber is in the game. Ready: the design, the 24-screen layout, the visible-things list, all 45 pictures. Options [Proposal]: A, the whole moon at once; B, the main story first (landing, the cave, the escape with its four puzzles) on the preview, then the optional quests. Pick: B.
+- **Marc:** "Ok. Do option B. We never stopped. There's no reason to stop new things because you can run multiple builders at a time. It seems like I need to make a decision. Basically, I'm waiting on you to tell me to make that decision." [Source; "read" read as "run", "a video" as "I"]
+- **The lesson (standing):** when work is ready, start it. Builders run side by side; nothing waits for another job to finish. When a decision is needed, bring it to Marc at once, short, with a pick. Don't leave ready work sitting until he asks.
+- **Done:** `HANDOFF_Tamber_Build_2026-12-09.md` and a new Tamber builder thread (version 127, branch `claude/tamber-build-2026-12-09`): a one-page plan first, then building straight away; "Go to Tamber" in the Teacher menu for testers.
+
+### 9 December — item buttons A; Tally's examples after a miss
+
+- **Asked:** (1) buttons that name the thing a secret needs: A, B or C (pick A); (2) move Tally Station's 13 examples to after a miss now (pick yes).
+- **Marc:** "A. And yes." [Source]
+- **Done:** sent to the Stardust builder (`session_0175gYCWnyxqqYBiFJF6o86W`) as version 128: A on both stations (KIS: the drawer, the fuse box, the repair robot; Tally: Mop's battery, the empty plant bed become "Try something from your Bag"; Ravi's recorder, the cards, the two notes, the first-aid kit and the gifts stay), and all 13 Tally examples after a miss, the warmth job included if not already.
+
+### 9 December — the cast pictures came back
+
+- **Marc sent** Archive_21: 11 sheets (Gemini's own names) plus L1 and L2. Matched to P1 to P11 by what is drawn and saved in `proposals/pictures_chronosians_2026-12-09/` (README).
+- **Checked by code:** every figure cuts out cleanly (even magenta, whole, separate, none at an edge, 507 to 755 px tall); L1 lines up exactly with KN2 and L2 with L1, so the walk map should still fit. L1 now shows the two speeds: taller quick doors, split benches with a hollow behind, the long bench with hollows, stone cups for tails.
+- **Faults:** the Keeper, Sara and the family's slow parent wear the same brown coat and teal scarf, so they look like one person; Tim looks like the family's quick parent; the newborn has a human baby's face. (The main thread's prompts gave the Keeper the slow parent's teal scarf, and Gemini copied the test sheet's clothes.) Small, fixed by code: the runners' badges show clock hands; L1's sundial plate has a faint shadow.
+- **Done:** three fix prompts (P1b, P2b, P5b: redraw the sheet with only the clothes or the baby changed), at the end of the cast prompts doc, with the three sheets sent named. The painted Chronosia builder starts now as version 129 (`HANDOFF_Chronosians_Build_2026-12-09.md`), with the current sheets, and swaps in the three when they come.
+
+### 9 December — a lead document for Gemini; updating a page on his tools website
+
+- **Marc:** "give me a lead document cause I'm gonna just paste document into each thread. And I'll say to one thread you are the first one... Make it easier for me." And: "I need a handoff or instructions because I have other things on my tools website. Trying to update a game on there through my MacBook... I need you to give me a handoff with all the correct commands... It's just a simple HTML updated directly to my website." [Source]
+- **Done:**
+  - `proposals/GMQ_Gemini_Lead_Doc_2026-12-09.md`: one document holding the three fixes (P1b, P2b, P5b) as jobs 1 to 3; a table for Marc (which sheet to attach, "You are number N", the name to save).
+  - `docs/teacher/Update_A_Page_On_Your_Website.md`: replace or add one HTML file on his website from the MacBook through `gmq` (the Mac's short name for the whole server): test, name the file, find its folder (skipping `gmq-test`), back up to `/root/lesson-backups`, `scp`, `chmod 644`, check in Safari, undo. No address in it. Every command run here on a pretend server (bash, not zsh; the Mac's own shell was not tried).
+
+### 10 December (Bangkok, early) — Gemini's job 2; a handoff for a new main thread
+
+- **Marc:** Gemini said job 2's sheet was missing. "Is there a disconnect somewhere?" Then he sent a screenshot of the two job 2 pictures in this chat: "These 2 look the same to me?"
+- **Found and told:** the two pictures were the same file (sent again as `P2_Sara_and_Tim.jpeg`). Sara (P2) and the Keeper (P1) look almost the same, with the same brown coat and teal scarf; only what they hold differs. That is what jobs 1 and 2 fix, and why Gemini took Sara for the Keeper. The lead doc's job 2 now says the top row is Sara.
+- **Gemini asked** (job 2) whether the robe is open or closed, where the moss goes, the scarf shape, what "work overall" means, how many pockets, and the peach scarf's shape. **Decided by the main thread** [Proposal made decision], taking Gemini's own defaults: a closed knee-length robe with a tail vent, warm deep red (never pink or purple); moss on her head and a little on the cream shawl; a snug mint triangle neckerchief; Tim in dark-blue bib overalls, shorts length, over a light-grey tee, three pockets with one or two plain paper tubes each, his neckerchief in one even peach. Written into the lead doc.
+- **Marc:** "once you finish these, I need you to make a handoff for the next master thread because you've done very well, but you have compacted several times and you're very super long using up tokens." [Source]
+- **Done:** `HANDOFF_Main_Thread_2026-12-10.md` (replaces the 3 December one; `CLAUDE.md` points to it). It is finished after the three pictures are checked and sent to the builder.
+
+
+### 9 December, night — version 128 built (the Stardust builder)
+
+- **Built, from Marc's "A. And yes."** [Source]: see `proposals/GMQ_Stardust_Build_128_v1_2026-12-09.md`.
+  - **Item buttons, choice A.**
+    - KIS: the drawer, the fuse box and the robot no longer name the card, the fuse or the tool.
+    - Tally: Mop and the empty plant bed now offer "Try something from your Bag".
+    - The buttons for things the story asks for by name stay.
+  - **Help after a miss on all 13 Tally examples.**
+    - Every job opens first, with a quiet "Show me".
+    - After a miss, the job's line says what the answer did.
+    - After a second miss, the job offers "Do one together".
+    - The example (I do, we do, you do) goes back to the job.
+- **Waiting on Marc [Proposal]** (details in the build note):
+  - the offer after the second miss is a button, not a screen that opens by itself;
+  - the job's numbers stay (they are the station's facts);
+  - J4 keeps Mission Control's walk-through after 3 misses, as well as the new offer after 2;
+  - the new lines are DRAFTS for the main thread to check.
+
+### 9 December, night — 128.1 (the Stardust builder)
+
+- **The main thread asked** (after merging 128): J3's line for the slingshot day said "a planet's pull helped it along". The question asks "On which day did something start pulling the shuttle?", so the question could be read two ways.
+- **Done:** the line is now "On Day N it went far on little fuel: smooth, easy flying, with the engines nearly off. That was a good day."
+- **Checked:**
+  - no other wrong day's line says "pull";
+  - the drift day's "Something caught it before that day" points to the right day on purpose (help after a miss);
+  - `tally_help_test.js` now checks both.
+
+### 10 December — 128.1 on the preview: Tamber part 1, item buttons from the Bag, Tally help after a miss
+
+- **Done (the main thread):** Tamber 127, 128 and 128.1 merged as "Sketch version 128.1", every test passes, and it is on the preview (`docs/next/`). The class link is unchanged (124.21).
+- **Found in review and fixed (128.1):** the shuttle job asks "On which day did something start pulling the shuttle?", but a wrong day's line said "a planet's pull helped it along", so the question read two ways. The line now says "smooth, easy flying, with the engines nearly off".
+- **To tell Marc:** how to reach Tamber (Teacher menu, "Go to Tamber"), and the choices: Tamber's shutter (ask the beats first; pick yes); 128's four [Proposal]s (the offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss; pick: all as built).
+
+### 10 December — 129 on the preview: Chronosia's people
+
+- **Done (the main thread):** 129 merged on top of 128.1, every test passes, on the preview (`docs/next/`). The class link is unchanged (124.21).
+- **To ask Marc [Proposal]:** the heights. A quick grown-up is about two-thirds as tall as a slow one (the `PEOPLE` table); the runners are 100 to 165 cm against the cadet's 130. Pick: keep. And: read the people's new lines (all DRAFT).
+- **Still to come:** P1b, P2b, P5b (the Keeper's, Sara's and Tim's clothes; the newborn). The builder re-cuts them; no other change.
+
+### 10 December — the three fixed pictures came (Archive_22)
+
+- **Marc sent** Archive_22 (`job 1.jpeg`, `job 2.jpeg`, `job 3.jpeg`): "Analysis. And then. Update whether you can for the new conductor." [Source]
+- **Checked by code and by eye:** P1b and P2b are what was asked (the Keeper in a green coat, brass cap and gold scarf; Sara in a deep-red robe, cream shawl, mint scarf; Tim in blue overalls); the same figures in the same places, clean magenta. P5b hardly changed: the baby still reads as a human baby. Tim's neckerchief drifts from coral-red to orange in the talking view, as before.
+- **Done:** saved as P1b, P2b, P5b (README); sent to the painted Chronosia builder as 129.1 (re-cut, clothes lines checked). A job 4 prompt for the baby is ready at the end of the Gemini lead doc.
+- **Asked Marc [Proposal]:** the baby: A, keep it (a few pixels tall in the game; pick), or B, one more run (job 4). And still open: the Chronosians' heights (pick: keep), Tamber's shutter (pick: yes), 128's four [Proposal]s (pick: all as built).
+- **The handoff for the new main thread** (`HANDOFF_Main_Thread_2026-12-10.md`) is up to date.
+
+
+### 10 December — Marc: "I agree with all 4 picks" (to the new main thread)
+
+- **Marc said:** "You are the new conductor. I agree with all 4 picks. Let's move forward." [Source]
+- **Decided** (each was the main thread's pick):
+  1. **The baby (P5b): keep it.** No job 4 run. The newborn is a few pixels tall in the game.
+  2. **The Chronosians' heights: keep.** A quick grown-up is about two-thirds as tall as a slow one (the `PEOPLE` table).
+  3. **Tamber's shutter (TC07): yes.** Before the run, the game asks "How many beats will this way take?" (a box), and only then runs it. Sent to the Tamber builder as version 130.
+  4. **128's four [Proposal]s: all as built.** The offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss. Nothing to change.
+- **The new main thread** is session `session_0175gYCWnqmhimTPLRgn4xeh`; its work branch is `claude/laughing-meitner-hyofwx` (it replaces `claude/charming-darwin-bm6rjs`). The builders were told.
+
+### 10 December — Marc: "Yes to both"
+
+- **Asked by the main thread** (each with its pick): (1) the 17 finished examples outside Tally Station become done-together help after a miss, like Tally; start now. (2) Server 0.4.5 (the Desk stays logged in while the game is open in another tab) goes into the next server update.
+- **Marc said:** "Yes to both." [Source]
+- **Done:**
+  - (1) A new builder thread, with its brief `HANDOFF_Help_After_Miss_Build_2026-12-10.md`: part A (version 131) the KIS Station's seven and the planet judging; part B (version 132) Voltara, Chronosia, Xylophora, Brindaro. A fresh thread, not the Stardust builder: that thread is very long, and a fresh one costs less to run. It follows Tally's code and tests.
+  - (2) Noted for the next server update. The server in the repository is still 0.4.4 (`VERSION` in `api/gmq-world-api.php`); the fix is written up in this file, 8 December (the `X-GMQ-Session` header call does not use the cookie). Build and test it when the next server update is made.
+
+### 10 December — "Are the builders staying faithful to the civilization?"
+
+- **Marc's words:** "Did you understood the process we did with ChatGPT to create the world and the culture of the people before we actually started building things? Like we did for tambor. Did that seem to work? Are the builders trying to stay faithful to the civilization that was created?" [Source]
+- **Checked (the main thread):** the process is `design/tamber/Tamber_Handoff_2026-12-08/design/HOW_WE_DESIGNED_TAMBER.md`; the facts are in `WORLD_AND_STORY.md` beside it. In the game (130 in progress):
+  - Faithful: the look answers tell the Oshari's life through things (the grate "scraped bright in a curve, at just the height of the far arm", the hand scraper on its hook, steps "worn hollow by small feet", three-fingered prints, the Long Night's food in the Cold Store). The four-fingered print stays a mystery ("Nobody knows"), as the package asks. Every puzzle number in the package was right.
+  - Weak: "Oshari" is in the game 3 times and "the Long Night" once, all in look answers. A child can escape the cave without learning who built it or why. The puzzle lines are the builder's own and more mechanical than the world's lines. Ilvo and Fessk, where the culture is most alive, are part 2 (not built).
+  - Nothing checks faithfulness: the build brief says "the package's story", but no test or review step compares new lines with the world's facts.
+  - The older worlds (KIS Station, Voltara, Xylophora, Brindaro, Tally Station) were built maths first, from the 2023 tasks; Chronosia's people came later (Marc's Chronosians, 9 December). The storytelling report (8 December) names "maths planned first" as a cause of the weak lines.
+- **Put to Marc [Proposal]:** (A) a short "facts to keep" page per world, named in every builder brief, and the main thread reads each new line against it before merging; (B) Tamber: a child who plays straight through still learns who the Oshari were and why they built the cave, told by things and one or two moments, not a reading screen (with part 2); (C) Marc's culture-first process for the older worlds, one world at a time.
+
+### 10 December — "Which of the galaxies need another planet?"
+
+- **Marc's words:** "Which of the galaxies need another planet which strands from a scoop and sequence I'd like to try it again with another one see what we can do and see how possible this is to do it repeatedly and get unique and creative ideas of stuff" [Source]. Read as: which galaxy and which strand of the scope and sequence lack a planet, so he can run Tamber's culture-first process again on a new one, to test whether it repeats and stays creative.
+- **Found (the main thread)** from `design/GMQ_World_Map_v1_2026-11-16.md`, `proposals/GMQ_AERO_Map_v2_2026-11-29.md` §5–6 (decision 7: the 2023 strand plan is the map of the galaxies, AERO the checklist) and `proposals/GMQ_Thin_Standards_v1_2026-12-03.md`:
+  - Numerix: Voltara, Trade, the small worlds (place value, adding and taking away). **Multiplying and dividing (3.OA.1–7, 3.NBT.3), the largest Grade 3 group and the one area needs first, has no planet:** only the station's Shield Bay, the belt levels and Chronosia's locks.
+  - Patternox: closed; Algora (its first planet) is on a test page only.
+  - Metrica: Chronosia, Xylophora, Brindaro, Tamber. The fullest.
+  - Geometrica: **empty.** Zephyron (2023) is maps, scales and coordinates, mostly not Grade 3. Shapes (3.G.1) are only on Xylophora's offcuts.
+  - Databa: Tally Station (Operation Stardust), 13 jobs on graphs and data.
+- **Put to Marc [Proposal]:** pick Numerix, a planet for multiplying and dividing; second choice Geometrica, shapes. To test that the process repeats, run each starting prompt in two fresh chats and compare.
