@@ -406,6 +406,13 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tamjob .tmj-bg, #tamjob .tmj-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 #tamjob .tmj-svg [data-k] { cursor: pointer; }
 .toy .tmjsay { display: none; }
+.toy .tmpad .tmstones { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.toy .tmpad .tmstone { min-width: 50px; min-height: 52px; padding: 3px; border-radius: 10px; border: 2px solid #c9a46a; background: #241a12; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.toy .tmpad .tmstone.on { border-color: #ffd34d; box-shadow: 0 0 0 3px #ffd34d; }
+.toy .tmpad .tmstone svg { width: 42px; height: 36px; }
+.toy:has(.tmpad) .tmjsay { font-size: .92rem; line-height: 1.3; }
+.toy .tmpad .tmstone small { color: #f0d9a0; font-size: .7rem; line-height: 1; }
+.toy .tmpad .row .btn { min-height: 44px; }
 @media (max-width: 600px) and (orientation: portrait) { .toy .tmjsay { display: block; margin: 0 0 8px; } }      /* [127] on a phone the toy hides the words: Tamber's buttons carry them */
 /* [v113] Tally Station: the painted rooms (the GMQ ROOMS piece's own styles, scoped to #tallyview), and the cadet picker */
 #tallyview { position: absolute; inset: 0; z-index: 3; background: #050a12; overflow: hidden; }
@@ -14477,7 +14484,7 @@ const TMR = {
   tc02: { name: 'Lantern wall', cave: 1, floor: [[60,800],[1940,800],[1960,990],[40,990]], blocks: [],
     start: [1000, 900, 'back'], ways: [['toTC01', [100,400,360,830], 'left', 'tc01'], ['toTC03', [1580,240,1940,900], 'right', 'tc03'], ['toTC04', [700,930,1300,1000], 'bottom', 'tc04']],
     alt: { flag: 'altTC02', dark: 'tm_tc02b' },
-    things: { far_ledge: [1800,470,1870,600], curl_lantern: [516,456,576,516], plaques2: [480,24,1520,92], dips: [480,720,1520,800], lanterns: [480,92,1520,720], lantern_wall: [0,0,480,780], lantern_wall$2: [1520,0,1600,780] } },
+    things: { far_ledge: [1800,470,1870,600], curl_lantern: [668,262,724,318], plaques2: [480,24,1520,92], dips: [480,720,1520,800], lanterns: [480,92,1520,720], lantern_wall: [0,0,480,780], lantern_wall$2: [1520,0,1600,780] } },
   tc03: { name: 'Shelves and pool', cave: 1, floor: [[180,520],[1560,500],[1700,600],[1800,880],[1900,990],[100,990],[160,800]], blocks: [[[330,480],[700,480],[700,640],[330,640]], [[1040,580],[1450,580],[1450,760],[1040,760]], [[860,680],[1010,680],[1010,780],[860,780]]],
     start: [700, 860, 'front'], ways: [['toTC02', [100,260,320,900], 'left', 'tc02'], ['toTC06', [1620,220,1900,900], 'right', 'tc06']],
     props: [{ id: 'tipping_bowl', img: 'tp4_bowl', box: [1310,770,1450,870] },
@@ -14505,7 +14512,7 @@ const TMR = {
     things: { shutter_lever: [1840,610,1910,720], panel7: [1660,200,1900,300], empty_slot: [440,286,500,336], tile_row: [500,286,1560,336], hook: [1170,380,1210,420], grate7: [860,170,1150,450], trough: [860,500,1140,600], great_lantern: [420,370,560,660], low_step: [680,590,790,665], seat: [590,450,780,660], stepping: [420,700,780,830], groove7: [990,600,1700,720] } },
   tc08: { name: 'Watch steps', cave: 1, floor: [[0,760],[1300,740],[1500,800],[1700,850],[1900,990],[0,990]], blocks: [[[340,700],[600,700],[600,800],[340,800]]],
     start: [1000, 880, 'back'], ways: [['toTC07', [1500,380,1950,860], 'right', 'tc07']],
-    things: { centre: [800,420,1020,540], seal: [560,160,670,760], seal$2: [1150,160,1260,760], sealed_door: [600,160,1220,740], pot: [340,620,520,800], ladle: [480,600,600,790], map_frame: [120,380,320,580], niches8: [1380,140,1820,620] } },
+    things: { centre: [800,400,960,560], seal: [560,160,670,760], seal$2: [1150,160,1260,760], sealed_door: [600,160,1220,740], pot: [340,620,520,800], ladle: [480,600,600,790], map_frame: [120,380,320,580], niches8: [1380,140,1820,620] } },
   tc09: { name: 'Cold Store', cave: 1, floor: [[200,700],[1650,690],[1800,780],[1900,990],[100,990],[150,820]], blocks: [[[430,860],[600,860],[600,960],[430,960]]],
     start: [1000, 860, 'front'], ways: [['toTC07', [100,300,360,800], 'left', 'tc07'], ['toTC10', [1640,300,1880,820], 'right', 'tc10'], ['toTC12', [1260,380,1420,690], 'back', 'tc12']],
     alt: { flag: 'altTC09', dark: 'tm_tc09b' },
@@ -14588,7 +14595,10 @@ function tmBagTry(fn) { const its = TM().bag; if (!its.length) return tmSay('You
 
 /* the visible things (design/tamber/tamber_visible_things.json, synced by checks/tamber_vis_sync.py) */
 function tmVisRoom(room) { const r = room || TM().room; return ((typeof TMVIS !== 'undefined' && TMVIS[r]) || []).concat((typeof TMVIS !== 'undefined' && TMVIS[TMR[r] && TMR[r].cave ? '_cave' : '_out']) || []); }
-function tmVis(id) { return tmVisRoom().find(t => t[0] === id) || null; }
+const TMVLATE = { tc03: { channel3: ['A stone channel runs from the bowl towards the chasm. Water runs all along it now, over the two new pieces.', null, null, 'Water, running all the way.'], gap3: ['The gap is mended: two new pieces sit in it, and the water runs over them.', null, null, 'Running water.'], puddle: ['A puddle, left from the old leak. No new water reaches it.', null, null, null] },
+  tc06: { flap: ['At the chasm\'s edge, the stone flap. Water from the channel runs over it now.', null, null, 'Running water.'] } };      /* [130.1] DRAFT: the lines once the water feed is mended */
+function tmVisFix(t) { const L = TM().w.done && (TMVLATE[TM().room] || {})[t[0]]; if (!L) return t; const u = t.slice(); [2, 3, 4, 5].forEach((k, i) => { if (L[i]) u[k] = L[i]; }); return u; }
+function tmVis(id) { const t = tmVisRoom().find(t => t[0] === id); return t ? tmVisFix(t) : null; }
 function tmVisThing(rest) { const w = rest.filter(r => ['under', 'behind', 'in', 'inside', 'into', 'at', 'the', 'a', 'an'].indexOf(r) < 0).join(' '); if (!w) return null; const ws = w.split(' ');
   const score = q => Math.max(...q[1].split('|').map(x => x === w ? 100 : x.split(' ').every(y => ws.indexOf(y) >= 0) ? x.split(' ').length : 0)); return tmVisRoom().map(q => [score(q), q]).filter(z => z[0] > 0).sort((a, b) => b[0] - a[0]).map(z => z[1])[0] || null; }
 const TMPREP = { at: 2, under: 3, behind: 4, in: 5 };
@@ -14637,7 +14647,31 @@ function tmSlabRoll() { setTimeout(() => { const el = TAM.api && TAM.api.roomEls
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {} d.style.transition = 'none'; d.style.transform = 'translateX(-560px) rotate(-200deg)'; void d.offsetWidth; d.style.transition = 'transform 1.6s cubic-bezier(.3,.1,.3,1)'; d.style.transform = ''; }, 60); }
 const TM_HOST = { world: 'tamber', idp: 't-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {}, rooms: null,
   state: () => TM(), save: () => save(), say: (text, btns) => tmSay(text, (btns || []).map(b => [b[0], b[1], b[2]])), spot: id => tmSpot(id), thing: () => true, arrive: (to, from) => tmArrive(to, from), shut: id => tmShut(id),
-  propOn: id => tmPropOn(id), drawOn: () => true, paused: () => !S || !tmOn() || !!(NET && NET.moved) || !!TAM.job, cadet: () => myCadet(), mateTap: id => nearMateTap(id), walk: () => { TAM.said++; if (widget && widget.kind === 'tamber') closeToy(); } };
+  propOn: id => tmPropOn(id), drawOn: () => true, room: () => tmMarksAll(), paused: () => !S || !tmOn() || !!(NET && NET.moved) || !!TAM.job, cadet: () => myCadet(), mateTap: id => nearMateTap(id), walk: () => { TAM.said++; if (widget && widget.kind === 'tamber') closeToy(); } };
+
+/* ---------- [130.1] what the words name, drawn by the game on Marc's blank faces (the review, point 8: signs and prints are the game's) ----------
+   The family signs on the plaques, tags and watch tiles (a curl, a ladder, three dots, a leaf), the four-fingered print on the great cradle's rim
+   and at the sealed door's centre (the only prints with four fingers; never explained), and water in the mended channel. Measured on Marc's pictures. */
+const TMFAM = ['curl', 'ladder', 'dots', 'leaf'];
+function tmSign(k, x, y, r, col) { const c = col || '#3a2616', w = Math.max(2, r / 4);
+  if (k === 'curl') return tmCurl(x, y, r, c).replace(/stroke-width="[^"]+"/, `stroke-width="${w}"`);
+  if (k === 'ladder') return `<g stroke="${c}" stroke-width="${w}" stroke-linecap="round"><line x1="${x - r * .45}" y1="${y - r}" x2="${x - r * .45}" y2="${y + r}"/><line x1="${x + r * .45}" y1="${y - r}" x2="${x + r * .45}" y2="${y + r}"/>${[-.55, 0, .55].map(q => `<line x1="${x - r * .45}" y1="${y + q * r}" x2="${x + r * .45}" y2="${y + q * r}"/>`).join('')}</g>`;
+  if (k === 'dots') return [[-.55, .35], [.55, .35], [0, -.5]].map(q => `<circle cx="${x + q[0] * r}" cy="${y + q[1] * r}" r="${r * .27}" fill="${c}"/>`).join('');
+  return `<g stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"><path d="M${x} ${y + r} Q${x - r * .95} ${y} ${x} ${y - r} Q${x + r * .95} ${y} ${x} ${y + r} Z"/><line x1="${x}" y1="${y + r * 1.1}" x2="${x}" y2="${y - r * .7}"/></g>`; }
+const TMMARKS = {
+  tc02: () => [600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400].map((x, i) => tmSign(TMFAM[(i + 3) % 4], x, 50, 13)).join(''),      /* above each column; the curl column is the one at 700 (the small lantern still glowing) */
+  tc03: () => [[720, 323], [1010, 323], [1318, 323], [1008, 457], [1378, 457]].map((q, i) => tmSign(TMFAM[i % 4], q[0], q[1], 13)).join('') + (TM().w.done ? tmWaterTC03() : ''),
+  tc06: () => TM().w.done ? `<path d="M1368 548 L1630 1125" stroke="#4aa8e0" stroke-width="26" stroke-linecap="round" opacity=".7"/><path d="M1352 532 q-20 30 -14 70" stroke="#7cc4ee" stroke-width="12" fill="none" opacity=".75"/>` : '',
+  tc07: () => { const xs = [547, 601, 657, 715, 773, 1176, 1233, 1291, 1348, 1404, 1461, 1517]; return `<rect x="463" y="298" width="48" height="44" rx="4" fill="#1a120c" opacity=".55"/>` + xs.map((x, i) => (x === 657 || x === 1404 ? tmSign(TMFAM[i % 4], x, 314, 8) + tmHand(x + 12, 336, 3.6, 3, '#3a2616') + tmJar(x - 12, 338, 8, '#3a2616') : tmSign(TMFAM[i % 4], x, 320, 11))).join(''); },      /* the empty slot at the left end; two far-apart tiles carry a small handprint and a jar */
+  tc08: () => `<circle cx="880" cy="478" r="62" fill="#ffcf5a" opacity=".22"/>` + tmHand(880, 492, 30, 4, '#e8a92a'),
+  tc09: () => [[871, 455], [1195, 455], [871, 550], [1195, 550]].map((q, i) => tmSign(TMFAM[i], q[0], q[1], 8)).join(''),
+  ts03: () => tmSign('ladder', 840, 597, 11),
+  ts04: () => tmSign('curl', 1868, 835, 20) + tmHand(1218, 294, 13, 4, '#4a3622'),
+  ts05: () => tmSign('leaf', 1584, 585, 9) };
+function tmWaterTC03() { return `<path d="M1566 726 L1640 714 L1640 750 L1566 762 Z" fill="#9a9086" stroke="#2b241e" stroke-width="4"/><path d="M1432 746 L1567 737 L1636 727 L1816 705" stroke="#5fb6e8" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>`; }
+function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.roomEls; Object.keys(els).forEach(id => { const f = TMMARKS[id]; if (!f) return; const el = els[id]; let sv = el.querySelector('svg.tmmarks');
+    if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'tmmarks'); sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:3'; el.appendChild(sv); }
+    const html = f(); if (sv._h !== html) { sv.innerHTML = html; sv._h = html; } }); }
 function tmView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'tamber'; v.hidden = false; return v; }
 function tmEnsure() { if (TAM.api) return TAM.api; const p = TM(); TM_HOST.rooms = tmBuildRooms(); TAM.api = GMQRoomsMake(TM_HOST); const R = TAM.api.ROOMS[p.room];
   if (p.x == null || !R || !TAM.api.walkable(R, p.x, p.y)) { const R2 = R || TAM.api.ROOMS.ts01; p.room = R ? p.room : 'ts01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
@@ -14681,7 +14715,7 @@ const TMT = {
   'tc01.round_door': () => tmSay(TM().f.slabShut ? tmLook('entrance_slab') : tmLook('round_door')),
   entrance_slab: () => tmSay(tmLook('entrance_slab')),
   'tc02.lanterns': () => tmHum('hum2', 'You hum, low and steady. The nearest dark lanterns flicker. The glowing ones brighten while you hold the note. Light spreads across the whole wall.'),      /* [Source: the package, shortened] */
-  'tc02.curl_lantern': () => tmSay(tmLook('curl_lantern') + (tmHas('face_down_tile') && TM().f.tileTurned ? ' Its rim carries a small three-fingered handprint, the same as the one on the fallen tile.' : '')),      /* DRAFT: the match */
+  'tc02.curl_lantern': () => tmCloseUp('lantern', tmLook('curl_lantern') + (TM().f.tileTurned ? ' It is the same small print as the one on the fallen tile.' : '')),      /* [130.1] a close-up: the print drawn; DRAFT: the match */
   'tc03.mats': () => { const p = TM(); tmSay(tmLook('mats') + (p.f.matLifted ? '' : ' One corner of a mat, in the back, bulges a little.'), [!p.f.matLifted && ['Lift the mat', () => { p.f.matLifted = true; save(); tmRefresh(); tmSay('Under the mat, in the back corner: a small humming top.'); }, 1]]); },
   humming_top: () => tmSay(tmLook('humming_top'), [['Take the top', () => tmTake('humming_top', 'You take the humming top.'), 1]]),
   tipping_bowl: () => tmSay(tmLook('tipping_bowl')), 'tc03.bowl_pivot': () => tmSay(tmLook('tipping_bowl')),
@@ -14739,7 +14773,21 @@ function tmHatch() { const p = TM(); if (p.f.escaped) return tmSay('The hatch is
 function tmJobEl() { let el = $('tamjob'); const v = $('tallyview'); if (!el && v) { el = document.createElement('div'); el.id = 'tamjob'; el.hidden = true; el.addEventListener('click', tmJobTap); v.appendChild(el); } return el; }
 function tmJobShow(back, svg) { const el = tmJobEl(); if (!el) return; el.hidden = false; const src = TALLY_IMG + 'tm_' + back + ((el.clientWidth || 1000) * (window.devicePixelRatio || 1) > 1300 ? '_2360' : '_1180') + (TWEBP && TWEBP.ok ? '.webp' : '.jpg');
   el.innerHTML = `<div class="tmj-in"><img class="tmj-bg" alt="" src="${src}"><svg class="tmj-svg" viewBox="0 0 2000 1125" preserveAspectRatio="xMidYMid meet">${svg}</svg></div>`; tmJobFit(); }
-function tmJobSvg(svg) { const el = $('tamjob'), s = el && el.querySelector('.tmj-svg'); if (s) s.innerHTML = svg; }
+function tmJobSvg(svg) { const el = $('tamjob'), s = el && el.querySelector('.tmj-svg'); if (s) s.innerHTML = svg; tmPad(); }
+/* [130.1] on a phone the stones in the picture are too small for a finger (12 to 25 px): the desk shows each one again as a button at least
+   48 px tall, with the places to put it, and a tap does what a tap on the picture does. On an iPad (the picture 600 px wide or more) nothing changes. */
+const tmNarrow = () => { const v = $('tallyview'); return !!v && v.clientWidth > 0 && v.clientWidth < 600; };
+const TMZONE = { zbin: 'Into the bin', zbag: 'Into your Bag', zfloor: 'On the floor', zshelf: 'On the shelf' };      /* DRAFT */
+function tmPad() { const t = $('toy'); if (!t || !TAM.job || !TAM.job.tap) return; let pad = t.querySelector('.tmpad'); if (!tmNarrow()) { if (pad) pad.remove(); return; }
+  const sv = document.querySelector('#tamjob .tmj-svg'); if (!sv) return;
+  const stones = [...sv.querySelectorAll('g[data-k]')].filter(g => /^(bag|bin|floor|shelf|pool|pan|a|l|r)\d+$|^insert/.test(g.dataset.k)), zones = [...sv.querySelectorAll('[data-k^="z"]')].map(z => z.dataset.k).filter(k => TMZONE[k]);
+  if (!stones.length && !zones.length) { if (pad) pad.remove(); return; }
+  if (!pad) { pad = document.createElement('div'); pad.className = 'tmpad'; const w = t.querySelector('.tmjsay'); if (w && w.nextSibling) t.insertBefore(pad, w.nextSibling); else t.appendChild(pad); }
+  const sel = TAM.job.sel, where = k => ({ bag: 'Bag', bin: 'bin', floor: 'floor', shelf: 'shelf', pool: '', pan: 'pan', a: '', l: 'pan', r: 'pan' })[k.replace(/\d+$/, '')] || '';
+  pad.innerHTML = '<div class="tmstones">' + stones.map(g => { let b = { x: 0, y: 0, width: 100, height: 100 }; try { b = g.getBBox(); } catch (e) {} const pd = 6;
+      return `<button type="button" class="tmstone${sel === g.dataset.k ? ' on' : ''}" data-pk="${g.dataset.k}"><svg viewBox="${b.x - pd} ${b.y - pd} ${b.width + 2 * pd} ${b.height + 2 * pd}">${g.innerHTML}</svg><small>${where(g.dataset.k)}</small></button>`; }).join('') + '</div>'
+    + (zones.length ? '<div class="row">' + zones.map(z => `<button type="button" class="btn quiet" data-pk="${z}">${TMZONE[z]}</button>`).join('') + '</div>' : '');
+  pad.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { if ((NET && NET.moved) || !TAM.job || TAM.job.busy || !TAM.job.tap) return; beep(520, .04); TAM.job.tap(b.dataset.pk); }); }
 function tmJobFit() { const el = $('tamjob'), v = $('tallyview'); if (!el || !v) return; const w = v.clientWidth, h = v.clientHeight, sc = Math.min(w / 2000, h / 1125), inn = el.querySelector('.tmj-in'); if (!inn) return; inn.style.width = Math.floor(2000 * sc) + 'px'; inn.style.height = Math.floor(1125 * sc) + 'px'; }
 function tmJobClose() { const el = $('tamjob'); if (el) { el.hidden = true; el.innerHTML = ''; } TAM.job = null; }
 const tmImg = (n, x, y, w, h, extra) => `<image href="${TALLY_IMG}${n}${TWEBP && TWEBP.ok ? '.webp' : '.png'}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"${extra || ''}/>`;
@@ -14750,6 +14798,7 @@ function tmHand(x, y, s, fingers, col) { const c = col || '#5a3518', n = fingers
 function tmJar(x, y, s, col) { return `<path d="M${x - s * .35} ${y - s * .5} h${s * .7} M${x - s * .25} ${y - s * .5} c${-s * .5} ${s * .2} ${-s * .55} ${s * .9} ${-s * .1} ${s} h${s * .7} c${s * .45} ${-s * .1} ${s * .4} ${-s * .8} ${-s * .1} ${-s}" fill="none" stroke="${col || '#5a3518'}" stroke-width="${s * .1}" stroke-linecap="round"/>`; }
 function tmCloseUp(kind, text) { TAM.job = { kind: 'look' }; let svg = '<rect width="2000" height="1125" fill="rgba(10,8,6,.55)"/>';
   if (kind === 'tile') svg += tmImg('tp6_tile_up', 700, 260, 600, 600) + tmCurl(880, 470, 110) + tmHand(1110, 520, 70, 3) + tmJar(1150, 760, 90);
+  if (kind === 'lantern') svg += tmImg('tp3_lantern_full', 790, 170, 420, 590) + tmHand(1000, 712, 24, 3, '#3a2010');      /* the same small three-fingered print, on its base rim */
   tmJobShow('tu3', svg); widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p><div class="row"><button class="btn" type="button" id="tmback">Back</button></div>`); $('tmback').onclick = () => { closeToy(); tmJobClose(); };
   say(text); }
 /* ---------- the four puzzles: each fills the picture; the desk holds only words and buttons ----------
@@ -14757,7 +14806,7 @@ function tmCloseUp(kind, text) { TAM.job = { kind: 'look' }; let svg = '<rect wi
    Help after a miss [Marc, 8 December, choice A]: the first try is the child's own; after a miss, what the answer did; after a second miss,
    or "Show me", the example done together (the game shows the first step, does the next with the child, the child finishes it); then back. */
 function tmJobDesk(btns, note) { widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p>${note ? `<p class="note">${note}</p>` : ''}<div class="row">${btns.filter(Boolean).map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tjb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
-  const list = btns.filter(Boolean); $('toy').querySelectorAll('[data-tjb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = list[+b.dataset.tjb]; if (f) f[1](); }); }
+  const list = btns.filter(Boolean); $('toy').querySelectorAll('[data-tjb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = list[+b.dataset.tjb]; if (f) f[1](); }); tmPad(); }
 function tmJobTap(e) { if (!TAM.job || !TAM.job.tap || TAM.job.busy || (NET && NET.moved)) return; let t = e.target; while (t && t !== e.currentTarget && !(t.dataset && t.dataset.k)) t = t.parentNode; if (t && t.dataset && t.dataset.k) { beep(520, .04); TAM.job.tap(t.dataset.k); } }
 function tmLeaveJob(text) { closeToy(); tmJobClose(); if (text) tmSay(text); tmRefresh(); }
 const tmQ = n => ({ 1: '¼', 2: '½', 3: '¾' })[n];      /* a length in quarter-metres, as the keepers marked it */
@@ -15005,7 +15054,9 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
   if (dir && (verb === 'go' || rest.length === 0)) { const w = (TMR[p.room].ways || []).find(v => v[2] === dir || (dir === 'bottom' && v[2] === 'down')); if (!w) return out('There is no way on in that direction.'); const b = w[1]; out(null); TAM.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }
   if (/^(look|l|check|peek|search|examine|x)$/.test(verb)) { let i = 1; if (tk[i] === 'at') i++; const prep = ['under', 'behind', 'in', 'inside', 'into'].indexOf(tk[i]) >= 0 ? (tk[i] === 'under' ? 'under' : tk[i] === 'behind' ? 'behind' : 'in') : 'at'; const words = tk.slice(prep === 'at' ? i : i + 1);
     if (!words.length) return out(TMW.arrive[p.room] || TMR[p.room].name);
-    const t = tmVisThing(words); if (!t) return out('You do not see that here.');
+    if (prep === 'at' && words.some(w => /^(print|prints|handprint|handprints|hand)$/.test(w))) { const pr = { ts04: 'rim_patch', tc08: 'centre', tc02: 'curl_lantern', tc07: 'tile_row' }[p.room]; if (pr) { const f = TMT[p.room + '.' + pr]; if (f) { out(null); return f(); } return out(tmLook(pr)); } }      /* [130.1] "look at print" */
+    if (prep === 'at' && words.some(w => /^(sign|signs)$/.test(w))) { const sg = { tc02: 'plaques2', tc03: 'plaques3', tc09: 'plaques9', ts03: 'plaque', ts04: 'plaque4', ts05: 'tags', tc07: 'tile_row' }[p.room]; if (sg) return out(tmLook(sg)); }
+    const t0 = tmVisThing(words); if (!t0) return out('You do not see that here.'); const t = tmVisFix(t0);
     if (prep === 'at') { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } }
     return out(t[TMPREP[prep]]); }
   if (/^(take|get|grab|pick)$/.test(verb)) { const t = tmVisThing(rest.filter(r => r !== 'up')); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } return out('You cannot take that.'); }
