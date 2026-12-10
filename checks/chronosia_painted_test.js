@@ -112,7 +112,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const shown = (room, id) => p.evaluate(([room, id]) => { const d = CPAINT.api.roomEls[room] && CPAINT.api.roomEls[room].querySelector(`[data-prop="${id}"]`); return !!d && d.style.display !== 'none'; }, [room, id]);
     await t.place('square'); await t.idle(); want('E square: the runners wait while the day is stuck', await shown('square', 'runner_peach'));
     await p.evaluate(() => { C().done.clocks = true; C().done.quakes = true; CK().guard = 1; save(); CPAINT.api.refresh(); }); await t.place('square'); await t.idle();
-    want('E square: the runners have gone home once the day turns', !(await shown('square', 'runner_peach')));
+    await p.waitForFunction(() => ['peach', 'teal'].every(c => CPAINT.api.roomEls.square._props['runner_' + c].d.style.display === 'none'), null, { timeout: 12000 }).catch(() => {});      /* [129] they run home first */
+    want('E square: the runners have gone home once the day turns', !(await shown('square', 'runner_peach')) && !(await shown('square', 'runner_teal')));
     want('E square: the evening picture', await p.evaluate(() => /kb2e_/.test(CPAINT.api.roomEls.square.querySelector('.bg').src)));
     await t.place('lane'); await t.idle(); want('E lane: the children are out', await shown('lane', 'childWave'));
     await t.place('portal'); await t.idle(); want('E portal: the cougar on guard', await shown('portal', 'guard')); await t.place('cave'); await t.idle(); want('E cave: the rock is empty', !(await shown('cave', 'cougar')));
@@ -176,9 +177,45 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.place('meterwood'); await t.idle(); const ex = await p.evaluate(() => CPAINT.api.ROOMS.meterwood.spots.find(s => s.id === 'mwEast').box); await t.tap((ex[0] + ex[2]) / 2, (ex[1] + ex[3]) / 2); await t.idle(); await sleep(400);
     want('J arch: arriving says it stands whole (DRAFT)', (await t.st()).room === 'arch' && /stands whole/.test(await t.last()), await t.last());
     want('J arch: no page errors', !errs.length, errs.join(' | '));
-    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await sleep(2000); await t.place('arch'); await t.idle(); v = await look();
+    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await p.waitForFunction(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api), null, { timeout: 20000, polling: 250 }); await sleep(600); await t.place('arch'); await t.idle(); v = await look();
     want('J arch: after closing and opening the game, still mended', /ka4w_/.test(v.bg) && v.through && v.fronts === 3, v);
     want('J arch: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  // ---------------- K [129]: Chronosia's people (Marc's cast): they turn, talk, sway; the runners run home; the children run out; sizes
+  { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true }); let { p, errs } = await open(1180, 745, null, ctx); await land(p); let t = T(p);
+    const pv = (room, id) => p.evaluate(([room, id]) => { const el = CPAINT.api.roomEls[room], o = el && el._props && el._props[id]; if (!o) return null;
+      return { view: o.view, src: o.im.getAttribute('src'), shown: o.d.style.display !== 'none', x: Math.round(o.x), y: Math.round(o.y), run: !!o.run, runs: o.runs || 0, h: parseFloat(o.d.style.height) }; }, [room, id]);
+    want('K: no old person picture (kq1 to kq4) is used on any screen', await p.evaluate(() => Object.keys(CPAINT.api.ROOMS).every(r => (CPAINT.api.ROOMS[r].props || []).every(q => !/^kq[1-4]_/.test(q.img || '')))));
+    const P = await p.evaluate(() => CPAINT.api.people);
+    want('K: a quick grown-up is about two-thirds as tall as a slow one (the Watcher and the Keeper, Tim and Sara, the baker and the climber)', [['watcher', 'keeper'], ['tim', 'sara'], ['baker', 'climber']].every(q => { const r = P[q[0]].cm / P[q[1]].cm; return r > 0.6 && r < 0.72; }), JSON.stringify(P));
+    want('K: the runners go from quick (peach) to slow (teal)', P.runner_peach.quick > P.runner_mint.quick && P.runner_mint.quick > P.runner_teal.quick);
+    // turning
+    await t.place('square', 1000, 850); await t.idle(); await sleep(900);
+    let v = await pv('square', 'runner_teal'); want('K square: the runner in teal (left of the cadet) turns to face the cadet: its side view, facing right', /cp_runner_teal_right\./.test(v.src), v);
+    v = await pv('square', 'runner_peach'); want('K square: the runner in peach (right of the cadet) faces left, toward the cadet', /cp_runner_peach_right_left/.test(v.src), v);
+    await t.place('tower', 1330, 900); await t.idle(); await sleep(900); v = await pv('tower', 'keeper'); want('K tower: the Keeper faces the cadet in front of them', /cp_keeper_front/.test(v.src), v);
+    // talking
+    await t.tap(1330, 520); await t.idle(); await t.press('Talk to the Keeper'); await sleep(700); v = await pv('tower', 'keeper'); want('K tower: talking, the Keeper takes the talking pose', /cp_keeper_talk/.test(v.src), v);
+    await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); }); await t.place('tower', 900, 900); await sleep(9000); v = await pv('tower', 'keeper'); want('K tower: after talking and walking off, the Keeper stands again', !/talk/.test(v.src), v);
+    // the day turns while the cadet is on the square: the runners run home, the quick ones far ahead
+    await t.place('square', 1000, 850); await t.idle(); await sleep(600);
+    await p.evaluate(() => { C().done.clocks = true; C().done.quakes = true; CK().guard = 1; save(); cpDraw(); }); await sleep(700);
+    const r1 = await pv('square', 'runner_coral'), r0 = await pv('square', 'runner_peach');
+    want('K square: as the day turns, the runners run (their running steps)', (r1.run && /_run[12]/.test(r1.src)) || (r0.run && /_run[12]/.test(r0.src)), JSON.stringify([r0, r1]));
+    await sleep(900); const q0 = await pv('square', 'runner_peach'), q1 = await pv('square', 'runner_teal');
+    want('K square: the quickest (peach) is home before the slowest (teal)', (!q0.shown) && q1.shown, JSON.stringify([q0, q1]));
+    await sleep(5000); const gone = await p.evaluate(() => ['peach', 'rose', 'lilac', 'blue', 'mint', 'gold', 'coral', 'teal'].every(c => CPAINT.api.roomEls.square._props['runner_' + c].d.style.display === 'none'));
+    want('K square: in the end every runner has gone home', gone);
+    if (OUT) await p.screenshot({ path: path.join(OUT, 'people_square_evening.png') });
+    // the children run out of their doors the first time the cadet sees Tick Lane in the evening, then play
+    await t.place('lane', 1000, 940); await sleep(150); v = await pv('lane', 'childWave');
+    want('K lane: the children run out of their doors (once each)', v.runs === 1 && (!v.run || /_run[12]/.test(v.src)), v);
+    await sleep(4500); v = await pv('lane', 'childPink'); want('K lane: then they stand where they play', !v.run && v.x === 1720 && v.y === 885, v);
+    if (OUT) await p.screenshot({ path: path.join(OUT, 'people_lane_evening.png') });
+    want('K: no page errors', !errs.length, errs.join(' | '));
+    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await p.waitForFunction(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api), null, { timeout: 20000, polling: 250 }); await sleep(600); await t.place('lane', 1000, 940); await sleep(600);
+    v = await pv('lane', 'childPink'); want('K lane: after closing and opening the game, the children do not run out again', v && !v.runs && v.x === 1720, v);
+    want('K: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
 
   await b.close();
   console.log(bad.length ? `\n${bad.length} of ${n} checks FAILED` : `\nok: painted Chronosia, ${n} checks passed`); process.exit(bad.length ? 1 : 0);

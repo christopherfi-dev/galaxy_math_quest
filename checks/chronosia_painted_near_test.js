@@ -55,9 +55,9 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('the three iPads show painted Chronosia', (await Promise.all([A, B, L].map(me => me.p.evaluate(() => cpOn() && !!CPAINT.api)))).every(Boolean));
 
     // 1. the same screen, then different screens
-    await put(A, 'square', 400, 900); await put(L, 'square', 1700, 950); await put(B, 'square', 1300, 800);
-    want('1. Nova sees Orbit on Tower Square, near where Orbit stands (1300, 800)', await sees(A, 'Cadet Orbit', [1300, 800, 300]), JSON.stringify(await drawn(A)));
-    want('1. Orbit sees Nova on Tower Square, near (400, 900)', await sees(B, 'Cadet Nova', [400, 900, 300]), JSON.stringify(await drawn(B)));
+    await put(A, 'square', 880, 940); await put(L, 'square', 1420, 960); await put(B, 'square', 1250, 800);      /* [129] open ground: the runners wait at both sides */
+    want('1. Nova sees Orbit on Tower Square, near where Orbit stands (1250, 800)', await sees(A, 'Cadet Orbit', [1250, 800, 300]), JSON.stringify(await drawn(A)));
+    want('1. Orbit sees Nova on Tower Square, near (880, 940)', await sees(B, 'Cadet Nova', [880, 940, 300]), JSON.stringify(await drawn(B)));
     want('1. the cadet pictures loaded', await until(A, () => [...document.querySelectorAll('.rm-wrap[data-world="chrono"] .mate img')].some(i => i.complete && i.naturalWidth > 0), null, 15000));
     await sleep(2500); want('1. on Tower Square no classmate stands in front of or inside a runner (Nova\'s iPad)', !(await clear(A)), await clear(A));
     want('1. ... nor on Orbit\'s iPad', !(await clear(B)), await clear(B)); want('1. ... nor on Lyra\'s iPad', !(await clear(L)), await clear(L));
@@ -72,8 +72,8 @@ let tc = ''; const T = async body => { const r = await fetch(URL + '/api/gmq-wor
     want('1. Nova goes there too: Orbit is drawn there', await sees(A, 'Cadet Orbit', [1000, 850, 300]), JSON.stringify(await drawn(A)));
 
     // 2. a place: the Council Hall; the tower and the top of the tower
-    await put(B, 'council', 1300, 820); await put(A, 'council', 600, 900);
-    want('2. in the Council Hall, Nova sees Orbit near (1300, 820)', await sees(A, 'Cadet Orbit', [1300, 820, 320]), JSON.stringify(await drawn(A)));
+    await put(B, 'council', 1080, 950); await put(A, 'council', 600, 960);
+    want('2. in the Council Hall, Nova sees Orbit near (1080, 950)', await sees(A, 'Cadet Orbit', [1080, 950, 320]), JSON.stringify(await drawn(A)));
     await put(B, 'towertop', 1000, 900); await put(A, 'tower', 1000, 900);
     want('2. Orbit on top of the tower: Nova inside the tower does not see Orbit', await seesNone(A, 'Cadet Orbit'), JSON.stringify(await drawn(A)));
     await put(A, 'towertop', 600, 950);
