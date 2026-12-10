@@ -126,6 +126,12 @@ button.go { background: var(--accent); color: var(--accent-ink); border-color: v
 /* [8 December] the day has turned: a screen with no Gemini evening copy gets the game's dusk (Marc's six copies: KD2, KB2, KN2, KB1, KB4, KP8) */
 .room.dusk > .bg, .room.dusk .frontImg, .room.dusk .dress img { filter: brightness(.68) saturate(.8) sepia(.22) hue-rotate(-12deg); }
 @media (prefers-reduced-motion: reduce) { .dress img { animation: none !important; } }
+/* [129.3] the grove: the glint deep in the pond twinkles; the leaf above it rocks and never lands */
+@keyframes gmqGlint { 0%, 100% { opacity: .15; } 45% { opacity: .95; } 60% { opacity: .35; } }
+@keyframes gmqLeaf { from { transform: rotate(-9deg) translateY(0); } to { transform: rotate(9deg) translateY(5px); } }
+.cp-glint { animation: gmqGlint 2.8s ease-in-out infinite; }
+.cp-leaf { animation: gmqLeaf 5.5s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .cp-glint, .cp-leaf { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -1068,6 +1074,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       blocks: [[[170,820],[332,820],[332,896],[170,896]], [[440,480],[622,480],[622,540],[440,540]]],   // the stool, the cupboard
       start: { x: 1000, y: 860, face: 'back' },
       spots: [
+        { id: 'twPlates', box: [815,253,1185,275], stand: [1000,520], face: 'back' }, { id: 'twPlates2', box: [815,352,1185,374], stand: [1000,520], face: 'back' },   // [129.3]
+        { id: 'twRope', box: [1160,150,1236,380], stand: [1000,620], face: 'back', when: function (S) { return !!S.rope; } },
         { id: 'twBoard', box: [775,140,1225,380], stand: [1000,520], face: 'back' },
         { id: 'twGears', box: [790,0,1220,140], stand: [1000,520], face: 'back' },
         { id: 'twStairDoor', box: [1600,230,1840,840], stand: [1560,800], face: 'right', gate: 'clocks', exit: { to: 'towertop', dx: 0, dy: -1, enter: [1000,900], walkIn: [1000,900] } },
@@ -1077,7 +1085,9 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'twWindows', box: [600,40,720,240], stand: [660,520], face: 'back' },
         { id: 'twOut', box: [300,940,1700,1000], stand: [1000,975], face: 'front', exit: { to: 'square', dx: 0, dy: 1, enter: [1005,720], walkIn: [1005,810] } }
       ],
-      draws: [{ kind: 'eightClocks', clocks: [[850,215,37],[950,215,37],[1050,215,37],[1150,215,37],[850,315,37],[950,315,37],[1050,315,37],[1150,315,37]] }],
+      draws: [{ kind: 'eightClocks', clocks: [[850,215,37],[950,215,37],[1050,215,37],[1150,215,37],[850,315,37],[950,315,37],[1050,315,37],[1150,315,37]] },
+        { kind: 'plates', rects: [[822,257,878,271],[922,257,978,271],[1022,257,1078,271],[1122,257,1178,271],[822,356,878,370],[922,356,978,370],[1022,356,1078,370],[1122,356,1178,370]] },   // [129.3] the valley plates: each names a valley and the Council seat that kept its clock (story 2d)
+        { kind: 'rope', from: [1120, 640], to: [1262, 140], z: 600, only: 'later' }],   // [129.3] the Keeper holds the great clock still: only after the clocks, before the quake (the game: HOST.drawOn)
       props: [{ id: 'keeper', who: 'keeper', x: 1250, y: 820, stand: [1000, 880], face: 'right' },   // [129] the Tower Keeper, forward: the head stays below the eight clocks' board, clear of the stair door and the way out
               { id: 'pendulum', img: 'kx7_pendulum', box: [1236,138,1296,322], stand: [1540, 640], face: 'back', still: true }]   // KX7: it hangs still while the great clock is stopped (rule R14; status note 4D)
     },
@@ -1131,7 +1141,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       floor: [[650,620],[1500,600],[1700,650],[2000,700],[2000,935],[1960,990],[40,990],[0,935],[0,820],[250,800],[500,760],[650,700]],
       blocks: [[[1100,700],[1400,690],[1750,700],[2000,720],[2000,975],[1600,975],[1250,950],[1100,860]]],   // the pond
       start: { x: 700, y: 880, face: 'right' },
+      draws: [{ kind: 'glint', x: 1645, y: 870, only: 'notlater' }, { kind: 'leaf', x: 1470, y: 765, z: 900 }],   // [129.3] the pond's glint (the game: until the bottle is found) and its leaf
       spots: [
+        { id: 'grLeaf', box: [1420,725,1520,805], stand: [1050,860], face: 'right' },   // [129.3] the leaf that never lands
+        { id: 'grGlint', box: [1600,835,1690,905], stand: [1050,860], face: 'right', when: function (S) { return !S.bottle; } },   // [129.3] the glint, until the bottle is found
         { id: 'grPond', box: [1100,690,2000,975], stand: [1050,860], face: 'right' },
         { id: 'grOldTree', box: [0,0,700,800], stand: [620,830], face: 'left' },
         { id: 'grFerns', box: [1620,440,1960,640], stand: [1500,680], face: 'right' },
@@ -1182,12 +1195,14 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       depth: { yBack: 562, hBack: 135, yFront: 990, hFront: 304 }, dimFilter: 'none', litFilter: 'none',
       floor: [[900,880],[1100,880],[1100,960],[900,960]], blocks: [],
       start: { x: 1000, y: 900, face: 'front' },
+      draws: [{ kind: 'yearwheel', x: 510, y: 900, r: 52, text: '267' }],   // [129.3] the year wheel: it has clicked once a year since the great clock first ran (story 2d; Sara's wall: "Now: Year 267")
       spots: [
         { id: 'ttHall', box: [1100,640,1265,790], stand: [1000,900], face: 'front' },
         { id: 'ttBridge', box: [795,810,1040,905], stand: [1000,900], face: 'front' },
         { id: 'ttRiver', box: [680,600,1260,940], stand: [1000,900], face: 'front' },
         { id: 'ttValleys', box: [0,440,2000,700], stand: [1000,900], face: 'front' },
         { id: 'ttSky', box: [0,0,2000,440], stand: [1000,900], face: 'front' },
+        { id: 'ttWheel', box: [440,840,580,965], stand: [1000,900], face: 'front' },   // [129.3] the year wheel (story 2d)
         { id: 'ttDown', box: [0,945,2000,1000], stand: [1000,900], face: 'front', exit: { to: 'tower', dx: 0, dy: 1, enter: [1560,800], walkIn: [1450,800] } }
       ]
     },
@@ -1477,7 +1492,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     rwWest: function () { return ''; }, rwEast: function () { return ''; }, rwNorth: function () { return ''; },
     tbRiver: function () { return 'The river, slow and smooth as glass here.'; },
     tbRocksL: function () { return 'Two grey rocks, warm from the still sun.'; }, tbRocksR: function () { return 'Grey rocks under the trees. Moss grows on the shady side.'; },
-    tin: function () { return 'A tin box on the grass, rolled up from the river. It has a number lock.'; },
+    tin: function () { return 'A tin box on the grass by the bank, still wet. It has a number lock.'; },
     tbWest: function () { return ''; }, tbEast: function () { return ''; }, tbNorth: function () { return ''; },
     loEdge: function () { return 'You step up to the gap in the fence and stop. The cliff drops away under your boots.'; },
     loValley: function () { return 'Far away, one more valley lies under its own stripe of sky. Tiny houses, tiny fields.'; },
@@ -1490,6 +1505,9 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     rfStones: function () { return 'Flat stones in the foam, wandering across the rushing water.'; },
     rfNear: function () { return 'The near bank, across the rushing water. A sandy path runs along it.'; },
     rfEast: function () { return ''; },
+    twPlates: function () { return 'Under each small clock is a little brass plate. Each names a valley, and the seat of the Council that once kept that clock.'; },
+    twPlates2: function () { return 'More brass plates, under the lower row of clocks.'; },
+    twRope: function () { return 'A thick rope runs from the Keeper\'s hand up to the great clock. The Keeper holds it still.'; },
     twBoard: function () { return 'A big wooden board of eight small clocks. Some show times that cannot be, like 3:67.'; },
     twGears: function () { return 'Big brass gears behind the board. None of them turns.'; },
     twStairDoor: function () { return 'A heavy door to the stair. It is held shut by eight still gears.'; },
@@ -1520,6 +1538,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     alex: function () { return 'Alex, the Chief of Prehistoric and Robotic Studies. A small robot dog sits at his feet. It is watching you.'; },
     zara: function () { return 'Zara, the Quantum Physics Director. She looks at things that are not there yet.'; },
     coOut: function () { return ''; },
+    grLeaf: function () { return 'A leaf hangs in the air above the pond, falling so slowly it looks stuck.'; },
+    grGlint: function () { return 'A tiny flash of light, deep down in the slow water.'; },
     grPond: function () { return 'A still, dark pond. A leaf has been falling into it since you arrived. It has not landed yet.'; },
     grOldTree: function () { return 'A very old tree. Or a very young one. On Chronosia it is hard to tell.'; },
     grFerns: function () { return 'Big curly ferns by the water.'; },
@@ -1544,6 +1564,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     ttHall: function () { return 'Far below, the Council Hall: a little white building with pillars.'; },
     ttBridge: function () { return 'The old bridge, small as a toy from up here.'; },
     ttRiver: function () { return 'The river winds through the valley, fast at one end and slow at the other.'; },
+    ttWheel: function () { return 'A brass wheel on a short post, with three number wheels in a window. It reads 267. It clicks once a year.'; },
     ttValleys: function (s) { return s.evening ? 'Eight valleys, each under its own stripe of sky. Lamps are lit in every one.' : 'Beyond the hills, more valleys: eight in all, each under its own stripe of sky.'; },
     ttSky: function () { return 'The sky is in stripes, each one a different colour.'; },
     ttDown: function () { return ''; },
@@ -2084,6 +2105,15 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       for (i = 0; i < 12; i++) { var ta = (i - 6) * 15 * Math.PI / 180; o += '<line x1="' + (d.x + Math.sin(ta) * d.rx * 0.7).toFixed(1) + '" y1="' + (d.y - Math.cos(ta) * d.ry * 0.7).toFixed(1) + '" x2="' + (d.x + Math.sin(ta) * d.rx * 0.8).toFixed(1) + '" y2="' + (d.y - Math.cos(ta) * d.ry * 0.8).toFixed(1) + '" stroke="#6b6559" stroke-width="1.4"/>'; }
       o += '<line data-sundial="shadow" x1="' + d.x + '" y1="' + d.y + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#2b2418" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>';
       o += '<polygon points="' + (d.x - 6) + ',' + (d.y + 2) + ' ' + (d.x + 6) + ',' + (d.y + 2) + ' ' + d.tip[0] + ',' + d.tip[1] + '" fill="#9a958a" stroke="#4d4840" stroke-width="1.5"/>'; }
+    else if (d.kind === 'plates') d.rects.forEach(function (b) { o += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + (b[2] - b[0]) + '" height="' + (b[3] - b[1]) + '" rx="2" fill="#c9a24a" stroke="#6b5220" stroke-width="1.4"/>' +
+      '<line x1="' + (b[0] + 7) + '" y1="' + ((b[1] + b[3]) / 2) + '" x2="' + (b[2] - 7) + '" y2="' + ((b[1] + b[3]) / 2) + '" stroke="#5a4418" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>'; });   // [129.3] the valley plates: their words are cut small, read only as faint lines
+    else if (d.kind === 'rope') o = '<path d="M' + d.from[0] + ',' + d.from[1] + ' Q' + ((d.from[0] + d.to[0]) / 2 + 18) + ',' + ((d.from[1] + d.to[1]) / 2) + ' ' + d.to[0] + ',' + d.to[1] + '" fill="none" stroke="#3b2a18" stroke-width="13" stroke-linecap="round"/><path d="M' + d.from[0] + ',' + d.from[1] + ' Q' + ((d.from[0] + d.to[0]) / 2 + 18) + ',' + ((d.from[1] + d.to[1]) / 2) + ' ' + d.to[0] + ',' + d.to[1] + '" fill="none" stroke="#b08a52" stroke-width="7" stroke-dasharray="9 6" stroke-linecap="round"/>';   // [129.3] a twisted rope
+    else if (d.kind === 'yearwheel') { var R = d.r; o = '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + R + '" fill="#c9a24a" stroke="#4d3a14" stroke-width="3"/>';
+      for (i = 0; i < 12; i++) { var ya = i * Math.PI / 6; o += '<line x1="' + (d.x + Math.cos(ya) * R * 0.55).toFixed(1) + '" y1="' + (d.y + Math.sin(ya) * R * 0.55).toFixed(1) + '" x2="' + (d.x + Math.cos(ya) * R * 0.92).toFixed(1) + '" y2="' + (d.y + Math.sin(ya) * R * 0.92).toFixed(1) + '" stroke="#6b5220" stroke-width="2"/>'; }
+      o += '<rect x="' + (d.x - R * 0.62) + '" y="' + (d.y - R * 0.28) + '" width="' + (R * 1.24) + '" height="' + (R * 0.56) + '" rx="4" fill="#2b2418"/><text x="' + d.x + '" y="' + (d.y + R * 0.19).toFixed(1) + '" font-size="' + (R * 0.46).toFixed(0) + '" font-family="Chakra Petch, sans-serif" font-weight="700" text-anchor="middle" fill="#ffd48a" letter-spacing="2">' + d.text + '</text>' +
+        '<rect x="' + (d.x - 8) + '" y="' + (d.y + R) + '" width="16" height="' + (R * 0.35).toFixed(0) + '" fill="#6b5220"/>'; }   // [129.3] the year wheel: three number wheels in a window, on a short post
+    else if (d.kind === 'glint') { var gs = 1.7; o = '<g class="cp-glint"><path d="M' + d.x + ',' + (d.y - 11 * gs) + ' L' + (d.x + 3 * gs) + ',' + (d.y - 3 * gs) + ' L' + (d.x + 11 * gs) + ',' + d.y + ' L' + (d.x + 3 * gs) + ',' + (d.y + 3 * gs) + ' L' + d.x + ',' + (d.y + 11 * gs) + ' L' + (d.x - 3 * gs) + ',' + (d.y + 3 * gs) + ' L' + (d.x - 11 * gs) + ',' + d.y + ' L' + (d.x - 3 * gs) + ',' + (d.y - 3 * gs) + ' Z" fill="#fffbe6"/><circle cx="' + d.x + '" cy="' + d.y + '" r="' + (4 * gs) + '" fill="#ffffff"/></g>'; }   // [129.3] a glint deep in the slow water
+    else if (d.kind === 'leaf') o = '<g class="cp-leaf" style="transform-origin:' + d.x + 'px ' + d.y + 'px"><path d="M' + (d.x - 30) + ',' + d.y + ' Q' + d.x + ',' + (d.y - 24) + ' ' + (d.x + 30) + ',' + d.y + ' Q' + d.x + ',' + (d.y + 24) + ' ' + (d.x - 30) + ',' + d.y + ' Z" fill="#8bb53f" stroke="#3d5a1a" stroke-width="3"/><line x1="' + (d.x - 27) + '" y1="' + d.y + '" x2="' + (d.x + 27) + '" y2="' + d.y + '" stroke="#3d5a1a" stroke-width="2"/></g>';   // [129.3] the leaf that never lands: it rocks, and sinks no lower
     else if (d.kind === 'shadow') o = '<line x1="' + d.from[0] + '" y1="' + d.from[1] + '" x2="' + d.to[0] + '" y2="' + d.to[1] + '" stroke="#2b2418" stroke-opacity=".45" stroke-width="' + d.w + '" stroke-linecap="round"/>';
     else if (d.kind === 'notches') { var nb = d.box, cw = (nb[2] - nb[0]) / 10, rh = (nb[3] - nb[1]) / 11;   // 9 rows of 10, a row of 4, then a small clock (story 2d)
       for (i = 0; i < 94; i++) { var cx = nb[0] + cw * (i % 10 + 0.5), cy = nb[1] + rh * (Math.floor(i / 10) + 0.5); o += '<line x1="' + cx.toFixed(1) + '" y1="' + (cy - rh * 0.3).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (cy + rh * 0.3).toFixed(1) + '" stroke="#6d6a62" stroke-opacity=".7" stroke-width="1.4"/>'; }
