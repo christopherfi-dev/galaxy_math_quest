@@ -51,3 +51,16 @@ Everything is **[Proposal]** unless it says [Source] or [Conflict].
 ## 6. New lines, all DRAFT
 
 Every new line is marked `DRAFT` in the code (search `TMW` and the TAMBER block). The main ones: the landing ("You land on Tamber, a small moon in Galaxy Metrica..."), each screen's arrival line (`TMW.arrive`), the "not yet" lines for Ilvo, Fessk, the dust, the cradle and the map frame, the escape, each puzzle's set-up, every "what your answer did" line, and the examples' words. The package's own words are marked [Source] where used.
+
+## 7. Version 130: the shutter asks the beats first (10 December)
+
+[Source: Marc, 10 December, agreed to the Proposal in section 5.] The child picks a way, types how many beats it will take, and only then pulls the lever.
+
+- **A wrong count** never runs. The child steps the way out slowly, with no lever pulled. The picture shows where those beats end (on the stones, or at the door). The words say "short of the door: this way takes more beats than that" or "you reach the door before your beats are done: fewer". They never say the count. It is a miss.
+- **A right count** runs. On the high treads (6) the shutter falls at beat 5: "Your count was right... This way is too slow." No miss. On the flat slabs (4) the child is through.
+- **After two misses, or "Show me":** the stepping game done together, then back to the shutter.
+- Leaving, or closing the game, during the ask comes back to the same way and the same ask. Typed: "high", "flat", a number, "watch".
+
+**Choices for Marc [Proposal]:**
+- **A. What a wrong count shows** (built): where those beats end, and "more" or "fewer" in words. Cost: the walker's spot hints at the answer (two treads for 4 beats). **B.** Only the words "That is not how many beats this way takes." Cost: the child learns less from the miss. **C.** Run the shutter anyway with the wrong count, so the child sees the truth. Cost: the run shows the real beats, so the count no longer matters.
+- **Whether watching the shutter needs counting too** (built: no; watching is free, as the package says).

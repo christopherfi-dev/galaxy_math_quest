@@ -511,7 +511,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 129.1</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 130</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -14654,17 +14654,38 @@ function tmShutterSvg(st) { st = st || {}; const lights = st.lights == null ? TM
   s += `<rect x="120" y="640" width="70" height="130" rx="10" fill="#7d6a55" stroke="#1c140c" stroke-width="6"/><line x1="155" y1="650" x2="${st.pulled ? 230 : 120}" y2="570" stroke="#5a3518" stroke-width="16" stroke-linecap="round"/>`;
   const lane = (y, n, beats, tall, key) => { let o = ''; const x0 = 300, w = (1560 - x0) / n; for (let i = 0; i < n; i++) { const x = x0 + i * w; o += `<rect x="${x + 10}" y="${y - (tall ? 120 : 30)}" width="${w - 20}" height="${tall ? 120 : 30}" rx="10" fill="${tall ? '#9b8d7c' : '#b3a691'}" stroke="#1c140c" stroke-width="6" data-k="${key}${i}"/>`;
       for (let d = 0; d < beats; d++) o += `<circle cx="${x + w / 2 + (d - (beats - 1) / 2) * 34}" cy="${y - (tall ? 70 : 15)}" r="11" fill="#ffd34d" stroke="#1c140c" stroke-width="3"/>`; } return o; };
+  if (st.pick) s += `<rect x="290" y="${st.pick === 'high' ? 405 : 715}" width="1280" height="${st.pick === 'high' ? 150 : 60}" rx="18" fill="none" stroke="#ffd34d" stroke-width="10" stroke-dasharray="26 14"/>`;      /* [130] the way the child picked */
   s += lane(540, TMSH.high[0], TMSH.high[1], true, 'h') + lane(760, TMSH.flat[0], TMSH.flat[1], false, 'f');
   if (st.walker) s += `<circle cx="${st.walker[0]}" cy="${st.walker[1]}" r="34" fill="#4aa8e0" stroke="#fff" stroke-width="6"/>`;
   return s; }
 function tmShutterOpen() { const p = TM(); if (p.sh.done) return tmSay('The shutter is held open by the keeper\'s catch. The way to the Cold Store is open.');      /* DRAFT */
-  TAM.job = { kind: 'shutter' }; tmJobShow('tu3', tmShutterSvg()); tmShutterDesk();
+  TAM.job = { kind: 'shutter' }; tmJobShow('tu3', tmShutterSvg()); if (p.sh.way) return tmShutterAsk(p.sh.way);      /* [130] the child left (or closed the game) while counting: the same way, the same ask */ tmShutterDesk();
   say('The low doorway, close up. Pull the lever, and the shutter lifts, then falls by itself: five lights over the door, and one goes out at each beat. Two ways lead to the door: three high treads, or four flat slabs. The keepers marked each stone with a dot for every beat it takes.'); }      /* DRAFT */
-function tmShutterDesk() { const p = TM(); tmJobDesk([['Watch the shutter', () => tmShutterWatch()], ['Go by the high treads', () => tmShutterRun('high'), 1], ['Go by the flat slabs', () => tmShutterRun('flat'), 1], p.sh.miss > 0 && ['Show me', () => tmShutterHelp()], ['Leave it', () => tmLeaveJob()]]); }
+function tmShutterDesk() { const p = TM(); p.sh.way = null; if (TAM.job) TAM.job.ask = null; tmJobDesk([['Watch the shutter', () => tmShutterWatch()], ['Go by the high treads', () => tmShutterAsk('high'), 1], ['Go by the flat slabs', () => tmShutterAsk('flat'), 1], p.sh.miss > 0 && ['Show me', () => tmShutterHelp()], ['Leave it', () => tmLeaveJob()]]); }
+/* [130] the beats first [Marc, 10 December: agreed to the builder's Proposal]: the child picks a way, says how many beats it will take, and only then runs it.
+   A wrong count never runs: the child steps it out slowly (no lever, no lights), and the picture shows where those beats end; the words say
+   short of the door or past it, never the count. A right count runs: the slow way is too slow (no miss: the count was right), the quick way is through. */
+function tmShutterAsk(way, quiet) { const p = TM(); p.sh.way = way; save(); TAM.job.ask = way; if (!quiet) tmJobSvg(tmShutterSvg({ pick: way }));
+  if (!quiet) say(way === 'high' ? 'The high treads. Before you pull the lever: how many beats will this way take, from the lever to the door?' : 'The flat slabs. Before you pull the lever: how many beats will this way take, from the lever to the door?');      /* DRAFT */
+  widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p><div class="row"><span class="note">Beats</span><input id="tmsb" type="number" min="1" max="30" inputmode="numeric" style="width:4.2em;font-size:1.3rem;text-align:center"><button class="btn" type="button" id="tmsgo">Pull the lever</button></div><div class="row"><button class="btn quiet" type="button" id="tmsother">Choose again</button>${p.sh.miss > 0 ? '<button class="btn quiet" type="button" id="tmsh">Show me</button>' : ''}<button class="btn quiet" type="button" id="tmsx">Leave it</button></div>`);
+  const go = () => { if (NET && NET.moved) return; tmShutterCount($('tmsb').value); };
+  $('tmsgo').onclick = go; $('tmsb').onkeydown = e => { if (e.key === 'Enter') go(); }; $('tmsother').onclick = () => { tmJobSvg(tmShutterSvg()); say('Which way will you take?'); tmShutterDesk(); };      /* DRAFT */
+  if ($('tmsh')) $('tmsh').onclick = () => { p.sh.way = null; save(); tmShutterHelp(); }; $('tmsx').onclick = () => tmLeaveJob(); }
+function tmShutterCount(v) { const p = TM(), way = p.sh.way; if (!way) return; const n = Math.round(+String(v).trim());
+  if (!(n >= 1)) return say('Type a number of beats first.');      /* DRAFT */
+  const L = way === 'high' ? TMSH.high : TMSH.flat, right = L[0] * L[1];
+  if (n === right) { p.sh.way = null; save(); TAM.job.ask = null; return tmShutterRun(way, n); }
+  p.sh.miss++; p.sh.counts = (p.sh.counts || []).concat([[way, n]]).slice(-20); save(); beep(140, .25, 'square');
+  const x0 = 300, w = (1560 - x0) / L[0], k = n / L[1], at = k >= L[0] ? [1600, way === 'high' ? 380 : 700] : [x0 + k * w, way === 'high' ? 380 : 700];
+  tmJobSvg(tmShutterSvg({ pick: way, walker: at }));
+  say(n < right ? `You step it out slowly, with no lever pulled. When your ${n} beat${n === 1 ? '' : 's'} are done, you are still on the ${way === 'high' ? 'treads' : 'slabs'}, short of the door. This way takes more beats than that.`
+    : `You step it out slowly, with no lever pulled. You reach the door before your ${n} beats are done. This way takes fewer beats than that.`);      /* DRAFT: what the answer did, never the count */
+  if (p.sh.miss >= 2) { p.sh.way = null; save(); return setTimeout(() => tmShutterHelp(), 2400); }
+  tmShutterAsk(way, true); }
 function tmShutterWatch() { let b = 0; TAM.job.busy = true; tmJobDesk([]); tmJobSvg(tmShutterSvg({ lights: 5, down: 0, pulled: 1 })); say('You pull the lever and step back to watch. The shutter lifts.');
   const go = () => { b++; beep(300, .08); tmJobSvg(tmShutterSvg({ lights: 5 - b, down: b >= 5 ? 1 : 0, pulled: 1 })); if (b < 5) return setTimeout(go, 650); beep(70, .4, 'sawtooth'); TAM.job.busy = false; say('Beat 5: the last light goes out, and the shutter thuds down.'); tmShutterDesk(); };      /* DRAFT */
   setTimeout(go, 650); }
-function tmShutterRun(way) { const p = TM(), L = way === 'high' ? TMSH.high : TMSH.flat, y = way === 'high' ? 380 : 700, x0 = 300, w = (1560 - x0) / L[0]; let b = 0; TAM.job.busy = true; tmJobDesk([]);
+function tmShutterRun(way, counted) { const p = TM(), L = way === 'high' ? TMSH.high : TMSH.flat, y = way === 'high' ? 380 : 700, x0 = 300, w = (1560 - x0) / L[0]; let b = 0; TAM.job.busy = true; tmJobDesk([]);
   const pos = beat => { const k = Math.min(L[0], beat / L[1]); return [x0 + k * w + (k < L[0] ? 0 : 60), y]; };
   tmJobSvg(tmShutterSvg({ lights: 5, down: 0, pulled: 1, walker: [200, y] })); say(way === 'high' ? 'You pull the lever, and run for the high treads.' : 'You pull the lever, and run for the flat slabs.');      /* DRAFT */
   const go = () => { b++; beep(300, .08); const arrived = b >= L[0] * L[1], shut = b >= TMSH.open;
@@ -14672,7 +14693,7 @@ function tmShutterRun(way) { const p = TM(), L = way === 'high' ? TMSH.high : TM
       say(`Beat ${b}: you duck under the shutter, with ${5 - b} light still glowing. More stones, but a quicker way! On the other side, you push up the keeper's catch. The shutter stays open.`);      /* DRAFT */
       return tmJobDesk([['Into the Cold Store', () => { tmLeaveJob(); TAM.api.place('tc09', 420, 880, 'right'); tmSay(TMW.arrive.tc09); }, 1]]); }
     tmJobSvg(tmShutterSvg({ lights: 5 - b, down: shut ? 1 : 0, pulled: 1, walker: pos(b) }));
-    if (shut) { TAM.job.busy = false; beep(70, .4, 'sawtooth'); p.sh.miss++; save(); say(`Beat 5: the last light goes out, and the shutter thuds down in front of you. You still had ${L[0] * L[1] - 5} beat to go. You are safe on the ledge, and the lever springs back.`);      /* DRAFT: what the answer did */
+    if (shut) { TAM.job.busy = false; beep(70, .4, 'sawtooth'); if (!counted) p.sh.miss++; save(); say(counted ? `Your count was right: ${counted} beats. But at beat 5 the last light goes out, and the shutter thuds down in front of you. This way is too slow. You are safe on the ledge, and the lever springs back.` : `Beat 5: the last light goes out, and the shutter thuds down in front of you. You still had ${L[0] * L[1] - 5} beat to go. You are safe on the ledge, and the lever springs back.`);      /* DRAFT: what the answer did; [130] a right count on the slow way is not a miss */
       if (p.sh.miss >= 2) return setTimeout(() => tmShutterHelp(), 2000); return tmShutterDesk(); }
     setTimeout(go, 650); };
   setTimeout(go, 650); }
@@ -14762,6 +14783,9 @@ function tmLiftHelp() { const p = TM(), L = p.l; let right = [], left = 'jar', s
 
 /* ---------- typed words on Tamber ---------- */
 function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0], rest = tk.slice(1);
+  if (TAM.job && TAM.job.kind === 'shutter' && !TAM.job.busy) {      /* [130] the shutter's steps, typed */
+    const num = (text.match(/\b\d+\b/) || [])[0]; if (TAM.job.ask && num) { out(null); return tmShutterCount(num); }
+    if (/\bhigh\b|\btreads?\b/.test(text)) { out(null); return tmShutterAsk('high'); } if (/\bflat\b|\bslabs?\b/.test(text)) { out(null); return tmShutterAsk('flat'); } if (/\bwatch\b/.test(text) && !TAM.job.ask) { out(null); return tmShutterWatch(); } }
   if (TAM.job) return out('Finish this first. Or tap Leave it.');
   if (verb === 'fly' || (verb === 'leave' && TMR[p.room] && TMR[p.room].out)) return leaveTamber(out);
   if (/^(hum|sing)$/.test(verb)) { if (p.room === 'tc02') return (out(null), TMT['tc02.lanterns']()); if (p.room === 'tc07') return (out(null), TMT['tc07.great_lantern']()); if (p.room === 'tc08') return (out(null), TMT['tc08.seal']()); return out('You hum, low and steady. The wind carries it away.'); }      /* DRAFT */
