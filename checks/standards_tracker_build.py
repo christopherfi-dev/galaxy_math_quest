@@ -585,10 +585,24 @@ for x in ROWS:
         x["note"] = "Opened from My ship, so it stayed when the six-room ship was retired (version 113)."
     elif x["id"].startswith("SD-") and not x["id"].startswith("SD-J"):
         x["status"] = "retired (v113)"
+        if "stardust_test" in x["checked by"]:      # [139, the main thread's ask] the old ship's play test was removed (9785b86): a retired row names no test of its own
+            x["checked by"] = "— (the old ship's play test was removed in 9785b86; the live job's row names its test)"
         x["note"] = ("Retired in version 113: Tally Station replaced the six-room ship. Its code is still in the file; no child can reach it. "
                      + ({"SD-2": "Its chart lives on in TA-4.", "SD-5": "Its tanks live on in TA-12.", "SD-7": "Lives on in TA-8.",
                          "SD-8": "Lives on in TA-14.", "SD-3": "Its idea lives on in TA-3.", "SD-6": "J9 (TA-9) replaces the locker."}.get(x["id"], ""))).strip()
 
+
+# ---------------------------------------------------------------- version 128: Tally Station's examples come after a miss; version 139: Hethra
+for x in ROWS:
+    if x["id"].startswith("TA-H"):
+        x["what the child does"] = "A worked page, done together (I do, we do, you do), about another quantity; opened from the Bag, or as help after a miss in its job; then an offered check."
+    elif x["id"].startswith("TA-") and x["id"] != "TA-R":
+        x["note"] = (x["note"] + " Since version 128, help comes after a miss: the job opens first, with \"Show me\"; after a second miss its example is done together (checks/tally_help_test.js).").strip()
+r("HE-1", "Hethra (Databa's second world) · the Grit Stone square", "Databa", "D1: The storm watch",
+  "Reads three live storms (the grit's side, not the streamer's), drops a pebble in that side's jar; counts each jar on the cloth; fills the pebble board, one pebble for two storms; which side brought the most, and how many more storms than the fewest.",
+  "A picture graph with a key of 2 (rows of eight; counts 2 to 16, the largest 10 or more); how many more, in storms.", "3.MD.3", "", 2, "live v139", "yes (seeded)",
+  "hethra_test.js", "none (land on Hethra from Galaxy Databa)", "— (the words key and difference; Hands Day's keepsake card is slice 2)", "heD1",
+  "Version 139, slice 1 [Proposal: the Databa writer's package]. Placeholder pictures. Help after a miss: the calves and Hussa's loom, done together. python3 -I checks/hethra_numbers_check.py.")
 
 # The skills bank: each of the 72 skills, matched by its name [Proposal]. Not one is asked of a child today.
 BANK = {"count_on": "2.NBT.2 (below)", "count_back": "2.NBT.2 (below)", "add_1digit": "2.OA.2 (below)",
@@ -634,7 +648,7 @@ TITLES = ["1. The KIS Station (15 tasks, a secret, the battle)", "2. The asteroi
           "3. Quick practice on the planets", "4. Planet Voltara (Galaxy Numerix)",
           "5. Galactic Trade and the 20 small worlds (Galaxy Numerix)", "6. Planet Chronosia (Galaxy Metrica)",
           "7. Planet Brindaro (was Lengthar) (Galaxy Metrica)", "8. Planet Xylophora (Galaxy Metrica)",
-          "9. Operation Stardust (Galaxy Databa)",
+          "9. Galaxy Databa: Operation Stardust (Tally Station) and Hethra",
           "10. Algora, the big world (Galaxy Patternox): a test page, not on the class link",
           "11. Planned: designed, not built", "12. Retired: no longer reachable"]
 
@@ -645,7 +659,7 @@ def grp(x):
         return 10
     if x["status"].startswith("retired"):
         return 11
-    for n, pre in enumerate(["ST-", "BELT-", "QP-", "VO-", ("TR-", "SW-"), "CH-", "LE-", "XY-", ("TA-", "SD-"), "AL-"]):
+    for n, pre in enumerate(["ST-", "BELT-", "QP-", "VO-", ("TR-", "SW-"), "CH-", "LE-", "XY-", ("TA-", "SD-", "HE-"), "AL-"]):
         if i.startswith(pre):
             return n
     return None
