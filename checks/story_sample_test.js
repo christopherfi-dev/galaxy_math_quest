@@ -416,7 +416,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     want(`${name}: the word book holds "place value" and "total", each with the child's moment`, /place value/.test((wb.placevalue || {}).m || '') && /each street's total/.test((wb.total || {}).m || ''), JSON.stringify(wb));
     await p.evaluate(() => { try { closeToy(); } catch (e) {} }); await p.click('#m_words'); await sleep(300);
     const book = await p.evaluate(() => ({ vis: !!$('wordbook') && getComputedStyle($('wordbook')).display !== 'none', txt: $('wordbook').innerText, pics: $('wordbook').querySelectorAll('svg').length }));
-    want(`${name}: the word book opens from More, with its words, moments and tiny pictures`, book.vis && /place value/.test(book.txt) && /total/.test(book.txt) && /You found each street's total/.test(book.txt) && book.pics === 2, book);
+    want(`${name}: the word book opens from More, with its words, moments and tiny pictures`, book.vis && /place value/.test(book.txt) && /total/.test(book.txt) && /You found each street's total/.test(book.txt) && /estimate/.test(book.txt) && book.pics === 3, JSON.stringify(book));
     await T.shot(`story_${name}_wordbook`);
     if (full) { await p.reload(); await sleep(1500); await T.readAll(); want('the word book keeps its words after a reload', await p.evaluate(() => !!(S.words && S.words.placevalue && S.words.total))); }
     want(`${name}: no page errors (V)`, !errs.length, errs.join(' | ')); await ctx.close(); }

@@ -7131,7 +7131,7 @@ const ENDTITLE = ['Voltara is worse off', 'Power, but not happy', 'Happy, but sh
 function planetState() { const v = V(), d = lastDay(); if (!d) return v.plan ? 'The lights are on in the places you chose. The first night has not passed yet.' : 'The city is dark.';
   return `${ENDING[verdict(d)]} There are ${moodSay(d)}. The tower holds ${num(d.actual)}.${v.smoke ? ' Smoke hangs in the sky.' : ''}`; }
 const num = n => n.toLocaleString('en');
-function vWin(flag, text, gold) { closeToy(); if (flag) V()[flag] = true; if (flag === 'final' && V().finalDay == null) V().finalDay = V().day; save(); drawStatus(); chime(); card(gold ? 'gold' : undefined); say(text); }
+function vWin(flag, text, gold) { closeToy(); if (flag) V()[flag] = true; if (flag === 'final' && V().finalDay == null) V().finalDay = V().day; save(); drawStatus(); chime(); card(gold ? 'gold' : undefined); String(text).split('\n\n').forEach(x => say(x)); }   /* DRAFT [story sample builder 134.3] a long win line comes in parts: each part fits the words box */
 const VSEE = { river: 'The river sparkles like diamonds. A Gumblefish giggles in the water.', plaza: 'A wide plaza. A tall tower stands dark. A notice flaps on a post.', homes: 'Round houses and tall thin ones. Not one window is lit.', shops: 'Shops, a theatre and a big wheel. All of it is still.',
   works: 'Factories and a silent solar plant.', hall: 'Three councillors look up. They seem tired, and glad to see you.', tunnel: 'Cold air. A thick cable hums on the wall.', hollow: 'A hidden town, deep under the hill! Shelves of rock, and on them... tiny houses, each with one tiny light.' };
 /* MUD RATS: an ambush in a dark street.
@@ -7403,15 +7403,16 @@ function logStep() { const w = widget, v = V(), first = !v.lost, pp = w.pp, on =
     v.hist = (v.hist || []).concat([d]); v.smoke = pp.smoke; v.day++; v.supply = w.actual;
     S.log.push({ what: `Morning report, day ${v.day}`, skill: 'Find the difference, then add', result: `${moodSay(d)} (goal ${GOAL}), tower ${num(w.actual)} (goal 1,650)` });
     const head = `Day ${v.day}. ${d.okP ? 'The people are happy' : 'The people are not happy'}: ${moodSay(d)}. The goal is ${GOAL}. ${w.lost ? `The tower is full at ${num(CAP)}. ${num(w.lost)} energy was lost. ` : ''}The tower holds ${num(w.actual)}${d.okE ? '.' : ', less than the 1,650 you found.'}`;
-    if (first) return vWin('lost', `${head} And 240 energy vanished in the night: 30 every hour. Nobody in the city used it. Where does it go? Lumi frowns. "Will you listen for a hum, at the east end of Factory Row?"`);
+    if (first) return vWin('lost', `${head}\n\nAnd 240 energy vanished in the night: 30 every hour. Nobody in the city used it. Where does it go?\n\nLumi frowns. "Will you listen for a hum, at the east end of Factory Row?"`);
     /* [v104] THE CHAPTER CLOSES.  [Source: Marc, 2026-11-27, on Grok's feedback: "I agree on most of this" and "Do your recommendations"] Before, the hint said
        "make today's plan" for ever, and the way out was easy to miss. The first morning both goals are met (after the Council's choice), the Council says so, in the
        story, and points to the ship. The plan table stays open. [Proposal] a card for it. */
     if (v.final && v.finalDay == null) v.finalDay = v.day;      /* a game saved before version 104: count from now */
     const shine = !!(v.final && d.okP && d.okE && !v.shone); if (shine) { v.shone = v.day; S.log.push({ what: 'Voltara shines', quest: true, skill: 'Both goals in one day', result: `${moodSay(d)}, tower ${num(w.actual)}` }); }
     closeToy(); save(); drawStatus(); if (shine) { chime(); card(undefined, 'For making Voltara shine.'); }
-    say(`${head}${w.theft ? ' 240 went missing again.' : ''} ${shine ? 'Lumi and the Council come out to the tower. "Voltara shines! Our people are happy, and the tower is strong. We can make our own plans now. Other worlds need you, Commander." Lumi presses a card into your hand. Your ship waits in the Landing Meadow. Fly on, or stay and plan another day.'
-      : v.shone ? (d.okP && d.okE ? 'Voltara shines again. Your ship waits in the Landing Meadow. Or plan another day.' : 'The city needs a plan for today. Your ship waits in the Landing Meadow when you are ready.') : 'The city needs a plan for today.'}`); }; }
+    /* DRAFT [story sample builder 134.3] the morning in parts, each fitting the words box: the tower log first, then what happens */
+    `${head}${w.theft ? ' 240 went missing again.' : ''}\n\n${shine ? 'Lumi and the Council come out to the tower. "Voltara shines! Our people are happy, and the tower is strong. We can make our own plans now. Other worlds need you, Commander."\n\nLumi presses a card into your hand. Your ship waits in the Landing Meadow. Fly on, or stay and plan another day.'
+      : v.shone ? (d.okP && d.okE ? 'Voltara shines again. Your ship waits in the Landing Meadow. Or plan another day.' : 'The city needs a plan for today. Your ship waits in the Landing Meadow when you are ready.') : 'The city needs a plan for today.'}`.split('\n\n').forEach(x => say(x)); }; }
 /* THE ENDING SUMMARY: your effect on this planet. Shown when you fly away. You can stay, or come back later, and change it. */
 function liftOff() { reportHomeSoon('voltara'); S.mode = 'space'; S.at = 'numerix'; SP.x = GAL.numerix.x + .07; SP.y = GAL.numerix.y + .04; SP.to = null; SP.zoom = 0; save(); }
 function startEnding() { const v = V(), d = lastDay(), both = v.hist.filter(x => x.okP && x.okE).length; widget = { kind: 'ending' };
