@@ -6,6 +6,7 @@
 //      (so the cadet cannot walk through it); KX8 pieces likewise (rooms_dress_test checks them too);
 //   4. every exit, gate and board code is set; the board's 19 screens and 8 places are all there;
 //   5. no page errors, and every screen's picture loads.
+//   6. [129.2] the cadet is never hidden behind a person at a stand point, day and evening (its picture box against each person nearer the viewer).
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'docs');
 const TYPES = { '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json' };
@@ -40,6 +41,21 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   const need = ['KA1', 'KA2', 'KA3', 'KA4', 'KB1', 'KB2', 'KB3', 'KB4', 'KC1', 'KC2', 'KC3', 'KC4', 'KD1', 'KD2', 'KD3', 'KD4', 'KN1', 'KN2', 'KN3', 'KP1', 'KP2', 'KP3', 'KP4', 'KP5', 'KP6', 'KP7', 'KP8'];
   ok(need.every(k => r.boards.includes(k)), `every screen and place of the board is on the page (${r.rooms.length} rooms)${need.filter(k => !r.boards.includes(k)).length ? '; missing ' + need.filter(k => !r.boards.includes(k)) : ''}`);
   ok(r.rooms.every(x => x.loaded) && !miss.length, `every picture loads${miss.length ? ': missing ' + miss.slice(0, 5).join(', ') : ''}${r.rooms.filter(x => !x.loaded).map(x => ' ' + x.id).join('')}`);
+  // 6. [129.2] the cadet is never hidden behind a person: at every stand point and start, day and evening, the cadet's picture box
+  //    against each person nearer the viewer (Marc's people, their front view), and each painted thing the game draws over a cadet behind it; more than a fifth covered is a fault
+  const hid = await p.evaluate(() => { const A = GMQRooms, res = [], dh = (R, y) => { const d = R.depth, t = (y - d.yBack) / (d.yFront - d.yBack); return d.hBack + (d.hFront - d.hBack) * t; };
+    for (const id in A.ROOMS) { const R = A.ROOMS[id]; if (R.world !== 'chrono' || !R.props) continue; const people = R.props.filter(q => q.who); if (!people.length) continue;
+      const pts = R.spots.filter(s => s.stand).map(s => [s.id, s.stand]).concat([['start', [R.start.x, R.start.y]]]);
+      for (const ev of [false, true]) { const shown = people.filter(q => !q.only || (q.only === 'evening' ? ev : q.only === 'day' ? !ev : true));
+        pts.forEach(([sid, st]) => { const h = dh(R, st[1]), w = h * 0.45, cb = [st[0] - w / 2, st[1] - h, st[0] + w / 2, st[1]];
+          shown.forEach(q => { if (q.y <= st[1]) return; const m = A.peopleMeta[q.who].front, P = A.people[q.who], ph = dh(R, q.y) * P.cm / 130 * m[1], pw = ph * m[0], pb = [q.x - pw * m[2], q.y - ph, q.x + pw * (1 - m[2]), q.y];
+            const f = Math.max(0, Math.min(cb[2], pb[2]) - Math.max(cb[0], pb[0])) * Math.max(0, Math.min(cb[3], pb[3]) - Math.max(cb[1], pb[1])) / (w * h);
+            if (f > 0.2) res.push(`${id}${ev ? ' (evening)' : ''}: at ${sid} ${Math.round(f * 100)}% behind ${q.id}`); });
+          (R.fronts || []).forEach(fr => { if (fr.base <= st[1]) return; const xs = fr.poly.map(q => q[0]), ys = fr.poly.map(q => q[1]), pb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];      /* the painted things the game draws over a cadet behind them */
+            const f = Math.max(0, Math.min(cb[2], pb[2]) - Math.max(cb[0], pb[0])) * Math.max(0, Math.min(cb[3], pb[3]) - Math.max(cb[1], pb[1])) / (w * h);
+            if (f > 0.2) res.push(`${id}${ev ? ' (evening)' : ''}: at ${sid} ${Math.round(f * 100)}% behind a painted thing (front, base ${fr.base})`); }); }); } }
+    return res; });
+  ok(!hid.length, `the cadet is never hidden behind a person or a painted thing at a stand point (day and evening)${hid.length ? ': ' + hid.join('; ') : ''}`);
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
   await b.close(); server.close(); console.log(fails ? `\n${fails} FAILED` : '\nALL PASSED'); process.exit(fails ? 1 : 0);
 })();
