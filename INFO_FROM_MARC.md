@@ -2364,3 +2364,9 @@ These are Marc's words, tidied. They are not on the form above.
 - **From the main thread's decision on Marc's word** (item 6 above: "B"). [Source]
 - **Done:** her first words stay, with no finished example. A wrong plan on her sheet now says what the plan did (where the child and the top would be at the child's minutes). After two misses, "Do one together": her gran's candle and snail, done together (I do the first hour, we do the second, you do when they meet). Its numbers are never the child's own (checked on 20,000 cadets). Build note: `design/chronosia/GMQ_Chronosians_Build_129_2026-12-09.md`, §129.4.
 - **For Marc [Proposal]:** keep her "Hint" nudges beside "Show me"; her new line "Talk to me again when you are ready to climb." (DRAFT).
+
+
+## 10 December, night: pause again (Marc)
+
+- **Marc:** "We may need to pause things again. My wife is using Claude... I don't want to waste [the] entire five hour limit while she's using it. So we may need to find a natural stopping point for this project until I come back and say go..."
+- **Done:** every thread was told to commit, note where it stopped, push and stop. The full run was stopped. The restart steps are in the main handoff §3.000.
