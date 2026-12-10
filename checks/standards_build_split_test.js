@@ -44,7 +44,7 @@ const { chromium } = require('playwright'); const path = require('path');
     const cards1 = await p.evaluate(() => S.cards.length); ok(cards1 === cards0 + 1, 'the count earns its card, as before');
     expect(await say('look post'), /The cutters wait at the survey post\. The big rectangle of skin is too heavy to carry in one piece\./, 'the post\'s look'); ok(await p.evaluate(() => !widget), 'looking does not open the question');
     await say('use post'); const desk = await p.locator('#toy').innerText();
-    expect(desk, new RegExp(`A finished example\\.[\\s\\S]*3 by 6[\\s\\S]*They measured the strips: ${o.a} by ${o.b1}, and ${o.a} by ${o.b2}\\. How many squares are in the whole big rectangle\\?`), 'the question');
+    ok(!/finished example/i.test(desk), 'v132: no finished example first (the mat comes after a miss)'); expect(desk, new RegExp(`They measured the strips: ${o.a} by ${o.b1}, and ${o.a} by ${o.b2}\\. How many squares are in the whole big rectangle\\?`), 'the question');
     ok(!new RegExp(`\\b${o.P}\\b`).test(desk), 'the desk does not hold the answer'); ok(!new RegExp(`${o.a} by ${o.b}\\b`).test(desk) && !/plan says/.test(desk), 'the question does not name the whole rectangle\'s sides (a child who knows the fact would skip the split)');
     ok(await p.locator('#stageview svg').count() === 1 && await p.locator('#toy svg').count() === 0, 'the strips are in the picture area, not on the desk'); await shot('1_strips');
     await type(o.a * o.b1); expect(await p.locator('#msg').innerText(), /^That is one strip\. The whole big rectangle is both strips together\.$/, 'one strip\'s squares');
