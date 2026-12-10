@@ -112,7 +112,7 @@ const { chromium } = require('playwright'); const path = require('path');
       await p.evaluate(() => { const c = C(); c.fk = { gears: 1 }; S.inv.push('lantern'); save(); }); await say('go to cave'); await say('use passage'); ok(await p.evaluate(() => widget && widget.kind === 'tide'), 'an old save past the old gear door still reads the tide once'); await step(lastSafe); await p.waitForTimeout(500); ok(await at() === 'shop', 'then goes straight down, with no second gear door');
       await shot('8_old_save');
     } catch (e) { bad.push(`${name}: stopped: ${String(e.message).split('\n')[0]}`); }
-    { const rude = await p.evaluate(t => t.filter(x => rude(x)), said); if (rude.length) bad.push(name + ': unkind words: ' + rude.join(' | ')); }
+    { const rude = await p.evaluate(t => t.filter(x => rude(x.replace(/\b\d{1,2}:\d{2}\b/g, ''))), said);      /* [11 December, the main thread] clock times are left out: rude() reads "4:55" as letters (4 = a, 5 = s) */ if (rude.length) bad.push(name + ': unkind words: ' + rude.join(' | ')); }
     await p.context().close(); }
   { // ---- ANOTHER ORDER: Xylophora's sand first, before anyone mentions a lantern; Voltara's own glow stone (no trader); the Keeper never asked
     const name = 'other order', p = await open(name, 1180, 745), ok = (c, what) => { if (!c) bad.push(`${name}: ${what}`); }, expect = (got, re, what) => { if (!re.test(String(got))) bad.push(`${name}: ${what}: got "${got}"`); };
