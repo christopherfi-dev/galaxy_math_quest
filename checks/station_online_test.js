@@ -4,7 +4,8 @@
 //   - Star Map (Marc's design of 2026-11-21): the task told first; the kinds of star; paint all 24 by tapping; the values only after painting;
 //     a path through 10 to 14 stars; add up the radiation; 2,000 cadets' maps checked (stars far enough apart to tap)
 //   - Target Practice: throws land where aimed, or next door; the total is never shown; a wrong sum, too few, odd, past 40, then an even total from 32 to 40
-//   - Power Allocation (Marc's page 5-2; v124.10, Marc 5 December): the gem trader's crate done together; then tap only: open a bin, tap the table;
+//   - Power Allocation (Marc's page 5-2; v124.10, Marc 5 December): [v131] the power table opens first, with a quiet "Show me"; the gem trader's crate,
+//     done together, comes on "Show me" and goes back to the table; then tap only: open a bin, tap the table;
 //     no third 1000 to move; the wrong systems named (too little, too much); a block sent back; kept on leaving and on reload; old typed values start fresh
 //   - the teacher switch brings back the real-life steps and codes, and the purple markers
 // Run: node checks/station_online_test.js
@@ -64,7 +65,8 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.fill('#ans', String(sum)); await check(); ok(await done('target'), 'target practice passes with ' + sum); await p.evaluate(() => { Math.random = window._r; });
     // ---- Power Allocation  [Source: Marc's page 5-2; Marc, 2026-12-05, "Agree"]: tap only. Two 1000s, twenty-two 100s, twenty-four 10s, twenty 1s on the table.
     //      First the gem trader's crate, done together (she puts in five 100-bags, the child five more while she counts, then the child finishes with 10-bags).
-    await open('alloc'); expect(await p.locator('#toy').innerText(), /a gem trader is packing a crate\. "A buyer wants 1,040 gems,"[\s\S]*no 1000-bag left/, 'the gem trader comes first');
+    await open('alloc'); ok(await p.evaluate(() => widget.pic.kind === 'bench' && $('hxshow') && $('hxshow').textContent === 'Show me' && $('hxshow').classList.contains('quiet')), 'v131: the power table opens first, with a quiet "Show me"');
+    await p.click('#hxshow'); await p.waitForTimeout(150); expect(await p.locator('#toy').innerText(), /a gem trader is packing a crate\. "A buyer wants 1,040 gems,"[\s\S]*no 1000-bag left/, 'the gem trader comes on "Show me"');
     ok(await p.evaluate(() => olPicOn() && widget.pic.kind === 'gems' && $('place').textContent === 'The gem trader\'s crate'), 'her crate fills the picture');
     ok(!(await p.locator('#toy input').count()), 'no boxes to type in');
     await p.waitForFunction(() => S.olGem && S.olGem.step === 1, null, { timeout: 8000 }); ok(await p.evaluate(() => S.olGem.c.join() === '5,0'), 'she puts in five 100-bags herself');
@@ -72,7 +74,8 @@ const { chromium } = require('playwright'); const path = require('path');
     expect(await p.evaluate(() => { const w = widget.gemWait; widget.gemTap('t', 0); return w + ' ' + S.olGem.c.join(); }), /^true 5,0$/, 'a tap before her next words moves nothing (v124.13)');
     await p.waitForFunction(() => /Five more 100-bags/.test($('gemq').textContent), null, { timeout: 3000 });
     await gTap('t', 1); ok(await p.evaluate(() => widget.bub === 'The 100-bags first. Count with me.' && S.olGem.c.join() === '5,0'), 'in the step done together, a 10-bag waits');
-    await p.click('#leave'); await open('alloc'); ok(await p.evaluate(() => S.olGem.step === 1 && S.olGem.c.join() === '5,0' && widget.pic.kind === 'gems'), 'leaving and coming back keeps her crate');
+    await p.click('#leave'); await p.waitForTimeout(100); ok(await p.evaluate(() => widget.pic.kind === 'bench'), 'v131: her "Back to the power table" goes back to the job');
+    await p.click('#hxshow'); await p.waitForTimeout(150); ok(await p.evaluate(() => S.olGem.step === 1 && S.olGem.c.join() === '5,0' && widget.pic.kind === 'gems'), 'leaving and coming back keeps her crate');
     for (let i = 0; i < 4; i++) await gTap('t', 0); ok(await p.evaluate(() => widget.bub === '900'), 'she counts each bag the child puts in: ' + await p.evaluate(() => widget.bub));
     await gTap('t', 0); ok(await p.evaluate(() => widget.bub === '1,000!'), 'ten 100-bags: 1,000'); expect(await p.locator('#gemq').innerText(), /That is as many gems as one 1000-bag/, 'ten 100-bags are as many as a 1000-bag');
     expect(await p.evaluate(() => { const w = widget.gemWait; widget.gemTap('t', 1); return w + ' ' + S.olGem.c.join(); }), /^true 10,0$/, 'after "1,000!", a tap waits for her next words (v124.13)');
