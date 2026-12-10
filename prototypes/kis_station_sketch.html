@@ -9421,7 +9421,7 @@ function lRodSvg(w) { const X = f => 100 + f * 800, marks = w.marks.map(m => `<l
     <rect x="60" y="250" width="880" height="26" fill="#8b6f45" stroke="${INK}" stroke-width="2"/><rect x="90" y="276" width="22" height="110" fill="#8b6f45"/><rect x="888" y="276" width="22" height="110" fill="#8b6f45"/>
     <g transform="translate(0 40)"><rect x="${X(0)}" y="112" width="800" height="60" rx="8" fill="#d9a66b" stroke="${INK}" stroke-width="3"/><text x="${X(0)}" y="92" text-anchor="middle" font-size="32" font-weight="700" fill="${INK}">0</text><text x="${X(1)}" y="92" text-anchor="middle" font-size="32" font-weight="700" fill="${INK}">1 metre</text>
     ${marks}${pend}</g></svg>`; }
-function lRod() { const c = LEN(), v = lNums(c.seed); if (!c.done.ex) return 'The foreman looks at you. "Has the Measuronian on the strip shown you how we measure? Go back west first."'; if (c.done.rod) return 'The foreman taps the rod. "Halves and quarters, true again. Thank you."';
+function lRod() { const c = LEN(), v = lNums(c.seed); if (!c.done.ex) return 'The foreman looks at you. "The Measuronian on the strip needs a true ruler. Talk to it first: it is west of here."';      /* [136] DRAFT: since 132 the strip asks for the ruler; it no longer shows how to measure */ if (c.done.rod) return 'The foreman taps the rod. "Halves and quarters, true again. Thank you."';
   const order = ['1/2', v.rodOrder[0], v.rodOrder[1], '2/4', '4/4'], R = c.rodAt || { step: -1, marks: [] }, w = widget = { kind: 'lrod', step: R.step, marks: R.marks.slice(), tap: null, tries: 0 };      /* [v132] the marks are kept (c.rodAt), so the example and back, or leaving, keeps them */
   const keep = () => { c.rodAt = { step: w.step, marks: w.marks.slice() }; save(); };
   const ask = { '1/2': 'Where does the half mark go? Tap the rod: one half of the way from 0 to 1.', '1/4': 'Now quarters: four equal parts. Tap where one quarter (¼) goes.', '3/4': 'Now quarters: four equal parts. Tap where three quarters (¾) goes.', '2/4': 'The foreman asks: "Where is two quarters, 2/4?" Tap it.', '4/4': 'And four quarters, 4/4. Where is that? Tap it.' };
@@ -9450,7 +9450,7 @@ function lRod() { const c = LEN(), v = lNums(c.seed); if (!c.done.ex) return 'Th
   draw(); }
 
 /* THE LONG HALL: Unit Alignment [3.MD.4, metric]. Eight things, each measured to the nearest half centimetre. */
-function lHall() { const c = LEN(), v = lNums(c.seed); if (!c.done.ex) return 'The keeper shakes its head. "First let the Measuronian on the strip show you how we measure."';
+function lHall() { const c = LEN(), v = lNums(c.seed); if (!c.done.ex) return 'The keeper shakes its head. "The Measuronian on the strip needs a true ruler. Talk to it first."';      /* [136] DRAFT, as the rod's */
   if (c.done.hall) return '"Every thing has its true length now," says the keeper. "Take your lengths to the Matrix, east of here."';
   const show = () => { const i = Math.min(c.i || 0, 7), w = widget = { kind: 'lhall', off: v.start[i], tries: 0 }, nm = v.names[i], len = v.L[i], mm = v.off[i];
     toy(`<p class="eyebrow">Planet Brindaro · the Long Hall · Unit Alignment · thing ${i + 1} of 8</p><h3>How long is the ${nm[0]}?</h3>
