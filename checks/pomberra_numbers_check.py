@@ -1,5 +1,5 @@
 """Pomberra (Galaxy Numerix) number and map check. Run: python3 -I checks/pomberra_numbers_check.py
-Checks the per-child number rule (N1-N5) on 10,000 seeds and on every case,
+Checks the per-child number rule (N1-N5, with slice 2's named wrong answers) on 10,000 seeds and on every case,
 and checks the map pairs (left/right, back/bottom, boat/boat)."""
 import json, os, random, sys
 
@@ -18,7 +18,7 @@ def cases():
                 if C % p:
                     continue
                 for k in range(2, C):
-                    if C % k == 0:
+                    if C % k == 0 and C // k != T // C:   # slice 2: "sacks from one crate" must differ from "crates"
                         out.append((f, R, p, k))
     return out
 
@@ -44,6 +44,11 @@ def check_child(c):
     if C % p or not 2 <= C // p <= 10: errs.append("clusters")
     if C % k or not 2 <= C // k <= 10: errs.append("sacks per crate")
     if (T // C) * (C // k) != S or S > 100: errs.append("two-step total")
+    # Slice 2: the named wrong answers in N3 and N4 never clash with the right one or each other
+    if len({T // C, C}) != 2: errs.append("N3 answers clash")
+    if len({C // k, k}) != 2: errs.append("N4 per-crate answers clash")
+    n4 = [S, C // k, T // C, T // C + C // k, T]
+    if len(set(n4)) != len(n4): errs.append("N4 total answers clash")
     for r, d in c["d"].items():
         if d is None: errs.append("no carriers " + r); continue
         if S % d or not 2 <= S // d <= CAPS[r] or d > 10: errs.append("share " + r)

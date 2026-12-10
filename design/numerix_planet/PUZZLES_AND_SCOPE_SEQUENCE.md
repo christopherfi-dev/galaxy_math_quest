@@ -32,7 +32,7 @@ No line, sign or opening names the maths. Querrans say loads by their parts ("th
 
 **The rules that keep every answer whole:**
 - The order is T = 10 × f. A crate holds C = 5 × R. C must divide T: so R = 3 only when f is 6 or 9, and R = 4 only when f is 6 or 8. R = 2 works for every f.
-- p divides C (so clusters fill a crate exactly). k divides C, with 2 ≤ k < C.
+- p divides C (so clusters fill a crate exactly). k divides C, with 2 ≤ k < C, and the sacks from one crate (C ÷ k) are never the same number as the crates (T ÷ C), so N4's two miss lines never clash (this drops one case: f = 8, R = 4, k = 5; found by the slice-2 check).
 - Sacks S = T ÷ k. The carriers d share S equally, 2 ≤ d ≤ 10, and each carries at least 2: no more than 5 on the moss (walkers), 8 in a boat, 6 on a sproddle (one sack on each notch of the ring).
 - Every product stays at or below 100. Every quotient is a whole number at or below 10, except S, which the child reaches in two steps.
 - The check shows every route has at least one d for every child's set of numbers.

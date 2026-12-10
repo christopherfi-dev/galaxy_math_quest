@@ -18,11 +18,12 @@ Everything is **[Proposal]** unless marked [Source] or [Draft B2].
 | `MAP_AND_CONTENT.md` | 12 screens (PM01–PM12), ways out, things to take, picture states. Machine copy: `data/world_graph.json`. |
 | `PUZZLES_AND_SCOPE_SEQUENCE.md` | The five jobs (N1–N5), where the maths lives in the world's machinery, the per-child numbers, help after a miss. |
 | `POMBERRA_Facts_To_Keep.md` | One page of facts every writer and builder keeps. |
+| `SLICE_2.md` | **For the builder:** N3, N4 and N5 to the Planting Fair and the keepsake card; all four looks for every thing; pictures to add; acceptance checks. |
 | `SLICE_1.md` | **For the builder:** PM01–PM04 and PM06, N1 and N2, DRAFT lines, things with look lines, pictures, the "Before you build" list, acceptance checks. |
 
 ## Checks
 
-- `python3 -I checks/pomberra_numbers_check.py`: all 40 number cases, 10,000 seeds, and the map's paired ways. PASS. Shown to fail when a carrier limit is cut (moss 5 → 3) and when the boat's way back is removed.
+- `python3 -I checks/pomberra_numbers_check.py`: all 38 number cases (40 before slice 2 dropped two that made N4's miss lines clash), 10,000 seeds, and the map's paired ways. PASS. Shown to fail when a carrier limit is cut (moss 5 → 3) and when the boat's way back is removed.
 
 ## The maths, in one line each
 
