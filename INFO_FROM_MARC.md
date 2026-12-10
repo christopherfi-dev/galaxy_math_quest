@@ -2266,3 +2266,14 @@ These are Marc's words, tidied. They are not on the form above.
   - Nothing checks faithfulness: the build brief says "the package's story", but no test or review step compares new lines with the world's facts.
   - The older worlds (KIS Station, Voltara, Xylophora, Brindaro, Tally Station) were built maths first, from the 2023 tasks; Chronosia's people came later (Marc's Chronosians, 9 December). The storytelling report (8 December) names "maths planned first" as a cause of the weak lines.
 - **Put to Marc [Proposal]:** (A) a short "facts to keep" page per world, named in every builder brief, and the main thread reads each new line against it before merging; (B) Tamber: a child who plays straight through still learns who the Oshari were and why they built the cave, told by things and one or two moments, not a reading screen (with part 2); (C) Marc's culture-first process for the older worlds, one world at a time.
+
+### 10 December — "Which of the galaxies need another planet?"
+
+- **Marc's words:** "Which of the galaxies need another planet which strands from a scoop and sequence I'd like to try it again with another one see what we can do and see how possible this is to do it repeatedly and get unique and creative ideas of stuff" [Source]. Read as: which galaxy and which strand of the scope and sequence lack a planet, so he can run Tamber's culture-first process again on a new one, to test whether it repeats and stays creative.
+- **Found (the main thread)** from `design/GMQ_World_Map_v1_2026-11-16.md`, `proposals/GMQ_AERO_Map_v2_2026-11-29.md` §5–6 (decision 7: the 2023 strand plan is the map of the galaxies, AERO the checklist) and `proposals/GMQ_Thin_Standards_v1_2026-12-03.md`:
+  - Numerix: Voltara, Trade, the small worlds (place value, adding and taking away). **Multiplying and dividing (3.OA.1–7, 3.NBT.3), the largest Grade 3 group and the one area needs first, has no planet:** only the station's Shield Bay, the belt levels and Chronosia's locks.
+  - Patternox: closed; Algora (its first planet) is on a test page only.
+  - Metrica: Chronosia, Xylophora, Brindaro, Tamber. The fullest.
+  - Geometrica: **empty.** Zephyron (2023) is maps, scales and coordinates, mostly not Grade 3. Shapes (3.G.1) are only on Xylophora's offcuts.
+  - Databa: Tally Station (Operation Stardust), 13 jobs on graphs and data.
+- **Put to Marc [Proposal]:** pick Numerix, a planet for multiplying and dividing; second choice Geometrica, shapes. To test that the process repeats, run each starting prompt in two fresh chats and compare.
