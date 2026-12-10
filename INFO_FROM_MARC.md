@@ -2358,3 +2358,9 @@ These are Marc's words, tidied. They are not on the form above.
   - anything on his server (he runs those steps);
   - the battle rules;
   - the ship upgrade's numbers.
+
+### 10 December, night — version 129.4 built: the old climber's candle and snail (the painted Chronosia builder)
+
+- **From the main thread's decision on Marc's word** (item 6 above: "B"). [Source]
+- **Done:** her first words stay, with no finished example. A wrong plan on her sheet now says what the plan did (where the child and the top would be at the child's minutes). After two misses, "Do one together": her gran's candle and snail, done together (I do the first hour, we do the second, you do when they meet). Its numbers are never the child's own (checked on 20,000 cadets). Build note: `design/chronosia/GMQ_Chronosians_Build_129_2026-12-09.md`, §129.4.
+- **For Marc [Proposal]:** keep her "Hint" nudges beside "Show me"; her new line "Talk to me again when you are ready to climb." (DRAFT).
