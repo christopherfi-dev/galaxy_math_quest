@@ -7143,7 +7143,7 @@ const VT = {
   fountain: { sc: 'plaza', x: .6, words: ['fountain', 'coin', 'water'], label: 'fountain' }, hall: { sc: 'plaza', x: .83, words: ['hall', 'council', 'door', 'building'], label: 'Council Hall', tap: 'go' },
   hatch: { sc: 'works', x: .95, words: ['hatch', 'hum', 'cable', 'tunnel', 'hole'], label: 'humming hatch', tap: 'open', when: () => V().lost },
   exit: { sc: 'hall', x: .04, words: ['door', 'exit', 'out', 'outside', 'plaza'], label: 'door', tap: 'go' }, map: { sc: 'hall', x: .2, words: ['map', 'wall', 'city'], label: 'city map' },
-  table: { sc: 'hall', x: .38, words: ['table', 'plan', 'desk'], label: 'plan table', tap: 'use' }, council: { sc: 'hall', x: .66, words: ['council', 'councillors', 'councillor', 'aliens', 'leader'], label: 'the Council', tap: 'talk' },
+  table: { sc: 'hall', x: .38, words: ['table', 'plan', 'desk'], label: 'plan table', tap: 'use' }, council: { sc: 'hall', x: .66, stand: .91, words: ['council', 'councillors', 'councillor', 'aliens', 'leader'], label: 'the Council', tap: 'talk' },
   log: { sc: 'hall', x: .92, words: ['log', 'screen', 'night', 'numbers'], label: 'tower log', tap: 'use', when: () => V().plan },
   cable: { sc: 'tunnel', x: .5, words: ['cable', 'wire', 'hum'], label: 'cable' },
   tinydoor: { sc: 'hollow', x: .05, words: ['door', 'tiny'], label: 'the tiny door' }, elder: { sc: 'hollow', x: .2, words: ['elder', 'nomad', 'nomads', 'people', 'tiny'], label: 'Nomad elder', tap: 'talk' },
@@ -7247,7 +7247,7 @@ function actPlanet(text, out) {
   out(null);
   const run = () => { let r; if (best.spot) r = spotDo(best.spot, v, item); else { const d = VDO[best.id] || {}, h = d[v === 'go' ? (d.go ? 'go' : 'look') : v]; r = typeof h === 'function' ? h(item) : h; if (r === undefined && h !== undefined) return; r = r || (v === 'eat' ? 'You cannot eat that.' : NOPE[v]) || 'Nothing happens.'; } if (r !== undefined && r !== true) say(r); };
   if (best.x == null) return run();
-  let tx = best.x + (Math.abs(PL.x - best.x) < .03 ? 0 : -.035 * (PL.x < best.x ? 1 : -1)); if (sc === 'river' && !v0.crossed) tx = Math.min(tx, .19); if (sc === 'river' && v0.crossed && tx > .22 && tx < .78) tx = PL.x < .5 ? .19 : .81;
+  let tx = best.x + (Math.abs(PL.x - best.x) < .03 ? 0 : -.035 * (PL.x < best.x ? 1 : -1)); if (best.stand != null) tx = best.stand;      /* [v134.1] a thing's own standing place (the Council: beside the desk, so its sign and all three councillors show) */ if (sc === 'river' && !v0.crossed) tx = Math.min(tx, .19); if (sc === 'river' && v0.crossed && tx > .22 && tx < .78) tx = PL.x < .5 ? .19 : .81;
   PL.to = tx; PL.then = run;
 }
 function vWalkOut(d) { strayed(); const sc = V().sc, to = VSC[sc][d]; if (!to) return sc === 'meadow' && d === 'w' ? 'Thick glowing woods. You cannot go that way.' : 'You cannot go that way.';
@@ -7282,9 +7282,9 @@ function nextStone() { const w = widget; let lo; do { lo = 100 * (1 + rnd(8)); }
     if (+b.dataset.n !== w.ans) { w.miss++; beep(140, .25, 'square'); $('msg').className = 'msg bad'; $('msg').textContent = `Splash! ${w.n} is ${w.n - w.lo} past ${w.lo}. It is ${w.lo + 100 - w.n} short of ${w.lo + 100}.${w.n - w.lo === 50 ? ' Halfway always goes up.' : ''}`; return; }
     beep(880, .1); PL.to = STONEX[w.hop]; w.hop++; if (w.hop < 4) { nextStone(); $('msg').className = 'msg good'; $('msg').textContent = 'Hop! Next stone.'; return; }
     PL.to = .84; S.log.push({ what: 'Cross the river', skill: 'Round to the nearest 100', result: w.miss ? `${w.miss} splashes` : 'No mistakes ✓' }); vWin('crossed', 'You land on the far bank! The Gumblefish cheers. The dark city is just east of here. You earn a card.'); }); }
-const crate = (x, icon, n, lab) => `<rect x="${x}" y="8" width="78" height="62" rx="8" fill="${PK.deep}" stroke="${PK.line}" stroke-width="1.5"/>${icon(x + 39, 30)}` + TX(x + 39, 62, n, { s: 16 }) + TX(x + 39, 84, lab, { s: 10.5, f: PK.dim });
+const crate = (x, icon, n, lab) => `<rect x="${x}" y="8" width="78" height="62" rx="8" fill="${PK.deep}" stroke="${PK.line}" stroke-width="1.5"/>${icon(x + 39, 30)}` + TX(x + 39, 62, n, { s: 16 }) + lab.split(' · ').map((l, i) => TX(x + 39, 84 + i * 12, l, { s: 10.5, f: PK.dim })).join('');      /* [v134.1] the label in two short lines, each under its own box (it ran into the next one) */
 const icBig = (x, y) => `<polygon points="${x},${y - 16} ${x + 11},${y - 6} ${x + 11},${y + 8} ${x},${y + 16} ${x - 11},${y + 8} ${x - 11},${y - 6}" fill="${PK.violet}" stroke="${PK.white}" stroke-width="1.5"/>`, icRod = (x, y) => `<rect x="${x - 3}" y="${y - 15}" width="6" height="30" rx="2" fill="${PK.green}" stroke="${PK.white}" stroke-width="1.2"/>`, icSpk = (x, y) => iconAt('star', x, y, 9, PK.amber);
-const store = (b, r, s) => SV(280, 90, crate(8, icBig, b, 'big crystals · 100 each') + crate(101, icRod, r, 'rods · 10 each') + crate(194, icSpk, s, 'sparks · 1 each'), `${b} big crystals, ${r} rods and ${s} sparks`);
+const store = (b, r, s) => SV(280, 104, crate(8, icBig, b, 'big crystals · 100 each') + crate(101, icRod, r, 'rods · 10 each') + crate(194, icSpk, s, 'sparks · 1 each'), `${b} big crystals, ${r} rods and ${s} sparks`);
 /* [v134] TALKING WITH LUMI (Marc, 8 December: "multiple-choice options to talk to people"). After her words, 2 to 4 things to say and "Goodbye."; an asked one comes
    after the new ones; a tap on the picture or a typed word puts the choices away. No choice gives an answer away. Every line is a DRAFT for the main thread. */
 const VLUMI = {

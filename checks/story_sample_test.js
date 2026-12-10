@@ -359,6 +359,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     await p.evaluate(() => act('talk council')); await p.waitForFunction(() => V().met && /crystal key/.test((lines[lines.length - 1] || {}).text || ''), null, { timeout: 6000 }).catch(() => {}); await sleep(200);      /* the cadet walks to the desk first */
     const meet = await p.evaluate(() => lines.map(l => l.text || '').filter(Boolean).slice(-3));
     want(`${name}: Lumi: who she is, the dark city, the two numbers she needs, the key`, /^The pink councillor jumps up\. "You came! I'm Lumi\. Our whole city has gone dark, and we can't agree what to light first\."$/.test(meet[0]) && /^"Before we choose, I need two numbers\. How much energy is left in our tower\? And how much does each street need\?"$/.test(meet[1]) && /crystal key\. "This opens the tower\. It's in the plaza, just outside\."$/.test(meet[2]) && await p.evaluate(() => has('ckey') && V().met), meet);
+    want(`${name}: the cadet stands beside the desk, not in front of it (v134.1)`, await p.evaluate(() => Math.abs(PL.x - .91) < .02), await p.evaluate(() => PL.x));
     let m = await vbtns(); want(`${name}: then her choices`, JSON.stringify(m) === JSON.stringify(['Why is the city dark?', 'What is in the tower?', 'Why do you need the numbers?', 'Goodbye.']), m);
     await T.shot(`story_${name}_lumi`);
     await vpress('Why is the city dark?'); want(`${name}: her answer`, /^Lumi: "We used more energy than we made, day after day\./.test(await T.said(1)), await T.said(1));
@@ -371,6 +372,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     const clickTry = () => p.evaluate(() => $('try').click()), msg = () => p.evaluate(() => ($('msg') || {}).textContent || '');
     const fillC = async vals => { await p.evaluate(vals => { const ins = [...document.querySelectorAll('#toy .code input')]; vals.forEach((v, i) => ins[i].value = String(v)); $('try').click(); }, vals); await sleep(150); return msg(); };
     await clickTry(); await sleep(150); await clickTry(); await sleep(150);
+    want(`${name}: the store's labels each fit under their own box (v134.1)`, await p.evaluate(() => { const T = [...document.querySelectorAll('#stageview svg text, #toy svg text')].filter(t => / each|crystals|rods|sparks/.test(t.textContent)).map(t => t.getBoundingClientRect()); if (T.length < 6) return false; return T.every((a, i) => T.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1)); }));
     let r0 = await fillC([14]); want(`${name}: the count, a first miss: what the answer did, in the store`, r0 === 'You fill 14 rods. Some sparks are still left over.', r0);
     if (OUT) await T.shot(`story_${name}_v_count_miss`);
     r0 = await fillC([16]); want(`${name}: a second miss: Lumi helps`, /^Lumi: "Let's look together\. Count in tens up to 150/.test(r0), r0);
