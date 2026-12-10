@@ -219,9 +219,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('L the dark lantern: "Dark. I know dark well"', /I know dark well/.test(await t.last()), await t.last());
     await t.place('ts03'); await t.spot('working_cradle'); await t.idle(); await t.press('Set the lantern in the cradle'); await sleep(300);
     want('L the cradle fills the picture (TU7), the rod\'s shadow long', await p.evaluate(() => TAM.job && TAM.job.kind === 'cradle' && !$('tamjob').hidden));
+    want('L [135.2] turned away from the sun, frost creeps into the hollow', await p.evaluate(() => /eef6ff/.test($('tamjob').innerHTML)));
     await t.shot('L_cradle_start'); for (let i = 0; i < 5; i++) { await t.press('Turn it ↻'); await sleep(120); }
     want('L not yet facing the sun: the lantern stays dark', await p.evaluate(() => !TM().f.lanternHalf));
     await t.press('Turn it ↻'); await sleep(1800); want('L facing the sun: the shadow shrinks, the lantern glows (half)', await p.evaluate(() => TM().f.lanternHalf) && /drinks in the light/.test(await t.last()), await t.last());
+    want('L [135.2] facing the sun, no frost', await p.evaluate(() => !/eef6ff/.test($('tamjob').innerHTML)));
     await t.press('Hum'); await sleep(300); want('L a hum: the lantern full', await p.evaluate(() => TM().f.lanternFull)); await t.shot('L_cradle_full');
     await t.press('Take the lantern out'); await sleep(200); want('L the glowing lantern carried', await p.evaluate(() => tmHas('lantern_full') && !tmHas('spare_lantern')));
     await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to Ilvo'); await sleep(200); await t.press('Try something from your Bag'); await sleep(200); await t.press('Glowing lantern'); await sleep(400);
@@ -242,6 +244,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.spot('alcove'); await t.idle(); await t.press('Set the grains down here'); await sleep(400);
     want('L the alcove: here; the rest come; the dome sings', /The wind forgets here/.test(await t.last()) && await p.evaluate(() => TM().f.fesskMoved && !tmHas('grains')), await t.last());
     want('L Fessk settled in the alcove, and the cadet beside it, not in front', await p.evaluate(() => { const d = TAM.api.roomEls.ts08.querySelector('[data-prop="fesskSettled"]'); return getComputedStyle(d).display !== 'none' && TM().x < 1600; }), await p.evaluate(() => TM().x)); await t.shot('L_fessk_settled');
+    await p.evaluate(() => { window.__tones = []; const o = window.beep; window.beep = function (f) { window.__tones.push(f); return o.apply(this, arguments); }; }); await t.place('ts04'); await t.idle(); await t.spot('toTS03'); await t.idle(); await t.spot('toTS02'); await t.idle(); await t.spot('toTS05'); await t.idle(); await sleep(400);
+    want('L [135.2] arriving at the houses: their chord, four notes once the dome sings', await p.evaluate(() => [110, 138.6, 164.8, 220].every(f => window.__tones.indexOf(f) >= 0)), await p.evaluate(() => window.__tones));
     await t.place('ts05'); await sleep(300); want('L the Humming Houses: the dome clear (TS05b), Fessk gone from it', await p.evaluate(() => TAM.api.roomEls.ts05.querySelector('.bg').getAttribute('src').indexOf('tm_ts05b') >= 0 && getComputedStyle(TAM.api.roomEls.ts05.querySelector('[data-prop="fessk"]')).display === 'none'));
     await p.evaluate(() => act('look at silent dome')); want('L the silent dome\'s line follows', /sings again/.test(await t.last()), await t.last());
     // brushing first: recoverable
