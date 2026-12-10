@@ -523,7 +523,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 131</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 135</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -14454,7 +14454,7 @@ const TMR = {
   ts05: { name: 'Humming Houses', out: 1, floor: [[0,820],[300,720],[600,560],[1100,540],[1300,560],[1300,760],[1500,800],[2000,820],[2000,990],[0,990]], blocks: [[[0,640],[420,640],[420,780],[0,780]], [[1340,560],[1900,560],[1900,790],[1340,790]], [[260,520],[600,520],[600,600],[260,600]]],
     start: [900, 860, 'front'], ways: [['toTS02', [0,800,90,990], 'left', 'ts02'], ['toTS06', [700,930,1300,1000], 'bottom', 'ts06']],
     alt: { flag: 'altTS05', dark: 'tm_ts05b' },
-    props: [{ id: 'fessk', img: 'tp2_heap', x: 1520, y: 520, cm: 70, r: 558 / 309, when: p => !p.f.fesskMoved }],
+    props: [{ id: 'fessk', img: 'tp2_heap', x: 1520, y: 520, cm: 70, r: 558 / 309, when: p => !p.f.fesskMoved && !p.f.fesskBrushed }, { id: 'fesskScatter', img: 'tp2_scatter', x: 1460, y: 860, cm: 34, r: 592 / 226, when: p => !!p.f.fesskBrushed && !p.f.fesskMoved }],
     things: { red_dust: [1440,380,1540,600], cords: [1540,500,1600,780], cords$2: [160,560,200,740], tags: [1560,540,1620,600], doorway: [1600,520,1800,780], holes: [1400,220,1940,460], silent_dome: [1340,200,1980,800], domes: [0,250,620,780], domes$2: [1040,220,1440,520], stream5: [640,480,1300,600] } },
   ts06: { name: 'Washing stones', out: 1, floor: [[0,820],[400,720],[900,660],[1300,640],[1800,640],[2000,700],[2000,990],[0,990]], blocks: [[[280,700],[560,700],[560,820],[280,820]]],
     start: [1000, 860, 'front'], ways: [['toTS10', [1910,760,2000,990], 'right', 'ts10'], ['toTS05', [860,300,1600,460], 'back', 'ts05']],
@@ -14462,9 +14462,9 @@ const TMR = {
     things: { near_bowl: [280,690,560,830], washing_stones: [560,600,1720,700], bushes: [80,520,380,640], stream6: [0,560,1400,780], domes6: [860,280,1640,440] } },
   ts07: { name: 'Frost Combs', out: 1, floor: [[300,980],[700,700],[900,620],[1100,620],[1300,700],[1700,990],[1300,990]], blocks: [],
     start: [1000, 860, 'front'], ways: [['toTS03', [880,520,1160,620], 'back', 'ts03'], ['toTS09', [700,930,1300,1000], 'bottom', 'ts09']],
-    props: [{ id: 'ilvo', img: 'tp1_side', x: 560, y: 720, cm: 380, r: 600 / 553 }],
+    props: [{ id: 'ilvo', img: 'tp1_side', x: 560, y: 720, cm: 380, r: 600 / 553, when: p => !p.f.ilvoGift }, { id: 'ilvoLantern', img: 'tp1_lantern', x: 560, y: 720, cm: 380, r: 569 / 600, when: p => !!p.f.ilvoGift }],
     things: { ridges: [1500,560,1700,800], gutters: [1500,860,1900,990], channel7: [1100,300,1400,560], terraces7: [600,360,960,460], combs: [0,560,700,990], combs$2: [1250,480,2000,990], open_ground: [700,700,1300,930] } },
-  ts08: { name: 'Quiet alcove', out: 1, floor: [[0,820],[500,700],[900,680],[1300,680],[1700,720],[1900,880],[2000,990],[0,990]], blocks: [[[1640,720],[1800,720],[1800,900],[1640,900]]],
+  ts08: { name: 'Quiet alcove', out: 1, props: [{ id: 'fesskSettled', img: 'tp2_settled', box: [1640,560,1760,634], when: p => !!p.f.fesskMoved }], floor: [[0,820],[500,700],[900,680],[1300,680],[1700,720],[1900,880],[2000,990],[0,990]], blocks: [[[1640,720],[1800,720],[1800,900],[1640,900]]],
     start: [900, 860, 'front'], ways: [['toTS09', [600,560,960,680], 'back', 'ts09']],
     things: { panel8: [1600,420,1800,620], rest_stone8: [1640,680,1800,900], alcove: [1300,200,2000,700], bank: [0,380,560,800] } },
   ts09: { name: 'Lantern Road', out: 1, floor: [[0,620],[500,600],[1000,560],[1500,560],[2000,640],[2000,990],[0,990]], blocks: [[[300,780],[700,780],[700,940],[300,940]], [[1210,640],[1290,640],[1290,700],[1210,700]], [[1480,680],[1580,680],[1580,760],[1480,760]]],
@@ -14575,13 +14575,13 @@ function TM() { if (!S.tam) S.tam = { v: 1, room: 'ts01', x: null, y: null, face
     w: { laid: [], miss: 0, help: 0, done: false }, b: { pair: 0, miss: 0, help: 0, peg: 6, locked: false, tries: [] }, sh: { miss: 0, help: 0, done: false },
     l: { up: false, rack: [0, 1, 2, 3, 4, 5, 6, 7, 8], bin: [], bag: [], floor: [], shelf: [], at: 'top', miss: 0, help: 0, weighed: false } };
   const p = S.tam; p.lit = false; p.darkOpt = 'painted';
-  p.altTS05 = false; p.altTS10 = !!p.f.escaped; p.altTC02 = !!p.f.hum2; p.altTC05 = !!p.f.barUp; p.altTC09 = !!p.f.insertIn; p.altTC12 = !!p.f.barUp;
+  p.altTS05 = !!(p.f.fesskMoved || p.f.fesskBrushed); p.altTS10 = !!p.f.escaped; p.altTC02 = !!p.f.hum2; p.altTC05 = !!p.f.barUp; p.altTC09 = !!p.f.insertIn; p.altTC12 = !!p.f.barUp;
   p.altTC07 = !!(p.f.hum7 || p.sh.done); if (TMR.tc07) { const R = TAM.api && TAM.api.ROOMS.tc07; if (R && R.alt) R.alt.dark = p.sh.done ? 'tm_tc07c' : 'tm_tc07b'; }
   return p; }
 const tmOn = () => !!(S && S.mode === 'tamber');
 const tmHas = k => !!(S && S.tam && S.tam.bag.indexOf(k) >= 0);
 const TMSTONE = [16, 16, 8, 4, 4, 2, 2, 1, 1];      /* [Source: the package, puzzle_cases.json] the nine weight stones */
-const TMITEM = { chip: 'a glowsap chip', spare_lantern: 'a dark lantern', scrubbing_stone: 'a scrubbing stone', basket: 'a reed basket', humming_top: 'a humming top', pieces: 'three channel pieces', runner_tag: 'a runner tag',
+const TMITEM = { chip: 'a glowsap chip', spare_lantern: 'a dark lantern', lantern_full: 'a glowing lantern', grains: 'a few of Fessk\'s grains', scrubbing_stone: 'a scrubbing stone', basket: 'a reed basket', humming_top: 'a humming top', pieces: 'three channel pieces', runner_tag: 'a runner tag',
   practice_tile: 'a small clay tile', piece_q: 'a short channel piece', face_down_tile: 'the fallen tile', scraper: 'a hand scraper', nuts: 'sunpine nuts', sap_cake: 'a sap cake', insert: 'the warm plug', stones: 'weight stones' };
 const tmItemName = k => k === 'stones' ? `weight stones (${TM().l.bag.length})` : TMITEM[k] || k;
 function tmTake(k, text) { const p = TM(); if (p.bag.indexOf(k) < 0) p.bag.push(k); save(); drawBag(); tmRefresh(); if (text) tmSay(text); }
@@ -14601,7 +14601,11 @@ function tmBagTry(fn) { const its = TM().bag; if (!its.length) return tmSay('You
 function tmVisRoom(room) { const r = room || TM().room; return ((typeof TMVIS !== 'undefined' && TMVIS[r]) || []).concat((typeof TMVIS !== 'undefined' && TMVIS[TMR[r] && TMR[r].cave ? '_cave' : '_out']) || []); }
 const TMVLATE = { tc03: { channel3: ['A stone channel runs from the bowl towards the chasm. Water runs all along it now, over the two new pieces.', null, null, 'Water, running all the way.'], gap3: ['The gap is mended: two new pieces sit in it, and the water runs over them.', null, null, 'Running water.'], puddle: ['A puddle, left from the old leak. No new water reaches it.', null, null, null] },
   tc06: { flap: ['At the chasm\'s edge, the stone flap. Water from the channel runs over it now.', null, null, 'Running water.'] } };      /* [130.1] DRAFT: the lines once the water feed is mended */
-function tmVisFix(t) { const L = TM().w.done && (TMVLATE[TM().room] || {})[t[0]]; if (!L) return t; const u = t.slice(); [2, 3, 4, 5].forEach((k, i) => { if (L[i]) u[k] = L[i]; }); return u; }
+const TMVLATE2 = { ts05: { silent_dome: [p => p.f.fesskMoved || p.f.fesskBrushed, ['The large dome sings again with the others, its roof holes clear.', null, null, null]], red_dust: [p => p.f.fesskMoved || p.f.fesskBrushed, ['The holes are clear now. Only a little red dust is left in the cracks.', null, null, null]],
+    fessk: [p => p.f.fesskMoved || p.f.fesskBrushed, [null, null, null, null]] },
+  ts07: { ilvo: [p => p.f.ilvoGift, ['Ilvo stands among the combs, the glowing lantern on its dish. Its ripples are slow and calm.', null, null, null]] } };      /* [135] DRAFT: lines that follow the surface quests */
+function tmVisFix(t) { const p = TM(), Q = (TMVLATE2[p.room] || {})[t[0]]; if (Q && Q[0](p)) { const u = t.slice(); [2, 3, 4, 5].forEach((k, i) => { if (Q[1][i]) u[k] = Q[1][i]; }); if (t[0] === 'fessk') u[2] = p.f.fesskMoved ? TMW.fesskHome : 'A pile of rust-red grains on the cold ground. Two striped pebbles in it watch you.'; return u; }
+  const L = TM().w.done && (TMVLATE[TM().room] || {})[t[0]]; if (!L) return t; const u = t.slice(); [2, 3, 4, 5].forEach((k, i) => { if (L[i]) u[k] = L[i]; }); return u; }
 function tmVis(id) { const t = tmVisRoom().find(t => t[0] === id); return t ? tmVisFix(t) : null; }
 function tmVisThing(rest) { const w = rest.filter(r => ['under', 'behind', 'in', 'inside', 'into', 'at', 'the', 'a', 'an'].indexOf(r) < 0).join(' '); if (!w) return null; const ws = w.split(' ');
   const score = q => Math.max(...q[1].split('|').map(x => x === w ? 100 : x.split(' ').every(y => ws.indexOf(y) >= 0) ? x.split(' ').length : 0)); return tmVisRoom().map(q => [score(q), q]).filter(z => z[0] > 0).sort((a, b) => b[0] - a[0]).map(z => z[1])[0] || null; }
@@ -14706,13 +14710,13 @@ const TMT = {
   chip: () => tmSay(tmLook('chip'), [['Take the chip', () => tmTake('chip', 'You take the glowsap chip. It is warm in your hand.'), 1]]),
   'ts03.rest_stone': () => { const p = TM(); tmSay(tmLook('rest_stone'), [!p.f.lanternSeen && ['Look behind the stone', () => { p.f.lanternSeen = true; save(); tmRefresh(); tmSay('Behind the stone: a lantern, dark and empty.'); }, 1]]); },
   spare_lantern: () => tmSay(tmLook('spare_lantern'), [['Take the lantern', () => tmTake('spare_lantern', 'You take the dark lantern. It is light, and cold.'), 1]]),
-  working_cradle: () => tmSay(tmLook('working_cradle'), [['Turn the cradle', () => tmSay(TMW.cradleNot), 1]]),
-  'ts05.red_dust': () => tmSay(tmLook('red_dust'), [['Brush the dust', () => tmSay(TMW.dustNot), 1]]),
-  fessk: () => tmSay(tmLook('fessk'), [['Talk to the grains', () => tmSay(TMW.fessk + ' ' + TMW.fesskNot), 1]]),      /* DRAFT label */
+  working_cradle: () => tmCradleLook(),
+  'ts05.red_dust': () => tmDust(), fesskScatter: () => tmFessk(), 'ts08.alcove': () => tmAlcoveLook(), 'ts08.panel8': () => tmAlcoveLook(), fesskSettled: () => tmFessk(),
+  fessk: () => tmFessk(),
   'ts05.cords': () => { const t = tmVis('cords'); tmSay(t[2], [['Count the beads', () => tmSay('One bead on the curl cord is the smallest of all, and the newest.'), 1]]); },
   scrubbing_stone: () => tmSay(tmLook('scrubbing_stone'), [['Take the stone', () => tmTake('scrubbing_stone', 'You take the scrubbing stone. Your fingers fit two of its three grooves.'), 1]]),      /* DRAFT */
   basket: () => tmSay(tmLook('basket'), [['Take the basket', () => tmTake('basket', 'You take the reed basket. It creaks.'), 1]]),      /* DRAFT */
-  ilvo: () => tmSay(tmLook('ilvo'), [['Talk to Ilvo', () => tmSay(TMW.ilvo + ' ' + TMW.ilvoNot), 1]]),
+  ilvo: () => tmIlvo(), ilvoLantern: () => tmIlvo(),
   'ts10.pit': () => tmPit(), toTC01: () => tmPit(),
   'ts10.mouth': () => tmSay(tmLook('mouth'), [['Listen at the mouth', () => tmSay('Tunk... tunk... far away inside the hill.'), 1]]),
   toTC12: () => { const p = TM(); if (p.room === 'tc09') return tmSay(p.f.insertIn ? 'The frosted door stands open.' : tmLook('frost_door')); if (p.room === 'tc05') return tmSay(tmLook('bolted_door')); tmSay(tmLook('outlet')); },
@@ -14745,7 +14749,7 @@ const TMT = {
   'tc07.shutter_lever': () => tmShutterOpen(), toTC09: () => { const p = TM(); if (p.room === 'tc07') return tmShutterOpen(); },
   /* the watch steps */
   'tc08.seal': () => tmSay(tmLook('seal'), [['Hum', () => tmSay('You hum. The seal brightens, ring by ring, layer on layer: one new layer, it seems, for every Long Night. The four-fingered handprint glows steadily. The door does not move.'), 1]]),      /* [Source: the package, shortened] */
-  'tc08.map_frame': () => tmSay(tmLook('map_frame') + ' ' + TMW.frameNot),
+  'tc08.map_frame': () => tmPanesOpen(),
   /* the cold store */
   'tc09.jars': () => { const p = TM(); tmSay(tmLook('jars'), [['Lift a lid', () => { const got = !tmHas('nuts') ? 'nuts' : !tmHas('sap_cake') ? 'sap_cake' : null; if (!got) return tmSay('More nuts, and more sap cakes, packed between layers of reed.'); tmTake(got, got === 'nuts' ? 'You pry off a lid. Inside: dried sunpine nuts, still crisp. You take a handful.' : 'Another jar holds flat, dark cakes of boiled-down sap. You take one.'); }, 1]]); },      /* [Source: the package, Part Two] */
   'tc09.weight_rack': () => tmRack(), 'tc09.post': () => tmBalanceOpen(), balance: () => tmBalanceOpen(), 'tc09.low_step9': () => tmSay(tmLook('low_step9')),
@@ -14786,7 +14790,7 @@ const tmNarrow = () => { const v = $('tallyview'); return !!v && v.clientWidth >
 const TMZONE = { zbin: 'Into the bin', zbag: 'Into your Bag', zfloor: 'On the floor', zshelf: 'On the shelf' };      /* DRAFT */
 function tmPad() { const t = $('toy'); if (!t || !TAM.job || !TAM.job.tap) return; let pad = t.querySelector('.tmpad'); if (!tmNarrow()) { if (pad) pad.remove(); return; }
   const sv = document.querySelector('#tamjob .tmj-svg'); if (!sv) return;
-  const stones = [...sv.querySelectorAll('g[data-k]')].filter(g => /^(bag|bin|floor|shelf|pool|pan|a|l|r)\d+$|^insert/.test(g.dataset.k)), zones = [...sv.querySelectorAll('[data-k^="z"]')].map(z => z.dataset.k).filter(k => TMZONE[k]);
+  const stones = [...sv.querySelectorAll('g[data-k]')].filter(g => /^(bag|bin|floor|shelf|pool|pan|a|l|r|t)\d+$|^insert/.test(g.dataset.k)), zones = [...sv.querySelectorAll('[data-k^="z"]')].map(z => z.dataset.k).filter(k => TMZONE[k]);
   if (!stones.length && !zones.length) { if (pad) pad.remove(); return; }
   if (!pad) { pad = document.createElement('div'); pad.className = 'tmpad'; const w = t.querySelector('.tmjsay'); if (w && w.nextSibling) t.insertBefore(pad, w.nextSibling); else t.appendChild(pad); }
   const sel = TAM.job.sel, where = k => ({ bag: 'Bag', bin: 'bin', floor: 'floor', shelf: 'shelf', pool: '', pan: 'pan', a: '', l: 'pan', r: 'pan' })[k.replace(/\d+$/, '')] || '';
@@ -15070,10 +15074,127 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
   if (verb === 'use' || verb === 'push' || verb === 'pull' || verb === 'open') { const t = tmVisThing(rest); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } }
   return out('Tap the picture to walk and to look. Or type look and a thing you see.'); }      /* DRAFT */
 function tmHere() { const p = TM(); return tmVisRoom(p.room).filter(t => TMR[p.room] && (TMR[p.room].things[t[0]] || TMT[p.room + '.' + t[0]])).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
-function tmBagItem(k) { if (k === 'humming_top') return tmSay(tmLook('humming_top'), [['Spin the top', () => tmSay('It hums, low and steady.' + (TMR[TM().room].cave ? ' The nearest lanterns brighten.' : '')), 1]]);
+function tmBagItem(k) { if (k === 'grains') return tmSay(TMW.fesskHolding, [['Set the grains down here', () => tmGrainsHere(), 1]]);      /* [135] */
+  if (k === 'lantern_full') return tmSay('The lantern glows a soft gold, warm in your hands.');      /* DRAFT */
+  if (k === 'humming_top') return tmSay(tmLook('humming_top'), [['Spin the top', () => tmSay('It hums, low and steady.' + (TMR[TM().room].cave ? ' The nearest lanterns brighten.' : '')), 1]]);
   if (k === 'face_down_tile' && TM().f.tileTurned) return tmTile();
   if (k === 'stones') return say(`You carry ${TM().l.bag.length} weight stone${TM().l.bag.length === 1 ? '' : 's'}.`);
   say(`You carry ${tmItemName(k)}.`); }
+/* =====================================================================
+   [135] TAMBER, PART 2: the two surface quests and the map panes. [Source: Marc, 10 December: "I agree to your suggestions" (part 2 next);
+   the package's WORLD_AND_STORY.md ("A little of noon · Ilvo", "A quiet place · Fessk") and PUZZLES_AND_SCOPE_SEQUENCE.md ("Light the keeper's
+   map"); the facts page, design/tamber/TAMBER_Facts_To_Keep.md.] [Proposal, the builder's picks, sent to the main thread 10 December:
+   Ilvo gives its memory only; Fessk is offered a place through "a few of us" set down; the alcove is TS08; no reward items.]
+   ===================================================================== */
+/* ---- 1. A little of noon (Ilvo). The spare lantern goes in the working cradle; turn the cradle until its face looks at the low sun:
+   the rod's shadow shrinks and the bright patch fills the hollow; the lantern fills; a hum brings it full; Ilvo is shown a little of noon. ---- */
+const TMCR = { c: [1000, 560], rx: 545, ry: 495, h: [970, 570], sun: 1 };      /* TU7 measured: the cradle's rim and its hollow. The sun is low in the west (up and left in the close-up); the cradle faces it when its face-mark (opposite turn 0) points there: turn 1 of 12 */
+function tmCradleLook() { const p = TM(), has = tmHas('spare_lantern') || tmHas('lantern_full');
+  if (p.f.lanternFull && !tmHas('lantern_full') && !p.f.ilvoGift) return tmSay(tmLook('working_cradle'));
+  tmSay(tmLook('working_cradle'), [tmHas('spare_lantern') ? ['Set the lantern in the cradle', () => tmCradleOpen(), 1] : ['Turn the cradle', () => tmSay(TMW.cradleNot), 1]]); }      /* DRAFT label */
+function tmCradleSvg() { const p = TM(), k = p.f.cradleK == null ? 7 : p.f.cradleK, d = Math.abs(((k - TMCR.sun) % 12 + 12) % 12), diff = Math.min(d, 12 - d) / 6 * Math.PI, a = k / 12 * 2 * Math.PI;
+  /* the cradle turns: its notched rim and its gold face-mark go round; Marc's rod stands on the rim by the sun's side. Facing the sun, the rod's
+     shadow shrinks to a stub and the bright patch fills the hollow; turned away, the shadow reaches long across the bowl and the patch slides off. */
+  const L = 50 + 900 * Math.sin(diff / 2), off = (1 - Math.cos(diff)) * 300, base = [578, 338];
+  let s = `<defs><radialGradient id="tmsunp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<ellipse cx="${TMCR.h[0] + off * .87}" cy="${TMCR.h[1] + off * .5}" rx="330" ry="300" fill="url(#tmsunp)"/>`;
+  s += `<line x1="${base[0]}" y1="${base[1]}" x2="${base[0] + L * .87}" y2="${base[1] + L * .5}" stroke="#2a1c14" stroke-width="30" stroke-linecap="round" opacity=".42"/>`;
+  for (let i = 0; i < 12; i++) { const q = a + i / 12 * 2 * Math.PI; s += `<line x1="${TMCR.c[0] + Math.cos(q) * TMCR.rx * .86}" y1="${TMCR.c[1] + Math.sin(q) * TMCR.ry * .86}" x2="${TMCR.c[0] + Math.cos(q) * TMCR.rx}" y2="${TMCR.c[1] + Math.sin(q) * TMCR.ry}" stroke="#4a3622" stroke-width="10"/>`; }
+  s += `<circle cx="${TMCR.c[0] + Math.cos(a + Math.PI) * TMCR.rx * .93}" cy="${TMCR.c[1] + Math.sin(a + Math.PI) * TMCR.ry * .93}" r="22" fill="#ffcf5a" stroke="#4a3622" stroke-width="6"/>`;      /* the cradle's face-mark, a bead of glowsap on its rim */
+  const im = p.f.lanternFull ? 'tp3_lantern_full' : p.f.lanternHalf ? 'tp3_lantern_half' : 'tp3_lantern_dark';
+  s += tmImg(im, TMCR.h[0] - 95, TMCR.h[1] - 150, 190, 270) + `<circle cx="130" cy="160" r="78" fill="#ffd27a" opacity=".9"/>`;      /* the low sun, in the west */
+  return s; }
+function tmCradleOpen() { const p = TM(); if (p.f.cradleK == null) p.f.cradleK = 7;      /* turned away from the sun */ TAM.job = { kind: 'cradle' }; tmJobShow('tu7', tmCradleSvg()); tmCradleDesk();
+  say('You set the dark lantern in the cradle\'s hollow. The low sun is in the west. The cradle\'s rod throws a long shadow across the bowl.'); }      /* DRAFT */
+function tmCradleDesk() { const p = TM(), on = p.f.cradleK === TMCR.sun;
+  tmJobDesk([['Turn it ↺', () => tmCradleTurn(-1), 1], ['Turn it ↻', () => tmCradleTurn(1), 1], on && p.f.lanternHalf && !p.f.lanternFull && ['Hum', () => tmCradleHum(), 1],
+    (p.f.lanternFull || p.f.lanternHalf) && ['Take the lantern out', () => { tmDrop('spare_lantern'); if (p.f.lanternFull) tmTake('lantern_full'); else tmTake('spare_lantern'); tmLeaveJob(p.f.lanternFull ? 'You lift out the lantern. It glows a soft gold, and it is warm in your hands.' : 'You lift out the lantern. It glows a little.'); }],
+    ['Leave it', () => { tmLeaveJob('You leave the lantern in your Bag.'); }]]); }      /* DRAFT */
+function tmCradleTurn(dk) { const p = TM(); p.f.cradleK = ((p.f.cradleK || 0) + dk + 12) % 12; save(); beep(160, .08, 'square'); tmJobSvg(tmCradleSvg());
+  if (p.f.cradleK === TMCR.sun) { say('The cradle grinds round, and stops with its face to the sun. The rod\'s shadow shrinks to a stub. Light pours into the hollow.'); if (!p.f.lanternHalf) setTimeout(() => { if (!TAM.job || TAM.job.kind !== 'cradle' || p.f.cradleK !== TMCR.sun) return; p.f.lanternHalf = true; save(); tmJobSvg(tmCradleSvg()); say('Slowly, the lantern drinks in the light. Its honeycomb begins to glow.'); tmCradleDesk(); }, 1400); }      /* DRAFT */
+  else say('The cradle grinds round one notch. The rod\'s shadow swings across the bowl.');      /* DRAFT */
+  tmCradleDesk(); }
+function tmCradleHum() { const p = TM(); p.f.lanternFull = true; save(); beep(196, .9, 'sine'); tmJobSvg(tmCradleSvg()); say('You hum, low and steady, beside the lantern. Its glow rises until every cell of the honeycomb shines gold.'); tmCradleDesk(); }      /* DRAFT */
+function tmIlvo() { const p = TM();
+  if (p.f.ilvoGift) return tmSay(TMW.ilvoMemory, [['Listen again', () => tmSay(TMW.ilvoMemory), 1]]);      /* talking again: the memory again */
+  tmSay(tmLook('ilvo'), [['Talk to Ilvo', () => { p.f.ilvoMet = true; save(); tmSay(TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.', [p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i)), 1]]); }, 1]]); }      /* DRAFT: its waiting */
+function tmIlvoGive(i) { const p = TM();
+  if (i === 'lantern_full') { p.f.ilvoGift = true; tmDrop('lantern_full'); save(); tmRefresh(); beep(330, .4, 'sine'); setTimeout(() => beep(495, .5, 'sine'), 300); return tmSay(TMW.ilvoGive + ' ' + TMW.ilvoMemory); }
+  if (i === 'spare_lantern') return tmSay(p.f.lanternHalf ? 'Ilvo\'s ripples quicken, then slow. "A glimmer. Only a glimmer, small one."' : 'Ilvo\'s ripples slow. "Dark. I know dark well, small one."');      /* DRAFT */
+  tmSay(`You hold up ${tmItemName(i)}. Ilvo's dish ripples politely, and it waits.`); }      /* DRAFT */
+Object.assign(TMW, {
+  ilvoGive: 'You hold up the glowing lantern. Ilvo lowers its dish until the light spills across the water, and the ripples go still. Then, slowly: "So this is a little of noon. Warm. Bright. And quiet... not loud at all."',      /* DRAFT; Ilvo never goes to noon (the package) */
+  /* [Source: the package, "Give Ilvo's memory of sledges, families and a small Oshari with a fresh lamp"; the words DRAFT] */
+  ilvoMemory: 'Ilvo\'s ripples turn into a memory. "One dusk, long ago, the Oshari came down the road with their lanterns. Families pulled the sledges, and everyone hummed, low, together. They walked into the hill side by side, to share their light through the Long Night. One small one carried a lamp so new it still smelled of sap. It hummed at me as it passed. Then the round stone rolled shut, and I walked on into the dusk. That is all I know."',
+  fesskTake: 'A few grains trickle into your palm, light as dust. "Ssst. Take the few. Find the place. The rest follow the few."',
+  fesskHolding: '"Find the place," hiss the grains in your palm. "No wind. No singing. No frost."',
+  fesskHome: 'The large dome sings again, its holes clear. The grains have gone.',
+  fesskScatter: 'You brush the dust from the holes. The grains scatter, hissing, and pour down into a pile on the ground nearby. "Ssst! Cold ground! Wind!" Above you, the dome begins to hum.',
+  fesskSettled: 'In the alcove, Fessk lies in a smooth, low mound, pebble eyes half closed. "Ssst. Quiet. The wind forgets us here."' });      /* DRAFT; Fessk always "we" */
+/* ---- 2. A quiet place (Fessk). Fessk gives "a few of us"; set down anywhere on the surface, they answer for that place; only the alcove (TS08)
+   is out of the wind, away from the singing and free of frost. Brushing the dust first scatters them, and the quest goes on the same (the package). ---- */
+const TMFESSK = { ts01: 'wind', ts02: 'wind', ts03: 'wind', ts04: 'wind', ts05: 'hum', ts06: 'hum', ts07: 'frost', ts08: 'wind', ts09: 'wind', ts10: 'wind', ts11: 'draft', ts12: 'frost' };
+const TMFESSKW = { wind: 'You set the grains down. The wind snatches at them, and they scurry back into your palm. "Wind! The wind finds us here."',
+  hum: 'You set the grains down. The low chord of the houses reaches them, and they shiver apart. "Singing! It shakes us loose!" They scurry back to you.',
+  frost: 'You set the grains down. Frost creeps over them, and they go stiff and slow. "Cold. Too cold." You scoop them up.',
+  draft: 'You set the grains down by the grate. The air pulls them towards the bars. "Pulled! It pulls us down!" You catch them just in time.',
+  deep: 'In the dark, the grains huddle in your palm. "Too deep. Too far from home."' };      /* DRAFT, Fessk always "we" */
+function tmFessk() { const p = TM(); if (p.f.fesskMoved) return tmSay(p.room === 'ts08' ? TMW.fesskSettled : TMW.fesskHome);
+  const look = p.f.fesskBrushed ? 'A pile of rust-red grains on the cold ground. Two striped pebbles in it watch you.' : tmLook('fessk');      /* DRAFT */
+  tmSay(look, [['Talk to the grains', () => tmSay(TMW.fessk + (tmHas('grains') ? ' ' + TMW.fesskHolding : ''), [!tmHas('grains') && ['Hold out your hand', () => { tmTake('grains'); tmSay(TMW.fesskTake); }, 1]]), 1]]); }      /* DRAFT label */
+function tmDust() { const p = TM(); if (p.f.fesskMoved || p.f.fesskBrushed) return tmSay(p.f.fesskMoved ? TMW.fesskHome : 'The holes are clear. The dome hums with the others.');      /* DRAFT */
+  tmSay(tmLook('red_dust'), [['Brush the dust', () => { p.f.fesskBrushed = true; save(); tmRefresh(); tmSay(TMW.fesskScatter); }, 1]]); }
+function tmGrainsHere() { const p = TM(), why = TMR[p.room] && TMR[p.room].cave ? 'deep' : p.room === 'ts08' && p.x > 1250 ? 'ok' : TMFESSK[p.room] || 'wind';
+  if (why !== 'ok') return tmSay(TMFESSKW[why]);
+  p.f.fesskMoved = true; tmDrop('grains'); save(); tmRefresh(); beep(260, .3);
+  tmSay('You set the grains down in the alcove, beside the warm, quiet panel. No wind. No singing. No frost. The grains settle at once. "Here. The wind forgets here." Far off, a long hiss rides the wind: the rest are coming. Back in the hollow, the silent dome begins to sing.'); }      /* DRAFT */
+function tmAlcoveLook() { const p = TM(); if (p.f.fesskMoved) return tmSay(TMW.fesskSettled); tmSay(tmLook('alcove'), [tmHas('grains') && ['Set the grains down here', () => tmGrainsHere(), 1]]); }
+/* ---- 3. Light the keeper's map (TC08, on TU6). [Source: the package: a 6 by 4 frame, two 3 by 4 panes and one 6 by 2 pane; rotation; the two
+   3 by 4 cover it; a 6 by 2 and a 3 by 4 have as much glass but cannot fit. Full: the map shows where the child's practice tile is (TC05), and
+   gives nothing twice.] Tap a pane, turn it, tap the square where its corner goes. No numbers on the panes. ---- */
+const TMPN = { x0: 390, y0: 255, cw: 205, ch: 155, W: 6, H: 4, panes: [[3, 4], [3, 4], [6, 2]] };      /* TU6 measured: the frame's glowing back */
+function tmPaneCells(pl) { const out = []; pl.forEach(q => { for (let i = 0; i < q.w; i++) for (let j = 0; j < q.h; j++) out.push((q.y + j) * TMPN.W + q.x + i); }); return out; }
+function tmPaneFits(pl, w, h, x, y) { if (x < 0 || y < 0 || x + w > TMPN.W || y + h > TMPN.H) return false; const used = tmPaneCells(pl); for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) if (used.indexOf((y + j) * TMPN.W + x + i) >= 0) return false; return true; }
+function tmPaneAnywhere(pl, w, h) { for (const o of [[w, h], [h, w]]) for (let x = 0; x < TMPN.W; x++) for (let y = 0; y < TMPN.H; y++) if (tmPaneFits(pl, o[0], o[1], x, y)) return true; return false; }
+function tmPanesSvg(J) { const P = TM().pn, X = TMPN.x0, Y = TMPN.y0; let s = '';
+  for (let i = 0; i <= TMPN.W; i++) s += `<line x1="${X + i * TMPN.cw}" y1="${Y}" x2="${X + i * TMPN.cw}" y2="${Y + TMPN.H * TMPN.ch}" stroke="#a07a40" stroke-width="3" opacity=".6"/>`;
+  for (let j = 0; j <= TMPN.H; j++) s += `<line x1="${X}" y1="${Y + j * TMPN.ch}" x2="${X + TMPN.W * TMPN.cw}" y2="${Y + j * TMPN.ch}" stroke="#a07a40" stroke-width="3" opacity=".6"/>`;
+  for (let x = 0; x < TMPN.W; x++) for (let y = 0; y < TMPN.H; y++) s += `<rect x="${X + x * TMPN.cw}" y="${Y + y * TMPN.ch}" width="${TMPN.cw}" height="${TMPN.ch}" fill="transparent" data-k="c${x}_${y}"/>`;
+  const pane = (x, y, w, h, key, sel) => `<g data-k="${key}"><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="10" fill="#9fd0e8" fill-opacity=".55" stroke="${sel ? '#ffd34d' : '#2b4a5a'}" stroke-width="${sel ? 12 : 7}"/><line x1="${x + 20}" y1="${y + 20}" x2="${x + w * .4}" y2="${y + h * .3}" stroke="#fff" stroke-width="6" opacity=".5"/></g>`;
+  P.placed.forEach((q, i) => { s += pane(X + q.x * TMPN.cw, Y + q.y * TMPN.ch, q.w * TMPN.cw, q.h * TMPN.ch, 'p' + i); });
+  if (P.lit) s += `<g opacity=".85" stroke="#5a3518" stroke-width="7" fill="none"><path d="M520 820 Q700 600 980 640 T1500 420"/><rect x="560" y="330" width="260" height="160" rx="20"/><line x1="1100" y1="300" x2="1100" y2="860"/><rect x="1260" y="620" width="240" height="150" rx="16"/></g><circle cx="1380" cy="730" r="26" fill="#ffd34d" stroke="#5a3518" stroke-width="6"/>`;      /* the hall, the chasm, the nook, and a glowing mark under its bench */
+  let tx = 120; TMPN.panes.forEach((d, i) => { if (P.placed.some(q => q.id === i)) return; const o = P.turn[i] ? [d[1], d[0]] : d, sc = .32; s += pane(tx, 1125 - 20 - o[1] * TMPN.ch * sc, o[0] * TMPN.cw * sc, o[1] * TMPN.ch * sc, 't' + i, J && J.sel === i); tx += o[0] * TMPN.cw * sc + 60; });
+  return s; }
+function tmPanesOpen() { const p = TM(); if (!p.pn) p.pn = { placed: [], turn: {}, miss: 0, help: 0, lit: false };
+  if (p.pn.lit) return tmSay('The keeper\'s map glows in its frame: the hall, the chasm, the listening nook, and a small glowing mark under its bench.');      /* DRAFT */
+  TAM.job = { kind: 'panes', sel: null, tap: k => tmPanesTap(k) }; tmJobShow('tu6', tmPanesSvg(TAM.job)); tmPanesDesk();
+  say('An empty frame in a niche, its pale back glowing faintly. Three thin panes of glowing glass lean beside it. Tap a pane, then the square where its top corner goes.'); }      /* DRAFT */
+function tmPanesDesk() { const p = TM(), J = TAM.job; tmJobDesk([J && J.sel != null && ['Turn the pane', () => { p.pn.turn[J.sel] = !p.pn.turn[J.sel]; save(); tmJobSvg(tmPanesSvg(J)); }, 1], p.pn.miss > 0 && ['Show me', () => tmPanesHelp()], ['Leave it', () => tmLeaveJob()]]); }
+function tmPanesTap(k) { const p = TM(), P = p.pn, J = TAM.job;
+  if (/^t\d$/.test(k)) { J.sel = J.sel === +k[1] ? null : +k[1]; tmJobSvg(tmPanesSvg(J)); return tmPanesDesk(); }
+  if (/^p\d+$/.test(k)) { P.placed.splice(+k.slice(1), 1); save(); tmJobSvg(tmPanesSvg(J)); return tmPanesDesk(); }
+  const m = /^c(\d)_(\d)$/.exec(k); if (!m || J.sel == null) return; const d = TMPN.panes[J.sel], o = P.turn[J.sel] ? [d[1], d[0]] : d, x = +m[1], y = +m[2];
+  if (!tmPaneFits(P.placed, o[0], o[1], x, y)) {
+    if (!tmPaneAnywhere(P.placed, o[0], o[1]) && P.placed.length) { P.miss++; save(); beep(140, .25, 'square'); say('The pane will not fit anywhere in the space that is left. The glass you have is as much as the frame, but a long bare strip stays open.'); if (P.miss >= 2) return setTimeout(() => tmPanesHelp(), 1800); return tmPanesDesk(); }      /* DRAFT: what the try did */
+    return say('It does not fit there. Try another square, or turn the pane.'); }      /* DRAFT */
+  P.placed.push({ id: J.sel, x, y, w: o[0], h: o[1] }); J.sel = null; save(); beep(400, .08);
+  if (tmPaneCells(P.placed).length === TMPN.W * TMPN.H) { P.lit = true; save(); beep(660, .25); setTimeout(() => beep(880, .3), 180); tmJobSvg(tmPanesSvg(J));
+    say('The last pane clicks in. Light shines through the glass, and lines appear: the hall, the chasm, the listening nook... and a small glowing mark under its bench.' + (tmHas('practice_tile') ? ' That is where you found the small tile.' : ''));      /* DRAFT; nothing given twice (the package) */
+    return tmJobDesk([['Back', () => tmLeaveJob(), 1]]); }
+  tmJobSvg(tmPanesSvg(J)); tmPanesDesk(); }
+/* the example done together: a small frame in the niche, 4 by 2. The game lays one square pane; together, the second fills it; then the child
+   tries a long pane with a square: as much glass, but a strip stays open. Then back. (the review, 2.2) */
+function tmPanesHelp() { const p = TM(), X = 600, Y = 380, c = 200; let step = 0, placed = [];
+  const svg = () => { let s = '<rect width="2000" height="1125" fill="rgba(12,10,8,.5)"/>' + `<rect x="${X - 20}" y="${Y - 20}" width="${4 * c + 40}" height="${2 * c + 40}" rx="16" fill="#f3e3c0" stroke="#7a6248" stroke-width="12"/>`;
+    for (let i = 0; i <= 4; i++) s += `<line x1="${X + i * c}" y1="${Y}" x2="${X + i * c}" y2="${Y + 2 * c}" stroke="#a07a40" stroke-width="3"/>`; s += `<line x1="${X}" y1="${Y + c}" x2="${X + 4 * c}" y2="${Y + c}" stroke="#a07a40" stroke-width="3"/>`;
+    placed.forEach(q => { s += `<rect x="${X + q[0] * c + 6}" y="${Y + q[1] * c + 6}" width="${q[2] * c - 12}" height="${q[3] * c - 12}" rx="10" fill="#9fd0e8" fill-opacity=".6" stroke="#2b4a5a" stroke-width="7"/>`; });
+    if (step === 1) s += `<g data-k="sq"><rect x="1500" y="830" width="180" height="180" rx="10" fill="#9fd0e8" fill-opacity=".6" stroke="#ffd34d" stroke-width="10"/></g>`;
+    if (step === 3) s += `<g data-k="sq2"><rect x="1500" y="830" width="180" height="180" rx="10" fill="#9fd0e8" fill-opacity=".6" stroke="#ffd34d" stroke-width="10"/></g>`;
+    return s; };
+  TAM.job = { kind: 'panesHelp', tap: k => { if (step === 1 && k === 'sq') { placed.push([2, 0, 2, 2]); step = 2; tmJobSvg(svg()); beep(660, .2); say('Together: two square panes fill the little frame, with nothing left bare.'); tmJobDesk([['Now the long one', () => { placed = [[0, 0, 4, 1]]; step = 3; tmJobSvg(svg()); say('The long pane goes along the top. Your turn: put the square pane in the space below it.'); tmJobDesk([]); }, 1]]); }
+      else if (step === 3 && k === 'sq2') { step = 4; beep(140, .2, 'square'); say('The square will not go in: the space left is long and thin. The long pane and the square have as much glass as two squares, but they do not fit this frame. The shape matters, not only how much glass.');      /* DRAFT */
+        tmJobDesk([['Back to the keeper\'s map', () => { p.pn.help++; p.pn.miss = 0; p.pn.placed = []; save(); tmPanesOpen(); }, 1]]); } } };
+  tmJobShow('tu6', svg()); placed = [[0, 0, 2, 2]]; step = 1; tmJobSvg(svg()); say('A smaller frame first, in the niche: four squares long, two tall. I lay one square pane on the left. Together: tap the other square pane.'); tmJobDesk([]); }      /* DRAFT */
 /* TAMBER: end */
 
 
