@@ -58,6 +58,13 @@
   - Help builder next: 0.4.5.1 (the zip build strips the gmq-api line; the zip rebuilt), then the game-wide check for lines too tall for the words box.
   - **Orrindell's prompt book merged:** `design/geometrica/GMQ_Orrindell_Prompts_Slice1_2026-12-10.md`, 12 pictures, about 30 minutes in Gemini, for Marc when he is well. G1's miss lines are templated in the design; "right angle" is said at the first fit.
   - The writer is on Numerix now.
+  - **0.4.5.1 merged** (70ad903): the zip build strips the gmq-api line and stops if one is left; the zip is rebuilt with 0.4.5. Help builder next: the game-wide survey of lines too tall for the words box, then **Pomberra slice 1** (to brief when the survey is in).
+  - **Pomberra merged** (3a17068, `design/numerix_planet/`). Numerix's world for multiplying and dividing.
+    - Decided: Pomberra is the world; its reward is a keepsake card; Ossavel is kept for later.
+    - N1's "a full row" can be read two ways; sent back to the writer.
+    - The writer's next jobs: Pomberra's prompt book, then a Databa data world from a new kind of seed, with the avoid list in both prompts.
+    - Finding: fresh writers drift to the same ideas (a long night, glowing warmth, humming, knotted cords, the same names); one draft was sent back.
+  - Full run on 9722126: chronosia_painted_test crashed waiting 20 s for CPAINT.api after reopening the page (load). Re-run it alone after the run.
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
