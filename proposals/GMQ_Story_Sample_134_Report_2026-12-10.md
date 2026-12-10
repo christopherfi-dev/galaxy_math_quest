@@ -115,3 +115,22 @@ All the lines quoted in sections 1 and 2, the call answers below, and the note f
 ## 5. Tests
 
 See the message to the main thread, and `checks/RUN_ALL.md`.
+
+---
+
+## Where I stopped (10 December, 134.1; the main thread asked to stop: Marc's tokens for the week)
+
+**Head:** the commit that adds this section, on `claude/story-sample-2026-12-08`. It builds on `2d5d8e1`.
+
+**Done and pushed:**
+- **134.1, fix 1:** the energy store's labels are now two short lines each, under their own box ("big crystals" over "100 each"). Checked by eye at 1180×745, 820×1180 and 390×844.
+- **134.1, fix 2:** at the Council, the cadet stands beside the desk (x 0.91), so "ENERGY COUNCIL" and all three councillors show. Checked by eye at the three sizes.
+- **Pictures:** `proposals/pictures_story_sample_134/store_*.png` and `lumi_*.png`.
+- **Checks:** both were added to `story_sample_test.js`.
+- **A fault in my own 134 line, fixed:** Lumi's "Why is the city dark?" said "We used more energy than we made". That broke the game's own story (the station's story and Voltara's message: the storm hit the power tower). It now says: "The storm hit our power tower. Now it gets weaker every night, and we can't light everything. We must share what's left."
+- **Started before the stop:** a first draft of Voltara's facts page, `design/voltara/VOLTARA_Facts_To_Keep.md`. It has the never-break list, the facts with their sources, and five conflicts found in the game.
+
+**Not done:**
+- **Tests after these changes:** not run to the end. I stopped the runs when asked. The last full pass was 134 (`62fcb64`, all green). Run `story_sample_test.js`, `voltara_quest_test.js`, `finds_test.js` and `parse_check.js` before merging.
+- **The facts page's line check:** checking every Voltara line in the game against the page was started (a helper agent), then stopped. No result. Still to do: that check, and the list of lines that break a fact.
+- **The facts page itself:** a first draft, not reviewed.
