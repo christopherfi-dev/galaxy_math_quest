@@ -88,6 +88,9 @@
     - The sameness check (4a7f9d3): renames Gisla Pundy, Hussa, Corvel Wey, Grit Stone, Hands Day; Ossaline is nobody's fault.
     - 133 (d660969): Tally on a phone. The label stays "Sketch version 135".
   - **Briefed:** the Stardust builder builds Hethra slice 1 as 139. The writer builds Ossaline as 140 from d660969. The Chronosia builder finds the chronosia_painted reopen timeout after 129.4.
+  - **Merged later on 11 December:** 129.4 (c7931c1), 134.3 (863c411), 136 (a06eef0), 140 Ossaline slice 1 (db0d173). Label "Sketch version 140".
+  - **The reopen fault (135.5, the Tamber builder):** late in long tests a reopened game sometimes starts fresh (mode intro): tamber_test F130 and I, chronosia_painted K, geometrica C. Older than 133. The preview waits for it.
+  - **Version numbers:** 137 Pomberra s1 (help builder), 139 Hethra s1 (Stardust builder), 141 Orrindell s2 (Tamber builder, after 135.5), 142 Ossaline s2 (worlds writer), 129.5 Chronosia story fixes, 134.4 the Tally pass (story builder).
   - **Full run on 5d2ed64** (`scratchpad/full3`): flyin_test (a skip took 0.7 s under load; re-run alone) and login_wait_test (fixed: a typeof guard, fac1349; it passes alone).
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")

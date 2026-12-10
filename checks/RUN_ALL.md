@@ -642,3 +642,19 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 
 - **Version 136, the words box: a "more" cue, and long lines in parts (10 December, the help-after-a-miss builder):** new `node checks/log_more_test.js` (three sizes, three worlds: no cue on a short line; on a line whose end is out of view, the cue inside the box at its bottom edge, 44 px, dark on amber, over no button; taps and a finger's scroll reach the end and it goes; a new line takes it away). PASS. `words_box_fit_check.js`: 175 lines too tall (was 180; the station's 2 and Xylophora's 3 now come in parts, each fitting). Updated: `station_playthrough_test.js` (the parts; the 131 fuel line), `xylophora_test.js` (the parts), `lengthar_test.js` (the rod's gate line), `standards_build_clock_test.js` (the help-after-a-miss flow of 132; its numbers rules kept, read from the done-together example). All 18 of the wider run PASS: `log_more_test.js`, `help_after_miss_test.js`, `help_after_miss_planets_test.js`, `still_picture_test.js`, `one_screen_test.js`, `story_sample_test.js`, `number_pad_test.js`, `station_online_test.js`, `tamber_test.js`, `tally_guide_test.js`, `tally_help_test.js`, `voltara_quest_test.js`, `galactic_trade_test.js`, `lantern_chain_test.js`, `chronosia_test.js`, `lengthar_test.js`, `xylophora_shapes_test.js`, `bigworld_play_test.js`; and `station_playthrough_test.js`, `xylophora_test.js`, `standards_build_clock_test.js` alone. On the merged file (label 138): `log_more_test.js` PASS. Not run: an iPad, WebKit, the rest of the full list.
 - `node checks/ossaline_pictures.js [outdir]` — [142] pictures of each Ossaline slice-2 job at 1180x745, 820x1180 and 390x844 (number pad open on the phone) into proposals/pictures_ossaline_142/. `OS_ONLY=J node checks/ossaline_test.js` runs one part of the Ossaline test (A, B, D, F, G, J, H).
+
+### Full run on 5d2ed64 (the main thread, 10–11 December; four lanes)
+
+- **Play tests:** 130 run; 127 PASS. The three that failed:
+  - `flyin_test`: a tap skipped in about 0.7 s, not at once, under load. It passes alone on db0d173.
+  - `standards_build_clock_test`: the test still expected the example before the first try. 132 changed the flow; the test was updated in 136, and it passes.
+  - `login_wait_test`: its first wait read `widget` before the page had loaded. Fixed with a typeof guard (fac1349); it passes alone.
+- **Python checks:** 59 run; 57 PASS.
+  - `battle_cards_set_check`: the game's GMQ CARDS block is no longer the cards page's (135.3's keepsake change). To the Tamber builder: move the keepsake handling outside the block.
+  - `standards_tracker_check`: the SD rows still name the retired `stardust_test.js`. To the Stardust builder: redo the SD rows for Tally Station's jobs.
+- **JS checks:** all PASS.
+- **On newer heads, run alone:**
+  - PASS on a06eef0: `station_playthrough_test` (it failed on 26faf3e because the test was stale; fixed in 136), `log_more_test`, `voltara_quest_test`.
+  - PASS on db0d173: `ossaline_test` (322).
+- **Saves carried across versions, re-run alone on 5d2ed64** (the run's own pass lost its folder): `class_update_test` from the class link (124.21) to 135, PASS; from the old preview (129) to 135, PASS.
+- **Open, the reopen fault (135.5):** a reopened game sometimes starts fresh (mode intro) late in long tests. It is seen in `tamber_test` (F130, I), `chronosia_painted_test` (K) and `geometrica_test` (C).
