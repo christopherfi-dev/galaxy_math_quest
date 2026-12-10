@@ -111,3 +111,5 @@ Seen at all three sizes.
 - `chronosia_painted_test.js`: PASS on 129, FAIL on 133. It is a TimeoutError at line 180: after closing and opening the game at 1180×745, it waits 20 s for `CPAINT.api`.
   - 133 changes only the pad (its CSS, and `padShow`/`padPlace`/`padHide`/`padStrip`) and J3's phone layout. Neither should touch Chronosia's loading.
   - It may be flaky, but this is not proven. **Next:** run it 3 times on each; if 133 keeps failing, look at what the pad change does at page load.
+
+**Paused again (10 December, about 12:10 UTC; the main thread asked).** Work restarted from b6e3a5d. I started 2 more runs of `chronosia_painted_test.js` on 133 to see if the failure repeats, and stopped them when the pause came; no result. **Still to do:** repeat that (and battle_live); explain or fix chronosia_painted; merge `origin/claude/laughing-meitner-hyofwx` (it holds 131, 132, 134, 135); re-run the tests touched plus chronosia_painted; send "ready" with the head.
