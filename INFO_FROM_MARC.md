@@ -2217,3 +2217,10 @@ These are Marc's words, tidied. They are not on the form above.
   - no other wrong day's line says "pull";
   - the drift day's "Something caught it before that day" points to the right day on purpose (help after a miss);
   - `tally_help_test.js` now checks both.
+
+### 10 December — 128.1 on the preview: Tamber part 1, item buttons from the Bag, Tally help after a miss
+
+- **Done (the main thread):** Tamber 127, 128 and 128.1 merged as "Sketch version 128.1", every test passes, and it is on the preview (`docs/next/`). The class link is unchanged (124.21).
+- **Found in review and fixed (128.1):** the shuttle job asks "On which day did something start pulling the shuttle?", but a wrong day's line said "a planet's pull helped it along", so the question read two ways. The line now says "smooth, easy flying, with the engines nearly off".
+- **To tell Marc:** how to reach Tamber (Teacher menu, "Go to Tamber"), and the choices: Tamber's shutter (ask the beats first; pick yes); 128's four [Proposal]s (the offer after a second miss is a button; the job's numbers stay; J4 keeps Mission Control's walk-through after 3 misses; J9's "back to packing" counts as a miss; pick: all as built).
+

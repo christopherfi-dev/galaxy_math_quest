@@ -550,3 +550,12 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - `python3 -I checks/tamber_vis_sync.py [--write]`: the game's `TMVIS` is `design/tamber/tamber_visible_things.json`.
 - `python3 -I checks/tamber_make_images.py [screens|sheets|demagenta]`: Marc's Tamber pictures into `docs/rooms/img/tm_*` (1180 and 2360, WebP and JPEG), his six sheets cut into `tp1_` to `tp6_` pieces, their magenta rims made ink.
 - **Version 128.1 (9 December, night, the Stardust builder):** J3's easy-flying day no longer says "pull". `tally_help_test.js` now checks every wrong day's line for "pull", and checks the easy-flying day for "push" and "caught". PASS. `tally_jobs_test.js` matches the new line. Re-run: see the report to the main thread.
+
+## 128.1 on the preview (10 December, the main thread)
+
+- **What:** 126.3 plus Tamber 127, 128 (item buttons A; Tally help after a miss) and 128.1 (J3's easy-flying line), merged as one label, "Sketch version 128.1". `docs/next/index.html` is the game file (no `gmq-api` line).
+- **Full run on the final file, in three lanes (about 77 minutes):** every `checks/*_test.js` (126 of the 138; the same six skipped as before: bigworld, trade_market, the battle pages, class_update run separately), **all pass**. Every Python check passes, including `tamber_number_check.py` and `tamber_visible_check.py`. `class_update_test.js` from the class link (124.21 → 128.1) and from the old preview (126.3 → 128.1): PASS.
+- **Changed by the main thread:** `tamber_test.js` reads 127 or later as the version (it wanted /127/).
+- **Looked at:** the Stardust builder's 128 pictures at three sizes; Tamber's own test pictures at iPad sideways (landing, water channel, bridge, shutter, scale). Fine.
+- **Not run:** an iPad, WebKit; classmates on Tamber (the server does not know Tamber); `server_session_hours_check.js` (server only, unchanged).
+
