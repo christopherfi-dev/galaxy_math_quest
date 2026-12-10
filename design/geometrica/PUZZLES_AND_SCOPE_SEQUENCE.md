@@ -80,7 +80,9 @@ There is no example here: it is looking, not working, and G1 has taught the corn
 
 **After a miss:**
 - **Too short:** "The cord stops before it meets its own end. There is still groove left, along these sides."
-- **The cells' count:** "Six is how many cells are inside. The cord goes round the outside."
+- **The cells' count:** "N is how many cells are inside. The cord goes round the outside."
+- **Halfway (w + h):** "The cord stops halfway round. There is still groove left, along two sides."
+- **Two over:** "The cord goes all the way round and two edges more. A loose end lets the frost in."
 **Example done together:**
 1. The game shows a single cell: 4 edges.
 2. Together they try a 1-by-2 piece: 6 edges.
@@ -100,7 +102,7 @@ There is no example here: it is looking, not working, and G1 has taught the corn
 - 4 L-shapes;
 - and others.
 The child may find more than one. Ostra is pleased by a second way ("Glass can be shared many ways, traveller").
-**After a miss:** the game stacks the pieces, and the bigger one sticks out. "This piece is bigger. One helper would shine brighter than the rest."
+**After a miss:** the game lays the pieces side by side and chalk-dots each piece's cells (no number shown). "This piece has more cells than that one. One pane would throw a stronger light." **Equal means the same number of cells** (or the four triangles of the two diagonals): an L and a square of four cells each are equal, though they will not stack. (Fixed in `SLICE_2.md`, 10 December.)
 **Example done together:** a strip of 2 cells into 2 equal parts.
 1. The game shows the strip.
 2. Together they cut it in the middle.

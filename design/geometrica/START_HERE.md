@@ -18,6 +18,7 @@ Everything is **[Proposal]** unless marked [Source] or [Draft B].
 | `PUZZLES_AND_SCOPE_SEQUENCE.md` | The four puzzles (G1 to G4), help after a miss, the examples done together, the levels, and where Grade 4 is used. |
 | `ORRINDELL_Facts_To_Keep.md` | The facts every writer and builder must keep, and ten never to break. |
 | `GMQ_Orrindell_Prompts_Slice1_2026-12-10.md` | The slice-1 prompt book for Marc's Gemini pictures: 12 pictures, about 30 minutes, with its attach zip. |
+| `SLICE_2.md` | **For the builder:** G2, the lie, G3 and G4 to the Darkfall payoff and the keepsake card; all four looks for every thing; pictures to add; acceptance checks. |
 | `SLICE_1.md` | **For the builder:** the first six screens and G1, with DRAFT lines, the things in each screen, the pictures needed, the "Before you build" list checked, and acceptance checks. |
 
 ## Checks
