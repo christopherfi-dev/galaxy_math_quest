@@ -42,6 +42,8 @@ const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_statio
     await p.evaluate(() => { V().houses = true; vWin('houses', 'x\n\ny'); });
     const parts = await p.evaluate(() => lines.slice(-2).map(l => l.text || ''));
     want(parts[0] === 'x' && parts[1] === 'y', `${name}: a win line in parts comes as two bubbles`, parts);
+    const whys = await p.evaluate(() => ['crossed', 'count', 'short', 'lost', 'houses', 'final'].map(f => { vWin(f, 'x'); return S.cards[S.cards.length - 1].why; }));
+    want(whys.every(w => /^For [a-z]/.test(w) && !/For your work/.test(w)) && new Set(whys).size === 6, `${name}: [134.4] each Voltara win card says its own reason`, whys);
     const elder = SRC.match(/A storm stranded us here long ago, long before this new one\./);
     want(!!elder, `${name}: decision 5, the elder's two storms`);
     // the trade: the banner and the close-up

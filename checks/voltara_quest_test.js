@@ -181,5 +181,5 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
   for (const t of bad) console.log('  PROBLEM', t);
   console.log('console errors:', errs.length ? errs : 'none');
   console.log('RESULT:', !bad.length && !errs.length ? 'PASS' : 'FAIL');
-  await b.close();
+  await b.close(); if (bad.length || errs.length) process.exit(1);   // [134.4] the runner reads exit codes
 })().catch(e => { console.error('FAILED', e.message.split('\n')[0]); process.exit(1); });
