@@ -53,6 +53,11 @@
   - Stardust builder: finish 133.
   - **Tamber builder:** 135.4 (Tamber in S.log), then **Orrindell slice 1** (placeholder backdrops; SVG task close-ups).
   - **Geometrica writer** (`session_0175gYCUamSeBadW9RcrESVG`): Orrindell's slice-1 prompt book, then Numerix's planet.
+- **Done since:**
+  - **Server 0.4.5 merged** (1349758). Marc's steps: `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md`. The first cadet log-in's cookie stays as it is (decided; rare).
+  - Help builder next: 0.4.5.1 (the zip build strips the gmq-api line; the zip rebuilt), then the game-wide check for lines too tall for the words box.
+  - **Orrindell's prompt book merged:** `design/geometrica/GMQ_Orrindell_Prompts_Slice1_2026-12-10.md`, 12 pictures, about 30 minutes in Gemini, for Marc when he is well. G1's miss lines are templated in the design; "right angle" is said at the first fit.
+  - The writer is on Numerix now.
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.
