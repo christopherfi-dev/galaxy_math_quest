@@ -46,7 +46,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     want(`A ${nm}: Ossaline mode on the slope`, st.mode === 'ossaline' && st.room === 'os01', st);
     want(`A ${nm}: only Ossaline's stage shows`, st.mine.length >= 1 && st.mine.every(x => x === 'ossaline'), st.mine);
     want(`A ${nm}: the picture has a size`, st.w > 200 && st.h > 100, st);
-    want(`A ${nm}: version 140`, /Sketch version 140/.test(st.ver), st.ver);
+    want(`A ${nm}: version 142`, /Sketch version 142/.test(st.ver), st.ver);
     want(`A ${nm}: the landing line`, /warm grey slope/.test(await t.last()));
     await t.shot('A_' + nm); want(`A ${nm}: no page errors`, errs.length === 0, errs); await ctx.close(); }
 
@@ -55,16 +55,17 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     const rooms = await p.evaluate(() => Object.keys(OSVIS));
     for (const r of rooms) { await t.place(r); await sleep(300);
       const ids = await p.evaluate(r => OSVIS[r].map(x => x[0]).filter(id => osPropOn(id)), r);
-      for (const id of ids) { await p.evaluate(id => { closeToy(); osSpot(id); }, id); await sleep(60); await t.read();
-        const at = await t.last(), bs = await t.btns(); want(`B ${r}.${id}: look at answers`, at && at.length > 3, at); want(`B ${r}.${id}: at most two buttons`, bs.length <= 2, bs);
-        if (bs.indexOf('Look around it') < 0) { if (!/^(corvel|quenna)$/.test(id)) want(`B ${r}.${id}: Look around it`, false, bs); continue; }
+      for (const id of ids) { await p.evaluate(id => { closeToy(); osJobClose(); osSpot(id); }, id); await sleep(60); await t.read();
+        const at = await t.last(), bs = await t.btns(); want(`B ${r}.${id}: look at answers`, at && at.length > 3, at); if (id !== 'ivet') want(`B ${r}.${id}: at most two buttons`, bs.length <= 2, bs);      /* Ivet's tap opens her job (P4), as Corvel's does */
+        if (bs.indexOf('Look around it') < 0) { if (!/^(corvel|quenna|ivet)$/.test(id)) want(`B ${r}.${id}: Look around it`, false, bs); continue; }
         await t.press('Look around it');
         for (const L of ['Look under', 'Look behind', 'Look in']) { const ok = await t.press(L); const said = await t.last(); want(`B ${r}.${id}: ${L}`, ok && said && said.length > 3 && said !== 'Where do you look?', [ok, said]); } } }
     await t.place('os04'); await p.evaluate(() => { closeToy(); osAct('look under bench', x => x && say(x)); }); await t.read();
     want('C typed look under bench finds the strip', /strip of cloth/.test(await t.last()), await t.last());
     await p.evaluate(() => { closeToy(); osSpot('strip'); }); await t.press('Take the strip'); want('C the strip is in the Bag', await p.evaluate(() => osHas('strip')));
     await p.evaluate(() => { closeToy(); osSpot('bench'); }); await t.press('Look around it'); await t.press('Look under'); want('C under the bench, now empty', /ground now/.test(await t.last()), await t.last());
-    await t.place('os07'); await p.evaluate(() => { closeToy(); osSpot('toOS08'); }); want('C the Flats need boots first', /boots/i.test(await t.last()), await t.last());
+    await t.place('os07'); await p.evaluate(() => { closeToy(); osSpot('toOS08'); }); want('C the Flats are not yet, before the turning is known', /stay off the Flats/.test(await t.last()), await t.last());
+    await p.evaluate(() => { OSP().p2.solved = true; save(); closeToy(); osSpot('toOS08'); }); want('C then the Flats need boots first', /boots/i.test(await t.last()), await t.last()); await p.evaluate(() => { OSP().p2.solved = false; save(); });
     await t.place('os02'); await p.evaluate(() => { closeToy(); osSpot('toOS11'); }); want('C the rim is not yet', /rim/.test(await t.last()), await t.last());
     await p.evaluate(() => { closeToy(); const s = OSS.api.ROOMS.os02.spots.find(q => q.id === 'toOS04'), b = s.box; OSS.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); }); await sleep(400); await t.idle(); await sleep(600); await t.idle();
     want('C a tap on the lane walks to the Bakehouse yard', await p.evaluate(() => OSP().room) === 'os04', await p.evaluate(() => OSP().room));
