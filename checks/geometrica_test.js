@@ -300,6 +300,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.press('Go on'); await sleep(200); want('I the Dasks climb home', /Granny Wenna last/.test(await t.last())); await t.press('Go on'); await sleep(300);
     const card = await p.evaluate(() => { const c = S.cards.filter(x => x && x.id === 'OR-MOONWELL'); return { n: c.length, keep: c[0] && c[0].keep, svg: c[0] ? GMQCards.plainSVG ? '' : '' : '' }; });
     want('I Ostra gives the keepsake card, once, with no battle numbers', card.n === 1 && card.keep && /four hands/.test(await t.last()), card);
+    { await p.evaluate(() => { const c = S.cards.find(x => x.id === 'OR-MOONWELL'); GMQCards.show(CARDS_HOST, c, c.why, () => {}); }); await sleep(900);
+      const kv = await p.evaluate(() => { const w = document.querySelector('.gmqc-words'), f = document.querySelector('.gmqc-face svg'); return { w: w && w.textContent, keep: !!(f && f.dataset.keep), from: f && /Orrindell/.test(f.textContent) }; }); await t.shot('ipad_card');
+      want('I [135.5] the card read: its own face and "What it is" (the wrapper outside GMQ CARDS)', kv.keep && kv.from && /A keepsake card from Orrindell/.test(kv.w) && /What it is/.test(kv.w) && !/What it does/.test(kv.w), kv); await p.evaluate(() => { try { GMQCards.close(); } catch (e) {} }); await sleep(300); }
     await p.evaluate(() => { orHomecoming(); }); want('I the card is never given twice', await p.evaluate(() => S.cards.filter(x => x && x.id === 'OR-MOONWELL').length === 1));
     const rows = await p.evaluate(() => S.log.filter(l => /^Orrindell/.test(l.what)).map(l => l.what));
     want('I the teacher\'s record: G1, G2, the lie, G3, G4, each once', ['which panel is gone', 'whose step holds the light', 'Bram\'s round mirror', 'binding the panel home', 'sharing the light'].every(x => rows.filter(r => r.indexOf(x) >= 0).length === 1), rows);

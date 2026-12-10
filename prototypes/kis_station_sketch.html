@@ -6205,7 +6205,6 @@ function oldSVG(c) { var k = kindOf(c.r) || 'common', col = KINDC[k], art = OLDA
     + '<text x="125" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#f3f5fb">One of your first cards,</text><text x="125" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#f3f5fb">from before the new set.</text>'
     + '<text x="24" y="330" font-size="12" font-weight="900" fill="' + col + '" letter-spacing="1">' + (k === 'epic' ? 'EPIC' : k.toUpperCase()) + '</text></svg>'; }
 function plainSVG(c) { var e = BY[c.id], nm = e ? e.name : (c.n || c.id), col = '#9aa6b8';
-  if (!e && c.keep && (c.art || c.draw)) return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" role="img" aria-label="' + e2(nm) + '"><rect x="2" y="2" width="246" height="346" rx="18" fill="#0b1020"/><rect x="4" y="4" width="242" height="342" rx="16" fill="#c9a46a"/><rect x="15" y="15" width="220" height="320" rx="8" fill="#2a1d14"/><circle cx="125" cy="190" r="80" fill="#ffcf5a" opacity=".22"/>' + (c.draw && typeof KEEPDRAW !== 'undefined' && KEEPDRAW[c.draw] ? KEEPDRAW[c.draw] : '<image href="' + e2((typeof TALLY_IMG !== 'undefined' ? TALLY_IMG : 'rooms/img/') + c.art + '.png') + '" x="70" y="100" width="110" height="160"/>') + '<text x="125" y="60" text-anchor="middle" font-size="' + nameSize(nm) + '" font-weight="900" fill="#fff6dc">' + e2(nm) + '</text><text x="125" y="315" text-anchor="middle" font-size="15" fill="#f0d9a0">' + e2(c.from || 'Tamber') + '</text></svg>';      /* [135.3] a keepsake card: its own picture, no battle numbers */
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" role="img" aria-label="' + e2(nm) + '"><rect x="2" y="2" width="246" height="346" rx="18" fill="#0b1020"/><rect x="4" y="4" width="242" height="342" rx="16" fill="' + col + '"/><rect x="15" y="15" width="220" height="320" rx="8" fill="#141b33"/>'
     + '<text x="125" y="60" text-anchor="middle" font-size="' + nameSize(nm) + '" font-weight="900" fill="#f3f5fb">' + e2(nm) + '</text></svg>'; }
 /* a card's face: the battle thread's drawing; an old card, or one the list does not know, gets a plain face of this piece's own */
@@ -6215,7 +6214,7 @@ function faceSVG(c, uid) { var e = BY[c && c.id]; uid = 'q' + (uid || ++UID);
   return plainSVG(c); }
 function infoOf(c) { var e = c && c.id ? BY[c.id] : null;
   if (!c.id) { var k0 = kindOf(c.r) || 'common'; return { name: c.n, kind: k0, kindw: KINDW[k0], what: 'One of your first cards, from before the new set. It has no battle words yet.', type: '', col: KINDC[k0] }; }
-  if (!e) return { name: c.n || c.id, kind: 'old', kindw: c.kw || 'A card', what: c.tx || '', type: '', col: KINDC.old, keep: !!c.keep };      /* [135.3] a keepsake (Tamber's): its own words, no battle numbers */
+  if (!e) return { name: c.n || c.id, kind: 'old', kindw: 'A card', what: '', type: '', col: KINDC.old };
   if (e.group === 'part') { var kk = KIND[e.face.kind] || { name: 'Standard' }; return { name: e.name, kind: 'part', kindw: 'Ship part: ' + kk.name + ' ' + e.face.part, what: 'HP ' + e.face.hp + ', AP ' + e.face.ap + '. ' + e.text, type: TYPEW.part, col: kk.colour || KINDC.part }; }
   if (e.group === 'upgrade') return { name: e.name, kind: 'upgrade', kindw: 'Upgrade card', what: e.text, type: TYPEW.upgrade, col: KINDC.upgrade };
   return { name: e.name, kind: e.rarity, kindw: KINDW[e.rarity], what: e.text, type: TYPEW[e.look] || TYPEW[e.type] || '', col: KINDC[e.rarity] }; }
@@ -6292,7 +6291,7 @@ function close(quiet) { if (!cur) return; var c = cur; teardown(); QUEUE = []; t
 function wordsHTML(c, o) { var i = infoOf(c), h = '';
   h += '<p class="gmqc-eye">' + e2(o.eye) + '</p><h2 class="gmqc-nm">' + e2(i.name) + '</h2>';
   h += '<p class="gmqc-kd" style="color:' + i.col + '"><i style="background:' + i.col + '"></i>' + e2(i.kindw) + '</p>';
-  if (i.what) h += '<p class="gmqc-h">' + (i.keep ? 'What it is' : 'What it does') + '</p><p class="gmqc-tx">' + e2(i.what) + '</p>';      /* [135.3] a keepsake does nothing in a battle: it says what it is */
+  if (i.what) h += '<p class="gmqc-h">What it does</p><p class="gmqc-tx">' + e2(i.what) + '</p>';
   if (i.type) h += '<p class="gmqc-ty">' + e2(i.type) + '</p>';
   if (o.why) h += '<p class="gmqc-h">' + e2(o.whyHead || 'Why you got it') + '</p><p class="gmqc-tx">' + e2(o.why) + '</p>';
   if (o.dup) h += '<div class="gmqc-dup"><p><b>' + e2(o.dup[0]) + '</b></p>' + (o.dup[1] ? '<p>' + e2(o.dup[1]) + '</p>' : '') + '</div>';
@@ -6465,6 +6464,25 @@ return { use: use, pick: pick, rarity: rarity, record: record, starterNext: star
   starter: function () { return STARTER; }, source: function () { return SOURCE; }, rule: RULE, words: { type: TYPEW, kind: KINDW, dup: DUPW } };
 })();
 /* ===== GMQ CARDS: end ===== */
+/* [135.5] KEEPSAKE CARDS, outside the GMQ CARDS block (the main thread, 11 December: the block stays byte for byte the cards page's,
+   checks/battle_cards_set_check.py). A keepsake (Tamber's locker card, Orrindell's Moonwell card: c.keep) is not in the card book, so the block
+   draws it a plain face and calls it "A card". This wrapper finds those faces and words when the cards piece puts them on the page, and gives
+   them their own: the keepsake's picture, its words, and "What it is" (a keepsake does nothing in a battle). [Proposal: the builder] */
+const KEEPSAKE = (function () {
+  const e2 = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const nameSize = nm => nm.length > 22 ? 18 : nm.length > 16 ? 21 : 24;
+  const byName = () => { const m = {}; ((typeof S !== 'undefined' && S && S.cards) || []).forEach(c => { if (c && c.keep && c.n) m[c.n] = c; }); return m; };
+  function face(c) { const nm = c.n || c.id; return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" role="img" aria-label="' + e2(nm) + '"><rect x="2" y="2" width="246" height="346" rx="18" fill="#0b1020"/><rect x="4" y="4" width="242" height="342" rx="16" fill="#c9a46a"/><rect x="15" y="15" width="220" height="320" rx="8" fill="#2a1d14"/><circle cx="125" cy="190" r="80" fill="#ffcf5a" opacity=".22"/>' + (c.draw && typeof KEEPDRAW !== 'undefined' && KEEPDRAW[c.draw] ? KEEPDRAW[c.draw] : '<image href="' + e2((typeof TALLY_IMG !== 'undefined' ? TALLY_IMG : 'rooms/img/') + c.art + '.png') + '" x="70" y="100" width="110" height="160"/>') + '<text x="125" y="60" text-anchor="middle" font-size="' + nameSize(nm) + '" font-weight="900" fill="#fff6dc">' + e2(nm) + '</text><text x="125" y="315" text-anchor="middle" font-size="15" fill="#f0d9a0">' + e2(c.from || 'Tamber') + '</text></svg>';      /* [135.3] a keepsake card: its own picture, no battle numbers */; }
+  let busy = false;
+  function fix() { busy = false; const K = byName(); if (!Object.keys(K).length) return;
+    document.querySelectorAll('svg[aria-label]').forEach(sv => { const c = K[sv.getAttribute('aria-label')]; if (!c || sv.dataset.keep) return; const d = document.createElement('div'); d.innerHTML = face(c); const n = d.firstChild; n.setAttribute('data-keep', '1'); sv.replaceWith(n); });
+    document.querySelectorAll('.gmqc-words').forEach(w => { if (w.dataset.keep) return; const h = w.querySelector('.gmqc-nm'), c = h && K[h.textContent]; if (!c) return; w.dataset.keep = '1';
+      const kd = w.querySelector('.gmqc-kd'); if (kd && c.kw) { const i = kd.querySelector('i'); kd.textContent = c.kw; if (i) kd.prepend(i); }
+      if (c.tx && kd) kd.insertAdjacentHTML('afterend', '<p class="gmqc-h">What it is</p><p class="gmqc-tx">' + e2(c.tx) + '</p>'); }); }
+  function soon() { if (busy) return; busy = true; requestAnimationFrame(fix); }
+  try { new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (/gmqc|cardrow/.test(n.className && n.className.baseVal === undefined ? n.className : '') || (n.querySelector && n.querySelector('[class*="gmqc"], svg[aria-label]')))) return soon(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  return { fix, face }; })();
+
 
 /* ===== GMQ BATTLE: start =====
    A practice battle with a child's own cards, for the game. From the battle thread, 26 November.

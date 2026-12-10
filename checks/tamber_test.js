@@ -173,6 +173,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('H [135.3] the hatch opens; the light makes the locker\'s frost drip; Climb out offered', /frost on the narrow locker begins to drip/.test(await t.last()) && (await t.btns()).indexOf('Climb out') >= 0, await t.last());
   await p.evaluate(() => closeToy()); await t.spot('locker'); await t.idle(); await t.press('Open the locker'); await sleep(300);
   want('H [135.3] the locker opens: a Tamber keepsake card, no battle numbers, given once', await p.evaluate(() => { const c = S.cards.filter(x => x && x.id === 'TM-KEEPERS'); return c.length === 1 && c[0].keep === 1 && /Long Night/.test(c[0].tx); }) && /You keep it/.test(await t.last()), await t.last());
+  { await p.evaluate(() => { const c = S.cards.find(x => x.id === 'TM-KEEPERS'); GMQCards.show(CARDS_HOST, c, c.why, () => {}); }); await sleep(900);
+    const kv = await p.evaluate(() => { const w = document.querySelector('.gmqc-words'), f = document.querySelector('.gmqc-face svg'); return { w: w && w.textContent, keep: !!(f && f.dataset.keep), from: f && /Tamber/.test(f.textContent) }; });
+    want('H [135.5] the card read: its own face and "What it is", drawn from outside GMQ CARDS', kv.keep && kv.from && /A keepsake card from Tamber/.test(kv.w) && /What it is/.test(kv.w) && !/What it does/.test(kv.w), kv); await p.evaluate(() => { try { GMQCards.close(); } catch (e) {} closeToy(); }); await sleep(300); }
   await p.evaluate(() => tmCardGive()); want('H [135.3] the card is never given twice', await p.evaluate(() => S.cards.filter(x => x && x.id === 'TM-KEEPERS').length === 1));
   await t.spot('locker'); await t.idle(); want('H [135.3] the locker is empty after', /empty now/.test(await t.last()));
   await t.spot('hatch_opening'); await t.idle(); await t.press('Climb out'); await sleep(600);
