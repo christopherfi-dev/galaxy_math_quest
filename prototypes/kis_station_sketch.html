@@ -15113,7 +15113,7 @@ function tmCradleSvg() { const p = TM(), k = p.f.cradleK == null ? 7 : p.f.cradl
   s += tmImg(im, TMCR.h[0] - 95, TMCR.h[1] - 150, 190, 270) + `<circle cx="130" cy="160" r="78" fill="#ffd27a" opacity=".9"/>`;      /* the low sun, in the west */
   return s; }
 function tmCradleOpen() { const p = TM(); if (p.f.cradleK == null) p.f.cradleK = 7;      /* turned away from the sun */ TAM.job = { kind: 'cradle' }; tmJobShow('tu7', tmCradleSvg()); tmCradleDesk();
-  say('You set the dark lantern in the cradle\'s hollow. The low sun is in the west. The cradle\'s rod throws a long shadow across the bowl.'); }      /* DRAFT */
+  say('You set the dark lantern in the cradle\'s hollow. The low sun is in the west. The cradle\'s rod throws a long shadow across the bowl' + ((() => { const d = Math.abs(((p.f.cradleK - TMCR.sun) % 12 + 12) % 12); return Math.min(d, 12 - d) >= 4; })() ? ', and frost glints in the hollow.' : '.')); }      /* DRAFT; [135.2] the words match the frost */
 function tmCradleDesk() { const p = TM(), on = p.f.cradleK === TMCR.sun;
   tmJobDesk([['Turn it ↺', () => tmCradleTurn(-1), 1], ['Turn it ↻', () => tmCradleTurn(1), 1], on && p.f.lanternHalf && !p.f.lanternFull && ['Hum', () => tmCradleHum(), 1],
     (p.f.lanternFull || p.f.lanternHalf) && ['Take the lantern out', () => { tmDrop('spare_lantern'); if (p.f.lanternFull) tmTake('lantern_full'); else tmTake('spare_lantern'); tmLeaveJob(p.f.lanternFull ? 'You lift out the lantern. It glows a soft gold, and it is warm in your hands.' : 'You lift out the lantern. It glows a little.'); }],
