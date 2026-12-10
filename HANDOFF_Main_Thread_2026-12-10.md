@@ -44,6 +44,27 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.0 PAUSED on 10 December, late (Marc: "Find a stopping place... My token usage is at 98.5% for the week")
+Start here when Marc resumes:
+1. **Fetch each builder's branch** (the §5 rows) and read its "where I stopped" note. Each was told to stop at a clean place and push; none was asked to reply. Merge what is finished:
+   - 135.1 (Tamber, `claude/tamber-build-2026-12-09`);
+   - 129.3 (Chronosia);
+   - 133 (Stardust);
+   - 134.1 (story sample, if done).
+   - **129.3 finished before the pause:** head 006839e on `claude/chronosia-painted-2026-12-08`; chronosia_painted_test 279/279; pictures `proposals/pictures_chronosians_129/v129_3_*`. Not merged yet: merge it, then look at its pictures.
+   - **135.1 finished before the pause:** head e320ec2 on `claude/tamber-build-2026-12-09`. All six fixes are in: long lines in parts; a true miss line; 8 by 4 square cells (the [Proposal], with 6 by 4 kept in TMPN_PKG); a true-size outline; the help's child finishes it; the cadet beside Fessk. tamber_test 189 passes, and its new part M measures every line in the box. Not merged yet.
+   - **135.2 also finished** (built before the stop message arrived): head a7f3734, on top of 135.1. The cradle's hollow frosts when it is turned 4 or more notches from the sun. The Humming Houses' chord sounds: three notes, then four once Fessk moves. tamber_test 192 passes. Merge a7f3734; it holds 135.1.
+   Server 0.4.5 (help builder) was stopped before it was built, or partly built, as work in progress. Restart it only when Marc wants it.
+2. **Then one full run on the work branch's head:** `git fetch --deepen=400 origin claude/laughing-meitner-hyofwx`, then `git worktree add --detach <dir> HEAD`, then `checks/conductor_full_run.sh <dir> <logs>` (about 45 minutes; four lanes). When it passes, publish the preview (§1).
+   - The head at the pause: "Sketch version 135" (1bc3844 and the notes after it), holding 129.1, 129.2, 130, 130.1, 130.2, 131, 132, 134 and 135.
+   - The preview still shows 129. 130 was never published: its run was stopped near the end, with no game fault (RUN_ALL).
+3. **Bring Marc the questions** in §4 "To bring next": the panes 8 by 4, the locker, 132's six, the climber's candle and snail, and "Lumi". The first two were asked on 10 December, late; no answer yet.
+4. **Next jobs after that:**
+   - Tamber 135.2 (the cradle's frost; the chord as sound).
+   - The Voltara facts-to-keep page (story sample builder).
+   - Server 0.4.5.
+   - Geometrica's two starting prompts, if Marc says yes.
+
 ### 3.1 Tell the builders your session id
 **Done (10 December)** for the Tamber, Stardust and painted Chronosia builders, with the new work branch.
 The three builders below send their reports to the old main thread (`session_0175gYCWiETTR8dvt8EJ3WSL`). Send each one a short message right away: "The main thread is now session `<yours>`. Send your reports here." Use `send_message` with their session ids (§5).
@@ -181,7 +202,7 @@ When he answers, record it at the end of `INFO_FROM_MARC.md` and pass it to the 
 | Thread | Session id | State | Branch |
 |---|---|---|---|
 | **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 135 merged (0ebf308). **Doing 135.1** (the six fixes in §3.6d), then 135.2 (the cradle's frost, the chord as sound). The upgrade locker and the fog are Marc's | `claude/tamber-build-2026-12-09` |
-| **Help-after-a-miss builder** | `session_0175gYCUbUcP4DzpcZhkkj9g` | **131 ready (96bbe80) and merged** (ab64032; label 131): the station's seven and the judging. Pictures looked at (fine, but the rover's example legs overlap: fix sent for 132). **Building 132** (Voltara, Chronosia, Xylophora, Brindaro, plus Brindaro's measuring rod). Its seven [Proposal]s (build note §7) go to Marc, pick: all as built. | `claude/help-after-miss-2026-12-10` |
+| **Help-after-a-miss builder** | `session_0175gYCUbUcP4DzpcZhkkj9g` | 131 merged (ab64032). **132 merged (7db8712)**: the 9 planet jobs, and the rover's 24 routes. Both help tests pass on the merged file. Pictures looked at: hop, scale, gear, rod, hall and shapes at 1180, tide at 390. **Building server 0.4.5** (the token call sends no cookie; the Desk clears its wrong-password line), with Marc's steps. 132's six [Proposal]s and the climber's candle and snail (A/B/C, pick B) go to Marc | `claude/help-after-miss-2026-12-10` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); **building 133** (Tally on a phone: J3's charts, the number pad covering "Step back"; 10 December) | `claude/stardust-build-2026-11-30` |
 | **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129.1 and 129.2 merged (129.2: 295b6c8; the cadet never hidden behind a person, checked by code at every stand point; the wrong-room words were only the picture script). **Building 129.3** (the valley plates, the year wheel, the Keeper's rope, the pond's glint and leaf, the tin box's words; the rest were already drawn) | `claude/chronosia-painted-2026-12-08` |
 | **Tamber** (prompt book) | `session_0175gYCUamSeBadW9RcrESVG` | Done (0d342df, merged): `design/tamber/TAMBER_Facts_To_Keep.md` and `design/tamber/TAMBER_Lines_Review_2026-12-10.md` (no fact broken; "Oshari" 0 times in the game's own lines; 22 rewrites, sent to the Tamber builder for 130.1 or 135). Its visible-things list now matches the real pictures: the game's TMVIS needs a sync (the Tamber builder, 130.1). | `claude/tamber-2026-12-08` |
