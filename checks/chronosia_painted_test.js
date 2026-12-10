@@ -177,7 +177,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.place('meterwood'); await t.idle(); const ex = await p.evaluate(() => CPAINT.api.ROOMS.meterwood.spots.find(s => s.id === 'mwEast').box); await t.tap((ex[0] + ex[2]) / 2, (ex[1] + ex[3]) / 2); await t.idle(); await sleep(400);
     want('J arch: arriving says it stands whole (DRAFT)', (await t.st()).room === 'arch' && /stands whole/.test(await t.last()), await t.last());
     want('J arch: no page errors', !errs.length, errs.join(' | '));
-    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await p.waitForFunction(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api), null, { timeout: 20000, polling: 250 }); await sleep(600); await t.place('arch'); await t.idle(); v = await look();
+    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); for (let i = 0; i < 80 && !(await p.evaluate(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api)).catch(() => false)); i++) await sleep(250);      /* the game builds its painted screens (a plain loop: waitForFunction stalled late in a long run) */ await sleep(600); await t.place('arch'); await t.idle(); v = await look();
     want('J arch: after closing and opening the game, still mended', /ka4w_/.test(v.bg) && v.through && v.fronts === 3, v);
     want('J arch: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
 
@@ -213,9 +213,53 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(4500); v = await pv('lane', 'childPink'); want('K lane: then they stand where they play', !v.run && v.x === 1720 && v.y === 885, v);
     if (OUT) await p.screenshot({ path: path.join(OUT, 'people_lane_evening.png') });
     want('K: no page errors', !errs.length, errs.join(' | '));
-    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await p.waitForFunction(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api), null, { timeout: 20000, polling: 250 }); await sleep(600); await t.place('lane', 1000, 940); await sleep(600);
+    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); for (let i = 0; i < 80 && !(await p.evaluate(() => !!(typeof CPAINT !== 'undefined' && CPAINT.api)).catch(() => false)); i++) await sleep(250);      /* the game builds its painted screens (a plain loop: waitForFunction stalled late in a long run) */ await sleep(600); await t.place('lane', 1000, 940); await sleep(600);
     v = await pv('lane', 'childPink'); want('K lane: after closing and opening the game, the children do not run out again', v && !v.runs && v.x === 1720, v);
     want('K: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
+
+  // ---------------- L [129.3]: what the words name is really there (Marc, 10 December: decisions 10, 12, 14). Each drawn thing shows when
+  //   the story says, answers a tap and a typed look at, under, behind and in; the ones drawn before are still there; the tin box washes up by the bank
+  { const { ctx, p, errs } = await open(1180, 745); await land(p); const t = T(p);
+    const drawn = (room, kind) => p.evaluate(([room, kind]) => { const g = CPAINT.api.roomEls[room] && CPAINT.api.roomEls[room].querySelector(`[data-draw="${kind}"]`); return !!g && g.style.display !== 'none'; }, [room, kind]);
+    const vis = (room, id) => p.evaluate(([room, id]) => { const q = CVIS[room].find(z => z[0] === id); return q ? [3, 4, 5, 6].map(i => cpVisLine(q, i)) : null; }, [room, id]);
+    const say = async w => { await p.evaluate(w => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); act(w); }, w); await sleep(350); return t.last(); };
+    const tapSpot = async (room, id) => { const bx = await p.evaluate(([r, id]) => { const sp = CPAINT.api.ROOMS[r].spots.find(s => s.id === id); return sp && sp.box; }, [room, id]); await t.tap((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2); await t.idle(); return t.last(); };
+    const four = async (room, id, word) => { const v = await vis(room, id), got = [await say('look at ' + word), await say('look under ' + word), await say('look behind ' + word), await say('look in ' + word)];
+      want(`L ${room}: "${word}" answers look at, under, behind and in from its own lines`, v && got.every((g, i) => g === v[i]), JSON.stringify([got, v])); };
+    // the tower: the plates; the rope only between the clocks and the quake
+    await p.evaluate(() => { const c = C(); c.done.clocks = false; c.done.quakes = false; save(); }); await t.place('tower', 700, 900); await t.idle();
+    want('L tower: the valley plates are drawn under the eight clocks', await drawn('tower', 'plates'));
+    want('L tower: no rope before the clocks are true', !(await drawn('tower', 'rope')));
+    want('L tower: a tap on the plates answers', /brass plate/.test(await tapSpot('tower', 'twPlates')), await t.last());
+    await four('tower', 'plates', 'plates');
+    await p.evaluate(() => { C().done.clocks = true; save(); cpDraw(); }); await t.place('tower', 700, 900); await t.idle();
+    want('L tower: the Keeper\'s rope once the clocks are true', await drawn('tower', 'rope'));
+    want('L tower: a tap on the rope answers', /rope/.test(await tapSpot('tower', 'twRope')), await t.last());
+    await four('tower', 'rope', 'rope');
+    if (OUT) await p.screenshot({ path: path.join(OUT, 'L_tower_rope.png') });
+    await p.evaluate(() => { C().done.quakes = true; save(); cpDraw(); }); await t.place('tower', 700, 900); await t.idle();
+    want('L tower: the rope is gone once the quake is held', !(await drawn('tower', 'rope')));
+    want('L tower: "look at rope" then says there is none', /no rope now/.test(await say('look at rope')), await t.last());
+    // the tower top: the year wheel
+    await t.place('towertop', 1000, 900); await t.idle(); want('L tower top: the year wheel is drawn', await drawn('towertop', 'yearwheel'));
+    want('L tower top: a tap on the year wheel answers (267)', /267/.test(await tapSpot('towertop', 'ttWheel')), await t.last());
+    await four('towertop', 'yearWheel', 'year wheel');
+    // the grove: the glint until the bottle is found; the leaf that never lands
+    await p.evaluate(() => { CK().bottle = 0; save(); cpDraw(); }); await t.place('grove', 1000, 880); await t.idle();
+    want('L grove: the glint deep in the pond', await drawn('grove', 'glint')); want('L grove: the leaf above the pond', await drawn('grove', 'leaf'));
+    want('L grove: a tap on the leaf answers', /leaf/.test(await tapSpot('grove', 'grLeaf')), await t.last());
+    want('L grove: a tap on the glint answers', /flash of light/.test(await tapSpot('grove', 'grGlint')), await t.last());
+    await four('grove', 'leaf', 'leaf'); await four('grove', 'glint', 'glint');
+    await p.evaluate(() => { CK().bottle = 1; save(); cpDraw(); }); await t.place('grove', 1000, 880); await t.idle();
+    want('L grove: the glint is gone once the bottle is found', !(await drawn('grove', 'glint')));
+    want('L grove: "look at glint" then says what made it', /bottle/.test(await say('look at glint')), await t.last());
+    want('L grove: the pond no longer says something glints', !/glints/.test(await say('look at pond')), await t.last());
+    // drawn before (step 2, 126): still there
+    for (const [room, kind] of [['portal', 'dial'], ['meterwood', 'note'], ['council', 'papers'], ['shop', 'tag']]) { await t.place(room); await t.idle(); want(`L ${room}: the ${kind} drawn in step 2 is still there`, await drawn(room, kind)); }
+    await p.evaluate(() => { fSt('chrono').fk.boat = 1; save(); cpDraw(); }); await t.place('tinbank'); await t.idle(); want('L tinbank: the tin box\'s number lock is drawn', await drawn('tinbank', 'numlock'));
+    // the tin box (decision 10): it washes up by the bank
+    want('L ring: the boat\'s knots: the tin box washes up by the bank, not against the river', await p.evaluate(() => /washes up by the bank/.test(fList('chrono').find(f => f.id === 'boat').open) && !/rolls onto the grass/.test(fList('chrono').find(f => f.id === 'boat').open)));
+    want('L: no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
 
   await b.close();
   console.log(bad.length ? `\n${bad.length} of ${n} checks FAILED` : `\nok: painted Chronosia, ${n} checks passed`); process.exit(bad.length ? 1 : 0);

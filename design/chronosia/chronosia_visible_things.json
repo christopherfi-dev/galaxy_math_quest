@@ -3480,7 +3480,11 @@
      "states": {
       "later": "A still, dark pond. The leaf is still falling. Nothing glints down there now."
      },
-     "note": "The glint is in 'at' because the game's own look adds it (CSC grove pond); 'under' holds the find. Three sentences in 'at': the builder may drop the middle one."
+     "note": "The glint is in 'at' because the game's own look adds it (CSC grove pond); 'under' holds the find. Three sentences in 'at': the builder may drop the middle one.",
+     "alt": {
+      "flag": "bottle",
+      "at": "A still, dark pond. A leaf has been falling into it since you arrived. It has not landed yet."
+     }
     },
     {
      "id": "leaf",
@@ -3489,22 +3493,22 @@
       "falling leaf"
      ],
      "box": [
-      1350,
-      600,
-      1410,
-      670
+      1420,
+      725,
+      1520,
+      805
      ],
      "where": "just above the pond",
      "carry": "carry",
      "painted_in": null,
-     "spot": "grPond",
+     "spot": "grLeaf",
      "at": "A leaf hangs in the air above the pond, falling so slowly it looks stuck.",
      "under": "Under it, the dark water waits.",
      "behind": "Behind it, the ferns.",
      "in": "A small brown leaf, curled at the edges.",
      "invites": null,
      "states": null,
-     "note": "CONFLICT: the words say a leaf is falling into the pond; I could not find one in the painting. Proposal: the game draws it (a KX3 leaf, nearly still), or the line goes."
+     "note": "CONFLICT: the words say a leaf is falling into the pond; I could not find one in the painting. Proposal: the game draws it (a KX3 leaf, nearly still), or the line goes. [129.3] Marc, 10 December: the game draws what the words name (decision 14). DRAFT. Drawn: it rocks, and never sinks lower."
     },
     {
      "id": "glint",
@@ -3515,15 +3519,15 @@
       "something"
      ],
      "box": [
-      1450,
-      840,
-      1500,
-      890
+      1600,
+      835,
+      1690,
+      905
      ],
      "where": "deep in the pond",
      "carry": "fixed",
      "painted_in": null,
-     "spot": "grPond",
+     "spot": "grGlint",
      "at": "A tiny flash of light, deep down in the slow water.",
      "under": "It is under so much water that you can't reach it from the bank.",
      "behind": "Behind it, only dark water.",
@@ -3532,7 +3536,14 @@
      "states": {
       "later": "Only dark, slow water now. The glint is gone."
      },
-     "note": "Not painted; the game's words supply it. Proposal: a faint glint drawn by the game until the bottle is found."
+     "note": "Not painted; the game's words supply it. Proposal: a faint glint drawn by the game until the bottle is found. [129.3] Marc, 10 December: the game draws what the words name (decision 14). DRAFT. Drawn until the bottle is found.",
+     "alt": {
+      "flag": "bottle",
+      "at": "No glint now. You found what made it: the glass bottle.",
+      "under": "Only mud, deep down.",
+      "behind": "Only the dark water.",
+      "in": "The water is clear and still. Nothing shines in it now."
+     }
     },
     {
      "id": "tortoise",
@@ -8176,23 +8187,30 @@
       "rope"
      ],
      "box": [
-      1300,
-      0,
-      1340,
-      560
+      1120,
+      140,
+      1270,
+      640
      ],
      "where": "from the Keeper's hand up to the ceiling",
      "carry": "fixed",
      "painted_in": null,
-     "spot": null,
+     "spot": "twRope",
      "at": "A thick rope runs from the Keeper's hand up into the dark.",
      "under": "Under the rope, the Keeper's hand holds tight.",
      "behind": "Behind it, the stone wall.",
      "in": "It is twisted rope, rough and strong.",
      "invites": null,
      "states": null,
-     "note": "CSC keeper look: only after the clocks are true and before the quake is held. Not painted; the game would need to draw it. Proposal.",
-     "only": "later"
+     "note": "CSC keeper look: only after the clocks are true and before the quake is held. Not painted; the game would need to draw it. Proposal. [129.3] Marc, 10 December: the game draws what the words name (decision 14). DRAFT. Drawn only while the Keeper holds the great clock (after the clocks, before the quake).",
+     "only": "later",
+     "alt": {
+      "flag": "noRope",
+      "at": "There is no rope now. The great clock hangs free above you.",
+      "under": "Nothing hangs there now.",
+      "behind": "Only the gears and the stone wall.",
+      "in": "There is no rope to look into."
+     }
     },
     {
      "id": "wayOut",
@@ -8220,6 +8238,58 @@
      "invites": null,
      "states": null,
      "note": "Not painted (behind the viewer)."
+    },
+    {
+     "id": "plates",
+     "words": [
+      "plates",
+      "plate",
+      "valley plates",
+      "brass plates",
+      "names"
+     ],
+     "box": [
+      815,
+      253,
+      1185,
+      275
+     ],
+     "where": "under the eight clocks",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "twPlates",
+     "at": "Under each small clock is a little brass plate. Each names a valley, and the seat of the Council that once kept that clock.",
+     "under": "Under the plates, the old wood of the board.",
+     "behind": "Behind them, the board is solid wood.",
+     "in": "The letters are cut small and deep into the brass.",
+     "invites": null,
+     "states": null,
+     "note": "[129.3] Marc, 10 December: the game draws what the words name (decision 14). DRAFT. Story 2d: two clocks for each of the four seats."
+    },
+    {
+     "id": "plates2",
+     "words": [
+      "lower plates",
+      "bottom plates",
+      "plates under the lower clocks"
+     ],
+     "box": [
+      815,
+      352,
+      1185,
+      374
+     ],
+     "where": "under the lower clocks",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "twPlates2",
+     "at": "More brass plates, under the lower row of clocks. Each names a valley and a Council seat too.",
+     "under": "Under them, the bottom edge of the board.",
+     "behind": "Behind them, the board and the wall.",
+     "in": "Small letters, cut deep. They are hard to read from here.",
+     "invites": null,
+     "states": null,
+     "note": "[129.3] Marc, 10 December: the game draws what the words name (decision 14). DRAFT."
     }
    ]
   },
@@ -9019,6 +9089,33 @@
      "invites": null,
      "states": null,
      "note": null
+    },
+    {
+     "id": "yearWheel",
+     "words": [
+      "year wheel",
+      "wheel",
+      "brass wheel",
+      "year",
+      "numbers"
+     ],
+     "box": [
+      440,
+      840,
+      580,
+      965
+     ],
+     "where": "on the parapet",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "ttWheel",
+     "at": "A brass wheel on a short post, with three number wheels in a window. It reads 267. It clicks once a year, and has done since the great clock first ran.",
+     "under": "It is bolted to the parapet stone.",
+     "behind": "Behind it, the valley falls away far below.",
+     "in": "Inside, a little catch waits for next year's click.",
+     "invites": null,
+     "states": null,
+     "note": "[129.3] Marc, 10 December: the game draws what the words name (decision 14). DRAFT. Story 2d: the years are counted from the great clock (Sara's wall: \"Now: Year 267\")."
     }
    ]
   },
@@ -10235,7 +10332,7 @@
      "in": "The lid will not lift. Something small slides about inside when you tip it.",
      "invites": null,
      "states": null,
-     "note": "Prop 'later' (after the boat's knots are undone). Conflict: the spot words and FINDS say 'a number lock'; Marc's KX5 tin shows a plain metal catch with no number wheels. My line says 'a lock'. The game's close-up should show the number wheels. Opened state (FINDS tin done): 'The tin box is open. It is empty now.' Also story section 7 item 5: the boat is moored at the Ring of Stones (KD4), but the tin rolls up here on KC3; the rooms say 'rolled up from the river'."
+     "note": "Prop 'later' (after the boat's knots are undone). Conflict: the spot words and FINDS say 'a number lock'; Marc's KX5 tin shows a plain metal catch with no number wheels. My line says 'a lock'. The game's close-up should show the number wheels. Opened state (FINDS tin done): 'The tin box is open. It is empty now.' Also story section 7 item 5: the boat is moored at the Ring of Stones (KD4), but the tin rolls up here on KC3; the rooms say 'rolled up from the river'. [129.3, decision 10, Marc 10 December] Settled in words: the boat's line says the tin box 'tumbles out and washes up by the bank'; no line names which way the river carries it (DRAFT)."
     },
     {
      "id": "grassPatch",
