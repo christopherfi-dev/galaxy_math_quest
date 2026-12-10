@@ -414,6 +414,13 @@ body.online .tbar, body.online details.box { display: none; } body.online.teache
 #tallyview[data-mode="tally"] .rm-wrap[data-world="chrono"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="station"], #tallyview[data-mode="chrono"] #tjob { display: none !important; }
 /* [127] a third painted world, Tamber: each mode shows its own stage; a Tamber puzzle fills the picture (#tamjob) */
 #tallyview[data-mode="tally"] .rm-wrap[data-world="tamber"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="tamber"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="station"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="chrono"], #tallyview[data-mode="tamber"] #tjob, #tallyview:not([data-mode="tamber"]) #tamjob { display: none !important; }
+/* [140] Ossaline: its own stage and its own puzzle picture (#ossjob) */
+#tallyview[data-mode="ossaline"] .rm-wrap:not([data-world="ossaline"]), #tallyview:not([data-mode="ossaline"]) .rm-wrap[data-world="ossaline"], #tallyview:not([data-mode="ossaline"]) #ossjob, #tallyview[data-mode="ossaline"] #tjob, #tallyview[data-mode="ossaline"] #tamjob { display: none !important; }
+#ossjob { position: absolute; inset: 0; z-index: 16; background: #050a12; display: flex; align-items: center; justify-content: center; }
+#ossjob[hidden] { display: none; }
+#ossjob .osj-in { position: relative; }
+#ossjob .osj-bg, #ossjob .osj-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#ossjob .osj-svg [data-k] { cursor: pointer; }
 /* [136] a fourth painted world, Orrindell (preview only): its own stage; its close-ups fill the picture (#orjob) */
 #tallyview[data-mode="tally"] .rm-wrap[data-world="orrindell"], #tallyview[data-mode="chrono"] .rm-wrap[data-world="orrindell"], #tallyview[data-mode="tamber"] .rm-wrap[data-world="orrindell"], #tallyview[data-mode="orrindell"] .rm-wrap:not([data-world="orrindell"]), #tallyview[data-mode="orrindell"] #tjob, #tallyview[data-mode="orrindell"] #tamjob, #tallyview:not([data-mode="orrindell"]) #orjob { display: none !important; }
 #orjob { position: absolute; inset: 0; z-index: 16; background: #050a12; display: flex; align-items: center; justify-content: center; }
@@ -547,7 +554,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 138</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 140</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -1285,11 +1292,12 @@ function hereWords() { if (!S || widget || S.mode === 'intro' || S.mode === 'arr
   if (S.mode === 'len') return lHere();
   if (S.mode === 'tally') return tHere();
   if (S.mode === 'tamber') return tmHere(); if (S.mode === 'orrindell') return orHere();      /* [127] */
+  if (S.mode === 'ossaline') return osHere();      /* [140] */
   if (S.mode === 'star') return sHere();
   if (S.mode === 'world') return wThings(wKit(WORLD().at)).map(t => [t.words[t.words.length - 1].indexOf(' ') > 0 ? t.words[0] : t.words[0], t.label]);
   return S.at === 'numerix' && !SP.to ? [['land', 'land on Voltara'], ['trade', 'trade beacon'], ['practice', 'belt practice']].concat(tradeOpen() && (has('blantern') || (S.lant || {}).glass) && !has('stone') && !has('lantern') ? [['trade glow stone', 'glow stones']] : []).concat(worldsOpen().length ? [['land small worlds', 'small worlds']] : []).concat(Object.keys(GAL).filter(g => g !== 'numerix').map(g => ['fly to ' + g, GAL[g].name])) : (S.at === 'metrica' && !SP.to ? [['land', 'land on Chronosia'], ['land xylophora', 'land on Xylophora'], ['land brindaro', 'land on Brindaro'], ['land tamber', 'land on Tamber']] : S.at === 'databa' && !SP.to ? [['dock', 'dock at Tally Station']] : S.at === 'station' && !SP.to ? [['dock', 'dock at the station']] : []).concat(Object.keys(GAL).filter(g => SP.to || g !== S.at).map(g => ['fly to ' + g, GAL[g].name])); }
 /* ways to go, as words to tap [Source: Marc, 2026-11-19: "Can you also add West East north and south as buttons to tap?"] */
-function dirWords() { if (!S || widget) return []; return S.mode === 'station' ? ['north', 'south', 'east', 'west'] : S.mode === 'len' ? ['west', 'east'].filter(d => LSC[LEN().sc][d[0]]) : S.mode === 'planet' || S.mode === 'world' ? ['west', 'east'] : (S.mode === 'chrono' && C().at === 'map') || S.mode === 'xylo' || (S.mode === 'star' && SD().at === 'map') ? ['north', 'south', 'east', 'west'] : S.mode === 'tally' ? [['n', 'north'], ['s', 'south'], ['e', 'east'], ['w', 'west'], ['u', 'up'], ['d', 'down']].filter(d => (TBOARD[TS().room] || {})[d[0]]).map(d => d[1]) : S.mode === 'orrindell' && !ORR.job ? ['left', 'right', 'back', 'down'].filter(d => (ORR_R[OR().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : S.mode === 'tamber' && !TAM.job ? ['left', 'right', 'back', 'down'].filter(d => (TMR[TM().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : []; }      /* [135.3] Tamber's ways out as Go words (found playing: none were shown) */
+function dirWords() { if (!S || widget) return []; return S.mode === 'station' ? ['north', 'south', 'east', 'west'] : S.mode === 'len' ? ['west', 'east'].filter(d => LSC[LEN().sc][d[0]]) : S.mode === 'planet' || S.mode === 'world' ? ['west', 'east'] : (S.mode === 'chrono' && C().at === 'map') || S.mode === 'xylo' || (S.mode === 'star' && SD().at === 'map') ? ['north', 'south', 'east', 'west'] : S.mode === 'tally' ? [['n', 'north'], ['s', 'south'], ['e', 'east'], ['w', 'west'], ['u', 'up'], ['d', 'down']].filter(d => (TBOARD[TS().room] || {})[d[0]]).map(d => d[1]) : S.mode === 'ossaline' && !OSS.job ? ['left', 'right', 'back', 'down'].filter(d => (OSR[OSP().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : S.mode === 'orrindell' && !ORR.job ? ['left', 'right', 'back', 'down'].filter(d => (ORR_R[OR().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : S.mode === 'tamber' && !TAM.job ? ['left', 'right', 'back', 'down'].filter(d => (TMR[TM().room] || { ways: [] }).ways.some(w => w[2] === d || (d === 'down' && w[2] === 'bottom'))) : []; }      /* [135.3] Tamber's ways out as Go words (found playing: none were shown) */
 function drawDirs() { const el = $('dirs'); let d = []; try { d = dirWords(); } catch (e) {} const sig = d.join(); if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.hidden = !d.length; el.innerHTML = '<span class="lab">Go</span>' + d.map(x => `<button class="word dir" type="button" data-d="${x}">${x}</button>`).join(''); el.querySelectorAll('button').forEach(b => b.onclick = () => act('go ' + b.dataset.d)); }
 function drawWords() { fitSoon(); drawDirs(); try { tRadioRow(); if (S && S.mode !== 'station') sBtnsHide(); } catch (e) {} if (S && drawWords.m !== S.mode) { drawWords.m = S.mode; try { drawBag(); } catch (e) {} }      /* the doing words fit the kind of place */
   let list = []; try { list = hereWords(); } catch (e) {} const el = $('nouns'), sig = S ? S.mode + '|' + list.map(x => x[0]).join(',') : ''; if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.hidden = !list.length;
@@ -1351,6 +1359,7 @@ const WORDBOOK = {
   placevalue: ['place value', '<polygon points="9,6 15,10 15,20 9,24 3,20 3,10" fill="#b49cff"/><rect x="19" y="6" width="4" height="20" rx="1" fill="#5ab07a"/><circle cx="30" cy="18" r="3" fill="#f0b13a"/>'],
   total: ['total', '<g fill="#f0b13a"><rect x="4" y="22" width="7" height="8"/><rect x="13" y="18" width="7" height="12"/></g><text x="22" y="29" font-size="12" font-family="sans-serif" fill="#bfe6ff">=</text><rect x="30" y="10" width="6" height="20" fill="#f0b13a"/>'],
   estimate: ['estimate', '<path d="M5 14 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="#bfe6ff" stroke-width="2.5"/><path d="M5 22 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="#bfe6ff" stroke-width="2.5"/>'],
+  even: ['even', '<g fill="#f0b13a">' + [0, 1, 2].map(c => `<circle cx="${9 + c * 10}" cy="11" r="3.4"/><circle cx="${9 + c * 10}" cy="24" r="3.4"/>`).join('') + '</g>'],      /* [140] Ossaline: Yawn's fires */
   array: ['array', '<g fill="#f0b13a">' + [0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<circle cx="${7 + c * 8}" cy="${8 + r * 9}" r="2.6"/>`).join('')).join('') + '</g>'] };
 function learnWord(k, moment) { if (!S || !WORDBOOK[k]) return; S.words = S.words || {}; if (S.words[k]) return; S.words[k] = { m: moment, t: Date.now() }; save(); try { drawMenu(); drawWordBook(); } catch (e) {} }
 function drawWordBook() { const el = $('wordbook'); if (!el) return; const W = S.words || {}, ks = Object.keys(W).sort((a, b) => W[a].t - W[b].t);
@@ -1429,9 +1438,9 @@ function drawBag() { { const sb = $('sbtns'); if (sb) sb.classList.toggle('keep'
     CHIPN = ''; $('cmd').value = v + ' '; mark(); if (v === 'go') say(S.mode === 'station' ? 'Go where? Type north, south, east or west. Or tap the floor.' : 'Go where? Tap a word below. Or tap the picture.'); });
   /* [Marc, 2026-11-21, agreed: Bag Options, choice C] The bag folds: things from this place first, then "+ N more" for the rest. A tap opens them. The row stays short however much a cadet carries. */
   { if (bagMode !== S.mode) { bagOpen = false; bagMode = S.mode; } const home = BAGHOME[S.mode] || [], mine = S.inv.filter(i => home.includes(i)), rest = S.inv.filter(i => !home.includes(i)), chip = i => `<button class="word item" type="button" data-i="${i}">${ITEMS[i]}</button>`;
-    const xl = (S.mode === 'xylo' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length) ? (bagOpen || S.tally.pocket.length <= 5 ? S.tally.pocket : S.tally.pocket.slice(0, 4)).map(k => `<button class="word item" type="button" data-tp="${k}">${k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k}</button>`).join('') : '') + (S.mode === 'tamber' && S.tam && S.tam.bag.length ? S.tam.bag.map(k => `<button class="word item" type="button" data-tm="${k}">${tmItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'orrindell' && S.orr && S.orr.bag.length ? S.orr.bag.map(k => `<button class="word item" type="button" data-or="${k}">${orItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'tally' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && S.tally.pocket.length > 5 && !S.inv.length ? `<button class="word fold" type="button" data-fold="1">${bagOpen ? 'fewer' : '+ ' + (S.tally.pocket.length - 4) + ' more'}</button>` : '');      /* [v121] the Bag goes between worlds, and folds when it is full */      /* [v113] what the cadet carries on Tally Station */
+    const xl = (S.mode === 'xylo' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length) ? (bagOpen || S.tally.pocket.length <= 5 ? S.tally.pocket : S.tally.pocket.slice(0, 4)).map(k => `<button class="word item" type="button" data-tp="${k}">${k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k}</button>`).join('') : '') + (S.mode === 'ossaline' && S.oss && S.oss.bag.length ? S.oss.bag.map(k => `<button class="word item" type="button" data-os="${k}">${(OSITEM[k] || k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'tamber' && S.tam && S.tam.bag.length ? S.tam.bag.map(k => `<button class="word item" type="button" data-tm="${k}">${tmItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'orrindell' && S.orr && S.orr.bag.length ? S.orr.bag.map(k => `<button class="word item" type="button" data-or="${k}">${orItemName(k).replace(/^(a|an|the) /, '')}</button>`).join('') : '') + (S.mode === 'tally' && S.xy && S.xy.bag ? `<button class="word item" type="button" data-x="leaf">square leaves × ${S.xy.bag}</button>` : '') + (S.tally && S.tally.pocket && S.tally.pocket.length > 5 && !S.inv.length ? `<button class="word fold" type="button" data-fold="1">${bagOpen ? 'fewer' : '+ ' + (S.tally.pocket.length - 4) + ' more'}</button>` : '');      /* [v121] the Bag goes between worlds, and folds when it is full */      /* [v113] what the cadet carries on Tally Station */
     $('bag').innerHTML = '<span class="lab">Bag</span>' + (S.inv.length || xl ? mine.map(chip).join('') + xl + (rest.length ? (bagOpen ? rest.map(chip).join('') + '<button class="word fold" type="button" data-fold="1">fewer</button>' : `<button class="word fold" type="button" data-fold="1">+ ${rest.length} more</button>`) : '') : '<span class="note">Empty. Find things and take them.</span>'); }
-  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.tm ? (!widget || widget.kind === 'tamber' ? tmBagItem(b.dataset.tm) : say(`You carry ${tmItemName(b.dataset.tm)}.`)) : b.dataset.or ? (!widget || widget.kind === 'orrindell' ? orBagItem(b.dataset.or) : say(`You carry ${orItemName(b.dataset.or)}.`)) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : S.mode === 'tally' ? tBagItem(b.dataset.tp) : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
+  $('bag').querySelectorAll('.word').forEach(b => b.onclick = () => b.dataset.fold ? (bagOpen = !bagOpen, drawBag()) : b.dataset.os ? (!widget || widget.kind === 'ossaline' ? osBagItem(b.dataset.os) : say(`You carry ${OSITEM[b.dataset.os] || b.dataset.os}.`)) : b.dataset.tm ? (!widget || widget.kind === 'tamber' ? tmBagItem(b.dataset.tm) : say(`You carry ${tmItemName(b.dataset.tm)}.`)) : b.dataset.or ? (!widget || widget.kind === 'orrindell' ? orBagItem(b.dataset.or) : say(`You carry ${orItemName(b.dataset.or)}.`)) : b.dataset.tp ? (b.dataset.tp === 'handbook' && S.mode === 'tally' && !widget ? tjHandbookMenu() : S.mode === 'tally' ? tBagItem(b.dataset.tp) : say(`You carry ${TPOCKET[b.dataset.tp] || b.dataset.tp}.`)) : b.dataset.x ? say(`You carry ${XY().bag} square lea${XY().bag === 1 ? 'f' : 'ves'}. Each one is 2 squares by 2 squares.`, null, 'xbag') : chipTap(ITEM_WORDS[b.dataset.i][0], ITEMS[b.dataset.i], true));
   mark();
 }
 function mark() { const v = $('cmd').value.trim().split(' ')[0].toLowerCase(); $('verbs').querySelectorAll('.word').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
@@ -1669,9 +1678,10 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
   if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
-  if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust|tamber|orrindell)$/.test(text)) return readNudge();
+  if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust|tamber|orrindell|ossaline)$/.test(text)) return readNudge();
   if (text === 'teacher tamber') { $('cmd').value = ''; return goTamber(); }
   if (text === 'teacher orrindell') { $('cmd').value = ''; return goOrrindell(); }      /* [136] preview only */      /* [127] */
+  if (text === 'teacher ossaline') { $('cmd').value = ''; return goOssaline(); }      /* [140] the Patternox wormhole stays closed (Marc's decision); this is the preview way in */
   if (/^teacher (voltara|station|space|chronosia|xylophora|stardust|lengthar|brindaro)$/.test(text)) { $('cmd').value = ''; return text.endsWith('lengthar') || text.endsWith('brindaro') ? goLengthar() : text.endsWith('voltara') ? goVoltara() : text.endsWith('space') ? goSpace() : text.endsWith('chronosia') ? goChronosia() : text.endsWith('xylophora') ? goXylophora() : text.endsWith('stardust') ? goStardust() : goStation(); }
   $('cmd').value = ''; mark();
   sBtnsHide();      /* [v125] the KIS station's buttons go when the child does anything else */
@@ -1689,6 +1699,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (S.mode === 'tally') return tAct(text, out);
   if (S.mode === 'tamber') return tmAct(text, out);
   if (S.mode === 'orrindell') return orAct(text, out);      /* [136] */      /* [127] */
+  if (S.mode === 'ossaline') return osAct(text, out);      /* [140] */
   if (S.mode === 'star') return sAct(text, out);
   if (widget && widget.kind === 'drones' && /^\D*\d+\D*$/.test(text)) { const i = widget.d.findIndex(d => d.n === +text.match(/\d+/)[0] && !d.hit); out(null); return i < 0 ? say('No drone shows that number.') : droneTap(i); }
   if (widget) return out('Finish this first. Or tap Leave.');
@@ -3698,7 +3709,7 @@ function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 const ol = w => { cx.strokeStyle = INK; cx.lineWidth = w || 2; cx.stroke(); };
 const circ = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, 7); };
-function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'orrindell' ? orPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'orrindell' ? 'like: look under stone' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
+function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'ossaline' ? osPlaceName() : S.mode === 'orrindell' ? orPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'ossaline' ? 'like: look under bench' : S.mode === 'orrindell' ? 'like: look under stone' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
 function tState(c) { if (c.t === 'void') return 0; if (!S.poster && c.rooms.length && c.rooms.every(r => ROOMS[r].secret) && c !== G[14][15]) return 0;   /* the dark passage is not drawn at all, so its shape gives nothing away */ if (!c.rooms.some(r => S.seen.includes(r))) return c.rooms.some(r => !ROOMS[r].secret) ? 1 : 0; return c.rooms.includes(S.room) ? 3 : 2; }
 
 function drawFloor(x, y) {
@@ -3948,7 +3959,7 @@ function frame(now) { try { frame1(now); } catch (e) { drawOops(e); requestAnima
 function frame1(now) {
   const dt = Math.min(.05, (now - (frame.last || now)) / 1000); frame.last = now; tNow += dt; zap = Math.max(0, zap - dt); setPlace();
   if (cv.clientWidth !== vw || cv.clientHeight !== vh) size();
-  { const tv = $('tallyview'); if (tv && S.mode !== 'tally' && S.mode !== 'tamber' && S.mode !== 'orrindell' && !(cpOn() && !CPAINT.big) && !tv.hidden) tv.hidden = true; }      /* [126] and painted Chronosia's screens while the cadet is there */      /* [v113] the painted station shows only while the cadet is on it */
+  { const tv = $('tallyview'); if (tv && S.mode !== 'tally' && S.mode !== 'tamber' && S.mode !== 'orrindell' && S.mode !== 'ossaline' && !(cpOn() && !CPAINT.big) && !tv.hidden) tv.hidden = true; }      /* [126] and painted Chronosia's screens while the cadet is there */      /* [v113] the painted station shows only while the cadet is on it */
   if (widget && widget.kind === 'cardbattle') return requestAnimationFrame(frame);      /* [v105] the practice battle covers the whole screen: nothing is drawn under it */
   if (S.mode === 'intro' || S.mode === 'arrive') { drawIntro(dt); return requestAnimationFrame(frame); }
   if (S.mode === 'space') { drawSpace(dt); return requestAnimationFrame(frame); }
@@ -3960,6 +3971,7 @@ function frame1(now) {
   if (S.mode === 'tally') { try { drawTally(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (S.mode === 'tamber') { try { tmDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (S.mode === 'orrindell') { try { orDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }      /* [136] */      /* [127] */
+  if (S.mode === 'ossaline') { try { osDraw(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }      /* [140] */
   if (S.mode === 'star') { try { drawStar(dt); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (olPicOn()) { try { olPic(); } catch (e) { drawOops(e); } return requestAnimationFrame(frame); }
   if (P.route.length) { const [tx, ty] = P.route[0], dx = tx - P.x, dy = ty - P.y, d = Math.hypot(dx, dy), stepLen = 4.6 * dt; P.step += dt; P.idle = 0;
@@ -16467,7 +16479,7 @@ cv.addEventListener('pointerdown', e => {
   if (S.mode === 'planet') return tapPlanet(e);
   if (S.mode === 'world') return tapWorld(e);
   if (S.mode === 'chrono') return tapChrono(e);
-  if (S.mode === 'tamber' || S.mode === 'orrindell') return;      /* [127] the painted screens take their own taps */
+  if (S.mode === 'tamber' || S.mode === 'orrindell' || S.mode === 'ossaline') return;      /* [127] the painted screens take their own taps */
   if (S.mode === 'xylo') return xTap(e);
   if (S.mode === 'len') return lTap(e);
   if (olPicOn()) return olPicTap(e);
@@ -16541,6 +16553,334 @@ $('flyOn').checked = FLYON.on; $('flyOn').onchange = () => { FLYON.on = $('flyOn
 $('hazOn').checked = HAZON.on; $('hazOn').onchange = () => { HAZON.on = $('hazOn').checked; setKeep('gmq-hazards', HAZON.on ? 'on' : 'off'); };
 $('realOn').checked = REALON.on; $('realOn').onchange = () => { REALON.on = $('realOn').checked; setKeep('gmq-real', REALON.on ? 'on' : 'off'); drawStatus(); };
 $('cardsOn').checked = READ.on; $('cardsOn').onchange = () => { READ.on = $('cardsOn').checked; setKeep('gmq-cards', READ.on ? 'on' : 'off'); if (!READ.on) readOk(true); };
+/* OSSA-BEGIN
+   =====================================================================
+   [140] OSSALINE, slice 1 (Galaxy Patternox). [Source: design/patternox_world/SLICE_1.md, PUZZLES_AND_SCOPE_SEQUENCE.md (P1, P2),
+   OSSALINE_Facts_To_Keep.md; the conductor, 10 December, on Marc's delegation: "you build Ossaline".] The writer builds it.
+   Five spouts fire in a fixed turning; Little Kettle has gone silent, so the turning is four. The child watches the spouts fire (the game
+   plays each fire in the picture), lays a colour patch for each, lifts Kettle's carving off the wait-wheel, says which spout fires on fire N,
+   and says whether Yawn can fire on fire M, and why. A fourth copy of the rooms piece (GMQRoomsMake, world 'ossaline'), as Tamber's.
+   Placeholder backdrops (checks/ossaline_placeholders.js) until Marc's pictures come. Help after a miss (Marc, 8 December, choice A).
+   Every line a child reads is DRAFT, for the story editor. [Proposal: the Ossaline builder]
+   ===================================================================== */
+const OSS = { api: null, said: 0, sig: '', job: null };
+const OS_IN = { yBack: 450, hBack: 190, yFront: 990, hFront: 300 };
+const OSR = {
+  os01: { name: 'Landing slope', out: 1, floor: [[0,700],[600,650],[1400,650],[2000,690],[2000,990],[0,990]], blocks: [], start: [700, 860, 'front'],
+    ways: [['toOS02', [1560,470,1940,640], 'back', 'os02']],
+    things: { slope: [200,720,1800,950], cracks: [100,760,700,900], spouts_far: [430,470,1600,560], roofs_far: [1560,470,1940,640], steps1: [880,900,1120,1125] } },
+  os02: { name: 'Kettlestep rows', out: 1, floor: [[0,790],[500,770],[1500,790],[2000,790],[2000,990],[0,990]], blocks: [], start: [1000, 880, 'front'],
+    ways: [['toOS03', [240,640,360,770], 'left', 'os03'], ['toOS11', [1780,470,2000,650], 'right', 'os11'], ['toOS04', [900,400,1100,560], 'back', 'os04'], ['toOS01', [820,960,1180,1125], 'bottom', 'os01']],
+    props: [{ id: 'kid', img: 'os_kid', box: [1330,620,1440,810], when: p => !p.f.p1done }],
+    things: { houses: [560,360,1440,580], gutter_roofs: [100,540,520,640], tub2: [400,720,500,775], pipes: [0,860,2000,940], rim_trees: [1860,300,2000,460] } },
+  os03: { name: 'A Thessli home', cave: 1, floor: [[0,600],[2000,600],[2000,990],[0,990]], blocks: [[[180,560],[500,560],[500,720],[180,720]]], start: [1000, 860, 'front'],
+    ways: [['toOS02', [1890,610,2000,900], 'right', 'os02']],
+    props: [{ id: 'bread3', img: 'os_bread', box: [640,500,790,575], when: p => !osHas('bread') }],
+    things: { hearth: [780,150,1220,450], peg_board: [1280,250,1580,330], tub3: [200,540,480,700], cot: [1450,540,1890,690], table: [560,560,860,700], floor3: [0,880,1800,990] } },
+  os04: { name: 'Bakehouse yard', out: 1, floor: [[0,840],[700,830],[1400,850],[2000,850],[2000,990],[0,990]], blocks: [], start: [1000, 900, 'front'],
+    ways: [['toOS05', [260,560,480,820], 'left', 'os05'], ['toOS06', [760,380,940,470], 'back', 'os06'], ['toOS02', [820,960,1180,1125], 'bottom', 'os02']],
+    props: [{ id: 'strip', img: 'os_strip', box: [560,815,760,858], when: p => !osHas('strip') && !p.f.stripBack }],
+    things: { bakehouse: [0,380,700,820], bench: [520,740,820,860], wash_house: [1420,420,1900,770], vent: [1490,760,1830,840], shelf4: [1000,460,1380,500] } },
+  os05: { name: 'The Bakehouse', cave: 1, floor: [[0,620],[2000,620],[2000,990],[0,990]], blocks: [[[160,600],[660,600],[660,720],[160,720]]], start: [900, 860, 'front'],
+    ways: [['toOS04', [1890,610,2000,900], 'right', 'os04']],
+    props: [{ id: 'quenna', img: 'os_quenna', box: [1440,560,1700,1010] }],
+    things: { oven: [760,180,1240,480], crack5: [820,470,1180,560], tables5: [160,540,660,720], trays: [1360,520,1780,620], paddle_peg: [1270,180,1350,260] } },
+  os06: { name: 'The Wait-House', out: 1, floor: [[0,600],[2000,600],[2000,990],[0,990]], blocks: [[[960,600],[1040,600],[1040,800],[960,800]]], start: [700, 880, 'front'],
+    ways: [['toOS07', [1200,420,1800,560], 'back', 'os07'], ['toOS04', [820,980,1180,1125], 'bottom', 'os04']],
+    props: [{ id: 'corvel', img: 'os_odrin', box: [1150,540,1400,1000] }, { id: 'boots', img: 'os_boots', box: [1520,520,1700,600], when: () => !osHas('boots') }],
+    things: { wheel: [810,230,1190,610], slate: [190,290,510,510], benches: [240,690,620,740], benches$2: [1400,690,1780,740], boot_shelf: [1460,590,1760,640], jar: [1810,500,1910,790], roof6: [0,0,2000,230] } },
+  os07: { name: 'The Flats\' near edge', out: 1, floor: [[0,1000],[2000,1000],[2000,1100],[0,1100]], blocks: [], start: [1000, 1060, 'back'],
+    ways: [['toOS08', [700,560,1300,980], 'back', 'os08'], ['toOS06', [0,1040,500,1125], 'bottom', 'os06']],
+    things: { spouts: [480,460,1560,600], stones: [180,600,1840,980], flats: [0,440,2000,600] } } };
+/* the four looks for every thing (at, under, behind, in); DRAFT, from SLICE_1.md */
+const OSVIS = {
+  os01: [['slope', 'slope|ground|stone', 'Grey ground, warm, ticking as it cools.', 'Warm stone, and a crack breathing steam.', 'Your ship.', 'In the crack, a far-off bubbling.'],
+    ['cracks', 'crack|cracks|steam', 'Thin cracks in the grey stone. Steam breathes out of them.', 'Warm stone.', 'More cracks.', 'Far down, something bubbles.'],
+    ['spouts_far', 'spout|spouts|holes|hole|valley|flats', 'Five dark holes in a curve across the pale valley.', 'Too far to see.', 'The valley\'s far rim.', 'Too far to see in.'],
+    ['roofs_far', 'roof|roofs|village|houses', 'Round orange roofs, down the slope towards the valley.', 'Too far to see.', 'The valley.', 'Too far to see in.'],
+    ['steps1', 'steps|path|stones', 'Flat stones set in the slope, like steps.', 'Grey stone.', 'The slope.', 'Dust between them.']],
+  os02: [['houses', 'house|houses|door|doors', 'Round, squat houses of baked orange clay, with wide brimmed roofs.', 'Their walls go straight into the ground.', 'More houses, climbing the slope.', 'Their doors are shut, but one, on the left.'],
+    ['gutter_roofs', 'roof|roofs|gutter|gutters', 'Wide brimmed roofs with a deep gutter round the edge.', 'A clay pipe runs down the wall.', 'The next roof.', 'Warm water, trickling.'],
+    ['tub2', 'tub|tubs|water', 'A stone tub of warm water by the door.', 'The doorstep.', 'The house wall.', 'Clear water, a little warm.'],
+    ['pipes', 'pipe|pipes|copper', 'Thin copper pipes running up from the valley.', 'The path is warm over them.', 'The houses.', 'A knocking, like a small fist.'],
+    ['rim_trees', 'tree|trees|rim|ledge', 'Trees on the high rim of the valley. A path climbs to them.', 'Their roots, in rock.', 'The sky.', 'Their bark peels in sheets.'],
+    ['kid', 'child|kid', 'A Thessli child, running, ears twitching.', 'Bare feet on warm clay.', 'The houses.', 'Nothing in their hands.']],
+  os03: [['hearth', 'hearth|fire|fireplace', 'A low clay hearth. No fire: the floor is warm from the pipes.', 'Warm stones.', 'The wall.', 'Old ash, cold.'],
+    ['peg_board', 'board|peg|pegs|peg board', 'Five painted pegs on a board by the hearth: grey, white, green, orange, yellow. One is out of place.', 'The hearth stones.', 'The wall.', 'Holes for the pegs to move along.'],
+    ['tub3', 'tub|water', 'A stone tub of warm water.', 'The floor.', 'The wall.', 'Clear water.'],
+    ['cot', 'cot|bed|blanket', 'A low cot with a blue blanket.', 'A pair of small soft shoes.', 'The wall.', 'The blanket is warm.'],
+    ['table', 'table', 'A small wooden table.', 'The warm floor.', 'The wall.', 'A drawer with a spoon in it.'],
+    ['bread3', 'bread|bowl|loaf', 'A flat brown loaf of spout-bread in a bowl.', 'The bowl.', 'The table.', 'Soft inside.'],
+    ['floor3', 'floor', 'Smooth clay, warm under your feet.', 'A pipe\'s warmth.', 'The walls.', 'It is solid all the way down.']],
+  os04: [['bakehouse', 'bakehouse|house|door', 'The Bakehouse. Its door is open, and it smells of burnt bread.', 'Its wall goes into the ground.', 'A tall wall.', 'Through the door: an oven.'],
+    ['bench', 'bench', 'A bench by the Bakehouse door.', 'Something is lying under it.', 'The wall.', 'Just its slats.'],
+    ['strip', 'strip|cloth|patches', 'A strip of cloth. Five coloured patches in a row, then the same five again, and again.', 'Its back is plain.', 'The bench.', 'The stitches are small and neat.'],
+    ['wash_house', 'wash|wash house|racks|rack', 'A wash-house: wooden racks over a grate in the ground.', 'The grate.', 'A wall.', 'The racks are empty.'],
+    ['vent', 'vent|grate', 'A round grate in the ground, under the racks.', 'A warm breath comes up, now and then.', 'The racks.', 'Dark, and far down.'],
+    ['shelf4', 'shelf', 'A long cooling shelf, empty now. Quenna took the loaves in.', 'The ground.', 'The wall.', 'Crumbs.']],
+  os05: [['oven', 'oven', 'A stone box set over a crack in the ground, with an iron door.', 'The crack, breathing heat.', 'The Bakehouse wall.', 'Trays of black bread.'],
+    ['crack5', 'crack', 'A crack in the floor. Heat comes up it.', 'Deep down, a far rumble.', 'The oven.', 'Too hot to put a hand near.'],
+    ['tables5', 'table|tables|flour', 'Long tables, white with flour.', 'Flour on the floor.', 'The wall.', 'A ball of dough.'],
+    ['trays', 'tray|trays|bread', 'Empty baking trays, stacked.', 'The table.', 'The wall.', 'Black crumbs.'],
+    ['paddle_peg', 'peg|paddle', 'An empty peg, where Quenna\'s bread paddle hangs.', 'The wall.', 'The wall.', 'Nothing.'],
+    ['quenna', 'quenna|baker', 'Quenna Dulse, the baker. Flour on her sleeves.', 'Her boots.', 'The trays.', 'Her apron pocket: a spoon.']],
+  os06: [['wheel', 'wheel|wait wheel|disc', 'A great wooden disc with five carved spouts round its edge, and one long arm.', 'Its post.', 'The hall\'s far side.', 'Kettle\'s carving is pegged on, like the rest.'],
+    ['slate', 'slate|names', 'A slate with chalk marks for names. Six have not been rubbed off.', 'Chalk dust.', 'The post.', 'Smudges of old names.'],
+    ['benches', 'bench|benches', 'Long benches.', 'Boots kicked under.', 'The hall\'s open side.', 'Nothing.'],
+    ['boot_shelf', 'shelf|boot shelf', 'A low shelf for crossing boots.', 'The floor.', 'The post.', 'Bark dust.'],
+    ['boots', 'boots|boot', 'Thick-soled boots with bark soles.', 'Bark soles, thick and springy.', 'The shelf.', 'Warm and dry.'],
+    ['jar', 'jar|water', 'A tall clay jar, filled by the roof.', 'A wet floor.', 'A post.', 'Cool water.'],
+    ['roof6', 'roof|tiles', 'A steep roof of overlapping clay tiles.', 'The hall.', 'The sky.', 'Spray runs off it.'],
+    ['corvel', 'corvel|keeper|man', 'Corvel Wey, keeper of the wait-wheel. A loud voice and a red scarf.', 'His boots.', 'The wheel.', 'A pocket with chalk in it.']],
+  os07: [['spouts', 'spout|spouts|hole|holes', 'Five dark holes in a curve, each with a low warm rim.', 'Warm crust.', 'The valley\'s far rim.', 'Dark. Something gurgles far down.'],
+    ['stones', 'stone|stones|painted stones', 'Flat painted stones in lines, grey, white, green, orange and yellow. Each colour runs towards one spout.', 'Firm.', 'More stones.', 'Paint, worn by boots.'],
+    ['flats', 'flats|crust|ground', 'Pale cracked ground, steaming in thin wisps.', 'Warm crust.', 'The spouts.', 'Cracks breathing steam.']] };
+const OSITEM = { strip: 'a gatherer\'s strip', boots: 'crossing boots', bread: 'spout-bread' };
+const OS_SP = { grumble: { name: 'Old Grumble', col: 'grey', hex: '#8d9096', x: 560, y: 560 }, featherfall: { name: 'Featherfall', col: 'white', hex: '#f4f1ea', x: 800, y: 520 },
+  kettle: { name: 'Little Kettle', col: 'green', hex: '#5fae6a', x: 1020, y: 505 }, copperthroat: { name: 'Copperthroat', col: 'orange', hex: '#d9792e', x: 1240, y: 520 }, yawn: { name: 'Yawn', col: 'yellow', hex: '#efce45', x: 1470, y: 560 } };
+const OS_FIVE = ['grumble', 'featherfall', 'kettle', 'copperthroat', 'yawn'], OS_FOUR = ['grumble', 'featherfall', 'copperthroat', 'yawn'];
+const osAt = (t, n) => t[(n - 1) % t.length];      /* fire 1 is always a Grumble fire */
+/* the child's numbers (checks/ossaline_numbers_check.py holds the rules): N 9..23 where the old turning's answer differs; M of one kind */
+const OS_NS = (() => { const a = []; for (let n = 9; n <= 23; n++) if (osAt(OS_FOUR, n) !== osAt(OS_FIVE, n)) a.push(n); return a; })();
+const OS_MS = { odd: [9, 11, 13, 15, 17, 19, 21, 23], two: [10, 14, 18, 22], four: [12, 16, 20, 24] };
+function osNum(p) { const h = k => ((p.seed * 2654435761 + k * 40503) >>> 0); const kinds = ['odd', 'two', 'four'], kind = kinds[h(7) % 3];
+  return { N: OS_NS[(h(1) + p.p1.fresh * 5) % OS_NS.length], kind, M: OS_MS[kind][(h(3) + p.p2.fresh) % OS_MS[kind].length] }; }
+function OSP() { if (!S.oss) S.oss = { v: 1, room: 'os01', x: null, y: null, face: 'front', bag: [], taken: {}, f: {}, seed: 1 + Math.floor(Math.random() * 99990),
+    p1: { laid: [], fire: 0, miss: 0, done: false, wheel: false, ans: 0, help: 0, fresh: 0, solved: false }, p2: { yes: null, miss: 0, help: 0, fresh: 0, rounds: 0, solved: false } };
+  const p = S.oss; p.lit = false; p.darkOpt = 'painted'; return p; }
+const osOn = () => !!(S && S.mode === 'ossaline');
+const osHas = k => !!(S && S.oss && S.oss.bag.indexOf(k) >= 0);
+const OSW = {
+  land: 'Your ship settles on a warm grey slope. The ground ticks under your boots. Below, five dark holes lie in a curve across a pale valley.',
+  land2: 'One hole coughs. A white column bursts into the air, hangs, and falls with a hiss. Mist drifts over the valley, and thins.',
+  arrive: { os01: 'The landing slope. Warm grey stone, and the valley below.', os02: 'Kettlestep: round clay houses, climbing the slope. Copper pipes knock under your feet.', os03: 'Inside a Thessli home. The floor is warm.', os04: 'The Bakehouse yard. It smells of burnt bread.',
+    os05: 'The Bakehouse. A stone oven sits over a crack in the floor.', os06: 'The Wait-House: a long, open hall at the edge of the Flats.', os07: 'The edge of the Spout Flats. Five spouts in a curve, and painted stones running out towards them.' },
+  kid: '"Kettle\'s quiet! Kettle\'s quiet!" A Thessli child runs past, ears twitching.',
+  quenna: 'Quenna Dulse wipes floury hands. "Copperthroat\'s firing hard as a hammer. Black bread again! Black!"',
+  corvel1: 'Corvel Wey turns, red scarf flying. "A traveller! The wheel always told the truth. Always. Now Kettle won\'t fire, and my arm points at nothing."',
+  corvel2: '"Six gatherers are out at the salt pans," Corvel says. "They\'ll see the spouts all wrong. Nobody knows which stones are safe."',
+  corvelStrip: '"That\'s a gatherer\'s strip!" Corvel says. "Then one of them is over there without it."',
+  corvelAsk: '"Watch them, traveller. Tell me the turning as it is now: one patch for each fire, in order." He hands you a blank strip and patches.',
+  showHow: 'Corvel lays a gatherer\'s strip beside your blank one. "One patch for each fire, in the order they come." Then he goes back to his wheel.',
+  noBoots: 'The crust is too hot through your shoes. Crossing boots would help.',
+  notYet: 'Corvel has asked everyone to stay off the Flats until the stones can be trusted.',
+  rimNot: 'A Thessli on the path shakes their head. "Corvel wants everyone off the rim till the turning\'s known."',
+  waitWhy: 'Wait for the next spout. Listen for its gurgle, and watch which rim the mist rises from.',
+  found: '"Grey, white, orange, yellow. And round again." Corvel looks at your strip. "Four. Come to the wheel."',
+  lift: '"Lift Kettle off. Gently. It\'s coming back, one day."',
+  lifted: 'You lift Kettle\'s green carving off its peg. Now the arm will step over its place.',
+  wrongLift: s => `That's ${OS_SP[s].name}'s carving. Which spout didn't fire?`,
+  ask1: n => `"From Grumble, count one," Corvel says. "Which spout fires on fire ${n}?" Tap its carving on the wheel.`,
+  right1: s => `"${OS_SP[s].name}. And so it does." Corvel nods slowly. "The wheel tells the truth again."`,
+  oldTurn: '"That\'s the old turning, with Kettle in it," Corvel says. "The turning is four now."',
+  other1: n => `Lay your strip out round by round: where does fire ${n} fall?`,
+  ask2: m => `Quenna: "My aprons want Yawn's warm puff on the vent." Corvel: "Will Yawn fire on fire ${m}?"`,
+  why: 'Why? Choose the reason.',
+  wrongYes: m => `Lay your strip out to fire ${m}, and see what colour lands there.`,
+  wrongWhy: '"That\'s true of some numbers," Corvel says. "Is it why?"',
+  end: 'Yawn puffs. The wash-house vent blows warm, and Quenna\'s aprons flap on the racks.',
+  end2: 'Corvel looks at the six names on the slate. "Now someone has to take the turning across."',
+  noFly: 'You lift off from Ossaline. The flicker of the wormhole carries you back out to the stars.' };
+const OS_WHY = { odd: 'No. Yawn\'s fires go up in fours, and four is two twos, so Yawn\'s fires are always even. This one is odd.', two: 'No. This one is even, but Yawn fires only every fourth. On this fire, Featherfall fires.', four: 'Yes. Yawn is last in every turning: 4, 8, 12, and on. This fire is one of them.' };
+const OS_RIGHT2 = { odd: '"Always even," Corvel says. "I never thought why." Yawn\'s fires are even numbers, every one.', two: '"Featherfall\'s, then," Corvel says. "Even, but not Yawn\'s."', four: '"Every fourth," Corvel says. "And every fourth is even. Hang them out, Quenna."' };
+function osVisRoom(r) { return OSVIS[r || OSP().room] || []; }
+function osVis(id) { return osVisRoom().find(t => t[0] === id) || null; }
+function osVisThing(rest) { const w = rest.filter(r => ['under', 'behind', 'in', 'inside', 'into', 'at', 'the', 'a', 'an'].indexOf(r) < 0).join(' '); if (!w) return null; const ws = w.split(' ');
+  const score = q => Math.max(...q[1].split('|').map(x => x === w ? 100 : x.split(' ').every(y => ws.indexOf(y) >= 0) ? x.split(' ').length : 0)); return osVisRoom().map(q => [score(q), q]).filter(z => z[0] > 0).sort((a, b) => b[0] - a[0]).map(z => z[1])[0] || null; }
+const OSPREP = { at: 2, under: 3, behind: 4, in: 5 };
+/* the desk: a tap looks; the thing's own buttons (at most two), and Look under / behind / in */
+function osSay(text, btns) { if (!osOn()) return; if (widget && widget.kind === 'ossaline') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = OSS.said = OSS.said + 1;
+  const show = () => { widget = { kind: 'ossaline', btns }; toy(`<p class="story tmjsay">${tEsc(String(text || (lines.slice(-1)[0] || {}).text || ''))}</p><div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-osb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+    $('toy').querySelectorAll('[data-osb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = widget && widget.btns && widget.btns[+b.dataset.osb]; if (f) { closeToy(); f[1](); } }); };
+  if (READ.open) { widget = { kind: 'ossaline', btns: [] }; const tm = setInterval(() => { if (OSS.said !== my || !osOn()) return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'ossaline') show(); } }, 250); return; }
+  show(); }
+function osLooks(t, extra) { return (extra || []).filter(Boolean).concat([['Look around it', () => osSay('Where do you look?', osLooksAgain(t))]]).slice(0, 2); }      /* a tap looks; at most two buttons (Marc, 8 December); under, behind and in are the child's own choice */
+function osLooksAgain(t) { return [['Look under', () => osSay(t[3], osLooksAgain(t))], ['Look behind', () => osSay(t[4], osLooksAgain(t))], ['Look in', () => osSay(t[5], osLooksAgain(t))]]; }
+function osTake(k, text) { const p = OSP(); if (p.bag.indexOf(k) < 0) p.bag.push(k); save(); drawBag(); osRefresh(); if (text) osSay(text); }
+function osRefresh() { if (OSS.api) { OSS.sig = ''; OSS.api.refresh(); } }
+/* ---------- the rooms ---------- */
+function osBuildRooms() { const out = {};
+  Object.keys(OSR).forEach(id => { const T = OSR[id], R = { world: 'ossaline', name: T.name, dark: 'os_' + id, lit: null, big: 2360, depth: T.out ? TM_OUT : OS_IN, dimFilter: 'none', litFilter: 'none', inside: !!T.cave,
+      floor: T.floor, blocks: T.blocks || [], start: { x: T.start[0], y: T.start[1], face: T.start[2] }, spots: [], props: [] };
+    (T.props || []).forEach(p => { const q = Object.assign({}, p); delete q.when; const bx = q.box; q.stand = tmStandFor(R, bx); q.face = Math.abs(q.stand[0] - (bx[0] + bx[2]) / 2) < 200 ? 'back' : q.stand[0] < (bx[0] + bx[2]) / 2 ? 'right' : 'left'; R.props.push(q); });
+    out[id] = R; });
+  Object.keys(OSR).forEach(id => { const T = OSR[id], R = out[id];
+    T.ways.forEach(w => { const B = OSR[w[3]], back = B && B.ways.find(v => v[3] === id), RB = out[w[3]], d = TMDIR[w[2]], st = tmStandFor(R, w[1]);
+      if (!RB) { R.spots.push({ id: w[0], box: w[1], stand: st, face: w[2] === 'left' ? 'left' : w[2] === 'right' ? 'right' : w[2] === 'bottom' ? 'front' : 'back' }); return; }      /* a way to slice 2: answers, never walks */
+      const en = back ? tmStandFor(RB, back[1]) : [RB.start.x, RB.start.y];
+      R.spots.push({ id: w[0], box: w[1], stand: st, face: w[2] === 'left' ? 'left' : w[2] === 'right' ? 'right' : w[2] === 'bottom' ? 'front' : 'back', exit: { to: w[3], dx: d[0], dy: d[1], enter: en, walkIn: en } }); });
+    Object.keys(T.things).forEach(k => { const b = T.things[k], st = tmStandFor(R, b); R.spots.push({ id: k, box: b, stand: st, face: Math.abs(st[0] - (b[0] + b[2]) / 2) < 200 ? 'back' : st[0] < (b[0] + b[2]) / 2 ? 'right' : 'left' }); });
+    R.spots.sort((a, b) => (a.exit ? 0 : 1) - (b.exit ? 0 : 1)); });
+  return out; }
+function osPropOn(id) { const p = OSP(); for (const r in OSR) { const q = (OSR[r].props || []).find(z => z.id === id); if (q) return !q.when || !!q.when(p); } return true; }
+function osShut(id) { const p = OSP(); if (id === 'toOS08' || id === 'toOS11') return true; return false; }
+function osArrive(to, from) { save(); drawWords(); drawStatus(); const p = OSP();
+  if (to === 'os02' && !p.f.kidSaid && !p.f.p1done) { p.f.kidSaid = true; save(); return osSay(OSW.arrive.os02 + ' ' + OSW.kid); }
+  osSay(OSW.arrive[to] || OSR[to].name + '.'); }
+const OS_HOST = { world: 'ossaline', idp: 'o-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {}, rooms: null,
+  state: () => OSP(), save: () => save(), say: (text, btns) => osSay(text, (btns || []).map(b => [b[0], b[1], b[2]])), spot: id => osSpot(id), thing: () => true, arrive: (to, from) => osArrive(to, from), shut: id => osShut(id),
+  propOn: id => osPropOn(id), drawOn: () => true, room: () => {}, paused: () => !S || !osOn() || !!(NET && NET.moved) || !!OSS.job, cadet: () => myCadet(), mateTap: id => nearMateTap(id), walk: () => { OSS.said++; if (widget && widget.kind === 'ossaline') closeToy(); } };
+function osView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'ossaline'; v.hidden = false; return v; }
+function osEnsure() { if (OSS.api) return OSS.api; const p = OSP(); OS_HOST.rooms = osBuildRooms(); OSS.api = GMQRoomsMake(OS_HOST); const R = OSS.api.ROOMS[p.room];
+  if (p.x == null || !R || !OSS.api.walkable(R, p.x, p.y)) { const R2 = R || OSS.api.ROOMS.os01; p.room = R ? p.room : 'os01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
+  OSS.api.init(); return OSS.api; }
+function osDraw() { const v = osView(); if (!v) return; const api = osEnsure(); api.layout(); if (OSS.job) osJobFit(); const p = OSP(), sig = [JSON.stringify(p.f), p.bag.join()].join('|'); if (sig !== OSS.sig && !api.walking && !api.busy) { OSS.sig = sig; api.refresh(); }
+  cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
+function osPlaceName() { const p = OSP(), R = OSR[p.room]; return R ? 'Ossaline · ' + R.name : 'Planet Ossaline'; }
+function landOssaline(text) { closeToy(); flyStop(); S.mode = 'ossaline'; const p = OSP(); if (!p.f.landed) { p.room = 'os01'; p.x = 700; p.y = 860; p.face = 'front'; p.f.landed = true; } if (OSS.api) OSS.api.place(p.room, p.x, p.y, p.face);
+  save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); drawBag(); osView(); setTimeout(() => { if (text) return osSay(text); osSay(OSW.land, [['Go on', () => osSay(OSW.land2), 1]]); }, 0); }
+function leaveOssaline(out) { closeToy(); osJobClose(); S.mode = 'space'; S.at = 'patternox'; SP.to = null; SP.x = GAL.patternox.x - .06; SP.y = GAL.patternox.y + .04;
+  const v = $('tallyview'); if (v) v.hidden = true; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); drawBag(); out(OSW.noFly); }
+function goOssaline() { flyStop(); S.ended = true; S.beat = 0; tidy(); landOssaline(); $('place').scrollIntoView({ block: 'nearest' }); }
+/* ---------- what each tap does ---------- */
+const osBase = id => id.replace(/\$\d+$/, '');
+function osSpot(id) { if ((NET && NET.moved) || OSS.job || (widget && widget.kind !== 'ossaline')) return true;
+  const p = OSP(), k = osBase(id);
+  if (k === 'toOS08') { osSay(!osHas('boots') ? OSW.noBoots : OSW.notYet); return true; }
+  if (k === 'toOS11') { osSay(OSW.rimNot); return true; }
+  const f = OST[p.room + '.' + k] || OST[k]; if (f) { f(); return true; }
+  const t = osVis(k); if (t) { osSay(t[2], osLooks(t)); return true; } return false; }
+const OST = {
+  kid: () => { const t = osVis('kid'); osSay(OSW.kid, osLooks(t)); },
+  strip: () => { const t = osVis('strip'); osSay(t[2], osLooks(t, [['Take the strip', () => osTake('strip', 'You take the strip. Someone dropped it on the road.'), 1]])); },
+  'os04.bench': () => { const t = osVis('bench'), u = t.slice(); u[3] = osHas('strip') ? 'Just the ground now.' : 'Under the bench: a strip of cloth, grubby from the road.'; osSay(t[2], osLooks(u)); },
+  bread3: () => { const t = osVis('bread3'); osSay(t[2], osLooks(t, [['Take the bread', () => osTake('bread', 'You take the loaf. It is still a little warm.'), 1]])); },
+  boots: () => { const t = osVis('boots'); osSay(t[2], osLooks(t, [['Take the boots', () => osTake('boots', 'You pull on a pair of crossing boots. The bark soles are thick and springy.'), 1]])); },
+  quenna: () => osQuenna(), corvel: () => osCorvel(), 'os06.wheel': () => osWheelTap(), 'os07.spouts': () => osFlatsTap(), 'os07.flats': () => osFlatsTap(), 'os07.stones': () => osFlatsTap(true) };
+function osQuenna() { const p = OSP(); if (p.p1.solved && !p.p2.solved) return osAsk2();
+  if (p.p2.solved) return osSay('Quenna leans over her dough. "Yawn\'s warm puff, right on time."');
+  osSay(OSW.quenna, osLooks(osVis('quenna'))); }
+function osCorvel() { const p = OSP();
+  if (p.p2.solved) return osSay('Corvel looks at the six names on the slate. "Now someone has to take the turning across."');
+  if (p.p1.solved) return osAsk2();
+  if (p.p1.done) return osWheelOpen();
+  if (p.f.asked) return osSay('"The spouts, traveller. At the edge of the Flats. One patch for each fire."');
+  const steps = [OSW.corvel1, OSW.corvel2]; if (osHas('strip')) steps.push(OSW.corvelStrip); steps.push(OSW.corvelAsk);
+  const go = i => osSay(steps[i], i < steps.length - 1 ? [['Go on', () => go(i + 1), 1]] : [['Take the strip and patches', () => { p.f.asked = true; save(); osSay('You take the blank strip and the patches. The spouts are at the edge of the Flats, through the hall.'); }, 1]]);
+  go(0); }
+function osFlatsTap(stones) { const p = OSP(); const t = osVis(stones ? 'stones' : 'spouts');
+  if (p.f.asked && !p.p1.done) return osSay(t[2], [['Watch the spouts', () => osWatchOpen(), 1]]);
+  osSay(t[2], osLooks(t)); }
+/* ---------- the picture shows the task: #ossjob, over the stage (as Tamber's #tamjob) ---------- */
+function osJobEl() { let el = $('ossjob'); const v = $('tallyview'); if (!el && v) { el = document.createElement('div'); el.id = 'ossjob'; el.hidden = true; el.addEventListener('click', osJobTap); v.appendChild(el); } return el; }
+function osJobShow(back, svg) { const el = osJobEl(); if (!el) return; el.hidden = false; const src = TALLY_IMG + 'os_' + back + ((el.clientWidth || 1000) * (window.devicePixelRatio || 1) > 1300 ? '_2360' : '_1180') + (TWEBP && TWEBP.ok ? '.webp' : '.jpg');
+  el.innerHTML = `<div class="osj-in"><img class="osj-bg" alt="" src="${src}"><svg class="osj-svg" viewBox="0 0 2000 1125" preserveAspectRatio="xMidYMid meet">${svg}</svg></div>`; osJobFit(); }
+function osJobSvg(svg) { const s = document.querySelector('#ossjob .osj-svg'); if (s) s.innerHTML = svg; }
+function osJobFit() { const el = $('ossjob'), v = $('tallyview'); if (!el || !v) return; const sc = Math.min(v.clientWidth / 2000, v.clientHeight / 1125), inn = el.querySelector('.osj-in'); if (!inn) return; inn.style.width = Math.floor(2000 * sc) + 'px'; inn.style.height = Math.floor(1125 * sc) + 'px'; }
+function osJobClose() { const el = $('ossjob'); if (el) { el.hidden = true; el.innerHTML = ''; } OSS.job = null; }
+function osJobTap(e) { if (!OSS.job || !OSS.job.tap || OSS.job.busy || (NET && NET.moved)) return; let t = e.target; while (t && t !== e.currentTarget && !(t.dataset && t.dataset.k)) t = t.parentNode; if (t && t.dataset && t.dataset.k) { beep(520, .04); OSS.job.tap(t.dataset.k); } }
+function osDesk(btns) { widget = { kind: 'ossjob' }; const list = btns.filter(Boolean); toy(`<p class="story tmjsay"></p><div class="row">${list.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-ojb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+  $('toy').querySelectorAll('[data-ojb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; if (OSS.job && OSS.job.busy) return; const f = list[+b.dataset.ojb]; if (f) f[1](); });
+  const w = document.querySelector('#toy .tmjsay'), t = (lines.slice(-1)[0] || {}).text || ''; if (w) w.textContent = t; }
+function osJobSay(text, btns) { say(text); osDesk(btns); }
+function osLeaveJob(text) { closeToy(); osJobClose(); if (text) osSay(text); osRefresh(); }
+const osReduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+/* the strip, drawn by the game: a band along the bottom of the picture (no numbers) */
+function osStripSvg(cols, slots, y) { const n = Math.max(slots, cols.length), w = Math.min(150, 1800 / n), x0 = 1000 - n * w / 2; y = y || 1010;
+  let s = `<rect x="${x0 - 20}" y="${y - 14}" width="${n * w + 40}" height="${w * .62 + 28}" rx="14" fill="#e2d8c2" stroke="#2a1d14" stroke-width="5"/>`;
+  for (let i = 0; i < n; i++) { const c = cols[i]; s += `<rect x="${x0 + i * w + 6}" y="${y}" width="${w - 12}" height="${w * .62}" rx="8" fill="${c ? OS_SP[c].hex : 'none'}" stroke="${c ? '#2a1d14' : '#b8ab92'}" stroke-width="${c ? 4 : 3}" stroke-dasharray="${c ? '' : '10 8'}"/>`; }
+  return s; }
+/* ===== P1, part 1: watch the spouts (OS07). The game plays each fire: the ollops roll off its rim, it gurgles, the column, the mist. ===== */
+function osFlatsSvg(st) { st = st || {}; let s = '';
+  OS_FIVE.forEach(k => { const q = OS_SP[k], rolling = st.fire === k && st.stage >= 1; if (k !== 'kettle') for (let i = 0; i < 3; i++) { const dx = rolling ? (i - 1) * 130 + (i - 1 || 1) * 40 : (i - 1) * 46, dy = rolling ? 90 + i * 20 : -24;
+      s += `<g><ellipse cx="${q.x + dx}" cy="${q.y + dy}" rx="20" ry="15" fill="#7a6a58" stroke="#2a1d14" stroke-width="4"/><path d="M${q.x + dx - 14} ${q.y + dy - 4} q14 -12 28 0" stroke="#2a1d14" stroke-width="3" fill="none"/></g>`; } });
+  if (st.fire && st.stage >= 2) { const q = OS_SP[st.fire], shape = { grumble: [140, 520], featherfall: [60, 380], copperthroat: [90, 420], yawn: [170, 160] }[st.fire] || [80, 300], col = st.fire === 'copperthroat' ? '#f2c9a2' : st.fire === 'yawn' ? '#fbf2cf' : '#ffffff';
+    s += st.fire === 'featherfall' ? `<path d="M${q.x} ${q.y} L${q.x - 260} ${q.y - 320} Q${q.x} ${q.y - 420} ${q.x + 260} ${q.y - 320} Z" fill="${col}" opacity=".85" stroke="#2a1d14" stroke-width="4"/>`
+      : `<path d="M${q.x - shape[0] / 2} ${q.y} Q${q.x - shape[0]} ${q.y - shape[1] * .6} ${q.x - shape[0] * .7} ${q.y - shape[1]} Q${q.x} ${q.y - shape[1] - 120} ${q.x + shape[0] * .7} ${q.y - shape[1]} Q${q.x + shape[0]} ${q.y - shape[1] * .6} ${q.x + shape[0] / 2} ${q.y} Z" fill="${col}" opacity=".9" stroke="#2a1d14" stroke-width="5"/>`; }
+  if (st.mist) s += `<rect x="0" y="380" width="2000" height="640" fill="#ffffff" opacity="${st.mist}"/>`;
+  if (st.glow) { const q = OS_SP[st.glow]; s += `<ellipse cx="${q.x}" cy="${q.y}" rx="110" ry="44" fill="none" stroke="#f0b13a" stroke-width="10" stroke-dasharray="18 12"/>`; }
+  return s + osStripSvg(OSP().p1.laid, 8); }
+function osWatchOpen() { const p = OSP(); OSS.job = { kind: 'watch' }; osJobShow('os07', osFlatsSvg()); if (!p.f.shown) { p.f.shown = true; save(); return osJobSay(OSW.showHow, [['Wait for the next spout', () => osFire(), 1], ['Leave it', () => osLeaveJob()]]); }
+  osJobSay(OSW.waitWhy, [['Wait for the next spout', () => osFire(), 1], ['Leave it', () => osLeaveJob()]]); }
+function osFire() { const p = OSP(), k = OS_FOUR[p.p1.fire % 4], q = OS_SP[k], fast = osReduced(); OSS.job.busy = true; OSS.job.fire = k; osDesk([]);
+  const step = (st, ms, f) => setTimeout(() => { if (!OSS.job || OSS.job.kind !== 'watch') return; osJobSvg(osFlatsSvg(st)); if (f) f(); }, fast ? ms / 4 : ms);
+  say('A gurgle rises: ' + { grumble: 'a deep growl.', featherfall: 'a soft fluttering.', copperthroat: 'a hard, hot knock.', yawn: 'a slow, lazy sigh.' }[k]); osGurgle(k);
+  step({ fire: k, stage: 1 }, 700); step({ fire: k, stage: 2 }, 1500, () => beep(90, .5, 'sawtooth')); step({ fire: k, stage: 2, mist: .55 }, 2600); step({ fire: k, stage: 0, mist: .3 }, 3400);
+  step({}, 4200, () => { OSS.job.busy = false; OSS.job.tries = 0; osLayDesk('Which spout fired? Lay its patch.'); }); }
+function osGurgle(k) { const f = { grumble: 70, featherfall: 330, copperthroat: 150, yawn: 110 }[k]; [0, 1, 2].forEach(i => setTimeout(() => beep(f + i * 12, .18, 'sine'), i * 160)); }
+function osLayDesk(text) { osJobSay(text, [['grey', () => osLay('grumble')], ['white', () => osLay('featherfall')], ['green', () => osLay('kettle')], ['orange', () => osLay('copperthroat')], ['yellow', () => osLay('yawn')], ['Leave it', () => osLeaveJob()]]); }
+function osLay(k) { const p = OSP(), want = OSS.job.fire; if (!want || OSS.job.busy) return;
+  if (k !== want) { OSS.job.tries = (OSS.job.tries || 0) + 1; osGurgle(want); osJobSvg(osFlatsSvg(OSS.job.tries > 1 ? { glow: want } : {}));
+    return osLayDesk(OSS.job.tries > 1 ? `That's ${OS_SP[k].name}'s colour. The rim that fired is ringed in the picture: look at the stones that run to it.` : `That's ${OS_SP[k].name}'s colour. Listen again: whose gurgle was that?`); }
+  p.p1.laid.push(k); p.p1.fire++; OSS.job.fire = null; save(); osJobSvg(osFlatsSvg());
+  if (p.p1.laid.length >= 8) { p.p1.done = true; save(); osJobSay(OSW.found, [['Back to the hall', () => osLeaveJob('You roll up your strip. Corvel is waiting at the wheel.'), 1]]); return; }
+  osJobSay(`${OS_SP[k].name}'s colour. Next.`, [['Wait for the next spout', () => osFire(), 1], ['Leave it', () => osLeaveJob()]]); }
+/* ===== P1, part 2: the wheel (OS06). Lift Kettle off; then "which spout fires on fire N?" (tap its carving) ===== */
+const OS_WHEEL = { cx: 1000, cy: 470, r: 330 };
+function osWheelSvg(st) { st = st || {}; const p = OSP(); let s = `<rect width="2000" height="1125" fill="rgba(20,14,8,.55)"/><circle cx="1000" cy="470" r="400" fill="#c9965e" stroke="#2a1d14" stroke-width="12"/><circle cx="1000" cy="470" r="370" fill="#d8aa70" stroke="#2a1d14" stroke-width="4"/>`;
+  OS_FIVE.forEach((k, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5, x = 1000 + Math.cos(a) * OS_WHEEL.r, y = 470 + Math.sin(a) * OS_WHEEL.r, q = OS_SP[k], off = k === 'kettle' && p.p1.wheel;
+    s += `<circle cx="${x}" cy="${y}" r="26" fill="#8a5a33" stroke="#2a1d14" stroke-width="4"/>`;
+    if (!off) s += `<g data-k="c_${k}"><circle cx="${x}" cy="${y}" r="95" fill="transparent"/><path d="M${x - 40} ${y + 50} L${x - 18} ${y - 50} Q${x} ${y - 85} ${x + 18} ${y - 50} L${x + 40} ${y + 50} Z" fill="${q.hex}" stroke="#2a1d14" stroke-width="6"/><ellipse cx="${x}" cy="${y + 52}" rx="52" ry="16" fill="${q.hex}" stroke="#2a1d14" stroke-width="5"/>${st.hi === k ? `<circle cx="${x}" cy="${y}" r="100" fill="none" stroke="#f0b13a" stroke-width="10"/>` : ''}</g>`;
+    else s += `<g transform="translate(${1760} ${700})"><path d="M-40 50 L-18 -50 Q0 -85 18 -50 L40 50 Z" fill="${q.hex}" stroke="#2a1d14" stroke-width="6"/><ellipse cx="0" cy="52" rx="52" ry="16" fill="${q.hex}" stroke="#2a1d14" stroke-width="5"/></g>`; });
+  const arm = (st.arm != null ? st.arm : 0) * Math.PI * 2 / 5 - Math.PI / 2; s += `<line x1="1000" y1="470" x2="${1000 + Math.cos(arm) * 250}" y2="${470 + Math.sin(arm) * 250}" stroke="#5a3a22" stroke-width="22" stroke-linecap="round"/><circle cx="1000" cy="470" r="34" fill="#8a5a33" stroke="#2a1d14" stroke-width="6"/>`;
+  return s + osStripSvg(st.strip || p.p1.laid, st.slots || 8, 930); }
+function osWheelTap() { const p = OSP(), t = osVis('wheel'); if (p.p1.done && !p.p1.solved) return osSay(t[2], [['Go to the wheel', () => osWheelOpen(), 1]]); osSay(t[2], osLooks(t)); }
+function osWheelOpen() { const p = OSP(); OSS.job = { kind: 'wheel' }; osJobShow('os06', osWheelSvg());
+  if (!p.p1.wheel) { OSS.job.tap = k => osLift(k); return osJobSay(OSW.lift, [['Leave it', () => osLeaveJob()]]); }
+  osAsk1(); }
+function osLift(k) { const p = OSP(), s = k.replace('c_', ''); if (s !== 'kettle') return osJobSay(OSW.wrongLift(s), [['Leave it', () => osLeaveJob()]]);
+  p.p1.wheel = true; save(); beep(400, .15); osJobSvg(osWheelSvg()); say(OSW.lifted); setTimeout(() => { if (OSS.job && OSS.job.kind === 'wheel') osAsk1(); }, 900); }
+function osAsk1() { const p = OSP(), n = osNum(p).N; OSS.job.tap = k => osAnswer1(k.replace('c_', '')); OSS.job.rounds = 2; osJobSvg(osWheelSvg());
+  osJobSay(OSW.ask1(n), [['Show me', () => osTrays(), 0], ['Leave it', () => osLeaveJob()]]); }
+function osAnswer1(s) { const p = OSP(), n = osNum(p).N, want = osAt(OS_FOUR, n);
+  if (s === want) { p.p1.solved = true; save(); beep(660, .2); osJobSvg(osWheelSvg({ hi: s })); return osJobSay(OSW.right1(s), [['Go on', () => osLeaveJob('"Quenna will want to hear," Corvel says. "Her aprons won\'t dry without Yawn."'), 1]]); }
+  p.p1.ans++; save(); osJobSvg(osWheelSvg({ hi: s }));
+  if (p.p1.ans >= 2 && p.p1.ans % 2 === 0) return osJobSay((s === osAt(OS_FIVE, n) ? OSW.oldTurn + ' ' : '') + 'Let\'s try a smaller one together first.', [['Go on', () => osTrays(), 1]]);
+  if (s === osAt(OS_FIVE, n)) return osJobSay(OSW.oldTurn, [['Lay another round', () => osMoreRounds(), 0], ['Show me', () => osTrays(), 0], ['Leave it', () => osLeaveJob()]]);
+  osJobSay(OSW.other1(n), [['Lay another round', () => osMoreRounds(), 1], ['Show me', () => osTrays(), 0], ['Leave it', () => osLeaveJob()]]); }
+function osMoreRounds() { const p = OSP(); OSS.job.rounds = Math.min(6, (OSS.job.rounds || 2) + 1); const cols = []; for (let i = 0; i < OSS.job.rounds * 4; i++) cols.push(OS_FOUR[i % 4]);
+  osJobSvg(osWheelSvg({ strip: cols, slots: cols.length })); say('You lay out another round of your strip.'); }
+/* the example done together, after a second miss or "Show me": Quenna's three trays, smaller, a different thing (then back, with a fresh fire) */
+function osTrays() { const T = ['#c94a3a', '#3a6ec9', '#f4f1ea'], N = ['red', 'blue', 'white']; let shown = 3;
+  const svg = n => `<rect width="2000" height="1125" fill="rgba(20,14,8,.6)"/>` + [...Array(7)].map((_, i) => { const x = 230 + i * 240, on = i < n; return `<g${i === 6 ? ' data-k="t7"' : ''}><rect x="${x - 95}" y="430" width="190" height="120" rx="16" fill="${on ? T[i % 3] : 'none'}" stroke="${on ? '#2a1d14' : '#e8dcc2'}" stroke-width="6" stroke-dasharray="${on ? '' : '14 10'}"/></g>`; }).join('');
+  OSS.job = { kind: 'trays' }; osJobShow('os05', svg(3));
+  osJobSay('Quenna slides trays into the oven, always in turn: red, blue, white. "Tray 1 red, tray 2 blue, tray 3 white."', [['Go on', () => { shown = 5; osJobSvg(svg(5)); osJobSay('"Together: tray 4 is red again. Tray 5 is blue." Now you finish: what colour is tray 7?', [['red', () => ans(0)], ['blue', () => ans(1)], ['white', () => ans(2)]]); }, 1]]);
+  const ans = i => { if (i !== 0) { osJobSvg(svg(6)); return osJobSay(`Tray 6 is white, so tray 7 starts the turn again. Which colour starts it?`, [['red', () => ans(0)], ['blue', () => ans(1)], ['white', () => ans(2)]]); }
+    osJobSvg(svg(7)); const p = OSP(); p.p1.help++; p.p1.fresh++; p.p1.ans = 0; save(); osJobSay('"Red!" Quenna laughs. "Round and round." Now back to the wheel, with a new fire.', [['Back to the wheel', () => { osJobClose(); osWheelOpen(); }, 1]]); }; }
+/* ===== P2: will Yawn fire on fire M, and why (Quenna's aprons; the strip laid out) ===== */
+function osAsk2() { const p = OSP(), m = osNum(p).M; OSS.job = { kind: 'yawn', rounds: 2 }; p.p2.yes = null; osJobShow(p.room, osYawnSvg());      /* the screen the child stands in */
+  osJobSay(OSW.ask2(m), [['Yes', () => osAns2(true), 1], ['No', () => osAns2(false), 1], ['Lay another round', () => osYawnRound()], ['Show me', () => osPairs()], ['Leave it', () => osLeaveJob()]]); }
+function osYawnSvg(hi) { const r = (OSS.job && OSS.job.rounds) || 2, cols = []; for (let i = 0; i < r * 4; i++) cols.push(OS_FOUR[i % 4]);
+  let s = `<rect width="2000" height="1125" fill="rgba(20,14,8,.45)"/>` + osStripSvg(cols, cols.length, 560);
+  if (hi) { const n = cols.length, w = Math.min(150, 1800 / n), x0 = 1000 - n * w / 2; s += `<rect x="${x0 + (hi - 1) * w}" y="540" width="${w}" height="${w * .62 + 40}" rx="12" fill="none" stroke="#f0b13a" stroke-width="10"/>`; }
+  return s; }
+function osYawnRound() { if (!OSS.job) return; OSS.job.rounds = Math.min(6, OSS.job.rounds + 1); osJobSvg(osYawnSvg()); say('You lay out another round of your strip.'); }
+function osAns2(yes) { const p = OSP(), q = osNum(p), right = q.kind === 'four';
+  if (yes !== right) { p.p2.miss++; save(); if (OSS.job) { OSS.job.rounds = Math.max(OSS.job.rounds, Math.ceil(q.M / 4)); osJobSvg(osYawnSvg(q.M)); }
+    if (p.p2.miss >= 2 && p.p2.miss % 2 === 0) return osJobSay('Let\'s try a smaller one together first.', [['Go on', () => osPairs(), 1]]);
+    return osJobSay(OSW.wrongYes(q.M) + ' It is ringed on your strip.', [['Yes', () => osAns2(true), 1], ['No', () => osAns2(false), 1], ['Show me', () => osPairs()], ['Leave it', () => osLeaveJob()]]); }
+  p.p2.yes = yes; save(); const opts = ['odd', 'two', 'four'], order = [opts[(p.seed + 1) % 3], opts[(p.seed + 2) % 3], opts[p.seed % 3]];
+  osJobSay(OSW.why, order.map(k => [OS_WHY[k], () => osWhy2(k)]).concat([['Leave it', () => osLeaveJob()]])); }
+function osWhy2(k) { const p = OSP(), q = osNum(p); if (k !== q.kind) { p.p2.miss++; save(); const opts = ['odd', 'two', 'four']; return osJobSay(OSW.wrongWhy, opts.map(z => [OS_WHY[z], () => osWhy2(z)]).concat([['Leave it', () => osLeaveJob()]])); }
+  p.p2.solved = true; p.f.p1done = true; save(); beep(660, .2); learnWord('even', 'You worked out why Yawn only fires on even fires, at Ossaline\'s Wait-House.');
+  osJobSay(OS_RIGHT2[q.kind], [['Go on', () => { closeToy(); osJobClose(); osRefresh(); osSay(OSW.end, [['Go on', () => osSay(OSW.end2), 1]]); }, 1]]); }
+/* the example done together: the stones by the Wait-House door, every second one grey */
+function osPairs() { const svg = n => `<rect width="2000" height="1125" fill="rgba(20,14,8,.55)"/>` + [...Array(8)].map((_, i) => { const x = 220 + i * 222, grey = i % 2 === 1, on = i < n; return `<ellipse cx="${x}" cy="560" rx="84" ry="40" fill="${on ? (grey ? '#8d9096' : '#d8cdb6') : 'none'}" stroke="${on ? '#2a1d14' : '#e8dcc2'}" stroke-width="6" stroke-dasharray="${on ? '' : '14 10'}"/>`; }).join('');
+  OSS.job = { kind: 'pairs' }; osJobShow('os06', svg(2));
+  osJobSay('By the Wait-House door, the stones go plain, grey, plain, grey. "The 2nd stone is grey."', [['Go on', () => { osJobSvg(svg(4)); osJobSay('"Together: the 3rd is plain, the 4th is grey. Every second one." Now you: is the 7th stone grey?', [['Yes', () => fin(false)], ['No', () => fin(true)]]); }, 1]]);
+  const fin = ok => { osJobSvg(svg(7)); if (!ok) return osJobSay('Count on: the 5th plain, the 6th grey, the 7th…? Is it grey?', [['Yes', () => fin(false)], ['No', () => fin(true)]]);
+    const p = OSP(); p.p2.help++; p.p2.fresh++; p.p2.miss = 0; save(); osJobSay('"Plain," Corvel says. "Grey ones are every second: 2, 4, 6. Never 7." Back to Yawn, with a new fire.', [['Back to Yawn', () => { osJobClose(); osAsk2(); }, 1]]); }; }
+/* ---------- typed words ---------- */
+function osAct(text, out) { const p = OSP(), tk = text.split(/\s+/), verb = tk[0], rest = tk.slice(1);
+  if (OSS.job && OSS.job.kind === 'watch' && !OSS.job.busy) { if (/\bwait\b/.test(text) && !OSS.job.fire) { out(null); return osFire(); } const c = { grey: 'grumble', gray: 'grumble', white: 'featherfall', green: 'kettle', orange: 'copperthroat', yellow: 'yawn' }[verb === 'lay' ? rest[0] : verb]; if (c && OSS.job.fire) { out(null); return osLay(c); } }
+  if (OSS.job) return out('Finish this first. Or tap Leave it.');
+  if (verb === 'fly' || verb === 'leave') return leaveOssaline(out);
+  if (verb === 'wait') return out(p.room === 'os07' && p.f.asked && !p.p1.done ? (osWatchOpen(), null) : 'You wait. Far off, a spout fires, and the mist drifts and thins.');
+  const dir = { north: 'back', south: 'bottom', west: 'left', east: 'right', up: 'back', down: 'bottom', back: 'back', left: 'left', right: 'right' }[verb === 'go' ? rest[0] : verb];
+  if (dir && (verb === 'go' || rest.length === 0)) { const w = (OSR[p.room].ways || []).find(v => v[2] === dir); if (!w) return out('There is no way on in that direction.'); const b = w[1]; out(null); OSS.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }
+  if (/^(look|l|check|peek|search|examine|x)$/.test(verb)) { let i = 1; if (tk[i] === 'at') i++; const prep = ['under', 'behind', 'in', 'inside', 'into'].indexOf(tk[i]) >= 0 ? (tk[i] === 'under' ? 'under' : tk[i] === 'behind' ? 'behind' : 'in') : 'at'; const words = tk.slice(prep === 'at' ? i : i + 1);
+    if (!words.length) return out(OSW.arrive[p.room] || OSR[p.room].name);
+    const t = osVisThing(words); if (!t || (OSR[p.room].props || []).some(q => q.id === t[0] && !osPropOn(q.id))) return out('You do not see that here.');
+    if (prep === 'at') { const f = OST[p.room + '.' + t[0]] || OST[t[0]]; if (f) { out(null); return f(); } }
+    if (prep === 'under' && t[0] === 'bench' && p.room === 'os04') return out(osHas('strip') ? 'Just the ground now.' : 'Under the bench: a strip of cloth, grubby from the road.');
+    return out(t[OSPREP[prep]]); }
+  if (/^(take|get|grab|pick)$/.test(verb)) { const t = osVisThing(rest.filter(r => r !== 'up')); if (t && osPropOn(t[0])) { const f = OST[t[0]]; if (f && ['strip', 'boots', 'bread3'].indexOf(t[0]) >= 0) { out(null); return osTake(t[0] === 'bread3' ? 'bread' : t[0], { strip: 'You take the strip. Someone dropped it on the road.', boots: 'You pull on a pair of crossing boots.', bread3: 'You take the loaf. It is still a little warm.' }[t[0]]); } } return out('You cannot take that.'); }
+  if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'os06') return (out(null), osCorvel()); if (p.room === 'os05') return (out(null), osQuenna()); if (p.room === 'os02' && osPropOn('kid')) return out(OSW.kid); return out('Nobody here answers.'); }
+  if (verb === 'watch' && p.room === 'os07') { out(null); return osFlatsTap(); }
+  return out('Tap the picture to walk and to look. Or type look and a thing you see.'); }
+function osHere() { const p = OSP(); return osVisRoom(p.room).filter(t => osPropOn(t[0])).slice(0, 8).map(t => [t[1].split('|')[0], 'look at ' + t[1].split('|')[0]]); }
+function osBagItem(k) { if (k === 'strip') return osSay('A gatherer\'s strip: grey, white, green, orange, yellow, then again. The old turning, with Kettle in it.'); say(`You carry ${OSITEM[k] || k}.`); }
+/* OSSA-END */
 /* teacher shortcuts: jump between the station and Voltara. The place changes first. Tidying up comes after, and cannot stop it. */
 function tidy() { try { speechSynthesis.cancel(); } catch (e) {} try { GMQCards.close(true); } catch (e) {} try { readOk(true); widget = null; $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); $('report').hidden = true; P.route = []; P.then = null; PL.to = null; PL.then = null; XM.route = []; XM.then = null; XM.mark = null; SM.route = []; SM.then = null; SM.pick = null; snap = true; save(); drawStatus(); drawBag(); drawCards(); } catch (e) { console.error(e); } }
 function goVoltara() { const again = !!(S.v && S.v.crossed); S.mode = 'planet'; S.ended = true; S.at = 'numerix'; S.beat = 0; V().sc = 'meadow'; PL.x = .13; PL.fade = 1; SP.x = GAL.numerix.x + .07; SP.y = GAL.numerix.y + .04; SP.to = null; SP.zoom = 0; tidy();
@@ -16568,9 +16908,10 @@ if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len'
 if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (!TS().told) tIntro(); }, 0);
 if (S.mode === 'tamber') setTimeout(() => { if (S.mode === 'tamber') tmView(); }, 0);
 if (S.mode === 'orrindell') setTimeout(() => { if (S.mode === 'orrindell') orView(); }, 0);      /* [136] */      /* [127] */
+if (S.mode === 'ossaline') setTimeout(() => { if (S.mode === 'ossaline') osView(); }, 0);      /* [140] */
 if (!S.cadet && !S.cadetAsked && S.mode !== 'intro' && S.mode !== 'arrive') { let n = 0; const tm = setInterval(() => { if (++n > 300 || S.cadet || S.cadetAsked) return clearInterval(tm); if (!READ.open && !widget && !(NET && NET.moved)) { clearInterval(tm); S.cadetAsked = true; save(); tPick(true); } }, 400); }      /* [v114] a saved game with no cadet sees the picker once, when nothing else is open */
 try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}      /* [v109; the server thread, 29 November] a game the Commander changed says so first, before Mission Control and the room's own lines */
-say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'tamber' ? 'You are on Tamber. ' + (TMW.arrive[TM().room] || '') : S.mode === 'orrindell' ? 'You are on Orrindell. ' + (ORW.arrive[OR().room] || '') : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
+say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'tamber' ? 'You are on Tamber. ' + (TMW.arrive[TM().room] || '') : S.mode === 'ossaline' ? 'You are on Planet Ossaline. ' + (OSW.arrive[OSP().room] || '') : S.mode === 'orrindell' ? 'You are on Orrindell. ' + (ORW.arrive[OR().room] || '') : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
 else if (S.mode === 'station' && !S.ended && !S.storyTold && !S.launched) { S.storyTold = true; save(); say('Mission Control: "A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up. Yours is the only ship that can be fixed. Fit its parts, and you will hear more of the message."'); }
 if (S.ended && (S.mode === 'station' || S.mode === 'space')) showEnding();      /* [v121, the main thread] the KIS station's Mission report opens on load only at the station or in space, never on a world (its secret count is the station's) */
