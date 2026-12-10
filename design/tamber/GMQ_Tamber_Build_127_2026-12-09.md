@@ -51,3 +51,58 @@ Everything is **[Proposal]** unless it says [Source] or [Conflict].
 ## 6. New lines, all DRAFT
 
 Every new line is marked `DRAFT` in the code (search `TMW` and the TAMBER block). The main ones: the landing ("You land on Tamber, a small moon in Galaxy Metrica..."), each screen's arrival line (`TMW.arrive`), the "not yet" lines for Ilvo, Fessk, the dust, the cradle and the map frame, the escape, each puzzle's set-up, every "what your answer did" line, and the examples' words. The package's own words are marked [Source] where used.
+
+## 7. Version 130: the shutter asks the beats first (10 December)
+
+[Source: Marc, 10 December, agreed to the Proposal in section 5.] The child picks a way, types how many beats it will take, and only then pulls the lever.
+
+- **A wrong count** never runs. The child steps the way out slowly, with no lever pulled. The picture shows where those beats end (on the stones, or at the door). The words say "short of the door: this way takes more beats than that" or "you reach the door before your beats are done: fewer". They never say the count. It is a miss.
+- **A right count** runs. On the high treads (6) the shutter falls at beat 5: "Your count was right... This way is too slow." No miss. On the flat slabs (4) the child is through.
+- **After two misses, or "Show me":** the stepping game done together, then back to the shutter.
+- Leaving, or closing the game, during the ask comes back to the same way and the same ask. Typed: "high", "flat", a number, "watch".
+
+**Choices for Marc [Proposal]:**
+- **A. What a wrong count shows** (built): where those beats end, and "more" or "fewer" in words. Cost: the walker's spot hints at the answer (two treads for 4 beats). **B.** Only the words "That is not how many beats this way takes." Cost: the child learns less from the miss. **C.** Run the shutter anyway with the wrong count, so the child sees the truth. Cost: the run shows the real beats, so the count no longer matters.
+- **Whether watching the shutter needs counting too** (built: no; watching is free, as the package says).
+
+## 8. Version 130.1: the known gaps (10 December)
+
+- **Drawn now** (the game's layer over Marc's blank faces): the family signs on the plaques above the lantern columns, the shelves, the Cold Store sections, the terrace plaque, the curl plaque, the big dome's tag and the watch tiles; the four-fingered print on the great cradle's rim and at the sealed door's centre; the curl lantern's small three-fingered print (in its close-up); water in the mended channel (TC03) and down to the flap (TC06).
+- **On a phone** the balance's and the lift's stones are also buttons on the desk (50 px, with where each one is), and the places to put them. The desk scrolls a little on the lift (about 35 px at 390 x 844).
+- **Still not drawn:** the three-fingered prints on every lantern rim of the wall (too small to see at the wall's size; the curl lantern's close-up shows one); the tipping bowl tipping; the bridge arms in TC06 after the lock. Which column is the curl family's: the one at x 700 on the wall (the lit lantern under it is the "smallest lantern still glowing"). [Proposal]
+- New lines (DRAFT): the channel, the gap, the puddle and the flap once the water runs (`TMVLATE`); the phone's "Into the bin", "Into your Bag", "On the floor", "On the shelf".
+
+## 9. Version 135: part 2 (10 December)
+
+- **A little of noon (Ilvo).** Take the spare lantern from behind the rest stone (TS03). Set it in the working cradle: a close-up on TU7. Turn the cradle (↺ ↻) until its gold face-mark points at the low sun. The rod's shadow shrinks to a stub, and the bright patch fills the hollow. The lantern glows half, then full with a hum. At the Frost Combs, "Try something from your Bag" (Marc's choice A). The dark lantern: "Dark. I know dark well." The glowing one: "So this is a little of noon. Warm. Bright. And quiet... not loud at all," then Ilvo's memory of one dusk, which tells who the Oshari were and why they went into the hill. Talking again repeats it. Ilvo then carries the lantern.
+- **A quiet place (Fessk).** "Hold out your hand": a few grains. Set down on any surface screen, they answer: the wind (most screens), the singing (the houses, the washing stones), frost (the Frost Combs, the fog ridge), the Breathing Stone's pull, or "too deep" underground. Only the alcove on TS08 passes. The colony then moves, the dome sings (TS05b), and Fessk lies settled in the alcove. Brushing the dust first scatters Fessk to a pile nearby; the quest goes on the same way.
+- **The keeper's map (TC08).** A 6 by 4 frame over TU6. Tap a pane in the row below, "Turn the pane", then tap a square for its top corner. Tapping a placed pane lifts it out. A 6 by 2 pane with a 3 by 4 pane leaves a strip: "The pane will not fit anywhere in the space that is left." That is a miss. After two misses or "Show me": a 4 by 2 frame done together (two squares fill it; the long pane and a square do not). Full: the map lights and shows a mark under the listening nook's bench. If the tile was found, it says so, and nothing is given twice.
+- **Picks [Proposal], as sent:** Ilvo gives its memory only; no reward items; the alcove is TS08; Fessk is offered a place through "a few of us".
+- **Facts page:** every new line was read against the ten facts. Ilvo is "it" and never goes to noon. Fessk is "we". No living Oshari appears; Ilvo remembers one dusk and "That is all I know". There is no fire, no maths named, no school words.
+- **Not built:** a journal (the game has none; talking again repeats the memory); the cradle's frost on a turned-away hollow ("Turn a cradle away from the sun, and its lantern hollow slowly frosts over"); the village chord changing as music (only the words and the picture change).
+
+## Where I stopped (10 December, the Tamber builder)
+
+The conductor paused the work for the week (Marc's tokens). Its messages arrived after I had already built 135.2, so 135.2 is on the branch too.
+
+- **Head:** `a7f3734` on `claude/tamber-build-2026-12-09`. It holds 135.1 (`e320ec2`, merged by the conductor as noted) and, on top, 135.2 (`f358780`, `a7f3734`). 135.2 is **not merged** into the work branch. The next conductor decides whether to take it or leave it.
+- **Done:** Tamber parts 1 and 2 (127 to 135.1). 135.2 adds the frost in the cradle's hollow when turned away and the Humming Houses' chord as sound. `tamber_test.js` 192, `tamber_number_check.py` 64, `tamber_visible_check.py` and `parse_check.js` pass on the head.
+- **Waiting on Marc:**
+  - the map's 8 by 4 square cells [Proposal]; the package's 6 by 4 is kept in `TMPN_PKG` for a one-line change back;
+  - Ilvo's memory only, Fessk's grains place by place, and the alcove at TS08 [Proposal];
+  - the upgrade locker's reward; the fog ridge (T12).
+- **Left, not built:** a journal; the tipping bowl tipping; the bridge arms in TC06 after the lock; prints on every lantern rim of the wall. Not tested: a real iPad, WebKit, classmates on Tamber.
+
+## 10. Version 135.3: the keepers' locker, and Tamber played again (10 December)
+
+- **The locker** [Decided: the main thread on Marc's word]: after the hatch is pushed, its light melts the locker's frost; "Open the locker" gives **The Lantern Keepers**, a keepsake card (no battle numbers; its id is not in the battle list). It is given once, shown when the picture is free, and reads "What it is" in the card book. When: once the cave is done (the hatch pushed), so a child who has escaped can also come back in by the knoll and open it.
+- **Played again, at 1180 x 745, 820 x 1180 and a phone,** every screen looked at. **Found and fixed:** the typing box's example said "like: push crate"; no Go words showed on Tamber (now the screen's ways out: left, right, back, down); the escape line said "the last light" twice.
+- **Found, not fixed:**
+  - On a phone the cadet is small on the outdoor screens (as on Chronosia).
+  - Tamber's puzzles write nothing to the cadet's log (`S.log`), so the teacher's record does not show them. The package asks for first plan, preview, help used and completion as separate events. This is the main thread's call: it touches the teacher's reports.
+  - Classmates do not see each other on Tamber (the server does not know it).
+  - There is no journal for Ilvo's memory.
+
+## Where I stopped (10 December, after 135.3)
+
+The conductor paused again (Marc needs the shared usage). Head: `4c5be37` on `claude/tamber-build-2026-12-09`, holding everything to 135.3, all tests passing (section 10). Nothing is half done. Next, when Marc says go: the Numerix multiplying-and-dividing planet (writer, then builder), from the conductor's brief.

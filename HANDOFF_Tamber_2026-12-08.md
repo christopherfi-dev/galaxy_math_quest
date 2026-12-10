@@ -31,6 +31,7 @@
 - `data/verify_handoff.py` passes (run with `python3 -I`, from outside its folder).
 - No student data, keys or passwords in the package (searched the text and JSON; the PDFs have text copies).
 - **Where Tamber could sit [Proposal]:** Chronosia is in Galaxy Metrica (measurement). Tamber's puzzles are mostly measurement (length in quarter metres, elapsed time, mass, area), plus multiples for the bridge. A moon near Chronosia in Galaxy Metrica fits. Marc decides.
+- **Decided [Source: Marc, 9 December]:** "Tamber will be a moon in the Chronosia galaxy. The goal is to have multiple planets/moons in each galaxy eventually." So Tamber is a moon in Galaxy Metrica, with Chronosia and Xylophora. Recorded in `INFO_FROM_MARC.md` and `design/GMQ_World_Map_v1_2026-11-16.md`.
 
 ## 3. Where the package differs from Marc's rules (adapt these; say how in your review)
 

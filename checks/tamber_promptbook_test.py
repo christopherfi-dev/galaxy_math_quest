@@ -64,7 +64,7 @@ for c, h, b, a in boxes:
         for need in ['Draw exactly the attached picture again', 'exactly the same camera', 'Change nothing else']:
             if need not in b: bad(f'{c}: missing "{need}"')
         base = re.search(r'Attach `([A-Za-z0-9]+)` only', h)
-        prev = c[:-1] if c.endswith('b') else c[:-1] + chr(ord(c[-1]) - 1)
+        prev = c[:-1] if c[-1] in 'bx' else c[:-1] + chr(ord(c[-1]) - 1)  # x: an extra copy of the first picture
         if not base or base.group(1) != prev: bad(f'{c}: a changed picture must attach only the one before it ({prev})')
     elif '(magenta sheet)' in h:
         for need in ['plain, flat, bright magenta background', 'Spread out and not touching', 'No shadows on the background']:

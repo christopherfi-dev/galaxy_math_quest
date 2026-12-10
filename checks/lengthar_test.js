@@ -56,14 +56,14 @@ const path = require('path');
     expect(await say('hint'), /Talk to the Measuronian/, 'first hint');
     // ---- the Workshop sends you back for the example
     await say('go east'); expect(await say('use rod'), /shown you how we measure\? Go back west first/, 'the rod waits for the finished example');
-    await say('go west'); await say('talk measuronian'); ok(await p.evaluate(() => widget && widget.kind === 'lex'), 'the finished example opens'); await wide('the example');
-    { const v = await V(); await truthful(v.ex, 0, 'the example peg'); } await shot('2_example');
-    for (let i = 0; i < 3; i++) { await p.click('#next'); await p.waitForTimeout(150); }
-    ok(await p.evaluate(() => LEN().done.ex && !widget), 'the example is done');
+    await say('go west'); await say('talk measuronian'); ok(await p.evaluate(() => widget && widget.kind === 'lex'), 'the Measuronian asks for the ruler');      /* v132: a request, no picture of its own: the strip and the Measuronian stay in view */
+    ok(!/finished example/i.test(await p.locator('#toy').innerText()), 'v132: no finished example at the strip (the peg is the Long Hall\'s help after a miss)'); await shot('2_request');
+    await p.click('#next'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => LEN().done.ex && !widget), 'the cadet agrees to help');
     // ---- the rod
-    await say('go east'); await say('use rod'); ok(await p.evaluate(() => !!$('go')), 'the rope example comes first'); await shot('3_rope'); await p.click('#go'); await p.waitForTimeout(150); await wide('the rod');
+    await say('go east'); await say('use rod'); ok(await p.evaluate(() => !!$('go') && !/finished example/i.test($('toy').innerText)), 'v132: the foreman\'s words first, and no rope example'); await shot('3_rod_start'); await p.click('#go'); await p.waitForTimeout(150); await wide('the rod');
     const rodX = f => 100 + f * 800;
-    await tapSvg('lrod', rodX(.3), 200); await p.click('#try'); expect(await msg(), /same length/, 'a half in the wrong place');
+    await tapSvg('lrod', rodX(.3), 200); await p.click('#try'); expect(await msg(), /not the same length: the part from 0 is shorter/, 'a half in the wrong place says what the mark did');
     await tapSvg('lrod', rodX(.5), 200); await p.click('#try'); await p.waitForTimeout(150);
     for (const m of (await V()).rodOrder) { await tapSvg('lrod', rodX(m === '1/4' ? .25 : .75), 200); await p.click('#try'); await p.waitForTimeout(150); }
     await tapSvg('lrod', rodX(.75), 200); await p.click('#try'); expect(await msg(), /Count the quarters/, '2/4 in the wrong place');

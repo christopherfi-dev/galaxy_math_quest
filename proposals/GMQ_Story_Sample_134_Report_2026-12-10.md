@@ -1,0 +1,117 @@
+# Version 134: two more jobs told as a story (report)
+
+**From:** the story sample builder. **For:** the main thread, then Marc.
+**Branch:** `claude/story-sample-2026-12-08`, merged with `claude/laughing-meitner-hyofwx`.
+**The note for Marc** (how to reach each job): `GMQ_Story_Sample_134_Note_for_Marc_2026-12-10.md`.
+
+Every new line is marked in the game with `DRAFT` (story sample builder, 134). The numbers, answers and rules of both jobs are unchanged.
+
+---
+
+## 0. Voltara: the facts my lines rely on (the start of Voltara's "facts to keep" page)
+
+| Fact | Where it comes from |
+|---|---|
+| The city across the river is dark: not one window is lit. | [Source] Marc's 2023 pages ("energy crisis"); the game's scenes (Home Street, Market Street, Factory Row). |
+| The Energy Council looks after the city's energy, and asked the cadet to help. | [Source] VOLTARA-T1: "We have been asked to join Voltara's Energy Council!" |
+| The Council is three councillors behind a long desk: one green, one pink, one blue. | The game's Hall picture (checked by eye, 10 December). |
+| One of them, the pink one, is **Lumi**, and speaks for the three. | **[Proposal]** (DRAFT). No councillor has a name in Marc's pages, the game or the notes. "Lumi" is used nowhere else in the game. |
+| Why the city is dark: they used more energy than they made, day after day. The tower is low, and they must share what is left. | [Source] VOLTARA-T1: "we only have so much energy to share!" The words "more than we made" are mine (DRAFT). The solar plant stands silent (the game's Factory Row). |
+| The tower in the Power Plaza holds the city's energy, as sparks, rods and big crystals. Nobody has counted it since the lights went out. | [Source] the energy in place value blocks (VOLTARA-T1, "energy units"); the game's tower and its store. "Nobody has counted it" is mine (DRAFT). |
+| The crystal key opens the tower. The Council holds it, and gives it to the cadet. | The game (version 104 and before); the quest guide v3, step 3. |
+| Each street has a board at its west end, listing every place and what it needs. | The game; [Source] the City List doc. |
+| What the numbers are for: to plan fairly, so no home is left cold and dark by a guess. | Mine (DRAFT), from Marc's aim: "so that everyone gets what they need". |
+| Not told yet, on purpose: the Number Nomads, who take energy in the night. | Later in the quest (the hum, the hatch). |
+
+## 1. Tally Station: the power board (J5)
+
+- **The ask (at the lever, 1.8 s after the power is back), two bubbles:**
+  - "Now for the big one, Cadet. The Stardust's engines need one huge push of power to start. The station has to spare it, all at once."
+  - "The power board in the Power Room can do it. Go and see. Call me if you get stuck."
+- **The dish (J6)** is no longer in the same speech. It is asked on its own:
+  - when J5 is done;
+  - or when the child finds the dish with the power on.
+
+  Its line: "Cadet, listen! The big dish in the Listening Room is awake. It's catching signals from the stars again. Count what it hears and send us a report, and we'll know the station can talk to us. Will you?"
+- **The board:** "The Stardust needs N units to spare. Only two dials on the board still turn. Which two rooms can give the most? Keep every room above the red line, or its air stops."
+  - The key under the chart: "= the red line: 30, the least a room can have".
+  - A dial taken under the line: "The dial stops at the red line, 30. Any lower, and that room's air would stop."
+  - A third dial: "Only two dials still turn. Put one room back first..."
+- **A wrong pair:** the board trips, as before.
+  - The second and third misses: Mission Control helps, naming no operation. "Which rooms have the tallest bars? How far down can each one safely go?" then "Try the two tallest bars...".
+- **The number:** "The board hums, and holds. ... the Stardust's computer wants one number before she starts: how many units did you set free?"
+  - **First miss:** the computer says what the answer did: "N units? My meters show more than that."
+  - **Second miss:** "Look at the dashed boxes..."
+  - **Third miss:** room by room, "How far did it come down? ... And both together?"
+  - **Removed:** the old miss line named the operations ("take away", "add").
+- **Right:** "From the Hangar comes a cough... then a deep, steady roar. The Stardust's engines are awake." Then: "N units! That's the push she needed. Well done, Cadet."
+- **Call Mission Control** while J5 is open: "What is the big push for?", "Why do only two dials turn?", "What is the red line?". While J6 is open: "What does the dish hear?".
+- **Saves:** `J.asked56` still means "J5 asked"; `J.asked6` is new. A save from before 134 that was asked both at once counts J6 as asked.
+- **Facts checked:**
+  - Each child's five rooms use five different amounts, so "the two that can give the most" has one answer.
+  - The Stardust is in the Hangar (its spot is the Hangar's).
+  - The red line is drawn in red (#ff8a7a).
+
+## 2. Voltara: the first job
+
+- **The councillors before meeting:** "Three councillors behind a long desk: one green, one pink, one blue. They look tired, and kind. The pink one keeps glancing at the door."
+- **Meeting, three bubbles:**
+  - "The pink councillor jumps up. "You came! I'm Lumi. Our whole city has gone dark, and we can't agree what to light first.""
+  - ""Before we choose, I need two numbers. How much energy is left in our tower? And how much does each street need?""
+  - "Lumi presses something cool into your hand: a crystal key. "This opens the tower. It's in the plaza, just outside.""
+- **Then her choices:** "Why is the city dark?", "What is in the tower?" (later "Where are the boards?"), "Why do you need the numbers?", "Goodbye.". Talking again gives one line for the stage, then the choices.
+- **The count:**
+  - **First miss** in each step says what the answer did:
+    - "You fill 14 rods. Some sparks are still left over."
+    - "9 big crystals would need 90 rods. There are only 85."
+    - "The tower hums, low and deep: "1,500? I hold more than that.""
+  - **Second miss:** Lumi helps ("Let's look together. ...").
+  - **Removed:** the last help said "Add them"; it now asks "How much is that, all together?".
+  - **Done:** "You write it down: 1,650. Across the plaza, Lumi waves from the hall door. ..." No line says "You earn a card".
+- **The streets:**
+  - **First miss:** "The board buzzes: "760? This street needs less than that.""
+  - **Second miss:** "Lumi: "Start with the hundreds on the board. Then the tens.""
+  - **Third miss:** the old detailed help, in Lumi's voice.
+  - **The last street:** "That's every street! Lumi will want these numbers, back at the Council Hall."
+- **Kept:** the "Maths word" boxes (Marc's decision, still open in the storytelling report, 7d.1); the "See it first" show-how of sparks and rods (a new tool's show-how, without the answer); every number.
+- **Not rewritten:** the later steps (the plan table and after). There the Council still speaks as "The Council says: ...".
+  - [Proposal] Give those lines Lumi's voice too, in a later pass.
+
+## 2b. Checked against the pictures
+
+The store and the street boards show boxes of numbers, not a floor, a meter or lines of writing. So a miss there is a sound (the tower hums, the board buzzes), never a thing the child cannot see. The store's picture cuts "big crystals" to "g crystals" at iPad sideways; that is the store's own picture, not this change.
+
+## 3. Talking on Voltara: one choice made
+
+Lumi's choices open in the task panel, like Nok's on Tally Station. While they show, the typing box is hidden. A tap on the picture, a typed word, or "Goodbye." puts them away.
+
+I kept Tally's pattern rather than the KIS station's button row: a row of four buttons and "Goodbye." would wrap, and the word rows would jump (the main thread's warning).
+
+`voltara_quest_test.js` now says "Goodbye." after meeting the Council, as a child would.
+
+## 4. Every DRAFT line
+
+All the lines quoted in sections 1 and 2, the call answers below, and the note for Marc.
+
+**J5's call answers:**
+- "To start the Stardust's engines. Once they turn, she makes her own power."
+- "The others jammed while the station was dark. Two still work. Choose them well."
+- "The least power a room can have and still keep its air fresh and warm. Never go under it."
+
+**J6's call answer:**
+- "Signals from the stars, in four colours. Count them all as they come, then send us the report."
+
+**Lumi's answers:**
+- "We used more energy than we made, day after day. Now the tower is low, and we must share what's left."
+- "Our energy: sparks, rods and big crystals. Nobody has counted it since the lights went out."
+- "At the west end of each street: Home Street, Market Street and Factory Row. Each board lists every place on its street, and what it needs."
+- "So we can plan fairly. If we guess, some homes stay cold and dark."
+- "Come back soon. We'll keep the table ready."
+
+**Other new lines:**
+- "Type your number first." (an empty box on a street board)
+- "One more street to go." / "N more streets to go."
+
+## 5. Tests
+
+See the message to the main thread, and `checks/RUN_ALL.md`.

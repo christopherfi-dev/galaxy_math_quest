@@ -2256,3 +2256,111 @@ These are Marc's words, tidied. They are not on the form above.
 - **Done:**
   - (1) A new builder thread, with its brief `HANDOFF_Help_After_Miss_Build_2026-12-10.md`: part A (version 131) the KIS Station's seven and the planet judging; part B (version 132) Voltara, Chronosia, Xylophora, Brindaro. A fresh thread, not the Stardust builder: that thread is very long, and a fresh one costs less to run. It follows Tally's code and tests.
   - (2) Noted for the next server update. The server in the repository is still 0.4.4 (`VERSION` in `api/gmq-world-api.php`); the fix is written up in this file, 8 December (the `X-GMQ-Session` header call does not use the cookie). Build and test it when the next server update is made.
+
+### 10 December — "Are the builders staying faithful to the civilization?"
+
+- **Marc's words:** "Did you understood the process we did with ChatGPT to create the world and the culture of the people before we actually started building things? Like we did for tambor. Did that seem to work? Are the builders trying to stay faithful to the civilization that was created?" [Source]
+- **Checked (the main thread):** the process is `design/tamber/Tamber_Handoff_2026-12-08/design/HOW_WE_DESIGNED_TAMBER.md`; the facts are in `WORLD_AND_STORY.md` beside it. In the game (130 in progress):
+  - Faithful: the look answers tell the Oshari's life through things (the grate "scraped bright in a curve, at just the height of the far arm", the hand scraper on its hook, steps "worn hollow by small feet", three-fingered prints, the Long Night's food in the Cold Store). The four-fingered print stays a mystery ("Nobody knows"), as the package asks. Every puzzle number in the package was right.
+  - Weak: "Oshari" is in the game 3 times and "the Long Night" once, all in look answers. A child can escape the cave without learning who built it or why. The puzzle lines are the builder's own and more mechanical than the world's lines. Ilvo and Fessk, where the culture is most alive, are part 2 (not built).
+  - Nothing checks faithfulness: the build brief says "the package's story", but no test or review step compares new lines with the world's facts.
+  - The older worlds (KIS Station, Voltara, Xylophora, Brindaro, Tally Station) were built maths first, from the 2023 tasks; Chronosia's people came later (Marc's Chronosians, 9 December). The storytelling report (8 December) names "maths planned first" as a cause of the weak lines.
+- **Put to Marc [Proposal]:** (A) a short "facts to keep" page per world, named in every builder brief, and the main thread reads each new line against it before merging; (B) Tamber: a child who plays straight through still learns who the Oshari were and why they built the cave, told by things and one or two moments, not a reading screen (with part 2); (C) Marc's culture-first process for the older worlds, one world at a time.
+
+### 10 December — "Which of the galaxies need another planet?"
+
+- **Marc's words:** "Which of the galaxies need another planet which strands from a scoop and sequence I'd like to try it again with another one see what we can do and see how possible this is to do it repeatedly and get unique and creative ideas of stuff" [Source]. Read as: which galaxy and which strand of the scope and sequence lack a planet, so he can run Tamber's culture-first process again on a new one, to test whether it repeats and stays creative.
+- **Found (the main thread)** from `design/GMQ_World_Map_v1_2026-11-16.md`, `proposals/GMQ_AERO_Map_v2_2026-11-29.md` §5–6 (decision 7: the 2023 strand plan is the map of the galaxies, AERO the checklist) and `proposals/GMQ_Thin_Standards_v1_2026-12-03.md`:
+  - Numerix: Voltara, Trade, the small worlds (place value, adding and taking away). **Multiplying and dividing (3.OA.1–7, 3.NBT.3), the largest Grade 3 group and the one area needs first, has no planet:** only the station's Shield Bay, the belt levels and Chronosia's locks.
+  - Patternox: closed; Algora (its first planet) is on a test page only.
+  - Metrica: Chronosia, Xylophora, Brindaro, Tamber. The fullest.
+  - Geometrica: **empty.** Zephyron (2023) is maps, scales and coordinates, mostly not Grade 3. Shapes (3.G.1) are only on Xylophora's offcuts.
+  - Databa: Tally Station (Operation Stardust), 13 jobs on graphs and data.
+- **Put to Marc [Proposal]:** pick Numerix, a planet for multiplying and dividing; second choice Geometrica, shapes. To test that the process repeats, run each starting prompt in two fresh chats and compare.
+
+### 10 December — "I agree to your suggestions"; Geometrica from his class's worksheets?
+
+- **Marc's words:** "I have not played the warmth job. I agree to your suggestions." [Source] Read as yes to the main thread's open picks:
+  - **Painted Chronosia (decisions 10, 12, 14):** the game draws the things the words name but the painting doesn't show; where a drawing would look wrong, the words change; the tin box washes up by the bank next to the boat. → the painted Chronosia builder, 129.3 (after 129.2, the cadet hidden behind Tim).
+  - **Tamber part 2 now,** after 130.1 → the Tamber builder, version 135. With it: a child who plays straight through learns who the Oshari were and why they built the cave (told by things and one or two moments).
+  - **The warmth job not played:** the story sample builder rewrites two more jobs the same way now (version 134); Marc judges all three together.
+  - **The shutter's wrong count: A,** as built.
+  - **A "facts to keep" page per world** (from "Are the builders staying faithful?", proposal A): Tamber's first, by the Tamber prompt-book thread (`design/tamber/TAMBER_Facts_To_Keep.md`), with a check of the built Tamber lines against it. Proposal C (the culture-first process for the older worlds) is not read as decided.
+- **Marc's words, then:** "For geometrical. I'm not saying that's what we do next, but I'm doing my class at the moment you make things like this. I feel like these things could kind of connect. It could kind of be Maid 2 quests on planets or moods or whatever... It's just an option or an idea, but we'd have to somehow make a purpose for the bath. Which have not forced to do for these sorts of worksheets because Kaem is on paper it's not necessarily something that must be done as a fun quest with an engaging payoff. Analysis?" [Source]
+  - Read as: the geometry worksheets his class is doing now could be made into quests on planets or moons in Galaxy Geometrica; on paper a worksheet needs no purpose, but in the game each needs a reason and a payoff. ("bath" = "math"; "Kaem is on paper" = "it's on paper".) **No attachment came with the message**; asked him to send the worksheets.
+  - **Put to Marc [Proposal]:** yes, as the second test of the culture-first process, with the worksheets as what the world's people need done (the skills and the decisions, not the worksheet text). Risks said plainly: copying a worksheet makes the maths the story (the 2023 problem); worksheets repeat one kind of item, while a quest needs a few big decisions that change the world (repetition goes to practice); the class may finish the unit before the world is built.
+
+### 10 December — Gallery Mysteries, Case 3: "The Broken Window" (the attachment)
+
+- **Marc sent** `Case3_Broken_Window.pdf` ("Here is the attachment"), saved as `reference/marc-2026/7_Gallery_Mysteries/Case3_Broken_Window.pdf`, beside Case 1 (20 November). [Source] Four pages: a gold piece is gone from a stained-glass window; four suspects each carry a gold piece and name its shape; lead lines (parallel, perpendicular), the hole's corners from the pieces around it (a straight line 180°, around a point 360°, a triangle 180°, a quadrilateral 360°), the shape rules (trapezoid, parallelogram, rectangle, rhombus, square, kite), a shoe print of hexagons, an evidence board, a written report, and a bonus (a pentagon's angles, 540°).
+- **Checked by the main thread:** every answer recomputed. The hole's corners are 90°, 90°, 70° and 110°: a trapezoid with one pair of parallel sides. The four photos were measured from the page: every drawn corner is within 1–2° of its label or of a right angle. The evidence board leaves one thief (the window cleaner). The bonus: 140 + 130 + 270 = 540 = 3 × 180. All correct. Notes for a game version: "a triangle with a right angle" has four right answers in the window (pieces 11, 12, 17, 20); "the three rectangles" seems to count the two squares (only piece 21 is a rectangle that is not a square), a good trap on paper, but a child alone in the game cannot ask.
+- **Its level** (the Common Core standards AERO follows): naming quadrilaterals is Grade 3 (3.G.1); parallel and perpendicular lines and kinds of angles are Grade 4 (4.G.1, 4.G.2); degrees and angles that add up are Grade 4 (4.MD.5–7); a triangle's angles adding to 180° is much later (8.G.5), here done informally.
+- **History to remember:** after Case 1 (20 November) a case of the same shape was built on Chronosia (version 57, the time portal case), and Marc said the samples were "to inspire you", not templates. So a Geometrica world takes the case's structure (a mystery; the maths turns evidence into clues; a payoff), not its setting or its steps.
+- **Put to Marc [Proposal]:** Geometrica's first world made culture-first, with a mystery as its main quest and his cases as the maths source. On screen: the child chooses what to measure (the written steps become help after a miss); evidence is found in the world (look under, behind) and suspects are talked to; a different hole and thief for each child (seeded, checked on thousands of seeds); every right answer accepted.
+
+### 10 December — version 131 built: help after a miss on the station and in the judging (the help-after-a-miss builder)
+
+- **From Marc's "Yes."** of 10 December (the finished examples become done-together help after a miss). [Source]
+- **Done (part A):** the KIS Station's seven tasks and the planet judging. Each opens first with a quiet "Show me"; after two misses, "Do one together". Each example is done together and goes back to the job. Build note: `proposals/GMQ_Help_After_Miss_Build_131_v1_2026-12-10.md`.
+- **Found:** one finished example the list missed: Brindaro's measuring rod (the foreman's rope). It goes in part B (version 132).
+- **For Marc [Proposal]** (build note §7): the job's numbers stay the same after the example (story facts); Mission Control tells most examples; Dorr rounds its temperature, not its day; the baker serves both emergency-power steps.
+
+### 10 December — version 132 built: help after a miss on the planets (the help-after-a-miss builder)
+
+- **From Marc's "Yes."** of 10 December. [Source]
+- **Done (part B):** Voltara, Chronosia, Xylophora, Brindaro: 9 jobs, each with "Show me" and a done-together example after two misses. Build note: `proposals/GMQ_Help_After_Miss_Build_132_v1_2026-12-10.md`.
+- **The main thread asked** (10 December): the station's rover route was hard to read. Redrawn in 132.
+- **For Marc [Proposal]** (build note §7, §8): Brindaro's strip keeps only the Measuronian's request (the peg moved to the Long Hall); the Chief's tool screens stay before the offcuts; and the old climber's candle and snail: A keep, B help after a miss (the pick), C her first nudge. Not built: waiting on Marc.
+
+
+
+## 10 December, late: "Find a stopping place" (Marc)
+
+- **Marc:** "Great. After current tasks done. Find a stopping place for all running threads. My token usage is at 98.5% for the week."
+- **Done (the main thread):**
+  - Every builder was told to stop at a clean place: finish only if close, else commit what works; push; write "where I stopped" in its own note; no reply needed.
+  - The full run on 130 was stopped near its end. No game fault was found (see `checks/RUN_ALL.md`).
+  - The main handoff §3.0 says where everything stands.
+- **Asked, waiting on Marc** (each with a pick):
+  - Tamber's map panes: 8 by 4 square cells (pick).
+  - The cave's upgrade locker: a Tamber card now (pick).
+  - 132's six [Proposal]s: all as built (pick).
+  - The old climber's candle and snail: B, help after a miss (pick).
+  - The name "Lumi" (DRAFT).
+
+
+## 10 December, night: "All limits reset... Making decisions that need to be made" (Marc)
+
+- **Marc:** "Ok. All limits reset. Work continue working. Making decisions that need to be made. Let me know which ones they are, which would think most significant. Inhave to go to bed. I'm sick. But I reset the limits which means we have like 40 hours to burn through weeks week's use. So. Let's go"
+- **Decided by the main thread on Marc's word.** Each one can be undone: tell the main thread. Most significant first:
+  1. **Maths words (audit 7d.1): B.**
+     - A character says the word at the moment it is used ("Nok calls that the difference"). A word book the child can open collects every word met.
+     - The "Maths word" boxes at the top of task screens go, so the maths is never named before the story.
+     - This keeps Marc's 16 November goal (be explicit about vocabulary) and his 1 December rule (the maths inside the story).
+     - First on Tally Station and Voltara (the story sample builder); then everywhere.
+  2. **Geometrica gets a world, made the Tamber way.**
+     - Culture first: two starting prompts, one chosen, one writer owning the world, then slices; the maths comes from the scenes.
+     - Its main quest is a mystery, inspired by his Gallery Mysteries cases (Case 1, Case 3), not copied from them.
+     - Grade 3 geometry: quadrilaterals by their sides and corners; shapes cut into equal parts; area and perimeter as they belong.
+     - Writer: the Tamber prompt-book thread.
+     - Numerix's multiplying-and-dividing planet comes next, the same way (writer: the Tamber builder, after Tamber's last fixes).
+  3. **Who writes the lines (7d.2).**
+     - Each world's builder writes its lines, marked DRAFT.
+     - One story editor (the story sample thread) reads every world's new lines against the voice guide and the world's facts page before they are merged.
+  4. **Tamber's map panes:** 8 by 4 squares (built in 135.1; the package's 6 by 4 is a one-line change back).
+  5. **Tamber's upgrade locker:** it holds a Tamber card, a collectible with no battle numbers. A ship effect waits for Marc, because the battle rules are his.
+  6. **The old climber's candle and snail (Chronosia): B.** It moves to help after a miss, done together.
+  7. **The builders' [Proposal]s: all as built.** These are 131's seven, 132's six and 135's three: Ilvo gives a memory only; Fessk's grains are tested place by place; the alcove is at TS08.
+  8. **The name "Lumi"** for Voltara's councillor: kept.
+  9. **Tally Station and Voltara:** the rest of their jobs are told as a story, like 125 and 134, one or two at a time, marked DRAFT. Marc judges them when he plays.
+- **Kept for Marc, not decided:**
+  - moving the class link (his class plays it);
+  - anything on his server (he runs those steps);
+  - the battle rules;
+  - the ship upgrade's numbers.
+
+
+## 10 December, night: pause again (Marc)
+
+- **Marc:** "We may need to pause things again. My wife is using Claude... I don't want to waste [the] entire five hour limit while she's using it. So we may need to find a natural stopping point for this project until I come back and say go..."
+- **Done:** every thread was told to commit, note where it stopped, push and stop. The full run was stopped. The restart steps are in the main handoff §3.000.

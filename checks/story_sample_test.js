@@ -158,7 +158,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       want(`${name}: the lever holds: A12, then A14 (Nok not met)`, pw.indexOf(A.A12a) >= 0 && pw.indexOf(A.A12b) >= 0 && pw.indexOf(A.A14) >= 0 && pw.indexOf(A.A13) < 0 && await p.evaluate(() => TS().power && TJ().done.j4), pw);
       want(`${name}: no "You earn a card." or "we can see you again"`, !pw.some(x => /You earn a card|we can see you again/.test(x)), pw);
       await T.readAll(); await sleep(2000); await T.readAll();
-      m = await T.call(); want(`${name}: after the power: "What should I do?"`, JSON.stringify(m) === JSON.stringify(['What should I do?', 'Goodbye.']), m); await T.press('What should I do?');
+      m = await T.call(); want(`${name}: after the power, J5 asked: its own three choices, then "What should I do?" (v134)`, JSON.stringify(m) === JSON.stringify(['What is the big push for?', 'Why do only two dials turn?', 'What is the red line?', 'What should I do?', 'Goodbye.']), m); await T.press('What should I do?');
       want(`${name}: its answer is the game's hint text`, (await T.said(1)) === await p.evaluate(() => tOpenText()));
       await T.press('Goodbye.');
       await p.evaluate(() => tSpot('board')); await sleep(300); want(`${name}: after the power the board is J5's (no close-up)`, await p.evaluate(() => !!widget && widget.kind === 'tjob' && widget.job !== 'board0' && !document.querySelector('#tjob .b0n')));
@@ -297,6 +297,104 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       want(`${name}: no page errors (H)`, !errs.length, errs.join(' | ')); await ctx.close(); }
   }
 
+  // ---------------- J (v134): J5, the power board, told as a story; J6 asked on its own
+  for (const [name, w, h] of SIZES) { const full = name === 'ipad';
+    const { ctx, p, errs } = await open(w, h); const T = tools(p); await tally(p, 6); await T.readAll();
+    await p.evaluate(() => { const J = TJ(); J.done.j2 = J.done.j3 = true; J.asked4 = true; J.story4 = 1; J.diag = 1; J.j4 = { bars: [0, 0, 0, 0, 0], chartOk: true, fixed: true }; save(); });
+    await T.room('power'); await p.evaluate(() => tSpot('lever')); await T.press('Pull the lever'); await p.waitForFunction(() => TJ().asked56, null, { timeout: 6000 }).catch(() => {}); await sleep(300);
+    const ask = await p.evaluate(() => lines.slice(-3).map(l => l.text || '').join(' ‖ '));
+    want(`${name}: J5's ask: the reason first, then the board, in two bubbles; the dish is not asked yet`, /^Mission Control: "Now for the big one, Cadet\. The Stardust's engines need one huge push of power to start\. The station has to spare it, all at once\."/.test(ask.split(' ‖ ').slice(-2)[0]) && /^"The power board in the Power Room can do it\. Go and see\. Call me if you get stuck\."$/.test(ask.split(' ‖ ').slice(-1)[0]) && !/dish/.test(ask) && await p.evaluate(() => !tjAsked6()), ask);
+    await T.readAll(); let m = await T.call();
+    want(`${name}: J5's call choices`, JSON.stringify(m) === JSON.stringify(['What is the big push for?', 'Why do only two dials turn?', 'What is the red line?', 'What should I do?', 'Goodbye.']), m);
+    await T.press('What is the red line?'); want(`${name}: the red line's answer`, /keep its air fresh and warm\. Never go under it\./.test(await T.said(1)), await T.said(1)); await T.press('Goodbye.');
+    await p.evaluate(() => tSpot('board')); await sleep(300); await T.readAll();
+    const desk = () => p.evaluate(() => ($('toy').innerText || '').replace(/\s+/g, ' ')), msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
+    const v = await p.evaluate(() => tjNums2()), order = v.power.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    want(`${name}: no builder's note shows on screen`, !/DRAFT|\/\*/.test(await desk()), await desk());
+    want(`${name}: the board: the need, two dials, the red line, no total`, new RegExp(`The Stardust needs ${v.need} units to spare\\. Only two dials on the board still turn\\. Which two rooms can give the most\\? Keep every room above the red line, or its air stops\\.`).test(await desk()) && !/in all|total|add/i.test(await desk()), await desk());
+    want(`${name}: the chart's key says "the red line"`, await p.evaluate(() => /the red line: 30, the least a room can have/.test($('tjob').innerHTML)));
+    if (OUT) await T.shot(`story_${name}_j5_board`);
+    const setBar = (i, val) => p.evaluate(([i, val]) => { const s = TJ().j5; s.bars[i] = val; save(); tjJ5(); }, [i, val]);
+    const tapBar = (i, val) => p.evaluate(([i, val]) => { const g = $('tjob').querySelector('svg'), e = g.querySelector(`[data-t="p${i}"]`), H = 392, y0 = H - 50, y1 = 30, y = y0 - (y0 - y1) * val / 100, m = g.getScreenCTM(), pt = g.createSVGPoint(); pt.x = 0; pt.y = y; const q = pt.matrixTransform(m); e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: q.x + 1, clientY: q.y })); }, [i, val]);
+    await tapBar(order[0], 10); await sleep(150); want(`${name}: a dial taken under the red line stops at it, and says why`, /^The dial stops at the red line, 30\. Any lower, and that room's air would stop\.$/.test(await msg()) && await p.evaluate(i => TJ().j5.bars[i] === 30, order[0]), await msg());
+    await setBar(order[2], 30); await p.evaluate(() => $('tjdone').click()); await sleep(250); const trip = await msg();
+    want(`${name}: the wrong pair: the board trips (the world answers, no room named)`, /The board hums\.\.\. then trips/.test(trip) && !/Control|Living|Greenhouse|Engine|Listening/.test(trip), trip);
+    await p.evaluate(() => $('tjdone').click()); await sleep(250); want(`${name}: a second miss: Mission Control's help, in her voice, no operation named`, /Mission Control: "Which rooms have the tallest bars\? How far down can each one safely go\?"/.test(await msg()) && !/take away|subtract|add\b|plus|minus/i.test(await msg()), await msg());
+    if (full) { await p.evaluate(() => tjClose()); await p.reload(); await sleep(1500); await T.readAll(); await T.room('power'); await p.evaluate(() => tSpot('board')); await sleep(300); await T.readAll();
+      want('J5: after a reload the dials are as set, and the ask is not said again', await p.evaluate(i => TJ().j5.bars[i] === 30, order[2]) && !/Now for the big one/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' ')))); }
+    await setBar(order[2], v.power[order[2]]); await setBar(order[1], 30); await p.evaluate(() => $('tjdone').click()); await sleep(300); await T.readAll();
+    want(`${name}: the board holds, and the Stardust's computer asks one number`, /The board hums, and holds\. Mission Control: "Yes! Now the Stardust's computer wants one number before she starts: how many units did you set free\?"/.test(await desk()), await desk());
+    if (OUT) await T.shot(`story_${name}_j5_ask`);
+    const freed = v.power[order[0]] + v.power[order[1]] - 60;
+    await p.evaluate(f => { $('tjn').value = String(f + 10); $('tjok').click(); }, freed); await sleep(150);
+    want(`${name}: a wrong number: the computer says what the answer did`, (await msg()).indexOf(`The Stardust's computer beeps twice: "${freed + 10} units? My meters show less than that."`) === 0, await msg());
+    await p.evaluate(f => { $('tjn').value = String(f - 10); $('tjok').click(); }, freed); await sleep(150);
+    const m2 = await msg(); want(`${name}: a second wrong number: help after the miss, no operation named, no number but the child's`, /My meters show more than that\..*Mission Control: "Look at the dashed boxes\./.test(m2) && !/take away|subtract|\badd\b|plus|minus/i.test(m2) && !new RegExp('\\b' + freed + '\\b').test(m2), m2);
+    await p.evaluate(f => { $('tjn').value = String(f); $('tjok').click(); }, freed); await sleep(300);
+    const win = await p.evaluate(() => lines.slice(-2).map(l => l.text || ''));
+    want(`${name}: right: the engines wake, then Mission Control`, win[0] === "From the Hangar comes a cough... then a deep, steady roar. The Stardust's engines are awake." && win[1] === `Mission Control: "${freed} units! That's the push she needed. Well done, Cadet."` && await p.evaluate(() => TJ().done.j5), win);
+    await T.readAll(); await p.waitForFunction(() => tjAsked6(), null, { timeout: 6000 }).catch(() => {}); await sleep(200);
+    want(`${name}: then, on its own, the dish`, /^Mission Control: "Cadet, listen! The big dish in the Listening Room is awake\./.test(await T.said(1)), await T.said(1));
+    await T.readAll(); m = await T.call(); want(`${name}: J6's call choice`, JSON.stringify(m) === JSON.stringify(['What does the dish hear?', 'What should I do?', 'Goodbye.']), m); await T.press('Goodbye.');
+    want(`${name}: the new lines name no maths and say no "Tap", "Your job", "You earn a card"`, await p.evaluate(() => { const L = ['push', 'dials', 'redline', 'dish'].map(k => TCALL[k].join(' ')).join(' '); return !/\b(add|subtract|take away|total|sum|graph|maths?)\b|\bTap\b|Your job|You earn a card/i.test(L); }));
+    want(`${name}: no page errors (J)`, !errs.length, errs.join(' | ')); await ctx.close();
+    if (full) { // the dish found before J5 is done: J6 is asked there, on its own; an old save asked both at once keeps J6
+      const { ctx: c2, p: p2, errs: e2 } = await open(w, h); const T2 = tools(p2); await tally(p2, 4); await T2.readAll();
+      await p2.evaluate(() => { const J = TJ(); J.done.j2 = J.done.j3 = J.done.j4 = true; J.asked4 = true; tPowerBack(false); J.asked56 = true; J.story5 = 1; save(); });
+      await T2.room('listening'); await p2.evaluate(() => tSpot('dish')); await sleep(300);
+      want('the dish before J5 is done: J6 asked there', await p2.evaluate(() => tjAsked6() && !TJ().done.j5));
+      await p2.evaluate(() => { const J = TJ(); J.asked6 = 0; J.story5 = 0; J.asked56 = true; save(); });
+      want('a save from before 134 (asked both at once): J6 counts as asked', await p2.evaluate(() => tjAsked6() && tOpenJobs().some(o => o.job === 'j6')));
+      want('no page errors (J, dish)', !e2.length, e2.join(' | ')); await c2.close(); }
+  }
+
+  // ---------------- V (v134): Voltara's first job told as a story: Lumi, the tower's count, the three street boards
+  for (const [name, w, h] of SIZES) { const full = name === 'ipad';
+    const { ctx, p, errs } = await open(w, h); const T = tools(p); await p.click('#cadpick [data-cad="3"]'); await sleep(250);
+    await p.evaluate(() => { skipIntro(); S.storyTold = true; goVoltara(); }); await sleep(1500); await T.readAll();
+    await p.evaluate(() => { V().crossed = true; save(); vGo('hall', .5); }); await sleep(500); await T.readAll();
+    const vbtns = async () => { await T.readAll(); await p.waitForFunction(() => { try { while (READ.open) readOk(true); } catch (e) {} return !!widget && widget.kind === 'vtalk'; }, null, { timeout: 6000 }).catch(() => {}); await sleep(200); return p.evaluate(() => [...document.querySelectorAll('#toy [data-vt]')].map(e => e.textContent)); };
+    const vpress = async lab => { await T.readAll(); await sleep(400); await p.evaluate(lab => { const e = [...document.querySelectorAll('#toy [data-vt]')].find(e => e.textContent === lab); if (e) e.click(); }, lab); await sleep(200); };
+    want(`${name}: before meeting, the councillors as the picture shows them`, /^Three councillors behind a long desk: one green, one pink, one blue\. They look tired, and kind\. The pink one keeps glancing at the door\.$/.test(await p.evaluate(() => VDO.council.look())));
+    await p.evaluate(() => act('talk council')); await p.waitForFunction(() => V().met && /crystal key/.test((lines[lines.length - 1] || {}).text || ''), null, { timeout: 6000 }).catch(() => {}); await sleep(200);      /* the cadet walks to the desk first */
+    const meet = await p.evaluate(() => lines.map(l => l.text || '').filter(Boolean).slice(-3));
+    want(`${name}: Lumi: who she is, the dark city, the two numbers she needs, the key`, /^The pink councillor jumps up\. "You came! I'm Lumi\. Our whole city has gone dark, and we can't agree what to light first\."$/.test(meet[0]) && /^"Before we choose, I need two numbers\. How much energy is left in our tower\? And how much does each street need\?"$/.test(meet[1]) && /crystal key\. "This opens the tower\. It's in the plaza, just outside\."$/.test(meet[2]) && await p.evaluate(() => has('ckey') && V().met), meet);
+    let m = await vbtns(); want(`${name}: then her choices`, JSON.stringify(m) === JSON.stringify(['Why is the city dark?', 'What is in the tower?', 'Why do you need the numbers?', 'Goodbye.']), m);
+    await T.shot(`story_${name}_lumi`);
+    await vpress('Why is the city dark?'); want(`${name}: her answer`, /^Lumi: "We used more energy than we made, day after day\./.test(await T.said(1)), await T.said(1));
+    m = await vbtns(); want(`${name}: the asked one goes last`, m[2] === 'Why is the city dark?' && m.length === 4, m);
+    await vpress('Goodbye.'); want(`${name}: her goodbye`, /^Lumi: "Come back soon\./.test(await T.said(1)) && await p.evaluate(() => !widget));
+    await p.evaluate(() => act('talk council')); m = await vbtns(); want(`${name}: talking again: one line, then the choices`, /^Lumi: "Did you find the tower\?/.test(await T.said(1)) && m.length === 4, [await T.said(1), m]);
+    await p.evaluate(() => act('look table')); await sleep(200); want(`${name}: a typed word puts the choices away`, await p.evaluate(() => !widget && $('toy').hidden));
+    // the tower's count
+    await p.evaluate(() => { vGo('plaza', .4); act('open tower'); }); await sleep(400); await T.readAll();
+    const clickTry = () => p.evaluate(() => $('try').click()), msg = () => p.evaluate(() => ($('msg') || {}).textContent || '');
+    const fillC = async vals => { await p.evaluate(vals => { const ins = [...document.querySelectorAll('#toy .code input')]; vals.forEach((v, i) => ins[i].value = String(v)); $('try').click(); }, vals); await sleep(150); return msg(); };
+    await clickTry(); await sleep(150); await clickTry(); await sleep(150);
+    let r0 = await fillC([14]); want(`${name}: the count, a first miss: what the answer did, in the store`, r0 === 'You fill 14 rods. Some sparks are still left over.', r0);
+    if (OUT) await T.shot(`story_${name}_v_count_miss`);
+    r0 = await fillC([16]); want(`${name}: a second miss: Lumi helps`, /^Lumi: "Let's look together\. Count in tens up to 150/.test(r0), r0);
+    await fillC([15]);
+    r0 = await fillC([9, 5]); want(`${name}: too many crystals`, r0 === '9 big crystals would need 90 rods. There are only 85.', r0);
+    await fillC([8, 5]);
+    r0 = await fillC([1500]); want(`${name}: the meter answers a wrong total`, r0 === 'The tower hums, low and deep: "1,500? I hold more than that."', r0);
+    r0 = await fillC([1650]); await T.readAll();
+    want(`${name}: counted: Lumi waves, and the streets come next; no "You earn a card"`, /^You write it down: 1,650\. Across the plaza, Lumi waves from the hall door\. "1,650\? Then that's all we have\. Now, what do the streets need\?"$/.test(await T.said(1)) && await p.evaluate(() => V().count), await T.said(1));
+    if (full) { await p.reload(); await sleep(1500); await T.readAll(); await p.evaluate(() => { vGo('hall', .5); act('talk council'); }); m = await vbtns();
+      want('after a reload: Lumi asks for the streets, with "Where are the boards?"', /^Lumi: "Now, what does each street need\?/.test(await T.said(1)) && m.indexOf('Where are the boards?') >= 0 && m.indexOf('What is in the tower?') < 0, [await T.said(1), m]);
+      await vpress('Where are the boards?'); want('the boards answer names the three streets', /Home Street, Market Street and Factory Row/.test(await T.said(1))); await vpress('Goodbye.'); }
+    // the three boards
+    for (const [sc, k] of [['homes', 'R'], ['shops', 'C'], ['works', 'I']]) {
+      await p.evaluate(sc => { try { closeToy(); } catch (e) {} vGo(sc, .1); act('use board'); }, sc); await sleep(300); await T.readAll();
+      const tot = await p.evaluate(k => CITY[k].total, k), fillA = async v => { await p.evaluate(v => { $('ans').value = String(v); $('try').click(); }, v); await sleep(150); return msg(); };
+      if (k === 'R') { let r1 = await fillA(tot + 10); want(`${name}: a street, a first miss: the board answers`, r1 === `The board buzzes: "${(tot + 10).toLocaleString('en-US')}? This street needs less than that."`, r1);
+        if (OUT) await T.shot(`story_${name}_v_board`);
+        r1 = await fillA(tot - 10); want(`${name}: a second miss: Lumi, naming no operation`, r1 === 'Lumi: "Start with the hundreds on the board. Then the tens."', r1); }
+      await fillA(tot); await T.readAll(); }
+    want(`${name}: every street: the last line sends the child back to Lumi`, /That's every street! Lumi will want these numbers, back at the Council Hall\.$/.test(await T.said(1)) && await p.evaluate(() => vDone('survey')), await T.said(1));
+    want(`${name}: the new lines name no maths, and say no "Tap", "Your job" or "You earn a card"`, await p.evaluate(() => !/\b(add|adding|subtract|take away|total|sum|place value|regroup|maths?)\b|\bTap\b|Your job|You earn a card/i.test(Object.values(VLUMI).map(x => x.join(' ')).join(' ') + ' ' + lines.map(l => l.text || '').join(' ').replace(/Maths word[^.]*\./g, ''))));
+    want(`${name}: no page errors (V)`, !errs.length, errs.join(' | ')); await ctx.close(); }
+
   // ---------------- F: old saves from 124.21 (docs/index.html), at four J4 stages, opened in 125
   for (const stage of ['asked', 'three', 'chart', 'fixed', 'before', 'after']) {
     const ctx = await b.newContext({ viewport: { width: 1180, height: 745 } }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -313,7 +411,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       save(); return JSON.stringify({ rec: J.rec, j4: J.j4 }); }, stage);
     await p.goto(FILE); await sleep(1500); const T = tools(p); await T.readAll();
     const now = await p.evaluate(() => ({ ver: $('t_ver').textContent, mode: S.mode, hunt: tjJ4Asked(), told: tjJ4Told(), rec: TJ().rec, j4: TJ().j4, power: TS().power }));
-    want(`old save (${ver}, ${stage}): opens in 125 or later on Tally Station`, parseFloat((String(now.ver).match(/\d+(\.\d+)?/) || [0])[0]) >= 125 && now.mode === 'tally' && /124\.21/.test(ver), now);
+    want(`old save (${ver}, ${stage}): opens in 125 or later on Tally Station`, parseFloat((now.ver.match(/version ([\d.]+)/) || [])[1]) >= 125 && now.mode === 'tally' && /124\.21/.test(ver), now);
     if (st) want(`old save (${stage}): notes and chart kept`, JSON.stringify({ rec: now.rec, j4: now.j4 }) === st, JSON.stringify(now));
     const m = await T.call();
     const exp = { asked: ['Where should I look?', 'What does the sign mean?', 'What do I do with the numbers?', 'Goodbye.'], three: ['Where should I look?', 'What does the sign mean?', 'What do I do with the numbers?', 'Goodbye.'],

@@ -26,7 +26,7 @@ for m in re.finditer(r"\n  (t[sc]\d\d): \{ name: '((?:[^'\\]|\\.)*)'(.*?)(?=\n  
     rooms[m.group(1)] = (set(k.split('$')[0] for k in keys), set(props))
 want('the game has 24 Tamber screens', len(rooms) == 24, sorted(rooms))
 TMT = G[G.index('const TMT = {'):G.index('function tmHum(')]
-PROP_OF = {'piece1': 'pieces', 'piece2': 'pieces', 'piece3': 'pieces', 'gateProp': 'gate', 'binProp': 'bin', 'platformProp': 'platform', 'insertProp': 'insert'}
+PROP_OF = {'fesskScatter': 'fessk', 'ilvoLantern': 'ilvo', 'fesskSettled': 'fessk8', 'piece1': 'pieces', 'piece2': 'pieces', 'piece3': 'pieces', 'gateProp': 'gate', 'binProp': 'bin', 'platformProp': 'platform', 'insertProp': 'insert'}
 typed_only = []; lines = collections.Counter()
 for code, sc in J['screens'].items():
     rid = code.lower(); boxes, props = rooms.get(rid, (set(), set())); ids = {t['id'] for t in sc['things']}
