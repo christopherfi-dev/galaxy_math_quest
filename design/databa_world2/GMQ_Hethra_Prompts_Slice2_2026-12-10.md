@@ -16,7 +16,7 @@
 | File | What it is for |
 |---|---|
 | `CT1_new_chat.webp` | Chronosia's Landing Field: **the camera**, for outdoor screens (in slice 1's attach zip). |
-| Your own slice-1 pictures (`HE01` and the others named in each box) | **The look** of Hethra. |
+| Your own Hethra pictures (`HE01` and the others named in each box) | **The look** of Hethra. |
 
 ## 2. Why the style words say what they say
 
@@ -76,7 +76,7 @@ Draw exactly the attached picture again, from exactly the same camera, with ever
 ```
 *Check:* two pens either side of the gate; no animals (they are cut-outs).
 
-**HE03w The square on Weighing Day** (the same picture changed). Attach your HE03 only. Save as `HE03w.png`.
+**HE03w The square on Hands Day** (the same picture changed). Attach your HE03 only. Save as `HE03w.png`.
 ```
 Draw exactly the attached picture again, from exactly the same camera, with everything in exactly the same place, but four straight, plain pale wooden poles now stand in a row in front of the tall stone, each the same height, with no paint, bands or marks, and two flat plain planks lie on the ground before them. Change nothing else. Everything can still be seen: no part of the picture is black. No text, letters, numbers, marks or signs anywhere.
 ```
@@ -102,9 +102,9 @@ The look: a storybook painting with clean, even, dark outlines and soft painted 
 
 **HP3 The herd and the families** (magenta sheet). Attach HE01 (the look). Save as `HP3.png`.
 ```
-In the same storybook style as the attached picture, with clean, even, dark outlines and soft painted shading, on a plain, flat, bright magenta background, draw these animals and people of Hethra, spread out and not touching: gumbals, big slow round-bodied animals with FOUR short legs, thick curly orange fur, a flat friendly face and a soft nose: two walking from the side with round full bellies and tight fur, and two walking from the side looking thin with their fur hanging loose; then Ammick people, short and broad with long ears hanging down their backs, long gripping toes, warm brown-red skin, in tunics of curly orange wool: four standing in a crowd, and four kneeling with one hand pressed flat on the ground; then Grandmother Oolu, small and bent with white ear-tufts and a patched shawl, holding a small stone carving tool; a shearing comb with a cracked handle; an empty water skin; a tuft of orange fur. No shadows on the background. No text, letters, numbers, marks or signs anywhere.
+In the same storybook style as the attached picture, with clean, even, dark outlines and soft painted shading, on a plain, flat, bright magenta background, draw these animals and people of Hethra, spread out and not touching: gumbals, big slow round-bodied animals with FOUR short legs, thick curly orange fur, a flat friendly face and a soft nose: two walking from the side with round full bellies and tight fur, and two walking from the side looking thin with their fur hanging loose; then Ammick people, short and broad with long ears hanging down their backs, long gripping toes, warm brown-red skin, in tunics of curly orange wool: four standing in a crowd, and four kneeling with one hand pressed flat on the ground; then Grandmother Hussa, small and bent with white ear-tufts and a patched shawl, holding a small stone carving tool; a shearing comb with a cracked handle; an empty water skin; a tuft of orange fur. No shadows on the background. No text, letters, numbers, marks or signs anywhere.
 ```
-*Check:* every gumbal has four legs; full and thin are clearly different; Oolu matches slice 1's sheet. Pieces cut out: four gumbals, eight Ammick, Oolu with tool, comb, water skin, fur tuft.
+*Check:* every gumbal has four legs; full and thin are clearly different; Hussa matches slice 1's sheet. Pieces cut out: four gumbals, eight Ammick, Hussa with tool, comb, water skin, fur tuft.
 
 ## 4. What to check in every picture (the short list)
 

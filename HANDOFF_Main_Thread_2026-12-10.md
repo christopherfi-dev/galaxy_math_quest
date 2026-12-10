@@ -71,8 +71,24 @@
     - Every number check passes on 10,000 seeds.
     - Decided: Hethra's reward is a keepsake card; keep the 62/38 verdict split; the stick's unit is the world's own notch, in halves and quarters ([Proposal]).
     - The writer's next jobs: the three slice-2 prompt books, `design/PICTURES_TO_MAKE.md`, then Patternox's world.
+  - **The words-box survey merged** (55aa16c; `proposals/GMQ_Words_Box_Survey_2026-12-10.md`).
+    - 180 lines are taller than the 107 px box: Tally 167, Chronosia 6, Xylophora 3, KIS 2, Voltara 2.
+    - Check: `node checks/words_box_fit_check.js` (51 s; --strict fails on any).
+    - Routed: the help builder does **136** (an engine "more" cue, plus the KIS and Xylophora lines), then **137, Pomberra slice 1**; the story builder takes Tally and Voltara after 134.2; the Chronosia builder takes its 6 after 129.4.
+  - **Ossaline (Patternox) chosen** (4783a09). Five geysers in a fixed order, one gone silent. The writer is doing its design, both slices and the prompt books.
+  - **Version numbers given:** 136 the words-box cue; 137 Pomberra slice 1; Orrindell slice 1 will be 138 (Tamber builder, after 135.4); Hethra slice 1 will be 139 (Stardust builder, after 133).
   - **The container restarted** (10 December, evening). The run on 9722126 was lost at 53 of 128; it had two load timeouts (chronosia_painted, login_remember). A new full run is going on **5d2ed64** (`scratchpad/full3`).
   - Full run on 9722126: chronosia_painted_test crashed waiting 20 s for CPAINT.api after reopening the page (load). Re-run it alone after the run.
+  - **Ossaline slice 2 and both Ossaline prompt books merged** (80a81c8). Checks PASS. `design/PICTURES_TO_MAKE.md`: 8 books, 97 pictures, about 3 h 55 min.
+  - **The worlds writer's next jobs** (decided by the main thread):
+    1. A sameness check across the five new worlds, `design/SAMENESS_CHECK_2026-12-10.md`. Already seen: Orrindell (Tib took the panel) and Ossaline (Pirro owns up to the salt block) both have a child culprit who owns up.
+    2. Then it builds **Ossaline slice 1 as 140** itself (`checks/ossaline_test.js`).
+  - **11 December, merged:**
+    - 134.1 and 134.2 (b44b1b6): the word book; Voltara's "Maths word" boxes are gone. Voltara's story faults were decided (INFO, 11 December), to be built as 134.3 by the story builder.
+    - The sameness check (4a7f9d3): renames Gisla Pundy, Hussa, Corvel Wey, Grit Stone, Hands Day; Ossaline is nobody's fault.
+    - 133 (d660969): Tally on a phone. The label stays "Sketch version 135".
+  - **Briefed:** the Stardust builder builds Hethra slice 1 as 139. The writer builds Ossaline as 140 from d660969. The Chronosia builder finds the chronosia_painted reopen timeout after 129.4.
+  - **Full run on 5d2ed64** (`scratchpad/full3`): flyin_test (a skip took 0.7 s under load; re-run alone) and login_wait_test (fixed: a typeof guard, fac1349; it passes alone).
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.

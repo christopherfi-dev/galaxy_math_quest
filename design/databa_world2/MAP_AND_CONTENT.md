@@ -7,9 +7,9 @@
 ```
                      HE01 Landing shelf
                             │
-   HE04 Teffin's home ── HE02 Hollowside lane ── HE05 Oolu's home
+   HE04 Teffin's home ── HE02 Hollowside lane ── HE05 Hussa's home
                             │
-   HE06 Gumbal fold ──── HE03 Weighing Stone square
+   HE06 Gumbal fold ──── HE03 Grit Stone square
                             │
    HE08 Lowfold mouth ── HE07 The fork ── HE10 The ridge path
         │                                     │
@@ -24,9 +24,9 @@
 |---|---|---|---|
 | **HE01** | Landing shelf | bottom → HE02 | A shelf of red stone. Grit hisses across it. Below, tall red rock fins with round doors on one side of each. A thin streamer flies over the roofs. |
 | **HE02** | Hollowside lane | back → HE01; left → HE04; right → HE05; bottom → HE03 | A sandy lane between rock fins. Round stone doors, all on the sheltered side. Stones tied under a bench. A child's grit-hood on a peg. |
-| **HE03** | The Weighing Stone square | back → HE02; left → HE06; bottom → HE07 | A round open square. In the middle, **the Weighing Stone**, taller than an Ammick, with **year lines** carved up one face. **The streamer pole** beside it, with **four storm jars** at its foot, each painted with its side's sign (a rising sun, a setting sun, a snowflake-like frost sign, a flame). Under a low stone shelter, **the pebble board** (four rows of eight holes). |
+| **HE03** | The Grit Stone square | back → HE02; left → HE06; bottom → HE07 | A round open square. In the middle, **the Grit Stone**, taller than an Ammick, with **year lines** carved up one face. **The streamer pole** beside it, with **four storm jars** at its foot, each painted with its side's sign (a rising sun, a setting sun, a snowflake-like frost sign, a flame). Under a low stone shelter, **the pebble board** (four rows of eight holes). |
 | **HE04** | Teffin's home *(inside)* | right → HE02 | A floor that slopes down to the door. Orange blankets on the walls. **The pebble pouch** on a hook. **Marking chalk** in a jar by the cooking fire. **The grass stick** on a shelf. A wide cup on a low table. |
-| **HE05** | Grandmother Oolu's home *(inside)* | left → HE02 | Smaller, older. A loom with half a blanket. A bowl with a stone tied under it. A grit-hood, very old, folded. Oolu by the fire. |
+| **HE05** | Grandmother Hussa's home *(inside)* | left → HE02 | Smaller, older. A loom with half a blanket. A bowl with a stone tied under it. A grit-hood, very old, folded. Hussa by the fire. |
 | **HE06** | The gumbal fold *(added)* | right → HE03 | A walled yard against a rock fin, a gate, a trough. Gumbals snoring in the lee of the wall. Nub. A pile of shorn fur. |
 | **HE07** | The fork below the village *(added)* | back → HE03; left → HE08; right → HE10 | The path splits: down into a deep cleft (Lowfold), or up over a ridge (Thornmouth). A stack of fresh banded poles waiting to be planted. |
 | **HE08** | Lowfold mouth | right → HE07; back → HE09 | The valley's narrow mouth. The walls rise steep and high. The wind drops to a whisper. |

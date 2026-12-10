@@ -2359,6 +2359,12 @@ These are Marc's words, tidied. They are not on the form above.
   - the battle rules;
   - the ship upgrade's numbers.
 
+### 10 December, night — version 129.4 built: the old climber's candle and snail (the painted Chronosia builder)
+
+- **From the main thread's decision on Marc's word** (item 6 above: "B"). [Source]
+- **Done:** her first words stay, with no finished example. A wrong plan on her sheet now says what the plan did (where the child and the top would be at the child's minutes). After two misses, "Do one together": her gran's candle and snail, done together (I do the first hour, we do the second, you do when they meet). Its numbers are never the child's own (checked on 20,000 cadets). Build note: `design/chronosia/GMQ_Chronosians_Build_129_2026-12-09.md`, §129.4.
+- **For Marc [Proposal]:** keep her "Hint" nudges beside "Show me"; her new line "Talk to me again when you are ready to climb." (DRAFT).
+
 
 ## 10 December, night: pause again (Marc)
 
@@ -2385,3 +2391,58 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc's steps:** `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md`: two files, back them up, download, check fingerprints, put them in place, check on the Desk with the game open in another tab.
 - **Still open [Proposal]:** the very first cadet log-in in a browser that has never had one still logs the Desk out once (found by reading the code; not tested). Option: no cookie for a cadet's log-in at all; cost: every test and tool that logs a cadet in by cookie must change.
 
+
+### 11 December — Ossaline slice 2 merged; who builds Ossaline (the main thread)
+
+- **Merged:** Ossaline slice 2 and the prompt books for both Ossaline slices (69c4ddc, merge 80a81c8). Checks: `ossaline_numbers_check.py` PASS on 10,000 seeds; `promptbook_slice2_build.py` PASS.
+- **Pictures to make:** 8 books, 97 pictures, about 3 h 55 min (four sittings of about an hour, one per world). See `design/PICTURES_TO_MAKE.md`.
+- **Decided by the main thread** (on Marc's word of 10 December, night):
+  - The worlds writer builds Ossaline itself, as version 140. One thread then owns that world from first draft to game.
+  - First, the writer runs a **sameness check** across the five new worlds (Tamber, Orrindell, Pomberra, Hethra, Ossaline): pressure, place, tool, culprit, helpers, payoff, names, sense words. The later world changes, never the earlier one. Small changes to Orrindell or Pomberra slice 1 are listed at the top of their START_HERE, so their builders see them. Why: fresh writers drift to Tamber's ideas, and four worlds came from one writer in one day.
+
+### 11 December — 134.1 and 134.2 merged (the word book); Voltara's story faults decided (the main thread)
+
+- **Merged** (b44b1b6): 134.1 (the energy store's labels fit; the cadet stands beside the Council) and 134.2 (maths words B on Tally and Voltara, and the word book in More). Voltara's six "Maths word" boxes are gone. Every new Voltara line fits the 107 px words box; two Tally lines grew too tall and go into the story builder's Tally pass.
+- **Decided by the main thread** (on Marc's word of 10 December, night), from the story builder's Voltara line check (`design/voltara/VOLTARA_Facts_To_Keep.md`). Built in 134.3:
+  1. Buying supplies at the trade beacon mends the tower so it stops getting weaker. It does not light the city; the lights still wait for the cadet's plan. No numbers change.
+  2. The landing line follows the city as the cadet left it.
+  3. Nomad Hollow stays east, past Factory Row (the child walks the map); the door's words change.
+  4. "You choose" stays: the child decides, and the Council lives with the choice.
+  5. Two storms: the Nomads came in one long ago and drew a little power quietly; the new storm weakened the tower, so now there is not enough for everyone.
+  6. Voltara's message says "some of our energy is going missing" (not "people"), and the Council waits in the Council Hall.
+  7. Lumi speaks for the Council in every step.
+  8. The "You earn a card" lines go, as long as the card pop-up shows the card.
+  9. Lines that name a step of the maths before the first try become Lumi's questions; help after a miss may name the step.
+  10. "Your teacher is the Commander": kept if it is Marc's own words (then the Council calls the child "Cadet"); otherwise changed.
+
+### 11 December — the sameness check and 133 merged (the main thread)
+
+- **The sameness check merged** (`design/SAMENESS_CHECK_2026-12-10.md`). The five new worlds were compared; the later world changed each time:
+  - Ossaline: nobody is to blame for the blocked spout (Orrindell already has a child who owns up).
+  - Renames, so four elders no longer start with O: Odda Venn → Gisla Pundy (Pomberra), Oolu → Hussa (Hethra), Odrin Wey → Corvel Wey (Ossaline).
+  - Pomberra's keeper is no longer an old keeper who can't do the job (Orrindell's Ostra is).
+  - Orrindell's people click their tongues instead of humming (Tamber's Oshari hum).
+  - Hethra: Weighing Stone → Grit Stone, Weighing Day → Hands Day (Pomberra weighs).
+  - Every number check still passes. `design/HOW_WE_MAKE_WORLDS.md` now has a sameness check before slices.
+- **133 merged** (Tally on a phone): the phone's number pad is a strip along the bottom, and the page moves up so no button is hidden; dragged, it floats. J3's two charts stack full width on a phone.
+- **Decided by the main thread:** other small charts on a phone scroll sideways, as J10, J11 and J13 already do. A phone drawing of each chart waits until Marc wants phones. Why: the class plays on iPads, where every chart label is 12 px or more.
+- **Builders:** the Stardust builder builds Hethra slice 1 as 139; the worlds writer builds Ossaline slice 1 as 140; the Chronosia builder finds why chronosia_painted_test sometimes times out after reopening the game.
+
+### 11 December — Tamber 135.4 and Orrindell slice 1 merged as 138 (the main thread)
+
+- **135.4:** each Tamber puzzle writes one row in the teacher's record when it is done (the try, how often help was shown, and what the child found). Misses and help are kept inside Tamber's own record, not as rows, because each different row counts as a finished job for battles.
+- **Orrindell slice 1, merged as version 138** (the builder called it 136; 136 and 137 were already given). Preview only for now: Teacher > Go to Orrindell. Six screens on game-drawn placeholders ("Placeholder: painting to come"); Marc's paintings drop in by name. G1, the Moonwell gap, with help after a miss built from the child's own numbers, and Ostra's practice frame done together.
+- **Fixed at the merge:** four humming lines in Orrindell became tongue clicks and taps (the sameness check).
+- **Decided by the main thread:** Orrindell slice 2 is version 141 (the Tamber builder), and it adds the landing from Galaxy Geometrica, so Orrindell can be reached in play. This touches only the preview; the class link moves only on Marc's word.
+- **[Proposal] by the builder, kept for now:** a fourth panel, "the Dribbet" (one row taller than the gap), so that counting the sides matters. The writer may rename or drop it.
+
+### 11 December — 129.4 merged (the climber's candle and snail); Chronosia's story faults decided (the main thread)
+
+- **129.4 merged** (c7931c1): the old climber on the Backward Mountain. A wrong plan is told what it did ("After 30 minutes, you are 48 m up. The top is 66 m. You have not met yet."), never the answer. After two misses, or "Show me", her gran's candle and snail is done together (I do the first hour, we do the second, the child finishes), then back to her sheet with the child's own trail kept.
+- **chronosia_painted_test's reopen timeout:** the Chronosia builder found it is the test, not the game (a reopen builds the painted screens in about 0.2 s; headless Chromium sometimes gives a reopened page no animation frames). The test now waits, logs and brings the page to the front.
+- **Chronosia's facts page and line check merged** (`design/chronosia/CHRONOSIA_Facts_To_Keep.md`, `CHRONOSIA_Lines_Check_2026-12-10.md`).
+- **Decided by the main thread** (built as 129.5):
+  1. The Quake Hill sundial's shadow is there but stuck, like Tick Lane's; the stuck shadow points across the river, so the boat chain still opens before the quake; it swings only after the day turns. (One rule for every shadow in the valley, without changing the order of play.)
+  2. Tower Square's lamps are not there by day ("You do not see that here."); they answer only in the evening.
+  3. The old Council picture's eyes match the painted Council.
+  4. The two [Conflict]s stay for Marc: Engine Core vs Weapons System; Tim as head of Astro-Tech vs still a trainee.

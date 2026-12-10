@@ -22,7 +22,7 @@ All facts are **[Proposal]** from Draft B2 (`drafts/B2_place_first_redraft.md`) 
 ## The people
 | Name | Who | Voice |
 |---|---|---|
-| Odda Venn | Grove-keeper. Flour-white hair. Old eyes. | Loud, quick, warm. |
+| Gisla Pundy | Grove-keeper. Wild red hair, middle-aged, always busy. | Loud, quick, warm. |
 | Tamsin Brack | Head packer. Bad leg, high stool. | Slow and exact: "Four rows of five. Full, or it cracks." |
 | Fenn | Sproddle-minder. Young, muddy to the knees. | Chatty, full of sproddle facts. |
 The pickers are sick, sneezing, resting on a bench (why the child must pick). All names were searched in the repository and `drive/` on 10 December: new.

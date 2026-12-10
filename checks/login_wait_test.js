@@ -18,7 +18,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
       let joins = 0; await p.route('**/gmq-world-api.php', async route => { const body = route.request().postData() || ''; if (/"action":"join"/.test(body)) { joins++; await sleep(1500); } route.continue(); });
       await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; });
-      await p.goto(URL + '/play.html'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 10000 });
+      await p.goto(URL + '/play.html'); await p.waitForFunction(() => typeof widget !== 'undefined' && widget && widget.kind === 'login', null, { timeout: 10000 });      /* [11 December, the main thread] typeof guard: checked mid-load, widget is not yet defined (full run on 5d2ed64) */
       const cadet = 'Pixel' + name.length;
       await p.fill('#lc', CODE); await p.fill('#ln', cadet); await p.fill('#lp', '1357'); await p.click('#try'); await sleep(1500);      /* the cadet is made with 1357 */
       await p.waitForFunction(() => typeof NET !== 'undefined' && NET.on, null, { timeout: 15000 });      /* [126.2, the main thread] the game reloads after a join: checked mid-reload, NET is not yet defined (as the right-number check below) */ await p.click('#netout'); await p.waitForFunction(() => widget && widget.kind === 'login', null, { timeout: 15000 }); joins = 0;

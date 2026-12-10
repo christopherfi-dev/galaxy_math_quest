@@ -5,6 +5,13 @@
 **Asked by** the main thread on Marc's word (`INFO_FROM_MARC.md`, 10 December, night, decision 2).
 Everything is **[Proposal]** unless marked [Source] or [Draft B].
 
+
+## Changed after the sameness check (10 December)
+
+- **No change to slice 1's lines, screens, puzzles or pictures.**
+- The facts page and the world file no longer have the Pellifers humming (humming is Tamber's): they **click their tongues softly** while they work, and Ostra **taps her hand mirror** when she thinks. If the builder added a hum sound or line, change it to a soft click.
+- Full reasons: `design/SAMENESS_CHECK_2026-12-10.md`.
+
 ## Read in this order
 
 | File | What it is |
