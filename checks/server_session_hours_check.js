@@ -1,6 +1,7 @@
 // [9 December, Marc: "do both"] How long a cadet stays logged in: the server's 'session_hours' (config.php; 10 if not set, 720 at most).
 // The real PHP server on this machine, a made-up cadet (Nova). Her log-in is made 11 hours old, then the server's clean-up is run
 // (it runs on about 1 call in 100, so 1500 calls): with 10 hours she must log in again; with 720 she is still in.
+// [0.4.5] Also: the game's call carries its token and the Desk's cookie (one browser); it sends no cookie back, and the Desk stays logged in.
 // Also: the exact commands on Marc's steps page, run on a copy of config.sample.php, give 'session_hours' => 720.
 // Run: node checks/server_session_hours_check.js
 const { spawn, execFileSync, execSync } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
@@ -20,6 +21,16 @@ async function run(hours) {
     let tk = ''; const j = await N({ action: 'join', class: CODE, name: 'Nova', pin: '1357' }); tk = j.session || '';
     ok(j.ok && tk, `${hours || 'not set'}: Nova logs in and gets her token`, j);
     ok((await N({ action: 'load' })).ok, `${hours || 'not set'}: straight after, she is in`);
+    /* [0.4.5] the Desk and the game in one browser: the game's call carries its token AND the Desk's cookie (same site, same folder).
+       It must work by the token, send no cookie back, and leave the Desk logged in (Marc, 7 December: the Desk flipped back to its log-in). */
+    if (!hours) { const G = async body => { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-GMQ-Session': tk, Cookie: tc }, body: JSON.stringify(body) }); const sc = r.headers.get('set-cookie'); if (sc) tc = sc.split(';')[0]; return { j: await r.json(), sc }; };      /* as a browser does: a cookie the game's call gets back replaces the Desk's */
+      const before = tc; let g; for (let i = 0; i < 5; i++) g = await G({ action: 'load' });
+      ok(g.j.ok && g.j.state !== undefined || g.j.ok, '0.4.5: the game\'s call, with the Desk\'s cookie beside its token, still works by the token', g.j);
+      ok(!g.sc, '0.4.5: a call with the token sends no log-in cookie back', g.sc);
+      const d = await T({ action: 't_classes' }); ok(d.ok && tc === before, '0.4.5: after the game\'s calls, the Desk is still logged in, with its own cookie', { d, same: tc === before });
+      const n = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-GMQ-Session': tc.split('=')[1] || 'x' }, body: '{"action":"load"}' }); ok(n.status === 401, '0.4.5: the Desk\'s log-in is not a cadet\'s: used as a token it gives no cadet', n.status);
+      const fresh = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-GMQ-Session': tk }, body: JSON.stringify({ action: 'join', class: CODE, name: 'Nova', pin: '1357' }) }); const fj = await fresh.json();
+      ok(fj.ok && fj.session && !fresh.headers.get('set-cookie'), '0.4.5: logging in again with a token sends no cookie, and answers a token', { ok: fj.ok, s: !!fj.session, sc: fresh.headers.get('set-cookie') }); if (fj.session) tk = fj.session; }
     const f = path.join(DATA, 'sessions', 'sess_' + tk); ok(fs.existsSync(f), `${hours || 'not set'}: her log-in is kept in the data folder`, f);
     const old = new Date(Date.now() - 11 * 3600 * 1000); fs.utimesSync(f, old, old);      /* her log-in, last used 11 hours ago */
     for (let i = 0; i < 1500; i++) await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"action":"ping"}' });
