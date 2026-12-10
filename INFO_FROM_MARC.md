@@ -2312,3 +2312,49 @@ These are Marc's words, tidied. They are not on the form above.
 - **The main thread asked** (10 December): the station's rover route was hard to read. Redrawn in 132.
 - **For Marc [Proposal]** (build note §7, §8): Brindaro's strip keeps only the Measuronian's request (the peg moved to the Long Hall); the Chief's tool screens stay before the offcuts; and the old climber's candle and snail: A keep, B help after a miss (the pick), C her first nudge. Not built: waiting on Marc.
 
+
+
+## 10 December, late: "Find a stopping place" (Marc)
+
+- **Marc:** "Great. After current tasks done. Find a stopping place for all running threads. My token usage is at 98.5% for the week."
+- **Done (the main thread):**
+  - Every builder was told to stop at a clean place: finish only if close, else commit what works; push; write "where I stopped" in its own note; no reply needed.
+  - The full run on 130 was stopped near its end. No game fault was found (see `checks/RUN_ALL.md`).
+  - The main handoff §3.0 says where everything stands.
+- **Asked, waiting on Marc** (each with a pick):
+  - Tamber's map panes: 8 by 4 square cells (pick).
+  - The cave's upgrade locker: a Tamber card now (pick).
+  - 132's six [Proposal]s: all as built (pick).
+  - The old climber's candle and snail: B, help after a miss (pick).
+  - The name "Lumi" (DRAFT).
+
+
+## 10 December, night: "All limits reset... Making decisions that need to be made" (Marc)
+
+- **Marc:** "Ok. All limits reset. Work continue working. Making decisions that need to be made. Let me know which ones they are, which would think most significant. Inhave to go to bed. I'm sick. But I reset the limits which means we have like 40 hours to burn through weeks week's use. So. Let's go"
+- **Decided by the main thread on Marc's word.** Each one can be undone: tell the main thread. Most significant first:
+  1. **Maths words (audit 7d.1): B.**
+     - A character says the word at the moment it is used ("Nok calls that the difference"). A word book the child can open collects every word met.
+     - The "Maths word" boxes at the top of task screens go, so the maths is never named before the story.
+     - This keeps Marc's 16 November goal (be explicit about vocabulary) and his 1 December rule (the maths inside the story).
+     - First on Tally Station and Voltara (the story sample builder); then everywhere.
+  2. **Geometrica gets a world, made the Tamber way.**
+     - Culture first: two starting prompts, one chosen, one writer owning the world, then slices; the maths comes from the scenes.
+     - Its main quest is a mystery, inspired by his Gallery Mysteries cases (Case 1, Case 3), not copied from them.
+     - Grade 3 geometry: quadrilaterals by their sides and corners; shapes cut into equal parts; area and perimeter as they belong.
+     - Writer: the Tamber prompt-book thread.
+     - Numerix's multiplying-and-dividing planet comes next, the same way (writer: the Tamber builder, after Tamber's last fixes).
+  3. **Who writes the lines (7d.2).**
+     - Each world's builder writes its lines, marked DRAFT.
+     - One story editor (the story sample thread) reads every world's new lines against the voice guide and the world's facts page before they are merged.
+  4. **Tamber's map panes:** 8 by 4 squares (built in 135.1; the package's 6 by 4 is a one-line change back).
+  5. **Tamber's upgrade locker:** it holds a Tamber card, a collectible with no battle numbers. A ship effect waits for Marc, because the battle rules are his.
+  6. **The old climber's candle and snail (Chronosia): B.** It moves to help after a miss, done together.
+  7. **The builders' [Proposal]s: all as built.** These are 131's seven, 132's six and 135's three: Ilvo gives a memory only; Fessk's grains are tested place by place; the alcove is at TS08.
+  8. **The name "Lumi"** for Voltara's councillor: kept.
+  9. **Tally Station and Voltara:** the rest of their jobs are told as a story, like 125 and 134, one or two at a time, marked DRAFT. Marc judges them when he plays.
+- **Kept for Marc, not decided:**
+  - moving the class link (his class plays it);
+  - anything on his server (he runs those steps);
+  - the battle rules;
+  - the ship upgrade's numbers.
