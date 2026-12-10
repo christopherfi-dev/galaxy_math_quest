@@ -158,7 +158,7 @@ When he answers, record it at the end of `INFO_FROM_MARC.md` and pass it to the 
 
 | Thread | Session id | State | Branch |
 |---|---|---|---|
-| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 127 merged (in 128.1); **building 130** (the shutter asks the beats first, 10 December); part 2 later | `claude/tamber-build-2026-12-09` |
+| **Tamber builder** | `session_0175gYCVJXuob8EFJeUrhKFV` | 130 ready (a8894cd) and merged into the work branch; **building 130.1** (draw the family signs, the four-fingered print and the running water; the lift's stones on a phone); part 2 waits on Marc | `claude/tamber-build-2026-12-09` |
 | **Help-after-a-miss builder** | `session_0175gYCUbUcP4DzpcZhkkj9g` | Building 131 (the KIS Station's seven and the planet judging), then 132 (Voltara, Chronosia, Xylophora, Brindaro). Brief: `HANDOFF_Help_After_Miss_Build_2026-12-10.md` | `claude/help-after-miss-2026-12-10` |
 | **Stardust builder** | `session_0175gYCWnyxqqYBiFJF6o86W` | 128 and 128.1 merged (53bba99); **building 133** (Tally on a phone: J3's charts, the number pad covering "Step back"; 10 December) | `claude/stardust-build-2026-11-30` |
 | **Painted Chronosia builder** | `session_0175gYCWDcmU4w7kPv1dMHtc` | 129 on the preview; **129.1 built** (ee68a57, the re-cut), its tests running; sends "129.1 ready" | `claude/chronosia-painted-2026-12-08` |
