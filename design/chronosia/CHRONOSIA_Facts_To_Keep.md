@@ -123,7 +123,7 @@
 
 ## Decided on the lines check (10 December, the main thread, on Marc's delegation; built in 129.6)
 
-1. **The Quake Hill sundial: A.** Its shadow is there and stuck at 5:04, like Tick Lane's; it moves only after the day turns. The stuck shadow points across the river, so the find still opens the boat before the seventh quake. Its lock: a child's chalk mark on the dial (3:05 to 4:55), and the stuck shadow at 5:04: how many minutes did the shadow walk? Checked: the seventh quake needs only the eight clocks; nothing behind the sundial waits for the quake. No loop.
+1. **The Quake Hill sundial: A.** Its shadow is there and stuck at 5:04, like Tick Lane's; it moves only after the day turns. The stuck shadow points across the river, so the find still opens the boat before the seventh quake. Its lock: a child's chalk mark on the dial (2:30 to 4:58), and the stuck shadow at 5:04: how many minutes did the shadow walk? Checked: the seventh quake needs only the eight clocks; nothing behind the sundial waits for the quake. No loop.
 2. **Tower Square's lamps** are there only in the evening: by day, "You do not see that here." The list's "only: evening" and "only: day" now work for every thing (the runners by day, the children and the baker in the evening).
 3. **Two eyes** for Tim and Alex in the old canvas Council picture, as the painted Council draws them.
 4. **The lamp room's flame:** one line changed, its lamp's "in": "A small flame burns inside the glass. Up here, the air is dry." Zara's "measure a hole in time", the Meter Wood's "like a sunset that never ends" and the toddler's grey-green skin stay: none breaks a fact (her own work, not the child's maths; a likeness, not an evening; grey-green is a stone colour, and the picture's).
