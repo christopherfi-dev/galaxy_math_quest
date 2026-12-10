@@ -62,20 +62,24 @@ Every new line is marked in the game with `DRAFT` (story sample builder, 134). T
 - **Then her choices:** "Why is the city dark?", "What is in the tower?" (later "Where are the boards?"), "Why do you need the numbers?", "Goodbye.". Talking again gives one line for the stage, then the choices.
 - **The count:**
   - **First miss** in each step says what the answer did:
-    - "You fill 14 rods. Sparks are still loose on the floor of the store."
+    - "You fill 14 rods. Some sparks are still left over."
     - "9 big crystals would need 90 rods. There are only 85."
-    - "The tower's little meter flickers: "1,500? I hold more than that.""
+    - "The tower hums, low and deep: "1,500? I hold more than that.""
   - **Second miss:** Lumi helps ("Let's look together. ...").
   - **Removed:** the last help said "Add them"; it now asks "How much is that, all together?".
   - **Done:** "You write it down: 1,650. Across the plaza, Lumi waves from the hall door. ..." No line says "You earn a card".
 - **The streets:**
-  - **First miss:** "The board's last line blinks: "760? This street needs less than that.""
+  - **First miss:** "The board buzzes: "760? This street needs less than that.""
   - **Second miss:** "Lumi: "Start with the hundreds on the board. Then the tens.""
   - **Third miss:** the old detailed help, in Lumi's voice.
   - **The last street:** "That's every street! Lumi will want these numbers, back at the Council Hall."
 - **Kept:** the "Maths word" boxes (Marc's decision, still open in the storytelling report, 7d.1); the "See it first" show-how of sparks and rods (a new tool's show-how, without the answer); every number.
 - **Not rewritten:** the later steps (the plan table and after). There the Council still speaks as "The Council says: ...".
   - [Proposal] Give those lines Lumi's voice too, in a later pass.
+
+## 2b. Checked against the pictures
+
+The store and the street boards show boxes of numbers, not a floor, a meter or lines of writing. So a miss there is a sound (the tower hums, the board buzzes), never a thing the child cannot see. The store's picture cuts "big crystals" to "g crystals" at iPad sideways; that is the store's own picture, not this change.
 
 ## 3. Talking on Voltara: one choice made
 

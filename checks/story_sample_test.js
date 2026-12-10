@@ -310,6 +310,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     await p.evaluate(() => tSpot('board')); await sleep(300); await T.readAll();
     const desk = () => p.evaluate(() => ($('toy').innerText || '').replace(/\s+/g, ' ')), msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
     const v = await p.evaluate(() => tjNums2()), order = v.power.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    want(`${name}: no builder's note shows on screen`, !/DRAFT|\/\*/.test(await desk()), await desk());
     want(`${name}: the board: the need, two dials, the red line, no total`, new RegExp(`The Stardust needs ${v.need} units to spare\\. Only two dials on the board still turn\\. Which two rooms can give the most\\? Keep every room above the red line, or its air stops\\.`).test(await desk()) && !/in all|total|add/i.test(await desk()), await desk());
     want(`${name}: the chart's key says "the red line"`, await p.evaluate(() => /the red line: 30, the least a room can have/.test($('tjob').innerHTML)));
     if (OUT) await T.shot(`story_${name}_j5_board`);
@@ -352,10 +353,10 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     const { ctx, p, errs } = await open(w, h); const T = tools(p); await p.click('#cadpick [data-cad="3"]'); await sleep(250);
     await p.evaluate(() => { skipIntro(); S.storyTold = true; goVoltara(); }); await sleep(1500); await T.readAll();
     await p.evaluate(() => { V().crossed = true; save(); vGo('hall', .5); }); await sleep(500); await T.readAll();
-    const vbtns = async () => { await T.readAll(); await sleep(400); return p.evaluate(() => [...document.querySelectorAll('#toy [data-vt]')].map(e => e.textContent)); };
+    const vbtns = async () => { await T.readAll(); await p.waitForFunction(() => { try { while (READ.open) readOk(true); } catch (e) {} return !!widget && widget.kind === 'vtalk'; }, null, { timeout: 6000 }).catch(() => {}); await sleep(200); return p.evaluate(() => [...document.querySelectorAll('#toy [data-vt]')].map(e => e.textContent)); };
     const vpress = async lab => { await T.readAll(); await sleep(400); await p.evaluate(lab => { const e = [...document.querySelectorAll('#toy [data-vt]')].find(e => e.textContent === lab); if (e) e.click(); }, lab); await sleep(200); };
     want(`${name}: before meeting, the councillors as the picture shows them`, /^Three councillors behind a long desk: one green, one pink, one blue\. They look tired, and kind\. The pink one keeps glancing at the door\.$/.test(await p.evaluate(() => VDO.council.look())));
-    await p.evaluate(() => act('talk council')); await sleep(300);
+    await p.evaluate(() => act('talk council')); await p.waitForFunction(() => V().met && /crystal key/.test((lines[lines.length - 1] || {}).text || ''), null, { timeout: 6000 }).catch(() => {}); await sleep(200);      /* the cadet walks to the desk first */
     const meet = await p.evaluate(() => lines.map(l => l.text || '').filter(Boolean).slice(-3));
     want(`${name}: Lumi: who she is, the dark city, the two numbers she needs, the key`, /^The pink councillor jumps up\. "You came! I'm Lumi\. Our whole city has gone dark, and we can't agree what to light first\."$/.test(meet[0]) && /^"Before we choose, I need two numbers\. How much energy is left in our tower\? And how much does each street need\?"$/.test(meet[1]) && /crystal key\. "This opens the tower\. It's in the plaza, just outside\."$/.test(meet[2]) && await p.evaluate(() => has('ckey') && V().met), meet);
     let m = await vbtns(); want(`${name}: then her choices`, JSON.stringify(m) === JSON.stringify(['Why is the city dark?', 'What is in the tower?', 'Why do you need the numbers?', 'Goodbye.']), m);
@@ -370,13 +371,13 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     const clickTry = () => p.evaluate(() => $('try').click()), msg = () => p.evaluate(() => ($('msg') || {}).textContent || '');
     const fillC = async vals => { await p.evaluate(vals => { const ins = [...document.querySelectorAll('#toy .code input')]; vals.forEach((v, i) => ins[i].value = String(v)); $('try').click(); }, vals); await sleep(150); return msg(); };
     await clickTry(); await sleep(150); await clickTry(); await sleep(150);
-    let r0 = await fillC([14]); want(`${name}: the count, a first miss: what the answer did, in the store`, r0 === 'You fill 14 rods. Sparks are still loose on the floor of the store.', r0);
+    let r0 = await fillC([14]); want(`${name}: the count, a first miss: what the answer did, in the store`, r0 === 'You fill 14 rods. Some sparks are still left over.', r0);
     if (OUT) await T.shot(`story_${name}_v_count_miss`);
     r0 = await fillC([16]); want(`${name}: a second miss: Lumi helps`, /^Lumi: "Let's look together\. Count in tens up to 150/.test(r0), r0);
     await fillC([15]);
     r0 = await fillC([9, 5]); want(`${name}: too many crystals`, r0 === '9 big crystals would need 90 rods. There are only 85.', r0);
     await fillC([8, 5]);
-    r0 = await fillC([1500]); want(`${name}: the meter answers a wrong total`, r0 === 'The tower\'s little meter flickers: "1,500? I hold more than that."', r0);
+    r0 = await fillC([1500]); want(`${name}: the meter answers a wrong total`, r0 === 'The tower hums, low and deep: "1,500? I hold more than that."', r0);
     r0 = await fillC([1650]); await T.readAll();
     want(`${name}: counted: Lumi waves, and the streets come next; no "You earn a card"`, /^You write it down: 1,650\. Across the plaza, Lumi waves from the hall door\. "1,650\? Then that's all we have\. Now, what do the streets need\?"$/.test(await T.said(1)) && await p.evaluate(() => V().count), await T.said(1));
     if (full) { await p.reload(); await sleep(1500); await T.readAll(); await p.evaluate(() => { vGo('hall', .5); act('talk council'); }); m = await vbtns();
@@ -386,7 +387,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     for (const [sc, k] of [['homes', 'R'], ['shops', 'C'], ['works', 'I']]) {
       await p.evaluate(sc => { try { closeToy(); } catch (e) {} vGo(sc, .1); act('use board'); }, sc); await sleep(300); await T.readAll();
       const tot = await p.evaluate(k => CITY[k].total, k), fillA = async v => { await p.evaluate(v => { $('ans').value = String(v); $('try').click(); }, v); await sleep(150); return msg(); };
-      if (k === 'R') { let r1 = await fillA(tot + 10); want(`${name}: a street, a first miss: the board answers`, r1 === `The board's last line blinks: "${(tot + 10).toLocaleString('en-US')}? This street needs less than that."`, r1);
+      if (k === 'R') { let r1 = await fillA(tot + 10); want(`${name}: a street, a first miss: the board answers`, r1 === `The board buzzes: "${(tot + 10).toLocaleString('en-US')}? This street needs less than that."`, r1);
         if (OUT) await T.shot(`story_${name}_v_board`);
         r1 = await fillA(tot - 10); want(`${name}: a second miss: Lumi, naming no operation`, r1 === 'Lumi: "Start with the hundreds on the board. Then the tens."', r1); }
       await fillA(tot); await T.readAll(); }
