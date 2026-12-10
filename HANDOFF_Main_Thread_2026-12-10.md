@@ -64,6 +64,14 @@
     - N1's "a full row" can be read two ways; sent back to the writer.
     - The writer's next jobs: Pomberra's prompt book, then a Databa data world from a new kind of seed, with the avoid list in both prompts.
     - Finding: fresh writers drift to the same ideas (a long night, glowing warmth, humming, knotted cords, the same names); one draft was sent back.
+  - **The writer's designs, all merged:**
+    - Orrindell slices 1 and 2, with the slice-1 prompt book;
+    - Pomberra slices 1 and 2, with the slice-1 prompt book;
+    - Hethra (Databa's second world): slices 1 and 2, with the slice-1 prompt book.
+    - Every number check passes on 10,000 seeds.
+    - Decided: Hethra's reward is a keepsake card; keep the 62/38 verdict split; the stick's unit is the world's own notch, in halves and quarters ([Proposal]).
+    - The writer's next jobs: the three slice-2 prompt books, `design/PICTURES_TO_MAKE.md`, then Patternox's world.
+  - **The container restarted** (10 December, evening). The run on 9722126 was lost at 53 of 128; it had two load timeouts (chronosia_painted, login_remember). A new full run is going on **5d2ed64** (`scratchpad/full3`).
   - Full run on 9722126: chronosia_painted_test crashed waiting 20 s for CPAINT.api after reopening the page (load). Re-run it alone after the run.
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
