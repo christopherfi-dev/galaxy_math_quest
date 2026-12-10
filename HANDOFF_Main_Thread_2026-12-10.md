@@ -52,6 +52,13 @@
   - the cases recomputed (`checks/geometrica_cases_check.py`).
   - Finding for Marc: the culture-first draft, with no sight of Tamber, came back with Tamber's own shapes (door cords, an elder keeper). So run both prompts every time, and check new drafts against the worlds already made.
   - Next on "go": its design files and slice 1.
+  - **Then slice 1 was finished, before my "wait" reached it** (3e4302c, `design/geometrica/START_HERE.md`, with a zip):
+    - The mystery: a Moonwell panel is gone. Young Tib took it to save his granny's step; no villain.
+    - Puzzles G1 to G4, all Grade 3 (area by cells, shapes by sides and corners, perimeter as the binding cord, equal parts).
+    - 12 screens. Slice 1: OR01–04, OR07, OR09 and G1, needing about 12 pictures.
+    - `checks/geometrica_numbers_check.py` passes on 10,000 seeds.
+    - Open: the end reward; the next Geometrica worlds; go-ahead for a slice-1 prompt book (pictures).
+    - On "go": review it (read START_HERE and SLICE_1 against CLAUDE.md), then decide who builds it (the Tamber builder after 135.3, or a new builder).
 - **On "go":**
   1. Fetch each builder's branch and read its stop note; resend the jobs in §3.00, which still stand.
   2. Run `checks/conductor_full_run.sh` on the head, then publish the preview.
