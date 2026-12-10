@@ -70,7 +70,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       // A: the ask
       await p.evaluate(() => { const J = TJ(); J.j2 = J.j2 || { tries: 0 }; tjJ2Win(); }); await sleep(300);
       const ask = await p.evaluate(() => lines.map(l => l.text || '').join(' ‖ '));
-      want(`${name}: J2's win keeps the month lines, then A1 and A2`, /That's when our pilot first said 'delayed'\. We'll ask every ship on that route what happened there\."/.test(ask) && ask.indexOf(A.A1) >= 0 && ask.indexOf(A.A2) >= 0, ask);
+      want(`${name}: J2's win keeps the month lines, then A1 and A2`, /That's when our pilot first said 'delayed'\. We'll ask every ship on that route what happened there\.( Your tally marks made it easy to see\.)?"/.test(ask) && ask.indexOf(A.A1) >= 0 && ask.indexOf(A.A2) >= 0, ask);
       want(`${name}: "tally" said, and in the word book (v134.2)`, /Your tally marks made it easy to see\./.test(ask) && await p.evaluate(() => !!(S.words && S.words.tally)), ask);
       want(`${name}: the old speech is gone (no rooms list, no chart, no stuck heater)`, !/five thermometers|Make a chart|stuck heater/.test(ask), ask);
       await T.readAll(); await T.shot(`story_${name}_ask`);

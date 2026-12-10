@@ -174,7 +174,7 @@ See the message to the main thread, and `checks/RUN_ALL.md`.
 |---|---|---|---|
 | Voltara | round | the Gumblefish, when the river is crossed | "Four hops, four nearest hundreds! You rounded every one." |
 | Voltara | place value | Lumi, when the tower is counted | "1,650? Ten sparks to a rod, ten rods to a crystal: you counted it by place value! ..." |
-| Voltara | total | the street board, when a street is added up | "Home Street needs 750. The board lights up its TOTAL line." |
+| Voltara | total | the street board, when a street is added up | "Home Street needs 750. The board chimes: "TOTAL: 750."" |
 | Voltara | estimate | Lumi, when the shortage is found | "Your 600 was a good estimate: quick, and close enough to plan with. ..." |
 | Voltara | array | the Nomad elder, when the houses are counted | "Rows and rows, the same in each: our builders call that an array. ..." |
 | Tally | tally marks | Mission Control, at J2's win | "... Your tally marks made it easy to see." |
