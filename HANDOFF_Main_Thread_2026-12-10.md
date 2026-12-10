@@ -57,7 +57,7 @@ Every thread has stopped and pushed. Nothing is merged from these yet. On Marc's
 | Stardust builder | `claude/stardust-build-2026-11-30`, 64067d0 | 139 Hethra WIP: slice 1 built, hethra_test passes. Open: chronosia_painted fails 3 of 3 on 139 (it may be the reopen fault). The tracker fix is 6fe0928. |
 | Worlds writer | 597522f6 | Orrindell's facts page rewritten (10 line breaks for the builder). Ossaline's line fixes are in, but its test has 4 open FAILs (3 stale checks, 1 phone line). Ossaline's facts page not yet rewritten. |
 
-**Waiting on Marc:** moving the class link to version 140 (the pick; 140's failed tests are being re-run alone in `scratchpad/rerun140`). The overview he asked for: `proposals/GMQ_New_Worlds_Overview_2026-12-11.md`.
+**The class link is now 135** (11 December, Marc: "Yes"; live checked). The next class move: a newer build after a full run (140's re-runs were stopped to save Marc's usage). The overview he asked for: `proposals/GMQ_New_Worlds_Overview_2026-12-11.md`.
 
 ### 3.0000 GO again, 10–11 December (Marc: "Go. Begin all.")
 - **Merged:** 135.3 (9722126) and Geometrica's design (62f1202). A full run on 9722126 is going (`scratchpad/full2`, task b3nwxguyk). Then the preview.
