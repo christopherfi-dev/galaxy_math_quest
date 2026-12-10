@@ -79,6 +79,10 @@
   - **Version numbers given:** 136 the words-box cue; 137 Pomberra slice 1; Orrindell slice 1 will be 138 (Tamber builder, after 135.4); Hethra slice 1 will be 139 (Stardust builder, after 133).
   - **The container restarted** (10 December, evening). The run on 9722126 was lost at 53 of 128; it had two load timeouts (chronosia_painted, login_remember). A new full run is going on **5d2ed64** (`scratchpad/full3`).
   - Full run on 9722126: chronosia_painted_test crashed waiting 20 s for CPAINT.api after reopening the page (load). Re-run it alone after the run.
+  - **Ossaline slice 2 and both Ossaline prompt books merged** (80a81c8). Checks PASS. `design/PICTURES_TO_MAKE.md`: 8 books, 97 pictures, about 3 h 55 min.
+  - **The worlds writer's next jobs** (decided by the main thread):
+    1. A sameness check across the five new worlds, `design/SAMENESS_CHECK_2026-12-10.md`. Already seen: Orrindell (Tib took the panel) and Ossaline (Pirro owns up to the salt block) both have a child culprit who owns up.
+    2. Then it builds **Ossaline slice 1 as 140** itself (`checks/ossaline_test.js`).
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
 - Every thread was told to commit where it is, write "where I stopped", push and stop, with no reply. The full run on 866e2cf was stopped at its start.

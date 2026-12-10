@@ -2385,3 +2385,11 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc's steps:** `engines/gmq-world/steps_draft/Server_Update_Steps_0.4.5.md`: two files, back them up, download, check fingerprints, put them in place, check on the Desk with the game open in another tab.
 - **Still open [Proposal]:** the very first cadet log-in in a browser that has never had one still logs the Desk out once (found by reading the code; not tested). Option: no cookie for a cadet's log-in at all; cost: every test and tool that logs a cadet in by cookie must change.
 
+
+### 11 December — Ossaline slice 2 merged; who builds Ossaline (the main thread)
+
+- **Merged:** Ossaline slice 2 and the prompt books for both Ossaline slices (69c4ddc, merge 80a81c8). Checks: `ossaline_numbers_check.py` PASS on 10,000 seeds; `promptbook_slice2_build.py` PASS.
+- **Pictures to make:** 8 books, 97 pictures, about 3 h 55 min (four sittings of about an hour, one per world). See `design/PICTURES_TO_MAKE.md`.
+- **Decided by the main thread** (on Marc's word of 10 December, night):
+  - The worlds writer builds Ossaline itself, as version 140. One thread then owns that world from first draft to game.
+  - First, the writer runs a **sameness check** across the five new worlds (Tamber, Orrindell, Pomberra, Hethra, Ossaline): pressure, place, tool, culprit, helpers, payoff, names, sense words. The later world changes, never the earlier one. Small changes to Orrindell or Pomberra slice 1 are listed at the top of their START_HERE, so their builders see them. Why: fresh writers drift to Tamber's ideas, and four worlds came from one writer in one day.
