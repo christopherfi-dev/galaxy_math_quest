@@ -190,3 +190,19 @@ The main thread stopped the work for the week (Marc's tokens). Branch: `claude/c
 **Not done, and shortcuts**
 - On a phone the example's picture is small (its table text is about 9 px), like the other examples in this engine. The desk's words carry the same numbers.
 - Not run: an iPad, WebKit, the whole list in `checks/RUN_ALL.md`.
+
+---
+
+## Where I stopped (10 December, later: paused by the main thread)
+
+Branch `claude/chronosia-painted-2026-12-08`. The main thread paused all work (Marc needs the shared usage). The 129.4 work is in `4f908c0`. This note is in the commit after it.
+
+**Done (both jobs of the main thread's brief):**
+- **129.4, the climber's candle and snail** (§129.4 above). Passing: `chronosia_climber_help_test`, `help_after_miss_planets_test` (with the climber and the step-count rule), `help_after_miss_test`, `finds_test`, `parse_check`.
+- **Chronosia's facts page:** `design/chronosia/CHRONOSIA_Facts_To_Keep.md`, with ten facts never to break.
+- **Every Chronosia line checked against it:** `design/chronosia/CHRONOSIA_Lines_Check_2026-12-10.md`. 3 breaks (the Quake Hill sundial's shadow moves before the day turns; Tower Square's lamps glow by day in words only; Tim with one eye and Alex with three in the old canvas Council picture), and 4 questions. Nothing fixed yet.
+
+**Not done:**
+- **Stopped part-way, by the pause:** `chronosia_painted_test` (279 checks). Not run on 129.4: `chronosia_story_test`, `chronosia_test`, `chronosia_walk_test`, `case_test`, `lantern_chain_test`, `xylophora_shapes_test`, `lengthar_test`. Run these first when work resumes. 129.4 touches the climber's sheet and the help engine's typed answers and scroll; nothing else.
+- **"Ready" not yet sent** to the main thread for 129.4 or the facts page, because the run above did not finish.
+- **The three breaks' fixes** wait on the main thread (options and picks are in the lines check).
