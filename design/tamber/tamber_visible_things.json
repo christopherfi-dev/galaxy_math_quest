@@ -529,17 +529,16 @@
      "id": "spout",
      "words": [
       "spout",
-      "clay spout",
-      "small gap"
+      "clay spout"
      ],
      "where": "left of the pool",
      "carry": "fixed",
      "painted_in": "TC03",
      "paint": "a short clay spout",
-     "at": "A small clay spout runs from the pool to a wash basin. It has a short gap too.",
+     "at": "A small clay spout runs from the pool to a wash basin. Water trickles along it.",
      "under": "Clay, cracked.",
      "behind": "The basin.",
-     "in": "Dry.",
+     "in": "A trickle of clear water.",
      "invites": null,
      "draft": "story editor"
     },
@@ -558,8 +557,8 @@
      "behind": "The pool.",
      "in": "A little cold water, and a ring of gold glowsap dust round the edge.",
      "invites": null,
-     "draft": "story editor",
-     "note": " [127, the builder: Marc's TC03 shows water in the basin; the line said dry]"
+     "note": "127, the builder: Marc's TC03 shows water in the basin",
+     "draft": "story editor"
     }
    ]
   },
@@ -593,14 +592,14 @@
      "id": "spare_sledge",
      "words": [
       "spare sledge",
-      "upside down sledge",
+      "flat sledge",
       "sledge"
      ],
-     "where": "front left, upside down",
+     "where": "front left, lying flat",
      "carry": "big",
      "painted_in": "TC04",
      "paint": "One more spare sledge lies upside down",
-     "at": "A spare sledge lies upside down, its runners in the air.",
+     "at": "A spare sledge lies flat on the floor, apart from the others.",
      "under": "In the dark gap under it: a small clay tag, fallen from a runner.",
      "behind": "Its hoops lie on the floor.",
      "in": "Its hoops are empty.",
@@ -897,7 +896,7 @@
      "carry": "fixed",
      "painted_in": "TC06",
      "paint": "a long stone arm reaches straight towards us",
-     "at": "The near arm rides high. It reaches this landing.",
+     "at": "The near arm rides high. Its end climbs like a stair from this landing up to the pillar.",
      "under": "A long way down into the dark.",
      "behind": "The pillar.",
      "in": "Solid stone, worn smooth on top by feet.",
@@ -2097,6 +2096,24 @@
      "draft": "story editor"
     },
     {
+     "id": "bench10",
+     "words": [
+      "bench",
+      "seat"
+     ],
+     "where": "right wall",
+     "carry": "fixed",
+     "painted_in": null,
+     "paint": null,
+     "at": "A low stone bench by the wall, worn smooth where keepers sat and waited for the lift.",
+     "under": "Frost, swept into the corner.",
+     "behind": "The well room's cold wall.",
+     "in": "Solid stone, cold to sit on.",
+     "invites": null,
+     "note": "seen in the picture (TC10.webp), not asked by its box",
+     "draft": "story editor"
+    },
+    {
      "id": "brake",
      "words": [
       "brake",
@@ -2222,7 +2239,7 @@
      "carry": "fixed",
      "painted_in": "TC11",
      "paint": "a low stone shelf, empty",
-     "at": "A low shelf beside the heap.",
+     "at": "A low stone shelf, long like a bench, beside the heap.",
      "under": "The floor.",
      "behind": "The store's back wall.",
      "in": "Bare stone.",
@@ -2486,8 +2503,8 @@
      "behind": "Beyond your ship, the ridge falls away to the valley.",
      "in": "Your ship's door stands open.",
      "invites": null,
-     "draft": "story editor",
-     "note": " [127, the builder: no ship is drawn (as on Chronosia); the line said \"Your ship stands here\"]"
+     "note": "127, the builder: no ship is drawn (as on Chronosia)",
+     "draft": "story editor"
     },
     {
      "id": "terraces_far",
@@ -2616,10 +2633,10 @@
      "carry": "fixed",
      "painted_in": "TS01",
      "paint": "A zigzag path",
-     "at": "A path zigzags down off the ridge into the valley.",
+     "at": "The ground slopes away off the ridge, down into the valley.",
      "under": "Flat purple paving, laid stone by stone.",
-     "behind": "It zigzags down and out of sight.",
-     "in": "Its stones are worn smoothest in the middle.",
+     "behind": "The ridge drops away out of sight.",
+     "in": "Red dust in the cracks, and a little frost.",
      "invites": null,
      "draft": "story editor"
     }
@@ -3551,10 +3568,10 @@
      "carry": "fixed",
      "painted_in": "TS07",
      "paint": "a narrow stone gutter lined with pale moss",
-     "at": "At the foot of the slabs, a stone gutter lined with pale moss.",
+     "at": "At the foot of the slabs, a stone gutter lined with pale moss. A thin trickle of meltwater runs along it.",
      "under": "Fitted stone, sloping gently downhill.",
      "behind": "The slabs above them, white.",
-     "in": "Moss, damp underneath. Water ran here once.",
+     "in": "Cold water, sliding over the moss.",
      "invites": null,
      "draft": "story editor"
     },
@@ -3568,10 +3585,10 @@
      "carry": "fixed",
      "painted_in": "TS07",
      "paint": "one stone channel",
-     "at": "The gutters join into one channel. It runs away towards the pale knoll.",
+     "at": "The gutters join into one channel, a thin stream running away towards the pale knoll.",
      "under": "Stone, sloping down towards the knoll.",
      "behind": "It runs on round the hill.",
-     "in": "Dry now, and frosted.",
+     "in": "A thin cold trickle, edged with frost.",
      "invites": null,
      "draft": "story editor"
     },
@@ -3877,7 +3894,9 @@
     "down": "TC01",
     "outlet": "TC12"
    },
-   "states": [],
+   "states": [
+    "TS10x"
+   ],
    "things": [
     {
      "id": "pit",
@@ -4008,8 +4027,11 @@
      "behind": "Only the knoll.",
      "in": "It is shut fast.",
      "invites": null,
-     "note": "the slab is a cut-out (TP6, 'the outlet slab'); after the first escape it is rolled aside and the doorway stands open",
-     "draft": "story editor"
+     "note": "Marc's TS10 shows the slab shut; after the first escape the game shows TS10x (the slab rolled aside, the doorway open)",
+     "draft": "story editor",
+     "states": {
+      "TS10x": "The round slab stands rolled aside. The doorway is open: the way you came up from the Night Hall."
+     }
     },
     {
      "id": "channel10",
