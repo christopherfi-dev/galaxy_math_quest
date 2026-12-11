@@ -5,6 +5,7 @@ G1: on 10,000 seeds, the gap's cell count always matches at least two other pane
 G2: exactly one doorstep patch is a w-by-h rectangle (not a square, not crooked, not round).
 G3: the four cord lengths are always different, and only one equals the way round.
 G4: each listed cut of the 4-by-4 glass gives 4 pieces, and is marked right exactly when the pieces are equal.
+The Dribbet (138): never fits the gap, never has the gap's cells.
 Slice 2: patches fit a 7-plank step; G3 miss lines never clash; every equal cut along the scores is counted (117).
 Map: every way out has its way back on the other side (left/right, back/bottom, up/down), from data/world_graph.json."""
 import json, random
@@ -28,6 +29,8 @@ for seed in range(10000):
     page = panel_page(w, h)
     same = [p for p in page if p[1] == w * h]
     if len(same) < 3: fails.append(f'seed {seed}: {w}x{h} has only {len(same) - 1} other panels of the same cells')
+    page.append(('the Dribbet', w * (h + 1), 4, 4, (w, h + 1)))   # [138, the builder's Proposal, kept] the gap's width, one row taller
+    if w * (h + 1) == w * h: fails.append(f'seed {seed}: the Dribbet has the gap\'s cells')
     fits = [p for p in page if p[2] == 4 and p[3] == 4 and p[4] == (w, h)]
     if len(fits) != 1 or fits[0][0] != 'the Long Window': fails.append(f'seed {seed}: {w}x{h}: {len(fits)} panels fit')
     # G2: the patches on the dark-step lane

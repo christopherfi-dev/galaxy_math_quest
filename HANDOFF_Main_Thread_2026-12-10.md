@@ -44,6 +44,21 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.00000 PAUSED, 11 December (Marc: "Pause the threads"; his wife needs the usage)
+
+Every thread has stopped and pushed. Nothing is merged from these yet. On Marc's "go", review and merge in this order:
+
+| Thread | Branch, head | Where it stopped |
+|---|---|---|
+| Chronosia builder | `claude/chronosia-painted-2026-12-08`, 6f136b6 | **Ready:** 129.5 (the 6 tall lines in parts) and 129.6 (the sundial stuck at 5:04 with a new "how many minutes" lock; lamps by day; two eyes; the lamp room line). Left: re-run chronosia_painted_test after the lock's last widening. Review the new sundial lock before merging: it is a new question Marc has not seen. |
+| Tamber builder | `claude/tamber-build-2026-12-09`, 12956d9 | **Done:** 135.6, the save guard (7f8290d; save_guard_test 12/12). **Built, not verified:** 141.1, the coil tags (12956d9). Open: the 'storage' event reload (not built). |
+| Story builder | 014390b | 134.4 nearly done (11 of 12 tests pass). Left: re-run voltara_quest_test and the 6 tests touched, notes, pictures, "ready". |
+| Help builder | `claude/help-after-miss-2026-12-10`, bf7fa55 | 137 Pomberra WIP: built, 12 checks pass. Left: the hook's drawing (`proposals/pomberra_137_hook_edit_WIP.py`), notes, zip. |
+| Stardust builder | `claude/stardust-build-2026-11-30`, 64067d0 | 139 Hethra WIP: slice 1 built, hethra_test passes. Open: chronosia_painted fails 3 of 3 on 139 (it may be the reopen fault). The tracker fix is 6fe0928. |
+| Worlds writer | 597522f6 | Orrindell's facts page rewritten (10 line breaks for the builder). Ossaline's line fixes are in, but its test has 4 open FAILs (3 stale checks, 1 phone line). Ossaline's facts page not yet rewritten. |
+
+**The class link is now 135** (11 December, Marc: "Yes"; live checked). The next class move: a newer build after a full run (140's re-runs were stopped to save Marc's usage). The overview he asked for: `proposals/GMQ_New_Worlds_Overview_2026-12-11.md`.
+
 ### 3.0000 GO again, 10–11 December (Marc: "Go. Begin all.")
 - **Merged:** 135.3 (9722126) and Geometrica's design (62f1202). A full run on 9722126 is going (`scratchpad/full2`, task b3nwxguyk). Then the preview.
 - **Jobs:**
@@ -263,6 +278,8 @@ The three builders below send their reports to the old main thread (`session_017
 - **Marc plays 125 and 125.1** (the warmth job told as a story). His words decide how the other jobs are rewritten. How to reach it: `INFO_FROM_MARC.md`, 8 December, late.
 
 ## 4. Questions waiting on Marc (bring at most two or three at a time, each with a pick)
+
+**Newest (11 December): `MORNING_2026-12-11.md`.** It lists what the main thread decided on Marc's word, most significant first, and the six things waiting on him, each with a pick. Give him that file when he comes back.
 
 **Answered on 10 December: Marc agreed with all four picks** (`INFO_FROM_MARC.md`, the last entry). The baby and the heights stay; 128 stays as built; Tamber's shutter went to the Tamber builder as **version 130**.
 

@@ -2474,3 +2474,267 @@ These are Marc's words, tidied. They are not on the form above.
 - **Why 135 and not 140:** 5d2ed64 is the newest build with a full run. 127 of 130 play tests pass; the three that failed are one timing failure under load and two out-of-date tests, all since fixed. A full run on 140 has started; the preview moves to 140 when it is clean.
 - **The reopen fault (135.5) is in this build too.** It is older than 135 (seen on 9722126), so updating the preview does not add it. It has been seen only in long tests so far.
 - **The class link is unchanged** (docs/index.html, docs/try.html). It moves only on Marc's word.
+
+### 11 December — 141 (Orrindell slice 2), 135.5 and 142 (Ossaline slice 2) merged (the main thread)
+
+- **141, Orrindell slice 2:** six more screens on placeholders. Orrindell can now be reached from Galaxy Geometrica (preview only). The puzzles:
+  - G2, which step the light patch fell on;
+  - the lie;
+  - G3, the binding cord (the way round);
+  - G4, cutting the spare glass into equal parts.
+  - Then Darkfall, and the keepsake card. "quarter" and "right angle" go in the word book.
+- **135.5:** the reopen fault could not be made to happen again in 5 Tamber runs. tamber_test now waits for the restore and records what the store held, so the next failure will show the cause. The keepsake card's code moved outside the battle cards block, which again matches the cards page byte for byte.
+- **142, Ossaline slice 2:** crossing the Flats by reading the strip; the old and new strips (20 and 20); unblocking Kettle; "When does Grumble fire next?" and why; "pattern" goes in the word book; the keepsake card "The Turning". Nobody is to blame for the blocked spout.
+- **Decided by the main thread:**
+  1. **A save guard (135.6):** a fresh game must never save over a save with progress, except through Start again, the Teacher reset or the server's "Bring it here". Why: if the reopen fault is real on an iPad, a child would lose everything; the guard stops that whatever the cause.
+  2. **G3's coils (changed after the writer's answer):** four spools of the same size, each with Ostra's tag giving its length in cell edges. The child counts the way round the marked groove and picks the matching tag. Why: no coil showed its length, so a child could lay coils until one fitted without working out the way round; same-size spools with no tags would make that pure trial and error.
+  3. **The coils travel with Tib:** the writer settled it; step 7 was right, and the OR04 table is fixed. No game change.
+- Label: "Sketch version 142".
+
+## 11 December: "Pause the threads... get the two updated worlds available for my students" (Marc)
+
+- **Marc:** "Pause the Threads. They're working in the world that I've not seen yet. My wife is going to have to use this for the next couple of hours in her own Claude thread to finish her presentation so what do we need right now to get the two updated worlds available for my students to play if they want to...chronosia and Tamber? Right now, pause the threads that are working on the brand New World. Before I make all the images as well, can you please give me a document that describes each of these new worlds and their landscapes and their type of worlds and the culture of the problems that they're doing... Like a complete planet overview so I can actually have others analyze it. The same as how we did Tamber."
+- **Done (the main thread):**
+  - **Paused:** Pomberra (137, the help builder), Hethra (139, the Stardust builder), the worlds writer (facts pages), and the Tamber builder's 141.1 (Orrindell's coil tags). The Tamber builder finishes only 135.6 (the save guard), the story builder only its current 134.4 item, the Chronosia builder only its current 129.5 item; then all wait for "go".
+  - **The overview:** `proposals/GMQ_New_Worlds_Overview_2026-12-11.md` (and `.zip`): Orrindell, Ossaline, Pomberra and Hethra, each with its world, landscape, people and culture, places, trouble, quest with the maths inside, characters, what is built, and what is open; a side-by-side table with Tamber; ten questions for reviewers.
+  - **For the class (Chronosia and Tamber):** the class link (`docs/index.html`, `docs/try.html`) is still 124.21, which has neither painted Chronosia nor Tamber. The pick is **version 140**: painted Chronosia with the climber's help, Tamber reached by "land on Tamber" in Galaxy Metrica, the word book, help after a miss. In 140, Orrindell and Ossaline are reached only from the Teacher menu (from 141 on, Orrindell has a landing in Galaxy Geometrica, which Marc has not seen). Moving the link waits on Marc's yes.
+- **The reopen fault, found (the main thread's probe):** under CPU load, Playwright's `page.close()` drops the closed page's unsent saves. With the new page's writes held back, the store stayed empty for 4 s, with no storage event (4 of 12 reopens). So the fresh game does not overwrite anything; the save never reached the browser. A real iPad runs Safari (WebKit), and a child's tab is closed by the child, not killed by a test tool, so this is very likely a test-only fault. What would prove that wrong: on a real iPad, play two minutes, close the tab, reopen: the game must open in the same place. The save guard (135.6) stays, as a safety net.
+- **Full run on 7a89e87 (140):** all 136 play tests ran. Six failed: lantern_chain_test and chronosia_story_test's rude-word check read a clock time ("4:55") as a rude word (4 = a, 5 = s), fixed in both tests; login_wait_test had a second unguarded wait, fixed; server_class_link_login_test (the server did not answer under load), flyin_test (timing under load), chronosia_painted_test and ossaline_test (the reopen fault, above). battle_cards_set_check's difference in 140 is only the Tamber keepsake's display; the starter cards are the same.
+
+### 11 December — Marc: zoom into each galaxy, see its planets, tap one, the ship flies there
+
+- **Marc:** "Each of the galaxies like you touch one and you should go into the galaxy and it's like each one look different. Not based on their description... but how so many galaxies come different in the coloring or their look... and then in those things you can choose like a little dot... this is TAMBAR or whatever over here this is chronosia... So I want them zooming into the galaxies and see different planets and then click on and go visit so we need like five screens I guess or images for each galaxy? ...as you touch one of the stars... the ship zooms to... our ship will get smaller small smaller smaller because it looks like it's like flying away."
+- **Now:** one space map, with the five galaxies drawn by the game (`galaxyArt`). Only Numerix zooms in (to Voltara). Metrica's four planets are landed on by name (buttons or typing).
+- **Proposed to Marc (the main thread), waiting for his answer:** five galaxy pictures, one per galaxy, each a different real kind of galaxy and colour, with no planets painted in. The game draws the planet dots and names on top, so a new world appears without a new picture. The ship flies into the picture towards the tapped dot and shrinks as it goes. Built after his "go", with game-drawn placeholders until his pictures come.
+
+### 11 December — Marc: "Yes": the class link moves to 135 (the main thread)
+
+- **Marc:** "I may get feedback from my students today." Then "Yes" to moving the class link to version 135.
+- **Done:** `docs/index.html` (with its gmq-api line, unchanged) and `docs/try.html` are now game 135, the same as the preview (5d2ed64, which had a full run). Checks on these files: class_update_test (124.21 saves open in 135, in every case) PASS; try_link_test PASS. Pushed to the Pages branch (328edd1) and seen live: class link, try-out link and preview all "Sketch version 135".
+- **What the class gets:** painted Chronosia and its people; Tamber ("land on Tamber" in Galaxy Metrica); help after a miss on the station and the planets; the story sample's Voltara. No new world (Orrindell, Ossaline, Pomberra, Hethra) is in 135.
+- **Not in it yet:** the save guard (135.6), Chronosia's 129.5 and 129.6, and the later Tamber and Voltara fixes.
+
+### 11 December — Marc, playing the new Chronosia: "How many seeds did he lose? This is just a pointless math question."
+
+- **Marc:** "I'm in the new chronosia. The hole with the creature. How many seeds did he lose? This is just a pointless math question. Maybe he needs 780 seeds or whatever for his family for the coming winter. They only have 377. He doesn't know how many more he has. And he has to stay home. And watch his sick babies. And no time to get more. Can you help me get more? I have this card I found that I could trade. If you find some 'weird name' seed trees bring me back the right number. If I have too much, they won't fit. Like...things like that. Mini-quests that make the math.. Do NOT change anything yet. I just don't see why I see these in 2 seconds. And your agents play it multiple times. Look at the script. And never see a problem...."
+- **Found (the main thread):** the burrow is one of Chronosia's eight finds (burrow, carved stone, hollow tree, big nest, broken arch, old sundial, little boat, tin box). Each is one line of story followed by a stock question from `FLOCK` (eight question shapes; the burrow's is "There were a seeds. Now there are b. How many are gone?"). Two (the carved stone and the tin box) are number-pattern locks, which his rule of 25 November forbids ("a code, a count, a pattern or a rule is never a thing in the story"). 129.6 (not merged) adds another stock question to the sundial; held.
+- **Why our checks missed it** (told to Marc): they test what a machine can measure (numbers on thousands of seeds, words in the box, no answer shown); the play scripts type the right answer and never ask why; the reviewers tick "a story reason" when a line like "It has lost some seeds" exists; and the same kind of mind wrote and reviewed it.
+- **Proposed, not done (Marc: do not change anything yet):** his example written as the test for every maths question (someone needs it; they have part; they cannot go themselves; the child acts; the exact number matters both ways; the child sees the result). An audit of every maths question against it, by a fresh reviewer who sees only what the child sees, each fail with a mini-quest rewrite like his. Waits for his go.
+
+### 11 December — Marc's constraint architectures: analysed, and kept in a private repository
+
+- **Marc:** "Add this to the GIT. These are sample constraint architectures. Analyze them. How the skeletons work. Etc." Then, told this repository is public: "Private is fine."
+- **Done (the main thread):** a new private repository, `christopherfi-dev/constraint-architectures` (078da33), holds the bundle of 11 December byte for byte (24 files, with its own README and hashes) and the analysis, `analysis/GMQ_Constraint_Architectures_Analysis_2026-12-11.md`. Nothing from the bundle is in this public repository. (The Novus file in `reference/` was already here before.)
+- **The analysis, in short:** the engines share one skeleton (identity as a reality; ranked principles; named enemies from real failures; what exists and what does not; laws such as CPNE; gates; state and counts; THEREFORE; tags the server checks; halt conditions; binding; hierarchy; security; core truth; bootstrap). Our story threads had a checklist instead, which a stock question passes.
+- **Waiting on Marc, each with a pick:** who writes the GMQ engine (pick: the main thread drafts in his skeleton, he corrects); a GMQ base layer plus one module per world (pick: yes, Chronosia first); the first five named enemies (Worksheet, Announcing, Finished-Picture, Scenery, Speed).
+
+### 11 December — Marc's four photos of the class link (135), painted Chronosia: "OPEN DOOR" and "TALK PARENT" both say "You do not see that here."
+
+- **Marc:** "2 things. Analyze these photos. Tell me the problems that you see. Do not change anything. Just make a note of it."
+- **What the photos show:**
+  - Version 135, the class link, on a laptop.
+  - The lane of houses: typed "open door" says "You do not see that here." A tap on the same door says "A big brown door with a round top. It is shut."
+  - The Hollow Tree: typed "talk parent" says "You do not see that here." The game's own look at the family says "a tall, slow parent holding a tiny baby, and a small, quick parent".
+- **Checked first:** nothing in the notes reported this. It is new. It is close to Marc's words of 8 December: "a tap only looks, and the child must remember to use".
+- **Found (the main thread typed the same words into the game, unchanged, 1180×745):**
+  1. **Painted Chronosia understands only "look" for the things it draws.**
+     - "Look at", "look under", "look behind" and "look in" read the list of everything drawn (`CVIS`, in `cpTyped`).
+     - Every other doing word goes to the older word list of the map of squares, and that list does not know the doors, the cat, the washing or the family. These words therefore say "You do not see that here.":
+       - open door; open small door; push door; use door; go in door; go in bakery;
+       - take cat; pat cat; talk cat; take washing; take loaf;
+       - talk family; talk parents; talk parent; talk baby; talk mother.
+     - So the game tells the child that a thing they are looking at is not there.
+     - Only "knock door" and "sit bench" give an answer: "You knock. Nothing happens here." and "You sit. Nothing happens here."
+  2. **The family cannot be talked to at all**, whatever word is typed.
+     - A tap on them gives the description, not talk.
+     - The game has a spoken line for them ("She has never seen a sunset," says the small, quick parent). In this test, a tap did not reach it.
+  3. **"Parent" is not one of the family's words** (family, parents, father, mother, people).
+     - Their description uses "parent" twice, yet "look parent" says "You do not see that here."
+  4. **The line above the answer hides the child's word.**
+     - It showed "> TALK ..." when Marc typed "TALK PARENT". The game puts "…" in place of a word it does not list.
+     - This happened with "parent" and "family", and also with "bakery" and "baby", which it does understand.
+  5. **The doors cannot be opened, and the story gives no reason.** "It is shut" invites "open", and every way of trying it says "You do not see that here."
+  6. **Two descriptions of one door:**
+     - a tap: "A big brown door with a round top. It is shut.";
+     - typed "look door": "…with a round top and a brass handle. It is shut."
+  7. **The same kind of fault at the Hollow Tree:**
+     - "take clock" says "You have not found that place yet. Walk into the mist." (It reads "clock" as a place.)
+     - "look bird" says "You do not see that here.", though a small bird is drawn at the top of the tree in Marc's photo.
+- **Why the checks missed it:**
+  - The rule of 2 December ("look at, under, behind, in") was built and tested for every drawn thing.
+  - Marc's rule of 1 December, "you want to take everything" (take, use and leave what you see), was never tested on the painted screens.
+  - No test types any doing word except "look" at a painted thing.
+- **Not changed (Marc: "Do not change anything").**
+  - To fix later, when Marc says so: every drawn thing answers every doing word in the story, with an honest answer where nothing happens, never "You do not see that here."
+  - Also to fix later: the family can be talked to; "parent" is added; the echo keeps the child's words; one description per door.
+  - The wording of what the doors and the family say is Marc's to decide.
+- **The probe:** the main thread's scratchpad, `dbg/typed_probe.js`. It is not a check yet.
+
+### 11 December — Marc's GMQ World Author package (v0.3): analysed; "We do not suggest any more what it should do. We constrain them."
+
+- **Marc:** sent `GMQ_World_Author_Package_2026-12-11.zip` (v0.3 to inject; conductor instructions; v0.2 and v0.1 superseded; the two engines it cites). "Analysis of this. For the problem I said above about the seeds. And maybe these as well [the photos]. These architectures injected directly into the thread as a server command/message. We do not suggest any more what it should do. We constrain them."
+- **Decision (Marc):** threads are constrained by the architecture, not told what to do. Kept in the private repository (`constraint-architectures` 356c143, `gmq/author_package_2026-12-11/`, with the analysis in `analysis/`). Not in this public repository.
+- **Found (the main thread):**
+  - **The seeds:** v0.3 stops the burrow. It is caught five ways, two of them by code: the need record and the stock-form check.
+  - **The photos:** v0.3 misses them as written. Its P6 says "take, use and leave", but its halt and its count check only look at, under, behind and in. It never mentions talking to people. Edits are proposed for v0.4.
+  - **The cause of the photo faults is the word engine,** so the check must type every doing word in the built game.
+  - **Injection:** a message to a running thread is a note it weighs, and it can fade when the thread's memory is summarized. A new thread's system prompt constrains it for its whole life. Pick: start each author thread with the architecture as its system prompt.
+  - **"You earn a card":** removed on Voltara only. About ten such lines remain (the station, Galactic Trade, the 20 small worlds, Chronosia).
+  - **CLAUDE.md's seed check** must move into the architecture before CLAUDE.md points to it.
+- **Waiting on Marc** (picks in the analysis, section 6):
+  - the three rules marked as proposals in v0.3;
+  - the v0.4 edits;
+  - the channel;
+  - restarting the paused threads fresh;
+  - the size of stage two;
+  - the architecture above in-thread words;
+  - v0.1 as the base for the play-time voice.
+- Nothing in the game was changed.
+
+### 11 December — Marc: "Each world should have multiple problems. Otherwise they're just repeating. Look at Tamber… Is every problem the same kind?"
+
+- **Checked (the main thread), from Tamber's story package** (`design/tamber/Tamber_Handoff_2026-12-08/design/PUZZLES_AND_SCOPE_SEQUENCE.md` and `WORLD_AND_STORY.md`): no two of Tamber's problems are the same kind. There are seven problems of six kinds, each from a different machine or person, each with its own miss:
+  - **the water feed:** a gap to close exactly (a leak if too short; too long will not seat);
+  - **the bridge:** wait for the moment two turning arms meet (too early, or a later meeting);
+  - **the pantry shutter:** a route fast enough before it shuts (too slow: it shuts);
+  - **the lift:** a load that balances, planned for the trip back (the brake stays on);
+  - **the map (optional):** panes that cover a frame (same area, but they do not fit);
+  - **Ilvo and Fessk:** a person's wish, by reasoning, with no numbers.
+- **What this shows in v0.3** (the analysis, section 7):
+  - **"One kind of need for each kind of maths"** would make a world repeat, and its example kinds could become a menu every world copies.
+  - **NNE asks for a person who needs the number.** Tamber's cave problems have no one asking: the cadet is shut in and needs the way out. They could fail v0.3 as written.
+  - **"Someone asks you to bring the right number" everywhere** would itself be one kind repeated.
+- **Proposed for v0.4:**
+  - a world has many kinds of problem, and no two of its maths moments share a kind;
+  - the kinds come from the world's own people, places and machines, never from a list;
+  - "who needs it" may be a person who asks, or the cadet's own way on, if it is seen before the number and the act changes the world;
+  - the conductor keeps a list of the kinds each world uses, so a repeat across worlds is seen.
+- Waiting on Marc's yes.
+
+### 11 December — Marc: a zip with (1) the changes for the two architectures, (2) everything about Chronosia: "Do we need to actually have a thread create the world and what it means?"
+
+- **Delivered (the main thread):** `GMQ_Architectures_and_Chronosia_2026-12-11.zip`.
+  - **Part 1, the architecture changes:** kept private (`constraint-architectures`, `analysis/GMQ_Architecture_Changes_2026-12-11.md`).
+    - World Author v0.4:
+      - every doing word, and talk;
+      - many kinds of problem in each world;
+      - "who needs it" may be the cadet's own way on;
+      - a new enemy, the Retrofit Instinct (a need is found in a life, never in a thing already built);
+      - a known halt may not wait quietly;
+      - the seed check kept;
+      - "maths moment" defined.
+    - The play-time voice (`gmq-world.txt`) rewritten on v0.1:
+      - WRAP and the maths word before the try go;
+      - HINT becomes help after a miss;
+      - the world slice sends every painted thing;
+      - its needs are in the slice.
+    - **Found:** `gmq-world.txt` (public) holds a debug-mode phrase. No AI is connected, so no child can reach it today. Pick: out before any AI is connected.
+  - **Part 2:** `design/chronosia/CHRONOSIA_Everything_2026-12-11.md`.
+- **Found about Chronosia:**
+  - **The order it was made in:** tasks first (2023 sheets; the Finds Kit's stock questions, 20 November), the story second (23 November), the people last (9 December). Tamber was made world-first.
+  - **Of 18 maths moments in 135:** 5 have a real need, 1 is the cadet's own way on, 1 is thin, **10 have no need** (the 8 finds, the tortoise, the cougar), and 1 is practice (the wisps).
+  - **All 10 were marked "Nobody" by the story note on 23 November.** Decision 9 was never decided, and stages 5 to 7 of the build list were never built.
+- **The answer given:** yes, a thread should write what Chronosia means and what its people need (a meaning page and a need ledger), not a new world. Pick A. Marc reads it before anything is built.
+- **Waiting on Marc:**
+  - the three architecture decisions;
+  - Chronosia A, B or C;
+  - the wisps as practice;
+  - today's class link meanwhile;
+  - the same ledger step for the four new worlds.
+
+### 11 December — Marc, at the Clock Tower (135): "using shorter sentences by removing keywords does not help comprehension. Grade 3 can reach much more than that. Broken English is not helpful… I don't even know what this means."
+
+- **The line** (after the eight clocks are fixed; game line 8005, shown in two boxes):
+  - box 1: "Eight gears turn. The eight clocks tick. The great clock is ready. The keeper keeps one hand on its rope."
+  - box 2: "\"Not yet. Start the day, and the seventh quake comes with it. Go to the Watcher.\" You earn a card."
+- **What it means:**
+  - The clocks are fixed, so the great clock could run.
+  - If it runs, the stuck afternoon moves on, and the seventh quake (the biggest) comes, and nobody is ready to hold it.
+  - So the Keeper holds the great clock still with its rope, and sends the cadet to the Watcher at the Quake Station to get ready first.
+- **Why it cannot be understood (found by the main thread):**
+  - "Start the day" (it is afternoon: it means "let time move on");
+  - "comes with it" hides the danger;
+  - no reason is given (nobody can stop the quake yet);
+  - no place for the Watcher;
+  - the speaker is in box 1 and the speech in box 2;
+  - "You earn a card" is glued on as if the Keeper says it (decided to go on 10 December, done on Voltara only);
+  - "keeper" is in lower case.
+  - Marc's photo also shows the broken clock times and no rope behind the words "The eight clocks tick… its rope". The game is built to redraw both. Whether that happens before or after OK is not checked.
+- **Where the clipped style came from:**
+  - CLAUDE.md's "short sentences" (meant for documents to Marc);
+  - the play-time voice's caps (10 words; 15 in a story);
+  - the main thread's own rhythm rule in the storytelling audit of 8 December ("mostly 6 to 12 words");
+  - v0.3's proposed reading budget ("four short sentences").
+  - Marc said it on 8 December too: "They're short, but they're very weirdly worded."
+  - The voice guide named on 10 December was never written as a file (none on any branch).
+- **Decision (Marc):** shorter is not simpler. A line keeps the words that carry its meaning (who, what is wrong, why it matters, what to do next, where). Length follows meaning. Grade 3 readers can read longer, whole sentences.
+- **Proposed rule** (for v0.4, the play-time voice and the voice guide):
+  - whole sentences that keep who, what, why and what next;
+  - no word cap;
+  - checked by reading aloud, and against the Grade 3 reading level (520L to 820L; lower for children still learning English);
+  - a speaker and their words in the same box.
+- Nothing in the game was changed.
+
+### 11 December — The Chronosia design thread (a claude.ai project thread, outside Claude Code): its handoff, and Marc's words there
+
+- **Marc:** "I'm having another thread outside of Claude code work on the world building… Feedback on this? If it works. Possibly we can automate it in the Claude code threads you conduct."
+- **Kept:**
+  - Pass 1 is in `design/chronosia/Chronosia_Design_Pass1_The_Place_2026-12-11.md`. It is final after its second pass. Ten decisions wait on Marc (its §11).
+  - GMQ World Design v0.6 and the handoff are in the private repository (`constraint-architectures` 3841651, `gmq/design_v0.6/`).
+  - The design thread's branch `claude/chronosia-world-author-2026-12-11` (1429c08: the superseded world bible, its zip, and an out-of-date notes entry) is **not merged**. It is left as a record; deleting it waits on Marc.
+- **Marc's words in the design thread** (quoted by its handoff, §4):
+  1. **The ask:** "This world needs to make sense… the story lines don't really work. Dialogue doesn't work. The math is forced. Due in several parts… we need to make sure it's cohesive and coherent by the end."
+  2. **"I agree with your picks"** for the bible's decisions 2 to 6:
+     - **2A:** the peach runner, sent by the Council, meets the cadet at landing, in place of narration;
+     - **3A:** the carved stone becomes the Keeper's tally of night trips, with no maths;
+     - **4A:** no task for the runners; the evening comes when the seventh quake is held;
+     - **5A:** the time wisps are kept as practice the cadet chooses, outside the story;
+     - **6A:** quick against slow has no number for speed.
+  3. "I was in a town with 6 of them. None of them could talk."
+  4. **Roles:** "You should not be making any changes or budging or pushing anything. The conductor thread in the Claude code is in charge of all of that."
+  5. Marc loaded GMQ World Design v0.6 there.
+  6. **The second pass:** "You run the second pass within your own constraints. It is an independent run because you are doing it with fresh eyes."
+  7. **Quick checks:** "Do we need a full review every single time? If you're only making a little surgical edits?" The rule agreed: after a full stage two fails, fixes that change no verdict, count or decision get a quick stage two, in which a fresh reviewer checks only the changed lines and what they touch. Any other fix gets a full stage two.
+  8. **Asked "Is the story cohesive and interesting and engaging?"** Answered there: cohesive in outline, not yet engaging.
+  9. **Asked "And so we find out who did it?"** Answered there: yes, through the portal case, but it is optional today. In pass 2 it runs through the whole story.
+- **Checked by the main thread:** four of the handoff's claims about the game, all right.
+  - The repository holds 142, and the class link is 135.
+  - The class link's climber gives her worked example before any try (`docs/index.html` line 8385); in 142 it is help after a miss.
+  - Three runners stand at almost the same spot (line 12497).
+  - The branch adds only three files.
+- **The main thread's feedback** (`constraint-architectures/analysis/GMQ_Conductor_Feedback_to_Chronosia_Design_2026-12-11.md`, sent to Marc):
+  - The split works.
+  - v0.6 still says "four short sentences" twice, against Marc's "shorter is not simpler"; a v0.7 line is proposed.
+  - The builders need their own short architecture.
+  - The talk fix comes in two parts: the engine now, the lines from the design thread.
+  - The class link: pick, keep 135 until the talk fix and the climber's fix go together.
+  - Automation: pick B, a Claude Code design thread started by the conductor with v0.6 as its system prompt, from pass 2.
+
+### 11 December — Marc: the design thread stays outside Claude Code for now
+
+- **Marc:** "I'm happy to have that thread doing it for now so I can check with it personally until we get it locked down. Make sure that this actually works. I don't understand your first two decisions for me? What is your recommendation and why?"
+- **Decided:**
+  - The Chronosia design thread stays a claude.ai project thread, and Marc carries its files.
+  - Automation (a Claude Code design thread) waits until the process is locked down.
+- **How the main thread makes sure it works:**
+  - every handoff's claims about the game are checked in the game before anything is built from it;
+  - only final passes are built, from their "For Claude Code" part;
+  - after a build, a short build note goes back through Marc, so the design thread can read the build against its pass;
+  - every build is checked by typing every doing word at every thing on every painted screen.
+- **The two decisions, explained again in plain words:** the class link meanwhile, and the engine part of the talk fix (see the main thread's answer of 11 December).
+- **Marc (11 December, later):** "The students will be in there this weekend. So no one's playing it. So there's no need to worry about what's happening right now for the students." Read as: no students play this weekend. The class link stays at 135 with no rush; it moves only when the fixes are ready and checked. Decision 1 is closed this way.
+- **Marc (11 December):** "We Should wait." The talk fix (the code half too) waits for the design thread's lines. Nothing is built for Chronosia until then.
+
+- **More cards, and the next 20 hours (Marc, 11 December, evening).** "Meanwhile. Anything else we can do? I think we need more cards. More than just 100 or so. Anything else we can do while waiting to see how the world builder works with new constraints? I have a lot of tokens to maximize in the next 20 hours. Optimizing game play?"
+  - Read: the pause of 11 December is over. Chronosia still waits ("We should wait").
+  - Started (nothing in them changes the game; each writes a report):
+    - a full test run of 142 (the main thread, `scratchpad/run142`), to get ready for the next class move;
+    - three fresh reviewers: every thing and every verb in every place but Chronosia (`session_0175gYCWY8zboMA4zsubQJga`, branch `claude/review-verbs-2026-12-11`); play as a child at three sizes (`session_0175gYCVvJU87okxZwKMaoLd`, `claude/review-child-play-2026-12-11`); every line of words, against "shorter is not simpler" (`session_0175gYCTvt8dU6B7yfniBqNL`, `claude/review-words-2026-12-11`).
+  - Resumed (decided work): the Tamber builder verifies 141.1; the story builder finishes 134.4, then 134.5 (the "You earn a card" lines go on the station, Galactic Trade and the small worlds, as decided on 10 December).
+  - Cards: the battles-end builder drafts, as [Proposal] only, the cards needed at any size (to size A's counts), re-checks the 29 November sample against the 5 December AP change, and runs the balance battles.
+  - Asked Marc: the card set's size (pick 250) and his answers on the sample page; whether the new worlds' unfinished slices (Pomberra 137, Hethra 139) finish now or wait for the design method.
+- **"Your pick is fine" (Marc, 11 December, evening), to the two decisions above.**
+  - Decided [Source]: the card set grows to **250 battle cards** (125 common, 88 rare, 37 epic; 157 new). The 29 November sample page: the battle builder's own picks stand (he did not mark it card by card).
+  - Decided [Source]: the half-built new worlds (Pomberra 137, Hethra 139) **wait** until the world-design method has worked on Chronosia.
+  - Still asked: the plan's other picks (Galaxy Grater as the card he remembered; the new-step epics, all but Neutron Nuke; the starter pack's epic and rare only from cards with no new step).
+  - Cost noted to Marc: the new cards also go into the card list on his server (one file update by him).

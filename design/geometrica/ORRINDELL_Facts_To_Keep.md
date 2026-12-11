@@ -29,6 +29,7 @@
 - **The helpers** pass on the light the Moonwell misses [Draft B].
 - **The Notched Glass** is a setting piece. It holds a panel at its true tilt. Without it, a panel hangs, but points the wrong way [Draft B].
 - **The pool** at the centre of Hollowreach never hardens or softens [Draft B].
+- **The binding cord** comes on four spools the same size, each with Ostra's tag giving its length in cell edges; Ostra sends them with Tib [Decided: the conductor, 11 December]. The game draws the tags' numbers.
 - **The Reed Causeway** is long and safe. **The Leaning Stones** are short, with shadows to cross [Draft B].
 
 ## The mystery's truth (writers only: never told to the child, only found)
