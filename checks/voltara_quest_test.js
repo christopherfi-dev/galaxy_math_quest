@@ -55,9 +55,9 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     expect(await say('go east'), /too wide|need a way/, 'the river blocks you');
     expect(await say('talk fish'), /hungry/, 'the Gumblefish is hungry');
     expect(await say('give fruit to fish'), /stones rise/, 'feed the Gumblefish');
-    await say('talk fish'); expect(await p.textContent('#toy .eyebrow'), /See it first/, 'the idea is shown before the question'); await shot('2_river_demo'); await p.click('#try');
+    await say('talk fish'); expect(await p.textContent('#toy .eyebrow'), /The Sparkling River/, 'the line is shown first'); expect(await p.textContent('#toy'), /^(?![\s\S]*nearest hundred is)/, '[144] no finished answer before the first hop'); await shot('2_river_demo'); await p.click('#try');
     for (let i = 0; i < 4; i++) { const n = nums(await q())[0], lo = Math.floor(n / 100) * 100, ans = n - lo >= 50 ? lo + 100 : lo;
-      if (i === 0) { await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Splash/, 'a wrong stone'); await shot('3_river_stone'); }
+      if (i === 0) { await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Splash/, 'a wrong stone'); await shot('3_river_stone'); await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Let's look together, at \d+\./, '[144] a second miss on a stone: an example on a different number'); expect(await msg(), new RegExp(`^(?![\\s\\S]*at ${n}\\.)`), '[144] the example is not the child\'s number'); }
       if (i === 3 && n % 100 !== 50) bad.push(name + ': the last stone should be a halfway number');
       await p.click(`#toy .opt[data-n="${ans}"]`); await p.waitForTimeout(150); }
     await idle(); expect(await last(), /far bank/, 'crossing the river');

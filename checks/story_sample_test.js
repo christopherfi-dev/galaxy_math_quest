@@ -408,7 +408,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     want(`${name}: the plan table's first step: Lumi asks, and no maths word before the first try`, await p.evaluate(() => /Lumi: "A quick answer first\. Which hundred is each street closest to\?"/.test($('toy').innerText) && !/Maths word|Round each/i.test($('toy').innerText)), await p.evaluate(() => $('toy').innerText.slice(0, 200)));
     const fillS = async vals => { await p.evaluate(vals => { const ins = [...document.querySelectorAll('#toy .code input')]; vals.forEach((v, i) => ins[i].value = String(v)); $('try').click(); }, vals); await sleep(150); return msg(); };
     let s1 = await fillS([700, 900, 600]); want(`${name}: a first miss: Lumi says what the answer did`, s1 === 'Lumi tilts her head. "700? I think it\'s more than that."', s1);
-    s1 = await fillS([700, 900, 600]); want(`${name}: a second miss: help, in Lumi's voice`, /^Lumi: "Let's look together\. 750 is halfway\./.test(s1), s1);
+    s1 = await fillS([700, 900, 600]); want(`${name}: a second miss: help, in Lumi's voice, on a different number (no street's answer)`, /^Lumi: "Let's look together\. Here is a different number: 320\./.test(s1) && !/750|880|590|800|900|600/.test(s1.replace(/Now look at our three streets[\s\S]*$/, '')), s1);
     await fillS([800, 900, 600]);
     want(`${name}: the plan table writes the sum; Lumi's words only ask (the main thread's decision 10)`, await p.evaluate(() => /^800 \+ 900 \+ 600 =$/.test(($('toy').querySelector('.vsum') || {}).textContent || '') && !/[+−=]/.test(($('toy').querySelector('.q') || {}).textContent || '')), await p.evaluate(() => $('toy').innerText));
     for (const v of [[2300], [600], [2220]]) await fillS(v);
