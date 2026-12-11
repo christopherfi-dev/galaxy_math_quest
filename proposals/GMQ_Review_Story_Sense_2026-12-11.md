@@ -120,7 +120,7 @@ Nothing gives the answer away. The pieces carry their own lengths ("¼ m", "½ m
 
 1. **Blocking: the Bag menu shows only 7 things.** "Try something from your Bag" lists the first seven. A child who takes everything (Marc: "you want to take everything" [Source]) reaches the frozen door with 10 things, and the warm plug is not on the list. Typed "put plug in socket" fails too. I had to drop three things to finish. Code: `tmBagTry`, `its.slice(0, 7)`.
 2. **Reopening loses the next part of the story.** After closing and opening the game: the arrival's second and third lines ("Go on") are gone; the rest of Ilvo's memory is gone; an open puzzle closes, and the done-together example is lost, while the miss count is kept, so the next try jumps straight into an example.
-3. **"Pick your cadet" over a saved game: most likely our set-up, not the game.** In our runs, about 1 reopen in 4 showed the cadet picker. Once, my whole Tamber game came back at the start with an empty Bag. **[Correction, late 11 December]** Most likely our test set-up, not the game: every run closed the saved Chromium profile within about a second of a localStorage write, and we never read the store at the moment the picker showed. The Tamber builder's 76 reopens with the CPU slowed 6 times lost nothing. The exact set-up has gone to the Tamber builder.
+3. **"Pick your cadet" over a saved game: most likely our set-up, not the game.** In our runs, about 1 reopen in 4 showed the cadet picker, and once my whole Tamber game came back at the start. Our test closed the browser within about a second of each save, before the save had reached the disk. We never looked at what was stored at the moment the picker showed. The Tamber builder reopened a saved game 76 times with the CPU slowed 6 times and lost nothing. Neither of us has tried it on a real iPad. **[Correction, late 11 December]**
 4. **Stones float in the balance.** Stones put in the share balance's pan are drawn in a row beside the pan, not in it.
 
 ### 1.10 What could prove me wrong, and what I could not check
@@ -1015,7 +1015,7 @@ Not played: the other 12 tasks, a whole part fitted (I read the code for what is
 - Six worlds were played by helpers. I checked their two strongest claims myself (the Ossaline fault, and their quotes where I met the same lines); I did not replay their worlds.
 - Endings marked "not played" (Tally, Orrindell, the station's launch) were read in the code or the notes.
 - Every play was at iPad sideways only, with the reading cards off (Xylophora's helper also played with them on). Upright and phone were not checked.
-- All four reviewers saw "Pick your cadet" over a stored game in about 1 reopen in 4. This is most likely our test set-up (see 1.9, item 3), not the game.
+- All four reviewers saw "Pick your cadet" over a stored game in about 1 reopen in 4. This was most likely our set-up, not the game: the browser was closed within about a second of each save, before the save reached the disk. The Tamber builder's 76 reopens lost nothing. It has not been tried on a real iPad (see 1.9, item 3).
 
 ## Appendix: faults met in the other worlds (from the helpers)
 
