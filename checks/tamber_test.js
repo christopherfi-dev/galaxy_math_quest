@@ -343,5 +343,5 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('J under the box, a tap does nothing', !(await t.btns()).length); await p.evaluate(() => { NET.moved = false; });
   want('no page errors in the play-through', !errs.length, errs.join(' | '));
   await b.close();
-  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS'));
+  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exitCode = bad.length ? 1 : 0;
 })().catch(e => { console.log(e); console.log('RESULT: FAIL'); process.exit(1); });
