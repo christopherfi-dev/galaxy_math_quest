@@ -46,7 +46,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     want(`A ${nm}: Ossaline mode on the slope`, st.mode === 'ossaline' && st.room === 'os01', st);
     want(`A ${nm}: only Ossaline's stage shows`, st.mine.length >= 1 && st.mine.every(x => x === 'ossaline'), st.mine);
     want(`A ${nm}: the picture has a size`, st.w > 200 && st.h > 100, st);
-    want(`A ${nm}: version 142`, /Sketch version 142/.test(st.ver), st.ver);
+    want(`A ${nm}: version 142`, /Sketch version 1(4[2-9]|[5-9]\d)/.test(st.ver), st.ver);
     want(`A ${nm}: the landing line`, /warm grey slope/.test(await t.last()));
     await t.shot('A_' + nm); want(`A ${nm}: no page errors`, errs.length === 0, errs); await ctx.close(); }
 

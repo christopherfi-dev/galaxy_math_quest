@@ -2757,6 +2757,8 @@ These are Marc's words, tidied. They are not on the form above.
   2. the ship report's part lines;
   3. AERO codes in the report children read;
   4. the DRAFT naming lines, for the story editor.
+
+- **11 December, version 143.1 built (the Stardust builder): whole sentences.** 44 clipped or hard lines outside Tally, Tamber and Chronosia are now whole sentences. One question for Marc: the name "The Unit Alignment Matrix" on Brindaro (keep it with a line that says what it does, or a plain name). The card texts go to the battle thread. Note: `proposals/GMQ_Build_143_1_v1_2026-12-11.md`.
 ### 11 December, evening: version 144, the review's help rows (the help-after-a-miss builder, from the main thread)
 
 - **Asked (the main thread):** fix the 78 rows of kinds 4, 5 and 6 in the review of every line, severity 1 first; whole sentences (Marc, 11 December: "Broken English is not helpful"); help after a miss (Marc, 8 December); never give an answer away; story decisions on a list for Marc; Chronosia left alone.

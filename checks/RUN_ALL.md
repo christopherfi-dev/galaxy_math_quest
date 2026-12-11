@@ -688,6 +688,7 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - the trainer's 17 rules at three places name no maths before the first try;
   - the small-world locks name no maths on 2,000 seeds.
   - Changed: `trainer_paths_test.js` (the perimeter question must not say perimeter; the word comes after the first right answer), `xylophora_test.js`, `xylophora_shapes_test.js`, `visible_data/named.py`.
+- **Version 143.1 (11 December, the Stardust builder): whole sentences.** Tests changed for the new lines: `battle_wired_test.js`, `galactic_trade_test.js`, `geometrica_test.js` and `xylophora_test.js`.
 - **Version 142.1 (the builder):** `save_guard_test.js` 20 checks. New:
   - the store empty at boot: writes held, then a reload into the child's game;
   - the 'storage' event;
