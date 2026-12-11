@@ -1,0 +1,352 @@
+[
+{
+"id": "X08",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Triple Drive",
+"badge": "",
+"text": "Triple your ship's AP for this attack.",
+"ops": [
+{
+"op": "atk_triple"
+}
+],
+"maths": "",
+"new_step": "multiply the AP by 3 (Doubling Drive does 2)",
+"from": "draft v3, 11 December: idea X08; Marc 2023 (Prime Number Powerhouse); the sample",
+"pic": "triple-drive",
+"picture": "three cannons firing as one",
+"status": "new step (Marc)"
+},
+{
+"id": "A72",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Comet Volley",
+"badge": "",
+"text": "You attack. Then 2 more hits of 5 go past the enemy shield.",
+"ops": [
+{
+"op": "atk_volley",
+"n": 5,
+"parts": 2
+}
+],
+"maths": "",
+"new_step": "extra hits after the attack that go past the Main Shield",
+"from": "draft v3, 11 December: the plan; the sample",
+"pic": "comet-volley",
+"picture": "a big comet and two small ones",
+"status": "new step (Marc)"
+},
+{
+"id": "A73",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Turnabout",
+"badge": "",
+"text": "Add the enemy ship's AP to your attack.",
+"ops": [
+{
+"op": "atk_foe_ap"
+}
+],
+"maths": "",
+"new_step": "read the other ship's AP into your attack",
+"from": "draft v3, 11 December: the plan",
+"pic": "turnabout",
+"picture": "two arrows turning round",
+"status": "new step (Marc)"
+},
+{
+"id": "D90",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Shield Swap",
+"badge": "",
+"text": "Your Main Shield and the enemy Main Shield change places.",
+"ops": [
+{
+"op": "shield_swap"
+}
+],
+"maths": "",
+"new_step": "swap the two Main Shield numbers",
+"from": "draft v3, 11 December: the plan; the sample",
+"pic": "shield-swap",
+"picture": "two shields trading places",
+"status": "new step (Marc)"
+},
+{
+"id": "S25",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Ten-or-Less",
+"badge": "",
+"text": "Spy! Every enemy part with 10 HP or less goes to 0.",
+"ops": [
+{
+"op": "spy_cut",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "a Spy that compares each part with a number",
+"from": "draft v3, 11 December: the plan",
+"pic": "ten-or-less",
+"picture": "a ruler cutting at 10",
+"status": "new step (Marc)"
+},
+{
+"id": "X06",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Mirror Moon",
+"badge": "",
+"text": "Half of the attack on you turns round and hits the attacker.",
+"ops": [
+{
+"op": "mirror_half"
+}
+],
+"maths": "",
+"new_step": "an attack that turns round; half of an odd number",
+"from": "draft v3, 11 December: idea X06; the plan",
+"pic": "mirror-moon",
+"picture": "a moon like a mirror",
+"status": "new step (Marc)"
+},
+{
+"id": "A74",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Countdown Cannon",
+"badge": "",
+"text": "Add 10 for each round played so far.",
+"ops": [
+{
+"op": "atk_per_round",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "read the round number into the attack",
+"from": "draft v3, 11 December: the plan",
+"pic": "countdown-cannon",
+"picture": "a cannon with a counting clock",
+"status": "new step (Marc)"
+},
+{
+"id": "R49",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Exponential Energy",
+"badge": "",
+"text": "Double the HP of each working part. Never past full.",
+"ops": [
+{
+"op": "repair_double"
+}
+],
+"maths": "",
+"new_step": "double each part, capped at full",
+"from": "draft v3, 11 December: Marc's 2023 epic; the sample",
+"pic": "exponential-energy",
+"picture": "hearts splitting into two",
+"status": "new step (Marc)"
+},
+{
+"id": "R50",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Multiverse Swap",
+"badge": "",
+"text": "Swap one of your parts with the same part of the enemy ship.",
+"ops": [
+{
+"op": "part_swap"
+}
+],
+"maths": "",
+"new_step": "trade one part between the ships",
+"from": "draft v3, 11 December: Marc's 2023 epic",
+"pic": "multiverse-swap",
+"picture": "two ships swapping one part",
+"status": "new step (Marc)"
+},
+{
+"id": "X05",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Card Grab",
+"badge": "",
+"text": "Add 10 to your attack. The enemy loses one card from their hand.",
+"ops": [
+{
+"op": "atk_add_grab",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "take a card out of the other hand (Marc: once, or a smaller hand for good?)",
+"from": "draft v3, 11 December: idea X05; Marc's 2023 Black Hole Bomb",
+"pic": "card-grab",
+"picture": "a hand grabbing a card",
+"status": "new step (Marc)"
+},
+{
+"id": "R51",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Phoenix Crew",
+"badge": "",
+"text": "Bring back every lost part. Each one returns with 10 HP, or its full HP if that is less.",
+"ops": [
+{
+"op": "revive_all_cap",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "bring back parts, never past full (Comeback Crew brings 5)",
+"from": "draft v3, 11 December: the plan",
+"pic": "phoenix-crew",
+"picture": "a crew rising in a bird of fire",
+"status": "new step (Marc)"
+},
+{
+"id": "X03",
+"group": "battle card",
+"type": "guard",
+"rarity": "epic",
+"name": "Signal Jammer",
+"badge": "",
+"text": "The enemy's card does nothing this round.",
+"ops": [
+{
+"op": "jam"
+}
+],
+"maths": "",
+"new_step": "one card stops another (it would also stop a Spy)",
+"from": "draft v3, 11 December: idea X03",
+"pic": "signal-jammer",
+"picture": "a dish sending out jamming waves",
+"status": "new step (Marc)"
+},
+{
+"id": "X04",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Power Cut",
+"badge": "",
+"text": "Spy! Choose one enemy part. For one round it counts as lost.",
+"ops": [
+{
+"op": "spy_off",
+"rounds": 1
+}
+],
+"maths": "",
+"new_step": "a part switched off for a round, not at 0 HP",
+"from": "draft v3, 11 December: idea X04",
+"pic": "power-cut",
+"picture": "a plug pulled out",
+"status": "new step (Marc)"
+},
+{
+"id": "A75",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Space Dice",
+"badge": "",
+"text": "Roll a dice. Add 10 times the number to your attack.",
+"ops": [
+{
+"op": "atk_dice",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "a dice roll from the battle's own dice (the same on both iPads)",
+"from": "draft v3, 11 December: new: times tables of 10",
+"pic": "space-dice",
+"picture": "a glowing dice",
+"status": "new step (Marc)"
+},
+{
+"id": "S26",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Rounding Ray",
+"badge": "",
+"text": "Spy! Round every enemy part down to its ten (17 becomes 10, 9 becomes 0).",
+"ops": [
+{
+"op": "spy_round_down",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "round each part down to the ten below",
+"from": "draft v3, 11 December: new: rounding down to tens",
+"pic": "rounding-ray",
+"picture": "a ray with a number line",
+"status": "new step (Marc)"
+},
+{
+"id": "S27",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Half-Life Beam",
+"badge": "",
+"text": "Spy! Every enemy part loses half its HP (the smaller half).",
+"ops": [
+{
+"op": "spy_half"
+}
+],
+"maths": "",
+"new_step": "halve each part; the smaller half for odd numbers",
+"from": "draft v3, 11 December: new: halving",
+"pic": "half-life-beam",
+"picture": "a beam cutting hearts in half",
+"status": "new step (Marc)"
+},
+{
+"id": "D91",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Gravity Well",
+"badge": "",
+"text": "The enemy's attack this round becomes 10.",
+"ops": [
+{
+"op": "atk_set_foe",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "set the other ship's attack to a number",
+"from": "draft v3, 11 December: new",
+"pic": "gravity-well",
+"picture": "a swirl pulling a beam down to a trickle",
+"status": "new step (Marc)"
+}
+]

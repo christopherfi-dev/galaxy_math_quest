@@ -140,6 +140,51 @@ DRAFT = [
   ('Huddle Up', 'defence', 'rare', [BL(6), RA(3)], 'parts huddled behind a wall', 'new'),
   ('Dome Doctor', 'defence', 'rare', [SH(12), R1(6)], 'a doctor fixing a dome', 'new'),
   ('Glow and Grow', 'defence', 'rare', [SH(10), RA(2)], 'a glowing shield with sprouting hearts', 'new'),
+  # ---- SIZE B (Marc, 11 December: "Your pick is fine"): 25 more common twins, at middle numbers ----
+  ('Star Pinball', 'attack', 'common', [A(7)], 'a ship bouncing a star like a pinball', 'new'),
+  ('Rocket Relay', 'attack', 'common', [A(9)], 'two rockets passing a spark', 'new'),
+  ('Laser Lasso', 'attack', 'common', [A(10)], 'a loop of laser light', 'new'),
+  ('Sunflare Shot', 'attack', 'common', [A(11)], 'a shot of sun flare', 'new'),
+  ('Clockwise Cannon', 'attack', 'common', [A(12)], 'a cannon turning like a clock hand to 12', 'new'),
+  ('Squadron Salute', 'attack', 'common', [{'op': 'atk_per_part', 'n': 2}], 'every part saluting with a spark', 'new'),
+  ('Snow Fort', 'defence', 'common', [BL(8)], 'a fort of space snow', 'new'),
+  ('Cushion Comet', 'defence', 'common', [BL(9)], 'a comet as soft as a cushion', 'new'),
+  ('Tin-Can Wall', 'defence', 'common', [BL(10)], 'a wall of ten tin cans', 'new'),
+  ('Hedge of Stars', 'defence', 'common', [BL(11)], 'a hedge with stars for leaves', 'new'),
+  ('Egg-Box Wall', 'defence', 'common', [BL(12)], 'a wall shaped like a box of 12 eggs', 'new'),
+  ('Nebula Net', 'defence', 'common', [BL(13)], 'a net of glowing gas', 'new'),
+  ('Soap Film', 'defence', 'common', [SH(8)], 'a shining soap film over a shield', 'new'),
+  ('Sunrise Shell', 'defence', 'common', [SH(10)], 'a shell glowing like sunrise', 'new'),
+  ('Halo Bloom', 'defence', 'common', [SH(12)], 'a halo opening like a flower', 'new'),
+  ('Crystal Coat', 'defence', 'common', [SH(15)], 'a coat of crystal on a shield', 'new'),
+  ('Patch Puppy', 'repair', 'common', [R1(7)], 'a robot puppy carrying a patch', 'new'),
+  ('Bolt Buddy', 'repair', 'common', [R1(8)], 'a friendly bolt with arms', 'new'),
+  ('Gear Grease', 'repair', 'common', [R1(9)], 'a tin of grease on a gear', 'new'),
+  ('Tool Belt', 'repair', 'common', [R1(10)], 'a belt with ten tools', 'new'),
+  ('Tape Spinner', 'repair', 'common', [R1(11)], 'a roll of tape spinning', 'new'),
+  ('Cheer Squad', 'repair', 'common', [RA(3)], 'little robots cheering on every part', 'new'),
+  ('Peek Drone', 'spy', 'common', [SPY(3, 1)], 'a drone peeking round a corner', 'new'),
+  ('Static Twins', 'spy', 'common', [SPY(2, 2)], 'two crackling sparks', 'new'),
+  ('Gremlin Dust', 'spy', 'common', [SPY(1, 3)], 'a pinch of sparkling dust', 'new'),
+  # ---- SIZE B: 18 more rares, all new effects ----
+  ('Triple-Nine Strike', 'attack', 'rare', [A(27)], 'three beams of nine', 'new'),
+  ('Leap-Day Blast', 'attack', 'rare', [A(29)], 'a calendar page for 29 February, blasting', 'new'),
+  ('Three-Week Wall', 'defence', 'rare', [BL(21)], 'a wall of three rows of seven', 'new'),
+  ('Glacier Gate', 'defence', 'rare', [BL(23)], 'a gate of blue ice', 'new'),
+  ('Alphabet Wall', 'defence', 'rare', [BL(26)], 'a wall of 26 letter blocks', 'new'),
+  ('February Fort', 'defence', 'rare', [BL(28)], 'a fort with 28 windows', 'new'),
+  ('Dice Dome', 'defence', 'rare', [SH(21)], 'a dome dotted like a dice (21 dots)', 'new'),
+  ('Twin Thirteen Dome', 'defence', 'rare', [SH(26)], 'two domes of 13 panels', 'new'),
+  ('Nine and Nine', 'attack', 'rare', [A(9), BL(9)], 'a ship firing nine and blocking nine', 'new'),
+  ('Double and Half', 'attack', 'rare', [A(14), BL(7)], 'a big beam and a small wall', 'new'),
+  ('Tens Twice', 'attack', 'rare', [A(10), R1(10)], 'a beam and a heart, each with 10', 'new'),
+  ('Rally Horn', 'attack', 'rare', [A(8), RA(2)], 'a horn calling the crew', 'new'),
+  ('Crew Chorus', 'attack', 'rare', [A(4), RA(3)], 'a crew singing while firing', 'new'),
+  ('Steady Eights', 'defence', 'rare', [BL(8), R1(8)], 'a wall and a heart, each with 8', 'new'),
+  ('Shelter and Splint', 'defence', 'rare', [BL(14), R1(7)], 'a shelter and a splint', 'new'),
+  ('Dome and Dressing', 'defence', 'rare', [SH(8), R1(8)], 'a dome with a bandage', 'new'),
+  ('Sunny Dome', 'defence', 'rare', [SH(12), RA(3)], 'a sunny dome with small hearts', 'new'),
+  ('Hold Fast', 'defence', 'rare', [BL(12), RA(2)], 'a ship holding on tight', 'new'),
   # ---- EPICS within today's rules (the set check passes them) ----
   ('Meteor Shower', 'spy', 'epic', [SPY(5, 4)], 'four meteors falling at once', 'new'),
   # ---- EPICS that need no new step, but need Marc to OK a set rule (an epic may use a common op at a size no common or rare reaches) ----
@@ -150,25 +195,58 @@ DRAFT = [
   ('Cosmic Barrier', 'defence', 'epic', [SH(40)], 'a huge shield of stars', "Marc's 2023 epic"),
   ('Subtraction Sovereign', 'defence', 'epic', [BL(50)], 'a crown with a minus sign on it', "Marc's 2023 epic"),
   ('Starburst Swarm', 'spy', 'epic', [SPY(6, 5)], 'a star bursting into five sparks', 'the plan of 29 November (Supernova: 6 on every part)'),
+  ('Star Surgeon', 'repair', 'epic', [R1(50)], 'a surgeon robot with a star on its cap', 'new (a part never goes past its full HP)'),
+  ('Fleet Barrage', 'attack', 'epic', [{'op': 'atk_per_part', 'n': 10}], 'every part of a ship firing a big shot', 'new (10 for each working part: up to 50)'),
+]
+
+# ---- EPICS WITH A NEW STEP (new battle code; each waits on Marc's word). A separate list, so they can go in or out.
+# (id or None, name, type, words, the proposed op, what the new step is, picture, where it comes from)
+NEWSTEP = [
+  ('X08', 'Triple Drive', 'attack', "Triple your ship's AP for this attack.", {'op': 'atk_triple'}, 'multiply the AP by 3 (Doubling Drive does 2)', 'three cannons firing as one', 'idea X08; Marc 2023 (Prime Number Powerhouse); the sample'),
+  (None, 'Comet Volley', 'attack', 'You attack. Then 2 more hits of 5 go past the enemy shield.', {'op': 'atk_volley', 'n': 5, 'parts': 2}, 'extra hits after the attack that go past the Main Shield', 'a big comet and two small ones', 'the plan; the sample'),
+  (None, 'Turnabout', 'attack', "Add the enemy ship's AP to your attack.", {'op': 'atk_foe_ap'}, "read the other ship's AP into your attack", 'two arrows turning round', 'the plan'),
+  (None, 'Shield Swap', 'defence', 'Your Main Shield and the enemy Main Shield change places.', {'op': 'shield_swap'}, 'swap the two Main Shield numbers', 'two shields trading places', 'the plan; the sample'),
+  (None, 'Ten-or-Less', 'spy', 'Spy! Every enemy part with 10 HP or less goes to 0.', {'op': 'spy_cut', 'n': 10}, 'a Spy that compares each part with a number', 'a ruler cutting at 10', 'the plan'),
+  ('X06', 'Mirror Moon', 'defence', 'Half of the attack on you turns round and hits the attacker.', {'op': 'mirror_half'}, 'an attack that turns round; half of an odd number', 'a moon like a mirror', 'idea X06; the plan'),
+  (None, 'Countdown Cannon', 'attack', 'Add 10 for each round played so far.', {'op': 'atk_per_round', 'n': 10}, 'read the round number into the attack', 'a cannon with a counting clock', 'the plan'),
+  (None, 'Exponential Energy', 'repair', 'Double the HP of each working part. Never past full.', {'op': 'repair_double'}, 'double each part, capped at full', 'hearts splitting into two', "Marc's 2023 epic; the sample"),
+  (None, 'Multiverse Swap', 'repair', 'Swap one of your parts with the same part of the enemy ship.', {'op': 'part_swap'}, 'trade one part between the ships', 'two ships swapping one part', "Marc's 2023 epic"),
+  ('X05', 'Card Grab', 'attack', 'Add 10 to your attack. The enemy loses one card from their hand.', {'op': 'atk_add_grab', 'n': 10}, 'take a card out of the other hand (Marc: once, or a smaller hand for good?)', 'a hand grabbing a card', "idea X05; Marc's 2023 Black Hole Bomb"),
+  (None, 'Phoenix Crew', 'repair', 'Bring back every lost part. Each one returns with 10 HP, or its full HP if that is less.', {'op': 'revive_all_cap', 'n': 10}, 'bring back parts, never past full (Comeback Crew brings 5)', 'a crew rising in a bird of fire', 'the plan'),
+  ('X03', 'Signal Jammer', 'guard', "The enemy's card does nothing this round.", {'op': 'jam'}, 'one card stops another (it would also stop a Spy)', 'a dish sending out jamming waves', 'idea X03'),
+  ('X04', 'Power Cut', 'spy', 'Spy! Choose one enemy part. For one round it counts as lost.', {'op': 'spy_off', 'rounds': 1}, 'a part switched off for a round, not at 0 HP', 'a plug pulled out', 'idea X04'),
+  (None, 'Space Dice', 'attack', 'Roll a dice. Add 10 times the number to your attack.', {'op': 'atk_dice', 'n': 10}, 'a dice roll from the battle\'s own dice (the same on both iPads)', 'a glowing dice', 'new: times tables of 10'),
+  (None, 'Rounding Ray', 'spy', 'Spy! Round every enemy part down to its ten (17 becomes 10, 9 becomes 0).', {'op': 'spy_round_down', 'n': 10}, 'round each part down to the ten below', 'a ray with a number line', 'new: rounding down to tens'),
+  (None, 'Half-Life Beam', 'spy', 'Spy! Every enemy part loses half its HP (the smaller half).', {'op': 'spy_half'}, 'halve each part; the smaller half for odd numbers', 'a beam cutting hearts in half', 'new: halving'),
+  (None, 'Gravity Well', 'defence', "The enemy's attack this round becomes 10.", {'op': 'atk_set_foe', 'n': 10}, "set the other ship's attack to a number", 'a swirl pulling a beam down to a trickle', 'new'),
 ]
 PREFIX = {'attack': 'A', 'defence': 'D', 'repair': 'R', 'spy': 'S'}
 used = {c['id'] for k in ('cards', 'parts', 'upgrades', 'ideas') for c in TODAY[k]}
 nxt = {}
 for p in PREFIX.values(): nxt[p] = max(int(i[1:]) for i in used if i[0] == p and i[1:].isdigit()) + 1
-RULE_OK = {'Quantum Overload', 'Black Hole Blast', 'Galaxy Grater', 'Auto-Repair System', 'Cosmic Barrier', 'Subtraction Sovereign', 'Starburst Swarm'}
+RULE_OK = {'Quantum Overload', 'Black Hole Blast', 'Galaxy Grater', 'Auto-Repair System', 'Cosmic Barrier', 'Subtraction Sovereign', 'Starburst Swarm', 'Star Surgeon', 'Fleet Barrage'}
 NEED = {'atk_add': 'Weapons', 'block': 'Shield Generator', 'shield_add': 'Shield Generator', 'repair_one': 'Power Module', 'repair_all': 'Power Module'}   # as today's two-job cards (A10, D08 ...)
 out = []
 for name, typ, rar, ops, pic, frm in DRAFT:
     p = PREFIX[typ]; cid = '%s%d' % (p, nxt[p]); nxt[p] += 1
     badge, text, maths = one(ops[0]) if len(ops) == 1 else two(ops[0], ops[1])
     twin = SAME.get((json.dumps(ops, sort_keys=True), rar))
+    if not twin: SAME[(json.dumps(ops, sort_keys=True), rar)] = {'id': cid, 'name': name}   # a later draft card that does the same is its twin
     status = 'needs a set rule (Marc)' if name in RULE_OK else ('twin of %s %s' % (twin['id'], twin['name']) if twin else 'new effect')
     out.append({'id': cid, 'group': 'battle card', 'type': typ, 'rarity': rar, 'name': name, 'badge': badge, 'text': text, 'ops': ops, 'maths': maths,
                 'from': 'draft v3, 11 December: ' + frm, 'pic': name.lower().replace(' ', '-').replace("'", ''), 'picture': pic, 'status': status})
     if len(ops) == 2: out[-1]['needs'] = 'Needs %s and %s' % (NEED[ops[0]['op']], NEED[ops[1]['op']])
 json.dump(out, open(os.path.join(HERE, 'GMQ_Card_Set_Draft_v3_cards.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+ns = []
+for xid, name, typ, text, op, step, pic, frm in NEWSTEP:
+    if xid: cid = xid
+    else: p = PREFIX.get(typ, 'G'); cid = '%s%d' % (p, nxt[p]); nxt[p] += 1
+    ns.append({'id': cid, 'group': 'battle card', 'type': typ, 'rarity': 'epic', 'name': name, 'badge': '', 'text': text, 'ops': [op], 'maths': '', 'new_step': step,
+               'from': 'draft v3, 11 December: ' + frm, 'pic': name.lower().replace(' ', '-'), 'picture': pic, 'status': 'new step (Marc)'})
+json.dump(ns, open(os.path.join(HERE, 'GMQ_Card_Set_Draft_v3_new_steps.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 with open(os.path.join(HERE, 'GMQ_Card_Set_Draft_v3_2026-12-11.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f); w.writerow(['id', 'name', 'type', 'rarity', 'badge', 'words on the card', 'ops', 'what the child works out', 'needs (two jobs)', 'picture words', 'status', 'where it comes from'])
     for c in out: w.writerow([c['id'], c['name'], c['type'], c['rarity'], c['badge'], c['text'], json.dumps(c['ops']), c['maths'], c.get('needs', ''), c['picture'], c['status'], c['from']])
+    for c in ns: w.writerow([c['id'], c['name'], c['type'], c['rarity'], c['badge'], c['text'], json.dumps(c['ops']), 'new step: ' + c['new_step'], '', c['picture'], c['status'], c['from']])
 from collections import Counter
-print(len(out), Counter(c['rarity'] for c in out), Counter(c['status'].split(' ')[0] for c in out))
+print(len(out), Counter(c['rarity'] for c in out), Counter(c['status'].split(' ')[0] for c in out), 'new-step epics:', len(ns))
