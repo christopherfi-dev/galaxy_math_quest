@@ -39,7 +39,7 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     expect(await say('name ship shit'), /will not stick|Kind words only/, 'rude name');
     expect(await say('open hatch'), /wrench/i, 'hatch');
     expect(await say('read sign'), /points to a grey locker/, 'the sign says where the locker is (v125: it no longer teaches typing)');
-    const m = (await say('look crates')).match(/(\d+) rows\. (\d+) crates/), code = m[1] * m[2];
+    const m = (await say('look crates')).match(/(\d+) rows, with (\d+) crates/), code = m[1] * m[2];
     expect(await say(String(code + 1)), /stays shut/, 'wrong locker code typed alone');
     expect(await say(String(code)), /magnet/i, 'locker code typed alone'); if (!(await onScreen('locker'))) bad.push(name + ': the locker is off the screen when you stand at it');
     await shot('1_locker');
@@ -54,7 +54,7 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     expect(await say('launch'), /Launch Bay/, 'launch from the dock');
     // ---- Shield Bay: 3-1 Asteroid Field, 3-2 Energy Grid, 3-3 Shield Calibration (real life)
     await say('go to shield'); await p.waitForTimeout(300);
-    for (let i = 0; i < 4; i++) { const r = (await q()).match(/(\d+) rows\. (\d+) rocks/); await type(r[1] * r[2]); } expect(await last(), /1 of 3 Shield tasks/, 'asteroid field');
+    for (let i = 0; i < 4; i++) { const r = (await q()).match(/(\d+) rows outside the window\. Each row has (\d+) rocks/); await type(r[1] * r[2]); } expect(await last(), /1 of 3 Shield tasks/, 'asteroid field');
     await say('use magnet on grate'); expect(await say('fix robot'), /wakes/i, 'robot'); expect(await say('push poster'), /A switch! Click\. Lights hum far away/, 'the switch behind the poster');
     await say('go to dock'); expect(await say('go gap'), /The lights are on in here\. They hum/, 'the lights are on in the tunnel now'); await say('east'); ok2(await p.evaluate(() => S.room === 'store' && !roomDark() && hereWords().some(w => w[0] === 'chest')), name + ': with the lights on the chest can be seen'); expect(await say('open chest'), /badge/i, 'chest'); await say('go to dock'); await say('go to shield'); await p.waitForTimeout(300);
     expect(await say('talk robot'), /beeps: .*energy grid/i, 'the robot gives the next step'); if (await p.evaluate(() => !!widget)) bad.push(name + ': the robot opened a quiz');

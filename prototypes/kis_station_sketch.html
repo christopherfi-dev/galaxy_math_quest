@@ -2560,7 +2560,7 @@ const whole = () => missing().length ? '' : ' Your ship has all five parts! Go t
 const gemIcon = (i, z) => { const c = GEMC[i][1], k = GEMC[i][2]; return `<svg viewBox="0 0 20 20" width="${z}" height="${z}" aria-hidden="true"><${k === 'round' ? 'circle cx="10" cy="10" r="7"' : k === 'square' ? 'rect x="3.5" y="3.5" width="13" height="13" rx="2"' : `polygon points="${k === 'diamond' ? '10,1 17,10 10,19 3,10' : '10,2 18,17 2,17'}"`} fill="${c}" stroke="#0e1626" stroke-width="1.5"/></svg>`; };
 function startCore() {
   widget = { kind: 'core', tries: 0, miss: 0 }; const was = S.gemTry || [];
-  toy(`<p class="eyebrow">Engine Core · task 1 of 3</p><h3>The Engine Core lock</h3>${storyP('core')}<p class="q">Count the alien artifacts on the floor: the strange things that spilled out. How many of each kind are there?</p>
+  toy(`<p class="eyebrow">Engine Core · task 1 of 3</p><h3>The Engine Core lock</h3>${storyP('core')}<p class="q">Count the alien artifacts on the floor. How many of each kind are there?</p>
     <div class="field codes">${GEMC.map((c, i) => `<label class="code">${gemIcon(i, 26)}<span class="note">${c[0]}</span><input id="g${i}" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="how many ${c[0]}" value="${esc(was[i] || '')}"></label>`).join('')}</div>
     <div class="field"><button class="btn" type="button" id="try">Open the lock</button><button class="btn quiet" type="button" id="leave">Leave and count</button></div><div class="msg" id="msg" role="status"></div>`);
   const box = i => $('g' + i), keep = () => { S.gemTry = GEMC.map((_, i) => box(i).value); save(); };
@@ -17125,7 +17125,8 @@ const OSW = {
   corvel1: 'Corvel Wey turns, red scarf flying. "A traveller! The wheel always told the truth. Always. Now Kettle won\'t fire, and my arm points at nothing."',
   corvel2: '"Six gatherers are out at the salt pans," Corvel says. "They\'ll see the spouts all wrong. Nobody knows which stones are safe."',
   corvelStrip: '"That\'s a gatherer\'s strip!" Corvel says. "Then one of them is over there without it."',
-  corvelAsk: '"Watch them, traveller. The spouts fire one after another, always in the same order. We call that the turning. Tell me the turning as it is now: lay one patch for each fire, in order." He hands you a blank strip and patches.',
+  corvelTurn: '"The spouts fire one after another, always in the same order," Corvel says. "We call that the turning."',      /* [143.1] the word said before it is asked for */
+  corvelAsk: '"Watch them, traveller. Tell me the turning as it is now: lay one patch for each fire, in order." He hands you a blank strip and patches.',
   showHow: 'Corvel lays a gatherer\'s strip beside your blank one. "One patch for each fire, in the order they come." Then he goes back to his wheel.',
   noBoots: 'The crust is too hot through your shoes. Crossing boots would help.',
   notYet: 'Corvel has asked everyone to stay off the Flats until the stones can be trusted.',
@@ -17231,7 +17232,7 @@ function osCorvel() { const p = OSP();
   if (p.p1.solved) return osAsk2();
   if (p.p1.done) return osWheelOpen();
   if (p.f.asked) return osSay('"The spouts, traveller. At the edge of the Flats. One patch for each fire."');
-  const steps = [OSW.corvel1, OSW.corvel2]; if (osHas('strip')) steps.push(OSW.corvelStrip); steps.push(OSW.corvelAsk);
+  const steps = [OSW.corvel1, OSW.corvel2]; if (osHas('strip')) steps.push(OSW.corvelStrip); steps.push(OSW.corvelTurn, OSW.corvelAsk);
   const go = i => osSay(steps[i], i < steps.length - 1 ? [['Go on', () => go(i + 1), 1]] : [['Take the strip and patches', () => { p.f.asked = true; save(); osSay('You take the blank strip and the patches. The spouts are at the edge of the Flats, through the hall.'); }, 1]]);
   go(0); }
 function osFlatsTap(stones) { const p = OSP(); const t = osVis(stones ? 'stones' : 'spouts');
