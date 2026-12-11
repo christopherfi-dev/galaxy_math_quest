@@ -713,4 +713,13 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a card back after a reload;
   - Hint's card the second time.
   - Changed: `xylophora_test.js` (the arrival part; the first nudge).
-- **Version 142.5 (the builder):** `save_guard_test.js` 23 checks. Check 11: 8 reopens with the CPU slowed 6 times (Emulation.setCPUThrottlingRate), and the child's save is never written over. Check 12: the reopened page's store reads empty while another page has the save, and the save is asked for, taken and reloaded into. `commander_note_test.js` writes its planted state to the store directly.
+- **144.2 (11 December, the help-after-a-miss builder):** `node checks/voltara_verbs_test.js` (about 2 minutes): every noun the verbs review found missing on Voltara, on its own screen, with look, look under, behind and in, take, open, push, use and talk (675 commands): never "You do not see that here", never "the your", never a wall or a cobweb out of doors; Lumi by name or colour; the doctor, the actor and the guests answer talk; singulars of places; drop and put down; the rolled rock; take zebra; touch; give fruit to butterfly. `node checks/voltara_verbs_pictures.js`: four answers at three sizes.
+
+- **Version 143.3 (11 December, the Stardust builder): Xylophora, every thing and every doing word.** New `node checks/xylophora_verbs_test.js [folder]` (about 3 minutes). It checks:
+  - the review's 113 Xylophora rows, typed again where the review stood (from `checks/data/review_verbs_xylophora_2026-12-11.json`);
+  - each named thing with each doing word;
+  - the stone and leaves: take, look, use, bag, drop;
+  - taps on the ledge and the ground;
+  - three sizes.
+- **143.2.1 (11 December, the Stardust builder):** `commander_note_test.js` waits 3.3 s after opening, past the 142.1 save hold. The Commander's note is never kept as a card for after a reload.
+- **Version 142.5 (the builder):** `save_guard_test.js` 23 checks. Check 11: 8 reopens with the CPU slowed 6 times (Emulation.setCPUThrottlingRate), and the child's save is never written over. Check 12: the reopened page's store reads empty while another page has the save, and the save is asked for, taken and reloaded into. `commander_note_test.js` writes its planted state to the store directly (this replaces the 3.3 s wait of 143.2.1: 142.5 never writes a game with no progress).

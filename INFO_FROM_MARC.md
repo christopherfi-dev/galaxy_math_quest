@@ -2780,3 +2780,5 @@ These are Marc's words, tidied. They are not on the form above.
 
 
 - **11 December, version 143.2 built (the Stardust builder): arrivals, space and reading cards.** This follows Marc's rule of 1 December, no locked screens of reading. Xylophora no longer has three timed arrival screens: the cadet lands at once, and the story comes in short parts in the words box. Tamber's landing line comes in three parts. Space gives one answer to "what do I do?". A card the child was reading comes back after a reload, and Hint always shows its card. Note: `proposals/GMQ_Build_143_2_v1_2026-12-11.md`.
+
+- **11 December, version 143.3 built (the Stardust builder): Xylophora, every thing and every doing word.** This follows Marc's words of 1 December ("you want to take everything") and 2 December (anything a description names can be looked at). On Xylophora, every thing drawn or named now answers the doing words, and a carried stone or leaf can be put down again. Operation Stardust's mission ship was left alone, because no child can reach it now. Note: `proposals/GMQ_Build_143_3_v1_2026-12-11.md`.
