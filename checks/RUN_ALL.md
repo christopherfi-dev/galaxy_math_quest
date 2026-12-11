@@ -704,3 +704,9 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a card back after a reload;
   - Hint's card the second time.
   - Changed: `xylophora_test.js` (the arrival part; the first nudge).
+- **Version 143.3 (11 December, the Stardust builder): Xylophora, every thing and every doing word.** New `node checks/xylophora_verbs_test.js [folder]` (about 3 minutes). It checks:
+  - the review's 113 Xylophora rows, typed again where the review stood (from `checks/data/review_verbs_xylophora_2026-12-11.json`);
+  - each named thing with each doing word;
+  - the stone and leaves: take, look, use, bag, drop;
+  - taps on the ledge and the ground;
+  - three sizes.
