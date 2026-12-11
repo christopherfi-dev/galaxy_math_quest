@@ -7,6 +7,7 @@
 //   6. names: only made-up space names; each ship name is two words from the game's SHIPNAMES lists, and none is on its "never" list
 //   7. view A: places run in order of wins (then fewer losses); view C: in order of names, no place shown but the viewer's own
 //   8. the record of battles opens for the viewer's own row only (a cadet's iPad), and for every row on the teacher's screen; every line in it is whole sentences
+//  10. ultra cards [Marc, 11 December, night]: the count on each row is the cadet's own list; the record shows which quests, each card marked a placeholder
 //   9. nothing outside this machine is asked for except the game's fonts; no page errors; nothing runs past the screen's edge at any size
 // Run: NODE_PATH=/opt/node-tools/node_modules node checks/class_board_check.js [picture folder]
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
@@ -50,6 +51,10 @@ const bad = []; let n = 0; const want = (l, ok, x) => { n++; console.log((ok ? '
   const OK = ['Nova', 'Orbit', 'Lyra', 'Vega', 'Altair', 'Sirius', 'Rigel', 'Deneb', 'Juno', 'Cosmo', 'Astra', 'Kepler', 'Polaris', 'Mira'];
   const nm = D.BOARD.cadets.filter(c => !OK.includes(c.name) || !(() => { const [a, z, ...rest] = c.ship.split(' '); return !rest.length && SN.first.includes(a) && SN.second.includes(z) && !SN.never.includes(c.ship); })());
   want('6. only made-up space names; every ship name is from the game\'s lists and none is on its "never" list', !nm.length && new Set(D.BOARD.cadets.map(c => c.ship)).size === 14, nm.map(c => c.name + ': ' + c.ship));
+  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+  const uc = await p.evaluate(() => [...document.querySelectorAll('.row')].map(r => ({ id: r.dataset.id, t: r.querySelector('.ultra').textContent })));
+  const ub = D.BOARD.cadets.filter(c => { const t = uc.find(x => x.id === c.id).t, n = c.ultra.length; return t !== (n === 0 ? 'No ultra card yet.' : n === 1 ? 'One ultra card.' : words[n] + ' ultra cards.') || new Set(c.ultra.map(u => u.quest)).size !== n || c.ultra.some(u => !D.BOARD.quests.includes(u.quest)); }).map(c => c.name);
+  want('10. every row shows its ultra card count, the length of the cadet\'s own list (no quest twice, each a quest on the list)', !ub.length, ub);
   // 7: view A
   const A = await p.evaluate(() => [...document.querySelectorAll('.row')].map(r => ({ id: r.dataset.id, place: +(r.querySelector('.place').firstChild.textContent) })));
   const orderOk = A.every((x, k) => { if (!k) return x.place === 1; const a = rec[A[k - 1].id], z = rec[x.id]; return (a.w > z.w || (a.w === z.w && a.l <= z.l)) && (x.place === (a.w === z.w && a.l === z.l ? A[k - 1].place : k + 1)); });
@@ -66,6 +71,10 @@ const bad = []; let n = 0; const want = (l, ok, x) => { n++; console.log((ok ? '
   const kidAll = D.BOARD.battles.filter(x => x.a.id === kid.id || x.b.id === kid.id).length;
   want(`   Lyra's record opens with all ${kidAll} of the cadet's battles, and every line ends as a sentence`, R.on && R.n === kidAll && R.lines.every(t => /[.!?]$/.test(t.trim())) && /^You have had \w+ finished battles?: \w+ won, \w+ lost and \w+ tied\./.test(R.lead) && !/\bno (won|lost|tied)\b/.test(R.lead), R);
   if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, 'board_record_1180.png') }); }
+  // 10
+  const U = await p.evaluate(() => ({ got: [...document.querySelectorAll('.ucard:not(.missing) b')].map(x => x.textContent), all: document.querySelectorAll('.ucard').length,
+    ph: [...document.querySelectorAll('.ucard:not(.missing) small')].every(x => /placeholder/i.test(x.textContent)), say: document.querySelector('.rec h4 + p').textContent }));
+  want(`10. Lyra's record shows the ultra cards by quest (${kid.ultra.length} of ${D.BOARD.quests.length}), each marked a placeholder, in a whole sentence`, U.got.join() === kid.ultra.map(u => u.quest).join() && U.all === D.BOARD.quests.length && U.ph && /\.$/.test(U.say.trim()) && /^You have /.test(U.say), U);
   await p.keyboard.press('Escape'); await p.selectOption('#who', 'teacher'); await p.waitForTimeout(100);
   want("   on the teacher's screen every record opens", (await p.evaluate(() => document.querySelectorAll('[data-rec]').length)) === 14);
   // 9: three sizes, both views; no line runs off the screen

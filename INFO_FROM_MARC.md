@@ -2816,10 +2816,6 @@ These are Marc's words, tidied. They are not on the form above.
     - Names: within the class, cadet names; to other classes, ship names only. [Yes.]
     - Battles with other classes need the servers to talk to each other: later, and on Marc's word (his server).
   - **Blocked:** the battles-end (card) builder, like the story builder, was told in its own session to hold during the pause and waits for Marc's own word there. Its draft card page (`docs/battle/draft.html`, 155 cards, Keep, Change or Drop) is pushed as 52740df7.
-- **Ultra cards on the public record; battling as the fun part (Marc, 11 December, night).** "For these like special ultra epic cards, we could even like show in each students like public record how many they have because... I think that is the end of motivation for these sorts of games is for prodigy math they want to level up their characters and win battles with their pets for this one it would be leveling up their ship so we need to make the battling like the fun part that they always want to do."
-  - **Decided [Source: Marc]:** each cadet's public record on the class board shows how many ultra cards they have. Sent to the help builder for the board draft (the count on the board; which quests in the cadet's own record).
-  - **The main thread's note [Proposal]:** the ultra count ties the board to the quests, because each ultra card means a quest finished. Keep that tie. If battles become the fun part and earning them takes no maths, children may skip the quests to battle. Today practice battles are earned by finished jobs (`gmqBattleCount`), which keeps the maths in. The battle rules stay Marc's.
-  - **Offered to Marc:** a read-only review of how battles feel to play (waits, clarity, what happens on screen, sound, who won), with no rule or number changed.
 
 ## 11 December, night: the class board draft (the help-after-a-miss builder)
 - **Built for Marc to look at:** `docs/board/draft.html`. Not in the game. Every cadet and battle on it is made up. It has two views to choose from: A, ranked by wins; and C, in order of names, where each child sees only their own place. Note: `proposals/GMQ_Class_Board_Draft_v1_2026-12-11.md`.
@@ -2829,4 +2825,10 @@ These are Marc's words, tidied. They are not on the form above.
   - Whose record opens (a child: their own; the teacher: all).
   - How ties are placed in A.
 - **[Conflict]:** "level" means two things. The four colours are levels 1 to 4, but the battle calls a part with an upgrade card "Level 2".
+
+- **Ultra cards on the public record; battling as the fun part (Marc, 11 December, night).** "For these like special ultra epic cards, we could even like show in each students like public record how many they have because... I think that is the end of motivation for these sorts of games is for prodigy math they want to level up their characters and win battles with their pets for this one it would be leveling up their ship so we need to make the battling like the fun part that they always want to do."
+  - **Decided [Source: Marc]:** each cadet's public record on the class board shows how many ultra cards they have. Sent to the help builder for the board draft (the count on the board; which quests in the cadet's own record).
+  - **The main thread's note [Proposal]:** the ultra count ties the board to the quests, because each ultra card means a quest finished. Keep that tie. If battles become the fun part and earning them takes no maths, children may skip the quests to battle. Today practice battles are earned by finished jobs (`gmqBattleCount`), which keeps the maths in. The battle rules stay Marc's.
+  - **Offered to Marc:** a read-only review of how battles feel to play (waits, clarity, what happens on screen, sound, who won), with no rule or number changed.
+- **11 December, night: ultra cards on the board draft (the help-after-a-miss builder).** Done as Marc asked. Each row shows the cadet's ultra card count; the cadet's own record shows which quests, as placeholder cards. Open [Proposal]: which quests give one. On the draft, the eight quests a cadet can finish now; Chronosia (on hold) and the 20 small worlds are left out.
 

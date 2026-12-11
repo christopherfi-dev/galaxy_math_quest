@@ -38,6 +38,15 @@ for k, nm in enumerate(NAMES):
         pv[p] = {'i': i, 'how': how, 'n': n + 1}
     ups = [p for p in PARTS if R.random() < 0.12][:1]               # a few cadets own one upgrade card (Level 2 in every battle)
     cadets.append({'id': 's' + tok(7), 'name': nm, 'ship': ship, 'pv': pv, 'upgrades': [UPG[p] + [p] for p in ups]})
+# [Marc, 11 December, night] ultra cards: one for each quest finished, the same card for every cadet who finishes that quest. The cards have no names
+# or pictures yet (placeholders). Which quests give one is a proposal: the game's finished quests, in the order a class usually meets them (Chronosia is on hold).
+QUESTS = ['Planet Voltara', 'Galactic Trade', 'Planet Xylophora', 'Planet Brindaro', 'Operation Stardust', 'Tamber', 'Orrindell', 'Ossaline']
+for c in cadets:
+    n = R.choices(range(0, 7), weights=[1, 3, 4, 4, 3, 2, 1])[0]
+    first = QUESTS[:4]; rest = QUESTS[4:]
+    got = first[:min(n, R.randint(max(0, n - 4), 4))]; got += R.sample(rest, min(len(rest), n - len(got))) if n > len(got) else []
+    got += [q for q in first if q not in got][:max(0, n - len(got))]
+    c['ultra'] = [{'quest': q, 'u': tok(8), 'rarity': 'ultra'} for q in QUESTS if q in got]
 # the battle log: lesson days, 1 to 11 December 2026 (Bangkok time)
 days = [datetime.date(2026, 12, d) for d in range(1, 12) if datetime.date(2026, 12, d).weekday() < 5]
 def power(c):   # only to make the made-up results a little like real ones: a stronger ship wins a little more often
@@ -70,7 +79,7 @@ for d in days[2:]:                                                   # battles b
         if kind == 'challenge' and res == 'lost': moved = dict(sa, why="Your deck won it from " + nm(a) + " in a challenge.")
         row.update({'result': res, 'ended': e.isoformat(), 'moved': moved, 'record_seed_ok': True})
         log.append(row)
-data = {'made': '2026-12-11', 'note': 'Made-up data for the draft. No real child, no real battle.', 'cadets': cadets, 'battles': log}
+data = {'quests': QUESTS, 'made': '2026-12-11', 'note': 'Made-up data for the draft. No real child, no real battle.', 'cadets': cadets, 'battles': log}
 s = open(PAGE).read(); a = s.index('/* BOARD DATA: start */') + len('/* BOARD DATA: start */'); z = s.index('/* BOARD DATA: end */')
 s = s[:a] + '\nconst BOARD = ' + json.dumps(data, separators=(',', ':')) + ';\n' + s[z:]
 open(PAGE, 'w').write(s)
