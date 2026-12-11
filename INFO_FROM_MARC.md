@@ -2738,3 +2738,16 @@ These are Marc's words, tidied. They are not on the form above.
   - Decided [Source]: the half-built new worlds (Pomberra 137, Hethra 139) **wait** until the world-design method has worked on Chronosia.
   - Still asked: the plan's other picks (Galaxy Grater as the card he remembered; the new-step epics, all but Neutron Nuke; the starter pack's epic and rare only from cards with no new step).
   - Cost noted to Marc: the new cards also go into the card list on his server (one file update by him).
+
+### 11 December, evening: version 144, the review's help rows (the help-after-a-miss builder, from the main thread)
+
+- **Asked (the main thread):** fix the 78 rows of kinds 4, 5 and 6 in the review of every line, severity 1 first; whole sentences (Marc, 11 December: "Broken English is not helpful"); help after a miss (Marc, 8 December); never give an answer away; story decisions on a list for Marc; Chronosia left alone.
+- **Done:** all 78 rows, each fixed, or checked with a reason, or put to Marc. The 8 severity-1 rows first (the main thread said 9; the file has 8). Note: `proposals/GMQ_Review_Rows_144_v1_2026-12-11.md`.
+- **For Marc [Proposal or Conflict]:**
+  1. [Conflict] The Station Handbook: worked page before every job (his 29 November decision), or after a miss (his 8 December choice)?
+  2. [Conflict] "See it first" in the market and Stardust (his rule 3, 17 November) gave way to help after a miss (8 December). Right?
+  3. The Tally crew photo the words describe is not in the painting: draw it, change the words, or paint it?
+  4. The card "Stellar Reactor" names two other cards ("the Neutron", "the Quantum").
+  5. "Only credits are turned in": to whom, and for what?
+  6. Curriculum codes in the child's Mission report: teacher only?
+
