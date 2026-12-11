@@ -7497,7 +7497,7 @@ const VPARTS = { 'Round Houses': [[['window', 'windows', 'rows', 'row', 'light',
   'Arts Theater': [[['stage'], 'stage', 'The stage is dark.', 'The stage lights are on. The show begins.'], [['actor', 'actors'], 'actor', 'An actor practises by moonlight.', 'The actor bows to a happy crowd.', 'You cannot take the actor!', ['The actor stops. "To be lit, or not to be lit! Will the lights come back?"', 'The actor bows. "The show goes on, thanks to you!"']]],
   'Bus Stop': [[['timetable', 'times'], 'timetable', 'The timetable is dark.', 'The timetable shows the next hover-bus.'], [['bus', 'hover'], 'hover-bus', 'No hover-bus comes.', 'A hover-bus glides in, right on time.', 'You cannot carry a bus!']],
   'Factory': [[['machine', 'machines', 'chimney', 'smoke'], 'machines', () => V().smoke ? 'The machines stand still. Old smoke still hangs over them.' : 'The machines stand still.', () => V().smoke ? 'The machines clank and whirr. Smoke rises from the chimney.' : 'The machines clank and whirr.']],
-  'Solar Power Plant': [[['panel', 'panels', 'solar'], 'solar panels', 'The panels lie flat. The plant needs power to wake up.', 'The solar panels tilt to the sky.']],
+  'Solar Power Plant': [[['panel', 'panels'], 'solar panels', 'The panels lie flat. The plant needs power to wake up.', 'The solar panels tilt to the sky.']],
   'Warehouse': [[['box', 'boxes', 'arm', 'arms', 'robot'], 'boxes', 'Boxes sit in the dark.', 'Robot arms stack boxes under bright lights.', 'The boxes belong to the warehouse.']],
   'Recycling Plant': [[['belt', 'tins', 'tin'], 'sorting belt', 'The sorting belt has stopped.', 'The belt rolls. Old tins become new.']],
   'Gas Station': [[['pump', 'pumps', 'car'], 'pumps', 'The pumps are off.', 'The pumps glow. A hover-car fills up.']] };
@@ -10719,7 +10719,7 @@ let TAUTO = null;
 const TNOTHERE = { galley: { plates: () => TS().cupTaken ? 'There are no plates out.' : 'There are no plates out. Only one mug is left on the table.', plate: () => TS().cupTaken ? 'There are no plates out.' : 'There are no plates out. Only one mug is left on the table.', food: 'There is no food out. The crew took it all for the shuttle.' },
   all: { floor: null, wall: null } };
 const tHash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; };
-const TNOTHING_OUT = { under: ['Under {the}: only grass and soft ground.', 'You crouch and look under {the}. Nothing there but the ground.', 'Nothing under {the} but a little dust.'],
+const TNOTHING_OUT = { under: ['Under {the}: only grass and soft ground. Nothing hidden.', 'You crouch and look under {the}. Nothing there but the ground.', 'Nothing under {the} but a little dust.'],
   behind: ['Behind {the}: more of the land, and the sky.', 'You peer behind {the}. Nothing hidden there.', 'Behind {the}: only grass and stones.'], in: ['There is nothing inside {the}.'] };      /* [144.2] out of doors (DRAFT) */
 const TNOTHING = { under: ['Nothing under it but dust.', 'You look under {the}. Only dust, and a little fluff.', 'You crouch and look under {the}. Nothing there.', 'Under {the}: a few crumbs, nothing more.'],
   behind: ['You look behind {the}. Nothing but the wall, and a cobweb.', 'Behind {the}: dust, and nothing else.', 'You peer behind {the}. Nothing there.'],
