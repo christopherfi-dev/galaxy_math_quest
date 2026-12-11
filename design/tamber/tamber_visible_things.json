@@ -2141,7 +2141,7 @@
      "carry": "fixed",
      "painted_in": "TC10",
      "paint": "a crank handle",
-     "at": "A crank on the wheel. It turns only when the two sides are nearly even.",
+     "at": "A crank on the wheel. It turns only when the two sides weigh exactly the same.",
      "under": "The wheel.",
      "behind": "The axle.",
      "in": "Its handle is worn by hands.",

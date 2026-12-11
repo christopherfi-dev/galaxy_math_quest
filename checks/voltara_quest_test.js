@@ -55,9 +55,9 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     expect(await say('go east'), /too wide|need a way/, 'the river blocks you');
     expect(await say('talk fish'), /hungry/, 'the Gumblefish is hungry');
     expect(await say('give fruit to fish'), /stones rise/, 'feed the Gumblefish');
-    await say('talk fish'); expect(await p.textContent('#toy .eyebrow'), /See it first/, 'the idea is shown before the question'); await shot('2_river_demo'); await p.click('#try');
+    await say('talk fish'); expect(await p.textContent('#toy .eyebrow'), /The Sparkling River/, 'the line is shown first'); expect(await p.textContent('#toy'), /^(?![\s\S]*nearest hundred is)/, '[144] no finished answer before the first hop'); await shot('2_river_demo'); await p.click('#try');
     for (let i = 0; i < 4; i++) { const n = nums(await q())[0], lo = Math.floor(n / 100) * 100, ans = n - lo >= 50 ? lo + 100 : lo;
-      if (i === 0) { await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Splash/, 'a wrong stone'); await shot('3_river_stone'); }
+      if (i === 0) { await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Splash/, 'a wrong stone'); await shot('3_river_stone'); await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Let's look together, at \d+\./, '[144] a second miss on a stone: an example on a different number'); expect(await msg(), new RegExp(`^(?![\\s\\S]*at ${n}\\.)`), '[144] the example is not the child\'s number'); }
       if (i === 3 && n % 100 !== 50) bad.push(name + ': the last stone should be a halfway number');
       await p.click(`#toy .opt[data-n="${ans}"]`); await p.waitForTimeout(150); }
     await idle(); expect(await last(), /far bank/, 'crossing the river');
@@ -81,7 +81,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     for (let i = 0; i < 4; i++) { const ex = (await p.textContent('#toy .vsum')).match(/([\d,]+(?: [+−] [\d,]+)+) =/)[1]   /* [134.3] the table writes the sum; Lumi only asks */, parts = ex.split(' '); let v = +parts[0].replace(/,/g, ''); for (let k = 1; k < parts.length; k += 2) v += (parts[k] === '+' ? 1 : -1) * +parts[k + 1].replace(/,/g, ''); if (i === 1) await shot('8_estimate'); await fill([v]); }
     expect(await last(), /570 short/, 'the shortage'); if (totals['Home Street'] + totals['Market Street'] + totals['Factory Row'] - 1650 !== 570) bad.push(name + ': the board numbers do not make 570');
     // ---- the plan, day 1. The Council sets two goals first. Too much is refused. Unused energy is allowed: it is saved.
-    expect(await say('talk council'), /600 more happy people than unhappy.*1,650 or more in the tower/, 'the Council sets the two goals before the plan'); expect(await say('use log'), /do not see/, 'the tower log is not there before a plan');
+    expect(await say('talk council'), /at least 600 more than the unhappy people: 600 more is enough.*1,650 or more in the tower/, 'the Council sets the two goals before the plan'); expect(await say('use log'), /do not see/, 'the tower log is not there before a plan');
     expect(await say('use table'), /21 places/, 'the plan table');
     const spots = await p.evaluate(() => SPOTS.map(s => ({ i: s.i, name: s.name, need: s.need }))), id = n => n === 'Nomad Hollow' ? 21 : spots.find(s => s.name === n).i, cost = n => n === 'Nomad Hollow' ? 240 : spots.find(s => s.name === n).need, fmt = n => n.toLocaleString('en-US');
     // the rules, written out again here so the page is checked against them and not against itself.  place: [happy if lit, unhappy if dark]
