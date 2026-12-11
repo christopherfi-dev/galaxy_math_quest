@@ -76,7 +76,7 @@ const { chromium } = require('playwright'); const path = require('path');
       // a version 97 save: a season of 2,000 gems
       await p.evaluate(() => { delete S.market; S.trade = { scan: ['B', 'C'], seen: ['B'], trip: 3, gems: 2000, log: [{ trip: 1 }], season: 1, best: 2000, brief: true, demo: true }; save(); }); await p.reload(); await p.waitForTimeout(700);
       await say('trade'); for (let k = 0; k < 5 && (await M()).step !== 'plan'; k++) await click('#try'); m = await M(); ok(m.gems === 100 && m.lastSeason === 2000, `an old season: the market starts fresh (gems ${m.gems}, last season ${m.lastSeason})`);
-      await click('#trlog'); d = await desk(); ok(/older season/i.test(d) && !/2,000|2000/.test(d), 'the log names an older season, without its 2,000 gems');
+      await click('#trlog'); d = await desk(); ok(/older game/i.test(d) && !/2,000|2000/.test(d), 'the log names an older game, without its 2,000 gems');
       ok(await p.evaluate(() => { const c = document.querySelector('#toy table.log td'); if (!c) return false; const col = getComputedStyle(c).color.match(/\d+/g).map(Number); return col[0] + col[1] + col[2] > 500 && getComputedStyle(c.closest('table')).display === 'table'; }), "the ship's log is light words on the dark desk"); await shot('6_log');
       await click('#try'); await click('#trleave');
       expect(await p.evaluate(() => worldsOpen().join()), /B,C/, 'the planets scanned in the old season can still be landed on');
