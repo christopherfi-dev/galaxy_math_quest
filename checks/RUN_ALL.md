@@ -687,3 +687,4 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a child with progress: nothing held;
   - a new child closing within 3 s: only the opening lost.
 - **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.
+- **Version 142.4 (the builder):** `tamber_test.js` part V types every doing word on every thing in all 24 screens (2,072), in a page of its own. No answer may be "Tap the picture..." or a bare "You cannot take that.", and a thing that is not there must say "You do not see that here." It also checks: look behind, take, drop and take again.
