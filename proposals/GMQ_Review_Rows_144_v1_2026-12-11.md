@@ -178,3 +178,41 @@ The sum and difference locks share that box line, but they are another builder's
 - New `checks/voltara_verbs_pictures.js`: four answers at three sizes, in `proposals/pictures_144_2_2026-12-11/`.
 - The wider run: see the report to the main thread.
 
+## 144.3 (lines too tall for the words box)
+
+**What a child sees** (`checks/words_box_tall_pictures.js`, pictures in `proposals/pictures_144_3_2026-12-11/`):
+- **On both iPad sizes** (1180×745 and 820×1180), the box shows about three lines.
+  - A longer line runs past its bottom edge, and the end is out of view.
+  - The box scrolls, and the "▼ more" cue (136) shows. The cue sits over the last visible words of the line.
+  - Tapping the cue, or scrolling, reaches the end. Nothing is cut away, but a child who does not tap misses the end.
+- **On the phone,** the box is taller (about 250 px), and the same line shows whole.
+
+**Why the count was wrong.** The fit check (`words_box_fit_check.js`) compared a line's height with the box's height.
+- The box also keeps its padding and the line above it, so a 4-line line (104 px) already runs past a 107 px box.
+- With the old rule, the 175 lines counted on 10 December were Tally's (167, skipped here), Chronosia's (6) and Voltara's (2).
+- With the old rule, the fresh lines gave **0**. The check now asks what the child sees: is the line's end below the box's visible bottom?
+
+**The lines.** I recorded the lines from 18 play tests of every world but Tally and Chronosia (1,357 lines), and checked the 10 December lines too.
+- **10 lines were too tall.** Each is now told in parts of whole sentences, with "Go on" between (`sayParts`).
+- Nothing is clipped, and no words are changed except where a line breaks between two sentences.
+- The lines:
+  - the station's class-code wins ("That is all three..." in its own part);
+  - Voltara's morning report (the people, then the tower);
+  - the glassmaker's furnace, and her "the glass is ready";
+  - Xylophora's skin, the Site Chief's "Space Architect", and the map at the end;
+  - Tamber's low doorway, the curl lantern's print, and the grains in the alcove.
+- Xylophora's and the mission ship's talk handlers, and Tamber's close-ups, now take a list of parts.
+
+**Left, and why:**
+- Chronosia's landing line (on hold).
+- Tamber's lift line: it is told in two parts on an iPad. The recorder caught it joined, because on a phone, inside a puzzle, `sayParts` says every part at once (144).
+
+**Found and fixed:** a two-line part and its "Go on" button showed the "▼ more" cue over the button, though nothing was hidden. Now the cue shows for a "Go on" button only when the button is really out of view.
+
+**Tests:**
+- Updated: `words_box_fit_check.js` (the rule), and `xylophora_test`, `lantern_chain_test` and `station_playthrough_test` (they read the parts waiting behind "Go on" too). All PASS.
+- `review_144_test`: 21 checks, PASS.
+- Also PASS: `log_more_test`, `story_sample_test` (545), `lengthar_test`, `help_after_miss_test`, `voltara_quest_test`, `station_online_test`, `false_endings_test`.
+- `tamber_test`: the reopen fault only.
+- With the new list, `words_box_fit_check.js` reports 2 lines, the two left above.
+
