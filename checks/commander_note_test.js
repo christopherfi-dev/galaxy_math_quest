@@ -12,7 +12,7 @@ const FILE = 'file://' + (process.env.GAME ? path.resolve(process.env.GAME) : pa
     p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-flyin', 'off'); localStorage.setItem('gmq-words', 'open'); } catch (e) {} });
     await p.goto(FILE); await p.waitForTimeout(600);
-    await p.evaluate(t => { skipIntro(); S.storyTold = t; save(); sessionStorage.setItem('gmq-net-note', 'Your Commander changed your game.'); }, told);
+    await p.evaluate(t => { skipIntro(); S.storyTold = t; S.t = Date.now(); const j = JSON.stringify(S); localStorage.setItem(KEY, j); sessionStorage.setItem(KEY, j); sessionStorage.setItem('gmq-net-note', 'Your Commander changed your game.'); }, told);      /* [142.5] the state is written to the store as netTake writes it (save() never writes a game with no progress) */
     await p.reload(); await p.waitForTimeout(900);
     const r = await p.evaluate(() => ({ first: (lines.find(l => l && l.text) || {}).text || '', all: lines.map(l => l.text || '').filter(Boolean), left: sessionStorage.getItem('gmq-net-note') }));
     if (r.first !== 'Your Commander changed your game.') bad.push(`${who}: the first line is "${r.first.slice(0, 80)}"`);

@@ -713,3 +713,4 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a card back after a reload;
   - Hint's card the second time.
   - Changed: `xylophora_test.js` (the arrival part; the first nudge).
+- **Version 142.5 (the builder):** `save_guard_test.js` 23 checks. Check 11: 8 reopens with the CPU slowed 6 times (Emulation.setCPUThrottlingRate), and the child's save is never written over. Check 12: the reopened page's store reads empty while another page has the save, and the save is asked for, taken and reloaded into. `commander_note_test.js` writes its planted state to the store directly.

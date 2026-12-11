@@ -18,7 +18,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const fresh = async () => { const ctx = await b.newContext(), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await p.goto(FILE); await sleep(800); return { ctx, p, errs }; };
   const stored = p => p.evaluate(k => { const v = localStorage.getItem(k); const j = v ? JSON.parse(v) : null; return j && { mode: j.mode, log: (j.log || []).length, seen: (j.seen || []).length, t: j.t, prog: saveProgress(j) }; }, KEY);
   // 1
-  { const { ctx, p, errs } = await fresh(); await p.evaluate(() => { skipIntro(); save(); }); await sleep(3200); want('1 [144.1] a new game with no progress is never written', (await stored(p)) === null); await p.evaluate(() => { S.storyTold = true; save(); }); const s = await stored(p);
+  { const { ctx, p, errs } = await fresh(); await p.evaluate(() => { skipIntro(); save(); }); await sleep(3200); want('1 [142.5] a new game with no progress is never written', (await stored(p)) === null); await p.evaluate(() => { S.storyTold = true; save(); }); const s = await stored(p);
     want('1 a plain new game saves as soon as it has progress (the opening story heard)', s && s.mode === 'station', s); want('1 no page errors', !errs.length, errs); await ctx.close(); }
   // 2
   { const { ctx, p } = await fresh(); await p.evaluate(() => { skipIntro(); S.log.push({ what: 'A test job', skill: 'x', result: 'done' }); S.seen.push('galley'); save(); });
@@ -86,7 +86,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const back = await q.evaluate(() => ({ mode: S.mode, log: S.log.length, cards: S.cards.length }));
     console.log('   10 a new child closed within 3 seconds; opened again: ' + JSON.stringify(back) + ' (what is lost: the skipped opening only; no work, no card, no find can be earned in 3 seconds)');
     want('10 a new child who closes within 3 seconds loses only the first seconds (the opening, again): no work, no card', back.log === 0 && back.cards === 0 && (back.mode === 'intro' || back.mode === 'station'), back); await ctx.close(); }
-  // 11 [144.1] a reopen under a CPU slowed 6 times, the first page still open (where 4 of 30 lost the save before): the save is never written over
+  // 11 [142.5] a reopen under a CPU slowed 6 times, the first page still open (where 4 of 30 lost the save before): the save is never written over
   { const lost = [], back = []; for (let i = 0; i < 8; i++) { const ctx = await b.newContext(), A = await ctx.newPage(); await A.addInitScript(() => { window.GMQ_NO_CARDPOP = true; });
       const ca = await ctx.newCDPSession(A); await ca.send('Emulation.setCPUThrottlingRate', { rate: 6 }); await A.goto(FILE); await sleep(1500);
       await A.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); S.log.push({ what: 'Tamber: test', skill: 'x', result: 'done' }); save(); }); await sleep(3000);
@@ -95,14 +95,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const kept = await A.evaluate(k => { const v = localStorage.getItem(k); return v ? JSON.parse(v).log.length : -1; }, KEY).catch(() => -2);
       if (kept !== 1) lost.push(i + ': store log ' + kept); back.push(st); await ctx.close(); }
     console.log('   11 reopened modes: ' + back.join(', '));
-    want('11 [144.1] under a slowed CPU, 8 reopens: the child\'s save is never written over', !lost.length, lost); }
-  // 12 [144.1] the reopened page's shared store stays empty (the browser has not been given the save), the first page still open with it:
+    want('11 [142.5] under a slowed CPU, 8 reopens: the child\'s save is never written over', !lost.length, lost); }
+  // 12 [142.5] the reopened page's shared store stays empty (the browser has not been given the save), the first page still open with it:
   //    the new page asks the open page, takes its save, and reloads into it; nothing is ever written over
   { const ctx = await b.newContext(), A = await ctx.newPage(); await A.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await A.goto(FILE); await sleep(800);
     await A.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); S.log.push({ what: 'Tamber: the open page', skill: 'x', result: 'done' }); save(); }); await sleep(500);
     const B = await ctx.newPage(); await B.addInitScript(k => { window.GMQ_NO_CARDPOP = true; const g = Storage.prototype.getItem; Storage.prototype.getItem = function (key) { if (key === k && this === window.localStorage) return null; return g.call(this, key); }; }, KEY);
     await B.goto(FILE); let back = null; for (let i = 0; i < 60; i++) { await sleep(250); back = await B.evaluate(() => ({ mode: S.mode, log: S.log.length })).catch(() => null); if (back && back.log === 1) break; }
-    want('12 [144.1] the store reads empty, another page has the save: the new page asks, takes it and reloads into it', back && back.log === 1 && back.mode === 'tamber', back);
+    want('12 [142.5] the store reads empty, another page has the save: the new page asks, takes it and reloads into it', back && back.log === 1 && back.mode === 'tamber', back);
     want('12 ...and the first page\'s save is still the store\'s', await A.evaluate(k => JSON.parse(localStorage.getItem(k)).log.length === 1, KEY)); await ctx.close(); }
   await b.close();
   console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exitCode = bad.length ? 1 : 0;      /* [142.3] a failed check fails the run (the Stardust builder's note) */
