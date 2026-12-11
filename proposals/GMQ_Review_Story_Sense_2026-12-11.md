@@ -120,7 +120,7 @@ Nothing gives the answer away. The pieces carry their own lengths ("¼ m", "½ m
 
 1. **Blocking: the Bag menu shows only 7 things.** "Try something from your Bag" lists the first seven. A child who takes everything (Marc: "you want to take everything" [Source]) reaches the frozen door with 10 things, and the warm plug is not on the list. Typed "put plug in socket" fails too. I had to drop three things to finish. Code: `tmBagTry`, `its.slice(0, 7)`.
 2. **Reopening loses the next part of the story.** After closing and opening the game: the arrival's second and third lines ("Go on") are gone; the rest of Ilvo's memory is gone; an open puzzle closes, and the done-together example is lost, while the miss count is kept, so the next try jumps straight into an example.
-3. **"Pick your cadet" over a saved game.** About 1 in 4 reopens during Tamber play showed the cadet picker although the save was still stored. Once, early on, my whole Tamber game came back at the start with an empty Bag. The notes say the reopen fault was fixed in 145.2 and 142.5 [Source: `HANDOFF_2026-11-20.md` §1]. It may be my test set-up (a saved Chromium profile, reopened within seconds), so it needs the builder's own check, not my word.
+3. **"Pick your cadet" over a saved game: most likely our set-up, not the game.** In our runs, about 1 reopen in 4 showed the cadet picker. Once, my whole Tamber game came back at the start with an empty Bag. **[Correction, late 11 December]** Most likely our test set-up, not the game: every run closed the saved Chromium profile within about a second of a localStorage write, and we never read the store at the moment the picker showed. The Tamber builder's 76 reopens with the CPU slowed 6 times lost nothing. The exact set-up has gone to the Tamber builder.
 4. **Stones float in the balance.** Stones put in the share balance's pan are drawn in a row beside the pan, not in it.
 
 ### 1.10 What could prove me wrong, and what I could not check
@@ -402,7 +402,7 @@ Marc decided on 10 December (7d.1, choice B) that a maths word may be named **af
 
   So I did not walk the lantern trail's flights or the Planet R market.
 - **I did not check:** the four endings other than "shines"; keeping all the energy for the city; lit street pictures; iPad upright or phone sizes; reopening mid-mission (the harness often reloads, and puzzles reset as expected).
-- **Harness quirk:** "Pick your cadet" appeared over a save about 1 time in 4. The harness restored the save. This may be a real reopen fault; I did not chase it.
+- **Harness quirk:** "Pick your cadet" appeared over a save about 1 time in 4. The harness restored the save. This may be a real reopen fault; I did not chase it. (Most likely the test set-up, not the game: see 1.9, item 3.)
 
 ### Voltara: game versus design (`design/voltara/VOLTARA_Facts_To_Keep.md`, HANDOFF_2026-11-20 §1)
 - **"The tower gets weaker every night"** [Built fact 1] versus the numbers, which only grow (1,650 → 1,920 → 2,000). **[Conflict]**
@@ -746,7 +746,7 @@ A child would feel this: the crew is found alive. Three cautions:
   - the launch and the ending (read in the code only)
 - **Harness side effects:**
   - Some thermometer taps were missed, and in one run a panel stayed open while I walked. Part of that was my script. The panel staying open across rooms may still be real.
-  - "Pick your cadet" over a saved game appeared several times (harness quirk 1).
+  - "Pick your cadet" over a saved game appeared several times (harness quirk 1). (Most likely the test set-up, not the game: see 1.9, item 3.)
 - **Not tested:** iPad upright or a phone.
 
 ### 6.10 Bugs met (Tally Station)
@@ -1015,7 +1015,7 @@ Not played: the other 12 tasks, a whole part fitted (I read the code for what is
 - Six worlds were played by helpers. I checked their two strongest claims myself (the Ossaline fault, and their quotes where I met the same lines); I did not replay their worlds.
 - Endings marked "not played" (Tally, Orrindell, the station's launch) were read in the code or the notes.
 - Every play was at iPad sideways only, with the reading cards off (Xylophora's helper also played with them on). Upright and phone were not checked.
-- Across all four reviewers, about 1 reopen in 4 showed "Pick your cadet" over a stored game. This may be our saved-browser test set-up, but four separate profiles saw it, so the builder should look again (section 1.9, item 3).
+- All four reviewers saw "Pick your cadet" over a stored game in about 1 reopen in 4. This is most likely our test set-up (see 1.9, item 3), not the game.
 
 ## Appendix: faults met in the other worlds (from the helpers)
 
@@ -1088,4 +1088,4 @@ Not played: the other 12 tasks, a whole part fitted (I read the code for what is
    - A "look" typed straight after walking into the Shield Bay described the Arrival Dock.
    - "A horn sounds! Rocks drift at the station." started a battle while I was walking, although hazards were set off. This may be a harness timing issue.
 5. **Small worlds.** "You move the lamp tree."
-6. **Reopen.** About half my reopens showed "Pick your cadet" over a save; the harness restored the save. This is the known reopen fault (INFO line 2454). Puzzles and "Go on" buttons are lost on reopen, so a child who closes the iPad mid-scene loses the next line of the story.
+6. **Reopen.** About half my reopens showed "Pick your cadet" over a save; the harness restored the save. This is the known reopen fault (INFO line 2454). Puzzles and "Go on" buttons are lost on reopen, so a child who closes the iPad mid-scene loses the next line of the story. (Most likely the test set-up, not the game: see 1.9, item 3.)
