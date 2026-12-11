@@ -554,7 +554,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 142</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 142.1</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -788,7 +788,23 @@ function saveGuard() { if (saveFresh || saveProgress(S) > 0) return true; let o 
   for (const st of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[st].getItem(KEY) || 'null'); if (j && (!o || (j.t || 0) > (o.t || 0))) o = j; } catch (e) {} }
   if (o && saveProgress(o) > 0 && (o.t || 0) > (S.t || 0)) { try { console.warn('[135.6] a new game did not save over a stored game with progress'); } catch (e) {} return false; }
   return true; }
-function save() { if (S && !saveGuard()) return; let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
+/* [142.1] THE HOLD AND THE SECOND READ. [Decided: the main thread, 11 December.] Under load, a page opened just after another closes can boot with an
+   EMPTY store (the main thread's probe: 4 of 12 reopens), so the guard above sees nothing to protect. For its first 3 seconds, a game with no
+   progress does not write: the write is held. At 3 seconds the game reads the store again: a save with progress there means the store was not
+   ready at boot, and the page reloads into it; an empty store means a new child, and the held write goes ahead. Any time a save with progress
+   arrives from another page while this game has none (the 'storage' event), the page reloads into it too. A game with progress is never held. */
+const SAVE_BOOT = Date.now(); let saveHeld = false;
+function saveStoredBest() { let o = null; for (const st of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[st].getItem(KEY) || 'null'); if (j && j.seen && ROOMS[j.room] && (!o || (j.t || 0) > (o.t || 0))) o = j; } catch (e) {} } return o; }
+function saveReloadInto() { let n = 0; try { const r = JSON.parse(sessionStorage.getItem('gmq-save-reload') || '{}'); n = r.t && Date.now() - r.t < 60000 ? r.n || 0 : 0; } catch (e) {}
+  if (n >= 2) return false; try { sessionStorage.setItem('gmq-save-reload', JSON.stringify({ n: n + 1, t: Date.now() })); } catch (e) {} location.reload(); return true; }      /* at most twice a minute: never a loop */
+function saveRecheck() { if (saveFresh || saveProgress(S) > 0) { if (saveHeld) { saveHeld = false; save(); } return; }
+  const o = saveStoredBest(); if (o && saveProgress(o) > 0 && saveReloadInto()) return;
+  if (saveHeld) { saveHeld = false; save(); } }
+setTimeout(saveRecheck, 3000);
+try { window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || saveFresh || !S || saveProgress(S) > 0) return; let j = null; try { j = JSON.parse(e.newValue); } catch (x) { return; }
+  if (j && j.seen && ROOMS[j.room] && saveProgress(j) > 0) saveReloadInto(); }); } catch (e) {}
+function save() { if (S && !saveFresh && saveProgress(S) === 0 && Date.now() - SAVE_BOOT < 3000) { saveHeld = true; return; }      /* [142.1] held: see above */
+  if (S && !saveGuard()) return; let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
   try { S.t = Date.now(); if (c) { if (sub) { c.at = 'map'; c.sub = [sub, c.x, c.y]; } else delete c.sub; } j = JSON.stringify(S); } catch (e) { return; } finally { if (sub) c.at = sub; } try { localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage.setItem(KEY, j); } catch (e) {} if (typeof NET !== 'undefined' && (NET.on || NET.moved)) netPush(); }
 function rnd(n) { S.seed = (S.seed * 1664525 + 1013904223) % 4294967296; return Math.floor(S.seed / 4294967296 * n); }
 const pick = a => a[rnd(a.length)];
