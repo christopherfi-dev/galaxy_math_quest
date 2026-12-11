@@ -265,3 +265,8 @@ Two of the load-time proposals, built on the main thread's word (11 December). N
   - `rooms_alive_test` and `rooms_dress_test` test `docs/rooms/`, which did not change.
   - The first run of `chronosia_painted_test` was cut off when my test runner hit its time limit. I ran it again alone: PASS.
 - Not run: an iPad, WebKit.
+
+**After the main thread's note on 144.3:** `galactic_trade_test` read `vGlass()`'s answer, which 144.3 split into parts (the main thread fixed it in c92f5a57). I searched every test for a check that reads the answer of one of the functions 144.3 changed: `vGlass`, `xChief`, `xKey`, `xPost`, `startScale`, `logStep`, `taskWon`, `tmCloseUp`, `tmGrainsHere`, `tmShutterOpen`, `xAct`, `sAct` and Tamber's lantern lines.
+- I found two, both in `xylophora_test.js`, both reading `xChief()`. They read the skin stage, which still answers in one piece, so they passed. They now read every part anyway.
+- No other test reads one of these answers directly. The rest go through `act` or the words box.
+- On the merged head f83a508e: PASS for `galactic_trade_test`, `xylophora_test`, `cadet_webp_test`, `review_144_test` (22), `tally_webp_test`, `parse_check` and `tally_rooms_sync.py`.
