@@ -39,7 +39,7 @@ const path = require('path');
     return { status: await p.evaluate(r => (S.skill[r] || {}).status || 'open: ' + (widget ? widget.phase : 'closed'), rule), taught }; };
   const rules = await p.evaluate(() => LADDER.map(l => [l[0], !!TEACH[l[0]], (GEN[l[0]]().kind || 'num')]));
   const bad = []; let withSteps = 0; const kinds = {};
-  const noWord = await p.evaluate(() => { startSkill('perim_labeled', 'Zip', 'station'); const t = $('toy').innerText; leave(); return !/Maths word: perimeter/i.test(t) || !/perimeter of/i.test(t); }); if (noWord) bad.push('the perimeter question does not say perimeter');
+  const noWord = await p.evaluate(() => { startSkill('perim_labeled', 'Zip', 'station'); const t = $('toy').innerText; leave(); return /Maths word/i.test(t) || !/perimeter of/i.test(t); }); if (noWord) bad.push('[144] the perimeter question shows a maths word box before the first try, or does not ask for the perimeter');
   for (const [rule, hasSteps, kind] of rules) {
     kinds[kind] = (kinds[kind] || 0) + 1;
     const a = await run(rule, ['right', 'right', 'right']); if (a.status !== 'PASSED') bad.push(`${rule}: three right gave ${a.status}`);

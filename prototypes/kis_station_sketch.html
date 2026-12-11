@@ -2454,7 +2454,9 @@ function startLocker() { widget = { kind: 'locker', hits: 0, need: 1, tries: 0, 
   numberToy('<p class="eyebrow">A lock in the world</p><h3>Locker</h3><p class="q">Type the code.</p><p class="note">The sign in the dock says how to find it.</p>', ''); }
 function startBattle() { widget = { kind: 'battle', hits: 0, need: 4, tries: 0, next: nextRocks }; nextRocks(); }
 function nextRocks() { const easy = widget.hits < 2; widget.r = 2 + rnd(4); widget.c = easy ? pick([2, 5, 10]) : 3 + rnd(7); widget.ans = widget.r * widget.c;
-  numberToy(`<p class="eyebrow">Mini battle · look out of the windows</p><h3>Asteroid Field</h3>${widget.hits ? '' : storyP('battle')}<p class="q">${widget.r} rows. ${widget.c} rocks in each row. How many rocks?</p>`, 'rocks'); }
+  numberToy(`<p class="eyebrow">Mini battle · look out of the windows</p><h3>Asteroid Field</h3>${widget.hits ? '' : storyP('battle')}<p class="q">${widget.r} rows. ${widget.c} rocks in each row. How many rocks?</p>`, 'rocks');
+  const w = widget, r = w.r, c = w.c; w.miss = w.miss || 0; w.bad = v => v === c ? `${v} is one row. There are ${r} rows like it.` : v === r ? `${v} is how many rows there are. Each row has ${c} rocks.` : v === r + c ? `${v} adds the rows to one row. There are ${r} rows, and ${c} rocks in each one.` : v < r * c ? `${v} is fewer than the rocks out there. Count one row, then count the rows.` : `${v} is more than the rocks out there. Count one row, then count the rows.`;      /* [144.1] the play-as-a-child review, finding 3: the miss line follows the child's number (DRAFT) */
+  hxMount('battle'); }
 /* 2-1 FUEL CALCULATION: two ways to Voltara. Work out the fuel after every leg of both, then choose the one that lands with at least 10 units.
    [Marc, 2026-11-21, agreed: Station Story v2, item 13] [Source: his 2023 page: "Plan a smart route and decide where to refuel."]
    [Proposal] the rocks way (2 legs) and the moon way (3 legs, with a refuel at the moon); Mission Control's rule of 10 units for landing.
@@ -2514,6 +2516,7 @@ function check() {
     widget.next();
     $('msg').className = 'msg good'; $('msg').textContent = { battle: 'Zap! One wave is gone.', fuel: 'You land. Now the next leg.', shells: 'The Gumblefish giggles. One more!', grid: 'Right. The grid changes.', blocks: 'Right. The blocks change.' }[widget.kind];
   } else {
+    widget.miss = (widget.miss || 0) + 1;      /* [144.1] counted for help after a miss */
     beep(140, .2, 'square'); m.className = 'msg bad';
     m.textContent = { battle: 'Not yet. Count one row. Then count the rows.', fuel: 'Not yet. Take away the tens. Then the ones.', grid: 'Not yet. Look at the rows of cells.', blocks: 'Not yet. Count the big squares, then the rods, then the small cubes.', shells: 'Not yet. Add the tens. Then add the ones.', locker: 'The lock stays shut. Read the sign. Then count.' }[widget.kind];
     if (widget.bad) { const t = widget.bad(parseInt(v, 10)); if (t) m.textContent = t; }
@@ -3135,9 +3138,12 @@ function startHop() { if (!S.hopR) { S.hopR = hopRoute(); save(); } const R = S.
 const GRIDS = [[3, 2], [3, 4], [3, 6], [4, 3], [4, 6], [5, 4], [5, 8], [6, 5]];
 function startGrid() { const [g, e] = pick(GRIDS); widget = { kind: 'grid', hits: 0, need: 3, tries: 0, g, e, next: nextGrid }; nextGrid(); }
 function nextGrid() { const w = widget, T = w.g * w.e, q = T / (w.g - 1), st = [[`The grid has ${w.g} sections. Each section holds ${w.e} power cells. How many cells in all?`, T], [`A rock breaks one section. Share the ${T} cells equally over ${w.g - 1} sections. How many in each?`, q], [`Look at one section. Before the rock, it held ${w.e} cells. Now it holds ${q} cells. How many more cells does it hold now than before?`, q - w.e]][w.hits]; w.ans = st[1];
-  w.bad = w.hits === 2 ? n => n === 0 ? `The grid still has ${T} cells. But one section holds more. How many more?` : `Not yet. Look at one section only. How many more is ${q} than ${w.e}?` : null;
+  w.bad = w.hits === 2 ? n => n === 0 ? `The grid still has ${T} cells. But one section holds more. How many more?` : `Not yet. Look at one section only. How many more is ${q} than ${w.e}?`
+    : w.hits === 1 ? n => n === w.e ? `${n} is what each section held before the rock. Now only ${w.g - 1} sections share the ${T} cells.` : `${n} in each of ${w.g - 1} sections makes ${n * (w.g - 1)} cells, not ${T}.`
+    : n => n === w.e ? `${n} is one section. There are ${w.g} sections like it.` : n === w.g ? `${n} is how many sections there are. Each holds ${w.e} cells.` : n === w.g + w.e ? `${n} adds the sections to one section. There are ${w.g} sections, and ${w.e} cells in each.` : `${n} is ${n < T ? 'fewer' : 'more'} than the cells in the grid. Count one section, then count the sections.`;      /* [144.1] finding 3: each miss line follows the child's number (DRAFT) */
+  w.miss = w.miss || 0;
   numberToy(`<p class="eyebrow">Shield Generator · task 2 of 3 · step ${w.hits + 1} of 3</p><p class="mw"><b>Maths word: equal groups.</b> Equal groups all hold the same number. To divide is to share into equal groups.</p><h3>Energy Grid</h3>${w.hits ? '' : storyP('grid')}
-    <div class="art">${drawPic(w.hits === 2 ? { t: 'beforeNow', a: w.e, b: q } : { t: 'array', r: w.g, c: w.e })}</div><p class="q">${st[0]}</p>`, 'cells'); }
+    <div class="art">${drawPic(w.hits === 2 ? { t: 'beforeNow', a: w.e, b: q } : { t: 'array', r: w.g, c: w.e })}</div><p class="q">${st[0]}</p>`, 'cells'); hxMount('grid'); }
 /* 4-2 AMMO COUNT: five colours of counters. Every rack must hold an even number. */
 const RACKC = [['red', '#ff7a6b'], ['blue', '#6db3ff'], ['green', '#6fd08a'], ['gold', '#ffd25e'], ['white', '#f4f7fc']];
 function startRacks() {
@@ -3267,7 +3273,7 @@ const HX = () => { const h = S.hx = S.hx || {}; h.miss = h.miss || {}; h.at = h.
 const hxMisses = job => HX().miss[job] || 0;
 const hxOffered = job => hxMisses(job) - (HX().at[job] || 0) >= 2;
 /* job: [the example, how to go back to the job] */
-const HXJOB = { starmap: ['gemsum', () => olStart('starmap')], fuel: ['hiker', () => startFuel()], drones: ['oddlock', () => startDrones()], alloc: ['gems', () => olStart('alloc')], species: ['farm', () => startSpecies()],
+const HXJOB = { battle: ['eggtray', () => startBattle()], grid: ['rolls', () => startGrid()], starmap: ['gemsum', () => olStart('starmap')], fuel: ['hiker', () => startFuel()], drones: ['oddlock', () => startDrones()], alloc: ['gems', () => olStart('alloc')], species: ['farm', () => startSpecies()],
   hop: ['rover', () => startHop()], blocks: ['baker', () => empShow()], cargo: ['bags', () => startCargo()], judge: ['dorr', () => startJudge()],
   scale: ['jar', () => startScale()], tide: ['gate', () => startTide()], gear: ['toywheel', () => startGear()], coug3: ['cclock', () => cqStart('cougar')], split: ['mat', () => xSplit()], paths: ['garden', () => startPaths()], shapes: ['tri', () => xShBoard()], hall: ['peg', () => lHall()], rod: ['rope', () => lRod()],
   climb: ['candle', () => fSheet('chrono', FINDS.chrono.find(f => f.id === 'mountain'))] };
@@ -3382,6 +3388,27 @@ const HXEX = {
         ${node(80, 250, 'Camp', String(a))}${node(320, 130, 'The hut', k >= 1 ? String(b1) : '', k === 1)}${k >= 1 ? hxT(320, 196, 'fills up: + ' + f, { s: 15, f: '#9fc7ff' }) : ''}${k >= 2 ? `<rect x="360" y="48" width="98" height="32" rx="8" fill="#101a2c" stroke="#6fd08a" stroke-width="2"/>${hxT(409, 70, 'then ' + b2, { s: 17, f: '#6fd08a' })}` : ''}
         ${node(560, 250, 'Home', k >= 3 ? String(b3) : '', k === 2)}${k === 1 && st.glow ? hxGlow(250, 40, 220, 180) : ''}`); } }, back); },
   /* ---- the cannons' lock: a practice lock of five numbers; only the last digit matters ---- */
+  /* [144.1] the play-as-a-child review, finding 3: the Asteroid Field and the Energy Grid, an example done together after a second miss, or on "Show me".
+     Each is about something else, on small numbers; back from it, the job goes on with fresh numbers and the waves already won. DRAFT lines */
+  eggtray: back => { const keep = widget && widget.kind === 'battle' ? widget : null, [R, C] = [[3, 4], [3, 2], [3, 3]].find(([a, b]) => !keep || (a * b !== keep.ans && 2 * b !== keep.ans && !(a === keep.r && b === keep.c))) || [3, 4],      /* never the child's own answer */ go = () => { if (keep) { widget = keep; keep.next(); } else back(); };
+    hxTog({ key: 'eggtray', eyebrow: 'Shield Bay · Mission Control', title: 'A tray of eggs', go: 'Back to the rocks',
+    intro: `Mission Control: "The galley has a tray of eggs: ${R} rows, ${C} eggs in each row. Let's count them together."`,
+    steps: [{ who: 'i', say: `One row: ${C} eggs.`, got: `One row: ${C}.` },
+      { who: 'we', ask: `Two rows: ${C}, and ${C} more. How many eggs?`, ans: 2 * C, show: `Start at ${C}. Count on ${C} more.`, got: `Two rows: ${2 * C}.`, help: [`Count on from ${C}.`, `${C} and ${C} more.`, 'Check: two rows, the same in each.'] },
+      { who: 'you', ask: `You finish: ${R} rows. How many eggs in the whole tray?`, ans: R * C, got: `${R * C} eggs.`, help: [`Two rows make ${2 * C}. Add one more row.`, `${2 * C} and ${C} more.`, `Check: ${R} rows of ${C}.`] }],
+    end: `${R * C} eggs: ${R} rows of ${C}. One row first, then row by row. Now the rocks.`,
+    pic: (k, st) => { let s = ''; for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) { const on = i < Math.min(k, R), glow = i === k && (k === 1 && st.glow || k === 0); s += `<ellipse cx="${200 + j * 70}" cy="${90 + i * 66}" rx="24" ry="30" fill="${on ? '#ffd25e' : '#f4ecd8'}" stroke="${glow ? '#ffd25e' : '#8a7a5a'}" stroke-width="${glow ? 5 : 3}"/>`; }
+      return hxSv(640, 320, `A tray of eggs: ${R} rows of ${C}`, `<rect x="150" y="40" width="${C * 70 + 30}" height="${R * 66 + 34}" rx="16" fill="#8a6a3a" stroke="#3a2a14" stroke-width="6"/>${s}`); } }, go); },
+  rolls: back => { const keep = widget && widget.kind === 'grid' ? widget : null, trip = (g, e) => [g * e, g * e / (g - 1), g * e / (g - 1) - e], mine = keep ? trip(keep.g, keep.e) : [], [G, E] = [[3, 4], [3, 2], [4, 3], [3, 6], [5, 4]].find(([g, e]) => trip(g, e).every((v, i) => v !== mine[i])) || [3, 4], T = G * E, Q = T / (G - 1),      /* no step's answer is the child's own */ go = () => { if (keep) { widget = keep; keep.next(); } else back(); };
+    hxTog({ key: 'rolls', eyebrow: 'Shield Bay · Mission Control', title: 'The baker\'s trays', go: 'Back to the grid',
+    intro: `Mission Control: "In the galley, the baker had ${G} trays, with ${E} rolls on each. Let's work it out together."`,
+    steps: [{ who: 'i', say: `${G} trays of ${E} rolls: ${Array.from({ length: G }, (_, i) => E * (i + 1)).join(', ')}. That is ${T} rolls.`, got: `${T} rolls in all.` },
+      { who: 'we', ask: `One tray falls, and is empty. The baker shares the ${T} rolls over the ${G - 1} trays left, the same on each. How many on each tray?`, ans: Q, show: `Share the ${T} rolls out one at a time, round the ${G - 1} trays, until none are left. Then count one tray.`, got: `${Q} on each tray.`, help: [`Share them out one at a time, round the ${G - 1} trays.`, `${G - 1} trays of how many make ${T}?`, `Check: ${G - 1} trays, the same on each, ${T} in all.`] },
+      { who: 'you', ask: `Each tray had ${E}. Now it has ${Q}. How many more rolls on a tray now than before?`, ans: Q - E, got: `${Q - E} more on each tray.`, help: [`Count up from ${E} to ${Q}.`, `${Q} and ${E}: how far apart are they?`, `Check: ${E} and how many more make ${Q}?`] }],
+    end: `${T} rolls, ${Q} on each of ${G - 1} trays: ${Q - E} more each. Now the grid.`,
+    pic: (k, st) => { const trays = k >= 2 ? G - 1 : G, per = k >= 2 ? Q : E, dy = Math.min(26, 200 / Math.max(Q, E)); let s = ''; for (let i = 0; i < G; i++) { const x = 40 + i * 150, gone = k >= 2 && i === G - 1; s += `<rect x="${x}" y="80" width="130" height="${Math.max(Q, E) * dy + 30}" rx="10" fill="${gone ? '#2a2016' : '#8a6a3a'}" stroke="#3a2a14" stroke-width="5"/>`;
+        if (!gone) for (let j = 0; j < per; j++) s += `<circle cx="${x + 65}" cy="${100 + j * dy}" r="${Math.min(11, dy * .42)}" fill="#e0a060" stroke="#5a3a1a" stroke-width="2"/>`; }
+      return hxSv(640, 320, `The baker's trays: ${trays} trays of ${per} rolls`, s); } }, go); },
   gemsum: back => { const sm = olSm(), tot = sm.path ? sm.path.reduce((a, i) => a + OLKIND[sm.k[i]][3], 0) : 0, G = [25, 10, 25, 5, 25, 1, 25, 5].concat(tot === 121 ? [1] : []), all = G.reduce((a, b) => a + b, 0);      /* [144] the trader's pile is never the child's own total */
     hxTog({ key: 'gemsum', eyebrow: 'Engine Bay · Mission Control', title: 'A trader\'s gems', go: 'Back to the star map',
     intro: `Mission Control: "A gem trader once counted a pile like this: ${G.join(', ')}. Let's count it together, a quick way."`,

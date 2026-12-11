@@ -24,6 +24,8 @@ const SCREENS = [
   ['15_tamber_bridge', `skipIntro(); goTamber();`, `${READ} closeToy(); const P = TM(); P.w = P.w || {}; P.w.done = true; save(); tmBridgeOpen();`],
   ['16_tamber_lift', `skipIntro(); goTamber();`, `${READ} closeToy(); tmLiftOpen();`],
   ['17_tamber_frame', `skipIntro(); goTamber();`, `${READ} closeToy(); tmPanesOpen();`],
+  ['19_asteroid_example', `skipIntro(); startBattle();`, `for (let k = 0; k < 2; k++) { $('ans').value = '1'; $('try').click(); } $('hxshow').click(); setTimeout(() => { const b = $('hxnext'); if (b) b.click(); }, 150);`],
+  ['20_grid_example', `skipIntro(); startGrid();`, `for (let k = 0; k < 2; k++) { $('ans').value = '1'; $('try').click(); } $('hxshow').click(); setTimeout(() => { const b = $('hxnext'); if (b) b.click(); }, 150);`],
   ['18_mission_report', `skipIntro(); S.ended = true; S.mode = 'space'; S.at = 'station'; const P = TM(); P.rec = P.rec || {}; P.rec.cradle = { start: Date.now(), miss: 2, help: 1, done: 0 }; save();`, `showEnding(); $('report').scrollIntoView({ block: 'start' });`] ];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch(), missing = [], errs = [];
