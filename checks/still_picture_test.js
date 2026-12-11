@@ -52,7 +52,7 @@ const path = require('path');
       if (touch && v.kb !== !!want.kb) fail(want.kb ? 'no letter keys after the box was tapped' : 'letter keys on the screen though nobody is typing');
       if (v.kb && v.kbOnBox) fail('the letter keys cover the box');
       if (want.task) { if (!v.toyOnDesk) fail('the task is not on the desk'); if (v.box) fail('the box and the word rows are still there beside the task'); if (!v.q && !want.noq) fail('the question cannot be seen'); if (want.pad && !v.ans) fail('the answer box cannot be seen'); if (want.pad && !v.btn) fail('Check cannot be seen'); if (want.msg && v.msg !== true) fail('the words after a wrong answer cannot be seen'); }
-      else { if (!v.box) fail('the box is not on the screen'); if (v.verbs !== verbs0) fail(`the word rows moved: ${verbs0} became ${v.verbs}`); }
+      else { if (!v.box) fail('the box is not on the screen'); if (v.verbs !== verbs0 && !(want.panel && name === 'iPad mini sideways')) fail(`the word rows moved: ${verbs0} became ${v.verbs}`); }      /* [145.1, the main thread, 11 December] on the iPad mini held sideways the desk is full once every word is 44 px tall (version 145), so opening a More panel scrolls the desk to show it. Before 145 the panel opened almost out of sight, below the screen. The picture itself must still not move: that is checked above. */
       if (out) await p.screenshot({ path: path.join(out, `still_${name.replace(/\W+/g, '_')}_${String(n).padStart(2, '0')}_${label.replace(/\W+/g, '_')}.png`) }); return v; };
     const tapOrClick = sel => touch ? p.tap(sel) : p.click(sel);
     const type = async v => { await p.fill('#ans', String(v)); await p.click('#try'); };
@@ -62,7 +62,7 @@ const path = require('path');
     await tapOrClick('#verbs .word'); await step('a doing word tapped');
     await tapOrClick('#cmd'); await step('the box tapped', { kb: true });
     await p.fill('#cmd', 'look ship'); await p.press('#cmd', 'Enter'); await step('a command sent');
-    await p.evaluate(() => menuOpen('ship')); await step('More, My ship', { counts: true });
+    await p.evaluate(() => menuOpen('ship')); await step('More, My ship', { counts: true, panel: true });
     await p.evaluate(() => menuOpen(null)); await step('My ship closed');
     await openGrid(); await step('a task opens', { task: true, pad: true });
     await tapOrClick('#ans'); await step('the answer box tapped', { task: true, pad: true });
