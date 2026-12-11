@@ -114,7 +114,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   /* [130] the beats first: a way, then its count, then the run */
   const beats = async n => { await p.evaluate(n => { $('tmsb').value = n; $('tmsgo').click(); }, n); await t.idle(); await sleep(200); };
   const noTotal = async () => p.evaluate(() => !/\b(6|4) beats\b/.test($('tamjob').textContent + $('toy').textContent));
-  await t.press('Go by the high treads'); await sleep(200);
+  await t.press('Go by the high steps'); await sleep(200);
   want('F130 the high treads picked: the box asks the beats; nothing runs yet', await p.evaluate(() => !!$('tmsb') && TAM.job.ask === 'high' && !TAM.job.busy) && /how many beats/.test(await t.last()), await t.last());
   want('F130 nothing on the screen adds up the beats', await noTotal()); await t.shot('F130_ask_high');
   await beats(8); want('F130 a count too big (8): past the door', /fewer beats than that/.test(await t.last()), await t.last()); await p.evaluate(() => { TM().sh.miss = 0; save(); tmShutterAsk('high'); }); await sleep(200); await beats(4); want('F130 a wrong count (4) on the high treads: no run, short of the door, never the count (a miss)', /more beats than that/.test(await t.last()) && !/\b6\b/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done && TAM.job.ask === 'high'), await t.last()); await t.shot('F130_wrong');
@@ -317,6 +317,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('N the Mission report lists a puzzle started and not done, with its misses and help', /Tamber: the sun crad.{0,120}started, not done yet; 2 misses, help shown once/.test(R.open));
     want('N a game saved before 135.4: what is done is written once, marked', R.catchUp.length === R.n && R.catchUp.every(r => /done \(before this record began\)$/.test(r)), [R.catchUp.length, R.n, R.catchUp.map(r => r.slice(8, 30))]);
     want('N the start, misses and help are kept in S.tam.rec', R.rec.water && R.rec.water.start > 0 && R.rec.water.miss === 2 && R.rec.water.help === 1); }
+  // ---------------- R [142.2]: the reviewer's lines (kinds 1 and 7): no clipped notes, no hard words left without help
+  { const R = await p.evaluate(() => { const all = JSON.stringify(TMVIS) + JSON.stringify(TMW) + [tmShutterOpen, tmShutterCount, tmShutterHelp, tmBridgeDesk, tmBridgeEnd, tmWaterHelp, tmLiftHelp, tmBalanceOpen, tmPanesHelp].map(f => f.toString()).join(' ');
+      return ['recess', 'rimed', 'windward', 'prise', 'treads', 'cave minute', 'Peg in minute', 'double chime of a run', 'step it out', 'beats that tell', 'I add the first', 'I lay one', 'I will time', 'with me.', 'Every watch', 'only sure water', 'Tapping cuts', 'teeth missed', 'counterweight bin', 'on a pivot'].filter(w => all.indexOf(w) >= 0); });
+    want('R [142.2] the reviewer\'s hard words and clipped notes are gone from Tamber\'s lines', !R.length, R); }
   // ---------------- J: the box "Your game is open on another iPad"
 
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
