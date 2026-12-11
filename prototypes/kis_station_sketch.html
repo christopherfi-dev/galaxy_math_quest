@@ -10906,7 +10906,7 @@ function tAct(text, out) { const t = TS(); const tk = text.toLowerCase().replace
   if (rest === 'mop' || rest === 'robot') return t.robotRoom === t.room ? (TALLY.api.tapAt(t.rx, t.ry - 40), undefined) : out('Mop is not here.');
   /* [v146] "use lamp", "talk to the pipe": a thing in the picture always answers (review T1, T2) */
   if (['use', 'talk', 'press', 'turn', 'switch', 'play', 'ride'].indexOf(tk[0]) >= 0 && tk.length > 1) { const m = tFindThing(tk.slice(1).filter(w => TSTOP.indexOf(w) < 0), ['room']);
-    const ex = !m && tFindThing(tk.slice(1).filter(w => TSTOP.indexOf(w) < 0), ['exits']); if (ex && ex.spot && ex.spot.exit) { const to = ex.spot.exit.to; return out(tk[0] === 'talk' ? 'Doors do not talk, even on Tally Station.' : `The way opens when you walk through it.${to && TNAME[to] ? ` It leads to the ${TNAME[to]}.` : ''} Tap it to go.`); }
+    const ex = !m && tFindThing(tk.slice(1).filter(w => TSTOP.indexOf(w) < 0), ['room', 'exits']); if (ex && ex.spot && ex.spot.exit) { const to = ex.spot.exit.to; return out(tk[0] === 'talk' ? 'Doors do not talk, even on Tally Station.' : `The way opens when you walk through it.${to && TNAME[to] ? ` It leads to the ${TNAME[to]}.` : ''} Tap it to go.`); }
     if (m) { const id = m.spot.id, k = tKind(id), th = tThe(id);
       if (tk[0] === 'talk') return out(k === 'person' ? `You say hello to ${th}.` : `You say hello to ${th}. It does not answer. Things on Tally Station cannot talk.`);
       if (/console|keyboard|screen|computer/.test(id.toLowerCase())) return out(`You press a few keys on ${th}. The screen stays the same. To talk to Mission Control, type: call.`);
