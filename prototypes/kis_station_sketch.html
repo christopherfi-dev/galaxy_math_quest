@@ -1340,7 +1340,8 @@ function drawLog() { const last = lines[lines.length - 1], prev = lines[lines.le
 /* [136] a long line in parts [the main thread, 10 December: "every part fits in 4 lines"; as Tamber's tmSayParts]: the first part shows, with "Go on"
    under it in the words box; each tap shows the next. Any other line clears what is waiting. */
 let SAYQ = [], SAYKEEP = false;
-function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return; SAYKEEP = true; SAYQ = parts.slice(1); try { say(parts[0]); } finally { SAYKEEP = false; } }
+function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return; const box = document.querySelector('.log'); if (!box || !box.getClientRects().length) { SAYQ = []; return say(parts.join(' ')); }      /* [144] the words box hidden (a phone, with a puzzle open: its desk shows the latest line), so no "Go on" can be reached: every part at once */
+  SAYKEEP = true; SAYQ = parts.slice(1); try { say(parts[0]); } finally { SAYKEEP = false; } }
 function sayNextPart() { if (!SAYQ.length) return; const t = SAYQ.shift(); SAYKEEP = true; try { say(t); } finally { SAYKEEP = false; } }
 document.addEventListener('click', e => { if (e.target && e.target.id === 'saynext') { e.stopPropagation(); beep(520, .04); sayNextPart(); } }, true);
 function logMore() { const b = $('logmore'), L = $('log'), P = L && L.parentNode; if (!b || !P) return; const nw = L.querySelector('.new');
