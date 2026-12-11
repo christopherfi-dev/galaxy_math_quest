@@ -21,7 +21,7 @@ N = [
  ('power', 'lever fixed to the generator', 'TTAKE lever: "The big lever is fixed to the generator."', 'The big lever is on the power board, not on the generator.'),
  ('power', 'something tucked behind the board', "piece WORDS plan", 'Nothing is painted there; a find, left to the builder.'),
  ('food', "the Chief's shelf of foods", "tWords shelf: \"The Chief's shelf of foods.\"", 'All four shelf units are painted empty (the game draws the bins on sortShelf).'),
- ('greenhouse', 'seedlings', 'TANCHOR bed2: "Tap the seedlings to measure them."', 'The beds are painted with soil only (the game stands the C5 plants in them).'),
+ ('greenhouse', 'seedlings', 'TANCHOR bed2: "Tap the seedlings to look at them closely."', 'The beds are painted with soil only (the game stands the C5 plants in them).'),
  ('observatory', 'a bag (or bowl) of peas', 'TSYN peas ["bowl"], TPOCKET "bowl of peas", tWords "A bag of dried peas"', 'The C3 cut-out is a cloth bag tied with string, not a bowl.'),
  ('observatory', 'a short ladder up to the telescope', 'tWords telescope: "up a short ladder"', 'Painted as a short stair with two rails; close enough, or say "stair".'),
  ('engine', 'a round mouth on the speaking pipe', 'piece WORDS speakingPipe', 'The pipe bends over at the top; no clear mouth is painted.'),
