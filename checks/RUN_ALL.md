@@ -668,7 +668,32 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - Darkfall waiting for the panel, cord and helper;
   - the card given once, the S.log rows, and a close and reopen after Darkfall.
 - Part A takes pictures of the six new screens and of G2, G3 and G4 at three sizes. New part M checks that every line the play showed fits the 107 px words box at both iPad sizes.
+- **Version 135.6, the save guard (11 December, the builder):** `node checks/save_guard_test.js` (under a minute), 12 checks:
+  - a plain new game saves;
+  - a new game does not save over a stored game with progress, and a reopen brings that game back (with proof that it would have, without the guard);
+  - Start again saves over;
+  - a Teacher reset (a new key) saves;
+  - "Bring it here" with a game and with none;
+  - log out.
+- **Version 141.1 (the builder):** `geometrica_test.js` part I checks:
+  - the four spools are the same size, each with a tag that is the coil's own length, and no other number;
+  - each wrong coil's line, which never names or gives away the way round;
+  - on 10,000 seeds: four different tags, the right one 2 × (w + h), and its place among the four varied (each place at least 15%).
 
 - `node checks/ossaline_pictures.js [outdir]` — [142] pictures of each Ossaline slice-2 job at 1180x745, 820x1180 and 390x844 (number pad open on the phone) into proposals/pictures_ossaline_142/. `OS_ONLY=J node checks/ossaline_test.js` runs one part of the Ossaline test (A, B, D, F, G, J, H).
 
 - `node checks/station_ways_test.js [outdir]` — [145] about 1 minute, three screens. The station's compass words go through each side's door (all six doors, both ways, from far corners; the secret gap and the Old Store; a doorway; the cargo pile); a side with no door names the room's doors. "count artifacts" opens the Engine Core's dials. Tally: "take handbook". Brindaro: "look". Every word, button and sound switch 44 px tall; the star chart's points, the crates and the alien graph's steps measured and tapped. Pictures into proposals/pictures_145/.
+- **Version 143 (11 December, the Stardust builder): maths words after use.** New `node checks/words_after_use_test.js` (about 1 minute). It checks:
+  - only Chronosia's four "Maths word" boxes are left;
+  - every win table names a word book entry;
+  - each station, Xylophora and Brindaro win puts its word in the word book and says its line;
+  - the trainer's 17 rules at three places name no maths before the first try;
+  - the small-world locks name no maths on 2,000 seeds.
+  - Changed: `trainer_paths_test.js` (the perimeter question must not say perimeter; the word comes after the first right answer), `xylophora_test.js`, `xylophora_shapes_test.js`, `visible_data/named.py`.
+- **Version 143.1 (11 December, the Stardust builder): whole sentences.** Tests changed for the new lines: `battle_wired_test.js`, `galactic_trade_test.js`, `geometrica_test.js` and `xylophora_test.js`.
+- **Version 142.1 (the builder):** `save_guard_test.js` 20 checks. New:
+  - the store empty at boot: writes held, then a reload into the child's game;
+  - the 'storage' event;
+  - a child with progress: nothing held;
+  - a new child closing within 3 s: only the opening lost.
+- **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.

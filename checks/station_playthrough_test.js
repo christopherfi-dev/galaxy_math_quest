@@ -39,7 +39,7 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     expect(await say('name ship shit'), /will not stick|Kind words only/, 'rude name');
     expect(await say('open hatch'), /wrench/i, 'hatch');
     expect(await say('read sign'), /points to a grey locker/, 'the sign says where the locker is (v125: it no longer teaches typing)');
-    const m = (await say('look crates')).match(/(\d+) rows\. (\d+) crates/), code = m[1] * m[2];
+    const m = (await say('look crates')).match(/(\d+) rows, with (\d+) crates/), code = m[1] * m[2];
     expect(await say(String(code + 1)), /stays shut/, 'wrong locker code typed alone');
     expect(await say(String(code)), /magnet/i, 'locker code typed alone'); if (!(await onScreen('locker'))) bad.push(name + ': the locker is off the screen when you stand at it');
     await shot('1_locker');
@@ -54,7 +54,7 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     expect(await say('launch'), /Launch Bay/, 'launch from the dock');
     // ---- Shield Bay: 3-1 Asteroid Field, 3-2 Energy Grid, 3-3 Shield Calibration (real life)
     await say('go to shield'); await p.waitForTimeout(300);
-    for (let i = 0; i < 4; i++) { const r = (await q()).match(/(\d+) rows\. (\d+) rocks/); await type(r[1] * r[2]); } expect(await last(), /1 of 3 Shield tasks/, 'asteroid field');
+    for (let i = 0; i < 4; i++) { const r = (await q()).match(/(\d+) rows outside the window\. Each row has (\d+) rocks/); await type(r[1] * r[2]); } expect(await last(), /1 of 3 Shield tasks/, 'asteroid field');
     await say('use magnet on grate'); expect(await say('fix robot'), /wakes/i, 'robot'); expect(await say('push poster'), /A switch! Click\. Lights hum far away/, 'the switch behind the poster');
     await say('go to dock'); expect(await say('go gap'), /The lights are on in here\. They hum/, 'the lights are on in the tunnel now'); await say('east'); ok2(await p.evaluate(() => S.room === 'store' && !roomDark() && hereWords().some(w => w[0] === 'chest')), name + ': with the lights on the chest can be seen'); expect(await say('open chest'), /badge/i, 'chest'); await say('go to dock'); await say('go to shield'); await p.waitForTimeout(300);
     expect(await say('talk robot'), /beeps: .*energy grid/i, 'the robot gives the next step'); if (await p.evaluate(() => !!widget)) bad.push(name + ': the robot opened a quiz');
@@ -141,7 +141,7 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     await unload(10); await crate(6); await p.fill('#ans', '30'); await p.click('#try'); expect(await cmsg(), /Voltara's list asks for energy cells and spare parts/, 'cargo: 30 tons without the list');      /* 7+6+5+4+3+3+2 */
     await unload(4); await crate(7); await p.click('#try'); expect(await cmsg(), /asks for spare parts\. Swap crates so it comes too/, 'cargo: one of the list missing');
     await unload(0); await unload(9); await crate(5); await crate(8); await shot('9_cargo'); await p.click('#try'); await p.waitForTimeout(1500);      /* 7+6+5+4+2+4+2 = 30, with both */
-    expect(await last(), /30 tons exactly.*door was hiding.*Navigation part is fitted/, 'cargo and the navigation part'); ok2(await p.evaluate(() => !!$('saynext')), 'v136: the long line comes in parts: "Go on" under the first'); await p.click('#saynext'); await p.waitForTimeout(150); expect(await last(), /launch console in the Launch Bay.*radio crackles/, 'cargo: then the route and the radio');
+    expect(await last(), /30 tons exactly.*door was hiding.*Navigation part is fitted/, 'cargo and the navigation part'); ok2(await p.evaluate(() => !!$('saynext')), 'v136: the long line comes in parts: "Go on" under the first'); await p.click('#saynext'); await p.waitForTimeout(150); await p.click('#saynext'); await p.waitForTimeout(150); /* [143] the word is named first (Mission Control), then the route */ expect(await last(), /launch console in the Launch Bay.*radio crackles/, 'cargo: then the route and the radio');
     // ---- Power Bay: 5-1 Circuit Connection, 5-2 Power Allocation (real life), 5-3 Emergency Power
     expect(await say('go to power'), /Power Bay/, 'power bay after the cargo'); await p.waitForTimeout(200);
     expect(await say('use fuse on fusebox'), /lights come on/, 'fuse box'); expect(await say('open plate'), /star chip/, 'loose plate');
@@ -169,7 +169,7 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     EP = await emp(); ok2(EP && EP.r === 2 && EP.step === 'read', name + ': emergency: round 2 begins'); await p.fill('#ans', String(val(EP.store))); await p.click('#try'); await p.waitForTimeout(200);
     await p.click('#brk'); await blk('[data-s="h"]'); expect(await emsg(), /1 hundred became 10 tens/, 'emergency: a hundred breaks'); await shot('9_blocks');
     await move(EP.need, 0); await p.click('#try'); await p.waitForTimeout(1700);
-    expect(await last(), /Power part is fitted/, 'emergency power and the part'); await p.click('#saynext'); await p.waitForTimeout(150); expect(await last(), /radio crackles.*all five parts/, 'v136: then the radio and the whole ship');
+    expect(await last(), /Power part is fitted/, 'emergency power and the part'); await p.click('#saynext'); await p.waitForTimeout(150); await p.click('#saynext'); await p.waitForTimeout(150); /* [143] the word is named first (Mission Control), then the route */ expect(await last(), /radio crackles.*all five parts/, 'v136: then the radio and the whole ship');
     // ---- launch: the course comes from the Navigation part; the star chart is a helper, never needed (no_secret_needed_test.js launches with no secrets at all)
     await say('go to launch'); expect(await say('look console'), /Your navigation work set the course/, 'the course comes from the Navigation part'); expect(await say('hint'), /Type: launch\. If you like, one secret is still hidden on the station\. You do not need it to fly\.$/, 'hint: ready to launch; the last secret is offered, not pushed');
     expect(await say('use chart on console'), /No stars glow on it\. You have found every hidden thing/, 'the chart, with every other secret found'); expect(await say('launch'), /Lift off/, 'launch'); await p.waitForTimeout(300);

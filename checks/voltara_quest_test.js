@@ -119,7 +119,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     if ((await p.evaluate(() => S.cards.length)) !== cardsA + 2) bad.push(name + ': the first plan and the first report should give one card each');
     // ---- the planet is worse off, and you can see it and read it
     { const m = await p.evaluate(() => $('mission').innerText); if (!/Voltara, day 2/.test(m) || !/Voltara is worse off/.test(m) || !/550 more happy than unhappy/.test(m)) bad.push(name + ': the mission box does not say the planet is worse off: ' + m.slice(-260)); }
-    expect(await say('use log'), /Make today's plan/, 'one report a day'); expect(await say('look map'), /worse off/, 'the wall map tells how the planet is');
+    expect(await say('use log'), /make today's plan at the plan table/, 'one report a day'); expect(await say('look map'), /worse off/, 'the wall map tells how the planet is');
     await say('leave'); expect(await say('take coin'), /lucky Voltara coin/, 'the fountain runs after the plan'); await say('go east'); await shot('11_homes_rubbish');
     { const dk = await p.evaluate(() => lastDay().dark.join(', ')); if (dk !== 'Schools, Bus Stop, Recycling Plant, Gas Station') bad.push(name + ': the night should have left four harms: ' + dk); }
     expect(await say('look zoo'), /uses 30 energy\. Lit, it makes 30 people happy\..*lights are on/, 'a lit place tells its values'); expect(await say('look schools'), /Dark, it makes 60 people unhappy.*Last night: The schools stayed shut/, 'a dark place tells what happened');
