@@ -25,11 +25,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const A = {
   A1: 'Mission Control: "Cadet, one more thing, and it\'s a big one. The Stardust won\'t start. Something on this station is eating the power."',
   A2: '"Can you get to the Power Room and tell me what you see? It\'s next to the Control Room. Call me when you\'re there."',
-  A5: 'Mission Control: "Red. That\'s it! One room\'s warmth unit is stuck on full. It\'s working so hard it\'s overheating, and it\'s dragging the power down with it."',
+  A5: 'Mission Control: "Red. That\'s it! One room\'s warmth unit is stuck, and it\'s dragging the power down with it."',
   A6: '"The board can\'t tell us which room. The sensors are dead. But that room will be too hot, or too cold. Every room with a warmth unit has a thermometer on the wall, with a sign that says what\'s safe. Can you find the one that\'s wrong? Call me if you\'re not sure where to look."',
   A7: 'Mission Control: "That\'s one! When you have them all, put them on the chart on the Control Room wall. Our camera in there still works, so I\'ll see it too. And Cadet: don\'t touch any dials until I\'ve seen it."',
   A8: 'Mission Control, on the radio: "Not yet, Cadet! Let me see the chart first."',
-  A10: 'Mission Control: "There it is. Now I can see the whole station at once. Which room is out of its safe range, and by how much? Go and turn its dial back by that much."',
+  A10: 'Mission Control: "There it is. Now I can see the whole station at once. One room is too hot or too cold for its sign. Which room is it, and by how many degrees? Go to that room and turn its heater until the thermometer is inside the numbers on its sign."',
   A11: 'Mission Control, on the radio: "I can see the power climbing back! Now the big lever, in the Power Room. It should hold this time."',
   A12a: 'You heave the big lever up. This time it holds. The lights come up, room after room, and the whole station starts to hum. Two doors slide open.',
   A12b: 'Mission Control: "Tally Station is back on our screens. Every room of it! Cadet, that one\'s worth a card."',
@@ -148,12 +148,14 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       m = await T.call(); want(`${name}: the chart's two choices`, JSON.stringify(m) === JSON.stringify(['Which room is it?', 'Which way do I turn the dial?', 'Goodbye.']), m); await T.press('Goodbye.');
       const bi = W.findIndex(x => x.bad), B = W[bi];
       await T.room(B.room); await p.evaluate(() => tSpot('thermo')); await sleep(250);
-      const turn = async k => { for (let j = 0; j < k; j++) await p.evaluate(() => $('tjback').click()); await p.evaluate(() => $('tjset').click()); await sleep(200); };
-      const far = B.hot ? B.t - B.lo + 1 : B.hi - B.t + 1, wrongTurn = far <= 12 ? far : B.off > 1 ? 1 : 0;      /* the dial turns back 12 at most: where too far can't be reached, too little */
+      const turn = async (k, way) => { way = way || (B.hot ? 'tjdown' : 'tjup'); for (let j = 0; j < k; j++) await p.evaluate(w => $(w).click(), way); await p.evaluate(() => $('tjset').click()); await sleep(200); };
+      const far = B.hot ? B.t - B.lo + 1 : B.hi - B.t + 1, wrongTurn = far <= 12 ? far : B.off > 1 ? 1 : 0;      /* the dial turns 12 at most: where too far can't be reached, too little */
       if (wrongTurn) { await turn(wrongTurn);
         want(`${name}: a dial turned ${far <= 12 ? 'too far' : 'too little'} keeps its own line`, /outside its sign\. The dial slowly turns back\./.test(await p.evaluate(() => ($('tjmsg') || {}).textContent)), await p.evaluate(() => ($('tjmsg') || {}).textContent)); }
+      await p.evaluate(() => $('tjundo').click()); await turn(1, B.hot ? 'tjup' : 'tjdown');
+        want(`${name}: [144] the wrong way: the room goes further from its sign, and the dial turns back`, new RegExp(`moves to ${B.hot ? B.t + 1 : B.t - 1}\\. Still too ${B.hot ? 'hot' : 'cold'}: outside its sign`).test(await p.evaluate(() => ($('tjmsg') || {}).textContent)) && await p.evaluate(() => !TJ().j4.fixed), await p.evaluate(() => ($('tjmsg') || {}).textContent));
       await p.evaluate(() => $('tjundo').click()); await turn(B.off); const fx = await T.said(2);
-      want(`${name}: the dial's own line, then A11 (no "Now reset the power")`, /The thermometer settles at \d+, inside the safe range\.$/.test(fx.split(' ‖ ')[0]) && fx.split(' ‖ ')[1] === A.A11 && !/Now reset the power/.test(fx), fx);
+      want(`${name}: the dial's own line, then A11 (no "Now reset the power")`, new RegExp(`^You turn the heater ${B.hot ? 'down' : 'up'} ${B.off} degrees?\\. Its hum changes, and the thermometer ${B.hot ? 'drops' : 'climbs'} to ${B.hot ? B.t - B.off : B.t + B.off}\\. That is safe: inside the numbers on its sign\\.$`).test(fx.split(' ‖ ')[0]) && fx.split(' ‖ ')[1] === A.A11 && !/Now reset the power/.test(fx), fx);
       m = await T.call(); want(`${name}: fixed: "What now?"`, JSON.stringify(m) === JSON.stringify(['What now?', 'Goodbye.']), m); await T.press('What now?');
       want(`${name}: the lever answer`, /The big lever, in the Power Room\. Give it a good pull\./.test(await T.said())); await T.press('Goodbye.');
       await T.room('power'); await p.evaluate(() => tSpot('lever')); await T.press('Pull the lever'); await sleep(300); const pw = await p.evaluate(() => lines.slice(-4).map(l => l.text || ''));
