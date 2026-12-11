@@ -2746,3 +2746,9 @@ These are Marc's words, tidied. They are not on the form above.
     - the help builder: 144, help before the try, answers given away, two readings, things not there (the heater first);
     - the Tamber builder: 142.2, Tamber's clipped lines (after 142.1, the reopen save fix).
   - Each rewrite is checked against the code and the screen before use; a line that needs a story decision goes on a list for Marc.
+
+- **11 December, version 143 built (the Stardust builder): maths words after use.** Marc's B of 10 December (7d.1) is done outside Chronosia. No "Maths word" box before a task; each word is named after use and goes in the word book. The review's 55 kind-2 rows are done or listed. Four questions for Marc are in `proposals/GMQ_Build_143_v1_2026-12-11.md`, "For Marc":
+  1. the station task titles (keep his, or the reviewer's story titles);
+  2. the ship report's part lines;
+  3. AERO codes in the report children read;
+  4. the DRAFT naming lines, for the story editor.

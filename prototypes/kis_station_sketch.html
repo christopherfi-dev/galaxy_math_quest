@@ -1485,9 +1485,9 @@ function taskDone(id, w) { S.done[id] = true; const t = TASKS.find(t => t[0] ===
   return n === 3 && !had ? ` That is all three ${t[1]} tasks. The ${t[1]} part is fitted to your ship! Now choose which ${t[1]}.` + (t[1] === 'Navigation' ? ' Your route to Voltara is loaded into the launch console in the Launch Bay.' : '') + ` The radio crackles. A little more of Voltara's message comes through: ${VMSG[Math.min(4, S.parts.length - 1)]}` + whole() : ` ${n} of 3 ${t[1]} tasks done.`; }
 /* [143] Marc, 10 December (7d.1, B): no "Maths word" box before the task. After the task is won, one line names what the child just did, and the word goes in the word book. DRAFT lines, for the story editor. */
 const TASKWORD = {
-  fuel: ['difference', 'Mission Control: "You took away to find how much more fuel one plan needed. That amount is called the difference."', 'You found the difference, at the fuel gauge.'],
+  fuel: ['difference', 'Mission Control: "You took away the fuel each leg used, to find what was left. The answer when you take away is called the difference."', 'You found the difference, at the fuel gauge.'],
   core: ['count', 'Mission Control: "You counted every artifact, one by one, and found how many. That is how we count."', 'You counted the artifacts, at the Engine Core.'],
-  drones: ['oddeven', 'Mission Control: "Numbers that make pairs with none left over are even. The others are odd. The last digit tells you which."', 'You sorted odd and even numbers, on the cannon drill.'],
+  drones: ['oddeven', 'Mission Control: "Numbers that make pairs with none left over are even. The others are odd. The last digit tells you which."', 'You found the odd numbers, at the cannons\' lock.'],
   racks: ['oddeven', 'Mission Control: "Every rack makes pairs, with none left over. We call a number like that even."', 'You made every rack even, in the Weapons Bay.'],
   board: ['placevalue', 'Mission Control: "Each digit sent its own wire: hundreds, tens or ones. What a digit is worth by its place is called place value."', 'You used place value, at the circuit board.'],
   species: ['bargraph', 'Mission Control: "Your bars show how many of each alien, side by side. That is called a bar graph."', 'You made a bar graph of the aliens.'],
