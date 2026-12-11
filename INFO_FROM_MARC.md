@@ -2738,3 +2738,11 @@ These are Marc's words, tidied. They are not on the form above.
   - Decided [Source]: the half-built new worlds (Pomberra 137, Hethra 139) **wait** until the world-design method has worked on Chronosia.
   - Still asked: the plan's other picks (Galaxy Grater as the card he remembered; the new-step epics, all but Neutron Nuke; the starter pack's epic and rare only from cards with no new step).
   - Cost noted to Marc: the new cards also go into the card list on his server (one file update by him).
+- **The words review is back (11 December, evening; nothing in the game changed).** Branch `claude/review-words-2026-12-11` (bf8ac9b): `proposals/GMQ_Review_Every_Line_2026-12-11.md` and `.csv`, 293 lines flagged outside Chronosia. By kind (a line can have several): clipped English 120; a maths word before the try 78; "You earn a card" 40; help before the try 30; gives the answer away or reads two ways 28; names a thing not there 21; hard words 64. Nine lines mislead a child.
+  - Checked by the main thread in the code: the Tally heater. For a cold room (about 4 seeds in 10), the dial says "Turn back" and "The heater hums down" while the room warms (line 11186: `t2 = w.hot ? w.t - a : w.t + a`). Tamber's "nearly even" where the code needs exactly equal (line 15476, `bw === side`).
+  - Given out, one owner for each line (decided work: "You earn a card" goes, 10 December; maths words B, 10 December; help after a miss, 8 December; "Broken English is not helpful", 11 December):
+    - the story builder: 134.5, the 40 "You earn a card" lines; 134.6, Tally's clipped lines;
+    - the Stardust builder: 143, the maths-word boxes and lines; 143.1, the other clipped lines outside Tally and Tamber;
+    - the help builder: 144, help before the try, answers given away, two readings, things not there (the heater first);
+    - the Tamber builder: 142.2, Tamber's clipped lines (after 142.1, the reopen save fix).
+  - Each rewrite is checked against the code and the screen before use; a line that needs a story decision goes on a list for Marc.
