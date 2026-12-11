@@ -220,7 +220,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.k('st0'); await t.press('This step'); await sleep(200); want('I the Mosses\' step: its own line, and Ostra\'s pointer after the second miss', /all four sides are the same/.test(await t.last()) && /count the planks/.test(await t.last()));
     await t.k('st1'); await t.press('This step'); await sleep(200); want('I the Orrows\' step: its own line', /look at its corners/.test(await t.last()));
     await t.k('st2'); await t.press('This step'); await sleep(200);
-    const wh = await p.evaluate(() => orGap()); want('I the Dasks\' step: the child\'s own numbers', new RegExp(`^${wh[0]} planks by ${wh[1]}, and four square corners`).test(await t.last()), await t.last());
+    const wh = await p.evaluate(() => orGap()); want('I the Dasks\' step: the child\'s own numbers', new RegExp(`^The patch is ${wh[0]} planks by ${wh[1]}, with four square corners`).test(await t.last()), await t.last());
     await t.press('Back'); await sleep(200);
     // the lie
     await t.spot('bram'); await t.idle(); await t.press('Talk to Bram'); await sleep(200); want('I Bram\'s lie, with three replies', /old round mirror/.test(await t.last()) && (await t.btns()).length === 3, await t.btns());
