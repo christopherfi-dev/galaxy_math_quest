@@ -224,3 +224,22 @@ All new lines are DRAFT. The decisions are the main thread's, on Marc's delegati
 **Pictures:** `pictures_story_sample_134/v134_3_plan_sum_*`, `v134_3_landing_lit_*`, `v134_3_epic_card_*` (sideways, upright, phone).
 
 **Tests:** see `checks/RUN_ALL.md`, 134.3. `station_playthrough_test.js` fails at "fuel: a wrong refuel" here and on the main thread's 26faf3e: not from this change.
+
+## 134.4: the Tally pass, and Voltara's win cards (10 and 11 December)
+
+All new lines are DRAFT.
+
+**Voltara's win cards** say why: "For crossing the Sparkling River, on Voltara.", "For counting the energy in Voltara's tower.", "For finding each street's total, on Voltara.", "For your estimate: how short Voltara's city is.", "For finding that Voltara's energy goes missing in the night.", "For counting the Nomads' houses, row by row.", "For Voltara's first energy plan.", "For your choice about the Number Nomads." (the shine already had its own).
+
+**Lines in parts, with "Go on"** (the 136 `sayParts`; `outParts` for a typed command, so the child's own words stay above the first part):
+- the room's look on Tally Station: what you see; then the ways out, anything left here and the open jobs;
+- Mission Control's first ask: the visitors' book; the tally and picture graph question; the shuttle's log (same words);
+- J2's win, then A1, then A2. **A fault found:** the words box shows only the newest line. With the reading cards on, the cards pass the lines one by one; with the cards off (a teacher switch), the child saw only A2. J2's own line, and its word "tally", were never seen. The same was true of J4 (the conductor's note) and of my 134.3 Voltara parts; all now use `sayParts`;
+- J4: "Your bar graph is right..." then A10, word for word;
+- J6's report, Nok's sorting line, and the launch console's "Not ready" with the open jobs.
+
+**Measured** with `words_box_fit_check.js` on the lines the Tally and Voltara tests showed: every game line fits 107 px at 1180×745 and 820×1180. Still listed: `log_more_test`'s made-up long lines (on purpose), and the old saves' lines from game 124.21.
+
+**What could prove this wrong:** a child with the cards on now taps "Read" and then "Go on" for each part: more taps. In the sideways iPad picture of the look, the typed "> look" sits half under the top of the words box.
+
+**Pictures:** `pictures_story_sample_134/t134_4_look_part1_*`, `t134_4_look_part2_*`, `t134_4_j2_win_*`.
