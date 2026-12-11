@@ -2826,3 +2826,7 @@ These are Marc's words, tidied. They are not on the form above.
   - How ties are placed in A.
 - **[Conflict]:** "level" means two things. The four colours are levels 1 to 4, but the battle calls a part with an upgrade card "Level 2".
 
+- **Ultra cards on the public record; battling as the fun part (Marc, 11 December, night).** "For these like special ultra epic cards, we could even like show in each students like public record how many they have because... I think that is the end of motivation for these sorts of games is for prodigy math they want to level up their characters and win battles with their pets for this one it would be leveling up their ship so we need to make the battling like the fun part that they always want to do."
+  - **Decided [Source: Marc]:** each cadet's public record on the class board shows how many ultra cards they have. Sent to the help builder for the board draft (the count on the board; which quests in the cadet's own record).
+  - **The main thread's note [Proposal]:** the ultra count ties the board to the quests, because each ultra card means a quest finished. Keep that tie. If battles become the fun part and earning them takes no maths, children may skip the quests to battle. Today practice battles are earned by finished jobs (`gmqBattleCount`), which keeps the maths in. The battle rules stay Marc's.
+  - **Offered to Marc:** a read-only review of how battles feel to play (waits, clarity, what happens on screen, sound, who won), with no rule or number changed.
