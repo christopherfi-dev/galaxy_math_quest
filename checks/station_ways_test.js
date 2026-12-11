@@ -77,7 +77,7 @@ const { chromium } = require('playwright'); const path = require('path');
         await p.evaluate(() => { readOk(true); closeToy(); goLengthar(); }); await p.waitForTimeout(700); await p.evaluate(() => { readOk(true); });
         expect(await say('look'), /^You are on the Landing Strip\. Here you see your ship, a Measuronian and a signpost\. The path goes east\./, 'Brindaro "look"'); await shot('5_brindaro_look');
         expect(await say('look around'), /^You are on the Landing Strip/, '"look around"');
-        for (const [sc, re] of [['shop', /^You are in the Workshop\. A stone workshop\..*Paths go east and west\./], ['rift', /^You are at the Guardian's Rift\..*The path goes west\./]]) { await p.evaluate(sc => { LEN().sc = sc; save(); }, sc); expect(await say('look'), re, `Brindaro "look" at ${sc}`); }
+        for (const [sc, re] of [['shop', /^You are in the Workshop\. This is a stone workshop\..*Paths go east and west\./], ['rift', /^You are at the Guardian's Rift\..*The path goes west\./]]) { await p.evaluate(sc => { LEN().sc = sc; save(); }, sc); expect(await say('look'), re, `Brindaro "look" at ${sc}`); }
         await p.evaluate(() => { LEN().sc = 'strip'; save(); }); expect(await say('look sign'), /signpost/, '"look sign" still looks at the sign');
       }
       // FINDINGS 6 and 10. Tap sizes, on all three screens

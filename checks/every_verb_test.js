@@ -60,7 +60,7 @@ const allowed = (w, c, scr, a) => /do not see/.test(a) && ALLOWED.some(([k, re])
       // the station: open a door, look at a wall, the vent's screws, drop the wrench and take it again, after closing the game
       await p.evaluate(() => { readOk(true); S.mode = 'station'; S.room = 'dock'; S.x = 20; S.y = 6; P.x = 20; P.y = 6; P.route = []; if (!S.inv.includes('wrench')) S.inv.push('wrench'); snap = true; save(); });
       let r = await say(p, 'open door'); ok(/open by themselves.*Its doors go|The doors go/.test(r.a) || /east to the Navigation Bay/.test(r.a), t(`"open door": ${r.a}`));
-      r = await say(p, 'look wall'); ok(/metal walls/i.test(r.a), t(`"look wall": ${r.a}`));
+      r = await say(p, 'look wall'); ok(/walls are smooth metal/i.test(r.a), t(`"look wall": ${r.a}`));
       r = await say(p, 'look screws'); ok(/screws hold the vent shut|screws are out/.test(r.a), t(`"look screws": ${r.a}`)); ok(!/…/.test(r.e), t(`"look screws" echo: ${r.e}`));
       r = await say(p, 'look vents'); ok(/vent/i.test(r.a) && !/do not see/.test(r.a), t(`"look vents": ${r.a}`));
       r = await say(p, 'drop wrench'); ok(/You put the wrench down on the floor/.test(r.a), t(`"drop wrench": ${r.a}`)); ok(await p.evaluate(() => !S.inv.includes('wrench') && S.floorIt.some(f => f[0] === 'wrench' && f[1] === 'dock')), t('the wrench is on the Dock floor'));
@@ -91,8 +91,8 @@ const allowed = (w, c, scr, a) => /do not see/.test(a) && ALLOWED.some(([k, re])
       r = await say(p, 'push ship'); ok(await p.evaluate(() => S.mode === 'len') && /type: fly/.test(r.a), t(`Brindaro "push ship" stays: ${r.a}`));
       r = await say(p, 'push measuronian'); ok(!(await p.evaluate(() => !!widget)) && /does not like being pushed/.test(r.a), t(`"push measuronian" does not start the lesson: ${r.a}`));
       r = await say(p, 'look under sign'); ok(/^You look under/.test(r.a), t(`"look under sign": ${r.a}`));
-      await p.evaluate(() => { LEN().sc = 'hall'; save(); }); const ob = await p.evaluate(() => lNums(LEN().seed).names[2]);
-      r = await say(p, 'look ' + ob[1]); ok(new RegExp(ob[0] + ', on the bench').test(r.a), t(`"look ${ob[1]}" in the Long Hall: ${r.a}`)); ok(!/…/.test(r.e), t(`echo of "look ${ob[1]}": ${r.e}`)); await shot('4_brindaro_bench');
+      await p.evaluate(() => { LEN().sc = 'hall'; PL.x = .06; save(); }); const ob = await p.evaluate(() => lNums(LEN().seed).names[2]);
+      r = await say(p, 'look ' + ob[1]); ok(new RegExp(ob[0] + ' lies on the bench').test(r.a), t(`"look ${ob[1]}" in the Long Hall: ${r.a}`)); ok(!/…/.test(r.e), t(`echo of "look ${ob[1]}": ${r.e}`)); await shot('4_brindaro_bench');
       r = await say(p, 'take ' + ob[1]); ok(/keeper needs/.test(r.a), t(`"take ${ob[1]}": ${r.a}`));
       await p.evaluate(() => { if (!S.inv.includes('sruler')) S.inv.push('sruler'); save(); });
       r = await say(p, 'drop ruler'); ok(/down on the ground/.test(r.a), t(`Brindaro "drop ruler": ${r.a}`)); r = await say(p, 'take ruler'); ok(/pick up/.test(r.a), t(`Brindaro "take ruler" again: ${r.a}`));
