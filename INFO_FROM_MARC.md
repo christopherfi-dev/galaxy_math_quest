@@ -2610,3 +2610,34 @@ These are Marc's words, tidied. They are not on the form above.
   - "who needs it" may be a person who asks, or the cadet's own way on, if it is seen before the number and the act changes the world;
   - the conductor keeps a list of the kinds each world uses, so a repeat across worlds is seen.
 - Waiting on Marc's yes.
+
+### 11 December — Marc: a zip with (1) the changes for the two architectures, (2) everything about Chronosia: "Do we need to actually have a thread create the world and what it means?"
+
+- **Delivered (the main thread):** `GMQ_Architectures_and_Chronosia_2026-12-11.zip`.
+  - **Part 1, the architecture changes:** kept private (`constraint-architectures`, `analysis/GMQ_Architecture_Changes_2026-12-11.md`).
+    - World Author v0.4:
+      - every doing word, and talk;
+      - many kinds of problem in each world;
+      - "who needs it" may be the cadet's own way on;
+      - a new enemy, the Retrofit Instinct (a need is found in a life, never in a thing already built);
+      - a known halt may not wait quietly;
+      - the seed check kept;
+      - "maths moment" defined.
+    - The play-time voice (`gmq-world.txt`) rewritten on v0.1:
+      - WRAP and the maths word before the try go;
+      - HINT becomes help after a miss;
+      - the world slice sends every painted thing;
+      - its needs are in the slice.
+    - **Found:** `gmq-world.txt` (public) holds a debug-mode phrase. No AI is connected, so no child can reach it today. Pick: out before any AI is connected.
+  - **Part 2:** `design/chronosia/CHRONOSIA_Everything_2026-12-11.md`.
+- **Found about Chronosia:**
+  - **The order it was made in:** tasks first (2023 sheets; the Finds Kit's stock questions, 20 November), the story second (23 November), the people last (9 December). Tamber was made world-first.
+  - **Of 18 maths moments in 135:** 5 have a real need, 1 is the cadet's own way on, 1 is thin, **10 have no need** (the 8 finds, the tortoise, the cougar), and 1 is practice (the wisps).
+  - **All 10 were marked "Nobody" by the story note on 23 November.** Decision 9 was never decided, and stages 5 to 7 of the build list were never built.
+- **The answer given:** yes, a thread should write what Chronosia means and what its people need (a meaning page and a need ledger), not a new world. Pick A. Marc reads it before anything is built.
+- **Waiting on Marc:**
+  - the three architecture decisions;
+  - Chronosia A, B or C;
+  - the wisps as practice;
+  - today's class link meanwhile;
+  - the same ledger step for the four new worlds.
