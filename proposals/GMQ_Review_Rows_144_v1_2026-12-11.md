@@ -116,10 +116,32 @@ The sum and difference locks share that box line, but they are another builder's
 
 **Tests updated:** story_sample, tally_jobs, tally_help, tally_wrong, tally_guide, voltara_quest, belt, trade_market, ossaline, tamber, xylophora.
 
-**The wider run on 4e09d7f** — RESULTS_HERE
+**The wider run** (4e09d7f; then everything that changed again, on d1cde62 after the work branch's 134.4 was merged):
+- **PASS (24 tests):** story_sample (545 checks, the old-save ones included after the merge), tally_jobs, tally_guide, tally_help, tally_wrong, tamber, pomberra, help_after_miss, help_after_miss_planets, voltara_quest, voltara_line_check, belt, trade_market, galactic_trade, xylophora, xylophora_shapes, lengthar, station_online, station_playthrough, trainer_paths, log_more, one_screen, still_picture, review_144.
+- **PASS (6 number and list checks):** trade_market_check (20,000 seeds), judge_planet_check, tamber_vis_sync, tamber_visible_check, pomberra_numbers, ossaline_numbers.
+- **FAIL, the reopen fault only:** ossaline_test G; geometrica_test C and I.
 
 **Known, not mine:**
 - **The reopen fault (135.5):** ossaline_test G and tamber_test F130 and I. The reopened page comes back in mode "intro" with an empty boot record.
-- **story_sample's 12 "old save" checks** fail the same on the work branch without my commits (cbae7ae: "FAILED 12 of 536"). They expect `docs/index.html` to be on 124.21, and it reads 135.
+- **tamber_test F130 and I** failed the same way in the first run, and passed in the second.
+- story_sample's 12 "old save" checks failed on cbae7ae too, with or without 144. They pass after merging 8f40784.
 
 **Not run:** an iPad, WebKit, the rest of the full list.
+
+## 144.1 (the play-as-a-child review, findings 3 and 8)
+
+**Finding 3: the Asteroid Field and the Energy Grid.**
+- Each miss line now follows the child's number ("5 is one row. There are 4 rows like it.").
+- A quiet "Show me" is there from the start. After a second miss comes "Do one together":
+  - an egg tray for the rocks;
+  - a baker's trays for the grid;
+  - each on small numbers of something else.
+- No step's answer in the example is the child's own. Checked on all 8 grids and every rock field.
+- Back from the example, the job goes on with fresh numbers, and the waves already won are kept.
+- The grid's "Maths word: equal groups" box stays: it belongs to the Stardust builder's 143.
+
+**Finding 8.** The river, Tavi's market and Stardust were done in 144. The trade beacon's old "See it first" (`tradeDemo`) has not been opened since version 100 (`tradeTry` opens the market), so I left it.
+
+**Found while checking pictures, and fixed:** the grid example's hint gave its own answer ("Try 3 on each"). It now has no number.
+
+**Tests:** help_after_miss (10 jobs) PASS; review_144 (19 checks) PASS; pictures 19 and 20 added.

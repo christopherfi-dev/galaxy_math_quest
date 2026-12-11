@@ -110,6 +110,6 @@ const CASES = [
   want('the examples\' numbers are never the child\'s own (fuel, lock, farm, Dorr, rover, baker; and the rover\'s legs never run over or beside each other), on 20,000 cadets each', !over.length, over.join(' | '));
   want('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close();
-  console.log(bad.length ? `FAULTS (${bad.length}):\n  ` + bad.join('\n  ') : 'Station and judging: every job opens first; help comes after a miss or on "Show me"; all 10 examples (with 144.1's Asteroid Field and Energy Grid), done together, go back to their jobs.');
+  console.log(bad.length ? `FAULTS (${bad.length}):\n  ` + bad.join('\n  ') : 'Station and judging: every job opens first; help comes after a miss or on "Show me"; all 10 examples (with the Asteroid Field and the Energy Grid of 144.1), done together, go back to their jobs.');
   console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();
