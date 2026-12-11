@@ -75,7 +75,7 @@ const { chromium } = require('playwright'); const path = require('path');
         await p.reload(); await p.waitForTimeout(900); ok(await p.evaluate(() => tHas('handbook')), 'reloaded: the Handbook is still in the Bag');
         // FINDING 12. Brindaro: "look"
         await p.evaluate(() => { readOk(true); closeToy(); goLengthar(); }); await p.waitForTimeout(700); await p.evaluate(() => { readOk(true); });
-        expect(await say('look'), /^You are on the Landing Strip\. Here you see your ship, a Measuronian and a signpost\. The path goes east\./, 'Brindaro "look"'); await shot('5_brindaro_look');
+        expect(await say('look'), /^You are on the Landing Strip\. Your ship stands at the west end, and a Measuronian waits in the middle\. A signpost points east\. The path goes east\.$/, 'Brindaro "look"'); await shot('5_brindaro_look');
         expect(await say('look around'), /^You are on the Landing Strip/, '"look around"');
         for (const [sc, re] of [['shop', /^You are in the Workshop\. This is a stone workshop\..*Paths go east and west\./], ['rift', /^You are at the Guardian's Rift\..*The path goes west\./]]) { await p.evaluate(sc => { LEN().sc = sc; save(); }, sc); expect(await say('look'), re, `Brindaro "look" at ${sc}`); }
         await p.evaluate(() => { LEN().sc = 'strip'; save(); }); expect(await say('look sign'), /signpost/, '"look sign" still looks at the sign');
