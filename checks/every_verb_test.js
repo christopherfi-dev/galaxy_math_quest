@@ -96,7 +96,7 @@ const allowed = (w, c, scr, a) => /do not see/.test(a) && ALLOWED.some(([k, re])
       r = await say(p, 'take ' + ob[1]); ok(/keeper needs/.test(r.a), t(`"take ${ob[1]}": ${r.a}`));
       await p.evaluate(() => { if (!S.inv.includes('sruler')) S.inv.push('sruler'); save(); });
       r = await say(p, 'drop ruler'); ok(/down on the ground/.test(r.a), t(`Brindaro "drop ruler": ${r.a}`)); r = await say(p, 'take ruler'); ok(/pick up/.test(r.a), t(`Brindaro "take ruler" again: ${r.a}`));
-      r = await say(p, 'fly'); await p.waitForTimeout(200); ok(await p.evaluate(() => S.mode !== 'len' || PL.to != null), t('Brindaro "fly" still leaves'));
+      r = await say(p, 'fly'); ok(/Landing Strip, to the west/.test(r.a), t(`Brindaro "fly" in the Long Hall says where the ship is: ${r.a}`)); await p.evaluate(() => { LEN().sc = 'strip'; PL.x = .14; save(); }); r = await say(p, 'fly'); ok(await p.evaluate(() => S.mode !== 'len'), t(`Brindaro "fly" by the ship still leaves: ${r.a}`));
       // Tally: use a lamp, look at the floor
       await p.evaluate(() => { readOk(true); goStardust(); readOk(true); TS().room = 'docking'; });
       r = await say(p, 'look floor'); ok(/floor of the Docking Bay/.test(r.a), t(`Tally "look floor": ${r.a}`));

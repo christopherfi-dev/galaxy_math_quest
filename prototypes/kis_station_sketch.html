@@ -1767,7 +1767,7 @@ function sDrop(rest, item, out) { const words = rest.filter(t => t !== 'down' &&
   if (!item) return out(sFloorHere(words) ? 'It is on the floor already.' : 'You are not carrying that.');
   S.inv = S.inv.filter(i => i !== item); (S.floorIt = S.floorIt || []).push([item, S.room, Math.round(P.x), Math.round(P.y)]); save(); drawBag(); beep(300, .06);
   return out(`You put the ${ITEMS[item]} down on the floor. It stays here, until you take it again.`); }
-function sFloorDraw(f) { { if (f[1] !== S.room) return; const X = sx(f[2]) + ts * .5, Y = sy(f[3]) + ts * .62, s = ts * .26; cx.fillStyle = '#ffd25e'; cx.strokeStyle = '#2b1a00'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect ? cx.roundRect(X - s, Y - s * .7, s * 2, s * 1.4, 4) : cx.rect(X - s, Y - s * .7, s * 2, s * 1.4); cx.fill(); cx.stroke(); if (Math.hypot(P.x - f[2], P.y - f[3]) < 2.4) pill(ITEMS[f[0]], X, Y - ts * .45); } }
+function sFloorDraw(f) { { if (f[1] !== S.room) return; const X = sx(f[2]) + ts * .5, Y = sy(f[3]) + ts * .62, s = ts * .26; cx.fillStyle = '#ffd25e'; cx.strokeStyle = '#2b1a00'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect ? cx.roundRect(X - s, Y - s * .7, s * 2, s * 1.4, 4) : cx.rect(X - s, Y - s * .7, s * 2, s * 1.4); cx.fill(); cx.stroke(); { const d = Math.hypot(P.x - f[2], P.y - f[3]); if (d > .6 && d < 2.4) pill(ITEMS[f[0]], X, Y - ts * .45); } } }
 function findThing(tokens) { tokens = sPlural(tokens);      /* [v146] "look vents", "look lockers": a plural finds the thing too (review E4) */
   for (const id in OBJ) { const o = OBJ[id]; if ((o.room === S.room || (id === 'gap' && S.room === 'tunnel')) && objOn(o) && tokens.some(t => o.words.includes(t))) return id; }
   return null;
@@ -7319,6 +7319,7 @@ function wShipSay(verb) { const nm = `Your ship${S.ship ? ', the ' + S.ship + ',
 function wScenery(k, verb, rest) { const has = w => rest.some(t => w.includes(t)), w = WORLD(), found = w.finds.indexOf(k.n) >= 0, far = k.far[0], farW = { peaks: ['peak', 'peaks', 'mountain', 'mountains', 'hills'], dunes: ['dune', 'dunes', 'sand', 'hills'], mesas: ['mesa', 'mesas', 'table', 'tables'], spires: ['spire', 'spires', 'tower', 'towers'], arches: ['arch', 'arches'], islands: ['island', 'islands'] }[far] || [];
   const far2 = verb === 'look' ? null : 'It is far away. You cannot reach it from here.';
   if (has(['sky', 'clouds', 'air'])) return verb === 'look' ? k.sky[2] : 'The sky is far above you.';
+  if (has(['sea', 'ocean', 'water', 'river', 'lake'])) return /sea/.test(k.sky[2]) ? `There is no sea on ${k.name}. ${k.sky[2]} Sea green is a colour, like the sea's.` : `There is no water here. The ground is dry.`;
   if (has(farW) || has(['distance', 'horizon', 'land'])) return far2 || `${k.far[1]} They are far away, past the creature and the plants.`;
   if (has(['moon', 'moons', 'ring'])) return k.moons ? far2 || `${k.moons === 1 ? 'One moon hangs' : 'Two moons hang'} in the sky${k.ring ? ', one with a ring around it' : ''}.` : verb === 'look' ? 'There is no moon in this sky.' : null;
   if (has(['star', 'stars'])) return far2 || 'Stars twinkle in the sky above.';
