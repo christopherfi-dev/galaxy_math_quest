@@ -229,7 +229,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('K iPad: no stone buttons on the desk (the picture is big enough)', await q3.evaluate(() => !document.querySelector('#toy .tmpad'))); await c3.close(); }
   // ---------------- L [135]: part 2, the surface quests and the map panes
   { await p.evaluate(() => { const P = TM(); P.bag = P.bag.filter(k => ['spare_lantern', 'lantern_full', 'grains'].indexOf(k) < 0); ['lanternSeen', 'lanternHalf', 'lanternFull', 'cradleK', 'ilvoGift', 'ilvoMet', 'fesskMoved', 'fesskBrushed'].forEach(k => delete P.f[k]); delete P.pn; save(); });
-    await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to Ilvo'); await sleep(200);
+    await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to the dish creature'); await sleep(200); want('[144] Ilvo says its name in its first words', /"I am Ilvo\./.test(await t.last()), await t.last());
     want('L Ilvo asks about noon, and waits; the Bag is offered, never the thing named', /is noon very loud/.test(await t.last()) && (await t.btns()).indexOf('Try something from your Bag') >= 0, await t.btns());
     await t.place('ts03'); await t.spot('rest_stone'); await t.idle(); await t.press('Look behind the stone'); await sleep(300); await t.spot('spare_lantern'); await t.idle(); await t.press('Take the lantern'); await sleep(200);
     await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to Ilvo'); await sleep(200); await t.press('Try something from your Bag'); await sleep(200); await t.press('Dark lantern'); await sleep(200);

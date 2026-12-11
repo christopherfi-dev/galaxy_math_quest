@@ -6887,7 +6887,7 @@ function batEarn() { const w = WISPON.on, r = RATON.on;
   return w && r ? 'Catch a time wisp on Chronosia, or beat a band of mud rats on Voltara. Each one gives ¼ of a credit.' : w ? 'Catch a time wisp on Chronosia. Each one gives ¼ of a credit.'
     : r ? 'Beat a band of mud rats on Voltara. Each band gives ¼ of a credit.' : 'Ask your teacher how to earn practice credits.'; }
 function batNeed(q4) { const need = BAT_COST - q4, qs = k => `${k} quarter${k === 1 ? '' : 's'}`;
-  return (q4 ? `You have ${qs(q4)}: ${fmtQ(q4)}${q4 < 4 ? ' of a credit' : ' ' + qWord(q4)}.` : 'You have no quarters yet.') + ` You need ${q4 ? need + ' more' : need} quarter${need === 1 ? '' : 's'} for 1 battle.`; }
+  return (q4 ? `You have ${qs(q4)}: ${fmtQ(q4)}${q4 < 4 ? ' of a credit' : ' ' + qWord(q4)}.` : 'You have no quarter credits yet.') + ` You need ${q4 ? need + ' more' : need} quarter${need === 1 ? '' : 's'} for 1 battle.`; }
 function batPanel(note) { const left = batLeft(), half = batHalf(), hOwn = batHalf('own'), hPr = batHalf('practice'), q4 = S.q4 || 0, cost = `${fmtQ(BAT_COST)} ${qWord(BAT_COST)}`, out = '<button class="btn quiet" type="button" id="leave">Leave</button>';
   widget = { kind: 'trainer' };
   const own = batOwnOk(), n15 = 15 - tasksDone();
@@ -9588,7 +9588,7 @@ function lExample() { const c = LEN(); widget = { kind: 'lex', step: 0 };
     <p class="story">"May I borrow your ship's ruler? The storm shook the numbers off ours. Without true lengths, we cannot build." It holds up a blank ruler, and a measuring peg.</p><p class="story">"Your ruler is the only true one on Brindaro now. Will you help us?"</p>
     <div class="field"><button class="btn" type="button" id="next">I will help</button><button class="btn quiet" type="button" id="leave">Leave</button></div>`);
   $('leave').onclick = () => { closeToy(); say('The Measuronian waits, ruler in hand.'); };
-  $('next').onclick = () => { c.done.ex = true; save(); closeToy(); drawWords(); say('"Thank you, cadet! The Long Hall is full of things to measure. And our workshop is east. Its measuring rod has lost every mark." The Measuronian points the way.'); }; }
+  $('next').onclick = () => { c.done.ex = true; save(); closeToy(); drawWords(); say('"Thank you, cadet! Our workshop is east of here. Its measuring rod has lost every mark. The Long Hall is past the workshop, and it is full of things to measure." The Measuronian points the way.'); }; }
 
 /* THE WORKSHOP: the measuring rod, one metre long [3.NF.2, 3.NF.3]. Tap where each mark goes. No centimetres here: that would be changing units. */
 const LROD = { '1/2': [.5, '½'], '1/4': [.25, '¼'], '3/4': [.75, '¾'], '2/4': [.5, '2/4'], '4/4': [1, '4/4'] };
@@ -15060,9 +15060,9 @@ const TMW = {
   pitShut: 'At the bottom of the ramp, the round slab stands shut. There is no way in here now.',      /* DRAFT */
   noFly: 'You are deep in the Night Hall, under the ground. Find a way out first.',      /* DRAFT */
   /* [Source: the package's first draft lines for Ilvo and Fessk]; their "not yet" (part 2): DRAFT */
-  ilvo: '"I have crossed this valley at every dusk since these hills were sharp. Not once at noon. Tell me, small one, is noon very loud?"',
+  ilvo: '"I am Ilvo. I have crossed this valley at every dusk since these hills were sharp, and never once at noon. Tell me, small one, is noon very loud?"',      /* [144] the review: Ilvo says its name (the facts' model line, kept) */
   ilvoNot: 'You do not know what to tell it yet. Ilvo\'s dish ripples, and it steps on between the combs.',
-  fessk: '"Ssst. Not the singing. Singing shakes us loose. We want a hole the wind forgets."',
+  fessk: '"Ssst. We are Fessk. We do not like the singing. Singing shakes us loose. We want a hole that the wind forgets."',
   fesskNot: 'The grains pull back into the holes. They are not ready to move. Not yet.',
   dustNot: 'You lift your hand to brush the dust, and stop. Two striped pebbles in it are watching you. Better to leave it be, for now.',
   cradleNot: 'It swivels with a low grinding sound, then stops. It is waiting for something to hold.',
@@ -15297,7 +15297,7 @@ function tmRecCatchUp() { const p = TM(), f = p.f || {}, was = { water: p.w && p
 /* the Mission report's rows for puzzles started and not yet done (never in S.log: see above) */
 function tmReportOpen() { const p = S.tam && S.tam.rec; if (!p || typeof p !== 'object') return [];
   return Object.keys(TMLOG).filter(k => p[k] && p[k].start && !p[k].done).map(k => { const r = p[k];
-    return { what: TMLOG[k][0], skill: TMLOG[k][1], result: `started, not done yet; ${r.miss} miss${r.miss === 1 ? '' : 'es'}${r.help ? `, help shown ${r.help === 1 ? 'once' : r.help + ' times'}` : ''}` }; }); }
+    return { what: TMLOG[k][0], skill: '', result: `started, not done yet; ${r.miss} miss${r.miss === 1 ? '' : 'es'}${r.help ? `, help shown ${r.help === 1 ? 'once' : r.help + ' times'}` : ''}` }; }); }
 function tmLeaveJob(text) { closeToy(); tmJobClose(); if (text) tmSay(text); tmRefresh(); }
 const tmQ = n => ({ 1: '¼', 2: '½', 3: '¾' })[n];      /* a length in quarter-metres, as the keepers marked it */
 const tmM = n => n % 4 === 0 ? `${n / 4} m` : n > 4 ? `1${tmQ(n - 4) || ''} m` : `${tmQ(n)} m`;
@@ -15495,7 +15495,7 @@ function tmLiftSvg(sel) { const p = TM(), L = p.l, top = L.at === 'top', bw = tm
   return s; }
 function tmLiftOpen() { const p = TM(), L = p.l; if (p.f.insertIn && L.at === 'top') return tmSay('The lift hangs still. You have what you came for.');      /* DRAFT */
   tmRec('lift', 'start'); TAM.job = { kind: 'lift', sel: null, tap: k => tmLiftTap(k) }; tmJobShow('tu5', tmLiftSvg()); tmLiftDesk();
-  say(L.at === 'top' ? (L.up ? 'The lift, close up. The platform hangs beside you; the bin has sunk out of reach. The needle leans to the heavier side.' : 'The lift, close up. The empty bin hangs beside you. The platform rests far below, notches cut in its frame. The needle leans hard towards the platform. The share balance in the Cold Store can tell you what you weigh. Tap a stone, then tap where it goes.')
+  ((t) => Array.isArray(t) ? sayParts(t) : say(t))(L.at === 'top' ? (L.up ? 'The lift, close up. The platform hangs beside you; the bin has sunk out of reach. The needle leans to the heavier side.' : ['The lift, close up. It can take you down to the Deep Store. The empty bin hangs beside you. The platform rests far below, with notches cut in its frame. The needle leans hard towards the platform.', 'The crank turns only when the two sides weigh exactly the same. Tap a stone, then tap where it goes.'])      /* [144] the review: the goal first; where to learn your weight comes after a miss */
     : 'The lift, from the bottom. The keepers left stones here as heavy as the jars they took up. Tap a stone, then tap where it goes.'); }      /* DRAFT; [Source: the package for the heap] */
 function tmLiftDesk() { const p = TM(), L = p.l, top = L.at === 'top';
   tmJobDesk(top ? [!L.up && ['Let go of the brake', () => tmLiftRelease(), 1], L.up && ['Step aboard and ride down', () => tmLiftRide('down'), 1], L.up && ['Pull the reset rope', () => { L.up = false; save(); tmJobSvg(tmLiftSvg()); say('You pull the keepers\' reset rope. The empty platform sinks back down the well, and the bin rises up beside you.'); tmLiftDesk(); }], L.miss > 0 && ['Show me', () => tmLiftHelp()], ['Leave it', () => tmLeaveJob()]]      /* DRAFT */
@@ -15512,6 +15512,7 @@ function tmLiftRide(dir) { const p = TM(), L = p.l, bw = tmSum(L.bin), side = 32
     L.at = 'top'; L.up = true; save(); tmLeaveJob(); TAM.api.place('tc10', 900, 960, 'back'); return tmSay(tmHas('insert') ? 'The needle stands straight up. You crank the platform up the well, the warm plug in your Bag, and step off at the top.' : 'The needle stands straight up. You crank the platform back up the well, and step off at the top.'); }      /* DRAFT */
   L.miss++; tmRec('lift', 'miss'); save(); beep(140, .25, 'square');
   say(bw < side ? (dir === 'down' ? 'You step aboard. The needle swings hard towards the platform: the bin is too light, and you would drop too fast. The brake holds. You step off.' : 'The needle leans towards the platform. The crank will not turn: the bin is too light to lift you.') : (dir === 'down' ? 'You step aboard. The needle still leans towards the bin: it is too heavy, and the crank will not move you. You step off.' : 'The needle leans towards the bin. The platform tugs upwards, too fast; the brake holds it.'));      /* DRAFT: what the answer did */
+  if (L.miss === 1 && L.at === 'top') setTimeout(() => { if (TAM.job && TAM.job.kind === 'lift') say('The share balance in the Cold Store can tell you what you weigh, with your Bag.'); }, 1600);      /* [144] after the first miss, not before (DRAFT) */
   if (L.miss >= 2) return setTimeout(() => tmLiftHelp(), 2000); tmLiftDesk(); }
 function tmLiftTakeInsert() { const p = TM(); if (p.l.at !== 'bottom') return; p.f.insertDown = false; tmTake('insert', 'You lift the warm plug out of its holder. Notches are cut into its side.'); }      /* DRAFT */
 /* the example done together, on the share balance (the review, 2.2): a jar of 7; the game adds the first stone (4), together the next (2), the child levels it (1);
@@ -15598,7 +15599,7 @@ function tmCradleTurn(dk) { const p = TM(); p.f.cradleK = ((p.f.cradleK || 0) + 
 function tmCradleHum() { const p = TM(); p.f.lanternFull = true; tmRec('cradle', 'done'); save(); beep(196, .9, 'sine'); tmJobSvg(tmCradleSvg()); say('You hum, low and steady, beside the lantern. Its glow rises until every cell of the honeycomb shines gold.'); tmCradleDesk(); }      /* DRAFT */
 function tmIlvo() { const p = TM();
   if (p.f.ilvoGift) return tmSay(tmLook('ilvo'), [['Listen to Ilvo', () => tmSayParts(TMW.ilvoMemory, 'Ilvo goes on'), 1]]);      /* talking again: the memory again */
-  tmSay(tmLook('ilvo'), [['Talk to Ilvo', () => { p.f.ilvoMet = true; save(); tmSay(TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.', [p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i)), 1]]); }, 1]]); }      /* DRAFT: its waiting */
+  tmSay(tmLook('ilvo'), [[p.f.ilvoMet ? 'Talk to Ilvo' : 'Talk to the dish creature', () => { p.f.ilvoMet = true; save(); tmSay(TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.', [p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i)), 1]]); }, 1]]); }      /* DRAFT: its waiting */
 function tmIlvoGive(i) { const p = TM();
   if (i === 'lantern_full') { p.f.ilvoGift = true; tmRec('ilvo', 'done'); tmDrop('lantern_full'); save(); tmRefresh(); beep(330, .4, 'sine'); setTimeout(() => beep(495, .5, 'sine'), 300); return tmSayParts([TMW.ilvoGive].concat(TMW.ilvoMemory), 'Ilvo goes on'); }
   if (i === 'spare_lantern') return tmSay(p.f.lanternHalf ? 'Ilvo\'s ripples quicken, then slow. "A glimmer. Only a glimmer, small one."' : 'Ilvo\'s ripples slow. "Dark. I know dark well, small one."');      /* DRAFT */
@@ -15609,7 +15610,7 @@ Object.assign(TMW, {
   ilvoMemory: ['Ilvo\'s ripples turn into a memory. "One dusk, long ago, the Oshari came down the road with their lanterns. Families pulled the sledges, and everyone hummed, low, together."',
     '"They walked into the hill side by side, to share their light through the Long Night. One small one carried a lamp so new it still smelled of sap. It hummed at me as it passed."',
     '"Then the round stone rolled shut, and I walked on into the dusk. That is all I know."'],      /* [135.1] in three parts: each fits the words box (the main thread) */
-  fesskTake: 'A few grains trickle into your palm, light as dust. "Ssst. Take the few. Find the place. The rest follow the few."',
+  fesskTake: 'A few grains trickle into your palm, light as dust. "Ssst. We are Fessk. Carry a few of us. Find us a quiet place. If the few like it, the rest of us will follow."',      /* DRAFT [144] the review: whole short sentences (Marc, 11 December), and its name; still "we", in bursts (the facts) */
   fesskHolding: '"Find the place," hiss the grains in your palm. "No wind. No singing. No frost."',
   fesskHome: 'The large dome sings again, its holes clear. The grains have gone.',
   fesskScatter: 'You brush the dust from the holes. The grains scatter, hissing, and pour down into a pile on the ground nearby. "Ssst! Cold ground! Wind!" Above you, the dome begins to hum.',
@@ -15664,7 +15665,7 @@ function tmPanesSvg(J) { const P = TM().pn, X = TMPN.x0, Y = TMPN.y0; let s = ''
 function tmPanesOpen() { const p = TM(); if (!p.pn) p.pn = { placed: [], turn: {}, miss: 0, help: 0, lit: false };
   if (p.pn.lit) return tmSay('The keeper\'s map glows in its frame: the hall, the chasm, the listening nook, and a small glowing mark under its bench.');      /* DRAFT */
   tmRec('panes', 'start'); TAM.job = { kind: 'panes', sel: null, tap: k => tmPanesTap(k), move: (x, y) => { const J = TAM.job, g = document.getElementById('tmghost'); if (J.sel == null || !g) return; J.gx = x; J.gy = y; g.setAttribute('transform', `translate(${x} ${y})`); } }; tmJobShow('tu6', tmPanesSvg(TAM.job)); tmPanesDesk();
-  say('An empty frame in a niche, its pale back glowing faintly. Three thin panes of glowing glass lean beside it. Tap a pane, then the square where its top corner goes.'); }      /* DRAFT */
+  sayParts(['An empty frame in a niche, its pale back glowing faintly. Three thin panes of glowing glass lean beside it.', 'Something in the frame will only show when the whole frame is filled with glass. Tap a pane, then tap the square where its top-left corner should go.']); }      /* DRAFT; [144] the review: a reason to fill it, and which corner (the code places by the top-left square) */
 function tmPanesDesk() { const p = TM(), J = TAM.job; tmJobDesk([J && J.sel != null && ['Turn the pane', () => { p.pn.turn[J.sel] = !p.pn.turn[J.sel]; save(); tmJobSvg(tmPanesSvg(J)); say(TMPN.panes[J.sel][0] === TMPN.panes[J.sel][1] ? 'You turn the pane. It is square: it looks just the same.' : 'You turn the pane.'); }, 1], p.pn.miss > 0 && ['Show me', () => tmPanesHelp()], ['Leave it', () => tmLeaveJob()]]); }
 function tmPanesTap(k) { const p = TM(), P = p.pn, J = TAM.job;
   if (/^t\d$/.test(k)) { J.sel = J.sel === +k[1] ? null : +k[1]; J.gx = J.gy = null; tmJobSvg(tmPanesSvg(J)); return tmPanesDesk(); }
@@ -15926,7 +15927,7 @@ const ORVIS = {
     ['footprints', 'footprints|prints|tracks', 'Prints in the hardened mud: small, with a woven pattern.', 'Hard mud.', 'They lead off down the hill.', 'Each print has the pattern of a woven sole.'],
     ['moonwell', 'moonwell|frame|mirrors|panels', 'The Moonwell rises over you, taller than three houses: flat mirrors side by side, like the scales of a fish. Near the bottom, one is missing.', 'Its lowest beam, and the gap above it.', 'The hill, and the moon.', 'Each mirror holds the moon.'],
     ['garden', 'garden|glimmer garden', 'The Glimmer Garden: hard, shining ground all round the Moonwell.', 'Glimmerstone.', 'The hill.', 'Shining ground.'],
-    ['rest_stone', 'rest stone|stone|ironslate', 'A flat ironslate stone near the Moonwell. A good place to wait for Darkfall.', 'Firm rock.', 'The garden.', 'Solid stone.'],
+    ['rest_stone', 'rest stone|stone|ironslate', 'A flat ironslate stone near the Moonwell. It is a good place to sit and wait for the moon to set.', 'Firm rock.', 'The garden.', 'Solid stone.'],
     ['moon', 'moon|blue moon|sky', 'The blue moon, low over the hill.', 'The Moonwell, lit blue.', 'Dark sky.', 'It is too far away to look into.']],
   /* [141] slice 2 [Source: SLICE_2.md's table, DRAFT]; the builder's DRAFT where the table has none */
   or05: [['dask_step', 'dasks step|dask step|dask doorstep', 'The Dasks\' step: wooden planks. A patch of light lies on it.', 'Soft mud, almost up to the planks.', 'The Dask ladder, going up.', 'Between the planks, mud.'],
@@ -15955,7 +15956,7 @@ const ORVIS = {
   or10: [['fallen_helper', 'fallen helper|fallen stand|helper stand|stand', 'One stand lies face down in soft mud at the foot of the slope.', 'Its cracked mirror, pressed in the mud.', 'Its empty brass peg.', 'Its frame: four slots.'],
     ['helper_stands', 'helper stands|helpers|stands|mirror stands', 'Small mirror stands on brass pegs, each tilted to pass light on.', 'Their pegs, deep in ironslate.', 'The Moonwell, up the hill.', 'In each mirror, the moon.'],
     ['sight_line', 'line of sight|view|village', 'From here you can see right down to the Dasks\' step.', 'The slope.', 'The village.', 'Far below, the step.'],
-    ['rest_stone', 'rest stone|stone|ironslate', 'A flat ironslate stone on the slope. A good place to wait for Darkfall.', 'Firm rock.', 'The slope.', 'Solid stone.'],
+    ['rest_stone', 'rest stone|stone|ironslate', 'A flat ironslate stone on the slope. It is a good place to sit and wait for the moon to set.', 'Firm rock.', 'The slope.', 'Solid stone.'],
     ['moon', 'moon|blue moon|sky', 'The blue moon, low over the hill.', 'The slope, lit blue.', 'Dark sky.', 'It is too far away to look into.']],
   or11: [['cord_swing', 'swing|cord swing', 'A swing of cord on a reed bar.', 'A puddle of soft mud.', 'Tall reeds.', 'Just the seat.'],
     ['raft', 'raft|little raft|puddle', 'A child\'s raft on a puddle, out of reach behind soft mud.', 'Mud.', 'Reeds.', 'A toy skeeler carved of reed.'],
@@ -16041,7 +16042,7 @@ function orRec(id, ev, x) { const p = OR(); if (!p.rec || typeof p.rec !== 'obje
   if (ev === 'start') { if (!r.start) r.start = Date.now(); return; } if (ev === 'miss') { r.miss++; return; } if (ev === 'help') { r.help++; return; }
   if (ev !== 'done' || r.done) return; r.done = Date.now(); const L = ORLOG[id]; if (!L || !Array.isArray(S.log) || S.log.some(l => l && l.what === L[0])) return;
   S.log.push({ what: L[0], skill: L[1], result: `done on try ${r.miss + 1}, ${r.help ? `help shown ${r.help === 1 ? 'once' : r.help + ' times'}` : 'no help'}${x ? '; ' + x : ''}`, tries: r.miss + 1, need: 1 }); }
-function orReportOpen() { const p = S.orr && S.orr.rec; if (!p || typeof p !== 'object') return []; return Object.keys(ORLOG).filter(k => p[k] && p[k].start && !p[k].done).map(k => ({ what: ORLOG[k][0], skill: ORLOG[k][1], result: `started, not done yet; ${p[k].miss} miss${p[k].miss === 1 ? '' : 'es'}${p[k].help ? `, help shown ${p[k].help === 1 ? 'once' : p[k].help + ' times'}` : ''}` })); }
+function orReportOpen() { const p = S.orr && S.orr.rec; if (!p || typeof p !== 'object') return []; return Object.keys(ORLOG).filter(k => p[k] && p[k].start && !p[k].done).map(k => ({ what: ORLOG[k][0], skill: '', result: `started, not done yet; ${p[k].miss} miss${p[k].miss === 1 ? '' : 'es'}${p[k].help ? `, help shown ${p[k].help === 1 ? 'once' : p[k].help + ' times'}` : ''}` })); }
 
 /* ---------- OR02: crossing the shadows (no maths: route and a new tool's show-how; SLICE_1.md step 4) ----------
    The cadet stands on moonlit ground between the stripes. A step over a dark stripe sinks (no harm, no score). The mirror's spot of light sets
@@ -16737,7 +16738,7 @@ function pmRec(id, ev) { const p = PB(), r = p.rec[id] || (p.rec[id] = { start: 
   if (ev === 'start') { if (!r.start) r.start = Date.now(); return; } if (ev === 'miss') { r.miss++; return; } if (ev === 'help') { r.help++; return; }
   if (ev !== 'done' || r.done) return; r.done = Date.now(); const L = PMLOG[id]; if (!L || !Array.isArray(S.log) || S.log.some(l => l && l.what === L[0])) return;
   S.log.push({ what: L[0], skill: L[1], result: `done on try ${r.miss + 1}, ${r.help ? `help shown ${r.help === 1 ? 'once' : r.help + ' times'}` : 'no help'}` }); }
-function pmReportOpen() { const p = S.pom && S.pom.rec; if (!p || typeof p !== 'object') return []; return Object.keys(PMLOG).filter(k => p[k] && p[k].start && !p[k].done).map(k => ({ what: PMLOG[k][0], skill: PMLOG[k][1], result: `not finished yet: ${p[k].miss} miss${p[k].miss === 1 ? '' : 'es'}` })); }
+function pmReportOpen() { const p = S.pom && S.pom.rec; if (!p || typeof p !== 'object') return []; return Object.keys(PMLOG).filter(k => p[k] && p[k].start && !p[k].done).map(k => ({ what: PMLOG[k][0], skill: '', result: `not finished yet: ${p[k].miss} miss${p[k].miss === 1 ? '' : 'es'}` })); }
 
 /* ---------- PM02: Gisla, and N1, the order (PUZZLES_AND_SCOPE_SEQUENCE.md N1) ----------
    The message fills the picture: its words, and f family marks scored by the game (the old way: one mark for each family). Nothing on it is a number.
@@ -17454,7 +17455,7 @@ const OSVIS = {
   os07: [['spouts', 'spout|spouts|hole|holes', 'Five dark holes in a curve, each with a low warm rim.', 'Warm crust.', 'The valley\'s far rim.', 'Dark. Something gurgles far down.'],
     ['stones', 'stone|stones|painted stones', 'Flat painted stones in lines, grey, white, green, orange and yellow. Each colour runs towards one spout.', 'Firm.', 'More stones.', 'Paint, worn by boots.'],
     ['flats', 'flats|crust|ground', 'Pale cracked ground, steaming in thin wisps.', 'Warm crust.', 'The spouts.', 'Cracks breathing steam.']],
-  os08: [['kettle_rim', 'kettle|little kettle|rim|throat|cold rim', 'Little Kettle\'s rim is cold. No ollops.', 'Cold crust.', 'Copperthroat, steaming.', 'Far down, something white sits in its throat, and below it, a slow bubbling.'],
+  os08: [['kettle_rim', 'kettle|little kettle|rim|throat|cold rim', 'Little Kettle\'s rim is cold. The little ollops that sleep on warm rims have all gone.', 'Cold crust.', 'Copperthroat, steaming.', 'Far down, something white sits in its throat, and below it, a slow bubbling.'],
     ['copper_rim', 'copperthroat|orange rim', 'Copperthroat\'s rim, crusted bright orange.', 'Hot crust.', 'The far edge.', 'Orange water, churning.'],
     ['crust', 'crust|orange crust', 'Orange crust, new, spreading over the stones.', 'Hot ground.', 'Copperthroat.', 'Little orange crystals.'],
     ['far_spouts', 'spouts|holes|grumble|featherfall|yawn', 'Old Grumble, Featherfall and Yawn, further off, in their curve.', 'Warm crust.', 'The far edge.', 'Too far to see in.'],
