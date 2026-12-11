@@ -46,7 +46,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     want(`A ${nm}: Ossaline mode on the slope`, st.mode === 'ossaline' && st.room === 'os01', st);
     want(`A ${nm}: only Ossaline's stage shows`, st.mine.length >= 1 && st.mine.every(x => x === 'ossaline'), st.mine);
     want(`A ${nm}: the picture has a size`, st.w > 200 && st.h > 100, st);
-    want(`A ${nm}: version 142`, /Sketch version 142/.test(st.ver), st.ver);
+    want(`A ${nm}: version 142`, /Sketch version 1(4[2-9]|[5-9]\d)/.test(st.ver), st.ver);
     want(`A ${nm}: the landing line`, /warm grey slope/.test(await t.last()));
     await t.shot('A_' + nm); want(`A ${nm}: no page errors`, errs.length === 0, errs); await ctx.close(); }
 
@@ -95,7 +95,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     await t.k('c_yawn'); want(`E ${seed}: a wrong carving`, /Yawn's carving\. Which spout didn't fire/.test(await t.last()), await t.last());
     await t.k('c_kettle'); await sleep(1100); await t.read(); want(`E ${seed}: Kettle lifted`, await p.evaluate(() => OSP().p1.wheel));
     const q = await p.evaluate(() => { const N = osNum(OSP()).N; return { N, four: osAt(OS_FOUR, N), five: osAt(OS_FIVE, N) }; });
-    want(`E ${seed}: the question names fire N`, (await t.last()).indexOf('fire ' + q.N) >= 0, await t.last());
+    want(`E ${seed}: the question names fire N`, (await t.last()).indexOf('fire number ' + q.N + '?') >= 0 && /Call that fire number 1\./.test(await t.last()), await t.last());
     if (seed === 11) await t.shot('E_wheel');
     const other = ['grumble', 'featherfall', 'copperthroat', 'yawn'].find(x => x !== q.four && x !== q.five);
     if (q.five !== 'kettle') { await t.k('c_' + q.five); want(`E ${seed}: the old turning's answer, its own line`, /old turning, with Kettle in it/.test(await t.last()), await t.last()); }
@@ -178,7 +178,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     for (let i = 0; i < 6; i++) { if (await p.evaluate(() => OSP().p5.last) === 'featherfall') break; await t.press('Wait for the next spout'); await sleep(800); await t.read(); }
     await t.press('Pour now'); await sleep(700); await t.read(); want(`J ${seed}: Kettle fires again`, await p.evaluate(() => OSP().f.kettleBack) && /turning is five again/.test(await t.last()), await t.last());
     await t.press('Go to the wheel'); await t.place('os06'); await p.evaluate(() => { closeToy(); osCorvel(); }); await t.k('back_kettle'); await sleep(900); await t.read();
-    const K = await p.evaluate(() => osNum(OSP()).K); want(`J ${seed}: the question names K`, (await t.last()).indexOf('was ' + K) >= 0, await t.last());
+    const K = await p.evaluate(() => osNum(OSP()).K); want(`J ${seed}: the question names K`, (await t.last()).indexOf('was number ' + K + '.') >= 0 && /that was fire number 1\./.test(await t.last()), await t.last());
     if (seed === 11) await t.shot('J_grumble');
     const r5 = await p.evaluate(K => ({ right: osGrumbleNext(K, 5), four: osGrumbleNext(K, 4) }), K);
     if (r5.four !== r5.right) { await num(r5.four); want(`J ${seed}: the four-turning's answer, its line`, /turning of four/.test(await t.last()), await t.last()); } else { await num(K + 1); want(`J ${seed}: K+1, its line`, /very next fire/.test(await t.last()), await t.last()); }

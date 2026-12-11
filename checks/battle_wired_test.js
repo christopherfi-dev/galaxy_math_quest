@@ -77,7 +77,7 @@ const { chromium } = require('playwright'); const path = require('path'), http =
       expect(t, /You have 3 practice battles left\./, 'three to start'); expect(t, /The practice deck My own cards/, 'Start: the practice deck or my own cards'); expect(await last(), /The training screen lights up\./, 'the log line');
       await shot('3_panel');
       { await still(); const before = await p.evaluate(() => [P.x, P.y]); const pt = await p.evaluate(() => { const r = cv.getBoundingClientRect(); return [r.left + (28.5 - cam.x) * ts, r.top + (3.5 - cam.y) * ts]; }); await p.touchscreen.tap(pt[0], pt[1]); await p.waitForTimeout(500);
-        ok(await p.evaluate(b => P.x === b[0] && P.y === b[1] && !P.route.length, before), 'a tap on the floor while the words are open walks nowhere'); expect(await last(), /Finish this first\. Or tap Leave\./, 'and says to tap Leave'); }
+        ok(await p.evaluate(b => P.x === b[0] && P.y === b[1] && !P.route.length, before), 'a tap on the floor while the words are open walks nowhere'); expect(await last(), /Finish it first, or tap Leave\./, 'and says to tap Leave'); }
       await p.click('#leave'); ok(await p.evaluate(() => !widget && $('toy').hidden), 'Leave closes the words'); expect(await last(), /You step back from the training screen\./, 'Leave: its words');
       // ---- a battle: music, drawing, keys
       await tapTrainer(); await p.evaluate(() => { MUS.on = true; musStart(); window.__draws = 0; const d = window.drawObj; window.drawObj = function (id) { window.__draws++; return d(id); }; });

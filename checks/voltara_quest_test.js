@@ -37,7 +37,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     await p.evaluate(() => { skipIntro(); TASKS.forEach(t => S.done[t[0]] = true); syncParts(); S.course = true; S.ended = true; S.mode = 'space'; S.at = 'numerix'; SP.x = GAL.numerix.x; SP.y = GAL.numerix.y; SP.zoom = 1; save(); drawStatus(); }); await p.waitForTimeout(300);
     const idle = async () => { for (let i = 0; i < 200; i++) { if (await p.evaluate(() => PL.to == null && !PL.then)) return; await p.waitForTimeout(100); } bad.push(name + ': still walking'); };
     const last = () => p.evaluate(() => lines[lines.length - 1].text || '');
-    const say = async t => { await p.fill('#cmd', t); await p.press('#cmd', 'Enter'); await p.waitForTimeout(120); await idle(); await p.waitForTimeout(90); return last(); };
+    const say = async t => { await p.fill('#cmd', t); await p.press('#cmd', 'Enter'); await p.waitForTimeout(120); await idle(); await p.waitForTimeout(90); return p.evaluate(() => [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' ')); };   // [134.4] with any parts still waiting behind "Go on"
     const expect = (got, re, what) => { if (!re.test(got)) bad.push(`${name}: ${what}: got "${got}"`); };
     const shot = async n => { if (out) { await p.waitForTimeout(550); await p.screenshot({ path: path.join(out, `vq_${name}_${n}.png`) }); } };
     const q = async () => (await p.textContent('#toy .q')).trim(), msg = () => p.textContent('#msg'), at = () => p.evaluate(() => V().sc);
@@ -55,9 +55,9 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     expect(await say('go east'), /too wide|need a way/, 'the river blocks you');
     expect(await say('talk fish'), /hungry/, 'the Gumblefish is hungry');
     expect(await say('give fruit to fish'), /stones rise/, 'feed the Gumblefish');
-    await say('talk fish'); expect(await p.textContent('#toy .eyebrow'), /See it first/, 'the idea is shown before the question'); await shot('2_river_demo'); await p.click('#try');
+    await say('talk fish'); expect(await p.textContent('#toy .eyebrow'), /The Sparkling River/, 'the line is shown first'); expect(await p.textContent('#toy'), /^(?![\s\S]*nearest hundred is)/, '[144] no finished answer before the first hop'); await shot('2_river_demo'); await p.click('#try');
     for (let i = 0; i < 4; i++) { const n = nums(await q())[0], lo = Math.floor(n / 100) * 100, ans = n - lo >= 50 ? lo + 100 : lo;
-      if (i === 0) { await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Splash/, 'a wrong stone'); await shot('3_river_stone'); }
+      if (i === 0) { await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Splash/, 'a wrong stone'); await shot('3_river_stone'); await p.click(`#toy .opt[data-n="${ans === lo ? lo + 100 : lo}"]`); expect(await msg(), /Let's look together, at \d+\./, '[144] a second miss on a stone: an example on a different number'); expect(await msg(), new RegExp(`^(?![\\s\\S]*at ${n}\\.)`), '[144] the example is not the child\'s number'); }
       if (i === 3 && n % 100 !== 50) bad.push(name + ': the last stone should be a halfway number');
       await p.click(`#toy .opt[data-n="${ans}"]`); await p.waitForTimeout(150); }
     await idle(); expect(await last(), /far bank/, 'crossing the river');
@@ -81,7 +81,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     for (let i = 0; i < 4; i++) { const ex = (await p.textContent('#toy .vsum')).match(/([\d,]+(?: [+−] [\d,]+)+) =/)[1]   /* [134.3] the table writes the sum; Lumi only asks */, parts = ex.split(' '); let v = +parts[0].replace(/,/g, ''); for (let k = 1; k < parts.length; k += 2) v += (parts[k] === '+' ? 1 : -1) * +parts[k + 1].replace(/,/g, ''); if (i === 1) await shot('8_estimate'); await fill([v]); }
     expect(await last(), /570 short/, 'the shortage'); if (totals['Home Street'] + totals['Market Street'] + totals['Factory Row'] - 1650 !== 570) bad.push(name + ': the board numbers do not make 570');
     // ---- the plan, day 1. The Council sets two goals first. Too much is refused. Unused energy is allowed: it is saved.
-    expect(await say('talk council'), /600 more happy people than unhappy.*1,650 or more in the tower/, 'the Council sets the two goals before the plan'); expect(await say('use log'), /do not see/, 'the tower log is not there before a plan');
+    expect(await say('talk council'), /at least 600 more than the unhappy people: 600 more is enough.*1,650 or more in the tower/, 'the Council sets the two goals before the plan'); expect(await say('use log'), /do not see/, 'the tower log is not there before a plan');
     expect(await say('use table'), /21 places/, 'the plan table');
     const spots = await p.evaluate(() => SPOTS.map(s => ({ i: s.i, name: s.name, need: s.need }))), id = n => n === 'Nomad Hollow' ? 21 : spots.find(s => s.name === n).i, cost = n => n === 'Nomad Hollow' ? 240 : spots.find(s => s.name === n).need, fmt = n => n.toLocaleString('en-US');
     // the rules, written out again here so the page is checked against them and not against itself.  place: [happy if lit, unhappy if dark]
@@ -101,7 +101,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
       if (pp.happy && pp.unhappy && mood) { const t = await q(); if (!t.includes(fmt(pp.happy) + ' people were happy') || !t.includes(mood > 0 ? 'happy than unhappy' : 'unhappy than happy')) bad.push(`${name}: day ${day}: the people question is wrong: ${t}`); if (first) { await fill([Math.abs(mood) + 10]); expect(await msg(), /Not yet/, 'a wrong difference'); } await fill([Math.abs(mood)]); }
       if (first) { await fill([exp + 10]); expect(await msg(), /Not yet/, 'a wrong morning total'); } await fill([exp]);
       if (theft) { const t = await q(); if (!t.includes(fmt(exp)) || !t.includes(fmt(exp - 240))) bad.push(`${name}: day ${day}: the missing-energy question has the wrong numbers: ${t}`); await fill([240]); if (first) { expect(await q(), /8 hours/, 'the hourly question'); await fill([30]); } }
-      const okP = mood >= 600, okE = act >= 1650; record.push([okP, okE]); supply = act; smoke = pp.sm; day++; const got = await p.evaluate(() => { let i = lines.length - 1; while (i > 0 && !/^Day \d/.test(lines[i].text || '')) i--; return lines.slice(i).map(x => x.text || '').join(' '); });   // [134.3] the morning comes in parts
+      const okP = mood >= 600, okE = act >= 1650; record.push([okP, okE]); supply = act; smoke = pp.sm; day++; const got = await p.evaluate(() => { let i = lines.length - 1; while (i > 0 && !/^Day \d/.test(lines[i].text || '')) i--; return lines.slice(i).map(x => x.text || '').concat(SAYQ).join(' '); });   // [134.3] the morning comes in parts
       expect(got, new RegExp(`Day ${day}\\. The people are ${okP ? 'happy' : 'not happy'}: ${fmt(Math.abs(mood))} more ${mood >= 0 ? 'happy than unhappy' : 'unhappy than happy'}\\. The goal is 600\\..*The tower holds ${fmt(act)}${okE ? '\\.' : ', less'}`), `the morning after day ${day - 1}`);
       const st = await p.evaluate(() => ({ day: V().day, supply: V().supply, smoke: V().smoke, e: verdict(lastDay()) })); if (st.day !== day || st.supply !== supply || st.smoke !== smoke || st.e !== (okP ? 2 : 0) + (okE ? 1 : 0)) bad.push(`${name}: the world is ${JSON.stringify(st)}, expected day ${day}, tower ${supply}, smoke ${smoke}`); return got; };
     for (const s of spots) await p.click(`#toy .wire[data-p="${s.i}"]`); await p.click('#try'); expect(await msg(), /Too much/, 'a plan that uses too much'); for (const s of spots) await p.click(`#toy .wire[data-p="${s.i}"]`);
@@ -119,7 +119,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     if ((await p.evaluate(() => S.cards.length)) !== cardsA + 2) bad.push(name + ': the first plan and the first report should give one card each');
     // ---- the planet is worse off, and you can see it and read it
     { const m = await p.evaluate(() => $('mission').innerText); if (!/Voltara, day 2/.test(m) || !/Voltara is worse off/.test(m) || !/550 more happy than unhappy/.test(m)) bad.push(name + ': the mission box does not say the planet is worse off: ' + m.slice(-260)); }
-    expect(await say('use log'), /Make today's plan/, 'one report a day'); expect(await say('look map'), /worse off/, 'the wall map tells how the planet is');
+    expect(await say('use log'), /make today's plan at the plan table/, 'one report a day'); expect(await say('look map'), /worse off/, 'the wall map tells how the planet is');
     await say('leave'); expect(await say('take coin'), /lucky Voltara coin/, 'the fountain runs after the plan'); await say('go east'); await shot('11_homes_rubbish');
     { const dk = await p.evaluate(() => lastDay().dark.join(', ')); if (dk !== 'Schools, Bus Stop, Recycling Plant, Gas Station') bad.push(name + ': the night should have left four harms: ' + dk); }
     expect(await say('look zoo'), /uses 30 energy\. Lit, it makes 30 people happy\..*lights are on/, 'a lit place tells its values'); expect(await say('look schools'), /Dark, it makes 60 people unhappy.*Last night: The schools stayed shut/, 'a dark place tells what happened');
@@ -134,7 +134,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     await say('go west'); await walk('west', 5); expect(await at(), /meadow/, 'back at the meadow'); await say('look tree'); expect(await say('dig'), /glow stone/, 'dig up the glow stone'); expect(await say('push rock'), /tiny door/, 'the rock'); expect(await say('open door'), /tiny voices/, 'the tiny door'); await say('take fruit');
     await walk('east', 3); expect(await say('give fruit to zebra'), /happy dance/, 'feed the zebra'); await say('go east'); expect(await say('ride wheel'), /ride the big wheel/, 'ride the wheel, lit by the plan');
     await say('go east'); await say('open hatch'); expect(await at(), /tunnel/, 'the tunnel'); await shot('12_tunnel'); await say('go east'); expect(await at(), /hollow/, 'the hidden town'); await p.waitForTimeout(400); await shot('13_hollow');
-    await say('talk elder'); await fill([29]); expect(await msg(), /Count one row/, 'a wrong count'); await fill([5 * 6]); await fill([30 * 1]); expect(await p.evaluate(() => lines.slice(-2).map(l => l.text || '').join(' ')), /missing energy[\s\S]*long ago, long before this new one/, 'the mystery solved, and the elder\'s two storms (134.3: in two parts)');
+    await say('talk elder'); await fill([29]); expect(await msg(), /Count one row/, 'a wrong count'); await fill([5 * 6]); await fill([30 * 1]); expect(await p.evaluate(() => [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' ')), /missing energy[\s\S]*long ago, long before this new one/, 'the mystery solved, and the elder\'s two storms (134.3: in two parts)');
     // DAY 2: yesterday's plan no longer fits the weaker tower. The quick fix: run the Factory. It gives power, and smoke.
     await walk('west', 5); await say('enter hall'); await say('use table'); await p.click('#try'); expect(await msg(), /Too much.*only 950/, 'yesterday\'s plan no longer fits the weaker tower');
     const quick = ['Factory', 'Round Houses', 'Stilt Houses', 'Hospital', 'Supermarket', 'Schools', 'Bus Stop', 'Recycling Plant', 'Swimming Pool'];
@@ -181,5 +181,5 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
   for (const t of bad) console.log('  PROBLEM', t);
   console.log('console errors:', errs.length ? errs : 'none');
   console.log('RESULT:', !bad.length && !errs.length ? 'PASS' : 'FAIL');
-  await b.close();
+  await b.close(); if (bad.length || errs.length) process.exit(1);   // [134.4] the runner reads exit codes
 })().catch(e => { console.error('FAILED', e.message.split('\n')[0]); process.exit(1); });

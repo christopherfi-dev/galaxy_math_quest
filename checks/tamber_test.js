@@ -229,7 +229,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('K iPad: no stone buttons on the desk (the picture is big enough)', await q3.evaluate(() => !document.querySelector('#toy .tmpad'))); await c3.close(); }
   // ---------------- L [135]: part 2, the surface quests and the map panes
   { await p.evaluate(() => { const P = TM(); P.bag = P.bag.filter(k => ['spare_lantern', 'lantern_full', 'grains'].indexOf(k) < 0); ['lanternSeen', 'lanternHalf', 'lanternFull', 'cradleK', 'ilvoGift', 'ilvoMet', 'fesskMoved', 'fesskBrushed'].forEach(k => delete P.f[k]); delete P.pn; save(); });
-    await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to Ilvo'); await sleep(200);
+    await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to the dish creature'); await sleep(200); want('[144] Ilvo says its name in its first words', /"I am Ilvo\./.test(await t.last()), await t.last());
     want('L Ilvo asks about noon, and waits; the Bag is offered, never the thing named', /is noon very loud/.test(await t.last()) && (await t.btns()).indexOf('Try something from your Bag') >= 0, await t.btns());
     await t.place('ts03'); await t.spot('rest_stone'); await t.idle(); await t.press('Look behind the stone'); await sleep(300); await t.spot('spare_lantern'); await t.idle(); await t.press('Take the lantern'); await sleep(200);
     await t.place('ts07'); await t.spot('ilvo'); await t.idle(); await t.press('Talk to Ilvo'); await sleep(200); await t.press('Try something from your Bag'); await sleep(200); await t.press('Dark lantern'); await sleep(200);
@@ -250,7 +250,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.spot('ilvoLantern'); await t.idle(); await t.press('Listen to Ilvo'); await sleep(150); want('L talking again: the memory again', /One dusk, long ago/.test(await t.last()));
     // Fessk
     await t.place('ts05'); await t.spot('fessk'); await t.idle(); await t.press('Talk to the grains'); await sleep(200);
-    want('L Fessk: "we", and its want', /We want a hole the wind forgets/.test(await t.last()));
+    want('L Fessk: "we", its name, and its want', /We are Fessk\./.test(await t.last()) && /We want a hole that the wind forgets/.test(await t.last()), await t.last());
     await t.press('Hold out your hand'); await sleep(200); want('L a few grains carried', await p.evaluate(() => tmHas('grains')));
     const setHere = async (r, x, y) => { await t.place(r, x, y); await t.idle(); await p.evaluate(() => tmBagItem('grains')); await sleep(150); await t.press('Set the grains down here'); await sleep(200); return t.last(); };
     want('L the Frost Combs: too cold', /Too cold/.test(await setHere('ts07')));

@@ -49,7 +49,8 @@ const { chromium } = require('playwright'); const path = require('path');
       await tapGalaxy('numerix'); let s = await st();
       ok(s.w && s.w.kind === 'haz' && s.w.lvl === 1 && s.w.dest === 'numerix' && s.w.from === 'station' && !s.to && s.at === 'station', 'tapping Numerix opens the belt; the ship waits: ' + JSON.stringify(s.w));
       expect(await last(), /^You set off for Galaxy Numerix\. An asteroid belt is in the way!$/, 'the words when the belt is met');
-      let t = await toyText(); expect(t, /^☄️ ASTEROID BELT · LEVEL 1 · ADD WITHIN 10 The way to Galaxy Numerix An asteroid belt rings every galaxy, all the way round\. The only way in is through it\. Ten right answers take your ship through\. The rocks close in, so you have 2 minutes\. A quick way: Start at the bigger number\. Count on\. 6 \+ 3: say 6, then 7, 8, 9\. So 6 \+ 3 = 9\. Go! Turn back$/, 'the first screen, word for word');
+      let t = await toyText(); expect(t, /^☄️ ASTEROID BELT · LEVEL 1 The way to Galaxy Numerix An asteroid belt rings every galaxy, all the way round\. The only way in is through it\. Ten right answers take your ship through\. The rocks close in, so you have 2 minutes\. Go! Show me a quick way Turn back$/, 'the first screen, word for word: [144] no quick way before the first try');
+      await p.click('#hzshow'); t = await toyText(); expect(t, /2 minutes\. A quick way: Start at the bigger number\. Count on\. 6 \+ 3: say 6, then 7, 8, 9\. So 6 \+ 3 = 9\. Go! Turn back$/, '[144] "Show me a quick way" shows it');
       ok(!/around/i.test(t), 'no way round the belt'); expect(await p.textContent('#place'), /^Asteroid Belt$/, 'the place name');
       ok(await p.evaluate(() => $('stageview').hidden), 'nothing covers the picture of the belt'); await shot('1_first');
       await go(); ok(await p.evaluate(() => !$('pad').hidden && $('ans').getAttribute('inputmode') === 'none'), 'the number pad is up, with no full keyboard');
@@ -71,12 +72,12 @@ const { chromium } = require('playwright'); const path = require('path');
 
       // ---- trip 2: Numerix to Metrica, at the child's own level 1: the second pass moves up; the story is not told again
       expect(await say('fly to metrica'), /An asteroid belt is in the way/, 'the next flight meets the belt'); t = await toyText();
-      ok(!/rings every galaxy/.test(t) && /LEVEL 1 · ADD WITHIN 10/.test(t), 'the story is told only once: ' + t.slice(0, 120));
+      ok(!/rings every galaxy/.test(t) && /LEVEL 1/.test(t), 'the story is told only once: ' + t.slice(0, 120));
       await go(); await playAll(); await settle(); expect(await last(), /^Through the asteroid belt, in \d+ seconds!( A new best!)? You are ready for level 2: add within 20\. You earn ¼ of a credit \(0\.25\)\. You have ½ credit\. You fly on to Galaxy Metrica\.$/, 'two passes: up a level');
       s = await st(); ok(s.b.lvl === 2 && s.b.up === 0 && s.q4 === 2 && s.cards === 1, 'level 2, ½ credit, no second card for level 1: ' + JSON.stringify([s.b, s.q4, s.cards])); await arrive();
 
       // ---- trip 3 and 4: Metrica to Databa at level 2; the time runs out twice
-      expect(await say('fly to databa'), /An asteroid belt is in the way/, 'Metrica to Databa'); ok((await toyText()).indexOf('LEVEL 2 · ADD WITHIN 20') > 0, 'level 2 on the first screen');
+      expect(await say('fly to databa'), /An asteroid belt is in the way/, 'Metrica to Databa'); ok((await toyText()).indexOf('LEVEL 2') > 0, 'level 2 on the first screen');
       await go(); await answer(false); await p.clock.fastForward(121000); await p.waitForTimeout(250);
       ok(await p.evaluate(() => widget && widget.done && !widget.done.ok && $('msg').textContent === 'The rocks close in!'), 'two minutes: the rocks close in'); await shot('4_closed');
       await settle(); expect(await last(), /^The rocks close in\. Your ship is pushed back to Galaxy Metrica\. You got 1 of 10\. Remember: make ten first\.$/, 'pushed back');
@@ -85,18 +86,18 @@ const { chromium } = require('playwright'); const path = require('path');
       await say('fly to databa'); await go(); await p.clock.fastForward(121000); await p.waitForTimeout(250); await settle();
       expect(await last(), /^The rocks close in\. Your ship is pushed back to Galaxy Metrica\. You got 0 of 10\. Remember: make ten first\. Next try, the questions are a step easier\.$/, 'two fails: the next try is easier');
       s = await st(); ok(s.b.lvl === 1 && s.b.down === 0 && s.at === 'metrica', 'two fails in a row: down to level 1: ' + JSON.stringify(s.b));
-      await say('fly to databa'); t = await toyText(); expect(t, /LEVEL 1 · ADD WITHIN 10 The way to Galaxy Databa This try is one step easier\./, 'the next try says it is easier');
+      await say('fly to databa'); t = await toyText(); expect(t, /LEVEL 1 The way to Galaxy Databa This try is one step easier\./, 'the next try says it is easier');
       await p.tap('#leave'); await p.waitForTimeout(250); expect(await last(), /^You turn back\. Your ship waits at Galaxy Metrica\.$/, 'Turn back before Go');
       s = await st(); ok(!s.w && s.at === 'metrica' && s.b.tries[1] === 2, 'Turn back before Go records nothing: ' + JSON.stringify(s.b.tries));
 
       // ---- a child at level 6 on the way to Voltara meets only adding within 20; it moves no level
       await p.evaluate(() => { S.belt.lvl = 6; S.belt.up = 0; S.belt.down = 0; save(); });      /* shortcut: a child who has climbed to level 6 */
-      await say('fly to numerix'); t = await toyText(); expect(t, /LEVEL 2 · ADD WITHIN 20 The way to Galaxy Numerix The belt around Galaxy Numerix is thin\. Its questions are quick ones\./, 'the way to Voltara stays easy');
+      await say('fly to numerix'); t = await toyText(); expect(t, /LEVEL 2 The way to Galaxy Numerix The belt around Galaxy Numerix is thin\. Its questions are quick ones\./, 'the way to Voltara stays easy');
       await go(); const qsN = await p.evaluate(() => widget.qs.map(q => [q.op, q.ans])); ok(qsN.every(q => q[0] === '+' && q[1] <= 20), 'adding within 20 only: ' + JSON.stringify(qsN));
       await playAll(); await settle(); s = await st(); ok(s.b.lvl === 6 && s.b.up === 0 && s.q4 === 3, 'a belt below the child\'s level moves nothing, and still gives ¼: ' + JSON.stringify([s.b.lvl, s.b.up, s.q4])); await arrive();
 
       // ---- level 6 away from Voltara: taking away, read from the page
-      await say('fly to metrica'); t = await toyText(); expect(t, /LEVEL 6 · TAKE AWAY 2-DIGIT NUMBERS, NO REGROUPING[\s\S]*A quick way: Tens first\. Then ones\. 68 − 23: 60 − 20 = 40\. Then 8 − 3 = 5\. Then 40 \+ 5 = 45\./, 'level 6 first screen');
+      await say('fly to metrica'); await p.click('#hzshow'); t = await toyText(); expect(t, /LEVEL 6[\s\S]*A quick way: Tens first\. Then ones\. 68 − 23: 60 − 20 = 40\. Then 8 − 3 = 5\. Then 40 \+ 5 = 45\./, 'level 6 first screen');
       await go(); const q6 = await answer(true); ok(q6 && q6.op === '−' && q6.ans >= 10, 'level 6 asks taking away: ' + JSON.stringify(q6)); await shot('6_level6');
       // ---- closed inside the belt: it opens where the ship set off, with nothing stuck
       await p.reload(); await p.waitForTimeout(700); s = await st();
@@ -129,7 +130,7 @@ const { chromium } = require('playwright'); const path = require('path');
       await p.evaluate(() => { const c = $('hazOn'); c.checked = true; c.onchange(); });
       // ---- a game saved before version 107: addition hazards passed to level 3, no belt record
       await p.evaluate(() => { delete S.belt; S.flu = { lvl: 3, best: { 1: 30, 2: 40 }, tries: { 1: 1, 2: 1 }, pass: { 1: 1, 2: 1 } }; save(); }); await p.reload(); await p.waitForTimeout(700);
-      expect(await say('fly to geometrica'), /An asteroid belt is in the way/, 'an older game meets the belt'); expect(await toyText(), /LEVEL 3 · ADD 2-DIGIT NUMBERS, NO REGROUPING/, 'an older game starts at its addition level');
+      expect(await say('fly to geometrica'), /An asteroid belt is in the way/, 'an older game meets the belt'); expect(await toyText(), /LEVEL 3/, 'an older game starts at its addition level');
       await go(); await playAll(); await settle(); expect(await last(), /You earn a rare card/, 'a first pass at level 3 gives a card'); ok(await p.evaluate(() => S.flu.pass[3] === 1 && S.flu.lvl === 3 && S.belt.pass[3] === 1), 'the old record is kept up too');
       await arrive(); if (name === 'side') await shot('7_after');
     } catch (e) { bad.push(`${name}: stopped: ${String(e.message).split('\n')[0]}`); }

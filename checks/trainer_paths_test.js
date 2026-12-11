@@ -39,7 +39,13 @@ const path = require('path');
     return { status: await p.evaluate(r => (S.skill[r] || {}).status || 'open: ' + (widget ? widget.phase : 'closed'), rule), taught }; };
   const rules = await p.evaluate(() => LADDER.map(l => [l[0], !!TEACH[l[0]], (GEN[l[0]]().kind || 'num')]));
   const bad = []; let withSteps = 0; const kinds = {};
-  const noWord = await p.evaluate(() => { startSkill('perim_labeled', 'Zip', 'station'); const t = $('toy').innerText; leave(); return !/Maths word: perimeter/i.test(t) || !/perimeter of/i.test(t); }); if (noWord) bad.push('the perimeter question does not say perimeter');
+  /* [143] Marc, 10 December (7d.1, B): the question does not name the maths before the first try; after the first right answer the note names it, and the word reaches the word book */
+  const before = await p.evaluate(() => { delete S.skill.perim_labeled; if (S.words) delete S.words.perimeter; startSkill('perim_labeled', 'Zip', 'station'); return $('toy').innerText; });
+  if (/perimeter|Maths word/i.test(before)) bad.push('the perimeter question names the maths before the first try');
+  await answer(true);
+  const after = await p.evaluate(() => ({ t: $('toy').innerText, w: !!(S.words && S.words.perimeter) })); await p.evaluate(() => leave());
+  if (!/That is called perimeter/i.test(after.t)) bad.push('after the first right answer, the note does not name perimeter');
+  if (!after.w) bad.push('perimeter did not reach the word book after use');
   for (const [rule, hasSteps, kind] of rules) {
     kinds[kind] = (kinds[kind] || 0) + 1;
     const a = await run(rule, ['right', 'right', 'right']); if (a.status !== 'PASSED') bad.push(`${rule}: three right gave ${a.status}`);

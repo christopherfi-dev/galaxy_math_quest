@@ -19,17 +19,17 @@
 //   I. THE NEW LINES: none names the maths, says "Tap", "Your job" or "You earn a card"; none gives away the stuck room.
 // Run: node checks/story_sample_test.js [folder for pictures]
 const { chromium } = require('playwright'); const path = require('path');
-const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OLD = 'file://' + path.resolve(__dirname, '..', 'docs', 'index.html'), OUT = process.argv[2];
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OLD = (() => { const f = require('path').join(require('os').tmpdir(), 'gmq_game_124_21.html'); try { require('fs').writeFileSync(f, require('child_process').execSync('git show 966ee2c:docs/index.html', { cwd: path.resolve(__dirname, '..'), maxBuffer: 64 << 20 })); } catch (e) { console.log('NOTE: could not read game 124.21 from git (966ee2c): ' + e.message.split('\n')[0]); } return 'file://' + f; })(),      /* [134.4] the class link moved to 135 on 10 December: the old saves come from 124.21 itself, read from git */ OUT = process.argv[2];
 const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 300) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 300) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const A = {
   A1: 'Mission Control: "Cadet, one more thing, and it\'s a big one. The Stardust won\'t start. Something on this station is eating the power."',
   A2: '"Can you get to the Power Room and tell me what you see? It\'s next to the Control Room. Call me when you\'re there."',
-  A5: 'Mission Control: "Red. That\'s it! One room\'s warmth unit is stuck on full. It\'s working so hard it\'s overheating, and it\'s dragging the power down with it."',
+  A5: 'Mission Control: "Red. That\'s it! One room\'s warmth unit is stuck, and it\'s dragging the power down with it."',
   A6: '"The board can\'t tell us which room. The sensors are dead. But that room will be too hot, or too cold. Every room with a warmth unit has a thermometer on the wall, with a sign that says what\'s safe. Can you find the one that\'s wrong? Call me if you\'re not sure where to look."',
   A7: 'Mission Control: "That\'s one! When you have them all, put them on the chart on the Control Room wall. Our camera in there still works, so I\'ll see it too. And Cadet: don\'t touch any dials until I\'ve seen it."',
   A8: 'Mission Control, on the radio: "Not yet, Cadet! Let me see the chart first."',
-  A10: 'Mission Control: "There it is. Now I can see the whole station at once. Which room is out of its safe range, and by how much? Go and turn its dial back by that much."',
+  A10: 'Mission Control: "There it is. Now I can see the whole station at once. One room is too hot or too cold for its sign. Which room is it, and by how many degrees? Go to that room and turn its heater until the thermometer is inside the numbers on its sign."',
   A11: 'Mission Control, on the radio: "I can see the power climbing back! Now the big lever, in the Power Room. It should hold this time."',
   A12a: 'You heave the big lever up. This time it holds. The lights come up, room after room, and the whole station starts to hum. Two doors slide open.',
   A12b: 'Mission Control: "Tally Station is back on our screens. Every room of it! Cadet, that one\'s worth a card."',
@@ -45,7 +45,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(file || FILE); await sleep(700); return { ctx, p, errs }; };
   const tools = p => {
-    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
+    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); for (let n = 0; SAYQ.length && n < 20; n++) { sayNextPart(); while (READ.open) readOk(true); } } catch (e) {} });   // [134.4] and "Go on" through a line in parts, as a child does
     const said = k => p.evaluate(k => lines.slice(-(k || 4)).map(l => l.text || '').join(' ‖ '), k);
     const btns = async () => { await readAll(); await sleep(350); return p.evaluate(() => [...document.querySelectorAll('#toy [data-tb], #sbtns [data-sb]')].map(e => e.textContent)); };
     const press = async lab => { await readAll(); await sleep(350); const ok = await p.evaluate(lab => { const e = [...document.querySelectorAll('#toy [data-tb], #sbtns [data-sb], #toy button')].find(e => e.textContent === lab); if (e) { e.click(); return true; } return false; }, lab); await sleep(250); await readAll(); return ok; };
@@ -69,7 +69,8 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
         await p.evaluate(() => act('radio')); want('typed "radio" opens the menu', (await T.btns()).indexOf('Goodbye.') >= 0); await p.evaluate(() => closeToy()); }
       // A: the ask
       await p.evaluate(() => { const J = TJ(); J.j2 = J.j2 || { tries: 0 }; tjJ2Win(); }); await sleep(300);
-      const ask = await p.evaluate(() => lines.map(l => l.text || '').join(' ‖ '));
+      want(`${name}: [134.4] J2's win comes in parts: "Go on" under the first`, await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} return SAYQ.length === 2 && !!$('saynext'); }));
+      await T.readAll(); const ask = await p.evaluate(() => lines.map(l => l.text || '').join(' ‖ '));
       want(`${name}: J2's win keeps the month lines, then A1 and A2`, /That's when our pilot first said 'delayed'\. We'll ask every ship on that route what happened there\.( Your tally marks made it easy to see\.)?"/.test(ask) && ask.indexOf(A.A1) >= 0 && ask.indexOf(A.A2) >= 0, ask);
       want(`${name}: "tally" said, and in the word book (v134.2)`, /Your tally marks made it easy to see\./.test(ask) && await p.evaluate(() => !!(S.words && S.words.tally)), ask);
       want(`${name}: the old speech is gone (no rooms list, no chart, no stuck heater)`, !/five thermometers|Make a chart|stuck heater/.test(ask), ask);
@@ -148,12 +149,14 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
       m = await T.call(); want(`${name}: the chart's two choices`, JSON.stringify(m) === JSON.stringify(['Which room is it?', 'Which way do I turn the dial?', 'Goodbye.']), m); await T.press('Goodbye.');
       const bi = W.findIndex(x => x.bad), B = W[bi];
       await T.room(B.room); await p.evaluate(() => tSpot('thermo')); await sleep(250);
-      const turn = async k => { for (let j = 0; j < k; j++) await p.evaluate(() => $('tjback').click()); await p.evaluate(() => $('tjset').click()); await sleep(200); };
-      const far = B.hot ? B.t - B.lo + 1 : B.hi - B.t + 1, wrongTurn = far <= 12 ? far : B.off > 1 ? 1 : 0;      /* the dial turns back 12 at most: where too far can't be reached, too little */
+      const turn = async (k, way) => { way = way || (B.hot ? 'tjdown' : 'tjup'); for (let j = 0; j < k; j++) await p.evaluate(w => $(w).click(), way); await p.evaluate(() => $('tjset').click()); await sleep(200); };
+      const far = B.hot ? B.t - B.lo + 1 : B.hi - B.t + 1, wrongTurn = far <= 12 ? far : B.off > 1 ? 1 : 0;      /* the dial turns 12 at most: where too far can't be reached, too little */
       if (wrongTurn) { await turn(wrongTurn);
         want(`${name}: a dial turned ${far <= 12 ? 'too far' : 'too little'} keeps its own line`, /outside its sign\. The dial slowly turns back\./.test(await p.evaluate(() => ($('tjmsg') || {}).textContent)), await p.evaluate(() => ($('tjmsg') || {}).textContent)); }
+      await p.evaluate(() => $('tjundo').click()); await turn(1, B.hot ? 'tjup' : 'tjdown');
+        want(`${name}: [144] the wrong way: the room goes further from its sign, and the dial turns back`, new RegExp(`moves to ${B.hot ? B.t + 1 : B.t - 1}\\. Still too ${B.hot ? 'hot' : 'cold'}: outside its sign`).test(await p.evaluate(() => ($('tjmsg') || {}).textContent)) && await p.evaluate(() => !TJ().j4.fixed), await p.evaluate(() => ($('tjmsg') || {}).textContent));
       await p.evaluate(() => $('tjundo').click()); await turn(B.off); const fx = await T.said(2);
-      want(`${name}: the dial's own line, then A11 (no "Now reset the power")`, /The thermometer settles at \d+, inside the safe range\.$/.test(fx.split(' ‖ ')[0]) && fx.split(' ‖ ')[1] === A.A11 && !/Now reset the power/.test(fx), fx);
+      want(`${name}: the dial's own line, then A11 (no "Now reset the power")`, new RegExp(`^You turn the heater ${B.hot ? 'down' : 'up'} ${B.off} degrees?\\. Its hum changes, and the thermometer ${B.hot ? 'drops' : 'climbs'} to ${B.hot ? B.t - B.off : B.t + B.off}\\. That is safe: inside the numbers on its sign\\.$`).test(fx.split(' ‖ ')[0]) && fx.split(' ‖ ')[1] === A.A11 && !/Now reset the power/.test(fx), fx);
       m = await T.call(); want(`${name}: fixed: "What now?"`, JSON.stringify(m) === JSON.stringify(['What now?', 'Goodbye.']), m); await T.press('What now?');
       want(`${name}: the lever answer`, /The big lever, in the Power Room\. Give it a good pull\./.test(await T.said())); await T.press('Goodbye.');
       await T.room('power'); await p.evaluate(() => tSpot('lever')); await T.press('Pull the lever'); await sleep(300); const pw = await p.evaluate(() => lines.slice(-4).map(l => l.text || ''));
@@ -313,7 +316,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     const desk = () => p.evaluate(() => ($('toy').innerText || '').replace(/\s+/g, ' ')), msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
     const v = await p.evaluate(() => tjNums2()), order = v.power.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     want(`${name}: no builder's note shows on screen`, !/DRAFT|\/\*/.test(await desk()), await desk());
-    want(`${name}: the board: the need, two dials, the red line, no total`, new RegExp(`The Stardust needs ${v.need} units to spare\\. Only two dials on the board still turn\\. Which two rooms can give the most\\? Keep every room above the red line, or its air stops\\.`).test(await desk()) && !/in all|total|add/i.test(await desk()), await desk());
+    want(`${name}: the board: the need, two dials, the red line, no total`, new RegExp(`The Stardust needs ${v.need} units to spare\\. Only two dials on the board still turn\\. Which two rooms can give the most\\? No room can go below the red line, or its air stops\\. A room may sit right on the line\\.`).test(await desk()) && !/in all|total|add/i.test(await desk()), await desk());
     want(`${name}: the chart's key says "the red line"`, await p.evaluate(() => /the red line: 30, the least a room can have/.test($('tjob').innerHTML)));
     if (OUT) await T.shot(`story_${name}_j5_board`);
     const setBar = (i, val) => p.evaluate(([i, val]) => { const s = TJ().j5; s.bars[i] = val; save(); tjJ5(); }, [i, val]);
@@ -406,14 +409,15 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     want(`${name}: the plan table's first step: Lumi asks, and no maths word before the first try`, await p.evaluate(() => /Lumi: "A quick answer first\. Which hundred is each street closest to\?"/.test($('toy').innerText) && !/Maths word|Round each/i.test($('toy').innerText)), await p.evaluate(() => $('toy').innerText.slice(0, 200)));
     const fillS = async vals => { await p.evaluate(vals => { const ins = [...document.querySelectorAll('#toy .code input')]; vals.forEach((v, i) => ins[i].value = String(v)); $('try').click(); }, vals); await sleep(150); return msg(); };
     let s1 = await fillS([700, 900, 600]); want(`${name}: a first miss: Lumi says what the answer did`, s1 === 'Lumi tilts her head. "700? I think it\'s more than that."', s1);
-    s1 = await fillS([700, 900, 600]); want(`${name}: a second miss: help, in Lumi's voice`, /^Lumi: "Let's look together\. 750 is halfway\./.test(s1), s1);
+    s1 = await fillS([700, 900, 600]); want(`${name}: a second miss: help, in Lumi's voice, on a different number (no street's answer)`, /^Lumi: "Let's look together\. Here is a different number: 320\./.test(s1) && !/750|880|590|800|900|600/.test(s1.replace(/Now look at our three streets[\s\S]*$/, '')), s1);
     await fillS([800, 900, 600]);
     want(`${name}: the plan table writes the sum; Lumi's words only ask (the main thread's decision 10)`, await p.evaluate(() => /^800 \+ 900 \+ 600 =$/.test(($('toy').querySelector('.vsum') || {}).textContent || '') && !/[+−=]/.test(($('toy').querySelector('.q') || {}).textContent || '')), await p.evaluate(() => $('toy').innerText));
     for (const v of [[2300], [600], [2220]]) await fillS(v);
     s1 = await fillS([570]); await T.readAll(); want(`${name}: 570 short, and "estimate" said`, /^The city is 570 short\. Lumi nods\. "Your 600 was a good estimate/.test(await T.said(1)) && await p.evaluate(() => !!(S.words && S.words.estimate)), await T.said(1));
-    await p.evaluate(() => { try { closeToy(); } catch (e) {} act('talk council'); }); await p.waitForFunction(() => /1,650 or more in the tower/.test((lines[lines.length - 1] || {}).text || ''), null, { timeout: 8000 }).catch(() => {}); await sleep(200);
-    const goals = await p.evaluate(() => lines.slice(-2).map(l => l.text || ''));
-    want(`${name}: the goals, in two bubbles: the Council asks the cadet to choose (the main thread's decision 4)`, /^Lumi: "There isn't enough for everyone\. So we ask you to choose, Cadet\./.test(goals[0]) && /^"Look at a place to learn about it\. We hope for 600 more happy people than unhappy people\. And 1,650 or more in the tower tomorrow\./.test(goals[1]), goals);
+    await p.evaluate(() => { try { closeToy(); } catch (e) {} act('talk council'); }); await p.waitForFunction(() => SAYQ.some(x => /1,650 or more in the tower/.test(x)), null, { timeout: 8000 }).catch(() => {}); await sleep(200);
+    const goals = await p.evaluate(() => [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ));   // [134.4] the second part waits behind "Go on"
+    want(`${name}: [134.4] the goals' first part shows "Go on"`, await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} return !!$('saynext'); }));
+    want(`${name}: the goals, in two bubbles: the Council asks the cadet to choose (the main thread's decision 4)`, /^Lumi: "There isn't enough for everyone\. So we ask you to choose, Cadet\./.test(goals[0]) && /^"Look at a place to learn about it\. We hope that the happy people will be at least 600 more than the unhappy people: 600 more is enough\. And we hope for 1,650 or more in the tower tomorrow\./.test(goals[1]), goals);
     const wb = await p.evaluate(() => S.words || {});
     want(`${name}: the word book holds "place value" and "total", each with the child's moment`, /place value/.test((wb.placevalue || {}).m || '') && /each street's total/.test((wb.total || {}).m || ''), JSON.stringify(wb));
     await p.evaluate(() => { try { closeToy(); } catch (e) {} }); await p.click('#m_words'); await sleep(300);
