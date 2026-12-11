@@ -250,7 +250,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.spot('ilvoLantern'); await t.idle(); await t.press('Listen to Ilvo'); await sleep(150); want('L talking again: the memory again', /One dusk, long ago/.test(await t.last()));
     // Fessk
     await t.place('ts05'); await t.spot('fessk'); await t.idle(); await t.press('Talk to the grains'); await sleep(200);
-    want('L Fessk: "we", and its want', /We want a hole the wind forgets/.test(await t.last()));
+    want('L Fessk: "we", its name, and its want', /We are Fessk\./.test(await t.last()) && /We want a hole that the wind forgets/.test(await t.last()), await t.last());
     await t.press('Hold out your hand'); await sleep(200); want('L a few grains carried', await p.evaluate(() => tmHas('grains')));
     const setHere = async (r, x, y) => { await t.place(r, x, y); await t.idle(); await p.evaluate(() => tmBagItem('grains')); await sleep(150); await t.press('Set the grains down here'); await sleep(200); return t.last(); };
     want('L the Frost Combs: too cold', /Too cold/.test(await setHere('ts07')));
