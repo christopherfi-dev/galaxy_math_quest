@@ -91,8 +91,8 @@ const allowed = (w, c, scr, a) => /do not see/.test(a) && ALLOWED.some(([k, re])
       r = await say(p, 'push ship'); ok(await p.evaluate(() => S.mode === 'len') && /type: fly/.test(r.a), t(`Brindaro "push ship" stays: ${r.a}`));
       r = await say(p, 'push measuronian'); ok(!(await p.evaluate(() => !!widget)) && /does not like being pushed/.test(r.a), t(`"push measuronian" does not start the lesson: ${r.a}`));
       r = await say(p, 'look under sign'); ok(/^You look under/.test(r.a), t(`"look under sign": ${r.a}`));
-      await p.evaluate(() => { LEN().sc = 'hall'; save(); }); const ob = await p.evaluate(() => lNums(LEN().seed).names[2]);
-      r = await say(p, 'look ' + ob[1]); ok(new RegExp(ob[0] + ', on the bench').test(r.a), t(`"look ${ob[1]}" in the Long Hall: ${r.a}`)); ok(!/…/.test(r.e), t(`echo of "look ${ob[1]}": ${r.e}`)); await shot('4_brindaro_bench');
+      await p.evaluate(() => { LEN().sc = 'hall'; PL.x = .06; save(); }); const ob = await p.evaluate(() => lNums(LEN().seed).names[2]);
+      r = await say(p, 'look ' + ob[1]); ok(new RegExp(ob[0] + ' lies on the bench').test(r.a), t(`"look ${ob[1]}" in the Long Hall: ${r.a}`)); ok(!/…/.test(r.e), t(`echo of "look ${ob[1]}": ${r.e}`)); await shot('4_brindaro_bench');
       r = await say(p, 'take ' + ob[1]); ok(/keeper needs/.test(r.a), t(`"take ${ob[1]}": ${r.a}`));
       await p.evaluate(() => { if (!S.inv.includes('sruler')) S.inv.push('sruler'); save(); });
       r = await say(p, 'drop ruler'); ok(/down on the ground/.test(r.a), t(`Brindaro "drop ruler": ${r.a}`)); r = await say(p, 'take ruler'); ok(/pick up/.test(r.a), t(`Brindaro "take ruler" again: ${r.a}`));
