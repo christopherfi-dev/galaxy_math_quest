@@ -557,7 +557,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 145</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 145.2</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -794,19 +794,27 @@ function saveGuard() { if (saveFresh || saveProgress(S) > 0) return true; let o 
 /* [142.1] THE HOLD AND THE SECOND READ. [Decided: the main thread, 11 December.] Under load, a page opened just after another closes can boot with an
    EMPTY store (the main thread's probe: 4 of 12 reopens), so the guard above sees nothing to protect. For its first 3 seconds, a game with no
    progress does not write: the write is held. At 3 seconds the game reads the store again: a save with progress there means the store was not
-   ready at boot, and the page reloads into it; an empty store means a new child, and the held write goes ahead. Any time a save with progress
+   ready at boot, and the page reloads into it. [142.5, the main thread's question, 11 December] Under a slowed CPU the store could still read empty at
+   3 seconds while another page had the child's save (4 of 30 tries), and the held write then went over it. So a game with no progress is never
+   written at all: it has nothing a child would miss (the ship name, the opening story, a room seen, any work done all count as progress). Any time a save with progress
    arrives from another page while this game has none (the 'storage' event), the page reloads into it too. A game with progress is never held. */
 const SAVE_BOOT = Date.now(); let saveHeld = false;
 function saveStoredBest() { let o = null; for (const st of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[st].getItem(KEY) || 'null'); if (j && j.seen && ROOMS[j.room] && (!o || (j.t || 0) > (o.t || 0))) o = j; } catch (e) {} } return o; }
 function saveReloadInto() { let n = 0; try { const r = JSON.parse(sessionStorage.getItem('gmq-save-reload') || '{}'); n = r.t && Date.now() - r.t < 60000 ? r.n || 0 : 0; } catch (e) {}
   if (n >= 2) return false; try { sessionStorage.setItem('gmq-save-reload', JSON.stringify({ n: n + 1, t: Date.now() })); } catch (e) {} location.reload(); return true; }      /* at most twice a minute: never a loop */
-function saveRecheck() { if (saveFresh || saveProgress(S) > 0) { if (saveHeld) { saveHeld = false; save(); } return; }
-  const o = saveStoredBest(); if (o && saveProgress(o) > 0 && saveReloadInto()) return;
-  if (saveHeld) { saveHeld = false; save(); } }
-setTimeout(saveRecheck, 3000);
+function saveRecheck() { if (saveFresh || saveProgress(S) > 0) return;
+  const o = saveStoredBest(); if (o && saveProgress(o) > 0) saveReloadInto(); }
+setTimeout(saveRecheck, 3000); setTimeout(saveRecheck, 8000);      /* [142.5] read again at 3 s and at 8 s: a slow store may come late */
+/* [142.5] another page of the game, still open, may hold the child's save that the shared store has not been given yet (seen under a slowed CPU:
+   the store read empty for 30 seconds while the other page sat open). A page with no progress asks the other pages; a page with progress answers
+   with its save, and the asking page takes it and reloads into it. Nothing is ever sent to a page that has progress of its own. */
+let saveCh = null; try { saveCh = new BroadcastChannel('gmq-save-' + KEY);
+  saveCh.onmessage = e => { const m = e.data || {}; if (m.ask && S && saveProgress(S) > 0) { try { const j = JSON.stringify(S); localStorage.setItem(KEY, j); saveCh.postMessage({ have: j }); } catch (x) {} return; }
+    if (m.have && S && !saveFresh && saveProgress(S) === 0) { let g = null; try { g = JSON.parse(m.have); } catch (x) { return; } if (g && g.seen && ROOMS[g.room] && saveProgress(g) > 0) { try { localStorage.setItem(KEY, m.have); sessionStorage.setItem(KEY, m.have); } catch (x) {} saveReloadInto(); } } };
+  const ask = () => { if (S && !saveFresh && saveProgress(S) === 0 && !saveStoredBest()) saveCh.postMessage({ ask: 1 }); }; setTimeout(ask, 500); setTimeout(ask, 3000); } catch (e) {}
 try { window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || saveFresh || !S || saveProgress(S) > 0) return; let j = null; try { j = JSON.parse(e.newValue); } catch (x) { return; }
   if (j && j.seen && ROOMS[j.room] && saveProgress(j) > 0) saveReloadInto(); }); } catch (e) {}
-function save() { if (S && !saveFresh && saveProgress(S) === 0 && Date.now() - SAVE_BOOT < 3000) { saveHeld = true; return; }      /* [142.1] held: see above */
+function save() { if (S && !saveFresh && saveProgress(S) === 0) { saveHeld = true; return; }      /* [142.1, 142.5] a game with no progress is never written: it can never write over a save (see above) */
   if (S && !saveGuard()) return; let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
   try { S.t = Date.now(); if (c) { if (sub) { c.at = 'map'; c.sub = [sub, c.x, c.y]; } else delete c.sub; } j = JSON.stringify(S); } catch (e) { return; } finally { if (sub) c.at = sub; } try { localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage.setItem(KEY, j); } catch (e) {} if (typeof NET !== 'undefined' && (NET.on || NET.moved)) netPush(); }
 function rnd(n) { S.seed = (S.seed * 1664525 + 1013904223) % 4294967296; return Math.floor(S.seed / 4294967296 * n); }
@@ -1333,7 +1341,7 @@ let lines = [];
    "The words appear as an overlay and then you touch OK after you read them and then they drop back down to where they normally are."]
    New words come up over the picture. The game waits. OK wakes up after a moment that grows with the number of words [Proposal], so OK is not one more thing to tap fast.
    Words already read once go straight to the line below, with a flash [Proposal], so walking back through known places is not a string of OKs. */
-const READ = { on: true, open: false, q: [], i: 0, tm: 0, wait: 0 }; let READFORCE = false;      /* [143.2] Hint always shows its card, even when its words were read before (the play-as-a-child review, finding 7) */
+const READ = { on: true, open: false, q: [], i: 0, tm: 0, wait: 0 }; let READFORCE = false, READNOKEEP = false;      /* [143.2] Hint always shows its card, even when its words were read before (the play-as-a-child review, finding 7) */
 READ.on = getKeep('gmq-cards') !== 'off';
 const REALON = { on: /[?&]real\b/.test(location.search) || getKeep('gmq-real') === 'on' },      /* the link ending ?real turns them on for every iPad that opens it */ isReal = t => !!t[3] && REALON.on;      /* the station's real-life tasks: off means they are played on screen */
 const HAZON = { on: getKeep('gmq-hazards') !== 'off' };
@@ -1376,7 +1384,8 @@ function readShow(text) { const pg = readPages(text), last = READ.q.length - 1, 
   else if (last >= READ.i && (READW(READ.q[last].join(' ')) <= 8 || READW(READ.q[last].join(' ')) + READW(pg[0]) <= 30)) READ.q[last].push(pg.shift());      /* a few words such as "You walk to the Chief." never get a card to themselves */
   pg.forEach(x => READ.q.push([x])); READ.open = true; if (fresh || last === READ.i) readPage(); else readMark(); try { $('cmd').blur(); } catch (e) {} readKeep(); }
 /* [143.2] a card not yet read is kept with the game, so closing the game and opening it again brings it back (the play-as-a-child review, finding 7) */
-function readKeep() { if (!S) return; if (READ.open && READ.q.length) S.card = { q: READ.q.map(x => x.slice()), i: READ.i }; else delete S.card; try { save(); } catch (e) {} }
+function readKeep() { if (!S || READNOKEEP) return;      /* [143.2.1] a line said once on purpose (the Commander's note, version 109) is never kept to come back */
+  if (READ.open && READ.q.length) S.card = { q: READ.q.map(x => x.slice()), i: READ.i }; else delete S.card; try { save(); } catch (e) {} }
 function readPage() { const paras = READ.q[READ.i] || [''], n = READ.q.length, words = READW(paras.join(' ')); $('cardtext').innerHTML = paras.map(t => `<p>${esc(t)}</p>`).join('') + (n > 1 ? `<p class="note" id="cardn">${READ.i + 1} of ${n}</p>` : ''); READ.wait = Math.min(3500, 500 + words * 160);
   const c = $('card'), b = $('cardok'), fl = $('cardfill'); c.hidden = false; c.classList.remove('drop'); b.disabled = true; $('cardlab').textContent = 'Read…'; fl.style.animation = 'none'; void fl.offsetWidth; fl.style.animation = `cardfill ${READ.wait}ms linear forwards`;
   clearTimeout(READ.tm); READ.tm = setTimeout(() => { b.disabled = false; $('cardlab').textContent = READ.i < READ.q.length - 1 ? 'Next' : 'OK'; fl.style.animation = 'none'; }, READ.wait); }
@@ -1764,16 +1773,19 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
   const hit = words => words && rest.some(r => words.indexOf(r) >= 0);
   let th = null, ans, label, who = false, mode = S.mode === 'planet' ? 'planet' : S.mode;
   if (S.mode === 'station' || !S.mode) { const id = Object.keys(OBJ).find(k => OBJ[k].room === S.room && objOn(OBJ[k]) && hit(OBJ[k].words)); if (!id) return false; th = id; label = OBJ[id].label || id; who = !!(DO[id] && DO[id].talk); ans = (LOOKP_ANS.station[id] || {})[prep]; mode = 'station'; }
-  else if (S.mode === 'planet') { const t = vThings().find(t => hit(t.words) || (t.spot && hit(t.spot.name.toLowerCase().split(' ')))); if (!t) return false; const id = Object.keys(VT).find(k => VT[k] === t) || t.id; th = id; label = t.spot ? t.spot.name.toLowerCase() : t.label; who = !!(VDO[id] && VDO[id].talk); ans = (LOOKP_ANS.planet[id] || {})[prep]; }
+  else if (S.mode === 'planet') { const t = vThings().find(t => hit(t.words) || (t.spot && hit(t.spot.name.toLowerCase().split(' ')))); if (!t) return false; const id = Object.keys(VT).find(k => VT[k] === t) || t.id; th = id; label = t.part ? t.label : t.spot ? t.spot.name.toLowerCase() : t.label; who = !!(VDO[id] && VDO[id].talk) || !!t.talk; ans = t.scen ? t.scen[prep] : (LOOKP_ANS.planet[id] || {})[prep];      /* [144.2] the scenery's own answers */
+    if (who && ans === undefined) { out(`You do not need to look ${prep} ${vThe(label)}. You could talk instead.`); return true; } }      /* [144.2] V7: people are not looked under */
   else if (S.mode === 'world') { const w = WORLD(), k = wKit(w.at), t = wThings(k).find(t => hit(t.words)); if (!t) return false; th = t.id; label = t.label; who = t.id === 'creature';
     if (t.id === k.at && prep !== 'behind') ans = () => w.finds.indexOf(k.n) >= 0 ? 'Under it: the shell box, open and empty.' : wDo(k, t, 'touch'); }
   else if (S.mode === 'xylo') { const t = XT.filter(t => (!t.when || t.when()) && hit(t.words)).sort((a, b) => xDist(a) - xDist(b))[0]; if (!t || xDist(t) > 5.5) return false; th = t.id; label = t.label; who = !!t.talk; ans = t[prep];
     if (t.id === 'ring' && prep !== 'behind') ans = 'In the middle of the ring, the sand is soft.'; }
   else return false;
-  if (ans === undefined && (who || prep === 'in')) return false;      /* people and creatures, and "look in" with no answer: as before */
+  if (mode === 'xylo' && ans === undefined && who) { out(prep === 'in' ? `You cannot look in the ${label}. You could talk to the ${label} instead.` : `Nothing is hidden ${prep} the ${label}. You could talk to the ${label} instead.`); return true; }      /* [143.3] people on Xylophora (the review, X6) */
+  if (ans === undefined && (who || (prep === 'in' && mode !== 'xylo'))) return false;      /* people and creatures, and "look in" with no answer: as before ([143.3] on Xylophora, "look in" says there is nothing to look in) */
   let r = typeof ans === 'function' ? ans() : ans;
   if (r === null || r === undefined) { if (typeof ans === 'function' && r === undefined) { out(null); return true; }      /* the answer said it itself (a secret) */
-    const list = TNOTHING[prep] || TNOTHING.under, n = label.length % list.length; r = list[n].replace('{the}', 'the ' + label); }
+    const outdoors = (mode === 'planet' && !(VSC[V().sc] || {}).inside) || mode === 'world' || mode === 'xylo', L = mode === 'xylo' ? XNOTHING : (outdoors ? TNOTHING_OUT : TNOTHING), list = L[prep] || L.under, n = label.length % list.length;
+    r = list[n].replace('{the}', /^(your|the|a|an) /i.test(label) ? label : 'the ' + label); }      /* [144.2] E5, V6 and [143.3] X5: out of doors there is no wall or cobweb (Xylophora has its own lines), and never "the your ship" */
   out(r); return true; }
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
@@ -2400,7 +2412,7 @@ function netAdopt(r) { let mine = false; try { const had = netRevOf(r.name); min
     return netFirst(r); }
   NET.liveUsed = +r.live_used || 0; netAfter(); NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
-  try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
+  try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); READNOKEEP = true; try { say(note); } finally { READNOKEEP = false; } } } catch (e) {}
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }
 /* [v124.2] once netAdopt has the cadet in (and their game is not open on another iPad), the game starts. A wrapper, so the server patch's own text
    (engines/gmq-world/wiring/net_v03.js, change 4) stays exactly as it made it. */
@@ -7447,22 +7459,81 @@ function vGo(sc, x) { V().sc = sc; RATS.due = ratsMay(sc) ? tNow + 1.6 : 0; PL.x
 const VT = {
   ship: { sc: 'meadow', x: .07, words: ['ship', 'rocket'], label: 'your ship' }, fruit: { sc: 'meadow', x: .2, words: ['fruit', 'fruits', 'flavorburst', 'flavorbursts'], label: 'FlavorBursts' },
   butterfly: { sc: 'meadow', x: .47, words: ['butterfly', 'butterflies'], label: 'butterfly', tap: 'talk' }, tree: { sc: 'meadow', x: .77, words: ['tree', 'trees', 'leaves', 'leaf', 'tall'], label: 'tall tree' },
-  rock: { sc: 'meadow', x: .91, words: ['rock', 'boulder'], label: 'rock', when: () => !S.rock }, door: { sc: 'meadow', x: .91, words: ['door', 'tiny'], label: 'tiny door', when: () => S.rock },
-  farcity: { sc: 'meadow', x: null, words: ['city', 'lights', 'town', 'river'], label: 'city' },
+  rock: { sc: 'meadow', x: .91, words: ['rock', 'boulder'], label: 'rock', when: () => !S.rock }, door: { sc: 'meadow', x: .91, words: ['door', 'tiny'], label: 'tiny door', when: () => S.rock }, rolled: { sc: 'meadow', x: .95, words: ['rock', 'boulder', 'rocks'], label: 'rock', when: () => S.rock },
+  farcity: { sc: 'meadow', x: null, words: ['city', 'lights', 'town', 'river', 'window', 'windows', 'buildings'], label: 'city' },
   gumble: { sc: 'river', x: .5, words: ['gumblefish', 'fish', 'gumble'], label: 'Gumblefish', tap: 'talk' }, stones: { sc: 'river', x: .5, words: ['stones', 'stone', 'steps', 'river', 'water'], label: 'stepping stones' },
   notice: { sc: 'plaza', x: .13, words: ['notice', 'sign', 'poster', 'sos', 'board'], label: 'notice' }, tower: { sc: 'plaza', x: .4, words: ['tower', 'store', 'crystals', 'crystal', 'energy', 'lock'], label: 'energy tower', tap: 'open' },
   fountain: { sc: 'plaza', x: .6, words: ['fountain', 'coin', 'water'], label: 'fountain' }, hall: { sc: 'plaza', x: .83, words: ['hall', 'council', 'door', 'building'], label: 'Council Hall', tap: 'go' },
   hatch: { sc: 'works', x: .95, words: ['hatch', 'hum', 'cable', 'tunnel', 'hole'], label: 'humming hatch', tap: 'open', when: () => V().lost },
   exit: { sc: 'hall', x: .04, words: ['door', 'exit', 'out', 'outside', 'plaza'], label: 'door', tap: 'go' }, map: { sc: 'hall', x: .2, words: ['map', 'wall', 'city'], label: 'city map' },
-  table: { sc: 'hall', x: .38, words: ['table', 'plan', 'desk'], label: 'plan table', tap: 'use' }, council: { sc: 'hall', x: .66, stand: .91, words: ['council', 'councillors', 'councillor', 'aliens', 'leader'], label: 'the Council', tap: 'talk' },
+  table: { sc: 'hall', x: .38, words: ['table', 'plan', 'desk'], label: 'plan table', tap: 'use' }, council: { sc: 'hall', x: .66, stand: .91, words: ['council', 'councillors', 'councillor', 'aliens', 'leader', 'lumi', 'pink', 'green', 'blue', 'desk'], label: 'the Council', tap: 'talk' },      /* [144.2] V1: Lumi and the councillors by name or colour */
   log: { sc: 'hall', x: .92, words: ['log', 'screen', 'night', 'numbers'], label: 'tower log', tap: 'use', when: () => V().plan },
   cable: { sc: 'tunnel', x: .5, words: ['cable', 'wire', 'hum'], label: 'cable' },
-  tinydoor: { sc: 'hollow', x: .05, words: ['door', 'tiny'], label: 'the tiny door' }, elder: { sc: 'hollow', x: .2, words: ['elder', 'nomad', 'nomads', 'people', 'tiny'], label: 'Nomad elder', tap: 'talk' },
+  tinydoor: { sc: 'hollow', x: .05, words: ['door', 'tiny'], label: 'the tiny door' }, elder: { sc: 'hollow', x: .2, words: ['elder', 'nomad', 'nomads', 'people', 'tiny', 'beard', 'thumb'], label: 'Nomad elder', tap: 'talk' },
   houses: { sc: 'hollow', x: .62, words: ['houses', 'house', 'town', 'lights', 'homes'], label: 'tiny houses' }, glassmaker: { sc: 'hollow', x: .86, words: ['glassmaker', 'furnace', 'maker', 'scale', 'apron'], label: 'Nomad glassmaker', tap: 'talk' }
 };
+/* [144.2] the every-thing-every-verb review, Voltara (V1 to V12): every thing a Voltara screen draws or names answers every doing word, as Tally's things do
+   (look, look under, behind and in, take, open, push, use, talk). Things that stay say why; people can be talked to. The look lines are the screen's own words. DRAFT lines */
+const VSCEN = {
+  meadow: [{ id: 'grass', words: ['grass', 'ground', 'meadow', 'field'], label: 'grass', look: 'Soft, bouncy grass, bright green. It springs back when you step off it.', under: 'Under the grass: warm soil. You could dig here.', take: 'You pull a blade of grass. It springs back up out of your hand.' },
+    { id: 'flowers', words: ['flower', 'flowers', 'petals'], label: 'flowers', look: 'Little flowers in the grass. Their petals glow faintly, like the tall tree.', take: 'You leave the flowers growing. The butterfly would miss them.' },
+    { id: 'hills', words: ['hill', 'hills', 'woods', 'wood', 'forest'], label: 'hills', look: 'Low hills, with thick glowing woods to the west. Too thick to walk into.', take: 'The hills stay where they are.' },
+    { id: 'path', words: ['path', 'track', 'way'], label: 'path', look: 'A path through the grass, east towards the river and the dark city.' }],
+  river: [{ id: 'bank', words: ['bank', 'banks', 'shore', 'grass', 'edge'], label: 'river bank', look: 'The grassy bank of the Sparkling River. The water is wide and deep.', under: 'Mud, and the water lapping.', take: 'The bank stays where it is.' },
+    { id: 'fruittree', words: ['tree', 'fruit', 'trees'], label: 'fruit tree', look: 'The FlavorBurst tree is back in the Landing Meadow, by your ship. The Gumblefish keeps looking that way.', take: 'The tree is back in the meadow. Walk west to reach it.' }],
+  plaza: [{ id: 'plaza', words: ['plaza', 'square', 'ground', 'paving'], label: 'plaza', look: 'A wide stone plaza. The tower, the fountain and the Council Hall stand around it.', take: 'The plaza stays where it is.' },
+    { id: 'pump', words: ['pump', 'pumps'], label: 'fountain pump', look: () => V().plan ? 'The fountain\'s pump hums. Water splashes up.' : 'The fountain\'s pump is still. It has no power.', push: 'The pump needs power, not a push.', use: () => V().plan ? 'The pump is already running.' : 'The pump has no power. Light the city first.' }],
+  homes: [{ id: 'street', words: ['street', 'road', 'pavement'], label: 'street', look: 'Home Street, where most people live.', take: 'The street stays where it is.' }],
+  shops: [{ id: 'street', words: ['street', 'road', 'market'], label: 'street', look: 'Market Street, with its shops, its theatre and its big wheel.', take: 'The street stays where it is.' }],
+  works: [{ id: 'street', words: ['street', 'road', 'row'], label: 'street', look: 'Factory Row, where Voltara makes things.', take: 'The street stays where it is.' },
+    { id: 'factories', words: ['factories', 'buildings'], label: 'factories', look: 'Big buildings with tall chimneys. The Factory, the Warehouse and the plants stand along the row.', take: 'They are far too big to carry.' }],
+  hall: [{ id: 'windows', words: ['window', 'windows', 'glass'], label: 'windows', look: 'Tall windows. Outside, the dark plaza.', behind: 'Outside the windows: the plaza, and the dark tower.', open: 'The windows do not open. They are only for looking out.' },
+    { id: 'pillars', words: ['pillar', 'pillars', 'column', 'columns'], label: 'pillars', look: 'Stone pillars hold up the high roof of the hall.', behind: 'Behind a pillar: nothing hidden, only a little dust.', push: 'The pillar does not move. It holds up the roof!' },
+    { id: 'lights', words: ['light', 'lights', 'lamp', 'lamps', 'tower'], label: 'tower of light', look: 'Over the plan table floats a small tower of light. It shows the energy left.', take: 'Your hand goes right through the light.' }],
+  tunnel: [{ id: 'tunnel', words: ['tunnel', 'wall', 'walls', 'dark', 'darkness'], label: 'tunnel', under: 'Under your feet: cold, damp rock.', behind: 'Behind the wall: solid rock, all the way through the hill.', in: 'You are in it: a long, low tunnel, with the cable running east.', look: () => vLit() ? 'A long low tunnel of rock. The cable runs along its wall, east into the dark.' : 'It is pitch dark. You can feel the cold rock wall, and the humming cable on it.', take: 'The tunnel stays where it is.' },
+    { id: 'hand', words: ['hand', 'hands'], label: 'your hand', behind: 'Behind your hand: the cable, humming.', under: 'Under your hand: the cable, warm and humming.', look: 'Your hand, resting on the humming cable. The cable shows you the way east.' }],
+  hollow: [{ id: 'shelves', words: ['shelf', 'shelves', 'rock', 'rocks'], label: 'shelves of rock', behind: 'Behind the shelves: the solid rock of the hill.', under: 'Under the lowest shelf: a few crumbs of rock.', look: 'Shelves of rock, one above the other. Tiny houses sit on them in neat rows.', take: 'The shelves are part of the hill.', push: 'Solid rock. It does not move.' },
+    { id: 'jars', words: ['jar', 'jars', 'glass', 'crumb', 'crumbs'], label: 'little glass jars', look: 'Little glass jars on the glassmaker\'s shelf. Each holds a crumb of glow stone, shining softly.', in: 'A crumb of glow stone, glowing like a tiny star.', take: 'The glassmaker shakes its head. "Those are mine, big friend. Ask me, if you need glass."' },
+    { id: 'passage', words: ['passage', 'tiny', 'cable'], label: 'low passage', look: 'A long, low passage, with a thin cable running along it. Far too small for you: you came in by the Cable Tunnel.' }] };
+/* the things a place's own words name: [words, label, dark look, lit look, take, talk (people)] */
+const VPARTS = { 'Round Houses': [[['window', 'windows', 'rows', 'row', 'light', 'lights'], 'windows', 'Every window is dark.', 'The windows glow. Someone is cooking dinner.']],
+  'Stilt Houses': [[['stilt', 'stilts', 'legs'], 'stilts', 'The tall thin houses stand on long stilts. No lights.', 'The houses on their stilts shine like lanterns.']],
+  'Schools': [[['bell'], 'school bell', 'The school bell is silent.', 'The school bell rings for the next lesson.'], [['screen', 'screens'], 'school screens', 'The screens are black.', 'A lesson plays on a bright screen.']],
+  'Hospital': [[['doctor', 'nurse'], 'doctor', 'The doctor works by the light of one small lamp, and looks worried.', 'The doctor waves to you.', 'You cannot take the doctor!', ['The doctor sighs. "One small lamp for the whole hospital. We need power, cadet."', 'The doctor smiles. "Thank you for the light, cadet!"']],
+    [['lamp', 'lamps'], 'small lamp', 'The hospital runs on one small lamp.', 'The hospital is bright now. The small lamp rests.']],
+  'Parks': [[['swing', 'swings', 'glow', 'lamp', 'lamps'], 'glow-swings', 'The park lamps are off. The glow-swings hang still.', 'The glow-swings sway, glowing. The park lamps are on.']],
+  'Zoo': [[['zebra', 'zebras'], 'six-legged zebra', 'A six-legged zebra blinks at you. It looks hungry.', 'The six-legged zebra trots about.', 'The zebra is far too big for your Bag. It gives you a look.', ['The zebra blinks. It looks at your hands, hoping for food.', 'The zebra trots over, happy, and trots away again.']]],
+  'Swimming Pool': [[['water', 'bubbles'], 'pool water', 'The pool is cold and still.', 'The water is warm. Bubbles rise.', 'Water runs through your fingers.']],
+  'Supermarket': [[['door', 'doors'], 'supermarket doors', 'The doors are stuck shut.', 'The doors slide open.'], [['fridge', 'fridges', 'food'], 'fridges', 'The fridges are warm. The food will spoil.', 'The fridges hum, cold again.']],
+  'Shopping Mall': [[['cave', 'shop', 'shops'], 'shops in the mall', 'The mall is a dark cave of shops.', 'The shops in the mall sparkle. Music plays.']],
+  'Office Buildings': [[['tower', 'towers', 'floor', 'floors', 'office', 'offices'], 'office towers', 'The office towers are black against the sky.', 'Office lights blink on, floor by floor.']],
+  'Hotels': [[['guest', 'guests'], 'hotel guests', 'Guests stand outside the hotel, holding candles.', 'The guests have gone in. The hotel sign glows pink.', 'You cannot take the guests!', ['A guest lifts a candle. "Will the lights come back on tonight?"', 'A guest waves from a lit window.']],
+    [['candle', 'candles'], 'candles', 'The guests hold candles. Little flames in the dark.', 'The candles are out. The hotel is bright now.', 'The candles belong to the guests.'], [['sign'], 'hotel sign', 'The hotel sign is off.', 'The hotel sign glows pink.']],
+  'Restaurants': [[['oven', 'ovens', 'pie', 'kitchen'], 'ovens', 'The ovens are cold. It smells of nothing.', 'The ovens are hot. It smells of FlavorBurst pie.']],
+  'Sports Arena': [[['scoreboard', 'score', 'crowd'], 'scoreboard', 'The scoreboard is blank.', 'The scoreboard lights up. A crowd cheers.']],
+  'Arts Theater': [[['stage'], 'stage', 'The stage is dark.', 'The stage lights are on. The show begins.'], [['actor', 'actors'], 'actor', 'An actor practises by moonlight.', 'The actor bows to a happy crowd.', 'You cannot take the actor!', ['The actor stops. "To be lit, or not to be lit! Will the lights come back?"', 'The actor bows. "The show goes on, thanks to you!"']]],
+  'Bus Stop': [[['timetable', 'times'], 'timetable', 'The timetable is dark.', 'The timetable shows the next hover-bus.'], [['bus', 'hover'], 'hover-bus', 'No hover-bus comes.', 'A hover-bus glides in, right on time.', 'You cannot carry a bus!']],
+  'Factory': [[['machine', 'machines', 'chimney', 'smoke'], 'machines', () => V().smoke ? 'The machines stand still. Old smoke still hangs over them.' : 'The machines stand still.', () => V().smoke ? 'The machines clank and whirr. Smoke rises from the chimney.' : 'The machines clank and whirr.']],
+  'Solar Power Plant': [[['panel', 'panels'], 'solar panels', 'The panels lie flat. The plant needs power to wake up.', 'The solar panels tilt to the sky.']],
+  'Warehouse': [[['box', 'boxes', 'arm', 'arms', 'robot'], 'boxes', 'Boxes sit in the dark.', 'Robot arms stack boxes under bright lights.', 'The boxes belong to the warehouse.']],
+  'Recycling Plant': [[['belt', 'tins', 'tin'], 'sorting belt', 'The sorting belt has stopped.', 'The belt rolls. Old tins become new.']],
+  'Gas Station': [[['pump', 'pumps', 'car'], 'pumps', 'The pumps are off.', 'The pumps glow. A hover-car fills up.']] };
+const vThe = l => /^(your|the|a|an) /i.test(l) ? l : 'the ' + l;
+function vScenDo(t, verb, it) { const d = t.scen, f = h => typeof h === 'function' ? h(it) : h;
+  if (verb === 'look' || verb === 'go') return f(d.look); if (verb === 'eat') return 'You cannot eat that.';
+  if (d[verb] !== undefined) return f(d[verb]);
+  return { take: `${vThe(d.label).replace(/^./, c => c.toUpperCase())} stays here, on Voltara.`, open: 'It does not open.', push: 'It does not move.', use: 'Nothing happens.', talk: 'It does not answer.' }[verb] || 'Nothing happens.'; }
+function vPartDo(t, verb, it) { if (verb === 'use' && it && t.spot.name === 'Zoo') return spotDo(t.spot, verb, it); const q = t.part, on = powered(t.spot.i), f = h => typeof h === 'function' ? h() : h, look = f(on ? q[3] : q[2]);
+  if (verb === 'look' || verb === 'go') return look; if (verb === 'eat') return 'You cannot eat that.';
+  if (verb === 'talk') return q[5] ? q[5][on ? 1 : 0] : 'It does not answer.';
+  if (verb === 'take') return q[4] || `${vThe(q[1]).replace(/^./, c => c.toUpperCase())} belong${/s$/.test(q[1]) ? '' : 's'} to the ${t.spot.name}. ${/s$/.test(q[1]) ? 'They stay' : 'It stays'} here.`;
+  if (verb === 'use') return on ? look : `It needs power. The ${t.spot.name} is dark.`;
+  return { open: 'It does not open.', push: 'It does not move.' }[verb] || 'Nothing happens.'; }
 const spotX = p => .17 + (p.j + .5) * (.76 / CITY[p.k].places.length);
 function vThings() { const sc = V().sc, out = []; for (const id in VT) { const t = VT[id]; if (t.sc === sc && (!t.when || t.when())) out.push({ id, ...t }); }
-  const k = VSC[sc].k; if (k) { out.push({ id: 'board', x: .07, words: ['board', 'sign', 'list', 'needs'], label: 'street board', tap: 'use' }); SPOTS.filter(p => p.k === k).forEach(p => out.push({ id: 'spot' + p.i, x: spotX(p), words: p.name.toLowerCase().split(' ').concat(p.name === 'Amusement Park' ? ['wheel', 'ride'] : p.name === 'Zoo' ? ['zebra'] : []), label: p.name, spot: p })); }
+  const k = VSC[sc].k; if (k) { out.push({ id: 'board', x: .07, words: ['board', 'sign', 'list', 'needs'], label: 'street board', tap: 'use' }); SPOTS.filter(p => p.k === k).forEach(p => { out.push({ id: 'spot' + p.i, x: spotX(p), words: p.name.toLowerCase().split(' ').concat(p.name === 'Amusement Park' ? ['wheel', 'ride'] : []), label: p.name, spot: p });
+    (VPARTS[p.name] || []).forEach((q, n) => out.push({ id: 'part' + p.i + '_' + n, x: null, words: q[0], label: q[1], part: q, spot: p, talk: !!q[5] })); }); }      /* [144.2] the things each place's own words name */
+  (VSCEN[sc] || []).forEach(d => out.push({ id: 'scen_' + d.id, x: null, words: d.words, label: d.label, scen: d }));
   if (!VSC[sc].inside) out.push({ id: 'sky', x: null, words: ['sky', 'clouds', 'cloud', 'rainbow'], label: 'sky' }); return out; }
 const FLAVOURS = ['mango', 'mint', 'popcorn', 'lemon', 'chocolate'];
 /* [v134.3] Voltara's later steps in Lumi's voice (decided 10 December: Lumi stays). She speaks for the three; the Council decides WITH the cadet (facts page, never-break 4).
@@ -7477,9 +7548,10 @@ const VDO = {
   ship: { look: 'Your ship rests on the soft grass.' },
   fruit: { look: 'FlavorBursts hang from the tree. They change flavour with each bite. You could take one with you.', take: () => { if (has('burst')) return 'You have one already.'; give('burst'); return 'You pick a FlavorBurst. It is warm, and it hums a little.'; },
     eat: () => { S.bites++; save(); const t = `You bite a FlavorBurst. It tastes like ${FLAVOURS[S.bites % 5]}. Bite again!`; if (!S.secrets.includes('fruit')) { secret('fruit', t); return; } return t; } },
-  butterfly: { look: 'A blue butterfly. Animals talk on Voltara.', talk: () => { if (!S.hint) { S.hint = true; save(); return 'The butterfly says: welcome! Our city has gone dark. A secret, too: dig by the tall tree.'; } return 'The butterfly says: ' + planetHint(); }, take: 'It flutters away. Then it comes back.' },
+  butterfly: { look: 'A blue butterfly. Animals talk on Voltara.', talk: () => { if (!S.hint) { S.hint = true; save(); return 'The butterfly says: welcome! Our city has gone dark. A secret, too: dig by the tall tree.'; } return 'The butterfly says: ' + planetHint(); }, take: 'It flutters away. Then it comes back.', use: it => it === 'burst' ? 'The butterfly lands on your FlavorBurst and sips a little juice. It flutters happily. You keep the rest.' : VDO.butterfly.talk() },      /* [144.2] V12: give it fruit */
   tree: { look: 'The tallest tree. Its leaves glow in the dark.', push: 'It does not move. A leaf drifts down.', take: 'You take a glowing leaf. It fades in your hand.', use: () => 'You climb a little. ' + (V().plan ? 'Across the river, lights shine in the streets you chose.' : 'You can see the dark city across the river.') },   /* DRAFT 134.3 */
   rock: { look: 'A round rock. It looks loose.', push: () => { S.rock = true; save(); beep(160, .25, 'sawtooth'); secret('door', 'The rock rolls away. A tiny door is behind it!'); } },
+  rolled: { look: 'The round rock you rolled away. It rests beside the tiny door.', push: 'It will not roll back. It is happy where it is.', take: 'It is far too heavy to carry.' },      /* [144.2] V9: after the push, the rock still answers */
   door: { look: 'A tiny door. Far too small for you. A thin cable runs under it.', open: () => V().houses ? 'A tiny hand waves from inside. The Nomads know you now.' : 'It is locked from the inside. You hear tiny voices. Who lives here?', push: 'It does not open from this side.' },
   farcity: { look: () => V().plan ? 'The city across the river. Lights shine in the streets you chose.' : 'A city, far across the river. Every window is dark.' },
   sky: { look: 'Rainbow skies. Clouds like cotton candy.', take: 'You cannot reach the clouds.' },
@@ -7518,6 +7590,8 @@ const VDO = {
 VDO.board.open = VDO.board.use; VDO.gumble.give = VDO.gumble.use; VDO.fountain.open = VDO.fountain.take;
 function spotDo(p, verb, it) { const on = powered(p.i), hurt = lastDay() && lastDay().dark.includes(p.name) ? VAL[p.name][2] : '', base = `${p.name}. ${tellPlace(p)} ${SPOT_SAY[p.name][on ? 1 : 0]}${hurt ? ' Last night: ' + hurt : ''}`;
   if (p.name === 'Zoo' && verb === 'use' && it === 'burst') { if (S.secrets.includes('zebra')) return 'The zebra is full.'; S.inv = S.inv.filter(i => i !== 'burst'); drawBag(); secret('zebra', 'The six-legged zebra eats the FlavorBurst. It does a happy dance and drops a card!'); card(); return; }
+  if (verb === 'take') return `You cannot carry the ${p.name}. It stays on ${CITY[p.k].street}.`; if (verb === 'push') return 'It does not move.';      /* [144.2] V10: "take zebra" no longer gives the energy text */
+  if (verb === 'talk') return `The ${p.name} does not answer. Look for the people there.`;
   if (p.name === 'Amusement Park' && verb === 'use') { if (!on) return 'The big wheel has no power.'; if (!S.secrets.includes('wheel')) { secret('wheel', 'You ride the big wheel! From the top you see the whole of Voltara.'); return; } return 'Round you go again. Whee!'; }
   return base; }
 function vLit() { return has('stone') || has('lantern'); }      /* on Voltara a glow stone is enough for a narrow tunnel with a cable to follow; so is the lantern */
@@ -7532,7 +7606,7 @@ function planetHint() { const v = V(); if (v.sc === 'hollow' && has('blantern') 
 function vCross() { PL.to = PL.x < .5 ? .84 : .16; return 'You hop across the stones.'; }
 
 /* ---------- the parser on a planet: the same short commands as the station ---------- */
-const PV = { look: VERBS.look, take: ['take', 'get', 'grab', 'pick', 'lift'], eat: ['eat', 'bite', 'taste'], open: VERBS.open, push: VERBS.push, use: ['use', 'put', 'give', 'feed', 'press', 'turn', 'ride', 'play', 'start', 'fix', 'read', 'count'],
+const PV = { look: VERBS.look, take: ['take', 'get', 'grab', 'pick', 'lift'], eat: ['eat', 'bite', 'taste'], open: VERBS.open, push: VERBS.push.concat(['touch', 'feel', 'poke']),      /* [144.2] V8: touch */ use: ['use', 'put', 'give', 'feed', 'press', 'turn', 'ride', 'play', 'start', 'fix', 'read', 'count'],
   go: ['go', 'walk', 'run', 'enter', 'cross', 'climb', 'crawl', 'hop'], talk: VERBS.talk, dig: ['dig'], fly: ['fly', 'launch', 'blast'], bag: VERBS.bag, help: ['help'], hint: VERBS.hint, silly: ['jump', 'dance', 'spin', 'sing', 'wave', 'sleep', 'sit'], leave: ['leave', 'exit', 'out'] };
 function actPlanet(text, out) {
   if (widget && widget.kind === 'vtalk') { vLumiLater.n = (vLumiLater.n || 0) + 1; closeToy(); }      /* [v134] Lumi's choices go when the child does anything else */
@@ -7541,8 +7615,13 @@ function actPlanet(text, out) {
   let v = Object.keys(PV).find(k => PV[k].includes(tk[0])); if (tk[0] === 'read' || tk[0] === 'count') v = /board|log|house|list/.test(text) ? 'use' : 'look';
   const rest = tk.slice(1), dir = DIRS[rest[0]] || DIRS[tk[0]], things = vThings();
   const item = findItem(rest), cut = rest.findIndex(t => t === 'on' || t === 'with'), names = cut < 0 ? rest.filter(t => !(item && v === 'use' && ITEM_WORDS[item].includes(t))) : rest.slice(cut + 1);
-  const score = t => names.filter(n => t.words.includes(n)).length; let best = things.filter(t => score(t) > 0).sort((a, b) => score(b) - score(a) || Math.abs((a.x || 0) - PL.x) - Math.abs((b.x || 0) - PL.x))[0] || null;
+  const forms = n => [n, n.replace(/ies$/, 'y'), n.replace(/es$/, ''), n.replace(/s$/, ''), n + 's', n + 'es'], score = t => names.filter(n => forms(n).some(f => t.words.includes(f))).length;      /* [144.2] V2, V11: "look school" finds the Schools, "look ships" the ship */
+  let best = things.filter(t => score(t) > 0).sort((a, b) => score(b) - score(a) || Math.abs((a.x || 0) - PL.x) - Math.abs((b.x || 0) - PL.x))[0] || null;
   if (dir && dir[0] && (v === 'go' || !v)) return out(vWalkOut(dir[0] > 0 ? 'e' : 'w'));
+  if (tk[0] === 'drop' || (tk[0] === 'put' && tk[1] === 'down')) { const it = findItem(tk.slice(tk[0] === 'put' ? 2 : 1));      /* [144.2] V5, E2: what can be taken can be put down */
+    if (!it) return out(tk.length > (tk[0] === 'put' ? 2 : 1) ? 'You are not carrying that.' : 'Drop what? Tap a thing in your Bag.');
+    if (it !== 'burst') return out(`You keep the ${ITEMS[it]}. You will need it.`);
+    S.inv = S.inv.filter(i => i !== 'burst'); save(); drawBag(); return out(sc === 'meadow' ? 'You put the FlavorBurst down in the grass. The tree has plenty more.' : 'You put the FlavorBurst down. A little bird takes it away. The tree in the meadow has plenty more.'); }
   if (!v) return best ? out(softTry(tk[0], best.label, 'look, take, push, use, talk or dig')) : netAsk(text, softNone(tk[0]) || 'Voltara does not know that yet. Try: look, take, use, talk, go, dig.', out);
   if (v === 'hint') return out('The butterfly whispers: ' + planetHint());
   if (v === 'leave') return out(sc === 'hall' ? VDO.exit.go() : sc === 'meadow' ? 'To leave Voltara, type: fly.' : 'Walk west to go back.');
@@ -7560,7 +7639,7 @@ function actPlanet(text, out) {
   if (!best) return out(v === 'look' && !rest.length ? `${VSC[sc].name}. You see: ${things.filter(t => t.x != null && !t.spot).map(t => t.label).concat(VSC[sc].k ? [`${CITY[VSC[sc].k].places.length} places`] : []).join(', ')}.` : rest.length ? 'You do not see that here.' : (($('cmd').value = tk[0] + ' '), mark(), `${tk[0][0].toUpperCase() + tk[0].slice(1)} what? Tap a thing.`));
   FOCUS = { k: 'planet:' + sc, id: best.spot ? best.spot.name : best.id };
   out(null);
-  const run = () => { let r; if (best.spot) r = spotDo(best.spot, v, item); else { const d = VDO[best.id] || {}, h = d[v === 'go' ? (d.go ? 'go' : 'look') : v]; r = typeof h === 'function' ? h(item) : h; if (r === undefined && h !== undefined) return; r = r || (v === 'eat' ? 'You cannot eat that.' : NOPE[v]) || 'Nothing happens.'; } if (r !== undefined && r !== true) say(r); };
+  const run = () => { let r; if (best.scen) r = vScenDo(best, v, item); else if (best.part) r = vPartDo(best, v, item); else if (best.spot) r = spotDo(best.spot, v, item); else { const d = VDO[best.id] || {}, h = d[v === 'go' ? (d.go ? 'go' : 'look') : v]; r = typeof h === 'function' ? h(item) : h; if (r === undefined && h !== undefined) return; r = r || (v === 'eat' ? 'You cannot eat that.' : NOPE[v]) || 'Nothing happens.'; } if (r !== undefined && r !== true) say(r); };
   if (best.x == null) return run();
   let tx = best.x + (Math.abs(PL.x - best.x) < .03 ? 0 : -.035 * (PL.x < best.x ? 1 : -1)); if (best.stand != null) tx = best.stand;      /* [v134.1] a thing's own standing place (the Council: beside the desk, so its sign and all three councillors show) */ if (sc === 'river' && !v0.crossed) tx = Math.min(tx, .19); if (sc === 'river' && v0.crossed && tx > .22 && tx < .78) tx = PL.x < .5 ? .19 : .81;
   PL.to = tx; PL.then = run;
@@ -9423,23 +9502,37 @@ const XT = [
   { id: 'ship', label: 'your ship', words: ['ship', 'rocket'], at: XSHIP, look: 'Your ship, on the Landing Square. To leave Xylophora, type: fly.' },
   { id: 'chief', label: 'Site Chief', words: ['chief', 'site', 'boss', 'woman', 'her'], at: [11, 16], who: 1, look: 'The Site Chief. Her suit is grey with dust. She holds a plan with nothing drawn on it yet.', talk: xChief },
   { id: 'board', label: 'order board', words: ['board', 'orders', 'order'], at: [11, 14], look: xBoard, use: xBoard, take: 'It is nailed to two posts.' },
-  { id: 'heap', label: 'offcuts', words: ['offcuts', 'offcut', 'heap', 'pieces', 'scraps', 'rings', 'ring', 'rope'], at: [13, 15], when: () => !!XY().done.floors, look: () => XY().done.shapes ? xOffcuts() : 'A heap of skin offcuts, in many shapes. Beside it, two rope rings lie on the ground, overlapping. The Site Chief wants them sorted.', use: xOffcuts, talk: xOffcuts, take: 'The Chief needs them sorted first, into the rings.' },
+  { id: 'heap', label: 'offcuts', words: ['offcuts', 'offcut', 'heap', 'pieces', 'scraps', 'rings', 'ring', 'rope', 'shapes', 'shape'], at: [13, 15], when: () => !!XY().done.floors, look: () => XY().done.shapes ? xOffcuts() : 'A heap of skin offcuts, in many shapes. Beside it, two rope rings lie on the ground, overlapping. The Site Chief wants them sorted.', use: xOffcuts, talk: xOffcuts, take: 'The Chief needs them sorted first, into the rings.' },
   { id: 'tent', label: 'tent', words: ['tent', 'camp'], rect: [9, 15, 2, 1], look: 'The crew’s tent. Tools, rope and empty plans.', use: 'You look inside. Tools, rope and empty plans. Nothing to build with.', take: 'It is pegged down.' },
   { id: 'post', label: 'survey post', words: ['post', 'survey', 'wheel'], at: [9, 12], look: () => XY().done.skin && !XY().done.split ? 'The cutters wait at the survey post. The big rectangle of skin is too heavy to carry in one piece. Use the post to help them.' : XY().done.skin ? xPost() : XY().saw.skin ? 'A survey post, with a number wheel on top. The cutters wait beside it for a count.' : 'A survey post, with a number wheel on top. Nobody has set it.', use: () => XY().saw.skin || XY().done.skin ? xPost() : 'A number wheel. You turn it. Click, click. You do not know what there is to count.', take: 'It is set deep in the ground.' },
-  { id: 'skin', label: 'giant’s skin', words: ['skin', 'sheet', 'hide'], fn: xSkinAt, look: 'A great sheet of skin. The giant shed it long ago. It is leathery, rubbery and bright. It lies flat on the ground, in perfect squares.', take: 'You pull at one edge. It is far too big to carry.', push: 'It does not slide. It is heavier than it looks.', use: 'You stamp on it. It springs back. Strong stuff.' },
-  { id: 'giant', label: 'sleeping giant', words: ['giant', 'creature', 'monster', 'alien'], rect: XR.giant, look: 'A gentle giant of Xylophora, in a very long sleep. It is as long as a street. Its skin has ridges, like a ploughed field.', talk: xHum, push: 'You push. It is like pushing a hill.', take: 'You cannot take a giant.', use: 'You pat its side. Warm. It does not wake.' },
+  { id: 'skin', label: 'giant’s skin', words: ['skin', 'sheet', 'hide', 'rectangle', 'rectangles'], fn: xSkinAt, look: 'A great sheet of skin. The giant shed it long ago. It is leathery, rubbery and bright. It lies flat on the ground, in perfect squares.', take: 'You pull at one edge. It is far too big to carry.', push: 'It does not slide. It is heavier than it looks.', use: 'You stamp on it. It springs back. Strong stuff.' },
+  { id: 'giant', label: 'sleeping giant', words: ['giant', 'creature', 'monster', 'alien', 'side'], rect: XR.giant, look: 'A gentle giant of Xylophora, in a very long sleep. It is as long as a street. Its skin has ridges, like a ploughed field.', talk: xHum, push: 'You push. It is like pushing a hill.', take: 'You cannot take a giant.', use: 'You pat its side. Warm. It does not wake.' },
   { id: 'ground', label: 'building ground', words: ['ground', 'yard', 'plot'], rect: XR.ground, look: 'The building ground. Flat clay, marked out in squares. It is 14 squares one way and 8 the other.' },
   { id: 'ledge', label: 'Sun Ledge', words: ['ledge', 'shelf', 'sun'], rect: XR.ledge, look: 'The Sun Ledge. A shelf of pale rock. The sun is on it all day. It is long and narrow.' },
   { id: 'leaf', label: 'fallen leaf', words: ['leaf', 'leaves', 'fallen'], rect: [8, 23, 2, 2], look: 'A square leaf, fallen long ago. It is as stiff as a board. It covers 2 squares one way and 2 squares the other.', take: 'You lift one corner. The old leaf cracks. It is too dry to carry.', push: 'It scrapes over the ground. Stiff as a board.' },
   { id: 'tree', label: 'Xylotree', words: ['tree', 'trees', 'xylotree', 'xylotrees', 'leaf', 'leaves'], multi: XTREE, look: () => { XY().saw.grove = 1; const n = xLeavesLeft(); return `Xylotrees. Their leaves are stiff green squares, each as big as 2 squares by 2 squares. ${n ? `There ${n === 1 ? 'is 1 leaf' : `are ${n} leaves`} on the trees.` : 'Every leaf has been picked.'}`; }, take: xTake, use: xTake, push: 'The trunk is as hard as stone.' },
   { id: 'field', label: 'herder’s field', words: ['field', 'meadow', 'fence'], fn: (x, y) => { const f = xNums(XY().seed).field; return x >= XR.field[0] && y >= XR.field[1] && x < XR.field[0] + f[0] && y < XR.field[1] + f[1]; }, look: 'A fenced field in the Modular Meadows. Sweet grass, in squares.' },
   { id: 'herder', label: 'origami herder', words: ['herder', 'origami', 'paper', 'folder'], at: [33, 18], who: 1, look: () => 'A creature as thin as paper, folded like origami. It unfolds a little to look at you.' + (XY().done.share && xShapeNext() ? ' Little paper creatures crowd round its feet.' : ''), talk: xShare, take: 'It folds itself flat, and slips out of your hands.', push: 'It folds itself flat. You push nothing.' },
-  { id: 'pond', label: 'square pond', words: ['pond', 'water', 'lake'], rect: [2, 14, 4, 3], look: 'A square pond. The water is still. You can see the bottom: more squares.', take: 'The water runs through your gloves.', use: 'You splash. Square ripples.' },
+  { id: 'pond', label: 'square pond', words: ['pond', 'water', 'lake', 'bottom'], rect: [2, 14, 4, 3], look: 'A square pond. The water is still. You can see the bottom: more squares.', take: 'The water runs through your gloves.', use: 'You splash. Square ripples.' },
   { id: 'pstone', label: 'flat stone', words: ['stone', 'print', 'fossil', 'flat'], at: XDIG, when: () => XY().finds.indexOf('print') >= 0 && !XY().pst, look: 'A flat stone with a square leaf pressed into it.', under: 'Under the stone, the sand is soft as flour.', behind: 'Only sand, all around it.',      /* [124.5] the stone the first dig names is really there (false endings note 1) */
     take: () => { XY().pst = true; give('printstone'); save(); beep(620, .06); return 'You take the flat stone with the leaf print. It is heavier than it looks.'; }, push: 'You tip it up. Under it, the sand is soft as flour.' },
   { id: 'ring', label: 'ring of cacti', words: ['cactus', 'cacti', 'ring'], rect: [31, 21, 5, 3], look: 'Circular Cacti, standing in a ring. Each one is perfectly round, and very sharp. The sand in the middle is soft.', take: 'Ouch! No.', push: 'Ouch! No.' },
-  { id: 'pines', label: 'Polygonal Pines', words: ['pine', 'pines', 'forest', 'woods'], tile: 'P', look: 'Polygonal Pines. Every branch is a triangle. They grow too thick to walk through.', take: 'A branch snaps off. It is only a triangle of wood. You drop it.', push: 'The pines do not move.' }
+  { id: 'pines', label: 'Polygonal Pines', words: ['pine', 'pines', 'forest', 'woods', 'branch', 'branches', 'triangle'], tile: 'P', look: 'Polygonal Pines. Every branch is a triangle. They grow too thick to walk through.', take: 'A branch snaps off. It is only a triangle of wood. You drop it.', push: 'The pines do not move.' }
 ];
+/* [143.3] the things a description names answer every doing word (Marc, 2 December: "Anything that mentions in a description... it must be something that we can look at"; the every-thing-every-verb review, X2).
+   Each stands where the thing that names it stands, so "look rope" at the tent finds the tent's rope, not the offcuts heap. */
+const xPart = (of, o) => { const t = XT.find(q => q.id === of); XT.push(Object.assign({ at: t.at, rect: t.rect, fn: t.fn, when: t.when, part: of }, o)); };
+xPart('tent', { id: 'tools', label: 'tools', words: ['tools', 'tool', 'spade', 'spades', 'hammer', 'hammers'], look: 'The crew’s tools: spades and hammers. Good tools, but nothing to build with.', take: 'The crew need their tools. You leave them in the tent.', use: 'You lift a hammer. There is nothing here to build with yet.', push: 'They clatter. You put them straight again.' });
+xPart('tent', { id: 'plans', label: 'empty plans', words: ['plans', 'plan'], look: 'Rolled-up plans. Every one is empty. Nobody knows yet what to build, or with what.', take: 'They are the crew’s plans. You leave them in the tent.', use: 'You unroll one. It is empty.', push: 'They roll a little.' });
+xPart('tent', { id: 'rope', label: 'rope', words: ['rope', 'ropes'], look: 'A coil of rope, in the crew’s tent.', take: 'The crew need their rope for the tent. You leave it.', use: 'You tug the rope. It holds the tent up.', push: 'You push the coil. It flops over.' });
+xPart('tent', { id: 'smoke', label: 'smoke', words: ['smoke', 'fire'], look: 'Thin smoke rises from the camp, beside the tent.', take: 'You cannot hold smoke.', push: 'You wave your hand. The smoke curls round it.' });
+xPart('chief', { id: 'cplan', label: 'Site Chief’s plan', words: ['plan', 'blueprint'], look: 'The Site Chief’s plan. Nothing is drawn on it yet.', take: 'The Site Chief holds on to it. It is her plan.', use: 'The Site Chief holds on to it. Talk to her.', push: 'The Site Chief holds on to it.' });
+xPart('chief', { id: 'suit', label: 'Site Chief’s suit', words: ['suit', 'dust'], look: 'Her suit is grey with dust, from days of walking the planet.', take: 'It is the Site Chief’s suit. She is wearing it!', push: 'The Site Chief steps back. "Careful, cadet."' });
+xPart('post', { id: 'cutters', label: 'cutters', words: ['cutters', 'cutter', 'workers', 'crew'], who: 1, when: () => !!XY().done.skin, look: 'The cutters, with their long knives. They cut the skin in straight lines, into pieces for walls.', talk: () => XY().done.split ? 'The cutters wave. "Straight lines, every one!"' : 'The cutters point at the survey post. "We need your help there first."', take: 'You cannot take the cutters. They have work to do.', push: 'The cutters laugh. "We are busy, cadet!"' });
+xPart('field', { id: 'grass', label: 'sweet grass', words: ['grass', 'grasses'], look: 'Sweet grass, growing in squares. The herds graze on it.', take: 'You pick a little. It is the herds’ food, so you leave the rest.', push: 'It springs back up.' });
+xPart('ring', { id: 'sand', label: 'soft sand', words: ['sand', 'middle'], look: 'In the middle of the ring, the sand is soft.', push: 'Your hand sinks in. It is soft as flour.' });
+xPart('giant', { id: 'ridges', label: 'giant’s ridges', words: ['ridges', 'ridge'], look: 'Long ridges run down the giant’s back, like a ploughed field.', take: 'You cannot take part of a giant.', push: 'You push a ridge. It is like pushing a hill.' });
+xPart('board', { id: 'posts', label: 'two posts', words: ['posts'], look: 'Two wooden posts hold up the order board.', take: 'They are set deep in the ground.', push: 'They do not move.' });
 XBK.forEach(b => XT.push({ id: b, label: XB[b], words: b === 'home' ? ['home', 'house'] : b === 'hosp' ? ['hospital'] : b === 'store' ? ['store', 'food', 'shop'] : ['factory', 'solar'], fn: (x, y) => { const f = XY().fl[b]; return !!f && xIn(f, x, y); }, when: () => XY().done.skin && !!XY().fl[b],
   look: () => { const c = XY(), f = c.fl[b]; if (!f) return `The ${XB[b]} is not built. Its order is on the board.`; const n = (c.roof[b] || []).length; return `The ${XB[b]}. Its floor is ${f[2]} by ${f[3]}.${!c.done.floors ? '' : xWhole(b) ? ' Its roof is whole.' : n ? ` ${n} lea${n === 1 ? 'f lies' : 'ves lie'} on its roof. Part of it is still open.` : ' It has walls and no roof.'}`; } }));
 const xThingTiles = t => t.at ? [t.at] : t.multi ? t.multi : t.rect ? [[t.rect[0] + Math.floor(t.rect[2] / 2), t.rect[1] + Math.floor(t.rect[3] / 2)]] : null;
@@ -9455,9 +9548,20 @@ function xHere() { const c = XY(), st = xStage(), out = []; XT.forEach(t => { if
 
 /* ---- what the cadet types or taps */
 const XVB = { look: ['look', 'l', 'examine', 'x', 'see', 'read', 'watch', 'check', 'count', 'measure'], use: ['use', 'open', 'press', 'turn', 'touch', 'set', 'pat', 'enter', 'climb'], talk: ['talk', 'ask', 'say', 'hello', 'hi', 'greet', 'help', 'hum', 'sing'], take: ['take', 'get', 'grab', 'pick', 'catch', 'lift', 'carry'], push: ['push', 'pull', 'move', 'shove'], build: ['build', 'mark', 'make', 'lay', 'cover'], dig: ['dig'], go: ['go', 'walk', 'run'], fly: ['fly', 'launch', 'blast', 'liftoff'], leave: ['leave', 'exit', 'out', 'back'], hint: ['hint'] };
+/* [143.3] the Bag on Xylophora: what you carry answers look, use and drop (the every-thing-every-verb review, X1 and X7; Tally's way: take, use and leave) */
+const xBagHit = r => { const c = XY(), v = r.concat(r.map(w => w.replace(/s$/, ''))), its = S.inv.filter(i => (ITEM_WORDS[i] || []).concat(String(ITEMS[i] || '').toLowerCase().split(/[\s-]+/)).some(w => w.length > 2 && v.indexOf(w) >= 0)).sort((a, b) => (b === 'printstone') - (a === 'printstone'));
+  return its[0] || (c.bag > 0 && v.some(w => w === 'leaf' || w === 'leave') ? 'leaf' : null); };
+function xBagLine() { const c = XY(), l = S.inv.map(i => ITEMS[i]).concat(c.bag ? [c.bag === 1 ? '1 leaf' : `${c.bag} leaves`] : []); return l.length ? `In your Bag: ${l.join(', ')}.` : 'Your Bag is empty.'; }
+function xDrop(r, out) { const c = XY(), it = xBagHit(r); if (!r.length) return askWhat(out, 'drop ', 'Drop what?'); if (!it) return out('You are not carrying that.');
+  if (it === 'leaf') { const tr = xTrees(), i = XTREE.map((p, k) => [Math.hypot(p[0] - c.x, p[1] - c.y), k]).sort((a, b) => a[0] - b[0])[0][1]; tr[i]++; c.bag--; save(); drawBag(); return out('You lean the leaf against the nearest Xylotree. You can take it again there.'); }
+  if (it === 'printstone') { const put = () => { S.inv = S.inv.filter(i => i !== 'printstone'); c.pst = false; save(); drawBag(); say('You put the flat stone back on the soft sand, where you found it. It stays there.'); };
+    if (c.x === XDIG[0] && c.y === XDIG[1]) { out(null); return put(); } out('You carry the stone back to the soft sand, between the cacti.'); return xGo(XDIG[0], XDIG[1], put); }
+  return out(`Keep the ${ITEMS[it]} in your Bag. It belongs to another place.`); }
 function xAct(text, out) { if (widget) return out('You are in the middle of a task. Finish it first, or tap Leave.'); const c = XY(), tk = text.split(/\s+/).filter(t => ['the', 'a', 'an', 'my', 'at', 'to', 'by', 'in', 'on', 'into', 'of', 'up', 'please', 'with', 'some'].indexOf(t) < 0 || (t === 'up' && text.split(/\s+/).length <= 2)); if (!tk.length) return;
   const verb = Object.keys(XVB).find(v => XVB[v].indexOf(tk[0]) >= 0), rest = verb ? tk.slice(1) : tk; XM.mark = null;
   if (verb === 'hint') return out(xHint());
+  if (/^(i|inv|inventory|bag)$/.test(tk[0]) && tk.length <= 2) return out(xBagLine());      /* [143.3] */
+  if (tk[0] === 'drop' || (tk[0] === 'put' && tk.some(w => w === 'down' || w === 'back'))) return xDrop(tk.slice(1).filter(w => w !== 'down' && w !== 'back'), out);      /* [143.3] drop, put down, put back */
   const dir = CDIR[tk[verb === 'go' ? 1 : 0]];
   if (dir && (!verb || verb === 'go')) { let x = c.x, y = c.y, n = 0; while (n < 3 && xOpen(x + dir[0], y + dir[1])) { x += dir[0]; y += dir[1]; n++; } if (!n) return out('You cannot go that way.'); xGo(x, y); return out(`You walk ${Object.keys(CDIR).find(k => CDIR[k][0] === dir[0] && CDIR[k][1] === dir[1])}.`); }
   if (verb === 'fly' || (verb === 'use' && rest.some(r => r === 'ship' || r === 'rocket'))) { if (Math.abs(c.x - XSTART[0]) + Math.abs(c.y - XSTART[1]) <= 1) return leaveXylo(out); xGo(XSTART[0], XSTART[1], () => leaveXylo(say)); return out('You walk to your ship.'); }
@@ -9473,12 +9577,17 @@ function xAct(text, out) { if (widget) return out('You are in the middle of a ta
   if (verb === 'build') { if (rest.some(r => r === 'leaf' || r === 'leaves' || r === 'roof') || (tk[0] === 'lay' || tk[0] === 'cover')) { const b = bk || XBK.filter(o => c.fl[o] && !xWhole(o)).sort((p, q) => Math.hypot(c.fl[p][0] - c.x, c.fl[p][1] - c.y) - Math.hypot(c.fl[q][0] - c.x, c.fl[q][1] - c.y))[0]; if (!b || !c.fl[b]) return out('There is no floor to cover.'); const f = c.fl[b], cols = Math.ceil(f[2] / 2), rows = Math.ceil(f[3] / 2); let cell = -1; for (let i = 0; i < cols * rows && cell < 0; i++) if ((c.roof[b] || []).indexOf(i) < 0) cell = i; if (cell < 0) return out(`The ${XB[b]} roof is whole.`); const lay = () => xLayAt(f[0] + 2 * (cell % cols), f[1] + 2 * Math.floor(cell / cols), false), far = Math.hypot(Math.max(f[0] - c.x, 0, c.x - (f[0] + f[2] - 1)), Math.max(f[1] - c.y, 0, c.y - (f[1] + f[3] - 1)));
       if (far <= 2.5) { out(null); return void lay(); } const sp = xSpot({ rect: f }); out(`You walk to the ${XB[b]}.`); return void xGo(sp[0], sp[1], lay); }      /* a leaf is laid by hand, at the roof: the walk from the grove is the cost of a wrong count */
     if (!bk) return askWhat(out, 'build ', 'Build what? A home, a hospital, a store or a factory.'); return xBuild(bk, out); }
-  const cands = XT.filter(t => (!t.when || t.when()) && rest.some(r => t.words.indexOf(r) >= 0)).map(t => [xDist(t), t]).filter(p => p[0] < 99).sort((a, b) => a[0] - b[0]), th = cands.length ? cands[0][1] : null, vague = !rest.filter(r => VAGUE.indexOf(r) < 0).length;
+  const xC = ws => XT.filter(t => (!t.when || t.when()) && ws.some(r => t.words.indexOf(r) >= 0)).map(t => [xDist(t), t]).filter(p => p[0] < 99).sort((a, b) => a[0] - b[0]);
+  let cands = xC(rest); if (!cands.length) cands = xC(rest.map(r => /s$/.test(r) ? r.slice(0, -1) : r + 's'));      /* [143.3] "look tents", "look stone": exact first, then with or without its "s" */
+  const th = cands.length ? cands[0][1] : null, vague = !rest.filter(r => VAGUE.indexOf(r) < 0).length;
   if (bk && !c.fl[bk] && verb !== 'go') return out(c.done.skin ? `The ${XB[bk]} is not built. Its order is on the board.` : 'Nothing is built yet.');
   if (verb === 'take' && rest.some(r => r === 'leaf' || r === 'leaves') && c.done.floors && !c.done.roofs) { const b = XBK.filter(o => c.fl[o] && (c.roof[o] || []).length && Math.hypot(Math.max(c.fl[o][0] - c.x, 0, c.x - (c.fl[o][0] + c.fl[o][2] - 1)), Math.max(c.fl[o][1] - c.y, 0, c.y - (c.fl[o][1] + c.fl[o][3] - 1))) <= 3)[0]; if (b && Math.min.apply(null, XTREE.map(t => Math.hypot(t[0] - c.x, t[1] - c.y))) > 6) { const f = c.fl[b], i = c.roof[b][c.roof[b].length - 1], cols = Math.ceil(f[2] / 2); out(null); return void xLayAt(f[0] + 2 * (i % cols), f[1] + 2 * Math.floor(i / cols), true); } }
   if (verb === 'look' && !th && !rest.length) return out(`${xPlaceName()}, on Planet Xylophora. The ground is a patchwork of squares, as far as the mist. ${xHere().filter(h => h[0] !== 'fly').length ? 'Near you: ' + xHere().filter(h => h[0] !== 'fly').map(h => h[1].replace('✓ ', '')).join(', ') + '.' : 'Nothing is near you but grass.'}`);
   if (!verb) return th ? out(softTry(tk[0], th.label, 'look, talk, take or use')) : netAsk(text, softNone(tk[0]) || 'Xylophora does not know that yet. Try: look, talk, take, use, build, go north.', out);
-  if (!th && verb === 'look') { const it = S.inv.find(i => (ITEM_WORDS[i] || []).some(w => rest.indexOf(w) >= 0)); if (it && ITEM_LOOK[it]) return out(ITEM_LOOK[it]); }      /* [124.5] a thing in the Bag answers look (the leaf-print stone) */
+  if (!th) { const it = xBagHit(rest); if (it) { const nm = it === 'leaf' ? 'leaf' : ITEMS[it];      /* [124.5] a thing in the Bag answers look; [143.3] and use, take and push (the leaf-print stone after "take stone") */
+    if (verb === 'look') return out(it === 'leaf' ? 'A stiff green leaf from a Xylotree, 2 squares by 2 squares.' : ITEM_LOOK[it] || `Your ${nm}.`);
+    if (verb === 'take') return out(`The ${nm} is in your Bag already.`);
+    if (verb === 'use' || verb === 'push') return out(it === 'printstone' ? 'You turn the stone over in your hands. The leaf print is perfect: a square leaf, from long, long ago.' : it === 'leaf' ? 'Leaves are for the roofs. Walk to a building and lay it there.' : `You hold the ${nm}. Nothing happens here.`); } }
   if (!th) return vague ? askWhat(out, tk[0] + ' ', `${tk[0][0].toUpperCase() + tk[0].slice(1)} what?`) : netAsk(text, rest.some(r => XT.some(t => t.words.indexOf(r) >= 0)) ? 'You have not found that yet. Walk into the mist.' : 'You do not see that here.', out);
   const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb;
   const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `The ${th.label} does not answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that. It is not yours.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
@@ -9492,6 +9601,9 @@ function xTap(e) { if (!widget && nearTileTap(e)) return; const r = cv.getBoundi
   if (tx === XDIG[0] && ty === XDIG[1] && !/^(look|take|push|use|talk)$/.test(draft)) { if (c.x === tx && c.y === ty) return act('dig'); xGo(tx, ty); return say('You step carefully between the cacti, onto the soft sand.'); }
   const th = xThingAt(tx, ty); if (th) return act(`${/^(look|take|push|use|talk)$/.test(draft) ? draft : th.talk && th.who ? 'talk' : th.id === 'post' || th.id === 'board' ? 'use' : 'look'} ${th.words[0]}`);
   if (tx === c.x && ty === c.y && xTile(tx, ty) === 'o') return act('dig');
+  { const area = XT.find(t => (t.id === 'ground' || t.id === 'ledge') && xIn(t.rect, tx, ty));      /* [143.3] the Sun Ledge and the building ground answer a tap: with Look, or on the way in, they say what they are; the tap still walks (the review, X3) */
+    if (area && /^(look|take|push|use)$/.test(draft)) return act(`${draft} ${area.words[0]}`);
+    if (area && !xIn(area.rect, c.x, c.y) && xOpen(tx, ty)) { xGo(tx, ty, () => say(area.look, null, 'xarea' + area.id)); return; } }
   if (!xGo(tx, ty) && !xOpen(tx, ty)) say(xTile(tx, ty) === 'r' ? 'Sharp rock. You cannot climb it.' : xTile(tx, ty) === 'c' ? 'A Circular Cactus. Perfectly round. Very sharp.' : xTile(tx, ty) === 'X' ? 'A Xylotree trunk.' : 'You cannot walk there.', null, 'xblock'); }
 
 /* ---- drawing the planet from above */
@@ -10658,6 +10770,9 @@ let TAUTO = null;
 const TNOTHERE = { galley: { plates: () => TS().cupTaken ? 'There are no plates out.' : 'There are no plates out. Only one mug is left on the table.', plate: () => TS().cupTaken ? 'There are no plates out.' : 'There are no plates out. Only one mug is left on the table.', food: 'There is no food out. The crew took it all for the shuttle.' },
   all: { floor: null, wall: null } };
 const tHash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; };
+const TNOTHING_OUT = { under: ['Under {the}: only grass and soft ground. Nothing hidden.', 'You crouch and look under {the}. Nothing there but the ground.', 'Nothing under {the} but a little dust.'],
+  behind: ['Behind {the}: more of the land, and the sky.', 'You peer behind {the}. Nothing hidden there.', 'Behind {the}: only grass and stones.'], in: ['There is nothing inside {the}.'] };      /* [144.2] out of doors (DRAFT) */
+const XNOTHING = { under: ['You look under {the}. Nothing is hidden there.', 'You crouch and look under {the}. There is nothing there.'], behind: ['You look behind {the}. Nothing is hidden there.', 'You walk round behind {the}. There is nothing there.'], in: ['There is nothing to look in.'] };      /* [143.3] */
 const TNOTHING = { under: ['Nothing under it but dust.', 'You look under {the}. Only dust, and a little fluff.', 'You crouch and look under {the}. Nothing there.', 'Under {the}: a few crumbs, nothing more.'],
   behind: ['You look behind {the}. Nothing but the wall, and a cobweb.', 'Behind {the}: dust, and nothing else.', 'You peer behind {the}. Nothing there.'],
   in: ['You look in {the}. It is empty.', 'Inside {the}: nothing at all.', 'You look in {the}. Nothing but dust.'],
@@ -15141,6 +15256,7 @@ function tmBuildRooms() { const out = {};
       const en = back ? tmStandFor(RB, back[1]) : [RB.start.x, RB.start.y], k = 150 / Math.max(1, Math.hypot(RB.start.x - en[0], RB.start.y - en[1])), wi = [Math.round(en[0] + (RB.start.x - en[0]) * Math.min(1, k)), Math.round(en[1] + (RB.start.y - en[1]) * Math.min(1, k))];
       R.spots.push({ id: w[0], box: w[1], stand: st, face: w[2] === 'left' ? 'left' : w[2] === 'right' ? 'right' : w[2] === 'bottom' ? 'front' : 'back', exit: { to: w[3], dx: d[0], dy: d[1], enter: en, walkIn: tmWalkable(RB, wi[0], wi[1]) ? wi : en } }); });
     Object.keys(T.things).forEach(k => { const b = T.things[k].slice(0, 4), st = T.things[k].length >= 6 ? T.things[k].slice(4, 6) : tmStandFor(R, b);      /* [135.1] a stand of its own when the picture needs it */ R.spots.push({ id: k, box: b, stand: st, face: Math.abs(st[0] - (b[0] + b[2]) / 2) < 200 ? 'back' : st[0] < (b[0] + b[2]) / 2 ? 'right' : 'left' }); });
+    Object.keys(TMITEM).forEach(k => { const st = [R.start.x, R.start.y]; R.spots.push({ id: 'left_' + k, box: [st[0] + 60, st[1] - 70, st[0] + 160, st[1] + 10], stand: [st[0], st[1]], face: 'right', when: p => !!(p.left && p.left[k] === id) }); });      /* [142.4] a thing put down lies here; tap it to take it again */
     /* ways first would hide the things drawn inside them (the far ledge seen through an arch): things that sit inside a way's box go first */
     R.spots.sort((a, b) => { const inA = !a.exit && R.spots.some(s => s.exit && a.box[0] >= s.box[0] && a.box[2] <= s.box[2] && a.box[1] >= s.box[1] && a.box[3] <= s.box[3]), inB = !b.exit && R.spots.some(s => s.exit && b.box[0] >= s.box[0] && b.box[2] <= s.box[2] && b.box[1] >= s.box[1] && b.box[3] <= s.box[3]); return (inB ? 1 : 0) - (inA ? 1 : 0) || (a.exit ? 0 : 1) - (b.exit ? 0 : 1); });
   });
@@ -15175,7 +15291,8 @@ function tmDrop(k) { const p = TM(); p.bag = p.bag.filter(q => q !== k); save();
 function tmRefresh() { if (TAM.api) { TM(); TAM.sig = ''; TAM.api.refresh(); } }
 
 /* the desk: words, and the buttons of the thing the child tapped (Marc, 8 December: a tap looks; at most two buttons, in the thing's own verb) */
-function tmSay(text, btns) { if (!tmOn()) return; if (widget && widget.kind === 'tamber') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = TAM.said = TAM.said + 1;
+function tmSay(text, btns) { if (TAM.cap) { TAM.cap.push([text, (btns || []).filter(Boolean)]); return; }      /* [142.4] a typed doing word runs a thing's handler quietly, and presses its button */
+  if (!tmOn()) return; if (widget && widget.kind === 'tamber') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = TAM.said = TAM.said + 1;
   const show = () => { widget = { kind: 'tamber', btns }; toy(`<p class="story tmjsay">${tEsc(String(text || (lines.slice(-1)[0] || {}).text || ''))}</p><div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tmb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
     $('toy').querySelectorAll('[data-tmb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = widget && widget.btns && widget.btns[+b.dataset.tmb]; if (f) { closeToy(); f[1](); } }); };
   if (READ.open) { widget = { kind: 'tamber', btns: [] }; const tm = setInterval(() => { if (TAM.said !== my || !tmOn()) return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'tamber') show(); } }, 250); return; }
@@ -15274,7 +15391,7 @@ const TMMARKS = {
   tc04: () => TM().f.sledgeLooked && !tmHas('runner_tag') ? tmSign('ladder', 580, 976, 8) : '',      /* the runner tag's sign */
   tc05: () => TM().f.benchLooked && !tmHas('practice_tile') ? tmHand(440, 816, 6, 3, '#3a2616') : '' };      /* the practice tile: a small hand */
 function tmWaterTC03() { return `<path d="M1566 726 L1640 714 L1640 750 L1566 762 Z" fill="#9a9086" stroke="#2b241e" stroke-width="4"/><path d="M1432 746 L1567 737 L1636 727 L1816 705" stroke="#5fb6e8" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>`; }
-function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.roomEls; Object.keys(els).forEach(id => { const f = TMMARKS[id]; if (!f) return; const el = els[id]; let sv = el.querySelector('svg.tmmarks');
+function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.roomEls; Object.keys(els).forEach(id => { const f0 = TMMARKS[id], left = tmLeftMarks(id), f = () => (f0 ? f0() : '') + left; if (!f0 && !left && !els[id].querySelector('svg.tmmarks')) return; const el = els[id]; let sv = el.querySelector('svg.tmmarks');
     if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'tmmarks'); sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:3'; el.appendChild(sv); }
     const html = f(); if (sv._h !== html) { sv.innerHTML = html; sv._h = html; } }); }
 function tmView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'tamber'; v.hidden = false; return v; }
@@ -15296,7 +15413,8 @@ function goTamber() { flyStop(); S.ended = true; S.beat = 0; tidy(); landTamber(
 const tmBase = id => id.replace(/\$\d+$/, '');
 function tmLook(id) { const t = tmVis(tmBase(id)); return t ? t[2] : ''; }
 function tmSpot(id) { if ((NET && NET.moved) || TAM.job || (widget && widget.kind !== 'tamber')) return true;      /* nothing answers under the box "Your game is open on another iPad", or while a puzzle is open */
-  const p = TM(), k = tmBase(id), f = TMT[p.room + '.' + k] || TMT[k]; if (f) { f(); return true; }
+  const p = TM(), k = tmBase(id), lm = /^left_(.+)$/.exec(k); if (lm) { tmSay(`${tmItemName(lm[1]).replace(/^./, c => c.toUpperCase())}, where you put it down.`, [['Take it', () => tmTakeLeft(lm[1]), 1]]); return true; }      /* [142.4] DRAFT */
+  const f = TMT[p.room + '.' + k] || TMT[k]; if (f) { f(); return true; }
   const t = tmVis(k); if (t) { tmSay(t[2]); return true; } return false; }
 const tmInv = (k, find, then) => { const t = tmVis(k); return [t && t[6] ? t[6] : 'Look closer', () => { if (then) then(); tmSay(find); }, 1]; };
 const TMT = {
@@ -15686,6 +15804,39 @@ function tmLiftHelp() { tmRec('lift', 'help'); const p = TM(), L = p.l; let righ
   tmJobShow('tu4', svg()); say((L.at === 'bottom' ? 'Think back to the share balance in the Cold Store. ' : '') + 'The share balance. A jar of nuts sits in one pan. Watch: the first stone, the 4, goes into the other pan.'); right = [3]; setTimeout(() => { tmJobSvg(svg()); step = 1; say('The jar is still heavier. Together, we add the next one: tap the 2.'); }, 900); tmJobDesk([]); }      /* DRAFT */
 
 /* ---------- typed words on Tamber ---------- */
+/* [142.4] EVERY DOING WORD ON EVERY THING (the every-thing-every-verb review, Tamber: Tm1, Tm2, Tm4). A typed doing word finds the thing,
+   runs its own handler quietly, and presses the button that matches the word ("take lantern" takes it; "push hatch" pushes it); a thing with no
+   such button says why it stays as it is. "drop" puts a carried thing down where you stand; it can be taken again. Tamber's own code only. */
+const TMVERB = { take: /^(Take|Pick up|Lift out|Hold out your hand|Break off)/i, open: /^(Open|Lift|Push|Pull|Swing|Climb)/i, push: /^(Push|Press|Lift|Heave)/i, pull: /^(Pull|Lift|Heave)/i, talk: /^(Talk|Ask|Hold out)/i, turn: /^Turn/i, hum: /^Hum/i, use: /./ };
+const TMLIVING = { ilvo: 1, fessk: 1 };
+function tmPresent(id) { const p = TM(), T = TMR[p.room], pr = T && (T.props || []).find(q => q.id === id); return !(pr && pr.when && !pr.when(p)); }
+function tmLeftHere() { const p = TM(); return Object.keys(p.left || {}).filter(k => p.left[k] === p.room); }
+function tmLeftMarks(id) { const p = S && S.tam; if (!p || !p.left) return ''; const R = TAM.api && TAM.api.ROOMS[id]; if (!R) return ''; return Object.keys(p.left).filter(k => p.left[k] === id).map((k, i) => { const x = R.start.x + 110 + i * 26, y = R.start.y - 20; return `<g><ellipse cx="${x}" cy="${y + 24}" rx="58" ry="14" fill="#000" opacity=".4"/><path d="M${x - 48} ${y + 20} q48 -78 96 0 Z" fill="#e8d6a8" stroke="#4a3c26" stroke-width="6"/><path d="M${x - 10} ${y - 36} l10 -14 l10 14" fill="none" stroke="#4a3c26" stroke-width="6"/></g>`;      /* a reed-cloth bundle, knotted at the top */ }).join(''); }
+function tmLeave(k) { const p = TM(); if (k === 'grains') return tmGrainsHere();      /* setting Fessk's grains down is the quest itself */
+  if (k === 'stones') return tmSay('The weight stones belong to the lift. You keep them for the lift.');      /* DRAFT */
+  if (!p.left) p.left = {}; tmDrop(k); p.left[k] = p.room; save(); TAM.sig = ''; tmRefresh(); tmSay(`You put down ${tmItemName(k)}.`); }      /* DRAFT */
+function tmTakeLeft(k) { const p = TM(); delete p.left[k]; tmTake(k, `You pick up ${tmItemName(k)}.`); }      /* DRAFT */
+const tmBagByWords = words => { const w = words.filter(x => ['the', 'a', 'an', 'up', 'down', 'my'].indexOf(x) < 0); return Object.keys(TMITEM).find(k => w.length && w.every(x => tmItemName(k).toLowerCase().indexOf(x) >= 0 || k.indexOf(x) >= 0)); };
+function tmDo(verb, rest, out) { const p = TM(), words = rest.filter(x => ['the', 'a', 'an', 'up', 'down', 'to', 'with', 'at', 'on'].indexOf(x) < 0);
+  const V = { get: 'take', grab: 'take', pick: 'take', carry: 'take', speak: 'talk', ask: 'talk', press: 'push', lift: 'pull', drink: 'use', eat: 'eat', put: 'drop', leave: 'drop', set: 'drop' }[verb] || verb;
+  if (V === 'drop') { const k = tmBagByWords(words); if (k && tmHas(k)) { out(null); return tmLeave(k); } return out(k ? 'You are not carrying that.' : 'You are not carrying that.'); }      /* DRAFT */
+  if (V === 'take') { const k = tmBagByWords(words); if (k && tmLeftHere().indexOf(k) >= 0) { out(null); return tmTakeLeft(k); } if (k && tmHas(k)) return out(`You are already carrying ${tmItemName(k)}.`); }
+  if (V === 'use') { const k = tmBagByWords(words); if (k && tmHas(k) && !(words.length > 1 && tmVisThing(words))) { out(null); return tmBagItem(k); } }
+  const t = words.length ? tmVisThing(words) : null; if (!t || !tmPresent(t[0])) return out(words.length ? 'You do not see that here.' : 'What do you want to ' + verb + '? Type a thing you see.');      /* DRAFT */
+  const nm = t[1].split('|')[0], f = TMT[p.room + '.' + t[0]] || TMT[t[0]];
+  if (f) { const job0 = TAM.job; TAM.cap = []; try { f(); } catch (e) {} const got = TAM.cap; TAM.cap = null; const opened = TAM.job && TAM.job !== job0;
+    if (opened) { if (V === 'use' || V === 'open' || V === 'push' || V === 'pull' || V === 'turn') return out(null); tmJobClose(); closeToy(); }
+    const btns = [].concat(...got.map(g => g[1])), rx = TMVERB[V], b = rx && btns.find(x => rx.test(x[0]) && (V !== 'use' || x[2]));
+    if (b) { out(null); return b[1](); }
+    if (V === 'talk' && TMLIVING[t[0]]) { out(null); return f(); } }
+  if (V === 'take') return out(TMLIVING[t[0]] ? `You cannot carry ${nm.replace(/^./, c => c.toUpperCase())}. It is not a thing; it is someone.` : `You cannot carry the ${nm}. It stays where it is.`);      /* DRAFT */
+  if (V === 'talk') return out(TMLIVING[t[0]] ? 'It is listening.' : `The ${nm} does not answer.`);
+  if (V === 'open') return out(`The ${nm} does not open.`);
+  if (V === 'push' || V === 'pull') return out(`You ${V} the ${nm}. It does not move.`);
+  if (V === 'eat') return out(`You cannot eat the ${nm}.`);
+  if (V === 'hum') return out('You hum, low and steady. Nothing here answers.');
+  if (V === 'turn') return out(`The ${nm} does not turn.`);
+  return out(`You cannot use the ${nm} on its own. Look at it closely, or try something from your Bag on it.`); }      /* DRAFT */
 /* [142.3] Hint, from the story (the play-as-a-child review, finding 13: Hint said the same line at every tap). The next step by where the child is
    in Tamber's story: where to go, and what is there. Never the answer: no number, no way, no place for Fessk. Every line DRAFT. [Proposal: the builder] */
 function tmHint() { const p = TM(), f = p.f, pn = p.pn || {};
@@ -15719,10 +15870,11 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
     if (prep === 'at' && words.some(w => /^(sign|signs)$/.test(w))) { const sg = { tc02: 'plaques2', tc03: 'plaques3', tc09: 'plaques9', ts03: 'plaque', ts04: 'plaque4', ts05: 'tags', tc07: 'tile_row' }[p.room]; if (sg) return out(tmLook(sg)); }
     const t0 = tmVisThing(words); if (!t0) return out('You do not see that here.'); const t = tmVisFix(t0);
     if (prep === 'at') { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } }
+    { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { const job0 = TAM.job; TAM.cap = []; try { f(); } catch (e) {} const got = TAM.cap; TAM.cap = null; if (TAM.job && TAM.job !== job0) { tmJobClose(); closeToy(); }
+        const rx = { under: /^Look under|^Lift/i, behind: /^Look behind/i, in: /^Look in/i }[prep], b = rx && [].concat(...got.map(g => g[1])).find(x => rx.test(x[0])); if (b) { out(null); return b[1](); } } }      /* [142.4] a typed look does what the thing's own look button does (it may find something) */
     return out(t[TMPREP[prep]]); }
-  if (/^(take|get|grab|pick)$/.test(verb)) { const t = tmVisThing(rest.filter(r => r !== 'up')); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } return out('You cannot take that.'); }
-  if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07') return (out(null), TMT.ilvo()); if (p.room === 'ts05') return (out(null), TMT.fessk()); return out('Nobody here answers.'); }
-  if (verb === 'use' || verb === 'push' || verb === 'pull' || verb === 'open') { const t = tmVisThing(rest); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } }
+  if (/^(take|get|grab|pick|carry|drop|put|leave|set|open|push|press|pull|lift|use|eat|drink|turn)$/.test(verb)) return tmDo(verb, rest, out);      /* [142.4] */
+  if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07' && (!rest.length || /ilvo/.test(rest.join(' ')))) return (out(null), TMT.ilvo()); if (p.room === 'ts05' && (!rest.length || /fessk|grain/.test(rest.join(' ')))) return (out(null), TMT.fessk()); if (rest.length) return tmDo('talk', rest, out); return out('Nobody here answers.'); }
   return out(`Tamber does not know the word "${tEsc(verb)}". Tap the picture to walk and to look, or type look and a thing you see. Stuck? Tap Hint.`); }      /* [142.3] DRAFT: says what happened, and where help is */
 function tmHere() { const p = TM(); return tmVisRoom(p.room).filter(t => TMR[p.room] && (TMR[p.room].things[t[0]] || TMT[p.room + '.' + t[0]])).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
 function tmBagItem(k) { if (k === 'grains') return tmSay(TMW.fesskHolding, [['Set the grains down here', () => tmGrainsHere(), 1]]);      /* [135] */
@@ -17658,7 +17810,7 @@ if (S.mode === 'tamber') setTimeout(() => { if (S.mode === 'tamber') tmView(); }
 if (S.mode === 'orrindell') setTimeout(() => { if (S.mode === 'orrindell') orView(); }, 0);      /* [136] */      /* [127] */
 if (S.mode === 'ossaline') setTimeout(() => { if (S.mode === 'ossaline') osView(); }, 0);      /* [140] */
 if (!S.cadet && !S.cadetAsked && S.mode !== 'intro' && S.mode !== 'arrive') { let n = 0; const tm = setInterval(() => { if (++n > 300 || S.cadet || S.cadetAsked) return clearInterval(tm); if (!READ.open && !widget && !(NET && NET.moved)) { clearInterval(tm); S.cadetAsked = true; save(); tPick(true); } }, 400); }      /* [v114] a saved game with no cadet sees the picker once, when nothing else is open */
-try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}      /* [v109; the server thread, 29 November] a game the Commander changed says so first, before Mission Control and the room's own lines */
+try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); READNOKEEP = true; try { say(note); } finally { READNOKEEP = false; } } } catch (e) {}      /* [v109; the server thread, 29 November] a game the Commander changed says so first, before Mission Control and the room's own lines */
 say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You are on ${wKit(WORLD().at).name}.` : S.mode === 'chrono' ? 'You are on Planet Chronosia.' : S.mode === 'xylo' ? 'You are on Planet Xylophora.' : S.mode === 'len' ? 'You are on Planet Brindaro.' : S.mode === 'star' ? 'You are on the mission ship.' : S.mode === 'tally' ? 'You are on Tally Station.' : S.mode === 'tamber' ? 'You are on Tamber. ' + (TMW.arrive[TM().room] || '') : S.mode === 'ossaline' ? 'You are on Planet Ossaline. ' + (OSW.arrive[OSP().room] || '') : S.mode === 'orrindell' ? 'You are on Orrindell. ' + (ORW.arrive[OR().room] || '') : S.mode === 'planet' ? 'You are on Planet Voltara.' : S.ended ? 'You are in space. Tap a galaxy to fly there.' : S.launched ? `You are on the KIS Station, in the ${ROOMS[S.room].name}. To fly again, launch from the Launch Bay.` : 'Your ship limps into the dock. The station is a mess. Look around.');
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
 else if (S.mode === 'station' && !S.ended && !S.storyTold && !S.launched) { S.storyTold = true; save(); say('Mission Control: "A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up. Yours is the only ship that can be fixed. Fit its parts, and you will hear more of the message."'); }
