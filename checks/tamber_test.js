@@ -170,7 +170,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.spot('toTC12'); await t.idle(); want('H and back', (await t.st()).room === 'tc12');
   await t.spot('locker'); await t.idle(); want('H [135.3] before the hatch, the locker stays frosted shut', /frosted shut/.test(await t.last()) && !(await t.btns()).length);
   await t.spot('hatch_opening'); await t.idle(); await t.press('Push the hatch'); await sleep(300);
-  want('H [135.3] the hatch opens; the light makes the locker\'s frost drip; Climb out offered', /frost on the narrow locker begins to drip/.test(await t.last()) && (await t.btns()).indexOf('Climb out') >= 0, await t.last());
+  want('H [135.3, 135.7] the hatch opens; its light falls on the locker, its frost runs; Look at the locker and Climb out offered', /falls across the narrow stone locker/.test(await t.last()) && /frost runs/.test(await t.last()) && (await t.btns()).join() === 'Look at the locker,Climb out', [await t.last(), await t.btns()]);
+  want('H [135.7] the picture shows the light on the locker, and its frost running', await p.evaluate(() => { const m = TAM.api.roomEls.tc12.querySelector('svg.tmmarks'); return !!m && /ffd27a/.test(m.innerHTML) && /bfe6ff/.test(m.innerHTML); }));
   await p.evaluate(() => closeToy()); await t.spot('locker'); await t.idle(); await t.press('Open the locker'); await sleep(300);
   want('H [135.3] the locker opens: a Tamber keepsake card, no battle numbers, given once', await p.evaluate(() => { const c = S.cards.filter(x => x && x.id === 'TM-KEEPERS'); return c.length === 1 && c[0].keep === 1 && /Long Night/.test(c[0].tx); }) && /You keep it/.test(await t.last()), await t.last());
   { await p.evaluate(() => { const c = S.cards.find(x => x.id === 'TM-KEEPERS'); GMQCards.show(CARDS_HOST, c, c.why, () => {}); }); await sleep(900);
@@ -350,10 +351,53 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('V a thing that is not there: "You do not see that here."', /You do not see that here/.test(V.cat), V.cat);
     await q.evaluate(() => { tmJobClose(); closeToy(); const r = 'ts03', R = TAM.api.ROOMS[r]; TAM.api.place(r, R.start.x, R.start.y); act('look behind stone'); act('take lantern'); });
     const L1 = await q.evaluate(() => tmHas('spare_lantern')); await q.evaluate(() => act('drop lantern'));
-    const L2 = await q.evaluate(() => !tmHas('spare_lantern') && TM().left.spare_lantern === 'ts03' && TAM.api.ROOMS.ts03.spots.some(s => s.id === 'left_spare_lantern' && s.when(TM())));
+    const L2 = await q.evaluate(() => !tmHas('spare_lantern') && TM().left.spare_lantern === 'ts03' && TAM.api.ROOMS.ts03.spots.some(s => s.id === 'putdown_spare_lantern' && s.when(TM())));
     await q.evaluate(() => act('take lantern')); const L3 = await q.evaluate(() => tmHas('spare_lantern') && !TM().left.spare_lantern);
     want('V typed "look behind stone" finds the lantern; "take lantern" takes it; "drop lantern" leaves it here, to tap; "take lantern" again', L1 && L2 && L3, [L1, L2, L3]);
     want('V no page errors', !errsV.length, errsV); await c.close(); }
+  // ---------------- W [135.7]: the story reviewer's faults (proposals/GMQ_Review_Story_Sense_2026-12-11.md, 1.6 and 1.9)
+  { const c = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true }), q = await c.newPage(), errsW = []; q.on('pageerror', e => errsW.push(e.message));
+    await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await q.goto(FILE); await sleep(700); await q.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); }); await sleep(1500); const u = T(q); await u.read();
+    const ten = ['chip', 'spare_lantern', 'scrubbing_stone', 'basket', 'humming_top', 'runner_tag', 'face_down_tile', 'pieces', 'practice_tile', 'insert'];
+    await q.evaluate(ten => { const t = TM(); t.f.inCave = true; t.bag = ten.slice(); save(); drawBag(); }, ten); await u.place('tc09'); await q.evaluate(() => TMT['tc09.socket']()); await u.read(); await u.press('Try something from your Bag'); await sleep(200); await u.read();
+    const p1 = await u.btns(); await u.press('More from your Bag'); await sleep(200); const p2 = await u.btns();
+    want('W1 [135.7] the Bag list offers every carried thing (10), six at a time, the warm plug on the second part', p1.length === 8 && p1.indexOf('More from your Bag') >= 0 && p2.indexOf('Warm plug') >= 0 && p2.indexOf('Back to the first things') >= 0 && p1.concat(p2).filter(x => !/More from|Back to the first|Never mind/.test(x)).length === 10, [p1, p2]);
+    await u.press('Warm plug'); await sleep(300); await u.read(); want('W1 the plug, chosen from the second part, thaws the door', await q.evaluate(() => TM().f.insertIn), await u.last());
+    await q.evaluate(() => { const t = TM(); t.f.insertIn = false; t.bag = ['insert', 'chip']; save(); closeToy(); act('put plug in socket'); }); await sleep(300); await u.read();
+    want('W1 typed "put plug in socket" works', await q.evaluate(() => TM().f.insertIn), await u.last());
+    await q.evaluate(() => { const t = TM(); t.f.insertIn = false; t.bag = ['chip']; save(); closeToy(); act('put plug in socket'); }); want('W1 typed with the plug not carried: "You are not carrying that."', /not carrying that/.test(await u.last()), await u.last());
+    await q.evaluate(() => { const t = TM(); t.f.insertIn = false; t.bag = ['insert', 'chip']; save(); closeToy(); act('use chip on socket'); }); await sleep(200); await u.read(); want('W1 typed with the wrong thing: the socket\'s own answer, the door stays frozen', !(await q.evaluate(() => TM().f.insertIn)), await u.last());
+    await u.place('ts07'); await q.evaluate(() => { const t = TM(); t.f.ilvoMet = true; t.f.ilvoGift = false; t.bag = ['lantern_full', 'chip', 'basket', 'humming_top', 'runner_tag', 'pieces', 'practice_tile', 'scrubbing_stone']; save(); closeToy(); act('give lantern to ilvo'); }); await sleep(500); await u.read();
+    want('W1 typed "give lantern to ilvo" (the 1st of 8 things): Ilvo takes it', await q.evaluate(() => TM().f.ilvoGift), await u.last());
+    await q.evaluate(() => { closeToy(); act('bag'); }); want('W [1.6.10] "bag" lists what you carry', /^In your Bag: /.test(await u.last()), await u.last());
+    await q.evaluate(() => { closeToy(); act('look bag'); }); want('W "look bag" lists it too', /^In your Bag: /.test(await u.last()), await u.last());
+    await q.evaluate(() => { closeToy(); act('touch ilvo'); }); want('W "touch" answers', !/does not know the word/.test(await u.last()), await u.last());
+    await q.evaluate(() => { const t = TM(); t.l.bag = []; if (t.bag.indexOf('stones') < 0) t.bag.push('stones'); save(); closeToy(); act('look ilvo'); }); want('W [1.6.9] never "weight stones (0)" in the Bag', await q.evaluate(() => TM().bag.indexOf('stones') < 0));
+    await u.place('ts02'); await q.evaluate(() => { closeToy(); tmSpot('left_path'); }); await sleep(300); await u.read();
+    want('W [1.6.1] the Sunpine fork\'s left path is a path, not a thing you put down', !/where you put it down/.test(await q.evaluate(() => lines.slice(-2).map(l => l.text).join(' '))) && (await u.btns()).indexOf('Take it') < 0, [await u.last(), await u.btns()]);
+    // the lift: the rule in the desk; the stones line; the example for the ride missed
+    await q.evaluate(() => { const t = TM(); t.f.insertIn = false; t.bag = t.bag.filter(k => k !== 'insert'); t.l.at = 'top'; t.l.up = false; t.l.miss = 0; t.l.help = 0; t.l.bin = []; t.l.bag = []; save(); }); await u.place('tc10'); await q.evaluate(() => tmLiftOpen()); await sleep(400); await u.read();
+    want('W3 [135.7] the lift\'s rule stays in the desk, in full', await q.evaluate(() => { const n = $('toy').querySelector('.note'); return !!n && /The crank turns only when the two sides weigh exactly the same\. Tap a stone, then tap where it goes\./.test(n.textContent); }));
+    await q.evaluate(() => { const t = TM(); t.l.bin = [8]; t.l.up = true; save(); tmLiftDesk(); tmLiftRide('down'); }); await sleep(1900);
+    want('W4 [135.7] after a miss: the stones you carry count on your side', await q.evaluate(() => lines.some(l => /weight stones in your Bag ride with you, so they count on your side too/.test(l.text || ''))));
+    await q.evaluate(() => tmLiftRide('down')); await sleep(3200); await u.read(); want('W5 two misses riding down: the example comes', await q.evaluate(() => TAM.job && TAM.job.kind === 'liftHelp'));
+    await q.evaluate(() => TAM.job.tap('a5')); await sleep(200); await q.evaluate(() => TAM.job.tap('a7')); await sleep(300); await u.read();
+    want('W5 [135.7] the example for the ride down: load the bin to match (no swap step)', /load the bin until it weighs exactly as much as everything on the platform side/.test(await u.last()) && (await u.btns()).indexOf('Back to the lift') >= 0, await u.last());
+    await q.evaluate(() => { tmJobClose(); closeToy(); const t = TM(); t.l.at = 'bottom'; t.l.miss = 0; t.l.bin = []; t.l.missRide = null; save(); tmLiftOpen(); tmLiftRide('up'); }); await sleep(300); await q.evaluate(() => tmLiftRide('up')); await sleep(3200); await u.read();
+    await q.evaluate(() => TAM.job.tap('a5')); await sleep(200); await q.evaluate(() => TAM.job.tap('a7')); await sleep(300); want('W5 the example for the ride up keeps the swap step', /Your turn to swap/.test(await u.last()), await u.last());
+    // reopening: the same puzzle, and the next "Go on" part
+    await q.evaluate(() => { tmJobClose(); closeToy(); const t = TM(); t.w = t.w || {}; t.w.done = false; save(); }); await u.place('tc03'); await q.evaluate(() => { tmWaterOpen(); }); await sleep(300); await u.read();
+    const wk = await q.evaluate(() => [TAM.job && TAM.job.kind, TM().openJob]); await q.reload(); await sleep(2200); await u.read();
+    want('W6 [135.7] closed with the water channel open: it opens again after a reopen', wk[1] === 'water' && await q.evaluate(() => TAM.job && TAM.job.kind === 'water'), [wk, await q.evaluate(() => TAM.job && TAM.job.kind)]);
+    await q.evaluate(() => { tmJobClose(); closeToy(); tmSayParts(['Part one of three.', 'Part two of three.', 'Part three of three.'], 'Go on'); }); await q.reload(); await sleep(2200); await u.read();
+    want('W6 [135.7] closed in the middle of "Go on" parts: the next part comes back', await q.evaluate(() => lines.some(l => l.text === 'Part two of three.')) && (await u.btns()).indexOf('Go on') >= 0, await q.evaluate(() => lines.map(l => l.text).slice(-3)));
+    await u.press('Go on'); await sleep(200); want('W6 then the last part', await u.last() === 'Part three of three.', await u.last());
+    await q.reload(); await sleep(2200); want('W6 nothing comes back once all the parts are read', !(await q.evaluate(() => lines.some(l => /Part (two|three) of three/.test(l.text || '')))));
+    await u.place('ts03'); await q.evaluate(() => { TM().f.cradleK = 3; TM().f.lanternHalf = false; TM().f.lanternFull = false; save(); tmCradleOpen(); }); await sleep(200);
+    const sunK = await q.evaluate(() => TMCR.sun); await q.evaluate(k => { TM().f.cradleK = (k + 1) % 12; tmCradleTurn(-1); }, sunK);
+    want('W [1.6.2] while the lantern fills, no "Leave it" (it cannot be taken out too soon)', (await u.btns()).length === 0, await u.btns()); await sleep(1700); want('W then it glows, and the buttons come back', await q.evaluate(() => TM().f.lanternHalf) && (await u.btns()).length > 0);
+    want('W no page errors', !errsW.length, errsW); await c.close(); }
   // ---------------- J: the box "Your game is open on another iPad"
 
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
