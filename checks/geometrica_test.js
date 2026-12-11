@@ -333,5 +333,5 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       want(`M ${nm}: all ${said.length} lines fit the words box`, !tall.length, tall.slice(0, 10)); await c.close(); } }
   want('H no page errors in the play-through', !errs.length, errs.join(' | '));
   await b.close();
-  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS'));
+  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exitCode = bad.length ? 1 : 0;      /* [142.3] a failed check fails the run (the Stardust builder's note) */
 })().catch(e => { console.log(e); console.log('RESULT: FAIL'); process.exit(1); });

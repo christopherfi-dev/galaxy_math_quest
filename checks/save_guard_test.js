@@ -87,5 +87,5 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     console.log('   10 a new child closed within 3 seconds; opened again: ' + JSON.stringify(back) + ' (what is lost: the skipped opening only; no work, no card, no find can be earned in 3 seconds)');
     want('10 a new child who closes within 3 seconds loses only the first seconds (the opening, again): no work, no card', back.log === 0 && back.cards === 0 && (back.mode === 'intro' || back.mode === 'station'), back); await ctx.close(); }
   await b.close();
-  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS'));
+  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exitCode = bad.length ? 1 : 0;      /* [142.3] a failed check fails the run (the Stardust builder's note) */
 })().catch(e => { console.log(e); console.log('RESULT: FAIL'); process.exit(1); });
