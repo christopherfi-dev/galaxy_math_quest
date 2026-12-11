@@ -96,6 +96,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       if (kept !== 1) lost.push(i + ': store log ' + kept); back.push(st); await ctx.close(); }
     console.log('   11 reopened modes: ' + back.join(', '));
     want('11 [144.1] under a slowed CPU, 8 reopens: the child\'s save is never written over', !lost.length, lost); }
+  // 12 [144.1] the reopened page's shared store stays empty (the browser has not been given the save), the first page still open with it:
+  //    the new page asks the open page, takes its save, and reloads into it; nothing is ever written over
+  { const ctx = await b.newContext(), A = await ctx.newPage(); await A.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await A.goto(FILE); await sleep(800);
+    await A.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); S.log.push({ what: 'Tamber: the open page', skill: 'x', result: 'done' }); save(); }); await sleep(500);
+    const B = await ctx.newPage(); await B.addInitScript(k => { window.GMQ_NO_CARDPOP = true; const g = Storage.prototype.getItem; Storage.prototype.getItem = function (key) { if (key === k && this === window.localStorage) return null; return g.call(this, key); }; }, KEY);
+    await B.goto(FILE); let back = null; for (let i = 0; i < 60; i++) { await sleep(250); back = await B.evaluate(() => ({ mode: S.mode, log: S.log.length })).catch(() => null); if (back && back.log === 1) break; }
+    want('12 [144.1] the store reads empty, another page has the save: the new page asks, takes it and reloads into it', back && back.log === 1 && back.mode === 'tamber', back);
+    want('12 ...and the first page\'s save is still the store\'s', await A.evaluate(k => JSON.parse(localStorage.getItem(k)).log.length === 1, KEY)); await ctx.close(); }
   await b.close();
   console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exitCode = bad.length ? 1 : 0;      /* [142.3] a failed check fails the run (the Stardust builder's note) */
 })().catch(e => { console.log(e); console.log('RESULT: FAIL'); process.exit(1); });
