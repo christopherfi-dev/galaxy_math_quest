@@ -19,7 +19,7 @@
 //   I. THE NEW LINES: none names the maths, says "Tap", "Your job" or "You earn a card"; none gives away the stuck room.
 // Run: node checks/story_sample_test.js [folder for pictures]
 const { chromium } = require('playwright'); const path = require('path');
-const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OLD = 'file://' + path.resolve(__dirname, '..', 'docs', 'index.html'), OUT = process.argv[2];
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OLD = (() => { const f = require('path').join(require('os').tmpdir(), 'gmq_game_124_21.html'); try { require('fs').writeFileSync(f, require('child_process').execSync('git show 966ee2c:docs/index.html', { cwd: path.resolve(__dirname, '..'), maxBuffer: 64 << 20 })); } catch (e) { console.log('NOTE: could not read game 124.21 from git (966ee2c): ' + e.message.split('\n')[0]); } return 'file://' + f; })(),      /* [134.4] the class link moved to 135 on 10 December: the old saves come from 124.21 itself, read from git */ OUT = process.argv[2];
 const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push(l + (x !== undefined ? ': ' + String(x).slice(0, 300) : '')); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(x).slice(0, 300) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const A = {
