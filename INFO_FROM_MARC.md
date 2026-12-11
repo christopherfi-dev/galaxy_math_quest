@@ -2674,3 +2674,38 @@ These are Marc's words, tidied. They are not on the form above.
   - checked by reading aloud, and against the Grade 3 reading level (520L to 820L; lower for children still learning English);
   - a speaker and their words in the same box.
 - Nothing in the game was changed.
+
+### 11 December — The Chronosia design thread (a claude.ai project thread, outside Claude Code): its handoff, and Marc's words there
+
+- **Marc:** "I'm having another thread outside of Claude code work on the world building… Feedback on this? If it works. Possibly we can automate it in the Claude code threads you conduct."
+- **Kept:**
+  - Pass 1 is in `design/chronosia/Chronosia_Design_Pass1_The_Place_2026-12-11.md`. It is final after its second pass. Ten decisions wait on Marc (its §11).
+  - GMQ World Design v0.6 and the handoff are in the private repository (`constraint-architectures` 3841651, `gmq/design_v0.6/`).
+  - The design thread's branch `claude/chronosia-world-author-2026-12-11` (1429c08: the superseded world bible, its zip, and an out-of-date notes entry) is **not merged**. It is left as a record; deleting it waits on Marc.
+- **Marc's words in the design thread** (quoted by its handoff, §4):
+  1. **The ask:** "This world needs to make sense… the story lines don't really work. Dialogue doesn't work. The math is forced. Due in several parts… we need to make sure it's cohesive and coherent by the end."
+  2. **"I agree with your picks"** for the bible's decisions 2 to 6:
+     - **2A:** the peach runner, sent by the Council, meets the cadet at landing, in place of narration;
+     - **3A:** the carved stone becomes the Keeper's tally of night trips, with no maths;
+     - **4A:** no task for the runners; the evening comes when the seventh quake is held;
+     - **5A:** the time wisps are kept as practice the cadet chooses, outside the story;
+     - **6A:** quick against slow has no number for speed.
+  3. "I was in a town with 6 of them. None of them could talk."
+  4. **Roles:** "You should not be making any changes or budging or pushing anything. The conductor thread in the Claude code is in charge of all of that."
+  5. Marc loaded GMQ World Design v0.6 there.
+  6. **The second pass:** "You run the second pass within your own constraints. It is an independent run because you are doing it with fresh eyes."
+  7. **Quick checks:** "Do we need a full review every single time? If you're only making a little surgical edits?" The rule agreed: after a full stage two fails, fixes that change no verdict, count or decision get a quick stage two, in which a fresh reviewer checks only the changed lines and what they touch. Any other fix gets a full stage two.
+  8. **Asked "Is the story cohesive and interesting and engaging?"** Answered there: cohesive in outline, not yet engaging.
+  9. **Asked "And so we find out who did it?"** Answered there: yes, through the portal case, but it is optional today. In pass 2 it runs through the whole story.
+- **Checked by the main thread:** four of the handoff's claims about the game, all right.
+  - The repository holds 142, and the class link is 135.
+  - The class link's climber gives her worked example before any try (`docs/index.html` line 8385); in 142 it is help after a miss.
+  - Three runners stand at almost the same spot (line 12497).
+  - The branch adds only three files.
+- **The main thread's feedback** (`constraint-architectures/analysis/GMQ_Conductor_Feedback_to_Chronosia_Design_2026-12-11.md`, sent to Marc):
+  - The split works.
+  - v0.6 still says "four short sentences" twice, against Marc's "shorter is not simpler"; a v0.7 line is proposed.
+  - The builders need their own short architecture.
+  - The talk fix comes in two parts: the engine now, the lines from the design thread.
+  - The class link: pick, keep 135 until the talk fix and the climber's fix go together.
+  - Automation: pick B, a Claude Code design thread started by the conductor with v0.6 as its system prompt, from pass 2.
