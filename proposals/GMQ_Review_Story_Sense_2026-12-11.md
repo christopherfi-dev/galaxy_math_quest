@@ -1088,4 +1088,4 @@ Not played: the other 12 tasks, a whole part fitted (I read the code for what is
    - A "look" typed straight after walking into the Shield Bay described the Arrival Dock.
    - "A horn sounds! Rocks drift at the station." started a battle while I was walking, although hazards were set off. This may be a harness timing issue.
 5. **Small worlds.** "You move the lamp tree."
-6. **Reopen.** About half my reopens showed "Pick your cadet" over a save; the harness restored the save. This is the known reopen fault (INFO line 2454). Puzzles and "Go on" buttons are lost on reopen, so a child who closes the iPad mid-scene loses the next line of the story. (Most likely the test set-up, not the game: see 1.9, item 3.)
+6. **Reopen.** About half my reopens showed "Pick your cadet" over a save; the harness restored the save (this part was most likely the test set-up, not the game: see 1.9, item 3). Puzzles and "Go on" buttons are lost on reopen, so a child who closes the iPad mid-scene loses the next line of the story.
