@@ -38,7 +38,7 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
     const dig = async (p, cmd, fresh) => { if (fresh) await p.evaluate(() => { goXylophora(); const c = XY(); c.finds = c.finds.filter(f => f !== 'print'); c.pst = false; S.inv = S.inv.filter(i => i !== 'sand' && i !== 'printstone'); c.x = XDIG[0]; c.y = XDIG[1]; XM.px = c.x; XM.py = c.y; XM.route = []; xSee(); save(); try { readOk(true); } catch (e) {} }); await p.waitForTimeout(300); const r = await say(p, cmd); await p.waitForTimeout(600); return [r + ' ' + await said(p), await p.evaluate(() => has('sand'))]; };
     const X = await page(); let [r, sand] = await dig(X, 'dig', true);
     ok(/You earn a card\. Under the stone, the sand is soft as flour\./.test(r) && !sand, 'the first dig: the card, then "Under the stone, the sand is soft as flour." (no sand yet)', r);
-    ok(/A flat stone with a square leaf/.test(await say(X, 'look stone')), 'the stone is a thing: look', await said(X));
+    ok(/flat stone with a square leaf/.test(await say(X, 'look stone')), 'the stone is a thing: look', await said(X));
     ok(/Under the stone, the sand is soft as flour\./.test(await say(X, 'look under stone')), 'look under the stone', await said(X));
     ok(/You take the flat stone/.test(await say(X, 'take stone')) && await X.evaluate(() => has('printstone')), 'take the stone: it goes in the Bag', await said(X));
     ok(/leaf pressed into it/.test(await say(X, 'look print')), 'the stone in the Bag answers "look print"', await said(X));

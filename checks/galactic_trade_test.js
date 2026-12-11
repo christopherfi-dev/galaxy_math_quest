@@ -72,7 +72,7 @@ const { chromium } = require('playwright'); const path = require('path');
       // the glow stone: the old word now opens the market, with Planet R's price
       await p.evaluate(() => { S.inv = S.inv.filter(i => i !== 'stone' && i !== 'lantern'); if (!S.inv.includes('blantern')) S.inv.push('blantern'); save(); });
       expect(await say('buy glow stone'), /Planet R sells glow stones, for 300 gems/, 'buy glow stone'); ok(await p.evaluate(() => widget && widget.kind === 'market'), 'and the market opens'); await click('#trleave');
-      expect(await p.evaluate(() => { LANT().glass = 1; return vGlass(); }), /Planet R.*300 gems/, 'the glassmaker names Planet R and 300 gems');
+      expect(await p.evaluate(() => { LANT().glass = 1; const r = vGlass(); if (r) return r; const at = () => (lines[lines.length - 1] || {}).text || ''; let t = at(); for (let k = 0; k < 5 && SAYQ.length; k++) { sayNextPart(); t += ' ' + at(); } return t; }), /Planet R.*300 gems/, 'the glassmaker names Planet R and 300 gems');      // [144.3] the line comes in two parts: read every part
       // a version 97 save: a season of 2,000 gems
       await p.evaluate(() => { delete S.market; S.trade = { scan: ['B', 'C'], seen: ['B'], trip: 3, gems: 2000, log: [{ trip: 1 }], season: 1, best: 2000, brief: true, demo: true }; save(); }); await p.reload(); await p.waitForTimeout(700);
       await say('trade'); for (let k = 0; k < 5 && (await M()).step !== 'plan'; k++) await click('#try'); m = await M(); ok(m.gems === 100 && m.lastSeason === 2000, `an old season: the market starts fresh (gems ${m.gems}, last season ${m.lastSeason})`);
