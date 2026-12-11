@@ -2709,3 +2709,16 @@ These are Marc's words, tidied. They are not on the form above.
   - The talk fix comes in two parts: the engine now, the lines from the design thread.
   - The class link: pick, keep 135 until the talk fix and the climber's fix go together.
   - Automation: pick B, a Claude Code design thread started by the conductor with v0.6 as its system prompt, from pass 2.
+
+### 11 December — Marc: the design thread stays outside Claude Code for now
+
+- **Marc:** "I'm happy to have that thread doing it for now so I can check with it personally until we get it locked down. Make sure that this actually works. I don't understand your first two decisions for me? What is your recommendation and why?"
+- **Decided:**
+  - The Chronosia design thread stays a claude.ai project thread, and Marc carries its files.
+  - Automation (a Claude Code design thread) waits until the process is locked down.
+- **How the main thread makes sure it works:**
+  - every handoff's claims about the game are checked in the game before anything is built from it;
+  - only final passes are built, from their "For Claude Code" part;
+  - after a build, a short build note goes back through Marc, so the design thread can read the build against its pass;
+  - every build is checked by typing every doing word at every thing on every painted screen.
+- **The two decisions, explained again in plain words:** the class link meanwhile, and the engine part of the talk fix (see the main thread's answer of 11 December).
