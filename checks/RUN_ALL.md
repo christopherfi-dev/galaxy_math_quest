@@ -670,3 +670,10 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - Part A takes pictures of the six new screens and of G2, G3 and G4 at three sizes. New part M checks that every line the play showed fits the 107 px words box at both iPad sizes.
 
 - `node checks/ossaline_pictures.js [outdir]` — [142] pictures of each Ossaline slice-2 job at 1180x745, 820x1180 and 390x844 (number pad open on the phone) into proposals/pictures_ossaline_142/. `OS_ONLY=J node checks/ossaline_test.js` runs one part of the Ossaline test (A, B, D, F, G, J, H).
+- **Version 143 (11 December, the Stardust builder): maths words after use.** New `node checks/words_after_use_test.js` (about 1 minute). It checks:
+  - only Chronosia's four "Maths word" boxes are left;
+  - every win table names a word book entry;
+  - each station, Xylophora and Brindaro win puts its word in the word book and says its line;
+  - the trainer's 17 rules at three places name no maths before the first try;
+  - the small-world locks name no maths on 2,000 seeds.
+  - Changed: `trainer_paths_test.js` (the perimeter question must not say perimeter; the word comes after the first right answer), `xylophora_test.js`, `xylophora_shapes_test.js`, `visible_data/named.py`.
