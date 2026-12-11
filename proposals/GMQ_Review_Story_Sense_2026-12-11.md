@@ -15,7 +15,7 @@ Marc asked: "How is Tamber? Is it cohesive? Does it make sense?" He also asked a
 
 ### Short answer
 
-Tamber's cave is the most cohesive story in the game. Once the door shuts behind you, every puzzle comes from one want: get out. The surface around it is beautiful but has no reason for the child to be there, and the built part ends with a plain line and nothing in the hand. One fault blocks a careful child near the end (section 1.9).
+Tamber's cave is the most cohesive story in the game. Once the door shuts behind you, every puzzle comes from one want: get out. The surface around it is beautiful and full of glimpses, but few of them point anywhere. The reward at the end (a keepsake card in the keepers' locker) is real, but nothing points the child back to it, so most children will climb out and miss it. One fault blocks a careful child near the end (section 1.9).
 
 ### 1.1 The retell
 
@@ -31,7 +31,13 @@ No. The child is never told why they came to Tamber.
 - The first puzzle (the sun cradle on the Sun Terraces) comes with no reason beyond curiosity: the cradle "is waiting for something to hold."
 - The real want starts only at the bottom of the ramp: "Behind you, a round slab as tall as a house rolls across the doorway. Thoom. The daylight is gone, and there is no handle on this side." From here on, the child knows exactly what they want.
 
-This matches the design: "The cave entrance first closes behind the student" [Source: Marc's Tamber package, `WORLD_AND_STORY.md`]. The package calls Tamber "an independently explorable destination" with no outside mission [Source]. So the missing "why" on the surface is a design choice, not a slip. It is still the weakest point for a child who arrives cold: the surface (12 screens) is a long walk with no goal.
+This matches the design: "The cave entrance first closes behind the student" [Source: Marc's Tamber package, `WORLD_AND_STORY.md`]. The package calls Tamber "an independently explorable destination" [Source].
+
+**Marc, 11 December (relayed by the main thread):** the reason to go to any world is to explore. In time each galaxy will have 5 to 10 worlds or moons; some places hold ship upgrades and very strong, very rare cards [Source]. So "nothing sends the child here" is not a fault in itself. The better question: **is there a pull, and does exploring pay off?**
+
+- **The pull is good.** From the very first screen the child sees things not yet reached: the glowing knoll with mist at its foot, the domes humming far below, the frost combs across the stream, a cold blue light in the fog ("For a moment, a cold blue light, deep inside the fog. Then it is gone."), and later a dark lantern across a chasm ("From here, you cannot reach it."). The pit says "Far down, a few lanterns glow." A child wants to go down. This is the strongest pull of any world I played.
+- **The pay-off is hidden.** The one reward for the whole visit is in the keepers' locker in the Service passage (built in version 135.3, as the main thread told me; I checked it afterwards). After the hatch is pushed, its frost melts and "Open the locker" gives a keepsake card: "Inside, on a shelf, lies a thin glazed tile wrapped in reed: a lantern, painted gold, with a curl in one corner. You keep it." But the line that tells you is easy to miss ("On the wall, the frost on the narrow locker begins to drip."), and the only button is "Climb out". I climbed out at once and missed it on my first play. Nothing outside points back to it. **That is a finding:** the reward exists, but a child is steered away from it.
+- **The surface quests pay nothing you can keep.** Ilvo and Fessk each end well in the story, but give no card.
 
 ### 1.3 What do I want, and what is in the way?
 
@@ -57,13 +63,13 @@ On the surface, there is no want. The two errands (Ilvo and Fessk) are kind and 
 | The runner tag, the humming top, the fallen tile, the clay tile under the bench | Clues to the Oshari children. Never used in part 1. |
 | The water channel, bridge, shutter, balance, lift, plug | All join. This chain is the strongest piece of story-and-maths in the game. |
 | The map frame with three glass panes (Watch steps) | Not played. It is the package's optional puzzle [Source]. |
-| The locker in the Service passage | Not built: "It does not open, not today." The package planned an optional ship upgrade here [Source: `MAP_AND_CONTENT.md`, C12]. |
+| The locker in the Service passage | Shut until the hatch is pushed ("It does not open, not today."), then it opens and gives the keepsake card "The Lantern Keepers" (version 135.3). It is the visit's reward, but it sits beside the exit and nothing points to it. The package planned a ship upgrade here [Source: `MAP_AND_CONTENT.md`, C12]; the game gives a card. |
 
 ### 1.5 How does it end?
 
 The built part ends with: "You climb out into the last light of the Long Day. Behind you, the round slab in the knoll's face has rolled aside. You are out of the Night Hall."
 
-A child would feel relief: the door shut at the start, and now you are out. But nothing is given, and nothing is said about what you did for anyone. No card, no ship part, no thanks. The locker "begins to drip" and stays shut. The design planned a reward in that locker (a ship upgrade, its details "open") [Source]. As built, the ending is an exit, not an ending.
+A child would feel relief: the door shut at the start, and now you are out. If they climb out at once, as the only button invites, they leave with nothing in the hand and no thanks. If they turn back to the dripping locker, they find the keepsake card: a gold lantern tile with the curl sign, the sign of the small one whose new lantern, bead and first-watch tile they have been finding all along. **That is a fine ending, and it ties the clues together, but it is hidden.** The design planned a ship upgrade there [Source]; the game gives a card instead.
 
 ### 1.6 What confuses?
 
@@ -95,7 +101,8 @@ Nothing gives the answer away. The pieces carry their own lengths ("¼ m", "½ m
 
 - **Same:** the 12 surface and 12 cave screens, Ilvo and Fessk as optional quests, the four cave puzzles, the mysteries left open [Source: Marc's package of 8 December].
 - **Level:** the package says Grade 4. Marc decided on 8 December that Tamber is "for the Grade 3 to 4 border and high achievers" [Source: `INFO_FROM_MARC.md`]. The lift chain (weigh yourself, then platform 12 + you 20 = a bin of 32, then leave 4 behind for the plug) felt the hardest thing in the game to me, harder than the bridge.
-- **Not built:** the optional upgrade locker; any reward for the surface quests (the package says rewards "can follow the game's existing journal and reward conventions" [Source]; none are given).
+- **Changed:** the locker gives a keepsake card, not a ship upgrade (version 135.3).
+- **Not built:** any reward for the surface quests (the package says rewards "can follow the game's existing journal and reward conventions" [Source]; none are given).
 - **Not checked:** the glowing map panes.
 
 ### 1.9 Faults found while playing (for the Tamber builder)
@@ -145,6 +152,8 @@ Yes, at first, and clearly. The landing says it: "Chronosia called for help. Six
 But the reason does not hold:
 - **The Engine Core never comes.** The last job ends: "And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card." My Bag and ship had no Engine Core. The facts page says "The Engine Core is the Council's reward" [Source; and a [Conflict] in Marc's page, which also says "an upgraded Weapons System"]. The game drops it.
 - **The note on the Council board tells a different start**: "Last night someone used the time portal, and did not sign the log. Today the crack in the sky grew again, and the quakes began." The child heard the quakes were the whole trouble. Now there is a portal, a crack and a night trip, never mentioned at landing.
+
+**The pull and the pay-off (Marc's question of 11 December).** The pull is strong at first: a striped sky, a leaf drifting up, a cracked sky on the map, a Clock Tower marked "!", a mountain that grows younger as you climb, and the promise of the Engine Core. The pay-off is a card after each job and an epic card at the end, which a child will like. But the one reward named at the start, the Engine Core for the ship, never comes, so the biggest promise is broken.
 
 ### 2.4 What do I want, and what is in the way?
 
