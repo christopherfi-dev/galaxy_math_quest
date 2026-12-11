@@ -14983,6 +14983,7 @@ function tmBuildRooms() { const out = {};
       const en = back ? tmStandFor(RB, back[1]) : [RB.start.x, RB.start.y], k = 150 / Math.max(1, Math.hypot(RB.start.x - en[0], RB.start.y - en[1])), wi = [Math.round(en[0] + (RB.start.x - en[0]) * Math.min(1, k)), Math.round(en[1] + (RB.start.y - en[1]) * Math.min(1, k))];
       R.spots.push({ id: w[0], box: w[1], stand: st, face: w[2] === 'left' ? 'left' : w[2] === 'right' ? 'right' : w[2] === 'bottom' ? 'front' : 'back', exit: { to: w[3], dx: d[0], dy: d[1], enter: en, walkIn: tmWalkable(RB, wi[0], wi[1]) ? wi : en } }); });
     Object.keys(T.things).forEach(k => { const b = T.things[k].slice(0, 4), st = T.things[k].length >= 6 ? T.things[k].slice(4, 6) : tmStandFor(R, b);      /* [135.1] a stand of its own when the picture needs it */ R.spots.push({ id: k, box: b, stand: st, face: Math.abs(st[0] - (b[0] + b[2]) / 2) < 200 ? 'back' : st[0] < (b[0] + b[2]) / 2 ? 'right' : 'left' }); });
+    Object.keys(TMITEM).forEach(k => { const st = [R.start.x, R.start.y]; R.spots.push({ id: 'left_' + k, box: [st[0] + 60, st[1] - 70, st[0] + 160, st[1] + 10], stand: [st[0], st[1]], face: 'right', when: p => !!(p.left && p.left[k] === id) }); });      /* [142.4] a thing put down lies here; tap it to take it again */
     /* ways first would hide the things drawn inside them (the far ledge seen through an arch): things that sit inside a way's box go first */
     R.spots.sort((a, b) => { const inA = !a.exit && R.spots.some(s => s.exit && a.box[0] >= s.box[0] && a.box[2] <= s.box[2] && a.box[1] >= s.box[1] && a.box[3] <= s.box[3]), inB = !b.exit && R.spots.some(s => s.exit && b.box[0] >= s.box[0] && b.box[2] <= s.box[2] && b.box[1] >= s.box[1] && b.box[3] <= s.box[3]); return (inB ? 1 : 0) - (inA ? 1 : 0) || (a.exit ? 0 : 1) - (b.exit ? 0 : 1); });
   });
@@ -15017,7 +15018,8 @@ function tmDrop(k) { const p = TM(); p.bag = p.bag.filter(q => q !== k); save();
 function tmRefresh() { if (TAM.api) { TM(); TAM.sig = ''; TAM.api.refresh(); } }
 
 /* the desk: words, and the buttons of the thing the child tapped (Marc, 8 December: a tap looks; at most two buttons, in the thing's own verb) */
-function tmSay(text, btns) { if (!tmOn()) return; if (widget && widget.kind === 'tamber') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = TAM.said = TAM.said + 1;
+function tmSay(text, btns) { if (TAM.cap) { TAM.cap.push([text, (btns || []).filter(Boolean)]); return; }      /* [142.4] a typed doing word runs a thing's handler quietly, and presses its button */
+  if (!tmOn()) return; if (widget && widget.kind === 'tamber') closeToy(); if (text) say(text); btns = (btns || []).filter(Boolean); if (!btns.length) return; const my = TAM.said = TAM.said + 1;
   const show = () => { widget = { kind: 'tamber', btns }; toy(`<p class="story tmjsay">${tEsc(String(text || (lines.slice(-1)[0] || {}).text || ''))}</p><div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tmb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
     $('toy').querySelectorAll('[data-tmb]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const f = widget && widget.btns && widget.btns[+b.dataset.tmb]; if (f) { closeToy(); f[1](); } }); };
   if (READ.open) { widget = { kind: 'tamber', btns: [] }; const tm = setInterval(() => { if (TAM.said !== my || !tmOn()) return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'tamber') show(); } }, 250); return; }
@@ -15116,7 +15118,7 @@ const TMMARKS = {
   tc04: () => TM().f.sledgeLooked && !tmHas('runner_tag') ? tmSign('ladder', 580, 976, 8) : '',      /* the runner tag's sign */
   tc05: () => TM().f.benchLooked && !tmHas('practice_tile') ? tmHand(440, 816, 6, 3, '#3a2616') : '' };      /* the practice tile: a small hand */
 function tmWaterTC03() { return `<path d="M1566 726 L1640 714 L1640 750 L1566 762 Z" fill="#9a9086" stroke="#2b241e" stroke-width="4"/><path d="M1432 746 L1567 737 L1636 727 L1816 705" stroke="#5fb6e8" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>`; }
-function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.roomEls; Object.keys(els).forEach(id => { const f = TMMARKS[id]; if (!f) return; const el = els[id]; let sv = el.querySelector('svg.tmmarks');
+function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.roomEls; Object.keys(els).forEach(id => { const f0 = TMMARKS[id], left = tmLeftMarks(id), f = () => (f0 ? f0() : '') + left; if (!f0 && !left && !els[id].querySelector('svg.tmmarks')) return; const el = els[id]; let sv = el.querySelector('svg.tmmarks');
     if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'tmmarks'); sv.setAttribute('viewBox', '0 0 2000 1125'); sv.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:3'; el.appendChild(sv); }
     const html = f(); if (sv._h !== html) { sv.innerHTML = html; sv._h = html; } }); }
 function tmView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'tamber'; v.hidden = false; return v; }
@@ -15138,7 +15140,8 @@ function goTamber() { flyStop(); S.ended = true; S.beat = 0; tidy(); landTamber(
 const tmBase = id => id.replace(/\$\d+$/, '');
 function tmLook(id) { const t = tmVis(tmBase(id)); return t ? t[2] : ''; }
 function tmSpot(id) { if ((NET && NET.moved) || TAM.job || (widget && widget.kind !== 'tamber')) return true;      /* nothing answers under the box "Your game is open on another iPad", or while a puzzle is open */
-  const p = TM(), k = tmBase(id), f = TMT[p.room + '.' + k] || TMT[k]; if (f) { f(); return true; }
+  const p = TM(), k = tmBase(id), lm = /^left_(.+)$/.exec(k); if (lm) { tmSay(`${tmItemName(lm[1]).replace(/^./, c => c.toUpperCase())}, where you put it down.`, [['Take it', () => tmTakeLeft(lm[1]), 1]]); return true; }      /* [142.4] DRAFT */
+  const f = TMT[p.room + '.' + k] || TMT[k]; if (f) { f(); return true; }
   const t = tmVis(k); if (t) { tmSay(t[2]); return true; } return false; }
 const tmInv = (k, find, then) => { const t = tmVis(k); return [t && t[6] ? t[6] : 'Look closer', () => { if (then) then(); tmSay(find); }, 1]; };
 const TMT = {
@@ -15527,6 +15530,39 @@ function tmLiftHelp() { tmRec('lift', 'help'); const p = TM(), L = p.l; let righ
   tmJobShow('tu4', svg()); say((L.at === 'bottom' ? 'Think back to the share balance in the Cold Store. ' : '') + 'The share balance. A jar of nuts sits in one pan. Watch: the first stone, the 4, goes into the other pan.'); right = [3]; setTimeout(() => { tmJobSvg(svg()); step = 1; say('The jar is still heavier. Together, we add the next one: tap the 2.'); }, 900); tmJobDesk([]); }      /* DRAFT */
 
 /* ---------- typed words on Tamber ---------- */
+/* [142.4] EVERY DOING WORD ON EVERY THING (the every-thing-every-verb review, Tamber: Tm1, Tm2, Tm4). A typed doing word finds the thing,
+   runs its own handler quietly, and presses the button that matches the word ("take lantern" takes it; "push hatch" pushes it); a thing with no
+   such button says why it stays as it is. "drop" puts a carried thing down where you stand; it can be taken again. Tamber's own code only. */
+const TMVERB = { take: /^(Take|Pick up|Lift out|Hold out your hand|Break off)/i, open: /^(Open|Lift|Push|Pull|Swing|Climb)/i, push: /^(Push|Press|Lift|Heave)/i, pull: /^(Pull|Lift|Heave)/i, talk: /^(Talk|Ask|Hold out)/i, turn: /^Turn/i, hum: /^Hum/i, use: /./ };
+const TMLIVING = { ilvo: 1, fessk: 1 };
+function tmPresent(id) { const p = TM(), T = TMR[p.room], pr = T && (T.props || []).find(q => q.id === id); return !(pr && pr.when && !pr.when(p)); }
+function tmLeftHere() { const p = TM(); return Object.keys(p.left || {}).filter(k => p.left[k] === p.room); }
+function tmLeftMarks(id) { const p = S && S.tam; if (!p || !p.left) return ''; const R = TAM.api && TAM.api.ROOMS[id]; if (!R) return ''; return Object.keys(p.left).filter(k => p.left[k] === id).map((k, i) => { const x = R.start.x + 110 + i * 26, y = R.start.y - 20; return `<g><ellipse cx="${x}" cy="${y + 22}" rx="40" ry="10" fill="#000" opacity=".35"/><path d="M${x - 30} ${y + 18} q30 -46 60 0 Z" fill="#b9a77e" stroke="#4a3c26" stroke-width="4"/></g>`; }).join(''); }
+function tmLeave(k) { const p = TM(); if (k === 'grains') return tmGrainsHere();      /* setting Fessk's grains down is the quest itself */
+  if (k === 'stones') return tmSay('The weight stones belong to the lift. You keep them for the lift.');      /* DRAFT */
+  if (!p.left) p.left = {}; tmDrop(k); p.left[k] = p.room; save(); TAM.sig = ''; tmRefresh(); tmSay(`You put down ${tmItemName(k)}.`); }      /* DRAFT */
+function tmTakeLeft(k) { const p = TM(); delete p.left[k]; tmTake(k, `You pick up ${tmItemName(k)}.`); }      /* DRAFT */
+const tmBagByWords = words => { const w = words.filter(x => ['the', 'a', 'an', 'up', 'down', 'my'].indexOf(x) < 0); return Object.keys(TMITEM).find(k => w.length && w.every(x => tmItemName(k).toLowerCase().indexOf(x) >= 0 || k.indexOf(x) >= 0)); };
+function tmDo(verb, rest, out) { const p = TM(), words = rest.filter(x => ['the', 'a', 'an', 'up', 'down', 'to', 'with', 'at', 'on'].indexOf(x) < 0);
+  const V = { get: 'take', grab: 'take', pick: 'take', carry: 'take', speak: 'talk', ask: 'talk', press: 'push', lift: 'pull', drink: 'use', eat: 'eat', put: 'drop', leave: 'drop', set: 'drop' }[verb] || verb;
+  if (V === 'drop') { const k = tmBagByWords(words); if (k && tmHas(k)) { out(null); return tmLeave(k); } return out(k ? 'You are not carrying that.' : 'You are not carrying that.'); }      /* DRAFT */
+  if (V === 'take') { const k = tmBagByWords(words); if (k && tmLeftHere().indexOf(k) >= 0) { out(null); return tmTakeLeft(k); } if (k && tmHas(k)) return out(`You are already carrying ${tmItemName(k)}.`); }
+  if (V === 'use') { const k = tmBagByWords(words); if (k && tmHas(k) && !(words.length > 1 && tmVisThing(words))) { out(null); return tmBagItem(k); } }
+  const t = words.length ? tmVisThing(words) : null; if (!t || !tmPresent(t[0])) return out(words.length ? 'You do not see that here.' : 'What do you want to ' + verb + '? Type a thing you see.');      /* DRAFT */
+  const nm = t[1].split('|')[0], f = TMT[p.room + '.' + t[0]] || TMT[t[0]];
+  if (f) { const job0 = TAM.job; TAM.cap = []; try { f(); } catch (e) {} const got = TAM.cap; TAM.cap = null; const opened = TAM.job && TAM.job !== job0;
+    if (opened) { if (V === 'use' || V === 'open' || V === 'push' || V === 'pull' || V === 'turn') return out(null); tmJobClose(); closeToy(); }
+    const btns = [].concat(...got.map(g => g[1])), rx = TMVERB[V], b = rx && btns.find(x => rx.test(x[0]) && (V !== 'use' || x[2]));
+    if (b) { out(null); return b[1](); }
+    if (V === 'talk' && TMLIVING[t[0]]) { out(null); return f(); } }
+  if (V === 'take') return out(TMLIVING[t[0]] ? `You cannot carry ${nm.replace(/^./, c => c.toUpperCase())}. It is not a thing; it is someone.` : `You cannot carry the ${nm}. It stays where it is.`);      /* DRAFT */
+  if (V === 'talk') return out(TMLIVING[t[0]] ? 'It is listening.' : `The ${nm} does not answer.`);
+  if (V === 'open') return out(`The ${nm} does not open.`);
+  if (V === 'push' || V === 'pull') return out(`You ${V} the ${nm}. It does not move.`);
+  if (V === 'eat') return out(`You do not eat the ${nm}. You may need it.`);
+  if (V === 'hum') return out('You hum, low and steady. Nothing here answers.');
+  if (V === 'turn') return out(`The ${nm} does not turn.`);
+  return out(`You cannot use the ${nm} on its own. Look at it closely, or try something from your Bag on it.`); }      /* DRAFT */
 /* [142.3] Hint, from the story (the play-as-a-child review, finding 13: Hint said the same line at every tap). The next step by where the child is
    in Tamber's story: where to go, and what is there. Never the answer: no number, no way, no place for Fessk. Every line DRAFT. [Proposal: the builder] */
 function tmHint() { const p = TM(), f = p.f, pn = p.pn || {};
@@ -15560,10 +15596,11 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
     if (prep === 'at' && words.some(w => /^(sign|signs)$/.test(w))) { const sg = { tc02: 'plaques2', tc03: 'plaques3', tc09: 'plaques9', ts03: 'plaque', ts04: 'plaque4', ts05: 'tags', tc07: 'tile_row' }[p.room]; if (sg) return out(tmLook(sg)); }
     const t0 = tmVisThing(words); if (!t0) return out('You do not see that here.'); const t = tmVisFix(t0);
     if (prep === 'at') { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } }
+    { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { const job0 = TAM.job; TAM.cap = []; try { f(); } catch (e) {} const got = TAM.cap; TAM.cap = null; if (TAM.job && TAM.job !== job0) { tmJobClose(); closeToy(); }
+        const rx = { under: /^Look under|^Lift/i, behind: /^Look behind/i, in: /^Look in/i }[prep], b = rx && [].concat(...got.map(g => g[1])).find(x => rx.test(x[0])); if (b) { out(null); return b[1](); } } }      /* [142.4] a typed look does what the thing's own look button does (it may find something) */
     return out(t[TMPREP[prep]]); }
-  if (/^(take|get|grab|pick)$/.test(verb)) { const t = tmVisThing(rest.filter(r => r !== 'up')); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } return out('You cannot take that.'); }
-  if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07') return (out(null), TMT.ilvo()); if (p.room === 'ts05') return (out(null), TMT.fessk()); return out('Nobody here answers.'); }
-  if (verb === 'use' || verb === 'push' || verb === 'pull' || verb === 'open') { const t = tmVisThing(rest); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } }
+  if (/^(take|get|grab|pick|carry|drop|put|leave|set|open|push|press|pull|lift|use|eat|drink|turn)$/.test(verb)) return tmDo(verb, rest, out);      /* [142.4] */
+  if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07' && (!rest.length || /ilvo/.test(rest.join(' ')))) return (out(null), TMT.ilvo()); if (p.room === 'ts05' && (!rest.length || /fessk|grain/.test(rest.join(' ')))) return (out(null), TMT.fessk()); if (rest.length) return tmDo('talk', rest, out); return out('Nobody here answers.'); }
   return out(`Tamber does not know the word "${tEsc(verb)}". Tap the picture to walk and to look, or type look and a thing you see. Stuck? Tap Hint.`); }      /* [142.3] DRAFT: says what happened, and where help is */
 function tmHere() { const p = TM(); return tmVisRoom(p.room).filter(t => TMR[p.room] && (TMR[p.room].things[t[0]] || TMT[p.room + '.' + t[0]])).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
 function tmBagItem(k) { if (k === 'grains') return tmSay(TMW.fesskHolding, [['Set the grains down here', () => tmGrainsHere(), 1]]);      /* [135] */
