@@ -2723,3 +2723,4 @@ These are Marc's words, tidied. They are not on the form above.
   - every build is checked by typing every doing word at every thing on every painted screen.
 - **The two decisions, explained again in plain words:** the class link meanwhile, and the engine part of the talk fix (see the main thread's answer of 11 December).
 - **Marc (11 December, later):** "The students will be in there this weekend. So no one's playing it. So there's no need to worry about what's happening right now for the students." Read as: no students play this weekend. The class link stays at 135 with no rush; it moves only when the fixes are ready and checked. Decision 1 is closed this way.
+- **Marc (11 December):** "We Should wait." The talk fix (the code half too) waits for the design thread's lines. Nothing is built for Chronosia until then.
