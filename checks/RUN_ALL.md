@@ -720,3 +720,4 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - the stone and leaves: take, look, use, bag, drop;
   - taps on the ledge and the ground;
   - three sizes.
+- **143.2.1 (11 December, the Stardust builder):** `commander_note_test.js` waits 3.3 s after opening, past the 142.1 save hold. The Commander's note is never kept as a card for after a reload.
