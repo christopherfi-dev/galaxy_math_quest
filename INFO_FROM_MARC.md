@@ -2569,3 +2569,24 @@ These are Marc's words, tidied. They are not on the form above.
   - Also to fix later: the family can be talked to; "parent" is added; the echo keeps the child's words; one description per door.
   - The wording of what the doors and the family say is Marc's to decide.
 - **The probe:** the main thread's scratchpad, `dbg/typed_probe.js`. It is not a check yet.
+
+### 11 December — Marc's GMQ World Author package (v0.3): analysed; "We do not suggest any more what it should do. We constrain them."
+
+- **Marc:** sent `GMQ_World_Author_Package_2026-12-11.zip` (v0.3 to inject; conductor instructions; v0.2 and v0.1 superseded; the two engines it cites). "Analysis of this. For the problem I said above about the seeds. And maybe these as well [the photos]. These architectures injected directly into the thread as a server command/message. We do not suggest any more what it should do. We constrain them."
+- **Decision (Marc):** threads are constrained by the architecture, not told what to do. Kept in the private repository (`constraint-architectures` 356c143, `gmq/author_package_2026-12-11/`, with the analysis in `analysis/`). Not in this public repository.
+- **Found (the main thread):**
+  - **The seeds:** v0.3 stops the burrow. It is caught five ways, two of them by code: the need record and the stock-form check.
+  - **The photos:** v0.3 misses them as written. Its P6 says "take, use and leave", but its halt and its count check only look at, under, behind and in. It never mentions talking to people. Edits are proposed for v0.4.
+  - **The cause of the photo faults is the word engine,** so the check must type every doing word in the built game.
+  - **Injection:** a message to a running thread is a note it weighs, and it can fade when the thread's memory is summarized. A new thread's system prompt constrains it for its whole life. Pick: start each author thread with the architecture as its system prompt.
+  - **"You earn a card":** removed on Voltara only. About ten such lines remain (the station, Galactic Trade, the 20 small worlds, Chronosia).
+  - **CLAUDE.md's seed check** must move into the architecture before CLAUDE.md points to it.
+- **Waiting on Marc** (picks in the analysis, section 6):
+  - the three rules marked as proposals in v0.3;
+  - the v0.4 edits;
+  - the channel;
+  - restarting the paused threads fresh;
+  - the size of stage two;
+  - the architecture above in-thread words;
+  - v0.1 as the base for the play-time voice.
+- Nothing in the game was changed.
