@@ -114,7 +114,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   /* [130] the beats first: a way, then its count, then the run */
   const beats = async n => { await p.evaluate(n => { $('tmsb').value = n; $('tmsgo').click(); }, n); await t.idle(); await sleep(200); };
   const noTotal = async () => p.evaluate(() => !/\b(6|4) beats\b/.test($('tamjob').textContent + $('toy').textContent));
-  await t.press('Go by the high treads'); await sleep(200);
+  await t.press('Go by the high steps'); await sleep(200);
   want('F130 the high treads picked: the box asks the beats; nothing runs yet', await p.evaluate(() => !!$('tmsb') && TAM.job.ask === 'high' && !TAM.job.busy) && /how many beats/.test(await t.last()), await t.last());
   want('F130 nothing on the screen adds up the beats', await noTotal()); await t.shot('F130_ask_high');
   await beats(8); want('F130 a count too big (8): past the door', /fewer beats than that/.test(await t.last()), await t.last()); await p.evaluate(() => { TM().sh.miss = 0; save(); tmShutterAsk('high'); }); await sleep(200); await beats(4); want('F130 a wrong count (4) on the high treads: no run, short of the door, never the count (a miss)', /more beats than that/.test(await t.last()) && !/\b6\b/.test(await t.last()) && await p.evaluate(() => TM().sh.miss === 1 && !TM().sh.done && TAM.job.ask === 'high'), await t.last()); await t.shot('F130_wrong');
@@ -317,6 +317,26 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('N the Mission report lists a puzzle started and not done, with its misses and help', /Tamber: the sun crad.{0,120}started, not done yet; 2 misses, help shown once/.test(R.open));
     want('N a game saved before 135.4: what is done is written once, marked', R.catchUp.length === R.n && R.catchUp.every(r => /done \(before this record began\)$/.test(r)), [R.catchUp.length, R.n, R.catchUp.map(r => r.slice(8, 30))]);
     want('N the start, misses and help are kept in S.tam.rec', R.rec.water && R.rec.water.start > 0 && R.rec.water.miss === 2 && R.rec.water.help === 1); }
+  // ---------------- R [142.2]: the reviewer's lines (kinds 1 and 7): no clipped notes, no hard words left without help
+  { const R = await p.evaluate(() => { const all = JSON.stringify(TMVIS) + JSON.stringify(TMW) + [tmShutterOpen, tmShutterCount, tmShutterHelp, tmBridgeDesk, tmBridgeEnd, tmWaterHelp, tmLiftHelp, tmBalanceOpen, tmPanesHelp].map(f => f.toString()).join(' ');
+      return ['the recess', 'A deep recess', 'rimed', 'windward', 'prise', 'treads', 'cave minute', 'Peg in minute', 'double chime of a run', 'step it out', 'beats that tell', 'I add the first', 'I lay one', 'I will time', 'with me.', 'Every watch', 'only sure water', 'Tapping cuts', 'For the frost the teeth missed', 'counterweight bin', 'on a pivot'].filter(w => all.indexOf(w) >= 0); });
+    want('R [142.2] the reviewer\'s hard words and clipped notes are gone from Tamber\'s lines', !R.length, R); }
+  // ---------------- R2 [142.3]: Hint gives the next step from the story, by where the child is; never the answer
+  { const H = await p.evaluate(() => { const keep = JSON.stringify(S.tam), out = [];
+      const stage = (fn) => { S.tam = JSON.parse(keep); const q = TM(); q.f = {}; q.w = { laid: [], miss: 0, help: 0, done: false }; q.b = { pair: 0, miss: 0, help: 0, peg: 6, locked: false, tries: [] }; q.sh = { miss: 0, help: 0, done: false }; q.l.at = 'top'; q.bag = []; q.pn = { placed: [], turn: {}, miss: 0, help: 0, lit: false }; fn(q); out.push(tmHint()); };
+      stage(q => {}); stage(q => { q.f.inCave = true; }); stage(q => { q.f.inCave = true; q.bag = ['pieces']; }); stage(q => { q.f.inCave = true; q.w.done = true; });
+      stage(q => { q.f.inCave = true; q.w.done = true; q.b.locked = true; }); stage(q => { q.f.inCave = true; q.w.done = true; q.b.locked = true; q.sh.done = true; });
+      stage(q => { q.f.inCave = true; q.w.done = q.b.locked = q.sh.done = true; q.l.at = 'bottom'; }); stage(q => { q.f.inCave = true; q.w.done = q.b.locked = q.sh.done = true; q.bag = ['insert']; });
+      stage(q => { q.f.inCave = true; q.w.done = q.b.locked = q.sh.done = true; q.f.insertIn = true; });
+      stage(q => { q.f.inCave = q.f.escaped = true; }); stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoMet = true; }); stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoMet = true; q.bag = ['spare_lantern']; });
+      stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoMet = q.f.lanternFull = true; q.bag = ['lantern_full']; }); stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoGift = true; }); stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoGift = true; q.bag = ['grains']; });
+      stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoGift = q.f.fesskMoved = true; }); stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoGift = q.f.fesskMoved = true; q.pn.lit = true; });
+      stage(q => { q.f.inCave = q.f.escaped = q.f.ilvoGift = q.f.fesskMoved = q.f.lockerOpen = true; q.pn.lit = true; });
+      S.tam = JSON.parse(keep); TM(); const typed = []; ['hint', 'help'].forEach(w => { act(w); typed.push(lines.slice(-1)[0].text); }); act('banana'); typed.push(lines.slice(-1)[0].text); return { out, typed, now: tmHint() }; });
+    want('R2 [142.3] Hint: a different next step at each of 18 points in the story', new Set(H.out).size === H.out.length, H.out);
+    want('R2 Hint never gives a number, a way, a weight or Fessk\'s place', H.out.every(x => !/\d|alcove|flat slabs|high steps/.test(x)), H.out.filter(x => /\d|alcove|flat slabs|high steps/.test(x)));
+    want('R2 typed hint and help give the story\'s next step, and an odd word says what happened', H.typed[0] === H.now && H.typed[1] === H.now && /does not know the word "banana"/.test(H.typed[2]) && /Tap Hint/.test(H.typed[2]), H.typed);
+    console.log('   R2 hints: ' + H.out.map((x, i) => (i + 1) + '. ' + x.slice(0, 60)).join(' | ')); }
   // ---------------- J: the box "Your game is open on another iPad"
 
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
