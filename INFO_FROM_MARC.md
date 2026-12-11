@@ -2820,3 +2820,13 @@ These are Marc's words, tidied. They are not on the form above.
   - **Decided [Source: Marc]:** each cadet's public record on the class board shows how many ultra cards they have. Sent to the help builder for the board draft (the count on the board; which quests in the cadet's own record).
   - **The main thread's note [Proposal]:** the ultra count ties the board to the quests, because each ultra card means a quest finished. Keep that tie. If battles become the fun part and earning them takes no maths, children may skip the quests to battle. Today practice battles are earned by finished jobs (`gmqBattleCount`), which keeps the maths in. The battle rules stay Marc's.
   - **Offered to Marc:** a read-only review of how battles feel to play (waits, clarity, what happens on screen, sound, who won), with no rule or number changed.
+
+## 11 December, night: the class board draft (the help-after-a-miss builder)
+- **Built for Marc to look at:** `docs/board/draft.html`. Not in the game. Every cadet and battle on it is made up. It has two views to choose from: A, ranked by wins; and C, in order of names, where each child sees only their own place. Note: `proposals/GMQ_Class_Board_Draft_v1_2026-12-11.md`.
+- **Open for Marc [Proposal]:**
+  - A or C. In C, should other cadets' wins and losses show? [Pick: only on the child's own row.]
+  - A whole-ship level (here, the part levels added, plus 1 for each upgrade card: 5 to 25).
+  - Whose record opens (a child: their own; the teacher: all).
+  - How ties are placed in A.
+- **[Conflict]:** "level" means two things. The four colours are levels 1 to 4, but the battle calls a part with an upgrade card "Level 2".
+
