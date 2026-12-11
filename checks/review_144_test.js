@@ -1,0 +1,25 @@
+// Version 144: lines told in parts inside a painted world's puzzle. With the words box hidden (a phone, a puzzle open), every part shows at once in the
+// puzzle's desk (no "Go on" that cannot be reached); with the box shown (both iPad sizes), "Go on" is in it. Tamber's bridge, lift and map frame.
+// Run: NODE_PATH=/opt/node-tools/node_modules node checks/review_144_test.js
+const { chromium } = require('playwright'); const path = require('path');
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), bad = []; let n = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms)), want = (l, ok, x) => { n++; if (!ok) { bad.push(l); console.log('FAIL ' + l + (x !== undefined ? ': ' + JSON.stringify(x).slice(0, 300) : '')); } };
+const END = { tmLiftOpen: 'Tap a stone, then tap where it goes.', tmPanesOpen: 'top-left corner should go.', bridge: 'and then pull the lever.' };
+(async () => { const b = await chromium.launch(), errs = [];
+  for (const [nm, W, H] of [['phone', 390, 844], ['upright', 820, 1180], ['sideways', 1180, 745]]) {
+    const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage(); p.on('pageerror', e => errs.push(nm + ': ' + e.message));
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await p.goto(FILE); await sleep(500); try { await p.click('#cadpick [data-cad="6"]', { timeout: 1200 }); } catch (e) {}
+    await p.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1600);
+    for (const f of Object.keys(END)) { await p.evaluate(f => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); try { tmJobClose(); } catch (e) {} if (f === 'bridge') { TM().w.done = true; tmBridgeOpen(); } else window[f](); }, f); await sleep(900);
+      const r = await p.evaluate(() => { const g = $('saynext'), d = document.querySelector('#toy .tmjsay'); return { goOn: !!(g && g.getClientRects().length), desk: d && d.getClientRects().length ? d.textContent : null }; });
+      if (nm === 'phone') want(`${nm} ${f}: every part in the puzzle's desk, no hidden "Go on"`, !r.goOn && !!r.desk && r.desk.endsWith(END[f]), r);
+      else { want(`${nm} ${f}: "Go on" in the words box`, r.goOn, r); await p.evaluate(() => $('saynext').click()); await sleep(200); want(`${nm} ${f}: the second part after "Go on"`, (await p.evaluate(() => (lines.slice(-1)[0] || {}).text || '')).endsWith(END[f])); } } }
+  { const p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(); p.on('pageerror', e => errs.push('shield: ' + e.message)); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await p.goto(FILE); await sleep(500);
+    let r = await p.evaluate(() => { skipIntro(); do { closeToy(); startBattle(); } while (widget.r === widget.c); const w = widget, out = {}; $('ans').value = String(w.c); $('try').click(); out.row = $('msg').textContent; $('ans').value = String(w.r); $('try').click(); out.rows = $('msg').textContent;
+      closeToy(); startGrid(); const g = widget; $('ans').value = String(g.e); $('try').click(); out.grid = $('msg').textContent; return Object.assign(out, { c: w.c, r: w.r, g: g.g }); });
+    await p.evaluate(() => { closeToy(); startBattle(); for (let k = 0; k < 2; k++) { $('ans').value = '1'; $('try').click(); } }); await sleep(300); r.offer = await p.evaluate(() => $('hxshow') && $('hxshow').textContent);
+    want('[144.1] Asteroid Field: typing one row says so', new RegExp(`^${r.c} is one row\\. There are ${r.r} rows like it\\.$`).test(r.row), r);
+    want('[144.1] Asteroid Field: typing the rows says so, and a second miss offers "Do one together"', new RegExp(`^${r.r} is how many rows there are`).test(r.rows) && r.offer === 'Do one together', r);
+    want('[144.1] Energy Grid: typing one section says so', new RegExp(`is one section\\. There are ${r.g} sections like it\\.$`).test(r.grid), r); }
+  await b.close(); want('no page errors', !errs.length, errs);
+  console.log(bad.length ? `FAILED ${bad.length} of ${n}` : `RESULT: PASS (${n} checks)`); process.exit(bad.length ? 1 : 0); })();

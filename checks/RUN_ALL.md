@@ -697,6 +697,14 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a child with progress: nothing held;
   - a new child closing within 3 s: only the opening lost.
 - **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.
+
+## Version 144, the review's rows (11 December, the help-after-a-miss builder)
+
+- `node checks/review_144_test.js` (new, about 1 minute): Tamber's bridge, lift and map frame, told in parts, at three sizes. On a phone, with a puzzle open, every part shows at once in the puzzle's desk; on both iPad sizes, "Go on" is in the words box and gives the second part. 16 checks.
+- `node checks/review_144_pictures.js [outdir]` (new): 18 changed screens at 1180x745, 820x1180 and 390x844, into `proposals/pictures_144_2026-12-11/`. It lists any screen it could not set up as MISSING, and every page error.
+- Updated for 144: `story_sample_test.js` (A5, A10, the dial's own line, the wrong way, the board's red line, the Council's goal, Lumi's help on a different number), `tally_jobs_test.js` (up and down; the thermometer after the fix), `tally_help_test.js`, `tally_wrong_test.js` (the dial turn is signed: + up, - down), `tally_guide_test.js` (no maths word box before the first try), `voltara_quest_test.js` (the Gumblefish: no finished answer; a second miss on a stone, an example on a different number), `belt_test.js` (the quick way behind "Show me a quick way"), `trade_market_test.js` (the first trip straight after the rules; Tavi's paper done together behind "Show me"), `ossaline_test.js` (fire number N), `tamber_test.js` (Ilvo's and Fessk's first words), `xylophora_test.js` (no finished wall before the try).
+- Known, not 144's: the reopen fault (135.5) fails ossaline_test G, tamber_test F130 and I, and geometrica_test C and I (the reopened page is in mode "intro"). story_sample_test's 12 "old save" checks fail the same on cbae7ae: they expect docs/index.html on 124.21, and it reads 135.
+- **144.1:** `help_after_miss_test.js` now plays 10 station jobs (the Asteroid Field and the Energy Grid added: their miss lines, "Show me", the egg tray and the baker's trays done together, and back). `review_144_test.js` also checks the two miss lines and the offer (19 checks). `trainer_paths_test.js`: no maths word box before the first try.
 - **Version 143.2 (11 December, the Stardust builder): arrivals, space and reading cards.** New `node checks/arrive_and_cards_test.js [folder]` (about 2 minutes, three sizes). It checks:
   - Xylophora's four one-card arrival parts, Hint and the Site Chief;
   - Tamber's three landing parts;

@@ -239,8 +239,8 @@ var GMQTrade = (function () {
   function rules() { W.look = 'rings';
     toy(eyebrow('how trading works') + '<h3>Fuel</h3><p class="story">Fuel costs 2 gems for each light-year. The rings on the map show the light-years.</p><p class="story">You pay for fuel to fly out. The trade beacon pulls you home for free.</p>' +
       '<p class="mw">Get some paper and a pencil. Traders write their sums down.</p>' +
-      '<div class="field"><button class="btn" type="button" id="try">Show me</button><button class="btn quiet" type="button" id="trback">Back</button></div>');
-    on('try', function () { go('demo'); }); on('trback', function () { go('list'); }); }
+      '<div class="field"><button class="btn" type="button" id="try">Choose my planets</button><button class="btn quiet" type="button" id="trback">Back</button></div>');
+    on('try', function () { go('plan'); }); on('trback', function () { go('list'); }); }      /* [144] the first trip is the child's own; Tavi's paper waits behind "Show me" on the board */
 
   /* ---------- SEE IT FIRST (his rule 3): one solved choice about something else. Coins and rent at a fruit market, not gems and fuel.
      Recomputed in checks/trade_market_check.js: every choice of one or two stalls. Red alone ends with 52; blue and yellow end with 63, the most;
@@ -256,11 +256,23 @@ var GMQTrade = (function () {
     'Yellow and green: rent 4 + 7 = 11. Too much!',
     'Red and any other: rent more than 10. Too much!',
     '63 is the most. I take blue and yellow.'] };      /* [main thread, 26 November, night] every choice on her paper (yellow alone, green alone and red with another were missing), so the example shows the whole list a trader makes */
-  function demo() { W.look = 'demo';
-    toy('<p class="eyebrow">See it first</p><h3>Tavi sells fruit</h3><p class="story">Tavi sells fruit at Voltara\'s market. Her cart holds 2 baskets. She has 10 coins to pay rent for the stalls.</p>' +
-      '<p class="story">Look at her paper. At the red stall she earns the most. But the blue and yellow stalls together leave her more.</p>' +
-      '<div class="field"><button class="btn" type="button" id="try">My turn</button><button class="btn quiet" type="button" id="trback">Back</button></div>');
-    on('try', function () { S.seenDemo = true; go('plan'); }); on('trback', function () { go('rules'); }); }
+  /* [144] Tavi's paper, done together (the review; Marc, 8 December: help after a miss, or when asked; 2 December: done together). The game does red alone;
+     the child works blue and yellow, then chooses. Her paper shows only the lines done so far; the best is marked only after the child has chosen. DRAFT lines */
+  function demo() { W.look = 'demo'; var k = W.demoK = W.demoK || 0, head = '<p class="eyebrow">Galactic Trade · an example, together</p><h3>Tavi sells fruit</h3>', back = '<button class="btn quiet" type="button" id="trback">Back to my trip</button>';
+    if (k === 0) { toy(head + '<p class="story">Tavi sells fruit at Voltara\'s market. Her cart holds 2 baskets. She has 10 coins to pay rent for the stalls. She writes every plan on her paper.</p>' +
+        '<p class="q">Red alone first: the rent is 10, so 0 coins are left. She earns 52. She ends with 52.</p><div class="field"><button class="btn" type="button" id="try">Your turn</button>' + back + '</div>');
+      on('try', function () { W.demoK = 1; demo(); }); on('trback', function () { go('plan'); }); return; }
+    if (k === 1) { toy(head + '<p class="q">Now blue and yellow together. The rent is 6 + 4 = 10, so 0 coins are left. She earns 35 and 28. How many coins does she end with?</p>' +
+        '<div class="field"><input id="trn" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="coins"><span class="note">coins</span><button class="btn" type="button" id="try">Check</button>' + back + '</div><div class="msg" id="msg" role="status"></div>');
+      var a = document.getElementById('trn'); a.oninput = function () { a.value = a.value.replace(/[^0-9]/g, ''); }; W.demoMiss = 0;
+      on('try', function () { if (a.value === '') return msg('Type a number first.'); if (+a.value === 63) { beep(880, .1); W.demoK = 2; return demo(); } W.demoMiss++; beep(140, .2, 'square');
+        msg(W.demoMiss < 2 ? (+a.value < 63 ? a.value + ' is less than 35 and 28 together.' : a.value + ' is more than 35 and 28 together.') : 'Try it this way: 35 and 20 is 55. Then 8 more.'); });
+      on('trback', function () { go('plan'); }); return; }
+    if (k === 2) { toy(head + '<p class="q">Which plan leaves Tavi more coins: red alone, or blue and yellow?</p><div class="field"><button class="btn quiet" type="button" id="trred">Red alone</button><button class="btn quiet" type="button" id="trby">Blue and yellow</button>' + back + '</div><div class="msg" id="msg" role="status"></div>');
+      on('trred', function () { beep(140, .2, 'square'); msg('Red alone ends with 52. Blue and yellow end with 63. Which is more?'); }); on('trby', function () { beep(880, .1); W.demoK = 3; demo(); }); on('trback', function () { go('plan'); }); return; }
+    toy(head + '<p class="story">63 is more than 52, so Tavi takes blue and yellow. Her paper has every plan on it, so she knows which leaves her the most.</p><p class="q">Now write your own plans on paper: the fuel for each, and the gems you would come home with.</p>' +
+      '<div class="field"><button class="btn" type="button" id="try">Back to my trip</button></div>');
+    on('try', function () { S.seenDemo = true; W.demoK = 0; go('plan'); }); }
 
   /* ---------- A TRIP: choose, buy fuel, fly, count ---------- */
   /* [pick] the ship carries up to 999 gems; with 600 or more, a good trip could bring more, so the child buys first. Every number stays within 1,000.
@@ -278,10 +290,10 @@ var GMQTrade = (function () {
       '<p class="q">You have ' + num(S.gems) + ' gems. Your ship carries up to 3 crates. Each crate goes to a different planet.</p>' +
       '<p class="note">Fuel costs 2 gems for each light-year. Tap a planet to load a crate for it. Tap it again to take the crate off.</p>' +
       '<div class="chips" role="group" aria-label="Planets on the trade board">' + chips + '</div><div class="msg" id="msg" role="status">' + (info || '') + '</div>' +
-      '<div class="field"><button class="btn" type="button" id="try">Fly</button><button class="btn quiet" type="button" id="trhint">A hint</button><button class="btn quiet" type="button" id="trbuy">To buy</button><button class="btn quiet" type="button" id="trlog">Ship\'s log</button><button class="btn quiet" type="button" id="trleave">Leave</button></div>');
+      '<div class="field"><button class="btn" type="button" id="try">Fly</button><button class="btn quiet" type="button" id="trshow">Show me</button><button class="btn quiet" type="button" id="trhint">A hint</button><button class="btn quiet" type="button" id="trbuy">To buy</button><button class="btn quiet" type="button" id="trlog">Ship\'s log</button><button class="btn quiet" type="button" id="trleave">Leave</button></div>');
     Array.prototype.forEach.call(document.querySelectorAll('#toy .chips .btn'), function (b) { b.onclick = function () { toggle(+b.dataset.i); }; });
     on('try', function () { if (!S.sel.length) { beep(140, .2, 'square'); return msg('Load a crate for one planet first.'); } go('pump'); });
-    on('trhint', function () { msg(HINTS[W.hint % HINTS.length], true); W.hint++; }); on('trbuy', buyList); on('trlog', shipLog); on('trleave', leave); }
+    on('trhint', function () { msg(HINTS[W.hint % HINTS.length], true); W.hint++; }); on('trshow', function () { W.demoK = 0; go('demo'); }); on('trbuy', buyList); on('trlog', shipLog); on('trleave', leave); }
   /* nudges only when asked, and never a number (his rule of 19 November) */
   var HINTS = ['Write each plan on your paper. Work out its fuel. Then work out the gems you would come home with.',
     'The planet that pays the most may cost the most fuel. Check it.', 'Compare the gems each plan brings home. The most is the best plan.',
@@ -545,7 +557,7 @@ var GMQTrade = (function () {
   function drawDemo(c, l, t) { var w = l.w, h = l.h, pad = l.pad, fs = Math.max(11, Math.min(20, w / 40, h / 30)), sw = Math.min((w - pad * 5) / 4, fs * 10), gap = (w - sw * 4) / 5, st = h * .035, sh = Math.min(h * .36, fs * 9.5);
     var sy = st + sh * .24, sgh = fs * 3.9, cols = ['#ff7a8a', '#6fc2ff', '#ffd25e', '#8fe0a0'];
     c.fillStyle = '#2a2140'; c.fillRect(0, st + sh, w, h); c.fillStyle = '#3a2d55'; c.fillRect(0, st + sh, w, fs * .5);
-    DEMO.stalls.forEach(function (s, i) { var X = gap + i * (sw + gap), best = s[0] === 'blue' || s[0] === 'yellow';
+    DEMO.stalls.forEach(function (s, i) { var X = gap + i * (sw + gap), best = (W.demoK || 0) >= 3 && (s[0] === 'blue' || s[0] === 'yellow');
       c.fillStyle = '#5a4630'; c.fillRect(X + sw * .06, st + sh * .2, sw * .06, sh * .8); c.fillRect(X + sw * .88, st + sh * .2, sw * .06, sh * .8);
       for (var k = 0; k < 5; k++) { c.fillStyle = k % 2 ? '#f4efe6' : cols[i]; c.beginPath(); c.moveTo(X + k * sw / 5, st); c.lineTo(X + (k + 1) * sw / 5, st); c.lineTo(X + (k + 1) * sw / 5, st + sh * .17); c.quadraticCurveTo(X + (k + .5) * sw / 5, st + sh * .24, X + k * sw / 5, st + sh * .17); c.fill(); }
       c.fillStyle = '#7a5a3a'; c.fillRect(X + sw * .03, sy + sgh + fs * .5, sw * .94, Math.max(6, sh * .08));
@@ -562,7 +574,8 @@ var GMQTrade = (function () {
     c.fillStyle = '#fbf8ef'; rr(c, px, py, pw, ph, 8); c.fill(); ol(c, 1.5);
     c.strokeStyle = 'rgba(80,130,200,.35)'; c.lineWidth = 1; for (var k = 0; k < n; k++) { c.beginPath(); c.moveTo(px + 10, py + lh * (k + 1.6) + pfs * .35); c.lineTo(px + pw - 10, py + lh * (k + 1.6) + pfs * .35); c.stroke(); }
     c.fillStyle = '#7a5a3a'; font(c, pfs * .9, true, true); c.fillText('TAVI\'S PAPER', px + pfs, py + lh * .7);
-    DEMO.lines.forEach(function (s, k) { c.fillStyle = k === n - 1 ? '#1c6a30' : /Too much/.test(s) ? '#a3261e' : '#1a2a48'; font(c, pfs, k === n - 1); c.fillText(s, px + pfs, py + lh * (k + 1.6), pw - pfs * 2); });
+    var dk = W.demoK || 0, vis = dk >= 3 ? null : dk >= 2 ? [0, 1, 5] : [0, 1];
+    DEMO.lines.forEach(function (s, k) { if (vis && vis.indexOf(k) < 0) return; var row = vis ? vis.indexOf(k) : k; c.fillStyle = k === n - 1 ? '#1c6a30' : /Too much/.test(s) ? '#a3261e' : '#1a2a48'; font(c, pfs, k === n - 1); c.fillText(s, px + pfs, py + lh * (row + 1.6), pw - pfs * 2); });
     c.textAlign = 'center'; }
   /* a tap on the picture: a planet on the board, or its card */
   function tap(x, y) { if (!OPEN || S.step !== 'plan' || !S.board) return false; var l = lay(), o = offers();
