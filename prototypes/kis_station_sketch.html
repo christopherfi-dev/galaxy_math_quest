@@ -1405,7 +1405,9 @@ function sayNextPart() { if (!SAYQ.length) return; const t = SAYQ.shift(); SAYKE
 document.addEventListener('click', e => { if (e.target && e.target.id === 'saynext') { e.stopPropagation(); beep(520, .04); sayNextPart(); } }, true);
 function logMore() { const b = $('logmore'), L = $('log'), P = L && L.parentNode; if (!b || !P) return; const nw = L.querySelector('.new');
   if (!nw || P.clientHeight < 10 || getComputedStyle(P).display === 'none') { b.hidden = true; return; }
-  const end = L.lastElementChild || nw; b.hidden = !(end.getBoundingClientRect().bottom > P.getBoundingClientRect().bottom - 8); }
+  const end = L.lastElementChild || nw, over = end.getBoundingClientRect().bottom - P.getBoundingClientRect().bottom + 8, room = nw.getBoundingClientRect().top - P.getBoundingClientRect().top;
+  if (end !== nw && over > 0 && over <= room) P.scrollTop += over;      /* [144.3] a part and its "Go on" that nearly fit: scroll just enough to show the button, keeping the line's top in view */
+  b.hidden = !(end.getBoundingClientRect().bottom > P.getBoundingClientRect().bottom - (end !== nw ? -1 : 8)); }      /* [144.3] a "Go on" button in full view needs no cue (it sat over the button) */
 (() => { const b = $('logmore'), P = b && b.parentNode; if (!b || !P) return; b.onclick = e => { e.stopPropagation(); P.scrollBy({ top: Math.max(30, P.clientHeight - 34), behavior: 'smooth' }); setTimeout(logMore, 450); };
   P.addEventListener('scroll', () => logMore(), { passive: true }); addEventListener('resize', () => setTimeout(logMore, 60)); })();
 const MENU = { open: null, seen: {} }, FIT = { ctl: 0, key: '' };

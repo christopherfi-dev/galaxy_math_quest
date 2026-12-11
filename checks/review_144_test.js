@@ -21,5 +21,9 @@ const END = { tmLiftOpen: 'Tap a stone, then tap where it goes.', tmPanesOpen: '
     want('[144.1] Asteroid Field: typing one row says so', new RegExp(`^${r.c} is one row\\. There are ${r.r} rows like it\\.$`).test(r.row), r);
     want('[144.1] Asteroid Field: typing the rows says so, and a second miss offers "Do one together"', new RegExp(`^${r.r} is how many rows there are`).test(r.rows) && r.offer === 'Do one together', r);
     want('[144.1] Energy Grid: typing one section says so', new RegExp(`is one section\\. There are ${r.g} sections like it\\.$`).test(r.grid), r); }
+  for (const [W, H] of [[1180, 745], [820, 1180]]) { const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage(); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await p.goto(FILE); await sleep(500);
+    const r = await p.evaluate(async () => { skipIntro(); try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); sayParts(['The glassmaker says: "The glass is ready. But glass gives no light. The old stone is cracked. It needs a whole glow stone. Ours are only crumbs."', 'Then: the second part.']); await new Promise(r => setTimeout(r, 400)); logMore();
+      const g = $('saynext'), P = $('log').parentNode, q = P.getBoundingClientRect(), gb = g && g.getBoundingClientRect(); return { go: !!g, inView: !!gb && gb.bottom <= q.bottom + 1 && gb.top >= q.top, cue: !$('logmore').hidden }; });
+    want(`${W}x${H} [144.3] a two-line part: its "Go on" in full view, and no "more" cue over it`, r.go && r.inView && !r.cue, r); }
   await b.close(); want('no page errors', !errs.length, errs);
   console.log(bad.length ? `FAILED ${bad.length} of ${n}` : `RESULT: PASS (${n} checks)`); process.exit(bad.length ? 1 : 0); })();
