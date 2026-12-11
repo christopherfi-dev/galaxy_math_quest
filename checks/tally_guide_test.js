@@ -160,6 +160,7 @@ const STAGES = [
     await p.evaluate(() => { tPowerBack(); startSkill('bar_multi', 'the Station Handbook', 'stardust', { noCard: true }); }); await sleep(300);
     const qb = await p.evaluate(() => { const box = $('toy').querySelector('.qbox'), mw = $('toy').querySelector('.mw'); return { box: !!box, q: box && !!box.querySelector('.q') && !!box.querySelector('input'), mwAfter: !mw || (box && (box.compareDocumentPosition(mw) & Node.DOCUMENT_POSITION_FOLLOWING)) }; });
     want(`${name}: the question in its own bright box with the answer box in it; the maths word below`, qb.box && qb.q && qb.mwAfter, JSON.stringify(qb));
+    want(`${name}: [144] no maths word box before the first try`, await p.evaluate(() => !$('toy').querySelector('.mw')));
     if (OUT) await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_qbox.png') });
     await p.evaluate(() => { try { closeToy(); } catch (e) {} });
     want(`${name}: nothing spoke unless the child tapped Read to me`, await p.evaluate(() => window.__spoke <= window.__readTaps), await p.evaluate(() => window.__spoke + '/' + window.__readTaps));

@@ -315,7 +315,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
     const desk = () => p.evaluate(() => ($('toy').innerText || '').replace(/\s+/g, ' ')), msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
     const v = await p.evaluate(() => tjNums2()), order = v.power.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     want(`${name}: no builder's note shows on screen`, !/DRAFT|\/\*/.test(await desk()), await desk());
-    want(`${name}: the board: the need, two dials, the red line, no total`, new RegExp(`The Stardust needs ${v.need} units to spare\\. Only two dials on the board still turn\\. Which two rooms can give the most\\? Keep every room above the red line, or its air stops\\.`).test(await desk()) && !/in all|total|add/i.test(await desk()), await desk());
+    want(`${name}: the board: the need, two dials, the red line, no total`, new RegExp(`The Stardust needs ${v.need} units to spare\\. Only two dials on the board still turn\\. Which two rooms can give the most\\? No room can go below the red line, or its air stops\\. A room may sit right on the line\\.`).test(await desk()) && !/in all|total|add/i.test(await desk()), await desk());
     want(`${name}: the chart's key says "the red line"`, await p.evaluate(() => /the red line: 30, the least a room can have/.test($('tjob').innerHTML)));
     if (OUT) await T.shot(`story_${name}_j5_board`);
     const setBar = (i, val) => p.evaluate(([i, val]) => { const s = TJ().j5; s.bars[i] = val; save(); tjJ5(); }, [i, val]);
