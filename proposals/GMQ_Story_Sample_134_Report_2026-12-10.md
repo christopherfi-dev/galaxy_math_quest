@@ -206,3 +206,21 @@ See the message to the main thread, and `checks/RUN_ALL.md`.
 - **Xylophora:** 8786 `xPost` area; 8813 `xBoard` perimeter; 8845 `XEX` perimeter; 8911 `xShare` equal parts; 8949 `startPaths` total; 9074 `xShBoard` quadrilateral; 9094 `xShNames` rectangle, rhombus, square.
 - **Brindaro:** 9413 `lExample` centimetre; 9431 `lRod` metre; 9481 `lPlot` line plot.
 - **The old mission ship (station online tasks):** 15585 and 15587 `sChart` bar graph; 15601 `sLocker` table; 15612 `sFuelLog` scale; 15618 `sTank` and 15620 `sGlass` fraction; 15682 `startJudge` compare; 15728 `sWater` litre.
+
+## 134.3: Voltara's later steps in Lumi's voice, and the line-check decisions (10 December, night)
+
+All new lines are DRAFT. The decisions are the main thread's, on Marc's delegation; they are recorded on `design/voltara/VOLTARA_Facts_To_Keep.md`.
+
+**Lumi's voice.** Lumi speaks for the Council in every step: the plan table, the goals, the twist ("Will you listen for a hum, at the east end of Factory Row?"), the Nomads' choice, the shine, both endings and the real-life step's end. The Council calls the child "Cadet". "Your teacher is the Commander" stays: it is Marc's own ("your Commander (your teacher)", BOSS page) [Source]. **[Conflict]** the same 2023 site also calls the children "Space Commanders" (and "Galactic Commanders" in Stardust), so Marc's own words use "Commander" both ways.
+
+**The plan table.** Lumi only asks ("Which hundred is each street closest to?", "So about how much do all three streets need?"). The table writes the sum beside its box ("800 + 900 + 600 ="). Help after a miss: the first miss says what the answer did ("700? I think it's more than that."); the second shows the step ("Let's look together. 750 is halfway...").
+
+**Lines in parts.** The morning report, the first-night twist, the shine and the elder's line come in parts (`vWin` and the morning split on a blank line), so each fits the 107 px words box. Measured: every Voltara line the tests showed fits at 1180×745 and 820×1180.
+
+**The eleven decisions, as built:** the trade supplies mend the tower and light nothing (the scene, the banner, and both pictures: the tower glows, every window stays dark); the landing line reads the far city's own words; the Hollow's tiny door no longer leads to the meadow; "So we ask you to choose, Cadet... Whatever you choose, we will live with it."; two storms (the elder: "A storm stranded us here long ago, long before this new one. Ever since, we have taken a little power, quietly."); the message ("some of our energy is going missing", "The Council will wait for you in the Council Hall."); the unused glow stone price gone; no "You earn a card" on Voltara (the EPIC pop-up shows the card and "Epic card": picture `v134_3_epic_card_*.png`).
+
+**What could prove this wrong.** The card pop-up's "Why you got it" says only "For your work." for Voltara's win cards (`vWin` gives no reason): small, not changed. The meadow's tiny door still has "tiny voices" inside: with the Hollow east of the city, the door now reads as the Nomads' long, low passage; a child may still ask how it reaches the meadow. The trade page `docs/trade/index.html` is the trade thread's: its copy of the GMQ TRADE block was changed to stay the same as the game's.
+
+**Pictures:** `pictures_story_sample_134/v134_3_plan_sum_*`, `v134_3_landing_lit_*`, `v134_3_epic_card_*` (sideways, upright, phone).
+
+**Tests:** see `checks/RUN_ALL.md`, 134.3. `station_playthrough_test.js` fails at "fuel: a wrong refuel" here and on the main thread's 26faf3e: not from this change.

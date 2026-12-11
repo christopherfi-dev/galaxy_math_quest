@@ -82,7 +82,7 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => { xOffcuts(); }); await p.waitForTimeout(200);
     ok(await p.evaluate(n => Object.keys(XSH().at).length === 10 && XSH().at[n] === 'win', wrongI), 'reloading keeps every place');
     await put(wrongI, 'both'); await p.click('#try'); await p.waitForTimeout(200);
-    expect(await toyT(), /Maths words: rectangle, rhombus, square\.[\s\S]*Every window piece is a rectangle\. Every sign piece is a rhombus\. The pieces in both rings are squares: a square is a rectangle and a rhombus too\./, 'the names at the end'); ok(await inStage(), 'the sorted board in the picture'); await shot('7_names');
+    expect(await toyT(), /Every window piece is a rectangle\. Every sign piece is a rhombus\. The pieces in both rings are squares: a square is a rectangle and a rhombus too\./, 'the names at the end'); ok(await inStage(), 'the sorted board in the picture'); await shot('7_names');
     await p.click('#go'); await p.waitForTimeout(150); expect(await toyT(), /A patch for the roof[\s\S]*not for the windows and not for the sign/, 'the patch');
     const cut = async pts => { await p.click('#again'); await p.waitForTimeout(80); for (const q of pts) { await tapSvg(`#xshd circle[r="34"][data-d="${q[0]},${q[1]}"]`); } await p.click('#try'); await p.waitForTimeout(150); };
     await cut([[1, 1], [3, 1], [3, 3], [1, 3]]); expect(await msg(), /^That is a square: all four corners are square, and all four sides are the same\./, 'a square patch is refused by name');

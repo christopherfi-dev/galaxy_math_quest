@@ -90,7 +90,7 @@ const { chromium } = require('playwright'); const path = require('path');
       await say('leave'); await shot('6_quake_first_done');
     } catch (e) { bad.push(`${name}: stopped: ${String(e.message).split('\n')[0]}`); }
     // ---- every line said passes the game's own kind-words check
-    { const rude = await p.evaluate(t => t.filter(x => rude(x)), said); if (rude.length) bad.push(name + ': unkind words: ' + rude.join(' | ')); }
+    { const rude = await p.evaluate(t => t.filter(x => rude(x.replace(/\b\d{1,2}:\d{2}\b/g, ''))), said);      /* [11 December, the main thread] clock times are left out: rude() reads "4:55" as letters (4 = a, 5 = s) */ if (rude.length) bad.push(name + ': unkind words: ' + rude.join(' | ')); }
     await ctx.close(); }
   await b.close(); if (errs.length) bad.push('script errors: ' + [...new Set(errs)].join(' | '));
   console.log(`${said.length} lines read.`); console.log(bad.length ? 'FAULTS:\n  ' + bad.join('\n  ') : 'Chronosia story, stages 1 and 2: every check passed, on three screens.'); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);

@@ -45,7 +45,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     const fill = async (vals) => { const ins = p.locator('#toy input'); for (let i = 0; i < vals.length; i++) await ins.nth(i).fill(String(vals[i])); await p.click('#try'); await p.waitForTimeout(140); };
     const walk = async (dir, n) => { for (let i = 0; i < n; i++) await say('go ' + dir); };
 
-    expect(await say('land'), /city across the river is dark/, 'landing');
+    expect(await say('land'), /far across the river\. Every window is dark/, 'landing (134.3: the far city\'s own words)');
     await shot('1_meadow');
     // ---- the meadow and the river: a hungry fish, then rounding to cross
     expect(await say('talk butterfly'), /dig by the tall tree/, 'butterfly');
@@ -78,7 +78,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     // ---- back to the hall: estimate, then the exact shortage
     await walk('west', 3); await say('enter hall'); await say('use table');
     const round100 = n => Math.floor((n + 50) / 100) * 100; let labels = await p.locator('#toy .code .note').allTextContents(); await fill(labels.map(l => round100(nums(l)[0])));
-    for (let i = 0; i < 4; i++) { const ex = (await q()).match(/([\d,]+(?: [+−] [\d,]+)+) =/)[1], parts = ex.split(' '); let v = +parts[0].replace(/,/g, ''); for (let k = 1; k < parts.length; k += 2) v += (parts[k] === '+' ? 1 : -1) * +parts[k + 1].replace(/,/g, ''); if (i === 1) await shot('8_estimate'); await fill([v]); }
+    for (let i = 0; i < 4; i++) { const ex = (await p.textContent('#toy .vsum')).match(/([\d,]+(?: [+−] [\d,]+)+) =/)[1]   /* [134.3] the table writes the sum; Lumi only asks */, parts = ex.split(' '); let v = +parts[0].replace(/,/g, ''); for (let k = 1; k < parts.length; k += 2) v += (parts[k] === '+' ? 1 : -1) * +parts[k + 1].replace(/,/g, ''); if (i === 1) await shot('8_estimate'); await fill([v]); }
     expect(await last(), /570 short/, 'the shortage'); if (totals['Home Street'] + totals['Market Street'] + totals['Factory Row'] - 1650 !== 570) bad.push(name + ': the board numbers do not make 570');
     // ---- the plan, day 1. The Council sets two goals first. Too much is refused. Unused energy is allowed: it is saved.
     expect(await say('talk council'), /600 more happy people than unhappy.*1,650 or more in the tower/, 'the Council sets the two goals before the plan'); expect(await say('use log'), /do not see/, 'the tower log is not there before a plan');
@@ -101,7 +101,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
       if (pp.happy && pp.unhappy && mood) { const t = await q(); if (!t.includes(fmt(pp.happy) + ' people were happy') || !t.includes(mood > 0 ? 'happy than unhappy' : 'unhappy than happy')) bad.push(`${name}: day ${day}: the people question is wrong: ${t}`); if (first) { await fill([Math.abs(mood) + 10]); expect(await msg(), /Not yet/, 'a wrong difference'); } await fill([Math.abs(mood)]); }
       if (first) { await fill([exp + 10]); expect(await msg(), /Not yet/, 'a wrong morning total'); } await fill([exp]);
       if (theft) { const t = await q(); if (!t.includes(fmt(exp)) || !t.includes(fmt(exp - 240))) bad.push(`${name}: day ${day}: the missing-energy question has the wrong numbers: ${t}`); await fill([240]); if (first) { expect(await q(), /8 hours/, 'the hourly question'); await fill([30]); } }
-      const okP = mood >= 600, okE = act >= 1650; record.push([okP, okE]); supply = act; smoke = pp.sm; day++; const got = await last();
+      const okP = mood >= 600, okE = act >= 1650; record.push([okP, okE]); supply = act; smoke = pp.sm; day++; const got = await p.evaluate(() => { let i = lines.length - 1; while (i > 0 && !/^Day \d/.test(lines[i].text || '')) i--; return lines.slice(i).map(x => x.text || '').join(' '); });   // [134.3] the morning comes in parts
       expect(got, new RegExp(`Day ${day}\\. The people are ${okP ? 'happy' : 'not happy'}: ${fmt(Math.abs(mood))} more ${mood >= 0 ? 'happy than unhappy' : 'unhappy than happy'}\\. The goal is 600\\..*The tower holds ${fmt(act)}${okE ? '\\.' : ', less'}`), `the morning after day ${day - 1}`);
       const st = await p.evaluate(() => ({ day: V().day, supply: V().supply, smoke: V().smoke, e: verdict(lastDay()) })); if (st.day !== day || st.supply !== supply || st.smoke !== smoke || st.e !== (okP ? 2 : 0) + (okE ? 1 : 0)) bad.push(`${name}: the world is ${JSON.stringify(st)}, expected day ${day}, tower ${supply}, smoke ${smoke}`); return got; };
     for (const s of spots) await p.click(`#toy .wire[data-p="${s.i}"]`); await p.click('#try'); expect(await msg(), /Too much/, 'a plan that uses too much'); for (const s of spots) await p.click(`#toy .wire[data-p="${s.i}"]`);
@@ -134,7 +134,7 @@ const CHOICE_CODE = 728;      // the teacher's code for the last step. It is in 
     await say('go west'); await walk('west', 5); expect(await at(), /meadow/, 'back at the meadow'); await say('look tree'); expect(await say('dig'), /glow stone/, 'dig up the glow stone'); expect(await say('push rock'), /tiny door/, 'the rock'); expect(await say('open door'), /tiny voices/, 'the tiny door'); await say('take fruit');
     await walk('east', 3); expect(await say('give fruit to zebra'), /happy dance/, 'feed the zebra'); await say('go east'); expect(await say('ride wheel'), /ride the big wheel/, 'ride the wheel, lit by the plan');
     await say('go east'); await say('open hatch'); expect(await at(), /tunnel/, 'the tunnel'); await shot('12_tunnel'); await say('go east'); expect(await at(), /hollow/, 'the hidden town'); await p.waitForTimeout(400); await shot('13_hollow');
-    await say('talk elder'); await fill([29]); expect(await msg(), /Count one row/, 'a wrong count'); await fill([5 * 6]); await fill([30 * 1]); expect(await last(), /missing energy/, 'the mystery solved');
+    await say('talk elder'); await fill([29]); expect(await msg(), /Count one row/, 'a wrong count'); await fill([5 * 6]); await fill([30 * 1]); expect(await p.evaluate(() => lines.slice(-2).map(l => l.text || '').join(' ')), /missing energy[\s\S]*long ago, long before this new one/, 'the mystery solved, and the elder\'s two storms (134.3: in two parts)');
     // DAY 2: yesterday's plan no longer fits the weaker tower. The quick fix: run the Factory. It gives power, and smoke.
     await walk('west', 5); await say('enter hall'); await say('use table'); await p.click('#try'); expect(await msg(), /Too much.*only 950/, 'yesterday\'s plan no longer fits the weaker tower');
     const quick = ['Factory', 'Round Houses', 'Stilt Houses', 'Hospital', 'Supermarket', 'Schools', 'Bus Stop', 'Recycling Plant', 'Swimming Pool'];

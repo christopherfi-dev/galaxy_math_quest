@@ -3,7 +3,7 @@
 //
 // It checks:
 //   - the three arrival screens, each with a wait before Next (iPad sideways only)
-//   - the Workshop sends you back for the finished example first; the example shows a peg from 0 to its length
+//   - the Workshop sends you back to the Measuronian first (v132: it asks for the ruler; the peg is the Long Hall's help after a miss)
 //   - the rod: a wrong tap is caught; ½, ¼, ¾, 2/4 (on ½) and 4/4 (at the end); then ¾ is longer than ¼
 //   - the Long Hall: a reading before the ruler is slid is caught; an answer half a centimetre out is caught;
 //     the ruler is slid by a real tap at the start of the thing; eight things, each picture TRUE to its length
@@ -54,8 +54,8 @@ const path = require('path');
       await p.evaluate(() => { READ.on = false; readOk(true); if (widget) closeToy(); }); await p.waitForTimeout(200); }      /* the rest is played with reading cards off, as the other play tests are */
     ok(await p.evaluate(() => S.mode === 'len' && LEN().sc === 'strip'), 'on the Landing Strip'); await shot('1_strip');
     expect(await say('hint'), /Talk to the Measuronian/, 'first hint');
-    // ---- the Workshop sends you back for the example
-    await say('go east'); expect(await say('use rod'), /shown you how we measure\? Go back west first/, 'the rod waits for the finished example');
+    // ---- the Workshop sends you back to the Measuronian
+    await say('go east'); expect(await say('use rod'), /needs a true ruler\. Talk to it first: it is west of here/, 'the rod waits for the Measuronian (v136: no talk of being shown)');
     await say('go west'); await say('talk measuronian'); ok(await p.evaluate(() => widget && widget.kind === 'lex'), 'the Measuronian asks for the ruler');      /* v132: a request, no picture of its own: the strip and the Measuronian stay in view */
     ok(!/finished example/i.test(await p.locator('#toy').innerText()), 'v132: no finished example at the strip (the peg is the Long Hall\'s help after a miss)'); await shot('2_request');
     await p.click('#next'); await p.waitForTimeout(150);

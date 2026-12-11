@@ -18,6 +18,8 @@ const CASES = [
   ['Xylophora, the paths', 'paths', 'garden', FLOORS + ` startPaths()`, `XY().pp.paved = xpCells().map(q => q.join()); save(); $('ans').value = '1'; $('try').click()`],
   ['Xylophora, the shapes', 'shapes', 'tri', `const h = XSH(); h.step = 4; h.at = {}; h.sorted = false; xShapesN(XY().seed).pieces.forEach((p, i) => { h.at[i] = xKindOf(p) === 'scrap' ? 'box' : 'scrap'; }); save(); xShBoard()`, `$('try').click()`],
   ['Brindaro, the Long Hall', 'hall', 'peg', `const c = LEN(); c.done.ex = true; delete c.done.hall; c.i = 0; lHall()`, `widget.off = 0; $('ans').value = '1'; $('try').click()`],
+  ['Chronosia, the old climber', 'climb', 'candle', `fSt('chrono').fk.mountain_told = 1; if (C().fd) delete C().fd.mountain; fSheet('chrono', FINDS.chrono.find(f => f.id === 'mountain'))`,      // [v129.4] her gran's candle and snail
+    `const m = FPROB.climb(C().seed); document.querySelector('#toy .wire[data-t="0"]').click(); $('ans').value = String(m.ans[0].min + 10); $('ans2').value = '1'; $('ans3').value = '1'; $('try').click()`],
   ['Brindaro, the rod', 'rod', 'rope', `const c = LEN(); c.done.ex = true; delete c.done.rod; c.rodAt = { step: 0, marks: [] }; lRod()`, `widget.tap = .3; $('try').click()`] ];
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(), errs = [];
@@ -81,10 +83,12 @@ const CASES = [
       const G = cCoug(i)[2], E = cCougEx(i, G); if (E[0] === G[0] || Math.floor(E[1] / 5) === Math.floor(G[1] / 5)) out.push('little clock: the cougar\'s hour or five'); }
     for (let i = 1; i <= 20000; i++) { XY().seed = i; const o = xSplitN(i), [a, x, y] = HXNUM.mat(), ans = new Set([o.P, o.a * o.b1, o.a * o.b2]); if ([a * x, a * y, a * (x + y)].some(v => ans.has(v))) out.push('mat: a square count of the skin\'s');
       if ((a === o.a && x + y === o.b) || (a === o.b && x + y === o.a)) out.push('mat: the skin\'s own rectangle'); if (a * (x + y) >= o.P) out.push('mat: not smaller'); }
+    for (let i = 1; i <= 20000; i++) { C().seed = i; const m = FPROB.climb(i), [T, b, r] = HXNUM.candle(), n = T / (b + r), mine = new Set([m.H, m.s, m.y, m.K, ...m.c]); m.ans.forEach(a => { mine.add(a.min); mine.add(a.top); mine.add(a.yrs); });      // [v129.4]
+      if ([T, b, r, n, r * n].some(v => mine.has(v))) out.push('candle: a number the child reads or answers'); if (m.ans.some(a => a.min / 10 === n)) out.push('candle: its hours are one of the child\'s step counts'); if (n !== Math.floor(n) || n < 3 || n > 12 || T > 60 || T >= m.H) out.push('candle: not a whole meeting, or not smaller'); }
     if (keep.c) S.c.seed = keep.c; if (keep.x) S.xy.seed = keep.x; const c = {}; out.forEach(x => c[x] = (c[x] || 0) + 1); return Object.entries(c).map(([k, v]) => k + ' ×' + v); });
-  want('the examples\' numbers are never the child\'s own (jar, toy wheel, gate, little clock; the mat\'s square counts and rectangle), on 20,000 cadets', !over.length, over.join(' | '));
+  want('the examples\' numbers are never the child\'s own (jar, toy wheel, gate, little clock, candle; the mat\'s square counts and rectangle), on 20,000 cadets', !over.length, over.join(' | '));
   want('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close();
-  console.log(bad.length ? `FAULTS (${bad.length}):\n  ` + bad.join('\n  ') : 'Voltara, Chronosia, Xylophora, Brindaro: every job opens first; help comes after a miss or on "Show me"; all 9 examples, done together, go back to their jobs.');
+  console.log(bad.length ? `FAULTS (${bad.length}):\n  ` + bad.join('\n  ') : 'Voltara, Chronosia, Xylophora, Brindaro: every job opens first; help comes after a miss or on "Show me"; all 10 examples, done together, go back to their jobs.');
   console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();

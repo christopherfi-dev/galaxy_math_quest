@@ -19,7 +19,7 @@ const { chromium } = require('playwright'); const path = require('path');
     const last = () => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
     const report = async (happy, unhappy, expected) => { await p.evaluate(([hh, uu, e]) => { widget = { kind: 'log', step: 0, tries: 0, miss: 0, pp: { happy: hh, unhappy: uu, harms: [], smoke: 0 }, mood: hh - uu, sp: 0, gives: [], expected: e, theft: 0, actual: Math.min(2000, e), lost: 0 }; logStep(); }, [happy, unhappy, expected]);
       if (Math.min(happy, unhappy) > 0 && happy !== unhappy) { await p.fill('#ans', String(Math.abs(happy - unhappy))); await p.click('#try'); await p.waitForTimeout(150); }
-      await p.fill('#ans', String(expected)); await p.click('#try'); await p.waitForTimeout(400); return last(); };
+      await p.fill('#ans', String(expected)); await p.click('#try'); await p.waitForTimeout(400); return p.evaluate(() => { let i = lines.length - 1; while (i > 0 && !/^Day \d/.test(lines[i].text || '')) i--; return lines.slice(i).map(x => x.text || '').join(' '); }); };   // [134.3] the morning comes in parts: read from its "Day N." line to the end
     try {
       await p.evaluate(() => { skipIntro(); goVoltara(); const v = V(); Object.assign(v, { crossed: true, met: true, count: true, need: { R: 1, C: 1, I: 1 }, short: true, plan: [0], planDay: 4, lost: true, houses: true, day: 4, supply: 1700, hist: [] }); delete v.final; delete v.shone; delete v.finalDay; save(); });
       // before the Council's choice: both goals, but the story is not done
@@ -34,11 +34,11 @@ const { chromium } = require('playwright'); const path = require('path');
       // the morning both goals are met: the chapter closes
       const cards0 = await p.evaluate(() => S.cards.length);
       const said = await report(1500, 400, 1700);
-      expect(said, /The Council comes out to the tower\. "Voltara shines\.[^"]*Other worlds need you, Commander\." Your ship waits in the Landing Meadow\. Fly on, or stay and plan another day\. You earn a card\./, 'the Council closes the chapter');
+      expect(said, /Lumi and the Council come out to the tower\. "Voltara shines![^"]*Other worlds need you, Cadet\." Lumi presses a card into your hand\. Your ship waits in the Landing Meadow\. Fly on, or stay and plan another day\./, 'Lumi and the Council close the chapter');
       ok(await p.evaluate(n => V().shone && S.cards.length === n + 1 && /For making Voltara shine\./.test(S.cards[S.cards.length - 1].why), cards0), 'shone, and a card that says why');
       ok(await p.evaluate(() => vDone('shone') && STEPS.length === 10), 'the tenth mission step is done');
       await p.evaluate(() => { V().planDay = V().day - 1; }); expect(await p.evaluate(() => planetHint()), /^Voltara shines\. Your ship waits in the Landing Meadow: fly on when you are ready\./, 'the hint points to the ship');
-      expect(await p.evaluate(() => councilSays()), /We can make our own plans now, Commander\. Thank you\. Other worlds need you\./, 'the Council\'s words change');
+      expect(await p.evaluate(() => councilSays()), /We can make our own plans now, Cadet\. Thank you\. Other worlds need you\./, 'the Council\'s words change');
       // stay and plan another day
       await p.evaluate(() => { closeToy(); startPlan(); }); ok(await p.evaluate(() => widget && widget.kind === 'plan'), 'the plan table still opens'); await p.evaluate(() => closeToy());
       expect(await report(900, 600, 1500), /The city needs a plan for today\. Your ship waits in the Landing Meadow when you are ready\./, 'a later day missing a goal');
