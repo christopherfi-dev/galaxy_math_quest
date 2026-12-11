@@ -17538,11 +17538,11 @@ const OSR = {
     ways: [['toOS07', [1200,420,1800,560], 'back', 'os07'], ['toOS04', [820,980,1180,1125], 'bottom', 'os04']],
     props: [{ id: 'corvel', img: 'os_odrin', box: [1150,540,1400,1000] }, { id: 'boots', img: 'os_boots', box: [1520,520,1700,600], when: () => !osHas('boots') }],
     things: { wheel: [810,230,1190,610], slate: [190,290,510,510], benches: [240,690,620,740], benches$2: [1400,690,1780,740], boot_shelf: [1460,590,1760,640], jar: [1810,500,1910,790], roof6: [0,0,2000,230] } },
-  os07: { name: 'The Flats\' near edge', out: 1, floor: [[0,1000],[2000,1000],[2000,1100],[0,1100]], blocks: [], start: [1000, 1060, 'back'],
-    ways: [['toOS08', [700,560,1300,980], 'back', 'os08'], ['toOS06', [0,1040,500,1125], 'bottom', 'os06']],
-    things: { spouts: [480,460,1560,600], stones: [180,600,1840,980], flats: [0,440,2000,600] } },
-  os08: { name: 'The middle of the Flats', out: 1, floor: [[0,560],[2000,560],[2000,1100],[0,1100]], blocks: [[[450,720],[670,720],[670,800],[450,800]], [[1340,720],[1560,720],[1560,800],[1340,800]]], start: [1000, 1000, 'back'],
-    ways: [['toOS09', [860,340,1140,430], 'back', 'os09'], ['toOS07', [800,1040,1200,1125], 'bottom', 'os07']],
+  os07: { name: 'The Flats\' near edge', out: 1, floor: [[0,950],[2000,950],[2000,990],[0,990]], blocks: [], start: [1000, 972, 'back'],      /* [140.2] the near edge's walk strip above the game's bar (y 1000): it was all below it, so nothing was walkable and every tap threw */
+    ways: [['toOS08', [700,560,1300,980], 'back', 'os08'], ['toOS06', [0,975,380,1125], 'bottom', 'os06']],
+    things: { spouts: [480,460,1560,600], stones: [180,600,1840,930], flats: [0,440,2000,600] } },
+  os08: { name: 'The middle of the Flats', out: 1, floor: [[0,560],[2000,560],[2000,1100],[0,1100]], blocks: [[[450,720],[670,720],[670,800],[450,800]], [[1340,720],[1560,720],[1560,800],[1340,800]]], start: [1000, 950, 'back'],
+    ways: [['toOS09', [860,340,1140,430], 'back', 'os09'], ['toOS07', [800,940,1200,1125], 'bottom', 'os07']],
     props: [{ id: 'lostboot', img: 'os_lostboot', box: [1580,850,1690,930], when: () => !osHas('lostboot') && !OSP().f.bootBack }],
     things: { kettle_rim: [450,700,670,820], copper_rim: [1340,700,1560,820], crust: [1290,800,1590,880], far_spouts: [680,420,1320,510], stones8: [250,600,1750,1030] } },
   os09: { name: 'The far edge', out: 1, floor: [[0,600],[2000,600],[2000,1100],[0,1100]], blocks: [[[1400,780],[1480,780],[1480,850],[1400,850]]], start: [1000, 960, 'back'],
@@ -17555,8 +17555,8 @@ const OSR = {
   os11: { name: 'Rim Ledge, west', out: 1, floor: [[0,900],[600,860],[1100,780],[1300,740],[1380,600],[1460,620],[1400,790],[1160,860],[600,960],[0,1000]], blocks: [], start: [300, 940, 'right'],
     ways: [['toOS02', [0,880,120,1010], 'left', 'os02'], ['toOS12', [1360,560,1490,650], 'back', 'os12']],
     things: { trees11: [80,350,1320,880], view11: [1500,600,2000,1125] } },
-  os12: { name: 'Rim Ledge, east', out: 1, floor: [[820,1100],[900,800],[1100,620],[1300,480],[1520,470],[1800,520],[2000,700],[2000,800],[1800,620],[1520,540],[1340,540],[1160,680],[980,860],[1000,1100]], blocks: [], start: [930, 1000, 'back'],
-    ways: [['toOS11', [820,1040,1010,1125], 'bottom', 'os11'], ['toOS09', [1880,640,2000,820], 'right', 'os09']],
+  os12: { name: 'Rim Ledge, east', out: 1, floor: [[820,1100],[900,800],[1100,620],[1300,480],[1520,470],[1800,520],[2000,700],[2000,800],[1800,620],[1520,540],[1340,540],[1160,680],[980,860],[1000,1100]], blocks: [], start: [935, 950, 'back'],      /* [140.2] the starts and the ways towards the viewer reach above the game's bar (y 1000), where a tap lands */
+    ways: [['toOS11', [820,930,1010,1125], 'bottom', 'os11'], ['toOS09', [1880,640,2000,820], 'right', 'os09']],
     things: { crack12: [1280,820,1420,890], trees12: [700,280,1950,760], drop12: [0,420,700,1125] } } };
 /* the four looks for every thing (at, under, behind, in); DRAFT, from SLICE_1.md */
 const OSVIS = {
