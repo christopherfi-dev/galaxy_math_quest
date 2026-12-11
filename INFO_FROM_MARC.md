@@ -2766,3 +2766,15 @@ These are Marc's words, tidied. They are not on the form above.
 - **The every-thing-every-verb review is back (11 December, afternoon; nothing changed).** Branch `claude/review-verbs-2026-12-11` (6bc7198), `proposals/GMQ_Review_Every_Thing_Every_Verb_2026-12-11.md`, 18,647 checks on 142 at 1180×745. No fault that stops a child: every quest thing answers its tap and its main doing word. Many B and C faults. The worst: Tamber, Orrindell and Ossaline have Chronosia's fault (open, push, use, drop and take do not reach drawn things); Brindaro's Long Hall bench things are "not here"; the echo hides the child's words everywhere (echoSafe masks any word not in knownWords, a guard against rude words, kept); doors, walls and floors on the station; "drop" only on Tally; "take/talk/push ship" lifts off on the small worlds and Brindaro, and "look asteroids" steers into the belt. Tally answers every verb on all 318 of its things: the pattern.
   - Given out: 146 (the station builder: the station, the small worlds, Brindaro, trade, space, Tally, the echo by widening the known words, drop everywhere); 142.4 (Tamber, inside Tamber's own code only); 143.3 (Xylophora and Stardust); 144.2 (Voltara). Orrindell and Ossaline wait with the new worlds. Chronosia waits (Marc).
 - **Merged:** 145 and 145.1 (the station builder, `session_0175gYCVcKUpgxbu2VEKHSma`): compass words walk to that side's door and through it in every station room, and a side with no door says where the doors are; "count artifacts" opens the Engine Core lock; Tally's "take handbook"; Brindaro's "look"; 44 px tap targets; the cargo, star chart and alien graph playable on a phone (chart points 26 px). Label "Sketch version 145" (a1a1cf5).
+### 11 December, evening: version 144, the review's help rows (the help-after-a-miss builder, from the main thread)
+
+- **Asked (the main thread):** fix the 78 rows of kinds 4, 5 and 6 in the review of every line, severity 1 first; whole sentences (Marc, 11 December: "Broken English is not helpful"); help after a miss (Marc, 8 December); never give an answer away; story decisions on a list for Marc; Chronosia left alone.
+- **Done:** all 78 rows, each fixed, or checked with a reason, or put to Marc. The 8 severity-1 rows first (the main thread said 9; the file has 8). Note: `proposals/GMQ_Review_Rows_144_v1_2026-12-11.md`.
+- **For Marc [Proposal or Conflict]:**
+  1. [Conflict] The Station Handbook: worked page before every job (his 29 November decision), or after a miss (his 8 December choice)?
+  2. [Conflict] "See it first" in the market and Stardust (his rule 3, 17 November) gave way to help after a miss (8 December). Right?
+  3. The Tally crew photo the words describe is not in the painting: draw it, change the words, or paint it?
+  4. The card "Stellar Reactor" names two other cards ("the Neutron", "the Quantum").
+  5. "Only credits are turned in": to whom, and for what?
+  6. Curriculum codes in the child's Mission report: teacher only?
+
