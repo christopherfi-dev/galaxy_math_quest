@@ -2641,3 +2641,36 @@ These are Marc's words, tidied. They are not on the form above.
   - the wisps as practice;
   - today's class link meanwhile;
   - the same ledger step for the four new worlds.
+
+### 11 December — Marc, at the Clock Tower (135): "using shorter sentences by removing keywords does not help comprehension. Grade 3 can reach much more than that. Broken English is not helpful… I don't even know what this means."
+
+- **The line** (after the eight clocks are fixed; game line 8005, shown in two boxes):
+  - box 1: "Eight gears turn. The eight clocks tick. The great clock is ready. The keeper keeps one hand on its rope."
+  - box 2: "\"Not yet. Start the day, and the seventh quake comes with it. Go to the Watcher.\" You earn a card."
+- **What it means:**
+  - The clocks are fixed, so the great clock could run.
+  - If it runs, the stuck afternoon moves on, and the seventh quake (the biggest) comes, and nobody is ready to hold it.
+  - So the Keeper holds the great clock still with its rope, and sends the cadet to the Watcher at the Quake Station to get ready first.
+- **Why it cannot be understood (found by the main thread):**
+  - "Start the day" (it is afternoon: it means "let time move on");
+  - "comes with it" hides the danger;
+  - no reason is given (nobody can stop the quake yet);
+  - no place for the Watcher;
+  - the speaker is in box 1 and the speech in box 2;
+  - "You earn a card" is glued on as if the Keeper says it (decided to go on 10 December, done on Voltara only);
+  - "keeper" is in lower case.
+  - Marc's photo also shows the broken clock times and no rope behind the words "The eight clocks tick… its rope". The game is built to redraw both. Whether that happens before or after OK is not checked.
+- **Where the clipped style came from:**
+  - CLAUDE.md's "short sentences" (meant for documents to Marc);
+  - the play-time voice's caps (10 words; 15 in a story);
+  - the main thread's own rhythm rule in the storytelling audit of 8 December ("mostly 6 to 12 words");
+  - v0.3's proposed reading budget ("four short sentences").
+  - Marc said it on 8 December too: "They're short, but they're very weirdly worded."
+  - The voice guide named on 10 December was never written as a file (none on any branch).
+- **Decision (Marc):** shorter is not simpler. A line keeps the words that carry its meaning (who, what is wrong, why it matters, what to do next, where). Length follows meaning. Grade 3 readers can read longer, whole sentences.
+- **Proposed rule** (for v0.4, the play-time voice and the voice guide):
+  - whole sentences that keep who, what, why and what next;
+  - no word cap;
+  - checked by reading aloud, and against the Grade 3 reading level (520L to 820L; lower for children still learning English);
+  - a speaker and their words in the same box.
+- Nothing in the game was changed.
