@@ -697,6 +697,7 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a child with progress: nothing held;
   - a new child closing within 3 s: only the opening lost.
 - **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.
+- **Version 142.4 (the builder):** `tamber_test.js` part V types every doing word on every thing in all 24 screens (2,072), in a page of its own. No answer may be "Tap the picture..." or a bare "You cannot take that.", and a thing that is not there must say "You do not see that here." It also checks: look behind, take, drop and take again.
 
 ## Version 144, the review's rows (11 December, the help-after-a-miss builder)
 
@@ -716,3 +717,13 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
 - **144.3 (11 December):** `words_box_fit_check.js` now asks what the child sees: the line's end below the box's visible bottom (the old rule, line height > box height, missed 4-line lines). Run it on fresh lines: record with `SAID_OUT=<dir>/<test>.jsonl node -r ./checks/said_recorder.js checks/<test>.js`, then `node checks/words_box_fit_check.js <dir>`. `node checks/words_box_tall_pictures.js [folder]`: what a too-tall line looks like at three sizes, measured.
 - **Load time (11 December, the help-after-a-miss builder; a measurement only):** `node checks/load_time_measure.js [out.json]`, with `DPR=2` for an iPad's screen. Serves the folder locally with gzip, throttles to 1.5 Mbps down, 0.75 Mbps up, 150 ms and a CPU 4 times slower, blocks every outside host, and times the first screen and each world from a cold cache: page ready, first typed "look" answered, first picture, all pictures, and every picture's size. About 15 minutes; run it alone (a busy machine spoils the times). Report: `proposals/GMQ_Load_Time_2026-12-11.md`.
 
+- **Version 143.3 (11 December, the Stardust builder): Xylophora, every thing and every doing word.** New `node checks/xylophora_verbs_test.js [folder]` (about 3 minutes). It checks:
+  - the review's 113 Xylophora rows, typed again where the review stood (from `checks/data/review_verbs_xylophora_2026-12-11.json`);
+  - each named thing with each doing word;
+  - the stone and leaves: take, look, use, bag, drop;
+  - taps on the ledge and the ground;
+  - three sizes.
+- **143.2.1 (11 December, the Stardust builder):** `commander_note_test.js` waits 3.3 s after opening, past the 142.1 save hold. The Commander's note is never kept as a card for after a reload.
+- **Version 142.5 (the builder):** `save_guard_test.js` 23 checks. Check 11: 8 reopens with the CPU slowed 6 times (Emulation.setCPUThrottlingRate), and the child's save is never written over. Check 12: the reopened page's store reads empty while another page has the save, and the save is asked for, taken and reloaded into. `commander_note_test.js` writes its planted state to the store directly (this replaces the 3.3 s wait of 143.2.1: 142.5 never writes a game with no progress).
+
+- `node checks/every_verb_test.js [outdir]` — [146] about 6 minutes. Replays the every-thing-every-verb review's 1,715 B and C rows for the station, space, Tally, the 20 small worlds and Brindaro (`visible_data/verbs_rows_146.json`): no "You do not see that here" for a thing that is there, no dead ends, no doing word that flies the ship by mistake, no "…" in the echo for a real word. Then drop and take again on the station, a small world and Brindaro (with a reload), looking in space, Tally's floor, and the echo's guard against unkind words, at three sizes. Pictures into proposals/pictures_146/.

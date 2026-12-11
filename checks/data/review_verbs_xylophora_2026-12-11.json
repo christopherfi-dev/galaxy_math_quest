@@ -1,0 +1,968 @@
+[
+{
+"screen": "beside your ship",
+"thing": "your ship",
+"command": "look under ship",
+"verdict": "C \u2014 grammar: \"the your ship\""
+},
+{
+"screen": "beside your ship",
+"thing": "your ship",
+"command": "look behind ship",
+"verdict": "C \u2014 grammar: \"the your ship\""
+},
+{
+"screen": "beside your ship",
+"thing": "your ship",
+"command": "look ships",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside your ship",
+"thing": "your ship",
+"command": "drop ship",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside your ship",
+"thing": "(named) fluff",
+"command": "look at fluff",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside your ship",
+"thing": "(named) fluff",
+"command": "take fluff",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside your ship",
+"thing": "(named) wall",
+"command": "look at wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside your ship",
+"thing": "(named) wall",
+"command": "take wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside your ship",
+"thing": "(named) cobweb",
+"command": "look at cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside your ship",
+"thing": "(named) cobweb",
+"command": "take cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Site Chief",
+"thing": "Site Chief",
+"command": "look chiefs",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside Site Chief",
+"thing": "Site Chief",
+"command": "drop chief",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside Site Chief",
+"thing": "(named) suit",
+"command": "look at suit",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Site Chief",
+"thing": "(named) suit",
+"command": "take suit",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Site Chief",
+"thing": "(named) plan",
+"command": "look at plan",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Site Chief",
+"thing": "(named) plan",
+"command": "take plan",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside order board",
+"thing": "order board",
+"command": "look boards",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside order board",
+"thing": "order board",
+"command": "drop board",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside order board",
+"thing": "(named) crumbs",
+"command": "look at crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside order board",
+"thing": "(named) crumbs",
+"command": "take crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside offcuts",
+"thing": "offcuts",
+"command": "look under offcuts",
+"verdict": "C \u2014 look under/behind/in repeats the look-at words"
+},
+{
+"screen": "beside offcuts",
+"thing": "offcuts",
+"command": "look behind offcuts",
+"verdict": "C \u2014 look under/behind/in repeats the look-at words"
+},
+{
+"screen": "beside offcuts",
+"thing": "offcuts",
+"command": "look in offcuts",
+"verdict": "C \u2014 look under/behind/in repeats the look-at words"
+},
+{
+"screen": "beside offcuts",
+"thing": "offcuts",
+"command": "drop offcuts",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside offcuts",
+"thing": "offcuts",
+"command": "drop offcuts",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside tent",
+"thing": "tent",
+"command": "look tents",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside tent",
+"thing": "tent",
+"command": "drop tent",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside survey post",
+"thing": "survey post",
+"command": "drop post",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside survey post",
+"thing": "survey post",
+"command": "look posts",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside survey post",
+"thing": "survey post",
+"command": "drop post",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside survey post",
+"thing": "(named) cutters",
+"command": "look at cutters",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside survey post",
+"thing": "(named) cutters",
+"command": "take cutters",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside survey post",
+"thing": "(named) rectangle",
+"command": "look at rectangle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside survey post",
+"thing": "(named) rectangle",
+"command": "take rectangle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside survey post",
+"thing": "(named) crumbs",
+"command": "look at crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside survey post",
+"thing": "(named) crumbs",
+"command": "take crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "giant\u2019s skin",
+"command": "look behind skin",
+"verdict": "C \u2014 a wall and cobweb outdoors that cannot be looked at"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "giant\u2019s skin",
+"command": "drop skin",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "giant\u2019s skin",
+"command": "look skins",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "giant\u2019s skin",
+"command": "drop skin",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "(named) wall",
+"command": "look at wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "(named) wall",
+"command": "take wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "(named) cobweb",
+"command": "look at cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant\u2019s skin",
+"thing": "(named) cobweb",
+"command": "take cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside sleeping giant",
+"thing": "sleeping giant",
+"command": "look giants",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside sleeping giant",
+"thing": "sleeping giant",
+"command": "drop giant",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside building ground",
+"thing": "building ground",
+"command": "look behind ground",
+"verdict": "C \u2014 a wall and cobweb outdoors that cannot be looked at"
+},
+{
+"screen": "beside building ground",
+"thing": "building ground",
+"command": "look grounds",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside building ground",
+"thing": "building ground",
+"command": "drop ground",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside building ground",
+"thing": "(named) crumbs",
+"command": "look at crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside building ground",
+"thing": "(named) crumbs",
+"command": "take crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside building ground",
+"thing": "(named) wall",
+"command": "look at wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside building ground",
+"thing": "(named) wall",
+"command": "take wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside building ground",
+"thing": "(named) cobweb",
+"command": "look at cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside building ground",
+"thing": "(named) cobweb",
+"command": "take cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "Sun Ledge",
+"command": "look behind ledge",
+"verdict": "C \u2014 a wall and cobweb outdoors that cannot be looked at"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "Sun Ledge",
+"command": "look ledges",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "Sun Ledge",
+"command": "drop ledge",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "(named) fluff",
+"command": "look at fluff",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "(named) fluff",
+"command": "take fluff",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "(named) wall",
+"command": "look at wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "(named) wall",
+"command": "take wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "(named) cobweb",
+"command": "look at cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Sun Ledge",
+"thing": "(named) cobweb",
+"command": "take cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside fallen leaf",
+"thing": "fallen leaf",
+"command": "drop leaf",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside fallen leaf",
+"thing": "fallen leaf",
+"command": "look leafs",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside fallen leaf",
+"thing": "fallen leaf",
+"command": "drop leaf",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside fallen leaf",
+"thing": "(named) crumbs",
+"command": "look at crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside fallen leaf",
+"thing": "(named) crumbs",
+"command": "take crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Xylotree",
+"thing": "Xylotree",
+"command": "look in tree",
+"verdict": "C \u2014 look under/behind/in repeats the look-at words"
+},
+{
+"screen": "beside Xylotree",
+"thing": "Xylotree",
+"command": "drop tree",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside herder\u2019s field",
+"thing": "herder\u2019s field",
+"command": "look fields",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside herder\u2019s field",
+"thing": "herder\u2019s field",
+"command": "drop field",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside origami herder",
+"thing": "origami herder",
+"command": "drop herder",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside origami herder",
+"thing": "origami herder",
+"command": "look herders",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside origami herder",
+"thing": "origami herder",
+"command": "drop herder",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside square pond",
+"thing": "square pond",
+"command": "drop pond",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside square pond",
+"thing": "square pond",
+"command": "look ponds",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside square pond",
+"thing": "square pond",
+"command": "drop pond",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside square pond",
+"thing": "(named) crumbs",
+"command": "look at crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside square pond",
+"thing": "(named) crumbs",
+"command": "take crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside flat stone",
+"thing": "flat stone",
+"command": "drop stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "beside flat stone",
+"thing": "flat stone",
+"command": "use stone (after take)",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "beside flat stone",
+"thing": "flat stone",
+"command": "open stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "beside flat stone",
+"thing": "flat stone",
+"command": "use stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "beside flat stone",
+"thing": "flat stone",
+"command": "push stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "beside flat stone",
+"thing": "flat stone",
+"command": "look stones",
+"verdict": "C \u2014 plural or child word not known"
+},
+{
+"screen": "beside flat stone",
+"thing": "flat stone",
+"command": "drop stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "beside flat stone",
+"thing": "(named) sand",
+"command": "look at sand",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ring of cacti",
+"thing": "ring of cacti",
+"command": "look cactu",
+"verdict": "C \u2014 "
+},
+{
+"screen": "beside ring of cacti",
+"thing": "ring of cacti",
+"command": "drop cactus",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "Polygonal Pines",
+"command": "look behind pine",
+"verdict": "C \u2014 a wall and cobweb outdoors that cannot be looked at"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "Polygonal Pines",
+"command": "look in pine",
+"verdict": "C \u2014 look under/behind/in repeats the look-at words"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "Polygonal Pines",
+"command": "drop pine",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "Polygonal Pines",
+"command": "drop pine",
+"verdict": "C \u2014 no drop verb"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) branch",
+"command": "look at branch",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) branch",
+"command": "take branch",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) triangle",
+"command": "look at triangle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) triangle",
+"command": "take triangle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) crumbs",
+"command": "look at crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) crumbs",
+"command": "take crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) wall",
+"command": "look at wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) wall",
+"command": "take wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) cobweb",
+"command": "look at cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside Polygonal Pines",
+"thing": "(named) cobweb",
+"command": "take cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside tent",
+"thing": "(named) tools",
+"command": "look at tools",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside tent",
+"thing": "(named) tools",
+"command": "take tools",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside tent",
+"thing": "(named) plans",
+"command": "look at plans",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside tent",
+"thing": "(named) plans",
+"command": "take plans",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside tent",
+"thing": "(named) plan",
+"command": "look at plan",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside tent",
+"thing": "(named) plan",
+"command": "take plan",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside chief",
+"thing": "(named) plan",
+"command": "look at plan",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside chief",
+"thing": "(named) plan",
+"command": "take plan",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside chief",
+"thing": "(named) suit",
+"command": "look at suit",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside chief",
+"thing": "(named) suit",
+"command": "take suit",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside chief",
+"thing": "(named) dust",
+"command": "look at dust",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside chief",
+"thing": "(named) dust",
+"command": "take dust",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside post",
+"thing": "(named) cutters",
+"command": "look at cutters",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside post",
+"thing": "(named) cutters",
+"command": "take cutters",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside post",
+"thing": "(named) cutter",
+"command": "look at cutter",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside post",
+"thing": "(named) cutter",
+"command": "take cutter",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant",
+"thing": "(named) ridges",
+"command": "look at ridges",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant",
+"thing": "(named) ridges",
+"command": "take ridges",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant",
+"thing": "(named) side",
+"command": "look at side",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside giant",
+"thing": "(named) side",
+"command": "take side",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pines",
+"thing": "(named) branch",
+"command": "look at branch",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pines",
+"thing": "(named) branch",
+"command": "take branch",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pines",
+"thing": "(named) branches",
+"command": "look at branches",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pines",
+"thing": "(named) branches",
+"command": "take branches",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pines",
+"thing": "(named) triangle",
+"command": "look at triangle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pines",
+"thing": "(named) triangle",
+"command": "take triangle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pond",
+"thing": "(named) bottom",
+"command": "look at bottom",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside pond",
+"thing": "(named) bottom",
+"command": "take bottom",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside field",
+"thing": "(named) grass",
+"command": "look at grass",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside field",
+"thing": "(named) grass",
+"command": "take grass",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ring",
+"thing": "(named) sand",
+"command": "look at sand",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ring",
+"thing": "(named) middle",
+"command": "look at middle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ring",
+"thing": "(named) middle",
+"command": "take middle",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) cobweb",
+"command": "look at cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) cobweb",
+"command": "take cobweb",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) wall",
+"command": "look at wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) wall",
+"command": "take wall",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) crumbs",
+"command": "look at crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) crumbs",
+"command": "take crumbs",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) fluff",
+"command": "look at fluff",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) fluff",
+"command": "take fluff",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) dust",
+"command": "look at dust",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) dust",
+"command": "take dust",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) smoke",
+"command": "look at smoke",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside ship",
+"thing": "(named) smoke",
+"command": "take smoke",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside heap",
+"thing": "(named) shapes",
+"command": "look at shapes",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside heap",
+"thing": "(named) shapes",
+"command": "take shapes",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside board",
+"thing": "(named) posts",
+"command": "look at posts",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "beside board",
+"thing": "(named) posts",
+"command": "take posts",
+"verdict": "B \u2014 named in a description"
+},
+{
+"screen": "stone taken",
+"thing": "flat stone",
+"command": "look stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "stone taken",
+"thing": "flat stone",
+"command": "use stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "stone taken",
+"thing": "flat stone",
+"command": "drop stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "stone taken",
+"thing": "flat stone",
+"command": "put stone down",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "stone taken",
+"thing": "flat stone",
+"command": "push stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "stone taken",
+"thing": "flat stone",
+"command": "bag",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+},
+{
+"screen": "stone taken",
+"thing": "flat stone",
+"command": "look at stone",
+"verdict": "B \u2014 the stone is in the bag but the game says it is not found"
+}
+]

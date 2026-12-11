@@ -337,11 +337,28 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('R2 Hint never gives a number, a way, a weight or Fessk\'s place', H.out.every(x => !/\d|alcove|flat slabs|high steps/.test(x)), H.out.filter(x => /\d|alcove|flat slabs|high steps/.test(x)));
     want('R2 typed hint and help give the story\'s next step, and an odd word says what happened', H.typed[0] === H.now && H.typed[1] === H.now && /does not know the word "banana"/.test(H.typed[2]) && /Tap Hint/.test(H.typed[2]), H.typed);
     console.log('   R2 hints: ' + H.out.map((x, i) => (i + 1) + '. ' + x.slice(0, 60)).join(' | ')); }
+  // ---------------- V [142.4]: every doing word on every thing in all 24 screens (a page of its own: the words change the world)
+  { const c = await b.newContext({ viewport: { width: 1180, height: 745 } }), q = await c.newPage(), errsV = []; q.on('pageerror', e => errsV.push(e.message)); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(800);
+    await q.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); }); await sleep(1500);
+    const V = await q.evaluate(() => { const bad = [], tally = {}; let n = 0, last = null; READ.on = false; const o0 = window.say; window.say = function (x) { last = x; return o0.apply(this, arguments); };
+      Object.keys(TMR).forEach(r => { const R = TAM.api.ROOMS[r]; TAM.api.place(r, R.start.x, R.start.y); TM().room = r; if (r === 'tc11') TM().l.at = 'bottom';      /* one is only in the Deep Store with the lift at the bottom */
+        tmVisRoom(r).forEach(t => { const nm = t[1].split('|')[0]; ['take', 'open', 'push', 'use', 'talk to', 'drop', 'eat'].forEach(v => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); tmJobClose(); widget = null; last = null; act(v + ' ' + nm); n++;
+          const said = last != null ? String(last) : (widget && widget.btns ? 'buttons' : TAM.api.walking || TAM.job ? 'it walks there, or opens' : '(nothing)');
+          tally[v] = (tally[v] || 0) + 1; if (/^Tap the picture to walk|^You cannot take that\.$|^\(nothing\)$/.test(said)) bad.push(`${r} ${v} ${nm}: ${said.slice(0, 60)}`); }); }); });
+      try { while (READ.open) readOk(true); } catch (e) {} closeToy(); tmJobClose(); last = null; act('take cat'); const cat = String(last); window.say = o0; return { n, bad, tally, cat }; });
+    want(`V [142.4] all ${V.n} doing words on every thing answer in the story (no "Tap the picture...", no bare "You cannot take that.")`, !V.bad.length, V.bad.slice(0, 12));
+    want('V a thing that is not there: "You do not see that here."', /You do not see that here/.test(V.cat), V.cat);
+    await q.evaluate(() => { tmJobClose(); closeToy(); const r = 'ts03', R = TAM.api.ROOMS[r]; TAM.api.place(r, R.start.x, R.start.y); act('look behind stone'); act('take lantern'); });
+    const L1 = await q.evaluate(() => tmHas('spare_lantern')); await q.evaluate(() => act('drop lantern'));
+    const L2 = await q.evaluate(() => !tmHas('spare_lantern') && TM().left.spare_lantern === 'ts03' && TAM.api.ROOMS.ts03.spots.some(s => s.id === 'left_spare_lantern' && s.when(TM())));
+    await q.evaluate(() => act('take lantern')); const L3 = await q.evaluate(() => tmHas('spare_lantern') && !TM().left.spare_lantern);
+    want('V typed "look behind stone" finds the lantern; "take lantern" takes it; "drop lantern" leaves it here, to tap; "take lantern" again', L1 && L2 && L3, [L1, L2, L3]);
+    want('V no page errors', !errsV.length, errsV); await c.close(); }
   // ---------------- J: the box "Your game is open on another iPad"
 
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
   want('J under the box, a tap does nothing', !(await t.btns()).length); await p.evaluate(() => { NET.moved = false; });
   want('no page errors in the play-through', !errs.length, errs.join(' | '));
   await b.close();
-  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS'));
+  console.log(`${n - bad.length} of ${n} checks passed`); console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exitCode = bad.length ? 1 : 0;
 })().catch(e => { console.log(e); console.log('RESULT: FAIL'); process.exit(1); });

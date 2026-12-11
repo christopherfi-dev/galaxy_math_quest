@@ -51,7 +51,7 @@ function netMoved() { NET.on = false; NET.moved = true; clearTimeout(NET.tm); $(
 `NET.on = true; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; if (widget && widget.kind === 'login') closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = ''; if (!r.state) netPush(); }`,
 `NET.on = true; NET.moved = false; NET.name = r.name; NET.ai = !!r.ai; if (r.names) NET.names = r.names; netRevSet(r.name, r.rev); if (widget && (widget.kind === 'login' || widget.kind === 'moved')) closeToy(); netShip(r.ship); $('netbar').hidden = false; $('netname').textContent = r.name; $('netstate').textContent = '';
   let marked = false; (S.cards || []).forEach(c => { if (c && typeof c === 'object' && !c.u) { c.u = netMark(); marked = true; } }); if (marked) save();      /* [server 0.3] every card its own mark, so it can be put up in a challenge */
-  try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); say(note); } } catch (e) {}
+  try { const note = sessionStorage.getItem('gmq-net-note'); if (note) { sessionStorage.removeItem('gmq-net-note'); READNOKEEP = true; try { say(note); } finally { READNOKEEP = false; } } } catch (e) {}
   netNews(r.news); if (r.newest === false) return netMoved(); if (!r.state) netPush(); }`,
   'remember the count; give old cards a mark; say why the game changed; say the news; if another device holds the game, ask before the child plays'],
   [
