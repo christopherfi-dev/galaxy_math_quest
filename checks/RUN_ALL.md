@@ -697,3 +697,5 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a child with progress: nothing held;
   - a new child closing within 3 s: only the opening lost.
 - **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.
+
+- `node checks/every_verb_test.js [outdir]` — [146] about 6 minutes. Replays the every-thing-every-verb review's 1,715 B and C rows for the station, space, Tally, the 20 small worlds and Brindaro (`visible_data/verbs_rows_146.json`): no "You do not see that here" for a thing that is there, no dead ends, no doing word that flies the ship by mistake, no "…" in the echo for a real word. Then drop and take again on the station, a small world and Brindaro (with a reload), looking in space, Tally's floor, and the echo's guard against unkind words, at three sizes. Pictures into proposals/pictures_146/.
