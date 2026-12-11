@@ -30,19 +30,22 @@ function reward(owned) { const x = ext(), r = x < .70 ? 'common' : x < .95 ? 'ra
 function child() { const pk = 1 + Math.floor(ext() * 2147483000), cards = B.starterPack(DATA, pk).slice(); for (let k = 0; k < 15; k++) cards.push(reward(cards)); return { cards, pack: pk, spy: null, kinds: [], ship: luckyShip() }; }
 function fight(seed) { const F = B.liveOwn([child(), child()]);
   const S = B.liveStart(B.newBattle(B.defaults(), F.kinds[0], F.kinds[1], seed, F.decks, F.lvl2 || [[], []], false)); let g = 0; const played = [new Set(), new Set()];
+  const lead1 = S.leader;   /* who leads round 1 (random); then they take turns. The leader's attack lands first. */
   while (!S.over && g++ < 2000) { const w = B.liveWait(S), T = JSON.parse(JSON.stringify(S)); T.opts.cpu = MODE === 'gentle' ? 'gentle' : 'clever'; let m;
     if (w.kind === 'card') { const o = 1 - w.side, seen = S.lv.pick[o] >= 0 ? S.P[o].hand[S.lv.pick[o]] : null, h = B.cpuPick(T, w.side, seen); m = { n: w.n, round: w.round, seat: w.seat, kind: 'card', value: h >= 0 ? h : 0 }; }
     else m = { n: w.n, round: w.round, seat: w.seat, kind: 'choice', value: B.cpuChoose(T, w.req) };
     const before = S.round; if (!B.liveApply(S, m).ok) throw new Error('move refused');
     if (S.log.length && S.round !== before) { const L = S.log[S.log.length - 1]; if (L.card) [0, 1].forEach(i => { if (L.card[i]) played[i].add(L.card[i]); }); } }
   const win = S.over && S.over.winner >= 0 ? S.over.winner : -1;
-  return { win, r: S.round, stall: !S.over || /rounds have passed/.test((S.over && S.over.why) || ''), played }; }
-const per = {}; let rounds = 0, stalls = 0, none = 0;
+  return { win, lead1, r: S.round, stall: !S.over || /rounds have passed/.test((S.over && S.over.why) || ''), played }; }
+const per = {}; let rounds = 0, stalls = 0, none = 0, decided = 0, leadWon = 0, oddR = 0, oddLead = 0, oddDec = 0;
 for (let k = 0; k < M; k++) { const x = fight(1 + Math.floor(ext() * 2147483000)); rounds += x.r; if (x.stall) stalls++; if (x.win < 0) none++;
+  if (x.win >= 0) { decided++; if (x.win === x.lead1) leadWon++; if (x.r % 2) { oddDec++; if (x.win === x.lead1) oddLead++; } }
   [0, 1].forEach(i => x.played[i].forEach(id => { const p = per[id] = per[id] || { n: 0, w: 0 }; p.n++; if (x.win === i) p.w++; })); }
 const kindOf = id => CARD[id].type + ' ' + CARD[id].rarity, kinds = {};
 Object.keys(per).forEach(id => { if (extraIds.has(id)) return; const k = kindOf(id), a = kinds[k] = kinds[k] || { n: 0, w: 0 }; a.n += per[id].n; a.w += per[id].w; });   // the kind's average: today's cards only
 const pc = (w, n) => n ? (100 * w / n).toFixed(1) : '-';
 console.log(JSON.stringify({ mode: MODE, battles: M, extra: EXTRA.length, rounds: +(rounds / M).toFixed(1), stalled: +(100 * stalls / M).toFixed(2), nobody: +(100 * none / M).toFixed(1),
+  firstLeaderWonPct: +(100 * leadWon / decided).toFixed(1), firstLeaderWonPctOddRounds: +(100 * oddLead / oddDec).toFixed(1),
   kinds: Object.fromEntries(Object.entries(kinds).map(([k, a]) => [k, +pc(a.w, a.n)])),
   cards: Object.fromEntries(Object.keys(per).filter(id => extraIds.size ? extraIds.has(id) : true).map(id => [id, { name: CARD[id].name, kind: kindOf(id), played: per[id].n, won: +pc(per[id].w, per[id].n), kindAvg: kinds[kindOf(id)] ? +pc(kinds[kindOf(id)].w, kinds[kindOf(id)].n) : null }])) }));

@@ -1,0 +1,4239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GMQ new cards: the draft</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b1020;color:#e8ecf5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:24px;margin:6px 0 8px}
+h2{font-size:19px;margin:26px 0 6px;color:#ffd84a}
+p,li{font-size:16px;line-height:1.45}
+.lead{color:#c9d2ea}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;margin-top:10px}
+.cell{background:#111a33;border-radius:14px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px}
+.cell svg{width:100%;height:auto;display:block}
+.cell .wk{font-size:13.5px;line-height:1.35;color:#dfe5f3}
+.cell .wk b{color:#fff}
+.cell .fr{font-size:12.5px;line-height:1.35;color:#9aa6c4}
+.new{background:#3a2f0b;border:2px solid #ffd23f;border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.35;color:#fff3c4}
+.new b{color:#ffd23f}
+.picks{display:flex;gap:6px}
+.picks button{flex:1 1 0;font:inherit;font-size:14px;font-weight:800;border-radius:10px;border:2px solid #4a5a90;background:#1c2748;color:#fff;padding:8px 4px;min-height:44px;cursor:pointer}
+.picks button.on[data-p="keep"]{background:#16a34a;border-color:#4ade80}
+.picks button.on[data-p="change"]{background:#a16207;border-color:#facc15}
+.picks button.on[data-p="drop"]{background:#991b1b;border-color:#f87171}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;margin-top:10px}
+.memo{background:#111a33;border-radius:14px;padding:12px 14px;margin-top:10px}
+textarea{width:100%;min-height:150px;font:inherit;font-size:14px;border-radius:10px;border:2px solid #4a5a90;background:#0e1530;color:#fff;padding:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.row button{font:inherit;font-size:16px;font-weight:800;border-radius:12px;border:2px solid #4a5a90;background:#1c2748;color:#fff;padding:10px 14px;min-height:46px;cursor:pointer}
+.row button.go{background:#16a34a;border-color:#4ade80}
+.small{font-size:13px;color:#8f9bbd}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cell{padding:6px}.cell .wk{font-size:12.5px}.cell .fr{font-size:11.5px}.picks button{font-size:13px}}
+.pair{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#111a33;border-radius:14px;padding:8px}
+.pair .cell{padding:0}
+.orig{opacity:.8}
+.orig .tag,.cell .tag{font-size:12.5px;line-height:1.35;color:#9aa6c4}
+.cell .tag b{color:#ffd84a}
+.rule{background:#13294a;border:2px solid #60a5fa;border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.35;color:#dbeafe}
+.rule b{color:#93c5fd}
+.count{font-size:15px;color:#c9d2ea;margin:2px 0 0}
+@media (max-width:420px){.pair{gap:6px;padding:6px}}
+</style>
+</head>
+<body>
+<main>
+<h1>New cards: the draft for 250</h1>
+<p class="lead">You chose 250 battle cards. We have 95, so 155 are new. Here they all are, drawn as they would look. None of them is in a deck yet. Under each card, tap <b>Keep</b>, <b>Change</b> or <b>Drop</b>. At the bottom, copy your answers and send them.</p>
+<p class="small">The draft and how it was checked: <code>proposals/GMQ_Card_Set_Draft_v3_2026-12-11.md</code>. From the battles-end builder, 11 December. Your answers are kept on this iPad.</p>
+
+<h2>1. Four questions first</h2>
+<ul>
+<li><b>Twins.</b> A common card has one small number, and almost every number is used. So 73 of the new commons are <b>twins</b>: the same job as a card we have, with a new name and picture. You said children like different names. May two cards do the same thing? Each twin is drawn beside the card it copies.</li>
+<li><b>Big epics.</b> Nine epics are big numbers (for example +80). Today's rule says an epic must do something no other card does. May an epic use a common card's job at a size no common or rare reaches? They need no new battle code.</li>
+<li><b>Galaxy Grater.</b> 8 on three parts. Your 2023 card had 10. 9 or 10 destroys a red Weapons part (9 HP) in one go, and then that ship cannot attack.</li>
+<li><b>New-step epics</b> (section 7): each needs new battle code. I build only the ones you OK.</li>
+</ul>
+
+<h2>2. New common cards that do something new (7)</h2>
+<div class="grid" id="cnew"></div>
+
+<h2>3. New common cards: twins (73)</h2>
+<p>Left: the new card. Right, dimmer: the card it copies.</p>
+<div class="grid" id="ctwin"></div>
+
+<h2>4. New rare cards (48)</h2>
+<p>Bigger numbers, or two small jobs on one card.</p>
+<div class="grid" id="rare"></div>
+
+<h2>5. New epic cards with no new step (10)</h2>
+<p>One keeps today's rules. Nine are big numbers: they need your OK on the rule in section 1.</p>
+<div class="grid" id="epic"></div>
+
+<h2>6. How the bag changes</h2>
+<p>With 250 cards, two friends' starter packs share about 2 cards (today, about 5). At the end of today's game, a friend holds mostly cards you do not have (you share 40%; today 82%).</p>
+
+<h2>7. New epic cards with a new step (17)</h2>
+<p>Each needs a new piece of battle code. I build a card only if you say yes.</p>
+<div class="grid" id="newstep"></div>
+
+<h2>8. Your answers</h2>
+<div class="memo">
+<p>They are kept on this iPad. Copy them and send them to the main thread.</p>
+<textarea id="out" readonly aria-label="Your answers"></textarea>
+<div class="row"><button class="go" id="copy" type="button">Copy my answers</button><button id="clear" type="button">Start again</button></div>
+<p class="small" id="said" role="status"></p>
+</div>
+</main>
+
+<script id="kinddata" type="application/json">
+[{"key": "standard", "name": "Standard", "colour": "#9aa6b8", "rule": "The middle. A fair share of HP and of AP.", "hp": 0, "ap": 0}, {"key": "guardian", "name": "Guardian", "colour": "#3b82f6", "rule": "Tougher: 5 more HP, 5 less AP.", "hp": 5, "ap": -5}, {"key": "striker", "name": "Striker", "colour": "#ef4444", "rule": "Stronger: 5 less HP, 5 more AP.", "hp": -5, "ap": 5}, {"key": "lucky", "name": "Lucky Draw", "colour": "#f5c518", "rule": "The best of both: 5 more HP and 5 more AP.", "hp": 5, "ap": 5}]
+</script>
+<script id="draftdata" type="application/json">
+{
+"cards": [
+{
+"id": "A28",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Pocket Rocket",
+"badge": "+12",
+"text": "Add 12 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 12
+}
+],
+"maths": "AP + 12",
+"from": "draft v3, 11 December: new",
+"pic": "pocket-rocket",
+"picture": "a rocket small enough for a pocket, with a big bang",
+"status": "twin of A15 Dozen Darts"
+},
+{
+"id": "A29",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Comet Flick",
+"badge": "+8",
+"text": "Add 8 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 8
+}
+],
+"maths": "AP + 8",
+"from": "draft v3, 11 December: new",
+"pic": "comet-flick",
+"picture": "a finger flicking a comet",
+"status": "twin of A04 Even Beam"
+},
+{
+"id": "A30",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Sparkle Dart",
+"badge": "+6",
+"text": "Add 6 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 6
+}
+],
+"maths": "AP + 6",
+"from": "draft v3, 11 December: new",
+"pic": "sparkle-dart",
+"picture": "a dart trailing sparkles",
+"status": "twin of A02 Comet Jab"
+},
+{
+"id": "A31",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Rocket Hiccup",
+"badge": "+7",
+"text": "Add 7 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 7
+}
+],
+"maths": "AP + 7",
+"from": "draft v3, 11 December: the sample of 29 November",
+"pic": "rocket-hiccup",
+"picture": "a rocket that hiccups out a spark",
+"status": "twin of A03 Odd Rocket"
+},
+{
+"id": "A32",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Asteroid Tap",
+"badge": "+8",
+"text": "Add 8 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 8
+}
+],
+"maths": "AP + 8",
+"from": "draft v3, 11 December: new",
+"pic": "asteroid-tap",
+"picture": "a small asteroid tapping a ship",
+"status": "twin of A04 Even Beam"
+},
+{
+"id": "A33",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Starling Swoop",
+"badge": "+9",
+"text": "Add 9 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 9
+}
+],
+"maths": "AP + 9",
+"from": "draft v3, 11 December: the sample of 29 November",
+"pic": "starling-swoop",
+"picture": "a bird-shaped ship diving fast",
+"status": "twin of A05 Nine-Star Burst"
+},
+{
+"id": "A34",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Ten-Ray Flash",
+"badge": "+10",
+"text": "Add 10 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 10
+}
+],
+"maths": "AP + 10",
+"from": "draft v3, 11 December: new",
+"pic": "ten-ray-flash",
+"picture": "ten thin rays in a fan",
+"status": "twin of A06 Tens Torpedo"
+},
+{
+"id": "A35",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Gravity Kick",
+"badge": "+10",
+"text": "Add 10 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 10
+}
+],
+"maths": "AP + 10",
+"from": "draft v3, 11 December: new",
+"pic": "gravity-kick",
+"picture": "a boot kicking a little moon",
+"status": "twin of A06 Tens Torpedo"
+},
+{
+"id": "A36",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Moon Marble",
+"badge": "+11",
+"text": "Add 11 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 11
+}
+],
+"maths": "AP + 11",
+"from": "draft v3, 11 December: the sample of 29 November",
+"pic": "moon-marble",
+"picture": "a moon rolled like a marble",
+"status": "twin of A14 Eleven Sparks"
+},
+{
+"id": "A37",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Midnight Bolt",
+"badge": "+12",
+"text": "Add 12 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 12
+}
+],
+"maths": "AP + 12",
+"from": "draft v3, 11 December: new",
+"pic": "midnight-bolt",
+"picture": "a bolt shaped like a clock hand at 12",
+"status": "twin of A15 Dozen Darts"
+},
+{
+"id": "A38",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Lucky Thirteen",
+"badge": "+13",
+"text": "Add 13 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 13
+}
+],
+"maths": "AP + 13",
+"from": "draft v3, 11 December: new",
+"pic": "lucky-thirteen",
+"picture": "a beam with 13 stars on it",
+"status": "twin of A16 Thirteen Zaps"
+},
+{
+"id": "A39",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Fourteen Flares",
+"badge": "+14",
+"text": "Add 14 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 14
+}
+],
+"maths": "AP + 14",
+"from": "draft v3, 11 December: new",
+"pic": "fourteen-flares",
+"picture": "two rows of seven bright flares",
+"status": "twin of A17 Double-Seven Ray"
+},
+{
+"id": "A40",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Nebula Punch",
+"badge": "+11",
+"text": "Add 11 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 11
+}
+],
+"maths": "AP + 11",
+"from": "draft v3, 11 December: new",
+"pic": "nebula-punch",
+"picture": "a cloud of gas shaped like a fist",
+"status": "twin of A14 Eleven Sparks"
+},
+{
+"id": "A41",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Full-Crew Fire",
+"badge": "2×",
+"text": "Count your working parts. Add 2 for each one.",
+"ops": [
+{
+"op": "atk_per_part",
+"n": 2
+}
+],
+"maths": "2 x your working parts, then AP + that",
+"from": "draft v3, 11 December: new",
+"pic": "full-crew-fire",
+"picture": "every part of a ship firing one dot",
+"status": "twin of A18 Patrol Pop"
+},
+{
+"id": "D30",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Bubble Wall",
+"badge": "−7",
+"text": "Block 7 of the attack on you. A broken shield comes back with 7 HP.",
+"ops": [
+{
+"op": "block",
+"n": 7
+}
+],
+"maths": "their attack - 7",
+"from": "draft v3, 11 December: the sample of 29 November",
+"pic": "bubble-wall",
+"picture": "a wall of soap bubbles",
+"status": "new effect"
+},
+{
+"id": "D31",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Pillow Planet",
+"badge": "−6",
+"text": "Block 6 of the attack on you. A broken shield comes back with 6 HP.",
+"ops": [
+{
+"op": "block",
+"n": 6
+}
+],
+"maths": "their attack - 6",
+"from": "draft v3, 11 December: the sample of 29 November (was block 5)",
+"pic": "pillow-planet",
+"picture": "a soft planet like a pillow",
+"status": "twin of D13 Foil Screen"
+},
+{
+"id": "D32",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Crater Wall",
+"badge": "−8",
+"text": "Block 8 of the attack on you. A broken shield comes back with 8 HP.",
+"ops": [
+{
+"op": "block",
+"n": 8
+}
+],
+"maths": "their attack - 8",
+"from": "draft v3, 11 December: new",
+"pic": "crater-wall",
+"picture": "the rim of a crater, standing up",
+"status": "twin of D01 Dust Screen"
+},
+{
+"id": "D33",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Fog Bank",
+"badge": "−9",
+"text": "Block 9 of the attack on you. A broken shield comes back with 9 HP.",
+"ops": [
+{
+"op": "block",
+"n": 9
+}
+],
+"maths": "their attack - 9",
+"from": "draft v3, 11 December: new",
+"pic": "fog-bank",
+"picture": "a thick grey fog",
+"status": "twin of D14 Cloud Cover"
+},
+{
+"id": "D34",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Ten-Brick Barrier",
+"badge": "−10",
+"text": "Block 10 of the attack on you. A broken shield comes back with 10 HP.",
+"ops": [
+{
+"op": "block",
+"n": 10
+}
+],
+"maths": "their attack - 10",
+"from": "draft v3, 11 December: new",
+"pic": "ten-brick-barrier",
+"picture": "a wall of ten bricks",
+"status": "twin of D02 Ten-Tile Wall"
+},
+{
+"id": "D35",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Rubber Moon",
+"badge": "−10",
+"text": "Block 10 of the attack on you. A broken shield comes back with 10 HP.",
+"ops": [
+{
+"op": "block",
+"n": 10
+}
+],
+"maths": "their attack - 10",
+"from": "draft v3, 11 December: new",
+"pic": "rubber-moon",
+"picture": "a bouncy moon",
+"status": "twin of D02 Ten-Tile Wall"
+},
+{
+"id": "D36",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Comet Catcher",
+"badge": "−11",
+"text": "Block 11 of the attack on you. A broken shield comes back with 11 HP.",
+"ops": [
+{
+"op": "block",
+"n": 11
+}
+],
+"maths": "their attack - 11",
+"from": "draft v3, 11 December: new",
+"pic": "comet-catcher",
+"picture": "a net catching a comet",
+"status": "twin of D15 Moon Rock Wall"
+},
+{
+"id": "D37",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Twelve-Plate Guard",
+"badge": "−12",
+"text": "Block 12 of the attack on you. A broken shield comes back with 12 HP.",
+"ops": [
+{
+"op": "block",
+"n": 12
+}
+],
+"maths": "their attack - 12",
+"from": "draft v3, 11 December: new",
+"pic": "twelve-plate-guard",
+"picture": "twelve metal plates in a ring",
+"status": "twin of D03 Dozen Deflector"
+},
+{
+"id": "D38",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Star Mesh",
+"badge": "−13",
+"text": "Block 13 of the attack on you. A broken shield comes back with 13 HP.",
+"ops": [
+{
+"op": "block",
+"n": 13
+}
+],
+"maths": "their attack - 13",
+"from": "draft v3, 11 December: new",
+"pic": "star-mesh",
+"picture": "a net woven from starlight",
+"status": "twin of D16 Ice Crystal Wall"
+},
+{
+"id": "D39",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Fortnight Fort",
+"badge": "−14",
+"text": "Block 14 of the attack on you. A broken shield comes back with 14 HP.",
+"ops": [
+{
+"op": "block",
+"n": 14
+}
+],
+"maths": "their attack - 14",
+"from": "draft v3, 11 December: new",
+"pic": "fortnight-fort",
+"picture": "a small fort with 14 flags (two weeks)",
+"status": "twin of D04 Double-Seven Wall"
+},
+{
+"id": "D40",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Quarter-Hour Wall",
+"badge": "−15",
+"text": "Block 15 of the attack on you. A broken shield comes back with 15 HP.",
+"ops": [
+{
+"op": "block",
+"n": 15
+}
+],
+"maths": "their attack - 15",
+"from": "draft v3, 11 December: new",
+"pic": "quarter-hour-wall",
+"picture": "a wall with a clock showing a quarter hour",
+"status": "twin of D05 Subtraction Shield"
+},
+{
+"id": "D41",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Deck Barricade",
+"badge": "3×",
+"text": "Block 3 for each other card in your hand. A broken shield comes back with that many HP.",
+"ops": [
+{
+"op": "block_per_card",
+"n": 3
+}
+],
+"maths": "3 x the cards left in your hand, then their attack - that",
+"from": "draft v3, 11 December: new",
+"pic": "deck-barricade",
+"picture": "cards stacked into a barricade",
+"status": "twin of D17 Card Fence"
+},
+{
+"id": "D42",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Meteor Umbrella",
+"badge": "−12",
+"text": "Block 12 of the attack on you. A broken shield comes back with 12 HP.",
+"ops": [
+{
+"op": "block",
+"n": 12
+}
+],
+"maths": "their attack - 12",
+"from": "draft v3, 11 December: new",
+"pic": "meteor-umbrella",
+"picture": "an umbrella with meteors bouncing off it",
+"status": "twin of D03 Dozen Deflector"
+},
+{
+"id": "D43",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Puff Cloud",
+"badge": "+9",
+"text": "Add 9 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 9
+}
+],
+"maths": "shield + 9",
+"from": "draft v3, 11 December: the sample of 29 November (was shield 5)",
+"pic": "puff-cloud",
+"picture": "a puffy cloud round a shield",
+"status": "new effect"
+},
+{
+"id": "D44",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Silver Skin",
+"badge": "+11",
+"text": "Add 11 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 11
+}
+],
+"maths": "shield + 11",
+"from": "draft v3, 11 December: new",
+"pic": "silver-skin",
+"picture": "a shield with a shiny silver skin",
+"status": "new effect"
+},
+{
+"id": "D45",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Polar Glow",
+"badge": "+13",
+"text": "Add 13 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 13
+}
+],
+"maths": "shield + 13",
+"from": "draft v3, 11 December: new",
+"pic": "polar-glow",
+"picture": "a shield glowing like polar lights",
+"status": "new effect"
+},
+{
+"id": "D46",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Mist Dome",
+"badge": "+14",
+"text": "Add 14 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 14
+}
+],
+"maths": "shield + 14",
+"from": "draft v3, 11 December: new",
+"pic": "mist-dome",
+"picture": "a dome of soft mist",
+"status": "new effect"
+},
+{
+"id": "D47",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Bubble Bloom",
+"badge": "+8",
+"text": "Add 8 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 8
+}
+],
+"maths": "shield + 8",
+"from": "draft v3, 11 December: new",
+"pic": "bubble-bloom",
+"picture": "bubbles opening like a flower",
+"status": "twin of D18 Bubble Patch"
+},
+{
+"id": "D48",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Sky Blanket",
+"badge": "+10",
+"text": "Add 10 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 10
+}
+],
+"maths": "shield + 10",
+"from": "draft v3, 11 December: new",
+"pic": "sky-blanket",
+"picture": "a blanket of sky over a ship",
+"status": "twin of R05 Shield Spark"
+},
+{
+"id": "D49",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Moonbeam Layer",
+"badge": "+10",
+"text": "Add 10 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 10
+}
+],
+"maths": "shield + 10",
+"from": "draft v3, 11 December: new",
+"pic": "moonbeam-layer",
+"picture": "a layer of moonbeams on a shield",
+"status": "twin of R05 Shield Spark"
+},
+{
+"id": "D50",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Starlight Coat",
+"badge": "+12",
+"text": "Add 12 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 12
+}
+],
+"maths": "shield + 12",
+"from": "draft v3, 11 December: new",
+"pic": "starlight-coat",
+"picture": "a coat of starlight",
+"status": "twin of D19 Glow Coat"
+},
+{
+"id": "D51",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Orbit Ring",
+"badge": "+15",
+"text": "Add 15 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 15
+}
+],
+"maths": "shield + 15",
+"from": "draft v3, 11 December: new",
+"pic": "orbit-ring",
+"picture": "a ring circling a ship",
+"status": "twin of R07 Dome Top-Up"
+},
+{
+"id": "D52",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Card Canopy",
+"badge": "3×",
+"text": "Add 3 shield HP for each other card in your hand. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_per_card",
+"n": 3
+}
+],
+"maths": "3 x the cards left in your hand, then shield + that",
+"from": "draft v3, 11 December: new",
+"pic": "card-canopy",
+"picture": "cards spread like an umbrella",
+"status": "twin of R06 Nano Shield"
+},
+{
+"id": "R28",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Sticky Stars",
+"badge": "+11",
+"text": "Repair 11 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 11
+}
+],
+"maths": "part HP + 11",
+"from": "draft v3, 11 December: the sample of 29 November (was repair 4)",
+"pic": "sticky-stars",
+"picture": "star stickers on a dent",
+"status": "new effect"
+},
+{
+"id": "R29",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Space Glue",
+"badge": "+9",
+"text": "Repair 9 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 9
+}
+],
+"maths": "part HP + 9",
+"from": "draft v3, 11 December: new",
+"pic": "space-glue",
+"picture": "a tube of glue",
+"status": "twin of R18 Wrench Spin"
+},
+{
+"id": "R30",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Oil Drop",
+"badge": "+8",
+"text": "Repair 8 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 8
+}
+],
+"maths": "part HP + 8",
+"from": "draft v3, 11 December: new",
+"pic": "oil-drop",
+"picture": "one drop of oil on a gear",
+"status": "twin of R02 Hull Tape"
+},
+{
+"id": "R31",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Nut and Bolt",
+"badge": "+7",
+"text": "Repair 7 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 7
+}
+],
+"maths": "part HP + 7",
+"from": "draft v3, 11 December: new",
+"pic": "nut-and-bolt",
+"picture": "a nut and a bolt",
+"status": "twin of R17 Seven Stitches"
+},
+{
+"id": "R32",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Mending Moth",
+"badge": "+8",
+"text": "Repair 8 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 8
+}
+],
+"maths": "part HP + 8",
+"from": "draft v3, 11 December: new",
+"pic": "mending-moth",
+"picture": "a moth with a needle",
+"status": "twin of R02 Hull Tape"
+},
+{
+"id": "R33",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Spanner Sprite",
+"badge": "+9",
+"text": "Repair 9 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 9
+}
+],
+"maths": "part HP + 9",
+"from": "draft v3, 11 December: new",
+"pic": "spanner-sprite",
+"picture": "a tiny helper riding a spanner",
+"status": "twin of R18 Wrench Spin"
+},
+{
+"id": "R34",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Rivet Robot",
+"badge": "+10",
+"text": "Repair 10 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 10
+}
+],
+"maths": "part HP + 10",
+"from": "draft v3, 11 December: new",
+"pic": "rivet-robot",
+"picture": "a robot with a rivet gun",
+"status": "twin of R03 Repair Bot"
+},
+{
+"id": "R35",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Welding Worm",
+"badge": "+10",
+"text": "Repair 10 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 10
+}
+],
+"maths": "part HP + 10",
+"from": "draft v3, 11 December: new",
+"pic": "welding-worm",
+"picture": "a glowing worm welding a seam",
+"status": "twin of R03 Repair Bot"
+},
+{
+"id": "R36",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Screw Dozen",
+"badge": "+12",
+"text": "Repair 12 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 12
+}
+],
+"maths": "part HP + 12",
+"from": "draft v3, 11 December: new",
+"pic": "screw-dozen",
+"picture": "twelve screws in a box",
+"status": "twin of R04 Dozen Bolts"
+},
+{
+"id": "R37",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Fix-It Fireflies",
+"badge": "+2",
+"text": "Repair 2 HP on every one of your working parts.",
+"ops": [
+{
+"op": "repair_all",
+"n": 2
+}
+],
+"maths": "each part HP + 2",
+"from": "draft v3, 11 December: the sample of 29 November (was 1 on every part)",
+"pic": "fix-it-fireflies",
+"picture": "fireflies landing on every part",
+"status": "twin of R19 Bolt Beetles"
+},
+{
+"id": "R38",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Nanite Mist",
+"badge": "+3",
+"text": "Repair 3 HP on every one of your working parts.",
+"ops": [
+{
+"op": "repair_all",
+"n": 3
+}
+],
+"maths": "each part HP + 3",
+"from": "draft v3, 11 December: new",
+"pic": "nanite-mist",
+"picture": "a mist of tiny robots",
+"status": "twin of R20 Helper Drones"
+},
+{
+"id": "R39",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Shared Spanner",
+"badge": "+10",
+"text": "Share 10 HP between your working parts, any way you like.",
+"ops": [
+{
+"op": "repair_share",
+"n": 10
+}
+],
+"maths": "split 10 into parts, then add each",
+"from": "draft v3, 11 December: new",
+"pic": "shared-spanner",
+"picture": "one spanner passed between hands",
+"status": "twin of R21 Patch Pack"
+},
+{
+"id": "R40",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Tool Swarm",
+"badge": "+2",
+"text": "Repair 2 HP on every one of your working parts.",
+"ops": [
+{
+"op": "repair_all",
+"n": 2
+}
+],
+"maths": "each part HP + 2",
+"from": "draft v3, 11 December: new",
+"pic": "tool-swarm",
+"picture": "a swarm of tiny tools",
+"status": "twin of R19 Bolt Beetles"
+},
+{
+"id": "S12",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Mosquito Cloud",
+"badge": "1×4",
+"text": "Spy! 1 damage to each of four enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 1,
+"parts": 4
+}
+],
+"maths": "four parts, each HP - 1",
+"from": "draft v3, 11 December: the sample of 29 November (Space Mosquito, was 2 on one part)",
+"pic": "mosquito-cloud",
+"picture": "four tiny mosquitoes",
+"status": "new effect"
+},
+{
+"id": "S13",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Pocket Probe",
+"badge": "3",
+"text": "Spy! 3 damage to one enemy part. You choose it.",
+"ops": [
+{
+"op": "spy",
+"n": 3,
+"parts": 1
+}
+],
+"maths": "their part HP - 3",
+"from": "draft v3, 11 December: new",
+"pic": "pocket-probe",
+"picture": "a probe small enough for a pocket",
+"status": "twin of S01 Probe Drone"
+},
+{
+"id": "S14",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Static Bug",
+"badge": "4",
+"text": "Spy! 4 damage to one enemy part. You choose it.",
+"ops": [
+{
+"op": "spy",
+"n": 4,
+"parts": 1
+}
+],
+"maths": "their part HP - 4",
+"from": "draft v3, 11 December: new",
+"pic": "static-bug",
+"picture": "a bug crackling with static",
+"status": "twin of S02 Sneak Circuit"
+},
+{
+"id": "S15",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Dust Gnats",
+"badge": "1×3",
+"text": "Spy! 1 damage to each of three enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 1,
+"parts": 3
+}
+],
+"maths": "three parts, each HP - 1",
+"from": "draft v3, 11 December: new",
+"pic": "dust-gnats",
+"picture": "three specks of dust with wings",
+"status": "twin of S08 Tick Bug"
+},
+{
+"id": "S16",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Twin Gnats",
+"badge": "2+2",
+"text": "Spy! 2 damage to each of two enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 2,
+"parts": 2
+}
+],
+"maths": "two parts, each HP - 2",
+"from": "draft v3, 11 December: new",
+"pic": "twin-gnats",
+"picture": "two gnats side by side",
+"status": "twin of S03 Twin Probes"
+},
+{
+"id": "A42",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Seventeen Stars",
+"badge": "+17",
+"text": "Add 17 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 17
+}
+],
+"maths": "AP + 17",
+"from": "draft v3, 11 December: new",
+"pic": "seventeen-stars",
+"picture": "a beam made of 17 stars",
+"status": "new effect"
+},
+{
+"id": "A43",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Supernova Sneeze",
+"badge": "+19",
+"text": "Add 19 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 19
+}
+],
+"maths": "AP + 19",
+"from": "draft v3, 11 December: the sample of 29 November",
+"pic": "supernova-sneeze",
+"picture": "a star sneezing out a blast",
+"status": "new effect"
+},
+{
+"id": "A44",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Three-Week Blast",
+"badge": "+21",
+"text": "Add 21 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 21
+}
+],
+"maths": "AP + 21",
+"from": "draft v3, 11 December: new",
+"pic": "three-week-blast",
+"picture": "a calendar of three weeks, blasting",
+"status": "new effect"
+},
+{
+"id": "A45",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Comet Cannonball",
+"badge": "+22",
+"text": "Add 22 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 22
+}
+],
+"maths": "AP + 22",
+"from": "draft v3, 11 December: the sample of 29 November",
+"pic": "comet-cannonball",
+"picture": "a comet fired from a cannon",
+"status": "new effect"
+},
+{
+"id": "A46",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Prime Thunder",
+"badge": "+23",
+"text": "Add 23 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 23
+}
+],
+"maths": "AP + 23",
+"from": "draft v3, 11 December: new",
+"pic": "prime-thunder",
+"picture": "a thunderbolt with 23 on it",
+"status": "new effect"
+},
+{
+"id": "A47",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Thirteen Doubled",
+"badge": "+26",
+"text": "Add 26 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 26
+}
+],
+"maths": "AP + 26",
+"from": "draft v3, 11 December: new",
+"pic": "thirteen-doubled",
+"picture": "two beams of 13 side by side",
+"status": "new effect"
+},
+{
+"id": "A48",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Four-Week Flare",
+"badge": "+28",
+"text": "Add 28 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 28
+}
+],
+"maths": "AP + 28",
+"from": "draft v3, 11 December: new",
+"pic": "four-week-flare",
+"picture": "four rows of seven flares",
+"status": "new effect"
+},
+{
+"id": "D53",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Comet Ice Shelf",
+"badge": "−19",
+"text": "Block 19 of the attack on you. A broken shield comes back with 19 HP.",
+"ops": [
+{
+"op": "block",
+"n": 19
+}
+],
+"maths": "their attack - 19",
+"from": "draft v3, 11 December: new",
+"pic": "comet-ice-shelf",
+"picture": "a shelf of comet ice",
+"status": "new effect"
+},
+{
+"id": "D54",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Double-Eleven Wall",
+"badge": "−22",
+"text": "Block 22 of the attack on you. A broken shield comes back with 22 HP.",
+"ops": [
+{
+"op": "block",
+"n": 22
+}
+],
+"maths": "their attack - 22",
+"from": "draft v3, 11 December: new",
+"pic": "double-eleven-wall",
+"picture": "two walls of 11 bricks",
+"status": "new effect"
+},
+{
+"id": "D55",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Iceberg Wall",
+"badge": "−24",
+"text": "Block 24 of the attack on you. A broken shield comes back with 24 HP.",
+"ops": [
+{
+"op": "block",
+"n": 24
+}
+],
+"maths": "their attack - 24",
+"from": "draft v3, 11 December: the sample of 29 November",
+"pic": "iceberg-wall",
+"picture": "a huge iceberg",
+"status": "new effect"
+},
+{
+"id": "D56",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Triple-Nine Wall",
+"badge": "−27",
+"text": "Block 27 of the attack on you. A broken shield comes back with 27 HP.",
+"ops": [
+{
+"op": "block",
+"n": 27
+}
+],
+"maths": "their attack - 27",
+"from": "draft v3, 11 December: new",
+"pic": "triple-nine-wall",
+"picture": "three walls of nine bricks",
+"status": "new effect"
+},
+{
+"id": "D57",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Aurora Curtain",
+"badge": "+22",
+"text": "Add 22 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 22
+}
+],
+"maths": "shield + 22",
+"from": "draft v3, 11 December: the sample of 29 November (was shield 18)",
+"pic": "aurora-curtain",
+"picture": "a curtain of green and pink light",
+"status": "new effect"
+},
+{
+"id": "D58",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Two-Dozen Dome",
+"badge": "+24",
+"text": "Add 24 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 24
+}
+],
+"maths": "shield + 24",
+"from": "draft v3, 11 December: new",
+"pic": "two-dozen-dome",
+"picture": "a dome made of 24 panels",
+"status": "new effect"
+},
+{
+"id": "D59",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Moonlit Dome",
+"badge": "+28",
+"text": "Add 28 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 28
+}
+],
+"maths": "shield + 28",
+"from": "draft v3, 11 December: new",
+"pic": "moonlit-dome",
+"picture": "a dome shining under a full moon",
+"status": "new effect"
+},
+{
+"id": "S17",
+"group": "battle card",
+"type": "spy",
+"rarity": "rare",
+"name": "Shadow Sparrows",
+"badge": "2×4",
+"text": "Spy! 2 damage to each of four enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 2,
+"parts": 4
+}
+],
+"maths": "four parts, each HP - 2",
+"from": "draft v3, 11 December: the sample of 29 November (was 5 on two parts)",
+"pic": "shadow-sparrows",
+"picture": "four dark little birds",
+"status": "new effect"
+},
+{
+"id": "S18",
+"group": "battle card",
+"type": "spy",
+"rarity": "rare",
+"name": "Silent Comet",
+"badge": "8",
+"text": "Spy! 8 damage to one enemy part. You choose it.",
+"ops": [
+{
+"op": "spy",
+"n": 8,
+"parts": 1
+}
+],
+"maths": "their part HP - 8",
+"from": "draft v3, 11 December: new",
+"pic": "silent-comet",
+"picture": "a dark comet with no tail",
+"status": "new effect"
+},
+{
+"id": "A49",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Parry Eight",
+"badge": "+8",
+"text": "Add 8 to your attack. Block 8. A broken shield comes back with 8 HP.",
+"ops": [
+{
+"op": "atk_add",
+"n": 8
+},
+{
+"op": "block",
+"n": 8
+}
+],
+"maths": "AP + 8, and their attack - 8",
+"from": "draft v3, 11 December: new",
+"pic": "parry-eight",
+"picture": "a ship firing and blocking at once",
+"status": "new effect",
+"needs": "Needs Weapons and Shield Generator"
+},
+{
+"id": "A50",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Strike and Shelter",
+"badge": "+12",
+"text": "Add 12 to your attack. Block 6. A broken shield comes back with 6 HP.",
+"ops": [
+{
+"op": "atk_add",
+"n": 12
+},
+{
+"op": "block",
+"n": 6
+}
+],
+"maths": "AP + 12, and their attack - 6",
+"from": "draft v3, 11 December: new",
+"pic": "strike-and-shelter",
+"picture": "a ship firing from behind a rock",
+"status": "new effect",
+"needs": "Needs Weapons and Shield Generator"
+},
+{
+"id": "A51",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Zap and Patch",
+"badge": "+15",
+"text": "Add 15 to your attack. Repair 5 HP on one working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 15
+},
+{
+"op": "repair_one",
+"n": 5
+}
+],
+"maths": "AP + 15, and one part + 5",
+"from": "draft v3, 11 December: the sample of 29 November (was repair 3)",
+"pic": "zap-and-patch",
+"picture": "a zap and a sticking plaster",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "A52",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Blast and Bandage",
+"badge": "+12",
+"text": "Add 12 to your attack. Repair 6 HP on one working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 12
+},
+{
+"op": "repair_one",
+"n": 6
+}
+],
+"maths": "AP + 12, and one part + 6",
+"from": "draft v3, 11 December: new",
+"pic": "blast-and-bandage",
+"picture": "a blast with a bandage beside it",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "A53",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Lucky Sevens",
+"badge": "+7",
+"text": "Add 7 to your attack. Repair 7 HP on one working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 7
+},
+{
+"op": "repair_one",
+"n": 7
+}
+],
+"maths": "AP + 7, and one part + 7",
+"from": "draft v3, 11 December: new",
+"pic": "lucky-sevens",
+"picture": "two sevens: one a beam, one a heart",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "A54",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Crew Cheer",
+"badge": "+10",
+"text": "Add 10 to your attack. Repair 2 HP on every working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 10
+},
+{
+"op": "repair_all",
+"n": 2
+}
+],
+"maths": "AP + 10, and each part + 2",
+"from": "draft v3, 11 December: new",
+"pic": "crew-cheer",
+"picture": "a crew cheering, small hearts round them",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "A55",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Fleet Song",
+"badge": "+6",
+"text": "Add 6 to your attack. Repair 3 HP on every working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 6
+},
+{
+"op": "repair_all",
+"n": 3
+}
+],
+"maths": "AP + 6, and each part + 3",
+"from": "draft v3, 11 December: new",
+"pic": "fleet-song",
+"picture": "ships singing, with music notes and hearts",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "D60",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Shoot and Shine",
+"badge": "+10",
+"text": "Main Shield +10. A broken shield comes back. Add 10 to your attack.",
+"ops": [
+{
+"op": "shield_add",
+"n": 10
+},
+{
+"op": "atk_add",
+"n": 10
+}
+],
+"maths": "shield + 10, and AP + 10",
+"from": "draft v3, 11 December: new",
+"pic": "shoot-and-shine",
+"picture": "a ship firing while its shield shines",
+"status": "new effect",
+"needs": "Needs Shield Generator and Weapons"
+},
+{
+"id": "D61",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Dome and Dart",
+"badge": "+15",
+"text": "Main Shield +15. A broken shield comes back. Add 5 to your attack.",
+"ops": [
+{
+"op": "shield_add",
+"n": 15
+},
+{
+"op": "atk_add",
+"n": 5
+}
+],
+"maths": "shield + 15, and AP + 5",
+"from": "draft v3, 11 December: new",
+"pic": "dome-and-dart",
+"picture": "a dart flying out of a dome",
+"status": "new effect",
+"needs": "Needs Shield Generator and Weapons"
+},
+{
+"id": "D62",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Brace and Mend",
+"badge": "−10",
+"text": "Block 10. A broken shield comes back with 10 HP. Repair 10 HP on one working part.",
+"ops": [
+{
+"op": "block",
+"n": 10
+},
+{
+"op": "repair_one",
+"n": 10
+}
+],
+"maths": "their attack - 10, and one part + 10",
+"from": "draft v3, 11 December: new",
+"pic": "brace-and-mend",
+"picture": "a wall with a wrench leaning on it",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D63",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Wall and Wrench",
+"badge": "−12",
+"text": "Block 12. A broken shield comes back with 12 HP. Repair 6 HP on one working part.",
+"ops": [
+{
+"op": "block",
+"n": 12
+},
+{
+"op": "repair_one",
+"n": 6
+}
+],
+"maths": "their attack - 12, and one part + 6",
+"from": "draft v3, 11 December: new",
+"pic": "wall-and-wrench",
+"picture": "a wall and a wrench",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D64",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Huddle Up",
+"badge": "−6",
+"text": "Block 6. A broken shield comes back with 6 HP. Repair 3 HP on every working part.",
+"ops": [
+{
+"op": "block",
+"n": 6
+},
+{
+"op": "repair_all",
+"n": 3
+}
+],
+"maths": "their attack - 6, and each part + 3",
+"from": "draft v3, 11 December: new",
+"pic": "huddle-up",
+"picture": "parts huddled behind a wall",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D65",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Dome Doctor",
+"badge": "+12",
+"text": "Main Shield +12. A broken shield comes back. Repair 6 HP on one working part.",
+"ops": [
+{
+"op": "shield_add",
+"n": 12
+},
+{
+"op": "repair_one",
+"n": 6
+}
+],
+"maths": "shield + 12, and one part + 6",
+"from": "draft v3, 11 December: new",
+"pic": "dome-doctor",
+"picture": "a doctor fixing a dome",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D66",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Glow and Grow",
+"badge": "+10",
+"text": "Main Shield +10. A broken shield comes back. Repair 2 HP on every working part.",
+"ops": [
+{
+"op": "shield_add",
+"n": 10
+},
+{
+"op": "repair_all",
+"n": 2
+}
+],
+"maths": "shield + 10, and each part + 2",
+"from": "draft v3, 11 December: new",
+"pic": "glow-and-grow",
+"picture": "a glowing shield with sprouting hearts",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "A56",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Star Pinball",
+"badge": "+7",
+"text": "Add 7 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 7
+}
+],
+"maths": "AP + 7",
+"from": "draft v3, 11 December: new",
+"pic": "star-pinball",
+"picture": "a ship bouncing a star like a pinball",
+"status": "twin of A03 Odd Rocket"
+},
+{
+"id": "A57",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Rocket Relay",
+"badge": "+9",
+"text": "Add 9 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 9
+}
+],
+"maths": "AP + 9",
+"from": "draft v3, 11 December: new",
+"pic": "rocket-relay",
+"picture": "two rockets passing a spark",
+"status": "twin of A05 Nine-Star Burst"
+},
+{
+"id": "A58",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Laser Lasso",
+"badge": "+10",
+"text": "Add 10 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 10
+}
+],
+"maths": "AP + 10",
+"from": "draft v3, 11 December: new",
+"pic": "laser-lasso",
+"picture": "a loop of laser light",
+"status": "twin of A06 Tens Torpedo"
+},
+{
+"id": "A59",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Sunflare Shot",
+"badge": "+11",
+"text": "Add 11 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 11
+}
+],
+"maths": "AP + 11",
+"from": "draft v3, 11 December: new",
+"pic": "sunflare-shot",
+"picture": "a shot of sun flare",
+"status": "twin of A14 Eleven Sparks"
+},
+{
+"id": "A60",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Clockwise Cannon",
+"badge": "+12",
+"text": "Add 12 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 12
+}
+],
+"maths": "AP + 12",
+"from": "draft v3, 11 December: new",
+"pic": "clockwise-cannon",
+"picture": "a cannon turning like a clock hand to 12",
+"status": "twin of A15 Dozen Darts"
+},
+{
+"id": "A61",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Squadron Salute",
+"badge": "2×",
+"text": "Count your working parts. Add 2 for each one.",
+"ops": [
+{
+"op": "atk_per_part",
+"n": 2
+}
+],
+"maths": "2 x your working parts, then AP + that",
+"from": "draft v3, 11 December: new",
+"pic": "squadron-salute",
+"picture": "every part saluting with a spark",
+"status": "twin of A18 Patrol Pop"
+},
+{
+"id": "D67",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Snow Fort",
+"badge": "−8",
+"text": "Block 8 of the attack on you. A broken shield comes back with 8 HP.",
+"ops": [
+{
+"op": "block",
+"n": 8
+}
+],
+"maths": "their attack - 8",
+"from": "draft v3, 11 December: new",
+"pic": "snow-fort",
+"picture": "a fort of space snow",
+"status": "twin of D01 Dust Screen"
+},
+{
+"id": "D68",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Cushion Comet",
+"badge": "−9",
+"text": "Block 9 of the attack on you. A broken shield comes back with 9 HP.",
+"ops": [
+{
+"op": "block",
+"n": 9
+}
+],
+"maths": "their attack - 9",
+"from": "draft v3, 11 December: new",
+"pic": "cushion-comet",
+"picture": "a comet as soft as a cushion",
+"status": "twin of D14 Cloud Cover"
+},
+{
+"id": "D69",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Tin-Can Wall",
+"badge": "−10",
+"text": "Block 10 of the attack on you. A broken shield comes back with 10 HP.",
+"ops": [
+{
+"op": "block",
+"n": 10
+}
+],
+"maths": "their attack - 10",
+"from": "draft v3, 11 December: new",
+"pic": "tin-can-wall",
+"picture": "a wall of ten tin cans",
+"status": "twin of D02 Ten-Tile Wall"
+},
+{
+"id": "D70",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Hedge of Stars",
+"badge": "−11",
+"text": "Block 11 of the attack on you. A broken shield comes back with 11 HP.",
+"ops": [
+{
+"op": "block",
+"n": 11
+}
+],
+"maths": "their attack - 11",
+"from": "draft v3, 11 December: new",
+"pic": "hedge-of-stars",
+"picture": "a hedge with stars for leaves",
+"status": "twin of D15 Moon Rock Wall"
+},
+{
+"id": "D71",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Egg-Box Wall",
+"badge": "−12",
+"text": "Block 12 of the attack on you. A broken shield comes back with 12 HP.",
+"ops": [
+{
+"op": "block",
+"n": 12
+}
+],
+"maths": "their attack - 12",
+"from": "draft v3, 11 December: new",
+"pic": "egg-box-wall",
+"picture": "a wall shaped like a box of 12 eggs",
+"status": "twin of D03 Dozen Deflector"
+},
+{
+"id": "D72",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Nebula Net",
+"badge": "−13",
+"text": "Block 13 of the attack on you. A broken shield comes back with 13 HP.",
+"ops": [
+{
+"op": "block",
+"n": 13
+}
+],
+"maths": "their attack - 13",
+"from": "draft v3, 11 December: new",
+"pic": "nebula-net",
+"picture": "a net of glowing gas",
+"status": "twin of D16 Ice Crystal Wall"
+},
+{
+"id": "D73",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Soap Film",
+"badge": "+8",
+"text": "Add 8 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 8
+}
+],
+"maths": "shield + 8",
+"from": "draft v3, 11 December: new",
+"pic": "soap-film",
+"picture": "a shining soap film over a shield",
+"status": "twin of D18 Bubble Patch"
+},
+{
+"id": "D74",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Sunrise Shell",
+"badge": "+10",
+"text": "Add 10 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 10
+}
+],
+"maths": "shield + 10",
+"from": "draft v3, 11 December: new",
+"pic": "sunrise-shell",
+"picture": "a shell glowing like sunrise",
+"status": "twin of R05 Shield Spark"
+},
+{
+"id": "D75",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Halo Bloom",
+"badge": "+12",
+"text": "Add 12 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 12
+}
+],
+"maths": "shield + 12",
+"from": "draft v3, 11 December: new",
+"pic": "halo-bloom",
+"picture": "a halo opening like a flower",
+"status": "twin of D19 Glow Coat"
+},
+{
+"id": "D76",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Crystal Coat",
+"badge": "+15",
+"text": "Add 15 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 15
+}
+],
+"maths": "shield + 15",
+"from": "draft v3, 11 December: new",
+"pic": "crystal-coat",
+"picture": "a coat of crystal on a shield",
+"status": "twin of R07 Dome Top-Up"
+},
+{
+"id": "R41",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Patch Puppy",
+"badge": "+7",
+"text": "Repair 7 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 7
+}
+],
+"maths": "part HP + 7",
+"from": "draft v3, 11 December: new",
+"pic": "patch-puppy",
+"picture": "a robot puppy carrying a patch",
+"status": "twin of R17 Seven Stitches"
+},
+{
+"id": "R42",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Bolt Buddy",
+"badge": "+8",
+"text": "Repair 8 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 8
+}
+],
+"maths": "part HP + 8",
+"from": "draft v3, 11 December: new",
+"pic": "bolt-buddy",
+"picture": "a friendly bolt with arms",
+"status": "twin of R02 Hull Tape"
+},
+{
+"id": "R43",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Gear Grease",
+"badge": "+9",
+"text": "Repair 9 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 9
+}
+],
+"maths": "part HP + 9",
+"from": "draft v3, 11 December: new",
+"pic": "gear-grease",
+"picture": "a tin of grease on a gear",
+"status": "twin of R18 Wrench Spin"
+},
+{
+"id": "R44",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Tool Belt",
+"badge": "+10",
+"text": "Repair 10 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 10
+}
+],
+"maths": "part HP + 10",
+"from": "draft v3, 11 December: new",
+"pic": "tool-belt",
+"picture": "a belt with ten tools",
+"status": "twin of R03 Repair Bot"
+},
+{
+"id": "R45",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Tape Spinner",
+"badge": "+11",
+"text": "Repair 11 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 11
+}
+],
+"maths": "part HP + 11",
+"from": "draft v3, 11 December: new",
+"pic": "tape-spinner",
+"picture": "a roll of tape spinning",
+"status": "twin of R28 Sticky Stars"
+},
+{
+"id": "R46",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Cheer Squad",
+"badge": "+3",
+"text": "Repair 3 HP on every one of your working parts.",
+"ops": [
+{
+"op": "repair_all",
+"n": 3
+}
+],
+"maths": "each part HP + 3",
+"from": "draft v3, 11 December: new",
+"pic": "cheer-squad",
+"picture": "little robots cheering on every part",
+"status": "twin of R20 Helper Drones"
+},
+{
+"id": "S19",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Peek Drone",
+"badge": "3",
+"text": "Spy! 3 damage to one enemy part. You choose it.",
+"ops": [
+{
+"op": "spy",
+"n": 3,
+"parts": 1
+}
+],
+"maths": "their part HP - 3",
+"from": "draft v3, 11 December: new",
+"pic": "peek-drone",
+"picture": "a drone peeking round a corner",
+"status": "twin of S01 Probe Drone"
+},
+{
+"id": "S20",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Static Twins",
+"badge": "2+2",
+"text": "Spy! 2 damage to each of two enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 2,
+"parts": 2
+}
+],
+"maths": "two parts, each HP - 2",
+"from": "draft v3, 11 December: new",
+"pic": "static-twins",
+"picture": "two crackling sparks",
+"status": "twin of S03 Twin Probes"
+},
+{
+"id": "S21",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Gremlin Dust",
+"badge": "1×3",
+"text": "Spy! 1 damage to each of three enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 1,
+"parts": 3
+}
+],
+"maths": "three parts, each HP - 1",
+"from": "draft v3, 11 December: new",
+"pic": "gremlin-dust",
+"picture": "a pinch of sparkling dust",
+"status": "twin of S08 Tick Bug"
+},
+{
+"id": "A62",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Triple-Nine Strike",
+"badge": "+27",
+"text": "Add 27 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 27
+}
+],
+"maths": "AP + 27",
+"from": "draft v3, 11 December: new",
+"pic": "triple-nine-strike",
+"picture": "three beams of nine",
+"status": "new effect"
+},
+{
+"id": "A63",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Leap-Day Blast",
+"badge": "+29",
+"text": "Add 29 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 29
+}
+],
+"maths": "AP + 29",
+"from": "draft v3, 11 December: new",
+"pic": "leap-day-blast",
+"picture": "a calendar page for 29 February, blasting",
+"status": "new effect"
+},
+{
+"id": "D77",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Three-Week Wall",
+"badge": "−21",
+"text": "Block 21 of the attack on you. A broken shield comes back with 21 HP.",
+"ops": [
+{
+"op": "block",
+"n": 21
+}
+],
+"maths": "their attack - 21",
+"from": "draft v3, 11 December: new",
+"pic": "three-week-wall",
+"picture": "a wall of three rows of seven",
+"status": "new effect"
+},
+{
+"id": "D78",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Glacier Gate",
+"badge": "−23",
+"text": "Block 23 of the attack on you. A broken shield comes back with 23 HP.",
+"ops": [
+{
+"op": "block",
+"n": 23
+}
+],
+"maths": "their attack - 23",
+"from": "draft v3, 11 December: new",
+"pic": "glacier-gate",
+"picture": "a gate of blue ice",
+"status": "new effect"
+},
+{
+"id": "D79",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Alphabet Wall",
+"badge": "−26",
+"text": "Block 26 of the attack on you. A broken shield comes back with 26 HP.",
+"ops": [
+{
+"op": "block",
+"n": 26
+}
+],
+"maths": "their attack - 26",
+"from": "draft v3, 11 December: new",
+"pic": "alphabet-wall",
+"picture": "a wall of 26 letter blocks",
+"status": "new effect"
+},
+{
+"id": "D80",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "February Fort",
+"badge": "−28",
+"text": "Block 28 of the attack on you. A broken shield comes back with 28 HP.",
+"ops": [
+{
+"op": "block",
+"n": 28
+}
+],
+"maths": "their attack - 28",
+"from": "draft v3, 11 December: new",
+"pic": "february-fort",
+"picture": "a fort with 28 windows",
+"status": "new effect"
+},
+{
+"id": "D81",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Dice Dome",
+"badge": "+21",
+"text": "Add 21 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 21
+}
+],
+"maths": "shield + 21",
+"from": "draft v3, 11 December: new",
+"pic": "dice-dome",
+"picture": "a dome dotted like a dice (21 dots)",
+"status": "new effect"
+},
+{
+"id": "D82",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Twin Thirteen Dome",
+"badge": "+26",
+"text": "Add 26 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 26
+}
+],
+"maths": "shield + 26",
+"from": "draft v3, 11 December: new",
+"pic": "twin-thirteen-dome",
+"picture": "two domes of 13 panels",
+"status": "new effect"
+},
+{
+"id": "A64",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Nine and Nine",
+"badge": "+9",
+"text": "Add 9 to your attack. Block 9. A broken shield comes back with 9 HP.",
+"ops": [
+{
+"op": "atk_add",
+"n": 9
+},
+{
+"op": "block",
+"n": 9
+}
+],
+"maths": "AP + 9, and their attack - 9",
+"from": "draft v3, 11 December: new",
+"pic": "nine-and-nine",
+"picture": "a ship firing nine and blocking nine",
+"status": "new effect",
+"needs": "Needs Weapons and Shield Generator"
+},
+{
+"id": "A65",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Double and Half",
+"badge": "+14",
+"text": "Add 14 to your attack. Block 7. A broken shield comes back with 7 HP.",
+"ops": [
+{
+"op": "atk_add",
+"n": 14
+},
+{
+"op": "block",
+"n": 7
+}
+],
+"maths": "AP + 14, and their attack - 7",
+"from": "draft v3, 11 December: new",
+"pic": "double-and-half",
+"picture": "a big beam and a small wall",
+"status": "new effect",
+"needs": "Needs Weapons and Shield Generator"
+},
+{
+"id": "A66",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Tens Twice",
+"badge": "+10",
+"text": "Add 10 to your attack. Repair 10 HP on one working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 10
+},
+{
+"op": "repair_one",
+"n": 10
+}
+],
+"maths": "AP + 10, and one part + 10",
+"from": "draft v3, 11 December: new",
+"pic": "tens-twice",
+"picture": "a beam and a heart, each with 10",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "A67",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Rally Horn",
+"badge": "+8",
+"text": "Add 8 to your attack. Repair 2 HP on every working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 8
+},
+{
+"op": "repair_all",
+"n": 2
+}
+],
+"maths": "AP + 8, and each part + 2",
+"from": "draft v3, 11 December: new",
+"pic": "rally-horn",
+"picture": "a horn calling the crew",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "A68",
+"group": "battle card",
+"type": "attack",
+"rarity": "rare",
+"name": "Crew Chorus",
+"badge": "+4",
+"text": "Add 4 to your attack. Repair 3 HP on every working part.",
+"ops": [
+{
+"op": "atk_add",
+"n": 4
+},
+{
+"op": "repair_all",
+"n": 3
+}
+],
+"maths": "AP + 4, and each part + 3",
+"from": "draft v3, 11 December: new",
+"pic": "crew-chorus",
+"picture": "a crew singing while firing",
+"status": "new effect",
+"needs": "Needs Weapons and Power Module"
+},
+{
+"id": "D83",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Steady Eights",
+"badge": "−8",
+"text": "Block 8. A broken shield comes back with 8 HP. Repair 8 HP on one working part.",
+"ops": [
+{
+"op": "block",
+"n": 8
+},
+{
+"op": "repair_one",
+"n": 8
+}
+],
+"maths": "their attack - 8, and one part + 8",
+"from": "draft v3, 11 December: new",
+"pic": "steady-eights",
+"picture": "a wall and a heart, each with 8",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D84",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Shelter and Splint",
+"badge": "−14",
+"text": "Block 14. A broken shield comes back with 14 HP. Repair 7 HP on one working part.",
+"ops": [
+{
+"op": "block",
+"n": 14
+},
+{
+"op": "repair_one",
+"n": 7
+}
+],
+"maths": "their attack - 14, and one part + 7",
+"from": "draft v3, 11 December: new",
+"pic": "shelter-and-splint",
+"picture": "a shelter and a splint",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D85",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Dome and Dressing",
+"badge": "+8",
+"text": "Main Shield +8. A broken shield comes back. Repair 8 HP on one working part.",
+"ops": [
+{
+"op": "shield_add",
+"n": 8
+},
+{
+"op": "repair_one",
+"n": 8
+}
+],
+"maths": "shield + 8, and one part + 8",
+"from": "draft v3, 11 December: new",
+"pic": "dome-and-dressing",
+"picture": "a dome with a bandage",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D86",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Sunny Dome",
+"badge": "+12",
+"text": "Main Shield +12. A broken shield comes back. Repair 3 HP on every working part.",
+"ops": [
+{
+"op": "shield_add",
+"n": 12
+},
+{
+"op": "repair_all",
+"n": 3
+}
+],
+"maths": "shield + 12, and each part + 3",
+"from": "draft v3, 11 December: new",
+"pic": "sunny-dome",
+"picture": "a sunny dome with small hearts",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "D87",
+"group": "battle card",
+"type": "defence",
+"rarity": "rare",
+"name": "Hold Fast",
+"badge": "−12",
+"text": "Block 12. A broken shield comes back with 12 HP. Repair 2 HP on every working part.",
+"ops": [
+{
+"op": "block",
+"n": 12
+},
+{
+"op": "repair_all",
+"n": 2
+}
+],
+"maths": "their attack - 12, and each part + 2",
+"from": "draft v3, 11 December: new",
+"pic": "hold-fast",
+"picture": "a ship holding on tight",
+"status": "new effect",
+"needs": "Needs Shield Generator and Power Module"
+},
+{
+"id": "S22",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Meteor Shower",
+"badge": "5×4",
+"text": "Spy! 5 damage to each of four enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 5,
+"parts": 4
+}
+],
+"maths": "four parts, each HP - 5",
+"from": "draft v3, 11 December: new",
+"pic": "meteor-shower",
+"picture": "four meteors falling at once",
+"status": "new effect"
+},
+{
+"id": "A69",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Quantum Overload",
+"badge": "+80",
+"text": "Add 80 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 80
+}
+],
+"maths": "AP + 80",
+"from": "draft v3, 11 December: the sample of 29 November; Marc's 2023 epic",
+"pic": "quantum-overload",
+"picture": "a cannon glowing white-hot",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "A70",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Black Hole Blast",
+"badge": "+50",
+"text": "Add 50 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 50
+}
+],
+"maths": "AP + 50",
+"from": "draft v3, 11 December: Marc's 2023 Black Hole Bomb, without the card throw",
+"pic": "black-hole-blast",
+"picture": "a blast pulled out of a black hole",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "S23",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Galaxy Grater",
+"badge": "8×3",
+"text": "Spy! 8 damage to each of three enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 8,
+"parts": 3
+}
+],
+"maths": "three parts, each HP - 8",
+"from": "draft v3, 11 December: Marc's 2023 epic (10 on three parts); the sample's 9 on three, now 8",
+"pic": "galaxy-grater",
+"picture": "a spinning galaxy with grater teeth",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "R47",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Auto-Repair System",
+"badge": "+15",
+"text": "Repair 15 HP on every one of your working parts.",
+"ops": [
+{
+"op": "repair_all",
+"n": 15
+}
+],
+"maths": "each part HP + 15",
+"from": "draft v3, 11 December: the sample of 29 November; Marc's 2023 epic",
+"pic": "auto-repair-system",
+"picture": "robot arms fixing every part",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "D88",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Cosmic Barrier",
+"badge": "+40",
+"text": "Add 40 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 40
+}
+],
+"maths": "shield + 40",
+"from": "draft v3, 11 December: Marc's 2023 epic",
+"pic": "cosmic-barrier",
+"picture": "a huge shield of stars",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "D89",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Subtraction Sovereign",
+"badge": "−50",
+"text": "Block 50 of the attack on you. A broken shield comes back with 50 HP.",
+"ops": [
+{
+"op": "block",
+"n": 50
+}
+],
+"maths": "their attack - 50",
+"from": "draft v3, 11 December: Marc's 2023 epic",
+"pic": "subtraction-sovereign",
+"picture": "a crown with a minus sign on it",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "S24",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Starburst Swarm",
+"badge": "6×5",
+"text": "Spy! 6 damage to every enemy part.",
+"ops": [
+{
+"op": "spy",
+"n": 6,
+"parts": 5
+}
+],
+"maths": "every part HP - 6",
+"from": "draft v3, 11 December: the plan of 29 November (Supernova: 6 on every part)",
+"pic": "starburst-swarm",
+"picture": "a star bursting into five sparks",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "R48",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Star Surgeon",
+"badge": "+50",
+"text": "Repair 50 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 50
+}
+],
+"maths": "part HP + 50",
+"from": "draft v3, 11 December: new (a part never goes past its full HP)",
+"pic": "star-surgeon",
+"picture": "a surgeon robot with a star on its cap",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "A71",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Fleet Barrage",
+"badge": "10×",
+"text": "Count your working parts. Add 10 for each one.",
+"ops": [
+{
+"op": "atk_per_part",
+"n": 10
+}
+],
+"maths": "10 x your working parts, then AP + that",
+"from": "draft v3, 11 December: new (10 for each working part: up to 50)",
+"pic": "fleet-barrage",
+"picture": "every part of a ship firing a big shot",
+"status": "needs a set rule (Marc)"
+},
+{
+"id": "X08",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Triple Drive",
+"badge": "×3",
+"text": "Triple your ship's AP for this attack.",
+"ops": [
+{
+"op": "atk_triple"
+}
+],
+"maths": "",
+"new_step": "multiply the AP by 3 (Doubling Drive does 2)",
+"from": "draft v3, 11 December: idea X08; Marc 2023 (Prime Number Powerhouse); the sample",
+"pic": "triple-drive",
+"picture": "three cannons firing as one",
+"status": "new step (Marc)"
+},
+{
+"id": "A72",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Comet Volley",
+"badge": "5+5",
+"text": "You attack. Then 2 more hits of 5 go past the enemy shield.",
+"ops": [
+{
+"op": "atk_volley",
+"n": 5,
+"parts": 2
+}
+],
+"maths": "",
+"new_step": "extra hits after the attack that go past the Main Shield",
+"from": "draft v3, 11 December: the plan; the sample",
+"pic": "comet-volley",
+"picture": "a big comet and two small ones",
+"status": "new step (Marc)"
+},
+{
+"id": "A73",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Turnabout",
+"badge": "+AP",
+"text": "Add the enemy ship's AP to your attack.",
+"ops": [
+{
+"op": "atk_foe_ap"
+}
+],
+"maths": "",
+"new_step": "read the other ship's AP into your attack",
+"from": "draft v3, 11 December: the plan",
+"pic": "turnabout",
+"picture": "two arrows turning round",
+"status": "new step (Marc)"
+},
+{
+"id": "D90",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Shield Swap",
+"badge": "swap",
+"text": "Your Main Shield and the enemy Main Shield change places.",
+"ops": [
+{
+"op": "shield_swap"
+}
+],
+"maths": "",
+"new_step": "swap the two Main Shield numbers",
+"from": "draft v3, 11 December: the plan; the sample",
+"pic": "shield-swap",
+"picture": "two shields trading places",
+"status": "new step (Marc)"
+},
+{
+"id": "S25",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Ten-or-Less",
+"badge": "≤10",
+"text": "Spy! Every enemy part with 10 HP or less goes to 0.",
+"ops": [
+{
+"op": "spy_cut",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "a Spy that compares each part with a number",
+"from": "draft v3, 11 December: the plan",
+"pic": "ten-or-less",
+"picture": "a ruler cutting at 10",
+"status": "new step (Marc)"
+},
+{
+"id": "X06",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Mirror Moon",
+"badge": "½",
+"text": "Half of the attack on you turns round and hits the attacker.",
+"ops": [
+{
+"op": "mirror_half"
+}
+],
+"maths": "",
+"new_step": "an attack that turns round; half of an odd number",
+"from": "draft v3, 11 December: idea X06; the plan",
+"pic": "mirror-moon",
+"picture": "a moon like a mirror",
+"status": "new step (Marc)"
+},
+{
+"id": "A74",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Countdown Cannon",
+"badge": "10×",
+"text": "Add 10 for each round played so far.",
+"ops": [
+{
+"op": "atk_per_round",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "read the round number into the attack",
+"from": "draft v3, 11 December: the plan",
+"pic": "countdown-cannon",
+"picture": "a cannon with a counting clock",
+"status": "new step (Marc)"
+},
+{
+"id": "R49",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Exponential Energy",
+"badge": "×2",
+"text": "Double the HP of each working part. Never past full.",
+"ops": [
+{
+"op": "repair_double"
+}
+],
+"maths": "",
+"new_step": "double each part, capped at full",
+"from": "draft v3, 11 December: Marc's 2023 epic; the sample",
+"pic": "exponential-energy",
+"picture": "hearts splitting into two",
+"status": "new step (Marc)"
+},
+{
+"id": "R50",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Multiverse Swap",
+"badge": "swap",
+"text": "Swap one of your parts with the same part of the enemy ship.",
+"ops": [
+{
+"op": "part_swap"
+}
+],
+"maths": "",
+"new_step": "trade one part between the ships",
+"from": "draft v3, 11 December: Marc's 2023 epic",
+"pic": "multiverse-swap",
+"picture": "two ships swapping one part",
+"status": "new step (Marc)"
+},
+{
+"id": "X05",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Card Grab",
+"badge": "+10",
+"text": "Add 10 to your attack. The enemy loses one card from their hand.",
+"ops": [
+{
+"op": "atk_add_grab",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "take a card out of the other hand (Marc: once, or a smaller hand for good?)",
+"from": "draft v3, 11 December: idea X05; Marc's 2023 Black Hole Bomb",
+"pic": "card-grab",
+"picture": "a hand grabbing a card",
+"status": "new step (Marc)"
+},
+{
+"id": "R51",
+"group": "battle card",
+"type": "repair",
+"rarity": "epic",
+"name": "Phoenix Crew",
+"badge": "+10",
+"text": "Bring back every lost part. Each one returns with 10 HP, or its full HP if that is less.",
+"ops": [
+{
+"op": "revive_all_cap",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "bring back parts, never past full (Comeback Crew brings 5)",
+"from": "draft v3, 11 December: the plan",
+"pic": "phoenix-crew",
+"picture": "a crew rising in a bird of fire",
+"status": "new step (Marc)"
+},
+{
+"id": "X03",
+"group": "battle card",
+"type": "guard",
+"rarity": "epic",
+"name": "Signal Jammer",
+"badge": "stop",
+"text": "The enemy's card does nothing this round.",
+"ops": [
+{
+"op": "jam"
+}
+],
+"maths": "",
+"new_step": "one card stops another (it would also stop a Spy)",
+"from": "draft v3, 11 December: idea X03",
+"pic": "signal-jammer",
+"picture": "a dish sending out jamming waves",
+"status": "new step (Marc)"
+},
+{
+"id": "X04",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Power Cut",
+"badge": "off",
+"text": "Spy! Choose one enemy part. For one round it counts as lost.",
+"ops": [
+{
+"op": "spy_off",
+"rounds": 1
+}
+],
+"maths": "",
+"new_step": "a part switched off for a round, not at 0 HP",
+"from": "draft v3, 11 December: idea X04",
+"pic": "power-cut",
+"picture": "a plug pulled out",
+"status": "new step (Marc)"
+},
+{
+"id": "A75",
+"group": "battle card",
+"type": "attack",
+"rarity": "epic",
+"name": "Space Dice",
+"badge": "10×",
+"text": "Roll a dice. Add 10 times the number to your attack.",
+"ops": [
+{
+"op": "atk_dice",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "a dice roll from the battle's own dice (the same on both iPads)",
+"from": "draft v3, 11 December: new: times tables of 10",
+"pic": "space-dice",
+"picture": "a glowing dice",
+"status": "new step (Marc)"
+},
+{
+"id": "S26",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Rounding Ray",
+"badge": "10s",
+"text": "Spy! Round every enemy part down to its ten (17 becomes 10, 9 becomes 0).",
+"ops": [
+{
+"op": "spy_round_down",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "round each part down to the ten below",
+"from": "draft v3, 11 December: new: rounding down to tens",
+"pic": "rounding-ray",
+"picture": "a ray with a number line",
+"status": "new step (Marc)"
+},
+{
+"id": "S27",
+"group": "battle card",
+"type": "spy",
+"rarity": "epic",
+"name": "Half-Life Beam",
+"badge": "½",
+"text": "Spy! Every enemy part loses half its HP (the smaller half).",
+"ops": [
+{
+"op": "spy_half"
+}
+],
+"maths": "",
+"new_step": "halve each part; the smaller half for odd numbers",
+"from": "draft v3, 11 December: new: halving",
+"pic": "half-life-beam",
+"picture": "a beam cutting hearts in half",
+"status": "new step (Marc)"
+},
+{
+"id": "D91",
+"group": "battle card",
+"type": "defence",
+"rarity": "epic",
+"name": "Gravity Well",
+"badge": "10",
+"text": "The enemy's attack this round becomes 10.",
+"ops": [
+{
+"op": "atk_set_foe",
+"n": 10
+}
+],
+"maths": "",
+"new_step": "set the other ship's attack to a number",
+"from": "draft v3, 11 December: new",
+"pic": "gravity-well",
+"picture": "a swirl pulling a beam down to a trickle",
+"status": "new step (Marc)"
+}
+],
+"originals": {
+"A15": {
+"id": "A15",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Dozen Darts",
+"badge": "+12",
+"text": "Add 12 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 12
+}
+],
+"maths": "AP + 12 (a dozen)",
+"pic": "dozen-darts",
+"picture": "twelve darts in a box"
+},
+"A04": {
+"id": "A04",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Even Beam",
+"badge": "+8",
+"text": "Add 8 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 8
+}
+],
+"maths": "AP + 8, an even number",
+"pic": "even-beam",
+"picture": "a beam made of 8 even stripes"
+},
+"A02": {
+"id": "A02",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Comet Jab",
+"badge": "+6",
+"text": "Add 6 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 6
+}
+],
+"maths": "AP + 6",
+"pic": "comet-jab",
+"picture": "a little comet poking forward"
+},
+"A03": {
+"id": "A03",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Odd Rocket",
+"badge": "+7",
+"text": "Add 7 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 7
+}
+],
+"maths": "AP + 7, an odd number",
+"pic": "odd-rocket",
+"picture": "a rocket with 7 round windows"
+},
+"A05": {
+"id": "A05",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Nine-Star Burst",
+"badge": "+9",
+"text": "Add 9 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 9
+}
+],
+"maths": "AP + 9 (add 10, take away 1)",
+"pic": "nine-star-burst",
+"picture": "a burst of 9 stars"
+},
+"A06": {
+"id": "A06",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Tens Torpedo",
+"badge": "+10",
+"text": "Add 10 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 10
+}
+],
+"maths": "AP + 10",
+"pic": "tens-torpedo",
+"picture": "a torpedo marked with ten rings"
+},
+"A14": {
+"id": "A14",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Eleven Sparks",
+"badge": "+11",
+"text": "Add 11 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 11
+}
+],
+"maths": "AP + 11 (add 10, then 1)",
+"pic": "eleven-sparks",
+"picture": "ten sparks in a row and one more"
+},
+"A16": {
+"id": "A16",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Thirteen Zaps",
+"badge": "+13",
+"text": "Add 13 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 13
+}
+],
+"maths": "AP + 13",
+"pic": "thirteen-zaps",
+"picture": "thirteen zig-zag zaps"
+},
+"A17": {
+"id": "A17",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Double-Seven Ray",
+"badge": "+14",
+"text": "Add 14 to your attack this round.",
+"ops": [
+{
+"op": "atk_add",
+"n": 14
+}
+],
+"maths": "AP + 14 (7 and 7)",
+"pic": "double-seven-ray",
+"picture": "two beams, each with seven stripes"
+},
+"A18": {
+"id": "A18",
+"group": "battle card",
+"type": "attack",
+"rarity": "common",
+"name": "Patrol Pop",
+"badge": "2×",
+"text": "Count your working parts. Add 2 for each one.",
+"ops": [
+{
+"op": "atk_per_part",
+"n": 2
+}
+],
+"maths": "2 x your working parts, then AP + that",
+"pic": "patrol-pop",
+"picture": "small ships on patrol, each firing a dot"
+},
+"D13": {
+"id": "D13",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Foil Screen",
+"badge": "−6",
+"text": "Block 6 of the attack on you. A broken shield comes back with 6 HP.",
+"ops": [
+{
+"op": "block",
+"n": 6
+}
+],
+"maths": "their attack - 6",
+"pic": "foil-screen",
+"picture": "a crinkly silver sheet"
+},
+"D01": {
+"id": "D01",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Dust Screen",
+"badge": "−8",
+"text": "Block 8 of the attack on you. A broken shield comes back with 8 HP.",
+"ops": [
+{
+"op": "block",
+"n": 8
+}
+],
+"maths": "their attack - 8",
+"pic": "dust-screen",
+"picture": "a cloud of dust in front of a ship"
+},
+"D14": {
+"id": "D14",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Cloud Cover",
+"badge": "−9",
+"text": "Block 9 of the attack on you. A broken shield comes back with 9 HP.",
+"ops": [
+{
+"op": "block",
+"n": 9
+}
+],
+"maths": "their attack - 9 (take 10, give back 1)",
+"pic": "cloud-cover",
+"picture": "a puffy space cloud"
+},
+"D02": {
+"id": "D02",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Ten-Tile Wall",
+"badge": "−10",
+"text": "Block 10 of the attack on you. A broken shield comes back with 10 HP.",
+"ops": [
+{
+"op": "block",
+"n": 10
+}
+],
+"maths": "their attack - 10",
+"pic": "ten-tile-wall",
+"picture": "a wall of ten square tiles"
+},
+"D15": {
+"id": "D15",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Moon Rock Wall",
+"badge": "−11",
+"text": "Block 11 of the attack on you. A broken shield comes back with 11 HP.",
+"ops": [
+{
+"op": "block",
+"n": 11
+}
+],
+"maths": "their attack - 11",
+"pic": "moon-rock-wall",
+"picture": "a wall of grey moon rocks"
+},
+"D03": {
+"id": "D03",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Dozen Deflector",
+"badge": "−12",
+"text": "Block 12 of the attack on you. A broken shield comes back with 12 HP.",
+"ops": [
+{
+"op": "block",
+"n": 12
+}
+],
+"maths": "their attack - 12",
+"pic": "dozen-deflector",
+"picture": "twelve shining gems in a wall"
+},
+"D16": {
+"id": "D16",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Ice Crystal Wall",
+"badge": "−13",
+"text": "Block 13 of the attack on you. A broken shield comes back with 13 HP.",
+"ops": [
+{
+"op": "block",
+"n": 13
+}
+],
+"maths": "their attack - 13",
+"pic": "ice-crystal-wall",
+"picture": "a wall of blue ice crystals"
+},
+"D04": {
+"id": "D04",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Double-Seven Wall",
+"badge": "−14",
+"text": "Block 14 of the attack on you. A broken shield comes back with 14 HP.",
+"ops": [
+{
+"op": "block",
+"n": 14
+}
+],
+"maths": "their attack - 14 (7 and 7)",
+"pic": "double-seven-wall",
+"picture": "two rows of seven bricks"
+},
+"D05": {
+"id": "D05",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Subtraction Shield",
+"badge": "−15",
+"text": "Block 15 of the attack on you. A broken shield comes back with 15 HP.",
+"ops": [
+{
+"op": "block",
+"n": 15
+}
+],
+"maths": "their attack - 15",
+"pic": "subtraction-shield",
+"picture": "a shield with a big minus sign"
+},
+"D17": {
+"id": "D17",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Card Fence",
+"badge": "3×",
+"text": "Block 3 for each other card in your hand. A broken shield comes back with that many HP.",
+"ops": [
+{
+"op": "block_per_card",
+"n": 3
+}
+],
+"maths": "3 x the cards left in your hand, then their attack - that",
+"pic": "card-fence",
+"picture": "a low fence made of cards"
+},
+"D18": {
+"id": "D18",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Bubble Patch",
+"badge": "+8",
+"text": "Add 8 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 8
+}
+],
+"maths": "shield + 8",
+"pic": "bubble-patch",
+"picture": "a small bubble patching a shield"
+},
+"R05": {
+"id": "R05",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Shield Spark",
+"badge": "+10",
+"text": "Add 10 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 10
+}
+],
+"maths": "shield + 10",
+"pic": "shield-spark",
+"picture": "one spark on a shield"
+},
+"D19": {
+"id": "D19",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Glow Coat",
+"badge": "+12",
+"text": "Add 12 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 12
+}
+],
+"maths": "shield + 12",
+"pic": "glow-coat",
+"picture": "a ship painted with a glowing coat"
+},
+"R07": {
+"id": "R07",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Dome Top-Up",
+"badge": "+15",
+"text": "Add 15 HP to your Main Shield. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_add",
+"n": 15
+}
+],
+"maths": "shield + 15",
+"pic": "dome-top-up",
+"picture": "a dome being topped up"
+},
+"R06": {
+"id": "R06",
+"group": "battle card",
+"type": "defence",
+"rarity": "common",
+"name": "Nano Shield",
+"badge": "3×",
+"text": "Add 3 shield HP for each other card in your hand. A broken shield comes back.",
+"ops": [
+{
+"op": "shield_per_card",
+"n": 3
+}
+],
+"maths": "3 x the cards left in your hand, then shield + that",
+"pic": "nano-shield",
+"picture": "tiny dots forming a shield"
+},
+"R18": {
+"id": "R18",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Wrench Spin",
+"badge": "+9",
+"text": "Repair 9 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 9
+}
+],
+"maths": "part HP + 9",
+"pic": "wrench-spin",
+"picture": "a spinning wrench"
+},
+"R02": {
+"id": "R02",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Hull Tape",
+"badge": "+8",
+"text": "Repair 8 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 8
+}
+],
+"maths": "part HP + 8",
+"pic": "hull-tape",
+"picture": "a roll of silver tape"
+},
+"R17": {
+"id": "R17",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Seven Stitches",
+"badge": "+7",
+"text": "Repair 7 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 7
+}
+],
+"maths": "part HP + 7",
+"pic": "seven-stitches",
+"picture": "seven big stitches on a hull"
+},
+"R03": {
+"id": "R03",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Repair Bot",
+"badge": "+10",
+"text": "Repair 10 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 10
+}
+],
+"maths": "part HP + 10",
+"pic": "repair-bot",
+"picture": "a little repair robot"
+},
+"R04": {
+"id": "R04",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Dozen Bolts",
+"badge": "+12",
+"text": "Repair 12 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 12
+}
+],
+"maths": "part HP + 12",
+"pic": "dozen-bolts",
+"picture": "twelve bolts in a pile"
+},
+"R19": {
+"id": "R19",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Bolt Beetles",
+"badge": "+2",
+"text": "Repair 2 HP on every one of your working parts.",
+"ops": [
+{
+"op": "repair_all",
+"n": 2
+}
+],
+"maths": "each part HP + 2",
+"pic": "bolt-beetles",
+"picture": "little beetle robots carrying bolts"
+},
+"R20": {
+"id": "R20",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Helper Drones",
+"badge": "+3",
+"text": "Repair 3 HP on every one of your working parts.",
+"ops": [
+{
+"op": "repair_all",
+"n": 3
+}
+],
+"maths": "each part HP + 3",
+"pic": "helper-drones",
+"picture": "three small drones with spanners"
+},
+"R21": {
+"id": "R21",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Patch Pack",
+"badge": "+10",
+"text": "Share 10 HP between your working parts, any way you like.",
+"ops": [
+{
+"op": "repair_share",
+"n": 10
+}
+],
+"maths": "split 10 into parts, then add each",
+"pic": "patch-pack",
+"picture": "a backpack full of patches"
+},
+"S01": {
+"id": "S01",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Probe Drone",
+"badge": "3",
+"text": "Spy! 3 damage to one enemy part. You choose it.",
+"ops": [
+{
+"op": "spy",
+"n": 3,
+"parts": 1
+}
+],
+"maths": "their part HP - 3",
+"pic": "probe-drone",
+"picture": "a probe drone with one eye"
+},
+"S02": {
+"id": "S02",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Sneak Circuit",
+"badge": "4",
+"text": "Spy! 4 damage to one enemy part. You choose it.",
+"ops": [
+{
+"op": "spy",
+"n": 4,
+"parts": 1
+}
+],
+"maths": "their part HP - 4",
+"pic": "sneak-circuit",
+"picture": "a circuit board sneaking on legs"
+},
+"S08": {
+"id": "S08",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Tick Bug",
+"badge": "1×3",
+"text": "Spy! 1 damage to each of three enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 1,
+"parts": 3
+}
+],
+"maths": "three parts, each HP - 1",
+"pic": "tick-bug",
+"picture": "a tiny bug with a ticking clock"
+},
+"S03": {
+"id": "S03",
+"group": "battle card",
+"type": "spy",
+"rarity": "common",
+"name": "Twin Probes",
+"badge": "2+2",
+"text": "Spy! 2 damage to each of two enemy parts. You choose them.",
+"ops": [
+{
+"op": "spy",
+"n": 2,
+"parts": 2
+}
+],
+"maths": "two parts, each HP - 2",
+"pic": "twin-probes",
+"picture": "two little probes"
+},
+"R28": {
+"id": "R28",
+"group": "battle card",
+"type": "repair",
+"rarity": "common",
+"name": "Sticky Stars",
+"badge": "+11",
+"text": "Repair 11 HP on one of your working parts.",
+"ops": [
+{
+"op": "repair_one",
+"n": 11
+}
+],
+"maths": "part HP + 11",
+"pic": "sticky-stars",
+"picture": "star stickers on a dent"
+}
+}
+}
+</script>
+<script>
+var DATA={kinds:JSON.parse(document.getElementById('kinddata').textContent)};
+/* DRAW-BEGIN: the same block is in card_battle.html (copied by proposals/GMQ_Card_Set_Draft_v3_page_build.py) */
+var NS='http://www.w3.org/2000/svg';
+var TYPE={
+ attack:{name:'ATTACK',c:'#ff8a3d',d:'#2a1a12',needs:'Needs your Weapons System'},
+ defence:{name:'DEFENCE',c:'#4f9dff',d:'#111f3d',needs:'Needs your Shield Generator'},
+ repair:{name:'REPAIR',c:'#ff4d6d',d:'#2b1320',needs:'Needs your Power Module'},
+ spy:{name:'SPY',c:'#a78bfa',d:'#1d1838',needs:'Gets past the Main Shield'},
+ guard:{name:'GUARD',c:'#5b8cff',d:'#101c40',needs:'Stops a Spy card'},
+ dodge:{name:'DODGE',c:'#2dd4bf',d:'#0d2628',needs:'Needs your Shield Generator'},
+ upgrade:{name:'UPGRADE',c:'#ffd23f',d:'#2a2210',needs:'Makes one part Level 2'}
+};
+var RAR={common:{name:'COMMON',c:'#7ed957',n:1},rare:{name:'RARE',c:'#b388ff',n:2},epic:{name:'EPIC',c:'#ffd23f',n:3}};
+var KIND={};DATA.kinds.forEach(function(k){KIND[k.key]=k;});
+var PARTCODE={'Engine Core':'engine','Navigation':'nav','Shield Generator':'gen','Weapons System':'weapons','Power Module':'power'};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646;};}
+function hash(str){var h=7;for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))%2147483647;}return h;}
+function wrap(text,max){var words=text.split(' '),lines=[],cur='';for(var i=0;i<words.length;i++){var t=cur?cur+' '+words[i]:words[i];if(t.length>max&&cur){lines.push(cur);cur=words[i];}else{cur=t;}}if(cur)lines.push(cur);return lines;}
+function stars(id,x,y,w,h,n){var r=rnd(hash(id)),o='';for(var i=0;i<n;i++){var cx=x+r()*w,cy=y+r()*h,rr=0.5+r()*1.3;o+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="#fff" opacity="'+(0.35+r()*0.6).toFixed(2)+'"/>';}return o;}
+
+/* ---------- the symbols: one for each thing a card can do, as on Marc's 2023 cards. All drawn here; none is copied. ---------- */
+function symGun(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-52,-20 L18,-20 Q30,-20 30,-8 L30,2 L-10,2 L-18,34 Q-20,42 -30,42 L-40,42 Q-48,42 -46,32 L-38,2 L-52,2 Q-60,2 -60,-9 Q-60,-20 -52,-20 Z" fill="#e9eefb" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<rect x="30" y="-15" width="26" height="12" rx="3" fill="#ff8a3d" stroke="#10162c" stroke-width="4"/>'
+ +'<circle cx="62" cy="-9" r="7" fill="#ffd84a" stroke="#10162c" stroke-width="4"/>'
+ +'<rect x="-44" y="-13" width="12" height="8" rx="2" fill="#ff8a3d"/><rect x="-26" y="-13" width="12" height="8" rx="2" fill="#ff8a3d"/><rect x="-8" y="-13" width="12" height="8" rx="2" fill="#ff8a3d"/>'
+ +'<path d="M-22,2 Q-14,20 2,12 L4,2" fill="none" stroke="#10162c" stroke-width="4" stroke-linecap="round"/>'
+ +'<path d="M76,-9 L98,-9 M74,-22 L90,-34 M74,4 L90,16" stroke="#ffd84a" stroke-width="5" stroke-linecap="round"/></g>';}
+function symShield(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M0,-58 L46,-42 L46,2 Q46,40 0,60 Q-46,40 -46,2 L-46,-42 Z" fill="#4f9dff" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+ +'<path d="M0,-58 L46,-42 L46,2 Q46,40 0,60 Z" fill="#2f6fd6"/>'
+ +'<path d="M0,-58 L46,-42 L46,2 Q46,40 0,60 Q-46,40 -46,2 L-46,-42 Z" fill="none" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+ +'<path d="M0,-36 L26,-27 L26,0 Q26,22 0,36 Q-26,22 -26,0 L-26,-27 Z" fill="none" stroke="#e9eefb" stroke-width="5" stroke-linejoin="round"/></g>';}
+function symHeart(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M0,52 C-70,6 -62,-52 -26,-52 C-10,-52 -2,-42 0,-32 C2,-42 10,-52 26,-52 C62,-52 70,6 0,52 Z" fill="#ff4d6d" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+ +'<path d="M-34,-30 Q-40,-12 -28,0" fill="none" stroke="#ffd0d8" stroke-width="7" stroke-linecap="round"/>'
+ +'<rect x="-6" y="-22" width="12" height="40" rx="3" fill="#fff"/><rect x="-20" y="-8" width="40" height="12" rx="3" fill="#fff"/></g>';}
+function symPolice(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-70,58 Q-70,24 -38,18 L-10,18 Q20,24 20,58 Z" fill="#2f55c7" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<circle cx="-24" cy="-6" r="24" fill="#f1d3b3" stroke="#10162c" stroke-width="4"/>'
+ +'<path d="M-52,-18 Q-24,-50 4,-18 L4,-12 L-52,-12 Z" fill="#2f55c7" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<rect x="-56" y="-14" width="66" height="8" rx="3" fill="#10162c"/>'
+ +'<path d="M-24,-36 l4,7 l8,1 l-6,5 l2,8 l-8,-4 l-8,4 l2,-8 l-6,-5 l8,-1 Z" fill="#ffd84a"/>'
+ +'<circle cx="-32" cy="-2" r="3" fill="#10162c"/><circle cx="-16" cy="-2" r="3" fill="#10162c"/><path d="M-32,9 Q-24,14 -16,9" fill="none" stroke="#10162c" stroke-width="3" stroke-linecap="round"/>'
+ +'<path d="M-30,36 l6,6 l6,-6" fill="none" stroke="#ffd84a" stroke-width="4"/>'
+ +'<path d="M30,-52 L56,-52 L74,-34 L74,-8 L56,10 L30,10 L12,-8 L12,-34 Z" fill="#e5484d" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'
+ +'<text x="43" y="-13" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">STOP</text>'
+ +'<rect x="38" y="10" width="10" height="46" fill="#cfd6e2" stroke="#10162c" stroke-width="3"/></g>';}
+function symSpy(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-56,60 Q-56,22 -22,14 L22,14 Q56,22 56,60 Z" fill="#6b7089" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<path d="M-22,14 L0,44 L22,14 L30,34 L0,60 L-30,34 Z" fill="#4a4f6a" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<circle cx="0" cy="-8" r="26" fill="#f1d3b3" stroke="#10162c" stroke-width="4"/>'
+ +'<path d="M-28,-26 L28,-26 L22,-58 Q0,-66 -22,-58 Z" fill="#2b2f45" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+ +'<rect x="-28" y="-34" width="56" height="9" fill="#8b5cf6"/>'
+ +'<ellipse cx="0" cy="-24" rx="50" ry="9" fill="#2b2f45" stroke="#10162c" stroke-width="4"/>'
+ +'<rect x="-24" y="-12" width="20" height="13" rx="5" fill="#10162c"/><rect x="4" y="-12" width="20" height="13" rx="5" fill="#10162c"/><rect x="-6" y="-9" width="12" height="4" fill="#10162c"/>'
+ +'<path d="M-8,10 Q0,14 8,10" fill="none" stroke="#10162c" stroke-width="3" stroke-linecap="round"/></g>';}
+/* dodge: a ship that has slipped aside. Two faint ships show where it was; the laser passes through the first of them. [Marc, 23 November: "Dodge should have its own picture"] */
+function symDodge(x,y,s){
+ function ship(tx,ty,op,ghost){
+  var o='<g'+(ghost?' class="dg"':'')+' transform="translate('+tx+','+ty+') rotate(-32) scale('+(ghost?1.0:1.25)+')" opacity="'+op+'">';
+  if(ghost)return o+'<path d="M-30,-9 L-48,-28 L-18,-16 Z M-30,9 L-48,28 L-18,16 Z M-36,0 Q-12,-28 40,0 Q-12,28 -36,0 Z" fill="#9ff3e6"/></g>';
+  return o+'<path d="M-30,-9 L-48,-28 L-18,-16 Z M-30,9 L-48,28 L-18,16 Z" fill="#2dd4bf" stroke="#10162c" stroke-width="4" stroke-linejoin="round"/>'
+   +'<path d="M-36,0 Q-12,-28 40,0 Q-12,28 -36,0 Z" fill="#e9eefb" stroke="#10162c" stroke-width="5" stroke-linejoin="round"/>'
+   +'<circle cx="8" cy="0" r="9" fill="#4f9dff" stroke="#10162c" stroke-width="4"/></g>';}
+ return '<g transform="translate('+x+','+y+') scale('+s+')">'
+  +ship(-30,26,0.22,true)+ship(-8,6,0.42,true)
+  +'<line x1="-74" y1="46" x2="72" y2="46" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><line x1="-74" y1="46" x2="72" y2="46" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>'
+  +ship(16,-20,1,false)+'</g>';}
+function symUp(x,y,s){var o='<g transform="translate('+x+','+y+') scale('+s+')">';for(var i=0;i<3;i++){o+='<path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="#10162c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M-44,'+(-12+i*30)+' L0,'+(-52+i*30)+' L44,'+(-12+i*30)+'" fill="none" stroke="'+(i===0?'#ffd84a':(i===1?'#ffb347':'#ff8a3d'))+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';}return o+'</g>';}
+/* [124.17] the turn cards' own pictures (art in cards.json); they stay dodge cards for every rule. Trap Net: a net of light strung between two small drones,
+   an enemy bolt caught in it and sent back out. Shadow Cloak: a ship fading into a dark cloud, only its outline left. */
+function symTrap(x,y,s){
+ var o='<g transform="translate('+x+','+y+') scale('+s+')">',k,t,xx,yt,yb,TOP=-18,BOT=16,SAG=26,L=-50,R=50;
+ function sag(t){return SAG*2*t*(1-t);}
+ o+='<path d="M'+L+','+TOP+' Q0,'+(TOP+SAG*2)+' '+R+','+TOP+' L'+R+','+BOT+' Q0,'+(BOT+SAG*2)+' '+L+','+BOT+' Z" fill="#2dd4bf" fill-opacity=".16"/>';
+ for(k=0;k<4;k++){var y0=TOP+k*(BOT-TOP)/3;o+='<path d="M'+L+','+y0+' Q0,'+(y0+SAG*2)+' '+R+','+y0+'" fill="none" stroke="#9ff3e6" stroke-width="3.5" stroke-linecap="round"/>';}
+ for(k=0;k<=8;k++){t=k/8;xx=L+(R-L)*t;yt=TOP+sag(t);yb=BOT+sag(t);o+='<line x1="'+xx.toFixed(1)+'" y1="'+yt.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#9ff3e6" stroke-width="3" stroke-linecap="round"/>';}
+ /* two small drones hold the net's corners: a body, two rotors on posts, a light underneath */
+ function drone(dx,dy){return '<g transform="translate('+dx+','+dy+')">'
+  +'<line x1="-11" y1="-6" x2="-11" y2="-12" stroke="#dfe6f5" stroke-width="3"/><line x1="11" y1="-6" x2="11" y2="-12" stroke="#dfe6f5" stroke-width="3"/>'
+  +'<ellipse cx="-11" cy="-13" rx="12" ry="3.5" fill="#dfe6f5" opacity=".9"/><ellipse cx="11" cy="-13" rx="12" ry="3.5" fill="#dfe6f5" opacity=".9"/>'
+  +'<rect x="-17" y="-7" width="34" height="13" rx="5" fill="#e9eefb" stroke="#10162c" stroke-width="3.5"/><circle cy="8" r="3.5" fill="#2dd4bf"/></g>';}
+ o+=drone(L-6,TOP-6)+drone(R+6,TOP-6);
+ /* the enemy's bolt, caught in the middle of the net and sent back out (down and to the left, away from the number) */
+ var cx=0,cy=TOP+SAG+6;
+ o+='<line x1="'+cx+'" y1="'+cy+'" x2="-50" y2="62" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><line x1="'+cx+'" y1="'+cy+'" x2="-50" y2="62" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>';
+ o+='<path d="M-66,74 L-40,66 L-56,48 Z" fill="#ff8a3d" stroke="#10162c" stroke-width="3" stroke-linejoin="round"/>';
+ o+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#fff3c4" stroke="#ff8a3d" stroke-width="3"/>';
+ return o+'</g>';}
+function symCloak(x,y,s){
+ var o='<g transform="translate('+x+','+y+') scale('+s+')">';
+ /* the ship, flying up into the cloud: only a faint body and its outline are left */
+ o+='<g transform="translate(-26,14) rotate(-32) scale(1.3)" opacity=".85"><path d="M-30,-9 L-48,-28 L-18,-16 Z M-30,9 L-48,28 L-18,16 Z" fill="#9ff3e6" fill-opacity=".25" stroke="#9ff3e6" stroke-width="3" stroke-linejoin="round"/>'
+  +'<path d="M-36,0 Q-12,-28 40,0 Q-12,28 -36,0 Z" fill="#9ff3e6" fill-opacity=".22" stroke="#9ff3e6" stroke-width="3.5" stroke-linejoin="round"/>'
+  +'<circle cx="8" cy="0" r="9" fill="none" stroke="#9ff3e6" stroke-width="3"/></g>';
+ o+='<path d="M-70,44 Q-58,40 -50,46 M-62,58 Q-50,54 -42,60" fill="none" stroke="#9ff3e6" stroke-width="3" stroke-linecap="round" opacity=".5"/>';
+ /* the dark cloud covers the ship's nose */
+ [[24,-4,30],[50,12,26],[8,20,22],[34,32,26],[62,36,20]].forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(c[2]+3)+'" fill="#10162c"/>';});
+ [[24,-4,30,'#3b3f6b'],[50,12,26,'#353a63'],[8,20,22,'#3b3f6b'],[34,32,26,'#30345a'],[62,36,20,'#3b3f6b']].forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+c[3]+'"/>';});
+ o+='<path d="M2,-18 Q20,-36 44,-24" fill="none" stroke="#7a80b8" stroke-width="4" stroke-linecap="round" opacity=".8"/>';
+ return o+'</g>';}
+var SYMBOL={attack:symGun,defence:symShield,repair:symHeart,guard:symPolice,spy:symSpy,upgrade:symUp,dodge:symDodge,trap:symTrap,cloak:symCloak};
+function symbol(type,x,y,s){return SYMBOL[type](x,y,s);}
+function partIcon(code,x,y,s,c){
+ var g='<g transform="translate('+x+','+y+') scale('+s+')">';
+ if(code==='engine'){g+='<circle r="26" fill="#141a30" stroke="'+c+'" stroke-width="4"/><circle r="15" fill="none" stroke="#dfe6f5" stroke-width="2" stroke-dasharray="6 5"/><circle r="8" fill="#ffb347"/><circle r="4" fill="#fff"/><path d="M-36,0 L-27,0 M27,0 L36,0 M0,-36 L0,-27 M0,27 L0,36" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>';}
+ else if(code==='nav'){g+='<circle r="28" fill="#141a30" stroke="'+c+'" stroke-width="4"/><path d="M0,-22 L6,-4 L22,0 L6,4 L0,22 L-6,4 L-22,0 L-6,-4 Z" fill="#dfe6f5"/><path d="M0,-22 L6,-4 L0,0 Z" fill="'+c+'"/><circle r="3" fill="#141a30"/>';}
+ else if(code==='gen'){g+='<path d="M-34,18 A34,34 0 0 1 34,18" fill="'+c+'" fill-opacity=".2" stroke="'+c+'" stroke-width="4"/><path d="M-20,18 A20,20 0 0 1 20,18" fill="none" stroke="#dfe6f5" stroke-width="2"/><rect x="-10" y="14" width="20" height="14" rx="2" fill="#dfe6f5"/><rect x="-38" y="26" width="76" height="6" rx="3" fill="'+c+'"/><circle cy="6" r="4" fill="#fff"/>';}
+ else if(code==='weapons'){g+='<rect x="-30" y="12" width="44" height="14" rx="4" fill="#dfe6f5"/><circle cx="-8" cy="8" r="13" fill="#141a30" stroke="'+c+'" stroke-width="4"/><g transform="rotate(-28 -8 8)"><rect x="-6" y="3" width="46" height="10" rx="3" fill="'+c+'"/><rect x="34" y="1" width="8" height="14" rx="2" fill="#dfe6f5"/></g>';}
+ else {g+='<rect x="-22" y="-24" width="44" height="52" rx="6" fill="#141a30" stroke="'+c+'" stroke-width="4"/><rect x="-9" y="-31" width="18" height="8" rx="2" fill="'+c+'"/><path d="M4,-16 L-9,4 L0,4 L-4,20 L10,-2 L1,-2 Z" fill="#ffd84a"/>';}
+ return g+'</g>';
+}
+
+/* ---------- a whole card as SVG: a thick rim in the colour of its kind, one big symbol, one big number ---------- */
+function gems(r,x,y){var o='';for(var i=0;i<r.n;i++){o+='<path d="M'+(x+i*17)+','+(y-8)+' l7,8 l-7,8 l-7,-8 Z" fill="'+r.c+'" stroke="#0b1020" stroke-width="1"/>';}return o;}
+function nameSize(s){var n=s.length;return n<=12?21:(n<=15?18.5:(n<=18?16:(n<=21?14:12.5)));}
+function frame(id,edge,body){
+ var o='<defs><clipPath id="c'+id+'"><rect x="14" y="56" width="222" height="140" rx="6"/></clipPath></defs>';
+ o+='<rect x="2" y="2" width="246" height="346" rx="18" fill="#0b1020"/>';
+ o+='<rect x="4" y="4" width="242" height="342" rx="16" fill="'+edge+'"/>';
+ o+='<rect x="15" y="15" width="220" height="320" rx="8" fill="'+body+'"/>';
+ return o;
+}
+function cardSVG(card,uid){
+ var look=card.sym||card.type,t=TYPE[look],r=RAR[card.rarity],id=uid||card.id.replace(/[^A-Za-z0-9]/g,'');
+ var edge=r?r.c:'#dbe3f0',o='<svg xmlns="'+NS+'" viewBox="0 0 250 350" role="img" aria-label="'+esc(card.name+'. '+t.name.toLowerCase()+(card.rarity?', '+card.rarity:'')+'. '+card.text)+'">';
+ o+=frame(id,edge,'#141b33');
+ o+='<rect x="15" y="15" width="220" height="38" rx="8" fill="'+edge+'"/><rect x="15" y="40" width="220" height="13" fill="'+edge+'"/>';
+ o+='<text x="125" y="'+(34+nameSize(card.name)*0.34)+'" text-anchor="middle" font-size="'+nameSize(card.name)+'" font-weight="900" fill="#10162c" class="nm">'+esc(card.name)+'</text>';
+ o+='<rect x="15" y="53" width="220" height="146" fill="'+t.d+'"/><circle cx="108" cy="126" r="66" fill="'+t.c+'" opacity=".22"/>';
+ o+=symbol(card.art&&SYMBOL[card.art]?card.art:look,card.type==='guard'?112:106,look==='dodge'?122:128,card.type==='upgrade'?0.9:1.0);   /* [124.17] art: a card's own picture */
+ var bl=card.badge.length,bf=bl<=2?32:(bl===3?27:(bl===4?21:17));
+ o+='<circle cx="197" cy="186" r="34" fill="#fff" stroke="#10162c" stroke-width="5"/><text x="197" y="'+(186+bf*0.35)+'" text-anchor="middle" font-size="'+bf+'" font-weight="900" fill="#10162c" class="bd">'+esc(card.badge)+'</text>';
+ o+='<text x="24" y="218" font-size="14" font-weight="900" fill="'+t.c+'" letter-spacing="1.5" class="ty">'+t.name+'</text>';
+ var lines=wrap(card.text,25),n=lines.length,fs=n>4?14:16.5,lh=n>4?17.5:20.5,y0=246+(4-Math.min(n,4))*lh/2-(n>4?6:0);
+ for(var i=0;i<n;i++){o+='<text x="125" y="'+(y0+i*lh).toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#f3f5fb" class="tx">'+esc(lines[i])+'</text>';}
+ if(r){o+=gems(r,28,326)+'<text x="'+(28+r.n*17)+'" y="330" font-size="12" font-weight="900" fill="'+r.c+'" letter-spacing="1">'+r.name+'</text>';}
+ else{o+='<text x="24" y="330" font-size="12" font-weight="900" fill="'+t.c+'" letter-spacing="1">'+esc(card.part.toUpperCase())+'</text>';}
+ o+='<text x="226" y="330" text-anchor="end" font-size="11" fill="#8f9bbd">'+esc(card.id)+'</text>';
+ return o+'</svg>';
+}
+function partSVG(p,uid){
+ var k=KIND[p.kind],id=uid||p.id.replace(/[^A-Za-z0-9]/g,''),o='<svg xmlns="'+NS+'" viewBox="0 0 250 350" role="img" aria-label="'+esc(p.name+', '+k.name+' '+p.part+'. HP '+p.hp+', AP '+p.ap)+'">';
+ o+=frame(id,k.colour,'#141b33');
+ o+='<rect x="15" y="15" width="220" height="38" rx="8" fill="#eef1f8"/><rect x="15" y="40" width="220" height="13" fill="#eef1f8"/>';
+ o+='<text x="125" y="'+(34+nameSize(p.name)*0.34)+'" text-anchor="middle" font-size="'+nameSize(p.name)+'" font-weight="900" fill="#10162c" class="nm">'+esc(p.name)+'</text>';
+ o+='<rect x="15" y="53" width="220" height="104" fill="#0a0f22"/><g clip-path="url(#c'+id+')">'+stars(p.id,15,53,220,104,16)+partIcon(PARTCODE[p.part],125,105,1.25,k.colour)+'</g>';
+ o+='<rect x="15" y="157" width="220" height="24" fill="'+k.colour+'"/><text x="125" y="174" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10162c" letter-spacing="2">'+esc(k.name.toUpperCase())+'</text>';
+ o+='<rect x="22" y="188" width="100" height="58" rx="8" fill="#fff"/><rect x="128" y="188" width="100" height="58" rx="8" fill="#fff"/>';
+ o+='<path d="M38,210 c-7,-9 -19,1 -8,11 l8,8 l8,-8 c11,-10 -1,-20 -8,-11 Z" fill="#e5484d"/><text x="58" y="211" font-size="12" font-weight="800" fill="#5b6482">HP</text><text x="114" y="236" text-anchor="end" font-size="34" font-weight="900" fill="#10162c" class="hp">'+p.hp+'</text>';
+ o+='<path d="M146,201 l-9,16 l7,0 l-3,13 l11,-17 l-7,0 Z" fill="#f59e0b"/><text x="164" y="211" font-size="12" font-weight="800" fill="#5b6482">AP</text><text x="220" y="236" text-anchor="end" font-size="34" font-weight="900" fill="#10162c" class="ap">'+p.ap+'</text>';
+ var lines=wrap(p.text,27);
+ for(var i=0;i<lines.length;i++){o+='<text x="125" y="'+(270+(3-lines.length)*8+i*18)+'" text-anchor="middle" font-size="14" font-weight="600" fill="#f3f5fb" class="tx">'+esc(lines[i])+'</text>';}
+ o+='<text x="24" y="330" font-size="11.5" font-weight="800" fill="#c9d2ea" letter-spacing="1">'+esc(p.part.toUpperCase())+'</text><text x="226" y="330" text-anchor="end" font-size="11" fill="#8f9bbd">'+esc(p.id)+'</text>';
+ return o+'</svg>';
+}
+/* DRAW-END */
+(function(){
+ var S=JSON.parse(document.getElementById('draftdata').textContent),KEY='gmq_draft_v3_picks',P={};
+ try{P=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){P={};}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+ function picks(c){return '<div class="picks">'+[['keep','Keep'],['change','Change'],['drop','Drop']].map(function(b){return '<button type="button" data-id="'+c.id+'" data-p="'+b[0]+'" class="'+(P[c.id]===b[0]?'on':'')+'">'+b[1]+'</button>';}).join('')+'</div>';}
+ function cell(c){
+  var h='<div class="cell" data-id="'+c.id+'">'+cardSVG(c,'D'+c.id);
+  if(c.maths)h+='<div class="wk"><b>The child works out:</b> '+esc(c.maths)+'</div>';
+  if(c.needs)h+='<div class="fr">'+esc(c.needs)+'</div>';
+  h+='<div class="fr">'+esc(c.from.replace('draft v3, 11 December: ',''))+'</div>';
+  if(/^needs a set rule/.test(c.status))h+='<div class="rule"><b>Needs your OK on a rule:</b> an epic with a common card\'s job, at a big size.</div>';
+  if(c.new_step)h+='<div class="new"><b>New step: needs your OK.</b> '+esc(c.new_step)+'</div>';
+  return h+picks(c)+'</div>';
+ }
+ function twin(c){var id=(c.status.match(/twin of (\S+)/)||[])[1],o=S.originals[id];
+  return '<div class="pair"><div>'+cell(c)+'</div><div class="cell orig">'+cardSVG(o,'O'+c.id)+'<div class="tag">It copies <b>'+esc(o.name)+'</b> ('+(/^[A-Z]\d+$/.test(id)&&S.cards.some(function(x){return x.id===id;})?'also new in this draft':'already in the set')+').</div></div></div>';}
+ function put(el,list,f){document.getElementById(el).innerHTML=list.map(f).join('');}
+ var C=S.cards;
+ put('cnew',C.filter(function(c){return c.rarity==='common'&&!/^twin/.test(c.status);}),cell);
+ put('ctwin',C.filter(function(c){return c.rarity==='common'&&/^twin/.test(c.status);}),twin);
+ put('rare',C.filter(function(c){return c.rarity==='rare';}),cell);
+ put('epic',C.filter(function(c){return c.rarity==='epic'&&!c.new_step;}),cell);
+ put('newstep',C.filter(function(c){return !!c.new_step;}),cell);
+ function out(){
+  var o=['GMQ new cards, the draft for 250 (v3, 11 December): my answers',''],n={keep:[],change:[],drop:[],none:[]};
+  C.forEach(function(c){n[P[c.id]||'none'].push(c.id+' '+c.name+(/^twin/.test(c.status)?' (twin)':c.new_step?' (new step)':''));});
+  o.push('KEEP ('+n.keep.length+')');n.keep.forEach(function(x){o.push('- '+x);});o.push('');
+  o.push('CHANGE ('+n.change.length+')');n.change.forEach(function(x){o.push('- '+x+': ');});o.push('');
+  o.push('DROP ('+n.drop.length+')');n.drop.forEach(function(x){o.push('- '+x);});o.push('');
+  o.push('Not marked: '+n.none.length+' of '+C.length);
+  document.getElementById('out').value=o.join('\n');
+ }
+ document.querySelector('main').addEventListener('click',function(e){var b=e.target;if(!b||!b.getAttribute||!b.getAttribute('data-p'))return;var id=b.getAttribute('data-id'),p=b.getAttribute('data-p');
+  if(P[id]===p)delete P[id];else P[id]=p;save();
+  var bs=document.querySelectorAll('.picks button[data-id="'+id+'"]');for(var i=0;i<bs.length;i++){bs[i].className=P[id]===bs[i].getAttribute('data-p')?'on':'';}out();});
+ document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('out'),said=document.getElementById('said');
+  function ok(){said.textContent='Copied. Paste it into your message.';}
+  function fall(){t.focus();t.select();try{document.execCommand('copy');ok();}catch(e){said.textContent='Select the words in the box and copy them.';}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,fall);}else{fall();}}catch(e){fall();}});
+ document.getElementById('clear').addEventListener('click',function(){P={};save();var bs=document.querySelectorAll('.picks button');for(var i=0;i<bs.length;i++)bs[i].className='';out();document.getElementById('said').textContent='';});
+ out();
+})();
+</script>
+</body>
+</html>
