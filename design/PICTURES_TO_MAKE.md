@@ -28,3 +28,4 @@
 - One Gemini chat per world. The first screen is the anchor; every later box attaches it.
 - Copy one grey box at a time; download each picture on its own; name it by its code; zip at the end.
 - The checks under each box say what must be right. The risky ones are named in each book (ten trees in a row, a 4×8 board, four-legged gumbals, seven-plank steps, Ossaline's five quiet holes and the old strip's order).
+- **Ossaline's OS07 (from 140.2, 11 December):** the cadet can walk only above the bottom strip of the picture (y 1000 of 1100 is the limit). The placeholder drew the near edge below it, so the cadet stands just under the last row of stones. In the real picture, keep the near ground edge above that line.
