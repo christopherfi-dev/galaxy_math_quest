@@ -3670,7 +3670,7 @@
      "paint": "a deep recess, wind-sheltered",
      "at": "A deep hollow in the rock, out of the wind. There is no frost inside and no hum. It is quiet.",
      "under": "Its floor is dry, dusted with red.",
-     "behind": "The back of the recess, smooth and warm.",
+     "behind": "The back of the hollow, smooth and warm.",
      "in": "Still air, a little warmth from the panel, and silence.",
      "invites": null,
      "draft": "story editor"
@@ -3706,7 +3706,7 @@
      "paint": "a rest stone",
      "at": "A rest stone, with a lantern-shaped hollow on top where a carrier could set a lantern down.",
      "under": "It is set in the ground.",
-     "behind": "The recess, sheltered.",
+     "behind": "The hollow, sheltered.",
      "in": "A hollow just the shape of a lantern. Empty.",
      "invites": null,
      "draft": "story editor"
@@ -3742,7 +3742,7 @@
      "paint": "settled in a smooth, calm dome",
      "at": "Fessk has settled into a smooth, low mound. Its pebble eyes are half closed.",
      "under": "Grains, settled and still.",
-     "behind": "The warm back of the recess.",
+     "behind": "The warm back of the hollow.",
      "in": "The grains are very still.",
      "invites": null,
      "note": "cut-out on sheet TP2, settled",

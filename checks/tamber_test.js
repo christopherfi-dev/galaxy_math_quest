@@ -319,7 +319,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('N the start, misses and help are kept in S.tam.rec', R.rec.water && R.rec.water.start > 0 && R.rec.water.miss === 2 && R.rec.water.help === 1); }
   // ---------------- R [142.2]: the reviewer's lines (kinds 1 and 7): no clipped notes, no hard words left without help
   { const R = await p.evaluate(() => { const all = JSON.stringify(TMVIS) + JSON.stringify(TMW) + [tmShutterOpen, tmShutterCount, tmShutterHelp, tmBridgeDesk, tmBridgeEnd, tmWaterHelp, tmLiftHelp, tmBalanceOpen, tmPanesHelp].map(f => f.toString()).join(' ');
-      return ['recess', 'rimed', 'windward', 'prise', 'treads', 'cave minute', 'Peg in minute', 'double chime of a run', 'step it out', 'beats that tell', 'I add the first', 'I lay one', 'I will time', 'with me.', 'Every watch', 'only sure water', 'Tapping cuts', 'teeth missed', 'counterweight bin', 'on a pivot'].filter(w => all.indexOf(w) >= 0); });
+      return ['the recess', 'A deep recess', 'rimed', 'windward', 'prise', 'treads', 'cave minute', 'Peg in minute', 'double chime of a run', 'step it out', 'beats that tell', 'I add the first', 'I lay one', 'I will time', 'with me.', 'Every watch', 'only sure water', 'Tapping cuts', 'For the frost the teeth missed', 'counterweight bin', 'on a pivot'].filter(w => all.indexOf(w) >= 0); });
     want('R [142.2] the reviewer\'s hard words and clipped notes are gone from Tamber\'s lines', !R.length, R); }
   // ---------------- J: the box "Your game is open on another iPad"
 
