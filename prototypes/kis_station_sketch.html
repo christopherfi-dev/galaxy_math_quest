@@ -3260,7 +3260,7 @@ function cargoToggle(i) { const w = widget; if (!w || w.kind !== 'cargo' || w.do
   S.cargoTry = [...w.on]; save(); beep(w.on.has(i) ? 520 : 300, .06); m.textContent = ''; $('pic').innerHTML = cargoSvg(w); }
 function startCargo() { const w = widget = { kind: 'cargo', on: new Set(S.cargoTry || []), tries: 0, miss: 0 };      /* the crates in the hold are kept if the cadet leaves */
   toy(`<p class="eyebrow">Navigation System · task 3 of 3</p><h3>Cargo Load</h3>
-    <div class="picrow"><div class="pic" id="pic"></div><div class="pictext"><p class="story">Pack your ship for the flight to Voltara. Before the message broke, Voltara sent a supply list for its power tower: <b>energy cells</b> and <b>spare parts</b>. They have a star in the picture.</p><p class="story">Your hold has 7 places. The lift engines are set for exactly 30 tons. Heavier, and the ship cannot take off. Lighter, and it spins off course.</p>
+    <div class="picrow"><div class="pic" id="pic"></div><div class="pictext"><p class="story">Pack your ship for the flight to Voltara. Before the message broke, Voltara sent a supply list for its power tower: <b>energy cells</b> and <b>spare parts</b>. Those crates have a star in the picture.</p><p class="story">Your hold has 7 places. The lift engines are set for exactly 30 tons. Heavier, and the ship cannot take off. Lighter, and it spins off course.</p>
     <p class="q">Load 7 crates that weigh exactly 30 tons together. Voltara's two must be among them.</p><p class="note">Tap a crate to load it. Tap it in the hold to take it out. Add the weights yourself.</p>
     <div class="field"><span class="note">My 7 crates weigh</span><input id="ans" class="sm" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="My 7 crates weigh how many tons"><span class="note">tons.</span></div>
     <div class="field"><button class="btn" type="button" id="try">Check the load</button><button class="btn quiet" type="button" id="leave">Leave</button></div><div class="msg" id="msg" role="status"></div></div></div>`);
@@ -6899,7 +6899,7 @@ function batPanel(note) { const left = batLeft(), half = batHalf(), hOwn = batHa
   let h = `<p class="eyebrow">Launch Bay · training screen</p><h3>Practice battles</h3><p class="story">The station's training crew flies a practice ship against you. ${own ? 'Battle with the practice deck, the same 20 cards for everyone, or with your own cards.' : 'Battle with the practice deck: the same 20 cards for everyone.'}</p><p class="q">${batWords(left)}</p>`;
   if (half) h += `<p>Your last battle is not finished. It waits for you on round ${half.round}.${left > 0 ? ' A battle counts when it ends.' : ''}</p><div class="field">${hPr ? '<button class="btn" type="button" id="trypr">Finish my battle' + (hOwn ? ' (practice deck)' : '') + '</button>' : ''}${hOwn ? '<button class="btn" type="button" id="try">Finish my battle' + (hPr ? ' (my own cards)' : '') + '</button>' : ''}${out}</div>`;
   else if (left > 0) h += `<p class="note">A battle counts when it ends. If you leave in the middle, it waits for you.</p><div class="field"><button class="btn" type="button" id="trypr">The practice deck</button>${own ? '<button class="btn" type="button" id="try">My own cards</button>' : ''}${out}</div>${own ? '' : `<p class="note">Your own cards can battle here when all 15 station tasks are done. You have ${n15} task${n15 === 1 ? '' : 's'} left.</p>`}`;      /* [v111; Marc, 29 November: "a practice one with like 20 cards ... All engine parts are standard. They have the same card[s]"] */
-  else h += `<p>${esc(batNext())}</p><p class="note">A job is a task, a case or a puzzle solved anywhere. A find is a hidden thing found. A quest is a planet's big job, done to the end.</p><div class="field">${out}</div>`;      /* [v112] battles are earned (decision 5); credits no longer buy them */
+  else h += `<p>${esc(batNext())}</p><p class="note">A job is a task, a case or a puzzle that you solved, anywhere. A find is something hidden that you found. A quest is a planet's big job, done to the end.</p><div class="field">${out}</div>`;      /* [v112] battles are earned (decision 5); credits no longer buy them */
   if (NET.on && !half) h += `<p class="story">${own ? 'Or battle a classmate, live: with the practice deck, or a friendly battle with your own ship and cards.' : 'Or battle a classmate, live: with the practice deck, or a friendly battle with a classmate who has their own ship.'}</p>` + '<div class="field"><button class="btn" type="button" id="trylive">Battle a classmate</button></div>';      /* [v112] the battle room (liveRoom): only with the server */
   toy(h + `<div class="msg good" id="msg" role="status">${esc(note || '')}</div>`);
   $('leave').onclick = () => { closeToy(); say('You step back from the training screen.'); };
@@ -6986,7 +6986,7 @@ const LIVEKIND = { practice: 'You both fly the practice deck and the practice sh
    Before, a finished child read "A friendly battle needs both ships ready" and could not tell it was the classmate's ship. [Proposal: the words] */
 function liveNoFriendly(me, mate) {      /* [124.11] friendly battles open when ONE of the two has their own ship (Marc, 5 December); this is said when neither has */
   if (batOwnOk()) return 'Your own ship is ready, but your game has not reached the server yet. Wait a moment, or check the Wi-Fi.';      /* the iPad says 15, the server's copy not yet */
-  const n = 15 - tasksDone(); return `Friendly battles open when one of you has your own ship: all 15 station tasks done. You have ${n} task${n === 1 ? '' : 's'} left.`; }
+  const n = 15 - tasksDone(); return `Friendly battles open when you or your classmate has your own ship. You get your own ship when you finish all 15 station tasks. You have ${n} task${n === 1 ? '' : 's'} left.`; }
 /* [124.11; Source: Marc, 5 December: students with their own ships battle "the default standard weaker ship" of a classmate who has not finished] who flies what,
    in one plain sentence for this child. meOwn: this child has their own ship; otherOwn: the classmate has; who: "Cadet Nova". */
 function liveFlies(meOwn, otherOwn, who) {
@@ -8994,7 +8994,7 @@ function xSplit() { const c = XY(), o = xSplitN(c.seed), p1 = o.a * o.b1, p2 = o
       return c.tries.split >= 3 ? `Not yet. ${o.a} × ${o.b1} = ${p1}. ${o.a} × ${o.b2} = ${p2}. The two strips together make the whole big rectangle.` : n === p1 || n === p2 ? 'That is one strip. The whole big rectangle is both strips together.' : `Not yet. Find the squares in each strip first: ${o.a} × ${o.b1}, and ${o.a} × ${o.b2}. The two strips together make the whole big rectangle.`; } }); hxMount('split'); return ''; }
 
 /* QUEST 2, the floors [his Tasks 1 and 4]. Four orders. The cadet marks a rectangle on the ground: two taps, two corners. */
-function xOrders(v) { return [['Home', `A floor of ${v.h} squares. Any rectangle will do.`], ['Hospital', `A floor of ${v.p} squares. Skin is scarce: give it the shortest wall you can.`], ['Food Store', `${v.W} pieces of skin are set aside for its wall. Use them all. Make the floor as big as you can.`], ['Solar Factory', `A floor of ${v.f} squares. It must stand on the Sun Ledge.`]]; }
+function xOrders(v) { return [['Home', `A floor of ${v.h} squares. Any rectangle will do.`], ['Hospital', `A floor of ${v.p} squares. There is not much skin left, so give it the shortest wall you can.`], ['Food Store', `${v.W} pieces of skin are set aside for its wall. Use them all. Make the floor as big as you can.`], ['Solar Factory', `A floor of ${v.f} squares. It must stand on the Sun Ledge.`]]; }
 function xBoard() { const c = XY(), v = xNums(c.seed); widget = { kind: 'xboard' };
   toy(`<p class="eyebrow">Planet Xylophora · the camp</p><h3>The order board</h3><div class="cart"><table class="fx tt"><tbody>${xOrders(v).map((o, i) => `<tr><td>${c.fl[XBK[i]] ? '✓ ' : ''}${o[0]}</td><td>${o[1]}</td></tr>`).join('')}</tbody></table></div><p class="note">Every floor is a rectangle. Mark the floor first, then build its wall all the way round. The walls are made of skin: one piece is as long as one square. Leave a path between buildings.</p><p class="note">You may work on paper. Or keep notes here. Nobody marks them.</p><textarea id="qnotes" rows="3" maxlength="400" style="width:100%" aria-label="Your notes"></textarea><div class="field"><button class="btn quiet" type="button" id="leave">Step back</button></div>`);
   const n = $('qnotes'); n.value = c.notes || ''; n.oninput = () => { c.notes = n.value.slice(0, 400); }; $('leave').onclick = () => { save(); closeToy(); say('You step back from the board.'); }; return ''; }
@@ -9506,7 +9506,7 @@ function lMissionHtml() { const d = LEN().done, n = lJobs.filter(j => d[j[0]]).l
 
 /* ---- arriving: three short screens, the first time [as on Xylophora] */
 const LINTRO = [['Planet Brindaro', 'On Brindaro, every rod, every step and every door fits just right. The Measuronians who live here are proud of that.'],
-  ['The anomaly', 'The cosmic storm that wrecked KIS Station passed here too. It carried an energy anomaly. The anomaly shook every number off the Measuronians\' rulers and rods. Now nobody knows how long anything is.'],
+  ['The strange wave', 'The cosmic storm that wrecked KIS Station passed here too. It carried a strange wave of energy. The wave shook every number off the Measuronians\' rulers and rods. Now nobody knows how long anything is.'],
   ['Your job', 'Your ship\'s ruler still has its numbers. Help the Measuronians find true lengths, and feed them to their great machine. But beware the Chaos Guardian. It feeds on careless measuring.']];
 const lIntroDue = () => false;      /* [v120.1] no locked arrival screens (Marc, 1 December: "terrible intro... I've not gotten past the initial screen... too over the top and in your face"; CLAUDE.md: no locked screens of reading, no opening that tells the maths). The Measuronian says why on the strip (lExample). LINTRO is kept, unused, until the new story (proposals/GMQ_Lengthar_Story_v3_2026-12-01.md) is chosen. */
 function lIntro(i) { const c = LEN(); widget = { kind: 'lintro' }; const [title, text] = LINTRO[i], last = i === LINTRO.length - 1, wait = Math.max(3500, Math.min(5000, 700 + READW(text) * 180));
@@ -15961,14 +15961,14 @@ const ORVIS = {
     ['moon', 'moon|blue moon|sky', 'The blue moon, over the roofs.', 'The roofs, lit blue.', 'Dark sky.', 'It is too far away to look into.']],
   or06: [['roof_mirrors', 'roof mirrors|mirrors|mirror|round mirrors', 'Round mirrors on poles, tilted to the steps below.', 'The roofs.', 'The marsh, far off.', 'In each, the moon.'],
     ['sling_pole', 'sling|long thing|far pole|sling pole', 'Far across, on the dark-step side: a long thing in a sling on a roof pole. Too far to see well.', 'A roof on the dark side.', 'Sky.', 'Too far to see.'],
-    ['lodge_mirror', 'lodge mirror|great mirror|big mirror', 'The Lodge\'s great mirror, tipped up at the sky. Too heavy for one. Ostra says: another night.', 'Its brass pivot, stiff.', 'The Lodge roof.', 'Only sky.'],
+    ['lodge_mirror', 'lodge mirror|great mirror|big mirror', 'The Lodge\'s great mirror is tipped up at the sky. It is too heavy for one person to move. Ostra says it must wait for another night.', 'Its brass pivot, stiff.', 'The Lodge roof.', 'Only sky.'],
     ['rope_bridge', 'rope bridge|bridge|rope|bridges', 'Reed rope, tight and creaking.', 'A long way down to the pool.', 'The next roof.', 'The rope\'s twist.'],
     ['steps_below', 'steps|patches|steps below|doorsteps', 'Far below, patches of light on the doorsteps. Most are round. On the dark side, a few are other shapes.', 'The mud, far below.', 'The pool.', 'Too far down to see more.'],
     ['moon', 'moon|blue moon|sky', 'The blue moon, close over the roofs.', 'The roofs, lit blue.', 'Dark sky.', 'It is too far away to look into.']],
   or08: [['leaning_stones', 'leaning stones|stones|tall stones', 'Tall tipped stones, each laying a long shadow over the path.', 'Ironslate, firm.', 'Another stone, another shadow.', 'A crack with dribbet slime.'],
     ['stone_shadows', 'shadows|shadow|stripes', 'Long shadows from the leaning stones lie across the path.', 'Soft mud. You can see it tremble.', 'The path goes on to the Helpers\' slope.', 'Soft, dull mud.'],
     ['scratch_marks', 'scratches|scratch marks|marks', 'Scratches on a stone: small, as if someone climbed it.', 'Mud.', 'The stone\'s back, smooth.', 'Glimmer dust in the scratches.'],
-    ['tibs_glove', 'glove|woven glove', 'A small woven glove, damp.', 'Dry mud: dropped before the moon moved.', 'A stone.', 'A splinter of reed-wood.'],
+    ['tibs_glove', 'glove|woven glove', 'A small woven glove, damp.', 'Under it, the mud is dry. So the glove was dropped before the moon moved.', 'A stone.', 'A splinter of reed-wood.'],
     ['stuck_dribbet', 'dribbet|stuck dribbet|shell', 'A dribbet halfway up a rock, stuck in its own slime.', 'Its silver trail.', 'The rock.', 'Its shell: it pulls its head in.'],
     ['rest_stone', 'rest stone|ironslate|hump', 'Ironslate. Wait here, and the moon moves.', 'Firm rock.', 'Reeds.', 'Solid stone.'],
     ['moon', 'moon|blue moon|sky', 'The blue moon, behind the leaning stones.', 'The stones, lit blue.', 'Dark sky.', 'It is too far away to look into.']],
@@ -16010,7 +16010,7 @@ const ORW = {
     or09: 'The Glimmer Garden. The Moonwell rises over you, taller than three houses: flat mirrors side by side, like the scales of a fish. Near the bottom, one is missing.' },
   sink: 'Your foot sinks to the ankle. You pull it out with a squelch and step back onto the moonlit ground.',
   tilt: 'You tilt it to catch the moon. A spot of blue light lands on the shadow, and the mud under it sets hard.',
-  ostra1: '"A traveller. Good. My eyes are sharp, but my back is not. The Moonwell has lost a panel, and at Darkfall the steps it lights will go soft. Go and look at the gap, and tell me which panel I must ask for back."',
+  ostra1: '"A traveller. Good. My eyes are sharp, but my back is not. The Moonwell has lost a panel. At Darkfall, when the moon goes behind the hills, the steps it lights will go soft. Go and look at the gap, and tell me which panel I must ask for back."',
   ostraGlass: 'Ostra puts a small square of glass in your hand. "A true corner. Hold it to a corner. If it sits flat, the corner is square."',      /* review note 3: the word comes later, at the first fit */
   ostraBook: 'She turns to the heavy book on its stand. "The Panel Book. Every panel of the Moonwell, drawn and named."',
   ostraPage: 'Ostra slides a loose page out of the back of the book. "The lowest row, where the gap is. Take it with you, traveller."',
@@ -16338,7 +16338,7 @@ function orG2Tap(k) { const p = OR(), G = p.g2, J = ORR.job; let m = /^st(\d)$/.
 }
 function orG2Pick() { const p = OR(), G = p.g2, J = ORR.job, i = J.sel, k = ORSTEPS[i][0], [w, h] = orGap(); J.sel = null;
   if (k === 'dask') { G.done = true; orRec('g2', 'done', `the patch ${w} planks by ${h}`); save(); beep(660, .25); setTimeout(() => beep(880, .3), 180); orJobSvg(orG2Svg());
-    say(`${w} planks by ${h}, and four square corners. The Long Window's light, on the Dasks' step.`); return orJobDesk([['Back', () => orLeaveJob('At the foot of the Dask ladder, Bram Dask folds his arms.'), 1]]); }      /* [Source: SLICE_2.md "G2 right"] */
+    say(`The patch is ${w} planks by ${h}, with four square corners. This is the Long Window's light, and it shines on the Dasks' step.`); return orJobDesk([['Back', () => orLeaveJob('At the foot of the Dask ladder, Bram Dask folds his arms.'), 1]]); }      /* [Source: SLICE_2.md "G2 right"] */
   G.miss++; orRec('g2', 'miss'); save(); beep(140, .25, 'square'); orJobSvg(orG2Svg());
   say({ hollins: 'That light is round. The Long Window has four square corners.', moss: 'The Mosses\' patch has four square corners too, but all four sides are the same.', orrow: 'The Orrows\' patch has four sides, but look at its corners.' }[k]
     + (G.miss >= 2 ? ' Far off, Ostra calls: "Take the corner glass to the patches, traveller. And count the planks."' : '')); orG2Desk(); }      /* [Source: SLICE_2.md, G2 after a miss; no example: G2 is looking] */
@@ -16441,7 +16441,7 @@ function orG4Open(again) { const p = OR(); if (!p.g4) p.g4 = { miss: 0, help: 0,
     pad: () => [['d0', 'Corner to corner, one way', ORR.job.marks.indexOf('d0') >= 0], ['d1', 'Corner to corner, the other way', ORR.job.marks.indexOf('d1') >= 0]].concat([1, 2, 3].map(r => ['row' + r, 'Score across, line ' + r]), [1, 2, 3].map(q => ['col' + q, 'Score down, line ' + q])) };
   const t0 = ORR.job.tap; ORR.job.tap = k => { const m = /^(row|col)(\d)$/.exec(k); if (!m) return t0(k); const J = ORR.job, ks = [0, 1, 2, 3].map(i => m[1] === 'row' ? `h${m[2]}_${i}` : `v${i}_${m[2]}`), all = ks.every(x => J.marks.indexOf(x) >= 0); J.marks = J.marks.filter(x => ks.indexOf(x) < 0).concat(all ? [] : ks); orJobSvg(orG4Svg()); orG4Desk(); };      /* on a phone: a whole score line at a tap */
   orJobShow(orG4Svg(), '#1a130c'); orG4Desk();
-  say(again ? 'Ostra puts an offcut of the same size on the board. "Another way, if you like."' : 'Ostra\'s spare square glass on the cutting board, scored in small squares. Tap the scores where you will cut. Four panes, one for each slot.'); }      /* DRAFT */
+  say(again ? 'Ostra puts an offcut of the same size on the board. "Another way, if you like."' : 'Ostra puts her spare square glass on the cutting board. Thin lines are scratched on it, in small squares. The glass breaks clean along those lines. Tap the lines where you will cut. The stand needs four panes, one for each slot.'); }      /* DRAFT */
 function orG4Desk() { const p = OR(), J = ORR.job; orJobDesk([J.marks.length && ['Cut the glass', () => orG4Cut(), 1], J.marks.length && ['Clear the marks', () => { J.marks = []; orJobSvg(orG4Svg()); orG4Desk(); }], p.g4.miss > 0 && ['Show me', () => orG4Help()], ['Leave it', () => orLeaveJob()]]); }
 function orG4Cut() { const p = OR(), G = p.g4, J = ORR.job, R = orG4Judge(J.marks);
   if (R.k === 'none') return say('Mark where to cut first.');
@@ -16452,9 +16452,9 @@ function orG4Cut() { const p = OR(), G = p.g4, J = ORR.job, R = orG4Judge(J.mark
     save(); say(again ? 'The glass breaks clean, but that is the same way as before. Ostra raises an eyebrow. "Another way?"' : 'The glass breaks clean, four the same again. Ostra taps her hand mirror, pleased. "Glass can be shared many ways, traveller."');      /* [Source: SLICE_2.md "G4 second way"] */
     if (!again) G.second = true; return orJobDesk([['Back', () => orLeaveJob(), 1], ['Cut another way', () => { orJobClose(); orG4Open(true); }]]); }
   G.miss++; orRec('g4', 'miss'); save(); beep(140, .25, 'square');
-  if (R.k === 'mixed') say('Pellifer glass breaks clean only along its scores, or from corner to corner. Not both at once. Ostra hands you the glass back, whole.');      /* [Source: SLICE_2.md, the off-score line] */
+  if (R.k === 'mixed') say('Pellifer glass breaks clean only along its scratched lines, or from corner to corner. Not both at once. Ostra hands you the glass back, whole.');      /* [Source: SLICE_2.md, the off-score line] */
   else if (R.k === 'count') { orJobSvg(orG4Svg(R.P ? { P: R.P } : null)); say(`The stand has four slots. You would have ${R.n} pieces. Ostra puts the glass back together on the board.`); }      /* [Source: SLICE_2.md] */
-  else { orJobSvg(orG4Svg({ P: R.P })); say('Ostra lays the pieces side by side and dots each cell with chalk. This piece has more cells than that one. One pane would throw a stronger light.'); }      /* [Source: SLICE_2.md] */
+  else { orJobSvg(orG4Svg({ P: R.P })); say('Ostra lays the pieces side by side and dots each cell with chalk. The pieces do not have the same number of cells. A bigger pane would throw a stronger light, and one step would get less.'); }      /* [Source: SLICE_2.md] */
   J.marks = []; if (G.miss >= 2 && !J.helped) { J.helped = true; J.busy = true; orJobDesk([]); return setTimeout(() => { if (ORR.job && ORR.job.kind === 'g4') { ORR.job.busy = false; orG4Help(); } }, 3000); }
   setTimeout(() => { if (ORR.job && ORR.job.kind === 'g4') { orJobSvg(orG4Svg()); orG4Desk(); } }, 1800); orJobDesk([]); }
 /* the example done together (SLICE_2.md): a strip of 2 cells, cut in the middle by the game; the child stacks the halves; together a 2-by-2 into 4 */
@@ -16692,7 +16692,7 @@ function reportHome(p) { const R = RHOME[p], F = R.facts(), w = widget = { kind:
     S.home = S.home || {}; S.home[p] = { v: ['Yes', 'Maybe, with work', 'No'][w.v], f: F[w.f] }; S.log.push({ what: `Report home: ${R.name}`, skill: 'Weigh the facts and decide', result: `${S.home[p].v}. Most important: ${F[w.f]}` }); save(); closeToy(); drawStatus(); chime();
     say(`Your report flies home to Earth: "${R.name}: ${S.home[p].v}." Project Second Home will read it.`); }; }
 const homeHtml = () => { const sent = Object.keys(S.home || {}), due = Object.keys(RHOME).filter(p => !(S.home || {})[p] && RHOME[p].done());
-  return sent.length || due.length ? `<div class="slog"><b>Reports home</b><ul>${sent.map(p => `<li>${RHOME[p] ? RHOME[p].name + ': ' : 'The probe: '}${esc(S.home[p].v)}. ${esc(S.home[p].f)}</li>`).join('')}</ul>${due.map(p => `<button class="btn quiet" type="button" data-rh="${p}">Send the report from ${RHOME[p].name}</button>`).join('')}${sent.length ? `<button class="btn quiet" type="button" data-judge="1">${S.judge && !S.judge.done ? 'Go on judging the probe\'s planets' : 'Judge new planets from the probe'}</button>` : ''}</div>` : ''; };
+  return sent.length || due.length ? `<div class="slog"><b>Reports home</b><ul>${sent.map(p => `<li>${RHOME[p] ? RHOME[p].name + ': ' : 'The probe: '}${esc(S.home[p].v)}. ${esc(S.home[p].f)}</li>`).join('')}</ul>${due.map(p => `<button class="btn quiet" type="button" data-rh="${p}">Send the report from ${RHOME[p].name}</button>`).join('')}${sent.length ? `<button class="btn quiet" type="button" data-judge="1">${S.judge && !S.judge.done ? 'Go on judging the planets the robot ship found' : 'Judge new planets that Mission Control\'s robot ship found'}</button>` : ''}</div>` : ''; };
 /* JUDGE A PLANET [Marc, 2026-11-21, agreed: decision 16, the second tool. Grows from his exoplanet tools, made Grade 3.]
    [Source: the opening: Project Second Home, "find the perfect new home for Earth".] [Proposal: the probe, the three planets, Earth's needs, every number.]
    The probe sends three data cards. The child marks each fact against what people need (9 marks), chooses the one planet worth a closer look,
@@ -16718,7 +16718,7 @@ function jSvg(J) { const card = (P, i) => { const x = 14 + i * 210; return `<g><
 function startJudge() { if (!S.judge || S.judge.done) { const prev = S.judge; S.judge = jMake((S.seed || 7) + ((prev && prev.round) || 0) * 101); S.judge.round = prev ? (prev.round || 0) + 1 : 0; const H = HX(); H.miss.judge = 0; H.at.judge = 0; delete H.ex.dorr; save(); }      /* [v131] new planets: the misses start again, and Dorr's numbers are chosen again */ const J = S.judge, w = widget = { kind: 'judge', tries: 0, miss: 0 }, F = ['t', 'd', 'w'], FN = { t: 'temperature', d: 'day', w: 'water' };
   const markRow = (P, i) => `<tr><td><b>${P.n}</b></td>${F.map((k, j) => `<td><button class="word" type="button" data-m="${i * 3 + j}" style="min-width:2.6em">${J.marks[i * 3 + j] === true ? '✓' : J.marks[i * 3 + j] === false ? '✗' : '?'}</button></td>`).join('')}</tr>`;
   toy(`<p class="eyebrow" data-top>Project Second Home · the probe</p><h3>Judge a planet</h3><div class="picrow"><div class="pic" id="pic"></div><div class="pictext">
-    <p class="story">Mission Control's probe found three new planets. Earth wants to know: is any of them worth a closer look? Read the probe's data.</p>
+    <p class="story">Mission Control's probe, a little robot ship, found three new planets. Earth wants to know: is any of them worth a closer look? Read the probe's data.</p>
     <p class="note"><b>What people need:</b> The temperature must be 0 °C or more, and 30 °C or less. A day must be 18 hours or more, and 30 hours or less. Water must cover at least 3 of 10 parts.</p>
     <p class="q">Mark each fact. Tap a box to change it: ✓ if it fits what people need, ✗ if it does not.</p>
     <table class="tt fct" style="flex:none"><tr><th></th><th>Temperature</th><th>Day</th><th>Water</th></tr>${J.ps.map(markRow).join('')}</table>
@@ -17125,7 +17125,7 @@ const OSW = {
   corvel1: 'Corvel Wey turns, red scarf flying. "A traveller! The wheel always told the truth. Always. Now Kettle won\'t fire, and my arm points at nothing."',
   corvel2: '"Six gatherers are out at the salt pans," Corvel says. "They\'ll see the spouts all wrong. Nobody knows which stones are safe."',
   corvelStrip: '"That\'s a gatherer\'s strip!" Corvel says. "Then one of them is over there without it."',
-  corvelAsk: '"Watch them, traveller. Tell me the turning as it is now: one patch for each fire, in order." He hands you a blank strip and patches.',
+  corvelAsk: '"Watch them, traveller. The spouts fire one after another, always in the same order. We call that the turning. Tell me the turning as it is now: lay one patch for each fire, in order." He hands you a blank strip and patches.',
   showHow: 'Corvel lays a gatherer\'s strip beside your blank one. "One patch for each fire, in the order they come." Then he goes back to his wheel.',
   noBoots: 'The crust is too hot through your shoes. Crossing boots would help.',
   notYet: 'Corvel has asked everyone to stay off the Flats until the stones can be trusted.',
@@ -17202,7 +17202,7 @@ function goOssaline() { flyStop(); S.ended = true; S.beat = 0; tidy(); landOssal
 const osBase = id => id.replace(/\$\d+$/, '');
 function osSpot(id) { if ((NET && NET.moved) || OSS.job || (widget && widget.kind !== 'ossaline')) return true;
   const p = OSP(), k = osBase(id);
-  if (k === 'toOS08' && !p.f.cross1) { if (!p.p2.solved) osSay(OSW.notYet); else if (!osHas('boots')) osSay(OSW.noBoots); else osSay('The Flats, stone by stone. Before each fire, a stone whose spout is resting.', [['Cross the Flats', () => osCrossOpen(1), 1]]); return true; }
+  if (k === 'toOS08' && !p.f.cross1) { if (!p.p2.solved) osSay(OSW.notYet); else if (!osHas('boots')) osSay(OSW.noBoots); else osSay('You must cross the Flats one stone at a time. Before each spout fires, step onto a stone whose spout is resting.', [['Cross the Flats', () => osCrossOpen(1), 1]]); return true; }
   if (k === 'toOS09' && p.room === 'os08' && !p.f.cross2) { osSay('On across the Flats to the far edge, stone by stone.', [['Cross on', () => osCrossOpen(2), 1]]); return true; }
   if (k === 'toOS11' && !p.p2.solved) { osSay(OSW.rimNot); return true; }
   if (k === 'toOS12' && p.room === 'os11' && p.f.ledgeMist) { osSay('Old Grumble\'s mist rolls up the valley side and swallows the path ahead. You wait.', [['Wait for it to clear', () => { p.f.ledgeMist = false; save(); osRefresh(); osSay('A spout fires below. The mist thins, and the path is clear.'); }, 1]]); return true; }
@@ -17381,7 +17381,7 @@ function osStripDone() { const j = OSS.job, p = OSP();
   if (j.n !== 5) { p.p4.miss++; save(); return osJobSay(j.n < 5 ? 'Your line is shorter than Ivet\'s. Her strip went round four times.' : 'Your line is longer than Ivet\'s now. Take a round back?', [['Lay a round of yours', () => osStripLay(1), 1], ['Take one back', () => osStripLay(-1)], ['Done', () => osStripDone()], ['Leave it', () => osLeaveJob()]]); }
   p.p4.strips = true; save(); beep(660, .15); osJobSay('Ivet runs her finger along both lines, counting. "Twenty. And twenty. Huh." Across the Flats, Corvel\'s whistle-horn sounds.', [['Listen', () => osHorn(), 1]]); }
 function osHorn() { const p = OSP(), g = osNum(p).g; [0, 1, 2].forEach(i => setTimeout(() => beep(220, .5, 'sine'), i * 600)); for (let i = 0; i < g; i++) setTimeout(() => beep(440, .12, 'sine'), 1900 + i * 250);
-  osNumAsk(`Three long blasts, then ${g} short. Ivet: "${g} turnings of four we've waited. How many fires is that?"`, v => osAns4(v)); }
+  osNumAsk(`Three long blasts, then ${g} short ones. Ivet says: "That means we have waited ${g} turnings of four. How many fires is that?"`, v => osAns4(v)); }
 function osNumAsk(text, f, extra) { say(text); widget = { kind: 'ossjob' }; const list = (extra || []).concat([['Leave it', () => osLeaveJob()]]);
   toy(`<p class="story tmjsay"></p><div class="field"><label for="ans" class="note">Your answer</label><input id="ans" inputmode="numeric" autocomplete="off" maxlength="3"><button class="btn" type="button" id="osok">Check</button></div><div class="row">${list.map((b, i) => `<button class="btn quiet" type="button" data-ojb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
   const w = document.querySelector('#toy .tmjsay'); if (w) w.textContent = text; const inp = $('ans'); inp.oninput = () => inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 3);
@@ -17420,14 +17420,14 @@ function osPour() { const p = OSP(); if (OSS.job && OSS.job.busy) return;
   setTimeout(() => { beep(500, .08); beep(560, .08); osJobSvg(osPourSvg({ kettle: 1, fire: 'kettle' })); p.f.kettleBack = true; save();
     OSS.job.busy = false; osJobSay('Little Kettle fires: short and quick. The ollops tumble back onto its warm rim. The turning is five again.', [['Go to the wheel', () => osLeaveJob('Corvel will want his carving back on the wheel.'), 1]]); }, osReduced() ? 400 : 1600); }
 /* ===== P5, part 2: Kettle back on the wheel; "the last fire was K: when does Grumble fire next?", and why ===== */
-const OS_WHY5 = ['Grumble fires first in every turning of five: 1, 6, 11, 16. Each turning adds five, and five and five make ten, so the end goes 1, 6, 1, 6.', 'Grumble fires on every odd number.', 'Grumble fires on numbers that go up in fours.'];
+const OS_WHY5 = ['Grumble fires first in every turning of five: 1, 6, 11, 16. Each turning adds five, and five and five make ten. So the last digit of Grumble\'s fires goes 1, 6, 1, 6.', 'Grumble fires on every odd number.', 'Grumble fires on numbers that go up in fours.'];
 function osWheel2Open() { const p = OSP(); OSS.job = { kind: 'wheel2', tap: k => { if (k === 'back_kettle') { p.p1.wheel = false; p.p5.pegged = true; save(); beep(400, .15); osJobSvg(osWheelSvg()); say('You peg Kettle\'s green carving back in its place.'); setTimeout(() => osAsk5(), 700); } } };
   osJobShow('os06', osWheelSvg() + (p.p5.pegged ? '' : `<g data-k="back_kettle"><circle cx="1760" cy="700" r="110" fill="transparent"/></g>`));
   if (p.p5.pegged) return osAsk5(); osJobSay('"Kettle\'s back! Peg its carving on again," Corvel says. Tap Kettle\'s carving.', [['Leave it', () => osLeaveJob()]]); }
 function osAsk5() { const p = OSP(), K = osNum(p).K; OSS.job.tap = null; osJobSvg(osWheelSvg({ strip: OS_FIVE.concat(OS_FIVE), slots: 10 }));
   osNumAsk(`"From Grumble, count one," Corvel says. "The last fire was ${K}. When does Grumble fire next?"`, v => osAns5(v), [['Show me', () => osLoaves()]]); }
 function osAns5(v) { const p = OSP(), K = osNum(p).K, right = osGrumbleNext(K, 5), four = osGrumbleNext(K, 4);
-  if (v === right) { p.p5.ans = true; save(); beep(660, .2); return osJobSay('"' + right + '. And why does Grumble always land there?"', OS_WHY5.map((t, i) => [t, () => osWhy5(i)]).concat([['Leave it', () => osLeaveJob()]])); }
+  if (v === right) { p.p5.ans = true; save(); beep(660, .2); return osJobSay('"' + right + '. Grumble\'s fires are 1, 6, 11, 16, and so on. Why does Grumble always fire on numbers like these?"', OS_WHY5.map((t, i) => [t, () => osWhy5(i)]).concat([['Leave it', () => osLeaveJob()]])); }
   p.p5.miss++; save(); const line = v === four && four !== right ? '"That\'s the turning of four," Corvel says. "Kettle\'s back: the turning is five."' : v === K + 1 ? '"That\'s the very next fire. Is it Grumble\'s?"' : '"Grumble fires first in every turning of five. Lay your strip: 1, then five more…"';
   if (p.p5.miss >= 2 && p.p5.miss % 2 === 0) return osJobSay(line + ' Let\'s try a smaller one together first.', [['Go on', () => osLoaves(), 1]]);
   osNumAsk(line, w => osAns5(w), [['Show me', () => osLoaves()]]); }
