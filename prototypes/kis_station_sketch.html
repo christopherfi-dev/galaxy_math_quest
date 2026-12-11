@@ -5214,6 +5214,7 @@ const SPLACE = { voltara: ['numerix', 'Planet Voltara'], brindaro: ['metrica', '
 function spaceLook(text) { const tk = text.split(/\s+/).filter(t => !['the', 'a', 'an', 'at', 'to', 'on', 'my', 'please'].includes(t)), v = tk[0], rest = tk.slice(1);
   const LOOKV = ['look', 'l', 'see', 'examine', 'x', 'read', 'check', 'watch', 'inspect'], HANDV = ['take', 'get', 'grab', 'pick', 'push', 'pull', 'open', 'drop', 'eat', 'kick', 'hit', 'throw'];
   if (!rest.length || !(LOOKV.includes(v) || HANDV.includes(v) || v === 'talk' || v === 'ask')) return null;
+  if (rest.some(t => /'s$|s'$/.test(t)) || rest.some(t => t.length > 2 && (NEAR.mates || []).some(m => ((m.cadet || '') + ' ' + (m.name || '') + ' ' + (m.ship || '')).toLowerCase().split(/\s+/).includes(t)))) return null;      /* another cadet's ship: the nearby-ships lines answer it */
   const has = w => rest.some(t => w.includes(t)), gid = Object.keys(GAL).find(g => rest.some(t => t.length > 2 && GAL[g].name.toLowerCase().split(' ').some(w => w !== 'galaxy' && w.startsWith(t)))), pl = Object.keys(SPLACE).find(k => rest.includes(k));
   const flyw = g => g === 'station' ? 'fly to station' : 'fly to ' + g;
   if (LOOKV.includes(v)) {
