@@ -2733,3 +2733,8 @@ These are Marc's words, tidied. They are not on the form above.
   - Resumed (decided work): the Tamber builder verifies 141.1; the story builder finishes 134.4, then 134.5 (the "You earn a card" lines go on the station, Galactic Trade and the small worlds, as decided on 10 December).
   - Cards: the battles-end builder drafts, as [Proposal] only, the cards needed at any size (to size A's counts), re-checks the 29 November sample against the 5 December AP change, and runs the balance battles.
   - Asked Marc: the card set's size (pick 250) and his answers on the sample page; whether the new worlds' unfinished slices (Pomberra 137, Hethra 139) finish now or wait for the design method.
+- **"Your pick is fine" (Marc, 11 December, evening), to the two decisions above.**
+  - Decided [Source]: the card set grows to **250 battle cards** (125 common, 88 rare, 37 epic; 157 new). The 29 November sample page: the battle builder's own picks stand (he did not mark it card by card).
+  - Decided [Source]: the half-built new worlds (Pomberra 137, Hethra 139) **wait** until the world-design method has worked on Chronosia.
+  - Still asked: the plan's other picks (Galaxy Grater as the card he remembered; the new-step epics, all but Neutron Nuke; the starter pack's epic and rare only from cards with no new step).
+  - Cost noted to Marc: the new cards also go into the card list on his server (one file update by him).
