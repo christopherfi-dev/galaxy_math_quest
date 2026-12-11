@@ -49,7 +49,8 @@ const { chromium } = require('playwright'); const path = require('path');
       await tapGalaxy('numerix'); let s = await st();
       ok(s.w && s.w.kind === 'haz' && s.w.lvl === 1 && s.w.dest === 'numerix' && s.w.from === 'station' && !s.to && s.at === 'station', 'tapping Numerix opens the belt; the ship waits: ' + JSON.stringify(s.w));
       expect(await last(), /^You set off for Galaxy Numerix\. An asteroid belt is in the way!$/, 'the words when the belt is met');
-      let t = await toyText(); expect(t, /^☄️ ASTEROID BELT · LEVEL 1 · ADD WITHIN 10 The way to Galaxy Numerix An asteroid belt rings every galaxy, all the way round\. The only way in is through it\. Ten right answers take your ship through\. The rocks close in, so you have 2 minutes\. A quick way: Start at the bigger number\. Count on\. 6 \+ 3: say 6, then 7, 8, 9\. So 6 \+ 3 = 9\. Go! Turn back$/, 'the first screen, word for word');
+      let t = await toyText(); expect(t, /^☄️ ASTEROID BELT · LEVEL 1 · ADD WITHIN 10 The way to Galaxy Numerix An asteroid belt rings every galaxy, all the way round\. The only way in is through it\. Ten right answers take your ship through\. The rocks close in, so you have 2 minutes\. Go! Show me a quick way Turn back$/, 'the first screen, word for word: [144] no quick way before the first try');
+      await p.click('#hzshow'); t = await toyText(); expect(t, /2 minutes\. A quick way: Start at the bigger number\. Count on\. 6 \+ 3: say 6, then 7, 8, 9\. So 6 \+ 3 = 9\. Go! Turn back$/, '[144] "Show me a quick way" shows it');
       ok(!/around/i.test(t), 'no way round the belt'); expect(await p.textContent('#place'), /^Asteroid Belt$/, 'the place name');
       ok(await p.evaluate(() => $('stageview').hidden), 'nothing covers the picture of the belt'); await shot('1_first');
       await go(); ok(await p.evaluate(() => !$('pad').hidden && $('ans').getAttribute('inputmode') === 'none'), 'the number pad is up, with no full keyboard');
@@ -96,7 +97,7 @@ const { chromium } = require('playwright'); const path = require('path');
       await playAll(); await settle(); s = await st(); ok(s.b.lvl === 6 && s.b.up === 0 && s.q4 === 3, 'a belt below the child\'s level moves nothing, and still gives ¼: ' + JSON.stringify([s.b.lvl, s.b.up, s.q4])); await arrive();
 
       // ---- level 6 away from Voltara: taking away, read from the page
-      await say('fly to metrica'); t = await toyText(); expect(t, /LEVEL 6 · TAKE AWAY 2-DIGIT NUMBERS, NO REGROUPING[\s\S]*A quick way: Tens first\. Then ones\. 68 − 23: 60 − 20 = 40\. Then 8 − 3 = 5\. Then 40 \+ 5 = 45\./, 'level 6 first screen');
+      await say('fly to metrica'); await p.click('#hzshow'); t = await toyText(); expect(t, /LEVEL 6 · TAKE AWAY 2-DIGIT NUMBERS, NO REGROUPING[\s\S]*A quick way: Tens first\. Then ones\. 68 − 23: 60 − 20 = 40\. Then 8 − 3 = 5\. Then 40 \+ 5 = 45\./, 'level 6 first screen');
       await go(); const q6 = await answer(true); ok(q6 && q6.op === '−' && q6.ans >= 10, 'level 6 asks taking away: ' + JSON.stringify(q6)); await shot('6_level6');
       // ---- closed inside the belt: it opens where the ship set off, with nothing stuck
       await p.reload(); await p.waitForTimeout(700); s = await st();

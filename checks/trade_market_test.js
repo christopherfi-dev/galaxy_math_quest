@@ -70,8 +70,13 @@ async function run(b, size, w, h, seed, extra) {
   await click('#try'); d = await desk(); if (extra && /stone=1/.test(extra)) { if (!/glow stone already/.test(d)) fail(size, 'a child with a glow stone is not told so'); } else if (!/300 gems/.test(d)) fail(size, 'the glow stone price is not told'); if (!/gift/.test(d)) fail(size, 'the gift is not told'); await shot('3_list');
   const pic3 = await drawn(); if (!(extra && /stone=1/.test(extra)) && !pic3.some(t => /300 gems/.test(t))) fail(size, 'the picture does not show the glow stone price');
   await click('#try'); d = await desk(); if (!/2 gems for each light-year/.test(d) || !/paper/.test(d)) fail(size, 'the fuel rule or the paper is not told'); await shot('4_rules');
-  await click('#try'); if (await step() !== 'demo') fail(size, 'no solved example before the first trip'); d = await desk(); const picD = await drawn(); if (!picD.some(t => /0 \+ 35 \+ 28 = 63/.test(t))) fail(size, "Tavi's paper is not drawn"); await shot('5_example');
-  await click('#try'); if (await step() !== 'plan') fail(size, 'the first trip did not open'); let s = await st(); if (s.gems !== 100) fail(size, 'the Council gift is not 100 gems');
+  await click('#try'); if (await step() !== 'plan') fail(size, '[144] the first trip did not open straight after the rules (no example before the first try)');
+  // [144] Tavi's paper, done together, behind "Show me" on the board
+  await click('#trshow'); if (await step() !== 'demo') fail(size, '"Show me" does not open Tavi\'s paper'); let picD = await drawn();
+  if (!picD.some(t => /0 \+ 52 = 52/.test(t)) || picD.some(t => /35 \+ 28 = 63|63 is the most/.test(t))) fail(size, "[144] Tavi's paper: only red alone before the child works blue and yellow");
+  await click('#try'); await p.fill('#trn', '53'); await click('#try'); d = await desk(); if (!/53 is less than 35 and 28 together/.test(d)) fail(size, '[144] a miss in the example says what the number did');
+  await p.fill('#trn', '63'); await click('#try'); await click('#trby'); picD = await drawn(); if (!picD.some(t => /0 \+ 35 \+ 28 = 63/.test(t))) fail(size, "Tavi's paper is not drawn whole at the end"); await shot('5_example');
+  await click('#try'); if (await step() !== 'plan') fail(size, 'the example does not go back to the trip'); let s = await st(); if (s.gems !== 100) fail(size, 'the Council gift is not 100 gems');
   const t0 = await noTotals('the first board'); if (!/To buy/.test(t0.d)) fail(size, 'no way to the price list from the board'); await shot('6_board');
   // tapping the picture: a card, then a planet on the map, each loads a crate, and a second tap takes it off (the layout is worked out as the page does)
   { const r = await p.evaluate(() => { const c = document.getElementById('cv').getBoundingClientRect(); return { x: c.left, y: c.top, w: c.width, h: c.height }; });
