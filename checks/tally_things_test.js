@@ -33,7 +33,7 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
     const place = r => p.evaluate(r => { try { tjClose(); closeToy(); } catch (e) {} TS().room = r; save(); TALLY.api.refresh(); tLight(); }, r);
     const type = async c => { const n0 = await p.evaluate(() => window.__said); await p.evaluate(c => act(c), c);
       await p.waitForFunction(n0 => window.__said > n0 || ($('tjob') && !$('tjob').hidden) || READ.open, n0, { timeout: 9000 }).catch(() => {}); await sleep(30); await readAll();
-      const r = await p.evaluate(n0 => ({ n: window.__said - n0, line: (lines[lines.length - 1] || {}).text || '', job: !!($('tjob') && !$('tjob').hidden), room: TS().room }), n0);
+      const r = await p.evaluate(n0 => ({ n: window.__said - n0, line: [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '), job: !!($('tjob') && !$('tjob').hidden), room: TS().room }), n0);
       await p.evaluate(() => { try { tjClose(); closeToy(); } catch (e) {} }); return r; };
     await readAll();
     await p.evaluate(() => { const t = TS(); tPowerBack(true); t.chief = 'free'; save(); });

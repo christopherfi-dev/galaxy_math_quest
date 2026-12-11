@@ -1337,6 +1337,7 @@ function drawLog() { const last = lines[lines.length - 1], prev = lines[lines.le
    under it in the words box; each tap shows the next. Any other line clears what is waiting. */
 let SAYQ = [], SAYKEEP = false;
 function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return; SAYKEEP = true; SAYQ = parts.slice(1); try { say(parts[0]); } finally { SAYKEEP = false; } }
+function outParts(out, parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return out(null); SAYKEEP = true; SAYQ = parts.slice(1); try { out(parts[0]); } finally { SAYKEEP = false; } }      /* [134.4] sayParts for a typed command: the child's words stay above the first part */
 function sayNextPart() { if (!SAYQ.length) return; const t = SAYQ.shift(); SAYKEEP = true; try { say(t); } finally { SAYKEEP = false; } }
 document.addEventListener('click', e => { if (e.target && e.target.id === 'saynext') { e.stopPropagation(); beep(520, .04); sayNextPart(); } }, true);
 function logMore() { const b = $('logmore'), L = $('log'), P = L && L.parentNode; if (!b || !P) return; const nw = L.querySelector('.new');
@@ -7152,8 +7153,8 @@ function wDo(k, th, verb) { const w = WORLD(), found = w.finds.indexOf(k.n) >= 0
 function wLockQ(k, tries) { const r = wrng(TR[k.n].i * 104729 + S.seed % 1000 + tries * 31), ri = (a, b) => a + Math.floor(r() * (b - a + 1));
   if (k.lock === 0) { let n = ri(11, 98); if (n % 10 === 0) n += 3; const lo = Math.floor(n / 10) * 10; return { q: `The lock shows ${n}. Its dial has only tens. Turn it to the nearest ten.`, a: r10(n), hint: n % 10 === 5 ? `${n} is exactly halfway. Halfway goes up.` : `${n} is between ${lo} and ${lo + 10}. Which is nearer?`, line: [lo, n, lo + 10], word: ['round', 'To round to the nearest ten, find the ten that is closest. Halfway goes up.'] }; }
   if (k.lock === 1) { let n = ri(110, 980); if (n % 100 === 0) n += 30; const lo = Math.floor(n / 100) * 100; return { q: `The lock shows ${n}. Its dial has only hundreds. Turn it to the nearest hundred.`, a: r100(n), hint: n % 100 === 50 ? `${n} is exactly halfway. Halfway goes up.` : `${n} is between ${lo} and ${lo + 100}. Which is nearer?`, line: [lo, n, lo + 100], word: ['round', 'To round to the nearest hundred, find the hundred that is closest. Halfway goes up.'] }; }
-  if (k.lock === 2) { const a = ri(12, 45) * 10, b = ri(12, 45) * 10; return { q: `The lock has two rings. One shows ${a}. One shows ${b}. The dial opens the lock when it shows both rings put together. What number do you turn it to?`      /* [143] the reviewer's rewrite: no "sum" before the try */, a: a + b, hint: `Add the hundreds. Then add the tens. ${a} + ${b}.`, word: ['sum', 'The sum is what you get when you add.'] }; }
-  const a = ri(40, 90) * 10, b = ri(11, 35) * 10; return { q: `The lock shows ${a}. A small ring shows ${b}. The lock opens when the dial shows how far apart the two numbers are. What number do you turn it to?`      /* [143] no "difference" before the try */, a: a - b, hint: `Count up from ${b} to ${a}. Or take ${b} away from ${a}.`, word: ['difference', 'The difference is how far apart two numbers are.'] }; }
+  if (k.lock === 2) { const a = ri(12, 45) * 10, b = ri(12, 45) * 10; return { q: `The lock has two rings. One shows ${a}. One shows ${b}. The dial must show both rings put together. What number do you turn it to?`      /* [143] the reviewer's rewrite: no "sum" before the try */, a: a + b, hint: `Add the hundreds. Then add the tens. ${a} + ${b}.`, word: ['sum', 'The sum is what you get when you add.'] }; }
+  const a = ri(40, 90) * 10, b = ri(11, 35) * 10; return { q: `The lock shows ${a}. A small ring shows ${b}. The dial must show how far apart they are. What number do you turn it to?`      /* [143] no "difference" before the try */, a: a - b, hint: `Count up from ${b} to ${a}. Or take ${b} away from ${a}.`, word: ['difference', 'The difference is how far apart two numbers are.'] }; }
 function startWLock(k) { widget = { kind: 'wlock', n: k.n, tries: 0 }; wLockShow(k); }
 function wLockShow(k) { const w = widget, q = wLockQ(k, w.tries);
   toy(`<p class="eyebrow">${k.name} · a shell box</p><h3>The number lock</h3>${q.line ? `<div class="art">${lineSvg(q.line[0], q.line[1], q.line[2])}</div>` : ''}<p class="q">${q.q}</p>
@@ -7290,7 +7291,9 @@ const ENDTITLE = ['Voltara is worse off', 'Power, but not happy', 'Happy, but sh
 function planetState() { const v = V(), d = lastDay(); if (!d) return v.plan ? 'The lights are on in the places you chose. The first night has not passed yet.' : 'The city is dark.';
   return `${ENDING[verdict(d)]} There are ${moodSay(d)}. The tower holds ${num(d.actual)}.${v.smoke ? ' Smoke hangs in the sky.' : ''}`; }
 const num = n => n.toLocaleString('en');
-function vWin(flag, text, gold) { closeToy(); if (flag) V()[flag] = true; if (flag === 'final' && V().finalDay == null) V().finalDay = V().day; save(); drawStatus(); chime(); card(gold ? 'gold' : undefined); String(text).split('\n\n').forEach(x => say(x)); }   /* DRAFT [story sample builder 134.3] a long win line comes in parts: each part fits the words box */
+/* [134.4, the main thread's decision, 10 December] each Voltara win card says its own reason under "Why you got it" (not "For your work."). DRAFT */
+const VWHY = { crossed: 'For crossing the Sparkling River, on Voltara.', count: 'For counting the energy in Voltara\'s tower.', short: 'For your estimate: how short Voltara\'s city is.', lost: 'For finding that Voltara\'s energy goes missing in the night.', houses: 'For counting the Nomads\' houses, row by row.', final: 'For your choice about the Number Nomads.' };
+function vWin(flag, text, gold, why) { closeToy(); if (flag) V()[flag] = true; if (flag === 'final' && V().finalDay == null) V().finalDay = V().day; save(); drawStatus(); chime(); card(gold ? 'gold' : undefined, why || VWHY[flag]); sayParts(String(text).split('\n\n')); }   /* DRAFT [story sample builder 134.3; 134.4 sayParts] a long win line comes in parts, "Go on" between: each part fits the words box */
 const VSEE = { river: 'The river sparkles like diamonds. A Gumblefish giggles in the water.', plaza: 'A wide plaza. A tall tower stands dark. A notice flaps on a post.', homes: 'Round houses and tall thin ones. Not one window is lit.', shops: 'Shops, a theatre and a big wheel. All of it is still.',
   works: 'Factories and a silent solar plant.', hall: 'Three councillors look up. They seem tired, and glad to see you.', tunnel: 'Cold air. A thick cable hums on the wall.', hollow: 'A hidden town, deep under the hill! Shelves of rock, and on them... tiny houses, each with one tiny light.' };
 /* MUD RATS: an ambush in a dark street.
@@ -7381,7 +7384,7 @@ const VDO = {
         return 'Lumi presses something cool into your hand: a crystal key. "This opens the tower. It\'s in the plaza, just outside."' /* DRAFT line: story sample builder, 134 */; }
       if (v.houses && !v.final) { startChoice(); return 'The Council listens.'; }
       if (!v.count || !vDone('survey')) { vLumiLater(); return !v.count ? 'Lumi: "Did you find the tower? It\'s in the plaza. The crystal key opens it."' /* DRAFT line: story sample builder, 134 */ : 'Lumi: "Now, what does each street need? Every street has a board at its west end."' /* DRAFT line: story sample builder, 134 */; }
-      const cs = String(councilSays() || '').split('\n\n'); cs.slice(0, -1).forEach(x => say(x)); return cs[cs.length - 1]; }, use: () => VDO.council.talk() },
+      const cs = String(councilSays() || '').split('\n\n'); if (cs.length < 2) return cs[0]; sayParts(cs); }      /* [134.4] in parts, "Go on" between */, use: () => VDO.council.talk() },
   log: { look: () => `The tower log. It is day ${V().day}. The tower holds ${num(V().supply)}.${lastDay() ? ' ' + planetState() : ''}`, use: () => { const v = V(); if (v.planDay !== v.day) return `It is day ${v.day}. The tower holds ${num(v.supply)}. Make today's plan at the table first. The log reports in the morning.`; startLog(); return 'Night passes. You read the morning report.'; }, open: () => VDO.log.use() },
   cable: { look: () => has('stone') ? 'A thick cable. It hums. A thin wire is clipped to it and runs east.' : 'You feel a thick cable. It hums, and it runs east into the dark. With one hand on it, you can follow it.', take: 'It is bolted to the wall.', push: 'It hums a little louder.' },
   tinydoor: { look: 'The tiny door, from the inside. A thin cable runs out under it, into a long, low passage. Far too small for you: you came in by the Cable Tunnel.' },   /* DRAFT 134.3, the main thread's decision 3: the map wins (the Hollow is east, past Factory Row) */
@@ -7511,7 +7514,7 @@ function startSurvey(k) { const c = CITY[k], w = widget = { kind: 'survey', k, t
   $('try').onclick = () => { const m = $('msg'); if (a.value === '') { m.className = 'msg bad'; m.textContent = 'Type your number first.' /* DRAFT */; return; } w.tries++;
     if (+a.value !== c.total) { w.miss++; beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = w.miss < 2 ? `The board buzzes: "${num(+a.value)}? This street needs ${+a.value < c.total ? 'more' : 'less'} than that."` /* DRAFT */ : w.miss < 3 ? 'Lumi: "Start with the hundreds on the board. Then the tens."' /* DRAFT */ : `Lumi: "The hundreds make ${c.places.reduce((s, p) => s + Math.floor(p[1] / 100) * 100, 0)}. Now the rest: ${c.places.map(p => p[1] % 100).filter(Boolean).join(' + ')}."`; return; }
     closeToy(); V().need[k] = true; S.log.push({ what: `${c.street} needs`, skill: 'Add many numbers', result: w.miss ? `${w.miss} to fix` : 'No mistakes ✓' }); save(); drawStatus(); chime();
-    learnWord('total', 'You found each street\'s total, on Voltara.'); if (vDone('survey')) { card(); say(`${c.street} needs ${c.total}. The board chimes: "TOTAL: ${c.total}." You write it down. That's every street! Lumi will want these numbers, back at the Council Hall.` /* DRAFT */); } else { const left = 'RCI'.split('').filter(x => !V().need[x]).length; say(`${c.street} needs ${c.total}. The board chimes: "TOTAL: ${c.total}." You write it down. ${left === 1 ? 'One more street' : left + ' more streets'} to go.` /* DRAFT */); } }; }
+    learnWord('total', 'You found each street\'s total, on Voltara.'); if (vDone('survey')) { card(undefined, 'For finding each street\'s total, on Voltara.'); say(`${c.street} needs ${c.total}. The board chimes: "TOTAL: ${c.total}." You write it down. That's every street! Lumi will want these numbers, back at the Council Hall.` /* DRAFT */); } else { const left = 'RCI'.split('').filter(x => !V().need[x]).length; say(`${c.street} needs ${c.total}. The board chimes: "TOTAL: ${c.total}." You write it down. ${left === 1 ? 'One more street' : left + ' more streets'} to go.` /* DRAFT */); } }; }
 function startShort() { widget = { kind: 'short', step: 0, tries: 0, miss: 0 }; shortStep(); }
 /* [134.3, the main thread's decision 10] Lumi asks; the table shows the sum beside its box; help after a miss may name the step. DRAFT */
 function shortStep() { const w = widget, box = (id, lab) => `<label class="code"><span class="note">${lab}</span><input id="${id}" inputmode="numeric" autocomplete="off"></label>`;
@@ -7543,7 +7546,7 @@ function startPlan() { const v = V(), sup = v.supply, spots = allSpots(), w = wi
   $('try').onclick = () => { const m = $('msg'), t = tot(); w.tries++; const why = !w.on.size ? 'Tap some places first.' : t > sup ? `Too much. That needs ${num(t)}. The tower holds only ${num(sup)} today. Switch something off.` : '';
     if (why) { beep(140, .2, 'square'); m.className = 'msg bad'; m.textContent = why; return; }
     const first = !v.plan, pp = peopleFor(lit); v.plan = [...w.on].sort((a, b) => a - b); v.planDay = v.day; S.log.push({ what: `The energy plan, day ${v.day}`, skill: `Add within ${num(sup)}`, result: `${w.on.size} places lit, ${pp.happy} happy, ${pp.unhappy} unhappy, ${sup - t} saved` });
-    closeToy(); save(); drawStatus(); chime(); if (first) card();
+    closeToy(); save(); drawStatus(); chime(); if (first) card(undefined, 'For Voltara\'s first energy plan.');
     say(`The tower hums. Lights come on in ${w.on.size} places. ${num(pp.happy)} people are happy. ${num(pp.unhappy)} are unhappy.${first ? ' Walk the streets and see what you chose.' : ''} Night will fall. In the morning, read the tower log.${first ? ' Lumi grins and hands you a card: "For our first lights."' : ''}`); }; }      /* [v134.3] DRAFT */
 /* THE MORNING REPORT. The night has passed. How were the people? And how much energy is there for the new day? */
 function startLog() { const v = V(), pp = peopleFor(powered), sp = v.supply - used(), gives = allSpots().filter(p => MAKES[p.name] && powered(p.i)), expected = BASE + gives.reduce((a, p) => a + MAKES[p.name], 0) + sp, theft = v.final ? 0 : 240;
@@ -7572,9 +7575,9 @@ function logStep() { const w = widget, v = V(), first = !v.lost, pp = w.pp, on =
     if (v.final && v.finalDay == null) v.finalDay = v.day;      /* a game saved before version 104: count from now */
     const shine = !!(v.final && d.okP && d.okE && !v.shone); if (shine) { v.shone = v.day; S.log.push({ what: 'Voltara shines', quest: true, skill: 'Both goals in one day', result: `${moodSay(d)}, tower ${num(w.actual)}` }); }
     closeToy(); save(); drawStatus(); if (shine) { chime(); card(undefined, 'For making Voltara shine.'); }
-    /* DRAFT [story sample builder 134.3] the morning in parts, each fitting the words box: the tower log first, then what happens */
-    `${head}${w.theft ? ' 240 went missing again.' : ''}\n\n${shine ? 'Lumi and the Council come out to the tower. "Voltara shines! Our people are happy, and the tower is strong. We can make our own plans now. Other worlds need you, Cadet."\n\nLumi presses a card into your hand. Your ship waits in the Landing Meadow. Fly on, or stay and plan another day.'
-      : v.shone ? (d.okP && d.okE ? 'Voltara shines again. Your ship waits in the Landing Meadow. Or plan another day.' : 'The city needs a plan for today. Your ship waits in the Landing Meadow when you are ready.') : 'The city needs a plan for today.'}`.split('\n\n').forEach(x => say(x)); }; }
+    /* DRAFT [story sample builder 134.3; 134.4 sayParts] the morning in parts, each fitting the words box: the tower log first, then what happens */
+    sayParts(`${head}${w.theft ? ' 240 went missing again.' : ''}\n\n${shine ? 'Lumi and the Council come out to the tower. "Voltara shines! Our people are happy, and the tower is strong. We can make our own plans now. Other worlds need you, Cadet."\n\nLumi presses a card into your hand. Your ship waits in the Landing Meadow. Fly on, or stay and plan another day.'
+      : v.shone ? (d.okP && d.okE ? 'Voltara shines again. Your ship waits in the Landing Meadow. Or plan another day.' : 'The city needs a plan for today. Your ship waits in the Landing Meadow when you are ready.') : 'The city needs a plan for today.'}`.split('\n\n')); }; }
 /* THE ENDING SUMMARY: your effect on this planet. Shown when you fly away. You can stay, or come back later, and change it. */
 function liftOff() { reportHomeSoon('voltara'); S.mode = 'space'; S.at = 'numerix'; SP.x = GAL.numerix.x + .07; SP.y = GAL.numerix.y + .04; SP.to = null; SP.zoom = 0; save(); }
 function startEnding() { const v = V(), d = lastDay(), both = v.hist.filter(x => x.okP && x.okE).length; widget = { kind: 'ending' };
@@ -10077,7 +10080,7 @@ function tChiefGift(k) { const t = TS(); tDrop(k); t.gave[k] = true; save(); if 
 function tLeave() { const t = TS(); tidy(); S.mode = 'space'; S.at = 'databa'; SP.to = null; SP.x = GAL.databa.x + .06; SP.y = GAL.databa.y + .04; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); say('You undock from Tally Station. Galaxy Databa glows around you.'); }
 
 /* ---- the desk: the game's own words; buttons and the pocket in the task panel */
-function tSay(text, btns) { if (S.mode !== 'tally') return; if (TAUTO) { const a = TAUTO, b = (btns || []).find(x => x[3] !== 'c' && x[3] !== 'f' && a.re.test(x[0])); if (b) { TAUTO = null; return b[1](); } a.miss = text; return; }      /* [v123] the child chose to look under or behind: the secret's own button is pressed */ if (widget && widget.kind === 'tally') closeToy(); say(text); const T = $('toy'); btns = btns || [];      /* the words go where every place's words go; only buttons open the desk panel (what is carried is in the Bag row) */
+function tSay(text, btns) { if (S.mode !== 'tally') return; if (TAUTO) { const a = TAUTO, b = (btns || []).find(x => x[3] !== 'c' && x[3] !== 'f' && a.re.test(x[0])); if (b) { TAUTO = null; return b[1](); } a.miss = text; return; }      /* [v123] the child chose to look under or behind: the secret's own button is pressed */ if (widget && widget.kind === 'tally') closeToy(); if (Array.isArray(text)) sayParts(text); else say(text); const T = $('toy');      /* [134.4] a list of parts: sayParts */ btns = btns || [];      /* the words go where every place's words go; only buttons open the desk panel (what is carried is in the Bag row) */
   if (!btns.length) return;
   const my = TALLY.said = (TALLY.said || 0) + 1;
   if (READ.open) { widget = { kind: 'tally', btns: [] }; const tm = setInterval(() => { if (TALLY.said !== my || S.mode !== 'tally') return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'tally') tBtns(btns); } }, 250); return; }      /* the read-aloud card first: the buttons come when it is read (a panel would close it unread) */
@@ -10101,14 +10104,14 @@ function tArrive(id, from) { const t = TS(); setTimeout(() => { try { tCues(); }
 /* ---- arrival: the cadet picker [Proposal], then the story's three screens (§2b), read aloud */
 function landTally(text) { tidy(); const t = TS(); S.mode = 'tally'; if (!t.told) { t.room = 'docking'; t.x = 1000; t.y = 760; } save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); tShow();
   if (!t.told) return tIntro();
-  if (!TJ().askedJ2) { TJ().askedJ2 = true; save(); return tSay((text || 'You dock at Tally Station again.') + ' ' + tjJ2Ask); }      /* [v114] a cadet who came aboard in 113 */
+  if (!TJ().askedJ2) { TJ().askedJ2 = true; save(); return tSay([(text || 'You dock at Tally Station again.') + ' ' + tjJ2Ask, tjJ2Ask2, tjJ2Ask3]); }      /* [v114] a cadet who came aboard in 113 */
   tSay(text || 'You dock at Tally Station again.'); }
 function goStardust() { S.ended = true; S.beat = 0; landTally('Teacher shortcut. You dock at Tally Station.'); $('place').scrollIntoView({ block: 'nearest' }); }
 function tIntro() { const t = TS(); t.told = 1; save();
   say('This is Tally Station. It listens to the stars. Four people live here.');
   say('Six days ago, its shuttle flew off to follow a strange signal. Then the shuttle went quiet. Two days ago, the station went quiet too.');
   say('Mission Control, on your radio: "We don\'t know who flew and who stayed. Nobody answers, Cadet. Go aboard. Find out what happened. Find the crew. The station\'s Handbook is on the welcome crate by the door: take it."');
-  TJ().askedJ2 = true; save(); tSay(tjJ2Ask + ' Tap the floor to walk. Tap anything to look at it.'); }
+  TJ().askedJ2 = true; save(); tSay([tjJ2Ask, tjJ2Ask2, tjJ2Ask3 + ' Tap the floor to walk. Tap anything to look at it.']); }
 /* [v114; Marc, 30 November: "every child picks once, on day one, before the KIS station"] The cadet picker fills the picture area, anywhere in the
    game: at the start (before the story), once for a saved game with no cadet, and from My ship ("Change my cadet"). The cadet is S.cadet. */
 const myCadet = () => S.cadet || (S.tally && S.tally.cadet) || 1;
@@ -10674,7 +10677,7 @@ function tAct(text, out) { const t = TS(); const tk = text.toLowerCase().replace
     if (m && tAlias(id) === 'chiefLocker' && !(t.gave && t.gave.locker)) return out('Nok\'s locker is locked. Its gold padlock has a thin slot, just the size of a card.'); }
   if (tLook(tk, out)) return;      /* [v123] look at, under, behind, in, on */
   if ((tk[0] === 'look' && tk.length === 1) || (tk[0] === 'look' && ['around', 'about'].indexOf(tk[1]) >= 0)) { const things = tHere().map(x => x[1]).slice(0, 10), ways = Object.keys(TBOARD[t.room] || {}).filter(d => { const nx = TBOARD[t.room][d]; return !(TSEALED[t.room] === nx && !t.power) && !((t.room === 'greenhouse' && nx === 'observatory') || (t.room === 'observatory' && nx === 'greenhouse')); }).map(d => `${TDIRW[d]} to ${tTo(TBOARD[t.room][d])}`);
-    return out(`${TNAME[t.room]}, on Tally Station. You see: ${things.join(', ')}. Ways out: ${ways.join('; ')}.${tLeftHere()} ${tOpenText()}`); }      /* [v118] like every other place: the things, the ways out, and what comes next */
+    return outParts(out, [`${TNAME[t.room]}, on Tally Station. You see: ${things.join(', ')}.`, `Ways out: ${ways.join('; ')}.${tLeftHere()} ${tOpenText()}`]); }      /* [134.4] in two parts, each fits the words box */      /* [v118] like every other place: the things, the ways out, and what comes next */
   const d = { north: 'n', south: 's', east: 'e', west: 'w', up: 'u', down: 'd' }[tk[0]];
   if (d) { const to = TBOARD[t.room][d]; if (!to) return out('No way goes that way.'); const R = TALLY.api.ROOMS[t.room], sp = R && R.spots.find(s => s.exit && s.exit.to === to);
     if (sp) { TALLY.api.tapAt((sp.box[0] + sp.box[2]) / 2, (sp.box[1] + sp.box[3]) / 2); return out(`You head ${tk[0]}.`); } return tSpot(d === 'u' || d === 'd' ? 'vent' : 'to' + to[0].toUpperCase() + to.slice(1)) || out(`That way leads to the ${TNAME[to]}. Its picture is not in the game yet.`); }
@@ -11151,7 +11154,9 @@ function tjHandbookMenu() { const J = TJ(); tjOpen(tjPage(`<h3>The Station Handb
   THB.forEach((c, i) => tjOn('tjc' + (i + 1), () => tjHandbook(i + 1, null))); tjOn('tjx', () => tjClose('You close the Handbook.')); }
 
 /* ---- J2, the visitors' book (Docking Bay). Mission Control asks first. Handbook chapters 1 and 2 first. */
-const tjJ2Ask = 'Mission Control, on your radio: "First, the visitors\' book on its stand, there in the Docking Bay. We were only told the supply ship was \'delayed\'. Count the visits each month, with a mark for each one. Then show them on the chart, so we can see them at a glance. What was the first month with no visits at all? And when you can: the shuttle sent its log home. It\'s on the big screen in the Hangar, through the big doors to the east of this bay."';
+const tjJ2Ask = 'Mission Control, on your radio: "First, the visitors\' book on its stand, there in the Docking Bay. We were only told the supply ship was \'delayed\'."',
+  tjJ2Ask2 = '"Count the visits each month, with a mark for each one. Then show them on the chart. What was the first month with no visits at all?"'      /* [143] no maths named before the try (review row 11106) */,
+  tjJ2Ask3 = '"And when you can: the shuttle sent its log home. It\'s on the big screen in the Hangar, through the big doors to the east of this bay."';      /* [134.4] the same words, in three parts: each fits the words box */
 function tjJ2Start() { const J = TJ(); if (J.done.j2) return tSay('Done! ' + 'The visitors\' log. The first month with no visits: ' + TMONTHS[tjNums().stop] + '.' + ' ' + tOpenText());
   if (!J.j2) J.j2 = { page: 0, tally: [0, 0, 0, 0, 0, 0], stamps: [0, 0, 0, 0, 0, 0], step: 'tally', tries: 0 }; save(); tjJ2(); }
 function tjJ2() { const J = TJ(), s = J.j2, v = tjNums(), pg = s.page, rows = v.book.filter(e => e[0] === pg);
@@ -11177,10 +11182,12 @@ function tjJ2() { const J = TJ(), s = J.j2, v = tjNums(), pg = s.page, rows = v.
 function tjHelp(s, key, l2, l3) { s.h = s.h || {}; const n = s.h[key] = (s.h[key] || 0) + 1; save(); return n < 2 ? '' : ' ' + (n === 2 ? l2 : l3); }
 const tjFirstOff = (a, b) => a.findIndex((x, i) => x !== b[i]);
 function tjJ2Win() { const J = TJ(), v = tjNums(); J.done.j2 = true; S.log.push({ what: 'Tally Station: the visitors\' book', skill: 'A tally, then a picture graph with a key (AERO 3.MD.3)', result: `the visits stopped in ${TMONTHS[v.stop]}, in ${J.j2.tries + 1} tries` }); save(); chime(); tjClose();
-  tSay(`Mission Control: "${TMONTHS[v.stop]}. That's when our pilot first said 'delayed'. We'll ask every ship on that route what happened there. Your tally marks made it easy to see."`); learnWord('tally', 'You counted the ships in tally marks, at the visitors\' book.');      /* [v134.2] DRAFT */
+  /* [134.4] the win, then A1 and A2, in parts: the words box shows only the newest line, so J2's own line was gone before the child read it. DRAFT */
+  sayParts([`Mission Control: "${TMONTHS[v.stop]}. That's when our pilot first said 'delayed'. We'll ask every ship on that route what happened there. Your tally marks made it easy to see."`,
+    'Mission Control: "Cadet, one more thing, and it\'s a big one. The Stardust won\'t start. Something on this station is eating the power."',
+    '"Can you get to the Power Room and tell me what you see? It\'s next to the Control Room. Call me when you\'re there."']); learnWord('tally', 'You counted the ships in tally marks, at the visitors\' book.');      /* [v134.2] DRAFT */
   /* [v125] the warmth job told as a story (Marc, 8 December): the reason first, then the Power Room; the hunt comes after the child's report. Lines A1, A2: the main thread's */
-  say('Mission Control: "Cadet, one more thing, and it\'s a big one. The Stardust won\'t start. Something on this station is eating the power."');
-  say('"Can you get to the Power Room and tell me what you see? It\'s next to the Control Room. Call me when you\'re there."'); J.asked4 = true; J.story4 = 1; save(); }
+   J.asked4 = true; J.story4 = 1; save(); }
 function tjBtnT(t, label) { return `<button type="button" class="tjarrow" data-t="${t}">${label}</button>`; }
 function tjTaps(f) { const L = $('tjob'); L.querySelectorAll('[data-t]').forEach(e => e.onclick = ev => { ev.stopPropagation(); f(e.dataset.t); }); }
 
@@ -11246,7 +11253,7 @@ function tjChart() { const J = TJ(); if (!tjJ4Asked()) return false; TJ4AT = 'ch
   tjOn('tjdone', () => { const off = s.bars.filter((b, i) => b !== tjWarmOf(i).t).length; if (off) { J.tries.j4 = (J.tries.j4 || 0) + 1; save(); tjOffer(tjChart);
       const offN = s.bars.filter((b, i) => b !== (J.rec[i] != null ? J.rec[i] : tjWarmOf(i).t)).length;      /* [v125] A9 says the bars don't match the notes: true only when they don't. Bars that match wrong notes get the notes line */
       $('tjmsg').textContent = (offN ? `Mission Control: "I can see it. But ${offN === 1 ? 'one of the bars doesn\'t' : offN + ' of the bars don\'t'} match your notes. Check them against what you wrote."` : `Mission Control: "I can see it, and your bars match your notes. But ${off === 1 ? 'one of your notes doesn\'t' : off + ' of your notes don\'t'} match the thermometers. Can you read them again?"` /* checked by the main thread, 8 December (the notes are wrong, the bars match them) */) + tjHelp(J, 'j4chart', 'Try this: set one bar at a time. Find its number on the scale first, then tap there.', `Start with the ${TJROOMS[s.bars.findIndex((b, i) => b !== tjWarmOf(i).t)][2]} bar. Does it match its thermometer?`); return; }
-    s.chartOk = true; save(); beep(700, .1); tjClose(); learnWord('bargraph', 'You made a bar graph of the station\'s warmth.'); learnWord('scale', 'You set every bar on its number on the scale, on the warmth chart.'); say('Mission Control: "Your bar graph is right: every bar sits on its number on the scale."' /* DRAFT: story sample builder, 134.2 */); tSay('Mission Control: "There it is. Now I can see the whole station at once. Which room is out of its safe range, and by how much? Go and turn its dial back by that much."'); });      /* [v125] line A10 */
+    s.chartOk = true; save(); beep(700, .1); tjClose(); learnWord('bargraph', 'You made a bar graph of the station\'s warmth.'); learnWord('scale', 'You set every bar on its number on the scale, on the warmth chart.'); tSay(['Mission Control: "Your bar graph is right: every bar sits on its number on the scale."', 'Mission Control: "There it is. Now I can see the whole station at once. Which room is out of its safe range, and by how much? Go and turn its dial back by that much."']);      /* DRAFT: story sample builder, 134.2; 134.4 in parts, so the word line stays until the child goes on */ });      /* [v125] line A10 */
   return true; }
 /* decision 16: Mission Control's offer, after 3 wrong tries on J4. It walks through one room that is fine, never the stuck one. */
 function tjOffer(back) { const J = TJ(); if (J.offered || (J.tries.j4 || 0) < 3) return; J.offered = true; save();
@@ -11392,7 +11399,7 @@ function tj6Play() { const s = TJ().j6, v = tjNums2(), n = v.order.length; tj6St
     setTimeout(() => { if ($('tj6lamps') && TJ6T) $('tj6lamps').innerHTML = tj6Lamps(-1); }, s.slow ? 1600 : 1100); };
   TJ6T = setInterval(tick, s.slow ? 3000 : 2200); tick(); }
 function tjJ6Win() { learnWord('key', 'You used a key on your picture graph, at the star count.');      /* [v134.2] */ const J = TJ(), v = tjNums2(); J.done.j6 = true; S.log.push({ what: 'Tally Station: the star count', skill: 'A live tally, then a picture graph with a key of 2 (AERO 3.MD.3)', result: `${v.order.length} signals, in ${(J.j6.tries || 0) + 1} tries` }); save(); chime(); tjClose();
-  J.asked13 = true; save(); tSay('Mission Control: "Your report is here, and it matches! One dot for every two signals: your key made the picture graph easy to read. Tally Station is back on the air. And Cadet: the station\'s radio has caught the strange signal again. It has changed. Listen to it, in the Listening Room, by the radio. The old printout on the wall shows how Ravi read the last one."'); }
+  J.asked13 = true; save(); tSay(['Mission Control: "Your report is here, and it matches! One dot for every two signals: your key made the picture graph easy to read. Tally Station is back on the air."', 'Mission Control goes on: "And Cadet: the station\'s radio has caught the strange signal again. It has changed. Listen to it, in the Listening Room, by the radio. The old printout on the wall shows how Ravi read the last one."']);      /* [134.4] in parts. DRAFT */ }
 
 /* =====================================================================
    [v116] PART 3a: the Chief's first jobs. J7 sorting the sealed stores (Food Storage), J8 what the crew ate (Galley), J14 the plants (side).
@@ -11423,7 +11430,7 @@ function tjJ7() { const J = TJ(), s = J.j7, v = tjNums3(), byG = s.step === 'gro
     tjJ7Win(); }); }
 function tjJ7Win() { const J = TJ(); J.done.j7 = true; setTimeout(tFaces, 0); S.log.push({ what: 'Tally Station: sorting the sealed stores', skill: 'Sort the same things two ways (by group, by how long they last)', result: `in ${(J.j7.tries || 0) + 1} tries` }); save(); chime(); tjClose();
   J.asked9 = true; J.asked12 = true; save();
-  tSay('Chief Nok: "Sorted two ways. Now I know what we have, and what must be eaten first. Next, we pack it: two crates for the trip home, one for each part. The packing crates are by the far wall." Then the radio crackles. Mission Control: "And Cadet: the Stardust\'s tanks. The gauges are in the Hangar, the pump is in the Fuel Store. Fill every tank to the top, and not a drop over."'); }
+  tSay(['Chief Nok: "Sorted two ways. Now I know what we have, and what must be eaten first. Next, we pack it: two crates for the trip home, one for each part. The packing crates are by the far wall."', 'Then the radio crackles. Mission Control: "And Cadet: the Stardust\'s tanks. The gauges are in the Hangar, the pump is in the Fuel Store. Fill every tank to the top, and not a drop over."']); }      /* [134.4] in parts, each fits the words box */
 
 /* ---- J8, what the crew ate (Galley). The numbers are the six-room ship's, checked in checks/stardust_quest_check.py. */
 const TDRINKS = { kinds: ['Tea', 'Cocoa', 'Juice'], first: [10, 12, 6], last: [9, 4, 5] };      /* [v122.1] tea 10 then 9: no reading equals cocoa's fall (8), the child's answer in "we do" */
@@ -11858,7 +11865,7 @@ const tjLaunchReady = () => { const J = TJ(); return TMAIN.every(k => J.done[k])
 function tjLaunch() { const J = TJ();
   if (J.done.launch) return tSay('The launch console is quiet. The Stardust has gone, and come back. The space doors stand open to the stars.');
   if (!tjLaunchReady()) { const need = [!J.done.j12 && 'fuel', !J.done.j9 && 'food', !J.done.j13 && 'a course (the radio\'s map)', !(J.done.j4 && J.done.j5 && J.done.j6) && 'power to spare'].filter(Boolean);
-    return tSay(`The launch console. Its screen says: "Not ready. Needed: ${need.length ? need.join(', ') : 'the last checks'}." ${tOpenText()}`); }
+    return tSay([`The launch console. Its screen says: "Not ready. Needed: ${need.length ? need.join(', ') : 'the last checks'}."`, tOpenText()]); }      /* [134.4] in parts */
   tjLaunchStep(0); }
 const TLAUNCH = [
   () => { const owns = (S.cards || []).some(c => c.id === 'U-EC'); return { pic: 'engine', words: owns ? 'Chief Nok: "Before we go, I checked your own ship in the Docking Bay. Your Engine Core is already Level 2. Good: it\'s ready for long trips."' : 'Chief Nok: "Before we go, one thing for your own ship. The station keeps spare engine parts for long trips, and I\'ve fitted them to your ship in the Docking Bay." Your ship\'s Engine Core is now Level 2: HP +4 and AP +5. It stays with your ship in every battle with your own cards.', give: !owns }; },

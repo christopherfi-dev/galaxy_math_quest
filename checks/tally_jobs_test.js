@@ -47,9 +47,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const has = id => p.evaluate(id => !!document.getElementById(id), id);
     const desk = () => p.evaluate(() => ($('toy').innerText || '').replace(/\s+/g, ' '));
     const msg = () => p.evaluate(() => (($('tjmsg') || {}).textContent || ''));
-    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
+    const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); for (let n = 0; SAYQ.length && n < 20; n++) { sayNextPart(); while (READ.open) readOk(true); } } catch (e) {} });   // [134.4] and "Go on" through a line in parts, as a child does
     await readAll();
-    want(`${name}: Mission Control asks for the visitors' book first`, /visitors' book on its stand.*What was the first month with no visits at all\?/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    want(`${name}: Mission Control asks for the visitors' book first`, /visitors' book on its stand.*What was the first month with no visits at all\?/.test(await p.evaluate(() => lines.map(l => l.text || '').concat(SAYQ).join(' '))));   // [134.4] in parts
     // the painted rooms thread's faces: each SAFE sign shows its room's range; the Handbook lies on the welcome crate until taken
     if (name === 'ipad') want('faces: the four signs on the walls show their rooms\' safe ranges, the log screen says LOG WAITING', await p.evaluate(() => { const A = TALLY.api; return [['control', 0], ['living', 1], ['greenhouse', 2], ['engine', 4]].every(([r, i]) => { const d = A.roomEls[r].querySelector('.t-tface'), w = tjWarmOf(i); return d && d.textContent.includes(`${w.lo} to ${w.hi}`); }) && (TJ().done.j3 ? /SHUTTLE/ : /LOG\s*WAITING/).test(A.roomEls.hangar.querySelector('.t-tface').textContent); }));      // [v118] the screen says LOG WAITING until the log is done
     want(`${name}: the Handbook lies on the welcome crate`, await p.evaluate(() => TALLY.api.roomEls.docking.querySelector('.t-tface').innerHTML.includes('#1f3a6e')));
@@ -97,7 +97,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (v.stop < 5) { await click('tjm' + (v.stop + 1)); want(`${name}: a later empty month: when did they stop?`, /none came the month before it either/.test(await msg()), await msg()); }
     await click('tjm' + v.stop);
     want(`${name}: when a job closes, the words come back`, await p.evaluate(() => getComputedStyle(document.querySelector('.log')).visibility === 'visible'));
-    want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Something on this station is eating the power.*Can you get to the Power Room and tell me what you see\?/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    want(`${name}: J2 right: Mission Control's words, then the warmth chart asked`, await p.evaluate(() => TJ().done.j2 && TJ().asked4) && /That's when our pilot first said 'delayed'.*Something on this station is eating the power.*Can you get to the Power Room and tell me what you see\?/.test(await p.evaluate(() => lines.map(l => l.text || '').concat(SAYQ).join(' '))));   // [134.4] with the parts waiting behind "Go on"
     await readAll();
     // J3, the shuttle's log
     const cardsJ3 = await p.evaluate(() => S.cards.length);
@@ -125,7 +125,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { TS().room = 'control'; tjChart(); }); await sleep(200);
     for (let i = 0; i < 5; i++) { const box = await p.evaluate(i => { const svg = $('tjob').querySelector('svg'), m = svg.getScreenCTM(), t = W => { const pt = svg.createSVGPoint(); pt.x = W[0]; pt.y = W[1]; const q = pt.matrixTransform(m); return [q.x, q.y]; }; const x0 = 60, bw = (560 - 60 - 20) / 5, val = tjWarmOf(i).t; return t([x0 + i * bw + bw / 2, 280 - 250 * val / 36]); }, i); await p.mouse.click(box[0], box[1]); await sleep(120); }
     want(`${name}: tapping the chart sets each bar to the tapped height`, JSON.stringify(await p.evaluate(() => TJ().j4.bars)) === JSON.stringify(W.map(x => x.t)), await p.evaluate(() => JSON.stringify(TJ().j4.bars)) + ' vs ' + JSON.stringify(W.map(x => x.t)));
-    await click('tjdone'); want(`${name}: the right chart: Mission Control asks for the dial`, await p.evaluate(() => TJ().j4.chartOk) && /Go and turn its dial back by that much/.test(await p.evaluate(() => lines.map(l => l.text || '').join(' '))));
+    await click('tjdone'); want(`${name}: the right chart: Mission Control asks for the dial`, await p.evaluate(() => TJ().j4.chartOk) && /Go and turn its dial back by that much/.test(await p.evaluate(() => lines.map(l => l.text || '').concat(SAYQ).join(' '))));   // [134.4] A10 waits behind "Go on"
     await readAll();
     // the lever before the fix
     await p.evaluate(() => { TS().room = 'power'; tSpot('lever'); }); await sleep(200); await readAll(); await p.evaluate(() => { const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => b.textContent === 'Pull the lever'); if (b) b.click(); }); await sleep(200);      /* [v125] a tap looks; its own button pulls */

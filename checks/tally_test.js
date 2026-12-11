@@ -27,7 +27,7 @@ async function tap(p, id) { const ok = await p.evaluate(id => { const R = GMQRoo
       GMQRooms.tapAt(at[0], at[1]); return true; }, id); await idle(p); return ok; }
 async function goTo(p, room) { const id = await p.evaluate(r => { const sp = GMQRooms.ROOMS[S.tally.room].spots.find(s => s.exit && s.exit.to === r); return sp ? sp.id : null; }, room); if (!id) { bad.push('no way from ' + await p.evaluate(() => S.tally.room) + ' to ' + room); return; } return go(p, id, room); }
 async function go(p, id, room) { await tap(p, id); await p.waitForFunction(r => S.tally.room === r && !GMQRooms.busy, room, { timeout: 15000 }).catch(() => {}); await idle(p); await sleep(700); }
-const lastLine = p => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
+const lastLine = p => p.evaluate(() => [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '));   // [134.4] with any parts waiting behind "Go on"
 const btn = async (p, re) => { await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(400); const n = await p.evaluate(src => { const re = new RegExp(src); const b = [...document.querySelectorAll('#toy [data-tb]')].find(b => re.test(b.textContent)); if (b) { b.click(); return 1; } return 0; }, re.source); await sleep(200);
   /* [v117] Marc, in class on 114: a button whose action only spoke left the panel up with a dead button and the menu hidden. After every button: new buttons, a job or close-up, or the panel closed and the menu back. */
   if (n) { await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }); await sleep(450);
