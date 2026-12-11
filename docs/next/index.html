@@ -557,7 +557,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 145.2</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 146.3</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -744,14 +744,14 @@ const OBJ = {
   bench:   { room: 'power',  tiles: [[28, 17]], words: ['bench', 'table', 'blocks', 'block'], label: 'block bench', block: 1 },
   cells:   { room: 'power',  tiles: [[29, 13]], words: ['cells', 'cell', 'emergency', 'meter'], label: 'power cells', stand: [29, 14] }
 };
-const ITEMS = { sruler: 'ship\'s ruler', tape: 'measuring tape', wrench: 'wrench', magnet: 'magnet', keycard: 'key card', chart: 'star chart', badge: 'badge', oil: 'oil can', fuse: 'fuse', burst: 'FlavorBurst', stone: 'glow stone', ckey: 'crystal key', clkey: 'guard key', wstone: 'warm stone', cnote: 'Clockmaker\'s note', blantern: 'broken lantern', lantern: 'lantern', sand: 'soft sand', spring: 'Long Spring', printstone: 'leaf-print stone' };      /* [124.5] the flat stone from the first dig on Xylophora */
-const ITEM_WORDS = { printstone: ['print', 'fossil', 'flat'], sruler: ['ruler'], tape: ['tape', 'measuring'], wrench: ['wrench', 'spanner', 'tool'], magnet: ['magnet'], keycard: ['keycard', 'key', 'card'], chart: ['chart'], badge: ['badge'], oil: ['oil', 'can', 'oilcan'], fuse: ['fuse'], burst: ['flavorburst', 'fruit', 'burst'], stone: ['stone', 'glow', 'light'], ckey: ['key', 'crystal'], clkey: ['key', 'clockmaker', 'brass'], wstone: ['warm', 'stone', 'pebble'], cnote: ['note', 'letter', 'bottle'], blantern: ['lantern', 'broken', 'tag'], lantern: ['lantern', 'lamp'], sand: ['sand', 'sack'], spring: ['spring', 'coil'] };
+const ITEMS = { wfruit: 'dark lamp fruit', wreed: 'piece of reed', pebble: 'small stone', sruler: 'ship\'s ruler', tape: 'measuring tape', wrench: 'wrench', magnet: 'magnet', keycard: 'key card', chart: 'star chart', badge: 'badge', oil: 'oil can', fuse: 'fuse', burst: 'FlavorBurst', stone: 'glow stone', ckey: 'crystal key', clkey: 'guard key', wstone: 'warm stone', cnote: 'Clockmaker\'s note', blantern: 'broken lantern', lantern: 'lantern', sand: 'soft sand', spring: 'Long Spring', printstone: 'leaf-print stone' };      /* [124.5] the flat stone from the first dig on Xylophora */
+const ITEM_WORDS = { wfruit: ['fruit', 'lamp'], wreed: ['reed', 'piece'], pebble: ['stone', 'pebble'], printstone: ['print', 'fossil', 'flat'], sruler: ['ruler'], tape: ['tape', 'measuring'], wrench: ['wrench', 'spanner', 'tool'], magnet: ['magnet'], keycard: ['keycard', 'key', 'card'], chart: ['chart'], badge: ['badge'], oil: ['oil', 'can', 'oilcan'], fuse: ['fuse'], burst: ['flavorburst', 'fruit', 'burst'], stone: ['stone', 'glow', 'light'], ckey: ['key', 'crystal'], clkey: ['key', 'clockmaker', 'brass'], wstone: ['warm', 'stone', 'pebble'], cnote: ['note', 'letter', 'bottle'], blantern: ['lantern', 'broken', 'tag'], lantern: ['lantern', 'lamp'], sand: ['sand', 'sack'], spring: ['spring', 'coil'] };
 const VERBS = {
   look: ['look', 'l', 'examine', 'x', 'read', 'see', 'check', 'inspect', 'search', 'watch'],
   take: ['take', 'get', 'grab', 'pick', 'lift', 'eat', 'bite', 'taste'], open: ['open', 'unlock'], push: ['push', 'pull', 'move', 'shove', 'slide', 'straighten', 'tilt', 'roll', 'shift', 'nudge', 'drag'],      /* [v125.1] Marc: the natural verbs */
   use: ['use', 'put', 'fix', 'mend', 'press', 'turn', 'start', 'wake', 'play', 'launch'], go: ['go', 'walk', 'run', 'enter', 'crawl', 'climb'],
   talk: ['talk', 'say', 'hello', 'hi', 'ask', 'train', 'practise', 'practice', 'quiz'], bag: ['bag', 'inventory', 'i'], help: ['help'], name: ['name', 'call'],
-  dig: ['dig'], hint: ['hint', 'stuck', 'clue', 'lost'], silly: ['jump', 'dance', 'spin', 'sing', 'wave', 'sleep', 'sit'], close: ['close', 'shut']
+  dig: ['dig'], drop: ['drop', 'dump'], hint: ['hint', 'stuck', 'clue', 'lost'], silly: ['jump', 'dance', 'spin', 'sing', 'wave', 'sleep', 'sit'], close: ['close', 'shut']
 };
 const DIRS = { north: [0, -1], n: [0, -1], up: [0, -1], south: [0, 1], s: [0, 1], down: [0, 1], east: [1, 0], e: [1, 0], right: [1, 0], west: [-1, 0], w: [-1, 0], left: [-1, 0] };
 
@@ -1346,14 +1346,14 @@ READ.on = getKeep('gmq-cards') !== 'off';
 const REALON = { on: /[?&]real\b/.test(location.search) || getKeep('gmq-real') === 'on' },      /* the link ending ?real turns them on for every iPad that opens it */ isReal = t => !!t[3] && REALON.on;      /* the station's real-life tasks: off means they are played on screen */
 const HAZON = { on: getKeep('gmq-hazards') !== 'off' };
 const hashT = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
-function say(text, you, key) { if (!SAYKEEP) SAYQ = []; if (you) lines.push({ you }); lines.push({ text }); lines = lines.slice(-4); text = String(text);      /* key: words that change only by a number count as read once */
+function say(text, you, key) { if (!SAYKEEP) SAYQ = []; if (you) lines.push({ you }); lines.push({ text }); lines = lines.slice(-4); text = String(text); try { sawWords(text); } catch (e) {}      /* key: words that change only by a number count as read once */
   if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive') { const seen = S.read || (S.read = []), h = hashT(key || text), force = READFORCE; READFORCE = false; if (seen.indexOf(h) < 0 || force) { if (seen.indexOf(h) < 0) seen.push(h); if (seen.length > 700) seen.splice(0, 200); readShow(text); } }
   drawLog(); if (!READ.open) flashLog(); drawWords(); }
 /* TAP THE WORDS.  [Source: Marc, 2026-11-17: typing is hard for children on iPads. "When they touch the action word... it'd be nice to have
    the other words that are common in that area, like vent and grate and screws and lever, pop up as possible words."]
    The things in this place are shown as words. Tap a doing word, then a thing. No keyboard is needed for any command the game knows. */
 function hereWords() { if (!S || widget || S.mode === 'intro' || S.mode === 'arrive') return [];
-  if (S.mode === 'station') return Object.keys(OBJ).filter(i => OBJ[i].room === S.room && objOn(OBJ[i])).map(i => [OBJ[i].words[0], OBJ[i].label]);
+  if (S.mode === 'station') return Object.keys(OBJ).filter(i => OBJ[i].room === S.room && objOn(OBJ[i])).map(i => [OBJ[i].words[0], OBJ[i].label]).concat((S.floorIt || []).filter(f => f[1] === S.room).map(f => [ITEM_WORDS[f[0]][0], ITEMS[f[0]]]));      /* [v146] what the cadet put down here */
   if (S.mode === 'planet') return vThings().filter(t => t.x != null).map(t => [t.spot ? t.spot.name.toLowerCase() : t.words[0], t.label]);
   if (S.mode === 'chrono') return cHere();
   if (S.mode === 'xylo') return xHere();
@@ -1380,7 +1380,7 @@ const READW = t => String(t).trim().split(/\s+/).filter(Boolean).length;
 function readPages(text) { const all = String(text).trim(); if (READW(all) <= 30) return [all]; const sents = all.match(/[\s\S]*?[.!?]+["”’')]*(?:\s+|$)|[\s\S]+$/g) || [all], pages = []; let cur = '';
   const aim = READW(all) / Math.ceil(READW(all) / 26); for (const sn of sents) { if (cur && (READW(cur) >= aim - 1 || READW(cur) + READW(sn) > 30)) { pages.push(cur.trim()); cur = ''; } cur += sn; } if (cur.trim()) pages.push(cur.trim());      /* cards of about the same length */
   let open = false; return pages.map(pg => { let t = (open ? '"' : '') + pg; if (((pg.match(/"/g) || []).length) % 2) open = !open; if (open) t += '"'; return t; }); }      /* a speech cut in two keeps its speech marks on both cards */
-function readShow(text) { const pg = readPages(text), last = READ.q.length - 1, fresh = !READ.open || !READ.q.length; if (fresh) { READ.q = []; READ.i = 0; }
+function readShow(text) { try { sawWords(text); } catch (e) {} const pg = readPages(text), last = READ.q.length - 1, fresh = !READ.open || !READ.q.length; if (fresh) { READ.q = []; READ.i = 0; }
   else if (last >= READ.i && (READW(READ.q[last].join(' ')) <= 8 || READW(READ.q[last].join(' ')) + READW(pg[0]) <= 30)) READ.q[last].push(pg.shift());      /* a few words such as "You walk to the Chief." never get a card to themselves */
   pg.forEach(x => READ.q.push([x])); READ.open = true; if (fresh || last === READ.i) readPage(); else readMark(); try { $('cmd').blur(); } catch (e) {} readKeep(); }
 /* [143.2] a card not yet read is kept with the game, so closing the game and opening it again brings it back (the play-as-a-child review, finding 7) */
@@ -1414,7 +1414,9 @@ function sayNextPart() { if (!SAYQ.length) return; const t = SAYQ.shift(); SAYKE
 document.addEventListener('click', e => { if (e.target && e.target.id === 'saynext') { e.stopPropagation(); beep(520, .04); sayNextPart(); } }, true);
 function logMore() { const b = $('logmore'), L = $('log'), P = L && L.parentNode; if (!b || !P) return; const nw = L.querySelector('.new');
   if (!nw || P.clientHeight < 10 || getComputedStyle(P).display === 'none') { b.hidden = true; return; }
-  const end = L.lastElementChild || nw; b.hidden = !(end.getBoundingClientRect().bottom > P.getBoundingClientRect().bottom - 8); }
+  const end = L.lastElementChild || nw, over = end.getBoundingClientRect().bottom - P.getBoundingClientRect().bottom + 8, room = nw.getBoundingClientRect().top - P.getBoundingClientRect().top;
+  if (end !== nw && over > 0 && over <= room) P.scrollTop += over;      /* [144.3] a part and its "Go on" that nearly fit: scroll just enough to show the button, keeping the line's top in view */
+  b.hidden = !(end.getBoundingClientRect().bottom > P.getBoundingClientRect().bottom - (end !== nw ? -1 : 8)); }      /* [144.3] a "Go on" button in full view needs no cue (it sat over the button) */
 (() => { const b = $('logmore'), P = b && b.parentNode; if (!b || !P) return; b.onclick = e => { e.stopPropagation(); P.scrollBy({ top: Math.max(30, P.clientHeight - 34), behavior: 'smooth' }); setTimeout(logMore, 450); };
   P.addEventListener('scroll', () => logMore(), { passive: true }); addEventListener('resize', () => setTimeout(logMore, 60)); })();
 const MENU = { open: null, seen: {} }, FIT = { ctl: 0, key: '' };
@@ -1569,7 +1571,7 @@ const TASKWORD = {
   blocks: ['regroup', 'Mission Control: "You swapped a ten for ten ones, or a hundred for ten tens, to make the exact amount. That swap is called regrouping."', 'You regrouped, at the power cells.'],
   cargo: ['sum', 'Mission Control: "You added the crate weights to make exactly 30. The answer when you add is called the sum."', 'You found the sum, at the cargo scale.'] };
 function taskWon(id, skill, tries, miss, text) { const w0 = widget; closeToy(); const tail = taskDone(id, w0); S.log.push({ what: TASKS.find(t => t[0] === id)[2], skill, result: miss ? `${miss} to fix` : 'No mistakes ✓', tries, need: tries }); save(); drawStatus(); chime(); const got = stationCard(id), all = text + (got ? ' You earn a card.' : ' Its card is already in your card book.') + tail, cut = [' Your route to Voltara', ' The radio crackles.'].map(k => all.indexOf(k)).filter(i => i > 0).sort((a, b) => a - b)[0];
-  const tw = TASKWORD[id], parts = cut > 0 ? [all.slice(0, cut), all.slice(cut)] : [all]; if (tw) { learnWord(tw[0], tw[2]); parts.splice(1, 0, tw[1]); }      /* [143] the word, named after */
+  const tw = TASKWORD[id], parts = cut > 0 ? [all.slice(0, cut), all.slice(cut)] : tail && tail.trim() ? [all.slice(0, all.length - tail.length), tail] : [all];      /* [144.3] a win and its tail ("That is all three...") in two parts, each fitting the words box */ if (tw) { learnWord(tw[0], tw[2]); parts.splice(1, 0, tw[1]); }      /* [143] the word, named after */
   if (parts.length > 1) sayParts(parts); else say(all); }      /* [136] a part fitted: the win, then the route and the radio, in two parts (each fits the words box) */
 const missing = () => PARTS.filter(p => !S.parts.includes(p));
 /* the next thing worth trying. A stuck child can always ask. */
@@ -1608,7 +1610,7 @@ const PORNBAD = ['porno', 'pornos', 'porns', 'pornhub', 'pornstar', 'porny', 'po
 function nameSafe(w) { return w.length > 5 && /porn/.test(w) && PORNBAD.indexOf(w) < 0 ? w.replace(/porn/g, 'pxrn') : w; }
 /* the game repeats only words it knows. Numbers are fine. Anything else is shown as … */
 let KNOWN = null;
-function knownWords() { if (KNOWN) return KNOWN; const k = new Set('the a an my at to by in into under of around up please on with and it this that north south east west left right back out teacher ship rocket name land yes no board sign street places place trade beacon routes route trader traders gems space fly galaxy planet hint help touch poke shake dig creature animal alien rock post stall flag seed star east west hazard practice practise sums sum asteroid asteroids belt worm worms wind wormhole hole tree down'.split(' ')); Object.keys(SOFT).forEach(g => SOFT[g].forEach(x => k.add(x)));
+function knownWords() { if (KNOWN) return KNOWN; const k = new Set('key pencil quill bolt pod spoon twig brush straw chalk comb whistle brass crystal feather copper seed silver paint glass shell tin voltara brindaro lengthar xylophora chronosia tamber moon moons orrindell ossaline tally stardust cadets galaxies me myself you yourself drop down floor wall walls door doors ceiling lights the a an my at to by in into under of around up please on with and it this that north south east west left right back out teacher ship rocket name land yes no board sign street places place trade beacon routes route trader traders gems space fly galaxy planet hint help touch poke shake dig creature animal alien rock post stall flag seed star east west hazard practice practise sums sum asteroid asteroids belt worm worms wind wormhole hole tree down'.split(' ')); Object.keys(SOFT).forEach(g => SOFT[g].forEach(x => k.add(x)));
   { const addc = t => String(t || '').toLowerCase().split(/[^a-z0-9]+/).forEach(x => { if (x) k.add(x); }); Object.keys(CPL).forEach(p => { addc(CPL[p].name); CPL[p].words.forEach(addc); }); Object.keys(CSC).forEach(p => { addc(CSC[p].name); CSC[p].things.forEach(t => { addc(t.label); t.words.forEach(addc); }); }); Object.keys(CVB).forEach(v => CVB[v].forEach(addc)); Object.keys(CDIR).forEach(addc); Object.keys(FINDS).forEach(p => FINDS[p].forEach(f => { addc(f.name); f.words.forEach(addc); })); XT.forEach(t => { addc(t.label); t.words.forEach(addc); }); Object.keys(XVB).forEach(v => XVB[v].forEach(addc)); 'xylophora pioneer architect manager innovator colonist panel panels square squares floor floors roof roofs wall walls'.split(' ').forEach(addc); ST.forEach(t => { addc(t.label); t.words.forEach(addc); }); Object.keys(SVB).forEach(v => SVB[v].forEach(addc)); 'stardust dock mission degrees litres packs month months energy corridor airlock greenhouse quarters storage'.split(' ').forEach(addc); 'chronosia fruit timetweak taste metrica bridge river mist wisp wisps swap rat rats mud fight credit credits quarter quarters nudge stabilizer quake seventh'.split(' ').forEach(addc); }
   LT.forEach(t => { t.words.forEach(x => k.add(x)); t.label.toLowerCase().split(/[^a-z]+/).forEach(x => x && k.add(x)); }); Object.keys(LSC).forEach(q => LSC[q].name.toLowerCase().split(/[^a-z]+/).forEach(x => x && k.add(x))); 'lengthar brindaro measuronian measuronians measure fix mend feed face fight talk ask speak use look go walk east west fly leave hint help'.split(' ').forEach(x => k.add(x));
   Object.keys(ITEM_WORDS).forEach(i => ITEM_WORDS[i].forEach(x => k.add(x))); Object.keys(ITEMS).forEach(i => ITEMS[i].toLowerCase().split(' ').forEach(x => k.add(x)));
@@ -1618,9 +1620,15 @@ function knownWords() { if (KNOWN) return KNOWN; const k = new Set('the a an my 
   try { Object.keys(TVIS).forEach(r => TVIS[r].forEach(it => it.words.forEach(add))); Object.values(TSNAME).forEach(add); Object.keys(TSYN).forEach(x => TSYN[x].forEach(add)); Object.values(TNAME).forEach(add); Object.values(TPOCKET).forEach(add); Object.keys(TPSYN).forEach(x => TPSYN[x].forEach(add)); Object.keys(TV).forEach(v => TV[v].forEach(add)); TLOOKV.forEach(add); ['closely', 'carefully', 'behind', 'inside', 'bag', 'inventory', 'arch', 'arches', 'doorway'].forEach(add); } catch (e) {}      /* [v123.2, the main thread] Tally Station's words, so the echo shows them (the rude-word filter still comes first) */
   [OBJ, VT].forEach(o => Object.keys(o).forEach(id => { add(id); (o[id].words || []).forEach(add); add(o[id].label); }));
   [ROOMS, VSC, GAL].forEach(o => Object.keys(o).forEach(id => { add(id); add(o[id].name); })); SPOTS.forEach(p => add(p.name)); add(NOMAD.name); Object.keys(CITY).forEach(c => add(CITY[c].street));
+  try { Object.values(WPARTW).forEach(a => a.forEach(add)); WKIT.goods.forEach(add); 'sky clouds peak peaks mountain mountains hills dune dunes sand mesa mesas spire spires tower towers arch arches island islands horizon ground soil moon moons ring stars box shell lock eye eyes leg legs horn horns goods gems hand hands tape tail numbers sawdust whiskers marks rulers swirl lines screws screw lid slot arm rocks paper rows diamond rotor fuse ceiling floor window windows light lights sign signs map stone pebble fruit reed piece'.split(' ').forEach(add); } catch (e) {}      /* [v146] the words the small worlds, Brindaro and the station's new things answer to */
   [...k].forEach(w => { if (rude(w)) k.delete(w); }); return KNOWN = k; }
+/* [v146] THE ECHO SHOWS EVERY WORD THE GAME ITSELF HAS USED. [Review, every thing and every doing word, 11 December, E1: "look slope" echoed "> LOOK …", above the slope's own words.]
+   Each word in a line the game writes is remembered (SAIDW), and a plural of a known word counts too. The guard against unkind words stays: rude() still comes first. */
+const SAIDW = new Set();
+function sawWords(text) { String(text || '').toLowerCase().split(/[^a-z]+/).forEach(w => { if (w.length > 1 && !SAIDW.has(w) && !rude(w)) SAIDW.add(w); }); }
+const echoKnown = (k, w) => k.has(w) || SAIDW.has(w) || (/s$/.test(w) && (k.has(w.slice(0, -1)) || SAIDW.has(w.slice(0, -1)) || (/es$/.test(w) && (k.has(w.slice(0, -2)) || SAIDW.has(w.slice(0, -2)))) || (/ies$/.test(w) && (k.has(w.slice(0, -3) + 'y') || SAIDW.has(w.slice(0, -3) + 'y')))));
 function echoSafe(raw) { const k = knownWords(), own = `${S.ship || ''} ${S.botName || ''}`.toLowerCase().split(/\s+/), out = [];
-  String(raw).toLowerCase().split(/\s+/).forEach(t => { const w = t.replace(/[^a-z0-9]/g, ''); if (!w) return; const ok = /^[0-9]+$/.test(w) || k.has(w) || own.includes(w); if (ok) out.push(w); else if (out[out.length - 1] !== '…') out.push('…'); });
+  String(raw).toLowerCase().split(/\s+/).forEach(t => { const w = t.replace(/[^a-z0-9]/g, ''); if (!w) return; const ok = /^[0-9]+$/.test(w) || (echoKnown(k, w) && !rude(w)) || own.includes(w); if (ok) out.push(w); else if (out[out.length - 1] !== '…') out.push('…'); });
   return out.join(' ') || '…'; }
 function openLocker() { S.locker = true; give('magnet'); secret('locker', 'Click! The locker opens. A magnet is inside.'); }
 function tryLocker(n) { if (!walkToObj('locker', () => { if (+n === S.rows * S.cols) openLocker(); else { beep(140, .2, 'square'); say('The lock stays shut. Count the stacked crates again.'); } })) say('You cannot reach the locker.'); }
@@ -1725,13 +1733,56 @@ function sBtns(B) { const el = $('sbtns'); if (!el) return; const my = sBtns.n =
   if (!READ.open) return show(); const tm = setInterval(() => { if (sBtns.n !== my || S.mode !== 'station') return clearInterval(tm); if (!READ.open) { clearInterval(tm); show(); } }, 250); }
 function sBtnsHide() { sBtns.n = (sBtns.n || 0) + 1; const el = $('sbtns'); if (el && !el.hidden) { el.hidden = true; el.innerHTML = ''; } }
 const NOPE = { look: 'You see nothing special.', take: 'You cannot take that.', open: 'It does not open.', push: 'It does not move.', use: 'Nothing happens.', talk: 'It does not answer.' };
-const ITEM_LOOK = { printstone: 'A flat stone with a square leaf pressed into it, from long, long ago.', sruler: 'Your ship\'s ruler, marked in centimetres. The storm did not shake its numbers off.', tape: 'A Measuronian measuring tape, marked in centimetres and half centimetres. Its marks will never shake off.', wrench: 'A heavy wrench. Good for screws and loose arms.', magnet: 'A strong magnet on a string.', keycard: 'A key card. It fits a slot somewhere.', chart: 'The old captain\'s star chart. On its back is a map of this station. It has a strip that would fit a thin slot.', badge: 'A captain’s badge. You are wearing it.', oil: 'A small oil can. Good for rusty things.', fuse: 'A spare fuse. It fits a fuse box.', burst: 'A FlavorBurst. It changes flavour with every bite. Someone may want it.', stone: 'A glow stone. It glows as far as your hand.', clkey: 'The guard key: a small brass key, with a gear for a handle. "Clockmaker" is scratched on it.', wstone: 'A flat stone from Cougar Rock. It is warm, and it stays warm.', cnote: 'The Clockmaker\'s note, from a bottle in the slow pond. It says: "I built a brass cougar to guard the time portal by night. The Council said no. My guard key sends it to its post. I hid the key in a tin box, on my little boat."', ckey: 'A crystal key from the Energy Council. It opens the tower.', blantern: 'The Clockmaker\'s broken lantern. Its glass is smashed, and its stone is dark. The tag has a maker\'s mark: a number in a ring.', lantern: 'A Nomad lantern: a glow stone behind clear glass. Its light fills a room.', sand: 'A sack of soft sand from Xylophora. It is as soft as flour.', spring: 'The Long Spring. It never runs down. It fits an engine core. The Council has the last one.' };
+const ITEM_LOOK = { wfruit: 'This lamp fruit comes from a small world. It went dark when you picked it, but it is still smooth and warm.', wreed: 'This is a short piece of hollow reed. You could blow through it.', pebble: 'This small round stone comes from a pile on a small world.', printstone: 'This is a flat stone with a square leaf pressed into it. The leaf grew long, long ago.', sruler: 'This is your ship\'s ruler. It is marked in centimetres. The storm did not shake its numbers off.', tape: 'This is a Measuronian measuring tape. It is marked in centimetres and half centimetres. Its marks will never shake off.', wrench: 'This is a heavy wrench. It is good for turning screws and fixing loose arms.', magnet: 'This is a strong magnet on a string.', keycard: 'This is a key card. It fits a slot somewhere.', chart: 'This is the old captain\'s star chart. On its back is a map of this station. It has a strip that would fit a thin slot.', badge: 'This is a captain’s badge. You are wearing it.', oil: 'This is a small oil can. It is good for rusty things.', fuse: 'This is a spare fuse. It fits a fuse box.', burst: 'This is a FlavorBurst. It changes flavour with every bite. Someone may want it.', stone: 'This is a glow stone. Its light reaches as far as your hand.', clkey: 'This is the guard key. It is a small brass key, with a gear for a handle. "Clockmaker" is scratched on it.', wstone: 'This flat stone comes from Cougar Rock. It is warm, and it stays warm.', cnote: 'This is the Clockmaker\'s note. It came from a bottle in the slow pond. It says: "I built a brass cougar to guard the time portal by night. The Council said no. My guard key sends it to its post. I hid the key in a tin box, on my little boat."', ckey: 'This crystal key comes from the Energy Council. It opens the tower.', blantern: 'This is the Clockmaker\'s broken lantern. Its glass is smashed, and its stone is dark. The tag has a maker\'s mark: a number in a ring.', lantern: 'This is a Nomad lantern. It is a glow stone behind clear glass. Its light fills a room.', sand: 'This sack of soft sand comes from Xylophora. The sand is as soft as flour.', spring: 'This is the Long Spring. It never runs down. It fits an engine core. The Council has the last one.' };
 
 /* =====================================================================
    THE PARSER. Two to four words: VERB THING, or USE THING ON THING.
    On Marc's site, anything this cannot read goes to the constrained AI.
    ===================================================================== */
-function findThing(tokens) {
+/* [v146] EVERY THING THE STATION DRAWS OR NAMES ANSWERS. [Review, every thing and every doing word, 11 December: S1 to S6. Marc, 1 December: "you want to take everything".
+   Marc, 2 December: "Anything that mentions in a description... it must be something that we can look at."]
+   sPlural: a word's singular is tried too. SPART: the parts a look names (the vent's screws, the toolbox's lid). sRoomThing: the doors, walls, floor, ceiling,
+   lights and windows of every room. S.floorIt: what the cadet has put down (drop, or put ... down), drawn where it lies, and taken again with take. */
+const sPlural = tokens => { const o = tokens.slice(); tokens.forEach(t => { if (/ies$/.test(t)) o.push(t.slice(0, -3) + 'y'); if (/(x|ch|sh|s)es$/.test(t)) o.push(t.slice(0, -2)); if (/s$/.test(t) && !/ss$/.test(t)) o.push(t.slice(0, -1)); }); return o; };
+const SPART = [
+  { w: ['screw', 'screws'], of: 'vent', look: () => S.vent ? 'The screws are out. The vent stands open.' : 'Four small screws hold the vent shut. A tool could turn them.', take: () => S.vent ? 'The screws are in a little pile by the vent. You leave them there.' : 'The screws are in tight. Your fingers cannot turn them. A tool could.' },
+  { w: ['lid'], of: 'toolbox', look: () => S.toolbox ? 'The toolbox lid is up.' : 'This is the red lid of the toolbox. It is shut, but not locked.', take: 'The lid is fixed to the toolbox. Open it instead.' },
+  { w: ['slot'], of: 'console', look: () => S.course ? 'The old chart glows in the slot.' : 'There is a thin slot on the side of the launch console. Something flat would fit in it.', take: 'The slot is part of the console.' },
+  { w: ['arm', 'arms'], of: 'robot', look: 'One of the robot\'s arms hangs loose. Something is wrong inside it.', take: 'The arm is still fixed to the robot. Fix the robot instead.' },
+  { w: ['star', 'stars', 'rock', 'rocks', 'galaxy'], of: 'window', look: 'Far out in space, rocks drift past. One star is very bright. That way is Galaxy Numerix.', take: 'They are far out in space, past the glass.' },
+  { w: ['paper'], of: 'easel', look: 'Dark paper sits on the easel, ready for a star map.', take: 'Leave the paper on the easel. It is for the star map.' },
+  { w: ['row', 'rows'], of: 'stack', look: () => DO.stack.look(), take: 'The crates are too heavy to lift.' },
+  { w: ['diamond', 'diamonds', 'triangle', 'triangles', 'square', 'squares', 'round'], of: 'gems', look: () => DO.gems.look(), take: () => DO.gems.take },
+  { w: ['rotor', 'rotors'], of: 'junk', look: 'The drone\'s rotor. Rust holds it fast. It will not turn.', take: 'The rotor is rusted onto the drone.' },
+  { w: ['fuse', 'fuses'], of: 'fusebox', look: () => DO.fusebox.look(), take: () => S.fuse ? 'The new fuse stays in, so the lights stay on.' : 'The burnt fuse is no use to anyone. It needs a new one.' }];
+const SROOMTX = { dock: 'the Arrival Dock', shield: 'the Shield Bay', nav: 'the Navigation Bay', launch: 'the Launch Bay', engine: 'the Engine Bay', weapons: 'the Weapons Bay', power: 'the Power Bay', store: 'the Old Store', tunnel: 'the Crawl Tunnel' };
+function sRoomThing(verb, rest) { const r = S.room, here = SROOMTX[r] || 'this room', hasW = w => rest.some(t => w.includes(t)), dark = r === 'power' && !S.fuse;
+  const win = { dock: 1, shield: 1, launch: 1 }[r], ds = sDoorsSay(r).replace(/^Its /, 'The ');
+  if (hasW(['door', 'doors', 'doorway', 'exit', 'exits'])) { if (r === 'tunnel') return verb === 'look' ? 'The tunnel has no doors. ' + sDoorsSay('tunnel') : 'The tunnel has no doors to open. Crawl on: type north or east.';
+    return verb === 'look' ? `${ds} Each door slides open when you walk up to it.` : verb === 'take' ? 'The doors are part of the station.' : `The doors open by themselves when you walk up to them. ${ds} Type the way you want to go, like: go north.`; }
+  if (hasW(['wall', 'walls'])) return verb === 'look' ? (r === 'tunnel' ? 'The tunnel walls are close and cold. You could touch both at once.' : `The walls are smooth metal, with pipes along the top. Bolts hold each panel in place.`) : verb === 'take' ? 'The walls are part of the station.' : verb === 'push' ? 'You push the wall. It is solid metal. Nothing moves.' : 'There is nothing to do with the wall itself.';
+  if (hasW(['floor', 'floors', 'ground'])) return verb === 'look' ? (S.floorIt || []).some(f => f[1] === r) ? `The floor is made of metal plates with grip lines. On the floor you see ${(S.floorIt || []).filter(f => f[1] === r).map(f => 'the ' + ITEMS[f[0]]).join(' and ')}.` : 'The floor is made of metal plates, with grip lines so boots do not slip.' : verb === 'take' ? 'The floor is part of the station.' : verb === 'push' ? 'You press on the floor. It is solid.' : 'You stand on the floor. It holds you up.';
+  if (hasW(['ceiling', 'roof'])) return verb === 'look' ? 'The ceiling is low and made of metal, with lights set into it in rows.' : 'The ceiling is out of reach.';
+  if (hasW(['light', 'lights', 'lamp', 'lamps'])) { if (verb === 'look') return dark ? 'The main lights are off. Only small lamps are glowing. The fuse box might help.' : r === 'tunnel' && !S.poster ? 'There are lights in the tunnel, but they are off.' : 'Lights in the ceiling hum softly.';
+    return verb === 'take' ? 'The lights are fixed to the ceiling.' : dark ? 'There is no light switch here. The lights need the fuse box.' : 'The lights are on already.'; }
+  if (hasW(['window', 'windows', 'glass', 'space', 'outside', 'star', 'stars'])) { if (!win) return `There is no window in ${here}. The walls are solid metal.`; return verb === 'look' ? 'Through the window you see stars and the dark of space.' : verb === 'open' ? 'The window does not open. That is a good thing, out in space.' : 'The window is thick glass, fixed in the wall.'; }
+  if (hasW(['sign', 'signs', 'label', 'labels'])) return verb === 'look' ? `Signs by the doors name the rooms. ${ds}` : 'The signs are stuck to the floor.';
+  if (hasW(['map', 'minimap'])) return verb === 'look' ? 'The little map in the corner shows the whole station. North is up. The bright room is where you are.' : 'The map is on your screen, not in your hand.';
+  if (hasW(['me', 'myself', 'cadet', 'suit', 'self'])) return verb === 'look' ? 'You are a Space Cadet, in a white suit with orange stripes.' : 'That is you.';
+  if (hasW(['station', 'room', 'here']) || rest.some(t => t.length > 3 && ROOMS[r] && ROOMS[r].name.toLowerCase().split(' ').includes(t))) return verb === 'look' ? `You are in ${here}. ${ds}` : null;
+  { const far = Object.keys(ROOMS).find(id => id !== r && !(ROOMS[id].secret && !S.seen.includes(id)) && rest.some(t => t.length > 3 && ROOMS[id].name.toLowerCase().split(' ').includes(t)));
+    if (far && verb === 'look') { const w = sWaysOf(r).find(x => x.to === far); return w ? `The ${ROOMS[far].name.replace(/^The /, '')} is through the ${w.side} door. Type: go ${w.side}.` : `You cannot see the ${ROOMS[far].name.replace(/^The /, '')} from here. Type: go to ${ROOMS[far].name.replace(/^The /, '').split(' ')[0].toLowerCase()}.`; } }
+  return null; }
+function sPartSay(verb, rest) { const p = SPART.find(q => q.of && OBJ[q.of] && OBJ[q.of].room === S.room && objOn(OBJ[q.of]) && rest.some(t => q.w.includes(t))); if (!p) return null; const v = f => typeof f === 'function' ? f() : f;
+  if (verb === 'look') return v(p.look); if (verb === 'take') return v(p.take); return null; }      /* any other doing word goes to the thing itself */
+const sFloorHere = rest => (S.floorIt || []).find(f => f[1] === S.room && rest.some(t => (ITEM_WORDS[f[0]] || []).includes(t) || ITEMS[f[0]].split(' ').includes(t)));
+function sDrop(rest, item, out) { const words = rest.filter(t => t !== 'down' && t !== 'floor');
+  if (!words.length) return out(S.inv.length ? `Drop what? Your bag holds: ${S.inv.map(i => ITEMS[i]).join(', ')}.` : 'Your bag is empty. There is nothing to drop.');
+  if (!item) return out(sFloorHere(words) ? 'It is on the floor already.' : 'You are not carrying that.');
+  S.inv = S.inv.filter(i => i !== item); (S.floorIt = S.floorIt || []).push([item, S.room, Math.round(P.x), Math.round(P.y)]); save(); drawBag(); beep(300, .06);
+  return out(`You put the ${ITEMS[item]} down on the floor. It stays here, until you take it again.`); }
+function sFloorDraw(f) { { if (f[1] !== S.room) return; const X = sx(f[2]) + ts * .5, Y = sy(f[3]) + ts * .62, s = ts * .26; cx.fillStyle = '#ffd25e'; cx.strokeStyle = '#2b1a00'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect ? cx.roundRect(X - s, Y - s * .7, s * 2, s * 1.4, 4) : cx.rect(X - s, Y - s * .7, s * 2, s * 1.4); cx.fill(); cx.stroke(); { const d = Math.hypot(P.x - f[2], P.y - f[3]); if (d > .6 && d < 2.4) pill(ITEMS[f[0]], X, Y - ts * .45); } } }
+function findThing(tokens) { tokens = sPlural(tokens);      /* [v146] "look vents", "look lockers": a plural finds the thing too (review E4) */
   for (const id in OBJ) { const o = OBJ[id]; if ((o.room === S.room || (id === 'gap' && S.room === 'tunnel')) && objOn(o) && tokens.some(t => o.words.includes(t))) return id; }
   return null;
 }
@@ -1776,7 +1827,10 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
   else if (S.mode === 'planet') { const t = vThings().find(t => hit(t.words) || (t.spot && hit(t.spot.name.toLowerCase().split(' ')))); if (!t) return false; const id = Object.keys(VT).find(k => VT[k] === t) || t.id; th = id; label = t.part ? t.label : t.spot ? t.spot.name.toLowerCase() : t.label; who = !!(VDO[id] && VDO[id].talk) || !!t.talk; ans = t.scen ? t.scen[prep] : (LOOKP_ANS.planet[id] || {})[prep];      /* [144.2] the scenery's own answers */
     if (who && ans === undefined) { out(`You do not need to look ${prep} ${vThe(label)}. You could talk instead.`); return true; } }      /* [144.2] V7: people are not looked under */
   else if (S.mode === 'world') { const w = WORLD(), k = wKit(w.at), t = wThings(k).find(t => hit(t.words)); if (!t) return false; th = t.id; label = t.label; who = t.id === 'creature';
-    if (t.id === k.at && prep !== 'behind') ans = () => w.finds.indexOf(k.n) >= 0 ? 'Under it: the shell box, open and empty.' : wDo(k, t, 'touch'); }
+    if (t.id === k.at && prep === 'under') ans = () => w.finds.indexOf(k.n) >= 0 ? 'The shell box is under it, open and empty.' : wDo(k, t, 'touch');      /* [v146] only "look under" finds the box; "look in" is its own look (review W6) */
+    if (t.id === 'creature') { who = false; ans = prep === 'under' ? `The ${t.label} shuffles aside. There is only bare ground under it.` : prep === 'behind' ? `Behind the ${t.label} there is only open ground, with its own small footprints.` : prep === 'in' ? `You look into the ${t.label}'s ${k.cr.eyes === 1 ? 'eye' : 'eyes'}. It blinks at you.` : undefined; }
+    if (t.id === 'ship' && prep === 'in') ans = 'Inside your ship are your seat, the controls and the star map. Everything is ready. To leave, type: fly.';
+    if (prep === 'in' && ans === undefined && /^p[0-2]$/.test(t.id)) ans = ({ puff: 'Inside the puff ball there is only soft dust.', coil: 'You look in between the coils. Nothing hides there.', fan: 'You look into the folds of the leaf. There is nothing there.', bulb: 'You look in among the branches. There are only lamp fruits.', reed: 'You look into a reed. It is hollow and empty.', cap: 'You look under the edge of the cap. There is only its stem.' })[k.flora[+t.id[1]]]; }
   else if (S.mode === 'xylo') { const t = XT.filter(t => (!t.when || t.when()) && hit(t.words)).sort((a, b) => xDist(a) - xDist(b))[0]; if (!t || xDist(t) > 5.5) return false; th = t.id; label = t.label; who = !!t.talk; ans = t[prep];
     if (t.id === 'ring' && prep !== 'behind') ans = 'In the middle of the ring, the sand is soft.'; }
   else return false;
@@ -1785,7 +1839,7 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
   let r = typeof ans === 'function' ? ans() : ans;
   if (r === null || r === undefined) { if (typeof ans === 'function' && r === undefined) { out(null); return true; }      /* the answer said it itself (a secret) */
     const outdoors = (mode === 'planet' && !(VSC[V().sc] || {}).inside) || mode === 'world' || mode === 'xylo', L = mode === 'xylo' ? XNOTHING : (outdoors ? TNOTHING_OUT : TNOTHING), list = L[prep] || L.under, n = label.length % list.length;
-    r = list[n].replace('{the}', /^(your|the|a|an) /i.test(label) ? label : 'the ' + label); }      /* [144.2] E5, V6 and [143.3] X5: out of doors there is no wall or cobweb (Xylophora has its own lines), and never "the your ship" */
+    r = list[n].replace('{the}', /^(your|the|a|an) /i.test(label) ? label : 'the ' + label).replace(/^./, c => c.toUpperCase()); }      /* [144.2] E5, V6 and [143.3] X5: out of doors there is no wall or cobweb (Xylophora has its own lines), and never "the your ship" */
   out(r); return true; }
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
@@ -1864,6 +1918,14 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (tk[0] === 'launch' || (verb === 'use' && !thing && rest.includes('launch'))) thing = S.room === 'launch' ? 'console' : null;
   if (!thing && (item ? verb === 'use' : ['use', 'take', 'open', 'push'].includes(verb) || (verb === 'look' && rest.length > 0)) && !rest.filter(t => !VAGUE.includes(t) && !(item && ITEM_WORDS[item].includes(t))).length) {
     const f = focusOf('station:' + S.room), g = f && OBJ[f] && objOn(OBJ[f]) ? f : nearObj(); if (g) { thing = g; shown += (item ? ' on ' : ' ') + OBJ[g].words[0]; } }
+  if (verb === 'drop' || (tk[0] === 'put' && rest.includes('down') && !b.length)) return sDrop(rest, findItem(rest.filter(t => t !== 'down')), out);      /* [v146] drop, and put ... down */
+  if (verb === 'take' && !item) { const f = sFloorHere(rest); if (f && !thing) { const pick = () => { S.floorIt = S.floorIt.filter(q => q !== f); if (!S.inv.includes(f[0])) S.inv.push(f[0]); save(); drawBag(); beep(740, .1); };
+      if (Math.abs(P.x - f[2]) + Math.abs(P.y - f[3]) <= 1.01) { pick(); return out(`You pick up the ${ITEMS[f[0]]}. It goes back in your bag.`); }
+      if (walkTo((x, y) => Math.abs(x - f[2]) + Math.abs(y - f[3]) <= 1, () => { pick(); say(`You pick up the ${ITEMS[f[0]]}. It goes back in your bag.`); })) return out(`You walk to the ${ITEMS[f[0]]}.`); return out('You cannot reach it from here.'); } }
+  if (!thing && rest.length && rest.some(t => t === 'bolt') && S.bolt && !item) return out(verb === 'look' ? 'The lost bolt went back to the station crew, and they gave you a card for it. Look in My cards.' : 'The lost bolt is back with the station crew. You have its card.');      /* [v146] review S6 */
+  if (!thing && rest.length && !item) { const fl = sFloorHere(rest); if (fl && verb === 'look') return out(`The ${ITEMS[fl[0]]} lies on the floor where you put it down. Type: take ${ITEM_WORDS[fl[0]][0]}.`);
+    const pt = sPartSay(verb, sPlural(rest)); if (pt) return out(pt); const part = SPART.find(q => OBJ[q.of] && OBJ[q.of].room === S.room && objOn(OBJ[q.of]) && sPlural(rest).some(t => q.w.includes(t))); if (part) thing = part.of;
+    if (!thing) { const rt = sRoomThing(verb, sPlural(rest)); if (rt) return out(rt); } }
   if (!thing && item && verb === 'look') return out(ITEM_LOOK[item]);
   if (!thing && item && verb === 'use') return rest.some(t => !VAGUE.includes(t) && !ITEM_WORDS[item].includes(t)) ? netAsk(text, 'You do not see that here.', out) : askWhat(out, `use ${ITEM_WORDS[item][0]} on `, `Use the ${ITEMS[item]} on what?`);
   if (!thing && item) return out('It is in your bag already.');
@@ -2325,7 +2387,7 @@ function toySee() { const t = $('toy'); if (!t || t.hidden || t.querySelector('[
   const tr = t.getBoundingClientRect(); let low = 0; ['ans', 'try', 'msg'].forEach(id => { const e = $(id); if (e && t.contains(e)) low = Math.max(low, e.getBoundingClientRect().bottom); }); if (low > tr.bottom - 6) t.scrollTop += low - tr.bottom + 10; }      /* the answer box and Check are never below the edge of the task */
 try { new MutationObserver(ms => { const t = $('toy'), m = $('msg'); document.body.classList.toggle('task', !t.hidden); if (m && ms.some(x => x.target === m || x.target.parentNode === m)) msgSee(); }).observe($('toy'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
 
-function toy(html) { readOk(true); document.body.classList.toggle('pictap', !!(widget && ['hop', 'cargo', 'species'].includes(widget.kind))); const t = $('toy'); if (t.hidden) PAD.mini = false; t.hidden = false; t.innerHTML = html; try { caseHelp(t); } catch (e) {} stageTake(t); if (widget && widget.kind === 'species' && !$('stageview').hidden && $('pic')) { $('pic').classList.add('spgraph'); $('stageview').appendChild($('pic')); }      /* [v145] the alien graph is built in the picture, beside the aliens, big enough that each step of a bar is 44 px to tap (review 11 December, finding 6) */ t.scrollTop = 0; document.body.classList.add('task'); setTimeout(toySee, 40); try { fit(); } catch (e) {}      /* give the task its room now, before the number pad is placed */
+function toy(html) { readOk(true); try { sawWords(String(html).replace(/<[^>]*>/g, ' ')); } catch (e) {} document.body.classList.toggle('pictap', !!(widget && ['hop', 'cargo', 'species'].includes(widget.kind))); const t = $('toy'); if (t.hidden) PAD.mini = false; t.hidden = false; t.innerHTML = html; try { caseHelp(t); } catch (e) {} stageTake(t); if (widget && widget.kind === 'species' && !$('stageview').hidden && $('pic')) { $('pic').classList.add('spgraph'); $('stageview').appendChild($('pic')); }      /* [v145] the alien graph is built in the picture, beside the aliens, big enough that each step of a bar is 44 px to tap (review 11 December, finding 6) */ t.scrollTop = 0; document.body.classList.add('task'); setTimeout(toySee, 40); try { fit(); } catch (e) {}      /* give the task its room now, before the number pad is placed */
   padPrep(); drawWords(); if (typeof kbHide === 'function') kbHide(); }
 /* THE PICTURE SHOWS THE TASK.  [Source: Marc, 2026-11-21: "Every mini-game quest must be that way. Whatever you're doing takes up the full screen."]
    When a task opens, its pictures move from the desk into the picture area, big: the number lines, the station's task pictures, the skills' pictures,
@@ -4158,7 +4220,7 @@ function frame1(now) {
   for (const d of DUST) { d.t -= dt; cx.fillStyle = `rgba(200,210,225,${Math.max(0, d.t) * .6})`; circ(sx(d.x), sy(d.y) - (.5 - d.t) * ts * .2, ts * (.05 + (.5 - d.t) * .12)); cx.fill(); } while (DUST.length && DUST[0].t <= 0) DUST.shift();
   // things and people, sorted so nearer ones overlap further ones
   const order = ['stack', 'crate', 'ship', 'locker', 'panel', 'robot', 'table', 'drawer', 'chair', 'console', 'trainer', 'chest', 'core', 'toolbox', 'cannon', 'ammo', 'junk', 'battery', 'easel', 'bench'].map(id => [objTiles(id)[0][1] + (id === 'ship' ? 2.4 : 0), () => drawObj(id)]);
-  order.push([10.4, drawCargo]); order.push([P.y, drawPlayer]); Object.keys(NEARST).forEach(k => { const o = NEARST[k]; if (o.room === S.room) order.push([o.y - .005, () => nearStationDraw(o)]); }); if (Object.keys(NEARST).length) order.push([1e9, () => nearTagFlush(sx(P.x) + ts / 2, sy(P.y))]);      /* [124.18] classmates in this room */ if (S.bot) order.push([BOT.y - .01, () => botDraw(sx(BOT.x) + ts / 2, sy(BOT.y) + ts / 2, true)]);
+  order.push([10.4, drawCargo]); (S.floorIt || []).forEach(f => { if (f[1] === S.room) order.push([f[3] - .01, () => sFloorDraw(f)]); }); order.push([P.y, drawPlayer]); Object.keys(NEARST).forEach(k => { const o = NEARST[k]; if (o.room === S.room) order.push([o.y - .005, () => nearStationDraw(o)]); }); if (Object.keys(NEARST).length) order.push([1e9, () => nearTagFlush(sx(P.x) + ts / 2, sy(P.y))]);      /* [124.18] classmates in this room */ if (S.bot) order.push([BOT.y - .01, () => botDraw(sx(BOT.x) + ts / 2, sy(BOT.y) + ts / 2, true)]);
   order.sort((a, b) => a[0] - b[0]).forEach(o => o[1]());
   drawDrones(dt);
   if (battle) drawField();
@@ -5201,6 +5263,25 @@ function flyIn() { if (!FLYON.on || calm || typeof GMQFlyin === 'undefined') ret
 window.addEventListener('resize', () => { if (FLY && FLY.redraw) FLY.redraw(); });
 function land() { if (!widget) closeToy(); delete S.vFirst; S.mode = 'planet'; V().sc = 'meadow'; PL.x = .13; PL.to = null; PL.fade = 1; save(); drawStatus(); if (flyIn()) return true; beep(300, .3); musMoment('land'); return false; }
 const landSay = (t, out) => { if (land()) { FLYSAY = t; return out('You fly down to Planet Voltara. Tap the picture to skip.'); } return out(t); };
+const SPLACE = { voltara: ['numerix', 'Planet Voltara'], brindaro: ['metrica', 'Planet Brindaro'], lengthar: ['metrica', 'Planet Brindaro'], xylophora: ['metrica', 'Planet Xylophora'], chronosia: ['metrica', 'Planet Chronosia'], tamber: ['metrica', 'Tamber, a small moon'], moon: ['metrica', 'Tamber, a small moon'], orrindell: ['geometrica', 'Orrindell'], tally: ['databa', 'Tally Station'], stardust: ['databa', 'Tally Station'] };
+function spaceLook(text) { const tk = text.split(/\s+/).filter(t => !['the', 'a', 'an', 'at', 'to', 'on', 'my', 'please'].includes(t)), v = tk[0], rest = tk.slice(1);
+  const LOOKV = ['look', 'l', 'see', 'examine', 'x', 'read', 'check', 'watch', 'inspect'], HANDV = ['take', 'get', 'grab', 'pick', 'push', 'pull', 'open', 'drop', 'eat', 'kick', 'hit', 'throw'];
+  if (!rest.length || !(LOOKV.includes(v) || HANDV.includes(v) || v === 'talk' || v === 'ask')) return null;
+  if (rest.some(t => /'s$|s'$/.test(t)) || rest.some(t => t.length > 2 && (NEAR.mates || []).some(m => ((m.cadet || '') + ' ' + (m.name || '') + ' ' + (m.ship || '')).toLowerCase().split(/\s+/).includes(t)))) return null;      /* another cadet's ship: the nearby-ships lines answer it */
+  const has = w => rest.some(t => w.includes(t)), gid = Object.keys(GAL).find(g => rest.some(t => t.length > 2 && GAL[g].name.toLowerCase().split(' ').some(w => w !== 'galaxy' && w.startsWith(t)))), pl = Object.keys(SPLACE).find(k => rest.includes(k));
+  const flyw = g => g === 'station' ? 'fly to station' : 'fly to ' + g;
+  if (LOOKV.includes(v)) {
+    if (has(['asteroid', 'asteroids', 'belt', 'rocks', 'rock', 'hazard', 'hazards'])) return 'An asteroid belt drifts between the galaxies. Rocks tumble in it. To fly in for practice, type: practice.';
+    if (pl) { const [g, nm] = SPLACE[pl]; return S.at === g && !SP.to ? `${nm} is below you, in ${GAL[g].name}. To land, type: land on ${pl === 'moon' ? 'tamber' : pl}.` : `${nm}${nm.includes(',') ? ',' : ''} is in ${GAL[g].name}. To fly there, type: ${flyw(g)}.`; }
+    if (gid) return S.at === gid && !SP.to ? `You are at ${GAL[gid].name}. ${GAL[gid].line}` : `You can see ${GAL[gid].name}. ${GAL[gid].line} To fly there, type: ${flyw(gid)}.`;
+    if (has(['star', 'stars', 'sky', 'space', 'galaxies'])) return 'Stars shine everywhere, far away. Five galaxies glow among them.';
+    if (has(['beacon', 'trade', 'traders', 'trader', 'routes'])) return 'The trade beacon blinks by Galaxy Numerix. Traders fly to it from small worlds. To trade, tap the beacon.';
+    if (has(['ship', 'rocket'])) return 'You are in your ship. Its engine hums. Tap a galaxy to fly there.';
+    return null; }
+  if (v === 'talk' || v === 'ask') return has(['star', 'stars', 'galaxy', 'galaxies', 'asteroid', 'asteroids', 'rocks', 'moon', 'planet', 'space']) || gid || pl ? 'Out here, nobody hears you. The radio is quiet.' : null;
+  if (has(['star', 'stars', 'galaxy', 'galaxies', 'asteroid', 'asteroids', 'rocks', 'rock', 'moon', 'planet', 'space', 'sky']) || gid || pl) return v === 'drop' ? 'Nothing goes out of the ship in space. It would float away.' : 'It is far away, out in space. You cannot reach it from your ship.';
+  if (v === 'drop') return 'Nothing goes out of the ship in space. It would float away. Keep it in your bag.';
+  return null; }
 /* [143.2] what to do in space, by where the ship is (the play-as-a-child review, finding 14) */
 function spaceHint() { if (SP.to) return 'Your ship is on its way. Wait until it arrives.';
   if (S.at === 'numerix') return tradeOpen() ? 'Tap the trade beacon to trade. Or tap the planet to land on Voltara. Or tap another galaxy to fly there.' : 'Tap the planet to land on Voltara. Or tap another galaxy to fly there.';
@@ -5208,6 +5289,7 @@ function spaceHint() { if (SP.to) return 'Your ship is on its way. Wait until it
   return hereWords().some(w => !/^fly to /.test(w[0])) ? 'Tap a place in the Here row to land. Or tap another galaxy to fly there.' : 'There is nowhere to land here. Tap another galaxy to fly there.'; }
 function actSpace(text, out) {
   if (widget && widget.kind === 'haz') { out(widget.t0 ? 'You are in the asteroid belt. Answer the questions, or tap Turn back.' : 'An asteroid belt is in the way. Tap Go!, or Turn back.'); const an = $('ans'); if (an) setTimeout(() => { if (document.body.contains(an)) an.focus({ preventScroll: true }); }, 30); return; }
+  { const sl = spaceLook(text); if (sl) return out(sl); }      /* [v146] looking, taking or talking never flies the ship, lands or steers into the belt (review G1, G3; CLAUDE.md: looking never does the next step) */
   if (/\b(hazard|hazards|practice|practise|sums|asteroid|asteroids|belt|worm|worms|wormhole)\b/.test(text) && !/\b(battle|battles|fight)\b/.test(text)) { if (widget || SP.to) return out('You are in the middle of a task. Finish it first.');      /* [v107] a practice run of the belt: the child's own level, or an old one ("practice 3") */
     const top = BELT().lvl, want = +(text.match(/\b\d{1,2}\b/) || [0])[0]; out('You steer into the asteroid belt, for practice.'); return startHaz(want && want <= top ? want : top, null); }
   const tk = text.split(/\s+/), id = Object.keys(GAL).find(g => tk.some(t => t.length > 2 && GAL[g].name.toLowerCase().split(' ').some(w => w !== 'galaxy' && w.startsWith(t))));
@@ -7246,8 +7328,8 @@ const WKIT = {
   flora: { puff: ['puff ball', 'A round puff ball on a thin stalk.', 'It lets out a cloud of dust. You sneeze.', 'It pops. Nothing is left in your hand.'],
     coil: ['coil vine', 'A vine wound up like a spring.', 'It springs open. Then it winds back.', 'It will not let go of the ground.'],
     fan: ['fan leaf', 'One huge leaf, shaped like a fan.', 'It folds shut. It opens again slowly.', 'It is far too big to carry.'],
-    bulb: ['lamp tree', 'A small tree. Its fruits look like lamps.', 'The lamps flicker. Then they are still.', 'A lamp fruit goes dark in your hand.'],
-    reed: ['hollow reeds', 'Tall thin reeds. They are hollow.', 'The reeds bend away from your hand.', 'A reed snaps. It is empty inside.'],
+    bulb: ['lamp tree', 'This is a small tree. Its fruits look like lamps.', 'The lamps flicker. Then they are still.', 'You pick a lamp fruit. It goes dark in your hand. You put it in your bag.'],
+    reed: ['hollow reeds', 'Tall thin reeds grow here. They are hollow.', 'The reeds bend away from your hand.', 'A reed snaps off. It is empty inside. You put the piece in your bag.'],
     cap: ['cap stool', 'A wide flat cap on a short stem.', 'It is spongy. Your finger leaves a dent.', 'It crumbles like dry cake.'] },
   rock: [['flat stone', 'A flat grey stone, as wide as a table.', 'It tips a little. It settles back.'], ['round boulder', 'A boulder as round as a ball.', 'It rocks. It rolls back to its place.'], ['pile of stones', 'Small stones in a neat pile.', 'The pile slides. The stones click.']],
   quirk: ['It blinks one eye at a time.', 'It hops in a small circle.', 'It makes a low buzz. Then it stops.', 'It copies the way you stand.', 'It taps the ground three times.', 'It turns its back. Then it peeks at you.', 'It puffs up. Then it goes flat again.', 'It rolls over once and sits up.'],
@@ -7266,22 +7348,28 @@ function wKit(n) { if (WKC[n]) return WKC[n]; const r = wrng(TR[n].i * 7919 + 13
     goods: pick(WKIT.goods), at: pick(['p0', 'p1', 'p2', 'rock']), lock: TR[n].i % 4 };
   if (k.cr.quirks[1] === k.cr.quirks[0]) k.cr.quirks[1] = WKIT.quirk[(WKIT.quirk.indexOf(k.cr.quirks[0]) + 1) % WKIT.quirk.length]; return WKC[n] = k; }
 const WORLD = () => S.w || (S.w = { at: 'A', finds: [], seen: [], talks: 0 });
-function wThings(k) { const f = i => WKIT.flora[k.flora[i]]; return [{ id: 'ship', x: .09, label: 'your ship', words: ['ship', 'rocket'] }, { id: 'post', x: .25, label: 'trade post', words: ['post', 'stall', 'trader', 'flag'] },
-  { id: 'p0', x: .4, label: f(0)[0], words: f(0)[0].split(' ').concat([f(0)[0]]) }, { id: 'creature', x: .54, label: k.cr.name, words: [k.cr.name.toLowerCase(), 'creature', 'animal', 'alien'] },
-  { id: 'p1', x: .66, label: f(1)[0], words: f(1)[0].split(' ').concat([f(1)[0]]) }, { id: 'rock', x: .78, label: k.rock[0], words: k.rock[0].split(' ').filter(w => w !== 'of').concat(['rock']) }, { id: 'p2', x: .91, label: f(2)[0], words: f(2)[0].split(' ').concat([f(2)[0]]) }]; }
+const WPARTW = { puff: ['stalk', 'ball', 'dust'], coil: ['spring', 'vine'], fan: ['leaf', 'leaves'], bulb: ['fruit', 'fruits', 'lamps', 'lamp', 'tree'], reed: ['reed', 'reeds'], cap: ['stem', 'cap', 'stool'] };      /* [v146] the parts a look names (review W3) */
+function wThings(k) { const f = i => WKIT.flora[k.flora[i]], fw = i => f(i)[0].split(' ').concat([f(i)[0]], WPARTW[k.flora[i]] || []); return [{ id: 'ship', x: .09, label: 'your ship', words: ['ship', 'rocket', 'spaceship', 'hatch'] }, { id: 'post', x: .25, label: 'trade post', words: ['post', 'stall', 'trader', 'flag', 'goods', 'gems', 'table'].concat(k.goods.split(' ')) },
+  { id: 'p0', x: .4, label: f(0)[0], words: fw(0) }, { id: 'creature', x: .54, label: k.cr.name, words: [k.cr.name.toLowerCase(), 'creature', 'animal', 'alien', 'eye', 'eyes', 'leg', 'legs', 'horn', 'horns'] },
+  { id: 'p1', x: .66, label: f(1)[0], words: fw(1) }, { id: 'rock', x: .78, label: k.rock[0], words: k.rock[0].split(' ').filter(w => w !== 'of').concat(['rock', 'rocks', 'stone', 'stones', 'boulder']) }, { id: 'p2', x: .91, label: f(2)[0], words: fw(2) }]; }
 const wArrive = k => `You land on ${k.name}, Planet ${k.n}. ${k.sky[2]} ${k.far[1]} A creature watches you.`;
 function landWorld(n) { const w = WORLD(), k = wKit(n), first = w.seen.indexOf(n) < 0; closeToy(); S.mode = 'world'; w.at = n; w.talks = 0; if (first) w.seen.push(n); PL.x = .12; PL.to = null; PL.then = null; PL.fade = 1; PL.face = 1; save(); drawStatus(); beep(300, .3); musMoment('land');
   say(first ? wArrive(k) : `You are back on ${k.name}. ${w.finds.indexOf(n) >= 0 ? 'You found its star seed before.' : 'Its secret is still hidden.'}`); }
 function leaveWorld(out) { const k = wKit(WORLD().at); S.mode = 'space'; S.at = 'numerix'; SP.to = null; save(); drawStatus(); beep(200, .4, 'sawtooth'); out(`You lift off from ${k.name}. Voltara and the trade beacon are below you. Tap the beacon to plan a route, or to land on another planet.`); }
-const WV = { look: ['look', 'l', 'examine', 'x', 'see', 'read', 'watch', 'check'], take: ['take', 'get', 'grab', 'pick', 'eat'], touch: ['touch', 'use', 'open', 'push', 'pull', 'poke', 'tap', 'shake', 'lift', 'move', 'press', 'turn', 'dig', 'kick'], talk: ['talk', 'say', 'hello', 'hi', 'ask', 'wave', 'feed', 'give'], go: ['go', 'walk', 'run'], fly: ['fly', 'launch', 'leave', 'blast'], hint: ['hint', 'help'], bag: ['bag', 'inventory', 'i'] };
+const WV = { look: ['look', 'l', 'examine', 'x', 'see', 'read', 'watch', 'check'], take: ['take', 'get', 'grab', 'pick', 'eat'], touch: ['touch', 'use', 'open', 'push', 'pull', 'poke', 'tap', 'shake', 'lift', 'move', 'press', 'turn', 'dig', 'kick'], talk: ['talk', 'say', 'hello', 'hi', 'ask', 'wave', 'feed', 'give'], go: ['go', 'walk', 'run'], fly: ['fly', 'launch', 'leave', 'blast', 'board', 'liftoff'], hint: ['hint', 'help'], bag: ['bag', 'inventory', 'i'], drop: ['drop', 'dump'] };
 function wDo(k, th, verb) { const w = WORLD(), found = w.finds.indexOf(k.n) >= 0, lab = t => wThings(k).find(x => x.id === t).label;
-  if (th.id === 'ship') return `Your ship${S.ship ? ', the ' + S.ship : ''}. It waits for you. To leave, type: fly.`;
+  if (th.id === 'ship') return `Your ship${S.ship ? ', the ' + S.ship + ',' : ''} waits for you. To leave, type: fly.`;
+  if (th.id === 'post' && verb === 'take') return `The trade post stays here. Its trader sells ${k.goods} for gems. To trade, use the trade beacon, out in space.`;
+  if (th.id === 'post' && verb === 'talk') return `The trader waves. "We sell ${k.goods}. Trade with us from the beacon, out in space."`;
   if (th.id === 'post') return `The trade post of ${k.name}. It sells ${k.goods}. It pays ${num(TR[k.n].g)} gems for your goods. Voltara is about ${TR[k.n].f} light-years away.`;
   if (th.id === 'creature') { if (verb === 'take') return `The ${k.cr.name} slips out of your hands.`; if (verb === 'look') return `A ${k.cr.name}. It has ${k.cr.eyes} ${k.cr.eyes === 1 ? 'eye' : 'eyes'} and ${k.cr.legs ? k.cr.legs + ' legs' : 'no legs'}. ${k.cr.quirks[0]}`;
     w.talks++; save(); return found ? `The ${k.cr.name} does a happy wiggle. ${k.cr.quirks[1]}` : w.talks % 2 ? `The ${k.cr.name} does not use words. ${k.cr.quirks[w.talks % 4 === 1 ? 0 : 1]}` : `The ${k.cr.name} turns. It looks at the ${lab(k.at)}. Then it looks at you.`; }
   if (verb === 'look') return (th.id === 'rock' ? k.rock[1] : WKIT.flora[k.flora[+th.id[1]]][1]) + (found && th.id === k.at ? ' The shell box under it is open and empty.' : '');
   if (verb === 'talk') return 'It does not answer.';
   if (th.id === k.at && !found) { startWLock(k); return `You move the ${th.label}. Under it sits a shell box. It has a number lock.`; }
+  if (verb === 'take') { const kp = th.id === 'rock' ? (k.rock[0] === 'pile of stones' ? 'pebble' : null) : ({ bulb: 'wfruit', reed: 'wreed' })[k.flora[+th.id[1]]];      /* [v146] a keepsake, where the words say you hold one (review W2) */
+    if (kp) { if (S.inv.includes(kp)) return `You have one already, in your bag.`; give(kp); return kp === 'pebble' ? 'The pile slides. The stones click. You keep one small stone in your bag.' : WKIT.flora[k.flora[+th.id[1]]][3]; }
+    if (th.id === 'rock') return `The ${k.rock[0]} is far too heavy to carry.`; }
   return th.id === 'rock' ? k.rock[2] : WKIT.flora[k.flora[+th.id[1]]][verb === 'take' ? 3 : 2]; }
 /* the lock on a world's secret: one question from Galaxy Numerix's own maths (round, add, find what is left) */
 function wLockQ(k, tries) { const r = wrng(TR[k.n].i * 104729 + S.seed % 1000 + tries * 31), ri = (a, b) => a + Math.floor(r() * (b - a + 1));
@@ -7298,12 +7386,34 @@ function wLockShow(k) { const w = widget, q = wLockQ(k, w.tries);
     const W = WORLD(); W.finds.push(k.n); S.log.push({ what: `Star seed on ${k.name} (Planet ${k.n})`, skill: ['Round to the nearest 10', 'Round to the nearest 100', 'Add within 1,000', 'Subtract within 1,000'][k.lock], result: w.tries ? 'found' : 'found' }); closeToy(); save(); drawStatus(); chime(); card();
     { const wk = WMAP[q.word[0]]; if (wk) learnWord(wk, `You used it at a number lock, on ${k.name}.`); }      /* [143] the word after the lock opens */
     sayParts([`The lock clicks. Inside is a star seed! It glows in your hand. You have ${W.finds.length} of 20 star seeds. You earn a card.`, `${q.word[0] === 'round' ? 'Turning to the closest ten or hundred is called rounding.' : q.word[0] === 'sum' ? 'The number you get when you put numbers together is called the sum.' : 'How far apart two numbers are is called the difference.'}` /* DRAFT */]); }; }
+function wShipSay(verb) { const nm = `Your ship${S.ship ? ', the ' + S.ship + ',' : ''}`;
+  return verb === 'take' ? `${nm} is far too big to carry. To leave this world, type: fly.` : verb === 'talk' ? 'Your ship\'s computer beeps: "Ready when you are." To leave this world, type: fly.' : verb === 'drop' ? 'Your ship stays where it landed.' : `${nm} is ready to go. To lift off, type: fly.`; }
+function wScenery(k, verb, rest) { const has = w => rest.some(t => w.includes(t)), w = WORLD(), found = w.finds.indexOf(k.n) >= 0, far = k.far[0], farW = { peaks: ['peak', 'peaks', 'mountain', 'mountains', 'hills'], dunes: ['dune', 'dunes', 'sand', 'hills'], mesas: ['mesa', 'mesas', 'table', 'tables'], spires: ['spire', 'spires', 'tower', 'towers'], arches: ['arch', 'arches'], islands: ['island', 'islands'] }[far] || [];
+  const far2 = verb === 'look' ? null : 'It is far away. You cannot reach it from here.';
+  if (has(['sky', 'clouds', 'air'])) return verb === 'look' ? k.sky[2] : 'The sky is far above you.';
+  if (has(['sea', 'ocean', 'water', 'river', 'lake'])) return /sea/.test(k.sky[2]) ? `There is no sea on ${k.name}. ${k.sky[2]} Sea green is a colour, like the sea's.` : `There is no water here. The ground is dry.`;
+  if (has(farW) || has(['distance', 'horizon', 'land'])) return far2 || `${k.far[1]} They are far away, past the creature and the plants.`;
+  if (has(['moon', 'moons', 'ring'])) return k.moons ? far2 || `${k.moons === 1 ? 'One moon hangs' : 'Two moons hang'} in the sky${k.ring ? ', one with a ring around it' : ''}.` : verb === 'look' ? 'There is no moon in this sky.' : null;
+  if (has(['star', 'stars'])) return far2 || 'Stars twinkle in the sky above.';
+  if (has(['ground', 'floor', 'soil', 'dirt', k.ground[2]])) return verb === 'look' ? `The ground is ${k.ground[2] === 'tufts' ? 'soft, with little tufts of moss' : k.ground[2] === 'pebbles' ? 'dotted with small pebbles' : k.ground[2] === 'cracks' ? 'dry, with cracks running across it' : 'rippled, like sand after a wave'}.` : verb === 'take' ? 'You scoop up a little of the ground. It runs through your fingers.' : 'The ground is firm under your boots.';
+  if (has(['box', 'shell', 'lock', 'seed'])) { const at = wThings(k).find(t => t.id === k.at).label; return found ? (verb === 'look' ? `The shell box lies under the ${at}. It is open and empty. You have its star seed.` : `The shell box stays under the ${at}. It is empty now.`) : null; }
+  if (has(['wall', 'walls', 'cobweb', 'web'])) return 'There are no walls out here. Open land stretches all the way to the sky.';
+  return null; }
+function wDropTake(verb, rest, out) { const here = 'w:' + WORLD().at;
+  if (verb === 'take') { const f = (S.floorIt || []).find(q => q[1] === here && rest.some(t => (ITEM_WORDS[q[0]] || []).includes(t))); if (!f) return null; S.floorIt = S.floorIt.filter(q => q !== f); if (!S.inv.includes(f[0])) S.inv.push(f[0]); save(); drawBag(); return out(`You pick up the ${ITEMS[f[0]]} again. It goes in your bag.`); }
+  if (!rest.length) return out(S.inv.length ? `Drop what? Your bag holds: ${S.inv.map(i => ITEMS[i]).join(', ')}.` : 'Your bag is empty. There is nothing to drop.');
+  const it = findItem(rest); if (!it) return out(rest.some(t => ['ship', 'rocket'].includes(t)) ? wShipSay('drop') : 'You are not carrying that.');
+  S.inv = S.inv.filter(i => i !== it); (S.floorIt = S.floorIt || []).push([it, here, Math.max(.05, Math.min(.95, PL.x + .03)), 0]); save(); drawBag(); beep(300, .06);
+  return out(`You put the ${ITEMS[it]} down on the ground. It stays here on ${wKit(WORLD().at).name}, until you take it again.`); }
 function actWorld(text, out) { if (widget) return out('You are in the middle of a task. Finish it first, or tap Leave.'); const w = WORLD(), k = wKit(w.at), things = wThings(k), tk = text.split(/\s+/).filter(t => !['the', 'a', 'an', 'my', 'at', 'to', 'by', 'in', 'on', 'under', 'of', 'up', 'please', 'with'].includes(t));
-  const verb = Object.keys(WV).find(v => WV[v].includes(tk[0])), rest = verb ? tk.slice(1) : tk; let th = things.find(t => rest.some(r => t.words.includes(r))) || things.find(t => t.words.includes(rest.join(' '))) || null;
+  const verb = Object.keys(WV).find(v => WV[v].includes(tk[0])) || (tk[0] === 'put' && tk.includes('down') ? 'drop' : undefined), rest = verb ? sPlural(tk.slice(1)) : tk; let th = things.find(t => rest.some(r => t.words.includes(r))) || things.find(t => t.words.includes(rest.join(' '))) || null;
+  if (verb === 'drop' || verb === 'take') { const wd = wDropTake(verb, rest.filter(t => t !== 'down'), out); if (wd !== null) return wd; }      /* [v146] drop, and taking again what was put down (review E2, W2) */
+  if (rest.length && !th && verb !== 'go') { const sc = wScenery(k, verb, rest); if (sc) return out(sc); }      /* [v146] the sky, the far land, the ground, the moons, the shell box (review W3, W4) */
   if (!th && (['touch', 'take', 'talk'].includes(verb) || (verb === 'look' && rest.length > 0)) && !rest.filter(t => !VAGUE.includes(t)).length) { const f = focusOf('world:' + w.at); th = things.find(t => t.id === f) || things.filter(t => Math.abs(t.x - PL.x) < .09).sort((a, b) => Math.abs(a.x - PL.x) - Math.abs(b.x - PL.x))[0] || null; }
   if (verb === 'hint') return out(w.finds.indexOf(k.n) >= 0 ? 'You have this world\'s star seed. Fly on from your ship.' : w.talks < 2 ? `Watch the ${k.cr.name}. Talk to it twice.` : `The ${k.cr.name} looked at the ${things.find(t => t.id === k.at).label}. Touch it.`);
   if (verb === 'bag') return out(`You carry ${w.finds.length} of 20 star seeds.`);
-  if (verb === 'fly' || (th && th.id === 'ship' && verb && verb !== 'look')) return leaveWorld(out);
+  if (verb === 'fly') return leaveWorld(out);
+  if (th && th.id === 'ship' && verb && verb !== 'look' && verb !== 'go') return out(wShipSay(verb));      /* [v146] only fly, launch, leave or board lift off (review W1) */
   if (!verb) return th ? out(softTry(tk[0], th.label, 'look, touch, take or talk')) : netAsk(text, softNone(tk[0]) || `${k.name} does not know that yet. Try: look, touch, take, talk.`, out);
   if (verb === 'look' && !rest.length) return out(`${k.name}. ${k.sky[2]} ${k.far[1]} You see: ${things.map(t => t.label).join(', ')}.`);
   if (verb === 'go' && !th) { if (rest.includes('east') || rest.includes('right')) { strayed(); PL.to = Math.min(.96, PL.x + .3); return out('You walk east.'); } if (rest.includes('west') || rest.includes('left')) { strayed(); PL.to = Math.max(.04, PL.x - .3); return out('You walk west.'); } return out('Go where? East or west. Or tap a thing.'); }
@@ -7311,7 +7421,7 @@ function actWorld(text, out) { if (widget) return out('You are in the middle of 
   if (!th && tk[0] === 'dig' && rest.includes('hole')) return out(softNone('dig'));
   if (!th) return netAsk(text, 'You do not see that here.', out);
   FOCUS = { k: 'world:' + w.at, id: th.id };
-  if (th.id === 'ship' ) return out(`Your ship${S.ship ? ', the ' + S.ship : ''}. It waits for you. To leave, type: fly.`);
+  if (th.id === 'ship' ) return out(`Your ship${S.ship ? ', the ' + S.ship + ',' : ''} waits for you. To leave, type: fly.`);
   const doIt = () => out(verb === 'go' ? `You walk to the ${th.label}.` : wDo(k, th, verb)); if (Math.abs(PL.x - (th.x - .05)) < .03) return doIt(); PL.to = Math.max(.03, th.x - .05); PL.then = doIt; }
 function tapWorld(e) { if (!widget && nearLineTap(e)) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('You are in the middle of a task. Finish it first, or tap Leave.');
   const k = wKit(WORLD().at), near = wThings(k).filter(t => Math.abs(t.x - x) < .065 && y > .3).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
@@ -7350,6 +7460,7 @@ function drawWorld(dt) { const w = vw, h = Math.max(220, vh), hz = h * .58, gy =
     for (let j = 0; j < c.horns; j++) { const hx = X + (j - (c.horns - 1) / 2) * z * .6; cx.beginPath(); cx.moveTo(hx, Y - z * .6); cx.lineTo(hx + Math.sin(t * 2 + j) * z * .1, Y - z * 1.3); cx.stroke(); cx.fillStyle = '#ffe58a'; circ(hx + Math.sin(t * 2 + j) * z * .1, Y - z * 1.35, z * .12); cx.fill(); }
     for (let j = 0; j < c.eyes; j++) { const ex = X + (j - (c.eyes - 1) / 2) * z * .45, ey = Y - z * .12, blink = Math.sin(t * 1.7 + j * 2.1) > .96; cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(ex, ey, z * .17, blink ? z * .03 : z * .2, 0, 0, 7); cx.fill(); if (!blink) { cx.fillStyle = '#141a2e'; circ(ex + (PL.x * w > X ? 1 : -1) * z * .05, ey, z * .08); cx.fill(); } } }
   nearLineDraw(w, gy - s * .3, s); nearMe(PL.x * w, gy - s * .3, s, PL.to != null, PL.to != null || PL.idle < 2 ? (PL.face > 0 ? 'right' : 'left') : 'down', PL.step);      /* [124.18] classmates, then the child's own painted cadet */
+  (S.floorIt || []).forEach(f => { if (f[1] !== 'w:' + W.at) return; const X = f[2] * w, Y = gy - s * .05, z = Math.max(6, s * .09); cx.fillStyle = '#ffd25e'; cx.strokeStyle = '#2b1a00'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(X, Y, z * 1.3, z * .8, 0, 0, 7); cx.fill(); cx.stroke(); if (Math.abs(PL.x - f[2]) < .1) pill(ITEMS[f[0]], X, Y - s * .25); });      /* [v146] what the cadet put down here */
   if (!widget) for (const t of wThings(k)) { if (Math.abs(PL.x - t.x) > .12) continue; pill(t.label, Math.max(50, Math.min(w - 50, t.x * w)), gy - h * .3); }
   pill(`Star seeds ${W.finds.length} of 20`, w - Math.max(70, w * .1), Math.max(16, h * .05)); }
 
@@ -7769,7 +7880,7 @@ function logStep() { const w = widget, v = V(), first = !v.lost, pp = w.pp, on =
     const d = { day: v.day, happy: pp.happy, unhappy: pp.unhappy, mood: w.mood, dark: pp.harms.map(h => h.name), smoke: pp.smoke, used: used(), expected: w.expected, actual: w.actual }; d.okP = d.mood >= GOAL; d.okE = d.actual >= SUPPLY;
     v.hist = (v.hist || []).concat([d]); v.smoke = pp.smoke; v.day++; v.supply = w.actual;
     S.log.push({ what: `Morning report, day ${v.day}`, skill: 'Find the difference, then add', result: `${moodSay(d)} (goal ${GOAL}), tower ${num(w.actual)} (goal 1,650)` });
-    const head = `Day ${v.day}. ${d.okP ? 'The people are happy' : 'The people are not happy'}: ${moodSay(d)}. The goal is ${GOAL}. ${w.lost ? `The tower is full at ${num(CAP)}. ${num(w.lost)} energy was lost. ` : ''}The tower holds ${num(w.actual)}${d.okE ? '.' : ', less than the 1,650 you found.'}`;
+    const head = `Day ${v.day}. ${d.okP ? 'The people are happy' : 'The people are not happy'}: ${moodSay(d)}. The goal is ${GOAL}.\n\n${w.lost ? `The tower is full at ${num(CAP)}. ${num(w.lost)} energy was lost. ` : ''}The tower holds ${num(w.actual)}${d.okE ? '.' : ', less than the 1,650 you found.'}`;
     if (first) return vWin('lost', `${head}\n\nAnd 240 energy vanished in the night: 30 every hour. Nobody in the city used it. Where does it go?\n\nLumi frowns. "Will you listen for a hum, at the east end of Factory Row?"`);
     /* [v104] THE CHAPTER CLOSES.  [Source: Marc, 2026-11-27, on Grok's feedback: "I agree on most of this" and "Do your recommendations"] Before, the hint said
        "make today's plan" for ever, and the way out was easy to miss. The first morning both goals are met (after the Council's choice), the Council says so, in the
@@ -7990,7 +8101,7 @@ function vGlass() { const L = LANT(), dark = !!(V().final && !powered(NOMAD.i)),
   if (has('lantern')) return 'The glassmaker says: "Your lantern is our best work. Take it into the dark."';
   if (L.glass && has('stone')) { S.inv = S.inv.filter(i => i !== 'stone' && i !== 'blantern'); give('lantern'); L.made = 1; S.log.push({ what: 'Voltara: the Clockmaker\'s lantern, mended', skill: 'A mini quest across three planets', result: 'done' }); save(); drawBag(); chime();
     return 'You give the glassmaker your glow stone. It goes in behind the new glass. The lantern blazes. "A glow stone lights your hand," says the glassmaker. "Behind our glass, it lights a whole room." You have a lantern.'; }
-  if (L.glass) return `The glassmaker says: "The glass is ready. But glass gives no light. The old stone is cracked. It needs a whole glow stone. Ours are only crumbs." Then: "Glow stones come from Planet R. Its traders sell them for 300 gems. You can earn gems by trading at the trade beacon, in Galaxy Numerix."`;      /* DRAFT [144] */
+  if (L.glass) { sayParts(['The glassmaker says: "The glass is ready. But glass gives no light. The old stone is cracked. It needs a whole glow stone. Ours are only crumbs."', 'Then: "Glow stones come from Planet R. Its traders sell them for 300 gems. You can earn gems by trading at the trade beacon, in Galaxy Numerix."']); return; }      /* [144.3] in two parts */      /* DRAFT [144] */
   if (has('blantern') && has('sand')) { startScale(); return 'The glassmaker leads you to the furnace. A scale stands beside it.'; }
   if (has('blantern')) return pre + 'The glassmaker turns the tag over. "Our mark! We made this lantern, long ago, for a Clockmaker. New glass needs soft sand. Ours is all grit." Then: "The softest sand lies where round cacti stand in a ring."';
   return 'The glassmaker says: "We make glass. Our little lights are crumbs of glow stone behind glass. Behind glass, a little light looks big."'; }
@@ -8016,7 +8127,7 @@ function startScale(note) { const L = LANT(), n = lanNums(); if (!L.on) L.on = [
     if (got !== want) { beep(140, .2, 'square'); HX().miss.scale = hxMisses('scale') + 1; save(); return startScale(got < want ? 'You pour sand until the scale balances. Into the furnace! The glass runs out before the last pane is whole. The Nomads crush it back to sand. Nothing is lost.' : 'You pour sand until the scale balances. Into the furnace! The panes come out thick and cloudy. Light cannot get through. The Nomads crush them back to sand. Nothing is lost.'); }
     L.glass = 1; S.inv = S.inv.filter(i => i !== 'sand'); S.log.push({ what: 'Voltara: glass for the Clockmaker\'s lantern', skill: 'Grams; times a ten; a problem of two steps (AERO 3.MD.2, 3.NBT.3, 3.OA.8)', result: `clear glass on try ${L.tries}`, tries: L.tries, need: 1 }); save(); drawBag(); chime(); card(); closeToy();
     learnWord('gram', 'You weighed sand in grams, at the glassmaker\'s furnace.');      /* [143] */
-    say(`The scale balances. Into the furnace! Out come four clear panes and a round lens. "Clear as air," says the glassmaker. "But glass gives no light. The old stone is cracked. It needs a whole glow stone." The glassmaker gives you a card, for the panes.${has('stone') ? ' You have a glow stone. Talk to the glassmaker again.' : ''}`); }; }
+    sayParts(['The scale balances. Into the furnace! Out come four clear panes and a round lens.', `"Clear as air," says the glassmaker. "But glass gives no light. The old stone is cracked. It needs a whole glow stone." The glassmaker gives you a card, for the panes.${has('stone') ? ' You have a glow stone. Talk to the glassmaker again.' : ''}`]); }; }      /* [144.3] in two parts */
 function drawHollow(w, h, hz, gy, par) { const g = cx.createRadialGradient(w * .6, h * .4, h * .1, w * .6, h * .4, w * .7); g.addColorStop(0, '#3a2a66'); g.addColorStop(1, '#0d0a1c'); cx.fillStyle = g; cx.fillRect(0, 0, w, vh); vGround(w, h, gy - h * .01, '#3b3160', '#120e24');
   cx.fillStyle = '#7a4f22'; rr(w * .03, gy - h * .1, w * .035, h * .09, [8, 8, 2, 2]); cx.fill(); ol(2); cx.fillStyle = '#fff0a8'; circ(w * .058, gy - h * .05, 2.5); cx.fill();
   const x0 = w * .36, x1 = w * .9, y0 = h * .14, dy = h * .105; for (let r = 0; r < 5; r++) { const Y = y0 + r * dy + dy * .7; cx.fillStyle = '#54437f'; rr(x0 - w * .02, Y, x1 - x0 + w * .04, h * .016, 4); cx.fill(); ol(1.5);
@@ -9172,7 +9283,7 @@ function xWin(what, skill, k, text) { { const xw = XWORD[what]; if (xw) { xw[0].
 /* QUEST 1, the skin [his Task 2]. How many squares? Two rectangles, joined. Nothing says so. */
 function xPost() { const c = XY(), v = xNums(c.seed); if (c.done.skin && !c.done.split) return xSplit(); if (c.done.skin) return `The survey post reads ${v.S}. The cutters are at work.`;
   xAsk({ where: 'the giant’s skin', title: 'The survey post', q: 'How many squares of skin are there? Set the number wheel.', unit: 'squares', go: 'Set the wheel', bye: 'You step back from the post.',
-    on: n => { c.tries.skin = (c.tries.skin || 0) + 1; if (n === v.S) return xWin('the giant’s skin', 'Area of a shape made of two rectangles (AERO 3.MD.7)', 'skin', `You set the wheel to ${v.S}. The cutters measure. It fits to the last square! ${v.S} squares of skin. You earn a card. The cutters can cut it into ${v.S} pieces for walls, each one square long. The Site Chief will want to know. But first the cutters wave you back to the survey post: the big rectangle of skin is too heavy to carry in one piece.`);
+    on: n => { c.tries.skin = (c.tries.skin || 0) + 1; if (n === v.S) return xWin('the giant’s skin', 'Area of a shape made of two rectangles (AERO 3.MD.7)', 'skin', [`You set the wheel to ${v.S}. The cutters measure. It fits to the last square! ${v.S} squares of skin. You earn a card.`, `The cutters can cut it into ${v.S} pieces for walls, each one square long. The Site Chief will want to know. But first the cutters wave you back to the survey post: the big rectangle of skin is too heavy to carry in one piece.`]);      /* [144.3] in two parts */
       save(); closeToy(); say(n < v.S ? `You set the wheel to ${n}. The cutters measure out ${n} squares. There is skin left over. The count is too small.` : `You set the wheel to ${n}. The cutters measure. The skin runs out before they reach ${n}. The count is too big.`); } }); return ''; }
 
 /* THE CUTTERS' STRIPS [Proposal, decision 3 (Marc, 29 November: "all Picks"); AERO 3.OA.5 and 3.MD.7c]. After the count, the big rectangle of skin (a by b) is too heavy
@@ -9282,7 +9393,7 @@ function xKey() { const c = XY(), pick = {}; widget = { kind: 'xkey' };
   $('try').onclick = () => { const v = xNums(c.seed); if (new Set(XBK.map(o => pick[o])).size < 4) { $('msg').className = 'msg bad'; $('msg').textContent = 'Two kinds have the same colour. A key needs a different colour for each kind.'; return; }
     c.key = pick; c.done.key = true; const laid = XBK.reduce((a, o) => a + (c.roof[o] || []).length, 0), pan = XBK.reduce((a, o) => a + 2 * (c.fl[o][2] + c.fl[o][3]), 0); if (!c.gold) { c.gold = true; card('gold'); }
     S.log.push({ what: 'Xylophora: the colony', quest: true, skill: 'A map with a key', result: `${4 + (c.moreN || v.n)} buildings` }); closeToy(); save(); drawStatus(); chime();
-    say(`The map is drawn. The colony of Xylophora stands: a Hospital, a Food Store, a Solar Factory and ${1 + (c.moreN || v.n)} Homes. Skin: ${v.S} squares found. Walls: ${pan} pieces.${c.waste ? ` Wasted: ${c.waste} pieces.` : ''} Leaves: ${laid} laid, ${xLeavesLeft() + c.bag} to spare. The Site Chief names you a Planetary Pioneer. You earn an epic card.`); }; }
+    sayParts([`The map is drawn. The colony of Xylophora stands: a Hospital, a Food Store, a Solar Factory and ${1 + (c.moreN || v.n)} Homes.`, `Skin: ${v.S} squares found. Walls: ${pan} pieces.${c.waste ? ` Wasted: ${c.waste} pieces.` : ''} Leaves: ${laid} laid, ${xLeavesLeft() + c.bag} to spare. The Site Chief names you a Planetary Pioneer. You earn an epic card.`]); }; }      /* [144.3] in two parts */
 
 /* A side job in the Modular Meadows: equal parts [AERO 3.G.2, 3.NF.1]. And two secrets. */
 /* THE YOUNG FOLDERS [Proposal, decisions 2c and 8 (Marc, 29 November: "all Picks"): the skills bank's shape names, on Xylophora until Geometrica is built.
@@ -9353,7 +9464,7 @@ function startPaths() { const P = xpPlan(), w = widget = { kind: 'paths', tries:
     setTimeout(() => { if (widget === w) { closeToy(); card(); drawStatus(); learnWord('total', 'You worked out the stones in all, for the paths on Xylophora.'); sayParts([`The first rain comes. The families walk from the Home to the Hospital to the Food Store, and nobody's boots get muddy. ${P.carry - tot} stones are left over. You earn a card.`, 'The Site Chief: "You worked out how many stones in all. That number is the total."' /* [143] DRAFT */]); } }, 1300); }; }
 function xChief() { const c = XY(), v = xNums(c.seed), st = xStage(); c.told = xToldKey(); save();
   if (st === 'skin') return c.saw.skin ? 'The Site Chief says: "The giant’s old skin! Leathery. Rubbery. Strong. It could be our walls. The cutters need one number first. How many squares of skin are there? Set it on the survey post, by the skin."' : 'The Site Chief says: "Welcome, cadet. Earth is sending families. They need four buildings before the rains: a Home, a Hospital, a Food Store and a Solar Factory. We have tools. We have no building material. Nothing near the camp is strong enough."';
-  if (st === 'floors') return `The Site Chief says: "${v.S} squares of skin. Good work, Resource Manager. Now you are our Space Architect. The cutters cut the skin in straight lines, into pieces for walls. So every floor is a rectangle. The orders are on the board. Mark each floor on the building ground. Then build its wall all the way round."`;
+  if (st === 'floors') return [`The Site Chief says: "${v.S} squares of skin. Good work, Resource Manager. Now you are our Space Architect. The cutters cut the skin in straight lines, into pieces for walls."`, '"So every floor is a rectangle. The orders are on the board. Mark each floor on the building ground. Then build its wall all the way round."'];      /* [144.3] in two parts */
   if (st === 'roofs') return !xLeavesLeft() && !c.bag && !xRoofsWhole() ? 'The Site Chief says: "No leaves left on the trees? Then some roof is using too many."' : xKnowsTrees() ? 'The Site Chief says: "Stiff leaves! They may just work, Resource Innovator. Cover every roof."' : 'The Site Chief says: "Skin sags. We need something stiff and flat. I have seen nothing like that near the camp."';
   if (st === 'homes') { xHomes(); return ''; } if (st === 'key') { xKey(); return ''; }
   const heap = c.done.shapes ? '' : ' The offcuts by the camp still need sorting, for the windows and the sign.';
@@ -9590,7 +9701,7 @@ function xAct(text, out) { if (widget) return out('You are in the middle of a ta
     if (verb === 'use' || verb === 'push') return out(it === 'printstone' ? 'You turn the stone over in your hands. The leaf print is perfect: a square leaf, from long, long ago.' : it === 'leaf' ? 'Leaves are for the roofs. Walk to a building and lay it there.' : `You hold the ${nm}. Nothing happens here.`); } }
   if (!th) return vague ? askWhat(out, tk[0] + ' ', `${tk[0][0].toUpperCase() + tk[0].slice(1)} what?`) : netAsk(text, rest.some(r => XT.some(t => t.words.indexOf(r) >= 0)) ? 'You have not found that yet. Walk into the mist.' : 'You do not see that here.', out);
   const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb;
-  const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `The ${th.label} does not answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that. It is not yours.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
+  const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `The ${th.label} does not answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that. It is not yours.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (Array.isArray(r)) return sayParts(r);      /* [144.3] a long answer in parts */ if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
   const sp = xSpot(th); if (verb === 'look' && xDist(th) <= 5.5) { out(null); return doIt(); } if (!sp) return out('You cannot reach it.'); if (sp[0] === c.x && sp[1] === c.y) { out(null); return doIt(); } out(`You walk to the ${th.label}.`); xGo(sp[0], sp[1], doIt); }
 function xTap(e) { if (!widget && nearTileTap(e)) return; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = XY(), draft = $('cmd').value.trim().toLowerCase(); if (widget) return say('You are in the middle of a task. Finish it first, or tap Leave.');
   const tx = Math.floor((mx - XM.ox) / XM.ts + XM.cx), ty = Math.floor((my - XM.oy) / XM.ts + XM.cy); if (tx < 0 || ty < 0 || tx >= XW || ty >= XH) return; if (!xSeen(tx, ty)) { if (XM.mark) { XM.mark = null; say('You stop marking.'); } xGo(tx, ty); return; } strayed();
@@ -9681,7 +9792,7 @@ function drawXylo(dt) { const c = XY(), w = vw, h = vh, v = xNums(c.seed); if (c
 const LSC = { strip: { name: 'The Landing Strip', at: 'the Landing Strip', e: 'shop' }, shop: { name: 'The Workshop', at: 'the Workshop', w: 'strip', e: 'hall' },
   hall: { name: 'The Long Hall', at: 'the Long Hall', w: 'shop', e: 'matrix' }, matrix: { name: 'The Unit Alignment Matrix', at: 'the Unit Alignment Matrix', w: 'hall', e: 'rift' },
   rift: { name: 'The Guardian\'s Rift', at: 'the Guardian\'s Rift', w: 'matrix' } };
-const LSEE = { shop: 'A stone workshop. Its measuring rod lies on the bench, with no marks on it.', hall: 'A long hall. Eight small things wait on a bench, to be measured.',
+const LSEE = { shop: 'This is a stone workshop. Its measuring rod lies on the bench, with no marks on it.', strip: 'Your ship stands at the west end, and a Measuronian waits in the middle. A signpost points east.', hall: 'The hall keeper stands near the door. A long bench runs down the hall, with eight small things on it, waiting to be measured.',
   matrix: 'A great machine hums here: the Unit Alignment Matrix. Its screen shows an empty line.', rift: 'The ground splits open here. Something swirls in the crack, and watches you.' };
 const LOBJ = [['brass key', 'key'], ['crystal pencil', 'pencil'], ['feather quill', 'quill'], ['copper bolt', 'bolt'], ['seed pod', 'pod'], ['silver spoon', 'spoon'], ['twig', 'twig'],
   ['paint brush', 'brush'], ['glass straw', 'straw'], ['chalk stick', 'chalk'], ['shell comb', 'comb'], ['tin whistle', 'whistle']];
@@ -9716,16 +9827,16 @@ const lJobs = [['rod', 'Mend the measuring rod (the Workshop)'], ['hall', 'Measu
 
 /* ---- the things in each place */
 const LT = [
-  { id: 'ship', sc: 'strip', x: .12, words: ['ship', 'rocket'], label: 'your ship', look: 'Your ship, on the Landing Strip. To leave Brindaro, type: fly.' },
-  { id: 'guide', sc: 'strip', x: .5, words: ['measuronian', 'guide', 'alien', 'person', 'helper', 'peg'], label: 'a Measuronian', tap: 'talk', look: 'A Measuronian. A measuring tape curls behind it like a tail. It holds a peg and a ruler.', talk: () => lExample(), use: () => lExample() },
-  { id: 'sign', sc: 'strip', x: .82, words: ['sign', 'signpost', 'post', 'arrow'], label: 'signpost', look: 'A signpost. Its arrow points east: WORKSHOP. The distance on it is blank. The numbers fell off.' },
-  { id: 'foreman', sc: 'shop', x: .25, words: ['foreman', 'measuronian', 'builder', 'alien', 'person'], label: 'the foreman', tap: 'talk', look: 'The workshop foreman. Sawdust in its whiskers.', talk: () => lRod(), use: () => lRod() },
-  { id: 'rod', sc: 'shop', x: .62, words: ['rod', 'measuring', 'stick', 'bench'], label: 'the measuring rod', tap: 'use', look: () => LEN().done.rod ? 'The measuring rod: one metre long, marked again in halves and quarters.' : 'The measuring rod. It is one metre long. Every mark on it has gone.', use: () => lRod() },
-  { id: 'keeper', sc: 'hall', x: .16, words: ['keeper', 'measuronian', 'alien', 'person'], label: 'the hall keeper', tap: 'talk', look: 'The keeper of the Long Hall. It looks worried.', talk: () => lHall(), use: () => lHall() },
-  { id: 'bench', sc: 'hall', x: .44, words: ['bench', 'things', 'objects', 'table', 'key', 'pencil'], label: 'the bench', tap: 'use', look: () => LEN().done.hall ? 'The bench. Every thing on it has its true length now.' : 'A long bench with eight small things on it. Nobody knows how long they are.', use: () => lHall() },
+  { id: 'ship', sc: 'strip', x: .12, words: ['ship', 'rocket'], label: 'your ship', look: 'Your ship stands on the Landing Strip. To leave Brindaro, type: fly.' },
+  { id: 'guide', sc: 'strip', x: .5, words: ['measuronian', 'guide', 'alien', 'person', 'helper', 'peg', 'tape', 'tail', 'hand', 'hands'], label: 'a Measuronian', tap: 'talk', look: 'This is a Measuronian. A measuring tape curls behind it like a tail. It holds a peg and a ruler.', talk: () => lExample(), use: () => lExample() },
+  { id: 'sign', sc: 'strip', x: .82, words: ['sign', 'signpost', 'post', 'arrow', 'numbers', 'distance'], label: 'signpost', look: 'This is a signpost. Its arrow points east: WORKSHOP. The distance on it is blank. The numbers fell off.' },
+  { id: 'foreman', sc: 'shop', x: .25, words: ['foreman', 'measuronian', 'builder', 'alien', 'person', 'sawdust', 'whiskers'], label: 'the foreman', tap: 'talk', look: 'This is the workshop foreman. There is sawdust in its whiskers.', talk: () => lRod(), use: () => lRod() },
+  { id: 'rod', sc: 'shop', x: .62, words: ['rod', 'measuring', 'stick', 'bench', 'marks'], label: 'the measuring rod', tap: 'use', look: () => LEN().done.rod ? 'The measuring rod is one metre long. It is marked again in halves and quarters.' : 'This is the measuring rod. It is one metre long. Every mark on it has gone.', use: () => lRod() },
+  { id: 'keeper', sc: 'hall', x: .3, words: ['keeper', 'measuronian', 'alien', 'person'], label: 'the hall keeper', tap: 'talk', look: 'This is the keeper of the Long Hall. It looks worried.', talk: () => lHall(), use: () => lHall() },
+  { id: 'bench', sc: 'hall', x: .66, words: ['bench', 'things', 'objects', 'table', 'key', 'pencil'], label: 'the bench', tap: 'use', look: () => LEN().done.hall ? 'The bench. Every thing on it has its true length now.' : 'A long bench with eight small things on it. Nobody knows how long they are.', use: () => lHall() },
   { id: 'matrix', sc: 'matrix', x: .58, words: ['matrix', 'machine', 'screen', 'plot', 'line'], label: 'the Matrix', tap: 'use', look: () => LEN().done.plot ? 'The Unit Alignment Matrix. It hums, steady and calm.' : 'The Unit Alignment Matrix. Its screen shows a line, marked in half centimetres, with nothing on it.', use: () => lPlot() },
-  { id: 'guardian', sc: 'rift', x: .62, words: ['guardian', 'chaos', 'creature', 'monster', 'crystals', 'crystal'], label: 'the Chaos Guardian', tap: 'talk', look: () => LEN().done.guard ? 'The Rift is quiet. The Chaos Guardian is gone.' : 'The Chaos Guardian: a swirl of crooked lines with eyes. It holds three crystals.', talk: () => lGuard(), use: () => lGuard(), when: () => !LEN().done.guard },
-  { id: 'crack', sc: 'rift', x: .35, words: ['rift', 'crack', 'chasm', 'hole'], label: 'the Rift', look: 'A deep crack in the ground. Bent rulers lie at the bottom.' }];
+  { id: 'guardian', sc: 'rift', x: .62, words: ['guardian', 'chaos', 'creature', 'monster', 'crystals', 'crystal', 'swirl', 'eyes', 'lines'], label: 'the Chaos Guardian', tap: 'talk', look: () => LEN().done.guard ? 'The Rift is quiet. The Chaos Guardian is gone.' : 'The Chaos Guardian is a swirl of crooked lines with eyes. It holds three crystals.', talk: () => lGuard(), use: () => lGuard(), when: () => !LEN().done.guard },
+  { id: 'crack', sc: 'rift', x: .35, words: ['rift', 'crack', 'chasm', 'hole', 'rulers', 'ruler', 'bottom'], label: 'the Rift', look: 'There is a deep crack in the ground. Bent rulers lie at the bottom.' }];
 const lThings = () => LT.filter(t => t.sc === LEN().sc && (!t.when || t.when()));
 function lHere() { const out = lThings().map(t => [t.words[0], t.label]); if (LEN().sc === 'strip') out.push(['fly', 'fly away']); return out; }
 function lPlaceName() { return S.ln ? LSC[LEN().sc].name : 'Planet Brindaro'; }
@@ -9749,24 +9860,52 @@ function lIntro(i) { const c = LEN(); widget = { kind: 'lintro' }; const [title,
   toy(`<p class="eyebrow">Planet Brindaro · ${i + 1} of ${LINTRO.length}</p><h3>${title}</h3><p class="story q">${text}</p><div class="field"><button class="btn" type="button" id="next" disabled>Read…</button><button class="btn quiet" type="button" id="readme">Read to me</button></div>`);
   $('readme').onclick = () => speak(title + '. ' + text); const b = $('next'); clearTimeout(c.itm); c.itm = setTimeout(() => { if (document.body.contains(b)) { b.disabled = false; b.textContent = last ? 'Land' : 'Next'; } }, wait);
   b.onclick = () => { if (b.disabled) return; beep(520, .06); if (!last) return lIntro(i + 1); c.intro = 1; closeToy(); save(); PL.fade = 1; say('You land on Planet Brindaro. A Measuronian waves from the middle of the strip.'); }; }
-function landLen(text) { const c = LEN(); closeToy(); if (!S.inv.includes('sruler')) S.inv.push('sruler'); S.mode = 'len'; c.sc = 'strip'; PL.x = .2; PL.to = null; PL.then = null; PL.fade = 1; save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords();
+function lShipGap() { const w = Math.max(1, vw), h = Math.max(220, vh), m = Math.min(w, h), sz = Math.max(48, h * .15); return Math.max(.08, (m * .07 + sz * .45 + 4) / w); }      /* [146.3] how far from the ship's middle the cadet stands, so the ship is not hidden */
+function landLen(text) { const c = LEN(); closeToy(); if (!S.inv.includes('sruler')) S.inv.push('sruler'); S.mode = 'len'; c.sc = 'strip'; PL.x = .12 + lShipGap(); PL.to = null; PL.then = null; PL.fade = 1; save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords();
   if (lIntroDue()) return lIntro(0);
   say(text || 'You land on Planet Brindaro. A Measuronian waves at you from the middle of the strip.'); }
 function goLengthar() { S.ended = true; S.beat = 0; tidy(); landLen('Teacher shortcut. You land on Planet Brindaro. A Measuronian waves from the middle of the strip.'); $('place').scrollIntoView({ block: 'nearest' }); }
 function leaveLen(out) { closeToy(); reportHomeSoon('len'); S.mode = 'space'; S.at = 'metrica'; SP.to = null; SP.x = GAL.metrica.x + .06; SP.y = GAL.metrica.y + .04; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); out('You lift off from Brindaro. Galaxy Metrica turns below you.'); }
-function lGo(sc, x) { const c = LEN(); c.sc = sc; PL.x = x; PL.to = null; PL.then = null; PL.fade = 1; const nw = c.been.indexOf(sc) < 0; if (nw) c.been.push(sc); save(); beep(420, .08); drawWords(); say(`You reach ${LSC[sc].at}.${nw && LSEE[sc] ? ' ' + LSEE[sc] : ''}`); }
+function lGo(sc, x) { const c = LEN(); c.sc = sc; PL.x = x; PL.to = null; PL.then = null; PL.fade = 1; const nw = c.been.indexOf(sc) < 0; if (nw) c.been.push(sc); save(); beep(420, .08); drawWords(); say(`You reach ${LSC[sc].at}.${(nw || sc === 'strip') && LSEE[sc] ? ' ' + LSEE[sc] : ''}`); }      /* [146.3] the strip is first seen at landing, so its line comes each time you walk back */
 function lWalkOut(d) { strayed(); const sc = LEN().sc, to = LSC[sc][d]; if (!to) return sc === 'strip' && d === 'w' ? 'The strip ends here, at a straight white line. Exactly straight.' : 'The Rift is too wide to cross. This is as far as you go.';
   PL.to = d === 'e' ? 1.02 : -.02; PL.then = () => lGo(to, d === 'e' ? .06 : .94); return `You walk ${d === 'e' ? 'east' : 'west'}.`; }
 
+/* [v146] BRINDARO: EVERY THING ANSWERS EVERY DOING WORD. [Review, every thing and every doing word, 11 December, B1 to B5. Marc, 1 December: "you want to take everything".]
+   A doing word on the ship never flies it (only fly, leave, launch or board do). Pushing a Measuronian never starts its lesson (talk does).
+   The eight things on the Long Hall's bench each answer. Look under, behind and in have their own words. What the cadet drops stays where it lies. */
+const LPEOPLE = { guide: 'the Measuronian', foreman: 'the foreman', keeper: 'the hall keeper', guardian: 'the Chaos Guardian' };
+function lHands(verb, rest, out) { const c = LEN(), sc = c.sc, here = 'l:' + sc, prep = ['under', 'behind', 'in', 'inside', 'into', 'on'].find(p => rest[0] === p), words = prep ? rest.slice(1) : rest;
+  if (verb === 'drop' || (verb === 'take' && !prep)) { const f = (S.floorIt || []).find(q => q[1] === here && words.some(t => (ITEM_WORDS[q[0]] || []).includes(t)));
+    if (verb === 'take' && f) { S.floorIt = S.floorIt.filter(q => q !== f); if (!S.inv.includes(f[0])) S.inv.push(f[0]); save(); drawBag(); return out(`You pick up the ${ITEMS[f[0]]} again. It goes in your bag.`); }
+    if (verb === 'drop') { const ws = words.filter(t => t !== 'down'); if (!ws.length) return out(S.inv.length ? `Drop what? Your bag holds: ${S.inv.map(i => ITEMS[i]).join(', ')}.` : 'Your bag is empty. There is nothing to drop.');
+      const it = findItem(ws); if (!it) return out(ws.some(t => t === 'ship' || t === 'rocket') ? 'Your ship stays where it landed.' : 'You are not carrying that.');
+      S.inv = S.inv.filter(i => i !== it); (S.floorIt = S.floorIt || []).push([it, here, Math.max(.05, Math.min(.95, PL.x + .03)), 0]); save(); drawBag(); beep(300, .06); return out(`You put the ${ITEMS[it]} down on the ground. It stays here, until you take it again.`); } }
+  /* the eight things on the bench */
+  if (sc === 'hall' && words.length) { const v = lNums(c.seed), ob = v.names.find(n => words.includes(n[1]) || n[0].split(' ').some(x => x.length > 3 && words.includes(x)));
+    const no = !ob && LOBJ.find(n => words.includes(n[1])); if (no) return out(`There is no ${no[0]} on the bench. The bench holds: ${v.names.map(n => n[0]).join(', ')}.`);
+    if (ob) { const done = c.done.hall, nm = ob[0];
+      if (!verb || verb === 'look') return out(prep === 'under' || prep === 'behind' ? `You look ${prep} the ${nm}. There is only the stone of the bench.` : `The ${nm} lies on the bench. ${done ? 'It has its true length now.' : 'It is waiting to be measured.'}`);
+      if (verb === 'take' || verb === 'push') return out(`The keeper needs the ${nm} on the bench, so every thing is measured in the same place.`);
+      if (verb === 'talk') return out(`The ${nm} does not answer. Things do not talk, even on Brindaro.`);
+      if (verb === 'use' || verb === 'go') { const b = lThings().find(t => t.id === 'bench'); if (b) { const h = b.use; out(null); PL.to = b.x - .05; PL.then = () => { const r = typeof h === 'function' ? h() : h; if (r) say(r); }; return; } } } }
+  const th = words.length ? lThings().find(t => words.some(r => t.words.indexOf(r) >= 0)) : null;
+  if (!th) return null;
+  const lab = th.label.replace(/^(a|the) /, ''), the = /^(a|the|your) /.test(th.label) ? th.label.replace(/^a /, 'the ') : 'the ' + th.label;
+  if (verb === 'look' && prep) return out(th.id === 'crack' ? 'Deep in the crack, bent rulers lie in a heap. It is too far down to reach.' : LPEOPLE[th.id] ? `${LPEOPLE[th.id][0].toUpperCase() + LPEOPLE[th.id].slice(1)} turns, so you can see. Nothing is ${prep === 'in' ? 'in its pockets' : prep + ' it'} but Brindaro's dusty ground.` : th.id === 'ship' && prep !== 'under' ? 'Inside your ship are your seat and the controls. Everything is ready. To leave, type: fly.' : `You look ${prep === 'inside' || prep === 'into' ? 'in' : prep} ${the}. You see only dust and the straight lines of Brindaro's ground.`);
+  if (th.id === 'ship' && ['take', 'push', 'use', 'talk', 'drop'].includes(verb)) return out(verb === 'take' ? 'Your ship is far too big to carry. To leave Brindaro, type: fly.' : verb === 'talk' ? 'Your ship\'s computer beeps: "Ready when you are." To leave Brindaro, type: fly.' : 'Your ship is ready to go. To lift off, type: fly.');
+  if (verb === 'take') return out(LPEOPLE[th.id] ? (th.id === 'guardian' ? 'Nobody can take the Chaos Guardian. It only laughs.' : `You cannot take ${LPEOPLE[th.id]}! It steps back and smiles.`) : th.id === 'rod' ? 'The measuring rod belongs to the workshop. It stays on its bench.' : th.id === 'sign' ? 'The signpost is fixed in the ground.' : th.id === 'crack' ? 'The bent rulers are deep in the crack, far out of reach.' : `${the[0].toUpperCase() + the.slice(1)} is far too big to carry.`);
+  if (verb === 'push') return out(LPEOPLE[th.id] ? `${LPEOPLE[th.id][0].toUpperCase() + LPEOPLE[th.id].slice(1)} does not like being pushed. To talk, type: talk ${th.words[0]}.` : th.id === 'rod' ? 'The rod rolls a little on the bench. It stays straight.' : `You push ${the}. It does not move.`);
+  return null; }
 /* [v145] "look" on its own: where the cadet is, what is here, and which ways go on */
 function lLookHere() { const sc = LEN().sc, C = LSC[sc], art = l => /^(a|an|the|your) /.test(l) ? l : (/^[aeiou]/.test(l) ? 'an ' : 'a ') + l;
   const th = lThings().map(t => art(t.label)), ways = ['e', 'w'].filter(d => C[d]).map(d => d === 'e' ? 'east' : 'west');
-  return `You are ${({ strip: 'on', shop: 'in', hall: 'in' })[sc] || 'at'} ${C.at}.${LSEE[sc] ? ' ' + LSEE[sc] : ''}${th.length ? ` Here you see ${th.length > 1 ? th.slice(0, -1).join(', ') + ' and ' + th[th.length - 1] : th[0]}.` : ''} ${ways.length > 1 ? 'Paths go east and west.' : `The path goes ${ways[0]}.`}`; }
+  return `You are ${({ strip: 'on', shop: 'in', hall: 'in' })[sc] || 'at'} ${C.at}.${LSEE[sc] ? ' ' + LSEE[sc] : ''}${th.length && sc !== 'strip' ? ` Here you see ${th.length > 1 ? th.slice(0, -1).join(', ') + ' and ' + th[th.length - 1] : th[0]}.` : ''} ${ways.length > 1 ? 'Paths go east and west.' : `The path goes ${ways[0]}.`}`; }
 /* ---- what the cadet types */
 function lAct(text, out) { if (widget) return out('You are in the middle of a task. Finish it first, or tap Leave.'); const tk = text.split(/\s+/).filter(t => ['the', 'a', 'an', 'my', 'at', 'to', 'with', 'on', 'please'].indexOf(t) < 0); if (!tk.length) return;
-  const VB = { look: ['look', 'l', 'see', 'read', 'check', 'examine'], use: ['use', 'open', 'push', 'measure', 'mend', 'fix', 'feed', 'play'], talk: ['talk', 'ask', 'speak', 'say', 'hi', 'hello', 'face', 'fight'], go: ['go', 'walk', 'run'], fly: ['fly', 'leave', 'launch', 'takeoff'], hint: ['hint', 'help'] };
-  let verb = Object.keys(VB).find(v => VB[v].indexOf(tk[0]) >= 0), rest = verb ? tk.slice(1) : tk;
+  const VB = { look: ['look', 'l', 'see', 'read', 'check', 'examine'], take: ['take', 'get', 'grab', 'pick', 'lift'], drop: ['drop', 'dump'], push: ['push', 'pull', 'move', 'shove', 'open', 'kick'], use: ['use', 'measure', 'mend', 'fix', 'feed', 'play'], talk: ['talk', 'ask', 'speak', 'say', 'hi', 'hello', 'face', 'fight'], go: ['go', 'walk', 'run'], fly: ['fly', 'leave', 'launch', 'takeoff', 'board'], hint: ['hint', 'help'] };
+  let verb = Object.keys(VB).find(v => VB[v].indexOf(tk[0]) >= 0) || (tk[0] === 'put' && tk.includes('down') ? 'drop' : undefined), rest = verb ? sPlural(tk.slice(1)) : tk;
   if (verb === 'hint') return out(lHint());
+  { const lh = lHands(verb, rest, out); if (lh !== null) return lh; }      /* [v146] take, drop, push, look under, the bench things (review B1, B2) */
   /* [124.5] the ship's ruler in the Bag: "use ruler", "measure with ruler", or "measure" alone go to what there is to measure here (false endings note, 2.4).
      Before, no thing on Brindaro had the word "ruler", so the child holding it was told "You do not see that here". */
   const ruler = rest.some(r => r === 'ruler') && has('sruler') && !lThings().some(t => t.words.indexOf('ruler') >= 0);
@@ -9775,14 +9914,14 @@ function lAct(text, out) { if (widget) return out('You are in the middle of a ta
   if ((ruler && (verb === 'use' || !verb)) || (tk[0] === 'measure' && !rest.length)) { const t = lThings().find(t => t.tap === 'use') || lThings().find(t => t.id === 'guide' || t.id === 'guardian'); if (!t) return out('Nothing here needs measuring. Your ruler goes back in your Bag.'); verb = 'use'; rest = [t.words[0]]; }
   const dir = (verb === 'go' || !verb) && ({ east: 'e', e: 'e', right: 'e', west: 'w', w: 'w', left: 'w' })[rest[0]];
   if (dir) return out(lWalkOut(dir));
-  if (verb === 'fly' || (verb === 'use' && rest.some(r => r === 'ship' || r === 'rocket'))) { if (LEN().sc !== 'strip') return out('Your ship is on the Landing Strip, to the west.'); if (PL.x < .3) return leaveLen(out); PL.to = .14; PL.then = () => leaveLen(say); return out('You walk to your ship.'); }
+  if (verb === 'fly') { if (LEN().sc !== 'strip') return out('Your ship is on the Landing Strip, to the west.'); if (PL.x < .3) return leaveLen(out); PL.to = .14; PL.then = () => leaveLen(say); return out('You walk to your ship.'); }
   if (verb === 'go') { const sc = Object.keys(LSC).find(k => rest.some(r => LSC[k].name.toLowerCase().split(' ').indexOf(r) >= 0 && r.length > 3)); if (sc && sc !== LEN().sc) { const i = Object.keys(LSC).indexOf(sc), j = Object.keys(LSC).indexOf(LEN().sc); return out(lWalkOut(i > j ? 'e' : 'w')); } }
   if (verb === 'look' && (!rest.length || rest.every(r => /^(around|here|room|place)$/.test(r)))) return out(lLookHere());      /* [v145] "look" on its own, the station's first word, works here too (review 11 December, finding 12) */
   const th = lThings().find(t => rest.some(r => t.words.indexOf(r) >= 0)) || (rest.length ? null : lThings().find(t => t.tap === verb));
   if (!th) return out(rest.length ? 'You do not see that here.' : 'Type a doing word and a thing. Like: talk measuronian. Or: go east.');
   const v = verb === 'go' ? 'look' : verb || 'look', h = th[v] || (v === 'use' ? th.talk : v === 'talk' ? null : th.look), run = () => { const r = typeof h === 'function' ? h() : h; if (r) say(r); };
   if (!h) return out(v === 'talk' ? 'It does not answer.' : 'Nothing happens.');
-  out(null); if (Math.abs(PL.x - th.x) < .06) return run(); PL.to = th.x + (PL.x < th.x ? -.05 : .05); PL.then = run; }
+  out(null); const wide = LPEOPLE[th.id] || th.id === 'ship', by = th.id === 'ship' ? lShipGap() : LPEOPLE[th.id] ? Math.max(.08, Math.max(48, Math.max(220, vh) * .15) * 1.1 / Math.max(1, vw)) : .05, gap = Math.abs(PL.x - th.x); if (gap < .06 && !wide || gap >= by * .9 && gap < by * 1.6 && wide) return run(); let side = PL.x < th.x ? -1 : 1; if (th.x + side * by < .07) side = 1; if (th.x + side * by > .93) side = -1; PL.to = Math.min(.93, Math.max(.07, th.x + side * by)); PL.then = () => { PL.face = th.x > PL.x ? 1 : -1; run(); }; }      /* [146.1] the cadet stops beside a person, never on top of them */
 function lTap(e) { if (!widget && nearLineTap(e)) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, draft = $('cmd').value.trim().toLowerCase(), sc = LEN().sc;
   if (widget) return say('You are in the middle of a task. Finish it first, or tap Leave.');
   if (x > .93 && LSC[sc].e) return say(lWalkOut('e')); if (x < .07 && LSC[sc].w) return say(lWalkOut('w'));
@@ -9948,7 +10087,7 @@ function drawLen(dt) { const c = LEN(), w = vw, h = Math.max(220, vh), hz = h * 
   if (PL.to != null) { const d = PL.to - PL.x, st = .3 * dt; PL.step += dt; PL.idle = 0; if (d) PL.face = d > 0 ? 1 : -1; if (Math.abs(d) <= st) { PL.x = PL.to; PL.to = null; const f = PL.then; PL.then = null; if (f) f(); } else PL.x += Math.sign(d) * st; } else PL.idle += dt;
   const g = cx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#2c2a64'); g.addColorStop(1, '#5fa8b8'); cx.fillStyle = g; cx.fillRect(0, 0, w, vh);
   for (let i = 1; i < 7; i++) { cx.strokeStyle = 'rgba(255,255,255,.07)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(0, hz * i / 7); cx.lineTo(w, hz * i / 7); cx.stroke(); }       /* the sky is ruled, like paper */
-  cx.fillStyle = '#f3e9c6'; circ(w * .82, h * .14, m * .05); cx.fill();
+  cx.fillStyle = '#f3e9c6'; circ(w * .82, Math.max(64, h * .11) + 34 + m * .05, m * .05); cx.fill();      /* [146.2] the moon sits below the exit labels, so both can be seen */
   for (let i = 0; i < 9; i++) { const X = w * (i / 8) - w * .04, bw = w * .09, bh = h * (.08 + r() * .2), tilt = fixed ? 0 : (r() - .5) * .22; cx.save(); cx.translate(X + bw / 2, hz); cx.rotate(tilt); cx.fillStyle = 'rgba(30,40,80,.55)'; cx.fillRect(-bw / 2, -bh, bw, bh); for (let k = 1; k < bh / (h * .03); k++) { cx.fillStyle = 'rgba(255,255,255,.08)'; cx.fillRect(-bw / 2, -k * h * .03, bw, 2); } cx.restore(); }   /* far towers of exact blocks; the anomaly tilts them */
   vGround(w, h, hz, '#d8c79a', '#a8915f');
   for (let x = 0; x < w; x += Math.max(8, w / 120)) { const big = Math.round(x / Math.max(8, w / 120)) % 10 === 0; cx.fillStyle = 'rgba(70,50,20,.45)'; cx.fillRect(x, hz, 1.5, big ? h * .03 : h * .012); }                         /* the edge of the ground is marked like a ruler */
@@ -9969,9 +10108,10 @@ function drawLen(dt) { const c = LEN(), w = vw, h = Math.max(220, vh), hz = h * 
     cx.strokeStyle = `rgba(190,120,255,${.35 + .2 * Math.sin(tNow * 2)})`; cx.lineWidth = 2; cx.stroke();                  /* a crack in the ground, with a purple glow from below */
     if (!c.done.guard) { const X = w * .62, Y = gy - s * 1.2, R = s * (.9 - .15 * (c.gi || 0)); for (let i = 0; i < 7; i++) { cx.strokeStyle = `rgba(${180 + i * 10},90,220,.7)`; cx.lineWidth = 3; cx.beginPath(); for (let a = 0; a < 6.3; a += .5) { const rr2 = R * (.6 + .4 * Math.sin(a * 3 + tNow * 2 + i)); cx.lineTo(X + Math.cos(a + i) * rr2, Y + Math.sin(a + i) * rr2 * .8); } cx.closePath(); cx.stroke(); }
       for (const e of [-1, 1]) { cx.fillStyle = '#fff'; circ(X + e * R * .25, Y - R * .1, R * .12); cx.fill(); cx.fillStyle = INK; circ(X + e * R * .25, Y - R * .08, R * .05); cx.fill(); } } }
-  const who = { strip: [.5, '#7fd3c4'], shop: [.25, '#e7a35b'], hall: [.16, '#9fb6ff'] }[sc]; if (who) { const X = w * who[0], Y = gy - s * .55, R = s * .45;      /* a Measuronian: a measuring tape curls behind it like a tail */
+  const who = { strip: [.5, '#7fd3c4'], shop: [.25, '#e7a35b'], hall: [LT.find(t => t.id === 'keeper').x, '#9fb6ff'] }[sc]; if (who) { const X = w * who[0], Y = gy - s * .55, R = s * .45;      /* a Measuronian: a measuring tape curls behind it like a tail */
     cx.strokeStyle = '#f2c94c'; cx.lineWidth = Math.max(4, R * .16); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(X + R * .5, Y + R * .6); cx.quadraticCurveTo(X + R * 1.6, Y + R * 1.1, X + R * 1.4, Y + R * .1); cx.stroke(); cx.lineCap = 'butt';
     alienGuy(X, Y, R, who[1], 2, tNow); if (sc === 'strip') { cx.fillStyle = '#f7e9a8'; rr(X - R * 1.5, Y + R * .1, R * 1.1, R * .26, 3); cx.fill(); ol(1.5); cx.fillStyle = '#e3b778'; rr(X - R * 1.4, Y - R * .15, R * .9, R * .16, 3); cx.fill(); ol(1.5); } }
+  (S.floorIt || []).forEach(f => { if (f[1] !== 'l:' + c.sc) return; const X = f[2] * w, Y = gy - s * .05, z = Math.max(6, s * .09); cx.fillStyle = '#ffd25e'; cx.strokeStyle = '#2b1a00'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(X, Y, z * 1.3, z * .8, 0, 0, 7); cx.fill(); cx.stroke(); if (Math.abs(PL.x - f[2]) < .1) pill(ITEMS[f[0]], X, Y - s * .25); });      /* [v146] what the cadet put down here */
   nearLineDraw(w, gy - s * .45, s * 1.1); nearMe(PL.x * w, gy - s * .45, s * 1.1, PL.to != null, PL.face > 0 ? 'right' : 'left', PL.step);      /* [124.18] */
   lThings().forEach(t => { if (t.id !== 'ship' || true) pill(t.label, w * t.x, gy + h * .08); });
   cx.font = `700 ${Math.max(12, Math.min(16, w * .02))}px "Chakra Petch", sans-serif`; for (const [d, X, al] of [['e', w - 10, 'right'], ['w', 10, 'left']]) { const to = LSC[sc][d]; if (!to) continue; const t = d === 'e' ? `${LSC[to].name} »` : `« ${LSC[to].name}`, tw = cx.measureText(t).width + 16; cx.fillStyle = 'rgba(6,9,18,.82)'; const ey = Math.max(64, h * .11); rr(d === 'e' ? X - tw : X, ey, tw, 24, 7); cx.fill(); cx.fillStyle = '#ffcf5a'; cx.textAlign = al; cx.textBaseline = 'middle'; cx.fillText(t, d === 'e' ? X - 8 : X + 8, ey + 13);      /* under the place's title, clear of the labels on the ground */ cx.textBaseline = 'alphabetic'; } cx.textAlign = 'left';
@@ -10110,7 +10250,23 @@ const TALLY = { api: null, on: false, busy: false };
 /* [v115a] can this browser show webp? Decode a tiny picture, as Safari answers no to canvas.toDataURL('image/webp') even when it shows webp
    (the server thread's finding: iPads were loading the bigger jpg and png copies). Until the test answers, and if it fails, the jpg and png copies are used. */
 const TWEBP = { ok: false, done: false };
-(function () { try { const im = new Image(); im.onload = () => { TWEBP.ok = im.width > 0; TWEBP.done = true; if (TWEBP.ok) { TALLY.webp = true; document.querySelectorAll('#cadpick img').forEach(i => { i.src = i.getAttribute('src').replace(/\.png$/, '.webp'); }); } };      /* a picker already open swaps to the smaller pictures */ im.onerror = () => { TWEBP.ok = false; TWEBP.done = true; }; im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; } catch (e) { TWEBP.done = true; } })();
+(function () { try { const im = new Image(); im.onload = () => { TWEBP.ok = im.width > 0; TWEBP.done = true; if (TWEBP.ok) TALLY.webp = true; tPickPics(); };      /* [144.4] a picker already open now gets its pictures: webp only, as the class link */ im.onerror = () => { TWEBP.ok = false; TWEBP.done = true; tPickPics(); }; im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; } catch (e) { TWEBP.done = true; } })();
+/* [144.4] the cadet picker asks for its eight pictures only once the webp test has answered (a few thousandths of a second): before 144.4 a picker
+   drawn first asked for the eight png (1 MB) and then the eight webp (0.25 MB) as well. A test that never answers still shows the png after 1.5 s. */
+function tPickPics() { document.querySelectorAll('#cadpick img[data-pic]').forEach(i => { i.src = i.dataset.pic + (TWEBP.done && TWEBP.ok ? '.webp' : '.png'); i.removeAttribute('data-pic'); }); }
+/* [144.4] the painted worlds' cadet loads the smaller webp copies (all 136 are in rooms/img: about 0.4 MB in place of 1.9 MB), the standing
+   pictures first and the walking ones after. Why here: the rooms piece decides webp with its own tiny decode, and a world that builds its stage
+   in the same moment as it makes its copy of the piece (Chronosia, Tamber, Orrindell, Ossaline) built it before that decode answered, so it asked
+   for png. The piece is the painted rooms thread's, byte for byte (checks/tally_rooms_sync.py), so the game sets the cadet's pictures right after
+   the stage is built, in the same moment, before the browser has fetched any of them. A webp that will not load falls back to its png. */
+function rmCadetPics() { const v = $('tallyview'); if (!v) return; const re = /(\/cadet_[^/]*)\.(png|webp)$/, ext = TWEBP.done && TWEBP.ok ? 'webp' : 'png', later = [], first = [];
+  v.querySelectorAll('.spr img').forEach(i => { const s = i.getAttribute('src') || ''; if (!re.test(s) || (i.complete && i.naturalWidth)) return; const to = s.replace(re, '$1.' + ext);
+    if (!i._rmBack) { i._rmBack = true; i.addEventListener('error', () => { const u = i.getAttribute('src') || ''; if (/\.webp$/.test(u)) i.src = u.replace(/\.webp$/, '.png'); }); }
+    const sp = i.closest('.spr');      /* standing side-on shows drawn frame 2; from the front and back the standing picture is the cut one */
+    if (i.classList.contains('wf') && !(sp && sp._side && i.style.display !== 'none')) { i.dataset.later = to; i.removeAttribute('src'); later.push(i); } else { if (to !== s) i.src = to; first.push(i); } });
+  if (!later.length) return; let gone = false; const go = () => { if (gone) return; gone = true; later.forEach(i => { if (i.dataset.later) { i.src = i.dataset.later; delete i.dataset.later; } }); };
+  v.addEventListener('pointerdown', go, { once: true });      /* a tap may start a walk: the steps come at once */
+  Promise.all(first.map(i => i.complete ? null : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))).then(go); }
 
 /* ---- what the game says when a spot is tapped. Words are kept short for Grade 3 readers. */
 function tWords(id) { { const o = tPowW(String(id || '').replace(/^v:/, '')); if (o) return o; }      /* [v125] the Power Room's own words (the main thread's) */
@@ -10321,7 +10477,7 @@ function tChiefGift(k) { const t = TS(); tDrop(k); t.gave[k] = true; save(); if 
 function tLeave() { const t = TS(); tidy(); S.mode = 'space'; S.at = 'databa'; SP.to = null; SP.x = GAL.databa.x + .06; SP.y = GAL.databa.y + .04; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); say('You undock from Tally Station. Galaxy Databa glows around you.'); }
 
 /* ---- the desk: the game's own words; buttons and the pocket in the task panel */
-function tSay(text, btns) { if (S.mode !== 'tally') return; if (TAUTO) { const a = TAUTO, b = (btns || []).find(x => x[3] !== 'c' && x[3] !== 'f' && a.re.test(x[0])); if (b) { TAUTO = null; return b[1](); } a.miss = text; return; }      /* [v123] the child chose to look under or behind: the secret's own button is pressed */ if (widget && widget.kind === 'tally') closeToy(); if (Array.isArray(text)) sayParts(text); else say(text); const T = $('toy');      /* [134.4] a list of parts: sayParts */ btns = btns || [];      /* the words go where every place's words go; only buttons open the desk panel (what is carried is in the Bag row) */
+function tSay(text, btns) { if (S.mode !== 'tally') return; text = tNoTestWords(text); if (TAUTO) { const a = TAUTO, b = (btns || []).find(x => x[3] !== 'c' && x[3] !== 'f' && a.re.test(x[0])); if (b) { TAUTO = null; return b[1](); } a.miss = text; return; }      /* [v123] the child chose to look under or behind: the secret's own button is pressed */ if (widget && widget.kind === 'tally') closeToy(); if (Array.isArray(text)) sayParts(text); else say(text); const T = $('toy');      /* [134.4] a list of parts: sayParts */ btns = btns || [];      /* the words go where every place's words go; only buttons open the desk panel (what is carried is in the Bag row) */
   if (!btns.length) return;
   const my = TALLY.said = (TALLY.said || 0) + 1;
   if (READ.open) { widget = { kind: 'tally', btns: [] }; const tm = setInterval(() => { if (TALLY.said !== my || S.mode !== 'tally') return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'tally') tBtns(btns); } }, 250); return; }      /* the read-aloud card first: the buttons come when it is read (a panel would close it unread) */
@@ -10358,13 +10514,14 @@ function tIntro() { const t = TS(); t.told = 1; save();
 const myCadet = () => S.cadet || (S.tally && S.tally.cadet) || 1;
 function tPick(first, after) { if (NETGATE.on) return netWhenIn(() => tPick(first, after)); const st = document.querySelector('.stage'); let p = $('cadpick'); if (p) p.remove(); p = document.createElement('div'); p.id = 'cadpick'; p.className = 'tpick'; st.appendChild(p);
   TALLY.webp = TWEBP.ok;
-  p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${S.cadet === n ? ' class="on"' : ''}><img alt="" src="${TALLY_IMG}cadet_${n}_front.${TALLY.webp ? 'webp' : 'png'}"></button>`).join('')}</div>`;
+  p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${S.cadet === n ? ' class="on"' : ''}><img alt="" ${TWEBP.done ? `src="${TALLY_IMG}cadet_${n}_front.${TWEBP.ok ? 'webp' : 'png'}"` : `data-pic="${TALLY_IMG}cadet_${n}_front"`}></button>`).join('')}</div>`;      /* [144.4] no picture before the webp test answers */
+  if (!TWEBP.done) setTimeout(() => { if (!TWEBP.done) { TWEBP.done = true; tPickPics(); } }, 1500);
   widget = { kind: 'tpick' }; lines = [{ text: 'Pick your cadet.' }]; try { drawLog(); } catch (e) {} document.body.classList.add('tpicking');      /* the strip says only this; the place's name hides (it ran into the title on a phone) */
   toy('<p class="q">Pick your cadet. Tap a picture.</p>' + (first ? '' : '<div class="row"><button class="btn quiet" type="button" id="tpkeep">Keep my cadet</button></div>'));
   const done = () => { p.remove(); document.body.classList.remove('tpicking'); closeToy(); };
   if (!first) $('tpkeep').onclick = () => { done(); say('You keep your cadet.'); if (after) after(); };
   p.querySelectorAll('[data-cad]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const n = +b.dataset.cad; S.cadet = n; S.cadetAsked = true; if (S.tally) S.tally.cadet = n; save(); if (NET.on) try { netPush(true); } catch (e) {} beep(660, .08); done();
-    if (TALLY.api) TALLY.api.setCadet(n); if (after) after(); else say('That is you now.'); }); }
+    if (TALLY.api) { TALLY.api.setCadet(n); rmCadetPics(); } if (after) after(); else say('That is you now.'); }); }
 
 /* ---- the picture: the painted stage lives over the game's canvas while the cadet is on the station */
 /* [v118, the main thread] a game saved on 117.1 can have the cadet standing where 118's rooms now have furniture (the old stand points at Nok's cup,
@@ -10374,7 +10531,7 @@ function tUnstick() { const t = TS(), R = GMQRooms.ROOMS[t.room]; if (!R || t.x 
   if (ok(t.x, t.y)) return; let best = null, bd = 1e9;
   for (let y = 300; y < 1000; y += 25) for (let x = 0; x < 2000; x += 25) if (ok(x, y)) { const d = Math.hypot(x - t.x, y - t.y); if (d < bd) { bd = d; best = [x, y]; } }
   if (best) { t.x = best[0]; t.y = best[1]; save(); } }
-function tShow() { const v = $('tallyview'); v.hidden = false; v.dataset.mode = 'tally'; try { tUnstick(); } catch (e) {} if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; tVisInit(); } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
+function tShow() { const v = $('tallyview'); v.hidden = false; v.dataset.mode = 'tally'; try { tUnstick(); } catch (e) {} if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); rmCadetPics(); TALLY.api = GMQRooms; tVisInit(); } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
 function drawTally() { const v = $('tallyview'); if (v.hidden) tShow(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tPlaceName() { const t = TS(); return t.room && TNAME[t.room] ? TNAME[t.room] : 'Tally Station'; }
 /* [v118, Marc's class: "Every HERE word must be a child's word"] the name a child reads for every spot, room by room; no digits, no made-up words */
@@ -10729,6 +10886,13 @@ const tVis = (id, room) => /^v:/.test(id || '') ? (TVISBY[room || TS().room] || 
 const TVSYN = {}, TVPARTS = {}, TVSAYS = {};
 const TVSYNTO = {};
 const tSaysClean = x => (x || '').replace(/\s*\((drawn by the game)[^)]*\)/g, '');
+/* [144.4] The rooms piece is the painted rooms thread's test page, byte for byte (checks/tally_rooms_sync.py), and six of its sentences speak to
+   a tester ("Not in this test", "A placeholder"). 144 took those words out inside the game's copy, which broke the byte-for-byte check; the
+   game now says its own sentence in their place as each one comes through tSay, and the piece stays the test page's. */
+const TTESTWORDS = [['This way goes on. (Not in this test.)', 'This doorway leads on into the station.'], [' (A placeholder.)', ''],
+  ['It shows the small ship\'s log. (Not in this test.)', 'It shows the small ship\'s log.'], ['The console says hello. (Launching is not in this test.)', 'The console says hello. It is not ready to launch yet.'],
+  [' (The fuel job is not in this test.)', '']];
+const tNoTestWords = x => typeof x === 'string' ? TTESTWORDS.reduce((t, [a, b]) => t.split(a).join(b), x) : Array.isArray(x) ? x.map(tNoTestWords) : x;
 const tVisSaysOf = id => tSaysClean(((TVSAYS[TS().room] || {})[id]) || '');      /* a spot the rooms piece only had its own words for: the painted rooms' sentence */      /* per room: the inventory's words for a spot that was there before; the parts, as typed-only things */
 const tArea = b => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
 function tVisInit() { const RO = TALLY.api && TALLY.api.ROOMS; if (!RO || tVisInit.done) return; tVisInit.done = true;
@@ -10904,6 +11068,7 @@ function tLook(tk, out) { if (TLOOKV.indexOf(tk[0]) < 0 || tk.length < 2) return
   const m = tFindThing(ws, ['room', 'exits']);
   if (!m) { const b = prep === 'at' ? tFindThing(ws, ['bag']) : null; if (b) { const nm = tPName(b.bag), rd = TVFREAD[b.bag]; return out(`${nm[0].toUpperCase() + nm.slice(1)} is in your Bag.${rd ? ' ' + rd : ''}`), true; }
     const noun = ws.join(' ');
+    if (/^(floor|ground|wall|walls|ceiling|roof)$/.test(noun)) return out(/floor|ground/.test(noun) ? `The floor of the ${TNAME[TS().room]} is made of metal plates, worn smooth by the crew's boots.` : /ceiling|roof/.test(noun) ? 'The ceiling is low and made of metal, with lights along it.' : `The walls of the ${TNAME[TS().room]} are metal panels, with pipes and cables along them.`), true;      /* [v146] review T3: the floor and walls are drawn */
     const pl = /[^s]s$/.test(noun); return out(`You look for ${pl ? '' : /^[aeiou]/.test(noun) ? 'an ' : 'a '}${noun}, but there ${pl ? 'aren\'t any' : 'isn\'t one'} in the ${TNAME[TS().room]}.`), true; }
   m.ws = ws; const r = tLookAt(prep, m, out); if (r !== null) return true;
   /* look at a spot that was there before: its own words, by the spot's tap (walking there), never the find under it */
@@ -10942,6 +11107,13 @@ function tAct(text, out) { const t = TS(); const tk = text.toLowerCase().replace
   if (sp) { TALLY.api.tapAt((sp.box[0] + sp.box[2]) / 2, (sp.box[1] + sp.box[3]) / 2); return; }
   if (['take', 'get'].indexOf(tk[0]) >= 0) return out(rest ? `You don't see ${/^(a|an|the|some)\b/.test(rest) ? rest : 'a ' + rest} here to take. Tap a thing in the picture to look at it closely.` : 'Take what? Tap a thing in the picture to look at it closely.');
   if (rest === 'mop' || rest === 'robot') return t.robotRoom === t.room ? (TALLY.api.tapAt(t.rx, t.ry - 40), undefined) : out('Mop is not here.');
+  /* [v146] "use lamp", "talk to the pipe": a thing in the picture always answers (review T1, T2) */
+  if (['use', 'talk', 'press', 'turn', 'switch', 'play', 'ride'].indexOf(tk[0]) >= 0 && tk.length > 1) { const m = tFindThing(tk.slice(1).filter(w => TSTOP.indexOf(w) < 0), ['room']);
+    const ex = !m && tFindThing(tk.slice(1).filter(w => TSTOP.indexOf(w) < 0), ['room', 'exits']); if (ex && ex.spot && ex.spot.exit) { const to = ex.spot.exit.to; return out(tk[0] === 'talk' ? 'Doors do not talk, even on Tally Station.' : `The way opens when you walk through it.${to && TNAME[to] ? ` It leads to the ${TNAME[to]}.` : ''} Tap it to go.`); }
+    if (m) { const id = m.spot.id, k = tKind(id), th = tThe(id);
+      if (tk[0] === 'talk') return out(k === 'person' ? `You say hello to ${th}.` : `You say hello to ${th}. It does not answer. Things on Tally Station cannot talk.`);
+      if (/console|keyboard|screen|computer/.test(id.toLowerCase())) return out(`You press a few keys on ${th}. The screen stays the same. To talk to Mission Control, type: call.`);
+      return out(`You try to use ${th}. Nothing happens. You could try: ${(TKV[k] || TKV.thing || {}).try || 'look'} ${tk.slice(1).filter(w => TSTOP.indexOf(w) < 0).join(' ')}.`); } }
   return out('Tap a thing in the picture to look at it. Or type: north, south, east, west.'); }
 /* the piece's spot names on the test page, and the names the story uses */
 const TALIAS = { duty: 'dutyBoard', frames: 'leftFrame', frames2: 'rightFrame', prints: 'tracks', glow: 'wheelBlock', bench2: 'bench',
@@ -13353,7 +13525,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     tempbox: function (s) { return 'A small screen on the wall. It shows the warmth of the bay: ' + s.temp + ' degrees.'; },
     ship: function () { return 'Your ship. It brought you here. It stays until the job is done.'; },
     crate: function () { return 'Two old crates, stacked. Empty.'; },
-    toLiving: function () { return 'This doorway leads on into the station.'; },
+    toLiving: function () { return 'This way goes on. (Not in this test.)'; },
     ladder: function () { return 'A ladder up to a round hatch in the roof. The hatch is stuck.'; },
     window: function () { return 'Cracked glass. Stars outside. Brr.'; },
     plants: function () { return 'A plant bed. Only dry soil. Nothing grows.'; },
@@ -13368,10 +13540,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     battery: function () { return 'A battery, lying by the plant bed. It still glows a little.'; },
     tin: function (s) { return s.tinOpen ? 'An old tin. Only crumbs inside.' : 'An old metal tin with a lid.'; },
     tracks: function () { return 'Wheel tracks in the dust! You can only see them with the lights on. They lead to the right-hand doorway.'; },
-    glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block.'; },
+    glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block. (A placeholder.)'; },
     wheelBlock: function () { return 'Two yellow wheel blocks on the floor of the empty bay.'; },
     floorHatch: function () { return 'A grate in the floor. Under it, a small dark space.'; },
-    glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint.'; },
+    glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
     ringFord: function () { return 'Flat stones cross the river at the back. (The test page\'s Ford switch is off.)'; },
     ringPost: function () { return 'A short wooden post, far out in the deep water. Off the ford, the water is deep and slow. You cannot reach it.'; },
     ringWheel: function () { return 'A small water wheel, turned by the river. It has a round dial with no hands.'; },
@@ -13600,7 +13772,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     stardust: function () { return 'The Stardust: the station\'s big ship. It is not ready to fly.'; },
     bay: function () { return 'An empty parking bay, with two wheel blocks. A small ship parked here. It is gone.'; },
     console: function (s) { return s.lit ? 'The launch console. Its lights blink.' : 'The launch console. It is dark.'; },
-    logscreen: function (s) { return s.lit ? 'A screen on a post. It shows the small ship\'s log.' : 'A screen on a post. It is dark.'; }
+    logscreen: function (s) { return s.lit ? 'A screen on a post. It shows the small ship\'s log. (Not in this test.)' : 'A screen on a post. It is dark.'; }
   };
   var NAMES = { battery: 'battery', card: 'key card' };
 
@@ -14626,7 +14798,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     }, 1]);
     if (id === 'dutyBoard' && S.lit) b.push(['Look closely', openDuty, 1]);
     if (id === 'console' && S.pocket.length) b.push(tryBag('card', function () {
-      say(S.lit ? 'Beep. The console says hello. It is not ready to launch yet.' : 'You hold up the key card. Nothing. The console has no power.');
+      say(S.lit ? 'Beep. The console says hello. (Launching is not in this test.)' : 'You hold up the key card. Nothing. The console has no power.');
     }));
     if (id === 'tanks') b.push(['Look closely', openTanks, 1]);
     if (id === 'book') b.push(['Open the book', openBook, 1]);
@@ -14693,7 +14865,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     var h = '<div style="display:flex;gap:60px">';
     for (var i = 0; i < 3; i++) h += '<div style="width:180px;height:180px">' + dialSVG(tankQuarters(S.seed, i), 180) + '</div>';
     openPanel(h + '</div>');
-    say('The three gauges up close. Each needle shows how full its tank is.', [['Step back', closeUp, 1]]);
+    say('The three gauges up close. Each needle shows how full its tank is. (The fuel job is not in this test.)', [['Step back', closeUp, 1]]);
   }
   function closeUp() { els.close.classList.remove('show'); say('You step back.'); }
 
@@ -14968,7 +15140,7 @@ function CPS() { const c = C(); if (!c.pr) { const r = c.at !== 'map' ? (CPROOMO
   const p = c.pr; p.evening = cDayTurns(); p.archWhole = cpFD('arch'); p.rope = !!(c.done.clocks && !c.done.quakes); p.noRope = !p.rope; p.bottle = !!CK().bottle;      /* [129.3] the Keeper's rope; the pond's glint */      /* [Marc, 9 December] the mended arch's picture (KA4-whole), once it comes: ROOMS.arch.alt */ p.lit = false; p.darkOpt = 'painted'; return p; }
 function cpView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'chrono'; v.hidden = false; return v; }
 function cpEnsure() { if (CPAINT.api) return CPAINT.api; const p = CPS(); CPAINT.api = GMQRoomsMake(CHRONO_HOST); const R = CPAINT.api.ROOMS[p.room]; if (p.x == null || !R || !CPAINT.api.walkable(R, p.x, p.y)) { const R2 = R || CPAINT.api.ROOMS.landing; p.room = R ? p.room : 'landing'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  CPAINT.api.init(); return CPAINT.api; }
+  CPAINT.api.init(); rmCadetPics(); return CPAINT.api; }
 function cpDraw() { const v = cpView(); if (!v) return; { const c = C(); if (c.at === 'ridge') { c.at = 'map'; c.x = CPSQ.cave[0]; c.y = CPSQ.cave[1]; } }      /* Cougar Rock was a place of its own: now it is the Cave Mouth's rock */
   const api = cpEnsure(); cpFollow(); api.layout(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 /* the screen follows the story: a typed "leave", a task that ends inside a place (the gear door into the workshop), a save from before 126 */
@@ -15397,7 +15569,7 @@ function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.r
 function tmView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'tamber'; v.hidden = false; return v; }
 function tmEnsure() { if (TAM.api) return TAM.api; const p = TM(); TM_HOST.rooms = tmBuildRooms(); TAM.api = GMQRoomsMake(TM_HOST); const R = TAM.api.ROOMS[p.room];
   if (p.x == null || !R || !TAM.api.walkable(R, p.x, p.y)) { const R2 = R || TAM.api.ROOMS.ts01; p.room = R ? p.room : 'ts01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  TM(); TAM.api.init(); return TAM.api; }
+  TM(); TAM.api.init(); rmCadetPics(); return TAM.api; }
 function tmDraw() { const v = tmView(); if (!v) return; const api = tmEnsure(); api.layout(); if (TAM.job) { tmJobFit(); const w = document.querySelector('#toy .tmjsay'), t = (lines.slice(-1)[0] || {}).text || ''; if (w && w.textContent !== t) w.textContent = t; }      /* the latest words, in the toy too (a phone hides the log while a puzzle is open) */ const p = TM(), sig = [JSON.stringify(p.f), p.bag.join(), p.b.locked, p.l.up, p.sh.done].join('|'); if (sig !== TAM.sig && !api.walking && !api.busy) { TAM.sig = sig; api.refresh(); }
   cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tmPlaceName() { const p = TM(), R = TMR[p.room]; return R ? 'Tamber · ' + R.name : 'Moon Tamber'; }
@@ -15439,7 +15611,7 @@ const TMT = {
   'tc01.round_door': () => tmSay(TM().f.slabShut ? tmLook('entrance_slab') : tmLook('round_door')),
   entrance_slab: () => tmSay(tmLook('entrance_slab')),
   'tc02.lanterns': () => tmHum('hum2', 'You hum, low and steady. The nearest dark lanterns flicker. The glowing ones brighten while you hold the note. Light spreads across the whole wall.'),      /* [Source: the package, shortened] */
-  'tc02.curl_lantern': () => tmCloseUp('lantern', tmLook('curl_lantern') + (TM().f.tileTurned ? ' It is the same small print as the one on the fallen tile. Its rim is sharper than its neighbours\', hardly worn at all. It was poured not long before this Long Night.' : '')),      /* [130.1] a close-up: the print drawn; DRAFT: the match */
+  'tc02.curl_lantern': () => tmCloseUp('lantern', TM().f.tileTurned ? [tmLook('curl_lantern'), 'It is the same small print as the one on the fallen tile. Its rim is sharper than its neighbours\', hardly worn at all. It was poured not long before this Long Night.'] : tmLook('curl_lantern')),      /* [144.3] the match in its own part */      /* [130.1] a close-up: the print drawn; DRAFT: the match */
   'tc03.mats': () => { const p = TM(); tmSay(tmLook('mats') + (p.f.matLifted ? '' : ' One corner of a mat, in the back, bulges a little.'), [!p.f.matLifted && ['Lift the mat', () => { p.f.matLifted = true; save(); tmRefresh(); tmSay('Under the mat, in the back corner: a small humming top.'); }, 1]]); },
   humming_top: () => tmSay(tmLook('humming_top'), [['Take the top', () => tmTake('humming_top', 'You take the humming top.'), 1]]),
   tipping_bowl: () => tmSay(tmLook('tipping_bowl')), 'tc03.bowl_pivot': () => tmSay(tmLook('tipping_bowl')),
@@ -15532,7 +15704,7 @@ function tmCloseUp(kind, text) { TAM.job = { kind: 'look' }; let svg = '<rect wi
   if (kind === 'tile') svg += tmImg('tp6_tile_up', 700, 260, 600, 600) + tmCurl(880, 470, 110) + tmHand(1110, 520, 70, 3) + tmJar(1150, 760, 90);
   if (kind === 'lantern') svg += tmImg('tp3_lantern_full', 790, 170, 420, 590) + tmHand(1000, 712, 24, 3, '#3a2010');      /* the same small three-fingered print, on its base rim */
   tmJobShow('tu3', svg); widget = { kind: 'tamjob' }; toy(`<p class="story tmjsay"></p><div class="row"><button class="btn" type="button" id="tmback">Back</button></div>`); $('tmback').onclick = () => { closeToy(); tmJobClose(); };
-  say(text); }
+  (Array.isArray(text) ? sayParts(text) : say(text)); }
 /* ---------- the four puzzles: each fills the picture; the desk holds only words and buttons ----------
    [Source: the package's puzzles (PUZZLES_AND_SCOPE_SEQUENCE.md, puzzle_cases.json); the review's changes (GMQ_Tamber_Review_v1, 2.2 and 2.9).]
    Help after a miss [Marc, 8 December, choice A]: the first try is the child's own; after a miss, what the answer did; after a second miss,
@@ -15681,7 +15853,7 @@ function tmShutterSvg(st) { st = st || {}; const lights = st.lights == null ? TM
   return s; }
 function tmShutterOpen() { const p = TM(); if (p.sh.done) return tmSay('The shutter is held open by the keeper\'s catch. The way to the Cold Store is open.');      /* DRAFT */
   tmRec('shutter', 'start'); TAM.job = { kind: 'shutter' }; tmJobShow('tu3', tmShutterSvg()); if (p.sh.way) return tmShutterAsk(p.sh.way);      /* [130] the child left (or closed the game) while counting: the same way, the same ask */ tmShutterDesk();
-  say('The low doorway, close up. Pull the lever, and the shutter lifts, then falls by itself: five lights over the door, and one goes out at each beat. Two ways lead to the door: three high steps, or four flat slabs. The keepers marked each stone with a dot for every beat it takes.'); }      /* DRAFT */
+  sayParts(['The low doorway, close up. Pull the lever, and the shutter lifts, then falls by itself: five lights over the door, and one goes out at each beat.', 'Two ways lead to the door: three high steps, or four flat slabs. The keepers marked each stone with a dot for every beat it takes.']); }      /* DRAFT; [144.3] in two parts */
 function tmShutterDesk() { const p = TM(); p.sh.way = null; if (TAM.job) TAM.job.ask = null; tmJobDesk([['Watch the shutter', () => tmShutterWatch()], ['Go by the high steps', () => tmShutterAsk('high'), 1], ['Go by the flat slabs', () => tmShutterAsk('flat'), 1], p.sh.miss > 0 && ['Show me', () => tmShutterHelp()], ['Leave it', () => tmLeaveJob()]]); }
 /* [130] the beats first [Marc, 10 December: agreed to the builder's Proposal]: the child picks a way, says how many beats it will take, and only then runs it.
    A wrong count never runs: the child steps it out slowly (no lever, no lights), and the picture shows where those beats end; the words say
@@ -15811,7 +15983,9 @@ const TMVERB = { take: /^(Take|Pick up|Lift out|Hold out your hand|Break off)/i,
 const TMLIVING = { ilvo: 1, fessk: 1 };
 function tmPresent(id) { const p = TM(), T = TMR[p.room], pr = T && (T.props || []).find(q => q.id === id); return !(pr && pr.when && !pr.when(p)); }
 function tmLeftHere() { const p = TM(); return Object.keys(p.left || {}).filter(k => p.left[k] === p.room); }
-function tmLeftMarks(id) { const p = S && S.tam; if (!p || !p.left) return ''; const R = TAM.api && TAM.api.ROOMS[id]; if (!R) return ''; return Object.keys(p.left).filter(k => p.left[k] === id).map((k, i) => { const x = R.start.x + 110 + i * 26, y = R.start.y - 20; return `<g><ellipse cx="${x}" cy="${y + 24}" rx="58" ry="14" fill="#000" opacity=".4"/><path d="M${x - 48} ${y + 20} q48 -78 96 0 Z" fill="#e8d6a8" stroke="#4a3c26" stroke-width="6"/><path d="M${x - 10} ${y - 36} l10 -14 l10 14" fill="none" stroke="#4a3c26" stroke-width="6"/></g>`;      /* a reed-cloth bundle, knotted at the top */ }).join(''); }
+function tmLeftMarks(id) { const p = S && S.tam; if (!p || !p.left) return ''; const R = TAM.api && TAM.api.ROOMS[id]; if (!R) return ''; return Object.keys(p.left).filter(k => p.left[k] === id).map((k, i) => { const x = R.start.x + 110 + i * 26, y = R.start.y - 20; return `<g><ellipse cx="${x}" cy="${y + 24}" rx="58" ry="14" fill="#000" opacity=".4"/><path d="M${x - 48} ${y + 20} q48 -78 96 0 Z" fill="#e8d6a8" stroke="#4a3c26" stroke-width="6"/><path d="M${x - 10} ${y - 36} l10 -14 l10 14" fill="none" stroke="#4a3c26" stroke-width="6"/>${tmLeftTag(k, x, y)}</g>`;      /* a reed-cloth bundle, knotted at the top */ }).join(''); }
+function tmLeftTag(k, x, y) { const w = String(tmItemName(k) || k).replace(/^(the|a|an|your|some) /i, '').replace(/[<>&"]/g, ''); if (!w) return ''; const wd = Math.max(90, w.length * 21 + 36);      /* [142.4.1] the thing's own name on a small tag beside it: the bundle alone does not say what was put down */
+  return `<rect x="${x - wd / 2}" y="${y + 44}" width="${wd}" height="50" rx="14" fill="#fff8e6" stroke="#4a3c26" stroke-width="4"/><text x="${x}" y="${y + 80}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#3a2e1c">${w}</text>`; }
 function tmLeave(k) { const p = TM(); if (k === 'grains') return tmGrainsHere();      /* setting Fessk's grains down is the quest itself */
   if (k === 'stones') return tmSay('The weight stones belong to the lift. You keep them for the lift.');      /* DRAFT */
   if (!p.left) p.left = {}; tmDrop(k); p.left[k] = p.room; save(); TAM.sig = ''; tmRefresh(); tmSay(`You put down ${tmItemName(k)}.`); }      /* DRAFT */
@@ -15953,7 +16127,7 @@ function tmDust() { const p = TM(); if (p.f.fesskMoved || p.f.fesskBrushed) retu
 function tmGrainsHere() { const p = TM(), why = TMR[p.room] && TMR[p.room].cave ? 'deep' : p.room === 'ts08' && p.x > 1250 ? 'ok' : TMFESSK[p.room] || 'wind';
   if (why !== 'ok') { tmRec('fessk', 'miss'); return tmSay(TMFESSKW[why]); }
   p.f.fesskMoved = true; tmRec('fessk', 'done'); tmDrop('grains'); save(); tmRefresh(); beep(260, .3); setTimeout(tmChord, 700);
-  tmSay('You set the grains down in the alcove, beside the warm, quiet panel. No wind. No singing. No frost. The grains settle at once. "Here. The wind forgets here." Far off, a long hiss rides the wind: the rest are coming. Back in the hollow, the silent dome begins to sing.'); }      /* DRAFT */
+  tmSayParts(['You set the grains down in the alcove, beside the warm, quiet panel. No wind. No singing. No frost. The grains settle at once. "Here. The wind forgets here."', 'Far off, a long hiss rides the wind: the rest are coming. Back in the hollow, the silent dome begins to sing.'], 'Go on'); }      /* DRAFT; [144.3] in two parts */
 function tmAlcoveLook() { const p = TM(); if (p.f.fesskMoved) return tmSay(TMW.fesskSettled); tmSay(tmLook('alcove'), [tmHas('grains') && ['Set the grains down here', () => tmGrainsHere(), 1]]); }
 /* ---- 3. Light the keeper's map (TC08, on TU6). [Source: the package: a 6 by 4 frame, two 3 by 4 panes and one 6 by 2 pane; rotation; the two
    3 by 4 cover it; a 6 by 2 and a 3 by 4 have as much glass but cannot fit. Full: the map shows where the child's practice tile is (TC05), and
@@ -16502,7 +16676,7 @@ const OR_HOST = { world: 'orrindell', idp: 'o-', lazy: true, img: TALLY_IMG, get
 function orView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'orrindell'; v.hidden = false; return v; }
 function orEnsure() { if (ORR.api) return ORR.api; const p = OR(); OR_HOST.rooms = orBuildRooms(); ORR.api = GMQRoomsMake(OR_HOST); const R = ORR.api.ROOMS[p.room];
   if (p.x == null || !R || !ORR.api.walkable(R, p.x, p.y)) { const R2 = R || ORR.api.ROOMS.or01; p.room = R ? p.room : 'or01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  OR(); ORR.api.init(); return ORR.api; }
+  OR(); ORR.api.init(); rmCadetPics(); return ORR.api; }
 function orDraw() { const v = orView(); if (!v) return; const api = orEnsure(); api.layout(); if (ORR.job) { orJobFit(); const w = document.querySelector('#toy .tmjsay'), t = (lines.slice(-1)[0] || {}).text || ''; if (w && w.textContent !== t) w.textContent = t; }
   const p = OR(), sig = [JSON.stringify(p.f), p.bag.join(), JSON.stringify(p.drop), JSON.stringify(p.got), p.moon, p.g1.done, p.g2 && p.g2.done, p.g4 && p.g4.cut].join('|'); if (sig !== ORR.sig) { ORR.sig = sig; api.refresh(); orMarksAll(); }
   cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
@@ -17126,7 +17300,7 @@ function sAct(text, out) { const c = SD(), pick = SM.pick; SM.pick = null; if (w
   if (!verb) return th ? out(softTry(tk[0], th.label, 'look, talk, take or use')) : netAsk(text, softNone(tk[0]) || 'The mission ship does not know that yet. Try: look, talk, use, go north.', out);
   if (!th) return vague ? askWhat(out, tk[0] + ' ', `${tk[0][0].toUpperCase() + tk[0].slice(1)} what?`) : netAsk(text, rest.some(r => ST.some(t => t.words.indexOf(r) >= 0)) ? 'You have not found that yet. Try the other rooms.' : 'You do not see that here.', out);
   const v = verb === 'go' ? 'go' : th[verb] !== undefined ? verb : verb === 'use' && th.talk ? 'talk' : verb;
-  const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `You talk to the ${th.label}. No answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
+  const doIt = () => { let r = v === 'go' ? `You walk to the ${th.label}.` : v === 'talk' && !th.talk ? `You talk to the ${th.label}. No answer.` : th[v] === undefined ? (v === 'take' ? (th.who ? 'You cannot take that.' : 'It stays where it is.') : v === 'push' ? 'It does not move.' : 'Nothing happens.') : typeof th[v] === 'function' ? th[v]() : th[v]; if (Array.isArray(r)) return sayParts(r);      /* [144.3] a long answer in parts */ if (r === '') { lines.push({ you: echoSafe(text) }); drawLog(); return; } say(r); };
   const sp = sSpot(th); if (!sp) return out('You cannot reach it.'); if (sp[0] === c.x && sp[1] === c.y) { out(null); return doIt(); } out(`You walk to the ${th.label}.`); sGo(sp[0], sp[1], doIt); }
 function sTap(e) { if (!widget && nearTileTap(e)) return; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, c = SD(), draft = $('cmd').value.trim().toLowerCase(); if (c.at === 'chart' && widget) return sChartTap(mx, my); if ((c.at === 'old' || c.at === 'glass') && widget) return; if ((c.at === 'fuel' || c.at === 'eaten') && widget && SM.one) { SM.flip = !SM.flip; beep(620, .03); return; } if (widget) return say('Finish this first. Or tap Step back.', null, 'sbusy');
   const tx = Math.floor(mx / SM.ts + SM.cx), ty = Math.floor(my / SM.ts + SM.cy); if (tx < 0 || ty < 0 || tx >= SW || ty >= SH) return; strayed();
@@ -17503,7 +17677,7 @@ const OS_HOST = { world: 'ossaline', idp: 'o-', lazy: true, img: TALLY_IMG, get 
 function osView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'ossaline'; v.hidden = false; return v; }
 function osEnsure() { if (OSS.api) return OSS.api; const p = OSP(); OS_HOST.rooms = osBuildRooms(); OSS.api = GMQRoomsMake(OS_HOST); const R = OSS.api.ROOMS[p.room];
   if (p.x == null || !R || !OSS.api.walkable(R, p.x, p.y)) { const R2 = R || OSS.api.ROOMS.os01; p.room = R ? p.room : 'os01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  OSS.api.init(); return OSS.api; }
+  OSS.api.init(); rmCadetPics(); return OSS.api; }
 function osDraw() { const v = osView(); if (!v) return; const api = osEnsure(); api.layout(); if (OSS.job) osJobFit(); const p = OSP(), sig = [JSON.stringify(p.f), p.bag.join()].join('|'); if (sig !== OSS.sig && !api.walking && !api.busy) { OSS.sig = sig; api.refresh(); }
   cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function osPlaceName() { const p = OSP(), R = OSR[p.room]; return R ? 'Ossaline · ' + R.name : 'Planet Ossaline'; }
