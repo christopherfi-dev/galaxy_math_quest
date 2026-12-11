@@ -554,7 +554,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 142.3</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 142.4</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -15537,7 +15537,7 @@ const TMVERB = { take: /^(Take|Pick up|Lift out|Hold out your hand|Break off)/i,
 const TMLIVING = { ilvo: 1, fessk: 1 };
 function tmPresent(id) { const p = TM(), T = TMR[p.room], pr = T && (T.props || []).find(q => q.id === id); return !(pr && pr.when && !pr.when(p)); }
 function tmLeftHere() { const p = TM(); return Object.keys(p.left || {}).filter(k => p.left[k] === p.room); }
-function tmLeftMarks(id) { const p = S && S.tam; if (!p || !p.left) return ''; const R = TAM.api && TAM.api.ROOMS[id]; if (!R) return ''; return Object.keys(p.left).filter(k => p.left[k] === id).map((k, i) => { const x = R.start.x + 110 + i * 26, y = R.start.y - 20; return `<g><ellipse cx="${x}" cy="${y + 22}" rx="40" ry="10" fill="#000" opacity=".35"/><path d="M${x - 30} ${y + 18} q30 -46 60 0 Z" fill="#b9a77e" stroke="#4a3c26" stroke-width="4"/></g>`; }).join(''); }
+function tmLeftMarks(id) { const p = S && S.tam; if (!p || !p.left) return ''; const R = TAM.api && TAM.api.ROOMS[id]; if (!R) return ''; return Object.keys(p.left).filter(k => p.left[k] === id).map((k, i) => { const x = R.start.x + 110 + i * 26, y = R.start.y - 20; return `<g><ellipse cx="${x}" cy="${y + 24}" rx="58" ry="14" fill="#000" opacity=".4"/><path d="M${x - 48} ${y + 20} q48 -78 96 0 Z" fill="#e8d6a8" stroke="#4a3c26" stroke-width="6"/><path d="M${x - 10} ${y - 36} l10 -14 l10 14" fill="none" stroke="#4a3c26" stroke-width="6"/></g>`;      /* a reed-cloth bundle, knotted at the top */ }).join(''); }
 function tmLeave(k) { const p = TM(); if (k === 'grains') return tmGrainsHere();      /* setting Fessk's grains down is the quest itself */
   if (k === 'stones') return tmSay('The weight stones belong to the lift. You keep them for the lift.');      /* DRAFT */
   if (!p.left) p.left = {}; tmDrop(k); p.left[k] = p.room; save(); TAM.sig = ''; tmRefresh(); tmSay(`You put down ${tmItemName(k)}.`); }      /* DRAFT */
@@ -15559,7 +15559,7 @@ function tmDo(verb, rest, out) { const p = TM(), words = rest.filter(x => ['the'
   if (V === 'talk') return out(TMLIVING[t[0]] ? 'It is listening.' : `The ${nm} does not answer.`);
   if (V === 'open') return out(`The ${nm} does not open.`);
   if (V === 'push' || V === 'pull') return out(`You ${V} the ${nm}. It does not move.`);
-  if (V === 'eat') return out(`You do not eat the ${nm}. You may need it.`);
+  if (V === 'eat') return out(`You cannot eat the ${nm}.`);
   if (V === 'hum') return out('You hum, low and steady. Nothing here answers.');
   if (V === 'turn') return out(`The ${nm} does not turn.`);
   return out(`You cannot use the ${nm} on its own. Look at it closely, or try something from your Bag on it.`); }      /* DRAFT */
