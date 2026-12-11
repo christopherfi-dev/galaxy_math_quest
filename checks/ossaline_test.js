@@ -12,6 +12,9 @@
 //      throat, the far edge, the Rim Ledge's mist, Ivet's strips (short, long, right), g turnings as fires (5g, then the batches example
 //      and a fresh g), the salt crust, the water skin, a pour at the wrong moment and the right one, Kettle pegged back, Grumble's next fire
 //      (the four-turning's answer, the loaves example, a fresh K), a wrong reason, the right one, the keepsake card, "pattern" in the word book.
+//   K. [140.1] The teacher's record (S.log): one row when each puzzle (P1 to P5) is done, with its try, its help and its numbers; never a
+//      "started" row; the Mission report lists a puzzle started and not done (osReportOpen); an old save gets one row for each puzzle
+//      already done, "done (before this record began)", once. (E, F and J check the rows their play writes.)
 //   H. Every line Ossaline says fits the 107 px words box at 1180x745, 820x1180 and on a phone (390x844).
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), OUT = process.argv[2];
@@ -106,7 +109,13 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     want(`E ${seed}: the example ends, a fresh fire`, /new fire/.test(await t.last()), await t.last()); await t.press('Back to the wheel');
     const q2 = await p.evaluate(() => { const N = osNum(OSP()).N; return { N, four: osAt(OS_FOUR, N) }; });
     want(`E ${seed}: a fresh N after the example`, q2.N !== q.N, [q.N, q2.N]);
+    const open1 = await p.evaluate(() => osReportOpen().find(r => r.what === 'Ossaline: the new turning'));
+    want(`E ${seed}: [140.1] the report lists P1 started, not done, with its misses and help (and no maths named)`, !!open1 && open1.result === 'started, not done yet; 2 misses, help shown once' && open1.skill === 'Shown when it is done', open1);
+    want(`E ${seed}: [140.1] nothing in S.log before P1 is done`, await p.evaluate(() => !S.log.some(l => /^Ossaline/.test(l.what))));
     await t.k('c_' + q2.four); want(`E ${seed}: the right carving solves P1`, await p.evaluate(() => OSP().p1.solved), await t.last());
+    const row1 = await p.evaluate(() => S.log.filter(l => l.what === 'Ossaline: the new turning'));
+    want(`E ${seed}: [140.1] one S.log row for P1: try 3, help once, fire N and its spout`, row1.length === 1 && row1[0].result === `done on try 3, help shown once; fire ${q2.N}: ${await p.evaluate(k => OS_SP[k].name, q2.four)}` && row1[0].tries === 3 && row1[0].need === 1 && /3\.OA\.9/.test(row1[0].skill), row1);
+    want(`E ${seed}: [140.1] P1 no longer listed as open`, await p.evaluate(() => !osReportOpen().some(r => r.what === 'Ossaline: the new turning')));
     want(`D E ${seed}: no page errors`, errs.length === 0, errs); await ctx.close(); }
 
   // ---------- F. P2 for each kind ----------
@@ -129,6 +138,8 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     await t.press(await p.evaluate(k => OS_WHY[k], kind)); await t.press('Go on'); await t.press('Go on');
     want(`F ${kind}: the slice ends`, await p.evaluate(() => lines.some(l => /take the turning across/.test(l.text || ''))), await t.last());
     want(`F ${kind}: "even" in the word book`, await p.evaluate(() => !!(S.words && S.words.even)));
+    const row2 = await p.evaluate(() => S.log.filter(l => l.what === 'Ossaline: Yawn\'s fires'));
+    want(`F ${kind}: [140.1] one S.log row for P2: try 4 (two wrong yes/no, one wrong reason), help once, fire M and the answer`, row2.length === 1 && row2[0].result === `done on try 4, help shown once; fire ${M2}: ${kind === 'four' ? 'yes, Yawn fires' : 'no'}, and why`, row2);
     want(`F ${kind}: no page errors`, errs.length === 0, errs); await ctx.close(); }
 
   // ---------- G. close and reopen ----------
@@ -189,10 +200,35 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
     want(`J ${seed}: the keepsake card`, await p.evaluate(() => (S.cards || []).some(c => c && c.id === 'OS-TURNING')));
     want(`J ${seed}: "pattern" in the word book, said just after`, await p.evaluate(() => !!(S.words && S.words.pattern)) && await p.evaluate(() => lines.some(l => /A pattern, and it holds/.test(l.text || ''))));
     want(`J ${seed}: the gatherers home, golden bread`, await p.evaluate(() => OSP().f.home && lines.some(l => /Golden!/.test(l.text || ''))));
+    const rowsJ = await p.evaluate(() => S.log.filter(l => /^Ossaline/.test(l.what)).map(l => [l.what, l.result, l.tries]));
+    const gK = await p.evaluate(() => { const q = osNum(OSP()); return { g: q.g, K: q.K, st: q.start, nx: osGrumbleNext(q.K, 5) }; });
+    want(`J ${seed}: [140.1] three S.log rows, P3, P4 and P5, once each (P1 and P2 were set up, not played)`, rowsJ.length === 3 && rowsJ.map(r => r[0]).join('|') === 'Ossaline: across the Flats|Ossaline: the gatherers\' strip|Ossaline: Little Kettle', rowsJ);
+    want(`J ${seed}: [140.1] P3: try 3, Corvel's pointer counted as help, the child's start`, rowsJ[0] && rowsJ[0][1] === `done on try 3, help shown once; three fires crossed, from fire ${gK.st}`, rowsJ[0]);
+    want(`J ${seed}: [140.1] P4: try 5, help once, g turnings and 4g fires`, rowsJ[1] && rowsJ[1][1] === `done on try 5, help shown once; ${gK.g} turnings of four: ${4 * gK.g} fires`, rowsJ[1]);
+    want(`J ${seed}: [140.1] P5: try 5, help once, K and Grumble's next fire`, rowsJ[2] && rowsJ[2][1] === `done on try 5, help shown once; last fire ${gK.K}: Grumble next on ${gK.nx}, and why`, rowsJ[2]);
+    want(`J ${seed}: [140.1] nothing open in the report once all is done`, await p.evaluate(() => osReportOpen().length === 0), await p.evaluate(() => osReportOpen()));
     await t.place('os11'); await p.evaluate(() => { OSP().f.ledgeSeen = false; save(); osArrive('os11'); closeToy(); osSpot('toOS12'); }); want(`J ${seed}: the Rim Ledge: Grumble's mist`, await t.press('Wait for it to clear'));
     want(`J ${seed}: the mist clears`, /path is clear/.test(await t.last()) && await p.evaluate(() => !OSP().f.ledgeMist), await t.last());
     (await p.evaluate(() => lines.map(l => l.text || ''))).forEach(x => { if (x.length >= 20) SAID.add(x); });
     want(`J ${seed}: no page errors`, errs.length === 0, errs); await ctx.close(); }
+
+  // ---------- K. [140.1] the teacher's record: an old save, the open rows, the Mission report ----------
+  if (!ONLY || ONLY.includes('K')) { const { ctx, p, errs } = await open(1180, 745); await go(p, 77); const t = T(p);
+    const k1 = await p.evaluate(() => { const o = JSON.parse(JSON.stringify(OSP())); delete o.rec; Object.assign(o.f, { asked: true, p1done: true, cross1: true, cross2: true, kettleBack: true, home: true });
+      o.p1.done = o.p1.solved = o.p1.wheel = true; o.p2.solved = true; o.p4.done = true; o.p5.done = true; S.oss = o; S.log = S.log.filter(l => !/^Ossaline/.test(l.what)); OSP(); OSP(); save();
+      return S.log.filter(l => /^Ossaline/.test(l.what)).map(l => [l.what, l.result, l.tries, l.need]); });
+    want('K an old save with all five done: five rows, once each, "done (before this record began)"', k1.length === 5 && k1.every(r => r[1] === 'done (before this record began)' && r[2] === 1 && r[3] === 1) && new Set(k1.map(r => r[0])).size === 5, k1);
+    await p.reload(); await sleep(1500); await t.read();
+    want('K after a reload: still five rows, none twice', await p.evaluate(() => S.log.filter(l => /^Ossaline/.test(l.what)).length) === 5);
+    const k2 = await p.evaluate(() => { const o = JSON.parse(JSON.stringify(OSP())); delete o.rec; o.p1.solved = true; o.p2.solved = false; o.f.cross1 = false; o.p4.done = false; o.p5.done = false; S.oss = o; S.log = S.log.filter(l => !/^Ossaline/.test(l.what)); OSP(); return S.log.filter(l => /^Ossaline/.test(l.what)).map(l => l.what); });
+    want('K an old save with P1 done only: one row, P1', k2.length === 1 && k2[0] === 'Ossaline: the new turning', k2);
+    await t.place('os05'); await p.evaluate(() => { closeToy(); OSP().f.asked = true; OSP().p1.done = OSP().p1.wheel = true; osSpot('quenna'); }); await t.read(); await t.press('Yes'); await t.press('No');
+    const k3 = await p.evaluate(() => ({ open: osReportOpen(), log: S.log.filter(l => /^Ossaline/.test(l.what)).length, rec: OSP().rec.p2 }));
+    want('K P2 started with misses: the report lists it, S.log does not', k3.log === 1 && k3.open.length === 1 && k3.open[0].what === 'Ossaline: Yawn\'s fires' && /^started, not done yet; [12] miss/.test(k3.open[0].result) && !!k3.rec.start, k3);
+    const k4 = await p.evaluate(() => { closeToy(); osJobClose(); showEnding(); const tx = $('report').textContent; $('report').hidden = true; return /Ossaline: the new turning/.test(tx) && /Ossaline: Yawn's fires/.test(tx) && /started, not done yet/.test(tx); });
+    want('K the Mission report shows the done row and the open one', k4);
+    want('K no quest: true on any Ossaline row yet (the battle rule is about to change)', await p.evaluate(() => !S.log.some(l => /^Ossaline/.test(l.what) && l.quest)));
+    want('K no page errors', errs.length === 0, errs); await ctx.close(); }
 
   // ---------- H. every line fits the words box ----------
   if (!ONLY || ONLY.includes('H')) for (const [w, h] of [[1180, 745], [820, 1180], [390, 844]]) { const { ctx, p } = await open(w, h); await go(p);
