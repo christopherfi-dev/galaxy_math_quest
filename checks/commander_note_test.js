@@ -11,7 +11,7 @@ const FILE = 'file://' + (process.env.GAME ? path.resolve(process.env.GAME) : pa
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), who = `${name}, story ${told ? 'told' : 'not told'}`;
     p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-flyin', 'off'); localStorage.setItem('gmq-words', 'open'); } catch (e) {} });
-    await p.goto(FILE); await p.waitForTimeout(600);
+    await p.goto(FILE); await p.waitForTimeout(3300);      /* [143.2.1] past the 142.1 save hold (a game with no progress holds its saves for 3 s after it opens), so the save below is written */
     await p.evaluate(t => { skipIntro(); S.storyTold = t; save(); sessionStorage.setItem('gmq-net-note', 'Your Commander changed your game.'); }, told);
     await p.reload(); await p.waitForTimeout(900);
     const r = await p.evaluate(() => ({ first: (lines.find(l => l && l.text) || {}).text || '', all: lines.map(l => l.text || '').filter(Boolean), left: sessionStorage.getItem('gmq-net-note') }));
