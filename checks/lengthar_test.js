@@ -82,7 +82,7 @@ const path = require('path');
       await answer(len); await p.waitForTimeout(150);
       if (i === 2) { await p.click('#leave'); await p.waitForTimeout(200); await p.reload(); await p.waitForTimeout(800);
         ok(await p.evaluate(() => S.mode === 'len' && LEN().sc === 'hall' && LEN().i === 3 && LEN().meas.length === 3), 'after closing the game, three things are still measured'); await say('use bench'); } }
-    ok(await p.evaluate(() => LEN().done.hall && !widget), 'eight things measured'); expect(await lastN(2), /Eight true lengths/, 'the hall is done');
+    ok(await p.evaluate(() => LEN().done.hall && !widget), 'eight things measured'); expect(await lastN(2), /Eight true numbers/, 'the hall is done');
     // ---- the Matrix
     await say('go east'); await say('use matrix'); await wide('the Matrix'); await shot('7_matrix');
     { const v = await V(), X = k => 80 + k * 110;
