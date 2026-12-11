@@ -681,3 +681,9 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - on 10,000 seeds: four different tags, the right one 2 × (w + h), and its place among the four varied (each place at least 15%).
 
 - `node checks/ossaline_pictures.js [outdir]` — [142] pictures of each Ossaline slice-2 job at 1180x745, 820x1180 and 390x844 (number pad open on the phone) into proposals/pictures_ossaline_142/. `OS_ONLY=J node checks/ossaline_test.js` runs one part of the Ossaline test (A, B, D, F, G, J, H).
+- **Version 142.1 (the builder):** `save_guard_test.js` 20 checks. New:
+  - the store empty at boot: writes held, then a reload into the child's game;
+  - the 'storage' event;
+  - a child with progress: nothing held;
+  - a new child closing within 3 s: only the opening lost.
+- **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.
