@@ -1,0 +1,1811 @@
+[
+ {
+  "name": "game: first screen (station)",
+  "page": "prototypes/kis_station_sketch.html",
+  "dom": 7551,
+  "tapWorks": 8372,
+  "firstPicture": 8801,
+  "allPictures": 9612,
+  "pictures": 8,
+  "pictureKB": 256,
+  "htmlKB": 1057,
+  "list": [
+   {
+    "url": "docs/rooms/img/cadet_4_front.webp",
+    "kb": 33,
+    "done": 8806
+   },
+   {
+    "url": "docs/rooms/img/cadet_6_front.webp",
+    "kb": 33,
+    "done": 8809
+   },
+   {
+    "url": "docs/rooms/img/cadet_8_front.webp",
+    "kb": 33,
+    "done": 9612
+   },
+   {
+    "url": "docs/rooms/img/cadet_2_front.webp",
+    "kb": 32,
+    "done": 8804
+   },
+   {
+    "url": "docs/rooms/img/cadet_7_front.webp",
+    "kb": 32,
+    "done": 9224
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_front.webp",
+    "kb": 31,
+    "done": 8801
+   },
+   {
+    "url": "docs/rooms/img/cadet_3_front.webp",
+    "kb": 31,
+    "done": 8805
+   },
+   {
+    "url": "docs/rooms/img/cadet_5_front.webp",
+    "kb": 31,
+    "done": 8808
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "Tally Station",
+  "page": "prototypes/kis_station_sketch.html",
+  "dom": 7939,
+  "tapWorks": 355,
+  "firstPicture": 5297,
+  "allPictures": 45491,
+  "pictures": 91,
+  "pictureKB": 8179,
+  "htmlKB": 1057,
+  "list": [
+   {
+    "url": "docs/rooms/img/r08_lit_2360.webp",
+    "kb": 423,
+    "done": 31796
+   },
+   {
+    "url": "docs/rooms/img/r08_dark_2360.webp",
+    "kb": 371,
+    "done": 29994
+   },
+   {
+    "url": "docs/rooms/img/r05_lit_2360.webp",
+    "kb": 358,
+    "done": 21566
+   },
+   {
+    "url": "docs/rooms/img/r01_lit_2360.webp",
+    "kb": 300,
+    "done": 10085
+   },
+   {
+    "url": "docs/rooms/img/r05_dark_2360.webp",
+    "kb": 298,
+    "done": 17860
+   },
+   {
+    "url": "docs/rooms/img/r04_lit_2360.webp",
+    "kb": 291,
+    "done": 17293
+   },
+   {
+    "url": "docs/rooms/img/r14_lit_2360.webp",
+    "kb": 255,
+    "done": 40533
+   },
+   {
+    "url": "docs/rooms/img/r03_lit_2360.webp",
+    "kb": 249,
+    "done": 14485
+   },
+   {
+    "url": "docs/rooms/img/r10_lit_2360.webp",
+    "kb": 243,
+    "done": 32127
+   },
+   {
+    "url": "docs/rooms/img/r14_dark_2360.webp",
+    "kb": 243,
+    "done": 40005
+   },
+   {
+    "url": "docs/rooms/img/r07_lit_2360.webp",
+    "kb": 238,
+    "done": 24078
+   },
+   {
+    "url": "docs/rooms/img/r01_dark_2360.webp",
+    "kb": 231,
+    "done": 7952
+   },
+   {
+    "url": "docs/rooms/img/r04_dark_2360.webp",
+    "kb": 228,
+    "done": 15245
+   },
+   {
+    "url": "docs/rooms/img/r12_lit_2360.webp",
+    "kb": 226,
+    "done": 36043
+   },
+   {
+    "url": "docs/rooms/img/r02_lit_2360.webp",
+    "kb": 225,
+    "done": 7751
+   },
+   {
+    "url": "docs/rooms/img/r09_lit_2360.webp",
+    "kb": 218,
+    "done": 28768
+   },
+   {
+    "url": "docs/rooms/img/r10_dark_2360.webp",
+    "kb": 218,
+    "done": 29597
+   },
+   {
+    "url": "docs/rooms/img/docking_lit_2360.webp",
+    "kb": 213,
+    "done": 7307
+   },
+   {
+    "url": "docs/rooms/img/r06_lit_2360.webp",
+    "kb": 204,
+    "done": 20987
+   },
+   {
+    "url": "docs/rooms/img/r09_dark_2360.webp",
+    "kb": 201,
+    "done": 27668
+   },
+   {
+    "url": "docs/rooms/img/r13_lit_2360.webp",
+    "kb": 201,
+    "done": 36457
+   },
+   {
+    "url": "docs/rooms/img/r07_dark_2360.webp",
+    "kb": 199,
+    "done": 22461
+   },
+   {
+    "url": "docs/rooms/img/r12_dark_2360.webp",
+    "kb": 197,
+    "done": 34382
+   },
+   {
+    "url": "docs/rooms/img/r13_dark_2360.webp",
+    "kb": 192,
+    "done": 35802
+   },
+   {
+    "url": "docs/rooms/img/r03_dark_2360.webp",
+    "kb": 183,
+    "done": 11285
+   },
+   {
+    "url": "docs/rooms/img/r02_dark_2360.webp",
+    "kb": 179,
+    "done": 6312
+   },
+   {
+    "url": "docs/rooms/img/r06_dark_2360.webp",
+    "kb": 157,
+    "done": 16384
+   },
+   {
+    "url": "docs/rooms/img/docking_dark_2360.webp",
+    "kb": 151,
+    "done": 5297
+   },
+   {
+    "url": "docs/rooms/img/hangar_lit_1344.webp",
+    "kb": 105,
+    "done": 39850
+   },
+   {
+    "url": "docs/rooms/img/entry_lit_1344.webp",
+    "kb": 91,
+    "done": 38794
+   },
+   {
+    "url": "docs/rooms/img/hangar_dark_1344.webp",
+    "kb": 85,
+    "done": 38882
+   },
+   {
+    "url": "docs/rooms/img/entry_dark_1344.webp",
+    "kb": 65,
+    "done": 36690
+   },
+   {
+    "url": "docs/rooms/img/c5_dry_corn.webp",
+    "kb": 61,
+    "done": 41965
+   },
+   {
+    "url": "docs/rooms/img/c5_dry_a.webp",
+    "kb": 52,
+    "done": 41639
+   },
+   {
+    "url": "docs/rooms/img/c8_present_red.webp",
+    "kb": 50,
+    "done": 43757
+   },
+   {
+    "url": "docs/rooms/img/c5_dry_b.webp",
+    "kb": 47,
+    "done": 41835
+   },
+   {
+    "url": "docs/rooms/img/c8_map_right.webp",
+    "kb": 41,
+    "done": 42903
+   },
+   {
+    "url": "docs/rooms/img/c8_map_left.webp",
+    "kb": 40,
+    "done": 42600
+   },
+   {
+    "url": "docs/rooms/img/c8_present_green.webp",
+    "kb": 40,
+    "done": 43692
+   },
+   {
+    "url": "docs/rooms/img/c3b_firstaid.webp",
+    "kb": 35,
+    "done": 42923
+   },
+   {
+    "url": "docs/rooms/img/c4_sit.webp",
+    "kb": 32,
+    "done": 40039
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_2.webp",
+    "kb": 30,
+    "done": 44730
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_1.webp",
+    "kb": 30,
+    "done": 45491
+   },
+   {
+    "url": "docs/rooms/img/c6_sticky.webp",
+    "kb": 29,
+    "done": 40861
+   },
+   {
+    "url": "docs/rooms/img/c3b_cocoa.webp",
+    "kb": 29,
+    "done": 42468
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_1.webp",
+    "kb": 29,
+    "done": 44407
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_3.webp",
+    "kb": 29,
+    "done": 44752
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_4.webp",
+    "kb": 29,
+    "done": 44784
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_back.webp",
+    "kb": 28,
+    "done": 37708
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_4.webp",
+    "kb": 27,
+    "done": 45415
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_3.webp",
+    "kb": 27,
+    "done": 45473
+   },
+   {
+    "url": "docs/rooms/img/c8_present_blue.webp",
+    "kb": 26,
+    "done": 43436
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_1.webp",
+    "kb": 26,
+    "done": 44782
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_2.webp",
+    "kb": 26,
+    "done": 44753
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_3.webp",
+    "kb": 26,
+    "done": 44890
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_4.webp",
+    "kb": 26,
+    "done": 45457
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_2.webp",
+    "kb": 25,
+    "done": 8251
+   },
+   {
+    "url": "docs/rooms/img/c3b_notebook.webp",
+    "kb": 25,
+    "done": 40422
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_left.webp",
+    "kb": 23,
+    "done": 38630
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_right.webp",
+    "kb": 23,
+    "done": 39473
+   },
+   {
+    "url": "docs/rooms/img/c8_beeper.webp",
+    "kb": 21,
+    "done": 43671
+   },
+   {
+    "url": "docs/rooms/img/c8_recorder.webp",
+    "kb": 20,
+    "done": 43607
+   },
+   {
+    "url": "docs/rooms/img/c3_spare_parts.webp",
+    "kb": 19,
+    "done": 40858
+   },
+   {
+    "url": "docs/rooms/img/robot.webp",
+    "kb": 18,
+    "done": 39524
+   },
+   {
+    "url": "docs/rooms/img/c3_peas.webp",
+    "kb": 18,
+    "done": 40328
+   },
+   {
+    "url": "docs/rooms/img/c3_watering_can.webp",
+    "kb": 18,
+    "done": 41364
+   },
+   {
+    "url": "docs/rooms/img/tin.webp",
+    "kb": 16,
+    "done": 41491
+   },
+   {
+    "url": "docs/rooms/img/c8_card.webp",
+    "kb": 16,
+    "done": 43202
+   },
+   {
+    "url": "docs/rooms/img/c3_clipboard.webp",
+    "kb": 13,
+    "done": 42446
+   },
+   {
+    "url": "docs/rooms/img/c3_seed_packet.webp",
+    "kb": 13,
+    "done": 42544
+   },
+   {
+    "url": "docs/rooms/img/c3_padlock.webp",
+    "kb": 12,
+    "done": 41366
+   },
+   {
+    "url": "docs/rooms/img/c3_mug.webp",
+    "kb": 11,
+    "done": 41849
+   },
+   {
+    "url": "docs/rooms/img/c5_sprout.webp",
+    "kb": 7,
+    "done": 40863
+   },
+   {
+    "url": "docs/rooms/img/grow_light_off.webp",
+    "kb": 3,
+    "done": 43434
+   },
+   {
+    "url": "docs/rooms/img/bike_chart.webp",
+    "kb": 3,
+    "done": 43692
+   },
+   {
+    "url": "docs/rooms/img/plant_gone_dark.webp",
+    "kb": 2,
+    "done": 18133
+   },
+   {
+    "url": "docs/rooms/img/plant_gone_lit.webp",
+    "kb": 2,
+    "done": 18138
+   },
+   {
+    "url": "docs/rooms/img/tray_gone_dark.webp",
+    "kb": 2,
+    "done": 32132
+   },
+   {
+    "url": "docs/rooms/img/tray_gone_lit.webp",
+    "kb": 2,
+    "done": 32359
+   },
+   {
+    "url": "docs/rooms/img/vitamins_gone_dark.webp",
+    "kb": 2,
+    "done": 32361
+   },
+   {
+    "url": "docs/rooms/img/vitamins_gone_lit.webp",
+    "kb": 2,
+    "done": 32483
+   },
+   {
+    "url": "docs/rooms/img/slippers_left_gone_dark.webp",
+    "kb": 1,
+    "done": 15528
+   },
+   {
+    "url": "docs/rooms/img/slippers_left_gone_lit.webp",
+    "kb": 1,
+    "done": 15646
+   },
+   {
+    "url": "docs/rooms/img/slippers_right_gone_dark.webp",
+    "kb": 1,
+    "done": 15837
+   },
+   {
+    "url": "docs/rooms/img/slippers_right_gone_lit.webp",
+    "kb": 1,
+    "done": 16012
+   },
+   {
+    "url": "docs/rooms/img/common_mug_gone_dark.webp",
+    "kb": 1,
+    "done": 17494
+   },
+   {
+    "url": "docs/rooms/img/common_mug_gone_lit.webp",
+    "kb": 1,
+    "done": 17673
+   },
+   {
+    "url": "docs/rooms/img/counter_tin_gone_dark.webp",
+    "kb": 1,
+    "done": 27899
+   },
+   {
+    "url": "docs/rooms/img/counter_tin_gone_lit.webp",
+    "kb": 1,
+    "done": 28069
+   },
+   {
+    "url": "docs/rooms/img/grow_timer.webp",
+    "kb": 1,
+    "done": 43629
+   },
+   {
+    "url": "docs/rooms/img/height_marks.webp",
+    "kb": 1,
+    "done": 43758
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "Chronosia",
+  "page": "prototypes/kis_station_sketch.html",
+  "dom": 7859,
+  "tapWorks": 500,
+  "firstPicture": 3385,
+  "allPictures": 98342,
+  "pictures": 228,
+  "pictureKB": 5361,
+  "htmlKB": 1057,
+  "list": [
+   {
+    "url": "docs/rooms/img/kx8_weeping.png",
+    "kb": 417,
+    "done": 18474
+   },
+   {
+    "url": "docs/rooms/img/kx8_twisted.png",
+    "kb": 413,
+    "done": 29923
+   },
+   {
+    "url": "docs/rooms/img/kd3_2360.jpg",
+    "kb": 410,
+    "done": 28921
+   },
+   {
+    "url": "docs/rooms/img/kd1_2360.jpg",
+    "kb": 362,
+    "done": 23771
+   },
+   {
+    "url": "docs/rooms/img/kx8_birch.png",
+    "kb": 340,
+    "done": 24634
+   },
+   {
+    "url": "docs/rooms/img/ct1_2360.jpg",
+    "kb": 324,
+    "done": 10995
+   },
+   {
+    "url": "docs/rooms/img/kx2_sit.png",
+    "kb": 311,
+    "done": 28797
+   },
+   {
+    "url": "docs/rooms/img/kx8_pine.png",
+    "kb": 309,
+    "done": 13475
+   },
+   {
+    "url": "docs/rooms/img/kx8_pinkbush.png",
+    "kb": 270,
+    "done": 26505
+   },
+   {
+    "url": "docs/rooms/img/kx4_digger_sit.png",
+    "kb": 240,
+    "done": 18827
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.png",
+    "kb": 191,
+    "done": 9748
+   },
+   {
+    "url": "docs/rooms/img/kx8_flowers.png",
+    "kb": 187,
+    "done": 11878
+   },
+   {
+    "url": "docs/rooms/img/kx4_digger_peek.png",
+    "kb": 165,
+    "done": 15830
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.png",
+    "kb": 162,
+    "done": 9405
+   },
+   {
+    "url": "docs/rooms/img/kx3_leaf_gold.png",
+    "kb": 159,
+    "done": 5717
+   },
+   {
+    "url": "docs/rooms/img/kx8_boulder.png",
+    "kb": 146,
+    "done": 14607
+   },
+   {
+    "url": "docs/rooms/img/kx3_leaf_green.png",
+    "kb": 134,
+    "done": 4942
+   },
+   {
+    "url": "docs/rooms/img/robot.png",
+    "kb": 107,
+    "done": 3984
+   },
+   {
+    "url": "docs/rooms/img/kx8_rocks.png",
+    "kb": 89,
+    "done": 17680
+   },
+   {
+    "url": "docs/rooms/img/kx3_cloud_b.png",
+    "kb": 85,
+    "done": 3428
+   },
+   {
+    "url": "docs/rooms/img/kx3_cloud_a.png",
+    "kb": 84,
+    "done": 3385
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_2.webp",
+    "kb": 30,
+    "done": 27530
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_1.webp",
+    "kb": 30,
+    "done": 29509
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_1.webp",
+    "kb": 29,
+    "done": 26821
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_3.webp",
+    "kb": 29,
+    "done": 27607
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_4.webp",
+    "kb": 29,
+    "done": 27935
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_back.webp",
+    "kb": 28,
+    "done": 24837
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 28,
+    "done": 98342
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_4.webp",
+    "kb": 27,
+    "done": 29425
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_3.webp",
+    "kb": 27,
+    "done": 29611
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_1.webp",
+    "kb": 26,
+    "done": 28518
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_2.webp",
+    "kb": 26,
+    "done": 28585
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_3.webp",
+    "kb": 26,
+    "done": 28853
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_4.webp",
+    "kb": 26,
+    "done": 29637
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_2.webp",
+    "kb": 25,
+    "done": 10393
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 24,
+    "done": 26436
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_left.webp",
+    "kb": 23,
+    "done": 25514
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_right.webp",
+    "kb": 23,
+    "done": 25726
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_down.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   },
+   {
+    "url": "docs/rooms/img/kx3_bird_up.webp",
+    "kb": 0
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "Tamber",
+  "page": "prototypes/kis_station_sketch.html",
+  "dom": 7811,
+  "tapWorks": 429,
+  "firstPicture": 1407,
+  "allPictures": 8727,
+  "pictures": 19,
+  "pictureKB": 1470,
+  "htmlKB": 1057,
+  "list": [
+   {
+    "url": "docs/rooms/img/tm_ts02_2360.jpg",
+    "kb": 461,
+    "done": 8727
+   },
+   {
+    "url": "docs/rooms/img/tm_ts01_2360.jpg",
+    "kb": 421,
+    "done": 8431
+   },
+   {
+    "url": "docs/rooms/img/robot.png",
+    "kb": 107,
+    "done": 3717
+   },
+   {
+    "url": "docs/rooms/img/tp3_chip.png",
+    "kb": 77,
+    "done": 2914
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_2.webp",
+    "kb": 30,
+    "done": 3553
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_1.webp",
+    "kb": 30,
+    "done": 5699
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_1.webp",
+    "kb": 29,
+    "done": 3534
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_3.webp",
+    "kb": 29,
+    "done": 3974
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_4.webp",
+    "kb": 29,
+    "done": 4616
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_back.webp",
+    "kb": 28,
+    "done": 1484
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_4.webp",
+    "kb": 27,
+    "done": 5527
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_3.webp",
+    "kb": 27,
+    "done": 5676
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_1.webp",
+    "kb": 26,
+    "done": 4549
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_2.webp",
+    "kb": 26,
+    "done": 4674
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_3.webp",
+    "kb": 26,
+    "done": 4895
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_4.webp",
+    "kb": 26,
+    "done": 5803
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_2.webp",
+    "kb": 25,
+    "done": 1407
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_left.webp",
+    "kb": 23,
+    "done": 2302
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_right.webp",
+    "kb": 23,
+    "done": 2381
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "Orrindell",
+  "page": "prototypes/kis_station_sketch.html",
+  "dom": 7778,
+  "tapWorks": 362,
+  "firstPicture": 471,
+  "allPictures": 3350,
+  "pictures": 18,
+  "pictureKB": 511,
+  "htmlKB": 1057,
+  "list": [
+   {
+    "url": "docs/rooms/img/robot.png",
+    "kb": 107,
+    "done": 2438
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_2.webp",
+    "kb": 30,
+    "done": 2360
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_1.webp",
+    "kb": 30,
+    "done": 3350
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_1.webp",
+    "kb": 29,
+    "done": 2344
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_3.webp",
+    "kb": 29,
+    "done": 2379
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_4.webp",
+    "kb": 29,
+    "done": 2381
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_back.webp",
+    "kb": 28,
+    "done": 1165
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_4.webp",
+    "kb": 27,
+    "done": 3314
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_3.webp",
+    "kb": 27,
+    "done": 3334
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_1.webp",
+    "kb": 26,
+    "done": 2312
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_2.webp",
+    "kb": 26,
+    "done": 3001
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_3.webp",
+    "kb": 26,
+    "done": 3224
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_4.webp",
+    "kb": 26,
+    "done": 3334
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_2.webp",
+    "kb": 25,
+    "done": 1129
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_left.webp",
+    "kb": 23,
+    "done": 1062
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_right.webp",
+    "kb": 23,
+    "done": 1204
+   },
+   {
+    "url": "docs/rooms/img/or_or01_2360.jpg",
+    "kb": 0,
+    "done": 471
+   },
+   {
+    "url": "docs/rooms/img/or_or02_2360.jpg",
+    "kb": 0,
+    "done": 471
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "Ossaline",
+  "page": "prototypes/kis_station_sketch.html",
+  "dom": 7274,
+  "tapWorks": 442,
+  "firstPicture": 933,
+  "allPictures": 4838,
+  "pictures": 19,
+  "pictureKB": 764,
+  "htmlKB": 1057,
+  "list": [
+   {
+    "url": "docs/rooms/img/os_os02_2360.jpg",
+    "kb": 135,
+    "done": 4341
+   },
+   {
+    "url": "docs/rooms/img/os_os01_2360.jpg",
+    "kb": 108,
+    "done": 3486
+   },
+   {
+    "url": "docs/rooms/img/robot.png",
+    "kb": 107,
+    "done": 3438
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_2.webp",
+    "kb": 30,
+    "done": 3288
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_1.webp",
+    "kb": 30,
+    "done": 4793
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_1.webp",
+    "kb": 29,
+    "done": 3270
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_3.webp",
+    "kb": 29,
+    "done": 3289
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_F_4.webp",
+    "kb": 29,
+    "done": 4322
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_back.webp",
+    "kb": 28,
+    "done": 1490
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_4.webp",
+    "kb": 27,
+    "done": 4427
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_3.webp",
+    "kb": 27,
+    "done": 4822
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_1.webp",
+    "kb": 26,
+    "done": 4266
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_2.webp",
+    "kb": 26,
+    "done": 4230
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_B_3.webp",
+    "kb": 26,
+    "done": 4360
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_4.webp",
+    "kb": 26,
+    "done": 4838
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_walk_R_2.webp",
+    "kb": 25,
+    "done": 1398
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_left.webp",
+    "kb": 23,
+    "done": 1766
+   },
+   {
+    "url": "docs/rooms/img/cadet_1_right.webp",
+    "kb": 23,
+    "done": 2117
+   },
+   {
+    "url": "docs/rooms/img/os_kid.png",
+    "kb": 10,
+    "done": 933
+   }
+  ],
+  "err": null
+ }
+]

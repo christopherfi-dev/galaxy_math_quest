@@ -2,7 +2,7 @@
 // Throttled to about 1.5 Mbps down, 0.75 Mbps up, 150 ms round trip, and a CPU 4 times slower; every run from a cold cache.
 // Served locally with gzip for text (as GitHub Pages serves it). Nothing outside this machine is contacted: every other host is blocked.
 // For each place: time to the first picture, time to the first tap that works, and every picture the place loads (size, and when it finished).
-// Run: NODE_PATH=/opt/node-tools/node_modules [DPR=2] node checks/load_time_measure.js [out.json]   (DPR=2 is an iPad's screen: the painted worlds then load their 2360-wide pictures)
+// Run: NODE_PATH=/opt/node-tools/node_modules [DPR=2] [ONLY=Tally,Tamber] node checks/load_time_measure.js [out.json]   (DPR=2 is an iPad's screen: the painted worlds then load their 2360-wide pictures)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.resolve(__dirname, '..'), OUT = process.argv[2] || '/tmp/load_time.json';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.woff2': 'font/woff2' };
@@ -27,7 +27,8 @@ const PLACES = [
   ['a small world', 'prototypes/kis_station_sketch.html', "skipIntro(); S.ended = true; landWorld('A')", 'look'] ];
 (async () => { await new Promise(r => server.listen(0, '127.0.0.1', r)); const PORT = server.address().port, BASE = `http://127.0.0.1:${PORT}/`;
   const b = await chromium.launch(), out = [];
-  for (const [name, page, enter, tap] of PLACES) for (const vp of [[1180, 820]]) {
+  const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;      /* [144.4] ONLY=Tamber,Ossaline: only the places whose names start so */
+  for (const [name, page, enter, tap] of PLACES.filter(x => !ONLY || ONLY.some(o => x[0].startsWith(o)))) for (const vp of [[1180, 820]]) {
     const ctx = await b.newContext({ viewport: { width: vp[0], height: vp[1] }, deviceScaleFactor: +(process.env.DPR || 1) }),      /* DPR=2: an iPad's screen */ p = await ctx.newPage();
     await ctx.route(u => !u.href.startsWith(BASE) && !u.href.startsWith('data:') && !u.href.startsWith('blob:'), r => r.abort());      /* no outside host, ever (the class link names a server) */
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; });

@@ -1,5 +1,6 @@
 // Version 144: lines told in parts inside a painted world's puzzle. With the words box hidden (a phone, a puzzle open), every part shows at once in the
 // puzzle's desk (no "Go on" that cannot be reached); with the box shown (both iPad sizes), "Go on" is in it. Tamber's bridge, lift and map frame.
+// [144.4] also: Tally never says the rooms piece's tester sentences ("Not in this test", "A placeholder").
 // Run: NODE_PATH=/opt/node-tools/node_modules node checks/review_144_test.js
 const { chromium } = require('playwright'); const path = require('path');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), bad = []; let n = 0;
@@ -25,5 +26,11 @@ const END = { tmLiftOpen: 'Tap a stone, then tap where it goes.', tmPanesOpen: '
     const r = await p.evaluate(async () => { skipIntro(); try { while (READ.open) readOk(true); } catch (e) {} READ.on = false; closeToy(); sayParts(['The glassmaker says: "The glass is ready. But glass gives no light. The old stone is cracked. It needs a whole glow stone. Ours are only crumbs."', 'Then: the second part.']); await new Promise(r => setTimeout(r, 400)); logMore();
       const g = $('saynext'), P = $('log').parentNode, q = P.getBoundingClientRect(), gb = g && g.getBoundingClientRect(); return { go: !!g, inView: !!gb && gb.bottom <= q.bottom + 1 && gb.top >= q.top, cue: !$('logmore').hidden }; });
     want(`${W}x${H} [144.3] a two-line part: its "Go on" in full view, and no "more" cue over it`, r.go && r.inView && !r.cue, r); }
+  { const p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(); p.on('pageerror', e => errs.push('tally: ' + e.message));      /* [144.4] the rooms piece keeps the test page's six tester sentences; Tally's tSay says the game's own */
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await p.goto(FILE); await sleep(500); try { await p.click('#cadpick [data-cad="6"]', { timeout: 3000 }); } catch (e) {}
+    await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1500);
+    const r = await p.evaluate(() => { const T = ['This way goes on. (Not in this test.)', 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block. (A placeholder.)', 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)', 'A screen on a post. It shows the small ship\'s log. (Not in this test.)', 'Beep. The console says hello. (Launching is not in this test.)', 'The three gauges up close. Each needle shows how full its tank is. (The fuel job is not in this test.)'];
+      return { said: T.map(t => { tSay(t); const l = lines[lines.length - 1]; return l.text || l; }) }; });
+    want('[144.4] Tally: none of the six tester sentences reaches the child (the game says its own)', r.said.length === 6 && r.said.every(t => !/in this test|placeholder/i.test(t)) && r.said[0] === 'This doorway leads on into the station.', r); await p.context().close(); }
   await b.close(); want('no page errors', !errs.length, errs);
   console.log(bad.length ? `FAILED ${bad.length} of ${n}` : `RESULT: PASS (${n} checks)`); process.exit(bad.length ? 1 : 0); })();

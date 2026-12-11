@@ -216,3 +216,52 @@ The sum and difference locks share that box line, but they are another builder's
 - `tamber_test`: the reopen fault only.
 - With the new list, `words_box_fit_check.js` reports 2 lines, the two left above.
 
+
+## 144.4 (load time: the cadet's WebP pictures, and the first screen)
+
+Two of the load-time proposals, built on the main thread's word (11 December). Nothing a child reads is changed. [Proposal, technical]
+
+**1. The cadet in the painted worlds uses its WebP pictures, standing first, walking after.**
+- **Why the worlds loaded PNGs.** The rooms piece already picks WebP, using its own tiny decode test.
+  - Chronosia, Tamber, Orrindell and Ossaline make their copy of the piece and build the stage in the same moment. The test had not answered yet, so the piece asked for the PNG cadet: 15 files, 1.9 MB.
+  - Tally makes its copy when the page opens, so it already had WebP.
+- **Where the fix is.** The piece is the painted rooms thread's test page, byte for byte (`checks/tally_rooms_sync.py`). I did not change it, or anything in `docs/rooms/`.
+  - The game is the only place I changed. Right after each world builds its stage, in the same moment, `rmCadetPics()` swaps every cadet picture to its WebP. The browser has not fetched any of them yet, so it asks for no PNG.
+  - It runs for all five painted worlds: Tally (also when the child picks another cadet), Chronosia, Tamber, Orrindell and Ossaline.
+- **Standing first.** The cadet's standing pictures load first: front and back cut-outs, and drawn frame 2 for side-on. The walking frames are asked for once those have loaded, or at once if the child taps the picture.
+- **Missing WebP files: none.** All 136 cadet WebP files are in `docs/rooms/img/`. If one ever fails to load, that sprite falls back to its PNG (tested with one answered "not found").
+- **Soft edges** (`checks/cadet_webp_pictures.js`, then `checks/cadet_webp_compare.py`; pictures in `proposals/pictures_144_4_2026-12-11/`):
+  - Each world is shown twice in the game, at iPad sideways (1180×745) and pixel ratio 2: once with the PNG cadet, once with the WebP, over the arrival painting. Reduce Motion is on, so the cadet stands still.
+  - That is cadets 6 and 1, front and side-on: 20 pairs.
+  - Each `*_png_webp.png` shows the PNG cadet, then the WebP cadet, then the difference made 8 times brighter.
+  - **What I see:** no difference. No halo, no lighter or darker fringe, and no lost hair or antenna.
+  - The difference is a fine speckle along the outlines (lossy compression). Mean 0.2 to 0.45 of 255; largest 12 to 26 of 255. No pixel differs by more than 24, except one pixel at 26 (Tamber, cadet 1, side-on).
+  - Limit: on Chronosia's landing the story box covers the cadet's legs, so there only the head and shoulders were compared. The legs were compared in the other four worlds.
+
+**2. The game's first screen uses only the WebP portraits.**
+- The cadet picker no longer asks for its eight pictures until the WebP test has answered (a few thousandths of a second). Then it asks for WebP only, as the class link does.
+- Before, a picker drawn first asked for the 8 PNG (1 MB) and then the 8 WebP as well.
+- If the test never answers, the PNG show after 1.5 s.
+
+**Found and fixed: `tally_rooms_sync.py` had failed since my 144.** In 144 (part 2) I took the tester's words out of six sentences inside the game's copy of the piece ("(Not in this test.)", "(A placeholder.)"), and I did not run the sync check.
+- The copy is now the test page's piece again, byte for byte. The sync check passes.
+- The game says its own sentence in their place as each line comes through Tally's `tSay` (`TTESTWORDS`), so the child still never sees the tester's words.
+
+**Before and after** (`checks/load_time_measure.js`, iPad screen; ratio 1 and the details are in `proposals/GMQ_Load_Time_2026-12-11.md`):
+- Tamber: the cadet stands on the painting at 2.4 s (was 14.1 s); the arrival painting comes at 8.4 s (was 13.9 s); 1,470 KB (was 2,948).
+- Ossaline: the cadet at 2.1 s (was 13.1 s); 764 KB (was 2,242).
+- Orrindell: the cadet at 1.2 s (was 12.0 s); 511 KB (was 1,989).
+- Chronosia: 5,361 KB (was 6,815); the arrival painting 11.0 s (was 11.5 s). Its cadet still waits behind its PNG trees (on hold).
+- Tally: no change in bytes (it already used WebP). **Its cadet waits about 40 s behind all 26 room paintings**: the room shows at 5.3 s with no cadet. Proposal 2 fixes this (it waits for 134.6).
+- The first screen: 8 WebP, 256 KB (was 16 pictures, 1,274 KB).
+
+**Found, not changed:** the same timing gap makes the hosted worlds' arrival painting load as JPG, and the robot and things as PNG. A WebP copy may be smaller. Not asked for; it needs its own soft-edge and colour check. [Proposal]
+
+**Tests:**
+- New: `cadet_webp_test.js`, 27 checks. It covers the picker, the five worlds (no cadet PNG; walking after standing; every picture loads), WebP off, and a missing WebP. PASS.
+- `review_144_test.js` now also checks that Tally never says the six tester sentences: 22 checks, PASS.
+- PASS: `tally_rooms_sync.py`, `rooms_alive_test`, `rooms_dress_test`, `tally_test`, `tally_look_test`, `tally_webp_test`, `tamber_test` (the reopen fault did not show this time), `ossaline_test`, `chronosia_painted_test` (279), `station_playthrough_test`, `try_link_test` and `parse_check`.
+- Shortcuts:
+  - `rooms_alive_test` and `rooms_dress_test` test `docs/rooms/`, which did not change.
+  - The first run of `chronosia_painted_test` was cut off when my test runner hit its time limit. I ran it again alone: PASS.
+- Not run: an iPad, WebKit.

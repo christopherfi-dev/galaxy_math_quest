@@ -89,3 +89,35 @@ Each is marked with what it saves at 1.5 Mbps (about 190 KB a second), what it c
 - **14 iPads entering the same world at the same moment** (as when Marc says "everyone go to Tally"). Each one's share could then fall well below 1.5 Mbps. If so, multiply the waits above.
 - **GitHub Pages' own caching** (it lets a browser keep a file for 10 minutes) and its gzip were imitated here, not measured on the live site. Marc's server was not contacted.
 - **The tap.** "Tap works" means a typed "look" got an answer. A tap on the picture uses the same code once the page is ready, but was not timed.
+
+## After 144.4: before and after (proposals 1 and 5 built)
+
+Measured again the same way (`ONLY=` picks the places; results in `checks/visible_data/load_time_2026-12-11_144_4_ratio2.json` and `_ratio1.json`). Times are from entering the world.
+
+**iPad screen (pixel ratio 2):**
+
+| World | Arrival painting | Cadet standing, loaded | All pictures | Bytes | Cadet pictures |
+|---|---|---|---|---|---|
+| Tamber | 13.9 s → **8.4 s** | 14.1 s → **2.4 s** | 17.4 s → **8.7 s** | 2,948 → **1,470 KB** | 15 PNG, 1,882 KB → 15 WebP, 404 KB |
+| Ossaline | 3.8 s → **3.5 s** | 13.1 s → **2.1 s** | 13.4 s → **4.8 s** | 2,242 → **764 KB** | the same |
+| Orrindell | placeholder (no painting yet) | 12.0 s → **1.2 s** | 12.0 s → **3.4 s** | 1,989 → **511 KB** | the same |
+| Chronosia | 11.5 s → **11.0 s** | 19.1 s → 25.7 s | not comparable (below) | 6,815 → **5,361 KB** | the same |
+| Tally | 5.3 s → 5.3 s | 42.6 s → 39.5 s | 46.4 s → 45.5 s | 8,179 KB (no change) | already WebP; now standing first |
+
+**Ratio 1:**
+
+| World | Arrival painting | Cadet standing, loaded | All pictures | Bytes |
+|---|---|---|---|---|
+| Tamber | 5.1 s → **4.3 s** | 14.7 s → **2.3 s** | 15.7 s → **5.3 s** | 2,581 → **900 KB** |
+| Ossaline | 2.3 s → **1.5 s** | 14.3 s → **1.8 s** | 14.4 s → **3.9 s** | 2,324 → **643 KB** |
+| Orrindell | placeholder | 13.8 s → **1.2 s** | 13.8 s → **3.5 s** | 2,228 → **547 KB** |
+| Chronosia | 4.7 s → **3.8 s** | 20.1 s → 20.0 s | not comparable | 6,341 → **4,684 KB** |
+| Tally | 3.1 s → 2.5 s | 20.2 s → 17.1 s | 23.9 s → 22.7 s | 4,010 KB (no change) |
+
+**The first screen of the game file:** 16 pictures, 1,274 KB (ratio 2) → **8 WebP, 256 KB**. All its pictures are in at 14.3 s → **9.6 s** (ratio 1: 13.5 s → 8.2 s). The first tap that works did not change (about 8.4 s at ratio 2; the page itself is most of it).
+
+**What this shows:**
+- In Tamber, Ossaline and Orrindell the cadet now stands on the painting about 2 seconds after arrival, not after 12 to 14 seconds. Tamber's arrival painting comes 5.5 seconds sooner on an iPad.
+- **Chronosia's "all pictures" is not comparable:** its flying bird asks for the same small picture again and again (about 200 asks), so the time ends whenever the bird last flew (38 s before, 98 s after). Its bytes and arrival painting are the fair numbers. Its cadet still waits behind its 3.7 MB of PNG trees (proposal 3, on hold).
+- **Tally: the cadet waits about 40 seconds on an iPad.** Tally's room shows at 5.3 s, but the cadet's own pictures queue behind all 26 room paintings (8 MB), and finish at about 40 s. Until then, the child sees the room with no cadet. Proposal 2 (the arrival room first) is what fixes this; it waits for 134.6.
+- Found while measuring: the same timing gap also makes the arrival painting itself load as JPG, and the robot and things as PNG, in Chronosia, Tamber, Orrindell and Ossaline (for example `tm_ts01_2360.jpg`, 421 KB). A WebP copy may be smaller. Not changed: it was not asked for, and it needs its own soft-edge and colour check. [Proposal]
