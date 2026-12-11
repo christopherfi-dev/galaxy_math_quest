@@ -340,12 +340,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // ---------------- V [142.4]: every doing word on every thing in all 24 screens (a page of its own: the words change the world)
   { const c = await b.newContext({ viewport: { width: 1180, height: 745 } }), q = await c.newPage(), errsV = []; q.on('pageerror', e => errsV.push(e.message)); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(800);
     await q.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); }); await sleep(1500);
-    const V = await q.evaluate(() => { const bad = [], tally = {}; let n = 0; READ.on = false;
+    const V = await q.evaluate(() => { const bad = [], tally = {}; let n = 0, last = null; READ.on = false; const o0 = window.say; window.say = function (x) { last = x; return o0.apply(this, arguments); };
       Object.keys(TMR).forEach(r => { const R = TAM.api.ROOMS[r]; TAM.api.place(r, R.start.x, R.start.y); TM().room = r;
-        tmVisRoom(r).forEach(t => { const nm = t[1].split('|')[0]; ['take', 'open', 'push', 'use', 'talk to', 'drop', 'eat'].forEach(v => { closeToy(); tmJobClose(); widget = null; const before = lines.length; act(v + ' ' + nm); n++;
-          const said = lines.length > before ? lines.slice(-1)[0].text || '' : (widget && widget.btns ? 'buttons' : '(nothing)');
+        tmVisRoom(r).forEach(t => { const nm = t[1].split('|')[0]; ['take', 'open', 'push', 'use', 'talk to', 'drop', 'eat'].forEach(v => { closeToy(); tmJobClose(); widget = null; last = null; act(v + ' ' + nm); n++;
+          const said = last != null ? String(last) : (widget && widget.btns ? 'buttons' : '(nothing)');
           tally[v] = (tally[v] || 0) + 1; if (/^Tap the picture to walk|^You cannot take that\.$|^\(nothing\)$/.test(said)) bad.push(`${r} ${v} ${nm}: ${said.slice(0, 60)}`); }); }); });
-      closeToy(); tmJobClose(); act('take cat'); const cat = lines.slice(-1)[0].text; return { n, bad, tally, cat }; });
+      closeToy(); tmJobClose(); last = null; act('take cat'); const cat = String(last); window.say = o0; return { n, bad, tally, cat }; });
     want(`V [142.4] all ${V.n} doing words on every thing answer in the story (no "Tap the picture...", no bare "You cannot take that.")`, !V.bad.length, V.bad.slice(0, 12));
     want('V a thing that is not there: "You do not see that here."', /You do not see that here/.test(V.cat), V.cat);
     await q.evaluate(() => { tmJobClose(); closeToy(); const r = 'ts03', R = TAM.api.ROOMS[r]; TAM.api.place(r, R.start.x, R.start.y); act('look behind stone'); act('take lantern'); });
