@@ -2793,3 +2793,9 @@ These are Marc's words, tidied. They are not on the form above.
   - **For Marc (two picks):**
     - **A middle picture size on iPads** (1600 wide in place of 2360). It saves 40 to 60% of every painting's bytes, but the pictures are a little less sharp on an iPad screen. [Pick: 1600 wide.]
     - **An offline store on each iPad** (a service worker), so the game and its pictures stay between lessons. The second lesson would open in about a second. Cost: each new version must replace the old store cleanly, or a child keeps an old game; it needs a version key and a test, and it would move with the class link only on Marc's word. [Pick: yes, with the version key and a test.]
+
+## 11 December: 144.4, faster painted worlds (the help-after-a-miss builder)
+- **The main thread's word:** build load-time proposals 1 (the cadet's WebP pictures, standing first) and 5 (the first screen, WebP portraits only). Not now: 3 (Chronosia is on hold); 2 (Tally's rooms, after 134.6); 4 and 8 (Marc's calls); 6 and 7 (later).
+- **Done:** on an iPad, in Tamber, Ossaline and Orrindell, the cadet now stands on the painting about 2 seconds after arrival (it was 12 to 14 seconds). Each world loads about 1.5 MB less. The first screen loads 1 MB less. The PNG and WebP cadets look the same: pictures in `proposals/pictures_144_4_2026-12-11/`.
+- **For Marc to know:** in Tally Station the room shows at about 5 seconds, but the cadet's pictures wait about 40 seconds behind all 26 room paintings. Proposal 2 (the arrival room first) fixes it, after 134.6.
+

@@ -10250,7 +10250,23 @@ const TALLY = { api: null, on: false, busy: false };
 /* [v115a] can this browser show webp? Decode a tiny picture, as Safari answers no to canvas.toDataURL('image/webp') even when it shows webp
    (the server thread's finding: iPads were loading the bigger jpg and png copies). Until the test answers, and if it fails, the jpg and png copies are used. */
 const TWEBP = { ok: false, done: false };
-(function () { try { const im = new Image(); im.onload = () => { TWEBP.ok = im.width > 0; TWEBP.done = true; if (TWEBP.ok) { TALLY.webp = true; document.querySelectorAll('#cadpick img').forEach(i => { i.src = i.getAttribute('src').replace(/\.png$/, '.webp'); }); } };      /* a picker already open swaps to the smaller pictures */ im.onerror = () => { TWEBP.ok = false; TWEBP.done = true; }; im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; } catch (e) { TWEBP.done = true; } })();
+(function () { try { const im = new Image(); im.onload = () => { TWEBP.ok = im.width > 0; TWEBP.done = true; if (TWEBP.ok) TALLY.webp = true; tPickPics(); };      /* [144.4] a picker already open now gets its pictures: webp only, as the class link */ im.onerror = () => { TWEBP.ok = false; TWEBP.done = true; tPickPics(); }; im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; } catch (e) { TWEBP.done = true; } })();
+/* [144.4] the cadet picker asks for its eight pictures only once the webp test has answered (a few thousandths of a second): before 144.4 a picker
+   drawn first asked for the eight png (1 MB) and then the eight webp (0.25 MB) as well. A test that never answers still shows the png after 1.5 s. */
+function tPickPics() { document.querySelectorAll('#cadpick img[data-pic]').forEach(i => { i.src = i.dataset.pic + (TWEBP.done && TWEBP.ok ? '.webp' : '.png'); i.removeAttribute('data-pic'); }); }
+/* [144.4] the painted worlds' cadet loads the smaller webp copies (all 136 are in rooms/img: about 0.4 MB in place of 1.9 MB), the standing
+   pictures first and the walking ones after. Why here: the rooms piece decides webp with its own tiny decode, and a world that builds its stage
+   in the same moment as it makes its copy of the piece (Chronosia, Tamber, Orrindell, Ossaline) built it before that decode answered, so it asked
+   for png. The piece is the painted rooms thread's, byte for byte (checks/tally_rooms_sync.py), so the game sets the cadet's pictures right after
+   the stage is built, in the same moment, before the browser has fetched any of them. A webp that will not load falls back to its png. */
+function rmCadetPics() { const v = $('tallyview'); if (!v) return; const re = /(\/cadet_[^/]*)\.(png|webp)$/, ext = TWEBP.done && TWEBP.ok ? 'webp' : 'png', later = [], first = [];
+  v.querySelectorAll('.spr img').forEach(i => { const s = i.getAttribute('src') || ''; if (!re.test(s) || (i.complete && i.naturalWidth)) return; const to = s.replace(re, '$1.' + ext);
+    if (!i._rmBack) { i._rmBack = true; i.addEventListener('error', () => { const u = i.getAttribute('src') || ''; if (/\.webp$/.test(u)) i.src = u.replace(/\.webp$/, '.png'); }); }
+    const sp = i.closest('.spr');      /* standing side-on shows drawn frame 2; from the front and back the standing picture is the cut one */
+    if (i.classList.contains('wf') && !(sp && sp._side && i.style.display !== 'none')) { i.dataset.later = to; i.removeAttribute('src'); later.push(i); } else { if (to !== s) i.src = to; first.push(i); } });
+  if (!later.length) return; let gone = false; const go = () => { if (gone) return; gone = true; later.forEach(i => { if (i.dataset.later) { i.src = i.dataset.later; delete i.dataset.later; } }); };
+  v.addEventListener('pointerdown', go, { once: true });      /* a tap may start a walk: the steps come at once */
+  Promise.all(first.map(i => i.complete ? null : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))).then(go); }
 
 /* ---- what the game says when a spot is tapped. Words are kept short for Grade 3 readers. */
 function tWords(id) { { const o = tPowW(String(id || '').replace(/^v:/, '')); if (o) return o; }      /* [v125] the Power Room's own words (the main thread's) */
@@ -10461,7 +10477,7 @@ function tChiefGift(k) { const t = TS(); tDrop(k); t.gave[k] = true; save(); if 
 function tLeave() { const t = TS(); tidy(); S.mode = 'space'; S.at = 'databa'; SP.to = null; SP.x = GAL.databa.x + .06; SP.y = GAL.databa.y + .04; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); say('You undock from Tally Station. Galaxy Databa glows around you.'); }
 
 /* ---- the desk: the game's own words; buttons and the pocket in the task panel */
-function tSay(text, btns) { if (S.mode !== 'tally') return; if (TAUTO) { const a = TAUTO, b = (btns || []).find(x => x[3] !== 'c' && x[3] !== 'f' && a.re.test(x[0])); if (b) { TAUTO = null; return b[1](); } a.miss = text; return; }      /* [v123] the child chose to look under or behind: the secret's own button is pressed */ if (widget && widget.kind === 'tally') closeToy(); if (Array.isArray(text)) sayParts(text); else say(text); const T = $('toy');      /* [134.4] a list of parts: sayParts */ btns = btns || [];      /* the words go where every place's words go; only buttons open the desk panel (what is carried is in the Bag row) */
+function tSay(text, btns) { if (S.mode !== 'tally') return; text = tNoTestWords(text); if (TAUTO) { const a = TAUTO, b = (btns || []).find(x => x[3] !== 'c' && x[3] !== 'f' && a.re.test(x[0])); if (b) { TAUTO = null; return b[1](); } a.miss = text; return; }      /* [v123] the child chose to look under or behind: the secret's own button is pressed */ if (widget && widget.kind === 'tally') closeToy(); if (Array.isArray(text)) sayParts(text); else say(text); const T = $('toy');      /* [134.4] a list of parts: sayParts */ btns = btns || [];      /* the words go where every place's words go; only buttons open the desk panel (what is carried is in the Bag row) */
   if (!btns.length) return;
   const my = TALLY.said = (TALLY.said || 0) + 1;
   if (READ.open) { widget = { kind: 'tally', btns: [] }; const tm = setInterval(() => { if (TALLY.said !== my || S.mode !== 'tally') return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'tally') tBtns(btns); } }, 250); return; }      /* the read-aloud card first: the buttons come when it is read (a panel would close it unread) */
@@ -10498,13 +10514,14 @@ function tIntro() { const t = TS(); t.told = 1; save();
 const myCadet = () => S.cadet || (S.tally && S.tally.cadet) || 1;
 function tPick(first, after) { if (NETGATE.on) return netWhenIn(() => tPick(first, after)); const st = document.querySelector('.stage'); let p = $('cadpick'); if (p) p.remove(); p = document.createElement('div'); p.id = 'cadpick'; p.className = 'tpick'; st.appendChild(p);
   TALLY.webp = TWEBP.ok;
-  p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${S.cadet === n ? ' class="on"' : ''}><img alt="" src="${TALLY_IMG}cadet_${n}_front.${TALLY.webp ? 'webp' : 'png'}"></button>`).join('')}</div>`;
+  p.innerHTML = `<h2>Pick your cadet.</h2><div class="tpgrid">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button type="button" data-cad="${n}" aria-label="Cadet ${n}"${S.cadet === n ? ' class="on"' : ''}><img alt="" ${TWEBP.done ? `src="${TALLY_IMG}cadet_${n}_front.${TWEBP.ok ? 'webp' : 'png'}"` : `data-pic="${TALLY_IMG}cadet_${n}_front"`}></button>`).join('')}</div>`;      /* [144.4] no picture before the webp test answers */
+  if (!TWEBP.done) setTimeout(() => { if (!TWEBP.done) { TWEBP.done = true; tPickPics(); } }, 1500);
   widget = { kind: 'tpick' }; lines = [{ text: 'Pick your cadet.' }]; try { drawLog(); } catch (e) {} document.body.classList.add('tpicking');      /* the strip says only this; the place's name hides (it ran into the title on a phone) */
   toy('<p class="q">Pick your cadet. Tap a picture.</p>' + (first ? '' : '<div class="row"><button class="btn quiet" type="button" id="tpkeep">Keep my cadet</button></div>'));
   const done = () => { p.remove(); document.body.classList.remove('tpicking'); closeToy(); };
   if (!first) $('tpkeep').onclick = () => { done(); say('You keep your cadet.'); if (after) after(); };
   p.querySelectorAll('[data-cad]').forEach(b => b.onclick = () => { if (NET && NET.moved) return; const n = +b.dataset.cad; S.cadet = n; S.cadetAsked = true; if (S.tally) S.tally.cadet = n; save(); if (NET.on) try { netPush(true); } catch (e) {} beep(660, .08); done();
-    if (TALLY.api) TALLY.api.setCadet(n); if (after) after(); else say('That is you now.'); }); }
+    if (TALLY.api) { TALLY.api.setCadet(n); rmCadetPics(); } if (after) after(); else say('That is you now.'); }); }
 
 /* ---- the picture: the painted stage lives over the game's canvas while the cadet is on the station */
 /* [v118, the main thread] a game saved on 117.1 can have the cadet standing where 118's rooms now have furniture (the old stand points at Nok's cup,
@@ -10514,7 +10531,7 @@ function tUnstick() { const t = TS(), R = GMQRooms.ROOMS[t.room]; if (!R || t.x 
   if (ok(t.x, t.y)) return; let best = null, bd = 1e9;
   for (let y = 300; y < 1000; y += 25) for (let x = 0; x < 2000; x += 25) if (ok(x, y)) { const d = Math.hypot(x - t.x, y - t.y); if (d < bd) { bd = d; best = [x, y]; } }
   if (best) { t.x = best[0]; t.y = best[1]; save(); } }
-function tShow() { const v = $('tallyview'); v.hidden = false; v.dataset.mode = 'tally'; try { tUnstick(); } catch (e) {} if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); TALLY.api = GMQRooms; tVisInit(); } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
+function tShow() { const v = $('tallyview'); v.hidden = false; v.dataset.mode = 'tally'; try { tUnstick(); } catch (e) {} if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); rmCadetPics(); TALLY.api = GMQRooms; tVisInit(); } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
 function drawTally() { const v = $('tallyview'); if (v.hidden) tShow(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tPlaceName() { const t = TS(); return t.room && TNAME[t.room] ? TNAME[t.room] : 'Tally Station'; }
 /* [v118, Marc's class: "Every HERE word must be a child's word"] the name a child reads for every spot, room by room; no digits, no made-up words */
@@ -10869,6 +10886,13 @@ const tVis = (id, room) => /^v:/.test(id || '') ? (TVISBY[room || TS().room] || 
 const TVSYN = {}, TVPARTS = {}, TVSAYS = {};
 const TVSYNTO = {};
 const tSaysClean = x => (x || '').replace(/\s*\((drawn by the game)[^)]*\)/g, '');
+/* [144.4] The rooms piece is the painted rooms thread's test page, byte for byte (checks/tally_rooms_sync.py), and six of its sentences speak to
+   a tester ("Not in this test", "A placeholder"). 144 took those words out inside the game's copy, which broke the byte-for-byte check; the
+   game now says its own sentence in their place as each one comes through tSay, and the piece stays the test page's. */
+const TTESTWORDS = [['This way goes on. (Not in this test.)', 'This doorway leads on into the station.'], [' (A placeholder.)', ''],
+  ['It shows the small ship\'s log. (Not in this test.)', 'It shows the small ship\'s log.'], ['The console says hello. (Launching is not in this test.)', 'The console says hello. It is not ready to launch yet.'],
+  [' (The fuel job is not in this test.)', '']];
+const tNoTestWords = x => typeof x === 'string' ? TTESTWORDS.reduce((t, [a, b]) => t.split(a).join(b), x) : Array.isArray(x) ? x.map(tNoTestWords) : x;
 const tVisSaysOf = id => tSaysClean(((TVSAYS[TS().room] || {})[id]) || '');      /* a spot the rooms piece only had its own words for: the painted rooms' sentence */      /* per room: the inventory's words for a spot that was there before; the parts, as typed-only things */
 const tArea = b => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
 function tVisInit() { const RO = TALLY.api && TALLY.api.ROOMS; if (!RO || tVisInit.done) return; tVisInit.done = true;
@@ -13501,7 +13525,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     tempbox: function (s) { return 'A small screen on the wall. It shows the warmth of the bay: ' + s.temp + ' degrees.'; },
     ship: function () { return 'Your ship. It brought you here. It stays until the job is done.'; },
     crate: function () { return 'Two old crates, stacked. Empty.'; },
-    toLiving: function () { return 'This doorway leads on into the station.'; },
+    toLiving: function () { return 'This way goes on. (Not in this test.)'; },
     ladder: function () { return 'A ladder up to a round hatch in the roof. The hatch is stuck.'; },
     window: function () { return 'Cracked glass. Stars outside. Brr.'; },
     plants: function () { return 'A plant bed. Only dry soil. Nothing grows.'; },
@@ -13516,10 +13540,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     battery: function () { return 'A battery, lying by the plant bed. It still glows a little.'; },
     tin: function (s) { return s.tinOpen ? 'An old tin. Only crumbs inside.' : 'An old metal tin with a lid.'; },
     tracks: function () { return 'Wheel tracks in the dust! You can only see them with the lights on. They lead to the right-hand doorway.'; },
-    glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block.'; },
+    glow: function () { return 'Glowing arrows on the floor! They only show in the dark. They point at a wheel block. (A placeholder.)'; },
     wheelBlock: function () { return 'Two yellow wheel blocks on the floor of the empty bay.'; },
     floorHatch: function () { return 'A grate in the floor. Under it, a small dark space.'; },
-    glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint.'; },
+    glowhand: function () { return 'A glowing handprint on the wall. Someone used glow paint. (A placeholder.)'; },
     ringFord: function () { return 'Flat stones cross the river at the back. (The test page\'s Ford switch is off.)'; },
     ringPost: function () { return 'A short wooden post, far out in the deep water. Off the ford, the water is deep and slow. You cannot reach it.'; },
     ringWheel: function () { return 'A small water wheel, turned by the river. It has a round dial with no hands.'; },
@@ -13748,7 +13772,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     stardust: function () { return 'The Stardust: the station\'s big ship. It is not ready to fly.'; },
     bay: function () { return 'An empty parking bay, with two wheel blocks. A small ship parked here. It is gone.'; },
     console: function (s) { return s.lit ? 'The launch console. Its lights blink.' : 'The launch console. It is dark.'; },
-    logscreen: function (s) { return s.lit ? 'A screen on a post. It shows the small ship\'s log.' : 'A screen on a post. It is dark.'; }
+    logscreen: function (s) { return s.lit ? 'A screen on a post. It shows the small ship\'s log. (Not in this test.)' : 'A screen on a post. It is dark.'; }
   };
   var NAMES = { battery: 'battery', card: 'key card' };
 
@@ -14774,7 +14798,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     }, 1]);
     if (id === 'dutyBoard' && S.lit) b.push(['Look closely', openDuty, 1]);
     if (id === 'console' && S.pocket.length) b.push(tryBag('card', function () {
-      say(S.lit ? 'Beep. The console says hello. It is not ready to launch yet.' : 'You hold up the key card. Nothing. The console has no power.');
+      say(S.lit ? 'Beep. The console says hello. (Launching is not in this test.)' : 'You hold up the key card. Nothing. The console has no power.');
     }));
     if (id === 'tanks') b.push(['Look closely', openTanks, 1]);
     if (id === 'book') b.push(['Open the book', openBook, 1]);
@@ -14841,7 +14865,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     var h = '<div style="display:flex;gap:60px">';
     for (var i = 0; i < 3; i++) h += '<div style="width:180px;height:180px">' + dialSVG(tankQuarters(S.seed, i), 180) + '</div>';
     openPanel(h + '</div>');
-    say('The three gauges up close. Each needle shows how full its tank is.', [['Step back', closeUp, 1]]);
+    say('The three gauges up close. Each needle shows how full its tank is. (The fuel job is not in this test.)', [['Step back', closeUp, 1]]);
   }
   function closeUp() { els.close.classList.remove('show'); say('You step back.'); }
 
@@ -15116,7 +15140,7 @@ function CPS() { const c = C(); if (!c.pr) { const r = c.at !== 'map' ? (CPROOMO
   const p = c.pr; p.evening = cDayTurns(); p.archWhole = cpFD('arch'); p.rope = !!(c.done.clocks && !c.done.quakes); p.noRope = !p.rope; p.bottle = !!CK().bottle;      /* [129.3] the Keeper's rope; the pond's glint */      /* [Marc, 9 December] the mended arch's picture (KA4-whole), once it comes: ROOMS.arch.alt */ p.lit = false; p.darkOpt = 'painted'; return p; }
 function cpView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'chrono'; v.hidden = false; return v; }
 function cpEnsure() { if (CPAINT.api) return CPAINT.api; const p = CPS(); CPAINT.api = GMQRoomsMake(CHRONO_HOST); const R = CPAINT.api.ROOMS[p.room]; if (p.x == null || !R || !CPAINT.api.walkable(R, p.x, p.y)) { const R2 = R || CPAINT.api.ROOMS.landing; p.room = R ? p.room : 'landing'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  CPAINT.api.init(); return CPAINT.api; }
+  CPAINT.api.init(); rmCadetPics(); return CPAINT.api; }
 function cpDraw() { const v = cpView(); if (!v) return; { const c = C(); if (c.at === 'ridge') { c.at = 'map'; c.x = CPSQ.cave[0]; c.y = CPSQ.cave[1]; } }      /* Cougar Rock was a place of its own: now it is the Cave Mouth's rock */
   const api = cpEnsure(); cpFollow(); api.layout(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 /* the screen follows the story: a typed "leave", a task that ends inside a place (the gear door into the workshop), a save from before 126 */
@@ -15545,7 +15569,7 @@ function tmMarksAll() { const api = TAM.api; if (!api) return; const els = api.r
 function tmView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'tamber'; v.hidden = false; return v; }
 function tmEnsure() { if (TAM.api) return TAM.api; const p = TM(); TM_HOST.rooms = tmBuildRooms(); TAM.api = GMQRoomsMake(TM_HOST); const R = TAM.api.ROOMS[p.room];
   if (p.x == null || !R || !TAM.api.walkable(R, p.x, p.y)) { const R2 = R || TAM.api.ROOMS.ts01; p.room = R ? p.room : 'ts01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  TM(); TAM.api.init(); return TAM.api; }
+  TM(); TAM.api.init(); rmCadetPics(); return TAM.api; }
 function tmDraw() { const v = tmView(); if (!v) return; const api = tmEnsure(); api.layout(); if (TAM.job) { tmJobFit(); const w = document.querySelector('#toy .tmjsay'), t = (lines.slice(-1)[0] || {}).text || ''; if (w && w.textContent !== t) w.textContent = t; }      /* the latest words, in the toy too (a phone hides the log while a puzzle is open) */ const p = TM(), sig = [JSON.stringify(p.f), p.bag.join(), p.b.locked, p.l.up, p.sh.done].join('|'); if (sig !== TAM.sig && !api.walking && !api.busy) { TAM.sig = sig; api.refresh(); }
   cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tmPlaceName() { const p = TM(), R = TMR[p.room]; return R ? 'Tamber · ' + R.name : 'Moon Tamber'; }
@@ -16652,7 +16676,7 @@ const OR_HOST = { world: 'orrindell', idp: 'o-', lazy: true, img: TALLY_IMG, get
 function orView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'orrindell'; v.hidden = false; return v; }
 function orEnsure() { if (ORR.api) return ORR.api; const p = OR(); OR_HOST.rooms = orBuildRooms(); ORR.api = GMQRoomsMake(OR_HOST); const R = ORR.api.ROOMS[p.room];
   if (p.x == null || !R || !ORR.api.walkable(R, p.x, p.y)) { const R2 = R || ORR.api.ROOMS.or01; p.room = R ? p.room : 'or01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  OR(); ORR.api.init(); return ORR.api; }
+  OR(); ORR.api.init(); rmCadetPics(); return ORR.api; }
 function orDraw() { const v = orView(); if (!v) return; const api = orEnsure(); api.layout(); if (ORR.job) { orJobFit(); const w = document.querySelector('#toy .tmjsay'), t = (lines.slice(-1)[0] || {}).text || ''; if (w && w.textContent !== t) w.textContent = t; }
   const p = OR(), sig = [JSON.stringify(p.f), p.bag.join(), JSON.stringify(p.drop), JSON.stringify(p.got), p.moon, p.g1.done, p.g2 && p.g2.done, p.g4 && p.g4.cut].join('|'); if (sig !== ORR.sig) { ORR.sig = sig; api.refresh(); orMarksAll(); }
   cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
@@ -17653,7 +17677,7 @@ const OS_HOST = { world: 'ossaline', idp: 'o-', lazy: true, img: TALLY_IMG, get 
 function osView() { const v = $('tallyview'); if (!v) return null; v.dataset.mode = 'ossaline'; v.hidden = false; return v; }
 function osEnsure() { if (OSS.api) return OSS.api; const p = OSP(); OS_HOST.rooms = osBuildRooms(); OSS.api = GMQRoomsMake(OS_HOST); const R = OSS.api.ROOMS[p.room];
   if (p.x == null || !R || !OSS.api.walkable(R, p.x, p.y)) { const R2 = R || OSS.api.ROOMS.os01; p.room = R ? p.room : 'os01'; p.x = R2.start.x; p.y = R2.start.y; p.face = R2.start.face; }
-  OSS.api.init(); return OSS.api; }
+  OSS.api.init(); rmCadetPics(); return OSS.api; }
 function osDraw() { const v = osView(); if (!v) return; const api = osEnsure(); api.layout(); if (OSS.job) osJobFit(); const p = OSP(), sig = [JSON.stringify(p.f), p.bag.join()].join('|'); if (sig !== OSS.sig && !api.walking && !api.busy) { OSS.sig = sig; api.refresh(); }
   cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function osPlaceName() { const p = OSP(), R = OSR[p.room]; return R ? 'Ossaline · ' + R.name : 'Planet Ossaline'; }
