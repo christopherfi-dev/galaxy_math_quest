@@ -712,3 +712,5 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a card back after a reload;
   - Hint's card the second time.
   - Changed: `xylophora_test.js` (the arrival part; the first nudge).
+- **144.2 (11 December, the help-after-a-miss builder):** `node checks/voltara_verbs_test.js` (about 2 minutes): every noun the verbs review found missing on Voltara, on its own screen, with look, look under, behind and in, take, open, push, use and talk (675 commands): never "You do not see that here", never "the your", never a wall or a cobweb out of doors; Lumi by name or colour; the doctor, the actor and the guests answer talk; singulars of places; drop and put down; the rolled rock; take zebra; touch; give fruit to butterfly. `node checks/voltara_verbs_pictures.js`: four answers at three sizes.
+

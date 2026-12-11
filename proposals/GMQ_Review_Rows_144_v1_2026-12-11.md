@@ -145,3 +145,36 @@ The sum and difference locks share that box line, but they are another builder's
 **Found while checking pictures, and fixed:** the grid example's hint gave its own answer ("Try 3 on each"). It now has no number.
 
 **Tests:** help_after_miss (10 jobs) PASS; review_144 (19 checks) PASS; pictures 19 and 20 added.
+
+## 144.2 (the every-thing-every-verb review, Planet Voltara: V1 to V12)
+
+**The review:** `proposals/GMQ_Review_Every_Thing_Every_Verb_2026-12-11.md` and its CSV, on branch `claude/review-verbs-2026-12-11`. On Voltara: 6 B and 6 C, about 450 of its 1,556 commands. Tally's 318 things are the pattern.
+
+**What a child can now do on Voltara:**
+- **V1, the people the story names.** Lumi, by name or by colour ("talk pink"); the doctor on Home Street; the actor and the hotel guests on Market Street. Each answers "talk", and their words change once their place is lit. The elder's beard and thumb reach the elder.
+- **V2, V11, singulars and plurals:** "look school", "look hotel", "look restaurant", "look park", "look shop" and plurals all match.
+- **V3, things a screen draws or a line names:**
+  - Each street place's own words now name things that answer: the windows, stilts, bell, screens, lamp, glow-swings, fridges, doors, shops in the mall, office towers, candles, hotel sign, ovens, scoreboard, stage, timetable, hover-bus, machines and smoke, solar panels, boxes, sorting belt and pumps.
+  - Each screen's scenery answers too: the grass, flowers, hills and path; the river bank, and the fruit tree (it is back in the meadow); the plaza and the fountain's pump; the hall's windows, pillars and tower of light; the tunnel and your hand; the Hollow's shelves, jars and passage.
+  - The meadow's far city now answers "windows".
+  - Things that stay say why ("The hills stay where they are.").
+- **V5, drop and put down.** "drop fruit" and "put down fruit" put the FlavorBurst down; the tree has plenty more. A quest thing (the crystal key, the glow stone) is kept: "You will need it."
+- **V6, look under and behind out of doors.** No wall and no cobweb, and never "the your ship". This shared fix (E5) also mends the small worlds and Xylophora.
+- **V7:** people are not looked under ("You do not need to look under the doctor. You could talk instead.").
+- **V8:** "touch", "feel" and "poke" work.
+- **V9:** the rolled rock still answers after the push.
+- **V10:** "take zebra" has its own line, and a whole place cannot be taken or talked to, and says so.
+- **V12:** "give fruit to butterfly": it sips a little juice.
+
+**Not changed:** V4, the echo ("> TALK …"). `echoSafe` and `knownWords` belong to the 146 builder; it still shows in the pictures.
+
+**[Proposal] lines:** every new line is DRAFT, written from the screen's own words (`SPOT_SAY`, `VSEE` and the look texts). These are mine:
+- the doctor's, the actor's and the guests' words;
+- "A little bird takes it away";
+- the tunnel's under and behind lines.
+
+**Tests:**
+- New `checks/voltara_verbs_test.js`: every noun the review found missing, on its screen, with 9 doing words (675 commands), plus the 22 cases above. PASS (23 checks).
+- New `checks/voltara_verbs_pictures.js`: four answers at three sizes, in `proposals/pictures_144_2_2026-12-11/`.
+- The wider run: see the report to the main thread.
+

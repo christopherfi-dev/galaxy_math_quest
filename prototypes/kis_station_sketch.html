@@ -1764,7 +1764,8 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
   const hit = words => words && rest.some(r => words.indexOf(r) >= 0);
   let th = null, ans, label, who = false, mode = S.mode === 'planet' ? 'planet' : S.mode;
   if (S.mode === 'station' || !S.mode) { const id = Object.keys(OBJ).find(k => OBJ[k].room === S.room && objOn(OBJ[k]) && hit(OBJ[k].words)); if (!id) return false; th = id; label = OBJ[id].label || id; who = !!(DO[id] && DO[id].talk); ans = (LOOKP_ANS.station[id] || {})[prep]; mode = 'station'; }
-  else if (S.mode === 'planet') { const t = vThings().find(t => hit(t.words) || (t.spot && hit(t.spot.name.toLowerCase().split(' ')))); if (!t) return false; const id = Object.keys(VT).find(k => VT[k] === t) || t.id; th = id; label = t.spot ? t.spot.name.toLowerCase() : t.label; who = !!(VDO[id] && VDO[id].talk); ans = (LOOKP_ANS.planet[id] || {})[prep]; }
+  else if (S.mode === 'planet') { const t = vThings().find(t => hit(t.words) || (t.spot && hit(t.spot.name.toLowerCase().split(' ')))); if (!t) return false; const id = Object.keys(VT).find(k => VT[k] === t) || t.id; th = id; label = t.part ? t.label : t.spot ? t.spot.name.toLowerCase() : t.label; who = !!(VDO[id] && VDO[id].talk) || !!t.talk; ans = t.scen ? t.scen[prep] : (LOOKP_ANS.planet[id] || {})[prep];      /* [144.2] the scenery's own answers */
+    if (who && ans === undefined) { out(`You do not need to look ${prep} ${vThe(label)}. You could talk instead.`); return true; } }      /* [144.2] V7: people are not looked under */
   else if (S.mode === 'world') { const w = WORLD(), k = wKit(w.at), t = wThings(k).find(t => hit(t.words)); if (!t) return false; th = t.id; label = t.label; who = t.id === 'creature';
     if (t.id === k.at && prep !== 'behind') ans = () => w.finds.indexOf(k.n) >= 0 ? 'Under it: the shell box, open and empty.' : wDo(k, t, 'touch'); }
   else if (S.mode === 'xylo') { const t = XT.filter(t => (!t.when || t.when()) && hit(t.words)).sort((a, b) => xDist(a) - xDist(b))[0]; if (!t || xDist(t) > 5.5) return false; th = t.id; label = t.label; who = !!t.talk; ans = t[prep];
@@ -1773,7 +1774,8 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
   if (ans === undefined && (who || prep === 'in')) return false;      /* people and creatures, and "look in" with no answer: as before */
   let r = typeof ans === 'function' ? ans() : ans;
   if (r === null || r === undefined) { if (typeof ans === 'function' && r === undefined) { out(null); return true; }      /* the answer said it itself (a secret) */
-    const list = TNOTHING[prep] || TNOTHING.under, n = label.length % list.length; r = list[n].replace('{the}', 'the ' + label); }
+    const outdoors = (mode === 'planet' && !(VSC[V().sc] || {}).inside) || mode === 'world' || mode === 'xylo', list = (outdoors ? TNOTHING_OUT[prep] : TNOTHING[prep]) || TNOTHING.under, n = label.length % list.length;
+    r = list[n].replace('{the}', /^(your|the|a|an) /i.test(label) ? label : 'the ' + label); }      /* [144.2] E5, V6: out of doors there is no wall or cobweb, and never "the your ship" */
   out(r); return true; }
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
   const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
@@ -7447,22 +7449,81 @@ function vGo(sc, x) { V().sc = sc; RATS.due = ratsMay(sc) ? tNow + 1.6 : 0; PL.x
 const VT = {
   ship: { sc: 'meadow', x: .07, words: ['ship', 'rocket'], label: 'your ship' }, fruit: { sc: 'meadow', x: .2, words: ['fruit', 'fruits', 'flavorburst', 'flavorbursts'], label: 'FlavorBursts' },
   butterfly: { sc: 'meadow', x: .47, words: ['butterfly', 'butterflies'], label: 'butterfly', tap: 'talk' }, tree: { sc: 'meadow', x: .77, words: ['tree', 'trees', 'leaves', 'leaf', 'tall'], label: 'tall tree' },
-  rock: { sc: 'meadow', x: .91, words: ['rock', 'boulder'], label: 'rock', when: () => !S.rock }, door: { sc: 'meadow', x: .91, words: ['door', 'tiny'], label: 'tiny door', when: () => S.rock },
-  farcity: { sc: 'meadow', x: null, words: ['city', 'lights', 'town', 'river'], label: 'city' },
+  rock: { sc: 'meadow', x: .91, words: ['rock', 'boulder'], label: 'rock', when: () => !S.rock }, door: { sc: 'meadow', x: .91, words: ['door', 'tiny'], label: 'tiny door', when: () => S.rock }, rolled: { sc: 'meadow', x: .95, words: ['rock', 'boulder', 'rocks'], label: 'rock', when: () => S.rock },
+  farcity: { sc: 'meadow', x: null, words: ['city', 'lights', 'town', 'river', 'window', 'windows', 'buildings'], label: 'city' },
   gumble: { sc: 'river', x: .5, words: ['gumblefish', 'fish', 'gumble'], label: 'Gumblefish', tap: 'talk' }, stones: { sc: 'river', x: .5, words: ['stones', 'stone', 'steps', 'river', 'water'], label: 'stepping stones' },
   notice: { sc: 'plaza', x: .13, words: ['notice', 'sign', 'poster', 'sos', 'board'], label: 'notice' }, tower: { sc: 'plaza', x: .4, words: ['tower', 'store', 'crystals', 'crystal', 'energy', 'lock'], label: 'energy tower', tap: 'open' },
   fountain: { sc: 'plaza', x: .6, words: ['fountain', 'coin', 'water'], label: 'fountain' }, hall: { sc: 'plaza', x: .83, words: ['hall', 'council', 'door', 'building'], label: 'Council Hall', tap: 'go' },
   hatch: { sc: 'works', x: .95, words: ['hatch', 'hum', 'cable', 'tunnel', 'hole'], label: 'humming hatch', tap: 'open', when: () => V().lost },
   exit: { sc: 'hall', x: .04, words: ['door', 'exit', 'out', 'outside', 'plaza'], label: 'door', tap: 'go' }, map: { sc: 'hall', x: .2, words: ['map', 'wall', 'city'], label: 'city map' },
-  table: { sc: 'hall', x: .38, words: ['table', 'plan', 'desk'], label: 'plan table', tap: 'use' }, council: { sc: 'hall', x: .66, stand: .91, words: ['council', 'councillors', 'councillor', 'aliens', 'leader'], label: 'the Council', tap: 'talk' },
+  table: { sc: 'hall', x: .38, words: ['table', 'plan', 'desk'], label: 'plan table', tap: 'use' }, council: { sc: 'hall', x: .66, stand: .91, words: ['council', 'councillors', 'councillor', 'aliens', 'leader', 'lumi', 'pink', 'green', 'blue', 'desk'], label: 'the Council', tap: 'talk' },      /* [144.2] V1: Lumi and the councillors by name or colour */
   log: { sc: 'hall', x: .92, words: ['log', 'screen', 'night', 'numbers'], label: 'tower log', tap: 'use', when: () => V().plan },
   cable: { sc: 'tunnel', x: .5, words: ['cable', 'wire', 'hum'], label: 'cable' },
-  tinydoor: { sc: 'hollow', x: .05, words: ['door', 'tiny'], label: 'the tiny door' }, elder: { sc: 'hollow', x: .2, words: ['elder', 'nomad', 'nomads', 'people', 'tiny'], label: 'Nomad elder', tap: 'talk' },
+  tinydoor: { sc: 'hollow', x: .05, words: ['door', 'tiny'], label: 'the tiny door' }, elder: { sc: 'hollow', x: .2, words: ['elder', 'nomad', 'nomads', 'people', 'tiny', 'beard', 'thumb'], label: 'Nomad elder', tap: 'talk' },
   houses: { sc: 'hollow', x: .62, words: ['houses', 'house', 'town', 'lights', 'homes'], label: 'tiny houses' }, glassmaker: { sc: 'hollow', x: .86, words: ['glassmaker', 'furnace', 'maker', 'scale', 'apron'], label: 'Nomad glassmaker', tap: 'talk' }
 };
+/* [144.2] the every-thing-every-verb review, Voltara (V1 to V12): every thing a Voltara screen draws or names answers every doing word, as Tally's things do
+   (look, look under, behind and in, take, open, push, use, talk). Things that stay say why; people can be talked to. The look lines are the screen's own words. DRAFT lines */
+const VSCEN = {
+  meadow: [{ id: 'grass', words: ['grass', 'ground', 'meadow', 'field'], label: 'grass', look: 'Soft, bouncy grass, bright green. It springs back when you step off it.', under: 'Under the grass: warm soil. You could dig here.', take: 'You pull a blade of grass. It springs back up out of your hand.' },
+    { id: 'flowers', words: ['flower', 'flowers', 'petals'], label: 'flowers', look: 'Little flowers in the grass. Their petals glow faintly, like the tall tree.', take: 'You leave the flowers growing. The butterfly would miss them.' },
+    { id: 'hills', words: ['hill', 'hills', 'woods', 'wood', 'forest'], label: 'hills', look: 'Low hills, with thick glowing woods to the west. Too thick to walk into.', take: 'The hills stay where they are.' },
+    { id: 'path', words: ['path', 'track', 'way'], label: 'path', look: 'A path through the grass, east towards the river and the dark city.' }],
+  river: [{ id: 'bank', words: ['bank', 'banks', 'shore', 'grass', 'edge'], label: 'river bank', look: 'The grassy bank of the Sparkling River. The water is wide and deep.', under: 'Mud, and the water lapping.', take: 'The bank stays where it is.' },
+    { id: 'fruittree', words: ['tree', 'fruit', 'trees'], label: 'fruit tree', look: 'The FlavorBurst tree is back in the Landing Meadow, by your ship. The Gumblefish keeps looking that way.', take: 'The tree is back in the meadow. Walk west to reach it.' }],
+  plaza: [{ id: 'plaza', words: ['plaza', 'square', 'ground', 'paving'], label: 'plaza', look: 'A wide stone plaza. The tower, the fountain and the Council Hall stand around it.', take: 'The plaza stays where it is.' },
+    { id: 'pump', words: ['pump', 'pumps'], label: 'fountain pump', look: () => V().plan ? 'The fountain\'s pump hums. Water splashes up.' : 'The fountain\'s pump is still. It has no power.', push: 'The pump needs power, not a push.', use: () => V().plan ? 'The pump is already running.' : 'The pump has no power. Light the city first.' }],
+  homes: [{ id: 'street', words: ['street', 'road', 'pavement'], label: 'street', look: 'Home Street, where most people live.', take: 'The street stays where it is.' }],
+  shops: [{ id: 'street', words: ['street', 'road', 'market'], label: 'street', look: 'Market Street, with its shops, its theatre and its big wheel.', take: 'The street stays where it is.' }],
+  works: [{ id: 'street', words: ['street', 'road', 'row'], label: 'street', look: 'Factory Row, where Voltara makes things.', take: 'The street stays where it is.' },
+    { id: 'factories', words: ['factories', 'buildings'], label: 'factories', look: 'Big buildings with tall chimneys. The Factory, the Warehouse and the plants stand along the row.', take: 'They are far too big to carry.' }],
+  hall: [{ id: 'windows', words: ['window', 'windows', 'glass'], label: 'windows', look: 'Tall windows. Outside, the dark plaza.', behind: 'Outside the windows: the plaza, and the dark tower.', open: 'The windows do not open. They are only for looking out.' },
+    { id: 'pillars', words: ['pillar', 'pillars', 'column', 'columns'], label: 'pillars', look: 'Stone pillars hold up the high roof of the hall.', behind: 'Behind a pillar: nothing hidden, only a little dust.', push: 'The pillar does not move. It holds up the roof!' },
+    { id: 'lights', words: ['light', 'lights', 'lamp', 'lamps', 'tower'], label: 'tower of light', look: 'Over the plan table floats a small tower of light. It shows the energy left.', take: 'Your hand goes right through the light.' }],
+  tunnel: [{ id: 'tunnel', words: ['tunnel', 'wall', 'walls', 'dark', 'darkness'], label: 'tunnel', under: 'Under your feet: cold, damp rock.', behind: 'Behind the wall: solid rock, all the way through the hill.', in: 'You are in it: a long, low tunnel, with the cable running east.', look: () => vLit() ? 'A long low tunnel of rock. The cable runs along its wall, east into the dark.' : 'It is pitch dark. You can feel the cold rock wall, and the humming cable on it.', take: 'The tunnel stays where it is.' },
+    { id: 'hand', words: ['hand', 'hands'], label: 'your hand', behind: 'Behind your hand: the cable, humming.', under: 'Under your hand: the cable, warm and humming.', look: 'Your hand, resting on the humming cable. The cable shows you the way east.' }],
+  hollow: [{ id: 'shelves', words: ['shelf', 'shelves', 'rock', 'rocks'], label: 'shelves of rock', behind: 'Behind the shelves: the solid rock of the hill.', under: 'Under the lowest shelf: a few crumbs of rock.', look: 'Shelves of rock, one above the other. Tiny houses sit on them in neat rows.', take: 'The shelves are part of the hill.', push: 'Solid rock. It does not move.' },
+    { id: 'jars', words: ['jar', 'jars', 'glass', 'crumb', 'crumbs'], label: 'little glass jars', look: 'Little glass jars on the glassmaker\'s shelf. Each holds a crumb of glow stone, shining softly.', in: 'A crumb of glow stone, glowing like a tiny star.', take: 'The glassmaker shakes its head. "Those are mine, big friend. Ask me, if you need glass."' },
+    { id: 'passage', words: ['passage', 'tiny', 'cable'], label: 'low passage', look: 'A long, low passage, with a thin cable running along it. Far too small for you: you came in by the Cable Tunnel.' }] };
+/* the things a place's own words name: [words, label, dark look, lit look, take, talk (people)] */
+const VPARTS = { 'Round Houses': [[['window', 'windows', 'rows', 'row', 'light', 'lights'], 'windows', 'Every window is dark.', 'The windows glow. Someone is cooking dinner.']],
+  'Stilt Houses': [[['stilt', 'stilts', 'legs'], 'stilts', 'The tall thin houses stand on long stilts. No lights.', 'The houses on their stilts shine like lanterns.']],
+  'Schools': [[['bell'], 'school bell', 'The school bell is silent.', 'The school bell rings for the next lesson.'], [['screen', 'screens'], 'school screens', 'The screens are black.', 'A lesson plays on a bright screen.']],
+  'Hospital': [[['doctor', 'nurse'], 'doctor', 'The doctor works by the light of one small lamp, and looks worried.', 'The doctor waves to you.', 'You cannot take the doctor!', ['The doctor sighs. "One small lamp for the whole hospital. We need power, cadet."', 'The doctor smiles. "Thank you for the light, cadet!"']],
+    [['lamp', 'lamps'], 'small lamp', 'The hospital runs on one small lamp.', 'The hospital is bright now. The small lamp rests.']],
+  'Parks': [[['swing', 'swings', 'glow', 'lamp', 'lamps'], 'glow-swings', 'The park lamps are off. The glow-swings hang still.', 'The glow-swings sway, glowing. The park lamps are on.']],
+  'Zoo': [[['zebra', 'zebras'], 'six-legged zebra', 'A six-legged zebra blinks at you. It looks hungry.', 'The six-legged zebra trots about.', 'The zebra is far too big for your Bag. It gives you a look.', ['The zebra blinks. It looks at your hands, hoping for food.', 'The zebra trots over, happy, and trots away again.']]],
+  'Swimming Pool': [[['water', 'bubbles'], 'pool water', 'The pool is cold and still.', 'The water is warm. Bubbles rise.', 'Water runs through your fingers.']],
+  'Supermarket': [[['door', 'doors'], 'supermarket doors', 'The doors are stuck shut.', 'The doors slide open.'], [['fridge', 'fridges', 'food'], 'fridges', 'The fridges are warm. The food will spoil.', 'The fridges hum, cold again.']],
+  'Shopping Mall': [[['cave', 'shop', 'shops'], 'shops in the mall', 'The mall is a dark cave of shops.', 'The shops in the mall sparkle. Music plays.']],
+  'Office Buildings': [[['tower', 'towers', 'floor', 'floors', 'office', 'offices'], 'office towers', 'The office towers are black against the sky.', 'Office lights blink on, floor by floor.']],
+  'Hotels': [[['guest', 'guests'], 'hotel guests', 'Guests stand outside the hotel, holding candles.', 'The guests have gone in. The hotel sign glows pink.', 'You cannot take the guests!', ['A guest lifts a candle. "Will the lights come back on tonight?"', 'A guest waves from a lit window.']],
+    [['candle', 'candles'], 'candles', 'The guests hold candles. Little flames in the dark.', 'The candles are out. The hotel is bright now.', 'The candles belong to the guests.'], [['sign'], 'hotel sign', 'The hotel sign is off.', 'The hotel sign glows pink.']],
+  'Restaurants': [[['oven', 'ovens', 'pie', 'kitchen'], 'ovens', 'The ovens are cold. It smells of nothing.', 'The ovens are hot. It smells of FlavorBurst pie.']],
+  'Sports Arena': [[['scoreboard', 'score', 'crowd'], 'scoreboard', 'The scoreboard is blank.', 'The scoreboard lights up. A crowd cheers.']],
+  'Arts Theater': [[['stage'], 'stage', 'The stage is dark.', 'The stage lights are on. The show begins.'], [['actor', 'actors'], 'actor', 'An actor practises by moonlight.', 'The actor bows to a happy crowd.', 'You cannot take the actor!', ['The actor stops. "To be lit, or not to be lit! Will the lights come back?"', 'The actor bows. "The show goes on, thanks to you!"']]],
+  'Bus Stop': [[['timetable', 'times'], 'timetable', 'The timetable is dark.', 'The timetable shows the next hover-bus.'], [['bus', 'hover'], 'hover-bus', 'No hover-bus comes.', 'A hover-bus glides in, right on time.', 'You cannot carry a bus!']],
+  'Factory': [[['machine', 'machines', 'chimney', 'smoke'], 'machines', () => V().smoke ? 'The machines stand still. Old smoke still hangs over them.' : 'The machines stand still.', () => V().smoke ? 'The machines clank and whirr. Smoke rises from the chimney.' : 'The machines clank and whirr.']],
+  'Solar Power Plant': [[['panel', 'panels'], 'solar panels', 'The panels lie flat. The plant needs power to wake up.', 'The solar panels tilt to the sky.']],
+  'Warehouse': [[['box', 'boxes', 'arm', 'arms', 'robot'], 'boxes', 'Boxes sit in the dark.', 'Robot arms stack boxes under bright lights.', 'The boxes belong to the warehouse.']],
+  'Recycling Plant': [[['belt', 'tins', 'tin'], 'sorting belt', 'The sorting belt has stopped.', 'The belt rolls. Old tins become new.']],
+  'Gas Station': [[['pump', 'pumps', 'car'], 'pumps', 'The pumps are off.', 'The pumps glow. A hover-car fills up.']] };
+const vThe = l => /^(your|the|a|an) /i.test(l) ? l : 'the ' + l;
+function vScenDo(t, verb, it) { const d = t.scen, f = h => typeof h === 'function' ? h(it) : h;
+  if (verb === 'look' || verb === 'go') return f(d.look); if (verb === 'eat') return 'You cannot eat that.';
+  if (d[verb] !== undefined) return f(d[verb]);
+  return { take: `${vThe(d.label).replace(/^./, c => c.toUpperCase())} stays here, on Voltara.`, open: 'It does not open.', push: 'It does not move.', use: 'Nothing happens.', talk: 'It does not answer.' }[verb] || 'Nothing happens.'; }
+function vPartDo(t, verb, it) { if (verb === 'use' && it && t.spot.name === 'Zoo') return spotDo(t.spot, verb, it); const q = t.part, on = powered(t.spot.i), f = h => typeof h === 'function' ? h() : h, look = f(on ? q[3] : q[2]);
+  if (verb === 'look' || verb === 'go') return look; if (verb === 'eat') return 'You cannot eat that.';
+  if (verb === 'talk') return q[5] ? q[5][on ? 1 : 0] : 'It does not answer.';
+  if (verb === 'take') return q[4] || `${vThe(q[1]).replace(/^./, c => c.toUpperCase())} belong${/s$/.test(q[1]) ? '' : 's'} to the ${t.spot.name}. ${/s$/.test(q[1]) ? 'They stay' : 'It stays'} here.`;
+  if (verb === 'use') return on ? look : `It needs power. The ${t.spot.name} is dark.`;
+  return { open: 'It does not open.', push: 'It does not move.' }[verb] || 'Nothing happens.'; }
 const spotX = p => .17 + (p.j + .5) * (.76 / CITY[p.k].places.length);
 function vThings() { const sc = V().sc, out = []; for (const id in VT) { const t = VT[id]; if (t.sc === sc && (!t.when || t.when())) out.push({ id, ...t }); }
-  const k = VSC[sc].k; if (k) { out.push({ id: 'board', x: .07, words: ['board', 'sign', 'list', 'needs'], label: 'street board', tap: 'use' }); SPOTS.filter(p => p.k === k).forEach(p => out.push({ id: 'spot' + p.i, x: spotX(p), words: p.name.toLowerCase().split(' ').concat(p.name === 'Amusement Park' ? ['wheel', 'ride'] : p.name === 'Zoo' ? ['zebra'] : []), label: p.name, spot: p })); }
+  const k = VSC[sc].k; if (k) { out.push({ id: 'board', x: .07, words: ['board', 'sign', 'list', 'needs'], label: 'street board', tap: 'use' }); SPOTS.filter(p => p.k === k).forEach(p => { out.push({ id: 'spot' + p.i, x: spotX(p), words: p.name.toLowerCase().split(' ').concat(p.name === 'Amusement Park' ? ['wheel', 'ride'] : []), label: p.name, spot: p });
+    (VPARTS[p.name] || []).forEach((q, n) => out.push({ id: 'part' + p.i + '_' + n, x: null, words: q[0], label: q[1], part: q, spot: p, talk: !!q[5] })); }); }      /* [144.2] the things each place's own words name */
+  (VSCEN[sc] || []).forEach(d => out.push({ id: 'scen_' + d.id, x: null, words: d.words, label: d.label, scen: d }));
   if (!VSC[sc].inside) out.push({ id: 'sky', x: null, words: ['sky', 'clouds', 'cloud', 'rainbow'], label: 'sky' }); return out; }
 const FLAVOURS = ['mango', 'mint', 'popcorn', 'lemon', 'chocolate'];
 /* [v134.3] Voltara's later steps in Lumi's voice (decided 10 December: Lumi stays). She speaks for the three; the Council decides WITH the cadet (facts page, never-break 4).
@@ -7477,9 +7538,10 @@ const VDO = {
   ship: { look: 'Your ship rests on the soft grass.' },
   fruit: { look: 'FlavorBursts hang from the tree. They change flavour with each bite. You could take one with you.', take: () => { if (has('burst')) return 'You have one already.'; give('burst'); return 'You pick a FlavorBurst. It is warm, and it hums a little.'; },
     eat: () => { S.bites++; save(); const t = `You bite a FlavorBurst. It tastes like ${FLAVOURS[S.bites % 5]}. Bite again!`; if (!S.secrets.includes('fruit')) { secret('fruit', t); return; } return t; } },
-  butterfly: { look: 'A blue butterfly. Animals talk on Voltara.', talk: () => { if (!S.hint) { S.hint = true; save(); return 'The butterfly says: welcome! Our city has gone dark. A secret, too: dig by the tall tree.'; } return 'The butterfly says: ' + planetHint(); }, take: 'It flutters away. Then it comes back.' },
+  butterfly: { look: 'A blue butterfly. Animals talk on Voltara.', talk: () => { if (!S.hint) { S.hint = true; save(); return 'The butterfly says: welcome! Our city has gone dark. A secret, too: dig by the tall tree.'; } return 'The butterfly says: ' + planetHint(); }, take: 'It flutters away. Then it comes back.', use: it => it === 'burst' ? 'The butterfly lands on your FlavorBurst and sips a little juice. It flutters happily. You keep the rest.' : VDO.butterfly.talk() },      /* [144.2] V12: give it fruit */
   tree: { look: 'The tallest tree. Its leaves glow in the dark.', push: 'It does not move. A leaf drifts down.', take: 'You take a glowing leaf. It fades in your hand.', use: () => 'You climb a little. ' + (V().plan ? 'Across the river, lights shine in the streets you chose.' : 'You can see the dark city across the river.') },   /* DRAFT 134.3 */
   rock: { look: 'A round rock. It looks loose.', push: () => { S.rock = true; save(); beep(160, .25, 'sawtooth'); secret('door', 'The rock rolls away. A tiny door is behind it!'); } },
+  rolled: { look: 'The round rock you rolled away. It rests beside the tiny door.', push: 'It will not roll back. It is happy where it is.', take: 'It is far too heavy to carry.' },      /* [144.2] V9: after the push, the rock still answers */
   door: { look: 'A tiny door. Far too small for you. A thin cable runs under it.', open: () => V().houses ? 'A tiny hand waves from inside. The Nomads know you now.' : 'It is locked from the inside. You hear tiny voices. Who lives here?', push: 'It does not open from this side.' },
   farcity: { look: () => V().plan ? 'The city across the river. Lights shine in the streets you chose.' : 'A city, far across the river. Every window is dark.' },
   sky: { look: 'Rainbow skies. Clouds like cotton candy.', take: 'You cannot reach the clouds.' },
@@ -7518,6 +7580,8 @@ const VDO = {
 VDO.board.open = VDO.board.use; VDO.gumble.give = VDO.gumble.use; VDO.fountain.open = VDO.fountain.take;
 function spotDo(p, verb, it) { const on = powered(p.i), hurt = lastDay() && lastDay().dark.includes(p.name) ? VAL[p.name][2] : '', base = `${p.name}. ${tellPlace(p)} ${SPOT_SAY[p.name][on ? 1 : 0]}${hurt ? ' Last night: ' + hurt : ''}`;
   if (p.name === 'Zoo' && verb === 'use' && it === 'burst') { if (S.secrets.includes('zebra')) return 'The zebra is full.'; S.inv = S.inv.filter(i => i !== 'burst'); drawBag(); secret('zebra', 'The six-legged zebra eats the FlavorBurst. It does a happy dance and drops a card!'); card(); return; }
+  if (verb === 'take') return `You cannot carry the ${p.name}. It stays on ${CITY[p.k].street}.`; if (verb === 'push') return 'It does not move.';      /* [144.2] V10: "take zebra" no longer gives the energy text */
+  if (verb === 'talk') return `The ${p.name} does not answer. Look for the people there.`;
   if (p.name === 'Amusement Park' && verb === 'use') { if (!on) return 'The big wheel has no power.'; if (!S.secrets.includes('wheel')) { secret('wheel', 'You ride the big wheel! From the top you see the whole of Voltara.'); return; } return 'Round you go again. Whee!'; }
   return base; }
 function vLit() { return has('stone') || has('lantern'); }      /* on Voltara a glow stone is enough for a narrow tunnel with a cable to follow; so is the lantern */
@@ -7532,7 +7596,7 @@ function planetHint() { const v = V(); if (v.sc === 'hollow' && has('blantern') 
 function vCross() { PL.to = PL.x < .5 ? .84 : .16; return 'You hop across the stones.'; }
 
 /* ---------- the parser on a planet: the same short commands as the station ---------- */
-const PV = { look: VERBS.look, take: ['take', 'get', 'grab', 'pick', 'lift'], eat: ['eat', 'bite', 'taste'], open: VERBS.open, push: VERBS.push, use: ['use', 'put', 'give', 'feed', 'press', 'turn', 'ride', 'play', 'start', 'fix', 'read', 'count'],
+const PV = { look: VERBS.look, take: ['take', 'get', 'grab', 'pick', 'lift'], eat: ['eat', 'bite', 'taste'], open: VERBS.open, push: VERBS.push.concat(['touch', 'feel', 'poke']),      /* [144.2] V8: touch */ use: ['use', 'put', 'give', 'feed', 'press', 'turn', 'ride', 'play', 'start', 'fix', 'read', 'count'],
   go: ['go', 'walk', 'run', 'enter', 'cross', 'climb', 'crawl', 'hop'], talk: VERBS.talk, dig: ['dig'], fly: ['fly', 'launch', 'blast'], bag: VERBS.bag, help: ['help'], hint: VERBS.hint, silly: ['jump', 'dance', 'spin', 'sing', 'wave', 'sleep', 'sit'], leave: ['leave', 'exit', 'out'] };
 function actPlanet(text, out) {
   if (widget && widget.kind === 'vtalk') { vLumiLater.n = (vLumiLater.n || 0) + 1; closeToy(); }      /* [v134] Lumi's choices go when the child does anything else */
@@ -7541,8 +7605,13 @@ function actPlanet(text, out) {
   let v = Object.keys(PV).find(k => PV[k].includes(tk[0])); if (tk[0] === 'read' || tk[0] === 'count') v = /board|log|house|list/.test(text) ? 'use' : 'look';
   const rest = tk.slice(1), dir = DIRS[rest[0]] || DIRS[tk[0]], things = vThings();
   const item = findItem(rest), cut = rest.findIndex(t => t === 'on' || t === 'with'), names = cut < 0 ? rest.filter(t => !(item && v === 'use' && ITEM_WORDS[item].includes(t))) : rest.slice(cut + 1);
-  const score = t => names.filter(n => t.words.includes(n)).length; let best = things.filter(t => score(t) > 0).sort((a, b) => score(b) - score(a) || Math.abs((a.x || 0) - PL.x) - Math.abs((b.x || 0) - PL.x))[0] || null;
+  const forms = n => [n, n.replace(/ies$/, 'y'), n.replace(/es$/, ''), n.replace(/s$/, ''), n + 's', n + 'es'], score = t => names.filter(n => forms(n).some(f => t.words.includes(f))).length;      /* [144.2] V2, V11: "look school" finds the Schools, "look ships" the ship */
+  let best = things.filter(t => score(t) > 0).sort((a, b) => score(b) - score(a) || Math.abs((a.x || 0) - PL.x) - Math.abs((b.x || 0) - PL.x))[0] || null;
   if (dir && dir[0] && (v === 'go' || !v)) return out(vWalkOut(dir[0] > 0 ? 'e' : 'w'));
+  if (tk[0] === 'drop' || (tk[0] === 'put' && tk[1] === 'down')) { const it = findItem(tk.slice(tk[0] === 'put' ? 2 : 1));      /* [144.2] V5, E2: what can be taken can be put down */
+    if (!it) return out(tk.length > (tk[0] === 'put' ? 2 : 1) ? 'You are not carrying that.' : 'Drop what? Tap a thing in your Bag.');
+    if (it !== 'burst') return out(`You keep the ${ITEMS[it]}. You will need it.`);
+    S.inv = S.inv.filter(i => i !== 'burst'); save(); drawBag(); return out(sc === 'meadow' ? 'You put the FlavorBurst down in the grass. The tree has plenty more.' : 'You put the FlavorBurst down. A little bird takes it away. The tree in the meadow has plenty more.'); }
   if (!v) return best ? out(softTry(tk[0], best.label, 'look, take, push, use, talk or dig')) : netAsk(text, softNone(tk[0]) || 'Voltara does not know that yet. Try: look, take, use, talk, go, dig.', out);
   if (v === 'hint') return out('The butterfly whispers: ' + planetHint());
   if (v === 'leave') return out(sc === 'hall' ? VDO.exit.go() : sc === 'meadow' ? 'To leave Voltara, type: fly.' : 'Walk west to go back.');
@@ -7560,7 +7629,7 @@ function actPlanet(text, out) {
   if (!best) return out(v === 'look' && !rest.length ? `${VSC[sc].name}. You see: ${things.filter(t => t.x != null && !t.spot).map(t => t.label).concat(VSC[sc].k ? [`${CITY[VSC[sc].k].places.length} places`] : []).join(', ')}.` : rest.length ? 'You do not see that here.' : (($('cmd').value = tk[0] + ' '), mark(), `${tk[0][0].toUpperCase() + tk[0].slice(1)} what? Tap a thing.`));
   FOCUS = { k: 'planet:' + sc, id: best.spot ? best.spot.name : best.id };
   out(null);
-  const run = () => { let r; if (best.spot) r = spotDo(best.spot, v, item); else { const d = VDO[best.id] || {}, h = d[v === 'go' ? (d.go ? 'go' : 'look') : v]; r = typeof h === 'function' ? h(item) : h; if (r === undefined && h !== undefined) return; r = r || (v === 'eat' ? 'You cannot eat that.' : NOPE[v]) || 'Nothing happens.'; } if (r !== undefined && r !== true) say(r); };
+  const run = () => { let r; if (best.scen) r = vScenDo(best, v, item); else if (best.part) r = vPartDo(best, v, item); else if (best.spot) r = spotDo(best.spot, v, item); else { const d = VDO[best.id] || {}, h = d[v === 'go' ? (d.go ? 'go' : 'look') : v]; r = typeof h === 'function' ? h(item) : h; if (r === undefined && h !== undefined) return; r = r || (v === 'eat' ? 'You cannot eat that.' : NOPE[v]) || 'Nothing happens.'; } if (r !== undefined && r !== true) say(r); };
   if (best.x == null) return run();
   let tx = best.x + (Math.abs(PL.x - best.x) < .03 ? 0 : -.035 * (PL.x < best.x ? 1 : -1)); if (best.stand != null) tx = best.stand;      /* [v134.1] a thing's own standing place (the Council: beside the desk, so its sign and all three councillors show) */ if (sc === 'river' && !v0.crossed) tx = Math.min(tx, .19); if (sc === 'river' && v0.crossed && tx > .22 && tx < .78) tx = PL.x < .5 ? .19 : .81;
   PL.to = tx; PL.then = run;
@@ -10658,6 +10727,8 @@ let TAUTO = null;
 const TNOTHERE = { galley: { plates: () => TS().cupTaken ? 'There are no plates out.' : 'There are no plates out. Only one mug is left on the table.', plate: () => TS().cupTaken ? 'There are no plates out.' : 'There are no plates out. Only one mug is left on the table.', food: 'There is no food out. The crew took it all for the shuttle.' },
   all: { floor: null, wall: null } };
 const tHash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; };
+const TNOTHING_OUT = { under: ['Under {the}: only grass and soft ground. Nothing hidden.', 'You crouch and look under {the}. Nothing there but the ground.', 'Nothing under {the} but a little dust.'],
+  behind: ['Behind {the}: more of the land, and the sky.', 'You peer behind {the}. Nothing hidden there.', 'Behind {the}: only grass and stones.'], in: ['There is nothing inside {the}.'] };      /* [144.2] out of doors (DRAFT) */
 const TNOTHING = { under: ['Nothing under it but dust.', 'You look under {the}. Only dust, and a little fluff.', 'You crouch and look under {the}. Nothing there.', 'Under {the}: a few crumbs, nothing more.'],
   behind: ['You look behind {the}. Nothing but the wall, and a cobweb.', 'Behind {the}: dust, and nothing else.', 'You peer behind {the}. Nothing there.'],
   in: ['You look in {the}. It is empty.', 'Inside {the}: nothing at all.', 'You look in {the}. Nothing but dust.'],
