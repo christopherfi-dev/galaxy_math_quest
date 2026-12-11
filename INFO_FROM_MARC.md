@@ -2527,3 +2527,45 @@ These are Marc's words, tidied. They are not on the form above.
 - **Done (the main thread):** a new private repository, `christopherfi-dev/constraint-architectures` (078da33), holds the bundle of 11 December byte for byte (24 files, with its own README and hashes) and the analysis, `analysis/GMQ_Constraint_Architectures_Analysis_2026-12-11.md`. Nothing from the bundle is in this public repository. (The Novus file in `reference/` was already here before.)
 - **The analysis, in short:** the engines share one skeleton (identity as a reality; ranked principles; named enemies from real failures; what exists and what does not; laws such as CPNE; gates; state and counts; THEREFORE; tags the server checks; halt conditions; binding; hierarchy; security; core truth; bootstrap). Our story threads had a checklist instead, which a stock question passes.
 - **Waiting on Marc, each with a pick:** who writes the GMQ engine (pick: the main thread drafts in his skeleton, he corrects); a GMQ base layer plus one module per world (pick: yes, Chronosia first); the first five named enemies (Worksheet, Announcing, Finished-Picture, Scenery, Speed).
+
+### 11 December — Marc's four photos of the class link (135), painted Chronosia: "OPEN DOOR" and "TALK PARENT" both say "You do not see that here."
+
+- **Marc:** "2 things. Analyze these photos. Tell me the problems that you see. Do not change anything. Just make a note of it."
+- **What the photos show:**
+  - Version 135, the class link, on a laptop.
+  - The lane of houses: typed "open door" says "You do not see that here." A tap on the same door says "A big brown door with a round top. It is shut."
+  - The Hollow Tree: typed "talk parent" says "You do not see that here." The game's own look at the family says "a tall, slow parent holding a tiny baby, and a small, quick parent".
+- **Checked first:** nothing in the notes reported this. It is new. It is close to Marc's words of 8 December: "a tap only looks, and the child must remember to use".
+- **Found (the main thread typed the same words into the game, unchanged, 1180×745):**
+  1. **Painted Chronosia understands only "look" for the things it draws.**
+     - "Look at", "look under", "look behind" and "look in" read the list of everything drawn (`CVIS`, in `cpTyped`).
+     - Every other doing word goes to the older word list of the map of squares, and that list does not know the doors, the cat, the washing or the family. These words therefore say "You do not see that here.":
+       - open door; open small door; push door; use door; go in door; go in bakery;
+       - take cat; pat cat; talk cat; take washing; take loaf;
+       - talk family; talk parents; talk parent; talk baby; talk mother.
+     - So the game tells the child that a thing they are looking at is not there.
+     - Only "knock door" and "sit bench" give an answer: "You knock. Nothing happens here." and "You sit. Nothing happens here."
+  2. **The family cannot be talked to at all**, whatever word is typed.
+     - A tap on them gives the description, not talk.
+     - The game has a spoken line for them ("She has never seen a sunset," says the small, quick parent). In this test, a tap did not reach it.
+  3. **"Parent" is not one of the family's words** (family, parents, father, mother, people).
+     - Their description uses "parent" twice, yet "look parent" says "You do not see that here."
+  4. **The line above the answer hides the child's word.**
+     - It showed "> TALK ..." when Marc typed "TALK PARENT". The game puts "…" in place of a word it does not list.
+     - This happened with "parent" and "family", and also with "bakery" and "baby", which it does understand.
+  5. **The doors cannot be opened, and the story gives no reason.** "It is shut" invites "open", and every way of trying it says "You do not see that here."
+  6. **Two descriptions of one door:**
+     - a tap: "A big brown door with a round top. It is shut.";
+     - typed "look door": "…with a round top and a brass handle. It is shut."
+  7. **The same kind of fault at the Hollow Tree:**
+     - "take clock" says "You have not found that place yet. Walk into the mist." (It reads "clock" as a place.)
+     - "look bird" says "You do not see that here.", though a small bird is drawn at the top of the tree in Marc's photo.
+- **Why the checks missed it:**
+  - The rule of 2 December ("look at, under, behind, in") was built and tested for every drawn thing.
+  - Marc's rule of 1 December, "you want to take everything" (take, use and leave what you see), was never tested on the painted screens.
+  - No test types any doing word except "look" at a painted thing.
+- **Not changed (Marc: "Do not change anything").**
+  - To fix later, when Marc says so: every drawn thing answers every doing word in the story, with an honest answer where nothing happens, never "You do not see that here."
+  - Also to fix later: the family can be talked to; "parent" is added; the echo keeps the child's words; one description per door.
+  - The wording of what the doors and the family say is Marc's to decide.
+- **The probe:** the main thread's scratchpad, `dbg/typed_probe.js`. It is not a check yet.
