@@ -2816,3 +2816,13 @@ These are Marc's words, tidied. They are not on the form above.
     - Names: within the class, cadet names; to other classes, ship names only. [Yes.]
     - Battles with other classes need the servers to talk to each other: later, and on Marc's word (his server).
   - **Blocked:** the battles-end (card) builder, like the story builder, was told in its own session to hold during the pause and waits for Marc's own word there. Its draft card page (`docs/battle/draft.html`, 155 cards, Keep, Change or Drop) is pushed as 52740df7.
+
+## 11 December, night: the class board draft (the help-after-a-miss builder)
+- **Built for Marc to look at:** `docs/board/draft.html`. Not in the game. Every cadet and battle on it is made up. It has two views to choose from: A, ranked by wins; and C, in order of names, where each child sees only their own place. Note: `proposals/GMQ_Class_Board_Draft_v1_2026-12-11.md`.
+- **Open for Marc [Proposal]:**
+  - A or C. In C, should other cadets' wins and losses show? [Pick: only on the child's own row.]
+  - A whole-ship level (here, the part levels added, plus 1 for each upgrade card: 5 to 25).
+  - Whose record opens (a child: their own; the teacher: all).
+  - How ties are placed in A.
+- **[Conflict]:** "level" means two things. The four colours are levels 1 to 4, but the battle calls a part with an upgrade card "Level 2".
+

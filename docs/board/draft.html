@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class board draft</title>
+<!-- The class board for ships: a DRAFT for Marc to look at (11 December, the help-after-a-miss builder, on the main thread's ask; Marc's words in INFO_FROM_MARC.md, 11 December, night).
+     A page to look at only. It is not part of the game and talks to no server. Every cadet, ship and battle on it is made up (checks/class_board_data.py writes them between the
+     BOARD DATA lines). Every HP and AP is worked out here from PVER below, a copy of the game's own table (checks/class_board_check.js compares the two and adds every total again).
+     The battle log is in the server's own shape (battleLog in engines/gmq-world/server/api/gmq-world-cards.php), so a real board could read the real log the same way.
+     Note: proposals/GMQ_Class_Board_Draft_v1_2026-12-11.md -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #e6eef7; --panel: #f7fbff; --ink: #14233b; --muted: #4d5f7a; --line: #b4c5db;
+  --accent: #0b5cad; --accent-ink: #ffffff; --good: #1c7c3a; --bad: #b3261e; --now: #ffb23e;
+  --screen: #071022; --screen2: #0c1a33; --sline: #1f3558; --sink: #e9f1ff; --smuted: #93a8c9;
+  --red: #ff5a4d; --green: #3fd06a; --blue: #7fd3ff; --gold: #ffd25e;
+  --display: 'Chakra Petch', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --body: 'Andika', 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.04rem; line-height: 1.45; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 18px 24px 40px; }
+.eyebrow { font-family: var(--display); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.draft { display: inline-block; background: var(--now); color: #2b1a00; font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 6px; padding: 3px 8px; margin-right: 8px; }
+header h1 { font-size: 2rem; margin: 6px 0 4px; }
+header p { margin: 4px 0; max-width: 70ch; color: var(--muted); }
+.controls { display: grid; grid-template-columns: 1fr auto; gap: 14px 22px; align-items: end; margin: 16px 0 12px; }
+.views { display: flex; gap: 10px; flex-wrap: wrap; }
+.views button { font-family: var(--display); font-weight: 700; font-size: 1rem; border: 2px solid var(--accent); background: var(--panel); color: var(--accent); border-radius: 12px; padding: 10px 16px; text-align: left; line-height: 1.2; }
+.views button small { display: block; font-family: var(--body); font-weight: 400; font-size: .84rem; color: var(--muted); }
+.views button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.views button[aria-pressed="true"] small { color: #d6e6ff; }
+.who label { display: block; font-family: var(--display); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.who select { font: inherit; font-size: 1rem; padding: 9px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); min-width: 230px; }
+.viewsay { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; }
+.viewsay p { margin: 2px 0; }
+/* the board: the game's dark picture area */
+.screen { background: radial-gradient(1200px 500px at 15% -10%, #16305a 0%, transparent 60%), radial-gradient(900px 400px at 100% 0%, #2a1650 0%, transparent 55%), var(--screen);
+  color: var(--sink); border-radius: 18px; border: 3px solid #0d1b33; padding: 18px 18px 10px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(10, 30, 60, .25); }
+.screen::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(1px 1px at 10% 20%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 30% 80%, #cfe 50%, transparent 51%), radial-gradient(1.5px 1.5px at 70% 30%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 85% 70%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 55% 55%, #bcd 50%, transparent 51%), radial-gradient(1.5px 1.5px at 92% 12%, #fff 50%, transparent 51%); }
+.shead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; position: relative; margin-bottom: 10px; }
+.shead h2 { font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 0 12px rgba(127, 211, 255, .45); }
+.shead p { margin: 0; color: var(--smuted); font-size: .92rem; }
+.rows { list-style: none; margin: 0; padding: 0; position: relative; }
+.row { display: grid; grid-template-columns: 54px minmax(150px, 1.1fr) minmax(280px, 2fr) 104px 92px 78px minmax(140px, 1fr); gap: 10px; align-items: center;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02)); border: 1px solid var(--sline); border-radius: 14px; padding: 10px 12px; margin: 0 0 8px; }
+.row.me { border-color: var(--now); box-shadow: 0 0 0 2px rgba(255, 178, 62, .35), 0 0 22px rgba(255, 178, 62, .18); background: linear-gradient(90deg, rgba(255, 178, 62, .14), rgba(255, 255, 255, .02)); }
+.place { font-family: var(--display); font-weight: 700; font-size: 1.9rem; text-align: center; color: #fff; line-height: 1; }
+.place small { display: block; font-size: .68rem; letter-spacing: .08em; color: var(--smuted); font-weight: 500; margin-top: 3px; }
+.place.p1 { color: var(--gold); text-shadow: 0 0 14px rgba(255, 210, 94, .55); } .place.p2 { color: #dfe8f5; } .place.p3 { color: #f0a76a; }
+.place.none { font-size: 1.1rem; color: var(--smuted); }
+.place .ini { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--sline); background: rgba(127, 211, 255, .08); color: var(--blue); }
+.cad b { font-family: var(--display); font-size: 1.15rem; color: #fff; display: block; }
+.cad span { color: var(--smuted); font-size: .9rem; display: block; }
+.cad .you { display: inline-block; background: var(--now); color: #2b1a00; font-family: var(--display); font-weight: 700; font-size: .72rem; border-radius: 5px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.cad .myplace { color: var(--now); font-family: var(--display); font-weight: 700; font-size: .9rem; margin-top: 2px; }
+.parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.part { background: rgba(255, 255, 255, .04); border: 1px solid var(--sline); border-radius: 10px; padding: 4px 3px 5px; text-align: center; position: relative; min-width: 0; }
+.part svg { width: 40px; height: 40px; display: block; margin: 0 auto; filter: drop-shadow(0 0 5px var(--glow, transparent)); }
+.part .pips { display: flex; justify-content: center; gap: 3px; margin-top: 2px; }
+.part .pips i { width: 7px; height: 7px; border-radius: 50%; background: #2a3f63; display: block; }
+.part .pips i.on { background: var(--c); box-shadow: 0 0 4px var(--c); }
+.part .how { display: block; font-size: .64rem; letter-spacing: .04em; color: var(--smuted); margin-top: 2px; white-space: nowrap; }
+.part .how.draw { color: var(--gold); }
+.part .up { position: absolute; top: -6px; right: -4px; background: #b388ff; color: #1a0b3a; font-family: var(--display); font-weight: 700; font-size: .62rem; border-radius: 5px; padding: 0 4px; }
+.stat { font-family: var(--display); }
+.stat b { font-size: 1.45rem; color: #fff; }
+.stat span { font-size: .8rem; color: var(--smuted); margin-left: 3px; }
+.bar { height: 7px; background: #1a2b4a; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; border-radius: 4px; }
+.hp .bar i { background: linear-gradient(90deg, #3fd06a, #9ff0b5); } .ap .bar i { background: linear-gradient(90deg, #ff7a4d, #ffd25e); }
+.lvl { font-family: var(--display); text-align: center; }
+.lvl b { font-size: 1.45rem; color: #fff; display: block; line-height: 1.1; }
+.lvl span { font-size: .66rem; color: var(--smuted); letter-spacing: .06em; }
+.wlt { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.wlt .nums { display: flex; gap: 5px; font-family: var(--display); }
+.wlt .nums span { flex: 1; text-align: center; border-radius: 8px; padding: 3px 0; font-size: .78rem; line-height: 1.15; }
+.wlt .nums span b { display: block; font-size: 1.15rem; }
+.wlt .w { background: rgba(63, 208, 106, .16); color: #9ff0b5; } .wlt .l { background: rgba(255, 90, 77, .16); color: #ffb0a8; } .wlt .t { background: rgba(147, 168, 201, .16); color: #cfdcf0; }
+.open { font-family: var(--display); font-weight: 700; font-size: .86rem; background: transparent; color: var(--blue); border: 1.5px solid var(--blue); border-radius: 9px; padding: 5px 8px; }
+.open:hover, .open:focus-visible { background: rgba(127, 211, 255, .15); }
+.more { grid-column: 1 / -1; display: none; border-top: 1px dashed var(--sline); padding-top: 10px; margin-top: 2px; }
+.row.opened .more { display: block; }
+.more p { margin: 3px 0; color: #d4e2f7; }
+.more .sum { font-family: var(--display); color: #fff; }
+.fit { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.fit div { background: rgba(255, 255, 255, .04); border: 1px solid var(--sline); border-left: 4px solid var(--c); border-radius: 8px; padding: 6px 8px; font-size: .86rem; color: #d4e2f7; }
+.fit div b { color: #fff; font-family: var(--display); display: block; }
+.tap { background: none; border: 0; color: var(--smuted); font-size: .8rem; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.legend { position: relative; display: flex; gap: 14px; flex-wrap: wrap; color: var(--smuted); font-size: .84rem; margin: 6px 2px 4px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+/* the record of battles */
+.veil { position: fixed; inset: 0; background: rgba(5, 12, 26, .62); display: none; align-items: flex-start; justify-content: center; padding: 30px 16px; overflow-y: auto; z-index: 5; }
+.veil.on { display: flex; }
+.rec { background: var(--panel); color: var(--ink); border-radius: 16px; max-width: 860px; width: 100%; padding: 18px 20px 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+.rec .top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.rec h3 { font-size: 1.35rem; }
+.rec .close { font-family: var(--display); font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 8px 14px; }
+.rec .lead { margin: 6px 0 12px; color: var(--muted); }
+.fight { display: grid; grid-template-columns: 112px 1fr; gap: 4px 14px; border-top: 1px solid var(--line); padding: 10px 0; }
+.fight .res { font-family: var(--display); font-weight: 700; font-size: 1rem; border-radius: 8px; text-align: center; padding: 6px 4px; align-self: start; }
+.res.won { background: #d9f3e1; color: var(--good); } .res.lost { background: #fbe1df; color: var(--bad); } .res.tie { background: #e3e9f2; color: var(--muted); } .res.off { background: #f1f1f1; color: #6b6b6b; }
+.fight p { margin: 0; }
+.fight .when { color: var(--muted); font-size: .9rem; }
+.fight .card { color: var(--ink); }
+.fight .card b { color: #6243c0; }
+.chip { display: inline-block; font-family: var(--display); font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; border-radius: 5px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+.chip.friendly { background: #e2efff; color: var(--accent); } .chip.challenge { background: #efe6ff; color: #6243c0; }
+/* the notes under the board */
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.notes section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.notes h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.notes ul { margin: 6px 0 0; padding-left: 20px; } .notes li { margin: 4px 0; }
+.tag { font-family: var(--display); font-size: .74rem; font-weight: 700; color: #6243c0; }
+/* iPad upright */
+@media (max-width: 1100px) {
+  .row { grid-template-columns: 56px minmax(0, 1fr) 104px 92px 150px; grid-template-areas: "place cad hp ap lvl" "place parts parts parts wlt"; }
+  .row > .place { grid-area: place; align-self: start; } .row > .cad { grid-area: cad; } .row > .parts { grid-area: parts; } .row > .hp { grid-area: hp; } .row > .ap { grid-area: ap; } .row > .lvl { grid-area: lvl; } .row > .wlt { grid-area: wlt; }
+  .notes { grid-template-columns: 1fr; }
+}
+/* a phone */
+@media (max-width: 640px) {
+  .wrap { padding: 12px 16px 30px; }
+  header h1 { font-size: 1.5rem; }
+  .controls { grid-template-columns: 1fr; }
+  .views button { flex: 1 1 100%; }
+  .who select { width: 100%; }
+  .screen { padding: 12px 10px 6px; border-radius: 14px; }
+  .row { grid-template-columns: 44px minmax(0, 1fr) 1fr 1fr; grid-template-areas: "place cad cad cad" "parts parts parts parts" "hp hp ap ap" "lvl wlt wlt wlt"; gap: 8px; padding: 10px; }
+  .place { font-size: 1.5rem; }
+  .part svg { width: 32px; height: 32px; }
+  .fit { grid-template-columns: 1fr 1fr; }
+  .fight { grid-template-columns: 1fr; }
+  .fight .res { justify-self: start; padding: 4px 10px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="pvgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#ffd25e"/><stop offset=".6" stop-color="#ff9db0"/><stop offset=".8" stop-color="#9fd3ff"/><stop offset="1" stop-color="#ffd25e"/></linearGradient>
+  <radialGradient id="pvglow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="wrap">
+  <header>
+    <p class="eyebrow"><span class="draft">Draft</span>For Marc to look at. This page is not in the game.</p>
+    <h1>The class board: our ships</h1>
+    <p>Every cadet, ship and battle on this page is made up, so that you can see how a real board would look. The parts and their numbers are the game's own.</p>
+    <p>There are two ways to show the board, A and C. They are here for you to choose from.</p>
+  </header>
+
+  <div class="controls">
+    <div class="views" role="group" aria-label="How the board is shown">
+      <button type="button" data-view="A" aria-pressed="true">A: ranked by wins<small>Everyone sees every place.</small></button>
+      <button type="button" data-view="C" aria-pressed="false">C: in order of names<small>Each cadet sees only their own place.</small></button>
+    </div>
+    <div class="who">
+      <label for="who">Whose iPad is this?</label>
+      <select id="who"></select>
+    </div>
+  </div>
+  <div class="viewsay" id="viewsay" aria-live="polite"></div>
+
+  <section class="screen" aria-label="The class board">
+    <div class="shead"><h2>Ships of the class</h2><p id="count"></p></div>
+    <div class="legend" aria-hidden="true"><span><i style="background:var(--red)"></i>Red, level 1</span><span><i style="background:var(--green)"></i>Green, level 2</span><span><i style="background:var(--blue)"></i>Light blue, level 3</span><span><i style="background:var(--gold)"></i>Gold, level 4</span><span>A gold "Draw" under a part means it came from the Lucky Draw. "Sure part" means the cadet took the green Standard part.</span><span>The ship level is a proposal.</span></div>
+    <ol class="rows" id="rows"></ol>
+  </section>
+
+  <div class="notes">
+    <section>
+      <h3>Where each number comes from</h3>
+      <ul>
+        <li>Each part's hit points (HP) and attack (AP) are the game's own numbers for that part, the same numbers the battle uses.</li>
+        <li>Each part has four levels, shown by its colour: red is level 1, green is level 2, light blue is level 3 and gold is level 4.</li>
+        <li>A part marked "Up" has an upgrade card. The battle then adds 4 HP and 5 AP to that part, so the board adds them too.</li>
+        <li>Total HP and total AP add up the five fitted parts. Tap "See the ship's parts and sums" under a cadet's name to see each sum written out.</li>
+        <li>The battle also gives every ship a Main Shield of 100 HP. It is the same for everyone, so the board leaves it out.</li>
+        <li>Wins, losses and ties count finished battles only. A challenge that was not taken, or that a cadet backed out of, is in the record but not in the count.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>For Marc to choose</h3>
+      <ul>
+        <li><b>A or C.</b> View A ranks every cadet by wins, as in Ender's Game. It always shows one child in last place in front of the class. View C lists the cadets by name, and each child sees only their own place.</li>
+        <li><b>In view C, other cadets' wins and losses.</b> Here they still show, so a child could work out the places from them. They could show only on the child's own row instead. <span class="tag">[Proposal: only on the child's own row]</span></li>
+        <li><b>The ship level</b> <span class="tag">[Proposal]</span>. The game has no level for a whole ship yet. Here it is the five part levels added together, plus 1 for each upgrade card, so it goes from 5 to 25.</li>
+        <li><b>Whose record opens.</b> On a child's iPad, only their own record opens. On the teacher's screen, every record opens. <span class="tag">[Proposal]</span></li>
+        <li><b>Ties in view A.</b> More wins comes first. With the same wins, fewer losses comes first. Cadets with the same wins and losses share a place. <span class="tag">[Proposal]</span></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="rectitle">
+  <div class="rec" id="rec"></div>
+</div>
+
+<script>
+/* The game's part table (prototypes/kis_station_sketch.html, PVER), copied: [name, HP, AP] for each of the four levels, red, green, light blue, gold. checks/class_board_check.js compares it with the game's. */
+const PVER = {
+  'Engine Core': [['Neutron Reactor', 23, 0], ['Standard Reactor', 20, 5], ['Quantum Reactor', 18, 10], ['Stellar Reactor', 40, 5]],
+  'Navigation': [['Astrolabe Navigator', 5, 5], ['Standard Navigator', 15, 5], ['Celestial Cartographer', 25, 0], ['Cosmic Navigator', 20, 10]],
+  'Shield': [['Quantum Deflector', 25, 5], ['Standard Shield', 30, 5], ['Neutron Wall', 40, 5], ['Nova Shield', 50, 10]],
+  'Weapons': [['Pulsar Phaser', 9, 10], ['Standard Arsenal', 10, 10], ['Proton Launcher', 15, 10], ['Supernova Arsenal', 15, 20]],
+  'Power': [['Proton Generator', 28, 0], ['Standard Battery', 25, 5], ['Quantum Dynamo', 30, 10], ['Galaxy Battery', 40, 10]] };
+const PTIER = [['red', '#ff5a4d'], ['green', '#3fd06a'], ['light blue', '#7fd3ff'], ['gold', '#ffd25e']];
+const PARTS = ['Engine Core', 'Navigation', 'Shield', 'Weapons', 'Power'];
+const UPGRADE = { hp: 4, ap: 5 };      /* the battle's upgrade cards: "Level 2 in every battle. HP +4 and AP +5" (docs/battle/index.html, U-EC to U-PM) */
+/* BOARD DATA: start */
+const BOARD = {"made":"2026-12-11","note":"Made-up data for the draft. No real child, no real battle.","cadets":[{"id":"sxy63ckj","name":"Nova","ship":"Ready Aurora","pv":{"Engine Core":{"i":1,"how":"draw","n":1},"Navigation":{"i":1,"how":"draw","n":2},"Shield":{"i":1,"how":"sure","n":3},"Weapons":{"i":1,"how":"draw","n":4},"Power":{"i":1,"how":"draw","n":5}},"upgrades":[]},{"id":"ssgpm5xc","name":"Orbit","ship":"Solar Moonbeam","pv":{"Engine Core":{"i":1,"how":"draw","n":1},"Navigation":{"i":2,"how":"draw","n":2},"Shield":{"i":0,"how":"draw","n":3},"Weapons":{"i":1,"how":"sure","n":4},"Power":{"i":1,"how":"draw","n":5}},"upgrades":[]},{"id":"sm8q9ygr","name":"Lyra","ship":"Silver Zenith","pv":{"Engine Core":{"i":1,"how":"sure","n":1},"Navigation":{"i":1,"how":"sure","n":2},"Shield":{"i":2,"how":"draw","n":3},"Weapons":{"i":3,"how":"draw","n":4},"Power":{"i":1,"how":"draw","n":5}},"upgrades":[["U-EC","Booster Upgrade","Engine Core"]]},{"id":"s27y596b","name":"Vega","ship":"Sturdy Cosmos","pv":{"Engine Core":{"i":1,"how":"draw","n":1},"Navigation":{"i":0,"how":"draw","n":2},"Shield":{"i":1,"how":"sure","n":3},"Weapons":{"i":1,"how":"sure","n":4},"Power":{"i":1,"how":"draw","n":5}},"upgrades":[]},{"id":"sh8wcnrj","name":"Altair","ship":"Valiant Starlight","pv":{"Engine Core":{"i":1,"how":"sure","n":1},"Navigation":{"i":1,"how":"draw","n":2},"Shield":{"i":1,"how":"sure","n":3},"Weapons":{"i":2,"how":"draw","n":4},"Power":{"i":1,"how":"sure","n":5}},"upgrades":[["U-SG","Magnetic Field Amplifier","Shield"]]},{"id":"sep8wxzu","name":"Sirius","ship":"Dazzling Glimmer","pv":{"Engine Core":{"i":1,"how":"draw","n":1},"Navigation":{"i":1,"how":"draw","n":2},"Shield":{"i":1,"how":"sure","n":3},"Weapons":{"i":1,"how":"sure","n":4},"Power":{"i":1,"how":"sure","n":5}},"upgrades":[]},{"id":"srhhan5e","name":"Rigel","ship":"Noble Heron","pv":{"Engine Core":{"i":3,"how":"draw","n":1},"Navigation":{"i":3,"how":"draw","n":2},"Shield":{"i":1,"how":"draw","n":3},"Weapons":{"i":1,"how":"draw","n":4},"Power":{"i":1,"how":"draw","n":5}},"upgrades":[]},{"id":"sx8shwj7","name":"Deneb","ship":"Sunny Pioneer","pv":{"Engine Core":{"i":2,"how":"draw","n":1},"Navigation":{"i":1,"how":"sure","n":2},"Shield":{"i":1,"how":"draw","n":3},"Weapons":{"i":1,"how":"sure","n":4},"Power":{"i":3,"how":"draw","n":5}},"upgrades":[["U-NS","Inertial Dampener","Navigation"]]},{"id":"sx9vtc8v","name":"Juno","ship":"Keen Eclipse","pv":{"Engine Core":{"i":2,"how":"draw","n":1},"Navigation":{"i":3,"how":"draw","n":2},"Shield":{"i":1,"how":"sure","n":3},"Weapons":{"i":1,"how":"sure","n":4},"Power":{"i":3,"how":"draw","n":5}},"upgrades":[]},{"id":"sncz8j7n","name":"Cosmo","ship":"Gentle Explorer","pv":{"Engine Core":{"i":3,"how":"draw","n":1},"Navigation":{"i":1,"how":"sure","n":2},"Shield":{"i":2,"how":"draw","n":3},"Weapons":{"i":1,"how":"draw","n":4},"Power":{"i":1,"how":"sure","n":5}},"upgrades":[]},{"id":"se9mycdx","name":"Astra","ship":"Peaceful Rocket","pv":{"Engine Core":{"i":1,"how":"sure","n":1},"Navigation":{"i":1,"how":"draw","n":2},"Shield":{"i":3,"how":"draw","n":3},"Weapons":{"i":2,"how":"draw","n":4},"Power":{"i":1,"how":"sure","n":5}},"upgrades":[["U-EC","Booster Upgrade","Engine Core"]]},{"id":"sfm9d6ye","name":"Kepler","ship":"Stellar Moon","pv":{"Engine Core":{"i":0,"how":"draw","n":1},"Navigation":{"i":2,"how":"draw","n":2},"Shield":{"i":1,"how":"sure","n":3},"Weapons":{"i":1,"how":"sure","n":4},"Power":{"i":1,"how":"sure","n":5}},"upgrades":[]},{"id":"skd83hfw","name":"Polaris","ship":"Warm Rover","pv":{"Engine Core":{"i":0,"how":"draw","n":1},"Navigation":{"i":1,"how":"sure","n":2},"Shield":{"i":1,"how":"sure","n":3},"Weapons":{"i":1,"how":"sure","n":4},"Power":{"i":3,"how":"draw","n":5}},"upgrades":[]},{"id":"sjf62pzj","name":"Mira","ship":"Zippy Breeze","pv":{"Engine Core":{"i":1,"how":"draw","n":1},"Navigation":{"i":1,"how":"sure","n":2},"Shield":{"i":2,"how":"draw","n":3},"Weapons":{"i":0,"how":"draw","n":4},"Power":{"i":1,"how":"sure","n":5}},"upgrades":[]}],"battles":[{"bid":"pbvcvx","kind":"challenge","rule":"swap","started":"2026-12-03T10:52:00+07:00","status":"backed out","seed":795142594,"a":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":{"id":"A08","n":"Twin Tens","u":"snve77pk"}},"b":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":{"id":"D06","n":"Meteor Net","u":"6amqee8a"}},"ended":"2026-12-03T10:52:40+07:00"},{"bid":"k53jth","kind":"friendly","rule":"none","started":"2026-12-03T10:50:28+07:00","status":"done","seed":677844821,"a":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"b":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":null},"result":"lost","ended":"2026-12-03T11:00:21+07:00","moved":null,"record_seed_ok":true},{"bid":"cjjgxj","kind":"challenge","rule":"swap","started":"2026-12-03T10:32:34+07:00","status":"done","seed":2129939263,"a":{"id":"sjf62pzj","name":"Cadet Mira (Zippy Breeze)","stake":{"id":"A08","n":"Twin Tens","u":"v56n7y2w"}},"b":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":{"id":"R08","n":"Meteor Mend","u":"emfrdffb"}},"accepted":"2026-12-03T10:33:55+07:00","result":"won","ended":"2026-12-03T10:37:58+07:00","moved":{"id":"R08","n":"Meteor Mend","u":"emfrdffb","why":"Won from Cadet Orbit (Solar Moonbeam)'s deck in a challenge."},"record_seed_ok":true},{"bid":"6zxxzb","kind":"challenge","rule":"swap","started":"2026-12-03T13:40:14+07:00","status":"done","seed":796649147,"a":{"id":"s27y596b","name":"Cadet Vega (Sturdy Cosmos)","stake":{"id":"A07","n":"Voltara Bolt","u":"etyb4apk"}},"b":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":{"id":"D07","n":"Quarter Wall","u":"ssfz996u"}},"accepted":"2026-12-03T13:40:56+07:00","result":"lost","ended":"2026-12-03T13:54:18+07:00","moved":{"id":"A07","n":"Voltara Bolt","u":"etyb4apk","why":"Your deck won it from Cadet Vega (Sturdy Cosmos) in a challenge."},"record_seed_ok":true},{"bid":"u27xdb","kind":"friendly","rule":"none","started":"2026-12-03T09:20:08+07:00","status":"done","seed":1201154002,"a":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"b":{"id":"sfm9d6ye","name":"Cadet Kepler (Stellar Moon)","stake":null},"result":"won","ended":"2026-12-03T09:29:05+07:00","moved":null,"record_seed_ok":true},{"bid":"f3tmqt","kind":"friendly","rule":"none","started":"2026-12-03T09:41:44+07:00","status":"done","seed":1835935812,"a":{"id":"sncz8j7n","name":"Cadet Cosmo (Gentle Explorer)","stake":null},"b":{"id":"s27y596b","name":"Cadet Vega (Sturdy Cosmos)","stake":null},"result":"lost","ended":"2026-12-03T09:56:31+07:00","moved":null,"record_seed_ok":true},{"bid":"mmaj9r","kind":"friendly","rule":"none","started":"2026-12-04T13:20:58+07:00","status":"done","seed":2027515735,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":null},"b":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"result":"lost","ended":"2026-12-04T13:31:28+07:00","moved":null,"record_seed_ok":true},{"bid":"tsnw3z","kind":"friendly","rule":"none","started":"2026-12-04T09:21:26+07:00","status":"done","seed":1757553081,"a":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":null},"b":{"id":"sx8shwj7","name":"Cadet Deneb (Sunny Pioneer)","stake":null},"result":"lost","ended":"2026-12-04T09:32:07+07:00","moved":null,"record_seed_ok":true},{"bid":"mbb2va","kind":"challenge","rule":"swap","started":"2026-12-04T09:16:11+07:00","status":"done","seed":595307236,"a":{"id":"sjf62pzj","name":"Cadet Mira (Zippy Breeze)","stake":{"id":"R09","n":"Fix-It Fleet","u":"8d2y9aep"}},"b":{"id":"s27y596b","name":"Cadet Vega (Sturdy Cosmos)","stake":{"id":"A10","n":"Hit and Hide","u":"vyzy7dmy"}},"accepted":"2026-12-04T09:16:33+07:00","result":"tie","ended":"2026-12-04T09:26:55+07:00","moved":null,"record_seed_ok":true},{"bid":"fdzbj5","kind":"friendly","rule":"none","started":"2026-12-04T14:52:55+07:00","status":"done","seed":840282562,"a":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":null},"b":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":null},"result":"lost","ended":"2026-12-04T15:00:35+07:00","moved":null,"record_seed_ok":true},{"bid":"4zr9y7","kind":"friendly","rule":"none","started":"2026-12-04T10:08:13+07:00","status":"done","seed":712019181,"a":{"id":"sx8shwj7","name":"Cadet Deneb (Sunny Pioneer)","stake":null},"b":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"result":"lost","ended":"2026-12-04T10:15:47+07:00","moved":null,"record_seed_ok":true},{"bid":"bcvtx5","kind":"friendly","rule":"none","started":"2026-12-04T09:54:37+07:00","status":"done","seed":287038833,"a":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":null},"b":{"id":"sx8shwj7","name":"Cadet Deneb (Sunny Pioneer)","stake":null},"result":"lost","ended":"2026-12-04T10:00:47+07:00","moved":null,"record_seed_ok":true},{"bid":"umyj7r","kind":"friendly","rule":"none","started":"2026-12-04T13:39:34+07:00","status":"done","seed":589138707,"a":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":null},"b":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"result":"lost","ended":"2026-12-04T13:53:13+07:00","moved":null,"record_seed_ok":true},{"bid":"aqg3ea","kind":"friendly","rule":"none","started":"2026-12-04T10:32:28+07:00","status":"done","seed":926823675,"a":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":null},"b":{"id":"sncz8j7n","name":"Cadet Cosmo (Gentle Explorer)","stake":null},"result":"won","ended":"2026-12-04T10:44:35+07:00","moved":null,"record_seed_ok":true},{"bid":"3wrzfe","kind":"challenge","rule":"swap","started":"2026-12-04T09:43:11+07:00","status":"backed out","seed":2090574292,"a":{"id":"sx8shwj7","name":"Cadet Deneb (Sunny Pioneer)","stake":{"id":"A07","n":"Voltara Bolt","u":"7gkasy9v"}},"b":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":{"id":"A10","n":"Hit and Hide","u":"ahsup2rj"}},"ended":"2026-12-04T09:43:51+07:00"},{"bid":"n2jvhk","kind":"challenge","rule":"swap","started":"2026-12-07T10:35:15+07:00","status":"done","seed":1658530094,"a":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":{"id":"D10","n":"Card Wall","u":"3gjmrz7n"}},"b":{"id":"sjf62pzj","name":"Cadet Mira (Zippy Breeze)","stake":{"id":"A07","n":"Voltara Bolt","u":"693epmcq"}},"accepted":"2026-12-07T10:36:22+07:00","result":"won","ended":"2026-12-07T10:46:08+07:00","moved":{"id":"A07","n":"Voltara Bolt","u":"693epmcq","why":"Won from Cadet Mira (Zippy Breeze)'s deck in a challenge."},"record_seed_ok":true},{"bid":"myskpf","kind":"friendly","rule":"none","started":"2026-12-07T14:56:30+07:00","status":"done","seed":743519424,"a":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":null},"b":{"id":"sx8shwj7","name":"Cadet Deneb (Sunny Pioneer)","stake":null},"result":"won","ended":"2026-12-07T15:04:33+07:00","moved":null,"record_seed_ok":true},{"bid":"gjc3dw","kind":"friendly","rule":"none","started":"2026-12-07T13:54:02+07:00","status":"done","seed":1362352939,"a":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"b":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"result":"lost","ended":"2026-12-07T14:07:54+07:00","moved":null,"record_seed_ok":true},{"bid":"w8uwn9","kind":"challenge","rule":"swap","started":"2026-12-07T13:41:29+07:00","status":"done","seed":1198686343,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":{"id":"A10","n":"Hit and Hide","u":"7jn3kgfm"}},"b":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":{"id":"D07","n":"Quarter Wall","u":"vz5mzvsg"}},"accepted":"2026-12-07T13:42:41+07:00","result":"lost","ended":"2026-12-07T13:52:36+07:00","moved":{"id":"A10","n":"Hit and Hide","u":"7jn3kgfm","why":"Your deck won it from Cadet Orbit (Solar Moonbeam) in a challenge."},"record_seed_ok":true},{"bid":"jfxgjy","kind":"friendly","rule":"none","started":"2026-12-07T10:18:51+07:00","status":"done","seed":203264853,"a":{"id":"s27y596b","name":"Cadet Vega (Sturdy Cosmos)","stake":null},"b":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":null},"result":"lost","ended":"2026-12-07T10:25:01+07:00","moved":null,"record_seed_ok":true},{"bid":"rshat8","kind":"friendly","rule":"none","started":"2026-12-07T10:28:28+07:00","status":"done","seed":1924337751,"a":{"id":"sx9vtc8v","name":"Cadet Juno (Keen Eclipse)","stake":null},"b":{"id":"s27y596b","name":"Cadet Vega (Sturdy Cosmos)","stake":null},"result":"lost","ended":"2026-12-07T10:39:34+07:00","moved":null,"record_seed_ok":true},{"bid":"hyzqy5","kind":"friendly","rule":"none","started":"2026-12-07T10:21:39+07:00","status":"done","seed":1020028332,"a":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"b":{"id":"sfm9d6ye","name":"Cadet Kepler (Stellar Moon)","stake":null},"result":"won","ended":"2026-12-07T10:31:11+07:00","moved":null,"record_seed_ok":true},{"bid":"v336hv","kind":"friendly","rule":"none","started":"2026-12-07T13:43:19+07:00","status":"done","seed":1542591839,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":null},"b":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"result":"lost","ended":"2026-12-07T13:48:23+07:00","moved":null,"record_seed_ok":true},{"bid":"5t88t3","kind":"friendly","rule":"none","started":"2026-12-07T14:52:39+07:00","status":"done","seed":1246471188,"a":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":null},"b":{"id":"s27y596b","name":"Cadet Vega (Sturdy Cosmos)","stake":null},"result":"won","ended":"2026-12-07T15:02:29+07:00","moved":null,"record_seed_ok":true},{"bid":"43xh5b","kind":"friendly","rule":"none","started":"2026-12-07T13:51:21+07:00","status":"done","seed":1571156507,"a":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"b":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":null},"result":"won","ended":"2026-12-07T14:06:12+07:00","moved":null,"record_seed_ok":true},{"bid":"dwp6cj","kind":"challenge","rule":"swap","started":"2026-12-08T09:41:11+07:00","status":"done","seed":158464387,"a":{"id":"sfm9d6ye","name":"Cadet Kepler (Stellar Moon)","stake":{"id":"D07","n":"Quarter Wall","u":"k92dkmpv"}},"b":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":{"id":"A09","n":"All Hands Fire","u":"g2e9bnwb"}},"accepted":"2026-12-08T09:41:57+07:00","result":"lost","ended":"2026-12-08T09:54:31+07:00","moved":{"id":"D07","n":"Quarter Wall","u":"k92dkmpv","why":"Your deck won it from Cadet Kepler (Stellar Moon) in a challenge."},"record_seed_ok":true},{"bid":"uvhddd","kind":"friendly","rule":"none","started":"2026-12-08T09:51:27+07:00","status":"done","seed":188159988,"a":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"b":{"id":"sx9vtc8v","name":"Cadet Juno (Keen Eclipse)","stake":null},"result":"won","ended":"2026-12-08T09:58:19+07:00","moved":null,"record_seed_ok":true},{"bid":"jfhc2z","kind":"challenge","rule":"swap","started":"2026-12-08T14:15:23+07:00","status":"done","seed":172251099,"a":{"id":"sjf62pzj","name":"Cadet Mira (Zippy Breeze)","stake":{"id":"R10","n":"Rounding Rover","u":"6uanrgmt"}},"b":{"id":"sfm9d6ye","name":"Cadet Kepler (Stellar Moon)","stake":{"id":"A10","n":"Hit and Hide","u":"g62n89je"}},"accepted":"2026-12-08T14:16:27+07:00","result":"won","ended":"2026-12-08T14:28:54+07:00","moved":{"id":"A10","n":"Hit and Hide","u":"g62n89je","why":"Won from Cadet Kepler (Stellar Moon)'s deck in a challenge."},"record_seed_ok":true},{"bid":"8q39u3","kind":"friendly","rule":"none","started":"2026-12-08T14:08:06+07:00","status":"done","seed":1890363323,"a":{"id":"sjf62pzj","name":"Cadet Mira (Zippy Breeze)","stake":null},"b":{"id":"sx9vtc8v","name":"Cadet Juno (Keen Eclipse)","stake":null},"result":"lost","ended":"2026-12-08T14:13:22+07:00","moved":null,"record_seed_ok":true},{"bid":"fwrvq9","kind":"friendly","rule":"none","started":"2026-12-08T10:49:34+07:00","status":"done","seed":1325122618,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":null},"b":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":null},"result":"lost","ended":"2026-12-08T11:01:56+07:00","moved":null,"record_seed_ok":true},{"bid":"5rhbha","kind":"challenge","rule":"swap","started":"2026-12-08T10:47:00+07:00","status":"backed out","seed":533213522,"a":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":{"id":"A08","n":"Twin Tens","u":"4z8m2rd8"}},"b":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":{"id":"R10","n":"Rounding Rover","u":"d3grfm9y"}},"ended":"2026-12-08T10:47:40+07:00"},{"bid":"qywzvu","kind":"friendly","rule":"none","started":"2026-12-08T09:06:53+07:00","status":"done","seed":1168125754,"a":{"id":"sncz8j7n","name":"Cadet Cosmo (Gentle Explorer)","stake":null},"b":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":null},"result":"won","ended":"2026-12-08T09:18:56+07:00","moved":null,"record_seed_ok":true},{"bid":"jpb9tw","kind":"challenge","rule":"swap","started":"2026-12-08T10:53:48+07:00","status":"backed out","seed":1652952502,"a":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":{"id":"D08","n":"Patch and Block","u":"ewzktsuc"}},"b":{"id":"sx9vtc8v","name":"Cadet Juno (Keen Eclipse)","stake":{"id":"R08","n":"Meteor Mend","u":"7h6yraf3"}},"ended":"2026-12-08T10:54:28+07:00"},{"bid":"fffcxt","kind":"friendly","rule":"none","started":"2026-12-09T14:47:28+07:00","status":"done","seed":1982714257,"a":{"id":"sh8wcnrj","name":"Cadet Altair (Valiant Starlight)","stake":null},"b":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":null},"result":"lost","ended":"2026-12-09T14:57:15+07:00","moved":null,"record_seed_ok":true},{"bid":"wdrjtg","kind":"friendly","rule":"none","started":"2026-12-09T10:10:46+07:00","status":"done","seed":514064445,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":null},"b":{"id":"sh8wcnrj","name":"Cadet Altair (Valiant Starlight)","stake":null},"result":"lost","ended":"2026-12-09T10:17:20+07:00","moved":null,"record_seed_ok":true},{"bid":"qywheh","kind":"challenge","rule":"swap","started":"2026-12-09T10:02:37+07:00","status":"done","seed":65860201,"a":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":{"id":"D06","n":"Meteor Net","u":"jhakjnuv"}},"b":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":{"id":"A07","n":"Voltara Bolt","u":"rk3v8kve"}},"accepted":"2026-12-09T10:03:52+07:00","result":"won","ended":"2026-12-09T10:14:24+07:00","moved":{"id":"A07","n":"Voltara Bolt","u":"rk3v8kve","why":"Won from Cadet Orbit (Solar Moonbeam)'s deck in a challenge."},"record_seed_ok":true},{"bid":"f56ch2","kind":"friendly","rule":"none","started":"2026-12-09T13:27:28+07:00","status":"done","seed":752574411,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":null},"b":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"result":"lost","ended":"2026-12-09T13:34:27+07:00","moved":null,"record_seed_ok":true},{"bid":"d28ser","kind":"friendly","rule":"none","started":"2026-12-09T13:51:53+07:00","status":"done","seed":1067885953,"a":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"b":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"result":"tie","ended":"2026-12-09T13:59:28+07:00","moved":null,"record_seed_ok":true},{"bid":"hx33d2","kind":"friendly","rule":"none","started":"2026-12-09T13:10:26+07:00","status":"done","seed":1368690809,"a":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":null},"b":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":null},"result":"won","ended":"2026-12-09T13:15:25+07:00","moved":null,"record_seed_ok":true},{"bid":"2zzesf","kind":"friendly","rule":"none","started":"2026-12-09T09:14:13+07:00","status":"done","seed":1291985139,"a":{"id":"sh8wcnrj","name":"Cadet Altair (Valiant Starlight)","stake":null},"b":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":null},"result":"won","ended":"2026-12-09T09:21:34+07:00","moved":null,"record_seed_ok":true},{"bid":"b8smsh","kind":"friendly","rule":"none","started":"2026-12-09T09:05:20+07:00","status":"done","seed":2004203710,"a":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":null},"b":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":null},"result":"lost","ended":"2026-12-09T09:13:29+07:00","moved":null,"record_seed_ok":true},{"bid":"z5qfbs","kind":"friendly","rule":"none","started":"2026-12-10T14:59:06+07:00","status":"done","seed":572248689,"a":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":null},"b":{"id":"sx9vtc8v","name":"Cadet Juno (Keen Eclipse)","stake":null},"result":"lost","ended":"2026-12-10T15:04:11+07:00","moved":null,"record_seed_ok":true},{"bid":"pnnc7v","kind":"challenge","rule":"swap","started":"2026-12-10T13:48:49+07:00","status":"done","seed":343118532,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":{"id":"D08","n":"Patch and Block","u":"tbsy94tj"}},"b":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":{"id":"A08","n":"Twin Tens","u":"egz6uukt"}},"accepted":"2026-12-10T13:49:38+07:00","result":"lost","ended":"2026-12-10T13:58:25+07:00","moved":{"id":"D08","n":"Patch and Block","u":"tbsy94tj","why":"Your deck won it from Cadet Orbit (Solar Moonbeam) in a challenge."},"record_seed_ok":true},{"bid":"h5cuf7","kind":"friendly","rule":"none","started":"2026-12-10T10:39:43+07:00","status":"done","seed":300540763,"a":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":null},"b":{"id":"sx8shwj7","name":"Cadet Deneb (Sunny Pioneer)","stake":null},"result":"won","ended":"2026-12-10T10:46:57+07:00","moved":null,"record_seed_ok":true},{"bid":"eerxb9","kind":"challenge","rule":"swap","started":"2026-12-10T13:09:06+07:00","status":"done","seed":845421479,"a":{"id":"sncz8j7n","name":"Cadet Cosmo (Gentle Explorer)","stake":{"id":"A09","n":"All Hands Fire","u":"3ekfndsg"}},"b":{"id":"sh8wcnrj","name":"Cadet Altair (Valiant Starlight)","stake":{"id":"D10","n":"Card Wall","u":"4xchfwf7"}},"accepted":"2026-12-10T13:10:03+07:00","result":"won","ended":"2026-12-10T13:23:48+07:00","moved":{"id":"D10","n":"Card Wall","u":"4xchfwf7","why":"Won from Cadet Altair (Valiant Starlight)'s deck in a challenge."},"record_seed_ok":true},{"bid":"uvwm8s","kind":"challenge","rule":"swap","started":"2026-12-10T14:33:00+07:00","status":"done","seed":2119385266,"a":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":{"id":"D07","n":"Quarter Wall","u":"zc5axaue"}},"b":{"id":"sncz8j7n","name":"Cadet Cosmo (Gentle Explorer)","stake":{"id":"R10","n":"Rounding Rover","u":"q7dcuwff"}},"accepted":"2026-12-10T14:34:01+07:00","result":"lost","ended":"2026-12-10T14:37:42+07:00","moved":{"id":"D07","n":"Quarter Wall","u":"zc5axaue","why":"Your deck won it from Cadet Astra (Peaceful Rocket) in a challenge."},"record_seed_ok":true},{"bid":"pzg79y","kind":"challenge","rule":"swap","started":"2026-12-10T10:01:49+07:00","status":"done","seed":299378449,"a":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":{"id":"R11","n":"Galactic Drift","u":"3nd97wbz"}},"b":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":{"id":"A08","n":"Twin Tens","u":"cbsd65y7"}},"accepted":"2026-12-10T10:02:31+07:00","result":"won","ended":"2026-12-10T10:09:34+07:00","moved":{"id":"A08","n":"Twin Tens","u":"cbsd65y7","why":"Won from Cadet Polaris (Warm Rover)'s deck in a challenge."},"record_seed_ok":true},{"bid":"sdg8jt","kind":"friendly","rule":"none","started":"2026-12-10T09:54:29+07:00","status":"done","seed":2119742318,"a":{"id":"sfm9d6ye","name":"Cadet Kepler (Stellar Moon)","stake":null},"b":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":null},"result":"tie","ended":"2026-12-10T10:05:07+07:00","moved":null,"record_seed_ok":true},{"bid":"bjuscq","kind":"challenge","rule":"swap","started":"2026-12-10T14:16:04+07:00","status":"done","seed":1987782480,"a":{"id":"sjf62pzj","name":"Cadet Mira (Zippy Breeze)","stake":{"id":"D07","n":"Quarter Wall","u":"nzcq64gm"}},"b":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":{"id":"A08","n":"Twin Tens","u":"x9dx2ynj"}},"accepted":"2026-12-10T14:17:15+07:00","result":"lost","ended":"2026-12-10T14:27:39+07:00","moved":{"id":"D07","n":"Quarter Wall","u":"nzcq64gm","why":"Your deck won it from Cadet Mira (Zippy Breeze) in a challenge."},"record_seed_ok":true},{"bid":"9p9zw5","kind":"friendly","rule":"none","started":"2026-12-11T09:33:54+07:00","status":"done","seed":179678522,"a":{"id":"ssgpm5xc","name":"Cadet Orbit (Solar Moonbeam)","stake":null},"b":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"result":"tie","ended":"2026-12-11T09:48:51+07:00","moved":null,"record_seed_ok":true},{"bid":"6p2qna","kind":"challenge","rule":"swap","started":"2026-12-11T13:59:40+07:00","status":"done","seed":1194482182,"a":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":{"id":"R11","n":"Galactic Drift","u":"rh85qc3t"}},"b":{"id":"srhhan5e","name":"Cadet Rigel (Noble Heron)","stake":{"id":"A07","n":"Voltara Bolt","u":"9z53syqf"}},"accepted":"2026-12-11T14:00:34+07:00","result":"tie","ended":"2026-12-11T14:10:21+07:00","moved":null,"record_seed_ok":true},{"bid":"zf29m3","kind":"friendly","rule":"none","started":"2026-12-11T13:53:47+07:00","status":"done","seed":558659055,"a":{"id":"sxy63ckj","name":"Cadet Nova (Ready Aurora)","stake":null},"b":{"id":"skd83hfw","name":"Cadet Polaris (Warm Rover)","stake":null},"result":"won","ended":"2026-12-11T13:58:00+07:00","moved":null,"record_seed_ok":true},{"bid":"qnjyxh","kind":"friendly","rule":"none","started":"2026-12-11T13:15:34+07:00","status":"done","seed":203296962,"a":{"id":"sfm9d6ye","name":"Cadet Kepler (Stellar Moon)","stake":null},"b":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":null},"result":"lost","ended":"2026-12-11T13:28:12+07:00","moved":null,"record_seed_ok":true},{"bid":"jkr3tq","kind":"challenge","rule":"swap","started":"2026-12-11T14:36:22+07:00","status":"done","seed":1104956098,"a":{"id":"sncz8j7n","name":"Cadet Cosmo (Gentle Explorer)","stake":{"id":"D07","n":"Quarter Wall","u":"pqgx2a7h"}},"b":{"id":"sh8wcnrj","name":"Cadet Altair (Valiant Starlight)","stake":{"id":"R10","n":"Rounding Rover","u":"fphj4mc3"}},"accepted":"2026-12-11T14:37:13+07:00","result":"won","ended":"2026-12-11T14:48:36+07:00","moved":{"id":"R10","n":"Rounding Rover","u":"fphj4mc3","why":"Won from Cadet Altair (Valiant Starlight)'s deck in a challenge."},"record_seed_ok":true},{"bid":"7pv8y7","kind":"friendly","rule":"none","started":"2026-12-11T14:38:54+07:00","status":"done","seed":1481763769,"a":{"id":"sm8q9ygr","name":"Cadet Lyra (Silver Zenith)","stake":null},"b":{"id":"sep8wxzu","name":"Cadet Sirius (Dazzling Glimmer)","stake":null},"result":"won","ended":"2026-12-11T14:53:21+07:00","moved":null,"record_seed_ok":true},{"bid":"uykwnw","kind":"challenge","rule":"swap","started":"2026-12-11T13:56:01+07:00","status":"done","seed":4743536,"a":{"id":"sx9vtc8v","name":"Cadet Juno (Keen Eclipse)","stake":{"id":"D10","n":"Card Wall","u":"pey8gdwa"}},"b":{"id":"se9mycdx","name":"Cadet Astra (Peaceful Rocket)","stake":{"id":"A08","n":"Twin Tens","u":"apw7bhd6"}},"accepted":"2026-12-11T13:57:00+07:00","result":"tie","ended":"2026-12-11T14:01:12+07:00","moved":null,"record_seed_ok":true},{"bid":"wwdz5v","kind":"friendly","rule":"none","started":"2026-12-11T09:55:40+07:00","status":"done","seed":1859020795,"a":{"id":"sh8wcnrj","name":"Cadet Altair (Valiant Starlight)","stake":null},"b":{"id":"sfm9d6ye","name":"Cadet Kepler (Stellar Moon)","stake":null},"result":"lost","ended":"2026-12-11T10:02:34+07:00","moved":null,"record_seed_ok":true}]};
+/* BOARD DATA: end */
+
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const cnt = n => n ? words(n) : 'none';      /* "none tied", never "no tied" */
+const words = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] || String(n);
+/* the part, drawn: the game's own drawing for each kind of part (pvArt), in its level's colour */
+function partArt(p, i) { const c = PTIER[i][1], g = i === 3 ? 'url(#pvgold)' : c, d = '#0b1322';
+  const body = p === 'Engine Core' ? `<rect x="30" y="22" width="40" height="58" rx="8" fill="${g}" stroke="${d}" stroke-width="3"/><circle cx="50" cy="51" r="13" fill="url(#pvglow)"/><circle cx="50" cy="51" r="7" fill="#fff"/><rect x="24" y="18" width="52" height="8" rx="3" fill="#59657a" stroke="${d}" stroke-width="2"/><rect x="24" y="76" width="52" height="8" rx="3" fill="#59657a" stroke="${d}" stroke-width="2"/>`
+    : p === 'Navigation' ? `<circle cx="50" cy="50" r="32" fill="${g}" stroke="${d}" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="#0b1322" opacity=".35"/><path d="M50 22 L56 50 L50 78 L44 50 Z" fill="#fff" stroke="${d}" stroke-width="2"/><path d="M22 50 L50 45 L78 50 L50 55 Z" fill="#c8d4e6" stroke="${d}" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="${d}"/>`
+    : p === 'Shield' ? `<path d="M50 14 L80 26 C80 56 68 74 50 86 C32 74 20 56 20 26 Z" fill="${g}" stroke="${d}" stroke-width="3"/><path d="M50 26 L68 33 C68 54 60 66 50 74 C40 66 32 54 32 33 Z" fill="#fff" opacity=".35"/><circle cx="50" cy="48" r="8" fill="url(#pvglow)"/>`
+    : p === 'Weapons' ? `<rect x="18" y="52" width="44" height="22" rx="6" fill="#59657a" stroke="${d}" stroke-width="3"/><rect x="40" y="38" width="44" height="14" rx="5" fill="${g}" stroke="${d}" stroke-width="3" transform="rotate(-18 40 45)"/><circle cx="34" cy="63" r="6" fill="url(#pvglow)"/><path d="M86 22 l4 -6 l1 7 l7 1 l-6 4 l2 7 l-6 -4 l-6 4 l2 -7 l-6 -4 l7 -1 z" fill="#fff" opacity=".8"/>`
+    : `<rect x="28" y="22" width="44" height="62" rx="7" fill="${g}" stroke="${d}" stroke-width="3"/><rect x="40" y="14" width="20" height="9" rx="2" fill="#59657a" stroke="${d}" stroke-width="2"/><path d="M54 30 L40 54 L50 54 L45 76 L62 48 L52 48 Z" fill="#fff" stroke="${d}" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(PVER[p][i][0])}">${body}</svg>`; }
+
+/* each cadet's ship, worked out from PVER: nothing here is stored as a number */
+function shipOf(c) { const up = (c.upgrades || []).map(u => u[2]);
+  const parts = PARTS.map(p => { const o = c.pv[p], v = PVER[p][o.i], u = up.includes(p); return { part: p, i: o.i, how: o.how, name: v[0], hp: v[1] + (u ? UPGRADE.hp : 0), ap: v[2] + (u ? UPGRADE.ap : 0), up: u }; });
+  return { parts, hp: parts.reduce((a, x) => a + x.hp, 0), ap: parts.reduce((a, x) => a + x.ap, 0), level: parts.reduce((a, x) => a + x.i + 1, 0) + up.length }; }
+/* wins, losses and ties from the battle log, as the server writes it: the result is from the challenger's side (a) */
+function recordOf(id) { const out = { won: 0, lost: 0, tie: 0, list: [] };
+  BOARD.battles.forEach(b => { const side = b.a.id === id ? 'a' : b.b.id === id ? 'b' : null; if (!side) return; out.list.push({ b, side });
+    if (b.status !== 'done') return; const r = side === 'a' ? b.result : b.result === 'won' ? 'lost' : b.result === 'lost' ? 'won' : 'tie'; out[r]++; });
+  out.list.sort((x, y) => y.b.started.localeCompare(x.b.started)); return out; }
+
+let VIEW = 'A', WHO = 'teacher';
+const CAD = BOARD.cadets.map(c => Object.assign({}, c, { s: shipOf(c), r: recordOf(c.id) }));
+function ranked() { const L = CAD.slice().sort((x, y) => y.r.won - x.r.won || x.r.lost - y.r.lost || x.name.localeCompare(y.name));
+  L.forEach((c, k) => { c.place = k > 0 && L[k - 1].r.won === c.r.won && L[k - 1].r.lost === c.r.lost ? L[k - 1].place : k + 1; }); return L; }
+const HPMAX = 200, APMAX = 60;      /* the bars' full length: the strongest parts make 170 HP and 60 AP (190 HP and 85 AP with all five upgrade cards); a bar never runs past full */
+
+function draw() {
+  const R = ranked(), byName = CAD.slice().sort((x, y) => x.name.localeCompare(y.name)), list = VIEW === 'A' ? R : byName, me = CAD.find(c => c.id === WHO);
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === VIEW)));
+  $('count').textContent = `There are ${list.length} cadets in the class.`;
+  const say = VIEW === 'A'
+    ? `<p><b>View A.</b> The cadets are in order of wins. Everyone sees every place, from 1st to ${ord(R[R.length - 1].place)}.</p>` + (me ? `<p>You are Cadet ${esc(me.name)}. Your row is the one with the orange edge, in ${ord(me.place)} place.</p>` : `<p>You are looking as the teacher. Choose a cadet above to see the board as that child sees it.</p>`)
+    : `<p><b>View C.</b> The cadets are in order of their names, and no other cadet's place is shown.</p>` + (me ? `<p>You are Cadet ${esc(me.name)}. Only you can see your place: you are ${ord(me.place)} of ${R.length} by wins.</p>` : `<p>You are looking as the teacher, so no places are shown. Choose a cadet above to see the board as that child sees it.</p>`);
+  $('viewsay').innerHTML = say;
+  $('rows').innerHTML = list.map(c => {
+    const mine = me && me.id === c.id, canOpen = WHO === 'teacher' || mine, s = c.s;
+    const place = VIEW === 'A' ? `<div class="place p${c.place}">${c.place}<small>${ord(c.place).slice(-2).toUpperCase()} PLACE</small></div>`
+      : `<div class="place none" aria-hidden="true"><span class="ini">${esc(c.name[0])}</span></div>`;      /* view C: no place, only the cadet's first letter */
+    const parts = s.parts.map(x => `<div class="part" style="--c:${PTIER[x.i][1]};--glow:${PTIER[x.i][1]}55" title="${esc(x.part)}: ${esc(x.name)}, level ${x.i + 1}, ${x.hp} HP and ${x.ap} AP.">${partArt(x.part, x.i)}<span class="pips">${[0, 1, 2, 3].map(k => `<i class="${k <= x.i ? 'on' : ''}"></i>`).join('')}</span><span class="how ${x.how === 'draw' ? 'draw' : ''}">${x.how === 'draw' ? 'Draw' : 'Sure part'}</span>${x.up ? '<span class="up">Up</span>' : ''}</div>`).join('');
+    const sum = k => s.parts.map(x => x[k]).join(' + ') + ' = ' + s[k];
+    const fit = s.parts.map(x => `<div style="--c:${PTIER[x.i][1]}"><b>${esc(x.name)}</b>${esc(x.part)}, ${PTIER[x.i][0]}, level ${x.i + 1}. It has ${x.hp} HP and ${x.ap} AP${x.up ? ', with its upgrade card' : ''}. ${x.how === 'draw' ? 'It came from the Lucky Draw.' : 'It was the sure part.'}</div>`).join('');
+    return `<li class="row${mine ? ' me' : ''}" data-id="${c.id}">${place}
+      <div class="cad"><b>Cadet ${esc(c.name)}${mine ? '<span class="you">You</span>' : ''}</b><span>${esc(c.ship)}</span>${VIEW === 'C' && mine ? `<div class="myplace">Your place: ${ord(c.place)} of ${R.length}.</div>` : ''}<button type="button" class="tap" data-more="${c.id}" aria-expanded="false">See the ship's parts and sums.</button></div>
+      <div class="parts">${parts}</div>
+      <div class="stat hp"><b>${s.hp}</b><span>HP</span><div class="bar"><i style="width:${Math.min(100, Math.round(100 * s.hp / HPMAX))}%"></i></div></div>
+      <div class="stat ap"><b>${s.ap}</b><span>AP</span><div class="bar"><i style="width:${Math.min(100, Math.round(100 * s.ap / APMAX))}%"></i></div></div>
+      <div class="lvl"><b>${s.level}</b><span>SHIP LEVEL</span></div>
+      <div class="wlt"><div class="nums"><span class="w"><b>${c.r.won}</b>won</span><span class="l"><b>${c.r.lost}</b>lost</span><span class="t"><b>${c.r.tie}</b>tied</span></div>${canOpen ? `<button type="button" class="open" data-rec="${c.id}">${mine ? 'Open my battles' : 'Open the battles'}</button>` : ''}</div>
+      <div class="more"><div class="fit">${fit}</div><p class="sum">Total HP: ${sum('hp')}.</p><p class="sum">Total AP: ${sum('ap')}.</p><p>Ship level <span class="tag" style="color:#b9a3ff">[Proposal]</span>: the part levels ${s.parts.map(x => x.i + 1).join(' + ')}${c.upgrades.length ? ', plus ' + words(c.upgrades.length) + ' for the upgrade card' : ''}, make ${s.level}.</p></div></li>`; }).join('');
+  document.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const li = b.closest('.row'), on = li.classList.toggle('opened'); b.setAttribute('aria-expanded', String(on)); b.textContent = on ? 'Hide the parts and sums.' : "See the ship's parts and sums."; });
+  document.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => openRecord(b.dataset.rec));
+}
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function when(iso) { const m = iso.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/); const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); const h = +m[4], mm = m[5];
+  return `${DAYS[d.getUTCDay()]} ${+m[3]} ${MONTHS[+m[2] - 1]}, at ${h > 12 ? h - 12 : h}:${mm} ${h < 12 ? 'in the morning' : 'in the afternoon'}`; }
+const short = n => n.replace(/^Cadet (\S+).*$/, '$1');
+function openRecord(id) { const c = CAD.find(x => x.id === id), r = c.r, mine = WHO === id, name = mine ? 'You' : 'Cadet ' + c.name;
+  const done = r.won + r.lost + r.tie, other = r.list.length - done;
+  const lead = `${mine ? 'You have' : esc(name) + ' has'} had ${words(done)} finished battle${done === 1 ? '' : 's'}: ${cnt(r.won)} won, ${cnt(r.lost)} lost and ${cnt(r.tie)} tied.` + (other ? ` ${other === 1 ? 'One more challenge' : words(other)[0].toUpperCase() + words(other).slice(1) + ' more challenges'} did not happen, and ${other === 1 ? 'it is' : 'they are'} at the end of the list.` : '');
+  const fin = x => x.b.status === 'done' ? 0 : 1;      /* finished battles first, newest first; the ones that did not happen at the end */
+  const rows = r.list.slice().sort((x, y) => fin(x) - fin(y) || y.b.started.localeCompare(x.b.started)).map(({ b, side }) => {
+    const them = side === 'a' ? b.b : b.a, us = side === 'a' ? b.a : b.b, me2 = mine ? 'You' : c.name, my = mine ? 'Your' : c.name + "'s";
+    const started = side === 'a' ? `${me2} started it.` : `${short(them.name)} started it.`;
+    let res, cls, card = 'No card moved.';
+    if (b.status === 'done') { res = side === 'a' ? b.result : b.result === 'won' ? 'lost' : b.result === 'lost' ? 'won' : 'tie'; cls = res;
+      if (b.kind === 'challenge' && b.moved) { card = res === 'won' ? `${me2} won <b>${esc(b.moved.n)}</b> from ${esc(short(them.name))}'s deck.` : `${my} <b>${esc(b.moved.n)}</b> went to ${esc(short(them.name))}.`; }
+      else if (b.kind === 'friendly') card = 'A friendly battle moves no card.'; }
+    else { cls = 'off'; res = b.status === 'not taken' ? 'not taken' : 'backed out';
+      card = b.status === 'not taken' ? 'The challenge was not agreed in time, so nothing happened.' : `${side === 'a' ? me2 : short(them.name)} backed out before the battle began, so nothing happened.`; }
+    const label = { won: 'Won', lost: 'Lost', tie: 'Tie', 'not taken': 'Not taken', 'backed out': 'Backed out' }[res];
+    const stake = !(b.kind === 'challenge' && b.status === 'done' && us.stake && them.stake) ? '' : res === 'won' ? ` ${my} own card on the line was ${esc(us.stake.n)}.` : res === 'lost' ? ` ${esc(short(them.name))}'s card on the line was ${esc(them.stake.n)}.`
+      : ` ${my} card on the line was ${esc(us.stake.n)}, and ${esc(short(them.name))}'s was ${esc(them.stake.n)}.`;
+    return `<div class="fight"><div class="res ${cls}">${label}</div><div><p><span class="chip ${b.kind}">${b.kind === 'challenge' ? 'Challenge' : 'Friendly'}</span>Against ${esc(them.name)}. ${started}</p><p class="when">${when(b.started)}.</p><p class="card">${card}${stake}</p></div></div>`; }).join('');
+  $('rec').innerHTML = `<div class="top"><div><p class="eyebrow">The record of battles</p><h3 id="rectitle">${mine ? 'My battles' : 'Cadet ' + esc(c.name) + "'s battles"}</h3></div><button type="button" class="close" id="recclose">Close</button></div><p class="lead">${lead}</p>${rows || '<p>There are no battles yet.</p>'}`;
+  $('veil').classList.add('on'); $('recclose').onclick = closeRecord; $('recclose').focus(); }
+function closeRecord() { $('veil').classList.remove('on'); }
+$('veil').addEventListener('click', e => { if (e.target === $('veil')) closeRecord(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRecord(); });
+
+$('who').innerHTML = '<option value="teacher">The teacher</option>' + CAD.slice().sort((x, y) => x.name.localeCompare(y.name)).map(c => `<option value="${c.id}">Cadet ${esc(c.name)}</option>`).join('');
+$('who').onchange = () => { WHO = $('who').value; draw(); };
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { VIEW = b.dataset.view; draw(); });
+draw();
+</script>
+</body>
+</html>
