@@ -805,6 +805,13 @@ function saveReloadInto() { let n = 0; try { const r = JSON.parse(sessionStorage
 function saveRecheck() { if (saveFresh || saveProgress(S) > 0) return;
   const o = saveStoredBest(); if (o && saveProgress(o) > 0) saveReloadInto(); }
 setTimeout(saveRecheck, 3000); setTimeout(saveRecheck, 8000);      /* [144.1] read again at 3 s and at 8 s: a slow store may come late */
+/* [144.1] another page of the game, still open, may hold the child's save that the shared store has not been given yet (seen under a slowed CPU:
+   the store read empty for 30 seconds while the other page sat open). A page with no progress asks the other pages; a page with progress answers
+   with its save, and the asking page takes it and reloads into it. Nothing is ever sent to a page that has progress of its own. */
+let saveCh = null; try { saveCh = new BroadcastChannel('gmq-save-' + KEY);
+  saveCh.onmessage = e => { const m = e.data || {}; if (m.ask && S && saveProgress(S) > 0) { try { const j = JSON.stringify(S); localStorage.setItem(KEY, j); saveCh.postMessage({ have: j }); } catch (x) {} return; }
+    if (m.have && S && !saveFresh && saveProgress(S) === 0) { let g = null; try { g = JSON.parse(m.have); } catch (x) { return; } if (g && g.seen && ROOMS[g.room] && saveProgress(g) > 0) { try { localStorage.setItem(KEY, m.have); sessionStorage.setItem(KEY, m.have); } catch (x) {} saveReloadInto(); } } };
+  const ask = () => { if (S && !saveFresh && saveProgress(S) === 0 && !saveStoredBest()) saveCh.postMessage({ ask: 1 }); }; setTimeout(ask, 500); setTimeout(ask, 3000); } catch (e) {}
 try { window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || saveFresh || !S || saveProgress(S) > 0) return; let j = null; try { j = JSON.parse(e.newValue); } catch (x) { return; }
   if (j && j.seen && ROOMS[j.room] && saveProgress(j) > 0) saveReloadInto(); }); } catch (e) {}
 function save() { if (S && !saveFresh && saveProgress(S) === 0) { saveHeld = true; return; }      /* [142.1, 144.1] a game with no progress is never written: it can never write over a save (see above) */
