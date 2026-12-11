@@ -598,11 +598,7 @@ for x in ROWS:
         x["what the child does"] = "A worked page, done together (I do, we do, you do), about another quantity; opened from the Bag, or as help after a miss in its job; then an offered check."
     elif x["id"].startswith("TA-") and x["id"] != "TA-R":
         x["note"] = (x["note"] + " Since version 128, help comes after a miss: the job opens first, with \"Show me\"; after a second miss its example is done together (checks/tally_help_test.js).").strip()
-r("HE-1", "Hethra (Databa's second world) · the Grit Stone square", "Databa", "D1: The storm watch",
-  "Reads three live storms (the grit's side, not the streamer's), drops a pebble in that side's jar; counts each jar on the cloth; fills the pebble board, one pebble for two storms; which side brought the most, and how many more storms than the fewest.",
-  "A picture graph with a key of 2 (rows of eight; counts 2 to 16, the largest 10 or more); how many more, in storms.", "3.MD.3", "", 2, "live v139", "yes (seeded)",
-  "hethra_test.js", "none (land on Hethra from Galaxy Databa)", "— (the words key and difference; Hands Day's keepsake card is slice 2)", "heD1",
-  "Version 139, slice 1 [Proposal: the Databa writer's package]. Placeholder pictures. Help after a miss: the calves and Hussa's loom, done together. python3 -I checks/hethra_numbers_check.py.")
+# [143.4] the Hethra row (HE-1) waits with Hethra (version 139, paused: Marc, the new worlds wait); it comes back when Hethra is merged.
 
 # The skills bank: each of the 72 skills, matched by its name [Proposal]. Not one is asked of a child today.
 BANK = {"count_on": "2.NBT.2 (below)", "count_back": "2.NBT.2 (below)", "add_1digit": "2.OA.2 (below)",
