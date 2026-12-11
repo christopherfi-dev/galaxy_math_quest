@@ -44,6 +44,21 @@
 
 ## 3. In flight now (do these first, in order)
 
+### 3.00000 PAUSED, 11 December (Marc: "Pause the threads"; his wife needs the usage)
+
+Every thread has stopped and pushed. Nothing is merged from these yet. On Marc's "go", review and merge in this order:
+
+| Thread | Branch, head | Where it stopped |
+|---|---|---|
+| Chronosia builder | `claude/chronosia-painted-2026-12-08`, 6f136b6 | **Ready:** 129.5 (the 6 tall lines in parts) and 129.6 (the sundial stuck at 5:04 with a new "how many minutes" lock; lamps by day; two eyes; the lamp room line). Left: re-run chronosia_painted_test after the lock's last widening. Review the new sundial lock before merging: it is a new question Marc has not seen. |
+| Tamber builder | `claude/tamber-build-2026-12-09`, 12956d9 | **Done:** 135.6, the save guard (7f8290d; save_guard_test 12/12). **Built, not verified:** 141.1, the coil tags (12956d9). Open: the 'storage' event reload (not built). |
+| Story builder | 014390b | 134.4 nearly done (11 of 12 tests pass). Left: re-run voltara_quest_test and the 6 tests touched, notes, pictures, "ready". |
+| Help builder | `claude/help-after-miss-2026-12-10`, bf7fa55 | 137 Pomberra WIP: built, 12 checks pass. Left: the hook's drawing (`proposals/pomberra_137_hook_edit_WIP.py`), notes, zip. |
+| Stardust builder | `claude/stardust-build-2026-11-30`, 64067d0 | 139 Hethra WIP: slice 1 built, hethra_test passes. Open: chronosia_painted fails 3 of 3 on 139 (it may be the reopen fault). The tracker fix is 6fe0928. |
+| Worlds writer | 597522f6 | Orrindell's facts page rewritten (10 line breaks for the builder). Ossaline's line fixes are in, but its test has 4 open FAILs (3 stale checks, 1 phone line). Ossaline's facts page not yet rewritten. |
+
+**The class link is now 135** (11 December, Marc: "Yes"; live checked). The next class move: a newer build after a full run (140's re-runs were stopped to save Marc's usage). The overview he asked for: `proposals/GMQ_New_Worlds_Overview_2026-12-11.md`.
+
 ### 3.0000 GO again, 10–11 December (Marc: "Go. Begin all.")
 - **Merged:** 135.3 (9722126) and Geometrica's design (62f1202). A full run on 9722126 is going (`scratchpad/full2`, task b3nwxguyk). Then the preview.
 - **Jobs:**
@@ -88,6 +103,9 @@
     - The sameness check (4a7f9d3): renames Gisla Pundy, Hussa, Corvel Wey, Grit Stone, Hands Day; Ossaline is nobody's fault.
     - 133 (d660969): Tally on a phone. The label stays "Sketch version 135".
   - **Briefed:** the Stardust builder builds Hethra slice 1 as 139. The writer builds Ossaline as 140 from d660969. The Chronosia builder finds the chronosia_painted reopen timeout after 129.4.
+  - **Merged later on 11 December:** 129.4 (c7931c1), 134.3 (863c411), 136 (a06eef0), 140 Ossaline slice 1 (db0d173). Label "Sketch version 140".
+  - **The reopen fault (135.5, the Tamber builder):** late in long tests a reopened game sometimes starts fresh (mode intro): tamber_test F130 and I, chronosia_painted K, geometrica C. Older than 133. The preview waits for it.
+  - **Version numbers:** 137 Pomberra s1 (help builder), 139 Hethra s1 (Stardust builder), 141 Orrindell s2 (Tamber builder, after 135.5), 142 Ossaline s2 (worlds writer), 129.5 Chronosia story fixes, 134.4 the Tally pass (story builder).
   - **Full run on 5d2ed64** (`scratchpad/full3`): flyin_test (a skip took 0.7 s under load; re-run alone) and login_wait_test (fixed: a typeof guard, fac1349; it passes alone).
 
 ### 3.000 PAUSED again, 10 December, night (Marc: someone else needs the shared usage; "until I come back and say go")
@@ -260,6 +278,8 @@ The three builders below send their reports to the old main thread (`session_017
 - **Marc plays 125 and 125.1** (the warmth job told as a story). His words decide how the other jobs are rewritten. How to reach it: `INFO_FROM_MARC.md`, 8 December, late.
 
 ## 4. Questions waiting on Marc (bring at most two or three at a time, each with a pick)
+
+**Newest (11 December): `MORNING_2026-12-11.md`.** It lists what the main thread decided on Marc's word, most significant first, and the six things waiting on him, each with a pick. Give him that file when he comes back.
 
 **Answered on 10 December: Marc agreed with all four picks** (`INFO_FROM_MARC.md`, the last entry). The baby and the heights stay; 128 stays as built; Tamber's shutter went to the Tamber builder as **version 130**.
 

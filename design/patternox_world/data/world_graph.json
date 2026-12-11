@@ -1,23 +1,23 @@
 {
- "status": "Proposed design (the writer, 10 December 2026); stable codes, not repository schema",
+ "status": "Proposed design (the writer, 10 December 2026); stable codes, not repository schema. The camera faces north, towards the Flats: 'back' is north. (Rewired for the build of version 140.)",
  "screens": {
   "OS01": "Landing slope", "OS02": "Kettlestep rows", "OS03": "A Thessli home", "OS04": "Bakehouse yard",
   "OS05": "The Bakehouse", "OS06": "The Wait-House", "OS07": "The Flats' near edge", "OS08": "The middle of the Flats",
   "OS09": "The far edge", "OS10": "The salt pans", "OS11": "Rim Ledge, west", "OS12": "Rim Ledge, east"
  },
  "exits": {
-  "OS01": {"bottom": "OS02"},
-  "OS02": {"back": "OS01", "left": "OS03", "right": "OS11", "bottom": "OS04"},
+  "OS01": {"back": "OS02"},
+  "OS02": {"bottom": "OS01", "left": "OS03", "right": "OS11", "back": "OS04"},
   "OS03": {"right": "OS02"},
-  "OS04": {"back": "OS02", "left": "OS05", "bottom": "OS06"},
+  "OS04": {"bottom": "OS02", "left": "OS05", "back": "OS06"},
   "OS05": {"right": "OS04"},
-  "OS06": {"back": "OS04", "bottom": "OS07"},
-  "OS07": {"back": "OS06", "bottom": "OS08"},
-  "OS08": {"back": "OS07", "bottom": "OS09"},
-  "OS09": {"back": "OS08", "right": "OS10", "left": "OS12"},
+  "OS06": {"bottom": "OS04", "back": "OS07"},
+  "OS07": {"bottom": "OS06", "back": "OS08"},
+  "OS08": {"bottom": "OS07", "back": "OS09"},
+  "OS09": {"bottom": "OS08", "right": "OS10", "left": "OS12"},
   "OS10": {"left": "OS09"},
-  "OS11": {"left": "OS02", "bottom": "OS12"},
-  "OS12": {"back": "OS11", "right": "OS09"}
+  "OS11": {"left": "OS02", "back": "OS12"},
+  "OS12": {"bottom": "OS11", "right": "OS09"}
  },
  "start": "OS01",
  "slice_1": ["OS01", "OS02", "OS03", "OS04", "OS05", "OS06", "OS07"],
