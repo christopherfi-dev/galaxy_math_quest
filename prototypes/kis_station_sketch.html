@@ -135,6 +135,7 @@ body.wfold #verbs, body.wfold #dirs, body.wfold #nouns { display: none !importan
 .word { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .95rem; background: transparent; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 6px 12px; }
 .word.item { border-color: var(--now); color: var(--ink); background: color-mix(in srgb, var(--now) 22%, transparent); }
 .word.on { background: var(--accent); color: var(--accent-ink); }
+/* [v145] every word, button and sound switch is at least 44 px tall, the size a child's finger needs (review 11 December, findings 6 and 10) */ .word, .snd, .btn { min-height: 44px; } .word, .snd { display: inline-flex; align-items: center; justify-content: center; }
 .snd { margin-left: auto; font-family: var(--display); font-size: .8rem; background: transparent; border: 1.5px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 11px; }
 
 .box { background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -278,6 +279,8 @@ details.box ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: 
 /* Galactic Trade: the star map is part of the task, so the panel stays short and the map keeps its room */
 .toy:has(.trmap) { max-height: 42vh; max-height: 42dvh; } .console:has(.toy:not([hidden]) .trmap) .stage { min-height: 34vh; min-height: 34dvh; }
 @media (max-width: 600px) and (orientation: portrait) { .toy:has(.trmap) .key, .toy:has(.trmap) h3 { display: none; } .toy:has(.trmap) .q { font-size: .98rem; } }
+/* [v145] a phone held upright, at a station task the child taps in the picture (the star chart, the cargo, the alien graph): the picture gets most of the screen, and the desk below it scrolls (review 11 December, finding 10) */
+@media (max-width: 599px) and (orientation: portrait) { body.pictap:not(.desk) .console { height: 84vh; height: 84dvh; } body.pictap:not(.desk) .toy { max-height: 30vh; max-height: 30dvh; } body.pictap #stageview { padding: 50px 4px 4px; } body.pictap #stageview:has(> .spgraph) { overflow-y: auto; align-content: flex-start; } #stageview > .spgraph { flex: none; width: 100%; max-height: none; } #stageview > .spgraph > svg { height: auto !important; max-height: none !important; } }      /* the alien graph on a phone: the picture scrolls, from the aliens down to the graph, so each step of a bar stays 44 px */
 @media (max-width: 599px) { body.market .console { height: auto; grid-template-rows: 47vh auto auto; grid-template-rows: 47dvh auto auto; } body.market .toy { max-height: none; overflow: visible; } }      /* [v100] the market's map keeps its room on a phone, as version 97's trade map did */
 /* the reading card: new words come up over the picture and wait for OK */
 #card { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-end; justify-content: center; padding: 10px; background: linear-gradient(rgba(4,8,20,0) 25%, rgba(4,8,20,.6)); }
@@ -554,7 +557,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 143</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 145</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -881,6 +884,34 @@ const BOT = { x: 9, y: 11 };
 function walkTo(goal, then) {
   const r = path(Math.round(P.x), Math.round(P.y), goal);
   if (!r) return false; P.route = r; P.then = then || null; if (!r.length && then) { P.then = null; then(); } return true;
+}
+/* [v145] A COMPASS WORD GOES THROUGH THAT SIDE'S DOOR. [Review, 11 December, finding 1: "go north" in the Shield Bay walked into the wall, then said "You cannot go that way",
+   while the sign said "↑ Engine Bay".] A room with a door on that side: the cadet walks to the door and through it, into the next room.
+   A room with no door on that side: the reply names the room's doors. Each way: [side, from room, to room, threshold tile, first tile inside, (first tile inside on the way back)]. */
+const STDOORS = () => [['east', 'shield', 'dock', [11, 9], [13, 9]], ['east', 'dock', 'nav', [25, 9], [27, 9]], ['north', 'nav', 'launch', [30, 5], [30, 3]],
+  ['north', 'shield', 'engine', [4, 5], [4, 3]], ['south', 'shield', 'weapons', [6, 13], [6, 15]], ['south', 'nav', 'power', [27, 13], [27, 15]],
+  ...(S.gap ? [['south', 'dock', 'tunnel', [15, 14], [15, 14], [15, 12]]] : []), ...(S.gap ? [['east', 'tunnel', 'store', [19, 16], [20, 16]]] : [])];
+const SOPP = { north: 'south', south: 'north', east: 'west', west: 'east' };
+function sWaysOf(room) { const w = []; for (const [sd, a, b, at, inn, back] of STDOORS()) { if (a === room) w.push({ side: sd, to: b, at, inn }); if (b === room) w.push({ side: SOPP[sd], to: a, at, inn: back || [2 * at[0] - inn[0], 2 * at[1] - inn[1]] }); } return w; }
+function sDoorsSay(room) { const w = sWaysOf(room).filter(x => !(ROOMS[x.to].secret && !S.seen.includes(x.to))).sort((p, q) => ['north', 'east', 'south', 'west'].indexOf(p.side) - ['north', 'east', 'south', 'west'].indexOf(q.side)).map(x => `${x.side} to the ${ROOMS[x.to].name}`);
+  if (!w.length) return ''; return w.length === 1 ? `Its only way out goes ${w[0]}.` : `Its doors go ${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}.`; }
+function sGoDir(d) {
+  const side = d[1] < 0 ? 'north' : d[1] > 0 ? 'south' : d[0] > 0 ? 'east' : 'west', x0 = Math.round(P.x), y0 = Math.round(P.y), c0 = G[y0] && G[y0][x0];
+  let room = c0 && c0.room, way = null;
+  if (c0 && c0.t === 'door') { for (const [sd, a, b, at, inn] of STDOORS()) if (at[0] === x0 && at[1] === y0) { if (sd === side) way = { to: b, at, inn }; else if (SOPP[sd] === side) way = { to: a, at, inn: [2 * at[0] - inn[0], 2 * at[1] - inn[1]] }; else return `You are standing in a doorway. Go ${sd} or ${SOPP[sd]}.`; } }
+  else if (room) way = sWaysOf(room).find(w => w.side === side) || null;
+  if (way) { const R = ROOMS[way.to], into = way.inn;
+    if (darkDeep(into[0], into[1]) && !(into[0] === 15 && into[1] === 14)) return DARK_SAY;
+    const ok = walkTo((a, b) => a === into[0] && b === into[1]) || walkTo((a, b) => G[b][a].room === way.to);
+    if (!ok) return way.to === 'power' ? 'The cargo pile is in front of the Power Bay door. Load the cargo first.' : `You cannot get to the ${R.name.replace(/^The /, '')} yet.`;
+    strayed(); return way.to === 'tunnel' ? 'You crawl south, through the gap, into the Crawl Tunnel.' : room === 'tunnel' ? `You crawl ${side}, into ${R.name.startsWith('The ') ? R.name.replace('The', 'the') : 'the ' + R.name}.` : `You walk ${side}, through the door, into the ${R.name.replace(/^The /, '')}.`; }
+  /* no door on that side: a short walk inside the room, then the room's doors, named */
+  let x = x0, y = y0, n = 0; while (walkable(x + d[0], y + d[1]) && G[y + d[1]][x + d[0]].t !== 'door' && n < 14) { x += d[0]; y += d[1]; n++; }
+  if (!n && darkDeep(x + d[0], y + d[1])) return DARK_SAY;
+  if (n) { strayed(); walkTo((a, b) => a === x && b === y); }
+  if (room === 'tunnel') return n ? `You crawl ${side}.` : `The tunnel wall is in the way. ${sDoorsSay('tunnel')}`;
+  const name = room ? ROOMS[room].name.replace(/^The /, 'the ') : 'here', none = `There is no door on the ${side} side of ${room ? (name.startsWith('the ') ? name : 'the ' + name) : 'this room'}.`;
+  return (n ? `You walk ${side}, to the wall. ` : '') + none + (room ? ' ' + sDoorsSay(room) : '');
 }
 function walkToObj(id, then) {
   const o = OBJ[id], ts = objTiles(id);
@@ -1775,6 +1806,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (num && /^(\d+|(enter|type|code|try) .*)$/.test(text)) return out(S.locker || S.room !== 'dock' ? 'A number only opens a lock. Walk to a lock and open it first. Then type the number.' : 'Walk to the locker first.');
   let tk = text.split(/\s+/).filter(t => !['the', 'a', 'an', 'my', 'at', 'to', 'into', 'in', 'up', 'around', 'under', 'behind', 'inside', 'please'].includes(t) || DIRS[t] && text.split(/\s+/).length <= 2);
   if (DIRS[tk[0]]) tk = ['go', tk[0]];
+  if (/^(count|tally)$/.test(tk[0])) tk = S.room === 'engine' && !S.done.core && (tk.length === 1 || tk.slice(1).some(t => OBJ.gems.words.includes(t) || OBJ.core.words.includes(t) || /^(artifacts?|kinds?|colou?rs?|shapes?|them|each)$/.test(t))) ? ['open', 'core'] : ['look', ...tk.slice(1)];      /* [v145] the game says "Count each kind": "count artifacts" opens the cage's four dials, one for each kind (review 11 December, finding 5) */
   let verb = Object.keys(VERBS).find(v => VERBS[v].includes(tk[0]));
   if (/^(battle|battles|fight)$/.test(tk[0]) || (verb === 'go' && tk.slice(1).some(t => /^(battle|battles|training|trainer)$/.test(t)))) {      /* [v112] one clear way in: "battle" walks to the training screen and lights it */
     if (S.room === 'launch' && Math.abs(P.x - 33.5) <= 1.6 && P.y <= 2.5) return out(batTap());
@@ -1801,9 +1833,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   }
   if (verb === 'go') {
     const d = DIRS[rest[0]];
-    if (d) { let x = Math.round(P.x), y = Math.round(P.y), n = 0; while (walkable(x + d[0], y + d[1]) && n < 14) { x += d[0]; y += d[1]; n++; if (G[y][x].t === 'door' ) { if (walkable(x + d[0], y + d[1])) { x += d[0]; y += d[1]; } break; } }
-      if (!n) return out(darkDeep(x + d[0], y + d[1]) ? DARK_SAY : x === 30 && y === 6 && d[1] === -1 ? 'The Launch Bay door is locked. The ship needs its Navigation part.' : 'You cannot go that way.');
-      strayed(); walkTo((a, b) => a === x && b === y); return out(`You walk ${Object.keys(DIRS).find(k => DIRS[k][0] === d[0] && DIRS[k][1] === d[1] && k.length > 3)}.`); }
+    if (d) return out(sGoDir(d));
     const rid = Object.keys(ROOMS).find(r => rest.some(t => t.length > 2 && !['bay', 'the', 'old'].includes(t) && ROOMS[r].name.toLowerCase().split(' ').some(w => w.startsWith(t))));
     if (rid) { if (ROOMS[rid].secret && !S.seen.includes(rid)) return out('You do not know that place.');
       const R = ROOMS[rid], ok = walkTo((x, y) => G[y][x].room === rid && (R.tiles || (Math.abs(x - (R.x + (R.w >> 1))) <= 2 && Math.abs(y - (R.y + (R.h >> 1))) <= 2)));
@@ -1956,14 +1986,15 @@ const PIC = {
   clock: d => SV(170, 164, clockFace(85, 82, 76, d.h, d.m), 'a clock'),
   clocks: d => SV(320, 180, clockFace(80, 78, 72, d.a.h, d.a.m, 'Start') + clockFace(240, 78, 72, d.b.h, d.b.m, 'End'), 'two clocks, start and end'),
   bar(d, st) {
-    const x0 = 34, x1 = 252, y0 = 14, y1 = 136, n = d.top / d.step, uy = (y1 - y0) / n, bw = (x1 - x0) / d.cats.length; let s = '';
+    const tall = !!st && !!document.querySelector('#stageview #pic.spgraph');      /* [v145] the alien graph, built in the picture: drawn tall, so each step of a bar is 44 px to tap */
+    const x0 = 34, x1 = 252, y0 = 14, y1 = tall ? 14 + 36 * d.top / d.step : 136, n = d.top / d.step, uy = (y1 - y0) / n, bw = (x1 - x0) / d.cats.length; let s = '';
     for (let k = 0; k <= n; k++) { const y = y1 - k * uy; s += LN(x0, y, x1, y, k ? PK.line : PK.ink, k ? 1 : 2) + TX(x0 - 6, y + 4, k * d.step, { a: 'end', s: 10, f: PK.dim }); }
     s += LN(x0, y0 - 4, x0, y1, PK.ink, 2);
     d.cats.forEach((c, i) => { const units = st ? st.h[i] : c.n / d.step, bx = x0 + i * bw + bw * .2, col = colOf(c.label, i);
       if (units) s += `<rect x="${f1(bx)}" y="${f1(y1 - units * uy)}" width="${f1(bw * .6)}" height="${f1(units * uy)}" fill="${col}" rx="2"/>`;
       s += TX(x0 + i * bw + bw / 2, y1 + 15, c.label, { s: 11 });
       if (st) for (let k = 1; k <= n; k++) s += `<rect x="${f1(x0 + i * bw + 2)}" y="${f1(y1 - k * uy)}" width="${f1(bw - 4)}" height="${f1(uy)}" fill="${PK.ink}" fill-opacity="${k > units ? .05 : 0}" data-t="b:${i},${k}"/>`; });
-    return SV(260, 158, s, 'a bar graph');
+    return SV(260, y1 + 22, s, 'a bar graph');
   },
   picto(d) {
     const rh = 27; let s = '';
@@ -2280,7 +2311,7 @@ function toySee() { const t = $('toy'); if (!t || t.hidden || t.querySelector('[
   const tr = t.getBoundingClientRect(); let low = 0; ['ans', 'try', 'msg'].forEach(id => { const e = $(id); if (e && t.contains(e)) low = Math.max(low, e.getBoundingClientRect().bottom); }); if (low > tr.bottom - 6) t.scrollTop += low - tr.bottom + 10; }      /* the answer box and Check are never below the edge of the task */
 try { new MutationObserver(ms => { const t = $('toy'), m = $('msg'); document.body.classList.toggle('task', !t.hidden); if (m && ms.some(x => x.target === m || x.target.parentNode === m)) msgSee(); }).observe($('toy'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
 
-function toy(html) { readOk(true); const t = $('toy'); if (t.hidden) PAD.mini = false; t.hidden = false; t.innerHTML = html; try { caseHelp(t); } catch (e) {} stageTake(t); t.scrollTop = 0; document.body.classList.add('task'); setTimeout(toySee, 40); try { fit(); } catch (e) {}      /* give the task its room now, before the number pad is placed */
+function toy(html) { readOk(true); document.body.classList.toggle('pictap', !!(widget && ['hop', 'cargo', 'species'].includes(widget.kind))); const t = $('toy'); if (t.hidden) PAD.mini = false; t.hidden = false; t.innerHTML = html; try { caseHelp(t); } catch (e) {} stageTake(t); if (widget && widget.kind === 'species' && !$('stageview').hidden && $('pic')) { $('pic').classList.add('spgraph'); $('stageview').appendChild($('pic')); }      /* [v145] the alien graph is built in the picture, beside the aliens, big enough that each step of a bar is 44 px to tap (review 11 December, finding 6) */ t.scrollTop = 0; document.body.classList.add('task'); setTimeout(toySee, 40); try { fit(); } catch (e) {}      /* give the task its room now, before the number pad is placed */
   padPrep(); drawWords(); if (typeof kbHide === 'function') kbHide(); }
 /* THE PICTURE SHOWS THE TASK.  [Source: Marc, 2026-11-21: "Every mini-game quest must be that way. Whatever you're doing takes up the full screen."]
    When a task opens, its pictures move from the desk into the picture area, big: the number lines, the station's task pictures, the skills' pictures,
@@ -2291,7 +2322,7 @@ function stageTake(t) { const sv = $('stageview'); if (!sv) return; sv.innerHTML
   if (!els.length) { sv.hidden = true; sv.dataset.title = ''; return; } els.forEach(e => sv.appendChild(e)); const h = t.querySelector('h3'); sv.dataset.title = h ? h.textContent.trim() : ''; sv.hidden = false; }
 function stageClear() { const sv = $('stageview'); if (sv) { sv.innerHTML = ''; sv.hidden = true; sv.dataset.title = ''; } }
 function closeToy() { { const pk = $('pvpick'); if (pk) pk.remove(); const cp = $('cadpick'); if (cp) { cp.remove(); document.body.classList.remove('tpicking'); } }      /* [v113] the ship part's choice in the picture goes with its desk line */
-  widget = null; document.body.classList.remove('market'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); }
+  widget = null; document.body.classList.remove('market', 'pictap'); $('toy').hidden = true; $('toy').innerHTML = ''; stageClear(); document.body.classList.remove('task'); padHide(); drawWords(); }
 /* [v124.2] LOG IN FIRST. On a page that may sit beside a server, the game waits for the server's answer before anything starts: the cadet's faces,
    the story, the place's own opening. A cadet who must log in sees only the log-in until it is done; every tap on the picture is taken by a quiet
    veil, and the desk holds only the log-in. With no server (the class link) NETGATE.on is false from the start, and the game starts as before. */
@@ -3157,13 +3188,15 @@ function hopRoute() { for (let g = 0; g < 500; g++) { const n = 4 + rnd(2), s = 
     const keys = pts.map(p => p.join()); if (days.length === n && new Set(keys).size === keys.length && days.some(d => d[0] < 0) && days.some(d => d[1] < 0)) return { start: s, days, end: pts[pts.length - 1], pts }; }
   return { start: [2, 2], days: [[3, 2], [2, -1], [-1, 4], [3, -2]], end: [9, 5], pts: [[2, 2], [5, 4], [7, 3], [6, 7], [9, 5]] }; }
 const hopWords = d => `${Math.abs(d[0])} ${d[0] > 0 ? 'right' : 'left'} and ${Math.abs(d[1])} ${d[1] > 0 ? 'up' : 'down'}`;      /* [Marc, 2026-11-21, agreed] right and left: "back" could be read as "back down" */
-function hopSvg(w) { const X = x => 30 + x * 24, Y = y => 270 - y * 24; let s = `<svg viewBox="0 0 300 300" role="img" aria-label="A star chart: a grid from 0 to 10 across and 0 to 10 up, with the station marked" style="touch-action:manipulation;cursor:pointer"><rect width="300" height="300" rx="10" fill="#0b1322"/>`;
+const phoneUp = () => { try { return matchMedia('(max-width: 599px) and (orientation: portrait)').matches; } catch (e) { return false; } };      /* [v145] a phone held upright */
+function hopSvg(w) { const X = x => 30 + x * 24, Y = y => 270 - y * 24, up = phoneUp(); let s = `<svg viewBox="${up ? '0 0 300 300' : '0 22 380 270'}" role="img" aria-label="A star chart: a grid from 0 to 10 across and 0 to 10 up, with the station marked" style="touch-action:manipulation;cursor:pointer">${up ? '<rect width="300" height="300" rx="10" fill="#0b1322"/>' : '<rect y="22" width="380" height="270" rx="10" fill="#0b1322"/>'}`;
   for (let i = 0; i <= 10; i++) s += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(10)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1 : 2}"/><line x1="${X(0)}" y1="${Y(i)}" x2="${X(10)}" y2="${Y(i)}" stroke="${i ? '#33476a' : '#a9b9d0'}" stroke-width="${i ? 1 : 2}"/><text x="${X(i)}" y="${Y(0) + 17}" text-anchor="middle" font-size="12" font-weight="700" style="fill:#e8eef8">${i}</text><text x="${X(0) - 11}" y="${Y(i) + 4}" text-anchor="middle" font-size="12" font-weight="700" style="fill:#e8eef8">${i}</text>`;
   const st = w.r.start, tr = [st].concat(w.trail); if (w.trail.length) s += `<polyline points="${tr.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="none" stroke="#ffb23e" stroke-width="3" stroke-linejoin="round"/>` + w.trail.map((p, i) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i === w.trail.length - 1 ? 7 : 4.5}" fill="${i === w.trail.length - 1 ? 'none' : '#ffb23e'}" stroke="#ffb23e" stroke-width="3"/>`).join('');
   /* the station is drawn over the trail. Its name is in a key above the chart, where no tap can land on it. */
-  s += `<rect x="${X(st[0]) - 8}" y="${Y(st[1]) - 8}" width="16" height="16" rx="3" fill="#9fe0d0" stroke="#0b1322" stroke-width="2"/><rect x="${X(7)}" y="7" width="13" height="13" rx="3" fill="#9fe0d0"/><text x="${X(7) + 19}" y="18" font-size="12" font-weight="700" style="fill:#9fe0d0">= the station</text>`;
+  s += `<rect x="${X(st[0]) - 8}" y="${Y(st[1]) - 8}" width="16" height="16" rx="3" fill="#9fe0d0" stroke="#0b1322" stroke-width="2"/>` + (up ? `<rect x="${X(7)}" y="7" width="13" height="13" rx="3" fill="#9fe0d0"/><text x="${X(7) + 19}" y="18" font-size="12" font-weight="700" style="fill:#9fe0d0">= the station</text>`
+    : `<rect x="292" y="${Y(10) - 6}" width="16" height="16" rx="3" fill="#9fe0d0"/><text x="314" y="${Y(10) + 7}" font-size="13" font-weight="700" style="fill:#9fe0d0">is the</text><text x="292" y="${Y(10) + 26}" font-size="13" font-weight="700" style="fill:#9fe0d0">station</text>`);      /* [v145] on an iPad the key sits beside the chart, so the chart is taller and each point is 44 px to tap */
   if (w.found) { const [x, y] = w.r.end, P = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? 6 : 15; P.push((X(x) + q * Math.cos(a)).toFixed(1) + ' ' + (Y(y) + q * Math.sin(a)).toFixed(1)); } s += `<path d="M${P.join(' L')} Z" fill="#ffd25e" stroke="#fff" stroke-width="2"/>`; }
-  for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) s += `<circle data-t="c:${x},${y}" cx="${X(x)}" cy="${Y(y)}" r="11" fill="transparent"/>`;
+  for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) s += `<rect data-t="c:${x},${y}" x="${X(x) - 12}" y="${Y(y) - 12}" width="24" height="24" fill="transparent"/>`;      /* [v145] each point owns its whole square: a tap anywhere lands on the nearest point (review 11 December, findings 6 and 10) */
   return s + '</svg>'; }
 /* [Marc, 2026-11-21, agreed] a box for each day: the child writes where the part is after every day, so coordinates are read five times, not once.
    The help checks the boxes day by day. It names the day to look at and where that day starts, never the star. Boxes and taps are kept if the cadet leaves. */
@@ -3284,12 +3317,15 @@ const slot = k => [32.2 + (k % 3) * .78, 11.55 - Math.floor(k / 3) * .78];
    11 of the 33 right loads have both, so there is still a real choice (checks/cargo_load_check.py). */
 const CARGO_NEED = [7, 5];
 function cargoSvg(w) { const on = [...w.on], crate = (x, y, cw, i, at, small) => { const [nm, t] = CARGO[i]; return `<g data-${at} style="cursor:pointer"><rect x="${x}" y="${y}" width="${cw}" height="78" rx="8" fill="${['#cf9a55', '#b98042', '#a8743a', '#c08a48'][i % 4]}" stroke="#2b1a00" stroke-width="2"/><rect x="${x + 5}" y="${y + 27}" width="${cw - 10}" height="45" rx="5" fill="rgba(6,9,18,.86)"/><text x="${x + cw / 2}" y="${y + 19}" text-anchor="middle" font-size="${small ? 10.5 : 12}" font-weight="700" style="fill:#2b1a00">${nm}</text><text x="${x + cw / 2}" y="${y + 59}" text-anchor="middle" font-size="25" font-weight="700" style="fill:#fff">${t} t</text>${CARGO_NEED.includes(i) ? `<path d="M${x + cw - 7} ${y - 12} l3 6 6 1 -4.5 4 1 6.5 -5.5 -3 -5.5 3 1 -6.5 -4.5 -4 6 -1 z" fill="#ffd25e" stroke="#0b1322" stroke-width="1.5"/>` : ''}</g>`; };
-  let s = `<svg class="picsvg" viewBox="0 0 640 352" style="aspect-ratio:640/352;touch-action:manipulation" role="img" aria-label="Eleven crates in a pile, each marked with its weight in tons, and a ship's hold with 7 places"><rect width="640" height="352" rx="12" fill="#0b1322"/><text x="16" y="24" font-size="15" font-weight="700" style="fill:#e8eef8">The cargo pile</text>`;
-  for (let i = 0; i < 11; i++) { const r = i < 6 ? 0 : 1, x = (r ? 64 : 12) + (r ? i - 6 : i) * 104, y = 34 + r * 88;
-    s += w.on.has(i) ? `<rect x="${x}" y="${y}" width="96" height="78" rx="8" fill="none" stroke="#34496c" stroke-width="2" stroke-dasharray="6 5"/>` : crate(x, y, 96, i, `c="${i}"`); }
-  s += `<text x="16" y="238" font-size="15" font-weight="700" style="fill:${w.done ? '#6fd08a' : '#e8eef8'}">Your ship's hold: 7 places</text>`;
-  for (let k = 0; k < 7; k++) { const x = 16 + k * 88; s += on[k] !== undefined ? crate(x, 250, 80, on[k], `h="${on[k]}"`, 1) : `<rect x="${x}" y="250" width="80" height="78" rx="8" fill="#101a2c" stroke="#5a6d90" stroke-width="2" stroke-dasharray="6 5"/>`; }
-  if (w.done) s += `<rect x="10" y="244" width="620" height="90" rx="10" fill="none" stroke="#6fd08a" stroke-width="4"/>`;
+  /* [v145] a phone held upright: four crates to a row, with room between the rows for the stars, so each crate is big enough to tap and its name can be read (review 11 December, finding 10) */
+  const up = phoneUp(), VW = up ? 360 : 640, VH = up ? 514 : 352, CW = up ? 82 : 96, HW = up ? 82 : 80, pileAt = i => up ? [7 + (i % 4) * 88, 34 + Math.floor(i / 4) * 94] : [(i < 6 ? 12 : 64) + (i < 6 ? i : i - 6) * 104, 34 + (i < 6 ? 0 : 88)],
+    HY = up ? 336 : 250, LY = up ? 324 : 238, holdAt = k => up ? [7 + (k % 4) * 88, HY + Math.floor(k / 4) * 92] : [16 + k * 88, HY];
+  let s = `<svg class="picsvg" viewBox="0 0 ${VW} ${VH}" style="aspect-ratio:${VW}/${VH};touch-action:manipulation" role="img" aria-label="Eleven crates in a pile, each marked with its weight in tons, and a ship's hold with 7 places"><rect width="${VW}" height="${VH}" rx="12" fill="#0b1322"/><text x="${up ? 8 : 16}" y="24" font-size="15" font-weight="700" style="fill:#e8eef8">The cargo pile</text>`;
+  for (let i = 0; i < 11; i++) { const [x, y] = pileAt(i);
+    s += w.on.has(i) ? `<rect x="${x}" y="${y}" width="${CW}" height="78" rx="8" fill="none" stroke="#34496c" stroke-width="2" stroke-dasharray="6 5"/>` : crate(x, y, CW, i, `c="${i}"`); }
+  s += `<text x="${up ? 8 : 16}" y="${LY}" font-size="15" font-weight="700" style="fill:${w.done ? '#6fd08a' : '#e8eef8'}">Your ship's hold: 7 places</text>`;
+  for (let k = 0; k < 7; k++) { const [x, y] = holdAt(k); s += on[k] !== undefined ? crate(x, y, HW, on[k], `h="${on[k]}"`, !up) : `<rect x="${x}" y="${y}" width="${HW}" height="78" rx="8" fill="#101a2c" stroke="#5a6d90" stroke-width="2" stroke-dasharray="6 5"/>`; }
+  if (w.done) s += up ? `<rect x="2" y="${HY - 6}" width="356" height="182" rx="10" fill="none" stroke="#6fd08a" stroke-width="4"/>` : `<rect x="10" y="244" width="620" height="90" rx="10" fill="none" stroke="#6fd08a" stroke-width="4"/>`;
   return s + '</svg>'; }
 function cargoToggle(i) { const w = widget; if (!w || w.kind !== 'cargo' || w.done) return; const m = $('msg');
   if (w.on.has(i)) w.on.delete(i); else { if (w.on.size >= 7) { m.className = 'msg bad'; m.textContent = 'The hold is full. Tap a crate in the hold to take it out.'; beep(140, .2, 'square'); return; } w.on.add(i); }
@@ -9602,6 +9638,10 @@ function lGo(sc, x) { const c = LEN(); c.sc = sc; PL.x = x; PL.to = null; PL.the
 function lWalkOut(d) { strayed(); const sc = LEN().sc, to = LSC[sc][d]; if (!to) return sc === 'strip' && d === 'w' ? 'The strip ends here, at a straight white line. Exactly straight.' : 'The Rift is too wide to cross. This is as far as you go.';
   PL.to = d === 'e' ? 1.02 : -.02; PL.then = () => lGo(to, d === 'e' ? .06 : .94); return `You walk ${d === 'e' ? 'east' : 'west'}.`; }
 
+/* [v145] "look" on its own: where the cadet is, what is here, and which ways go on */
+function lLookHere() { const sc = LEN().sc, C = LSC[sc], art = l => /^(a|an|the|your) /.test(l) ? l : (/^[aeiou]/.test(l) ? 'an ' : 'a ') + l;
+  const th = lThings().map(t => art(t.label)), ways = ['e', 'w'].filter(d => C[d]).map(d => d === 'e' ? 'east' : 'west');
+  return `You are ${({ strip: 'on', shop: 'in', hall: 'in' })[sc] || 'at'} ${C.at}.${LSEE[sc] ? ' ' + LSEE[sc] : ''}${th.length ? ` Here you see ${th.length > 1 ? th.slice(0, -1).join(', ') + ' and ' + th[th.length - 1] : th[0]}.` : ''} ${ways.length > 1 ? 'Paths go east and west.' : `The path goes ${ways[0]}.`}`; }
 /* ---- what the cadet types */
 function lAct(text, out) { if (widget) return out('You are in the middle of a task. Finish it first, or tap Leave.'); const tk = text.split(/\s+/).filter(t => ['the', 'a', 'an', 'my', 'at', 'to', 'with', 'on', 'please'].indexOf(t) < 0); if (!tk.length) return;
   const VB = { look: ['look', 'l', 'see', 'read', 'check', 'examine'], use: ['use', 'open', 'push', 'measure', 'mend', 'fix', 'feed', 'play'], talk: ['talk', 'ask', 'speak', 'say', 'hi', 'hello', 'face', 'fight'], go: ['go', 'walk', 'run'], fly: ['fly', 'leave', 'launch', 'takeoff'], hint: ['hint', 'help'] };
@@ -9617,6 +9657,7 @@ function lAct(text, out) { if (widget) return out('You are in the middle of a ta
   if (dir) return out(lWalkOut(dir));
   if (verb === 'fly' || (verb === 'use' && rest.some(r => r === 'ship' || r === 'rocket'))) { if (LEN().sc !== 'strip') return out('Your ship is on the Landing Strip, to the west.'); if (PL.x < .3) return leaveLen(out); PL.to = .14; PL.then = () => leaveLen(say); return out('You walk to your ship.'); }
   if (verb === 'go') { const sc = Object.keys(LSC).find(k => rest.some(r => LSC[k].name.toLowerCase().split(' ').indexOf(r) >= 0 && r.length > 3)); if (sc && sc !== LEN().sc) { const i = Object.keys(LSC).indexOf(sc), j = Object.keys(LSC).indexOf(LEN().sc); return out(lWalkOut(i > j ? 'e' : 'w')); } }
+  if (verb === 'look' && (!rest.length || rest.every(r => /^(around|here|room|place)$/.test(r)))) return out(lLookHere());      /* [v145] "look" on its own, the station's first word, works here too (review 11 December, finding 12) */
   const th = lThings().find(t => rest.some(r => t.words.indexOf(r) >= 0)) || (rest.length ? null : lThings().find(t => t.tap === verb));
   if (!th) return out(rest.length ? 'You do not see that here.' : 'Type a doing word and a thing. Like: talk measuronian. Or: go east.');
   const v = verb === 'go' ? 'look' : verb || 'look', h = th[v] || (v === 'use' ? th.talk : v === 'talk' ? null : th.look), run = () => { const r = typeof h === 'function' ? h() : h; if (r) say(r); };
@@ -10520,6 +10561,9 @@ function tDo(tk, out) { const t = TS(); let v = TVC[tk[0]], rest = tk.slice(1);
       if (v === 'give') return tGiveTo(k, who || 'chief', out), true;
       return out(tVerbBag(v, k)), true; } }
   /* a thing placed here */
+  if (v === 'take' && ws.some(w => /^handbooks?$/.test(w)) && !tHas('handbook')) {      /* [v145] the radio says "take it": "take handbook" takes it (review 11 December, finding 11) */
+    if (t.room !== 'docking') return out('The Station Handbook is on the welcome crate in the Docking Bay, by the door.'), true;
+    tGive('handbook'); tFaces(); return out('You take the Station Handbook from the welcome crate. It goes in your Bag. Tap it there to read it.'), true; }
   if (v === 'take') { const pl = tFindThing(ws, ['placed']), sp = tFindThing(ws, ['room', 'exits']);
     if (sp && sp.spot.exit && !(pl && tScore(ws, TPSYN[tPlaced()[pl.placed].thing] || []) >= 1)) return out(`You can't take the ${ws.join(' ')}: it is part of the station.`), true;
     if (pl && (!sp || tScore(ws, TPSYN[tPlaced()[pl.placed].thing] || []) >= tScore(ws, tWordsOf(sp.spot.id)))) return tPickUp(pl.placed, out), true;
