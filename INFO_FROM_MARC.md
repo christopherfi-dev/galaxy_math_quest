@@ -2724,3 +2724,12 @@ These are Marc's words, tidied. They are not on the form above.
 - **The two decisions, explained again in plain words:** the class link meanwhile, and the engine part of the talk fix (see the main thread's answer of 11 December).
 - **Marc (11 December, later):** "The students will be in there this weekend. So no one's playing it. So there's no need to worry about what's happening right now for the students." Read as: no students play this weekend. The class link stays at 135 with no rush; it moves only when the fixes are ready and checked. Decision 1 is closed this way.
 - **Marc (11 December):** "We Should wait." The talk fix (the code half too) waits for the design thread's lines. Nothing is built for Chronosia until then.
+
+- **More cards, and the next 20 hours (Marc, 11 December, evening).** "Meanwhile. Anything else we can do? I think we need more cards. More than just 100 or so. Anything else we can do while waiting to see how the world builder works with new constraints? I have a lot of tokens to maximize in the next 20 hours. Optimizing game play?"
+  - Read: the pause of 11 December is over. Chronosia still waits ("We should wait").
+  - Started (nothing in them changes the game; each writes a report):
+    - a full test run of 142 (the main thread, `scratchpad/run142`), to get ready for the next class move;
+    - three fresh reviewers: every thing and every verb in every place but Chronosia (`session_0175gYCWY8zboMA4zsubQJga`, branch `claude/review-verbs-2026-12-11`); play as a child at three sizes (`session_0175gYCVvJU87okxZwKMaoLd`, `claude/review-child-play-2026-12-11`); every line of words, against "shorter is not simpler" (`session_0175gYCTvt8dU6B7yfniBqNL`, `claude/review-words-2026-12-11`).
+  - Resumed (decided work): the Tamber builder verifies 141.1; the story builder finishes 134.4, then 134.5 (the "You earn a card" lines go on the station, Galactic Trade and the small worlds, as decided on 10 December).
+  - Cards: the battles-end builder drafts, as [Proposal] only, the cards needed at any size (to size A's counts), re-checks the 29 November sample against the 5 December AP change, and runs the balance battles.
+  - Asked Marc: the card set's size (pick 250) and his answers on the sample page; whether the new worlds' unfinished slices (Pomberra 137, Hethra 139) finish now or wait for the design method.
