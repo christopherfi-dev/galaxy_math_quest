@@ -695,3 +695,10 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a child with progress: nothing held;
   - a new child closing within 3 s: only the opening lost.
 - **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.
+- **Version 143.2 (11 December, the Stardust builder): arrivals, space and reading cards.** New `node checks/arrive_and_cards_test.js [folder]` (about 2 minutes, three sizes). It checks:
+  - Xylophora's four one-card arrival parts, Hint and the Site Chief;
+  - Tamber's three landing parts;
+  - one answer in space;
+  - a card back after a reload;
+  - Hint's card the second time.
+  - Changed: `xylophora_test.js` (the arrival part; the first nudge).
