@@ -15527,10 +15527,28 @@ function tmLiftHelp() { tmRec('lift', 'help'); const p = TM(), L = p.l; let righ
   tmJobShow('tu4', svg()); say((L.at === 'bottom' ? 'Think back to the share balance in the Cold Store. ' : '') + 'The share balance. A jar of nuts sits in one pan. Watch: the first stone, the 4, goes into the other pan.'); right = [3]; setTimeout(() => { tmJobSvg(svg()); step = 1; say('The jar is still heavier. Together, we add the next one: tap the 2.'); }, 900); tmJobDesk([]); }      /* DRAFT */
 
 /* ---------- typed words on Tamber ---------- */
+/* [142.3] Hint, from the story (the play-as-a-child review, finding 13: Hint said the same line at every tap). The next step by where the child is
+   in Tamber's story: where to go, and what is there. Never the answer: no number, no way, no place for Fessk. Every line DRAFT. [Proposal: the builder] */
+function tmHint() { const p = TM(), f = p.f, pn = p.pn || {};
+  if (!f.inCave) return f.rampOk || f.lanternSeen || p.room === 'ts10' ? 'The Oshari went down into the hill at the end of the Long Day. At the Spiral approach, a ramp leads down into the warm mist.' : 'The Oshari went down into the hill at the end of the Long Day. Follow the Lantern Road to the Spiral approach, where warm mist rises from a pit.';
+  if (!f.escaped) {
+    if (!p.w.done) return tmHas('pieces') ? 'Follow the tunk to the Sleeping Shelves. Water spills from a broken channel there. You are carrying pieces of channel.' : 'Follow the tunk to the Sleeping Shelves. Water spills from a broken channel there. The Oshari kept spare things where their sledges waited.';
+    if (!p.b.locked) return 'The water runs on to the chasm now. At the Bridge landing, a lever waits by a counting ring.';
+    if (!p.sh.done) return 'Across the bridge is the Keeper\'s ledge. A low doorway there has a shutter that falls by itself. Watch it once before you choose a way.';
+    if (!f.insertIn && !tmHas('insert') && p.l.at !== 'bottom') return 'In the Cold Store, a lift hangs over a square well. The share balance beside it can tell you what you weigh.';
+    if (!f.insertIn && !tmHas('insert')) return 'In the Deep Store, something sits in a holder. It feels warm in all that cold.';
+    if (!f.insertIn) return 'The frosted door in the Cold Store has a socket in its middle. Something warm might fit it.';
+    return 'Through the frosted door, a narrow passage leads to a stair. Daylight shows at the top.'; }
+  if (!f.ilvoGift) return !f.ilvoMet ? 'Out on the surface, someone crosses the Frost Combs at every dusk. Go and meet it.' : !(tmHas('spare_lantern') || tmHas('lantern_full') || f.lanternHalf) ? 'Ilvo has never seen noon. A lantern could carry a little of it. The Oshari filled theirs on the Sun Terraces.' : !(f.lanternFull || tmHas('lantern_full')) ? 'A dark lantern fills with light in a sun cradle, up where the last of the sun is.' : 'Your lantern glows with a little of noon. Ilvo is waiting at the Frost Combs.';
+  if (!f.fesskMoved) return !tmHas('grains') ? 'At the Humming Houses, one dome is silent. Something red has filled its holes, and it is listening.' : 'Fessk\'s grains are in your hand. They want a place with no wind, no singing and no frost. Try them in places, and listen to what they say.';
+  if (!pn.lit) return 'In the passage near the hatch, a heavy bar holds a side door shut. Beyond it is a listening nook, with an empty frame.';
+  if (!f.lockerOpen) return 'By the hatch, a narrow stone locker stands in the light. Its frost has melted.';
+  return 'You have done all that Tamber asked. Walk where you like, or fly on from Pine Ridge.'; }
 function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0], rest = tk.slice(1);
   if (TAM.job && TAM.job.kind === 'shutter' && !TAM.job.busy) {      /* [130] the shutter's steps, typed */
     const num = (text.match(/\b\d+\b/) || [])[0]; if (TAM.job.ask && num) { out(null); return tmShutterCount(num); }
     if (/\bhigh\b|\btreads?\b|\bsteps?\b/.test(text)) { out(null); return tmShutterAsk('high'); } if (/\bflat\b|\bslabs?\b/.test(text)) { out(null); return tmShutterAsk('flat'); } if (/\bwatch\b/.test(text) && !TAM.job.ask) { out(null); return tmShutterWatch(); } }
+  if (/^(hint|help|stuck|clue|lost|what)$/.test(verb) && !TAM.job) return out(tmHint());      /* [142.3] the next step from the story */
   if (TAM.job) return out('Finish this first. Or tap Leave it.');
   if (verb === 'fly' || (verb === 'leave' && TMR[p.room] && TMR[p.room].out)) return leaveTamber(out);
   if (/^(hum|sing)$/.test(verb)) { if (p.room === 'tc02') return (out(null), TMT['tc02.lanterns']()); if (p.room === 'tc07') return (out(null), TMT['tc07.great_lantern']()); if (p.room === 'tc08') return (out(null), TMT['tc08.seal']()); return out(TMR[p.room].cave ? 'You hum, low and steady. The sound rolls away through the hall.' : 'You hum, low and steady. The wind carries it away, and somewhere below a dome answers with a note of its own.'); }      /* DRAFT */
@@ -15546,7 +15564,7 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
   if (/^(take|get|grab|pick)$/.test(verb)) { const t = tmVisThing(rest.filter(r => r !== 'up')); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } return out('You cannot take that.'); }
   if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07') return (out(null), TMT.ilvo()); if (p.room === 'ts05') return (out(null), TMT.fessk()); return out('Nobody here answers.'); }
   if (verb === 'use' || verb === 'push' || verb === 'pull' || verb === 'open') { const t = tmVisThing(rest); if (t) { const f = TMT[p.room + '.' + t[0]] || TMT[t[0]]; if (f) { out(null); return f(); } } }
-  return out('Tap the picture to walk and to look. Or type look and a thing you see.'); }      /* DRAFT */
+  return out(`Tamber does not know the word "${tEsc(verb)}". Tap the picture to walk and to look, or type look and a thing you see. Stuck? Tap Hint.`); }      /* [142.3] DRAFT: says what happened, and where help is */
 function tmHere() { const p = TM(); return tmVisRoom(p.room).filter(t => TMR[p.room] && (TMR[p.room].things[t[0]] || TMT[p.room + '.' + t[0]])).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
 function tmBagItem(k) { if (k === 'grains') return tmSay(TMW.fesskHolding, [['Set the grains down here', () => tmGrainsHere(), 1]]);      /* [135] */
   if (k === 'lantern_full') return tmSay('The lantern glows a soft gold, warm in your hands.');      /* DRAFT */
