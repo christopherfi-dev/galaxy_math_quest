@@ -21,8 +21,8 @@ const verOf = buf => (String(buf).match(/id="t_ver">([^<]*)</) || [0, '?'])[1], 
 (async () => { const srv = http.createServer((q, r) => { r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); r.end(serving); }); await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/galaxy_math_quest/`;
   const b = await chromium.launch(), bad = [], notes = [];
   const makers = {
-    'station, a few moves in': async p => { await p.evaluate(() => { skipIntro(); }); await p.waitForTimeout(300); await p.evaluate(() => { act('look'); act('north'); }); await p.waitForTimeout(1500); },
-    'station, a task open': async p => { await p.evaluate(() => { skipIntro(); startBattle(); }); await p.waitForTimeout(500); },
+    'station, a few moves in': async p => { await p.evaluate(() => { skipIntro(); }); await p.waitForTimeout(300); await p.evaluate(() => { act('look'); act('go to shield'); }); await p.waitForTimeout(2500); },      /* [142.5] a second room seen is progress: since 142.5 a game with no progress is never stored (its old 'north' went nowhere from 145 on) */
+    'station, a task open': async p => { await p.evaluate(() => { skipIntro(); act('go to shield'); }); await p.waitForTimeout(2500); await p.evaluate(() => { startBattle(); }); await p.waitForTimeout(500); },      /* [142.5] a room seen first, so the game is stored */
     'station, parts and cards earned': async p => { await p.evaluate(() => { skipIntro(); S.cards.push({ r: 'common', n: 'Laser Cannon' }, { r: 'rare', n: 'Void Vortex' }, { r: 'gold', n: 'Nebula Nova' }); S.q4 = 7; save(); }); await p.waitForTimeout(300); },
     'Voltara': async p => { await p.evaluate(() => { skipIntro(); goVoltara(); }); await p.waitForTimeout(800); await p.evaluate(() => { act('look'); }); },
     'space': async p => { await p.evaluate(() => { skipIntro(); goSpace(); }); await p.waitForTimeout(800); },
