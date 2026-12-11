@@ -23,6 +23,8 @@ const CASES = [
   ['Emergency power, reading', 'blocks', 'baker', `delete S.emp; startBlocks()`, `$('ans').value = '1'; $('try').click()`],
   ['Emergency power, sending', 'blocks', 'baker', `S.emp = empRound1(); S.emp.step = 'send'; save(); empShow()`, `const E = S.emp; E.bin = { h: 0, t: 0, o: 1 }; save(); $('try').click()`],
   ['Cargo load', 'cargo', 'bags', `delete S.cargoTry; startCargo()`, `widget.on = new Set([0, 1, 2, 3, 4, 5, 6]); $('ans').value = '1'; $('try').click()`],
+  ['Asteroid Field [144.1]', 'battle', 'eggtray', `startBattle()`, `$('ans').value = '1'; $('try').click()`],
+  ['Energy Grid [144.1]', 'grid', 'rolls', `startGrid()`, `$('ans').value = '1'; $('try').click()`],
   ['Judge a planet, the marks', 'judge', 'dorr', `S.judge = null; startJudge()`, `S.judge.marks = Array(9).fill(true); $('try').click()`],
   ['Judge a planet, the rounding', 'judge', 'dorr', `S.judge = null; startJudge(); const J = S.judge; J.step = 'round'; save(); startJudge()`, `$('ans').value = '99'; $('jsend').click()`] ];
 (async () => {
@@ -108,6 +110,6 @@ const CASES = [
   want('the examples\' numbers are never the child\'s own (fuel, lock, farm, Dorr, rover, baker; and the rover\'s legs never run over or beside each other), on 20,000 cadets each', !over.length, over.join(' | '));
   want('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close();
-  console.log(bad.length ? `FAULTS (${bad.length}):\n  ` + bad.join('\n  ') : 'Station and judging: every job opens first; help comes after a miss or on "Show me"; all 8 examples, done together, go back to their jobs.');
+  console.log(bad.length ? `FAULTS (${bad.length}):\n  ` + bad.join('\n  ') : 'Station and judging: every job opens first; help comes after a miss or on "Show me"; all 10 examples (with the Asteroid Field and the Energy Grid of 144.1), done together, go back to their jobs.');
   console.log('RESULT: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();

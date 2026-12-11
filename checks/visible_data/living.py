@@ -17,7 +17,7 @@ T = [
  ('lockers', 'locker, lockers, cupboards', [679,179,986,457], 'the back wall', 'fixed', 'Four tall grey lockers in a row, each with a small blank name plate.', 'lockers'),
  ('chiefLocker', "locker, Nok's locker, third locker", [835,200,915,450], 'the back wall', 'fixed', 'The third locker has a gold padlock on it.', 'chiefLocker'),
  ('padlock', 'padlock, lock', [838,318,864,360], 'the third locker', 'fixed', 'A gold padlock on the third locker.', None),
- ('namePlates', 'name plate, name plates, names, labels', [695,250,975,282], 'the locker doors', 'fixed', 'A small name plate on each locker. The picture shows no writing on them.', None),
+ ('namePlates', 'name plate, name plates, names, labels', [695,250,975,282], 'the locker doors', 'fixed', 'A small name plate on each locker. The names have worn off, so you cannot read them.', None),
  ('ladder', 'ladder, rungs', [1029,57,1136,450], 'the back wall', 'fixed', 'A metal ladder up the back wall to a round hatch in the ceiling.', 'hatch'),
  ('ceilingHatch', 'hatch, ceiling hatch, trapdoor, hole', [960,0,1200,70], 'the ceiling', 'fixed', 'A round hatch in the ceiling at the top of the ladder, with a light around it.', 'hatch'),
  ('thermo', 'thermometer', [1166,181,1202,310], 'the back wall', 'fixed', 'A thermometer on the wall.', 'thermo'),
