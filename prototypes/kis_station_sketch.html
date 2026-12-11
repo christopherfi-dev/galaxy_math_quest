@@ -1302,13 +1302,13 @@ let lines = [];
    "The words appear as an overlay and then you touch OK after you read them and then they drop back down to where they normally are."]
    New words come up over the picture. The game waits. OK wakes up after a moment that grows with the number of words [Proposal], so OK is not one more thing to tap fast.
    Words already read once go straight to the line below, with a flash [Proposal], so walking back through known places is not a string of OKs. */
-const READ = { on: true, open: false, q: [], i: 0, tm: 0, wait: 0 };
+const READ = { on: true, open: false, q: [], i: 0, tm: 0, wait: 0 }; let READFORCE = false;      /* [143.2] Hint always shows its card, even when its words were read before (the play-as-a-child review, finding 7) */
 READ.on = getKeep('gmq-cards') !== 'off';
 const REALON = { on: /[?&]real\b/.test(location.search) || getKeep('gmq-real') === 'on' },      /* the link ending ?real turns them on for every iPad that opens it */ isReal = t => !!t[3] && REALON.on;      /* the station's real-life tasks: off means they are played on screen */
 const HAZON = { on: getKeep('gmq-hazards') !== 'off' };
 const hashT = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
 function say(text, you, key) { if (!SAYKEEP) SAYQ = []; if (you) lines.push({ you }); lines.push({ text }); lines = lines.slice(-4); text = String(text);      /* key: words that change only by a number count as read once */
-  if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive') { const seen = S.read || (S.read = []), h = hashT(key || text); if (seen.indexOf(h) < 0) { seen.push(h); if (seen.length > 700) seen.splice(0, 200); readShow(text); } }
+  if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive') { const seen = S.read || (S.read = []), h = hashT(key || text), force = READFORCE; READFORCE = false; if (seen.indexOf(h) < 0 || force) { if (seen.indexOf(h) < 0) seen.push(h); if (seen.length > 700) seen.splice(0, 200); readShow(text); } }
   drawLog(); if (!READ.open) flashLog(); drawWords(); }
 /* TAP THE WORDS.  [Source: Marc, 2026-11-17: typing is hard for children on iPads. "When they touch the action word... it'd be nice to have
    the other words that are common in that area, like vent and grate and screws and lever, pop up as possible words."]
@@ -1343,13 +1343,15 @@ function readPages(text) { const all = String(text).trim(); if (READW(all) <= 30
   let open = false; return pages.map(pg => { let t = (open ? '"' : '') + pg; if (((pg.match(/"/g) || []).length) % 2) open = !open; if (open) t += '"'; return t; }); }      /* a speech cut in two keeps its speech marks on both cards */
 function readShow(text) { const pg = readPages(text), last = READ.q.length - 1, fresh = !READ.open || !READ.q.length; if (fresh) { READ.q = []; READ.i = 0; }
   else if (last >= READ.i && (READW(READ.q[last].join(' ')) <= 8 || READW(READ.q[last].join(' ')) + READW(pg[0]) <= 30)) READ.q[last].push(pg.shift());      /* a few words such as "You walk to the Chief." never get a card to themselves */
-  pg.forEach(x => READ.q.push([x])); READ.open = true; if (fresh || last === READ.i) readPage(); else readMark(); try { $('cmd').blur(); } catch (e) {} }
+  pg.forEach(x => READ.q.push([x])); READ.open = true; if (fresh || last === READ.i) readPage(); else readMark(); try { $('cmd').blur(); } catch (e) {} readKeep(); }
+/* [143.2] a card not yet read is kept with the game, so closing the game and opening it again brings it back (the play-as-a-child review, finding 7) */
+function readKeep() { if (!S) return; if (READ.open && READ.q.length) S.card = { q: READ.q.map(x => x.slice()), i: READ.i }; else delete S.card; try { save(); } catch (e) {} }
 function readPage() { const paras = READ.q[READ.i] || [''], n = READ.q.length, words = READW(paras.join(' ')); $('cardtext').innerHTML = paras.map(t => `<p>${esc(t)}</p>`).join('') + (n > 1 ? `<p class="note" id="cardn">${READ.i + 1} of ${n}</p>` : ''); READ.wait = Math.min(3500, 500 + words * 160);
   const c = $('card'), b = $('cardok'), fl = $('cardfill'); c.hidden = false; c.classList.remove('drop'); b.disabled = true; $('cardlab').textContent = 'Read…'; fl.style.animation = 'none'; void fl.offsetWidth; fl.style.animation = `cardfill ${READ.wait}ms linear forwards`;
   clearTimeout(READ.tm); READ.tm = setTimeout(() => { b.disabled = false; $('cardlab').textContent = READ.i < READ.q.length - 1 ? 'Next' : 'OK'; fl.style.animation = 'none'; }, READ.wait); }
 function readMark() { const n = READ.q.length, e = $('cardn'); if (e) e.textContent = `${READ.i + 1} of ${n}`; else if (n > 1) $('cardtext').insertAdjacentHTML('beforeend', `<p class="note" id="cardn">${READ.i + 1} of ${n}</p>`); if (!$('cardok').disabled) $('cardlab').textContent = READ.i < n - 1 ? 'Next' : 'OK'; }
-function readOk(quiet) { if (!READ.open) return; if (!quiet && READ.i < READ.q.length - 1) { READ.i++; beep(520, .05); return readPage(); }
-  clearTimeout(READ.tm); READ.open = false; READ.q = []; READ.i = 0; const c = $('card'); drawLog(); if (quiet) { c.hidden = true; return; }
+function readOk(quiet) { if (!READ.open) return; if (!quiet && READ.i < READ.q.length - 1) { READ.i++; beep(520, .05); readKeep(); return readPage(); }
+  clearTimeout(READ.tm); READ.open = false; READ.q = []; READ.i = 0; readKeep(); const c = $('card'); drawLog(); if (quiet) { c.hidden = true; return; }
   c.classList.add('drop'); beep(520, .05); flashLog(); setTimeout(() => { if (!READ.open) c.hidden = true; }, 400); }
 function readNudge() { const c = $('cardbox'); c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge'); beep(200, .08); }
 $('cardok').addEventListener('click', () => { if (!$('cardok').disabled) readOk(); });
@@ -1749,7 +1751,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (text === 'teacher orrindell') { $('cmd').value = ''; return goOrrindell(); }      /* [136] preview only */      /* [127] */
   if (text === 'teacher ossaline') { $('cmd').value = ''; return goOssaline(); }      /* [140] the Patternox wormhole stays closed (Marc's decision); this is the preview way in */
   if (/^teacher (voltara|station|space|chronosia|xylophora|stardust|lengthar|brindaro)$/.test(text)) { $('cmd').value = ''; return text.endsWith('lengthar') || text.endsWith('brindaro') ? goLengthar() : text.endsWith('voltara') ? goVoltara() : text.endsWith('space') ? goSpace() : text.endsWith('chronosia') ? goChronosia() : text.endsWith('xylophora') ? goXylophora() : text.endsWith('stardust') ? goStardust() : goStation(); }
-  $('cmd').value = ''; mark();
+  $('cmd').value = ''; mark(); READFORCE = /^(hint|help|stuck|clue|lost)$/.test(text); setTimeout(() => { READFORCE = false; }, 0);
   sBtnsHide();      /* [v125] the KIS station's buttons go when the child does anything else */
   if (rude(raw)) return say('Kind words only, cadet. Try a command like: look, take, open, push, use, go.', '…');
   let shown = echoSafe(raw); const out = s => { if (s) say(s, shown); else { lines.push({ you: shown }); drawLog(); } };
@@ -5114,6 +5116,11 @@ function flyIn() { if (!FLYON.on || calm || typeof GMQFlyin === 'undefined') ret
 window.addEventListener('resize', () => { if (FLY && FLY.redraw) FLY.redraw(); });
 function land() { if (!widget) closeToy(); delete S.vFirst; S.mode = 'planet'; V().sc = 'meadow'; PL.x = .13; PL.to = null; PL.fade = 1; save(); drawStatus(); if (flyIn()) return true; beep(300, .3); musMoment('land'); return false; }
 const landSay = (t, out) => { if (land()) { FLYSAY = t; return out('You fly down to Planet Voltara. Tap the picture to skip.'); } return out(t); };
+/* [143.2] what to do in space, by where the ship is (the play-as-a-child review, finding 14) */
+function spaceHint() { if (SP.to) return 'Your ship is on its way. Wait until it arrives.';
+  if (S.at === 'numerix') return tradeOpen() ? 'Tap the trade beacon to trade. Or tap the planet to land on Voltara. Or tap another galaxy to fly there.' : 'Tap the planet to land on Voltara. Or tap another galaxy to fly there.';
+  if (S.at === 'station') return 'Tap the KIS Station to dock. Or tap a galaxy to fly there.';
+  return hereWords().some(w => !/^fly to /.test(w[0])) ? 'Tap a place in the Here row to land. Or tap another galaxy to fly there.' : 'There is nowhere to land here. Tap another galaxy to fly there.'; }
 function actSpace(text, out) {
   if (widget && widget.kind === 'haz') { out(widget.t0 ? 'You are in the asteroid belt. Answer the questions, or tap Turn back.' : 'An asteroid belt is in the way. Tap Go!, or Turn back.'); const an = $('ans'); if (an) setTimeout(() => { if (document.body.contains(an)) an.focus({ preventScroll: true }); }, 30); return; }
   if (/\b(hazard|hazards|practice|practise|sums|asteroid|asteroids|belt|worm|worms|wormhole)\b/.test(text) && !/\b(battle|battles|fight)\b/.test(text)) { if (widget || SP.to) return out('You are in the middle of a task. Finish it first.');      /* [v107] a practice run of the belt: the child's own level, or an old one ("practice 3") */
@@ -5137,13 +5144,13 @@ function actSpace(text, out) {
   if (tk.includes('land') || tk.includes('voltara')) { if (S.at !== 'numerix' || SP.to) return out('There is no planet to land on here. Fly to Galaxy Numerix.'); return landSay(vLandLine(), out); }
   if (tk.some(t => ['glow', 'stone'].includes(t))) return out(tradeStone());
   if (tk.some(t => ['trade', 'beacon', 'routes', 'route', 'trader', 'traders', 'gems'].includes(t))) return out(tradeTry());
-  if (tk.some(t => ['hint', 'help'].includes(t))) return out(S.at === 'numerix' && !SP.to ? (tradeOpen() ? 'Tap the trade beacon to trade. Or tap the planet to land on Voltara.' : 'Tap the planet to land on Voltara.') : 'Tap Galaxy Numerix to fly there.');
+  if (tk.some(t => ['hint', 'help'].includes(t))) return out(spaceHint());
   { const nt = nearTyped(tk); if (nt) return out(nt); }      /* [124.18] "look at nova", "look under the ships" */
   if (id) return flyTo(id, out);
   if (tk[0] === 'look') return out(NEAR.live ? `Space. Five galaxies glow around the station. ${nearSum()}` : 'Space. Five galaxies glow around the station. Other cadets fly past.');
   if (tk.some(t => ['battle', 'fight', 'attack', 'cadet', 'shoot'].includes(t))) { if (NEAR.live) { NEAR.sel = ''; const m = nearTyped(tk.concat('look')) && NEAR.mates.find(q => q.id === NEAR.sel); if (m && nearCanAsk(m)) { nearAsk(m); return out(nearAbout(m)); } if (m) return out(nearAbout(m)); return out(NEAR.mates.some(nearCanAsk) ? 'Tap a classmate\'s ship by your galaxy to ask for a battle.' : 'To battle a classmate here, fly to a galaxy where a classmate\'s ship is parked. Then tap it.'); }
     return out("Battles with other cadets come later. A practice battle waits in the station's Launch Bay."); }      /* [v105] [124.18: with classmates' ships, a battle starts in space] */
-  out('Tap a galaxy. Or type: fly to numerix.');
+  out(spaceHint());      /* [143.2] one answer to "what do I do?" in space: Hint and a word the game does not know say the same */
 }
 function tapSpace(e) {
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / vw, y = (e.clientY - r.top) / vh, s = t => say(t);
@@ -8944,7 +8951,7 @@ function xGo(tx, ty, then) { XM.route = xPath(tx, ty); XM.then = then || null; i
 function xArrive() { const f = XM.then; XM.then = null; save(); drawWords(); if (f) f(); }
 function xPlaceName() { if (XM.intro != null) return 'Planet Xylophora'; const c = XY(), x = c.x, y = c.y; return xSkinAt(x, y) ? 'The Giant’s Skin' : xIn(XR.ground, x, y) ? 'Building Ground' : xIn(XR.ledge, x, y) ? 'Sun Ledge' : x >= 32 && y <= 8 ? 'Leafgrove' : y <= 6 && x >= 15 && x <= 29 ? 'The Sleeping Giant' : x >= 29 && y >= 11 && y <= 19 ? 'Modular Meadows' : x >= 8 && x <= 13 && y >= 13 && y <= 18 ? 'The Camp' : x <= 9 && y >= 19 ? 'Landing Square' : 'Planet Xylophora'; }
 function landXylo(text) { const c = XY(); closeToy(); S.mode = 'xylo'; c.x = XSTART[0]; c.y = XSTART[1]; XM.px = c.x; XM.py = c.y; XM.route = []; XM.then = null; XM.mark = null; XM.dir = 'down'; XM.cx = -1; PL.fade = 1; xSee(); save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords();
-  if (xIntroDue()) return xIntro(0);
+  if (xIntroDue()) { c.intro = 1; save(); return sayParts([`You land on Planet Xylophora. ${XINTRO[0][1]}`, XINTRO[1][1], `${XINTRO[2][1]} Smoke rises from the camp, to the east.`]); }      /* [143.2] no locked screens (Marc, 1 December): the child stands on the planet at once; the three parts come in the words box, with "Go on". The Site Chief and Hint say the job again. */
   say(text || 'You land on Planet Xylophora. The ground is a patchwork of squares. Smoke rises from a camp to the east. Walk around.'); }
 /* ARRIVING. [Source: Marc, 2026-11-20: "The planet wasn't described to me. The dead skin wasn't really described... I didn't know what I was doing or why."
    "an intro screen as you go to each planet and we get like a better view of each planet as you get to it... shorter readings, but like two or three screens,
@@ -9190,7 +9197,8 @@ const XN = { find: ['You have not seen the whole planet. Walk into the mist.', '
   floors: ['Read the order board at the camp. Each order says what its floor must be.', 'Many rectangles hold the same number of squares. A long thin one. A fat one. Their walls are not the same length.', 'Try some on paper. How wide? How long? How many squares? How long is the wall?', 'A wall goes all the way round. Walk round the floor in your head: the top, a side, the bottom, the other side. Count each one.'],
   seek: ['Something stiff, flat and square. Have you seen anything like that on your walks?', 'Trees grow where the pines open, far to the north-east.'], roofs: ['One leaf covers 2 squares one way and 2 squares the other.', 'A leaf that hangs over a wall is partly wasted. Some floors waste more than others.', 'You may lay a floor again in a new shape. Type: build home.'],
   homes: ['Every new Home uses the same number of squares.', 'Cut one Home. Then another. Then another. When is there not enough skin left?'], key: ['Talk to the Site Chief.'], end: ['Xylophora is built. You can still walk, look and dig.'] };
-function xHint() { const c = XY(), st = xStage(), k = st === 'skin' && !c.saw.skin ? 'find' : st === 'roofs' && !xKnowsTrees() ? 'seek' : st, list = XN[k], i = c.nud[k] || 0; if (k === 'key' || k === 'end') return list[0];
+function xHint() { const c = XY(), st = xStage(); if (st === 'skin' && !c.told && !c.saw.skin) return 'Find the Site Chief at the camp. Its smoke rises to the east.';      /* [143.2] the job from the arrival, never lost */
+  const k = st === 'skin' && !c.saw.skin ? 'find' : st === 'roofs' && !xKnowsTrees() ? 'seek' : st, list = XN[k], i = c.nud[k] || 0; if (k === 'key' || k === 'end') return list[0];
   if (i >= list.length) return 'That is all the help there is. The rest is yours to work out.'; c.nud[k] = i + 1; if (k === 'find') c.nud.skin = c.nud.skin || 0; save(); return list[i]; }
 
 /* SORTING THE OFFCUTS [Proposal: proposals/GMQ_Xylophora_Shapes_v1_2026-11-29.md, option A. Marc's decision 2a (29 November, "all Picks"); the main thread's review of
@@ -15184,7 +15192,7 @@ function tmPlaceName() { const p = TM(), R = TMR[p.room]; return R ? 'Tamber · 
 
 /* ---------- landing and leaving ---------- */
 function landTamber(text) { closeToy(); flyStop(); S.mode = 'tamber'; const p = TM(); tmRecCatchUp(); if (!p.f.inCave || p.f.escaped) { p.room = 'ts01'; p.x = 1500; p.y = 860; p.face = 'front'; } if (TAM.api) TAM.api.place(p.room, p.x, p.y, p.face);
-  save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); drawBag(); tmView(); setTimeout(() => tmSay(text || TMW.land), 0); }
+  save(); drawStatus(); beep(300, .3); musMoment('land'); drawWords(); drawBag(); tmView(); setTimeout(() => { const t = text || TMW.land; if (t !== TMW.land) return tmSay(t); const sn = t.match(/[^.!?]+[.!?]+/g).map(x => x.trim()); tmSayParts([sn.slice(0, 2), sn.slice(2, 4), sn.slice(4)].map(x => x.join(' ')).filter(Boolean), 'Go on'); }, 0); }      /* [143.2] the landing in three short parts, the Tamber builder's own words (Marc, 1 December: no locked screens of reading): one card at a time, "Go on" for the next, and the child can look around between them */
 function leaveTamber(out) { const p = TM(); if (TMR[p.room] && TMR[p.room].cave) return out(TMW.noFly); closeToy(); TAM.job = null; tmJobClose(); S.mode = 'space'; S.at = 'metrica'; SP.to = null; SP.x = GAL.metrica.x + .06; SP.y = GAL.metrica.y + .04;
   const v = $('tallyview'); if (v) v.hidden = true; save(); drawStatus(); beep(200, .4, 'sawtooth'); drawWords(); drawBag(); out('You lift off from Tamber. Galaxy Metrica glows around you.'); }      /* DRAFT */
 function goTamber() { flyStop(); S.ended = true; S.beat = 0; tidy(); landTamber(TMW.land);      /* [the main thread, 9 December: students press it to test; story words only] */ $('place').scrollIntoView({ block: 'nearest' }); }
@@ -17548,7 +17556,6 @@ if (S.xy) { XM.px = S.xy.x; XM.py = S.xy.y; XM.cx = -1; }
 if (S.sd) { SM.px = S.sd.x; SM.py = S.sd.y; SM.snap = true; S.sd.at = 'map'; }
 if (!S.cadet && S.tally && S.tally.cadet) S.cadet = S.tally.cadet;      /* [v114] a cadet picked at Tally Station in 113 */
 function gameBegin() {      /* [v124.2] what starts the game; on a server's page it waits for the log-in (netWhenIn) */
-if (S.xy && S.mode === 'xylo') setTimeout(() => { if (!widget && S.mode === 'xylo' && xIntroDue()) xIntro(0); }, 400);      /* a cadet who reloads before the arrival screens are done sees them again */
 if (S.ln && S.mode === 'len') setTimeout(() => { if (!widget && S.mode === 'len' && lIntroDue()) lIntro(0); }, 400);
 if (S.mode === 'tally') setTimeout(() => { if (S.mode !== 'tally') return; tShow(); if (!TS().told) tIntro(); }, 0);
 if (S.mode === 'tamber') setTimeout(() => { if (S.mode === 'tamber') tmView(); }, 0);
@@ -17560,6 +17567,7 @@ say(S.mode === 'intro' ? 'Earth needs your help!' : S.mode === 'world' ? `You ar
 if (S.mode === 'intro' || S.mode === 'arrive') { S.mode = 'intro'; introPanel(); }
 else if (S.mode === 'station' && !S.ended && !S.storyTold && !S.launched) { S.storyTold = true; save(); say('Mission Control: "A cosmic storm swept through this part of space. It wrecked KIS Station and broke its ships. It knocked out the power on Planet Voltara. Now Voltara is calling for help, but the message keeps breaking up. Yours is the only ship that can be fixed. Fit its parts, and you will hear more of the message."'); }
 if (S.ended && (S.mode === 'station' || S.mode === 'space')) showEnding();      /* [v121, the main thread] the KIS station's Mission report opens on load only at the station or in space, never on a world (its secret count is the station's) */
+if (S.card && READ.on && S.mode !== 'intro' && S.mode !== 'arrive') { const c = S.card; setTimeout(() => { if (READ.open || !c || !Array.isArray(c.q) || !c.q.length) return; READ.q = c.q.map(x => x.slice()); READ.i = Math.min(c.i || 0, c.q.length - 1); READ.open = true; lines.push({ text: c.q.map(x => x.join(' ')).join(' ') }); lines = lines.slice(-4); drawLog(); readPage(); }, 500); }      /* [143.2] the card the child was reading comes back */
 }
 netWhenIn(gameBegin);
 requestAnimationFrame(frame);
