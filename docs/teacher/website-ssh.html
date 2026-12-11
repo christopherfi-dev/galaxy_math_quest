@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Turn on SSH for constraintlayer.ai</title>
+<style>
+  :root { --bg: #f6f7fb; --card: #ffffff; --ink: #1d2433; --soft: #5a6477; --line: #d9deea; --code: #0f1726; --codeink: #e8eef8; --btn: #1f5fbf; --ok: #1f8a4c; --warn: #9a5b00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1420; --card: #171e2d; --ink: #e8eef8; --soft: #a7b2c6; --line: #2b354a; --code: #0a0f19; --codeink: #e8eef8; --btn: #4a8ef0; --ok: #57c98a; --warn: #f0b45a; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+  p { margin: 6px 0; }
+  .sub { color: var(--soft); margin-bottom: 18px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .num { font-weight: 700; }
+  .cmd { display: flex; gap: 8px; align-items: stretch; margin: 8px 0; }
+  code { word-break: break-all; }
+  pre { flex: 1; min-width: 0; margin: 0; background: var(--code); color: var(--codeink); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; }
+  button { flex: none; border: 0; border-radius: 8px; background: var(--btn); color: #fff; font: 600 15px -apple-system, sans-serif; padding: 0 16px; min-width: 76px; cursor: pointer; }
+  button.done { background: var(--ok); }
+  .expect { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  .small { color: var(--soft); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Turn on SSH for constraintlayer.ai</h1>
+  <p class="sub">11 December 2026. Once only, on the MacBook. About 10 minutes. Nothing on the website changes.</p>
+  <p>Today the website can only be changed in Bluehost's File Manager. After this, it can be updated from Terminal, the same way the tools server is with <code>gmq</code>. The new short name is <code>clr</code>.</p>
+  <p>Type one command at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints before the next one. If anything prints something else, stop and paste what it printed into the chat.</p>
+
+  <div class="step">
+    <p><span class="num">0.</span> Open Terminal on the Mac: press Cmd + Space, type Terminal, press Enter.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">1.</span> In Bluehost's cPanel, open <b>SSH Access</b> (in the Security section).</p>
+    <p>It should show a <b>Manage SSH Keys</b> button. If there is no SSH Access, or it says shell access is off, stop and tell the chat what it says.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">2.</span> Make a key for Bluehost. Press Enter at the two questions it asks.</p>
+    <div class="cmd"><pre>ssh-keygen -t rsa -b 4096 -f ~/.ssh/bluehost_clr -C &quot;macbook-bluehost&quot;</pre><button type="button">Copy</button></div>
+    <p>It should print "Your identification has been saved" and a box of symbols. If it asks "Overwrite (y/n)?", type <b>n</b> and tell the chat.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">3.</span> Copy the key's public half. This half is safe to give Bluehost; the other file never leaves the Mac.</p>
+    <div class="cmd"><pre>pbcopy &lt; ~/.ssh/bluehost_clr.pub &amp;&amp; echo copied</pre><button type="button">Copy</button></div>
+    <p>It should print <b>copied</b>.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">4.</span> Give it to Bluehost. In cPanel: <b>SSH Access → Manage SSH Keys → Import Key</b>.</p>
+    <ul>
+      <li>Name: <code>bluehost_clr</code></li>
+      <li>Paste (Cmd + V) into the <b>public key</b> box only. Leave the other boxes empty.</li>
+      <li>Click <b>Import</b>, then <b>Go Back</b>.</li>
+      <li>Under Public Keys, click <b>Manage</b> next to bluehost_clr, then <b>Authorize</b>.</li>
+    </ul>
+    <p>It should say the key is authorized.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">5.</span> Teach the Mac the short name <code>clr</code>. It asks two things, which you type yourself. They are never written on this page.</p>
+    <ul>
+      <li><b>Server:</b> the part of your cPanel address bar before <code>:2083</code>.</li>
+      <li><b>cPanel username:</b> in cPanel's right-hand panel, under Current User.</li>
+    </ul>
+    <div class="cmd"><pre>grep -qx &#x27;Host clr&#x27; ~/.ssh/config 2&gt;/dev/null &amp;&amp; echo &quot;clr already exists&quot; || { mkdir -p ~/.ssh &amp;&amp; printf &quot;Server: &quot; &amp;&amp; read S &amp;&amp; printf &quot;cPanel username: &quot; &amp;&amp; read U &amp;&amp; printf &#x27;\nHost clr\n  HostName %s\n  User %s\n  Port 22\n  IdentityFile ~/.ssh/bluehost_clr\n  IdentitiesOnly yes\n&#x27; &quot;$S&quot; &quot;$U&quot; &gt;&gt; ~/.ssh/config &amp;&amp; echo &quot;Added clr&quot;; }</pre><button type="button">Copy</button></div>
+    <p>It should print <b>Added clr</b>. If it says "clr already exists", tell the chat.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">6.</span> Tell Terminal your server, as with gmq:</p>
+    <div class="cmd"><pre>S=clr</pre><button type="button">Copy</button></div>
+    <p>Test it. The first time, it asks "Are you sure you want to continue connecting?": type <b>yes</b> and press Enter.</p>
+    <div class="cmd"><pre>ssh -o ConnectTimeout=15 $S &#x27;echo ok; ls public_html/website_52109ae3 | head -3&#x27;</pre><button type="button">Copy</button></div>
+    <p>It should print <b>ok</b>, then <code>about.html</code>, <code>api</code>, <code>assets</code>. <b>Then go to step 8.</b></p>
+    <p><span class="warn">If it says "Permission denied" or asks for a password:</span> press Ctrl + C. The key isn't authorized yet: do the last line of step 4 again, then this test again.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">7.</span> <b>Only if step 6 waited and then said "timed out":</b> Bluehost uses port 2222 on some accounts. This switches <code>clr</code> to it and tests again:</p>
+    <div class="cmd"><pre>sed -i &#x27;&#x27; &#x27;/^Host clr$/,/^Host /s/^  Port 22$/  Port 2222/&#x27; ~/.ssh/config &amp;&amp; ssh -o ConnectTimeout=15 $S &#x27;echo ok&#x27;</pre><button type="button">Copy</button></div>
+    <p>It should print <b>ok</b>. If it times out again, tell the chat.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">8.</span> Let Claude use the Mac. In the Claude desktop app: <b>Settings → Claude Code → Remote Control</b>. Share a new empty folder, such as <code>constraintlayer</code> in Documents.</p>
+    <p>Then tell the chat <b>"SSH works, folder shared"</b>. Claude asks to connect, and you approve it on the Mac. If that page has no way to add a folder, tell the chat that instead.</p>
+  </div>
+
+  <h2>After you extract the zip in File Manager</h2>
+  <p>This checks that the live site has the new files. It works without SSH.</p>
+  <div class="cmd"><pre>while read -r h p; do g=$(curl -s -A &quot;Mozilla/5.0 (Macintosh)&quot; &quot;https://constraintlayer.ai/$p?c=$RANDOM&quot; | shasum -a 256 | cut -d&#x27; &#x27; -f1); [ &quot;$g&quot; = &quot;$h&quot; ] &amp;&amp; echo &quot;OK    $p&quot; || echo &quot;DIFF  $p&quot;; done &lt;&lt;&#x27;LIST&#x27;
+0fd6dcf52795cd3a68194e3e10c4c1644e2426199f157b5598867b213a18fae3  about.html
+e26db0e28bba51b848485d36cdd09198ddd7177f9d80bab32202bab47e46469d  assets/css/styles.css
+43049d01e7cb08ca7a6af0f8555cf3d2ddf453309b98e7a6d1c08666d0258f80  assets/js/demo.js
+40f74005909f8e0ba90b8e51ad4d6d54e22fd9e51c58785e02d44c181d7a3d81  assets/js/site.js
+d9a0c7225172e5304ed79fd61d0f81e2c25cc4a627a9973339d82502d61d83c8  contact.html
+64c1831a954ae5e75f44831a9c97aff458b8e33b52802715f448500f0d6571c0  index.html
+351ef82bbd037fbf6905f313fe6c6c4babeeec14353199f3b8224128ba026a9d  methodology.html
+a6b5d75454a9841e5cf2cc12a68c4ee91c4b0c36cd5fc72f289f3f8078e5d40d  research.html
+360e9b62c601ba1720512dba148b8a23264aecaf35b8cc4cbbdd316f5668dff2  research/bias-elimination-evidence/index.html
+9b4a3a878bc57f8e6aab4cbf0f4ad684ecdebb23e5b5f9c8388a6f0c2a457535  research/bias-elimination/index.html
+4498aa01d03b370b83142ded6022f20e33d147b924f31a0dd7f6a39a80b22789  research/moonshot-bias-audit/index.html
+17c61ec87a9180466a2ef6e7521f1c0a401ce1f7704d8292e9ca9b69b13aea30  services/bias-elimination.html
+4f4a880b021e89dfa6e9aa3bb6ba9fa14c2707a5e3e24359959a9f47f6e24598  services/index.html
+LIST</pre><button type="button">Copy</button></div>
+  <p>It should print 13 lines, each starting with <b>OK</b>. If any say DIFF, wait a minute and run it again (Bluehost sometimes holds an old copy). Still DIFF: paste the lines into the chat.</p>
+
+  <h2>What changes after this</h2>
+  <p>Nothing on the website yet. From the next change on, Claude can upload from your Mac: it backs up the files first, uploads only what changed, and checks the live pages. You approve it on the Mac each time. File Manager still works as before.</p>
+  <p class="small">Never paste the key file without .pub, a password, or the server's address into a chat.</p>
+</main>
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      var done = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+  });
+  function fallback(text) { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); }
+</script>
+</body>
+</html>
