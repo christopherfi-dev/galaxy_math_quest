@@ -58,7 +58,7 @@ const STAGES = [
     await p.click('#cadpick [data-cad="6"]'); await sleep(200);
     await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1400);
     const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
-    const last = () => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
+    const last = () => p.evaluate(() => [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '));   // [134.4] with any parts waiting behind "Go on"
     const idle = () => p.waitForFunction(() => !GMQRooms.busy, null, { timeout: 15000 }).catch(() => {});
     const place = async r => { await p.evaluate(r => { try { tjClose(); } catch (e) {} TS().room = r; save(); TALLY.api.refresh(); tLight(); }, r); await sleep(250); await idle(); };
     const tap = async id => p.evaluate(id => { const R = GMQRooms.ROOMS[S.tally.room], sp = R.spots.find(s => s.id === id) || R.spots.find(s => tAlias(s.id) === id); if (!sp) return false;
@@ -86,7 +86,7 @@ const STAGES = [
           const door = tCueDoor(r); return { open: o.length, here: here.length, blinks, door: door && door[1], reach: !o.length || o.some(x => x.room === cur), hops, names: o.map(x => TNAME[x.room]) }; });
         if (c.open) { want(`${name}: [${label}] from ${r}: the world shows a cue toward an open job (a blinking thing, or a glowing doorway)`, c.blinks > 0 && (c.here > 0 || !!c.door), JSON.stringify(c));
           want(`${name}: [${label}] from ${r}: following the glowing doorways reaches an open job`, c.reach, JSON.stringify(c)); }
-        await p.evaluate(() => act('hint')); const hint = await last(); await p.evaluate(() => act('look')); const look = await last();
+        await p.evaluate(() => act('hint')); const hint = await last(); const look = await p.evaluate(() => { act('look'); return [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '); });   // [134.4] the look comes in two parts
         want(`${name}: [${label}] from ${r}: Hint names every open job's room, and gives no route`, !ROUTE.test(hint) && (c.open ? /^Open jobs: /.test(hint) && c.names.every(n => hint.includes(n)) : /Operation Stardust is complete/.test(hint)), hint);
         want(`${name}: [${label}] from ${r}: look names the things, the ways out, and the open jobs`, /You see: .*Ways out: .*(Open jobs: |Operation Stardust is complete)/.test(look) && !ROUTE.test(look.split('Ways out:')[1].split('.').slice(1).join('.')), look); }
       // follow the glowing doorways with real taps from far rooms, then tap the job's thing
@@ -102,7 +102,7 @@ const STAGES = [
           want(`${name}: [${label}] at ${here.room}, tapping the ${here.spot} starts the job or answers (no "comes soon", no dead end)`, (st.job || st.line !== before || st.btns) && !/comes soon/.test(st.line) && !/Tap a thing/.test(st.line), JSON.stringify(st).slice(0, 200));
           if (k === 4 && name === 'ipad' && OUT) await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_chart.png') });
           await p.evaluate(() => { try { tjClose(); } catch (e) {} try { closeToy(); } catch (e) {} }); await readAll(); } }
-      if (k === 0) { const ask = await p.evaluate(() => tjJ2Ask); want(`${name}: Mission Control's first words say where the shuttle's log is, in the story`, /log home\. It's on the big screen in the Hangar/.test(ask), ask);
+      if (k === 0) { const ask = await p.evaluate(() => [tjJ2Ask, tjJ2Ask2, tjJ2Ask3].join(' '));   // [134.4] in three parts want(`${name}: Mission Control's first words say where the shuttle's log is, in the story`, /log home\. It's on the big screen in the Hangar/.test(ask), ask);
         if (OUT) { await place('entry'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_entry_cue.png') }); } }
       if (k === 1 && OUT) { await place('hangar'); await sleep(400); await p.screenshot({ path: path.join(OUT, 'guide_' + name + '_logwaiting.png') }); }
       if (k === 3) { const mh = await p.evaluate(() => tMissionHtml().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
