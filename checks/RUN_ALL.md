@@ -695,6 +695,8 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - on 10,000 seeds: four different tags, the right one 2 × (w + h), and its place among the four varied (each place at least 15%).
 
 - `node checks/ossaline_pictures.js [outdir]` — [142] pictures of each Ossaline slice-2 job at 1180x745, 820x1180 and 390x844 (number pad open on the phone) into proposals/pictures_ossaline_142/. `OS_ONLY=J node checks/ossaline_test.js` runs one part of the Ossaline test (A, B, D, F, G, J, H).
+
+- `node checks/station_ways_test.js [outdir]` — [145] about 1 minute, three screens. The station's compass words go through each side's door (all six doors, both ways, from far corners; the secret gap and the Old Store; a doorway; the cargo pile); a side with no door names the room's doors. "count artifacts" opens the Engine Core's dials. Tally: "take handbook". Brindaro: "look". Every word, button and sound switch 44 px tall; the star chart's points, the crates and the alien graph's steps measured and tapped. Pictures into proposals/pictures_145/.
 - **Version 143 (11 December, the Stardust builder): maths words after use.** New `node checks/words_after_use_test.js` (about 1 minute). It checks:
   - only Chronosia's four "Maths word" boxes are left;
   - every win table names a word book entry;
@@ -709,3 +711,10 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - a child with progress: nothing held;
   - a new child closing within 3 s: only the opening lost.
 - **Versions 142.2 and 142.3 (the builder):** `tamber_test.js` 215 checks. Part R: the reviewer's hard words and clipped notes are gone. Part R2: Hint at 18 points in the story, all different, never an answer; typed hint and help; an odd word.
+- **Version 143.2 (11 December, the Stardust builder): arrivals, space and reading cards.** New `node checks/arrive_and_cards_test.js [folder]` (about 2 minutes, three sizes). It checks:
+  - Xylophora's four one-card arrival parts, Hint and the Site Chief;
+  - Tamber's three landing parts;
+  - one answer in space;
+  - a card back after a reload;
+  - Hint's card the second time.
+  - Changed: `xylophora_test.js` (the arrival part; the first nudge).
