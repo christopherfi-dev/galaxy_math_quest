@@ -782,7 +782,7 @@ function tuneMark(g) { if (g && g.tuned === undefined) g.tuned = Object.keys(g.p
    log out write or remove the save themselves, then reload. [Proposal: the builder] */
 let saveFresh = false;
 function saveProgress(g) { if (!g || typeof g !== 'object') return 0; const n = a => Array.isArray(a) ? a.length : 0;
-  return n(g.log) + n(g.cards) + n(g.parts) + n(g.secrets) + Math.max(0, n(g.seen) - 1) + (g.ended ? 1 : 0) + (g.launched ? 1 : 0)
+  return n(g.log) + n(g.cards) + n(g.parts) + n(g.secrets) + Math.max(0, n(g.seen) - 1) + (g.ended ? 1 : 0) + (g.launched ? 1 : 0) + (typeof g.ship === 'string' && g.ship ? 1 : 0) + (g.storyTold ? 1 : 0)      /* [142.1] a chosen ship name, and the opening story heard, are progress: never held, never written over */
     + ['tam', 'orr', 'tally', 'c', 'xy', 'sd', 'w', 'v', 'len', 'lant'].filter(k => g[k] && typeof g[k] === 'object').length; }
 function saveGuard() { if (saveFresh || saveProgress(S) > 0) return true; let o = null;
   for (const st of ['localStorage', 'sessionStorage']) { try { const j = JSON.parse(window[st].getItem(KEY) || 'null'); if (j && (!o || (j.t || 0) > (o.t || 0))) o = j; } catch (e) {} }
