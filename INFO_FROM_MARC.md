@@ -2590,3 +2590,23 @@ These are Marc's words, tidied. They are not on the form above.
   - the architecture above in-thread words;
   - v0.1 as the base for the play-time voice.
 - Nothing in the game was changed.
+
+### 11 December — Marc: "Each world should have multiple problems. Otherwise they're just repeating. Look at Tamber… Is every problem the same kind?"
+
+- **Checked (the main thread), from Tamber's story package** (`design/tamber/Tamber_Handoff_2026-12-08/design/PUZZLES_AND_SCOPE_SEQUENCE.md` and `WORLD_AND_STORY.md`): no two of Tamber's problems are the same kind. There are seven problems of six kinds, each from a different machine or person, each with its own miss:
+  - **the water feed:** a gap to close exactly (a leak if too short; too long will not seat);
+  - **the bridge:** wait for the moment two turning arms meet (too early, or a later meeting);
+  - **the pantry shutter:** a route fast enough before it shuts (too slow: it shuts);
+  - **the lift:** a load that balances, planned for the trip back (the brake stays on);
+  - **the map (optional):** panes that cover a frame (same area, but they do not fit);
+  - **Ilvo and Fessk:** a person's wish, by reasoning, with no numbers.
+- **What this shows in v0.3** (the analysis, section 7):
+  - **"One kind of need for each kind of maths"** would make a world repeat, and its example kinds could become a menu every world copies.
+  - **NNE asks for a person who needs the number.** Tamber's cave problems have no one asking: the cadet is shut in and needs the way out. They could fail v0.3 as written.
+  - **"Someone asks you to bring the right number" everywhere** would itself be one kind repeated.
+- **Proposed for v0.4:**
+  - a world has many kinds of problem, and no two of its maths moments share a kind;
+  - the kinds come from the world's own people, places and machines, never from a list;
+  - "who needs it" may be a person who asks, or the cadet's own way on, if it is seen before the number and the act changes the world;
+  - the conductor keeps a list of the kinds each world uses, so a repeat across worlds is seen.
+- Waiting on Marc's yes.
