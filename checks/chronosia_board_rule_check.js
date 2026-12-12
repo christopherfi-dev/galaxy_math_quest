@@ -6,13 +6,13 @@
 //   2. A model of the board: on 400 seeds, every hour 0 to 29, every minute 0 to 99 and every mark (AM, PM, none) on every clock,
 //      and exactly the right entries pass (worked out here another way, from the true time).
 //   3. Marc's eight (with clock 8 as 2:90) under the same rule give exactly the addendum's list (part 7).
-//   4. The spare rule on 20,000 random states of the board.
+//   4. The spare rule on 20,000 random states of the board, and the clock the Keeper speaks about agrees with the spare (147.2).
 // Run: node checks/chronosia_board_rule_check.js        (prints five sample boards)
 const fs = require('fs'), path = require('path');
 const g = fs.readFileSync(path.join(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), 'utf8');
 const wl = g.split('\n').find(l => l.startsWith('const wrng = ')); const a = g.indexOf('/* CBOARD: start'), z = g.indexOf('/* CBOARD: end */');
 if (!wl || a < 0 || z < 0) { console.log('RESULT: FAIL (the CBOARD block or wrng is not in the game)'); process.exit(1); }
-const M = new Function(wl + '\n' + g.slice(a, z) + '\nreturn { wrng, cBoard, cRead, cClockTrue, cFault, cSparePick, cShow, CSPARE_HM };')();
+const M = new Function(wl + '\n' + g.slice(a, z) + '\nreturn { wrng, cBoard, cRead, cClockTrue, cFault, cSparePick, cFocus, cShow, CSPARE_HM };')();
 const bad = [], B = m => { if (bad.length < 40) bad.push(m); }, fmt = c => `${c.h}:${String(c.m).padStart(2, '0')}${c.mk ? ' ' + c.mk : ''}`;
 const SP = [[1, 62], [2, 2], [24, 10], [0, 10], [13, 20], [1, 20], [7, 50], [6, 40]], sp = (h, m) => SP.some(s => s[0] === h && s[1] === m);
 const H24 = t => [Math.floor(t / 60), t % 60], H12 = t => [Math.floor(t / 60) % 12 || 12, t % 60];
@@ -57,7 +57,9 @@ for (let n = 0; n < 20000; n++) { const b = M.cBoard(1 + Math.floor(r() * 99990)
     if (x < .25) return; if (x < .45) E[j] = [tt[0], tt[1], '']; else if (x < .6) E[j] = [tt[0], tt[1], other]; else if (x < .75) E[j] = [tt[0], tt[1], half]; else E[j] = [Math.floor(r() * 30), Math.floor(r() * 100), r() < .5 ? '' : half]; if (E[j][2] && (E[j][0] < 1 || E[j][0] > 12)) E[j][2] = ''; });
   const want = (() => { let i = b.findIndex((c, j) => c.k !== 'true' && !M.cClockTrue(c, E[j]) && !(E[j] && E[j][2] && M.cRead(E[j][0], E[j][1], '', c.t) === c.t)); if (i >= 0) return b[i].k === 'hour' ? '24:10' : '1:62';
     i = b.findIndex((c, j) => c.k !== 'true' && !M.cClockTrue(c, E[j])); if (i >= 0) return b[i].t >= 720 ? '13:20' : '7:50'; return b.some((c, j) => !M.cClockTrue(c, E[j])) ? '6:40' : null; })();
-  const got = M.cSparePick(b, E); if (got !== want) B(`spare rule: got ${got}, want ${want}`); if (got) pick[got]++; }
+  const got = M.cSparePick(b, E); if (got !== want) B(`spare rule: got ${got}, want ${want}`); if (got) pick[got]++;
+  if (got) { const fi = M.cFocus(b, E), fk = b[fi], ff = M.cFault(fk, E[fi]), kind = ff === 'slip' ? (fk.k === 'hour' ? '24:10' : '1:62') : ff === 'mark' && fk.k !== 'true' ? (fk.t >= 720 ? '13:20' : '7:50') : '6:40';
+    if (kind !== got) B(`the clock the Keeper speaks about (${fi + 1}, ${ff}) is not the one the spare is about (${got})`); } }      /* [147.2] the spoken clock and the spare agree */
 console.log('Five sample boards (seed: the eight windows, then the true times):');
 [1, 2, 3, 4, 5].forEach(s => { const b = M.cBoard(s); console.log(`  seed ${s}: ${b.map(fmt).join(' | ')}`); console.log(`          true: ${b.map(c => { const t = H12(c.t); return `${t[0]}:${String(t[1]).padStart(2, '0')} ${c.t >= 720 ? 'PM' : 'AM'}`; }).join(' | ')}`); });
 console.log(`Model: ${tried} entries tried on 400 boards, ${passed} passed (each one a clock's true time, written one of its right ways).`);

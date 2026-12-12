@@ -25,7 +25,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)), report = [];
     await p.evaluate(() => cpSay(cWatcher())); await shot('10_watcher_first');
     await p.evaluate(() => startStab()); await shot('11_stabilizer');
     for (const [id, v] of [['ah', '5'], ['am', '34'], ['bh', '6'], ['bm', '09']]) await p.fill('#' + id, v); await p.click('#toy .cmk[data-d="a"][data-mk="AM"]'); await p.click('#try'); await sleep(200); await shot('12_stabilizer_am');
-    for (const [id, v] of [['ah', '5'], ['am', '30'], ['bh', '6'], ['bm', '09']]) await p.fill('#' + id, v); await p.click('#toy .cmk[data-d="a"][data-mk=""]'); await p.click('#try'); await sleep(200); await shot('13_stabilizer_early_offer');
+    for (const [id, v] of [['ah', '5'], ['am', '30'], ['bh', '6'], ['bm', '09']]) await p.fill('#' + id, v); await p.evaluate(() => { const x = document.querySelector('#toy .cmk[data-d="a"][aria-pressed="true"]'); if (x) x.click(); }); await p.click('#try'); await sleep(200); await shot('13_stabilizer_early_offer');
     await p.click('#hxshow'); await sleep(200); await shot('14_slate_i'); await p.click('#hxnext'); await sleep(150); await shot('14_slate_we'); await p.click('#hxleave'); await sleep(200); await shot('15_stabilizer_with_slate');
     await p.evaluate(() => { C().q7.charge = 3; save(); startStab(); }); for (const [id, v] of [['ah', '5'], ['am', '34'], ['bh', '6'], ['bm', '09']]) await p.fill('#' + id, v); await p.click('#try'); await sleep(600); await read(); await shot('16_quake_held');
     await p.evaluate(() => { try { while (SAYQ.length) sayNextPart(); } catch (e) {} }); await shot('16b_quake_held_last');

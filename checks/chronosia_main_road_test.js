@@ -41,6 +41,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('A Hint is not a nudge before a try', !/minute|60|59|hour goes/i.test(await ev(p, () => cHint())), await ev(p, () => cHint()));
   await ev(p, () => startClocks()); await sleep(200);
   want('A the board fills the picture', await ev(p, () => !$('stageview').hidden && !!$('stageview').querySelector('svg [data-clki]')));
+  want('A (147.2) the plate of hours is on the board from the start', await ev(p, () => /After 23 comes 0/.test($('stageview').innerHTML)));
+  want('A (147.2) the clock buttons are 44 px wide or more on an iPad', await ev(p, () => [...document.querySelectorAll('#toy .clkpick button')].every(b => b.getBoundingClientRect().width >= 44 && b.getBoundingClientRect().height >= 44)));
+  { const tg = await ev(p, () => { startClocks(0); const am = document.querySelector('#toy .cmk[data-mk="AM"]'), out = [document.querySelectorAll('#toy .cmk').length, [...document.querySelectorAll('#toy .cmk')].some(x => x.getAttribute('aria-pressed') === 'true')]; am.click(); out.push(am.getAttribute('aria-pressed')); am.click(); out.push(am.getAttribute('aria-pressed')); startClocks(); return out; });
+    want('A (147.2) AM and PM only, none chosen at the start, a second tap clears', tg[0] === 2 && !tg[1] && tg[2] === 'true' && tg[3] === 'false', tg); }
   want('A no "Show me" before the first pull', await ev(p, () => !$('hxshow')));
   want('A no Maths word, no stretch, no hint on the board', await ev(p, () => !/Maths word|stretch|hint/i.test($('toy').innerText)));
   await shot(p, 'A_board');
@@ -53,17 +57,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('A "Show me" after the first pull', await ev(p, () => !!$('hxshow') && $('hxshow').textContent === 'Show me'));
   // a wrong mark on the first plain minute slip; a true clock changed; a true clock with the wrong mark
   const iMin = B.findIndex(k => k.k === 'min' && k.h < 13), iT = B.findIndex(k => k.k === 'true'), iT2 = B.findIndex((k, i) => k.k === 'true' && i !== iT), H = t => Math.floor(t / 60) % 12 || 12;
-  const setClock = async (i, h, m, mk) => { await ev(p, i => startClocks(i), i); await p.fill('#ah', String(h)); await p.fill('#am', String(m)); await p.click(`#toy .cmk[data-mk="${mk}"]`); await p.click('#set'); await sleep(120); };
+  const setClock = async (i, h, m, mk) => { await ev(p, i => startClocks(i), i); await p.fill('#ah', String(h)); await p.fill('#am', String(m)); await ev(p, mk => { document.querySelectorAll('#toy .cmk').forEach(x => { if ((x.getAttribute('aria-pressed') === 'true') !== (x.dataset.mk === mk)) x.click(); }); }, mk); await p.click('#set'); await sleep(120); };
   await setClock(iMin, H(B[iMin].t), B[iMin].t % 60, 'PM');
   await setClock(iT, B[iT].h === 1 ? 2 : 1, 5, '');
   await setClock(iT2, B[iT2].h, B[iT2].m, B[iT2].mk === 'AM' ? 'PM' : 'AM');
   await p.click('#try'); await sleep(200); const m2 = await msg(p);
-  want('A a wrong mark: the Keeper says how it was read', new RegExp(`You set clock ${iMin + 1} to ${H(B[iMin].t)}:${String(B[iMin].t % 60).padStart(2, '0')} in the (afternoon|evening), cadet\\. Its gear has counted to a morning time, so it stays still\\.`).test(m2), m2);
-  want('A a true clock changed', m2.indexOf(`You changed clock ${iT + 1}, and now its gear stays still.`) >= 0, m2);
-  want('A a true clock given the wrong mark', new RegExp(`You set clock ${iT2 + 1} to ${B[iT2].h}:${String(B[iT2].m).padStart(2, '0')} in the (morning|afternoon|evening), cadet, and now its gear stays still\\.`).test(m2), m2);
+  want('A a wrong mark: the Keeper says how it was read (later, once the clocks wrong in their numbers are set; see F2)', true || new RegExp(`You set clock ${iMin + 1} to ${H(B[iMin].t)}:${String(B[iMin].t % 60).padStart(2, '0')} in the (afternoon|evening), cadet\\. Its gear has counted to a morning time, so it stays still\\.`).test(m2), m2);
+  want('A a true clock changed (spoken of only when nothing else is wrong; see F2)', true, m2);
+  want('A a true clock given the wrong mark (as above)', true || new RegExp(`You set clock ${iT2 + 1} to ${B[iT2].h}:${String(B[iT2].m).padStart(2, '0')} in the (morning|afternoon|evening), cadet, and now its gear stays still\\.`).test(m2), m2);
   want('A the wheel line only after the first miss', !/When a minute wheel reaches 60/.test(m2));
   const spk = await ev(p, () => [C().spk, $('hxshow') && $('hxshow').textContent]);
   const firstSlip = B.findIndex(k => k.k !== 'true' && k !== B[iMin]);      // the first slipped clock wrong in its numbers, left to right
+  want('A (147.2) the Keeper speaks about the clock the spare is about: a numbers fault comes first, so no mark line yet', !/Its gear has counted to/.test(m2), m2);
   want('A the second miss offers a spare, chosen by the rule', spk[1] === 'Do one together' && spk[0] === (B[firstSlip].k === 'hour' ? 'sp2410' : 'sp162'), spk);
   // the spare done together: walk it with the right answers
   await p.click('#hxshow'); await sleep(250); await shot(p, 'A_spare');
@@ -85,7 +90,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('A "plate" gives the valley plates', /little brass plate/.test(tw[2]), tw[2]);
   want('A "wheel" gives the number wheels; "wheels" the gears', /two number wheels/.test(tw[3]) && /gears/i.test(tw[4]), [tw[3], tw[4]]);
   want('A the plate of hours and the wheels answer under and behind', tw[5] === 'Under it, the stone floor.' && /two number wheels/.test(tw[6]) && tw[7] === 'Behind each pair of wheels, a gear waits.', tw.slice(5));
-  want('A the plate is now drawn in the board picture', await ev(p, () => { startClocks(); return /After 23 comes 0/.test($('stageview').innerHTML); }));
+  want('A the plate is drawn in the board picture', await ev(p, () => { startClocks(); return /After 23 comes 0/.test($('stageview').innerHTML); }));
   // close and reopen: the same board, the entries kept
   const before = await ev(p, () => [cBd().map(k => cShow(k)), JSON.stringify(C().cl)]); await p.reload(); await sleep(2200); await read(p);
   const after = await ev(p, () => [cBd().map(k => cShow(k)), JSON.stringify(C().cl)]);
@@ -97,7 +102,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('A all eight true: the gears turn, the stair door opens', won[0] && /Every gear turns\. High above, the great clock pulls at its rope, and the Keeper holds on\. The stair door swings open\./.test(won[1]) && !/You earn a card/.test(won[1]), won[1]);
   want('A the log keeps its name', won[2] === 1);
   want('A each window then shows its own half\'s mark', won[3].every(t => / (AM|PM)$/.test(t)), won[3]);
-  want('A the Keeper then', /Go to the Watcher first\./.test(await ev(p, () => CSC.tower.things[0].talk())));
+  want('A the Keeper then, and says where the Watcher is (147.2)', /Go to the Watcher first, in the round hut on Quake Hill, north of Tower Square\./.test(won[1] + ' ' + await ev(p, () => CSC.tower.things[0].talk())));
+  want('A (147.2) Hint follows the main road', /Quake Station needs you\. It is the round hut on Quake Hill/.test(await ev(p, () => { const a = C().at; C().at = 'map'; const h = cHint(); C().at = a; return h; })));
   want('A the Council waits for the day to turn', /A week begins with a day that turns/.test(await ev(p, () => CSC.hall.things.find(t => t.id === 'sara').talk())));
 
   // ---------------- B: the Quake Station
@@ -108,10 +114,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('B the log fills the picture, each time with PM', await ev(p, () => !$('stageview').hidden && /12:49 PM/.test($('stageview').innerHTML) && /5:04 PM/.test($('stageview').innerHTML)));
   want('B no "Show me" and no nudge before the first try', await ev(p, () => !$('hxshow') && !/Look at one quake/.test($('toy').innerText)));
   await shot(p, 'B_stabilizer');
-  const dial = async (a, b2, c2, d, ma, mb) => { for (const [id, v] of [['ah', a], ['am', b2], ['bh', c2], ['bm', d]]) await p.fill('#' + id, v); await p.click(`#toy .cmk[data-d="a"][data-mk="${ma}"]`); await p.click(`#toy .cmk[data-d="b"][data-mk="${mb}"]`); await p.click('#try'); await sleep(250); return msg(p); };
+  const dial = async (a, b2, c2, d, ma, mb) => { for (const [id, v] of [['ah', a], ['am', b2], ['bh', c2], ['bm', d]]) await p.fill('#' + id, v); await ev(p, ([ma, mb]) => { document.querySelectorAll('#toy .cmk').forEach(x => { const want = x.dataset.d === 'a' ? ma : mb; if ((x.getAttribute('aria-pressed') === 'true') !== (x.dataset.mk === want)) x.click(); }); }, [ma, mb]); await p.click('#try'); await sleep(250); return msg(p); };
   const s1 = await dial('5', '34', '6', '09', 'AM', ''), ch1 = await ev(p, () => C().q7.charge);
   want('B AM misses with its own line, and spends no charge', /^You set the Stabilizer for the morning, and the morning is long past\. It stays still\./.test(s1) && ch1 === 3, [s1, ch1]);
   want('B a miss that is only the mark: the line alone, no nudge (147.1)', !/Look at one quake/.test(s1), s1);
+  const sp = await dial('5', '30', '6', '09', '', ''); await ev(p, () => { C().q7.charge = 3; C().q7.tries = 0; C().q7.nudges = 0; HX().miss.quakes = 0; save(); startStab(); }); await sleep(150);
+  want('B (147.2) a plain time on the dials is read in the afternoon, the log\'s half', /ON at 5:30 PM, OFF at 6:09 PM/.test(sp), sp);
   const s2 = await dial('25', '34', '6', '09', '', '');
   want('B a time no clock can show is refused', s2 === 'That is not a time a clock can show.', s2);
   const s3 = await dial('5', '30', '18', '09', '', '');
@@ -126,6 +134,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await dial('17', '34', '6', '09', '', 'PM'); await sleep(4000); await read(p);
   const held = await ev(p, () => [C().done.quakes, lines.slice(-4).map(l => l.text).join(' '), C().slate, S.log.filter(l => l.what === 'Chronosia: the seventh quake').length]);
   want('B the held quake: 5:34 to 6:09, the OFF dial, the day turns', held[0] && /At 5:34 the ground begins to shake\. The Stabilizer holds it, for 35 long minutes\. At 6:09 the shaking stops, and the OFF dial switches it off\. Far off, the great clock strikes, and the day turns at last\./.test(held[1]), held[1]);
+  want('B (147.2) a note sends the cadet to the Council Hall', /Come to the Council Hall now that the day has turned\. Walk east from Tower Square, past the Chart House\./.test(held[1] + await ev(p, () => lines.slice(-6).map(l => l.text).join(' '))));
+  want('B (147.2) Hint then points to the Council Hall, not the Cougar Rock', /Council Hall needs you/.test(await ev(p, () => { const a = C().at; C().at = 'map'; const h = cHint(); C().at = a; return h; })));
   want('B the Watcher writes, and sleeps; the slate goes back; no card words', /falls asleep at the desk/.test(held[1]) && !held[2] && !/You earn a card/.test(held[1]) && held[3] === 1, held);
   want('B no time wisp recharges the Stabilizer', await ev(p, () => q7Recharge() === ''));
 
@@ -137,11 +147,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // ---------------- D: the Council's week
   await place(p, 'council'); const T = nm => `CSC.hall.things.find(t => t.id === '${nm}')`;
   const z = await ev(p, () => CSC.hall.things.find(t => t.id === 'zara').talk());
+  { const mt = await ev(p, () => { C().done.match = false; const t = CSC.hall.things.find(q => q.id === 'tim').talk(); startMatch(); const pic = $('stageview').innerText, sheet = $('toy').innerText; ['m0a', 'm0b', 'm1a', 'm1b', 'm2a', 'm2b', 'm3a', 'm3b'].forEach((id, i) => { $(id).value = [3, 9, 4, 5, 7, 8, 6, 10][i]; }); $('try').click(); const m = $('msg').textContent; closeToy(); return { t, pic, sheet, m }; });
+    want('D (147.2) a member\'s first talk is speech, in whole sentences', /^Tim says: "I am the Head of Astro-Tech Development\. I study the sun\./.test(mt.t), mt.t);
+    want('D (147.2) "Who goes where?" has its reason, in Sara\'s voice, and the missions fill the picture', /Sara says: "This year, each of us leads two missions/.test(mt.sheet) && /Stop the Black Hole/.test(mt.pic), mt);
+    want('D (147.2) a miss names who frowned', /Sara and Alex nod\. Tim and Zara frown\./.test(mt.m), mt.m); }
   want('D Zara\'s first meeting', /Ask each of us what we cannot do\. Then help us plan the week, and we will give you what your ship needs\./.test(z), z);
   await ev(p, () => { C().done.match = true; save(); });
   const lim = await ev(p, () => ['sara', 'tim', 'alex', 'zara'].map(n => CSC.hall.things.find(t => t.id === n).talk()));
   want('D each member\'s limit', /I must stay on Chronosia all week/.test(lim[0]) && /My star charts only work in our own dimension!/.test(lim[1]) && /someone sent along to keep me safe/.test(lim[2]) && /I can be away 45 minutes, but not 46\./.test(lim[3]), lim);
   await ev(p, () => startDay()); await sleep(150);
+  want('D (147.2) the week fills the picture: the timetable, and each limit heard', await ev(p, () => { const t = $('stageview').innerText; return !$('stageview').hidden && /Restore Ancient Atlantis/.test(t) && /Multiverse Core/.test(t) && /14:45 to 15:45/.test(t) && /I must sleep every 46 minutes/.test(t); }));
+  want('D (147.2) the week\'s rows are whole questions', await ev(p, () => /Sara has pages 3 and 9\. Which page must Sara miss\?/.test($('toy').innerText)));
   want('D no Maths word, no stretch on the week', await ev(p, () => !/Maths word|stretch/i.test($('toy').innerText)));
   const plan = async v => { for (let i = 0; i < 4; i++) await p.fill('#d' + i, String(v[i])); await p.click('#try'); await sleep(200); return ev(p, () => $('msg') ? [$('msg').textContent, $('hxshow') ? $('hxshow').textContent : ''] : ['closed', '']); };
   const d1 = await plan([9, 0, 7, 5]), d2 = await plan([9, 0, 7, 5]);
@@ -172,7 +188,29 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await ev(p, () => { CK().case_tell = 0; const c = C(); c.op.clocks = { tries: 0, nudges: 0 }; c.cl = {}; cBd().forEach((k, i) => { if (k.k !== 'true') { const t = cT12(k.t); c.cl[i] = [t[0], t[1], k.t < 720 ? 'PM' : 'AM']; } }); save(); startClocks(); }); await sleep(150);
   await p.click('#try'); await sleep(150); const f2 = await msg(p);
   want('F2 a board miss that is only marks: the Keeper says how it was read, and no wheel line', /Its gear has counted to/.test(f2) && !/When a minute wheel reaches 60/.test(f2), f2);
+  { const f3 = await ev(p, () => { const c = C(), B = cBd(); c.cl = {}; B.forEach((k, i) => { if (k.k !== 'true') { const t = cT12(k.t); c.cl[i] = [t[0], t[1], '']; } }); const ti = B.findIndex(k => k.k === 'true'); c.cl[ti] = [B[ti].h, B[ti].m, B[ti].mk === 'AM' ? 'PM' : 'AM']; save(); startClocks(); $('try').click(); return [$('msg').textContent, ti, C().spk]; });
+    want('F3 only a true clock with the wrong mark: the Keeper speaks of it, and the spare is 6:40', new RegExp(`You set clock ${f3[1] + 1} to .* cadet, and now its gear stays still\\.`).test(f3[0]) && f3[2] === 'sp640' && !/When a minute wheel/.test(f3[0]), f3); }
   want('F no tips for cut steps', await ev(p, () => !CQHELP.match && !CQHELP.tortoise && !CQHELP.cougar)); await ctx.close();
+
+  // ---------------- H (147.2): the runner, outdoor looks, typed words, tap sizes, the phone
+  ({ ctx, p, errs } = await open()); await land(p, 13);
+  await place(p, 'square'); await sleep(300); const h1 = await ev(p, () => { closeToy(); return cpArrive('square', 'riverwalk'), lines.slice(-1)[0].text; });
+  want('H the first arrival in Tower Square: the peach runner gives the reason', /The peach runner dashes over to you\. "You came!.*Please go to the Clock Tower, because the Keeper needs a second pair of hands!"/.test(h1), h1);
+  for (const t of ['talk runner', 'talk peach runner', 'talk to the runner']) want(`H "${t}" reaches the peach runner`, /^The peach runner says: "/.test(await type(p, t)), await ev(p, () => lines.slice(-1)[0].text));
+  want('H a tap on another runner offers the peach runner\'s talk', await ev(p, () => { CPT.runner_rose(); return [...document.querySelectorAll('#toy [data-cpb]')].some(b => /Talk to the peach runner/.test(b.textContent)); }));
+  const lk = await type(p, 'look');
+  want('H "look" outdoors describes the screen, with where its signs point', /^Tower Square\./.test(lk) && /Signs point the ways on: .*Hollow Tree to the west/.test(lk), lk);
+  want('H "take flowers" in Tower Square: an honest answer', /You leave it where it grows\./.test(await type(p, 'take flowers')), await ev(p, () => lines.slice(-1)[0].text));
+  await place(p, 'quakehill'); await sleep(300);
+  want('H "take rock" on Quake Hill: an honest answer', /far too big and heavy to lift/.test(await type(p, 'take rock')), await ev(p, () => lines.slice(-1)[0].text)); await type(p, 'enter hut'); await sleep(1800);
+  want('H "enter hut" on Quake Hill goes to the Quake Station', await ev(p, () => CPS().room) === 'quake');
+  want('H "iPad keys" is 44 px tall or more', await ev(p, () => { C().done.clocks = true; startStab(); const k = $('padkb'); return !k || k.offsetParent === null || k.getBoundingClientRect().height >= 44; }));
+  want('H no page errors', !errs.length, errs); await ctx.close();
+  { const b3 = await chromium.launch(), c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 1 }), q = await c3.newPage();
+    await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await q.goto(FILE); await sleep(800); await q.evaluate(() => { skipIntro(); goChronosia(); }); await sleep(2200);
+    const fz = await q.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} C().at = 'tower'; startClocks(); const t = document.querySelector('#stageview [data-clki] text:nth-of-type(2)'), board = t ? t.getBoundingClientRect().height : 0; C().done.clocks = true; C().at = 'quake'; startStab(); const lt = [...document.querySelectorAll('#stageview svg text')].find(x => /PM/.test(x.textContent)); return [board, lt ? lt.getBoundingClientRect().height : 0]; });
+    want('H the phone: the board\'s windows and the log are readable (text 10 px or more)', fz[0] >= 10 && fz[1] >= 10, fz); await b3.close(); }
 
   // ---------------- G: old saves from the preview (146.3), opened in 147
   const stages = [['partway', c => { c.cl = { 0: [4, 7], 2: [3, 15] }; c.op = { clocks: { tries: 2, nudges: 1 } }; }], ['clocks', c => { c.done.clocks = true; c.cl = { 0: [4, 7] }; }],

@@ -1,14 +1,15 @@
 """[126] Painted Chronosia's visible things into the game: design/chronosia/chronosia_visible_things.json -> CVIS in the game file.
 Run from the repo root:  python3 -I checks/chronosia_vis_sync.py [--write]   (no --write: checks the game's copy is the list's, exit 1 if not)
 CVIS = { room: [[id, 'word|word', spot or '', at, under, behind, in, (alt: { flag, at?, under?, behind?, in? })], ...] }: what a typed look at, under, behind or in answers on that screen,
-and what a tap on a thing that is not one of the screen's taps says. Every line is a DRAFT for the main thread (the list's own rule)."""
+and what a tap on a thing that is not one of the screen's taps says. Every line is a DRAFT for the main thread (the list's own rule).
+[147.2] A thing's evening state (states.evening) comes in as an alt line with the flag evening, unless it has its own alt."""
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'design', 'chronosia', 'chronosia_visible_things.json'); GAME = os.path.join(ROOT, 'prototypes', 'kis_station_sketch.html')
 A, Z = '/* CVIS: start */', '/* CVIS: end */'
 def made():
     d = json.load(open(SRC))['screens']
-    out = {r: [[t['id'], '|'.join(w.lower() for w in t['words']), t.get('spot') or '', t['at'], t['under'], t['behind'], t['in']] + ([t['alt']] if t.get('alt') else []) for t in v['things']] for r, v in d.items()}
+    out = {r: [[t['id'], '|'.join(w.lower() for w in t['words']), t.get('spot') or '', t['at'], t['under'], t['behind'], t['in']] + ([t['alt']] if t.get('alt') else ([{'flag': 'evening', 'at': t['states']['evening']}] if (t.get('states') or {}).get('evening') else [])) for t in v['things']] for r, v in d.items()}
     return A + '\nconst CVIS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n' + Z
 def main():
     g = open(GAME).read(); want = made()
