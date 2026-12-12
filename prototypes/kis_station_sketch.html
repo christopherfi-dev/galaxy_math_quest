@@ -558,7 +558,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 146.3</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 147</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -8506,7 +8506,7 @@ function startClocks(sel, note) { const c = cBdMig(); if (c.done.clocks) return;
   document.querySelectorAll('#toy .clkpick button').forEach(b => b.onclick = () => startClocks(+b.dataset.i === s0 ? -1 : +b.dataset.i));
   document.querySelectorAll('[data-clki]').forEach(g => g.onclick = () => startClocks(+g.dataset.clki === s0 ? -1 : +g.dataset.clki));      /* a tap on a clock in the picture picks it */
   $('leave').onclick = () => { save(); closeToy(); say('You step back from the board. The clocks stay as you set them.'); };
-  if (o.tries) { widget.hxJob = 'clocks'; HXJOB.clocks[0] = c.spk || 'sp162'; widget.hxSeen = 0; hxDraw(); }      /* "Show me" only after the first pull */
+  if (o.tries) { if (!c.spk) c.spk = { '1:62': 'sp162', '24:10': 'sp2410', '13:20': 'sp1320', '7:50': 'sp750', '6:40': 'sp640' }[cSparePick(B, c.cl)] || 'sp162'; widget.hxJob = 'clocks'; HXJOB.clocks[0] = c.spk; widget.hxSeen = 0; hxDraw(); }      /* "Show me" only after the first pull */
   if (s0 >= 0) { const a = $('ah'), b = $('am'); let mk = e0 ? e0[2] || '' : '';
     if (e0) { a.value = e0[0]; b.value = z2(e0[1]); }
     const mks = [...document.querySelectorAll('#toy .cmk')], paint = () => { const h = a.value === '' ? null : +a.value, ok12 = h == null || (h >= 1 && h <= 12); if (!ok12 && mk) mk = '';

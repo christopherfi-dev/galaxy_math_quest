@@ -28,14 +28,14 @@ const { chromium } = require('playwright'); const path = require('path');
     try {
       // ---- arriving from space: the call
       await p.evaluate(() => { skipIntro(); goSpace(); S.at = 'metrica'; SP.to = null; save(); }); await p.waitForTimeout(200);
-      const land1 = await say('land'); expect(land1, /^You land on Planet Chronosia, under a sky of coloured stripes\. Chronosia called for help\. Six Time Quakes came this afternoon\. They stopped the clocks, and the day stopped with them\. The Council has the Engine Core your ship needs\. But first, it needs your help\.$/, 'the first landing tells the call and why the cadet came');
+      const land1 = await say('land'); expect(land1, /^You land on Planet Chronosia, under a sky of coloured stripes\. A thin crack runs across it\. The sun hangs still, and no shadow moves\. The Council has a new Engine Core for your ship, but first, Chronosia needs your help\.$/, 'the first landing tells the call and why the cadet came');
       no(land1, /time is broken|Walk around/i, 'the old landing words are gone'); await shot('1_landing');
       expect(await mission(), /Next: Fix the clocks\. Walk to the Clock Tower, across the bridge\./, 'the mission panel says where, not "the Council\'s book says where"'); expect(await mission(), /The seventh quake \(after "Fix the clocks"\)/, 'the panel shows the quake waits for the clocks');
       await p.evaluate(() => { leaveChrono(say); }); await p.waitForTimeout(300); expect(await say('land'), /^You land on Planet Chronosia\. The clocks are still stopped, and the day with them\. The Clock Tower is across the bridge\.$/, 'the second landing is short');
       await p.evaluate(() => { C().seen = new Array(CW * CH).fill('1').join(''); save(); });
       // ---- the Quake Station, before the clocks
       await say('go to quake'); ok(await p.evaluate(() => C().at === 'quake'), 'at the Quake Station'); expect(await last(), /A needle rests on a roll of paper, after six wild lines\./, 'the station: no shaking now, six lines so far');
-      expect(await say('talk watcher'), /While it is stuck, the seventh quake cannot come\. So it cannot be held\. Make the eight clocks true first\./, 'the Watcher, while the clocks are wrong (R13)');
+      expect(await say('talk watcher'), /The seventh is waiting for the great clock to run again\./, 'the Watcher, while the clocks are wrong (R13; 147, pass 4)');
       expect(await say('use stabilizer'), /^The Stabilizer waits\. While the day is stuck, the seventh quake cannot come\./, 'the Stabilizer will not open while the day is stuck'); ok(await p.evaluate(() => !widget), 'no Stabilizer sheet before the clocks');
       expect(await say('hint'), /Set the eight clocks in the Clock Tower first\./, 'the hint points to the tower'); ok(await p.evaluate(() => !C().q7 || !C().q7.nudges), 'that hint costs no nudge');
       await say('use log'); ok(await p.evaluate(() => widget && widget.kind === 'qlog'), 'the log can still be read early'); await p.tap('#leave'); await p.waitForTimeout(150); await shot('2_quake_before');
@@ -43,25 +43,25 @@ const { chromium } = require('playwright'); const path = require('path');
       // ---- the Keeper: the story reason, never the method
       await say('go to tower'); ok(await p.evaluate(() => C().at === 'tower'), 'at the tower'); expect(await last(), /Its great clock has stopped\./, 'the tower before');
       const k1 = await say('talk keeper'), k2 = await say('talk keeper'), k3 = await say('talk keeper'), k4 = await say('talk keeper');
-      expect(k1, /jolted our clocks\. Their wheels slipped, and they stopped\. The great clock will not turn until all eight small clocks tell a true time\. Which are wrong\? What should they say\?/, 'the Keeper, first (R11)');
-      expect(k2, /eight valleys, so the clocks need not agree/, 'the Keeper, second (R12)'); expect(k3, /the day cannot move on\. Look at any shadow/, 'the Keeper, third (R13)'); ok(k4 === k1, 'the Keeper goes round again');
+      expect(k1, /On some, the wheels slipped but kept on turning, until the last shake stopped them\. The whole day waits for the great clock, and it will not run until all eight tell a true time\./, 'the Keeper, first (R11; 147, pass 4)');
+      expect(k2, /The great clock gives the whole valley one time\. I keep it, but I never make it alone\./, 'the Keeper, second (pass 2b\'s sample line)'); ok(k3 === k1 && k4 === k2, 'the Keeper goes round again');
       [k1, k2, k3].forEach(t => no(t, /\b59\b|\b60\b|\badd\b|hour has|ran past/, 'the Keeper must not give the method'));
       expect(await say('look keeper'), /A ring of tower keys/, '"a ring of tower keys", so nobody tries them on the portal');
       // ---- the clocks: the great clock is ready, and held
-      await p.evaluate(() => { const c = C(); c.cl = {}; CLK.forEach((k, i) => { if (k[1]) c.cl[i] = k[1][0].slice(); }); save(); startClocks(); }); await p.waitForTimeout(200); await p.click('#try'); await p.waitForTimeout(300);
-      expect(await last(), /^Eight gears turn\. The eight clocks tick\. The great clock is ready\. The keeper keeps one hand on its rope\. "Not yet\. Start the day, and the seventh quake comes with it\. Go to the Watcher\." You earn a card\.$/, 'the clocks win: ready, not "ticks again" (R14, state 2)');
+      await p.evaluate(() => { const c = cBdMig(); c.cl = {}; cBd().forEach((k, i) => { if (k.k !== 'true') c.cl[i] = [cT12(k.t)[0], k.t % 60, '']; }); save(); startClocks(); }); await p.waitForTimeout(200); await p.click('#try'); await p.waitForTimeout(300);
+      expect(await p.evaluate(() => lines.slice(-1)[0].text), /^Every gear turns\. High above, the great clock pulls at its rope, and the Keeper holds on\. The stair door swings open\.$/, 'the clocks win: ready, not "ticks again" (R14, state 2; 147, pass 4)');
       expect(await say('talk keeper'), /The great clock is ready\. I hold it still\./, 'the Keeper holds the great clock'); expect(await say('look door'), /the great clock waits\./, 'the door: the great clock waits');
       expect(await say('use door'), /to the north-east\. Beyond the hills lie seven more valleys, each under its own stripe of sky\. The crack in the sky is widest over the time portal\./, 'the tower top: north-east, the valleys, the crack');
       await say('leave'); await p.evaluate(() => { leaveChrono(say); }); await p.waitForTimeout(300); expect(await say('land'), /The great clock is ready, but the day is still stuck\. The Watcher waits at the Quake Station\./, 'landing with the clocks done');
       expect(await mission(), /Next: The seventh quake\. Go to the Quake Station, north of the tower\./, 'the panel: the quake is next');
       await p.evaluate(() => { C().seen = new Array(CW * CH).fill('1').join(''); save(); });
       // ---- the seventh quake: a wrong try, then the right one
-      await say('go to quake'); { const w1 = await say('talk watcher'), w2 = await say('talk watcher'); expect(w1, /We fear the seventh will break Chronosia apart/, 'the Watcher sets the problem'); expect(w2, /hold one quake from its first minute to its last, and the chain breaks\. Nobody has ever tried it\./, 'the Watcher: the Clockmaker\'s notes (R10)'); }
-      const stab = async (a, b2, c2, d) => { if (!(await p.$('#ah'))) { await say('use stabilizer'); await p.waitForTimeout(200); } await p.fill('#ah', a); await p.fill('#am', b2); await p.fill('#bh', c2); await p.fill('#bm', d); await p.tap('#try'); await p.waitForTimeout(250); return last(); };
-      { const t = await stab('5', '30', '6', '05'); expect(t, /You throw the switch\. Far off, the keeper lets the great clock go\. Time runs forward\.[\s\S]*Too early\. The Watcher turns the Stabilizer's crank\. Time winds back to 5:04, and the keeper holds the great clock again\./, 'a wrong try winds back to 5:04 (R15)'); no(t, /5:34|6:09|brass key/, 'a wrong try gives nothing away'); }
+      await say('go to quake'); { const w1 = await say('talk watcher'); expect(w1, /I have written down six quakes, and I will not miss the seventh\./, 'the Watcher, talked to again (147, pass 4)'); }
+      const stab = async (a, b2, c2, d) => { if (!(await p.$('#ah'))) { await say('use stabilizer'); await p.waitForTimeout(200); } await p.fill('#ah', a); await p.fill('#am', b2); await p.fill('#bh', c2); await p.fill('#bm', d); await p.tap('#try'); await p.waitForTimeout(250); return p.evaluate(() => { try { while (SAYQ.length) sayNextPart(); } catch (e) {} return ($('msg') ? $('msg').textContent + ' ' : '') + lines.slice(-4).map(l => l.text).join(' '); }); };
+      { const t = await stab('5', '30', '6', '05'); expect(t, /You throw the switch\. Far off, the Keeper lets the great clock go\. Time runs forward\.[\s\S]*before the quake begins\. The Watcher turns the Stabilizer's crank\. Time winds back to 5:04, and the Keeper holds the great clock again\./, 'a wrong try winds back to 5:04 (R15)'); no(t, /5:34|6:09|brass key/, 'a wrong try gives nothing away'); }
       await shot('3_quake_stabilizer');
-      { const t = await stab('5', '34', '6', '09'); expect(t, /The chain is broken\. Far off, the great clock strikes, and the day turns at last\./, 'the quake held: the day turns (R14, state 4)'); no(t, /Chronosia is whole/, 'not "Chronosia is whole" (fault 9)'); }
-      expect(await last(), /./, ''); expect(await say('look needle'), /It draws a flat line now\./, 'the needle, after'); expect(await say('talk watcher'), /The needle draws a flat line, and the chain is broken/, 'the Watcher, after'); await say('leave');
+      { const t = await stab('5', '34', '6', '09'); expect(t, /the OFF dial switches it off\. Far off, the great clock strikes, and the day turns at last\./, 'the quake held: the day turns (R14, state 4)'); no(t, /Chronosia is whole/, 'not "Chronosia is whole" (fault 9)'); }
+      expect(await last(), /./, ''); expect(await say('look needle'), /It draws a flat line now\./, 'the needle, after'); expect(await say('talk watcher'), /asleep at the desk/, 'the Watcher, after (147: the Watcher sleeps)'); await say('leave');
       await say('go to tower'); expect(await last(), /Its great clock runs\./, 'the tower, after'); expect(await say('talk keeper'), /The great clock strikes, and the day turns\./, 'the Keeper, after'); await say('leave');
       // ---- what shows the day turning
       await p.evaluate(() => { C().x = 17; C().y = 10; CM.px = 17; CM.py = 10; save(); }); await p.waitForTimeout(150); expect(await say('dig'), /Its shadow moves slowly across the stone\. You earn a card\./, 'the sundial, dug after the day turns');
@@ -85,8 +85,8 @@ const { chromium } = require('playwright'); const path = require('path');
       expect(await say('land'), /^You land on Planet Chronosia\. The quakes are over\. But the clocks are still stopped, so the day cannot turn\./, 'an old save, quake first: landing');
       await p.evaluate(() => { C().seen = new Array(CW * CH).fill('1').join(''); save(); }); await say('go to tower'); expect(await say('talk keeper'), /The quakes are over\. Now let the day turn again\./, 'the Keeper, quake first (the note, section 8)');
       expect(await mission(), /Next: Fix the clocks/, 'the panel, quake first'); no(await mission(), /after "Fix the clocks"/, 'a held quake is not shown as waiting');
-      await p.evaluate(() => { const c = C(); CLK.forEach((k, i) => { if (k[1]) c.cl[i] = k[1][0].slice(); }); save(); startClocks(); }); await p.waitForTimeout(200); await p.click('#try'); await p.waitForTimeout(300);
-      expect(await last(), /^Eight gears turn\. The eight clocks tick\. The keeper lets the great clock go\. It strikes, and the day turns at last\./, 'fixing the clocks after the quake turns the day at once');
+      await p.evaluate(() => { const c = cBdMig(); cBd().forEach((k, i) => { if (k.k !== 'true') c.cl[i] = [cT12(k.t)[0], k.t % 60, '']; }); save(); startClocks(); }); await p.waitForTimeout(200); await p.click('#try'); await p.waitForTimeout(300);
+      expect(await p.evaluate(() => lines.slice(-1)[0].text), /^Every gear turns\. The Keeper lets the great clock go\. It strikes, and the day turns at last\./, 'fixing the clocks after the quake turns the day at once');
       await say('leave'); await shot('6_quake_first_done');
     } catch (e) { bad.push(`${name}: stopped: ${String(e.message).split('\n')[0]}`); }
     // ---- every line said passes the game's own kind-words check
