@@ -15433,8 +15433,9 @@ function cSigns(R, pbox) { if (R.world !== 'chrono' || R.inside || R.view) retur
     const at = (cx, cy, ww) => side === 'left' ? [14, cy - H / 2, 14 + ww, cy + H / 2] : side === 'right' ? [1986 - ww, cy - H / 2, 1986, cy + H / 2] : [cx - ww / 2, cy - H / 2, cx + ww / 2, cy + H / 2];
     const bx = (b[0] + b[2]) / 2, base = side === 'left' || side === 'right' ? [bx, Math.max(90, b[1] - 60)] : side === 'up' ? [bx, b[1] - 50] : side === 'down' ? [bx, 905] : [b[2] + 30 + w / 2 > 1986 ? b[0] - 30 - w / 2 : b[2] + 30 + w / 2, b[1] + 50];
     let pick = null; for (const [dx, dy] of [[0, 0], [0, -90], [0, -180], [160, 0], [-160, 0], [0, 90], [260, -90], [-260, -90], [0, -270], [0, 180], [0, -360], [0, -450], [0, 270], [0, -540]]) { const c = [base[0] + dx, Math.min(925, Math.max(50, base[1] + dy))], f = at(c[0], c[1], w);
-      if (f[0] < 8 || f[2] > 1992) continue; if (!hits(f, avoid)) { pick = c; break; } }
+      if (f[0] < 8 || f[2] > 1992) continue; const fh = (q => { const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, hh = Math.max(124, q[3] - q[1]) / 2; return [q[0], cy - hh, q[2], cy + hh]; })(f); if (!hits(f, avoid) && !hits(fh, out.map(o => o.full))) { pick = c; break; } }
     const c = pick || base, full = at(c[0], c[1], w), small = (q => arrow ? [q[0], (q[1] + q[3]) / 2 - 75, q[2], (q[1] + q[3]) / 2 + 75] : q)(at(c[0], c[1], ws)),      /* the phone's board: 190 by 150, the arrow only */ grow = (q, m) => { const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, hw = Math.max(m, q[2] - q[0]) / 2, hh = Math.max(m, q[3] - q[1]) / 2; return [cx - hw, cy - hh, cx + hw, cy + hh]; };
+    avoid.push(grow(full, 124));      /* the next sign keeps clear of this one, and of its tap target */
     out.push({ kind: 'wsign', id: 'sg_' + s.id, exitId: s.id, to: e.to, side, label, arrow: arrow || name, name, fs: FS, full, small, hit: grow(full, 124), hitSmall: grow(small, 200), exitBox: b, secret: CSECRET[s.id] || null, clash: !pick, z: 950 }); });
   return out; }
 /* the eight clocks' windows: each clock as the child left it, or as it shows (CLK) */
