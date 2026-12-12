@@ -164,6 +164,8 @@ These are in `design/chronosia/chronosia_visible_things.json`, synced into the g
 
 **Ran, and failed before 147 too:** `help_after_miss_test` fails two checks at the station ("after a reload, the misses are kept"; "Show me again opens where the child left it", the bags example). It fails the same way on the 146.4 base commit, run in a separate worktree. The runs were under CPU load, so it may be the reopen problem below.
 
+**Flaky, not from 147:** `chronosia_painted_test` passed (279 checks) on the final 147 game, but failed twice before that at its J step (the White Arch, closed and reopened). Each time, the reopened page got no animation frames and stayed on its intro screen. The test's own comment names this as headless Chromium behaviour. The 146.4 base passed the same test once. A plain close-and-reopen script loads the save every time, in both versions.
+
 **Seen under load:** a reopened page can boot from an empty store when other tests load the CPU (the 142.5 problem). The main road test reloads up to three times, as a child would. It is not new in 147, but a child on a busy iPad could meet it.
 
 **Pictures:** 89 in `proposals/pictures_147/`, at 1180x745, 820x1180 and 390x844 (deviceScaleFactor 1), with the words on each in `WORDS.txt`. The script is `checks/chronosia_147_pictures.js`. All five spares are shown on the iPad; the 24:10 spare is shown at all three sizes.
