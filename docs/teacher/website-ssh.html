@@ -96,24 +96,8 @@
     <p>Then tell the chat <b>"SSH works, folder shared"</b>. Claude asks to connect, and you approve it on the Mac. If that page has no way to add a folder, tell the chat that instead.</p>
   </div>
 
-  <h2>After you extract the zip in File Manager</h2>
-  <p>This checks that the live site has the new files. It works without SSH.</p>
-  <div class="cmd"><pre>while read -r h p; do g=$(curl -s -A &quot;Mozilla/5.0 (Macintosh)&quot; &quot;https://constraintlayer.ai/$p?c=$RANDOM&quot; | shasum -a 256 | cut -d&#x27; &#x27; -f1); [ &quot;$g&quot; = &quot;$h&quot; ] &amp;&amp; echo &quot;OK    $p&quot; || echo &quot;DIFF  $p&quot;; done &lt;&lt;&#x27;LIST&#x27;
-0fd6dcf52795cd3a68194e3e10c4c1644e2426199f157b5598867b213a18fae3  about.html
-e26db0e28bba51b848485d36cdd09198ddd7177f9d80bab32202bab47e46469d  assets/css/styles.css
-43049d01e7cb08ca7a6af0f8555cf3d2ddf453309b98e7a6d1c08666d0258f80  assets/js/demo.js
-40f74005909f8e0ba90b8e51ad4d6d54e22fd9e51c58785e02d44c181d7a3d81  assets/js/site.js
-d9a0c7225172e5304ed79fd61d0f81e2c25cc4a627a9973339d82502d61d83c8  contact.html
-64c1831a954ae5e75f44831a9c97aff458b8e33b52802715f448500f0d6571c0  index.html
-351ef82bbd037fbf6905f313fe6c6c4babeeec14353199f3b8224128ba026a9d  methodology.html
-a6b5d75454a9841e5cf2cc12a68c4ee91c4b0c36cd5fc72f289f3f8078e5d40d  research.html
-360e9b62c601ba1720512dba148b8a23264aecaf35b8cc4cbbdd316f5668dff2  research/bias-elimination-evidence/index.html
-9b4a3a878bc57f8e6aab4cbf0f4ad684ecdebb23e5b5f9c8388a6f0c2a457535  research/bias-elimination/index.html
-4498aa01d03b370b83142ded6022f20e33d147b924f31a0dd7f6a39a80b22789  research/moonshot-bias-audit/index.html
-17c61ec87a9180466a2ef6e7521f1c0a401ce1f7704d8292e9ca9b69b13aea30  services/bias-elimination.html
-4f4a880b021e89dfa6e9aa3bb6ba9fa14c2707a5e3e24359959a9f47f6e24598  services/index.html
-LIST</pre><button type="button">Copy</button></div>
-  <p>It should print 13 lines, each starting with <b>OK</b>. If any say DIFF, wait a minute and run it again (Bluehost sometimes holds an old copy). Still DIFF: paste the lines into the chat.</p>
+  <h2>Updating the website itself</h2>
+  <p>This page doesn't change the website. To put the new pages up, use <a href="website-upload.html">Update constraintlayer.ai</a>. You can do that first: it doesn't need SSH.</p>
 
   <h2>What changes after this</h2>
   <p>Nothing on the website yet. From the next change on, Claude can upload from your Mac: it backs up the files first, uploads only what changed, and checks the live pages. You approve it on the Mac each time. File Manager still works as before.</p>
