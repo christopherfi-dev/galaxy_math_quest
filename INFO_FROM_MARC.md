@@ -3017,3 +3017,4 @@ These are Marc's words, tidied. They are not on the form above.
 
 - **12 December: 147.4.1 (the help-after-a-miss builder; tests only).** Three out-of-date tests were brought up to date: still_picture (the Council book now fills the picture), standards_build_split (the skin's win comes in two parts) and words_fold (past the start screen after a reload). Each passes twice in a row. finds_test (the Chronosia builder's) and server_zip_test (waiting on Marc) were left alone.
 
+- **147.4.1 merged** (469e425c; tests only): still_picture (the Council book's page in the picture, readable, with Back, Next and Close the book on the desk), standards_build_split (both parts of the cutters' win read) and words_fold (past the start screen after the reload). Main thread, on 469e425c, one at a time: all three PASS. Left: finds_test (waiting on 147.5) and server_zip_test (waiting on Marc).
