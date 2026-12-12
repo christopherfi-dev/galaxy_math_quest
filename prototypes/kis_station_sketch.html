@@ -14504,7 +14504,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
   }
   function drawZ(R, d) { return (d.zAlt && altOn(R) ? d.zAlt : d.z) || 1; }   // [126.1] zAlt: while the room's alt picture shows (the mended arch's pillar stands further back)
   function buildDraws(el, R) {
-    var sg = HOST && HOST.signs ? HOST.signs(R, function (p) { return propBox(R, p); }) || [] : []; el._signs = sg;      // [147.1] a sign at each way out (the game's)
+    var sg = HOST && HOST.signs ? HOST.signs(R, function (p) { return propBox(R, p); }, ROOMS) || [] : []; el._signs = sg;      // [147.1] a sign at each way out (the game's)
     el._draws = (R.draws || []).concat(sg).map(function (d) {
       var g = document.createElementNS(SVGNS, 'svg'); g.setAttribute('viewBox', '0 0 2000 1125'); g.setAttribute('data-draw', d.kind);
       g.style.cssText = 'position:absolute;left:0;top:0;width:2000px;height:1125px;pointer-events:none;z-index:' + drawZ(R, d); g.innerHTML = faceSVG(d); el.appendChild(g); return { el: g, d: d };   // z: a face on a thing the room redraws in front of the cadet (the round table) sits above it
@@ -15423,11 +15423,11 @@ function cpDrawOn(kind, d) { if (kind === 'wsign') return !d.secret || cSecretFo
    as before). A secret way gets no sign until it is found (CSECRET). On a phone, the arrow only. A sign never covers a find or a person (checked: chronosia_signs_check). */
 const CSECRET = { mwGap: 'grove' };      /* the gap in the Meter Wood: the hidden grove (rule: found by walking the long path, cFound('G')) */
 const cSecretFound = k => k === 'grove' ? (typeof cFound === 'function' && cFound('G')) : true;
-const cSignName = to => { const R = CPAINT.api && CPAINT.api.ROOMS[to]; return R ? R.name.replace(/^The /, '') : to; };
-function cSigns(R, pbox) { if (R.world !== 'chrono' || R.inside || R.view) return []; const ROOMS = CPAINT.api ? CPAINT.api.ROOMS : {}, FS = 38, H = 76, out = [];
+const cSignName = (to, rooms) => { const R = (rooms || (CPAINT.api && CPAINT.api.ROOMS) || {})[to]; return R ? R.name.replace(/^The /, '') : to; };
+function cSigns(R, pbox, rooms) { if (R.world !== 'chrono' || R.inside || R.view) return []; const ROOMS = rooms || (CPAINT.api ? CPAINT.api.ROOMS : {}),      /* rooms: the piece's own list, so the first screen built (before CPAINT.api is set) has its signs too */ FS = 38, H = 76, out = [];
   const avoid = R.spots.filter(s => !s.exit && (CPF[s.id] || CPT[s.id])).map(s => s.box).concat((R.props || []).map(p => { try { return pbox(p); } catch (e) { return null; } }).filter(Boolean));
   const hits = (b, list) => list.some(a => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1]);
-  R.spots.filter(s => s.exit && ROOMS[s.exit.to]).forEach(s => { const e = s.exit, b = s.box, door = !!CPPLACE[e.to], name = door ? ROOMS[e.to].name.replace(/^The /, '') : cSignName(e.to);
+  R.spots.filter(s => s.exit && ROOMS[s.exit.to]).forEach(s => { const e = s.exit, b = s.box, door = !!CPPLACE[e.to], name = door ? ROOMS[e.to].name.replace(/^The /, '') : cSignName(e.to, ROOMS);
     const side = door ? 'door' : e.dx < 0 ? 'left' : e.dx > 0 ? 'right' : e.dy < 0 ? 'up' : 'down', arrow = { left: '←', right: '→', up: '↑', down: '↓', door: '' }[side];
     const label = arrow ? (side === 'right' ? `${name} ${arrow}` : `${arrow} ${name}`) : name, w = Math.round(44 + (arrow ? 56 : 0) + name.length * FS * 0.56), ws = arrow ? 190 : w;
     const at = (cx, cy, ww) => side === 'left' ? [14, cy - H / 2, 14 + ww, cy + H / 2] : side === 'right' ? [1986 - ww, cy - H / 2, 1986, cy + H / 2] : [cx - ww / 2, cy - H / 2, cx + ww / 2, cy + H / 2];
@@ -15533,7 +15533,7 @@ function cpMates() { const api = CPAINT.api, p = CPS(), st = api.state, taken = 
   return NEAR.mates.filter(m => m.place === 'chrono' && m.room != null && m.x != null).sort((a, b) => a.id < b.id ? -1 : 1).map(m => { const a = cpMateAt(m); if (!a || a[0] !== p.room) return null;
     const R = api.ROOMS[a[0]], at = cpMateSpot(R, a[1] == null ? R.start.x : a[1], a[2] == null ? R.start.y : a[2], [st.x, st.y], taken); if (!at) return null; taken.push(at);
     return { id: m.id, look: m.look || 1, face: m.face || 'front', x: at[0], y: at[1], room: a[0], name: nearPName(m) }; }).filter(Boolean); }
-const CHRONO_HOST = { signs: (R, pbox) => cSigns(R, pbox), world: 'chrono', idp: 'c-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {},
+const CHRONO_HOST = { signs: (R, pbox, rooms) => cSigns(R, pbox, rooms), world: 'chrono', idp: 'c-', lazy: true, img: TALLY_IMG, get el() { return $('tallyview'); }, things: {}, ratio: {},
   state: () => CPS(), save: () => save(), say: (text, btns) => cpSay(text, (btns || []).map(b => [b[0], b[1], b[2]])), spot: id => cpSpot(id), thing: () => true, arrive: (to, from) => cpArrive(to, from), shut: id => cpShut(id),
   propOn: id => cpPropOn(id), drawOn: (k, s, d) => cpDrawOn(k, d), drawText: d => d.kind === 'eightClocks' ? cpClockTimes() : null, clockTime: () => cDayTurns() ? [6, 10] : null, clockWords: id => cDayTurns() ? (id === 'greatClock' ? 'The great clock, up close. It runs again. Tick, tock.' : 'A door clock, up close. It ticks with the great clock.') : (id === 'greatClock' ? 'The great clock, up close. Its hands have stopped. The day is stuck.' : 'A door clock, up close. Its hands have stopped too.'),      /* DRAFT */      /* [Proposal] once the day turns the great clock runs: it shows 6:10, just after the seventh quake (5:34 to 6:09) */ wispsOff: () => !WISPON.on,
   paused: () => !S || !cpOn() || CPAINT.big || !!(NET && NET.moved), cadet: () => myCadet(), mateTap: id => nearMateTap(id), walk: () => { CPAINT.said++; CPAINT.talkId = null; if (widget && widget.kind === 'cpaint') closeToy(); } };

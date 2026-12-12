@@ -54,6 +54,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // the grove: the way back is south
   const gr = await p.evaluate(() => { const s = CPAINT.api.ROOMS.grove.spots.find(q => q.id === 'grOut'), m = CPAINT.api.ROOMS.meterwood.spots.find(q => q.id === 'mwGap'); return { box: s.box, dy: s.exit.dy, enter: m.exit.enter, walk: CPAINT.api.walkable(CPAINT.api.ROOMS.grove, m.exit.enter[0], m.exit.enter[1]) && CPAINT.api.walkable(CPAINT.api.ROOMS.grove, m.exit.walkIn[0], m.exit.walkIn[1]) }; });
   want('the grove: its way back sits on its south edge, and the cadet arrives there on its floor', gr.box[3] === 1000 && gr.box[1] >= 900 && gr.dy === 1 && gr.enter[1] >= 940 && gr.walk, gr);
+  await place(p, 'bridge'); await sleep(400); await p.reload(); await sleep(3500); await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} });
+  const rl = await p.evaluate(() => ({ room: CPS().room, n: ((CPAINT.api.roomEls[CPS().room] || {})._signs || []).length }));
+  want('after a reload, the screen the cadet is on has its signs', rl.room === 'bridge' && rl.n === 4, rl);
   want('no page errors (iPad)', !errs.length, errs); await ctx.close();
   // the phone: arrows only
   ({ ctx, p, errs } = await open(390, 844)); await place(p, 'bridge'); await sleep(500);
