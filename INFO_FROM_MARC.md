@@ -2960,3 +2960,12 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc asked the main thread's opinion** ("I dunno. What is your opinion?"). The answer: A, named signs: a lost child stops exploring; it matches the station's signs; signposts fit a village; secret ways stay unmarked; names help a child follow the story. What could prove it wrong: children rushing from sign to sign and no longer looking at the pictures (watch the three students; if so, switch to B).
 - **Marc: "Yeah"** (12 December). [Decided: A] The 147 builder builds it as 147.1, after the main road: wooden-style signs with an arrow and the place's name at each way out; a door gets a name sign; shut ways keep their sign; secret ways get none until found; arrows only on the phone; typed compass words walk there; the Meter Wood → Tortoise Grove turn fixed so up is always north.
 - Later (main thread): check the other painted worlds (Tally Station, Ossaline) for the same problem, so every world shows its ways the same way.
+
+## 12 December 2026: which world next, and who designs it
+
+**Marc:** "Should I have you try to build the one of the worlds we already have... Or should I use a thread not connected to Claude code in my own thing? ... it did almost all of that independently."
+- **The main thread's opinion:** keep Chronosia's method. Design in Marc's own separate thread under v0.9; Claude Code builds and checks. Counted from the Chronosia passes: 7 documents, about 44,000 words, in two days; 19 full reviews and 19 quick checks by fresh reviewers; most first versions failed with 2 to 9 faults, then were fixed. The main thread still found two things it missed (the 1:63 clock beside the 1:62 example; an example answer in the 0 hour).
+
+**Marc:** "Ok. Which world next? I think the measuring one is quite egregious about putting the math straight into the kids face? So I really need everything a complete background handoff to give to the next thread about whatever world we're looking at next?"
+- [Decided] **Brindaro is next.**
+- Being written (the main thread, with a helper): `design/brindaro/HANDOFF_Brindaro_Design_Thread_2026-12-12.md` and a zip for Marc to upload. It has Brindaro played now, screen by screen, with pictures (the design thread cannot play the game); every place the maths is in the child's face; its history; Marc's words and sources; the standards; its links to other worlds; the cross-world decisions to keep; the lessons from Chronosia; a code map; open questions.
