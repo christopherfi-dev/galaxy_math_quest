@@ -13,7 +13,7 @@
 ### 1.1 Each cadet's own clock board (D1 A, addendum 1)
 - The board comes from the cadet's seed (`cBoard(C().seed)`), so a reload gives the same board.
 - The rule:
-  - three plain minute slips: hours 1 to 10, minutes 60 to 99 (true in the morning);
+  - three plain minute slips: hours 2 to 10, minutes 60 to 99 (true 3:00 to 11:39 in the morning). Never hour 1, so each is bigger than the 1:62 spare (the main thread, 12 December);
   - one minute slip on a starship hour: hours 13 to 22, minutes 60 to 99;
   - one hour slip: hours 25 to 29, minutes 0 to 59 (true 1:00 to 5:59);
   - three true clocks with marks: one AM, one PM, and one more of either. There is never a 12 AM clock.
@@ -90,7 +90,13 @@
   - on Zara's line, the case's note comes after the first miss, if the case is solved;
   - Alex's robot dog is offered after the second miss on Zara's line (three steps; the cadet finishes: yes, 30 minutes is too long).
 - **The plan line** no longer ends "You think like a Timekeeper."
-- **The Engine Core:** Sara's words, and record card **U-EC** with "For the Council's week on Chronosia: Sara gave you the last new Engine Core the Council had." The log keeps "Chronosia: The Council timetable".
+- **The reward is the Weapons System at Level 2,** not the Engine Core. [Decided: Marc, 12 December: "another ship part level two... We don't need to do a engine core again", then "Sure" to the Weapons System. Source: Marc's 2023 Chronosia page ends "an upgraded Weapons System to acquire!"]
+  - Record card **U-WS** ("Laser Sight Enhancer"), with the reason "For planning the Council's week on Planet Chronosia: Sara gave you a Timekeepers' sight for your ship's weapons."
+  - The hand-over [Proposal, the main thread's words]: Sara puts a small brass sight into your hands. "Timekeepers made this. It helps your ship's weapons fire at exactly the right moment. It is yours, cadet, for your ship."
+  - The landing now says "The Council has a new part for your ship's weapons" [Proposal, the main thread's words].
+  - The part lives in one constant (`CREWARD`: the card, the reason and the hand-over line), so changing it is one edit.
+  - It is given once only (`c.reward`): playing the week again or reopening the game never gives a second U-WS.
+  - The log keeps "Chronosia: The Council timetable".
 
 ### 1.6 Look entries and typed words
 These are in `design/chronosia/chronosia_visible_things.json`, synced into the game's `CVIS`.
@@ -132,9 +138,8 @@ RESULTS_PLACEHOLDER
 ---
 
 ## 4. Open, and things I think are wrong or could not build
-- **WAITING ON MARC (P1):** a cadet who already has U-EC from Operation Stardust.
-  - Today's handling is as Stardust's: Sara says the Engine Core is already Level 2, and nothing is given.
-  - It is marked in the code, at `cCoreWin`, with a DRAFT line.
+- **The Engine Core clash (P1) is closed:** Marc chose the Weapons System, so Chronosia no longer gives U-EC.
+- **The Long Spring** still says "For an engine core" and, when taken, "It fits an engine core. The Council has the last one." It is not on the main road, so it is not changed. Its words now point at a core the Council no longer gives. It needs a line when the cave is rebuilt.
 - **Ultra cards and +3 battles** are not built (P2, as told).
 - **"In the evening".** The Keeper's wrong-mark line says "in the afternoon" for 12 PM to 5:59 PM, and "in the evening" from 6 PM. Pass 4 has only "morning" and "afternoon", and "9:15 in the afternoon" is not good English. [Proposal] Check with Marc.
 - **The peach runner's bell line.** It is said when the cadet first walks into Tower Square after the day turns, because the runners are not drawn after that. [Proposal]

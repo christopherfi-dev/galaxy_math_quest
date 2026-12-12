@@ -7,8 +7,8 @@
 //      time misses, the crank winds back to 5:04, a nudge comes only after the miss; "Show me" brings the slate; the slate's looks; the held quake.
 //   C. The evening: the square, the lane, the Hollow Tree, the tower top.
 //   D. The Council's week: Sara before the day turns; Zara's first meeting; each member's limit; the miss lines; the second miss on Sara's line;
-//      the robot dog only after a second miss on Zara's line; the plan line; the Engine Core, record card U-EC, once.
-//   E. A cadet who already has U-EC (WAITING ON MARC): already Level 2, nothing given.
+//      the robot dog only after a second miss on Zara's line; the plan line; the reward, record card U-WS (the Weapons System, Marc, 12 December).
+//   E. The reward is given once only, after a replay and a reopen.
 //   F. The case solved: the Council's note is the first help after a miss, never before a try.
 //   G. Old saves from the preview (docs/next, 146.3): partway through the board, the clocks done, the day turned, the week done: each opened in 147.
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
@@ -33,7 +33,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // ---------------- A: landing and the board
   let { ctx, p, errs } = await open(); await land(p, 4);
   const L = await ev(p, () => lines.map(l => l.text).join(' | '));
-  want('A landing line (pass 4 §1)', /under a sky of coloured stripes\. A thin crack runs across it\. The sun hangs still, and no shadow moves\. The Council has a new Engine Core for your ship, but first, Chronosia needs your help\./.test(L), L.slice(-300));
+  want('A landing line (pass 4 §1)', /under a sky of coloured stripes\. A thin crack runs across it\. The sun hangs still, and no shadow moves\. The Council has a new part for your ship's weapons, but first, Chronosia needs your help\./.test(L), L.slice(-300));
   const B = await ev(p, () => cBd().map(k => ({ k: k.k, h: k.h, m: k.m, mk: k.mk, t: k.t })));
   want('A seed 4 gives the cadet\'s own board', B.length === 8 && B.filter(k => k.k === 'true').length === 3 && JSON.stringify(B) === JSON.stringify(await ev(p, () => cBoard(4))));
   await place(p, 'tower'); const kp = await ev(p, () => [CSC.tower.things[0].talk(), CSC.tower.things[0].talk(), CSC.tower.things[0].talk()]);
@@ -151,18 +151,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#hxshow'); await sleep(250); await shot(p, 'D_dog');
   want('D the robot dog, Alex leads', /My robot dog can run for 25 minutes/.test(await ev(p, () => $('toy').innerText)));
   await walk(); const d5 = await plan([3, 0, 7, 5]); await sleep(5000); await read(p);
-  const core = await ev(p, () => [lines.slice(-3).map(l => l.text).join(' '), S.cards.filter(k => k.id === 'U-EC'), S.log.filter(l => l.what === 'Chronosia: The Council timetable').length]);
+  const core = await ev(p, () => [lines.slice(-3).map(l => l.text).join(' '), S.cards.filter(k => k.id === 'U-WS'), S.log.filter(l => l.what === 'Chronosia: The Council timetable').length]);
   want('D the plan line, without "You think like a Timekeeper."', /No mission will be flown twice\. "A perfect week," says Zara\./.test(core[0]) && !/Timekeeper\./.test(core[0]), core[0]);
-  want('D the Core: Sara\'s words, and record card U-EC with Chronosia\'s reason', /It is the last new Engine Core the Council had\. It is yours, cadet, for your ship\./.test(core[0]) && core[1].length === 1 && /Chronosia/.test(JSON.stringify(core[1][0])), core);
+  want('D the reward: Sara\'s words, and record card U-WS with Chronosia\'s reason (Marc, 12 December: the Weapons System)', /Sara puts a small brass sight into your hands\. "Timekeepers made this\. It helps your ship's weapons fire at exactly the right moment\. It is yours, cadet, for your ship\."/.test(core[0]) && core[1].length === 1 && /Chronosia/.test(JSON.stringify(core[1][0])), core);
   want('D the log keeps its name', core[2] === 1);
   want('D no page errors', !errs.length, errs); await shot(p, 'D_core'); await ctx.close();
 
-  // ---------------- E: a cadet who already has U-EC (WAITING ON MARC)
+  // ---------------- E: the reward is given once only: the week played again, and the game reopened
   ({ ctx, p, errs } = await open()); await land(p, 7);
-  await ev(p, () => { S.cards.push(GMQCards.record('U-EC', 'For finishing Operation Stardust.')); const c = C(); c.done.clocks = c.done.quakes = c.done.match = true; c.dy = { Sara: 3, Tim: 0, Alex: 7, Zara: 5 }; save(); startDay(); }); await sleep(150);
-  await p.click('#try'); await sleep(3000); await read(p);
-  const e1 = await ev(p, () => [lines.slice(-3).map(l => l.text).join(' '), S.cards.filter(k => k.id === 'U-EC').length]);
-  want('E already Level 2: said, and nothing given', /already Level 2/.test(e1[0]) && e1[1] === 1, e1); await ctx.close();
+  const once = async () => { await ev(p, () => { const c = C(); c.done.clocks = c.done.quakes = c.done.match = true; c.done.plan = false; c.dy = { Sara: 3, Tim: 0, Alex: 7, Zara: 5 }; save(); startDay(); }); await sleep(150); await p.click('#try'); await sleep(2500); await read(p); return ev(p, () => S.cards.filter(k => k.id === 'U-WS').length); };
+  const e1 = await once(); await p.reload(); await sleep(4500); await read(p); const e2 = await once();
+  want('E U-WS once only, after a replay and a reopen', e1 === 1 && e2 === 1, [e1, e2]); want('E no Engine Core named as the reward', !/Engine Core/.test(await ev(p, () => lines.map(l => l.text).join(' ')))); await ctx.close();
 
   // ---------------- F: the case solved: the note after the first miss only
   ({ ctx, p, errs } = await open()); await land(p, 11);

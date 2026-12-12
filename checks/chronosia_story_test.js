@@ -28,7 +28,7 @@ const { chromium } = require('playwright'); const path = require('path');
     try {
       // ---- arriving from space: the call
       await p.evaluate(() => { skipIntro(); goSpace(); S.at = 'metrica'; SP.to = null; save(); }); await p.waitForTimeout(200);
-      const land1 = await say('land'); expect(land1, /^You land on Planet Chronosia, under a sky of coloured stripes\. A thin crack runs across it\. The sun hangs still, and no shadow moves\. The Council has a new Engine Core for your ship, but first, Chronosia needs your help\.$/, 'the first landing tells the call and why the cadet came');
+      const land1 = await say('land'); expect(land1, /^You land on Planet Chronosia, under a sky of coloured stripes\. A thin crack runs across it\. The sun hangs still, and no shadow moves\. The Council has a new part for your ship's weapons, but first, Chronosia needs your help\.$/, 'the first landing tells the call and why the cadet came');
       no(land1, /time is broken|Walk around/i, 'the old landing words are gone'); await shot('1_landing');
       expect(await mission(), /Next: Fix the clocks\. Walk to the Clock Tower, across the bridge\./, 'the mission panel says where, not "the Council\'s book says where"'); expect(await mission(), /The seventh quake \(after "Fix the clocks"\)/, 'the panel shows the quake waits for the clocks');
       await p.evaluate(() => { leaveChrono(say); }); await p.waitForTimeout(300); expect(await say('land'), /^You land on Planet Chronosia\. The clocks are still stopped, and the day with them\. The Clock Tower is across the bridge\.$/, 'the second landing is short');

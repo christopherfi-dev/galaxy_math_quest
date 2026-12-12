@@ -1,7 +1,8 @@
 // [147] Each cadet's own clock board on Chronosia (D1 A, by pass 3a addendum 1). Runs the game's own rule (the CBOARD block in the game file) in Node.
 //   1. 10,000 seeds: four minute slips (one on a starship hour after 12), one hour slip past 23, three true clocks each with AM or PM;
 //      no 0-hour reading; no slipped clock true in the 0 or 12 hour; no clock past both 59 and 23; no reading or answer matches a spare's
-//      (1:62, 2:02, 24:10, 0:10, 13:20, 1:20, 7:50, 6:40), by hour and minute with the mark ignored; the same board for the same seed.
+//      (1:62, 2:02, 24:10, 0:10, 13:20, 1:20, 7:50, 6:40), by hour and minute with the mark ignored; the same board for the same seed;
+//      no minute slip has hour 1 (each is bigger than the 1:62 spare: the main thread, 12 December).
 //   2. A model of the board: on 400 seeds, every hour 0 to 29, every minute 0 to 99 and every mark (AM, PM, none) on every clock,
 //      and exactly the right entries pass (worked out here another way, from the true time).
 //   3. Marc's eight (with clock 8 as 2:90) under the same rule give exactly the addendum's list (part 7).
@@ -28,6 +29,7 @@ for (let s = 1; s <= 10000; s++) { const b = M.cBoard(s); if (!b) { B(`seed ${s}
     const t = c.k === 'min' ? (c.h + 1) * 60 + c.m - 60 : c.k === 'hour' ? (c.h - 24) * 60 + c.m : ((c.h % 12) + (c.mk === 'PM' ? 12 : 0)) * 60 + c.m;
     if (t !== c.t) B(`${w}: true time ${c.t}, worked out ${t}`);
     if (c.k === 'min' && !(c.m >= 60 && c.m <= 99 && c.h <= 23 && !c.mk)) B(`${w}: not a plain minute slip`);
+    if (c.k === 'min' && c.h < 2) B(`${w}: a minute slip with hour ${c.h}: it must be bigger than the 1:62 spare (the main thread, 12 December)`);
     if (c.k === 'hour' && !(c.h >= 24 && c.m <= 59 && !c.mk)) B(`${w}: not a plain hour slip`);
     if (c.k === 'true' && !(c.mk && c.h >= 1 && c.h <= 12 && c.m <= 59)) B(`${w}: a true clock without AM or PM`);
     if (c.h === 0) B(`${w}: a 0-hour reading`); if (c.m > 59 && c.h > 23) B(`${w}: past both 59 and 23`);

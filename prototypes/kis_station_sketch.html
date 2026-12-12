@@ -8321,7 +8321,7 @@ function landChrono(text) { const c = C(); closeToy(); S.mode = 'chrono'; c.at =
    [Proposal: the Chronosia story note, section 1; Marc approved the story on 2026-11-23] A child arrives knowing what happened and why they came. The words follow what is done. */
 const cDayTurns = () => !!(C().done.clocks && C().done.quakes);      /* rule R14: the day turns only when the eight clocks are true AND the seventh quake is held */
 function cLandText() { const c = C(), D = c.done, cr = cCrack() ? ' A thin crack still runs across the sky.' : '';
-  if (!c.called) { c.called = 1; save(); if (!D.clocks && !D.quakes) return 'You land on Planet Chronosia, under a sky of coloured stripes. A thin crack runs across it. The sun hangs still, and no shadow moves. The Council has a new Engine Core for your ship, but first, Chronosia needs your help.'; }      /* [147] pass 4 §1 */
+  if (!c.called) { c.called = 1; save(); if (!D.clocks && !D.quakes) return 'You land on Planet Chronosia, under a sky of coloured stripes. A thin crack runs across it. The sun hangs still, and no shadow moves. The Council has a new part for your ship\'s weapons, but first, Chronosia needs your help.'; }      /* [147] pass 4 §1; the reward is the Weapons System [Decided: Marc, 12 December]; the wording is the main thread's [Proposal] */
   if (D.clocks && D.quakes) return `You land on Planet Chronosia. The ground is still, and the day turns again.${D.plan ? ' The Council has its plan.' : ' The Council still needs a plan for its missions.'}${cr}`;
   if (D.quakes) return 'You land on Planet Chronosia. The quakes are over. But the clocks are still stopped, so the day cannot turn. The Clock Tower is across the bridge.';
   if (D.clocks) return 'You land on Planet Chronosia. The great clock is ready, but the day is still stuck. The Watcher waits at the Quake Station.';
@@ -8421,7 +8421,7 @@ const CSPARE_HM = [[1, 62], [2, 2], [24, 10], [0, 10], [13, 20], [1, 20], [7, 50
 const cTH = t => [Math.floor(t / 60), t % 60], cT12 = t => [Math.floor(t / 60) % 12 || 12, t % 60];
 function cBoard(seed) { const r = wrng((seed >>> 0) * 17 + 11), n = (a, b) => a + Math.floor(r() * (b - a + 1));
   for (let go = 0; go < 1000; go++) { const cl = [];
-    for (let i = 0; i < 3; i++) { const h = n(1, 10), m = n(60, 99); cl.push({ k: 'min', h, m, mk: '', t: (h + 1) * 60 + m - 60 }); }      /* three minute slips in the morning: true 2:00 to 11:39 */
+    for (let i = 0; i < 3; i++) { const h = n(2, 10), m = n(60, 99); cl.push({ k: 'min', h, m, mk: '', t: (h + 1) * 60 + m - 60 }); }      /* three minute slips in the morning: true 3:00 to 11:39. Never hour 1, so every one is bigger than the 1:62 spare (the main thread, 12 December; pass 3a: "a different, smaller slip") */
     { const h = n(13, 22), m = n(60, 99); cl.push({ k: 'min', h, m, mk: '', t: (h + 1) * 60 + m - 60 }); }      /* one on a starship hour after 12: true 14:00 to 23:39 */
     { const h = n(25, 29), m = n(0, 59); cl.push({ k: 'hour', h, m, mk: '', t: (h - 24) * 60 + m }); }      /* the hour slip: true 1:00 to 5:59 */
     const mks = ['AM', 'PM', r() < .5 ? 'AM' : 'PM'];
@@ -8469,13 +8469,15 @@ function cOp(id) { const c = C(); if (!c.op) c.op = {}; if (!c.op[id]) c.op[id] 
 function cOpNudge(id, who) { const o = cOp(id), l = CON[id]; if (o.nudges >= l.length) return `${who} has no more to tell you. The rest is yours to work out.`; o.nudges++; save(); return `${who} thinks. "${l[o.nudges - 1]}"`; }
 function cOpWin(id) { const c = C(), o = cOp(id), q = CQ[id]; c.done[id] = true; if (id === 'plan') return cCoreWin(o, q); S.log.push({ what: `Chronosia: ${q.title}`, skill: q.skill, result: `solved on try ${o.tries}, with ${o.nudges} nudge${o.nudges === 1 ? '' : 's'}`, tries: o.tries, need: 1 }); closeToy(); save(); drawStatus(); chime(); card();
   if (cAllDone() && !c.gold) { c.gold = true; questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); card('gold'); save(); return say(`${cWin(q)} And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.`); } say(cWin(q)); }      /* [147] no "You earn a card" on the main road (pass 4) */
-/* [147] the Council's week ends with the Engine Core (pass 2a D5 A; pass 2b §11): record card U-EC, Level 2, with Chronosia's own reason. The log keeps its name. */
+/* [147] the Council's week ends with a ship part at Level 2. [Decided: Marc, 12 December: "another ship part level two... We don't need to do a engine core again"; then "Sure" to the Weapons System.
+   Source: Marc's 2023 Chronosia page ends "an upgraded Weapons System to acquire!"] The part lives in this one constant: its card, and the words that name it. The lines are the main thread's [Proposal].
+   Given once only: a replay or a reopen never gives it twice. The log keeps its name. */
+const CREWARD = { card: 'U-WS', why: 'For planning the Council\'s week on Planet Chronosia: Sara gave you a Timekeepers\' sight for your ship\'s weapons.',
+  give: 'Sara puts a small brass sight into your hands. "Timekeepers made this. It helps your ship\'s weapons fire at exactly the right moment. It is yours, cadet, for your ship."' };
 function cCoreWin(o, q) { const c = C(); S.log.push({ what: `Chronosia: ${q.title}`, skill: q.skill, result: `solved on try ${o.tries}, with ${o.nudges} nudge${o.nudges === 1 ? '' : 's'}`, tries: o.tries, need: 1 }); closeToy(); chime(); card();
-  const parts = [cWin(q)], owns = (S.cards || []).some(k => k.id === 'U-EC');
-  /* WAITING ON MARC (the main thread's pick P1): a cadet who already has U-EC from Operation Stardust. Until he picks, as Stardust does today: it is already Level 2, and nothing is given. DRAFT line. */
-  if (owns) parts.push('Sara looks at your ship\'s papers. "Your Engine Core is already Level 2, cadet. The Council will keep its last new core for now."');
-  else { parts.push('Sara puts a heavy brass core into your hands. "It is the last new Engine Core the Council had. It is yours, cadet, for your ship."'); const k = GMQCards.record('U-EC', 'For the Council\'s week on Chronosia: Sara gave you the last new Engine Core the Council had.'); S.cards.push(k); try { drawCards(S.cards.length - 1); cardsSoon(); } catch (e) {} }
-  c.core = owns ? 'had' : 'given';
+  const parts = [cWin(q), CREWARD.give];
+  if (!c.reward && !(S.cards || []).some(k => k.id === CREWARD.card && /Chronosia/.test(JSON.stringify(k)))) { const k = GMQCards.record(CREWARD.card, CREWARD.why); S.cards.push(k); try { drawCards(S.cards.length - 1); cardsSoon(); } catch (e) {} }
+  c.reward = CREWARD.card;
   if (cAllDone() && !c.gold) { c.gold = true; questEnd('Chronosia: Timekeeper Cadet', 'Every job on Chronosia'); card('gold'); parts.push('And that was the last job on Chronosia! The Council names you a Timekeeper Cadet. You earn an epic card.'); }
   save(); drawStatus(); sayParts(parts); }
 const cNo = t => { const m = $('msg'); m.className = 'msg bad'; m.textContent = t; beep(140, .2, 'square'); }, cNum = x => { x.oninput = () => { x.value = x.value.replace(/[^0-9]/g, ''); }; x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('try').click(); } }; };
