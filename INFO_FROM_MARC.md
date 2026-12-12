@@ -3008,3 +3008,9 @@ These are Marc's words, tidied. They are not on the form above.
 
 - **12 December: 147.4, the reopen sweep (the help-after-a-miss builder; tests only).** 68 tests now never write the store at start-up unless a switch really changed. Three tests wait until a second page sees the newest save before reading it. 63 pass twice in a row. 5 fail as on the base: finds, server_zip, standards_build_split, still_picture and words_fold (their own lines, not a lost save).
 
+- **147.4 merged** (cc2df491, fast-forward; tests and notes only). The main thread ran the 5 still-failing tests on the version before 147 (0c6a8f68) and looked at each:
+  - `standards_build_split_test` and `words_fold_test` fail there too: out-of-date tests. The cutters' win has come in two parts since 144.3; and since 144.1 a game with no progress is not saved, so after a reload the game opens on the start screen. The Teacher words switch IS kept (checked by hand: `WFOLD.always` true after the reload).
+  - `still_picture_test` passes before 147. Since 147.2 the Council book's page is drawn in the picture (Marc's rule: the picture shows the task), and the test still looks for it on the desk. Out-of-date test; checked with a picture.
+  - `finds_test` passes before 147. Since 147.2, Hint beside an unfinished find (the burrow) names the main road instead of the find. A real change: sent to the Chronosia builder as 147.5 [Proposal, the main thread's]: a find the child stands beside comes first, then the main road, then the rest ("The Cougar Rock needs you" stays behind the main road, as the reviewer asked).
+  - `server_zip_test`: the known step waiting on Marc's A or B.
+  - The three out-of-date tests went back to the help builder (tests only).
