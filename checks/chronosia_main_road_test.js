@@ -182,7 +182,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // ---------------- F: the case solved: the note after the first miss only
   ({ ctx, p, errs } = await open()); await land(p, 11);
-  await ev(p, () => { CK().case_tell = 1; const c = C(), B = cBd(), hi = B.findIndex(k => k.k === 'hour'); c.cl = {}; c.cl[hi] = [B[hi].t / 60 | 0, B[hi].t % 60, '']; save(); c.at = 'tower'; startClocks(); }); await sleep(150);      /* the hour clock set right, so the clock spoken of is a minute slip */
+  await ev(p, () => { CK().case_tell = 1; const c = C(), B = cBd(), hi = B.findIndex(k => k.k === "hour"); c.bv = 147; c.cl = {}; c.cl[hi] = [B[hi].t / 60 | 0, B[hi].t % 60, '']; save(); c.at = 'tower'; startClocks(); }); await sleep(150);      /* the hour clock set right, so the clock spoken of is a minute slip */
   want('F no note before a try', await ev(p, () => !/Council's note/.test($('toy').innerText)));
   await p.click('#try'); await sleep(150); const f1 = await msg(p);
   want('F the Council\'s note is the first help', /The Council's note: "We trust you, cadet\. When a minute wheel reaches 60, the hour wheel moves on by one, and the minutes start again at 0\."/.test(f1) && !/should move on/.test(f1), f1);
