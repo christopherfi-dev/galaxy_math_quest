@@ -1,6 +1,6 @@
 // Version 143 (11 December, the Stardust builder): Marc decided B on 10 December (7d.1). The "Maths word" boxes at the top of task screens go;
 // the word is learned after use. This test checks, outside Chronosia (left alone in 143):
-//   1. No "Maths word" box is left in the game, except Chronosia's four.
+//   1. No "Maths word" box is left in the game, except Chronosia's one (the tortoise's and cougar's steps; 147 removed the main road's three).
 //   2. Every word the boxes held has a word book entry, and every win table (TASKWORD, XWORD, LWORD, WMAP) names a real entry.
 //   3. Each station task, each Xylophora and Brindaro win with a word: after the win the word is in S.words, the words box says the line that
 //      names it, and the word book shows it. Before: the word is not in the word book.
@@ -16,7 +16,7 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
   // ---- 1. the boxes, read from the file
   const src = fs.readFileSync(FILE, 'utf8'), boxes = src.split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /Maths words?:/.test(l));
   const notChron = boxes.filter(([, l]) => !/Chronosia/.test(l));
-  ok(boxes.length === 4 && !notChron.length, 'only Chronosia\'s four "Maths word" boxes are left', boxes.map(([n, l]) => n + ': ' + l.slice(0, 120)));
+  ok(boxes.length === 1 && !notChron.length, 'only Chronosia\'s one "Maths word" box is left (147: pass 4 removed the board\'s, the mission\'s and the timetable\'s; the tortoise and the cougar keep theirs)', boxes.map(([n, l]) => n + ': ' + l.slice(0, 120)));
   ok(/A day must be 18 hours or more, and 30 hours or less\./.test(src), 'Project Second Home: the day line');
   const b = await chromium.launch();
   try {
