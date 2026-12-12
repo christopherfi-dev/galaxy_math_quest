@@ -111,14 +111,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const dial = async (a, b2, c2, d, ma, mb) => { for (const [id, v] of [['ah', a], ['am', b2], ['bh', c2], ['bm', d]]) await p.fill('#' + id, v); await p.click(`#toy .cmk[data-d="a"][data-mk="${ma}"]`); await p.click(`#toy .cmk[data-d="b"][data-mk="${mb}"]`); await p.click('#try'); await sleep(250); return msg(p); };
   const s1 = await dial('5', '34', '6', '09', 'AM', ''), ch1 = await ev(p, () => C().q7.charge);
   want('B AM misses with its own line, and spends no charge', /^You set the Stabilizer for the morning, and the morning is long past\. It stays still\./.test(s1) && ch1 === 3, [s1, ch1]);
-  want('B the first nudge comes after the miss', /Look at one quake\. How long did it last\?/.test(s1), s1);
+  want('B a miss that is only the mark: the line alone, no nudge (147.1)', !/Look at one quake/.test(s1), s1);
   const s2 = await dial('25', '34', '6', '09', '', '');
   want('B a time no clock can show is refused', s2 === 'That is not a time a clock can show.', s2);
   const s3 = await dial('5', '30', '18', '09', '', '');
-  want('B early: the burnout, the crank back to 5:04, the next nudge', /It burns out before the quake begins\. The Watcher turns the Stabilizer's crank\. Time winds back to 5:04, and the Keeper holds the great clock again\./.test(s3) && !/Too early/.test(s3) && /Write down how long each quake lasted/.test(s3), s3);
+  want('B early: the burnout, the crank back to 5:04, the first nudge', /It burns out before the quake begins\. The Watcher turns the Stabilizer's crank\. Time winds back to 5:04, and the Keeper holds the great clock again\./.test(s3) && !/Too early/.test(s3) && /Look at one quake\. How long did it last\?/.test(s3), s3);
   const s4 = await dial('5', '34', '6', '20', '', 'PM');
   want('B off too late: the burnout\'s own shake', /burns out with one last shake of its own\./.test(s4) && !/Too long/.test(s4), s4);
-  want('B the second miss offers the slate', await ev(p, () => $('hxshow') && $('hxshow').textContent === 'Do one together'));
+  want('B the second miss in the numbers offers the slate (the mark-only miss does not count)', await ev(p, () => $('hxshow') && $('hxshow').textContent === 'Do one together'));
   await p.click('#hxshow'); await sleep(250); await shot(p, 'B_slate');
   want('B the slate, looked at, while it is out', /^The Watcher's old slate\. In chalk: skip 2:45 to 2:46;/.test(await ev(p, () => cTypedExtra('look', null, ['slate']))) && await ev(p, () => cTypedExtra('look', 'under', ['slate'])) === 'Turned over, the slate is blank.');
   await walk(); want('B back at the Stabilizer, the slate stays in the picture', await ev(p, () => widget && widget.kind === 'stab' && /old slate/.test($('stageview').innerHTML)));
@@ -169,13 +169,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('F no note before a try', await ev(p, () => !/Council's note/.test($('toy').innerText)));
   await p.click('#try'); await sleep(150); const f1 = await msg(p);
   want('F the Council\'s note is the first help', /The Council's note: "We trust you, cadet\. When a minute wheel reaches 60, the hour wheel moves on by one, and the minutes start again at 0\."/.test(f1) && !/should move on/.test(f1), f1);
+  await ev(p, () => { CK().case_tell = 0; const c = C(); c.op.clocks = { tries: 0, nudges: 0 }; c.cl = {}; cBd().forEach((k, i) => { if (k.k !== 'true') { const t = cT12(k.t); c.cl[i] = [t[0], t[1], k.t < 720 ? 'PM' : 'AM']; } }); save(); startClocks(); }); await sleep(150);
+  await p.click('#try'); await sleep(150); const f2 = await msg(p);
+  want('F2 a board miss that is only marks: the Keeper says how it was read, and no wheel line', /Its gear has counted to/.test(f2) && !/When a minute wheel reaches 60/.test(f2), f2);
   want('F no tips for cut steps', await ev(p, () => !CQHELP.match && !CQHELP.tortoise && !CQHELP.cougar)); await ctx.close();
 
   // ---------------- G: old saves from the preview (146.3), opened in 147
   const stages = [['partway', c => { c.cl = { 0: [4, 7], 2: [3, 15] }; c.op = { clocks: { tries: 2, nudges: 1 } }; }], ['clocks', c => { c.done.clocks = true; c.cl = { 0: [4, 7] }; }],
     ['turned', c => { c.done.clocks = c.done.quakes = true; c.q7 = { tries: 3, nudges: 2, charge: 1, cool: 0 }; }], ['week', c => { c.done.clocks = c.done.quakes = c.done.match = c.done.plan = true; }]];
   for (const [nm, f] of stages) {
-    const ctx0 = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 });
+    const b2 = await chromium.launch(), ctx0 = await b2.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 });      /* a fresh browser for each stage: late in a long run, headless Chromium can give a reopened page no frames (see chronosia_painted_test) */
     const o = await open(NEXT, ctx0); await sleep(3500); await ev(o.p, () => { skipIntro(); goChronosia(); }); await sleep(2000);      /* past the 142.1 save hold */
     const oldv = await ev(o.p, src => { const f = eval(src), c = C(); f(c); const logs = { 'Chronosia: Fix the clocks': c.done.clocks, 'Chronosia: the seventh quake': c.done.quakes, 'Chronosia: The Council timetable': c.done.plan }; Object.keys(logs).forEach(w => { if (logs[w]) S.log.push({ what: w, skill: 's', result: 'solved on try 1', tries: 1, need: 1 }); }); S.cards.push(GMQCards.record('C-01', 'old')); save(); return { cards: S.cards.length, bc: JSON.stringify(gmqBattleCount(S, 0)), done: JSON.stringify(c.done) }; }, f.toString());
     for (let k = 0; k < 20 && !(await ev(o.p, () => { try { return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && /C-01/.test(localStorage.getItem(x))); } catch (e) { return false; } })); k++) { await ev(o.p, () => save()); await sleep(300); }      /* the old save is in the store before its page closes */
@@ -186,7 +189,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (nm === 'partway') want('G partway: the new board, losing only what was typed', now.cl === '{}' && now.bv === 147, now);
     if (nm === 'clocks') want('G clocks done: the windows show the cadet\'s own true times', now.times.every(t => / (AM|PM)$/.test(t)), now.times);
     if (nm === 'partway') { await ev(nw.p, () => { C().at = 'tower'; startClocks(); }); await sleep(150); want('G partway: the board opens', await ev(nw.p, () => widget && widget.id === 'clocks')); }
-    want(`G ${nm}: no page errors`, !nw.errs.length, nw.errs); await ctx0.close(); }
+    want(`G ${nm}: no page errors`, !nw.errs.length, nw.errs); await ctx0.close(); await b2.close(); }
 
   await b.close(); console.log(`${n - bad.length} of ${n} passed`); console.log('RESULT:', bad.length ? 'FAIL' : 'PASS'); process.exit(bad.length ? 1 : 0);
 })();
