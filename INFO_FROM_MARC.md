@@ -2911,3 +2911,52 @@ These are Marc's words, tidied. They are not on the form above.
 - P3, delete the old branch `claude/chronosia-world-author-2026-12-11`. [pick: yes]
 
 **Proposed:** a fresh builder builds the main road as 147, on the preview only. It waits for Marc's go.
+
+**Marc's answer to "Shall I start a fresh builder on Chronosia's main road, on the preview link only?": "Yes"** (12 December).
+- The builder is session_0175gYCW97eLGcHQV5A6V97J, "GMQ builder: Chronosia main road (147)", on branch `claude/chronosia-main-road-147-2026-12-12`. Its brief follows the note and the plan's section 4.
+- Until Marc picks P1, a cadet who already has Stardust's Level 2 card gets what Stardust does today ("already Level 2", nothing given), marked in the code as waiting on him. No ultra cards or extra battles are built.
+- The painted Chronosia builder (session_0175gYCTfdc2Z8A8SnJuuurC) was asked to stay off Chronosia's code meanwhile.
+- P1, P2 and P3 are still open.
+
+## 12 December 2026: Chronosia's reward is another ship part, not the Engine Core
+
+**Marc:** "I think we can make this an another ship part level two.. We don't need to do aengine core again." [Decided]
+- So P1 (the Engine Core clash with Stardust) is closed: Chronosia gives a different part at Level 2.
+- **Which part [pick, waiting on Marc's yes]: the Weapons System** (card U-WS, "Laser Sight Enhancer", HP +4 and AP +5). Why:
+  - Marc's own 2023 Chronosia page ends "an upgraded Weapons System to acquire!" [Source], which pass 1 recorded as a [Conflict] with the Engine Core; this closes it;
+  - Voltara's reward is already the Power Module [Source], and Stardust gives the Engine Core.
+  - Other choices: Navigation (a ship finds its way only with a true clock; but its card name, "Inertial Dampener", is one of the TV-series names still waiting on decision 14) or the Shield Generator (the Stabilizer held the quake back).
+- The 147 builder was told to build the Weapons System, with the part in one constant so a change is one line. Its new lines are the main thread's [Proposal]:
+  - landing: "The Council has a new part for your ship's weapons, but first, Chronosia needs your help."
+  - hand-over: Sara puts a small brass sight into your hands. "Timekeepers made this. It helps your ship's weapons fire at exactly the right moment. It is yours, cadet, for your ship."
+- Chronosia's three sentences now end: "…and I got a new part for my ship's weapons." (The design thread should know.)
+- Left as it is: the Long Spring's label, "For an engine core" (not on the main road; it still fits Stardust's Engine Core).
+
+**Marc's answer to "Is the Weapons System the right part for Chronosia?": "Sure"** (12 December). [Decided] Chronosia's reward is the Weapons System at Level 2 (card U-WS). The 147 builder already builds it.
+- Also on 12 December: the builder's step 1 (each cadet's own clock board) was checked by the main thread: 40 clocks on five boards worked out by hand, all right; its check passed on 10,000 seeds. One change asked: plain minute slips use hours 2 to 10, so the together-example 1:62 → 2:02 is always smaller than the child's own clocks and never one minute away (a board had 1:63).
+
+**Marc's "Yes" to the two open picks** (12 December, after "Sure"):
+- **The ultra card and the +3 battles come at Chronosia's world end,** once the portal case is rebuilt, not at the Council's reward. [Decided, reading "Yes" as yes to the main thread's suggestion] Neither rule is built yet; the battle rule still waits on his yes to the three steps.
+- **The old branch `claude/chronosia-world-author-2026-12-11`: Marc said delete it, but this session cannot.** Both `git push --delete` and the GitHub API were refused from here (pushing still works). Marc can delete it on GitHub: the repository's Branches page, then the bin icon beside it. A correction: the plan said its work was on the work branch. It was not: it held the first Chronosia world bible (superseded by pass 1, whose review found 9 must-fix faults). A copy is kept at `design/chronosia/superseded/GMQ_Chronosia_World_Bible_Part1_2026-12-11.md`. The branch's last commit was 1429c082.
+
+## 12 December 2026: Chronosia's walking: which way can I go?
+
+**Marc:** "When I was playing chronosia before... at one point I crossed rivers like that, and then I was coming from a road and then I was on the other side of the river and walking into a village. It was kind of not very clear like I was going deep into the distance. And I wasn't always sure which direction I could actually walk... The roads [weren't] always that clear and if we need like a little like signal to show players like they can walk north or east or west or something like that?"
+
+**Searched first:** no earlier decision on marking ways out on painted screens. On 28 November Marc decided most screens have 3 or 4 ways out; the Prodigy notes (line ~1016) said paths and edges should show the ways out. The station has signs ("↑ Engine Bay"), and since 145 its compass words walk to the door.
+
+**Found (main thread, pictures of all 27 Chronosia screens in 146.4):**
+- 69 ways out (17 west, 16 east, 15 north into the distance, 13 south toward the viewer, 8 doors). None is marked.
+- Ways out at the left and right edges mostly have no painted path. The Bridge has four ways out, but only two show a path (the bridge, and the path into the distance).
+- Ways into the distance are the hardest to see.
+- Outdoors, up the picture is north on every screen, with one exception: from the Meter Wood you walk north into the Tortoise Grove and arrive at its west side.
+- Typed compass words work outdoors; nothing on screen says which ones lead anywhere.
+
+**Options given [Proposal]:**
+- A [pick]: a small sign at each way out, at the edge of the picture: an arrow and the place's name, like the station's signs. Typed "go north" walks there. Secret ways get no sign. Fix the Meter Wood turn so up is always north.
+- B: arrows only, shown when the child stops walking.
+- C: paint a path to every way out (new pictures from Marc); it can come later on top of A.
+- Built after 147, by the same builder, so two builders are not in Chronosia's code at once.
+- **Marc asked the main thread's opinion** ("I dunno. What is your opinion?"). The answer: A, named signs: a lost child stops exploring; it matches the station's signs; signposts fit a village; secret ways stay unmarked; names help a child follow the story. What could prove it wrong: children rushing from sign to sign and no longer looking at the pictures (watch the three students; if so, switch to B).
+- **Marc: "Yeah"** (12 December). [Decided: A] The 147 builder builds it as 147.1, after the main road: wooden-style signs with an arrow and the place's name at each way out; a door gets a name sign; shut ways keep their sign; secret ways get none until found; arrows only on the phone; typed compass words walk there; the Meter Wood → Tortoise Grove turn fixed so up is always north.
+- Later (main thread): check the other painted worlds (Tally Station, Ossaline) for the same problem, so every world shows its ways the same way.
