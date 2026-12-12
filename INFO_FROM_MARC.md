@@ -2972,3 +2972,11 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc, on the handoff (12 December):** "I don't think we need the images... the images aren't in the type of style that we want anymore. I didn't make any of those or the aliens... they were probably going to just destroy it all." Then: "None of the students have been to that world yet. They do not need any progress saved." [Decided]
   - The handoff has no pictures. It says the redesign may replace everything: the place, the story, the characters and the pictures (drawn by earlier threads in code, not Marc's style); the style wanted is Marc's painted scenes and the characters he draws.
   - What must survive: the maths Brindaro carries, Marc's sources and words, and the links other worlds depend on (the measuring tape for the lantern quest). No Brindaro save safety: no student has played it.
+
+## 12 December 2026: 147, Chronosia's main road, merged
+
+- **Merged:** 147 from the Chronosia builder (073d4de) → work branch ab1d52bb. The reward is the Weapons System (U-WS, given once; one constant, `CREWARD`). Plain minute slips use hours 2 to 10.
+- **Main thread's look at the pictures:** the board, the plate of hours, the spares, the slate, the robot dog, the held quake and Sara's hand-over read well. Numbers re-checked: the board in picture 08 (26:16 → 2:16, 10:69 → 11:09, 2:99 → 3:39, 8:75 → 9:15, 13:67 → 2:07 read as the afternoon), the log (12:49 to 5:04 PM, starts 35 to 55 minutes apart, quakes 5 to 30 minutes long), the slate.
+- **Sent back (small, with 147.1):** after a miss that is only the AM or PM mark, the Watcher's nudge sent a child with right numbers back to redo them; the week's rows were fragments ("has pages 3 and 9. Must miss"): now whole questions.
+- **Found:** `help_after_miss_test` fails two checks (misses kept after a reload; "Show me" reopens where left) on the base before 147 too. The help builder is finding which version broke it, and whether it is the game or the test.
+- **Started:** a fresh reviewer (session_0175gYCVWz1Shdo8bRzHUakQ) plays the main road as a child with no notes, retells it, and checks fit at three sizes. The preview waits for its report and 147.1 (the signs).
