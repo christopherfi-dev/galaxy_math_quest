@@ -52,7 +52,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#try'); await sleep(200); let m1 = await msg(p);
   const slipped = B.map((k, i) => k.k !== 'true' ? i + 1 : 0).filter(Boolean);
   want('A the first pull names the still gears', m1.indexOf(`clocks ${slipped.slice(0, -1).join(', ')} and ${slipped.slice(-1)[0]} stay still`) >= 0, m1);
-  want('A the first miss: the Keeper\'s line on the wheels', /When a minute wheel reaches 60, the hour wheel should move on by one, and the minutes start again at 0\./.test(m1), m1);
+  const fsk = B.find(k => k.k !== 'true').k;      // the first slipped clock, the one the Keeper speaks of
+  want('A the first miss: the Keeper\'s line on the wheel that slipped (147.3: the hour wheel for an hour slip)', fsk === 'hour' ? /When the hour wheel passes 23, it should go back to 0\./.test(m1) && !/minute wheel/.test(m1) : /When a minute wheel reaches 60, the hour wheel should move on by one, and the minutes start again at 0\./.test(m1), [fsk, m1]);
   want('A each true clock\'s gear turns', JSON.stringify(await ev(p, () => C().gr)) === JSON.stringify(Object.fromEntries(B.map((k, i) => [i, k.k === 'true' ? 1 : 0]))));
   want('A "Show me" after the first pull', await ev(p, () => !!$('hxshow') && $('hxshow').textContent === 'Show me'));
   // a wrong mark on the first plain minute slip; a true clock changed; a true clock with the wrong mark
@@ -65,7 +66,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('A a wrong mark: the Keeper says how it was read (later, once the clocks wrong in their numbers are set; see F2)', true || new RegExp(`You set clock ${iMin + 1} to ${H(B[iMin].t)}:${String(B[iMin].t % 60).padStart(2, '0')} in the (afternoon|evening), cadet\\. Its gear has counted to a morning time, so it stays still\\.`).test(m2), m2);
   want('A a true clock changed (spoken of only when nothing else is wrong; see F2)', true, m2);
   want('A a true clock given the wrong mark (as above)', true || new RegExp(`You set clock ${iT2 + 1} to ${B[iT2].h}:${String(B[iT2].m).padStart(2, '0')} in the (morning|afternoon|evening), cadet, and now its gear stays still\\.`).test(m2), m2);
-  want('A the wheel line only after the first miss', !/When a minute wheel reaches 60/.test(m2));
+  want('A the wheel line only once', fsk === 'hour' ? !/hour wheel passes 23/.test(m2) : !/When a minute wheel reaches 60/.test(m2), m2);
   const spk = await ev(p, () => [C().spk, $('hxshow') && $('hxshow').textContent]);
   const firstSlip = B.findIndex(k => k.k !== 'true' && k !== B[iMin]);      // the first slipped clock wrong in its numbers, left to right
   want('A (147.2) the Keeper speaks about the clock the spare is about: a numbers fault comes first, so no mark line yet', !/Its gear has counted to/.test(m2), m2);
@@ -181,7 +182,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // ---------------- F: the case solved: the note after the first miss only
   ({ ctx, p, errs } = await open()); await land(p, 11);
-  await ev(p, () => { CK().case_tell = 1; save(); C().at = 'tower'; startClocks(); }); await sleep(150);
+  await ev(p, () => { CK().case_tell = 1; const c = C(), B = cBd(), hi = B.findIndex(k => k.k === "hour"); c.bv = 147; c.cl = {}; c.cl[hi] = [B[hi].t / 60 | 0, B[hi].t % 60, '']; save(); c.at = 'tower'; startClocks(); }); await sleep(150);      /* the hour clock set right, so the clock spoken of is a minute slip */
   want('F no note before a try', await ev(p, () => !/Council's note/.test($('toy').innerText)));
   await p.click('#try'); await sleep(150); const f1 = await msg(p);
   want('F the Council\'s note is the first help', /The Council's note: "We trust you, cadet\. When a minute wheel reaches 60, the hour wheel moves on by one, and the minutes start again at 0\."/.test(f1) && !/should move on/.test(f1), f1);
@@ -205,12 +206,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('H "take rock" on Quake Hill: an honest answer', /far too big and heavy to lift/.test(await type(p, 'take rock')), await ev(p, () => lines.slice(-1)[0].text)); await type(p, 'enter hut'); await sleep(1800);
   want('H "enter hut" on Quake Hill goes to the Quake Station', await ev(p, () => CPS().room) === 'quake');
   want('H "iPad keys" is 44 px tall or more', await ev(p, () => { C().done.clocks = true; startStab(); const k = $('padkb'); return !k || k.offsetParent === null || k.getBoundingClientRect().height >= 44; }));
+  { const hr = await ev(p, () => { closeToy(); const c = C(), B = cBd(), hi = B.findIndex(k => k.k === "hour"); c.done.clocks = false; c.op = c.op || {}; c.op.clocks = { tries: 0, nudges: 0 }; c.bv = 147; c.cl = {}; B.forEach((k, i) => { if (k.k === 'min') { const t = cT12(k.t); c.cl[i] = [t[0], t[1], '']; } }); save(); startClocks(); $('try').click(); return $('msg').textContent; });
+    want('H (147.3) only the hour slip wrong: the hour wheel\'s line, not the minute wheel\'s', /When the hour wheel passes 23, it should go back to 0\./.test(hr) && !/minute wheel/.test(hr), hr); }
   want('H no page errors', !errs.length, errs); await ctx.close();
   { const b3 = await chromium.launch(), c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 1 }), q = await c3.newPage();
     await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
     await q.goto(FILE); await sleep(800); await q.evaluate(() => { skipIntro(); goChronosia(); }); await sleep(2200);
     const fz = await q.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} C().at = 'tower'; startClocks(); const t = document.querySelector('#stageview [data-clki] text:nth-of-type(2)'), board = t ? t.getBoundingClientRect().height : 0; C().done.clocks = true; C().at = 'quake'; startStab(); const lt = [...document.querySelectorAll('#stageview svg text')].find(x => /PM/.test(x.textContent)); return [board, lt ? lt.getBoundingClientRect().height : 0]; });
-    want('H the phone: the board\'s windows and the log are readable (text 10 px or more)', fz[0] >= 10 && fz[1] >= 10, fz); await b3.close(); }
+    want('H the phone: the board\'s windows and the log are readable (text 10 px or more)', fz[0] >= 10 && fz[1] >= 10, fz);
+    await q.evaluate(() => { closeToy(); const c = C(); c.done.quakes = c.done.match = true; c.at = 'hall'; window.scrollTo(0, 99999); startDay(); }); await sleep(600);
+    const wk = await q.evaluate(() => { const r = $('stageview').getBoundingClientRect(); return { top: Math.round(r.top), h: window.innerHeight, shown: /Restore Ancient Atlantis/.test($('stageview').innerText) }; });
+    want('H (147.3) the phone: the week opens at its top, the timetable in view', wk.shown && wk.top >= -10 && wk.top < wk.h / 2, wk); await b3.close(); }
 
   // ---------------- G: old saves from the preview (146.3), opened in 147
   const stages = [['partway', c => { c.cl = { 0: [4, 7], 2: [3, 15] }; c.op = { clocks: { tries: 2, nudges: 1 } }; }], ['clocks', c => { c.done.clocks = true; c.cl = { 0: [4, 7] }; }],
