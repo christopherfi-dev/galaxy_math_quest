@@ -178,7 +178,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const stages = [['partway', c => { c.cl = { 0: [4, 7], 2: [3, 15] }; c.op = { clocks: { tries: 2, nudges: 1 } }; }], ['clocks', c => { c.done.clocks = true; c.cl = { 0: [4, 7] }; }],
     ['turned', c => { c.done.clocks = c.done.quakes = true; c.q7 = { tries: 3, nudges: 2, charge: 1, cool: 0 }; }], ['week', c => { c.done.clocks = c.done.quakes = c.done.match = c.done.plan = true; }]];
   for (const [nm, f] of stages) {
-    const ctx0 = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 });
+    const b2 = await chromium.launch(), ctx0 = await b2.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 });      /* a fresh browser for each stage: late in a long run, headless Chromium can give a reopened page no frames (see chronosia_painted_test) */
     const o = await open(NEXT, ctx0); await sleep(3500); await ev(o.p, () => { skipIntro(); goChronosia(); }); await sleep(2000);      /* past the 142.1 save hold */
     const oldv = await ev(o.p, src => { const f = eval(src), c = C(); f(c); const logs = { 'Chronosia: Fix the clocks': c.done.clocks, 'Chronosia: the seventh quake': c.done.quakes, 'Chronosia: The Council timetable': c.done.plan }; Object.keys(logs).forEach(w => { if (logs[w]) S.log.push({ what: w, skill: 's', result: 'solved on try 1', tries: 1, need: 1 }); }); S.cards.push(GMQCards.record('C-01', 'old')); save(); return { cards: S.cards.length, bc: JSON.stringify(gmqBattleCount(S, 0)), done: JSON.stringify(c.done) }; }, f.toString());
     for (let k = 0; k < 20 && !(await ev(o.p, () => { try { return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && /C-01/.test(localStorage.getItem(x))); } catch (e) { return false; } })); k++) { await ev(o.p, () => save()); await sleep(300); }      /* the old save is in the store before its page closes */
@@ -189,7 +189,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (nm === 'partway') want('G partway: the new board, losing only what was typed', now.cl === '{}' && now.bv === 147, now);
     if (nm === 'clocks') want('G clocks done: the windows show the cadet\'s own true times', now.times.every(t => / (AM|PM)$/.test(t)), now.times);
     if (nm === 'partway') { await ev(nw.p, () => { C().at = 'tower'; startClocks(); }); await sleep(150); want('G partway: the board opens', await ev(nw.p, () => widget && widget.id === 'clocks')); }
-    want(`G ${nm}: no page errors`, !nw.errs.length, nw.errs); await ctx0.close(); }
+    want(`G ${nm}: no page errors`, !nw.errs.length, nw.errs); await ctx0.close(); await b2.close(); }
 
   await b.close(); console.log(`${n - bad.length} of ${n} passed`); console.log('RESULT:', bad.length ? 'FAIL' : 'PASS'); process.exit(bad.length ? 1 : 0);
 })();
