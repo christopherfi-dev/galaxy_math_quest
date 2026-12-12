@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Update constraintlayer.ai</title>
+<style>
+  :root { --bg: #f6f7fb; --card: #ffffff; --ink: #1d2433; --soft: #5a6477; --line: #d9deea; --code: #0f1726; --codeink: #e8eef8; --btn: #1f5fbf; --ok: #1f8a4c; --warn: #9a5b00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1420; --card: #171e2d; --ink: #e8eef8; --soft: #a7b2c6; --line: #2b354a; --code: #0a0f19; --codeink: #e8eef8; --btn: #4a8ef0; --ok: #57c98a; --warn: #f0b45a; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+  p { margin: 6px 0; }
+  .sub { color: var(--soft); margin-bottom: 18px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .num { font-weight: 700; }
+  .cmd { display: flex; gap: 8px; align-items: stretch; margin: 8px 0; }
+  code { word-break: break-all; }
+  pre { flex: 1; min-width: 0; margin: 0; background: var(--code); color: var(--codeink); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; }
+  button { flex: none; border: 0; border-radius: 8px; background: var(--btn); color: #fff; font: 600 15px -apple-system, sans-serif; padding: 0 16px; min-width: 76px; cursor: pointer; }
+  button.done { background: var(--ok); }
+  .expect { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  .small { color: var(--soft); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Update constraintlayer.ai</h1>
+  <p class="sub">12 December 2026. On the MacBook, in Bluehost's File Manager. About 10 minutes. No passwords and no server address on this page.</p>
+  <p>This puts the new design on 10 pages of the website and adds the new Student Understanding Interview pages at <code>constraintlayer.ai/student-interview/</code>. A second zip puts the old pages back if you want them.</p>
+  <p>Do one step at a time. For a Terminal step, tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints. If anything looks different from what this page says, stop and tell the chat what you see.</p>
+
+  <div class="step">
+    <p><span class="num">1.</span> Get the two zips onto the Mac. Open Terminal (Cmd + Space, type Terminal, press Enter) and paste:</p>
+    <div class="cmd"><pre>cd ~/Downloads &amp;&amp; curl -sSLO https://christopherfi-dev.github.io/galaxy_math_quest/teacher/files/site-update-2026-12-12-v3.zip &amp;&amp; curl -sSLO https://christopherfi-dev.github.io/galaxy_math_quest/teacher/files/undo-2026-12-12.zip &amp;&amp; shasum -a 256 -c &lt;&lt;&#x27;SUM&#x27;
+d77dcefadc8b211e749f5a951f55d5db1614c40c713173cf8d444ca26c2fd8d0  site-update-2026-12-12-v3.zip
+345b1f33b9cbb2b8cfd9d19cc432baa993427ca6f3996e0d426a0961c1fee946  undo-2026-12-12.zip
+SUM</pre><button type="button">Copy</button></div>
+    <p>It should print two lines: <span class="expect">site-update-2026-12-12-v3.zip: OK</span> and <span class="expect">undo-2026-12-12.zip: OK</span>. Both files are now in Downloads.</p>
+    <p class="small">Or click: <a href="files/site-update-2026-12-12-v3.zip" download>site-update-2026-12-12-v3.zip</a> (318 KB) and <a href="files/undo-2026-12-12.zip" download>undo-2026-12-12.zip</a> (78 KB). If Safari shows a folder instead of a .zip file, it unpacked it for you: use the Terminal command instead.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">2.</span> Log in to Bluehost and open cPanel's <b>File Manager</b>, the same screen as in your photos. Open the folder <code>public_html/website_52109ae3</code>.</p>
+    <p>You should see <code>about.html</code>, <code>assets</code>, <code>contact.html</code> and <code>.well-known.zip</code> among the files. If you don't see names that start with a dot, click <b>Settings</b> (top right), tick <b>Show Hidden Files</b>, and click <b>Save</b>.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">3.</span> Delete the big leftover zip. Tick <b>.well-known.zip</b> (311 MB) and nothing else, then click <b>Delete</b>. Tick <b>Skip the trash and permanently delete the files</b>, then click <b>Confirm</b>.</p>
+    <p><span class="warn">Leave the <code>.well-known</code> folder alone.</span> It keeps the site's https certificate working. Only the zip goes.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">4.</span> Upload the new zip. Still in <code>website_52109ae3</code>, click <b>Upload</b>, then choose <code>site-update-2026-12-12-v3.zip</code> from Downloads.</p>
+    <p>When the bar shows 100% (green), click <b>Go Back to "/home…/public_html/website_52109ae3"</b>, then click <b>Reload</b>. The zip is now in the list.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">5.</span> Unpack it. Click <code>site-update-2026-12-12-v3.zip</code> once to select it, then click <b>Extract</b>.</p>
+    <p>The box should show <code>/public_html/website_52109ae3</code>. Click <b>Extract File(s)</b>. Files with the same name are replaced; that's expected. Click <b>Close</b> on the list it shows.</p>
+    <p>Then select <code>site-update-2026-12-12-v3.zip</code> again and <b>Delete</b> it.</p>
+    <p>You should now see a new folder, <code>student-interview</code>.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">6.</span> Look at the live site in a private window (Safari: File, New Private Window):</p>
+    <ul>
+      <li><a href="https://constraintlayer.ai/">constraintlayer.ai</a> should open on <b>"AI shouldn't judge what doesn't matter."</b></li>
+      <li><a href="https://constraintlayer.ai/student-interview/">constraintlayer.ai/student-interview/</a> should open on <b>"Can the student explain the paper they turned in?"</b></li>
+    </ul>
+    <p>If you still see the old home page, wait a minute and reload: Bluehost sometimes holds an old copy.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">7.</span> Check every new file. Paste this into Terminal:</p>
+    <div class="cmd"><pre>while read -r h p; do g=$(curl -s -A &quot;Mozilla/5.0 (Macintosh)&quot; &quot;https://constraintlayer.ai/$p?c=$RANDOM&quot; | shasum -a 256 | cut -d&#x27; &#x27; -f1); [ &quot;$g&quot; = &quot;$h&quot; ] &amp;&amp; echo &quot;OK    $p&quot; || echo &quot;DIFF  $p&quot;; done &lt;&lt;&#x27;LIST&#x27;
+0fd6dcf52795cd3a68194e3e10c4c1644e2426199f157b5598867b213a18fae3  about.html
+e26db0e28bba51b848485d36cdd09198ddd7177f9d80bab32202bab47e46469d  assets/css/styles.css
+43049d01e7cb08ca7a6af0f8555cf3d2ddf453309b98e7a6d1c08666d0258f80  assets/js/demo.js
+40f74005909f8e0ba90b8e51ad4d6d54e22fd9e51c58785e02d44c181d7a3d81  assets/js/site.js
+d9a0c7225172e5304ed79fd61d0f81e2c25cc4a627a9973339d82502d61d83c8  contact.html
+64c1831a954ae5e75f44831a9c97aff458b8e33b52802715f448500f0d6571c0  index.html
+351ef82bbd037fbf6905f313fe6c6c4babeeec14353199f3b8224128ba026a9d  methodology.html
+a6b5d75454a9841e5cf2cc12a68c4ee91c4b0c36cd5fc72f289f3f8078e5d40d  research.html
+360e9b62c601ba1720512dba148b8a23264aecaf35b8cc4cbbdd316f5668dff2  research/bias-elimination-evidence/index.html
+9b4a3a878bc57f8e6aab4cbf0f4ad684ecdebb23e5b5f9c8388a6f0c2a457535  research/bias-elimination/index.html
+4498aa01d03b370b83142ded6022f20e33d147b924f31a0dd7f6a39a80b22789  research/moonshot-bias-audit/index.html
+17c61ec87a9180466a2ef6e7521f1c0a401ce1f7704d8292e9ca9b69b13aea30  services/bias-elimination.html
+4f4a880b021e89dfa6e9aa3bb6ba9fa14c2707a5e3e24359959a9f47f6e24598  services/index.html
+28678612238ff0c05659f07872e7f6b9da73784229f8a4744cbf44551e9eed12  assets/css/student-interview.css
+ac2c7504f5b2d7460d77911a31475f40d0b26a366268c9d54e095adf518fc7fa  student-interview/index.html
+69aa627ae19377c15ddddeca73eaf6cac7baf6a34d7621df87779b7db96f4d8a  student-interview/how-we-tested.html
+acc983c303c83d74436ad8b2963bc7afaaabb6549a8eaf1a4bd73a461d935129  student-interview/sample-record.html
+7552988e179934eb793d010ef9c9cd3fe2e2699ffbccdf3abb56c4fa9becf0f0  sitemap.xml
+LIST</pre><button type="button">Copy</button></div>
+    <p>It should print 18 lines, each starting with <span class="expect">OK</span>. If any start with DIFF, wait a minute and run it again. Still DIFF: paste the lines into the chat.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">8.</span> Tell the chat <b>"uploaded"</b>. Claude checks the live files too, then saves this version as the website's backup.</p>
+  </div>
+
+  <h2>To undo</h2>
+  <p>Do steps 4 and 5 with <code>undo-2026-12-12.zip</code> instead. It puts the 10 old pages back. To take the interview pages down too, tick the <code>student-interview</code> folder and <b>Delete</b> it. The new <code>assets</code> files can stay: the old pages don't use them.</p>
+  <p class="small">Never paste a password or the server's address into a chat.</p>
+</main>
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      var done = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+  });
+  function fallback(text) { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); }
+</script>
+</body>
+</html>
