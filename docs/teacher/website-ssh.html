@@ -69,10 +69,10 @@
   <div class="step">
     <p><span class="num">5.</span> Teach the Mac the short name <code>clr</code>. It asks two things, which you type yourself. They are never written on this page.</p>
     <ul>
-      <li><b>Server:</b> the part of your cPanel address bar before <code>:2083</code>.</li>
+      <li><b>Server:</b> the name in your cPanel address bar, between <code>https://</code> and <code>:2083</code>. If you type more than the name, the command trims it.</li>
       <li><b>cPanel username:</b> in cPanel's right-hand panel, under Current User.</li>
     </ul>
-    <div class="cmd"><pre>grep -qx &#x27;Host clr&#x27; ~/.ssh/config 2&gt;/dev/null &amp;&amp; echo &quot;clr already exists&quot; || { mkdir -p ~/.ssh &amp;&amp; printf &quot;Server: &quot; &amp;&amp; read S &amp;&amp; printf &quot;cPanel username: &quot; &amp;&amp; read U &amp;&amp; printf &#x27;\nHost clr\n  HostName %s\n  User %s\n  Port 22\n  IdentityFile ~/.ssh/bluehost_clr\n  IdentitiesOnly yes\n&#x27; &quot;$S&quot; &quot;$U&quot; &gt;&gt; ~/.ssh/config &amp;&amp; echo &quot;Added clr&quot;; }</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>grep -qx &#x27;Host clr&#x27; ~/.ssh/config 2&gt;/dev/null &amp;&amp; echo &quot;clr already exists&quot; || { mkdir -p ~/.ssh &amp;&amp; printf &quot;Server: &quot; &amp;&amp; read S &amp;&amp; S=${S#*://} &amp;&amp; S=${S%%[/:]*} &amp;&amp; printf &quot;cPanel username: &quot; &amp;&amp; read U &amp;&amp; printf &#x27;\nHost clr\n  HostName %s\n  User %s\n  Port 22\n  IdentityFile ~/.ssh/bluehost_clr\n  IdentitiesOnly yes\n&#x27; &quot;$S&quot; &quot;$U&quot; &gt;&gt; ~/.ssh/config &amp;&amp; echo &quot;Added clr&quot;; }</pre><button type="button">Copy</button></div>
     <p>It should print <b>Added clr</b>. If it says "clr already exists", tell the chat.</p>
   </div>
 
@@ -83,6 +83,8 @@
     <div class="cmd"><pre>ssh -o ConnectTimeout=15 $S &#x27;echo ok; ls public_html/website_52109ae3 | head -3&#x27;</pre><button type="button">Copy</button></div>
     <p>It should print <b>ok</b>, then <code>about.html</code>, <code>api</code>, <code>assets</code>. <b>Then go to step 8.</b></p>
     <p><span class="warn">If it says "Permission denied" or asks for a password:</span> press Ctrl + C. The key isn't authorized yet: do the last line of step 4 again, then this test again.</p>
+    <p><span class="warn">If it says "Could not resolve hostname https://&hellip;":</span> the server name was saved with <code>https://</code> in front of it. This removes that and tests again. The first time, type <b>yes</b> if it asks.</p>
+    <div class="cmd"><pre>sed -i &#x27;&#x27; -E &#x27;/^Host clr$/,/^Host /s#^(  HostName )https?://([^/:]*).*$#\1\2#&#x27; ~/.ssh/config &amp;&amp; ssh -o ConnectTimeout=15 clr &#x27;echo ok; ls public_html/website_52109ae3 | head -3&#x27;</pre><button type="button">Copy</button></div>
   </div>
 
   <div class="step">
@@ -92,15 +94,15 @@
   </div>
 
   <div class="step">
-    <p><span class="num">8.</span> Let Claude use the Mac. In the Claude desktop app: <b>Settings → Claude Code → Remote Control</b>. Share a new empty folder, such as <code>constraintlayer</code> in Documents.</p>
-    <p>Then tell the chat <b>"SSH works, folder shared"</b>. Claude asks to connect, and you approve it on the Mac. If that page has no way to add a folder, tell the chat that instead.</p>
+    <p><span class="num">8.</span> Done. SSH works once step 6 prints <b>ok</b>. Nothing needs installing on the Mac.</p>
+    <p>Now put the new pages up: <a href="website-upload.html#terminal">Update constraintlayer.ai, section B, From Terminal</a>.</p>
   </div>
 
   <h2>Updating the website itself</h2>
   <p>This page doesn't change the website. To put the new pages up, use <a href="website-upload.html">Update constraintlayer.ai</a>. You can do that first: it doesn't need SSH.</p>
 
   <h2>What changes after this</h2>
-  <p>Nothing on the website yet. From the next change on, Claude can upload from your Mac: it backs up the files first, uploads only what changed, and checks the live pages. You approve it on the Mac each time. File Manager still works as before.</p>
+  <p>Nothing on the website yet. From now on, each website update gets its own page here with Terminal commands to copy: a backup first, then the upload, then a check of the live pages. File Manager still works as before.</p>
   <p class="small">Never paste the key file without .pub, a password, or the server's address into a chat.</p>
 </main>
 <script>
