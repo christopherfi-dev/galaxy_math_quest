@@ -108,6 +108,13 @@ These are in `design/chronosia/chronosia_visible_things.json`, synced into the g
 - **The spare wheels and the slate** answer at, under, behind, in and take while they are out (`cTypedExtra`). Afterwards, "spare" gives "The Keeper keeps the spare wheels now."
 - **The Watcher** loses the typed word "man".
 
+### 1.6b Found in the play as a child, and fixed
+- The lines and the button say "pull the lever", but no lever was drawn. The board's picture now has a brass lever with a red knob, at its right edge. Typed, the lever answers look at, under, behind and in, and "pull lever" opens the board.
+- "take plate", "turn crank" and the like said "You do not see that here." Now:
+  - the valley plates and the plate of hours say they are fixed;
+  - the number wheels say they are behind each clock's glass;
+  - the crank says it will not move for the cadet, because the Watcher keeps one hand near it. [Proposal lines]
+
 ### 1.7 Removals
 - the "Maths word" boxes: minute, mission and timetable;
 - "A stretch": the board and the timetable;
@@ -133,7 +140,35 @@ These are in `design/chronosia/chronosia_visible_things.json`, synced into the g
 ---
 
 ## 3. Tests
-RESULTS_PLACEHOLDER
+**Ran, and passed** (on this branch, after the last change to the game, unless marked):
+- `checks/chronosia_board_rule_check.js` (new): PASS.
+  - 10,000 seeds: the rule holds, and no minute slip has hour 1.
+  - The model of the board: 17,280,000 entries tried (every hour 0 to 29, minute 0 to 99 and mark, on every clock of 400 boards). Exactly the right 7,341 passed.
+  - Marc's eight with 2:90 give exactly the addendum's part 7 list.
+  - The spare rule agrees with an independent version on 20,000 random states.
+- `checks/chronosia_main_road_test.js` (new): 76 of 76. It plays the main road as a cadet:
+  - wrong answers, a wrong mark, a true clock changed, a true clock with the wrong mark;
+  - "Show me" and a spare done together, with a miss inside it;
+  - typed looks, a reload, the AM miss, a refused time, the crank, the nudges and the slate;
+  - the held quake, the evening, the week's miss lines and the robot dog;
+  - the reward given once after a replay and a reopen, and the case's note only after a miss;
+  - old 146.3 saves opened in 147 at four stages.
+- `chronosia_test` (updated to the new board, lines and Weapons System): PASS.
+- `chronosia_story_test` (updated to pass 4's lines): PASS.
+- `chronosia_painted_test`: 279 checks passed. `chronosia_walk_test`: ALL PASSED. `chronosia_links_test`: PASS. `chronosia_painted_near_test`: PASS. `chronosia_climber_help_test`: PASS.
+- `case_test`, `time_wisps_test`: PASS. These two, and the five painted, walk, links, near and climber tests above, ran before the switch to the Weapons System and the hours 2 to 10 change. Those changes touch only the board rule, the landing line and the week's reward. The tests that check those were run again after them.
+- `every_verb_test`, `save_guard_test`, `parse_check`: PASS.
+- `words_after_use_test` (updated: one Chronosia "Maths word" box is left, on the tortoise and cougar steps, which are not on the main road): PASS.
+- `server_battle_count_check`: 5,001 games compared, 0 differ.
+- `chronosia_vis_sync`: the game's CVIS is the visible-things list.
+
+**Ran, and failed before 147 too:** `help_after_miss_test` fails two checks at the station ("after a reload, the misses are kept"; "Show me again opens where the child left it", the bags example). It fails the same way on the 146.4 base commit, run in a separate worktree. The runs were under CPU load, so it may be the reopen problem below.
+
+**Seen under load:** a reopened page can boot from an empty store when other tests load the CPU (the 142.5 problem). The main road test reloads up to three times, as a child would. It is not new in 147, but a child on a busy iPad could meet it.
+
+**Pictures:** 89 in `proposals/pictures_147/`, at 1180x745, 820x1180 and 390x844 (deviceScaleFactor 1), with the words on each in `WORDS.txt`. The script is `checks/chronosia_147_pictures.js`. All five spares are shown on the iPad; the 24:10 spare is shown at all three sizes.
+
+**Not run:** the rest of the full suite in `checks/RUN_ALL.md` (the station, the other planets). Nobody has read the lines aloud to a child, and no child has played it.
 
 ---
 

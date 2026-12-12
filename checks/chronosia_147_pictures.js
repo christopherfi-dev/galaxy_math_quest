@@ -19,7 +19,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)), report = [];
     await p.click('#set'); await sleep(100); await p.click('#try'); await sleep(200); await shot('05_board_first_miss');
     await p.click('#try'); await sleep(200); await shot('06_board_second_miss_offer');
     for (const k of ['sp2410', 'sp162', 'sp1320', 'sp750', 'sp640']) { if (sz !== 'ipad' && k !== 'sp2410') continue; await p.evaluate(k => { HX().ex[k] = { k: 0, h: {} }; HXEX[k](() => startClocks()); }, k); await shot(`07_spare_${k}_i`); await p.click('#hxnext'); await sleep(150); await shot(`07_spare_${k}_we`); await p.evaluate(() => { closeToy(); delete C().spOut; }); }
-    await p.evaluate(() => { const c = C(); c.cl = {}; cBd().forEach((k, i) => { if (k.k !== 'true') c.cl[i] = [cT12(k.t)[0], k.t % 60, '']; }); c.plate = 1; save(); startClocks(); }); await shot('08_board_all_set_with_plate');
+    await p.evaluate(() => { const c = C(); c.cl = {}; cBd().forEach((k, i) => { if (k.k !== 'true') c.cl[i] = [cT12(k.t)[0], k.t % 60, '']; }); c.plate = 1; delete c.gr; save(); startClocks(); }); await shot('08_board_all_set_with_plate');
     await p.click('#try'); await sleep(500); await read(); await shot('09_clocks_won');
     await p.evaluate(() => { const c = C(); c.at = 'quake'; CPS().room = 'quake'; CPAINT.api.place('quake', CPAINT.api.ROOMS.quake.start.x, CPAINT.api.ROOMS.quake.start.y); save(); }); await sleep(600); await read();
     await p.evaluate(() => cpSay(cWatcher())); await shot('10_watcher_first');

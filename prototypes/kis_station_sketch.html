@@ -8499,6 +8499,7 @@ function cBoardSvg(sel) { const c = C(), B = cBd(), gr = c.gr || {}, W = 400, ro
       + `<rect x="${x - 34}" y="${y - 11}" width="68" height="24" rx="4" fill="#2b2418"/><text x="${x}" y="${y + 6}" font-size="${tx.length > 7 ? 13 : 15}" font-family="Chakra Petch, sans-serif" font-weight="700" text-anchor="middle" fill="#ffd48a">${tx}</text>`
       + `<rect x="${x - 22}" y="${y + 42}" width="44" height="8" rx="2" fill="#c9a94a"/>`
       + `<g transform="translate(${x + 26},${y + 24})">${g === 1 ? '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="1" fill="freeze" additive="sum"/>' : ''}${tooth}<circle r="9" fill="${g === 1 ? '#6fd08a' : g === 0 ? '#7d7466' : '#b08d3c'}" stroke="#3b2a1a" stroke-width="1.5"/><circle r="2.5" fill="#3b2a1a"/></g></g>`; });
+  s += `<g aria-hidden="true"><rect x="390" y="96" width="8" height="70" rx="3" fill="#8a6d2a"/><line x1="394" y1="130" x2="394" y2="86" stroke="#c9a94a" stroke-width="5" stroke-linecap="round"/><circle cx="394" cy="84" r="6" fill="#b3261e"/></g>`;      /* [147] the lever the lines name (pass 4: "You pull the lever") */
   if (c.plate) s += `<rect x="40" y="246" width="320" height="78" rx="6" fill="#c9a94a" stroke="#8a6d2a" stroke-width="3"/>${['Before 12 noon, the hours are the morning.', 'After 12 noon, the hours go on: 13, 14,', 'and up to 23. After 23 comes 0.'].map((l, j) => `<text x="200" y="${270 + j * 21}" font-size="13.5" text-anchor="middle" fill="#3b2a1a" font-weight="700">${l}</text>`).join('')}`;
   return s + '</svg>'; }
 function startClocks(sel, note) { const c = cBdMig(); if (c.done.clocks) return; const B = cBd(); widget = { kind: 'cq', id: 'clocks', open: 1 }; const s0 = sel == null ? -1 : sel, o = cOp('clocks'), e0 = s0 >= 0 ? c.cl[s0] : null;
@@ -15432,6 +15433,14 @@ function cTypedExtra(verb, prep, rest) { const c = C(), r = CPS().room, has = ws
   if (r === 'quake' && has(['slate', 'chalk', 'skipping'])) { if (!c.slate) return c.done.quakes && HX().ex.slate ? 'The Watcher has the slate back now.' : null;
     if (verb === 'take' || verb === 'get' || verb === 'hold') return 'You carry the slate while you work.';
     return { at: 'The Watcher\'s old slate. In chalk: skip 2:45 to 2:46; rest until 2:48; skip until 2:50; rest until 2:52; skip until 2:55.', under: 'Turned over, the slate is blank.', behind: 'Behind it, the stone wall of the station.', in: 'The chalk is old and smudged, but every time is clear.' }[P] || null; }
+  /* the board's lever, the plate of hours, the number wheels and the crank answer the doing words too [147; Proposal lines] */
+  const act = ['take', 'get', 'pull', 'push', 'turn', 'use', 'move', 'open', 'hold'].indexOf(verb) >= 0;
+  if (r === 'tower' && has(['lever'])) { if (verb === 'look' || !verb) return { at: 'A brass lever at the side of the board, with a red knob. Pulling it tries the gears.', under: 'Under the lever, the edge of the board.', behind: 'Behind it, the big brass gears.', in: 'It is solid brass.' }[P || 'at'] || null;
+    if (act) { if (c.done.clocks) return 'You pull the lever. Every gear turns.'; startClocks(); return 'You step up to the board. The lever is beside it.'; } }
+  if (r === 'tower' && act && (has(['hours']) || rest.join(' ').indexOf('plate of hours') >= 0 || rest.join(' ') === 'brass plate')) return 'The plate of hours is fixed to the floor under the board.';
+  if (r === 'tower' && act && has(['plate', 'plates'])) return 'The little brass plates are fixed to the board.';
+  if (r === 'tower' && act && has(['wheel', 'minute', 'hour'])) return 'The number wheels are behind each clock\'s glass. The board sets them.';
+  if (r === 'quake' && act && has(['crank'])) return c.done.quakes ? 'The crank stays still. The Watcher is asleep, one hand still near it.' : 'The crank will not move for you. The Watcher keeps one hand near it, ready.';
   return null; }
 function cpVisLook(prep, rest) { const t = cpVisThing(rest); return t ? cpVisLine(t, { at: 3, under: 4, behind: 5, in: 6 }[prep]) : null; }
 /* typed words while the painted screens show [the map of squares' words still work; directions follow the screen's ways out] */
