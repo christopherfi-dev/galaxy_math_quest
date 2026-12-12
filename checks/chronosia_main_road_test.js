@@ -111,14 +111,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const dial = async (a, b2, c2, d, ma, mb) => { for (const [id, v] of [['ah', a], ['am', b2], ['bh', c2], ['bm', d]]) await p.fill('#' + id, v); await p.click(`#toy .cmk[data-d="a"][data-mk="${ma}"]`); await p.click(`#toy .cmk[data-d="b"][data-mk="${mb}"]`); await p.click('#try'); await sleep(250); return msg(p); };
   const s1 = await dial('5', '34', '6', '09', 'AM', ''), ch1 = await ev(p, () => C().q7.charge);
   want('B AM misses with its own line, and spends no charge', /^You set the Stabilizer for the morning, and the morning is long past\. It stays still\./.test(s1) && ch1 === 3, [s1, ch1]);
-  want('B the first nudge comes after the miss', /Look at one quake\. How long did it last\?/.test(s1), s1);
+  want('B a miss that is only the mark: the line alone, no nudge (147.1)', !/Look at one quake/.test(s1), s1);
   const s2 = await dial('25', '34', '6', '09', '', '');
   want('B a time no clock can show is refused', s2 === 'That is not a time a clock can show.', s2);
   const s3 = await dial('5', '30', '18', '09', '', '');
-  want('B early: the burnout, the crank back to 5:04, the next nudge', /It burns out before the quake begins\. The Watcher turns the Stabilizer's crank\. Time winds back to 5:04, and the Keeper holds the great clock again\./.test(s3) && !/Too early/.test(s3) && /Write down how long each quake lasted/.test(s3), s3);
+  want('B early: the burnout, the crank back to 5:04, the first nudge', /It burns out before the quake begins\. The Watcher turns the Stabilizer's crank\. Time winds back to 5:04, and the Keeper holds the great clock again\./.test(s3) && !/Too early/.test(s3) && /Look at one quake\. How long did it last\?/.test(s3), s3);
   const s4 = await dial('5', '34', '6', '20', '', 'PM');
   want('B off too late: the burnout\'s own shake', /burns out with one last shake of its own\./.test(s4) && !/Too long/.test(s4), s4);
-  want('B the second miss offers the slate', await ev(p, () => $('hxshow') && $('hxshow').textContent === 'Do one together'));
+  want('B the second miss in the numbers offers the slate (the mark-only miss does not count)', await ev(p, () => $('hxshow') && $('hxshow').textContent === 'Do one together'));
   await p.click('#hxshow'); await sleep(250); await shot(p, 'B_slate');
   want('B the slate, looked at, while it is out', /^The Watcher's old slate\. In chalk: skip 2:45 to 2:46;/.test(await ev(p, () => cTypedExtra('look', null, ['slate']))) && await ev(p, () => cTypedExtra('look', 'under', ['slate'])) === 'Turned over, the slate is blank.');
   await walk(); want('B back at the Stabilizer, the slate stays in the picture', await ev(p, () => widget && widget.kind === 'stab' && /old slate/.test($('stageview').innerHTML)));
@@ -169,6 +169,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('F no note before a try', await ev(p, () => !/Council's note/.test($('toy').innerText)));
   await p.click('#try'); await sleep(150); const f1 = await msg(p);
   want('F the Council\'s note is the first help', /The Council's note: "We trust you, cadet\. When a minute wheel reaches 60, the hour wheel moves on by one, and the minutes start again at 0\."/.test(f1) && !/should move on/.test(f1), f1);
+  await ev(p, () => { CK().case_tell = 0; const c = C(); c.op.clocks = { tries: 0, nudges: 0 }; c.cl = {}; cBd().forEach((k, i) => { if (k.k !== 'true') { const t = cT12(k.t); c.cl[i] = [t[0], t[1], k.t < 720 ? 'PM' : 'AM']; } }); save(); startClocks(); }); await sleep(150);
+  await p.click('#try'); await sleep(150); const f2 = await msg(p);
+  want('F2 a board miss that is only marks: the Keeper says how it was read, and no wheel line', /Its gear has counted to/.test(f2) && !/When a minute wheel reaches 60/.test(f2), f2);
   want('F no tips for cut steps', await ev(p, () => !CQHELP.match && !CQHELP.tortoise && !CQHELP.cougar)); await ctx.close();
 
   // ---------------- G: old saves from the preview (146.3), opened in 147
