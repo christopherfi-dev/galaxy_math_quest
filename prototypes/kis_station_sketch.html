@@ -14890,7 +14890,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     if (els.close.classList.contains('show')) { closeUp(); return; }
     var p = toLogical(ev), x = p[0], y = p[1];
     if (y >= BAR) return;                                // the bar belongs to the game
-    { var sel = rooms[S.room], small = window.innerWidth < 600; if (sel && sel._signs) for (var si = 0; si < sel._signs.length; si++) { var sg = sel._signs[si], hb = small ? sg.hitSmall : sg.hit; if (inBox(x, y, hb) && !(HOST && HOST.drawOn && !HOST.drawOn('wsign', S, sg))) { var eb = sg.exitBox; x = (eb[0] + eb[2]) / 2; y = (eb[1] + eb[3]) / 2; break; } } }      // [147.1] a tap on a sign walks to its way out
+    { var sel = rooms[S.room], small = window.innerWidth < 600; if (sel && sel._signs) for (var si = 0; si < sel._signs.length; si++) { var sg = sel._signs[si], hb = small ? sg.hitSmall : sg.hit; if (inBox(x, y, hb) && !(HOST && HOST.drawOn && !HOST.drawOn('wsign', S, sg))) { if (tapSpotId(sg.exitId)) return; } } }      // [147.1] a tap on a sign goes through its own way out
     var mk = hitMate(x, y); if (mk && HOST && HOST.mateTap) { HOST.mateTap(mk); return; }      // [124.18] a classmate
     var k = hitThing(x, y);
     if (k) {
@@ -14905,16 +14905,20 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       var sp = spots[i];
       if (sp.when && !sp.when(S)) continue;
       if (inBox(x, y, sp.box) && RV.view) { if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); return; }   // [8 December] a view: no walking
-      if (inBox(x, y, sp.box)) {
+      if (inBox(x, y, sp.box)) { tapSpot(sp); return; }
+    }
+    walkTo(x, y);
+  }
+  // [147.1] a way out (or any spot), as a tap on it: a sign, or a typed direction, reaches exactly this one
+  function tapSpotId(id) { var sp = ROOMS[S.room].spots.find(function (s) { return s.id === id; }); if (!sp || (sp.when && !sp.when(S)) || busy) return false; if (ROOMS[S.room].view) { if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); return true; } tapSpot(sp); return true; }
+  function tapSpot(sp) {
+      {
         walkTo(sp.stand[0], sp.stand[1], function () { S.face = sp.face;
           var shut = (sp.sealed && !(S.lit && S.doorsOpen)) || !!(sp.exit && HOST && HOST.shut && HOST.shut(sp.id, S)) || !!(sp.exit && sp.gate && !gateOpen(sp.gate));   // [8 December] a gate: a way the story holds shut   // [HOST] the game may hold a way shut too   // a sealed way (the Observatory door, the cargo door) opens with the power and the story
           if (sp.exit && shut) showSpot(sp.id);
           else if (sp.exit && sp.door) { busy = true; var wait = doorSet(S.room, sp.door, true); setTimeout(function () { busy = false; goThrough(sp.exit, sp.door); }, wait + 120); }
           else if (sp.exit) goThrough(sp.exit); else showSpot(sp.id); });
-        return;
       }
-    }
-    walkTo(x, y);
   }
 
   // ---------- the desk: words and buttons ----------
@@ -15291,7 +15295,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     get state() { return S; }, ROOMS: ROOMS, THINGS: THINGS, walkable: walkable, findPath: findPath, bayTemp: bayTemp, tankQuarters: tankQuarters, WORLD: WORLD, darkTimes: darkTimes, setLit: function (v) { S.lit = v; applyLight(); drawReadout(); },
     frameTimes: frameTimes, workTimes: workTimes, walkTo: walkTo, get walking() { return !!walk; }, get busy() { return busy; },
     dressBoxes: dressBoxes, KX8: KX8, depthH: depthH, doorSet: doorSet, get bookPx() { return els.bookbox._px; }, LIGHT: LIGHT, floorRGB: floorRGB, lightMul: lightMul, ALIVE: ALIVE, cadetEl: function () { return cadet; },
-    tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); },
+    tapSpot: function (id) { return tapSpotId(id); }, tapAt: function (x, y) { var r = els.stage.getBoundingClientRect(); onTap({ clientX: r.left + x * view.scale, clientY: r.top + y * view.scale }); },
     talk: talkPerson, people: PEOPLE, peopleMeta: CPMETA,      // [129]
     setMates: setMates, matesAt: matesAt, nearestWalk: nearestWalk, cadetSpec: mateSpec      // [124.18] classmates in this room
   };
@@ -15428,7 +15432,7 @@ function cSigns(R, pbox) { if (R.world !== 'chrono' || R.inside || R.view) retur
     const label = arrow ? (side === 'right' ? `${name} ${arrow}` : `${arrow} ${name}`) : name, w = Math.round(44 + (arrow ? 56 : 0) + name.length * FS * 0.56), ws = arrow ? 190 : w;
     const at = (cx, cy, ww) => side === 'left' ? [14, cy - H / 2, 14 + ww, cy + H / 2] : side === 'right' ? [1986 - ww, cy - H / 2, 1986, cy + H / 2] : [cx - ww / 2, cy - H / 2, cx + ww / 2, cy + H / 2];
     const bx = (b[0] + b[2]) / 2, base = side === 'left' || side === 'right' ? [bx, Math.max(90, b[1] - 60)] : side === 'up' ? [bx, b[1] - 50] : side === 'down' ? [bx, 905] : [b[2] + 30 + w / 2 > 1986 ? b[0] - 30 - w / 2 : b[2] + 30 + w / 2, b[1] + 50];
-    let pick = null; for (const [dx, dy] of [[0, 0], [0, -90], [0, -180], [160, 0], [-160, 0], [0, 90], [260, -90], [-260, -90], [0, -270]]) { const c = [base[0] + dx, Math.min(925, Math.max(50, base[1] + dy))], f = at(c[0], c[1], w);
+    let pick = null; for (const [dx, dy] of [[0, 0], [0, -90], [0, -180], [160, 0], [-160, 0], [0, 90], [260, -90], [-260, -90], [0, -270], [0, 180], [0, -360], [0, -450], [0, 270], [0, -540]]) { const c = [base[0] + dx, Math.min(925, Math.max(50, base[1] + dy))], f = at(c[0], c[1], w);
       if (f[0] < 8 || f[2] > 1992) continue; if (!hits(f, avoid)) { pick = c; break; } }
     const c = pick || base, full = at(c[0], c[1], w), small = (q => arrow ? [q[0], (q[1] + q[3]) / 2 - 75, q[2], (q[1] + q[3]) / 2 + 75] : q)(at(c[0], c[1], ws)),      /* the phone's board: 190 by 150, the arrow only */ grow = (q, m) => { const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, hw = Math.max(m, q[2] - q[0]) / 2, hh = Math.max(m, q[3] - q[1]) / 2; return [cx - hw, cy - hh, cx + hw, cy + hh]; };
     out.push({ kind: 'wsign', id: 'sg_' + s.id, exitId: s.id, to: e.to, side, label, arrow: arrow || name, name, fs: FS, full, small, hit: grow(full, 124), hitSmall: grow(small, 200), exitBox: b, secret: CSECRET[s.id] || null, clash: !pick, z: 950 }); });
@@ -15483,7 +15487,7 @@ function cpTyped(verb, rest, tk, text, out0) { const c = C(), api = CPAINT.api; 
   if (verb === 'leave' && c.at === 'map') return out('To leave Chronosia, type fly.');      /* DRAFT */
   const dir = CDIR[tk[verb === 'go' ? 1 : 0]];
   if (dir && (!verb || verb === 'go') && c.at === 'map') { const R = api.ROOMS[CPS().room], ex = R.spots.filter(s => s.exit && !CPPLACE[s.exit.to] && (dir[0] ? s.exit.dx === dir[0] : s.exit.dy === dir[1]))[0];
-    if (!ex) return out('There is no way on in that direction.'); api.tapAt((ex.box[0] + ex.box[2]) / 2, (ex.box[1] + ex.box[3]) / 2); return out(`You walk ${tk[verb === 'go' ? 1 : 0]}.`); }
+    if (!ex) return out('There is no way on in that direction.'); if (!(api.tapSpot && api.tapSpot(ex.id))) api.tapAt((ex.box[0] + ex.box[2]) / 2, (ex.box[1] + ex.box[3]) / 2);      /* [147.1] the exact way out, not whatever is drawn over its middle */ return out(`You walk ${tk[verb === 'go' ? 1 : 0]}.`); }
   const prep = tk.indexOf('under') >= 0 ? 'under' : tk.indexOf('behind') >= 0 ? 'behind' : /\b(in|inside|into)\b/.test(text) && verb === 'look' ? 'in' : null;
   { const x = cTypedExtra(verb, prep, rest); if (x) return out(x); }      /* [147] the spare wheels and the slate, while they are out */
   if (verb === 'look' && prep) { const v = cpVisLook(prep, rest); if (v) { const vt = cpVisThing(rest); if (vt && CPS().room === 'tower' && ((vt[0] === 'board' && prep === 'under') || vt[0] === 'plateHours')) { C().plate = 1; save(); } return out(v); } }
