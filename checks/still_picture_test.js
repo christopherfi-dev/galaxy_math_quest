@@ -82,7 +82,13 @@ const path = require('path');
     await p.evaluate(() => startShort()); await step('a Voltara number task', { task: true, pad: true });
     await p.click('#leave'); await step('the Voltara task left');
     await p.evaluate(() => goChronosia()); await p.waitForTimeout(500); verbs0 = (await look()).verbs; await step('on Chronosia');
-    await p.evaluate(() => startBook(1)); await step('the Council book open', { task: true });
+    await p.evaluate(() => startBook(1)); await step('the Council book open', { task: true, noq: true });
+    { /* [147.4.1] since 147.2 the book's page is drawn in the picture (class "bookpage art"; Marc: the picture shows the task); the desk holds the eyebrow and the three buttons */
+      const bk = await p.evaluate(() => { const pg = document.querySelector('.bookpage'), st = document.querySelector('.stage'), d = $('toy'); if (!pg || !st) return null; const r = pg.getBoundingClientRect(), s = st.getBoundingClientRect(), fs = parseFloat(getComputedStyle(pg).fontSize);
+        return { inPic: r.width > 0 && r.height > 0 && r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 && r.bottom <= innerHeight, text: /Council of Timekeepers/.test(pg.innerText), fs, btns: [...d.querySelectorAll('button')].map(b => b.textContent.replace(/[«»]/g, '').trim()) }; });
+      if (!bk || !bk.inPic) bad.push(`${name}: the Council book open: the page is not in the picture area`);
+      if (bk && (!bk.text || bk.fs < 12)) bad.push(`${name}: the Council book open: the page cannot be read (${bk && bk.fs}px)`);
+      if (bk && !['Back', 'Next', 'Close the book'].every(t => bk.btns.includes(t))) bad.push(`${name}: the Council book open: the desk does not hold Back, Next and Close the book: ${bk.btns.join(' | ')}`); }
     await p.click('#leave'); await step('the book closed');
     // Planet Xylophora: walking with the camera, the survey post (a number), marking a floor, the order board
     await p.evaluate(() => goXylophora()); await p.waitForTimeout(600); verbs0 = (await look()).verbs; await step('on Xylophora');

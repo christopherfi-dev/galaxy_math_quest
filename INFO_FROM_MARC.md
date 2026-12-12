@@ -3014,3 +3014,6 @@ These are Marc's words, tidied. They are not on the form above.
   - `finds_test` passes before 147. Since 147.2, Hint beside an unfinished find (the burrow) names the main road instead of the find. A real change: sent to the Chronosia builder as 147.5 [Proposal, the main thread's]: a find the child stands beside comes first, then the main road, then the rest ("The Cougar Rock needs you" stays behind the main road, as the reviewer asked).
   - `server_zip_test`: the known step waiting on Marc's A or B.
   - The three out-of-date tests went back to the help builder (tests only).
+
+- **12 December: 147.4.1 (the help-after-a-miss builder; tests only).** Three out-of-date tests were brought up to date: still_picture (the Council book now fills the picture), standards_build_split (the skin's win comes in two parts) and words_fold (past the start screen after a reload). Each passes twice in a row. finds_test (the Chronosia builder's) and server_zip_test (waiting on Marc) were left alone.
+

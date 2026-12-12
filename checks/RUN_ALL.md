@@ -744,3 +744,7 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
     - `standards_build_split_test`: the cutters' reason line;
     - `still_picture_test`: the Council book question;
     - `words_fold_test`: the Teacher switch.
+- **147.4.1 (12 December, the help-after-a-miss builder; tests only).** Three tests were out of date; the game was right. All three pass twice in a row.
+  - `still_picture_test`: since 147.2 the Council book's page is drawn in the picture. The step now checks that the page is inside the picture area and readable (12 px or more), and that the desk holds Back, Next and Close the book.
+  - `standards_build_split_test`: since 144.3 the skin's win comes in two parts. The step now reads every part, as "Go on" shows it.
+  - `words_fold_test`: since 144.1 a game with no progress is never saved, so after the reload it opens on the start screen. The test now goes past it, then checks the Teacher switch's rows.
