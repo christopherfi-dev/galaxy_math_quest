@@ -3005,3 +3005,6 @@ These are Marc's words, tidied. They are not on the form above.
   - chronosia_painted_test on 147.3, run alone: PASS (279 checks).
 - **The reopen test fixes merged** (the Chronosia builder, 02e47b2 → e213d5b2; tests only): Chronosia's main road, painted and signs tests write the four switches once per tab, and confirm a save from a second plain page (`checks/store_probe.html`) before closing; the reload-retry loop is gone, so a real loss fails. Main thread: part G run 3 times in a row, 45/45 PASS. The builder: main road 109/109, painted 279/279 three runs in a row, signs 541/541.
 - **Sent to the help builder:** the same fix for the other tests with that pattern (about 30: arrive_and_cards, every_verb, galactic_trade, lengthar, live_room and others), tests only, each run twice in a row.
+
+- **12 December: 147.4, the reopen sweep (the help-after-a-miss builder; tests only).** 68 tests now never write the store at start-up unless a switch really changed. Three tests wait until a second page sees the newest save before reading it. 63 pass twice in a row. 5 fail as on the base: finds, server_zip, standards_build_split, still_picture and words_fold (their own lines, not a lost save).
+
