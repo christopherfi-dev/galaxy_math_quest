@@ -20,7 +20,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const b = await chromium.launch();
   const open = async (w, h, file, keepStore) => { const ctx = keepStore || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.addInitScript(fresh => { window.GMQ_NO_CARDPOP = true; if (fresh) try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} }, !keepStore);      /* [147.3] a page reopened in the same browser writes nothing to the store at start-up: such a write sometimes left the new page an empty view of the store (the main thread, 12 December) */
     await p.goto(file || FILE); await sleep(700); return { ctx, p, errs }; };
   /* After a reopen, the game builds its painted screens from its drawing loop (requestAnimationFrame: cpDraw, cpEnsure). Late in a long run, headless Chromium
      sometimes gives a page opened just after another closed no animation frames at all, so the screens are never built (the flaky step at the reopen, 10 December).

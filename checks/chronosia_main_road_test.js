@@ -20,7 +20,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const b = await chromium.launch();
   const open = async (file, ctx0) => { const ctx = ctx0 || await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { if (!sessionStorage.getItem('gmqT')) { sessionStorage.setItem('gmqT', '1'); ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } } catch (e) {} });      /* [147.3] the switches once per tab: no store write when the page reloads */
     await p.goto(file || FILE); await sleep(800); return { ctx, p, errs }; };
   const ev = (p, f, a) => p.evaluate(f, a);
   const read = p => ev(p, () => { try { while (READ.open) readOk(true); } catch (e) {} try { while (SAYQ.length) sayNextPart(); } catch (e) {} });      /* every part of a line told in parts */
@@ -30,8 +30,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const shot = async (p, nm) => { if (OUT) await p.screenshot({ path: path.join(OUT, nm + '.png') }); };
   const land = async (p, seed) => { await ev(p, s => { skipIntro(); goChronosia(); if (s) { C().seed = s; save(); } }, seed); await sleep(2200); await read(p); };
 
+  let ctx, p, errs; if (!process.env.G_REPEAT) {
   // ---------------- A: landing and the board
-  let { ctx, p, errs } = await open(); await land(p, 4);
+  ({ ctx, p, errs } = await open()); await land(p, 4);
   const L = await ev(p, () => lines.map(l => l.text).join(' | '));
   want('A landing line (pass 4 §1)', /under a sky of coloured stripes\. A thin crack runs across it\. The sun hangs still, and no shadow moves\. The Council has a new part for your ship's weapons, but first, Chronosia needs your help\./.test(L), L.slice(-300));
   const B = await ev(p, () => cBd().map(k => ({ k: k.k, h: k.h, m: k.m, mk: k.mk, t: k.t })));
@@ -218,22 +219,31 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const wk = await q.evaluate(() => { const r = $('stageview').getBoundingClientRect(); return { top: Math.round(r.top), h: window.innerHeight, shown: /Restore Ancient Atlantis/.test($('stageview').innerText) }; });
     want('H (147.3) the phone: the week opens at its top, the timetable in view', wk.shown && wk.top >= -10 && wk.top < wk.h / 2, wk); await b3.close(); }
 
+  }      /* end of A to H */
   // ---------------- G: old saves from the preview (146.3), opened in 147
+  /* [147.3] the main thread found why this step failed now and then: the test's own start-up script wrote to the store on the reopened page, and that page
+     then sometimes saw an empty store (the save was still there, read from a second page). Now the switches are written by the OLD page, the save is confirmed
+     from a second, plain page before the old page closes, the new game page writes nothing at start-up, and there is no reload-retry, so a real loss would show.
+     G_REPEAT=n runs only this part, n times over its four stages. */
+  const PROBE = 'file://' + path.resolve(__dirname, 'store_probe.html');
   const stages = [['partway', c => { c.cl = { 0: [4, 7], 2: [3, 15] }; c.op = { clocks: { tries: 2, nudges: 1 } }; }], ['clocks', c => { c.done.clocks = true; c.cl = { 0: [4, 7] }; }],
     ['turned', c => { c.done.clocks = c.done.quakes = true; c.q7 = { tries: 3, nudges: 2, charge: 1, cool: 0 }; }], ['week', c => { c.done.clocks = c.done.quakes = c.done.match = c.done.plan = true; }]];
-  for (const [nm, f] of stages) {
-    const b2 = await chromium.launch(), ctx0 = await b2.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 });      /* a fresh browser for each stage: late in a long run, headless Chromium can give a reopened page no frames (see chronosia_painted_test) */
+  const storeHasSave = async ctx0 => { const q = await ctx0.newPage(); await q.goto(PROBE); const r = await q.evaluate(() => Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && /C-01/.test(localStorage.getItem(x) || ''))); await q.close(); return r; };
+  for (let rep = 0; rep < (+process.env.G_REPEAT || 1); rep++) for (const [nm, f] of stages) {
+    const ctx0 = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 });
     const o = await open(NEXT, ctx0); await sleep(3500); await ev(o.p, () => { skipIntro(); goChronosia(); }); await sleep(2000);      /* past the 142.1 save hold */
     const oldv = await ev(o.p, src => { const f = eval(src), c = C(); f(c); const logs = { 'Chronosia: Fix the clocks': c.done.clocks, 'Chronosia: the seventh quake': c.done.quakes, 'Chronosia: The Council timetable': c.done.plan }; Object.keys(logs).forEach(w => { if (logs[w]) S.log.push({ what: w, skill: 's', result: 'solved on try 1', tries: 1, need: 1 }); }); S.cards.push(GMQCards.record('C-01', 'old')); save(); return { cards: S.cards.length, bc: JSON.stringify(gmqBattleCount(S, 0)), done: JSON.stringify(c.done) }; }, f.toString());
-    for (let k = 0; k < 20 && !(await ev(o.p, () => { try { return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && /C-01/.test(localStorage.getItem(x))); } catch (e) { return false; } })); k++) { await ev(o.p, () => save()); await sleep(300); }      /* the old save is in the store before its page closes */
-    await sleep(500); await o.p.close(); const nw = await open(FILE, ctx0); await sleep(4500); await read(nw.p);      /* past the reopen check (142.1, 142.5) */
-    for (let k = 0; k < 3 && !(await ev(nw.p, () => (S.cards || []).length > 0)); k++) { await nw.p.reload(); await sleep(4500); await read(nw.p); }      /* under a loaded CPU a reopened page can boot from an empty store (142.5); a child's reload finds the save */
+    let seen = false; for (let k = 0; k < 25 && !(seen = await storeHasSave(ctx0)); k++) await sleep(200);      /* the save is in the store, seen from a second page */
+    want(`G ${nm}: the old save is in the store before its page closes (seen from a second page)`, seen); await o.p.close();
+    const nw = await (async () => { const p2 = await ctx0.newPage(), errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); p2.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs2.push(m.text()); });
+      await p2.addInitScript(() => { window.GMQ_NO_CARDPOP = true; });      /* a window flag only: nothing written to the store at start-up */
+      await p2.goto(FILE); await sleep(4500); return { p: p2, errs: errs2 }; })(); await read(nw.p);
     const now = await ev(nw.p, () => { const c = C(); cBdMig(); return { cards: S.cards.length, bc: JSON.stringify(gmqBattleCount(S, 0)), done: JSON.stringify(c.done), cl: JSON.stringify(c.cl), bv: c.bv, times: cpClockTimes() }; });
-    want(`G ${nm}: every step stays done, every card stays, the battle count is the same`, now.done === oldv.done && now.cards === oldv.cards && now.bc === oldv.bc, [oldv, now]);
+    want(`G ${nm}${rep ? ' #' + (rep + 1) : ''}: every step stays done, every card stays, the battle count is the same`, now.done === oldv.done && now.cards === oldv.cards && now.bc === oldv.bc, [oldv, now]);
     if (nm === 'partway') want('G partway: the new board, losing only what was typed', now.cl === '{}' && now.bv === 147, now);
     if (nm === 'clocks') want('G clocks done: the windows show the cadet\'s own true times', now.times.every(t => / (AM|PM)$/.test(t)), now.times);
     if (nm === 'partway') { await ev(nw.p, () => { C().at = 'tower'; startClocks(); }); await sleep(150); want('G partway: the board opens', await ev(nw.p, () => widget && widget.id === 'clocks')); }
-    want(`G ${nm}: no page errors`, !nw.errs.length, nw.errs); await ctx0.close(); await b2.close(); }
+    want(`G ${nm}: no page errors`, !nw.errs.length, nw.errs); await ctx0.close(); }
 
   await b.close(); console.log(`${n - bad.length} of ${n} passed`); console.log('RESULT:', bad.length ? 'FAIL' : 'PASS'); process.exit(bad.length ? 1 : 0);
 })();
