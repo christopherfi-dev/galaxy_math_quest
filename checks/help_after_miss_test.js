@@ -71,7 +71,9 @@ const CASES = [
     if (!/rounding|sending/.test(label)) { await p.evaluate(w => (new Function(w))(), wrong); await sleep(200); r = await st(); want(`${label}: one more miss: still "Show me"`, r.btn === 'Show me', r.btn);
       await p.evaluate(w => (new Function(w))(), wrong); await sleep(200); r = await st(); want(`${label}: two more misses: the offer again`, r.btn === 'Do one together' && r.offer, r.btn); } }
   // "Show me" before any miss, then half-way, the game closed and opened: the example opens where the child left it; the misses are kept
-  await p.evaluate(() => { try { closeToy(); } catch (e) {} const H = HX(); H.miss = { cargo: 1 }; H.at = {}; H.ex = {}; save(); delete S.cargoTry; startCargo(); }); await sleep(250);
+  // [147.0.1] the child walked from the dock to the cargo scale in the Navigation Bay, as a real child must (every task is in a bay). Since 142.5 a game with
+  // no progress (no room but the dock, nothing done) is never stored, so without the walk this test's game was never saved and the reload found nothing.
+  await p.evaluate(() => { try { closeToy(); } catch (e) {} S.room = 'nav'; S.seen = ['dock', 'shield', 'nav']; const H = HX(); H.miss = { cargo: 1 }; H.at = {}; H.ex = {}; save(); delete S.cargoTry; startCargo(); }); await sleep(250);
   let r = await st(); want('"Show me" before a second miss is there, and quiet', r.btn === 'Show me' && r.quiet, r.btn);
   await p.evaluate(() => $('hxshow').click()); await sleep(200); await p.evaluate(() => $('hxnext').click()); await sleep(150);
   r = await st(); want('the trader\'s example, on "we do"', r.ex === 'bags' && r.who === 'we', JSON.stringify({ ex: r.ex, who: r.who }));

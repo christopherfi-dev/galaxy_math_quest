@@ -2972,3 +2972,10 @@ These are Marc's words, tidied. They are not on the form above.
 - **Marc, on the handoff (12 December):** "I don't think we need the images... the images aren't in the type of style that we want anymore. I didn't make any of those or the aliens... they were probably going to just destroy it all." Then: "None of the students have been to that world yet. They do not need any progress saved." [Decided]
   - The handoff has no pictures. It says the redesign may replace everything: the place, the story, the characters and the pictures (drawn by earlier threads in code, not Marc's style); the style wanted is Marc's painted scenes and the characters he draws.
   - What must survive: the maths Brindaro carries, Marc's sources and words, and the links other worlds depend on (the measuring tape for the lantern quest). No Brindaro save safety: no student has played it.
+
+
+- **12 December: 147.0.1, a test fix (the help-after-a-miss builder).** `help_after_miss_test.js` failed "after a reload, the misses are kept" and "Show me again opens where the child left it". It was the test, not the game.
+  - Since 142.5 (fe0013e3, found by bisecting), a game with no progress is never saved. The test's game had seen only the dock and done nothing, so it was never saved.
+  - A real child always has progress at a task, because every task is in a bay. Played the real way, the misses and the half-done example come back after closing and opening the game.
+  - The test now walks the child to the Navigation Bay first. No change to the game.
+\n
