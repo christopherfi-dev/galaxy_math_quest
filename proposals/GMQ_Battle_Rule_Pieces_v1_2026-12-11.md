@@ -180,14 +180,15 @@ The "what" is from `ORLOG`. **No Orrindell line has `quest: true`.**
 
 ### Ossaline
 
-**Ossaline writes no line to the record at all.** Its five puzzles (P1 to P5) therefore earn no battle today, and they are not in the teacher's record. They are:
-- P1, the spouts' turning;
-- P2, which spout fires on fire N;
-- P3, the crossing of the Flats;
-- P4, Ivet's strips;
-- P5, Kettle's moment and the next fire.
+[Corrected 12 December] Since 140.1 (merged after this list was first written), Ossaline writes one line per puzzle, from `OSLOG`. **No Ossaline line has `quest: true`.**
 
-They would need record lines first. [Proposal: one line each, as Tamber's, and the world's end (P5, with the keepsake card) as its world quest.] Each is about 10 to 15 minutes.
+| What | Q | Time (guess) | Why |
+|---|---|---|---|
+| Ossaline: the new turning | no | 10 | A turning of four, counted on to a fire number. |
+| Ossaline: Yawn's fires | no | 10 | Even numbers and multiples of four, and why. |
+| Ossaline: across the Flats | no | 15 | Which spout fires next, stone by stone. |
+| Ossaline: the gatherers' strip | no | 15 | 4 × 5 = 5 × 4; turnings of four as fires. |
+| Ossaline: Little Kettle | no | 15 | Multiples of five; when Grumble fires next (the world's end, with the keepsake card). |
 
 ### Chronosia (on hold, listed)
 
@@ -242,8 +243,8 @@ How I sorted:
 | Tamber: a little of noon for Ilvo (the world's end) | ☐ | ☐ | ☐ ✔ |
 | Each Orrindell puzzle (4) | ☐ ✔ | ☐ | ☐ |
 | Orrindell: sharing the light (slice 2's end) | ☐ | ☐ | ☐ ✔ (see unsure) |
-| Each Ossaline puzzle P1 to P4 (once they write a line) | ☐ ✔ | ☐ | ☐ |
-| Ossaline P5, Kettle's moment (the world's end) | ☐ | ☐ | ☐ ✔ |
+| Each Ossaline puzzle (the new turning, Yawn's fires, across the Flats, the gatherers' strip) | ☐ ✔ | ☐ | ☐ |
+| Ossaline: Little Kettle (the world's end) | ☐ | ☐ | ☐ ✔ |
 | Chronosia (on hold): each job and find puzzle; the time portal case | ☐ ✔ | ☐ ✔ (the case) | ☐ |
 | Chronosia: Timekeeper Cadet | ☐ | ☐ | ☐ ✔ |
 | Small rewards: 3 finds, or 2 asteroid belts (already decided: +1, up to 3) | ☐ ✔ | ☐ | ☐ |
@@ -263,7 +264,7 @@ How I sorted:
 - **The station as a whole.** Finishing the 15 tasks writes no "quest" line today, and the station has no ultra card. Is the station a world quest (+3 saved), or is the ship itself the reward?
 - **Galactic Trade: supplies for Voltara** is marked a quest, but it is a part of the Voltara trip, not a world. The class board draft gave it an ultra card. Mini-quest, or world quest?
 - **Tamber and Orrindell have no world-quest line.** Ilvo's lantern (Tamber) and "sharing the light" (Orrindell, slice 2) end their worlds today. Orrindell is only two slices in, so its end may move.
-- **Ossaline writes no record line.** It needs lines before any rule can count it, and its puzzles are missing from the teacher's record too.
+- **Ossaline has no world-quest line** (its five puzzle lines came in 140.1). Little Kettle ends the world today.
 - **Real-life station tasks** take 20 to 30 minutes away from the iPad, but they are "one station task" in Marc's own example of a job.
 - **Skill stars** can be tried more than once. A different skill each time is a new line, so a child who does many short ladders earns more. Five minutes each seems fair as a job.
 - **Times.** Every time above is a guess from the code. Marc knows his class; a time he gives wins.
@@ -306,11 +307,11 @@ A page cannot claim more battles than its record shows, because the server works
 
 ## Found while listing
 
-- **Ossaline writes no record line** (above): no battles, and nothing in the teacher's record.
+- [Corrected 12 December] Ossaline writes its five puzzle lines since 140.1; like Tamber and Orrindell, it has no `quest: true` line.
 - **A failed try counts as a job today:** belt runs, mud rats, time wisps, Chief Nok's cards. This is under the old rule, which is Marc's, so I have not changed it. I am only reporting it.
 - **Asteroid belts count twice today** (as jobs and as belts).
 - **Day-by-day and trip-by-trip lines** (Voltara's plan and report, Galactic Trade's trips) earn again each day under today's rule.
-- **Tamber and Orrindell have no `quest: true` line**, so neither gives a quest's battle today.
+- **Tamber, Orrindell and Ossaline have no `quest: true` line**, so none gives a quest's battle today.
 
 ## What I could not check
 

@@ -30,7 +30,7 @@ const CASES = [
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+  await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => __set(k, 'off')); } catch (e) {} });
   await p.goto(FILE); await sleep(500); await p.evaluate(() => skipIntro()); await sleep(200);
   const st = () => p.evaluate(() => { const b = $('hxshow'), t = $('toy'); return { job: widget && widget.hxJob || null, ex: HXNOW && HXNOW.key, who: HXNOW && HXNOW.who, btn: b ? b.textContent : null, quiet: !!(b && b.classList.contains('quiet')),
     offer: !!document.querySelector('#toy .hxoffer'), msg: (($('msg') || {}).textContent || '').trim(), text: t.hidden ? '' : t.innerText, under: !!(document.querySelector('#toy .hxoffer') && $('msg') && ($('msg').compareDocumentPosition(document.querySelector('#toy .hxoffer')) & 4)) }; });

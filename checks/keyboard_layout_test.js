@@ -22,7 +22,7 @@ fs.writeFileSync(path.join(WEB, 'api', 'config.php'), `<?php return ['data_dir' 
   try {
     for (const [W, H] of [[1180, 682], [1180, 820], [1180, 745], [820, 1100], [820, 1180]]) {      /* 1180x682: Chrome on Marc's iPad, sideways (his ?layout photo, 3 December); with the keyboard, about 280 high */
       const mk = async url => { const p = await (await b.newContext({ viewport: { width: W, height: H }, hasTouch: true })).newPage(); p.on('pageerror', e => errs.push(e.message));
-        await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; try { ['gmq-cards', 'gmq-flyin', 'gmq-hazards', 'gmq-rats'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} }); await p.goto(URL + url); await p.waitForTimeout(1200); return p; };
+        await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; window.GMQ_NO_PV = true; try { ['gmq-cards', 'gmq-flyin', 'gmq-hazards', 'gmq-rats'].forEach(k => __set(k, 'off')); } catch (e) {} }); await p.goto(URL + url); await p.waitForTimeout(1200); return p; };
       // the log-in boxes, on a server page
       const L = await mk('/play.html'); for (const id of ['#lc', '#ln', '#lp']) await kb(L, id, 'log-in ' + id, W, H); await L.close();
       // the typing box, a number box in a task, a box in the picture (no server)

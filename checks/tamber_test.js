@@ -16,11 +16,14 @@ const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_statio
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push(l); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 400) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* [147.4] a save is read by a second page only once a plain page (store_probe.html) sees it in the store: a save made just before can still be on its way (the main thread, 12 December) */
+const PROBE = 'file://' + path.resolve(__dirname, 'store_probe.html');
+const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = await ctx.newPage(); await q.goto(PROBE); const ok = await q.evaluate(src => { const r = new RegExp(src); return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && r.test(localStorage.getItem(x) || '')); }, re); await q.close(); if (ok) return true; await sleep(200); } return false; };
 (async () => {
   const b = await chromium.launch();
   const open = async (w, h, ctx0) => { const ctx = ctx0 || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => __set(k, 'off')); } catch (e) {} });
     await p.goto(FILE); await sleep(700); return { ctx, p, errs }; };
   const T = p => ({
     read: () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }),
@@ -185,6 +188,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.spot('toTC12'); await t.idle(); await sleep(300); want('H the knoll is a way back in', (await t.st()).room === 'tc12', await t.st());
   // ---------------- I: close and reopen; typed words
   const saved = await p.evaluate(() => { save(); return JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }); });
+  want('I the save is in the store before the game is opened again (seen from a second page)', await storeSees(ctx, '"mode":"tamber"'));
   const p2 = await ctx.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); await p2.addInitScript(() => { try { const v = localStorage.getItem('gmq-station-sketch-v6'), j = v ? JSON.parse(v) : {}; window.__boot = { len: v ? v.length : 0, t: j.t, mode: j.mode, room: j.room, seen: !!j.seen, tam: !!j.tam, at: Date.now() }; } catch (e) { window.__boot = String(e); } });      /* [135.5] what the store held at document start */ await p2.goto(FILE);
   for (let i = 0; i < 200; i++) { await sleep(100); if (await p2.evaluate(() => typeof S !== 'undefined' && S && S.mode === 'tamber' && typeof TAM !== 'undefined' && !!TAM.api).catch(() => false)) break; }      /* [135.5] wait for the restore (up to 20 s), not a fixed time */
   const why = async (q, tag) => console.log('   ' + tag + ': ' + JSON.stringify(await q.evaluate(k => { const st = n => { try { const v = window[n].getItem(k); const j = v ? JSON.parse(v) : null; return { len: v ? v.length : 0, t: j && j.t, mode: j && j.mode, room: j && j.room, seen: j && j.seen, tam: !!(j && j.tam) }; } catch (e) { return String(e); } };
@@ -357,7 +361,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     want('V no page errors', !errsV.length, errsV); await c.close(); }
   // ---------------- W [135.7]: the story reviewer's faults (proposals/GMQ_Review_Story_Sense_2026-12-11.md, 1.6 and 1.9)
   { const c = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true }), q = await c.newPage(), errsW = []; q.on('pageerror', e => errsW.push(e.message));
-    await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await q.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => __set(k, 'off')); } catch (e) {} });
     await q.goto(FILE); await sleep(700); await q.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); }); await sleep(1500); const u = T(q); await u.read();
     const ten = ['chip', 'spare_lantern', 'scrubbing_stone', 'basket', 'humming_top', 'runner_tag', 'face_down_tile', 'pieces', 'practice_tile', 'insert'];
     await q.evaluate(ten => { const t = TM(); t.f.inCave = true; t.bag = ten.slice(); save(); drawBag(); }, ten); await u.place('tc09'); await q.evaluate(() => TMT['tc09.socket']()); await u.read(); await u.press('Try something from your Bag'); await sleep(200); await u.read();

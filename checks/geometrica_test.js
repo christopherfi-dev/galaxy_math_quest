@@ -16,11 +16,14 @@ const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_statio
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push(l); console.log('FAIL ' + l + (x !== undefined ? ': ' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 500) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* [147.4] a save is read by a second page only once a plain page (store_probe.html) sees it in the store: a save made just before can still be on its way (the main thread, 12 December) */
+const PROBE = 'file://' + path.resolve(__dirname, 'store_probe.html');
+const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = await ctx.newPage(); await q.goto(PROBE); const ok = await q.evaluate(src => { const r = new RegExp(src); return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && r.test(localStorage.getItem(x) || '')); }, re); await q.close(); if (ok) return true; await sleep(200); } return false; };
 (async () => {
   const b = await chromium.launch();
   const open = async (w, h, ctx0) => { const ctx = ctx0 || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => __set(k, 'off')); } catch (e) {} });
     await p.goto(FILE); await sleep(700); return { ctx, p, errs }; };
   const T = p => ({
     last: () => p.evaluate(() => lines.slice(-1)[0].text || ''),
@@ -86,6 +89,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await t.spot('loose_stone'); await t.idle(); await t.press('Look under the stone'); await sleep(200); want('C under the stone: something wrapped in reed cloth', /reed cloth/.test(await t.last()));
   await t.spot('notched_glass'); await t.idle(); want('C the glass: what it looks like, never what it is', /notch/.test(await t.last()) && !/setting piece|Long Window/.test(await t.last()));
   await t.press('Take it'); await sleep(200); want('C the notched glass in the Bag', await p.evaluate(() => orHas('notched_glass') && /notched glass/.test($('bag').textContent)));
+  want('C the save is in the store before the game is opened again (seen from a second page)', await storeSees(ctx, '"mode":"orrindell"'));
   { const ctx2 = ctx; const st = await p.evaluate(() => localStorage.getItem(Object.keys(localStorage).find(k => /gmq/.test(k) && /orr/.test(localStorage.getItem(k) || '')) || '')); const q = await ctx2.newPage(); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(1500);
     const back = await q.evaluate(() => ({ mode: S.mode, glass: !!(S.orr && S.orr.bag.indexOf('notched_glass') >= 0), room: S.orr && S.orr.room, view: $('tallyview').dataset.mode }));
     want('C closed and opened again: on Orrindell, the glass still in the Bag', back.mode === 'orrindell' && back.glass && back.view === 'orrindell', back); await q.close(); }
@@ -310,6 +314,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { orHomecoming(); }); want('I the card is never given twice', await p.evaluate(() => S.cards.filter(x => x && x.id === 'OR-MOONWELL').length === 1));
     const rows = await p.evaluate(() => S.log.filter(l => /^Orrindell/.test(l.what)).map(l => l.what));
     want('I the teacher\'s record: G1, G2, the lie, G3, G4, each once', ['which panel is gone', 'whose step holds the light', 'Bram\'s round mirror', 'binding the panel home', 'sharing the light'].every(x => rows.filter(r => r.indexOf(x) >= 0).length === 1), rows);
+    want('I the save is in the store before the game is opened again (seen from a second page)', await storeSees(ctx, 'OR-MOONWELL'));
     { const q = await ctx.newPage(); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(1500);
       const back = await q.evaluate(() => ({ mode: S.mode, f: S.orr && S.orr.f, card: S.cards.some(c => c && c.id === 'OR-MOONWELL') }));
       want('I closed and opened again after Darkfall: the panel, the cord, the helper, Darkfall and the card kept', back.mode === 'orrindell' && back.f.panelIn && back.f.bound && back.f.helperUp && back.f.darkfall && back.card, back); await q.close(); } }
