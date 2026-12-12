@@ -2931,3 +2931,6 @@ These are Marc's words, tidied. They are not on the form above.
   - hand-over: Sara puts a small brass sight into your hands. "Timekeepers made this. It helps your ship's weapons fire at exactly the right moment. It is yours, cadet, for your ship."
 - Chronosia's three sentences now end: "…and I got a new part for my ship's weapons." (The design thread should know.)
 - Left as it is: the Long Spring's label, "For an engine core" (not on the main road; it still fits Stardust's Engine Core).
+
+**Marc's answer to "Is the Weapons System the right part for Chronosia?": "Sure"** (12 December). [Decided] Chronosia's reward is the Weapons System at Level 2 (card U-WS). The 147 builder already builds it.
+- Also on 12 December: the builder's step 1 (each cadet's own clock board) was checked by the main thread: 40 clocks on five boards worked out by hand, all right; its check passed on 10,000 seeds. One change asked: plain minute slips use hours 2 to 10, so the together-example 1:62 → 2:02 is always smaller than the child's own clocks and never one minute away (a board had 1:63).
