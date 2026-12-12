@@ -2938,3 +2938,22 @@ These are Marc's words, tidied. They are not on the form above.
 **Marc's "Yes" to the two open picks** (12 December, after "Sure"):
 - **The ultra card and the +3 battles come at Chronosia's world end,** once the portal case is rebuilt, not at the Council's reward. [Decided, reading "Yes" as yes to the main thread's suggestion] Neither rule is built yet; the battle rule still waits on his yes to the three steps.
 - **The old branch `claude/chronosia-world-author-2026-12-11`: Marc said delete it, but this session cannot.** Both `git push --delete` and the GitHub API were refused from here (pushing still works). Marc can delete it on GitHub: the repository's Branches page, then the bin icon beside it. A correction: the plan said its work was on the work branch. It was not: it held the first Chronosia world bible (superseded by pass 1, whose review found 9 must-fix faults). A copy is kept at `design/chronosia/superseded/GMQ_Chronosia_World_Bible_Part1_2026-12-11.md`. The branch's last commit was 1429c082.
+
+## 12 December 2026: Chronosia's walking: which way can I go?
+
+**Marc:** "When I was playing chronosia before... at one point I crossed rivers like that, and then I was coming from a road and then I was on the other side of the river and walking into a village. It was kind of not very clear like I was going deep into the distance. And I wasn't always sure which direction I could actually walk... The roads [weren't] always that clear and if we need like a little like signal to show players like they can walk north or east or west or something like that?"
+
+**Searched first:** no earlier decision on marking ways out on painted screens. On 28 November Marc decided most screens have 3 or 4 ways out; the Prodigy notes (line ~1016) said paths and edges should show the ways out. The station has signs ("↑ Engine Bay"), and since 145 its compass words walk to the door.
+
+**Found (main thread, pictures of all 27 Chronosia screens in 146.4):**
+- 69 ways out (17 west, 16 east, 15 north into the distance, 13 south toward the viewer, 8 doors). None is marked.
+- Ways out at the left and right edges mostly have no painted path. The Bridge has four ways out, but only two show a path (the bridge, and the path into the distance).
+- Ways into the distance are the hardest to see.
+- Outdoors, up the picture is north on every screen, with one exception: from the Meter Wood you walk north into the Tortoise Grove and arrive at its west side.
+- Typed compass words work outdoors; nothing on screen says which ones lead anywhere.
+
+**Options given [Proposal]:**
+- A [pick]: a small sign at each way out, at the edge of the picture: an arrow and the place's name, like the station's signs. Typed "go north" walks there. Secret ways get no sign. Fix the Meter Wood turn so up is always north.
+- B: arrows only, shown when the child stops walking.
+- C: paint a path to every way out (new pictures from Marc); it can come later on top of A.
+- Built after 147, by the same builder, so two builders are not in Chronosia's code at once.
