@@ -83,6 +83,8 @@
     <div class="cmd"><pre>ssh -o ConnectTimeout=15 $S &#x27;echo ok; ls public_html/website_52109ae3 | head -3&#x27;</pre><button type="button">Copy</button></div>
     <p>It should print <b>ok</b>, then <code>about.html</code>, <code>api</code>, <code>assets</code>. <b>Then go to step 8.</b></p>
     <p><span class="warn">If it says "Permission denied" or asks for a password:</span> press Ctrl + C. The key isn't authorized yet: do the last line of step 4 again, then this test again.</p>
+    <p><span class="warn">If it says "Could not resolve hostname https://&hellip;":</span> the server name was saved with <code>https://</code> in front of it. This removes that and tests again. The first time, type <b>yes</b> if it asks.</p>
+    <div class="cmd"><pre>sed -i &#x27;&#x27; -E &#x27;/^Host clr$/,/^Host /s#^(  HostName )https?://([^/:]*).*$#\1\2#&#x27; ~/.ssh/config &amp;&amp; ssh -o ConnectTimeout=15 clr &#x27;echo ok; ls public_html/website_52109ae3 | head -3&#x27;</pre><button type="button">Copy</button></div>
   </div>
 
   <div class="step">
