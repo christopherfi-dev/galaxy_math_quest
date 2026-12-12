@@ -2885,3 +2885,29 @@ These are Marc's words, tidied. They are not on the form above.
   6. Pass 3b: "Accept all three picks." Each cadet gets their own digger numbers, in the shape of 780 − 377; the soonseed trees grow in the Tortoise Grove; and the case's lasting help is kept as a reward, shown only after a miss.
   7. Asked whether the process is working, the thread answered: it catches faults, but it is slow, and fixes caused new faults. So it now checks fixes in code before review, keeps passes shorter, and builds the main road first as a slice for students to play.
 - **Open for Marc:** Stardust already gives the Engine Core's Level 2 card (the clash in item 3); the seams listed in pass 3a §9; and deleting the old branch `claude/chronosia-world-author-2026-12-11`.
+
+---
+
+## 12 December 2026, evening: the Chronosia design passes, reflected on, and a build plan
+
+**Marc:** "can you see the work that it's been doing? Can you analyze reflect on it?" He sent the design thread's note (`NOTE_For_The_Conductor_Chronosia_Main_Road_Slice_2026-12-12.md`) and its branch, `claude/chronosia-design-passes-2026-12-12`.
+
+**Done:**
+- The branch is merged into the work branch (99416127). It holds the passes and the note, plus the website-update pages another session added to the Pages branch.
+- I read pass 3a, its addendum 1, pass 4 in full, and pass 3b's D3, and checked them against the game (146.4).
+- The reflection and the build plan: `proposals/GMQ_Chronosia_Main_Road_Build_Plan_2026-12-12.md`.
+
+**What I found:**
+- Good: the maths sits inside the story; the Engine Core is finally given; help comes after a miss, done together; the numbers are checked. I recomputed the seventh quake (5:34 to 6:09), clock 8 (2:90 is 3:30) and the week (Sara 3, Tim 0, Alex 7, Zara 5).
+- To watch:
+  - the board now has many time rules, and a new AM / PM choice;
+  - the 24:10 spare's answer, 0:10, is the only 0 hour a child meets;
+  - nobody has checked fit on the iPad;
+  - pass 4's game line numbers are about 355 lines out of date (find each line by its words).
+
+**Picks for Marc:**
+- P1, the Engine Core clash with Stardust's Level 2 card. [pick A: Level 3 for whoever already has Level 2; Level 3's numbers are his]
+- P2, the ultra card and +3 battles at the world's end, or at the Core. [pick: the world's end]
+- P3, delete the old branch `claude/chronosia-world-author-2026-12-11`. [pick: yes]
+
+**Proposed:** a fresh builder builds the main road as 147, on the preview only. It waits for Marc's go.
