@@ -206,7 +206,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   want('H "take rock" on Quake Hill: an honest answer', /far too big and heavy to lift/.test(await type(p, 'take rock')), await ev(p, () => lines.slice(-1)[0].text)); await type(p, 'enter hut'); await sleep(1800);
   want('H "enter hut" on Quake Hill goes to the Quake Station', await ev(p, () => CPS().room) === 'quake');
   want('H "iPad keys" is 44 px tall or more', await ev(p, () => { C().done.clocks = true; startStab(); const k = $('padkb'); return !k || k.offsetParent === null || k.getBoundingClientRect().height >= 44; }));
-  { const hr = await ev(p, () => { closeToy(); const c = C(), B = cBd(), hi = B.findIndex(k => k.k === 'hour'); c.op.clocks = { tries: 0, nudges: 0 }; c.cl = {}; B.forEach((k, i) => { if (k.k === 'min') { const t = cT12(k.t); c.cl[i] = [t[0], t[1], '']; } }); save(); startClocks(); $('try').click(); return $('msg').textContent; });
+  { const hr = await ev(p, () => { closeToy(); const c = C(), B = cBd(), hi = B.findIndex(k => k.k === "hour"); c.op = c.op || {}; c.op.clocks = { tries: 0, nudges: 0 }; c.bv = 147; c.cl = {}; B.forEach((k, i) => { if (k.k === 'min') { const t = cT12(k.t); c.cl[i] = [t[0], t[1], '']; } }); save(); startClocks(); $('try').click(); return $('msg').textContent; });
     want('H (147.3) only the hour slip wrong: the hour wheel\'s line, not the minute wheel\'s', /When the hour wheel passes 23, it should go back to 0\./.test(hr) && !/minute wheel/.test(hr), hr); }
   want('H no page errors', !errs.length, errs); await ctx.close();
   { const b3 = await chromium.launch(), c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 1 }), q = await c3.newPage();
