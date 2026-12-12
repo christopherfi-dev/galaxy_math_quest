@@ -48,12 +48,12 @@ SUM</pre><button type="button">Copy</button></div>
 
   <div class="step">
     <p><span class="num">2.</span> Log in to Bluehost and open cPanel's <b>File Manager</b>, the same screen as in your photos. Open the folder <code>public_html/website_52109ae3</code>.</p>
-    <p>You should see <code>about.html</code>, <code>assets</code>, <code>contact.html</code> and <code>.well-known.zip</code> among the files. If you don't see names that start with a dot, click <b>Settings</b> (top right), tick <b>Show Hidden Files</b>, and click <b>Save</b>.</p>
+    <p>You should see <code>about.html</code>, <code>assets</code> and <code>contact.html</code> among the files.</p>
   </div>
 
   <div class="step">
-    <p><span class="num">3.</span> Delete the big leftover zip. Tick <b>.well-known.zip</b> (311 MB) and nothing else, then click <b>Delete</b>. Tick <b>Skip the trash and permanently delete the files</b>, then click <b>Confirm</b>.</p>
-    <p><span class="warn">Leave the <code>.well-known</code> folder alone.</span> It keeps the site's https certificate working. Only the zip goes.</p>
+    <p><span class="num">3.</span> <span class="expect">Already done:</span> you deleted the big <code>.well-known.zip</code> on 12 December.</p>
+    <p><span class="warn">Leave the <code>.well-known</code> folder alone.</span> It keeps the site's https certificate working.</p>
   </div>
 
   <div class="step">
@@ -124,8 +124,8 @@ LIST</pre><button type="button">Copy</button></div>
   </div>
 
   <div class="step">
-    <p><span class="num">T3.</span> Unpack it, then delete the zip and the old 311 MB <code>.well-known.zip</code>. The <code>.well-known</code> folder stays.</p>
-    <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3 &amp;&amp; unzip -oq site-update-2026-12-12-v3.zip &amp;&amp; rm site-update-2026-12-12-v3.zip &amp;&amp; rm -f .well-known.zip &amp;&amp; echo &quot;unpacked:&quot; $(ls student-interview)&#x27;</pre><button type="button">Copy</button></div>
+    <p><span class="num">T3.</span> Unpack it, then delete the zip. The <code>.well-known</code> folder stays.</p>
+    <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3 &amp;&amp; unzip -oq site-update-2026-12-12-v3.zip &amp;&amp; rm site-update-2026-12-12-v3.zip &amp;&amp; echo &quot;unpacked:&quot; $(ls student-interview)&#x27;</pre><button type="button">Copy</button></div>
     <p>It should print <span class="expect">unpacked: how-we-tested.html index.html sample-record.html</span>.</p>
   </div>
 
