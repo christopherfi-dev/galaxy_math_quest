@@ -24,9 +24,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const SAID = new Set();      // [142] every line said in the slice-2 runs, measured in part H too
 (async () => {
   const b = await chromium.launch();
-  const open = async (w, h, ctx0) => { const ctx = ctx0 || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = [];
+  /* [147.4] a save is read by a second page only once a plain page (store_probe.html) sees it; a reopened page touches nothing in the store at start-up (the main thread, 12 December) */
+  const PROBE = 'file://' + path.resolve(__dirname, 'store_probe.html');
+  const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = await ctx.newPage(); await q.goto(PROBE); const ok = await q.evaluate(src => { const r = new RegExp(src); return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && r.test(localStorage.getItem(x) || '')); }, re); await q.close(); if (ok) return true; await sleep(200); } return false; };
+  const open = async (w, h, ctx0, quiet) => { const ctx = ctx0 || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
-    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => __set(k, 'off')); } catch (e) {} });
+    if (quiet) await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); else await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => __set(k, 'off')); } catch (e) {} });
     await p.goto(FILE); await sleep(700); try { await p.click('#cadpick [data-cad="6"]', { timeout: 1500 }); } catch (e) {} return { ctx, p, errs }; };
   const T = p => ({
     read: () => p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} }),
@@ -145,7 +148,7 @@ const SAID = new Set();      // [142] every line said in the slice-2 runs, measu
   // ---------- G. close and reopen ----------
   if (!ONLY || ONLY.includes('G')) { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, reducedMotion: 'reduce' }); let o = await open(0, 0, ctx); await go(o.p, 99); const t = T(o.p);
     await t.place('os04'); await o.p.evaluate(() => { closeToy(); osSpot('strip'); }); await t.press('Take the strip'); await o.p.evaluate(() => { OSP().f.asked = true; OSP().p1.laid = ['grumble', 'featherfall']; OSP().p1.fire = 2; save(); });
-    await o.p.close(); o = await open(0, 0, ctx); await sleep(1500); await T(o.p).read();
+    want('G the save is in the store before the game closes (seen from a second page)', await storeSees(ctx, '"laid":\\["grumble","featherfall"\\]')); await o.p.close(); o = await open(0, 0, ctx, true); await sleep(1500); await T(o.p).read();
     const st = await o.p.evaluate(() => ({ mode: S.mode, room: OSP().room, strip: osHas('strip'), laid: OSP().p1.laid.length, asked: OSP().f.asked, seed: OSP().seed, vis: !$('tallyview').hidden }));
     want('G reopen: the same world, screen, Bag and progress', st.mode === 'ossaline' && st.room === 'os04' && st.strip && st.laid === 2 && st.asked && st.seed === 99 && st.vis, st);
     want('G no page errors', o.errs.length === 0, o.errs); await ctx.close(); }
