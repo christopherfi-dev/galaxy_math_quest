@@ -6,7 +6,7 @@
 **Labels used here:**
 - **[Source]** Marc's own material.
 - **[Decided]** Marc's word, with its date.
-- **[Found]** seen in the game on 12 December 2026 (the file in this zip, labelled "Sketch version 146.3" on screen; it holds the 146.4 changes).
+- **[Found]** seen in the game on 12 December 2026. It was played on version 146.4 (its label still said "Sketch version 146.3"). The file in this zip is version 147, merged while this handoff was written: 147 changed Chronosia only, and Brindaro's code is the same in both, line for line (checked).
 - **[Proposal]** an earlier thread's suggestion, or this handoff's.
 - **[Conflict]** two sources disagree.
 
@@ -56,7 +56,7 @@ Redesign Brindaro from step 1, the way the Chronosia design thread redesigned Ch
 **The only things that must survive:**
 1. **The maths Brindaro carries** (section 6): measuring length to the nearest half centimetre and a line plot (3.MD.4, metric), and fractions on a number line with equal fractions (3.NF.2, 3.NF.3). It is thin elsewhere in the game, so it cannot simply go.
 2. **Marc's own sources and words** (section 5).
-3. **The links other worlds depend on** (section 7): above all the measuring tape that the lantern plan names, Brindaro's place in Galaxy Metrica, and one free ship-part slot.
+3. **The links other worlds depend on** (section 7): above all the measuring tape that the lantern plan names, Brindaro's place in Galaxy Metrica, and one of the two free ship parts (Navigation or the Shield Generator).
 
 Everything else (names, people, places, tasks, objects, the order) is open.
 
@@ -67,7 +67,7 @@ Everything else (names, people, places, tasks, objects, the order) is open.
 | `HANDOFF_Brindaro_Design_Thread_2026-12-12.md` | This file |
 | `Brindaro_Review_Extracts_2026-12-12.md` | Every Brindaro finding from five reviews, quoted, with what happened since |
 | `CLAUDE.md` | The project's standing rules. Its two checklists apply to you. |
-| `prototypes/kis_station_sketch.html` | The game today (about 18,000 lines). Brindaro is between the comments `LEN-BEGIN` and `LEN-END`. You cannot run it; search it for words. |
+| `prototypes/kis_station_sketch.html` | The game today, version 147 (about 18,300 lines). Brindaro is between the comments `LEN-BEGIN` and `LEN-END`. You cannot run it; search it for words. |
 | `proposals/GMQ_Lengthar_Design_v1_2026-11-21.md` | The first design (inches) |
 | `proposals/GMQ_Lengthar_Design_v2_2026-11-22.md` | The built design (metric), version 86 |
 | `proposals/GMQ_Metrica_Story_Check_v1_2026-11-26.md` | A story test of each task; consequences proposed |
@@ -661,4 +661,6 @@ Search before asking him; these are open as far as the notes show.
 - **Classmates on Brindaro's walking line** were not tested.
 - **The v3 story's own new number rules** (the lamp holders and the sugar stick) are not in the game, so they were not rerun.
 - **Marc's private design constraint architecture** was not looked for, as asked.
-- **Not sure:** whether version 144 or 146.4 first made the strip's thanks say where the Long Hall is (both notes mention it); the game's own label still says "Sketch version 146.3" although the 146.4 lines are in it.
+- **The game moved on while this was written.** The walk-through and the two Brindaro tests ran on 146.4. Version 147 (Chronosia's main road) was merged before the zip was made. Brindaro's code block is the same in both, and no line outside it that Brindaro uses changed. The tests were not run again on 147.
+- **A help fault being looked at now.** On 12 December the main thread found that the game-wide help test fails two checks (misses kept after a reload; "Show me" reopens where it was left), on versions before 147 too. The carry-over in section 3, item 17, may be part of the same fault. It is a build matter, not a design one.
+- **Not sure:** whether version 144 or 146.4 first made the strip's thanks say where the Long Hall is (both notes mention it).
