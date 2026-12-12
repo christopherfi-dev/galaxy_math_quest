@@ -2911,3 +2911,9 @@ These are Marc's words, tidied. They are not on the form above.
 - P3, delete the old branch `claude/chronosia-world-author-2026-12-11`. [pick: yes]
 
 **Proposed:** a fresh builder builds the main road as 147, on the preview only. It waits for Marc's go.
+
+**Marc's answer to "Shall I start a fresh builder on Chronosia's main road, on the preview link only?": "Yes"** (12 December).
+- The builder is session_0175gYCW97eLGcHQV5A6V97J, "GMQ builder: Chronosia main road (147)", on branch `claude/chronosia-main-road-147-2026-12-12`. Its brief follows the note and the plan's section 4.
+- Until Marc picks P1, a cadet who already has Stardust's Level 2 card gets what Stardust does today ("already Level 2", nothing given), marked in the code as waiting on him. No ultra cards or extra battles are built.
+- The painted Chronosia builder (session_0175gYCTfdc2Z8A8SnJuuurC) was asked to stay off Chronosia's code meanwhile.
+- P1, P2 and P3 are still open.
