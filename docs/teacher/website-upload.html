@@ -33,6 +33,8 @@
   <p class="sub">12 December 2026. On the MacBook, in Bluehost's File Manager. About 10 minutes. No passwords and no server address on this page.</p>
   <p>This puts the new design on 10 pages of the website and adds the new Student Understanding Interview pages at <code>constraintlayer.ai/student-interview/</code>. A second zip puts the old pages back if you want them.</p>
   <p>Do one step at a time. For a Terminal step, tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints. If anything looks different from what this page says, stop and tell the chat what you see.</p>
+  <p><b>Two ways to do it.</b> <b>A, File Manager:</b> steps 1 to 8 below; nothing to set up. <b>B, Terminal only:</b> first <a href="website-ssh.html">turn on SSH</a> (once, about 10 minutes), then use <a href="#terminal">the Terminal steps</a> further down instead of steps 1 to 5. Both put up exactly the same files.</p>
+  <h2>A. With File Manager</h2>
 
   <div class="step">
     <p><span class="num">1.</span> Get the two zips onto the Mac. Open Terminal (Cmd + Space, type Terminal, press Enter) and paste:</p>
@@ -104,10 +106,40 @@ LIST</pre><button type="button">Copy</button></div>
     <p><span class="num">8.</span> Tell the chat <b>"uploaded"</b>. Claude checks the live files too, then saves this version as the website's backup.</p>
   </div>
 
+  <h2 id="terminal">B. From Terminal (after SSH is on)</h2>
+  <p>Only once <a href="website-ssh.html">Turn on SSH</a> is done: its step 6 printed <b>ok</b>. These commands replace steps 1 to 5. Nothing in File Manager.</p>
+
+  <div class="step">
+    <p><span class="num">T1.</span> Put the zip on the server and check it:</p>
+    <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3 &amp;&amp; curl -sSLO https://christopherfi-dev.github.io/galaxy_math_quest/teacher/files/site-update-2026-12-12-v3.zip &amp;&amp; echo &quot;d77dcefadc8b211e749f5a951f55d5db1614c40c713173cf8d444ca26c2fd8d0  site-update-2026-12-12-v3.zip&quot; | sha256sum -c&#x27;</pre><button type="button">Copy</button></div>
+    <p>It should print <span class="expect">site-update-2026-12-12-v3.zip: OK</span>.</p>
+    <p><span class="warn">If it says curl couldn't connect or resolve:</span> do step 1 above (the download to the Mac), then send the zip from the Mac instead. It should print <b>sent</b>:</p>
+    <div class="cmd"><pre>cd ~/Downloads &amp;&amp; scp site-update-2026-12-12-v3.zip clr:public_html/website_52109ae3/ &amp;&amp; echo sent</pre><button type="button">Copy</button></div>
+  </div>
+
+  <div class="step">
+    <p><span class="num">T2.</span> Back up the pages the zip will replace, into your home folder on the server, outside the website:</p>
+    <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3 &amp;&amp; unzip -Z1 site-update-2026-12-12-v3.zip | while read f; do [ -f &quot;$f&quot; ] &amp;&amp; echo &quot;$f&quot;; done | tar czf ~/site-backup-2026-12-12.tgz -T - &amp;&amp; echo &quot;backed up $(tar tzf ~/site-backup-2026-12-12.tgz | wc -l) files&quot;&#x27;</pre><button type="button">Copy</button></div>
+    <p>It should print <span class="expect">backed up 11 files</span>.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">T3.</span> Unpack it, then delete the zip and the old 311 MB <code>.well-known.zip</code>. The <code>.well-known</code> folder stays.</p>
+    <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3 &amp;&amp; unzip -oq site-update-2026-12-12-v3.zip &amp;&amp; rm site-update-2026-12-12-v3.zip &amp;&amp; rm -f .well-known.zip &amp;&amp; echo &quot;unpacked:&quot; $(ls student-interview)&#x27;</pre><button type="button">Copy</button></div>
+    <p>It should print <span class="expect">unpacked: how-we-tested.html index.html sample-record.html</span>.</p>
+  </div>
+
+  <div class="step">
+    <p><span class="num">T4.</span> Now do steps 6, 7 and 8 above: look at the site, run the check, tell the chat.</p>
+  </div>
+
   <h2>To undo</h2>
+  <p><b>From Terminal</b> (if you used B): this puts back the backup from T2 and removes the interview pages. It should print <b>restored</b>.</p>
+  <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3 &amp;&amp; tar xzf ~/site-backup-2026-12-12.tgz &amp;&amp; rm -rf student-interview &amp;&amp; echo restored&#x27;</pre><button type="button">Copy</button></div>
+  <p><b>With File Manager:</b></p>
   <p>Do steps 4 and 5 with <code>undo-2026-12-12.zip</code> instead. It puts the 10 old pages back. To take the interview pages down too, tick the <code>student-interview</code> folder and <b>Delete</b> it. The new <code>assets</code> files can stay: the old pages don't use them.</p>
   <h2>Later, optional: SSH</h2>
-  <p>Once this update is live, <a href="website-ssh.html">Turn on SSH</a> lets Claude make future website changes from your Mac, so you won't need File Manager. It doesn't change the website.</p>
+  <p>If you used A, <a href="website-ssh.html">Turn on SSH</a> still pays off later: future website changes can then be made from your Mac, without File Manager. It doesn't change the website.</p>
   <p class="small">Never paste a password or the server's address into a chat.</p>
 </main>
 <script>
