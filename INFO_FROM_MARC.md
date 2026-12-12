@@ -2917,3 +2917,17 @@ These are Marc's words, tidied. They are not on the form above.
 - Until Marc picks P1, a cadet who already has Stardust's Level 2 card gets what Stardust does today ("already Level 2", nothing given), marked in the code as waiting on him. No ultra cards or extra battles are built.
 - The painted Chronosia builder (session_0175gYCTfdc2Z8A8SnJuuurC) was asked to stay off Chronosia's code meanwhile.
 - P1, P2 and P3 are still open.
+
+## 12 December 2026: Chronosia's reward is another ship part, not the Engine Core
+
+**Marc:** "I think we can make this an another ship part level two.. We don't need to do aengine core again." [Decided]
+- So P1 (the Engine Core clash with Stardust) is closed: Chronosia gives a different part at Level 2.
+- **Which part [pick, waiting on Marc's yes]: the Weapons System** (card U-WS, "Laser Sight Enhancer", HP +4 and AP +5). Why:
+  - Marc's own 2023 Chronosia page ends "an upgraded Weapons System to acquire!" [Source], which pass 1 recorded as a [Conflict] with the Engine Core; this closes it;
+  - Voltara's reward is already the Power Module [Source], and Stardust gives the Engine Core.
+  - Other choices: Navigation (a ship finds its way only with a true clock; but its card name, "Inertial Dampener", is one of the TV-series names still waiting on decision 14) or the Shield Generator (the Stabilizer held the quake back).
+- The 147 builder was told to build the Weapons System, with the part in one constant so a change is one line. Its new lines are the main thread's [Proposal]:
+  - landing: "The Council has a new part for your ship's weapons, but first, Chronosia needs your help."
+  - hand-over: Sara puts a small brass sight into your hands. "Timekeepers made this. It helps your ship's weapons fire at exactly the right moment. It is yours, cadet, for your ship."
+- Chronosia's three sentences now end: "…and I got a new part for my ship's weapons." (The design thread should know.)
+- Left as it is: the Long Spring's label, "For an engine core" (not on the main road; it still fits Stardust's Engine Core).
