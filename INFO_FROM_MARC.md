@@ -2957,3 +2957,6 @@ These are Marc's words, tidied. They are not on the form above.
 - B: arrows only, shown when the child stops walking.
 - C: paint a path to every way out (new pictures from Marc); it can come later on top of A.
 - Built after 147, by the same builder, so two builders are not in Chronosia's code at once.
+- **Marc asked the main thread's opinion** ("I dunno. What is your opinion?"). The answer: A, named signs: a lost child stops exploring; it matches the station's signs; signposts fit a village; secret ways stay unmarked; names help a child follow the story. What could prove it wrong: children rushing from sign to sign and no longer looking at the pictures (watch the three students; if so, switch to B).
+- **Marc: "Yeah"** (12 December). [Decided: A] The 147 builder builds it as 147.1, after the main road: wooden-style signs with an arrow and the place's name at each way out; a door gets a name sign; shut ways keep their sign; secret ways get none until found; arrows only on the phone; typed compass words walk there; the Meter Wood → Tortoise Grove turn fixed so up is always north.
+- Later (main thread): check the other painted worlds (Tally Station, Ossaline) for the same problem, so every world shows its ways the same way.
