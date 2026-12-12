@@ -2934,3 +2934,7 @@ These are Marc's words, tidied. They are not on the form above.
 
 **Marc's answer to "Is the Weapons System the right part for Chronosia?": "Sure"** (12 December). [Decided] Chronosia's reward is the Weapons System at Level 2 (card U-WS). The 147 builder already builds it.
 - Also on 12 December: the builder's step 1 (each cadet's own clock board) was checked by the main thread: 40 clocks on five boards worked out by hand, all right; its check passed on 10,000 seeds. One change asked: plain minute slips use hours 2 to 10, so the together-example 1:62 → 2:02 is always smaller than the child's own clocks and never one minute away (a board had 1:63).
+
+**Marc's "Yes" to the two open picks** (12 December, after "Sure"):
+- **The ultra card and the +3 battles come at Chronosia's world end,** once the portal case is rebuilt, not at the Council's reward. [Decided, reading "Yes" as yes to the main thread's suggestion] Neither rule is built yet; the battle rule still waits on his yes to the three steps.
+- **The old branch `claude/chronosia-world-author-2026-12-11` is deleted.** A correction: the plan said its work was on the work branch. It was not: it held the first Chronosia world bible (superseded by pass 1, whose review found 9 must-fix faults). A copy is kept at `design/chronosia/superseded/GMQ_Chronosia_World_Bible_Part1_2026-12-11.md`. The branch's last commit was 1429c082.
