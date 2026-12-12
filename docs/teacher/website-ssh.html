@@ -69,10 +69,10 @@
   <div class="step">
     <p><span class="num">5.</span> Teach the Mac the short name <code>clr</code>. It asks two things, which you type yourself. They are never written on this page.</p>
     <ul>
-      <li><b>Server:</b> the part of your cPanel address bar before <code>:2083</code>.</li>
+      <li><b>Server:</b> the name in your cPanel address bar, between <code>https://</code> and <code>:2083</code>. If you type more than the name, the command trims it.</li>
       <li><b>cPanel username:</b> in cPanel's right-hand panel, under Current User.</li>
     </ul>
-    <div class="cmd"><pre>grep -qx &#x27;Host clr&#x27; ~/.ssh/config 2&gt;/dev/null &amp;&amp; echo &quot;clr already exists&quot; || { mkdir -p ~/.ssh &amp;&amp; printf &quot;Server: &quot; &amp;&amp; read S &amp;&amp; printf &quot;cPanel username: &quot; &amp;&amp; read U &amp;&amp; printf &#x27;\nHost clr\n  HostName %s\n  User %s\n  Port 22\n  IdentityFile ~/.ssh/bluehost_clr\n  IdentitiesOnly yes\n&#x27; &quot;$S&quot; &quot;$U&quot; &gt;&gt; ~/.ssh/config &amp;&amp; echo &quot;Added clr&quot;; }</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>grep -qx &#x27;Host clr&#x27; ~/.ssh/config 2&gt;/dev/null &amp;&amp; echo &quot;clr already exists&quot; || { mkdir -p ~/.ssh &amp;&amp; printf &quot;Server: &quot; &amp;&amp; read S &amp;&amp; S=${S#*://} &amp;&amp; S=${S%%[/:]*} &amp;&amp; printf &quot;cPanel username: &quot; &amp;&amp; read U &amp;&amp; printf &#x27;\nHost clr\n  HostName %s\n  User %s\n  Port 22\n  IdentityFile ~/.ssh/bluehost_clr\n  IdentitiesOnly yes\n&#x27; &quot;$S&quot; &quot;$U&quot; &gt;&gt; ~/.ssh/config &amp;&amp; echo &quot;Added clr&quot;; }</pre><button type="button">Copy</button></div>
     <p>It should print <b>Added clr</b>. If it says "clr already exists", tell the chat.</p>
   </div>
 
