@@ -2978,4 +2978,3 @@ These are Marc's words, tidied. They are not on the form above.
   - Since 142.5 (fe0013e3, found by bisecting), a game with no progress is never saved. The test's game had seen only the dock and done nothing, so it was never saved.
   - A real child always has progress at a task, because every task is in a bay. Played the real way, the misses and the half-done example come back after closing and opening the game.
   - The test now walks the child to the Navigation Bay first. No change to the game.
-\n
