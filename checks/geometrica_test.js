@@ -18,6 +18,7 @@ const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* [147.4] a save is read by a second page only once a plain page (store_probe.html) sees it in the store: a save made just before can still be on its way (the main thread, 12 December) */
 const PROBE = 'file://' + path.resolve(__dirname, 'store_probe.html');
+const storeNewer = async (ctx, t0) => { for (let k = 0; k < 25; k++) { const q = await ctx.newPage(); await q.goto(PROBE); const ok = await q.evaluate(t => Object.keys(localStorage).some(x => { if (!/gmq-station-sketch/.test(x)) return false; try { return (JSON.parse(localStorage.getItem(x)) || {}).t >= t; } catch (e) { return false; } }), t0); await q.close(); if (ok) return true; await sleep(200); } return false; };      /* the newest save, or a newer one */
 const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = await ctx.newPage(); await q.goto(PROBE); const ok = await q.evaluate(src => { const r = new RegExp(src); return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && r.test(localStorage.getItem(x) || '')); }, re); await q.close(); if (ok) return true; await sleep(200); } return false; };
 (async () => {
   const b = await chromium.launch();
@@ -89,7 +90,7 @@ const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = 
   await t.spot('loose_stone'); await t.idle(); await t.press('Look under the stone'); await sleep(200); want('C under the stone: something wrapped in reed cloth', /reed cloth/.test(await t.last()));
   await t.spot('notched_glass'); await t.idle(); want('C the glass: what it looks like, never what it is', /notch/.test(await t.last()) && !/setting piece|Long Window/.test(await t.last()));
   await t.press('Take it'); await sleep(200); want('C the notched glass in the Bag', await p.evaluate(() => orHas('notched_glass') && /notched glass/.test($('bag').textContent)));
-  want('C the save is in the store before the game is opened again (seen from a second page)', await storeSees(ctx, '"mode":"orrindell"'));
+  { const tNow = await p.evaluate(() => { save(); return S.t; }); want('C the newest save (its own time) is in the store before the game is opened again (seen from a second page)', await storeNewer(ctx, tNow)); }
   { const ctx2 = ctx; const st = await p.evaluate(() => localStorage.getItem(Object.keys(localStorage).find(k => /gmq/.test(k) && /orr/.test(localStorage.getItem(k) || '')) || '')); const q = await ctx2.newPage(); await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await q.goto(FILE); await sleep(1500);
     const back = await q.evaluate(() => ({ mode: S.mode, glass: !!(S.orr && S.orr.bag.indexOf('notched_glass') >= 0), room: S.orr && S.orr.room, view: $('tallyview').dataset.mode }));
     want('C closed and opened again: on Orrindell, the glass still in the Bag', back.mode === 'orrindell' && back.glass && back.view === 'orrindell', back); await q.close(); }

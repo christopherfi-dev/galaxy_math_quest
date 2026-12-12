@@ -18,6 +18,7 @@ const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* [147.4] a save is read by a second page only once a plain page (store_probe.html) sees it in the store: a save made just before can still be on its way (the main thread, 12 December) */
 const PROBE = 'file://' + path.resolve(__dirname, 'store_probe.html');
+const storeNewer = async (ctx, t0) => { for (let k = 0; k < 25; k++) { const q = await ctx.newPage(); await q.goto(PROBE); const ok = await q.evaluate(t => Object.keys(localStorage).some(x => { if (!/gmq-station-sketch/.test(x)) return false; try { return (JSON.parse(localStorage.getItem(x)) || {}).t >= t; } catch (e) { return false; } }), t0); await q.close(); if (ok) return true; await sleep(200); } return false; };      /* the newest save, or a newer one */
 const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = await ctx.newPage(); await q.goto(PROBE); const ok = await q.evaluate(src => { const r = new RegExp(src); return Object.keys(localStorage).some(x => /gmq-station-sketch/.test(x) && r.test(localStorage.getItem(x) || '')); }, re); await q.close(); if (ok) return true; await sleep(200); } return false; };
 (async () => {
   const b = await chromium.launch();
@@ -188,7 +189,7 @@ const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = 
   await t.spot('toTC12'); await t.idle(); await sleep(300); want('H the knoll is a way back in', (await t.st()).room === 'tc12', await t.st());
   // ---------------- I: close and reopen; typed words
   const saved = await p.evaluate(() => { save(); return JSON.stringify({ r: TM().room, f: TM().f, b: TM().b.locked, bag: TM().bag }); });
-  want('I the save is in the store before the game is opened again (seen from a second page)', await storeSees(ctx, '"mode":"tamber"'));
+  { const tNow = await p.evaluate(() => S.t); want('I the newest save (its own time) is in the store before the game is opened again (seen from a second page)', await storeNewer(ctx, tNow)); }
   const p2 = await ctx.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message)); await p2.addInitScript(() => { try { const v = localStorage.getItem('gmq-station-sketch-v6'), j = v ? JSON.parse(v) : {}; window.__boot = { len: v ? v.length : 0, t: j.t, mode: j.mode, room: j.room, seen: !!j.seen, tam: !!j.tam, at: Date.now() }; } catch (e) { window.__boot = String(e); } });      /* [135.5] what the store held at document start */ await p2.goto(FILE);
   for (let i = 0; i < 200; i++) { await sleep(100); if (await p2.evaluate(() => typeof S !== 'undefined' && S && S.mode === 'tamber' && typeof TAM !== 'undefined' && !!TAM.api).catch(() => false)) break; }      /* [135.5] wait for the restore (up to 20 s), not a fixed time */
   const why = async (q, tag) => console.log('   ' + tag + ': ' + JSON.stringify(await q.evaluate(k => { const st = n => { try { const v = window[n].getItem(k); const j = v ? JSON.parse(v) : null; return { len: v ? v.length : 0, t: j && j.t, mode: j && j.mode, room: j && j.room, seen: j && j.seen, tam: !!(j && j.tam) }; } catch (e) { return String(e); } };
