@@ -8369,7 +8369,42 @@ const CQ = {
   cougar: { title: 'Wind the Clockwork Cougar', place: 'ridge', skill: 'Read a clock to 5 minutes, and to the minute', word: ['clock face', 'The short hand shows the hour. The long hand shows the minutes. Each number is 5 minutes.'], win: 'Click. Whirr. The Clockwork Cougar stretches and purrs like a ticking watch. Its clock runs again.',
     steps: () => cCougSteps(C().seed) } };
 /* ---- three open sheets. A wrong sheet is answered with a count, never with which line is wrong. Nudges come only from Hint, and they run out. */
-const CLK = [['3:67', [[4, 7]]], ['12:15', null], ['14:75', [[15, 15], [3, 15]]], ['9:42', null], ['25:00', [[1, 0]]], ['7:99', [[8, 39]]], ['5:30', null], ['00:90', [[1, 30]]]];      /* [Source: Marc's eight clocks] what each shows, and the true times it may be set to (null: it is right) */
+const CLK = [['3:67', [[4, 7]]], ['12:15', null], ['14:75', [[15, 15], [3, 15]]], ['9:42', null], ['25:00', [[1, 0]]], ['7:99', [[8, 39]]], ['5:30', null], ['2:90', [[3, 30]]]];      /* [Source: Marc's eight clocks; clock 8 is 2:90, Marc, 12 December. 147: the model only; each cadet's board is cBoard] what each shows, and the true times it may be set to (null: it is right) */
+/* CBOARD: start   [147] EACH CADET'S OWN CLOCK BOARD. [Decided: Marc, 12 December, D1 A, D4 (clock 8 is 2:90), D5 (a plain time is read in the clock's own half of the day), D6 A.
+   The rule: design/chronosia/Chronosia_Design_Pass3a_Addendum1_2026-12-12.md, "D1 A". Marc's eight (CLK) stay the model.] Pure code: checks/chronosia_board_rule_check.js runs it on 10,000 seeds,
+   and tries every hour 0 to 29, every minute 0 to 99 and every mark on every clock.
+   A clock: { k: 'min' (minutes ran past 59), 'hour' (the hour ran past 23) or 'true', h, m: what its window shows, mk: 'AM', 'PM' or '' , t: its true time, in minutes of the day }. */
+const CSPARE_HM = [[1, 62], [2, 2], [24, 10], [0, 10], [13, 20], [1, 20], [7, 50], [6, 40]];      /* the spares' readings and answers, which no board reading or answer may match */
+const cTH = t => [Math.floor(t / 60), t % 60], cT12 = t => [Math.floor(t / 60) % 12 || 12, t % 60];
+function cBoard(seed) { const r = wrng((seed >>> 0) * 17 + 11), n = (a, b) => a + Math.floor(r() * (b - a + 1));
+  for (let go = 0; go < 1000; go++) { const cl = [];
+    for (let i = 0; i < 3; i++) { const h = n(1, 10), m = n(60, 99); cl.push({ k: 'min', h, m, mk: '', t: (h + 1) * 60 + m - 60 }); }      /* three minute slips in the morning: true 2:00 to 11:39 */
+    { const h = n(13, 22), m = n(60, 99); cl.push({ k: 'min', h, m, mk: '', t: (h + 1) * 60 + m - 60 }); }      /* one on a starship hour after 12: true 14:00 to 23:39 */
+    { const h = n(25, 29), m = n(0, 59); cl.push({ k: 'hour', h, m, mk: '', t: (h - 24) * 60 + m }); }      /* the hour slip: true 1:00 to 5:59 */
+    const mks = ['AM', 'PM', r() < .5 ? 'AM' : 'PM'];
+    mks.forEach(mk => { const h = n(1, mk === 'AM' ? 11 : 12), m = n(0, 59); cl.push({ k: 'true', h, m, mk, t: ((h % 12) + (mk === 'PM' ? 12 : 0)) * 60 + m }); });      /* three true clocks; never 12 AM (no 0 hour) */
+    if (!cBoardOk(cl)) continue;
+    for (let i = cl.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cl[i], cl[j]] = [cl[j], cl[i]]; }
+    return cl; }
+  return null; }
+function cBoardOk(cl) { const hm = (a, b) => CSPARE_HM.some(s => s[0] === a && s[1] === b), rd = {}, tt = {};
+  for (const c of cl) { if (c.h === 0) return false; if (c.m > 59 && c.h > 23) return false; if (c.k !== 'true' && (cTH(c.t)[0] === 0 || cTH(c.t)[0] === 12)) return false;
+    if (hm(c.h, c.m) || hm(...cTH(c.t)) || hm(...cT12(c.t))) return false; const kr = c.h + ':' + c.m; if (rd[kr] || tt[c.t]) return false; rd[kr] = tt[c.t] = 1; }
+  return true; }
+/* what the gear reads a typed time as, in minutes of the day; -1 when no clock can show it. A plain hour from 1 to 12 is read in the half of the day of the gear (t). */
+function cRead(h, m, mk, t) { if (m > 59) return -1; if (mk) { if (h < 1 || h > 12) return -1; return ((h % 12) + (mk === 'PM' ? 12 : 0)) * 60 + m; }
+  if (h >= 1 && h <= 12) return ((h % 12) + (t >= 720 ? 12 : 0)) * 60 + m; if (h > 23) return -1; return h * 60 + m; }
+/* e: the cadet's entry for this clock, [h, m, mark] or nothing (left as it was) */
+const cClockTrue = (c, e) => e ? cRead(e[0], e[1], e[2] || '', c.t) === c.t : c.k === 'true';
+/* why a clock's gear stays still: null (it turns), 'slip' (a slipped clock, still wrong in its numbers), 'mark' (right numbers, the wrong mark), 'changed' (a true clock changed) */
+function cFault(c, e) { if (cClockTrue(c, e)) return null; if (e && e[2] && cRead(e[0], e[1], '', c.t) === c.t) return 'mark'; return c.k === 'true' ? 'changed' : 'slip'; }
+/* which spare the Keeper brings out (the addendum's rule): the first slipped clock wrong in its numbers; else the first wrong only in its mark; else a true clock changed */
+function cSparePick(B, E) { let i = B.findIndex((c, j) => c.k !== 'true' && cFault(c, E[j]) === 'slip'); if (i >= 0) return B[i].k === 'hour' ? '24:10' : '1:62';
+  i = B.findIndex((c, j) => c.k !== 'true' && cFault(c, E[j]) === 'mark'); if (i >= 0) return B[i].t >= 720 ? '13:20' : '7:50';
+  return B.some((c, j) => cFault(c, E[j])) ? '6:40' : null; }
+/* how a clock's window reads: as typed before a pull; with the mark of its half once its gear has turned (e[3]) */
+const cShow = (c, e) => e ? `${e[0]}:${String(e[1]).padStart(2, '0')}${e[2] ? ' ' + e[2] : e[3] ? ' ' + e[3] : ''}` : `${c.h}:${String(c.m).padStart(2, '0')}${c.mk ? ' ' + c.mk : ''}`;
+/* CBOARD: end */
 const CMISS = { Sara: 3, Tim: 0, Alex: 7, Zara: 5 };      /* the page each member must miss. 0: none. Worked out again in checks/chronosia_test.js */
 const CRULE = { Sara: 'But I must stay on Chronosia all week. There is an important meeting here.', Tim: 'But I cannot travel to other dimensions.', Alex: 'But I may not go on a risky mission without a chaperone. Risky means something big is about to hit the place. And we have no chaperones.', Zara: 'But I cannot be away for longer than 45 minutes at a time.' };      /* [Source: Marc's four conditions. Proposal: what "risky" means, from his own note that only the dinosaur mission is.] */
 /* [pick: decision 8B, the Chronosia story note] a wrong plan: the first member whose line is wrong speaks, and names only their own rule. Never the mission. */
