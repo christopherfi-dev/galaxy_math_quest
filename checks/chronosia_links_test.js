@@ -96,7 +96,7 @@ const { chromium } = require('playwright'); const path = require('path');
     await tapThing('pond'); expect(await last(), /On the bottom lies a glass bottle\..*I hid the key in a tin box, on my little boat\./, 'the dive brings up the note'); ok(await has('cnote'), 'the note is in the bag'); await shot('6_grove');
     await tapThing('pond'); expect(await last(), /You dive again/, 'a second dive');
     expect(await say('read note'), /The Council said no\./, 'the note can be read again');
-    expect(await say('hint'), /All is done here/, 'the grove is done');
+    expect(await say('hint'), /All is done here|needs you\. (It|Walk)/, 'the grove is done: Hint points back to the main road while a step is open (147.2), or says all is done here');
 
     // ---- A SAVE FROM BEFORE VERSION 87
     await p.evaluate(() => { S.inv = S.inv.filter(i => i !== 'clkey'); const k = CK(); k.tin = 1; delete k.guard; save(); });
