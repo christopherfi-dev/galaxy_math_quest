@@ -857,15 +857,16 @@
      "carry": "fixed",
      "painted_in": "KA2",
      "spot": "qhSundial",
-     "at": "An old stone sundial on a short pillar. Its pointer sticks up, but there is no shadow at all.",
+     "at": "An old stone sundial on a short pillar. Its pointer sticks up, and its shadow lies still on the stone. It has not moved since the quakes.",
      "under": "Its pillar stands on a square stone base, sunk in the grass.",
      "behind": "Behind it, the grass runs up to the station.",
      "in": "Words are cut round the edge of its face, worn but clear.",
      "invites": null,
      "states": {
-      "later": "The old sundial has its shadow back. It points away across the river."
+      "later": "The old sundial has its shadow back. It points away across the river.",
+      "evening": "The sundial's shadow is moving again, very slowly."
      },
-     "note": "Rule R13: no shadow while the day is stuck. The shadow is drawn only after the find (draw 'shadow', only 'later'); the later line follows FINDS sundial done. The words round its edge (FINDS sundial, ask) are read in the close-up. CONFLICT (source): story 2d puts the sundial 'buried in the stone ring, by the river'; the game's FINDS and the painted KA2 put it on Quake Hill."
+     "note": "Rule R13: no shadow while the day is stuck. The shadow is drawn only after the find (draw 'shadow', only 'later'); the later line follows FINDS sundial done. The words round its edge (FINDS sundial, ask) are read in the close-up. CONFLICT (source): story 2d puts the sundial 'buried in the stone ring, by the river'; the game's FINDS and the painted KA2 put it on Quake Hill. [147.2] the shadow is there but stuck (decided 11 December, built 129.5); the review found \"no shadow at all\"."
     },
     {
      "id": "pointer",
@@ -886,8 +887,8 @@
      "painted_in": "KA2",
      "spot": "qhSundial",
      "at": "A stone fin sticks up from the sundial, like a little sail.",
-     "under": "Under it, the flat stone face, with no shadow on it.",
-     "behind": "Behind it, the sun shines down. Still no shadow.",
+     "under": "Under it, the flat stone face. Its shadow lies across it, and does not move.",
+     "behind": "Behind it, the sun hangs in the sky.",
      "in": "It is cool stone, with a sharp top edge.",
      "invites": null,
      "states": null,
@@ -5249,7 +5250,9 @@
      "behind": "Behind them, a short tail that flicks up.",
      "in": "You can't look inside a person! A plain round badge is pinned on the peach tunic.",
      "invites": null,
-     "states": null,
+     "states": {
+      "evening": "The runners have gone home, each to their own valley."
+     },
      "note": "Prop kq3_runner_peach, only: day (they run home when the day turns). Prop words: stretching. Sheet: one eye, a clock badge, shirt and shorts (not a coat). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
