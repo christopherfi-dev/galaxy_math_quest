@@ -10,7 +10,8 @@ A, Z = '/* CVIS: start */', '/* CVIS: end */'
 def made():
     d = json.load(open(SRC))['screens']
     out = {r: [[t['id'], '|'.join(w.lower() for w in t['words']), t.get('spot') or '', t['at'], t['under'], t['behind'], t['in']] + (lambda alt: [alt] if alt else [])(dict((t.get('alt') or ({'flag': 'evening', 'at': t['states']['evening']} if (t.get('states') or {}).get('evening') else {})), **({'only': t['only']} if t.get('only') in ('day', 'evening') else {}))) for t in v['things']] for r, v in d.items()}
-    return A + '\nconst CVIS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n' + Z
+    carry = {r: {t['id']: t['carry'] for t in v['things'] if t.get('carry') in ('far', 'big', 'carry', 'gap')} for r, v in d.items()}      # [150] how a thing may be taken (fixed: left out)
+    return A + '\nconst CVIS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\nconst CVCARRY = ' + json.dumps(carry, ensure_ascii=False, separators=(',', ':')) + ';\n' + Z
 def main():
     g = open(GAME).read(); want = made()
     if A in g: a = g.index(A); z = g.index(Z) + len(Z); have = g[a:z]

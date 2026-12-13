@@ -1,0 +1,14 @@
+01_two_samples_in_the_bag_ipad.png: said "You pick up a small grey pebble, and put it in your Bag." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+02_the_moss_from_the_bag_ipad.png: said "A tuft of soft green moss. It is damp, and springy like a sponge." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+04_the_pebble_put_down_ipad.png: said "You put a grey pebble down. It stays here." | Bag: BAG TUFT OF MOSS
+03_the_climbers_coat_ipad.png: said "That is the climber's coat. She is still wearing it." | Bag: BAG TUFT OF MOSS
+01_two_samples_in_the_bag_upright.png: said "You pick up a small grey pebble, and put it in your Bag." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+02_the_moss_from_the_bag_upright.png: said "A tuft of soft green moss. It is damp, and springy like a sponge." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+04_the_pebble_put_down_upright.png: said "You put a grey pebble down. It stays here." | Bag: BAG TUFT OF MOSS
+03_the_climbers_coat_upright.png: said "That is the climber's coat. She is still wearing it." | Bag: BAG TUFT OF MOSS
+01_two_samples_in_the_bag_phone.png: said "You pick up a small grey pebble, and put it in your Bag." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+01b_the_bag_row_phone.png: said "You pick up a small grey pebble, and put it in your Bag." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+02_the_moss_from_the_bag_phone.png: said "A tuft of soft green moss. It is damp, and springy like a sponge." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+02b_the_moss_line_at_the_top_phone.png: said "A tuft of soft green moss. It is damp, and springy like a sponge." | Bag: BAG TUFT OF MOSS GREY PEBBLE
+04_the_pebble_put_down_phone.png: said "You put a grey pebble down. It stays here." | Bag: BAG TUFT OF MOSS
+03_the_climbers_coat_phone.png: said "That is the climber's coat. She is still wearing it." | Bag: BAG TUFT OF MOSS

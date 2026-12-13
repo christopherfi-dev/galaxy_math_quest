@@ -5,7 +5,7 @@
 //   For each screen of each painted world: the arrival line and every look line of every thing on that screen are read; each thing they name
 //   (the word after a, an, the, some, its, their ... up to the end of its noun group) is typed as "look <thing>" on that screen, the way a child would.
 //   A named thing that answers "You do not see that here" (or the world's own "not here") has nothing behind it, and is listed.
-//   FAIL if Tamber lists anything (Tamber must be clean, 148). The other worlds are reported only (the main thread gives those out).
+//   FAIL if Tamber or Chronosia lists anything (Tamber must be clean, 148; painted Chronosia, 150). The other worlds are reported only (the main thread gives those out).
 const { chromium } = require('playwright'); const path = require('path');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html');
 const WORLDS = process.argv.slice(2).length ? process.argv.slice(2) : ['tamber', 'orrindell', 'ossaline', 'tally', 'chronosia'];      /* the station, Voltara, the small worlds, Xylophora, Stardust and Brindaro keep their things in other forms: not read here yet */
@@ -19,7 +19,9 @@ const WORLDS = process.argv.slice(2).length ? process.argv.slice(2) : ['tamber',
       const K = { tamber: { go: () => goTamber(), R: () => TMR, VIS: r => tmVisRoom(r).filter(q => tmPresent(q[0])),      /* what is on the screen now (a thing still hidden is read once it is found) */ arrive: r => (TMW.arrive || {})[r] || '', place: r => { const A = TAM.api, R = A.ROOMS[r]; A.place(r, R.start.x, R.start.y); TM().room = r; TM().f.inCave = !!TMR[r].cave; }, act: (t, o) => tmAct(t, o), close: () => { try { tmJobClose(); } catch (e) {} } },
         orrindell: { go: () => goOrrindell(), R: () => ORR_R, VIS: r => (typeof orVisRoom === 'function' ? orVisRoom(r) : (ORVIS[r] || [])), arrive: r => (ORW.arrive || {})[r] || '', place: r => { const A = ORR.api, R = A.ROOMS[r]; A.place(r, R.start.x, R.start.y); OR().room = r; }, act: (t, o) => orAct(t, o), close: () => { try { orJobClose(); } catch (e) {} } },
         tally: { go: () => { try { skipIntro(); } catch (e) {} landTally(); }, R: () => Object.fromEntries(Object.keys(TVIS).map(k => [k, 1])), VIS: r => (TVIS[r] || []).map(o => [o.id, '', o.says, o.under || o.lookUnder || '', o.behind || o.lookBehind || '', o.inside || o.in || o.lookIn || '']), arrive: r => '', place: r => { const A = TALLY.api, R = A && A.ROOMS[r]; if (R) { A.place(r, R.start.x, R.start.y); } TS().room = r; }, act: (t, o) => tAct(t, o), close: () => {} },
-        chronosia: { go: () => goChronosia(), R: () => Object.fromEntries(Object.keys(CVIS).map(k => [k, 1])), VIS: r => (CVIS[r] || []).map(t => [t[0], t[1], t[3], t[4], t[5], t[6]]), arrive: r => { const R = CPAINT.api && CPAINT.api.ROOMS[r]; return R && R.arrive || ''; }, place: r => { const A = CPAINT.api, R = A.ROOMS[r]; A.place(r, R.start.x, R.start.y); CPS().room = r; }, act: (t, o) => actChrono(t, o), close: () => {} },
+        chronosia: { go: () => goChronosia(), R: () => Object.fromEntries(Object.keys(CVIS).map(k => [k, 1]).concat(Object.keys(CVIS).filter(k => CVIS[k].some(t => t[7])).map(k => [k + '@evening', 1]))),      /* [150] a screen with evening things is read again in the evening */
+          VIS: r => { const ev = /@evening$/.test(r), rr = r.replace(/@evening$/, ''); return (CVIS[rr] || []).filter(t => !(t[7] && t[7].only) || (t[7].only === 'evening') === ev).map(t => { const a = ev && t[7] && t[7].flag === 'evening' ? t[7] : {}; return [t[0], t[1], a.at || t[3], a.under || t[4], a.behind || t[5], a.in || t[6]]; }); },      /* [150] only what is there now (by day, or in the evening), as Tamber's */
+          arrive: r => { const R = CPAINT.api && CPAINT.api.ROOMS[r.replace(/@evening$/, '')]; return R && R.arrive || ''; }, place: r => { const ev = /@evening$/.test(r), rr = r.replace(/@evening$/, ''), A = CPAINT.api, R = A.ROOMS[rr]; if (!C().done) C().done = {}; C().done.clocks = ev; C().done.quakes = ev; CPS().evening = ev; C().at = CPPLACE[rr] || 'map'; A.place(rr, R.start.x, R.start.y); CPS().room = rr; }, act: (t, o) => actChrono(t, o), close: () => {} },      /* [150] inside a place (the tower, the Quake Station...) the child is in it, as when they walk in */
         ossaline: { go: () => goOssaline(), R: () => OSR, VIS: r => osVisRoom(r), arrive: r => (OSW.arrive || {})[r] || '', place: r => { const A = OSS.api, R = A.ROOMS[r]; A.place(r, R.start.x, R.start.y); OSP().room = r; }, act: (t, o) => osAct(t, o), close: () => { try { osJobClose(); } catch (e) {} } } }[W];
       if (!K) return { skipped: true };
       try { skipIntro(); } catch (e) {} S.storyTold = true; K.go(); await sleep(1200); READ.on = false;
@@ -43,6 +45,6 @@ const WORLDS = process.argv.slice(2).length ? process.argv.slice(2) : ['tamber',
     if (r.skipped) { console.log(`${W}: not covered by this check`); continue; }
     console.log(`\n${W}: ${r.rooms} screens, ${r.missing.length} named things with nothing behind them${r.missing.length ? ':' : ''}`);
     r.missing.forEach(m => console.log(`  ${m[0]}  "${m[1]}"   (${m[2]})`));
-    if (W === 'tamber' && r.missing.length) fail = true; }
+    if ((W === 'tamber' || W === 'chronosia') && r.missing.length) fail = true; }
   if (errs.length) { console.log('page errors: ' + errs.join(' | ')); fail = true; }
-  await b.close(); console.log('\nRESULT: ' + (fail ? 'FAIL (Tamber must name nothing that is not there)' : 'PASS')); process.exitCode = fail ? 1 : 0; })();
+  await b.close(); console.log('\nRESULT: ' + (fail ? 'FAIL (Tamber and Chronosia must name nothing that is not there)' : 'PASS')); process.exitCode = fail ? 1 : 0; })();
