@@ -13,7 +13,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const mk = async (w, h) => { const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; });      /* a new context has an empty store: nothing to clear (clearing on a reload is what a reopen must survive) */
     await p.goto(FILE); await p.waitForTimeout(400); await p.evaluate(() => { skipIntro(); S.storyTold = true; S.battleSeen = true; save(); readOk(true); }); return [ctx, p]; };
-  const view = p => p.evaluate(() => { const sv = $('stageview'); return { open: !!(widget && widget.kind === 'inv'), pic: !sv.hidden && !!sv.querySelector('.invpic'), names: [...sv.querySelectorAll('.invcard')].map(b => b.textContent), det: (sv.querySelector('.invdet p') || {}).textContent || '',
+  const view = p => p.evaluate(() => { const sv = $('stageview'); return { open: !!(widget && widget.kind === 'inv'), pic: !sv.hidden && !!sv.querySelector('.invpic'), names: [...sv.querySelectorAll('.invcard .invn')].map(b => b.textContent), shorts: [...sv.querySelectorAll('.invcard')].map(b => [(b.querySelector('.invn') || {}).textContent, (b.querySelector('.invs') || {}).textContent || '']), det: (sv.querySelector('.invdet p') || {}).textContent || '',
     deskThings: document.querySelectorAll('#toy .invcard').length, iv: [...document.querySelectorAll('#toy [data-iv]')].map(b => b.dataset.iv) }; });
   const typed = (p, c) => p.evaluate(c => { for (let i = 0; i < 30 && READ.open; i++) readOk(true); act(c); readOk(true); }, c);      /* every reading card that waits (after a reopen) is read first */
   /* each world: how to go there, and how to put two things in its own place */
@@ -37,7 +37,8 @@ const { chromium } = require('playwright'); const path = require('path'); const 
         await p.click('#invb'); await p.waitForTimeout(150); let v = await view(p);
         ok(v.open && v.pic, `${wname}: the button opens the inventory in the picture`); ok(v.deskThings === 0, `${wname}: no thing is on the desk`);
         ok(want.every(x => v.names.includes(x)), `${wname}: lists ${want.join(' and ')}: got ${v.names.join(', ')}`);
-        await p.click(`.invcard:text-is("${want[0]}")`); await p.waitForTimeout(150); v = await view(p);
+        ok(v.shorts.every(([nm, sh]) => sh.length > 5 && /[.!?"]$/.test(sh)), `${wname}: each card has its short description under the name: ${JSON.stringify(v.shorts)}`);
+        await p.click(`.invcard .invn:text-is("${want[0]}")`); await p.waitForTimeout(150); v = await view(p);
         ok(v.det.length > 10 && /^[A-Z].*[.!?"]$/.test(v.det), `${wname}: tapping ${want[0]} shows its description: "${v.det}"`);
         ok(v.iv.includes('look') && v.iv.includes(act2), `${wname}: ${want[0]} has Look and ${act2}: ${v.iv.join(', ')}`);
         const look0 = v.det; await p.click('#toy [data-iv="look"]'); await p.waitForTimeout(100);
@@ -54,7 +55,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
       } catch (e) { bad.push(`${wname}: ${e.message.split('\n')[0]}`); }
       await ctx.close(); }
     // [149, Marc's pick B] the two groups: a thing starts in Other things; it joins Quest things when the story asks for it, or when it is used in a quest; it stays after a reopen
-    { const groups = p => p.evaluate(() => { const o = {}; document.querySelectorAll('#stageview .invh').forEach(h => { o[h.textContent] = [...h.nextElementSibling.querySelectorAll('.invcard')].map(b => b.textContent); }); return o; });
+    { const groups = p => p.evaluate(() => { const o = {}; document.querySelectorAll('#stageview .invh').forEach(h => { o[h.textContent] = [...h.nextElementSibling.querySelectorAll('.invcard .invn')].map(b => b.textContent); }); return o; });
       const [ctx, p] = await mk(1180, 745);
       await p.evaluate(() => { act('teacher brindaro'); readOk(true); if (!S.inv.includes('pebble')) S.inv.push('pebble'); save(); invOpen(); });
       let g = await groups(p); ok((g['Other things'] || []).includes("Ship's ruler") && !g['Quest things'], `groups: the ship's ruler starts in Other things: ${JSON.stringify(g)}`);
@@ -64,6 +65,12 @@ const { chromium } = require('playwright'); const path = require('path'); const 
       ok(await p.evaluate(() => { const h = [...document.querySelectorAll('#stageview .invh')].map(x => x.textContent); return h[0] === 'Quest things'; }), 'groups: Quest things come first');
       await p.evaluate(() => { closeToy(); if (!S.inv.includes('wrench')) S.inv.push('wrench'); act('use wrench'); S.log.push({ what: 'inventory test: a quest step', skill: 'x', result: 'solved' }); save(); invOpen(); }); g = await groups(p);
       ok((g['Quest things'] || []).includes('Wrench'), `groups: a thing used just before a quest step joins Quest things (the step is put in by the test): ${JSON.stringify(g)}`);
+      // [149.1] only a sentence that asks for THIS thing, with no "not", moves it
+      const moved = await p.evaluate(() => { const r = {}; if (!S.inv.includes('oil')) S.inv.push('oil'); if (!S.inv.includes('magnet')) S.inv.push('magnet');
+        for (const [k, line] of [['nice', '"What a nice magnet," says the keeper.'], ['not', 'You do not need the magnet.'], ['dont', '"I don\'t need your magnet," says Nok.'], ['noneed', 'There is no need for the magnet.'], ['ask', '"Please bring me the oil can," says the robot.']]) { const before = INVQ().slice(); say(line); readOk(true); r[k] = INVQ().filter(x => !before.includes(x)); }
+        return r; });
+      ok(!moved.nice.length && !moved.not.length && !moved.dont.length && !moved.noneed.length, `groups: naming a thing, or "not / don't / no need", does not move it: ${JSON.stringify(moved)}`);
+      ok(moved.ask.includes('i:oil') && moved.ask.length === 1, `groups: "Please bring me the oil can" moves the oil can, and only it: ${JSON.stringify(moved.ask)}`);
       await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload(); await p.waitForTimeout(7000); await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} invOpen(); }); g = await groups(p);
       ok(["Ship's ruler", 'Wrench'].every(x => (g['Quest things'] || []).includes(x)), `groups: after closing the game and opening it again, both stay in Quest things: ${JSON.stringify(g)}`);
       await ctx.close(); }
@@ -71,8 +78,8 @@ const { chromium } = require('playwright'); const path = require('path'); const 
     for (const [w, h, nm] of [[1180, 745, 'side'], [820, 1180, 'up'], [390, 844, 'phone']]) { const [ctx, p] = await mk(w, h);
       const all = await p.evaluate(() => { S.inv = Object.keys(ITEMS); TS().pocket = Object.keys(TPOCKET); save(); drawBag(); readOk(true); invOpen(); return invAll().map(t => [t.name, t.look]); });
       if (nm === 'side') all.forEach(([name, look]) => { ok(/^[A-Z"].*[.!?"]$/.test(look) && look.split(/\s+/).length >= 3, `the description of ${name} is whole sentences: "${look}"`); ok(!/you need|you will need|use it (for|to)|total|altogether/i.test(look), `the description of ${name} gives nothing away: "${look}"`); });
-      const v = await p.evaluate(() => { const per = document.querySelectorAll('#stageview .invcard').length, r = [...document.querySelectorAll('#stageview .invcard, #toy .btn, #invb')].map(b => b.getBoundingClientRect()).filter(r => r.width); return { per, small: r.filter(r => r.height < 44).length, pages: !!document.querySelector('#toy [data-ipg]') }; });
-      ok(v.per >= 6 && v.per <= 9 && v.pages, `${nm}: ${v.per} things a page, with page buttons`); ok(v.small === 0, `${nm}: every tap target is 44 px or more (${v.small} smaller)`);
+      const v = await p.evaluate(() => { const per = document.querySelectorAll('#stageview .invcard').length, r = [...document.querySelectorAll('#stageview .invcard, #toy .btn, #invb')].map(b => b.getBoundingClientRect()).filter(r => r.width); return { per, clip: [...document.querySelectorAll('#stageview .invs')].filter(e => e.scrollHeight > e.clientHeight + 2).length, small: r.filter(r => r.height < 44).length, pages: !!document.querySelector('#toy [data-ipg]') }; });
+      ok(v.per === (nm === 'phone' ? 4 : 6) && v.pages, `${nm}: ${v.per} things a page (6 on an iPad, 4 on a phone), with page buttons`); ok(v.clip === 0, `${nm}: no card's short description is cut (${v.clip} cut)`); ok(v.small === 0, `${nm}: every tap target is 44 px or more (${v.small} smaller)`);
       if (out) await p.screenshot({ path: path.join(out, `149_inventory_${nm}.png`) });
       await p.click('#stageview .invcard'); await p.waitForTimeout(150); if (out) await p.screenshot({ path: path.join(out, `149_inventory_thing_${nm}.png`) });
       await p.click('#toy [data-ipg="1"]'); await p.waitForTimeout(150); ok(await p.evaluate(() => widget.page === 1), `${nm}: Next turns the page`);
