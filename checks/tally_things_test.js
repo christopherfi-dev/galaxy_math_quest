@@ -32,8 +32,8 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
     const last = () => p.evaluate(() => (lines[lines.length - 1] || {}).text || '');
     const place = r => p.evaluate(r => { try { tjClose(); closeToy(); } catch (e) {} TS().room = r; save(); TALLY.api.refresh(); tLight(); }, r);
     const type = async c => { const n0 = await p.evaluate(() => window.__said); await p.evaluate(c => act(c), c);
-      await p.waitForFunction(n0 => window.__said > n0 || ($('tjob') && !$('tjob').hidden) || READ.open, n0, { timeout: 9000 }).catch(() => {}); await sleep(30); await readAll();
-      const r = await p.evaluate(n0 => ({ n: window.__said - n0, line: [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '), job: !!($('tjob') && !$('tjob').hidden), room: TS().room }), n0);
+      await p.waitForFunction(n0 => window.__said > n0 || ($('tjob') && !$('tjob').hidden) || READ.open || (widget && widget.kind === 'inv'), n0, { timeout: 9000 }).catch(() => {}); await sleep(30); await readAll();
+      const r = await p.evaluate(n0 => widget && widget.kind === 'inv' ? ({ n: 1, line: 'INVENTORY: ' + (invAll().map(t => t.name).join(', ') || $('stageview').innerText.trim()), job: false, room: TS().room }) : ({ n: window.__said - n0, line: [(lines[lines.length - 1] || {}).text || ''].concat(SAYQ).join(' '), job: !!($('tjob') && !$('tjob').hidden), room: TS().room }), n0);      /* [149] i, inventory and bag open the inventory in the picture */
       await p.evaluate(() => { try { tjClose(); closeToy(); } catch (e) {} }); return r; };
     await readAll();
     await p.evaluate(() => { const t = TS(); tPowerBack(true); t.chief = 'free'; save(); });
@@ -49,11 +49,11 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
       await setup(() => { const t = TS(); t.gone = {}; t.taken.cup = false; t.taken.suit = false; t.cupTaken = t.suitTaken = false; t.pocket = t.pocket.filter(k => k !== 'cup' && k !== 'suit'); t.placed = []; t.cup = null; save(); TALLY.api.refresh(); });
       const WORDS = [
         // the Bag, asked for in words ("i" must never be a thing: on 121 it answered with the drinks chart)
-        ['galley', 'i', /^You look in your Bag\./], ['galley', 'inventory', /^You look in your Bag\./], ['galley', 'bag', /^You look in your Bag\./], ['galley', 'my bag', /^You look in your Bag\./],
-        ['galley', 'what do I have', /^You look in your Bag\./], ['galley', 'what do I have?', /^You look in your Bag\./], ['galley', "what's in my bag", /^You look in your Bag\./], ['galley', 'check bag', /^You look in your Bag\./], ['galley', 'look in bag', /^You look in your Bag\./],
-        ['food', 'i', /^You look in your Bag\./], ['living', 'inventory', /^You look in your Bag\./],
+        ['galley', 'i', /^INVENTORY: /], ['galley', 'inventory', /^INVENTORY: /], ['galley', 'bag', /^INVENTORY: /], ['galley', 'my bag', /^INVENTORY: /],
+        ['galley', 'what do I have', /^You look in your Bag\./], ['galley', 'what do I have?', /^You look in your Bag\./], ['galley', "what's in my bag", /^You look in your Bag\./], ['galley', 'check bag', /^INVENTORY: /], ['galley', 'look in bag', /^INVENTORY: /],
+        ['food', 'i', /^INVENTORY: /], ['living', 'inventory', /^INVENTORY: /],
         // the cup goes in the fridge; every way of looking says so
-        ['galley', 'take cup', /It goes in your Bag/], ['galley', 'i', /You carry: .*Nok's cup of cocoa/], ['galley', 'put cup in fridge', /in the fridge\. It stays there/],
+        ['galley', 'take cup', /It goes in your Bag/], ['galley', 'i', /^INVENTORY: .*Nok's cup of cocoa/], ['galley', 'put cup in fridge', /in the fridge\. It stays there/],
         ['galley', 'look in fridge', /Inside: Nok's cup of cocoa/], ['galley', 'look in the fridge', /Inside: Nok's cup of cocoa/], ['galley', 'look at fridge', /Inside: Nok's cup of cocoa/], ['galley', 'look fridge', /Inside: Nok's cup of cocoa/],
         ['galley', 'open fridge', /Inside: Nok's cup of cocoa/], ['galley', 'take cup', /You take Nok's cup of cocoa back/], ['galley', 'look in fridge', /You look in the fridge\. It is empty/],
         ['galley', 'put cup on table', /on the table\. It stays there/], ['galley', 'look at table', /On it: Nok's cup of cocoa/], ['galley', 'take cup', /back/],
@@ -68,7 +68,7 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
         want(`${name}: typed-word table: in the ${r}, "${c}"`, (res.n > 0 && re.test(res.line) || jobOk && res.job) && !DEAD.test(res.line) && res.room === r, res.line); }
       // an empty Bag says so, in the story
       const keep = await p.evaluate(() => { const t = TS(), k = { pocket: t.pocket.slice(), bag: XY().bag }; t.pocket = []; XY().bag = 0; save(); return k; });
-      await place('galley'); const eb = await type('inventory'); want(`${name}: an empty Bag says so`, /^You look in your Bag\. It is empty\./.test(eb.line), eb.line);
+      await place('galley'); const eb = await type('inventory'); want(`${name}: an empty Bag says so`, /^INVENTORY: Your bag is empty\./.test(eb.line), eb.line);
       await p.evaluate(k => { TS().pocket = k.pocket; XY().bag = k.bag; save(); }, keep); }
     await p.reload(); await sleep(1600); await hook(); await readAll();
     // ---- 1. every thing, every verb
