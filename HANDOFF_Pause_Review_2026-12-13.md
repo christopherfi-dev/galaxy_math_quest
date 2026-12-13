@@ -126,7 +126,7 @@
 
 ## 3. The builders, and what each was doing when paused
 
-There were **four builders** working on **five jobs**. All four were interrupted and told to save their work to their own branch, unmerged, and report.
+There were **four builders** working on **five jobs** (the main thread said "five builders" earlier; it was four builders). All four were interrupted and told to save their work to their own branch, unmerged, and report. Two did; two are waiting for Marc's own word (3.1).
 
 | Builder (session) | Branch | Paused job | State at pause |
 |---|---|---|---|
@@ -154,7 +154,20 @@ Idle, not working: the painted Chronosia builder (told to stay off Chronosia), t
 - Known failing: `checks/tally_rooms_sync.py` already fails on the base (other builders changed the game's copy of the rooms piece); 153 does not touch it.
 - **Not merged. Not on the preview or the class link.**
 
-PENDING_OTHERS
+**Tamber builder, 150.7 (nothing new pushed; its last pushed head is `3418fe2f`, 148.1):**
+- Stopped mid-way. The half-done 150.7 work is in its own working copy, **uncommitted and untested**. It did not list what is done.
+- It will commit only on **Marc's own word in its session** (it treats the conductor's messages as information, as its rules say).
+
+**Chronosia builder, 152 (nothing new pushed; its last pushed head is `0c1499f`, 150, all tests passing):**
+- Done, uncommitted: Chronosia's suggestion buttons are gone (a tap only looks); a Do word (TAKE added to the row) then a tap on a thing does the action, which is the tap-only way to do what the buttons did; typed words now work on the Cave Mouth's warm stones and the cougar.
+- Half done: answers for natural actions (climb, sit, stand, lie, smell, touch, listen, knock, kick, throw, shake, hug, wave, drink, eat), in the game and answering on the screens tried, not checked on every screen. The edit running at the interrupt (place names in the climb lines) may be partly written.
+- Not started: the painted test and the main road test still press the removed buttons; a tap-only run; the list of answers for Marc; the label; the HANDOFF line.
+- Known to fail: `chronosia_painted_test` parts C, D and K, until they use a Do word and a tap. No test was run on 152.
+- It will commit only on **Marc's own word in its session**.
+
+**To keep the Tamber and Chronosia builders' half-done work** (it lives only in their sessions until saved): Marc types in each of those two sessions: "Yes, commit it as WIP and push to your own branch, then stop." Otherwise it is lost when their sessions end. Nothing of theirs reached the preview or the class.
+
+**In short:** nothing from the paused jobs is merged, on the preview, or on the class link. The preview is still 150.6; the class link is still 147.6.
 
 ---
 
