@@ -1,0 +1,40 @@
+// [150] THE LIST: every thing painted Chronosia's words name, screen by screen, with what look and take answer (design/chronosia/GMQ_Chronosia_Named_Things_150_2026-12-13.md).
+//   Run from the repo root:  node checks/chronosia_named_list.js        (writes the list; reads the words exactly as checks/named_things_check.js does)
+//   Each take is undone after it is tried (the save is put back), so one take never changes the next answer.
+const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
+const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html');
+const OUT = path.resolve(__dirname, '..', 'design', 'chronosia', 'GMQ_Chronosia_Named_Things_150_2026-12-13.md');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1180, height: 745 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+  await p.goto(FILE); await new Promise(r => setTimeout(r, 800));
+  const res = await p.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms));
+    try { skipIntro(); } catch (e) {} S.storyTold = true; goChronosia(); await sleep(1200); READ.on = false;
+      const DET = /\b(a|an|the|some|its|their|his|her|your|two|three|four|five|six|many|every|each|other|old|little)\s+/g;      /* not "no": "there is no handle" names a thing that is not there */
+      const STOP = new Set('kept you one ones now of in on at to from with and or but that which who as by for into onto over under behind through across along round around up down out off than then so it is are was were be been has have had its their this these those there here where when while if until like near past still all both just only very more less most much few'.split(' '));
+      const ABSTRACT = new Set('direction length section room way ways time times day days night moment end side sides top bottom edge edges middle part parts rest sound sounds noise air dark darkness light shadow shadows silence quiet warmth cold heat color colour colours colors shape shapes size number numbers turn turns pattern patterns order line lines row rows half quarter minute minutes beat beats second seconds hour hours week weeks year years left right front back kind kinds sort piece bit lot thing things something nothing anything everything someone nobody anyone place places spot view distance first last next same hint idea word words name names voice breath step steps hand hands feet foot eyes face head arm arms home life world sky sun moon wind dusk noon dawn evening morning glow smell taste feel weight need care work help'.split(' '));
+      const VERBY = new Set('hangs hang settles spills meets rise rises climbs climb runs run holds hold leans lean glows glow lies lie sits sit stands stand rests rest turns turn rolls roll swings swing drips drip curls curl creaks waits wait hums hum sings sing seeps seep shines shine falls fall reaches reach leads lead blows blow keeps keep looks look feels feel smells shows show marks mark carries carry stays stay ends end opens open shuts shut covers cover fills fill grows grow points point tips tip'.split(' '));
+      const ADJ = new Set('huge tiny white black brown green yellow red blue orange grey gray golden silver pink purple wooden made straight zig-zags uneven heavy short tall bright little frozen open great small big large long low high wide narrow deep thick thin warm cold cool hot dry wet old new dark pale soft hard round square flat smooth rough worn empty full dusty quiet silent other same whole last first next only own single many few several each every whichever exactly towards itself ago the'.split(' '));
+      const nounsOf = line => { const s = String(line || '').toLowerCase().replace(/[“”"'’]/g, ' ').replace(/[^a-z\s-]/g, ' . '); const out = []; let m; DET.lastIndex = 0;
+        while ((m = DET.exec(s))) { const before = s.slice(0, m.index).trim().split(/\s+/).pop(); if (before === 'as' || before === 'like' || before === 'than') continue;      /* "thick as a blanket": a likeness, not a thing */
+          const ws = s.slice(m.index + m[0].length).split(/\s+/).slice(0, 4); let head = null; for (const w of ws) { if (!w || w === '.' || STOP.has(w) || VERBY.has(w) || /(ly|ed|ing)$/.test(w) && !/(thing|ring|ceiling|building|opening|bed|shed|sled|reed|seed|weed|sled)$/.test(w)) break; head = w; }
+          if (head && head.length > 2 && !ADJ.has(head) && !ABSTRACT.has(head) && !ABSTRACT.has(head.replace(/s$/, ''))) out.push(head); } return out; };
+
+    const rooms = Object.keys(CVIS).map(k => [k, false]).concat(Object.keys(CVIS).filter(k => CVIS[k].some(t => t[7])).map(k => [k, true])), out = [];
+    for (const [r, ev] of rooms) { const A = CPAINT.api, R = A.ROOMS[r]; closeToy(); C().done.clocks = ev; C().done.quakes = ev; CPS().evening = ev; C().at = CPPLACE[r] || 'map'; A.place(r, R.start.x, R.start.y); CPS().room = r; await sleep(30);
+      const vis = (CVIS[r] || []).filter(t => !(t[7] && t[7].only) || (t[7].only === 'evening') === ev).map(t => { const a = ev && t[7] && t[7].flag === 'evening' ? t[7] : {}; return [t[0], t[1], a.at || t[3], a.under || t[4], a.behind || t[5], a.in || t[6]]; });
+      const lines = [['arrival', R.arrive || '']].concat(vis.flatMap(t => [2, 3, 4, 5].map(i => [t[0], t[i]]))).filter(q => q[1]);
+      const seen = new Set(), rows = [], ask = cmd => { let said = null; const keep = JSON.stringify(S.c), inv = S.inv.slice(); try { closeToy(); actChrono(cmd, x => { said = x; }); } catch (e) { said = 'ERROR ' + e.message; } try { while (READ.open) readOk(true); } catch (e) {}
+        try { closeToy(); } catch (e) {} const back = JSON.parse(keep); Object.keys(S.c).forEach(k => { if (!(k in back)) delete S.c[k]; }); Object.assign(S.c, back); S.inv = inv; C().at = CPPLACE[r] || 'map'; if (CPS().room !== r) { A.place(r, R.start.x, R.start.y); CPS().room = r; } CPS().evening = ev; return said == null ? '(nothing said)' : String(said); };
+      for (const [src, line] of lines) for (const n of nounsOf(line)) { if (seen.has(n)) continue; seen.add(n); const own = cpVisThing([n]);
+        rows.push([n, own && own._exact ? 'a thing of its own' : own ? 'a thing of its own (' + own[1].split('|')[0] + ')' : 'named in a line', ask('look ' + n), ask('take ' + n)]); }
+      out.push({ r, ev, name: R.name || r, rows }); }
+    return out; });
+  const esc = s => String(s).replace(/\|/g, '/').replace(/\n/g, ' ');
+  let md = `# Chronosia: every thing its words name, and what it answers (150)\n\n**From:** the Chronosia builder, 13 December 2026. Generated from the game (\`prototypes/kis_station_sketch.html\`, Sketch version 150) by \`checks/chronosia_named_list.js\`, which reads every arrival line and every look line on each painted screen, as \`checks/named_things_check.js\` does.\n\n`;
+  md += fs.readFileSync(path.resolve(__dirname, 'data', 'chronosia_named_list_head.md'), 'utf8') + '\n';
+  const n = res.reduce((a, s) => a + s.rows.length, 0); md += `Screens read: ${res.length} (${res.filter(s => !s.ev).length} by day, ${res.filter(s => s.ev).length} again in the evening). Named things listed: ${n}.\n\n`;
+  for (const s of res) { md += `\n## ${s.r}${s.ev ? ' (evening)' : ''}: ${esc(s.name)}\n\n| Named | Kind | look | take |\n|---|---|---|---|\n`; for (const q of s.rows) md += `| ${q.map(esc).join(' | ')} |\n`; }
+  fs.writeFileSync(OUT, md); console.log('written:', path.relative(process.cwd(), OUT), n, 'named things on', res.length, 'screens');
+  const bad = res.flatMap(s => s.rows.filter(q => /You do not see that here|ERROR/.test(q[2] + q[3])).map(q => s.r + ' ' + q[0]));
+  if (errs.length) console.log('page errors: ' + errs.join(' | ')); console.log(bad.length ? 'not there: ' + bad.join(', ') : 'every named thing answers look and take');
+  await b.close(); console.log('RESULT: ' + (bad.length || errs.length ? 'FAIL' : 'PASS')); process.exitCode = bad.length || errs.length ? 1 : 0; })();

@@ -1,10 +1,12 @@
 // Version 144: lines told in parts inside a painted world's puzzle. With the words box hidden (a phone, a puzzle open), every part shows at once in the
 // puzzle's desk (no "Go on" that cannot be reached); with the box shown (both iPad sizes), "Go on" is in it. Tamber's bridge, lift and map frame.
+// [148.1] the lift: since 135.7 its rule stays on the puzzle's desk at every size (no "Go on"); checked as that.
 // [144.4] also: Tally never says the rooms piece's tester sentences ("Not in this test", "A placeholder").
 // Run: NODE_PATH=/opt/node-tools/node_modules node checks/review_144_test.js
 const { chromium } = require('playwright'); const path = require('path');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html'), bad = []; let n = 0;
 const sleep = ms => new Promise(r => setTimeout(r, ms)), want = (l, ok, x) => { n++; if (!ok) { bad.push(l); console.log('FAIL ' + l + (x !== undefined ? ': ' + JSON.stringify(x).slice(0, 300) : '')); } };
+const TMLIFT_RULE = 'The crank turns only when the two sides weigh exactly the same. Tap a stone, then tap where it goes.';      /* the game's TMLIFTRULE */
 const END = { tmLiftOpen: 'Tap a stone, then tap where it goes.', tmPanesOpen: 'top-left corner should go.', bridge: 'and then pull the lever.' };
 (async () => { const b = await chromium.launch(), errs = [];
   for (const [nm, W, H] of [['phone', 390, 844], ['upright', 820, 1180], ['sideways', 1180, 745]]) {
@@ -12,7 +14,8 @@ const END = { tmLiftOpen: 'Tap a stone, then tap where it goes.', tmPanesOpen: '
     await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await p.goto(FILE); await sleep(500); try { await p.click('#cadpick [data-cad="6"]', { timeout: 1200 }); } catch (e) {}
     await p.evaluate(() => { skipIntro(); goTamber(); }); await sleep(1600);
     for (const f of Object.keys(END)) { await p.evaluate(f => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); try { tmJobClose(); } catch (e) {} if (f === 'bridge') { TM().w.done = true; tmBridgeOpen(); } else window[f](); }, f); await sleep(900);
-      const r = await p.evaluate(() => { const g = $('saynext'), d = document.querySelector('#toy .tmjsay'); return { goOn: !!(g && g.getClientRects().length), desk: d && d.getClientRects().length ? d.textContent : null }; });
+      const r = await p.evaluate(() => { const g = $('saynext'), d = document.querySelector('#toy .tmjsay'), nt = document.querySelector('#toy .note'); return { goOn: !!(g && g.getClientRects().length), desk: d && d.getClientRects().length ? d.textContent : null, note: nt && nt.getClientRects().length ? nt.textContent : null }; });
+      if (f === 'tmLiftOpen') { want(`${nm} ${f}: [135.7] the lift's rule stays on the desk in full, no "Go on" for it`, !r.goOn && r.note === TMLIFT_RULE, r); continue; }      /* [148.1] since 135.7 the rule is the desk's note (the story reviewer: it hid behind a half-hidden "Go on") */
       if (nm === 'phone') want(`${nm} ${f}: every part in the puzzle's desk, no hidden "Go on"`, !r.goOn && !!r.desk && r.desk.endsWith(END[f]), r);
       else { want(`${nm} ${f}: "Go on" in the words box`, r.goOn, r); await p.evaluate(() => $('saynext').click()); await sleep(200); want(`${nm} ${f}: the second part after "Go on"`, (await p.evaluate(() => (lines.slice(-1)[0] || {}).text || '')).endsWith(END[f])); } } }
   { const p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(); p.on('pageerror', e => errs.push('shield: ' + e.message)); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; }); await p.goto(FILE); await sleep(500);
