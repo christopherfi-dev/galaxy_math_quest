@@ -16,7 +16,7 @@
 - **Tally Station (`S.tally.pocket`).** Name: Tally's own. Description: written for 149, below, because Tally only says "A ... is in your Bag." Use opens Tally's own bag choices (`tBagItem`).
 - **Xylophora's square leaves (`S.xy.bag`, a count).** One card: "Square leaves × n".
 - **Ossaline (`S.oss.bag`, in Ossaline).** Names: `OSITEM`. Use: `osBagItem`.
-- **Tamber (`S.tam.bag`, in Tamber).** Names: `tmItemName(k)`. Descriptions: Tamber's own look lines in `TMVIS`, found by `tmBase(k)` in any room. Use: `tmBagItem(k)`. The Tamber builder needs to keep these four names working.
+- **Tamber (`S.tam.bag`, in Tamber).** Names: `tmItemName(k)`. Descriptions: Tamber's own lines, `TMSAMPLELOOK` for the 148 samples (a pinch of frost, a smear of sap, a chip of stone and the rest) and `TMVIS`, found by `tmBase(k)` in any room. Use: `tmBagItem(k)`. The Tamber builder needs to keep these five names working: `S.tam.bag`, `TMITEM` (through `tmItemName`), `TMSAMPLELOOK`, `TMVIS` with `tmBase`, and `tmBagItem`.
 - **Orrindell (`S.orr.bag`, in Orrindell).** Names: `orItemName(k)`. Descriptions: `ORVIS` in any room. Use: `orBagItem(k)`.
 
 ## Descriptions written for 149 (DRAFT; whole sentences)

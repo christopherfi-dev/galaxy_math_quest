@@ -11,11 +11,11 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const ok = (c, what) => { n++; if (!c) bad.push(what); };
   if (out) fs.mkdirSync(out, { recursive: true });
   const mk = async (w, h) => { const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage();
-    p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { if (!sessionStorage.getItem('inv-set')) { sessionStorage.setItem('inv-set', '1'); localStorage.clear(); } } catch (e) {} });
+    p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; });      /* a new context has an empty store: nothing to clear (clearing on a reload is what a reopen must survive) */
     await p.goto(FILE); await p.waitForTimeout(400); await p.evaluate(() => { skipIntro(); S.storyTold = true; S.battleSeen = true; save(); readOk(true); }); return [ctx, p]; };
   const view = p => p.evaluate(() => { const sv = $('stageview'); return { open: !!(widget && widget.kind === 'inv'), pic: !sv.hidden && !!sv.querySelector('.invpic'), names: [...sv.querySelectorAll('.invcard')].map(b => b.textContent), det: (sv.querySelector('.invdet p') || {}).textContent || '',
     deskThings: document.querySelectorAll('#toy .invcard').length, iv: [...document.querySelectorAll('#toy [data-iv]')].map(b => b.dataset.iv) }; });
-  const typed = (p, c) => p.evaluate(c => { act(c); readOk(true); }, c);
+  const typed = (p, c) => p.evaluate(c => { for (let i = 0; i < 30 && READ.open; i++) readOk(true); act(c); readOk(true); }, c);      /* every reading card that waits (after a reopen) is read first */
   /* each world: how to go there, and how to put two things in its own place */
   const WORLDS = [
     ['station', null, () => { ['wrench', 'oil'].forEach(k => S.inv.includes(k) || S.inv.push(k)); }, ['Wrench', 'Oil can'], 'drop'],
@@ -25,7 +25,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
     ['Chronosia', () => act('teacher chronosia'), () => { ['clkey', 'wstone'].forEach(k => S.inv.includes(k) || S.inv.push(k)); }, ['Guard key', 'Warm stone'], 'use'],
     ['Xylophora', () => act('teacher xylophora'), () => { ['sand'].forEach(k => S.inv.includes(k) || S.inv.push(k)); XY().bag = 2; }, ['Soft sand', 'Square leaves × 2'], 'use'],
     ['Tally Station', () => act('teacher stardust'), () => { ['battery', 'seeds'].forEach(k => TS().pocket.includes(k) || TS().pocket.push(k)); }, ['Spare battery', 'Apple seeds'], 'drop'],
-    ['Tamber', () => act('teacher tamber'), () => { const t = TM(); if (!t.bag) t.bag = []; ['chip', 'nuts'].forEach(k => t.bag.includes(k) || t.bag.push(k)); }, ['Glowsap chip', 'Sunpine nuts'], 'use'],
+    ['Tamber', () => act('teacher tamber'), () => { const t = TM(); if (!t.bag) t.bag = []; ['chip', 'frost_pinch'].forEach(k => t.bag.includes(k) || t.bag.push(k)); }, ['Glowsap chip', 'Pinch of frost'], 'use'],      /* 148: a sample, read through the Tamber adapter */
     ['Orrindell', () => act('teacher orrindell'), () => { const o = OR(); ['hand_mirror', 'button'].forEach(k => o.bag.includes(k) || o.bag.push(k)); }, ['Hand mirror', 'Lost button'], 'use'],
     ['Ossaline', () => act('teacher ossaline'), () => { if (!S.oss.bag) S.oss.bag = []; ['bread', 'skin'].forEach(k => S.oss.bag.includes(k) || S.oss.bag.push(k)); }, ['Spout-bread', 'Empty water skin'], 'use']];
   try {
@@ -48,7 +48,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
           ok(v.open && !v.names.includes(want[0]) && v.names.includes(want[1]), `${wname}: after Drop, ${want[0]} is gone and ${want[1]} stays: ${v.names.join(', ')}`); }
         await p.click('#leave'); v = await view(p); ok(!v.open && !(await p.evaluate(() => !$('stageview').hidden && !!$('stageview').querySelector('.invpic'))), `${wname}: Close closes it`);
         for (const w of ['bag', 'i']) { await typed(p, w); v = await view(p); ok(v.open, `${wname}: "${w}" opens it`); await p.evaluate(() => closeToy()); }
-        await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload();      await p.waitForTimeout(3500);      /* past the 142.1 save hold, and its second read of the store */ await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} });
+        await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload();      await p.waitForTimeout(7000);      /* past the 142.1 save hold, and its second read of the store */ await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} });
         await typed(p, 'inventory'); v = await view(p); const keep = act2 === 'drop' ? [want[1]] : want;
         ok(v.open && keep.every(x => v.names.includes(x)), `${wname}: after closing the game and opening it again, the inventory lists ${keep.join(' and ')}: ${v.names.join(', ')}`);
       } catch (e) { bad.push(`${wname}: ${e.message.split('\n')[0]}`); }
@@ -64,7 +64,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
       ok(await p.evaluate(() => { const h = [...document.querySelectorAll('#stageview .invh')].map(x => x.textContent); return h[0] === 'Quest things'; }), 'groups: Quest things come first');
       await p.evaluate(() => { closeToy(); if (!S.inv.includes('wrench')) S.inv.push('wrench'); act('use wrench'); S.log.push({ what: 'inventory test: a quest step', skill: 'x', result: 'solved' }); save(); invOpen(); }); g = await groups(p);
       ok((g['Quest things'] || []).includes('Wrench'), `groups: a thing used just before a quest step joins Quest things (the step is put in by the test): ${JSON.stringify(g)}`);
-      await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload(); await p.waitForTimeout(3500); await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} invOpen(); }); g = await groups(p);
+      await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload(); await p.waitForTimeout(7000); await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} invOpen(); }); g = await groups(p);
       ok(["Ship's ruler", 'Wrench'].every(x => (g['Quest things'] || []).includes(x)), `groups: after closing the game and opening it again, both stay in Quest things: ${JSON.stringify(g)}`);
       await ctx.close(); }
     // every description: whole sentences, no totals, nothing about what a thing is for; pages; sizes at three screens
