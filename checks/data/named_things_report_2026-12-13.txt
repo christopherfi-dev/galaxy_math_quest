@@ -1,7 +1,7 @@
 
 tamber: 24 screens, 0 named things with nothing behind them
 
-orrindell: 12 screens, 148 named things with nothing behind them:
+orrindell: 12 screens, 146 named things with nothing behind them:
   or01  "wall"   (hut_bench: The lean-to's back wall of woven reed.)
   or01  "rock"   (loose_stone: The dark rock of the floor, and the bench's legs.)
   or01  "floor"   (loose_stone: The dark rock of the floor, and the bench's legs.)
@@ -60,7 +60,6 @@ orrindell: 12 screens, 148 named things with nothing behind them:
   or04  "pot"   (reed_glue: A pot of reed glue, thick and green.)
   or04  "ring"   (reed_glue: A ring of old glue on the table.)
   or04  "marsh"   (reed_glue: Sticky green glue. It smells of the marsh.)
-  or04  "length"   (cord_coils: Coils of binding cord, each a different length.)
   or04  "gap"   (practice_frame: A small frame with a gap in it, and two pieces of glass beside it.)
   or04  "cells"   (practice_frame: An empty gap, two cells by two.)
   or04  "planks"   (glass_dust: The floor planks.)
@@ -149,7 +148,6 @@ orrindell: 12 screens, 148 named things with nothing behind them:
   or12  "cushion"   (chair: A cushion.)
   or12  "crack"   (door: The Dasks' door, open a crack.)
   or12  "house"   (door: The house.)
-  or12  "room"   (door: A warm room, and three sleeping mats.)
 
 ossaline: 12 screens, 85 named things with nothing behind them:
   os01  "below"   (arrival: The landing slope. Warm grey stone, and the valley below.)
@@ -238,29 +236,23 @@ ossaline: 12 screens, 85 named things with nothing behind them:
   os12  "floor"   (drop12: The pale valley floor, far below.)
   os12  "ledge"   (drop12: The ledge.)
 
-tally: 16 screens, 38 named things with nothing behind them:
+tally: 16 screens, 32 named things with nothing behind them:
   hangar  "fin"   (stardust: A big white and blue ship with round windows, a glass cockpit and a tall tail fin.)
   observatory  "rim"   (platform: A round raised platform with a brass rim, under the telescope.)
   observatory  "heap"   (nest: A heap of colourful blankets and three pillows on the floor: a bed someone made.)
   observatory  "frame"   (starscreen: A dark screen in a brown frame on the wall.)
-  listening  "huge"   (dish: A huge round window in the back wall, with something dark behind the glass.)
   control  "sheet"   (wallChart: A big frame on the wall with a blank cream sheet in it.)
   control  "beside"   (sign: A small blank sign beside the thermometer.)
   power  "wound"   (spool: A big drum wound with copper wire.)
   power  "loop"   (wallCoil: A loop of cable hangs on the left wall.)
   greenhouse  "bend"   (waterPipes: Two thin pipes bend down from the wall over the middle bed.)
   greenhouse  "beside"   (sign: A small blank sign beside the thermometer.)
-  greenhouse  "room"   (arches: Glowing arches of light curve over the room.)
   greenhouse  "game"   (growLight: A long lamp on two arms over the back-left plant bed (drawn by the game; it glows pink whe)
   living  "pair"   (slippersLeft: A pair of pale grey slippers on the floor.)
   living  "beside"   (sign: A small blank sign beside the thermometer.)
-  living  "room"   (lowWall: A low metal edge at the front of the room, on both sides of the way out.)
   common  "beside"   (sideTable: A small wooden table beside the sofa.)
   common  "metal"   (bike: An exercise bike with a seat, pedals and handlebars, on a metal stand.)
-  common  "room"   (lowWall: A low wooden-looking edge at the front of the room, with a post on each side of the way ou)
-  engine  "huge"   (engine: A huge round engine with a spoked wheel in the middle, in a ring of pipes.)
   engine  "ring"   (engine: A huge round engine with a spoked wheel in the middle, in a ring of pipes.)
-  engine  "room"   (glassDoor: A door with a big window in it. Through it you can see a room with seats.)
   engine  "beside"   (sign: A small blank sign beside the thermometer.)
   engine  "bundle"   (pipes: Pipes everywhere: along the curved walls, the ceiling, and a big bundle of copper pipes on)
   water  "base"   (tank: A tall glass tank of blue water with bubbles in it, on a white base.)
@@ -278,7 +270,7 @@ tally: 16 screens, 38 named things with nothing behind them:
   food  "unit"   (shelfFrontLeft: A tall wire shelf unit by the left wall. Empty, with frost on it.)
   food  "lid"   (crate1: A grey metal crate with its lid open. It is empty.)
 
-chronosia: 28 screens, 854 named things with nothing behind them:
+chronosia: 28 screens, 846 named things with nothing behind them:
   mountain  "roots"   (mountain: Its roots are deep, old rock. Nobody can lift a mountain!)
   mountain  "dust"   (trail: Under the soft dust is hard grey stone.)
   mountain  "bend"   (trail: Big rocks sit beside each bend, like resting giants.)
@@ -354,7 +346,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   quakehill  "specks"   (grass: Little white specks of clover hide in it.)
   quakehill  "swoops"   (bird: A bird swoops over the station's roof, then is gone.)
   meterwood  "glass"   (meter: Behind its glass, the needle trembles a tiny bit.)
-  meterwood  "tiny"   (meter: Behind its glass, the needle trembles a tiny bit.)
   meterwood  "stone"   (post: It is sunk deep in the ground. A small stone sits at its foot.)
   meterwood  "rain"   (post: Solid wood. It smells of old rain.)
   meterwood  "bark"   (oldTrees: The bark is deep and rough. It smells of moss.)
@@ -497,7 +488,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   grove  "treetops"   (skyPatch: A patch of striped sky peeks through the treetops.)
   grove  "roots"   (path: A worn dirt path leads out of the glade, between the roots and the grass.)
   grove  "hides"   (grass: Soft grass fills the glade. A clover or two hides in it.)
-  lamp  "room"   (arrival: A small stone room at the top of a stair.)
   lamp  "stair"   (arrival: A small stone room at the top of a stair.)
   lamp  "lamp"   (lamp: An old lamp, fixed to the wall. It lights this room, and no more.)
   lamp  "wall"   (lamp: An old lamp, fixed to the wall. It lights this room, and no more.)
@@ -648,7 +638,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   lane  "glass"   (clockTeal: You can't open a clock face. The glass is cool.)
   lane  "sill"   (windowTeal: Under the window, a little stone sill.)
   lane  "children"   (windowTeal: Behind the children, a cosy room you can just see.)
-  lane  "room"   (windowTeal: Behind the children, a cosy room you can just see.)
   lane  "grin"   (windowTeal: Inside, the two children grin and fog the glass with their breath.)
   lane  "bracket"   (clockRed: Behind it, the bracket that holds it up.)
   lane  "smile"   (windowRed: The children inside smile at you, then duck down.)
@@ -711,7 +700,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   tower  "ceiling"   (chains: Two iron chains hold the board up from the ceiling.)
   tower  "finger"   (stairDoor: Under the door, a gap too thin for a finger.)
   tower  "oak"   (stairDoor: You can't see through thick wood. It smells of old oak.)
-  tower  "room"   (stair: Under the stair, the floor of the clock room.)
   tower  "wood"   (ring: Under the ring, the wood is worn pale.)
   tower  "doors"   (cupboard: A tall wooden cupboard with two doors.)
   tower  "gap"   (cupboard: Under the cupboard, a dusty gap on short legs.)
@@ -820,7 +808,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   riverwalk  "walk"   (arrival: The River Walk. The river slides by, slow and quiet.)
   riverwalk  "slides"   (arrival: The River Walk. The river slides by, slow and quiet.)
   riverwalk  "brighter"   (wisps: Under each light, the water shines a little brighter.)
-  riverwalk  "tiny"   (wisps: Each one is a tiny glow, like a crumb of light.)
   riverwalk  "sink"   (reedsLeft: Their roots sink into soft mud.)
   riverwalk  "glints"   (reedsLeft: Behind them, the river glints.)
   riverwalk  "vanish"   (reedsRight: Their stems vanish into the mud.)
@@ -928,7 +915,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   pool  "flows"   (rocksBank: The slow water flows behind it.)
   pool  "crack"   (rocksBank: A crack in it holds a sliver of moss.)
   pool  "sliver"   (rocksBank: A crack in it holds a sliver of moss.)
-  pool  "tiny"   (rocksSmall: One has a tiny round hole worn right through it.)
   pool  "pile"   (frontRocks: A little pile of rough rocks beside the path.)
   pool  "them"   (frontRocks: The gaps between them are dark and cool.)
   pool  "petal"   (flowers: Each petal is soft as paper.)
@@ -960,7 +946,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   landing  "cones"   (pine: Little cones hang among the needles.)
   landing  "needles"   (pine: Little cones hang among the needles.)
   landing  "curtain"   (weeping: The older trees, behind the curtain of branches.)
-  landing  "room"   (weeping: The hanging branches make a quiet green room.)
   landing  "clump"   (flowers: A little clump of flowers beside the path.)
   landing  "dip"   (boulder: A small dip on top holds a little dust.)
   landing  "dust"   (boulder: A small dip on top holds a little dust.)
@@ -1102,7 +1087,6 @@ chronosia: 28 screens, 854 named things with nothing behind them:
   darkcave  "hill"   (walls: Solid rock. The hill is all around you.)
   darkcave  "touch"   (walls: Damp cracks, cold to the touch.)
   darkcave  "boots"   (blackness: You feel cold wet rock under your boots, and nothing more.)
-  shop  "room"   (arrival: A low room under the hill. Dust lies on everything.)
   shop  "hill"   (arrival: A low room under the hill. Dust lies on everything.)
   shop  "ink"   (page: The ink is brown and faded at the edges.)
   shop  "below"   (tools: Their shadows lie on the bench below.)

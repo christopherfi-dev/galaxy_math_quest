@@ -15783,6 +15783,7 @@ const TMSAMPLELOOK = { frost_pinch: 'A pinch of frost in a fold of cloth. Up clo
   moss_tuft: 'A tuft of grey-green moss, cold and springy.',
   empty_jar: 'An empty clay jar, cold and smooth. Once it held a family\'s food for the Long Night.',
   water_jar: 'A jar of cold water. It is very still.' };
+const TMSELF = { palm: 'That is your own hand.', palms: 'Those are your own hands.', hand: 'That is your own hand.', hands: 'Those are your own hands.', finger: 'That is your own finger.', fingers: 'Those are your own fingers.', fingertip: 'That is your own fingertip.', fingertips: 'Those are your own fingertips.', thumb: 'That is your own thumb.', boot: 'Your boots stay on your feet.', boots: 'Your boots stay on your feet.', foot: 'That is your own foot.', feet: 'Those are your own feet.' };      /* [148] a line about your own hand (DRAFT) */
 const TMPARTSTOP = new Set('the and you your its their his her this that these those there here what which who with from into onto over under behind through one two three some many each every other same own very much more most only just still all both way side end top part rest'.split(' '));
 /* the sentence on this screen that names the word, and the thing whose line it is (null for the arrival line) */
 function tmPartOf(words) { const p = TM(), r = p.room, ws = (words || []).filter(x => x && !TMPARTSTOP.has(x)); if (!ws.length) return null; const n = ws[ws.length - 1]; if (n.length < 3) return null;
@@ -15799,6 +15800,7 @@ function tmPartLook(pt, prep) { const cave = TMR[TM().room] && TMR[TM().room].ca
   return { under: cave ? 'Underneath, only cold stone.' : 'Underneath, only frozen rock and a little rust-red dust.', behind: 'Nothing is hidden behind it.', in: 'Nothing is hidden in it.' }[prep]; }      /* DRAFT */
 /* take: a sample, or the thing whole, or why it stays */
 function tmSampleTake(n, out) { const S0 = TMSAMPLE.find(q => q[0].test(n)); if (!S0) return false;
+  if (S0[1] === 'dust_pinch' && TM().room === 'ts05' && !TM().f.fesskMoved && !TM().f.fesskBrushed) { out('You reach for the red dust in the dome\'s holes. It shifts, very slightly, all by itself. You leave it be.'); return true; }      /* the dust in the silent dome is Fessk (DRAFT) */
   if (n !== 'water' && !tmNamedHere(n) && !tmVisThing([n])) return false; let k = S0[1];
   if (k === 'empty_jar' && tmHas('water_jar')) { out('You are already carrying a jar.'); return true; }
   if (tmHas(k)) { out(`You already have ${tmItemName(k)} in your Bag.`); return true; }
@@ -15863,7 +15865,7 @@ const TMW = {
   cradleNot: 'It swivels with a low grinding sound, then stops. It is waiting for something to hold.',
   frameNot: 'Thin glowing panes lean beside the frame. Whatever map they make, it can wait for another day.',
   locker: 'A tall, narrow stone locker, frosted shut. It does not open, not today.',
-  hatchOpen: 'You push. The round hatch swings up, and the last warm light of the Long Day pours down the stair. It falls across the narrow stone locker by the wall. Its frost runs away in little streams, and its door creaks loose.',      /* [135.3, 135.7] DRAFT: the child notices the locker before climbing out (the story reviewer climbed straight out and never found the card) */
+  hatchOpen: 'You push. The hatch swings up. Warm light falls across the narrow stone locker. Its frost runs away, and its door creaks loose.',      /* [135.3, 135.7] DRAFT: the child notices the locker before climbing out (the story reviewer climbed straight out and never found the card) */
   escape: 'You climb out into the last light of the Long Day. Behind you, the round slab in the knoll\'s face has rolled aside. You are out of the Night Hall.',      /* [135.3] DRAFT: the line's second "last light" gone */
   lockerSoft: 'The frost on the locker has melted in the light from the hatch. Its narrow stone door is loose now.',
   lockerOpen: 'You swing the stone door open. Inside, on a shelf, lies a thin glazed tile wrapped in reed: a lantern, painted gold, with a curl in one corner. You keep it.',
@@ -16383,6 +16385,7 @@ const tmBagByWords = words => { const w = words.filter(x => ['the', 'a', 'an', '
    (or its own button that names the carried thing) with that thing chosen, as if the child had tapped it */
 function tmUseOn(rest, out) { const at = rest.findIndex((w, i) => i > 0 && ['in', 'into', 'inside', 'on', 'onto', 'to', 'at', 'under', 'with'].indexOf(w) >= 0); if (at < 0) return false;
   const k = tmBagByWords(rest.slice(0, at)), right = rest.slice(at + 1).filter(x => ['the', 'a', 'an', 'my'].indexOf(x) < 0); if (!k || !right.length) return false;
+  if (k === 'frost_pinch' && tmHas(k) && /fessk|grain/.test(rest.join(' ')) && TM().room === 'ts05' && !TM().f.fesskMoved) { out('"Ssst! Not the frost! Frost freezes us." The grains shuffle away from your hand.'); return true; }      /* [148] DRAFT */
   if (!tmHas(k)) { out(tmLeftHere().indexOf(k) >= 0 ? `${tmItemName(k).replace(/^./, c => c.toUpperCase())} is on the ground here. Take it first.` : 'You are not carrying that.'); return true; }
   const t = tmVisThing(right); if (!t || !tmPresent(t[0])) { out('You do not see that here.'); return true; }
   const f = TMT[TM().room + '.' + t[0]] || TMT[t[0]], nm = t[1].split('|')[0], lab = tmItemName(k).replace(/^(a|an|the) /, '').replace(/^./, c => c.toUpperCase());
@@ -16402,7 +16405,8 @@ function tmDo(verb, rest, out) { const p = TM(); tmStonesTidy(); if (/^(put|use|
   { const t1 = words.length ? tmVisThing(words) : null; if ((!t1 || !tmPresent(t1[0])) && words.length) { const pt = tmPartOf(words), n = words[words.length - 1];      /* [148] named on this screen, not a thing of its own */
       if (V === 'take' && tmSampleTake(n, out)) return;
       if (pt) { const pl = /[^s]s$/.test(pt.noun), of = pt.row ? ` ${pl ? 'are' : 'is'} part of the ${pt.row[1].split('|')[0]}` : '';
-        if (V === 'take') return out(of ? `The ${pt.noun}${of}. You cannot carry ${pl ? 'them' : 'it'} away.` : `You cannot carry the ${pt.noun}. ${pl ? 'They stay where they are' : 'It stays where it is'}.`);
+        if (V === 'take' && TMSELF[pt.noun]) return out(TMSELF[pt.noun]);
+        if (V === 'take') return out(`You cannot carry the ${pt.noun}. ${pl ? 'They stay where they are' : 'It stays where it is'}.`);
         if (V === 'eat') return out(`You cannot eat the ${pt.noun}.`); if (V === 'talk') return out(`The ${pt.noun} does not answer.`);
         return out(`Nothing happens. Look at it closely, or try something from your Bag on it.`); } } }      /* DRAFT */
   const t = words.length ? tmVisThing(words) : null; if (!t || !tmPresent(t[0])) return out(words.length ? 'You do not see that here.' : 'What do you want to ' + verb + '? Type a thing you see.');      /* DRAFT */
@@ -16413,7 +16417,7 @@ function tmDo(verb, rest, out) { const p = TM(); tmStonesTidy(); if (/^(put|use|
     if (b) { out(null); return b[1](); }
     if (V === 'talk' && TMLIVING[t[0]]) { out(null); return f(); } }
   if (V === 'take' && !TMLIVING[t[0]] && words.length && tmSampleTake(words[words.length - 1], out)) return;      /* [148] a sample of what cannot be carried whole */
-  if (V === 'take') return out(TMLIVING[t[0]] ? `You cannot carry ${nm.replace(/^./, c => c.toUpperCase())}. It is not a thing; it is someone.` : `You cannot carry the ${nm}. It stays where it is.`);      /* DRAFT */
+  if (V === 'take') return out(TMLIVING[t[0]] ? `You cannot carry ${nm.replace(/^./, c => c.toUpperCase())}. It is not a thing; it is someone.` : /[^s]s$/.test(nm) ? `You cannot carry the ${nm}. They stay where they are.` : `You cannot carry the ${nm}. It stays where it is.`);      /* [148] they, for more than one */      /* DRAFT */
   if (V === 'talk') return out(TMLIVING[t[0]] ? 'It is listening.' : `The ${nm} does not answer.`);
   if (V === 'open') return out(`The ${nm} does not open.`);
   if (V === 'push' || V === 'pull') return out(`You ${V} the ${nm}. It does not move.`);
@@ -16462,7 +16466,9 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
     const nm = t[1].split('|')[0]; return out(TMLIVING[t[0]] ? `You reach out gently. ${nm.replace(/^./, c => c.toUpperCase())} does not seem to mind.` : /^(hit|kick|knock)$/.test(verb) ? `You give the ${nm} a knock. It stays as it is. Look at it closely instead.` : `You touch the ${nm}. ${TMR[TM().room].cave ? 'It is cool under your hand.' : 'It is cold from the evening air.'}`); }      /* [135.7] DRAFT */
   if (verb === 'go' && /^(in|inside|through|into)$/.test(rest[0] || '')) { const w = (TMR[p.room].ways || []).find(v => v[2] === 'back') || (TMR[p.room].ways || [])[0]; if (!w) return out('There is no way in here.'); const b = w[1]; out(null); TAM.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }      /* [135.7] */
   if (/^(take|get|grab|pick|carry|drop|put|leave|set|open|push|press|pull|lift|use|eat|drink|turn|give|place|insert|fit|offer|show|hold|try)$/.test(verb)) return tmDo(verb, rest, out);      /* [142.4, 135.7] */
-  if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07' && (!rest.length || /ilvo/.test(rest.join(' ')))) return (out(null), TMT.ilvo()); if (p.room === 'ts05' && (!rest.length || /fessk|grain/.test(rest.join(' ')))) return (out(null), TMT.fessk()); if (rest.length) return tmDo('talk', rest, out); return out('Nobody here answers.'); }
+  if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07' && (!rest.length || /ilvo|dish|strider/.test(rest.join(' ')))) { out(null); const w = rest.join(' ');      /* [148] "talk ilvo" opens the talk; "ask ilvo about noon" opens that */
+      if (/noon/.test(w)) return tmIlvoNoon(); if (/comb|frost|water/.test(w)) return tmIlvoSay(TMILVO.combs, ['Where does the water go?', TMILVO.combs2]); if (/oshari|builder|people/.test(w)) return tmIlvoSay(TMILVO.oshari, ['Where are they now?', TMILVO.oshari2]);
+      if (/dusk|walk/.test(w)) return tmIlvoSay(TMILVO.walk, ['How many dusks?', TMILVO.walk2]); if (/\byou\b|yourself|head|legs/.test(w)) return tmIlvoSay(TMILVO.self, ['Where is your head?', TMILVO.self2]); return tmIlvoTalk(); } if (p.room === 'ts05' && (!rest.length || /fessk|grain/.test(rest.join(' ')))) return (out(null), TMT.fessk()); if (rest.length) return tmDo('talk', rest, out); return out('Nobody here answers.'); }
   return out(`Tamber does not know the word "${tEsc(verb)}". Tap the picture to walk and to look, or type look and a thing you see. Stuck? Tap Hint.`); }      /* [142.3] DRAFT: says what happened, and where help is */
 function tmHere() { const p = TM(); return tmVisRoom(p.room).filter(t => TMR[p.room] && (TMR[p.room].things[t[0]] || TMT[p.room + '.' + t[0]])).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
 function tmBagItem(k) { if (TMSAMPLELOOK[k]) return tmSay(TMSAMPLELOOK[k]);      /* [148] */
@@ -16509,11 +16515,45 @@ function tmCradleTurn(dk) { const p = TM(); p.f.cradleK = ((p.f.cradleK || 0) + 
   tmCradleDesk(); }
 function tmCradleHum() { const p = TM(); p.f.lanternFull = true; tmRec('cradle', 'done'); save(); beep(196, .9, 'sine'); tmJobSvg(tmCradleSvg()); say('You hum, low and steady, beside the lantern. Its glow rises until every cell of the honeycomb shines gold.'); tmCradleDesk(); }      /* DRAFT */
 function tmIlvo() { const p = TM();
-  if (p.f.ilvoGift) return tmSay(tmLook('ilvo'), [['Listen to Ilvo', () => tmSayParts(TMW.ilvoMemory, 'Ilvo goes on'), 1]]);      /* talking again: the memory again */
-  tmSay(tmLook('ilvo'), [[p.f.ilvoMet ? 'Talk to Ilvo' : 'Talk to the dish creature', () => { p.f.ilvoMet = true; save(); tmSay(TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.', [p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i)), 1]]); }, 1]]); }      /* DRAFT: its waiting */
+  if (p.f.ilvoGift) return tmSay(tmLook('ilvo'), [['Listen to Ilvo', () => tmSayParts(TMW.ilvoMemory, 'Ilvo goes on'), 1], ['Talk to Ilvo', () => tmIlvoTalk(), 1]]);      /* [148] */      /* talking again: the memory again */
+  tmSay(tmLook('ilvo'), [[p.f.ilvoMet ? 'Talk to Ilvo' : 'Talk to the dish creature', () => tmIlvoTalk(), 1]]); }      /* DRAFT: its waiting */
+/* [148] ILVO TALKS. [Marc, 13 December: "the tall Ilvo... why not have a dialogue option? you could have like 4-5 different engaging ways to have short
+   conversations with... he asks about noon and we can't respond? terrible."] "Talk to Ilvo" (or typed "talk ilvo", "ask ilvo about noon") opens a short
+   talk: five things to say or ask, each answered in Ilvo's slow voice, most with one more question after it, and always a goodbye. One answers Ilvo's own
+   question, "is noon very loud?". Facts only from design/tamber/TAMBER_Facts_To_Keep.md: Ilvo never sees noon or dawn and cannot say what happened to the
+   Oshari; the Oshari's walk into the hill stays Ilvo's thanks for the lantern (TMW.ilvoMemory). Talking never blocks the quest: the Bag is always offered.
+   Every word is DRAFT, for Marc to read. [Proposal] */
+const TMILVO = {
+  noonAsk: 'Ilvo waits, rippling. "Is noon very loud?"',
+  noon: { bright: '"Bright," Ilvo says slowly. "Bright, I can almost picture. I only ever see the sun low and orange, at the end of the day."',
+    loud: '"I knew it," Ilvo ripples. "Then I am glad I walk only at dusk. Still, I would like to see a little of noon, just once."',
+    never: '"Then we are the same, small one," Ilvo ripples. "Two dusk walkers. I would like to see a little of noon, just once. But I can never go there."',
+    after: '"You showed me a little of noon in your lantern," Ilvo ripples. "Warm. Bright. And quiet. Not loud at all."' },
+  combs: '"The combs catch frost on this shady slope," Ilvo says. "In the Long Day it melts and runs into the hill. It was the builders\' only sure water."',
+  combs2: '"Down, down, into the pool in the Night Hall," Ilvo ripples. "On quiet dusks I hear it trickling under the rock."',
+  oshari: '"The small builders talked in low hums," Ilvo says. "At dusk I heard them on the terraces, humming their lanterns bright."',
+  oshari2: '"I do not know, small one," Ilvo ripples. "I walk only at dusk. I have never seen a dawn. What happens after the dusk, I cannot tell you."',
+  self: '"I am a Dusk Strider," Ilvo says. "A dish of water on four long legs. One side of me steams in the last of the sun. The other side freezes."',
+  self2: '"I have no head, small one," Ilvo ripples. "My voice is in the water. You hear my ripples as words."',
+  walk: '"At every dusk, I cross this valley," Ilvo says. "Slowly. I count my life in dusks, not in days."',
+  walk2: '"So many that I stopped counting," Ilvo ripples. "Since these hills were sharp. Now they are smooth and round."',
+  bye: '"Walk slowly, small one," Ilvo says. "The dusk is long."' };
+function tmIlvoTalk(lead) { const p = TM(); if (!p.f.ilvoMet) { p.f.ilvoMet = true; save(); }
+  const menu = [[p.f.ilvoGift ? '"Was noon loud?"' : '"Noon is…"', () => tmIlvoNoon(), 1], ['"The frost combs?"', () => tmIlvoSay(TMILVO.combs, ['Where does the water go?', TMILVO.combs2])], ['"The builders?"', () => tmIlvoSay(TMILVO.oshari, ['Where are they now?', TMILVO.oshari2])],
+    ['"What are you?"', () => tmIlvoSay(TMILVO.self, ['Where is your head?', TMILVO.self2])], ['"Your dusk walk?"', () => tmIlvoSay(TMILVO.walk, ['How many dusks?', TMILVO.walk2])],
+    p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i))], ['"Goodbye"', () => tmSay(TMILVO.bye)]];      /* short labels: two to a row on a phone */
+  tmSay(lead || (p.f.ilvoGift ? '"Small one," Ilvo ripples. "You came back."' : TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.'), menu); }
+function tmIlvoSay(text, more) { tmSay(text, [more && [more[0], () => tmSay(more[1], [['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.'), 1], ['"Goodbye"', () => tmSay(TMILVO.bye)]]), 1], ['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.')], ['"Goodbye"', () => tmSay(TMILVO.bye)]]); }
+function tmIlvoNoon() { const p = TM(), back = t => () => tmSay(t, [['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.'), 1], ['"Goodbye"', () => tmSay(TMILVO.bye)]]);
+  if (p.f.ilvoGift) return back(TMILVO.noon.after)();
+  tmSay(TMILVO.noonAsk, [['"Noon is bright, not loud."', back(TMILVO.noon.bright), 1], ['"Noon is very loud!"', back(TMILVO.noon.loud), 1], ['"I have never seen noon here."', back(TMILVO.noon.never), 1], ['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.')]]); }
 function tmIlvoGive(i) { const p = TM();
   if (i === 'lantern_full') { p.f.ilvoGift = true; tmRec('ilvo', 'done'); tmDrop('lantern_full'); save(); tmRefresh(); beep(330, .4, 'sine'); setTimeout(() => beep(495, .5, 'sine'), 300); return tmSayParts([TMW.ilvoGive].concat(TMW.ilvoMemory), 'Ilvo goes on'); }
   if (i === 'spare_lantern') return tmSay(p.f.lanternHalf ? 'Ilvo\'s ripples quicken, then slow. "A glimmer. Only a glimmer, small one."' : 'Ilvo\'s ripples slow. "Dark. I know dark well, small one."');      /* DRAFT */
+  const SAMP = { frost_pinch: '"Frost," Ilvo ripples. "My iced side knows it well. It grows on me at every dusk."', water_jar: 'Ilvo\'s dish ripples. "Water, like mine. But yours is still. Mine is never still."',
+    stone_chip: '"A small piece of the valley," Ilvo says slowly. "These hills were sharp once. Now look at them."', sap_smear: '"It smells of the sunpines," Ilvo says. "At dusk, they smell the strongest."',
+    pine_needles: '"Sunpine needles," Ilvo ripples. "They fall all through the Long Day."', dust_pinch: '"Red dust," Ilvo says. "The wind carries it everywhere at dusk."' };      /* [148] a sample is worth showing (DRAFT) */
+  if (SAMP[i]) return tmSay(SAMP[i]);
   tmSay(`You hold up ${tmItemName(i)}. Ilvo's dish ripples politely, and it waits.`); }      /* DRAFT */
 Object.assign(TMW, {
   ilvoGive: 'You hold up the glowing lantern. Ilvo lowers its dish until the light spills across the water, and the ripples go still. Then, slowly: "So this is a little of noon. Warm. Bright. And quiet... not loud at all."',      /* DRAFT; Ilvo never goes to noon (the package) */
