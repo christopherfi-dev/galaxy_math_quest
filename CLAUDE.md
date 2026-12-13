@@ -96,7 +96,7 @@ Every item below was missed at least once. Find the faults yourself; Marc should
 | `design/GMQ_World_Map_v1_2026-11-16.md` | Every place, how places connect, what unlocks what |
 | `design/GMQ_Place_Template_v1_2026-11-16.md` | The fixed format every place is written in, with a worked Voltara example |
 | `design/MUD_World_Handoff_2026-11-15.md` | The general persistent-world design GMQ builds on |
-| `reference/novus_txt v3_4 …md` | Marc's Novus engine: the starting point for the world's laws (reading levels, MUD exploration, dead ends) |
+| Marc's Novus engine (v3.4) | The starting point for the world's laws (reading levels, MUD exploration, dead ends). **Not in the repo:** Marc keeps it, with his other constraint architectures (removed from the public repo on 13 December). Ask him for it if a task needs it. |
 | `SOURCES_Index.md` | Where every GMQ source file is, and what is missing |
 | `INFO_FROM_MARC.md` | Every message from Marc, with what was done; **newest at the end**. Search it before asking him anything. |
 | `HANDOFF_Main_Thread_2026-12-10.md` | **The main thread starts here.** Where things stand, the version pipeline, every question waiting on Marc, the threads with their session ids |

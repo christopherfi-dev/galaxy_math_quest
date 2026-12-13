@@ -748,3 +748,5 @@ The big world's rows for the world web are in `proposals/GMQ_Big_World_Web_v1_20
   - `still_picture_test`: since 147.2 the Council book's page is drawn in the picture. The step now checks that the page is inside the picture area and readable (12 px or more), and that the desk holds Back, Next and Close the book.
   - `standards_build_split_test`: since 144.3 the skin's win comes in two parts. The step now reads every part, as "Go on" shows it.
   - `words_fold_test`: since 144.1 a game with no progress is never saved, so after the reload it opens on the start screen. The test now goes past it, then checks the Teacher switch's rows.
+
+**13 December: Marc's Math Skills engine and Novus are no longer in the repo** (his constraint architectures stay with him). These read the engine's skill files and cannot run without them: `skill_map_build.py`, `rule_map_build.py`, `miniquest_numbers_check.py`, `miniquest_numbers2_check.py`. Their outputs (`skills/skill_map.csv`, `skills/rule_map.csv`) are kept. No game or server test uses the removed files.
