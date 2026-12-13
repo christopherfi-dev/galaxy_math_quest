@@ -2,7 +2,7 @@
 
 **From:** the painted Chronosia builder, 10 December 2026 (after version 129.4). **Asked by:** the main thread.
 **The page:** `design/chronosia/CHRONOSIA_Facts_To_Keep.md`.
-**Nothing here is fixed yet.** This is the list. The fixes are Marc's or the main thread's to choose.
+**Decided and built (129.6):** the main thread chose on 10 December, on Marc's delegation: breaks 1 (A), 2 and 3 are fixed; question 4 changed one line; questions 5 to 7 stay. See the facts page, "Decided on the lines check".
 
 ## How it was checked
 

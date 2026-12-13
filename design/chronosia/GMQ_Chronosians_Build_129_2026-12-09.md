@@ -206,3 +206,43 @@ Branch `claude/chronosia-painted-2026-12-08`. The main thread paused all work (M
 - **Stopped part-way, by the pause:** `chronosia_painted_test` (279 checks). Not run on 129.4: `chronosia_story_test`, `chronosia_test`, `chronosia_walk_test`, `case_test`, `lantern_chain_test`, `xylophora_shapes_test`, `lengthar_test`. Run these first when work resumes. 129.4 touches the climber's sheet and the help engine's typed answers and scroll; nothing else.
 - **"Ready" not yet sent** to the main thread for 129.4 or the facts page, because the run above did not finish.
 - **The three breaks' fixes** wait on the main thread (options and picks are in the lines check).
+
+---
+
+## 129.5: Chronosia's long lines fit the words box (10 December)
+
+**Asked by:** the main thread, from the help builder's survey (`proposals/GMQ_Words_Box_Survey_2026-12-10.md`, "Chronosia (6)": six lines 130 px tall in a 107 px box, at 1180 × 745 and 820 × 1180).
+
+**What changed (no word changed; the same lines, told in parts):**
+- **`cSayParts(parts, label)`:** a line told in parts, with a button between. On the painted screens the button is under the words (`cpSay`). On the old map, a small desk with the same button.
+- **The Watcher's first words** (before the seventh quake): three parts, the button "The Watcher goes on".
+- **The Stabilizer, a wrong try:** two parts: what happened ("…Too early."), then "Go on", then the crank winds back and the charges left.
+- **The Stabilizer, held:** two parts: the quake held ("…35 long minutes."), then "Go on", then the chain broken and the day turning. On the last job, a third part: the Timekeeper Cadet.
+- **Typing on** while a "Go on" waits (where the command bar shows) leaves the rest unsaid, like walking away. Other button offers keep their old behaviour.
+
+**Checked:**
+- `words_box_fit_check.js`, fed all 13 new parts (every result of a try, every charge line, the Watcher's three, the held quake, the last job): **0 too tall** at 1180 × 745 and 820 × 1180.
+- `chronosia_test`, `chronosia_story_test`: their helpers now press "Go on" and read the parts joined. **PASS.**
+- Pictures: `proposals/pictures_chronosians_129/v129_5_*` (the Watcher, a wrong try), at 1180, 820 and 390.
+
+**Found, not changed (older than 129.5):** on a phone, while a painted screen's button offer shows, the words box is hidden (the desk takes its place). The reading box shows the words first, and it is on by default; with it off, a phone child sees only the button. This is true of every painted button offer (seen with a test offer on the landing). Worth a look by the main thread.
+
+---
+
+## 129.6: the lines check, decided and built (10 December)
+
+**Source:** the main thread's decisions on my lines check (10 December, on Marc's delegation). Numbered 129.6 because 129.5 was already the words-box fix. Recorded on the facts page, "Decided on the lines check".
+
+1. **The Quake Hill sundial (A).**
+   - Its shadow is there and stuck at 5:04, like Tick Lane's. The game draws it on the painted dial (`kind: 'sundial', bare: true`: only the shadow; the painted plate and pointer stay). It moves after the day turns. The old shadow drawn only after the find is gone.
+   - The find: "An old sundial. Its shadow lies still, stuck at 5:04." The ask: "Someone has chalked on the dial. Old words are cut round its edge. 'How long did my shadow walk?'" The lock (new kind `stuck`): "A child's chalk mark on the dial says 3:40. Now the shadow is stuck at 5:04. How many minutes did the shadow walk?" (start 2:30 to 4:58, to the minute: 149 questions; answers 6 to 154; one reading only). The open: "Under the chalk, old words glow: 'Follow my shadow.' It points across the river. A boat waits on the far bank." All DRAFT.
+   - **The chain, checked:** the seventh quake needs only the eight clocks (the Watcher: "Make the eight clocks true first"). The sundial needs nothing; the boat needs the sundial; the tin box the boat; the guard key goes to the cougar. Nothing there waits for the quake, and the quake waits for none of it. No loop; the play order is unchanged.
+   - Its look lines (the list, and the painted words) say the same, with evening lines.
+2. **Tower Square's lamps** answer only in the evening; by day, "You do not see that here." The list's `only` ("day", "evening") was never read by the game; now it is (`chronosia_vis_sync.py` carries it; `cpVisThing` skips a thing that is not there now). So by day the evening-only children, baker and loaf are not there, and in the evening the runners (gone home) are not. The tower's two "later" things are unchanged.
+3. **CWHO:** Tim and Alex have two eyes, as the painted Council draws them (they had 1 and 3).
+4. **The lamp room:** one line, its lamp's "in": "A small flame burns inside the glass. Up here, the air is dry." Kept, as no fact is broken: Zara's "measure a hole in time" (her own work), "like a sunset that never ends" (a likeness), the toddler's grey-green skin (it is the picture's, and a stone colour). The facts page now says "two eyes" and "greys, grey-greens and tans".
+5. **The two [Conflict]s** stay on the page for Marc.
+
+**A correction (the painted test's flaky reopen).** I told the main thread it was headless animation frames. That was wrong. The note the test now prints fired on c7931c1 with `mode: intro`: the reopened game had started fresh. It is shared boot and save code, given to the Tamber builder (135.5). The test's comment says so. When 135.5 lands, run `chronosia_painted_test` a few times.
+
+**Pictures:** the sundial, day and evening, close up: `proposals/pictures_chronosians_129/v129_6_sundial_day_evening.png`.
