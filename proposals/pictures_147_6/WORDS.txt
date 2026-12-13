@@ -1,0 +1,10 @@
+01_sundial_day_tap_ipad: Read the words round its edge
+02_sundial_lock_ipad: PLANET CHRONOSIA The old sundial Someone has chalked on the dial. Old words are cut round its edge. "How long did my shadow walk?" A child's chalk mark on the dial says 4:52. Now the shadow is stuck at 5:04. How many minutes did the shadow walk? Your answer mi
+03_look_under_pointer_ipad: Under it, the flat stone face. Its shadow lies across it, quite still.
+04_sundial_evening_ipad: Read the words round its edge
+05_look_sundial_evening_ipad: An old stone sundial on a short pillar. Its shadow moves again, slowly round the dial.
+01_sundial_day_tap_upright: Read the words round its edge
+02_sundial_lock_upright: PLANET CHRONOSIA The old sundial Someone has chalked on the dial. Old words are cut round its edge. "How long did my shadow walk?" A child's chalk mark on the dial says 4:24. Now the shadow is stuck at 5:04. How many minutes did the shadow walk? Your answer mi
+03_look_under_pointer_upright: Under it, the flat stone face. Its shadow lies across it, quite still.
+04_sundial_evening_upright: Read the words round its edge
+05_look_sundial_evening_upright: An old stone sundial on a short pillar. Its shadow moves again, slowly round the dial.
