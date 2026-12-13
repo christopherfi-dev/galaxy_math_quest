@@ -50,7 +50,7 @@ const VERBS = ['sit on', 'lie on', 'open', 'close', 'push', 'pull', 'smell', 'to
       const WORDS = [
         // the Bag, asked for in words ("i" must never be a thing: on 121 it answered with the drinks chart)
         ['galley', 'i', /^INVENTORY: /], ['galley', 'inventory', /^INVENTORY: /], ['galley', 'bag', /^INVENTORY: /], ['galley', 'my bag', /^INVENTORY: /],
-        ['galley', 'what do I have', /^You look in your Bag\./], ['galley', 'what do I have?', /^You look in your Bag\./], ['galley', "what's in my bag", /^You look in your Bag\./], ['galley', 'check bag', /^You look in your Bag\./], ['galley', 'look in bag', /^You look in your Bag\./],
+        ['galley', 'what do I have', /^You look in your Bag\./], ['galley', 'what do I have?', /^You look in your Bag\./], ['galley', "what's in my bag", /^You look in your Bag\./], ['galley', 'check bag', /^INVENTORY: /], ['galley', 'look in bag', /^INVENTORY: /],
         ['food', 'i', /^INVENTORY: /], ['living', 'inventory', /^INVENTORY: /],
         // the cup goes in the fridge; every way of looking says so
         ['galley', 'take cup', /It goes in your Bag/], ['galley', 'i', /^INVENTORY: .*Nok's cup of cocoa/], ['galley', 'put cup in fridge', /in the fridge\. It stays there/],

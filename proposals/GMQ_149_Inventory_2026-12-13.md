@@ -8,10 +8,16 @@
 - **The picture.** What you carry fills the picture: one card for each thing, 9 a page on an iPad and 6 on a phone, with Back and Next.
 - **A tap.** Tapping a thing shows its description, large, at the top of the picture.
 - **The desk.** The desk holds only buttons: Look, Use, Drop where that world lets you drop, Give on Tally when the Chief is there, the page buttons, and Close.
-- **Two groups.** The grouping is one function, `itemGroup(thing)`. It returns 'other' for every thing until Marc picks A or B, so the list has one heading: "Things you carry".
+- **Two groups (Marc's pick B, 13 December).** "Quest things" come first, then "Other things" [Proposal: the names; Marc may rename]. A thing starts in Other things. It joins Quest things once the story asks for it, or once it is used in a quest, and stays there.
+  - **The new flag.** The worlds keep no fact like this, so one flag is added: `S.invQ`, the list of things that have joined.
+  - **Asked for:** a line the game says names the thing inside a person's words ("..."), or in a sentence with need, bring, fetch, borrow, lost, missing or want. Example: the Measuronian's "May I borrow your ship's ruler?" moves the ruler.
+  - **Used in a quest:** the child uses, gives or shows the thing (typed, or Use and Give here), and a quest step follows within three commands: a log line, a card, a task or a ship part.
+  - **A weakness to check:** a sentence such as "You do not need it" would also move a thing.
+- **The button.** It comes with the first thing carried, so an empty Bag row stays one line of text. The words always work.
 
 ## Where each world keeps its things (one adapter each, `INVW`)
 
+- **Chronosia's samples (`C().samp`, on Chronosia, 150).** Names: `cpSampName`. Looks: `cpSampLook`. Use: `cpSampBag`. Drop: `cpSampDrop`. They stay in Other things unless a quest uses them.
 - **Things that travel (`S.inv`).** The station, the small worlds, Voltara, Chronosia, Brindaro, Xylophora's finds (sand, the leaf-print stone) and Stardust's spring. Description: `ITEM_LOOK`.
 - **Tally Station (`S.tally.pocket`).** Name: Tally's own. Description: written for 149, below, because Tally only says "A ... is in your Bag." Use opens Tally's own bag choices (`tBagItem`).
 - **Xylophora's square leaves (`S.xy.bag`, a count).** One card: "Square leaves × n".

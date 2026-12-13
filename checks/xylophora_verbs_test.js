@@ -51,7 +51,7 @@ const FAULT = /You do not see that here|does not know that|Start with a doing wo
       ok(/You take the flat stone/.test(await run(p, 'take stone')), 'take stone');
       ok(/leaf pressed into it/.test(await run(p, 'look stone')), 'look stone, in the Bag');
       ok(/turn the stone over/.test(await run(p, 'use stone')), 'use stone, in the Bag');
-      ok(/In your Bag: .*leaf-print stone/.test(await run(p, 'bag')), 'bag lists the stone');
+      ok((await run(p, 'bag'), await p.evaluate(() => { const r = !!(widget && widget.kind === 'inv' && invAll().some(t => /leaf-print stone/i.test(t.name))); closeToy(); return r; })), 'bag opens the inventory, which lists the stone (149)');
       await standBy(p, 'tent'); const d = await run(p, 'drop stone'); ok(/back on the soft sand, where you found it/.test(d), 'drop stone: back on the soft sand', d);
       ok(await p.evaluate(() => !S.inv.includes('printstone') && XY().pst === false && XT.find(t => t.id === 'pstone').when()), 'the stone lies on the sand again, and can be seen there');
       ok(/You take the flat stone/.test(await run(p, 'take stone')), 'take stone again');
@@ -70,7 +70,7 @@ const FAULT = /You do not see that here|does not know that|Start with a doing wo
     // ---- 5. three sizes
     for (const [sz, opt] of [['side', { viewport: { width: 1180, height: 745 }, hasTouch: true }], ['up', { viewport: { width: 820, height: 1180 }, hasTouch: true }], ['phone', devices['iPhone 13']]]) {
       const [ctx, p] = await open(opt); await p.evaluate(() => { const c = XY(); c.pst = false; }); await standBy(p, 'pstone'); await run(p, 'take stone');
-      ok(/leaf-print stone/.test(await run(p, 'bag')), `${sz}: bag`); if (SHOTS) await p.screenshot({ path: `${SHOTS}/1433_bag_${sz}.png` });
+      ok((await run(p, 'bag'), await p.evaluate(() => { const r = !!(widget && widget.kind === 'inv' && invAll().some(t => /leaf-print stone/i.test(t.name))); return r; })), `${sz}: bag (the inventory, 149)`); if (SHOTS) await p.screenshot({ path: `${SHOTS}/1433_bag_${sz}.png` });
       await standBy(p, 'tent'); const t = await run(p, 'look tools'); ok(/spades and hammers\. Good tools, but nothing/.test(t), `${sz}: look tools`, t); if (SHOTS) await p.screenshot({ path: `${SHOTS}/1433_tools_${sz}.png` });
       await ctx.close(); }
   } catch (e) { bad.push('crash: ' + e.stack); }
