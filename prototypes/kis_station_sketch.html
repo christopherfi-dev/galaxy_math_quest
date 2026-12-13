@@ -16467,8 +16467,7 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
   if (verb === 'go' && /^(in|inside|through|into)$/.test(rest[0] || '')) { const w = (TMR[p.room].ways || []).find(v => v[2] === 'back') || (TMR[p.room].ways || [])[0]; if (!w) return out('There is no way in here.'); const b = w[1]; out(null); TAM.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }      /* [135.7] */
   if (/^(take|get|grab|pick|carry|drop|put|leave|set|open|push|press|pull|lift|use|eat|drink|turn|give|place|insert|fit|offer|show|hold|try)$/.test(verb)) return tmDo(verb, rest, out);      /* [142.4, 135.7] */
   if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07' && (!rest.length || /ilvo|dish|strider/.test(rest.join(' ')))) { out(null); const w = rest.join(' ');      /* [148] "talk ilvo" opens the talk; "ask ilvo about noon" opens that */
-      if (/noon/.test(w)) return tmIlvoNoon(); if (/comb|frost|water/.test(w)) return tmIlvoSay(TMILVO.combs, ['Where does the water go?', TMILVO.combs2]); if (/oshari|builder|people/.test(w)) return tmIlvoSay(TMILVO.oshari, ['Where are they now?', TMILVO.oshari2]);
-      if (/dusk|walk/.test(w)) return tmIlvoSay(TMILVO.walk, ['How many dusks?', TMILVO.walk2]); if (/\byou\b|yourself|head|legs/.test(w)) return tmIlvoSay(TMILVO.self, ['Where is your head?', TMILVO.self2]); return tmIlvoTalk(); } if (p.room === 'ts05' && (!rest.length || /fessk|grain/.test(rest.join(' ')))) return (out(null), TMT.fessk()); if (rest.length) return tmDo('talk', rest, out); return out('Nobody here answers.'); }
+      return tmIlvoTalk(); } if (p.room === 'ts05' && (!rest.length || /fessk|grain/.test(rest.join(' ')))) return (out(null), TMT.fessk()); if (rest.length) return tmDo('talk', rest, out); return out('Nobody here answers.'); }
   return out(`Tamber does not know the word "${tEsc(verb)}". Tap the picture to walk and to look, or type look and a thing you see. Stuck? Tap Hint.`); }      /* [142.3] DRAFT: says what happened, and where help is */
 function tmHere() { const p = TM(); return tmVisRoom(p.room).filter(t => TMR[p.room] && (TMR[p.room].things[t[0]] || TMT[p.room + '.' + t[0]])).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
 function tmBagItem(k) { if (TMSAMPLELOOK[k]) return tmSay(TMSAMPLELOOK[k]);      /* [148] */
@@ -16517,36 +16516,98 @@ function tmCradleHum() { const p = TM(); p.f.lanternFull = true; tmRec('cradle',
 function tmIlvo() { const p = TM();
   if (p.f.ilvoGift) return tmSay(tmLook('ilvo'), [['Listen to Ilvo', () => tmSayParts(TMW.ilvoMemory, 'Ilvo goes on'), 1], ['Talk to Ilvo', () => tmIlvoTalk(), 1]]);      /* [148] */      /* talking again: the memory again */
   tmSay(tmLook('ilvo'), [[p.f.ilvoMet ? 'Talk to Ilvo' : 'Talk to the dish creature', () => tmIlvoTalk(), 1]]); }      /* DRAFT: its waiting */
-/* [148] ILVO TALKS. [Marc, 13 December: "the tall Ilvo... why not have a dialogue option? you could have like 4-5 different engaging ways to have short
-   conversations with... he asks about noon and we can't respond? terrible."] "Talk to Ilvo" (or typed "talk ilvo", "ask ilvo about noon") opens a short
-   talk: five things to say or ask, each answered in Ilvo's slow voice, most with one more question after it, and always a goodbye. One answers Ilvo's own
-   question, "is noon very loud?". Facts only from design/tamber/TAMBER_Facts_To_Keep.md: Ilvo never sees noon or dawn and cannot say what happened to the
-   Oshari; the Oshari's walk into the hill stays Ilvo's thanks for the lantern (TMW.ilvoMemory). Talking never blocks the quest: the Bag is always offered.
-   Every word is DRAFT, for Marc to read. [Proposal] */
-const TMILVO = {
-  noonAsk: 'Ilvo waits, rippling. "Is noon very loud?"',
-  noon: { bright: '"Bright," Ilvo says slowly. "Bright, I can almost picture. I only ever see the sun low and orange, at the end of the day."',
-    loud: '"I knew it," Ilvo ripples. "Then I am glad I walk only at dusk. Still, I would like to see a little of noon, just once."',
-    never: '"Then we are the same, small one," Ilvo ripples. "Two dusk walkers. I would like to see a little of noon, just once. But I can never go there."',
-    after: '"You showed me a little of noon in your lantern," Ilvo ripples. "Warm. Bright. And quiet. Not loud at all."' },
-  combs: '"The combs catch frost on this shady slope," Ilvo says. "In the Long Day it melts and runs into the hill. It was the builders\' only sure water."',
-  combs2: '"Down, down, into the pool in the Night Hall," Ilvo ripples. "On quiet dusks I hear it trickling under the rock."',
-  oshari: '"The small builders talked in low hums," Ilvo says. "At dusk I heard them on the terraces, humming their lanterns bright."',
-  oshari2: '"I do not know, small one," Ilvo ripples. "I walk only at dusk. I have never seen a dawn. What happens after the dusk, I cannot tell you."',
-  self: '"I am a Dusk Strider," Ilvo says. "A dish of water on four long legs. One side of me steams in the last of the sun. The other side freezes."',
-  self2: '"I have no head, small one," Ilvo ripples. "My voice is in the water. You hear my ripples as words."',
-  walk: '"At every dusk, I cross this valley," Ilvo says. "Slowly. I count my life in dusks, not in days."',
-  walk2: '"So many that I stopped counting," Ilvo ripples. "Since these hills were sharp. Now they are smooth and round."',
-  bye: '"Walk slowly, small one," Ilvo says. "The dusk is long."' };
-function tmIlvoTalk(lead) { const p = TM(); if (!p.f.ilvoMet) { p.f.ilvoMet = true; save(); }
-  const menu = [[p.f.ilvoGift ? '"Was noon loud?"' : '"Noon is…"', () => tmIlvoNoon(), 1], ['"The frost combs?"', () => tmIlvoSay(TMILVO.combs, ['Where does the water go?', TMILVO.combs2])], ['"The builders?"', () => tmIlvoSay(TMILVO.oshari, ['Where are they now?', TMILVO.oshari2])],
-    ['"What are you?"', () => tmIlvoSay(TMILVO.self, ['Where is your head?', TMILVO.self2])], ['"Your dusk walk?"', () => tmIlvoSay(TMILVO.walk, ['How many dusks?', TMILVO.walk2])],
-    p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i))], ['"Goodbye"', () => tmSay(TMILVO.bye)]];      /* short labels: two to a row on a phone */
-  tmSay(lead || (p.f.ilvoGift ? '"Small one," Ilvo ripples. "You came back."' : TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.'), menu); }
-function tmIlvoSay(text, more) { tmSay(text, [more && [more[0], () => tmSay(more[1], [['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.'), 1], ['"Goodbye"', () => tmSay(TMILVO.bye)]]), 1], ['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.')], ['"Goodbye"', () => tmSay(TMILVO.bye)]]); }
-function tmIlvoNoon() { const p = TM(), back = t => () => tmSay(t, [['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.'), 1], ['"Goodbye"', () => tmSay(TMILVO.bye)]]);
-  if (p.f.ilvoGift) return back(TMILVO.noon.after)();
-  tmSay(TMILVO.noonAsk, [['"Noon is bright, not loud."', back(TMILVO.noon.bright), 1], ['"Noon is very loud!"', back(TMILVO.noon.loud), 1], ['"I have never seen noon here."', back(TMILVO.noon.never), 1], ['Ask something else', () => tmIlvoTalk('Ilvo waits, rippling gently.')]]); }
+/* [148] ILVO TALKS: A BRANCHING TALK. [Marc, 13 December: "the tall Ilvo... why not have a dialogue option?"; then: "in skyrim and fallout.. you
+   have choices of what to ask.... some could be nice.. funny.. curious.... the conversation can last 4-5 turns and go different ways?"]
+   One table of nodes and choices (TMTALK), read by one small engine (tmTalk), so it can be read, changed and reused for other people.
+   Each turn: Ilvo says one or two sentences; the child picks one of three whole sentences, each with its own tone (kind, funny, curious), or "Goodbye".
+   A talk is at most five turns: four turns of choices, then Ilvo's last line. Three endings (a warm parting, a laugh, a small secret of the builders),
+   and a plain goodbye at any turn. Ilvo remembers how the last talk ended and greets the child to match (S.tam.talk.ilvo.last). One path answers
+   Ilvo's own question, "is noon very loud?". The Bag is offered at the first turn, so talking never blocks the quest. Facts only from
+   design/tamber/TAMBER_Facts_To_Keep.md: Ilvo never sees noon or dawn; the builders' fate stays a mystery; their walk into the hill stays Ilvo's thanks
+   for the lantern (TMW.ilvoMemory). The secret (a low, steady hum brightens the lanterns) is a story fact, never a puzzle's answer.
+   The tree is drawn for Marc in design/tamber/GMQ_Tamber_Ilvo_Talk_148_2026-12-13.md. Every word is DRAFT. [Proposal] */
+const TMTALK = { ilvo: {
+  greet: { first: null,      /* null: Ilvo's own first line, TMW.ilvo */
+    warm: '"Small one, you came back," Ilvo ripples warmly. "Tell me again: is noon very loud?"',
+    laugh: 'Ilvo\'s ripples bubble when it sees you. "My funny small one! Tell me: is noon very loud?"',
+    secret: '"Small one," Ilvo ripples softly. "Did you hum to a lantern, as the builders did? Tell me: is noon very loud?"',
+    bye: '"Small one, again," Ilvo says slowly. "Tell me: is noon very loud?"',
+    gift: '"Small one, you brought me a little of noon," Ilvo ripples. "It was not loud at all. Will you talk with me?"' },
+  start: 'n1',
+  nodes: {
+    n1: { turn: 1, say: null, ch: [
+      ['kind', '"I don\'t know. I have never heard noon here. Have you?"', 'k2', '"Was the noon in my lantern like real noon?"'],
+      ['funny', '"Only when the sun sneezes!"', 'f2'],
+      ['curious', '"Why do you only walk at dusk?"', 'c2']] },
+    k2: { turn: 2, say: '"Never. I walk only at dusk. I would like to see a little of noon, just once."', gift: '"Not loud at all. Your lantern showed me a little of noon. It was warm, and quiet."', ch: [
+      ['kind', '"I wish I could show you some noon."', 'k3'],
+      ['funny', '"Noon is just dusk with the lights turned up!"', 'f3'],
+      ['curious', '"What does dusk feel like to you?"', 'c3d']] },
+    f2: { turn: 2, say: '"Ha! A sneezing sun!" Ilvo\'s water wobbles with giggles.', ch: [
+      ['funny', '"Do Dusk Striders ever sneeze?"', 'f3s'],
+      ['kind', '"I like the way your ripples giggle."', 'k3l'],
+      ['curious', '"How can you laugh with no mouth?"', 'c3m']] },
+    c2: { turn: 2, say: '"At dusk, the sun and the frost meet. One side of me steams, and the other side freezes."', ch: [
+      ['curious', '"Where does your steam go?"', 'c3'],
+      ['kind', '"That sounds like a cosy way to walk."', 'k3'],
+      ['funny', '"So you are half kettle and half ice cube!"', 'f3k']] },
+    k3: { turn: 3, say: '"You are kind, small one. Walking at dusk is lonely sometimes."', ch: [
+      ['kind', '"I can walk with you for a while."', 'k4'],
+      ['funny', '"I can be your walking buddy. I\'m small, but fast!"', 'f4'],
+      ['curious', '"Did anyone else walk here at dusk?"', 'c4']] },
+    k3l: { turn: 3, say: '"Thank you. Not many travellers stop to listen to a Dusk Strider."', ch: [
+      ['kind', '"I\'m glad I stopped."', 'k4'],
+      ['funny', '"I\'ll stop again if you tell me another joke."', 'f4'],
+      ['curious', '"Who else used to stop here?"', 'c4']] },
+    f3: { turn: 3, say: '"Lights turned up! Then noon must be very bright. Bright, I can almost picture."', ch: [
+      ['funny', '"Bright enough to make the frost wear sunglasses!"', 'f4'],
+      ['kind', '"I hope you see it one day."', 'k4'],
+      ['curious', '"What do you see at dusk instead?"', 'c4']] },
+    f3s: { turn: 3, say: '"Only once. A frost flake landed in my dish. Ah... ah... ripple!"', ch: [
+      ['funny', '"Bless you!"', 'f4'],
+      ['kind', '"I hope it didn\'t tickle too much."', 'k4'],
+      ['curious', '"Does the frost always land on you?"', 'c4']] },
+    f3k: { turn: 3, say: '"A kettle and an ice cube! Yes, small one. That is me."', ch: [
+      ['funny', '"Can I warm my hands on your kettle side?"', 'f4'],
+      ['kind', '"You are a very nice kettle."', 'k4'],
+      ['curious', '"Does your cold side hurt?"', 'c4']] },
+    c3: { turn: 3, say: '"My steam rises and turns to frost. The frost combs catch it, and it melts into the builders\' water."', ch: [
+      ['curious', '"Who were the builders?"', 'c4'],
+      ['kind', '"So you help the frost combs!"', 'k4'],
+      ['funny', '"So the frost combs drink your breath!"', 'f4']] },
+    c3d: { turn: 3, say: '"Dusk feels cool on one side and warm on the other. It feels just right."', ch: [
+      ['curious', '"Did anyone else like the dusk?"', 'c4'],
+      ['kind', '"I like the dusk too."', 'k4'],
+      ['funny', '"Like a bath that is hot and cold at once!"', 'f4']] },
+    c3m: { turn: 3, say: '"My voice is in the water. You hear my ripples as words. A giggle is just a bumpy ripple."', ch: [
+      ['curious', '"Who else talked to you here?"', 'c4'],
+      ['kind', '"Your ripples sound nice."', 'k4'],
+      ['funny', '"Then a big laugh must be a splash!"', 'f4']] },
+    k4: { turn: 4, say: '"Then walk beside me a little, small one. Slowly. Like this."', ch: [
+      ['kind', '"Thank you, Ilvo. I liked our walk."', 'warm'],
+      ['funny', '"Slow and steady, like a tortoise on stilts!"', 'laugh'],
+      ['curious', '"Ilvo, can you tell me a secret?"', 'secret']] },
+    f4: { turn: 4, say: '"Ha! You make my whole dish wobble, small one. Careful, or I will spill."', ch: [
+      ['funny', '"I\'ll stop before you spill. Maybe."', 'laugh'],
+      ['kind', '"Sorry! I didn\'t mean to make you spill."', 'warm'],
+      ['curious', '"Did the builders laugh like you do?"', 'secret']] },
+    c4: { turn: 4, say: '"Long ago, the small builders walked here. They talked in low hums, as much as in words."', ch: [
+      ['curious', '"What did their humming do?"', 'secret'],
+      ['kind', '"They sound like good neighbours."', 'warm'],
+      ['funny', '"Did they hum the frost combs to sleep?"', 'laugh']] } },
+  ends: {
+    warm: { turn: 5, say: '"Walk slowly, small one," Ilvo says. "The dusk is long, and you are good company."' },
+    laugh: { turn: 5, say: '"Ha! Off you go, small one. My ripples will giggle all the way across the valley."' },
+    secret: { turn: 5, say: 'Ilvo\'s ripples go very quiet. "Here is a secret. The builders hummed to their lanterns, low and steady, and the lanterns grew bright."' },
+    bye: { turn: 0, say: '"Walk slowly, small one," Ilvo says.' } } } };
+function tmTalkMem(who) { const p = TM(); if (!p.talk || typeof p.talk !== 'object') p.talk = {}; return p.talk[who] || (p.talk[who] = { last: null, n: 0 }); }
+/* one turn of a talk: the line, then the choices (and the Bag at the first turn, and Goodbye at every turn) */
+function tmTalk(who, id, lead) { const D = TMTALK[who], p = TM(), m = tmTalkMem(who), gift = who === 'ilvo' && !!p.f.ilvoGift;
+  if (D.ends[id]) { const E = D.ends[id]; m.last = id; m.n++; save(); return tmSay(E.say); }
+  const N = D.nodes[id], first = id === D.start, line = first ? (lead || (gift ? D.greet.gift : (m.last && D.greet[m.last]) || TMW.ilvo + ' Ilvo waits. Steam curls from one side of its dish.')) : (gift && N.gift) || N.say;
+  const btns = N.ch.map(c => { const text = gift && c[3] ? c[3] : c[1]; return [text, () => { say('You: ' + text); tmTalk(who, c[2]); }, 1]; });
+  tmSay(line, btns.concat([first && who === 'ilvo' && p.bag.length && ['Try something from your Bag', () => tmBagTry(i => tmIlvoGive(i))], ['"Goodbye"', () => tmTalk(who, 'bye')]])); }
+function tmIlvoTalk() { const p = TM(); if (!p.f.ilvoMet) { p.f.ilvoMet = true; save(); } tmTalk('ilvo', TMTALK.ilvo.start); }
 function tmIlvoGive(i) { const p = TM();
   if (i === 'lantern_full') { p.f.ilvoGift = true; tmRec('ilvo', 'done'); tmDrop('lantern_full'); save(); tmRefresh(); beep(330, .4, 'sine'); setTimeout(() => beep(495, .5, 'sine'), 300); return tmSayParts([TMW.ilvoGive].concat(TMW.ilvoMemory), 'Ilvo goes on'); }
   if (i === 'spare_lantern') return tmSay(p.f.lanternHalf ? 'Ilvo\'s ripples quicken, then slow. "A glimmer. Only a glimmer, small one."' : 'Ilvo\'s ripples slow. "Dark. I know dark well, small one."');      /* DRAFT */
