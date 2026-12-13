@@ -15,8 +15,8 @@ const { gmqBattleCount } = require(path.join(ROOT, 'engines', 'gmq-world', 'serv
   const a = game.indexOf('/* ===== GMQ BATTLECOUNT: start ===== */\n'), z = game.indexOf('\n/* ===== GMQ BATTLECOUNT: end ===== */');
   want('1. the game\'s block is battle-count.js as it is', a > 0 && z > a && game.slice(a + '/* ===== GMQ BATTLECOUNT: start ===== */\n'.length, z) === src);
   for (const [w, re] of [['Voltara shines', /what: 'Voltara shines', quest: true/], ['Xylophora: the colony', /what: 'Xylophora: the colony', quest: true/], ['Stardust: cleared for launch', /what: 'Stardust: cleared for launch', quest: true/],
-    ['Chronosia: Timekeeper Cadet (3 places)', /questEnd\('Chronosia: Timekeeper Cadet'/g], ['Galactic Trade: supplies for Voltara', /if \(why === 'finished'\) questEnd\('Galactic Trade: supplies for Voltara'/], ['Brindaro: the Chaos Guardian', /k === 'guard' \? \{ quest: true \}/]])
-    want('2. the quest end is marked: ' + w, w.includes('3 places') ? (game.match(re) || []).length === 4 : re.test(game));      /* 3 wins and the older-game mark */
+    ['Chronosia: Timekeeper Cadet (4 places)', /questEnd\('Chronosia: Timekeeper Cadet'/g], ['Galactic Trade: supplies for Voltara', /if \(why === 'finished'\) questEnd\('Galactic Trade: supplies for Voltara'/], ['Brindaro: the Chaos Guardian', /k === 'guard' \? \{ quest: true \}/]])
+    want('2. the quest end is marked: ' + w, w.includes('4 places') ? (game.match(re) || []).length === 5 : re.test(game));      /* 4 wins and the older-game mark [the main thread, 13 December: since 147 the Council's week is a fourth way to finish; questEnd logs it once, whichever comes last] */
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(), errs = []; p.on('pageerror', e => errs.push(e.message + ' ' + (e.stack || '').split('\n').slice(0, 3).join(' / ')));
   await p.goto('file://' + G); await p.waitForTimeout(500);
   const r = await p.evaluate(() => { skipIntro(); const o = {};
