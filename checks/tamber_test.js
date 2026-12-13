@@ -403,6 +403,40 @@ const storeSees = async (ctx, re) => { for (let k = 0; k < 25; k++) { const q = 
     const sunK = await q.evaluate(() => TMCR.sun); await q.evaluate(k => { TM().f.cradleK = (k + 1) % 12; tmCradleTurn(-1); }, sunK);
     want('W [1.6.2] while the lantern fills, no "Leave it" (it cannot be taken out too soon)', (await u.btns()).length === 0, await u.btns()); await sleep(1700); want('W then it glows, and the buttons come back', await q.evaluate(() => TM().f.lanternHalf) && (await u.btns()).length > 0);
     want('W no page errors', !errsW.length, errsW); await c.close(); }
+  // ---------------- X [148]: Marc's play of 13 December: signs at the ways out; every named thing there, and a sample to take; Ilvo talks
+  { const c = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true }), q = await c.newPage(), errsX = []; q.on('pageerror', e => errsX.push(e.message));
+    await q.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    await q.goto(FILE); await sleep(700); await q.evaluate(() => { skipIntro(); S.storyTold = true; goTamber(); }); await sleep(1500); const u = T(q); await u.read();
+    const said = cmd => q.evaluate(c => { try { while (READ.open) readOk(true); } catch (e) {} closeToy(); tmJobClose(); let x = null; const o0 = window.say; window.say = function (y) { if (x == null) x = y; return o0.apply(this, arguments); }; try { act(c); } finally { window.say = o0; } return x == null ? '' : String(x); }, cmd);
+    // signs: every screen, a sign at every way out, each with the screen's name; a real tap on a sign walks there
+    const sg = await q.evaluate(async () => { const out = []; for (const r of Object.keys(TMR)) { const R = TAM.api.ROOMS[r]; TAM.api.place(r, R.start.x, R.start.y); TM().room = r; TM().f.inCave = !!TMR[r].cave; await new Promise(z => setTimeout(z, 60)); const el = TAM.api.roomEls[r], s = (el && el._signs) || [];
+      out.push([r, (TMR[r].ways || []).length, s.length, s.every(x => x.name && x.arrow && x.full[0] >= 8 && x.full[2] <= 1992), s.filter(x => x.clash).length]); } return out; });
+    want('X1 [148] every Tamber screen has a sign at every way out, named, with an arrow, inside the picture', sg.every(z => z[1] === z[2] && z[3]), sg.filter(z => z[1] !== z[2] || !z[3]));
+    await u.place('ts02'); await sleep(500); const sgt = await q.evaluate(() => { const el = TAM.api.roomEls.ts02, s = el._signs.find(x => x.to === 'ts03'), r = el.getBoundingClientRect(), f = s.full; return [r.left + (f[0] + f[2]) / 2 / 2000 * r.width, r.top + (f[1] + f[3]) / 2 / 1125 * r.height, s.label]; });
+    await q.evaluate(() => closeToy()); await q.mouse.click(sgt[0], sgt[1]); await u.idle(); await sleep(400); want(`X1 a real tap on the sign "${sgt[2]}" walks to that screen`, (await u.st()).room === 'ts03', await u.st());
+    // named things: look and take on what the words name
+    await u.place('tc09'); const a1 = await said('look sill'), a2 = await said('look under sill'), a3 = await said('take frost'), a4 = await said('take jar'), a5 = await said('take lid');
+    want('X2 [148] a part a line names answers look and look under (the frozen door\'s sill)', a1 && !/do not see/i.test(a1) && a2 && !/do not see/i.test(a2), [a1, a2]);
+    want('X2 take frost: a pinch of frost in the Bag, with its own look line', /pinch of frost/.test(a3) && await q.evaluate(() => tmHas('frost_pinch')), a3);
+    await q.evaluate(() => { closeToy(); tmBagItem('frost_pinch'); }); want('X2 the sample\'s own look line', /needles of ice/.test(await u.last()), await u.last());
+    want('X2 take jar: an empty jar (the empty things can be picked up)', /empty jar/.test(a4) && await q.evaluate(() => tmHas('empty_jar')), a4);
+    want('X2 a part that cannot be carried says so, never "You do not see that here"', /cannot carry/.test(a5), a5);
+    await u.place('tc03'); const a6 = await said('take water'); want('X2 take water with the empty jar: a jar of water', /fill it/.test(a6) && await q.evaluate(() => tmHas('water_jar') && !tmHas('empty_jar')), a6);
+    await u.place('ts02'); const a7 = await said('take sap'), a8 = await said('take sap'); want('X2 the sap tree: its chip first (the quest), then a smear of sap', /chip/.test(a7) && /smear of sap/.test(a8), [a7, a8]);
+    await u.place('ts01'); const a9 = await said('take hills'), a10 = await said('look valley'); want('X2 the hills stay; the valley the arrival names is there', /cannot carry the hills/.test(a9) && !/do not see/i.test(a10), [a9, a10]);
+    await u.place('ts05'); const a11 = await said('take dust'); want('X2 the red dust in the silent dome is Fessk: left be', /leave it be/.test(a11) && await q.evaluate(() => !tmHas('dust_pinch')), a11);
+    want('X2 samples never count on the lift or the balance', await q.evaluate(() => { const L = TM().l, before = 12 + 20 + tmSum(L.bag); return before === 32 + tmSum(L.bag) && TM().bag.filter(k => /_pinch|_smear|_chip|_jar|_strip|needles|tuft/.test(k)).length >= 3 && L.bag.every(i => typeof i === 'number'); }));
+    // Ilvo talks
+    await u.place('ts07'); await q.evaluate(() => { closeToy(); act('talk ilvo'); }); for (let i = 0; i < 20 && !(await u.btns()).length; i++) { await u.read(); await sleep(120); }
+    const m0 = await u.btns(); want('X3 [148] "talk ilvo" opens a talk: five things to say, the Bag, and goodbye', ['"Noon is…"', '"The frost combs?"', '"The builders?"', '"What are you?"', '"Your dusk walk?"', '"Goodbye"'].every(x => m0.indexOf(x) >= 0) && m0.indexOf('Try something from your Bag') >= 0, m0);
+    const tap = async l => { for (let i = 0; i < 20 && !(await u.btns()).includes(l); i++) { await u.read(); await sleep(120); } await u.press(l); await sleep(150); for (let i = 0; i < 20 && !(await u.btns()).length; i++) { await u.read(); await sleep(120); } };
+    await tap('"Noon is…"'); await tap('"I have never seen noon here."'); want('X3 the child answers Ilvo\'s own question; Ilvo answers back', /two dusk walkers/i.test(await u.last()), await u.last());
+    await tap('Ask something else'); await tap('"The builders?"'); await tap('Where are they now?'); want('X3 the Oshari\'s fate stays a mystery: Ilvo cannot tell', /cannot tell you/.test(await u.last()) && !/hill side by side/.test(await u.last()), await u.last());
+    await tap('"Goodbye"'); want('X3 always a way to say goodbye', /Walk slowly/.test(await u.last()), await u.last());
+    const allTalk = await q.evaluate(() => JSON.stringify(TMILVO)); want('X3 Ilvo\'s words never name the maths, use school words, or tell the gift\'s memory', !/measure|fraction|multiple|area|equal parts|adding|lesson|question|correct|points|great job|side by side/i.test(allTalk), allTalk.slice(0, 200));
+    await tap('Talk to Ilvo').catch(() => {}); await q.evaluate(() => { closeToy(); TM().bag = ['lantern_full']; act('talk ilvo'); }); await sleep(300); for (let i = 0; i < 20 && !(await u.btns()).length; i++) { await u.read(); await sleep(120); }
+    await tap('Try something from your Bag'); await tap('Glowing lantern'); await sleep(300); want('X3 talking never blocks the quest: the lantern is given from inside the talk', await q.evaluate(() => TM().f.ilvoGift));
+    want('X no page errors', !errsX.length, errsX); await c.close(); }
   // ---------------- J: the box "Your game is open on another iPad"
 
   await t.place('tc04'); await t.idle(); await p.evaluate(() => { NET.moved = true; }); await t.spot('rack'); await sleep(400);
