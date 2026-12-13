@@ -48,10 +48,24 @@ const { chromium } = require('playwright'); const path = require('path'); const 
           ok(v.open && !v.names.includes(want[0]) && v.names.includes(want[1]), `${wname}: after Drop, ${want[0]} is gone and ${want[1]} stays: ${v.names.join(', ')}`); }
         await p.click('#leave'); v = await view(p); ok(!v.open && !(await p.evaluate(() => !$('stageview').hidden && !!$('stageview').querySelector('.invpic'))), `${wname}: Close closes it`);
         for (const w of ['bag', 'i']) { await typed(p, w); v = await view(p); ok(v.open, `${wname}: "${w}" opens it`); await p.evaluate(() => closeToy()); }
-        await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload();      /* past the 142.1 save hold */ await p.waitForTimeout(700); await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} });
+        await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload();      await p.waitForTimeout(3500);      /* past the 142.1 save hold, and its second read of the store */ await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} });
         await typed(p, 'inventory'); v = await view(p); const keep = act2 === 'drop' ? [want[1]] : want;
         ok(v.open && keep.every(x => v.names.includes(x)), `${wname}: after closing the game and opening it again, the inventory lists ${keep.join(' and ')}: ${v.names.join(', ')}`);
       } catch (e) { bad.push(`${wname}: ${e.message.split('\n')[0]}`); }
+      await ctx.close(); }
+    // [149, Marc's pick B] the two groups: a thing starts in Other things; it joins Quest things when the story asks for it, or when it is used in a quest; it stays after a reopen
+    { const groups = p => p.evaluate(() => { const o = {}; document.querySelectorAll('#stageview .invh').forEach(h => { o[h.textContent] = [...h.nextElementSibling.querySelectorAll('.invcard')].map(b => b.textContent); }); return o; });
+      const [ctx, p] = await mk(1180, 745);
+      await p.evaluate(() => { act('teacher brindaro'); readOk(true); if (!S.inv.includes('pebble')) S.inv.push('pebble'); save(); invOpen(); });
+      let g = await groups(p); ok((g['Other things'] || []).includes("Ship's ruler") && !g['Quest things'], `groups: the ship's ruler starts in Other things: ${JSON.stringify(g)}`);
+      await p.evaluate(() => { closeToy(); act('talk measuronian'); }); await p.waitForTimeout(4000);
+      await p.evaluate(() => { readOk(true); closeToy(); invOpen(); }); g = await groups(p);
+      ok((g['Quest things'] || []).includes("Ship's ruler") && (g['Other things'] || []).includes('Small stone'), `groups: when the Measuronian asks for it, the ruler joins Quest things, and the small stone stays in Other things: ${JSON.stringify(g)}`);
+      ok(await p.evaluate(() => { const h = [...document.querySelectorAll('#stageview .invh')].map(x => x.textContent); return h[0] === 'Quest things'; }), 'groups: Quest things come first');
+      await p.evaluate(() => { closeToy(); if (!S.inv.includes('wrench')) S.inv.push('wrench'); act('use wrench'); S.log.push({ what: 'inventory test: a quest step', skill: 'x', result: 'solved' }); save(); invOpen(); }); g = await groups(p);
+      ok((g['Quest things'] || []).includes('Wrench'), `groups: a thing used just before a quest step joins Quest things (the step is put in by the test): ${JSON.stringify(g)}`);
+      await p.waitForTimeout(3300); await p.evaluate(() => save()); await p.reload(); await p.waitForTimeout(3500); await p.evaluate(() => { try { readOk(true); closeToy(); } catch (e) {} invOpen(); }); g = await groups(p);
+      ok(["Ship's ruler", 'Wrench'].every(x => (g['Quest things'] || []).includes(x)), `groups: after closing the game and opening it again, both stay in Quest things: ${JSON.stringify(g)}`);
       await ctx.close(); }
     // every description: whole sentences, no totals, nothing about what a thing is for; pages; sizes at three screens
     for (const [w, h, nm] of [[1180, 745, 'side'], [820, 1180, 'up'], [390, 844, 'phone']]) { const [ctx, p] = await mk(w, h);

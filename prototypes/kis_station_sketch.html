@@ -819,7 +819,7 @@ let saveCh = null; try { saveCh = new BroadcastChannel('gmq-save-' + KEY);
   const ask = () => { if (S && !saveFresh && saveProgress(S) === 0 && !saveStoredBest()) saveCh.postMessage({ ask: 1 }); }; setTimeout(ask, 500); setTimeout(ask, 3000); } catch (e) {}
 try { window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || saveFresh || !S || saveProgress(S) > 0) return; let j = null; try { j = JSON.parse(e.newValue); } catch (x) { return; }
   if (j && j.seen && ROOMS[j.room] && saveProgress(j) > 0) saveReloadInto(); }); } catch (e) {}
-function save() { if (S && !saveFresh && saveProgress(S) === 0) { saveHeld = true; return; }      /* [142.1, 142.5] a game with no progress is never written: it can never write over a save (see above) */
+function save() { try { invCheckUse(); } catch (e) {} if (S && !saveFresh && saveProgress(S) === 0) { saveHeld = true; return; }      /* [142.1, 142.5] a game with no progress is never written: it can never write over a save (see above) */
   if (S && !saveGuard()) return; let j = ''; const c = S && S.c, sub = c && (c.at === 'cave' || c.at === 'shop' || c.at === 'stair') ? c.at : null;      /* [v87] the cave and the workshop are saved as "on the map, beside the cave", with a note only version 87 reads: the class link (version 81) does not know these places */
   try { S.t = Date.now(); if (c) { if (sub) { c.at = 'map'; c.sub = [sub, c.x, c.y]; } else delete c.sub; } j = JSON.stringify(S); } catch (e) { return; } finally { if (sub) c.at = sub; } try { localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage.setItem(KEY, j); } catch (e) {} if (typeof NET !== 'undefined' && (NET.on || NET.moved)) netPush(); }
 function rnd(n) { S.seed = (S.seed * 1664525 + 1013904223) % 4294967296; return Math.floor(S.seed / 4294967296 * n); }
@@ -1351,7 +1351,7 @@ READ.on = getKeep('gmq-cards') !== 'off';
 const REALON = { on: /[?&]real\b/.test(location.search) || getKeep('gmq-real') === 'on' },      /* the link ending ?real turns them on for every iPad that opens it */ isReal = t => !!t[3] && REALON.on;      /* the station's real-life tasks: off means they are played on screen */
 const HAZON = { on: getKeep('gmq-hazards') !== 'off' };
 const hashT = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
-function say(text, you, key) { if (!SAYKEEP) SAYQ = []; if (you) lines.push({ you }); lines.push({ text }); lines = lines.slice(-4); text = String(text); try { sawWords(text); } catch (e) {}      /* key: words that change only by a number count as read once */
+function say(text, you, key) { if (!SAYKEEP) SAYQ = []; if (you) lines.push({ you }); lines.push({ text }); lines = lines.slice(-4); text = String(text); try { sawWords(text); } catch (e) {} try { invHeard(text); } catch (e) {}      /* key: words that change only by a number count as read once */
   if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive') { const seen = S.read || (S.read = []), h = hashT(key || text), force = READFORCE; READFORCE = false; if (seen.indexOf(h) < 0 || force) { if (seen.indexOf(h) < 0) seen.push(h); if (seen.length > 700) seen.splice(0, 200); readShow(text); } }
   drawLog(); if (!READ.open) flashLog(); drawWords(); }
 /* TAP THE WORDS.  [Source: Marc, 2026-11-17: typing is hard for children on iPads. "When they touch the action word... it'd be nice to have
@@ -1576,7 +1576,35 @@ const INVDESC = {
   ossaline: { strip: 'This is a gatherer\'s strip. Its colours go grey, white, green, orange and yellow, then start again.', boots: 'This is a pair of crossing boots.', bread: 'This is a piece of spout-bread.', lostboot: 'This is a small crossing boot. Somebody lost it.',
     skin: 'This is an empty water skin.', skin_full: 'This is a full water skin. It is heavy and cool.' },
   shared: {} };
-function itemGroup(th) { return 'other'; }      /* [149] quest things or other things: Marc's rule (A: sorted from the start, or B: a thing joins the quest things once the story asks for it). Waiting on Marc: until then every thing is in one group. */
+/* [149] Marc's rule for the two groups (13 December, B): a carried thing joins the QUEST THINGS only once the story has asked for it, or the child
+   has used it in a quest. Until then it sits with the OTHER THINGS, so the list never tells a child which find matters. Once in, it stays.
+   The worlds keep no such fact for their things, so one small flag is added: S.invQ, the ids of the things that have joined the quest things.
+   A thing joins (a) when a line the game says names it inside a person's words ("...") or in a sentence that needs, asks for, or lost it;
+   (b) when the child uses, gives or shows it and a quest step follows (a log line, a card, a task or a ship part) within the next three commands. */
+const INVQ = () => (S.invQ || (S.invQ = []));
+let INVUSE = null, INVSAYING = false;
+const invMetric = () => (S.log || []).length + (S.cards || []).length + Object.keys(S.done || {}).length + (S.parts || []).length;
+function invJoin(id) { if (id && !INVQ().includes(id)) INVQ().push(id); }
+function invNames() { const out = [], first = {}; Object.keys(ITEM_WORDS).forEach(k => { const w = (ITEM_WORDS[k] || [])[0]; if (w) first[w] = (first[w] || 0) + 1; });
+  Object.keys(ITEMS).forEach(k => { out.push(['i:' + k, INVART(ITEMS[k]).toLowerCase()]); const w = (ITEM_WORDS[k] || [])[0]; if (w && w.length > 3 && first[w] === 1 && w !== INVART(ITEMS[k]).toLowerCase()) out.push(['i:' + k, w]); });
+  try { Object.keys(TPOCKET).forEach(k => out.push(['tp:' + k, INVART(TPOCKET[k]).toLowerCase()])); } catch (e) {}
+  try { Object.keys(TMITEM).forEach(k => out.push(['tm:' + k, INVART(TMITEM[k]).toLowerCase()])); } catch (e) {}
+  try { Object.keys(ORITEM).forEach(k => out.push(['or:' + k, INVART(ORITEM[k]).toLowerCase()])); } catch (e) {}
+  try { Object.keys(OSITEM).forEach(k => out.push(['os:' + k, INVART(OSITEM[k]).toLowerCase()])); } catch (e) {}
+  out.push(['x:leaf', 'square leaf'], ['x:leaf', 'square leaves']); return out.filter(([, n]) => n && n.length > 2); }
+let INVNAMES = null;
+function invHeard(text) { if (INVSAYING || !S || !text) return; const t = String(text).replace(/<[^>]*>/g, ' ').replace(/[“”]/g, '"').toLowerCase();
+  const segs = (t.match(/"[^"]+"/g) || []).concat(t.split(/[.!?]\s+/).filter(x => /\b(need|needs|needed|bring|fetch|lost|missing|looking for|borrow|give me|want|wants)\b/.test(x)));
+  if (!segs.length) return; if (!INVNAMES) INVNAMES = invNames();
+  INVNAMES.forEach(([id, n]) => { const re = new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b'); if (segs.some(s => re.test(s))) invJoin(id); }); }
+function invUsed(ids) { if (ids && ids.length) INVUSE = { ids, p0: invMetric(), left: 3 }; }
+function invCheckUse() { if (!INVUSE || !S) return; if (invMetric() > INVUSE.p0) { INVUSE.ids.forEach(invJoin); INVUSE = null; } }
+function invTyped(text) { if (!S) return; invCheckUse(); if (INVUSE && --INVUSE.left <= 0) INVUSE = null;
+  const tk = text.split(/\s+/); if (!/^(use|give|put|show|insert|fix|feed|hand|offer|pour|fill|plug|fit|hold)$/.test(tk[0])) return; const rest = ' ' + tk.slice(1).join(' ') + ' ', ids = [];
+  S.inv.forEach(k => { if ((ITEM_WORDS[k] || []).some(w => rest.includes(' ' + w + ' '))) ids.push('i:' + k); });
+  try { (S.tally && S.tally.pocket || []).forEach(k => { if ((TPSYN[k] || [INVART(TPOCKET[k] || k).split(' ').pop()]).some(w => rest.includes(' ' + w.toLowerCase() + ' '))) ids.push('tp:' + k); }); } catch (e) {}
+  invUsed(ids); }
+function itemGroup(th) { return INVQ().includes(th.id) ? 'quest' : 'other'; }      /* [149] Marc's pick, B (13 December) */
 const INVART = s => String(s || '').replace(/^(a|an|the|some) /i, '');
 const INVCAP = s => { s = INVART(s); return s.charAt(0).toUpperCase() + s.slice(1); };
 const invAnyLook = (tab, id) => { try { for (const r of Object.keys(tab)) { const e = (tab[r] || []).find(x => x[0] === id); if (e && e[2]) return e[2]; } } catch (e) {} return ''; };
@@ -1596,7 +1624,7 @@ const INVW = [
     list: () => S.tam.bag.map(k => ({ id: 'tm:' + k, name: INVCAP(tmItemName(k)), look: invAnyLook(TMVIS, typeof tmBase === 'function' ? tmBase(k) : k) || invAnyLook(TMVIS, k) || INVDESC.tamber[k] || `This is ${tmItemName(k)}.`, use: () => tmBagItem(k) })) },
   { w: 'orrindell', here: () => !!(S.mode === 'orrindell' && S.orr && S.orr.bag.length),      /* Orrindell: S.orr.bag, its look lines from ORVIS */
     list: () => S.orr.bag.map(k => ({ id: 'or:' + k, name: INVCAP(orItemName(k)), look: invAnyLook(ORVIS, k) || INVDESC.orrindell[k] || `This is ${orItemName(k)}.`, use: () => orBagItem(k) })) }];
-function invAll() { const out = []; INVW.forEach(a => { try { if (a.here()) a.list().forEach(t => { t.group = itemGroup(t); t.w = a.w; out.push(t); }); } catch (e) {} }); return out; }
+function invAll() { const out = []; INVW.forEach(a => { try { if (a.here()) a.list().forEach(t => { t.group = itemGroup(t); t.w = a.w; out.push(t); }); } catch (e) {} }); return out.filter(t => t.group === 'quest').concat(out.filter(t => t.group !== 'quest')); }      /* quest things first */
 function invPer() { return window.innerWidth < 600 ? 6 : 9; }
 function invOpen(sel) { readOk(true); const all = invAll(), per = invPer(), pages = Math.max(1, Math.ceil(all.length / per)), w = widget && widget.kind === 'inv' ? widget : null;
   let page = w ? Math.min(w.page, pages - 1) : 0; const pick = sel != null ? all.find(t => t.id === sel) : (w && w.sel ? all.find(t => t.id === w.sel) : null); if (pick) page = Math.floor(all.indexOf(pick) / per);
@@ -1604,11 +1632,11 @@ function invOpen(sel) { readOk(true); const all = invAll(), per = invPer(), page
   const shown = all.slice(page * per, page * per + per), groups = ['quest', 'other'].map(g => [g, shown.filter(t => t.group === g)]).filter(([, a]) => a.length), one = new Set(all.map(t => t.group)).size < 2;
   const vb = pick ? [['look', 'Look'], pick.use && ['use', 'Use'], pick.drop && ['drop', 'Drop'], pick.give && ['give', 'Give']].filter(Boolean) : [];
   toy(`<p class="eyebrow">Inventory</p><h3>Your things</h3><p class="note">${all.length ? (pick ? `What will you do with the ${pick.name.charAt(0).toLowerCase() + pick.name.slice(1)}?` : 'Tap a thing in the picture.') : 'Your bag is empty. Find things and take them.'}</p>${vb.length ? `<div class="field">${vb.map(([k, l]) => `<button class="btn" type="button" data-iv="${k}">${l}</button>`).join('')}</div>` : ''}${pages > 1 ? `<div class="field"><button class="btn quiet" type="button" data-ipg="-1"${page ? '' : ' disabled'}>Back</button><span class="note">Page ${page + 1} of ${pages}</span><button class="btn quiet" type="button" data-ipg="1"${page < pages - 1 ? '' : ' disabled'}>Next</button></div>` : ''}<div class="field"><button class="btn quiet" type="button" id="leave">Close</button></div>`);
-  const sv = $('stageview'); sv.innerHTML = `<div class="invpic">${pick ? `<div class="invdet"><h4>${pick.name}</h4><p>${pick.look}</p></div>` : ''}${all.length ? groups.map(([g, a]) => `<h4 class="invh">${one ? 'Things you carry' : g === 'quest' ? 'Quest things' : 'Other things'}</h4><div class="invgrid">${a.map(t => `<button class="invcard${pick && pick.id === t.id ? ' sel' : ''}" type="button" data-inv="${t.id}">${t.name}</button>`).join('')}</div>`).join('') : '<p class="invempty">Your bag is empty. Find things and take them.</p>'}</div>`;
+  const sv = $('stageview'); sv.innerHTML = `<div class="invpic">${pick ? `<div class="invdet"><h4>${pick.name}</h4><p>${pick.look}</p></div>` : ''}${all.length ? groups.map(([g, a]) => `<h4 class="invh">${g === 'quest' ? 'Quest things' : 'Other things'}</h4><div class="invgrid">${a.map(t => `<button class="invcard${pick && pick.id === t.id ? ' sel' : ''}" type="button" data-inv="${t.id}">${t.name}</button>`).join('')}</div>`).join('') : '<p class="invempty">Your bag is empty. Find things and take them.</p>'}</div>`;
   sv.dataset.title = 'Inventory'; sv.hidden = false; document.body.classList.add('pictap'); try { setPlace(); } catch (e) {}
   sv.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { beep(560, .04); invOpen(b.dataset.inv); });
   document.querySelectorAll('#toy [data-ipg]').forEach(b => b.onclick = () => { if (b.disabled) return; widget.page = Math.max(0, Math.min(pages - 1, page + +b.dataset.ipg)); widget.sel = null; invOpen(); });
-  document.querySelectorAll('#toy [data-iv]').forEach(b => b.onclick = () => { const k = b.dataset.iv; if (k === 'look') return say(pick.look); const f = pick[k]; closeToy(); if (f) f(); });
+  document.querySelectorAll('#toy [data-iv]').forEach(b => b.onclick = () => { const k = b.dataset.iv; if (k === 'look') { INVSAYING = true; try { say(pick.look); } finally { INVSAYING = false; } return; } const f = pick[k]; closeToy(); if (k === 'use' || k === 'give') invUsed([pick.id]); if (f) f(); });
   $('leave').onclick = () => closeToy(); }
 function mark() { const v = $('cmd').value.trim().split(' ')[0].toLowerCase(); $('verbs').querySelectorAll('.word').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
 function secret(id, text) {
@@ -1923,6 +1951,7 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (rude(raw)) return say('Kind words only, cadet. Try a command like: look, take, open, push, use, go.', '…');
   let shown = echoSafe(raw); const out = s => { if (s) say(s, shown); else { lines.push({ you: shown }); drawLog(); } };
   if (S.mode === 'intro' || S.mode === 'arrive') return out('Tap Next to go on.');
+  try { invTyped(text); } catch (e) {}      /* [149] a thing used in a quest joins the quest things */
   if (/^(i|inv|inventory|bag|my bag|my things|look bag|look in bag|look at bag|open bag|check bag)$/.test(text)) { if (widget && widget.kind !== 'inv') return out('Finish this first, or tap Leave. Then type: inventory.'); out(null); return invOpen(); }      /* [149] the inventory fills the picture */
   if (widget && widget.kind === 'inv') closeToy();      /* [149] any other command closes the inventory first */
   if (!widget) { const nt = nearPlaceTyped(text); if (nt) return out(nt); }      /* [124.18] look at a classmate here */
@@ -2458,7 +2487,7 @@ function toySee() { const t = $('toy'); if (!t || t.hidden || t.querySelector('[
   const tr = t.getBoundingClientRect(); let low = 0; ['ans', 'try', 'msg'].forEach(id => { const e = $(id); if (e && t.contains(e)) low = Math.max(low, e.getBoundingClientRect().bottom); }); if (low > tr.bottom - 6) t.scrollTop += low - tr.bottom + 10; }      /* the answer box and Check are never below the edge of the task */
 try { new MutationObserver(ms => { const t = $('toy'), m = $('msg'); document.body.classList.toggle('task', !t.hidden); if (m && ms.some(x => x.target === m || x.target.parentNode === m)) msgSee(); }).observe($('toy'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
 
-function toy(html) { readOk(true); try { sawWords(String(html).replace(/<[^>]*>/g, ' ')); } catch (e) {} document.body.classList.toggle('pictap', !!(widget && (['hop', 'cargo', 'species', 'stab', 'qlog'].includes(widget.kind) || (widget.kind === 'cq' && ['clocks', 'match', 'plan'].includes(widget.id)))));      /* [147.2] Chronosia's board, log, Stabilizer and Council sheets get the phone's bigger picture (the review: about 6 px text) */ const t = $('toy'); if (t.hidden) PAD.mini = false; t.hidden = false; t.innerHTML = html; try { caseHelp(t); } catch (e) {} stageTake(t); if (widget && widget.kind === 'species' && !$('stageview').hidden && $('pic')) { $('pic').classList.add('spgraph'); $('stageview').appendChild($('pic')); }      /* [v145] the alien graph is built in the picture, beside the aliens, big enough that each step of a bar is 44 px to tap (review 11 December, finding 6) */ t.scrollTop = 0; document.body.classList.add('task'); setTimeout(toySee, 40); try { fit(); } catch (e) {}      /* give the task its room now, before the number pad is placed */
+function toy(html) { readOk(true); try { sawWords(String(html).replace(/<[^>]*>/g, ' ')); } catch (e) {} try { invHeard(html); } catch (e) {} document.body.classList.toggle('pictap', !!(widget && (['hop', 'cargo', 'species', 'stab', 'qlog'].includes(widget.kind) || (widget.kind === 'cq' && ['clocks', 'match', 'plan'].includes(widget.id)))));      /* [147.2] Chronosia's board, log, Stabilizer and Council sheets get the phone's bigger picture (the review: about 6 px text) */ const t = $('toy'); if (t.hidden) PAD.mini = false; t.hidden = false; t.innerHTML = html; try { caseHelp(t); } catch (e) {} stageTake(t); if (widget && widget.kind === 'species' && !$('stageview').hidden && $('pic')) { $('pic').classList.add('spgraph'); $('stageview').appendChild($('pic')); }      /* [v145] the alien graph is built in the picture, beside the aliens, big enough that each step of a bar is 44 px to tap (review 11 December, finding 6) */ t.scrollTop = 0; document.body.classList.add('task'); setTimeout(toySee, 40); try { fit(); } catch (e) {}      /* give the task its room now, before the number pad is placed */
   padPrep(); drawWords(); if (typeof kbHide === 'function') kbHide(); }
 /* THE PICTURE SHOWS THE TASK.  [Source: Marc, 2026-11-21: "Every mini-game quest must be that way. Whatever you're doing takes up the full screen."]
    When a task opens, its pictures move from the desk into the picture area, big: the number lines, the station's task pictures, the skills' pictures,
