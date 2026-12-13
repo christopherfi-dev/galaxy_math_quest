@@ -562,7 +562,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 150.6</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 151</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -574,6 +574,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div id="teacherbox" data-m="teacher">
   <p class="tbar"><span class="lab">Teacher</span><button class="word" type="button" id="t_volt">Go to Voltara</button><button class="word" type="button" id="t_stn">Go to the station</button><button class="word" type="button" id="t_space">Go to space</button><button class="word" type="button" id="t_chr">Go to Chronosia</button><button class="word" type="button" id="t_tam">Go to Tamber</button><button class="word" type="button" id="t_orr">Go to Orrindell</button><button class="word" type="button" id="t_xyl">Go to Xylophora</button><button class="word" type="button" id="t_len">Go to Brindaro</button><button class="word" type="button" id="t_std">Go to Stardust</button><button class="word" type="button" id="t_tpow">Tally: power back</button><span class="note" id="t_now"></span></p>
   <section class="box" id="stars" aria-label="Your star chart"></section>
+  <details class="box" id="notund"><summary>Words the game did not understand</summary></details>
   <details class="box">
     <summary>For the teacher: what this sketch shows</summary>
     <p class="note">Galaxy Math Quest. This is a sketch, not the real build.</p>
@@ -1471,7 +1472,7 @@ function drawWordBook() { const el = $('wordbook'); if (!el) return; const W = S
   const c = $('wbclose'); if (c) c.onclick = () => menuOpen(null); }
 function drawMenu() { const p = $('panels'); if (!p || !S) return; const mhere = S.mode === 'tally' || (S.mode === 'star' && !!S.sd) || (S.mode === 'chrono' && !!S.c) || (S.mode === 'xylo' && !!S.xy) || (S.mode === 'len' && !!S.ln), mb = $('m_mission'); if (MENU.open === 'mission' && !S.v && !mhere) MENU.open = null; if (MENU.open) p.dataset.open = MENU.open; else delete p.dataset.open; mb.hidden = !(S.v || mhere); { const lab = mhere || S.mode === 'planet' ? 'Mission' : 'Voltara mission'; if (mb.textContent !== lab) mb.textContent = lab; }      /* away from Voltara the button says whose mission it holds */
   const n = menuCounts(); document.querySelectorAll('#menu .mbtn').forEach(b => { const k = b.dataset.m, on = k === MENU.open; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (n[k] != null) { if (on || MENU.seen[k] == null) MENU.seen[k] = n[k]; b.classList.toggle('new', n[k] > MENU.seen[k]); } }); }
-function menuOpen(k) { if (k === 'words') try { drawWordBook(); } catch (e) {} if (MENU.open === 'ship' && k !== 'ship' && S && S.tuned === 1) { S.tuned = 2; save(); setTimeout(drawStatus, 0); }      /* [124.17] the tuning note is seen once the ship panel closes */
+function menuOpen(k) { if (k === 'words') try { drawWordBook(); } catch (e) {} if (k === 'teacher') try { drawNotUnd(); } catch (e) {} if (MENU.open === 'ship' && k !== 'ship' && S && S.tuned === 1) { S.tuned = 2; save(); setTimeout(drawStatus, 0); }      /* [124.17] the tuning note is seen once the ship panel closes */
   MENU.open = k || null; document.body.classList.toggle('menuopen', !!MENU.open); drawMenu(); fitSoon(); if (MENU.open) { const el = document.querySelector(`#panels > [data-m="${MENU.open}"]`); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: 'nearest' }), 30); } }
 /* with the controls under the picture, the picture takes the room that is left, so the box and the word rows are never below the edge of the screen */
 const DESK = { on: false, col: false };
@@ -1946,8 +1947,109 @@ function lookPrep(text, out) { const tk = text.split(/\s+/); if (!/^(look|l|chec
     const outdoors = (mode === 'planet' && !(VSC[V().sc] || {}).inside) || mode === 'world' || mode === 'xylo', L = mode === 'xylo' ? XNOTHING : (outdoors ? TNOTHING_OUT : TNOTHING), list = L[prep] || L.under, n = label.length % list.length;
     r = list[n].replace('{the}', /^(your|the|a|an) /i.test(label) ? label : 'the ' + label).replace(/^./, c => c.toUpperCase()); }      /* [144.2] E5, V6 and [143.3] X5: out of doors there is no wall or cobweb (Xylophora has its own lines), and never "the your ship" */
   out(r); return true; }
+/* =====================================================================
+   [151] THE SHARED UNDERSTANDING LAYER.  [Marc, 13 December: "why are you not predicting like a list of like 100 possible commands that a child might
+   type in? ... you have the entire script of what's written, you have every single word. Every single noun should be something that the game recognizes
+   almost every single adjective as well." / "Go ahead."]  CLAUDE.md: "Does the game understand what a child types?"
+   Every world's handler reads the line after this layer, before its own code: act() runs und() and passes on what it gives back.
+     1. Filler goes: please, can I, could I, I want to, I will, let me, try to, then, and, now (at the front), please and now (at the end).
+     2. Spelling: one letter off for words of 4 to 6 letters, two for 7 or more (a swap of two letters counts as one), and a short list of child
+        spellings (UCHILD). Words come first from the doing words and the things on this screen, then every thing in every world, then every word in
+        the game's own text. Two equally close words on this screen or among the doing words: the game asks, in words ("Do you mean the frost or the
+        front?"), and a one-word answer finishes the line.
+     3. Children's phrases become the game's doing words (UPHRASE: "pick up", "have a look at", "head to", "say hi to", "hand X to Y"...).
+     4. a, an, the, some, my, that, this... go. Words in front of a thing's name that are not themselves a thing go too, when the line names a thing:
+        "the cold frost" and "white frost" find the frost.
+     5. A line it cannot make sense of (a word no table and no line of the game knows, or a line no world could answer) is kept in the save, lowercased,
+        at most 60 characters, no name, the last 50 (S.notUnd). The Teacher menu shows them with counts. Nothing goes to the server (that is Marc's to run).
+   ===================================================================== */
+const UND = { vocab: null, things: null, names: null, pending: null };
+const UVERB = { take: ['take', 'get', 'grab', 'collect', 'snatch', 'pick', 'keep', 'carry'], look: ['look', 'examine', 'inspect', 'check', 'study', 'observe', 'view', 'peek', 'peer', 'stare', 'glance', 'search', 'see', 'watch', 'read', 'explore', 'find', 'x', 'l'],
+  go: ['go', 'walk', 'run', 'head', 'hurry', 'jog', 'march', 'travel', 'move', 'enter', 'climb', 'crawl', 'step', 'leave', 'exit', 'return', 'come'], talk: ['talk', 'speak', 'chat', 'say', 'ask', 'tell', 'greet', 'hello', 'hi', 'hey', 'call'],
+  give: ['give', 'hand', 'pass', 'offer', 'show', 'feed'], use: ['use', 'put', 'fix', 'mend', 'press', 'turn', 'twist', 'switch', 'start', 'play', 'pour', 'fill', 'empty', 'plug', 'fit', 'insert', 'wear', 'ride', 'read'],
+  open: ['open', 'unlock', 'close', 'shut', 'lock'], push: ['push', 'pull', 'move', 'shove', 'slide', 'drag', 'lift', 'roll', 'tilt'], drop: ['drop', 'dump', 'leave'],
+  touch: ['touch', 'feel', 'poke', 'pat', 'rub', 'stroke', 'tap', 'pet', 'tickle', 'squeeze', 'hug', 'kiss', 'cuddle'], senses: ['smell', 'sniff', 'listen', 'hear', 'taste', 'lick', 'eat', 'drink', 'bite'],
+  body: ['sit', 'stand', 'lie', 'lay', 'rest', 'hide', 'wave', 'sleep', 'nap', 'jump', 'dance', 'sing', 'knock', 'kick', 'throw', 'toss', 'shake', 'swim', 'dig', 'clap', 'shout', 'yell', 'whistle', 'laugh', 'cry', 'wait'] };
+let UALLV_ = null; const uAllV = () => UALLV_ || (UALLV_ = new Set([].concat(...Object.values(UVERB), Object.values(VERBS).flat(), [].concat(...Object.values(SOFT)))));      /* built on first use: SOFT is defined further down */
+const UDIR = ['north', 'south', 'east', 'west', 'up', 'down', 'left', 'right', 'back', 'forward', 'forwards', 'n', 's', 'e', 'w', 'u', 'd', 'in', 'out', 'inside', 'outside', 'around', 'here', 'there'];
+const UPREP = new Set(['on', 'in', 'into', 'onto', 'under', 'underneath', 'beneath', 'below', 'behind', 'to', 'with', 'at', 'from', 'inside', 'beside', 'near', 'by', 'over', 'off', 'out', 'up', 'down', 'through', 'around', 'about', 'for', 'of', 'and', 'it', 'them', 'him', 'her', 'me', 'myself', 'all', 'everything', 'north', 'south', 'east', 'west', 'left', 'right', 'back']);
+const UART = new Set(['a', 'an', 'the', 'some', 'my', 'that', 'this', 'these', 'those', 'your', 'any', 'one', 'another']);
+const UCHILD = { tak: 'take', tayk: 'take', taek: 'take', teke: 'take', lok: 'look', luk: 'look', loock: 'look', lookk: 'look', looc: 'look', lukk: 'look', wich: 'which', wat: 'what', wot: 'what', thru: 'through', gon: 'go', goe: 'go', gow: 'go', dor: 'door', dore: 'door', peble: 'pebble', pebel: 'pebble', kee: 'key', opn: 'open', opan: 'open', tlak: 'talk', tok: 'talk', tawk: 'talk', tork: 'talk', clime: 'climb', clim: 'climb', klimb: 'climb', pik: 'pick', pic: 'pick', piks: 'pick', bak: 'back', noth: 'north', nroth: 'north', nort: 'north', sowth: 'south', suth: 'south', sout: 'south', est: 'east', eest: 'east', wst: 'west', wes: 'west', giv: 'give', gave: 'give', puhs: 'push', puch: 'push', pul: 'pull', yuse: 'use', yous: 'use', ues: 'use', lantren: 'lantern', latern: 'lantern', frots: 'frost', rok: 'rock', roks: 'rocks', stoen: 'stone', stoon: 'stone', shp: 'ship', shipe: 'ship', sheep: 'ship', helo: 'hello', hlp: 'help', hep: 'help', hint: 'hint', hnt: 'hint', ther: 'there', thay: 'they', smel: 'smell', tuch: 'touch', tutch: 'touch', jar: 'jar', watter: 'water', woter: 'water', wotter: 'water', berry: 'berry', tre: 'tree', trea: 'tree', chiar: 'chair', tabel: 'table', tabl: 'table', bok: 'book', buk: 'book', boock: 'book' };
+/* children's phrases -> the game's words (the line is lowercase, without punctuation, filler and articles already gone) */
+const UPHRASE = [
+  [/^(?:pick|lift) up (.+)$/, 'take $1'], [/^(?:pick|lift) (.+) up$/, 'take $1'], [/^put (.+) in (?:bag|pocket|backpack)$/, 'take $1'], [/^(?:grab|collect|snatch|keep|carry) (.+)$/, 'take $1'], [/^(?:take|get) hold of (.+)$/, 'take $1'],
+  [/^(?:have|take|get) (?:a )?(?:look|peek|peep) ?(at|in|inside|under|behind|on|around|into)? ?(.*)$/, (m, p, x) => x ? 'look ' + (p && p !== 'at' ? p + ' ' : '') + x : 'look'],
+  [/^check (.+) out$/, 'look $1'], [/^(?:check out|check|study|observe|view|explore|inspect) (.+)$/, 'look $1'],
+  [/^(?:look|peek|peer|stare|glance|gaze) (?:closely |carefully |hard )?at (.+)$/, 'look $1'], [/^(?:peek|peer|peep|glance|gaze) ?(in|inside|under|behind|into|on)? ?(.*)$/, (m, p, x) => 'look ' + (p ? p + ' ' : '') + x],
+  [/^look around (?:the )?(?:room|place|here)?$/, 'look'], [/^(?:look|search) all around$/, 'look'],
+  [/^(?:go|walk|run|head|hurry|jog|march|travel|move|step|come|go back|run back|walk back|head back) (north|south|east|west|up|down|left|right|back|forward|forwards|n|s|e|w)$/, 'go $1'],
+  [/^(?:walk|run|head|hurry|jog|march|travel|move|step|return|come|go back|run back|walk back|head back)(?: over)? (?:to|towards|toward|into|over to|up to) (.+)$/, 'go to $1'], [/^(?:go|step|walk|run) (?:into|inside|in to) (.+)$/, 'go to $1'],
+  [/^(?:get out|go out|go outside|exit)$/, 'leave'],
+  [/^(?:speak|chat|talk) (?:to|with) (.+?)(?: about .*)?$/, 'talk to $1'], [/^(?:say|said) (?:hi|hello|hey|good morning|goodbye|bye) (?:to )?(.+)$/, 'talk to $1'], [/^(?:greet|meet) (.+)$/, 'talk to $1'],
+  [/^(?:hi|hello|hey) (.+)$/, 'talk to $1'], [/^ask (.+?) (?:about|for|if|what|where|how|why|who) .*$/, 'talk to $1'], [/^tell (.+?) (?:about|that|to) .*$/, 'talk to $1'], [/^speak (.+)$/, 'talk to $1'],
+  [/^(?:hand|pass|offer) (.+) to (.+)$/, 'give $1 to $2'], [/^(?:hand|pass|offer) (.+)$/, 'give $1'],
+  [/^shut (.+)$/, 'close $1'], [/^sniff (.+)$/, 'smell $1'], [/^(?:feel|poke|pat|rub|stroke|pet|tickle) (.+)$/, 'touch $1'],
+  [/^(?:switch|turn) on (.+)$/, 'use $1'], [/^(?:switch|turn) (.+) on$/, 'use $1'], [/^(?:press|push) (?:on )?(.+) button$/, 'press $1 button'] ];
+function uDist(a, b, max) { if (Math.abs(a.length - b.length) > max) return max + 1; const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; } for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) { let best = 99; for (let j = 1; j <= b.length; j++) { const c = a[i - 1] === b[j - 1] ? 0 : 1; d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); best = Math.min(best, d[i][j]); } if (best > max) return max + 1; }
+  return d[a.length][b.length]; }
+function uWords(s) { return String(s || '').toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(w => w.length > 1); }
+function uThings() { if (UND.things) return UND.things; const T = new Set(), add = x => uWords(x).forEach(w => T.add(w));
+  const each = (fn) => { try { fn(); } catch (e) {} };
+  each(() => Object.values(ITEM_WORDS).forEach(a => a.forEach(add))); each(() => Object.values(ITEMS).forEach(add)); each(() => Object.values(OBJ).forEach(o => (o.words || []).forEach(add)));
+  each(() => LT.forEach(t => (t.words || []).forEach(add))); each(() => Object.values(VT).forEach(t => (t.words || []).forEach(add))); each(() => XT.forEach(t => (t.words || []).forEach(add))); each(() => Object.values(WPARTW).forEach(a => a.forEach(add))); each(() => WKIT.goods.forEach(add)); each(() => LOBJ.forEach(o => o.forEach(add)));
+  each(() => Object.values(TVIS).forEach(r => r.forEach(t => (t.words || []).forEach(add)))); [() => CVIS, () => TMVIS, () => ORVIS, () => OSVIS].forEach(g => each(() => Object.values(g()).forEach(r => r.forEach(t => add(String(t[1] || '').replace(/\|/g, ' '))))));
+  each(() => Object.values(TPOCKET).forEach(add)); each(() => Object.values(TPSYN).forEach(a => a.forEach(add))); each(() => Object.values(TMITEM).forEach(add)); each(() => Object.values(ORITEM).forEach(add)); each(() => Object.values(OSITEM).forEach(add));
+  each(() => CSAMP.forEach(q => add(String(q[0].source).replace(/[?^$()]/g, ' ').replace(/\|/g, ' ')))); each(() => TMSAMPLE.forEach(q => add(String(q[0].source).replace(/[?^$()]/g, ' ').replace(/\|/g, ' '))));
+  each(() => Object.values(ROOMS).forEach(r => add(r.name))); ['ship', 'rocket', 'door', 'doors', 'wall', 'walls', 'floor', 'ground', 'sky', 'tree', 'trees', 'bag', 'stars', 'moon', 'planet', 'station', 'window', 'table', 'chair', 'box'].forEach(w => T.add(w));
+  ['the', 'and', 'with', 'from', 'that', 'this', 'are', 'is', 'it', 'of', 'to', 'in', 'on', 'at', 'by', 'or', 'for', 'as', 'its', 'your', 'you', 'a', 'an'].forEach(w => T.delete(w)); UND.things = T; return T; }
+function uVocab() { if (UND.vocab) return UND.vocab; const V = new Set(uAllV()); UDIR.forEach(w => V.add(w)); UPREP.forEach(w => V.add(w)); UART.forEach(w => V.add(w)); Object.values(UCHILD).forEach(w => V.add(w));
+  uThings().forEach(w => V.add(w)); try { SAIDW.forEach(w => V.add(w)); } catch (e) {}
+  try { const src = [...document.querySelectorAll('script')].map(s => s.textContent).join('\n'), re = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g; let m; while ((m = re.exec(src))) { const w = m[0].toLowerCase().match(/[a-z]{2,15}/g); if (w) w.forEach(x => V.add(x)); } } catch (e) {}      /* every word in the game's own text */
+  ['i', 'inv', 'hint', 'help', 'stuck', 'yes', 'no', 'ok', 'okay', 'fly', 'land', 'dock', 'launch', 'board', 'trade', 'practice', 'teacher', 'mission', 'cards', 'map', 'quit', 'restart', 'what', 'where', 'who', 'how', 'why', 'which', 'do', 'have', 'can', 'am', 'there'].forEach(w => V.add(w)); UND.vocab = V; return V; }
+function uHere() { const v = new Set(uAllV()); UDIR.forEach(w => v.add(w)); const t = new Set(); try { hereWords().forEach(w => uWords(String(w[0]) + ' ' + String(w[1] || '')).forEach(x => { if (!v.has(x)) t.add(x); })); } catch (e) {} return { verbs: v, things: t }; }
+const UWT = {};
+function uWorldThings() { const m = S && S.mode; if (UWT[m]) return UWT[m]; const T = new Set(), add = x => uWords(x).forEach(w => T.add(w)), each = fn => { try { fn(); } catch (e) {} }, vis = g => each(() => Object.values(g()).forEach(r => r.forEach(t => add(String(t[1] || '').replace(/\|/g, ' ')))));
+  if (m === 'station') each(() => Object.values(OBJ).forEach(o => (o.words || []).forEach(add))); else if (m === 'world') each(() => { Object.values(WPARTW).forEach(a => a.forEach(add)); WKIT.goods.forEach(add); }); else if (m === 'planet') each(() => Object.values(VT).forEach(t => (t.words || []).forEach(add)));
+  else if (m === 'len') each(() => LT.forEach(t => (t.words || []).forEach(add))); else if (m === 'xylo') each(() => XT.forEach(t => (t.words || []).forEach(add))); else if (m === 'tally') each(() => Object.values(TVIS).forEach(r => r.forEach(t => (t.words || []).forEach(add))));
+  else if (m === 'chrono') vis(() => CVIS); else if (m === 'tamber') vis(() => TMVIS); else if (m === 'orrindell') vis(() => ORVIS); else if (m === 'ossaline') vis(() => OSVIS);
+  each(() => S.inv.forEach(k => (ITEM_WORDS[k] || []).forEach(add))); UWT[m] = T; return T; }      /* [151] the things of the world the cadet is in come before every other world's */
+function uNames() { if (UND.names) return UND.names; const N = new Set(), add = x => { const w = uWords(x).join(' '); if (w.includes(' ')) N.add(w); }, each = fn => { try { fn(); } catch (e) {} };
+  each(() => Object.values(ITEMS).forEach(add)); each(() => Object.values(ITEM_WORDS).forEach(a => a.forEach(add))); each(() => Object.values(TPOCKET).forEach(add)); each(() => Object.values(TMITEM).forEach(add)); each(() => Object.values(ORITEM).forEach(add)); each(() => Object.values(OSITEM).forEach(add)); each(() => LOBJ.forEach(o => add(o[0])));
+  each(() => Object.values(TVIS).forEach(r => r.forEach(t => (t.words || []).forEach(add)))); [() => CVIS, () => TMVIS, () => ORVIS, () => OSVIS].forEach(g => each(() => Object.values(g()).forEach(r => r.forEach(t => String(t[1] || '').split('|').forEach(add)))));
+  each(() => Object.values(ROOMS).forEach(r => add(r.name))); UND.names = N; return N; }
+/* a misspelt word: the closest known word. Allowed: one letter for a word of 4 to 6 letters, two for 7 or more (a swap of two letters is one).
+   The first word looks among the doing words first; a later word among the things here, then every thing, then the doing words, then every word.
+   Equal: a swap wins, then a word the typed letters are all in (a dropped letter: knck -> knock), then the same first letter, then the same last letter; still equal, the game asks (never for a word found only in the whole text). */
+function uFix(w, here, pos) { if (UCHILD[w]) return [UCHILD[w]]; const V = uVocab(); if (V.has(w) || /^\d+$/.test(w) || w.length < 3) return null;
+  const T = uThings(), W = uWorldThings(), pools = pos === 0 || here.verbFirst ? [here.verbs, here.things, W, T, V] : [here.things, W, T, here.verbs, V];
+  const swap = c => { if (c.length !== w.length) return false; const d = [...c].map((ch, i) => ch !== w[i] ? i : -1).filter(i => i >= 0); return d.length === 2 && d[1] === d[0] + 1 && c[d[0]] === w[d[1]] && c[d[1]] === w[d[0]]; };
+  for (const pool of pools) { let best = 9, cands = []; pool.forEach(c => { if (c.length < 3 || (w.length === 3 && c.length > 4)) return; const max = c.length >= 7 ? 2 : 1, d = uDist(w, c, max); if (d > max) return; if (d < best) { best = d; cands = [c]; } else if (d === best) cands.push(c); });
+    if (!cands.length) continue; if (cands.length > 1) { for (const f of [swap, c => { let i = 0; for (const ch of c) if (ch === w[i]) i++; return i === w.length; }, c => c[0] === w[0], c => c[c.length - 1] === w[w.length - 1], c => c.length === w.length]) { const k = cands.filter(f); if (k.length && k.length < cands.length) cands = k; if (cands.length === 1) break; } }
+    if (cands.length > 1 && pool === V) return null; return cands.slice(0, 3); }
+  return null; }
+function uTidy(t) { return t.replace(/\s+/g, ' ').trim(); }
+/* und(text) -> { text, verb, obj, ask, unknown } */
+function und(text) { let t = ' ' + text + ' ';
+  const lead = [/^ (?:please|pls|plz|ok|okay|um|umm|so|now|then|and then|and|also|just) /, /^ (?:can|could|may|will|would|shall) (?:i|we|you) (?:please )?/, /^ i (?:want|wanna|would like|d like|need|have|am going|m going|will|ll|shall|wish) (?:to )?/, /^ i (?:will|ll|gonna|wanna|want|try|tried) /, /^ (?:let me|lets|let s|let us) /, /^ (?:try|trying) (?:to )?/];
+  for (let k = 0; k < 6; k++) { const t0 = t; lead.forEach(re => { t = t.replace(re, ' '); }); if (t === t0) break; }
+  t = t.replace(/ (?:please|now|pls|plz) $/, ' '); if (/^ i (\w)/.test(t) && t.trim() !== 'i') t = t.replace(/^ i /, ' ');
+  let tk = uTidy(t).split(' ').filter(Boolean); if (!tk.length) return { text: text, verb: '', obj: '', ask: null, unknown: [] };
+  const here = uHere(), unknown = []; let ask = null;
+  tk = tk.map((w, pos) => { here.verbFirst = pos > 0 && pos <= 2 && /^(have|take|get)$/.test(tk[0]) && (pos === 1 || tk[1] === 'a'); const f = uFix(w, here, pos); if (!f) { if (!uVocab().has(w) && !/^\d+$/.test(w) && w.length > 1) unknown.push(w); return w; } if (f.length > 1 && !ask) ask = { word: w, opts: f }; return f[0]; });
+  tk = tk.filter(w => !UART.has(w)); let s = tk.join(' ');
+  for (const [re, to] of UPHRASE) { if (S && S.mode === 'tamber' && typeof to === 'string' && /^go /.test(to)) continue;      /* Tamber's go is being rebuilt (150.7): left as typed */
+    if (re.test(s)) { s = uTidy(s.replace(re, to)); break; } }
+  let w = s.split(' '); const verb = w[0], T = uThings();
+  if (w.length > 2 && w.slice(1).some(x => T.has(x))) { const V = uVocab(); let keep = w.slice(1).filter(x => T.has(x) || UPREP.has(x) || /^\d+$/.test(x) || UDIR.includes(x) || !V.has(x));      /* words that are not things go ("shiny", "big"); a word the game does not know stays (it may be a name) */
+    const N = uNames(), out2 = []; for (let i = 0; i < keep.length; i++) { const x = keep[i]; if (T.has(x) && i + 1 < keep.length && T.has(keep[i + 1]) && !UPREP.has(keep[i + 1])) { const two = x + ' ' + keep[i + 1], has = [...N].some(nm => (' ' + nm + ' ').includes(' ' + two + ' ')); if (!has) continue; } out2.push(x); }      /* "white frost": two thing words that are no name together, the last one is the thing */
+    if (out2.some(x => T.has(x))) w = [verb].concat(out2); }
+  s = w.join(' '); return { text: s, verb, obj: w.slice(1).join(' '), ask, unknown }; }
+function uKeep(line) { try { if (!S) return; const l = String(line).toLowerCase().replace(/[^a-z0-9 ']/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); if (!l) return; const a = S.notUnd || (S.notUnd = []); a.push(l); if (a.length > 50) a.splice(0, a.length - 50); save(); drawNotUnd(); } catch (e) {} }
+function drawNotUnd() { const el = $('notund'); if (!el) return; const c = {}; (S && S.notUnd || []).forEach(l => { c[l] = (c[l] || 0) + 1; }); const rows = Object.entries(c).sort((a, b) => b[1] - a[1]);
+  el.innerHTML = `<summary>Words the game did not understand</summary><p class="note">Lines typed on this iPad that the game could not make sense of: the last 50, lowercase, no names. They stay on this iPad.</p>${rows.length ? `<ul>${rows.map(([l, n]) => `<li>${l.replace(/</g, '&lt;')}${n > 1 ? ` <b>× ${n}</b>` : ''}</li>`).join('')}</ul>` : '<p class="note">None yet.</p>'}`; }
 function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing typed or tapped on the desk starts the game before the log-in */
-  const text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
+  let text = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!text) return;
   if (widget && (widget.kind === 'login' || widget.kind === 'cardbattle' || widget.kind === 'moved')) return;
   if (READ.open && !/^teacher (voltara|station|space|chronosia|xylophora|stardust|tamber|orrindell|ossaline)$/.test(text)) return readNudge();
   if (text === 'teacher tamber') { $('cmd').value = ''; return goTamber(); }
@@ -1959,6 +2061,10 @@ function act(raw) { CHIPN = ''; if (NETGATE.on) return;      /* [v124.2] nothing
   if (rude(raw)) return say('Kind words only, cadet. Try a command like: look, take, open, push, use, go.', '…');
   let shown = echoSafe(raw); const out = s => { if (s) say(s, shown); else { lines.push({ you: shown }); drawLog(); } };
   if (S.mode === 'intro' || S.mode === 'arrive') return out('Tap Next to go on.');
+  if (!widget || widget.kind === 'inv') { try {      /* [151] the shared understanding layer, before every world's own code */
+    const P = UND.pending; UND.pending = null; if (P && text.split(' ').length === 1 && P.opts.includes(text)) text = P.line.split(' ').map(w => w === P.word ? text : w).join(' ');
+    const r = und(text); if (r.ask) { UND.pending = { line: text, word: r.ask.word, opts: r.ask.opts }; const o = r.ask.opts, v = o.every(x => uAllV().has(x)); return out(`Do you mean ${o.slice(0, -1).map(x => (v ? '' : 'the ') + x).join(', ')} or ${(v ? '' : 'the ') + o[o.length - 1]}?`); }
+    if (r.unknown.length) uKeep(text); if (r.text) text = r.text; } catch (e) {} }
   try { invTyped(text); } catch (e) {}      /* [149] a thing used in a quest joins the quest things */
   if (/^(i|inv|inventory|bag|my bag|my things|look bag|look in bag|look at bag|open bag|check bag)$/.test(text)) { if (widget && widget.kind !== 'inv') return out('Finish this first, or tap Leave. Then type: inventory.'); out(null); return invOpen(); }      /* [149] the inventory fills the picture */
   if (widget && widget.kind === 'inv') closeToy();      /* [149] any other command closes the inventory first */
@@ -2651,7 +2757,8 @@ function worldSlice() { const bag = S.inv.map(i => ITEMS[i] || i).join(', ') || 
   if (S.mode === 'world') { const k = wKit(WORLD().at); return `PLACE: ${k.name}, a small trade planet. FACTS: ${k.sky[2]} ${k.far[1]} The ${k.cr.name} is a creature with ${k.cr.eyes} eyes and ${k.cr.legs} legs. It does not use words. THINGS HERE: ${wThings(k).map(t => t.label).join(', ')}. CADET CARRIES: ${bag}.`; }
   if (S.mode === 'space') return `PLACE: deep space, in the cadet's own ship. FACTS: Five galaxies glow around the KIS Station. The cadet is ${S.at ? 'near ' + GAL[S.at].name : 'flying between galaxies'}. THINGS HERE: stars, galaxies, other cadets' ships far away. CADET CARRIES: ${bag}.`;
   return `PLACE: ${ROOMS[S.room].name}, on the KIS Station. FACTS: A space station. Low gravity. The cadet's ship is docked here for repairs. THINGS HERE: ${Object.keys(OBJ).filter(i => OBJ[i].room === S.room && objOn(OBJ[i])).map(i => OBJ[i].label).join(', ')}. CADET CARRIES: ${bag}. SHIP PARTS FITTED: ${S.parts.length} of 5.`; }
-function netAsk(text, fallback, out) { if (!NET.on || !NET.ai) return out(fallback); netCall({ action: 'ask', text, slice: worldSlice() }).then(r => out(r && r.ok && r.say ? r.say : fallback)); }
+function netAsk(text, fallback, out) { if (/does not know that yet/.test(String(fallback))) uKeep(text);      /* [151] a line no world could answer is kept for the teacher */
+  if (!NET.on || !NET.ai) return out(fallback); netCall({ action: 'ask', text, slice: worldSlice() }).then(r => out(r && r.ok && r.say ? r.say : fallback)); }
 $('netout').onclick = async () => { clearTimeout(NET.tm); if (NET.on) await netCall({ action: 'save', state: S }); await netCall({ action: 'logout' }); try { sessionStorage.removeItem(NETKEY); sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden && NET.on) netPush(true); });
 
@@ -4945,7 +5052,7 @@ function drawBelt(dt) { const w = widget, m = Math.min(vw, vh), cy = vh * .52, T
 }
 /* doing words the game knows of, but has no use for. A cadet who tries one gets an answer, not "use a verb". [Source: Marc, 2026-11-18: "cut down the tree"] */
 const SOFT = { tool: ['cut', 'chop', 'saw', 'slice', 'trim'], rough: ['kick', 'hit', 'punch', 'break', 'smash', 'burn', 'destroy', 'crush', 'stomp', 'hurt', 'throw', 'bite'],
-  gentle: ['climb', 'smell', 'sniff', 'shake', 'hug', 'jump', 'sit', 'lift', 'water', 'plant', 'paint', 'ride', 'lick', 'taste', 'listen', 'knock', 'wave', 'dig', 'pet', 'stroke', 'tickle', 'sing', 'dance', 'sleep', 'hide', 'draw', 'write', 'build', 'clean', 'wash', 'swim', 'drink', 'roll', 'carry', 'bury', 'scratch', 'blow', 'pull', 'eat', 'feed', 'fix'] };
+  gentle: ['climb', 'smell', 'sniff', 'shake', 'hug', 'jump', 'sit', 'lift', 'water', 'plant', 'paint', 'ride', 'lick', 'taste', 'listen', 'knock', 'wave', 'dig', 'pet', 'stroke', 'tickle', 'sing', 'dance', 'sleep', 'hide', 'draw', 'write', 'build', 'clean', 'wash', 'swim', 'drink', 'roll', 'carry', 'bury', 'scratch', 'blow', 'pull', 'eat', 'feed', 'fix', 'touch', 'feel', 'poke', 'pat', 'rub', 'kiss', 'cuddle', 'stand', 'lie', 'lay', 'rest', 'nap', 'clap', 'shout', 'yell', 'whistle', 'laugh', 'cry', 'wait', 'wear', 'pour', 'fill', 'empty', 'twist', 'squeeze', 'hear', 'splash', 'bounce', 'spin', 'tap'] };      /* [151] more of the doing words children use */
 const SOFT_TO = { sit: 'sit on', jump: 'jump on', listen: 'listen to', knock: 'knock on', dance: 'dance with', sing: 'sing to', sleep: 'sleep on', hide: 'hide behind', swim: 'swim in', write: 'write on', draw: 'draw on', wave: 'wave at', blow: 'blow on', dig: 'dig under' };
 function softKind(word) { return Object.keys(SOFT).find(g => SOFT[g].includes(word)) || null; }
 function softTry(word, label, can) { const g = softKind(word), tail = ` Here you can: ${can}.`;
@@ -16676,6 +16783,7 @@ function tmAct(text, out) { const p = TM(), tk = text.split(/\s+/), verb = tk[0]
   if (/^(take|get|grab|pick|carry|drop|put|leave|set|open|push|press|pull|lift|use|eat|drink|turn|give|place|insert|fit|offer|show|hold|try)$/.test(verb)) return tmDo(verb, rest, out);      /* [142.4, 135.7] */
   if (/^(talk|speak|ask)$/.test(verb)) { if (p.room === 'ts07' && (!rest.length || /ilvo|dish|strider/.test(rest.join(' ')))) { out(null); const w = rest.join(' ');      /* [148] "talk ilvo" opens the talk; "ask ilvo about noon" opens that */
       return tmIlvoTalk(); } if (p.room === 'ts05' && (!rest.length || /fessk|grain/.test(rest.join(' ')))) return (out(null), TMT.fessk()); if (rest.length) return tmDo('talk', rest, out); return out('Nobody here answers.'); }
+  if (typeof uAllV === 'function' && uAllV().has(verb)) return out(softNone(verb) || `You try to ${verb} it. Nothing happens.`);      /* [151] a doing word the game knows is never "not known" (CLAUDE.md); Tamber's own words stay first */
   return out(`Tamber does not know the word "${tEsc(verb)}". Tap the picture to walk and to look, or type look and a thing you see. Stuck? Tap Hint.`); }      /* [142.3] DRAFT: says what happened, and where help is */
 function tmHere() { const p = TM(); return tmVisRoom(p.room).filter(t => TMR[p.room] && (TMR[p.room].things[t[0]] || TMT[p.room + '.' + t[0]])).slice(0, 8).map(t => [t[1].split('|')[0], t[1].split('|')[0]]); }
 function tmBagItem(k) { if (TMSAMPLELOOK[k]) return tmSay(TMSAMPLELOOK[k]);      /* [148] */
@@ -17480,7 +17588,7 @@ function orAct(text, out) { const p = OR(), tk = text.split(/\s+/), verb = tk[0]
   if (verb === 'fly' || verb === 'leave') return leaveOrrindell(out);
   if (verb === 'wait' || verb === 'sit') { if (['or02', 'or07', 'or08', 'or09', 'or10'].indexOf(p.room) >= 0) return (out(null), orWait()); return out('There is nowhere firm to sit and wait here. An ironslate stone would do.'); }      /* DRAFT */
   const dir0 = { north: 'back', south: 'bottom', west: 'left', east: 'right', up: 'up', down: 'down', back: 'back', left: 'left', right: 'right', forward: 'back', climb: 'up' }[verb === 'go' || verb === 'climb' && rest.length ? rest[0] === 'up' || rest[0] === 'down' ? rest[0] : verb === 'climb' ? 'up' : rest[0] : verb], ways0 = ORR_R[p.room].ways || [], dir = dir0 === 'up' && !ways0.some(v => v[2] === 'up') ? 'back' : dir0 === 'down' && !ways0.some(v => v[2] === 'down') ? 'bottom' : dir0 === 'bottom' && ways0.some(v => v[2] === 'down') && !ways0.some(v => v[2] === 'bottom') ? 'down' : dir0;
-  if (dir && (verb === 'go' || verb === 'climb' || rest.length === 0)) { const w = (ORR_R[p.room].ways || []).find(v => v[2] === dir); if (!w) { return out('There is no way on in that direction.'); } const b = w[1]; out(null); ORR.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }
+  if (dir && (verb === 'go' || verb === 'climb' || rest.length === 0)) { const w = (ORR_R[p.room].ways || []).find(v => v[2] === dir); if (!w) { return out('There is no way on in that direction.'); } const b = w[1]; if (!ORR.api) return out('Wait a moment, then try again.'); out(null); ORR.api.tapAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); return; }      /* [151] guarded: the picture may not be up yet (understanding_test: "climb the moon" threw) */
   if (/^(look|l|check|peek|search|examine|x)$/.test(verb)) { let i = 1; if (tk[i] === 'at') i++; const prep = ['under', 'behind', 'in', 'inside', 'into'].indexOf(tk[i]) >= 0 ? (tk[i] === 'under' ? 'under' : tk[i] === 'behind' ? 'behind' : 'in') : 'at'; const words = tk.slice(prep === 'at' ? i : i + 1);
     if (!words.length) return out(ORW.arrive[p.room] || ORR_R[p.room].name);
     const t = orVisThing(words); if (!t) return out('You do not see that here.');
