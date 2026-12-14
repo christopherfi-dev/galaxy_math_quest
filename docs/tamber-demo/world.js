@@ -174,10 +174,48 @@ function tick(dt){
  if(!pan){cx+=(hero.x-cx)*(1-Math.exp(-dt/185));camera()}
  if(!walking.path.length){const f=walking.fn;walking=null;focus=null;f()}
 }
+// Flag a visible mechanism, never a concealed item or the answer to its puzzle.
+function nearby(){
+ const rack=s.stones.includes('rack');
+ switch(s.room){
+ case 'ts10':return !s.shut?['Spiral ramp',1000,710,'pit']:null;
+ case 'tc03':return !s.water?['Broken channel',1580,736,'channel3']:null;
+ case 'tc04':return !s.found.pieces?['Stone rack',1190,360,'rack']:null;
+ case 'tc06':return !s.locked?['Bridge lever',395,820,'lever']:null;
+ case 'tc07':return !s.shutter?['Shutter lever',1850,660,'shutter_lever']:null;
+ case 'tc09':return s.door?null:has('plug')?['Socket',1480,540,'socket']:!s.measured?['Balance',500,660,'balance']:rack?['Weights',440,515,'weight_rack']:null;
+ case 'tc10':return !s.door?['Lift',1000,515,'platform']:null;
+ case 'tc11':return has('plug')?['Lift',1000,680,'landing11']:['Holder',1620,785,'holder'];
+ case 'tc12':return !s.escaped?['Stairs',1000,550,'stair12']:!s.card?['Locker',1700,560,'locker']:null;
+ default:return null
+ }
+}
+let tag,tagKey='';
+function showMechanism(){
+ const target=nearby();
+ if(!target||perch||walking||pan||target[3]===last&&$('acts').childElementCount>0){if(tag)tag.hidden=true;return}
+ const [name,x,y,id]=target,key=s.room+id;
+ if(key!==tagKey){
+  tag?.remove();tagKey=key;
+  tag=btn('<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>'+name,()=>{
+   const b=where().things[id]||[x-60,y-50,x+60,y+50];
+   moveTo(b,()=>inspect(id),name,id)
+  },'mechanism');
+  tag.setAttribute('aria-label','Examine '+name.toLowerCase());stage.append(tag)
+ }
+ tag.hidden=false;
+ const half=tag.offsetWidth/2+8,left=W/2+(x-cx)*viewW/2000;
+ tag.style.left=clamp(left,half,W-half)+'px';
+ const close=Math.abs(hero.x-x)*viewW/2000<half+suitHeight(hero.y)*.27*viewH/1125;
+ const anchor=close?Math.min(y,hero.y-suitHeight(hero.y)):y;
+ tag.style.top=clamp(topY+anchor*viewH/1125-18,110,H-$('routes').offsetHeight-5)+'px';
+ tag.classList.toggle('edge',left<0||left>W)
+}
+
 let prev=0;
 function render(t){
  requestAnimationFrame(render);if(modal.open||t-prev<(walking?15:90))return;
- let dt=Math.min(t-prev,110);prev=t;tick(dt);
+ let dt=Math.min(t-prev,110);prev=t;tick(dt);showMechanism();
  const im=sprite(background());if(!im.naturalWidth)return;
  if(perch)ctx.drawImage(im,im.width*.025,im.height*.04,im.width*.92,im.height*.92,0,0,2000,1125);
  else{ctx.drawImage(im,0,0,2000,1125);effects(t);

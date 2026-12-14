@@ -77,7 +77,7 @@ function journal(){
  if(s.card)row([TMCARD.n,reward,'gold'])
 }
 function menu(){
- panel('Night Hall','Galaxy Math Quest · Tamber');add('Tap the ground to walk. Tap a thing to look closer. Drag the view sideways to see more. The compass marks paths. The light bulb gives a clue.');
+ panel('Night Hall','Galaxy Math Quest · Tamber');add('Tap the ground to walk. Tap a thing to look closer. Drag the view sideways to see more. A magnifying glass marks something you can examine. The compass marks paths. The light bulb gives a clue.');
  add('Try “climb the tree”, “look behind the stone” or “drop wrench”. Tap another spot to change direction.','desc');
  row([s.sound?'Sound on':'Sound off',()=>{s.sound=!s.sound;save();tone();menu()}],['Start over',()=>{panel('Start a new visit?');add('This clears only your Tamber preview on this device.');row(['Keep playing',dismiss],['Start over',()=>{dismiss();s=fresh();perch=false;enter('ts02')},'gold'])}],['Resume',dismiss,'gold']);
  add('Private preview · Progress stays in this browser.','desc')
@@ -110,8 +110,8 @@ const messages={
  tc05:'You hear a chime across the chasm. A stone bench stands beside the grille.',
  tc06:'A gate blocks the bridge. The floor is dry where water once ran to the wheel.',
  tc07:'A shutter guards the Cold Store. Five little lights are carved above its lever.',
- tc09:'The way out is frozen shut. A carving shows a warm plug from below the lift.',
- tc10:'The keepers used this lift to carry jars. They always took stones to trade for the load below.',
+ tc09:'The icy door needs a warm plug from below. The lift uses weights. Try the balance on the left.',
+ tc10:'The warm plug is down in the Deep Store. The keepers took stones to trade for the load they brought back.',
  tc11:'A warm plug glows on the right. Keepers left stones on the shelf in exchange for their cargo.',
  tc12:'A thin line of daylight shows above the stairs. Frost seals a stone locker beside them.'
 };
@@ -122,6 +122,7 @@ function arrival(){
  if(here('tc04')&&s.found.pieces)return 'The rack is empty. Sledge tracks run towards the Lantern Wall.';
  if(here('tc06')&&s.locked)return 'The arms are locked in place. You can cross to the keeper’s ledge.';
  if(here('tc06')&&s.water)return 'Water turns the wheel. A lever stands in a counting ring, low on the left.';
+ if(here('tc09')&&s.measured&&!s.door&&!has('plug'))return s.stones.includes('rack')?'The weights hang just above the balance. You can take them to the lift.':'You know your weight and have the stones. The lift is through the arch on the right.';
  if(here('tc09')&&s.door)return 'The plug glows beside the open door to the Service Passage.';
  if(here('tc09')&&has('plug'))return 'The warm plug fits the round socket beside the icy door.';
  if(here('tc12')&&s.escaped)return s.card?'The narrow locker is empty.':'Light pours down the stairs. The locker on your right has thawed.';
@@ -203,7 +204,7 @@ function inspect(id,v='look',words=''){
  if(['under','behind','in'].includes(v))return act(rec?.[{under:3,behind:4,in:5}[v]]||'There’s a little stone dust here.');
  if(here('tc09')&&['weight_rack','weight_stones'].includes(id)){
   if(!s.stones.includes('rack'))return act('The rack is empty. The stones are with you or at the lift.');
-  const get=()=>{s.stones.fill('bag');tools();save();tone();tell('You take the nine weight stones. The marks show how heavy each one is.')};
+  const get=()=>{s.stones.fill('bag');tools();save();tone();tell('You pack nine weights. '+(s.measured?'The lift is through the arch on the right.':'Try the balance to find out what you weigh.')+'')};
   return v==='take'?get():act('Nine stone weights rest in the rack. Each has a different set of marks.',[['Take weights',get,'gold']])
  }
  if(v==='take'){

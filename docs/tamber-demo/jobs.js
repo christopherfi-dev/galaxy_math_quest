@@ -60,8 +60,8 @@ function helpJob(job,pre='',step=0){
 }
 function water(msg=''){
  if(s.water)return tell('The channel holds. The wheel at Bridge Landing is turning.');
- if(!has('pieces'))return tell('The channel is broken. '+(s.left.pieces?'The pieces are where you left them in '+nameOf(s.left.pieces.room)+'.':'A carving shows a sledge with three pieces of channel on its rack.'));
- const set=desk('The broken channel',1,'<div class="rule"><span>0</span><span>1 m</span></div><div class="laid"></div>',msg||'The ruler marks equal parts of a metre. Fit the stone pieces between the two ends. Tap a piece to move it.');
+ if(!has('pieces'))return tell(s.left.pieces?'You left the channel pieces in '+nameOf(s.left.pieces.room)+'.':'Water spills through the gap. A carving shows spare channel pieces on a sledge. Where are the sledges kept?',!s.left.pieces?[['Back to Lantern Wall',()=>travel('tc02')]]:[]);
+ const set=desk('The broken channel',1,'<div class="rule"><span>0</span><span>1 m</span></div><div class="laid"></div>',msg||'Mend the gap so water can flow. The ruler marks equal parts of a metre. Tap a stone below to place it. Tap again to lift it out.');
  const line=set.querySelector('.laid');
  function swap(i){s.laid=s.laid.includes(i)?s.laid.filter(t=>t!==i):[...s.laid,i];save();water()}
  for(let i of s.laid){let b=btn('<img src="'+art('tp4_ch'+i)+'" alt="'+unitNames[i]+'">',()=>swap(i));b.style.width=(20*i)+'%';b.title='Remove '+unitNames[i];b.setAttribute('aria-label',b.title);line.append(b)}
@@ -91,7 +91,7 @@ function dial(a,b){
 function bridge(msg=''){
  if(s.locked)return tell('The gate is open.',[['Cross',()=>travel('tc07'),'gold']]);
  if(!s.water)return tell('The wheel is dry. The water should come from the pool.',[['Follow channel',()=>travel('tc03')]]);
- let [a,b]=TMPAIRS[s.pair];desk('The turning bridge',2,dial(a,b),msg||'Each arm moves one mark a minute. Gold takes '+a+' minutes to turn once. Blue takes '+b+'. Set the peg for the first minute both return to their arrows.');
+ let [a,b]=TMPAIRS[s.pair];desk('The turning bridge',2,dial(a,b),msg||'Set the peg to stop the bridge. Each arm moves one mark a minute. Gold takes '+a+' minutes to turn once. Blue takes '+b+'. Enter the first minute both reach their arrows again.');
  asked('Minute',60,'Pull lever',n=>{
  busy=true;let start=performance.now(),duration=clamp(n*145,1000,4600),prev=-1;
  function frame(t){
@@ -114,7 +114,7 @@ function bridge(msg=''){
 }
 function shutter(msg='',which=''){
  if(s.shutter)return tell('The shutter is open.',[['Enter Cold Store',()=>travel('tc09')]]);
- const set=desk('The falling shutter',3,'<div class="lamps">'+('<i></i>'.repeat(5))+'</div><div class="gate"></div>',msg||'One lamp goes out each beat. The shutter falls on the fifth beat. Each dot costs one beat. Which way will you go?');
+ const set=desk('The falling shutter',3,'<div class="lamps">'+('<i></i>'.repeat(5))+'</div><div class="gate"></div>',msg||'Each dot takes one beat. The door shuts on beat five. Tap High or Flat to choose a path.');
  for(const k of ['high','flat']){
  const b=btn('<span>'+(k==='high'?'High':'Flat')+'</span>'+('<i>'+('●'.repeat(TMSH[k][1]))+'</i>').repeat(TMSH[k][0]),()=>shutter('',k),'track '+k+(which===k?' picked':''));
  set.append(b)
@@ -146,40 +146,71 @@ function shutter(msg='',which=''){
 
 function balance(pan=[]){
  const weight=sum(pan.map(i=>TMSTONE[i])),available=TMSTONE.map((_,i)=>i).filter(i=>['rack','bag'].includes(s.stones[i]));
- let tilt=clamp((weight-20)*1.25,-14,14),set=desk('The share balance',4,'<div class="scale" style="transform:rotate('+tilt+'deg)"><img src="'+art('tp5_bal_level')+'"><img src="'+art('front')+'" class="me"><span>'+pan.map(i=>TMSTONE[i]).join(' + ')+'</span></div>',weight===20?'The pans are level. These stones together weigh exactly as much as you.':weight>20?'The stones sink below you. Tap a weight again to take it off.':'You stand on the left pan. Which weights will balance you?');
+ let tilt=clamp((weight-20)*1.25,-14,14),set=desk('The share balance',4,'<div class="scale" style="transform:rotate('+tilt+'deg)"><img src="'+art('tp5_bal_level')+'"><img src="'+art('front')+'" class="me"><span>'+pan.map(i=>TMSTONE[i]).join(' + ')+'</span></div>',weight===20?'The pans are level. These stones together weigh exactly as much as you.':weight>20?'The stones sink below you. Tap a weight again to take it off.':'Find your weight. Tap stones to put them on the right pan until it balances. Tap again to take one off.');
  if(!tilt){s.measured=pan.map(i=>TMSTONE[i]);note('My weight in shares · '+s.measured.join(' + '));save();tone(550)}
  row(...available.map(i=>[String(TMSTONE[i]),()=>balance(pan.includes(i)?pan.filter(j=>j!==i):[...pan,i]),pan.includes(i)?'active':'stone']));
  row(s.stones.includes('rack')&&['Take the weights',()=>{dismiss();inspect('weight_stones','take')},'gold'],['Step off',dismiss])
 }
 function lift(msg='',selected=-1){
- if(s.door)return tell('The keepers’ lift is still. The door to the Service Passage is open.');
- if(s.stones.includes('rack'))return tell('The bin hangs empty. There are weights and a balance in the Cold Store.',[['Go to Cold Store',()=>travel('tc09')]]);
- const bottom=here('tc11'),ready=bottom||s.raised,diff=ready?lean(s):loadAt(s,'bin')-12;
- const info='The crank needs equal weight on both sides. Tap a stone, then its new home.';
- const set=desk('The keepers’ lift',5,'<div class="needle" style="transform:rotate('+clamp(-diff*2,-65,65)+'deg)"></div><img class="liftbin" style="top:'+(ready?35:6)+'%" src="'+art('tp5_bin')+'"><img class="liftpan" style="top:'+(ready?2:37)+'%" src="'+art('tp5_platform')+'">',msg||info);
- add('Platform · 12 shares &nbsp; | &nbsp; Cadet · '+(s.measured?s.measured.join(' + '):'weigh yourself in the Cold Store')+'<br>Your weight stones ride with you.'+(has('plug')?' The plug weighs 4 shares.':''),'desc');
- const rack=add('','weights','div');
- for(let zone of ['bin','bag',bottom?'shelf':'floor']){
- let fixed=zone==='bin'&&ready;
- const move=()=>{if(fixed||selected<0)return;s.stones[selected]=zone;save();tools();tone(250,.12);lift()};
- const box=document.createElement('div');rack.append(box);
- const dest=btn(({bin:'Bin',bag:'Bag',floor:'Floor',shelf:'Shelf'})[zone]+(fixed?' · fixed':''),move,selected>=0&&!fixed?'gold':'');
- dest.disabled=fixed||selected<0;box.append(dest);
- for(let i=0;i<TMSTONE.length;i++)if(s.stones[i]===zone){
- const n=btn(String(TMSTONE[i]),()=>lift('',selected===i?-1:i),'stone'+(i===selected?' active':''));n.disabled=fixed;n.setAttribute('aria-label',zone+' · '+TMSTONE[i]+' shares');box.append(n)
+ if(s.door)return tell('The lift is still. The door to the Service Passage is open.');
+ if(s.stones.includes('rack'))return tell('The lift needs stone weights. They hang beside the balance in the Cold Store.',[['Go to Cold Store',()=>travel('tc09'),'gold']]);
+ const bottom=here('tc11'),ready=bottom||s.raised,aside=bottom?'shelf':'floor';
+ const goal=ready?'When both sides weigh the same, you can ride '+(bottom?'up.':'down.'):'Make the bin heavier than the empty platform to bring it up. Then balance both sides to ride.';
+ const carrying=has('plug'),picked=selected>=0,from=s.stones[selected];
+ const weight=s.measured?s.measured.join(' + '):'?';
+ const leftNote=ready?(bottom?'Out of reach':'Out of reach · bring it back to change it'):'Load with stones';
+ const rightNote='Platform 12 + you ('+weight+')'+(carrying?' + plug 4':'')+' + bag stones';
+ const instructions=picked?'Where should this stone go? Tap a gold button.':ready?'Tap a stone to move it between your bag and the shelf.':'Tap a numbered stone. Then choose where it goes.';
+ panel('The keepers’ lift',bottom?'Deep Store · Ride up':ready?'Lift Well · Ride down':'Lift Well · Raise the platform','wide hoist');
+ add(goal,'goal');
+ const board=add('','liftboard','div');
+ const locations={bin:'bin',bag:'bag',[aside]:'shelf'};
+ function move(zone){
+  if(!picked||from===zone||ready&&(zone==='bin'||from==='bin'))return;
+  s.stones[selected]=zone;save();tools();tone(250,.12);lift()
  }
- if(zone==='bag'&&has('plug'))box.insertAdjacentHTML('beforeend','<span>Plug · 4</span>');
+ for(const zone of ['bin','bag',aside]){
+  const fixed=ready&&zone==='bin',canMove=picked&&!fixed&&from!==zone;
+  const area=document.createElement('section');area.className='load '+zone+(canMove?' target':'');board.append(area);
+  const side=zone===aside,bin=zone==='bin';
+  const label=bin?'Bin':'Your platform';
+  const title=side?'Storage shelf':label;
+  const note=side?'Stays here. Adds no weight to either side.':bin?leftNote:rightNote;
+  const visual=side?'':bin?'<img src="'+art('tp5_bin')+'" alt="">':'<img src="'+art('tp5_platform')+'" alt=""><img class="passenger" src="'+art('front')+'" alt="">';
+  area.innerHTML=(side?'':'<div class="machine">'+visual+'</div>')+'<div class="loadtext"><strong>'+title+'</strong><div>'+note+'</div></div>';
+  const pile=document.createElement('div');pile.className='pile';area.append(pile);
+  if(zone==='bag')pile.insertAdjacentHTML('beforeend','<span class="baglabel">'+icon('bag')+' Bag</span>');
+  if(zone==='bag'&&carrying)pile.insertAdjacentHTML('beforeend','<span class="pluglabel"><img src="'+art('tp5_insert_warm')+'" alt="">4</span>');
+  for(let i=0;i<TMSTONE.length;i++)if(s.stones[i]===zone){
+   const n=btn(String(TMSTONE[i]),()=>lift('',selected===i?-1:i),'stone'+(i===selected?' active':''));
+   n.disabled=fixed;n.setAttribute('aria-label',locations[zone]+' · '+TMSTONE[i]+(TMSTONE[i]===1?' share':' shares'));n.setAttribute('aria-pressed',String(i===selected));pile.append(n)
+  }
+  if(!s.stones.includes(zone)&&!canMove&&!(zone==='bag'&&carrying))pile.insertAdjacentHTML('beforeend','<span class="empty">Empty</span>');
+  if(canMove){
+   const dest=btn(({bin:'Put in bin',bag:'Put in bag',[aside]:'Leave here'})[zone],()=>move(zone),'gold dest');
+   area.append(dest);area.onclick=e=>{if(!e.target.closest('button'))move(zone)}
+  }
  }
+ const status=add(msg||instructions,'reply'+(msg?' consequence':''));status.id='reply';status.setAttribute('aria-live','polite');
  function ride(){
- if(lean(s)!==0)return miss('lift',[...s.stones],lean(s)<0?'The platform side is too heavy. The brake holds. Your bag rides with you.':'The bin is heavier. The crank sticks.',lift);
- logTry('lift',[...s.stones],bottom?'up':'down');s.raised=bottom;
- dismiss();enter(bottom?'tc10':'tc11');chime();
- if(bottom)tell(has('plug')?'The lift rises. You step off with the warm plug.':'You’re back at the top. Pull the reset rope to reach the bin again.')
+  const diff=lean(s);
+  if(diff){
+   let text=diff<0?'Your platform is heavier. The brake holds.':'The bin is heavier. The brake holds.';
+   if(!bottom&&diff<0&&loadAt(s,'bin')<32+(carrying?4:0))text+=' Even with no stones in your bag, your side is too heavy. Bring the bin back to change its load.';
+   else if(bottom&&!carrying&&diff>0)text+=' What did you come down here to collect?';
+   else if(bottom&&carrying&&diff<0&&!canSwap(s))text+=' You can put the plug back and ride up with the stones you brought down.';
+   else text+=' What could you move?';
+   return miss('lift',[...s.stones],text,lift)
+  }
+  logTry('lift',[...s.stones],bottom?'up':'down');s.raised=bottom;
+  dismiss();enter(bottom?'tc10':'tc11');chime();
+  if(bottom)tell(has('plug')?'The lift rises. You step off with the warm plug.':'You’re back at the top. Bring the bin back to change its load.')
  }
- row(!ready&&['Release brake',()=>{
- if(loadAt(s,'bin')<=12)return result('The platform stays down. The bin needs to be heavier than the empty platform.');
- s.raised=true;save();tone(240,.5);lift('The empty platform rises. The bin is out of reach. Can the crank carry you and your bag?')
- },'gold'],ready&&[bottom?'Ride up':'Ride down',ride,'gold'],!bottom&&ready&&['Reset rope',()=>{s.raised=false;save();lift('The platform sinks. You can reach the bin again.')}],bottom&&[has('plug')?'Put plug back':'Take plug',()=>{if(has('plug'))drop('plug');else take('plug');lift()}],helpButton('lift'))
+ if(picked){row(['Cancel move',()=>lift()]);return}
+ row(!ready&&['Raise platform',()=>{
+  if(loadAt(s,'bin')<=12)return result('The platform stays down. The bin must weigh more than the empty platform. Tap a bag stone to move it.');
+  s.raised=true;save();tone(240,.5);lift('The platform rises. You step on with your bag. Can you ride down?')
+ },'gold'],ready&&[bottom?'Ride up':'Ride down',ride,'gold'],!bottom&&ready&&['Bring bin back',()=>{s.raised=false;save();lift('The bin is back. Tap a stone to change the load.')}],bottom&&[carrying?'Put plug back':'Take plug',()=>{if(carrying)drop('plug');else take('plug');lift()}],!s.measured&&!bottom&&['Weigh yourself',()=>{dismiss();travel('tc09')}],helpButton('lift'))
 }
 function melt(){
  if(s.door)return tell('The ice is gone.',[['Enter passage',()=>travel('tc12'),'gold']]);
