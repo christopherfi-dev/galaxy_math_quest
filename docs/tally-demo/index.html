@@ -10677,7 +10677,9 @@ function tWords(id) { { const o = tPowW(String(id || '').replace(/^v:/, '')); if
   return W[id] || ''; }
 
 /* ---- a tap on a spot. Returns true when the game has answered. */
-function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.slice(2)]) return tSpot(TVTAP[TS().room + '.' + id0.slice(2)]); if (/^v:/.test(id0 || '') && tVisGone(id0)) { const c = tVisCover(id0); return tSay(`Nothing there now: you took ${tPName(c.k)}.${tPlacedWords(id0)}`), true; }
+function tSpot(id0) {
+  if(TS().room==='observatory' && /^(?:v:)?(?:telescope|eyepiece|gear)$/.test(id0))return caseScope();
+ if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.slice(2)]) return tSpot(TVTAP[TS().room + '.' + id0.slice(2)]); if (/^v:/.test(id0 || '') && tVisGone(id0)) { const c = tVisCover(id0); return tSay(`Nothing there now: you took ${tPName(c.k)}.${tPlacedWords(id0)}`), true; }
   if (/^v:/.test(id0 || '')) { const C = tChoices(id0); return tSay(tVSays(id0) + tHint(id0, C), C), true; } const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0) ? id0 : tAlias(id0); if (TLOOSE[id] && tLooseGone(id)) return tSay(`Nothing there now: you took ${tPName(TLOOSE[id].k)}.${tPlacedWords(id)}`), true; if (!tExitOf(id0) && tjSpot(id)) return true;      /* [v114] the jobs */
   const out = (text, btns) => tSay(text, btns || B);
   if (TJOBS[id] && !(id === 'thermo' || id === 'tempbox')) return out(`${TSOON[id] || tWords(id) || 'Not yet.'} ${tOpenText()}`.trim()), true;      /* [v118] no "comes soon": its own story line, and a clue to the room where the next job starts */
@@ -10706,6 +10708,7 @@ function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.s
       if (!t.power && !TAUTO) return tjBoard0(), true;      /* [v125] the board's edge, before the fix: the close-up, with the curl of paper */
       return out('The edge of the power board. When you lean on it, something papery crackles behind it.' /* checked by the main thread, 8 December (the hint after the power; the picture shows no paper) */, [['Look behind the board', tjPlanFind, 1]]), true;
     case 'cable': return out('A charging cable on the floor, unplugged. A tag on it: "MOP".'), true;
+    case 'generator': B.push(['Turn the crank',()=>tSay(TPOWW0.crank),1]);break;
     case 'spareBox': if (!t.taken.battery) B.push(['Take the battery', () => { tGive('battery'); tSay('You take a spare battery. It hums in your hand.'); }, 1]); break;
     case 'vent': return tVent(), true;
     case 'emptyBed': if (!t.planted && (t.pocket || []).length) B.push(['Try something from your Bag', tBedPick, 1]); break;      /* [v128] choice A (was "Plant the apple seeds") */
@@ -10897,7 +10900,11 @@ function tUnstick() { const t = TS(), R = GMQRooms.ROOMS[t.room]; if (!R || t.x 
   if (ok(t.x, t.y)) return; let best = null, bd = 1e9;
   for (let y = 300; y < 1000; y += 25) for (let x = 0; x < 2000; x += 25) if (ok(x, y)) { const d = Math.hypot(x - t.x, y - t.y); if (d < bd) { bd = d; best = [x, y]; } }
   if (best) { t.x = best[0]; t.y = best[1]; save(); } }
-function tShow() { const v = $('tallyview'); v.hidden = false; v.dataset.mode = 'tally'; try { tUnstick(); } catch (e) {} if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); rmCadetPics(); TALLY.api = GMQRooms; tVisInit(); } TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
+function tShow() { const v = $('tallyview'); v.hidden = false; v.dataset.mode = 'tally'; try { tUnstick(); } catch (e) {} if (!TALLY.api) { TALLY.webp = TWEBP.ok; tFixExits(GMQRooms.ROOMS); tLightPre(); GMQRooms.init(); rmCadetPics(); TALLY.api = GMQRooms; tVisInit();
+  // The wall boxes run across the eyepiece. Test the instrument first.
+  const obsSpots=TALLY.api.ROOMS.observatory.spots, scopeIndex=obsSpots.findIndex(sp=>sp.id==='telescope');
+  if(scopeIndex>0)obsSpots.unshift(...obsSpots.splice(scopeIndex,1)); }
+ TALLY.api.layout(); TALLY.api.refresh(); tLight(); }
 function drawTally() { const v = $('tallyview'); if (v.hidden) tShow(); cx.fillStyle = '#050a12'; cx.fillRect(0, 0, vw, vh); }
 function tPlaceName() { const t = TS(); return t.room && TNAME[t.room] ? TNAME[t.room] : 'Tally Station'; }
 /* [v118, Marc's class: "Every HERE word must be a child's word"] the name a child reads for every spot, room by room; no digits, no made-up words */
@@ -11495,7 +11502,8 @@ function tFixExits(R) { { const c = (R.observatory.spots || []).find(x => x.id =
     TTHINGS[k] = { img: q.img, room: id, x: q.x, y: q.y, h: q.h, stand: (R[id].spots.find(s => s.id === k) || {}).stand || [q.x, q.y + 60] }; }); });      /* the cut-outs where the painted rooms thread placed them */
   if (R.observatory && R.observatory.places && R.observatory.places.chief) { const q = R.observatory.places.chief; TCHIEF.observatory = { room: 'observatory', x: q.x, y: q.y, h: q.h, stand: tSnap(R.observatory, [q.x + 150, q.y + 50]) }; }      /* [v118] seated by the telescope: her left is the telescope's platform, so the cadet stands on her right */
   Object.keys(TTHINGS).forEach(k => { const t = TTHINGS[k], room = R[t.room]; if (room) t.stand = tSnap(room, t.stand); });
-  const area = b => (b[2] - b[0]) * (b[3] - b[1]); TROOMS.forEach(id => { const room = R[id]; if (room) room.spots = room.spots.map((sp, i) => [sp, i]).sort((x, y) => area(x[0].box) - area(y[0].box) || x[1] - y[1]).map(x => x[0]); });      /* a small thing on a wall inside a doorway's box (a thermometer, a switch) is tapped before the doorway */ }
+  const area = b => (b[2] - b[0]) * (b[3] - b[1]); TROOMS.forEach(id => { const room = R[id]; if (room) room.spots = room.spots.map((sp, i) => [sp, i]).sort((x, y) => area(x[0].box) - area(y[0].box) || x[1] - y[1]).map(x => x[0]); });      /* a small thing on a wall inside a doorway's box (a thermometer, a switch) is tapped before the doorway */
+}
 /* [v114] what the game draws on the rooms: the welcome crate (painted rooms thread's place, no cut-out), each thermometer's SAFE sign
    written on its blank face, and the shuttle's log screen. Faces are 4 corners (TL, TR, BR, BL). */
 /* a round gauge cut into b equal parts, its needle on mark k: the needle sweeps 240 degrees from EMPTY to FULL, as the painted gauges do */
@@ -11893,20 +11901,23 @@ function tjPodsTog(then) { const W = 600, H = 300, x0 = 40, y0 = H - 60, lo = 4,
 
 /* ---- Ravi's old printout (before J13), and on the wall ---- */
 function tjPrintTog(then) {
+  const j=TJ();
+  if(j.tog?.printout && !j.tog.printout.fullGrid) j.tog.printout={k:0,h:{},fullGrid:true};
+  if(!j.tog?.printout){j.tog=j.tog||{};j.tog.printout={k:0,h:{},fullGrid:true}}
+
   tjTog({ key: 'printout', cls: 'j13', eyebrow: 'The Listening Room · Ravi\'s old printout', then, go: 'Now the radio', after: then ? null : tjPrintNext,
     intro: 'An old printout from the radio: an older, simpler signal. Ravi wrote the rule under it: "Each dot comes in two bursts. First burst: steps across. Second burst: steps up."',
-    steps: [{ who: 'i', say: 'The first bursts were 5 beeps, then 9 beeps: 5 steps across, then 9 up. Here is the first dot.', got: '5 across, 9 up.' },
-      { who: 'we', ask: 'Now count the second burst: that many steps up, on the glowing line. Tap where the dot goes.', kind: 'grid', show: 'Together: the first burst has 6 beeps (they are numbered), so 6 across. The line at 6 across glows.', ans: TSTAR[1], got: '6 across, 6 up.',
-        help: ['Count the beeps in the second burst with a finger: that is how far up the glowing line.', 'Start at the bottom of the glowing line, at 0. Go up one step for each beep in the second burst.', 'Check: tap on the glowing line, not beside it.'] },
-      { who: 'you', ask: 'The next dot. Count the beeps, and tap where it goes.', kind: 'grid', ans: TSTAR[2], got: '9 across, 6 up.',
-        help: ['First burst: steps across. Second burst: steps up. Count each one with a finger.', 'Put a finger on each beep in the first burst and count: that is how far across.', 'Check the second burst: that many steps up from 0.'] },
-      { who: 'you', ask: 'One more dot.', kind: 'grid', ans: TSTAR[3], got: '7 across, 4 up. The rest of the dots join up.',
-        help: ['Count the first burst: across. Then the second: up.', 'Put a finger on each beep in the first burst and count: that is how far across.', 'Check the second burst: that many steps up from 0.'] }],
+    steps: TSTAR.map((p,i)=>({
+      who:i===0?'we':'you',kind:'grid',ans:p,got:p[0]+' across, '+p[1]+' up.',
+      ask:'Dot '+(i+1)+' of 10. '+(i===0?'Count the second burst. Tap that many steps up the gold line.':'Count both bursts. Tap the crossing on the grid.'),
+      show:'Ravi wrote: “First burst across, second burst up.” Five beeps take you 5 steps across.',
+      help:['Start at 0. Count the first burst and move right.', 'From there, count up one step for each beep in the second burst.', 'Check where the two lines cross. Tap the crossing.']
+    })),
     end: 'You read the rule and drew the dots. Joined in order, the old signal drew a star.',
-    pic: (k, st) => { const all = k >= 4, dots = all ? TSTAR : TSTAR.slice(0, k), cur = all ? -1 : st.did != null ? st.did : k;
+    pic: (k, st) => { const all = k >= TSTAR.length, dots = TSTAR.slice(0, k), cur = all ? -1 : st.did != null ? st.did : k;
       const rows = TSTAR.map((p, i) => i === cur ? `<div class="tj13big tj13next"><div class="tj13lab">${i === 0 ? 'The first dot' : 'Next dot'}</div><div class="tj13b"><small>first burst</small>${st.glow ? `<span class="tj13bs tj13num">${[...Array(p[0])].map((_, k) => `<i>${k + 1}</i>`).join('')}</span>` : tjBeepsH(p[0])}</div><div class="tj13b"><small>second burst</small>${tjBeepsH(p[1])}</div>${st.did != null ? `<div class="tj13lab">${p[0]} beeps: ${p[0]} across · ${p[1]} beeps: ${p[1]} up</div>` : st.glow ? `<div class="tj13lab">${p[0]} beeps: ${p[0]} across</div>` : ''}</div>` : i < k || all ? `<div class="tj13done">${p[0]} across, ${p[1]} up ✓</div>` : '').join('');
-      const W = 520, H = 520, u = 44, Xg = x => 50 + x * u, Yg = y => H - 50 - y * u, glow = st.glow && cur > 0 ? `<line x1="${Xg(TSTAR[cur][0])}" y1="${Yg(0)}" x2="${Xg(TSTAR[cur][0])}" y2="${Yg(10)}" stroke="#ffe36b" stroke-opacity=".75" stroke-width="10" stroke-linecap="round"/>` : '';      /* [v122.1] the up-line at the counted across glows; never the dot itself */
-      return `<div class="tjtwo tjkeep tj13 tjwiden"><div class="tjsheet tjnarrow"><h4>The old signal</h4>${rows}<p class="tj13rule">First burst: steps across. Second burst: steps up.</p></div><div class="tjsheet tjwide tjgridpic">${tjGrid({ dots, closed: all, fill: 'rgba(255,220,90,.35)', bad: st.bad, extra: glow, tap: !all && st.did == null && k >= 1 && k <= 3 })}</div></div>`; } }); }
+      const W = 520, H = 520, u = 44, Xg = x => 50 + x * u, Yg = y => H - 50 - y * u, glow = st.glow && cur >= 0 ? `<line x1="${Xg(TSTAR[cur][0])}" y1="${Yg(0)}" x2="${Xg(TSTAR[cur][0])}" y2="${Yg(10)}" stroke="#ffe36b" stroke-opacity=".75" stroke-width="10" stroke-linecap="round"/>` : '';      /* [v122.1] the up-line at the counted across glows; never the dot itself */
+      return `<div class="tjtwo tjkeep tj13 tjwiden"><div class="tjsheet tjnarrow"><h4>The old signal</h4>${rows}<p class="tj13rule">First burst: steps across. Second burst: steps up.</p></div><div class="tjsheet tjwide tjgridpic">${tjGrid({ dots, closed: all, fill: 'rgba(255,220,90,.35)', bad: st.bad, extra: glow, tap: !all && st.did == null && k < TSTAR.length })}</div></div>`; } }); }
 
 function tjHandbook(ch, then, offered) { const J = TJ(), c = THB[ch - 1], T = THBTOG[ch - 1];      /* [v122] each worked page is done together; then the check, as before */
   const after = () => { if (J.stamps['ch' + ch] || offered === false) return then ? then() : tSay('You close the Handbook.');
@@ -12077,14 +12088,14 @@ function tjBoard0Svg(paper) { const W = 800, H = 520; let s = `<svg viewBox="0 0
   for (let k = 0; k < TJB0_N; k++) { const x = x0 + k * dx, red = k === TJB0_RED;
     s += `<circle cx="${x.toFixed(1)}" cy="${ly}" r="17" fill="#202830"/>` + (red ? `<circle cx="${x.toFixed(1)}" cy="${ly}" r="22" fill="#ff4a3a" opacity=".35" class="b0r"/><circle cx="${x.toFixed(1)}" cy="${ly}" r="13" fill="#ff3b2e" class="b0r"/>` : `<circle cx="${x.toFixed(1)}" cy="${ly}" r="13" fill="#3e7a4c"/><circle cx="${(x - 4).toFixed(1)}" cy="${ly - 4}" r="4" fill="#7fb58b" opacity=".5"/>`)
       + `<rect x="${(x - 24).toFixed(1)}" y="${ly + 28}" width="48" height="18" rx="3" fill="#161c22" stroke="#0d1115" stroke-width="2"/>`; }
-  if (paper) { const x = W - 80; s += `<g><path d="M${x} 196 L${x + 52} 188 L${x + 60} 282 Q${x + 62} 300 ${x + 46} 302 Q${x + 34} 302 ${x + 36} 290 Q${x + 38} 282 ${x + 48} 284 L${x} 294 Z" fill="#f1e8cf" stroke="#7d6c48" stroke-width="3" stroke-linejoin="round"/>`
+  if (paper) { const x = W - 80; s += `<g id="paperEdge" style="cursor:pointer"><rect x="696" y="176" width="100" height="148" fill="transparent"/><path d="M${x} 196 L${x + 52} 188 L${x + 60} 282 Q${x + 62} 300 ${x + 46} 302 Q${x + 34} 302 ${x + 36} 290 Q${x + 38} 282 ${x + 48} 284 L${x} 294 Z" fill="#f1e8cf" stroke="#7d6c48" stroke-width="3" stroke-linejoin="round"/>`
     + [212, 228, 244, 260].map(y => `<line x1="${x + 14}" y1="${y}" x2="${x + 46}" y2="${y - 4}" stroke="#9d8f70" stroke-width="2.5" stroke-linecap="round"/>`).join('') + `<path d="M${x + 36} 290 Q${x + 38} 282 ${x + 48} 284 Q${x + 56} 288 ${x + 50} 296" fill="#e0d4b2" stroke="#7d6c48" stroke-width="2.5"/></g>`; }      /* a sheet's corner behind the board's right edge, with lines of writing and a curled tip */
   s += `<rect x="${W - 74}" y="24" width="10" height="${H - 48}" fill="#2b343e"/>`;
   return s + '</svg>'; }
 function tjBoard0() { const J = TJ(), t = TS(); if (t.power) return tjJ5Start(); if (tjJ4Told()) { J.seen.board0 = 1; save(); }
   const paper = !t.found.plan, words = 'One light flashes red. The labels are dark. The needle is falling.' + (paper?' A corner of paper sticks out.':'');      /* the main thread's words */
   tjOpen(`<div class="tjtwo tjone tjscreen"><div class="tjsheet tjwide">${tjBoard0Svg(paper)}</div></div>`, `<p class="eyebrow">The Power Room · the power board</p><p class="q">${words}</p><div class="row">${tjJ4Told()&&!tjJ4Asked()?tjBtn('reportNow','Call Mission Control'):''}${paper ? tjBtn('tjplan', 'Look behind the board') : ''}${tjBtn('tjleave', 'Step back', 1)}</div>`, 'board0');
-  tjOn('tjleave', () => tjClose()); tjOn('tjplan', tjPlanFind); tjOn('reportNow',tCall); }
+  tjOn('tjleave', () => tjClose()); tjOn('tjplan', tjPlanFind); if(paper)tjOn('paperEdge',tjPlanFind); tjOn('reportNow',tCall); }
 function tjPlanFind() { const t = TS(); if (t.found.plan) return; tFind('plan'); try { tjClose(); } catch (e) {} tSay('Tucked behind the edge of the board: a folded plan of the station! It shows every room, and a vent from the Greenhouse up to the Observatory. A dotted line, marked "Mop\'s sweep", ends in the Fuel Store.'); }
 
 /* =====================================================================
@@ -12781,7 +12792,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
         { id: 'diary', box: [1530,630,1610,700], stand: [1580,740], face: 'back' },
         { id: 'peas', box: [1240,560,1300,615], stand: [1340,760], face: 'back' },
         { id: 'chief', box: [1300,500,1530,690], stand: [1420,730], face: 'back' },
-        { id: 'telescope', box: [790,220,1170,700], stand: [1120,910], face: 'back' },
+        { id: 'telescope', box: [765,212,1180,728], stand: [1120,910], face: 'back' },
         { id: 'starscreen', box: [180,400,370,600], stand: [300,750], face: 'left' },
         { id: 'dome', box: [0,0,2000,280], stand: [1000,940], face: 'back' },
         { id: 'toListening', box: [1640,380,1830,790], stand: [1690,800], face: 'right', sealed: true, exit: { to: 'listening', dx: 1, dy: 0, enter: [370,800], walkIn: [560,680] } },
@@ -18977,6 +18988,51 @@ function caseWords(raw){
  return w
 }
 function caseCommand(w,out){
+ const obj=w.match(/^(look at|look|take|get|read|pull|use|turn|check|open|pick up) (?:the |a |an )?(.+?)$/);
+ if(obj){
+   const [,verb,n]=obj,t=TS(),take=/^(take|get|pick up)$/.test(verb);
+   if(t.room==='power'){
+     if(/^(?:spare )?battery(?: from (?:the )?(?:spare )?box)?$/.test(n)&&!t.taken.battery){
+       if(take){tGive('battery');out('You take the spare battery from the box. It hums in your hand.')}
+       else tSpot('spareBox');
+       return true
+     }
+     if(/^(?:(?:folded|curled|piece of|corner of|sheet of) )?paper(?: (?:behind|from) (?:the )?(?:power )?board)?$/.test(n)){
+       if(t.found.plan)tSpot('plan');else if(take||verb==='pull'||verb==='read')tjPlanFind();else tSpot('plan');return true
+     }
+     if(/^(?:gauge )?needle$/.test(n)){if(take)out('The needle is sealed inside the gauge.');else tSpot('board');return true}
+     if(/^(?:crank|crank handle|generator handle)$/.test(n)){out(take?'The crank is attached to the generator.':TPOWW0.crank);return true}
+   }
+   if(t.room==='fuel' && /^(?:small |round )?robot$/.test(n)&&!t.robotAwake){tMop();return true}
+   if(t.room==='sickbay' && n==='paper'){tSpot('underBed');return true}
+   const part=({
+    observatory:{frame:'The brown frame holds the star screen on the wall.'},
+    listening:{cable:'The cables connect the boxes to the back wall.'},
+    control:{sheet:'The blank sheet is behind the glass of the wall chart.',wheel:'The wheels are attached to the office chairs.'},
+    power:{frame:'The coils are bolted to their metal frame.'},
+    living:{frame:'The frame holds the bunks together.'},
+    common:{machine:'The machines are on the other side of the glass.'},
+    engine:{chalk:'Only the chalk marks are left on the wall.'},
+    water:{cable:'The cable holds the little screen up on the wall.'},
+    galley:{screw:'There is an empty screw hole in the corner of the panel.',wire:'The wire forms the shelves in the fridge.'},
+    entry:{wheel:'These are tracks left by wheels in the dust.'},
+    fuel:{note:'The note is stuck to the pump.',gauge:'The gauge is fixed to the test tank.'},
+    sickbay:{frame:'The metal frame supports the bed.',wheel:'The wheels are fixed to the tray table.'},
+    food:{wire:'The wire is part of the shelf.'},
+    docking:{window:'The round windows are sealed into the ship.'},
+    hangar:{needle:'The needles are inside the fuel gauges.',locker:'The food locker is built into the Stardust.'}
+   })[t.room]?.[n.replace(/s$/,'')];
+   if(typeof part==='string' && !tPlaced().some(p=>p.room===t.room&&p.thing===n)){
+     if(t.room==='fuel'&&n==='note'&&tHas('note'))return false;
+     if(!take&&t.room==='fuel'&&n==='note')tSpot('pump');else out(part);return true
+   }
+ }
+
+ if(/^(?:(?:look(?: at| in| into| through| thru)?|use|turn|aim|focus|peer through|see through|view through|try|zoom in on|inspect|watch)(?: using| with)? )?(?:the |a )?(?:telescope|scope|eye ?piece|lens|telescope lens|telescope gear|telescope eyepiece|tele scope|telescop|teleskope|spyglass)$/.test(w) || (TS().room==='observatory' && /^(?:look through it|look through|look at (?:the )?stars (?:with|through) (?:the )?telescope|turn (?:the )?gear)$/.test(w))){
+  if(TS().room==='observatory')return caseScope();
+  out('The telescope is in the Observatory, next to the Listening Room.');return true
+ }
+
  const hit=w.match(/^(take|get|grab|pick up|look at|examine|look|inspect|use) (?:the |a |my )?(ruler|pens?|straightedge)(?: (?:from|in) (?:the )?(?:desk )?drawer)?$/);
  if(hit){let k=hit[2].startsWith('pen')?'pens':'ruler';
  if(/^(take|get|grab|pick)/.test(w))takeDesk(k,out);
@@ -19045,6 +19101,19 @@ function touchDock(){
  const observer=new MutationObserver(()=>{if(!$('toy').hidden)fold()});observer.observe($('toy'),{attributes:true,attributeFilter:['hidden']});
 }
 
+function caseScope(i=0,zoom=false){
+ const known=!!TJ().done.j13;
+ const notes=['A cloud of stars. Even the faintest ones stay in the same pattern.', 'Round pits cover this little moon. Can you spot two that overlap?',known?'Planet Nourish! The blue patches are water. Your radio map led you here.':'Blue patches shine through the clouds. Which planet is this? The radio may hold a clue.'];
+ const stars=Array.from({length:160},(_,n)=>'<circle cx="'+((n*293%509)-254)+'" cy="'+((n*n*7+37*n)%503-251)+'" r="'+(n%9===0?2:0.9)+'" fill="#ecf8ff"/>').join('');
+ const target=[
+ '<g fill="#fff4ba">'+[[0,20],[-68,14],[62,-10],[112,-36],[-125,-58],[-35,74],[26,94]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -13 L2 -2 12 0 2 2 0 13 -2 2 -12 0 -2 -2Z"/>`).join('')+'</g>',
+ '<circle r="96" fill="#cac6bd"/><g fill="#898a92" stroke="#e5dece" stroke-width="2"><circle cx="-42" cy="-24" r="26"/><circle cx="-19" cy="-6" r="14"/><circle cx="38" cy="19" r="19"/><circle cx="17" cy="-59" r="11"/><circle cx="-32" cy="60" r="9"/></g>',
+ '<circle r="96" fill="#358cd8"/><path fill="#91cb88" d="M-86 -41 Q-38 -109 4 -77 L-8 -37 26 -20 -15 1 -43 -24Z M14 16 L66 -42 83 18 40 42 18 83Z"/><path fill="none" stroke="#fff" opacity=".6" stroke-width="8" d="M-73 -43 Q-12 -22 77 -45 M-75 32 Q-28 60 54 43"/>'
+ ][i];
+ const svg=`<svg width="100%" height="100%" viewBox="-260 -260 520 520" role="img" aria-label="${notes[i]}"><defs><clipPath id="fieldLens"><circle r="232"/></clipPath><radialGradient id="shade" cx=".25" cy=".28" r=".74"><stop stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#02091f" stop-opacity=".86"/></radialGradient></defs><circle r="239" fill="#060f26" stroke="#dba957" stroke-width="8"/><g clip-path="url(#fieldLens)"><g transform="scale(${zoom?1.85:1})"><g transform="translate(${20*i} 0)">${stars}</g>${target}${i?'<circle r="96" fill="url(#shade)"/>':''}</g></g></svg>`;
+ tjOpen(tjSheet(svg,'tjscreen'),'<p class="eyebrow">Observatory · Telescope</p><p class="q">'+notes[i]+'</p><div class="row">'+tjBtn('panLeft','← Turn left',1)+tjBtn('panRight','Turn right →')+tjBtn('magnify',zoom?'Zoom out':'Zoom in',1)+tjBtn('tjleave','Step back',1)+'</div>','scope');
+ tjOn('panLeft',()=>caseScope((i+2)%3,zoom));tjOn('panRight',()=>caseScope((i+1)%3,zoom));tjOn('magnify',()=>caseScope(i,!zoom));tjOn('tjleave',()=>tjClose());return true
+}
 function caseInit(){
  touchDock();
  const panel=$('tbrief'),aim=$('aim');
