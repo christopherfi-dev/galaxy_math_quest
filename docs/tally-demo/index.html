@@ -15087,7 +15087,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     var R = ROOMS[S.room], bob = 0;
     if (walk) {
       var tgt = walk.path[0], dx = tgt[0] - S.x, dy = tgt[1] - S.y, d = Math.hypot(dx, dy);
-      var speed = (stationWalk ? 354 : 430) * depthH(R, S.y) / R.depth.hFront;
+      var speed = (stationWalk ? 389 : 430) * depthH(R, S.y) / R.depth.hFront;
       if (stationWalk && !ALIVE.reduce) {
         var ramp = Math.min(1, .43 + (now - walk.t0)/200);
         if (walk.path.length === 1) ramp = Math.min(ramp, .36 + d/82);
