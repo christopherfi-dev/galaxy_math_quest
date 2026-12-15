@@ -11,6 +11,33 @@ body.onCase .trail b{display:block;color:#f9c674}
 #tjob .evidence{display:block;padding:5%;font:600 clamp(16px,2vw,24px)/1.4 system-ui;overflow:auto}
 .evidence table{width:100%;border-collapse:collapse;text-align:center}.evidence td,.evidence th{padding:8px 0;border-bottom:1px solid #ab905e}
 @media(max-width:680px){#trailBtn{font-size:14px;padding:7px 12px}#trailBtn strong{font-size:10px;margin-bottom:2px}}
+#flightDock,#writeBtn{display:none}
+body.onCase{background:radial-gradient(ellipse at top,#233e62,#081223 72%);--bg:#0e1d34;--panel:#152943;--ink:#fff4d6;--line:#546885;--muted:#d2def2;--accent:#ffda88;--accent-ink:#182540;color:#f5f7ff}
+body.onCase #place{font-family:Georgia,serif;color:#fff0c5;text-shadow:0 2px 5px #020717}
+body.onCase .log{background:linear-gradient(110deg,#142746,#0b1931);border-top:1px solid #c39b58;color:#fff8de}
+body.onCase:not(.task) #side{background:#101f37ed;border:1px solid #aa915f;border-radius:17px;padding:8px;box-sizing:border-box;gap:7px;max-height:74dvh;overflow:auto}
+body.onCase:not(.task) #flightDock{display:flex;gap:5px;align-items:center;justify-content:space-between}
+#flightDock button,#writeBtn,body.onCase #side .word{font:700 15px system-ui;color:#ffe9b3;background:#192f50;border:1px solid #7e8390;min-height:44px;border-radius:12px;padding:7px 10px;cursor:pointer}
+#flightDock button{flex:auto}
+body.onCase #side .word.on,#flightDock button:active{color:#132134;background:#ffd57d}
+body.onCase #side #wbtn,body.onCase #tradio,body.onCase:not(.writing) #say,body.onCase:not([data-tray="more"]) #menu,body.onCase:not([data-tray="more"]) #panels,body.onCase:not([data-tray="actions"]) :is(#bag,#dirs,#verbs,#nouns),body.onCase #kbt{display:none!important}
+body.onCase[data-tray="actions"]:not(.task) #writeBtn{display:block}
+body.onCase #tbrief{margin:0}body.onCase #trailBtn{background:none;border:0;padding:3px 7px;color:#fff3dc}
+body.onCase #trailBtn strong{margin-bottom:2px}
+body.onCase #aim{padding:5px 12px}
+body.onCase #side .lab{color:#eac884}
+body.onCase #side .tnext{color:#d8e6fb}
+body.onCase #side #cmd{color:#182640;background:#fff}
+body.onCase #side .toy{border-color:#ceac70}
+body.onCase #side .toy .btn{border-radius:14px}
+@media(min-width:900px) and (orientation:landscape){
+body.onCase.desk:not(.task):not(.tpicking) .wrap{display:block;max-width:none;padding:0 6px}
+body.onCase.desk:not(.task):not(.tpicking) .console{height:calc(100dvh - 8px)!important;grid-template-rows:minmax(0,1fr) 114px;border-color:#544d47}
+body.onCase.desk:not(.task):not(.tpicking) .console>.log{height:114px;box-sizing:border-box;padding:14px 440px 12px 22px;line-height:1.35}
+body.onCase.desk:not(.task):not(.tpicking) #side{position:fixed;bottom:10px;right:13px;width:412px;z-index:32;height:auto!important}
+body.onCase.desk:not(.task) #trailBtn{font-size:15px}
+}
+@media(max-width:510px){#flightDock button{font-size:13px;padding:5px}body.onCase #side{height:auto!important}}
 </style>      <!-- [v111] the game names its own alphabet: a server that does not (Marc's, 29 November) showed ▾ and ⌫ as garbled letters -->
 <title>Tally Station · The Lost Signal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">      <!-- [v124.2] the page is as wide as the screen. Without this line Safari on an iPad drew a 980-px page and shrank it, and re-scaled it at every turn (Marc's sideways photo, 3 December) -->
@@ -585,7 +612,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Sketch version 150.6</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">Tally · Flight 2</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -10552,7 +10579,7 @@ const TSECRETS = { film: ['hunt', 'the bike film'], notebook: ['hunt', "Ravi's n
   tally: ['pull', 'the tally marks'], pilot: ['pull', "the pilot's note"], voltara: ['pull', 'the old Voltara page'],
   wheel: ['tin', 'the duty wheel'], cocoa: ['tin', 'the cocoa tin'],
   vent: ['own', 'the vent'], keycard: ['own', 'the key card'], seeds: ['own', 'the apple seeds'], note: ['own', "Ada's note"], diary: ['own', "the Chief's diary"] };
-const TPOCKET = { handbook: 'Station Handbook', battery: 'spare battery', keycard: 'key card', stick: 'walking stick', firstaid: 'first-aid kit', cocoa: 'cocoa tin', seeds: 'apple seeds', badge: 'station badge', mapA: 'half a star map', mapB: 'the other half of the map',
+const TPOCKET = {ruler:'ruler',pens:'pens', handbook: 'Station Handbook', battery: 'spare battery', keycard: 'key card', stick: 'walking stick', firstaid: 'first-aid kit', cocoa: 'cocoa tin', seeds: 'apple seeds', badge: 'station badge', mapA: 'half a star map', mapB: 'the other half of the map',
   presents: 'three presents', recorder: "Ravi's recorder", teo: "Teo's card", ada: "Ada's card", ravi: "Ravi's card" };
 const TPIC = { battery: 'battery', keycard: 'card', stick: 'c3b_stick', firstaid: 'c3b_firstaid', cocoa: 'c3b_cocoa', badge: 'c6_badge', mapA: 'c3b_map', mapB: 'c3b_map', teo: 'card', ada: 'card', ravi: 'card', seeds: 'c6_sheets', presents: 'tin', recorder: 'battery' };
 /* the bike's films: a new one each time (the secret that repeats). 1 to 4 [Proposal, crew moments; nothing that teaches or tests maths]; 5 is the story's. */
@@ -10674,7 +10701,7 @@ function tSpot(id0) { if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.s
     case 'chief': return tChief(), true;
     case 'underDesk': if (!t.found.ravi) B.push(['Feel in the dark', () => { tFind('ravi'); tGive('ravi'); tSay('In the dark under the desk: a card. Ravi\'s note: "Our game isn\'t finished. Three seats are waiting."'); }, 1]); else return out('The dark space under the desk. Empty now.'), true; break;
     case 'adaNote': tFind('note'); return out('A note stuck to the screen: "Back in 6 days. Water the plants! —A."'), true;
-    case 'drawer': if (!t.found.ada) { B.push(['Open the drawer', () => { tFind('ada'); tGive('ada'); tSay('In the drawer: Ada\'s best card. Her note: "Ravi never leaves his desk. Look under it."'); }, 1]); return out('A drawer in the desk, shut.' /* checked by the main thread, 8 December (it said "Nothing more to see there now" before it was opened) */ + tHint(id, B), B), true; } else return out('The desk drawer. Pens, and a ruler.'), true;
+    case 'drawer': if (!t.found.ada) { B.push(['Open the drawer', () => { tFind('ada'); tGive('ada'); tSay('In the drawer: Ada\'s best card. Her note: "Ravi never leaves his desk. Look under it."'); }, 1]); return out('A drawer in the desk, shut.' /* checked by the main thread, 8 December (it said "Nothing more to see there now" before it was opened) */ + tHint(id, B), B), true; } else return seeDesk(), true;
     case 'plan': if (t.found.plan) return out('The station plan. Mop\'s sweep ends in the Fuel Store.'), true;
       if (!t.power && !TAUTO) return tjBoard0(), true;      /* [v125] the board's edge, before the fix: the close-up, with the curl of paper */
       return out('The edge of the power board. When you lean on it, something papery crackles behind it.' /* checked by the main thread, 8 December (the hint after the power; the picture shows no paper) */, [['Look behind the board', tjPlanFind, 1]]), true;
@@ -10948,7 +10975,7 @@ const TLOOSE = { cup: { k: 'cup', pic: 'c3_mug' }, peas: { k: 'peas', pic: 'c3_p
   can: { k: 'can', pic: 'c3_watering_can' }, clipboard: { k: 'clipboard', pic: 'c3_clipboard' }, suit: { k: 'suit', pic: null, first: () => { if (!TS().found.keycard) { tFind('keycard'); tGive('keycard'); return 'A key card falls out of a pocket! It says NOK. You keep it.'; } } } };
 Object.assign(TPOCKET, { cup: 'Nok\'s cup', peas: 'bag of dried peas', diary: 'the Chief\'s diary', note: 'Ada\'s note', can: 'watering can', clipboard: 'the Chief\'s clipboard', suit: 'spare space suit', leaf: 'square leaf' });
 Object.assign(TPIC, { suit: 'suit', cup: 'c3_mug', peas: 'c3_peas', diary: 'c3b_notebook', note: 'c6_sticky', can: 'c3_watering_can', clipboard: 'c3_clipboard' });
-const TPSYN = { cup: ['cup', 'mug', 'cocoa'], peas: ['pea', 'peas', 'sack'], diary: ['diary', 'notebook'], note: ['note'], can: ['can', 'watering'], clipboard: ['clipboard'], suit: ['suit', 'spacesuit'], leaf: ['leaf', 'leaves'],
+const TPSYN = {ruler:['ruler','straightedge'],pens:['pen','pens'], cup: ['cup', 'mug', 'cocoa'], peas: ['pea', 'peas', 'sack'], diary: ['diary', 'notebook'], note: ['note'], can: ['can', 'watering'], clipboard: ['clipboard'], suit: ['suit', 'spacesuit'], leaf: ['leaf', 'leaves'],
   handbook: ['handbook', 'book'], battery: ['battery'], keycard: ['key', 'card', 'keycard'], stick: ['stick', 'walking'], firstaid: ['kit', 'first', 'aid', 'firstaid'], cocoa: ['tin', 'cocoa'], badge: ['badge'], mapA: ['map', 'half'], mapB: ['map', 'half'],
   presents: ['presents', 'present', 'gifts'], recorder: ['recorder'], teo: ['card', 'teo'], ada: ['card', 'ada'], ravi: ['card', 'ravi'], seeds: ['seeds', 'seed', 'packet'], tin: ['tin', 'snack'], notebook: ['notebook'] };
 const tArt = n => /^(the |a |an |some |two |three |half |another |[A-Z][a-z]+'s |Nok's )/i.test(n) ? n : /(seeds|goggles|glasses|scissors)$/i.test(n) ? 'some ' + n : (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n;      /* [v128] "some apple seeds", "another pair of slippers" (they read "an apple seeds", "an another pair") */      /* "a key card", "the Chief's diary" */
@@ -12055,9 +12082,9 @@ function tjBoard0Svg(paper) { const W = 800, H = 520; let s = `<svg viewBox="0 0
   s += `<rect x="${W - 74}" y="24" width="10" height="${H - 48}" fill="#2b343e"/>`;
   return s + '</svg>'; }
 function tjBoard0() { const J = TJ(), t = TS(); if (t.power) return tjJ5Start(); if (tjJ4Told()) { J.seen.board0 = 1; save(); }
-  const paper = !t.found.plan, words = 'The power board, close up. Most of its little lights glow a sleepy green. One glows red, pulsing like a heartbeat. The names under the lights have gone dark. And the big gauge\'s needle is sinking, slowly, towards the red.' + (paper ? ' At the board\'s edge, a curl of paper sticks out from behind it.' : '');      /* the main thread's words */
-  tjOpen(`<div class="tjtwo tjone tjscreen"><div class="tjsheet tjwide">${tjBoard0Svg(paper)}</div></div>`, `<p class="eyebrow">The Power Room · the power board</p><p class="q">${words}</p><div class="row">${paper ? tjBtn('tjplan', 'Look behind the board') : ''}${tjBtn('tjleave', 'Step back', 1)}</div>`, 'board0');
-  tjOn('tjleave', () => tjClose()); tjOn('tjplan', tjPlanFind); }
+  const paper = !t.found.plan, words = 'One light flashes red. The labels are dark. The needle is falling.' + (paper?' A corner of paper sticks out.':'');      /* the main thread's words */
+  tjOpen(`<div class="tjtwo tjone tjscreen"><div class="tjsheet tjwide">${tjBoard0Svg(paper)}</div></div>`, `<p class="eyebrow">The Power Room · the power board</p><p class="q">${words}</p><div class="row">${tjJ4Told()&&!tjJ4Asked()?tjBtn('reportNow','Call Mission Control'):''}${paper ? tjBtn('tjplan', 'Look behind the board') : ''}${tjBtn('tjleave', 'Step back', 1)}</div>`, 'board0');
+  tjOn('tjleave', () => tjClose()); tjOn('tjplan', tjPlanFind); tjOn('reportNow',tCall); }
 function tjPlanFind() { const t = TS(); if (t.found.plan) return; tFind('plan'); try { tjClose(); } catch (e) {} tSay('Tucked behind the edge of the board: a folded plan of the station! It shows every room, and a vent from the Greenhouse up to the Observatory. A dotted line, marked "Mop\'s sweep", ends in the Fuel Store.'); }
 
 /* =====================================================================
@@ -12397,7 +12424,7 @@ function tOpenText() { const o = tOpenJobs(); if (!o.length) return tEndWords();
 /* where the built road ends, the story says so (main thread, from Marc's class: never leave a child with nothing open and nothing said) */
 const tEndWords = () => TJ().done.launch ? 'Operation Stardust is complete: the crew is safe on Planet Nourish. Their journey home is the next Databa quest. Until then, the station still hides its secrets.' : 'Chief Nok: "That\'s all I need for today, Cadet." Until then, the station still hides its secrets.';      /* [v120] every job is built: the end is the launch */
 /* F. one check-in from Mission Control, after about 5 minutes with nothing new, naming what is open; never again for that job; never during a job */
-function tNudge() { if (S.mode !== 'tally' || !S.tally) return; const t = TS(), J = TJ(), now = Date.now(), sig = [S.log.length, tFound(), Object.keys(J.done).length, Object.keys(J.rec || {}).length, (t.pocket || []).length, t.chief, !!t.power].join('|');
+function tNudge() {return; if (S.mode !== 'tally' || !S.tally) return; const t = TS(), J = TJ(), now = Date.now(), sig = [S.log.length, tFound(), Object.keys(J.done).length, Object.keys(J.rec || {}).length, (t.pocket || []).length, t.chief, !!t.power].join('|');
   if (sig !== TALLY.sig) { TALLY.sig = sig; TALLY.lastChange = now; return; }
   if (widget || READ.open || ($('tjob') && !$('tjob').hidden)) return;
   if (now - (TALLY.lastChange || now) < 300000) return; const o = tOpenJobs(), J2 = TJ(); J2.checked = J2.checked || {};
@@ -12413,7 +12440,7 @@ function tCues() { if (!TALLY.api) return; const R = TALLY.api.ROOMS, o = tOpenJ
       const sp = room.spots.find(s => s.id === x.spot) || room.spots.find(s => tAlias(s.id) === x.spot); if (!sp) return;
       if (x.spot === 'thermo') { const b = sp.box; svg += `<g class="tblink"><circle cx="${(b[0] + b[2]) / 2}" cy="${b[1] - 26}" r="34" fill="#ff7a5a" fill-opacity=".35"/><circle cx="${(b[0] + b[2]) / 2}" cy="${b[1] - 26}" r="17" fill="#ff5a4a" stroke="#fff" stroke-width="4"/></g>`; return; }
       svg += ring(sp.box, x.spot === 'wallChart' ? '#9fe39a' : null); });
-    const d = tCueDoor(id); if (d) { const nx = d[1], ex = room.spots.find(s => s.exit && s.exit.to === nx); if (ex) { const b = ex.box, cx = Math.max(90, Math.min(1910, (b[0] + b[2]) / 2)), cy = Math.max(90, Math.min(1040, (b[1] + b[3]) / 2)), fy = Math.max(120, Math.min(1060, b[3] - 20)),
+    const d = null; if (d) { const nx = d[1], ex = room.spots.find(s => s.exit && s.exit.to === nx); if (ex) { const b = ex.box, cx = Math.max(90, Math.min(1910, (b[0] + b[2]) / 2)), cy = Math.max(90, Math.min(1040, (b[1] + b[3]) / 2)), fy = Math.max(120, Math.min(1060, b[3] - 20)),
         ang = Math.atan2(cy - 640, cx - 1000) * 180 / Math.PI, rx = Math.max(90, Math.min(260, (b[2] - b[0]) / 2 + 20));      /* the arrow points out through the doorway */
       svg += `<defs><radialGradient id="tcg${id}"><stop offset="0" stop-color="#fff3a0" stop-opacity=".95"/><stop offset=".6" stop-color="#ffe36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffe36b" stop-opacity="0"/></radialGradient></defs>`
         + `<g class="tblink"><ellipse cx="${cx}" cy="${fy}" rx="${rx}" ry="${Math.round(rx * .32)}" fill="url(#tcg${id})"/><g transform="translate(${cx} ${cy}) rotate(${ang.toFixed(0)}) scale(1.7)"><path d="M-34 -30 L22 0 L-34 30 L-20 0 Z" fill="#ffe36b" stroke="#4a3420" stroke-width="3" stroke-linejoin="round"/></g></g>`; } }
@@ -18889,6 +18916,7 @@ function caseLead(){
  const jobs=tOpenJobs(), j=jobs.find(o=>TMAIN.includes(o.job)||['chief','launch'].includes(o.job));
  if(!j)return TJ().done.launch?'Crew found · Engine Core II fitted':'Check Mission for open jobs';
  const path=tWay(TS().room,j.room), dir=path&&path[0];
+ if(j.job==='j4'&&!tjJ4Asked())return TS().room==='power'?(TJ().seen.board0?'Call Mission Control. What did you notice?':'Examine the power board.'):'Find the Power Room.'+(dir?' Go '+TDIRW[dir[0]]+' to '+TNAME[dir[1]]+'.':'');
  return (TS().room===j.room?'Here':TNAME[j.room])+' · '+j.what+(dir?'  →  '+TDIRW[dir[0]]+' to '+TNAME[dir[1]]:'')
 }
 function caseNotes(){
@@ -18926,6 +18954,7 @@ function applyItem(k,verb,id){
  tSay(tPLabel(k)+' stays in your bag. Try another spot or examine this one.')
 }
 function caseTap(id,thing=false){
+ if(TS().room==='control'&&id==='drawer'&&TS().found.ada&&!targetItem){clearPick();seeDesk();return true}
  const draft=$('cmd').value.trim().toLowerCase(), item=targetItem;
  clearPick();
  if(item){applyItem(item.k,item.verb,id);return true}
@@ -18948,6 +18977,13 @@ function caseWords(raw){
  return w
 }
 function caseCommand(w,out){
+ const hit=w.match(/^(take|get|grab|pick up|look at|examine|look|inspect|use) (?:the |a |my )?(ruler|pens?|straightedge)(?: (?:from|in) (?:the )?(?:desk )?drawer)?$/);
+ if(hit){let k=hit[2].startsWith('pen')?'pens':'ruler';
+ if(/^(take|get|grab|pick)/.test(w))takeDesk(k,out);
+ else if(tHas(k))out(k==='pens'?'Your pens have blue ink.':'Your ruler has centimetres and half-centimetres marked on it.');
+ else if(TS().room==='control'&&deskItems().includes(k))tSpot('drawer');
+ else out(tPlaced().some(p=>p.room===TS().room&&p.thing===k)?'You left the '+k+' here.':'Check your bag or the Control Room drawer.');
+ return true}
  const r=TS().room;
  if(/^(where (is|are)|find|go|walk|run|head|take me|move|travel|enter|get)( me)?( to| into)? (the )?/.test(w)){
  const dest=w.replace(/^(where (is|are)|find|go|walk|run|head|take me|move|travel|enter|get)( me)?( to| into)? (the )?/,'');
@@ -18962,16 +18998,64 @@ function caseCommand(w,out){
  if(/^(use|insert|slide|put) .*key ?card.*locker/.test(w)&&tHas('keycard')&&r==='living'){applyItem('keycard','use','chiefLocker');return true}
  return false
 }
+function deskItems(){
+ return ['ruler','pens'].filter(k=>!tHas(k)&&!TS().taken[k]&&!tPlaced().some(p=>p.thing===k))
+}
+function takeDesk(k,out){
+ if(tHas(k))return out('You already have the '+k+'.');
+ let n=tPlaced().findIndex(p=>p.thing===k&&p.room===TS().room);
+ if(n>=0)return tPickUp(n,out);
+ if(TS().room!=='control'||!deskItems().includes(k))return out('The '+k+' '+(k==='pens'?'are':'is')+' not in this room.');
+ if(!TS().found.ada)return tSpot('drawer');
+ tGive(k);out('You put the '+k+' in your bag.');
+}
+function seeDesk(){
+ const a=deskItems();
+ tSay((a.length?'In the drawer you find '+a.map(x=>x==='pens'?'pens':'a ruler').join(' and ')+'.':'The drawer is empty.')+tPlacedWords('drawer'),a.map(k=>['Take '+k,()=>takeDesk(k,tSay),1]).concat([['Close drawer',()=>closeToy(),0]]))
+}
+function briefQuestion(){
+ const d=TJ().done;
+ if(!d.j2)return 'When did ships stop coming?';
+ if(!d.j3)return 'Did the shuttle turn back?';
+ if(!d.j4)return 'What drained the power?';
+ if(!d.j5)return 'Can we start the rescue ship?';
+ if(!d.j6)return 'Can we trust the signal?';
+ if(!d.j13)return 'Who changed the beeps?';
+ if(TS().chief!=='free')return 'Where is Chief Nok?';
+ if(!d.j9)return 'What food will the crew need?';
+ if(!d.j12)return 'Do we have fuel for the trip?';
+ return d.launch?'Crew safe · Engine Core II':'Ready for launch?'
+}
+function touchDock(){
+ const body=document.body,side=$('side');
+ const dock=document.createElement('nav');dock.id='flightDock';
+ dock.innerHTML='<button id="packBtn">Bag</button><button id="calls">Radio</button><button id="clueBtn">Hint</button><button id="acts">Actions ▾</button><button id="moreBtn" aria-label="More options">☰</button>';
+ side.insertBefore(dock,$('say'));
+ const type=document.createElement('button');type.id='writeBtn';type.textContent='Type a command';side.insertBefore(type,$('say'));
+ const fold=()=>{body.removeAttribute('data-tray');body.classList.remove('writing');$('cmd').blur();kbHide();type.textContent='Type a command';$('acts').textContent='Actions ▾'};
+ function tray(x){const open=body.dataset.tray===x;fold();if(!open){body.dataset.tray=x;if(x==='actions'){$('acts').textContent='Close ▴';wordsSet(true)}side.scrollTop=0}}
+ $('acts').onclick=()=>tray('actions');$('moreBtn').onclick=()=>tray('more');
+ $('packBtn').onclick=()=>{fold();if(!READ.open)invOpen()};
+ $('calls').onclick=()=>{fold();if(!READ.open)tCall()};
+ $('clueBtn').onclick=()=>{fold();if(!READ.open)tSay(caseLead())};
+ type.onclick=()=>{const on=body.classList.toggle('writing');type.textContent=on?'Hide keyboard':'Type a command';if(on){KB.big=false;kbPrep();$('cmd').focus({preventScroll:true});kbShow()}else{$('cmd').blur();kbHide()}};
+ document.addEventListener('pointerdown',e=>{if(!side.contains(e.target)&&!$('kb').contains(e.target))fold()},true);
+ side.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.dataset.v||b.dataset.w||b.closest('#dirs')||b.closest('#bag')||b.id==='hintb')){if(b.dataset.v&&!['use','put','give'].includes(b.dataset.v)){$('aim').hidden=false;$('aim').textContent=b.textContent+' · Tap a target  ×'}if(!b.dataset.v||!['use','go'].includes(b.dataset.v))fold()}});
+ $('say').addEventListener('submit',fold);
+ const observer=new MutationObserver(()=>{if(!$('toy').hidden)fold()});observer.observe($('toy'),{attributes:true,attributeFilter:['hidden']});
+}
+
 function caseInit(){
+ touchDock();
  const panel=$('tbrief'),aim=$('aim');
  aim.onclick=clearPick;
- $('trailBtn').onclick=()=>{if(!widget&&!READ.open)$('m_mission').click()};
+ $('trailBtn').onclick=()=>{if(!widget&&!READ.open){document.body.dataset.tray='more';$('m_mission').click()}};
  let old='';
  function update(){
  const active=S.mode==='tally';document.body.classList.toggle('onCase',active);
  panel.hidden=!active||!!widget;
  if(!active||!TALLY.api||widget)return;
- const next=caseLead();
+ const next=briefQuestion();
  if(old!==next){old=next;$('nextLead').textContent=next}
  }
  setInterval(update,450);
