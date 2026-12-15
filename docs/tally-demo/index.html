@@ -11143,17 +11143,46 @@ function tTakeLoose(s) { const t = TS(), L = TLOOSE[s.id]; t.gone = t.gone || {}
   return `You take ${tPName(L.k)}. It goes in your Bag.${extra ? ' ' + extra : ''}`; }
 /* what must stay with the cadet: the main road needs it */
 const tKeep = k => (k === 'firstaid' && TS().chief === 'stuck') ? 'Keep the first-aid kit: someone in the Observatory needs it.' : null;
-function tPut(k, at, how, out) { const t = TS(), keep = tKeep(k); if (keep) return out(keep);
+function tPut(k, at, how, out) {
+  if(k!=='leaf'&&!tHas(k))return out('That item is no longer in your bag.');
+ const t = TS(), keep = tKeep(k); if (keep) return out(keep);
   if (k === 'leaf') { if (!(S.xy && S.xy.bag > 0)) return out('You have no leaves.'); XY().bag--; } else { t.pocket = t.pocket.filter(p => p !== k); }
   const P = (TALLY.api && TALLY.api.state) || {}; tPlaced().push({ room: t.room, thing: k, at: at ? at.id : null, how: at ? how : 'floor', x: at ? null : Math.round(P.x || 1000), y: at ? null : Math.round(P.y || 800), who: tLeftBy(), when: Date.now() });
   save(); try { drawBag(); } catch (e) {} tPlacedDraw();
-  return out(at ? `You put ${tPName(k)} ${how} ${tThe(at.id)}. It stays there.` : `You put ${tPName(k)} down on the floor. It stays here.`); }
+  return out(at ? `You put ${tPName(k)} ${how} ${tThe(at.id)}. It stays there.` : `You put ${tPName(k)} down. Tap it to pick it up again.`); }
 const tLeftBy = () => ({ cadet: myCadet(), ship: S.ship || null });      /* who left it: the cadet and the ship's name (no login name: the server knows whose save it is) */
-function tPickUp(i, out) { const t = TS(), p = tPlaced()[i]; t.placed.splice(i, 1); if (p.thing === 'leaf') { XY().bag = (XY().bag || 0) + 1; } else tGive(p.thing); save(); try { drawBag(); } catch (e) {} tPlacedDraw();
+function tPickUp(i, out) { const t = TS(), p = tPlaced()[i];
+  if(!p || p.room!==t.room)return out('That item is no longer here.');
+ t.placed.splice(i, 1); if (p.thing === 'leaf') { XY().bag = (XY().bag || 0) + 1; } else tGive(p.thing); save(); try { drawBag(); } catch (e) {} tPlacedDraw();
   return out(`You take ${tPName(p.thing)} back. It goes in your Bag.`); }
 /* draw what is left on things and on the floor (things put inside are hidden) */
+// Use the same positions to draw and pick up items, including those from old saves.
+const leftTargets = new Map();
+function takeLeft(p){
+  clearPick();
+  tPickUp(tPlaced().indexOf(p),msg=>{
+    const t=TS();
+    if(p.thing==='battery' && t.room==='fuel' && t.found.mop && !t.robotAwake && tHas('battery'))
+      return tSay(msg,[['Put battery in Mop',()=>{if(t.room==='fuel'&&!t.robotAwake&&tHas('battery'))tWakeMop()},1],['Keep in bag',()=>{},0]]);
+    tSay(msg);
+  });
+}
+function tapLeft(room,x,y,scale){
+  const radius=Math.max(52,Math.min(95,23/scale));
+  let best=null,dist=Infinity;
+  for(const h of leftTargets.get(room)||[]){
+    const d=Math.hypot(x-h.x,y-h.y);
+    if(d<=radius && d<=dist){best=h.p;dist=d}
+  }
+  if(!best)return false;
+  takeLeft(best);return true;
+}
 function tPlacedDraw() { if (!TALLY.api) return; TROOMS.forEach(id => { const R = TALLY.api.ROOMS[id]; if (!R) return; let svg = '';
+  const hits=[];leftTargets.set(id,hits);
   tPlaced().filter(p => p.room === id && p.how !== 'in').forEach((p, j) => { const sp = p.at && R.spots.find(s => s.id === p.at), x = sp ? (sp.box[0] + sp.box[2]) / 2 + (j % 3 - 1) * 40 : p.x, y = sp ? sp.box[1] + (sp.box[3] - sp.box[1]) * .35 : p.y, pic = TPIC[p.thing];
+    if(!Number.isFinite(x)||!Number.isFinite(y))return;
+    hits.push({p,x,y:y-30});
+    svg += '<circle cx="'+x+'" cy="'+(y-30)+'" r="43" fill="#142742" fill-opacity=".8" stroke="#ffda73" stroke-width="4"/>';
     svg += pic ? `<image href="${TALLY_IMG}${pic}.${TALLY.webp ? 'webp' : 'png'}" x="${x - 30}" y="${y - 60}" width="60" height="60" preserveAspectRatio="xMidYMax meet"/>` : p.thing === 'leaf' ? `<g transform="translate(${x} ${y - 24})"><rect x="-22" y="-22" width="44" height="44" rx="6" fill="#4fb06a" stroke="#1d5a30" stroke-width="4"/><path d="M-18 18 L18 -18" stroke="#1d5a30" stroke-width="3"/></g>` : `<g transform="translate(${x} ${y - 20})"><rect x="-46" y="-18" width="92" height="34" rx="8" fill="#fff3b0" stroke="#4a3420" stroke-width="3"/><text y="7" font-size="18" text-anchor="middle" fill="#4a3420">${esc(tPName(p.thing)).slice(0, 12)}</text></g>`; });
   const el = tLayer(id, 'tplaced', svg); if (el) { el.classList.add('dress'); el.style.cssText = 'left:0;top:0;width:2000px;height:1125px;z-index:8000'; el.querySelector('svg').innerHTML = svg; } }); }
 const tPlacedAt = (id, how) => tPlaced().filter(p => p.room === TS().room && tAlias(p.at) === tAlias(id) && p.how === how).map(p => tPName(p.thing));
@@ -11218,7 +11247,7 @@ function tGiveTo(k, who, out) { const t = TS(), chiefHere = (TTHINGS.chief && TT
 /* the main parse: true when the words were answered */
 function tDo(tk, out) { const t = TS(); let v = TVC[tk[0]], rest = tk.slice(1);
   { const all = tk.join(' ');      /* [v128] typing the right thing works as the Bag picker does: "put the battery in the robot", "plant the seeds" (before, these answered nothing) */
-    if (t.room === 'fuel' && !t.robotAwake && t.found.mop && tHas('battery') && /\bbatter(y|ies)\b/.test(all) && /\b(robot|mop|him|it|back)\b/.test(all) && /^(put|use|give|insert|fit|place|push|try)\b/.test(all)) { tWakeMop(); return true; }
+    if (t.room === 'fuel' && !t.robotAwake && t.found.mop && tHas('battery') && /\bbatter(y|ies)\b/.test(all) && /\b(robot|mop|him|it|back)\b/.test(all) && /^(put|use|give|insert|fit|place|push|try|drop)\b/.test(all)) { tWakeMop(); return true; }
     if (t.room === 'greenhouse' && !t.planted && tHas('seeds') && /\bseeds?\b/.test(all) && (/^(plant|sow)\b/.test(all) || (/^(put|use|press|push|place|drop|bury|try)\b/.test(all) && /\b(bed|soil|ground|dirt|empty|earth)\b/.test(all)))) { tPlantSeeds(); return true; } }
   if (tk[0] === 'put' && rest[0] === 'on' && tFindThing(rest.slice(1).filter(w => TSTOP.indexOf(w) < 0), ['bag', 'room']) && tFindThing(rest.slice(1).filter(w => TSTOP.indexOf(w) < 0), ['bag', 'room']).bag === 'suit') v = 'wear';
   if (tk[0] === 'pick' && rest[0] === 'up') rest = rest.slice(1);
@@ -15227,6 +15256,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     if (busy) return;
     if (els.close.classList.contains('show')) { closeUp(); return; }
     var p = toLogical(ev), x = p[0], y = p[1];
+    if (stationWalk && tapLeft(S.room,x,y,view.scale))return;
     if (y >= BAR) return;                                // the bar belongs to the game
     { var sel = rooms[S.room], small = window.innerWidth < 600; if (sel && sel._signs) for (var si = 0; si < sel._signs.length; si++) { var sg = sel._signs[si], hb = small ? sg.hitSmall : sg.hit; if (inBox(x, y, hb) && !(HOST && HOST.drawOn && !HOST.drawOn('wsign', S, sg))) { if (tapSpotId(sg.exitId)) return; } } }      // [147.1] a tap on a sign goes through its own way out
     var mk = hitMate(x, y); if (mk && HOST && HOST.mateTap) { HOST.mateTap(mk); return; }      // [124.18] a classmate
@@ -19050,9 +19080,9 @@ function applyItem(k,verb,id){
  if(!tHas(k))return tSay('Check your bag. You already left that item somewhere.');
  if((id==='chief'||a==='chief')&&verb!=='put')return tGiveTo(k,'chief',tSay);
  if(room==='common'&&['ada','teo','ravi'].includes(k)&&['cardTable','v:stools','bigScreen'].includes(id))return tjTable();
+ if(k==='battery'&&room==='fuel'&&/drumGap|robot|mop/i.test(id+' '+a)&&!t.robotAwake){if(!t.found.mop)return tMop();return tWakeMop()}
  if(verb==='give')return tSay('Try giving it to a person.');
  if(k==='keycard'&&room==='living'&&/locker/i.test(a+' '+id))return nokLocker();
- if(k==='battery'&&room==='fuel'&&/drumGap|robot|mop/i.test(id+' '+a)&&!t.robotAwake){if(!t.found.mop)return tMop();return tWakeMop()}
  if(k==='seeds'&&room==='greenhouse'&&/soil|bed1|emptyBed|earth/i.test(id+' '+a)&&!t.planted)return tPlantSeeds();
  if(verb==='put'){const how=THOLD[id]||THOLD[a]||({table:'on',shelf:'on',box:'in',seat:'on',bed:'on'})[tVisKind(id)];if(how&&!(a==='chiefLocker'&&!t.gave.locker))return tPut(k,{id},how,tSay)}
  tSay(tPLabel(k)+' stays in your bag. Try another spot or examine this one.')
@@ -19081,6 +19111,11 @@ function caseWords(raw){
  return w
 }
 function caseCommand(w,out){
+ const takeLeftWords=w.match(/^(?:take|get|pick up) (?:the |a |an )?(.+?)(?: (?:off|from) (?:the )?floor)?$/);
+ if(takeLeftWords){
+   const name=takeLeftWords[1],i=tPlaced().findIndex(p=>p.room===TS().room&&[p.thing,tPLabel(p.thing),...(TPSYN[p.thing]||[])].some(n=>n.toLowerCase()===name));
+   if(i>=0){tPickUp(i,out);return true}
+ }
  if(TS().room==='common'&&/^(?:(?:play|use|tap|read|check|open|look at|sit at|inspect) )?(?:the )?(?:card table|table|scoreboard|cards|card game)$/.test(w)){tjTable();return true}
  if(TS().room==='common'&&/^(?:use|put|place|play|set) .*cards? (?:on|at|in) (?:the )?(?:card table|table|seats?)$/.test(w)){tjTable();return true}
 
@@ -19186,8 +19221,14 @@ function touchDock(){
  dock.innerHTML='<button id="packBtn">Bag</button><button id="calls">Radio</button><button id="clueBtn">Hint</button><button id="acts">Actions ▾</button><button id="moreBtn" aria-label="More options">☰</button>';
  side.insertBefore(dock,$('say'));
  const type=document.createElement('button');type.id='writeBtn';type.textContent='Type a command';side.insertBefore(type,$('say'));
- const fold=()=>{body.removeAttribute('data-tray');body.classList.remove('writing');$('cmd').blur();kbHide();type.textContent='Type a command';$('acts').textContent='Actions ▾'};
- function tray(x){const open=body.dataset.tray===x;fold();if(!open){body.dataset.tray=x;if(x==='actions'){$('acts').textContent='Close ▴';wordsSet(true)}side.scrollTop=0}}
+ const fold=()=>{left.replaceChildren();body.removeAttribute('data-tray');body.classList.remove('writing');$('cmd').blur();kbHide();type.textContent='Type a command';$('acts').textContent='Actions ▾'};
+ const left=document.createElement('div');side.insertBefore(left,type);
+ left.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
+ function tray(x){const open=body.dataset.tray===x;fold();if(!open){body.dataset.tray=x;if(x==='actions'){$('acts').textContent='Close ▴';wordsSet(true);
+   for(const p of tPlaced().filter(p=>p.room===TS().room&&p.how!=='in')){
+     const b=document.createElement('button');b.type='button';b.className='btn';b.style.minHeight='44px';
+     b.textContent='Pick up '+tPLabel(p.thing);b.onclick=()=>{fold();takeLeft(p)};left.appendChild(b);
+   }}side.scrollTop=0}}
  $('acts').onclick=()=>tray('actions');$('moreBtn').onclick=()=>tray('more');
  $('packBtn').onclick=()=>{fold();if(!READ.open)invOpen()};
  $('calls').onclick=()=>{fold();if(!READ.open)tCall()};
