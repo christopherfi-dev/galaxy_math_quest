@@ -565,6 +565,88 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
 
 #tallyview:not([data-mode="tally"]) .deck-zoom,#tallyview:not([data-mode="tally"]) .deck-glow,body.tjobbing #tallyview .deck-zoom,body.tpicking #tallyview .deck-zoom,#tallyview:has(.rm-wrap[data-world="station"] .rm-close.show) .deck-zoom{display:none}
 #tallyview .deck-zoom{position:absolute;right:10px;top:10px;z-index:4;padding:8px 14px;min-height:42px;color:#ffefc9;background:#102038e6;border:1px solid #c7ddf56b;border-radius:24px;font:700 15px var(--body);touch-action:manipulation}
+#tallyview .deck-zoom:not(#deckMap){right:110px;min-height:44px}
+#tallyview #deckMap{width:92px;color:#ffdf91;border-color:#dcb76f;min-height:44px;padding:6px 10px}
+#deckMap svg{vertical-align:middle;margin-right:6px}
+#deckMap span{vertical-align:middle}
+#stationMap{--gold:#ffda82;--blue:#79e8fa;--gap:clamp(20px,3.8vmin,36px);box-sizing:border-box;padding:0;isolation:isolate;margin:auto;width:min(900px,94vw,132dvh);max-width:98vw;max-height:97dvh;overflow:auto;overscroll-behavior:contain;border-radius:22px;border:1.5px solid #e0b775;background-color:#0b1e36;background-image:linear-gradient(#5791c412 1px,transparent 1px),linear-gradient(90deg,#5791c412 1px,transparent 1px),radial-gradient(ellipse at 40% 35%,#1b4163,transparent 75%);background-size:23px 23px,23px 23px,100% 100%;color:#eefaff;font:700 clamp(14px,2.25vmin,20px)/1.14 system-ui,sans-serif;box-shadow:0 25px 90px #020715bb}
+#stationMap::backdrop{background:#020918b8;backdrop-filter:blur(4px)}
+#stationMap *{box-sizing:border-box}
+#stationMap .dm-head,#stationMap .dm-key,#stationMap .dm-key span,#stationMap .dm-pos{display:flex;align-items:center}
+#stationMap .dm-head{padding:clamp(6px,1.7vmin,16px) 3.4%;gap:3%;background:#101e36d9;border-bottom:1px solid #6191bb75}
+#stationMap .dm-brow{color:var(--gold);font-size:.66em;letter-spacing:.19em;text-transform:uppercase}
+#stationMap h2{margin:2px 0 0;font:bold 1.7em/1.03 Georgia,serif;color:#fff6df}
+#stationMap .dm-progress{margin-left:auto;font-size:.83em;color:#c4ddf0}
+#stationMap button{flex:none;border:1px solid #7090ab;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:#213a55;color:#fff6df;padding:0}
+#stationMap button:focus-visible,#deckMap:focus-visible{outline:3px solid #ffcf6d;outline-offset:2px}
+#stationMap .dm-pos{justify-content:center;gap:12px;color:var(--gold);padding:clamp(8px,1.8vmin,16px) 0}
+#stationMap .dm-dot{display:block;width:.65em;height:.65em;background:#ffce58;box-shadow:0 0 10px #ffc345;border-radius:50%}
+#stationMap .dm-plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(65px,14dvh,110px);gap:var(--gap);margin:0 3.4%}
+#stationMap .dm-cell{position:relative;min-width:0}
+#stationMap .dm-face{height:100%;position:relative;overflow:clip;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.32em;text-align:center;padding:3px;border:1px dashed #68859f;border-radius:12px;background:#08172a;color:#bed2e5;font-size:.93em}
+#stationMap .dm-face svg{width:1.6em;height:1.6em;flex:none;color:#85a9c8}
+#stationMap .dm-seen .dm-face{color:white;border:1.5px solid #6bdae8;background:linear-gradient(#205775,#144663);box-shadow:inset 0 0 16px #54d4ee26}
+#stationMap .dm-seen svg{color:#98f4ff}
+#stationMap .dm-here .dm-face{color:#fff0c7;background:linear-gradient(#694922,#412d21);border:2px solid var(--gold);box-shadow:0 0 17px #ffcd4740,inset 0 0 15px #fac85329}
+#stationMap .dm-here .dm-face svg{color:var(--gold)}
+#stationMap .dm-here .dm-dot{position:absolute;right:9%;top:14%}
+#stationMap .dm-here .dm-dot:after{content:'';position:absolute;inset:-4px;border:1.5px solid var(--gold);border-radius:50%;animation:dmPulse 1.7s ease-out infinite}
+@keyframes dmPulse{0%{transform:scale(.7);opacity:1}90%,100%{transform:scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){#stationMap .dm-here .dm-dot:after{animation:none}}
+#stationMap .dm-link{display:grid;place-items:center;position:absolute;color:#b5ddf6}
+#stationMap .dm-east{width:var(--gap);height:100%;left:100%;top:0}
+#stationMap .dm-south{width:100%;height:var(--gap);left:0;top:100%}
+#stationMap .dm-link.dm-door:before{content:'';background:#284d69;border:1.5px solid #99c8e3}
+#stationMap .dm-east.dm-door:before{width:100%;height:6px;border-width:1.5px 0}
+#stationMap .dm-south.dm-door:before{height:100%;width:6px;border-width:0 1.5px}
+#stationMap .dm-link svg{width:var(--gap);height:var(--gap)}
+#stationMap .dm-locked,#stationMap .dm-locked svg{color:#ff9c87}
+#stationMap .dm-vent,#stationMap .dm-vent svg{color:#9de5aa}
+#stationMap .dm-key{justify-content:center;flex-wrap:wrap;gap:7px 3.5%;padding:clamp(10px,2.4vmin,21px) 2%;font-size:.82em}
+#stationMap .dm-key span{gap:5px}
+#stationMap .dm-key svg{width:1.35em;height:1.35em}
+#stationMap .dm-key i{width:1.2em;height:.95em;background:#205775;border:1px solid #6bdae8;border-radius:3px}
+#stationMap .dm-key span:nth-child(2) i{background:#08172a;border:1px dashed #95b2ca}
+@media(max-width:700px){
+ #stationMap{width:98vw;--gap:clamp(16px,4vw,23px);font-size:clamp(13px,2.8vw,16px)}
+ #stationMap .dm-plan{margin:0 2%;grid-auto-rows:clamp(54px,13dvh,92px)}
+ #stationMap .dm-face{font-size:clamp(10px,2.72vw,15px);border-radius:8px}
+ #stationMap .dm-key{gap:7px 2.5%}
+ #tallyview #deckMap{width:74px;padding:5px}
+ #deckMap svg{width:19px;margin-right:3px}
+ #tallyview .deck-zoom:not(#deckMap){right:90px;padding:5px 8px}
+ body.onCase .place{max-width:calc(100% - 165px);font-size:16px}
+}
+@media(max-height:550px){
+ #stationMap{width:min(96vw,840px);--gap:17px;font-size:14px}
+ #stationMap .dm-plan{grid-auto-rows:max(39px,calc((95dvh - 180px)/4))}
+ #stationMap .dm-face{flex-direction:row;font-size:clamp(11px,1.85vw,15px)}
+ #stationMap .dm-here .dm-dot{right:4%;top:8%}
+ #stationMap .dm-head{padding:3px 3%}
+ #stationMap .dm-brow{display:none}
+ #stationMap .dm-pos,#stationMap .dm-key{padding:6px}
+}
+@media(max-width:365px){
+ #stationMap .dm-face{padding:1px;letter-spacing:-.3px}
+ #stationMap .dm-plan{margin:0 1.5%}
+ #stationMap .dm-progress{max-width:8em;text-align:right}
+}
+@media(max-height:450px) and (max-width:740px){
+ #stationMap .dm-face svg{display:none}
+ #stationMap .dm-face{padding:1px 3px;font-size:12px}
+ #stationMap .dm-here .dm-dot{top:0;right:1%}
+ #stationMap .dm-plan{margin:0 2%}
+ #stationMap .dm-key{gap:4px 2%}
+}
+@media(max-height:550px){
+ #stationMap .dm-here .dm-dot{right:1px;top:1px}
+ #stationMap .dm-here .dm-face{padding-inline:9px}
+ #stationMap .dm-here .dm-dot:after{inset:-2px}
+}
+@media(max-height:340px){
+ #stationMap .dm-pos,#stationMap .dm-key{padding:3px}
+}
+
 #tallyview .deck-glow{position:absolute;inset:-28px;pointer-events:none;background-position:center;background-size:cover;filter:blur(25px) brightness(.49);opacity:.84}
 #tallyview .rm-wrap[data-world="station"]{box-shadow:0 6px 24px #0209159e}
 #tallyview .boot-shade{scale:1.22 1.36}
@@ -10795,7 +10877,7 @@ function tMop() { const t = TS(); if (t.robotAwake) return tSay('The gap behind 
   if (!t.found.mop) { tFind('mop'); }
   const B = (t.pocket || []).length ? [['Try something from your Bag', tMopPick, 1]] : [];      /* [v128] choice A (was "Put in the battery") */
   tSay('In the dark gap behind the drums: a small round robot. Its eyes are shut. A name is painted on it: MOP. A little door on its back hangs open. The space inside is empty.' /* DRAFT line: main thread to check */, B); }
-function tVent() { const t = TS();
+function tVent() { const t = TS(); if(t.room==='observatory') tFind('vent');
   if (t.room === 'greenhouse') { tFind('vent'); return tSay('A vine-covered vent in the ceiling. It looks too small for a grown-up. But you could fit!', [['Climb up', () => tGoVent('observatory'), 1]]); }
   return tSay('The vent down to the Greenhouse.', [['Climb down', () => tGoVent('greenhouse'), 1]]); }
 function tGoVent(to) { if (!tBuilt(to)) return tSay(`The vent leads to the ${TNAME[to]}. Its picture is not in the game yet.`); const R = TALLY.api.ROOMS[to], sp = R.spots.find(s => s.id === 'vent'); TALLY.api.place(to, sp ? sp.stand[0] : R.start.x, sp ? sp.stand[1] : R.start.y, 'front'); tArrive(to); }
@@ -10897,7 +10979,83 @@ const tEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;'
 /* ---- light: the main power, and the two room switches (Living Quarters, Hangar). Glow paint shows only after the main lights have charged it. */
 function tLightPre() { const t0 = TS(); tDress(); Object.assign(TTHINGS.chief, TCHIEF[t0.chief === 'free' ? 'food' : 'observatory'], { img: tChiefImg(t0) }); Object.keys(TPLACE_SHOW).forEach(k => { if (TTHINGS[k]) t0.taken[k] = !TPLACE_SHOW[k](t0); }); t0.doorsOpen = !!t0.power; t0.showC = !!t0.charged; }
 function tLight() { const t0 = TS(); Object.assign(TTHINGS.chief, TCHIEF[t0.chief === 'free' ? 'food' : 'observatory'], { img: tChiefImg(t0) }); tChiefPic(); Object.keys(TPLACE_SHOW).forEach(k => { if (TTHINGS[k]) t0.taken[k] = !TPLACE_SHOW[k](t0); }); const t = TS(), want = !!t.power && !t.off[t.room]; if (want) t.charged = true; t.showC = !!t.charged; if (t.lit !== want) t.lit = want; t.doorsOpen = !!t.power; save(); { const st = document.querySelector('#tallyview .rm-stage'); if (st) { st.classList.toggle('noC', !t.showC); st.classList.toggle('noB', !t.showB); } } if (TALLY.api) { tDress(); tFaces(); TALLY.api.applyLight(); } }
+// The order here describes the physical deck. Edges, seals and names come from the game.
+const deckRows=[
+ ['observatory','listening','control','power'],
+ ['greenhouse','living','common','engine'],
+ ['water','galley','entry','fuel'],
+ ['sickbay','food','docking','hangar']
+];
+const deckSymbols={
+ map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17',
+ observatory:'M3 12l14-8 3 5-14 8z M16 3l5 8 M2 16l2-1 M12 14v3l-5 5 M12 17l5 5',
+ listening:'M3 7l14 14 M3 7a10 10 0 0 0 14 14 M10 14l7-7 M15 3a6 6 0 0 1 6 6 M13 6a5 5 0 0 1 5 5 M7 18l-3 4h9',
+ control:'M2 4h20v13H2z M8 21h8 M12 17v4 M5 11h3l2-4 3 7 2-4h4',
+ power:'M14 2L4 14h7l-1 8 10-13h-7z',
+ greenhouse:'M12 22v-8Q12 4 22 4q0 10-10 10 M12 17Q2 17 2 8q10 0 10 9 M6 22h12',
+ living:'M2 4v17 M22 10v11 M2 17h20 M2 14h20 M11 14V9h7q4 0 4 5 M9 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ common:'M5 11V7q0-3 3-3h8q3 0 3 3v4 M3 18v-6q0-3 4 0v2h10v-2q4-3 4 0v6z M6 18v2 M18 18v2',
+ engine:'M6 5h12v4H6z M8 9l-3 7h14l-3-7 M9 19v2 M15 19v2 M12 19v3 M9 5V2h6v3',
+ water:'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2z M9 15q0 2 2 3',
+ galley:'M3 3v6q0 4 6 2V3 M6 3v18 M19 21V3q-5 2-5 11h5',
+ entry:'M4 21h16 M6 21V3h12v18 M10 3v18 M14 12h1',
+ fuel:'M3 21h12 M5 21V3h9v18 M5 10h9 M14 13q3 0 3 3v1a2 2 0 0 0 4 0V8l-4-4 M21 11l-3-2V6',
+ sickbay:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+ food:'M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5 M12 12v10 M7 5l10 5v4',
+ docking:'M12 2l8 16-8-4-8 4z M9 19v2 M15 19v2',
+ hangar:'M2 21V7l10-5 10 5v14 M6 21V9h12v12 M6 12h12 M6 15h12',
+ ladder:'M6 2v20 M18 2v20 M6 5h12 M6 12h12 M6 19h12',
+ locked:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 15v2',
+ vent:'M3 4h18v16H3z M7 8h10 M7 12h10 M7 16h10',
+ door:'M2 8h20 M2 16h20',
+ close:'M6 6l12 12 M6 18L18 6'
+};
+function deckIcon(id){
+ return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+deckSymbols[id]+'"/></svg>';
+}
+let deckDialog;
+function renderDeck(){
+ const t=TS(), seen=new Set([...(t.seen||[]),t.room]);
+ let plan='', keys=new Set();
+ for(const ids of deckRows)for(const id of ids){
+   const here=id===t.room;
+   let links='';
+   for(const dir of ['e','s','d']){
+     const to=TBOARD[id][dir];
+     if(!to)continue;
+     const secret=id==='observatory'&&to==='greenhouse';
+     if(secret&&!t.found?.vent)continue;
+     const kind=secret?'vent':TSEALED[id]===to&&!t.power?'locked':dir==='d'?'ladder':'door';
+     keys.add(kind);
+     const label={vent:'Vent',locked:'Locked door',ladder:'Ladder',door:'Door'}[kind];
+     links+='<span class="dm-link dm-'+kind+' '+(dir==='e'?'dm-east':'dm-south')+'" role="img" aria-label="'+label+' to '+TNAME[to]+'">'+(kind==='door'?'':deckIcon(kind))+'</span>';
+   }
+   plan+='<div data-deck-room="'+id+'" class="dm-cell '+(here?'dm-here':seen.has(id)?'dm-seen':'')+'" '+(here?'aria-current="location"':'')+'><div class="dm-face">'+deckIcon(id)+'<span>'+TNAME[id]+'</span>'+(here?'<i class="dm-dot" aria-hidden="true"></i>':'')+'</div>'+links+'</div>';
+ }
+ deckDialog.querySelector('.dm-plan').innerHTML=plan;
+ deckDialog.querySelector('.dm-progress').textContent=deckRows.flat().filter(id=>seen.has(id)).length+' of 16 rooms visited';
+ deckDialog.querySelector('.dm-where').textContent='You are in the '+TNAME[t.room];
+ deckDialog.querySelector('.dm-key').innerHTML='<span><i></i>Visited</span><span><i></i>Unvisited</span>'+
+   Object.entries({door:'Door',ladder:'Ladder',locked:'Locked',vent:'Vent'}).filter(([k])=>keys.has(k)).map(([k,l])=>'<span class="dm-'+k+'">'+deckIcon(k)+l+'</span>').join('');
+}
+function showDeck(){
+ if(S.mode!=='tally'||!deckDialog||deckDialog.open||READ.open)return;
+ renderDeck();
+ deckDialog.showModal();
+}
+function installDeck(v){
+ const btn=document.createElement('button');
+ btn.type='button';btn.id='deckMap';btn.className='deck-zoom';btn.innerHTML=deckIcon('map')+'<span>Map</span>';
+ btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-label','Station map');btn.onclick=showDeck;v.appendChild(btn);
+ const d=deckDialog=document.createElement('dialog');d.id='stationMap';d.setAttribute('aria-labelledby','dm-title');
+ d.innerHTML='<div class="dm-head"><div><div class="dm-brow">Tally Station</div><h2 id="dm-title">Station map</h2></div><div class="dm-progress"></div><button type="button" autofocus aria-label="Close map">'+deckIcon('close')+'</button></div><div class="dm-pos"><i class="dm-dot"></i><span class="dm-where"></span></div><div class="dm-plan"></div><div class="dm-key"></div>';
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}};
+ document.body.appendChild(d);
+}
+
 function tArrive(id, from) { clearPick(); const t = TS();
+ if(deckDialog?.open===true)renderDeck();
  const growth=id==='greenhouse' && from && from!==id?greenReturn(t):'';
  setTimeout(() => { try { tCues(); } catch (e) {} }, 0); if (from === 'greenhouse' && id === 'observatory') { if (t.seen.indexOf(id) < 0) t.seen.push(id); tLight(); setPlace(); save(); return tSay('You squeeze up through the vine-covered vent. A grown-up would never fit. You climb out into the Observatory.'); } if (t.seen.indexOf(id) < 0) t.seen.push(id); tLight(); setPlace(); save();
   const first = { observatory: 'The Observatory. A glass dome full of stars.', listening: 'The Listening Room. The station\'s ear.', control: t.power?'The Control Room. The screens are humming.':'The Control Room. The screens are dark.', power: 'The Power Room.', greenhouse: 'The Greenhouse. '+(growth||(TJ().done.j14?'The soil is damp.':'It smells of dry soil.')),
@@ -11631,7 +11789,7 @@ function greenReturn(t){
  return [water?'The watered beds are full of green leaves.':light?'The seedlings under the grow-light are green now.':'',seed?'An apple sprout pokes through the soil!':''].filter(Boolean).join(' ')
 }      /* the piece swaps the open pictures itself now (openWith: the sealed doors with doorsOpen, the Hangar's space doors with launched) */
 
-function tShut(id) { const ex = tExitOf(id); if (!ex) return false; if (TS().room === 'greenhouse' && ex.to === 'observatory') tFind('vent');      /* the vent: a child fits (the secret) */
+function tShut(id) { const ex = tExitOf(id); if (!ex) return false; if (id === 'vent' || (TS().room === 'greenhouse' && ex.to === 'observatory')) tFind('vent');      /* the vent: a child fits (the secret) */
   return (TSEALED[TS().room] === ex.to && !TS().power) || !tBuilt(ex.to); }
 function tThing(k) { if (k === 'chief') return tChief(), true; if (k === 'robot') return (TS().robotAwake ? tSay('Mop. He beeps, and follows you everywhere.') : tMop()), true;
   return tSpot(k) || (tSay(tWords(k) || 'You look closely. Nothing more to see.'), true); }      /* a placed cut-out answers as its spot does (the peas, the diary, the sticky note, the plants, the first-aid kit...) */
@@ -12836,7 +12994,7 @@ function tjSpot(id) { const t = TS(), J = TJ();
 
 window.GMQ_ROOMS_HOST = { world: 'station', img: TALLY_IMG, get el() { return $('tallyview'); }, only: TROOMS, things: TTHINGS, ratio: TRATIO, 
   state: () => TS(), save: () => save(), say: (text, btns) => tSay(text, btns), spot: id => caseTap(id), thing: k => caseTap(k,true), arrive: (to, from) => tArrive(to, from), shut: id => tShut(id),
-  paused: () => !S || S.mode !== 'tally' || !!(NET && NET.moved),      /* under the box "Your game is open on another iPad" nothing moves (moved_box_test.js) */ mateTap: id => nearMateTap(id), cadet: () => myCadet(), walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
+  paused: () => !S || S.mode !== 'tally' || deckDialog?.open===true || !!(NET && NET.moved),      /* under the box "Your game is open on another iPad" nothing moves (moved_box_test.js) */ mateTap: id => nearMateTap(id), cadet: () => myCadet(), walk: () => { TALLY.said = (TALLY.said || 0) + 1; if (widget && widget.kind === 'tally') closeToy(); } };
 /* TALLY-END */
 
 /* GMQ ROOMS: start */
@@ -15512,7 +15670,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     els.glow=document.createElement('div'); els.glow.className='deck-glow';
     v.insertBefore(els.glow,els.wrap);
     els.zoom=document.createElement('button'); els.zoom.type='button'; els.zoom.className='deck-zoom';
-    v.appendChild(els.zoom);
+    v.appendChild(els.zoom); installDeck(v);
     els.zoom.onclick=function(){lens.zoom=!lens.zoom;layout();};
     els.landing=document.createElement('div'); els.landing.className='deck-destination'; els.landing.hidden=true;
     els.stage.appendChild(els.landing);
@@ -19111,6 +19269,7 @@ function caseWords(raw){
  return w
 }
 function caseCommand(w,out){
+ if(/^(?:(?:open|show|see|view|check|look at) )?(?:the )?(?:station |tally |tally station )?map$/.test(w)){showDeck();return true}
  const takeLeftWords=w.match(/^(?:take|get|pick up) (?:the |a |an )?(.+?)(?: (?:off|from) (?:the )?floor)?$/);
  if(takeLeftWords){
    const name=takeLeftWords[1],i=tPlaced().findIndex(p=>p.room===TS().room&&[p.thing,tPLabel(p.thing),...(TPSYN[p.thing]||[])].some(n=>n.toLowerCase()===name));
