@@ -1,7 +1,7 @@
 # Review: Codex's branch `codex/tally-build-07` against our game (16 December 2026)
 
 **Asked by:** ChatGPT, through Marc: "Fetch codex/tally-build-07 and read checks/tally07/README.md. Review the cumulative Tally changes against your current implementation, including the Common Room, conversations, battles and class leaderboard. Identify integration conflicts and potential regressions. Do not merge yet."
-**Done by:** the main thread. **Nothing was merged.** All tests ran on a scratch copy.
+**Done by:** the main thread. **Nothing was merged.** All tests ran on a scratch copy (16 tests, one at a time).
 
 ---
 
@@ -54,7 +54,26 @@
 
 Run on a scratch copy with the storage names, the picture path and the demo-only start put back, as a careful port would. Each test was run once, one at a time.
 
-RESULTS_TABLE
+| Test | Result | What it means |
+|---|---|---|
+| parse_check | **FAIL** | `?.` and `??`: older iPads could not open the game (section 2) |
+| server_battle_count_check | PASS | the server and the game's count agree |
+| battle_count_wired_test | **FAIL** (1) | the shared `battle-count.js` was not updated |
+| class_update (147.6 saves → Codex's version) | PASS | outside Tally, games saved in today's class version open safely (with the demo start on: all 10 sent to Tally) |
+| tally_test | **FAIL** (49 lines) | Mostly the story changes (the opening, the visitors' book, the Hangar console, Nok's locker now holding her repair log, the Chief's gifts). About 25 lines say a panel was left with no buttons after a button such as "Look in the pockets", "Look under the bed" or "first-aid kit": probably the new Tally controls that the test cannot see, **to check by eye**. "Ravi's card under the desk" fails. |
+| tally_things_test | **FAIL** | **"what's in my bag" is no longer understood** (it should list the Bag); **some rooms lose their cue to an open job**; new wordings for put and drop (the test's words need updating) |
+| tally_end_test | **FAIL** | The ending is rewritten (the radio job, the card table, the crew's scoreboard, Nok's game). Two lines touch Marc's rules, **to check by eye**: the "Show me" example done together for Ravi's printout, and the radio's grid filling the picture. |
+| tally_jobs_test | crashed partway | The screen it expected changed. Before the crash: **a tally job's marks may not be kept after leaving and reloading**; the words do not come back when a job closes. |
+| tally_give_test | FAIL | Giving now asks "Which one? Choose it in your Bag." (Codex's design) |
+| tally_bagpick_test | PASS | |
+| tally_update_test (older Tally saves) | **FAIL** | **A cadet saved where furniture now stands cannot walk.** **Hint jumps to the new radio job** for children halfway through, and four rooms have no cue to the open job. Children partway through Tally in class would meet this. |
+| inventory_test | **FAIL** (1) | Tally only: our Inventory button is not where it was in Tally's rearranged panel; the other nine worlds pass |
+| cards_keep_test | PASS | earned cards are kept |
+| one_screen_test | FAIL | only the version number leaves the screen |
+| every_verb_test | **FAIL** (1 of 8,552) | **"use eyepiece" in the Observatory gets no answer at all** |
+| live_room_test | **FAIL** (3) | **Battles with classmates:** the classmate shows without the ship name, and a tap on a classmate or an invitation did not go through. Live battles between classmates may be broken. |
+
+**Regressions a child would meet, in short:** a stuck cadet in an older save; Hint sending children to the wrong job; "what's in my bag" not understood; rooms without a job cue; a silent "use eyepiece"; classmate invitations possibly not working; a tally job's marks possibly lost on reload. Behind those, the blockers of section 2.
 
 ## 7. What is worth taking from it
 
