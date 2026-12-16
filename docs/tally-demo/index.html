@@ -1,4 +1,18 @@
 <meta charset="utf-8"><style>
+#tjob .scope08,#tjob .photo08{box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden;background:#040b16;border-radius:15px;container-type:size}
+#tjob .photo08 img{width:100%;height:100%;object-fit:contain}
+#tjob .lens08{display:grid;place-items:center;width:min(100cqw,100cqh);aspect-ratio:1;max-width:100%;max-height:100%;border-radius:50%;box-sizing:border-box;border:5px solid #dca954;overflow:hidden;color:#fff;background:#000}
+#tjob .lens08 img{width:100%;height:100%;object-fit:contain}
+#tjob .lens08.square08{border-radius:4px;border:1px solid #436273}
+#toy .pad08{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#toy .pad08 .btn{font-size:clamp(14px,1.5vw,20px);padding:5px;white-space:normal;min-height:46px;margin:0}
+#toy .pad08 button:disabled{opacity:.48;cursor:default}
+#tjob .talk08{position:relative;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center;flex:1;gap:8%;background:radial-gradient(ellipse at center,#294566 0%,#0d1d31 75%);border-radius:10px}
+#tjob .talk08 canvas,#tjob .talk08 img{position:absolute;top:2%;left:5%;width:90%;height:96%;max-width:90%;object-fit:contain}
+#tjob .tGuest[aria-pressed=true]{border:2px solid #ffcf6d;background:#265073}
+#tjob .coursePick svg{border-radius:50%;overflow:hidden}
+
+
 #tjob .tSupper,#tjob .board07{width:100%;height:100%;box-sizing:border-box;overflow:auto;display:flex;flex-direction:column;align-items:stretch;background:#081a2c;color:#f5f3e9;border:1px solid #466786;border-radius:14px;padding:12px;gap:10px}
 #tjob .tSupper img{display:block;object-fit:contain;min-height:0;flex:1;width:100%;border-radius:9px}
 #tjob .tSeats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -10848,6 +10862,7 @@ function tWords(id) { { const o = tPowW(String(id || '').replace(/^v:/, '')); if
 
 /* ---- a tap on a spot. Returns true when the game has answered. */
 function tSpot(id0) {
+  if(TS().room==='entry'&&['leftFrame','frames','v:frames'].includes(id0))return tPhoto08();
   if(TS().room==='observatory' && /^(?:v:)?(?:telescope|eyepiece|gear)$/.test(id0))return caseScope();
  if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.slice(2)]) return tSpot(TVTAP[TS().room + '.' + id0.slice(2)]); if (/^v:/.test(id0 || '') && tVisGone(id0)) { const c = tVisCover(id0); return tSay(`Nothing there now: you took ${tPName(c.k)}.${tPlacedWords(id0)}`), true; }
   if (/^v:/.test(id0 || '')) { const C = tChoices(id0); return tSay(tVSays(id0) + tHint(id0, C), C), true; } const t = TS(), api = TALLY.api, B = [], id = tExitOf(id0) ? id0 : tAlias(id0); if (TLOOSE[id] && tLooseGone(id)) return tSay(`Nothing there now: you took ${tPName(TLOOSE[id].k)}.${tPlacedWords(id)}`), true; if (!tExitOf(id0) && tjSpot(id)) return true;      /* [v114] the jobs */
@@ -11787,7 +11802,9 @@ const THINT = {
   'sickbay.pillow': 'It feels lumpy. Something small and flat is under it.', 'sickbay.trayTable': 'When you bump it, something small rolls about underneath.' };      /* checked by the main thread, 8 December (every hint in this table) */
 const tHint = (id, btns) => { if(TS().room==='listening'&&TS().found.ravi&&id==='desk')return ''; if (!(btns || []).some(b => b[3] !== 'c')) return ''; const it = tVis(id), h = THINT[TS().room + '.' + (it ? it.id : id)] || THINT[TS().room + '.' + tAlias(id)]; return h ? ' ' + h : ''; };
 /* look <prep> <thing>: the one place that answers every looking word */
-function tLookAt(prep, m, out) { const t = TS(), id = m.spot.id, it = tVis(id), part = m.spot.part, base = part || id, words = (it ? it.words : [tSName(id) || ''].concat((TVSYN[t.room] || {})[id] || [])).concat(TSYN[id] || TSYN[tAlias(id)] || []).join(' ').toLowerCase();
+function tLookAt(prep, m, out) {
+ if(TS().room==='entry'&&(!prep||prep==='at')&&['leftFrame','frames','v:frames'].includes(m.spot.id))return tPhoto08();
+  const t = TS(), id = m.spot.id, it = tVis(id), part = m.spot.part, base = part || id, words = (it ? it.words : [tSName(id) || ''].concat((TVSYN[t.room] || {})[id] || [])).concat(TSYN[id] || TSYN[tAlias(id)] || []).join(' ').toLowerCase();
   if (it && tVisGone(id)) { const c = tVisCover(id); return out(`Nothing there now: you took ${tPName(c.k)}.${tPlacedWords(id)}`), true; }      /* [v123.1] a painted thing the child took */
   if (prep === 'at' && it && t.room === 'power' && !t.power && (it.id === 'gauges' || it.id === 'board')) return tjBoard0(), true;      /* [v125] */
   if (prep === 'at') { if (it) { const C = tChoices(id); return out(tVSays(id) + tHint(id, C), C), true; } return null; }      /* null: the spot's own tap */
@@ -11927,6 +11944,9 @@ function tOnFace(q, w, h, inner) { const [A, B, C, D] = q, X = [(B[0] - A[0] + C
   return `<g transform="matrix(${(X[0] / w).toFixed(4)} ${(X[1] / w).toFixed(4)} ${(Y[0] / h).toFixed(4)} ${(Y[1] / h).toFixed(4)} ${m[0].toFixed(1)} ${m[1].toFixed(1)})">${inner}</g>`; }
 function tFaces() { if (!TALLY.api) return; try { tCues(); } catch (e) {} try { tPlacedDraw(); } catch (e) {} const R = TALLY.api.ROOMS;
   TROOMS.forEach(id => { const room = R[id]; if (!room) return; let svg = '', z = 4;
+    if(id==='entry'){
+      svg+=tOnFace([[402,289],[441,257],[449,338],[411,374]],80,100,`<rect width="80" height="100" fill="#1a2a3c"/><image href="${TALLY_IMG}tally/crew-photo.webp" y="14" width="80" height="72" preserveAspectRatio="none"/>`);
+    }
     if(id==='common' && TJ().done.launch){
       svg+='<g transform="translate(557 181)"><rect width="215" height="124" rx="9" fill="#0c2436"/><text x="107" y="54" text-anchor="middle" font-size="29" fill="#f9d586" font-weight="700">CLASS</text><text x="107" y="91" text-anchor="middle" font-size="29" fill="#fff">SCORES</text></g>';
     } else if(id==='common' && TJ().table){
@@ -11965,6 +11985,7 @@ function tFaces() { if (!TALLY.api) return; try { tCues(); } catch (e) {} try { 
 function tLayer(id, cls, svg) { const el = TALLY.api.roomEls[id]; if (!el) return null; let d = el.querySelector('.t-' + cls); if (!d) { d = document.createElement('div'); d.className = cls + ' t-' + cls; d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + svg + '</svg>'; el.appendChild(d); } return d; }
 function tDress(){
  const t=TS(),root=$('tallyview');
+ t.crewAtTable08=!!t.jobs?.done?.launch;
  root.classList.toggle('bedsGreen',!!t.greenBeds);
  root.classList.toggle('lampGreen',!!t.greenLamp);
  root.classList.toggle('cellReady',!t.taken.battery&&!t.robotAwake);
@@ -13367,6 +13388,7 @@ function tTableExit(){
 }
 function tTableArrive(){
  if(!TJ().done.launch)return;
+ TS().crewAtTable08=true;
  if(TALLY.api?.place){TALLY.api.place('common',958,836,'left');tLight();TALLY.api.refresh()}
  else TS().room='common';
  if(!TS().seen.includes('common'))TS().seen.push('common');
@@ -13378,16 +13400,57 @@ function tCrewChoices(){
  return `<button type="button" class="tGuest" data-chair="${k}"><b>${TCREW07[k].name}</b><small>${half?'Resume round '+half.round:s.last?'You '+(s.last==='draw'?'drew':s.last)+' last time':'Meet at the table'}</small></button>`
  }).join('')
 }
-function tRoomArtwork(){
- return `<section class="tSupper"><img src="${TALLY_IMG}r07_lit_2360.jpg" alt="The card table in Tally’s Common Room" id="tRoomScene"><div class="tSeats">${tCrewChoices()}</div></section>`
+// Tally art from Marc's batch. Keep a separate sprite per pose, keyed on a canvas at display time.
+const poses08=['front','left','right','back','talk','cards'];
+function tPose08(canvas,key,pose){
+ const index=poses08.indexOf(pose);
+ if(!canvas||!['ada','teo','ravi'].includes(key)||index<0||typeof Image==='undefined')return;
+ const sheet=new Image();
+ sheet.onload=()=>{
+  if(!canvas.isConnected)return;
+  const w=Math.floor(sheet.naturalWidth/3),h=Math.floor(sheet.naturalHeight/2);
+  const layer=document.createElement('canvas');layer.width=w;layer.height=h;
+  const ctx=layer.getContext('2d');
+  ctx.drawImage(sheet,(index%3)*w,Math.floor(index/3)*h,w,h,0,0,w,h);
+  const pix=ctx.getImageData(0,0,w,h),rgba=pix.data;
+  let left=w,top=h,right=0,bottom=0;
+  for(let k=0;k<rgba.length;k+=4){
+   const r=rgba[k],g=rgba[k+1],b=rgba[k+2],spill=Math.min(r,b)-g;
+   if(spill>38){
+    rgba[k+3]=Math.max(0,255-(spill-38)*1.52);
+    rgba[k]=Math.max(0,r-spill+30);rgba[k+2]=Math.max(0,b-spill+30)
+   }
+   if(rgba[k+3]>180){
+    const x=(k/4)%w,y=Math.floor(k/4/w);
+    left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);
+   }
+  }
+  if(right<=left||bottom<=top)return;
+  ctx.putImageData(pix,0,0);canvas.width=right-left+1;canvas.height=bottom-top+1;
+  canvas.getContext('2d').drawImage(layer,-left,-top);canvas.hidden=false
+ };
+ sheet.src=TALLY_IMG+'tally/'+key+'-poses.webp'
 }
-function tSeatButtons(handler){
- for(const b of document.querySelectorAll('[data-chair]'))b.onclick=()=>handler(b.dataset.chair);
- const target=$('tRoomScene');
- if(target&&target.tagName==='IMG'){
-  const art=new Image();art.onload=()=>{if(target.isConnected)target.src=art.src};
-  art.src=TALLY_IMG+'rescue-08-one-more-game.png';
+function tPhoto08(){
+ tjOpen('<div class="photo08"><img src="'+TALLY_IMG+'tally/crew-photo.webp" alt="Teo, Ada, Chief Nok and Ravi in the Entry Hall"></div>',
+ '<p class="eyebrow">Entry Hall · Crew photo</p><p class="q">From left to right</p><p>Pilot Teo<br>Commander Ada<br>Chief Nok<br>Ravi, the radio operator</p>'+tjBtn('tjleave','Back to the hall'),'crewphoto');
+ tjOn('tjleave',()=>tjClose());return true
+}
+
+
+function tRoomArtwork(key='',pose='talk'){
+ const picture=key&&key!=='nok'
+ ? `<div class="talk08"><canvas hidden id="portrait08" data-who="${key}" data-pose="${pose}" aria-label="${TCREW07[key].name}"></canvas></div>`
+ : `<img src="${TALLY_IMG}tally/rescue-08-one-more-game.webp" alt="Ada, Nok, Teo and Ravi at the card table" id="tRoomScene">`;
+ return `<section class="tSupper">${picture}<div class="tSeats">${tCrewChoices()}</div></section>`
+}
+function tSeatButtons(handler,selected=''){
+ for(const b of document.querySelectorAll('[data-chair]')){
+  b.onclick=()=>handler(b.dataset.chair);
+  if(selected)b.setAttribute('aria-pressed',String(b.dataset.chair===selected))
  }
+ const c=$('portrait08');
+ if(c&&c.tagName==='CANVAS')tPose08(c,c.dataset.who,c.dataset.pose);
 }
 function tTablePanel(left,heading,line,actions){
  tTableClose();
@@ -13422,8 +13485,8 @@ function tCrewOffer(k){
  const hello=half?'Our game is waiting.':s.last==='won'?'You beat me last time. Another game?':s.last==='lost'?'Want a rematch?':s.last==='draw'?'We tied! Let’s settle it.':p.line;
  const cost=free?'Free game with Nok.':batLeft()>0?'One battle when you finish. '+batWords(batLeft()):'No battles left. Earn another by doing more jobs.';
  const actions=free||batLeft()>0?[[ 'go07',half?'Resume game':'Play '+p.voice,()=>tCrewPlay(k) ]]:[];
- tTablePanel(tRoomArtwork(),p.name,'“'+hello+'” '+cost,actions.concat([['chat07','Talk',()=>tCrewChat(k),1],['back07','Back to the table',()=>tTableHome(),1]]));
- tSeatButtons(tCrewOffer)
+ tTablePanel(tRoomArtwork(k,'cards'),p.name,'“'+hello+'” '+cost,actions.concat([['chat07','Talk',()=>tCrewChat(k),1],['back07','Back to the table',()=>tTableHome(),1]]));
+ tSeatButtons(tCrewOffer,k)
 }
 function tCrewPlay(k){
  if(!Object.hasOwn(TCREW07,k)||GMQBattleOwn.isOpen()||!tAtTable()&&!(k==='nok'&&TJ().done.j15))return;
@@ -13479,8 +13542,8 @@ function tCrewChat(k){
    show(said?repeat:answer)
   },1]);
   const back=['back07','Back to the table',()=>tTableHome(),1];
-  tTablePanel(tRoomArtwork(),p.name,'“'+text+'”',extra.length?extra.concat([back]):choices.concat([['duel07','Play '+p.voice,()=>tCrewOffer(k)],back]));
-  tSeatButtons(tCrewChat)
+  tTablePanel(tRoomArtwork(k),p.name,'“'+text+'”',extra.length?extra.concat([back]):choices.concat([['duel07','Play '+p.voice,()=>tCrewOffer(k)],back]));
+  tSeatButtons(tCrewChat,k)
  };
  show(k==='ravi'&&m.voyage?(m.voyage==='yes'?'There’s my pilot. I kept your seat.':'Still listening, just as you suggested.'):greeting)
 }
@@ -13932,7 +13995,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       ]
     },
     common: {   // Stardust R07, Common Room (Marc's pictures; measured 30 November)
-      name: 'Common Room', dark: 'r07_dark', lit: 'r07_lit', big: 2360,
+      name: 'Common Room', dark: 'r07_dark', lit: 'r07_lit', big: 2360, alt:{flag:'crewAtTable08',lit:'tally/common-room-crew',dark:'tally/common-room-crew'},
       lamps: [[60,424],[408,167],[694,119],[1303,119],[1588,165],[1938,422]],
       depth: { yBack: 431, hBack: 175, yFront: 990, hFront: 300 },
       dimFilter: 'brightness(.6) saturate(.75) sepia(.18)', litFilter: 'none',
@@ -15337,7 +15400,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
   }
 
   // ---------- pictures ----------
-  function bgSrc(name, bigW) { var big = view.scale * (window.devicePixelRatio || 1) > 0.62; return IMG + name + '_' + (big ? bigW : 1180) + (webp ? '.webp' : '.jpg'); }
+  function bgSrc(name, bigW) { if(stationWalk&&name==='tally/common-room-crew')return IMG+name+'.webp'; var big = view.scale * (window.devicePixelRatio || 1) > 0.62; return IMG + name + '_' + (big ? bigW : 1180) + (webp ? '.webp' : '.jpg'); }
   function sprSrc(name) { return IMG + name + (webp ? '.webp' : '.png'); }
   function makeSprite(name, ratio) {
     var d = document.createElement('div'); d.className = 'spr'; d.dataset.art=name;
@@ -20241,23 +20304,41 @@ function touchDock(){
  const observer=new MutationObserver(()=>{if(!$('toy').hidden)fold()});observer.observe($('toy'),{attributes:true,attributeFilter:['hidden']});
 }
 
-function tScopeView(i){
- const stars=Array.from({length:160},(_,n)=>'<circle cx="'+((n*293%509)-254)+'" cy="'+((n*n*7+37*n)%503-251)+'" r="'+(n%9===0?2:0.9)+'" fill="#ecf8ff"/>').join('');
- const target=[
- '<g fill="#fff4ba">'+[[0,20],[-68,14],[62,-10],[112,-36],[-125,-58],[-35,74],[26,94]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -13 L2 -2 12 0 2 2 0 13 -2 2 -12 0 -2 -2Z"/>`).join('')+'</g>',
- '<circle r="96" fill="#cac6bd"/><g fill="#898a92" stroke="#e5dece" stroke-width="2"><circle cx="-42" cy="-24" r="26"/><circle cx="-19" cy="-6" r="14"/><circle cx="38" cy="19" r="19"/><circle cx="17" cy="-59" r="11"/><circle cx="-32" cy="60" r="9"/></g>',
- '<circle r="96" fill="#358cd8"/><path fill="#91cb88" d="M-86 -41 Q-38 -109 4 -77 L-8 -37 26 -20 -15 1 -43 -24Z M14 16 L66 -42 83 18 40 42 18 83Z"/><path fill="none" stroke="#fff" opacity=".6" stroke-width="8" d="M-73 -43 Q-12 -22 77 -45 M-75 32 Q-28 60 54 43"/>'
- ][i];
- return stars+target;
+const SCOPE08=[
+ ['01-stars','Star field','Three bright stars make a triangle. Can you find the little golden star nearby?','Follow the dark line of dust behind the triangle.','The stars are still in the same pattern. Which one looks gold?'],
+ ['02-moon','Grey moon','Two round holes stand out on this moon. Can you find them?','The two big craters touch. Which one has a brighter edge?','See how the smaller crater cuts into the larger one?'],
+ ['03-nourish','Blue planet','Two green islands in blue water. Who lives there?','One island curls around a bay. Can you see the other island?','Look at the pale water along the shore. Where could a ship land?'],
+ ['04-spiral','Spiral galaxy','Can you follow a curved arm all the way around the bright centre?','Look for the small pink spots along the arms.','Dark dust winds between the bright bands of stars.'],
+ ['05-nebula','Cloud of dust','Do you see two tall shapes reaching up into the cloud?','There are bright blue stars above the two tips.','Look for the bright edges where the starlight hits the dust.'],
+ ['06-pair','Two galaxies','One looks round. The other looks almost flat. Can you find them both?','Can you trace the faint bridge of light between them?','Follow the long curve from one galaxy toward the other.'],
+ ['07-deep-field','Deep space','Some of these tiny lights are whole galaxies. How many shapes do you see?','Can you find a thin blue arc above the golden lights?','Look for a tiny spiral near the bright group.'],
+ ['08-ice','Icy moon','Long red lines cross the ice. Can you find the dark mark?','Where do the lines meet? Look for a piece of broken ice.','One piece of ice has shifted. Can you follow its edge?']
+];
+function tScopePath(i,z=0){return TALLY_IMG+'tally/sky-'+SCOPE08[i][0]+'-'+'ABC'[z]+'.webp'}
+function tScopeView(i){return '<image href="'+tScopePath(i)+'" x="-148" y="-148" width="296" height="296"/>'}
+function caseScope(i=0,z=0,square=false){
+ const count=SCOPE08.length;
+ i=(i+count)%count; z=Math.max(0,Math.min(2,Number(z)||0));
+ const row=SCOPE08[i],known=i===2&&TJ().done.j13;
+ const title=known?'Nourish':row[1],label=['Wide view','Close view','Extreme close-up'][z];
+ const note=known&&!z?'Nourish. Two green islands in blue water, just as the voice on the desk radio said.':row[2+z];
+ const screen=`<div class="scope08"><div class="lens08${square?' square08':''}"><img id="view08" src="${tScopePath(i,z)}" alt="${title} · ${label}"><span hidden id="skyError08">This view could not load.</span></div></div>`;
+ const controls=`<p class="eyebrow">Telescope · ${i+1} of ${count}</p><p class="q">${title}</p><p class="note">${label}</p><p class="q">${note}</p>
+ <div class="pad08">${tjBtn('panLeft','← Turn left',1)}${tjBtn('panRight','Turn right →',1)}
+ ${tjBtn('less08','Zoom out',1)}${tjBtn('magnify','Zoom in')}
+ ${tjBtn('field08',square?'Eyepiece':'Full image',1)}${tjBtn('tjleave','Step back',1)}</div>`;
+ tjOpen(screen,controls,'scope');
+ const pic=$('view08');
+ if(pic)pic.onerror=()=>{if(pic.isConnected){pic.hidden=true;$('skyError08').hidden=false}};
+ if($('magnify'))$('magnify').disabled=z===2;
+ if($('less08'))$('less08').disabled=z===0;
+ tjOn('panLeft',()=>caseScope(i-1,z,square));tjOn('panRight',()=>caseScope(i+1,z,square));
+ tjOn('magnify',()=>caseScope(i,z+1,square));tjOn('less08',()=>caseScope(i,z-1,square));
+ tjOn('field08',()=>caseScope(i,z,!square));tjOn('tjleave',()=>tjClose());
+ if(z<2&&typeof Image!=='undefined'){const next=new Image();next.src=tScopePath(i,z+1)}
+ return true
 }
-function caseScope(i=0,zoom=false){
- const known=!!TJ().done.j13;
- const notes=['A cloud of stars. Even the faintest ones stay in the same pattern.', 'Round pits cover this little moon. Can you spot two that overlap?',known?'Nourish. Two green islands in blue water, just as the voice on the desk radio said.':'Two green islands in blue water. Who lives there?'];
- const target=tScopeView(i),stars='';
- const svg=`<svg width="100%" height="100%" viewBox="-260 -260 520 520" role="img" aria-label="${notes[i]}"><defs><clipPath id="fieldLens"><circle r="232"/></clipPath><radialGradient id="shade" cx=".25" cy=".28" r=".74"><stop stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#02091f" stop-opacity=".86"/></radialGradient></defs><circle r="239" fill="#060f26" stroke="#dba957" stroke-width="8"/><g clip-path="url(#fieldLens)"><g transform="scale(${zoom?1.85:1})"><g transform="translate(${20*i} 0)">${stars}</g>${target}${i?'<circle r="96" fill="url(#shade)"/>':''}</g></g></svg>`;
- tjOpen(tjSheet(svg,'tjscreen'),'<p class="eyebrow">Observatory · Telescope</p><p class="q">'+notes[i]+'</p><div class="row">'+tjBtn('panLeft','← Turn left',1)+tjBtn('panRight','Turn right →')+tjBtn('magnify',zoom?'Zoom out':'Zoom in',1)+tjBtn('tjleave','Step back',1)+'</div>','scope');
- tjOn('panLeft',()=>caseScope((i+2)%3,zoom));tjOn('panRight',()=>caseScope((i+1)%3,zoom));tjOn('magnify',()=>caseScope(i,!zoom));tjOn('tjleave',()=>tjClose());return true
-}
+
 function inDishRing(b,x,y){
  const dx=x-(b[0]+b[2])/2,dy=y-(b[1]+b[3])/2;
  return Math.hypot(dx/((b[2]-b[0])/2+24),dy/((b[3]-b[1])/2+24))<=1
