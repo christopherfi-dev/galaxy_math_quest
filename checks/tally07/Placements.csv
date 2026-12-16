@@ -1,0 +1,40 @@
+﻿room,target,rel,name,command
+Listening Room,desk,on,the desk,put battery on the desk
+Control Room,v:greenBox,in,the green case,put battery in the green case
+Control Room,drawer,in,the drawer,put battery in the drawer
+Control Room,v:chairs,on,the chair,put battery on the chair
+Power Room,spareBox,in,the spare box,put battery in the spare box
+Living Quarters,chiefLocker,in,Chief's locker,put battery in Chief's locker
+Living Quarters,lockers,in,the lockers,put battery in the lockers
+Living Quarters,v:shelvesLeft,on,the shelf by the left bunks,put battery on the shelf by the left bunks
+Living Quarters,v:shelvesRight,on,the shelf by the right bunks,put battery on the shelf by the right bunks
+Living Quarters,bunks,on,the bunks,put battery on the bunks
+Living Quarters,ravisBunk,on,the messy bunk,put battery on the messy bunk
+Living Quarters,neatBunk,on,the neat bunk,put battery on the neat bunk
+Common Room,v:sideTable,on,the side table,put battery on the side table
+Common Room,seat1,on,the left seat,put battery on the left seat
+Common Room,seat2,on,the middle seat,put battery on the middle seat
+Common Room,seat3,on,the right seat,put battery on the right seat
+Common Room,v:stools,on,the stool,put battery on the stool
+Common Room,cardTable,on,the card table,put battery on the card table
+Galley,sink,in,the sink,put battery in the sink
+Galley,fridge,in,the fridge,put battery in the fridge
+Galley,v:drawer,in,the drawer,put battery in the drawer
+Galley,tinShelf,on,the tin shelf,put battery on the tin shelf
+Galley,v:counter,on,the counter,put battery on the counter
+Galley,table,on,the table,put battery on the table
+Entry Hall,bench,on,the left bench,put battery on the left bench
+Entry Hall,bench2,on,the right bench,put battery on the right bench
+Sick Bay,cupboard,in,the first-aid cupboard,put battery in the first-aid cupboard
+Sick Bay,sink,in,the sink,put battery in the sink
+Sick Bay,bed,on,the bed,put battery on the bed
+Sick Bay,v:mattress,on,the mattress,put battery on the mattress
+Sick Bay,v:trayTable,on,the bedside table,put battery on the bedside table
+Sick Bay,medShelf,on,the medicine shelf,put battery on the medicine shelf
+Sick Bay,v:step,on,the step,put battery on the step
+Food Storage,shelf,on,the back shelf,put battery on the back shelf
+Food Storage,sortShelf,on,the sorting shelf,put battery on the sorting shelf
+Food Storage,v:shelfFrontLeft,on,the shelf by the left wall,put battery on the shelf by the left wall
+Food Storage,v:shelfFrontRight,on,the shelf by the right wall,put battery on the shelf by the right wall
+Docking Bay,crate,on,the packing crates,put battery on the packing crates
+Docking Bay,welcomeCrate,on,the welcome crate,put battery on the welcome crate

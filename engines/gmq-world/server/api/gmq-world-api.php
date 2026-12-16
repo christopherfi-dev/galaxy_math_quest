@@ -131,7 +131,7 @@ if ($hdr !== '' && preg_match('/^[A-Za-z0-9,-]{22,128}$/', $hdr)) { ini_set('ses
 /* [0.4.5] a call that carries the token uses only the token: no log-in cookie is read or sent. Before, PHP answered the game's call with a cookie
    for the cadet's log-in, and in the same browser it replaced the Desk's cookie (same name, same folder): the Desk then asked to log in again
    (Marc, 7 December: "it shows briefly like classes and then ... not the teacher password"). The game keeps working by its token. */
-session_set_cookie_params(['lifetime' => $HOURS * 3600, 'path' => $cpath, 'secure' => $https, 'httponly' => true, 'samesite' => !empty($CONFIG['allow_origin']) && $https ? 'None' : 'Lax']);
+if (ini_get('session.use_cookies')) session_set_cookie_params(['lifetime' => $HOURS * 3600, 'path' => $cpath, 'secure' => $https, 'httponly' => true, 'samesite' => !empty($CONFIG['allow_origin']) && $https ? 'None' : 'Lax']);
 session_start();
 
 $raw = file_get_contents('php://input') ?: '';
@@ -272,7 +272,7 @@ function needStudent(): array {
 function newest(array $s): bool { return empty($s['login']) || hash_equals((string)$s['login'], (string)($_SESSION['lg'] ?? '')); }
 /* what every cadet answer carries: the game, its count of saves, and news from battles while the cadet was away */
 function cadetOut(array $s, array $class, array $more = []): array {
-    return ['ok' => true, 'name' => $s['name'], 'class' => $class['name'] ?? '', 'state' => $s['state'], 'rev' => (int)($s['rev'] ?? 0), 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'ai' => aiOn(),
+    return ['ok' => true, 'tally_names' => ($class['show'] ?? 'cadet') !== 'ship', 'name' => $s['name'], 'class' => $class['name'] ?? '', 'state' => $s['state'], 'rev' => (int)($s['rev'] ?? 0), 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'ai' => aiOn(),
         'names' => $class['names'] ?? 'approve', 'share' => shareOf($class), 'news' => array_values($s['news'] ?? []), 'version' => VERSION,
         'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at']), 'bring' => bringable($s),      // [0.4.2]
         'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))] + $more;      // [0.4] the game shows the same count      // the page may send this iPad's own game as the first save
@@ -322,10 +322,15 @@ if ($action === 'join') {
 if ($action === 'logout') { $_SESSION = []; session_destroy(); out(['ok' => true]); }
 
 /* everything below needs a cadet who is logged in, or the teacher */
-if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 'deck', 'rivals', 'battle_start', 'battle_accept', 'battle_cancel', 'battle_end', 'news_seen', 'test_starter', 'ship_offer', 'ship_pick', 'room', 'invite', 'invite_cancel', 'invite_answer', 'live', 'live_move', 'live_leave', 'live_end', 'near'], true)) {
+if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 'deck', 'rivals', 'battle_start', 'battle_accept', 'battle_cancel', 'battle_end', 'news_seen', 'test_starter', 'ship_offer', 'ship_pick', 'room', 'invite', 'invite_cancel', 'invite_answer', 'live', 'live_move', 'live_leave', 'live_end', 'near', 'tally_scores'], true)) {
     $code = (string)($_SESSION['class'] ?? ''); $id = (string)($_SESSION['id'] ?? ''); needStudent();
     $class = readJson(classPath($code)) ?? ['name' => '']; $path = studentPath($code, $id);
 
+    if ($action === 'tally_scores') {
+        require_once __DIR__ . '/gmq-world-live.php';
+        require_once __DIR__ . '/gmq-world-tally.php';
+        out(tallyClassScores($code, $id, $class));
+    }
     if ($action === 'load') { $s = needStudent(); out(cadetOut($s, $class, ['newest' => newest($s)])); }
 
     if ($action === 'claim') {                                     // "Bring my game to this iPad": this log in becomes the one that saves, and takes the newest game
