@@ -18,7 +18,7 @@ with sync_playwright() as p:
   elif a.is_file():r.fulfill(path=a)
   else:r.abort()
  t.route('**/*',route)
- t.set_default_timeout(2600);t.goto('http://localhost:8492/tally-demo/')
+ t.set_default_timeout(2600);t.goto('http://localhost:8492/tally-demo/',timeout=15000)
  e=t.evaluate
  def tap(x):t.locator(x).first.tap()
  def num(x,n):t.locator(x).fill(str(n))
@@ -38,13 +38,23 @@ with sync_playwright() as p:
   e('READ.on=false;window.GMQ_NO_CARDPOP=true');tap('#cadpick button');t.wait_for_timeout(420)
   e('TS().seed='+str(seed))
   def start_power():
-   job('power',"caseTap('board')");tap('#reportNow')
+   if seed==66:
+    job('power', "Object.assign(TS(),{x:900,y:520});tShow();tArrive('power','control');tCues()")
+    t.locator('#toy [data-tb]').filter(has_text='Keep exploring').first.tap()
+    # This label is a drawing over the board. Tap the underlying room with its screen coordinates.
+    t.wait_for_timeout(400)
+    box=t.locator('.powerTarget').first.bounding_box()
+    assert box and box['width']>40
+    t.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']*.2)
+   else:
+    job('power',"caseTap('board')")
+   tap('#reportNow')
    t.locator('#toy [data-tb]').filter(has_text='glowing red').first.tap()
    assert e("tjJ4Asked()&&tActiveLead().job==='j4'")
   if seed==66:
-   job('control',"caseTap('wallChart')")
-   assert e("tActiveLead().job==='j4'&&!tjJ4Asked()")
+   assert e("!tjJ4Asked() && tLeadChoices().some(x=>x.job==='j4')")
    start_power()
+   assert not t.locator('.powerTarget').count()
    job('control',"caseTap('thermo')")
    assert t.locator('#tjn').is_visible() and not e("TJ().done.j2||TJ().done.j3")
   job('docking','tBook()');tap('#tjleave')
@@ -52,14 +62,18 @@ with sync_playwright() as p:
   assert 'The pilot felt a pull' not in t.locator('#toy').inner_text()
   job('docking','tjJ2Start()')
   v=e('tjNums()')
-  for i,n in enumerate(v['visits']):
-   for _ in range(n):dt('ta'+str(i))
-   if i<5:dt('tjnext')
-  nextjob()
-  for i,n in enumerate(v['visits']):
+  pilots=e('tjPilots()')
+  for i,pilot in enumerate(pilots['entries']):
+   if i and i%6==0:dt('tjnext')
+   dt('read'+str(i+1))
+   dt('ta'+str(pilot))
+  img('landings');nextjob()
+  for i,n in enumerate(pilots['visits']):
    for _ in range(n//2):dt('sa'+str(i))
-  nextjob();tap('#tjm'+str(v['stop']));img('archive6')
-  num('#tjn',v['visits'][v['stop']-1]);tap('#arcOpen');done('j2')
+  nextjob();img('callpilots')
+  chosen=pilots['leader'];tap('#pilot'+str(chosen))
+  num('#tjn',pilots['visits'][chosen]);tap('#callPilot');done('j2')
+  assert e('TJ().j2.call.name===T_PILOTS[tjPilots().leader]')
   job('hangar','tjJ3Start()');k=v['pull'];tap('#tjd'+str(k));num('#logFuel',v['fuel'][k]);num('#logKm',v['dist'][k]);img('log6')
   tap('#sendLog');done('j3')
   e("tReport07()")

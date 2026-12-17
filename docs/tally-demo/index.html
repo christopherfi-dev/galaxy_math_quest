@@ -595,6 +595,25 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 @media(max-width:850px){#tjob .tj9row strong.tjStock{min-width:3em;font-size:.87em}#tjob .tj9row .tj9nm i.tj9grp{font-size:.77rem;padding:0 3px}}
 
 #tjob .tjLanding.tjbook,#tjob .tjVisit.tjsheet{overflow-y:auto}
+#tjob .pilotBook .tjrow{min-height:54px;gap:4px;cursor:default}
+#tjob .pilotBook .tjrow>span{width:3.1em;flex:none;font-weight:700;font-size:1rem}
+#tjob .pilotBook .tjrow>button.addVisit{display:flex;flex:1;align-items:center;gap:4px;min-width:0;min-height:50px;font:700 1.06rem system-ui,sans-serif;text-align:left;background:none;border:0;border-radius:7px;color:#352315;padding:2px;cursor:pointer}
+#tjob .addVisit span{width:3em;flex:none}
+#tjob .addVisit svg{display:block;flex:1;min-width:0}
+#tjob .addVisit b{color:#155682;font-size:1.4rem}
+#tjob .pilotBook .addVisit:active{background:#fadea2}
+#tjob .pilotBook button.tjArrival{min-height:43px;font-size:1rem}
+#tjob .pilotBook .tjturn{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:1rem}
+#tjob .pilotBook .tjturn button:disabled{opacity:.38}
+#tjob .pilotBook .tjrow .tjminus{min-height:42px;min-width:36px}
+#toy .row.stationActions{display:flex;flex-wrap:wrap;gap:8px}
+#toy .stationActions .btn{min-height:46px}
+#toy .stationActions.pickups{display:grid;grid-template-columns:1fr;gap:10px}
+#toy .stationActions.pickups button{white-space:normal;line-height:1.2;min-height:48px;margin:0}
+#toy .stationActions.pickups .quiet{color:#f1f6ff;border-width:2px}
+#toy .stationActions.pickups .quiet:active{background:#254667}
+#toy .pilotCall{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+#toy .pilotCall button{min-height:46px}
 #tjob .tjLanding .tjturn{position:sticky;bottom:0;background:#f6ecd2}
 #tjob .tjbook button.tjArrival{border:0;border-bottom:1px dashed #c9b48a;padding:4px;width:100%;cursor:pointer;background:transparent;font-family:inherit;min-height:44px}
 #tjob .tjbook button.tjArrival i{visibility:hidden;float:right;color:#13502f;font-weight:bold}
@@ -10725,9 +10744,9 @@ const TROOMS = ['observatory', 'listening', 'control', 'power', 'greenhouse', 'l
 const TNAME = { observatory: 'Observatory', listening: 'Listening Room', control: 'Control Room', power: 'Power Room', greenhouse: 'Greenhouse', living: 'Living Quarters', common: 'Common Room', engine: 'Engine Room',
   water: 'Water Room', galley: 'Galley', entry: 'Entry Hall', fuel: 'Fuel Store', sickbay: 'Sick Bay', food: 'Food Storage', docking: 'Docking Bay', hangar: 'Hangar' };
 /* ---- [v114] each cadet's own numbers for the first jobs. The same rule, written again in Python with nothing shared, is checked on 20,000 seeds
-   by checks/tally_jobs_check.py (J2: the visits stop in April, May or June, each month before has 2, 4, 6 or 8; J3: the pulled day burns the most fuel and
+   by checks/tally_jobs_check.py (legacy J2, retained for the seeded flight data only: the visits stop in April, May or June, each month before has 2, 4, 6 or 8; J3: the pulled day burns the most fuel and
    goes the least far, one other day burns as much, two drifting days follow, so the pulled day is never the last bar). J4 reuses sNums' warmth rule. */
-const TMONTHS = ['January', 'February', 'March', 'April', 'May', 'June'], TSHIPS = ['Mail pod', 'Ice trader', 'Supply ship', 'Repair tug', 'Supply ship'];
+const TSHIPS = ['Mail pod', 'Ice trader', 'Supply ship', 'Repair tug', 'Supply ship'];
 const TNUMS = {};
 function tNums(seed) { if (TNUMS[seed]) return TNUMS[seed]; const r = wrng(seed * 7 + 3), pk = xs => xs[Math.floor(r() * xs.length)], v = {};
   const stop = pk([3, 4, 5]), visits = [0, 1, 2, 3, 4, 5].map(i => i < stop ? pk([2, 4, 6, 8]) : 0), book = [];
@@ -10902,7 +10921,22 @@ function tWords(id) { { const o = tPowW(String(id || '').replace(/^v:/, '')); if
   return W[id] || ''; }
 
 /* ---- a tap on a spot. Returns true when the game has answered. */
+function tOfferFind(k,label,description,accept){
+  const room=TS().room;
+  tSay(description,[['Take '+label,()=>{
+    if(TS().room===room&&!TS().taken[k]&&!tHas(k))accept();
+  },1],['Leave it here',()=>tSay('You leave it where it is. You can come back for it.'),0]]);
+}
 function tSpot(id0) {
+  if(TS().room==='power'&&!TS().power&&!tjJ4Asked()&&!TAUTO){
+    if(['v:board','v:gauges','gauges'].includes(id0)){tjBoard0();return true}
+    if(id0==='v:lever'){tjLeverTap();return true}
+    if(['generator','v:generator','crank','v:crank'].includes(id0)){
+      tSay('This crank turns the generator. The board on the back wall shows why the power is failing.',
+       [['Check power board',tjBoard0,1],['Turn the crank',()=>tjFindPower(TPOWW0.crank),0],['Step back',()=>{},0]]);
+      return true;
+    }
+  }
   if(TS().room==='entry'&&['leftFrame','frames','v:frames'].includes(id0))return tPhoto08();
   if(TS().room==='observatory' && /^(?:v:)?(?:telescope|eyepiece|gear)$/.test(id0))return caseScope();
  if (/^v:/.test(id0 || '') && TVTAP[TS().room + '.' + id0.slice(2)]) return tSpot(TVTAP[TS().room + '.' + id0.slice(2)]); if (/^v:/.test(id0 || '') && tVisGone(id0)) { const c = tVisCover(id0); return tSay(`Nothing there now: you took ${tPName(c.k)}.${tPlacedWords(id0)}`), true; }
@@ -10916,11 +10950,11 @@ function tSpot(id0) {
     return false; }
   switch (id) {
     case 'book': B.push(['Open the book', tBook, 1]); break;
-    case 'suit': if (!t.found.keycard) B.push(['Look in the pockets', () => { tFind('keycard'); tGive('keycard'); tSay('In a pocket you find a key card. It says NOK. You put it in your pocket.'); }, 1]); break;
+    case 'suit': if (!t.found.keycard) B.push(['Look in the pockets', () => tOfferFind('keycard','the key card','You find a key card marked NOK in the pocket.',()=>{ tFind('keycard'); tGive('keycard'); tSay('In a pocket you find a key card. It says NOK. You put it in your pocket.'); }), 1]); break;
     case 'dutyBoard': if (t.power) B.push(['Look closely', () => { api.openPanel('<div style="font:700 46px/1.5 var(--display);text-align:left">SHUTTLE &middot; departure<br><span style="font-weight:500">Ada &nbsp; Teo &nbsp; Ravi</span><br>STATION<br><span style="font-weight:500">Nok</span></div>'); tSay('The duty board. Three names went on the shuttle. One name stayed on the station.', [['Step back', () => api.closeUp(), 1]]); }, 1]); break;
     case 'rightFrame': if (!t.found.wheel) B.push(['Swing the frame open', () => { tFind('wheel'); tSay('The frame swings open like a little door. Behind it: the crew\'s duty wheel of chores. Today\'s cook: Nok. Written under it: "Cook\'s treat tin: high shelf of tins, Galley."'); }, 1]); break;
     case 'tracks': tFind('tracks'); break;
-    case 'wheelBlock': if (!t.found.teo) B.push(['Look behind it', () => { tFind('teo'); tGive('teo'); tSay('Behind the wheel block: a card! On the back, a note: "Teo\'s best card. Ada hides hers in her desk. Ha!" You keep it safe.'); }, 1]); break;
+    case 'wheelBlock': if (!t.found.teo) B.push(['Look behind it', () => tOfferFind('teo','Teo’s card','Teo’s card is tucked behind the wheel block.',()=>{ tFind('teo'); tGive('teo'); tSay('Behind the wheel block: a card! On the back, a note: "Teo\'s best card. Ada hides hers in her desk. Ha!" You keep it safe.'); }), 1]); break;
     case 'bay': if (!t.found.teo) B.push(['Look behind the wheel block', () => tSpot('wheelBlock'), 1]); break;
     case 'floorHatch': return tHatch(), true;
     case 'pipes': break;
@@ -10929,9 +10963,15 @@ function tSpot(id0) {
     case 'chief': return tChief(), true;
     case 'underDesk':
       if(t.found.ravi)return out('You already found Ravi’s card under the desk.'+tPlacedWords(id)),true;
-      return out(t.lit?'A card sticks out from under the desk.':'You feel the edge of a card under the desk.',[[t.lit?'Take the card':'Reach under the desk',()=>{if(t.found.ravi)return;tFind('ravi');tGive('ravi');tSay('You pick up Ravi’s card. It says, “Our game isn’t finished. Three seats are waiting.”')},1]]),true;
+      if(TAUTO)TAUTO=null;
+      return tOfferFind('ravi','the card',t.lit?'A card sticks out from under the desk.':'You feel the edge of a card under the desk.',()=>{
+        tFind('ravi');tGive('ravi');tSay('You pick up Ravi’s card. It says, “Our game isn’t finished. Three seats are waiting.”');
+      }),true;
     case 'adaNote': tFind('note'); return out('A note stuck to the screen: "Before launch · We’re going to investigate a strange signal. Please water the plants! —Ada"'), true;
-    case 'drawer': if (!t.found.ada) { B.push(['Open the drawer', () => { tFind('ada'); tGive('ada'); tSay('In the drawer: Ada\'s best card. Her note: "Ravi never leaves his desk. Look under it."'); }, 1]); return out('A drawer in the desk, shut.' /* checked by the main thread, 8 December (it said "Nothing more to see there now" before it was opened) */ + tHint(id, B), B), true; } else return seeDesk(), true;
+    case 'drawer':
+      if(t.found.ada&&!TAUTO)return seeDesk(),true;
+      B.push(['Open the drawer',seeDesk,1]);
+      return out('A drawer in the desk, shut.'+tHint(id,B),B),true;
     case 'plan': if (t.found.plan) return out('The station plan. Mop\'s sweep ends in the Fuel Store.'), true;
       if (!t.power && !TAUTO) return tjBoard0(), true;      /* [v125] the board's edge, before the fix: the close-up, with the curl of paper */
       return out('The edge of the power board. When you lean on it, something papery crackles behind it.' /* checked by the main thread, 8 December (the hint after the power; the picture shows no paper) */, [['Look behind the board', tjPlanFind, 1]]), true;
@@ -10942,20 +10982,20 @@ function tSpot(id0) {
     case 'emptyBed': if (!t.planted && (t.pocket || []).length) B.push(['Try something from your Bag', tBedPick, 1]); break;      /* [v128] choice A (was "Plant the apple seeds") */
     case 'underBunk': if (!t.found.tin) B.push(['Lift the loose panel', () => { tFind('tin'); tSay('Under the bunk, a loose panel. Behind it: the crew\'s hidden snack tin! Crumbs, and a sticky note: "Teo\'s card is in the hangar. Don\'t tell him."'); }, 1]); else return out('The loose panel. Only crumbs behind it now.'), true; break;
     case 'ceiling': if (t.found.stars || tStarsShow()) { tFind('stars'); return out('Glow-in-the-dark stars on the ceiling! The crew\'s four names are written in stars: RAVI, ADA, TEO, NOK. And a line of stars makes an arrow, pointing down at Ravi\'s bunk.'), true; } break;
-    case 'ravisBunk': if (t.found.stars && !t.taken.mapA) B.push(['Look under the mattress', () => { tGive('mapA'); tSay('Under the mattress: half a star map. On the back: "The other half is where we eat."'); }, 1]); break;
-    case 'chiefLocker': if (!t.gave.locker && (t.pocket || []).length) B.push(['Try something from your Bag', tLockerPick, 1]); break;      /* [v125.1] a clear secret: the child chooses (Marc, 8 December, late) */
+    case 'ravisBunk': if (t.found.stars && !t.taken.mapA) B.push(['Look under the mattress', () => tOfferFind('mapA','the map piece','Half a star map is tucked under the mattress.',()=>{ tGive('mapA'); tSay('Under the mattress: half a star map. On the back: "The other half is where we eat."'); }), 1]); break;
+    case 'chiefLocker': if(t.gave.locker&&tLockerCell())return nokLocker(),true; if (!t.gave.locker && (t.pocket || []).length) B.push(['Try something from your Bag', tLockerPick, 1]); break;      /* [v125.1] a clear secret: the child chooses (Marc, 8 December, late) */
     case 'bike': B.push(['Pedal the bike', tFilm, 1]); break;
     case 'cardTable': break;
-    case 'tallyWall': if (!t.power) return out('A wall of pipes and panels. Something is scratched on it, but it is too dim to make out.'), true; tFind('tally'); return out('Chalk tally marks on the wall, in fives. Somebody counted the days since the supply ship last came. It was a long time ago.'), true;
+    case 'tallyWall': if (!t.power) return out('A wall of pipes and panels. Something is scratched on it, but it is too dim to make out.'), true; tFind('tally'); return out('Chalk tally marks on the wall, in fives. Someone has been counting landings. A little ship is drawn beside each group of five.'), true;
     case 'speakingPipe': B.push(['Put your ear to it', () => { tFind('pipe'); tSay('A faint sound comes up the pipe: beep… beep… beep… It comes from under the Hangar floor.'); }, 1], ['Speak into it', () => tSay(t.chief === 'free' ? 'Your voice echoes down the pipes. Nobody answers. The Chief is with you now.' : 'You call into the pipe. Far away, a voice: "Hello? Who\'s that? I\'m stuck in the Observatory! Find a way to me!"'), 0]); break;
-    case 'drain': if (!t.found.badge) { if (t.robotAwake && t.robotRoom === t.room) B.push(['Ask Mop to help', () => { tFind('badge'); tGive('badge'); tSay('Mop rolls over the grate. Slurp! He sucks up something shiny and drops it at your feet: a station badge. You keep it.'); }, 1]); else return out(tWords('drain')), true; } else return out('The drain grate.'), true; break;
-    case 'tinShelf': if (!t.found.cocoa) B.push(['Reach to the back', () => { tFind('cocoa'); tGive('cocoa'); tSay('At the back of the high shelf: a tin of cocoa. Its label: "For the crew\'s big night." You take it.'); }, 1]); break;
-    case 'wallPanel': if (!t.found.panel) B.push(['Pull the corner', () => { tFind('panel'); tGive('mapB'); let w = 'The panel comes loose. Behind it: half a star map!'; if (tHas('mapA')) w += ' It fits your other half. The whole map: the crew\'s names for the stars, and an arrow marked "the hum". On the back: "Put your ear where the engine sings."'; tSay(w); }, 1]); else return out('The loose wall panel.'), true; break;
+    case 'drain': if (!t.found.badge) { if (t.robotAwake && t.robotRoom === t.room) B.push(['Ask Mop to help', () => tOfferFind('badge','the badge','Mop lifts a shiny badge from the grate and holds it out to you.',()=>{ tFind('badge'); tGive('badge'); tSay('Mop beeps as you put the station badge in your Bag.'); }), 1]); else return out(tWords('drain')), true; } else return out('The drain grate.'), true; break;
+    case 'tinShelf': if (!t.found.cocoa) B.push(['Reach to the back', () => tOfferFind('cocoa','the cocoa tin','There’s a tin of cocoa at the back of the shelf.',()=>{ tFind('cocoa'); tGive('cocoa'); tSay('At the back of the high shelf: a tin of cocoa. Its label: "For the crew\'s big night." You take it.'); }), 1]); break;
+    case 'wallPanel': if (!t.found.panel) B.push(['Pull the corner', () => tOfferFind('mapB','the map piece','You find half a star map behind the loose panel.',()=>{ tFind('panel'); tGive('mapB'); let w = 'The panel comes loose. Behind it: half a star map!'; if (tHas('mapA')) w += ' It fits your other half. The whole map: the crew\'s names for the stars, and an arrow marked "the hum". On the back: "Put your ear where the engine sings."'; tSay(w); }), 1]); else return out('The loose wall panel.'), true; break;
     case 'drumGap': return tMop(), true;
     case 'underBed': if (!t.found.notebook) B.push(['Look under the bed', () => { tFind('notebook'); tSay('In the dark under the bed: Ravi\'s notebook. "Before takeoff. The first signal has bursts of different lengths. Could they make a picture?" And a page for Nok: "Clue 1. Look up, in the dark, where we sleep."'); }, 1]); else return out('Under the bed. Dust.'), true; break;
     case 'heightChart': if (!t.found.height) { B.push(['Look closely', () => { tFind('height'); tSay('You lean close. Faint pencil marks, one for each of the crew, too light to see from far away. And one more, very low down: "Mop, age 1. Charges in the Power Room!"'); }, 1]); return out('A tall measuring chart on the wall, with lines like a ruler.', B), true; } return out('You lean close. Faint pencil marks, one for each of the crew, too light to see from far away. And one more, very low down: "Mop, age 1. Charges in the Power Room!"'), true;
     case 'cupboard': if (!t.taken.firstaid) B.push(['Take the first-aid kit', () => { tGive('firstaid'); tSay('You take the first-aid kit.'); }, 1]); break;
-    case 'behindCrates': if (!t.found.seeds) { B.push(['Look behind the crates', () => { tFind('seeds'); tGive('seeds'); tSay('Behind the crates: a packet of apple seeds. You take it.'); }, 1]); return out('A narrow gap behind the crates.' /* checked by the main thread, 8 December (it said "Behind the crates: dust." before the find) */ + tHint(id, B), B), true; } break;
+    case 'behindCrates': if (!t.found.seeds) { B.push(['Look behind the crates', () => tOfferFind('seeds','the seeds','A packet of apple seeds is tucked behind the crates.',()=>{ tFind('seeds'); tGive('seeds'); tSay('Behind the crates: a packet of apple seeds. You take it.'); }), 1]); return out('A narrow gap behind the crates.' /* checked by the main thread, 8 December (it said "Behind the crates: dust." before the find) */ + tHint(id, B), B), true; } break;
     case 'switch': if (TS().room === 'living' || TS().room === 'hangar') { if (t.power) B.push([t.lit ? 'Switch the lights off' : 'Switch the lights on', () => { t.off[t.room] = !!t.lit; tLight(); tSay(t.lit ? 'Clunk. The lights come on.' : 'Clunk. The lights go off.' + (tStarsShow() || (t.room === 'hangar' && t.charged) ? ' Something glows in the dark.' : '')); }, 1]); } break;
     case 'ship': B.push(['Fly away', tLeave, 0]); break;
   }
@@ -10969,13 +11009,17 @@ function tWakeMop() { const t = TS(); tDrop('battery'); t.robotAwake = true; sav
 function tPlantSeeds() { const t = TS(); tDrop('seeds'); t.planted = true; tLight(); TALLY.api.refresh(); save(); tSay(t.chief === 'free' ? 'You press the seeds into the soil. The Chief smiles: "I\'ll water it. Fresh fruit, one day, for whoever lives here next."' : 'You press the seeds into the soil, one by one.'); }
 const tMopPick = () => tBagPick('You look in your Bag. What will you try on the little robot?' /* DRAFT line: main thread to check */, 'battery', tWakeMop, n => `You try ${n} on the little robot. Nothing happens. Its eyes stay shut.` /* DRAFT */);
 const tBedPick = () => tBagPick('You look in your Bag. What will you put in the soil?' /* DRAFT line: main thread to check */, 'seeds', tPlantSeeds, n => `You hold ${n} over the soil. That will not grow. You keep it.` /* DRAFT */);
+function tLockerCell(){
+ const t=TS();return !t.robotAwake&&!t.taken.battery&&!tHas('battery')&&!tPlaced().some(p=>p.thing==='battery');
+}
 function nokLocker(){
- const t=TS();if(t.gave.locker)return tSpot('chiefLocker');
- t.gave.locker=true;
- const cell=!t.robotAwake&&!t.taken.battery&&!tHas('battery')&&!tPlaced().some(p=>p.thing==='battery');
- if(cell)tGive('battery');
- tLight();TALLY.api.refresh();save();
- return tSay('Click! '+(cell?'You take a bright blue battery marked MOP. ':'')+'Nok’s repair log says, “Mop’s last stop was behind the drums in the Fuel Store.”')
+ const t=TS();
+ if(!t.gave.locker){t.gave.locker=true;tLight();TALLY.api.refresh();save()}
+ const log='Nok’s repair log says, “Mop’s last stop was behind the drums in the Fuel Store.”';
+ if(tLockerCell())return tOfferFind('battery','the battery',log+' A blue battery marked MOP is inside.',()=>{
+   if(tLockerCell()){tGive('battery');tSay('You put Mop’s battery in your Bag.')}
+ });
+ return tSay(log);
 }
 function tLockerPick() { const t = TS(); tSay('You look in your Bag. What will you try in the thin slot?' /* DRAFT line: main thread to check */, t.pocket.map(k => [tPLabel(k), () => {
     if (k === 'keycard')return nokLocker();
@@ -11008,14 +11052,17 @@ function tPlayStill(i) {
   tjOn('tjleave',()=>tjClose('You climb off the bike.'));
 }
 function tBook() { const t = TS(), lit = t.lit; tFind('pilot'); if (lit) tFind('voltara');      /* [v118] an open book that fills the picture, its words on its pages (it used the gauge panel, where the title spilled off) */
-  const L = '<h4>Visitors</h4><p>Supply ship.</p><p>Brought food and parts.</p><p class="tbnote"><i>A note, tucked in the back:</i><br>"I’ll be back next month. Check the radio if we’re late."</p>',
+  const L = '<h4>Pilots’ notes</h4><p>Route past the outer beacon</p><p class="tbnote"><i>A note, tucked in the back:</i><br>"One line for every landing. My name might be here more than once!"</p>',
     R = lit ? '<h4>A very old page</h4><p>"Number Nomad trader, from Voltara. Felt a tug near the hum. Turned back."</p>' : '<h4>Older pages</h4><p class="tbfaded">The pencil has faded. Too dim to read here.</p><p class="tbfaded">Maybe when the lights come back on.</p>';
   tjOpen(`<div class="tjbookopen"><div class="tjbp">${L}</div><div class="tjbp">${R}</div></div>`,
-    `<p class="eyebrow">The Docking Bay · the visitors' book</p><p class="q">${lit ? 'The last ship brought supplies. The pilot planned to come back the next month. In full light, a faded old page from a Voltara trader can be read: "Felt a tug near the hum."' : 'The last ship brought supplies. The pilot planned to come back the next month. The older pages are too faded to read in this light.'}</p><div class="row">${tjBtn('tjleave', 'Close the book')}</div>`, 'book');
+    `<p class="eyebrow">The Docking Bay · the visitors' book</p><p class="q">${lit ? 'A pilot left a reminder. Count every landing, even if you see the same name again. In full light, a faded old page from a Voltara trader can be read: "Felt a tug near the hum."' : 'A pilot left a reminder. Count every landing, even if you see the same name again. The older pages are too faded to read in this light.'}</p><div class="row">${tjBtn('tjleave', 'Close the book')}</div>`, 'book');
   tjOn('tjleave', () => tjClose()); }
 function tHatch() { const t = TS(); if (t.found.nook) return tSay('The nook under the floor. Empty now.');
   if (!(t.robotAwake && t.robotRoom === 'hangar')) return tSay(tWords('floorHatch') + (t.found.pipe ? ' Beep… beep… comes from under it. A tag is tied to the hatch: "Last clue: ask Mop."' : ''));
-  tFind('nook'); tGive('presents'); tGive('recorder'); tSay('Mop rolls up and bumps the catch. Click! The hatch swings open: a hidden nook. Inside: three wrapped presents, a card ("Happy birthday, Nok!"), and Ravi\'s recorder, with a note: "Nok: if we\'re late back, play this on the radio. I couldn\'t finish working it out." You take them all.'); }
+  return tOfferFind('presents','the presents and recorder','Mop opens the hatch. Inside are three presents for Nok and Ravi’s recorder.',()=>{
+    tFind('nook');tGive('presents');tGive('recorder');tSay('The card says “Happy birthday, Nok!” Ravi’s note says, “Play this on the radio. I couldn’t finish working it out.”');
+  });
+}
 function tMop() { const t = TS(); if (t.robotAwake) return tSay('The gap behind the drums. Empty now.');
   if (!t.found.mop) { tFind('mop'); }
   const B = (t.pocket || []).length ? [['Try something from your Bag', tMopPick, 1]] : [];      /* [v128] choice A (was "Put in the battery") */
@@ -11029,9 +11076,9 @@ function tGoVent(to) { if (!tBuilt(to)) return tSay(`The vent leads to the ${TNA
    The choices follow the story; one already answered can be asked again, after the new ones. No choice gives an answer away. Lines: the main thread's (table B). */
 const TCALL = {
   report07:['Report what I found',null],
-  powerHelp: ['How can I restore the power?', 'Mission Control: “Check the big board in the Power Room beside the Control Room. Call me from the board and tell me what you see.”'],
+  powerHelp: ['How can I restore the power?', 'Mission Control: “Go right from the Control Room into the Power Room. Tap Check power on the back wall. Call me from the board.”'],
   what: ['What happened here?', 'Mission Control: "Six days ago the crew flew off in the shuttle, after a strange signal. Then the shuttle went quiet. Then the whole station went quiet too. You\'re our eyes now, Cadet."'],
-  do1: ['What should I do?', 'Mission Control: "Supply ships used the same route. Check the visitors\' book in the Docking Bay. When did ships stop coming?"'],
+  do1: ['What should I do?', 'Mission Control: "Check the visitors\' book in the Docking Bay. Which pilot used the crew’s route most often? Let’s call them."'],
   do2: ['What should I do?', 'Mission Control: "The shuttle\'s log is on the big screen in the Hangar. I need to know when something started pulling them."'],
   where: ['Where\'s the Power Room?', 'Mission Control: "Find the Control Room. The Power Room is the next one along."'],
   why: ['Why won\'t the Stardust start?', 'Mission Control: "Her engines need a big push of power to start, and the station hasn\'t got it. Something is eating it. Find out what, and she\'ll fly."'],
@@ -11071,7 +11118,7 @@ function tCallAnswer(k) { const J = TJ(); J.callAsked = J.callAsked || {}; J.cal
     return tReport07()
   }
   if(k==='powerHelp'){if(!J.asked4){J.asked4=true;J.story4=1}save();tSelectLead('j4',true)}
-  if (k === 'red') { J.diag = 1; save();tSelectLead('j4',true); say(TCALL.red[1]); return tSay(TCALL.red[2], tCallBtns()); }      /* lines A5 and A6: the hunt begins */
+  if (k === 'red') { J.diag = 1; save();tSelectLead('j4',true);tCues(); say(TCALL.red[1]); return tSay(TCALL.red[2], tCallBtns()); }      /* lines A5 and A6: the hunt begins */
   save(); tSay(k === 'after' ? caseLead() /* to be rewritten by the story editor: the game's present hint text, for now */ : TCALL[k][1], tCallBtns()); }
 function tRadioRow() { const el = $('tradio'); if (!el) return; const on = !!(S && S.mode === 'tally' && S.tally) && !document.body.classList.contains('tjobbing'); if (el.hidden === !on) return; el.hidden = !on; }
 function tMetNok() { const t = TS(); return !!t.metNok || t.chief === 'bandaged' || t.chief === 'free'; }      /* [v125] an old save: met, if she is bandaged or free */
@@ -11118,7 +11165,7 @@ function tChief() { tSelectLead('chief'); const t = TS(), first = !tMetNok();
 function tChiefGift(k) { const t = TS(); tDrop(k); t.gave[k] = true;
   if(k==='cocoa'&&!TJ().done.launch)TJ().heardPilot=true;
   save(); if (k === 'stick') { tLight(); TALLY.api.refresh(); }
-  tSay({ cocoa: TJ().done.launch?'Nok pours two cups. “Hot cocoa on solid ground. I missed this.”':'Chief Nok: "Cocoa! I\'ve eaten dried peas for two days." She makes two cups. "I heard the supply pilot’s last call. Something pulled at the ship. Could something have pulled our shuttle too?"',
+  tSay({ cocoa: TJ().done.launch?'Nok pours two cups. “Hot cocoa on solid ground. I missed this.”':'Chief Nok: "Cocoa! I\'ve eaten dried peas for two days." She makes two cups. "A pilot just called in. Their ship was pulled sideways. Could something have pulled our shuttle too?"',
     presents: TJ().done.launch?'Nok puts a pencil behind each ear. “Now I can thank them in person.”':'She opens them: new pencils. She puts one behind each ear. Then she goes quiet. "They made me a birthday hunt." A long breath. "Then let\'s go and get them."',
     badge: 'She pins the badge on your suit. "Honorary crew of Tally Station." Your picture goes up beside the crew\'s photo in the Entry Hall.',
     stick: 'Chief Nok: "Thank you. I’ll keep it here while I work on the supplies."' }[k]); }
@@ -11130,10 +11177,23 @@ function tSay(text, btns) { if (S.mode !== 'tally') return; text = tNoTestWords(
   const my = TALLY.said = (TALLY.said || 0) + 1;
   if (READ.open) { widget = { kind: 'tally', btns: [] }; const tm = setInterval(() => { if (TALLY.said !== my || S.mode !== 'tally') return clearInterval(tm); if (!READ.open) { clearInterval(tm); if (!widget || widget.kind === 'tally') tBtns(btns); } }, 250); return; }      /* the read-aloud card first: the buttons come when it is read (a panel would close it unread) */
   tBtns(btns); }
+function tOfferChoices(btns){
+  const labels=btns.map(b=>b[0]);
+  const taking=labels.some(s=>/^(Take |Pick up )/i.test(s));
+  if(labels.some(s=>/^(Leave |Step back|Not now|Never mind|Back$|Close|Goodbye|Keep exploring|Keep looking|Keep in bag|Cancel|Stay here)/i.test(s)))return btns;
+  if(taking)return btns.concat([['Leave it here',()=>tSay('You leave it where it is. You can come back for it.'),0]]);
+  if(btns.length===1 && !/^(Continue|Next|Done|OK|Go on|Read on|Finish|Return|Play again|Resume)/i.test(labels[0]))
+    return btns.concat([['Not now',()=>{},0]]);
+  return btns;
+}
 function tBtns(btns) { const T = $('toy');
+  btns=tOfferChoices(btns);
   widget = { kind: 'tally', btns };
-  toy(`<div class="row">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
-  T.querySelectorAll('[data-tb]').forEach(b => b.onclick = () => { const f = widget && widget.btns && widget.btns[+b.dataset.tb]; if (f) { closeToy(); f[1](); }      /* [v117] closeToy first: a button whose action only speaks used to leave the panel up with a dead button (Marc, class, on 114) */ }); }
+  const pickup=btns.some(b=>/^Leave (it here|everything)$/.test(b[0]));
+  const prompt=!pickup?'':btns.length>2?'What would you like to do?':
+    /pens|goggles|seeds|headphones|presents|slippers/i.test(btns[0][0])?'Do you want to take them?':'Do you want to take it?';
+  toy(`${prompt?`<p class="tTask">${prompt}</p>`:''}<div class="row stationActions${pickup?' pickups':''}">${btns.map((b, i) => `<button class="btn${b[2] ? '' : ' quiet'}" type="button" data-tb="${i}">${tEsc(b[0])}</button>`).join('')}</div>`);
+  T.querySelectorAll('[data-tb]').forEach(b => b.onclick = () => { const f = widget?.btns===btns && btns[+b.dataset.tb]; if (f) { closeToy(); f[1](); }      /* [v117] closeToy first: a button whose action only speaks used to leave the panel up with a dead button (Marc, class, on 114) */ }); }
 const tEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /* ---- light: the main power, and the two room switches (Living Quarters, Hangar). Glow paint shows only after the main lights have charged it. */
@@ -11218,6 +11278,9 @@ function tArrive(id, from) { clearPick(); const t = TS();
  if(deckDialog?.open===true)renderDeck();
  const growth=id==='greenhouse' && from && from!==id?greenReturn(t):'';
  setTimeout(() => { try { tCues(); } catch (e) {} }, 0); if (from === 'greenhouse' && id === 'observatory') { if (t.seen.indexOf(id) < 0) t.seen.push(id); tLight(); setPlace(); save(); return tSay('You squeeze up through the vine-covered vent. A grown-up would never fit. You climb out into the Observatory.'); } if (t.seen.indexOf(id) < 0) t.seen.push(id); tLight(); setPlace(); save();
+  if(id==='power'&&!t.power&&!tjJ4Asked()){
+    return tSay('The Power Room. The needle keeps dropping. Tap Check power on the back wall to see what’s wrong.',[['Check power board',tjBoard0,1],['Keep exploring',()=>{},0]]);
+  }
   const first = { observatory: 'The Observatory. A glass dome full of stars.', listening: 'The Listening Room. The station\'s ear.', control: t.power?'The Control Room. The screens are humming.':'The Control Room. The screens are dark.', power: 'The Power Room.', greenhouse: 'The Greenhouse. '+(growth||(t.greenBeds?'Green leaves fill the beds.':tjWatered()?'The soil is damp.':'It smells of dry soil.')),
     living: 'The Living Quarters. Four bunks.', common: 'The Common Room. A card table, an exercise bike, a big screen.', engine: 'The Engine Room. Warm, and full of pipes.', water: 'The Water Room. Gurgle, gurgle.', galley: 'The Galley. The crew eats here.',
     entry: 'The Entry Hall. Everyone comes in this way.', fuel: 'The Fuel Store. It smells of fuel.', sickbay: 'The Sick Bay.', food: 'Food Storage. It is cold in here.', docking: 'The Docking Bay. Your ship is here.', hangar: 'The Hangar. It is huge, and very quiet.' }[id] || TNAME[id] + '.';
@@ -11571,7 +11634,10 @@ function tapLeft(room,x,y,scale){
     if(d<=radius && d<=dist){best=h.p;dist=d}
   }
   if(!best)return false;
-  takeLeft(best);return true;
+  tSay('You left '+tPName(best.thing)+' here.',[
+    ['Pick up '+tPName(best.thing),()=>{if(TS().room===room&&tPlaced().includes(best))takeLeft(best)},1],
+    ['Leave it here',()=>{},0]
+  ]);return true;
 }
 function tPlacedDraw() { if (!TALLY.api) return; TROOMS.forEach(id => { const R = TALLY.api.ROOMS[id]; if (!R) return; let svg = '';
   const hits=[];leftTargets.set(id,hits);
@@ -11890,39 +11956,48 @@ function tLookAt(prep, m, out) {
     if (prep === 'in' && tRelation(id) === 'in') return out(`You look in ${tThe(id)}. ${tPlacedAt(id, 'in').length ? `Inside: ${tList(tPlacedAt(id, 'in'))}.` : 'It is empty.'}`), true;
     if (prep === 'on' && tRelation(id) === 'on') return out(`On ${tThe(id)}: ${tPlacedAt(id, 'on').length ? tList(tPlacedAt(id, 'on')) + '.' : 'nothing.'}`), true; }
   if (prep === 'in' && it && tRelation(id)==='in') { const inn = tPlacedAt(id, 'in'); if (inn.length) return out(`You look in ${tVThe(id)}. Inside: ${tList(inn)}.`), true; }
-  const F = tVFind(t.room, (it && it.id) || id, prep); if (F) return out(F), true;
+  if(tVFind(t.room,(it&&it.id)||id,prep,out))return true;
   const L = TNOTHING[prep] || TNOTHING.under; return out(L[tHash(t.room + id + prep) % L.length].replace(/\{the\}/g, it ? tVThe(id) : m.ws && m.ws.length ? 'the ' + m.ws.join(' ') : tThe(base)).replace(/^./, c => c.toUpperCase())), true; }
 /* THE SMALL FINDS [Proposal, checked by the Stardust story thread, 2 December: none touches a quest, a secret, a card, a number or the presents;
    no tools (a torch or a spanner would be tried on the dark gaps and the drain)]. Each is found only when the child chooses to look under, behind or in
    that one thing; it goes in the Bag, and can be dropped, put or given like the other things. */
 const TVFINDS = {
-  entry: [{ at: ['bench2', 'benchRight'], prep: 'under', k: 'boot', w: 'Under the bench: a spare boot, just one. Its other half must have gone on the shuttle. You take it.' }],
-  docking: [{ at: ['crate', 'crates'], prep: 'behind', k: 'glove', w: 'Behind the crates: one blue work glove. You take it.' }],
-  hangar: [{ at: ['console'], prep: 'under', k: 'bolt', w: 'Under the console: a lost bolt, shiny and heavy. You take it.' }],
-  observatory: [{ at: ['pillows', 'nest'], prep: 'under', k: 'sock', w: 'Under the pillows: one woolly sock, hand-knitted. You take it.', when: t => t.chief === 'free', not: 'The Chief is resting on the blankets. You leave her pillows alone.' }],
-  listening: [{ at: ['deskDrawers'], prep: 'in', k: 'headphones', w: 'In the desk\'s cupboard: Ravi\'s headphones, the big soft kind. You take them.' }],
-  control: [{ at: ['greenBox'], prep: 'in', k: 'tape', w: 'In the green case: a roll of tape. You take it.' }],
-  power: [{ at: ['spool'], prep: 'behind', k: 'goggles', w: 'Behind the copper drum: a pair of safety goggles. You take them.' }],
-  greenhouse: [{ at: ['bed3', 'bedBackRight'], prep: 'behind', k: 'gardenGlove', w: 'Behind the plant bed: a gardening glove, stiff with dry soil. You take it.' }],
-  living: [{ at: ['pillowLeftTop'], prep: 'under', k: 'puzzles', w: 'Under Ravi\'s pillow: his book of puzzles, half of them done. You take it. The mattress sits a little high.' },
-    { at: ['pillowRightBottom'], prep: 'under', k: 'hat', w: 'Under the pillow: a woolly hat, half knitted, still on its needles. It must be Nok\'s. You take it.' }],
-  common: [{ at: ['cushions', 'sofa', 'seat1', 'seat2', 'seat3'], prep: 'under', k: 'yoyo', w: 'Under the sofa cushions: a yo-yo! You take it.' }],
-  engine: [{ at: ['wallBoxes'], prep: 'behind', k: 'rag', w: 'Behind the wall boxes: an oily rag. You take it, holding it by one corner.' }],
-  water: [{ at: ['cleaner'], prep: 'behind', k: 'duck', w: 'Behind the cleaning machines: a little rubber duck. Squeak! You take it.' }],
-  galley: [{ at: ['drawer'], prep: 'in', k: 'spoon', w: 'In the drawer: a wooden spoon. You take it.' }],
-  fuel: [{ at: ['testTank'], prep: 'behind', k: 'rocket', w: 'Behind the glass tank: a little toy rocket. On its side, in pen: "TEO". You take it.' }],
-  sickbay: [{ at: ['pillow'], prep: 'under', k: 'jokes', w: 'Under the pillow: a small book of jokes, for cheering up whoever is in this bed. You take it.' },
+  entry: [{ at: ['bench2', 'benchRight'], prep: 'under', k: 'boot', w: 'Under the bench: a spare boot, just one. Its other half must have gone on the shuttle.' }],
+  docking: [{ at: ['crate', 'crates'], prep: 'behind', k: 'glove', w: 'Behind the crates: one blue work glove.' }],
+  hangar: [{ at: ['console'], prep: 'under', k: 'bolt', w: 'Under the console: a lost bolt, shiny and heavy.' }],
+  observatory: [{ at: ['pillows', 'nest'], prep: 'under', k: 'sock', w: 'Under the pillows: one woolly sock, hand-knitted.', when: t => t.chief === 'free', not: 'The Chief is resting on the blankets. You leave her pillows alone.' }],
+  listening: [{ at: ['deskDrawers'], prep: 'in', k: 'headphones', w: 'In the desk\'s cupboard: Ravi\'s headphones, the big soft kind.' }],
+  control: [{ at: ['greenBox'], prep: 'in', k: 'tape', w: 'In the green case: a roll of tape.' }],
+  power: [{ at: ['spool'], prep: 'behind', k: 'goggles', w: 'Behind the copper drum: a pair of safety goggles.' }],
+  greenhouse: [{ at: ['bed3', 'bedBackRight'], prep: 'behind', k: 'gardenGlove', w: 'Behind the plant bed: a gardening glove, stiff with dry soil.' }],
+  living: [{ at: ['pillowLeftTop'], prep: 'under', k: 'puzzles', w: 'Under Ravi\'s pillow: his book of puzzles, half of them done. The mattress sits a little high.' },
+    { at: ['pillowRightBottom'], prep: 'under', k: 'hat', w: 'Under the pillow: a woolly hat, half knitted, still on its needles. It must be Nok\'s.' }],
+  common: [{ at: ['cushions', 'sofa', 'seat1', 'seat2', 'seat3'], prep: 'under', k: 'yoyo', w: 'Under the sofa cushions: a yo-yo!' }],
+  engine: [{ at: ['wallBoxes'], prep: 'behind', k: 'rag', w: 'Behind the wall boxes: an oily rag.' }],
+  water: [{ at: ['cleaner'], prep: 'behind', k: 'duck', w: 'Behind the cleaning machines: a little rubber duck. Squeak!' }],
+  galley: [{ at: ['drawer'], prep: 'in', k: 'spoon', w: 'In the drawer: a wooden spoon.' }],
+  fuel: [{ at: ['testTank'], prep: 'behind', k: 'rocket', w: 'Behind the glass tank: a little toy rocket. On its side, in pen: "TEO".' }],
+  sickbay: [{ at: ['pillow'], prep: 'under', k: 'jokes', w: 'Under the pillow: a small book of jokes, for cheering up whoever is in this bed.' },
     { at: ['pills'], prep: 'in', w: 'Both bottles are empty. Astronauts take vitamins for extra nutrition. One says CALCIUM: for strong bones. The other says VITAMIN D: for when there\'s no sunshine.' },
-    { at: ['trayTable'], prep: 'under', k: 'vitaminC', w: 'Under the bedside table: a little vitamin bottle that rolled away. VITAMIN C: for fighting off colds. It is empty. You take it.' }] };
+    { at: ['trayTable'], prep: 'under', k: 'vitaminC', w: 'Under the bedside table: a little vitamin bottle that rolled away. VITAMIN C: for fighting off colds. It is empty.' }] };
 Object.assign(TPOCKET, { boot: 'a spare boot', glove: 'a blue work glove', bolt: 'a bolt', sock: 'a woolly sock', headphones: 'Ravi\'s headphones', tape: 'a roll of tape', goggles: 'safety goggles', gardenGlove: 'a gardening glove',
   puzzles: 'Ravi\'s puzzle book', hat: 'Nok\'s half-knitted hat', yoyo: 'a yo-yo', rag: 'an oily rag', duck: 'a rubber duck', spoon: 'a wooden spoon', rocket: 'Teo\'s toy rocket', jokes: 'a joke book' });
 Object.assign(TPSYN, { boot: ['boot', 'shoe'], glove: ['glove', 'work glove'], bolt: ['bolt'], sock: ['sock'], headphones: ['headphones', 'earphones'], tape: ['tape', 'roll'], goggles: ['goggles', 'glasses'], gardenGlove: ['glove', 'gardening glove'],
   puzzles: ['puzzles', 'puzzle', 'book'], hat: ['hat', 'knitting', 'needles', 'wool'], yoyo: ['yoyo', 'yo-yo'], rag: ['rag', 'cloth'], duck: ['duck', 'rubber duck'], spoon: ['spoon'], rocket: ['rocket', 'toy'], jokes: ['jokes', 'joke', 'book'] });
 const TVFREAD = { jokes: 'The joke book: "Why did the cow go into space? To see the moooon!"', puzzles: 'Ravi\'s puzzle book. Number puzzles, half of them done in pencil. Some answers are crossed out and done again.' };
-function tVFind(room, id, prep) { const t = TS(), F = (TVFINDS[room] || []).find(f => f.prep === prep && f.at.indexOf(id) >= 0); if (!F) return null;
-  if (F.when && !F.when(t)) return F.not; if (!F.k) return F.w;
-  t.finds = t.finds || {}; if (t.finds[F.k]) return null;      /* found once: after that, nothing there (the varied lines) */
-  t.finds[F.k] = 1; tGive(F.k); save(); return F.w; }
+function tVFind(room,id,prep,out){
+  const t=TS(),F=(TVFINDS[room]||[]).find(f=>f.prep===prep&&f.at.includes(id));
+  if(!F)return false;
+  if(F.when&&!F.when(t)){out(F.not);return true}
+  if(!F.k){out(F.w);return true}
+  if(t.finds?.[F.k]||t.taken[F.k])return false;
+  out(F.w,[['Take '+tPName(F.k),()=>{
+    if(TS()!==t||t.room!==room||t.finds?.[F.k]||t.taken[F.k])return;
+    t.finds=t.finds||{};t.finds[F.k]=1;tGive(F.k);
+    out('You put '+tPName(F.k)+' in your Bag.');
+  },1],['Leave it here',()=>out('You leave it where it is. You can come back for it.'),0]]);
+  return true;
+}
 /* the word scan (checks/tally_look_test.js): words in the rooms' sentences that are not things to look at (story, time, people, what things do) */
 const TWORDSCAN_OK = ['the', 'and', 'you', 'your', 'are', 'was', 'were', 'has', 'have', 'had', 'not', 'but', 'its', 'it\'s', 'one', 'two', 'three', 'four', 'five', 'six', 'all', 'any', 'for', 'from', 'with', 'into', 'out', 'off', 'over', 'under', 'behind', 'there', 'here', 'this', 'that', 'they', 'them', 'their', 'she', 'her', 'him', 'his', 'who', 'what', 'when', 'where', 'now', 'still', 'just', 'only', 'very', 'too', 'can', 'could', 'will', 'would', 'does', 'did', 'nobody', 'somebody', 'someone', 'something', 'nothing', 'everything', 'each', 'every', 'some', 'more', 'most', 'last', 'first', 'next', 'other', 'another', 'same', 'like', 'than', 'then', 'again', 'away', 'back', 'down', 'up', 'once', 'days', 'day', 'week', 'months', 'month', 'time', 'long', 'ago', 'yet', 'never', 'always', 'today',
   'crew', 'station', 'tally', 'chief', 'nok', 'ada', 'teo', 'ravi', 'mop', 'mission', 'control', 'cadet', 'stardust', 'shuttle', 'power', 'low', 'dark', 'lit', 'light', 'cold', 'warm', 'hot', 'empty', 'full', 'open', 'shut', 'closed', 'locked', 'big', 'small', 'little', 'tall', 'short', 'old', 'new', 'grey', 'white', 'black', 'gold', 'green', 'red', 'blue', 'orange', 'brown', 'yellow', 'silent', 'hums', 'hum', 'humming', 'quiet', 'tap', 'look', 'read', 'see', 'says', 'say', 'said', 'made', 'make', 'used', 'use', 'left', 'right', 'top', 'bottom', 'side', 'front', 'end', 'middle', 'half', 'way', 'ways', 'room', 'wall', 'floor', 'ceiling', 'job', 'jobs', 'nobody\'s', 'main', 'shows', 'warmth', 'bay', 'lies', 'wooden', 'built', 'hops', 'between', 'planets', 'cannot', 'carry', 'enough', 'fuel', 'food', 'trip', 'people', 'smiling', 'wheel', 'sit', 'pull', 'boots', 'pockets', 'dust', 'lead', 'hand', 'doorway', 'toward', 'store', 'slatted', 'metal', 'handprint', 'above', 'paint', 'parked', 'gone', 'huge', 'tight', 'locker', 'bag', 'dried', 'pinned', 'sits', 'run', 'along', 'put', 'ear', 'knock', 'wait', 'tapping', 'central', 'doors', 'parts', 'much', 'being', 'thirsty', 'keyhole', 'should', 'thin', 'slot', 'size', 'card', 'unmade', 'hurry', 'crumpled', 'hangs', 'neatly', 'slept', 'stand', 'wakes', 'chalk', 'groups', 'counting', 'ticks', 'cools', 'shiny', 'far', 'fingers', 'gurgles', 'drop', 'cleaned', 'height', 'screw', 'missing', 'corner', 'high', 'nearly', 'fresh', 'places', 'cleared', 'thick', 'row', 'wire', 'against', 'hangar'];
@@ -12548,43 +12623,119 @@ function tjHandbookMenu() { const J = TJ(); tjOpen(tjPage(`<h3>The Station Handb
   THB.forEach((c, i) => tjOn('tjc' + (i + 1), () => tjHandbook(i + 1, null))); tjOn('tjx', () => tjClose('You close the Handbook.')); }
 
 /* ---- J2, the visitors' book (Docking Bay). Mission Control asks first. Handbook chapters 1 and 2 first. */
-const tjJ2Ask = 'Mission Control: “Supply ships used the same route as the crew. Check the visitors’ book on the stand. When did ships stop coming?”',
-    tjJ2Ask2 = 'Tap the book. The crew wrote a new line each time a ship landed.',
+const tjJ2Ask = 'Mission Control: “Check the visitors’ book on the stand. Which pilot flew the crew’s route most often? Let’s call them.”',
+    tjJ2Ask2 = 'Every line is one landing. Look for the pilot’s name.',
     tjJ2Ask3 = 'The Station Handbook is on the welcome crate if you need it.';
-function tjJ2Start() { const J = TJ(); if (J.done.j2) return tSay('Done! ' + 'The visitors\' log. The first month with no visits: ' + TMONTHS[tjNums().stop] + '.' + ' ' + tOpenText());
-  if (!J.j2) J.j2 = { page: 0, tally: [0, 0, 0, 0, 0, 0], stamps: [0, 0, 0, 0, 0, 0], step: 'tally', tries: 0 }; save(); tjJ2(); }
-function tjJ2() { const J = TJ(), s = J.j2, v = tjNums(), pg = s.page, rows = v.book.filter(e => e[0] === pg);
-  if (s.step === 'tally') {
-    const left = `<div class="tjbook tjLanding"><h4>Ship visits · ${TMONTHS[pg]}</h4><div class="tjline tjArrival"><b>Landed on</b><b>Kind of ship</b></div>${rows.length ? rows.map(e => `<button type="button" class="tjline tjArrival" data-t="read${e[1]}" aria-pressed="${!!s.read?.[pg+'-'+e[1]]}"><span>${e[1]} ${TMONTHS[pg]}</span><span>${e[2]}<i aria-hidden="true">✓</i></span></button>`).join('') : '<div class="tjline tjempty">No ships landed this month.</div>'}<div class="tjturn">${tjBtnT('tjprev', '◀')}<span>page ${pg + 1} of 6</span>${tjBtnT('tjnext', '▶')}</div></div>`;
-    const right = `<div class="tjsheet tjVisit"><h4>Your tally</h4>${TMONTHS.map((m, i) => `<div class="tjrow${pg===i?' currentVisit':''}" data-t="ta${i}"><span>${m}</span>${s.tally[i] ? `<svg viewBox="0 0 260 44" width="100%" height="40">${tjTally(s.tally[i], 10, 6, 32)}</svg>` : '<em class="tjhint">tap to add a mark</em>'}<button type="button" class="tjminus" data-t="tm${i}" aria-label="One less for ${m}">−</button></div>`).join('')}</div>`;
-    tjOpen(`<div class="tjtwo tjkeep">${left}${right}</div>`, `<p class="eyebrow">Tally Station · the visitors' book</p><p class="q">Each line is one visit. The date tells you when the ship landed. The same kind of ship can visit again.</p><p class="q">Tap the month to add one tally mark per visit. Leave it blank for zero.</p><p class="note">Tap a ship to tick it off as you count. Only the month adds a tally mark.</p><div class="row">${tjBtn('tjdone', 'My tally is done')}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j2');
-    tjTaps(t => { if(t.startsWith('read')){
-        const key=pg+'-'+t.slice(4);s.read=s.read||{};s.read[key]=!s.read[key];save();
-        $('tjob').querySelector('[data-t="'+t+'"]').setAttribute('aria-pressed',String(s.read[key]));return;
-      }if (t === 'tjprev') s.page = Math.max(0, pg - 1); else if (t === 'tjnext') s.page = Math.min(5, pg + 1); else if (t.startsWith('ta')) s.tally[+t.slice(2)] = Math.min(12, s.tally[+t.slice(2)] + 1); else if (t.startsWith('tm')) s.tally[+t.slice(2)] = Math.max(0, s.tally[+t.slice(2)] - 1); save(); beep(520, .03); tjJ2(); });
-    tjOn('tjleave', () => tjClose('You close the visitors\' book. Your tally is kept.'));
-    tjOn('tjdone', () => { const off = s.tally.filter((n, i) => n !== v.visits[i]).length; if (off) { s.tries++; save(); $('tjmsg').textContent = `${off} of the 6 months ${off === 1 ? 'does' : 'do'} not match the book yet. Turn the pages and count again.` + tjHelp(s, 'tally', 'Try this: one month at a time, make a mark for each line on its page. Count the marks in fives.', `Start with ${TMONTHS[tjFirstOff(s.tally, v.visits)]}: your tally for it does not match its page.`); return; } s.step = 'graph'; save(); beep(700, .1); tjJ2(); }); return; }
-  if (s.step === 'graph') {
-    const g = `<div class="tjsheet tjwide"><h4>Visits each month</h4>${TMONTHS.map((m, i) => `<div class="tjrow" data-t="sa${i}"><span>${m.slice(0, 3)}</span><svg viewBox="0 0 300 44" width="100%" height="40">${[...Array(s.stamps[i])].map((_, k) => tjStamp(24 + k * 44, 22, 16)).join('')}</svg><button type="button" class="tjminus" data-t="sm${i}" aria-label="One stamp less for ${m}">−</button></div>`).join('')}<div class="tjkey"><svg viewBox="0 0 40 40" width="32" height="32">${tjStamp(20, 20, 15)}</svg> = 2 visits</div></div>`;
-    const t = `<div class="tjsheet tjnarrow"><h4>Your tally</h4>${TMONTHS.map((m, i) => `<div class="tjrow"><span>${m.slice(0, 3)}</span><svg viewBox="0 0 260 44" width="100%" height="36">${tjTally(s.tally[i], 10, 6, 32)}</svg></div>`).join('')}</div>`;
-    tjOpen(`<div class="tjtwo tjkeep">${t}${g}</div>`, `<p class="eyebrow">Tally Station · the visitors' book</p><p class="q">Now show your marks with stamps. One stamp stands for 2 visits. Tap a month's row to add a stamp.</p><div class="row">${tjBtn('tjdone', 'My graph is done')}${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j2');
-    tjTaps(x => { if (x.startsWith('sa')) s.stamps[+x.slice(2)] = Math.min(6, s.stamps[+x.slice(2)] + 1); else if (x.startsWith('sm')) s.stamps[+x.slice(2)] = Math.max(0, s.stamps[+x.slice(2)] - 1); save(); beep(560, .03); tjJ2(); });
-    tjOn('tjleave', () => tjClose('You close the visitors\' book. Your graph is kept.'));
-    tjOn('tjdone', () => { const off = s.stamps.filter((n, i) => n * 2 !== v.visits[i]).length; if (off) { s.tries++; save(); $('tjmsg').textContent = `${off} of the 6 rows ${off === 1 ? 'does' : 'do'} not match your tally. Each stamp is 2 visits.` + tjHelp(s, 'stamps', 'Try this: for each month, take its tally and share it into twos. Each two is one stamp.', `Start with the ${TMONTHS[s.stamps.findIndex((n, i) => n * 2 !== v.visits[i])]} row: count its stamps in twos.`); return; } s.step = 'ask'; save(); beep(700, .1); tjJ2(); }); return; }
-  const g = `<div class="tjsheet tjwide"><h4>Visits each month</h4>${TMONTHS.map((m, i) => `<div class="tjrow"><span>${m.slice(0, 3)}</span><svg viewBox="0 0 300 44" width="100%" height="40">${[...Array(s.stamps[i])].map((_, k) => tjStamp(24 + k * 44, 22, 16)).join('')}</svg></div>`).join('')}<div class="tjkey"><svg viewBox="0 0 40 40" width="32" height="32">${tjStamp(20, 20, 15)}</svg> = 2 visits</div></div>`;
-  tjOpen(`<div class="tjtwo tjone">${g}</div>`, `<p class="eyebrow">Tally Station · the visitors' book</p><p class="q">Mission Control: "What was the first month with no visits at all?"</p><div class="row">${TMONTHS.map((m, i) => tjBtn('tjm' + i, m)).join('')}</div><p class="note" id="tjmsg"></p>`, 'j2');
-  TMONTHS.forEach((m, i) => tjOn('tjm' + i, () => { if (i === v.stop) return caseArchive(); s.tries++; save(); $('tjmsg').textContent = v.visits[i] ? `Ships still came in ${m}. Look again.` : `No ships came in ${m}. But none came the month before it either. Which month was the first with none?`; $('tjmsg').textContent += tjHelp(s, 'month', 'Read your graph from the top, one row at a time.', 'Put your finger on the first row. Move down one row at a time. Stop at the first row with no stamps.'); })); }
+const T_PILOTS=['Miro','Sela','Juno','Dex'];
+// Independent of the historic flight generator. Old saves still need its original random sequence.
+function tjPilots(seed=TS().seed){
+ const r=wrng(seed*17+421),pick=a=>a[Math.floor(r()*a.length)];
+ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const visits=shuffle(pick([[6,4,2,0],[6,4,4,2],[8,6,4,2],[8,4,2,0],[10,6,2,0],[10,8,4,2]]));
+ const entries=shuffle(visits.flatMap((n,i)=>Array(n).fill(i)));
+ return {visits,entries,pages:Math.ceil(entries.length/6),leader:visits.indexOf(Math.max(...visits))};
+}
+function tPilotRecord(){
+ const p=TJ().j2?.call;
+ return p?`Captain ${p.name} · ${p.visits} landings. On a later flight the ship drifted sideways with the engines off.`:'A pilot felt a pull and turned back.';
+}
+function tjJ2Start(){
+ const J=TJ();
+ if(J.done.j2)return tSay(tPilotRecord()+' '+tOpenText());
+ if(!J.j2?.byPilot){
+   // The old monthly tally cannot be graded as counts for individual pilots.
+   const old=J.j2;
+   if(old)J.monthlyLog=old;
+   J.j2={byPilot:true,page:0,tally:T_PILOTS.map(()=>0),stamps:T_PILOTS.map(()=>0),read:{},step:'tally',tries:0};
+ }
+ save();tjJ2();
+}
+function tjJ2(){
+ const J=TJ(),s=J.j2,v=tjPilots(),pg=s.page,graph=s.step==='graph';
+ const key=`<div class="tjkey"><svg viewBox="0 0 40 40" width="32" height="32">${tjStamp(20,20,15)}</svg> = 2 landings</div>`;
+ const rows=(stamps,editable)=>T_PILOTS.map((name,i)=>{
+   const marks=stamps?Array.from({length:s.stamps[i]},(_,k)=>tjStamp(22+k*40,22,16)).join(''):tjTally(s.tally[i],10,6,32);
+   const data=`<span>${name}</span><svg viewBox="0 0 ${stamps?246:150} 44" height="42" aria-label="${stamps?s.stamps[i]+' stamps':s.tally[i]+' marks'}">${marks}</svg>`;
+   const c=stamps?'s':'t',unit=stamps?'stamp':'tally mark';
+   return `<div class="tjrow">${editable?`<button class="addVisit" type="button" data-t="${c}a${i}" aria-label="Add a ${unit} for ${name}">${data}<b>+</b></button><button type="button" class="tjminus" data-t="${c}m${i}" aria-label="Remove a ${unit} for ${name}">−</button>`:data}</div>`;
+ }).join('');
+ const tally=`<div class="tjsheet ${graph?'tjnarrow':'tjwide'} tjVisit"><h4>Your tally</h4>${rows(false,!graph)}</div>`;
+ const picture=()=>`<div class="tjsheet tjwide tjVisit"><h4>Landings by pilot</h4>${rows(true,graph)}${key}</div>`;
+ const leave=tjBtn('tjleave','Step back',1),head='<p class="eyebrow">Docking Bay · Visitors’ book</p>',msg='<p class="tTip" id="tjmsg" aria-live="polite"></p>';
+ if(s.step==='ask'){
+   const chosen=s.chosen!=null;
+   const prompt=chosen?
+     `<div class="tGoal">Captain ${T_PILOTS[s.chosen]}<small>One stamp stands for 2 landings.</small></div><p class="tTask">How many landings did this pilot make?</p>
+      <div class="field"><input id="tjn" inputmode="numeric" maxlength="2" aria-label="Number of landings"><span>landings</span></div>
+      <div class="row">${tjBtn('callPilot','Call '+T_PILOTS[s.chosen])}${tjBtn('rethink','Choose again',1)}${leave}</div>`:
+     `<p class="tTask">Who flew this route most often? Choose a pilot to call.</p><div class="pilotCall">${T_PILOTS.map((m,i)=>tjBtn('pilot'+i,m)).join('')}</div>${leave}`;
+   tjOpen(`<div class="tjtwo tjone pilotBook">${picture()}</div>`,head+prompt+msg,'j2');
+   if(chosen){
+     try{padShow($('tjn'))}catch(e){}
+     tjOn('rethink',()=>{delete s.chosen;save();tjJ2()});
+     tjOn('callPilot',()=>{
+       const n=tWhole(),want=v.visits[s.chosen];
+       if(n===want&&s.chosen===v.leader)return tjJ2Win();
+       if(n!=null){s.tries++;save()}
+       $('tjmsg').textContent=n==null?'Enter a whole number of landings.':n===want/2?'That counts stamps. Each stamp stands for two landings.':'Read the key and count the landings in '+T_PILOTS[s.chosen]+'’s row.';
+     });
+   }else T_PILOTS.forEach((name,i)=>tjOn('pilot'+i,()=>{
+     if(i!==v.leader){s.tries++;save();$('tjmsg').textContent=`Look at ${name}’s row. Can you find a pilot with more stamps?`;return}
+     s.chosen=i;save();tjJ2();
+   }));
+ }else{
+   const book=()=>`<div class="tjbook tjLanding"><h4>Outer beacon</h4>
+     <div class="tjline tjArrival"><b>Landing</b><b>Pilot</b></div>
+     ${v.entries.slice(pg*6,pg*6+6).map((i,k)=>{const num=pg*6+k+1;return `<button type="button" class="tjline tjArrival" data-t="read${num}" aria-pressed="${!!s.read[num]}"><span>${num}</span><span>${T_PILOTS[i]}<i aria-hidden="true">✓</i></span></button>`}).join('')}
+     <div class="tjturn"><button class="tjarrow" type="button" data-t="tjprev" aria-label="Previous page" ${pg===0?'disabled':''}>◀</button><span>${pg+1} of ${v.pages}</span><button class="tjarrow" type="button" data-t="tjnext" aria-label="Next page" ${pg===v.pages-1?'disabled':''}>▶</button></div></div>`;
+   const prompt=graph?'Each stamp stands for 2 landings. Tap a pilot’s row to add a stamp.':
+     'Each line is one landing. For each line, tap the pilot’s name under “Your tally”. Count every page.';
+   const tip=graph?'Leave the row empty if a pilot made no landings.':'You can tick each line in the book to keep your place. Only the tally adds a mark.';
+   tjOpen(`<div class="tjtwo tjkeep pilotBook">${graph?tally+picture():book()+tally}</div>`,
+     `${head}<div class="tGoal">Who flew this route most often?<small>We’ll call that pilot.</small></div><p class="tTask">${prompt}</p><p class="note">${tip}</p>
+     ${J.monthlyLog&&!graph?'<p class="note">Your old totals were by month. This list needs a tally for each pilot.</p>':''}
+     <div class="row">${tjBtn('tjdone',graph?'Check my graph':'Check my tally')}${leave}</div>${msg}`,'j2');
+   tjTaps(k=>{
+     if(k.startsWith('read')){
+       const num=k.slice(4);s.read[num]=!s.read[num];save();
+       $('tjob').querySelector('[data-t="'+k+'"]').setAttribute('aria-pressed',String(s.read[num]));return;
+     }
+     if(k==='tjnext'||k==='tjprev')s.page=Math.max(0,Math.min(v.pages-1,pg+(k==='tjnext'?1:-1)));
+     else{
+       const counts=graph?s.stamps:s.tally,i=+k.slice(2);
+       counts[i]=Math.min(graph?6:12,Math.max(0,counts[i]+(k[1]==='a'?1:-1)));
+     }
+     save();beep(520,.03);tjJ2();
+   });
+   tjOn('tjdone',()=>{
+     const values=graph?s.stamps.map(n=>n*2):s.tally,wrong=values.findIndex((n,i)=>n!==v.visits[i]);
+     if(wrong!==-1){
+       s.tries++;save();
+       $('tjmsg').textContent=graph?`Check ${T_PILOTS[wrong]}’s stamps against the tally. One stamp covers two marks.`:
+         `Check ${T_PILOTS[wrong]}’s tally. Look for that name on all ${v.pages} pages.`;
+       return;
+     }
+     s.step=graph?'ask':'graph';save();beep(700,.1);tjJ2();
+   });
+ }
+ tjOn('tjleave',()=>tjClose('Your place in the visitors’ book is saved.'));
+}
 /* [v118, the main thread: "a wrong-answer child repeating each job's failure three times is told something new each time"]
    The same step failed again: the 2nd time adds a way to work it out, the 3rd time points at one thing to check. Never the answer. */
 function tjHelp(s, key, l2, l3) { s.h = s.h || {}; const n = s.h[key] = (s.h[key] || 0) + 1; save(); return n < 2 ? '' : ' ' + (n === 2 ? l2 : l3); }
 const tjFirstOff = (a, b) => a.findIndex((x, i) => x !== b[i]);
-function tjJ2Win() { const J = TJ(), v = tjNums(); J.done.j2 = true; S.log.push({ what: 'Tally Station: the visitors\' book', skill: 'A tally, then a picture graph with a key (AERO 3.MD.3)', result: `the visits stopped in ${TMONTHS[v.stop]}, in ${J.j2.tries + 1} tries` }); save(); chime(); tjClose();
-  /* [134.4] the win, then A1 and A2, in parts: the words box shows only the newest line, so J2's own line was gone before the child read it. DRAFT */
-  tSay([`The message is marked “Due in ${TMONTHS[v.stop]}”. A pilot calls, “Strange beeps! Something is pulling my ship. Turning back!”`,
-    !J.done.j3?'Mission Control says, “Our shuttle went that way too. Read its log in the Hangar. Did it turn back?”':`The pilot got away. The shuttle was caught on day ${v.pull+1}. ${TS().power?'The station has power again.':tjJ4Asked()?'Follow the thermometer readings.':'Check the power board and call Control.'}`]);
-  learnWord('tally','You counted visits with tally marks.');
-  /* [v125] the warmth job told as a story (Marc, 8 December): the reason first, then the Power Room; the hunt comes after the child's report. Lines A1, A2: the main thread's */
-   if(!J.asked4){J.asked4=true;J.story4=1} save(); }
+function tjJ2Win(){
+ const J=TJ(),s=J.j2,v=tjPilots();
+ if(J.done.j2)return;
+ const name=T_PILOTS[v.leader],visits=v.visits[v.leader];
+ s.call={name,visits};J.done.j2=true;
+ if(!J.asked4){J.asked4=true;J.story4=1}
+ S.log.push({what:'Tally Station: the visitors’ book',skill:'Tally landings, build a picture graph with a key of two and compare pilots (AERO 3.MD.3)',result:`Called ${name} · ${visits} landings · ${s.tries} retries`});
+ learnWord('tally','You counted landings with tally marks.');save();chime();tjClose();
+ const next=!J.done.j3?'Check the shuttle’s flight recorder in the Hangar. Did it move without using fuel too?':
+   `The shuttle drifted too, after day ${tjNums().pull+1}. We still don’t know what caused the pull. `+(TS().power?'':tjJ4Asked()?'Follow the thermometer readings.':'Inspect the power board on the back wall of the Power Room.');
+ tSay([`Captain ${name} answers. “Yesterday my engines were off, but my ship kept sliding sideways past the outer beacon. I felt a pull and turned back.”`,next]);
+}
 function tjBtnT(t, label) { return `<button type="button" class="tjarrow" data-t="${t}">${label}</button>`; }
 function tjTaps(f) { const L = $('tjob'); L.querySelectorAll('[data-t]').forEach(e => e.onclick = ev => { ev.stopPropagation(); f(e.dataset.t); }); }
 
@@ -12605,7 +12756,7 @@ function tjJ3() { const J = TJ(), v = tjNums(), days = v.fuel.map((_, i) => 'Day
 }
 function tjJ3Win() { const J = TJ(), v = tjNums(); J.done.j3 = true; S.log.push({ what: 'Tally Station: the shuttle\'s log', skill: 'Two bar graphs with a scale, read together (AERO 3.MD.3)', result: `day ${v.pull + 1}, in ${(J.tries.j3 || 0) + 1} tries` }); save(); chime(); card(); tjClose();
   tSay([`Day ${v.pull+1}. They used ${v.fuel[v.pull]} litres and barely moved. Then they travelled far on no fuel. Something pulled them off course! You earn a card.`,
-    !J.done.j2?'Did other ships feel it? Find the first month with no visits in the visitors’ book in the Docking Bay.':!TS().power?(tjJ4Asked()?'Mission Control says, “Follow the warmth chart to get the power back.”':'Mission Control says, “The Stardust has no power. Check the board in the Power Room and call me.”'):'Mission Control says, “I marked that spot on our course. The Stardust can follow their trail.”']);
+    !J.done.j2?'Did another ship drift too? Check the visitors’ book in the Docking Bay. Call the pilot who flew that route most often.':!TS().power?(tjJ4Asked()?'Mission Control says, “Follow the warmth chart to get the power back.”':'Mission Control says, “The Stardust has no power. Check the board in the Power Room and call me.”'):'Mission Control says, “I marked that spot on our course. The Stardust can follow their trail.”']);
 }
 /* ---- J4, the warmth chart (Control Room and five rooms), the stuck heater's dial, and the power. */
 function tjWarmOf(i) { const w = tjWarm(), k = TJROOMS[i][0], R = SRM[k]; return { t: w.temp[i], lo: R.lo, hi: R.hi, bad: w.bad === i, hot: w.hot, off: w.off }; }
@@ -12617,8 +12768,10 @@ function tjFindPower(what){
  const J=TJ();
  if(!J.asked4){J.asked4=true;J.story4=1;save()}
  tSelectLead('j4',true);
- const next=J.seen.board0?'Call Mission Control and describe the warning light.':'Check the board in the Power Room next to the Control Room. Call from the board.';
- tSay(what+' '+next,[[J.seen.board0?'Report the warning light':'Call Mission Control',tCall,1]]);
+ const here=TS().room==='power';
+ const next=J.seen.board0?'Call Mission Control and describe the warning light.':here?'Check the power board on the back wall.':'Go to the Power Room, right of the Control Room. Tap Check power on the wall board.';
+ const action=J.seen.board0?['Report the warning light',tCall,1]:here?['Check power board',tjBoard0,1]:['Call Mission Control',tCall,1];
+ tSay(what+' '+next,[action,['Keep exploring',()=>{},0]]);
  return true;
 }
 function tjJ4Told() { return !!TJ().asked4; }
@@ -12681,7 +12834,10 @@ function tjOffer(back) { const J = TJ(); if (J.offered || (J.tries.j4 || 0) < 3)
     tjOn('tjno', () => ret('"Good. I\'m here if you need me."'));
     tjOn('tjyes', () => { const words = `"The ${nm}'s thermometer shows ${w.t} degrees. Its sign says ${w.lo} to ${w.hi}, and both are safe. Is ${w.t} at least ${w.lo}? Yes. Is it at most ${w.hi}? Yes. So the ${nm} is inside its safe range. If a room's number were bigger than its top number, it would be too hot, by the difference. Now you do the other four."`; $('toy').querySelector('.q').textContent = 'Mission Control: ' + words; $('tjyes').textContent = 'Read to me'; tjOn('tjyes', () => tjRead(words)); $('tjno').textContent = 'Thanks'; tjOn('tjno', () => ret('')); }); }, 2200); }
 /* the lever (Power Room): the power comes back only when the stuck heater is fixed */
-function tjLeverTap() { const t = TS(); if (t.power) return tjLever(); tSay('A big lever at the end of the board. It\'s down.', [['Pull the lever', tjLever, 1]]); }      /* [v125] a tap looks; its own verb pulls (Marc's decision A) */
+function tjLeverTap() { const t = TS(); if (t.power) return tjLever();
+  if(!tjJ4Asked())return tSay('This lever restarts the station. Check the power board on the back wall first.',
+     [['Check power board',tjBoard0,1],['Pull the lever',tjLever,0],['Step back',()=>{},0]]);
+  tSay('A big lever at the end of the board. It\'s down.', [['Pull the lever', tjLever, 1]]); }      /* [v125] a tap looks; its own verb pulls (Marc's decision A) */
 function tjLever() { const J = TJ(), t = TS(); if (t.power) return tSay('Done! ' + 'The big lever is up. The station hums.' + ' ' + tOpenText());
   if (!(J.j4 && J.j4.fixed)) { J.leverTry=1;save();
     if(!tjJ4Asked())return tjFindPower('The lever drops. Something is draining the power.');
@@ -12711,7 +12867,7 @@ function tjBoard0Svg(paper) { const W = 800, H = 520; let s = `<svg viewBox="0 0
     + [212, 228, 244, 260].map(y => `<line x1="${x + 14}" y1="${y}" x2="${x + 46}" y2="${y - 4}" stroke="#9d8f70" stroke-width="2.5" stroke-linecap="round"/>`).join('') + `<path d="M${x + 36} 290 Q${x + 38} 282 ${x + 48} 284 Q${x + 56} 288 ${x + 50} 296" fill="#e0d4b2" stroke="#7d6c48" stroke-width="2.5"/></g>`; }      /* a sheet's corner behind the board's right edge, with lines of writing and a curled tip */
   s += `<rect x="${W - 74}" y="24" width="10" height="${H - 48}" fill="#2b343e"/>`;
   return s + '</svg>'; }
-function tjBoard0() { const J = TJ(), t = TS(); if (t.power) return tjJ5Start(); if(!J.asked4){J.asked4=true;J.story4=1} J.seen.board0=1;save();tSelectLead('j4');
+function tjBoard0() { const J = TJ(), t = TS(); if (t.power) return tjJ5Start(); if(!J.asked4){J.asked4=true;J.story4=1} J.seen.board0=1;save();tSelectLead('j4');tCues();
   const paper = !t.found.plan, words = 'One light flashes red. The labels are dark. The needle is falling.' + (paper?' A corner of paper sticks out.':'');      /* the main thread's words */
   tjOpen(`<div class="tjtwo tjone tjscreen"><div class="tjsheet tjwide">${tjBoard0Svg(paper)}</div></div>`, `<p class="eyebrow">The Power Room · the power board</p><p class="q">${words}</p><div class="row">${tjJ4Told()&&!tjJ4Asked()?tjBtn('reportNow','Call Mission Control'):''}${paper ? tjBtn('tjplan', 'Look behind the board') : ''}${tjBtn('tjleave', 'Step back', 1)}</div>`, 'board0');
   tjOn('tjleave', () => tjClose()); tjOn('tjplan', tjPlanFind); if(paper)tjOn('paperEdge',tjPlanFind); tjOn('reportNow',tCall); }
@@ -13310,7 +13466,7 @@ function tGuidance(){
  const j=tActiveLead();
  if(!j)return TJ().done.launch?'All five are home. What caused the pull?':'Open Mission to see what you can explore.';
  let text=j.what;
- if(j.job==='j4'&&!tjJ4Asked())text=TJ().seen.board0?'Call Control and describe the warning light.':'Examine the power board.';
+ if(j.job==='j4'&&!tjJ4Asked())text=TJ().seen.board0?'Call Control and describe the warning light.':'Tap Check power on the wall board.';
  if(j.job==='chief'&&j.spot==='chief'&&tHas('firstaid')&&TS().chief==='stuck')text='Give Nok the first-aid kit.';
  if(j.job==='launch')text=TJ().flight?'Resume the rescue at the launch console.':'Use the launch console.';
  const path=tWay(TS().room,j.room);
@@ -13329,7 +13485,7 @@ function briefQuestion(){
  const J=TJ(),j=tActiveLead();
  if(!j)return J.done.launch?'Crew home · What caused the pull?':'Explore the station';
  return ({
-   j2:'When did ships stop coming?',j3:'Did the shuttle turn back?',
+   j2:'Which pilot flew the shuttle’s route most often?',j3:'Did the shuttle turn back?',
    j4:!tjJ4Asked()?(J.seen.board0?'What should we tell Control?':'Why did the station go dark?'):j.spot==='lever'?'Can we restore power now?':j.spot==='thermo'?'How warm is each room?':'Which room needs a repair?',
    j5:'Can we start the rescue ship?',j6:'Can we trust the dish?',j13:'What picture is in the new beeps?',
    chief:j.room==='food'?'What does Nok need for the trip?':j.spot==='cupboard'?'Where is the first-aid kit?':'Who needs help in the Observatory?',
@@ -13345,9 +13501,9 @@ function tLeadPicker(){
 function tFollowClick(e){
  const btn=e.target.closest?.('button[data-follow]');
  if(!btn||S.mode!=='tally')return;
- if(tSelectLead(btn.dataset.follow)){
+ if(tSelectLead(btn.dataset.follow,btn.dataset.follow==='j4')){
    menuOpen(null);delete document.body.dataset.tray;
-   drawMission();tSay(briefQuestion()+' Tap Hint if you want directions.');
+   drawMission();tSay(btn.dataset.follow==='j4'?tGuidance():briefQuestion()+' Tap Hint if you want directions.');
  }else drawMission();
 }
 
@@ -13357,9 +13513,9 @@ function tFollowClick(e){
    other room the one doorway that leads toward the nearest open job glows. Hint, look and the Mission list name the open jobs and their rooms,
    and never give a route. */
 function tOpenJobs() { const t = TS(), J = TJ(), rec = J.rec || {}, o = [], add = (job, what, room, spot) => o.push({ job, what, room, spot });
-  if (!J.done.j2) add('j2', 'the visitors\' book', 'docking', 'book');
+  if (!J.done.j2) add('j2', 'Find a pilot in the visitors’ book.', 'docking', 'book');
   if (!J.done.j3) add('j3', 'the shuttle\'s log, on the big screen', 'hangar', 'logscreen');
-  if (J.asked4 && !J.done.j4 && !tjJ4Asked()) add('j4', 'the Power Room: tell Mission Control what you see', 'power', 'board');      /* checked by the main thread, 8 December */ /* [v125] */
+  if (!t.power && !J.done.j4 && !tjJ4Asked()) add('j4', 'Check the board on the back wall of the Power Room.', 'power', 'board');      /* checked by the main thread, 8 December */ /* [v125] */
   else if (J.asked4 && !J.done.j4) { const s4 = J.j4 || {};
     if (!s4.chartOk) { const left = TJROOMS.map((r, i) => i).filter(i => rec[i] == null); left.forEach(i => add('j4', 'the warmth chart: a thermometer to read', TJROOMS[i][1], 'thermo')); if (!left.length) add('j4', 'the warmth chart: make it on the wall', 'control', 'wallChart'); }
     else if (!s4.fixed) add('j4', 'the stuck heater: your chart on the wall shows which room', 'control', 'wallChart');
@@ -13401,7 +13557,18 @@ function tCueDoor(room) {
 }
 function tCues() { if(!TALLY.api)return; const R=TALLY.api.ROOMS,lead=tActiveLead(),o=lead?[lead]:[];
   TROOMS.forEach(id => { const room = R[id]; if (!room) return; let svg = ''; const ring = (b, col) => `<ellipse class="tblink" cx="${(b[0] + b[2]) / 2}" cy="${(b[1] + b[3]) / 2}" rx="${(b[2] - b[0]) / 2 + 14}" ry="${(b[3] - b[1]) / 2 + 14}" fill="none" stroke="${col || '#ffe36b'}" stroke-width="7" stroke-dasharray="18 10"/>`;
-    o.filter(x => x.room === id).forEach(x => { if (x.spot === 'chief') { const c = TTHINGS.chief; if (c && c.room === id) svg += `<g class="tblink"><path d="M${c.x - 30} ${c.y - c.h - 70} h60 a12 12 0 0 1 12 12 v34 a12 12 0 0 1 -12 12 h-22 l-12 16 l-4 -16 h-22 a12 12 0 0 1 -12 -12 v-34 a12 12 0 0 1 12 -12 Z" fill="#fff3b0" stroke="#4a3420" stroke-width="3"/><text x="${c.x}" y="${c.y - c.h - 33}" font-size="34" font-weight="700" text-anchor="middle" fill="#4a3420">!</text></g>`; return; }
+    // Keep the prompt inside the actual board hit box. The right lever and the crank below keep their own actions.
+    const showBoard=id==='power'&&!TS().power&&!tjJ4Asked();
+    if(showBoard){
+      svg+=`<g class="powerTarget" pointer-events="none" stroke-linejoin="round">
+        <path d="M640 113H584V178M1235 113H1283V178M584 371V435H640M1235 435H1283V371" fill="none" stroke="#2a241a" stroke-width="17"/>
+        <path d="M640 113H584V178M1235 113H1283V178M584 371V435H640M1235 435H1283V371" fill="none" stroke="#ffd875" stroke-width="9"/>
+        <path d="M718 123H1152Q1176 123 1176 147V199Q1176 223 1152 223H962L935 247L908 223H718Q694 223 694 199V147Q694 123 718 123Z" fill="#ffda7d" stroke="#182436" stroke-width="7"/>
+        <g stroke="#142339" stroke-width="7" fill="none" stroke-linecap="round"><path d="M727 192a35 35 0 0 1 70 0Z"/><path d="M762 188l-17-15"/></g>
+        <text x="981" y="190" font-family="sans-serif" text-anchor="middle" font-weight="bold" font-size="49" fill="#142339">Check power</text>
+      </g>`;
+    }
+    o.filter(x => x.room === id).forEach(x => { if(showBoard&&x.spot==='board')return; if (x.spot === 'chief') { const c = TTHINGS.chief; if (c && c.room === id) svg += `<g class="tblink"><path d="M${c.x - 30} ${c.y - c.h - 70} h60 a12 12 0 0 1 12 12 v34 a12 12 0 0 1 -12 12 h-22 l-12 16 l-4 -16 h-22 a12 12 0 0 1 -12 -12 v-34 a12 12 0 0 1 12 -12 Z" fill="#fff3b0" stroke="#4a3420" stroke-width="3"/><text x="${c.x}" y="${c.y - c.h - 33}" font-size="34" font-weight="700" text-anchor="middle" fill="#4a3420">!</text></g>`; return; }
       const sp = room.spots.find(s => s.id === x.spot) || room.spots.find(s => tAlias(s.id) === x.spot); if (!sp) return;
       if (x.spot === 'thermo') { const b = sp.box; svg += `<g class="tblink"><circle cx="${(b[0] + b[2]) / 2}" cy="${b[1] - 26}" r="34" fill="#ff7a5a" fill-opacity=".35"/><circle cx="${(b[0] + b[2]) / 2}" cy="${b[1] - 26}" r="17" fill="#ff5a4a" stroke="#fff" stroke-width="4"/></g>`; return; }
       svg += ring(sp.box, x.spot === 'wallChart' ? '#9fe39a' : null); });
@@ -13416,7 +13583,7 @@ function tCues() { if(!TALLY.api)return; const R=TALLY.api.ROOMS,lead=tActiveLea
     let el = tLayer(id, 'tcue', svg); if (el) { el.classList.add('dress'); el.style.cssText = 'left:0;top:0;width:2000px;height:1125px;z-index:9000'; el.querySelector('svg').innerHTML = svg; } }); }
 /* A and B: each Mission line says where, and how far along */
 function tMissionRows() { const J = TJ(), rec = J.rec || {}, read = TJROOMS.filter((r, i) => rec[i] != null).length, left = TJROOMS.filter((r, i) => rec[i] == null).map(r => r[2]), s12 = J.j12 || {};
-  return [['j2', 'The visitors\' book: the first month with no visits. <i>The book on its stand, in the Docking Bay.</i>', J.askedJ2 || true],
+  return [['j2', 'Find the pilot with the most landings. Call them about the crew’s route. <i>The book on its stand, in the Docking Bay.</i>', J.askedJ2 || true],
     ['j3', 'The shuttle\'s log: when did the pull begin? <i>The big screen in the Hangar.</i>', true],
     ['j4', !J.done.j4 && J.asked4 && !tjJ4Asked() ? 'The power. <i>Mission Control asked: go to the Power Room, and call back with what you see.</i>' /* checked by the main thread, 8 December */ : `The warmth chart, the stuck heater, and the power. <i>Read the 5 thermometers (Control Room, Living Quarters, Greenhouse, Food Storage, Engine Room), then make the chart on the Control Room wall.</i>${!J.done.j4 && J.asked4 ? `<br><span class="note">Thermometers read: ${read} of 5.${left.length ? ' Still to read: ' + left.join(', ') + '.' : ''}</span>` : ''}`, J.asked4],
     ['j5', 'The power board: power to spare for the launch. <i>The Power Room.</i>', J.asked56 || J.done.j4], ['j6', 'The star count: count the flashing lights on the round dish above the desk. Send the report. <i>Listening Room.</i>', tjAsked6()],
@@ -13981,7 +14148,7 @@ function tjLaunchStep(k,replay=false){
 /* the spots the jobs answer */
 function tjSpot(id) { const t = TS(), J = TJ();
   if ((id === 'crate' || id === 'welcomeCrate' || id === 'handbook') && t.room === 'docking') { if(bookAway()){tSay(bookLocation(bookAway()));return true} if (!tHas('handbook')) { tSay('A welcome crate, by the door. On top lies a book: "The Station Handbook. Charts are how this station talks. Learn to read them."', [['Take the Handbook', () => { tGive('handbook'); tFaces(); tSay('You take the Station Handbook. It goes in your Bag. Tap it there to read.'); }, 1]]); return true; } tSay('The welcome crate.'+tPlacedWords(id)); return true; }
-  if (id === 'book' && t.room === 'docking') { tSay('The visitors’ book is open. Every time a ship landed, the crew wrote down the date and the kind of ship.', [[J.done.j2 ? 'Read the visitors\' log' : 'Read the log', tjJ2Start, 1], ['Look at the back pages', tBook, 0]]); return true; }
+  if (id === 'book' && t.room === 'docking') { tSay('These pilots flew past the same beacon as the crew. The book lists each landing.', [[J.done.j2 ? 'Read the visitors\' log' : 'Read the log', tjJ2Start, 1], ['Look at the back pages', tBook, 0]]); return true; }
   if (id === 'logscreen' && t.room === 'hangar') { tjJ3Start(); return true; }
   if ((id === 'bike' || id === 'bikeChart') && t.room === 'common' && id === 'bikeChart') { tjBike(null); return true; }
   if (id === 'wallChart' && t.room === 'control') return tjChart() || tjFindPower('This chart tracks the heat in five rooms.');
@@ -20285,7 +20452,7 @@ if (S.card && READ.on && S.mode !== 'intro' && S.mode !== 'arrive') { const c = 
 function caseClues(){
  const d=TJ().done,v=tjNums(),i=v.pull;
  return [
- ['j2','The last visit',d.j2?'No ships came in '+TMONTHS[v.stop]+'. The supply pilot felt a pull and turned back.':'Check the visitors’ book.'],
+ ['j2','The pilot’s call',d.j2?tPilotRecord():'Check the visitors’ book. Which pilot came this way most often?'],
  ['j3','The shuttle',d.j3?'Day '+(i+1)+' · '+v.fuel[i]+' L, only '+v.dist[i]+' km. Next day · 0 L, '+v.dist[i+1]+' km.':'Compare its fuel and distance.'],
  ['j4','The silence',d.j4?'A stuck heater drained the station. The shuttle had already left.':'Why did the station go quiet?'],
  ['j5','Launch power','We saved enough power to start the Stardust.'],
@@ -20305,16 +20472,6 @@ function caseBrief(){
  tjOn('cOff',()=>$('cMsg').textContent='The station went dark later. Look at the distance on day '+(i+2)+'.');
  tjOn('cStop',()=>$('cMsg').textContent='It used no fuel on day '+(i+2)+'. How far did it travel?');
  tjOn('cExit',()=>tjClose());tjOn('cPull',()=>{TJ().report=true;save();tCourse()})
-}
-// Read the scale again to retrieve a specific flight record from the archive.
-function caseArchive(){
- const v=tjNums(),m=v.stop-1,n=v.visits[m],s=TJ().j2;
- toy(`<p class="eyebrow">Pilot archive · ${TMONTHS[m]}</p><p class="q">Use your graph to open the pilot’s message. How many visits were there in ${TMONTHS[m]}, just before the ships stopped?</p><div class="field"><input id="tjn" inputmode="numeric" maxlength="2" aria-label="Number of visits"><span>visits</span></div><div class="row">${tjBtn('arcOpen','Open message')}${tjBtn('backArc','Step back',1)}</div><p id="arcHelp" class="note" aria-live="polite"></p>`);
- try{padShow($('tjn'))}catch(e){}
- tjOn('backArc',()=>tjClose());
- tjOn('arcOpen',()=>{const x=tWhole();if(x===n)return tjJ2Win();if(x!==null){s.tries++;save()}
-   $('arcHelp').textContent=x===null?'Enter a whole number of visits.':x===n/2?'That counts stamps. How many visits does each stamp stand for?':'Read the key and check the '+TMONTHS[m]+' row again.';
- });
 }
 let targetItem=null;
 function clearPick(){targetItem=null;CHIPN='';$('cmd').value='';mark();$('aim').hidden=true}
@@ -20354,7 +20511,7 @@ function recoverInside(id,thing){
  const list=itemsInside(id);
  if(!list.length)return false;
  const buttons=list.map(p=>['Take '+tPName(p.thing),()=>takeLeft(p),1]);
- buttons.push(['Keep looking',()=>caseTap(id,thing,true),0]);
+ buttons.push(['Keep looking',()=>caseTap(id,thing,true),0],['Leave it here',()=>{},0]);
  tSay('You left '+tList(list.map(p=>tPName(p.thing)))+' here.',buttons);
  return true
 }
@@ -20366,7 +20523,7 @@ function bookLocation(p){
 }
 function caseTap(id,thing=false,skipInside=false){
  if(!skipInside&&!targetItem&&!$('cmd').value.trim()&&recoverInside(id,thing))return true;
- if(TS().room==='control'&&id==='drawer'&&TS().found.ada&&!targetItem){clearPick();seeDesk();return true}
+ if(TS().room==='control'&&id==='drawer'&&TS().found.ada&&!targetItem&&!$('cmd').value.trim()){clearPick();seeDesk();return true}
  const draft=$('cmd').value.trim().toLowerCase(), item=targetItem;
  clearPick();
  if(item){applyItem(item.k,item.verb,id);return true}
@@ -20490,12 +20647,22 @@ function takeDesk(k,out){
  let n=tPlaced().findIndex(p=>p.thing===k&&p.room===TS().room);
  if(n>=0)return tPickUp(n,out);
  if(TS().room!=='control'||!deskItems().includes(k))return out('The '+k+' '+(k==='pens'?'are':'is')+' not in this room.');
- if(!TS().found.ada)return tSpot('drawer');
  tGive(k);out('You put the '+k+' in your bag.');
 }
 function seeDesk(){
- const a=deskItems();
- tSay((a.length?'In the drawer you find '+a.map(x=>x==='pens'?'pens':'a ruler').join(' and ')+'.':tPlacedAt('drawer','in').length?'You open the drawer.':'The drawer is empty.')+tPlacedWords('drawer'),a.map(k=>['Take '+k,()=>takeDesk(k,tSay),1]).concat([['Close drawer',()=>closeToy(),0]]))
+ const a=deskItems(),cardHere=!TS().found.ada&&!TS().taken.ada;
+ const items=a.map(k=>k==='pens'?'pens':'a ruler');
+ const choices=a.map(k=>['Take the '+k,()=>takeDesk(k,tSay),1]);
+ if(cardHere){
+   items.unshift('Ada’s card');
+   choices.unshift(['Take Ada’s card',()=>{
+     if(TS().room!=='control'||TS().found.ada||TS().taken.ada)return;
+     tFind('ada');tGive('ada');tSay('Ada’s note says, “Ravi never leaves his desk. Look under it.”');
+   },1]);
+ }
+ const message=items.length?'You find '+tList(items)+'.':tPlacedAt('drawer','in').length?'You open the drawer.':'The drawer is empty.';
+ choices.push([items.length>1?'Leave everything':items.length?'Leave it here':'Close drawer',()=>tSay('You close the drawer.'),0]);
+ tSay(message+tPlacedWords('drawer'),choices);
 }
 function touchDock(){
  const body=document.body,side=$('side');

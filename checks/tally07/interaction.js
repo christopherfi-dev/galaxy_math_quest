@@ -9,6 +9,7 @@ function fresh(room,keys=[]){
 tSay=(msg,b=[])=>{said=String(msg);buttons=b;return true};tjOpen=()=>{said='panel'};
 function cmd(w){w=caseWords(w); if(!caseCommand(w,tSay))tAct(w,tSay)}
 function tap(k,id,verb='put'){aimAt(k,verb);caseTap(id)}
+function choose(label){const b=buttons.find(o=>label.test(o[0]));test(!!b,'missing '+label+' '+JSON.stringify(buttons));b[1]()}
 function result(){return [t.pocket,t.placed.map(p=>[p.thing,p.how,p.at]),t.gave.locker,!!t.planted,!!t.robotAwake,said]}
 const cases=[
  ['sickbay','slippers','v:monitor','put slippers in monitor'],
@@ -51,7 +52,7 @@ for(const room of TROOMS){
   if(!expected){test(tHas(k)&&!t.placed.length,'Unexpected placement '+room+sp.id);continue}
   test(!tHas(k)&&t.placed.length===1&&t.placed[0].at===sp.id&&t.placed[0].how===expected,'placement '+room+sp.id);
   if(expected==='in'){caseTap(sp.id);let b=buttons.find(b=>/slippers/i.test(b[0]));test(!!b,'pickup button '+sp.id);b[1]()}
-  else {const h=leftTargets.get(room)[0];test(!!h&&tapLeft(room,h.x,h.y,.5),'pickup marker '+sp.id)}
+  else {const h=leftTargets.get(room)[0];test(!!h&&tapLeft(room,h.x,h.y,.5),'pickup marker '+sp.id);test(!tHas('slippers'),'no automatic pickup');choose(/^Pick up /)}
   test(tHas(k)&&t.placed.length===0,'take back '+room+sp.id)
  }
 }
@@ -59,7 +60,7 @@ test(fixtures.length===39,'expected 39');
 for(const [r,id,how] of before){
  fresh(r);t.placed=[{room:r,thing:'battery',at:id,how,x:null,y:null}];tPlacedDraw();
  if(how==='in'){caseTap(id);const b=buttons.find(b=>/battery/i.test(b[0]));test(!!b,'legacy inside '+r+id);b[1]()}
- else {const h=leftTargets.get(r)[0];test(!!h&&tapLeft(r,h.x,h.y,.5),'legacy on '+r+id)}
+ else {const h=leftTargets.get(r)[0];test(!!h&&tapLeft(r,h.x,h.y,.5),'legacy on '+r+id);choose(/^Pick up /)}
  test(tHas('battery')&&!t.placed.length,'legacy '+r+id)
 }
 for(const [r,k,id,w] of cases){
@@ -74,8 +75,27 @@ fresh('living',['slippers','slippers2']);cmd('put slippers in lockers');test(t.p
 cmd('put right slippers in lockers');test(t.placed[0]?.thing==='slippers2','right pair');
 fresh('control',['battery']);cmd('put battery in box');test(!t.placed.length&&tHas('battery'),'ambiguous boxes');
 fresh('sickbay',['slippers']);tPut('slippers',{id:'v:monitor'},'in',tSay);test(tHas('slippers')&&!t.placed.length,'unpermitted direct call');
-fresh('living',['keycard']);tap('keycard','chiefLocker','use');test(t.gave.locker&&tHas('keycard')&&tHas('battery'),'key access');
-fresh('living',['keycard']);cmd('use key card on Nok’s locker');test(t.gave.locker&&tHas('battery'),'typed key');
+fresh('living',['keycard']);tap('keycard','chiefLocker','use');choose(/^Leave it/);test(!tHas('battery'),'leave locker battery');caseTap('chiefLocker');choose(/^Take the battery/);test(t.gave.locker&&tHas('keycard')&&tHas('battery'),'key access');
+fresh('living',['keycard']);cmd('use key card on Nok’s locker');choose(/^Take the battery/);test(t.gave.locker&&tHas('battery'),'typed key');
+fresh('control');caseTap('wallChart');test(tActiveLead().job==='j4'&&!tjJ4Asked(),'chart points to board');
+for(const id of ['lever','generator','v:crank']){
+ fresh('power');caseTap(id);test(!tjJ4Asked()&&buttons.some(b=>b[0]==='Check power board'),'board offered at '+id);
+ choose(/^Check power board/);test(TJ().seen.board0&&!tjJ4Asked()&&tCallChoices().includes('red'),'report after inspection');
+}
+for(const [r,id,open,item] of [['entry','suit',/^Look in/,'keycard'],['hangar','wheelBlock',/^Look behind/,'teo'],['food','behindCrates',/^Look behind/,'seeds'],['galley','tinShelf',/^Reach/,'cocoa'],['listening','underDesk',null,'ravi']]){
+ fresh(r);caseTap(id);if(open)choose(open);choose(/^Leave it/);
+ test(!tHas(item)&&!t.taken[item],'left '+item);caseTap(id);if(open)choose(open);choose(/^Take /);test(tHas(item),'accepted '+item);
+}
+test(tOfferChoices([['Take the battery']]).some(b=>b[0]==='Leave it here'),'battery choice');
+test(tOfferChoices([['Open the drawer']]).some(b=>b[0]==='Not now'),'decline open');
+fresh('control');caseTap('drawer');choose(/^Open/);choose(/^Leave everything/);
+test(!t.found.ada&&!tHas('ruler')&&!tHas('pens'),'decline drawer');
+caseTap('drawer');choose(/^Open/);choose(/^Take the pens/);
+test(!tHas('ruler')&&!t.found.ada&&tHas('pens'),'only pens');
+caseTap('drawer');choose(/^Open/);choose(/^Take Ada/);caseTap('drawer');choose(/^Leave it/);
+test(!tHas('ruler')&&tHas('ada'),'leave ruler');
+caseTap('drawer');choose(/^Take the ruler/);caseTap('drawer');
+test(tHas('ruler')&&!buttons.some(b=>/^Take/.test(b[0])),'ruler once');
 fresh('control',['suit']);tap('suit','drawer');test(tHas('suit')&&!t.placed.length,'suit size');
 fresh('galley',['battery']);aimAt('battery','put');clearPick();test(targetItem===null&&tHas('battery'),'cancel');
 fresh('greenhouse',['seeds']);tap('seeds','emptyBed');test(t.planted&&!tHas('seeds'),'plant');

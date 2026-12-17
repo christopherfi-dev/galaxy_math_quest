@@ -9,6 +9,11 @@ function fresh(room,late=false){
 }
 tSay=(msg,b=[])=>{speech=String(msg);buttons=b;return true};tjOpen=()=>{dialog=true};
 const labels=()=>buttons.map(b=>b[0]);
+function acceptPickup(){
+ const b=buttons.find(b=>/^(Pick up|Take) /.test(b[0]));
+ if(!b||!buttons.some(b=>b[0]==='Leave it here'))throw Error('No choice '+labels().join(','));
+ b[1]();return true;
+}
 const probe=(x,y)=>A.probe([x,y])||'none',norm=s=>s.replace(/^@/,'');
 const errors=[];
 function access(room,id,late=false,thing=false){
@@ -49,8 +54,8 @@ for(let room of TROOMS){
   const tap=access(room,id,late);
   let B=buttons.find(b=>b[0].toLowerCase().startsWith('look '+f.prep));
   let viaButton=false, viaLook=false,info='';
-  try{if(B){B[1]();viaButton=tHas(f.k)}fresh(room,late);
-  const sp=spots.concat(tVisParts()).find(s=>s.id===id);tLookAt(f.prep,{spot:sp},tSay);viaLook=tHas(f.k);info=speech}
+  try{if(B){B[1]();acceptPickup();viaButton=tHas(f.k)}fresh(room,late);
+  const sp=spots.concat(tVisParts()).find(s=>s.id===id);tLookAt(f.prep,{spot:sp},tSay);acceptPickup();viaLook=tHas(f.k);info=speech}
   catch(e){errors.push([room,id,e.message])}
   data.finds.push({room,id,item:f.k,prep:f.prep,viaButton,viaLook,info,labels:tap.buttons,part:!spots.some(s=>s.id===id)})
  }
@@ -82,7 +87,7 @@ for(let k of Object.keys(TPOCKET)){
  const locked=speech;
  const saved=JSON.stringify(t.placed);
  t.room='common';tPlacedDraw();t.room='living';t.placed=JSON.parse(saved);tPlacedDraw();
- const h=leftTargets.get('living')?.[0],picked=h&&tapLeft('living',h.x,h.y,0.5);
+ const h=leftTargets.get('living')?.[0],picked=h&&tapLeft('living',h.x,h.y,0.5)&&acceptPickup();
  data.floor.push({k,placed,locked,picked,bag:k==='leaf'?XY().bag:tHas(k),rem:t.placed.length})
 }
 fresh('living');
@@ -90,7 +95,7 @@ for(let k of ['slippersLeft','slippersRight']){
  caseTap('v:'+k);buttons.find(b=>/^Take /.test(b[0]))[1]();
 }
 for(let k of ['slippers','slippers2']){
- t.room='living';tPut(k,null,null,tSay);t.room='common';tPlacedDraw();t.room='living';tPlacedDraw();const h=leftTargets.get('living')[0];tapLeft('living',h.x,h.y,.5);
+ t.room='living';tPut(k,null,null,tSay);t.room='common';tPlacedDraw();t.room='living';tPlacedDraw();const h=leftTargets.get('living')[0];tapLeft('living',h.x,h.y,.5);acceptPickup();
  t.room='observatory';applyItem(k,'give','chief');data.slippers.push({k,speech,bag:t.pocket.slice(),given:t.gaveThings?.[k]});
 }
 data.behavior={};const e=data.behavior;
@@ -101,7 +106,8 @@ fresh('docking');caseTap('welcomeCrate');buttons[0][1]();t.room='living';tPut('h
 e.look=[];
 for(let o of data.finds.filter(o=>!o.part)){
  fresh(o.room,o.item==='sock');READ.open=false;window.draft='look '+o.prep;
- try{caseTap(o.id);e.look.push([o.room,o.id,o.item,t.pocket.slice()])}catch(err){errors.push([o.room,o.id,err.message])}window.draft='';
+ try{caseTap(o.id);if(tHas(o.item))throw Error('auto pickup '+o.item);
+ buttons.find(b=>b[0]==='Leave it here')[1]();caseTap(o.id);acceptPickup();e.look.push([o.room,o.id,o.item,t.pocket.slice()])}catch(err){errors.push([o.room,o.id,err.message])}window.draft='';
 }
 fresh('hangar',true);t.lit=false;e.glow=[probe(945,335),probe(530,750)];
 fresh('fuel',true);t.robotAwake=true;t.robotRoom='living';e.gap=probe(1540,760);
@@ -118,7 +124,7 @@ for(const [room,id,x,y,key] of [
  ['power','v:spool',1720,645,'goggles'],['engine','v:wallBoxes',1572,370,'rag']
 ]){
  fresh(room);const hit=probe(x,y),sp=tVisParts().find(s=>s.id===id);let path=A.findPath(A.ROOMS[room],A.ROOMS[room].spots.find(s=>s.exit).stand,sp.stand);
- if(hit===id){caseTap(hit);buttons.find(b=>/^Look /.test(b[0]))?.[1]()}
+ if(hit===id){caseTap(hit);buttons.find(b=>/^Look /.test(b[0]))?.[1]();acceptPickup()}
  e.direct.push([room,id,hit,key,tHas(key),!!path])
 }
 e.safe=[];
@@ -136,7 +142,7 @@ const second=buttons.find(b=>/right bunks/i.test(b[0]));e.multi={labels:labels()
 fresh('control');tGive('battery');applyItem('battery','put','drawer');caseTap('drawer');buttons.find(b=>b[0]==='Keep looking')?.[1]();e.resume=labels();
 fresh('power');tGive('battery');applyItem('battery','put','spareBox');caseTap('spareBox');let repeat=buttons.find(b=>/battery/i.test(b[0])); if(repeat){repeat[1]();repeat[1]();e.twice=t.pocket.slice()}
 fresh('living');tGive('handbook');tPut('handbook',null,null,tSay);t.room='docking';caseCommand('take handbook',tSay)||tAct('take handbook',tSay);e.typedDuplicate=tHas('handbook');
-fresh('observatory');e.protected=[];tGive('firstaid');tPut('firstaid',null,null,tSay);e.protected.push(tHas('firstaid'));t.chief='free';tPut('firstaid',null,null,tSay);const med=leftTargets.get('observatory')[0];e.protected.push(!!med&&tapLeft('observatory',med.x,med.y,.5)&&tHas('firstaid'));
+fresh('observatory');e.protected=[];tGive('firstaid');tPut('firstaid',null,null,tSay);e.protected.push(tHas('firstaid'));t.chief='free';tPut('firstaid',null,null,tSay);const med=leftTargets.get('observatory')[0];e.protected.push(!!med&&tapLeft('observatory',med.x,med.y,.5)&&acceptPickup()&&tHas('firstaid'));
 
 data.errors=errors;emit('object-data.json',data);
 console.log(errors.slice(0,12),data.slippers);

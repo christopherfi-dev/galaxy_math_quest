@@ -36,7 +36,10 @@ for(let seed=1;seed<=2000;seed++){
  test(!report.ok&&report.lines.some(x=>x.includes('Month 4')&&x.includes('expired')),'expired on opening '+seed);
  const w=tjWarm(),p=tjWaterPlan(w);
  test(w.cans>=2&&w.cans*w.can===w.beds*w.each&&p.stored>0&&p.add+p.stored===2*w.beds*w.each,'water quantities '+seed);
- const x=tjNums();
+ const samePilots=(a,b)=>JSON.stringify(a)===JSON.stringify(b),x=tjNums(),pilots=tjPilots(),max=Math.max(...pilots.visits);
+ test(pilots.visits.filter(n=>n===max).length===1&&pilots.visits[pilots.leader]===max,'unique pilot '+seed);
+ test(pilots.visits.every((n,i)=>n%2===0&&n<=10&&pilots.entries.filter(k=>k===i).length===n),'pilot totals '+seed);
+ test(pilots.pages===Math.ceil(pilots.entries.length/6)&&samePilots(pilots,tjPilots()),'stable pages '+seed);
  test(x.visits.every((n,i)=>x.book.filter(r=>r[0]===i).length===n&&n%2===0)&&x.visits.indexOf(0)===x.stop,'log '+seed);
  if(x.book.some(([m,d,k])=>x.book.some(([m1,d1,k1])=>m===m1&&d!==d1&&k===k1)))repeats++;
 }
@@ -49,17 +52,20 @@ function fresh(){Object.keys(t).forEach(k=>delete t[k]);Object.assign(t,JSON.par
 function number(id,n){const x=el(id);x.value=String(n);x.oninput?.()}
 const press=id=>el(id).onclick(),submit=n=>{number('tjn',n);press('tjok')};
 let J=fresh();tjJ2Start();
-const v=tjNums();
-test(screen.includes('Kind of ship')&&screen.includes('Landed on'),'headers');
-taps('read1');test(J.j2.tally[0]===0&&J.j2.read['0-1'],'tick is separate');
-taps('read1');test(!J.j2.read['0-1'],'undo tick');
+const v=tjPilots();
+test(screen.includes('Pilot')&&screen.includes('Landing'),'headers');
+taps('read1');test(J.j2.tally.every(n=>!n)&&J.j2.read[1],'tick is separate');
+taps('read1');test(!J.j2.read[1],'undo tick');
 taps('ta0');taps('tm0');press('tjdone');test(J.j2.step==='tally'&&J.j2.tries===1,'wrong tally');
-for(let i=0;i<6;i++){for(let n=0;n<v.visits[i];n++)taps('ta'+i);taps('tjnext')}
+v.entries.forEach((pilot,i)=>{if(i&&i%6===0)taps('tjnext');taps('ta'+pilot)});
 press('tjdone');test(J.j2.step==='graph','tally pass');
-for(let i=0;i<6;i++)for(let n=0;n<v.visits[i]/2;n++)taps('sa'+i);
+press('tjdone');test(J.j2.step==='graph','reject blank graph');
+v.visits.forEach((n,i)=>{for(let k=0;k<n/2;k++)taps('sa'+i)});
 press('tjdone');test(J.j2.step==='ask','graph pass');
-press('tjm'+v.stop);const visits=v.visits[v.stop-1];number('tjn',visits/2);press('arcOpen');test(!J.done.j2&&el('arcHelp').textContent.includes('stamps'),'archive feedback');
-number('tjn',visits);press('arcOpen');test(J.done.j2,'archive complete');
+press('pilot'+(v.leader+1)%4);test(!J.done.j2&&J.j2.chosen==null,'wrong pilot');
+press('pilot'+v.leader);const visits=v.visits[v.leader];number('tjn',visits/2);press('callPilot');test(!J.done.j2&&el('tjmsg').textContent.includes('stamps'),'key feedback');
+press('rethink');test(J.j2.chosen==null,'reselect pilot');press('pilot'+v.leader);
+number('tjn',visits);press('callPilot');test(J.done.j2&&J.j2.call.name===T_PILOTS[v.leader],'pilot contacted');
 J=fresh();J.done.j7=true;tjJ9Start();test(J.j9.step==='date','date');const initial=tjCheckFresh(tjNums3());submit(initial.limit);
 test(J.j9.step==='plan','bridge to three months');submit(initial.rate*15);submit(initial.rate*15-initial.limit);
 const food=tjNums3(),s=J.j9,good=fixture(food,'low'),l=food.packs.findIndex(p=>TFOOD[p][0]==='Canned tuna');

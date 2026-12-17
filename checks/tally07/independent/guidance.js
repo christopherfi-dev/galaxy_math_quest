@@ -1,7 +1,7 @@
 (() => {
  const graph={docking:['food','hangar','entry'],entry:['galley','docking','common','fuel'],common:['control','engine','living','entry'],control:['power','common','listening'],food:['sickbay','galley','docking'],galley:['food','living','water','entry'],living:['galley','greenhouse','listening','common'],listening:['observatory','living','control'],observatory:['listening'],greenhouse:['living','water'],water:['greenhouse','sickbay','galley'],sickbay:['water','food'],power:['control','engine'],engine:['power','common','fuel'],fuel:['engine','entry','hangar'],hangar:['fuel','docking']};
  const goals=[
- ['j2','docking','book',/ship/i],['j3','hangar','logscreen',/shuttle/i],
+ ['j2','docking','book',/pilot/i],['j3','hangar','logscreen',/shuttle/i],
  ['j5','power','board',/rescue ship/i],['j6','listening','dish',/dish/i],['j13','listening','radio',/beep|map|picture/i],
  ['chief','sickbay','cupboard',/first.aid/i],['chief','observatory','chief',/Observatory|Nok/i],['chief','food','chief',/Nok/i],
  ['j7','food','stores',/sort/i],['j8','galley','foodChart',/food|crew/i],['j9','food','crate2',/feed|pack/i],['j12','hangar','tanks',/gauge/i],['j12','fuel','pump',/pump/i],

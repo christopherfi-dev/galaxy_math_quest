@@ -42,7 +42,8 @@
      }
    }
    fail(J.done.j2&&J.done.j3&&J.asked4&&tOpenJobs().some(x=>x.job==='j4'),['missing board',seed,order]);
-   fail(news.join(' ').includes(TMONTHS[tjNums().stop]),['missing date',seed,order]);
+   const contact=tjPilots(),name=T_PILOTS[contact.leader];
+   fail(news.join(' ').includes('Captain '+name)&&news.join(' ').includes('Yesterday')&&caseClues().find(x=>x[0]==='j2')[2].includes(name),['missing pilot',seed,order]);
    fail(news.join(' ').includes('Day '+(target+1)+'.'),['missing day',seed,order]);
  }
  console.log('openings');reportTest();

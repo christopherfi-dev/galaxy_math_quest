@@ -28,8 +28,14 @@ topic='Report';
 }
 topic='J2';
 {
-const j=fresh(1),v=tjNums();j.j2={step:'ask',tries:0,stamps:v.visits.map(n=>n/2),tally:v.visits};tjJ2();press('tjm'+v.stop);
-const n=v.visits[v.stop-1];submit(n/2,'arcOpen');check(!j.done.j2&&el('arcHelp').textContent.includes('stamp'),'no halves');submit('-'+n,'arcOpen');check(!j.done.j2,'negative input');submit(n,'arcOpen');check(j.done.j2,'accepted correct');
+const j=fresh(1),v=tjPilots();j.j2={step:'ask',tries:0,stamps:[1,1,0,0,0,0],tally:[2,2,0,0,0,0]};
+tjJ2Start();check(j.j2.step==='tally'&&j.monthlyLog.step==='ask','keep old monthly record separate');
+j.j2={byPilot:true,step:'ask',tries:0,stamps:v.visits.map(n=>n/2),tally:v.visits};tjJ2();press('pilot'+v.leader);
+t.jobs=clone(t.jobs);tjJ2Start();const n=v.visits[v.leader];
+submit(n/2,'callPilot');check(!TJ().done.j2&&el('tjmsg').textContent.includes('stamps'),'no halves');
+submit('-'+n,'callPilot');check(!TJ().done.j2,'negative input');
+submit(n,'callPilot');check(TJ().done.j2&&tPilotHeard()&&TJ().j2.call.visits===n,'accepted correct');
+const total=S.log.length;tjJ2Start();check(S.log.length===total,'no duplicate');
 }
 topic='J3';
 {
