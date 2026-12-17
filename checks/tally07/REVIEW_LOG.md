@@ -193,3 +193,51 @@ I inspected the current screens in Chromium 156 with touch emulation, seed 1, sy
 **Verify.** Check short dates through months 1 and 2, different rates, both crates, shared stock, expiry, tallies and valid alternative plans. Test switching crates, keyboard focus, scroll, reload and repacking without double-counting the first load. Repeat on a physical iPad with browser controls visible. Before offering a hint, ask a child who will eat from this crate, which months it covers and why some food lasts less time. Check whether they can recover from packing one month’s supply.
 
 **Change history** — Codex opened TLY-13 and TLY-14. Both designs remain proposals. No game or server files changed.
+
+## 17 December 2026 | Story, power and quantity prompts in the standalone demo
+
+Codex recorded this update against [Build 07 at be720625](https://github.com/christopherfi-dev/galaxy_math_quest/commit/be7206258b5ec12e1839837c64b9a03313e78724) on `codex/tally-build-07`. The client blob is `607fbe5be55271dd2c84c5010a5e93047de24802`. The commit changes the standalone demo and four checks. It leaves the class game, integrated preview and server alone.
+
+**Status for TLY-01, TLY-02, TLY-03 and TLY-11 through TLY-14** — **fixed, awaiting retest**. Local checks on this revision passed as described below. Classroom understanding, device behaviour and story approval remain open. No finding is closed.
+
+### TLY-03 | What the crew knew when they left
+
+The teacher pointed out that a stranded crew cannot promise a return date. In the baseline, read Ada’s note on the screen and again from the bag, inspect the powered duty board, and listen to the opening and Nok before sorting supplies. “Back in 6 days”, “due back today” and a precise trip length made it easy to treat departure, loss of contact and rescue as one planned trip. The teacher also asked why a plant reserve would last two days.
+
+- [Ada’s note](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L10933) is written before launch. It asks for plant care. Neither the note nor the board predicts a return. The [opening lead](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L12551) explains that supply ships used the route. Students can look at the traffic record before learning what any pilot felt.
+- The crew launched to investigate the original signal. The [shuttle evidence](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L12606) shows that something subsequently pulled them off course. At [Nourish](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L13923-L13930), Teo describes the current and Ravi identifies the picture he sent **after landing**. The first sender, the cause and purpose of the pull, and any link between them remain unknown. The station blackout is a separate event.
+- [Nok](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L12930) chooses to carry six months of food as a precaution. The actual time home is told after the flight. Two days describes the greenhouse emergency supply, independent of how long anybody is away.
+
+Story owner and teacher should check both log orders and ask an unaided player why the crew left, what happened later, who sent which message, and what is still unknown. Check for stale dialogue after resuming an older save. Confirm the emergency tank and precautionary packing explanation fit the intended story.
+
+### TLY-02 | Keep reports tied to the evidence
+
+Open the visitors’ back pages, close the book and call Control. The theory is still available. The pilot claim is absent. Reading the Hangar graph first also leaves it absent. Open the pilot’s archive message or hear Nok describe the pilot’s call over cocoa. The [report](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L13813-L13821) now accepts the claim. Local checks covered the premature submission, the theory, Nok’s conversation state after serialization, and selecting the valid report after the archive. Story and game systems should still check dialogue interrupted by a real app switch and older saves that already contain a premature report.
+
+### TLY-11 | Start the investigation from the power problem
+
+Start fresh. Try the Control Room chart or call **How can I restore the power?** Inspect the **Power Room board**, tap **Call Mission Control** and choose **One light on the board is glowing red.** The [guidance](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L12615-L12629) points to the board before diagnosis. The red report selects station power and enables readings. Mentioning the needle alone lets the player continue to the light. The visitors’ book and shuttle log are still required for launch.
+
+Touch runs covered starting the readings before either log and after both. A separate seed 1 run went from the radio to the board, needle then red, five readings, chart, heater and lever. With only J4 done, power worked, the book led next and launch stayed locked. Completing Hangar then book kept power on. Player experience should check actual walking, room changes, hints, interruptions and both fault directions on iPad, including earlier saves.
+
+### TLY-12 | Separate reading the fuel level from adding fuel
+
+[Hangar and pump](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L13183-L13267) now store checked readings and additions separately. Reproduced the photographed backup gauge using seed 67 with the main and reserve already full and an old 10 L note. The game requested a fresh reading. It accepted 10 L inside, rejected 10 L as the top-up, then kept 40 L to add to the 50 L tank. At the pump the capacity, reading and planned addition stayed visible. Invalid entries left the other tanks full. Both complete journeys also filled all three tanks. Maths and device testers should verify actual saves between steps, pump-first play, half-full cases, keypad and single rewards. Ask the child to explain 10 versus 40.
+
+### TLY-13 | Make two days a property of the equipment
+
+At the right plant bed, water today’s patches and carry the cans. The [emergency tank](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L12977-L13059) shows water dripping down to the plants if the pumps stop. The label gives its capacity in days. The player totals Day 1 and Day 2 before subtracting the water inside. The tank diagram switches from full capacity to the actual starting level.
+
+Seed 1 showed 16 L per day. A one-day answer pointed to Day 2. The game accepted 32 L as capacity, rejected it as a top-up and accepted 20 L added to 12 L. Separate touch checks reopened both stages and accepted 14 L added to 18 L for seed 3, and 9 L added to 27 L for seed 5. Handler checks covered a legacy tank stage. Maths and teacher should still observe one-time growth and completion across a real reload and ask why a full tank covers two days without mentioning a return date.
+
+### TLY-14 | Distinguish food expiry from crate duration
+
+After sorting, open [packing](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L13083-L13137). Seed 1 starts with five egg cartons usable in the first month. Plan all three months of protein for five people, then account for those five cartons. The checked result was 15 in total, 10 still needed. The first load stayed in the editable crate once. The panel keeps the crew count, crate duration and active months beside the task. Tapping a food shows its rate. Handler checks rejected a one-month answer and resumed a partially planned crate. Both journeys completed packing and tallies. Maths and teacher should check alternative packing plans, switching crates, expiry, keyboard focus, repacking and unaided explanation of both time periods.
+
+### TLY-01 | Check the entire score difference
+
+On seed 1, select Teo in the [crew graph](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/docs/tally-demo/index.html#L13844-L13854). Field checks rejected `-4`, `+4`, `4.`, `x4`, blank, 3 and Nok with 4. Teo with 4 completed the job. Game systems should repeat with paste and hardware input on iPad, checking rewards after retries.
+
+### Retest record and limits
+
+Codex matched the tested client blob to the commit above. Chromium 156 on Debian used synthetic saves, intercepted requests, touch emulation and direct room placement. [Journey](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/checks/tally07/journey.py) passed seeds 1 and 66 through rescue, return and the Nok game. [Handler checks](https://github.com/christopherfi-dev/galaxy_math_quest/blob/be7206258b5ec12e1839837c64b9a03313e78724/checks/tally07/maths/checkHandlers.js), discovery, data, interaction, audit, independent and route checks passed, including 2,000 generated seeds and 775 routes. The targeted keypad views used 1024 × 660. Packing layout checks also used 1024 × 768, 1180 × 745, 820 × 600 and 1024 × 480. The short views still need scrolling. These checks did not test remote art loading, a school iPad, live accounts, independent navigation or children’s comprehension. TLY-04 through TLY-10 retain their previous status.
