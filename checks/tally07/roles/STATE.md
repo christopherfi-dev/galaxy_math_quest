@@ -1,6 +1,8 @@
 # Current handoff · 17 December 2026
 
-**Assignment** — Establish working Tally roles and try one boundary. No game change or publication in this pass. Two fresh subagents tried Quest and Maths at [1b5d6cfe](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1b5d6cfe9c132d7774ed15713550eede882aaf5a). Their informed reports are in the register. The revised instructions and remaining roles still need independent testing. No architecture is locked. No review item is closed here.
+**Latest work** — A private integration candidate for preview 150.6 is available in the 17 December Git bundle, commit `90602889`. See the newest [register entry](../REVIEW_LOG.md) for the tested client hash, old saves, battle credits and class checks. The package is separate from the GitHub clients. Request the candidate if unavailable rather than assuming this checkout includes the port. Next integration step is an independent check of that candidate and the two-device private trial.
+
+**Role trial** — Two fresh subagents tried Quest and Maths at [1b5d6cfe](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1b5d6cfe9c132d7774ed15713550eede882aaf5a). Their informed reports are in the register. The revised instructions and remaining roles still need independent testing. No architecture is locked. No review item is closed here.
 
 **Reference** — [Permanent register](../REVIEW_LOG.md) on `codex/tally-build-07`. The investigation used [development](https://github.com/christopherfi-dev/galaxy_math_quest/blob/a1a861bbb66ac3ea0a8e82b2abd47b9e41ac7fe1/docs/tally-demo/index.html) and [the standalone release](https://github.com/christopherfi-dev/galaxy_math_quest/blob/ae0f422753ff548b5bcace1c513add29c8703960/docs/tally-demo/index.html). Recheck the client if its revision changes. Classroom integration, the standalone demo and the server have separate evidence.
 
