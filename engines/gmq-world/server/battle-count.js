@@ -9,7 +9,7 @@ function gmqBattleCount(S, liveUsed) {
   const jobs = new Set(), quests = new Set(), finds = new Set(), str = v => (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') ? String(v === true ? 1 : v === false ? '' : v) : null;
   (Array.isArray(S.log) ? S.log : []).forEach(l => {
     if (!l || typeof l !== 'object' || Array.isArray(l)) return; const w = (str(l.what) || '').trim();
-    if (!w || w === 'Practice credits turned in' || w === 'Practice battle' || w.indexOf('Ship part:') === 0) return;
+    if (!w || w === 'Practice credits turned in' || w === 'Practice battle' || (w.indexOf('A game of cards with ') === 0 && (w !== 'A game of cards with Chief Nok' || l.crewGame === true)) || w.indexOf('Ship part:') === 0) return;
     (l.quest === true ? quests : jobs).add(w);
   });
   quests.forEach(w => jobs.delete(w));                                                    // a quest's own end never counts twice

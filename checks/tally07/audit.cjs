@@ -10,6 +10,9 @@ let input=s.slice(start,end).replace("if (els.close.classList.contains('show'))"
 s=s.slice(0,start)+input+s.slice(end);
 s=s.replace('cadetSpec: mateSpec','probe:onTap,cadetSpec: mateSpec');
 vm.runInContext(s,ctx,{timeout:10000});
+// A full game opens at the title. Initialise only the disposable station fixture.
+if(process.env.GMQ_INTEGRATED==='1')
+  vm.runInContext("S.mode='tally'; TS().room='docking'; tShow();",ctx,{timeout:10000});
 vm.runInContext(fs.readFileSync(__dirname+'/tests.js','utf8'),ctx,{timeout:90000});
 const a=JSON.parse(fs.readFileSync('object-data.json','utf8')),e=a.behavior;
 const assert=require('node:assert/strict');

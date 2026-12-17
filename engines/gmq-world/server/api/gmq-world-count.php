@@ -21,7 +21,7 @@ function battleCount(?array $state, int $liveUsed = 0): array {
     $jobs = []; $quests = [];
     foreach (($isList($st['log'] ?? null) ? $st['log'] : []) as $l) {
         if (!is_array($l) || ($l && $isList($l))) continue; $w = trim(is_scalar($l['what'] ?? null) ? (string)$l['what'] : '');
-        if ($w === '' || $w === 'Practice credits turned in' || $w === 'Practice battle' || strpos($w, 'A game of cards with ') === 0 || strpos($w, 'Ship part:') === 0) continue;
+        if ($w === '' || $w === 'Practice credits turned in' || $w === 'Practice battle' || (strpos($w, 'A game of cards with ') === 0 && ($w !== 'A game of cards with Chief Nok' || ($l['crewGame'] ?? false) === true)) || strpos($w, 'Ship part:') === 0) continue;
         if (($l['quest'] ?? null) === true) $quests[$w] = 1; else $jobs[$w] = 1;
     }
     foreach ($quests as $w => $one) unset($jobs[$w]);                                   // a quest's own end never counts twice

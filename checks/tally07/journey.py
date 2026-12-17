@@ -5,6 +5,7 @@ No win function or completion flag is invoked by this script.
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import sys,os
+integrated=os.environ.get('GMQ_INTEGRATED')=='1'
 game=Path(sys.argv[1]);seed=int(sys.argv[2]) if len(sys.argv)>2 else 1
 images=Path(os.environ.get('GMQ_IMAGES','ref'));errors=[]
 with sync_playwright() as p:
@@ -12,13 +13,14 @@ with sync_playwright() as p:
  t=b.new_page(viewport={'width':1180,'height':745},has_touch=True)
  t.on('pageerror',lambda error:errors.append(str(error)))
  def route(r):
-  a=images/r.request.url.split('?')[0].split('/')[-1]
+  a=(images/'tally' if '/tally/' in r.request.url else images)/r.request.url.split('?')[0].split('/')[-1]
   if not a.is_file() and a.suffix=='.jpg':a=a.with_suffix('.webp')
   if r.request.resource_type=='document':r.fulfill(path=game,content_type='text/html')
   elif a.is_file():r.fulfill(path=a)
   else:r.abort()
  t.route('**/*',route)
- t.set_default_timeout(2600);t.goto('http://localhost:8492/tally-demo/',timeout=15000)
+ t.set_default_timeout(7500)
+ t.goto('http://localhost:8492/next/' if integrated else 'http://localhost:8492/tally-demo/',timeout=15000)
  e=t.evaluate
  def tap(x):t.locator(x).first.tap()
  def num(x,n):t.locator(x).fill(str(n))
@@ -35,7 +37,12 @@ with sync_playwright() as p:
  def dt(x):tap('[data-t="'+str(x)+'"]')
  def nextjob():tap('#tjdone')
  try:
-  e('READ.on=false;window.GMQ_NO_CARDPOP=true');tap('#cadpick button');t.wait_for_timeout(420)
+  e('READ.on=false;window.GMQ_NO_CARDPOP=true')
+  if integrated:
+   e('skipIntro();S.storyTold=true;goStardust()')
+  else:
+   tap('#cadpick button')
+  t.wait_for_timeout(420)
   e('TS().seed='+str(seed))
   def start_power():
    if seed==66:

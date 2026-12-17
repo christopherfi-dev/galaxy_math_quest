@@ -6,5 +6,8 @@ const ctx={MutationObserver:dummy,CanvasRenderingContext2D:class {},document:dum
 ctx.oldPlaces=JSON.parse(fs.readFileSync(__dirname+"/previous.json","utf8"));
 ctx.assertScenario=(ok,msg)=>{if(!ok)throw Error(msg)};
 vm.runInContext(s,ctx,{timeout:10000});
+// A full game opens at the title. Initialise only the disposable station fixture.
+if(process.env.GMQ_INTEGRATED==='1')
+  vm.runInContext("S.mode='tally'; TS().room='docking'; tShow();",ctx,{timeout:10000});
 ctx.baseline=process.argv.includes('--before');
 vm.runInContext(fs.readFileSync(__dirname+'/interaction.js','utf8'),ctx,{timeout:90000});

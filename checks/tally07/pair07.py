@@ -3,6 +3,7 @@ import json,subprocess,os,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 game=Path(sys.argv[1]).read_text()
+key='gmq-station-sketch-v6' if os.environ.get('GMQ_INTEGRATED')=='1' else 'trail-demo-gmq-station-sketch-v6'
 src=Path(sys.argv[2])
 art=Path(os.environ.get("GMQ_IMAGES","ref"))
 base=json.loads(json.loads(Path(sys.argv[3]).read_text())['trail-demo-gmq-station-sketch-v6'])
@@ -25,7 +26,7 @@ def route(r):
  if req.url.endswith('/test.php'):
   body=req.post_data_json;steps.append(body['action']);reply=call(req.headers.get('x-gmq-session',''),body)
   r.fulfill(json=reply,status=200 if reply.get('ok') else 409);return
- name=req.url.partition('?')[0].split('/')[-1];a=art/name
+ name=req.url.partition('?')[0].split('/')[-1];a=(art/'tally'/name) if '/tally/' in req.url else art/name
  if req.resource_type=='document':r.fulfill(body=game,content_type='text/html')
  elif a.is_file():r.fulfill(path=a)
  else:r.abort()
@@ -35,7 +36,7 @@ def boot(b,name):
  t.set_default_timeout(8500)
  t.route('**/*',route)
  t.on('pageerror',lambda e:errors.append(str(e)))
- t.add_init_script("window.GMQ_NO_CARDPOP=true;localStorage.setItem('trail-demo-gmq-station-sketch-v6',"+json.dumps(json.dumps(base))+")")
+ t.add_init_script("window.GMQ_NO_CARDPOP=true;localStorage.setItem('"+key+"',"+json.dumps(json.dumps(base))+")")
  t.goto('http://localhost:8053/tally/');t.wait_for_timeout(460)
  session=t.evaluate("""async name=>{READ.on=false;NET.api='/test.php';const a=await netCall({action:'join',class:'blue',name,pin:'2345'});if(!a.ok)throw Error(a.error);NET.on=true;NET.name=name;netRevSet(name,a.rev);tTableHome(true);return a.session}""",name)
  sessions.append(session)
