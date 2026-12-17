@@ -1,6 +1,6 @@
 # Current handoff · 17 December 2026
 
-**Assignment** — Establish working Tally roles and try one boundary. No game change or publication in this pass. These drafts have a self-check only. No architecture is locked. No review item is closed here.
+**Assignment** — Establish working Tally roles and try one boundary. No game change or publication in this pass. Two fresh subagents tried Quest and Maths at [1b5d6cfe](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1b5d6cfe9c132d7774ed15713550eede882aaf5a). Their informed reports are in the register. The revised instructions and remaining roles still need independent testing. No architecture is locked. No review item is closed here.
 
 **Reference** — [Permanent register](../REVIEW_LOG.md) on `codex/tally-build-07`. The investigation used [development](https://github.com/christopherfi-dev/galaxy_math_quest/blob/a1a861bbb66ac3ea0a8e82b2abd47b9e41ac7fe1/docs/tally-demo/index.html) and [the standalone release](https://github.com/christopherfi-dev/galaxy_math_quest/blob/ae0f422753ff548b5bcace1c513add29c8703960/docs/tally-demo/index.html). Recheck the client if its revision changes. Classroom integration, the standalone demo and the server have separate evidence.
 
@@ -11,11 +11,15 @@
 - Two set out on the rescue. Plan food for five coming back from Nourish. Two three-month crates cover six months as a precaution. The characters cannot know the return date in advance. Today's watering is separate from the emergency tank's two-day supply. A gauge reading and a top-up are different quantities.
 - Retain exploration, ordinary objects, meaningful refusal, the Bag, touch controls, movement and the card game. Distinguish locating a control from solving a puzzle. Physical iPad and classroom observations remain essential evidence for claims about children.
 
+## Results to use on resumption
+
+- **Quest, TLY-02/03.** The book provides counts and the older trader page. The captain's call connects a name to testimony. Nok can relay an unnamed account. Hangar gives fuel and distance. The current Mission and Hangar prompts can supply conclusions before the investigation. Keep the sources separate.
+- **Maths, TLY-12.** With a 50 L Backup tank, seeds 67 and 11 changed the reading from 10 L to 20 L. The required additions changed from 40 L to 30 L in the Hangar. The pump recalls the plan. Repeating the plan does not demonstrate how it was worked out. Only synthetic checks have been done in this trial.
+
 ## Next work
 
-1. **Quest, TLY-02/03.** Map the smallest evidence needed for each claim from arrival to Mission, the visitors’ book, Hangar and Nok in either order. Include hearing an unnamed pilot account without calling anyone. Return the evidence map to the conductor. No new lore.
-2. **Conversation and Play.** Using that map, compare spoken lines, choice labels, journal and return after interruption. Hand the specific places where a child can learn something to Systems. Keep the gift optional.
-3. **Maths and Play, separate review.** Test TLY-12 with the teacher's 50 L gauge and a changed reading. Then apply the same reasoning to TLY-13/14 and first-tap access in TLY-11/15. Record the reason for each quantity alongside the decision.
-4. **Systems, then Audit.** Check actual state against the agreed map. A change requires an implementation assignment. Retest the named revision independently. Keep human observations separate. Try one outdoor Tamber example before proposing wider adoption.
+1. **Conversation and Play, TLY-02/03.** Compare spoken lines, Mission choices, notes and a return after interruption for each distinct source above. Keep the gift optional. List where a child can learn each fact. Hand discrepancies to Systems.
+2. **Play, TLY-12.** Observe a first attempt on a school iPad before help, then vary the gauge. Record any intervening help. Apply the same separation of visible facts from the child's decision to TLY-13/14 and first-tap access in TLY-11/15.
+3. **Systems, then Audit.** Check actual state against the agreed map. A change requires an implementation assignment. Retest the named revision independently. Keep human observations separate. Try one outdoor Tamber example before proposing wider adoption.
 
 **After a restart** — Check the last dated register entry and the branch head. Newer evidence wins for the build it tested. Preserve the source of each claim, the last verified state, open disagreements, pending tests and the exact next action here. No background task is implied by this list.
