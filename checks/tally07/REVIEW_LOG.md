@@ -104,3 +104,64 @@ Those were scripted checks using Chromium, generated answers and simulated state
 ## Change history
 
 17 December 2026 — Initial register. The conductor reproduced TLY-01, TLY-02 and TLY-04 through TLY-06, checked the three TLY-03 month variants and verified the TLY-07 offline behavior. For the Common Room tests, start with [the generated post-rescue fixture](table-tests/after.json), place the cadet in the Common Room, supply the three cards and use seed 1. The paid path also sets one prior game with Nok. The match used automated turns. No gameplay or server changes accompanied this entry.
+
+## 17 December 2026 follow-up | Classroom observations and reproductions
+
+**Reviewer** — Codex. **Scope** — Standalone Tally Station, Build 07. All findings below remain open. This entry records observations and proposals only.
+
+The teacher described the power route and supplied a photo of the Hangar gauges plus an account of the pump screen. The precise classroom revision and save are unknown. I reproduced the behavior in a temporary copy of [95bc81cc](https://github.com/christopherfi-dev/galaxy_math_quest/blob/95bc81cc824801ec857b026e2d5e12f69a5d9ab9/docs/tally-demo/index.html) in Chromium 156 on Linux, 1180 × 745 with touch emulation. The relevant handlers match the development client at 4d373369, blob `42c598ea6c2a348662f669677b69e2afe41256ba`. Links below use the development line numbers. Checks used synthetic states, direct room placement and object handlers, form entry and button taps. Walking, artwork, physical iPad input and independent comprehension remain unverified.
+
+| ID | Finding | Status | Next owner |
+| --- | --- | --- | --- |
+| TLY-01 | Negative pump quantity earns credit | Reproduced in J12 | Maths and game systems |
+| TLY-02 / TLY-03 | Evidence and mystery continuity | Story constraint confirmed, routes awaiting review | Narrative and game systems |
+| TLY-11 | Starting the thermometer investigation | Discoverability issue reproduced, progression change undecided | Player experience and narrative |
+| TLY-12 | Fuel already in a tank and litres to add are confused | Classroom report reproduced, two-step design proposed | Maths and player experience |
+
+### TLY-11 | Make the route to the thermometers visible
+
+**Expected.** A cadet trying to restore power should be able to discover the next action from the chart, a thermometer, the board or Mission Control.
+
+**Reproduction and current workaround**
+
+1. Start fresh with seed 1. Try the Control Room wall chart and thermometer. The chart says “Mission Control hasn't asked for it yet.” The thermometer only describes a sign. The Power Room board has no call button. The radio offers “What happened here?” and “What should I do?” The latter points to the visitors’ book.
+2. In the Docking Bay, finish the visitors’ book tallies and picture graph. Select May as the first empty month, enter 4 visits for April and tap **Open message**. This completes J2. Reading the back pages alone does not count.
+3. Leave the Hangar shuttle log (J3) unfinished. **The Lost Signal → Leads → Station power** now points to the Power Room. In the run without that selection, Shuttle log stayed active even after the diagnosis. J3 is required later for launch.
+4. Examine the power board again. The early visit did not count. Tap **Call Mission Control**. “The big needle keeps sinking.” leaves the investigation locked. Choose **“One light on the board is glowing red.”** The thermometer input now opens with only J2 complete.
+5. The intended continuation is to record readings in the Control Room, Living Quarters, Greenhouse, Food Storage and Engine Room, plot the Control Room chart, adjust the faulty heater and pull the Power Room lever.
+
+**Evidence.** [Finishing the archive](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L20122-L20129) triggers [J2 completion](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L12542-L12548). The [board](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L12665-L12668) remembers a visit only after that point. The [radio choices and red-light reply](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L11017-L11037) govern [thermometer access](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L12576-L12585). The [lead order](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L13097-L13117) favors J3. The earlier [scripted journey](journey.py#L47-L54) calls the red reply directly, so it cannot measure whether a child finds it.
+
+**Proposed correction.** Give each blocked interaction a next action for the current stage. Point to the unfinished book, the board or the call as appropriate. Offer **Station power** when available and keep that lead selected after the report. Let a child who mentions the needle follow up about the light. Separately decide whether to let the board or a standing “How can I restore power?” radio option start the investigation before J2. Preserve the reason to inspect the warning, the book and the launch requirements.
+
+**Verify before closing.** Test book first, Hangar first, board first, repeat visits, the lever, a wrong report followed by the red report, and reloads before and after diagnosis. Check older saves without the story flag. Follow the visible Leads and Hint controls through all five readings, chart, hot and cold faults, lever and next job. Observe an unaided child on a school iPad, including whether they distinguish the two rooms and the two boards.
+
+### TLY-12 | Separate gauge reading from the amount to pump
+
+**Expected.** A child should know which quantity to record and have the information to calculate the top-up at the pump.
+
+**Reproduction.** The teacher’s photo shows Main and Reserve full and Backup at the first of five equal intervals on a 50 L gauge. The student correctly read 10 L and recorded 10. The photo shows the Hangar. The teacher reported the missing capacity at the pump, which I confirmed separately.
+
+1. Sorting supplies (J7) unlocks the Hangar gauges. To isolate J12, I used seed 67 with J12 enabled, Main and Reserve full, Backup unfinished and notes empty. The classroom seed is unknown.
+2. Record 10 for Backup, tap **Step back**, then open the Fuel Store pump. The Hangar asks how much each tank needs, yet accepts an unchecked note. The pump displays “litres (your notes: 10)” beside a blank field. It omits both the 50 L capacity and what the note represents.
+3. Pump 10. The needle stops short. Try 50 and it overflows. Each failed attempt resets Backup and leaves the other two tanks full. In a separate run 40 completed J12. The calculation is 50 L capacity − 10 L already aboard = 40 L to add.
+
+**Evidence.** See [gauges, notes, pump and completion](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L13055-L13080) and [fuel guidance](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L13184-L13186). The [journey check](journey.py#L99-L103) supplies the calculated amount in both places. It misses the distinction between reading a gauge and working out the difference.
+
+**Proposed correction for all three tanks.** In the Hangar ask “How many litres are in the tank now?” After a correct reading, ask “How many more litres will fill it?” Show capacity and the reading together. Let the child calculate the difference. Keep both answers separately. At the pump label **Capacity**, **Already in tank**, **Your planned top-up** and **Litres to pump**. Leave the dial for the child. If they repeat 10, explain that adding 10 to 10 would leave 20 L in a 50 L tank and invite another try. Keep the worked example separate. Show a gauge filling after a correct setting if practical.
+
+**Verify before closing.** Repeat seed 67 on a school iPad. Test all tanks, varying scales, half-full and unequal cases, pump first, blank notes, underfill, overflow, correction and reload between stages. Preserve full tanks and completed saves. Older single notes could mean either quantity. Ask for confirmation or a reread before treating one as verified. Check that guidance, notes and dials agree, that no answer is given away and that completion awards one card only. Ask a child to explain 10 L versus 40 L.
+
+### TLY-01 | Additional fuel validation evidence
+
+With the TLY-12 fixture, after 10 and 50 failed, enter `-40` in the Backup **pump** field and tap **Pump**. Chromium retained all three characters. The [submission handler](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L13076-L13080) strips the sign, marks all tanks full and completes J12. Expected behavior is a retry with fuel, credit and rewards unchanged. This was a separate validation test.
+
+Validate the whole quantity before applying any dial changes. Check notes separately because they strip characters while typing. Retest `40`, `-40`, `+40`, `4.0`, `x40`, blank and incorrect whole amounts with actual field limits, paste and school keyboards. Confirm rejection cannot alter another tank or grant completion. Keep the original J15 checks open.
+
+### TLY-02 / TLY-03 | Story handoff
+
+The owner’s recovery summary and the earlier design discussion distinguish the events. The original signal prompted the crew to investigate. A mysterious current later pulled the shuttle off course. Ravi sent the later picture from Nourish. Who or what caused the pull, why it happened and whether it was connected to the first signal remain unknown. Keep the station power failure separate. A pilot’s warning can establish an observed pull without identifying its cause.
+
+Review the back pages, pilot warning, shuttle log, radio report, recorder, Nok’s dialogue and rescue replay in both discovery orders. Check what the cadet actually knows at each point. Preserve hypotheses as hypotheses. No new story outcome or resolution is recorded here.
+
+**Change history** — 17 December 2026. Codex appended evidence for TLY-01 through TLY-03 and opened TLY-11 and TLY-12. No fixes, closures or release decisions.
