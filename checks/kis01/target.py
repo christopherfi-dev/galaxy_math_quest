@@ -28,7 +28,7 @@ with sync_playwright() as pw:
             p.wait_for_function("()=>!!widget.geo")
             p.wait_for_timeout(250)
         def hit(n):
-            x,y=ev("""n=>{const r=cv.getBoundingClientRect(),g=widget.geo;return [r.left+g.ox+((n-1)%3+.5)*g.c,r.top+g.oy+(2.5-Math.floor((n-1)/3))*g.c]}""",n)
+            x,y=ev("""n=>{const r=cv.getBoundingClientRect(),a=widget.geo.targets.find(t=>t.n===n);return [r.left+a.x,r.top+a.y]}""",n)
             p.touchscreen.tap(x,y)
         def check(n):
             p.fill('#ans',str(n))
@@ -79,6 +79,6 @@ with sync_playwright() as pw:
             ev("()=>{readOk(true); REALON.on=true; delete S.done.target; slipFor('target')}")
             assert 'nine numbered circles' in p.locator('#toy').inner_text() and ev("()=>widget.kind==='slip'")
         assert not errors,errors
-        print('PASS',w,h,round(cell),'px grid cells, total',total,flush=True)
+        print('PASS',w,h,round(cell),'px target spacing, total',total,flush=True)
         c.close()
     b.close()

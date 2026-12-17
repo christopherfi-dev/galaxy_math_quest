@@ -40,6 +40,7 @@ def run(p):
           const w=sWaysOf(S.room).find(w=>w.to===dest), [a,b]=DIRS[w.side];
           const d=DOORSIGN.map(sExitSign).find(d=>d&&d.to===dest);
           const r=cv.getBoundingClientRect(), n=kind==='arrow'?1:0;
+          if(S.room==='engine' && kisStage && dest==='shield')return [r.left+kisStage.x+kisStage.w*.1,r.top+kisStage.y+kisStage.h*.5];
           return [r.left+(kind==='label'?d.x+d.w/2:sx(w.at[0]+.5-a*n)),
                   r.top+(kind==='label'?d.y:sy(w.at[1]+.5-b*n))]
         }""",[room,via])
@@ -63,13 +64,23 @@ def run(p):
         tile(19.2,9.7); settle(); choice('Take the wrench'); read()
         assert ev("has('wrench')&&!sLeftAt('ship') && S.secrets.length===1")
         def aim():
-            tap("#kisBag:visible, #invb:visible"); tap('[data-inv="i:wrench"]'); tap('[data-iv="use"]')
+            tap("#packBtn:visible, #invb:visible"); tap('[data-inv="i:wrench"]')
+            # Inspect the camera on the Use click itself. The next frame could hide a stale Bag transform.
+            ev("""() => {
+              window.aimView = null;
+              document.querySelector('[data-iv="use"]').addEventListener('click', () => {
+                window.aimView = [vw, vh, cv.clientWidth, cv.clientHeight];
+              }, {once:true});
+            }""")
+            tap('[data-iv="use"]')
+            view = ev('window.aimView')
+            assert view and view[:2] == view[2:], ('stale Bag camera', view)
             assert ev("$('cmd').value==='use wrench on ' && has('wrench')")
         aim(); choice('Cancel'); tile(20,8.5); settle()
         assert ev("!sToolDraft && !S.vent && !S.bot && has('wrench')")
         aim(); tile(24.5,12.5); settle()
         assert ev("!widget && !S.locker && has('wrench') && !sToolDraft")
-        tap("#kisBag:visible, #invb:visible"); tap('[data-inv="i:wrench"]'); tap('[data-iv="drop"]'); read()
+        tap("#packBtn:visible, #invb:visible"); tap('[data-inv="i:wrench"]'); tap('[data-iv="drop"]'); read()
         assert ev("!has('wrench') && S.floorIt.length===1")
         reload()
         x,y=ev('S.floorIt[0].slice(2)')

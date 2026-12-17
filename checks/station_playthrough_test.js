@@ -69,23 +69,23 @@ const CODES = { calib: 805, starmap: 314, target: 936, alloc: 446 };   // the te
     await type(0); expect(await p.textContent('#msg'), /grid still has \d+ cells\. But one section holds more/, 'grid: 0 more');
     await type(g[2] - g[1]); expect(await last(), /2 of 3 Shield tasks/, 'energy grid');
     await slip('use mat', 'calib'); expect(await last(), /Shield part is fitted/, 'shield part after three tasks');
-    // ---- Engine Bay: 1-1 Alien Artifacts, 1-2 Alien Species, 1-3 Star Map (real life)
+    // ---- Engine Bay: 1-1 Engine Plugs, 1-2 Heat Scan, 1-3 Star Map (real life)
     await say('go to engine'); await p.waitForTimeout(200); await shot('3_engine');
-    expect(await say('look artifacts'), /Count each kind/, 'artifacts'); expect(await say('push valve'), /FUSES/, 'valve'); expect(await say('open toolbox'), /oil/i, 'toolbox');
-    await say('open cage'); const counts = await p.evaluate(() => GEMC.map((_, c) => S.gems.filter(g => g[2] === c).length));
-    if (new Set(counts).size !== 4) bad.push(name + ': artifact counts are not all different: ' + counts);
-    for (let i = 0; i < 4; i++) await p.fill('#g' + i, String(i === 2 ? (counts[i] % 9) + 1 : counts[i])); await p.click('#try'); expect(await p.textContent('#msg'), /3 of 4/, 'wrong artifact count');
-    await p.click('#leave'); await say('open cage'); if ((await p.inputValue('#g0')) !== String(counts[0])) bad.push(name + ': the dials forgot the numbers');
-    await p.fill('#g2', String(counts[2])); await p.click('#try'); await p.waitForTimeout(150); expect(await last(), /Engine Core hums/, 'alien artifacts');
-    await say('use scanner'); const kinds = await p.evaluate(() => { const svg = (document.querySelector('#stageview .picsvg') || document.querySelector('#pic svg')).innerHTML;      /* the aliens are drawn big, in the picture area */ return COLS.slice(0, 4).map(c => (svg.match(new RegExp(`fill="${c}" stroke="#0e1626"`, 'g')) || []).length); });   // count the aliens as drawn
+    expect(await say('look core'), /empty sockets/, 'engine sockets'); expect(await say('push valve'), /FUSES/, 'valve'); expect(await say('open toolbox'), /oil/i, 'toolbox');
+    await say('open core'); const counts = await p.evaluate(() => GEMC.map((_, c) => S.gems.filter(g => g[2] === c).length));
+    if (new Set(counts).size !== 4) bad.push(name + ': socket counts are not all different: ' + counts);
+    for (let i = 0; i < 4; i++) await p.fill('#g' + i, String(i === 2 ? (counts[i] % 9) + 1 : counts[i])); await p.click('#try'); expect(await p.textContent('#msg'), /triangle (sockets|plugs)/, 'wrong plug order');
+    await p.click('#leave'); await say('open core'); if ((await p.inputValue('#g0')) !== String(counts[0])) bad.push(name + ': plug counts were lost');
+    await p.fill('#g2', String(counts[2])); await p.click('#try'); await p.waitForTimeout(150); expect(await last(), /engine light comes on/i, 'engine plugs');
+    await say('use scanner'); const kinds = await p.evaluate(() => [...document.querySelectorAll('#stageview .spkey span')].map(pipe => pipe.querySelectorAll('i').length));
     await pic(`[data-t="b:0,${kinds[0]}"]`); await p.click('#try'); expect(await p.textContent('#msg'), /1 of 4 bars/, 'graph with one bar');
-    for (let i = 1; i < 4; i++) await pic(`[data-t="b:${i},${kinds[i]}"]`); await shot('4_species'); await p.click('#try'); await p.waitForTimeout(150); expect(await p.textContent('#msg'), /saves your graph\. Now it can answer the crew/, 'the graph is right');
+    for (let i = 1; i < 4; i++) await pic(`[data-t="b:${i},${kinds[i]}"]`); await shot('4_species'); await p.click('#try'); await p.waitForTimeout(150); expect(await p.textContent('#msg'), /graph matches the scan/, 'the graph is right');
     // then the graph answers the crew: which kind is most, and how many more (AERO 3.MD.3)
     const most = kinds.indexOf(Math.max(...kinds)), wrongK = (most + 1) % 4; await p.click(`[data-q1="${wrongK}"]`); expect(await p.textContent('#msg'), /Look for the tallest bar/, 'species: not the most');
-    await p.click(`[data-q1="${most}"]`); const pair = await p.evaluate(() => $('spq2').textContent.match(/How many more (\w+) than (\w+)\?/).slice(1));
-    const names = await p.evaluate(() => ALIENS.map(a => a[0])), diff = kinds[names.indexOf(pair[0])] - kinds[names.indexOf(pair[1])];
-    await p.fill('#ans', String(diff + 1)); await p.click('#sptry'); expect(await p.textContent('#msg'), /How much taller is one than the other/, 'species: a wrong difference');
-    await p.fill('#ans', String(diff)); await p.click('#sptry'); await p.waitForTimeout(150); expect(await last(), new RegExp(`${diff} more ${pair[0]} than ${pair[1]}.*meet most on Voltara`), 'alien species');
+    await p.click(`[data-q1="${most}"]`); const pair = await p.evaluate(() => $('spq2').textContent.match(/How many more drops does (\w+) need than (\w+)\?/).slice(1));
+    const names = await p.evaluate(() => HEAT_LINES), diff = kinds[names.indexOf(pair[0])] - kinds[names.indexOf(pair[1])];
+    await p.fill('#ans', String(diff + 1)); await p.click('#sptry'); expect(await p.textContent('#msg'), /How many squares stick up/, 'species: a wrong difference');
+    await p.fill('#ans', String(diff)); await p.click('#sptry'); await p.waitForTimeout(1350); expect(await last(), /All four pipes are cool/, 'heat scan');
     await slip('use easel', 'starmap'); expect(await last(), /Engine Core part is fitted/, 'engine core part');
     // ---- Weapons Bay: 4-1 Weapons Coding (drones), 4-2 Ammo Count, 4-3 Target Practice (real life)
     await say('go to weapons'); await p.waitForTimeout(200); expect(await say('open ammo'), /fuse/i, 'ammo box'); expect(await say('use oil on rusty drone'), /lifts off/, 'rusty drone');

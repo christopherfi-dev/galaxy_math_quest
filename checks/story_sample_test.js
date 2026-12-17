@@ -283,7 +283,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
         for (const v of ['straighten', 'tilt', 'roll', 'shift', 'nudge', 'drag']) { const said = await p.evaluate(v => { S.room = OBJ.poster.room; const tl = OBJ.poster.stand; P.x = tl[0]; P.y = tl[1]; S.poster = false; let x = ''; const o = window.say; window.say = function (t) { if (t) x = String(t); return o.apply(this, arguments); }; act(v + ' the poster'); window.say = o; return x; }, v);
           await p.waitForFunction(() => !!S.poster, null, { timeout: 6000 }).catch(() => {}); want(`typed "${v} the poster" moves it`, await p.evaluate(() => !!S.poster), said); }
         // [v125, the main thread] the ten task things: a button in its own verb starts the task; no typing taught; once done, no button
-        const TASKS = [['table', 'Find the key part', 'hop'], ['gauge', 'Make the fuel plan', 'fuel'], ['wall9', 'Try the targets', 'target'], ['scanner', 'Study the aliens', 'species'], ['easel', 'Paint your star map', 'starmap'],
+        const TASKS = [['table', 'Find the key part', 'hop'], ['gauge', 'Make the fuel plan', 'fuel'], ['wall9', 'Try the targets', 'target'], ['scanner', 'Study the aliens', 'species'], ['easel', 'Test the engine', 'starmap'],
           ['grid', 'Fill the grid', 'grid'], ['mat', 'Place the tokens', 'calib'], ['rack', 'Load the racks', 'racks'], ['bench', 'Build with the blocks', 'alloc'], ['cells', 'Fix the cells', 'blocks']];
         for (const [th, lab, dk] of TASKS) {
           await p.evaluate(dk => { delete S.done[dk]; save(); }, dk); r = await look(th);

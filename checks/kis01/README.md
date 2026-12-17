@@ -1,6 +1,14 @@
-# KIS Station 01 • Grade 3 opening repairs
+# KIS Station 02 • Grade 3 opening repairs
 
 Private playtest candidate based on `codex/tally-integration-07` at `b7d54328`. The playable source is [the preview](../../docs/next/index.html) and its [prototype](../../prototypes/kis_station_sketch.html) is identical. Use the [matching PHP candidate](../../engines/gmq-world/server/README.md) for signed-in tests. The class page and standalone Tally demo remain separate.
+
+Read the [first-look assignment](FIRST_LOOK.md) before evaluating an activity. The [room inventory](ROOMS.md) records the visible details and routes under review. The [Gemini book](GEMINI.md) prepares an art trial. The Engine Bay is the one playable painted trial. Its [concept](../../docs/rooms/img/kis/engine-02.png) was generated here using Tally’s docking room as the visual reference. Marc will work with Gemini on production art. The other KIS rooms use the original renderer. [Review all fifteen premises](DESIGN_REVIEW.md) and [walk the proposed rooms](CAMERA.md) before freezing any more art.
+
+## A repair with a purpose
+
+From Arrival go west to Shields, leave the alarm exercise if necessary and go north to Engine. Look at the central motor, left scanner, right simulator, red wheel and toolbox. The left arch leads back to Shields. Each instrument must work as a first choice. An incorrect order should give information about the machine. Let the child revise it, then check the visible result in the room. A new light only shows that the plugs fit. The engine needs all three checks. The independent classroom question is whether children can say why.
+
+The saved room identifiers and grid remain in place. A painted stage projects the cadet onto the clear floor and maps the photographed objects to their approach points. Tally uses continuous movement. Check both with children before choosing the final movement implementation. The painted concept is a trial with active overlays. Where an asset cannot load the schematic view remains available. The schematic also uses the new tasks. Saved task IDs, counts, positions and bars are reused. Earlier completion credit still stands.
 
 ## What counts as a useful first try?
 
@@ -21,9 +29,9 @@ The [role guide](../tally07/roles/README.md) and [register](../tally07/REVIEW_LO
 | Asteroid Field | Count an array for each incoming wave. | Change the row length. How did the child keep track of groups? Leave a wave and return at the panel. |
 | Energy Grid | Find the total, share it again after a failure, then compare one section before and after. | Use three groups of four, then three of six. Ask which groups the old picture shows. A signed negative entry must stay negative. |
 | Shield Calibration | Use every token and give five sections equal shares. | Move one token to another section. What stayed the same? Try Put and Take with an empty pile. |
-| Alien Artifacts | Count the four kinds and set each dial. | Change one count. Watch where the keypad puts the next digit. |
-| Alien Species | Draw one square per alien, compare the largest group with another and find the difference. | Swap two counts. What can the scan tell us? Check that the pad submits the difference. |
-| Star Map | Paint all stars with at least three of each kind. Add the radiation of the ringed stars. | Check the counts. Repaint one star on the route and one off it. Which change matters? |
+| Engine Plugs | Count the outlined sockets, then order one matching plug per socket. | Change one shape without changing the total. Ask which two orders change. Try a shortage and a spare. |
+| Heat Scan | Graph the hot spots, choose the pipe to cool first and compare its cooling needs to another. | Swap two counts. Ask what changed about the bars and which pipe should be cooled first. |
+| Star Map | Paint a practice sky with at least three stars of each kind. Match engine cooling to the heat points of the ringed stars on the test flight. | Check the counts. Repaint one star on the route and one off it. Which change matters? |
 | Weapons Coding | Light every odd number and leave every even one dark. | Try the hidden pattern on its own. Which numbers still matter? |
 | Ammo Count | Decide which racks need a spare to complete their pairs. | Change a rack from five to six. Ask what became of the unpaired shot. Watch whether feedback lets a child guess by colour. |
 | Target Practice | Tap one of nine circles for each throw. Add the actual hits and choose when to stop so two cannons share an even total from 32 through 40. | Try an odd total in range and both endpoints. Change one hit. Ask if the next throw is worth the risk. Direct hits are standard. The optional bouncy ball can land next door. |
@@ -45,10 +53,13 @@ export CHROMIUM=/usr/bin/chromium
 game=docs/next/index.html
 cmp "$game" prototypes/kis_station_sketch.html
 node checks/parse_check.js "$game"
-for check in story play target credit; do
+for check in story play walk objects floor clarity target credit; do
     python3 "checks/kis01/$check.py" "$game" || exit 1
 done
 node checks/kis01/activities.cjs "$game"
+node checks/kis01/maths.cjs "$game"
+node checks/kis01/heat.cjs "$game"
+python3 checks/cargo_load_check.py
 node checks/station_online_test.js
 node checks/kis01/classes.cjs "$game"
 
@@ -59,7 +70,7 @@ cp engines/gmq-world/server/api/gmq-world-*.php engines/gmq-world/server/api/shi
 GMQ_PHP_BRIDGE="$PWD/checks/tally07/php-test/test.mjs" GMQ_API="$folder" node checks/kis01/classes.cjs "$game"
 ```
 
-The activity probe measures first views at three sizes and exercises the dials, graph and racks. Set `KIS_SCREENS` to an empty directory for local screenshots. Target has a separate four-size test. These probes use synthetic states, some direct placement and generated answers. Some runs suppress overlays. A layout measurement alone cannot establish whether pupils noticed a requirement.
+The activity probe measures first views at three sizes and exercises the plug order, graph and racks. Set `KIS_SCREENS` to an empty directory for local screenshots. Target has a separate four-size test. These probes use synthetic states, some direct placement and generated answers. Some runs suppress overlays. A layout measurement alone cannot establish whether pupils noticed a requirement.
 
 ## Before inviting another class
 

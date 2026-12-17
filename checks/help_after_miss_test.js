@@ -18,7 +18,7 @@ const CASES = [
   ['Fuel plan', 'fuel', 'hiker', `delete S.fuelP; startFuel()`, `document.querySelectorAll('#toy .fueldays input').forEach(a => { a.value = '1'; a.oninput(); }); $('try').click()`],
   ['Weapons coding', 'drones', 'oddlock', `delete S.wcode; startDrones()`, `const C = S.wcode; C.lit = [C.nums.findIndex(n => n % 2 === 0)]; save(); $('try').click()`],
   ['Power allocation', 'alloc', 'gems', `delete S.olBins; S.olGem = null; olStart('alloc')`, `S.olBins[0] = [1, 0, 0, 0]; $('try').click()`],
-  ['Alien species', 'species', 'farm', `delete S.spec; startSpecies()`, `widget.st.h.splice(0, 4, 1, 1, 1, 1); $('try').click()`],
+  ['Heat scan', 'species', 'farm', `delete S.spec; startSpecies()`, `widget.st.h.splice(0, 4, 1, 1, 1, 1); $('try').click()`],
   ['Coordinate plotting', 'hop', 'rover', `delete S.hopR; startHop()`, `const R = S.hopR; R.b = R.days.map(() => ['0', '0']); if (!widget.trail.length) widget.trail.push([0, 0]); $('try').click()`],
   ['Emergency power, reading', 'blocks', 'baker', `delete S.emp; startBlocks()`, `$('ans').value = '1'; $('try').click()`],
   ['Emergency power, sending', 'blocks', 'baker', `S.emp = empRound1(); S.emp.step = 'send'; save(); empShow()`, `const E = S.emp; E.bin = { h: 0, t: 0, o: 1 }; save(); $('try').click()`],
@@ -84,10 +84,10 @@ const CASES = [
   want('after a reload, the misses are kept', await p.evaluate(() => hxMisses('cargo')) === 1);
   await p.evaluate(() => $('hxshow').click()); await sleep(200); r = await st();
   want('"Show me" again: the example opens where the child left it', r.ex === 'bags' && r.who === 'we', JSON.stringify({ ex: r.ex, who: r.who }));
-  // the species task keeps its aliens: leave half-way and come back
+  // the species task keeps its hot spots: leave half-way and come back
   await p.evaluate(() => { try { closeToy(); } catch (e) {} delete S.spec; startSpecies(); widget.st.h.splice(0, 4, ...S.spec.cnt); save(); $('try').click(); }); await sleep(200);
-  const sp = await p.evaluate(() => { const c = S.spec.cnt.join(); $('leave').click(); startSpecies(); return { same: S.spec.cnt.join() === c, phase: S.spec.phase, asked: /meet most/.test($('toy').innerText) }; });
-  want('species: leaving after the graph keeps the aliens and the questions', sp.same && sp.phase === 2 && sp.asked, JSON.stringify(sp));
+  const sp = await p.evaluate(() => { const c = S.spec.cnt.join(); $('leave').click(); startSpecies(); return { same: S.spec.cnt.join() === c, phase: S.spec.phase, asked: /most hot spots/.test($('toy').innerText) }; });
+  want('species: leaving after the graph keeps the hot spots and the questions', sp.same && sp.phase === 2 && sp.asked, JSON.stringify(sp));
   // a right first try: the job passes and no help is ever shown
   const clean = await p.evaluate(() => { try { closeToy(); } catch (e) {} const H = HX(); H.miss = {}; H.at = {}; delete S.done.drones; delete S.wcode; startDrones(); const C = S.wcode; C.lit = C.nums.map((n, i) => n % 2 ? i : -1).filter(i => i >= 0); save(); $('try').click();
     return { offer: !!document.querySelector('#toy .hxoffer'), ex: HXNOW && HXNOW.key, good: /glow/.test($('msg').textContent) }; });

@@ -2,7 +2,7 @@
 // Also the two small fixes of the same day: Xylophora names the survey post; the mission ship says when the child's own clipboard shows two rooms out of range.
 //   - Shield Calibration: deal tokens onto 5 sections (put and take back); a pile left, unequal sections, a wrong count, then the right one
 //   - Star Map (Marc's design of 2026-11-21): the task told first; the kinds of star; paint all 24 by tapping; the values only after painting;
-//     a path through 10 to 14 stars; add up the radiation; 2,000 cadets' maps checked (stars far enough apart to tap)
+//     a path through 10 to 14 stars; add up the heat points; 2,000 cadets' maps checked (stars far enough apart to tap)
 //   - Target Practice: throws land where aimed, or next door; the total is never shown; a wrong sum, too few, odd, past 40, then an even total from 32 to 40
 //   - Power Allocation (Marc's page 5-2; v124.10, Marc 5 December): [v131] the power table opens first, with a quiet "Show me"; the gem trader's crate,
 //     done together, comes on "Show me" and goes back to the table; then tap only: open a bin, tap the table;
@@ -11,7 +11,7 @@
 // Run: node checks/station_online_test.js
 const { chromium } = require('playwright'); const path = require('path');
 (async () => {
-  const b = await chromium.launch(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {}), bad = [], errs = [], FILE = 'http://localhost/kis.html', client = path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html');
+  const b = await chromium.launch(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {}), bad = [], errs = [], FILE = 'http://localhost/kis.html', client = process.argv[2] || path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html');
   for (const [name, w, h] of [['ipad', 1180, 745], ['phone', 390, 760]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(name + ': ' + m.text()); });
@@ -38,29 +38,31 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.fill('#ans', String(E + 1)); expect(await check(), /^Count the tokens on one section again\.$/, 'a wrong count'); await p.fill('#ans', String(E)); await check();
     ok(await done('calib'), 'calibration passes'); expect(await last(), new RegExp(`${N} tokens, ${E} on each of the 5 sections[\\s\\S]*You earn a card`), 'the words');
     expect(await p.evaluate(() => JSON.stringify(S.log[S.log.length - 1])), /Shield Calibration.*Sharing equally.*"tries":5,"misses":3/, 'two weak-spot decisions and three submitted shares, including three corrections');
-    // ---- Star Map  [Source: Marc, 2026-11-21]: learn the kinds, paint every star, then add up the radiation on a path through 10 to 14 stars
+    // ---- Star Map  [Source: Marc, 2026-11-21]: learn the kinds, paint every star, then add up the heat points on a path through 10 to 14 stars
     const sm = await p.evaluate(() => { const keep = S.olseed, res = { bad: [], n: {} }; for (let i = 1; i <= 2000; i++) { S.olseed = i; const sky = olSky(), path = olPath(sky); res.n[path.length] = 1;
         if (sky.length !== 24) res.bad.push(`cadet ${i}: ${sky.length} stars`); sky.forEach((p, a) => { if (p[0] < 14 || p[0] > 326 || p[1] < 14 || p[1] > 206) res.bad.push(`cadet ${i}: a star off the map`); sky.forEach((q, b) => { if (a < b && Math.hypot(p[0] - q[0], p[1] - q[1]) <= 26) res.bad.push(`cadet ${i}: two stars too close to tap`); }); });
         if (path.length < 10 || path.length > 14 || new Set(path).size !== path.length || path.some((v, k) => k && sky[path[k - 1]][0] > sky[v][0])) res.bad.push(`cadet ${i}: a bad path ${path}`); } S.olseed = keep; return res; });
     if (sm.bad.length) bad.push(name + ': star maps: ' + sm.bad.slice(0, 4).join(' | ')); if (Object.keys(sm.n).length !== 5) bad.push(name + ': paths should run through 10 to 14 stars: ' + Object.keys(sm.n));
-    await open('starmap'); const st = await p.locator('#toy').innerText(); expect(st, /Stars give off radiation[\s\S]*at least 3 of each kind[\s\S]*Red dwarf[\s\S]*Blue giant/, 'the task, told first, and the kinds of star');
-    ok(!/\b(1|5|10|25) (points|radiation)|Radiation from each kind/.test(st), 'the values stay hidden until the painting is done'); expect(await check(), /^Some stars are not painted yet\.$/, 'nothing painted');
-    expect(await p.evaluate(() => $('place').textContent), /^The star map$/, 'the star map fills the picture');
+    await open('starmap'); const st = await p.locator('#toy').innerText(); expect(st, /Paint a practice sky for the engine heat test[\s\S]*at least 3 of each kind[\s\S]*Red dwarf[\s\S]*Blue giant/, 'the task, told first, and the kinds of star');
+    ok(!/\b(1|5|10|25) (points|heat|radiation)|Heat from each kind|Radiation from each kind/.test(st), 'the values stay hidden until the painting is done'); expect(await check(), /^Some stars are not painted yet\.$/, 'nothing painted');
+    expect(await p.evaluate(() => $('place').textContent), /^Engine heat test$/, 'the star map fills the picture');
     const paint = async (i, k) => { await p.locator(`#olpots button[data-k="${k}"]`).click(); const pt = await p.evaluate(i => { const g = olGeo(340, 220), q = widget.sky[i]; return [g.ox + q[0] * g.s, g.oy + q[1] * g.s]; }, i); await picTap(pt[0], pt[1]); };
     for (let i = 0; i < 24; i++) await paint(i, i < 20 ? 1 : 0); expect(await check(), /^Use every kind of star, at least 3 of each\.$/, 'one kind only');
     await p.click('#leave'); await open('starmap'); ok(await p.evaluate(() => S.sm.k.filter(k => k === 1).length === 20), 'the painting is kept');
     for (let i = 0; i < 24; i++) await paint(i, i % 4); ok(await p.evaluate(() => S.sm.k.every((k, i) => k === i % 4)), 'every star is painted where it was tapped: ' + await p.evaluate(() => S.sm.k.join(''))); await check();
-    const smText = await p.locator('#toy').innerText(); expect(smText, /Your ship passes 1[0-4] stars\. How much radiation hits your shield in all\?[\s\S]*Red dwarf 1 · Yellow star 5 · White star 10 · Blue giant 25/, 'the path and the values'); expect(smText, /^(?![\s\S]*The 25s together make 100)/, '[144] no finished gem example before the first try (it comes after a miss, done together)');
-    ok(await p.evaluate(() => S.sm.path.length >= 10 && $('place').textContent === 'The star map'), 'the path is drawn on the map in the picture'); const tot = await p.evaluate(() => S.sm.path.reduce((a, i) => a + [1, 5, 10, 25][S.sm.k[i]], 0)), n = await p.evaluate(() => S.sm.path.length);
-    await p.fill('#ans', String(tot - 1)); expect(await check(), /^Too weak\./, 'too weak'); await p.fill('#ans', String(tot + 5)); expect(await check(), new RegExp(`^Stronger than it needs to be: ${tot + 5} is more than the radiation on the path\\.`), 'too strong: says what the number did');
-    await p.click('#leave'); await open('starmap'); ok(await p.evaluate(() => !!S.sm.path && /Your ship passes/.test($('toy').textContent)), 'the path is kept'); await p.fill('#ans', String(tot)); await check(); ok(await done('starmap'), 'star map passes');
-    expect(await last(), new RegExp(`Your shield is set to ${tot}\\.`), 'the shield');
+    const smText = await p.locator('#toy').innerText(); expect(smText, /Add the heat points for stars with orange rings[\s\S]*Set the engine cooling to match the heat on this test flight/, 'heat for the engine test');
+    ok(await p.evaluate(() => [...document.querySelectorAll('.skyKey div')].map(el=>el.textContent).join('|') === 'Red dwarf= 1|Yellow star= 5|White star= 10|Blue giant= 25'), 'each picture and name has its own value');
+    expect(smText, /^(?![\s\S]*The 25s together make 100)/, '[144] no finished gem example before the first try (it comes after a miss, done together)');
+    ok(await p.evaluate(() => S.sm.path.length >= 10 && $('place').textContent === 'Test flight'), 'the path is drawn on the map in the picture'); const tot = await p.evaluate(() => S.sm.path.reduce((a, i) => a + [1, 5, 10, 25][S.sm.k[i]], 0)), n = await p.evaluate(() => S.sm.path.length);
+    await p.fill('#ans', String(tot - 1)); expect(await check(), new RegExp(`^Too little cooling\\. ${tot - 1} is less than the heat on this route\\.`), 'too little cooling'); await p.fill('#ans', String(tot + 5)); expect(await check(), new RegExp(`^Too much cooling\\. ${tot + 5} is more than the heat on this route\\.`), 'too much cooling: says what the number did');
+    await p.click('#leave'); await open('starmap'); ok(await p.evaluate(() => !!S.sm.path && /orange rings/.test($('toy').textContent)), 'the path is kept'); await p.fill('#ans', String(tot)); await check(); ok(await done('starmap'), 'star map passes');
+    expect(await last(), new RegExp(`Cooling set to ${tot}\\. The engine stays cool on your test flight`), 'the engine test');
     // ---- Target Practice: throws land where aimed while Math.random is high
     await open('target'); await p.locator('#hitOptions summary').click(); await p.evaluate(() => { window._r = Math.random; Math.random = () => .9; }); const thr = async n => { await p.locator(`#ol9 button[data-n="${n}"]`).click(); await p.waitForTimeout(40); };
     expect(await check(), /throw first/i, 'no throws'); for (const n of [9, 9, 9]) await thr(n); ok(!/27/.test(await p.locator('#toy').innerText()), 'the total is never shown'); expect(await p.locator('#olhits').innerText(), /9 \+ 9 \+ 9/, 'the hits');
     await p.fill('#ans', '26'); expect(await check(), /^Add your hits again\./, 'a wrong sum'); await p.fill('#ans', '27'); expect(await check(), /Throw again/, 'too few'); await thr(4); await p.fill('#ans', '31'); expect(await check(), /reach 32/, '31 is too few'); await thr(4); await p.fill('#ans', '35'); expect(await check(), /^Your total is odd\./, 'odd');
     await thr(9); await p.fill('#ans', '44'); expect(await check(), /past 40/, 'past 40'); await p.click('#olnew'); expect(await p.locator('#olhits').innerText(), /Your hits will go here/, 'a new round');
-    { const pt = await p.evaluate(() => { const g = widget.geo; return [g.ox + 2.5 * g.c, g.oy + .5 * g.c]; }); await picTap(pt[0], pt[1]); expect(await p.locator('#hitLast').innerText(), /Hit 9!/, 'a tap on the wall in the picture throws'); await p.click('#olnew'); }
+    { const pt = await p.evaluate(() => { const pt = widget.geo.targets.find(t=>t.n===9); return [pt.x,pt.y]; }); await picTap(pt[0], pt[1]); expect(await p.locator('#hitLast').innerText(), /Hit 9!/, 'a tap on the wall in the picture throws'); await p.click('#olnew'); }
     await p.locator('#hitBounce').check(); await p.evaluate(() => { Math.random = () => .1; }); await thr(5); expect(await p.locator('#hitLast').innerText(), /Aimed at 5\. It bounced to [2468]!/, 'a throw can land next door'); await p.evaluate(() => { Math.random = () => .9; });
     const first = await p.evaluate(() => widget.hits[0]); let sum = first; for (const n of [9, 9, 9]) { await thr(n); sum += n; } while (sum < 32 || sum % 2) { const n = sum + 9 <= 40 ? 9 : (40 - sum) % 2 === 0 ? 40 - sum : 1; await thr(n); sum += n; }
     await p.fill('#ans', String(sum)); await check(); ok(await done('target'), 'target practice passes with ' + sum); await p.evaluate(() => { Math.random = window._r; });
