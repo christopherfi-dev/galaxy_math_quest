@@ -1,6 +1,6 @@
 # Tally art inventory • 17 December 2026
 
-The 30 supplied images are stored as web-ready copies in [docs/rooms/img/tally](../../docs/rooms/img/tally). The original files stay in Drive. Three of these images are six-pose sheets. The other 27 are finished views. The game makes no Drive requests.
+The first 30 supplied images are stored as web-ready copies in [docs/rooms/img/tally](../../docs/rooms/img/tally). The original files stay in Drive. Three of these images are six-pose sheets. The other 27 are finished views. The game makes no Drive requests.
 
 ## Crew
 
@@ -30,6 +30,29 @@ The original archive contains eight series with A, B and C frames. Keep each aut
 | Deep field | [sky-07-deep-field-A.webp](../../docs/rooms/img/tally/sky-07-deep-field-A.webp) | [sky-07-deep-field-B.webp](../../docs/rooms/img/tally/sky-07-deep-field-B.webp) | [sky-07-deep-field-C.webp](../../docs/rooms/img/tally/sky-07-deep-field-C.webp) |
 | Icy moon | [sky-08-ice-A.webp](../../docs/rooms/img/tally/sky-08-ice-A.webp) | [sky-08-ice-B.webp](../../docs/rooms/img/tally/sky-08-ice-B.webp) | [sky-08-ice-C.webp](../../docs/rooms/img/tally/sky-08-ice-C.webp) |
 
+## Rescue and crew memories
+
+The second batch came from 14 supplied images. Three loose JPEGs show the checks, launch and welcome box respectively in the original, (1) and (2) files. The ZIP holds the other eleven sources. The supplied originals remain unchanged. These filenames are relative to `docs/rooms/img/tally/`.
+
+| Source | Game file | Where to see it |
+|---|---|---|
+| 01 | rescue-01-checks.jpg | Course set |
+| 02 | rescue-02-launch.jpg | Engines off outside the hangar |
+| 03 | rescue-03-landing.jpg | Landing on Nourish |
+| 04 | rescue-04-welcome-box.jpg | The selected food stays hidden in the painting |
+| 05 | rescue-05-return-flight.jpg | Second supply crate |
+| 06 | rescue-06-home.jpg | Look for the amber light on the wall above the screen |
+| 07 | rescue-07-engine-core.jpg | Cadet ship upgrade |
+| 08 | nok-on-call.jpg | Live or recorded card challenge |
+| 09 | welcome-crate.png, station-handbook.png | Docking Bay. The book leaves the lid when collected |
+| 09 | food-packs.png | Food Storage until sorting is complete |
+| 09 | crew-shuttle.png | The Hangar log identifies the missing ship. Its bay stays empty |
+| 10–14 | memory-01-oranges.jpg, memory-02-bike.jpg, memory-03-radio.jpg, memory-04-dinner.jpg, memory-05-notebook.jpg | Common Room bike |
+
+The film pictures are stills. The landing and welcome box have separate images, as do the outward and return flights. The flight record still controls all choices and rewards.
+
 ## Verification
 
 Run the art check described in [the handoff](README.md). It uses a synthetic save and blocks external requests. The test checks all 18 pose regions, button clearance, post-rescue room switching, the two Entry Hall frames, all 24 telescope files, wraparound, zoom limits and the course answer. Real-device iPad verification remains open.
+
+Run `story-art.py` as shown in the handoff. It loads all 17 second-batch files in two tablet layouts, replays all seven scenes with a saved crew, checks the card and log state, steps through the bike films, tests both call labels and checks book and food visibility. The script sets room and quest state directly. It does not simulate independent discovery.

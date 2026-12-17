@@ -1,6 +1,10 @@
 <meta charset="utf-8"><style>
 #tjob .scope08,#tjob .photo08{box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden;background:#040b16;border-radius:15px;container-type:size}
 #tjob .photo08 img{width:100%;height:100%;object-fit:contain}
+#tjob .photo08.story-still{padding:0;background:radial-gradient(ellipse at center,#384d62 0%,#121e30 75%,#0a1220 100%)}
+#tjob .photo08.story-still img{filter:drop-shadow(0 4px 10px #02071488)}
+#toy .tally-inset{float:right;max-width:32%;width:112px;height:auto;margin:0 0 5px 8px;border-radius:9px}
+#toy .tally-inset + .eyebrow{margin-top:0}
 #tjob .lens08{display:grid;place-items:center;width:min(100cqw,100cqh);aspect-ratio:1;max-width:100%;max-height:100%;border-radius:50%;box-sizing:border-box;border:5px solid #dca954;overflow:hidden;color:#fff;background:#000}
 #tjob .lens08 img{width:100%;height:100%;object-fit:contain}
 #tjob .lens08.square08{border-radius:4px;border:1px solid #436273}
@@ -733,6 +737,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
  color:#222d3d; -webkit-text-fill-color:#222d3d; font-family:system-ui,sans-serif; font-weight:650; font-variant-numeric:tabular-nums;
 }
 #tjob .tj9 .tj9tally {width:100%;font-size:1rem;background:#fffbf0}
+#tjob .tj9 .tj9tally input {font:650 20px/1.2 sans-serif;min-height:44px}
 #tjob .tj9 .tj9tally th {background:#efd9a8}
 #tjob .tj9 .tj9tally tr:nth-child(odd) td {background:#f5ead1}
 #tjob .tj9 .tj9tally :is(td,th):not(:first-child) {text-align:center}
@@ -1861,7 +1866,7 @@ const INVW = [
    Adding a sheet is adding rows. A thing with no row keeps the card it had (no empty box, no placeholder). The pictures are only asked for when
    the inventory draws them (lazy): a page that never opens the inventory fetches none. [Source: Marc's Gemini sheets; cut out and checked in proposals/pictures_tamber_things_1/] */
 const INVPIC = { 'tamber:frost_pinch': 'tamber_frost_pinch', 'tamber:sap_smear': 'tamber_sap_smear', 'tamber:stone_chip': 'tamber_stone_chip', 'tamber:bark_strip': 'tamber_bark_strip', 'tamber:empty_jar': 'tamber_empty_jar', 'tamber:water_jar': 'tamber_water_jar', 'tamber:dust_pinch': 'tamber_dust_pinch', 'tamber:pine_needles': 'tamber_pine_needles', 'tamber:reed_strip': 'tamber_reed_strip', 'tamber:moss_tuft': 'tamber_moss_tuft', 'tamber:basket': 'tamber_basket', 'tamber:chip': 'tamber_chip', 'tamber:spare_lantern': 'tamber_spare_lantern', 'tamber:lantern_full': 'tamber_lantern_full', 'tamber:grains': 'tamber_grains', 'tamber:scrubbing_stone': 'tamber_scrubbing_stone', 'tamber:humming_top': 'tamber_humming_top', 'tamber:pieces': 'tamber_pieces', 'tamber:runner_tag': 'tamber_runner_tag', 'tamber:practice_tile': 'tamber_practice_tile', 'tamber:scraper': 'tamber_scraper', 'tamber:nuts': 'tamber_nuts', 'tamber:sap_cake': 'tamber_sap_cake', 'chronosia:pebble': 'chrono_pebble', 'chronosia:chip': 'chrono_chip', 'chronosia:whitechip': 'chrono_whitechip', 'chronosia:moss': 'chrono_moss', 'chronosia:root': 'chrono_root', 'chronosia:leaf': 'chrono_leaf', 'chronosia:twig': 'chrono_twig', 'chronosia:bark': 'chrono_bark', 'chronosia:earth': 'chrono_earth', 'chronosia:sand': 'chrono_sand', 'chronosia:grass': 'chrono_grass', 'chronosia:petal': 'chrono_petal', 'chronosia:clover': 'chrono_clover', 'chronosia:reed': 'chrono_reed', 'chronosia:fern': 'chrono_fern', 'chronosia:needles': 'chrono_needles', 'travels:clkey': 'travel_clkey', 'travels:wstone': 'travel_wstone', 'travels:sruler': 'travel_sruler', 'travels:tape': 'travel_tape', 'travels:wrench': 'travel_wrench', 'travels:magnet': 'travel_magnet', 'travels:keycard': 'travel_keycard', 'travels:chart': 'travel_chart', 'travels:badge': 'travel_badge', 'travels:oil': 'travel_oil', 'travels:fuse': 'travel_fuse', 'travels:burst': 'travel_burst', 'travels:stone': 'travel_stone', 'travels:lantern': 'travel_lantern', 'travels:wfruit': 'travel_wfruit', 'travels:wreed': 'travel_wreed', 'travels:pebble': 'travel_pebble', 'travels:ckey': 'travel_ckey', 'travels:sand': 'travel_sand', 'travels:printstone': 'travel_printstone' }      /* [150.4] Marc's sheet 2 (13 December) */;
-const invPic = (t, size) => { const f = INVPIC[t.w + ':' + String(t.id).split(':').slice(1).join(':')]; return f ? (typeof TALLY_IMG !== 'undefined' ? TALLY_IMG : 'rooms/img/') + 'things/' + f + '_' + size + '.webp' : ''; };
+const invPic = (t, size) => { if(t.w==='tally' && t.id==='tp:handbook')return TALLY_IMG+'tally/station-handbook.png'; const f = INVPIC[t.w + ':' + String(t.id).split(':').slice(1).join(':')]; return f ? (typeof TALLY_IMG !== 'undefined' ? TALLY_IMG : 'rooms/img/') + 'things/' + f + '_' + size + '.webp' : ''; };
 function invAll() { const out = []; INVW.forEach(a => { try { if (a.here()) a.list().forEach(t => { t.group = itemGroup(t); t.w = a.w; out.push(t); }); } catch (e) {} }); return out.filter(t => t.group === 'quest').concat(out.filter(t => t.group !== 'quest')); }      /* quest things first */
 function invPer() { return window.innerWidth < 600 ? 4 : 6; }      /* [149.1] each card carries its short description, so fewer a page */
 function invShort(look) { const ss = String(look || '').match(/[^.!?]+[.!?]+["”]?/g) || [look]; const f = (ss[0] || '').trim(); return (/^(This is|These are)\b/.test(f) && ss[1] ? ss[1] : f).trim(); }      /* [149.1] the card's line: the first sentence, or the second when the first only names the thing ("This is a key card. It says NOK.") */
@@ -10790,7 +10795,7 @@ function tChiefPic() { if (!TALLY.api) return; const want = TTHINGS.chief.img; d
   const src = im.src.replace(/c4b?_(front|sit|back|left|right)(\.(webp|png))/, want + '$2'); if (im.src !== src) { im.src = src; d._ratio = TRATIO[want] || d._ratio; } }); }
 const tChiefImg = t => t.chief !== 'free' ? 'c4_sit' : 'c4_front';
 const TCHIEF = { observatory: { room: 'observatory', x: 1390, y: 690, h: 270, stand: [1540, 740] }, food: { room: 'food', x: 1000, y: 640, h: 380, stand: [1190, 660] } };      /* the cadet stands beside her, not in front (main thread's review) */
-const TPLACE_SKIP = { welcomeCrate: true, handbook: true, stores: true };      /* no cut-out fits the welcome crate: the game draws it (tFaces) */
+const TPLACE_SKIP = { welcomeCrate: true, handbook: true, stores: true };      /* tFaces places these at their original depths and tracks the book and food */
 /* when a placed cut-out shows: hidden ones are secrets until found, or things taken */
 const TPLACE_SHOW = { ravisBunk: () => false, wallPanel: () => false, floorHatch: () => false, present2: () => false, present3: () => false, birthdayCard: () => false, recorder: () => false, beeper: t => !!t.found.nook,      /* the birthday hunt's things go into the pocket when found; the beeper stays by the open hatch */
   underBed: t => !t.found.notebook, emptyBed: t => !!t.appleUp, chiefLocker: t => !t.gave.locker, underBunk: t => !!t.found.tin, tinShelf: () => false, behindCrates: () => false, cupboard: t => !t.taken.firstaid, diary: () => true };
@@ -10942,7 +10947,30 @@ function tLockerPick() { const t = TS(); tSay('You look in your Bag. What will y
 function tExitOf(id) { const R = TALLY.api && TALLY.api.ROOMS[TS().room]; const sp = R && R.spots.find(s => s.id === id); return sp && sp.exit ? sp.exit : (id === 'cargo' ? { to: TSEALED[TS().room] } : null); }
 const tStarsShow = () => TS().room === 'living' && TS().charged && !TS().lit;
 
-function tFilm() { const t = TS(), n = t.films || 0, w = TFILMS[Math.min(n, 4)]; t.films = n + 1; if (n === 0) tFind('film'); save(); beep(500, .08); tSay('You pedal. Whirr, whirr. The big screen on the wall flickers on. ' + w + (n >= 5 ? ' (You have seen this one.)' : '')); }
+const TSTILLS = ['memory-01-oranges','memory-02-bike','memory-03-radio','memory-04-dinner','memory-05-notebook'];
+function tStill(file,alt) {
+  return `<div class="photo08 story-still"><img src="${TALLY_IMG}tally/${file}.jpg" alt="${esc(alt)}"></div>`;
+}
+function tFilm() {
+  const t=TS(), n=t.films || 0;
+  t.films=n+1;
+  if(n===0)tFind('film');
+  save();beep(500,.08);
+  tPlayStill(Math.min(n,TFILMS.length-1));
+}
+function tPlayStill(i) {
+  const words='You pedal. Whirr, whirr. '+TFILMS[i], last=Math.min(TS().films,TFILMS.length)-1;
+  const back=i>0?tjBtn('filmPrev','Previous film',1):'';
+  const next=i<last?tjBtn('filmNext','Next film'):i<TFILMS.length-1?tjBtn('pedalAgain','Pedal again'):'';
+  tjOpen(tStill(TSTILLS[i],words),
+    `<p class="eyebrow">Common Room · Crew films · ${i+1} of ${TFILMS.length}</p><p class="q">${esc(words)}</p>
+     <div class="row">${next}${back}${tjBtn('filmRead','Read to me',1)}${tjBtn('tjleave','Back to the room',1)}</div>`,'crewfilm');
+  if(i>0)tjOn('filmPrev',()=>tPlayStill(i-1));
+  if(i<last)tjOn('filmNext',()=>tPlayStill(i+1));
+  else if(i<TFILMS.length-1)tjOn('pedalAgain',tFilm);
+  tjOn('filmRead',()=>tjRead(words));
+  tjOn('tjleave',()=>tjClose('You climb off the bike.'));
+}
 function tBook() { const t = TS(), lit = t.lit; tFind('pilot'); if (lit) tFind('voltara');      /* [v118] an open book that fills the picture, its words on its pages (it used the gauge panel, where the title spilled off) */
   const L = '<h4>Visitors</h4><p>Supply ship.</p><p>Brought food and parts.</p><p class="tbnote"><i>A note, tucked in the back:</i><br>"I’ll be back next month. Check the radio if we’re late."</p>',
     R = lit ? '<h4>A very old page</h4><p>"Number Nomad trader, from Voltara. Felt a tug near the hum. Turned back."</p>' : '<h4>Older pages</h4><p class="tbfaded">The pencil has faded. Too dim to read here.</p><p class="tbfaded">Maybe when the lights come back on.</p>';
@@ -11507,11 +11535,11 @@ function tapLeft(room,x,y,scale){
 }
 function tPlacedDraw() { if (!TALLY.api) return; TROOMS.forEach(id => { const R = TALLY.api.ROOMS[id]; if (!R) return; let svg = '';
   const hits=[];leftTargets.set(id,hits);
-  tPlaced().filter(p => p.room === id && p.how !== 'in').forEach((p, j) => { const sp = p.at && R.spots.find(s => s.id === p.at), x = sp ? (sp.box[0] + sp.box[2]) / 2 + (j % 3 - 1) * 40 : p.x, y = sp ? sp.box[1] + (sp.box[3] - sp.box[1]) * .35 : p.y, pic = TPIC[p.thing];
+  tPlaced().filter(p => p.room === id && p.how !== 'in').forEach((p, j) => { const sp = p.at && R.spots.find(s => s.id === p.at), x = sp ? (sp.box[0] + sp.box[2]) / 2 + (j % 3 - 1) * 40 : p.x, y = sp ? sp.box[1] + (sp.box[3] - sp.box[1]) * .35 : p.y, pic = p.thing === "handbook" ? "tally/station-handbook.png" : TPIC[p.thing] && TPIC[p.thing] + (TALLY.webp ? ".webp" : ".png");
     if(!Number.isFinite(x)||!Number.isFinite(y))return;
     hits.push({p,x,y:y-30});
     svg += '<circle cx="'+x+'" cy="'+(y-30)+'" r="43" fill="#142742" fill-opacity=".8" stroke="#ffda73" stroke-width="4"/>';
-    svg += pic ? `<image href="${TALLY_IMG}${pic}.${TALLY.webp ? 'webp' : 'png'}" x="${x - 30}" y="${y - 60}" width="60" height="60" preserveAspectRatio="xMidYMax meet"/>` : p.thing === 'leaf' ? `<g transform="translate(${x} ${y - 24})"><rect x="-22" y="-22" width="44" height="44" rx="6" fill="#4fb06a" stroke="#1d5a30" stroke-width="4"/><path d="M-18 18 L18 -18" stroke="#1d5a30" stroke-width="3"/></g>` : `<g transform="translate(${x} ${y - 20})"><rect x="-46" y="-18" width="92" height="34" rx="8" fill="#fff3b0" stroke="#4a3420" stroke-width="3"/><text y="7" font-size="18" text-anchor="middle" fill="#4a3420">${esc(tPName(p.thing)).slice(0, 12)}</text></g>`; });
+    svg += pic ? `<image href="${TALLY_IMG}${pic}" x="${x - 30}" y="${y - 60}" width="60" height="60" preserveAspectRatio="xMidYMax meet"/>` : p.thing === 'leaf' ? `<g transform="translate(${x} ${y - 24})"><rect x="-22" y="-22" width="44" height="44" rx="6" fill="#4fb06a" stroke="#1d5a30" stroke-width="4"/><path d="M-18 18 L18 -18" stroke="#1d5a30" stroke-width="3"/></g>` : `<g transform="translate(${x} ${y - 20})"><rect x="-46" y="-18" width="92" height="34" rx="8" fill="#fff3b0" stroke="#4a3420" stroke-width="3"/><text y="7" font-size="18" text-anchor="middle" fill="#4a3420">${esc(tPName(p.thing)).slice(0, 12)}</text></g>`; });
   const el = tLayer(id, 'tplaced', svg); if (el) { el.classList.add('dress'); el.style.cssText = 'left:0;top:0;width:2000px;height:1125px;z-index:8000'; el.querySelector('svg').innerHTML = svg; } }); }
 const tPlacedAt = (id, how) => tPlaced().filter(p => p.room === TS().room && p.at === id && p.how === how).map(p => tPName(p.thing));
 const tPlacedWords = id => { const on = tPlacedAt(id, 'on'), inn = tPlacedAt(id, 'in'); return (on.length ? ` On it: ${tList(on)}.` : '') + (inn.length ? ` Inside: ${tList(inn)}.` : ''); };      /* [v121] every holder says what was put in or on it */
@@ -11950,7 +11978,7 @@ function tFaces() { if (!TALLY.api) return; try { tCues(); } catch (e) {} try { 
     if(id==='common' && TJ().done.launch){
       svg+='<g transform="translate(557 181)"><rect width="215" height="124" rx="9" fill="#0c2436"/><text x="107" y="54" text-anchor="middle" font-size="29" fill="#f9d586" font-weight="700">CLASS</text><text x="107" y="91" text-anchor="middle" font-size="29" fill="#fff">SCORES</text></g>';
     } else if(id==='common' && TJ().table){
-      svg+=`<svg x="558" y="179" width="214" height="122" viewBox="0 0 214 122" overflow="hidden"><rect width="214" height="122" rx="10" fill="#102e41"/><image href="${TALLY_IMG}c4_front.${TALLY.webp?'webp':'png'}" x="0" y="7" width="108" height="265"/><circle cx="119" cy="35" r="6" fill="#62f1b5"/><text x="132" y="41" fill="#caffec" font-size="17" font-family="sans-serif">${nokLive()?'LIVE':'REPLAY'}</text><text x="110" y="78" fill="#ffe6a4" font-size="21" font-family="sans-serif">Chief Nok</text></svg>`;
+      svg+=`<svg x="558" y="179" width="214" height="122" viewBox="0 0 214 122" overflow="hidden"><image href="${TALLY_IMG}tally/nok-on-call.jpg" width="214" height="122" preserveAspectRatio="xMidYMid slice"/><rect x="3" y="3" width="69" height="23" rx="5" fill="#102435"/><circle cx="12" cy="14" r="4" fill="${nokLive()?'#62f1b5':'#ffd976'}"/><text x="20" y="19" fill="white" font-size="13" font-family="sans-serif">${nokLive()?'LIVE':'REPLAY'}</text></svg>`;
     }
     if(id==='greenhouse' && tjWatered() && !TS().greenBeds){
       // Map the damp soil to the three planted areas of the 1180-wide room painting.
@@ -11974,13 +12002,12 @@ function tFaces() { if (!TALLY.api) return; try { tCues(); } catch (e) {} try { 
     if (F.sortShelf) { const J = TJ(), done = J.done.j7, v = tjNums3(); if (done || J.askedC) svg += tOnFace(F.sortShelf, 200, 170, [0, 1, 2, 3].map(g => { const x = (g % 2) * 100, y = Math.floor(g / 2) * 85; return `<rect x="${x + 4}" y="${y + 6}" width="92" height="74" rx="6" fill="#d9c28e" stroke="#4a3420" stroke-width="3"/><text x="${x + 50}" y="${y + 24}" font-size="11" text-anchor="middle" fill="#4a3420">${['Fruit & veg', 'Grains', 'Protein', 'Dairy'][g]}</text>${done ? v.packs.filter(i => TFOOD[i][1] === g).map((p, k) => `<rect x="${x + 14 + k * 38}" y="${y + 34}" width="32" height="38" rx="3" fill="#fff8e8" stroke="#8a6a3a" stroke-width="2"/>`).join('') : ''}`; }).join('')); }
     const P = room.places || {};
     if (P.stores) { const c = P.stores, x0 = c.x - c.w / 2, y0 = c.y; let h = '';      /* the heap of sealed packs, on the floor until it is sorted: its own layer, at its own depth */
-      if (!TJ().done.j7) h = `<ellipse cx="${c.x}" cy="${y0}" rx="${c.w * .55}" ry="9" fill="#0006"/>` + [[0, 0, '#c9b48a'], [34, -6, '#b98a5a'], [68, 0, '#d8c08a'], [104, -4, '#a8bcc8'], [16, -30, '#e0c27a'], [52, -34, '#c8a0a0'], [88, -28, '#b8c89a'], [40, -58, '#d0b080']].map(([dx, dy, col]) => `<rect x="${x0 + 8 + dx}" y="${y0 - 30 + dy}" width="40" height="30" rx="4" fill="${col}" stroke="#4a3420" stroke-width="2.5"/><line x1="${x0 + 14 + dx}" y1="${y0 - 18 + dy}" x2="${x0 + 40 + dx}" y2="${y0 - 18 + dy}" stroke="#4a3420" stroke-width="2"/>`).join('');
+      if (!TJ().done.j7) h = `<ellipse cx="${c.x}" cy="${y0}" rx="${c.w * .49}" ry="9" fill="#0005"/><image href="${TALLY_IMG}tally/food-packs.png" x="${x0}" y="${y0-c.h}" width="${c.w}" height="${c.h}" preserveAspectRatio="xMidYMax meet"/>`;
       const d = tLayer(id, 'theap', h); if (d) { d.classList.add('dress'); d.style.cssText = `left:0;top:0;width:2000px;height:1125px;z-index:${Math.round(c.y)}`; d.querySelector('svg').innerHTML = h; } }
     if (P.welcomeCrate) { const c = P.welcomeCrate, x = c.x - c.w / 2, y = c.y - c.h, W = c.w, H = c.h; z = Math.round(c.y) - 50;      /* under the Handbook on its lid; the cadet is kept in front by the room's block */
-      svg += `<ellipse cx="${c.x}" cy="${c.y}" rx="${W * .55}" ry="7" fill="#0006"/><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#9a6a3a" stroke="#4a2e16" stroke-width="3"/>` +
-        [1, 2].map(k => `<line x1="${x}" y1="${y + H * k / 3}" x2="${x + W}" y2="${y + H * k / 3}" stroke="#5d3a1c" stroke-width="2"/>`).join('') +
-        `<rect x="${x - 3}" y="${y - 6}" width="${W + 6}" height="8" fill="#b07c46" stroke="#4a2e16" stroke-width="2"/><text x="${c.x}" y="${y + H * .62}" font-size="14" font-weight="700" text-anchor="middle" fill="#f3e2b8" font-family="sans-serif">WELCOME</text>` +
-        ((tHas('handbook') || bookAway()) ? '' : `<g transform="translate(${c.x} ${y - 6})"><path d="M-34 0 L30 0 L38 -14 L-26 -14 Z" fill="#1f3a6e" stroke="#0d1a33" stroke-width="2"/><path d="M-34 0 L30 0 L30 5 L-34 5 Z" fill="#f1ead6" stroke="#0d1a33" stroke-width="1.5"/><path d="M-14 -3 L14 -3 L18 -11 L-10 -11 Z" fill="#e8c35a"/></g>`); }      /* the Station Handbook on the lid, until it is taken */
+      svg += `<ellipse cx="${c.x}" cy="${c.y}" rx="${W * .48}" ry="7" fill="#0005"/><image href="${TALLY_IMG}tally/welcome-crate.png" x="${x}" y="${y}" width="${W}" height="${H}" preserveAspectRatio="xMidYMax meet"/>`;
+      if(!tHas('handbook') && !bookAway()) svg += `<image href="${TALLY_IMG}tally/station-handbook.png" x="${c.x-28}" y="${y-16}" width="56" height="42" preserveAspectRatio="xMidYMid meet"/>`;
+    }
     if (!svg) { if(id==='greenhouse') TALLY.api.roomEls[id]?.querySelector('.t-tface svg')?.replaceChildren(); return; } let d = tLayer(id, 'tface', svg); if (d) { d.classList.add('dress'); d.style.cssText = `left:0;top:0;width:2000px;height:1125px;z-index:${z}`; d.querySelector('svg').innerHTML = svg; } }); }
 function tLayer(id, cls, svg) { const el = TALLY.api.roomEls[id]; if (!el) return null; let d = el.querySelector('.t-' + cls); if (!d) { d = document.createElement('div'); d.className = cls + ' t-' + cls; d.innerHTML = '<svg viewBox="0 0 2000 1125" width="2000" height="1125">' + svg + '</svg>'; el.appendChild(d); } return d; }
 function tDress(){
@@ -12528,7 +12555,7 @@ function tjBike(then) { tjBikeTog(then); }      /* [v122] done together: see EXA
 function tjJ3Start() { const J = TJ(); if (J.done.j3) return tSay('Done! ' + 'The shuttle\'s log. The pull caught them on day ' + (tjNums().pull + 1) + '. The Stardust\'s first leg goes there.' + ' ' + tOpenText()); tjJ3(); }      /* [v128] help after a miss: the example no longer comes first (see HELP AFTER A MISS) */
 function tjJ3() { const J = TJ(), v = tjNums(), days = v.fuel.map((_, i) => 'Day ' + (i + 1));
   tjOpen(`<div class="tjtwo tjscreen tjstack"><div class="tjsheet">${tjBars(days, v.fuel, 10, 60, { title: 'Fuel burned (litres)', col: '#e07a3a', ink: '#bfe6ff', W: 400, H: 380 })}</div><div class="tjsheet">${tjBars(days, v.dist, 20, 180, { title: 'How far it went (km)', col: '#5ab0e0', ink: '#bfe6ff', half: true, W: 400, H: 380 })}</div></div>`,
-    `<p class="eyebrow">Hangar · Shuttle log</p><p class="q">Teo tried to fight the pull. Pick the day the engines burned a lot of fuel but the shuttle barely moved. Send both readings.</p><div class="row">${days.map((d,i)=>tjBtn('tjd'+i,d,true)).join('')}</div><div class="field"><label>Fuel <input id="logFuel" inputmode="numeric" maxlength="2" aria-label="Fuel in litres"> L</label></div><div class="field"><label>Distance <input id="logKm" inputmode="numeric" maxlength="3" aria-label="Distance in kilometres"> km</label></div><div class="row">${tjBtn('sendLog','Send log')}${tjBtn('tjleave','Step back',1)}</div><p class="note" id="tjmsg" aria-live="polite"></p>`,'j3');
+    `<img class="tally-inset" src="${TALLY_IMG}tally/crew-shuttle.png" alt="The crew’s grey shuttle"><p class="eyebrow">Hangar · Shuttle log</p><p class="q">Teo tried to fight the pull. Pick the day the engines burned a lot of fuel but the shuttle barely moved. Send both readings.</p><div class="row">${days.map((d,i)=>tjBtn('tjd'+i,d,true)).join('')}</div><div class="field"><label>Fuel <input id="logFuel" inputmode="numeric" maxlength="2" aria-label="Fuel in litres"> L</label></div><div class="field"><label>Distance <input id="logKm" inputmode="numeric" maxlength="3" aria-label="Distance in kilometres"> km</label></div><div class="row">${tjBtn('sendLog','Send log')}${tjBtn('tjleave','Step back',1)}</div><p class="note" id="tjmsg" aria-live="polite"></p>`,'j3');
   const draft=J.logDraft||(J.logDraft={day:null});
   const mark=()=>days.forEach((d,k)=>{const btn=$('tjd'+k);btn.classList.toggle('quiet',k!==draft.day);btn.setAttribute('aria-pressed',String(k===draft.day))});
   days.forEach((d,i)=>tjOn('tjd'+i,()=>{draft.day=i;mark();save();$('tjmsg').textContent='Reading '+d+'.'}));
@@ -13630,7 +13657,7 @@ function tjJ15() { const J = TJ(), s = J.j15, v = tjNums5(), names = ['Ada', 'Te
   const star = (x, y, r) => `<path d="M${x} ${y - r} L${x + r * .29} ${y - r * .4} L${x + r * .95} ${y - r * .31} L${x + r * .47} ${y + r * .15} L${x + r * .59} ${y + r * .81} L${x} ${y + r * .5} L${x - r * .59} ${y + r * .81} L${x - r * .47} ${y + r * .15} L${x - r * .95} ${y - r * .31} L${x - r * .29} ${y - r * .4} Z" fill="#ffd23e" stroke="#7a5a10" stroke-width="2"/>`;
   const svg = `<svg viewBox="0 0 620 400" width="100%" height="100%"><rect x="10" y="10" width="600" height="380" rx="16" fill="#1d2433" stroke="#c9a85a" stroke-width="5"/><text x="310" y="52" font-size="26" font-weight="700" text-anchor="middle" fill="#ffe7a3">Card games won</text>${names.map((nm, i) => `<text x="40" y="${118 + i * 64}" font-size="26" fill="#ffe7a3">${nm}</text>${[...Array(v.stars[i])].map((_, k) => star(160 + k * 58, 108 + i * 64, 22)).join('')}`).join('')}<g transform="translate(400 368)">${star(0, -8, 14)}<text x="22" y="0" font-size="22" fill="#ffe7a3">= ${v.key} wins</text></g></svg>`;
   tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide tjscreen">${svg}</div></div>`,
-    `<p class="eyebrow">The Common Room · the crew's scoreboard</p><p class="q">${nokLive()?"Nok on the screen":"Nok’s recorded challenge"}: “Who won more games, me or Teo? By how many?”</p><div class="row">${tjBtn('tjnok', 'Nok', s.pick !== 'Nok')}${tjBtn('tjteo', 'Teo', s.pick !== 'Teo')}</div><div class="field"><label class="note" for="tjn">more games, by</label><input id="tjn" type="text" inputmode="numeric" maxlength="2" aria-label="By how many games"><button class="btn" type="button" id="tjok">Tell the Chief</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j15');
+    `<img class="tally-inset" src="${TALLY_IMG}tally/nok-on-call.jpg" alt="Chief Nok holding her cards"><p class="eyebrow">The Common Room · the crew's scoreboard</p><p class="q">${nokLive()?"Nok on the screen":"Nok’s recorded challenge"}: “Who won more games, me or Teo? By how many?”</p><div class="row">${tjBtn('tjnok', 'Nok', s.pick !== 'Nok')}${tjBtn('tjteo', 'Teo', s.pick !== 'Teo')}</div><div class="field"><label class="note" for="tjn">more games, by</label><input id="tjn" type="text" inputmode="numeric" maxlength="2" aria-label="By how many games"><button class="btn" type="button" id="tjok">Tell the Chief</button></div><div class="row">${tjBtn('tjleave', 'Step back', 1)}</div><p class="note" id="tjmsg"></p>`, 'j15');
   tjOn('tjnok', () => { s.pick = 'Nok'; save(); const n = $('tjn').value; tjJ15(); $('tjn').value = n; }); tjOn('tjteo', () => { s.pick = 'Teo'; save(); const n = $('tjn').value; tjJ15(); $('tjn').value = n; });
   tjOn('tjleave', () => tjClose('You step back from the scoreboard.'));
   tjOn('tjok', () => { const m = $('tjmsg'), n = parseInt(($('tjn').value || '').replace(/\D/g, ''), 10); if (!s.pick) { m.textContent = 'Tap a name first: Nok or Teo.'; return; } if (isNaN(n)) { m.textContent = 'Type how many games.'; return; }
@@ -13715,13 +13742,16 @@ const TLAUNCH=[
  f=>({pic:'engine',title:'Your Engine Core',give:!f.owns,words:f.owns?'Nok checks your Level 2 Engine Core. “All set. All five home.”':'Nok fits a new Engine Core to your ship. The deck shakes under your boots. Level 2! Your own battle cards gain 4 HP and 5 AP. Operation Stardust complete!'})
 ];
 
-function tjLaunchSVG(k) { const sky = '<rect width="620" height="380" fill="#0a1020"/>' + [...Array(40)].map((_, i) => `<circle cx="${(i * 97) % 620}" cy="${(i * 53) % 380}" r="${1 + i % 2}" fill="#fff" opacity=".7"/>`).join('');
-  const ship = (x, y, a, off) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-60 0 Q-30 -26 40 -14 L70 0 L40 14 Q-30 26 -60 0 Z" fill="#e8eef6" stroke="#2a3340" stroke-width="4"/><circle cx="20" cy="0" r="9" fill="#7fb6ff" stroke="#2a3340" stroke-width="3"/>${off ? '<path d="M-30 14 l-10 16 M30 12 l10 18" stroke="#2a3340" stroke-width="5" stroke-linecap="round"/>' : '<path d="M-60 -6 l-30 6 l30 6 Z" fill="#ffb23e"/>'}</g>`;      /* off: landed, the engine off, on its legs */
-  if (k === 'engine') return `<svg viewBox="0 0 620 380" width="100%" height="100%">${sky}<rect x="200" y="70" width="220" height="240" rx="18" fill="#2a3552" stroke="#ffd23e" stroke-width="6"/><text x="310" y="120" font-size="26" font-weight="700" text-anchor="middle" fill="#ffd23e">Engine Core</text><text x="310" y="200" font-size="64" font-weight="700" text-anchor="middle" fill="#fff">L2</text><text x="310" y="250" font-size="24" text-anchor="middle" fill="#bfe6ff">HP +4 · AP +5</text><text x="310" y="285" font-size="18" text-anchor="middle" fill="#bfe6ff">Booster Upgrade</text></svg>`;
-  if (k === 'go') return `<svg viewBox="0 0 620 380" width="100%" height="100%"><rect width="620" height="380" fill="#13293a"/><rect x="110" y="60" width="400" height="200" rx="12" fill="#0b2233" stroke="#9fdcff" stroke-width="4"/><text x="310" y="130" font-size="30" font-weight="700" text-anchor="middle" fill="#9fe39a">FUEL ✓  FOOD ✓  MAP ✓</text><text x="310" y="200" font-size="40" font-weight="700" text-anchor="middle" fill="#ffe36b">GO</text>${ship(310, 320, 0)}</svg>`;
-  if (k === 'launch') return `<svg viewBox="0 0 620 380" width="100%" height="100%">${sky}<rect x="0" y="0" width="120" height="380" fill="#3a4252"/><rect x="500" y="0" width="120" height="380" fill="#3a4252"/>${ship(330, 200, -20)}</svg>`;
-  if (k === 'land') return `<svg viewBox="0 0 620 380" width="100%" height="100%"><rect width="620" height="380" fill="#8fd0ff"/><rect y="250" width="620" height="130" fill="#7cc46a"/><path d="M0 300 Q160 270 320 300 T620 290 L620 380 L0 380 Z" fill="#3a8ad8"/>${ship(170, 232, 0, 1)}<path d="M430 240 l40 -26 l60 0 l20 26 Z" fill="#c9d6e6" stroke="#2a3340" stroke-width="3"/>${[0, 1, 2].map(i => `<g transform="translate(${380 + i * 40} 250)"><circle cy="-36" r="10" fill="#ffd9a8" stroke="#2a3340" stroke-width="2"/><path d="M0 -26 l0 30 M0 4 l-10 22 M0 4 l10 22 M0 -18 l-14 -16 M0 -18 l14 -16" stroke="#2a3340" stroke-width="4" stroke-linecap="round"/></g>`).join('')}</svg>`;
-  return `<svg viewBox="0 0 620 380" width="100%" height="100%">${sky}<circle cx="310" cy="190" r="70" fill="#c9d6e6" stroke="#2a3340" stroke-width="5"/><circle cx="310" cy="190" r="28" fill="#0a1020" stroke="#2a3340" stroke-width="4"/><text x="310" y="300" font-size="24" text-anchor="middle" fill="#bfe6ff">Tally Station</text></svg>`; }
+// Each step has its own picture. Keep st.pic as the existing flight state key.
+const TFLIGHT_ART=[
+ ['rescue-01-checks','The cadet and Nok buckle in as the hangar opens.'],
+ ['rescue-02-launch','The Stardust drifts away from the station with its engines dark.'],
+ ['rescue-03-landing','Ada, Teo and Ravi welcome you to the beach on Nourish.'],
+ ['rescue-04-welcome-box','Nok opens the welcome box for the crew.'],
+ ['rescue-05-return-flight','All five travellers gather around the second crate.'],
+ ['rescue-06-home','Back in the hangar, Ravi turns toward the amber light on the radio.'],
+ ['rescue-07-engine-core','Nok adjusts the glowing blue Engine Core on your orange ship.']
+];
 function tjLaunchStep(k,replay=false){
  const J=TJ();
  if(!Number.isInteger(k)||!TLAUNCH[k])return;
@@ -13742,8 +13772,8 @@ function tjLaunchStep(k,replay=false){
    }
    save();
  }
- const art=tjLaunchSVG(st.pic);
- tjOpen(`<div class="tjtwo tjone"><div class="tjsheet tjwide tjscreen">${art}</div></div>`,
+ const art=TFLIGHT_ART[k];
+ tjOpen(tStill(art[0],art[1]),
    `<p class="eyebrow">${replay?'Flight log':'Operation Stardust'} · ${st.title}</p><p class="q">${st.words}</p><div class="row">${tjBtn('tjread','Read to me',1)}${tjBtn('tjgo',k===TLAUNCH.length-1?(replay?'Back to the station':'Follow the laughter'):k===2?'Open the welcome box':k===3?'Bring them home':'Next')}</div>`,'launch');
  tjOn('tjread',()=>tjRead(st.words));
  let used=false;

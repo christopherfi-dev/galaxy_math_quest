@@ -1,6 +1,6 @@
 # Tally Station Build 07 with the December 17 art batch
 
-This review branch starts at `d805edcf1956abf2e914f050da5304bbbbb9d1c6`. The seven client patches and the server patch are already applied. The original Build 07 commit is `f4f78e3eb0727c27ec0b86287c24d572092511e2`. The updated client Git blob is `b2f68813e0f7452e840a10b0c84ad33414854c78`.
+This review branch starts at `d805edcf1956abf2e914f050da5304bbbbb9d1c6`. The seven client patches and the server patch are already applied. The original Build 07 commit is `f4f78e3eb0727c27ec0b86287c24d572092511e2`. The first artwork update was `1648dd64`. The illustrated rescue client Git blob is `42c598ea6c2a348662f669677b69e2afe41256ba`.
 
 ## Review the game
 
@@ -10,9 +10,10 @@ Serve the repository’s `docs` directory on an isolated local origin and open `
 - After the rescue, the cadet can talk to Nok, Ada, Ravi and Teo, play with earned cards, leave, or return to a saved match. The first game with Nok is free. The other completed crew games use the existing allowance. The optional keepsake puzzle remains accessible.
 - Use the existing cadet name, such as **Cadet Stacy**, for nearby classmates, invitations, games and scores. Keep classmate and crew wins separate. The names setting and scoreboard switch still apply.
 - The [server changes](../../engines/gmq-world/server/api/) are in gmq-world-api.php, gmq-world-count.php and the new gmq-world-tally.php. The class comes from the signed-in session. Both live reports must agree on the winner. Crew totals use the saved game log. Neither total should be used for assessment.
-- The [art folder](../../docs/rooms/img/tally/) contains 30 WebP files. Keep that directory beside the other room art when staging. [Asset index](Tally-art.md) lists the exact files and their uses. Use a local HTTP server so the browser can read the pose sheets on the same origin.
+- The [art folder](../../docs/rooms/img/tally/) contains 30 WebP files, 13 JPEG scenes and four transparent PNG props. Keep that directory beside the other room art when staging. [Asset index](Tally-art.md) lists the exact files and their uses. Use a local HTTP server so the browser can read the pose sheets on the same origin.
 - The telescope offers eight directions with three separately illustrated distances each. The route question uses only the three original choices. The left Entry Hall frame opens the group photo. After the rescue the room shows the distant view of the game, and the table opens the closer view. The code reads the conversation and seated figures from their pose sheets.
-- Pending art includes the seven rescue stills, Nok’s screen call, prop sheet and optional memories. The current flight keeps its existing illustrations.
+- All seven rescue scenes use the new paintings in the flight and its replay. Pedal the Common Room bike to discover the five films in order. Previous and Next revisit unlocked films. A new film still requires pedalling. Nok appears on the wall screen before the rescue and beside her scoreboard.
+- In the original client, Chromium 131 rendered 12-pixel packing tally inputs that rejected entries on two test routes. A minimum 44-pixel height and an explicit font and line height fixed both routes in the demo. The packing rules and rewards are unchanged.
 
 ## What still needs checking
 
@@ -44,6 +45,7 @@ for suite in checkHandlers.js verifyData.js
 do
   node "$CHECKS/maths/review.cjs" "$GAME" "$suite"
 done
+python "$CHECKS/story-art.py" "$(dirname "$(dirname "$GAME")")"
 python "$CHECKS/art-check.py" "$(dirname "$(dirname "$GAME")")"
 python "$CHECKS/independent/touch.py" "$GAME"
 python "$CHECKS/journey.py" "$GAME" 1
