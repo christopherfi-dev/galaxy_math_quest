@@ -165,3 +165,31 @@ The owner’s recovery summary and the earlier design discussion distinguish the
 Review the back pages, pilot warning, shuttle log, radio report, recorder, Nok’s dialogue and rescue replay in both discovery orders. Check what the cadet actually knows at each point. Preserve hypotheses as hypotheses. No new story outcome or resolution is recorded here.
 
 **Change history** — 17 December 2026. Codex appended evidence for TLY-01 through TLY-03 and opened TLY-11 and TLY-12. No fixes, closures or release decisions.
+
+## 17 December 2026 | Keeping the goal visible while the child works
+
+**Reviewer** — Codex. **Build** — Illustrated standalone demo at [95bc81cc](https://github.com/christopherfi-dev/galaxy_math_quest/commit/95bc81cc824801ec857b026e2d5e12f69a5d9ab9), compared with Build 07 at 4d373369. The teacher reported students overlooking two days of water and the number of people and months per crate. The classroom save, screen size and exact revision are unknown.
+
+I inspected the current screens in Chromium 156 with touch emulation, seed 1, synthetic progress and direct room placement. The tests checked visible content and responses. They cannot establish what any individual child saw or understood. No fixes or retests of fixes are recorded here.
+
+### TLY-13 | Make the change from today to the next two days visible
+
+**Open — Maths and player experience.** A cadet should know when today’s watering is complete, how long the tank must last and whether the box asks for a total or an amount to add. See also TLY-12.
+
+**Reproduce.** Open the Greenhouse watering task (J14) at the right plant bed. In seed 1, four patches need 4 L each per day. Enter 16 L for today, then the correct number of full cans. At 1024 × 660 the final prompt mentions two days twice, but the picture still shows a single set of patches, “Watered today · 16 L each day”, and 12 L inside. The answer box says only “litres”. Entering 16 showed 28 L in the tank and warned it would run out early. The required reserve is 32 L and the correct addition is 20 L. See [water plan and retry feedback](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L12912-L12959).
+
+**Proposal.** Mark today complete. Show two distinct days, tomorrow and the day after, beside the daily need. Ask for the two-day total first. Carry the child’s checked total forward, show what is already in the tank and label the next entry “Litres to add”. If the first answer covers one day, point to the uncovered day. Avoid counting today again. Leave the calculation to the child.
+
+**Verify.** Test a daily amount entered as the total, a correct total entered as the top-up, and both correct steps. Try initial water below and above a day’s supply, saved progress midway and older tank-stage saves. Include a case where different strategies give the same number. On a school iPad, with the keypad open, ask an unaided child which days the tank covers and what is already inside. Confirm watering, plant growth and completion occur once.
+
+### TLY-14 | Keep five people and three months per crate in view
+
+**Open — Player experience and maths.** A cadet should distinguish the time before a food expires from the period a crate feeds the crew. Each crate feeds all five people for three months. Crate 1 covers months 1–3 and Crate 2 covers months 4–6.
+
+**Reproduce.** After sorting supplies (J7), open packing (J9). In seed 1 the first load offers 25 egg cartons, good through month 1, at one protein carton per person each month. Pack 5. The [date check](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L12088-L12114) puts those cartons into Crate 1. The next [packing screen](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L12991-L13026) emphasizes shelf stock and expiry. The crew and duration follow the food rates in a separate scrolling list. At 1024 × 768 the full list fit. At 1024 × 660 the second calendar was below the visible area. At 820 × 600 and 1024 × 480 the entire “Each crate must feed all 5 people for 3 months” line was out of view on entry. These are simulated viewport sizes. The [trip check](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d3733691a86e4b0a41044a0e908fefc10c06e75/docs/tally-demo/index.html#L13042-L13046) gives the one-month then three-month prompt only after repeated difficulty.
+
+**Proposal.** Label the first decision “Before this food expires” with the actual date. When it ends, show “Now plan the whole crate”. Keep **5 people · 3 months** and the active month range beside the packing inputs while scrolling, typing, tallying and repacking. Show the current food group’s rate per person per month. Let the child plan a group total and distinguish what is already packed from what remains. In this example the five egg cartons count toward the three-month protein need. Do not multiply every perishable item by three or require the crate’s spare spaces to be filled.
+
+**Verify.** Check short dates through months 1 and 2, different rates, both crates, shared stock, expiry, tallies and valid alternative plans. Test switching crates, keyboard focus, scroll, reload and repacking without double-counting the first load. Repeat on a physical iPad with browser controls visible. Before offering a hint, ask a child who will eat from this crate, which months it covers and why some food lasts less time. Check whether they can recover from packing one month’s supply.
+
+**Change history** — Codex opened TLY-13 and TLY-14. Both designs remain proposals. No game or server files changed.
