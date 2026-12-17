@@ -14,6 +14,18 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const count={};let topic;
 const check=(ok,msg)=>{if(!ok)throw Error(topic+' '+msg);count[topic]=(count[topic]||0)+1};
 toy=html=>{desk=html};
+topic='Report';
+{
+ const j=fresh(1);t.power=false;t.found={pilot:true,voltara:true};
+ const hasPilot=()=>{let opts;tSay=(_,o)=>{opts=o};tReport07();return opts.some(o=>o[0].includes('pilot'))};
+ check(!hasPilot()&&!tjPullNotes(),'back pages only');
+ j.done.j3=true;check(!hasPilot(),'shuttle alone');
+ tFile07('pilot','');check(!j.report07,'premature submission');
+ tFile07('idea','');check(j.report07==='idea','allow a theory');
+ t.gave={};tChiefGift('cocoa');t.jobs=clone(t.jobs);
+ check(tPilotHeard()&&hasPilot()&&tjPullNotes()&&tCallChoices().includes('report07'),'Nok shares the warning');
+ tSay=()=>{};
+}
 topic='J2';
 {
 const j=fresh(1),v=tjNums();j.j2={step:'ask',tries:0,stamps:v.visits.map(n=>n/2),tally:v.visits};tjJ2();press('tjm'+v.stop);
@@ -60,7 +72,12 @@ check(s.bin.every((b,i)=>b===(v.months[i]<4?0:1)),'drop on date bins');press('tj
 }
 topic='J9';
 {
-const j=fresh(1);j.done.j7=true;tjJ9Start();const v=tjNums3(),trial=tjCheckFresh(v);check(j.j9.step==='date','initial');for(const val of ['-5',trial.limit+1,trial.limit-1]){submit(val);check(j.j9.step==='date','wrong answer '+val)}t.jobs=clone(t.jobs);tjJ9Start();submit(trial.limit);const s=TJ().j9;check(s.step==='pack'&&s.n[0][trial.j]===trial.limit,'loaded');delete s.dateCheck;t.jobs=clone(t.jobs);tjJ9Start();check(TJ().j9.step==='pack'&&TJ().j9.n[0][trial.j]===trial.limit,'legacy partial');
+const j=fresh(1);j.done.j7=true;tjJ9Start();const v=tjNums3(),trial=tjCheckFresh(v);check(j.j9.step==='date','initial');for(const val of ['-5',trial.limit+1,trial.limit-1]){submit(val);check(j.j9.step==='date','wrong answer '+val)}t.jobs=clone(t.jobs);tjJ9Start();submit(trial.limit);
+check(TJ().j9.step==='plan','whole crate after expiry');
+submit(trial.rate*5);check(TJ().j9.step==='plan','reject just one month');
+submit(trial.rate*15);check(TJ().j9.step==='remaining','group total');
+t.jobs=clone(t.jobs);tjJ9Start();submit(trial.rate*15-trial.limit);
+const s=TJ().j9;check(s.step==='pack'&&s.n[0][trial.j]===trial.limit,'loaded');delete s.dateCheck;t.jobs=clone(t.jobs);tjJ9Start();check(TJ().j9.step==='pack'&&TJ().j9.n[0][trial.j]===trial.limit,'legacy partial');
 }
 topic='J10';
 {
@@ -69,9 +86,33 @@ const h=fresh(66);h.asked1011=true;tjJ10Start();for(const n of ['-9','+9','9.', 
 topic='J14';
 {
 const h=fresh(2),w=tjWarm(),p=tjWaterPlan(w);t.room='greenhouse';tjJ14Start();submit(p.day);submit(w.cans);
-check(h.j14.stage==='tank'&&h.j14.initialWater===p.stored,'locked tank');
+check(h.j14.stage==='reserve'&&tjWatered(),'reserve after watering');
+submit(p.day);check(h.j14.stage==='reserve','one day short');
+t.jobs=clone(t.jobs);tjJ14Start();submit(2*p.day);
+check(TJ().j14.stage==='tank'&&h.j14.initialWater===p.stored,'locked tank');
 t.jobs=clone(t.jobs);tjJ14Start();check(same(tjWaterPlan(w),p),'resumed');submit(p.add);check(TJ().done.j14,'complete');
 const j=fresh(2);t.room='greenhouse';j.j14={stage:'tank',tries:1,miss:0};tjJ14Start();check(tjWaterPlan(w).stored===p.day-w.each,'legacy fill');submit(p.day+w.each);check(j.done.j14,'old completion');
+}
+topic='J12';
+{
+ const j=fresh(67);j.asked12=true;t.room='hangar';
+ j.j12={notes:[null,10,null],full:[1,0,1],tries:0};
+ tjGauges();check(desk.includes('Old note')&&j.j12.notes[1]===null,'recheck ambiguous note');
+ submit(10);check(j.j12.readings[1]===10,'reading');
+ submit(10);check(j.j12.notes[1]===null,'reading is not a top-up');
+ submit(40);check(j.j12.notes[1]===40,'saved top-up');
+ t.jobs=clone(t.jobs);t.room='fuel';tjPump();
+ check(desk.includes('holds 50 L')&&desk.includes('10 L inside')&&desk.includes('40 L'),'pump facts');
+ for(const val of ['-40','+40','4.0','x40','',10,50]){
+  enter(val,'tjp1');press('tjgo');check(!TJ().done.j12&&same(TJ().j12.full,[1,0,1]),'no refill '+val);
+ }
+ enter(40,'tjp1');press('tjgo');check(TJ().done.j12,'fill backup');
+}
+topic='J15';
+{
+ const j=fresh(1);j.table=true;t.room='common';tjJ15Start();press('tjteo');
+ for(const n of ['-4','x4','+4','4.','',3]){submit(n);check(!j.done.j15,'invalid '+n)}
+ submit(4);check(j.done.j15,'correct difference');
 }
 console.log(count);
 })()

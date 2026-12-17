@@ -15,7 +15,7 @@
     let [t,J]=key==='chief'||key==='j13'?midState(from):fullState([key],from);
     if(key==='chief'&&room==='observatory')t.pocket.push('firstaid');
     if(key==='chief'&&room==='food')t.chief='free';
-    if(key==='j12'&&room==='fuel')J.j12={notes:[1,2,3],full:[0,0,0]};
+    if(key==='j12'&&room==='fuel')J.j12={notes:tjWarm().tanks.map(g=>g.need),readings:tjWarm().tanks.map((g,i)=>STK[i][1]-g.need),full:[0,0,0]};
     if(key==='j14')J.asked14=true;
     if(key==='j15')J.asked15=true;
     const id=[key,room,from].join('.');

@@ -36,7 +36,21 @@ with sync_playwright() as p:
  def nextjob():tap('#tjdone')
  try:
   e('READ.on=false;window.GMQ_NO_CARDPOP=true');tap('#cadpick button');t.wait_for_timeout(420)
-  e('TS().seed='+str(seed)+';tjJ2Start()')
+  e('TS().seed='+str(seed))
+  def start_power():
+   job('power',"caseTap('board')");tap('#reportNow')
+   t.locator('#toy [data-tb]').filter(has_text='glowing red').first.tap()
+   assert e("tjJ4Asked()&&tActiveLead().job==='j4'")
+  if seed==66:
+   job('control',"caseTap('wallChart')")
+   assert e("tActiveLead().job==='j4'&&!tjJ4Asked()")
+   start_power()
+   job('control',"caseTap('thermo')")
+   assert t.locator('#tjn').is_visible() and not e("TJ().done.j2||TJ().done.j3")
+  job('docking','tBook()');tap('#tjleave')
+  e('tReport07()')
+  assert 'The pilot felt a pull' not in t.locator('#toy').inner_text()
+  job('docking','tjJ2Start()')
   v=e('tjNums()')
   for i,n in enumerate(v['visits']):
    for _ in range(n):dt('ta'+str(i))
@@ -48,7 +62,10 @@ with sync_playwright() as p:
   num('#tjn',v['visits'][v['stop']-1]);tap('#arcOpen');done('j2')
   job('hangar','tjJ3Start()');k=v['pull'];tap('#tjd'+str(k));num('#logFuel',v['fuel'][k]);num('#logKm',v['dist'][k]);img('log6')
   tap('#sendLog');done('j3')
-  job('power','tjBoard0()');job('power',"tCallAnswer('red')")
+  e("tReport07()")
+  t.locator('#toy [data-tb]').filter(has_text='The pilot felt a pull').first.tap()
+  assert e("TJ().report07==='pilot'")
+  if seed!=66:start_power()
   rooms=e('TJROOMS');w=e('tjWarm()')
   for i,(_,r,_) in enumerate(rooms):
    job(r,'tjTherm("'+r+'")');num('#tjn',w['temp'][i]);tap('#tjok');tap('#tjleave')
@@ -88,6 +105,10 @@ with sync_playwright() as p:
    tap('#tjk'+str(e('TJ8A.indexOf(tjWarm().fell)')));num('#tjn',w['by']);tap('#tjok');done('j8')
   if seed!=1:galley()
   job('food','tjJ9Start()');img('fresh6');num('#tjn',e('tjCheckFresh(tjNums3()).limit'));tap('#tjok')
+  rate,packed=e("(()=>{const v=tjNums3(),a=tjCheckFresh(v);return [a.rate,a.limit]})()")
+  num('#tjn',rate*5*3);tap('#tjok')
+  num('#tjn',rate*5*3-packed);tap('#tjok')
+  assert e("TJ().j9.step==='pack'&&document.querySelector('.tGoal').innerText.includes('5 people')")
   plan=e("""()=>{const v=tjNums3();return v.packs.map((p,j)=>{const g=TFOOD[p][1],n=v.need[g],a=v.packs.findIndex(id=>TFOOD[id][1]===g&&!TFOOD[id][2]),f=2*n-v.stock[a];return TFOOD[p][2]?[f,0]:[n-f,n]})}""")
   for c in range(2):
    if c:dt('c1')
@@ -97,10 +118,14 @@ with sync_playwright() as p:
    for g,n in enumerate(e('tjNums3().need')):num('#tjt'+str(c)+str(g),n)
   nextjob();tap('#tjwin');done('j9')
   job('hangar','tjGauges()')
-  for j,g in enumerate(w['tanks']):num('#tjnote'+str(j),g['need'])
+  for j,g in enumerate(w['tanks']):
+   cap=[200,50,20][j]
+   num('#tjn',cap*g['k']//g['b']);tap('#tjok')
+   num('#tjn',g['need']);tap('#tjok')
   tap('#tjleave');job('fuel','tjPump()')
-  for j,g in enumerate(w['tanks']):num('#tjp'+str(j),g['need'])
-  tap('#tjgo');done('j12')
+  for j,g in enumerate(w['tanks']):
+   num('#tjp'+str(j),g['need']);tap('#tjgo')
+  done('j12')
   if seed==1:galley()
   else:radio()
   assert e('tjLaunchReady()')
