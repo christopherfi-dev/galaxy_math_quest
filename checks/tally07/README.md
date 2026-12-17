@@ -6,6 +6,8 @@ This review branch starts at `d805edcf1956abf2e914f050da5304bbbbb9d1c6`. The sev
 
 [Read and update the Tally review log](REVIEW_LOG.md) before and after a review or fix. Reuse the finding ID, include the build and evidence, and record any outstanding device or classroom checks. Keep reports from automated tests separate from observations of children playing.
 
+[Start or resume a Tally role](roles/README.md) · [Copy a starter for a new thread](roles/STARTERS.md) · [Current handoff](roles/STATE.md)
+
 ## Review the game
 
 Serve the repository’s `docs` directory on an isolated local origin and open `/tally-demo/`. Use a fresh browser profile. The demo shares local save keys with earlier versions on the same origin.

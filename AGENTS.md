@@ -1,0 +1,14 @@
+# Galaxy Math Quest
+
+For **Tally Station** or a **GMQ role** assignment on this branch, start with
+[the permanent Tally review](checks/tally07/REVIEW_LOG.md), then
+[the role guide](checks/tally07/roles/README.md) and
+[the current handoff](checks/tally07/roles/STATE.md).
+Use the same revision for all three. Read the one role file named by the assignment.
+If no role is named, use Conductor to locate the next decision. A role name alone
+starts analysis. Follow the user’s actual scope for changes.
+
+The owner's current directions and the latest Tally review and *Chat total* decisions
+govern GMQ. Older exemplars, including Claude designs, cannot replace them.
+Preserve open questions and existing finding IDs across summaries and handoffs.
+These directions concern Tally and explicit GMQ role assignments only.
