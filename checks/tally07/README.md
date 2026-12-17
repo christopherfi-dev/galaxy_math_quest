@@ -2,6 +2,10 @@
 
 This review branch starts at `d805edcf1956abf2e914f050da5304bbbbb9d1c6`. The seven client patches and the server patch are already applied. The original Build 07 commit is `f4f78e3eb0727c27ec0b86287c24d572092511e2`. The first artwork update was `1648dd64`. The illustrated rescue client Git blob is `42c598ea6c2a348662f669677b69e2afe41256ba`.
 
+## Review log
+
+[Read and update the Tally review log](REVIEW_LOG.md) before and after a review or fix. Reuse the finding ID, include the build and evidence, and record any outstanding device or classroom checks. Keep reports from automated tests separate from observations of children playing.
+
 ## Review the game
 
 Serve the repository’s `docs` directory on an isolated local origin and open `/tally-demo/`. Use a fresh browser profile. The demo shares local save keys with earlier versions on the same origin.
