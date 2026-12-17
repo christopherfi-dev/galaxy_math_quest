@@ -254,3 +254,30 @@ Codex matched the tested client blob to the commit above. Chromium 156 on Debian
 **Proposed revision.** Give the cadet a reason to consult the book. Mission Control wants to call the pilot who has flown the shuttle’s route most often. Show a recent list of arrivals on that route with named pilots. Tally by pilot and compare the picture graph using one symbol for two arrivals. Let the cadet choose whom to call. The pilot then describes a flight made after the crew left. Compare that account with the shuttle’s fuel and distance to investigate whether the crew also drifted. This changes the final maths question from identifying the first zero to comparing frequencies. It removes the need for a months-long traffic gap or an archive password. The cause and timing of any earlier disturbance, the original sender and any connection to the current remain open.
 
 **Next owners and checks.** Story and maths should review the changed learning goal together. If adopted, generate even counts with one clear leader, vary the correct pilot and keep a zero category if needed. Align the back pages, Nok, the TLY-02 reporting rules, hints, notes and saved progress. Test book first, Hangar first and hearing Nok first. Ask an unaided student why they chose that pilot, when the reported flight took place, what the shuttle data shows and what is still unknown.
+
+
+## 17 December 2026 | Finding the power board, choosing what to take and calling a pilot
+
+Codex reviewed the illustrated Build 07 demo at [ee9b026b](https://github.com/christopherfi-dev/galaxy_math_quest/commit/ee9b026bd24b75c560fff9b768b32de4a9cbfdd8) and made the changes in [66b1f9cc](https://github.com/christopherfi-dev/galaxy_math_quest/commit/66b1f9cc35653d75028d85d8f3807d8c7b95e65b) on `codex/tally-build-07`. **Fixed, awaiting retest** applies to the specific changes below. All four findings remain open for independent classroom verification. The published demo was unchanged.
+
+### TLY-11 | Start at the control the child sees
+
+Enter the Power Room from the Control Room while following the visitors’ book lead. The teacher reported children finding the two handles and missing the board. The earlier prompt depended on the lead. Students should be able to inspect the fault from either handle.
+
+Try **Keep exploring**, then tap [Check power on the back wall](https://github.com/christopherfi-dev/galaxy_math_quest/blob/66b1f9cc35653d75028d85d8f3807d8c7b95e65b/docs/tally-demo/index.html#L13561-L13570). Alternatively use **Check power board** on entry or from the [crank](https://github.com/christopherfi-dev/galaxy_math_quest/blob/66b1f9cc35653d75028d85d8f3807d8c7b95e65b/docs/tally-demo/index.html#L10931-L10939) or [restart lever](https://github.com/christopherfi-dev/galaxy_math_quest/blob/66b1f9cc35653d75028d85d8f3807d8c7b95e65b/docs/tally-demo/index.html#L12837-L12874). The board shows a falling needle and one flashing light. Select **Call Mission Control** and **One light on the board is glowing red.** In the touch check both handles offered the shortcut. Tapping the wall and reporting red cleared the label and enabled thermometer work before either log. Classroom lead should test each route on an iPad, including leaving and returning, then ask a student to find the five readings without coaching.
+
+### TLY-15 | Let the cadet leave a find where it is
+
+Open the rattling Control Room drawer. Previously a single Take action could appear and some searches put finds straight into the Bag. Students should be able to look, decline and return. The [drawer](https://github.com/christopherfi-dev/galaxy_math_quest/blob/66b1f9cc35653d75028d85d8f3807d8c7b95e65b/docs/tally-demo/index.html#L20652-L20665) now offers individual items and **Leave everything**. A lone ruler gets **Take the ruler** and **Leave it here**. [Optional actions](https://github.com/christopherfi-dev/galaxy_math_quest/blob/66b1f9cc35653d75028d85d8f3807d8c7b95e65b/docs/tally-demo/index.html#L11180-L11197) offer a way back. No collection penalty was added.
+
+In the touch check declining all left the Bag unchanged. After taking the pens and Ada’s card, leaving and reopening recovered the ruler. Repeated with the battery. Game systems should repeat after saving, moving rooms and reloading on iPad, check dropped items and confirm no duplicate items or rewards.
+
+### TLY-03 / TLY-02 | Use the graph to find a witness
+
+The old empty months suggested a timeline the records could not establish. In the [new visitors’ book](https://github.com/christopherfi-dev/galaxy_math_quest/blob/66b1f9cc35653d75028d85d8f3807d8c7b95e65b/docs/tally-demo/index.html#L12631-L12738), tally landings on every page, graph two per stamp, choose the most frequent pilot and confirm their landing count. Seed 1 gave Miro 6, Sela 2, Juno 0, Dex 4. Three stamps meant six landings. Calling Miro revealed sideways drift yesterday, after the crew left. Compare with the Hangar recorder. The signal prompted the trip. The cause of the later pull remains unknown.
+
+Completed books retain completion. A partial monthly tally is archived and the pilot tally starts fresh. Story and maths reviewers should try both investigation orders and Nok first, check that the pilot report needs a source, and ask a child why that pilot matters and what the timing proves. Check both save types and reward continuity.
+
+### Test coverage
+
+Codex ran seven automated suites, including 2,000 generated pilot lists and 775 routes. [Scripted journeys](https://github.com/christopherfi-dev/galaxy_math_quest/blob/66b1f9cc35653d75028d85d8f3807d8c7b95e65b/checks/tally07/journey.py) passed seeds 1 and 66 through the rescue and Nok game. Local Chromium 156 used synthetic saves, intercepted requests and direct room placement. The 1024 × 660 touch checks used selected room art. Real school devices, live account persistence and unaided navigation remain unverified.
