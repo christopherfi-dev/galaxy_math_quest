@@ -1,7 +1,11 @@
-# GMQ world server: version 0.4.0 (29 November 2026)
+# GMQ world server • 0.4.6 development candidate
 
-**Stage:** tested only on Claude's machine. It has never run on your site. **[Proposal]**
-**It never touches your live server.** You upload it to a TEST folder yourself: `../READ_ME_FIRST.md`, with the zip `../GMQ_Server_Test_Folder.zip`.
+Test on a private address with fictional accounts. The Commander’s Desk is one administrator account for all classes on this installation. Keep its password with one coordinator. Use a different class code for every group and close enrolment after checking each roster.
+
+In this candidate, new classes start in ship-only mode with the card board, saved-deck games, live games and map presence switched off. Existing classes retain their own settings, including the previous live default for legacy records. Review each class before using it. In ship-only mode a cadet needs a ship name to appear in a classmate list or send a live invitation. Tally scores pause in that mode. Changing visibility cannot recall messages, screenshots or records already delivered to devices.
+
+The authenticated join, load and claim replies include `save_owner`, a random private identifier used to match queued work to that account. A PIN reset keeps it. Removing a cadet and reusing the name creates a new identifier. It grants no access on its own. Back up the data directory before any migration. Test an older save on a separate installation before wider use.
+
 Version 0.1 was built on 17 November. What changed, and why: `proposals/GMQ_Server_Report_v1_2026-11-26.md`.
 
 ## What it is
@@ -13,10 +17,10 @@ A small PHP server, built like your Math Skills engine: one API, flat JSON files
 | Remembers each cadet's game, on any device | Mark the maths. The page still does that. |
 | Keeps your codes for the real-life tasks, so they are not in the page | Hold the world's facts. The page sends the AI its "world slice". |
 | Ship names picked from a list of about 3,600 kind space names, three at a time: nothing to approve (0.4) | |
-| Shows classmates as "Cadet Mia (Swift Comet)" in class (0.4) | |
+| Shows classmates by the display setting for their own class | |
 | Counts each cadet's battles by your rule: 3, then one more for 3 jobs or finds, a quest, or 2 belts (0.4) | |
 | Live battles between two classmates on two iPads, with the practice deck: the room, invites, the order of choices, the clock, the result (0.4) | Play the battle: the iPads do (the battle thread's piece) |
-| Friendly live battles (30 November): each child's own ship and cards, taken from the saved games the server holds; only when both have finished the 15 station tasks; nothing is won or lost | Build the decks: the iPads do, from what the server sends |
+| Friendly live battles (30 November): each child's own ship and cards, taken from the saved games the server holds; when at least one player has finished the 15 station tasks and the other can borrow a practice ship | Build the decks: the iPads do, from what the server sends |
 | Shows you the whole class on one page, with older copies of a game to bring back | |
 | Checks who won a challenge, on the Desk, by playing the battle's record again ("Check who won") | Check it by itself: you press the button |
 | Lets only the newest device of a cadet save, so an older iPad cannot spoil a newer game | |

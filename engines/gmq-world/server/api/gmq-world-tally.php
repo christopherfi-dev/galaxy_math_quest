@@ -16,7 +16,7 @@ function tallyClassScores(string $code, string $id, array $class): array {
             if (!is_array($line) || ($line['result'] ?? '') !== 'won') continue;
             if (in_array($line['what'] ?? '', ['A game of cards with Chief Nok','A game of cards with Ada','A game of cards with Teo','A game of cards with Ravi'],true)) ++$crew;
         }
-        $rows[$key] = ['cadet'=>liveName($s)['cadet'], 'crew'=>$crew, 'live'=>0, 'me'=>$key === $id];
+        $rows[$key] = ['cadet'=>liveName($s, $class)['cadet'], 'crew'=>$crew, 'live'=>0, 'me'=>$key === $id];
     }
     $seen = [];
     foreach (glob(liveDir($code).'/log-*.jsonl') ?: [] as $file) {

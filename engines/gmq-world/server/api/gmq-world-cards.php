@@ -42,7 +42,12 @@ function partsOf(array $s): array { if (catalogue()['n'] === 0) return []; retur
 function stakes(array $deck): array { return array_values(array_filter($deck, static function ($c) { $k = known($c); return uidOk($c['u'] ?? null) && in_array(cardKind($c), ['rare', 'epic'], true) && ($k === null || $k['group'] === 'battle card'); })); }
 function openPath(string $code): string { global $DATA; return "$DATA/battles/" . slug($code, 12) . '/open.json'; }
 function battleLog(string $code, array $b): void { global $DATA; $d = "$DATA/battles/" . slug($code, 12); if (!is_dir($d)) @mkdir($d, 0770, true); $j = jencode($b); if ($j !== false) @file_put_contents("$d/log-" . date('Y-m') . '.jsonl', $j . "\n", FILE_APPEND | LOCK_EX); }
-function news(array &$s, string $text): void { $n = is_array($s['news'] ?? null) ? $s['news'] : []; $n[] = ['at' => date('c'), 'say' => $text]; $s['news'] = array_slice($n, -20); }
+function news(array &$s, array $class, string $who, string $text): void {
+    $n = is_array($s['news'] ?? null) ? $s['news'] : [];
+    $n[] = ['at' => date('c'), 'say' => $text, 'show' => $class['show'] ?? 'cadet',
+        'anonymous' => str_replace($who, 'A classmate', $text)];
+    $s['news'] = array_slice($n, -20);
+}
 /* battles that were never finished end with nothing moved  [pick: a battle left unfinished is not a loss] */
 function late(array $b): bool { return strtotime((string)$b['started']) < time() - BATTLE_MINUTES * 60; }
 function expireOpen(string $code, array $open): array {        // call only while holding the class lock: it writes
@@ -125,7 +130,12 @@ function cardsAction(string $action, array $in, string $code, string $id, array 
     if ($action === 'rivals') {
         $me = needStudent(); $open = readJson(openPath($code)) ?? []; $busy = []; $mine = null;
         foreach ($open as $b) if (!late($b)) { $busy[$b['a']['id']] = true; $busy[$b['b']['id']] = true;
-            if ($b['a']['id'] === $id) { $them = readJson(studentPath($code, (string)$b['b']['id'])) ?? ['state' => null]; $mine = offer($b, $me, $them, true); } }
+            if ($b['a']['id'] === $id) {
+                $them = readJson(studentPath($code, (string)$b['b']['id'])) ?? ['state' => null];
+                $b['b']['name'] = !empty($them['name']) ? (shown($them, $class) ?: 'A classmate') : 'A classmate';
+                $mine = offer($b, $me, $them, true);
+            }
+        }
         $list = [];
         foreach (cadetsOf($code) as $s) {
             if ($s['id'] === $id || empty($s['deck']['open']) || shown($s, $class) === '') continue;           // only a classmate who said yes, with a name they chose
@@ -167,7 +177,7 @@ function cardsAction(string $action, array $in, string $code, string $id, array 
         $bid = (string)($in['battle'] ?? ''); $open = readJson(openPath($code)) ?? []; $b0 = $open[$bid] ?? null;
         if (!$b0 || $b0['a']['id'] !== $id) fail('That battle is not open.', 404);
         $rid = (string)$b0['b']['id'];
-        $res = withLocks([classLock($code), cadetLock($code, $id), cadetLock($code, $rid)], static function () use ($action, $code, $id, $rid, $bid, $in, $path) {
+        $res = withLocks([classLock($code), cadetLock($code, $id), cadetLock($code, $rid)], static function () use ($action, $code, $id, $rid, $bid, $in, $path, $class) {
             $open = readJson(openPath($code)) ?? []; $b = $open[$bid] ?? null; if (!$b || $b['a']['id'] !== $id) fail('That battle is not open.', 404);
             if (late($b)) { $was = $b['status']; $b['status'] = $was === 'offered' ? 'not taken' : 'not finished'; $b['ended'] = date('c'); battleLog($code, $b); unset($open[$bid]); writeJson(openPath($code), $open);
                 if ($action === 'battle_accept') fail('That challenge was not agreed in time. Start a new one.', 409);
@@ -177,16 +187,16 @@ function cardsAction(string $action, array $in, string $code, string $id, array 
             /* battle_end: { battle, result: 'won' | 'lost' | 'tie' }, from the challenger's side */
             if ($b['status'] !== 'on') fail('Agree to the battle first.', 409);
             $result = (string)($in['result'] ?? ''); if (!in_array($result, ['won', 'lost', 'tie'], true)) fail('Who won?');
-            $me = needStudent(); $them = readJson(studentPath($code, $rid)); $who = $b['a']['name'] !== '' ? $b['a']['name'] : 'A classmate'; $moved = null;
+            $me = needStudent(); $them = readJson(studentPath($code, $rid)); $who = shown($me, $class) ?: 'A classmate'; $moved = null;
             if (!$them) { $b['status'] = 'classmate removed'; $b['ended'] = date('c'); battleLog($code, $b); unset($open[$bid]); writeJson(openPath($code), $open); return ['ok' => true, 'status' => 'done', 'result' => $result, 'moved' => null, 'cards' => $me['state']['cards'] ?? []]; }
-            $theirName = $b['b']['name'] !== '' ? $b['b']['name'] : 'a classmate';
+            $theirName = shown($them, $class) ?: 'a classmate';
             if ($b['kind'] === 'challenge' && $result === 'won') $moved = moveCard($them, $me, $b['b']['stake'], $b['rule'] === 'away-safe', $b['rule'] === 'away-safe' ? "A copy, won from $theirName's deck in a challenge." : "Won from $theirName's deck in a challenge.");
             if ($b['kind'] === 'challenge' && $result === 'lost') $moved = moveCard($me, $them, $b['a']['stake'], false, "Your deck won it from $who in a challenge.");
-            if ($b['kind'] === 'friendly') news($them, $result === 'won' ? "$who had a friendly battle with your deck. $who won." : ($result === 'lost' ? "$who had a friendly battle with your deck. Your deck won!" : "$who had a friendly battle with your deck. It was a tie."));
-            elseif ($result === 'tie') news($them, "$who challenged your deck. It was a tie. No card moved.");
-            elseif ($result === 'lost') news($them, $moved ? "$who challenged your deck, and your deck won! You got " . cardName($moved) . '.' : "$who challenged your deck, and your deck won!");
-            elseif ($b['rule'] === 'away-safe') news($them, "$who challenged your deck and won. You keep all your cards." . ($moved ? ' ' . $who . ' got a copy of ' . cardName($moved) . '.' : ''));
-            else news($them, $moved ? "$who challenged your deck and won. " . cardName($moved) . " went to $who." : "$who challenged your deck and won.");
+            if ($b['kind'] === 'friendly') news($them, $class, $who, $result === 'won' ? "$who had a friendly battle with your deck. $who won." : ($result === 'lost' ? "$who had a friendly battle with your deck. Your deck won!" : "$who had a friendly battle with your deck. It was a tie."));
+            elseif ($result === 'tie') news($them, $class, $who, "$who challenged your deck. It was a tie. No card moved.");
+            elseif ($result === 'lost') news($them, $class, $who, $moved ? "$who challenged your deck, and your deck won! You got " . cardName($moved) . '.' : "$who challenged your deck, and your deck won!");
+            elseif ($b['rule'] === 'away-safe') news($them, $class, $who, "$who challenged your deck and won. You keep all your cards." . ($moved ? ' ' . $who . ' got a copy of ' . cardName($moved) . '.' : ''));
+            else news($them, $class, $who, $moved ? "$who challenged your deck and won. " . cardName($moved) . " went to $who." : "$who challenged your deck and won.");
             $rc = $in['record'] ?? null; $rj = is_array($rc) ? jencode($rc) : false;                          // the battle's start and the child's choices (GMQBattle.replay), to check who won
             $b['record'] = $rj !== false && strlen($rj) <= 60000 ? $rc : null; $b['record_seed_ok'] = is_array($rc) && is_array($rc['start'] ?? null) && ($rc['start']['seed'] ?? null) === $b['seed'];      // exactly the seed dealt: 4.5 or "4abc" is not 4
             $b['status'] = 'done'; $b['result'] = $result; $b['ended'] = date('c'); $b['moved'] = $moved; $lg = $in['log'] ?? null;                                    // what the battle says happened, in words (the battle piece), for the teacher; kept small

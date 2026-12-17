@@ -1,6 +1,6 @@
 <?php
 /* =====================================================================
-   GALAXY MATH QUEST - WORLD SERVER v0.3   (by Claude, for Marc to try on a TEST folder first)
+   GALAXY MATH QUEST - WORLD SERVER 0.4.6   (development candidate for a private test)
 
    What it does
      - remembers each cadet: a class code, a name and a 4-digit number open their own saved game on any device
@@ -40,7 +40,7 @@
 declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0');
 
-const VERSION = '0.4.5';
+const VERSION = '0.4.6';
 $CONFIG = file_exists(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
 if (!is_array($CONFIG)) $CONFIG = [];
 $DATA = rtrim((string)($CONFIG['data_dir'] ?? (__DIR__ . '/data')), '/');
@@ -267,13 +267,44 @@ function backup(array &$s, ?array $state, string $why): void {
 /* ---------------------------------------------------------------- the cadet */
 function needStudent(): array {
     if (empty($_SESSION['class']) || empty($_SESSION['id'])) fail('Please log in.', 401);
-    $s = readJson(studentPath($_SESSION['class'], $_SESSION['id'])); if (!$s) fail('Please log in.', 401); return $s;
+    $s = readJson(studentPath($_SESSION['class'], $_SESSION['id']));
+    if (!$s) fail('Please log in.', 401);
+    // A reused alias must never give an earlier login access to the new account.
+    if (isset($_SESSION['owner'])) {
+        if (!hash_equals($_SESSION['owner'], (string)($s['save_owner'] ?? ''))) fail('Please log in.', 401);
+    } elseif (!newest($s)) fail('Please log in.', 401);
+    return $s;
 }
 function newest(array $s): bool { return empty($s['login']) || hash_equals((string)$s['login'], (string)($_SESSION['lg'] ?? '')); }
+// Queued announcements may predate a change to the class display setting.
+// Keep the outcome but drop any previous name. Never send both versions.
+function cadetNews(array $s, array $class): array {
+    $items = [];
+    foreach ($s['news'] ?? [] as $item) {
+        $same = ($item['show'] ?? 'cadet') === ($class['show'] ?? 'cadet');
+        $items[] = ['at' => $item['at'], 'say' => $same ? $item['say'] :
+            ($item['anonymous'] ?? 'A classmate played against your deck. Check your cards.')];
+    }
+    return $items;
+}
 /* what every cadet answer carries: the game, its count of saves, and news from battles while the cadet was away */
 function cadetOut(array $s, array $class, array $more = []): array {
-    return ['ok' => true, 'tally_names' => ($class['show'] ?? 'cadet') !== 'ship', 'name' => $s['name'], 'class' => $class['name'] ?? '', 'state' => $s['state'], 'rev' => (int)($s['rev'] ?? 0), 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'ai' => aiOn(),
-        'names' => $class['names'] ?? 'approve', 'share' => shareOf($class), 'news' => array_values($s['news'] ?? []), 'version' => VERSION,
+    // A private lookup key for queued work, never a credential or a classmate identifier.
+    // Upgrade a still-signed-in older device once. Keep its revision and save intact.
+    if (empty($s['save_owner'])) {
+        $code = $_SESSION['class']; $id = $_SESSION['id'];
+        $s = withLocks([cadetLock($code, $id)], static function () use ($code, $id) {
+            $row = needStudent();
+            if (empty($row['save_owner'])) {
+                $row['save_owner'] = token(32);
+                writeJson(studentPath($code, $id), $row);
+            }
+            return $row;
+        });
+    }
+    $_SESSION['owner'] = $s['save_owner'];
+    return ['ok' => true, 'save_owner' => $s['save_owner'], 'tally_names' => ($class['show'] ?? 'cadet') !== 'ship', 'name' => $s['name'], 'class' => $class['name'] ?? '', 'state' => $s['state'], 'rev' => (int)($s['rev'] ?? 0), 'saved_at' => $s['saved_at'], 'ship' => $s['ship'], 'ai' => aiOn(),
+        'names' => $class['names'] ?? 'approve', 'share' => shareOf($class), 'news' => cadetNews($s, $class), 'version' => VERSION,
         'first' => (int)($s['rev'] ?? 0) === 0 && $s['state'] === null && empty($s['reset_at']), 'bring' => bringable($s),      // [0.4.2]
         'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($s['state'], (int)($s['live_used'] ?? 0))] + $more;      // [0.4] the game shows the same count      // the page may send this iPad's own game as the first save
 }
@@ -313,6 +344,7 @@ if ($action === 'join') {
             if (!password_verify($pin, (string)$s['pin_hash'])) { $s['tries'] = ($s['tries'] ?? 0) + 1; if ($s['tries'] >= MAX_TRIES) { $s['locked_until'] = time() + LOCK_SECONDS; $s['tries'] = 0; logLine("locked $code/$id"); } writeJson($path, $s); fail("That is not the secret number for this name. If this is not your game, add a letter to your name, like $name B.", 403); }
             $s['tries'] = 0;
         }
+        if (empty($s['save_owner'])) $s['save_owner'] = token(32);
         $s['login'] = $lg; $s['login_at'] = date('c');               // this device is now the one that saves; an older one is told the game moved
         writeJson($path, $s); return $s;
     });
@@ -343,7 +375,7 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
         $enc = jencode($state); if ($enc === false || json_decode($enc, false, 500) === null) fail('That game cannot be saved.');     // it must be readable again, with room to spare
         if (strlen($enc) > MAX_STATE_BYTES) fail('That game is too big to save.', 413);
         $hasRev = array_key_exists('rev', $in) && is_int($in['rev']); $caps = is_array($in['caps'] ?? null) ? array_values(array_intersect($in['caps'], ['rev', 'cards'])) : null;
-        $res = withLocks([cadetLock($code, $id)], static function () use ($path, $state, $hasRev, $in, $caps, $code, $id) {
+        $res = withLocks([cadetLock($code, $id)], static function () use ($path, $state, $hasRev, $in, $caps, $code, $id, $class) {
             $s = needStudent();
             /* 1. an older iPad: the cadet has logged in somewhere newer since. Its game is not written over the newer one. */
             if (!newest($s)) { if (progress($state) > progress($s['state'])) { backup($s, $state, 'from another iPad, not kept'); writeJson($path, $s); }
@@ -369,7 +401,7 @@ if (in_array($action, ['load', 'save', 'claim', 'code', 'name', 'ask', 'board', 
             if (progress($state) < progress($s['state'])) backup($s, $s['state'], 'before the game went back');
             $s['state'] = $state; $s['saved_at'] = date('c'); $s['summary'] = summary($state); $s['rev'] = (int)($s['rev'] ?? 0) + 1; $s['caps'] = $caps ?? [];      // what this page can do; an old page says nothing
             writeJson($path, $s);
-            return [200, ['ok' => true, 'saved_at' => $s['saved_at'], 'rev' => $s['rev'], 'ship' => $s['ship'], 'news' => array_values($s['news'] ?? []),
+            return [200, ['ok' => true, 'saved_at' => $s['saved_at'], 'rev' => $s['rev'], 'ship' => $s['ship'], 'news' => cadetNews($s, $class),
                 'live_used' => (int)($s['live_used'] ?? 0), 'battles' => battleCount($state, (int)($s['live_used'] ?? 0))] + ($changed ? ['cards' => $state['cards']] : [])];      // [0.4] the count, with live battles
         });
         if (!empty($res[1]['ok'])) $res[1]['near'] = (string)($class['near'] ?? 'off');      // [0.4.4] the Desk's "Seeing each other" switch: the game asks where classmates are only while it is on
@@ -466,7 +498,7 @@ if (strpos($action, 't_') === 0) {
     if ($action === 't_new_class') {
         $name = substr(trim(preg_replace('/[^A-Za-z0-9 \-]/', '', (string)($in['name'] ?? '')) ?? ''), 0, 30); if ($name === '') fail('Give the class a name.');
         do { $new = ''; for ($i = 0; $i < 5; $i++) $new .= 'abcdefghjkmnpqrstuvwxyz23456789'[random_int(0, 30)]; } while (is_file(classPath($new)));   // no letters that look like numbers
-        writeJson(classPath($new), ['code' => $new, 'name' => $name, 'created' => date('c'), 'codes' => DEFAULT_CODES, 'names' => 'approve', 'closed' => false, 'board' => false, 'battles' => 'off', 'show' => 'ship']); logLine("new class $new"); out(['ok' => true, 'code' => $new, 'name' => $name]);
+        writeJson(classPath($new), ['code' => $new, 'name' => $name, 'created' => date('c'), 'codes' => DEFAULT_CODES, 'names' => 'approve', 'closed' => false, 'board' => false, 'battles' => 'off', 'show' => 'ship', 'live' => 'off', 'near' => 'off']); logLine("new class $new"); out(['ok' => true, 'code' => $new, 'name' => $name]);
     }
     $class = readJson(classPath($code)); if (!$class) fail('No such class.', 404);
     if ($action === 't_class') {
@@ -479,6 +511,7 @@ if (strpos($action, 't_') === 0) {
     if ($action === 't_set') {
         withLocks([classLock($code)], static function () use ($code, $in) {
             $class = readJson(classPath($code)) ?? [];
+            $was = shareOf($class);
             if (isset($in['codes']) && is_array($in['codes'])) foreach (DEFAULT_CODES as $k => $_) if (isset($in['codes'][$k]) && preg_match('/^[0-9]{3,4}$/', (string)$in['codes'][$k])) $class['codes'][$k] = (string)$in['codes'][$k];
             if (isset($in['names']) && in_array($in['names'], ['approve', 'auto'], true)) $class['names'] = $in['names'];
             if (isset($in['closed'])) $class['closed'] = (bool)$in['closed'];
@@ -490,6 +523,12 @@ if (strpos($action, 't_') === 0) {
             if (isset($in['test_tools'])) $class['test_tools'] = (bool)$in['test_tools'];
             if (isset($in['allow']) && is_string($in['allow'])) $class['allow'] = array_slice(array_values(array_unique(array_filter(array_map(static function ($n) { return cleanName($n, 16); }, explode(',', $in['allow']))))), 0, 60);   // real names the check refuses
             writeJson(classPath($code), $class);
+            $now = shareOf($class);
+            if ($was['live'] !== $now['live'] || $was['near'] !== $now['near']) {
+                require_once __DIR__ . '/gmq-world-live.php';
+                require_once __DIR__ . '/gmq-world-near.php';
+                clearPresence($code, $was['live'] !== $now['live'], $was['near'] !== $now['near']);
+            }
         });
         out(['ok' => true]);
     }

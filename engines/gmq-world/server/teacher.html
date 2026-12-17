@@ -49,6 +49,7 @@
 
   <section class="panel" id="classes" hidden>
     <h2 style="margin-top:0">Your classes</h2>
+    <p class="note">This Desk manages every class on this server. Keep its password with the coordinator. New classes start with sharing off. Check each class separately.</p>
     <div class="row" id="classlist"></div>
     <form class="row" id="newclass" style="margin-top:10px"><input id="newname" placeholder="new class name, like 3B" maxlength="30"><button type="submit" class="quiet">Make a class</button></form>
     <p class="msg" id="classmsg" role="status"></p>
@@ -56,7 +57,7 @@
 
   <section class="panel" id="class" hidden>
     <div class="row"><h2 id="classname" style="margin:0"></h2><span class="note">Class code for cadets:</span><span class="big" id="classcode"></span><button class="quiet" id="refresh" type="button">Refresh</button></div>
-    <p class="note">A cadet logs in with this class code, their first name, and a 4-digit secret number they choose. On a test folder, use made-up names only.</p>
+    <p class="note">Give each cadet a different short name for this class. They use that name, the class code and their own four-digit secret number. Check the roster and close new joins when everyone is in. Use made-up names for testing.</p>
 
     <h2>Settings</h2>
     <h3>Codes for the real-life tasks</h3>
@@ -67,9 +68,9 @@
       <label>New cadets<select id="closed"><option value="0">may join</option><option value="1">closed: no new cadets</option></select></label>
       <label>Class card board<select id="board"><option value="0">off</option><option value="1">on</option></select></label>
       <label>Battles against a classmate's deck<select id="battles"><option value="off">off</option><option value="friendly">friendly only</option><option value="swap">challenge: winner takes both</option><option value="away-safe">challenge: away cadet keeps card</option></select></label>
-      <label>Classmates are shown by<select id="show"><option value="cadet">Cadet and first name, with the ship name</option><option value="ship">ship name only (for outside the class)</option><option value="first">first name only</option></select></label>
+      <label>Classmates are shown by<select id="show"><option value="cadet">Cadet and first name, with the ship name</option><option value="ship">ship name only</option><option value="first">first name only</option></select></label>
       <label>Real names to allow (if the kind-words check refuses one)<input id="allow" placeholder="for example: Porn, Fuk" maxlength="400"></label>
-      <label>Live battles in the battle room<select id="live"><option value="on">on: practice deck</option><option value="off">off</option></select></label>
+      <label>Live battles in the battle room<select id="live"><option value="on">on</option><option value="off">off</option></select></label>
       <label>Seeing each other (in space and in places)<select id="near"><option value="off">off</option><option value="on">on</option></select></label>
       <label>Test page for cards and battles<select id="testtools"><option value="0">off</option><option value="1">on: pretend cadets only</option></select></label>
     </div>
@@ -93,7 +94,7 @@
 
     <div id="livebox" hidden>
       <h2>Live battles</h2>
-      <p class="note">Two classmates, two iPads, the practice deck: nothing is won or lost. A choice not made in a minute, or by a cadet who left, is made by the computer.</p>
+      <p class="note">Two classmates play on separate iPads. Nobody wins or loses cards. The computer chooses after a minute or when a cadet leaves.</p>
       <div class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>What happened</th></tr></thead><tbody id="livelist"></tbody></table></div>
     </div>
   </section>
@@ -143,10 +144,11 @@ const when = t => { if (!t) return '<span class="note">never</span>'; const d = 
 function shareNote() { const b = $('battles').value, show = $('show').value === 'first' ? 'first names' : $('show').value === 'ship' ? 'ship names (a cadet with no ship name is not shown)' : 'Cadet and first name, such as "Cadet Mia (Swift Comet)"';
   $('sharenote').innerHTML = [
     $('board').value === '1' ? `The card board shows each card's count and up to five finders, by ${show}. A card a cadet has not found yet shows only as an empty shape in their game.` : 'The card board is off.',
-    b === 'off' ? 'Battles are off.' : `A cadet battles a classmate's saved deck. The computer plays the deck, so nobody has to be online at the same time. Only a cadet who turns on "classmates may battle my deck" can be battled.` +
+    b === 'off' ? 'Saved-deck battles are off.' : `A cadet battles a classmate's saved deck. The computer plays the deck, so nobody has to be online at the same time. Only a cadet who turns on "classmates may battle my deck" can be battled.` +
       (b === 'friendly' ? ' Nothing is at stake.' : b === 'swap' ? ' In a challenge, each side puts up one rare or epic card, picked at random. The winner takes both. The classmate who is away can lose a card.' : ' In a challenge, the challenger can lose their card. The classmate who is away never loses one: if the challenger wins, they get a copy.'),
-    $('live').value === 'on' ? 'Live battles are on: two classmates in the battle room battle together, each on their own iPad, with the practice deck (the same 20 cards on both sides; nothing is won or lost). Each child uses one battle from their count. The game shows the battle room once the main thread wires it in.' : 'Live battles are off.',
-    $('near').value === 'on' ? 'Seeing each other is on: each cadet sees classmates\' ships in space where they are now (with the ship name and the name as set above; a ship whose cadet is inside a place is dim), and the classmates in the same room or scene in every place, each as their own cadet. A battle can start when two ships meet at a galaxy. Nobody sees another cadet\'s answers, numbers or cards. Nothing a child types reaches another child.' + (NEARNOW ? ` ${NEARNOW}` : '') : 'Seeing each other is off: no classmates in space or in places.',
+    $('live').value === 'on' ? `Live battles are on. Classmates see each other by ${show}. Each player spends one battle. Practice and friendly battles leave cards with their owners.` : 'Live battles are off. The battle room hides the class list.',
+    $('near').value === 'on' ? `Classmates see each other in space and in the same room by ${show}.` + ($('live').value === 'on' ? ' Ships at the same galaxy can invite each other to a battle.' : '') + (NEARNOW ? ' ' + NEARNOW : '') : 'Classmates cannot see each other on the map or in rooms.',
+    $('board').value === '1' && $('show').value !== 'ship' ? 'Tally scores show cadet names.' : 'Tally scores are paused.',
     $('testtools').value === '1' ? 'The test page (cards-test.html) is on: a cadet can take a starter pack of 15 cards there, once, to try the board and battles before the game gives out the new cards. Use it with made-up cadets only, and turn it off before a class uses this folder.' : ''
   ].filter(Boolean).map(t => `<p style="margin:4px 0">${t}</p>`).join(''); }
 let NEARNOW = '';      /* [0.4.4] how many are in space and in places now */

@@ -31,7 +31,24 @@ function livePath(string $code, string $b): string { return liveDir($code) . '/b
 function roomLock(string $code): string { return 'room-' . slug($code, 12); }
 function liveLock(string $code, string $b): string { return 'live-' . slug($code, 12) . '-' . slug($b, 24); }
 function liveOn(array $class): bool { return ($class['live'] ?? 'on') !== 'off'; }
-function liveName(array $s): array { return ['cadet' => 'Cadet ' . (string)$s['name'], 'ship' => (string)($s['ship']['name'] ?? '')]; }
+// Names on a saved match belong to the teacher's record. Apply today's class
+// setting again on every response, including resumed matches and move errors.
+function liveRecordName(array $s): array {
+    return ['cadet' => 'Cadet ' . (string)$s['name'], 'ship' => (string)($s['ship']['name'] ?? '')];
+}
+function liveDisplay(array $name, array $class): array {
+    $show = $class['show'] ?? 'cadet';
+    // The room and the battle engine use 'cadet' as their primary display label.
+    if ($show === 'ship') return ['cadet' => ($name['ship'] ?? '') !== '' ? $name['ship'] : 'A classmate', 'ship' => ''];
+    return ['cadet' => $name['cadet'], 'ship' => $show === 'first' ? '' : $name['ship']];
+}
+function liveVisible(array $s, array $class): bool {
+    return ($class['show'] ?? 'cadet') !== 'ship' || ($s['ship']['name'] ?? '') !== '';
+}
+function liveName(array $s, array $class): array { return liveDisplay(liveRecordName($s), $class); }
+function livePeer(array $b, int $seat, array $class): string {
+    return liveDisplay($b['names'][1 - $seat], $class)['cadet'];
+}
 function liveHid(string $code, string $id): string { return substr(hash_hmac('sha256', "live/$code/$id", salt()), 0, 12); }
 function liveLeft(array $s): int { return battleCount($s['state'] ?? null, (int)($s['live_used'] ?? 0))['left']; }
 /* [friendly] Marc, 30 November: "battling their own friends with their own ships for fun". A friendly battle: each child flies their own ship (part cards,
@@ -124,8 +141,8 @@ function liveIn(?array $b, string $id): bool {
     return empty($b['left'][$seat]) && ($b['reports'][$seat] ?? null) === null;
 }
 /* [0.4.3] A battle that ended while this child's iPad was off (they neither saw the end nor left it): one plain sentence, once. */
-function liveEndedWords(array $b, int $seat): string {
-    $foe = (string)($b['names'][1 - $seat]['cadet'] ?? 'your classmate'); $st = (string)$b['status']; $w = $b['result']['winner'] ?? null;
+function liveEndedWords(array $b, int $seat, array $class): string {
+    $foe = livePeer($b, $seat, $class); $st = (string)$b['status']; $w = $b['result']['winner'] ?? null;
     $more = $st === 'broken' ? 'It went out of step, so it does not count, and you get your battle back.'
         : ($st === 'over' && $w === $seat ? 'The computer flew your ship, and your ship won.'
         : ($st === 'over' && $w === 1 - $seat ? "$foe won." : ($st === 'over' && $w === -1 ? 'Nobody won.' : 'It did not finish, so nobody won.')));
@@ -134,14 +151,14 @@ function liveEndedWords(array $b, int $seat): string {
 function liveAway(array $b, float $now): array { $a = []; foreach ([0, 1] as $i) $a[$i] = !empty($b['left'][$i]) || $now - (float)$b['seen'][$i] > liveCfg('live_away', 20); return $a; }
 /* The step both iPads say is next: { seat, round } for move n, or null when no iPad waits on it. */
 function liveWaitFor(array $b, int $n): ?array { foreach ([0, 1] as $i) { $w = $b['wait'][$i]; if (is_array($w) && (int)$w['n'] === $n) return ['seat' => (int)$w['seat'], 'round' => (int)$w['round']]; } return null; }
-function liveView(array $b, int $seat, int $seen): array {
+function liveView(array $b, int $seat, int $seen, array $class): array {
     $now = microtime(true); $n = count($b['moves']) + (int)($b['base'] ?? 0); $w = $b['status'] === 'on' && isset($b['base']) ? liveWaitFor($b, $n) : null; $away = liveAway($b, $now);
     $clock = null; if ($w) { $start = (float)($b['clock'][(string)$n] ?? $now); $clock = ['n' => $n, 'seat' => $w['seat'], 'left_ms' => $away[$w['seat']] ? 0 : max(0, (int)round((liveCfg('live_seconds', 60) - ($now - $start)) * 1000))]; }
     /* the piece knows 'on', 'over' and 'broken' [battle thread, 29 November]: a battle that ended any other way (disputed, unfinished) is 'over'
        to the iPad, which then says "This battle has ended ... Nothing moves." `ended` keeps the exact word; the Desk has its own list. */
     $st = (string)$b['status'];
     return ['ok' => true, 'battle' => $b['id'], 'status' => in_array($st, ['on', 'broken'], true) ? $st : 'over', 'ended' => $st === 'on' ? null : $st, 'seat' => $seat, 'seed' => $b['seed'], 'deck' => $b['deck'], 'kind' => (string)($b['kind'] ?? 'practice'), 'own' => $b['own'] ?? null, 'cards_version' => $b['cards_version'],
-        'names' => $b['names'], 'seconds' => (int)round(liveCfg('live_seconds', 60)), 'moves' => array_values(array_slice($b['moves'], max(0, $seen))), 'count' => count($b['moves']),
+        'names' => [liveDisplay($b['names'][0], $class), liveDisplay($b['names'][1], $class)], 'seconds' => (int)round(liveCfg('live_seconds', 60)), 'moves' => array_values(array_slice($b['moves'], max(0, $seen))), 'count' => count($b['moves']),
         'clock' => $clock, 'away' => [$away[0], $away[1]], 'result' => $b['result'] ?? null];
 }
 function liveGet(string $code, string $id, string $bid, bool $write, callable $fn) {
@@ -155,57 +172,67 @@ function liveGet(string $code, string $id, string $bid, bool $write, callable $f
 function liveAction(string $action, array $in, string $code, string $id, array $class): void {
     global $DATA; $now = microtime(true);
     if ($action === 'room') {
-        $here = !array_key_exists('here', $in) || !empty($in['here']); $me = needStudent();
+        $me = needStudent();
+        if (!liveOn($class)) {
+            $bc = battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0));
+            out(['ok' => true, 'live' => false, 'show' => $class['show'] ?? 'cadet', 'here' => [], 'invites' => [], 'sent' => null, 'answer' => null,
+                'battle' => null, 'ended' => null, 'left' => $bc['left'], 'next' => $bc['next']]);
+        }
+        $visible = liveVisible($me, $class);
+        $here = $visible && (!array_key_exists('here', $in) || !empty($in['here']));
         $room = withLocks([roomLock($code)], static function () use ($code, $id, $here, $now) {
             $r = readJson(roomPath($code)) ?? ['here' => [], 'invites' => []]; $r['here'] = (array)($r['here'] ?? []); $r['invites'] = (array)($r['invites'] ?? []);
             if ($here) $r['here'][$id] = $now; else unset($r['here'][$id]);
             foreach ($r['here'] as $k => $t) if ($now - (float)$t > 120) unset($r['here'][$k]);
             foreach ($r['invites'] as $k => $v) if ($now > (float)$v['ends'] + 30) unset($r['invites'][$k]);
             writeJson(roomPath($code), $r); return $r; });
-        $mates = []; $byId = []; foreach (cadetsOf($code) as $s) $byId[$s['id']] = $s;
+        $mates = []; $byId = []; foreach (cadetsOf($code) as $s) if (liveVisible($s, $class)) $byId[$s['id']] = $s;
         foreach ($room['here'] as $sid => $t) { if ($sid === $id || !isset($byId[$sid]) || $now - (float)$t > liveCfg('room_seconds', 10)) continue; $s = $byId[$sid];
             $busy = !empty($s['live']) && liveIn(liveFresh($code, (string)$s['live']), $sid);          // [0.4.3] brought up to now: an ended battle is not "in a battle"
-            $mates[] = ['id' => liveHid($code, $sid)] + liveName($s) + ['busy' => $busy, 'own' => stationDone($s)]; }
+            $mates[] = ['id' => liveHid($code, $sid)] + liveName($s, $class) + ['busy' => $busy, 'own' => stationDone($s)]; }
         usort($mates, static function ($a, $b) { return strcmp($a['cadet'], $b['cadet']); });
         $invites = []; $sent = null; $answer = null;
         foreach ($room['invites'] as $iid => $v) {
+            if (!$visible || (($v['where'] ?? '') === 'space' && ($class['near'] ?? 'off') !== 'on')) continue;
             $live = $now <= (float)$v['ends'];
-            if ($v['to'] === $id && $live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['from']])) $invites[] = ['id' => $iid, 'from' => ['id' => liveHid($code, $v['from'])] + liveName($byId[$v['from']]) + ['own' => stationDone($byId[$v['from']])], 'deck' => liveKind($v['kind'] ?? '') === 'friendly' ? 'own' : 'practice', 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
-            if ($v['from'] === $id) { if ($live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $sent = ['id' => $iid, 'to' => ['id' => liveHid($code, $v['to'])] + liveName($byId[$v['to']]) + ['own' => stationDone($byId[$v['to']])], 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
-                elseif (($v['status'] ?? '') === 'no' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']])['cadet'] . ' said no thanks.';
-                elseif (!$live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']])['cadet'] . ' did not answer in time.'; }
+            if ($v['to'] === $id && $live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['from']])) $invites[] = ['id' => $iid, 'from' => ['id' => liveHid($code, $v['from'])] + liveName($byId[$v['from']], $class) + ['own' => stationDone($byId[$v['from']])], 'deck' => liveKind($v['kind'] ?? '') === 'friendly' ? 'own' : 'practice', 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+            if ($v['from'] === $id) { if ($live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $sent = ['id' => $iid, 'to' => ['id' => liveHid($code, $v['to'])] + liveName($byId[$v['to']], $class) + ['own' => stationDone($byId[$v['to']])], 'kind' => liveKind($v['kind'] ?? ''), 'ends_in' => (int)ceil((float)$v['ends'] - $now)];
+                elseif (($v['status'] ?? '') === 'no' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']], $class)['cadet'] . ' said no thanks.';
+                elseif (!$live && ($v['status'] ?? 'open') === 'open' && isset($byId[$v['to']])) $answer = liveName($byId[$v['to']], $class)['cadet'] . ' did not answer in time.'; }
         }
         $battle = null; $ended = null;
         if (!empty($me['live'])) { $bb = liveFresh($code, (string)$me['live']); $seat = $bb ? array_search($id, $bb['seats'], true) : false;
-            if ($bb && $seat !== false && liveIn($bb, $id)) $battle = ['id' => $bb['id'], 'seat' => (int)$seat, 'with' => (string)($bb['names'][1 - (int)$seat]['cadet'] ?? '')];
+            if ($bb && $seat !== false && liveIn($bb, $id)) $battle = ['id' => $bb['id'], 'seat' => (int)$seat, 'with' => livePeer($bb, (int)$seat, $class)];
             /* [0.4.3] it ended while this child's iPad was off: say so once, then never again */
             elseif ($bb && $seat !== false && $bb['status'] !== 'on' && empty($bb['left'][$seat]) && ($bb['reports'][$seat] ?? null) === null && (string)($me['live_told'] ?? '') !== $bb['id']) {
                 $told = withLocks([cadetLock($code, $id)], static function () use ($code, $id, $bb) { $p = studentPath($code, $id); $s = readJson($p);
                     if (!$s || (string)($s['live'] ?? '') !== $bb['id'] || (string)($s['live_told'] ?? '') === $bb['id']) return false; $s['live_told'] = $bb['id']; writeJson($p, $s); return true; });
-                if ($told) $ended = liveEndedWords($bb, (int)$seat); }
+                if ($told) $ended = liveEndedWords($bb, (int)$seat, $class); }
         }
         $bc = battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0));
-        out(['ok' => true, 'live' => liveOn($class), 'me' => liveName($me) + ['own' => stationDone($me)], 'here' => $mates, 'invites' => $invites, 'sent' => $sent, 'answer' => $answer, 'battle' => $battle, 'ended' => $ended, 'left' => $bc['left'], 'next' => $bc['next']]);
+        out(['ok' => true, 'live' => true, 'show' => $class['show'] ?? 'cadet', 'me' => liveName($me, $class) + ['own' => stationDone($me)], 'here' => $mates, 'invites' => $invites, 'sent' => $sent, 'answer' => $answer, 'battle' => $battle, 'ended' => $ended, 'left' => $bc['left'], 'next' => $bc['next']]);
     }
     if (!liveOn($class)) fail('Live battles are off for this class.', 403);
     if ($action === 'invite') {
         $to = null; foreach (cadetsOf($code) as $s) if (liveHid($code, $s['id']) === (string)($in['to'] ?? '')) $to = $s;
-        if (!$to || $to['id'] === $id) fail('That classmate is not here.', 404);
-        $me = needStudent(); if (liveLeft($me) < 1) fail('You have no battles left. ' . battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0))['next'], 403);
-        if (liveLeft($to) < 1) fail(liveName($to)['cadet'] . ' cannot battle now.', 409);
+        if (!$to || $to['id'] === $id || !liveVisible($to, $class)) fail('That classmate is not here.', 404);
+        $me = needStudent();
+        if (!liveVisible($me, $class)) fail('Pick a ship name in My ship before you invite someone.', 409);
+        if (liveLeft($me) < 1) fail('You have no battles left. ' . battleCount($me['state'] ?? null, (int)($me['live_used'] ?? 0))['next'], 403);
+        if (liveLeft($to) < 1) fail(liveName($to, $class)['cadet'] . ' cannot battle now.', 409);
         $kind = liveKind($in['kind'] ?? 'practice'); $prefs = livePrefs($in['ship'] ?? null);
         /* [0.4.3; Source: Marc, 5 December: "open it so the students with their own ships can easily beat the students with the ships that are the default"]
            a friendly battle needs ONE of the two to have their own ship; a child without one flies the station's practice ship (liveSeat) */
         if ($kind === 'friendly') { if (catalogue()['n'] === 0) fail('Friendly battles need the card list on the server (api/cards.json).', 503);
             if (!stationDone($me) && !stationDone($to)) fail('A friendly battle needs one of you to have your own ship: all 15 station tasks done. Try a practice battle.', 409); }
-        foreach ([$me, $to] as $s) if (!empty($s['live']) && liveIn(liveFresh($code, (string)$s['live']), $s['id'])) fail($s['id'] === $id ? 'You are in a battle already.' : liveName($to)['cadet'] . ' is in a battle.', 409);      // [0.4.3] brought up to now
+        foreach ([$me, $to] as $s) if (!empty($s['live']) && liveIn(liveFresh($code, (string)$s['live']), $s['id'])) fail($s['id'] === $id ? 'You are in a battle already.' : liveName($to, $class)['cadet'] . ' is in a battle.', 409);      // [0.4.3] brought up to now
         /* [0.4.4] a battle asked for in space [Source: Marc, 6 December: "Meet in space. ... The card battle game. Always."]: both ships at the same galaxy, on the map, not busy;
            a "No thanks" stops the same classmate asking again for 5 minutes ('near_block'). In the battle room, as before: the classmate is in the room. */
         $space = ($in['from'] ?? '') === 'space'; if ($space) { require_once __DIR__ . '/gmq-world-near.php'; $why = nearCanMeet($code, $id, $to, $class, $now); if ($why !== '') fail($why, 409); }
         $iid = token(8);
-        withLocks([roomLock($code)], static function () use ($code, $id, $to, $iid, $now, $kind, $prefs, $space) {
+        withLocks([roomLock($code)], static function () use ($code, $id, $to, $iid, $now, $kind, $prefs, $space, $class) {
             $r = readJson(roomPath($code)) ?? ['here' => [], 'invites' => []];
-            if (!$space && $now - (float)($r['here'][$to['id']] ?? 0) > liveCfg('room_seconds', 10)) fail(liveName($to)['cadet'] . ' is not in the battle room now.', 409);
+            if (!$space && $now - (float)($r['here'][$to['id']] ?? 0) > liveCfg('room_seconds', 10)) fail(liveName($to, $class)['cadet'] . ' is not in the battle room now.', 409);
             foreach ((array)($r['invites'] ?? []) as $k => $v) if ($v['from'] === $id) unset($r['invites'][$k]);          // one invite at a time: a new one replaces the old
             $r['invites'][$iid] = ['from' => $id, 'to' => $to['id'], 'at' => $now, 'ends' => $now + liveCfg('invite_seconds', 60), 'status' => 'open', 'kind' => $kind, 'prefs' => $prefs] + ($space ? ['where' => 'space'] : []);
             writeJson(roomPath($code), $r); });
@@ -220,17 +247,18 @@ function liveAction(string $action, array $in, string $code, string $id, array $
             if ($action === 'invite_cancel') unset($r['invites'][$iid]); elseif (!$yes) { $r['invites'][$iid]['status'] = 'no'; $r['noes'] = (array)($r['noes'] ?? []); $r['noes'][$v['from'] . '>' . $id] = $now; foreach ($r['noes'] as $k => $t) if ($now - (float)$t > 600) unset($r['noes'][$k]); } else unset($r['invites'][$iid]);      // [0.4.4] when, for the 5 minutes
             writeJson(roomPath($code), $r); return $v; });
         if (!$yes) out(['ok' => true]);
+        if (($v['where'] ?? '') === 'space' && ($class['near'] ?? 'off') !== 'on') fail('Seeing each other is off today.', 403);
         /* a yes: one battle from each child, then the battle */
         $a = $v['from']; $bseed = random_int(1, 2147483646); $bid = token(10); $names = []; $own = null;
         $kind = liveKind($v['kind'] ?? ''); $pa = livePrefs($v['prefs'] ?? null); $pb = livePrefs($in['ship'] ?? null);
         $fresh = []; foreach ([$a, $id] as $sid) { $s = readJson(studentPath($code, $sid)); if ($s && !empty($s['live'])) $fresh[$sid] = liveFresh($code, (string)$s['live']); }      // [0.4.3] up to now, before the cadets' locks
-        $made = withLocks([cadetLock($code, $a), cadetLock($code, $id)], static function () use ($code, $a, $id, $bid, &$names, $kind, $pa, $pb, &$own) {
-            $s0 = readJson(studentPath($code, $a)); $s1 = readJson(studentPath($code, $id)); if (!$s0 || !$s1) return 'gone';
+        $made = withLocks([cadetLock($code, $a), cadetLock($code, $id)], static function () use ($code, $a, $id, $bid, &$names, $kind, $pa, $pb, &$own, $class) {
+            $s0 = readJson(studentPath($code, $a)); $s1 = readJson(studentPath($code, $id)); if (!$s0 || !$s1 || !liveVisible($s0, $class) || !liveVisible($s1, $class)) return 'gone';
             foreach ([[$a, $s0], [$id, $s1]] as [$sid, $s]) if (!empty($s['live']) && liveIn(readJson(livePath($code, (string)$s['live'])), $sid)) return 'busy';
             if (liveLeft($s0) < 1 || liveLeft($s1) < 1) return 'none';
             if ($kind === 'friendly') { if (!stationDone($s0) && !stationDone($s1)) return 'noship'; $own = [liveSeat($s0, $pa), liveSeat($s1, $pb)]; }   // both seats, from the saved games, before anything is used [0.4.3: one may be the practice ship]
             foreach ([[$a, &$s0], [$id, &$s1]] as $pair) { $pair[1]['live_used'] = (int)($pair[1]['live_used'] ?? 0) + 1; $pair[1]['live'] = $bid; writeJson(studentPath($code, $pair[0]), $pair[1]); }
-            $names = [liveName($s0), liveName($s1)]; return 'ok'; });
+            $names = [liveRecordName($s0), liveRecordName($s1)]; return 'ok'; });
         if ($made === 'gone') fail('That classmate is not in the class any more.', 409);
         if ($made === 'busy') fail('One of you is in a battle already.', 409);
         if ($made === 'none') fail('One of you has no battles left.', 409);
@@ -245,7 +273,7 @@ function liveAction(string $action, array $in, string $code, string $id, array $
     $bid = (string)($in['battle'] ?? ''); if ($bid === '') fail('Which battle?');
     if ($action === 'live') {
         $seen = max(0, (int)($in['seen'] ?? 0)); $wait = is_array($in['wait'] ?? null) ? $in['wait'] : null;
-        out(liveGet($code, $id, $bid, true, static function (array &$b, int $seat) use ($code, $seen, $wait, $now) {
+        out(liveGet($code, $id, $bid, true, static function (array &$b, int $seat) use ($code, $seen, $wait, $now, $class) {
             $b['seen'][$seat] = $now; $b['left'][$seat] = false;
             if ($b['status'] === 'on' && $wait !== null) {
                 $w = ['n' => (int)($wait['n'] ?? -1), 'round' => (int)($wait['round'] ?? -1), 'seat' => (int)($wait['seat'] ?? -1)];
@@ -256,23 +284,23 @@ function liveAction(string $action, array $in, string $code, string $id, array $
                     if (is_array($o) && (int)$o['n'] === $w['n'] && ((int)$o['seat'] !== $w['seat'] || (int)$o['round'] !== $w['round'])) liveClose($code, $b, 'broken');
                 }
             }
-            liveTick($code, $b); return liveView($b, $seat, $seen);
+            liveTick($code, $b); return liveView($b, $seat, $seen, $class);
         }));
     }
     if ($action === 'live_move') {
         $m = is_array($in['move'] ?? null) ? $in['move'] : []; $seen = max(0, (int)($in['seen'] ?? 0));
-        [$code2, $res] = liveGet($code, $id, $bid, true, static function (array &$b, int $seat) use ($code, $m, $seen, $now) {
+        [$code2, $res] = liveGet($code, $id, $bid, true, static function (array &$b, int $seat) use ($code, $m, $seen, $now, $class) {
             $b['seen'][$seat] = $now; $b['left'][$seat] = false; liveTick($code, $b);
-            if ($b['status'] !== 'on') return [409, ['ok' => false, 'error' => 'This battle has ended.'] + liveView($b, $seat, $seen)];
+            if ($b['status'] !== 'on') return [409, ['ok' => false, 'error' => 'This battle has ended.'] + liveView($b, $seat, $seen, $class)];
             if (!isset($b['base']) && !$b['moves'] && in_array((int)($m['n'] ?? -1), [0, 1], true)) $b['base'] = (int)$m['n'];
             $n = count($b['moves']) + (int)($b['base'] ?? 0); $kind = (string)($m['kind'] ?? '');      // the next move's number
-            if ((int)($m['seat'] ?? -1) !== $seat) return [409, ['ok' => false, 'error' => 'A move must be your own.'] + liveView($b, $seat, $seen)];
-            if (!array_key_exists('n', $m) || (int)$m['n'] !== $n) return [409, ['ok' => false, 'error' => 'That move is not the next one.'] + liveView($b, $seat, $seen)];
-            $o = $b['wait'][1 - $seat]; if (is_array($o) && (int)$o['n'] === $n && (int)$o['seat'] !== $seat) return [409, ['ok' => false, 'error' => 'It is not your turn.'] + liveView($b, $seat, $seen)];
+            if ((int)($m['seat'] ?? -1) !== $seat) return [409, ['ok' => false, 'error' => 'A move must be your own.'] + liveView($b, $seat, $seen, $class)];
+            if (!array_key_exists('n', $m) || (int)$m['n'] !== $n) return [409, ['ok' => false, 'error' => 'That move is not the next one.'] + liveView($b, $seat, $seen, $class)];
+            $o = $b['wait'][1 - $seat]; if (is_array($o) && (int)$o['n'] === $n && (int)$o['seat'] !== $seat) return [409, ['ok' => false, 'error' => 'It is not your turn.'] + liveView($b, $seat, $seen, $class)];
             if (!in_array($kind, ['card', 'choice'], true) || !array_key_exists('value', $m)) return [400, ['ok' => false, 'error' => 'A move needs a kind and a value.']];
             $j = jencode($m['value']); if ($j === false || strlen($j) > 2000) return [400, ['ok' => false, 'error' => 'That move is too big.']];
             $b['moves'][] = ['n' => $n, 'round' => max(0, (int)($m['round'] ?? 0)), 'seat' => $seat, 'kind' => $kind, 'value' => $m['value']]; $b['times'][] = $now;
-            return [200, liveView($b, $seat, $seen)];
+            return [200, liveView($b, $seat, $seen, $class)];
         }) + [null, null];
         out($res, $code2);
     }
