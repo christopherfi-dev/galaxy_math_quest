@@ -545,3 +545,17 @@ Reproduce the clearest failure by entering Navigation from Arrival after loading
 At 390 by 760 the Navigation labels overlap. Tap at 42% across and 27.5% down the room painting near the top of the Launch doorway. Focus goes to the fuel gauge. Also recheck the Shield Bay poster and grid beside the door targets.
 
 Proposed correction. Give every KIS painting a walkable floor, clearances, a standing point for each object and a matched threshold and arrival point for each exit. Use the same walking behaviour as Tally, including robot footsteps and a visible target. Keep saved progress and story gates. Separate competing labels at narrow widths. Retest both directions, edges, labels, interrupted walks, returns after reload, locked routes, discoveries and companions on physical iPads. Watch where a pupil expects to go and where the feet actually land. Do not close on a destination check alone.
+
+## 18 December 2026 | KIS 05 • Tally controls and walking retest
+
+### KIS-01 | The right room can still have the wrong walk
+
+Codex, private KIS 05 at dfbd6f2, compared with the KIS 04 observations above. Open for independent classroom retest. No public game changes. All data was synthetic.
+
+From Arrival enter Navigation after loading Cargo. Tap Power Bay. Expect the cadet to reach the painted doorway on the right and step in from the left of Power Bay. The last Navigation frame now puts the feet at 84.7% across, 66.5% down. The next room starts at 15.7% across, 43.1% down and the step inside ends at 25.3% across, 48.7% down. On a 390 by 760 screen the earlier tap at 42% across, 27.5% down led to Launch instead of the fuel gauge. Redirecting a walk towards Navigation by tapping the Dock floor stopped the crossing. Reload restored the new position.
+
+KIS now uses Tally’s pathfinder with a floor and furniture for each painting, paired doorway positions, a destination ring and a trail for the robot. The first geometry check found an obstruction near the sleeping robot. The Shield Bay approach was moved. In Chromium touch emulation, checks/kis01/routes.py on the packaged HTML sampled 1,449 paths with no blocked endpoints, missing paths or sampled clipping. With companion awake, cargo cleared, gap uncovered and switch on, 64 of 64 centre taps passed across 1024 by 768 and 390 by 760. Each of 16 directions was tested by door and label at each size, including the two positions at the room change and the step inside.
+
+On first entry, open More. Mission was missing until the menu refreshed in an intermediate build. More now refreshes it on opening. In checks/kis01/controls.py, Mission opened My ship, zoom and drag worked, and a left chip could be taken, handed to the robot and retrieved once after reload. In a separate browser run, changing Reading cards, Word buttons and real-life activities persisted after reload. Moving the poster, leaving it, returning to take it, dropping it and picking it back up kept the switch on. Push remains available for the crate and chair. Fixed equipment stays in the room.
+
+Next owner is the classroom play reviewer. The package was served locally with external requests blocked. Direct file launch was unavailable in the test browser. Check iPad Safari with the normal cards, audio and keyboard. Test door edges, zoom, interrupted walks and the robot near a find. Watch a child switch from KIS to Tally without help. Record which controls they find, where they expect to walk and which painted details they try to pick up. Keep this open pending that evidence.
