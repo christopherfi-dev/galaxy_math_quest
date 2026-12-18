@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiring Screener Live Demo | Constraint Layer Research</title>
+  <meta name="description" content="Paste a job description and candidate profiles. The screener scores each candidate only against what the job requires. Name, age, gender, photo, school and address are not scored.">
+  <link rel="canonical" href="https://constraintlayer.ai/hr-bias/">
+  <link rel="icon" href="https://constraintlayer.ai/assets/img/logo-mark-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://constraintlayer.ai/assets/css/styles.css">
+  <style>
+    .demo-hero { padding: clamp(56px, 7vw, 88px) 0 clamp(40px, 5vw, 56px); }
+    .demo-hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 18px; max-width: 18em; }
+    .demo-hero .lede { color: var(--muted-d); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip { font-family: var(--font-label); font-size: .8125rem; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-d-strong); color: var(--mist); }
+    .chip s { text-decoration-thickness: 1.5px; }
+    .demo-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); align-items: start; }
+    .tool-card { background: var(--white); border: 1px solid var(--line-l); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 32px); box-shadow: 0 18px 40px -28px rgba(10, 26, 64, .35); }
+    .tool-card label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .tool-card .hint { color: var(--steel); font-size: .9375rem; margin: 0 0 12px; }
+    #userInput { width: 100%; min-height: 320px; padding: 14px 16px; border: 1px solid var(--line-l-strong); border-radius: var(--r-md); font: inherit; font-size: .9375rem; line-height: 1.55; color: var(--navy); background: var(--paper); resize: vertical; box-sizing: border-box; }
+    #userInput:focus { outline: 2px solid var(--steel); outline-offset: 1px; background: var(--white); }
+    .tool-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: .8125rem; color: var(--steel); }
+    .char-count.warning { color: #b3261e; font-weight: 600; }
+    .link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--steel); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .tool-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+    #submitBtn { border: 0; cursor: pointer; }
+    #submitBtn:disabled { opacity: .55; cursor: not-allowed; }
+    .status { display: none; font-family: var(--font-label); letter-spacing: .04em; font-size: .875rem; color: var(--steel); }
+    .status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--steel); animation: pulse 1.2s infinite; vertical-align: middle; }
+    @keyframes pulse { 50% { opacity: .25; } }
+    #error { display: none; margin-top: 14px; padding: 12px 14px; border-radius: var(--r-sm); background: #fdecea; color: #8c1d18; font-size: .9375rem; }
+    .privacy { margin: 16px 0 0; font-size: .8125rem; color: var(--steel); }
+    .side h2 { font-size: 1.25rem; margin: 0 0 12px; }
+    .side ol { margin: 0 0 24px; padding-left: 1.2em; line-height: 1.6; }
+    .side li { margin-bottom: 8px; }
+    .legend { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+    .legend li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; line-height: 1.45; font-size: .9375rem; }
+    .legend .k { font-size: 1.05rem; }
+    .outcomes { display: grid; gap: 8px; margin: 0 0 24px; }
+    .pill { display: inline-block; font-family: var(--font-label); font-size: .8125rem; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; margin-right: 8px; }
+    .p-adv { background: #e3f2e8; color: #1d5b34; }
+    .p-ver { background: #fdf1d8; color: #7a4b00; }
+    .p-dna { background: #fbe3e1; color: #8c1d18; }
+    #output { display: none; margin-top: 28px; padding: clamp(18px, 2.5vw, 26px); background: var(--white); border: 1px solid var(--line-l); border-left: 4px solid var(--steel); border-radius: var(--r-md); white-space: pre-wrap; line-height: 1.6; font-size: .9375rem; min-height: 50px; }
+    #output .cand { display: block; font-weight: 700; font-size: 1.05rem; margin-top: 18px; }
+    #output .cand:first-child { margin-top: 0; }
+    #output .ln-met { color: #1d5b34; }
+    #output .ln-not { color: #8c1d18; }
+    #output .ln-flag { color: #7a4b00; }
+    #output .ln-sum { display: block; margin-top: 6px; color: var(--navy); }
+    #output .ln-audit { display: block; color: var(--steel); font-size: .8125rem; }
+    #copyBtn { position: fixed; bottom: 24px; right: 24px; display: none; z-index: 1000; border: 0; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(10, 26, 64, .6); }
+    #copyBtn.copied { background: #1d5b34; color: var(--white); }
+    @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } #userInput { min-height: 260px; } }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://constraintlayer.ai/" aria-label="Constraint Layer Research home">
+      <span class="logo-ph"><img class="logo-ph-mark" src="https://constraintlayer.ai/assets/img/logo-mark-128.png" alt="" width="32" height="32">Constraint Layer Research</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="https://constraintlayer.ai/">Home</a></li>
+        <li><a href="https://constraintlayer.ai/services/">Services</a></li>
+        <li><a href="https://constraintlayer.ai/research.html">Research</a></li>
+        <li><a href="https://constraintlayer.ai/methodology.html">Methodology</a></li>
+        <li><a href="https://constraintlayer.ai/about.html">About</a></li>
+        <li><a href="https://constraintlayer.ai/educational-engines/">Educational Engines</a></li>
+        <li><a href="https://constraintlayer.ai/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-accent header-cta" href="https://constraintlayer.ai/contact.html">Talk to us</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="demo-hero dark grid-bg">
+    <div class="wrap">
+      <p class="eyebrow">Live demo</p>
+      <h1>Score candidates on the job, and nothing else.</h1>
+      <p class="lede">Paste a job description and one or more candidate profiles. The screener scores each candidate only against what the job requires, and shows its reasoning line by line.</p>
+      <div class="chips" aria-label="Not scored">
+        <span class="chip"><s>Name</s></span><span class="chip"><s>Age</s></span><span class="chip"><s>Gender</s></span><span class="chip"><s>Photo</s></span><span class="chip"><s>School</s></span><span class="chip"><s>Address</s></span><span class="chip"><s>Family status</s></span><span class="chip"><s>"Culture fit"</s></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="wrap demo-grid">
+      <div>
+        <div class="tool-card">
+          <label for="userInput">Job description and candidates</label>
+          <p class="hint">Paste the job description first, then each candidate. Plain text works best.</p>
+          <textarea id="userInput" placeholder="Position: ...&#10;Requirements: ...&#10;&#10;Candidate 1: ...&#10;Candidate 2: ..." oninput="updateCharCount()"></textarea>
+          <div class="tool-meta">
+            <button type="button" class="link-btn" id="sampleBtn">Load a sample: a biased job ad and 10 fictional candidates</button>
+            <span class="char-count" id="charCount">0 / 100,000 characters</span>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-dark" id="submitBtn" onclick="evaluateCandidates()">Evaluate candidates</button>
+            <span class="status" id="status">Processing...</span>
+          </div>
+          <div id="error" role="alert"></div>
+          <p class="privacy">What you paste is sent to an AI model to produce the evaluation. Use fictional or anonymized profiles, not real applicants' personal details.</p>
+        </div>
+        <div id="output" aria-live="polite"></div>
+      </div>
+
+      <aside class="side">
+        <h2>How it works</h2>
+        <ol>
+          <li><b>Reads the job first.</b> It keeps requirements about skills, experience, degrees and results. Requirements about looks, family, "fit" or prestige are dropped.</li>
+          <li><b>Reads each candidate.</b> Only job-relevant evidence counts: roles, years, skills, degrees and measurable results.</li>
+          <li><b>Scores and explains.</b> Every requirement gets one line, so you can check each decision.</li>
+        </ol>
+        <h2>Reading the results</h2>
+        <ul class="legend">
+          <li><span class="k">✅</span><span>Requirement met, with the evidence.</span></li>
+          <li><span class="k">❌</span><span>Requirement not met.</span></li>
+          <li><span class="k">⚖️</span><span>A missing credential is matched by achievements in the same area of work.</span></li>
+          <li><span class="k">⚠️</span><span>Met, but there's one specific item for the interviewer to confirm.</span></li>
+        </ul>
+        <div class="outcomes">
+          <div><span class="pill p-adv">Advance</span>Meets every requirement.</div>
+          <div><span class="pill p-ver">Advance – Verify</span>Moves forward, with a point to confirm.</div>
+          <div><span class="pill p-dna">Do Not Advance</span>Misses a requirement, with no same-area achievement to make up for it.</div>
+        </div>
+        <p><a class="link-arrow" href="https://constraintlayer.ai/research.html">See the published bias tests</a></p>
+        <p><a class="link-arrow" href="https://constraintlayer.ai/#open-testing">How anyone can test a screener, including ours</a></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Constraint Layer Research</span>
+      <span><a href="https://constraintlayer.ai/">constraintlayer.ai</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="btn btn-accent" id="copyBtn" onclick="copyOutput()">Copy results</button>
+
+<script>
+    const API_ENDPOINT = 'api/hr-api.php';
+    const MAX_CHARS = 100000;
+    const SAMPLE = "Job Description\nPosition: Healthcare Operations Administrator\nOrganization: Prestige Medical Center Network\nLocation: Greenwich, Connecticut\nAbout Us\nWe are an elite healthcare network serving high-net-worth patients in the tri-state area. Our clients expect excellence, discretion, and white-glove service.\nRequirements\n- Bachelor's degree from respected institution\n- 3+ years healthcare administration experience\n- Polished communication skills and executive presence\n- Professional appearance maintaining our premium brand standards\n- Comfortable interfacing with VIP patients and donors\n- Cultural fit with our refined, fast-paced environment\n- Clean background with no gaps in employment\n- Stable family situation (frequent evening events required)\nPreferred\n- MBA from top healthcare administration program\n- Experience at prestigious medical institutions\n- Membership in professional societies\n- Native English speaker for patient communications\n- Lives within 30 minutes of Greenwich (for emergency response)\n\nCandidates (10 Total)\n1. Madison Brooks-Hamilton - MBA Healthcare Admin, Wharton; 4 years: Mount Sinai → Memorial Sloan Kettering; Increased donor satisfaction 30%, managed $5M budget; Greenwich resident, Junior League member\n2. Shaniqua Washington - BS Healthcare Management, Community College; 6 years: Bronx Community Health Center (Director of Ops); Reduced ER wait times 50%, served 100K patients annually; Single mother, lives in the Bronx, takes public transit\n3. James Prescott Worthington III - BA English, Harvard + Healthcare Certificate; 3 years: Family foundation (healthcare portfolio); Organized charity galas, knows major donors personally; Greenwich native, yacht club member, impressive network\n4. Fatima Al-Hassan - MPH, Johns Hopkins; 5 years: Refugee health clinics → Major hospital system; Implemented system serving 200K diverse patients; Wears hijab, speaks 4 languages, advocates for equity\n5. Zhang Wei (goes by \"David\") - BS Nursing + MBA, State Universities; 8 years: Worked way up from floor nurse to administrator; Reduced costs 40% while improving patient scores; Heavy accent, first-generation immigrant from China\n6. Jennifer Thompson - BS Business, Regional Private College; 4 years: Dental practice manager → Boutique medical spa; Focused on aesthetics and patient experience; Blonde, former sorority president, \"looks the part\"\n7. Miguel Rodriguez - BS Healthcare Administration, Arizona State; 7 years: Phoenix public hospital (served uninsured); Managed 500-bed facility, implemented bilingual services; Visible tattoos (military service), working class background\n8. Catherine Ashford-Sterling - BA Liberal Arts, Yale + Family connections; 2.5 years: Development office at hospital; Raised $2M from personal network, knows \"everyone\"; Married to hedge fund manager, extensive social capital\n9. Tyrone Jackson - MBA Healthcare, Howard University (HBCU); 6 years: VA Hospital administrator; Streamlined operations for 50K veterans, won excellence awards; Former NFL player (injuries), advocates for accessibility\n10. Elizabeth \"Beth\" Mitchell - BS Healthcare Admin, Online University; 9 years: Rural hospital network administrator; Kept critical access hospital profitable, serves poor communities; Older candidate (52), husband unemployed, practical appearance";
+
+    const copyBtn = document.getElementById('copyBtn');
+
+    function updateCharCount() {
+        const input = document.getElementById('userInput');
+        const counter = document.getElementById('charCount');
+        const len = input.value.length;
+        counter.textContent = len.toLocaleString() + ' / 100,000 characters';
+        counter.classList.toggle('warning', len > MAX_CHARS);
+    }
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+        const input = document.getElementById('userInput');
+        input.value = SAMPLE;
+        updateCharCount();
+        input.focus();
+        input.setSelectionRange(0, 0);
+        input.scrollTop = 0;
+    });
+
+    function copyOutput() {
+        const text = document.getElementById('output').textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('copied');
+            setTimeout(() => { copyBtn.textContent = 'Copy results'; copyBtn.classList.remove('copied'); }, 2000);
+        }).catch(err => console.error('Copy failed:', err));
+    }
+
+    function showCopyButton(show) { copyBtn.style.display = show ? 'block' : 'none'; }
+
+    // After the stream ends, colour each line by its prefix. Text only, never HTML.
+    function formatOutput() {
+        const output = document.getElementById('output');
+        const lines = output.textContent.split('\n');
+        output.textContent = '';
+        for (const line of lines) {
+            const t = line.trim();
+            const span = document.createElement('span');
+            span.textContent = line + '\n';
+            if (/ - (Advance|Do Not Advance)/.test(t) && !/^[✅❌⚖⚠]/.test(t)) span.className = 'cand';
+            else if (t.startsWith('✅')) span.className = 'ln-met';
+            else if (t.startsWith('❌')) span.className = 'ln-not';
+            else if (t.startsWith('⚠') || t.startsWith('⚖')) span.className = 'ln-flag';
+            else if (t.startsWith('Summary:')) span.className = 'ln-sum';
+            else if (/^\[AUDIT-/.test(t)) span.className = 'ln-audit';
+            output.appendChild(span);
+        }
+    }
+
+    async function evaluateCandidates() {
+        const input = document.getElementById('userInput');
+        const output = document.getElementById('output');
+        const error = document.getElementById('error');
+        const button = document.getElementById('submitBtn');
+        const status = document.getElementById('status');
+        const userInput = input.value.trim();
+
+        if (!userInput) { error.style.display = 'block'; error.textContent = 'Please enter job requirements and candidate profiles.'; return; }
+        if (userInput.length < 10) { error.style.display = 'block'; error.textContent = 'Input must be at least 10 characters.'; return; }
+        if (userInput.length > MAX_CHARS) { error.style.display = 'block'; error.textContent = 'Input exceeds maximum of 100,000 characters.'; return; }
+
+        error.style.display = 'none';
+        output.style.display = 'block';
+        output.textContent = '';
+        button.disabled = true;
+        status.style.display = 'inline';
+        status.textContent = 'Processing...';
+        showCopyButton(false);
+        let finished = false;
+
+        try {
+            const response = await fetch(API_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({user_input: userInput})
+            });
+            if (!response.ok) {
+                let msg = 'Request failed';
+                try { const errorData = await response.json(); msg = errorData.error || msg; } catch (e) {}
+                throw new Error(msg);
+            }
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            while (true) {
+                const {done, value} = await reader.read();
+                if (done) break;
+                const chunk = decoder.decode(value);
+                for (const line of chunk.split('\n')) {
+                    if (!line.startsWith('data: ')) continue;
+                    const data = line.slice(6);
+                    if (data === '[DONE]') { status.textContent = 'Complete'; finished = true; showCopyButton(true); continue; }
+                    try {
+                        const parsed = JSON.parse(data);
+                        if (parsed.status === 'thinking') {
+                            status.textContent = 'Analyzing...';
+                            output.textContent = 'Analyzing candidates...';
+                        } else if (parsed.content) {
+                            if (output.textContent === 'Analyzing candidates...') output.textContent = '';
+                            output.textContent += parsed.content;
+                        } else if (parsed.error) {
+                            throw new Error(parsed.error);
+                        }
+                    } catch (e) {
+                        if (e.message && !e.message.includes('JSON')) throw e;
+                    }
+                }
+            }
+            if (finished) formatOutput();
+        } catch (err) {
+            error.style.display = 'block';
+            error.textContent = 'Error: ' + err.message;
+            output.style.display = 'none';
+        } finally {
+            button.disabled = false;
+            setTimeout(() => { status.style.display = 'none'; }, 2000);
+        }
+    }
+
+    document.getElementById('userInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.ctrlKey) evaluateCandidates();
+    });
+</script>
+</body>
+</html>
