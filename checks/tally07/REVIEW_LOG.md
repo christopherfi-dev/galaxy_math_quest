@@ -487,3 +487,17 @@ Check look window in Arrival against the painting and the practice cannon descri
 In online activity mode, direct-start each of the 15 tasks. No first task view in the sample offered Read to me. Cargo’s guided example did send its text when requested. Offer optional replay of the current goal, units and controls without revealing results. Test interruptions, changing numbers, wrong answers and return from help with real Safari voices and sound settings.
 
 Complete Shield Calibration first. Its success text declares the shield ready while the task count can be one of three. The cannon lock has a similar early readiness claim. Praise the specific check and reserve whole-part readiness for the third. The fuel gauge introduces three legs even though the two plans differ, and the success message describes landing before launch. Use conditional flight-plan language. Compare fitted part text with the Later choice that says the part waits in the bay. Retest each task first and last, delayed choices, radio replay and pupil explanations. Static strings and simulated state changes do not verify all paths, optional classroom code mode, generated dialogue or actual sound. No finding closed.
+
+## 18 December 2026 | KIS • owner clarification on flight training
+
+### KIS-01 | Why a cadet goes to KIS
+
+Marc’s direction takes precedence over the repair-first interpretation in the earlier review. KIS trains students to operate a ship and fly in space. Completing the tasks shows readiness and earns the ship parts. Judge each activity by what a cadet learns to do with that system. The following story treatment and tests are proposals.
+
+In private candidate 08e7460 start from the full opening, then compare Skip and the direct dock entry. The storm and the report explain the damage and the three tasks per part. They do not explain why the cadet needed to come for training before the storm. Try establishing the planned training stop first. Let Control guide the approach to KIS and the cadet take the controls on departure. Voltara gives the cadet a reason to fly. State one skill demonstrated when a part is earned. Keep the radio mystery, optional discoveries and freedom to choose the bay.
+
+### KIS-03 | Can the student use what they learned?
+
+Review the fifteen tasks in groups of three. Engine covers matching plugs, reading heat and setting cooling. Navigation covers planning fuel, plotting a course and loading cargo. Shield covers counting incoming rocks, rerouting cells and balancing protection. Weapons covers a number lock, paired ammunition and equal charge. Power covers matching wires, allocating blocks and supplying emergency systems. The lock and the painting step especially need a visible link to what the cadet can now do. The shape of a V alone demonstrates recognition of odd numbers. Check whether pupils understand what unlocking the controls lets them do next.
+
+Finish Navigation and compare the message that the route is loaded with the first flight. The current flight asks for a galaxy and then a planet. It does not ask the pupil to operate the controls used for the fuel plan. Try a practice view of the actual flight map in Navigation and recall the chosen route at launch. Avoid adding a second quiz. Check whether a new pupil can choose Numerix, land on Voltara and find the way back to KIS with help available. Ask what a part was earned for and when they would use it again. Check after Skip, after a reload and with different bay orders. Source review only. No changes to gameplay or finding status.
