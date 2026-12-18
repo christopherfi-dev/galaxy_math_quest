@@ -611,3 +611,15 @@ Screens 76–92. The player completed the two circuit boards, then task three be
 Screen 98 showed ten optional practice battles. The player left without starting one. The console remembered the route and the 22 units remaining. The thin slot drew two experiments, the key card at screen 104 and the power star chip at 106. Neither fitted. The player chose Launch and reached Deep Space on screen 107, with directions to Galaxy Numerix and Voltara. This completes the 15 required training tasks across the two recordings, with all five parts and eight secrets. No post-launch play or exhaustive secret search. The first three rows of the mission report are reconstructed test history.
 
 The player reported that actions opened Mission Control unexpectedly at screens 6, 40 and 74. Retest the button positions on an iPad with normal timing. Check if children believe the launch slot must be solved. If so, separate Launch now from Examine the slot. The Deep Space side panel replaces the station’s bottom controls. Ask pupils to find their Bag and current mission again before changing the layout. Next owner is the classroom play reviewer. No gameplay or artwork changes in this review.
+
+## 18 December 2026 | KIS fuel route comparison
+
+### KIS-03 | Can the ship reach the refill?
+
+Open. The owner reports several pupils struggled with the earlier online fuel activity. Their exact errors are unknown. Codex compared the 2023 Refueling Map supplied as design history, the earlier sketch at 8c76c3e and KIS 05 at dfbd6f2. No gameplay changes.
+
+Trace the arrows from A with 100 units, treating crossing lines as separate and applying each refill on arrival. The L, S, T path finishes with 10. The paths through K, B and H each fall five short of the finish. Through F and G the tank drops to 35 before a 40-unit leg. The +100 refill is unreachable. Adding the whole route first would hide this constraint.
+
+The earlier sketch and KIS 05 ask for six readings across two preset routes and a landing decision. Both routes can reach the destination. Only one meets the ten-unit reserve. The AI player passed this version on screens 53–55. That does not explain or supersede classroom observations. Compare which flight is possible, which meets a reserve and which burns less fuel as separate learning goals.
+
+Proposed trial for the maths and play reviewers. Let a pupil trace a route in a simulator, display the current fuel and next cost on the map, and let the pupil decide whether to fly or replan before calculating the new balance. Reveal a refill only as usable when reached. Keep the arithmetic with the pupil. Observe whether the first difficulty is reading the map, applying costs and refills in order, understanding the reserve, or matching stops to the entry fields. Keep open for a pupil trial.
