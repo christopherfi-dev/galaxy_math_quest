@@ -19,7 +19,7 @@ const DEAD = /Tap a thing in the picture to look at it\. Or type/, NOTSEE = /You
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+  await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
   await p.goto(FILE); await sleep(700); await p.click('#cadpick [data-cad="6"]'); await sleep(200);
   await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1400);
   await p.evaluate(() => { try { while (READ.open) readOk(true); } catch (e) {} const o = window.say; window.__said = []; window.say = function (t) { window.__said.push(t); return o.apply(this, arguments); }; tPowerBack(true); TS().chief = 'free'; save(); });

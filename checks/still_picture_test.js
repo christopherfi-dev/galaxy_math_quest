@@ -26,8 +26,8 @@ const path = require('path');
   for (const [name, w, h, touch] of SCREENS) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: touch }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(name + ': ' + m.text()); });
-    if (process.env.WORDSIDE === 'on') await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-wordside', 'on'); } catch (e) {} });      /* [v101] WORDSIDE=on: the words beside the picture (a Teacher try-out) */
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); localStorage.setItem('gmq-words', 'open'); localStorage.setItem('gmq-rats', 'off'); localStorage.setItem('gmq-wisps', 'off'); } catch (e) {} });
+    if (process.env.WORDSIDE === 'on') await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-wordside', 'on'); } catch (e) {} });      /* [v101] WORDSIDE=on: the words beside the picture (a Teacher try-out) */
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-hazards', 'off'); __set('gmq-flyin', 'off'); __set('gmq-words', 'open'); __set('gmq-rats', 'off'); __set('gmq-wisps', 'off'); } catch (e) {} });
     await p.goto('file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html')); await p.waitForTimeout(500);
     await p.evaluate(() => { if (S.mode === 'intro') skipIntro(); }); await p.waitForTimeout(700);
     const look = () => p.evaluate(() => {
@@ -82,7 +82,13 @@ const path = require('path');
     await p.evaluate(() => startShort()); await step('a Voltara number task', { task: true, pad: true });
     await p.click('#leave'); await step('the Voltara task left');
     await p.evaluate(() => goChronosia()); await p.waitForTimeout(500); verbs0 = (await look()).verbs; await step('on Chronosia');
-    await p.evaluate(() => startBook(1)); await step('the Council book open', { task: true });
+    await p.evaluate(() => startBook(1)); await step('the Council book open', { task: true, noq: true });
+    { /* [147.4.1] since 147.2 the book's page is drawn in the picture (class "bookpage art"; Marc: the picture shows the task); the desk holds the eyebrow and the three buttons */
+      const bk = await p.evaluate(() => { const pg = document.querySelector('.bookpage'), st = document.querySelector('.stage'), d = $('toy'); if (!pg || !st) return null; const r = pg.getBoundingClientRect(), s = st.getBoundingClientRect(), fs = parseFloat(getComputedStyle(pg).fontSize);
+        return { inPic: r.width > 0 && r.height > 0 && r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 && r.bottom <= innerHeight, text: /Council of Timekeepers/.test(pg.innerText), fs, btns: [...d.querySelectorAll('button')].map(b => b.textContent.replace(/[«»]/g, '').trim()) }; });
+      if (!bk || !bk.inPic) bad.push(`${name}: the Council book open: the page is not in the picture area`);
+      if (bk && (!bk.text || bk.fs < 12)) bad.push(`${name}: the Council book open: the page cannot be read (${bk && bk.fs}px)`);
+      if (bk && !['Back', 'Next', 'Close the book'].every(t => bk.btns.includes(t))) bad.push(`${name}: the Council book open: the desk does not hold Back, Next and Close the book: ${bk.btns.join(' | ')}`); }
     await p.click('#leave'); await step('the book closed');
     // Planet Xylophora: walking with the camera, the survey post (a number), marking a floor, the order board
     await p.evaluate(() => goXylophora()); await p.waitForTimeout(600); verbs0 = (await look()).verbs; await step('on Xylophora');
@@ -111,7 +117,7 @@ const path = require('path');
   }
   // a phone keeps the old layout: a task opens under the picture, and its answer box and Check are on the screen
   { const ctx = await b.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1, hasTouch: true }), p = await ctx.newPage(); p.on('pageerror', e => errs.push('phone: ' + e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); } catch (e) {} }); await p.goto('file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html')); await p.waitForTimeout(500);
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); } catch (e) {} }); await p.goto('file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html')); await p.waitForTimeout(500);
     await p.evaluate(() => { if (S.mode === 'intro') skipIntro(); }); await p.waitForTimeout(600);
     await p.evaluate(() => { widget = { kind: 'grid', hits: 0, need: 3, tries: 0, g: 5, e: 8, next: nextGrid }; nextGrid(); }); await p.waitForTimeout(300); await p.tap('#ans'); await p.waitForTimeout(300);
     const v = await p.evaluate(() => { const t = document.getElementById('toy'), vis = e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }; return { inConsole: !!t.closest('.console'), desk: document.body.classList.contains('desk'), ans: vis(document.getElementById('ans')), btn: vis(document.getElementById('try')), counts: (() => { const r = document.getElementById('status').getBoundingClientRect(); return r.height > 0; })() }; });

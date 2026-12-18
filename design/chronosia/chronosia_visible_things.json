@@ -857,15 +857,19 @@
      "carry": "fixed",
      "painted_in": "KA2",
      "spot": "qhSundial",
-     "at": "An old stone sundial on a short pillar. Its pointer sticks up, but there is no shadow at all.",
+     "at": "An old stone sundial on a short pillar. Its shadow lies still, stuck at 5:04.",
      "under": "Its pillar stands on a square stone base, sunk in the grass.",
      "behind": "Behind it, the grass runs up to the station.",
      "in": "Words are cut round the edge of its face, worn but clear.",
      "invites": null,
      "states": {
-      "later": "The old sundial has its shadow back. It points away across the river."
+      "evening": "Its shadow moves again, slowly round the dial."
      },
-     "note": "Rule R13: no shadow while the day is stuck. The shadow is drawn only after the find (draw 'shadow', only 'later'); the later line follows FINDS sundial done. The words round its edge (FINDS sundial, ask) are read in the close-up. CONFLICT (source): story 2d puts the sundial 'buried in the stone ring, by the river'; the game's FINDS and the painted KA2 put it on Quake Hill."
+     "note": "[129.6] the main thread's decision 1 (A): the shadow is there and stuck at 5:04, like Tick Lane's (drawn by the game, bare: the painted plate stays); it moves after the day turns. A child's chalk mark on the dial is the lock's start time. DRAFT.",
+     "alt": {
+      "flag": "evening",
+      "at": "An old stone sundial on a short pillar. Its shadow moves again, slowly round the dial."
+     }
     },
     {
      "id": "pointer",
@@ -886,12 +890,17 @@
      "painted_in": "KA2",
      "spot": "qhSundial",
      "at": "A stone fin sticks up from the sundial, like a little sail.",
-     "under": "Under it, the flat stone face, with no shadow on it.",
-     "behind": "Behind it, the sun shines down. Still no shadow.",
+     "under": "Under it, the flat stone face. Its shadow lies across it, quite still.",
+     "behind": "Behind it, the sun shines down. The shadow has not moved.",
      "in": "It is cool stone, with a sharp top edge.",
      "invites": null,
      "states": null,
-     "note": null
+     "note": null,
+     "alt": {
+      "flag": "evening",
+      "under": "Under it, the flat stone face. Its shadow creeps slowly round.",
+      "behind": "Behind it, the low sun shines down."
+     }
     },
     {
      "id": "stump",
@@ -2929,8 +2938,7 @@
       "watcher",
       "quake watcher",
       "person",
-      "alien",
-      "man"
+      "alien"
      ],
      "box": [
       567,
@@ -3228,7 +3236,7 @@
      "carry": "big",
      "painted_in": "KP2",
      "spot": "qsStab",
-     "at": "The Time Stabilizer. Brass coils, a big switch, and two dials: ON and OFF.",
+     "at": "The Time Stabilizer. Brass coils, a big switch, two dials marked ON and OFF, and a crank on its side.",
      "under": "Its brass feet stand on the stone floor. Thick pipes run under it.",
      "behind": "Behind it, pipes curl up the wall.",
      "in": "Through a crack, you see tiny wheels. It smells of warm metal.",
@@ -3237,6 +3245,25 @@
       "evening": "The Time Stabilizer. It ticks quietly, its work done."
      },
      "note": "'Through a crack' is a Proposal (no find). The ON and OFF dials are drawn by the game; their hands are the task's, so no line names a time."
+    },
+    {
+     "id": "crank",
+     "words": [
+      "crank",
+      "brass crank"
+     ],
+     "box": null,
+     "where": "on the Stabilizer's side",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "qsStab",
+     "at": "A brass crank on the Stabilizer's side. The Watcher keeps one hand near it.",
+     "under": "Under the crank, the brass side of the Stabilizer.",
+     "behind": "Behind it, the Stabilizer's coils.",
+     "in": "It is a solid brass handle. It is smooth from many hands.",
+     "invites": null,
+     "states": null,
+     "note": "[147] pass 4 §3 and §6: after a miss, the Watcher turns it, and time winds back to 5:04."
     },
     {
      "id": "coils",
@@ -3883,10 +3910,10 @@
      "at": "An old lamp, fixed to the wall. It lights this room, and no more.",
      "under": "Under it, a warm circle of light on the wall.",
      "behind": "Behind it, an iron bracket holds it to the stone.",
-     "in": "A small flame burns inside the glass, steady and gold.",
+     "in": "A small flame burns inside the glass. Up here, the air is dry.",
      "invites": null,
      "states": null,
-     "note": "'take lamp' in the game: 'It is fixed to the wall.'"
+     "note": "'take lamp' in the game: 'It is fixed to the wall.' [129.6] the main thread's decision 4: the lamp room is up its stair, out of the cave's wet air, so its flame can burn (the facts page: fire is no use in the cave)."
     },
     {
      "id": "stoneDoor",
@@ -5231,7 +5258,9 @@
      "behind": "Behind them, a short tail that flicks up.",
      "in": "You can't look inside a person! A plain round badge is pinned on the peach tunic.",
      "invites": null,
-     "states": null,
+     "states": {
+      "evening": "The runners have gone home, each to their own valley."
+     },
      "note": "Prop kq3_runner_peach, only: day (they run home when the day turns). Prop words: stretching. Sheet: one eye, a clock badge, shirt and shorts (not a coat). [129] rewritten for Marc's Chronosians (DRAFT).",
      "only": "day"
     },
@@ -7779,15 +7808,15 @@
      "carry": "fixed",
      "painted_in": "KP1",
      "spot": "twBoard",
-     "at": "A big wooden board of eight small clocks, hanging on two chains. Some of the times look very wrong.",
-     "under": "Under the board, the stone floor, bright with sun.",
+     "at": "A big wooden board of eight small clocks, with a brass valley plate under each one. Some show times that cannot be.",
+     "under": "Under the board, a brass plate of hours.",
      "behind": "Behind the board, big brass gears.",
      "in": "The board is thick planks. Only the clocks are set into it.",
      "invites": null,
      "states": {
       "later": "Eight small clocks, all right now. Eight gears turn behind them."
      },
-     "note": "Today's words give 3:67 as an example of a wrong time. This line names no time. The clocks' times are read in the task."
+     "note": "Today's words give 3:67 as an example of a wrong time. This line names no time. The clocks' times are read in the task. [147] pass 4 §2: under the board, the plate of hours. The tap names the cadet's own slipped time (CSC board look)."
     },
     {
      "id": "smallClocks",
@@ -8133,7 +8162,6 @@
      "words": [
       "keeper",
       "tower keeper",
-      "old man",
       "person"
      ],
      "box": [
@@ -8146,7 +8174,7 @@
      "carry": "big",
      "painted_in": "P1",
      "spot": "keeper",
-     "at": "The Tower Keeper. Old and slow, very tall and broad, with kind, sleepy eyes. A bottle-green coat with brass buttons, a little brass cap, and moss and tiny flowers on the shoulders. A ring of tower keys hangs at the side.",
+     "at": "The Tower Keeper. Slow and strong, very tall and broad, with kind, sleepy eyes. A bottle-green coat with brass buttons, a little brass cap, and moss and tiny flowers on the shoulders. A ring of tower keys hangs at the side.",
      "under": "Big bare feet on the worn floor, and the round weight at the end of a long tail.",
      "behind": "Behind the Keeper, a little empty nest sits in the moss on one shoulder.",
      "in": "You can't look inside a person! The coat has deep, mossy pockets.",
@@ -8246,7 +8274,12 @@
       "plate",
       "valley plates",
       "brass plates",
-      "names"
+      "names",
+      "valley plate",
+      "brass valley plate",
+      "brass valley plates",
+      "little brass plate",
+      "little brass plates"
      ],
      "box": [
       815,
@@ -8265,6 +8298,53 @@
      "invites": null,
      "states": null,
      "note": "[129.3] Marc, 10 December: the game draws what the words name (decision 14). DRAFT. Story 2d: two clocks for each of the four seats."
+    },
+    {
+     "id": "plateHours",
+     "words": [
+      "plate of hours",
+      "hours plate",
+      "hour plate",
+      "brass plate",
+      "hours",
+      "hour"
+     ],
+     "box": null,
+     "where": "under the board",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "",
+     "at": "Before 12 noon, the hours are the morning. After 12 noon, the hours go on: 13, 14, and up to 23. After 23 comes 0.",
+     "under": "Under it, the stone floor.",
+     "behind": "Behind it, the stone wall.",
+     "in": "The numbers are cut deep into the brass.",
+     "invites": null,
+     "states": null,
+     "note": "[147] pass 4 §6. Drawn in the board's task picture once found. 'Plate' alone still gives the valley plates."
+    },
+    {
+     "id": "numberWheels",
+     "words": [
+      "number wheels",
+      "number wheel",
+      "wheel",
+      "minute wheel",
+      "hour wheel",
+      "minute wheels",
+      "hour wheels"
+     ],
+     "box": null,
+     "where": "in each clock's window",
+     "carry": "fixed",
+     "painted_in": null,
+     "spot": "",
+     "at": "In each clock's little window, two number wheels: the hour wheel on the left, and the minute wheel on the right.",
+     "under": "Under the wheels, the rest of the clock.",
+     "behind": "Behind each pair of wheels, a gear waits.",
+     "in": "The numbers are painted round the edge of each wheel.",
+     "invites": null,
+     "states": null,
+     "note": "[147] pass 4 §6: the Keeper names them in every help line. 'Wheels' alone still gives the gears."
     },
     {
      "id": "plates2",

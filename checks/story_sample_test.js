@@ -42,7 +42,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
   const b = await chromium.launch();
   const open = async (w, h, file) => { const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-hazards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(file || FILE); await sleep(700); return { ctx, p, errs }; };
   const tools = p => {
     const readAll = () => p.evaluate(() => { try { while (READ.open) readOk(true); for (let n = 0; SAYQ.length && n < 20; n++) { sayNextPart(); while (READ.open) readOk(true); } } catch (e) {} });   // [134.4] and "Go on" through a line in parts, as a child does
@@ -430,7 +430,7 @@ const SIZES = [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 844]]
   // ---------------- F: old saves from 124.21 (docs/index.html), at four J4 stages, opened in 125
   for (const stage of ['asked', 'three', 'chart', 'fixed', 'before', 'after']) {
     const ctx = await b.newContext({ viewport: { width: 1180, height: 745 } }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(OLD); await sleep(700); const ver = await p.evaluate(() => $('t_ver').textContent);
     await p.click('#cadpick [data-cad="5"]'); await sleep(250); await p.evaluate(() => { skipIntro(); S.storyTold = true; goStardust(); }); await sleep(1400);
     const st = await p.evaluate(stage => { const J = TJ(), t = TS(); if (stage === 'before') { save(); return null; }

@@ -30,7 +30,7 @@ const CASES = [
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1180, height: 745 } })).newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+  await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => __set(k, 'off')); } catch (e) {} });
   await p.goto(FILE); await sleep(500); await p.evaluate(() => skipIntro()); await sleep(200);
   const st = () => p.evaluate(() => { const b = $('hxshow'), t = $('toy'); return { job: widget && widget.hxJob || null, ex: HXNOW && HXNOW.key, who: HXNOW && HXNOW.who, btn: b ? b.textContent : null, quiet: !!(b && b.classList.contains('quiet')),
     offer: !!document.querySelector('#toy .hxoffer'), msg: (($('msg') || {}).textContent || '').trim(), text: t.hidden ? '' : t.innerText, under: !!(document.querySelector('#toy .hxoffer') && $('msg') && ($('msg').compareDocumentPosition(document.querySelector('#toy .hxoffer')) & 4)) }; });
@@ -71,7 +71,9 @@ const CASES = [
     if (!/rounding|sending/.test(label)) { await p.evaluate(w => (new Function(w))(), wrong); await sleep(200); r = await st(); want(`${label}: one more miss: still "Show me"`, r.btn === 'Show me', r.btn);
       await p.evaluate(w => (new Function(w))(), wrong); await sleep(200); r = await st(); want(`${label}: two more misses: the offer again`, r.btn === 'Do one together' && r.offer, r.btn); } }
   // "Show me" before any miss, then half-way, the game closed and opened: the example opens where the child left it; the misses are kept
-  await p.evaluate(() => { try { closeToy(); } catch (e) {} const H = HX(); H.miss = { cargo: 1 }; H.at = {}; H.ex = {}; save(); delete S.cargoTry; startCargo(); }); await sleep(250);
+  // [147.0.1] the child walked from the dock to the cargo scale in the Navigation Bay, as a real child must (every task is in a bay). Since 142.5 a game with
+  // no progress (no room but the dock, nothing done) is never stored, so without the walk this test's game was never saved and the reload found nothing.
+  await p.evaluate(() => { try { closeToy(); } catch (e) {} S.room = 'nav'; S.seen = ['dock', 'shield', 'nav']; const H = HX(); H.miss = { cargo: 1 }; H.at = {}; H.ex = {}; save(); delete S.cargoTry; startCargo(); }); await sleep(250);
   let r = await st(); want('"Show me" before a second miss is there, and quiet', r.btn === 'Show me' && r.quiet, r.btn);
   await p.evaluate(() => $('hxshow').click()); await sleep(200); await p.evaluate(() => $('hxnext').click()); await sleep(150);
   r = await st(); want('the trader\'s example, on "we do"', r.ex === 'bags' && r.who === 'we', JSON.stringify({ ex: r.ex, who: r.who }));

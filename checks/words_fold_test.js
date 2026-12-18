@@ -18,7 +18,7 @@ const { chromium } = require('playwright'); const path = require('path');
   for (const [name, w, h] of [['ipad', 1180, 745], ['ipad-10', 1080, 810], ['upright', 820, 1180], ['phone', 390, 760]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(name + ': ' + m.text()); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { if (!localStorage.getItem('gmq-test-set')) { localStorage.setItem('gmq-test-set', '1'); ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { if (!localStorage.getItem('gmq-test-set')) { __set('gmq-test-set', '1'); ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => __set(k, 'off')); } } catch (e) {} });
     await p.goto(FILE); await p.waitForTimeout(400);
     const ok = (c, what) => { if (!c) bad.push(`${name}: ${what}`); };
     const shown = id => p.evaluate(id => { const e = $(id); return !!e && getComputedStyle(e).display !== 'none' && !e.hidden; }, id);
@@ -39,7 +39,7 @@ const { chromium } = require('playwright'); const path = require('path');
       { const before = await p.evaluate(() => [P.x, P.y, lines.length]); const pt = await p.evaluate(() => { const r = cv.getBoundingClientRect(); return [r.left + (S.x - cam.x + .5) * ts, r.top + (S.y - cam.y + 2.5) * ts]; }); await p.touchscreen.tap(pt[0], pt[1]); await p.waitForTimeout(1200);
         ok(await p.evaluate(b => P.x !== b[0] || P.y !== b[1] || P.route.length > 0 || lines.length > b[2], before), 'tapping the picture still works with the rows folded (it walks, or it looks)'); }
       await p.evaluate(() => { $('wordsOn').checked = true; $('wordsOn').onchange(); }); await p.waitForTimeout(150); ok(await shown('verbs') && !(await shown('wbtn')), 'the Teacher switch keeps the rows open, and hides the button');
-      await p.reload(); await p.waitForTimeout(600); ok(await shown('verbs'), 'the Teacher switch is remembered on the iPad');
+      await p.reload(); await p.waitForTimeout(600); await p.evaluate(() => { if (S.mode === 'intro') skipIntro(); }); await p.waitForTimeout(200); ok(await shown('verbs'), 'the Teacher switch is remembered on the iPad');      /* [147.4.1] the test's game has no progress, so since 144.1 it is never saved and opens on the start screen: the switch (kept in the store) is checked once past it */
       await p.evaluate(() => { $('wordsOn').checked = false; $('wordsOn').onchange(); }); await p.waitForTimeout(150); ok(!(await shown('verbs')) && await shown('wbtn'), 'switched off, the rows fold again');
       // the words that point at a button say where it is, while the rows are folded
       await p.evaluate(() => { S.tut = 1; drawLog(); }); ok(/Tip: tap Actions\. Then tap LOOK/.test(await p.textContent('#log')), 'the LOOK tip names Actions while the rows are folded');

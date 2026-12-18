@@ -12,7 +12,7 @@ const bad = [], errs = []; const ok = (c, what, extra) => { if (!c) bad.push(wha
 (async () => { const b = await chromium.launch();
   try { for (const [sz, opt] of SIZES) {
     const ctx = await b.newContext(opt), p = await ctx.newPage(); p.on('pageerror', e => errs.push(sz + ': ' + e.message));
-    await p.addInitScript(() => { try { localStorage.setItem('gmq-cpaint', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  try { __set('gmq-cpaint', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     const fresh = async () => { await p.goto(GAME); await p.waitForTimeout(900); await p.evaluate(() => { skipIntro(); closeToy(); S.cadetAsked = true; S.cadet = 1; S.storyTold = true; try { readOk(true); } catch (e) {} save(); }); };
     const card = () => p.evaluate(() => READ.open ? $('cardtext').innerText : '');
     const okCard = async () => { await p.evaluate(() => { clearTimeout(READ.tm); $('cardok').disabled = false; }); await p.evaluate(() => readOk()); await p.waitForTimeout(450); };

@@ -18,9 +18,14 @@ const bad = []; let n = 0; const want = (l, ok, x) => { n++; if (!ok) { bad.push
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const b = await chromium.launch();
+  /* [147.3] close a page only once its save is in the store, seen from a second, plain page (the main thread found that a page closed soon after saving can leave the store without it) */
+  const PROBE = 'file://' + path.resolve(__dirname, 'store_probe.html');
+  const closeSaved = async (p, ctx) => { await p.evaluate(() => { try { save(); } catch (e) {} }).catch(() => {}); const wantS = await p.evaluate(() => { const k = Object.keys(localStorage).find(x => /gmq-station-sketch/.test(x)); return k ? [k, localStorage.getItem(k)] : null; }).catch(() => null);
+    if (wantS) { const q = await ctx.newPage(); for (let i = 0; i < 25; i++) { await q.goto(PROBE); if (await q.evaluate(k => localStorage.getItem(k), wantS[0]) === wantS[1]) break; await sleep(200); } await q.close(); } await p.close(); };
   const open = async (w, h, file, keepStore) => { const ctx = keepStore || await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } catch (e) {} });
+    const fresh = !ctx._gmqInit; ctx._gmqInit = true;      /* the context's first page writes the switches; a page reopened later in it writes nothing */
+    await p.addInitScript(fresh => { window.GMQ_NO_CARDPOP = true; if (fresh) try { if (!sessionStorage.getItem('gmqT')) { sessionStorage.setItem('gmqT', '1'); ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); } } catch (e) {} }, fresh);      /* and once per tab, so a reload writes nothing */      /* [147.3] a page reopened in the same browser writes nothing to the store at start-up: such a write sometimes left the new page an empty view of the store (the main thread, 12 December) */
     await p.goto(file || FILE); await sleep(700); return { ctx, p, errs }; };
   /* After a reopen, the game builds its painted screens from its drawing loop (requestAnimationFrame: cpDraw, cpEnsure). Late in a long run, headless Chromium
      sometimes gives a page opened just after another closed no animation frames at all, so the screens are never built (the flaky step at the reopen, 10 December).
@@ -185,7 +190,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await t.place('meterwood'); await t.idle(); const ex = await p.evaluate(() => CPAINT.api.ROOMS.meterwood.spots.find(s => s.id === 'mwEast').box); await t.tap((ex[0] + ex[2]) / 2, (ex[1] + ex[3]) / 2); await t.idle(); await sleep(400);
     want('J arch: arriving says it stands whole (DRAFT)', (await t.st()).room === 'arch' && /stands whole/.test(await t.last()), await t.last());
     want('J arch: no page errors', !errs.length, errs.join(' | '));
-    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await built(p); await sleep(600); await t.place('arch'); await t.idle(); v = await look();
+    await closeSaved(p, ctx); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await built(p); await sleep(600); await t.place('arch'); await t.idle(); v = await look();
     want('J arch: after closing and opening the game, still mended', /ka4w_/.test(v.bg) && v.through && v.fronts === 3, v);
     want('J arch: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
 
@@ -221,7 +226,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(4500); v = await pv('lane', 'childPink'); want('K lane: then they stand where they play', !v.run && v.x === 1720 && v.y === 885, v);
     if (OUT) await p.screenshot({ path: path.join(OUT, 'people_lane_evening.png') });
     want('K: no page errors', !errs.length, errs.join(' | '));
-    await p.close(); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await built(p); await sleep(600); await t.place('lane', 1000, 940); await sleep(600);
+    await closeSaved(p, ctx); ({ p, errs } = await open(1180, 745, null, ctx)); t = T(p); await built(p); await sleep(600); await t.place('lane', 1000, 940); await sleep(600);
     v = await pv('lane', 'childPink'); want('K lane: after closing and opening the game, the children do not run out again', v && !v.runs && v.x === 1720, v);
     want('K: no page errors after reopening', !errs.length, errs.join(' | ')); await ctx.close(); }
 

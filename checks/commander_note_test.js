@@ -10,7 +10,7 @@ const FILE = 'file://' + (process.env.GAME ? path.resolve(process.env.GAME) : pa
   for (const [name, w, h] of [['ipad', 1180, 745], ['phone', 390, 844]]) for (const told of [false, true]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await ctx.newPage(), who = `${name}, story ${told ? 'told' : 'not told'}`;
     p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-flyin', 'off'); localStorage.setItem('gmq-words', 'open'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-flyin', 'off'); __set('gmq-words', 'open'); } catch (e) {} });
     await p.goto(FILE); await p.waitForTimeout(600);
     await p.evaluate(t => { skipIntro(); S.storyTold = t; S.t = Date.now(); const j = JSON.stringify(S); localStorage.setItem(KEY, j); sessionStorage.setItem(KEY, j); sessionStorage.setItem('gmq-net-note', 'Your Commander changed your game.'); }, told);      /* [142.5] the state is written to the store as netTake writes it (save() never writes a game with no progress) */
     await p.reload(); await p.waitForTimeout(900);

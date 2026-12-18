@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tamber · Galaxy Math Quest</title><meta name="theme-color" content="#101c30">
+<link rel="preload" as="image" href="art/ts02.webp"><link rel="stylesheet" href="style.css?lift=2">
+</head><body>
+<main id="app">
+<section id="stage">
+<div id="scenery"><canvas id="world" width="2000" height="1125" aria-label="Touch the ground to walk. Touch something to examine it."></canvas></div>
+<header><div id="where"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="peach" x2=".4" y2="1"><stop stop-color="#ffec99"/><stop offset=".6" stop-color="#ffb159"/><stop offset="1" stop-color="#ea705a"/></linearGradient></defs><circle cx="30" cy="32" r="20" fill="url(#peach)"/><path d="M11 26 Q25 25 38 14 M12 38 Q32 35 46 20 M21 49Q40 45 49 34" stroke="#ba544e" stroke-width="3" fill="none" opacity=".5"/><path d="M12 33C-16 61 63 27 58 16Q56 14 48 17" fill="none" stroke="#ffe2a2" stroke-width="3"/><path fill="#ffe6a1" d="M51 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM10 8l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></svg><div><small>TAMBER</small><h1 id="title">Sunpine Fork</h1></div></div>
+<nav id="tools"></nav></header>
+<div id="bubble" hidden></div><div id="toast" hidden role="status"></div>
+<div id="routes"></div>
+</section>
+<section id="desk">
+<div class="voice"><div id="face"><img src="art/front.webp" alt=""></div><div class="speech"><small id="speaker">FIELD NOTES</small><div id="line" aria-live="polite"></div></div></div>
+<div id="acts"></div>
+<form id="type"><input id="cmd" aria-label="What do you want to do?" placeholder="What do you want to do?" autocomplete="off" maxlength="110"><button class="gold" id="do" aria-label="Do it">Do it</button></form>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="heading"><section id="card"></section></dialog>
+<script src="rooms.js"></script><script src="rules.js"></script><script src="play.js?lift=2"></script><script src="jobs.js?lift=2"></script><script src="terrain.js"></script><script src="world.js?lift=2"></script>
+</body></html>

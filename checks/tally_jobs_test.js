@@ -31,7 +31,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       Object.defineProperty(window, '__spoke', { get: () => get('t_spoke'), configurable: true }); Object.defineProperty(window, '__readTaps', { get: () => get('t_taps'), configurable: true });
       try { speechSynthesis.speak = u => { put('t_spoke', get('t_spoke') + 1); }; } catch (e) {}
       document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && (b.id === 'tjread' || /Read to me/.test(b.textContent))) put('t_taps', get('t_taps') + 1); }, true); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-hazards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(FILE); await sleep(700);
     if (name === 'ipad') want('numbers: the game\'s J2 and J3 rule gives the Python check\'s number', await p.evaluate(() => tCheckNumber()) === CHECK, await p.evaluate(() => tCheckNumber()));
     if (name === 'ipad') want('numbers: the game\'s J5 and J6 rule gives the Python check\'s second number', await p.evaluate(() => tCheckNumber2()) === CHECK2, await p.evaluate(() => tCheckNumber2()));

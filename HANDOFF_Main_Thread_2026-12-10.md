@@ -36,6 +36,8 @@
 |---|---|---|
 | **Class link** (`docs/index.html`) | **124.21**, with the `gmq-api` meta | Since 8 December (966ee2c). Line 3 is the meta holding his server's address: never print it, never copy it into a note or a zip. |
 | **Try-out link** (`docs/try.html`) | **124.21**, no meta | Moves with the class link: `grep -v '^<meta name="gmq-api"' docs/index.html > docs/try.html`, then `checks/try_link_test.js`. |
+
+**Standing rule [Marc, 13 December: "always paste that when we update the server just in case i need it"]:** every time the class link moves, end the report to Marc with the links, pasted in full: the teacher's try-out link `https://christopherfi-dev.github.io/galaxy_math_quest/try.html` (no log-in; the Teacher menu's jump buttons), the class link `https://christopherfi-dev.github.io/galaxy_math_quest/` and the preview `https://christopherfi-dev.github.io/galaxy_math_quest/next/`. Never paste his server's address or the Desk's (it holds the address); say "your Desk, on your own site".
 | **Preview** (`docs/next/index.html`) | **129** | 10 December (2e4a98a): 126.3 plus Tamber part 1 (127), item buttons from the Bag and Tally help after a miss (128, 128.1), Chronosia's people (129). Full run passes (`checks/RUN_ALL.md`). Pages branch `claude/trusting-edison-vl78nc`. |
 | **Marc's server** | server **0.4.4**, game 124.21, cards v1.5 | Updated by Marc on 7 December from his Mac (`S=gmq`). |
 | **Work branch** (`claude/laughing-meitner-hyofwx`, from 10 December; before it `claude/charming-darwin-bm6rjs`) | **129** | The same as the preview, plus the notes. |

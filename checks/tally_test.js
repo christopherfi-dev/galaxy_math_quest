@@ -40,7 +40,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
   for (const [name, w, h, cad] of [['ipad', 1180, 745, 5], ['upright', 820, 1180, 2], ['phone', 390, 844, 8]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-hazards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(FILE); await sleep(800);
     const pk = await p.evaluate(() => { const pk = $('cadpick'), r = pk && pk.getBoundingClientRect(), sr = document.querySelector('.stage').getBoundingClientRect(); return { n: pk ? pk.querySelectorAll('[data-cad]').length : 0, fill: pk ? r.width * r.height / (sr.width * sr.height) : 0, mode: S.mode, strip: lines.map(l => l.text || '').join(' | ') }; });
     want(`${name}: a new game starts with the cadet picker (Marc, 30 November): eight cadets, filling the picture, before the story`, pk.n === 8 && pk.fill > 0.95 && pk.mode === 'intro' && pk.strip === 'Pick your cadet.', JSON.stringify(pk));
@@ -131,7 +131,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
   // THE WHOLE STATION (iPad sideways): every room by its doors, the vent, the trails, the Chief freed, the lights and the glow
   { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-hazards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(FILE); await sleep(600); await p.evaluate(() => { skipIntro(); S.cadet = 1; goStardust(); }); await sleep(1200);
     const reach = await p.evaluate(() => { const A = GMQRooms, out = []; TROOMS.forEach(id => { const R = A.ROOMS[id]; if (!R) return out.push(id + ' missing'); const st = [R.start.x, R.start.y];
       R.spots.forEach(sp => { const pa = A.findPath(R, st, sp.stand); if (!pa) out.push(id + ': ' + sp.id); else { const e = pa[pa.length - 1]; if (Math.hypot(e[0] - sp.stand[0], e[1] - sp.stand[1]) > 60) out.push(id + ': ' + sp.id + ' off the floor'); }
@@ -205,7 +205,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
   // only a dock (a tap on the galaxy, or typed "dock") enters Tally Station, and never the old six-room ship.
   { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(FILE); await sleep(600); await p.evaluate(() => { skipIntro(); goSpace(); S.at = 'databa'; SP.to = null; save(); }); await sleep(500);
     await p.reload(); await sleep(900); await p.reload(); await sleep(900);
     want('databa: two reloads in Galaxy Databa stay in space', await p.evaluate(() => S.mode === 'space' && S.at === 'databa' && $('tallyview').hidden), await p.evaluate(() => S.mode));
@@ -226,7 +226,7 @@ const shot = async (p, n) => { if (OUT) await p.screenshot({ path: path.join(OUT
   // Grows with each part: 114 adds the Handbook and the first jobs; 115 ends at launch.
   { const ctx = await b.newContext({ viewport: { width: 1180, height: 745 }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { __set('gmq-cards', 'off'); __set('gmq-hazards', 'off'); __set('gmq-flyin', 'off'); } catch (e) {} });
     await p.goto(FILE); await sleep(600); await p.evaluate(() => { skipIntro(); S.cadet = 4; goStardust(); }); await sleep(1200);
     const route = to => p.evaluate(to => { const R = GMQRooms.ROOMS, from = S.tally.room, prev = { [from]: null }, q = [from], power = S.tally.power;      /* the doors only: never the vent, never a sealed door without power */
       while (q.length) { const a = q.shift(); if (a === to) break; R[a].spots.forEach(sp => { if (!sp.exit || sp.id === 'vent' || (sp.sealed && !power) || prev[sp.exit.to] !== undefined) return; prev[sp.exit.to] = a; q.push(sp.exit.to); }); }

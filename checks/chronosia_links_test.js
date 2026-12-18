@@ -17,7 +17,7 @@ const { chromium } = require('playwright'); const path = require('path');
   const out = process.argv[2], b = await chromium.launch(), bad = [], errs = [], FILE = 'file://' + path.resolve(__dirname, '..', 'prototypes', 'kis_station_sketch.html');
   const open = async (name, w, h) => { const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(name + ': ' + m.text()); });
-    await p.addInitScript(() => { try { localStorage.setItem('gmq-cpaint', 'off'); } catch (e) {}      /* [126] this test checks Chronosia's map of squares and its model; painted Chronosia is checked by chronosia_painted_test.js */  window.GMQ_NO_CARDPOP = true; try { if (!localStorage.getItem('gmq-test-set')) { localStorage.setItem('gmq-test-set', '1'); localStorage.setItem('gmq-cards', 'off'); localStorage.setItem('gmq-hazards', 'off'); localStorage.setItem('gmq-flyin', 'off'); localStorage.setItem('gmq-words', 'open'); localStorage.setItem('gmq-rats', 'off'); localStorage.setItem('gmq-wisps', 'off'); } } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  try { __set('gmq-cpaint', 'off'); } catch (e) {}      /* [126] this test checks Chronosia's map of squares and its model; painted Chronosia is checked by chronosia_painted_test.js */  window.GMQ_NO_CARDPOP = true; try { if (!localStorage.getItem('gmq-test-set')) { __set('gmq-test-set', '1'); __set('gmq-cards', 'off'); __set('gmq-hazards', 'off'); __set('gmq-flyin', 'off'); __set('gmq-words', 'open'); __set('gmq-rats', 'off'); __set('gmq-wisps', 'off'); } } catch (e) {} });
     await p.goto(FILE); await p.waitForTimeout(300); return p; };
   for (const [name, w, h] of [['ipad', 1180, 745], ['upright', 820, 1180], ['phone', 390, 760]]) {
     const p = await open(name, w, h);
@@ -96,7 +96,7 @@ const { chromium } = require('playwright'); const path = require('path');
     await tapThing('pond'); expect(await last(), /On the bottom lies a glass bottle\..*I hid the key in a tin box, on my little boat\./, 'the dive brings up the note'); ok(await has('cnote'), 'the note is in the bag'); await shot('6_grove');
     await tapThing('pond'); expect(await last(), /You dive again/, 'a second dive');
     expect(await say('read note'), /The Council said no\./, 'the note can be read again');
-    expect(await say('hint'), /All is done here/, 'the grove is done');
+    expect(await say('hint'), /All is done here|needs you\. (It|Walk)/, 'the grove is done: Hint points back to the main road while a step is open (147.2), or says all is done here');
 
     // ---- A SAVE FROM BEFORE VERSION 87
     await p.evaluate(() => { S.inv = S.inv.filter(i => i !== 'clkey'); const k = CK(); k.tin = 1; delete k.guard; save(); });

@@ -13,7 +13,7 @@ const { chromium } = require('playwright'); const path = require('path');
   for (const [name, w, h, seed] of [['ipad', 1180, 745, 4242], ['ipad-tall', 820, 1180, 31], ['phone', 390, 760, 777]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(name + ': ' + m.text()); });
-    await p.addInitScript(() => { window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => localStorage.setItem(k, 'off')); localStorage.setItem('gmq-words', 'open'); } catch (e) {} });
+    await p.addInitScript(() => { const __set = (k, v) => { try { if (localStorage.getItem(k) !== String(v)) localStorage.setItem(k, v); } catch (e) {} };      /* [147.4] a switch is written only when its value differs, so a reloaded or reopened page writes nothing at start-up unless the game changed a switch (the main thread, 12 December: a start-up write could leave that page an empty store) */  window.GMQ_NO_CARDPOP = true; try { ['gmq-cards', 'gmq-hazards', 'gmq-rats', 'gmq-wisps', 'gmq-flyin'].forEach(k => __set(k, 'off')); __set('gmq-words', 'open'); } catch (e) {} });
     await p.goto(FILE); await p.waitForTimeout(300);
     const ok = (c, what) => { if (!c) bad.push(`${name}: ${what}`); }, expect = (got, re, what) => { if (!re.test(String(got))) bad.push(`${name}: ${what}: got "${String(got).slice(0, 240)}"`); };
     const last = () => p.evaluate(() => lines[lines.length - 1].text || '');
@@ -40,7 +40,7 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.evaluate(s => { skipIntro(); goXylophora(); const c = XY(); c.seed = s; c.nv = 2; c.intro = 1; XM.intro = null; c.saw.skin = 1; c.seen = new Array(XW * XH).fill('1').join(''); closeToy(); save(); }, seed); await p.waitForTimeout(400);
     await p.evaluate(() => { xGo(9, 13); }); await idle(); await p.waitForTimeout(300);
     const o = await p.evaluate(() => xSplitN(XY().seed)), S0 = await p.evaluate(() => xNums(XY().seed).S), cards0 = await p.evaluate(() => S.cards.length);
-    await say('use post'); await type(S0); expect(await last(), /The Site Chief will want to know\. But first the cutters wave you back to the survey post: the big rectangle of skin is too heavy to carry in one piece\./, 'the count, then the cutters\' reason');
+    await say('use post'); await type(S0); expect(await p.evaluate(() => { const at = () => (lines[lines.length - 1] || {}).text || ''; let t = at(); for (let k = 0; k < 5 && SAYQ.length; k++) { sayNextPart(); t += ' ' + at(); } return t; }), /You set the wheel to \d+\.[\s\S]*The Site Chief will want to know\. But first the cutters wave you back to the survey post: the big rectangle of skin is too heavy to carry in one piece\./, 'the count, then the cutters\' reason');      /* [147.4.1] since 144.3 the skin's win comes in two parts (sayParts): every part is read, as "Go on" shows it */
     const cards1 = await p.evaluate(() => S.cards.length); ok(cards1 === cards0 + 1, 'the count earns its card, as before');
     expect(await say('look post'), /The cutters wait at the survey post\. The big rectangle of skin is too heavy to carry in one piece\./, 'the post\'s look'); ok(await p.evaluate(() => !widget), 'looking does not open the question');
     await say('use post'); const desk = await p.locator('#toy').innerText();

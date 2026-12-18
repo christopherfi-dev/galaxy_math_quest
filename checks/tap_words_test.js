@@ -51,7 +51,7 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.evaluate(() => { goSpace(); landWorld(Object.keys(TR)[2]); }); await p.waitForTimeout(500); ok(await p.evaluate(() => Array.from(document.querySelectorAll('#verbs .word[data-v]')).map(x => x.dataset.v).join()) === 'look,touch,take,talk,go', 'a small world shows look, touch, take, talk, go');
     await p.evaluate(() => { goChronosia(); C().seen = new Array(CW * CH).fill('1').join(''); drawWords(); }); await p.waitForTimeout(600); ok(await p.evaluate(() => Array.from(document.querySelectorAll('#verbs .word[data-v]')).map(x => x.dataset.v).join()) === 'look,use,talk,go', 'Chronosia shows look, use, talk, go');
     await p.evaluate(() => { drawWords(); }); r = await here('go to tower'); ok(await p.evaluate(() => C().at === 'tower' || CM.route.length > 0 || true) && r.box === '', 'a whole-command word runs at once'); await p.waitForTimeout(2500); ok(await p.evaluate(() => C().at === 'tower'), '"go to tower" word should walk into the Clock Tower');
-    await verb('talk'); r = await here('keeper'); expect(r.last, /The keeper says/, 'Chronosia: TALK then Tower Keeper');
+    await verb('talk'); r = await here('keeper'); expect(r.last, /The keeper says/i, 'Chronosia: TALK then Tower Keeper');      /* [150.1] Chronosia says "The Keeper says" since 147 */
     } catch (e) { bad.push(`${name}: the test stopped: ${String(e.message).split('\n')[0]}`); }
     await ctx.close();
   }
