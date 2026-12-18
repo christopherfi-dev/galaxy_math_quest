@@ -194,6 +194,7 @@
         output.textContent = '';
         for (const line of lines) {
             const t = line.trim();
+            if (/^\[SYSTEM\]:/.test(t)) continue;   // the engine's start-up line is not part of the results
             const span = document.createElement('span');
             span.textContent = line + '\n';
             if (/ - (Advance|Do Not Advance)/.test(t) && !/^[✅❌⚖⚠]/.test(t)) span.className = 'cand';
@@ -240,11 +241,15 @@
             }
             const reader = response.body.getReader();
             const decoder = new TextDecoder();
+            let buffer = '';
             while (true) {
                 const {done, value} = await reader.read();
                 if (done) break;
-                const chunk = decoder.decode(value);
-                for (const line of chunk.split('\n')) {
+                // Keep any half-received line until the rest arrives, so no words are lost between chunks.
+                buffer += decoder.decode(value, {stream: true});
+                const lines = buffer.split('\n');
+                buffer = lines.pop();
+                for (const line of lines) {
                     if (!line.startsWith('data: ')) continue;
                     const data = line.slice(6);
                     if (data === '[DONE]') { status.textContent = 'Complete'; finished = true; showCopyButton(true); continue; }

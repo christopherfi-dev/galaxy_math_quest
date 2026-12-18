@@ -31,12 +31,12 @@
 <main>
   <h1>New HR bias demo page</h1>
   <p class="sub">18 December 2026. On the MacBook, in Terminal. About 5 minutes. No passwords and no server address on this page.</p>
-  <p>This replaces the plain white demo page at <code>constraintlayer.ai/hr-bias/</code> with one in the site's design: an explanation, a "Load a sample" button with a biased job ad and 10 fictional candidates, a guide to reading the results, and coloured results. It sends the same request to the same <code>api/hr-api.php</code> as before. The API file and its settings are not touched.</p>
+  <p>This replaces the plain white demo page at <code>constraintlayer.ai/hr-bias/</code> with one in the site's design: an explanation, a "Load a sample" button with a biased job ad and 10 fictional candidates, a guide to reading the results, and coloured results. It sends the same request to the same <code>api/hr-api.php</code> as before, and it fixes a fault in the old page that lost words when the reply arrived in pieces. The API file and its settings are not touched.</p>
   <p>Do one step at a time. Tap Copy, paste into Terminal (Cmd + V), press Enter, and check what it prints. If anything looks different, stop and tell the chat.</p>
 
   <div class="step">
     <p><span class="num">1.</span> Put the new page on the main site. It backs up the old page first:</p>
-    <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3/hr-bias &amp;&amp; cp index.html ~/hr-bias-index-backup-2026-12-18.html &amp;&amp; curl -sSLo index.html.new https://christopherfi-dev.github.io/galaxy_math_quest/teacher/files/hr-bias-index-2026-12-18.html &amp;&amp; echo &quot;a33f6635025c009c5746ffb33bedfef8b624e2b4151f98dbd37d8f6db1c00630  index.html.new&quot; | sha256sum -c &amp;&amp; mv index.html.new index.html &amp;&amp; echo &quot;demo page updated&quot;&#x27;</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>ssh clr &#x27;cd public_html/website_52109ae3/hr-bias &amp;&amp; cp index.html ~/hr-bias-index-backup-2026-12-18.html &amp;&amp; curl -sSLo index.html.new https://christopherfi-dev.github.io/galaxy_math_quest/teacher/files/hr-bias-index-2026-12-18.html &amp;&amp; echo &quot;06c79548956f9a8193bdb46a2bf56683d78233837af2213cca7f4439b5be7ad1  index.html.new&quot; | sha256sum -c &amp;&amp; mv index.html.new index.html &amp;&amp; echo &quot;demo page updated&quot;&#x27;</pre><button type="button">Copy</button></div>
     <p>It should print <span class="expect">index.html.new: OK</span> and then <span class="expect">demo page updated</span>.</p>
   </div>
 
@@ -55,7 +55,7 @@
   <div class="step">
     <p><span class="num">4.</span> Check the files. Paste this into Terminal:</p>
     <div class="cmd"><pre>while read -r h p; do g=$(curl -s -A &quot;Mozilla/5.0 (Macintosh)&quot; &quot;https://constraintlayer.ai/$p?c=$RANDOM&quot; | shasum -a 256 | cut -d&#x27; &#x27; -f1); [ &quot;$g&quot; = &quot;$h&quot; ] &amp;&amp; echo &quot;OK    $p&quot; || echo &quot;DIFF  $p&quot;; done &lt;&lt;&#x27;LIST&#x27;
-a33f6635025c009c5746ffb33bedfef8b624e2b4151f98dbd37d8f6db1c00630  hr-bias/index.html
+06c79548956f9a8193bdb46a2bf56683d78233837af2213cca7f4439b5be7ad1  hr-bias/index.html
 be06831050f9170cce313ce839b7df8449912318ca38f7443718366d6c9e539f  services/index.html
 1c59bee80f0e70941cb15ab267319547a471bfba1d5a14bb410c85a181f9f3d0  services/bias-elimination.html
 4895515fb91984c7853da2f7b5ede6a7b2ec74f3edd3d1f18f6e12603f633994  research/bias-elimination/index.html
@@ -70,7 +70,7 @@ LIST</pre><button type="button">Copy</button></div>
 
   <div class="step">
     <p><span class="num">5.</span> Optional: update the copy on the tools server too. It backs up first and changes nothing if it can't find the page:</p>
-    <div class="cmd"><pre>ssh gmq &#x27;d=/var/www/html/hr-bias; [ -f &quot;$d/index.html&quot; ] &amp;&amp; cd &quot;$d&quot; &amp;&amp; cp index.html ~/hr-bias-index-backup-2026-12-18.html &amp;&amp; curl -sSLo index.html.new https://christopherfi-dev.github.io/galaxy_math_quest/teacher/files/hr-bias-index-2026-12-18.html &amp;&amp; echo &quot;a33f6635025c009c5746ffb33bedfef8b624e2b4151f98dbd37d8f6db1c00630  index.html.new&quot; | sha256sum -c &amp;&amp; mv index.html.new index.html &amp;&amp; echo &quot;tools copy updated&quot; || echo &quot;not updated: tell the chat what it printed&quot;&#x27;</pre><button type="button">Copy</button></div>
+    <div class="cmd"><pre>ssh gmq &#x27;d=/var/www/html/hr-bias; [ -f &quot;$d/index.html&quot; ] &amp;&amp; cd &quot;$d&quot; &amp;&amp; cp index.html ~/hr-bias-index-backup-2026-12-18.html &amp;&amp; curl -sSLo index.html.new https://christopherfi-dev.github.io/galaxy_math_quest/teacher/files/hr-bias-index-2026-12-18.html &amp;&amp; echo &quot;06c79548956f9a8193bdb46a2bf56683d78233837af2213cca7f4439b5be7ad1  index.html.new&quot; | sha256sum -c &amp;&amp; mv index.html.new index.html &amp;&amp; echo &quot;tools copy updated&quot; || echo &quot;not updated: tell the chat what it printed&quot;&#x27;</pre><button type="button">Copy</button></div>
     <p>It should print <span class="expect">tools copy updated</span>. If it says "not updated", tell the chat what it printed.</p>
   </div>
 
