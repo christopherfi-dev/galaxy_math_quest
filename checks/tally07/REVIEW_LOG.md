@@ -623,3 +623,15 @@ Trace the arrows from A with 100 units, treating crossing lines as separate and 
 The earlier sketch and KIS 05 ask for six readings across two preset routes and a landing decision. Both routes can reach the destination. Only one meets the ten-unit reserve. The AI player passed this version on screens 53–55. That does not explain or supersede classroom observations. Compare which flight is possible, which meets a reserve and which burns less fuel as separate learning goals.
 
 Proposed trial for the maths and play reviewers. Let a pupil trace a route in a simulator, display the current fuel and next cost on the map, and let the pupil decide whether to fly or replan before calculating the new balance. Reveal a refill only as usable when reached. Keep the arithmetic with the pupil. Observe whether the first difficulty is reading the map, applying costs and refills in order, understanding the reserve, or matching stops to the entry fields. Keep open for a pupil trial.
+
+## 18 December 2026 | Private KIS flight simulator trial
+
+### KIS-03 | Test each flight, label each route, compare the two safe landings
+
+Open for classroom verification. The owner wants the cadet to answer “Can you reach the next stop?” with Yes or No before every flight, calculate after each move, mark every path and then choose the greatest fuel remaining. Private trial e1c4e51 tests five routes with two safe landings. It replaces the ten-unit rule in the trial only. Refills vary, so maximising the fuel left can give a different answer from minimising fuel burned. The question explicitly asks about fuel left.
+
+Reproduce at the Navigation Bay fuel gauge in the private trial. Begin each path with 100 units. Compare the tank and the next cost, subtract on landing and add the refill only after reaching the pump. Try to use a refill that is out of reach. A correct No parks the ship and asks for the shortfall. The cadet labels each route Possible or Warning. Check the failed flight marker and the crossed-out refill if the pump was unreachable. Choose the smaller safe balance, then the larger. Only the larger should earn credit.
+
+Automated evidence from 10,000 generated charts found two distinct landing balances, one unreachable pump and two final flights short of fuel on every chart. Every row could win. Both downloads passed script checks and synthetic Chromium touch runs covering incorrect choices, arithmetic retry, labels, and the smaller safe balance. A forced exact-fuel arrival permitted refuelling at zero. The separate activity resumed after reload. The station resumed after Leave and recorded the winning route and balance. The station test invoked the gauge action directly.
+
+Retest on classroom iPads from the room entrance, including discovery, speech, keyboard, saved progress and the flight log. Ask pupils why they cannot count a refill early and why one safe route is better. Watch for fatigue across 14 reachability decisions, 18 number entries, five labels and a final comparison. No pupil trial yet. The live game is unchanged.
