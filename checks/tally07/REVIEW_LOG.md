@@ -449,3 +449,13 @@ Classroom report from Marc. Pupils could not read white text in Teo’s notes. T
 [Pages change](https://github.com/christopherfi-dev/galaxy_math_quest/commit/9a03d633f126f22231270a24547a1542390df052) sets dark ink on paper and uses italic text for fading. Short landscape screens have room for the rows. The unlit page still withholds its story clue. Game logic and save data are unchanged. Preserve this fix when refreshing the integrated version.
 
 Retested both book states and all nine flight cells in Chromium at 1024×768, 820×600, 768×1024 and 390×760. All table rows fitted at these sizes. Standalone game interaction checks passed 867 assertions. The scripted rescue with seed 12 passed using generated answers and skipping walks and conversations. Confirm the exact screen and legibility with pupils on school iPads. This remains open.
+
+## 18 December 2026 | KIS object artwork • static review only
+
+### KIS-01 | Opening the same box
+
+All 20 requested PNGs present in two byte-identical ZIPs. Compare D04 left with the closed red toolbox in E01 at bottom right. The visible end changes sides and a single central clasp becomes three. Compare D04 right with the small single-clasp box under the W01 rack. The open lid would rise into the shelf above it. Try a close-up on inspection with the supply box pulled forward first. For an in-room swap preserve each base, perspective and clasp, changing only the lid. Test opening, leaving and returning with the companion present. Check the small hatch under the orange wing remains reachable in both ship states, the chair hides the bolt until moved and the crate conceals the passage completely.
+
+### KIS-03 | What stays visible during a choice
+
+B03 and F04 leave weights, required stars and the selection to the game. On N01 v2 open the scale, move and remove a required case, then fill all seven spaces. Keep both required cases identifiable among eleven throughout. Ask a pupil which must travel and what the 30 refers to before coaching. On F05 verify the goal and both meters remain readable while aiming and after a miss. Check on a school iPad. These are proposed tests. No new objects integrated or retested and no findings closed.
