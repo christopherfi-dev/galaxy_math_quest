@@ -583,3 +583,31 @@ Open the token mat and find the damaged section. Enter 10 for 50 shared over fiv
 Owner report during the session, separate from the blind player's findings. The loose crate in KIS Arrival Dock appears to hover. Compare its angled lower edge with the dark horizontal oval at screen 16. It is stationary. The oval meets the base around the middle and separates near the edges. The KIS renderer draws the oval at the bottom of the image. Proposed check for the art reviewer is to fit the shadow to the base before and after moving the crate, at both zoom levels. Check the chair and ground equipment separately.
 
 The owner recalls a similar appearance in Tally. Specific room, object and current reproduction are outstanding. Tally uses a separate soft shadow for its moving sprites. Do not assume it has the same cause. Compare the reported Tally object in its own scene, including whether the shadow belongs to the painting or a movable object. Open pending visual retest.
+
+## 18 December 2026 | KIS 05 • Independent play continued
+
+Codex and the same unbriefed AI player, private KIS 05 at dfbd6f2. The first browser session had ended. The reviewer reconstructed the Shield checkpoint from recorded play, including the Standard Shield, three cards, two secrets, magnet and key card. Unseen random values and earlier message history may differ. The player received the screen and touch and keyboard controls, with no source, solution or suggested route. The game ran locally in Chromium at 1024 × 768. Screen numbers below refer to the second recording. This is one AI run with some grouped taps, not an iPad or classroom retest. All findings remain open.
+
+### KIS-01 | What the player could follow
+
+Engine Bay screens 3–21. The player ordered the right plugs, plotted four bars with four taps, picked a pipe to cool and counted only the ringed stars in its own practice sky for 104. It reported three names for the same activity across the room, objective and close-up. Use one name for Star Map across those views. Ask a pupil to locate it from My ship. Preserve the link from the child’s painted sky to the test flight.
+
+Weapons and Navigation screens 24–62. The oil from the toolbox restarted a drone in another room. A note behind the steam led to the ammo box and its spare fuse, which worked in Power Bay. The map helped the player find Navigation and understand the blocked exit. The player chose both starred crates first and loaded seven for exactly 30 tons. The door appeared. The player called Navigation a favourite. Separately check whether children think it is safe to leave Life support or Landing gear behind. Clarify which are spare supplies. Screen 53 asks for ten units for the trip home. The outward rock route costs 57. Explain the reserve or the refuelling plan.
+
+Power Bay screen 65. The player flagged Power cells over a painted doorway. Navigation Bay is labelled on the wall to the left. Match the painting, hotspot, exit label and walk before a blind return test. Owner for retest is the interaction reviewer.
+
+### KIS-02 | What earned the card and when the part is fitted
+
+Screens 30–31. Repair the rusty drone with the oil can after choosing the Engine Core. The message says the drone dropped a card. Spark Shot credits the Engine Core. Screens 68–72. Fit the fuse and lift the loose plate after choosing Navigation. Tick Bug credits Navigation. The rewards reviewer should pass the discovery reason to the card and check the saved explanation with different part orders. At screens 62–63 progress again counts the new part as fitted before the player chooses it. Retest the part and reward sequence with a pending choice, reload and return.
+
+### KIS-03 | How much of the effort is mathematical?
+
+Screens 45–47. The player chose 9 four times, then entered 36. This is valid. Check whether the child can explain how much power goes to each cannon and why an odd total would not split evenly into whole points. Preserve alternate solutions.
+
+Screens 76–92. The player completed the two circuit boards, then task three before task two. Regrouping to send 206 units followed by 89 made sense to the player. In Power Allocation the successful attempt used 68 block taps, four bin selections and a submission. The player valued the feedback about using ten hundreds for a missing thousand. The maths reviewer should try selecting a quantity of the chosen denomination while retaining one-block moves, limited inventory and the need to regroup. Compare reasoning, mis-taps and tap count with one-at-a-time play on an iPad.
+
+### KIS-01 | Takeoff and the handover to Deep Space
+
+Screen 98 showed ten optional practice battles. The player left without starting one. The console remembered the route and the 22 units remaining. The thin slot drew two experiments, the key card at screen 104 and the power star chip at 106. Neither fitted. The player chose Launch and reached Deep Space on screen 107, with directions to Galaxy Numerix and Voltara. This completes the 15 required training tasks across the two recordings, with all five parts and eight secrets. No post-launch play or exhaustive secret search. The first three rows of the mission report are reconstructed test history.
+
+The player reported that actions opened Mission Control unexpectedly at screens 6, 40 and 74. Retest the button positions on an iPad with normal timing. Check if children believe the launch slot must be solved. If so, separate Launch now from Examine the slot. The Deep Space side panel replaces the station’s bottom controls. Ask pupils to find their Bag and current mission again before changing the layout. Next owner is the classroom play reviewer. No gameplay or artwork changes in this review.
