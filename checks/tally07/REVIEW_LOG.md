@@ -459,3 +459,15 @@ All 20 requested PNGs present in two byte-identical ZIPs. Compare D04 left with 
 ### KIS-03 | What stays visible during a choice
 
 B03 and F04 leave weights, required stars and the selection to the game. On N01 v2 open the scale, move and remove a required case, then fill all seven spaces. Keep both required cases identifiable among eleven throughout. Ask a pupil which must travel and what the 30 refers to before coaching. On F05 verify the goal and both meters remain readable while aiming and after a miss. Check on a school iPad. These are proposed tests. No new objects integrated or retested and no findings closed.
+
+## 18 December 2026 | KIS 03 • private painted playtest
+
+### KIS-01 | Finding the next room and coming back
+
+The private candidate uses all eight rooms, Navigation v2, the tunnel and all twenty object and panel sheets. The first four-row dock stack covered the vent. The old south instruction also disagreed with the visible right-hand Power Bay door. Kept the vent clear, named the destination on doors and in the next-step text, and used inspection close-ups for the two open boxes. In Chromium, checks/kis01/play.py tapped the ship, left the wrench, returned after reload, recovered it after a drop and used it on the vent. The dock doors, first shield alarm, side bays, launch return and route to Power worked. The separate paint.py probe placed a cadet in each scene, selected all fifteen task labels and loaded the open containers with oil and fuse. It checks focus and asset loading, not whether children recognised a clue.
+
+### KIS-03 | Cargo, plugs and the count
+
+Tap the doorway behind the cases in Navigation before loading. The first test only described a scale. It now explains why the cases must move. In the retest the player selected both starred cases plus five others, entered 30 tons, walked through the newly available Power Bay door and returned. The loaded row retains the stars. In Engine, floor.py tested fourteen sockets with the companion present, marking, leaving, returning and correcting a short order at 820×600, 390×760, 1180×745 and 768×1024. The room distinguishes the plug check from all three checks. The locker and shield counts have dedicated views away from walkers.
+
+Still open on school iPads with pupils: observe the first action without prompting, ask which two crates must travel and what 30 means, test the small hatch after all repairs, dark tunnel and poster switch, ability to leave and return for each item, touch near the chair and bolt with a companion, target feedback after a miss, and a saved class session. The grid still drives walking. No finding closed. No classroom deployment.
