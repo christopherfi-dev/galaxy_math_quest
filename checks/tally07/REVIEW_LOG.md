@@ -509,3 +509,23 @@ Marc clarified that the original story had no storm. Cadets always went to KIS f
 Recommendation pending story revision. Let a cadet arrive for training and earn the equipment for independent flight. Distinguish the journey to KIS from the ship the cadet will fly away. Keep Voltara’s failing power as a possible first assignment. The cause of that failure is a separate story decision. Do not assign a new cause by inference.
 
 In 08e7460 compare the opening call and report with Skip, My ship, Control and the damaged dock painting. Inspect plugs, shield exercises including accessibility text, cannon lock, ship log and part awards for accident language. Check Voltara’s second transmission and Lumi’s explanation together before changing either. Test whether a pupil can explain why they came, what each part proves and what changes when they launch. Source review only. No game change or closure.
+
+## 18 December 2026 | KIS 04 • flight training playtest
+
+Private candidate `ba3bfb4` on `codex/kis-station-01`, following `08e7460`. This entry records the owner's correction and local retests. No school deployment or change to finding status. The Tally signal and current remain separate events of unknown connection.
+
+### KIS-01 | The trip to KIS and the first independent flight
+
+In 08e7460 the damaged station, shuttle, docked ship, report, Skip, Control, My ship, part awards and Brindaro dialogue made a storm the reason for training. Walking west into Shields began a drill without a choice. Compare the full opening with Skip, Later and a reload. Ask why the cadet came, who flew them there and what will let them take off.
+
+The new version shows the planned shuttle trip. A cadet can walk past the shield panel, start the drill, leave a wave and resume. Three tasks in a bay earn one part and a short account of the skill. After five parts Control assigns the trip to Voltara. A practice route can name Voltara sooner. The mission mentions the failing tower and the message preserves the missing energy, hum and Council Hall. Existing weather in the individual planet stories does not explain KIS.
+
+Retested with local Chromium and synthetic saves. The packaged opening, Skip, ship briefing, blocked early launch, panel choice, resume after reload, flight to Numerix, landing and later Tally routing passed. The route test stages completed tasks and flight arrival. A separate award check used all 120 part orders with cargo first to allow access to Power. It checked each skill and the timing of the mission. With normal reward screens enabled, the final asteroid answer gave one card, a readable graduation and a deferrable part choice. A legacy briefing and shield log test retained the earned parts. The Voltara line test passed 37 checks.
+
+### KIS-03 | The task the cadet sees and hears
+
+In Cargo, compare the heading, starred crate labels, instructions and text after loading both. References to a tower crew previously assumed knowledge of an assignment the cadet had yet to receive. The KIS packing list now specifies both starred crates and five more, seven in total weighing 30 tons. Of 330 selections, 33 weigh 30 tons and 11 of those contain both required crates. In Emergency Power on a 390 by 760 display, advance to sending power. Automatic scrolling hid the first line with the required amount. Limiting that scroll put the first line back in view. The activity probe also ran at 820 by 600 and 1024 by 660.
+
+The private package passed the speech request checks for seven opening pages, arrival, My ship, the first screen of each of the fifteen online tasks and graduation. Those checks capture text submitted to the browser. Room, movement, object, floor, target, heat, cargo, maths, reward and online activity checks used local fixtures. An object test sampled the previous camera position after a synthetic room jump. It passed after waiting for the camera to settle.
+
+Still open for classroom verification. On iPad Safari check actual speech, ease of finding Read to me on scrolling panels, keypad space and ordinary rewards. Observe a new reader after Skip and a returning reader with an older save. Can they explain the purpose of the training, what each part enables and which crates are required? Can they get from the practice plan to the first flight without adult directions? The console recalls the plan. The flight still uses the shared galaxy and planet controls. Check whether this is enough before adding another practice step. Check school account saves and reconnection separately.
