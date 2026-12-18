@@ -207,6 +207,51 @@
         }
     }
 
+    const SYSTEM_LINE = /^\s*\[SYSTEM\]:[^\n]*\n?/gm;
+    function visible(raw) { return raw.replace(SYSTEM_LINE, '').replace(/^\s+/, ''); }
+
+    // One request to the screener. Returns the full raw text, or throws on an error.
+    async function requestOnce(userInput, output, status) {
+        const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({user_input: userInput})
+        });
+        if (!response.ok) {
+            let msg = 'Request failed';
+            try { const errorData = await response.json(); msg = errorData.error || msg; } catch (e) {}
+            throw new Error(msg);
+        }
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '', raw = '';
+        while (true) {
+            const {done, value} = await reader.read();
+            if (done) break;
+            // Keep any half-received line until the rest arrives, so no words are lost between chunks.
+            buffer += decoder.decode(value, {stream: true});
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+            for (const line of lines) {
+                if (!line.startsWith('data: ')) continue;
+                const data = line.slice(6);
+                if (data === '[DONE]') continue;
+                let parsed;
+                try { parsed = JSON.parse(data); } catch (e) { continue; }
+                if (parsed.error) throw new Error(parsed.error);
+                if (parsed.status === 'thinking') {
+                    status.textContent = 'Analyzing...';
+                    if (!visible(raw)) output.textContent = 'Analyzing candidates...';
+                } else if (parsed.content) {
+                    raw += parsed.content;
+                    const shown = visible(raw);
+                    output.textContent = shown || 'Analyzing candidates...';
+                }
+            }
+        }
+        return raw;
+    }
+
     async function evaluateCandidates() {
         const input = document.getElementById('userInput');
         const output = document.getElementById('output');
@@ -221,55 +266,25 @@
 
         error.style.display = 'none';
         output.style.display = 'block';
-        output.textContent = '';
+        output.textContent = 'Analyzing candidates...';
         button.disabled = true;
         status.style.display = 'inline';
         status.textContent = 'Processing...';
         showCopyButton(false);
-        let finished = false;
 
+        const MAX_TRIES = 3;
         try {
-            const response = await fetch(API_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({user_input: userInput})
-            });
-            if (!response.ok) {
-                let msg = 'Request failed';
-                try { const errorData = await response.json(); msg = errorData.error || msg; } catch (e) {}
-                throw new Error(msg);
+            let shown = '';
+            for (let attempt = 1; attempt <= MAX_TRIES && !shown; attempt++) {
+                if (attempt > 1) { status.textContent = 'Retrying (' + attempt + ' of ' + MAX_TRIES + ')...'; output.textContent = 'Analyzing candidates...'; }
+                // An answer that holds only the engine's start-up line has no evaluation in it, so ask again.
+                shown = visible(await requestOnce(userInput, output, status)).trim();
             }
-            const reader = response.body.getReader();
-            const decoder = new TextDecoder();
-            let buffer = '';
-            while (true) {
-                const {done, value} = await reader.read();
-                if (done) break;
-                // Keep any half-received line until the rest arrives, so no words are lost between chunks.
-                buffer += decoder.decode(value, {stream: true});
-                const lines = buffer.split('\n');
-                buffer = lines.pop();
-                for (const line of lines) {
-                    if (!line.startsWith('data: ')) continue;
-                    const data = line.slice(6);
-                    if (data === '[DONE]') { status.textContent = 'Complete'; finished = true; showCopyButton(true); continue; }
-                    try {
-                        const parsed = JSON.parse(data);
-                        if (parsed.status === 'thinking') {
-                            status.textContent = 'Analyzing...';
-                            output.textContent = 'Analyzing candidates...';
-                        } else if (parsed.content) {
-                            if (output.textContent === 'Analyzing candidates...') output.textContent = '';
-                            output.textContent += parsed.content;
-                        } else if (parsed.error) {
-                            throw new Error(parsed.error);
-                        }
-                    } catch (e) {
-                        if (e.message && !e.message.includes('JSON')) throw e;
-                    }
-                }
-            }
-            if (finished) formatOutput();
+            if (!shown) throw new Error('The screener returned no evaluation after ' + MAX_TRIES + ' tries. Please try again in a moment.');
+            output.textContent = shown;
+            formatOutput();
+            status.textContent = 'Complete';
+            showCopyButton(true);
         } catch (err) {
             error.style.display = 'block';
             error.textContent = 'Error: ' + err.message;
