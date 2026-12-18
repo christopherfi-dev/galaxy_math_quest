@@ -559,3 +559,27 @@ KIS now uses Tally’s pathfinder with a floor and furniture for each painting, 
 On first entry, open More. Mission was missing until the menu refreshed in an intermediate build. More now refreshes it on opening. In checks/kis01/controls.py, Mission opened My ship, zoom and drag worked, and a left chip could be taken, handed to the robot and retrieved once after reload. In a separate browser run, changing Reading cards, Word buttons and real-life activities persisted after reload. Moving the poster, leaving it, returning to take it, dropping it and picking it back up kept the switch on. Push remains available for the crate and chair. Fixed equipment stays in the room.
 
 Next owner is the classroom play reviewer. The package was served locally with external requests blocked. Direct file launch was unavailable in the test browser. Check iPad Safari with the normal cards, audio and keyboard. Test door edges, zoom, interrupted walks and the robot near a find. Watch a child switch from KIS to Tally without help. Record which controls they find, where they expect to walk and which painted details they try to pick up. Keep this open pending that evidence.
+
+## 18 December 2026 | KIS 05 • Unbriefed first play
+
+Codex review of private dfbd6f2. A fresh AI player used screenshots and touch and keyboard gestures only. No game source, walkthrough, conversation history or instructions about the intended route were supplied. This was one synthetic guest session in local Chromium at 1024 × 768. It does not establish how a third grader will respond. Screen numbers refer to the private first-play record. No game changes or closures.
+
+### KIS-01 | Choosing between training and a secret
+
+The welcome on screen 12 pointed to My ship. The player chose the locker sign, counted just the nine stacked crates and opened the locker on the first try. The player distinguished Secret 1 of 24 from 0 of 5 parts, took the magnet, opened My ship, scrolled and found Shield Bay. The grate led to a key card using the magnet on screen 38. The player called the glint and magnet discovery the favourite moment. The player also reported the lingering Pick your cadet prompt during the introduction and waiting for Read before simple actions. Check the timing and wording with readers of different speeds. All three Shield checks led to a message that the first part was fitted on screens 52–53. Keep open for an unassisted classroom check. Observe whether children notice the scrollable tasks and can distinguish a secret, a card and a ship part.
+
+### KIS-02 | The first part and the card compete for attention
+
+After the third Shield task the game reported 1 of 5 fitted. On screen 54 the player chose Lucky Draw after comparing four better tokens with two worse ones, while unsure what AP meant. The agent stopped at the green shield over the Even Beam card on screen 55. A reviewer capture after waiting without input showed Standard Shield, the expanded meaning of AP and Fit it alongside Add to my cards. The result was present. The sequence leaves it unclear when a part is fitted. Proposed review is to separate the card and part, explain the stats at the choice and reserve fitted for confirmed installation. Retest each choice, leaving and reloading with a pending reward. No loss of credit established.
+
+### KIS-03 | Help for sharing and the token mat
+
+Open Shield Bay, Energy Grid. On step two in this run a rock had broken one section. The screen asked for 40 cells shared over four sections, alongside the original five rows of eight marked Before the rock. Tap Show me. Screen 42 modelled finding a total from three trays of two rolls. The player needed an example of sharing a total. Proposed correction for the maths reviewer is to model dealing a smaller total equally among fewer sections, then ask how many each section received. Check each stage of the grid with a new set of values and confirm that help returns to the same question.
+
+Open the token mat and find the damaged section. Enter 10 for 50 shared over five sections and tap Check with an empty mat. Screen 49 said some tokens remained. The player then placed ten in each section, 50 individual taps, and passed. The prompt does tell players to tap once per token. A correct number alone still looks like an available submission. Proposed classroom trial is to ask for a prediction first, then let the player apply a group of that size to each section. Keep single-token exploration. Check the child's explanation, correction after uneven sharing and the experience on an iPad.
+
+### TLY-23 | Contact between objects and the floor
+
+Owner report during the session, separate from the blind player's findings. The loose crate in KIS Arrival Dock appears to hover. Compare its angled lower edge with the dark horizontal oval at screen 16. It is stationary. The oval meets the base around the middle and separates near the edges. The KIS renderer draws the oval at the bottom of the image. Proposed check for the art reviewer is to fit the shadow to the base before and after moving the crate, at both zoom levels. Check the chair and ground equipment separately.
+
+The owner recalls a similar appearance in Tally. Specific room, object and current reproduction are outstanding. Tally uses a separate soft shadow for its moving sprites. Do not assume it has the same cause. Compare the reported Tally object in its own scene, including whether the shadow belongs to the painting or a movable object. Open pending visual retest.
