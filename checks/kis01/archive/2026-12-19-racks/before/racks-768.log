@@ -1,0 +1,12 @@
+room dock
+room shield
+room weapons
+room shield
+room weapons
+after travel [[10, 'true', 'Red rack, 9 counters, spare'], [3, 'false', 'Blue rack, 3 counters, spare'], [7, 'true', 'Green rack, 6 counters, spare'], [3, 'false', 'Gold rack, 3 counters, spare'], [9, 'false', 'White rack, 9 counters, spare']]
+room weapons
+after reload [[10, 'true', 'Red rack, 9 counters, spare'], [3, 'false', 'Blue rack, 3 counters, spare'], [7, 'true', 'Green rack, 6 counters, spare'], [3, 'false', 'Gold rack, 3 counters, spare'], [9, 'false', 'White rack, 9 counters, spare']]
+room shield
+room dock
+counts and choices {'counts': [9, 3, 6, 3, 9], 'add': [1, 1, 0, 1, 1], 'started': True, 'helped': True, 'attempts': [{'add': [1, 0, 1, 0, 0], 'helped': False}, {'add': [1, 0, 0, 0, 0], 'helped': True}, {'add': [1, 1, 0, 1, 1], 'helped': True}], 'locked': True}
+PASS racks

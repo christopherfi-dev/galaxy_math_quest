@@ -141,6 +141,7 @@
 #rackDesk .supplyRack[aria-pressed=true]{background:#12334d;border-color:#abdfff}
 #rackDesk .supplyRack svg{width:85%;display:block;max-height:255px;aspect-ratio:64/162}
 #rackDesk .rackKeys{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:15px 0 7px}
+#rackDesk .rackReply{min-height:5em}
 #rackDesk .rackNote{color:#ffdf95;font-weight:600;min-height:1.5em}
 #rackDesk .rackNote:empty{min-height:0}
 #rackDesk .pairTip:not([hidden]){display:flex;align-items:center;gap:16px;color:#daf7ff;margin-top:9px}

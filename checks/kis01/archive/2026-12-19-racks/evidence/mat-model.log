@@ -1,0 +1,14 @@
+✔ same supply on the test shuttle and the pad, two weak sections (1.038204ms)
+✔ leave an incorrect idea in place with any tool, including an empty entry (2.188381ms)
+✔ a group replaces only the tapped section, with no overdraft (0.360443ms)
+✔ a child may deal first, correct one section and then change a guess (0.303314ms)
+✔ no unequal or unfinished distribution passes with a correct prediction (54.09692ms)
+✔ stale or broken drafts cannot invent tokens or complete the practice (0.430054ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.722161

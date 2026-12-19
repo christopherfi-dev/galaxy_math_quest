@@ -7,7 +7,7 @@ const cast={
  engine:{name:'Pip',look:2,x:1100,question:'“My tin rolled away again.”',answers:[
    ['What was inside?', '“Bolts. Now I have to find them all.”'],
    ['What are the pipes for?', '“The engine gets hot. Water in the pipes cools it.”']]},
- weapons:{name:'Nia',look:3,x:725,question:'“Ready to test the model ship?”',answers:[
+ weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']]},
  mess:{name:'Cadet',look:4,x:1280,question:'“Have you seen my other boot?”',answers:[
@@ -30,7 +30,10 @@ function startShift(id){
    // With a companion, keep the approach to the ship clear. The cadet
    // takes a short walk beside the nose instead of through the pair.
    const nose=id==='dock' && s.armFixed;
-   const start=nose?840:id==='dock'?759:640, stride=nose?3:id==='dock'?5:7;
+   // Nia tests the model ship. Even at the back of her path, her name
+   // must clear the wall and she must leave the rack approach open.
+   const start=nose?840:id==='dock'?759:id==='weapons'?734:640;
+   const stride=nose?3:(id==='dock'||id==='weapons')?5:7;
    const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=t>=77&&t<105?'back':'front';
    engine.setMates([{id:'worker',look:crew.look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);

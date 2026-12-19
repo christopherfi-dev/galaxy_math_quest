@@ -1,0 +1,13 @@
+room dock
+room nav
+room nav
+room power
+restored ['Board 1 of 2\n145', '0 of 2 rows lit', [['1 ten', 'true'], ['4 tens', 'true'], ['4 ones', 'false'], ['5 ones', 'false'], ['1 hundred', 'true'], ['1 one', 'false'], ['4 hundreds', 'false'], ['5 tens', 'false'], ['5 hundreds', 'false']], '3 connected']
+room power
+restored ['Board 2 of 2\n154', '1 of 2 rows lit', [['5 hundreds', 'false'], ['1 ten', 'false'], ['5 ones', 'false'], ['4 hundreds', 'false'], ['5 tens', 'false'], ['1 hundred', 'true'], ['4 tens', 'false'], ['1 one', 'false'], ['4 ones', 'false']], '1 connected']
+restored ['Board 2 of 2\n154', '1 of 2 rows lit', [['5 hundreds', 'false'], ['1 ten', 'false'], ['5 ones', 'false'], ['4 hundreds', 'false'], ['5 tens', 'false'], ['1 hundred', 'true'], ['4 tens', 'false'], ['1 one', 'false'], ['4 ones', 'false']], '1 connected']
+room nav
+room power
+restored ['Board 2 of 2\n154', '1 of 2 rows lit', [['5 hundreds', 'false'], ['1 ten', 'false'], ['5 ones', 'false'], ['4 hundreds', 'false'], ['5 tens', 'false'], ['1 hundred', 'true'], ['4 tens', 'false'], ['1 one', 'false'], ['4 ones', 'false']], '1 connected']
+room nav
+PASS circuit

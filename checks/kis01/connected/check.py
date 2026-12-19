@@ -482,6 +482,9 @@ def play(p,opts):
             def tap(i):
                 p.locator('.supplyRack').nth(i).tap()
             bench('Try it');photo('open')
+            def top_of_rack():
+                return p.locator('.supplyRack').first.bounding_box()['y']
+            y=top_of_rack()
             counts=[x[0] for x in snapshot()]
             assert counts==e('rehearsal.story.racks.counts')
             assert all(3<=x<=9 for x in counts)
@@ -496,12 +499,18 @@ def play(p,opts):
             assert 'start a new row' in p.locator('.rackNote').inner_text()
             btn('Help');assert snapshot()==first
             photo('hint');fits()
+            assert abs(top_of_rack()-y)<1
             btn('Back to the room');photo('shelf')
+            def shelf():
+                return p.locator('[data-prop="racks"]').inner_html()
+            wall=shelf()
             go('shield');go('weapons')
+            assert shelf()==wall
             bench('Keep practising');assert snapshot()==first
             photo('return');print('after travel',snapshot())
             p.keyboard.press('Escape')
             p.reload(timeout=45000);reset();room('weapons')
+            assert shelf()==wall
             bench('Keep practising');assert snapshot()==first
             print('after reload',snapshot());photo('reload')
             tap(ev);photo('undo')

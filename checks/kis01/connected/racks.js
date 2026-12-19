@@ -46,7 +46,9 @@ function rackDesk(){
    }
  }
  const controls=add(box,'div','rackKeys');
- const note=add(box,'div','rackNote');
+ const reply=add(box,'div','rackReply');
+ if(racks.locked)reply.hidden=true;
+ const note=add(reply,'div','rackNote');
  note.setAttribute('role','status');
  for(let i=0;i<5;i++){
    const el=add(bank,racks.locked?'div':'button','supplyRack');
@@ -62,7 +64,7 @@ function rackDesk(){
    controls.textContent='Both cannons can fire together.';
    return;
  }
- const tip=add(box,'div','pairTip');
+ const tip=add(reply,'div','pairTip');
  tip.hidden=true;
  tip.innerHTML=svg(circle(15,16,12,blue)+path('M37 16H63M55 9L63 16L55 23','none',white,3)+
    circle(85,16,12,blue)+circle(112,16,12,sun,white,2)+path('M105 16H119M112 9V23','none',ink,3),130,32);

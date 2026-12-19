@@ -1,0 +1,12 @@
+✔ one arrangement locks each legal set of five racks, only on request (107.88019ms)
+✔ every partial arrangement survives, including unmatched spares (1.930964ms)
+✔ reversing one mistake preserves the others and the earlier unassisted attempt (0.55482ms)
+✔ new racks have the old mix and impossible saves do not award a lock (2.455216ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.125094
