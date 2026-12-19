@@ -91,12 +91,85 @@ def play(p,opts):
         p.tap('[data-iv=use]')
         p.wait_for_timeout(420)
         btn('Use')
-        touch(spot)
+        if spot=='robot':edge(352,733)
+        else:touch(spot)
+    def reward():
+        finish_text()
+        p.locator('#gmqc-add').wait_for(state='visible',timeout=25000)
+        photo('card-'+str(e('S.cards.length')))
+        p.locator('#gmqc-add').tap(timeout=25000)
+        for _ in range(100):
+            if e('!GMQCards.isOpen() && !widget'):return
+            p.wait_for_timeout(100)
+        raise AssertionError('Card stayed open')
+    def body():
+        return e('''()=>{
+            const b=rehearsal.engine.roomEls.ks_shield.querySelector('[data-art="robot"]').getBoundingClientRect()
+            return [TS().rx,TS().ry,b.width,b.height,b.x,b.y].map(v=>+v.toFixed(2))
+        }''')
     reset()
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='cradle':
+        if opts.journey=='repair':
+            cards=e('S.cards.length')
+            go('shield');photo('before')
+            edge(352,733);photo('talk')
+            btn('Look at the arm');btn('Leave')
+            check('!rehearsal.story.armFixed && !TS().robotAwake')
+            go('dock');touch('wing');photo('handle')
+            btn('Open the small door');photo('find')
+            btn('Leave it here');finish_text()
+            p.reload(timeout=45000);reset()
+            check('rehearsal.story.wingOpen && !rehearsal.story.taken.wrench')
+            touch('calib');btn('Look under the wing');btn('Take the wrench')
+            use('wrench','stack')
+            check('rehearsal.story.taken.wrench && !rehearsal.story.ventOpen')
+            go('shield');before=body();print('before',before)
+            use('wrench','robot');p.wait_for_timeout(660)
+            check('rehearsal.story.armFixed && TS().robotAwake')
+            print('after',body());assert body()==before
+            photo('fixed')
+            await_count=e('S.cards.length');assert await_count==cards+1,await_count
+            reward()
+            p.tap('#acts');p.tap('#verbs [data-v=look]')
+            edge(352,733);btn('Leave')
+            use('wrench','robot');finish_text()
+            assert e('S.cards.length')==cards+1
+            go('dock');check('TS().robotRoom==="ks_dock"')
+            touch('calib');btn('Leave')
+            p.wait_for_timeout(650)
+            check('TS().rx>500 && rehearsal.story.taken.wrench')
+            check('rehearsal.engine.matesAt()[0].x > 1617')
+            photo('follow')
+            peer=e('rehearsal.engine.matesAt()[0]')
+            edge(peer['x'],peer['y']-peer['h']/2);btn('Leave')
+            touch('stack');photo('after-stack');btn('Leave')
+            p.reload(timeout=45000);reset()
+            check('TS().robotAwake && rehearsal.story.armFixed && rehearsal.story.taken.wrench')
+            assert e('S.cards.length')==cards+1
+        elif opts.journey=='vent':
+            cards=e('S.cards.length')
+            touch('dockvent');photo('vent');btn('Try to open it');btn('Leave')
+            touch('calib');btn('Look under the wing');btn('Open the small door');btn('Take the wrench')
+            finish_text();p.tap('#packBtn');photo('tools')
+            p.tap('[data-inv="kis:wrench"]');p.tap('[data-iv=use]');p.wait_for_timeout(420)
+            btn('Use');p.tap('#aim')
+            touch('dockvent');btn('Leave')
+            check('!rehearsal.story.ventOpen')
+            use('wrench','dockvent');photo('shelf');btn('Leave it here');reward()
+            check('rehearsal.story.ventOpen && !rehearsal.story.taken.ventchip')
+            p.reload(timeout=45000);reset()
+            touch('dockvent');btn('Take the dock star chip')
+            use('wrench','dockvent');finish_text()
+            check('rehearsal.story.taken.wrench && rehearsal.story.taken.ventchip')
+            assert e('S.cards.length')==cards+1
+            go('shield');use('ventchip','robot');finish_text()
+            check('!rehearsal.story.armFixed && rehearsal.story.taken.ventchip')
+            use('wrench','robot');reward()
+            assert e('S.cards.length')==cards+2
+            check('TS().robotAwake && rehearsal.story.taken.wrench')
+        elif opts.journey=='cradle':
             photo('arrival')
             check('document.querySelectorAll(".pad-light").length===5')
             check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,1370,755)')
@@ -306,7 +379,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor'])
+    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent'])
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)
     cfg=args.parse_args()

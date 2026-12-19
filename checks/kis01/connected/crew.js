@@ -27,10 +27,13 @@ function startShift(id){
    if(stopped && ticks)return;
    const t=reduced?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);
-   const start=id==='dock'?759:640, stride=id==='dock'?5:7;
+   // With a companion, keep the approach to the ship clear. The cadet
+   // takes a short walk beside the nose instead of through the pair.
+   const nose=id==='dock' && s.armFixed;
+   const start=nose?840:id==='dock'?759:640, stride=nose?3:id==='dock'?5:7;
    const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=t>=77&&t<105?'back':'front';
-   engine.setMates([{id:'worker',look:crew.look,name:crew.name,room:destination(id),x:crew.x,y,face}]);
+   engine.setMates([{id:'worker',look:crew.look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
    const sprite=engine.roomEls[destination(id)].querySelector('.mate img');
    if(sprite){
      const key='cadet_'+crew.look+'_'+(walking?'walk_'+(face==='front'?'F':'B')+'_'+(1+Math.floor(t/2)%4):face);
@@ -45,9 +48,10 @@ function greet(){
  const crew=cast[mouth()],engine=host.engine;
  const person=engine.matesAt().find(m=>m.id==='worker');
  if(!crew||!person||engine.busy||READ.open)return;
+ const nose=mouth()==='dock' && s.armFixed;
  const x=person.x+(person.x>1000?-168:168);
  paceHeld=true;
- engine.walkTo(x,person.y,()=>{
+ engine.walkTo(x,nose?918:person.y,()=>{
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
    tSay(crew.name+' '+crew.question,[...crew.answers.map(([q,a])=>[q,()=>tSay(a)]),['Leave',()=>{}]]);

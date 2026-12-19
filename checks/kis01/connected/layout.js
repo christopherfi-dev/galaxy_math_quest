@@ -1,7 +1,8 @@
 // All measurements use Tally's 2000 by 1125 room plane. A prop's last pair
 // is the point where the cadet stops. Its picture and tap box share one source.
 const layout={
- dock:{locker:[386,188,155,244,585,550],stack:[560,175,264,264,680,550],
+ dock:{wing:[1331,759,120,91,1040,819],dockvent:[389,90,160,122,525,532],
+   locker:[386,218,155,214,585,550],stack:[560,175,264,264,680,550],
    note:[1405,160,157,132,1470,520],loose:[574,670,182,158,840,795],
    calib:[1160,597,456,308,1040,819],jo:[1195,291,131,232,1108,535]},
  mess:{fridge:[396,114,195,331,585,555],bea:[624,152,192,279,702,552],
@@ -103,6 +104,7 @@ function floorPlan(){
      const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
      const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
+     if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
      if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
      if(key==='print')r.spots.unshift(p);else r.spots.push(p);
    }

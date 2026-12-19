@@ -17,6 +17,7 @@ const panel=()=>$('actions');
 function refresh(){
  if(!host)return;
  dockBlocks(plan.rooms.ks_dock);
+ paintArm();
  for(const [rid,el] of Object.entries(host.engine.roomEls)){
    if(plan.rooms[rid])drawFurniture(local(rid),el);
  }
@@ -87,7 +88,7 @@ function heldRows(){
  return GMQWorld.bagOrder(rows,'kis');
 }
 const badgeIcon=circle(50,50,41,sun)+label(50,64,'★',44);
-const symbols={magnet,mustard:jar,string:rect(29,20,43,63,paper,5)+rect(16,11,68,12,'#bc7745')+rect(16,78,68,12,'#bc7745')+many(6,i=>path('M22 '+(28+i*8)+'l56 4','none','#539bed',7))+path('M72 68Q96 71 92 92','none','#539bed',5),badge:badgeIcon,
+const symbols={wrench:wrenchIcon,ventchip:chipIcon,magnet,mustard:jar,string:rect(29,20,43,63,paper,5)+rect(16,11,68,12,'#bc7745')+rect(16,78,68,12,'#bc7745')+many(6,i=>path('M22 '+(28+i*8)+'l56 4','none','#539bed',7))+path('M72 68Q96 71 92 92','none','#539bed',5),badge:badgeIcon,
  key:circle(24,45,18,'none',sun,9)+path('M42 45H91V66M75 45V64','none',sun,9),
  card:rect(6,16,88,68,ice)+rect(8,28,84,15,ink)+circle(26,64,11,white),
  copy:family(false,s),keepsake:art('lost',{taken:{}}),chart:art('sky',s)};
@@ -98,10 +99,17 @@ plan.rooms.ks_store.spots.find(p=>p.id==='print').when=()=>!!s.curtain;
 plan.rooms.ks_club.spots.find(p=>p.id==='lost').when=()=>!s.taken.keepsake;
 const connection={
  inventory:true,
+ robot:robotHome,
+ onRobot:()=>workshopAction('robot'),
  mateTap:greet,
  walking:()=>{paceHeld=false},
  bind(api){
    host=api;
+   const a=api.world.state;
+   if(!s.armFixed || !plan.rooms[a.robotRoom] || !Number.isFinite(a.rx) || !Number.isFinite(a.ry)){
+     Object.assign(a,{robotRoom:robotHome.room,rx:robotHome.x,ry:robotHome.y,robotFlip:false});
+   }
+   a.robotAwake=!!s.armFixed;
    invAll=heldRows;
    const globalId=id=>window.document.getElementById(id);
    globalId('aim').onclick=()=>{selected=null;clearPick()};
@@ -130,6 +138,13 @@ const connection={
    }
  },
  command(text,select){
+   if(mouth()==='dock' && /^(?:open |look at |inspect )?(?:the )?(?:hatch|small door|wing door)$|^look under (?:the )?wing$/.test(text)){
+     select(host.world.here('wing'));return true;
+   }
+   if(host.world.state.robotRoom===host.world.state.room && /^(?:talk to |look at |look |inspect )?(?:the )?(?:repair )?robot$/.test(text)){
+     if(s.armFixed)return workshopAction('robot');
+     host.engine.walkTo(robotHome.x-132,robotHome.y+40,()=>workshopAction('robot'));return true;
+   }
    const m=text.match(/^(take|look at|look in|open|inspect|look) (?:the )?(.+)$/);
    if(!m)return false;
    const spot=room().spots.find(p=>(!p.exit||p.inspectable)&&p.name===m[2]&&(!p.when||p.when()));
@@ -137,6 +152,7 @@ const connection={
    select(spot);return true;
  },
  interact(p){
+   if(workshopAction(p.id))return true;
    if(mouth()==='dock' && p.id==='pushed'){present(()=>say(p.text));return true}
    if(!selected && mouth()==='dock'){
      const action={jo:meetJo,calib:inspectShip,stack:inspectBoxes}[p.id];

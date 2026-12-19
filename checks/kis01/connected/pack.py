@@ -16,6 +16,7 @@ def build(client=None,images=IMAGES):
     pictures={p.stem:'data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()
               for p in sorted(images.glob('cadet_[1234]_*.webp'))}
     assert 'cadet_1_front' in pictures
+    pictures['robot']='data:image/webp;base64,'+base64.b64encode((images/'robot.webp').read_bytes()).decode()
     pictures['dockShip']='data:image/webp;base64,'+base64.b64encode((here.parent/'story/ship.webp').read_bytes()).decode()
     header='<meta charset="utf-8">'
     assert html.startswith(header)
@@ -26,10 +27,16 @@ def build(client=None,images=IMAGES):
     once('function bgSrc(name, bigW) {','function bgSrc(name, bigW) { if(window.stationRooms?.[name])return window.stationRooms[name];')
     once('function sprSrc(name) {','function sprSrc(name) { if(roomArt[name])return roomArt[name];')
     once('const invPic = (t, size) => {','const invPic = (t, size) => { if(window.stationIcons?.[t.id])return stationIcons[t.id];')
+    # Keep the existing Tally companion trail. This wheeled robot has no
+    # jumping idle animation. Let a following robot yield taps to scenery.
+    once('S.robotFlip, S.robotAwake ? -Math.abs(Math.sin(performance.now() / 160)) * 6 : 0','S.robotFlip, 0')
+    once("var st = k === 'robot' ? [S.rx - 90, S.ry + 40]", "var st = k === 'robot' ? [S.rx - 132, S.ry + 40]")
+    once('var k = hitThing(x, y);', '''var k = hitThing(x, y);
+    if(k==='robot' && S.robotAwake && ROOMS[S.room].spots.some(sp=>(!sp.when||sp.when(S))&&inBox(x,y,sp.box)))k=null;''')
     controls='\n'.join((shared/f).read_text() for f in ('world.js','items.js','room-controls.js','shell.js'))
     # The story renders into a private template. The walking scene takes the
     # interaction panel only, so a room can never change via the paper links.
-    adapter="""const rehearsal=(function(){
+    adapter="""const rehearsal=(function(giveCard){
     const root=window.document.createElement('main');
     root.innerHTML='<header><h1></h1><button id="map"></button><button id="bag"></button></header><div id="scene"></div><div id="box"><p id="msg" role="status"></p><div id="actions"></div></div><nav></nav><button id="reset"></button><span id="save"></span>';
     const cache=Object.fromEntries([...root.querySelectorAll('[id]')].map(x=>[x.id,x]));
@@ -38,6 +45,7 @@ def build(client=None,images=IMAGES):
     """
     source_js='\n'.join((story/f).read_text() for f in ('rooms.js','art.js','lock.js','story.js'))
     for old,new in [
+      ('spec=definition()', 'spec=withWorkshop(definition())'),
       ("key='kis-between-flights-v1'", "key='kis-connected-story-01'"),
       ("b.onclick=fn;", "b.onclick=panel.id==='numbers'?fn:()=>present(fn);"),
       ("s.room=to;if(!s.seen.includes(to))s.seen.push(to);\n show();idle();", "goThere(spot.id);"),
@@ -45,8 +53,8 @@ def build(client=None,images=IMAGES):
       ('show();idle();\n\nfunction picture','function picture')]:
         assert source_js.count(old)==1,old
         source_js=source_js.replace(old,new)
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','connect.js'))
-    once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})();')
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','connect.js'))
+    once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html
 if __name__=='__main__':
     opt=argparse.ArgumentParser()

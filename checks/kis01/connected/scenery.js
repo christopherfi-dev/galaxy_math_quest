@@ -67,6 +67,7 @@ function drawFurniture(id,host) {
    node.innerHTML='<svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style="overflow:visible">'+inside+'</svg>';
    host.append(node);
  }
+ drawWorkshop(id,place);
  for(const [key,,type] of views[id]){
    const [x,y,w,h]=layout[id][key];
    let symbol=art(type,s);

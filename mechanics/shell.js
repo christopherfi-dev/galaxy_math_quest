@@ -130,8 +130,10 @@ function startWorld(spec, scene=null) {
     things[s.id]={room,x,y,h:300,img:sprite,stand:s.stand};
     ratio[sprite]=s.recipient.ratio;
   }
+  if(scene?.robot)things.robot=scene.robot;
   engine=GMQWorld.makeEngine(world,GMQRoomsMake,window.GMQ_ROOMS_HOST,{
-    save:store, spot:interact, things,ratio,thing:interact,
+    save:store, spot:interact, things,ratio,
+    thing:id=>id==='robot' && scene?.onRobot ? scene.onRobot() : interact(id),
     shut:id=>scene?.shut?.(id),
     ...(scene?.mateTap?{mateTap:scene.mateTap}:{}),
     walk(){scene?.walking?.();world.cancel();window.GMQ_ROOMS_HOST.walk();},
@@ -202,7 +204,16 @@ function startWorld(spec, scene=null) {
     if(direct && !current().edgeExit) return;
     const b=view.querySelector('.rm-stage').getBoundingClientRect();
     const x=(ev.clientX-b.left)*2000/b.width,y=(ev.clientY-b.top)*1125/b.height;
-    const hits=current().spots.filter(({box:[l,u,r,v]})=>x>=l&&x<=r&&y>=u&&y<=v);
+    const matches=current().spots.filter(({box:[l,u,r,v]})=>x>=l&&x<=r&&y>=u&&y<=v);
+    const hits=matches.filter(p=>!matches.some(detail=>detail.inside===p.id));
+    // A moving companion has no fixed spot. Give Look on its body to the
+    // same approach as an ordinary tap. Scenery still wins when following.
+    if(scene?.robot && state.robotRoom===state.room && !hits.length && !targetItem && verb==='look'){
+      const body=engine.roomEls[state.room].querySelector('[data-art="robot"]')?.getBoundingClientRect();
+      if(body && ev.clientX>=body.left && ev.clientX<=body.right && ev.clientY>=body.top && ev.clientY<=body.bottom){
+        clearPick();return;
+      }
+    }
     if(direct) {
       // The guest ignores the bottom 125 logical pixels. Extend only an
       // explicitly declared painted passage. No override for controls or walls.

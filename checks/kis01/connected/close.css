@@ -16,3 +16,12 @@
 .draft{transform-origin:8px 59px;animation:kisDraft 1.2s ease-in-out infinite alternate}
 @keyframes kisDraft{from{transform:rotate(-14deg)}to{transform:rotate(24deg)}}
 @media(prefers-reduced-motion:reduce){.draft{animation:none}}
+.spr[data-art="robot"]{overflow:visible}
+.repair-parts{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.repair-parts .arm{transform-origin:85px 68px;transform:rotate(72deg)}
+.repair-parts.fixed .arm{transform:rotate(-41deg)}
+@media(prefers-reduced-motion:no-preference){
+ .repair-parts .arm{transition:transform .55s ease-in-out}
+ .repair-parts .power-lamp{animation:lamp 1.3s ease-in-out infinite alternate}
+ @keyframes lamp{to{fill:#22ae8a}}
+}

@@ -38,7 +38,7 @@ function inspectPad(){
      ['Back',inspectPad],leave])],leave]);
 }
 function inspectShip(){
- const choices=[['Look at the pad',inspectPad]];
+ const choices=[['Look at the pad',inspectPad],['Look under the wing',wingDoor]];
  if(s.knowsKnock)choices.push(['Knock twice',()=>{
    s.knocked=true;save();signalJo();
    say('Tap, tap. Jo smiles and taps twice, too.');
