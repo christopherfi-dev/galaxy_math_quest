@@ -50,7 +50,7 @@ def build(spec, client=None):
     # Separate the rehearsal's storage and broadcast keys before the guest starts.
     html = html.replace('trail-demo-gmq-', 'gmq-rehearsal-' + spec['id'] + '-')
     data = json.dumps(spec, ensure_ascii=True).replace('<', r'\u003c')
-    code = '\n'.join((HERE / f).read_text() for f in ('world.js', 'shell.js'))
+    code = '\n'.join((HERE / f).read_text() for f in ('world.js', 'items.js', 'shell.js'))
     return html.replace(boot, code + '\nconst rehearsal = startWorld(' + data + ');')
 
 

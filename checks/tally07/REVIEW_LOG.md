@@ -822,3 +822,13 @@ The paired Chromium check matched 204 samples of a sideways walk and return, nor
 ### KIS-03 | Let the child interrupt a choice
 
 The book could respond behind an open Bag. The pending approach now pauses, and the child can redirect it after closing the Bag. Look under, behind and in resolve a selected target. The touch test uses Look under on the book, checks that the pass stays put, then checks decline, later pickup and recovery after reload. Placement, transfer, shared ownership and physical iPad use remain unverified.
+
+## 19 December 2026 | Where did I leave the lantern?
+
+### KIS-03 | Item decisions and recovery
+
+Conductor, shared two-room rehearsal. [Screen evidence and scope](../kis01/mechanics/items/README.md). In the original Tally guest at 048902c the left-bunk slippers stayed with the cadet after an attempt to put them under the left bench. On the bench worked. Pickup restored the pair. Giving to absent Nok kept the slippers with the cadet. The old starter rebuilt the Bag from every find. The new rules distinguish discovered, carried, placed and held by a local recipient.
+
+Checked both benches, the closed cockpit, an ambiguous bench command, cancelling, returning through a door, dropping on the floor, collecting via the picture and Actions, Use without giving, an interrupted offer, confirming and asking for the lantern back. The pass remains protected. Reload restored the correct owner in each tested situation. The first visual review caught the cadet obscuring the lantern and a recipient described only in words. Moved the standing point and used an existing cadet sprite and lantern as the test fixtures. The room now shows the lantern in the recipient’s hand.
+
+18 rules tests passed. Both standard and item journeys passed in touch Chromium at 1024 × 768 and 768 × 1024. The matched route retained all 204 Tally samples. No published game or class service changes. Still open for systems and play review are two similar possessions, enclosed storage, interrupted moves, live shared ownership and physical iPad observations. KIS-01–03 stay open.

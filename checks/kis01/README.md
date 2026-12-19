@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Item handling** · [Where did I leave the lantern?](mechanics/items/README.md)
+
 **Mechanics first** · [Compare walking, the doorway and the map](mechanics/README.md)
 
 **Shared mechanics** · [Build a world using Tally’s controls and movement](../../WORLD_MECHANICS.md)

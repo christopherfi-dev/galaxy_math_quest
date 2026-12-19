@@ -19,7 +19,6 @@ function startWorld(spec) {
   let engine;
   const store=()=>{
     if(!state.seen.includes(state.room)) state.seen.push(state.room);
-    state.pocket=Object.keys(state.taken);
     save();
   };
   // The existing shell reads room and inventory names from these registries.
@@ -29,9 +28,6 @@ function startWorld(spec) {
     TBOARD[id]=Object.fromEntries(Object.entries(edges[id]).map(([dir,s])=>[dir[0],s.exit.to]));
   }
   for (const [key,s] of Object.entries(world.items)) TPOCKET[key]=s.label;
-  INVW.splice(0,INVW.length,{w:'tally',here:()=>true,list:()=>state.pocket.map(k=>({
-    id:'tp:'+k, name:world.items[k].label, look:world.items[k].description || world.items[k].label
-  }))});
   hereWords=()=>widget ? [] : current().spots.filter(s=>!s.exit).map(s=>[s.name,s.name]);
   dirWords=()=>widget ? [] : Object.keys(edges[state.room]);
   caseLead=()=>current().readyHint && Object.values(edges[state.room]).every(s=>world.canPass(s.id))
@@ -96,10 +92,11 @@ function startWorld(spec) {
     const s=world.here(id);
     if (!s) return true;
     if (state.recovery) { recover(); return true; }
+    if (gear.offer(s)) return true;
     if (s.item && !state.taken[s.item]) {
       tOfferFind(s.item,'the '+s.label,s.text,()=>{
         if (!world.take(s.id)) return;
-        store(); drawBag(); tSay('You put the '+s.label+' in your bag.');
+        gear.changed(); tSay('You put the '+s.label+' in your bag.');
       });
     } else if (s.setback) {
       // A repeatable failure fixture, not the rules for a live battle.
@@ -116,19 +113,29 @@ function startWorld(spec) {
     engine.roomEls[state.room].append(marker);
   }
 
+  // A visible rehearsal recipient uses the same depth, shadow and hit testing as Tally.
+  const things={},ratio={...window.GMQ_ROOMS_HOST.ratio};
+  for (const [room,r] of Object.entries(rooms)) for (const s of r.spots) {
+    if (!s.recipient) continue;
+    const {sprite,base:[x,y]}=s.recipient;
+    things[s.id]={room,x,y,h:300,img:sprite,stand:s.stand};
+    ratio[sprite]=s.recipient.ratio;
+  }
   engine=GMQWorld.makeEngine(world,GMQRoomsMake,window.GMQ_ROOMS_HOST,{
-    save:store, spot:interact,
+    save:store, spot:interact, things,ratio,thing:interact,
+    walk(){world.cancel();window.GMQ_ROOMS_HOST.walk();},
     // Don't finish a pending pickup behind the Bag, or while answering a call.
     paused:()=>!!widget,
     arrive(id) {
       placeMarker();
       clearPick();
-      store(); drawWords();
+      store(); gear.draw(); drawWords();
       if (deckDialog?.open) renderDeck();
       tSay(rooms[id].name);
     }
   });
   TALLY.api=engine;
+  const gear=stationItems(world,engine,store);
   // Always use the same Tally door path as a direct tap. Never assign a destination here.
   function select(s) {
     if (!s || engine.busy || READ.open || state.recovery) return;
@@ -145,6 +152,7 @@ function startWorld(spec) {
     if (text==='hint') return tSay(caseLead());
     if (text==='call control') return tCall();
     if (['bag','inventory'].includes(text)) return invOpen();
+    if (gear.command(text)) return;
     const d=text.replace(/^(go|walk) /,'');
     if (Object.hasOwn(edges[state.room],d)) return select(edges[state.room][d]);
     const match=text.match(/^(?:(look at|look in|look under|look behind|look|inspect|open|go|take|use|sit|put|give) )?(?:the )?(.+)$/);
@@ -177,18 +185,31 @@ function startWorld(spec) {
     }
     if(widget?.kind==='tally') closeToy();
     const verb=$('cmd').value.trim();
-    if(!verb) return;
+    if(!verb && !targetItem) return;
     ev.stopImmediatePropagation();
     const b=view.querySelector('.rm-stage').getBoundingClientRect();
     const x=(ev.clientX-b.left)*2000/b.width,y=(ev.clientY-b.top)*1125/b.height;
     const hits=current().spots.filter(({box:[l,u,r,v]})=>x>=l&&x<=r&&y>=u&&y<=v);
-    if(hits.length===1) act(verb+' '+hits[0].name);
+    if(hits.length===1 && targetItem) gear.send(targetItem.k,targetItem.verb,hits[0]);
+    else if(hits.length===1) act(verb+' '+hits[0].name);
     else {clearPick();tSay('Tap one thing in the room.');}
   },true);
   touchDock();
   $('side').addEventListener('click',e=>{
     const b=e.target.closest('button');
-    if(b?.dataset.tp) {e.stopPropagation();if(!READ.open) invOpen('tp:'+b.dataset.tp);return;}
+    if(READ.open || widget || engine.busy) return;
+    if(['put','give','use'].includes(b?.dataset.v)) {
+      e.stopPropagation();
+      const verb=b.dataset.v;
+      clearPick();
+      delete document.body.dataset.tray;
+      $('acts').textContent='Actions ▾';
+      const choices=state.pocket.map(k=>[tPLabel(k),()=>gear.aim(k,verb)]);
+      if (choices.length) tSay('Choose something from your bag.',[...choices,['Cancel',clearPick]]);
+      else tSay('Your bag is empty.');
+      return;
+    }
+    if(b?.dataset.tp) {e.stopPropagation();invOpen('tp:'+b.dataset.tp);return;}
     if(b?.dataset.w) {e.stopPropagation();act(($('cmd').value.trim()||'look')+' '+b.dataset.w);}
   },true);
   // A recovery decision must survive a reload and cannot be dismissed by moving.
@@ -198,7 +219,7 @@ function startWorld(spec) {
   },true);
   engine.init();
   placeMarker();
-  store();drawStatus();drawWords();drawBag();
+  gear.changed();drawStatus();
   if(state.recovery) recover(); else tSay(current().name);
   return {world,engine};
 }

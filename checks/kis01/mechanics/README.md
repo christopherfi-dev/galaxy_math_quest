@@ -4,6 +4,8 @@
 
 **Keep new world and character production on hold.** These are two test rooms using Tally paintings. The playable KIS link still goes to the previous build.
 
+**Next comparison** · [Where did I leave the lantern?](items/README.md) covers placing, moving, dropping, giving and retrieving an item.
+
 ## Walking through one door
 
 The cadet walks right, returns, walks north through the back door and comes back south. On this route the two clients agreed at all 204 samples taken 50 milliseconds apart. The comparison checks feet, facing, room, walking, transition state, stride frame and the cadet’s height on screen.
@@ -36,7 +38,7 @@ The first starter map put two names side by side, even though the hall is north 
 
 ## What remains open
 
-1. Use the same rooms to test moving an item, finding it again after a reload, and trying to give it away. Check that an interruption cannot lose or duplicate it. Test agreed battle stakes separately from practice.
+1. Extend the single-item check to two similar objects and an enclosed container. Check for loss or duplication after an interrupted move. Test agreed battle stakes separately from practice.
 2. Check the route on a physical school iPad with a pupil. Watch where they tap and what they expect. Can they turn back and find the way without a spoken hint? Check zoom, rapid taps, reading time and walking with a second cadet.
 3. Keep the KIS 07 crate, wall and walking findings open until the actual KIS candidate passes the visual comparison. These screenshots cannot establish the geometry of a different painting.
 

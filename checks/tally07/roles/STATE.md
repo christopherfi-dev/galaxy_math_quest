@@ -1,4 +1,6 @@
-**Mechanics first** · [Touch findings, screen pairs and remaining checks](../../kis01/mechanics/README.md). Resume with interrupted actions, item ownership and physical touch evidence before world or character production.
+**Items** · [Lantern evidence](../../kis01/mechanics/items/README.md). One movable item, local recipient and reload checked. Keep multiplayer, more than one similar object, containers and physical touch open.
+
+**Mechanics first** · [Touch findings, screen pairs and remaining checks](../../kis01/mechanics/README.md). Resume with the remaining item and physical touch checks before world or character production.
 
 **Shared mechanics** · [Start a world with the Tally guest reference](../../../WORLD_MECHANICS.md). Use the pinned client. KIS-01–03 remain open. When production resumes, compare the first real Arrival Dock doorway against Tally and check the return trip.
 

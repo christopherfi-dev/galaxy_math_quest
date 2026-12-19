@@ -45,6 +45,12 @@
           && s.box[0]<s.box[2] && s.box[1]<s.box[3], 'Bad target '+s.id);
         check(s.name && (s.text || (s.exit && !s.requires)) && !(s.requires && !s.exit) && !(s.item && (!s.label || !s.empty))
           && [s.item,s.exit,s.setback].filter(Boolean).length<=1, 'Bad action '+s.id);
+        if (s.surface) check(['in','on'].includes(s.surface.how) &&
+          (s.surface.how==='in' || point(s.surface.base)) && !s.exit && !s.recipient && !s.setback, 'Bad surface '+s.id);
+        if (s.recipient) check(s.recipient.name && valid(s.recipient.sprite) && point(s.recipient.base) && point(s.recipient.hand)
+          && Number.isFinite(s.recipient.ratio) && s.recipient.ratio>0 && Array.isArray(s.recipient.accepts) && !s.exit &&
+          !s.item && !s.setback, 'Bad recipient '+s.id);
+        if (s.movable) check(s.item && valid(s.picture), 'Missing picture '+s.id);
         spots[s.id] = {room:id,spot:s};
         if (s.item) {
           check(!owns(items,s.item) && valid(s.item), 'Duplicate or invalid item '+s.item);
@@ -63,11 +69,15 @@
         }
       }
     }
+    for (const {spot:s} of Object.values(spots)) if (s.recipient) {
+      check(!owns(items,s.id) && s.recipient.accepts.every(k=>owns(items,k)&&items[k].movable),
+        'Bad recipient item '+s.id);
+    }
     for (const [from, exits] of Object.entries(edges)) for (const s of Object.values(exits)) {
       const e=s.exit;
       const back=Object.values(edges[e.to]).find(b => b.exit.to===from && b.exit.dx===-e.dx && b.exit.dy===-e.dy);
       check(back && e.enter.every((v,i)=>v===back.stand[i]), 'Mismatched return sill '+s.id);
-      check(!s.requires || owns(items,s.requires), 'Unknown key '+s.id);
+      check(!s.requires || (owns(items,s.requires) && !items[s.requires].movable), 'Unknown or movable key '+s.id);
     }
     // Keys in this format are permanent. Compute which rooms can actually be unlocked.
     const reachable = new Set([start]), found = new Set();
@@ -86,6 +96,90 @@
       && !Array.isArray(state.taken) && Object.keys(state.taken).every(k=>owns(items,k)&&state.taken[k]===true)
       && (state.recovery===null || (owns(spots,state.recovery) && spots[state.recovery].room===state.room
         && spots[state.recovery].spot.setback)), 'Unknown save. Preserve it for migration.');
+    // "Taken" remembers the discovery. A discovered item is in exactly one place.
+    // Existing guest saves predate the two location lists. Reject contradictions before saving.
+    const placed=state.placed ?? [], handed=state.handed ?? [];
+    const away=new Set(), occupied=new Set();
+    for (const [list,gift] of [[placed,false],[handed,true]]) {
+      check(Array.isArray(list),'Unknown save. Preserve it for migration.');
+      for (const p of list) {
+        const s=spots[p?.at];
+        const floor=!gift && p?.how==='floor' && p.at===null;
+        check((floor ? owns(rooms,p.room) && point([p.x,p.y]) : s && s.room===p.room && !occupied.has(p.at)) &&
+          owns(items,p.thing) && items[p.thing].movable &&
+          state.taken[p.thing] && !away.has(p.thing) &&
+          (floor || (gift ? s.spot.recipient?.accepts.includes(p.thing)
+            : s.spot.surface && s.spot.surface.how===p.how)),
+          'Unknown save. Preserve it for migration.');
+        away.add(p.thing);
+        if (!floor) occupied.add(p.at);
+      }
+    }
+    state.placed=placed;
+    state.handed=handed;
+    function held(k) {
+      return owns(items,k) && state.taken[k]===true &&
+        !placed.some(p=>p.thing===k) && !handed.some(p=>p.thing===k);
+    }
+    function syncBag() { state.pocket=Object.keys(state.taken).filter(held); }
+    syncBag();
+    function at(id) {
+      return [...placed,...handed].find(p=>p.at===id && p.room===state.room);
+    }
+    function problem(k,id,verb,how) {
+      const s=here(id);
+      if (!s || state.recovery) return 'You can’t do that here.';
+      if (!held(k)) return 'That item is no longer in your bag.';
+      if (!items[k].movable) return 'Keep the '+items[k].label+'. You still need it.';
+      if (verb==='give') {
+        if (how && how!=='to') return 'Choose who to give it to.';
+        if (!s.recipient) return 'Choose someone here to give it to.';
+        if (!s.recipient.accepts.includes(k)) return 'They hand it back to you.';
+      } else if (verb==='put') {
+        if (!s.surface) return s.blocked || 'There is no place to put it there.';
+        if (how && how!==s.surface.how) return 'Try “'+s.surface.how+' the '+s.name+'” instead.';
+      } else return 'Choose Put or Give first.';
+      if (at(id) || (s.item && !state.taken[s.item])) return 'That place is already in use.';
+      return null;
+    }
+    // A proposal lives only while the child is choosing. A second proposal or a
+    // changed inventory invalidates it, even if the same thing comes back later.
+    let pending=null;
+    function cancel() { pending=null; }
+    function propose(k,id,verb,how) {
+      cancel();
+      const error=problem(k,id,verb,how);
+      if (error) return {error};
+      const room=state.room;
+      const choice={commit(){
+        if (pending!==choice) return false;
+        cancel();
+        if (state.room!==room || problem(k,id,verb,how)) return false;
+        const p={thing:k,room,at:id};
+        if (verb==='give') handed.push(p);
+        else placed.push({...p,how:here(id).surface.how});
+        syncBag();
+        return true;
+      }};
+      pending=choice;
+      return choice;
+    }
+    function drop(k) {
+      if (state.recovery || !held(k) || !items[k].movable) return false;
+      cancel();
+      const {room,x,y}=state;
+      placed.push({thing:k,room,at:null,how:'floor',x,y});
+      syncBag();
+      return true;
+    }
+    function retrieve(p) {
+      if (!p || state.recovery || state.room!==p.room || (!placed.includes(p) && !handed.includes(p))) return false;
+      const list=placed.includes(p)?placed:handed;
+      cancel();
+      list.splice(list.indexOf(p),1);
+      syncBag();
+      return true;
+    }
     const positions=deckLayout(start,edges);
     function deck() {
       const visible=Array.from(positions.keys()).filter(id=>!rooms[id].mapHidden || state.seen.includes(id) || state.room===id);
@@ -114,12 +208,15 @@
     function take(id) {
       const s=here(id);
       if (!s?.item || state.recovery || state.taken[s.item]) return false;
+      cancel();
       state.taken[s.item]=true;
+      syncBag();
       return true;
     }
     // For a new, non-staked practice encounter. Existing battle/travel rules own their consequences.
     function fail(id) {
       if (!here(id)?.setback || state.recovery) return false;
+      cancel();
       state.recovery=id;
       return true;
     }
@@ -129,12 +226,13 @@
       state.recovery=null;
       return {id,choice};
     }
-    return {state,rooms,items,edges,deck,here,canPass,take,fail,resolve};
+    return {state,rooms,items,edges,deck,here,canPass,take,held,at,problem,propose,cancel,drop,retrieve,fail,resolve};
   }
   // Tally's findPath can snap or call a continuation after failing. Reject bad authored endpoints before play.
   function verifyRoutes(world, engine) {
     for (const [id,r] of Object.entries(world.rooms)) {
       const targets=[[r.start.x,r.start.y], ...r.spots.map(s=>s.stand)];
+      for (const p of world.state.placed) if (p.room===id && p.how==='floor') targets.push([p.x,p.y]);
       if (id===world.state.room) targets.push([world.state.x,world.state.y]);
       for (const exits of Object.values(world.edges)) for (const {exit:e} of Object.values(exits))
         if (e.to===id) targets.push(e.enter,e.walkIn);
