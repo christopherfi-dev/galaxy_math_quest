@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Room guide** · [12 locations and their interactions](discoveries/field-guide/README.md) · [13-page linked PDF](discoveries/field-guide/KIS-rooms.pdf) · [The fourth mug and the photograph](discoveries/README.md)
+
 **Room and art planning** · [15 job placements](discoveries/ROOMS.md) · [A card on the floor](discoveries/README.md) · [Gemini plan and first pack](discoveries/ART.md)
 
 **Whole station** · [What each job can show and three lost checkpoints](flight-checks/REVIEW.md) · [Practice flight in four bays](flight-checks/README.md) · [Teacher sheet](flight-checks/observation.pdf)

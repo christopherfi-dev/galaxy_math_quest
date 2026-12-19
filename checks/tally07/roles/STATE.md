@@ -1,3 +1,5 @@
+**Crew and room review** · [12-location guide and 42 original object keys](../../kis01/discoveries/field-guide/README.md) · [Mug and photograph](../../kis01/discoveries/README.md). Breakfast before or after discovery, invitation deferred and Survey note changed in the picture trial. Keep real Tally movement, help and classroom evidence separate. Next check three Mess approaches with temporary positions and two cadets.
+
 **Room proposals** · [Placements](../../kis01/discoveries/ROOMS.md) · [Optional discovery](../../kis01/discoveries/README.md) · [First art brief](../../kis01/discoveries/ART.md). Preserve the chart route, graduation and separate story state. Test the shelf before committing to a Trophy Room. Validate Crew Mess paths and object states before a production art batch.
 
 **Whole station** · [15 jobs and return tests](../../kis01/flight-checks/REVIEW.md) · [Practice flight](../../kis01/flight-checks/README.md). The original guest lost the token mat, rack changes and accepted board. In-memory guest trial recovered all three. Verify on the editable candidate and in class before closing KIS-02. No release changes.

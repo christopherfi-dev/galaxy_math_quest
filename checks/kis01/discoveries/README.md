@@ -1,5 +1,31 @@
 # Between flights • What will a cadet notice?
 
+[Room-by-room guide](field-guide/README.md) · [Linked mobile PDF](field-guide/KIS-rooms.pdf) · [Object inventory](field-guide/inventory.csv)
+
+## A place in the picture
+
+Bea puts four mugs back on the shelf. Yours is still in paper. Choose a design, or leave it wrapped. Go away and come back. Does your eye go to the mug you picked?
+
+[<img src="mug.png" width="290" alt="Bea recognises the pilot’s fish mug">](mug.png) [<img src="chairs.png" width="290" alt="The photograph behind the curtain has a detail that can be noticed at breakfast">](chairs.png)
+
+<details>
+<summary>Try the other order and see the photograph change</summary>
+
+Look behind the poster in Shield and turn on the lamp. Move the separate crate at Arrival and go down. Or move the crate first and see what happens without light. Follow the boot prints and pull back the curtain. Tap the small photo. The pilot can leave it, take a copy or return for it. The original stays there.
+
+Look at the people and mugs before saying anything. The picture shows Jo in the cooking pot, Pip and Nia. Bea was holding the camera. A pilot who noticed the photo can ask Bea directly, even before talking to Jo. Try “Maybe later” and come back. If the pilot invites her, Bea uses a timer so everyone can get into the picture. The story makes a brief jump to the old chairs. No real camera, pupil likeness or new card is used. The pilot in the sketch is a stand-in.
+
+[<img src="together.png" width="300" alt="The new picture includes Bea and the pilot. The original remains available.">](together.png)
+
+This route is independent of Jo’s lost card, the chest and the original badge. A question about one photo must never displace a pending gift or force a child to accept it.
+
+</details>
+
+**A reason to revisit Survey.** Inspect Kit’s breakfast print or start with the sealed jar in Survey. Tilt the jar, ask Sal about the shore and leave one of three notes. Visit another room, reload, return and change the note. The child can ask whether the water is safe. One sample cannot answer that question.
+
+[Breakfast and Survey checks](breakfast.py) ran in Chromium at 390 × 760, 1024 × 768 and 768 × 1024. Covered all three mug designs across the runs, an early refusal and late arrival, both orders of lamp and crate, photo copy taken and left, invitation deferred, new and old pictures, later badge pickup and revised note. The permanent station game still needs the actual walk, second player, narration and physical tablet review.
+
+
 [Place the 15 jobs](ROOMS.md) · [Art plan and Gemini briefs](ART.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **Proposed design.** Try nine public rooms. Three jobs move. The Mess can be worth visiting without a test. One optional story asks whether a child can work out who dropped a card. Neither the story nor the extra room has been approved for production.
@@ -51,7 +77,7 @@ The strongest moment is recognising the owner from a detail the child noticed el
 
 ## What the trial does
 
-[Local picture story](index.html) with original sketch art. Choose neighbouring rooms, touch the pictures, look in the Bag, choose **Use**, then tap a person or object. The trial uses shared map, pickup, ownership and handoff code. Room changes are page turns. The sketches show what to test before painting anything. No walking, production character animation, classroom save, real card issue or launch sequence. Cargo uses the actual crate amounts and a separate typed total. The other 14 jobs preview possible dialogue only. Earlier [practice flights](../flight-checks/README.md) exercise selected maths.
+[Local picture story](index.html) with original sketch art. Choose neighbouring rooms, touch the pictures, look in the Bag, choose **Use**, then tap a person or object. The trial uses shared map, pickup, ownership and handoff code. Room changes are page turns. The sketches show selected objects. The guide also lists proposed interactions outside this trial. No walking, production character animation, classroom save, real card issue or launch sequence. Cargo uses the actual crate amounts and a separate typed total. The other 14 jobs preview possible dialogue only. Earlier [practice flights](../flight-checks/README.md) exercise selected maths.
 
 To make one standalone review file from this folder, run `python3 -B pack.py /tmp/KIS-Between-flights.html`. To run the touch checks use `python3 -B check.py` with Chromium and Python Playwright. From the root use `node --test mechanics/world.test.js` for shared state checks. The demo keeps a separate browser save. Start over clears only the story trial.
 

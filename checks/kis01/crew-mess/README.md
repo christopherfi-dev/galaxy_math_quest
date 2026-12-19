@@ -1,5 +1,7 @@
 # A place at breakfast
 
+[New linked room guide](../discoveries/field-guide/README.md) · [Remember the mug and invite Bea](../discoveries/README.md). The later picture trial exercises both discovery orders. The walking, reading and first-impression questions remain open.
+
 Marc chose B for KIS. Use short exchanges with optional questions. The scene and wording below are a proposal. The first question for a playtest is whether a child wants to return to something they chose.
 
 ## Come in or keep walking

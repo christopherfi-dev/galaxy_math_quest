@@ -34,7 +34,7 @@ def run(browser,width,height):
                const r=document.querySelector('main').getBoundingClientRect();
                return {x:r.x,y:0,width:r.width,height:Math.ceil(r.height)}
             }"""))
-    assert e('Object.keys(jobs).length===15 && Object.keys(names).length===10')
+    assert e('Object.keys(jobs).length===15 && Object.keys(names).length===12')
     assert e('Object.entries(jobs).every(([id,[part]])=>Object.values(views).flat().filter(x=>x[0]===id).length===1&&Object.values(jobs).filter(j=>j[0]===part).length===3)')
     tap('#map');snap('map')
     assert e("document.querySelectorAll('#deck div').length===9&&!document.body.innerText.includes('Trophy Room')")
