@@ -661,3 +661,29 @@ Observe whether pupils can explain the division, regrouping, two safe routes and
 ### TLY-23 | Ground contact
 
 The KIS loose crate now has a shadow following its angled base. Check before and after pushing it at both zoom levels. The separate Tally report still needs the exact room and object. No Tally shadow change.
+
+## 19 December 2026 | KIS 06 full blind flight and private KIS 07 comparison
+
+One fresh AI pilot used the visible game with touch and keyboard input, without code, answers or a route. The 167 captures cover all 15 tasks, 15 cards, five fitted parts and departure to the first asteroid belt. Two of 24 secrets were found. Screen numbers below refer to the unchanged KIS 06 export at 694b0ff. KIS 07 was checked separately with local Chromium and synthetic saves. The private source and test checklist are at 560ec55. No classroom or live release is implied.
+
+### KIS-01 | Take, leave and come back
+
+Open the dock locker, then open My ship. On screens 19–20 the magnet appeared over the cadet and the secret count changed. The player moved on. At the grate the Bag was empty (50–51). On return the player took the magnet and used it to retrieve the key card (88–93). Moving the poster or finding the bolt could also bypass a clear decision.
+
+The owner requires an explicit Take or Leave choice whenever a portable item is discovered. The private revision asks on the reading card itself and keeps the unanswered question across reload. A secret count need not mean an item is in the Bag. The magnet and the cadet now occupy separate positions. Synthetic checks exercised 12 sources, both chair searches, leaving, re-offering and collecting once. The locker check also covered a reading delay, reload, Enter, a background tap and walking back. Verify with a pupil, including a reward arriving during a choice, older saves and all optional chains.
+
+### KIS-01 | Tally as the interaction reference
+
+The pilot looked for Weapons Coding under Cannon and opened Emergency Power while looking for Power Allocation (73, 133). My ship and room labels now use the same task names. The next door is named explicitly and the map explains how to resume walking. Fixed scenery received individual responses. The power cable first selected the battery during testing. The revised hit areas passed a repeat of all 17 scenery probes, all 15 labels and both container views.
+
+Both loaded stations showed the same dock, More menu, sound and music controls. The shared action order matched with Push added at KIS for the chair and crate. Repeat on iPad with the keyboard, zoom, moving cadet, robot, a change of direction and items placed on furniture. Compare every visible prop in each state, including the tunnel and store. Preserve the Tally checklist when either station changes. The interface outside the station still changes at the shuttle and Deep Space.
+
+### KIS-02 | Reward sequence and first flight
+
+The pilot installed the Nova Shield, Standard Reactor, Standard Arsenal, Standard Navigator and Proton Generator. The last draw was visible before fitting on screens 153–154. The launch console recalled Iris and nine units, declined an unsuitable key card and allowed departure. On screens 164–166 the instructions skipped the timed belt before Voltara. The revised first launch names the crossing, 10 correct answers and two minutes. Check pupil understanding before Go. The blind run stopped there. The next challenge, battles and later planets were outside this run.
+
+### KIS-03 | Choosing a route, then distributing power
+
+After testing one flight, remaining route buttons changed position. The pilot selected Azure by accident. They tested all five routes, identified two safe flights and chose Iris with nine units over Amber with six (95–114). KIS 07 keeps five positions, disables completed routes and retains the final comparison. Automated checks compared positions before and after one result at 1024 and 390 pixels wide. Check time, fatigue, label visibility and pupil reasoning at every stop on iPad.
+
+Opening the block quantity menu led to an accidental exit (145–147). The pilot returned to their saved bins and finished with single taps. Feedback recognised ten hundreds for one thousand. The private revision adds plus and minus controls, preserves the selector and numbers each bay task by the player's progress. The quantity controls, overdraw refusal, return and completion were exercised with touch. Keep the reading pause. Check whether pupils can use it, return to unfinished tasks, explain the regrouping and follow the cargo requirements without coaching. No finding is closed by this pass.
