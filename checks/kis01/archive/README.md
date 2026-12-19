@@ -32,6 +32,10 @@ The wall-mounted rocket looked like a model. The [first attempt](2026-12-19-crad
 
 At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f57936ff52cd40135b6c15452a480d7e96e1) the [guest walk](2026-12-19-wrench/KIS-Wrench.html) joins the optional tool to the existing vent and robot jobs. See [Tally's pocket, the two failed placements and the repair](../arrival/WRENCH.md), [source](../connected/workshop.js), [evidence](2026-12-19-wrench/evidence/) and [manifest](2026-12-19-wrench/files.tsv).
 
+## 19 December 2026 · What can a pilot do in Shield Bay?
+
+[5b66d97](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5b66d976f24706a4d69d2fc5cace9055849808f1) connects the earlier flight examples to two pieces of equipment. [Compare the walk and student reasoning](../shield/README.md) · [Source](../connected/shield.js) · [Full guest](2026-12-19-shield/KIS-Shield.html) · [Manifest](2026-12-19-shield/files.tsv). The earlier screens ended at instructions. The first comparison drawing misaligned the cells. Both are preserved in [earlier evidence](2026-12-19-shield/before/).
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Shield Bay at `5b66d97`** · [Playtest pictures and teaching notes](shield/README.md) · [Download the full guest](archive/2026-12-19-shield/KIS-Shield.html). The two practice screens now work inside the walking study. Includes the wrench and robot.
+
 **Wrench study at `f307f57`** · [Comparisons and tests](arrival/WRENCH.md) · [Download the local guest](archive/2026-12-19-wrench/KIS-Wrench.html). Includes two optional guest cards. The public games are unchanged.
 
 **Dock comparison** · [Tally, the shelf and the floor cradle](arrival/CRADLE.md) · [Download the new walk](archive/2026-12-19-cradle/KIS-Dock.html).

@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Shield Bay at `5b66d97`** · [Playtest pictures and teaching notes](../shield/README.md) · [Download the full guest](../archive/2026-12-19-shield/KIS-Shield.html). The two practice screens now work inside the walking study. Includes the wrench and robot.
+
 **Wrench study at `f307f57`** · [Comparisons and tests](../arrival/WRENCH.md) · [Download the local guest](../archive/2026-12-19-wrench/KIS-Wrench.html). Includes two optional guest cards. The public games are unchanged.
 
 **Floor cradle at `f7dad12`** · [Evidence and remaining questions](../arrival/CRADLE.md) · [Download the exact walk](../archive/2026-12-19-cradle/KIS-Dock.html). The ship uses [the original story image](../story/ship.webp). Pilot and landing gear are temporary. The example gives no credit. The earlier results below are identified by revision.
@@ -63,6 +65,10 @@ That early walk also exposed a bug. It allowed entry in the dark. We restored th
 
 All four journeys passed with the guest reading guard on. Across them we exercised both directions of all 13 ordinary links and the additional ladder. The shared suite passed 27 cases and the starter walk passed in both orientations. The separate Tally versus starter movement comparison matched 204 samples. That comparison covers the shared walker. The fit against KIS 07’s paintings remains open.
 
+## Repeat the Shield comparison
+
+For the two older walks use the current checker with the archived wrench guest and `--prior`. Pass `solo --width 1024` or `pair --width 768`. The option expects instructions only. The current guest uses the opposite widths for these walks. Both current maths journeys also run at both widths. The [reference](reference.py) starts a local Tally guest in Entry. The [practice](shield.js) uses the arrays and rock picture in [flight school](../flight-checks/index.html). Keep that source beside the walking study.
+
 ## Repeat the Arrival tests
 
 Run the commands below for the current walk. To reproduce `732730d`, use the instructions and scripts at that revision instead. The **jo** route asks about the first ship and the taps, answers Jo and returns after reload. **past** ignores Jo, crosses all three exits both ways, inspects the ship and the moved crate and checks the dark steps. **boxes** tries a wrong code, leaves, reads the paper, inspects the shelf and returns for the magnet. **arrays** supplies six synthetic saves and counts the drawn boxes before opening the locker. It also puts a returning cadet on a formerly clear patch of floor to verify the move to safe feet. These tests exercise behaviour. Only a person can tell us what they noticed and why.
@@ -84,11 +90,15 @@ node "$root/mechanics/world.test.js"
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
+  for task in waves share
+  do
+    python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
+  done
 done
-for job in repair vent oldfloor jo past boxes arrays passage people flight keys
+for job in solo pair repair vent oldfloor jo past boxes arrays passage people flight keys
 do
   case "$job" in
-    vent|jo|boxes|people|keys) width=768 ;;
+    solo|vent|jo|boxes|people|keys) width=768 ;;
     *) width=1024 ;;
   esac
   python3 -B check.py "$work/connected.html" "$job" --out "$work/evidence/$job" --width "$width"

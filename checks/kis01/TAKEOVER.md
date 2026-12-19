@@ -1,12 +1,20 @@
 # Take over KIS Station 07
 
-## Current wrench study · 19 December 2026
+## Current Shield Bay study · 19 December 2026
+
+[Compare the screens and walks](shield/README.md) · [Exact offline guest](archive/2026-12-19-shield/KIS-Shield.html) · [Rebuild and repeat](connected/README.md) · [History](archive/README.md)
+
+Continue as Conductor on `codex/tally-build-07`. The build at `5b66d97` includes the wrench guest and adds practice to both Shield screens. A child can do either first and leave mid-answer. These fixed examples give no credit. The two optional guest rewards for repair and vent are independent. The original release and pupil data remain unchanged. Read AGENTS.md and the current review before work. Save every deliverable to GitHub and verify the push.
+
+**Next comparison** · At the five lights on the ship, test leaving Shield Calibration for help with a partly built group and a number entered. Restore the same tokens, entries and selected tool. Preserve the distinction between predicting a share and showing it. Use [the old failure](flight-checks/REVIEW.md#leaving-for-help) and the [floor study](arrival/CRADLE.md). Keep the wrench, Jo’s reply and walking past available. KIS-01–03, editable KIS 07 recovery and pupil and iPad checks stay open.
+
+## Previous wrench study · 19 December 2026
 
 [Read the visual comparison](arrival/WRENCH.md) · [Exact guest](archive/2026-12-19-wrench/KIS-Wrench.html) · [Repeat](connected/README.md) · [History](archive/README.md)
 
 Continue as Conductor on `codex/tally-build-07`. At `f307f57` the guest can leave the wrench, open the optional vent and tighten a talking robot's arm. Keep the robot powered and in place. Retain the local cadet's route by the nose when the robot follows. Earlier walks hid the companion or covered a box. Review the right door arrow at actual size. Tally uses side choices in landscape. Check the short panel below the room with real pupils before settling that choice.
 
-Next compare Shield with and without the companion. Check the floor grate, key and shield activity. Keep KIS-01–03 open, preserve all rewards and save each deliverable to GitHub. No release changes, real iPad or pupil sign-off. The original editable KIS 07 bundle is still missing.
+The next task at that point was to compare Shield with and without the companion. Check the floor grate, key and shield activity. Keep KIS-01–03 open, preserve all rewards and save each deliverable to GitHub. No release changes, real iPad or pupil sign-off. The original editable KIS 07 bundle is still missing.
 
 ## Previous Dock study · 19 December 2026
 

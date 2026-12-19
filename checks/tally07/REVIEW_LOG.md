@@ -938,3 +938,9 @@ Two final Chromium touch runs with reading enabled covered the wing, front light
 **KIS-01–03 remain open.** The Conductor compared the [Tally suit, KIS 07 repair and guest at f307f57](../kis01/arrival/WRENCH.md). The powered robot speaks first. Tightening its bolt lifts the arm. The body retained its position and dimensions in the landscape run. Two earlier returns passed movement checks but obscured the robot or the stack. The walking cadet now keeps to the ship’s nose on that return.
 
 Five touch runs covered repair, vent, both Dock orientations and the locker. The Tally reference declined the key card. Both starter orientations and 28 shared checks passed. [Evidence](../kis01/archive/2026-12-19-wrench/evidence/). Verify the right door, companion taps, language and actual discovery with pupils. The original public build has not changed.
+
+## 19 December 2026 | Can a pilot leave a partly balanced shield?
+
+**KIS-01–03 remain open.** At f307f57, both routes reached the card, key and two equipment previews. The Conductor saw three rows of four on the wall where the earlier flight showed four rows of three. [The new study at 5b66d97](../kis01/shield/README.md) draws the actual wave and connects both practices. A first drawing made the extra cell difficult to match because the rows started at different positions. Both now align.
+
+[Six final Chromium runs](../kis01/archive/2026-12-19-shield/evidence/) covered both jobs at both widths plus the two optional item routes. After Help, travel and reload, two moves and the entered 1 survived in the grid. Wave two retained the entered 6. The 28 shared checks passed. A correct repeated total is insufficient to infer a strategy. Check pupils’ explanations, real iPad reach and the same interruption on the five-part ship mat. No release, marks or original repair claim.

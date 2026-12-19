@@ -1,5 +1,7 @@
 # KIS flight school • What does the pilot know?
 
+**Shield Bay at `5b66d97`** · [Playtest pictures and teaching notes](../shield/README.md) · [Download the full guest](../archive/2026-12-19-shield/KIS-Shield.html). The two practice screens now work inside the walking study. Includes the wrench and robot.
+
 [All 15 jobs and station checks](REVIEW.md) · [Teacher sheet](observation.pdf) · [Power Bay](../power/README.md) · [Cargo](../navigation/README.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **Keep the 15 jobs.** Give the pilot more control over what the equipment does. Start with a child choosing a throw and deciding how much power goes to each cannon. The current game supplies the share. Watch whether the child can predict a second solution.

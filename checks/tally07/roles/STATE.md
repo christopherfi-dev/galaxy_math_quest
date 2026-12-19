@@ -1,3 +1,5 @@
+**Shield Bay at `5b66d97`** · [Evidence and pupil questions](../../kis01/shield/README.md) · [Resume](../../kis01/TAKEOVER.md). Both practice screens preserve unfinished work. Next check the five lights at the ship. Guest only. KIS-01–03 remain open.
+
 **Wrench at `f307f57`** · [Compare Tally and KIS](../../kis01/arrival/WRENCH.md) · [Resume](../../kis01/TAKEOVER.md). Test Shield interactions with and without the robot. Guest only. Keep KIS-01–03 open.
 
 **Dock at `f7dad12`** · [Screenshots, guest build and tests](../../kis01/arrival/CRADLE.md). The floor trial has the original ship on a pad with five lights, Jo holding a screen and a local cadet. Next compare the optional wing door and wrench without spoiling the discovery. Keep KIS-01–03, student observations and live peers open. Continue archiving all deliverables on GitHub.
