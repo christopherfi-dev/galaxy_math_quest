@@ -61,7 +61,7 @@ def build(client=None,images=IMAGES):
     picture=practice[practice.index('function stars('):practice.index('function sectors(')]
     arrays=[dict(rows=int(r),width=int(w)) for r,w in pairs]
     adapter+='const formations='+json.dumps(arrays)+';'+picture
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','connect.js'))
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html
 if __name__=='__main__':

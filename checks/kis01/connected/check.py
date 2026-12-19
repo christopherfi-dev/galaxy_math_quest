@@ -466,6 +466,68 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey=='circuit':
+            cards=e('S.cards.length')
+            go('nav')
+            touch('nav_power');photo('gate');room('nav')
+            check('!rehearsal.story.loaded && !rehearsal.story.circuit')
+            touch('cargo')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
+            p.locator('#actions input').fill('30');btn('Weigh')
+            check('rehearsal.story.loaded')
+            go('power');photo('dark')
+            def board(action='Keep practising'):
+                touch('board');btn(action)
+                check('document.querySelector("#closeLook").open')
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+            def view():
+                return p.locator('#circuitDesk').evaluate('''el=>[
+                  el.querySelector(".targetNumber").innerText,el.querySelector(".runway svg").ariaLabel,
+                  [...el.querySelectorAll(".plug")].map(x=>[x.innerText,x.ariaPressed]),
+                  el.querySelector(".plugCount").textContent]''')
+            def plug(name):
+                p.locator('#circuitDesk').get_by_role('button',name=name,exact=True).tap()
+            def match():
+                number=p.locator('.targetNumber strong').inner_text()
+                return [digit+' '+word+('' if digit=='1' else 's') for digit,word in zip(number,['hundred','ten','one'])]
+            def check_state(current):
+                assert view()==current,(view(),current)
+                print('restored',current)
+            board('Try it');photo('first')
+            first=view();correct=match()
+            wrong=next(label for label,_ in first[2] if label not in correct)
+            for label in [wrong,*correct[:2]]:plug(label)
+            btn('Switch on');photo('miss')
+            check('rehearsal.story.circuit.solved===0 && rehearsal.story.circuit.boards[0].attempts.length===1')
+            miss=view()
+            plug('Help');assert view()==miss
+            check('!rehearsal.story.circuit.boards[0].attempts[0].helped')
+            photo('hint')
+            p.keyboard.press('Escape');board();check_state(miss)
+            plug(correct[2]);btn('Switch on')
+            check('rehearsal.story.circuit.solved===0 && rehearsal.story.circuit.boards[0].attempts.length===1')
+            plug(wrong);btn('Switch on')
+            check('rehearsal.story.circuit.solved===1 && rehearsal.story.circuit.boards[0].attempts[1].helped')
+            photo('second')
+            good=match()
+            assert len(set(good)&set(correct))==1
+            plug(good[0]);one=view();photo('before')
+            assert one[3]=='1 connected'
+            p.reload(timeout=45000);reset();room('power');photo('one-row')
+            board();check_state(one);photo('reload')
+            plug('Help');check_state(one);plug('Hide help')
+            btn('Back to the room');go('nav');go('power')
+            board();check_state(one);photo('return')
+            plug(good[2]);btn('Switch on')
+            check('!rehearsal.story.circuit.boards[1].attempts.length')
+            plug(good[1]);btn('Switch on');photo('lit')
+            check('rehearsal.story.circuit.solved===2 && rehearsal.story.circuit.boards[1].attempts[0].helped')
+            btn('Back to the room');photo('room-lit')
+            p.reload(timeout=45000);reset();board('Look back')
+            check('document.querySelectorAll(".wireReport").length===2 && !document.querySelector(".plug")')
+            assert e('S.cards.length')==cards
+            btn('Back to the room');go('nav')
+            check('rehearsal.story.loaded && rehearsal.story.circuit.solved===2')
         elif opts.journey=='flight':
             p.tap('#deckMap')
             p.wait_for_timeout(380)
@@ -557,7 +619,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)
