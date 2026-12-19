@@ -1,12 +1,20 @@
 # Take over KIS Station 07
 
-## Current five-light study · 19 December 2026
+## Current Power Bay study · 19 December 2026
+
+[Player comparison](power/CIRCUIT.md) · [Offline walk](archive/2026-12-19-circuit/KIS-Circuit.html) · [Activity coverage](README.md#how-much-of-the-station-can-i-play) · [Build and test](connected/README.md) · [History](archive/README.md)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md and the current register and role instructions. Save every project deliverable to GitHub and verify the remote. At `bedc2d5` the two-board practice keeps wrong as well as right connections, the shuffled layout and the first lit row. One fresh AI player saw the first pass. Conductor retested the changes. Keep the Navigation lift, help with different digits, the choice to walk away and the separate optional zero study.
+
+**Next comparison** · [Ammo Count](flight-checks/REVIEW.md#leaving-for-help) is the third of the three lost drafts. Try putting a spare on a rack that already has pairs. Can the pilot see the extra counter, leave, return and undo just that choice? Compare all five original counts, added counters and the first answer after Help and reload. KIS-01–03, editable KIS 07 recovery, physical iPad and pupil checks remain open. No Pages or classroom change.
+
+## Previous five-light study · 19 December 2026
 
 [Start with the comparison](arrival/FIVE_LIGHTS.md) · [Complete offline walk](archive/2026-12-19-mat/KIS-Five-Lights.html) · [Rebuild and checks](connected/README.md) · [History](archive/README.md)
 
 Continue as Conductor on `codex/tally-build-07`. Use AGENTS.md, WORLD_DESIGN.md, the role instructions and current register. At `8540abb` the Arrival pad offers a practice with the fixed 35-token example. Keep the weak-side discovery, group replacement, dealing one at a time, a separate answer, smaller help example, confirmed reset and green pad lights. The number, actual five groups and tool survive leaving and reloading. This is separate from the four-section practice in Shield Bay. Preserve Jo, both ship approaches and the right to walk past. Every deliverable needs a verified GitHub copy.
 
-**Next proposed comparison** · Try [Circuit Connection](flight-checks/REVIEW.md#leaving-for-help) at the [Power wire board](discoveries/ROOMS.md). In KIS 07 a child lost the first completed board and selected wire after leaving partway through the second. Compare the number, order, connections and selection before and after help, travel and reload. Keep the Navigation trolley gate and the child's place-value decisions intact. Ammo Count also needs a return check. KIS-01–03, editable KIS 07 recovery, physical iPad and pupil checks stay open. No Pages or classroom change.
+**Earlier comparison request** · Try [Circuit Connection](flight-checks/REVIEW.md#leaving-for-help) at the [Power wire board](discoveries/ROOMS.md). In KIS 07 a child lost the first completed board and selected wire after leaving partway through the second. Compare the number, order, connections and selection before and after help, travel and reload. Keep the Navigation trolley gate and the child's place-value decisions intact. Ammo Count also needs a return check. KIS-01–03, editable KIS 07 recovery, physical iPad and pupil checks stay open. No Pages or classroom change.
 
 ## Previous Shield Bay study · 19 December 2026
 

@@ -1,5 +1,23 @@
 # KIS Station design notebook
 
+**Power Bay at `bedc2d5`** · [Player observations and pictures](power/CIRCUIT.md) · [Offline walk](archive/2026-12-19-circuit/KIS-Circuit.html) · [Resume as Conductor](TAKEOVER.md)
+
+## How much of the station can I play?
+
+The [room plan](discoveries/ROOMS.md) places 15 activities. At this revision **six have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+
+| Ship system | Working in the connected walk | Described in the walk |
+|---|---|---|
+| Shield | Shield Calibration at Arrival, Asteroid Field and Energy Grid in Shield Bay | — |
+| Engine Core | — | Engine Plugs, Heat Scan, Star Map |
+| Weapons | Weapons Coding at the lock | Ammo Count, Target Practice |
+| Navigation | Cargo Load | Fuel Calculation, Coordinate Plotting |
+| Power | Circuit Connection | Power Allocation, Emergency Power |
+
+The [design process](../../WORLD_DESIGN.md) pairs working maths with watching a first player. The art is temporary. Keep secrets optional and check an ordinary walk between activities. Use the [role trials](../tally07/REVIEW_LOG.md#17-december-2026--two-fresh-role-trials-on-1b5d6cfe) to distinguish a reviewer who knows the issue from someone exploring unaided.
+
+## Earlier walk builds
+
 **Five lights at `8540abb`** · [Picture comparison and pupil questions](arrival/FIVE_LIGHTS.md) · [Download the full guest](archive/2026-12-19-mat/KIS-Five-Lights.html). The Dock mat keeps unfinished groups, number and tool. Includes Shield Bay and the robot.
 
 **Shield Bay at `5b66d97`** · [Playtest pictures and teaching notes](shield/README.md) · [Download the full guest](archive/2026-12-19-shield/KIS-Shield.html). The two practice screens now work inside the walking study. Includes the wrench and robot.

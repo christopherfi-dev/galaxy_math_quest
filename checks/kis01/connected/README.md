@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Circuit Connection at `bedc2d5`** · [Fresh player findings](../power/CIRCUIT.md) · [Exact offline guest](../archive/2026-12-19-circuit/KIS-Circuit.html). Enter through Navigation. Leave two wires connected, go elsewhere and return. Try a wrong wire, Help, reload and both rows.
+
 **Five lights at `8540abb`** · [Picture comparison and pupil questions](../arrival/FIVE_LIGHTS.md) · [Download the full guest](../archive/2026-12-19-mat/KIS-Five-Lights.html). The Dock mat keeps unfinished groups, number and tool. Includes Shield Bay and the robot.
 
 **Shield Bay at `5b66d97`** · [Playtest pictures and teaching notes](../shield/README.md) · [Download the full guest](../archive/2026-12-19-shield/KIS-Shield.html). The two practice screens now work inside the walking study. Includes the wrench and robot.
@@ -90,13 +92,16 @@ python3 -B pack.py --client "$work/tally.html" --images "$work/docs/rooms/img" "
 python3 -B reference.py "$work/tally.html" "$work/docs/rooms/img" "$work/tally-find.jpg"
 node "$root/mechanics/world.test.js"
 node mat-model.test.js
+node circuit-model.test.js
 git -C "$root" show "$pin:docs/kis-demo/index.html" > "$work/kis.html"
 mkdir -p "$work/evidence/original"
 (cd "$work/evidence/original" && python3 -B "$root/checks/kis01/flight-checks/mat_reference.py" "$work/kis.html")
+mkdir -p "$work/evidence/original-circuit"
+(cd "$work/evidence/original-circuit" && python3 -B "$root/checks/kis01/flight-checks/circuit_reference.py" "$work/kis.html")
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
-  for task in mat deal waves share
+  for task in mat deal waves share circuit
   do
     python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
   done
@@ -115,3 +120,7 @@ python3 -m http.server 8917 --bind 127.0.0.1 --directory "$work/demo"
 ```
 
 Open [the local walk](http://127.0.0.1:8917/) on the same computer. The managed browser here blocks file URLs. The standalone page opened over local HTTP with all nine map rooms and the reading guard enabled. Use a separate browser profile to start again. The checks use the guest reading controls and sample the cadet’s feet. The cradle journey also tests the wing, nose, pad and crate edge at defined positions, including zoomed views. Check real touch accuracy and pupil choices separately.
+
+## Run a fresh player observation
+
+Use a synthetic guest. In the same shell as the build run `python3 -B player_view.py serve "$work/connected.html" "$work/player"` with a new output directory. Give the reviewer only the player goal, the absolute path to that directory and the input instructions. In a second terminal use `python3 -B player_view.py send "$work/player" "tap 123 456;wait 900"` with the actual path and coordinates from view.jpg. Other inputs include reload, escape, type followed by digits, erase and finish. Each input batch produces one numbered frame. Keep taps.tsv, the frames and the exact HTML. The tool limits what the interface displays. In a shared workspace the reviewer's no-source rule is by instruction. Record what the reviewer was told, who retested fixes and what remains for pupils.

@@ -1,5 +1,7 @@
 # Power Bay • What can a pilot do without a hint?
 
+**New in the walk** · [Circuit Connection](CIRCUIT.md) uses two non-zero numbers and keeps unfinished connections. The six-wire variation with zeroes below is a separate proposal.
+
 [Grade 3 entry review](../FOUNDATIONS.md) · [Teacher observation sheet](observation.pdf) · [Navigation Bay](../navigation/README.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **Design study.** Two short additions and a variation on the existing circuit. The current study is a close look at the equipment, with four sets of numbers. It has its own local progress. No new graduation requirement, teacher code, card, part, multiplayer message or change to the published games.
