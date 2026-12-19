@@ -16,6 +16,7 @@ function startWorld(spec) {
   view.hidden=false;
   document.body.classList.add('onCase');
   const current=()=>rooms[state.room];
+  if (spec.roomControls) roomControls();
   let engine;
   const store=()=>{
     if(!state.seen.includes(state.room)) state.seen.push(state.room);
@@ -137,7 +138,7 @@ function startWorld(spec) {
       clearPick();
       store(); gear.draw(); drawWords();
       if (deckDialog?.open) renderDeck();
-      tSay(rooms[id].name);
+      if (!spec.roomControls) tSay(rooms[id].name);
     }
   });
   TALLY.api=engine;
@@ -191,11 +192,21 @@ function startWorld(spec) {
     }
     if(widget?.kind==='tally') closeToy();
     const verb=$('cmd').value.trim();
-    if(!verb && !targetItem) return;
-    ev.stopImmediatePropagation();
+    const direct=!verb && !targetItem;
+    if(direct && !current().edgeExit) return;
     const b=view.querySelector('.rm-stage').getBoundingClientRect();
     const x=(ev.clientX-b.left)*2000/b.width,y=(ev.clientY-b.top)*1125/b.height;
     const hits=current().spots.filter(({box:[l,u,r,v]})=>x>=l&&x<=r&&y>=u&&y<=v);
+    if(direct) {
+      // The guest ignores the bottom 125 logical pixels. Extend only an
+      // explicitly declared painted passage. No override for controls or walls.
+      if(y<1000 || hits.length!==1 || !hits[0].exit || hits[0].id!==current().edgeExit ||
+         !engine.roomEls[state.room].contains(ev.target)) return;
+      ev.stopImmediatePropagation();
+      select(hits[0]);
+      return;
+    }
+    ev.stopImmediatePropagation();
     if(hits.length===1 && targetItem) gear.send(targetItem.k,targetItem.verb,hits[0]);
     else if(hits.length===1) act(verb+' '+hits[0].name);
     else {clearPick();tSay('Tap one thing in the room.');}
@@ -217,7 +228,25 @@ function startWorld(spec) {
       return;
     }
     if(b?.dataset.tp) {e.stopPropagation();invOpen('tp:'+b.dataset.tp);return;}
-    if(b?.dataset.w) {e.stopPropagation();act(($('cmd').value.trim()||'look')+' '+b.dataset.w);}
+    if(spec.roomControls && b?.dataset.v && b.dataset.v!=='go') {
+      // Keep the Here words available. A pictured target still works directly.
+      e.stopPropagation();
+      clearPick();
+      $('cmd').value=b.dataset.v+' ';
+      mark();
+      $('aim').hidden=false;
+      $('aim').textContent=b.textContent+' · Choose a word or tap the picture  ×';
+      return;
+    }
+    if(b?.dataset.w) {
+      e.stopPropagation();
+      const command=($('cmd').value.trim()||'look')+' '+b.dataset.w;
+      if(spec.roomControls) {
+        delete document.body.dataset.tray;
+        $('acts').textContent='Actions ▾';
+      }
+      act(command);
+    }
   },true);
   // A recovery decision must survive a reload and cannot be dismissed by moving.
   document.addEventListener('click',e=>{
@@ -227,6 +256,6 @@ function startWorld(spec) {
   engine.init();
   placeMarker();
   gear.changed();drawStatus();
-  if(state.recovery) recover(); else tSay(current().name);
+  if(state.recovery) recover(); else if (!spec.roomControls) tSay(current().name);
   return {world,engine};
 }

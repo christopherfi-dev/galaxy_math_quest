@@ -1,3 +1,5 @@
+**Latest review** · [Walking room follow-up and picture trial](../../kis01/crew-mess/walk/RETEST.md). A fresh player used all three exits without a map. Later fixes for water and the Bag picture have only engineering checks. KIS-01–03 and the live Navigation–Launch comparison remain open. No publication or art approval.
+
 **Dining Hall playtest** · [Unprompted discoveries and repeated taps](../../kis01/crew-mess/walk/README.md). Keep one Bag. The picture trial promotes the jar only after Kit speaks. The walking study tested three exits, a second cadet, a better mug position and the jar. Next observe the threshold and dialogue with a new player before art. KIS-01–03 remain open.
 
 **Crew and room review** · [12-location guide and 42 original object keys](../../kis01/discoveries/field-guide/README.md) · [Mug and photograph](../../kis01/discoveries/README.md). Breakfast before or after discovery, invitation deferred and Survey note changed in the picture trial. Keep real Tally movement, help and classroom evidence separate. Next check three Mess approaches with temporary positions and two cadets.

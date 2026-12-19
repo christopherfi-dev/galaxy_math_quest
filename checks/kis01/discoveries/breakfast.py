@@ -47,7 +47,10 @@ def journey(b,width,height,choice,early):
     go('mess')
     if not early:
         spot('mine');press(choice)
-    spot('mine');snap('mug');press('Leave')
+    spot('mine');snap('mug');press('Yes, please');p.reload()
+    assert e('s.full') and p.locator('#spot-mine ellipse').count()==1
+    spot('mine');press('Drink the water')
+    assert not e('s.full') and p.locator('#spot-mine ellipse').count()==0
     if early:spot('bea');press('The old photo')
     else:
         press('Bag');press('Photo copy');press('Use');spot('bea')

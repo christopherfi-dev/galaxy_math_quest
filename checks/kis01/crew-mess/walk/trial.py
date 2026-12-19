@@ -6,7 +6,8 @@ shared=here.parents[3]/'mechanics'
 sys.path.insert(0,str(shared))
 from preview import build, serve, IMAGES, CSP, asset
 
-def definition(revised=False,threshold=False,mustard=False):
+def definition(revised=False,threshold=False,mustard=False,play=False):
+    if play: revised=threshold=mustard=True
     data=json.loads((shared/'example.json').read_text())
     def room(kind,name,include):
         r=json.loads(json.dumps(data['rooms'][kind]))
@@ -49,6 +50,10 @@ def definition(revised=False,threshold=False,mustard=False):
         spot('breakfast','cooler').update(item='mustard',label='mustard',
             words=['jar','mustard'],text='You see a jar of mustard. Do you want to take it?',
             empty='The shelf is empty.',description='A jar of mustard.')
+    if play:
+        mess.update(edgeExit='backtodock',hint='Try a door or look at something near Bea.')
+        spot('breakfast','cups')['examine']={'under':'Each mug has a name underneath. The star mug says “Jo”.'}
+        spot('breakfast','parcel')['words']=['present','gift']
     if revised:
         # Stand beside the mug rather than in front of its picture.
         spot('breakfast','parcel').update(stand=[1190,543],face='left')
@@ -56,12 +61,13 @@ def definition(revised=False,threshold=False,mustard=False):
     # occupies real floor between the aisle and back wall, even with its door shut.
     mess['blocks'].append([[584,420],[810,420],[810,475],[584,475]])
     mess['furniture'].append([590,420,806,473])
-    return dict(id='breakfast-study',name='Dining Hall walk' if threshold else 'Crew Mess walk',start='breakfast',rooms=rooms,
+    return dict(roomControls=play,id='dining-hall' if play else 'breakfast-study',name='Dining Hall' if play else 'Dining Hall walk' if threshold else 'Crew Mess walk',start='breakfast',rooms=rooms,
                 mission='Explore the room. Go out and come back when you like.',
                 control='You can visit the rooms on both sides and the dock below.',
                 hint='Look for something you can use.')
-def page(client,revised=False,threshold=False,mustard=False):
-    html=build(definition(revised,threshold,mustard),client)
+def page(client,revised=False,threshold=False,mustard=False,play=False):
+    if play: revised=threshold=mustard=True
+    html=build(definition(revised,threshold,mustard,play),client)
     def change(anchor,more):
         nonlocal html
         assert html.count(anchor)==1,anchor
@@ -72,7 +78,15 @@ def page(client,revised=False,threshold=False,mustard=False):
     change('store(); gear.draw(); drawWords();','stageBreakfast();')
     change('gear.changed();drawStatus();', 'stageBreakfast();')
     change('const gear=stationItems(world,engine,store);', (here/'fixtures.js').read_text())
-    if threshold:
+    if play:
+        # The trial has a jar drawing but no final item sheet. Give both Bag
+        # sizes the same picture as the shelf, without changing other items.
+        change("const invPic = (t, size) => {", """if (t.id==='tp:mustard') return 'data:image/svg+xml,'+encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="19" y="21" width="62" height="70" rx="14" fill="#ffc54f" stroke="#211e39" stroke-width="4"/><rect x="18" y="11" width="64" height="17" rx="5" fill="#c65536" stroke="#211e39" stroke-width="4"/><rect x="18" y="42" width="64" height="32" fill="#fff6db"/><path d="M35 69V49L50 62L65 49V69" stroke="#213254" fill="none" stroke-width="6"/></svg>');""")
+        change("host.appendChild(el);\n  }", """prop(690,912,630,200,10,
+          '<path d="M0 10H100" stroke="#ffd874" stroke-width="4"/>'+
+          '<path d="M41 19L50 36L59 19 M41 40L50 57L59 40" fill="none" stroke="#ffeab2" stroke-width="4"/>');""")
+    elif threshold:
         # Show the end of the floor above the guest engine's reserved band.
         change("host.appendChild(el);\n  }", """prop(690,906,630,83,10,
           '<path d="M0 10H100M0 90H100" stroke="#f7c356" stroke-width="6"/>'+
@@ -99,5 +113,6 @@ if __name__=='__main__':
     opt.add_argument('--revised',action='store_true')
     opt.add_argument('--threshold',action='store_true')
     opt.add_argument('--mustard',action='store_true')
+    opt.add_argument('--play',action='store_true',help='Current Dining Hall with all controls enabled')
     args=opt.parse_args()
-    serve(page(args.client,args.revised,args.threshold,args.mustard),args.images,args.port)
+    serve(page(args.client,args.revised,args.threshold,args.mustard,args.play),args.images,args.port)

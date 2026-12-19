@@ -45,6 +45,12 @@ body{font-size:16px}main{padding:11px}header,.row,nav{gap:6px}button{padding:8px
 #deck div{font-size:12px}small{font-size:11px}header .row button{font-size:15px}
 }
 @media(min-width:566px) and (max-height:820px){main{padding:10px 16px}#scene{max-width:580px;margin:9px auto}main:has(#deck) #scene,main:has(#load) #scene{display:none}#routes{margin-top:8px}#box{padding:11px 16px}}
+main:has(#numbers) #scene{display:none}
+#numbers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,495px);margin:0 auto}
+#numbers button{min-width:0;padding:3px;min-height:46px;border-radius:9px;font-variant-numeric:tabular-nums}
+#numbers button:disabled{opacity:1}
+#numbers button:disabled:not([aria-pressed=true]){background:#152638;color:#a0b4cd}
+@media(max-width:360px){#numbers{gap:2px}main:has(#numbers) #box{padding:7px}}
 </style>
 <main>
 <header><div><small>KIS  /  BETWEEN FLIGHTS</small><h1></h1></div><div class="row"><button id="map">Map</button><button id="bag" class="gold">Bag</button></div></header>
@@ -56,5 +62,6 @@ body{font-size:16px}main{padding:11px}header,.row,nav{gap:6px}button{padding:8px
 <script src="../../../mechanics/world.js"></script>
 <script src="rooms.js"></script>
 <script src="art.js"></script>
+<script src="lock.js"></script>
 <script src="story.js"></script>
 </html>

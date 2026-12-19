@@ -1,5 +1,7 @@
 # Dining Hall playtest
 
+**Follow-up** · [Corrected controls and a second independent run](RETEST.md). Use `trial.py --play` for the current study. This page preserves the earlier failed taps and control versions.
+
 19 December 2026 · [Seven-page phone report](Playtest.pdf) · [Picture trial](../../discoveries/README.md) · [Shared mechanics](../../../../WORLD_MECHANICS.md)
 
 [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

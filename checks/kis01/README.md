@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Latest** · [Dining Hall controls and the Launch lock](crew-mess/walk/RETEST.md). Two separate trials. No published game changes.
+
 **Dining Hall playtest** · [Independent review, comparison and repeatable trials](crew-mess/walk/README.md) · [Phone report](crew-mess/walk/Playtest.pdf) · [Fridge choice](discoveries/mustard-390.png). One Bag, no early hints. The older room guide calls it Crew Mess.
 
 **Room guide** · [12 locations and their interactions](discoveries/field-guide/README.md) · [13-page linked PDF](discoveries/field-guide/KIS-rooms.pdf) · [The fourth mug and the photograph](discoveries/README.md)

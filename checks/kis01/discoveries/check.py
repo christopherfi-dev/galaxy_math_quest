@@ -41,7 +41,31 @@ def run(browser,width,height):
     assert e("world.deck().find(c=>c.id==='nav').width===2")
     go('nav');tap('[data-go="power"]');assert e("s.room==='nav'")
     go('launch');spot('door');assert e("!s.unlocked")
-    go('survey');spot('kit');press('What’s for lunch?');snap('lunch')
+    spot('drones')
+    numbers=e('s.cannon.nums')
+    assert len(numbers)==len(set(numbers))==36 and all(1<=n<=999 for n in numbers)
+    odds=[i for i,n in enumerate(numbers) if n%2]
+    assert len(odds)==16
+    def switch(i):p.locator('#numbers button').nth(i).tap()
+    switch(odds[0])
+    extra=next(i for i,n in enumerate(numbers) if not n%2)
+    switch(extra)
+    press('Try the lock')
+    assert '1 even number is on' in p.inner_text('#msg') and '15 odd' in p.inner_text('#msg')
+    press('Back to Launch Bay');p.reload();spot('drones')
+    assert e('s.cannon.nums')==numbers and e('s.cannon.lit')==[odds[0],extra]
+    switch(extra)
+    for i in odds[1:]:switch(i)
+    press('Try the lock')
+    assert e("s.cannon.open&&!s.unlocked") and p.locator('#numbers [aria-pressed=true]').count()==12
+    assert e("document.documentElement.scrollWidth<=innerWidth")
+    assert e("document.querySelector('nav').getBoundingClientRect().bottom<=innerHeight")
+    p.reload();spot('drones')
+    assert p.locator('#numbers button:disabled').count()==36
+    press('Back to Launch Bay')
+    go('survey');spot('kit');press('Can I see?')
+    assert p.locator('#actions svg').count()==1
+    spot('kit');press('What’s for lunch?');snap('lunch')
     go('mess');spot('fridge');snap('mustard');press('No, leave it');p.reload()
     assert e('s.cold&&!held("mustard")')
     spot('fridge');press('Yes, take it')

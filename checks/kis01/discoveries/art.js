@@ -45,7 +45,7 @@ function art(type,s){
  case 'fridge':return s.cold?shelf(rect(15,23,12,26,white)+rect(69,19,11,30,ice)+(t.mustard?'':at(28,12,.45,jar))+many(4,i=>circle(24+i*16,74,9,i%2?red:'#9fde9b'))):
  rect(2,1,96,98,'#bbf0e9',10)+path('M3 33H97','none',ink,3)+rect(77,42,9,29,blue)+rect(22,12,23,12,ice)+path('M24 61L36 45L49 65L42 76H27Z',red)+circle(33,62,5,paper);
  case 'mugs':return many(4,i=>at(i*25,34,.24,mug(['Star','Stripe','Moon','Dots'][i])))+rect(0,60,100,10,'#d6955d');
- case 'mine':return (s.mug?at(10,10,.8,mug(s.mug)):rect(12,16,70,68,paper,9)+rect(12,39,70,16,red)+circle(84,48,11,'none',paper,6))+rect(0,84,100,10,'#d6955d');
+ case 'mine':return (s.mug?at(10,10,.8,mug(s.mug,s.full)):rect(12,16,70,68,paper,9)+rect(12,39,70,16,red)+circle(84,48,11,'none',paper,6))+rect(0,84,100,10,'#d6955d');
  case 'bea':return rect(15,56,70,42,'#e4f3e3',16)+rect(29,63,42,35,'#17887f')+circle(31,40,19,'#c9d9df')+circle(71,40,19,'#c9d9df')+rect(22,16,57,46,'#95553e',15)+circle(38,40,3,ink)+circle(62,40,3,ink)+path('M42 51Q50 57 58 51')+rect(15,6,71,23,'#188982',9)+rect(20,23,60,6,ice)+rect(33,82,34,15,ice);
  case 'loose':return s.moved?rect(0,18,99,70,ink)+many(4,i=>rect(9+i*4,23+i*14,80-i*8,9,s.light?blue:'#203043',1))+at(0,-100,.95,art('loose',{})):rect(3,4,93,92,'#b86b3b')+path('M14 16L85 84M14 84L85 16','none',paper,8)+path('M1 98H99','none',sun,2);
  case 'poster':return s.light?rect(10,12,80,78,blue)+circle(50,45,21,sun)+rect(32,71,36,8,ice):rect(3,0,94,98,paper)+rect(10,6,80,81,'#463271')+many(5,i=>circle(26+31*i%48,18+i*14,7,[sun,red,white,ice,red][i]))+path('M66 96V75H97Z',white);
@@ -66,7 +66,7 @@ function art(type,s){
  case 'sky':return sky;
  case 'radio':return path('M29 35L12 0','none',white,4)+rect(2,25,96,72,red)+circle(31,61,19,ink)+rect(60,40,28,13,ice)+circle(75,73,9,paper);
  case 'console':return rect(3,2,94,96,blue)+rect(11,10,78,55,ink)+many(s.scanned?3:0,i=>label(23+25*(i%3),32+22*Math.floor(i/3),'★',18,sun))+rect(15,76,51,9,ink)+circle(80,81,8,s.scanned?ice:red);
- case 'lock':return path('M28 50V25A22 20 0 0 1 72 25V50','none',white,10)+rect(8,37,84,61,sun)+many(9,i=>label(29+i%3*21,54+18*Math.floor(i/3),i+1));
+ case 'lock':return path(s.cannon?.open?'M28 50V25A22 20 0 0 1 72 25':'M28 50V25A22 20 0 0 1 72 25V50','none',white,10)+rect(8,37,84,61,sun)+(s.cannon?.open?label(50,84,'V',44):many(9,i=>circle(29+i%3*21,50+18*Math.floor(i/3),5,ink)));
  case 'drawer':return rect(1,1,98,98,blue)+rect(8,11,84,77,s.drawer?ink:'#b57646')+(s.drawer?(t.chart?'':at(23,13,.62,sky)):rect(24,41,52,13,ink));
  case 'gauge':return rect(8,1,84,98,blue)+circle(50,39,30,white)+path('M50 40L68 18','none',red,5)+circle(50,40,5,ink)+rect(21,78,58,10,ice);
  case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?'':many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+label(33+40*(i%2),32+32*Math.floor(i/2),i>1?'★':'×')));
@@ -81,12 +81,13 @@ function art(type,s){
  case 'target':return many(5,i=>circle(50,50,48-10*i,i%2?white:red));
  }
 }
-function mug(shape){
+function mug(shape,full=false){
  const icon={Star:label(40,65,'★',40),Stripe:rect(4,45,70,12,red,0),Moon:circle(38,52,21,ink)+circle(47,45,18,paper,'none'),
  Dots:many(3,i=>circle(20+i*19,52,6,ink)),Fish:path('M12 52Q33 22 54 48L68 35V70L54 56Q33 81 12 52Z',ice)+circle(26,50,3,ink),
  Rocket:path('M37 20L54 46L63 72L37 60L14 72L22 46Z',red)+circle(37,43,6,white),
  Sun:many(8,i=>circle(38+23*Math.cos(.785*i),51+23*Math.sin(.785*i),3,sun))+circle(38,51,14,sun)}[shape];
- return circle(76,54,19,'none',paper,9)+rect(2,14,74,74,paper,12)+icon;
+ return circle(76,54,19,'none',paper,9)+rect(2,14,74,74,paper,12)+icon+
+ (full?'<ellipse cx="39" cy="15" rx="34" ry="9" fill="#45d6ec" stroke="#065470" stroke-width="3"/>':'');
 }
 function family(now,s){
  const count=now?5:3;

@@ -164,7 +164,10 @@ function touch(id){
  if(selected)return use(selected,id);
  if(jobs[id]){
    if(id==='cargo')return cargo();
-   return say(jobs[id][3],[['Look around',idle]]);
+   if(id==='drones')return cannonLock();
+   // The remaining activities are room placements only in this study.
+   return say(jobs[id][2]+'. The screen is off.',[
+     ['Read the instructions',()=>say(jobs[id][3]+'  (Preview only.)',[leave])],leave]);
  }
  switch(id){
  case 'note':return say('Someone wrote, “Count the boxes in the stack.”');
@@ -237,7 +240,10 @@ function knot(){
  say('“Pull the loop and it comes undone. I can do it with one hand!”',[
    ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit opens the parcel. “Sure. Here you go.”')}],leave]);
 }
-function drawing(){say('“See? Two wings. And a place for my boots.”')}
+function drawing(){
+ say('“See? Two wings. And a place for my boots.”',[leave]);
+ picture(rect(1,2,98,96,paper)+path('M36 72L8 83L12 61L35 47M64 72L92 83L88 61L65 47M35 78Q26 36 50 10Q74 36 65 78Z','none',blue,3)+circle(50,35,8,'none',blue,3)+path('M41 56V67H49M54 56V67H62','none',red,5));
+}
 const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['★ Parts',4],['Wheels',2],['★ Cells',4],['Suits',2],['Charts',3],['Extra food',3]];
 function cargo(feedback=''){
  if(s.loaded)return say('The lift is clear. You can walk to Power Bay.');
@@ -276,7 +282,13 @@ function steps(){
 }
 function mugChoice(){
  if(s.mug){
-   say('“I saved your '+s.mug.toLowerCase()+' mug. Want some water?”',[['Yes, please',()=>say('Bea fills it to the top.')],leave]);
+   if(s.full){
+     say('Your '+s.mug.toLowerCase()+' mug is full.',[['Drink the water',()=>{
+       s.full=false;show();say('You drink the cool water.');picture(mug(s.mug));
+     }],leave]);
+     return picture(mug(s.mug,true));
+   }
+   say('“I saved your '+s.mug.toLowerCase()+' mug. Want some water?”',[['Yes, please',()=>{s.full=true;show();say('Bea fills it to the top.');picture(mug(s.mug,true))}],leave]);
    return picture(mug(s.mug));
  }
  say('“This mug is yours. Want a picture on it?”',[...['Rocket','Fish','Sun'].map(symbol=>[symbol,()=>{
@@ -315,10 +327,10 @@ function newPhoto(first=false){
 
 function fieldReport(){
  const options=[['Tilt the jar',()=>{
-   say('Tiny green dots drift across the glass. The lid is sealed.',[['Back',fieldReport],leave]);
+   say('Tiny green dots drift across the glass. The lid is shut tight.',[['Back',fieldReport],leave]);
    picture('<g transform="rotate(-20 50 50) scale(.8) translate(12 12)">'+art('sample',s)+'</g>');
  }],['Ask Sal',()=>{
-   say('“I took a sample by the shore. My boots got wet.”',[
+   say('Sal answers on the radio. “I took a sample by the shore. My boots got wet.”',[
      ['Is the water safe?',()=>say('“I don’t know yet. I only checked one spot.”',[['Back',fieldReport],leave])],
      ['See the shore',()=>{
        say(s.aerial?'Here’s that bent island again. This time you can see the waves.':'The shore and the island above it. What do you notice?',[['Back',fieldReport],leave]);
@@ -328,5 +340,5 @@ function fieldReport(){
    const choices=['I see green dots.','Are there trees?','Can we test another spot?'];
    say('What would you like to leave for Sal?',[...choices.map(line=>[line,()=>{s.report=line;save();fieldReport()}]),leave]);
  }],leave];
- say(s.report?'Your note is still beside the jar. “'+s.report+'”':'Sal sets a sealed jar beside two photos.',options);
+ say(s.report?'Your note is still beside the jar. “'+s.report+'”':'A radio sits beside Sal’s jar and two photos.',options);
 }

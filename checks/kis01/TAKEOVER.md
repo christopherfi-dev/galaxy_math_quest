@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**Recheck completed** · [Results and repeatable builds](crew-mess/walk/RETEST.md). Use `--play` for the current walking study. A fresh AI player could cross all three exits in one tap each. Keep the question with its choices, the illustrated Bag and the camera story. The separate picture trial now has a working Launch lock. Next compare connected KIS 07 and Tally paths, and observe the new layout with pupils before a room art batch. KIS-01–03 remain open.
+
 **Latest playtest** · [Dining Hall report and local tests](crew-mess/walk/README.md). The three exits work at tested points, but a low tap on the painted passage failed. Try the new threshold with a fresh player and keep the opening prompt and replies visible. Use the named jar choice, preserve both discovery orders and keep the new photo optional. No Pages changes. KIS-01–03 stay open.
 
 **Room review** · [Guide and object inventory](discoveries/field-guide/README.md) · [Mug, photos and Survey trial](discoveries/README.md). Keep both old and new pictures and the optional keepsake independent. No approved art, classroom or Pages changes. Next compare the three-way Mess walk using temporary placement and the real shared controls before commissioning any rooms. The desk and the Cannon lock need separate silhouettes. Keep the actual KIS 07 movement and return defects open.
