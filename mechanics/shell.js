@@ -25,6 +25,7 @@ function startWorld(spec) {
   for (const [id,r] of Object.entries(rooms)) {
     if (Object.hasOwn(GMQRooms.ROOMS,id)) throw new Error('Give this room a distinct ID: '+id);
     TNAME[id]=r.name;
+    for (const s of r.spots) TSNAME[s.id]=s.name;
     TBOARD[id]=Object.fromEntries(Object.entries(edges[id]).map(([dir,s])=>[dir[0],s.exit.to]));
   }
   for (const [key,s] of Object.entries(world.items)) TPOCKET[key]=s.label;
@@ -151,7 +152,7 @@ function startWorld(spec) {
     if (text==='map') return showDeck();
     if (text==='hint') return tSay(caseLead());
     if (text==='call control') return tCall();
-    if (['bag','inventory'].includes(text)) return invOpen();
+    if (['bag','inventory'].includes(text)) {gear.interrupt();return invOpen();}
     if (gear.command(text)) return;
     const d=text.replace(/^(go|walk) /,'');
     if (Object.hasOwn(edges[state.room],d)) return select(edges[state.room][d]);
@@ -161,7 +162,7 @@ function startWorld(spec) {
     const found=current().spots.filter(s=>[s.name,...(s.words||[])].includes(noun));
     if(found.length!==1) return tSay('Which thing? Tap it in the room.');
     const s=found[0];
-    if (['look under','look behind','look in'].includes(verb) && !(verb==='look in' && s.item)) {
+    if (['look under','look behind','look in'].includes(verb) && !(verb==='look in' && (s.item || s.surface?.how==='in'))) {
       const where=verb.slice(5);
       const line=s.examine?.[where] || ('You find nothing '+where+' the '+s.name+'.');
       return engine.walkTo(...s.stand,()=>{state.face=s.face;tSay(line);});
@@ -195,6 +196,7 @@ function startWorld(spec) {
     else {clearPick();tSay('Tap one thing in the room.');}
   },true);
   touchDock();
+  $('packBtn').addEventListener('click',gear.interrupt,true);
   $('side').addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(READ.open || widget || engine.busy) return;
@@ -204,7 +206,7 @@ function startWorld(spec) {
       clearPick();
       delete document.body.dataset.tray;
       $('acts').textContent='Actions ▾';
-      const choices=state.pocket.map(k=>[tPLabel(k),()=>gear.aim(k,verb)]);
+      const choices=state.pocket.map(k=>gear.itemChoice(k,()=>gear.aim(k,verb)));
       if (choices.length) tSay('Choose something from your bag.',[...choices,['Cancel',clearPick]]);
       else tSay('Your bag is empty.');
       return;

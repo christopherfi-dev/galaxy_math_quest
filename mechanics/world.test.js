@@ -237,3 +237,79 @@ test('a conflicting or inaccessible saved location cannot silently destroy progr
     assert.deepEqual(s,original);
   }
 });
+
+test('a hidden find occupies its box without naming the contents',()=>{
+  const w=carrying();
+  const result=w.propose('lantern','woodbox','put','in');
+  assert.equal(result.error,'The wooden box is full.');
+  assert.equal(w.held('lantern'),true);
+  const s=copy(w);
+  s.placed.push({thing:'lantern',room:'labdock',at:'woodbox',how:'in'});
+  assert.throws(()=>create(spec(),s),/Unknown save/);
+  assert.equal(w.take('woodbox'),true);
+  assert.ok(w.propose('lantern','woodbox','put','on').error);
+  assert.equal(w.propose('lantern','woodbox','put','in').commit(),true);
+  assert.ok(w.propose('crystal','woodbox','put').error);
+  const restored=create(spec(),copy(w));
+  assert.deepEqual(restored.state.pocket,['pass','crystal']);
+  assert.equal(restored.at('woodbox').thing,'lantern');
+});
+
+test('changing the chosen lantern invalidates earlier offers and pickups',()=>{
+  const w=carrying();
+  w.take('woodbox');
+  const stale=w.propose('lantern','woodbox','put');
+  assert.equal(w.propose('crystal','woodbox','put').commit(),true);
+  assert.equal(stale.commit(),false);
+  const before=w.at('woodbox');
+  assert.equal(w.retrieve(before),true);
+  assert.equal(w.propose('lantern','woodbox','put').commit(),true);
+  assert.equal(w.retrieve(before),false);
+  assert.equal(w.at('woodbox').thing,'lantern');
+  assert.equal(w.held('crystal'),true);
+  assert.ok(w.propose('crystal','helper','give').error);
+});
+
+test('a second drop needs room for an independent tap',()=>{
+  const w=carrying();
+  w.take('woodbox');
+  assert.equal(w.drop('crystal'),true);
+  w.state.x+=35;
+  assert.equal(w.drop('lantern'),false);
+  assert.equal(w.held('lantern'),true);
+  w.state.x+=100;
+  assert.equal(w.drop('lantern'),true);
+  const restored=create(spec(),copy(w));
+  assert.equal(restored.retrieve(restored.state.placed[1]),true);
+  assert.equal(restored.held('lantern'),true);
+  assert.equal(restored.held('crystal'),false);
+});
+
+test('similar items need distinct labels and a valid container picture',()=>{
+  for (const bad of [{label:'Gold lantern'},{itemWords:['lamp',null]},
+                     {surface:{how:'in',holder:'../other.png',size:50,base:[400,500]}}]) {
+    const s=spec();
+    Object.assign(s.rooms.labdock.spots.find(p=>p.id==='woodbox'),bad);
+    assert.throws(()=>create(s),/distinct label|item words|container/);
+  }
+});
+
+test('an old save under the new box keeps the lantern on reachable floor',()=>{
+  const w=carrying();
+  w.state.x=1280;
+  w.state.y=445;
+  w.drop('lantern');
+  const old=copy(w);
+  delete old.layout;
+  const migrated=create(spec(),old);
+  assert.deepEqual([migrated.state.x,migrated.state.y],[1160,513]);
+  assert.deepEqual(migrated.state.placed,[{thing:'lantern',room:'labdock',at:null,how:'floor',x:1280,y:595}]);
+  assert.equal(old.placed[0].y,445);
+  assert.equal(migrated.held('lantern'),false);
+  assert.deepEqual(create(spec(),copy(migrated)).state,migrated.state);
+  old.room='labhall';
+  const away=create(spec(),old);
+  assert.equal(away.state.y,445);
+  assert.equal(away.state.placed[0].y,595);
+  assert.throws(()=>create(spec(),{...old,layout:3}),/Unknown save layout/);
+});
