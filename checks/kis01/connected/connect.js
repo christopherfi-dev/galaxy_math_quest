@@ -16,6 +16,7 @@ const room=()=>plan.rooms[host.world.state.room];
 const panel=()=>$('actions');
 function refresh(){
  if(!host)return;
+ dockBlocks(plan.rooms.ks_dock);
  for(const [rid,el] of Object.entries(host.engine.roomEls)){
    if(plan.rooms[rid])drawFurniture(local(rid),el);
  }
@@ -136,10 +137,10 @@ const connection={
    select(spot);return true;
  },
  interact(p){
-   if(p.id==='calib' && !selected){
-     present(()=>say('Your ship rests on a mat. Five lights go around it.',[
-       ['Look at the mat',()=>touch('calib')],leave]));
-     return true;
+   if(mouth()==='dock' && p.id==='pushed'){present(()=>say(p.text));return true}
+   if(!selected && mouth()==='dock'){
+     const action={jo:meetJo,calib:inspectShip,stack:inspectBoxes}[p.id];
+     if(action){present(action);return true}
    }
    if(p.id==='nav_power'){tSay('The trolley is still in the way.');return true}
    if(p.exit?.shortcut){present(grille);return true}

@@ -69,7 +69,25 @@ function drawFurniture(id,host) {
  }
  for(const [key,,type] of views[id]){
    const [x,y,w,h]=layout[id][key];
-   const symbol=art(type,s);
+   let symbol=art(type,s);
+   if(id==='dock'){
+     const moon=path('M77 6A13 13 0 1 0 94 23A16 16 0 0 1 77 6Z',sun,ink,2);
+     if(key==='locker'&&!s.open)symbol+=moon;
+     if(key==='note')symbol=rect(-15,1,130,10,'#7da0b6',3)+symbol+moon;
+     if(key==='loose'){
+       // The right-hand steps stay at the old box position. The box slides
+       // left along the scuffs, away from the locker and the left doorway.
+       const left=crateLeft;
+       place('scratches',left,y,w,h,1,path('M16 75H113M23 92H116','none','#bac8bc',3));
+       const crate=path('M4 17L18 2H96L90 17Z','#ffcb77')+path('M90 17L96 2V82L90 96Z','#834525')+
+         rect(4,17,86,79,'#af612e',2)+rect(10,23,74,67,'#804427',2,'#ffc476',5)+
+         path('M14 27L80 86M14 86L80 27','none','#ffdd99',8);
+       const shade='<ellipse cx="50" cy="94" rx="51" ry="7" fill="#081522" opacity=".7"/>';
+       place('crate',s.moved?left:x,y,w,h,y+h,shade+crate);
+       if(s.moved)place('steps',x,y,w,h,2,rect(0,18,99,70,ink)+many(4,i=>rect(9+i*4,23+i*14,80-i*8,9,s.light?blue:'#203043',1)));
+       continue;
+     }
+   }
    if(!symbol)continue;
    const panel=['poster','photo','frame','shore','note','print','lost','trail','grate','well','door'].includes(key);
    const base=y+h, z=key==='print'?437:base;

@@ -40,7 +40,11 @@ function art(type,s){
  case 'locker':return s.open?shelf(t.magnet?'':at(23,17,.49,magnet)):rect(1,1,98,98,'#88a4bd')+rect(9,6,82,87,'#6388a4')+
  many(3,i=>rect(27,12+6*i,45,2,ink,1))+rect(26,38,47,35,ink)+many(9,i=>rect(32+12*(i%3),42+10*Math.floor(i/3),8,6,i===4?sun:white,2,'none'))+rect(12,45,7,17,white);
  case 'note':return '<g transform="rotate(-14 50 50)">'+rect(7,12,85,76,paper,2)+path('M23 33H74M23 47H63M23 61H72','none','#956b44',5)+rect(39,2,18,19,red,3)+'</g>';
- case 'stack':return many(9,i=>at(1+33*(i%3),1+33*Math.floor(i/3),.32,rect(1,1,98,98,'#d78b41',6,ink,6)+rect(10,9,80,79,'#975830',5,'#ffe092',6)+path('M14 15L86 85M86 15L14 85','none','#ffcb6d',13)));
+ case 'stack':{
+   const rows=s.stackRows||3,across=s.stackAcross||3,step=99/Math.max(rows,across);
+   const box=rect(1,1,98,98,'#d78b41',6,ink,6)+rect(10,9,80,79,'#975830',5,'#ffe092',6)+path('M14 15L86 85M86 15L14 85','none','#ffcb6d',13);
+   return many(rows*across,i=>at((100-step*across)/2+step*(i%across),99-step*(rows-Math.floor(i/across)),step/103,box));
+ }
  case 'ship':return rect(5,77,90,17,'#4797b2')+path('M32 55L10 73V48L34 29Z',red)+path('M68 55L90 73V48L66 29Z',red)+path('M30 76Q18 29 50 4Q82 29 70 76Z',paper)+path('M31 34Q37 12 50 4Q63 12 69 34Z',red)+circle(50,49,11,ice,ink,4)+many(5,i=>rect(14+i*15,82,12,7,sun,1));
  case 'fridge':return s.cold?shelf(rect(15,23,12,26,white)+rect(69,19,11,30,ice)+(t.mustard?'':at(28,12,.45,jar))+many(4,i=>circle(24+i*16,74,9,i%2?red:'#9fde9b'))):
  rect(2,1,96,98,'#bbf0e9',10)+path('M3 33H97','none',ink,3)+rect(77,42,9,29,blue)+rect(22,12,23,12,ice)+path('M24 61L36 45L49 65L42 76H27Z',red)+circle(33,62,5,paper);

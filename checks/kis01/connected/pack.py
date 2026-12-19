@@ -44,7 +44,7 @@ def build(client=None,images=IMAGES):
       ('show();idle();\n\nfunction picture','function picture')]:
         assert source_js.count(old)==1,old
         source_js=source_js.replace(old,new)
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','scenery.js','crew.js','connect.js'))
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','scenery.js','crew.js','arrival.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})();')
     return html
 if __name__=='__main__':

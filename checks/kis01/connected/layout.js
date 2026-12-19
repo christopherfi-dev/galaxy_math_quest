@@ -2,8 +2,8 @@
 // is the point where the cadet stops. Its picture and tap box share one source.
 const layout={
  dock:{locker:[386,188,155,244,585,550],stack:[560,175,264,264,680,550],
-   note:[406,91,115,97,545,550],loose:[574,670,182,158,840,795],
-   calib:[1162,171,271,264,1280,550],jo:[1444,179,173,260,1410,543]},
+   note:[1179,101,158,117,1218,550],loose:[574,670,182,158,840,795],
+   calib:[1162,221,252,218,1280,550],jo:[1444,179,173,260,1410,543]},
  mess:{fridge:[396,114,195,331,585,555],bea:[624,152,192,279,702,552],
    mine:[867,273,154,155,1080,554],mugs:[1049,196,323,235,1230,540],
    photo:[1406,185,177,198,1450,545]},
@@ -58,6 +58,14 @@ function sill(room,dir){
  if(room==='tunnel'&&dir==='south')return [[890,758,1110,905],[1000,690],[1000,571],'front'];
  return doors[dir];
 }
+// Share the crate footprint between initial load, a push, drawing and taps.
+const crateLeft=layout.dock.loose[0]-layout.dock.loose[2]-12;
+function dockBlocks(r){
+ const [x,y,w,h]=layout.dock.loose;
+ const left=s.moved?crateLeft:x, top=y+10, right=x+w, bottom=y+h+2;
+ r.blocks[0]=[[left,top],[right,top],[right,bottom],[left,bottom]];
+ r.furniture[0]=[left,top,right,bottom];
+}
 function floorPlan(){
  const rooms={};
  for(const [id,original] of Object.entries(spec.rooms)){
@@ -70,7 +78,15 @@ function floorPlan(){
      r.blocks.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
      r.furniture.push([x,y,x+w,y+h]);
    };
-   if(id==='dock')block(572,680,184,150);
+   if(id==='dock'){
+     dockBlocks(r);
+     const [,y,w,h]=layout.dock.loose;
+     r.spots.push({id:'pushed',name:'crate',text:'The crate is beside the steps.',
+       when:()=>!!s.moved,box:[crateLeft,y,crateLeft+w,y+h],stand:[470,617],face:'front'});
+     // A cadet in an older save may have stood where the crate now slides.
+     if(s.moved)r.formerFloor={from:1,box:[crateLeft-34,y+6,crateLeft+w+34,y+h+7],
+       feet:[470,617],drop:[840,795]};
+   }
    if(id==='survey')block(1280,731,220,137);
    if(id==='shield')block(1307,731,210,143);
    for(const [key,[x,y,w,h,sx,sy]] of Object.entries(layout[id])){
@@ -105,7 +121,7 @@ function floorPlan(){
      text:'A metal grille.',inspectable:true,box,stand,face,
      exit:{shortcut:true,to:destination(to),dx:0,dy,enter:ladder[to].stand,walkIn:inside}});
  }
- return {id:'kis-connected-01',name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
+ return {id:'kis-connected-01',layout:2,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
    mission:'Earth needs help. Explore the station and learn how your ship works.',
    control:'Tap a person or a machine. Your map shows the rooms you can visit.',hint:'Look around.'};
 }

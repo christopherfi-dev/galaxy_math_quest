@@ -176,7 +176,7 @@ function touch(id){
    if(s.open)return offer(id,'A magnet lies on the shelf. It has a small loop.');
    say('What’s the secret code?');
    {const a=document.createElement('input');a.inputMode='numeric';a.maxLength=2;a.setAttribute('aria-label','Code');$('actions').append(a);
-    const check=()=>{if(a.value.trim()!=='9')return say('The locker stays shut.',[['Try again',()=>touch(id)],leave]);
+    const check=()=>{if(a.value.trim()!==String((s.stackRows||3)*(s.stackAcross||3)))return say('The locker stays shut.',[['Try again',()=>touch(id)],leave]);
        s.open=true;show();touch(id)};
     a.onkeydown=e=>{if(e.key==='Enter')check()};button('Open',check);button('Leave',idle);return}
  case 'fridge':

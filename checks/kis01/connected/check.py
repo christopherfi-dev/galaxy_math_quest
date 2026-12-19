@@ -80,7 +80,76 @@ def play(p,opts):
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='flight':
+        if opts.journey=='arrays':
+            # Synthetic saves, separate from the free walks. Count the actual
+            # faces on the shelf and enter that number without reading a note.
+            for rows in (2,3,4):
+                for across in (3,4):
+                    e('''([rows,across])=>{
+                       const k="kis-connected-story-01", save=JSON.parse(localStorage.getItem(k));
+                       Object.assign(save,{stackRows:rows,stackAcross:across,open:false});
+                       localStorage.setItem(k,JSON.stringify(save));
+                    }''',[rows,across])
+                    p.reload(timeout=45000);reset()
+                    faces=p.locator('[data-prop=stack] svg > g')
+                    assert faces.count()==rows*across
+                    positions=faces.evaluate_all('els=>els.map(g=>g.getBoundingClientRect().y)')
+                    assert len(set(positions))==rows
+                    touch('locker')
+                    p.locator('#actions input').fill(str(faces.count()))
+                    btn('Open');check('rehearsal.story.open');btn('Leave')
+                    print('PASS',rows,'by',across)
+            e('''()=>{
+                const k="kis-connected-story-01", save=JSON.parse(localStorage.getItem(k));
+                delete save.stackRows;delete save.stackAcross;
+                save.moved=true;save.open=false;
+                localStorage.setItem(k,JSON.stringify(save));
+                Object.assign(TS(),{x:470,y:760,layout:1});
+                window.save();
+            }''')
+            p.reload(timeout=45000);reset()
+            check('rehearsal.story.stackRows===3 && rehearsal.story.stackAcross===3')
+            check('TS().layout===2 && TS().x===470 && TS().y===617')
+        elif opts.journey=='jo':
+            touch('jo');photo('hello');btn('Your first ship?');btn('Did it fly?')
+            btn('Back');btn('Why two taps?');photo('knocks');btn('Leave')
+            touch('calib');btn('Knock twice')
+            check('rehearsal.story.knocked')
+            go('mess');go('dock');p.reload();reset()
+            touch('jo');photo('return')
+            check('document.body.innerText.includes("Ready when you are")')
+            btn('Leave')
+        elif opts.journey=='past':
+            photo('start')
+            for target in ['mess','shield','nav']:
+                go(target);go('dock')
+            check('!rehearsal.story.knowsKnock && !rehearsal.story.open')
+            touch('calib');check('!document.body.innerText.includes("Knock twice")')
+            btn('Leave');touch('jo');btn('How do I fly mine?');btn('Leave')
+            touch('dock_tunnel');btn('Push');photo('push');btn('Leave')
+            check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,470,765)')
+            p.reload();reset()
+            check('rehearsal.story.moved && !rehearsal.story.light')
+            touch('pushed')
+            check('document.body.innerText.includes("beside the steps")')
+            go('shield');go('dock')
+            touch('dock_tunnel');btn('Go down');wait();room('dock')
+        elif opts.journey=='boxes':
+            photo('start')
+            code=e('String(rehearsal.story.stackRows*rehearsal.story.stackAcross)')
+            touch('locker');photo('code')
+            check('!document.querySelector("#closeLook").innerText.includes("stack")')
+            p.locator('#actions input').fill('5');btn('Open');btn('Leave')
+            touch('note');photo('note');touch('stack');photo('count')
+            btn('Describe the rows');btn('Leave')
+            p.reload();reset()
+            check('rehearsal.story.stackRows*rehearsal.story.stackAcross==='+code)
+            touch('locker');p.locator('#actions input').fill(code)
+            p.locator('#actions input').press('Enter');btn('Leave')
+            check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
+            go('nav');go('dock');touch('locker');btn('Take')
+            check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey=='flight':
             p.tap('#deckMap')
             p.wait_for_timeout(380)
             photo('map')
@@ -146,7 +215,7 @@ def play(p,opts):
             go('engine');go('mess');go('dock')
         elif opts.journey=='keys':
             touch('note');touch('locker')
-            p.locator('#actions input').fill('9');btn('Open');btn('Take')
+            p.locator('#actions input').fill(e('String(rehearsal.story.stackRows*rehearsal.story.stackAcross)'));btn('Open');btn('Take')
             go('mess');go('survey');touch('parcel');btn('Ask about the knot');btn('Can I have the string?');btn('Take')
             finish_text()
             p.tap('#packBtn');p.tap('[data-inv="kis:magnet"]');p.tap('[data-iv=use]')
@@ -171,7 +240,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['flight','passage','people','keys'])
+    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays'])
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)
     cfg=args.parse_args()
