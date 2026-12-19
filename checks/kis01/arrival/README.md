@@ -1,5 +1,7 @@
 # Arrival Dock
 
+**Floor test** · [Ship, pilot, two cadets and five lights](CRADLE.md) · [Standalone guest study](../archive/2026-12-19-cradle/KIS-Dock.html).
+
 **Connected follow-up** · [The first five minutes, tested routes and screenshots](FIRST_FIVE.md). The original draft below includes proposed scenes outside this trial.
 
 **Room 01 · First design pass**

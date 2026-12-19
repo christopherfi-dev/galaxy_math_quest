@@ -1,3 +1,5 @@
+**Dock at `f7dad12`** · [Screenshots, guest build and tests](../../kis01/arrival/CRADLE.md). The floor trial has the original ship on a pad with five lights, Jo holding a screen and a local cadet. Next compare the optional wing door and wrench without spoiling the discovery. Keep KIS-01–03, student observations and live peers open. Continue archiving all deliverables on GitHub.
+
 **Arrival Dock trial at `732730d`** · [First five minutes](../../kis01/arrival/FIRST_FIVE.md) · [Archive and download manifest](../../kis01/archive/README.md) · [Next comparison](../../kis01/TAKEOVER.md). Verify the ship and Jo at room scale before art. The owner requires a GitHub copy of all project work. Include the build, editable sources, decisions and evidence, verify the remote and link it. Prior KIS findings stay open.
 
 **KIS design handoff** · [Resume the Arrival Dock comparison](../../kis01/TAKEOVER.md) · [Process and room template](../../../WORLD_DESIGN.md). Connected study at `83187c7`. Compare the curious and walk-past routes. Pip's placement is unresolved. The five-stage plan is a proposed sequence. Keep the open evidence and release boundaries below.

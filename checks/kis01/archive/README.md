@@ -24,6 +24,10 @@ At [`732730d`](https://github.com/christopherfi-dev/galaxy_math_quest/commit/732
 
 [Arrival download manifest](2026-12-19-arrival/files.tsv) · [Source](../connected/arrival.js) · [Journeys](../connected/check.py)
 
+## 19 December 2026 · Can the cadet recognise their ship?
+
+The wall-mounted rocket looked like a model. The [first attempt](2026-12-19-cradle/first-pass/) at a floor cradle made the ship recognisable to the designer but a landing foot crowded one light. Jo also appeared to tap a ship beyond her reach. The [revised study](2026-12-19-cradle/KIS-Dock.html) keeps all five lights visible and uses Jo’s own screen for her signal. Compare the [room record](../arrival/CRADLE.md), [source at f7dad12](https://github.com/christopherfi-dev/galaxy_math_quest/tree/f7dad120d4e4b8f0d81e00665a08326f885f52dd/checks/kis01/connected), [earlier route checks](2026-12-19-cradle/route-checks/), [final evidence](2026-12-19-cradle/evidence/) and [download manifest](2026-12-19-cradle/files.tsv). The earlier shelf build stays in the Arrival entry above.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

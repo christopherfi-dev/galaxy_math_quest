@@ -1,6 +1,16 @@
 # Take over KIS Station 07
 
-## Current Arrival study · 19 December 2026
+## Current Dock study · 19 December 2026
+
+[Read the comparison](arrival/CRADLE.md) · [Download the floor build](archive/2026-12-19-cradle/KIS-Dock.html) · [Build and replay](connected/README.md) · [Recover past work](archive/README.md)
+
+> Continue Galaxy Math Quest as Conductor on `christopherfi-dev/galaxy_math_quest` branch `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the current KIS handoff, review register and role instructions. Find the floor trial at f7dad12. Preserve the earlier discovery routes and save every deliverable to GitHub. Keep publication separate.
+
+The first comparison is complete in an offline guest study. The story ship now rests on a pad. Jo, a local walking cadet, the note, all three exits, the crate and the two-tap exchange coexist. The 35-token question is an optional preview. No live second pupil, physical iPad or new classroom evidence. Original defects KIS-01–03 and the missing KIS 07 bundle remain open.
+
+**Next proposed comparison** · Can a child discover the small door under the wing, decline the wrench and come back later? Compare the actual Tally inspection path, the existing KIS 07 path and the [original Dock draft](arrival/README.md). Keep the ship, five lights and personal reply accessible without forcing the tool. Do not let a wrench alone power up a robot. Retain the unprompted ship and pilot recognition check with pupils.
+
+## Previous Arrival study · 19 December 2026
 
 [Project history](archive/README.md) · [What the first five minutes look like](arrival/FIRST_FIVE.md) · [Exact HTML](archive/2026-12-19-arrival/KIS-Arrival.html) · [Rebuild and checks](connected/README.md)
 

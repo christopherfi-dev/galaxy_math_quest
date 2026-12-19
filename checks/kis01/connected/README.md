@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Floor cradle at `f7dad12`** · [Evidence and remaining questions](../arrival/CRADLE.md) · [Download the exact walk](../archive/2026-12-19-cradle/KIS-Dock.html). The ship uses [the original story image](../story/ship.webp). Pilot and landing gear are temporary. The example gives no credit. The earlier results below are identified by revision.
+
 **Arrival update at `732730d`** · [Screen comparison and decisions](../arrival/FIRST_FIVE.md) · [Exact HTML](../archive/2026-12-19-arrival/KIS-Arrival.html) · [Earlier HTML at 83187c7](../archive/2026-12-19/KIS-connected.html). The linked files are standalone downloads. Use **Download raw file** on GitHub. To serve a saved copy locally, put only the chosen file in a folder as `index.html` and run the local server command below with that folder. The public references are unchanged.
 
 [Cadet map](Student-map.pdf) · [Teacher guide with spoilers](Station-guide.pdf) · [Job placement decisions](../discoveries/ROOMS.md) · [Shared controls](../../../WORLD_MECHANICS.md)
@@ -61,7 +63,7 @@ All four journeys passed with the guest reading guard on. Across them we exercis
 
 ## Repeat the Arrival tests
 
-Run the commands below at revision `732730d`. The **jo** route asks about the first ship and the taps, answers Jo and returns after reload. **past** ignores Jo, crosses all three exits both ways, inspects the ship and the moved crate and checks the dark steps. **boxes** tries a wrong code, leaves, reads the paper, inspects the shelf and returns for the magnet. **arrays** supplies six synthetic saves and counts the drawn boxes before opening the locker. It also puts a returning cadet on a formerly clear patch of floor to verify the move to safe feet. These tests exercise behaviour. Only a person can tell us what they noticed and why.
+Run the commands below for the current walk. To reproduce `732730d`, use the instructions and scripts at that revision instead. The **jo** route asks about the first ship and the taps, answers Jo and returns after reload. **past** ignores Jo, crosses all three exits both ways, inspects the ship and the moved crate and checks the dark steps. **boxes** tries a wrong code, leaves, reads the paper, inspects the shelf and returns for the magnet. **arrays** supplies six synthetic saves and counts the drawn boxes before opening the locker. It also puts a returning cadet on a formerly clear patch of floor to verify the move to safe feet. These tests exercise behaviour. Only a person can tell us what they noticed and why.
 
 ## Rebuild the local walk
 
@@ -76,7 +78,11 @@ git -C "$root" show "$pin:docs/tally-demo/index.html" > "$work/tally.html"
 git -C "$root" archive "$pin" docs/rooms/img | tar -x -C "$work"
 python3 -B pack.py --client "$work/tally.html" --images "$work/docs/rooms/img" "$work/connected.html"
 node "$root/mechanics/world.test.js"
-for job in jo past boxes arrays passage people flight keys
+for width in 1024 768
+do
+  python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
+done
+for job in oldfloor jo past boxes arrays passage people flight keys
 do
   case "$job" in
     jo|boxes|people|keys) width=768 ;;
@@ -89,4 +95,4 @@ cp "$work/connected.html" "$work/demo/index.html"
 python3 -m http.server 8917 --bind 127.0.0.1 --directory "$work/demo"
 ```
 
-Open [the local walk](http://127.0.0.1:8917/) on the same computer. The managed browser here blocks file URLs. The standalone page opened over local HTTP with all nine map rooms and the reading guard enabled. Use a separate browser profile to start again. The automated checks tap calculated centres, use the guest reading controls and sample the cadet’s feet. Test off-centre taps, zoom, visual contact and a real child's choices separately.
+Open [the local walk](http://127.0.0.1:8917/) on the same computer. The managed browser here blocks file URLs. The standalone page opened over local HTTP with all nine map rooms and the reading guard enabled. Use a separate browser profile to start again. The checks use the guest reading controls and sample the cadet’s feet. The cradle journey also tests the wing, nose, pad and crate edge at defined positions, including zoomed views. Check real touch accuracy and pupil choices separately.

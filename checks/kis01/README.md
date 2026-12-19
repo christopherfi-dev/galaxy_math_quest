@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Current Dock comparison** · [Tally, the shelf and the floor cradle](arrival/CRADLE.md) · [Download the new walk](archive/2026-12-19-cradle/KIS-Dock.html).
+
 **Arrival Dock** · [First five minutes](arrival/FIRST_FIVE.md) · [Saved playable study](archive/2026-12-19-arrival/KIS-Arrival.html). Temporary art, local guest only.
 
 [Project history, archived builds and download manifest](archive/README.md)
