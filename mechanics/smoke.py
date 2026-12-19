@@ -109,7 +109,7 @@ def item_journey(page, tap, room, read, verify, wait, captures):
     })()''')
     capture('right')
     tap('#acts')
-    verify('document.querySelector("#side").innerText.includes("Pick up a lantern")')
+    verify('document.querySelector("#side").innerText.includes("Pick up a gold lantern")')
     # Tally puts the recovery shortcut immediately before the command toggle.
     tap('#flightDock + div button')
     wait(1500)
@@ -137,7 +137,7 @@ def item_journey(page, tap, room, read, verify, wait, captures):
     for decision in ('cancel','reload','accept'):
         bag('give')
         room(1450,445,2800)
-        read('Give the lantern')
+        read('Give the gold lantern')
         location('bag')
         if decision=='cancel':
             tap('#toy button:last-child')
@@ -149,14 +149,14 @@ def item_journey(page, tap, room, read, verify, wait, captures):
         else:
             capture('give')
             tap('#toy button')
-            read('keeps the lantern')
+            read('keeps the gold lantern')
     location('helper')
     reload('Training Dock')
     location('helper')
     verify('document.querySelectorAll("[data-loose=lantern]").length===1 && document.querySelector("[data-carried] img").naturalWidth>0')
     capture('held')
     room(1450,445)
-    read('holding your lantern')
+    read('holding your gold lantern')
     tap('#toy button')
     wait(1800)
     read('back in your bag')
@@ -165,7 +165,169 @@ def item_journey(page, tap, room, read, verify, wait, captures):
     print('drop, recovery, use, cancelled and interrupted handoff, give, return passed')
 
 
-def exercise(browser, html, images, width, height, items=False, captures=None):
+def storage_journey(page, tap, room, read, verify, wait, captures):
+    e = page.evaluate
+
+    def capture(name):
+        if captures:
+            captures.mkdir(parents=True, exist_ok=True)
+            time.sleep(.4)
+            page.screenshot(path=captures/f'{page.viewport_size["width"]}-{name}.jpg', quality=88)
+
+    def places(gold='bag', crystal='bag'):
+        for k, expected in [('lantern',gold),('crystal',crystal)]:
+            actual=e("""k=>[...invAll().filter(i=>i.id==='tp:'+k).map(()=>'bag'),
+                ...[...TS().placed,...TS().handed].filter(p=>p.thing===k).map(p=>p.at||p.how)]""", k)
+            assert actual==[expected], (k,expected,actual)
+        verify('TS().pocket.includes("pass")')
+
+    def put_gold():
+        tap('#packBtn')
+        tap('[data-inv="tp:lantern"]')
+        tap('[data-iv=put]')
+        room(1280,405,100)
+        verify('rehearsal.engine.walking')
+
+    def reload():
+        page.reload()
+        wait(750)
+        read('Training Dock')
+
+    verify('document.querySelector("[data-holder=woodbox]").naturalWidth>0')
+    capture('dock')
+    tap('#acts')
+    verify('!$("side").innerText.toLowerCase().includes("crystal")')
+    tap('#acts')
+    room(760,355,2800)
+    read('tucked')
+    tap('#toy button')
+    read('in your bag')
+    room(555,307)
+    read('top crate')
+    tap('#toy button')
+    read('in your bag')
+    e("act('put lamp in box')")
+    read('is full')
+    verify('!TS().taken.crystal && TS().pocket.includes("lantern")')
+    room(1280,405,3100)
+    read('crystal lantern is inside')
+    tap('#toy button:last-child')
+    read('come back')
+    verify('!TS().taken.crystal')
+    e("act('look in the box')")
+    wait(1400)
+    read('crystal lantern is inside')
+    tap('#toy button')
+    read('in your bag')
+    places()
+    tap('#packBtn')
+    wait(400)
+    verify('''["tp:lantern","tp:crystal"].every(k=>document.querySelector(`[data-inv="${k}"] img`)?.naturalWidth>0)''')
+    capture('pair')
+    tap('#leave')
+    e("act('put lantern in box')")
+    read('Which one')
+    verify('["Gold lantern","Crystal lantern","Cancel"].every(t=>$("toy").innerText.includes(t))')
+    verify('''[...$("toy").querySelectorAll("button img")].map(img=>img.naturalWidth && img.src.split("/").pop())
+        .join(",")==="tamber_lantern_full_160.webp,travel_lantern_160.webp"''')
+    capture('choose')
+    tap('#toy button:last-child')
+    places()
+    print('hidden find, full box, leave, take and cancel passed')
+    for action in ('redirect','reload','bag'):
+        room(1010,885,2300)
+        put_gold()
+        if action=='redirect':
+            room(930,805,2800)
+        elif action=='reload':
+            reload()
+        else:
+            tap('#packBtn')
+            verify('widget.kind==="inv"')
+            tap('#leave')
+            wait(3200)
+        places()
+        verify('!READ.open && !TS().placed.length')
+    print('redirect, reload and reopening Bag during placement passed')
+    e("act('put lantern in box')")
+    read('Which one')
+    tap('#toy button')
+    wait(2300)
+    read('gold lantern in the wooden box')
+    places('woodbox')
+    verify('!document.querySelector("[data-loose=lantern]")')
+    e("act('put crystal lantern in box')")
+    read('is full')
+    places('woodbox')
+    room(1000,300,3800)
+    read('Practice Hall')
+    tap('#acts')
+    verify('!$("side").innerText.includes("gold lantern")')
+    tap('#acts')
+    room(1000,952,4000)
+    read('Training Dock')
+    reload()
+    places('woodbox')
+    room(1280,405,2400)
+    read('You left the gold lantern')
+    capture('return')
+    tap('#toy button:last-child')
+    places('woodbox')
+    tap('#acts')
+    verify('$("side").innerText.includes("Pick up a gold lantern from the wooden box")')
+    tap('#flightDock + div button')
+    wait(2000)
+    read('back in your bag')
+    places()
+    print('exact item, room change, reload and Actions recovery passed')
+    room(1000,790,2200)
+    e("act('drop gold lantern')")
+    read('down')
+    e("act('drop crystal lantern')")
+    read('Walk a few steps')
+    places('floor')
+    room(1320,780,2200)
+    e("act('drop crystal lantern')")
+    read('down')
+    places('floor','floor')
+    e("act('take lamp')")
+    read('Which one')
+    tap('#toy button:nth-of-type(2)')
+    wait(2000)
+    read('crystal lantern back')
+    places('floor')
+    tap('[data-loose=lantern]')
+    read('You left')
+    tap('#toy button')
+    wait(2300)
+    read('back in your bag')
+    places()
+    print('floor overlap refused, two exact pickups passed')
+
+    # Recreate the earlier layout with the cadet and a dropped item on the
+    # patch now occupied by the box. Only the test guest's local save changes.
+    e('''()=>{
+        const t=TS();
+        delete t.layout;
+        t.x=1280; t.y=445;
+        t.placed=[{room:'labdock',thing:'lantern',at:null,how:'floor',x:t.x,y:t.y}];
+        t.pocket=['pass','crystal'];
+        save();
+    }''')
+    reload()
+    places('floor')
+    verify('TS().layout===2 && TS().x===1160 && TS().y===513 && TS().placed[0].y===595')
+    capture('restored')
+    tap('[data-loose=lantern]')
+    read('You left')
+    tap('#toy button')
+    wait(2200)
+    read('back in your bag')
+    places()
+    print('old floor save restored, visible and recoverable')
+
+
+def exercise(browser, html, images, width, height, items=False, captures=None, storage=False):
     page = browser.new_page(viewport=dict(width=width, height=height), has_touch=True)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)[:180]))
@@ -227,8 +389,9 @@ def exercise(browser, html, images, width, height, items=False, captures=None):
 
     print(width, height, 'starting', errors)
     read('Training Dock')
-    if items:
-        item_journey(page, tap, room, read, verify, wait, captures)
+    if items or storage:
+        journey = storage_journey if storage else item_journey
+        journey(page, tap, room, read, verify, wait, captures)
         page.close()
         return
     verify("rehearsal.engine.WORLD==='station' && rehearsal.engine.ALIVE.mode==='drawn'")
@@ -345,12 +508,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--client', type=Path)
     parser.add_argument('--images', type=Path, default=IMAGES)
-    parser.add_argument('--items', action='store_true', help='Run the item journey instead')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--storage', action='store_true', help='Run the two-lantern journey instead')
+    mode.add_argument('--items', action='store_true', help='Run the item journey instead')
     parser.add_argument('--captures', type=Path)
     args = parser.parse_args()
     html = build(json.loads((HERE/'example.json').read_text()), args.client)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=shutil.which('chromium'))
         for w, h in [(1024, 768), (768, 1024)]:
-            exercise(browser, html, args.images, w, h, args.items, args.captures)
+            exercise(browser, html, args.images, w, h, args.items, args.captures, args.storage)
         browser.close()

@@ -1,6 +1,8 @@
 # Take over KIS Station 07
 
-**Latest mechanics check** · [One lantern, two benches and a local handoff](mechanics/items/README.md). Continue with similar items and a container before starting world production.
+**Latest mechanics check** · [Which lantern did I put away?](mechanics/storage/README.md) Two items and one closed box. Continue with the remaining shared mechanics checks before production.
+
+**Previous check** · [One lantern, two benches and a local handoff](mechanics/items/README.md).
 
 **Current priority** · [Prove the shared mechanics first](mechanics/README.md). Keep new rooms, characters and art on hold. The comparison used the starter and the Tally guest. No new KIS build has been tested.
 

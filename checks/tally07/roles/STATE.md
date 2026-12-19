@@ -1,4 +1,6 @@
-**Items** · [Lantern evidence](../../kis01/mechanics/items/README.md). One movable item, local recipient and reload checked. Keep multiplayer, more than one similar object, containers and physical touch open.
+**Storage** · [Which lantern did I put away?](../../kis01/mechanics/storage/README.md) Single-item box and interrupted transfers checked locally. Keep real multiplayer, battle settlement and physical iPad play open. KIS-01–03 remain open.
+
+**Items** · [Lantern evidence](../../kis01/mechanics/items/README.md). One movable item, local recipient and reload checked. The next check extends this to similar objects and storage.
 
 **Mechanics first** · [Touch findings, screen pairs and remaining checks](../../kis01/mechanics/README.md). Resume with the remaining item and physical touch checks before world or character production.
 

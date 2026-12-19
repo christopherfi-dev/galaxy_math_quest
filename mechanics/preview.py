@@ -61,6 +61,11 @@ def asset(url, images=IMAGES):
     p = (images / path[len('/rooms/img/'):]).resolve()
     if p.is_relative_to(images.resolve()) and p.suffix in ('.webp', '.png', '.jpg') and p.is_file():
         return p
+    # The same original prop lives with the demo on the default branch.
+    if path == '/rooms/img/tally/welcome-crate.png':
+        alternate = images.parent.parent / 'tally-demo/art/welcome-crate.png'
+        if alternate.is_file():
+            return alternate
 
 
 def serve(html, images, port):

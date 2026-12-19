@@ -8,7 +8,7 @@ A child who knows Tally should be able to walk into a new world, explore it and 
 
 ## Start here
 
-Use Python 3.10+ in a checkout with `docs/rooms/img`. From the repository root run
+Use Python 3.10+ in a checkout with `docs/rooms/img`. On the default branch keep `docs/tally-demo/art` alongside it for the box picture. From the repository root run
 
 ```sh
 python3 mechanics/preview.py
@@ -62,7 +62,7 @@ The host supplies those three callbacks and mounts the dock once. See the workin
 6. The map derives adjacent cells from reciprocal exits on a single compass grid. Use a Tally `icon` key per room. Set `mapHidden: true` to omit an undiscovered room and its links on the map. The interaction that reveals or unlocks a secret remains a separate story rule. A ladder, portal or non-grid route needs a map extension first.
 7. Try a wrong door, an interruption, a return trip and a reload. Check the same scene in both orientations. Keep each room freely explorable. A note can suggest counting cargo elsewhere. The locker can ask for the code without showing the answer. Let a cadet ask a follow-up question or leave. Optional discoveries should reward curiosity without blocking the main route.
 
-## Keep track of one item
+## Keep track of each item
 
 [Review the lantern journey](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/items/README.md) · [Bag and room adapter](mechanics/items.js)
 
@@ -73,6 +73,17 @@ Try the lantern on the stacked crates. Take it to either bench, leave the room, 
 - A local `recipient` declares the accepted item IDs, sprite, aspect ratio, foot position and hand position. Give requires a separate choice. Accepting, declining or asking for it back must agree with the picture.
 - `taken` records discoveries. `placed` and `handed` say where an item went. The Bag is derived from those records. Use the shared rules to change ownership. Never rebuild the Bag from `taken` alone.
 - Pending offers are temporary. Recheck ownership, location and eligibility before committing. Save once the child has chosen. Reopen the game both before and after a transfer. Check the original spot, destination and Bag for missing or duplicate items.
+
+### Which lantern did I put away?
+
+[See the two lanterns, the choice and the return trip](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/storage/README.md)
+
+Use the gold lantern on the crates and the crystal lantern in the wooden box. Try to put the first lantern in the box before opening it. The box is full. The child still has to discover what is inside. After taking both, try `put lantern in box`. Cancel once, then choose one by picture. Walk to the hall, return and reload. Check the closed box and the Bag before retrieving the stored lantern.
+
+- Give each item a stable ID, a distinct `label` and a picture. Use `itemWords` for shared names such as “lamp” and “lantern”. Keep `words` for the place where the item starts. Never use the place name as the item's identity.
+- For enclosed storage use `surface.how` set to `in`. An optional `holder` image path under `docs/rooms/img`, `base` and `size` draw the box if it is missing from the painting. Trace its footprint and check the standing point. Leave the contents out of the room picture. Actions can retrieve a known item left here. It must never name the original hidden find.
+- When a child redirects a walk, reopens the Bag during placement or reloads before arrival, the item stays put. Test this from several steps away. Check each item separately. A correct total can conceal a swap.
+- This example updates the practice room from layout 1 to 2. `formerFloor` maps only the small patch occupied by the new box. A previous cadet position there moves beside it and an earlier dropped lantern moves to nearby floor. The loader checks the routes before saving. Remove this example mapping and start with layout 1 for an unrelated new world. Plan any later save changes explicitly.
 
 ## Losing, retreating and trying again
 
@@ -87,6 +98,7 @@ node mechanics/world.test.js
 # Python Playwright and Chromium required for both browser checks
 python3 mechanics/smoke.py
 python3 mechanics/smoke.py --items --captures /tmp/gmq-items
+python3 mechanics/smoke.py --storage --captures /tmp/gmq-storage
 python3 mechanics/motion.py --captures /tmp/gmq-comparison
 ```
 
@@ -103,7 +115,7 @@ Use Node 18+ and a system Chromium or Playwright’s Chromium. Both tests interc
 
 ## Scope and maintenance
 
-The starter runs the real Tally client with a small room vocabulary, a door-connected compass map, protected keys, movable items and local handoffs. Complex containers, crew conversations, trading, live peers, multiplayer saves and battle settlement still need their existing handlers when integrating a full world. This starter does not migrate KIS or any other released world. Never replace an existing save with a fresh example.
+The starter runs the real Tally client with a small room vocabulary, a door-connected compass map, protected keys, movable items, single-item storage and local handoffs. Complex containers, crew conversations, trading, live peers, multiplayer saves and battle settlement still need their existing handlers when integrating a full world. This starter does not migrate KIS or any other released world. Never replace an existing save with a fresh example.
 
 For a Tally update, compare the named functions and artwork, deliberately update the reference commit and blob in the loader, then replay the journeys and record visible differences. Keep game publication separate from development. On the review branch the early KIS build and its older Tally copy are historical.
 

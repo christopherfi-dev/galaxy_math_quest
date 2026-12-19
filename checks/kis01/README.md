@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Storage and interruptions** · [Which lantern did I put away?](mechanics/storage/README.md)
+
 **Item handling** · [Where did I leave the lantern?](mechanics/items/README.md)
 
 **Mechanics first** · [Compare walking, the doorway and the map](mechanics/README.md)

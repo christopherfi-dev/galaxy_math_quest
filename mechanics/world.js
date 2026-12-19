@@ -47,6 +47,10 @@
           && [s.item,s.exit,s.setback].filter(Boolean).length<=1, 'Bad action '+s.id);
         if (s.surface) check(['in','on'].includes(s.surface.how) &&
           (s.surface.how==='in' || point(s.surface.base)) && !s.exit && !s.recipient && !s.setback, 'Bad surface '+s.id);
+        if (s.surface?.holder) check(s.surface.how==='in' && /^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:png|webp)$/.test(s.surface.holder) && point(s.surface.base)
+          && Number.isFinite(s.surface.size) && s.surface.size>0, 'Bad container '+s.id);
+        if (s.itemWords) check(s.item && Array.isArray(s.itemWords) && s.itemWords.every(w=>typeof w==='string' && w.trim()),
+          'Bad item words '+s.id);
         if (s.recipient) check(s.recipient.name && valid(s.recipient.sprite) && point(s.recipient.base) && point(s.recipient.hand)
           && Number.isFinite(s.recipient.ratio) && s.recipient.ratio>0 && Array.isArray(s.recipient.accepts) && !s.exit &&
           !s.item && !s.setback, 'Bad recipient '+s.id);
@@ -54,6 +58,8 @@
         spots[s.id] = {room:id,spot:s};
         if (s.item) {
           check(!owns(items,s.item) && valid(s.item), 'Duplicate or invalid item '+s.item);
+          check(!Object.values(items).some(other=>other.label.toLowerCase()===s.label.toLowerCase()),
+            'Give each item a distinct label: '+s.label);
           items[s.item] = s;
         }
         if (s.exit) {
@@ -89,7 +95,12 @@
         if (!s.requires || found.has(s.requires)) reachable.add(s.exit.to);
     } while (reachable.size!==before);
     check(reachable.size===Object.keys(rooms).length, 'Unreachable room or key behind its own gate');
-    const state = previous ?? {world:spec.id,version:1, room:start, ...rooms[start].start,
+    const layout=spec.layout ?? 1;
+    check(Number.isInteger(layout) && layout>0 && (!previous || [1,layout].includes(previous.layout ?? 1)),
+      'Unknown save layout. Preserve it for migration.');
+    const upgrade=previous && (previous.layout ?? 1)!==layout;
+    // Work on a copy until the new floor, including relocated saves, passes route checks.
+    const state = (upgrade ? structuredClone(previous) : previous) ?? {world:spec.id,version:1, room:start, ...rooms[start].start,
       taken:{}, seen:[start], recovery:null, lit:true, showB:true, showC:true, darkOpt:'a1'};
     check(state.version===1 && state.world===spec.id && owns(rooms,state.room) && point([state.x,state.y])
       && Array.isArray(state.seen) && state.seen.every(k=>owns(rooms,k)) && state.taken && typeof state.taken==='object'
@@ -105,7 +116,8 @@
       for (const p of list) {
         const s=spots[p?.at];
         const floor=!gift && p?.how==='floor' && p.at===null;
-        check((floor ? owns(rooms,p.room) && point([p.x,p.y]) : s && s.room===p.room && !occupied.has(p.at)) &&
+        check((floor ? owns(rooms,p.room) && point([p.x,p.y]) : s && s.room===p.room && !occupied.has(p.at)
+          && (!s.spot.item || state.taken[s.spot.item])) &&
           owns(items,p.thing) && items[p.thing].movable &&
           state.taken[p.thing] && !away.has(p.thing) &&
           (floor || (gift ? s.spot.recipient?.accepts.includes(p.thing)
@@ -115,6 +127,20 @@
         if (!floor) occupied.add(p.at);
       }
     }
+    if (upgrade) {
+      // Only explicitly mapped former floor may move. Keep floor items out of
+      // the Bag, including those saved in a different room from the cadet.
+      for (const p of [state,...placed.filter(p=>p.how==='floor')]) {
+        const fix=rooms[p.room].formerFloor;
+        if (!fix || fix.from!==(state.layout ?? 1)) continue;
+        const [l,t,r,b]=fix.box;
+        if (p.x<l || p.x>r || p.y<t || p.y>b) continue;
+        const dest=p===state ? fix.feet : fix.drop;
+        check(point(dest),'Bad floor migration '+p.room);
+        [p.x,p.y]=dest;
+      }
+    }
+    state.layout=layout;
     state.placed=placed;
     state.handed=handed;
     function held(k) {
@@ -139,7 +165,9 @@
         if (!s.surface) return s.blocked || 'There is no place to put it there.';
         if (how && how!==s.surface.how) return 'Try “'+s.surface.how+' the '+s.name+'” instead.';
       } else return 'Choose Put or Give first.';
-      if (at(id) || (s.item && !state.taken[s.item])) return 'That place is already in use.';
+      if (at(id) || (s.item && !state.taken[s.item])) {
+        return s.surface?.how==='in' ? 'The '+s.name+' is full.' : 'That place is already in use.';
+      }
       return null;
     }
     // A proposal lives only while the child is choosing. A second proposal or a
@@ -168,6 +196,8 @@
       if (state.recovery || !held(k) || !items[k].movable) return false;
       cancel();
       const {room,x,y}=state;
+      // Keep the two floor touch targets separate.
+      if (placed.some(p=>p.room===room && p.how==='floor' && Math.hypot(x-p.x,y-p.y)<100)) return false;
       placed.push({thing:k,room,at:null,how:'floor',x,y});
       syncBag();
       return true;

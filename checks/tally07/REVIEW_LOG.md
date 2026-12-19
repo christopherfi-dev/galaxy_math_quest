@@ -832,3 +832,13 @@ Conductor, shared two-room rehearsal. [Screen evidence and scope](../kis01/mecha
 Checked both benches, the closed cockpit, an ambiguous bench command, cancelling, returning through a door, dropping on the floor, collecting via the picture and Actions, Use without giving, an interrupted offer, confirming and asking for the lantern back. The pass remains protected. Reload restored the correct owner in each tested situation. The first visual review caught the cadet obscuring the lantern and a recipient described only in words. Moved the standing point and used an existing cadet sprite and lantern as the test fixtures. The room now shows the lantern in the recipient’s hand.
 
 18 rules tests passed. Both standard and item journeys passed in touch Chromium at 1024 × 768 and 768 × 1024. The matched route retained all 204 Tally samples. No published game or class service changes. Still open for systems and play review are two similar possessions, enclosed storage, interrupted moves, live shared ownership and physical iPad observations. KIS-01–03 stay open.
+
+## 19 December 2026 | Which lantern did I put away?
+
+### KIS-03 | Discovery, storage and interrupted actions
+
+Conductor, shared two-room rehearsal. [Screens, child-facing question and check sequence](../kis01/mechanics/storage/README.md). The first prop looked empty while the text said there was a lantern inside. Switched to the existing closed wooden box. The two lanterns use the same pictures on the choice buttons as in the Bag. The original find stays hidden from Actions. A full box gives no answer about its contents. A second floor drop too close to the first leaves the item in the Bag.
+
+Checked the gold and crystal lanterns separately through cancellation, redirection, reopening the Bag, reload during approach, completed placement, a room change, a second reload, leaving the item and recovering it through Actions. An earlier guest save with feet and a floor drop under the box was simulated. The cadet stood beside the box and the lantern could be tapped on nearby floor. This migration covers only the earlier rehearsal layout.
+
+23 rules tests passed. The basic, single-item and storage journeys passed at 1024 × 768 and 768 × 1024 in touch Chromium. The matched Tally route retained all 204 samples. The initial lamp is small in portrait. Observe whether pupils notice it without a prompt and what they expect after reopening the Bag. Connected ownership, battle settlement, physical iPad use and KIS-01–03 remain open. No game, Pages or classroom service files changed.

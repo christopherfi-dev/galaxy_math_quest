@@ -40,4 +40,4 @@ After confirmation the lantern remains with the crew member through reload. Tap 
 
 The automated touch checks use Chromium at 1024 × 768 and 768 × 1024. They include a floor drop and pickup, interruptions, retrieval from Actions, and a second visit. The reference check of the Tally slippers used the original game handlers. The starter journey uses screen taps plus commands for the wrong location and ambiguous bench.
 
-This is a local save. It does not prove a handoff between two connected players, real iPad touch accuracy or a learner’s understanding. Test those separately. Also check a second similar item, an enclosed container and a room change while the player is still choosing.
+This is a local save. It does not prove a handoff between two connected players, real iPad touch accuracy or a learner’s understanding. Test those separately. See [the follow-up with two similar items and a closed box](../storage/README.md).
