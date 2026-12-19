@@ -1,0 +1,154 @@
+// Story owns the discoveries. The guest movement host owns the current room,
+// facing and feet. No paper-story navigation buttons are mounted on the deck.
+const plan=floorPlan(),modal=window.document.createElement('dialog');
+modal.id='closeLook';
+modal.setAttribute('aria-label','Look closer');
+window.document.body.append(modal);
+modal.append(document.getElementById('box'));
+const closeButton=window.document.createElement('button');
+closeButton.type='button';
+closeButton.textContent='Back to the room';
+closeButton.className='return';
+modal.append(closeButton);
+let host,permit=null,travelling=false;
+const mouth=()=>local(host.world.state.room);
+const room=()=>plan.rooms[host.world.state.room];
+const panel=()=>$('actions');
+function refresh(){
+ if(!host)return;
+ for(const [rid,el] of Object.entries(host.engine.roomEls)){
+   if(plan.rooms[rid])drawFurniture(local(rid),el);
+ }
+ const rename={mine:s.mug?'my mug':'parcel',dock_tunnel:s.moved?'steps':'crate',poster:s.light?'switch':'poster'};
+ for(const place of Object.values(plan.rooms))for(const p of place.spots){
+   if(rename[p.id])p.name=rename[p.id];
+ }
+ drawWords();
+}
+function goThere(id){
+ const exit=host.world.here(id);
+ if(!exit?.exit)return;
+ travelling=true;
+ permit=id;
+ host.select(exit);
+}
+function closeLook(){
+ world.cancel();
+ if(modal.open)modal.close();
+ selected=null;clearPick();
+}
+modal.oncancel=e=>{e.preventDefault();closeLook()};
+closeButton.onclick=closeLook;
+function present(fn){
+ travelling=false;
+ panel().replaceChildren();
+ $('msg').textContent='';
+ fn();
+ refresh();
+ const msg=$('msg').textContent;
+ if(travelling || selected || !msg || msg==='Tap something you notice.'){
+   if(modal.open)modal.close();
+   if(selected){
+     const aim=window.document.getElementById('aim');
+     aim.hidden=false;aim.textContent=title(selected)+' · Tap a person or thing  ×';
+   }
+   return;
+ }
+ // Use the existing dialogue control for short exchanges. Only illustrated
+ // scenes and activities need a larger surface or a keyboard.
+ const children=[...panel().children];
+ if(children.every(b=>b.tagName==='BUTTON') && children.length<=5){
+   if(modal.open)modal.close();
+   tSay(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
+ }else{
+   closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Back to Launch Bay','Close'].includes(b.textContent));
+   if(!modal.open)modal.showModal();
+   modal.scrollTop=0;
+ }
+}
+function grille(){
+ const up=s.room==='store';
+ if(s.passage)return say(up?'The ladder leads up to Survey.':'The ladder leads down to the Old Store.',[
+   [up?'Climb up':'Climb down',()=>goThere(s.room+'_grille')],leave]);
+ if(!up)return say('A scrap of paper flaps in the breeze. The grille opens from the other side.');
+ say('A scrap of paper flaps beside a yellow handle.',[
+   ['Lift the yellow handle',()=>{
+     s.passage=true;save();
+     say('Cool air rushes in. Muddy boot prints go up the ladder.',[
+       ['Climb up',()=>goThere('store_grille')],leave]);
+   }],leave]);
+}
+function heldRows(){
+ const rows=s.pocket.filter(k=>!s.tied || k!=='string').map(k=>({
+   id:'kis:'+k,w:'kis',name:title(k),group:k==='mustard'&&s.heardLunch&&!s.shared?'quest':'other',
+   look:things[k],use:()=>present(()=>choose(k))
+ }));
+ return GMQWorld.bagOrder(rows,'kis');
+}
+const badgeIcon=circle(50,50,41,sun)+label(50,64,'★',44);
+const symbols={magnet,mustard:jar,string:rect(29,20,43,63,paper,5)+rect(16,11,68,12,'#bc7745')+rect(16,78,68,12,'#bc7745')+many(6,i=>path('M22 '+(28+i*8)+'l56 4','none','#539bed',7))+path('M72 68Q96 71 92 92','none','#539bed',5),badge:badgeIcon,
+ key:circle(24,45,18,'none',sun,9)+path('M42 45H91V66M75 45V64','none',sun,9),
+ card:rect(6,16,88,68,ice)+rect(8,28,84,15,ink)+circle(26,64,11,white),
+ copy:family(false,s),keepsake:art('lost',{taken:{}}),chart:art('sky',s)};
+window.stationIcons=Object.fromEntries(Object.entries(symbols).map(([key,mark])=>['kis:'+key,
+ 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+mark+'</svg>')]));
+window.stationRooms=Object.fromEntries(Object.entries(plan.rooms).map(([rid,r])=>[local(rid),roomDrawing(local(rid),r)]));
+plan.rooms.ks_store.spots.find(p=>p.id==='print').when=()=>!!s.curtain;
+plan.rooms.ks_club.spots.find(p=>p.id==='lost').when=()=>!s.taken.keepsake;
+const connection={
+ inventory:true,
+ mateTap:greet,
+ walking:()=>{paceHeld=false},
+ bind(api){
+   host=api;
+   invAll=heldRows;
+   const globalId=id=>window.document.getElementById(id);
+   globalId('aim').onclick=()=>{selected=null;clearPick()};
+   globalId('packBtn').addEventListener('click',()=>{selected=null;permit=null},true);
+   $('map').onclick=()=>showDeck();
+   bag=()=>invOpen();
+ },
+ hidden(id){return !!gates[id]&&!s.seen.includes(id.split('_')[1])},
+ paused(){return modal.open},
+ arrive(rid){
+   permit=null;selected=null;
+   s.room=local(rid);
+   if(!s.seen.includes(s.room))s.seen.push(s.room);
+   save();refresh();startShift(s.room);
+ },
+ shut(id){
+   if(id===permit){permit=null;return false}
+   if(id==='nav_power')return !s.loaded;
+   return !!gates[id] || id.endsWith('_grille');
+ },
+ map(cells){
+   for(const cell of cells){
+     const id=local(cell.id);
+     if(id==='nav'&&!s.loaded)for(const link of cell.links)if(link.to==='ks_power')link.kind='locked';
+     cell.star=s.scanned&&spec.rooms[id].spots.some(p=>p.item&&!s.taken[p.item]);
+   }
+ },
+ command(text,select){
+   const m=text.match(/^(take|look at|look in|open|inspect|look) (?:the )?(.+)$/);
+   if(!m)return false;
+   const spot=room().spots.find(p=>(!p.exit||p.inspectable)&&p.name===m[2]&&(!p.when||p.when()));
+   if(!spot)return false;
+   select(spot);return true;
+ },
+ interact(p){
+   if(p.id==='calib' && !selected){
+     present(()=>say('Your ship rests on a mat. Five lights go around it.',[
+       ['Look at the mat',()=>touch('calib')],leave]));
+     return true;
+   }
+   if(p.id==='nav_power'){tSay('The trolley is still in the way.');return true}
+   if(p.exit?.shortcut){present(grille);return true}
+   const id=gates[p.id]||p.id;
+   if(!world.here(id))return false;
+   const aim=selected;clearPick();
+   present(()=>aim?use(aim,id):touch(id));
+   return true;
+ }
+};
+const rehearsal=startWorld(plan,connection);
+return {...rehearsal,story:s};

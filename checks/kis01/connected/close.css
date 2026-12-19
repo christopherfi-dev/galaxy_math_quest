@@ -1,0 +1,18 @@
+#closeLook{box-sizing:border-box;width:min(650px,96vw);max-height:93dvh;margin:auto;color:#ecf7ff;background:#102b44;border:2px solid #78b9d0;border-radius:22px;padding:18px;font:18px/1.4 system-ui,sans-serif;overflow:auto}
+#closeLook::backdrop{background:#061228a8}
+#closeLook #msg{margin:0 0 14px;font-weight:600}
+#closeLook #actions,#closeLook #load{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#closeLook button,#closeLook input{font:inherit;font-weight:650;color:white;background:#1e435e;border:1px solid #6f9dbc;border-radius:12px;min-height:46px;padding:8px 12px}
+#closeLook button{cursor:pointer}
+#closeLook .return{margin-top:12px}
+#closeLook .gold,#closeLook [aria-pressed=true]{background:#ffda7b;color:#132438;border-color:#fff0af}
+#closeLook :focus-visible{outline:3px solid #ffd66e;outline-offset:2px}
+#closeLook input{width:105px;background:#081a2d}
+#closeLook #load button{flex:auto}
+#closeLook #numbers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%}
+#closeLook #numbers button{min-width:0;padding:3px;font-variant-numeric:tabular-nums;opacity:1}
+#closeLook #actions svg{max-width:100%}
+@media(max-width:520px){#closeLook{padding:11px;font-size:16px}#closeLook #numbers{gap:3px}}
+.draft{transform-origin:8px 59px;animation:kisDraft 1.2s ease-in-out infinite alternate}
+@keyframes kisDraft{from{transform:rotate(-14deg)}to{transform:rotate(24deg)}}
+@media(prefers-reduced-motion:reduce){.draft{animation:none}}

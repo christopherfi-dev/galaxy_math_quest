@@ -34,7 +34,7 @@
   function create(spec, previous) {
     const {rooms,start} = spec;
     check(/^[a-z][a-z0-9-]+$/.test(spec.id) && owns(rooms,start), 'Invalid world ID or start');
-    const items = {}, spots = {}, edges = {};
+    const items = {}, spots = {}, edges = {}, shortcuts = {};
     const valid = id => typeof id==='string' && /^[a-z][a-z0-9_]+$/.test(id) && !owns(Object.prototype,id);
     const pair = p => Array.isArray(p) && p.length===2 && p.every(Number.isFinite);
     const polygon = a => Array.isArray(a) && a.length>=3 && a.every(pair);
@@ -47,6 +47,7 @@
         && r.depth.hFront>=r.depth.hBack && r.depth.hBack>0 && r.depth.yFront>r.depth.yBack, 'Bad geometry '+id);
       check(!r.fronts || r.fronts.every(f=>Number.isFinite(f.base) && polygon(f.poly)), 'Bad foreground '+id);
       edges[id] = {};
+      shortcuts[id] = [];
       for (const s of r.spots) {
         check(valid(s.id) && !owns(spots,s.id), 'Repeated or invalid target '+s.id);
         check(point(s.stand) && s.box.length===4 && s.box.every(Number.isFinite)
@@ -72,14 +73,15 @@
         }
         if (s.exit) {
           const e=s.exit, dir=Object.keys(directions).find(d => directions[d][0]===e.dx && directions[d][1]===e.dy);
-          check(dir && !edges[id][dir] && owns(rooms,e.to) && e.to!==id && point(e.enter) && point(e.walkIn), 'Bad exit '+s.id);
+          check(dir && (e.shortcut===true || !edges[id][dir]) && owns(rooms,e.to) && e.to!==id && point(e.enter) && point(e.walkIn), 'Bad exit '+s.id);
           check(!r.view && (!s.door || r.doors?.[s.door]), 'Exit needs a walkable room and valid door '+s.id);
           check((e.walkIn[0]-e.enter[0])*e.dx+(e.walkIn[1]-e.enter[1])*e.dy>0, 'Wrong walk-in direction '+s.id);
           if (s.door) {
             const sill=r.doors[s.door].arriveAt;
             check(point(sill) && sill.every((v,i)=>v===s.stand[i]), 'Door leaf misses sill '+s.id);
           }
-          edges[id][dir] = s;
+          if (e.shortcut===true) shortcuts[id].push(s);
+          else edges[id][dir] = s;
         }
       }
     }
@@ -87,9 +89,11 @@
       check(!owns(items,s.id) && s.recipient.accepts.every(k=>owns(items,k)&&items[k].movable),
         'Bad recipient item '+s.id);
     }
-    for (const [from, exits] of Object.entries(edges)) for (const s of Object.values(exits)) {
+    // A discovered passage connects two existing locations. It must have a
+    // matching return, but never changes the public grid or grants initial access.
+    for (const [from, exits] of Object.entries(edges)) for (const s of [...Object.values(exits),...shortcuts[from]]) {
       const e=s.exit;
-      const back=Object.values(edges[e.to]).find(b => b.exit.to===from && b.exit.dx===-e.dx && b.exit.dy===-e.dy);
+      const back=(e.shortcut===true?shortcuts[e.to]:Object.values(edges[e.to])).find(b => b.exit.to===from && b.exit.dx===-e.dx && b.exit.dy===-e.dy);
       check(back && e.enter.every((v,i)=>v===back.stand[i]), 'Mismatched return sill '+s.id);
       check(!s.requires || (owns(items,s.requires) && !items[s.requires].movable), 'Unknown or movable key '+s.id);
     }
@@ -100,7 +104,7 @@
       before=reachable.size;
       for (const id of reachable) for (const s of rooms[id].spots) if (s.item) found.add(s.item);
       for (const id of reachable) for (const s of Object.values(edges[id]))
-        if (!s.requires || found.has(s.requires)) reachable.add(s.exit.to);
+        if (s.exit.shortcut!==true && (!s.requires || found.has(s.requires))) reachable.add(s.exit.to);
     } while (reachable.size!==before);
     check(reachable.size===Object.keys(rooms).length, 'Unreachable room or key behind its own gate');
     const layout=spec.layout ?? 1;
@@ -274,8 +278,8 @@
       const targets=[[r.start.x,r.start.y], ...r.spots.map(s=>s.stand)];
       for (const p of world.state.placed) if (p.room===id && p.how==='floor') targets.push([p.x,p.y]);
       if (id===world.state.room) targets.push([world.state.x,world.state.y]);
-      for (const exits of Object.values(world.edges)) for (const {exit:e} of Object.values(exits))
-        if (e.to===id) targets.push(e.enter,e.walkIn);
+      for (const source of Object.values(world.rooms)) for (const {exit:e} of source.spots)
+        if (e?.to===id) targets.push(e.enter,e.walkIn);
       for (const p of targets) check(engine.walkable(r,...p), id+' blocked feet '+p);
       for (const p of targets) {
         for (const q of targets) {

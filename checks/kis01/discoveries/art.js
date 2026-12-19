@@ -51,7 +51,9 @@ function art(type,s){
  case 'poster':return s.light?rect(10,12,80,78,blue)+circle(50,45,21,sun)+rect(32,71,36,8,ice):rect(3,0,94,98,paper)+rect(10,6,80,81,'#463271')+many(5,i=>circle(26+31*i%48,18+i*14,7,[sun,red,white,ice,red][i]))+path('M66 96V75H97Z',white);
  case 'lamp':return rect(22,2,57,86,blue)+rect(30,16,42,53,sun)+many(3,i=>rect(24,27+i*16,52,5,ink));
  case 'pipe':return many(3,i=>circle(48,49,41-10*i,'none',i===1?blue:ice,7))+path('M47 72Q62 95 97 85','none',sun,7);
- case 'trail':return many(5,i=>rect(4+i*19,68-i*10+i%2*17,12,25,'#b69e78',6));
+ case 'trail':return many(5,i=>at(1+i*19,56-i*13+i%2*13,.22,
+   path('M13 60Q-2 14 23 7Q77 -9 81 35L72 65Z','#e6bd89',ink,5)+
+   rect(13,70,57,29,'#e6bd89',7,ink,5)+path('M12 30L43 39L80 32','none','#916d4a',7)));
  case 'chest':return rect(2,17,96,81,'#985934')+rect(2,3,96,42,s.chest?ink:'#c87944')+rect(39,41,22,27,sun)+(s.chest&&!t.badge?label(50,33,'★',29,sun):'');
  case 'curtain':return rect(1,2,98,96,'#25324a')+(s.curtain?path('M9 91V65H37V91M62 91V65H88V91','none',paper,4)+circle(26,45,15,'none',sun,4):many(6,i=>rect(i*16,4,18,91,i%2?'#a14850':'#be5f5a',3)))+rect(0,0,100,5,sun);
  case 'print':return s.curtain?family(false,s):'';
@@ -97,6 +99,6 @@ function family(now,s){
    const x=50+(i-(count-1)/2)*(now?17:26);
    return at(x-9,now?22:19,now?.18:.21,
      circle(50,56,49,white)+circle(50,59,38,faces[i])+circle(37,57,4,ink)+circle(63,57,4,ink)+
-     path('M38 72Q50 81 62 72')+(i===0?rect(3,-10,94,44,blue)+rect(96,2,16,9,ink):now&&i===2?rect(5,-3,90,35,'#38baa4'):''));})+
+     path('M38 72Q50 81 62 72')+(i===0?rect(3,-10,94,44,blue)+rect(92,0,62,15,sun)+rect(0,25,100,12,white):now&&i===2?rect(5,-3,90,35,'#38baa4'):''));})+
  rect(7,70,86,14,'#b47241')+many(4,i=>at(11+i*20,52,.19,mug(['Star','Stripe','Moon','Dots'][i])));
 }

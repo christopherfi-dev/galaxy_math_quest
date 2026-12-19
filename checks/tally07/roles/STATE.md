@@ -1,4 +1,6 @@
-**Latest review** · [Walking room follow-up and picture trial](../../kis01/crew-mess/walk/RETEST.md). A fresh player used all three exits without a map. Later fixes for water and the Bag picture have only engineering checks. KIS-01–03 and the live Navigation–Launch comparison remain open. No publication or art approval.
+**Connected KIS walk** · [Evidence, build and map](../../kis01/connected/README.md). One Tally guest controls all nine public rooms and three discoveries. Test the optional ladder with pupils before giving directions. Check feet and door edges on iPad. The two playable jobs and temporary scenery do not close KIS-01–03. No publication or art approval.
+
+**Earlier review** · [Walking room follow-up and picture trial](../../kis01/crew-mess/walk/RETEST.md). A fresh player used all three exits without a map. Later fixes for water and the Bag picture have only engineering checks. KIS-01–03 and the live Navigation–Launch comparison remain open. No publication or art approval.
 
 **Dining Hall playtest** · [Unprompted discoveries and repeated taps](../../kis01/crew-mess/walk/README.md). Keep one Bag. The picture trial promotes the jar only after Kit speaks. The walking study tested three exits, a second cadet, a better mug position and the jar. Next observe the threshold and dialogue with a new player before art. KIS-01–03 remain open.
 

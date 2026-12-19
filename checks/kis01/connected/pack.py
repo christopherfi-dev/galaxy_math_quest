@@ -1,0 +1,56 @@
+"""Assemble the walking design study from the pinned Tally guest and the picture story."""
+import argparse,base64,json,sys
+from pathlib import Path
+here=Path(__file__).resolve().parent
+shared=here.parents[2]/'mechanics'
+story=here.parent/'discoveries'
+sys.path.insert(0,str(shared))
+from preview import source, IMAGES
+
+def build(client=None,images=IMAGES):
+    html=source(client).replace('trail-demo-gmq-', 'gmq-rehearsal-kis-connected-01-')
+    def once(old,new):
+        nonlocal html
+        assert html.count(old)==1,old
+        html=html.replace(old,new)
+    pictures={p.stem:'data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()
+              for p in sorted(images.glob('cadet_[1234]_*.webp'))}
+    assert 'cadet_1_front' in pictures
+    header='<meta charset="utf-8">'
+    assert html.startswith(header)
+    html=header+"""<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <style>"""+(here/'close.css').read_text()+'</style><script>const roomArt='+json.dumps(pictures,separators=(',',':'))+';</script>'+html[len(header):]
+    once('function bgSrc(name, bigW) {','function bgSrc(name, bigW) { if(window.stationRooms?.[name])return window.stationRooms[name];')
+    once('function sprSrc(name) {','function sprSrc(name) { if(roomArt[name])return roomArt[name];')
+    once('const invPic = (t, size) => {','const invPic = (t, size) => { if(window.stationIcons?.[t.id])return stationIcons[t.id];')
+    controls='\n'.join((shared/f).read_text() for f in ('world.js','items.js','room-controls.js','shell.js'))
+    # The story renders into a private template. The walking scene takes the
+    # interaction panel only, so a room can never change via the paper links.
+    adapter="""const rehearsal=(function(){
+    const root=window.document.createElement('main');
+    root.innerHTML='<header><h1></h1><button id="map"></button><button id="bag"></button></header><div id="scene"></div><div id="box"><p id="msg" role="status"></p><div id="actions"></div></div><nav></nav><button id="reset"></button><span id="save"></span>';
+    const cache=Object.fromEntries([...root.querySelectorAll('[id]')].map(x=>[x.id,x]));
+    const document={getElementById:id=>cache[id]||cache.box.querySelector('#'+id),
+      querySelector:q=>root.querySelector(q),createElement:t=>window.document.createElement(t)};
+    """
+    source_js='\n'.join((story/f).read_text() for f in ('rooms.js','art.js','lock.js','story.js'))
+    for old,new in [
+      ("key='kis-between-flights-v1'", "key='kis-connected-story-01'"),
+      ("b.onclick=fn;", "b.onclick=panel.id==='numbers'?fn:()=>present(fn);"),
+      ("s.room=to;if(!s.seen.includes(to))s.seen.push(to);\n show();idle();", "goThere(spot.id);"),
+      ("if(e.key==='Enter')check()", "if(e.key==='Enter')present(check)"),
+      ('show();idle();\n\nfunction picture','function picture')]:
+        assert source_js.count(old)==1,old
+        source_js=source_js.replace(old,new)
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','scenery.js','crew.js','connect.js'))
+    once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})();')
+    return html
+if __name__=='__main__':
+    opt=argparse.ArgumentParser()
+    opt.add_argument('--client',type=Path)
+    opt.add_argument('--images',type=Path,default=IMAGES)
+    opt.add_argument('out',type=Path)
+    args=opt.parse_args()
+    args.out.write_text(build(args.client,args.images))

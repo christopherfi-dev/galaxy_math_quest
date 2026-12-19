@@ -1,0 +1,51 @@
+// Local blocking study only. Reuse the station classmate renderer for people
+// at work. Their stand-ins never change a real classmate or their rewards.
+const cast={
+ engine:{name:'Pip',look:2,x:1100,question:'“My tin rolled away again.”',answers:[
+   ['What was inside?', '“Bolts. Now I have to find them all.”'],
+   ['What are the pipes for?', '“The engine gets hot. Water in the pipes cools it.”']]},
+ weapons:{name:'Nia',look:3,x:725,question:'“Ready to test the model ship?”',answers:[
+   ['Why a model?', '“We can try things here without hurting a real ship.”'],
+   ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']]},
+ mess:{name:'Cadet',look:4,x:1280,question:'“Have you seen my other boot?”',answers:[
+   ['Where did you leave it?', '“On the shuttle. I think.”'],
+   ['What happened?', '“I was late for breakfast. I got here in one boot and one sock!”']]}
+};
+let paceTimer,paceHeld=false;
+function startShift(id){
+ clearInterval(paceTimer);paceHeld=false;
+ const crew=cast[id], engine=host.engine;
+ engine.setMates([]);
+ if(!crew)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let ticks=0;
+ const step=()=>{
+   const stopped=READ.open||modal.open||widget||engine.busy||paceHeld||deckDialog?.open;
+   if(stopped && ticks)return;
+   const t=reduced?0:ticks%120;
+   const walking=(t>=20&&t<48)||(t>=77&&t<105);
+   const y=t<20?640:t<48?640+7*(t-20):t<77?836:t<105?836-7*(t-77):640;
+   const face=t>=77&&t<105?'back':'front';
+   engine.setMates([{id:'worker',look:crew.look,name:crew.name,room:destination(id),x:crew.x,y,face}]);
+   const sprite=engine.roomEls[destination(id)].querySelector('.mate img');
+   if(sprite){
+     const key='cadet_'+crew.look+'_'+(walking?'walk_'+(face==='front'?'F':'B')+'_'+(1+Math.floor(t/2)%4):face);
+     if(roomArt[key]&&sprite.dataset.pose!==key){sprite.src=roomArt[key];sprite.dataset.pose=key}
+   }
+   ticks++;
+ };
+ step();
+ if(!reduced)paceTimer=setInterval(step,70);
+}
+function greet(){
+ const crew=cast[mouth()],engine=host.engine;
+ const person=engine.matesAt().find(m=>m.id==='worker');
+ if(!crew||!person||engine.busy||READ.open)return;
+ const x=person.x+(person.x>1000?-168:168);
+ paceHeld=true;
+ engine.walkTo(x,person.y,()=>{
+   paceHeld=false;
+   host.world.state.face=person.x>x?'right':'left';
+   tSay(crew.name+' '+crew.question,[...crew.answers.map(([q,a])=>[q,()=>tSay(a)]),['Leave',()=>{}]]);
+ });
+}

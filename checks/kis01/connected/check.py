@@ -1,0 +1,182 @@
+"""Touch journeys through a self-contained, offline review build. No live accounts."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import argparse,shutil
+
+def play(p,opts):
+    errors=[]
+    p.on('pageerror',lambda err:errors.append(str(err)))
+    p.route('**/*',lambda r:r.fulfill(path=opts.html.resolve()) if r.request.resource_type=='document' else r.abort())
+    p.set_default_timeout(7200)
+    p.goto('http://localhost:8964/flight/',timeout=45000)
+    e=p.evaluate
+    def photo(name):
+        if opts.out:
+            opts.out.mkdir(exist_ok=True,parents=True)
+            p.screenshot(path=opts.out/(str(opts.width)+'-'+name+'.jpg'),quality=88)
+    def check(expr):
+        assert not errors,errors
+        assert e(expr),(expr,e('[TS().room,TS().x,TS().y,READ.open,document.body.innerText.slice(-260)]'))
+    def reset():
+        p.wait_for_timeout(640)
+        assert not errors,errors
+        e('''()=>{
+          if(!READ.on)throw Error("Expected the guest reading guard");
+          window.badFeet=[];
+          function test(){
+            const a=rehearsal.engine,s=TS();
+            if(!a.walkable(a.ROOMS[s.room],s.x,s.y)) badFeet.push([s.room,s.x,s.y]);
+            requestAnimationFrame(test);
+          }
+          test();
+        }''')
+    def wait():
+        p.wait_for_timeout(220)
+        for _ in range(200):
+            if e('!rehearsal.engine.busy&&!rehearsal.engine.walking'):break
+            p.wait_for_timeout(70)
+        else:raise AssertionError('walk stalled')
+        p.wait_for_timeout(275)
+        check('!badFeet.length')
+    def btn(name):
+        p.get_by_role('button',name=name,exact=True).tap()
+        p.wait_for_timeout(350)
+        assert not errors,errors
+    def finish_text():
+        for _ in range(5):
+            if not e('READ.open'):return
+            p.locator('#cardok').tap(timeout=12000)
+            p.wait_for_timeout(310)
+        check('!READ.open')
+    def touch(key):
+        finish_text()
+        coords=e('''key=>{
+          const s=rehearsal.world.here(key);
+          if(!s)return null;
+          const [x,y,u,v]=s.box,b=document.querySelector('.rm-stage').getBoundingClientRect();
+          return [Math.round(b.left+(x+u)/4000*b.width),Math.round(b.top+(y+v)/2250*b.height)];
+        }''',key)
+        assert coords,(key,e('TS().room'))
+        p.touchscreen.tap(*coords)
+        wait()
+    def room(name):
+        check('TS().room==="ks_'+name+'"&&rehearsal.story.room==="'+name+'"')
+        print('room',name)
+        photo(name)
+    def go(name):
+        prev=e('rehearsal.story.room')
+        touch(prev+'_'+name)
+        room(name)
+        check('!READ.open')
+    def use(name,spot):
+        finish_text()
+        p.tap('#packBtn')
+        p.tap('[data-inv="kis:'+name+'"]')
+        p.tap('[data-iv=use]')
+        p.wait_for_timeout(420)
+        btn('Use')
+        touch(spot)
+    reset()
+    try:
+        room('dock')
+        check('rehearsal.world.deck().length===9')
+        if opts.journey=='flight':
+            p.tap('#deckMap')
+            p.wait_for_timeout(380)
+            photo('map')
+            check('document.querySelectorAll("[data-deck-room]").length===9')
+            p.keyboard.press('Escape')
+            p.wait_for_timeout(480)
+            go('nav')
+            touch('nav_power')
+            room('nav')
+            go('launch')
+            touch('launch_club')
+            room('launch')
+            touch('drones')
+            check('document.querySelectorAll("#numbers button").length===36')
+            photo('lock')
+            p.locator('#numbers button').nth(0).tap()
+            btn('Back to Launch Bay')
+            go('nav')
+            touch('cargo')
+            photo('cargo')
+            # Food, filters, science, radio, parts, cells and charts.
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
+            p.locator('#actions input').fill('30')
+            btn('Weigh')
+            check('rehearsal.story.loaded')
+            go('power');go('nav');go('launch')
+            touch('drones');check('rehearsal.story.cannon.lit[0]===0')
+            btn('Back to Launch Bay')
+            go('survey');touch('survey_grille');room('survey')
+            check('!rehearsal.story.passage')
+            go('launch');go('nav');go('dock')
+        elif opts.journey=='passage':
+            touch('dock_tunnel');btn('Push');btn('Go down');wait();room('dock')
+            go('shield');touch('poster');btn('Look behind it');btn('Press')
+            check('rehearsal.story.light')
+            go('dock');touch('dock_tunnel');btn('Go down');wait();room('tunnel')
+            touch('tunnel_store');btn('Follow the tracks');wait();room('store')
+            photo('handle')
+            touch('store_grille');btn('Lift the yellow handle');btn('Climb up');wait();room('survey')
+            check('rehearsal.world.deck().length===11')
+            p.reload();reset()
+            check('rehearsal.story.passage&&!rehearsal.story.loaded&&!rehearsal.story.unlocked')
+            touch('survey_grille');btn('Climb down');wait();room('store')
+            touch('curtain');btn('Pull it back')
+            touch('print');photo('picture');btn('Take a copy')
+            check('rehearsal.story.taken.copy')
+            go('tunnel');go('dock')
+        elif opts.journey=='people':
+            go('mess');touch('mine');btn('Fish');btn('Back to the room')
+            touch('fridge');btn('Yes, take it')
+            go('survey');touch('kit');btn('What’s for lunch?');btn('Leave')
+            use('mustard','kit');btn('Share');btn('Take')
+            check('rehearsal.story.shared&&rehearsal.story.taken.string')
+            go('mess');go('engine')
+            person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
+            assert person and person['h']>0, person
+            xy=e('''m=>{const b=document.querySelector('.rm-stage').getBoundingClientRect();
+              return [b.x+m.x*b.width/2000,b.y+(m.y-m.h/2)*b.height/1125].map(Math.round)}''',person)
+            p.touchscreen.tap(*xy);wait()
+            photo('crew')
+            btn('What was inside?')
+            go('shield');go('weapons');go('shield')
+            go('engine');go('mess');go('dock')
+        elif opts.journey=='keys':
+            touch('note');touch('locker')
+            p.locator('#actions input').fill('9');btn('Open');btn('Take')
+            go('mess');go('survey');touch('parcel');btn('Ask about the knot');btn('Can I have the string?');btn('Take')
+            finish_text()
+            p.tap('#packBtn');p.tap('[data-inv="kis:magnet"]');p.tap('[data-iv=use]')
+            p.wait_for_timeout(450);btn('Join with…');btn('String')
+            # Cancel aiming and continue towards the well.
+            btn('Use');p.tap('#aim')
+            go('mess');go('dock');go('shield')
+            use('magnet','well');btn('Look at the key');btn('Take')
+            use('magnet','grate');btn('Take')
+            go('dock');go('nav');use('card','drawer');btn('Take')
+            go('launch');use('chart','console');btn('Map')
+            p.wait_for_timeout(550);photo('scanned');p.keyboard.press('Escape');p.wait_for_timeout(500)
+            use('key','launch_club');btn('Go in');wait();room('club')
+            go('launch');check('rehearsal.story.unlocked')
+        check('!badFeet.length')
+        print('PASS',opts.journey)
+    except Exception:
+        print('errors',errors)
+        photo('failed-'+opts.journey)
+        raise
+
+if __name__=='__main__':
+    args=argparse.ArgumentParser()
+    args.add_argument('html',type=Path)
+    args.add_argument('journey',choices=['flight','passage','people','keys'])
+    args.add_argument('--out',type=Path)
+    args.add_argument('--width',type=int,choices=[768,1024],default=1024)
+    cfg=args.parse_args()
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+        p=b.new_page(viewport={'width':cfg.width,'height':1792-cfg.width},has_touch=True,offline=True)
+        play(p,cfg)
+        b.close()

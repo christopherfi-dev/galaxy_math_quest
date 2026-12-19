@@ -126,3 +126,11 @@ For a Tally update, compare the named functions and artwork, deliberately update
 ## Optional room controls for the next rehearsal
 
 [Dining Hall example, evidence and tests](checks/kis01/crew-mess/walk/RETEST.md). Setting `roomControls: true` on the world keeps Tally’s reading guard and places short replies beside their question. The title is already in the room. Setting `edgeExit` on one room to the ID of its lower exit permits direct taps on the portion of that exit box painted below logical y = 1000. Leave it unset for other rooms. Check the neighbouring walls, controls and visible edge at both zoom levels. The exit still has to pass normal travel checks. Neither option changes the reference game.
+
+## Optional shortcuts between rooms
+
+[Connected KIS example](checks/kis01/connected/README.md) · [Room geometry](checks/kis01/connected/layout.js) · [Story conditions](checks/kis01/connected/connect.js)
+
+Give each end a normal spot with its own box and standing point. Mark **both** exit objects with `shortcut: true`. Keep opposite directions and matching arrival points. Shared checks still validate foot positions and walk-in paths. These exits do not occupy a compass slot or draw lines on the public map. A world must also work with every shortcut removed.
+
+Use the optional second argument to `startWorld(spec, scene)` for the local guest trial. A shortcut flag alone does not lock anything. In KIS, `scene.shut` routes the tap through `scene.interact` to check the story. Only the requested climb passes through to the normal travel code. Check discovery from the wrong side, leaving without climbing, reload, both directions, the public route and unrelated locks. Keep room-specific clues and rewards out of the shared walker.

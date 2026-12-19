@@ -367,3 +367,20 @@ test('Bag shows the current world first without changing ownership or discovery 
   assert.deepEqual(ids('tally'),['ruler','pen','mustard','magnet','card']);
   assert.deepEqual(rows.map(x=>x.id),['pen','magnet','ruler','mustard','card']);
 });
+
+test('a service passage needs a reciprocal sill and keeps the public map intact',()=>{
+  const data=spec();
+  const before=create(data).deck();
+  const upper={id:'upper',name:'panel',stand:[690,658],box:[620,570,750,650],
+    exit:{to:'labhall',dx:0,dy:-1,enter:[650,730],walkIn:[650,635],shortcut:true}};
+  const lower={id:'lower',name:'grille',stand:[650,730],box:[617,625,730,691],
+    exit:{to:'labdock',dx:0,dy:1,enter:[690,658],walkIn:[690,779],shortcut:true}};
+  data.rooms.labdock.spots.push(upper);
+  assert.throws(()=>create(data),/Mismatched return/);
+  data.rooms.labhall.spots.push(lower);
+  const trial=create(data);
+  assert.deepEqual(trial.deck(),before);
+  assert.equal(trial.edges.labdock.north.id,'hallway');
+  lower.exit.enter[1]++;
+  assert.throws(()=>create(data),/Mismatched return/);
+});

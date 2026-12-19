@@ -1,6 +1,6 @@
 // Adapter for the local guest rehearsal, inside the existing Tally script.
 // Keep all dependencies on its global names here. World files are data only.
-function startWorld(spec) {
+function startWorld(spec, scene=null) {
   const world = GMQWorld.create(spec, S.tally);
   const {state,rooms,edges} = world;
   // Retain the guest shell's normal state shape, with an independent key per world.
@@ -30,8 +30,8 @@ function startWorld(spec) {
     TBOARD[id]=Object.fromEntries(Object.entries(edges[id]).map(([dir,s])=>[dir[0],s.exit.to]));
   }
   for (const [key,s] of Object.entries(world.items)) TPOCKET[key]=s.label;
-  hereWords=()=>widget ? [] : current().spots.filter(s=>!s.exit).map(s=>[s.name,s.name]);
-  dirWords=()=>widget ? [] : Object.keys(edges[state.room]);
+  hereWords=()=>widget ? [] : current().spots.filter(s=>(!s.exit || s.inspectable) && (!s.when || s.when(state))).map(s=>[s.name,s.name]);
+  dirWords=()=>widget ? [] : Object.keys(edges[state.room]).filter(d=>!scene?.hidden?.(edges[state.room][d].id));
   caseLead=()=>current().readyHint && Object.values(edges[state.room]).every(s=>world.canPass(s.id))
     ? current().readyHint : current().hint || spec.hint;
   tCall=()=>tSay(spec.control,[['Goodbye',()=>tSay('Control out.')]]);
@@ -45,6 +45,7 @@ function startWorld(spec) {
   renderDeck=()=>{
     const el=sel=>deckDialog.querySelector(sel);
     const cells=world.deck();
+    scene?.map?.(cells);
     const plan=el('.dm-plan');
     const columns=Math.max(...cells.map(c=>c.column));
     const kinds=new Set();
@@ -52,7 +53,7 @@ function startWorld(spec) {
     plan.style.maxWidth=columns*220+'px';
     plan.style.marginInline='auto';
     plan.replaceChildren();
-    for (const {id,row,column,width=1,seen,here,links} of cells) {
+    for (const {id,row,column,width=1,seen,here,links,star} of cells) {
       const cell=document.createElement('div');
       cell.style.gridArea=row+' / '+(column-width+1)+' / span 1 / span '+width;
       cell.className='dm-cell '+(here?'dm-here':seen?'dm-seen':'');
@@ -60,7 +61,7 @@ function startWorld(spec) {
       if(here) cell.setAttribute('aria-current','location');
       const icon=rooms[id].icon;
       cell.innerHTML='<div class="dm-face">'+deckIcon(Object.hasOwn(deckSymbols,icon)?icon:'map')+
-        '<span>'+esc(rooms[id].name)+'</span>'+(here?'<i class="dm-dot" aria-hidden="true"></i>':'')+'</div>';
+        '<span>'+esc(rooms[id].name)+(star?' ★':'')+'</span>'+(here?'<i class="dm-dot" aria-hidden="true"></i>':'')+'</div>';
       for(const {to,dir,kind} of links) {
         kinds.add(kind);
         const link=document.createElement('span');
@@ -99,6 +100,7 @@ function startWorld(spec) {
     const s=world.here(id);
     if (!s) return true;
     if (state.recovery) { recover(); return true; }
+    if (scene?.interact?.(s)) return true;
     if (gear.offer(s)) return true;
     if (s.item && !state.taken[s.item]) {
       tOfferFind(s.item,'the '+s.label,s.text,()=>{
@@ -130,12 +132,15 @@ function startWorld(spec) {
   }
   engine=GMQWorld.makeEngine(world,GMQRoomsMake,window.GMQ_ROOMS_HOST,{
     save:store, spot:interact, things,ratio,thing:interact,
-    walk(){world.cancel();window.GMQ_ROOMS_HOST.walk();},
+    shut:id=>scene?.shut?.(id),
+    ...(scene?.mateTap?{mateTap:scene.mateTap}:{}),
+    walk(){scene?.walking?.();world.cancel();window.GMQ_ROOMS_HOST.walk();},
     // Don't finish a pending pickup behind the Bag, or while answering a call.
-    paused:()=>!!widget,
+    paused:()=>!!widget || !!scene?.paused?.(),
     arrive(id) {
       placeMarker();
       clearPick();
+      scene?.arrive?.(id);
       store(); gear.draw(); drawWords();
       if (deckDialog?.open) renderDeck();
       if (!spec.roomControls) tSay(rooms[id].name);
@@ -160,12 +165,13 @@ function startWorld(spec) {
     if (text==='call control') return tCall();
     if (['bag','inventory'].includes(text)) {gear.interrupt();return invOpen();}
     if (gear.command(text)) return;
+    if (scene?.command?.(text,select)) return;
     const d=text.replace(/^(go|walk) /,'');
-    if (Object.hasOwn(edges[state.room],d)) return select(edges[state.room][d]);
+    if (Object.hasOwn(edges[state.room],d) && !scene?.hidden?.(edges[state.room][d].id)) return select(edges[state.room][d]);
     const match=text.match(/^(?:(look at|look in|look under|look behind|look|inspect|open|go|take|use|sit|put|give) )?(?:the )?(.+)$/);
     if (!match) return;
     const [,verb,noun]=match;
-    const found=current().spots.filter(s=>[s.name,...(s.words||[])].includes(noun));
+    const found=current().spots.filter(s=>(!s.when || s.when(state)) && [s.name,...(s.words||[])].includes(noun));
     if(found.length!==1) return tSay('Which thing? Tap it in the room.');
     const s=found[0];
     if (['look under','look behind','look in'].includes(verb) && !(verb==='look in' && (s.item || s.surface?.how==='in'))) {
@@ -174,7 +180,7 @@ function startWorld(spec) {
       return engine.walkTo(...s.stand,()=>{state.face=s.face;tSay(line);});
     }
     if (['sit','put','give'].includes(verb)) return tSay('You can’t do that with the '+s.name+'.');
-    if (s.exit && ['look','inspect','look at'].includes(verb)) {
+    if (s.exit && !s.inspectable && ['look','inspect','look at'].includes(verb)) {
       return engine.walkTo(...s.stand,()=>{
         state.face=s.face;
         tSay(world.canPass(s.id) ? rooms[s.exit.to].name : s.text);
@@ -216,6 +222,12 @@ function startWorld(spec) {
   $('side').addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(READ.open || widget || engine.busy) return;
+    if(scene?.inventory && ['use','give','put'].includes(b?.dataset.v)) {
+      e.stopPropagation();
+      delete document.body.dataset.tray;
+      $('acts').textContent='Actions ▾';
+      clearPick();invOpen();return;
+    }
     if(['put','give','use'].includes(b?.dataset.v)) {
       e.stopPropagation();
       const verb=b.dataset.v;
@@ -253,8 +265,10 @@ function startWorld(spec) {
     if(state.recovery && !e.target.closest('#toy,#card')) e.stopImmediatePropagation();
     if(engine.busy && e.target.closest('#side')) e.stopImmediatePropagation();
   },true);
+  scene?.bind?.({engine,world,store,select});
   engine.init();
   placeMarker();
+  scene?.arrive?.(state.room);
   gear.changed();drawStatus();
   if(state.recovery) recover(); else if (!spec.roomControls) tSay(current().name);
   return {world,engine};

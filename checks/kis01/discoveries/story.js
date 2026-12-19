@@ -69,7 +69,7 @@ function offer(id,what){
  say(what,[['Take',()=>{if(world.take(id)){show();say(labels[item]+' is in your bag.')}},true],leave]);
 }
 const title=k=>s.tied&&k==='magnet'?'Magnet on string':labels[k];
-const things={badge:'A dusty badge from the chest.',copy:'Three children, four mugs and a cooking pot.',magnet:'A small magnet. There’s a loop at the top.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
+const things={badge:'A dusty badge from the chest.',copy:'Three children, four mugs and a cooking pot.',magnet:'A small magnet. There’s a loop at the bottom.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
  chart:'A star chart. It has a thin edge.',key:'A little steel key. There’s a cup on it.',mustard:'A yellow jar of mustard.',keepsake:'A moon on the front. Two chairs and a cooking pot on the back.'};
 function bag(){
  const rows=s.pocket.filter(k=>!s.tied||k!=='string').map(id=>({

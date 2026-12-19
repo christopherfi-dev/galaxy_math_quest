@@ -1,0 +1,86 @@
+# A walk through KIS Station
+
+[Cadet map](Student-map.pdf) · [Teacher guide with spoilers](Station-guide.pdf) · [Job placement decisions](../discoveries/ROOMS.md) · [Shared controls](../../../WORLD_MECHANICS.md)
+
+[Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
+
+The links open the existing releases. This separate walking study joins the picture story to Tally’s guest controls. The room drawings and crew are temporary. It uses local guest storage only. No changes to pupil records, rewards, multiplayer or the released games.
+
+## Try it without a route
+
+Start with a fresh browser profile. Let a cadet pick something interesting. Where do they tap first? Watch where they expect a door to lead. After a few minutes, ask them to show you a way back. Record any missed taps and their own words before offering directions.
+
+The nine rooms on the map are places a new cadet can name. The rooms have things to find without permanent answer labels. Inspect objects, speak to people, open the Bag and tap a held item to use it. The fridge gives a choice. A child can leave the jar and come back. Pip, Nia and another cadet move on short local paths and can answer questions. The lunch room has no assigned maths job.
+
+**Two of the 15 jobs are playable here.** The Cargo Load determines whether the lift can move. Ask how the child knows the seven crates include both stars and total 30 tons. In Launch Bay the odd-number lock keeps a partly lit grid when the child walks away. The other 13 jobs let a child examine the equipment and read the problem. See page two of the teacher guide for the full distribution. Keep graduation, part choice and classroom assessment decisions in the existing design.
+
+## A door must look like a door
+
+[<img src="evidence/tally-door.jpg" width="320" alt="The cadet at the open Tally Docking Bay door">](evidence/tally-door.jpg)
+[<img src="evidence/old-nav-03.jpg" width="320" alt="The KIS 07 pilot at the painted Launch Bay doorway, just below the label">](evidence/old-nav-03.jpg)
+
+[<img src="evidence/1024-nav.jpg" width="320" alt="Temporary Navigation Bay with a centre door and a separate lift">](evidence/1024-nav.jpg)
+[<img src="evidence/1024-launch.jpg" width="320" alt="Temporary Launch Bay with a lower crossing back to Navigation">](evidence/1024-launch.jpg)
+
+Tally shows a dark opening around the cadet. In the KIS 07 Navigation recording the pilot’s head approaches the destination label. The painted frame and the pilot overlap during the return. A final position inside the room cannot settle whether that crossing feels wrong. The new study uses a centred rear door in Navigation, an open lower threshold in Launch and a separate low lift to Power. Approaching the rear door stops at (1000, 474) on the 2000 × 1125 plane. The other side starts at (1000, 975) and walks in to (1000, 851). On return, walk into Navigation to (1000, 604).
+
+These sketches let us try the approach and the camera. They cannot establish grounding against the final painting. Keep KIS-01–03 open. Compare the original wall, crate contact and walking again on the editable game before accepting any fix.
+
+<details>
+<summary>Teacher notes · the hidden route and the independent walk</summary>
+
+[<img src="evidence/1024-handle.jpg" width="320" alt="A scrap of paper by the grille in the Old Store">](evidence/1024-handle.jpg)
+[<img src="evidence/1024-survey.jpg" width="320" alt="A floor opening in Survey, away from the east door">](evidence/1024-survey.jpg)
+
+Pupils enjoyed finding the vent to Tally’s observatory. The reward here is knowing a quicker way around. A loose scrap moves in the draught. It stays visible with reduced motion. The handle is only on the Old Store side. Once lifted, the ladder works both ways, even after a reload.
+
+1. Lift the poster in Shield Bay and switch on the light. Push the loose crate at the Arrival Dock. Go down and follow the prints to the Old Store.
+2. Return the long way through the Crawl Tunnel, Arrival Dock and Dining Hall to Survey. That takes four crossings.
+3. From the store, lift the yellow handle on the left and climb directly to Survey. Try coming down again through the floor. The shortcut neither opens the Power lift nor unlocks the Trophy Room.
+
+The magnet has a separate purpose. The note and the stack supply the locker clue. String can come from Kit’s lunch without finding mustard. Join it to the magnet in the Bag. The steel key in the well opens the Trophy Room. The card under the grate opens the Navigation drawer for the chart. Keep those discoveries separate.
+
+An independent AI player received screenshots and tap controls without a route, source or previous chat. We had a shared workspace without filesystem isolation. They tried Jo, counted the boxes, opened the locker, investigated the paper and reached Survey via the ladder. They wondered about three faces and four mugs. This is evidence of one discovery, with no measure of pupil reading or enjoyment.
+
+That early walk also exposed a bug. It allowed entry in the dark. We restored the light check, moved the Survey end off the east doorway, clarified the handle, string and prints, and removed duplicate exit choices. The independent player did not repeat the final build. Verify on an iPad with a pupil who has seen neither this route nor the adult map. Check whether they choose to use it twice.
+
+</details>
+
+## What passed
+
+| Touch journey | Viewport | Evidence from the connected walk |
+|---|---|---|
+| Passage | 1024 × 768 | Dark entry blocked, light works, climb, reload and climb back, take a photo copy. |
+| People | 768 × 1024 | Choose breakfast, take and share the jar, accept string, talk to a walking mechanic and visit Weapons. |
+| Flight | 768 × 1024 | Nine-room map, locked gates, interrupted lock, cargo, lift, restored selection and closed Survey side. |
+| Keys | 1024 × 768 | Get string another way, join items, lift the steel key and the clip, retrieve the chart, scan it, visit the Trophy Room and return. |
+
+All four journeys passed with the guest reading guard on. Across them we exercised both directions of all 13 ordinary links and the additional ladder. The shared suite passed 27 cases and the starter walk passed in both orientations. The separate Tally versus starter movement comparison matched 204 samples. That comparison covers the shared walker. The fit against KIS 07’s paintings remains open.
+
+## Rebuild the local walk
+
+Use a clone containing the pinned release, Python 3, Playwright, Chromium and Node. Run from this directory. The packer checks the Tally blob, embeds the guest sprites, mounts the picture interactions inside the shared shell and blocks external connections. The generated HTML includes the original client and is a local review file.
+
+```sh
+set -e
+root=$(git rev-parse --show-toplevel)
+pin=048902c80877b107cdb98a1eea1c03495ba662db
+work=$(mktemp -d)
+git -C "$root" show "$pin:docs/tally-demo/index.html" > "$work/tally.html"
+git -C "$root" archive "$pin" docs/rooms/img | tar -x -C "$work"
+python3 -B pack.py --client "$work/tally.html" --images "$work/docs/rooms/img" "$work/connected.html"
+node "$root/mechanics/world.test.js"
+for job in passage people flight keys
+do
+  case "$job" in
+    people|flight) width=768 ;;
+    *) width=1024 ;;
+  esac
+  python3 -B check.py "$work/connected.html" "$job" --out "$work/evidence/$job" --width "$width"
+done
+mkdir "$work/demo"
+cp "$work/connected.html" "$work/demo/index.html"
+python3 -m http.server 8917 --bind 127.0.0.1 --directory "$work/demo"
+```
+
+Open [the local walk](http://127.0.0.1:8917/) on the same computer. The managed browser here blocks file URLs. The standalone page opened over local HTTP with all nine map rooms and the reading guard enabled. Use a separate browser profile to start again. The automated checks tap calculated centres, use the guest reading controls and sample the cadet’s feet. Test off-centre taps, zoom, visual contact and a real child's choices separately.

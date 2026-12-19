@@ -84,7 +84,7 @@ function roomControls() {
       clearTimeout(READ.tm);
       ok.disabled=false;
     }
-    choices=tOfferChoices(buttons);
+    choices=buttons.some(([word])=>word==='Leave')?buttons:tOfferChoices(buttons);
     refresh();
   };
 }

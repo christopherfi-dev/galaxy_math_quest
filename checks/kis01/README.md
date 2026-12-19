@@ -1,6 +1,8 @@
 # KIS Station design notebook
 
-**Latest** · [Dining Hall controls and the Launch lock](crew-mess/walk/RETEST.md). Two separate trials. No published game changes.
+**Connected station** · [Walk the nine public rooms](connected/README.md) · [Cadet map](connected/Student-map.pdf) · [Teacher guide with secrets and job locations](connected/Station-guide.pdf). Temporary art and guest saves only.
+
+**Previous trials** · [Dining Hall controls and the Launch lock](crew-mess/walk/RETEST.md). Two separate trials. No published game changes.
 
 **Dining Hall playtest** · [Independent review, comparison and repeatable trials](crew-mess/walk/README.md) · [Phone report](crew-mess/walk/Playtest.pdf) · [Fridge choice](discoveries/mustard-390.png). One Bag, no early hints. The older room guide calls it Crew Mess.
 

@@ -1,0 +1,111 @@
+// All measurements use Tally's 2000 by 1125 room plane. A prop's last pair
+// is the point where the cadet stops. Its picture and tap box share one source.
+const layout={
+ dock:{locker:[386,188,155,244,585,550],stack:[560,175,264,264,680,550],
+   note:[406,91,115,97,545,550],loose:[574,670,182,158,840,795],
+   calib:[1162,171,271,264,1280,550],jo:[1444,179,173,260,1410,543]},
+ mess:{fridge:[396,114,195,331,585,555],bea:[624,152,192,279,702,552],
+   mine:[867,273,154,155,1080,554],mugs:[1049,196,323,235,1230,540],
+   photo:[1406,185,177,198,1450,545]},
+ survey:{kit:[409,143,236,296,614,552],parcel:[676,265,190,167,777,553],
+   sample:[979,182,186,253,1050,548],starmap:[1254,127,312,298,1390,555]},
+ launch:{radio:[402,219,194,202,591,550],console:[683,136,326,292,862,545],
+   drones:[1192,138,240,281,1288,550],door:[1642,265,235,348,1535,660]},
+ nav:{hop:[407,103,366,184,611,540],drawer:[424,312,330,119,730,545],
+   fuel:[1176,157,170,275,1216,536],cargo:[1354,252,266,185,1440,542]},
+ shield:{battle:[391,178,257,219,570,554],poster:[676,177,146,216,739,530],
+   grid:[1172,168,379,231,1380,550],grate:[492,740,245,119,825,825],
+   well:[1307,727,210,146,1215,820]},
+ engine:{core:[406,143,318,286,595,562],tools:[867,242,244,191,985,535],
+   species:[1226,127,324,302,1410,554]},
+ weapons:{racks:[415,174,387,253,625,548],model:[1177,232,203,188,1250,540],
+   target:[1396,164,203,223,1430,548]},
+ power:{board:[392,141,274,268,545,557],alloc:[677,207,174,222,772,557],
+   blocks:[1180,167,397,260,1377,550]},
+ tunnel:{lamp:[462,175,165,208,592,555],pipe:[1265,175,245,248,1331,548],
+   trail:[890,758,220,147,1000,690]},
+ store:{chest:[435,237,237,193,594,565],curtain:[1162,130,321,301,1248,550],
+   print:[1309,207,144,157,1382,537],cable:[685,294,149,140,781,549]},
+ club:{cups:[422,159,358,266,588,542],frame:[879,143,272,277,994,543],
+   shore:[1276,161,276,256,1407,555],lost:[1390,726,135,141,1270,811]}
+};
+const decor={
+ dock:['#247e98','docking','Jo checks the shuttle. Earth needs pilots. Try the ship or explore.'],
+ mess:['#b86036','galley','Bea keeps a mug here for every pilot.'],
+ survey:['#157f75','observatory','Kit is on a lunch break. Sal is calling from the shore.'],
+ launch:['#385ab9','control','Flight controls and practice equipment have separate jobs.'],
+ nav:['#48479b','map','Pilots plan routes here. The lift carries supplies to Power.'],
+ shield:['#1f759c','power','The crew tests shields here. Look closely at the equipment.'],
+ engine:['#b45032','engine','The crew checks the plugs and keeps the engine cool.'],
+ weapons:['#a93959','hangar','Count the supplies or practise aiming.'],
+ power:['#37775a','power','The crew keeps the lights and air on.'],
+ club:['#8c582b','living','Look at the old photos. Who has been here before?'],
+ tunnel:['#345362','entry','Small boots have been here.'],
+ store:['#76475a','living','Someone kept more than spare parts here.']
+};
+const doors={
+ north:[[855,124,1145,516],[1000,474],[1000,604],'back'],
+ south:[[808,903,1192,1125],[1000,975],[1000,851],'front'],
+ west:[[94,244,378,736],[442,650],[625,650],'left'],
+ east:[[1622,244,1906,736],[1558,650],[1375,650],'right']
+};
+const gates={dock_tunnel:'loose',launch_club:'door',tunnel_store:'trail'};
+const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'crates',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'lock',console:'desk',cargo:'trolley',sample:'jar',starmap:'sky'};
+const destination=id=>'ks_'+id;
+const local=id=>id.slice(3);
+function sill(room,dir){
+ if(room==='dock'&&dir==='south')return [[574,670,756,828],[840,795],[955,666],'left'];
+ if(room==='tunnel'&&dir==='south')return [[890,758,1110,905],[1000,690],[1000,571],'front'];
+ return doors[dir];
+}
+function floorPlan(){
+ const rooms={};
+ for(const [id,original] of Object.entries(spec.rooms)){
+   const [accent,icon,hint]=decor[id];
+   const r=rooms[destination(id)]={name:names[id],dark:id,lit:id,big:2000,accent,icon,hint,
+     depth:{yBack:430,hBack:175,yFront:990,hFront:300},mapHidden:original.mapHidden,mapWidth:original.mapWidth,
+     start:{x:1000,y:746,face:'back'},floor:[[414,450],[1586,450],[1880,958],[1192,958],[1192,996],[808,996],[808,958],[120,958]],
+     furniture:[],blocks:[],spots:[]};
+   const block=(x,y,w,h)=>{
+     r.blocks.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+     r.furniture.push([x,y,x+w,y+h]);
+   };
+   if(id==='dock')block(572,680,184,150);
+   if(id==='survey')block(1280,731,220,137);
+   if(id==='shield')block(1307,731,210,143);
+   for(const [key,[x,y,w,h,sx,sy]] of Object.entries(layout[id])){
+     if(Object.values(gates).includes(key))continue;
+     const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
+     const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
+     if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
+     if(key==='print')r.spots.unshift(p);else r.spots.push(p);
+   }
+   const exitList=world.edges[id];
+   for(const [dir,edge] of Object.entries(exitList)){
+     const {dx,dy,to}=edge.exit;
+     const [box,stand,,face]=sill(id,dir);
+     const [,enter,walkIn]=sill(to,{north:'south',south:'north',west:'east',east:'west'}[dir]);
+     const name=({loose:'crate',door:'blue door',trail:'footprints'})[gates[edge.id]]||names[to].toLowerCase();
+     const spot={id:edge.id,inspectable:!!gates[edge.id],box,stand,face,name,text:'The way is closed.',exit:{to:destination(to),dx,dy,enter,walkIn}};
+     if(dir==='north'){
+       r.doors={rear:{box:[855,124,1145,450],seam:[[1000,124],[1000,450]],arriveAt:stand}};
+       spot.door='rear';
+     }
+     if(dir==='south'&&!gates[edge.id])r.edgeExit=edge.id;
+     r.spots.push(spot);
+   }
+ }
+ // A service ladder runs behind the room walls. It is not a corridor on the deck.
+ const ladder={
+   store:{to:'survey',box:[153,364,339,560],stand:[454,657],face:'left',dy:-1,inside:[1000,693]},
+   survey:{to:'store',box:[1280,731,1500,868],stand:[1195,813],face:'right',dy:1,inside:[629,760]}
+ };
+ for(const [from,{to,box,stand,face,dy,inside}] of Object.entries(ladder)){
+   rooms[destination(from)].spots.push({id:from+'_grille',name:'grille',words:['vent','panel'],
+     text:'A metal grille.',inspectable:true,box,stand,face,
+     exit:{shortcut:true,to:destination(to),dx:0,dy,enter:ladder[to].stand,walkIn:inside}});
+ }
+ return {id:'kis-connected-01',name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
+   mission:'Earth needs help. Explore the station and learn how your ship works.',
+   control:'Tap a person or a machine. Your map shows the rooms you can visit.',hint:'Look around.'};
+}
