@@ -22,7 +22,7 @@ Use the [nine-room proposal](maps/README.md) for paper trials. The Survey Room e
 
 ## The 15 activities
 
-These are proposed visible consequences for the existing task names and reasoning. Preserve current assessment and teacher-authorised physical activities. Only the cargo decision has a new isolated trial.
+These are proposed visible consequences for the existing task names and reasoning. Preserve current assessment and teacher-authorised physical activities. See the separate [cargo](navigation/README.md) and [Power Bay](power/README.md) trials and the [review of Grade 3 entry skills](FOUNDATIONS.md).
 
 | System | Activity | What the child changes or tests |
 |---|---|---|
@@ -51,4 +51,4 @@ Start an observation when the child gains control. Write down the first thing th
 3. **A confident guesser** tries one memorised response, a location shortcut or repeated tapping. Change the example and see what their strategy predicts. Record what they used, even after a success.
 4. **A returning cadet** leaves a decision unfinished while another cadet finishes. Reload both. Each should recognise their own room, supplies, help and next choice.
 
-**Next design pass.** Test the route beyond the lift. In Power Bay, can a pupil tell the difference between making a circuit, distributing power and protecting life support by inspecting the equipment? Keep the real partner exercise. In parallel with planning, live transfers, interrupted battle results, the real doorway comparison and physical tablet observation still need evidence before production.
+**Next design pass.** In Shield, compare equal groups, ×3 facts and sharing. In a future room test, check whether pupils distinguish a circuit, partner allocation and emergency power by inspecting the equipment. Keep the real partner exercise. In parallel with planning, live transfers, interrupted battle results, the real doorway comparison and physical tablet observation still need evidence before production.

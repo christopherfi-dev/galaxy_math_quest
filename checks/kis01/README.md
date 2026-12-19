@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Power Bay** · [Grade 3 entry review](FOUNDATIONS.md) · [Try the equipment](power/README.md) · [Teacher sheet](power/observation.pdf)
+
 **Station design** · [Decisions to keep and the 15 activities](STATION_DESIGN.md) · [Navigation Bay and the 27-ton lift](navigation/README.md)
 
 **Storage and interruptions** · [Which lantern did I put away?](mechanics/storage/README.md)

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081a30">
+<title>Power Bay · KIS practice</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2faff;--aqua:#74ecdb;--gold:#ffda82;--line:#43678c;--panel:#102d4b}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#194671,#081a30 65%);font:18px/1.4 system-ui,sans-serif;color:var(--ink)}
+main{max-width:960px;margin:auto;padding:22px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,36px)}
+h2{font-size:clamp(23px,3vw,29px);line-height:1.25;margin-bottom:9px}
+small,.kicker{font-size:14px;color:#bad0e5}
+.kicker{letter-spacing:2px;text-transform:uppercase;font-weight:750;color:var(--aqua)}
+button,input{font:inherit;min-height:48px;font-weight:700;color:var(--ink);background:#193e62;border:1px solid #7399bd;border-radius:12px;padding:10px 17px}
+button{touch-action:manipulation;cursor:pointer}
+button:hover{filter:brightness(1.13)}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+.primary{border-color:#ffe39a;background:var(--gold);color:#112742;box-shadow:inset 0 -4px #d9a657}
+#area{padding:24px;background:linear-gradient(155deg,#153755,#0d243d);border:1px solid var(--line);border-radius:24px;box-shadow:0 15px 40px #02152b70}
+#jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 6px}
+.machine{display:flex;align-items:center;flex-direction:column;gap:6px;background:linear-gradient(#173b5f,#0b213b);padding:14px 8px 18px;box-shadow:inset 0 -5px #091a31}
+.machine svg{width:100%;max-width:220px}
+.machine small{font-weight:500}
+.machine.ready{border-color:var(--aqua)}
+.ready small,.lit{color:var(--aqua)}
+#work{background:#081d32;border:1px solid #285273;border-radius:16px;padding:20px;margin:20px 0}
+#work .row{justify-content:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#msg{padding:10px 14px;border-left:4px solid #ffce77;margin-top:15px;color:#ffe8b8;background:#2d3849}
+#msg:empty{display:none}
+#msg.ok{border-color:var(--aqua);color:var(--aqua);background:#0e3945}
+#work b,.warm{color:var(--gold)}
+.cells,.slots,.wires{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:610px;margin:0 auto}
+.cell{width:100%;background:#183954;border:2px solid #4883a4;padding:12px 4px;font-size:26px;position:relative;box-shadow:inset 0 -5px #10253b}
+.cell:before{content:"";display:block;width:36%;height:7px;margin:0 auto 6px;background:#9cbad0;border-radius:6px}
+.cell[aria-pressed="true"]{border-color:var(--aqua);color:var(--aqua)}
+.slot{font-size:23px;text-align:center;background:#132f49;border:1px dashed #517494;border-radius:8px;padding:9px 0}
+.slot small{display:block}
+.caption{text-align:center;font-size:16px;margin:10px 0}
+.meter{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px auto;max-width:620px}
+.reading,input{padding:16px 0;min-width:0;width:23%;text-align:center;font-size:30px;font-weight:750;border:2px solid #376388;background:#143b58;border-radius:12px;font-variant-numeric:tabular-nums}
+input{border-color:var(--gold);color:var(--gold);background:#071930}
+.wire{font-size:24px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:15px 10px}
+.wire:before,.wire:after{content:"";height:8px;flex:1;border-radius:8px;background:#8faeca}
+.wire[aria-pressed=true]{border:2px solid var(--aqua);background:#135453}
+.wire[aria-pressed=true]:before,.wire[aria-pressed=true]:after{background:var(--gold)}
+#brief{max-width:690px}
+#result{display:flex;align-items:center;justify-content:center;gap:20px}
+#result svg{width:35%;max-width:200px}
+#result strong{display:block;color:var(--aqua);font-size:22px}
+footer{margin:20px 0 10px;flex-wrap:wrap}
+details{margin-top:10px;font-size:15px;color:#bcd3e9}
+summary{cursor:pointer;min-height:44px;padding:8px 0}
+li{margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:640px){
+main{padding:12px}body{font-size:16px}header{margin-bottom:12px}.kicker{font-size:12px}
+#area{padding:15px;border-radius:18px}
+#jobs{grid-template-columns:1fr;gap:9px;margin-top:16px}
+.machine{display:grid;grid-template-columns:36% 1fr;gap:2px 12px;text-align:left;padding:5px 8px 9px}
+.machine svg{grid-row:span 2;max-height:99px}
+.machine span{align-self:end}.machine small{align-self:start}
+#work{padding:12px 7px;margin:16px 0}
+.cell,.slot{font-size:21px}.cells,.slots,.wires{gap:5px}
+.meter{gap:4px}.reading,input{font-size:21px;padding:11px 0}
+button{padding:9px 12px}
+.wire{padding:12px 5px;font-size:19px}
+#result{gap:8px}#result strong{font-size:17px}
+footer{margin-top:12px}
+}
+</style>
+<main>
+<header><div><div class="kicker">KIS &nbsp; / &nbsp; Flight school</div><h1>Power Bay</h1></div><button id="back" hidden>Leave</button></header>
+<section id="area">
+<h2 id="title" tabindex="-1"></h2>
+<p id="brief"></p>
+<div id="jobs"></div>
+<form id="task" hidden>
+<div id="work"></div>
+<div class="bar"><button id="hint" type="button">Hint</button><button id="undo" type="button">Undo</button><button id="try" class="primary">Test</button></div>
+<p role="status" id="msg"></p>
+</form>
+</section>
+<footer><small id="saved"></small><button id="another" hidden>Try new numbers</button></footer>
+<details id="notes"><summary>Practice notes</summary><p>Ask what the pilot noticed. A tick marks a correct try. “Hint opened” follows that job until a new set.</p><ol id="record"></ol></details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='gmq-power-study-02';
+const names=['Cell rack','Pump meter','Light circuit'];
+const titles=['Charge the weakest cell first','Start the pump','Keep the pump running','Light the landing strip'];
+const tests=['Start charging','Set the switch','Set the switch','Switch on'];
+const hints=[
+ 'Compare the hundreds first. If they match, look at the tens. Then check the ones.',
+ 'How much did the charge go up each time? Make the same jump again.',
+ 'How much did the charge go down each time? Count back that far again.',
+ 'Try a different number. For 230 units, connect 200 and 30. There are no ones.'
+];
+const results=['All three cells are charging.','The pump starts.','The spare cell takes over. The pump stays on.','The landing lights are on.'];
+// Four practice sets change the order, starting values, direction and place of zero.
+const sets=[
+ [[450,504,405],[13,5],[52,-3],406],
+ [[681,618,608],[27,3],[74,-5],570],
+ [[709,790,710],[19,2],[91,-10],808],
+ [[320,302,321],[46,10],[33,-2],623]
+];
+const wires=[[40,6,600,400,4,60],[7,500,70,5,700,50],[80,3,800,300,8,30],[20,3,60,6,600,200]];
+const machine=i=>[0,1,1,2][i];
+function fresh(n,history){
+ return {n:n,history:history,active:null,steps:[[], '', '', []].map(value=>({value:value,done:false,help:false,msg:''}))};
+}
+function answer(n,i){
+ const s=sets[n];
+ if(i===0)return s[0].slice().sort((a,b)=>a-b);
+ return String(s[i][0]+3*s[i][1]);
+}
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function matches(n,i,v){
+ if(i===3)return Array.isArray(v)&&new Set(v).size===v.length&&v.every(x=>wires[n].includes(x))&&v.reduce((a,b)=>a+b,0)===sets[n][3];
+ return equal(v,answer(n,i));
+}
+function valid(s){
+ if(!s||!Number.isInteger(s.n)||!sets[s.n]||!Array.isArray(s.history)||!Array.isArray(s.steps)||s.steps.length!==4)return false;
+ if(s.active!==null&&![0,1,2,3].includes(s.active))return false;
+ if((s.active===2||s.steps[2].done)&&!s.steps[1].done)return false;
+ return s.steps.every((t,i)=>{
+  if(!t||typeof t.msg!=='string'||typeof t.done!=='boolean'||typeof t.help!=='boolean')return false;
+  if(t.done&&!matches(s.n,i,t.value))return false;
+  if(i===0)return Array.isArray(t.value)&&t.value.length<=3&&new Set(t.value).size===t.value.length&&t.value.every(v=>sets[s.n][0].includes(v));
+  if(i===3)return Array.isArray(t.value)&&new Set(t.value).size===t.value.length&&t.value.every(v=>wires[s.n].includes(v));
+  return typeof t.value==='string'&&/^\d{0,3}$/.test(t.value);
+ });
+}
+let state=fresh(0,[]);
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))state=s}catch(e){}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));$('saved').textContent='Practice only · Saved on this device'}
+ catch(e){$('saved').textContent='Practice only · This tab only'}
+}
+function notes(){
+ const list=$('record'); list.textContent='';
+ for(const row of state.history){
+  const li=document.createElement('li');li.textContent=row;list.appendChild(li);
+ }
+ if(!state.history.length)list.textContent='No tests yet.';
+}
+function art(j,on){
+ const lamp=on?'#80ffcb':'#ffb96b';
+ const status=on?'M175 18l4 4 7-9':'M176 18h8';
+ const base='<ellipse cx="110" cy="138" rx="93" ry="9" fill="#061b2f"/><path d="M19 114h182l10 21-7 5H16l-7-5z" fill="#4e7594" stroke="#061f37" stroke-width="4"/><path d="M17 130h186" stroke="#8faac1" stroke-width="4"/>';
+ const badge='<circle cx="180" cy="18" r="12" fill="'+lamp+'"/><path d="'+status+'" fill="none" stroke="#11354b" stroke-width="3"/>';
+ let body='';
+ if(j===0){
+  body='<path d="M43 117V23H154V117" stroke="#5886a4" stroke-width="9" fill="none"/>';
+  for(let i=0;i<3;i++){
+   const x=24+58*i;
+   body+='<g transform="translate('+x+' 0)"><rect x="14" y="37" width="22" height="17" rx="4" fill="#aec8dd"/><rect y="48" width="50" height="77" rx="8" fill="#193853" stroke="#b0d4e8" stroke-width="4"/><rect x="6" y="56" width="38" height="61" rx="4" fill="'+(on?'#53e8bc':'#509ad3')+'"/><path d="M28 65L11 89H23L19 108L39 81H27Z" fill="#0c3a60"/></g>';
+  }
+ }else if(j===1){
+  body='<path d="M15 122V75H205V122" stroke="#5e849f" stroke-width="19" fill="none"/><circle cx="110" cy="74" r="59" fill="#274763" stroke="#9cb9cf" stroke-width="5"/><circle cx="110" cy="74" r="47" fill="#071f35"/><path d="M69 80A41 41 0 0 1 151 80" fill="none" stroke="#78e3e2" stroke-dasharray="5 6" stroke-width="9"/><path d="M110 82L'+(on?'137 54':'76 73')+'" stroke="#ffba5c" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="82" r="10" fill="#efd985"/><rect x="86" y="103" width="48" height="9" rx="4" fill="'+lamp+'"/>';
+ }else{
+  body='<rect x="23" y="34" width="174" height="88" rx="12" fill="#245481" stroke="#87b1cc" stroke-width="5"/>';
+  for(let i=0;i<3;i++){
+   const x=55+55*i;
+   body+='<path d="M'+x+' 63v20l-9 9v29" stroke="#f5bf71" stroke-width="6" fill="none"/><circle cx="'+x+'" cy="61" r="17" fill="'+(on?'#ffed9d':'#0f3551')+'" stroke="#bdd5ec" stroke-width="4"/><rect x="'+(x-18)+'" y="93" width="34" height="18" rx="5" fill="#0d2947"/><path d="M'+(x-7)+' 101h14" stroke="#65d3d8" stroke-width="5"/>';
+  }
+ }
+ return '<svg viewBox="0 0 220 150" aria-hidden="true">'+base+body+badge+'</svg>';
+}
+function home(){
+ state.active=null;
+ $('task').hidden=true;$('back').hidden=true;$('jobs').hidden=false;
+ const steps=state.steps,done=steps.every(t=>t.done);
+ $('title').textContent=done?'The flight deck has power.':'The cargo lift is clear.';
+ $('brief').textContent=done?'The cells are charging. The pump and lights are on.':'The crew needs power for a practice flight. What will you try?';
+ $('another').hidden=!done;
+ $('jobs').innerHTML=names.map((name,j)=>{
+  const ready=steps[[0,2,3][j]].done;
+  const status=ready?'Ready':j===1&&steps[1].done?'Pump running · Check backup':['Charge the cells','Test the pump','Turn on the lights'][j];
+  return '<button data-job="'+j+'" class="machine '+(ready?'ready':'')+'">'+art(j,ready)+'<span>'+name+'</span><small>'+status+'</small></button>';
+ }).join('');
+ save();notes();
+}
+function display(i){
+ state.active=i;
+ $('task').hidden=false;$('back').hidden=false;$('jobs').hidden=true;$('another').hidden=true;
+ const t=state.steps[i],set=sets[state.n],v=t.value;
+ $('title').textContent=titles[i];
+ const w=$('work');
+ $('brief').textContent=[
+  'The cells hold different amounts of power. Tap all three, from least to most.',
+  'The charge goes up by the same amount each tick. Set the switch for the next reading.',
+  'New test. The pump uses the same amount each tick. How much will be left after one more tick?',
+  'The lights need '+set[3]+' units. Tap the wires you need. Tap again to disconnect.'
+ ][i];
+ $('msg').textContent=t.msg;$('msg').className=t.done?'ok':'';
+ $('hint').hidden=t.done;$('undo').hidden=i!==0||t.done;$('undo').disabled=!v.length;
+ $('try').textContent=t.done?(i===1?'Check backup':'Back to the bay'):tests[i];
+ if(t.done){
+  $('brief').textContent=results[i];
+  w.innerHTML='<div id="result">'+art(machine(i),true)+'<div><strong></strong><span></span></div></div>';
+  w.querySelector('strong').textContent=i===0?v.join(' → '):i===3?set[3]+' units':v+' units';
+  w.querySelector('span').textContent=i===3?v.join(' + '):i===0?'Least to most':'Change each tick: '+(set[i][1]>0?'+':'')+set[i][1];
+ }else if(i===0){
+  w.innerHTML='<div class="cells">'+set[0].map(n=>'<button type="button" class="cell" aria-pressed="'+v.includes(n)+'" data-cell="'+n+'">'+n+'</button>').join('')+'</div><p class="caption">Charging order</p><div class="slots">'+[0,1,2].map(k=>'<div class="slot"><small>'+['First','Next','Last'][k]+'</small>'+(v[k]||'—')+'</div>').join('')+'</div>';
+ }else if(i===3){
+  w.innerHTML='<div class="wires">'+wires[state.n].map(n=>'<button class="wire" type="button" aria-pressed="'+v.includes(n)+'" data-cell="'+n+'">'+n+'</button>').join('')+'</div><p class="caption">Connected &nbsp; <b>'+(v.length?v.join(' + '):'—')+'</b></p>';
+ }else{
+  const start=set[i][0],d=set[i][1];
+  w.innerHTML='<div class="caption">'+(i===1?'Charging':'Power left')+' · units</div><div class="meter">'+[0,1,2].map(k=>'<span class="reading">'+(start+k*d)+'</span> → ').join('')+'<input aria-label="Next reading" inputmode="numeric" maxlength="3" placeholder="?"></div>';
+  $('work').querySelector('input').value=v;
+ }
+ save();notes();
+}
+function record(t,text){
+ const item=state.active;
+ state.history.push('Set '+(state.n+1)+' · '+titles[item]+' · '+text+(t.help?' · Hint opened':''));
+}
+$('jobs').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const j=+b.dataset.job;
+ display([0,state.steps[1].done?2:1,3][j]);$('title').focus();
+};
+$('work').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=state.active,t=state.steps[i],v=t.value;
+ if(t.done)return;
+ const n=+b.dataset.cell;
+ if(v.includes(n))v.splice(v.indexOf(n),1);else v.push(n);
+ t.msg='';display(i);
+ if(e.detail===0)$('work').querySelector('[data-cell="'+n+'"]').focus();
+};
+$('work').oninput=e=>{
+ if(e.target.tagName!=='INPUT')return;
+ const t=state.steps[state.active];
+ t.value=e.target.value.replace(/\D/g,'');e.target.value=t.value;t.msg='';$('msg').textContent='';save();
+};
+$('undo').onclick=()=>{const t=state.steps[0];t.value.pop();t.msg='';display(0)};
+$('hint').onclick=()=>{
+ const i=state.active,t=state.steps[i];t.help=true;t.msg=hints[i];display(i);
+};
+$('task').onsubmit=e=>{
+ e.preventDefault();
+ const i=state.active,t=state.steps[i];
+ if(t.done){if(i===1)display(2);else home();$('title').focus();return}
+ if(i===0&&t.value.length!==3){t.msg='Choose all three cells first.';display(i);return}
+ if((i===1||i===2)&&!t.value){t.msg='Enter the next reading.';display(i);return}
+ if(i===1||i===2)t.value=String(Number(t.value));
+ if(i===3&&!t.value.length){t.msg='Connect a wire first.';display(i);return}
+ const ok=matches(state.n,i,t.value);
+ record(t,(Array.isArray(t.value)?t.value.join(' · '):t.value)+(ok?' ✓':' · Try again'));
+ t.done=ok;
+ t.msg=ok?'':[
+ 'The weakest cell goes first. Check each pair.',
+ 'The switch missed the next tick. Look at the jump between readings.',
+ 'The spare cell missed the switch. Check how much the pump used each time.',
+ 'Your wires give '+(i===3?t.value.reduce((a,b)=>a+b,0):0)+' units. The lights need '+sets[state.n][3]+'.'
+ ][i];
+ display(i);
+};
+$('back').onclick=home;
+$('another').onclick=()=>{state=fresh((state.n+1)%sets.length,state.history);home()};
+if(state.active===null)home();else display(state.active);
+</script>
+</html>

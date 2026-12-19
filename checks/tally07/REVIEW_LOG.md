@@ -852,3 +852,13 @@ Conductor. [Design decisions and all 15 activities](../kis01/STATION_DESIGN.md) 
 Enumerated the pinned crate data. Of 330 selections, 33 weigh 30 tons and 11 include both stars at that weight. All 11 contain the air filters. Among 126 loads with both stars, 26 require two exchanges. The isolated study accepted the same 11 when submitting actual sums and when always entering 30. A successful submission alone cannot establish reasoning. Observe a pupil predicting the difference before weighing. Preserve the distinction between an addition error and a valid sum off target.
 
 Checked touch, interruption, return and reset in local Chromium at 1024 × 768, 768 × 1024 and 390 × 760. The first visual review caught a confusing star on the chart and premature “On ship” text. Replaced the icon and separated lift from ship. The study has no classroom connection. Power opens only in a diagram. No evidence yet for the actual door, physical iPad, learning time or two real players. KIS-01–03 remain open. Next design question concerns distinguishing the three jobs in Power. No release changes.
+
+## 19 December 2026 | Can a pilot show the foundation before the harder job?
+
+### KIS-01 and KIS-03 | Power Bay and Grade 3 entry
+
+Conductor. [Review of all 15 activities](../kis01/FOUNDATIONS.md) · [Power Bay study](../kis01/power/README.md) · [Teacher observation sheet](../kis01/power/observation.pdf). Source inventory at KIS 07 guest 048902c confirmed 12 Station skills, 15 job names and four physical choices. The 2020–21 Grade 2 scope is a working reference. Check the current class scope before treating these as placement criteria.
+
+Selecting the greatest value does not show a complete order. Adding fuel or reporting a balance does not necessarily demonstrate a sequence from an unfamiliar start. The two original circuit rounds draw distinct nonzero digits. The trial gives a pilot a cell rack to order, a pump reading rising and falling, and a circuit including zero or a repeated digit. Kept 4,460-unit partner work and graduation rules unchanged. Proposed embedding only. In the first draft, matching digits could bypass constructing expanded form. Replaced dials with selectable values. Choosing 400 and 60 for 406 leaves the lights off and preserves the choice for revision.
+
+Checked all four sets and touch journeys in five Chromium sizes, including incorrect attempts, Hint, leaving, partial entries, reload and fresh numbers. No physical iPad or pupil results. Observe what the pupil changes when offered 705 and 750 after practice. Keep help and independent work distinct. Next use Shield to test groups, ×3 and sharing, preserving physical options. Real doorway, class and prior KIS-01–03 findings remain open. No published or classroom changes.

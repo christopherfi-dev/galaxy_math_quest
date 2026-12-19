@@ -1,6 +1,8 @@
 # Take over KIS Station 07
 
-**Latest design study** · [What to preserve through a technology change](STATION_DESIGN.md) and [Navigation Bay](navigation/README.md). Next trace the cleared route into Power and distinguish its three activities. The cargo trial is isolated. Keep the earlier findings and mechanics checks open.
+**Grade 3 foundations** · [Review the 12 skills against the 15 jobs](FOUNDATIONS.md) and [Power Bay study](power/README.md). Keep optional practice and graduation separate. Next test grouping, ×3 and sharing in Shield. No class results or release changes.
+
+**Latest design study** · [What to preserve through a technology change](STATION_DESIGN.md) and [Navigation Bay](navigation/README.md). The next study follows the cleared route into Power. The cargo trial is isolated. Keep the earlier findings and mechanics checks open.
 
 **Latest mechanics check** · [Which lantern did I put away?](mechanics/storage/README.md) Two items and one closed box. Continue with the remaining shared mechanics checks before production.
 
