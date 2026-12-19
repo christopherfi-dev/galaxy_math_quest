@@ -1,3 +1,5 @@
+**Ammo Count at `7420c9e`** · [Pictures and retest](../../kis01/weapons/README.md) · [Resume](../../kis01/TAKEOVER.md). The three previously lost drafts survived in the walking guest. Conductor tested the racks. The earlier fresh player saw Power Bay. Next compare Target Practice with KIS-03. All three KIS findings stay open.
+
 **Circuit Connection at `bedc2d5`** · [Fresh player comparison](../../kis01/power/CIRCUIT.md) · [Resume](../../kis01/TAKEOVER.md). The power board keeps unfinished work. Next check Ammo Count. The player followed a screenshot-only brief. This is separate from the earlier informed Tally trials of Quest and Maths. Other role trials, pupil checks and KIS-01–03 stay open.
 
 **Five lights at `8540abb`** · [Before, after and checks](../../kis01/arrival/FIVE_LIGHTS.md) · [Resume here](../../kis01/TAKEOVER.md). Reproduced the old mat loss. The practice keeps the child's number, groups and tool across help and return. Next proposed check is Circuit Connection. KIS-01–03 stay open. No release or pupil sign-off.

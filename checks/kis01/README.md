@@ -1,16 +1,18 @@
 # KIS Station design notebook
 
+**Weapons Bay at `7420c9e`** · [Phone picture review](archive/2026-12-19-racks/KIS-Picture-Review.pdf) · [Ammo Count pictures and notes](weapons/README.md) · [Offline walk](archive/2026-12-19-racks/KIS-Racks.html) · [Continue here](TAKEOVER.md)
+
 **Power Bay at `bedc2d5`** · [Player observations and pictures](power/CIRCUIT.md) · [Offline walk](archive/2026-12-19-circuit/KIS-Circuit.html) · [Resume as Conductor](TAKEOVER.md)
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At this revision **six have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `7420c9e` **seven have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
 
 | Ship system | Working in the connected walk | Described in the walk |
 |---|---|---|
 | Shield | Shield Calibration at Arrival, Asteroid Field and Energy Grid in Shield Bay | — |
 | Engine Core | — | Engine Plugs, Heat Scan, Star Map |
-| Weapons | Weapons Coding at the lock | Ammo Count, Target Practice |
+| Weapons | Weapons Coding at the Launch lock and Ammo Count in Weapons Bay | Target Practice |
 | Navigation | Cargo Load | Fuel Calculation, Coordinate Plotting |
 | Power | Circuit Connection | Power Allocation, Emergency Power |
 

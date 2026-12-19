@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Ammo Count at `7420c9e`** · [Revised walk](../archive/2026-12-19-racks/KIS-Racks.html) · [What the pilot can see](../weapons/README.md) · [Phone review](../archive/2026-12-19-racks/KIS-Picture-Review.pdf). Includes both earlier interrupted activities. All three now retain unfinished choices in the offline trial.
+
 **Circuit Connection at `bedc2d5`** · [Fresh player findings](../power/CIRCUIT.md) · [Exact offline guest](../archive/2026-12-19-circuit/KIS-Circuit.html). Enter through Navigation. Leave two wires connected, go elsewhere and return. Try a wrong wire, Help, reload and both rows.
 
 **Five lights at `8540abb`** · [Picture comparison and pupil questions](../arrival/FIVE_LIGHTS.md) · [Download the full guest](../archive/2026-12-19-mat/KIS-Five-Lights.html). The Dock mat keeps unfinished groups, number and tool. Includes Shield Bay and the robot.
@@ -93,15 +95,18 @@ python3 -B reference.py "$work/tally.html" "$work/docs/rooms/img" "$work/tally-f
 node "$root/mechanics/world.test.js"
 node mat-model.test.js
 node circuit-model.test.js
+node racks-model.test.js
 git -C "$root" show "$pin:docs/kis-demo/index.html" > "$work/kis.html"
 mkdir -p "$work/evidence/original"
 (cd "$work/evidence/original" && python3 -B "$root/checks/kis01/flight-checks/mat_reference.py" "$work/kis.html")
 mkdir -p "$work/evidence/original-circuit"
 (cd "$work/evidence/original-circuit" && python3 -B "$root/checks/kis01/flight-checks/circuit_reference.py" "$work/kis.html")
+mkdir -p "$work/evidence/original-racks"
+(cd "$work/evidence/original-racks" && python3 -B "$root/checks/kis01/flight-checks/racks_reference.py" "$work/kis.html")
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
-  for task in mat deal waves share circuit
+  for task in mat deal waves share circuit racks
   do
     python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
   done

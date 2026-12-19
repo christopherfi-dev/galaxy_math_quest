@@ -6,6 +6,8 @@
 
 ## Leaving for help
 
+**Later connected walk at 7420c9e** · The [five lights](../arrival/FIVE_LIGHTS.md), [two boards](../power/CIRCUIT.md) and [five racks](../weapons/README.md) now retain the tested unfinished states in one offline guest. The original observations below still apply to the pinned KIS 07 guest.
+
 One unfinished moment from each of 15 jobs, tested twice in the [pinned guest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html). The first run uses Leave and reopens the equipment. The second reloads the page without pressing Leave, allowing 700 ms for a save. **12 of 15 snapshots matched on each run.** The same three failed both ways. Sample values below come from one run. Random numbers can vary.
 
 | Job | What a child would lose | Repair rehearsed in memory |

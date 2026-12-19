@@ -44,6 +44,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Decision and comparison](../power/CIRCUIT.md) · [First guest](2026-12-19-circuit/before/KIS-Circuit-first.html) · [Player sequence](2026-12-19-circuit/player/) · [Revised guest at bedc2d5](2026-12-19-circuit/KIS-Circuit.html) · [Tests](2026-12-19-circuit/evidence/) · [Checksums](2026-12-19-circuit/files.tsv). A first player caught the misleading tick and the stale room line. The revised practice keeps the complete state on each board and updates the visible landing lights.
 
+## 19 December 2026 · Can I take back just one spare?
+
+[Ammo Count](../weapons/README.md) · [Phone PDF](2026-12-19-racks/KIS-Picture-Review.pdf) · [First walk](2026-12-19-racks/before/KIS-Racks-first.html) · [Revised guest at 7420c9e](2026-12-19-racks/KIS-Racks.html) · [Tests](2026-12-19-racks/evidence/) · [Checksums](2026-12-19-racks/files.tsv). The shelf and close-up keep the same spare counters. The first pass hid some behind the cadets. The combined offline build passed the three interrupted activity checks.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

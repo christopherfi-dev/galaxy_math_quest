@@ -1,12 +1,20 @@
 # Take over KIS Station 07
 
-## Current Power Bay study · 19 December 2026
+## Current Weapons Bay study · 19 December 2026
+
+[Phone review](archive/2026-12-19-racks/KIS-Picture-Review.pdf) · [Exact guest](archive/2026-12-19-racks/KIS-Racks.html) · [Evidence](weapons/README.md) · [Seven of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07` with AGENTS.md, WORLD_DESIGN.md, the register and the current role guide. Commit and verify all deliverables on GitHub. The offline guest at `7420c9e` keeps the three drafts lost by KIS 07. Do not infer classroom readiness. A fresh AI player tried the first Power Bay guest with a goal and no guide. Conductor tested the fixes and the racks. Preserve optional choices, the lift, the physical pairs, the first answer and whether help came before it. Check the sight line after walking up, after leaving and after reload.
+
+**Proposed next comparison** · [Target Practice](discoveries/ROOMS.md) beside Nia. Start with [KIS-03](../tally07/REVIEW_LOG.md#kis-03--turning-a-classroom-action-into-a-screen-decision). Try 9, 8 and 7. Preserve an accurate throw by default, optional bounce, a safe throwing line, the child's own addition and the choice to stop on any even score from 32 to 40 inclusive. Can they predict how the two cannons share it before a reveal? Keep the separate Launch lock independent. KIS-01–03, editable KIS 07 recovery, real iPad and pupil evidence remain open. No Pages or classroom changes.
+
+## Previous Power Bay study · 19 December 2026
 
 [Player comparison](power/CIRCUIT.md) · [Offline walk](archive/2026-12-19-circuit/KIS-Circuit.html) · [Activity coverage](README.md#how-much-of-the-station-can-i-play) · [Build and test](connected/README.md) · [History](archive/README.md)
 
 Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md and the current register and role instructions. Save every project deliverable to GitHub and verify the remote. At `bedc2d5` the two-board practice keeps wrong as well as right connections, the shuffled layout and the first lit row. One fresh AI player saw the first pass. Conductor retested the changes. Keep the Navigation lift, help with different digits, the choice to walk away and the separate optional zero study.
 
-**Next comparison** · [Ammo Count](flight-checks/REVIEW.md#leaving-for-help) is the third of the three lost drafts. Try putting a spare on a rack that already has pairs. Can the pilot see the extra counter, leave, return and undo just that choice? Compare all five original counts, added counters and the first answer after Help and reload. KIS-01–03, editable KIS 07 recovery, physical iPad and pupil checks remain open. No Pages or classroom change.
+**Earlier comparison request** · [Ammo Count](flight-checks/REVIEW.md#leaving-for-help) is the third of the three lost drafts. Try putting a spare on a rack that already has pairs. Can the pilot see the extra counter, leave, return and undo just that choice? Compare all five original counts, added counters and the first answer after Help and reload. KIS-01–03, editable KIS 07 recovery, physical iPad and pupil checks remain open. No Pages or classroom change.
 
 ## Previous five-light study · 19 December 2026
 
