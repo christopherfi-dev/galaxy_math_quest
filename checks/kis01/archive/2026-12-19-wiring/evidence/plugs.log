@@ -1,0 +1,11 @@
+✔ for all 360 legal deals, every one-digit edit conserves the plugs and sockets (158.060585ms)
+✔ marks, order, attempt history and help do not overwrite each other (1.888907ms)
+✔ reject impossible layouts, duplicate marks and unearned lights (0.921565ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.287153

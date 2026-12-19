@@ -703,7 +703,7 @@ def play(p,opts):
             cards=e('S.cards.length')
             go('nav')
             touch('nav_power');photo('gate');room('nav')
-            check('!rehearsal.story.loaded && !rehearsal.story.circuit')
+            check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
             touch('cargo')
             for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
             p.locator('#actions input').fill('30');btn('Weigh')
@@ -715,54 +715,61 @@ def play(p,opts):
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
             def view():
                 return p.locator('#circuitDesk').evaluate('''el=>[
-                  el.querySelector(".targetNumber").innerText,el.querySelector(".runway svg").ariaLabel,
-                  [...el.querySelectorAll(".plug")].map(x=>[x.innerText,x.ariaPressed]),
-                  el.querySelector(".plugCount").textContent]''')
-            def plug(name):
-                p.locator('#circuitDesk').get_by_role('button',name=name,exact=True).tap()
+                    el.querySelector('.targetNumber').innerText,el.querySelector('.runway svg').ariaLabel,
+                    [...el.querySelectorAll('[data-end]')].map(k=>[k.textContent,k.ariaDescription,k.className]),
+                    el.querySelector('.cables').innerHTML]''')
+            def connect(idx):
+                p.locator('#circuitDesk [data-end="'+str(idx)+'"]').tap()
             def match():
-                number=p.locator('.targetNumber strong').inner_text()
-                return [digit+' '+word+('' if digit=='1' else 's') for digit,word in zip(number,['hundred','ten','one'])]
-            def check_state(current):
-                assert view()==current,(view(),current)
-                print('restored',current)
+                return [int(t)*10**(2-i) for i,t in enumerate(p.locator('.contact.core').all_inner_texts())]
+            def current():
+                return e('rehearsal.story.powerWires')
             board('Try it');photo('first')
-            first=view();correct=match()
-            wrong=next(label for label,_ in first[2] if label not in correct)
-            for label in [wrong,*correct[:2]]:plug(label)
-            btn('Switch on');photo('miss')
-            check('rehearsal.story.circuit.solved===0 && rehearsal.story.circuit.boards[0].attempts.length===1')
-            miss=view()
-            plug('Help');assert view()==miss
-            check('!rehearsal.story.circuit.boards[0].attempts[0].helped')
-            photo('hint')
-            p.keyboard.press('Escape');board();check_state(miss)
-            plug(correct[2]);btn('Switch on')
-            check('rehearsal.story.circuit.solved===0 && rehearsal.story.circuit.boards[0].attempts.length===1')
-            plug(wrong);btn('Switch on')
-            check('rehearsal.story.circuit.solved===1 && rehearsal.story.circuit.boards[0].attempts[1].helped')
+            first=match();assert len(first)==3
+            for i,n in enumerate([first[1],first[0],first[2]]):
+                connect(-i-1);connect(n)
+            btn('Switch on');photo('crossed')
+            d=current()
+            assert d['solved']==0 and not d['boards'][0]['attempts'][0]['helped']
+            assert '1 of 3 correct' in p.locator('.signal').inner_text()
+            old=view();btn('Help');photo('hint');assert view()==old
+            p.keyboard.press('Escape');board()
+            assert view()==old
+            connect(first[0]);connect(first[1])
+            assert current()['boards'][0]['links']==[None,None,first[2]]
+            btn('Switch on')
+            assert len(current()['boards'][0]['attempts'])==1
+            for i,n in enumerate(first[:2]):
+                connect(n);connect(-i-1)
+            photo('corrected');btn('Switch on')
             check('document.querySelector("#log .new").textContent.startsWith("One row of landing lights is on.")')
-            photo('second')
-            good=match()
-            assert len(set(good)&set(correct))==1
-            plug(good[0]);one=view();photo('before')
-            assert one[3]=='1 connected'
+            assert current()['solved']==1 and current()['boards'][0]['attempts'][1]['helped']
+            second=match()
+            assert len(set(first)&set(second))==1
+            connect(-1);connect(second[0]);connect(-2)
+            partial=current();before=view();photo('before')
             p.reload(timeout=45000);reset();room('power');photo('one-row')
-            board();check_state(one);photo('reload')
-            plug('Help');check_state(one);plug('Hide help')
-            btn('Back to the room');go('nav');go('power')
-            board();check_state(one);photo('return')
-            plug(good[2]);btn('Switch on')
-            check('!rehearsal.story.circuit.boards[1].attempts.length')
-            plug(good[1]);btn('Switch on');photo('lit')
-            check('rehearsal.story.circuit.solved===2 && rehearsal.story.circuit.boards[1].attempts[0].helped')
+            board();photo('reload')
+            assert current()==partial and view()==before
+            btn('Back to the room');go('nav');go('power');board()
+            assert current()==partial and view()==before
+            photo('return')
+            print('Held through reload and travel',partial['boards'][1])
+            connect(second[1]);connect(-3);connect(second[2]);btn('Switch on');photo('lit')
+            assert current()['solved']==2 and not current()['boards'][1]['attempts'][0]['helped']
             btn('Back to the room');photo('room-lit')
             assert p.locator('#log .new').inner_text()=='Both rows of landing lights are on.'
             p.reload(timeout=45000);reset();board('Look back')
-            check('document.querySelectorAll(".wireReport").length===2 && !document.querySelector(".plug")')
+            check('document.querySelectorAll(".wireReport").length===2')
+            btn('Try 1,432');photo('extra')
+            for i,n in enumerate([1000,400,30,2]):
+                connect(-i-1);connect(n)
+            btn('Switch on');photo('four')
+            assert current()['extra']['powered']
+            btn('Back to the lights')
             assert e('S.cards.length')==cards
             btn('Back to the room');go('nav')
-            check('rehearsal.story.loaded && rehearsal.story.circuit.solved===2')
+            check('rehearsal.story.loaded && rehearsal.story.powerWires.solved===2')
         elif opts.journey=='flight':
             p.tap('#deckMap')
             p.wait_for_timeout(380)

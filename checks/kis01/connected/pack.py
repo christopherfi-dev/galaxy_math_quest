@@ -18,12 +18,14 @@ def build(client=None,images=IMAGES):
     assert 'cadet_1_front' in pictures
     pictures['robot']='data:image/webp;base64,'+base64.b64encode((images/'robot.webp').read_bytes()).decode()
     pictures['dockShip']='data:image/webp;base64,'+base64.b64encode((here.parent/'story/ship.webp').read_bytes()).decode()
+    power=here.parent/'power'
+    drawing=(power/'schematic.css').read_text().replace('.schematic','#closeLook .schematic')
     header='<meta charset="utf-8">'
     assert html.startswith(header)
     html=header+"""<meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      <style>"""+(here/'close.css').read_text()+'</style><script>const roomArt='+json.dumps(pictures,separators=(',',':'))+';</script>'+html[len(header):]
+      <style>"""+drawing+(here/'close.css').read_text()+'</style><script>const roomArt='+json.dumps(pictures,separators=(',',':'))+';</script>'+html[len(header):]
     once('function bgSrc(name, bigW) {','function bgSrc(name, bigW) { if(window.stationRooms?.[name])return window.stationRooms[name];')
     once('function sprSrc(name) {','function sprSrc(name) { if(roomArt[name])return roomArt[name];')
     once('const invPic = (t, size) => {','const invPic = (t, size) => { if(window.stationIcons?.[t.id])return stationIcons[t.id];')
@@ -75,6 +77,7 @@ def build(client=None,images=IMAGES):
     '''
     adapter+='const targetTemplate='+json.dumps('<style>'+css+'</style>'+main)+';'
     adapter+='\n'.join((target/f).read_text() for f in ('rules.js','wall.js'))
+    adapter+='\n'.join((power/f).read_text() for f in ('wires.js','schematic.js'))
     scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','target.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html

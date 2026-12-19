@@ -67,3 +67,30 @@ const GMQCircuit=(()=>{
  return {fresh,restore,current,toggle,test,label};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQCircuit;
+
+// Carry the two distinct-digit boards into the schematic without converting
+// unfinished choices into correct links. The old record stays on the guest.
+const GMQBridge=(()=>{
+ const W=typeof module==='object'&&module.exports?require('../power/wires.js'):GMQWires;
+ const number=id=>Math.floor(id/10)*10**(2-id%10);
+ function create(old){
+   return {solved:old.solved,extra:W.challenge(),boards:old.boards.map((prior,i)=>{
+     const b=W.board(prior.n,prior.order.map(number));
+     b.helped=prior.helped;
+     if(i<old.solved){
+       b.links=W.values(b);b.powered=true;
+       b.attempts.push({links:b.links.slice(),helped:b.helped,legacy:true});
+     }else b.parked=prior.on.map(number);
+     return b;
+   })};
+ }
+ function restore(d,legacy){
+   if(d&&[0,1,2].includes(d.solved)&&Array.isArray(d.boards)&&d.boards.length===2&&
+      d.boards.every((b,i)=>W.valid(b)&&b.labels.length===9&&b.powered===(i<d.solved))&&
+      W.valid(d.extra)&&d.extra.n===1432)return d;
+   const old=GMQCircuit.restore(legacy);
+   return old?create(old):null;
+ }
+ return {create,restore};
+})();
+if(typeof module==='object'&&module.exports)module.exports.bridge=GMQBridge;

@@ -1,0 +1,41 @@
+.schematic{width:100%;--rim:#739b92;--lime:#87f4c0;--pcb:#0e3938;font:600 18px/1.25 system-ui,sans-serif;color:#eefbff}
+.schematic *{box-sizing:border-box}
+.schematic .pcb{width:100%;height:clamp(355px,min(52dvh,51vw),468px);border:4px solid #62847b;position:relative;isolation:isolate;overflow:hidden;border-radius:21px;background:linear-gradient(90deg,#5daba415 1px,transparent 1px) 0 0/19px 19px,linear-gradient(#5daba415 1px,transparent 1px) 0 0/19px 19px,radial-gradient(ellipse at 42% 40%,#194f47,#092b2a);box-shadow:inset 0 0 0 4px #081f21,inset 0 0 33px #0008,0 5px #08141d}
+.schematic .etching,.schematic .cables,.schematic .pcb svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.schematic .die{position:absolute;left:29%;width:42%;top:32%;height:30%;border-radius:16px;border:3px solid #809c97;background:linear-gradient(#24444c,#122331);box-shadow:0 5px 0 #051c1d,inset 0 0 0 5px #12222c}
+.schematic .four .die{left:27%;width:46%}
+.schematic .pcb .contact{position:absolute;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;color:#eaffe9;font:750 clamp(21px,3.2vw,31px)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px;border-radius:12px;padding:0;border:2px solid #659287;background:linear-gradient(#214d45,#123132);box-shadow:0 3px #051b1e,inset 0 2px #58857c55;min-height:0;width:13%;height:14.1%;overflow:visible}
+.schematic .contact>*{pointer-events:none}
+.schematic .pcb .contact.core{width:10.7%;height:21%;transform:translate(-50%,-100%);font:800 clamp(37px,6vw,68px)/1 ui-monospace,monospace;color:#ffdf8b;text-shadow:0 0 18px #ffd56755;background:#071722;border:2px solid #405361;box-shadow:inset 0 4px 8px #0008}
+.schematic .pcb.four .contact.core{width:9.3%}
+.schematic .contact.top{transform:translate(-50%,-100%)}
+.schematic .contact.bottom{transform:translate(-50%,0)}
+.schematic .contact.left{transform:translate(-100%,-50%)}
+.schematic .contact.right{transform:translate(0,-50%)}
+.schematic .jack{width:clamp(16px,3vw,26px);aspect-ratio:1;position:absolute;border:3px solid #c2b28b;background:#061b20;border-radius:50%;box-shadow:0 0 0 3px #081721,inset 0 0 0 2px #2c504d}
+.schematic .top .jack,.schematic .core .jack{bottom:0;left:50%;transform:translate(-50%,55%)}
+.schematic .bottom .jack{top:0;left:50%;transform:translate(-50%,-55%)}
+.schematic .left .jack{right:0;top:50%;transform:translate(55%,-50%)}
+.schematic .right .jack{left:0;top:50%;transform:translate(-55%,-50%)}
+.schematic .contact.wired .jack{background:var(--lead);border-color:var(--lead);box-shadow:0 0 0 3px #081920,inset 0 0 0 4px #113034}
+.schematic .contact.armed .jack,.schematic .contact.parked .jack{background:white}
+.schematic .contact.parked .jack{box-shadow:inset 0 0 0 5px #112732}
+.schematic .pcb .contact.armed,.schematic .pcb .contact:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.schematic.powered .pcb{border-color:var(--lime)}
+.schematic .contact:disabled{opacity:1;cursor:default}
+.schematic .wireBar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding-top:8px}
+.schematic .signal{text-align:center;flex:1;font-weight:650;color:#e0f0f4}
+.schematic .wireBar button{font:inherit;min-height:48px;padding:8px 16px;color:#eefaff;border:1px solid #6e9cbc;background:#21475d;border-radius:12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.schematic .wireBar button.gold{background:#ffda7b;color:#102230;border-color:#ffeeaf}
+.schematic.powered .signal{font-size:1.3em;color:#8ef8dc}
+@media(max-width:650px){
+ .schematic .pcb{height:clamp(334px,53dvh,475px)}
+ .schematic .pcb .contact{font-size:clamp(18px,4.5vw,24px);width:15.5%;height:13%;border-radius:8px}
+ .schematic .pcb.four .contact{font-size:clamp(15px,4vw,21px)}
+ .schematic .pcb .contact.core,.schematic .pcb.four .contact.core{font-size:clamp(26px,7vw,43px)}
+ .schematic .contact.left .stamp{margin-right:6px}
+ .schematic .contact.right .stamp{margin-left:6px}
+ .schematic .jack{width:16px;border-width:2px}
+ .schematic .wireBar{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:16px}
+ .schematic .signal{grid-row:1;grid-column:1/-1;min-height:42px}
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit connection · Galaxy Math Quest</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#153847,#061522 77%);color:#f5fbff;font:600 18px/1.35 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(94vw,930px);padding:14px 0}header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:9px}
+header{margin-bottom:16px}h1{font-size:clamp(25px,3.5vw,36px);margin:0;letter-spacing:-1px}small{color:#8cecd7;letter-spacing:2px;font-size:13px}
+nav button,footer button{border:1px solid #638aa2;background:#183649;color:white;border-radius:12px;font:inherit;min-height:46px;padding:6px 14px;cursor:pointer}
+nav [aria-pressed=true]{background:#ffda7b;color:#17232a}
+footer{border-top:1px solid #34536a;margin-top:8px;padding-top:12px}
+footer span{font-size:16px;color:#b8dae6}
+@media(max-width:630px){header{display:grid;gap:10px}nav button{flex:1}body{font-size:16px}footer span{font-size:14px}}
+/*schematic.css*/
+</style>
+<main><header><div><small>POWER BAY · KIS STATION</small><h1>Circuit connection</h1></div>
+<nav aria-label="Practice boards"><button>634</button><button>1,432</button></nav></header>
+<div id="board"></div><footer><span id="result" role="status"></span><button id="again">Reset board</button></footer></main>
+<script>/*wires.js*/</script>
+<script>/*schematic.js*/</script>
+<script>
+const W=GMQWires,key='gmq-practice-wires-01',factory=[W.example,W.challenge];
+let boards=factory.map(f=>f()),active=0;
+try{
+ const d=JSON.parse(localStorage.getItem(key));
+ if(d&&[0,1].includes(d.active)&&d.boards.length===2&&d.boards.every((b,i)=>W.valid(b)&&b.n===boards[i].n)){
+   boards=d.boards;active=d.active;
+ }
+}catch{}
+function save(){
+ const b=boards[active];
+ document.getElementById('result').textContent=b.powered?'Power on. Every wire matches.':
+   b.links.filter(Boolean).length+' of '+b.links.length+' connected';
+ try{localStorage.setItem(key,JSON.stringify({active,boards}))}catch{}
+}
+function render(){
+ const box=document.getElementById('board');box.replaceChildren();
+ document.querySelectorAll('nav button').forEach((button,i)=>{
+   button.setAttribute('aria-pressed',String(i===active));
+   button.onclick=()=>{active=i;render()};
+ });
+ mountSchematic(box,boards[active],save,save);save();
+}
+document.getElementById('again').onclick=()=>{
+ if(!boards[active].powered&&(boards[active].links.some(Boolean)||boards[active].pending!==null)&&
+   !confirm('Clear the wires on this board?'))return;
+ boards[active]=factory[active]();render();
+};
+render();
+</script>
+</html>
