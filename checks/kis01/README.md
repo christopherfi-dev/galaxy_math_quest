@@ -1,6 +1,8 @@
 # KIS Station design notebook
 
-**Target Practice trial at `a19bd61`** · [Three possible endings](weapons/targets/README.md) · [Phone PDF](archive/2026-12-19-targets/Quick-Targets.pdf) · [Standalone wall](archive/2026-12-19-targets/Quick-Targets.html). Separate from the seven working activities in the walk.
+**Target wall in the station at `00f40ed`** · [Phone review](archive/2026-12-19-wall/KIS-Model-Ship.pdf) · [Walk the station](archive/2026-12-19-wall/KIS-Target-Wall.html) · [Model test and evidence](weapons/targets/STATION.md) · [Resume](TAKEOVER.md)
+
+**Target Practice trial at `a19bd61`** · [Three possible endings](weapons/targets/README.md) · [Phone PDF](archive/2026-12-19-targets/Quick-Targets.pdf) · [Standalone wall](archive/2026-12-19-targets/Quick-Targets.html). The original trial preceded integration.
 
 **Weapons Bay at `7420c9e`** · [Phone picture review](archive/2026-12-19-racks/KIS-Picture-Review.pdf) · [Ammo Count pictures and notes](weapons/README.md) · [Offline walk](archive/2026-12-19-racks/KIS-Racks.html) · [Continue here](TAKEOVER.md)
 
@@ -8,13 +10,13 @@
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At `7420c9e` **seven have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `00f40ed` **eight have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
 
 | Ship system | Working in the connected walk | Described in the walk |
 |---|---|---|
 | Shield | Shield Calibration at Arrival, Asteroid Field and Energy Grid in Shield Bay | — |
 | Engine Core | — | Engine Plugs, Heat Scan, Star Map |
-| Weapons | Weapons Coding at the Launch lock and Ammo Count in Weapons Bay | Target Practice |
+| Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay | — |
 | Navigation | Cargo Load | Fuel Calculation, Coordinate Plotting |
 | Power | Circuit Connection | Power Allocation, Emergency Power |
 

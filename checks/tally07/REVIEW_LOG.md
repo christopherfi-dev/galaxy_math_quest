@@ -968,3 +968,9 @@ Conductor checked [both tablet sizes and the three interrupted activities](../ki
 **KIS-03 remains open.** Marc questioned repeated shots at a fixed location, unlimited waiting and an automatic rescue after passing up a winning throw. [The standalone wall at a19bd61](../kis01/weapons/targets/README.md) offers four changing digits, six seconds to act and one refresh per round. The player chooses when to stop. A fresh six seconds after a hit gives no extra refresh. The clock ends before answer entry.
 
 Conductor checked three screen sizes, a reload and a timeout on each side of a hit. A seeded example reached 32, 38 or 40 from the same turn at 30. The 40 path needed a lucky refresh. No pupil or independent play observation here. Compare deliberate choices with hurried taps. Retain the existing physical and optional bounce decisions for integration. KIS-01 and KIS-02 stay open too.
+
+## 19 December 2026 | Does an equal share change what I can do?
+
+**KIS-02 and KIS-03 remain open.** The [new walking guest at 00f40ed](../kis01/weapons/targets/STATION.md) powers Nia’s model through the target wall. A single cannon turns it. Both keep it straight. Both entering a correct share and asking to see the share let the player try the model. Distinguish those paths when evaluating independent reasoning.
+
+Conductor checked [two sizes and eight routes](../kis01/archive/2026-12-19-wall/evidence/) with offline Chromium and pictures. The remaining time, target locations, hit and spent refresh survived a detour and reload. The second timeout ended the round. A partially entered share survived closing the wall. The original nine-target throws and optional bounce remain separate. Timing and discovery still need pupil observation. Keep KIS-01 open too. Next compare how a child keeps track of sockets at Engine Plugs.

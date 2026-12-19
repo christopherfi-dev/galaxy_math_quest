@@ -1,5 +1,7 @@
 # Can I afford to wait?
 
+**Update** · [The connected guest at 00f40ed](STATION.md) adds the wall to Weapons Bay. The original proposal and first trial follow.
+
 [Three-screen phone example](../../archive/2026-12-19-targets/Quick-Targets.pdf) · [Standalone HTML](../../archive/2026-12-19-targets/Quick-Targets.html) · [Tested source](https://github.com/christopherfi-dev/galaxy_math_quest/tree/a19bd61e99bb315d160e142b9ab6236e7a5adcbc/checks/kis01/weapons/targets) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **Conductor trial · 19 December 2026 · KIS-03.** Marc proposed four random digits in changing positions on the 3 × 3 wall and a short time to act. Shooting needs to feel quick. He questioned a guaranteed rescue at 39 and wanted very few opportunities to wait. The duration, refresh allowance and deal rules below are proposals for testing. The connected guest remains at seven activities. The public stations, physical activity, Tally mechanics, class saves and rewards are untouched.

@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Target wall at `00f40ed`** · [Return tests and model ship](../weapons/targets/STATION.md) · [Exact walk](../archive/2026-12-19-wall/KIS-Target-Wall.html) · [Wall only](../archive/2026-12-19-wall/KIS-Targets-Only.html). The wall shares the same timer, throws and answer code in both builds. Its progress stays in the guest where the round began.
+
 **Ammo Count at `7420c9e`** · [Revised walk](../archive/2026-12-19-racks/KIS-Racks.html) · [What the pilot can see](../weapons/README.md) · [Phone review](../archive/2026-12-19-racks/KIS-Picture-Review.pdf). Includes both earlier interrupted activities. All three now retain unfinished choices in the offline trial.
 
 **Circuit Connection at `bedc2d5`** · [Fresh player findings](../power/CIRCUIT.md) · [Exact offline guest](../archive/2026-12-19-circuit/KIS-Circuit.html). Enter through Navigation. Leave two wires connected, go elsewhere and return. Try a wrong wire, Help, reload and both rows.
@@ -96,6 +98,11 @@ node "$root/mechanics/world.test.js"
 node mat-model.test.js
 node circuit-model.test.js
 node racks-model.test.js
+node ../weapons/targets/rules.test.js
+mkdir -p "$work/wall"
+python3 -B ../weapons/targets/build.py "$work/wall/Quick-Targets.html"
+python3 -B ../weapons/targets/check.py "$work/wall"
+python3 -B ../weapons/targets/example.py "$work/wall"
 git -C "$root" show "$pin:docs/kis-demo/index.html" > "$work/kis.html"
 mkdir -p "$work/evidence/original"
 (cd "$work/evidence/original" && python3 -B "$root/checks/kis01/flight-checks/mat_reference.py" "$work/kis.html")
@@ -106,11 +113,13 @@ mkdir -p "$work/evidence/original-racks"
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
-  for task in mat deal waves share circuit racks
+  for task in mat deal waves share circuit racks target
   do
     python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
   done
 done
+python3 -B check.py "$work/connected.html" target-other --out "$work/evidence/target-other-1024" --width 1024
+python3 -B check.py "$work/connected.html" target-time --out "$work/evidence/target-time-768" --width 768
 for job in solo pair repair vent oldfloor jo past boxes arrays passage people flight keys
 do
   case "$job" in

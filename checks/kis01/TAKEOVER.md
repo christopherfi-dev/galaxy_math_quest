@@ -1,6 +1,14 @@
 # Take over KIS Station 07
 
-## Current Target Practice question · 19 December 2026
+## Current target wall in Weapons Bay · 19 December 2026
+
+[Full guest](archive/2026-12-19-wall/KIS-Target-Wall.html) · [Phone review](archive/2026-12-19-wall/KIS-Model-Ship.pdf) · [Tests and decisions](weapons/targets/STATION.md) · [Eight of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md and the current register and role instructions. At `00f40ed` the wall powers Nia's model. Preserve the six-second trial, one refresh for the whole round, untimed practice, separate nine-target and physical options, the child's running total and the difference between an entered and a demonstrated share. Keep the spent refresh, time and same hidden lights during interruptions. No new classroom rules, ship parts or cards. Save all work and verify GitHub. The public games are unchanged.
+
+**Next proposed comparison** · Start with [Engine Plugs](discoveries/ROOMS.md) beside Pip in Engine Bay. Can a child mark sockets by shape, stop counting, return to the same marks and show that every socket was counted once? Compare the released guest and Tally interactions before choosing a correction. Test one-by-one counting separately from skip counting. KIS-01–03, recovery of editable KIS 07, pupil observations and a real school iPad check remain open. Test quick versus untimed with pupils before adopting six seconds as the classroom setting.
+
+## Previous Target Practice question · 19 December 2026
 
 [Decision record and tests](weapons/targets/README.md) · [Phone example](archive/2026-12-19-targets/Quick-Targets.pdf) · [Standalone wall](archive/2026-12-19-targets/Quick-Targets.html)
 

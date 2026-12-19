@@ -52,6 +52,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Four lights](../weapons/targets/README.md) · [Offline trial](2026-12-19-targets/Quick-Targets.html) · [Phone example](2026-12-19-targets/Quick-Targets.pdf) · [Evidence](2026-12-19-targets/evidence/) · [Checksums](2026-12-19-targets/files.tsv). A six-second clock and one refresh put a cost on waiting. One seeded wall at 30 allowed two immediate finishes and a gamble that happened to work. Trial only.
 
+## 19 December 2026 · What does sharing power do to Nia's ship?
+
+[Decision record](../weapons/targets/STATION.md) · [Full walk](2026-12-19-wall/KIS-Target-Wall.html) · [Wall only](2026-12-19-wall/KIS-Targets-Only.html) · [Phone review](2026-12-19-wall/KIS-Model-Ship.pdf) · [Evidence](2026-12-19-wall/evidence/) · [Checksums](2026-12-19-wall/files.tsv). Eight activities at 00f40ed. The remaining time and spent refresh survive travel and reload. The pilot can compare firing one cannon with firing both.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

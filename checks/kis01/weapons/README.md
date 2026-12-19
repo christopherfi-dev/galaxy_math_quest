@@ -1,5 +1,7 @@
 # Which spare would you take back?
 
+**Later walk at `00f40ed`** · [Charge and test the model ship](targets/STATION.md). The five racks remain a separate choice.
+
 [Five-page phone review](../archive/2026-12-19-racks/KIS-Picture-Review.pdf) · [Complete offline guest](../archive/2026-12-19-racks/KIS-Racks.html) · [Source at 7420c9e](https://github.com/christopherfi-dev/galaxy_math_quest/tree/7420c9ef686b4f2d3cd0c1864b8bcf867c86e104/checks/kis01/connected) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **19 December 2026 · Offline guest.** From Arrival go to Shield Bay and then Weapons Bay. Nia tests a model ship. A single shot could push it sideways. The two cannons fire together, so every counter needs a partner. The rack is optional. There is no launch, part, reward or class credit for this practice.

@@ -1,3 +1,5 @@
+**Target wall in the walk at `00f40ed`** · [Return checks and Nia’s model](../../kis01/weapons/targets/STATION.md) · [Resume](../../kis01/TAKEOVER.md). Conductor checked scripted play and pictures. Time and the spent refresh survived. Observe pupil decisions and the model on a real iPad. Next proposed comparison is Engine Plugs. KIS-01–03 remain open.
+
 **Target Practice study at `a19bd61`** · [Decision and tests](../../kis01/weapons/targets/README.md) · [Resume](../../kis01/TAKEOVER.md). Conductor tried four moving targets, six seconds and one refresh per round. No guaranteed 1 at 39. Observe actual pupils before deciding on the timing. Separate guest. Keep all KIS findings open.
 
 **Ammo Count at `7420c9e`** · [Pictures and retest](../../kis01/weapons/README.md) · [Resume](../../kis01/TAKEOVER.md). The three previously lost drafts survived in the walking guest. Conductor tested the racks. The earlier fresh player saw Power Bay. Next compare Target Practice with KIS-03. All three KIS findings stay open.
