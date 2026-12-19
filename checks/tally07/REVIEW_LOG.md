@@ -635,3 +635,29 @@ Reproduce at the Navigation Bay fuel gauge in the private trial. Begin each path
 Automated evidence from 10,000 generated charts found two distinct landing balances, one unreachable pump and two final flights short of fuel on every chart. Every row could win. Both downloads passed script checks and synthetic Chromium touch runs covering incorrect choices, arithmetic retry, labels, and the smaller safe balance. A forced exact-fuel arrival permitted refuelling at zero. The separate activity resumed after reload. The station resumed after Leave and recorded the winning route and balance. The station test invoked the gauge action directly.
 
 Retest on classroom iPads from the room entrance, including discovery, speech, keyboard, saved progress and the flight log. Ask pupils why they cannot count a refill early and why one safe route is better. Watch for fatigue across 14 reachability decisions, 18 number entries, five labels and a final comparison. No pupil trial yet. The live game is unchanged.
+
+## 19 December 2026 | KIS Station 06 private retest · 694b0ff
+
+One new unbriefed AI player saw only pictures and used touch and keyboard input in Chromium at 1024 × 768. They understood the training goal and completed the three Shield Bay activities, drew and fitted a Quantum Deflector, and identified Engine Bay as their next destination. Screens 0–44 end there. The later checks were scripted, some using synthetic saves. Keep the classroom findings open. No class release.
+
+### KIS-02 | Draw, inspect, then fit
+
+Reproduce by completing the last job in a bay. Add the task card, then choose Lucky Draw. Reload before fitting and open My ship. Inspect the saved part, choose Later and open it again. The same version must return. In the retest the fitted count stayed at four and launch remained blocked until Fit it. Confirmation installed exactly one part, gave flight clearance and survived reload. The sure choice also waited for Fit it. An automated order check covered all 120 sequences of the five bays. The separate card and part screens passed. The new player understood the odds but saw AP before the choice explained it. The revised reward view expands HP and AP when used. Oil on the drone and the chip under the plate recorded their own reasons in a synthetic check.
+
+Check first-card comprehension, other secrets, a pending selection after device interruption and real iPad save persistence. Check signed-in saves separately before integration.
+
+### KIS-01 | Station controls and directions
+
+Screens 14–16 showed a stale ship tip away from the dock. The new player tapped the task text and called Mission Control. Removing a polling delay alone had left the problem. The action buttons had moved the controls up. They now open above My ship. After closing a reading card the same tap at 702,686 opened My ship and Call Control stayed put in a scripted replay. The tutorial now points to the button. Short KIS reading cards keep a slightly shorter wait. The normal long wait remains. Walking speed increased about 11 percent.
+
+In Power Bay the return sign, walk and door now use the painted opening. Tap the cells on the battery to get their action. The fuse box is separate. Synthetic checks traversed 1,449 floor paths and 16 directed transitions by door and label at each of two screen sizes. The launch slot is identified as optional. The export passed simulated departure, return and the first Voltara mission checks. Retest at real reading speed with the robot, zoom, interrupted walking and the handover to Deep Space.
+
+### KIS-03 | What the pilot decides
+
+The new player enjoyed repairing the shield by sharing 30 tokens. Two weak sections both worked, but the singular prompt made them doubt the choice. Both are now explicitly accepted. The task names in Shield Bay and Star Map match the room labels. The cargo list identifies extra supplies. The second grid example models sharing and the third compares one section before and after. Both returned to the same question. The mat accepted five placements for 50 tokens. An uneven arrangement required correction. Power Allocation accepted 14 pile transfers for all 68 blocks, rejected an overdraw and allowed grouped returns. Single moves remain available. The integrated five-route fuel exercise passed simulated wrong answers, reload and single credit.
+
+Observe whether pupils can explain the division, regrouping, two safe routes and fuel left without prompting. Check for fatigue, keyboard access and accidental taps on iPad. The fuel trial and tasks beyond Shield Bay were outside the new independent run.
+
+### TLY-23 | Ground contact
+
+The KIS loose crate now has a shadow following its angled base. Check before and after pushing it at both zoom levels. The separate Tally report still needs the exact room and object. No Tally shadow change.
