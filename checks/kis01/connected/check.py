@@ -466,6 +466,63 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey=='racks':
+            cards=e('S.cards.length')
+            go('shield');go('weapons');photo('start')
+            def bench(action):
+                touch('racks');btn(action)
+                check('document.querySelector("#closeLook").open')
+                fits()
+            def fits():
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+            def snapshot():
+                return p.locator('.supplyRack').evaluate_all('''els=>els.map(el=>[
+                  el.querySelectorAll('svg g').length,el.ariaPressed,el.ariaLabel])''')
+            def tap(i):
+                p.locator('.supplyRack').nth(i).tap()
+            bench('Try it');photo('open')
+            counts=[x[0] for x in snapshot()]
+            assert counts==e('rehearsal.story.racks.counts')
+            assert all(3<=x<=9 for x in counts)
+            ev=next(i for i,n in enumerate(counts) if n%2==0)
+            odds=[i for i,n in enumerate(counts) if n%2]
+            tap(ev);tap(odds[0])
+            first=snapshot()
+            assert first[ev][0]==counts[ev]+1 and first[odds[0]][0]==counts[odds[0]]+1
+            assert sum(x[1]=='true' for x in first)==2
+            btn('Lock the racks');photo('miss')
+            check('!rehearsal.story.racks.locked && !rehearsal.story.racks.attempts[0].helped')
+            assert 'start a new row' in p.locator('.rackNote').inner_text()
+            btn('Help');assert snapshot()==first
+            photo('hint');fits()
+            btn('Back to the room');photo('shelf')
+            go('shield');go('weapons')
+            bench('Keep practising');assert snapshot()==first
+            photo('return');print('after travel',snapshot())
+            p.keyboard.press('Escape')
+            p.reload(timeout=45000);reset();room('weapons')
+            bench('Keep practising');assert snapshot()==first
+            print('after reload',snapshot());photo('reload')
+            tap(ev);photo('undo')
+            assert snapshot()[ev][0]==counts[ev] and snapshot()[odds[0]]==first[odds[0]]
+            btn('Lock the racks');check('!rehearsal.story.racks.locked')
+            assert 'finish a pair' in p.locator('.rackNote').inner_text()
+            for i in odds[1:]:tap(i)
+            solved=snapshot();photo('ready')
+            check('!rehearsal.story.racks.locked && rehearsal.story.racks.attempts.length===2')
+            assert all(x[0]%2==0 for x in solved)
+            btn('Lock the racks');photo('locked');fits()
+            check('rehearsal.story.racks.locked && rehearsal.story.racks.attempts[2].helped')
+            assert [x[0] for x in snapshot()]==[x[0] for x in solved]
+            assert not p.locator('button.supplyRack').count()
+            btn('Back to the room');photo('room-locked')
+            assert 'All five racks are locked' in p.locator('#log .new').inner_text()
+            p.reload(timeout=45000);reset();bench('Look back')
+            assert [x[0] for x in snapshot()]==[x[0] for x in solved]
+            assert e('S.cards.length')==cards
+            btn('Back to the room');go('shield');go('dock')
+            print('counts and choices',e('rehearsal.story.racks'))
         elif opts.journey=='circuit':
             cards=e('S.cards.length')
             go('nav')
@@ -621,7 +678,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)

@@ -130,3 +130,19 @@
  #circuitDesk .switchRow{gap:5px;flex-wrap:wrap}
  #circuitDesk .switchRow button{padding:5px}
 }
+
+/* The extra counter carries a + even on white or gold. Keep all five
+   physical racks in a single row in the same order as the wall. */
+#closeLook:has(#rackDesk){width:min(710px,96vw)}
+#rackDesk{width:100%}
+#rackDesk .counterBank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.1vw,11px);padding-top:10px;border-top:8px solid #486a83}
+#rackDesk .counterBank.latched{border-color:#89f4dc}
+#rackDesk .supplyRack{display:grid;justify-items:center;padding:8px 0;gap:7px;background:#091d31;border:2px solid #618aa8;font-size:clamp(13px,2.5vw,19px);color:white;border-radius:13px;font-weight:650;box-shadow:inset 0 -5px #061627}
+#rackDesk .supplyRack[aria-pressed=true]{background:#12334d;border-color:#abdfff}
+#rackDesk .supplyRack svg{width:85%;display:block;max-height:255px;aspect-ratio:64/162}
+#rackDesk .rackKeys{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:15px 0 7px}
+#rackDesk .rackNote{color:#ffdf95;font-weight:600;min-height:1.5em}
+#rackDesk .rackNote:empty{min-height:0}
+#rackDesk .pairTip:not([hidden]){display:flex;align-items:center;gap:16px;color:#daf7ff;margin-top:9px}
+#rackDesk .pairTip svg{width:30%;flex:none}
+@media(max-width:500px){#rackDesk .rackKeys button{font-size:15px;padding:5px 8px}}

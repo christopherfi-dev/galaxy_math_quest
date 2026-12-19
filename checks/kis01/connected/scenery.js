@@ -72,6 +72,7 @@ function drawFurniture(id,host) {
    const [x,y,w,h]=layout[id][key];
    let symbol=key==='battle'||key==='grid'?shieldFace(key):art(type,s);
    if(key==='board')symbol=wireBoardFace();
+   if(key==='racks')symbol=rackFace();
    if(id==='dock'){
      if(key==='calib'){drawCradle(place,x,y,w,h);continue}
      if(key==='jo'){drawPilot(place,x,y,w,h);continue}

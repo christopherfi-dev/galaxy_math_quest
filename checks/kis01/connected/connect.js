@@ -152,6 +152,7 @@ const connection={
    select(spot);return true;
  },
  interact(p){
+   if(!selected && p.id==='racks'){present(inspectRacks);return true}
    if(!selected && p.id==='board'){present(inspectCircuit);return true}
    if(!selected && (p.id==='battle'||p.id==='grid')){
      present(()=>inspectShield(p.id));return true;
