@@ -508,6 +508,7 @@ def play(p,opts):
             check('rehearsal.story.circuit.solved===0 && rehearsal.story.circuit.boards[0].attempts.length===1')
             plug(wrong);btn('Switch on')
             check('rehearsal.story.circuit.solved===1 && rehearsal.story.circuit.boards[0].attempts[1].helped')
+            check('document.querySelector("#log .new").textContent.startsWith("One row of landing lights is on.")')
             photo('second')
             good=match()
             assert len(set(good)&set(correct))==1
@@ -523,6 +524,7 @@ def play(p,opts):
             plug(good[1]);btn('Switch on');photo('lit')
             check('rehearsal.story.circuit.solved===2 && rehearsal.story.circuit.boards[1].attempts[0].helped')
             btn('Back to the room');photo('room-lit')
+            assert p.locator('#log .new').inner_text()=='Both rows of landing lights are on.'
             p.reload(timeout=45000);reset();board('Look back')
             check('document.querySelectorAll(".wireReport").length===2 && !document.querySelector(".plug")')
             assert e('S.cards.length')==cards

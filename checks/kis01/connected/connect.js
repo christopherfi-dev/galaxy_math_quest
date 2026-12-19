@@ -162,7 +162,7 @@ const connection={
      const action={jo:meetJo,calib:inspectShip,stack:inspectBoxes}[p.id];
      if(action){present(action);return true}
    }
-   if(p.id==='nav_power'){tSay('The trolley is still in the way.');return true}
+   if(p.id==='nav_power'){tSay('The lift needs cargo. The trolley is by the back wall.');return true}
    if(p.exit?.shortcut){present(grille);return true}
    const id=gates[p.id]||p.id;
    if(!world.here(id))return false;

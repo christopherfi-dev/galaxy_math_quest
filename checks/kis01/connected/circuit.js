@@ -11,11 +11,14 @@ function wireBoardFace(){
        circle(13,y,6,white,ink,2)+circle(87,y,6,lit===2?ice:'#7798b1',ink,2);
    });
 }
+const landingStatus=[
+ 'The landing lights are off. Two boards control them.',
+ 'One row of landing lights is on. The other is still dark.',
+ 'Both rows of landing lights are on.'
+];
 function inspectCircuit(){
  const n=circuit?.solved||0;
- say(['The landing lights are off. Two boards control them.',
-      'One row of landing lights is on. The other is still dark.',
-      'Both rows of landing lights are on.'][n],[
+ say(landingStatus[n],[
    [n===2?'Look back':circuit?'Keep practising':'Try it',()=>{
      if(!circuit){s.circuit=circuit=GMQCircuit.fresh();save()}
      circuitDesk();
@@ -58,9 +61,10 @@ function circuitDesk(){
  const controls=add(box,'div','switchRow');
  const count=add(controls,'span','plugCount');
  count.setAttribute('aria-live','polite');
- const tip=add(box,'p','wireHint');
+ const feedback=add(box,'div','wireFeedback');
+ const tip=add(feedback,'p','wireHint');
  tip.hidden=true;
- const note=add(box,'div','circuitNote',solved?'The first row is lit. Check the new number.':'');
+ const note=add(feedback,'div','circuitNote',solved?'The first row is lit. Check the new number.':'');
  note.setAttribute('role','status');
  function paint(){
    count.textContent=b.on.length+' connected';
@@ -71,6 +75,7 @@ function circuitDesk(){
      GMQCircuit.toggle(circuit,id);save();paint();note.textContent='';
    });
    plug.dataset.plug=id;
+   plug.setAttribute('aria-label',GMQCircuit.label(id));
  }
  paint();
  key(controls,'hintKey','Help',()=>{
@@ -88,6 +93,10 @@ function circuitDesk(){
    const message=GMQCircuit.test(circuit);
    save();
    if(message){note.textContent=message;return}
+   // The close-up already shows the change. Update Tally's room line
+   // without asking for a second OK when the player closes the board.
+   lines=[...lines.slice(-3),{text:landingStatus[circuit.solved]}];
+   drawLog();
    present(circuitDesk);
  });
 }
