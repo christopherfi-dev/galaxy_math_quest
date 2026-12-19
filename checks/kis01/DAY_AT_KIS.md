@@ -1,5 +1,7 @@
 # A day at KIS
 
+[Read the story with linked choices](story/README.md) · [Original PDF](story/KIS.pdf)
+
 A first story draft for Project Second Home. Proposed characters, room changes and dialogue only. The question for this pass is whether someone the child chooses to meet feels worth visiting twice.
 
 [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

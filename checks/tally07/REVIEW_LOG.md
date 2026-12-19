@@ -768,3 +768,7 @@ The current ship-part Lucky Draw is distinct from a collectible card. Its ten to
 [Story draft and crew routines](../kis01/DAY_AT_KIS.md). Marc wants to design a day at the station. The draft tries a choice at arrival, a mug still there on return, a disagreement about a pond, a model ship that shows why shots need partners and a photo that leaves the photographer out. The player can change who is in the next picture. These are proposals. No new reward, schedule or room has been approved.
 
 All 16 pages of the paper exercise were reachable and the printed destinations matched the choice links. It supplies choices and cannot test whether a child independently notices a clue. Compare a first and later Crew Mess visit, leaving the mug wrapped and skipping the meeting entirely. Keep movement, classmate and discovery checks open.
+
+### KIS-01 | Reading the story draft on a phone
+
+The iPhone Files alert appeared when opening the chat download. The review branch now includes a [linked story](../kis01/story/README.md) and [the original PDF](../kis01/story/KIS.pdf). All 47 choices matched the PDF and reached their headings in an offline Chromium touch test of the rendered Markdown. Widths 320, 390 and 430 CSS pixels showed no horizontal overflow. GitHub on an actual iPhone remains untested. This only concerns access to the draft.
