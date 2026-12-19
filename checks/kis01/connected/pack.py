@@ -61,7 +61,21 @@ def build(client=None,images=IMAGES):
     picture=practice[practice.index('function stars('):practice.index('function sectors(')]
     arrays=[dict(rows=int(r),width=int(w)) for r,w in pairs]
     adapter+='const formations='+json.dumps(arrays)+';'+picture
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','connect.js'))
+    target=here.parent/'weapons/targets'
+    page=(target/'wall.html').read_text()
+    css=page.split('<style>',1)[1].split('</style>',1)[0].replace(':root',':host')
+    main=page[page.index('<main>'):page.index('</main>')+7]
+    css+='''
+    :host{display:block;color:var(--text);width:100%}
+    main{width:100%;margin:0}
+    header{margin-bottom:10px}
+    #grid{max-width:52dvh;margin:auto}
+    #intro:has(details[open])>:not(details){display:none}
+    @media(max-width:700px){#grid{max-width:38dvh}aside{padding:9px}}
+    '''
+    adapter+='const targetTemplate='+json.dumps('<style>'+css+'</style>'+main)+';'
+    adapter+='\n'.join((target/f).read_text() for f in ('rules.js','wall.js'))
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','target.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html
 if __name__=='__main__':

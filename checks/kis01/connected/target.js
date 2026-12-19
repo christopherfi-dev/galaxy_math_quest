@@ -1,0 +1,63 @@
+// Keep one wall instance. Closing the panel freezes its countdown and hides
+// the deal, even if the next object replaces the contents of the dialog.
+let targetHost,targetView;
+function inspectTarget(){
+ const phase=s.targetRound?.phase;
+ say(phase==='live'?'Your round is waiting.':phase?'The wall kept your last throw.':
+    'The target wall powers the model ship. Both cannons need the same power.',[
+   [phase?'Open the wall':'Try it',openWall,true],leave]);
+}
+function openWall(){
+ say('Target practice');
+ if(!targetHost){
+   targetHost=document.createElement('section');targetHost.id='wallHost';
+   const root=targetHost.attachShadow({mode:'open'});
+   root.innerHTML=targetTemplate;
+   targetView=mountTarget(root,{
+     read:()=>s.targetRound,
+     write(round){
+       s.targetRound=round;
+       if(round?.phase==='charged'&&WallRules.restore(round)){
+         s.cannonTrial={power:WallRules.total(round.hits)/2,shown:!!round.revealed};
+         drawFurniture('weapons',host.engine.roomEls.ks_weapons);
+         lines=[...lines.slice(-3),{text:'Both cannons are ready. You can test the model ship.'}];drawLog();
+       }
+       save();
+     }
+   });
+ }
+ panel().append(targetHost);
+}
+function targetFace(){
+ const lit=!!s.cannonTrial;
+ return rect(0,0,100,100,'#122639',9,'#6a98b4',3)+
+   many(2,i=>rect(10+i*42,5,38,5,lit?ice:'#52738f',2,'none'))+
+   many(9,i=>{
+     const x=22+28*(i%3),y=26+28*Math.floor(i/3);
+     return circle(x,y,12,'#071725','#4e7289',1.5)+
+       circle(x,y,8,[1,3,5,7].includes(i)?lit?ice:sun:'#17334a','none');
+   });
+}
+function inspectModel(){
+ const n=s.cannonTrial?.power;
+ say(n?'The model is ready. Each cannon has '+n+' units of power.':'Only one cannon has power.',[
+   ['Fire one',()=>fireModel(false)],
+   ...(n?[['Fire both',()=>fireModel(true),true]]:[]),leave]);
+}
+function fireModel(both){
+ modelTest=both?'both':'one';
+ say(both?'Both cannons fire together. The ship stays straight.':'One cannon fires. The ship turns.');
+}
+// A brief recoil on the model stand. The unequal impulse turns the model
+// about the central mount. The two equal impulses leave it pointing ahead.
+let modelTest='';
+function modelFace(){
+ const test=modelTest;modelTest='';
+ const ready=!!s.cannonTrial;
+ const pad=rect(4,79,92,17,'#376382')+many(2,i=>rect(12+i*43,84,33,6,i===0||ready?ice:'#152b41',2));
+ const hull=path('M32 55L10 73V48L34 29Z',red)+path('M68 55L90 73V48L66 29Z',red)+
+   path('M30 76Q18 29 50 4Q82 29 70 76Z',paper)+path('M31 34Q37 12 50 4Q63 12 69 34Z',red)+circle(50,49,11,ice,ink,4);
+ const guns=many(2,i=>rect(13+62*i,34,12,25,'#234969',4)+rect(15+62*i,35,8,7,i===0||ready?ice:'#6a788a',1));
+ const flash=test?'<g class="blast">'+many(test==='both'?2:1,i=>at(19+i*62,31,1,path('M-5 0L0 -20L5 0Z',sun,white,1)))+'</g>':'';
+ return pad+'<g class="testHull '+test+'">'+hull+guns+flash+'</g>';
+}

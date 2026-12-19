@@ -62,3 +62,36 @@ test('practice has no time limit or reroll. Only the pilot stops. Overshooting e
  W.stop(s);assert.equal(s.reason,'stop');
  const d=W.fresh(true,random);d.hits=[8,8,8,8,8];W.tap(d,d.slots.findIndex(Boolean));assert.equal(d.reason,'over');
 });
+
+test('classic throws land exactly and the bouncy ball can land only one circle away',()=>{
+ const adjacent=[[1,3],[0,2],[1,5],[0,6],[1,3,5,7],[2,8],[3,7],[6,8],[5,7]];
+ for(let i=0;i<9;i++){
+   const straight=W.fixed();
+   W.tap(straight,i);
+   assert.equal(straight.hits[0],straight.slots[i]);
+   const seen=new Set();
+   for(let k=0;k<200;k++){
+     const b=W.fixed(true);W.tap(b,i,random);seen.add(b.log[0].slot);
+     assert.equal(b.log[0].aimed,i);assert.equal(b.hits[0],b.slots[b.log[0].slot]);
+     assert.ok(W.restore(b));
+   }
+   assert.deepEqual(seen,new Set([i,...adjacent[i]]));
+ }
+});
+
+test('resume retains all fields, rejects invalid clocks and never manufactures a charge',()=>{
+ const fresh=W.fresh(true,random);
+ W.tick(fresh,6000,random);W.tap(fresh,fresh.slots.findIndex(Boolean),random);
+ W.tick(fresh,1417);
+ const read=d=>W.restore(JSON.parse(JSON.stringify(d)));
+ assert.deepEqual(read(fresh),fresh);
+ for(const patch of [{refreshes:1},{hits:[0]},{phase:'charged'},{left:6010},{left:0},{slots:[0]}])
+   assert.equal(read({...fresh,...patch}),null);
+ W.tick(fresh,6000,random);assert.deepEqual(read(fresh),fresh);
+ const stopped=W.fixed();
+ for(const n of [9,8,7,8])W.tap(stopped,stopped.slots.indexOf(n));
+ W.stop(stopped);stopped.answer='32';stopped.phase='share';stopped.share='1';
+ assert.deepEqual(read(stopped),stopped);
+ stopped.phase='charged';assert.equal(read(stopped),null);
+ stopped.share='16';assert.deepEqual(read(stopped),stopped);
+});

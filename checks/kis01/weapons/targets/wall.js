@@ -1,11 +1,13 @@
-(()=>{
- const W=WallRules,$=id=>document.getElementById(id),key='gmq-wall-quick-study-v1';
+// Use the same wall in a standalone page or a station close-up. The
+// caller owns the save and receives the observed result, never a class mark.
+function mountTarget(root,store){
+ const W=WallRules,$=id=>root.getElementById(id);
  const hide=(id,h)=>$(id).hidden=h;
  const put=(id,text)=>$(id).textContent=text;
  const sample=[0,2,0,5,0,8,0,9,0];
  const sockets=[];
  let s=null,paused=false,anchor=0,press=null,token=0;
- function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+ function save(){store.write(s)}
  function render(board,live=false,hit=-1){
    token++;
    sockets.forEach((btn,i)=>{
@@ -19,7 +21,7 @@
  function clock(){
    const timed=s.quick&&s.phase==='live';
    put('clock',timed?Math.ceil(s.left/1000)+' s':s.phase==='live'?'No timer':'Round over');
-   put('stock',s.phase!=='live'?'':s.refreshes?'1 refresh left':'No refresh left');
+   put('stock',s.phase!=='live'?'':s.classic?(s.bounce?'Bouncy ball':'Nine targets'):s.refreshes?'1 refresh left':'No refresh left');
    $('time').style.transform='scaleX('+(timed?s.left/W.windowMs:1)+')';
    $('time').style.background=timed&&s.left<=2000?'#ff916e':'var(--ice)';
  }
@@ -53,7 +55,7 @@
    const review=!live&&s.log.slice().reverse().find(t=>t.slot!==null);
    if(review)render(review.board,false,review.slot);
    else render(board,live&&!paused);
-   if(live&&!paused&&previous>=0){
+   if(live&&!paused&&previous>=0&&!s.classic){
      // A short impact stays inside the used, inactive socket. It cannot
      // cover a new choice or become a fifth scoring target.
      const btn=sockets[previous];btn.textContent='✦';btn.disabled=true;btn.className='socket hit';
@@ -65,6 +67,11 @@
      put('notice',paused?'Your round is saved':waited?'Last refresh!':last?'Hit '+s.hits.at(-1)+'!':'Pick a light');
      put('note',paused?'The same lights and time are waiting.':waited?'Shoot or stop before time runs out.':
        !s.quick?'Take your time. The lights stay on.':s.refreshes?'You can wait for new lights once.':'Shoot or stop. No more refreshes.');
+     if(s.classic&&!paused){
+       put('note',s.bounce?'Count where the ball lands.':'Add each hit. Stop when you are ready.');
+       if(last&&last.aimed!==last.slot)put('notice','Aimed at '+last.board[last.aimed]+'. Hit '+last.board[last.slot]+'!');
+       if(previous>=0)sockets[previous].classList.add('hit');
+     }
    }else end();
    clock();
    if(review){
@@ -72,8 +79,9 @@
    }
    save();
  }
- function start(quick){
-   s=W.fresh(quick);paused=false;anchor=performance.now();display();
+ function start(quick,fixed=false,bounce=false){
+   $('options').open=false;
+   s=fixed?W.fixed(bounce):W.fresh(quick);paused=false;anchor=performance.now();display();
  }
  function sync(){
    if(!s||s.phase!=='live'||paused||!s.quick)return;
@@ -83,7 +91,7 @@
  }
  // On the boundary, a held tap belongs to the old board, never the new one.
  for(let i=0;i<9;i++){
-   const b=document.createElement('button');sockets.push(b);$('grid').append(b);
+   const b=window.document.createElement('button');sockets.push(b);$('grid').append(b);
    b.onpointerdown=()=>{press=token};
    b.onclick=e=>{
      const old=token;sync();
@@ -93,27 +101,38 @@
  }
  $('start').onclick=()=>start(true);
  $('slow').onclick=()=>start(false);
+ $('classic').onclick=()=>start(false,true);
+ $('bounce').onclick=()=>start(false,true,true);
  $('stop').onclick=()=>{sync();if(s.phase==='live'&&!paused){W.stop(s);display()}};
  $('answer').oninput=()=>{s[s.phase==='share'?'share':'answer']=$('answer').value;save()};
  $('math').onsubmit=e=>{
    e.preventDefault();
    const total=W.total(s.hits),share=s.phase==='share',guess=Number($('answer').value);
+   (s.attempts??=[]).push({kind:share?'share':'total',guess});save();
    if(guess!==(share?total/2:total)){
      put('feedback',share?'Try two equal groups.':'Add the hits again. Try making ten.');$('answer').select();return;
    }
    s.phase=share?'charged':s.reason==='stop'&&W.wins(total)?'share':'finished';
    $('answer').blur();display();
  };
- $('reveal').onclick=()=>{s.phase='charged';display()};
- $('again').onclick=()=>{s=null;save();location.reload()};
+ $('reveal').onclick=()=>{s.revealed=true;s.phase='charged';display()};
+ function intro(){
+   s=null;paused=false;press=null;
+   hide('intro',false);hide('record',true);hide('play',true);hide('end',true);
+   put('clock','Example');put('stock','4 lights');
+   $('time').style.cssText='';$('options').open=false;
+   render(sample);
+ }
+ $('again').onclick=()=>{intro();save()};
  function suspend(){
    if(!s||s.phase!=='live'||paused)return;
    sync();if(s.phase==='live'){paused=true;display()}
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+ window.document.addEventListener('visibilitychange',()=>{if(window.document.hidden)suspend()});
  window.addEventListener('pagehide',suspend);
  $('resume').onclick=()=>{paused=false;anchor=performance.now();display()};
- try{s=JSON.parse(localStorage.getItem(key))}catch{}
- if(s){paused=s.phase==='live';display()}else render(sample);
+ s=W.restore(store.read());
+ if(s){paused=s.phase==='live';display()}else intro();
  setInterval(sync,40);
-})();
+ return {suspend};
+}

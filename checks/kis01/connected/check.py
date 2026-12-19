@@ -466,6 +466,101 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey in ('target','target-other','target-time'):
+            cards=e('S.cards.length')
+            go('shield');go('weapons');photo('bay')
+            board=p.locator('#wallHost')
+            def choose(name):
+                board.locator('#'+name).tap()
+                assert not errors,errors
+            def shadow(name):
+                return board.locator('#'+name).inner_text()
+            def throw(n):
+                board.get_by_role('button',name='Hit '+str(n),exact=True).tap()
+            def digits():
+                return sorted(int(t) for t in board.locator('.socket:enabled').all_text_contents())
+            def draft():
+                return e('rehearsal.story.targetRound')
+            def fits():
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+            def open_wall(action='Open the wall'):
+                touch('target');btn(action);fits()
+            def enter(n):
+                board.locator('#answer').fill(str(n))
+                board.locator('form button').tap()
+            open_wall('Try it');photo('intro')
+            if opts.journey=='target':
+                choose('start');photo('quick');fits()
+                board.get_by_text('No refresh left',exact=True).wait_for(timeout=8500)
+                photo('last')
+                n=max(digits());throw(n)
+                p.wait_for_timeout(1180);photo('part')
+                btn('Back to the room');photo('shelf')
+                first=draft()
+                assert first['hits']==[n] and first['refreshes']==0 and 0<first['left']<5000,first
+                go('shield');go('weapons')
+                open_wall();assert not digits() and draft()==first
+                photo('returned');p.keyboard.press('Escape')
+                p.reload(timeout=45000);reset();room('weapons');open_wall()
+                assert draft()==first and not digits()
+                print('Held board during trip and reload',first['slots'],first['hits'],first['left'],first['refreshes'])
+                choose('resume')
+                assert digits()==sorted(k for k in first['slots'] if k)
+                assert 0<draft()['left']<=first['left'] and draft()['refreshes']==0
+                score=n
+                while score<32:
+                    choices=digits()
+                    assert len(choices)==4
+                    n=max([k for k in choices if 32<=k+score<=40 and (k+score)%2==0] or choices)
+                    throw(n);score+=n
+                choose('stop');photo('stopped')
+                assert 32<=score<=40 and score%2==0
+                enter(score-1);assert 'again' in shadow('feedback')
+                enter(score);photo('share')
+                board.locator('#answer').fill('1');btn('Back to the room')
+                open_wall()
+                assert board.locator('#answer').input_value()=='1'
+                enter(score//2);photo('charged')
+                assert e('rehearsal.story.cannonTrial')=={'power':score//2,'shown':False}
+                print('Answers',draft()['attempts'])
+                btn('Back to the room');photo('ready')
+                touch('model');photo('choice')
+                btn('Fire one');photo('one')
+                touch('model');btn('Fire both');photo('both')
+                finish_text()
+                check('document.querySelector("#log").innerText.includes("straight")')
+                p.reload(timeout=45000);reset();room('weapons');open_wall()
+                assert 'ready' in shadow('result') and draft()['phase']=='charged'
+            elif opts.journey=='target-other':
+                choose('slow');p.wait_for_timeout(6250)
+                assert len(digits())==4 and shadow('clock')=='No timer'
+                score=0
+                while score<32:
+                    choices=digits()
+                    n=max([k for k in choices if 32<=k+score<=40 and (k+score)%2==0] or choices)
+                    throw(n);score+=n
+                choose('stop');enter(score);choose('reveal')
+                assert e('rehearsal.story.cannonTrial.shown')
+                choose('again')
+                board.locator('summary').tap();photo('ways');fits()
+                choose('classic')
+                for n in [9,8,7,8]:throw(n)
+                assert draft()['hits']==[9,8,7,8]
+                photo('nine');choose('stop');enter(32);enter(16);choose('again')
+                board.locator('summary').tap();choose('bounce');throw(5)
+                assert draft()['bounce'] and draft()['hits'][0] in [2,4,5,6,8]
+                photo('bounce')
+            else:
+                choose('start')
+                p.wait_for_timeout(6350)
+                assert draft()['refreshes']==0
+                throw(max(digits()));p.wait_for_timeout(6350)
+                photo('timeout')
+                assert draft()['reason']=='time' and len(draft()['hits'])==1
+                assert not e('rehearsal.story.cannonTrial')
+            assert e('S.cards.length')==cards
+            btn('Back to the room');go('shield');go('dock')
         elif opts.journey=='racks':
             cards=e('S.cards.length')
             go('shield');go('weapons');photo('start')
@@ -687,7 +782,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)

@@ -147,3 +147,18 @@
 #rackDesk .pairTip:not([hidden]){display:flex;align-items:center;gap:16px;color:#daf7ff;margin-top:9px}
 #rackDesk .pairTip svg{width:30%;flex:none}
 @media(max-width:500px){#rackDesk .rackKeys button{font-size:15px;padding:5px 8px}}
+
+#closeLook:has(#wallHost){width:min(914px,97vw);padding:13px}
+#closeLook:has(#wallHost) #msg{display:none}
+#wallHost{width:100%;min-width:0}
+#closeLook:has(#wallHost) .return{margin-top:9px}
+@keyframes recoilOne{0%{transform:none}28%,67%{transform:translateY(1px) rotate(-26deg)}}
+@keyframes recoilBoth{0%{transform:none}28%,67%{transform:translateY(6px)}}
+@keyframes cannonPulse{0%,40%{opacity:1}100%{opacity:0}}
+.testHull .blast{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .testHull{transform-origin:50px 56px}
+ .testHull.one{animation:recoilOne 1.4s ease-out}
+ .testHull.both{animation:recoilBoth 1.4s ease-out}
+ .testHull .blast{animation:cannonPulse .74s 1}
+}

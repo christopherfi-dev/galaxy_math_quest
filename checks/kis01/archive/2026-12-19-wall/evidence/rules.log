@@ -1,0 +1,15 @@
+✔ every first crossing of 32 offers a legal stop, no special help after crossing (4.890628ms)
+✔ four different digits change places, no repeat set and no repeat shot at the same socket (263.958668ms)
+✔ one refresh in the entire round, a hit cannot buy it back (3.072288ms)
+✔ 39 can be stranded. One extra board can help or fail (15.724264ms)
+✔ practice has no time limit or reroll. Only the pilot stops. Overshooting ends the run (0.606681ms)
+✔ classic throws land exactly and the bouncy ball can land only one circle away (62.759484ms)
+✔ resume retains all fields, rejects invalid clocks and never manufactures a charge (2.83405ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.822454

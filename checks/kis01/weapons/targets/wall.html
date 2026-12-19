@@ -71,6 +71,11 @@ form button{flex:1}
  main{margin:5px auto}header{margin-bottom:9px}
 
 }
+#options{color:var(--ice)}
+summary{cursor:pointer;padding:9px 0;font-weight:700}
+#options p{color:var(--text);font-size:.94em;margin:4px 0 8px}
+#options button{width:100%;margin-bottom:7px}
+#options .muted{font-size:.88em;color:var(--muted)}
 </style>
 <main>
 <header>
@@ -91,6 +96,13 @@ form button{flex:1}
   <p class="muted">You have <b>6 seconds</b> for each shot. Shoot or stop. Wait once for new lights. Wait twice and the round ends.</p>
   <button class="primary" id="start">Start quick round</button>
   <button id="slow">Practise without a timer</button>
+  <details id="options"><summary>Other ways to practise</summary>
+   <button id="classic">Nine targets</button>
+   <button id="bounce">Nine targets · Bouncy ball</button>
+   <p class="muted">The bouncy ball can land one circle away. Count what it hits.</p>
+   <p><b>With your teacher</b></p>
+   <p>Stand behind the line. Wait until the wall is clear. Throw at a numbered circle. Write down each hit and add it. Stop on an even total from 32 to 40. Past 40? Start again.</p>
+  </details>
  </div>
  <div id="record" class="stack" hidden>
   <div class="tag">Your hits</div><div id="history"></div>

@@ -39,5 +39,6 @@ with sync_playwright() as pw:
         p.screenshot(path=out/('end-'+str(score)+'.jpg'),quality=89)
         p.tap('#again')
         p.wait_for_selector('#start')
+        p.reload()  # Each comparison starts with the same recorded seed.
     browser.close()
 print('PASS')

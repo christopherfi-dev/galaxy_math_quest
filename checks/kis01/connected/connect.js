@@ -35,6 +35,7 @@ function goThere(id){
  host.select(exit);
 }
 function closeLook(){
+ if(targetView&&targetHost.isConnected)targetView.suspend();
  world.cancel();
  if(modal.open)modal.close();
  selected=null;clearPick();
@@ -152,6 +153,8 @@ const connection={
    select(spot);return true;
  },
  interact(p){
+   if(!selected && p.id==='target'){present(inspectTarget);return true}
+   if(!selected && p.id==='model'){present(inspectModel);return true}
    if(!selected && p.id==='racks'){present(inspectRacks);return true}
    if(!selected && p.id==='board'){present(inspectCircuit);return true}
    if(!selected && (p.id==='battle'||p.id==='grid')){

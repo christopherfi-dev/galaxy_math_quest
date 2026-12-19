@@ -1,0 +1,13 @@
+✔ every three-digit board with distinct non-zero digits accepts exactly its own three place values (255.238164ms)
+✔ the two boards move two digits, use each label once and start unplugged (41.312799ms)
+✔ a wrong answer remains editable and later help stays separate (7.399105ms)
+✔ board two retains every intermediate selection, including an incorrect one (43.101562ms)
+✔ never derive completion from three selections or an invalid draft (1.067958ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 388.438668
