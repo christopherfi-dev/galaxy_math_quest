@@ -746,3 +746,17 @@ Proposed trial only. Let a working crew member recognise the rusty practice dron
 Two independent design agents and the Conductor answered the same three questions. Each agent then reviewed all three concepts. This was a design exercise, with no implementation, pupil observation or approval. A centred the school on the ship and a crew with ordinary jobs. B centred it on belonging, including a mug the cadet can personalise and find again. C centred it on returning explorers, a peer cadet and evidence from other worlds. Both agents reconsidered their layouts. A withdrew a shortcut around the cargo gate. B withdrew the combined training range.
 
 Proposed first trial only. Keep the seven public rooms, hidden Crawl Tunnel and Old Store. Connect Engine, Arrival and Launch through a Crew Mess. Let a returned explorer’s photograph and a sealed water sample prompt a conversation. Keep the ship visible at Arrival and consider receiving reports at Launch before adding a separate lab. Keep all 15 activities, Navigation’s cargo gate and five distinct part decisions. Check whether a child can tell what someone was doing before arrival, personalise something and find it again, or simply walk past and choose where to train. Names, crew size, layout and activity locations remain open.
+
+## 19 December 2026 | Cadets in shared rooms and secret discoveries
+
+### KIS-01 | A moving classmate in a painted room
+
+Marc expects other cadets to walk around the station. Allow for real classmates when designing floor space, objects and conversations. Distinguish fictional trainees from people in the class. Check one pupil who has opened a hidden route alongside another who has not. Can the second pupil still investigate independently, without seeing someone walk through a solid object or being handed the solution?
+
+Informed local Chromium check of Pages 048902c, 1024 × 768, normal motion. Synthetic peer input only. In Arrival Dock call nearPlaceSync with one same-room mate at (16,12), then update to (21,12). After 1.25 seconds the target was (21,12) while the displayed position remained (16,12). The tap region and picture stayed in place. workshopView draws peers at their original coordinates as stationary sprites and returns before nearStationDraw can advance them. Repeat with two signed-in devices on the intended class build. Check turning, access to doors and objects, leaving and returning, crowding and differing secret states. No server or iPad result claimed.
+
+### KIS-02 | Optional discoveries with history
+
+Marc wants secret rooms to extend the story. Improving the chance of a lucky reward is exploratory. The Old Store already has a chest, a captain’s badge and a card for opening the chest. A possible extension is a former cadets’ hideout with a photograph the shuttle pilot can recognise. Preserve taking or leaving the badge, any earlier reward, independent discovery and the ability to graduate without the room.
+
+The current ship-part Lucky Draw is distinct from a collectible card. Its ten tokens vary with history. Preserve the guaranteed standard choice, delay, reveal, explicit addition, existing protections and two-gold limit. Before changing odds, decide which reward is intended and check a late discovery, reload, repeat visits and fairness between classmates. No reward change approved.
