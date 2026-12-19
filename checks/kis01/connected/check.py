@@ -261,6 +261,92 @@ def play(p,opts):
             use('wrench','robot');reward()
             assert e('S.cards.length')==cards+2
             check('TS().robotAwake && rehearsal.story.taken.wrench')
+        elif opts.journey in ('mat','deal'):
+            import math
+            cards=e('S.cards.length')
+            def mat_open(choice):
+                edge(1388,880)
+                btn('Look at the pad');btn(choice)
+                check('document.querySelector("#closeLook").open')
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+            def slice_tap(i):
+                box=p.locator('.matRing').bounding_box()
+                a=math.pi*(2*(i+.5)/5-.5)
+                r=min(box['width'],box['height'])*.35
+                p.touchscreen.tap(box['x']+box['width']/2+r*math.cos(a),box['y']+box['height']/2+r*math.sin(a))
+                assert not errors,errors
+            def key(name):
+                p.locator('.matBoard').get_by_role('button',name=name,exact=True).tap()
+                assert not errors,errors
+            def snapshot(groups,digits,tool):
+                state=e('rehearsal.story.shipMat')
+                assert state['groups']==groups and state['digits']==digits and state['tool']==tool,state
+                assert p.locator('#groupSize').text_content()==(digits or '–')
+                assert p.locator('.matTools [aria-pressed=true]').text_content()==tool
+                assert p.locator('.supply').text_content().startswith(str(35-sum(groups))+' ')
+                assert p.locator('.slice').evaluate_all('els=>els.map(x=>x.querySelectorAll("circle").length)')==groups
+                print('restored',groups,repr(digits),tool)
+            def feedback(fragment):
+                assert fragment in p.locator('.matNote').text_content(),p.locator('.matNote').text_content()
+            mat_open('Try it');photo('test')
+            slice_tap(0);feedback('No dents')
+            check('!rehearsal.story.shipMat.seen')
+            slice_tap(3 if opts.journey=='mat' else 4);photo('weak')
+            key('Try my shield');photo('empty')
+            if opts.journey=='mat':
+                key('6');key('Add 1');slice_tap(0)
+                snapshot([1,0,0,0,0],'6','Add 1');photo('before')
+                btn('Back to the room');mat_open('Keep practising')
+                snapshot([1,0,0,0,0],'6','Add 1');photo('returned')
+                p.reload(timeout=45000);reset();mat_open('Keep practising')
+                snapshot([1,0,0,0,0],'6','Add 1');photo('reload')
+                key('Help');key('Give one to each');photo('help');key('Give one to each')
+                feedback('How many does each ship have?')
+                key('Back to my shield');snapshot([1,0,0,0,0],'6','Add 1')
+                key('My group')
+                for i in range(5):slice_tap(i)
+                key('Check');feedback('pile');photo('six')
+                key('Clear');key('7');slice_tap(0);slice_tap(2)
+                key('Take 1 back');photo('before-jo');btn('Back to the room')
+                touch('jo');btn('How do I fly mine?');btn('What do the lights do?');btn('Leave')
+                go('shield');go('dock');p.reload(timeout=45000);reset()
+                mat_open('Keep practising');snapshot([7,6,7,6,6],'7','Take 1 back');photo('after-jo')
+                key('My group')
+                for i in (1,3,4):slice_tap(i)
+                key('Check')
+            else:
+                key('7');key('Check');feedback('Tap a section')
+                slice_tap(1);key('Start over');key('Keep my work')
+                snapshot([0,7,0,0,0],'7','My group')
+                key('Start over');key('Yes, start over')
+                snapshot([0]*5,'','My group')
+                key('Take 1 back');slice_tap(2);feedback('empty')
+                key('3');key('5');key('My group');slice_tap(0);photo('crowded')
+                slice_tap(1);feedback('too few')
+                key('Start over');key('Yes, start over')
+                key('Add 1')
+                for j in range(35):slice_tap(0 if j==34 else j%5)
+                slice_tap(4);feedback('empty')
+                key('Check');feedback('more');photo('uneven')
+                key('Take 1 back');slice_tap(0)
+                assert p.locator('.supply').text_content()=='1 token left'
+                key('Add 1');slice_tap(4)
+                key('Check');feedback('Count one')
+                key('6');key('Check');feedback('match');photo('rethink')
+                snapshot([7]*5,'6','Add 1')
+                p.keyboard.press('Escape');mat_open('Keep practising')
+                snapshot([7]*5,'6','Add 1')
+                p.keyboard.press('Backspace');p.keyboard.press('7');key('Check')
+            check('rehearsal.story.shipMat.done')
+            photo('balanced');btn('Back to the room')
+            p.reload(timeout=45000);reset();photo('green')
+            check(r'document.querySelectorAll(".pad-light [fill=\"#59ffb4\"]").length===5')
+            mat_open('Look back')
+            check('document.querySelectorAll(".balanced .powerToken").length===35')
+            btn('Back to the room')
+            touch('wing');btn('Open the small door');btn('Leave it here')
+            finish_text();assert e('S.cards.length')==cards
+            check('!rehearsal.story.taken.wrench && !rehearsal.story.shieldPractice.grid.step')
         elif opts.journey=='cradle':
             photo('arrival')
             check('document.querySelectorAll(".pad-light").length===5')
@@ -471,7 +557,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share'])
+    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)

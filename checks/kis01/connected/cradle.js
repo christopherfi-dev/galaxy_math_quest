@@ -16,7 +16,7 @@ function drawCradle(place,x,y,w,h){
     +many(5,i=>{
       const dx=(i-2)*12.5,dy=88-dx*dx*.019;
       return '<g class="pad-light" transform="translate('+(50+dx)+' '+dy+') rotate('+(-dx*.6)+')">'+
-        rect(-4.3,-3.9,8.6,8,'#182c41',1.6,ink,.5)+rect(-3,-2.4,6,4.8,'#ffd458',1,'#fff4be',.6)+'</g>';
+        rect(-4.3,-3.9,8.6,8,'#182c41',1.6,ink,.5)+rect(-3,-2.4,6,4.8,s.shipMat?.done?'#59ffb4':'#ffd458',1,'#fff4be',.6)+'</g>';
     });
   place('pad',x-45,y+103,w+90,205,1,pad);
   const leg=(x,y)=>'<g transform="translate('+x+' '+y+')">'+

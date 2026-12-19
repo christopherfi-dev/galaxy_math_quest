@@ -1,0 +1,9 @@
+room dock
+restored [1, 0, 0, 0, 0] '6' Add 1
+restored [1, 0, 0, 0, 0] '6' Add 1
+restored [1, 0, 0, 0, 0] '6' Add 1
+restored [1, 0, 0, 0, 0] '6' Add 1
+room shield
+room dock
+restored [7, 6, 7, 6, 6] '7' Take 1 back
+PASS mat

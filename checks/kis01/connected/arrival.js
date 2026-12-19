@@ -32,8 +32,9 @@ function meetJo(){
  say(s.knocked?'Jo taps her screen twice. “Ready when you are.”':'Jo taps her screen twice. “Every pilot remembers their first ship.”',[...choices,leave]);
 }
 function inspectPad(){
- // Reuse the recorded 35-token example. This preview never gives credit.
+ const action=mat.done?'Look back':mat.seen?'Keep practising':'Try it';
  say('Each light stands for one part of your shield.',[
+   [action,openMat,true],
    ['Show an example',()=>say('You have 35 tokens. Share them equally across the five parts. How many tokens go on each part?',[
      ['Back',inspectPad],leave])],leave]);
 }
@@ -43,5 +44,5 @@ function inspectShip(){
    s.knocked=true;save();signalJo();
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
- say('Your ship is on the pad. Five lights shine along the edge.',[...choices,leave]);
+ say(mat.done?'Five green lights shine under your ship.':'Your ship is on the pad. Five lights shine along the edge.',[...choices,leave]);
 }

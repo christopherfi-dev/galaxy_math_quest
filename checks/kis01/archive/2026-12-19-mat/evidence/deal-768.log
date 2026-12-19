@@ -1,0 +1,6 @@
+room dock
+restored [0, 7, 0, 0, 0] '7' My group
+restored [0, 0, 0, 0, 0] '' My group
+restored [7, 7, 7, 7, 7] '6' Add 1
+restored [7, 7, 7, 7, 7] '6' Add 1
+PASS deal
