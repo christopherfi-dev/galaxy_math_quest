@@ -15,15 +15,15 @@ function drawCradle(place,x,y,w,h){
     <ellipse cx="51" cy="48" rx="42" ry="34" fill="url(#contact)"/>`
     +many(5,i=>{
       const dx=(i-2)*12.5,dy=88-dx*dx*.019;
-      return '<g transform="translate('+(50+dx)+' '+dy+') rotate('+(-dx*.6)+')">'+
+      return '<g class="pad-light" transform="translate('+(50+dx)+' '+dy+') rotate('+(-dx*.6)+')">'+
         rect(-4.3,-3.9,8.6,8,'#182c41',1.6,ink,.5)+rect(-3,-2.4,6,4.8,'#ffd458',1,'#fff4be',.6)+'</g>';
     });
   place('pad',x-45,y+103,w+90,205,1,pad);
   const leg=(x,y)=>'<g transform="translate('+x+' '+y+')">'+
     '<ellipse cy="2" rx="11" ry="3" opacity=".7" fill="#061628"/>'+
     path('M-1 -19L-4 0H1L4 -19Z','#8097a4',ink,1)+
-    path('M-7 0H5L7 3H-9Z','#475869',ink,1)+path('M-5 0H4','none',sun,.8)+'</g>';
-  place('calib',x,y,w,h,866,leg(24,72)+leg(51,78)+leg(80,80)+
+    path('M-7 0H5L7 3H-9Z','#475869',ink,1)+path('M-5 0H4','none','#a7c0cc',.8)+'</g>';
+  place('calib',x,y,w,h,866,leg(24,72)+leg(51,78)+leg(74,77)+
     '<image href="'+roomArt.dockShip+'" width="100" height="'+(100*w*464/(960*h))+'" preserveAspectRatio="none"/>');
 }
 
@@ -52,7 +52,7 @@ function drawPilot(place,x,y,w,h){
       <circle cx="40" cy="109" r="9" fill="#df5839" stroke-width="1.4"/>
       <path d="M40 101L42 106L48 106L43 110L45 116L40 112L35 116L37 110L32 106L38 106Z" fill="#ffe89e" stroke="none"/>
       <rect x="71" y="104" width="35" height="42" rx="5" transform="rotate(12 89 125)" fill="#235068"/>
-      <path d="M79 113L99 118M78 120L92 123" stroke="#6ee0e4"/>
+      <path class="pilot-screen" d="M79 113L99 118M78 120L92 123" stroke="#6ee0e4"/>
       <path d="M109 133Q98 125 94 128L83 137Q83 152 100 149L108 143Z" fill="#365268"/>
       <path d="M25 72Q9 52 23 26Q57 1 91 24Q110 56 91 80L76 86L32 83Z" fill="#382331"/>
       <path d="M28 57Q15 47 19 66L29 72M87 55Q103 48 99 65L87 73" fill="#a85a38"/>
@@ -69,4 +69,15 @@ function drawPilot(place,x,y,w,h){
       <path d="M55 8L59 16L68 17L61 23L63 32L55 27L47 32L49 23L42 17L51 16Z" fill="#ffd679" stroke-width="1.6"/>
     </g>
   </svg>`);
+}
+
+// The room refreshes when a reply is selected. Cue the newly drawn screen
+// once per gesture. The text also works with reduced motion or no animation.
+function signalJo(){
+ requestAnimationFrame(()=>{
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const screen=host.engine.roomEls.ks_dock.querySelector('.pilot-screen');
+   screen?.animate([{stroke:'#6ee0e4'},{stroke:'#ffdf66',strokeWidth:7,offset:.35},
+      {stroke:'#6ee0e4',strokeWidth:3,offset:.78}],{duration:600,iterations:2});
+ });
 }

@@ -59,6 +59,22 @@ def play(p,opts):
         assert coords,(key,e('TS().room'))
         p.touchscreen.tap(*coords)
         wait()
+    def point(x,y):
+        return e('''([x,y])=>{
+            const b=document.querySelector('.rm-stage').getBoundingClientRect();
+            return [b.x+x*b.width/2000,b.y+y*b.height/1125].map(Math.round)
+        }''',[x,y])
+    def edge(x,y):
+        finish_text()
+        u,v=point(x,y)
+        if not 5<u<opts.width-5:
+            # Move the camera with an ordinary tap on clear floor.
+            p.touchscreen.tap(72 if u<5 else opts.width-72,point(1000,555)[1])
+            wait()
+            u,v=point(x,y)
+        assert 0<u<opts.width and 0<v<1792-opts.width,(u,v,x,y)
+        p.touchscreen.tap(u,v)
+        wait()
     def room(name):
         check('TS().room==="ks_'+name+'"&&rehearsal.story.room==="'+name+'"')
         print('room',name)
@@ -80,7 +96,57 @@ def play(p,opts):
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='arrays':
+        if opts.journey=='cradle':
+            photo('arrival')
+            check('document.querySelectorAll(".pad-light").length===5')
+            check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,1370,755)')
+            check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,1260,495)')
+            check('rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,1370,589)')
+            # Take the same walk from the wing and a lamp. No quiz on contact.
+            edge(1180,785);photo('wing')
+            check('TS().x===1040 && TS().y===819')
+            btn('Leave')
+            edge(1388,880)
+            btn('Look at the pad')
+            photo('pad')
+            btn('Show an example');photo('example')
+            check('document.body.innerText.includes("35 tokens")')
+            btn('Leave')
+            peer=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
+            assert peer and peer['h']>0
+            edge(peer['x'],peer['y']-peer['h']/2);photo('cadets')
+            btn('Why?');finish_text()
+            # Rightmost lip of the loose crate must still beat the nearby cadet.
+            edge(750,768);btn('Leave')
+            touch('jo');photo('pilot')
+            btn('Leave')
+            p.tap('.deck-zoom:not(#deckMap)');p.wait_for_timeout(600)
+            check('document.querySelector(".deck-zoom:not(#deckMap)").ariaPressed==="true"')
+            photo('zoom')
+            edge(1248,389);photo('zoom-jo');btn('Leave')
+            edge(1444,221);photo('zoom-note');finish_text()
+            edge(1581,750);photo('zoom-nose')
+            check('TS().x===1040 && TS().y===819')
+            btn('Leave')
+            edge(1760,468);room('nav')
+            edge(250,453);room('dock')
+        elif opts.journey=='oldfloor':
+            # An older layout could save a pilot under the new landing gear.
+            # Leave their clue, locker, and personal gesture intact.
+            for layout,x,y,dest in [(2,1300,738,[1040,819]),(1,1254,515,[1108,535]),
+                                    (2,996,700,[996,700])]:
+                e('''([layout,x,y])=>{
+                    const k="kis-connected-story-01", save=JSON.parse(localStorage.getItem(k));
+                    Object.assign(save,{stackRows:3,stackAcross:4,open:true,knowsKnock:true});
+                    localStorage.setItem(k,JSON.stringify(save));
+                    Object.assign(TS(),{x,y,layout});window.save();
+                }''',[layout,x,y])
+                p.reload(timeout=45000);reset()
+                check('TS().layout===3 && rehearsal.story.open && rehearsal.story.knowsKnock')
+                check('rehearsal.story.stackAcross===4 && !rehearsal.story.taken.magnet')
+                assert e('[TS().x,TS().y]')==dest,(x,y,dest,e('[TS().x,TS().y]'))
+                print('restored',layout,x,y,dest)
+        elif opts.journey=='arrays':
             # Synthetic saves, separate from the free walks. Count the actual
             # faces on the shelf and enter that number without reading a note.
             for rows in (2,3,4):
@@ -115,7 +181,7 @@ def play(p,opts):
             btn('Back');btn('Why two taps?');photo('knocks');btn('Leave')
             touch('calib');btn('Knock twice')
             check('rehearsal.story.knocked')
-            go('mess');go('dock');p.reload();reset()
+            go('mess');go('dock');p.reload(timeout=45000);reset()
             touch('jo');photo('return')
             check('document.body.innerText.includes("Ready when you are")')
             btn('Leave')
@@ -128,7 +194,7 @@ def play(p,opts):
             btn('Leave');touch('jo');btn('How do I fly mine?');btn('Leave')
             touch('dock_tunnel');btn('Push');photo('push');btn('Leave')
             check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,470,765)')
-            p.reload();reset()
+            p.reload(timeout=45000);reset()
             check('rehearsal.story.moved && !rehearsal.story.light')
             touch('pushed')
             check('document.body.innerText.includes("beside the steps")')
@@ -142,7 +208,7 @@ def play(p,opts):
             p.locator('#actions input').fill('5');btn('Open');btn('Leave')
             touch('note');photo('note');touch('stack');photo('count')
             btn('Describe the rows');btn('Leave')
-            p.reload();reset()
+            p.reload(timeout=45000);reset()
             check('rehearsal.story.stackRows*rehearsal.story.stackAcross==='+code)
             touch('locker');p.locator('#actions input').fill(code)
             p.locator('#actions input').press('Enter');btn('Leave')
@@ -190,7 +256,7 @@ def play(p,opts):
             photo('handle')
             touch('store_grille');btn('Lift the yellow handle');btn('Climb up');wait();room('survey')
             check('rehearsal.world.deck().length===11')
-            p.reload();reset()
+            p.reload(timeout=45000);reset()
             check('rehearsal.story.passage&&!rehearsal.story.loaded&&!rehearsal.story.unlocked')
             touch('survey_grille');btn('Climb down');wait();room('store')
             touch('curtain');btn('Pull it back')
@@ -240,7 +306,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays'])
+    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor'])
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)
     cfg=args.parse_args()

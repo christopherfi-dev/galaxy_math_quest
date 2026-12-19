@@ -28,12 +28,19 @@ function meetJo(){
  }];
  const more=['More questions',()=>say('“What would you like to know?”',[knock,lesson,['Back',meetJo],leave])];
  const choices=s.seenPhoto?[['The old photo',joPhoto],ship,more]:[ship,knock,lesson];
- say(s.knocked?'Jo taps twice, too. “Ready when you are.”':'Jo taps your ship twice. “Every pilot remembers their first ship.”',[...choices,leave]);
+ signalJo();
+ say(s.knocked?'Jo taps her screen twice. “Ready when you are.”':'Jo taps her screen twice. “Every pilot remembers their first ship.”',[...choices,leave]);
+}
+function inspectPad(){
+ // Reuse the recorded 35-token example. This preview never gives credit.
+ say('Each light stands for one part of your shield.',[
+   ['Show an example',()=>say('You have 35 tokens. Share them equally across the five parts. How many tokens go on each part?',[
+     ['Back',inspectPad],leave])],leave]);
 }
 function inspectShip(){
- const choices=[['Look at the mat',()=>touch('calib')]];
+ const choices=[['Look at the pad',inspectPad]];
  if(s.knowsKnock)choices.push(['Knock twice',()=>{
-   s.knocked=true;save();
+   s.knocked=true;save();signalJo();
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
  say('Your ship is on the pad. Five lights shine along the edge.',[...choices,leave]);
