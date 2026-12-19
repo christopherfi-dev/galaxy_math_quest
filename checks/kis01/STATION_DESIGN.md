@@ -1,5 +1,7 @@
 # KIS Station • What can we settle before building?
 
+**Room trial** · [Spread the 15 jobs over the nine-room plan](discoveries/ROOMS.md). The part names below describe credit. Physical location is a separate decision. [Optional discovery](discoveries/README.md) · [Art plan](discoveries/ART.md)
+
 [Design notebook](README.md) · [Navigation Bay study](navigation/README.md) · [Shared mechanics](../../WORLD_MECHANICS.md) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
 
 ## Keep these decisions through any technology change

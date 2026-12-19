@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**Latest proposal** · [Three job moves](discoveries/ROOMS.md), [optional card story](discoveries/README.md) and [Crew Mess art test](discoveries/ART.md). These are design trials. Keep the student’s routes, choice of part and original chart path. Before ordering art, compare a trophy shelf with a whole extra room and check the three Crew Mess exits. Preserve the open KIS-01–03 items and shared mechanics work.
+
 **Station check** · [All 15 jobs, launch and interruptions](flight-checks/REVIEW.md) · [Four practice decisions](flight-checks/README.md). Preserve the accepted first circuit board, the unfinished token mat and rack choices. Rehearsal only. Port and retest in the editable candidate when available. Compare Navigation–Launch with Tally and observe one fresh example with a pupil before making new activity requirements.
 
 **Grade 3 foundations** · [Review the 12 skills against the 15 jobs](FOUNDATIONS.md) and [Power Bay study](power/README.md). Keep optional practice and graduation separate. No class results or release changes.

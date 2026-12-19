@@ -1,0 +1,22 @@
+INDIVIDUAL OBJECTS     /     ONE REQUEST PER OUTPUT
+
+Paste the following opening with one numbered request at a time.
+
+Create one original game object for the supplied Crew Mess background. Match the angle of the surface where the object belongs, painted edges, top light and colour of the room. Use a clear silhouette that will remain recognisable on a tablet. Return one isolated high-resolution transparent PNG. No scene, labels, lettering, numbers, actors, loose cast shadows or checkerboard. Keep the contact edge intact. Leave transparent margin. If a previous state is supplied, preserve its canvas size, exact camera, scale and anchor.
+
+1  kis_fridge_closed.png
+A pale mint station refrigerator sized for the back-left alcove. Two stubby feet on one baseline, one large closed door, chunky orange vertical handle on the right, hinges on the left. Slightly elevated view with a little top surface. Reserve clear transparent space on the left of this canvas for the door when open. Keep the body fixed in the right half.
+
+2  kis_fridge_open.png
+Attach the accepted closed fridge. Open the door into the clear space on the left. Preserve the body outline and feet at the exact same coordinates. Show cold light, a milk bottle and apples. Leave the middle shelf empty and easy to reach. The jar is a separate object.
+
+3  kis_mug_plain.png
+A single small cream enamel mug for the empty shelf at the serving counter. Thick rounded handle to the right, dark lip, flat base and a blank front. Make a bold simple shape, easy to see against the teal room. The game can put a picture on the front.
+
+4  kis_mug_wrapped.png
+Attach the approved plain mug. Wrap this mug in soft cream paper held by an orange paper band. Keep the base, bounding area and handle direction. Leave the handle just visible. Preserve the shape under the wrapping.
+
+5  kis_mustard.png    OPTIONAL
+Attach the accepted open fridge. Draw a single short jar of golden yellow mustard with a red screw lid and a little spoon symbol. No text or letters. It belongs on that middle shelf. Show the base. Make it distinct from Sal’s tall, sealed, blue-green sample container.
+
+Reuse the plain mug for the star, stripe, moon, dots, rocket, fish and sun. Add these as separate symbols in the game. Generate no extra rooms to show a mug choice. A child’s picture and Jo’s star need to stay distinguishable.

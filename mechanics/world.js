@@ -6,18 +6,26 @@
   function check(ok,message) { if (!ok) throw new Error(message); }
   // Derive a compass grid from the same reciprocal doors the cadet walks through.
   // Reject overlaps and contradictory loops instead of showing a misleading map.
-  function deckLayout(start,edges) {
-    const positions=new Map([[start,[0,0]]]), used=new Set(['0,0']);
+  // A wide room extends west of its anchor. North and south doors stay on
+  // the anchor column. Map size never changes a walking direction or a sill.
+  function deckLayout(start,edges,width) {
+    const positions=new Map([[start,[0,0]]]);
     for (const [id,[x,y]] of positions) {
       for (const {exit:{to,dx,dy}} of Object.values(edges[id])) {
-        const next=[x+dx,y+dy], key=next.join(',');
+        const next=[x+dx*(dx>0 ? width(to) : width(id)),y+dy];
         if (positions.has(to)) {
-          check(positions.get(to).join(',')===key,'Conflicting map directions at '+to);
+          check(positions.get(to).join(',')===next.join(','),'Conflicting map directions at '+to);
         } else {
-          check(!used.has(key),'Overlapping map rooms at '+to);
-          used.add(key);
           positions.set(to,next);
         }
+      }
+    }
+    const used=new Set();
+    for (const [id,[x,y]] of positions) {
+      for(let i=0;i<width(id);i++) {
+        const key=[x-i,y].join(',');
+        check(!used.has(key),'Overlapping map rooms at '+id);
+        used.add(key);
       }
     }
     return positions;
@@ -210,10 +218,12 @@
       syncBag();
       return true;
     }
-    const positions=deckLayout(start,edges);
+    const width=id=>rooms[id].mapWidth ?? 1;
+    for (const id of Object.keys(rooms)) check([1,2].includes(width(id)),'Bad map width '+id);
+    const positions=deckLayout(start,edges,width);
     function deck() {
       const visible=Array.from(positions.keys()).filter(id=>!rooms[id].mapHidden || state.seen.includes(id) || state.room===id);
-      const left=Math.min(...visible.map(id=>positions.get(id)[0]));
+      const left=Math.min(...visible.map(id=>positions.get(id)[0]-width(id)+1));
       const top=Math.min(...visible.map(id=>positions.get(id)[1]));
       return visible.map(id=>{
         const [x,y]=positions.get(id), links=[];
@@ -224,7 +234,7 @@
           links.push({to,dir,kind:locked?'locked':'door'});
         }
         const here=state.room===id;
-        return {id,column:x-left+1,row:y-top+1,here,seen:here||state.seen.includes(id),links};
+        return {id,column:x-left+1,row:y-top+1,...(width(id)>1?{width:width(id)}:{}),here,seen:here||state.seen.includes(id),links};
       });
     }
     function here(id) {

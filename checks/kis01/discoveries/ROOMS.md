@@ -1,0 +1,38 @@
+# Find a job by looking at the room
+
+[Pictures and optional mystery](README.md) · [Nine-room drawing](../maps/README.md) · [Full maths review](../flight-checks/REVIEW.md) · [Art list](ART.md)
+
+**Three moves to try.** Keep the 15 task IDs and the five sets of three. Change where the work is done. Describe the equipment first. “Three jobs for each ship part” replaces “three tasks in each bay.” In My ship, show the part, job and location together when requested. Walking into a room starts no conversation, quiz or reward.
+
+| Move | Reason to try it | What would make us move it back? |
+|---|---|---|
+| Shield Calibration to the ship cradle at Arrival | Fit the five groups around the actual hull. A child who stays with their ship can do real work immediately. | If the mat hides the locker, competes with naming or blocks two passing cadets, put it by the practice robot in Shield. |
+| Engine Star Map to the Survey light table | A flight route past different stars determines how much cooling the engine needs. Keep Sal’s sample and the practice sky on separate surfaces. | If pupils mistake the sample for a required clue or cannot connect cooling to the engine, return the sky to Engine. |
+| Weapons Coding to a separate practice lock in Launch | Make use of the bare control area. A cannon test stand belongs beside flight checks. | If a pupil thinks pressing it launches the ship or believes the target wall requires the code, move it back to Weapons. |
+
+## The first words a child hears
+
+Each line follows a tap. Offer later steps one at a time. These are proposed openings. Keep the exact task rules, diagrams, safety instructions, feedback, read-aloud, teacher alternatives and accepted work. † retains a physical option.
+
+| Room and object | Part and job | Proposed line or action |
+|---|---|---|
+| Arrival · five-section mat by the cradle | Shield · Shield Calibration † | “Share all the tokens equally across the five sides. How many on each side?” |
+| Shield · practice screen | Shield · Asteroid Field | “Each rock needs one shield cell. How many cells will stop this wave?” Try a formation with three in a row. |
+| Shield · lit sections | Shield · Energy Grid | Show the original total first. After damage, “One section broke. Share the same cells between the working sections.” Ask for each new share and the change. |
+| Engine · sockets | Engine Core · Engine Plugs | “Each socket needs a plug of the same shape. How many of each kind do we need?” |
+| Engine · pipes | Engine Core · Heat Scan | “Make a bar for each pipe.” Then ask for the greatest need and the difference in drops. A changed key remains an extension. |
+| Survey · practice sky | Engine Core · Star Map † | “Paint a sky with all four kinds of stars.” Draw a route past at least ten. Use the teacher’s values for the stars passed. “How much cooling will the engine need?” |
+| Launch · practice lock | Weapons · Weapons Coding | “Light every odd number. What sign appears on the lock?” The lock is a simulation. No required activity depends on doing this first. |
+| Weapons · supply counter | Weapons · Ammo Count | “The cannons fire in pairs. Which racks need a spare?” Let the pilot undo one. |
+| Weapons · target wall | Weapons · Target Practice † | Keep the safe throwing line. “Add each hit. Stop on an even score from 32 to 40. Both ends count.” Try predicting the share before revealing it. |
+| Navigation · fuel gauge | Navigation · Fuel Calculation | “Try all five routes. Which one leaves the most fuel when you land?” Keep the choice of landing. |
+| Navigation · flight map | Navigation · Coordinate Plotting | “Follow the moves for each day. Mark where you stop. Where is the hidden star?” |
+| Navigation · trolley | Navigation · Cargo Load | “Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.” Retain all 11 valid loads. |
+| Power · wire board | Power · Circuit Connection | “Look at the number. Connect one wire for each place.” Keep the first board solved on return. |
+| Power · partner bench | Power · Power Allocation † | “You have 4,460 units. Work together. Can you give each system exactly what it needs?” Keep all four amounts and the limited blocks. |
+| Power · spare cells | Power · Emergency Power | “How much spare power is here?” Then “Send just what life support needs.” |
+| Mess · kitchen, mug shelf and photos | Free exploration | Choose a mug, talk to Bea or look in the fridge. Keep the social space free of compulsory tasks. |
+
+**Two sensible routes.** A pilot can inspect the cradle, cross to Shield for two practices and choose a part. A pilot following the trolley can finish Navigation and walk through to Power. Neither route requires finding a person or solving the mystery. The order is the child's. Other cadets must have independent state. Cargo still guards Power. Chart scanning, adding a part and departing are separate choices. Preserve the standard part or draw, the reveal, the warning, Voltara and the unanswered Tally mystery.
+
+**Integration checklist.** Change the activity location, matching object action, directions, map and My ship in the same candidate. Check the opening instructions, Skip, Mission, hints, Call Control, typed synonyms, classroom slips, reading and log. Restore each in-progress widget by task ID, including older saves. The trial bypasses walking. The wider map cannot prove the wall crossing is safe. Compare real footsteps, room scale, approach and collisions with Tally before production.

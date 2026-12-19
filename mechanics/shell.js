@@ -51,9 +51,9 @@ function startWorld(spec) {
     plan.style.maxWidth=columns*220+'px';
     plan.style.marginInline='auto';
     plan.replaceChildren();
-    for (const {id,row,column,seen,here,links} of cells) {
+    for (const {id,row,column,width=1,seen,here,links} of cells) {
       const cell=document.createElement('div');
-      cell.style.gridArea=row+' / '+column;
+      cell.style.gridArea=row+' / '+(column-width+1)+' / span 1 / span '+width;
       cell.className='dm-cell '+(here?'dm-here':seen?'dm-seen':'');
       cell.dataset.deckRoom=id;
       if(here) cell.setAttribute('aria-current','location');
@@ -64,6 +64,11 @@ function startWorld(spec) {
         kinds.add(kind);
         const link=document.createElement('span');
         link.className='dm-link dm-'+kind+' dm-'+dir;
+        if(dir==='south' && width===2) {
+          link.style.width='calc((100% - var(--gap)) / 2)';
+          link.style.left='auto';
+          link.style.right='0';
+        }
         link.setAttribute('role','img');
         link.setAttribute('aria-label',(kind==='locked'?'Locked door':'Door')+' to '+rooms[to].name);
         if(kind==='locked') link.innerHTML=deckIcon(kind);

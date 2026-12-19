@@ -1,3 +1,5 @@
+**Room proposals** · [Placements](../../kis01/discoveries/ROOMS.md) · [Optional discovery](../../kis01/discoveries/README.md) · [First art brief](../../kis01/discoveries/ART.md). Preserve the chart route, graduation and separate story state. Test the shelf before committing to a Trophy Room. Validate Crew Mess paths and object states before a production art batch.
+
 **Whole station** · [15 jobs and return tests](../../kis01/flight-checks/REVIEW.md) · [Practice flight](../../kis01/flight-checks/README.md). The original guest lost the token mat, rack changes and accepted board. In-memory guest trial recovered all three. Verify on the editable candidate and in class before closing KIS-02. No release changes.
 
 **Power Bay** · [Entry skills](../../kis01/FOUNDATIONS.md) and [practice study](../../kis01/power/README.md). School Grade 2 baseline is historical. Keep classroom work intact. No pupil or integrated room check yet.

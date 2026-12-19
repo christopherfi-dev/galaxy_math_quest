@@ -1,0 +1,17 @@
+GALAXY MATH QUEST     /     KIS FLIGHT SCHOOL
+CREW MESS             /     FIRST ART TRIAL
+
+Try only 01 first. This is an art test for a proposed room. Keep production on hold until the routes and the shared controls have been checked.
+
+01   ROOM
+Attach the three room images from references. Copy the room prompt. Ask for one image. Save the original full resolution output. The child enters from the bottom. Trace the floor to both side openings with a finger. Reject blocked doors or extra exits before making any objects.
+
+02   BEA
+Use only the first character prompt for the initial review. Attach the cadet front reference to show how a person is drawn and the accepted room to show the light. The character description is a proposal. Once the face and uniform work at player scale, attach that front view to each follow-up. Request three more separate files for the other views.
+
+03   OBJECTS
+Once the room works, attach the accepted room and match its camera. Generate one asset per request. A whole fridge changes state. The mustard is a separate layer. Only produce the mustard if the lunch story stays. Approve one plain mug before commissioning variants.
+
+Keep original PNGs. If transparency fails, request a single flat contrasting background with no texture, cast shadow or printed checkerboard. Keep this source separate for masking. Do not ask for a larger batch until an actual character can stand by the objects, reach them and walk away through every door. Check a second cadet, both zoom levels and the same scene after a reload.
+
+The reference cadet is an existing player. Keep all player art. A crew member who moves needs separate walking frames later. The four standing pictures alone cannot show a walking cycle.

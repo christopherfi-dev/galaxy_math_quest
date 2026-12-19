@@ -1,5 +1,7 @@
 # A school for explorers
 
+[Proposed equipment by room](../discoveries/ROOMS.md) · [Interactive story screenshots](../discoveries/README.md) · [Crew Mess art test](../discoveries/ART.md)
+
 **A map proposal for KIS Station.** Three designers and the Conductor each drew a floor plan. We asked what deserves a separate room, how the doors connect and what happens when a new cadet, a curious explorer and a whole class use the space. Each designer then compared all four plans. [See the alternatives](#four-different-answers).
 
 ![Proposed public deck with the ship at Arrival, the Crew Mess above it and the Survey Room between breakfast and Launch](9.png)

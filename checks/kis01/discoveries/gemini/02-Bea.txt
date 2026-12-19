@@ -1,0 +1,15 @@
+ONE CHARACTER     /     FOUR SEPARATE REQUESTS
+
+1  kis_bea_front.png
+Create a single original full-body game character cutout of Bea, the adult cook at KIS Station. Use the supplied player cadet for fine ink outlines, the warmth of the face, the amount of painted detail and the slightly elevated game camera. Bea is an adult with mature proportions. Give her a rounded face, deep brown skin, lively brown eyes and short silver curls tucked under a teal kitchen cap. Cream station coveralls, warm orange cuffs, a clean teal apron with one broad middle pocket, sturdy navy boots. Simple, symmetrical uniform. A slight smile as if a familiar pupil just arrived. Face straight towards the viewer, feet planted, hands relaxed and empty, both boots visible. Use soft light from above like the attached Crew Mess. Centre the whole figure on a tall transparent PNG with narrow clear margins. Leave a little space under the soles. No items, text, lettering, scenery, ground, cast shadow, checkerboard or other figures.
+
+2  kis_bea_back.png
+Attach the accepted Bea front image and cadet back image. Make one matching transparent cutout of the same adult cook Bea, standing still, facing directly away. Show the back of the cap, curls, apron ties and both boot heels. Match her height, proportions, clothes, lighting, outline, boot baseline, viewing angle and canvas. No visible face, props, background, text or shadow.
+
+3  kis_bea_left.png
+Attach accepted Bea front and back images and the cadet left image. Make one matching transparent cutout of the same Bea in full profile facing the left edge of the picture. Nose points left. Arms relaxed, both feet planted. Preserve the same face, height, cap, apron, colours, camera and boot baseline. No props, words, background or shadow.
+
+4  kis_bea_right.png
+Attach accepted Bea front and left images and the cadet right image. Make one matching transparent cutout of Bea in full profile facing the right edge of the picture. Nose points right. Match the same person, height, camera, costume, light and boot baseline. No props, words, background or shadow.
+
+Stop here. Check the four views at the same displayed height alongside two actual players. The cook should look at home here before any working poses or steps are made.

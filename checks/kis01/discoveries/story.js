@@ -1,0 +1,233 @@
+'use strict';
+const $=id=>document.getElementById(id), spec=definition(), key='kis-between-flights-v1';
+let old;
+try{old=JSON.parse(localStorage.getItem(key))}catch{}
+const world=GMQWorld.create(spec,old),s=world.state;
+const held=world.held;
+let selected=null;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s))}catch{$('save').textContent='Story trial · This tab only'}
+}
+function button(text,fn,panel=$('actions'),gold=false){
+ const b=document.createElement('button');
+ b.textContent=text;b.onclick=fn;if(gold)b.className='gold';
+ panel.append(b);return b;
+}
+function say(text,choices=[]){
+ world.cancel();selected=null;
+ $('msg').textContent=text;$('actions').replaceChildren();
+ for(const [label,act,gold] of choices)button(label,act,undefined,gold);
+}
+function idle(){say('Tap something you notice.')}
+const leave=['Leave',idle];
+function show(){
+ save();
+ document.querySelector('h1').textContent=names[s.room];
+ const scene=$('scene');
+ scene.innerHTML=wall(s.room);
+ for(const [id,name,kind,x,y,w,h] of views[s.room]){
+   const picture=art(kind,s);
+   if(!picture)continue;
+   const b=button('',()=>touch(id),scene);
+   b.id='spot-'+id;b.setAttribute('aria-label',name);
+   b.style.cssText='left:'+100*x/620+'%;top:'+100*y/290+'%;width:'+100*w/620+'%;height:'+100*h/290+'%';
+   b.innerHTML=svg(picture);
+ }
+ const nav=document.querySelector('nav');nav.replaceChildren();
+ for(const [dir,spot] of Object.entries(world.edges[s.room])){
+   const to=spot.exit.to;
+   if(to==='club'&&!s.unlocked)continue;
+   button(names[to],()=>go(spot),nav).dataset.go=to;
+ }
+}
+function go(spot){
+ const to=spot.exit.to;
+ if(to==='power'&&!s.loaded)return say('The trolley is in the way. The lift is still here.');
+ if(!world.canPass(spot.id)||to==='club'&&!s.unlocked)return say('It’s locked.');
+ s.room=to;if(!s.seen.includes(to))s.seen.push(to);
+ show();idle();
+}
+$('map').onclick=()=>{
+ say(s.scanned?'Gold stars mark rooms with things left to find.':'You are in the '+names[s.room]+'.',[['Close',idle]]);
+ const deck=document.createElement('div');deck.id='deck';
+ const cells=world.deck().filter(c=>c.id!=='club'||s.seen.includes('club'));
+ deck.style.gridTemplateColumns='repeat('+Math.max(...cells.map(c=>c.column))+',minmax(0,1fr))';
+ for(const c of cells){
+   const el=document.createElement('div'),w=c.width||1;
+   el.style.gridArea=c.row+' / '+(c.column-w+1)+' / span 1 / span '+w;
+   el.className=[c.here?'here':'',w===2?'wide':'',c.id==='nav'&&!s.loaded?'gate':'',...c.links.map(l=>l.dir)].join(' ');
+   el.dataset.room=c.id;
+   const finds=spec.rooms[c.id].spots.some(o=>o.item&&!s.taken[o.item]);
+   el.textContent=names[c.id]+(s.scanned&&finds?' ★':'');deck.append(el);
+ }
+ $('actions').prepend(deck);
+};
+function offer(id,what){
+ const item=world.here(id).item;
+ if(s.taken[item])return say('There’s nothing else here.');
+ say(what,[['Take',()=>{if(world.take(id)){show();say(labels[item]+' is in your bag.')}},true],leave]);
+}
+const title=k=>s.tied&&k==='magnet'?'Magnet on string':labels[k];
+const things={magnet:'A small magnet. There’s a loop at the top.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
+ chart:'A star chart. It has a thin edge.',key:'A little steel key. There’s a cup on it.',mustard:'A yellow jar of mustard.',keepsake:'A moon on the front. Two chairs and a cooking pot on the back.'};
+function bag(){
+ const items=s.pocket.filter(k=>!s.tied||k!=='string');
+ say(items.length?'What would you like to look at?':'Your bag is empty.',[...items.map(k=>[title(k),()=>choose(k)]),['Close',idle]]);
+}
+$('bag').onclick=bag;
+function choose(k){
+ const other=k==='magnet'?'string':k==='string'?'magnet':null;
+ const options=[['Use',()=>{
+   say('Tap a person or an object.',[['Cancel',idle]]);selected=k;
+ }]];
+ if(k==='magnet'&&s.tied)options.push(['Untie',()=>{s.tied=false;show();bag()}]);
+ else if(other&&held(other))options.push(['Join with…',()=>{
+   say('What would you like to join it to?',[...s.pocket.filter(x=>x!==k).map(x=>[labels[x],()=>{
+     if(x!==other)return say('They won’t stay together.',[['Bag',bag]]);
+     s.tied=true;show();say('The string is tied to the loop.',[['Use',()=>{say('Where will you try it?',[['Cancel',idle]]);selected='magnet'}],['Bag',bag]]);
+   }]),['Cancel',bag]]);
+ }]);
+
+ options.push(['Back',bag]);
+ say(k==='magnet'&&s.tied?'The knot feels tight.':k==='keepsake'&&s.gift?'Jo’s moon card. It’s yours now.':things[k],options);
+}
+function give(id,k){
+ say(id==='jo'?'Jo looks at the card. “My moon card! Where did you find it?”':'Share the mustard with Kit?');
+ const choice=world.propose(k,id,'give','to');
+ if(choice.error)return say(choice.error);
+ button(id==='jo'?'Give it back':'Share',()=>{
+   if(!choice.commit())return idle();
+   if(id==='kit'){
+     s.shared=true;
+     if(s.unwrapped){show();return say('“You remembered! Want half my sandwich?”')}
+     s.unwrapped=true;show();
+     say('Kit unties the parcel. “Thanks! Want this string? I’m done with it.”',[
+       ['Take',()=>{world.take('parcel');show();say('You put the string in your bag.')}],
+       ['Leave',()=>say('Kit leaves the string by the sandwich.')]]);
+   }else{
+     show();say('“It’s my favourite. Thank you for bringing it back.”',[['Tell me about it',memory],['See you',idle]]);
+   }
+ },undefined,true);
+ button('Not now',idle);
+}
+function memory(){
+ say('“A pilot gave me this on my first flight. May I give it to you for yours?”',[
+   ['Yes, please',()=>{
+     if(world.retrieve(world.at('jo'))){
+       s.gift=true;show();say('Jo puts the card in your hand. “It’s yours. Tell me where you take it.”');
+     }
+   }],['Keep it, Jo',()=>say('Jo slips the card into her pocket. “I’ll keep it safe.”')]]);
+}
+function use(k,id){
+ selected=null;
+ if(!held(k))return idle();
+ if(k==='mustard'&&['kit','parcel'].includes(id))return give('kit',k);
+ if(k==='keepsake'&&id==='jo')return s.gift?say('“It’s yours now, pilot.”'):give('jo',k);
+ if(k==='keepsake'&&id==='kit')return say('“It’s not mine. Who wears a pot on their head?”');
+ if(k==='card'&&id==='drawer'){s.drawer=true;show();return touch('drawer')}
+ if(k==='chart'&&id==='console'){
+   s.scanned=true;show();return say('The desk reads your chart and gives it back. Small stars appear on the map.',[['Map',$('map').onclick]]);
+ }
+ if(k==='key'&&id==='door'){
+   s.unlocked=true;show();return touch('door');
+ }
+ if(k==='magnet'&&id==='grate'){
+   s.up=true;show();return touch('grate');
+ }
+ if(k==='magnet'&&id==='well'){
+   if(s.raised)return touch('well');
+   if(!s.tied)return reach(false);
+   s.raised=true;show();return reach(true);
+ }
+ if(k==='string'&&id==='well')return say('The string touches the key. It slips off.');
+ if(k==='card'&&id==='door')return say('There’s a keyhole here. No slot for a card.');
+ if(id==='kit'||id==='jo')return say('“No thanks. You keep it.”');
+ say('That didn’t work. You still have it.');
+}
+function reach(success){
+ say(success?'Click! The steel key sticks to the magnet.':'The magnet stops here. The key is still below it.',success?[['Look at the key',()=>touch('well')],leave]:[leave]);
+ const diagram=document.createElement('div');
+ diagram.style.cssText='width:100%;max-width:360px;margin:auto';
+ diagram.innerHTML=svg(rect(0,0,300,138,ink)+path('M0 11H126M176 11H300M0 132H300','none',blue,8)+
+ (success?path('M146 0V74','none',ice,3):'')+
+ '<g transform="translate(161 '+(success?106:43)+') rotate(180) scale(.30)">'+magnet+'</g>'+
+ circle(146,success?108:121,9,'none',sun,5)+path('M155 '+(success?108:121)+'h41v9m-9 0v-9','none',sun,5),300,138);
+ $('actions').prepend(diagram);
+}
+function touch(id){
+ if(selected)return use(selected,id);
+ if(jobs[id]){
+   if(id==='cargo')return cargo();
+   return say(jobs[id][3],[['Look around',idle]]);
+ }
+ switch(id){
+ case 'note':return say('Someone wrote, “Count the boxes in the stack.”');
+ case 'stack':return say('The boxes are stacked in equal rows.');
+ case 'locker':
+   if(s.open)return offer(id,'A magnet lies on the shelf. It has a small loop.');
+   say('What’s the secret code?');
+   {const a=document.createElement('input');a.inputMode='numeric';a.maxLength=2;a.setAttribute('aria-label','Code');$('actions').append(a);
+    const check=()=>{if(a.value.trim()!=='9')return say('The locker stays shut.',[['Try again',()=>touch(id)],leave]);
+       s.open=true;show();touch(id)};
+    a.onkeydown=e=>{if(e.key==='Enter')check()};button('Open',check);button('Leave',idle);return}
+ case 'fridge':
+   if(!s.cold){s.cold=true;show()}
+   return s.taken.mustard?say('Cold milk and apples.'):offer(id,'Milk, apples and a jar of mustard.');
+ case 'mugs':return say('The mug with a star has a name underneath. Jo.');
+ case 'photo':return say('An island shaped like a bent finger. Are those trees?');
+ case 'kit':
+   if(s.shared)return say('“Want half? It’s really good with mustard.”',[['What are you drawing?',drawing],leave]);
+   return say(s.unwrapped?'Kit has a cheese sandwich.':'Kit is drawing a ship on the lunch bag.',[['What’s for lunch?',lunch],['Can I see?',drawing],leave]);
+ case 'parcel':
+   if(s.unwrapped)return s.taken.string?say('Kit saved you half.'):offer(id,'The blue string is still here.');
+   return say('Blue string holds the paper shut.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
+ case 'sample':return say('Tiny green dots float past the glass. The lid is sealed.');
+ case 'grate':return s.up?offer(id,'A key card with a steel clip rests on the bars.'):say('Just under the bars, a steel clip holds a plastic card.');
+ case 'well':return s.raised?offer(id,'A steel key lies on the edge. A tiny cup is cut into it.'):say('A little key shines at the bottom. Your hand can’t reach it.',[['Look closer',()=>say('It’s a long way down. There’s a tiny cup on the key.')],leave]);
+ case 'drawer':return s.drawer?offer(id,'There’s a star chart inside.'):say('A thin slot runs across the drawer.');
+ case 'console':return say('A slot beside the flight controls. A star is painted above it.');
+ case 'door':return s.unlocked?say('The door swings open.',[['Go in',()=>go(world.here('launch_club'))],leave]):say('A small cup is carved above the keyhole.');
+ case 'radio':return say('“Dock to Launch. I found your other boot.”');
+ case 'tools':return say('A wrench and an oil can. There’s a rusty wheel mark on the lid.');
+ case 'model':return say('You fire one practice cannon. The little ship spins sideways.');
+ case 'cups':return say('One silver cup says “First flight”. Someone used it to hold pencils.');
+ case 'shore':return say('A photo of a green shore. The corner is muddy.',[['Turn it over',()=>say('“My first landing. I packed two hats and no dry socks. — Sal”')],leave]);
+ case 'frame':return say('Two chairs. A girl wearing a pot. A star on her mug.',[['Turn it over',()=>say('“The Flying Pan. To the Moon and back before lunch.”')],leave]);
+ case 'lost':return say('A moon card lies on the floor.',[['Turn it over',()=>offer(id,'Someone drew two chairs and a cooking pot on the back.')],['Take',()=>{if(world.take(id)){show();say('You put the moon card in your bag.')}}],leave]);
+ case 'jo':
+   if(world.at('jo'))return say('Jo pats her pocket. “I still have my moon card.”',[['Tell me about it',memory],leave]);
+   if(s.gift)return say('“Where will you take our moon card first?”',[['Voltara',()=>say('“Then look for the river from the sky.”')],leave]);
+   return say('“Every pilot remembers their first ship.”',[['What was yours?',()=>say('“The Flying Pan. Two chairs and a pot for a helmet!”')],['Why the star?',()=>say('“I put one on everything. Even my mug.”')],leave]);
+ }
+}
+function lunch(){say('“Cheese again. I wish I had some mustard.”',[['Can I see your drawing?',drawing],leave])}
+function knot(){
+ say('“Pull the loop and it comes undone. I can do it with one hand!”',[
+   ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit opens the parcel. “Sure. Here you go.”')}],leave]);
+}
+function drawing(){say('“See? Two wings. And a place for my boots.”')}
+const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['★ Parts',4],['Wheels',2],['★ Cells',4],['Suits',2],['Charts',3],['Extra food',3]];
+function cargo(feedback=''){
+ if(s.loaded)return say('The lift is clear. You can walk to Power Bay.');
+ const on=s.load??=[];
+ say(jobs.cargo[3]+'  '+on.length+' of 7 aboard. '+feedback);
+ const row=document.createElement('div');row.id='load';row.className='row';$('actions').append(row);
+ crates.forEach(([name,n],i)=>{
+   const b=button(name+' '+n+' t',()=>{
+     if(on.includes(i))on.splice(on.indexOf(i),1);
+     else if(on.length<7)on.push(i);else return cargo('Take one off first.');
+     save();cargo();
+   },row);b.setAttribute('aria-pressed',on.includes(i));
+ });
+ const input=document.createElement('input');input.placeholder='Tons';input.setAttribute('aria-label','My total in tons');input.inputMode='numeric';input.maxLength=2;
+ input.value=s.total||'';input.oninput=()=>{s.total=input.value;save()};$('actions').append(input);
+ button('Weigh',()=>{
+   if(on.length!==7||![5,7].every(i=>on.includes(i)))return cargo('Check the stars and the number of crates.');
+   const total=on.reduce((a,i)=>a+crates[i][1],0);
+   if(input.value.trim()!==String(total))return cargo('Add the weights again.');
+   if(total!==30)return cargo(total<30?'Too light.':'Too heavy.');
+   s.loaded=true;show();cargo();
+ });button('Leave',idle);
+}
+$('reset').onclick=()=>say('Clear this story on this device?',[['Start fresh',()=>{try{localStorage.removeItem(key)}catch{}location.reload()}],['Cancel',idle]]);
+show();idle();

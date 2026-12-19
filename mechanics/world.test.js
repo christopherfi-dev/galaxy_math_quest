@@ -313,3 +313,43 @@ test('an old save under the new box keeps the lantern on reachable floor',()=>{
   assert.equal(away.state.placed[0].y,595);
   assert.throws(()=>create(spec(),{...old,layout:3}),/Unknown save layout/);
 });
+
+test('a two-column map room keeps vertical links on its east square',()=>{
+  const s=spec();
+  s.rooms.labdock.mapWidth=2;
+  const [dock,hall]=create(s).deck();
+  assert.equal(dock.width,2);
+  assert.equal(dock.column,2);
+  assert.equal(hall.column,2);
+  s.rooms.labdock.mapWidth=0;
+  assert.throws(()=>create(s),/Bad map width/);
+});
+
+test('both approaches to Navigation agree and the whole wide footprint is reserved',()=>{
+  const rooms={};
+  for(const id of ['dock','mess','survey','launch','nav','power']){
+    rooms[id]={...spec().rooms.labdock,spots:[]};
+  }
+  const link=(a,b,x,y)=>{
+    for(const [from,to,dx,dy] of [[a,b,x,y],[b,a,-x,-y]]){
+      rooms[from].spots.push({id:from+'_'+to,name:to,stand:[1000,500],box:[2,2,4,4],
+        exit:{to,dx,dy,enter:[1000,500],walkIn:[1000+dx,500+dy]}});
+    }
+  };
+  link('dock','mess',0,-1);
+  link('mess','survey',1,0);
+  link('survey','launch',1,0);
+  link('launch','nav',0,1);
+  link('nav','power',0,1);
+  link('dock','nav',1,0);
+  const plan={id:'test-bay',rooms,start:'dock'};
+  assert.throws(()=>create(plan),/Conflicting map directions/);
+  rooms.nav.mapWidth=2;
+  const cells=Object.fromEntries(create(plan).deck().map(cell=>[cell.id,cell]));
+  assert.equal(cells.nav.column,cells.dock.column+2);
+  assert.equal(cells.nav.column,cells.launch.column);
+  assert.equal(cells.nav.column,cells.power.column);
+  rooms.extra={...rooms.dock,spots:[]};
+  link('survey','extra',0,1);
+  assert.throws(()=>create(plan),/Overlapping map rooms/);
+});
