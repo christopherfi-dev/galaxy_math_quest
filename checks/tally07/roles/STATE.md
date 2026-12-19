@@ -1,3 +1,5 @@
+**Five lights at `8540abb`** · [Before, after and checks](../../kis01/arrival/FIVE_LIGHTS.md) · [Resume here](../../kis01/TAKEOVER.md). Reproduced the old mat loss. The practice keeps the child's number, groups and tool across help and return. Next proposed check is Circuit Connection. KIS-01–03 stay open. No release or pupil sign-off.
+
 **Shield Bay at `5b66d97`** · [Evidence and pupil questions](../../kis01/shield/README.md) · [Resume](../../kis01/TAKEOVER.md). Both practice screens preserve unfinished work. Next check the five lights at the ship. Guest only. KIS-01–03 remain open.
 
 **Wrench at `f307f57`** · [Compare Tally and KIS](../../kis01/arrival/WRENCH.md) · [Resume](../../kis01/TAKEOVER.md). Test Shield interactions with and without the robot. Guest only. Keep KIS-01–03 open.

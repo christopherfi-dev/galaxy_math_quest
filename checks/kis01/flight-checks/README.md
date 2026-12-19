@@ -1,5 +1,7 @@
 # KIS flight school • What does the pilot know?
 
+**Five lights at `8540abb`** · [Picture comparison and pupil questions](../arrival/FIVE_LIGHTS.md) · [Download the full guest](../archive/2026-12-19-mat/KIS-Five-Lights.html). The Dock mat keeps unfinished groups, number and tool. Includes Shield Bay and the robot.
+
 **Shield Bay at `5b66d97`** · [Playtest pictures and teaching notes](../shield/README.md) · [Download the full guest](../archive/2026-12-19-shield/KIS-Shield.html). The two practice screens now work inside the walking study. Includes the wrench and robot.
 
 [All 15 jobs and station checks](REVIEW.md) · [Teacher sheet](observation.pdf) · [Power Bay](../power/README.md) · [Cargo](../navigation/README.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

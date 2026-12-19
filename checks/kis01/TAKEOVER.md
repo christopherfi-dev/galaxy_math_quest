@@ -1,12 +1,20 @@
 # Take over KIS Station 07
 
-## Current Shield Bay study · 19 December 2026
+## Current five-light study · 19 December 2026
+
+[Start with the comparison](arrival/FIVE_LIGHTS.md) · [Complete offline walk](archive/2026-12-19-mat/KIS-Five-Lights.html) · [Rebuild and checks](connected/README.md) · [History](archive/README.md)
+
+Continue as Conductor on `codex/tally-build-07`. Use AGENTS.md, WORLD_DESIGN.md, the role instructions and current register. At `8540abb` the Arrival pad offers a practice with the fixed 35-token example. Keep the weak-side discovery, group replacement, dealing one at a time, a separate answer, smaller help example, confirmed reset and green pad lights. The number, actual five groups and tool survive leaving and reloading. This is separate from the four-section practice in Shield Bay. Preserve Jo, both ship approaches and the right to walk past. Every deliverable needs a verified GitHub copy.
+
+**Next proposed comparison** · Try [Circuit Connection](flight-checks/REVIEW.md#leaving-for-help) at the [Power wire board](discoveries/ROOMS.md). In KIS 07 a child lost the first completed board and selected wire after leaving partway through the second. Compare the number, order, connections and selection before and after help, travel and reload. Keep the Navigation trolley gate and the child's place-value decisions intact. Ammo Count also needs a return check. KIS-01–03, editable KIS 07 recovery, physical iPad and pupil checks stay open. No Pages or classroom change.
+
+## Previous Shield Bay study · 19 December 2026
 
 [Compare the screens and walks](shield/README.md) · [Exact offline guest](archive/2026-12-19-shield/KIS-Shield.html) · [Rebuild and repeat](connected/README.md) · [History](archive/README.md)
 
 Continue as Conductor on `codex/tally-build-07`. The build at `5b66d97` includes the wrench guest and adds practice to both Shield screens. A child can do either first and leave mid-answer. These fixed examples give no credit. The two optional guest rewards for repair and vent are independent. The original release and pupil data remain unchanged. Read AGENTS.md and the current review before work. Save every deliverable to GitHub and verify the push.
 
-**Next comparison** · At the five lights on the ship, test leaving Shield Calibration for help with a partly built group and a number entered. Restore the same tokens, entries and selected tool. Preserve the distinction between predicting a share and showing it. Use [the old failure](flight-checks/REVIEW.md#leaving-for-help) and the [floor study](arrival/CRADLE.md). Keep the wrench, Jo’s reply and walking past available. KIS-01–03, editable KIS 07 recovery and pupil and iPad checks stay open.
+**Earlier comparison request** · At the five lights on the ship, test leaving Shield Calibration for help with a partly built group and a number entered. Restore the same tokens, entries and selected tool. Preserve the distinction between predicting a share and showing it. Use [the old failure](flight-checks/REVIEW.md#leaving-for-help) and the [floor study](arrival/CRADLE.md). Keep the wrench, Jo’s reply and walking past available. KIS-01–03, editable KIS 07 recovery and pupil and iPad checks stay open.
 
 ## Previous wrench study · 19 December 2026
 
