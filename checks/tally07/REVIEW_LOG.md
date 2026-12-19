@@ -760,3 +760,11 @@ Informed local Chromium check of Pages 048902c, 1024 × 768, normal motion. Synt
 Marc wants secret rooms to extend the story. Improving the chance of a lucky reward is exploratory. The Old Store already has a chest, a captain’s badge and a card for opening the chest. A possible extension is a former cadets’ hideout with a photograph the shuttle pilot can recognise. Preserve taking or leaving the badge, any earlier reward, independent discovery and the ability to graduate without the room.
 
 The current ship-part Lucky Draw is distinct from a collectible card. Its ten tokens vary with history. Preserve the guaranteed standard choice, delay, reveal, explicit addition, existing protections and two-gold limit. Before changing odds, decide which reward is intended and check a late discovery, reload, repeat visits and fairness between classmates. No reward change approved.
+
+## 19 December 2026 | A day at KIS
+
+### KIS-01 and KIS-02 | What makes someone worth visiting twice?
+
+[Story draft and crew routines](../kis01/DAY_AT_KIS.md). Marc wants to design a day at the station. The draft tries a choice at arrival, a mug still there on return, a disagreement about a pond, a model ship that shows why shots need partners and a photo that leaves the photographer out. The player can change who is in the next picture. These are proposals. No new reward, schedule or room has been approved.
+
+All 16 pages of the paper exercise were reachable and the printed destinations matched the choice links. It supplies choices and cannot test whether a child independently notices a clue. Compare a first and later Crew Mess visit, leaving the mug wrapped and skipping the meeting entirely. Keep movement, classmate and discovery checks open.

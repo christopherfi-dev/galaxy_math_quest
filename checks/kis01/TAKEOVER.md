@@ -46,3 +46,5 @@ See [A working flight school](../tally07/REVIEW_LOG.md#19-december-2026--a-worki
 [Three flight school proposals](../tally07/REVIEW_LOG.md#19-december-2026--three-flight-school-proposals) records the crew, daily routine and map comparison. The Crew Mess is a proposal for discussion. Keep the earlier movement and discovery findings open.
 
 See [shared rooms and secret discoveries](../tally07/REVIEW_LOG.md#19-december-2026--cadets-in-shared-rooms-and-secret-discoveries). Add the stationary classmate reproduction to the movement pass. Test two players with different discoveries. Hidden-room story and reward ideas remain proposals.
+
+[A day at KIS](DAY_AT_KIS.md) is a branching paper draft. Read the crew routines and three checks first. Page turns compress travel and time. Keep free movement and do not turn them into a compulsory schedule or menu. The first small design test is an ordinary return to the Crew Mess. No new build.
