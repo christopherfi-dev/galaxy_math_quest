@@ -1,3 +1,5 @@
+**Engineering at `bb29bcb`** · [Wiring](../../kis01/power/WIRING.md) · [Engine Plugs at a329bc7](../../kis01/engine/README.md) · [Resume](../../kis01/TAKEOVER.md). Nine connected activities. Conductor checked offline pictures, return paths and saved drafts. Observe a pupil tracing each wire and accounting for an empty socket and spare plug. No independent or physical iPad sign-off for these panels. Next comparison proposed for Heat Scan. Keep KIS-01–03 open.
+
 **Target wall in the walk at `00f40ed`** · [Return checks and Nia’s model](../../kis01/weapons/targets/STATION.md) · [Resume](../../kis01/TAKEOVER.md). Conductor checked scripted play and pictures. Time and the spent refresh survived. Observe pupil decisions and the model on a real iPad. Next proposed comparison is Engine Plugs. KIS-01–03 remain open.
 
 **Target Practice study at `a19bd61`** · [Decision and tests](../../kis01/weapons/targets/README.md) · [Resume](../../kis01/TAKEOVER.md). Conductor tried four moving targets, six seconds and one refresh per round. No guaranteed 1 at 39. Observe actual pupils before deciding on the timing. Separate guest. Keep all KIS findings open.

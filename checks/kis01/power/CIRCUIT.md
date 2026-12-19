@@ -1,5 +1,7 @@
 # Will the landing lights still be on when I get back?
 
+**Earlier selection trial at `bedc2d5`** · [See the new wiring panel](WIRING.md) for the 2023 layout and the two ends of each connection.
+
 [Walk the station offline](../archive/2026-12-19-circuit/KIS-Circuit.html) · [Source at bedc2d5](https://github.com/christopherfi-dev/galaxy_math_quest/tree/bedc2d555d9add4b39f96a60eaf28e01d783ce44/checks/kis01/connected) · [Repeat the checks](../connected/README.md#rebuild-the-local-walk) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **19 December 2026 · Offline design trial.** Start at Arrival, walk to Navigation and try the lift. After loading the trolley, walk to Power Bay and inspect the left panel. You can walk away. You can revisit both numbers after the lights come on. There is no new card, ship part, class credit or change to either public game.

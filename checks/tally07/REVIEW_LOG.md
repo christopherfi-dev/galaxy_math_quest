@@ -974,3 +974,15 @@ Conductor checked three screen sizes, a reload and a timeout on each side of a h
 **KIS-02 and KIS-03 remain open.** The [new walking guest at 00f40ed](../kis01/weapons/targets/STATION.md) powers Nia’s model through the target wall. A single cannon turns it. Both keep it straight. Both entering a correct share and asking to see the share let the player try the model. Distinguish those paths when evaluating independent reasoning.
 
 Conductor checked [two sizes and eight routes](../kis01/archive/2026-12-19-wall/evidence/) with offline Chromium and pictures. The remaining time, target locations, hit and spent refresh survived a detour and reload. The second timeout ended the round. A partially entered share survived closing the wall. The original nine-target throws and optional bounce remain separate. Timing and discovery still need pupil observation. Keep KIS-01 open too. Next compare how a child keeps track of sockets at Engine Plugs.
+
+## 19 December 2026 | How can a spare and an empty socket happen together?
+
+**KIS-02 and KIS-03 remain open.** Conductor compared [Tally's visitor book and KIS 07](../kis01/archive/2026-12-19-engine/before/). Tally lets a child mark a landing and separately count it. KIS kept a partly completed order but the feedback about empty sockets left the whole picture empty. In [Engine Plugs at a329bc7](../kis01/engine/README.md) the child can mark, hide or ignore marks, then order each shape. One spare circle cannot fill a diamond socket. The test light stays off.
+
+Four tablet-sized Chromium trials include a return from lunch with the same mark, number and active shape and separate runs without Help or marks. Observe a child counting and explaining the spare. Keep counting by ones distinct from grouping. The visible order does not establish a counting strategy.
+
+## 19 December 2026 | Can all the right values still leave the lights off?
+
+**KIS-02 and KIS-03 remain open.** The owner wanted the wiring action from the printed Power Module. The [comparison at bb29bcb](../kis01/power/WIRING.md) records the original 634 layout and the optional 1,432. Earlier selection could accept 600, 30 and 4 without asking which digit each belonged to. Wiring 6 to 30 and 3 to 600 now leaves only the 4 correct. Let the child trace, unplug and change either end. Keep crossings legal. Two related three-digit numbers power two rows of landing lights. The extension is optional.
+
+Conductor reviewed three bench sizes, two station sizes and the [evidence](../kis01/archive/2026-12-19-wiring/evidence/). A connection and a loose end survived travel and reload. The model has one solution per board across 265,896 complete wirings. Check finger tracing, readability and explanations on an actual school iPad with pupils. No new independent player trial, release or assessment decision. KIS-01 remains open too. Next proposed comparison is Heat Scan in Engine Bay.

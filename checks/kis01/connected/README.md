@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Nine of 15 jobs at `bb29bcb`** · [Latest offline walk](../archive/2026-12-19-wiring/KIS-Engineering.html) · [Phone pictures](../archive/2026-12-19-wiring/KIS-Engineering.pdf) · [Wire 634 or 1,432](../archive/2026-12-19-wiring/Circuit-Bench.html). The [Engine Plugs](../engine/README.md) study at `a329bc7` and [Power Bay wiring](../power/WIRING.md) now run in the same guest. See the [current activity list](../README.md#how-much-of-the-station-can-i-play).
+
 **Target wall at `00f40ed`** · [Return tests and model ship](../weapons/targets/STATION.md) · [Exact walk](../archive/2026-12-19-wall/KIS-Target-Wall.html) · [Wall only](../archive/2026-12-19-wall/KIS-Targets-Only.html). The wall shares the same timer, throws and answer code in both builds. Its progress stays in the guest where the round began.
 
 **Ammo Count at `7420c9e`** · [Revised walk](../archive/2026-12-19-racks/KIS-Racks.html) · [What the pilot can see](../weapons/README.md) · [Phone review](../archive/2026-12-19-racks/KIS-Picture-Review.pdf). Includes both earlier interrupted activities. All three now retain unfinished choices in the offline trial.
@@ -28,7 +30,7 @@ Start with a fresh browser profile. Let a cadet pick something interesting. Wher
 
 The nine rooms on the map are places a new cadet can name. The rooms have things to find without permanent answer labels. Inspect objects, speak to people, open the Bag and tap a held item to use it. The fridge gives a choice. A child can leave the jar and come back. Pip, Nia and another cadet move on short local paths and can answer questions. The lunch room has no assigned maths job.
 
-**Two of the 15 jobs are playable here.** The Cargo Load determines whether the lift can move. Ask how the child knows the seven crates include both stars and total 30 tons. In Launch Bay the odd-number lock keeps a partly lit grid when the child walks away. The other 13 jobs let a child examine the equipment and read the problem. See page two of the teacher guide for the full distribution. Keep graduation, part choice and classroom assessment decisions in the existing design.
+**In the original walk at `83187c7`, two of the 15 jobs were playable.** The Cargo Load determines whether the lift can move. Ask how the child knows the seven crates include both stars and total 30 tons. In Launch Bay the odd-number lock keeps a partly lit grid when the child walks away. The other 13 jobs let a child examine the equipment and read the problem. See page two of the teacher guide for the full distribution. Keep graduation, part choice and classroom assessment decisions in the existing design.
 
 ## A door must look like a door
 
@@ -97,6 +99,11 @@ python3 -B reference.py "$work/tally.html" "$work/docs/rooms/img" "$work/tally-f
 node "$root/mechanics/world.test.js"
 node mat-model.test.js
 node circuit-model.test.js
+node plugs-model.test.js
+node ../power/wires.test.js
+mkdir -p "$work/bench"
+python3 -B ../power/schematic.py "$work/bench/Circuit-Bench.html"
+python3 -B ../power/check_schematic.py "$work/bench"
 node racks-model.test.js
 node ../weapons/targets/rules.test.js
 mkdir -p "$work/wall"
@@ -108,12 +115,14 @@ mkdir -p "$work/evidence/original"
 (cd "$work/evidence/original" && python3 -B "$root/checks/kis01/flight-checks/mat_reference.py" "$work/kis.html")
 mkdir -p "$work/evidence/original-circuit"
 (cd "$work/evidence/original-circuit" && python3 -B "$root/checks/kis01/flight-checks/circuit_reference.py" "$work/kis.html")
+mkdir -p "$work/evidence/original-engine"
+(cd "$work/evidence/original-engine" && python3 -B "$root/checks/kis01/flight-checks/core_reference.py" "$work/kis.html" "$work/tally.html" "$work/docs/rooms/img")
 mkdir -p "$work/evidence/original-racks"
 (cd "$work/evidence/original-racks" && python3 -B "$root/checks/kis01/flight-checks/racks_reference.py" "$work/kis.html")
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
-  for task in mat deal waves share circuit racks target
+  for task in mat deal waves share circuit racks target plugs plug-direct
   do
     python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
   done

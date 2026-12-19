@@ -56,6 +56,14 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Decision record](../weapons/targets/STATION.md) · [Full walk](2026-12-19-wall/KIS-Target-Wall.html) · [Wall only](2026-12-19-wall/KIS-Targets-Only.html) · [Phone review](2026-12-19-wall/KIS-Model-Ship.pdf) · [Evidence](2026-12-19-wall/evidence/) · [Checksums](2026-12-19-wall/files.tsv). Eight activities at 00f40ed. The remaining time and spent refresh survive travel and reload. The pilot can compare firing one cannon with firing both.
 
+## 19 December 2026 · Why is a plug left over?
+
+[Engine Plugs](../engine/README.md) · [Walk at a329bc7](2026-12-19-engine/KIS-Engine-Plugs.html) · [Tally and KIS 07](2026-12-19-engine/before/) · [Four runs](2026-12-19-engine/evidence/) · [Checksums](2026-12-19-engine/files.tsv). Nine jobs now work in the guest. Keep a child's marks separate from the order and show the spare plugs and empty sockets.
+
+## 19 December 2026 · Which wire goes where?
+
+[Design and pictures](../power/WIRING.md) · [Walk at bb29bcb](2026-12-19-wiring/KIS-Engineering.html) · [Bench](2026-12-19-wiring/Circuit-Bench.html) · [Phone review](2026-12-19-wiring/KIS-Engineering.pdf) · [Evidence](2026-12-19-wiring/evidence/) · [Checksums](2026-12-19-wiring/files.tsv). The 2023 printed 634 and the owner's 1,432 example use the same panel as the landing lights. The ends of each cable determine whether the circuit works. This revises one of the nine jobs.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

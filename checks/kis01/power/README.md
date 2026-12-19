@@ -1,6 +1,6 @@
 # Power Bay • What can a pilot do without a hint?
 
-**New in the walk** · [Circuit Connection](CIRCUIT.md) uses two non-zero numbers and keeps unfinished connections. The six-wire variation with zeroes below is a separate proposal.
+**In the walk** · [Wire the landing lights](WIRING.md) keeps two related numbers and unfinished connections from the [earlier selection trial](CIRCUIT.md). The six-wire variation with zeroes below is a separate proposal.
 
 [Grade 3 entry review](../FOUNDATIONS.md) · [Teacher observation sheet](observation.pdf) · [Navigation Bay](../navigation/README.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 

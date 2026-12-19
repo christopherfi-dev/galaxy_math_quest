@@ -1,8 +1,20 @@
 # Take over KIS Station 07
 
-## Current target wall in Weapons Bay · 19 December 2026
+## Current engineering walk · 19 December 2026
 
-[Full guest](archive/2026-12-19-wall/KIS-Target-Wall.html) · [Phone review](archive/2026-12-19-wall/KIS-Model-Ship.pdf) · [Tests and decisions](weapons/targets/STATION.md) · [Eight of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+[Phone pictures](archive/2026-12-19-wiring/KIS-Engineering.pdf) · [Wire 634 or 1,432](archive/2026-12-19-wiring/Circuit-Bench.html) · [Full offline guest](archive/2026-12-19-wiring/KIS-Engineering.html) · [Nine of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and role handoff at the same revision. Save all work, evidence and builds to GitHub. Verify the remote revision. Both public games and classroom progress remain unchanged.
+
+- [Engine Plugs at a329bc7](engine/README.md) adds the ninth activity. Marking a socket never orders a plug. Preserve the arrangement, attempts, visible gaps and spares, optional Help and Pip's test light. Ask how a pupil knows they counted every socket once.
+- [Wiring at bb29bcb](power/WIRING.md) replaces the selection panel in that guest. The 2023 print shows 634. Keep both ends of every cable, the option to tap or drag, partial saves and the two related numbers for the landing lights. A crossing is allowed. The child can choose 1,432 after lighting both rows. Preserve the older guest's choices without guessing an unfinished connection. Watch pupils trace a wire before giving directions.
+- Conductor tested offline Chromium. No fresh independent or pupil trial of either new panel yet. Real iPad, pupil reviews, timing, KIS-01–03 and recovery of the editable KIS 07 package stay open. The [released KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) and [Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) remain comparison games.
+
+**Next proposed comparison** · [Heat Scan](discoveries/ROOMS.md) at the Engine Bay pipes. Compare the released activity and Tally first. Can a pupil build one bar per pipe, identify the greatest need and explain the difference in drops? Keep the original key for the first attempt. A different key is an extension.
+
+## Previous target wall in Weapons Bay · 19 December 2026
+
+[Full guest](archive/2026-12-19-wall/KIS-Target-Wall.html) · [Phone review](archive/2026-12-19-wall/KIS-Model-Ship.pdf) · [Tests and decisions](weapons/targets/STATION.md) · Eight activities at that revision · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
 Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md and the current register and role instructions. At `00f40ed` the wall powers Nia's model. Preserve the six-second trial, one refresh for the whole round, untimed practice, separate nine-target and physical options, the child's running total and the difference between an entered and a demonstrated share. Keep the spent refresh, time and same hidden lights during interruptions. No new classroom rules, ship parts or cards. Save all work and verify GitHub. The public games are unchanged.
 
