@@ -1,0 +1,9 @@
+at-30 4 + 8 + 8 + 8 + 2 [2, 5, 8, 9]
+Stopped at 32 and allocated 16 to each cannon.
+at-30 4 + 8 + 8 + 8 + 2 [2, 5, 8, 9]
+Stopped at 38 and allocated 19 to each cannon.
+at-30 4 + 8 + 8 + 8 + 2 [2, 5, 8, 9]
+at-39 4 + 8 + 8 + 8 + 2 + 9 [2, 4, 7, 8]
+last-refresh 4 + 8 + 8 + 8 + 2 + 9 [1, 2, 4, 8]
+Stopped at 40 and allocated 20 to each cannon.
+PASS

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Target practice · KIS Station</title>
+<style>
+:root{color-scheme:dark;font:600 18px/1.35 system-ui,sans-serif;--ink:#071626;--text:#eff9ff;--gold:#ffd477;--ice:#87f5d8;--muted:#b3cce2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:grid;place-items:center;color:var(--text);background:radial-gradient(ellipse at 30% 25%,#17405f80,transparent 65%),radial-gradient(#a2c7e03b .8px,transparent 1px) 0 0/51px 47px,#060f20}
+main{width:min(950px,96vw);margin:16px auto}
+header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{margin:0 4px 17px}
+h1,h2,p{margin:0}h1{font-weight:850;font-size:clamp(24px,4vw,39px);letter-spacing:-1.2px;line-height:1.2}
+.tag{font-size:.73rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ice)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:56px}
+.goal{font-size:clamp(18px,2.4vw,24px);max-width:430px;text-align:right;text-wrap:balance}
+b{color:var(--gold)}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch}
+#wall,aside{border:1px solid #446785;border-radius:23px;background:linear-gradient(150deg,#16334e,#0b2137);box-shadow:inset 0 2px #76a2c628,0 9px 24px #0003}
+#wall{padding:17px 20px;position:relative;display:flex;flex-direction:column;gap:11px;justify-content:center}
+#clock{color:var(--ice);min-width:50px;font-variant-numeric:tabular-nums}
+#stock{font-size:.92rem;color:var(--muted)}
+.meter{height:8px;border-radius:50px;background:#041222;overflow:hidden}
+#time{height:100%;background:var(--ice);transform-origin:left}
+#grid{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4.5%;padding:5%;border-radius:17px;border:1px solid #406280;box-shadow:inset 0 8px 18px #0007;background:linear-gradient(90deg,#5777a424 1px,transparent 1px) 50% 50%/12.5% 12.5%,linear-gradient(#5777a424 1px,transparent 1px) 50% 50%/12.5% 12.5%,#081a2c}
+button,input{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;font-weight:750;min-height:49px;background:#20425e;color:var(--text);border:1px solid #6388a8;border-radius:14px;padding:9px 12px;box-shadow:0 3px #061323}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+button:active:enabled{transform:translateY(2px)}
+button:disabled{cursor:default;opacity:.55}
+.primary{background:linear-gradient(#ffe195,#ffcb62);border-color:#ffda80;color:#172032;box-shadow:0 4px #ae7436}
+.socket{min-height:0;padding:0;border-radius:50%;border:3px solid #24445f;display:grid;place-items:center;aspect-ratio:1;background:radial-gradient(circle,#274d6e 4%,transparent 5% 52%,#213c53 53% 56%,transparent 57%),#0c2136;box-shadow:inset 0 0 0 5px #061426,0 3px #020e1c;font-size:clamp(45px,6.2vw,72px);line-height:1;font-weight:850;font-variant-numeric:tabular-nums;user-select:none}
+.socket:disabled{opacity:1}
+.socket.on{border-color:#ffd273;background:radial-gradient(circle at 50% 38%,#ffecab,#ffbd44 80%);color:#142039;box-shadow:inset 0 0 0 5px #643919,inset 0 0 0 8px #ffedaf,0 4px 0 #592c11,0 0 20px #ffb43650}
+.socket.on.hit{color:#082836;border-color:var(--ice);background:var(--ice);box-shadow:inset 0 0 0 5px #106465,0 0 21px #3bebd566}
+.socket.hit{color:var(--ice);border-color:var(--ice);box-shadow:0 0 22px #70f7e754}
+aside{padding:23px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+#history{min-height:2.2em;padding:12px 14px;border-radius:12px;background:#061627;box-shadow:inset 0 0 0 1px #2e516b;font-size:1.26rem;font-weight:800;letter-spacing:1px;color:white;max-height:6em;overflow:auto;overflow-wrap:anywhere}
+.stack{display:grid;gap:13px}
+h2{font-size:1.42rem;line-height:1.15;letter-spacing:-.4px}
+.muted{color:var(--muted);font-weight:550}
+#note{min-height:2.6em;color:var(--muted)}
+#notice{color:var(--ice)}
+#stop{font-size:1.35rem;min-height:67px}
+input{width:5ch;min-width:90px;background:#061829;text-align:center;font-size:1.33rem;padding:8px;border:1px solid #6092b7;border-radius:12px}
+form button{flex:1}
+#power{height:17px;border:2px solid #5597a4;border-radius:6px;background:linear-gradient(90deg,var(--ice) 48%,transparent 48% 52%,var(--ice) 52%)}
+#power:before{content:"";display:block;height:100%;background:repeating-linear-gradient(90deg,#0f3944 0 3px,transparent 3px 5%)}
+@media(max-width:850px){
+ :root{font-size:17px}aside{padding:16px;gap:12px}#wall{padding:13px}section{gap:12px} .goal{max-width:300px}
+}
+@media(max-width:700px){
+ :root{font-size:16px}main{width:min(440px,94vw);margin:10px auto;align-self:start}
+ header{margin:2px 0 9px;display:block}.brand svg{width:37px}.brand{gap:8px}.tag{font-size:.64rem}
+ .goal{max-width:none;font-size:16px;text-align:left;margin-top:6px}
+ section{grid-template-columns:1fr;gap:9px}#wall{padding:8px 12px 11px;gap:6px}
+ #grid{width:min(100%,42svh);min-width:235px;margin:auto;padding:3.5%;gap:4%}
+ aside{padding:13px;gap:10px}.stack{gap:9px}h2{font-size:1.16rem}
+ #history{padding:6px 11px;font-size:1.17rem;min-height:0;max-height:3.3em}
+ #stop{font-size:1.16rem;min-height:51px}#note{min-height:0}
+ .socket{font-size:clamp(34px,10vw,48px)}
+}
+@media(max-height:745px) and (max-width:700px){
+ #wall{padding:6px 8px}aside{padding:9px 11px}
+ .stack{gap:6px}.muted{font-size:15px} #grid{width:min(100%,39svh)}
+ #intro button{min-height:44px;padding:6px 8px}
+}
+@media(min-width:701px) and (max-height:690px){
+ #grid{width:min(100%,66svh);margin:auto}
+ main{margin:5px auto}header{margin-bottom:9px}
+
+}
+</style>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#7df1d5" stroke-width="4"><circle cx="32" cy="32" r="24"/><path d="M32 1V17M32 47V63M1 32H17M47 32H63"/><circle cx="32" cy="32" r="10" fill="#ffd477" stroke="none"/></svg>
+ <div><div class="tag">KIS Station · Weapons Bay</div><h1>Target practice</h1></div></div>
+ <p class="goal">Stop on an <b>even</b> total from <b>32</b> to&nbsp;<b>40</b>.</p>
+</header>
+<section>
+<div id="wall">
+ <div class="row"><span id="clock">Example</span><span id="stock">4 lights</span></div>
+ <div class="meter"><div id="time"></div></div>
+ <div id="grid" role="group" aria-label="Target wall"></div>
+</div>
+<aside>
+ <div id="intro" class="stack">
+  <h2>Power both cannons</h2>
+  <p>Tap one of the four lights. Add the number you hit.</p>
+  <p class="muted">You have <b>6 seconds</b> for each shot. Shoot or stop. Wait once for new lights. Wait twice and the round ends.</p>
+  <button class="primary" id="start">Start quick round</button>
+  <button id="slow">Practise without a timer</button>
+ </div>
+ <div id="record" class="stack" hidden>
+  <div class="tag">Your hits</div><div id="history"></div>
+ </div>
+ <div id="play" class="stack" hidden>
+  <h2 id="notice" role="status"></h2><p id="note"></p>
+  <button class="primary" id="stop">Stop &amp; add</button>
+  <button id="resume" class="primary" hidden>Continue</button>
+ </div>
+ <div id="end" class="stack" hidden>
+  <h2 id="result"></h2><p id="why"></p>
+  <form id="math" class="stack" autocomplete="off">
+   <label for="answer" id="question">What is your total?</label>
+   <div class="row"><input id="answer" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" required><button class="primary">Check</button></div>
+  </form>
+  <div id="power" hidden></div>
+  <p id="feedback" role="status"></p>
+  <button id="reveal" hidden>Show me</button>
+  <button id="again">New round</button>
+ </div>
+</aside>
+</section>
+</main>
+<script>// The shared practice and quick trials use the same offers. Slots 0–8 are
+// physical positions, not scores. A dark socket is 0 and cannot score.
+const WallRules=(()=>{
+ const sets=[];
+ for(let a=1;a<=6;a++)for(let b=a+1;b<=7;b++)for(let c=b+1;c<=8;c++)for(let d=c+1;d<=9;d++)sets.push([a,b,c,d]);
+ const wins=total=>total>=32 && total<=40 && total%2===0;
+ const total=hits=>hits.reduce((s,n)=>s+n,0);
+ const finishes=score=>[1,2,3,4,5,6,7,8,9].filter(n=>wins(score+n));
+ function offers(score){
+   // Before the first crossing, offer a way to stop if one is in reach.
+   // Once a player crosses 32, draws are unassisted. Even 39 may miss.
+   const end=score<32?finishes(score):[];
+   return sets.filter(nums=>!end.length||nums.some(n=>end.includes(n)));
+ }
+ function next(score,previous=[],last=-1,random=Math.random){
+   const pick=list=>list[Math.floor(random()*list.length)];
+   const pool=offers(score).filter(nums=>!nums.every(n=>previous.includes(n)));
+   const numbers=pick(pool).slice();
+   for(let i=3;i>0;i--){
+     const j=Math.floor(random()*(i+1));
+     [numbers[i],numbers[j]]=[numbers[j],numbers[i]];
+   }
+   const slots=Array(9).fill(0);
+   const free=slots.map((_,i)=>i).filter(i=>i!==last);
+   // At least five positions are still free for the final digit. Leave
+   // one previous socket dark and never repeat a digit in its old socket.
+   for(const [i,n] of numbers.entries()){
+     const pos=pick(free.filter(j=>previous[j]!==n &&
+       (i!==0||!previous[j])));
+     slots[pos]=n;free.splice(free.indexOf(pos),1);
+   }
+   return slots;
+ }
+ const windowMs=6000;
+ function fresh(quick,random){
+   return {quick,phase:'live',hits:[],slots:next(0,[],-1,random),left:windowMs,
+     refreshes:quick?1:0,log:[],answer:'',share:'',reason:''};
+ }
+ function stop(s,reason='stop'){
+   if(s.phase!=='live'||(reason==='stop'&&!s.hits.length))return;
+   s.phase='over';s.reason=reason;
+ }
+ function tap(s,i,random){
+   if(s.phase!=='live'||!Number.isInteger(i)||!s.slots[i])return;
+   const number=s.slots[i];
+   s.log.push({board:s.slots.slice(),slot:i,left:s.left});
+   s.hits.push(number);
+   const score=total(s.hits);
+   if(score>40)stop(s,'over');
+   else{s.slots=next(score,s.slots,i,random);s.left=windowMs}
+ }
+ function tick(s,ms,random){
+   if(s.phase!=='live'||!s.quick||!(ms>0))return;
+   s.left=Math.max(0,s.left-ms);
+   if(s.left)return;
+   s.log.push({board:s.slots.slice(),slot:null,left:0});
+   if(!s.refreshes){stop(s,'time');return}
+   s.refreshes=0;s.slots=next(total(s.hits),s.slots,-1,random);s.left=windowMs;
+ }
+ return {sets,wins,total,finishes,offers,next,fresh,stop,tap,tick,windowMs};
+})();
+if(typeof module==='object')module.exports=WallRules;
+</script>
+<script>(()=>{
+ const W=WallRules,$=id=>document.getElementById(id),key='gmq-wall-quick-study-v1';
+ const hide=(id,h)=>$(id).hidden=h;
+ const put=(id,text)=>$(id).textContent=text;
+ const sample=[0,2,0,5,0,8,0,9,0];
+ const sockets=[];
+ let s=null,paused=false,anchor=0,press=null,token=0;
+ function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+ function render(board,live=false,hit=-1){
+   token++;
+   sockets.forEach((btn,i)=>{
+     const n=board[i];
+     btn.textContent=n||'';
+     btn.disabled=!live||!n;
+     btn.className='socket'+(n?' on':'')+(hit===i?' hit':'');
+     btn.setAttribute('aria-label',n?'Hit '+n:'Dark');
+   });
+ }
+ function clock(){
+   const timed=s.quick&&s.phase==='live';
+   put('clock',timed?Math.ceil(s.left/1000)+' s':s.phase==='live'?'No timer':'Round over');
+   put('stock',s.phase!=='live'?'':s.refreshes?'1 refresh left':'No refresh left');
+   $('time').style.transform='scaleX('+(timed?s.left/W.windowMs:1)+')';
+   $('time').style.background=timed&&s.left<=2000?'#ff916e':'var(--ice)';
+ }
+ function end(){
+   const total=W.total(s.hits),ok=s.reason==='stop'&&W.wins(total);
+   const done=s.phase==='charged',share=s.phase==='share';
+   const over=s.reason==='over',time=s.reason==='time';
+   put('result',done?'Both cannons are ready!':share?'Your total is '+total:time?'Time’s up':over?'Past 40':'You stopped');
+   put('why',done?total/2+' for each cannon.':share?'Give both cannons the same power.':
+      time?(s.hits.length?'Look at your last throw. What else could you hit?':'You used your refresh.'):over?'Try stopping sooner.':'The clock has stopped.');
+   hide('math',done||!s.hits.length||s.phase==='finished');
+   hide('power',!done);hide('reveal',!share);
+   put('question',share?'How much for each cannon?':'What is your total?');
+   $('answer').value=share?s.share:s.answer;
+   put('feedback',s.phase==='finished'?(time||over?
+      'Your sum is right. Try another round.':total<32?'Your sum is right. Aim for 32 or more.':
+      'Your sum is right. Both cannons need equal shares. Try an even total.'):'');
+   if(!ok && (share||done))throw Error('Invalid stop');
+ }
+ function display(){
+   const live=s.phase==='live';
+   hide('intro',true);hide('play',!live);hide('record',!live&&!s.hits.length);hide('end',live);
+   hide('stop',paused);hide('resume',!paused);
+   $('stop').disabled=!s.hits.length;
+   put('history',s.hits.join(' + ')||'No hits yet');
+   $('history').scrollTop=$('history').scrollHeight;
+   const last=s.log.at(-1),waited=last?.slot===null;
+   const previous=last&&!waited?last.slot:-1;
+   const board=paused?Array(9).fill(0):s.slots.slice();
+   // Keep only four digits visible on the new board.
+   const review=!live&&s.log.slice().reverse().find(t=>t.slot!==null);
+   if(review)render(review.board,false,review.slot);
+   else render(board,live&&!paused);
+   if(live&&!paused&&previous>=0){
+     // A short impact stays inside the used, inactive socket. It cannot
+     // cover a new choice or become a fifth scoring target.
+     const btn=sockets[previous];btn.textContent='✦';btn.disabled=true;btn.className='socket hit';
+     btn.setAttribute('aria-label','Last hit '+s.hits.at(-1));
+     const current=token;
+     setTimeout(()=>{if(current===token){btn.className='socket';btn.textContent='';btn.setAttribute('aria-label','Dark')}},320);
+   }
+   if(live){
+     put('notice',paused?'Your round is saved':waited?'Last refresh!':last?'Hit '+s.hits.at(-1)+'!':'Pick a light');
+     put('note',paused?'The same lights and time are waiting.':waited?'Shoot or stop before time runs out.':
+       !s.quick?'Take your time. The lights stay on.':s.refreshes?'You can wait for new lights once.':'Shoot or stop. No more refreshes.');
+   }else end();
+   clock();
+   if(review){
+     put('clock','Last throw');put('stock','Hit '+s.hits.at(-1));
+   }
+   save();
+ }
+ function start(quick){
+   s=W.fresh(quick);paused=false;anchor=performance.now();display();
+ }
+ function sync(){
+   if(!s||s.phase!=='live'||paused||!s.quick)return;
+   const now=performance.now(),n=s.log.length;
+   W.tick(s,Math.max(0,now-anchor));anchor=now;
+   if(n!==s.log.length)display();else clock();
+ }
+ // On the boundary, a held tap belongs to the old board, never the new one.
+ for(let i=0;i<9;i++){
+   const b=document.createElement('button');sockets.push(b);$('grid').append(b);
+   b.onpointerdown=()=>{press=token};
+   b.onclick=e=>{
+     const old=token;sync();
+     if(!s||paused||token!==old||(e.detail&&press!==null&&press!==token)||!s.slots[i]||s.phase!=='live')return;
+     W.tap(s,i);anchor=performance.now();display();
+   };
+ }
+ $('start').onclick=()=>start(true);
+ $('slow').onclick=()=>start(false);
+ $('stop').onclick=()=>{sync();if(s.phase==='live'&&!paused){W.stop(s);display()}};
+ $('answer').oninput=()=>{s[s.phase==='share'?'share':'answer']=$('answer').value;save()};
+ $('math').onsubmit=e=>{
+   e.preventDefault();
+   const total=W.total(s.hits),share=s.phase==='share',guess=Number($('answer').value);
+   if(guess!==(share?total/2:total)){
+     put('feedback',share?'Try two equal groups.':'Add the hits again. Try making ten.');$('answer').select();return;
+   }
+   s.phase=share?'charged':s.reason==='stop'&&W.wins(total)?'share':'finished';
+   $('answer').blur();display();
+ };
+ $('reveal').onclick=()=>{s.phase='charged';display()};
+ $('again').onclick=()=>{s=null;save();location.reload()};
+ function suspend(){
+   if(!s||s.phase!=='live'||paused)return;
+   sync();if(s.phase==='live'){paused=true;display()}
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+ window.addEventListener('pagehide',suspend);
+ $('resume').onclick=()=>{paused=false;anchor=performance.now();display()};
+ try{s=JSON.parse(localStorage.getItem(key))}catch{}
+ if(s){paused=s.phase==='live';display()}else render(sample);
+ setInterval(sync,40);
+})();
+</script>
+</html>

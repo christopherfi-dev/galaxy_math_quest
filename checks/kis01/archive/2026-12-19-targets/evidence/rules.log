@@ -1,0 +1,13 @@
+✔ every first crossing of 32 offers a legal stop, no special help after crossing (10.266244ms)
+✔ four different digits change places, no repeat set and no repeat shot at the same socket (156.760831ms)
+✔ one refresh in the entire round, a hit cannot buy it back (3.131489ms)
+✔ 39 can be stranded. One extra board can help or fail (5.313581ms)
+✔ practice has no time limit or reroll. Only the pilot stops. Overshooting ends the run (0.454042ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.730786
