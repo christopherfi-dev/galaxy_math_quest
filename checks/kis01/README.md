@@ -1,0 +1,33 @@
+# KIS Station design notebook
+
+**Latest room** · [Arrival Dock, first visit and return](arrival/README.md)
+
+**Latest map** · [Nine public rooms and the alternatives](maps/README.md)
+
+**Current games** · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
+
+The design work lives on the GitHub review branch. The playable links lead to the existing games. A drawing or dialogue example here is a proposal until Marc accepts it and a build is verified.
+
+## Read on a phone
+
+| Open | What you can review |
+|---|---|
+| [Arrival Dock](arrival/README.md) | What a new pilot notices, Jo’s conversation, the locker, hidden steps, returning and sharing the room |
+| [Public deck](maps/9.png) | The proposed nine-room map at a glance |
+| [Map comparison](maps/README.md) | Four independent proposals, three critiques and the eight-room alternative |
+| [Crew Mess](crew-mess/README.md) | Bea, the mug and two tablet examples using Tally’s existing controls |
+| [A day at KIS](story/README.md) | The 16-scene story with tappable choices and a [PDF copy](story/KIS.pdf) |
+| [Crew routines](DAY_AT_KIS.md) | Who works at the station and what they know when a child returns |
+| [Earlier designs](../tally07/REVIEW_LOG.md#19-december-2026--three-flight-school-proposals) | How the ship, breakfast and returning explorers became part of the same school |
+
+## Keep these decisions visible
+
+Project Second Home starts with Earth needing help. A cadet learns to fly, explore and report back. Keep planned training, the 15 activities, the five part decisions and the freedom to leave an optional discovery alone. Use short conversations with optional questions. Keep clues away from the answer control. Preserve Tally’s walking, inspection, reading time, help, refusal and memory of what a child did.
+
+The nine-room layout, the exact crew, Jo’s two knocks, the new photo and any changes to rewards are still design ideas. The existing problems with walking, crates, the wall, the robot and the locker remain open. No new build is represented here.
+
+## Continue development
+
+[Current handoff](TAKEOVER.md) · [Permanent review register](../tally07/REVIEW_LOG.md) · [Tally comparison checklist](TALLY_PARITY.md) · [Specialist roles](../tally07/roles/README.md)
+
+Keep design decisions, observations and proposed explanations separate. Save a link to each new room here. Preserve the current games for comparison. Start a future candidate from the verified KIS 07 sources described in the handoff.

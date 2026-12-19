@@ -786,3 +786,15 @@ Marc chose B, short exchanges with optional questions. No fixed word limits, new
 [Map comparison, public routes and hidden spaces](../kis01/maps/README.md). Three design agents and the Conductor proposed maps independently. A and B favoured C with gear folded into Weapons. C favoured D with lab and lookout combined. The Conductor suggests nine public rooms with the Crew Mess and Survey Room linking Engine to Launch, a three-way Arrival and the clubhouse behind a curtain in the Old Store. Test the Mess alone if the survey bench belongs in Launch. This is a design proposal. No room, story change, activity move or artwork approved.
 
 A door count for seven plans verified that Power alone is inaccessible before Cargo Load. The combined plan retains all six public connections and gives Engine a three-door route to Launch avoiding Arrival. STDOORS in 048902c puts Power south of Navigation. KIS_ROOMS.nav.doors.power places the threshold on the right at (847,665). Check the painting, sign, tap and compass together. This is separate from the open Navigation–Launch wall report. Compare Tally steps, real pupil choices, paths around the ship, guest and classmate positions and differing secret states in a future playable candidate.
+
+## 19 December 2026 | Arrival Dock room study
+
+### KIS-01 and KIS-02 | Three doors, two knocks
+
+[Room study](../kis01/arrival/README.md) · [Design notebook](../kis01/README.md). Marc asked to continue the station design and keep it in the repository. First proposal only. Put the Crew Mess doorway beside the ship’s wing and the loose box outside the cross aisle. Jo’s two knocks can become a personal farewell if the child asks what they mean. The paper is clipped to the shuttle rail in this proposal, revising the earlier idea of catching it under the box. The ship remains at Arrival. No reward, room count, artwork or game change approved.
+
+A rough plan check used a 5-unit four-direction grid with 15 units of clearance in the 660 × 742 sketch. From the entry position and each of three doorways, the remaining sampled destinations were connected before and after the slide. The check excluded classmates and Kit. It does not establish contact, walking quality, sightlines, playability or comprehension.
+
+### KIS-03 | One code, different ways of counting
+
+At 048902c compare startLocker, the locker-specific array in the painted renderer, number feedback and tryLocker. The keypad says to read the sign and count on a miss. A typed wrong code says to count the stacked crates again. Both paths need to leave the clue available for independent discovery. Test the spoken and zoomed views too. The six possible row and column pairs yield five totals. Both 3 × 4 and 4 × 3 yield 12. Observe how the player decided. A correct answer alone is ambiguous. Keep answers, hints and array identity stable after a return.
