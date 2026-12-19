@@ -687,3 +687,9 @@ The pilot installed the Nova Shield, Standard Reactor, Standard Arsenal, Standar
 After testing one flight, remaining route buttons changed position. The pilot selected Azure by accident. They tested all five routes, identified two safe flights and chose Iris with nine units over Amber with six (95–114). KIS 07 keeps five positions, disables completed routes and retains the final comparison. Automated checks compared positions before and after one result at 1024 and 390 pixels wide. Check time, fatigue, label visibility and pupil reasoning at every stop on iPad.
 
 Opening the block quantity menu led to an accidental exit (145–147). The pilot returned to their saved bins and finished with single taps. Feedback recognised ten hundreds for one thousand. The private revision adds plus and minus controls, preserves the selector and numbers each bay task by the player's progress. The quantity controls, overdraw refusal, return and completion were exercised with touch. Keep the reading pause. Check whether pupils can use it, return to unfinished tasks, explain the regrouping and follow the cargo requirements without coaching. No finding is closed by this pass.
+
+## KIS 07 | Owner play after GitHub Pages release 048902c
+
+### KIS-01 | Walking, wall crossing and floating crates remain open
+
+Owner reports crates still floating, a wall crossing from Navigation to Launch Bay and cadet movement unlike Tally. Launch is inferred from dictation. The crate location is unconfirmed. Previous route checks tested the configured geometry. They did not establish visual agreement with the painting. See the [takeover](../kis01/TAKEOVER.md) for reproduction, proposed comparison and acceptance checks. Inspect ground contact, calibrate thresholds to the painted doors and compare the entire movement sequence with Tally before deciding on corrections. No new gameplay change or visual retest in this handoff. Preserve the separate TLY-23 report.

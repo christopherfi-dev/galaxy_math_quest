@@ -1,0 +1,30 @@
+# Take over KIS Station 07
+
+## First assignment
+
+Act as Conductor for Galaxy Math Quest. The immediate work is visual movement and grounding in KIS. Replay the owner’s three reports below before changing code. Compare the same actions in [Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) and [KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/). Keep the current demo as the before version. Work on a candidate and retest before updating the demo. Keep the main game and class service untouched.
+
+## Where the work is
+
+- Repository `christopherfi-dev/galaxy_math_quest`. On `codex/tally-build-07`, read the [register](../tally07/REVIEW_LOG.md) starting with its newest KIS entries, [role guide](../tally07/roles/README.md), [state](../tally07/roles/STATE.md), [conductor](../tally07/roles/conductor.md) and [comparison checklist](TALLY_PARITY.md). Read only the relevant specialist instructions for each pass. Older descriptions of KIS 02 are historical.
+- On Pages branch `claude/trusting-edison-vl78nc`, KIS 07 was published at `048902c80877b107cdb98a1eea1c03495ba662db` in `docs/kis-demo/index.html`. It is a working guest game with embedded KIS art. Compare the actual released Tally at `docs/tally-demo/index.html`. Fetch current heads and check for later work. The remote branch called `codex/kis-station-01` was still at KIS 02 when checked. Do not accidentally revert to it.
+- The editable source and full checks are in the private KIS 07 bundle, revision `560ec5597b81ed26c7b3dc8a9346bd2226341f0a`. In the previous workspace this was /workspace/build07. A new workspace may need the bundle attached. In a clone containing prerequisite `184c5d842dcd553f03cf5bd0795afdbbd8c38efb`, run `git bundle verify KIS-07-integration.bundle`, then `git fetch ./KIS-07-integration.bundle refs/heads/codex/kis-station-01:refs/heads/kis07-restored`. Create a new working branch from kis07-restored. Without the bundle, start the visual review from the published HTML. No need to wait for the old chat.
+- Edit `docs/next/index.html` on the restored candidate, keeping `prototypes/kis_station_sketch.html` identical. See `checks/kis01/README.md`. Build with `standalone.py` to a fresh file. The Pages version sets a guest title and version label and uses `../rooms/img/` for other shared art. Preserve guest progress, isolate changes to the demo and verify the actual Pages response, startup and reload. Always give the owner direct GitHub Pages play links.
+
+## Three open reports from the owner
+
+1. **Crates still float.** Room unspecified. Inspect the loose crate before and after pushing it, each layer of the Arrival Dock stack and Navigation cargo before and after loading. At both zoom levels examine the bottom opaque pixels, footprint, contact shadows, spacing, depth order and floor perspective. Compare with an object that looks grounded in Tally. Keep the separate Tally shadow finding TLY-23 open.
+2. **Navigation Bay to Launch Bay crosses a wall.** Launch is the assumed destination from dictation. Start by the chair, cargo scale and each entry. Tap the painted opening and its label separately. Record the approach, last frame, transition, first frame and step inside. Repeat in reverse. Overlay the painted opening, walkable area, obstacles and feet on frozen frames. Check the room coordinate conversion, target and transition before blaming any one of them. In KIS_ROOMS the Navigation exit is [460,502,457,636] and Launch return is [500,941,500,774]. Those values are leads, not a diagnosis.
+3. **The cadet does not walk like Tally.** Film matched short, long, diagonal and interrupted walks, turns, object approaches and exits. Compare actual foot contact, stepping, apparent speed relative to body height, perspective scaling, stops, camera and companion. Trace kisFeet, kisStepWalk, nearPaint and workshopView against the actual Tally movement and drawing functions. Reuse Tally behaviour where appropriate. The owner previously wanted a modest speed increase. Establish what feels different before tuning speed.
+
+Prior checks passed 1,449 computed routes per viewport and 16 directed crossings via door and label at 1024×768 and 390×760. Those checks can pass with a wrongly traced wall or a sliding sprite. Retain them, then add visual evidence at tablet size. Show paired before and after motion and state what still needs an iPad or pupil. Never close a finding from a code check alone.
+
+## How to work
+
+The owner’s current decisions, latest Tally register and original Chat total in Google Drive govern. Consult the relevant passage when a design decision is unclear. The Galaxy Math Quest Library recovery brief and record are secondary aids. Earlier Claude work and the original offline activities are examples. The full conversations are not required to begin movement work.
+
+Use one bounded question per pass. Specify the role, permitted evidence, student decision to protect, failure conditions, output and independent check. Begin with what a third grader sees, tries and understands. Separate observations, proposed causes and verified results. Use the Play, Systems and Audit instructions in sequence. Conserve tokens. Use a fresh blind player only when requested, with screen and controls alone. A developer test and AI play cannot certify pupil comprehension.
+
+KIS is planned flight training. No storm. Three activities per bay earn a part. A draw reveals its result before Fit it. Five fitted parts permit departure. Secrets stay optional. Offer Take or Leave for portable finds, preserve work on return, retain reading time and explain why quantities matter before expecting calculation. Preserve shared menus, settings, navigation and interaction with visible objects. At Tally the signal prompted investigation and a current later pulled the crew off course. The relationship and cause remain unknown.
+
+The blind run was KIS 06, all 15 activities and two of 24 secrets, ending at the timed belt. KIS 07 had targeted checks. Append evidence, reproduction, changes and remaining checks under existing IDs in the register. Update this handoff after the next verified build.

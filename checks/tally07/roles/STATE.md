@@ -1,3 +1,5 @@
+**KIS 07 takeover** — [Start here](../../kis01/TAKEOVER.md). The KIS 02 notes below are historical. Crates, Navigation to Launch and walking feel are open.
+
 # Current handoff · 17 December 2026
 
 **Latest work** — [KIS Station 02](https://github.com/christopherfi-dev/galaxy_math_quest/tree/014cc0f9dc83b7b24201318d2a74f49b806d2a60/checks/kis01) trials a painted Engine Bay and three related repairs on the KIS development branch. Start with the updated first-look assignment and review the purpose of each job before fixing controls or requesting art. E01 is the first Gemini trial. Keep the art order open until the walking and interaction checks on that image. All findings remain open. Real pupil, school iPad, multiplayer and return testing are outstanding. The live game is unchanged.
