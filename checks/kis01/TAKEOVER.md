@@ -38,3 +38,7 @@ Next candidate question: can the same cadet turn, take visible steps, pass the c
 ## Design process for the next pass
 
 Read [how Tally decisions were made](../tally07/REVIEW_LOG.md#19-december-2026--how-to-carry-tally-into-kis) before changing KIS labels or adding rooms. Compare the same small interaction in both stations. Record what the player saw, tried, could still decide and found on return. Check an unexpected but reasonable action. Show the result before scaling it up. Marc is open to expansion. First establish what happens in a room on an ordinary training day, what can be discovered there and why a cadet might return. No room count target. KIS 07 has no room named Control Room. Confirm the intended location before moving anything.
+
+## Crew and opening direction
+
+See [A working flight school](../tally07/REVIEW_LOG.md#19-december-2026--a-working-flight-school). Keep Project Second Home. Design the first person the cadet can meet, what that person is doing and what a second conversation can change. Sketch how the three Weapons activities could belong in different places while preserving choice of order and the physical target practice option. Compare the seven opening scenes with the dock and eventual first flight. The Gemini prompt pack is a draft. No new illustrations have been integrated.

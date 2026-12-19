@@ -1,3 +1,5 @@
+**KIS opening** — [A working flight school](../REVIEW_LOG.md#19-december-2026--a-working-flight-school) records the crew, conversation, training and illustration direction.
+
 **KIS design review** — [How to carry Tally into KIS](../REVIEW_LOG.md#19-december-2026--how-to-carry-tally-into-kis). Test what the cadet can discover as well as which controls they can find. Expansion remains open.
 
 **19 December 2026 · KIS 07 review** — [Comparison and next test](../../kis01/TAKEOVER.md#19-december-2026--first-comparison-complete-no-replacement-build). Pages 048902c remains the baseline. Movement, grounding, discovery and wording remain open under KIS-01–03.
