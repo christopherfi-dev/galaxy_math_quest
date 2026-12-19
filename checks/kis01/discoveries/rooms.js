@@ -1,6 +1,6 @@
 // A close-up storyboard. Coordinates below are for the paper model only.
 // Use the real room survey to author standing positions and painted doorways.
-const names={dock:'Arrival Dock',mess:'Crew Mess',survey:'Survey Room',launch:'Launch Bay',
+const names={dock:'Arrival Dock',mess:'Dining Hall',survey:'Survey Room',launch:'Launch Bay',
   engine:'Engine Bay',shield:'Shield Bay',weapons:'Weapons Bay',nav:'Navigation Bay',power:'Power Bay',club:'Trophy Room',tunnel:'Crawl Tunnel',store:'Old Store'};
 const jobs={
   calib:['Shield','Shield Calibration','Shield mat','Can you protect all five sides? Share all the tokens equally. How many go on each side?'],

@@ -1,5 +1,7 @@
 # Between flights • What will a cadet notice?
 
+[Independent playthrough and walking comparison](../crew-mess/walk/README.md) · [Current phone view](mustard-390.png). The picture trial now calls Crew Mess the Dining Hall. The fridge names the jar. Its place in the Bag changes only after hearing Kit wish for mustard. A player may leave, collect or keep it.
+
 [Room-by-room guide](field-guide/README.md) · [Linked mobile PDF](field-guide/KIS-rooms.pdf) · [Object inventory](field-guide/inventory.csv)
 
 ## A place in the picture

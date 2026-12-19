@@ -1,3 +1,5 @@
+**Dining Hall playtest** · [Unprompted discoveries and repeated taps](../../kis01/crew-mess/walk/README.md). Keep one Bag. The picture trial promotes the jar only after Kit speaks. The walking study tested three exits, a second cadet, a better mug position and the jar. Next observe the threshold and dialogue with a new player before art. KIS-01–03 remain open.
+
 **Crew and room review** · [12-location guide and 42 original object keys](../../kis01/discoveries/field-guide/README.md) · [Mug and photograph](../../kis01/discoveries/README.md). Breakfast before or after discovery, invitation deferred and Survey note changed in the picture trial. Keep real Tally movement, help and classroom evidence separate. Next check three Mess approaches with temporary positions and two cadets.
 
 **Room proposals** · [Placements](../../kis01/discoveries/ROOMS.md) · [Optional discovery](../../kis01/discoveries/README.md) · [First art brief](../../kis01/discoveries/ART.md). Preserve the chart route, graduation and separate story state. Test the shelf before committing to a Trophy Room. Validate Crew Mess paths and object states before a production art batch.

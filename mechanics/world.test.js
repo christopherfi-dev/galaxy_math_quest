@@ -353,3 +353,17 @@ test('both approaches to Navigation agree and the whole wide footprint is reserv
   link('survey','extra',0,1);
   assert.throws(()=>create(plan),/Overlapping map rooms/);
 });
+
+test('Bag shows the current world first without changing ownership or discovery order',()=>{
+  const {bagOrder}=require('./world.js');
+  const rows=[
+    {id:'pen',w:'tally'}, {id:'magnet',w:'kis'}, {id:'ruler',w:'tally',group:'quest'},
+    {id:'mustard',w:'kis'}, {id:'card',w:'kis'}
+  ];
+  const ids=w=>bagOrder(rows,w).map(x=>x.id);
+  assert.deepEqual(ids('kis'),['magnet','mustard','card','ruler','pen']);
+  rows[3].group='quest';
+  assert.deepEqual(ids('kis'),['mustard','magnet','card','ruler','pen']);
+  assert.deepEqual(ids('tally'),['ruler','pen','mustard','magnet','card']);
+  assert.deepEqual(rows.map(x=>x.id),['pen','magnet','ruler','mustard','card']);
+});

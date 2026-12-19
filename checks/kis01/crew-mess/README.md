@@ -1,5 +1,7 @@
 # A place at breakfast
 
+**Dining Hall** is the new working name. [First independent playthrough and walking tests](walk/README.md) · [Phone report](walk/Playtest.pdf). Older materials and the original study use Crew Mess. The jar now has a named choice. Recheck the lower doorway, dialogue and the choice of mug with a fresh player.
+
 [New linked room guide](../discoveries/field-guide/README.md) · [Remember the mug and invite Bea](../discoveries/README.md). The later picture trial exercises both discovery orders. The walking, reading and first-impression questions remain open.
 
 Marc chose B for KIS. Use short exchanges with optional questions. The scene and wording below are a proposal. The first question for a playtest is whether a child wants to return to something they chose.

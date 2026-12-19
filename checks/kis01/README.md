@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Dining Hall playtest** · [Independent review, comparison and repeatable trials](crew-mess/walk/README.md) · [Phone report](crew-mess/walk/Playtest.pdf) · [Fridge choice](discoveries/mustard-390.png). One Bag, no early hints. The older room guide calls it Crew Mess.
+
 **Room guide** · [12 locations and their interactions](discoveries/field-guide/README.md) · [13-page linked PDF](discoveries/field-guide/KIS-rooms.pdf) · [The fourth mug and the photograph](discoveries/README.md)
 
 **Room and art planning** · [15 job placements](discoveries/ROOMS.md) · [A card on the floor](discoveries/README.md) · [Gemini plan and first pack](discoveries/ART.md)

@@ -42,9 +42,13 @@ def run(browser,width,height):
     go('nav');tap('[data-go="power"]');assert e("s.room==='nav'")
     go('launch');spot('door');assert e("!s.unlocked")
     go('survey');spot('kit');press('What’s for lunch?');snap('lunch')
-    go('mess');spot('fridge');press('Leave');p.reload()
+    go('mess');spot('fridge');snap('mustard');press('No, leave it');p.reload()
     assert e('s.cold&&!held("mustard")')
-    spot('fridge');press('Take')
+    spot('fridge');press('Yes, take it')
+    p.reload()
+    spot('fridge')
+    assert e("s.pocket.filter(k=>k==='mustard').length===1")
+    assert p.get_by_role('button',name='Yes, take it',exact=True).count()==0
     go('survey');use('Mustard','kit');press('Not now');assert e("held('mustard')")
     use('Mustard','kit');press('Share');press('Leave');p.reload()
     assert e("!held('mustard')&&s.shared&&!held('string')")
@@ -111,7 +115,18 @@ def run(browser,width,height):
     go('mess');go('dock');go('shield');use('Magnet on string','well');press('Look at the key');press('Take')
     go('dock');go('nav');go('launch');use('Steel key','door');press('Go in')
     assert e("s.room==='club'&&!s.shared&&!s.scanned&&!s.taken.card")
-    go('launch');go('survey');go('mess');spot('fridge');press('Take');go('survey');use('Mustard','kit');press('Share')
+    go('launch');go('survey');go('mess');spot('fridge');press('Yes, take it')
+    def first_item():
+        tap('#bag')
+        label=p.locator('#actions button').first.inner_text()
+        press('Close')
+        return label
+    assert first_item()=='Magnet on string'
+    go('survey');spot('kit')
+    assert first_item()=='Magnet on string'
+    spot('kit');press('What’s for lunch?');p.reload()
+    assert first_item()=='Mustard'
+    use('Mustard','kit');press('Share')
     assert e("s.shared&&s.pocket.filter(k=>k==='string').length===1")
     assert not errors,errors
     p.close()

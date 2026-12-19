@@ -72,7 +72,10 @@ const title=k=>s.tied&&k==='magnet'?'Magnet on string':labels[k];
 const things={badge:'A dusty badge from the chest.',copy:'Three children, four mugs and a cooking pot.',magnet:'A small magnet. There’s a loop at the top.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
  chart:'A star chart. It has a thin edge.',key:'A little steel key. There’s a cup on it.',mustard:'A yellow jar of mustard.',keepsake:'A moon on the front. Two chairs and a cooking pot on the back.'};
 function bag(){
- const items=s.pocket.filter(k=>!s.tied||k!=='string');
+ const rows=s.pocket.filter(k=>!s.tied||k!=='string').map(id=>({
+   id,w:spec.id,group:id==='mustard'&&s.heardLunch&&!s.shared?'quest':'other'
+ }));
+ const items=GMQWorld.bagOrder(rows,spec.id).map(row=>row.id);
  say(items.length?'What would you like to look at?':'Your bag is empty.',[...items.map(k=>[title(k),()=>choose(k)]),['Close',idle]]);
 }
 $('bag').onclick=bag;
@@ -175,7 +178,11 @@ function touch(id){
     a.onkeydown=e=>{if(e.key==='Enter')check()};button('Open',check);button('Leave',idle);return}
  case 'fridge':
    if(!s.cold){s.cold=true;show()}
-   return s.taken.mustard?say('Cold milk and apples.'):offer(id,'Milk, apples and a jar of mustard.');
+   if(s.taken.mustard)return say('Cold milk and apples.');
+   return say('You see a jar of mustard. Do you want to take it?',[
+     ['Yes, take it',()=>{if(world.take(id)){show();say('You put the mustard in your bag.')}},true],
+     ['No, leave it',()=>say('You leave the mustard in the fridge.')]
+   ]);
  case 'mugs':return say('A star. A stripe. A moon. Three dots.',[['Look underneath',()=>say('The star mug says “Jo”. The one with dots says “Bea”.')],leave]);
  case 'mine':return mugChoice();
  case 'bea':return bea();
@@ -225,7 +232,7 @@ function touch(id){
  }
  }
 }
-function lunch(){say('“Cheese again. I wish I had some mustard.”',[['Can I see your drawing?',drawing],leave])}
+function lunch(){s.heardLunch=true;save();say('“Cheese again. I wish I had some mustard.”',[['Can I see your drawing?',drawing],leave])}
 function knot(){
  say('“Pull the loop and it comes undone. I can do it with one hand!”',[
    ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit opens the parcel. “Sure. Here you go.”')}],leave]);

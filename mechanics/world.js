@@ -311,7 +311,13 @@
     verifyRoutes(world,engine);
     return engine;
   }
-  const api={create,verifyRoutes,makeEngine};
+  // A view of already visible Bag rows. Keep discovery order inside each group.
+  // The host supplies known requests. Never infer one from a future puzzle.
+  function bagOrder(rows, currentWorld) {
+    const rank=row=>(row.w===currentWorld?0:2)+(row.group==='quest'?0:1);
+    return [...rows].sort((a,b)=>rank(a)-rank(b));
+  }
+  const api={create,verifyRoutes,makeEngine,bagOrder};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else root.GMQWorld=api;
 })(globalThis);
