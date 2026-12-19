@@ -28,3 +28,9 @@ Use one bounded question per pass. Specify the role, permitted evidence, student
 KIS is planned flight training. No storm. Three activities per bay earn a part. A draw reveals its result before Fit it. Five fitted parts permit departure. Secrets stay optional. Offer Take or Leave for portable finds, preserve work on return, retain reading time and explain why quantities matter before expecting calculation. Preserve shared menus, settings, navigation and interaction with visible objects. At Tally the signal prompted investigation and a current later pulled the crew off course. The relationship and cause remain unknown.
 
 The blind run was KIS 06, all 15 activities and two of 24 secrets, ending at the timed belt. KIS 07 had targeted checks. Append evidence, reproduction, changes and remaining checks under existing IDs in the register. Update this handoff after the next verified build.
+
+## 19 December 2026 | First comparison complete, no replacement build
+
+Read the [latest KIS-01 through KIS-03 findings](../tally07/REVIEW_LOG.md#19-december-2026--kis-07-and-tally-movement-comparison). The owner photos are in Drive with KIS 07 review sheets 01–05. Both released games were inspected. The private bundle was absent. Keep 048902c as the before version.
+
+Next candidate question: can the same cadet turn, take visible steps, pass the chair and cross the painted Navigation opening as convincingly as at Tally? Use the actual Tally walk frames and compare the complete movement at both zoom levels. Include cold image loads, reduced motion and a changed target. Check the reverse entrance and contact with furniture on a real iPad. Retain a separate discovery pass for the locker, robot and ship. No relocation of crates agreed. No change published.

@@ -1,3 +1,5 @@
+**19 December 2026 · KIS 07 review** — [Comparison and next test](../../kis01/TAKEOVER.md#19-december-2026--first-comparison-complete-no-replacement-build). Pages 048902c remains the baseline. Movement, grounding, discovery and wording remain open under KIS-01–03.
+
 **KIS 07 takeover** — [Start here](../../kis01/TAKEOVER.md). The KIS 02 notes below are historical. Crates, Navigation to Launch and walking feel are open.
 
 # Current handoff · 17 December 2026
