@@ -466,6 +466,78 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey in ('plugs','plug-direct'):
+            direct=opts.journey=='plug-direct'
+            cards=e('S.cards.length')
+            go('shield');go('engine');photo('before')
+            desk=p.locator('#engineDesk')
+            def fits():
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+            def bench(label='Keep counting'):
+                touch('core');btn(label);fits()
+            def visible():
+                return desk.evaluate('''el=>[
+                  [...el.querySelectorAll('.engineSocket')].map(b=>[b.dataset.socket,b.ariaLabel,b.ariaPressed]),
+                  [...el.querySelectorAll('.plugChoice')].map(b=>[b.ariaLabel,b.ariaPressed]),
+                  el.querySelector('.engineLamp').innerText]''')
+            def plug(i,n):
+                desk.locator('.plugChoice').nth(i).tap()
+                desk.locator('.plugDigits').get_by_role('button',name=str(n),exact=True).tap()
+            def mark(i):
+                desk.locator('.engineSocket').nth(i).tap()
+            def state():
+                return e('rehearsal.story.plugs')
+            bench('Look inside');photo('open')
+            first=visible();names=['Diamond','Circle','Triangle','Square']
+            counts=[sum(label.startswith(name) for _,label,_ in first[0]) for name in names]
+            assert len(set(counts))==4 and all(2<=n<=7 for n in counts),counts
+            print('Counts from labelled sockets',counts)
+            if not direct:
+                mark(0);mark(1);mark(0)
+                assert state()['marks']==[int(first[0][1][0])] and state()['order']==[None]*4
+                plug(2,3);photo('draft')
+                before=state();view=visible()
+                btn('Back to the room');photo('standing')
+                go('mess');go('engine');bench()
+                assert state()==before and visible()==view
+                p.keyboard.press('Escape');p.reload(timeout=45000);reset();room('engine')
+                bench();photo('reload')
+                assert state()==before and visible()==view
+                print('After travel and reload',before['marks'],before['order'],before['active'])
+                btn('Hide marks')
+                assert state()['covered'] and all(x[2]=='false' for x in visible()[0])
+                btn('Show marks');assert visible()==view
+                btn('Test plugs')
+                assert not state()['attempts']
+                for i,n in enumerate(counts):plug(i,n+[-1,1,0,0][i])
+                btn('Test plugs');photo('mixed');fits()
+                saved=state();mixed=visible()
+                assert not saved['lit'] and not saved['attempts'][0]['helped']
+                assert [x[1] for x in mixed[0]].count('Diamond socket, empty')==1
+                assert desk.locator('.extras svg').count()==1
+                btn('Help');photo('help');fits()
+                assert visible()==mixed
+                btn('Back to the room');photo('partial-wall')
+                bench();assert visible()==mixed
+                plug(0,counts[0]);btn('Test plugs');photo('extra')
+                assert state()['attempts'][1]['helped'] and not state()['lit']
+                plug(1,counts[1])
+            else:
+                for i in [3,1,0,2]:plug(i,counts[i])
+                assert not state()['marks'] and not state()['lit']
+            btn('Test plugs');photo('fit');fits()
+            assert state()['lit'] and all('plugged' in label for _,label,_ in visible()[0])
+            assert desk.locator('.plugDigits').is_hidden()
+            assert state()['attempts'][-1]['helped']!=direct
+            print('Orders',state()['attempts'])
+            btn('Back to the room');photo('on')
+            assert 'test light is on' in p.locator('#log .new').inner_text()
+            p.reload(timeout=45000);reset();room('engine');bench('Look back')
+            assert state()['lit'] and visible()[2]=='Light on'
+            btn('Back to the room')
+            go('shield');go('dock')
+            assert e('S.cards.length')==cards
         elif opts.journey in ('target','target-other','target-time'):
             cards=e('S.cards.length')
             go('shield');go('weapons');photo('bay')
@@ -782,7 +854,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)

@@ -1,0 +1,13 @@
+room dock
+room shield
+room engine
+Counts from labelled sockets [3, 6, 4, 2]
+room mess
+room engine
+room engine
+After travel and reload [11] [None, None, 3, None] 2
+Orders [{'order': [2, 7, 4, 2], 'helped': False}, {'order': [3, 7, 4, 2], 'helped': True}, {'order': [3, 6, 4, 2], 'helped': True}]
+room engine
+room shield
+room dock
+PASS plugs

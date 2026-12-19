@@ -72,6 +72,7 @@ function drawFurniture(id,host) {
    const [x,y,w,h]=layout[id][key];
    let symbol=key==='battle'||key==='grid'?shieldFace(key):art(type,s);
    if(key==='board')symbol=wireBoardFace();
+   if(key==='core')symbol=engineFace();
    if(key==='target')symbol=targetFace();
    if(key==='model')symbol=modelFace();
    if(key==='racks')symbol=rackFace();

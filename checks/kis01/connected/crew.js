@@ -6,6 +6,7 @@ const cast={
    ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
  engine:{name:'Pip',look:2,x:1100,question:'“My tin rolled away again.”',answers:[
    ['What was inside?', '“Bolts. Now I have to find them all.”'],
+   ['What about the light?',()=>plugs.lit?'“It’s on! Every plug fits. Now I can check the pipes.”':'“The sockets need plugs. I count one shape at a time.”'],
    ['What are the pipes for?', '“The engine gets hot. Water in the pipes cools it.”']]},
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
@@ -57,6 +58,6 @@ function greet(){
  engine.walkTo(x,nose?918:person.y,()=>{
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
-   tSay(crew.name+' '+crew.question,[...crew.answers.map(([q,a])=>[q,()=>tSay(a)]),['Leave',()=>{}]]);
+   tSay(crew.name+' '+crew.question,[...crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]),['Leave',()=>{}]]);
  });
 }

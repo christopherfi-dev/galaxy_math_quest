@@ -75,7 +75,7 @@ def build(client=None,images=IMAGES):
     '''
     adapter+='const targetTemplate='+json.dumps('<style>'+css+'</style>'+main)+';'
     adapter+='\n'.join((target/f).read_text() for f in ('rules.js','wall.js'))
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','target.js','connect.js'))
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','target.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html
 if __name__=='__main__':
