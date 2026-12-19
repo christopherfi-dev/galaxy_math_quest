@@ -34,3 +34,7 @@ The blind run was KIS 06, all 15 activities and two of 24 secrets, ending at the
 Read the [latest KIS-01 through KIS-03 findings](../tally07/REVIEW_LOG.md#19-december-2026--kis-07-and-tally-movement-comparison). The owner photos are in Drive with KIS 07 review sheets 01–05. Both released games were inspected. The private bundle was absent. Keep 048902c as the before version.
 
 Next candidate question: can the same cadet turn, take visible steps, pass the chair and cross the painted Navigation opening as convincingly as at Tally? Use the actual Tally walk frames and compare the complete movement at both zoom levels. Include cold image loads, reduced motion and a changed target. Check the reverse entrance and contact with furniture on a real iPad. Retain a separate discovery pass for the locker, robot and ship. No relocation of crates agreed. No change published.
+
+## Design process for the next pass
+
+Read [how Tally decisions were made](../tally07/REVIEW_LOG.md#19-december-2026--how-to-carry-tally-into-kis) before changing KIS labels or adding rooms. Compare the same small interaction in both stations. Record what the player saw, tried, could still decide and found on return. Check an unexpected but reasonable action. Show the result before scaling it up. Marc is open to expansion. First establish what happens in a room on an ordinary training day, what can be discovered there and why a cadet might return. No room count target. KIS 07 has no room named Control Room. Confirm the intended location before moving anything.
