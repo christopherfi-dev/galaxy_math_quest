@@ -48,6 +48,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Ammo Count](../weapons/README.md) · [Phone PDF](2026-12-19-racks/KIS-Picture-Review.pdf) · [First walk](2026-12-19-racks/before/KIS-Racks-first.html) · [Revised guest at 7420c9e](2026-12-19-racks/KIS-Racks.html) · [Tests](2026-12-19-racks/evidence/) · [Checksums](2026-12-19-racks/files.tsv). The shelf and close-up keep the same spare counters. The first pass hid some behind the cadets. The combined offline build passed the three interrupted activity checks.
 
+## 19 December 2026 · Can I afford to wait?
+
+[Four lights](../weapons/targets/README.md) · [Offline trial](2026-12-19-targets/Quick-Targets.html) · [Phone example](2026-12-19-targets/Quick-Targets.pdf) · [Evidence](2026-12-19-targets/evidence/) · [Checksums](2026-12-19-targets/files.tsv). A six-second clock and one refresh put a cost on waiting. One seeded wall at 30 allowed two immediate finishes and a gamble that happened to work. Trial only.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

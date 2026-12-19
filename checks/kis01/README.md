@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Target Practice trial at `a19bd61`** · [Three possible endings](weapons/targets/README.md) · [Phone PDF](archive/2026-12-19-targets/Quick-Targets.pdf) · [Standalone wall](archive/2026-12-19-targets/Quick-Targets.html). Separate from the seven working activities in the walk.
+
 **Weapons Bay at `7420c9e`** · [Phone picture review](archive/2026-12-19-racks/KIS-Picture-Review.pdf) · [Ammo Count pictures and notes](weapons/README.md) · [Offline walk](archive/2026-12-19-racks/KIS-Racks.html) · [Continue here](TAKEOVER.md)
 
 **Power Bay at `bedc2d5`** · [Player observations and pictures](power/CIRCUIT.md) · [Offline walk](archive/2026-12-19-circuit/KIS-Circuit.html) · [Resume as Conductor](TAKEOVER.md)

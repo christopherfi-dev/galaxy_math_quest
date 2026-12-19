@@ -962,3 +962,9 @@ At bedc2d5 Conductor rechecked the revised guest in [two tablet orientations and
 **KIS-02 and KIS-03 remain open.** A [pinned handler comparison](../kis01/weapons/README.md) reproduced two lost spare counters on both Leave and reload. The first guest saved them but the pilot covered the middle rack. The revised guest at 7420c9e raises the shelf, moves the stopping point back and places Nia beside the model she talks about. The player decides when to lock the racks. Submitted attempts retain the help state at that time.
 
 Conductor checked [both tablet sizes and the three interrupted activities](../kis01/archive/2026-12-19-racks/evidence/) with scripted touch and pictures. The wrong spare could be removed while the right spare stayed. [Phone review](../kis01/archive/2026-12-19-racks/KIS-Picture-Review.pdf). The earlier independent AI player saw Power Bay only. Observe whether a pupil can locate a spare on the wall and explain the change from even to odd. KIS-01 also stays open. Next try the Target Practice stopping decision.
+
+## 19 December 2026 | Can I wait for a 1 at 39?
+
+**KIS-03 remains open.** Marc questioned repeated shots at a fixed location, unlimited waiting and an automatic rescue after passing up a winning throw. [The standalone wall at a19bd61](../kis01/weapons/targets/README.md) offers four changing digits, six seconds to act and one refresh per round. The player chooses when to stop. A fresh six seconds after a hit gives no extra refresh. The clock ends before answer entry.
+
+Conductor checked three screen sizes, a reload and a timeout on each side of a hit. A seeded example reached 32, 38 or 40 from the same turn at 30. The 40 path needed a lucky refresh. No pupil or independent play observation here. Compare deliberate choices with hurried taps. Retain the existing physical and optional bounce decisions for integration. KIS-01 and KIS-02 stay open too.

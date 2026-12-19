@@ -1,6 +1,12 @@
 # Take over KIS Station 07
 
-## Current Weapons Bay study · 19 December 2026
+## Current Target Practice question · 19 December 2026
+
+[Decision record and tests](weapons/targets/README.md) · [Phone example](archive/2026-12-19-targets/Quick-Targets.pdf) · [Standalone wall](archive/2026-12-19-targets/Quick-Targets.html)
+
+Marc wants fast choices on four moving numbers and a strict limit on waiting. At `a19bd61` the trial offers six seconds to shoot or stop and one automatic refresh for the entire round. The next timeout ends it. Offer a fair shot before crossing 32. No automatic rescue at 39. Test these proposed settings against untimed practice. Watch whether children consider an earlier choice or chase the biggest digit. Keep the hit list, manual stop and time to add. The trial is separate. The connected walk remains at `7420c9e` below. Preserve existing accurate throws, optional bounce, physical task and shared controls. KIS-01–03 stay open. Save every deliverable to the verified development branch. No Pages or classroom changes.
+
+## Previous Weapons Bay study · 19 December 2026
 
 [Phone review](archive/2026-12-19-racks/KIS-Picture-Review.pdf) · [Exact guest](archive/2026-12-19-racks/KIS-Racks.html) · [Evidence](weapons/README.md) · [Seven of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
