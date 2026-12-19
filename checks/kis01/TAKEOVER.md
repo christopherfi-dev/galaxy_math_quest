@@ -1,5 +1,32 @@
 # Take over KIS Station 07
 
+## Resume here · 19 December 2026
+
+**Suggested starting message for a new thread**
+
+> Take over Galaxy Math Quest as Conductor on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07`. Read `AGENTS.md`, `WORLD_DESIGN.md` and the current section of `checks/kis01/TAKEOVER.md`. Follow the linked review and role instructions. Continue the first five minutes at the Arrival Dock from the existing draft and connected walk. Compare a child who explores with one who walks straight past Jo. Show what remains the child's choice. Maintain the register and handoff. Keep the published games unchanged.
+
+**Current evidence** · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Build the connected study](connected/README.md) · [Reusable process](../../WORLD_DESIGN.md)
+
+The Pages games are references. At review commit `83187c7`, the local study uses the Tally guest for nine public rooms and three hidden locations. Cargo Load and Weapons Coding are playable. The remaining 13 jobs have prompts. Neither the art nor the roaming stand-ins represent final production. Rebuild from the linked instructions without relying on a previous thread's download. For a release fix see **Where the work is** below for the separate editable source. Keep KIS-01–03 open.
+
+**Proposed next design pass** · Stage 1, the Arrival Dock. This is a design and observation plan. No pupil has validated the new layout. Reuse the [first draft](arrival/README.md), [crew routines](DAY_AT_KIS.md), [room inventory](discoveries/field-guide/README.md), [job moves](discoveries/ROOMS.md) and [decisions to preserve](STATION_DESIGN.md). Keep Earth’s need for explorers, ship naming, Skip, five systems, choice of activities and part decisions. Five minutes is an observation window, never a timer for children.
+
+| Try this route | What to record |
+|---|---|
+| Talk to Jo, ask about the first ship, leave and return | What does the cadet learn voluntarily? Can they end the exchange and recognise the later photo clue? |
+| Walk past Jo and go straight to the Dining Hall, Shield Bay or Navigation | Can they walk through the visible opening, come back, and still talk to Jo or inspect the ship? Check Skip separately in the opening design. |
+| Touch the locker first, guess, then inspect the note and stack | Keep the clue separate. Can a child tell which boxes count and explain the rows? Does a wrong guess allow another try? |
+| Inspect the ship or push the loose crate first | Can they leave the mat alone? Can they return to the dark steps later? Check contact with the floor and the path around the crate. |
+
+**Resolve differences before commissioning art.** Earlier plans call the Dining Hall “Crew Mess”. The Arrival draft places Pip in Shield Bay with a rolling lid. The [walking study](connected/crew.js) places Pip in Engine Bay. Compare which story a returning child can follow. The scripted arrival, vent, wrench and passing Kit in the draft are design ideas to compare with the [current room](connected/layout.js). Do not assume the connected study implements the whole opening.
+
+**Leave behind** one updated Arrival room record using the [template](../../WORLD_DESIGN.md#copy-this-record-for-each-room), a sketch of the approaches, the exact short lines and optional replies, a comparison against Tally and any untested cases. Keep an unprompted iPad walk with a pupil outstanding until observed. Then repeat room by room, complete the maths, test independently, prepare one Gemini art trial and integrate against Tally. The room count and activity count belong to this study. Other worlds can use the same process with their own needs.
+
+## Earlier handoffs and evidence
+
+The entries below preserve earlier assignments and open findings. Use the current section above for the next design comparison.
+
 **Connected walk** · [Build, evidence and next observations](connected/README.md). Start with the cadet map. The teacher sheet reveals an optional route inspired by pupil reactions to the Tally vent. Observe a pupil using both routes before final room art. Cargo and the odd-number lock work in this trial. Keep KIS-01–03 open and retain both released games.
 
 **Recheck completed** · [Results and repeatable builds](crew-mess/walk/RETEST.md). Use `--play` for the current walking study. A fresh AI player could cross all three exits in one tap each. Keep the question with its choices, the illustrated Bag and the camera story. The separate picture trial now has a working Launch lock. Next compare connected KIS 07 and Tally paths, and observe the new layout with pupils before a room art batch. KIS-01–03 remain open.

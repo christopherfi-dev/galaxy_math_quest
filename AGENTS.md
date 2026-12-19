@@ -1,5 +1,7 @@
 # Galaxy Math Quest
 
+For world design or handoff work, use [the repeatable design process and room template](WORLD_DESIGN.md) alongside the role instructions below. For KIS, start with the current section of the [KIS handoff](checks/kis01/TAKEOVER.md). Keep proposals, prototype evidence and release decisions distinct.
+
 For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Verify mechanics with the two-room example before starting world or character production. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.
 
 For **Tally Station** or a **GMQ role** assignment on this branch, start with

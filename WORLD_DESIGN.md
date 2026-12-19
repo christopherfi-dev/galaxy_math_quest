@@ -1,0 +1,80 @@
+# How to design a Galaxy Math Quest world
+
+[Resume KIS](checks/kis01/TAKEOVER.md) · [Shared mechanics and tests](WORLD_MECHANICS.md) · [Permanent review register](checks/tally07/REVIEW_LOG.md) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
+
+A child who has played Tally should already know how to walk, talk, open the Bag and go through a door. Give them something new to figure out once they get there. The best evidence is what they try on their own, what they can explain and what they remember on a second visit.
+
+## Start a fresh thread
+
+Open `christopherfi-dev/galaxy_math_quest` on `codex/tally-build-07`. Use the current branch head and record its commit. This is the review branch. The published game, a local study and the editable release source can all differ. Identify which one you are looking at before drawing conclusions.
+
+1. Read [AGENTS.md](AGENTS.md), the [register](checks/tally07/REVIEW_LOG.md), [role guide](checks/tally07/roles/README.md), [current state](checks/tally07/roles/STATE.md) and the assigned role. The [Conductor](checks/tally07/roles/conductor.md) coordinates decisions and evidence.
+2. Read the world's current handoff. Find the last verified work, the unresolved findings and the next question. Distinguish **owner decision**, **proposal**, **observed behaviour** and **unknown**. Check original decisions when records conflict. A working experiment confers no release approval.
+3. Name the choice the child should still have. Try that action in Tally and the candidate. Record what was visible before the tap, where the cadet stood, the response, what could be declined and what changed on return. Try a reasonable action the designer did not expect. Use the [comparison checklist](checks/kis01/TALLY_PARITY.md).
+4. For a new world, write a short playable day in words first. Why are we here? What goes on while we are elsewhere? Draw the public routes, secret routes and job locations separately. Try more than one route. Prove the [two-room example](WORLD_MECHANICS.md) and a connected walk with temporary scenery before committing to artwork. A returning team can reuse existing evidence for unchanged parts.
+
+Preserve Tally's walking, camera, doors, menus, reading time, help, Bag and recovery. Check refusal, interruption, reload, setbacks and return where applicable. Record missing shared behaviour explicitly. Keep room-specific stories, gates and clues in the world without forking the walker. The [KIS walk](checks/kis01/connected/README.md) shows how to assemble and test a study.
+
+## Repeat these five stages
+
+Work on one small interaction at a time. If a later check fails, return to the earliest decision that caused it. Keep the evidence of why it failed.
+
+### 1. Give each room a life
+
+Start with an ordinary day. What is someone busy doing? What can a child notice before reading? Offer short, optional questions and a way to leave. Show change on a second visit. Let the child walk past people, inspect ordinary things, take or decline an object and discover its use before or after meeting its owner. Keep exits legible and puzzle solutions off permanent labels.
+
+Draw the route a curious child takes and the route a hurried child takes. Keep optional secrets out of the starting map. Pupils enjoyed the Tally vent because they found a faster way to the observatory. In KIS, moving paper hints at a ladder. Another world might reward curiosity with a different route, a story or a changed conversation. Test whether the main journey still works when the secret is missed.
+
+**Save** a room record using the template below, a marked floor plan for the team and a spoiler-free student view. Walk it with temporary objects and a second cadet. Record both what the child can do now and what remains in the script.
+
+### 2. Make the maths do a job
+
+For each activity, identify the skill, the quantity or relationship visible in the room, the action the child chooses and the consequence in the world. Separate the room containing the task from the system that earns credit. Keep physical alternatives, the choice of order, help, retries and saved partial work where the design calls for them.
+
+For example, in Navigation the child packs seven crates, includes both starred crates and makes 30 tons. The lift can then move. Ask how they knew the load would work. Someone might open the lift by guessing. Try a changed example and listen for the strategy. If the task can be completed while ignoring the maths, record the shortcut and revise the interaction.
+
+**Save** a job list with stable IDs, room, credit, prompt, student action, incorrect attempt, retry, resume state and observable reasoning. Identify previews separately from playable tasks. See [KIS foundations](checks/kis01/FOUNDATIONS.md) and [placement decisions](checks/kis01/discoveries/ROOMS.md).
+
+### 3. Watch a fresh player
+
+Use a fresh save. Give the player the ordinary starting screen. Withhold code, solutions, the teacher map and the author's expected route. If using an independent reviewer, describe their actual access. Give them time before asking, “What caught your eye?” or “Can you show me another way back?” Log the first tap, hesitation, misread words, guesses, help, choices and return visit. Keep observations anonymous.
+
+Compare that journey with the planned one. Repeat with different discovery orders, an ignored clue, a refusal, a wrong answer, a reload and two cadets with different progress. Repair a specific failure and repeat the failed action. Keep automated checks, AI observations, physical tablet observations and pupil evidence separate. A passing tap at the centre of a box leaves the visible edge untested.
+
+**Save** the exact revision, device or viewport, steps, observed result, open questions and retest under the same finding ID. Record who tested which version. Keep unobserved pupil outcomes open.
+
+### 4. Prepare Gemini artwork
+
+Start with one room whose layout survived the walk. Supply the story purpose, palette, reference scale, camera, door openings, standing points, clear floor, occlusion order and required object states. Separate the empty background from movable objects, people and text. List filenames, dimensions, transparency, ground contact and the change between states. Include the opening scenes when continuity requires it.
+
+Review one character in the room at game size before requesting the other directions, walking frames and work poses. Check one changed prop against both views. Record which prompt and result were accepted before expanding the batch. See the [draft KIS art plan](checks/kis01/discoveries/ART.md).
+
+**Save** the brief, asset list, reference images, prompts and review status. Identify draft, selected and integrated art separately.
+
+### 5. Integrate and compare again
+
+Repeat the same routes against Tally with the final paintings. Watch the full crossing both ways. Check feet, shadows, door frames, crate bases, consistent character scale, nearby wall taps, zoom, portrait and landscape. Compare reading, Bag use, return visits and recovery. A valid path can still look like walking through a wall.
+
+Play from arrival to departure, including a detour, a skipped conversation and a resumed activity. Check story continuity, earned credit and voluntary decisions. Revisit altered scenes on an iPad with a pupil when available. Preserve the previous playable build and keep publication separate until authorised.
+
+**Save** comparison frames, reproducible checks, remaining defects, the tested commit and the links to the actual playable versions.
+
+## Copy this record for each room
+
+| Field | What the next thread needs |
+|---|---|
+| Room, revision and status | Purpose, evidence links, decisions, proposals and unresolved conflicts |
+| Arrival | What a child sees, first possible taps, what happens if they walk straight out |
+| People | Current work, optional questions, leaving, later conversation and another cadet |
+| Objects | Look, take or leave, use, wrong target, changes, Bag order and return state |
+| Routes | Visible doors, approach and return points, optional clue, route without the secret |
+| Maths | Task ID, credit, reasoning, wrong attempt, help, retry, interruption and resume |
+| Words and art | Short child-facing wording, optional detail, visual change, assets still needed |
+| Evidence | Tally comparison, unexpected action, failed attempt, fix, retest, who observed it |
+| Handoff | Next smallest question, what would change the decision, existing IDs and links |
+
+## Leave a usable handoff
+
+Append findings to the [register](checks/tally07/REVIEW_LOG.md). Update the world's current handoff and [shared state](checks/tally07/roles/STATE.md). Link the working files, commands, tested revision and limitations. Keep the old findings and mark superseded next steps as history. Record what was actually pushed and where. Preserve relevant decisions and reasons without copying a whole private chat.
+
+**A fresh thread should be able to answer four questions from the repository.** What can I play? What has the owner decided? What remains uncertain? What is the next small comparison I can run without changing the release?

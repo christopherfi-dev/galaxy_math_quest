@@ -1,3 +1,5 @@
+**KIS design handoff** · [Resume the Arrival Dock comparison](../../kis01/TAKEOVER.md) · [Process and room template](../../../WORLD_DESIGN.md). Connected study at `83187c7`. Compare the curious and walk-past routes. Pip's placement is unresolved. The five-stage plan is a proposed sequence. Keep the open evidence and release boundaries below.
+
 **Connected KIS walk** · [Evidence, build and map](../../kis01/connected/README.md). One Tally guest controls all nine public rooms and three discoveries. Test the optional ladder with pupils before giving directions. Check feet and door edges on iPad. The two playable jobs and temporary scenery do not close KIS-01–03. No publication or art approval.
 
 **Earlier review** · [Walking room follow-up and picture trial](../../kis01/crew-mess/walk/RETEST.md). A fresh player used all three exits without a map. Later fixes for water and the Bag picture have only engineering checks. KIS-01–03 and the live Navigation–Launch comparison remain open. No publication or art approval.
