@@ -8,7 +8,164 @@ from playwright.sync_api import sync_playwright
 from preview import CSP, HERE, IMAGES, asset, build
 
 
-def exercise(browser, html, images, width, height):
+def item_journey(page, tap, room, read, verify, wait, captures):
+    e = page.evaluate
+    width = page.viewport_size['width']
+
+    def capture(name):
+        if captures:
+            captures.mkdir(parents=True, exist_ok=True)
+            time.sleep(.4)
+            page.screenshot(path=captures/f'{width}-{name}.jpg', quality=88)
+
+    def location(expected):
+        actual = e("""[...invAll().filter(x=>x.id==='tp:lantern').map(()=>'bag'),
+                    ...TS().placed.map(p=>p.at||p.how),...TS().handed.map(p=>p.at)]""")
+        assert actual == [expected], (expected,actual,e('document.body.innerText.slice(-300)'))
+        verify('TS().pocket.includes("pass") && TS().taken.lantern')
+
+    def bag(verb):
+        tap('#packBtn')
+        tap('[data-inv="tp:lantern"]')
+        wait(200)
+        verify('document.querySelector(".invbig").naturalWidth>0')
+        if e('TS().room==="labhall"'):
+            verify('!document.querySelector("[data-iv=give]")')
+        if verb=='put':
+            capture('bag')
+        tap('[data-iv='+verb+']')
+
+    def reload(title):
+        page.reload()
+        wait(750)
+        read(title)
+
+    verify('''Array.from(document.querySelectorAll('[data-room=labdock] img')).some(
+        i=>i.src.includes('cadet_2_front') && i.naturalWidth && i.getBoundingClientRect().width>0)''')
+    capture('start')
+    room(760,355,2800)
+    read('tucked')
+    tap('#toy button')
+    read('in your bag')
+    room(555,307)
+    read('top crate')
+    tap('#toy button:last-child')
+    read('come back')
+    verify('!TS().taken.lantern && !!document.querySelector("[data-loose=lantern]")')
+    room(555,307)
+    read('top crate')
+    tap('#toy button')
+    read('in your bag')
+    location('bag')
+    verify('!document.querySelector("[data-loose=lantern]")')
+    bag('put')
+    verify('!$("aim").hidden')
+    tap('#aim')
+    verify('!targetItem')
+    location('bag')
+    bag('put')
+    room(650,650,500)
+    read('cockpit is shut')
+    location('bag')
+    print('take, leave, cancel and unsupported target passed')
+    room(1000,300,3700)
+    read('Practice Hall')
+    e("act('put the lantern under the left bench')")
+    read('instead')
+    location('bag')
+    e("act('put lantern on bench')")
+    read('Which one')
+    tap('#toy button:last-child')
+    location('bag')
+    bag('put')
+    room(480,482,2800)
+    read('on the left bench')
+    location('bench')
+    verify('!document.querySelector("[data-room=labdock] [data-loose]")')
+    room(1000,952,3800)
+    read('Training Dock')
+    reload('Training Dock')
+    location('bench')
+    room(1000,300,3600)
+    read('Practice Hall')
+    verify('document.querySelector("[data-room=labhall] [data-loose] img").naturalWidth>0')
+    capture('left')
+    tap('[data-room=labhall] [data-loose]')
+    read('You left')
+    tap('#toy button')
+    wait(2800)
+    read('back in your bag')
+    location('bag')
+    bag('put')
+    room(1340,415,3700)
+    read('on the right bench')
+    location('bench2')
+    reload('Practice Hall')
+    location('bench2')
+    verify('''(()=>{
+        const lamp=document.querySelector('[data-room=labhall] [data-loose]').getBoundingClientRect();
+        const player=rehearsal.engine.cadetEl()[TS().face].getBoundingClientRect();
+        return lamp.left>player.right || lamp.right<player.left;
+    })()''')
+    capture('right')
+    tap('#acts')
+    verify('document.querySelector("#side").innerText.includes("Pick up a lantern")')
+    # Tally puts the recovery shortcut immediately before the command toggle.
+    tap('#flightDock + div button')
+    wait(1500)
+    read('back in your bag')
+    location('bag')
+    print('wrong relation, ambiguity, both benches, cross-room reload and retrieval passed')
+    room(1000,952,3900)
+    read('Training Dock')
+    room(1280,750,1900)
+    bag('drop')
+    read('down')
+    reload('Training Dock')
+    location('floor')
+    room(1000,700,1800)
+    tap('[data-room=labdock] [data-loose]')
+    read('You left')
+    tap('#toy button')
+    wait(2000)
+    read('back in your bag')
+    location('bag')
+    bag('use')
+    room(1450,445,500)
+    read('Choose Put or Give')
+    location('bag')
+    for decision in ('cancel','reload','accept'):
+        bag('give')
+        room(1450,445,2800)
+        read('Give the lantern')
+        location('bag')
+        if decision=='cancel':
+            tap('#toy button:last-child')
+            location('bag')
+        elif decision=='reload':
+            reload('Training Dock')
+            verify('!widget && !targetItem')
+            location('bag')
+        else:
+            capture('give')
+            tap('#toy button')
+            read('keeps the lantern')
+    location('helper')
+    reload('Training Dock')
+    location('helper')
+    verify('document.querySelectorAll("[data-loose=lantern]").length===1 && document.querySelector("[data-carried] img").naturalWidth>0')
+    capture('held')
+    room(1450,445)
+    read('holding your lantern')
+    tap('#toy button')
+    wait(1800)
+    read('back in your bag')
+    location('bag')
+    verify('!document.querySelector("[data-loose=lantern]")')
+    print('drop, recovery, use, cancelled and interrupted handoff, give, return passed')
+
+
+def exercise(browser, html, images, width, height, items=False, captures=None):
     page = browser.new_page(viewport=dict(width=width, height=height), has_touch=True)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)[:180]))
@@ -70,6 +227,10 @@ def exercise(browser, html, images, width, height):
 
     print(width, height, 'starting', errors)
     read('Training Dock')
+    if items:
+        item_journey(page, tap, room, read, verify, wait, captures)
+        page.close()
+        return
     verify("rehearsal.engine.WORLD==='station' && rehearsal.engine.ALIVE.mode==='drawn'")
     verify("['packBtn','calls','clueBtn','acts','moreBtn','deckMap'].every(id=>$(id).offsetWidth)")
     zoom = '.deck-zoom:not(#deckMap)'
@@ -131,7 +292,7 @@ def exercise(browser, html, images, width, height):
     tap('#toy button')
     read('in your bag')
     tap('#packBtn')
-    verify('widget.kind==="inv" && invAll().length===1 && invAll()[0].name==="flight pass"')
+    verify('widget.kind==="inv" && invAll().length===1 && invAll()[0].name==="Flight pass"')
     tap('#leave')
     print('walk, lock, leave, take and bag passed')
     e("act('look at the back door')")
@@ -184,10 +345,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--client', type=Path)
     parser.add_argument('--images', type=Path, default=IMAGES)
+    parser.add_argument('--items', action='store_true', help='Run the item journey instead')
+    parser.add_argument('--captures', type=Path)
     args = parser.parse_args()
     html = build(json.loads((HERE/'example.json').read_text()), args.client)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=shutil.which('chromium'))
         for w, h in [(1024, 768), (768, 1024)]:
-            exercise(browser, html, args.images, w, h)
+            exercise(browser, html, args.images, w, h, args.items, args.captures)
         browser.close()

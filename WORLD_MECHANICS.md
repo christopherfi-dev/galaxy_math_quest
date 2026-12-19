@@ -62,6 +62,18 @@ The host supplies those three callbacks and mounts the dock once. See the workin
 6. The map derives adjacent cells from reciprocal exits on a single compass grid. Use a Tally `icon` key per room. Set `mapHidden: true` to omit an undiscovered room and its links on the map. The interaction that reveals or unlocks a secret remains a separate story rule. A ladder, portal or non-grid route needs a map extension first.
 7. Try a wrong door, an interruption, a return trip and a reload. Check the same scene in both orientations. Keep each room freely explorable. A note can suggest counting cargo elsewhere. The locker can ask for the code without showing the answer. Let a cadet ask a follow-up question or leave. Optional discoveries should reward curiosity without blocking the main route.
 
+## Keep track of one item
+
+[Review the lantern journey](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/items/README.md) · [Bag and room adapter](mechanics/items.js)
+
+Try the lantern on the stacked crates. Take it to either bench, leave the room, reload, then find it again. Drop it on the floor and recover it by tapping it or using Actions. Back at the dock, offer it to the crew member and cancel. Confirm on a second try, reload and ask for it back.
+
+- An item is permanent unless the spot sets `movable` and names a `picture` with 160 and 400 pixel versions in `docs/rooms/img/things`. Door keys must stay permanent.
+- Use `surface.how` to define an allowed relationship. A surface marked `on` needs a `base` on the painting. The starter has one slot per target. Use separate IDs for the two benches. An unsupported relationship must leave the Bag unchanged.
+- A local `recipient` declares the accepted item IDs, sprite, aspect ratio, foot position and hand position. Give requires a separate choice. Accepting, declining or asking for it back must agree with the picture.
+- `taken` records discoveries. `placed` and `handed` say where an item went. The Bag is derived from those records. Use the shared rules to change ownership. Never rebuild the Bag from `taken` alone.
+- Pending offers are temporary. Recheck ownership, location and eligibility before committing. Save once the child has chosen. Reopen the game both before and after a transfer. Check the original spot, destination and Bag for missing or duplicate items.
+
 ## Losing, retreating and trying again
 
 There is no single universal death rule in this Tally reference. For a new practice activity the example records a pending decision in the same room. Reload restores it. Retry reopens the activity. Leave keeps the cadet’s belongings and previous discoveries. The suit deliberately simulates failure so both choices can be checked.
@@ -74,6 +86,7 @@ Keep existing consequences intact. In the reference, `hazEnd` handles turning ba
 node mechanics/world.test.js
 # Python Playwright and Chromium required for both browser checks
 python3 mechanics/smoke.py
+python3 mechanics/smoke.py --items --captures /tmp/gmq-items
 python3 mechanics/motion.py --captures /tmp/gmq-comparison
 ```
 
@@ -90,7 +103,7 @@ Use Node 18+ and a system Chromium or Playwright’s Chromium. Both tests interc
 
 ## Scope and maintenance
 
-The starter runs the real Tally client with a small room vocabulary, a door-connected compass map and permanent keys. Detailed container and placement rules, crew conversations, trading, live peers, multiplayer saves and battle settlement still need their existing handlers when integrating a full world. This starter does not migrate KIS or any other released world. Never replace an existing save with a fresh example.
+The starter runs the real Tally client with a small room vocabulary, a door-connected compass map, protected keys, movable items and local handoffs. Complex containers, crew conversations, trading, live peers, multiplayer saves and battle settlement still need their existing handlers when integrating a full world. This starter does not migrate KIS or any other released world. Never replace an existing save with a fresh example.
 
 For a Tally update, compare the named functions and artwork, deliberately update the reference commit and blob in the loader, then replay the journeys and record visible differences. Keep game publication separate from development. On the review branch the early KIS build and its older Tally copy are historical.
 
