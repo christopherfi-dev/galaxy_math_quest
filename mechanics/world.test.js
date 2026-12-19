@@ -89,3 +89,32 @@ test('a new world uses the station profile and cannot override the gate or pause
   paused=true;
   assert.equal(host.paused(),true);
 });
+test('map follows door directions, access and discoveries, including the reverse lock',()=>{
+  const w=create(spec());
+  const [dock,hall]=w.deck();
+  assert.equal(dock.column,hall.column);
+  assert.equal(dock.row,hall.row+1);
+  assert.equal(dock.here,true);
+  assert.equal(hall.seen,false);
+  assert.deepEqual(hall.links,[{to:'labdock',dir:'south',kind:'locked'}]);
+  w.take('logbook');
+  assert.equal(w.deck()[1].links[0].kind,'door');
+  w.state.room='labhall';
+  assert.equal(w.deck()[1].here,true);
+  assert.equal(w.deck()[0].here,false);
+});
+test('a hidden room never leaks a name or connector on the map before discovery',()=>{
+  const s=spec();
+  s.rooms.labdock.mapHidden=true;
+  s.start='labhall';
+  const w=create(s);
+  assert.equal(w.deck().length,1);
+  assert.deepEqual(w.deck()[0].links,[]);
+  w.state.seen.push('labdock');
+  assert.equal(w.deck().length,2);
+});
+test('reject an incomplete foreground outline',()=>{
+  const s=spec();
+  s.rooms.labdock.fronts[0].poly=[[3,4]];
+  assert.throws(()=>create(s),/Bad foreground/);
+});

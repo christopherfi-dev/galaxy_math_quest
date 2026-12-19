@@ -43,23 +43,42 @@ function startWorld(spec) {
   $('trailBtn').querySelector('strong').textContent=spec.name;
   $('trailBtn').onclick=()=>{document.body.dataset.tray='more';menuOpen('mission');};
   $('aim').onclick=clearPick;
-  // Keep Tally's modal, pause, close and zoom. Show only this world's visited rooms.
+  // Reuse the station map faces, icons, connectors, legend and current-room marker.
   renderDeck=()=>{
     const el=sel=>deckDialog.querySelector(sel);
-    el('.dm-brow').textContent=spec.name;
-    el('.dm-progress').textContent=state.seen.length+' visited';
-    el('.dm-where').textContent=current().name;
-    el('.dm-plan').replaceChildren();
-    for (const id of state.seen) {
+    const cells=world.deck();
+    const plan=el('.dm-plan');
+    const columns=Math.max(...cells.map(c=>c.column));
+    const kinds=new Set();
+    plan.style.gridTemplateColumns='repeat('+columns+',minmax(0,1fr))';
+    plan.style.maxWidth=columns*220+'px';
+    plan.style.marginInline='auto';
+    plan.replaceChildren();
+    for (const {id,row,column,seen,here,links} of cells) {
       const cell=document.createElement('div');
-      cell.className='dm-cell '+(id===state.room?'dm-here':'dm-seen');
+      cell.style.gridArea=row+' / '+column;
+      cell.className='dm-cell '+(here?'dm-here':seen?'dm-seen':'');
       cell.dataset.deckRoom=id;
-      if(id===state.room) cell.setAttribute('aria-current','location');
-      cell.textContent=rooms[id].name;
-      el('.dm-plan').append(cell);
+      if(here) cell.setAttribute('aria-current','location');
+      const icon=rooms[id].icon;
+      cell.innerHTML='<div class="dm-face">'+deckIcon(Object.hasOwn(deckSymbols,icon)?icon:'map')+
+        '<span>'+esc(rooms[id].name)+'</span>'+(here?'<i class="dm-dot" aria-hidden="true"></i>':'')+'</div>';
+      for(const {to,dir,kind} of links) {
+        kinds.add(kind);
+        const link=document.createElement('span');
+        link.className='dm-link dm-'+kind+' dm-'+dir;
+        link.setAttribute('role','img');
+        link.setAttribute('aria-label',(kind==='locked'?'Locked door':'Door')+' to '+rooms[to].name);
+        if(kind==='locked') link.innerHTML=deckIcon(kind);
+        cell.append(link);
+      }
+      plan.append(cell);
     }
-    el('.dm-key').textContent=Object.entries(edges[state.room]).map(([dir,s])=>
-      dir+' · '+rooms[s.exit.to].name+(world.canPass(s.id)?'':' (locked)')).join('   /   ');
+    el('.dm-brow').textContent=spec.name;
+    el('.dm-progress').textContent=cells.filter(c=>c.seen).length+' of '+cells.length+' rooms visited';
+    el('.dm-where').textContent='You are in the '+current().name;
+    el('.dm-key').innerHTML='<span><i></i>Visited</span><span><i></i>Unvisited</span>'+
+      [...kinds].map(k=>'<span class="dm-'+k+'">'+deckIcon(k)+(k==='locked'?'Locked':'Door')+'</span>').join('');
   };
 
   function recover() {
@@ -89,11 +108,24 @@ function startWorld(spec) {
     return true;
   }
 
+  // Each room has its own stacking context. Keep the target above the floor
+  // and behind boots, furniture and door leaves, including after a transition.
+  function placeMarker() {
+    const marker=view.querySelector('.deck-destination');
+    marker.style.zIndex='1';
+    engine.roomEls[state.room].append(marker);
+  }
+
   engine=GMQWorld.makeEngine(world,GMQRoomsMake,window.GMQ_ROOMS_HOST,{
     save:store, spot:interact,
+    // Don't finish a pending pickup behind the Bag, or while answering a call.
+    paused:()=>!!widget,
     arrive(id) {
+      placeMarker();
       clearPick();
-      store(); drawWords(); tSay(rooms[id].name);
+      store(); drawWords();
+      if (deckDialog?.open) renderDeck();
+      tSay(rooms[id].name);
     }
   });
   TALLY.api=engine;
@@ -115,14 +147,23 @@ function startWorld(spec) {
     if (['bag','inventory'].includes(text)) return invOpen();
     const d=text.replace(/^(go|walk) /,'');
     if (Object.hasOwn(edges[state.room],d)) return select(edges[state.room][d]);
-    const match=text.match(/^(?:(look at|look|inspect|open|go|take|use) )?(?:the )?(.+)$/);
+    const match=text.match(/^(?:(look at|look in|look under|look behind|look|inspect|open|go|take|use|sit|put|give) )?(?:the )?(.+)$/);
     if (!match) return;
     const [,verb,noun]=match;
     const found=current().spots.filter(s=>[s.name,...(s.words||[])].includes(noun));
     if(found.length!==1) return tSay('Which thing? Tap it in the room.');
     const s=found[0];
+    if (['look under','look behind','look in'].includes(verb) && !(verb==='look in' && s.item)) {
+      const where=verb.slice(5);
+      const line=s.examine?.[where] || ('You find nothing '+where+' the '+s.name+'.');
+      return engine.walkTo(...s.stand,()=>{state.face=s.face;tSay(line);});
+    }
+    if (['sit','put','give'].includes(verb)) return tSay('You can’t do that with the '+s.name+'.');
     if (s.exit && ['look','inspect','look at'].includes(verb)) {
-      return engine.walkTo(...s.stand,()=>tSay(world.canPass(s.id) ? rooms[s.exit.to].name : s.text));
+      return engine.walkTo(...s.stand,()=>{
+        state.face=s.face;
+        tSay(world.canPass(s.id) ? rooms[s.exit.to].name : s.text);
+      });
     }
     if ((s.exit && verb && !['go','open','use'].includes(verb)) ||
         (!s.exit && (verb==='go' || (verb==='take' && !s.item)))) return tSay('That won’t work here.');
@@ -147,13 +188,16 @@ function startWorld(spec) {
   touchDock();
   $('side').addEventListener('click',e=>{
     const b=e.target.closest('button');
+    if(b?.dataset.tp) {e.stopPropagation();if(!READ.open) invOpen('tp:'+b.dataset.tp);return;}
     if(b?.dataset.w) {e.stopPropagation();act(($('cmd').value.trim()||'look')+' '+b.dataset.w);}
   },true);
   // A recovery decision must survive a reload and cannot be dismissed by moving.
   document.addEventListener('click',e=>{
     if(state.recovery && !e.target.closest('#toy,#card')) e.stopImmediatePropagation();
+    if(engine.busy && e.target.closest('#side')) e.stopImmediatePropagation();
   },true);
   engine.init();
+  placeMarker();
   store();drawStatus();drawWords();drawBag();
   if(state.recovery) recover(); else tSay(current().name);
   return {world,engine};

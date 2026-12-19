@@ -4,6 +4,25 @@
   const directions = {north:[0,-1], south:[0,1], east:[1,0], west:[-1,0]};
   const owns = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
   function check(ok,message) { if (!ok) throw new Error(message); }
+  // Derive a compass grid from the same reciprocal doors the cadet walks through.
+  // Reject overlaps and contradictory loops instead of showing a misleading map.
+  function deckLayout(start,edges) {
+    const positions=new Map([[start,[0,0]]]), used=new Set(['0,0']);
+    for (const [id,[x,y]] of positions) {
+      for (const {exit:{to,dx,dy}} of Object.values(edges[id])) {
+        const next=[x+dx,y+dy], key=next.join(',');
+        if (positions.has(to)) {
+          check(positions.get(to).join(',')===key,'Conflicting map directions at '+to);
+        } else {
+          check(!used.has(key),'Overlapping map rooms at '+to);
+          used.add(key);
+          positions.set(to,next);
+        }
+      }
+    }
+    return positions;
+  }
+
   function create(spec, previous) {
     const {rooms,start} = spec;
     check(/^[a-z][a-z0-9-]+$/.test(spec.id) && owns(rooms,start), 'Invalid world ID or start');
@@ -18,6 +37,7 @@
       check(!r.view && polygon(r.floor) && Array.isArray(r.blocks) && r.blocks.every(polygon)
         && Array.isArray(r.furniture) && r.furniture.every(b=>b.length===4 && b.every(Number.isFinite))
         && r.depth.hFront>=r.depth.hBack && r.depth.hBack>0 && r.depth.yFront>r.depth.yBack, 'Bad geometry '+id);
+      check(!r.fronts || r.fronts.every(f=>Number.isFinite(f.base) && polygon(f.poly)), 'Bad foreground '+id);
       edges[id] = {};
       for (const s of r.spots) {
         check(valid(s.id) && !owns(spots,s.id), 'Repeated or invalid target '+s.id);
@@ -66,6 +86,23 @@
       && !Array.isArray(state.taken) && Object.keys(state.taken).every(k=>owns(items,k)&&state.taken[k]===true)
       && (state.recovery===null || (owns(spots,state.recovery) && spots[state.recovery].room===state.room
         && spots[state.recovery].spot.setback)), 'Unknown save. Preserve it for migration.');
+    const positions=deckLayout(start,edges);
+    function deck() {
+      const visible=Array.from(positions.keys()).filter(id=>!rooms[id].mapHidden || state.seen.includes(id) || state.room===id);
+      const left=Math.min(...visible.map(id=>positions.get(id)[0]));
+      const top=Math.min(...visible.map(id=>positions.get(id)[1]));
+      return visible.map(id=>{
+        const [x,y]=positions.get(id), links=[];
+        for (const [dir,opposite] of [['south','north'],['east','west']]) {
+          const s=edges[id][dir], to=s?.exit.to;
+          if (!s || !visible.includes(to)) continue;
+          const locked=[s,edges[to][opposite]].some(door=>door.requires && !state.taken[door.requires]);
+          links.push({to,dir,kind:locked?'locked':'door'});
+        }
+        const here=state.room===id;
+        return {id,column:x-left+1,row:y-top+1,here,seen:here||state.seen.includes(id),links};
+      });
+    }
     function here(id) {
       return owns(spots,id) && spots[id].room===state.room ? spots[id].spot : null;
     }
@@ -92,7 +129,7 @@
       state.recovery=null;
       return {id,choice};
     }
-    return {state,rooms,items,edges,here,canPass,take,fail,resolve};
+    return {state,rooms,items,edges,deck,here,canPass,take,fail,resolve};
   }
   // Tally's findPath can snap or call a continuation after failing. Reject bad authored endpoints before play.
   function verifyRoutes(world, engine) {

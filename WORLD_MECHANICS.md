@@ -4,6 +4,8 @@
 
 A child who knows Tally should be able to walk into a new world, explore it and leave without a controls lesson. They should still have to work out what to do there.
 
+**Current decision.** Keep world and character production on hold during mechanics checks. Use existing paintings and a test cadet. A route match alone cannot settle whether a learner understands it. [See the side-by-side review and open checks](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/README.md).
+
 ## Start here
 
 Use Python 3.10+ in a checkout with `docs/rooms/img`. From the repository root run
@@ -56,7 +58,9 @@ The host supplies those three callbacks and mounts the dock once. See the workin
 2. Trace the usable `floor`. Cut walls and solid objects out with `blocks` polygons. Use `furniture` rectangles for boot clearance. A tap box can cover the drawing. Its `stand` point must be reachable on the floor.
 3. Give each spot a unique ID, lowercase name, optional aliases in `words`, a `box` [left, top, right, bottom], `stand`, `face` and response. For a permanent pickup add `item`, `label` and the `empty` response. A door’s `requires` refers to that item. The locked response should leave the thinking to the child.
 4. Match the opposite exit’s `stand` exactly to the outgoing `enter`. Reverse the direction on the way back. Set `walkIn` a step inside the new room. If the door slides, align `doors[key].arriveAt`, the seam and its box with the painted doorway. The example supports one exit per compass direction. Extend the common resolver before adding multiple doors in one direction.
-5. Try a wrong door, an interruption, a return trip and a reload. Check the same scene in both orientations. Keep each room freely explorable. A note can suggest counting cargo elsewhere. The locker can ask for the code without showing the answer. Let a cadet ask a follow-up question or leave. Optional discoveries should reward curiosity without blocking the main route.
+5. Use `fronts` for a painted object that should hide part of the cadet. Each outline has a `poly` and a `base` measured in floor coordinates. Collision and visual overlap need separate checks. The destination marker sits inside the active room behind the cadet.
+6. The map derives adjacent cells from reciprocal exits on a single compass grid. Use a Tally `icon` key per room. Set `mapHidden: true` to omit an undiscovered room and its links on the map. The interaction that reveals or unlocks a secret remains a separate story rule. A ladder, portal or non-grid route needs a map extension first.
+7. Try a wrong door, an interruption, a return trip and a reload. Check the same scene in both orientations. Keep each room freely explorable. A note can suggest counting cargo elsewhere. The locker can ask for the code without showing the answer. Let a cadet ask a follow-up question or leave. Optional discoveries should reward curiosity without blocking the main route.
 
 ## Losing, retreating and trying again
 
@@ -68,11 +72,12 @@ Keep existing consequences intact. In the reference, `hazEnd` handles turning ba
 
 ```sh
 node mechanics/world.test.js
-# Python Playwright and Chromium required for the second check
+# Python Playwright and Chromium required for both browser checks
 python3 mechanics/smoke.py
+python3 mechanics/motion.py --captures /tmp/gmq-comparison
 ```
 
-Use Node 18+ and a system Chromium or Playwright’s Chromium. The browser test intercepts requests locally. It exercises the example, including both tablet orientations. For each new world add a journey using its actual objects. At startup the shared validator checks room links, keys, saved state and routes between authored feet positions. It samples the segments too. It cannot see a painted wall missing from the floor data.
+Use Node 18+ and a system Chromium or Playwright’s Chromium. Both tests intercept browser requests locally. The touch test checks both tablet orientations, including opening the Bag during a walk and the map during a door transition. The motion test drives the original Tally guest and the starter separately at 1024 × 768, with matched access and reading delays disabled. It compares room, foot position, facing, walking and transition state, stride frame and rendered height every 50 ms. Inspect the paired screenshots as well. Supply the pinned Tally art folder via `--art` if it is missing locally and Git cannot read the reference. For each new world add a journey using its actual objects. At startup the shared validator checks room links, keys, saved state and routes between authored feet positions. It samples the segments too. It cannot see a painted wall missing from the floor data.
 
 | Compare to Tally on screen | Evidence to record before calling a room ready |
 |---|---|
@@ -85,7 +90,7 @@ Use Node 18+ and a system Chromium or Playwright’s Chromium. The browser test 
 
 ## Scope and maintenance
 
-The starter runs the real Tally client with a small room vocabulary, a visited-room map and permanent keys. Detailed container and placement rules, crew conversations, trading, live peers, multiplayer saves and battle settlement still need their existing handlers when integrating a full world. This starter does not migrate KIS or any other released world. Never replace an existing save with a fresh example.
+The starter runs the real Tally client with a small room vocabulary, a door-connected compass map and permanent keys. Detailed container and placement rules, crew conversations, trading, live peers, multiplayer saves and battle settlement still need their existing handlers when integrating a full world. This starter does not migrate KIS or any other released world. Never replace an existing save with a fresh example.
 
 For a Tally update, compare the named functions and artwork, deliberately update the reference commit and blob in the loader, then replay the journeys and record visible differences. Keep game publication separate from development. On the review branch the early KIS build and its older Tally copy are historical.
 

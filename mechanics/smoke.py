@@ -56,6 +56,18 @@ def exercise(browser, html, images, width, height):
         wait(480)
         verify('!READ.open')
 
+    def check_map(current, lock):
+        verify('deckDialog.open')
+        verify('deckDialog.querySelector("[aria-current=location]").dataset.deckRoom===' + json.dumps(current))
+        verify('''(()=>{
+          const face=id=>deckDialog.querySelector('[data-deck-room='+id+'] .dm-face').getBoundingClientRect();
+          const dock=face('labdock'), hall=face('labhall');
+          const link=deckDialog.querySelector('.dm-link.dm-south').getBoundingClientRect();
+          return dock.width>0 && hall.bottom<dock.top && Math.abs(hall.left-dock.left)<1
+            && Math.abs(link.top-hall.bottom)<1 && Math.abs(link.bottom-dock.top)<1;
+        })()''')
+        verify('!!deckDialog.querySelector(".dm-link.dm-'+('locked' if lock else 'door')+'")')
+
     print(width, height, 'starting', errors)
     read('Training Dock')
     verify("rehearsal.engine.WORLD==='station' && rehearsal.engine.ALIVE.mode==='drawn'")
@@ -65,7 +77,8 @@ def exercise(browser, html, images, width, height):
     verify('document.querySelector(".deck-zoom:not(#deckMap)").getAttribute("aria-pressed")==="true"')
     tap(zoom)
     tap('#deckMap')
-    verify('deckDialog.open && deckDialog.innerText.includes("Training Dock")')
+    check_map('labdock',True)
+    verify("deckDialog.innerText.includes('1 of 2 rooms visited')")
     tap('#stationMap button')
     tap('#acts')
     verify('document.body.dataset.tray==="actions"')
@@ -89,9 +102,25 @@ def exercise(browser, html, images, width, height):
     verify('rehearsal.engine.cadetEl().right._wf.every(im=>im.naturalWidth>0)')
     verify('rehearsal.engine.depthH(rehearsal.world.rooms.labdock,760)>rehearsal.engine.depthH(rehearsal.world.rooms.labdock,470)')
     e('clearInterval(track)')
+    # Interrupt an approach. An interaction must wait until the Bag is closed.
+    room(760,355,150)
+    tap('#packBtn')
+    verify('widget?.kind==="inv" && rehearsal.engine.walking')
+    paused=e('[S.tally.x,S.tally.y]')
+    wait(3200)
+    verify('widget?.kind==="inv" && !READ.open && !S.tally.taken.pass')
+    assert e('[S.tally.x,S.tally.y]')==paused
+    tap('#leave')
+    # Redirect the walk to the locked door. The pending book choice must be gone.
     room(1000,300,2700)
     read('stays shut')
     verify("S.tally.room==='labdock' && S.tally.x===1020 && S.tally.y===470")
+    tap('#acts')
+    tap('[data-v="look under"]')
+    room(760,355)
+    read('wooden stand')
+    verify('!widget && invAll().length===0 && S.tally.x===760 && S.tally.y===494')
+    verify('document.querySelector("[data-room=labdock] .front").style.zIndex==="676"')
     room(760,355)
     read('tucked')
     tap('#toy button:last-child')
@@ -109,7 +138,17 @@ def exercise(browser, html, images, width, height):
     wait(1600)
     read('Practice Hall')
     verify("S.tally.room==='labdock'")
-    room(1000,300,3200)
+    # Try another tap and open the map during the outbound door animation.
+    room(1000,300,150)
+    verify('rehearsal.engine.busy')
+    room(1000,300,50)
+    tap('#deckMap')
+    check_map('labdock',False)
+    wait(1700)
+    check_map('labhall',False)
+    verify("deckDialog.innerText.includes('2 of 2 rooms visited')")
+    tap('#stationMap button')
+    wait(1100)
     read('Practice Hall')
     verify("S.tally.room==='labhall' && S.tally.x===1000 && S.tally.y===865")
     room(680,320,2400)
@@ -117,6 +156,8 @@ def exercise(browser, html, images, width, height):
     tap('#toy button')
     read('out of fuel')
     verify('S.tally.recovery==="training"')
+    room(1000,952,1800)
+    verify('S.tally.recovery==="training" && S.tally.room==="labhall" && !rehearsal.engine.walking')
     page.reload()
     wait(600)
     read('out of fuel')
