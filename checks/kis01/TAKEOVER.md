@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**Current priority** · [Prove the shared mechanics first](mechanics/README.md). Keep new rooms, characters and art on hold. The comparison used the starter and the Tally guest. No new KIS build has been tested.
+
 **Before building a new room**, run [Tally’s shared mechanics](../../WORLD_MECHANICS.md). Keep the example isolated. The first candidate still needs the actual KIS 07 source and a painted route comparison.
 
 ## First assignment

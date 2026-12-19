@@ -3059,3 +3059,7 @@ These are Marc's words, tidied. They are not on the form above.
 ## 19 December 2026 | Shared world mechanics
 
 Marc wants each world to feel like Tally, with reusable code that a new AI can find immediately. Keep menus, movement, doorways and handling of setbacks consistent. [The guide and working starter](WORLD_MECHANICS.md) document the shared code, the limits of the practice example and the existing activity-specific consequences. No new death penalty was agreed.
+
+## 19 December 2026 | Mechanics before production
+
+Marc wants the mechanics checked before building the worlds and characters. Exercise the shared controls, doors, floor depth, interruptions and recovery with the existing two-room example. Keep the released games intact. [Screen comparisons and outstanding checks](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/README.md).

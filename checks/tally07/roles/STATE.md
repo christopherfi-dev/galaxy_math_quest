@@ -1,4 +1,6 @@
-**Shared mechanics** · [Start a world with the Tally guest reference](../../../WORLD_MECHANICS.md). Use the pinned client. KIS-01–03 remain open. Next compare the first real Arrival Dock doorway against Tally with a child-sized tap target and a return trip.
+**Mechanics first** · [Touch findings, screen pairs and remaining checks](../../kis01/mechanics/README.md). Resume with interrupted actions, item ownership and physical touch evidence before world or character production.
+
+**Shared mechanics** · [Start a world with the Tally guest reference](../../../WORLD_MECHANICS.md). Use the pinned client. KIS-01–03 remain open. When production resumes, compare the first real Arrival Dock doorway against Tally and check the return trip.
 
 **KIS design notebook** — [Open the index](../../kis01/README.md) or [review Arrival Dock](../../kis01/arrival/README.md). Keep the independent locker inference and test both entry paths. The room is a draft.
 

@@ -1,6 +1,6 @@
 # Galaxy Math Quest
 
-For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.
+For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Verify mechanics with the two-room example before starting world or character production. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.
 
 For **Tally Station** or a **GMQ role** assignment on this branch, start with
 [the permanent Tally review](checks/tally07/REVIEW_LOG.md), then

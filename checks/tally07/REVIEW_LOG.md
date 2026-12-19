@@ -810,3 +810,15 @@ Chromium touch rehearsal at 1024 × 768 and 768 × 1024 covered controls, zoom, 
 ### KIS-03 | Preserve decisions across rooms
 
 The example uses a permanent pass to exercise access and recovery. Keep the real locker puzzle separate. A student discovers a clue, decides what to count, and tries a code back at the locker. Integration still needs the KIS 07 source, an actual room pair, save and return evidence, and the established interaction rules. No live build or class service changed.
+
+## 19 December 2026 | Mechanics before production
+
+### KIS-01 and KIS-02 | Compare both journeys
+
+Marc put mechanics first. [Screens, findings and open checks](../kis01/mechanics/README.md). In the starter, the map previously put the two names side by side. Opening it mid-slide could show the old room. The compass layout now follows the doors and updates on arrival. Restored the missing foreground over the ship. Moved the destination ring behind the walker after screenshots showed it across the shoulders in both clients. The reference remains untouched.
+
+The paired Chromium check matched 204 samples of a sideways walk and return, north through one door and south back again. Eleven rules tests and the touch journeys at 1024 × 768 and 768 × 1024 passed. These are observations about the starter only. Keep KIS-01–03 open, including the actual Navigation–Launch wall and crate grounding.
+
+### KIS-03 | Let the child interrupt a choice
+
+The book could respond behind an open Bag. The pending approach now pauses, and the child can redirect it after closing the Bag. Look under, behind and in resolve a selected target. The touch test uses Look under on the book, checks that the pass stays put, then checks decline, later pickup and recovery after reload. Placement, transfer, shared ownership and physical iPad use remain unverified.
