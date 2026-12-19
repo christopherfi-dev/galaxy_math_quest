@@ -1,0 +1,46 @@
+{
+  "id":"flight-school-lab", "layout":2, "name":"Flight school rehearsal", "start":"labdock",
+  "mission":"Try the flight simulator in the hall.",
+  "hint":"Where does the crew write down the names of the pilots?",
+  "control":"Look for the suit in the hall. That’s where we practise flying.",
+  "rooms":{
+    "labdock":{
+      "name":"Training Dock", "icon":"docking", "readyHint":"Try your pass at the back door.", "dark":"docking_dark", "lit":"docking_lit", "big":2360,
+      "depth":{"yBack":430,"hBack":175,"yFront":990,"hFront":300},
+      "formerFloor":{"from":1,"box":[1190,430,1370,465],"feet":[1160,513],"drop":[1280,595]},
+      "start":{"x":1000,"y":760,"face":"front"},
+      "floor":[[520,430],[1480,430],[1585,560],[1660,640],[1830,860],[1880,990],[110,990],[175,870],[395,590],[470,500],[520,500]],
+      "blocks":[[[420,560],[500,500],[590,470],[600,510],[860,510],[900,620],[860,760],[780,800],[480,800],[410,700]],[[700,430],[810,430],[810,478],[700,478]],[[478,425],[645,425],[645,495],[478,495]],[[1210,425],[1350,425],[1350,463],[1210,463]],[[1408,515],[1492,515],[1492,560],[1408,560]]],
+      "furniture":[[480,560,830,755],[705,435,805,475],[486,428,636,489],[1215,430,1345,460]],
+      "fronts":[{"base":676,"poly":[[503,470],[535,470],[596,524],[714,519],[760,533],[798,606],[836,666],[803,716],[782,760],[700,745],[675,730],[582,770],[445,725],[452,685],[457,626],[466,562],[512,543]]}],
+      "doors":{"back":{"box":[865,145,1139,425],"seam":[[1000,145],[1000,200],[975,225],[975,315],[1000,340],[1000,425]],"arriveAt":[1020,470]}},
+      "spots":[
+        {"id":"stores","name":"left door","box":[55,320,298,730],"stand":[345,815],"face":"left","text":"You hear a drill. The crew is fixing this door."},
+        {"id":"eastbay","name":"right door","box":[1600,208,1860,586],"stand":[1530,660],"face":"right","text":"The floor is wet. A sign says, “Please wait outside.”"},
+        {"id":"helper","name":"crew member","words":["crew"],"recipient":{"name":"crew member","accepts":["lantern"],"sprite":"cadet_2_front","base":[1450,550],"hand":[1484,477],"ratio":0.429},"box":[1391,338,1509,562],"stand":[1310,552],"face":"right","text":"“I can hold your lantern for you.”"},
+        {"id":"hallway","name":"back door","box":[860,120,1180,425],"stand":[1020,470],"face":"back","door":"back","requires":"pass","text":"The door stays shut. A sign says, “Flight pass, please.”","exit":{"to":"labhall","dx":0,"dy":-1,"enter":[1000,975],"walkIn":[1000,865]}},
+        {"id":"logbook","name":"book","examine":{"under":"The book rests on a wooden stand.","behind":"You see the wall behind the book."},"words":["log","notebook"],"box":[680,300,820,470],"stand":[760,494],"face":"back","item":"pass","label":"flight pass","description":"This pass opens the door to the hall.","text":"A flight pass is tucked inside the book.","empty":"The book is open at the flight list."},
+        {"id":"crates","name":"crates","words":["crate","boxes"],"box":[480,263,645,458],"stand":[668,488],"face":"left","surface":{"how":"on","base":[555,344]},"item":"lantern","movable":true,"picture":"tamber_lantern_full","label":"gold lantern","itemWords":["lamp","lantern"],"description":"A round lantern with a gold light.","text":"A gold lantern sits on the top crate.","empty":"The crates are shut."},
+        {"id":"woodbox","name":"wooden box","words":["box"],"box":[1200,330,1360,472],"stand":[1160,513],"face":"right","surface":{"how":"in","holder":"tally/welcome-crate.png","base":[1280,467],"size":154},"item":"crystal","movable":true,"picture":"travel_lantern","label":"crystal lantern","itemWords":["lamp","lantern"],"description":"A white crystal lights this lantern.","text":"You open the wooden box. A crystal lantern is inside.","empty":"The wooden box is empty."},
+        {"id":"vessel","blocked":"The cockpit is shut. You can leave things on a crate.","name":"ship","box":[430,460,860,800],"stand":[960,700],"face":"left","text":"Your ship is resting on its cradle."}
+      ]
+    },
+    "labhall":{
+      "name":"Practice Hall", "icon":"entry", "hint":"What do pilots wear?", "dark":"entry_dark","lit":"entry_lit","big":1344,
+      "depth":{"yBack":430,"hBack":175,"yFront":990,"hFront":300},
+      "start":{"x":1000,"y":800,"face":"front"},
+      "floor":[[528,430],[1490,430],[1620,580],[1830,830],[1870,930],[1320,930],[1320,995],[690,995],[690,930],[130,930],[170,830],[380,580]],
+      "blocks":[[[395,470],[560,415],[575,520],[480,575],[400,575]],[[1205,425],[1460,425],[1460,465],[1205,465]]],
+      "furniture":[[410,480,540,545],[1212,428,1452,460]],
+      "spots":[
+        {"id":"westhall","name":"left door","box":[100,220,380,585],"stand":[465,650],"face":"left","text":"You hear a whistle. The team is still at practice."},
+        {"id":"easthall","name":"right door","box":[1600,220,1900,585],"stand":[1535,650],"face":"right","text":"The coach calls out, “We start after lunch!”"},
+        {"id":"locker","name":"back door","box":[830,150,1170,430],"stand":[990,490],"face":"back","text":"A sign says, “Crew only.”"},
+        {"id":"backtodock","name":"dock door","box":[690,900,1320,990],"stand":[1000,975],"face":"front","exit":{"to":"labdock","dx":0,"dy":1,"enter":[1020,470],"walkIn":[1020,600]}},
+        {"id":"bench","name":"left bench","words":["bench"],"box":[395,400,575,575],"stand":[600,620],"face":"left","surface":{"how":"on","base":[476,475]},"text":"The left bench is next to the suit."},
+        {"id":"bench2","name":"right bench","words":["bench"],"box":[1205,375,1460,465],"stand":[1200,520],"face":"right","surface":{"how":"on","base":[1330,410]},"text":"The right bench is below the screen."},
+        {"id":"training","name":"suit","examine":{"under":"A pair of boots hangs just above the floor.","behind":"The suit hangs from a hook."},"words":["simulator"],"box":[622,201,743,427],"stand":[700,505],"face":"back","text":"Try a practice flight in this suit?","setback":"Your practice ship ran out of fuel. You’re safe in the hall."}
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Galaxy Math Quest
+
+[Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS Station](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
+
+**Building a world? Start with [Tally’s shared mechanics](WORLD_MECHANICS.md).** Run the two-room example, then change the room data. Keep the same walking, doors, controls and choices. The guide explains how to test a new room and which parts still need integration.
+
+[Game instructions](00_HOW_TO_RUN.md) · [KIS design notebook](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/README.md) · [Permanent review register](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/tally07/REVIEW_LOG.md)
