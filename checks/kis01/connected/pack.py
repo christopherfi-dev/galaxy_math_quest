@@ -16,6 +16,7 @@ def build(client=None,images=IMAGES):
     pictures={p.stem:'data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()
               for p in sorted(images.glob('cadet_[1234]_*.webp'))}
     assert 'cadet_1_front' in pictures
+    pictures['dockShip']='data:image/webp;base64,'+base64.b64encode((here.parent/'story/ship.webp').read_bytes()).decode()
     header='<meta charset="utf-8">'
     assert html.startswith(header)
     html=header+"""<meta http-equiv="Content-Security-Policy"
@@ -44,7 +45,7 @@ def build(client=None,images=IMAGES):
       ('show();idle();\n\nfunction picture','function picture')]:
         assert source_js.count(old)==1,old
         source_js=source_js.replace(old,new)
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','scenery.js','crew.js','arrival.js','connect.js'))
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})();')
     return html
 if __name__=='__main__':

@@ -36,5 +36,5 @@ function inspectShip(){
    s.knocked=true;save();
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
- say('Your ship rests on a mat. Five lights go around it.',[...choices,leave]);
+ say('Your ship is on the pad. Five lights shine along the edge.',[...choices,leave]);
 }

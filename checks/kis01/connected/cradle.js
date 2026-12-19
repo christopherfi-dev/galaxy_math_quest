@@ -1,0 +1,72 @@
+// Temporary blocking art. Ship is the same transparent image as the opening
+// story. The pad sits on the floor, separate from the depth-sorted hull.
+function drawCradle(place,x,y,w,h){
+  const pad=`<defs>
+    <linearGradient id="alloy" x2="0" y2="1">
+      <stop stop-color="#b7d5db"/><stop offset=".5" stop-color="#54778d"/><stop offset="1" stop-color="#293e57"/>
+    </linearGradient>
+    <radialGradient id="contact"><stop stop-color="#021322" stop-opacity=".95"/><stop offset="1" stop-color="#021322" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="50" cy="55" rx="50" ry="46" fill="#162b3e"/>
+    <ellipse cx="50" cy="51" rx="49" ry="44" stroke="#193245" stroke-width="1.2" fill="url(#alloy)"/>
+    <ellipse cx="50" cy="49" rx="47" ry="40" stroke="#a5c9cd" stroke-width="1" fill="#273b50"/>
+    <ellipse cx="50" cy="49" rx="44" ry="36" stroke="#b29255" stroke-dasharray="3.5 2" stroke-width="2" fill="#425c6c"/>
+    <ellipse cx="50" cy="48" rx="39" ry="31" fill="#576f7f" stroke="#85a7b7" stroke-width=".7"/>
+    <ellipse cx="51" cy="48" rx="42" ry="34" fill="url(#contact)"/>`
+    +many(5,i=>{
+      const dx=(i-2)*12.5,dy=88-dx*dx*.019;
+      return '<g transform="translate('+(50+dx)+' '+dy+') rotate('+(-dx*.6)+')">'+
+        rect(-4.3,-3.9,8.6,8,'#182c41',1.6,ink,.5)+rect(-3,-2.4,6,4.8,'#ffd458',1,'#fff4be',.6)+'</g>';
+    });
+  place('pad',x-45,y+103,w+90,205,1,pad);
+  const leg=(x,y)=>'<g transform="translate('+x+' '+y+')">'+
+    '<ellipse cy="2" rx="11" ry="3" opacity=".7" fill="#061628"/>'+
+    path('M-1 -19L-4 0H1L4 -19Z','#8097a4',ink,1)+
+    path('M-7 0H5L7 3H-9Z','#475869',ink,1)+path('M-5 0H4','none',sun,.8)+'</g>';
+  place('calib',x,y,w,h,866,leg(24,72)+leg(51,78)+leg(80,80)+
+    '<image href="'+roomArt.dockShip+'" width="100" height="'+(100*w*464/(960*h))+'" preserveAspectRatio="none"/>');
+}
+
+// A standing pilot keeps Jo's uniform, star and cap from the paper study.
+// The illustration is anchored at her boots. No portrait shelf or nameplate.
+function drawPilot(place,x,y,w,h){
+  place('jo',x,y,w,h,y+h,`<svg viewBox="0 0 120 212" width="100" height="100" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="suitJo"><stop stop-color="#89b3c9"/><stop offset=".4" stop-color="#eff9ff"/><stop offset="1" stop-color="#b2d5e6"/></linearGradient>
+      <linearGradient id="capJo" x2="0" y2="1"><stop stop-color="#3b7592"/><stop offset="1" stop-color="#173658"/></linearGradient>
+    </defs>
+    <ellipse cx="58" cy="204" rx="54" ry="8" fill="#061629" opacity=".58"/>
+    <g stroke="#14283e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M33 127L29 183L53 185L60 148L68 186L92 183L86 128Z" fill="#24445e"/>
+      <path d="M37 149L35 174M81 148L85 174" stroke="#54839a"/>
+      <path d="M27 175H55V202H12Q6 191 25 187ZM65 175H93L94 187Q110 192 106 202H65Z" fill="#223348"/>
+      <path d="M28 181H52M69 181H91" stroke="#e9aa52" stroke-width="4"/>
+      <path d="M17 198H49M70 198H101" stroke="#7995a5"/>
+      <path d="M34 86Q13 91 11 133L29 139L39 110M82 88Q107 87 108 135L87 140L79 113" fill="url(#suitJo)"/>
+      <path d="M10 131L29 136L26 151Q12 159 8 144Z" fill="#334b60"/>
+      <path d="M33 88L47 82L74 82L88 90L89 141Q61 147 30 141Z" fill="url(#suitJo)"/>
+      <path d="M46 83L57 111L73 83M58 113V137" fill="#23597d"/>
+      <path d="M29 133L89 133V144H29Z" fill="#254056"/>
+      <rect x="50" y="132" width="15" height="12" rx="3" fill="#e9b65a"/>
+      <path d="M23 90L41 83M75 85L93 90" stroke="#ffb548" stroke-width="6"/>
+      <circle cx="40" cy="109" r="9" fill="#df5839" stroke-width="1.4"/>
+      <path d="M40 101L42 106L48 106L43 110L45 116L40 112L35 116L37 110L32 106L38 106Z" fill="#ffe89e" stroke="none"/>
+      <rect x="71" y="104" width="35" height="42" rx="5" transform="rotate(12 89 125)" fill="#235068"/>
+      <path d="M79 113L99 118M78 120L92 123" stroke="#6ee0e4"/>
+      <path d="M109 133Q98 125 94 128L83 137Q83 152 100 149L108 143Z" fill="#365268"/>
+      <path d="M25 72Q9 52 23 26Q57 1 91 24Q110 56 91 80L76 86L32 83Z" fill="#382331"/>
+      <path d="M28 57Q15 47 19 66L29 72M87 55Q103 48 99 65L87 73" fill="#a85a38"/>
+      <path d="M26 44Q24 86 57 89Q91 86 91 46L78 29L38 30Z" fill="#b96a44"/>
+      <path d="M32 50Q40 45 46 49M65 49Q72 44 80 50" fill="none" stroke="#482737"/>
+      <g fill="#201c2c" stroke="none">
+        <ellipse cx="40" cy="60" rx="4.5" ry="6"/><ellipse cx="72" cy="60" rx="4.5" ry="6"/>
+        <circle cx="39" cy="58" r="1.6" fill="white"/><circle cx="71" cy="58" r="1.6" fill="white"/>
+      </g>
+      <path d="M48 74Q56 81 65 73" fill="none" stroke="#582c2e"/>
+      <path d="M17 36L13 18Q55 -8 103 16L94 38Z" fill="url(#capJo)"/>
+      <path d="M15 35Q54 26 95 35Q76 48 21 43Z" fill="#182a40"/>
+      <path d="M17 35Q55 29 93 35" stroke="#f8bb44" stroke-width="5"/>
+      <path d="M55 8L59 16L68 17L61 23L63 32L55 27L47 32L49 23L42 17L51 16Z" fill="#ffd679" stroke-width="1.6"/>
+    </g>
+  </svg>`);
+}

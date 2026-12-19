@@ -384,3 +384,20 @@ test('a service passage needs a reciprocal sill and keeps the public map intact'
   lower.exit.enter[1]++;
   assert.throws(()=>create(data),/Mismatched return/);
 });
+
+test('two previous floors map independently and only once on upgrade',()=>{
+  const w=carrying(), data=spec();
+  w.state.x=1280;w.state.y=445;w.drop('lantern');
+  const old=copy(w), room=data.rooms.labdock;
+  data.layout=3;
+  room.formerFloor=[room.formerFloor,
+    {from:2,box:[1200,420,1350,460],feet:[1120,520],drop:[1110,559]},
+    {from:2,box:[1100,500,1170,580],feet:[900,630],drop:[920,640]}];
+  const moved=create(data,old);
+  assert.deepEqual([moved.state.x,moved.state.y,moved.state.placed[0].x],[1120,520,1110]);
+  assert.equal(moved.state.layout,3);
+  assert.equal(old.x,1280);
+  assert.equal(create(data,{...old,layout:1}).state.x,1160);
+  assert.deepEqual(create(data,copy(moved)).state,moved.state);
+  assert.throws(()=>create(data,{...old,layout:4}),/Unknown save layout/);
+});

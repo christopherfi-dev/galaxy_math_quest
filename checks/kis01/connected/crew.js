@@ -1,6 +1,9 @@
 // Local blocking study only. Reuse the station classmate renderer for people
 // at work. Their stand-ins never change a real classmate or their rewards.
 const cast={
+ dock:{name:'Cadet',look:2,x:856,question:'“I can see Earth from here!”',answers:[
+   ['Where?', '“Through the window. See the blue bit?”'],
+   ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
  engine:{name:'Pip',look:2,x:1100,question:'“My tin rolled away again.”',answers:[
    ['What was inside?', '“Bolts. Now I have to find them all.”'],
    ['What are the pipes for?', '“The engine gets hot. Water in the pipes cools it.”']]},
@@ -24,7 +27,8 @@ function startShift(id){
    if(stopped && ticks)return;
    const t=reduced?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);
-   const y=t<20?640:t<48?640+7*(t-20):t<77?836:t<105?836-7*(t-77):640;
+   const start=id==='dock'?734:640, stride=id==='dock'?6:7;
+   const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=t>=77&&t<105?'back':'front';
    engine.setMates([{id:'worker',look:crew.look,name:crew.name,room:destination(id),x:crew.x,y,face}]);
    const sprite=engine.roomEls[destination(id)].querySelector('.mate img');

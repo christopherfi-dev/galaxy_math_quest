@@ -109,7 +109,7 @@ def play(p,opts):
             }''')
             p.reload(timeout=45000);reset()
             check('rehearsal.story.stackRows===3 && rehearsal.story.stackAcross===3')
-            check('TS().layout===2 && TS().x===470 && TS().y===617')
+            check('TS().layout===3 && TS().x===470 && TS().y===617')
         elif opts.journey=='jo':
             touch('jo');photo('hello');btn('Your first ship?');btn('Did it fly?')
             btn('Back');btn('Why two taps?');photo('knocks');btn('Leave')

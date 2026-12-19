@@ -2,8 +2,8 @@
 // is the point where the cadet stops. Its picture and tap box share one source.
 const layout={
  dock:{locker:[386,188,155,244,585,550],stack:[560,175,264,264,680,550],
-   note:[1179,101,158,117,1218,550],loose:[574,670,182,158,840,795],
-   calib:[1162,221,252,218,1280,550],jo:[1444,179,173,260,1410,543]},
+   note:[1405,160,157,132,1470,520],loose:[574,670,182,158,840,795],
+   calib:[1160,597,456,308,1040,819],jo:[1195,291,131,232,1108,535]},
  mess:{fridge:[396,114,195,331,585,555],bea:[624,152,192,279,702,552],
    mine:[867,273,154,155,1080,554],mugs:[1049,196,323,235,1230,540],
    photo:[1406,185,177,198,1450,545]},
@@ -54,6 +54,7 @@ const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'car
 const destination=id=>'ks_'+id;
 const local=id=>id.slice(3);
 function sill(room,dir){
+ if(room==='dock'&&dir==='east')return [[1622,244,1906,736],[1558,589],[1384,589],'right'];
  if(room==='dock'&&dir==='south')return [[574,670,756,828],[840,795],[955,666],'left'];
  if(room==='tunnel'&&dir==='south')return [[890,758,1110,905],[1000,690],[1000,571],'front'];
  return doors[dir];
@@ -83,9 +84,17 @@ function floorPlan(){
      const [,y,w,h]=layout.dock.loose;
      r.spots.push({id:'pushed',name:'crate',text:'The crate is beside the steps.',
        when:()=>!!s.moved,box:[crateLeft,y,crateLeft+w,y+h],stand:[470,617],face:'front'});
-     // A cadet in an older save may have stood where the crate now slides.
-     if(s.moved)r.formerFloor={from:1,box:[crateLeft-34,y+6,crateLeft+w+34,y+h+7],
-       feet:[470,617],drop:[840,795]};
+     // Both older layouts had empty floor under the landing gear and Jo.
+     // An original save may also have feet where the pushed crate now rests.
+     r.formerFloor=s.moved?[{from:1,box:[crateLeft-34,y+6,crateLeft+w+34,y+h+7],
+       feet:[470,617],drop:[840,795]}]:[];
+     for(const [l,t,right,bottom,feet] of [
+       [1158,687,1617,867,[1040,819]], [1224,481,1297,526,[1108,535]]
+     ]){
+       block(l,t,right-l,bottom-t);
+       for(const from of [1,2])r.formerFloor.push({
+         from,box:[l-35,t-4,right+35,bottom+5],feet,drop:[1030,902]});
+     }
    }
    if(id==='survey')block(1280,731,220,137);
    if(id==='shield')block(1307,731,210,143);
@@ -93,6 +102,7 @@ function floorPlan(){
      if(Object.values(gates).includes(key))continue;
      const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
      const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
+     if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
      if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
      if(key==='print')r.spots.unshift(p);else r.spots.push(p);
    }
@@ -121,7 +131,7 @@ function floorPlan(){
      text:'A metal grille.',inspectable:true,box,stand,face,
      exit:{shortcut:true,to:destination(to),dx:0,dy,enter:ladder[to].stand,walkIn:inside}});
  }
- return {id:'kis-connected-01',layout:2,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
+ return {id:'kis-connected-01',layout:3,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
    mission:'Earth needs help. Explore the station and learn how your ship works.',
    control:'Tap a person or a machine. Your map shows the rooms you can visit.',hint:'Look around.'};
 }

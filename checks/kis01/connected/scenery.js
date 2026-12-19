@@ -71,6 +71,8 @@ function drawFurniture(id,host) {
    const [x,y,w,h]=layout[id][key];
    let symbol=art(type,s);
    if(id==='dock'){
+     if(key==='calib'){drawCradle(place,x,y,w,h);continue}
+     if(key==='jo'){drawPilot(place,x,y,w,h);continue}
      const moon=path('M77 6A13 13 0 1 0 94 23A16 16 0 0 1 77 6Z',sun,ink,2);
      if(key==='locker'&&!s.open)symbol+=moon;
      if(key==='note')symbol=rect(-15,1,130,10,'#7da0b6',3)+symbol+moon;

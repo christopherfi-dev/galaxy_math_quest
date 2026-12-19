@@ -108,7 +108,18 @@
     } while (reachable.size!==before);
     check(reachable.size===Object.keys(rooms).length, 'Unreachable room or key behind its own gate');
     const layout=spec.layout ?? 1;
-    check(Number.isInteger(layout) && layout>0 && (!previous || [1,layout].includes(previous.layout ?? 1)),
+    // Each footprint maps directly to today's safe floor, even if the
+    // player has skipped a previous layout. Keep single-rule worlds valid.
+    const rules=r=>Array.isArray(r.formerFloor)?r.formerFloor:r.formerFloor?[r.formerFloor]:[];
+    const supported=new Set([1,layout]);
+    for(const room of Object.values(rooms))for(const fix of rules(room)){
+      check(Number.isInteger(fix.from) && fix.from>=1 && fix.from<=layout &&
+        Array.isArray(fix.box) && fix.box.length===4 && fix.box.every(Number.isFinite) &&
+        fix.box[0]<fix.box[2] && fix.box[1]<fix.box[3] && point(fix.feet) && point(fix.drop),
+        'Bad floor migration');
+      supported.add(fix.from);
+    }
+    check(Number.isInteger(layout) && layout>0 && (!previous || supported.has(previous.layout ?? 1)),
       'Unknown save layout. Preserve it for migration.');
     const upgrade=previous && (previous.layout ?? 1)!==layout;
     // Work on a copy until the new floor, including relocated saves, passes route checks.
@@ -143,13 +154,9 @@
       // Only explicitly mapped former floor may move. Keep floor items out of
       // the Bag, including those saved in a different room from the cadet.
       for (const p of [state,...placed.filter(p=>p.how==='floor')]) {
-        const fix=rooms[p.room].formerFloor;
-        if (!fix || fix.from!==(state.layout ?? 1)) continue;
-        const [l,t,r,b]=fix.box;
-        if (p.x<l || p.x>r || p.y<t || p.y>b) continue;
-        const dest=p===state ? fix.feet : fix.drop;
-        check(point(dest),'Bad floor migration '+p.room);
-        [p.x,p.y]=dest;
+        const fix=rules(rooms[p.room]).find(({from,box:[l,t,r,b]})=>
+          from===(state.layout ?? 1) && p.x>=l && p.x<=r && p.y>=t && p.y<=b);
+        if(fix)[p.x,p.y]=p===state ? fix.feet : fix.drop;
       }
     }
     state.layout=layout;
