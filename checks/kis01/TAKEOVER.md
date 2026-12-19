@@ -42,3 +42,5 @@ Read [how Tally decisions were made](../tally07/REVIEW_LOG.md#19-december-2026--
 ## Crew and opening direction
 
 See [A working flight school](../tally07/REVIEW_LOG.md#19-december-2026--a-working-flight-school). Keep Project Second Home. Design the first person the cadet can meet, what that person is doing and what a second conversation can change. Sketch how the three Weapons activities could belong in different places while preserving choice of order and the physical target practice option. Compare the seven opening scenes with the dock and eventual first flight. The Gemini prompt pack is a draft. No new illustrations have been integrated.
+
+[Three flight school proposals](../tally07/REVIEW_LOG.md#19-december-2026--three-flight-school-proposals) records the crew, daily routine and map comparison. The Crew Mess is a proposal for discussion. Keep the earlier movement and discovery findings open.

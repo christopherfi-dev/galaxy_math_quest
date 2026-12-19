@@ -738,3 +738,11 @@ The full text of Chat total was reviewed in order. Useful precedents include mee
 At Pages 048902c, BEATS promises that the crew will teach the cadet. drawIntro draws the station exterior again for the personal ship scene. shipReport then directs the cadet to a list of tasks. Check the arrival with and without Skip. Keep the chosen cadet, ship naming, narration, time to read and access to My ship. Compare the final pilot line with what the cadet sees on first departure.
 
 Proposed trial only. Let a working crew member recognise the rusty practice drone. Try talking before seeing it, after examining it, after restarting it independently and after leaving and returning. An extra question should follow a discovery. The speaker needs a way to learn what happened. Keep the existing repair card unique and allow a player to leave without exhausting the conversation. The wrong-tool response currently names the oil. Recheck what it gives away. No character, new card, activity move or artwork approved. No game change.
+
+## 19 December 2026 | Three flight school proposals
+
+### KIS-01 | Who works here, what happens each day and which rooms connect?
+
+Two independent design agents and the Conductor answered the same three questions. Each agent then reviewed all three concepts. This was a design exercise, with no implementation, pupil observation or approval. A centred the school on the ship and a crew with ordinary jobs. B centred it on belonging, including a mug the cadet can personalise and find again. C centred it on returning explorers, a peer cadet and evidence from other worlds. Both agents reconsidered their layouts. A withdrew a shortcut around the cargo gate. B withdrew the combined training range.
+
+Proposed first trial only. Keep the seven public rooms, hidden Crawl Tunnel and Old Store. Connect Engine, Arrival and Launch through a Crew Mess. Let a returned explorer’s photograph and a sealed water sample prompt a conversation. Keep the ship visible at Arrival and consider receiving reports at Launch before adding a separate lab. Keep all 15 activities, Navigation’s cargo gate and five distinct part decisions. Check whether a child can tell what someone was doing before arrival, personalise something and find it again, or simply walk past and choose where to train. Names, crew size, layout and activity locations remain open.
