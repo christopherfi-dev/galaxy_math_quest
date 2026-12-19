@@ -772,3 +772,9 @@ All 16 pages of the paper exercise were reachable and the printed destinations m
 ### KIS-01 | Reading the story draft on a phone
 
 The iPhone Files alert appeared when opening the chat download. The review branch now includes a [linked story](../kis01/story/README.md) and [the original PDF](../kis01/story/KIS.pdf). All 47 choices matched the PDF and reached their headings in an offline Chromium touch test of the rendered Markdown. Widths 320, 390 and 430 CSS pixels showed no horizontal overflow. GitHub on an actual iPhone remains untested. This only concerns access to the draft.
+
+## 19 December 2026 | Short conversations at KIS
+
+### KIS-01 | A place at breakfast
+
+Marc chose B, short exchanges with optional questions. No fixed word limits, new room or interface change approved. [Crew Mess proposal and two tablet views](../kis01/crew-mess/README.md). In a local Tally dialogue test, the question, picture choice and Fish worked in both orientations. In landscape the words and choices sit diagonally opposite. Check whether pupils notice them together. The mug existed only as a temporary test choice. Return, narration, peer movement and real iPad use remain open.
