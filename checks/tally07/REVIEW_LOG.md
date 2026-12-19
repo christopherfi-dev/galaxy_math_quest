@@ -842,3 +842,13 @@ Conductor, shared two-room rehearsal. [Screens, child-facing question and check 
 Checked the gold and crystal lanterns separately through cancellation, redirection, reopening the Bag, reload during approach, completed placement, a room change, a second reload, leaving the item and recovering it through Actions. An earlier guest save with feet and a floor drop under the box was simulated. The cadet stood beside the box and the lantern could be tapped on nearby floor. This migration covers only the earlier rehearsal layout.
 
 23 rules tests passed. The basic, single-item and storage journeys passed at 1024 × 768 and 768 × 1024 in touch Chromium. The matched Tally route retained all 204 samples. The initial lamp is small in portrait. Observe whether pupils notice it without a prompt and what they expect after reopening the Bag. Connected ownership, battle settlement, physical iPad use and KIS-01–03 remain open. No game, Pages or classroom service files changed.
+
+## 19 December 2026 | A correct sum can still leave the trolley in the way
+
+### KIS-01 and KIS-03 | Navigation Bay and the cargo lift
+
+Conductor. [Design decisions and all 15 activities](../kis01/STATION_DESIGN.md) · [Design trial and screenshots](../kis01/navigation/README.md). The pinned KIS 07 guest at 048902c asks for both starred supplies, seven crates and 30 tons. Its feedback on a correctly added light load suggests a heavier replacement. With the stars, space food, science kit, water tank, spare wheels and sky charts, the child is right to report 27. No one exchange can reach 30. The trial acknowledges the addition and allows several changes. The four unchosen supplies stay visible. Lift, rack, colours and door diagram are proposals.
+
+Enumerated the pinned crate data. Of 330 selections, 33 weigh 30 tons and 11 include both stars at that weight. All 11 contain the air filters. Among 126 loads with both stars, 26 require two exchanges. The isolated study accepted the same 11 when submitting actual sums and when always entering 30. A successful submission alone cannot establish reasoning. Observe a pupil predicting the difference before weighing. Preserve the distinction between an addition error and a valid sum off target.
+
+Checked touch, interruption, return and reset in local Chromium at 1024 × 768, 768 × 1024 and 390 × 760. The first visual review caught a confusing star on the chart and premature “On ship” text. Replaced the icon and separated lift from ship. The study has no classroom connection. Power opens only in a diagram. No evidence yet for the actual door, physical iPad, learning time or two real players. KIS-01–03 remain open. Next design question concerns distinguishing the three jobs in Power. No release changes.

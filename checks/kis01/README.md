@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Station design** · [Decisions to keep and the 15 activities](STATION_DESIGN.md) · [Navigation Bay and the 27-ton lift](navigation/README.md)
+
 **Storage and interruptions** · [Which lantern did I put away?](mechanics/storage/README.md)
 
 **Item handling** · [Where did I leave the lantern?](mechanics/items/README.md)
@@ -8,7 +10,7 @@
 
 **Shared mechanics** · [Build a world using Tally’s controls and movement](../../WORLD_MECHANICS.md)
 
-**Latest room** · [Arrival Dock, first visit and return](arrival/README.md)
+**First room** · [Arrival Dock, first visit and return](arrival/README.md)
 
 **Latest map** · [Nine public rooms and the alternatives](maps/README.md)
 

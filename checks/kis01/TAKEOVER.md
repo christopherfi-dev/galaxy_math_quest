@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**Latest design study** · [What to preserve through a technology change](STATION_DESIGN.md) and [Navigation Bay](navigation/README.md). Next trace the cleared route into Power and distinguish its three activities. The cargo trial is isolated. Keep the earlier findings and mechanics checks open.
+
 **Latest mechanics check** · [Which lantern did I put away?](mechanics/storage/README.md) Two items and one closed box. Continue with the remaining shared mechanics checks before production.
 
 **Previous check** · [One lantern, two benches and a local handoff](mechanics/items/README.md).

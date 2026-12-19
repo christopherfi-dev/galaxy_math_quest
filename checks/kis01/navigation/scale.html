@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIS • Navigation Bay • Cargo design study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#effaff;--gold:#ffdf80;--ice:#74e7eb}
+body{margin:0;background:#07182b;color:var(--ink);font:17px/1.32 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px 20px}
+header,footer,.row{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid #40617b;padding-bottom:10px}
+strong{color:var(--ice);font-size:14px;letter-spacing:2px;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.2}
+h2{font-size:18px;margin:10px 0 7px}
+b{color:var(--gold)}
+small{color:#afcfe1}
+p{margin:10px 0}
+button,input{font:inherit;font-weight:650;border:1px solid #789bb5;border-radius:10px;background:#163957;color:inherit;min-height:46px;padding:8px 14px;touch-action:manipulation}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:2px}
+button:hover{filter:brightness(1.12)}
+button:active{transform:translateY(2px)}
+#shelf,#hold{display:grid;gap:7px}
+#shelf{grid-template-columns:repeat(6,1fr)}
+#hold{grid-template-columns:repeat(7,1fr);padding:10px;background:#081a2c;border:2px solid #426780;border-radius:14px;box-shadow:inset 0 -5px #172f46}
+#route{width:174px;max-height:65px;display:block}
+#route .opened,.clear .blocked{display:none}
+#route.clear .opened{display:block}
+#route.clear .blocked{display:none}
+#dockTitle{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:3px 0 5px}
+#dockTitle h2{margin:0}
+#dockTitle small{display:block;font-size:14px}
+#work.complete #hold{border-color:var(--ice)}
+#work.complete #shelf{grid-template-columns:repeat(4,1fr);max-width:600px}
+#work.complete .crate{opacity:1;color:inherit;cursor:default}
+#work.complete #dockTitle h2{font-size:17px}
+#work.complete #route{width:clamp(132px,30vw,255px);max-height:none}
+#work.complete #dockTitle{flex-wrap:wrap;margin:10px 0}
+#again{margin-bottom:12px}
+
+.crate,.slot{min-width:0;min-height:91px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;font-size:15px;padding:5px 1px;position:relative;text-align:center}
+.crate{background:linear-gradient(#285475,#163759);border:1px solid #547b99;box-shadow:inset 0 -4px #0b243d}
+.star{background:linear-gradient(#604a33,#352b30);border-color:#edb460}
+.crate span{font-size:17px;font-weight:800}
+.crate svg{width:60px;height:44px;filter:drop-shadow(0 3px 2px #041329aa)}
+.slot{border:1px dashed #3d5c76;color:#9cb8ca;font-weight:500}
+.slot svg{opacity:.26;width:40px}
+.slot span{font-size:13px}
+#count{color:var(--ice);margin-left:7px}
+#hold .crate{min-height:86px}
+footer{margin-top:13px;flex-wrap:wrap;gap:9px}
+input{width:68px;text-align:center;background:#081423;font-size:21px}
+#check{background:var(--gold);color:#152437;border-color:var(--gold);box-shadow:inset 0 -3px #cd9941}
+#message{background:#11324e;border-left:4px solid var(--ice);padding:12px 15px;min-height:50px;border-radius:5px}
+#help{margin-left:auto}
+#return{display:block;margin-top:14px}
+#return[hidden],[hidden]{display:none!important}
+#pause{padding:36px 0}
+#pause h2{font-size:26px}
+#resume{color:var(--gold)}
+@media(max-width:810px){
+main{padding:12px}
+#shelf{grid-template-columns:repeat(4,1fr)}
+
+.crate,.slot{font-size:14px}
+#hold{gap:5px;padding:7px}
+}
+@media(max-width:670px){
+body{font-size:15px}
+main{padding:9px}
+header{gap:3px;padding-bottom:7px}
+strong{font-size:11px}
+h1{font-size:23px}
+#route{width:132px} #dockTitle small{font-size:12px}
+h2{font-size:16px;margin:7px 0 5px}
+p{margin:7px 0}
+button{padding:7px 9px}
+#shelf,#hold{gap:4px;grid-template-columns:repeat(4,1fr)}
+.crate,.slot,#hold .crate{min-height:70px;font-size:12px;line-height:1.2;padding:3px 0 6px}
+.crate svg,.slot svg{height:28px;width:39px}
+.slot span{font-size:11px}
+.crate span{font-size:14px}
+footer{gap:5px;margin-top:8px}
+input{width:48px;padding:4px;font-size:18px}
+#message{padding:8px 10px}
+}
+</style>
+<main>
+<header><div><strong>KIS &nbsp; / &nbsp; Navigation Bay</strong><h1>Load the ship</h1></div><button id="leave">Leave</button></header>
+<section id="pause" hidden><h2>Navigation Bay</h2><p id="note"></p><button id="resume">Back to the scale</button></section>
+<section id="work">
+<p id="brief">Voltara needs the <b>★</b> crates to fix the tower. The lift is set for <b>30 tons</b>.</p>
+<div id="dockTitle">
+<h2 id="dockLabel">On the dock <small>Tap a crate to put it on the lift.</small></h2>
+<svg id="route" viewBox="0 0 180 68" role="img" aria-label="Crates block the way to Power Bay">
+<path d="M4 64H176" stroke="#4c7493" stroke-width="3"/>
+<path d="M29 63V13L39 3H141L151 13V63Z" fill="#214668" stroke="#6c9fc1" stroke-width="2"/>
+<text x="90" y="19" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Power Bay</text>
+<g class="blocked">
+<path d="M40 63V26H140V63Z" fill="#446583" stroke="#101e34" stroke-width="3"/>
+<path d="M90 25V62" stroke="#101e34" stroke-width="3"/>
+<path d="M48 34H65M115 34H132" stroke="#fbb965" stroke-width="4"/>
+<g fill="#fabb64" stroke="#1c2d45" stroke-width="2">
+<rect x="51" y="44" width="39" height="19" rx="3"/><rect x="90" y="44" width="39" height="19" rx="3"/><rect x="70" y="25" width="39" height="19" rx="3"/>
+<path d="M58 45v17m24-17v17m16-17v17m24-17v17M77 26v17m25-17v17"/>
+</g></g>
+<g class="opened">
+<path d="M40 63V26H140V63Z" fill="#092737" stroke="#6ceadd" stroke-width="3"/>
+<path d="M54 64L76 43H104L126 64" fill="#367682"/>
+<path d="M90 58V35M80 44L90 34L100 44" stroke="#adfff1" stroke-width="5" fill="none"/>
+</g></svg></div>
+<div id="shelf"></div>
+<h2><span id="where">On the lift</span> <span id="count"></span> <small id="unload"> · Tap to take one off.</small></h2>
+<div id="hold"></div>
+<form id="form"><footer><label for="total">My total</label><input id="total" inputmode="numeric" autocomplete="off" maxlength="2"> tons
+<button id="check">Weigh</button><button type="button" id="help">Hint</button></footer></form>
+<p id="message" role="status" aria-live="polite"></p>
+<button type="button" id="again" hidden>Try a different load</button>
+</section>
+<small>Design study · <span id="saveStatus"></span> · 1 t = 1 ton</small>
+</main>
+<script>
+'use strict';
+// Keep the original item indices for comparing the design with KIS 07.
+const cargo=[["Space food",3],["Air filters",7],["Science kit",5],["Water tank",6],["Radio gear",4],["Spare parts",4],["Spare wheels",2],["Energy cells",4],["Space suits",2],["Sky charts",3],["Extra food",3]];
+const required=[7,5];
+const order=[7,5,0,1,2,3,4,6,8,9,10];
+const icons=[
+'M21 14h18l-2 17H23z M26 11h8',
+'M20 14h20v17H20z M25 17v11m5-11v11m5-11v11',
+'M25 12h10m-8 0v7l-7 11h20l-7-11v-7m-8 12h10',
+'M30 11Q15 28 30 32Q45 28 30 11Z',
+'M22 30V19h16v11z M24 18l12-8M26 24h2m6 0h.1',
+'M20 29l11-11q-2-7 6-7l-4 4 3 3 4-4q-1 8-7 7L23 32z',
+'M30 12a10 10 0 1 1-.1 0M30 19a3 3 0 1 1-.1 0',
+'M32 10L22 23h7l-1 10 11-14h-8z',
+'M20 27v-6a10 10 0 0 1 20 0v6l-5 4H25z M24 18h12v7H24z',
+'M19 14l7-3 8 3 7-3v18l-7 3-8-3-7 3zM26 11v18m8-15v18',
+'M29 17q-12-6-8 8 4 10 9 5 6 5 9-5 4-14-10-8m1 0q0-6 6-6'
+];
+const $=id=>document.getElementById(id);
+const example=new URLSearchParams(location.search).has('example');
+const key='gmq-kis-design-cargo-1'+(example?'-example':'');
+let state={on:example?[7,5,0,2,3,6,9]:[],total:'',done:false,away:false};
+const weight=on=>on.reduce((v,i)=>v+cargo[i][1],0);
+const complete=on=>on.length===7 && required.every(i=>on.includes(i)) && weight(on)===30;
+try{
+ const s=JSON.parse(localStorage.getItem(key));
+ if(s && Array.isArray(s.on) && s.on.length<=7 && new Set(s.on).size===s.on.length &&
+    s.on.every(i=>order.includes(i)) && typeof s.total==='string' && /^\d{0,2}$/.test(s.total) &&
+    typeof s.done==='boolean' && typeof s.away==='boolean' && (!s.done || (complete(s.on)&&s.total==='30'))) state=s;
+}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));$('saveStatus').textContent='Saved on this device'}
+ catch{$('saveStatus').textContent='This tab only'}
+}
+function art(i){
+ const color=required.includes(i)?'#ffbc56':['#63dfd7','#88baff','#d6a8fc'][i%3];
+ return `<svg viewBox="0 0 60 44" aria-hidden="true"><rect x="3" y="5" width="54" height="34" rx="5" fill="${color}" stroke="#071e34" stroke-width="2"/><path d="M7 8h46" stroke="#fff" opacity=".5" stroke-width="3"/><path d="M6 35h48M13 6v30M47 6v30" stroke="#102837" stroke-width="4" opacity=".35"/><path d="${icons[i]}" stroke="#14334a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"/></svg>`;
+}
+function crate(i,aboard){
+ const [name,t]=cargo[i],star=required.includes(i);
+ const description=state.done?name+', '+t+' tons':(aboard?'Unload ':'Load ')+(star?'required ':'')+name+', '+t+' tons';
+ if(!aboard && state.on.includes(i))return `<div class="slot">${art(i)}<span>On lift</span></div>`;
+ return `<button type="button" class="crate${star?' star':''}" data-id="${i}" aria-label="${description}">${art(i)}${name}<span>${star?'<b>★</b> ':''}${t} t</span></button>`;
+}
+function say(text){$('message').textContent=text}
+function render(){
+ const {on,done,away}=state;
+ $('work').classList.toggle('complete',done);
+ $('route').classList.toggle('clear',done);
+ $('route').setAttribute('aria-label',done?'The way to Power Bay is clear':'Crates block the way to Power Bay');
+ $('brief').hidden=done;
+ $('dockLabel').innerHTML=done?'On the rack <small>4 crates stay here.</small>':'On the dock <small>Tap a crate to put it on the lift.</small>';
+ $('where').textContent=done?'On your ship':'On the lift';
+ $('unload').hidden=done;
+ $('again').hidden=!done;
+ $('work').hidden=away;$('pause').hidden=!away;$('leave').hidden=away;
+ $('note').textContent=done?'The cargo is on board. The way to Power Bay is clear.':'Your crates are still here.';
+ $('shelf').innerHTML=order.filter(i=>!done||!on.includes(i)).map(i=>crate(i,false)).join('');
+ $('hold').innerHTML=Array.from({length:7},(_,j)=>j<on.length?crate(on[j],true):'<div class="slot">'+(j+1)+'</div>').join('');
+ $('count').textContent=on.length+' / 7';
+ $('total').value=state.total;
+ $('form').hidden=done;
+ document.querySelectorAll('.crate').forEach(b=>b.disabled=done);
+ say(done?'30 tons. Both ★ crates are on board. You can walk to Power Bay now.':'Pack both ★ crates and 5 more. Can you make exactly 30 tons?');
+ save();
+}
+document.querySelector('main').addEventListener('click',e=>{
+ const b=e.target.closest('[data-id]');
+ if(!b||state.done||state.away)return;
+ const i=Number(b.dataset.id),on=state.on;
+ if(on.includes(i))on.splice(on.indexOf(i),1);
+ else if(on.length<7)on.push(i);
+ else return say('The lift is full. Tap a crate on the lift to take it off.');
+ state.total='';render();
+ if(e.detail===0)document.querySelector('[data-id="'+i+'"]').focus();
+});
+$('total').oninput=()=>{state.total=$('total').value.replace(/\D/g,'');$('total').value=state.total;save()};
+$('again').onclick=()=>{state={on:[],total:'',done:false,away:false};render();document.querySelector('.crate').focus()};
+$('leave').onclick=()=>{state.away=true;render();$('resume').focus()};
+$('resume').onclick=()=>{state.away=false;render();$('leave').focus()};
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ if(state.done||state.away)return;
+ const on=state.on,t=weight(on);
+ if(on.length<7)return say('Fill all 7 places first. You have '+on.length+' crates.');
+ if(!state.total)return say('Add the weights. What is your total?');
+ if(Number(state.total)!==t)return say('The scale shows a different weight. Check your addition.');
+ if(t!==30)return say('Yes, '+t+' tons. The lift needs '+(t<30?'more':'less')+' weight. You can swap more than one crate.');
+ if(!required.every(i=>on.includes(i)))return say('30 tons. Check the ★ crates. What does Voltara still need?');
+ state.done=true;render();
+};
+$('help').onclick=()=>{
+ const on=state.on;
+ if(!required.every(i=>on.includes(i)))return say('Look for two stars. The tower needs both supplies.');
+ if(on.length<7)return say('Add what you have. How much of the 30 tons is left?');
+ say('Try adding in groups of 10. Which crates could you swap?');
+};
+render();
+</script>
+</html>

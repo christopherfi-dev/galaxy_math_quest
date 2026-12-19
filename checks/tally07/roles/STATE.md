@@ -1,3 +1,5 @@
+**Station design** · [Decisions and activities](../../kis01/STATION_DESIGN.md) · [Navigation and cargo evidence](../../kis01/navigation/README.md). Continue the design into Power Bay. Preserve the 11 valid loads and compare the actual doorway before integrating. No technology change or classroom release.
+
 **Storage** · [Which lantern did I put away?](../../kis01/mechanics/storage/README.md) Single-item box and interrupted transfers checked locally. Keep real multiplayer, battle settlement and physical iPad play open. KIS-01–03 remain open.
 
 **Items** · [Lantern evidence](../../kis01/mechanics/items/README.md). One movable item, local recipient and reload checked. The next check extends this to similar objects and storage.
