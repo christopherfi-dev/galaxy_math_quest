@@ -798,3 +798,15 @@ A rough plan check used a 5-unit four-direction grid with 15 units of clearance 
 ### KIS-03 | One code, different ways of counting
 
 At 048902c compare startLocker, the locker-specific array in the painted renderer, number feedback and tryLocker. The keypad says to read the sign and count on a miss. A typed wrong code says to count the stacked crates again. Both paths need to leave the clue available for independent discovery. Test the spoken and zoomed views too. The six possible row and column pairs yield five totals. Both 3 × 4 and 4 × 3 yield 12. Observe how the player decided. A correct answer alone is ambiguous. Keep answers, hints and array identity stable after a return.
+
+## 19 December 2026 | One starting point for new worlds
+
+### KIS-01 and KIS-02 | Tally movement and visible doors
+
+[Working starter and test instructions](../../WORLD_MECHANICS.md). The generic room factory alone leaves important behavior conditional on the station profile. The starter uses the actual Tally guest code at 048902c and sets that profile centrally. Compare the room engine, station camera, walking frames, foot clearance and door approach when adopting it in KIS. The two borrowed paintings also showed unused doors. Added responses at those doors after looking at the rooms.
+
+Chromium touch rehearsal at 1024 × 768 and 768 × 1024 covered controls, zoom, four walking frames, a locked approach, Take and Leave, Bag, looking at a door without crossing it, walking through and returning. The simulator offers retry or leave after a reload. Eight rules tests include a deliberately blocked segment with valid endpoints. This evidence covers the starter. Real KIS geometry, prop shadows, wall edges, pupil observations, physical iPad and co-walkers remain open.
+
+### KIS-03 | Preserve decisions across rooms
+
+The example uses a permanent pass to exercise access and recovery. Keep the real locker puzzle separate. A student discovers a clue, decides what to count, and tries a code back at the locker. Integration still needs the KIS 07 source, an actual room pair, save and return evidence, and the established interaction rules. No live build or class service changed.

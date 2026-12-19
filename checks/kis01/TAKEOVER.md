@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**Before building a new room**, run [Tally’s shared mechanics](../../WORLD_MECHANICS.md). Keep the example isolated. The first candidate still needs the actual KIS 07 source and a painted route comparison.
+
 ## First assignment
 
 Act as Conductor for Galaxy Math Quest. The immediate work is visual movement and grounding in KIS. Replay the owner’s three reports below before changing code. Compare the same actions in [Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) and [KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/). Keep the current demo as the before version. Work on a candidate and retest before updating the demo. Keep the main game and class service untouched.
@@ -54,3 +56,7 @@ Marc chose short exchanges with optional questions for KIS. See [A place at brea
 Read [Four school maps](maps/README.md) before commissioning rooms. Nine public rooms are proposed. Preserve the direct Navigation–Launch path and cargo gate. Compare the first three-way Arrival and an optional visit to Bea with the original walk. Keep the eight-room alternative if Sal’s story fits inside Launch. No release or room-count decision.
 
 [Design notebook](README.md) indexes the design work. [Arrival Dock](arrival/README.md) addresses the seven room questions. Keep the paper separate from the lock, check both wrong-answer paths and reserve space for classmates. Jo’s two knocks and the floor plan are proposals. The sketch check is distinct from the open Tally movement comparison. No new build.
+
+## 19 December 2026 | Mechanics starter available
+
+Start a candidate from [the shared Tally mechanics](../../WORLD_MECHANICS.md). Use the reference at 048902c for the engine. The two example rooms are a development exercise. For the first real test, walk from Arrival Dock through one painted door and return. Compare it to Tally on screen. Check the boots, the crate base, the camera and the actual choice the learner still has. Record the result under KIS-01–03 and keep the separate paper and locker clue. The existing KIS demo, the class game and published Tally are unchanged.

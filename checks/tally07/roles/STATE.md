@@ -1,3 +1,5 @@
+**Shared mechanics** · [Start a world with the Tally guest reference](../../../WORLD_MECHANICS.md). Use the pinned client. KIS-01–03 remain open. Next compare the first real Arrival Dock doorway against Tally with a child-sized tap target and a return trip.
+
 **KIS design notebook** — [Open the index](../../kis01/README.md) or [review Arrival Dock](../../kis01/arrival/README.md). Keep the independent locker inference and test both entry paths. The room is a draft.
 
 **KIS floor plans** — [Compare the four maps and the proposed public deck](../../kis01/maps/README.md). Short dialogue with optional questions is agreed. The room count is open.
