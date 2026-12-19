@@ -1,0 +1,92 @@
+# Build a world with Tally’s mechanics
+
+[Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Shared code](mechanics/world.js) · [Two-room example](mechanics/example.json)
+
+A child who knows Tally should be able to walk into a new world, explore it and leave without a controls lesson. They should still have to work out what to do there.
+
+## Start here
+
+Use Python 3.10+ in a checkout with `docs/rooms/img`. From the repository root run
+
+```sh
+python3 mechanics/preview.py
+```
+
+Open the loopback address it prints. Try the back door, inspect the book and leave the pass. Walk away. Return for the pass, go through the door, try the suit and reload during the setback. Choose whether to try again or walk away. Return through the gap at the bottom. Both rooms reuse Tally paintings for testing. The people, clues and activity in a finished world belong to its own story.
+
+To make a new world, copy **only the data** and set a new lowercase, hyphenated `id` before running it. Use trusted project data. Keep the original as a regression test.
+
+```sh
+cp mechanics/example.json mechanics/my-world.json
+# Change id, name and the room data in my-world.json.
+python3 mechanics/preview.py mechanics/my-world.json
+```
+
+This is a local guest rehearsal. It reads the [reference Tally client at 048902c](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/tally-demo/index.html). [The loader](mechanics/preview.py) checks its Git blob, substitutes the guest start call in memory and isolates the demo save prefix by world ID. If this branch has a different client, the loader reads the pinned commit through Git. On a shallow checkout fetch the revision printed in the error. An exact downloaded reference also works with `--client FILE --images DIR`. No build output goes into the game or Pages.
+
+## Where to make a change
+
+| Need | Reuse | Author for this world |
+|---|---|---|
+| Main controls | `touchDock`, `installDeck`, `invOpen`, `tSay`, `tOfferFind` | Mission, Hint, Call Control replies, items, rooms and map contents |
+| Feet, camera and scale | `GMQWorld.makeEngine` calls Tally’s `GMQRoomsMake` with the station profile. It keeps `stationFrame`, `depthH`, `walkable`, `findPath`, `walkTo` and `tick`. | Paintings, floor, obstacles, furniture, perspective and legal standing points |
+| Doors | Tap or command → `tapSpot` → walk to the sill → `shut` → `doorSet` where drawn → `goThrough` → arrival and step inside | Paired exits, visible seam, access condition, response if locked |
+| Discoveries | `GMQWorld.create`, `here`, `take` and Tally’s Take or Leave choice | What can be noticed, examined, taken and found on a return visit |
+| Recovery | `fail` and `resolve` for a practice activity without stakes | Why it stopped, where the cadet is safe and what they can try next |
+
+**Why the profile matters.** Calling the room factory with a new world name changes the walking rules. In this reference, `stationWalk` selects the finer path grid, boot clearance, pace, stride and camera. Keep the logical world ID in the data. A local speed tweak or a new sprite animation creates a second version to maintain.
+
+[world.js](mechanics/world.js) owns the rules. [shell.js](mechanics/shell.js) connects the guest interface, saves, map, commands and story callbacks. For an existing compatible host, pass its own state and hooks through the same boundary.
+
+```js
+const world = GMQWorld.create(definition, savedWorld)
+const engine = GMQWorld.makeEngine(world, GMQRoomsMake, window.GMQ_ROOMS_HOST, {
+  save: () => saveWorld(world.state),
+  spot: id => showInteraction(world, id),
+  arrive: id => describeRoom(id)
+})
+engine.init()
+```
+
+The host supplies those three callbacks and mounts the dock once. See the working shell for the complete wiring. A handled spot returns true. The host must share the same state object, check the current room when a choice is accepted and preserve the host pause conditions. Keep live storage and multiplayer under the existing game’s authority.
+
+## Build one doorway before drawing a whole map
+
+1. Give both rooms distinct IDs outside Tally’s room names. Use the painting’s 2000 × 1125 logical coordinates. Set `dark` and `lit` to art basenames, `big` to the available large width, `start` to the cadet’s feet and `depth` to measured heights near and far.
+2. Trace the usable `floor`. Cut walls and solid objects out with `blocks` polygons. Use `furniture` rectangles for boot clearance. A tap box can cover the drawing. Its `stand` point must be reachable on the floor.
+3. Give each spot a unique ID, lowercase name, optional aliases in `words`, a `box` [left, top, right, bottom], `stand`, `face` and response. For a permanent pickup add `item`, `label` and the `empty` response. A door’s `requires` refers to that item. The locked response should leave the thinking to the child.
+4. Match the opposite exit’s `stand` exactly to the outgoing `enter`. Reverse the direction on the way back. Set `walkIn` a step inside the new room. If the door slides, align `doors[key].arriveAt`, the seam and its box with the painted doorway. The example supports one exit per compass direction. Extend the common resolver before adding multiple doors in one direction.
+5. Try a wrong door, an interruption, a return trip and a reload. Check the same scene in both orientations. Keep each room freely explorable. A note can suggest counting cargo elsewhere. The locker can ask for the code without showing the answer. Let a cadet ask a follow-up question or leave. Optional discoveries should reward curiosity without blocking the main route.
+
+## Losing, retreating and trying again
+
+There is no single universal death rule in this Tally reference. For a new practice activity the example records a pending decision in the same room. Reload restores it. Retry reopens the activity. Leave keeps the cadet’s belongings and previous discoveries. The suit deliberately simulates failure so both choices can be checked.
+
+Keep existing consequences intact. In the reference, `hazEnd` handles turning back on a trip, `ratsEnd` returns the cadet to the ship in the meadow and `wispEnd` ends the encounter locally. Existing battle handlers own agreed card stakes and settlement. A future hazard needs an explicit safe return point, a record of what is kept or lost and a reload test that proves the same result cannot be charged twice. A wrong maths answer alone should allow another attempt.
+
+## Check the code and then play
+
+```sh
+node mechanics/world.test.js
+# Python Playwright and Chromium required for the second check
+python3 mechanics/smoke.py
+```
+
+Use Node 18+ and a system Chromium or Playwright’s Chromium. The browser test intercepts requests locally. It exercises the example, including both tablet orientations. For each new world add a journey using its actual objects. At startup the shared validator checks room links, keys, saved state and routes between authored feet positions. It samples the segments too. It cannot see a painted wall missing from the floor data.
+
+| Compare to Tally on screen | Evidence to record before calling a room ready |
+|---|---|
+| Walk sideways, turn, stop, pass a crate, move near and far | Feet stay on the floor, steps and size match Tally, shadows touch the props, foreground hides the correct parts of the body. No shrinking after an interaction. |
+| Try every door both ways, including a second tap midway | Approach, opening, slide, arrival, inside step and return match the art. A locked door leaves the child at the correct sill. |
+| Tap the painting first, then try Actions and a typed idea | Same object and consequence. Inspecting a door leaves it closed. No floating answers or automatic pickup. A small target is usable with zoom. |
+| Open Bag, map, Hint, Call Control and More during exploration | Same location and closing behavior. No lost choice, unintended movement or solution revealed. |
+| Decline, retry, leave and reopen the game | Record location, item ownership, credit and the next available action. Test interrupted saves and two cadets separately in a candidate build. |
+| Watch a Grade 3 learner on an actual iPad | Record what they noticed, what they thought would happen and what they tried without prompting. Separate observation from adult inference. |
+
+## Scope and maintenance
+
+The starter runs the real Tally client with a small room vocabulary, a visited-room map and permanent keys. Detailed container and placement rules, crew conversations, trading, live peers, multiplayer saves and battle settlement still need their existing handlers when integrating a full world. This starter does not migrate KIS or any other released world. Never replace an existing save with a fresh example.
+
+For a Tally update, compare the named functions and artwork, deliberately update the reference commit and blob in the loader, then replay the journeys and record visible differences. Keep game publication separate from development. On the review branch the early KIS build and its older Tally copy are historical.
+
+[Interaction architecture](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/tally07/16_GMQ_Interaction_Architecture.md) · [Roles and constraints](https://github.com/christopherfi-dev/galaxy_math_quest/tree/codex/tally-build-07/checks/tally07/roles) · [Comparison checklist](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/TALLY_PARITY.md) · [Review register](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/tally07/REVIEW_LOG.md)

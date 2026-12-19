@@ -1,5 +1,7 @@
 # CLAUDE.md — Galaxy Math Quest world (standing rules)
 
+For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.
+
 These rules apply to every Claude Code session in this folder.
 
 **Where to start** [Marc, 28 November: "It doesn't help if we are pushing these documents and then these new threads don't know how to see them or find them"]:
