@@ -1,4 +1,6 @@
-**Power Bay** · [Entry skills](../../kis01/FOUNDATIONS.md) and [practice study](../../kis01/power/README.md). School Grade 2 baseline is historical. Keep classroom work intact. Next study in Shield addresses groups and sharing. No pupil or integrated room check yet.
+**Whole station** · [15 jobs and return tests](../../kis01/flight-checks/REVIEW.md) · [Practice flight](../../kis01/flight-checks/README.md). The original guest lost the token mat, rack changes and accepted board. In-memory guest trial recovered all three. Verify on the editable candidate and in class before closing KIS-02. No release changes.
+
+**Power Bay** · [Entry skills](../../kis01/FOUNDATIONS.md) and [practice study](../../kis01/power/README.md). School Grade 2 baseline is historical. Keep classroom work intact. No pupil or integrated room check yet.
 
 **Station design** · [Decisions and activities](../../kis01/STATION_DESIGN.md) · [Navigation and cargo evidence](../../kis01/navigation/README.md). Preserve the 11 valid loads and compare the actual doorway before integrating. No technology change or classroom release.
 

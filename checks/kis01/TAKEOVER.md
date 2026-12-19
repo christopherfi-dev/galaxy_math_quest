@@ -1,8 +1,10 @@
 # Take over KIS Station 07
 
-**Grade 3 foundations** · [Review the 12 skills against the 15 jobs](FOUNDATIONS.md) and [Power Bay study](power/README.md). Keep optional practice and graduation separate. Next test grouping, ×3 and sharing in Shield. No class results or release changes.
+**Station check** · [All 15 jobs, launch and interruptions](flight-checks/REVIEW.md) · [Four practice decisions](flight-checks/README.md). Preserve the accepted first circuit board, the unfinished token mat and rack choices. Rehearsal only. Port and retest in the editable candidate when available. Compare Navigation–Launch with Tally and observe one fresh example with a pupil before making new activity requirements.
 
-**Latest design study** · [What to preserve through a technology change](STATION_DESIGN.md) and [Navigation Bay](navigation/README.md). The next study follows the cleared route into Power. The cargo trial is isolated. Keep the earlier findings and mechanics checks open.
+**Grade 3 foundations** · [Review the 12 skills against the 15 jobs](FOUNDATIONS.md) and [Power Bay study](power/README.md). Keep optional practice and graduation separate. No class results or release changes.
+
+**Station plan** · [What to preserve through a technology change](STATION_DESIGN.md) and [Navigation Bay](navigation/README.md). The cargo and Power trials are isolated. Keep the earlier findings and mechanics checks open..
 
 **Latest mechanics check** · [Which lantern did I put away?](mechanics/storage/README.md) Two items and one closed box. Continue with the remaining shared mechanics checks before production.
 

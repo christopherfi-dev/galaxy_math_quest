@@ -46,4 +46,4 @@ Run [index.html](index.html) locally or serve this directory with `python3 -m ht
 
 The logic checks cover six rack orders and all 64 wire selections in each set, plus every whole-number input from 0 to 999 for each meter. Touch runs exercised all four sets, retries, changing the job order, Hint, Leave, resume and reload. Checked Chromium at 1024 × 768, 768 × 1024, 390 × 760, 1180 × 745 and 820 × 1180. These checks cover the study. They do not check physical iPad keyboards, audio, learning, or real class records.
 
-**Next test in Shield.** Watch a pilot see a row as a group, then share the same total after a section breaks. Include a group of three. Give a new formation on another attempt. Observe equal grouping, fact recall and sharing separately before deciding whether to add any more jobs.
+**[Shield trial and whole-station review](../flight-checks/README.md).** Watch a pilot see a row as a group, then share the same total after a section breaks. Include a group of three. Give a new formation on another attempt. Observe equal grouping, fact recall and sharing separately before deciding whether to add any more jobs.

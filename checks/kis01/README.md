@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Whole station** · [What each job can show and three lost checkpoints](flight-checks/REVIEW.md) · [Practice flight in four bays](flight-checks/README.md) · [Teacher sheet](flight-checks/observation.pdf)
+
 **Power Bay** · [Grade 3 entry review](FOUNDATIONS.md) · [Try the equipment](power/README.md) · [Teacher sheet](power/observation.pdf)
 
 **Station design** · [Decisions to keep and the 15 activities](STATION_DESIGN.md) · [Navigation Bay and the 27-ton lift](navigation/README.md)

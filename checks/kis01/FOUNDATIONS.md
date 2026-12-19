@@ -1,5 +1,7 @@
 # What can a new Grade 3 pilot show?
 
+[Station-wide evidence](flight-checks/REVIEW.md) · [Shield, Engine, Weapons and Navigation](flight-checks/README.md) · [Four more teacher observations](flight-checks/observation.pdf)
+
 [Power Bay trial](power/README.md) · [One-page teacher sheet](power/observation.pdf) · [15 activities](STATION_DESIGN.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **Recommendation.** Use KIS to see which foundations a child brings into Grade 3. Keep the 15 activities, the physical options, cards and five part decisions. Embed short opportunities to show missing skills inside existing jobs. A new exercise earns a place if it tells a teacher something they could not already see. Nobody needs to clear an extra test to fly.

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIS • Practice flight</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f2f8ff;--ice:#7cebdc;--sun:#ffdc87;--night:#081e34;--rim:#426786;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at top,#1d496c,#07162b 75%);min-height:100vh;color:var(--paper);font:18px/1.4 system-ui,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:22px}
+header,footer,.row,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}h1{font-size:30px}h2{font-size:28px;line-height:1.18;margin:5px 0 8px}
+small,summary{font-size:14px;color:#bed6eb}
+.kicker{font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:750;color:var(--ice)}
+button,input{font:inherit;min-height:48px;border:1px solid #7b9eb8;background:#183b5c;color:inherit;border-radius:12px;padding:9px 16px;font-weight:700}
+button,summary{cursor:pointer;touch-action:manipulation}
+button:hover{filter:brightness(1.13)}button:active{transform:translateY(1px)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{margin:16px 0}nav button{flex:1;position:relative;padding:10px 3px}
+nav [aria-current=true]{border-color:var(--ice);background:#175261;box-shadow:inset 0 -3px var(--ice)}
+nav .ready:after{content:" ✓";color:var(--ice)}
+section{padding:22px;background:linear-gradient(155deg,#153755,#0d243d);border:1px solid var(--rim);border-radius:20px;box-shadow:0 12px 28px #03132c55}
+#visual{margin:17px 0;background:radial-gradient(ellipse at 50% 70%,#183555,#091b31 86%);border:1px solid #315371;border-radius:14px;padding:18px;text-align:center}
+#visual svg{display:block;margin:auto;width:100%;max-width:520px}
+#action,#next{background:var(--sun);border-color:#ffe49f;color:#102743;box-shadow:inset 0 -4px #ca9944}
+input{background:#07172e;border:2px solid var(--sun);width:86px;text-align:center;font-size:22px}
+#entry{display:flex;align-items:center;gap:12px}
+#msg{margin-top:14px;padding:10px 12px;border-left:4px solid var(--sun);background:#263c51;color:#ffe4a4}
+#msg:empty,[hidden]{display:none!important}
+#msg.good{border-color:var(--ice);color:var(--ice)}
+footer{margin:14px 0}details{font-size:15px;color:#c4d9ed}summary{padding:8px 0;min-height:44px}
+#visual b{color:var(--sun)}
+#sections{display:flex;gap:9px;justify-content:center;align-items:stretch;max-width:610px;margin:13px auto}
+.sector{flex:1;max-width:165px;min-width:0;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.lights{display:flex;flex-wrap:wrap;justify-content:center;align-content:start;max-width:100px;gap:4px}
+.lights i,.light{display:inline-block;width:16px;height:16px;border-radius:45%;background:#66dfdb;border:2px solid #c6ffff;box-shadow:0 0 7px #76eff840}
+.lights .added,.light{border-radius:2px;background:#ffba63;border-color:#fff0af}
+.sector:disabled{opacity:1;cursor:default}
+#remove{font-size:15px}
+#pipes{display:flex;gap:14px;justify-content:center;max-width:600px;margin:15px auto}
+.pipe{display:flex;flex-direction:column;align-items:center;gap:10px;width:26%;padding:10px 2px;background:#102d49}
+.stack{height:105px;display:flex;flex-direction:column-reverse;gap:4px;width:80%;max-width:78px}
+.stack i{height:17px;background:#76dcca;border-radius:4px;box-shadow:inset 0 -4px #1e9caf}
+[aria-pressed=true]{background:#365068;border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
+#targets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:202px;margin:10px auto}
+#targets button{border-radius:50%;height:53px;width:53px;padding:2px;border:4px double #81bee7;font-size:22px}
+#targets [aria-pressed=true]{background:var(--sun);border-color:#79510d;color:#14293d}
+@media(max-width:680px){
+main{padding:11px}body{font-size:16px}h1{font-size:24px}h2{font-size:22px}
+nav{gap:5px;margin:10px 0}nav button{font-size:13px;line-height:1.1;padding:5px 1px}
+.kicker{font-size:12px}section{padding:14px}#visual{padding:11px 6px;margin:12px 0}
+#entry{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#visual svg{max-width:410px}
+button{padding:8px 10px}
+#sections{gap:4px}.sector{font-size:14px}
+.lights{gap:3px}.lights i{width:12px;height:12px}
+#pipes{gap:6px}.pipe{width:30%}
+.controls{gap:6px;flex-wrap:wrap}input{width:61px;font-size:19px;padding:7px}
+#label{font-size:15px}
+footer{flex-wrap:wrap}#targets{width:174px}#targets button{width:47px;height:47px}
+}
+</style>
+<main>
+<header><div><div class="kicker">KIS · Flight school</div><h1>Practice flight</h1></div><button id="next" hidden>New flight</button></header>
+<nav aria-label="Choose a bay"></nav>
+<section>
+<div class="kicker" id="part"></div>
+<h2 id="title"></h2>
+<p id="story"></p>
+<div id="visual"></div>
+<form class="controls">
+<button type="button" id="help">Hint</button>
+<div id="entry"><label id="label" for="ans"></label><input id="ans" inputmode="numeric" autocomplete="off" maxlength="3"><button id="action">Test</button></div>
+</form>
+<p role="status" id="msg"></p>
+</section>
+<footer><small id="saved"></small><small>Choose any bay. Come back any time.</small></footer>
+<details><summary>Practice notes</summary><p>Each line records one test. A hint stays marked for that step.</p><ol></ol></details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const bays=['Shield','Engine','Weapons','Navigation'];
+// Each entry specifies rows and width, bar heights and scale, score, and a fuel plan.
+const flights=[
+ {rows:4,width:3,bars:[3,5,2],scale:2,score:27,fuel:[34,25,23]},
+ {rows:3,width:2,bars:[3,5,2],scale:5,score:32,fuel:[46,17,28]},
+ {rows:6,width:5,bars:[5,2,3],scale:10,score:35,fuel:[52,36,44]},
+ {rows:3,width:10,bars:[4,2,5],scale:1,score:29,fuel:[28,34,16]}
+];
+const key='gmq-flight-checks-v1';
+function fresh(n,history){
+ return {n,bay:0,history,jobs:bays.map(()=>({step:0,num:'',pick:0,extra:[],done:false,help:false,msg:''}))};
+}
+let s=fresh(0,[]);
+try{
+ const old=JSON.parse(localStorage.getItem(key));
+ if(old&&flights[old.n]&&bays[old.bay]&&Array.isArray(old.history)&&old.jobs.length===4&&old.jobs.every(j=>j&&typeof j.num==='string'&&/^\d{0,3}$/.test(j.num)&&Array.isArray(j.extra)&&[0,1].includes(j.step)&&Number.isInteger(j.pick)&&j.pick>=0&&j.pick<=9))s=old;
+}catch(e){}
+const job=()=>s.jobs[s.bay],plan=()=>flights[s.n];
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s));$('saved').textContent='Practice only · Saved on this device'}
+ catch(e){$('saved').textContent='Practice only · This tab only'}
+}
+function stars(f,done){
+ let out='<svg viewBox="0 0 500 206" role="img" aria-label="'+f.rows+' rows of '+f.width+' rocks">';
+ for(let i=0;i<48;i++)out+='<circle fill="#9cc8e3" opacity=".45" cx="'+(i*61%500)+'" cy="'+(i*97%202)+'" r="'+(i%3*.5+.6)+'"/>';
+ const gap=Math.min(54,310/f.width),dy=Math.min(53,186/f.rows),size=Math.min(1,dy/40,gap/40);
+ for(let r=0;r<f.rows;r++)for(let c=0;c<f.width;c++){
+  out+='<g transform="translate('+(196+(c-(f.width-1)/2)*gap)+' '+(103+(r-(f.rows-1)/2)*dy)+') scale('+size+') rotate('+((r+c)*23)+')"><path d="M-16 -4L-7 -15L9 -13L16 0L10 13L-6 16L-15 8Z" stroke="#ffdeac" stroke-width="1.5" fill="#b57856"/><path d="M-15 -3L-6 -14L9 -12L4 -5L-8 2Z" fill="#f6bb7a"/><circle cx="6" cy="4" r="5" fill="#714653"/><circle cx="-7" cy="7" r="3" fill="#8a554c"/></g>';
+ }
+ return out+'<path d="M444 36Q340 103 444 170" fill="none" stroke="'+(done?'#7af8d0':'#6593ae')+'" stroke-width="8" '+(done?'':'stroke-dasharray="14 8"')+'/><g stroke="#092239" stroke-width="3"><path fill="#ee9959" d="M491 99L461 60H447L452 104L447 146H461L491 106Z"/><path fill="#e8f6fc" d="M485 90Q443 74 414 103Q443 132 485 116Z"/><path fill="#2196bb" d="M452 91Q435 93 430 103Q438 112 452 115Z"/></g></svg>';
+}
+function sectors(j,f){
+ const left=f.width-j.extra.reduce((a,b)=>a+b,0);
+ return '<b>'+left+' loose</b> &nbsp; '+'<i class="light"></i> '.repeat(left)+'<div id="sections">'+j.extra.map((n,i)=>
+ '<button type="button" class="sector" data-sector="'+i+'" aria-label="Section '+String.fromCharCode(65+i)+', '+(f.width+n)+' cells, '+n+' added" '+(j.done?'disabled':'')+'>'+String.fromCharCode(65+i)+'<span class="lights">'+
+ '<i></i>'.repeat(f.width)+'<i class="added"></i>'.repeat(n)+'</span></button>').join('')+'</div>'+
+ (j.done?'All sections have equal power.':'<button id="remove" type="button">Take the gold squares back</button>');
+}
+function pipes(j,f){
+ return '<b>Each block = '+f.scale+' '+(f.scale===1?'drop':'drops')+'</b><div id="pipes">'+f.bars.map((h,k)=>
+ '<button class="pipe" type="button" data-pick="'+(k+1)+'" aria-pressed="'+(j.pick===k+1)+'" aria-label="Pipe '+(k+1)+', '+h+' blocks" '+(j.done?'disabled':'')+'><span class="stack">'+
+ '<i></i>'.repeat(h)+'</span>Pipe '+(k+1)+'</button>').join('')+'</div>';
+}
+function targets(j,f){
+ return 'Score so far &nbsp; <b>'+f.score+'</b><div id="targets">'+[7,8,9,4,5,6,1,2,3].map(n=>
+ '<button type="button" aria-pressed="'+(j.pick===n)+'" data-pick="'+n+'" '+(j.done?'disabled':'')+'>'+n+'</button>').join('')+'</div>'+
+ (j.pick?f.score+' + '+j.pick+(j.done?' = '+(f.score+j.pick):''):'Choose a target');
+}
+function fuel(j,f){
+ const [a,b,c]=f.fuel,level=a+(j.step?b:0)-(j.done?c:0);
+ return '<svg viewBox="0 0 500 138" role="img" aria-label="Tank holds '+level+' units"><defs><clipPath id="tank"><rect x="25" y="41" width="400" height="65" rx="16"/></clipPath></defs><path d="M423 73H462V30" stroke="#8eb5d2" stroke-width="18" fill="none"/><rect x="25" y="41" width="400" height="65" rx="16" fill="#0c2136" stroke="#aacde4" stroke-width="4"/><rect x="25" y="41" width="'+level*4+'" height="65" clip-path="url(#tank)" fill="#4fd3bf"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(65+i*40)+' 42v16" stroke="#153455" stroke-width="4"/>').join('')+'<g font-family="system-ui" font-size="19" fill="#daf8ff"><text x="24" y="28">0</text><text x="391" y="28">100</text></g></svg><b>'+level+' units</b> in the tank';
+}
+function view(){
+ const f=plan(),j=job(),b=s.bay,part=j.step;
+ const [a,plus,cost]=f.fuel;
+ if(b===0)return part?
+ ['Balance the shield','Each row had one section. One broke! Share its '+f.width+' gold squares equally. Tap a section to add one.',sectors(j,f),'In each','Test','Give every section one before starting another round.']:
+ ['Stop the rocks','The shield needs one cell for each rock. How many cells do you need?',stars(f,false),'Cells','Charge','Count one row. How many rows are the same size?'];
+ if(b===1)return ['Cool the engine','Tap the pipe that needs the most water. Compare the tallest and shortest bars. How many more drops does the taller bar show?',pipes(j,f),'More drops','Cool','Compare the tallest and shortest bars. How many drops does each extra block mean?'];
+ if(b===2)return ['Power both cannons','One throw left. Finish on an even score from 32 to 40. Share the score equally between two cannons.',targets(j,f),'For each','Fire','Can you split the new total into two equal groups with nothing left?'];
+ return part?['Reach the moon','The trip uses '+cost+' units. How many will be left?',fuel(j,f),'Left','Fly','Take away the tens, then the ones. You can draw a number line.']:
+ ['Fill the tank','The pump adds '+plus+' units. How much fuel will you have?',fuel(j,f),'Total','Fill','Add the pump’s tens first. Then add the ones.'];
+}
+function render(){
+ const j=job(),v=view(),f=plan();
+ document.querySelector('nav').innerHTML=bays.map((name,i)=>'<button data-bay="'+i+'" aria-current="'+(i===s.bay)+'" class="'+(s.jobs[i].done?'ready':'')+'">'+name+'</button>').join('');
+ $('part').textContent='Flight '+(s.n+1)+' · '+bays[s.bay];
+ $('title').textContent=v[0];$('story').textContent=v[1];
+ $('visual').innerHTML=v[2];$('label').textContent=v[3];$('ans').value=j.num;
+ $('action').textContent=v[4];$('msg').textContent=j.msg;$('msg').className=j.done?'good':'';
+ document.querySelector('form').hidden=j.done;
+ $('next').hidden=!s.jobs.every(x=>x.done);
+ if(j.done){$('title').textContent=['Shield ready','Engine cool','Cannons ready','Moon reached'][s.bay];$('story').textContent='Choose another bay or look back at your work.'}
+ const notes=document.querySelector('ol');notes.textContent='';
+ for(const line of s.history){const li=document.createElement('li');li.textContent=line;notes.appendChild(li)}
+ save();
+}
+function result(b,f,j){
+ const x=Number(j.num),total=f.rows*f.width;
+ if(b===0){
+  if(!j.step){
+   if(x!==total)return x===f.width?'That covers one row. Look at all the rows.':'The shield needs exactly one cell per rock. Check your groups.';
+   return '';
+  }
+  if(j.extra.reduce((a,b)=>a+b,0)!==f.width)return 'Some cells are still loose.';
+  if(j.extra.some(n=>n!==j.extra[0]))return 'One section has more power. Try sharing again.';
+  return x*(f.rows-1)===total?'':'Count everything in one section, including the gold cells.';
+ }
+ if(b===1){
+  if(f.bars[j.pick-1]!==Math.max(...f.bars))return 'Look for the pipe that needs the most water.';
+  const gap=Math.max(...f.bars)-Math.min(...f.bars);
+  return x===gap*f.scale?'':x===gap?'That is the gap in blocks. How many drops is it?':'Match the blocks that are the same. Check what is left.';
+ }
+ if(b===2){
+  const n=f.score+j.pick;
+  if(n<32||n>40)return 'Your score is '+n+'. Aim for 32 to 40.';
+  if(n%2)return 'Your score is '+n+'. One point has no partner.';
+  return x*2===n?'':'Both cannons need the same amount. Check your two shares.';
+ }
+ const [a,plus,cost]=f.fuel;
+ if(!j.step)return x===a+plus?'':'Count the fuel you had and the fuel you added.';
+ return x===a+plus-cost?'':'The trip uses fuel. Check how much stays in the tank.';
+}
+function feedback(msg){job().msg=msg;$('msg').textContent=msg;save()}
+document.querySelector('nav').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ s.bay=Number(b.dataset.bay);render();document.querySelector('[aria-current=true]').focus();
+};
+$('visual').onclick=e=>{
+ const btn=e.target.closest('button'),j=job();if(!btn||j.done)return;
+ if(btn.id==='remove')j.extra.fill(0);
+ else if(btn.dataset.sector){
+  if(j.extra.reduce((a,b)=>a+b,0)===plan().width)return feedback('All cells are in use. Take the gold cells back to change your plan.');
+  j.extra[Number(btn.dataset.sector)]++;
+ }else j.pick=Number(btn.dataset.pick);
+ j.msg='';render();
+ if(!e.detail)document.querySelector(btn.id?'#remove':btn.dataset.sector?'[data-sector="'+btn.dataset.sector+'"]':'[data-pick="'+j.pick+'"]').focus();
+};
+$('ans').oninput=e=>{job().num=e.target.value.replace(/\D/g,'');e.target.value=job().num;feedback('')};
+$('help').onclick=()=>{job().help=true;feedback(view()[5])};
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ const b=s.bay,j=job(),f=plan();
+ if(j.done)return;
+ if((b===1||b===2)&&!j.pick)return feedback(b===1?'Tap a pipe first.':'Choose a target first.');
+ if(!j.num)return feedback('Enter your number first.');
+ const error=result(b,f,j);
+ s.history.push('Flight '+(s.n+1)+' · '+view()[0]+' · '+(j.pick?'choice '+j.pick+', ':'')+(j.extra.length?'added '+j.extra.join('/')+', ':'')+j.num+(error?' · Try again':' ✓')+(j.help?' · Hint opened':''));
+ if(error)j.msg=error;
+ else if((b===0||b===3)&&!j.step){
+  j.step=1;j.num='';j.help=false;
+  if(b===0)j.extra=Array(f.rows-1).fill(0);
+  j.msg=b===0?'You stopped all '+f.rows*f.width+' rocks. The cells can be used again.':'The tank is full enough for the trip.';
+ }else{
+  j.done=true;
+  j.msg=['All '+(f.rows-1)+' sections have '+j.num+' cells each.','Pipe '+j.pick+' needed '+j.num+' more drops than the least.','Each cannon gets '+j.num+' points.','You landed with '+j.num+' units left.'][b];
+ }
+ render();
+};
+$('next').onclick=()=>{s=fresh((s.n+1)%flights.length,s.history);render()};
+render();
+</script>
+</html>
