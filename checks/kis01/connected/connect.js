@@ -152,6 +152,9 @@ const connection={
    select(spot);return true;
  },
  interact(p){
+   if(!selected && (p.id==='battle'||p.id==='grid')){
+     present(()=>inspectShield(p.id));return true;
+   }
    if(workshopAction(p.id))return true;
    if(mouth()==='dock' && p.id==='pushed'){present(()=>say(p.text));return true}
    if(!selected && mouth()==='dock'){

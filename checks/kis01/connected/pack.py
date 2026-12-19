@@ -53,7 +53,15 @@ def build(client=None,images=IMAGES):
       ('show();idle();\n\nfunction picture','function picture')]:
         assert source_js.count(old)==1,old
         source_js=source_js.replace(old,new)
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','connect.js'))
+    # The equipment uses the same rock arrays and ship as the practice study.
+    practice=(here.parent/'flight-checks/index.html').read_text()
+    import re
+    pairs=re.findall(r'[{]rows:(\d+),width:(\d+),',practice)
+    assert len(pairs)==4 and pairs[0]==('4','3')
+    picture=practice[practice.index('function stars('):practice.index('function sectors(')]
+    arrays=[dict(rows=int(r),width=int(w)) for r,w in pairs]
+    adapter+='const formations='+json.dumps(arrays)+';'+picture
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html
 if __name__=='__main__':

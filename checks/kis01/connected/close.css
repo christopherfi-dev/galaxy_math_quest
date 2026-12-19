@@ -25,3 +25,38 @@
  .repair-parts .power-lamp{animation:lamp 1.3s ease-in-out infinite alternate}
  @keyframes lamp{to{fill:#22ae8a}}
 }
+#shieldDesk{display:grid;grid-template-columns:minmax(0,1fr) 198px;align-items:start;gap:12px;width:100%;text-align:left}
+#shieldDesk>div:only-child{grid-column:1/-1}
+#shieldDesk .pilotBar{font-size:.92em;font-weight:700;color:#9de4ff;letter-spacing:.035em;margin:2px 0 10px}
+#shieldDesk .sky{background:#08182b;border:2px solid #426688;border-radius:16px;padding:18px 5px}
+#shieldDesk .sky svg{display:block;width:100%;height:auto}
+#shieldDesk .bank,#shieldDesk .looseCells{display:flex;align-items:center;gap:7px;width:100%;min-height:54px;padding:6px 12px;margin:6px 0;box-sizing:border-box;border-radius:10px;font-weight:700}
+#shieldDesk div.bank{background:#193954}
+#shieldDesk button.bank{border-color:#99d8ee;background:#215174;box-shadow:0 3px #081b2f}
+#shieldDesk .cell{width:clamp(12px,3vw,26px);height:24px;border-radius:6px;box-shadow:inset 0 -4px #309fba;background:#89ebff;border:2px solid #c4faff;box-sizing:border-box}
+#shieldDesk .cell.extra{background:#ffc143;border-color:#ffe9a3;box-shadow:inset 0 -4px #b96415;transform:rotate(4deg)}
+#shieldDesk .looseCells{background:#081b2f;padding:5px 9px;color:#ffda7b}
+#shieldDesk .looseCells button{order:1;margin-left:auto}
+#shieldDesk button:disabled{opacity:.54}
+#shieldDesk .crack{padding:7px 12px;border-radius:10px;border:2px dashed #f78c79;color:#ffc5a2}
+#shieldDesk .numberPad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+#shieldDesk .numberPad>*:not(button),#shieldDesk button.gold{grid-column:1/-1}
+#shieldDesk output{background:#081b2f;color:#ffda7b;font:700 27px/1.5 system-ui;border-radius:9px}
+#shieldDesk .numberPad button{padding:5px}
+#shieldDesk .checkMessage{grid-column:1/-1;color:#ffe4aa;font-weight:600}
+#shieldDesk .checkMessage:empty{display:none}
+@media(max-width:560px){
+ #shieldDesk{grid-template-columns:minmax(0,1fr)}
+ #shieldDesk .numberPad{grid-template-columns:repeat(4,1fr)}
+ #shieldDesk .bank{min-height:46px;margin:4px 0}
+ #shieldDesk .sky{padding:2px}
+}
+#closeLook #shieldDesk:focus{outline:none}
+#shieldDesk .rowName{width:4em;flex:none}
+#shieldDesk .safeWave{color:#92ffdd;margin-bottom:8px}
+#shieldDesk .waveList{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:center;font-weight:700;margin-top:10px}
+#shieldDesk .waveList span{padding:6px;background:#193954;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){
+ #shieldDesk .charge svg>path{animation:stopRocks .85s ease-out}
+ @keyframes stopRocks{from{stroke:#7af8d0;stroke-width:16;stroke-dasharray:none}}
+}

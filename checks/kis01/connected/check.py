@@ -148,6 +148,98 @@ def play(p,opts):
             p.reload(timeout=45000);reset()
             check('TS().robotAwake && rehearsal.story.armFixed && rehearsal.story.taken.wrench')
             assert e('S.cards.length')==cards+1
+        elif opts.journey in ('solo','pair'):
+            pair=opts.journey=='pair'
+            if pair:
+                touch('wing');btn('Open the small door');btn('Take the wrench')
+            touch('note');touch('locker')
+            p.locator('#actions input').fill(e('String(rehearsal.story.stackRows*rehearsal.story.stackAcross)'))
+            btn('Open');btn('Take')
+            go('mess');go('survey');touch('parcel');btn('Ask about the knot');btn('Can I have the string?');btn('Take')
+            go('mess');go('dock');go('shield')
+            if pair:
+                use('wrench','robot');reward()
+                go('dock');go('shield')
+            check('!!rehearsal.story.armFixed==='+str(pair).lower())
+            check('TS().robotRoom==="ks_shield"')
+            touch('grate');photo('clip')
+            use('magnet','grate');btn('Leave')
+            touch('grate');btn('Take');finish_text()
+            use('magnet','well');photo('short');btn('Leave')
+            check('!rehearsal.story.raised && rehearsal.story.taken.card')
+            p.tap('#packBtn');p.tap('[data-inv="kis:magnet"]');p.tap('[data-iv=use]')
+            p.wait_for_timeout(450);btn('Join with…');btn('String');btn('Use')
+            touch('well');photo('reach');btn('Look at the key');btn('Take');finish_text()
+            check('rehearsal.story.taken.key && rehearsal.story.taken.card && rehearsal.story.tied')
+            photo('floor')
+            for panel in ('battle','grid'):
+                touch(panel);photo(panel)
+                if opts.prior:
+                    btn('Read the instructions');btn('Leave')
+                else:
+                    btn('Try it')
+                    p.locator('#shieldDesk .numberPad button').first.tap()
+                    btn('Back to the room')
+            go('dock')
+        elif opts.journey in ('waves','share'):
+            cards=e('S.cards.length')
+            go('shield')
+            def tapkey(label):
+                p.locator('#shieldDesk').get_by_role('button',name=label,exact=True).tap()
+            def digits(value):
+                for digit in str(value):tapkey(digit)
+            def readout(value):
+                assert p.locator('#shieldAnswer').text_content()==value
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+            def feedback(text):
+                assert text in p.locator('#shieldDesk .checkMessage').inner_text()
+            def station(which,choice='Try it'):
+                touch(which);btn(choice)
+                check('document.getElementById("closeLook").open')
+            if opts.journey=='waves':
+                station('battle')
+                photo('rocks')
+                p.keyboard.press('3');readout('3');p.keyboard.press('Enter');feedback('one row')
+                tapkey('Erase one digit');digits(7);tapkey('Charge');feedback('added')
+                tapkey('Erase one digit');digits(12);tapkey('Charge')
+                digits(6);tapkey('Help');photo('help');readout('6')
+                btn('Back to the room');go('dock')
+                p.reload(timeout=45000);reset();go('shield')
+                station('battle','Keep practising');readout('6');tapkey('Charge')
+                for rows,cols in [(6,5),(3,10)]:
+                    assert p.locator('#shieldDesk svg g[transform]').count()==rows*cols
+                    digits(rows*cols);tapkey('Charge')
+                check('!document.querySelector("#shieldDesk svg g[transform]")')
+                photo('clear')
+                check('rehearsal.story.shieldPractice.battle.step===4 && !rehearsal.story.shieldPractice.grid.step')
+                btn('Back to the room');station('battle','Look back')
+            else:
+                station('grid');photo('total')
+                digits(3);tapkey('Test');feedback('one section')
+                tapkey('Erase one digit');digits(12);tapkey('Test')
+                def move(n):p.locator('#shieldDesk button.bank').nth(n).tap()
+                move(0);tapkey('Test');feedback('loose')
+                move(0);move(1);digits(4);tapkey('Test');feedback('more')
+                photo('unequal');tapkey('Undo');tapkey('Undo');move(2)
+                tapkey('Erase one digit');digits(1)
+                tapkey('Help');readout('1');photo('pause')
+                btn('Back to the room');go('dock')
+                p.reload(timeout=45000);reset();go('shield')
+                station('grid','Keep practising');readout('1')
+                check('rehearsal.story.shieldPractice.grid.moves.join()==="0,2"')
+                assert p.locator('#shieldDesk .cell').count()==12
+                move(1);tapkey('Test');feedback('new cell');photo('one')
+                tapkey('Erase one digit');digits(4);tapkey('Test')
+                digits(4);tapkey('Test');feedback('holds now');photo('more')
+                check('new Set([...document.querySelectorAll("#shieldDesk .rowName")].map(n=>n.nextSibling.getBoundingClientRect().left)).size===1')
+                tapkey('Erase one digit');digits(1);tapkey('Test')
+                check('rehearsal.story.shieldPractice.grid.step===3 && !rehearsal.story.shieldPractice.battle.step')
+                photo('balanced');btn('Back to the room')
+                p.reload(timeout=45000);reset();station('grid','Look back')
+            btn('Back to the room')
+            assert e('S.cards.length')==cards
+            check('!rehearsal.story.armFixed && !rehearsal.story.taken.wrench')
+            go('dock')
         elif opts.journey=='vent':
             cards=e('S.cards.length')
             touch('dockvent');photo('vent');btn('Try to open it');btn('Leave')
@@ -379,7 +471,8 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent'])
+    args.add_argument('journey',choices=['flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share'])
+    args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)
     cfg=args.parse_args()
