@@ -1,3 +1,5 @@
+**KIS floor plans** — [Compare the four maps and the proposed public deck](../../kis01/maps/README.md). Short dialogue with optional questions is agreed. The room count is open.
+
 **KIS opening** — [A working flight school](../REVIEW_LOG.md#19-december-2026--a-working-flight-school) records the crew, conversation, training and illustration direction.
 
 **KIS design review** — [How to carry Tally into KIS](../REVIEW_LOG.md#19-december-2026--how-to-carry-tally-into-kis). Test what the cadet can discover as well as which controls they can find. Expansion remains open.

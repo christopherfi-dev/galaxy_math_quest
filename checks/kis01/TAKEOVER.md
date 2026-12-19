@@ -50,3 +50,5 @@ See [shared rooms and secret discoveries](../tally07/REVIEW_LOG.md#19-december-2
 [A day at KIS](DAY_AT_KIS.md) is a branching paper draft. Read the crew routines and three checks first. Page turns compress travel and time. Keep free movement and do not turn them into a compulsory schedule or menu. The first small design test is an ordinary return to the Crew Mess. No new build.
 
 Marc chose short exchanges with optional questions for KIS. See [A place at breakfast](crew-mess/README.md) for proposed wording and a Tally screen check. Next test one freely skippable meeting and return. No game change or fixed reading limit.
+
+Read [Four school maps](maps/README.md) before commissioning rooms. Nine public rooms are proposed. Preserve the direct Navigation–Launch path and cargo gate. Compare the first three-way Arrival and an optional visit to Bea with the original walk. Keep the eight-room alternative if Sal’s story fits inside Launch. No release or room-count decision.

@@ -778,3 +778,11 @@ The iPhone Files alert appeared when opening the chat download. The review branc
 ### KIS-01 | A place at breakfast
 
 Marc chose B, short exchanges with optional questions. No fixed word limits, new room or interface change approved. [Crew Mess proposal and two tablet views](../kis01/crew-mess/README.md). In a local Tally dialogue test, the question, picture choice and Fish worked in both orientations. In landscape the words and choices sit diagonally opposite. Check whether pupils notice them together. The mug existed only as a temporary test choice. Return, narration, peer movement and real iPad use remain open.
+
+## 19 December 2026 | Four school maps
+
+### KIS-01 and KIS-03 | Where can a cadet go without crossing the Dock?
+
+[Map comparison, public routes and hidden spaces](../kis01/maps/README.md). Three design agents and the Conductor proposed maps independently. A and B favoured C with gear folded into Weapons. C favoured D with lab and lookout combined. The Conductor suggests nine public rooms with the Crew Mess and Survey Room linking Engine to Launch, a three-way Arrival and the clubhouse behind a curtain in the Old Store. Test the Mess alone if the survey bench belongs in Launch. This is a design proposal. No room, story change, activity move or artwork approved.
+
+A door count for seven plans verified that Power alone is inaccessible before Cargo Load. The combined plan retains all six public connections and gives Engine a three-door route to Launch avoiding Arrival. STDOORS in 048902c puts Power south of Navigation. KIS_ROOMS.nav.doors.power places the threshold on the right at (847,665). Check the painting, sign, tap and compass together. This is separate from the open Navigation–Launch wall report. Compare Tally steps, real pupil choices, paths around the ship, guest and classmate positions and differing secret states in a future playable candidate.
