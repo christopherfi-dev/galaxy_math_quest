@@ -1,0 +1,30 @@
+GALAXY MATH QUEST  /  PROJECT SECOND HOME
+Opening illustration brief for Gemini • Draft 1
+
+Attach the three reference pictures in this folder with this document. Make seven separate landscape illustrations in the numbered sequence below. Return individual 16:9 images at 2560 × 1440 or the highest available resolution. If only one image can be made at a time, start with 05 to check the ship and the dock against the references, then make the others in this same conversation. Use the file names below for identification only. No contact sheet, captions, logos, letters, numbers, speech bubbles, interface elements or watermarks in the pictures.
+
+ART DIRECTION
+01-Arrival-Dock.webp establishes the architecture, lighting, proportions and surface detail. 02-Cadet-ship.webp is the exact personal ship. 03-Navigation-Bay.webp establishes the equipment and the feel of a place people work in. Match the fine ink edges, painted cool metal, warm pools of light and scuffed edges. Keep forms readable at tablet size. Use perspective and real points of contact under feet, racks and equipment. Let the main subject read clearly at a glance. Leave breathing room around all four edges. Keep the lower fifth visually quiet for the game interface.
+
+The player has already chosen one of eight cadets. Use a passenger's point of view and avoid showing any particular player face, hands or reflection. The shuttle pilot is a separate adult. The passenger shuttle has a cabin for several people. The small orange and cream ship stays in the station dock. The flight is planned and calm. Keep all story text and labels separate for narration and translation.
+
+01  Earth, 2028
+From low orbit, look along the bright blue edge of Earth at sunrise. A ribbon of warm city lights follows a coastline into morning. A river forks around a small triangular island and meets the sea. The blue planet feels familiar, beautiful and worth caring for. Leave the land and sea details visible through broken clouds.
+
+02  A big problem
+Come down to that same river mouth. One continuous scene seen from the roof of a city growing centre. A gardener checks a tray of struggling young plants in the foreground. Beyond the rail, a small crew is lifting plastic from the water at a floating barrier. A crowded city stretches up the hillside behind them. Show ordinary people trying to help. Avoid catastrophe, split panels and symbolic warning signs.
+
+03  Project Second Home
+Inside an Earth flight school, look across a worktable towards a broad window overlooking the same river. In the foreground, three large paper photographs show the same distant world from orbit, a close view of its coastline and a sample of its rocky soil. Beside them sit a magnifying glass and a clean sample jar. Through the window a white passenger shuttle with a blue stripe and a row of round windows is being prepared. A child should wonder what they would look for on another world. Leave the answer open.
+
+04  Your flight school
+Show Kepler International Space Station in orbit. A single pale metal ring with four spokes, a round central docking hub, two blue solar arrays pointing out to opposite sides and warm windows around the rim. A small maintenance craft gives a sense of scale. The planet curves below. Make this shape memorable enough to recognise from a shuttle window in scene 07.
+
+05  A ship of your own
+A preview of the ship waiting at KIS. Match 01-Arrival-Dock.webp exactly in layout, including both side doors, back wall, grille, overhead lamp and right locker. Set 02-Cadet-ship.webp on the existing blue cradle, nose pointing right. Match the orange wing, white body, blue canopy and engine housings. Show its weight on the supports with contact shadows. An adult dock mechanic in slate-blue coveralls with rolled cuffs is checking a wing fastener, both boots on the deck. A rag and a tool roll lie within reach. Keep the left aisle clear. Frame the ship as the main attraction. Avoid showing any puzzle solutions, numbered stacks or hidden passage.
+
+06  Five galaxies
+A close, straight-on view of a large star display in the style of 03-Navigation-Bay.webp. Five clearly separated galaxies against deep navy space. Upper left, an amber two-arm spiral. Top just right of centre, a compact coral star cloud. Upper right, a faint lavender three-arm spiral. Lower left, a tilted green ring. Lower right, a blue barred spiral. Keep the middle open and the five shapes easy to distinguish. No travel lines or implied route. The game will supply the names.
+
+07  All aboard
+Passenger's view from the seat behind the shuttle pilot. A broad blue belt is clicked into a silver buckle in the foreground. The adult pilot turns to speak, one hand resting on the controls. Through the windscreen we recognise the same ring, four spokes, amber windows, central docking hub and two blue solar arrays from 04. Earth is visible far below. The pilot is doing the flying today. The empty second set of controls hints at the cadet's future. End with a clear, welcoming view of the docking port.

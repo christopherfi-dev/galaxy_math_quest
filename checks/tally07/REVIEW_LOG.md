@@ -916,3 +916,7 @@ Four connected touch journeys passed in Chromium with reading enabled across two
 Marc asked for a process that can be repeated in a fresh thread. The [world design guide](../../WORLD_DESIGN.md) brings together the Tally comparison, the five proposed stages, a room template and the handoff routine. The [KIS starting point](../kis01/TAKEOVER.md) identifies the connected study at `83187c7` and the next proposed comparison. Check the opening with a child who walks past Jo as well as one who talks to her. The earlier Arrival draft places Pip in Shield Bay and the connected trial places Pip in Engine Bay. Neither establishes final placement.
 
 Documentation only. No new playtest, release, art approval or pupil evidence. KIS-01–03 remain open.
+
+## 19 December 2026 | Can a new thread recover the actual files?
+
+Marc requires every project deliverable to have a GitHub copy, including work also kept locally or in the Library. Added this to AGENTS and the design process. The [history and manifest](../kis01/archive/README.md) recover the 27 initial downloads, with 12 existing matches and 15 newly archived files. The separate older editable KIS 07 bundle remains missing. Do not substitute KIS 02. Keep the original defects open. The connected prototype remains a guest study.

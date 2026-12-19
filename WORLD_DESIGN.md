@@ -78,3 +78,9 @@ Play from arrival to departure, including a detour, a skipped conversation and a
 Append findings to the [register](checks/tally07/REVIEW_LOG.md). Update the world's current handoff and [shared state](checks/tally07/roles/STATE.md). Link the working files, commands, tested revision and limitations. Keep the old findings and mark superseded next steps as history. Record what was actually pushed and where. Preserve relevant decisions and reasons without copying a whole private chat.
 
 **A fresh thread should be able to answer four questions from the repository.** What can I play? What has the owner decided? What remains uncertain? What is the next small comparison I can run without changing the release?
+
+## Preserve every milestone in GitHub
+
+Marc requires a repository copy of every project deliverable. Keep the editable source, prompts and references, exports, diagrams, conclusions, useful failures, test evidence and rebuild instructions with the work. Add a dated entry to the [history](checks/kis01/archive/README.md) or the new world's equivalent. Record the starting revision, alternatives, what changed and why, unresolved evidence and the location of the exact files. Use the register for observations and the handoff for the next decision.
+
+Save before switching threads. Put new snapshots in their own directory, preserve filenames, and index any exact matches already tracked. Verify the archive from the committed files, push to the authorised development branch, confirm the remote SHA and provide GitHub links alongside any convenience downloads. If access or size prevents this, record the precise gap and report it. Local paths and Library links alone cannot satisfy the owner's instruction. Keep secrets and individual student information out of the record. Saving on GitHub and deploying to pupils are separate actions.

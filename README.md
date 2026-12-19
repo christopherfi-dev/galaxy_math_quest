@@ -1,5 +1,7 @@
 # Galaxy Math Quest
 
+[Project history and recoverable KIS downloads](checks/kis01/archive/README.md) · [Current KIS handoff](checks/kis01/TAKEOVER.md)
+
 **Starting a new thread or world?** [Follow the world design process](WORLD_DESIGN.md) · [Resume KIS at the Arrival Dock](checks/kis01/TAKEOVER.md).
 
 [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS Station](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)

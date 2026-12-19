@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIS • Between flights</title>
+<style>
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at top,#184260,#081c31 78%);color:#ecf7ff;min-height:100vh;font:18px/1.38 system-ui,sans-serif;margin:0}
+main{width:min(100%,790px);margin:auto;padding:18px}
+header,footer,nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font-size:clamp(23px,4vw,32px);margin:0}
+small{color:#85efdd;letter-spacing:2px;font-size:12px;font-weight:bold}
+button,input{font:inherit;font-weight:650;border:1px solid #6f9dbc;border-radius:13px;background:#1e435e;color:#f6fdff;min-height:46px;min-width:46px;padding:9px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd66e;outline-offset:2px}
+button.gold,[aria-pressed=true]{background:#ffda7b;color:#132438;border-color:#fff0af;box-shadow:inset 0 -3px #d39c46}
+#scene{aspect-ratio:620/290;position:relative;background:#102843;border:2px solid #548baa;border-radius:19px;overflow:hidden;margin:12px 0}
+#scene>svg{position:absolute;width:100%;height:100%;left:0;top:0}
+#scene button{position:absolute;background:transparent;padding:0;border:0;min-width:0;min-height:0;filter:drop-shadow(0 5px 2px #08182f88)}
+#scene button:hover{filter:brightness(1.11)}
+#scene button>svg{height:100%;width:100%;display:block;overflow:visible}
+#box{padding:16px 19px;background:#102b44;border-radius:17px;border:1px solid #426d88}
+#msg{margin:0}
+#actions:not(:empty){margin-top:12px}
+#actions:empty{display:none}
+nav{margin:8px 0 14px}
+nav button{flex:auto;font-size:16px;background:#143449;padding:9px}
+#routes{margin-top:17px;display:block}
+input{width:95px;background:#081a2d}
+footer,footer button{font-size:14px;color:#bcd3e2}
+footer button{background:none;border:0;text-decoration:underline}
+#deck{display:grid;gap:12px;margin:4px 0 10px;width:100%;grid-template-columns:repeat(4,1fr)}
+#deck div{border:1px solid #6494b2;text-align:center;font-size:14px;position:relative;border-radius:9px;display:grid;align-items:center;min-height:60px;background:#213951}
+#deck div.here{background:#90eedc;color:#112640;font-weight:800}
+#deck div:before,#deck div:after{position:absolute;background:#94bbd3;content:''}
+#deck .east:after{left:100%;width:14px;height:3px;top:50%}
+#deck .south:before{top:100%;height:14px;width:3px;left:50%}
+#deck .south.wide:before{left:calc(75% + 3px)}
+#deck .gate:before{background:#ffbd56}
+#load button{font-size:14px;flex:auto}
+@media(max-width:565px){
+body{font-size:16px}main{padding:11px}header,.row,nav{gap:6px}button{padding:8px 10px}
+#box{padding:13px}#scene{margin:10px 0}nav button{font-size:14px;padding:7px}
+#deck div{font-size:12px}small{font-size:11px}header .row button{font-size:15px}
+}
+@media(min-width:566px) and (max-height:820px){main{padding:10px 16px}#scene{max-width:580px;margin:9px auto}main:has(#deck) #scene,main:has(#load) #scene{display:none}#routes{margin-top:8px}#box{padding:11px 16px}}
+</style>
+<main>
+<header><div><small>KIS  /  BETWEEN FLIGHTS</small><h1></h1></div><div class="row"><button id="map">Map</button><button id="bag" class="gold">Bag</button></div></header>
+<div id="scene"></div>
+<div id="box"><p id="msg" role="status"></p><div id="actions" class="row"></div></div>
+<small id="routes">DOORS</small><nav aria-label="Doors"></nav>
+<footer><span id="save">Story trial · Saved on this device</span><button id="reset">Start over</button></footer>
+</main>
+<script>
+// Shared decisions for an authored world. No DOM, clock, network or global user save.
+(function (root) {
+  'use strict';
+  const directions = {north:[0,-1], south:[0,1], east:[1,0], west:[-1,0]};
+  const owns = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+  function check(ok,message) { if (!ok) throw new Error(message); }
+  // Derive a compass grid from the same reciprocal doors the cadet walks through.
+  // Reject overlaps and contradictory loops instead of showing a misleading map.
+  // A wide room extends west of its anchor. North and south doors stay on
+  // the anchor column. Map size never changes a walking direction or a sill.
+  function deckLayout(start,edges,width) {
+    const positions=new Map([[start,[0,0]]]);
+    for (const [id,[x,y]] of positions) {
+      for (const {exit:{to,dx,dy}} of Object.values(edges[id])) {
+        const next=[x+dx*(dx>0 ? width(to) : width(id)),y+dy];
+        if (positions.has(to)) {
+          check(positions.get(to).join(',')===next.join(','),'Conflicting map directions at '+to);
+        } else {
+          positions.set(to,next);
+        }
+      }
+    }
+    const used=new Set();
+    for (const [id,[x,y]] of positions) {
+      for(let i=0;i<width(id);i++) {
+        const key=[x-i,y].join(',');
+        check(!used.has(key),'Overlapping map rooms at '+id);
+        used.add(key);
+      }
+    }
+    return positions;
+  }
+
+  function create(spec, previous) {
+    const {rooms,start} = spec;
+    check(/^[a-z][a-z0-9-]+$/.test(spec.id) && owns(rooms,start), 'Invalid world ID or start');
+    const items = {}, spots = {}, edges = {};
+    const valid = id => typeof id==='string' && /^[a-z][a-z0-9_]+$/.test(id) && !owns(Object.prototype,id);
+    const pair = p => Array.isArray(p) && p.length===2 && p.every(Number.isFinite);
+    const polygon = a => Array.isArray(a) && a.length>=3 && a.every(pair);
+    const point = p => pair(p)
+      && p[0]>=0 && p[0]<2000 && p[1]>=0 && p[1]<990;
+    for (const [id,r] of Object.entries(rooms)) {
+      check(valid(id) && point([r.start.x,r.start.y]), 'Bad room '+id);
+      check(!r.view && polygon(r.floor) && Array.isArray(r.blocks) && r.blocks.every(polygon)
+        && Array.isArray(r.furniture) && r.furniture.every(b=>b.length===4 && b.every(Number.isFinite))
+        && r.depth.hFront>=r.depth.hBack && r.depth.hBack>0 && r.depth.yFront>r.depth.yBack, 'Bad geometry '+id);
+      check(!r.fronts || r.fronts.every(f=>Number.isFinite(f.base) && polygon(f.poly)), 'Bad foreground '+id);
+      edges[id] = {};
+      for (const s of r.spots) {
+        check(valid(s.id) && !owns(spots,s.id), 'Repeated or invalid target '+s.id);
+        check(point(s.stand) && s.box.length===4 && s.box.every(Number.isFinite)
+          && s.box[0]<s.box[2] && s.box[1]<s.box[3], 'Bad target '+s.id);
+        check(s.name && (s.text || (s.exit && !s.requires)) && !(s.requires && !s.exit) && !(s.item && (!s.label || !s.empty))
+          && [s.item,s.exit,s.setback].filter(Boolean).length<=1, 'Bad action '+s.id);
+        if (s.surface) check(['in','on'].includes(s.surface.how) &&
+          (s.surface.how==='in' || point(s.surface.base)) && !s.exit && !s.recipient && !s.setback, 'Bad surface '+s.id);
+        if (s.surface?.holder) check(s.surface.how==='in' && /^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:png|webp)$/.test(s.surface.holder) && point(s.surface.base)
+          && Number.isFinite(s.surface.size) && s.surface.size>0, 'Bad container '+s.id);
+        if (s.itemWords) check(s.item && Array.isArray(s.itemWords) && s.itemWords.every(w=>typeof w==='string' && w.trim()),
+          'Bad item words '+s.id);
+        if (s.recipient) check(s.recipient.name && valid(s.recipient.sprite) && point(s.recipient.base) && point(s.recipient.hand)
+          && Number.isFinite(s.recipient.ratio) && s.recipient.ratio>0 && Array.isArray(s.recipient.accepts) && !s.exit &&
+          !s.item && !s.setback, 'Bad recipient '+s.id);
+        if (s.movable) check(s.item && valid(s.picture), 'Missing picture '+s.id);
+        spots[s.id] = {room:id,spot:s};
+        if (s.item) {
+          check(!owns(items,s.item) && valid(s.item), 'Duplicate or invalid item '+s.item);
+          check(!Object.values(items).some(other=>other.label.toLowerCase()===s.label.toLowerCase()),
+            'Give each item a distinct label: '+s.label);
+          items[s.item] = s;
+        }
+        if (s.exit) {
+          const e=s.exit, dir=Object.keys(directions).find(d => directions[d][0]===e.dx && directions[d][1]===e.dy);
+          check(dir && !edges[id][dir] && owns(rooms,e.to) && e.to!==id && point(e.enter) && point(e.walkIn), 'Bad exit '+s.id);
+          check(!r.view && (!s.door || r.doors?.[s.door]), 'Exit needs a walkable room and valid door '+s.id);
+          check((e.walkIn[0]-e.enter[0])*e.dx+(e.walkIn[1]-e.enter[1])*e.dy>0, 'Wrong walk-in direction '+s.id);
+          if (s.door) {
+            const sill=r.doors[s.door].arriveAt;
+            check(point(sill) && sill.every((v,i)=>v===s.stand[i]), 'Door leaf misses sill '+s.id);
+          }
+          edges[id][dir] = s;
+        }
+      }
+    }
+    for (const {spot:s} of Object.values(spots)) if (s.recipient) {
+      check(!owns(items,s.id) && s.recipient.accepts.every(k=>owns(items,k)&&items[k].movable),
+        'Bad recipient item '+s.id);
+    }
+    for (const [from, exits] of Object.entries(edges)) for (const s of Object.values(exits)) {
+      const e=s.exit;
+      const back=Object.values(edges[e.to]).find(b => b.exit.to===from && b.exit.dx===-e.dx && b.exit.dy===-e.dy);
+      check(back && e.enter.every((v,i)=>v===back.stand[i]), 'Mismatched return sill '+s.id);
+      check(!s.requires || (owns(items,s.requires) && !items[s.requires].movable), 'Unknown or movable key '+s.id);
+    }
+    // Keys in this format are permanent. Compute which rooms can actually be unlocked.
+    const reachable = new Set([start]), found = new Set();
+    let before;
+    do {
+      before=reachable.size;
+      for (const id of reachable) for (const s of rooms[id].spots) if (s.item) found.add(s.item);
+      for (const id of reachable) for (const s of Object.values(edges[id]))
+        if (!s.requires || found.has(s.requires)) reachable.add(s.exit.to);
+    } while (reachable.size!==before);
+    check(reachable.size===Object.keys(rooms).length, 'Unreachable room or key behind its own gate');
+    const layout=spec.layout ?? 1;
+    check(Number.isInteger(layout) && layout>0 && (!previous || [1,layout].includes(previous.layout ?? 1)),
+      'Unknown save layout. Preserve it for migration.');
+    const upgrade=previous && (previous.layout ?? 1)!==layout;
+    // Work on a copy until the new floor, including relocated saves, passes route checks.
+    const state = (upgrade ? structuredClone(previous) : previous) ?? {world:spec.id,version:1, room:start, ...rooms[start].start,
+      taken:{}, seen:[start], recovery:null, lit:true, showB:true, showC:true, darkOpt:'a1'};
+    check(state.version===1 && state.world===spec.id && owns(rooms,state.room) && point([state.x,state.y])
+      && Array.isArray(state.seen) && state.seen.every(k=>owns(rooms,k)) && state.taken && typeof state.taken==='object'
+      && !Array.isArray(state.taken) && Object.keys(state.taken).every(k=>owns(items,k)&&state.taken[k]===true)
+      && (state.recovery===null || (owns(spots,state.recovery) && spots[state.recovery].room===state.room
+        && spots[state.recovery].spot.setback)), 'Unknown save. Preserve it for migration.');
+    // "Taken" remembers the discovery. A discovered item is in exactly one place.
+    // Existing guest saves predate the two location lists. Reject contradictions before saving.
+    const placed=state.placed ?? [], handed=state.handed ?? [];
+    const away=new Set(), occupied=new Set();
+    for (const [list,gift] of [[placed,false],[handed,true]]) {
+      check(Array.isArray(list),'Unknown save. Preserve it for migration.');
+      for (const p of list) {
+        const s=spots[p?.at];
+        const floor=!gift && p?.how==='floor' && p.at===null;
+        check((floor ? owns(rooms,p.room) && point([p.x,p.y]) : s && s.room===p.room && !occupied.has(p.at)
+          && (!s.spot.item || state.taken[s.spot.item])) &&
+          owns(items,p.thing) && items[p.thing].movable &&
+          state.taken[p.thing] && !away.has(p.thing) &&
+          (floor || (gift ? s.spot.recipient?.accepts.includes(p.thing)
+            : s.spot.surface && s.spot.surface.how===p.how)),
+          'Unknown save. Preserve it for migration.');
+        away.add(p.thing);
+        if (!floor) occupied.add(p.at);
+      }
+    }
+    if (upgrade) {
+      // Only explicitly mapped former floor may move. Keep floor items out of
+      // the Bag, including those saved in a different room from the cadet.
+      for (const p of [state,...placed.filter(p=>p.how==='floor')]) {
+        const fix=rooms[p.room].formerFloor;
+        if (!fix || fix.from!==(state.layout ?? 1)) continue;
+        const [l,t,r,b]=fix.box;
+        if (p.x<l || p.x>r || p.y<t || p.y>b) continue;
+        const dest=p===state ? fix.feet : fix.drop;
+        check(point(dest),'Bad floor migration '+p.room);
+        [p.x,p.y]=dest;
+      }
+    }
+    state.layout=layout;
+    state.placed=placed;
+    state.handed=handed;
+    function held(k) {
+      return owns(items,k) && state.taken[k]===true &&
+        !placed.some(p=>p.thing===k) && !handed.some(p=>p.thing===k);
+    }
+    function syncBag() { state.pocket=Object.keys(state.taken).filter(held); }
+    syncBag();
+    function at(id) {
+      return [...placed,...handed].find(p=>p.at===id && p.room===state.room);
+    }
+    function problem(k,id,verb,how) {
+      const s=here(id);
+      if (!s || state.recovery) return 'You can’t do that here.';
+      if (!held(k)) return 'That item is no longer in your bag.';
+      if (!items[k].movable) return 'Keep the '+items[k].label+'. You still need it.';
+      if (verb==='give') {
+        if (how && how!=='to') return 'Choose who to give it to.';
+        if (!s.recipient) return 'Choose someone here to give it to.';
+        if (!s.recipient.accepts.includes(k)) return 'They hand it back to you.';
+      } else if (verb==='put') {
+        if (!s.surface) return s.blocked || 'There is no place to put it there.';
+        if (how && how!==s.surface.how) return 'Try “'+s.surface.how+' the '+s.name+'” instead.';
+      } else return 'Choose Put or Give first.';
+      if (at(id) || (s.item && !state.taken[s.item])) {
+        return s.surface?.how==='in' ? 'The '+s.name+' is full.' : 'That place is already in use.';
+      }
+      return null;
+    }
+    // A proposal lives only while the child is choosing. A second proposal or a
+    // changed inventory invalidates it, even if the same thing comes back later.
+    let pending=null;
+    function cancel() { pending=null; }
+    function propose(k,id,verb,how) {
+      cancel();
+      const error=problem(k,id,verb,how);
+      if (error) return {error};
+      const room=state.room;
+      const choice={commit(){
+        if (pending!==choice) return false;
+        cancel();
+        if (state.room!==room || problem(k,id,verb,how)) return false;
+        const p={thing:k,room,at:id};
+        if (verb==='give') handed.push(p);
+        else placed.push({...p,how:here(id).surface.how});
+        syncBag();
+        return true;
+      }};
+      pending=choice;
+      return choice;
+    }
+    function drop(k) {
+      if (state.recovery || !held(k) || !items[k].movable) return false;
+      cancel();
+      const {room,x,y}=state;
+      // Keep the two floor touch targets separate.
+      if (placed.some(p=>p.room===room && p.how==='floor' && Math.hypot(x-p.x,y-p.y)<100)) return false;
+      placed.push({thing:k,room,at:null,how:'floor',x,y});
+      syncBag();
+      return true;
+    }
+    function retrieve(p) {
+      if (!p || state.recovery || state.room!==p.room || (!placed.includes(p) && !handed.includes(p))) return false;
+      const list=placed.includes(p)?placed:handed;
+      cancel();
+      list.splice(list.indexOf(p),1);
+      syncBag();
+      return true;
+    }
+    const width=id=>rooms[id].mapWidth ?? 1;
+    for (const id of Object.keys(rooms)) check([1,2].includes(width(id)),'Bad map width '+id);
+    const positions=deckLayout(start,edges,width);
+    function deck() {
+      const visible=Array.from(positions.keys()).filter(id=>!rooms[id].mapHidden || state.seen.includes(id) || state.room===id);
+      const left=Math.min(...visible.map(id=>positions.get(id)[0]-width(id)+1));
+      const top=Math.min(...visible.map(id=>positions.get(id)[1]));
+      return visible.map(id=>{
+        const [x,y]=positions.get(id), links=[];
+        for (const [dir,opposite] of [['south','north'],['east','west']]) {
+          const s=edges[id][dir], to=s?.exit.to;
+          if (!s || !visible.includes(to)) continue;
+          const locked=[s,edges[to][opposite]].some(door=>door.requires && !state.taken[door.requires]);
+          links.push({to,dir,kind:locked?'locked':'door'});
+        }
+        const here=state.room===id;
+        return {id,column:x-left+1,row:y-top+1,...(width(id)>1?{width:width(id)}:{}),here,seen:here||state.seen.includes(id),links};
+      });
+    }
+    function here(id) {
+      return owns(spots,id) && spots[id].room===state.room ? spots[id].spot : null;
+    }
+    function canPass(id) {
+      const s=here(id);
+      return !!(s && s.exit && !state.recovery && (!s.requires || state.taken[s.requires]));
+    }
+    // The host offers a choice first. Recheck location and ownership when it is accepted.
+    function take(id) {
+      const s=here(id);
+      if (!s?.item || state.recovery || state.taken[s.item]) return false;
+      cancel();
+      state.taken[s.item]=true;
+      syncBag();
+      return true;
+    }
+    // For a new, non-staked practice encounter. Existing battle/travel rules own their consequences.
+    function fail(id) {
+      if (!here(id)?.setback || state.recovery) return false;
+      cancel();
+      state.recovery=id;
+      return true;
+    }
+    function resolve(choice) {
+      const id=state.recovery;
+      if (!id || !['retry','leave'].includes(choice)) return null;
+      state.recovery=null;
+      return {id,choice};
+    }
+    return {state,rooms,items,edges,deck,here,canPass,take,held,at,problem,propose,cancel,drop,retrieve,fail,resolve};
+  }
+  // Tally's findPath can snap or call a continuation after failing. Reject bad authored endpoints before play.
+  function verifyRoutes(world, engine) {
+    for (const [id,r] of Object.entries(world.rooms)) {
+      const targets=[[r.start.x,r.start.y], ...r.spots.map(s=>s.stand)];
+      for (const p of world.state.placed) if (p.room===id && p.how==='floor') targets.push([p.x,p.y]);
+      if (id===world.state.room) targets.push([world.state.x,world.state.y]);
+      for (const exits of Object.values(world.edges)) for (const {exit:e} of Object.values(exits))
+        if (e.to===id) targets.push(e.enter,e.walkIn);
+      for (const p of targets) check(engine.walkable(r,...p), id+' blocked feet '+p);
+      for (const p of targets) {
+        for (const q of targets) {
+          if (p[0]===q[0] && p[1]===q[1]) continue;
+          const path=engine.findPath(r,p,q);
+          const end=path?.at(-1);
+          check(end && Math.hypot(end[0]-q[0],end[1]-q[1])<1, id+' unreachable '+p+' to '+q);
+          let [x,y]=p;
+          for (const [u,v] of path) {
+            const n=Math.ceil(Math.hypot(u-x,v-y)/.75);
+            for(let i=1;i<=n;i++) {
+              check(engine.walkable(r,x+(u-x)*i/n,y+(v-y)*i/n), id+' crosses a block '+p+' to '+q);
+            }
+            x=u; y=v;
+          }
+        }
+      }
+    }
+  }
+
+  // One entry for a painted world in a Tally-compatible host. Story hooks stay with the caller.
+  function makeEngine(world, factory, base, hooks) {
+    const {rooms,state}=world;
+    const host={
+      ...base, ...hooks,
+      world:'station', idp:state.world+'-', only:Object.keys(rooms), rooms,
+      things:hooks.things || {}, state:()=>state,
+      shut:id=>!world.canPass(id) || !!hooks.shut?.(id,state),
+      paused:()=>!!state.recovery || !!base.paused?.() || !!hooks.paused?.()
+    };
+    const engine=factory(host);
+    check(engine.WORLD==='station', 'Expected Tally movement and controls');
+    verifyRoutes(world,engine);
+    return engine;
+  }
+  const api={create,verifyRoutes,makeEngine};
+  if(typeof module!=='undefined' && module.exports) module.exports=api;
+  else root.GMQWorld=api;
+})(globalThis);
+
+</script>
+<script>
+// A close-up storyboard. Coordinates below are for the paper model only.
+// Use the real room survey to author standing positions and painted doorways.
+const names={dock:'Arrival Dock',mess:'Crew Mess',survey:'Survey Room',launch:'Launch Bay',
+  engine:'Engine Bay',shield:'Shield Bay',weapons:'Weapons Bay',nav:'Navigation Bay',power:'Power Bay',club:'Trophy Room',tunnel:'Crawl Tunnel',store:'Old Store'};
+const jobs={
+  calib:['Shield','Shield Calibration','Shield mat','Can you protect all five sides? Share all the tokens equally. How many go on each side?'],
+  battle:['Shield','Asteroid Field','Rock screen','Each rock needs one shield cell. How many cells will stop this wave?'],
+  grid:['Shield','Energy Grid','Shield sections','One section broke. Share the same cells between the working sections. How many in each now?'],
+  core:['Engine Core','Engine Plugs','Engine sockets','Each socket needs a plug of the same shape. How many of each kind do we need?'],
+  species:['Engine Core','Heat Scan','Cooling pipes','Make a bar for each pipe. Which one needs the most water? How many more drops than the one that needs the least?'],
+  starmap:['Engine Core','Star Map','Practice sky','Paint a sky with all four kinds of stars. Draw a route past at least 10 stars. How much cooling will the engine need?'],
+  drones:['Weapons','Weapons Coding','Practice cannon lock','Light every odd number. What sign appears on the lock?'],
+  racks:['Weapons','Ammo Count','Supply racks','The cannons fire in pairs. Which racks need a spare?'],
+  target:['Weapons','Target Practice','Target wall','Add each hit to your score. Stop on an even number from 32 to 40. Both ends count.'],
+  fuel:['Navigation','Fuel Calculation','Fuel gauge','Try all five routes. Which one leaves the most fuel when you land?'],
+  hop:['Navigation','Coordinate Plotting','Flight map','Follow the moves for each day. Mark where you stop. Where is the hidden star?'],
+  cargo:['Navigation','Cargo Load','Cargo trolley','Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.'],
+  board:['Power','Circuit Connection','Wire board','Look at the number. Connect one wire for each place. Try both boards.'],
+  alloc:['Power','Power Allocation','Partner bench','You have 4,460 units. Work together. Can you give each system exactly what it needs?'],
+  blocks:['Power','Emergency Power','Spare cells','How much spare power is here? Send just what life support needs.']
+};
+// Spot, accessible description, picture, x, y, w, h. No answer labels on the drawing.
+const views={
+  dock:[['locker','Locker','locker',12,40,89,180],['stack','Crates','stack',125,53,157,157],
+    ['loose','Loose crate','loose',288,176,98,93],
+    ['note','Scrap of paper','note',46,187,91,94],['calib','Ship and mat','ship',394,133,127,114],
+    ['jo','Jo','jo',500,69,112,179]],
+  mess:[['fridge','Fridge','fridge',12,20,141,234],['bea','Bea','bea',161,51,134,198],
+    ['mugs','Mugs','mugs',313,49,180,102],['mine','Small parcel','mine',345,154,108,106],['photo','Photo','photo',504,55,99,102]],
+  survey:[['kit','Kit','kit',24,23,182,222],['parcel','Lunch','parcel',168,168,130,94],
+    ['sample','Sealed jar','sample',323,116,94,135],['starmap','Practice sky','sky',441,63,156,185]],
+  launch:[['radio','Radio','radio',14,133,99,103],['console','Flight desk','console',121,67,170,171],['drones','Practice cannon lock','lock',314,96,113,141],['door','Blue door','door',454,20,142,222]],
+  nav:[['hop','Flight map','sky',23,28,147,128],['drawer','Drawer','drawer',19,165,157,87],
+    ['fuel','Fuel gauge','gauge',211,82,130,166],['cargo','Trolley','cart',367,80,228,173]],
+  shield:[['battle','Rock screen','rocks',32,36,206,125],['poster','Poster','poster',263,23,97,133],['grid','Shield sections','grid',384,57,185,100],
+    ['grate','Floor grate','grate',116,169,207,105],['well','Dark well','well',324,169,174,105]],
+  engine:[['core','Engine sockets','sockets',22,65,182,177],['tools','Toolbox','tools',227,151,165,99],['species','Cooling pipes','pipes',416,46,174,194]],
+  weapons:[['racks','Supply counter','racks',20,72,204,178],['model','Model ship','ship',241,135,144,113],['target','Target wall','target',416,53,174,174]],
+  tunnel:[['lamp','Lamp','lamp',58,50,110,158],['pipe','Hose','pipe',229,80,155,154],['trail','Footprints','trail',418,134,152,115]],
+  store:[['chest','Chest','chest',19,139,143,109],['curtain','Curtain','curtain',187,34,259,220],
+    ['cable','Cable','pipe',469,131,110,116],['print','Small photograph','print',307,88,113,104]],
+  club:[['cups','Trophies','cups',18,51,183,173],['frame','Old photo','frame',231,33,171,153],['shore','Trip photo','shore',431,26,134,125],['lost','On the floor','lost',454,181,99,99]],
+  power:[['board','Wire board','grid',27,63,187,165],['alloc','Partner bench','blocks',242,99,154,145],['blocks','Spare cells','cells',437,56,151,184]]
+};
+const labels={magnet:'Magnet',mustard:'Mustard',string:'String',card:'Key card',chart:'Star chart',badge:'Badge',copy:'Photo copy',key:'Steel key',keepsake:'Moon card'};
+function definition(){
+ const rooms={};
+ const items={locker:'magnet',fridge:'mustard',parcel:'string',grate:'card',drawer:'chart',well:'key',lost:'keepsake',chest:'badge',print:'copy'};
+ for(const [id,name] of Object.entries(names)){
+   const spots=views[id].map(([key,name,art,x,y,w,h])=>{
+     const item=items[key];
+     const spot={id:key,name,box:[x,y,x+w,y+h],stand:[x+w/2,420],text:name};
+     if(item)Object.assign(spot,{item,label:labels[item],empty:'Empty.'});
+     if(key==='fridge'||key==='lost')Object.assign(spot,{movable:true,picture:item});
+     if(key==='jo')spot.recipient={name:'Jo',sprite:'pilot',base:[530,250],hand:[524,200],ratio:1,accepts:['keepsake']};
+     if(key==='kit')spot.recipient={name:'Kit',sprite:'cadet',base:[130,250],hand:[140,200],ratio:1,accepts:['mustard']};
+     return spot;
+   });
+   rooms[id]={name,start:{x:310,y:400},floor:[[0,0],[620,0],[620,510],[0,510]],depth:{yBack:0,yFront:510,hBack:50,hFront:60},blocks:[],furniture:[],spots};
+ }
+ rooms.nav.mapWidth=2;rooms.club.mapHidden=rooms.tunnel.mapHidden=rooms.store.mapHidden=true;
+ function link(a,b,dx,dy){
+   function one(from,to,x,y){
+     const enter=[310-x*280,260-y*225];
+     rooms[from].spots.push({id:from+'_'+to,name:names[to],stand:[620-enter[0],520-enter[1]],box:[1,1,25,25],
+       exit:{to,dx:x,dy:y,enter,walkIn:[enter[0]+20*x,enter[1]+20*y]}});
+   }
+   one(a,b,dx,dy);one(b,a,-dx,-dy);
+ }
+ for(const [a,b] of [['engine','mess'],['mess','survey'],['survey','launch'],['shield','dock'],['dock','nav']])link(a,b,1,0);
+ for(const [a,b] of [['engine','shield'],['shield','weapons'],['mess','dock'],['launch','nav'],['nav','power']])link(a,b,0,1);
+ link('dock','tunnel',0,1);link('tunnel','store',0,1);
+ link('launch','club',1,0);
+ rooms.launch.spots.find(s=>s.id==='launch_club').requires='key';
+ rooms.launch.spots.find(s=>s.id==='launch_club').text='The door is locked.';
+ return {id:'kis-lunch-study',rooms,start:'dock'};
+}
+
+</script>
+<script>
+// All the pictures are drawn in local coordinates. A change in the story
+// changes the picture on the table, even after a reload.
+const ink='#0c2439',ice='#7fece3',sun='#ffcd66',paper='#ffefd0',blue='#618ba8',red='#ff8058',white='#e1f3ff';
+const rect=(x,y,w,h,fill,r=5,line=ink,l=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+l+'"/>';
+const circle=(x,y,r,fill,line=ink,l=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+l+'"/>';
+const path=(d,fill='none',line=ink,l=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+l+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const at=(x,y,s,symbol)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+symbol+'</g>';
+const label=(x,y,t,size=15,col=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'" font-size="'+size+'" font-weight="800">'+t+'</text>';
+const svg=(a,w=100,h=100)=>'<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+a+'</svg>';
+function wall(id){
+ if(['tunnel','store'].includes(id))return svg(rect(0,0,620,290,'#142339')+
+   many(9,i=>rect(i*76-15,-4,72,225,'#31516b',8))+rect(-3,207,630,90,'#456070')+
+   path('M0 35H620M0 196H620M0 258H620','none','#152c42',6)+rect(177,5,263,17,'#ffda8d',9),620,290);
+ const hue={dock:'#2f6589',mess:'#37857b',survey:'#286575',nav:'#255278',launch:'#435487',shield:'#31546e',engine:'#804c46',weapons:'#814654',power:'#386552'}[id];
+ return svg('<defs><linearGradient id="light" x2="0" y2="1"><stop stop-color="'+hue+'"/><stop offset="1" stop-color="#142e48"/></linearGradient></defs>'+
+ rect(0,0,620,290,'url(#light)',0)+rect(67,-20,486,164,blue,32,ink,6)+rect(79,-15,462,145,'#0b203a',24,ink,4)+
+ many(34,i=>circle(94+i*151%436,7+i*37%110,i%3===0?2:1,white,'none'))+
+ path('M131 129Q244 8 452 129','#367caf','#85e3ed',5)+path('M171 119L203 95L251 86L271 104L265 115L305 129H171Z','#5bb1a4','none')+
+ path('M0 175H620V290H0Z','#37536a')+path('M0 175H620M0 262H620M140 175L24 290M480 175L596 290','none','#1c354a',5)+
+ path('M0 180H620M0 267H620','none','#6e8798',2)+rect(0,0,620,9,'#162e44',0)+rect(212,0,196,7,ice,3),620,290);
+}
+const jar=rect(24,28,52,59,sun,12)+rect(27,18,46,13,red)+rect(24,43,52,27,paper)+label(50,62,'M',18);
+const string=path('M6 62C28 10 69 89 81 46S11 33 33 60S88 44 99 68','none','#46dff7',5);
+const card=rect(18,19,66,73,ice)+circle(51,18,12,'none',white,6)+rect(26,49,50,13,ink)+circle(65,77,5,sun);
+const magnet=path('M20 18V56A30 30 0 0 0 80 56V18','none',red,22)+path('M20 12V31M80 12V31','none',white,21)+circle(50,98,6,'none',white,4);
+const sky=rect(1,3,98,92,blue)+rect(7,9,86,74,ink)+many(18,i=>circle(13+41*i%75,16+19*i%64,1+i%3,[sun,white,red,ice][i%4],'none'))+path('M13 16L54 35L20 54L61 73','none',white,1)+circle(48,89,3,ice);
+function art(type,s){
+ const {taken:t}=s;
+ const shelf=(body)=>rect(2,3,96,96,blue,8)+rect(10,9,80,81,ink)+body+path('M12 52H88M12 85H88','none',white,2);
+ const bolt=(x,y)=>circle(x,y,10,'#29465e',white)+path('M'+(x-4)+' '+y+'h8','none',sun,3);
+ switch(type){
+ case 'door':return rect(3,0,94,100,blue)+rect(11,6,78,94,s.unlocked?ink:'#174771')+(s.unlocked?at(21,30,.6,art('cups',s)):circle(50,30,19,ink,ice,3)+path('M42 20H58L55 30L50 33V38H55H45H50V33L45 30Z',sun)+circle(75,60,7,sun)+circle(75,60,2,ink));
+ case 'jo':return rect(13,54,75,45,'#e1e7f2',15)+path('M29 57L54 86L69 57Z',blue)+circle(30,78,10,red)+label(30,83,'★',15,paper)+rect(19,7,62,53,'#643e31',21)+rect(23,20,54,42,'#b56949',18)+circle(38,40,3,ink)+circle(62,40,3,ink)+path('M43 50Q50 55 57 50')+path('M12 26L21 6H81L89 26Z','#1e4159')+rect(11,22,78,6,sun)+label(50,21,'★',16,sun);
+ case 'well':return rect(0,0,100,100,ink,8,blue,4)+path('M6 2L32 68H73L94 2M32 68L4 97M73 68L95 97','none','#3e5770',3)+(t.key?'':at(s.raised?8:28,s.raised?6:31,s.raised?.87:.48,circle(27,42,18,'none',paper,7)+path('M47 42H88V61M70 42V56','none',paper,9)));
+ case 'cups':return rect(0,84,100,14,'#ab6e47')+many(3,i=>at(1+i*33,i===1?13:38,.34,path('M11 10H82L72 80L49 96V116H76V135H17V116H42V96L22 80Z',[white,sun,red][i])+label(47,64,'★',42)));
+ case 'shore':return rect(0,0,100,100,paper)+rect(7,7,86,85,'#82dbe8')+circle(67,26,13,sun)+path('M7 60L39 24L68 57L93 42V83H7Z','#3d755c')+path('M7 61Q30 70 56 61T93 61V92H7Z','#296dbc')+path('M17 73H45M61 79H77','none',white,3);
+ case 'frame':return rect(1,1,98,98,paper)+rect(7,7,86,84,'#585677')+circle(76,25,13,sun)+many(2,i=>at(10+i*39,48,.4,path('M10 0V63H77V87M13 62V88','none',paper,9)))+path('M11 48V25H43V48ZM7 25H48M17 21H38',blue,paper,3)+label(73,70,'★',25,sun);
+ case 'lost':return t.keepsake?'':at(10,0,.91,rect(4,1,78,97,sun)+rect(10,8,66,80,'#393375')+circle(47,37,21,paper)+circle(54,30,18,'#393375','none')+label(30,76,'★',19,sun)+label(55,66,'★',12,white));
+ case 'locker':return s.open?shelf(t.magnet?'':at(23,17,.49,magnet)):rect(1,1,98,98,'#88a4bd')+rect(9,6,82,87,'#6388a4')+
+ many(3,i=>rect(27,12+6*i,45,2,ink,1))+rect(26,38,47,35,ink)+many(9,i=>rect(32+12*(i%3),42+10*Math.floor(i/3),8,6,i===4?sun:white,2,'none'))+rect(12,45,7,17,white);
+ case 'note':return '<g transform="rotate(-14 50 50)">'+rect(7,12,85,76,paper,2)+path('M23 33H74M23 47H63M23 61H72','none','#956b44',5)+rect(39,2,18,19,red,3)+'</g>';
+ case 'stack':return many(9,i=>at(1+33*(i%3),1+33*Math.floor(i/3),.32,rect(1,1,98,98,'#d78b41',6,ink,6)+rect(10,9,80,79,'#975830',5,'#ffe092',6)+path('M14 15L86 85M86 15L14 85','none','#ffcb6d',13)));
+ case 'ship':return rect(5,77,90,17,'#4797b2')+path('M32 55L10 73V48L34 29Z',red)+path('M68 55L90 73V48L66 29Z',red)+path('M30 76Q18 29 50 4Q82 29 70 76Z',paper)+path('M31 34Q37 12 50 4Q63 12 69 34Z',red)+circle(50,49,11,ice,ink,4)+many(5,i=>rect(14+i*15,82,12,7,sun,1));
+ case 'fridge':return s.cold?shelf(rect(15,23,12,26,white)+rect(69,19,11,30,ice)+(t.mustard?'':at(28,12,.45,jar))+many(4,i=>circle(24+i*16,74,9,i%2?red:'#9fde9b'))):
+ rect(2,1,96,98,'#bbf0e9',10)+path('M3 33H97','none',ink,3)+rect(77,42,9,29,blue)+rect(22,12,23,12,ice)+path('M24 61L36 45L49 65L42 76H27Z',red)+circle(33,62,5,paper);
+ case 'mugs':return many(4,i=>at(i*25,34,.24,mug(['Star','Stripe','Moon','Dots'][i])))+rect(0,60,100,10,'#d6955d');
+ case 'mine':return (s.mug?at(10,10,.8,mug(s.mug)):rect(12,16,70,68,paper,9)+rect(12,39,70,16,red)+circle(84,48,11,'none',paper,6))+rect(0,84,100,10,'#d6955d');
+ case 'bea':return rect(15,56,70,42,'#e4f3e3',16)+rect(29,63,42,35,'#17887f')+circle(31,40,19,'#c9d9df')+circle(71,40,19,'#c9d9df')+rect(22,16,57,46,'#95553e',15)+circle(38,40,3,ink)+circle(62,40,3,ink)+path('M42 51Q50 57 58 51')+rect(15,6,71,23,'#188982',9)+rect(20,23,60,6,ice)+rect(33,82,34,15,ice);
+ case 'loose':return s.moved?rect(0,18,99,70,ink)+many(4,i=>rect(9+i*4,23+i*14,80-i*8,9,s.light?blue:'#203043',1))+at(0,-100,.95,art('loose',{})):rect(3,4,93,92,'#b86b3b')+path('M14 16L85 84M14 84L85 16','none',paper,8)+path('M1 98H99','none',sun,2);
+ case 'poster':return s.light?rect(10,12,80,78,blue)+circle(50,45,21,sun)+rect(32,71,36,8,ice):rect(3,0,94,98,paper)+rect(10,6,80,81,'#463271')+many(5,i=>circle(26+31*i%48,18+i*14,7,[sun,red,white,ice,red][i]))+path('M66 96V75H97Z',white);
+ case 'lamp':return rect(22,2,57,86,blue)+rect(30,16,42,53,sun)+many(3,i=>rect(24,27+i*16,52,5,ink));
+ case 'pipe':return many(3,i=>circle(48,49,41-10*i,'none',i===1?blue:ice,7))+path('M47 72Q62 95 97 85','none',sun,7);
+ case 'trail':return many(5,i=>rect(4+i*19,68-i*10+i%2*17,12,25,'#b69e78',6));
+ case 'chest':return rect(2,17,96,81,'#985934')+rect(2,3,96,42,s.chest?ink:'#c87944')+rect(39,41,22,27,sun)+(s.chest&&!t.badge?label(50,33,'★',29,sun):'');
+ case 'curtain':return rect(1,2,98,96,'#25324a')+(s.curtain?path('M9 91V65H37V91M62 91V65H88V91','none',paper,4)+circle(26,45,15,'none',sun,4):many(6,i=>rect(i*16,4,18,91,i%2?'#a14850':'#be5f5a',3)))+rect(0,0,100,5,sun);
+ case 'print':return s.curtain?family(false,s):'';
+ case 'photo':return rect(1,1,98,98,paper,2)+rect(8,9,84,72,'#4db3cc',1)+path('M19 70L26 41L56 28L76 31L55 43L38 43L42 61Z','#79ae56','#d3df89',4)+circle(49,7,5,red);
+ case 'kit':return rect(21,60,61,38,'#ee9656',15)+rect(28,78,44,20,'#e6eef0')+circle(49,68,8,'#bd704d')+
+ circle(21,46,8,'#c98357')+circle(79,46,8,'#c98357')+rect(21,14,58,50,'#db9768',20)+
+ path('M19 41Q4 2 48 7Q92 0 80 41L69 25Q59 34 38 30L42 23L25 30Z','#2c2535')+
+ circle(37,42,3,ink)+circle(62,42,3,ink)+path('M43 53Q50 59 57 53')+path('M25 83H36M62 83H73','none','#3a91a7',4);
+ case 'parcel':return s.unwrapped?path('M4 62H90L78 83H14Z',white)+path('M10 58L55 18L82 62Z','#df984c',paper,7)+(s.shared?at(54,9,.48,jar):'')+(t.string?'':at(0,60,.53,string)):
+ rect(4,17,92,72,'#ce864e',6)+path('M4 18L49 57L95 18',paper)+path('M5 51H95M50 18V88M50 49C6 14 39 11 50 49C71 5 82 41 50 49','none','#49e8ff',5);
+ case 'sample':return rect(9,16,82,80,'#8eddde',14)+rect(14,5,72,20,blue)+many(13,i=>circle(21+41*i%60,41+29*i%45,4,'#49954e'));
+ case 'sky':return sky;
+ case 'radio':return path('M29 35L12 0','none',white,4)+rect(2,25,96,72,red)+circle(31,61,19,ink)+rect(60,40,28,13,ice)+circle(75,73,9,paper);
+ case 'console':return rect(3,2,94,96,blue)+rect(11,10,78,55,ink)+many(s.scanned?3:0,i=>label(23+25*(i%3),32+22*Math.floor(i/3),'★',18,sun))+rect(15,76,51,9,ink)+circle(80,81,8,s.scanned?ice:red);
+ case 'lock':return path('M28 50V25A22 20 0 0 1 72 25V50','none',white,10)+rect(8,37,84,61,sun)+many(9,i=>label(29+i%3*21,54+18*Math.floor(i/3),i+1));
+ case 'drawer':return rect(1,1,98,98,blue)+rect(8,11,84,77,s.drawer?ink:'#b57646')+(s.drawer?(t.chart?'':at(23,13,.62,sky)):rect(24,41,52,13,ink));
+ case 'gauge':return rect(8,1,84,98,blue)+circle(50,39,30,white)+path('M50 40L68 18','none',red,5)+circle(50,40,5,ink)+rect(21,78,58,10,ice);
+ case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?'':many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+label(33+40*(i%2),32+32*Math.floor(i/2),i>1?'★':'×')));
+ case 'rocks':return rect(1,1,98,98,ink,6,blue,4)+many(12,i=>circle(15+23*(i%4),20+29*Math.floor(i/4),9,'#d58450',paper,1));
+ case 'grid':return rect(0,0,100,100,blue)+many(6,i=>bolt(19+i%3*31,27+45*Math.floor(i/3)));
+ case 'grate':return rect(0,0,100,100,ink,9,blue,4)+(!s.up?at(37,27,.58,card):'')+
+ many(7,i=>rect(5+i*14,0,4,100,'#839dab',1,'none'))+(s.up&&!t.card?at(31,4,.86,card):'');
+ case 'tools':return rect(29,5,42,30,blue)+rect(2,26,96,70,red)+rect(3,47,94,8,ink)+rect(42,42,16,22,white);
+ case 'sockets':return circle(50,50,48,blue)+many(6,i=>bolt(50+31*Math.cos(i*1.047),50+31*Math.sin(i*1.047)))+circle(50,50,12,ice);
+ case 'pipes':case 'cells':return many(4,i=>rect(2+25*i,2,20,96,ink)+rect(4+25*i,16+10*(i*3%4),16,78-10*(i*3%4),i===2?sun:ice));
+ case 'blocks':case 'racks':return rect(0,0,100,100,ink)+many(5,i=>many([3,4,2,4,3][i],j=>rect(5+i*19,77-j*23,13,17,i%2?red:sun,3)));
+ case 'target':return many(5,i=>circle(50,50,48-10*i,i%2?white:red));
+ }
+}
+function mug(shape){
+ const icon={Star:label(40,65,'★',40),Stripe:rect(4,45,70,12,red,0),Moon:circle(38,52,21,ink)+circle(47,45,18,paper,'none'),
+ Dots:many(3,i=>circle(20+i*19,52,6,ink)),Fish:path('M12 52Q33 22 54 48L68 35V70L54 56Q33 81 12 52Z',ice)+circle(26,50,3,ink),
+ Rocket:path('M37 20L54 46L63 72L37 60L14 72L22 46Z',red)+circle(37,43,6,white),
+ Sun:many(8,i=>circle(38+23*Math.cos(.785*i),51+23*Math.sin(.785*i),3,sun))+circle(38,51,14,sun)}[shape];
+ return circle(76,54,19,'none',paper,9)+rect(2,14,74,74,paper,12)+icon;
+}
+function family(now,s){
+ const count=now?5:3;
+ const faces=now?['#de885b','#bf835c','#95553e','#c58352','#99533d']:['#de885b','#bf835c','#c58352'];
+ return rect(0,0,100,100,paper)+rect(5,5,90,86,'#345373')+
+ many(count,i=>{
+   const x=50+(i-(count-1)/2)*(now?17:26);
+   return at(x-9,now?22:19,now?.18:.21,
+     circle(50,56,49,white)+circle(50,59,38,faces[i])+circle(37,57,4,ink)+circle(63,57,4,ink)+
+     path('M38 72Q50 81 62 72')+(i===0?rect(3,-10,94,44,blue)+rect(96,2,16,9,ink):now&&i===2?rect(5,-3,90,35,'#38baa4'):''));})+
+ rect(7,70,86,14,'#b47241')+many(4,i=>at(11+i*20,52,.19,mug(['Star','Stripe','Moon','Dots'][i])));
+}
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), spec=definition(), key='kis-between-flights-v1';
+let old;
+try{old=JSON.parse(localStorage.getItem(key))}catch{}
+const world=GMQWorld.create(spec,old),s=world.state;
+const held=world.held;
+let selected=null;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s))}catch{$('save').textContent='Story trial · This tab only'}
+}
+function button(text,fn,panel=$('actions'),gold=false){
+ const b=document.createElement('button');
+ b.textContent=text;b.onclick=fn;if(gold)b.className='gold';
+ panel.append(b);return b;
+}
+function say(text,choices=[]){
+ world.cancel();selected=null;
+ $('msg').textContent=text;$('actions').replaceChildren();
+ for(const [label,act,gold] of choices)button(label,act,undefined,gold);
+}
+function idle(){say('Tap something you notice.')}
+const leave=['Leave',idle];
+function show(){
+ save();
+ document.querySelector('h1').textContent=names[s.room];
+ const scene=$('scene');
+ scene.innerHTML=wall(s.room);
+ for(const [id,name,kind,x,y,w,h] of views[s.room]){
+   const picture=art(kind,s);
+   if(!picture)continue;
+   const b=button('',()=>touch(id),scene);
+   b.id='spot-'+id;b.setAttribute('aria-label',id==='print'?'Old photo':id==='loose'&&s.moved?'Steps':id==='mine'&&s.mug?s.mug+' mug':id==='poster'&&s.light?'Light switch':name);
+   b.style.cssText='left:'+100*x/620+'%;top:'+100*y/290+'%;width:'+100*w/620+'%;height:'+100*h/290+'%';
+   b.innerHTML=svg(picture);
+ }
+ const nav=document.querySelector('nav');nav.replaceChildren();
+ for(const [dir,spot] of Object.entries(world.edges[s.room])){
+   const to=spot.exit.to;
+   if(to==='club'&&!s.unlocked||to==='tunnel'&&s.room==='dock'&&!s.seen.includes(to)||to==='store'&&!s.seen.includes(to))continue;
+   button(names[to],()=>go(spot),nav).dataset.go=to;
+ }
+}
+function go(spot){
+ const to=spot.exit.to;
+ if(to==='tunnel'&&s.room==='dock'&&(!s.light||!s.moved))return say('It’s too dark to see the next step.');
+ if(to==='power'&&!s.loaded)return say('The trolley is in the way. The lift is still here.');
+ if(!world.canPass(spot.id)||to==='club'&&!s.unlocked)return say('It’s locked.');
+ s.room=to;if(!s.seen.includes(to))s.seen.push(to);
+ show();idle();
+}
+$('map').onclick=()=>{
+ say(s.scanned?'Gold stars mark rooms with things left to find.':'You are in the '+names[s.room]+'.',[['Close',idle]]);
+ const deck=document.createElement('div');deck.id='deck';
+ const cells=world.deck().filter(c=>c.id!=='club'||s.seen.includes('club'));
+ deck.style.gridTemplateColumns='repeat('+Math.max(...cells.map(c=>c.column))+',minmax(0,1fr))';
+ for(const c of cells){
+   const el=document.createElement('div'),w=c.width||1;
+   el.style.gridArea=c.row+' / '+(c.column-w+1)+' / span 1 / span '+w;
+   el.className=[c.here?'here':'',w===2?'wide':'',c.id==='nav'&&!s.loaded?'gate':'',...c.links.map(l=>l.dir)].join(' ');
+   el.dataset.room=c.id;
+   const finds=spec.rooms[c.id].spots.some(o=>o.item&&!s.taken[o.item]);
+   el.textContent=names[c.id]+(s.scanned&&finds?' ★':'');deck.append(el);
+ }
+ $('actions').prepend(deck);
+};
+function offer(id,what){
+ const item=world.here(id).item;
+ if(s.taken[item])return say('There’s nothing else here.');
+ say(what,[['Take',()=>{if(world.take(id)){show();say(labels[item]+' is in your bag.')}},true],leave]);
+}
+const title=k=>s.tied&&k==='magnet'?'Magnet on string':labels[k];
+const things={badge:'A dusty badge from the chest.',copy:'Three children, four mugs and a cooking pot.',magnet:'A small magnet. There’s a loop at the top.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
+ chart:'A star chart. It has a thin edge.',key:'A little steel key. There’s a cup on it.',mustard:'A yellow jar of mustard.',keepsake:'A moon on the front. Two chairs and a cooking pot on the back.'};
+function bag(){
+ const items=s.pocket.filter(k=>!s.tied||k!=='string');
+ say(items.length?'What would you like to look at?':'Your bag is empty.',[...items.map(k=>[title(k),()=>choose(k)]),['Close',idle]]);
+}
+$('bag').onclick=bag;
+function choose(k){
+ const other=k==='magnet'?'string':k==='string'?'magnet':null;
+ const options=[['Use',()=>{
+   say('Tap a person or an object.',[['Cancel',idle]]);selected=k;
+ }]];
+ if(k==='magnet'&&s.tied)options.push(['Untie',()=>{s.tied=false;show();bag()}]);
+ else if(other&&held(other))options.push(['Join with…',()=>{
+   say('What would you like to join it to?',[...s.pocket.filter(x=>x!==k).map(x=>[labels[x],()=>{
+     if(x!==other)return say('They won’t stay together.',[['Bag',bag]]);
+     s.tied=true;show();say('The string is tied to the loop.',[['Use',()=>{say('Where will you try it?',[['Cancel',idle]]);selected='magnet'}],['Bag',bag]]);
+   }]),['Cancel',bag]]);
+ }]);
+
+ options.push(['Back',bag]);
+ say(k==='magnet'&&s.tied?'The knot feels tight.':k==='keepsake'&&s.gift?'Jo’s moon card. It’s yours now.':things[k],options);
+}
+function give(id,k){
+ say(id==='jo'?'Jo looks at the card. “My moon card! Where did you find it?”':'Share the mustard with Kit?');
+ const choice=world.propose(k,id,'give','to');
+ if(choice.error)return say(choice.error);
+ button(id==='jo'?'Give it back':'Share',()=>{
+   if(!choice.commit())return idle();
+   if(id==='kit'){
+     s.shared=true;
+     if(s.unwrapped){show();return say('“You remembered! Want half my sandwich?”')}
+     s.unwrapped=true;show();
+     say('Kit unties the parcel. “Thanks! Want this string? I’m done with it.”',[
+       ['Take',()=>{world.take('parcel');show();say('You put the string in your bag.')}],
+       ['Leave',()=>say('Kit leaves the string by the sandwich.')]]);
+   }else{
+     show();say('“It’s my favourite. Thank you for bringing it back.”',[['Tell me about it',memory],['See you',idle]]);
+   }
+ },undefined,true);
+ button('Not now',idle);
+}
+function memory(){
+ say('“A pilot gave me this on my first flight. May I give it to you for yours?”',[
+   ['Yes, please',()=>{
+     if(world.retrieve(world.at('jo'))){
+       s.gift=true;show();say('Jo puts the card in your hand. “It’s yours. Tell me where you take it.”');
+     }
+   }],['Keep it, Jo',()=>say('Jo slips the card into her pocket. “I’ll keep it safe.”')]]);
+}
+function use(k,id){
+ selected=null;
+ if(!held(k))return idle();
+ if(k==='copy'&&id==='bea')return camera();
+ if(k==='copy'&&id==='jo')return joPhoto();
+ if(k==='mustard'&&['kit','parcel'].includes(id))return give('kit',k);
+ if(k==='keepsake'&&id==='jo')return s.gift?say('“It’s yours now, pilot.”'):give('jo',k);
+ if(k==='keepsake'&&id==='kit')return say('“It’s not mine. Who wears a pot on their head?”');
+ if(k==='card'&&id==='drawer'){s.drawer=true;show();return touch('drawer')}
+ if(k==='chart'&&id==='console'){
+   s.scanned=true;show();return say('The desk reads your chart and gives it back. Small stars appear on the map.',[['Map',$('map').onclick]]);
+ }
+ if(k==='key'&&id==='door'){
+   s.unlocked=true;show();return touch('door');
+ }
+ if(k==='magnet'&&id==='grate'){
+   s.up=true;show();return touch('grate');
+ }
+ if(k==='magnet'&&id==='well'){
+   if(s.raised)return touch('well');
+   if(!s.tied)return reach(false);
+   s.raised=true;show();return reach(true);
+ }
+ if(k==='string'&&id==='well')return say('The string touches the key. It slips off.');
+ if(k==='card'&&id==='door')return say('There’s a keyhole here. No slot for a card.');
+ if(id==='kit'||id==='jo')return say('“No thanks. You keep it.”');
+ say('That didn’t work. You still have it.');
+}
+function reach(success){
+ say(success?'Click! The steel key sticks to the magnet.':'The magnet stops here. The key is still below it.',success?[['Look at the key',()=>touch('well')],leave]:[leave]);
+ const diagram=document.createElement('div');
+ diagram.style.cssText='width:100%;max-width:360px;margin:auto';
+ diagram.innerHTML=svg(rect(0,0,300,138,ink)+path('M0 11H126M176 11H300M0 132H300','none',blue,8)+
+ (success?path('M146 0V74','none',ice,3):'')+
+ '<g transform="translate(161 '+(success?106:43)+') rotate(180) scale(.30)">'+magnet+'</g>'+
+ circle(146,success?108:121,9,'none',sun,5)+path('M155 '+(success?108:121)+'h41v9m-9 0v-9','none',sun,5),300,138);
+ $('actions').prepend(diagram);
+}
+function touch(id){
+ if(selected)return use(selected,id);
+ if(jobs[id]){
+   if(id==='cargo')return cargo();
+   return say(jobs[id][3],[['Look around',idle]]);
+ }
+ switch(id){
+ case 'note':return say('Someone wrote, “Count the boxes in the stack.”');
+ case 'stack':return say('The boxes are stacked in equal rows.');
+ case 'locker':
+   if(s.open)return offer(id,'A magnet lies on the shelf. It has a small loop.');
+   say('What’s the secret code?');
+   {const a=document.createElement('input');a.inputMode='numeric';a.maxLength=2;a.setAttribute('aria-label','Code');$('actions').append(a);
+    const check=()=>{if(a.value.trim()!=='9')return say('The locker stays shut.',[['Try again',()=>touch(id)],leave]);
+       s.open=true;show();touch(id)};
+    a.onkeydown=e=>{if(e.key==='Enter')check()};button('Open',check);button('Leave',idle);return}
+ case 'fridge':
+   if(!s.cold){s.cold=true;show()}
+   return s.taken.mustard?say('Cold milk and apples.'):offer(id,'Milk, apples and a jar of mustard.');
+ case 'mugs':return say('A star. A stripe. A moon. Three dots.',[['Look underneath',()=>say('The star mug says “Jo”. The one with dots says “Bea”.')],leave]);
+ case 'mine':return mugChoice();
+ case 'bea':return bea();
+ case 'loose':return steps();
+ case 'poster':
+   if(s.light)return say('The switch is on. The lamp is still glowing.');
+   return say('One corner lifts in the breeze.',[['Look behind it',()=>say('A switch with a little lamp on it.',[['Press',()=>{
+     s.light=true;show();say('Click. A soft light shines through a crack in the floor.');
+   }],leave])],leave]);
+ case 'lamp':return say('A warm lamp. Someone drew a tiny ship on the glass.');
+ case 'pipe':return say('A coil of hose. It smells like an old garden shed.');
+ case 'trail':return say('Small boot prints turn a corner.',[['Follow the tracks',()=>go(world.here('tunnel_store'))],leave]);
+ case 'chest':s.chest=true;show();return offer(id,'A dusty badge lies inside the chest.');
+ case 'curtain':
+   if(s.curtain)return say('Two chairs and a plate for a steering wheel. You take the pilot’s seat.');
+   return say('There’s a chair leg under the curtain.',[['Pull it back',()=>{s.curtain=true;show();say('Two chairs face a picture of Earth. A photo peeks out.')}],leave]);
+ case 'cable':return say('The cable ends at a lamp by the curtain.');
+ case 'print':return oldPhoto();
+ case 'photo':
+   s.aerial=true;save();
+   say('Kit wrote “Trees?” on the back.',[['Turn the photo',()=>{say('The island looks like a bent finger.');picture(art('photo',s))}],leave]);
+   return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
+ case 'kit':
+   if(s.shared)return say('“Want half? It’s really good with mustard.”',[['What are you drawing?',drawing],leave]);
+   return say(s.unwrapped?'Kit has a cheese sandwich.':'Kit is drawing a ship on the lunch bag.',[['What’s for lunch?',lunch],['Can I see?',drawing],leave]);
+ case 'parcel':
+   if(s.unwrapped)return s.taken.string?say('Kit saved you half.'):offer(id,'The blue string is still here.');
+   return say('Blue string holds the paper shut.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
+ case 'sample':return fieldReport();
+ case 'grate':return s.up?offer(id,'A key card with a steel clip rests on the bars.'):say('Just under the bars, a steel clip holds a plastic card.');
+ case 'well':return s.raised?offer(id,'A steel key lies on the edge. A tiny cup is cut into it.'):say('A little key shines at the bottom. Your hand can’t reach it.',[['Look closer',()=>say('It’s a long way down. There’s a tiny cup on the key.')],leave]);
+ case 'drawer':return s.drawer?offer(id,'There’s a star chart inside.'):say('A thin slot runs across the drawer.');
+ case 'console':return say('A slot beside the flight controls. A star is painted above it.');
+ case 'door':return s.unlocked?say('The door swings open.',[['Go in',()=>go(world.here('launch_club'))],leave]):say('A small cup is carved above the keyhole.');
+ case 'radio':return say('“Dock to Launch. I found your other boot.”');
+ case 'tools':return say('A wrench and an oil can. There’s a rusty wheel mark on the lid.');
+ case 'model':return say('You fire one practice cannon. The little ship spins sideways.');
+ case 'cups':return say('One silver cup says “First flight”. Someone used it to hold pencils.');
+ case 'shore':return say('A photo of a green shore. The corner is muddy.',[['Turn it over',()=>say('“My first landing. I packed two hats and no dry socks. — Sal”')],leave]);
+ case 'frame':return say('Two chairs. A girl wearing a pot. A star on her mug.',[['Turn it over',()=>say('“The Flying Pan. To the Moon and back before lunch.”')],leave]);
+ case 'lost':return say('A moon card lies on the floor.',[['Turn it over',()=>offer(id,'Someone drew two chairs and a cooking pot on the back.')],['Take',()=>{if(world.take(id)){show();say('You put the moon card in your bag.')}}],leave]);
+ case 'jo':{
+   const topic=s.seenPhoto?[['The old photo',joPhoto]]:[];
+   if(world.at('jo'))return say('Jo pats her pocket. “I still have my moon card.”',[['Tell me about it',memory],...topic,leave]);
+   if(s.gift)return say('“Where will you take our moon card first?”',[['Voltara',()=>say('“Then look for the river from the sky.”')],...topic,leave]);
+   return say('“Every pilot remembers their first ship.”',[['What was yours?',()=>say('“The Flying Pan. Two chairs and a pot for a helmet!”')],['Why the star?',()=>say('“I put one on everything. Even my mug.”')],...topic,leave]);
+ }
+ }
+}
+function lunch(){say('“Cheese again. I wish I had some mustard.”',[['Can I see your drawing?',drawing],leave])}
+function knot(){
+ say('“Pull the loop and it comes undone. I can do it with one hand!”',[
+   ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit opens the parcel. “Sure. Here you go.”')}],leave]);
+}
+function drawing(){say('“See? Two wings. And a place for my boots.”')}
+const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['★ Parts',4],['Wheels',2],['★ Cells',4],['Suits',2],['Charts',3],['Extra food',3]];
+function cargo(feedback=''){
+ if(s.loaded)return say('The lift is clear. You can walk to Power Bay.');
+ const on=s.load??=[];
+ say(jobs.cargo[3]+'  '+on.length+' of 7 aboard. '+feedback);
+ const row=document.createElement('div');row.id='load';row.className='row';$('actions').append(row);
+ crates.forEach(([name,n],i)=>{
+   const b=button(name+' '+n+' t',()=>{
+     if(on.includes(i))on.splice(on.indexOf(i),1);
+     else if(on.length<7)on.push(i);else return cargo('Take one off first.');
+     save();cargo();
+   },row);b.setAttribute('aria-pressed',on.includes(i));
+ });
+ const input=document.createElement('input');input.placeholder='Tons';input.setAttribute('aria-label','My total in tons');input.inputMode='numeric';input.maxLength=2;
+ input.value=s.total||'';input.oninput=()=>{s.total=input.value;save()};$('actions').append(input);
+ button('Weigh',()=>{
+   if(on.length!==7||![5,7].every(i=>on.includes(i)))return cargo('Check the stars and the number of crates.');
+   const total=on.reduce((a,i)=>a+crates[i][1],0);
+   if(input.value.trim()!==String(total))return cargo('Add the weights again.');
+   if(total!==30)return cargo(total<30?'Too light.':'Too heavy.');
+   s.loaded=true;show();cargo();
+ });button('Leave',idle);
+}
+$('reset').onclick=()=>say('Clear this story on this device?',[['Start fresh',()=>{try{localStorage.removeItem(key)}catch{}location.reload()}],['Cancel',idle]]);
+show();idle();
+
+function picture(markup){
+ const panel=document.createElement('div');
+ panel.style.cssText='width:100%;display:flex;justify-content:center';
+ panel.innerHTML='<div style="width:min(43vw,165px)">'+svg(markup)+'</div>';
+ $('actions').prepend(panel);
+}
+function steps(){
+ if(!s.moved)return say('Two scratches run across the floor.',[['Push',()=>{s.moved=true;show();steps()}],leave]);
+ say(s.light?'Light falls on the steps under the box.':'Steps go down through the floor.',[['Go down',()=>go(world.here('dock_tunnel'))],leave]);
+}
+function mugChoice(){
+ if(s.mug){
+   say('“I saved your '+s.mug.toLowerCase()+' mug. Want some water?”',[['Yes, please',()=>say('Bea fills it to the top.')],leave]);
+   return picture(mug(s.mug));
+ }
+ say('“This mug is yours. Want a picture on it?”',[...['Rocket','Fish','Sun'].map(symbol=>[symbol,()=>{
+   s.mug=symbol;show();say('Bea turns your mug towards the door.');picture(mug(symbol));
+ }]),['Not now',idle]]);
+}
+function bea(){
+ const photos=s.seenPhoto?[['The old photo',camera]]:[];
+ say(s.newPhoto?'“Look who made it into the picture!”':'Bea dries the mugs one by one.',[
+   [s.mug?'My mug':'The parcel',mugChoice],['Whose mugs?',()=>say('“The star is Jo’s. That one with the dots is mine.”')],...photos,leave]);
+}
+function oldPhoto(){
+ s.seenPhoto=true;save();
+ const choices=[];
+ if(!s.taken.copy)choices.push(['Take a copy',()=>{world.take('print');show();say('The old photo stays here. You have a copy.')}]);
+ if(s.newPhoto)choices.push(['New photo',newPhoto]);
+ say('Someone wrote “Our first crew” on the back.',[...choices,leave]);
+ picture(family(false,s));
+}
+function joPhoto(){
+ say('“That’s me in the pot! Pip and Nia took the helmets.”',[
+   ['Who took the picture?',()=>say('“Bea did. She took all our photos.”')],leave]);
+}
+function camera(){
+ if(s.newPhoto)return newPhoto();
+ say('“We built that ship from two chairs. I was holding the camera.”',[
+   ['Can I take your picture?',()=>say('“I still have the pot! Let’s get everyone in this time.”',[
+     ['Take a photo',()=>{
+       s.newPhoto=true;save();newPhoto(true);
+     }],['Maybe later',idle]])],leave]);
+}
+function newPhoto(first=false){
+ say(first===true?'At the old chairs, Bea sets a timer. You sit beside her. Click!':'This time you’re both in the picture.',[['Old photo',oldPhoto],leave]);
+ picture(family(true,s));
+}
+
+function fieldReport(){
+ const options=[['Tilt the jar',()=>{
+   say('Tiny green dots drift across the glass. The lid is sealed.',[['Back',fieldReport],leave]);
+   picture('<g transform="rotate(-20 50 50) scale(.8) translate(12 12)">'+art('sample',s)+'</g>');
+ }],['Ask Sal',()=>{
+   say('“I took a sample by the shore. My boots got wet.”',[
+     ['Is the water safe?',()=>say('“I don’t know yet. I only checked one spot.”',[['Back',fieldReport],leave])],
+     ['See the shore',()=>{
+       say(s.aerial?'Here’s that bent island again. This time you can see the waves.':'The shore and the island above it. What do you notice?',[['Back',fieldReport],leave]);
+       picture(at(0,25,.49,art('shore',s))+at(51,25,.49,art('photo',s)));
+     }],leave]);
+ }],[s.report?'Change my note':'Leave a note',()=>{
+   const choices=['I see green dots.','Are there trees?','Can we test another spot?'];
+   say('What would you like to leave for Sal?',[...choices.map(line=>[line,()=>{s.report=line;save();fieldReport()}]),leave]);
+ }],leave];
+ say(s.report?'Your note is still beside the jar. “'+s.report+'”':'Sal sets a sealed jar beside two photos.',options);
+}
+
+</script>
+</html>

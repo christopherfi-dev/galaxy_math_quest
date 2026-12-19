@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+[Project history, archived builds and download manifest](archive/README.md)
+
 **New thread** · [Current KIS handoff and next comparison](TAKEOVER.md) · [World design process and reusable room record](../../WORLD_DESIGN.md).
 
 **Connected station** · [Walk the nine public rooms](connected/README.md) · [Cadet map](connected/Student-map.pdf) · [Teacher guide with secrets and job locations](connected/Station-guide.pdf). Temporary art and guest saves only.
