@@ -1,5 +1,7 @@
 # Arrival Dock
 
+**Connected follow-up** · [The first five minutes, tested routes and screenshots](FIRST_FIVE.md). The original draft below includes proposed scenes outside this trial.
+
 **Room 01 · First design pass**
 
 [Station map](../maps/README.md) · [Design index](../README.md) · [Play the existing KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)

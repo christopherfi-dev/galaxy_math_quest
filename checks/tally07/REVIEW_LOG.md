@@ -920,3 +920,9 @@ Documentation only. No new playtest, release, art approval or pupil evidence. KI
 ## 19 December 2026 | Can a new thread recover the actual files?
 
 Marc requires every project deliverable to have a GitHub copy, including work also kept locally or in the Library. Added this to AGENTS and the design process. The [history and manifest](../kis01/archive/README.md) recover the 27 initial downloads, with 12 existing matches and 15 newly archived files. The separate older editable KIS 07 bundle remains missing. Do not substitute KIS 02. Keep the original defects open. The connected prototype remains a guest study.
+
+## 19 December 2026 | What if I walk straight past Jo?
+
+**KIS-01–03 stay open.** The Conductor compared [Arrival and the Tally reference](../kis01/arrival/FIRST_FIVE.md) at `732730d`. The earlier study used nine boxes every time. The new walk restores six arrangements, separates the paper from the keypad, supports a wrong guess and gives the moved crate its own position and response. Jo's two taps are optional. All three neighbouring rooms can be visited first. The observed problem with the first paper position was its proximity to Zoom. Moved it down and enlarged it. Recheck the clue with an unprompted reader.
+
+Eight scripted touch checks and 27 shared cases passed. [Evidence](../kis01/archive/2026-12-19-arrival/evidence/) includes the new routes and the earlier jobs, gates and optional paths. The saved build matched a second build. The 28 accessible project downloads matched their Git copies byte for byte at the pushed revision. The older editable bundle is still missing. Next compare the model-like ship and Jo's portrait with a floor cradle and a standing pilot, keeping two cadets and three doors clear. No new pupil, physical iPad or live multiplayer evidence. No Pages or classroom changes.

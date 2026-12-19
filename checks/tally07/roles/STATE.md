@@ -1,3 +1,5 @@
+**Arrival Dock trial at `732730d`** · [First five minutes](../../kis01/arrival/FIRST_FIVE.md) · [Archive and download manifest](../../kis01/archive/README.md) · [Next comparison](../../kis01/TAKEOVER.md). Verify the ship and Jo at room scale before art. The owner requires a GitHub copy of all project work. Include the build, editable sources, decisions and evidence, verify the remote and link it. Prior KIS findings stay open.
+
 **KIS design handoff** · [Resume the Arrival Dock comparison](../../kis01/TAKEOVER.md) · [Process and room template](../../../WORLD_DESIGN.md). Connected study at `83187c7`. Compare the curious and walk-past routes. Pip's placement is unresolved. The five-stage plan is a proposed sequence. Keep the open evidence and release boundaries below.
 
 **Connected KIS walk** · [Evidence, build and map](../../kis01/connected/README.md). One Tally guest controls all nine public rooms and three discoveries. Test the optional ladder with pupils before giving directions. Check feet and door edges on iPad. The two playable jobs and temporary scenery do not close KIS-01–03. No publication or art approval.

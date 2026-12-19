@@ -55,3 +55,18 @@ Two scuffs suggest a direction. Push moves the crate left. Its shadow and blocke
 Let a pupil try the room before showing these pages. Wait for their first decision. Do they think the small rocket is their ship? Do they notice Jo, the note or the loose crate? Watch a child who walks away. What brings them back? Observe an actual iPad and two cadets with different discoveries before judging scale or giving a class the activity.
 
 Pip's location remains a design question. The earlier sketch places Pip in Shield and the walk uses Engine. Kit crossing the Dock, the rolling lid, the wrench and vent, the robot repair, narrated introduction and launch callback remain outside this pass. No live pupil records or Pages changes.
+
+## What was tested at 732730d?
+
+[First iteration](../archive/2026-12-19-arrival/first-pass/) · [Final screenshots and logs](../archive/2026-12-19-arrival/evidence/) · [Test source](../connected/check.py)
+
+All eight scripted Chromium checks passed with the reading guard on. The first iteration used the opposite orientation for the three new walks. The revised layout passed the following checks.
+
+| Size | Checks | What was observed |
+|---|---|---|
+| 768 × 1024 | jo, boxes | The remembered gesture survived a return and reload. A wrong guess, the separate note, a 12-box close-up and leaving the magnet for later worked. |
+| 1024 × 768 | past, arrays | Crossed all three thresholds and came back before asking Jo. Examined the moved crate after reload. A synthetic test counted the rendered faces in all six layouts, opened the locker without reading the note and restored a previous layout at a safe standing point. |
+| 768 × 1024 | people, keys | The jar, two string routes, moving mechanic, magnet, key, card with a steel clip, chart and Trophy Room still worked. |
+| 1024 × 768 | passage, flight | Dark steps, working switch, two-way ladder, photo, locked lift, cargo and the partly completed odd-number grid still worked. |
+
+The 27 shared unit checks passed. A second build matched the saved HTML byte for byte. These are developer checks with generated inputs. The earlier independent reviewer played the preceding study. No fresh pupil, physical iPad, second live client or new zoom comparison was part of this pass.

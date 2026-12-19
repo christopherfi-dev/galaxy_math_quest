@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Arrival update at `732730d`** · [Screen comparison and decisions](../arrival/FIRST_FIVE.md) · [Exact HTML](../archive/2026-12-19-arrival/KIS-Arrival.html) · [Earlier HTML at 83187c7](../archive/2026-12-19/KIS-connected.html). The linked files are standalone downloads. Use **Download raw file** on GitHub. To serve a saved copy locally, put only the chosen file in a folder as `index.html` and run the local server command below with that folder. The public references are unchanged.
+
 [Cadet map](Student-map.pdf) · [Teacher guide with spoilers](Station-guide.pdf) · [Job placement decisions](../discoveries/ROOMS.md) · [Shared controls](../../../WORLD_MECHANICS.md)
 
 [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
@@ -46,7 +48,7 @@ That early walk also exposed a bug. It allowed entry in the dark. We restored th
 
 </details>
 
-## What passed
+## Earlier connected checks at 83187c7
 
 | Touch journey | Viewport | Evidence from the connected walk |
 |---|---|---|
@@ -56,6 +58,10 @@ That early walk also exposed a bug. It allowed entry in the dark. We restored th
 | Keys | 1024 × 768 | Get string another way, join items, lift the steel key and the clip, retrieve the chart, scan it, visit the Trophy Room and return. |
 
 All four journeys passed with the guest reading guard on. Across them we exercised both directions of all 13 ordinary links and the additional ladder. The shared suite passed 27 cases and the starter walk passed in both orientations. The separate Tally versus starter movement comparison matched 204 samples. That comparison covers the shared walker. The fit against KIS 07’s paintings remains open.
+
+## Repeat the Arrival tests
+
+Run the commands below at revision `732730d`. The **jo** route asks about the first ship and the taps, answers Jo and returns after reload. **past** ignores Jo, crosses all three exits both ways, inspects the ship and the moved crate and checks the dark steps. **boxes** tries a wrong code, leaves, reads the paper, inspects the shelf and returns for the magnet. **arrays** supplies six synthetic saves and counts the drawn boxes before opening the locker. It also puts a returning cadet on a formerly clear patch of floor to verify the move to safe feet. These tests exercise behaviour. Only a person can tell us what they noticed and why.
 
 ## Rebuild the local walk
 
@@ -70,10 +76,10 @@ git -C "$root" show "$pin:docs/tally-demo/index.html" > "$work/tally.html"
 git -C "$root" archive "$pin" docs/rooms/img | tar -x -C "$work"
 python3 -B pack.py --client "$work/tally.html" --images "$work/docs/rooms/img" "$work/connected.html"
 node "$root/mechanics/world.test.js"
-for job in passage people flight keys
+for job in jo past boxes arrays passage people flight keys
 do
   case "$job" in
-    people|flight) width=768 ;;
+    jo|boxes|people|keys) width=768 ;;
     *) width=1024 ;;
   esac
   python3 -B check.py "$work/connected.html" "$job" --out "$work/evidence/$job" --width "$width"

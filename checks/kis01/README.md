@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Arrival Dock** · [First five minutes](arrival/FIRST_FIVE.md) · [Saved playable study](archive/2026-12-19-arrival/KIS-Arrival.html). Temporary art, local guest only.
+
 [Project history, archived builds and download manifest](archive/README.md)
 
 **New thread** · [Current KIS handoff and next comparison](TAKEOVER.md) · [World design process and reusable room record](../../WORLD_DESIGN.md).

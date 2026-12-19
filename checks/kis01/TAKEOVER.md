@@ -1,8 +1,18 @@
 # Take over KIS Station 07
 
-## Resume here · 19 December 2026
+## Current Arrival study · 19 December 2026
 
-**Suggested starting message for a new thread**
+[Project history](archive/README.md) · [What the first five minutes look like](arrival/FIRST_FIVE.md) · [Exact HTML](archive/2026-12-19-arrival/KIS-Arrival.html) · [Rebuild and checks](connected/README.md)
+
+**Start a new thread with this message**
+
+> Take over Galaxy Math Quest as Conductor on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md and the current KIS handoff at checks/kis01/TAKEOVER.md. Check the review log and the Arrival study at 732730d. Continue from the latest evidenced decision. Preserve every project deliverable on GitHub. Leave the published games unchanged.
+
+The earlier first-five-minute comparison is now a working guest trial. The child can pass Jo or learn a personal gesture, count the actual boxes and return for the magnet. The dark steps stay guarded. **Next design comparison** · Does a child recognise their ship and know how to approach it? Compare the wall position with a floor cradle and a full-height Jo at temporary scale. Keep the doorway, sight of the note, clear cross aisle and two cadets in view. Preserve both the direct route and unprompted discovery. Test real pupil choices and the iPad separately. The prior release defects and the missing editable bundle remain open.
+
+## Earlier Arrival assignment · 19 December 2026
+
+**Earlier starting message, retained as history**
 
 > Take over Galaxy Math Quest as Conductor on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07`. Read `AGENTS.md`, `WORLD_DESIGN.md` and the current section of `checks/kis01/TAKEOVER.md`. Follow the linked review and role instructions. Continue the first five minutes at the Arrival Dock from the existing draft and connected walk. Compare a child who explores with one who walks straight past Jo. Show what remains the child's choice. Maintain the register and handoff. Keep the published games unchanged.
 
