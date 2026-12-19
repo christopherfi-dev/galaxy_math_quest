@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Wrench study at `f307f57`** · [Comparisons and tests](../arrival/WRENCH.md) · [Download the local guest](../archive/2026-12-19-wrench/KIS-Wrench.html). Includes two optional guest cards. The public games are unchanged.
+
 **Floor cradle at `f7dad12`** · [Evidence and remaining questions](../arrival/CRADLE.md) · [Download the exact walk](../archive/2026-12-19-cradle/KIS-Dock.html). The ship uses [the original story image](../story/ship.webp). Pilot and landing gear are temporary. The example gives no credit. The earlier results below are identified by revision.
 
 **Arrival update at `732730d`** · [Screen comparison and decisions](../arrival/FIRST_FIVE.md) · [Exact HTML](../archive/2026-12-19-arrival/KIS-Arrival.html) · [Earlier HTML at 83187c7](../archive/2026-12-19/KIS-connected.html). The linked files are standalone downloads. Use **Download raw file** on GitHub. To serve a saved copy locally, put only the chosen file in a folder as `index.html` and run the local server command below with that folder. The public references are unchanged.
@@ -77,15 +79,16 @@ work=$(mktemp -d)
 git -C "$root" show "$pin:docs/tally-demo/index.html" > "$work/tally.html"
 git -C "$root" archive "$pin" docs/rooms/img | tar -x -C "$work"
 python3 -B pack.py --client "$work/tally.html" --images "$work/docs/rooms/img" "$work/connected.html"
+python3 -B reference.py "$work/tally.html" "$work/docs/rooms/img" "$work/tally-find.jpg"
 node "$root/mechanics/world.test.js"
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
 done
-for job in oldfloor jo past boxes arrays passage people flight keys
+for job in repair vent oldfloor jo past boxes arrays passage people flight keys
 do
   case "$job" in
-    jo|boxes|people|keys) width=768 ;;
+    vent|jo|boxes|people|keys) width=768 ;;
     *) width=1024 ;;
   esac
   python3 -B check.py "$work/connected.html" "$job" --out "$work/evidence/$job" --width "$width"

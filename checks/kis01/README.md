@@ -1,6 +1,8 @@
 # KIS Station design notebook
 
-**Current Dock comparison** · [Tally, the shelf and the floor cradle](arrival/CRADLE.md) · [Download the new walk](archive/2026-12-19-cradle/KIS-Dock.html).
+**Wrench study at `f307f57`** · [Comparisons and tests](arrival/WRENCH.md) · [Download the local guest](archive/2026-12-19-wrench/KIS-Wrench.html). Includes two optional guest cards. The public games are unchanged.
+
+**Dock comparison** · [Tally, the shelf and the floor cradle](arrival/CRADLE.md) · [Download the new walk](archive/2026-12-19-cradle/KIS-Dock.html).
 
 **Arrival Dock** · [First five minutes](arrival/FIRST_FIVE.md) · [Saved playable study](archive/2026-12-19-arrival/KIS-Arrival.html). Temporary art, local guest only.
 

@@ -138,3 +138,9 @@ Use the optional second argument to `startWorld(spec, scene)` for the local gues
 ## When an object replaces walkable floor
 
 The [Dock layout](checks/kis01/connected/layout.js) uses layout 3. A room's `formerFloor` can be one migration rule or a list of rules. Each names the old layout in `from`, a box covering the displaced feet including clearance, a new standing point in `feet` and a safe floor location in `drop`. Map each supported earlier layout directly to the current one. Only the first matching rectangle applies. Leave all other positions and item ownership intact. Reopen a save on formerly clear floor, one in an unaffected area, and one with an item on the ground. The shared validation rejects unknown future layouts. See [unit checks](mechanics/world.test.js) and [guest restore checks](checks/kis01/archive/2026-12-19-cradle/route-checks/oldfloor-1024.log).
+
+## A detail on a picture and a moving companion
+
+The [KIS wrench study](checks/kis01/arrival/WRENCH.md) gives the handle its own spot before the ship. Set `inside` to the larger spot's ID so selecting an action and tapping that handle also picks just one target. Give the larger picture a second way to reach a small detail.
+
+For one companion use the [shell](mechanics/shell.js) options `scene.robot` and `scene.onRobot` with the existing Tally trail. Keep the sprite and its ground point through a change in story state. In [this example](checks/kis01/connected/workshop.js), `robotAwake` enables following. The lit face already works. The [study packer](checks/kis01/connected/pack.py) adapts approach distance, bobbing and tap priority only in this guest. Compare each stop with a bystander present. A passing movement test once left a name across the boxes a child needed to count.

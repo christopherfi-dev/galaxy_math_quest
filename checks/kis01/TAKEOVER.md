@@ -1,6 +1,14 @@
 # Take over KIS Station 07
 
-## Current Dock study · 19 December 2026
+## Current wrench study · 19 December 2026
+
+[Read the visual comparison](arrival/WRENCH.md) · [Exact guest](archive/2026-12-19-wrench/KIS-Wrench.html) · [Repeat](connected/README.md) · [History](archive/README.md)
+
+Continue as Conductor on `codex/tally-build-07`. At `f307f57` the guest can leave the wrench, open the optional vent and tighten a talking robot's arm. Keep the robot powered and in place. Retain the local cadet's route by the nose when the robot follows. Earlier walks hid the companion or covered a box. Review the right door arrow at actual size. Tally uses side choices in landscape. Check the short panel below the room with real pupils before settling that choice.
+
+Next compare Shield with and without the companion. Check the floor grate, key and shield activity. Keep KIS-01–03 open, preserve all rewards and save each deliverable to GitHub. No release changes, real iPad or pupil sign-off. The original editable KIS 07 bundle is still missing.
+
+## Previous Dock study · 19 December 2026
 
 [Read the comparison](arrival/CRADLE.md) · [Download the floor build](archive/2026-12-19-cradle/KIS-Dock.html) · [Build and replay](connected/README.md) · [Recover past work](archive/README.md)
 
@@ -8,7 +16,7 @@
 
 The first comparison is complete in an offline guest study. The story ship now rests on a pad. Jo, a local walking cadet, the note, all three exits, the crate and the two-tap exchange coexist. The 35-token question is an optional preview. No live second pupil, physical iPad or new classroom evidence. Original defects KIS-01–03 and the missing KIS 07 bundle remain open.
 
-**Next proposed comparison** · Can a child discover the small door under the wing, decline the wrench and come back later? Compare the actual Tally inspection path, the existing KIS 07 path and the [original Dock draft](arrival/README.md). Keep the ship, five lights and personal reply accessible without forcing the tool. Do not let a wrench alone power up a robot. Retain the unprompted ship and pilot recognition check with pupils.
+**Question for the wrench study** · Can a child discover the small door under the wing, decline the wrench and come back later? Compare the actual Tally inspection path, the existing KIS 07 path and the [original Dock draft](arrival/README.md). Keep the ship, five lights and personal reply accessible without forcing the tool. Do not let a wrench alone power up a robot. Retain the unprompted ship and pilot recognition check with pupils.
 
 ## Previous Arrival study · 19 December 2026
 
