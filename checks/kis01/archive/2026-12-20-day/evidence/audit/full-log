@@ -1,0 +1,85 @@
+a98a141aab3977b7da936de1a7e484f420988b67ad9ed0722232cf733664348f 156.0.8078.79
+Visit jo s.radioCrew.reply='voice';s.seenPhoto=true
+a-both Jo taps her screen twice. “Every pilot remembers their first ship.” |  | The old photo | Earth answered! | More questions | Leave [['The old photo', 27, 181.0666046142578, 173.125, 227.0666046142578, True], ['Earth answered!', 27, 235.0666046142578, 193.34375, 281.06658935546875, True], ['More questions', 27, 289.06658935546875, 186.59375, 335.06658935546875, True], ['Leave', 194.59375, 289.06658935546875, 275.5625, 335.06658935546875, True]]
+Tap Leave
+Visit jo s.taken.keepsake=true;s.handed.push({room:'dock',at:'jo',thing:'keepsake'})
+b-card Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 127.0757827758789, 184.34375, 173.07577514648438, True], ['The old photo', 27, 181.07577514648438, 173.125, 227.07577514648438, True], ['Earth answered!', 27, 235.07577514648438, 193.34375, 281.0757751464844, True], ['More questions', 27, 289.0757751464844, 186.59375, 335.0757751464844, True], ['Leave', 194.59375, 289.0757751464844, 275.5625, 335.0757751464844, True]]
+Tap Tell me about it
+ “A pilot gave me this on my first flight. May I give it to you for yours?” |  | Yes, please | Keep it, Jo [['Yes, please', 27, 295.52294921875, 152.125, 341.52294921875, True], ['Keep it, Jo', 160.125, 295.52294921875, 279.4375, 341.52294921875, True]]
+Tap Keep it, Jo
+ Jo slips the card into her pocket. “I’ll keep it safe.” |  | Read… [['Read…', 173, 311.424560546875, 293, 355.424560546875, True]]
+Tap OK
+Visit jo
+c-kept Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 164.70677185058594, 184.34375, 210.70677185058594, True], ['The old photo', 27, 218.70677185058594, 173.125, 264.706787109375, True], ['Earth answered!', 27, 272.706787109375, 193.34375, 318.706787109375, True], ['More questions', 27, 326.706787109375, 186.59375, 372.706787109375, True], ['Leave', 194.59375, 326.706787109375, 275.5625, 372.706787109375, True]]
+Tap Earth answered!
+ “Good. Now you know how to call home when you reach Voltara.” |  | Back | Leave [['Back', 27, 330.18389892578125, 100.28125, 376.18389892578125, True], ['Leave', 108.28125, 330.18389892578125, 189.25, 376.18389892578125, True]]
+Tap Back
+ Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 158.2555694580078, 184.34375, 204.2555694580078, True], ['The old photo', 27, 212.2555694580078, 173.125, 258.25555419921875, True], ['Earth answered!', 27, 266.25555419921875, 193.34375, 312.25555419921875, True], ['More questions', 27, 320.25555419921875, 186.59375, 366.25555419921875, True], ['Leave', 194.59375, 320.25555419921875, 275.5625, 366.25555419921875, True]]
+Tap Tell me about it
+ “A pilot gave me this on my first flight. May I give it to you for yours?” |  | Yes, please | Keep it, Jo [['Yes, please', 27, 326.71490478515625, 152.125, 372.71490478515625, True], ['Keep it, Jo', 160.125, 326.71490478515625, 279.4375, 372.71490478515625, True]]
+Tap Yes, please
+ Jo puts the card in your hand. “It’s yours. Tell me where you take it.” |  | Read… [['Read…', 173, 316.487060546875, 293, 360.487060546875, True]]
+Tap OK
+Visit jo
+d-gift Jo taps her screen twice. “Where will you take our moon card first?” |  | Voltara | The old photo | Earth answered! | More questions | Leave [['Voltara', 27, 194.703125, 116.265625, 240.703125, True], ['The old photo', 124.265625, 194.703125, 270.390625, 240.703125, True], ['Earth answered!', 27, 248.703125, 193.34375, 294.703125, True], ['More questions', 27, 302.703125, 186.59375, 348.703125, True], ['Leave', 194.59375, 302.703125, 275.5625, 348.703125, True]]
+Tap More questions
+ “What would you like to know?” |  | Your first ship? | Why two taps? | How do I fly mine? | Back | Leave [['Your first ship?', 27, 138.8912811279297, 185.296875, 184.8912811279297, True], ['Why two taps?', 27, 192.8912811279297, 180.8125, 238.8912811279297, True], ['How do I fly mine?', 27, 246.8912811279297, 211.53125, 292.89129638671875, True], ['Back', 219.53125, 246.8912811279297, 292.8125, 292.89129638671875, True], ['Leave', 27, 300.89129638671875, 107.96875, 346.89129638671875, True]]
+Tap Why two taps?
+ “My pilot did that for me. It means ‘Come back safe.’” |  | Back | Leave [['Back', 27, 299.890625, 100.28125, 345.890625, True], ['Leave', 108.28125, 299.890625, 189.25, 345.890625, True]]
+Tap Back
+ Jo taps her screen twice. “Where will you take our moon card first?” |  | Voltara | The old photo | Earth answered! | More questions | Leave [['Voltara', 27, 191.890625, 116.265625, 237.890625, True], ['The old photo', 124.265625, 191.890625, 270.390625, 237.890625, True], ['Earth answered!', 27, 245.890625, 193.34375, 291.890625, True], ['More questions', 27, 299.890625, 186.59375, 345.890625, True], ['Leave', 194.59375, 299.890625, 275.5625, 345.890625, True]]
+Tap Leave
+Visit bea
+before-photo Bea dries the mugs one by one. |  | The parcel | Whose mugs? | Scout’s photo | Leave [['The parcel', 27, 187.53311157226562, 145.375, 233.53311157226562, True], ['Whose mugs?', 27, 241.53311157226562, 177, 287.5331115722656, True], ['Scout’s photo', 27, 295.5331115722656, 173.453125, 341.5331115722656, True], ['Leave', 181.453125, 295.5331115722656, 262.421875, 341.5331115722656, True]]
+Tap Leave
+Visit bea s.seenPhoto=true
+Bea-found Bea dries the mugs one by one. |  | The parcel | Whose mugs? | The old photo | Scout’s photo | Leave [['The parcel', 27, 171.890625, 145.375, 217.890625, True], ['Whose mugs?', 27, 225.890625, 177, 271.890625, True], ['The old photo', 27, 279.890625, 173.125, 325.890625, True], ['Scout’s photo', 27, 333.890625, 173.453125, 379.890625, True], ['Leave', 181.453125, 333.890625, 262.421875, 379.890625, True]]
+Tap The old photo
+Bea-ask “We built that ship from two chairs. I was holding the camera.” |  | Can I take your picture? | Leave [['Can I take your picture?', 27, 249.46434020996094, 255.6875, 295.46435546875, True], ['Leave', 27, 303.46435546875, 107.96875, 349.46435546875, True]]
+Tap Can I take your picture?
+Bea-reading “I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.” |  | Take a photo | Maybe later | Leave it here [['Take a photo', 27, 191.890625, 164.203125, 237.890625, True], ['Maybe later', 27, 245.890625, 154.015625, 291.890625, True], ['Leave it here', 27, 299.890625, 164.578125, 345.890625, True]]
+Bea-ready “I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.” |  | Take a photo | Maybe later | Leave it here [['Take a photo', 27, 191.890625, 164.203125, 237.890625, True], ['Maybe later', 27, 245.890625, 154.015625, 291.890625, True], ['Leave it here', 27, 299.890625, 164.578125, 345.890625, True]]
+Tap Maybe later
+Visit bea
+Bea-return Bea dries the mugs one by one. |  | The parcel | Whose mugs? | The old photo | Scout’s photo | Leave [['The parcel', 27, 171.890625, 145.375, 217.890625, True], ['Whose mugs?', 27, 225.890625, 177, 271.890625, True], ['The old photo', 27, 279.890625, 173.125, 325.890625, True], ['Scout’s photo', 27, 333.890625, 173.453125, 379.890625, True], ['Leave', 181.453125, 333.890625, 262.421875, 379.890625, True]]
+Tap The old photo
+ “We built that ship from two chairs. I was holding the camera.” |  | Can I take your picture? | Leave [['Can I take your picture?', 27, 269.41796875, 255.6875, 315.41796875, True], ['Leave', 27, 323.41796875, 107.96875, 369.41796875, True]]
+Tap Can I take your picture?
+ “I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.” |  | Take a photo | Maybe later | Leave it here [['Take a photo', 27, 222.19464111328125, 164.203125, 268.19464111328125, True], ['Maybe later', 27, 276.19464111328125, 154.015625, 322.19464111328125, True], ['Leave it here', 27, 330.19464111328125, 164.578125, 376.19464111328125, True]]
+Tap Take a photo
+Bea-photo At the old chairs, Bea sets a timer. You sit beside her. Click! |  | ★ | Old photo | Leave [['Old photo', 32, 363.6875, 137.296875, 409.6875, True], ['Leave', 146.296875, 363.6875, 219.03125, 409.6875, True]]
+Tap Leave
+Visit jo s.taken.keepsake=true;s.handed.push({room:'dock',at:'jo',thing:'keepsake'})
+after-Bea Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | More questions | Leave [['Tell me about it', 27, 191.890625, 184.34375, 237.890625, True], ['The old photo', 27, 245.890625, 173.125, 291.890625, True], ['More questions', 27, 299.890625, 186.59375, 345.890625, True], ['Leave', 194.59375, 299.890625, 275.5625, 345.890625, True]]
+Tap Leave
+Visit jo
+16-late Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 168.17877197265625, 184.34375, 214.17877197265625, True], ['The old photo', 27, 222.17877197265625, 173.125, 268.17877197265625, True], ['Earth answered!', 27, 276.17877197265625, 193.34375, 322.17877197265625, True], ['More questions', 27, 330.17877197265625, 186.59375, 376.17877197265625, True], ['Leave', 194.59375, 330.17877197265625, 275.5625, 376.17877197265625, True]]
+Tap Earth answered!
+ “They tapped twice too? That’s how we say ‘Come back safe.’” |  | Back | Leave [['Back', 27, 299.890625, 100.28125, 345.890625, True], ['Leave', 108.28125, 299.890625, 189.25, 345.890625, True]]
+Tap Back
+ Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 171.890625, 184.34375, 217.890625, True], ['The old photo', 27, 225.890625, 173.125, 271.890625, True], ['Earth answered!', 27, 279.890625, 193.34375, 325.890625, True], ['More questions', 27, 333.890625, 186.59375, 379.890625, True], ['Leave', 194.59375, 333.890625, 275.5625, 379.890625, True]]
+Tap More questions
+ “What would you like to know?” |  | Your first ship? | Why two taps? | How do I fly mine? | Back | Leave [['Your first ship?', 27, 164.70391845703125, 185.296875, 210.70391845703125, True], ['Why two taps?', 27, 218.70391845703125, 180.8125, 264.70391845703125, True], ['How do I fly mine?', 27, 272.70391845703125, 211.53125, 318.70391845703125, True], ['Back', 219.53125, 272.70391845703125, 292.8125, 318.70391845703125, True], ['Leave', 27, 326.70391845703125, 107.96875, 372.70391845703125, True]]
+Tap Why two taps?
+ “My pilot did that for me. It means ‘Come back safe.’” |  | Back | Leave [['Back', 27, 326.7267150878906, 100.28125, 372.7267150878906, True], ['Leave', 108.28125, 326.7267150878906, 189.25, 372.7267150878906, True]]
+Tap Back
+ Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 171.890625, 184.34375, 217.890625, True], ['The old photo', 27, 225.890625, 173.125, 271.890625, True], ['Earth answered!', 27, 279.890625, 193.34375, 325.890625, True], ['More questions', 27, 333.890625, 186.59375, 379.890625, True], ['Leave', 194.59375, 333.890625, 275.5625, 379.890625, True]]
+Tap Leave
+Before reload [False, True, None, 'taps', True, True]
+After reload [False, True, None, 'taps', True, True]
+Visit jo
+17-reload Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 161.40850830078125, 184.34375, 207.40850830078125, True], ['The old photo', 27, 215.40850830078125, 173.125, 261.40850830078125, True], ['Earth answered!', 27, 269.40850830078125, 193.34375, 315.40850830078125, True], ['More questions', 27, 323.40850830078125, 186.59375, 369.40850830078125, True], ['Leave', 194.59375, 323.40850830078125, 275.5625, 369.40850830078125, True]]
+Tap Earth answered!
+ “They tapped twice too? That’s how we say ‘Come back safe.’” |  | Back | Leave [['Back', 27, 307.199951171875, 100.28125, 353.199951171875, True], ['Leave', 108.28125, 307.199951171875, 189.25, 353.199951171875, True]]
+Tap Back
+ Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 152.48199462890625, 184.34375, 198.48199462890625, True], ['The old photo', 27, 206.48199462890625, 173.125, 252.48199462890625, True], ['Earth answered!', 27, 260.48199462890625, 193.34375, 306.48199462890625, True], ['More questions', 27, 314.48199462890625, 186.59375, 360.48199462890625, True], ['Leave', 194.59375, 314.48199462890625, 275.5625, 360.48199462890625, True]]
+Tap More questions
+ “What would you like to know?” |  | Your first ship? | Why two taps? | How do I fly mine? | Back | Leave [['Your first ship?', 27, 161.42282104492188, 185.296875, 207.42282104492188, True], ['Why two taps?', 27, 215.42282104492188, 180.8125, 261.4228210449219, True], ['How do I fly mine?', 27, 269.4228210449219, 211.53125, 315.4228210449219, True], ['Back', 219.53125, 269.4228210449219, 292.8125, 315.4228210449219, True], ['Leave', 27, 323.4228210449219, 107.96875, 369.4228210449219, True]]
+Tap How do I fly mine?
+ “Your ship needs five parts. You choose what to try first.” |  | What do the lights do? | Back | Leave [['What do the lights do?', 27, 272.72650146484375, 245.0625, 318.72650146484375, True], ['Back', 27, 326.72650146484375, 100.28125, 372.72650146484375, True], ['Leave', 108.28125, 326.72650146484375, 189.25, 372.72650146484375, True]]
+Tap What do the lights do?
+ “One light for each section of Shuttle 3’s shield. Look at the pad under your ship.” |  | Back | Leave [['Back', 27, 320.27374267578125, 100.28125, 366.27374267578125, True], ['Leave', 108.28125, 320.27374267578125, 189.25, 366.27374267578125, True]]
+Tap Back
+ Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 158.2498779296875, 184.34375, 204.2498779296875, True], ['The old photo', 27, 212.2498779296875, 173.125, 258.2498779296875, True], ['Earth answered!', 27, 266.2498779296875, 193.34375, 312.2498779296875, True], ['More questions', 27, 320.2498779296875, 186.59375, 366.2498779296875, True], ['Leave', 194.59375, 320.2498779296875, 275.5625, 366.2498779296875, True]]
+Tap Leave
+Errors []

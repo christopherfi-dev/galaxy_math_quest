@@ -1,0 +1,32 @@
+a98a141aab3977b7da936de1a7e484f420988b67ad9ed0722232cf733664348f 156.0.8078.79
+Visit bea s.seenPhoto=true
+Bea-found Bea dries the mugs one by one. |  | The parcel | Whose mugs? | The old photo | Scout’s photo | Leave [['The parcel', 27, 137.890625, 145.375, 183.890625, True], ['Whose mugs?', 27, 191.890625, 177, 237.890625, True], ['The old photo', 27, 245.890625, 173.125, 291.890625, True], ['Scout’s photo', 27, 299.890625, 173.453125, 345.890625, True], ['Leave', 181.453125, 299.890625, 262.421875, 345.890625, True]]
+Tap The old photo
+Bea-ask “We built that ship from two chairs. I was holding the camera.” |  | Can I take your picture? | Leave [['Can I take your picture?', 27, 279.890625, 255.6875, 325.890625, True], ['Leave', 27, 333.890625, 107.96875, 379.890625, True]]
+Tap Can I take your picture?
+Bea-reading “We built that ship from two chairs. I was holding the camera.” |  | Can I take your picture? | Leave [['Can I take your picture?', 21.804216384887695, 245.890625, 250.4917163848877, 291.890625, True], ['Leave', 21.804216384887695, 299.890625, 102.7729663848877, 345.890625, True]]
+Bea-ready “We built that ship from two chairs. I was holding the camera.” |  | Can I take your picture? | Leave [['Can I take your picture?', 27, 245.890625, 255.6875, 291.890625, True], ['Leave', 27, 299.890625, 107.96875, 345.890625, True]]
+Tap Maybe later
+Traceback (most recent call last):
+  File "/workspace/dayaudit/invitation.py", line 27, in <module>
+    hit('Maybe later')
+  File "/workspace/dayaudit/invitation.py", line 13, in hit
+    else:info.get_by_text(text,exact=True).tap()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 20248, in tap
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 113, in _sync
+    self._dispatcher_fiber.switch()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_context_manager.py", line 56, in greenlet_main
+    self._loop.run_until_complete(self._connection.run_as_sync())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 1961, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

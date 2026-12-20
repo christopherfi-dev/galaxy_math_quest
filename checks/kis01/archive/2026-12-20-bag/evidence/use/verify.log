@@ -1,0 +1,11 @@
+127.0.0.1 - - [20/Dec/2026 15:52:03] "GET /game.html HTTP/1.1" 200 -
+Seed held tools
+Use -> Wrench · Tap a person or thing · Cancel ×
+PASS cancel then inspect vent does not use wrench
+Use -> Magnet · Tap a person or thing · Cancel ×
+PASS wrong tool kept
+Use -> Moon card · Tap a person or thing · Cancel ×
+PASS no transfer when declined
+PASS join, cancel, untie
+Use -> Wrench · Tap a person or thing · Cancel ×
+PASS vent opened, wrench retained, chip left, one card

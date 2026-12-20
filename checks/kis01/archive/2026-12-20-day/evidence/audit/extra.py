@@ -1,0 +1,12 @@
+from pathlib import Path
+exec(Path('replay.py').read_text().split('if len(sys.argv)>2')[0])
+visit('bea',fixture='s.seenPhoto=true')
+path('The old photo','Can I take your picture?')
+hit('Leave it here','Bea-extra')
+print('Photo taken?',ev('!!rehearsal.story.newPhoto'))
+hit('OK')
+visit('bea')
+hit('The old photo','Bea-extra-return')
+hit('Leave')
+print('Errors',errors)
+b.close();pw.stop();server.shutdown()

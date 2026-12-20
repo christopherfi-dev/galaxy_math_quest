@@ -1,0 +1,17 @@
+a98a141aab3977b7da936de1a7e484f420988b67ad9ed0722232cf733664348f 156.0.8078.79
+Visit bea s.seenPhoto=true
+ Bea dries the mugs one by one. |  | The parcel | Whose mugs? | The old photo | Scout’s photo | Leave [['The parcel', 27, 130.21481323242188, 145.375, 176.21481323242188, True], ['Whose mugs?', 27, 184.21481323242188, 177, 230.21481323242188, True], ['The old photo', 27, 238.21481323242188, 173.125, 284.2148132324219, True], ['Scout’s photo', 27, 292.2148132324219, 173.453125, 338.2148132324219, True], ['Leave', 181.453125, 292.2148132324219, 262.421875, 338.2148132324219, True]]
+Tap The old photo
+ “We built that ship from two chairs. I was holding the camera.” |  | Can I take your picture? | Leave [['Can I take your picture?', 27, 266.26422119140625, 255.6875, 312.26422119140625, True], ['Leave', 27, 320.26422119140625, 107.96875, 366.26422119140625, True]]
+Tap Can I take your picture?
+ “I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.” |  | Take a photo | Maybe later | Leave it here [['Take a photo', 27, 212.27963256835938, 164.203125, 258.2796325683594, True], ['Maybe later', 27, 266.2796325683594, 154.015625, 312.2796325683594, True], ['Leave it here', 27, 320.2796325683594, 164.578125, 366.2796325683594, True]]
+Tap Leave it here
+Bea-extra You leave it where it is. You can come back for it. |  | Read… [['Read…', 173, 328.7122497558594, 293, 372.7122497558594, True]]
+Photo taken? False
+Tap OK
+Visit bea
+ Bea dries the mugs one by one. |  | The parcel | Whose mugs? | The old photo | Scout’s photo | Leave [['The parcel', 27, 171.890625, 145.375, 217.890625, True], ['Whose mugs?', 27, 225.890625, 177, 271.890625, True], ['The old photo', 27, 279.890625, 173.125, 325.890625, True], ['Scout’s photo', 27, 333.890625, 173.453125, 379.890625, True], ['Leave', 181.453125, 333.890625, 262.421875, 379.890625, True]]
+Tap The old photo
+Bea-extra-return “We built that ship from two chairs. I was holding the camera.” |  | Can I take your picture? | Leave [['Can I take your picture?', 27, 269.40191650390625, 255.6875, 315.40191650390625, True], ['Leave', 27, 323.40191650390625, 107.96875, 369.40191650390625, True]]
+Tap Leave
+Errors []

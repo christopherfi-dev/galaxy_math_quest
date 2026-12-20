@@ -216,7 +216,11 @@ def check(page, args):
     tap('The old photo')
     tap('Can I take your picture?')
     assert 'where will you be?' in page.locator('#cardtext').inner_text()
-    menu('invitation')
+    invitation = menu('invitation')
+    # The earlier guest treated "Take a photo" as a portable find.
+    action = 'Set the timer' if 'Set the timer' in invitation else 'Take a photo'
+    if action == 'Set the timer':
+        assert invitation == [action, 'Maybe later']
     tap('Maybe later')
     assert evaluate('!rehearsal.story.newPhoto')
     page.reload(timeout=90000)
@@ -225,7 +229,7 @@ def check(page, args):
     touch('bea')
     tap('The old photo')
     tap('Can I take your picture?')
-    tap('Take a photo')
+    tap(action)
     photo('together')
     tap('Old photo')
     tap('New photo')

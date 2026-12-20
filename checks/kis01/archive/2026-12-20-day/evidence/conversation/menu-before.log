@@ -1,0 +1,14 @@
+PASS 1 voice before no photo
+Bea: “I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.”
+Choices: [ 'Take a photo', 'Maybe later', 'Leave it here' ]
+PASS 2 voice before old photo left, invitation deferred, both photos saved
+PASS 3 voice kept no photo
+PASS 4 voice kept old photo left, invitation deferred, both photos saved
+PASS 5 voice accepted no photo
+PASS 6 voice accepted old photo left, invitation deferred, both photos saved
+PASS 7 taps before no photo
+PASS 8 taps before old photo left, invitation deferred, both photos saved
+PASS 9 taps kept no photo
+PASS 10 taps kept old photo left, invitation deferred, both photos saved
+PASS 11 taps accepted no photo
+PASS 12 taps accepted old photo left, invitation deferred, both photos saved

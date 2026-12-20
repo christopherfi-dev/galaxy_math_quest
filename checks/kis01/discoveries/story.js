@@ -320,7 +320,7 @@ function camera(){
  if(s.newPhoto)return newPhoto();
  say('“We built that ship from two chairs. I was holding the camera.”',[
    ['Can I take your picture?',()=>say('“I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.”',[
-     ['Take a photo',()=>{
+     ['Set the timer',()=>{
        s.newPhoto=true;save();newPhoto(true);
      }],['Maybe later',idle]])],leave]);
 }

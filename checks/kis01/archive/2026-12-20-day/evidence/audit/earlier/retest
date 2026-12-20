@@ -1,0 +1,37 @@
+a98a141aab3977b7da936de1a7e484f420988b67ad9ed0722232cf733664348f 156.0.8078.79
+Visit jo s.radioCrew.reply='voice';s.seenPhoto=true
+a-both Jo taps her screen twice. “Every pilot remembers their first ship.” |  | The old photo | Earth answered! | More questions | Leave [['The old photo', 27, 194.703125, 173.125, 240.703125, True], ['Earth answered!', 27, 248.703125, 193.34375, 294.703125, True], ['More questions', 27, 302.703125, 186.59375, 348.703125, True], ['Leave', 194.59375, 302.703125, 275.5625, 348.703125, True]]
+Tap Leave
+Visit jo s.taken.keepsake=true;s.handed.push({room:'dock',at:'jo',thing:'keepsake'})
+b-card Jo taps her screen twice. “I still have my moon card.” |  | Tell me about it | The old photo | Earth answered! | More questions | Leave [['Tell me about it', 27, 140.703125, 184.34375, 186.703125, True], ['The old photo', 27, 194.703125, 173.125, 240.703125, True], ['Earth answered!', 27, 248.703125, 193.34375, 294.703125, True], ['More questions', 27, 302.703125, 186.59375, 348.703125, True], ['Leave', 194.59375, 302.703125, 275.5625, 348.703125, True]]
+Tap Tell me about it
+ “A pilot gave me this on my first flight. May I give it to you for yours?” |  | Yes, please | Keep it, Jo [['Yes, please', 27, 268.703125, 152.125, 314.703125, True], ['Keep it, Jo', 160.125, 268.703125, 279.4375, 314.703125, True]]
+Tap Keep it, Jo
+ “A pilot gave me this on my first flight. May I give it to you for yours?” |  | Yes, please | Keep it, Jo [['Yes, please', 27, 268.703125, 152.125, 314.703125, True], ['Keep it, Jo', 160.125, 268.703125, 279.4375, 314.703125, True]]
+Tap OK
+Traceback (most recent call last):
+  File "/workspace/dayaudit/focused.py", line 25, in <module>
+    path('Tell me about it','Keep it, Jo','OK')
+  File "/workspace/dayaudit/focused.py", line 16, in path
+    for i in items:hit(i)
+                   ^^^^^^
+  File "/workspace/dayaudit/focused.py", line 13, in hit
+    else:info.get_by_text(text,exact=True).tap()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 20248, in tap
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 113, in _sync
+    self._dispatcher_fiber.switch()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_context_manager.py", line 56, in greenlet_main
+    self._loop.run_until_complete(self._connection.run_as_sync())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 1961, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

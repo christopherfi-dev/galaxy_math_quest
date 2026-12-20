@@ -1,7 +1,7 @@
 """Touch journeys through a self-contained, offline review build. No live accounts."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import argparse,shutil
+import argparse,re,shutil
 
 def play(p,opts):
     errors=[]
@@ -91,13 +91,23 @@ def play(p,opts):
         touch(prev+'_'+name)
         room(name)
         check('!READ.open')
-    def use(name,spot):
+    def aim(name):
         finish_text()
         p.tap('#packBtn')
         p.tap('[data-inv="kis:'+name+'"]')
         p.tap('[data-iv=use]')
         p.wait_for_timeout(420)
-        btn('Use')
+        if opts.prior:
+            btn('Use')
+        elif name in ('magnet','string') and e("['magnet','string'].every(k=>rehearsal.story.pocket.includes(k))"):
+            alternative='Untie' if e('!!rehearsal.story.tied') else 'Join with…'
+            assert p.get_by_role('button',name=alternative,exact=True).is_visible()
+            btn('Use')
+        else:
+            check('!READ.open && document.getElementById("aim").innerText.includes("Cancel")')
+        assert p.locator('#aim').is_visible()
+    def use(name,spot):
+        aim(name)
         if spot=='robot':edge(352,733)
         else:touch(spot)
     def reward():
@@ -606,9 +616,10 @@ def play(p,opts):
             cards=e('S.cards.length')
             touch('dockvent');photo('vent');btn('Try to open it');btn('Leave')
             touch('calib');btn('Look under the wing');btn('Open the small door');btn('Take the wrench')
-            finish_text();p.tap('#packBtn');photo('tools')
-            p.tap('[data-inv="kis:wrench"]');p.tap('[data-iv=use]');p.wait_for_timeout(420)
-            btn('Use');p.tap('#aim')
+            aim('wrench');photo('tools')
+            check('!rehearsal.story.ventOpen && S.cards.length==='+str(cards))
+            p.tap('#aim')
+            assert p.locator('#aim').is_hidden()
             touch('dockvent');btn('Leave')
             check('!rehearsal.story.ventOpen')
             use('wrench','dockvent');photo('shelf');btn('Leave it here');reward()
@@ -1668,7 +1679,8 @@ def play(p,opts):
                 check('!rehearsal.story.newPhoto')
                 go('dock');touch('jo');btn('The old photo');btn('Who took the picture?');photo('jo')
                 go('mess');touch('bea');btn('The old photo');btn('Can I take your picture?')
-                btn('Take a photo');photo('together');btn('Old photo');photo('original')
+                # The earlier guest called Bea’s timer action “Take a photo”.
+                btn(re.compile('^(Set the timer|Take a photo)$'));photo('together');btn('Old photo');photo('original')
                 btn('New photo');btn('Leave')
                 p.reload(timeout=120000);reset()
                 check('rehearsal.story.newPhoto&&!rehearsal.story.taken.copy&&!rehearsal.story.unlocked')

@@ -56,7 +56,7 @@ def journey(b,width,height,choice,early):
         press('Bag');press('Photo copy');press('Use');spot('bea')
     press('Can I take your picture?');press('Maybe later');p.reload()
     assert e("s.mug") == choice and not e("s.newPhoto")
-    spot('bea');press('The old photo');press('Can I take your picture?');press('Take a photo');snap('together')
+    spot('bea');press('The old photo');press('Can I take your picture?');press('Set the timer');snap('together')
     press('Old photo');press('New photo');go('dock');go('tunnel');go('store')
     p.reload();spot('print');press('New photo');spot('chest');press('Take')
     assert e('held("badge")&&s.newPhoto&&s.moved&&s.light')

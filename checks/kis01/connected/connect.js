@@ -61,10 +61,7 @@ function present(fn){
  const msg=$('msg').textContent;
  if(travelling || selected || !msg || msg==='Tap something you notice.'){
    if(modal.open)modal.close();
-   if(selected){
-     const aim=window.document.getElementById('aim');
-     aim.hidden=false;aim.textContent=title(selected)+' · Tap a person or thing  ×';
-   }
+   if(selected)aimTool(selected);
    return;
  }
  // Use the existing dialogue control for short exchanges. Only illustrated
@@ -91,10 +88,27 @@ function grille(){
        ['Climb up',()=>goThere('store_grille')],leave]);
    }],leave]);
 }
+function aimTool(k){
+ clearPick();
+ world.cancel();
+ selected=held(k)?k:null;
+ if(!selected)return;
+ const aim=window.document.getElementById('aim');
+ aim.hidden=false;
+ aim.textContent=title(k)+' · Tap a person or thing · Cancel ×';
+}
+function useFromBag(k){
+ // The Bag already showed the object and asked for Use. Only interrupt
+ // targeting when there is a second decision (Join with… or Untie).
+ if((k==='magnet'||k==='string')&&held('magnet')&&held('string')){
+   return present(()=>choose(k));
+ }
+ aimTool(k);
+}
 function heldRows(){
  const rows=s.pocket.filter(k=>!s.tied || k!=='string').map(k=>({
    id:'kis:'+k,w:'kis',name:title(k),group:k==='mustard'&&s.heardLunch&&!s.shared?'quest':'other',
-   look:things[k],use:()=>present(()=>choose(k))
+   look:things[k]+(k==='keepsake'&&s.gift?' Jo’s moon card. It’s yours now.':''),use:()=>useFromBag(k)
  }));
  return GMQWorld.bagOrder(rows,'kis');
 }

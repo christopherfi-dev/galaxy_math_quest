@@ -1,0 +1,16 @@
+320 9 rooms, skip dining True shortest tour 12
+320 9 rooms, skip dining False shortest tour 11
+320 11 rooms, skip dining True shortest tour 14
+320 11 rooms, skip dining False shortest tour 13
+390 9 rooms, skip dining True shortest tour 12
+390 9 rooms, skip dining False shortest tour 11
+390 11 rooms, skip dining True shortest tour 14
+390 11 rooms, skip dining False shortest tour 13
+768 9 rooms, skip dining True shortest tour 12
+768 9 rooms, skip dining False shortest tour 11
+768 11 rooms, skip dining True shortest tour 14
+768 11 rooms, skip dining False shortest tour 13
+1024 9 rooms, skip dining True shortest tour 12
+1024 9 rooms, skip dining False shortest tour 11
+1024 11 rooms, skip dining True shortest tour 14
+1024 11 rooms, skip dining False shortest tour 13
