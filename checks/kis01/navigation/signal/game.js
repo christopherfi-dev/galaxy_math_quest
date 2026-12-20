@@ -5,7 +5,7 @@ function mountSignal(parent,d,persist){
  }
  const el=add(parent,'section','signalDesk');
  const speech=window.speechSynthesis;
- let speaking=false,notice='',showLog=false,showHelp=false,photo=d.received;
+ let speaking=false,notice='',showLog=false,showHelp=false,photo=d.observed,zoomed=d.pilot,brief=false;
  function stop(){if(speaking&&speech)speech.cancel();speaking=false}
  function read(){
    if(!speech)return;
@@ -30,10 +30,14 @@ function mountSignal(parent,d,persist){
    if(key==='read'){read();return}
    notice='';
    const was=M.day(d);
-   if(key==='log')showLog=!showLog;
+   if(key==='brief'){brief=true;showLog=false}
+   else if(key==='wide')zoomed=false;
+   else if(key==='log')showLog=!showLog;
    else if(key==='photo'||key==='trail')photo=key==='photo';
    else{
      if(key==='help')showHelp=!showHelp;
+     if(key==='open')brief=false;
+     if(key==='window')zoomed=true;
      if(key==='aim')photo=true;
      const [action,n]=key.split('-');
      notice=M.act(d,action,n===undefined?value:Number(n))||'';
@@ -45,30 +49,46 @@ function mountSignal(parent,d,persist){
    if(was!==M.day(d)||!target)el.querySelector('h2')?.focus({preventScroll:true});
    else target.focus({preventScroll:true});
  }
+ function frame(p,id,alt){
+   const box=add(p,'div','sigArt sigFrame');
+   const img=add(box,'img','sigScene');
+   img.alt=alt;img.src=scoutFrames[id];
+   return box;
+ }
  function story(p){
    const pane=add(p,'div','sigFeature');
-   image(pane,art.camera());
+   frame(pane,'last-photo','A purple alien ship flies towards Scout beside a gold star.');
    const col=add(pane,'div','sigText');
-   head(col,'One last beep');
-   words(col,'sigLead','Bea’s space camera sent one last beep. Then it went quiet.');
-   words(col,'sigLead','“I left it by a star,” says Bea. “But I spilled juice on my map!”');
-   words(col,'sigQuote','Jo flew home from that star. Trace the trip backwards from KIS.');
-   button(col,'open','Open Jo’s log','sigGold');
+   head(col,'Scout’s last photo');
+   const intro=add(col,'div','sigIntro');
+   image(intro,art.drone(),'sigDrone');
+   words(intro,'sigLead','Scout is our new deep-space drone. It sent us a photo every month.');
+   words(col,'sigLead','An alien ship came closer! Scout took this photo and flew straight home to KIS.');
+   words(col,'sigQuote','Where did Scout see the ship?');
+   button(col,'open',d.opened||d.stops.length?'Back to my route':'Trace Scout’s trip backwards','sigGold');
  }
  function reveal(p){
-   const pane=add(p,'div','sigFeature');
-   const frame=image(pane,art.photo(),'sigArt sigPrint');
-   const star=button(frame,'blue','','sigHidden');
-   star.setAttribute('aria-label','Look closer at the little light');
+   const pane=add(p,'div','sigFeature'),close=d.pilot&&zoomed;
+   const box=frame(pane,close?'window':'telescope',close?'An alien pilot holds up a picture of Scout.':'The same ship by the gold star. A tiny light shines inside its round window.');
+   if(!close){
+     const target=button(box,'window','','sigHidden');
+     target.setAttribute('aria-label','Look closer at the ship’s window');
+   }
    const col=add(pane,'div','sigText');
-   head(col,d.blue?'Two stars!':'A photo comes through!');
-   words(col,'sigLead','The camera is still there. Your ship can steer by the gold star at '+M.pair(M.here(d))+'.');
-   words(col,'sigQuote',d.blue?'You spotted a little blue star beside it. Bea will want to see this!':'What else can you see in Bea’s photo?');
+   head(col,close?'They saw Scout too!':'It’s still there!');
+   if(close){
+     words(col,'sigLead','Look at the photo the pilot is holding. That’s our little gold drone!');
+     words(col,'sigQuote','Maybe they were just as curious about us.');
+     button(col,'wide','Zoom out');
+   }else{
+     words(col,'sigLead','Your telescope is pointing at '+M.pair(M.here(d))+'. It’s the same purple ship!');
+     words(col,'sigQuote',d.pilot?'The pilot is in the round window.':'Something flashed. Can you see it?');
+   }
    button(col,'trail','See my route');
  }
  function log(p){
-   head(p,'Jo’s flight home');
-   words(p,'sigLead','Start with the last day. Work backwards to the star.');
+   head(p,'Scout’s flight home');
+   words(p,'sigLead','Scout took the photo, then flew home. Start with the last day and work backwards.');
    const rows=add(p,'div','sigRows');
    for(let i=d.days.length;i>0;i--){
      const idx=d.days.length-i;
@@ -79,7 +99,9 @@ function mountSignal(parent,d,persist){
      row.dataset.read='';
    }
    words(p,'sigNote','The numbers show where each day started.');
-   button(p,'log','Back to the map','sigGold');
+   const bar=add(p,'div','sigBar');
+   button(bar,'brief','Scout’s photo');
+   button(bar,'log','Back to the map','sigGold');
  }
  function chart(p){
    const panel=add(p,'div','sigPanel');
@@ -97,11 +119,11 @@ function mountSignal(parent,d,persist){
  }
  function puzzle(col,k){
    const last=k===d.days.length;
-   head(col,k===1?'Where was the last beep?':'Where did Day '+k+' start?');
+   head(col,k===1?'Where did Scout see the ship?':'Where did Day '+k+' start?');
    words(col,'sigOrigin','Go backwards from '+(last?'KIS ':'')+M.pair(M.here(d))+'.');
    const strip=add(col,'div','sigStrip');
    const [x,y]=M.move(d),w=M.words([x,y]);
-   add(strip,'strong','','Jo flew');
+   add(strip,'strong','','Scout flew');
    add(strip,'span','',(x<0?'← ':'→ ')+w[0]);
    add(strip,'span','',(y<0?'↓ ':'↑ ')+w[1]);
    strip.dataset.read='';
@@ -129,12 +151,12 @@ function mountSignal(parent,d,persist){
    const k=M.day(d);
    const bar=add(el,'div','sigHead');
    add(bar,'strong','','NAVIGATION BAY');
-   if(d.opened&&!photo&&!showLog){
+   if(d.opened&&!photo&&!showLog&&!brief){
      const logButton=button(bar,'log','Flight log');
      logButton.setAttribute('aria-label','Flight log');
    }
    if(speech)button(bar,'read','Read to me');
-   if(!d.opened)return story(el);
+   if(!d.opened||brief)return story(el);
    if(photo)return reveal(el);
    if(showLog)return log(el);
    const layout=add(el,'div','sigLayout'),col=add(layout,'div','sigSide');
@@ -144,9 +166,9 @@ function mountSignal(parent,d,persist){
    if(k)puzzle(col,k);
    else{
      head(col,'You found the star!');
-     words(col,'sigLead','Jo started here, at '+M.pair(M.here(d))+'.');
-     words(col,'sigQuote',d.received?'The camera sent a photo.':'Point the dish at that star. Is the camera still there?');
-     button(col,d.received?'photo':'aim',d.received?'See the photo':'Aim the dish','sigGold');
+     words(col,'sigLead','Scout took the photo at '+M.pair(M.here(d))+'. Your ship can steer by this star now.');
+     words(col,'sigQuote',d.observed?'The purple ship is still there!':'Is the alien ship still there?');
+     button(col,d.observed?'photo':'aim',d.observed?'Look again':'Aim the telescope','sigGold');
    }
    chart(layout);
    if(k)layout.classList.add('sigActive');

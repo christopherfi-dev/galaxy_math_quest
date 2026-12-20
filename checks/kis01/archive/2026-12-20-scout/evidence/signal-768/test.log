@@ -1,0 +1,11 @@
+room dock
+room nav
+room dock
+room nav
+room nav
+room nav
+room nav
+Days 5 origin [5, 5] stops [[4, 6], [6, 9], [3, 6], [4, 2], [7, 3]] pilot False
+room dock
+room mess
+PASS signal

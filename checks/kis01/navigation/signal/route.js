@@ -1,4 +1,4 @@
-// The log is always in Jo's order. The pilot works in reverse from KIS.
+// The log is always in Scout's order. The pilot works in reverse from KIS.
 const GMQSignal=(()=>{
  const point=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=10);
  const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
@@ -21,9 +21,9 @@ const GMQSignal=(()=>{
     [0,1].every(k=>days.some(m=>m[k]<0)&&days.some(m=>m[k]>0));
  }
  function blank(home,days){
-   return {home,days,opened:false,stops:[],marks:[],entry:[null,null],field:0,tries:[],helps:[],received:false,blue:false};
+   return {home,days,opened:false,stops:[],marks:[],entry:[null,null],field:0,tries:[],helps:[],observed:false,pilot:false};
  }
- // Reaching KIS was Jo's last move. The first clue therefore belongs to Day 4.
+ // Reaching KIS was Scout's last move. The first clue therefore belongs to Day 4.
  const example=()=>blank([5,5],[[3,-3],[-2,-3],[-3,2],[2,1]]);
  function fresh(random=Math.random){
    const n=4+Math.floor(random()*2),pick=a=>a[Math.floor(random()*a.length)];
@@ -44,7 +44,7 @@ const GMQSignal=(()=>{
    if(!mark)return 'Tap a crossing on the map.';
    if(entry.includes(null))return 'Enter both numbers. Across first, then up.';
    if(!same(mark,goal)){
-     if(mark.some((v,k)=>v===pos[k]+step[k]))return 'That follows Jo. Go the other way to get back.';
+     if(mark.some((v,k)=>v===pos[k]+step[k]))return 'That follows Scout. Go the other way to get back.';
      return 'Check the '+(mark[0]!==goal[0]?'left or right':'up or down')+' move from '+pair(pos)+'.';
    }
    if(!same(entry,goal))return same(entry,[goal[1],goal[0]])?
@@ -57,8 +57,8 @@ const GMQSignal=(()=>{
    if(!d.opened)return;
    const k=day(d);
    if(!k){
-     if(action==='aim')d.received=true;
-     if(action==='blue'&&d.received)d.blue=true;
+     if(action==='aim')d.observed=true;
+     if(action==='window'&&d.observed)d.pilot=true;
      return;
    }
    if(action==='mark'&&point(v)&&!same(v,d.marks.at(-1))){
@@ -87,8 +87,12 @@ const GMQSignal=(()=>{
    if(!raw||!validChart(raw.home,raw.days)||![raw.stops,raw.marks,raw.tries,raw.helps].every(Array.isArray)||
      !raw.marks.every(point)||raw.marks.length>25||![0,1].includes(raw.field)||
      !Array.isArray(raw.entry)||raw.entry.length!==2||raw.entry.some(n=>n!==null&&(!Number.isInteger(n)||n<0||n>10)))return null;
+   // The earlier camera trial used the same flight log. Keep the child's
+   // work, introduce Scout on next open and leave the telescope unexplored.
+   if(typeof raw.received==='boolean'&&typeof raw.blue==='boolean'&&raw.observed===undefined)
+     raw={...raw,opened:false,observed:false,pilot:false};
    const d=blank(raw.home,raw.days);
-   if(raw.opened)act(d,'open');
+   if(raw.opened||raw.tries.length||raw.marks.length||raw.helps.length||raw.entry.some(v=>v!==null)||raw.field)act(d,'open');
    for(const a of raw.tries){
      if(!a||!day(d)||!point(a.mark)||!point(a.entry)||a.day!==day(d)||!d.opened)return null;
      if(a.helped)act(d,'help');
@@ -98,8 +102,9 @@ const GMQSignal=(()=>{
    if(d.opened&&day(d)){
      d.entry=[...raw.entry];d.field=raw.field;d.marks=[...raw.marks];
    }
-   if(raw.received)act(d,'aim');
-   if(raw.blue)act(d,'blue');
+   if(raw.opened===false)d.opened=false;
+   if(raw.observed)act(d,'aim');
+   if(raw.pilot)act(d,'window');
    return Object.keys(d).every(k=>JSON.stringify(d[k])===JSON.stringify(raw[k]))?d:null;
  }
  return {day,here,move,words,pair,validChart,example,fresh,act,restore};

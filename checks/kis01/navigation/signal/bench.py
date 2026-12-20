@@ -1,12 +1,13 @@
 """Export the same chart and story used by the Navigation Bay screen."""
 from pathlib import Path
 import sys
+from scout_art import scout_art
 here=Path(__file__).resolve().parent
-scripts='\n'.join((here/f).read_text() for f in ['route.js','pictures.js','game.js'])
+scripts=scout_art()+'\n'.join((here/f).read_text() for f in ['route.js','pictures.js','game.js'])
 html="""<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One last beep · Galaxy Math Quest</title>
+<title>Scout’s last photo · Galaxy Math Quest</title>
 <style>
 body{margin:0;background:radial-gradient(ellipse at 30% 22%,#1a4262,#06152c 80%);color:#edf9ff;font:600 16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
 main{width:min(94vw,960px);padding:6px 0}
@@ -26,7 +27,7 @@ function show(d){
 }
 show(model||GMQSignal.example());
 document.getElementById('again').onclick=()=>{
- if(model.opened&&!model.received&&!confirm('Start a new flight log? This clears your route.'))return;
+ if((model.opened||model.stops.length||model.marks.length||model.entry.some(n=>n!==null))&&!model.observed&&!confirm('Start a new flight log? This clears your route.'))return;
  show(GMQSignal.fresh());
 };
 </script></html>"""

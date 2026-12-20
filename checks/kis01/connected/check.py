@@ -490,16 +490,16 @@ def play(p,opts):
                 inspect(label)
                 assert state()==saved
             def ask(label,words):
-                touch('bea');btn('Your space camera')
+                touch('bea');btn('Scout’s photo')
                 # Tally embeds Back and Leave in the reading card for this conversation.
                 p.get_by_role('button',name='Leave',exact=True).wait_for(timeout=15000)
                 photo(label)
                 assert words in p.locator('body').inner_text()
                 btn('Leave')
             if opts.width==1024:
-                go('mess');ask('juice','juice');go('dock')
+                go('mess');ask('before-bea','every month');go('dock')
             go('nav');photo('before')
-            inspect('Look closer');photo('camera');hit('open');photo('first')
+            inspect('Look closer');photo('scout');hit('open');photo('first')
             route=state()
             x,y=route['home']
             for j,(dx,dy) in enumerate(reversed(route['days'])):
@@ -522,21 +522,21 @@ def play(p,opts):
                 hit('check');assert state()['stops'][-1]==[x,y]
                 if j==0:photo('next')
             photo('star')
-            assert not state()['received']
+            assert not state()['observed']
             hit('log');photo('entries');hit('log')
             again('Look back');hit('aim');p.wait_for_timeout(1300);photo('photo')
-            assert state()['received'] and not state()['blue']
+            assert state()['observed'] and not state()['pilot']
             if opts.width!=768:
-                hit('blue');photo('second')
+                hit('window');photo('second')
             again('Look back')
             hit('trail');photo('trail')
             btn('Back to the room');photo('after')
             assert route['days']==state()['days']
             check('!rehearsal.story.loaded && !rehearsal.story.scanned && !rehearsal.story.seenPhoto')
             assert cards==e('S.cards.length')
-            print('Days',len(route['days']),'origin',route['home'],'stops',state()['stops'],'second star',state()['blue'])
+            print('Days',len(route['days']),'origin',route['home'],'stops',state()['stops'],'pilot',state()['pilot'])
             go('dock');go('mess')
-            ask('bea','Two stars' if opts.width!=768 else 'A photo!')
+            ask('bea','photo of Scout' if opts.width!=768 else 'flash in the window')
         elif opts.journey=='fuel':
             cards=e('S.cards.length')
             go('nav');photo('gauge')

@@ -22,6 +22,8 @@ def build(client=None,images=IMAGES):
     survey=here.parent/'survey'
     fuel=here.parent/'navigation/fuel'
     signal=here.parent/'navigation/signal'
+    sys.path.insert(0,str(signal))
+    from scout_art import scout_art
     drawing=(signal/'game.css').read_text()+(fuel/'simulator.css').read_text()+(survey/'flight.css').read_text()+(here.parent/'engine/heat.css').read_text()+(power/'schematic.css').read_text().replace('.schematic','#closeLook .schematic')
     header='<meta charset="utf-8">'
     assert html.startswith(header)
@@ -50,7 +52,7 @@ def build(client=None,images=IMAGES):
     """
     source_js='\n'.join((story/f).read_text() for f in ('rooms.js','art.js','lock.js','story.js'))
     for old,new in [
-      ('...photos,leave]',"...photos,['Your space camera',askBeaAboutSignal],leave]"),
+      ('...photos,leave]',"...photos,['Scout’s photo',askBeaAboutSignal],leave]"),
       ('spec=definition()', 'spec=withWorkshop(definition())'),
       ("key='kis-between-flights-v1'", "key='kis-connected-story-01'"),
       ("b.onclick=fn;", "b.onclick=panel.id==='numbers'?fn:()=>present(fn);"),
@@ -85,7 +87,7 @@ def build(client=None,images=IMAGES):
     adapter+='\n'.join((here.parent/'engine'/f).read_text() for f in ('heat.js','scan.js'))
     adapter+='\n'.join((survey/f).read_text() for f in ('routes.js','sky.js','flight.js'))
     adapter+='\n'.join((fuel/f).read_text() for f in ('fuel.js','instruments.js','simulator.js'))
-    adapter+='\n'.join((signal/f).read_text() for f in ('route.js','pictures.js','game.js'))
+    adapter+=scout_art()+'\n'.join((signal/f).read_text() for f in ('route.js','pictures.js','game.js'))
     scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','target.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html

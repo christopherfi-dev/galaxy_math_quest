@@ -1,0 +1,13 @@
+✔ The star is the start of the first day. The telescope and a closer look are separate decisions. (5.889861ms)
+✔ Forward, swapped, mismatched, erased, undone and partial answers stay distinct (3.53661ms)
+✔ 10,000 return logs independently flown forward arrive at KIS after four or five stops (572.635948ms)
+✔ A changed stop, bogus photo or edited flight cannot grant progress (1.004643ms)
+✔ The camera trial reopens with Scout while keeping unfinished or finished work (3.92605ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 599.988814

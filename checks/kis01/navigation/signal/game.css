@@ -18,8 +18,10 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
 .signalDesk .sigSide{grid-area:1/2}
 .signalDesk .sigFeature{min-height:min(450px,63svh)}
 .signalDesk .sigArt{position:relative;border:1px solid #5086b8;overflow:hidden;border-radius:20px;box-shadow:0 12px 20px #06162c66}
-.signalDesk .sigPrint{border:7px solid #f3eddb;border-bottom-width:22px;transform:rotate(-2deg);border-radius:6px;margin:12px 6px}
-#closeLook .signalDesk button.sigHidden{position:absolute;left:66.6%;top:32.5%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:50%}
+.signalDesk .sigScene{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
+.signalDesk .sigIntro{display:flex;gap:12px;align-items:center}
+.signalDesk .sigDrone{width:24%;flex:none;border-radius:10px;overflow:hidden}
+#closeLook .signalDesk button.sigHidden{position:absolute;left:47%;top:50%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:50%;cursor:zoom-in}
 .signalDesk .sigTitle{margin:0;font:800 clamp(23px,2.7vw,32px)/1.14 system-ui,sans-serif;color:#ffe297;letter-spacing:-.55px}
 .signalDesk .sigTitle:focus{outline:none!important}
 .signalDesk .sigLead,.signalDesk .sigQuote{font-size:clamp(18px,2.1vw,22px);max-width:38em}
@@ -100,6 +102,18 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
  .signalDesk .sigNotice{grid-area:6/1;font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
- .signalDesk .sigPrint{animation:sigDevelop 1.2s ease-out}
- @keyframes sigDevelop{from{opacity:.25;filter:brightness(2)}to{opacity:1;filter:none}}
+ .signalDesk .sigFrame{animation:sigDevelop .4s ease-out}
+ @keyframes sigDevelop{from{opacity:.7;filter:brightness(1.15)}to{opacity:1;filter:none}}
+}
+/* Leave all the answer keys in reach when a phone's browser bars are open. */
+@media(max-width:700px) and (max-height:735px){
+ .signalDesk:has(.sigActive){position:relative}
+ .signalDesk:has(.sigActive) .sigHead strong{visibility:hidden}
+ .signalDesk .sigActive .sigProgress{position:absolute;left:0;top:12px;color:#8bf3df}
+ .signalDesk .sigProgress i,.signalDesk .sigNotice:empty,.signalDesk .sigActive:has(.sigNotice:not(:empty)) .sigPrompt{display:none}
+ .signalDesk .sigLayout.sigActive{gap:2px}
+ .signalDesk .sigNotice{order:1;font-size:14px;min-height:0}
+ .signalDesk .sigActive .sigTitle{font-size:20px}
+ .signalDesk .sigStrip{padding:4px 7px}
+ .signalDesk .sigActive .sigPanel{max-width:min(100%,max(240px,min(40svh,calc(100svh - 368px))))}
 }
