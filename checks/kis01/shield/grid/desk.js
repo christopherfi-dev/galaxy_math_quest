@@ -142,7 +142,7 @@ function mountGrid(root,m,{write,leave,replay}){
    root.classList.toggle('sr-healthy',s===3);
    const text=cargo?[
      ['“We need to fix D before we can take off.”','How many power cells in all?'],
-     mode==='tap'?['D is off. Move its cells.','']:
+     mode==='tap'?['D is off. Keep all 24 cells.','']:
      mode==='number'?['D is off. Share all the cells equally.','How many in each working row?']:
      ['D is off. Its cells still work.','Share the cells equally across A, B and C.'],
      ['Compare row A before and after.','How many extra cells for A? Set the dial.'],

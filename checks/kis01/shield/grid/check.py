@@ -90,6 +90,7 @@ def play(b,opts,width,height):
     if width in (390,768,320):
         for i in [1,1,2,0]:row(i)
         assert p.locator('.eg-add').count()==0
+        assert 'Move its cells' not in p.locator('.sr-info').inner_text()
         snap('cargo-even')
     else:
         hit('Enter a number');keys(8)
