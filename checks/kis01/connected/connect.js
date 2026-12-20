@@ -153,6 +153,7 @@ const connection={
    select(spot);return true;
  },
  interact(p){
+   if(!selected && p.id==='species'){present(inspectHeat);return true}
    if(!selected && p.id==='core'){present(inspectEngine);return true}
    if(!selected && p.id==='target'){present(inspectTarget);return true}
    if(!selected && p.id==='model'){present(inspectModel);return true}

@@ -1,0 +1,5 @@
+Tally power board held a changed bar [50, 60, 80, 90, 70] [50, 60, 80, 40, 70]
+KIS [6, 7, 3, 8] target size {'x': 380.3523864746094, 'y': 465.49127197265625, 'width': 57.464385986328125, 'height': 41.347686767578125}
+Check 3 of 4 bars are right. Count the dots on each pipe again. Tap another square to change a bar.
+Leave and return [{'cnt': [6, 7, 3, 8], 'h': [6, 7, 3, 8], 'phase': 2, 'pair': [3, 0], 'q1': True}, '8'] [{'cnt': [6, 7, 3, 8], 'h': [6, 7, 3, 8], 'phase': 2, 'pair': [3, 0], 'q1': True}, '']
+PASS

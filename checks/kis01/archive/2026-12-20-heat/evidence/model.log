@@ -1,0 +1,12 @@
+✔ all 840 readings and all 2,520 ordered comparisons, including one drop and crossing ten (759.298356ms)
+✔ one misread bar stays editable and a wrong draft survives reload and Help (1.140932ms)
+✔ no early water, changed readings, hidden credit or new test after success (0.457668ms)
+✔ guest reader accepts generated scans and interrupted edits (127.566914ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 914.219916

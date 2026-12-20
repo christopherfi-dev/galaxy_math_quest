@@ -6,8 +6,8 @@ const cast={
    ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
  engine:{name:'Pip',look:2,x:1100,question:'“My tin rolled away again.”',answers:[
    ['What was inside?', '“Bolts. Now I have to find them all.”'],
-   ['What about the light?',()=>plugs.lit?'“It’s on! Every plug fits. Now I can check the pipes.”':'“The sockets need plugs. I count one shape at a time.”'],
-   ['What are the pipes for?', '“The engine gets hot. Water in the pipes cools it.”']]},
+   ['What about the light?',()=>plugs.lit?(GMQHeat.cool(scan)?'“It’s on! The plugs fit and the pipes are cool.”':'“It’s on! Every plug fits. Now I can check the pipes.”'):'“The sockets need plugs. I count one shape at a time.”'],
+   ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']]},
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']]},

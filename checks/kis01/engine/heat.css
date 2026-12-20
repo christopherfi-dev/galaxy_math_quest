@@ -1,0 +1,95 @@
+dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97dvh}
+#closeLook:has(.heatDesk) #msg{display:none}
+#closeLook:has(.heatDesk) .return{margin-top:6px}
+.heatDesk{width:100%;font:600 17px/1.26 system-ui,sans-serif;color:#ecf7ff;
+ --sea:#8eefd7;--dim:#b5cee0;--cell:clamp(44px,5.85dvh,54px);--rule:#34556b}
+.heatDesk *{box-sizing:border-box}
+.heatDesk .heatHeading,.heatDesk .heatFoot,.heatDesk .heatKey,.heatDesk .heatMeter{
+ display:flex;align-items:center;gap:10px;justify-content:space-between}
+.heatDesk .heatHeading strong{display:block;font-size:25px;color:white}
+.heatDesk .stationLabel,.heatDesk .rackTitle{display:block;letter-spacing:2px;font-weight:800;color:var(--sea);font-size:12px}
+.heatDesk .heatQuestion{margin:8px 0 12px;font:700 clamp(18px,2.3vw,22px)/1.3 system-ui,sans-serif;color:#ffe29c}
+#closeLook .heatDesk .heatQuestion:focus{outline:none}
+.heatDesk .heatKey{background:#071e34;border:1px solid #577b93;border-radius:26px;padding:9px 15px;font-size:17px}
+.heatDesk .heatWork{display:grid;grid-template-columns:44% 1fr;gap:15px}
+.heatDesk .pipeSide{display:flex;flex-direction:column;gap:12px;min-width:0}
+.heatDesk .heatPlot,.heatDesk .hotRack{background:linear-gradient(155deg,#112d44,#06192b);border-radius:16px;
+ border:2px solid #54738a;box-shadow:inset 0 0 12px #021125;display:flex;flex-direction:column}
+.heatDesk .hotRack{position:relative;padding:16px 15px;justify-content:space-evenly;gap:10px;flex:1}
+.heatDesk .rackTitle{color:#b0ccdf;text-align:center;text-transform:uppercase;font-size:14px}
+.heatDesk .copper{display:grid;grid-template-columns:22% auto;align-items:center;gap:10px;min-height:30px;font-size:19px;color:var(--pipe)}
+.heatDesk .rail{position:relative;border:2px solid #402e24;border-radius:10px;
+ background:linear-gradient(#8d4b2a,#f6be84 10%,#d48450 18%,#823e27 46%,#4b291d 75%,#b77343);
+ height:32px;display:grid;grid-template-columns:repeat(8,1fr);align-items:center;justify-items:center;padding:0 5px;box-shadow:0 4px 0 #041628}
+.heatDesk .rail:before,.heatDesk .rail:after{content:"";position:absolute;left:-6px;top:-5px;height:calc(100% + 6px);width:8px;
+ background:linear-gradient(#6794b2,#b8d1df 20%,#264c68 75%,#7295b0);border:1px solid #0c1928;border-radius:3px}
+.heatDesk .rail:after{left:auto;right:-6px}
+.heatDesk .spot{display:block;width:83%;max-width:22px;aspect-ratio:1;border:2px solid #ffed9e;
+ background:radial-gradient(circle at 42% 40%,#ffce6d 6%,#ff892a 45%,#ed421f 80%);
+ border-radius:50%;box-shadow:0 0 0 2px #7f351b,0 0 9px #fd8937}
+.heatDesk .heatKey .spot{width:17px}
+.heatDesk .rail:has(.flow){background:linear-gradient(#458ca8,#53dbe2,#0f6382,#203f68);border-color:#386b8a}
+.heatDesk .flow{grid-column:1/-1;color:#cefff4;font-size:24px;line-height:1;letter-spacing:12px}
+.heatDesk .heatPlot{padding:10px 14px 8px 38px}
+.heatDesk .axisTitle{font-size:16px;text-align:center;padding-bottom:14px;color:#d7edf8}
+.heatDesk .heatChart{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border:solid #92b1c7;
+ border-width:1px 0 2px 2px;margin-bottom:53px}
+.heatDesk .tick{position:absolute;right:calc(100% + 8px);font-size:16px;transform:translateY(50%);font-variant-numeric:tabular-nums}
+.heatDesk .heatCol{position:relative;display:grid;grid-template-rows:repeat(8,var(--cell));min-width:0}
+#closeLook .heatDesk .level{display:block;position:relative;background:none;border:none;border-radius:0;
+ border-top:1px solid var(--rule);border-right:1px solid var(--rule);padding:0;min-height:0;width:100%}
+.heatDesk .level:after{content:"";position:absolute;inset:0 10%;border-inline:1px solid #a6d5f52b;background:#568fc011}
+.heatDesk .filled:after{background:var(--pipe);border-inline:2px solid #fff5;box-shadow:inset 0 -1px 0 #041e3780}
+.heatDesk .top:after{border-top:3px solid #ffffffe0;border-radius:5px 5px 0 0}
+#closeLook .heatDesk button.level:active{background:#66bfdf44}
+#closeLook .heatDesk .pipeName{position:absolute;top:calc(100% + 7px);width:96%;margin-left:2%;
+ display:grid;place-items:center;min-height:45px;padding:0;font-size:18px;font-weight:750;color:var(--pipe)}
+.heatDesk .muted .level{opacity:.45}
+.heatDesk .guideLine{position:absolute;left:0;right:0;border-top:3px dashed white;filter:drop-shadow(0 1px 2px #081520)}
+.heatDesk .gapOutline{position:absolute;left:6%;right:6%;border:3px dashed #fff;filter:drop-shadow(0 1px 2px #081520)}
+.heatDesk .heatFoot{margin-top:10px;min-height:50px}
+.heatDesk .heatNote{flex:1;text-align:center;color:#daf5ff;text-wrap:balance}
+.heatDesk .heatNote.warning{color:#ffdf9c}
+.heatDesk .heatResult{padding:16px;background:#133a4d;border:1px solid #428597;border-radius:16px;text-align:center}
+.heatDesk .heatResult strong{display:block;font-size:26px;color:var(--sea);margin-bottom:8px}
+.heatDesk .heatMeter output{flex:1;font-size:24px;background:#081726;text-align:center;border:1px solid #6994ae;border-radius:9px;
+ padding:6px;color:var(--sea);font-weight:800}
+.heatDesk .heatPad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#closeLook .heatDesk button{font:700 17px/1.15 system-ui,sans-serif;background:#1e445f;color:#f0f7ff;border:1px solid #789eb9;
+ border-radius:12px;min-height:46px;padding:7px 12px;cursor:pointer;touch-action:manipulation}
+#closeLook .heatDesk button.primary{color:#102237;background:#ffda7b;border-color:#fff0af}
+#closeLook .heatDesk .heatPad button{font-size:22px;padding:4px}
+#closeLook .heatDesk button.copper{border-color:#617e97;background:#112c41;color:var(--pipe);text-align:left;padding:6px 9px 6px 4px;font-size:inherit}
+.heatDesk[data-stage="first"] .heatCol{cursor:pointer}
+#closeLook .heatDesk button.copper:active{background:#1b5066}
+@media(max-width:820px){
+ .heatDesk .heatWork{grid-template-columns:43% 1fr;gap:10px}
+ .heatDesk .copper{font-size:16px}
+ .heatDesk .hotRack{padding:12px}
+ #closeLook .heatDesk .pipeName{font-size:16px}
+}
+@media(max-width:690px){
+ dialog#closeLook:has(.heatDesk){padding:9px}
+ #closeLook .heatDesk button.copper{padding:5px 7px 5px 2px;min-height:36px}
+ .heatDesk[data-stage="first"] .heatNote{font-size:14px}
+ .heatDesk{--cell:clamp(31px,4.2dvh,40px);font-size:15px}
+ .heatDesk .heatHeading strong{font-size:20px}
+ .heatDesk .heatKey{font-size:14px;padding:8px;gap:7px}
+ .heatDesk .heatQuestion{font-size:17px;margin:5px 0 9px}
+ .heatDesk .heatWork{display:flex;flex-direction:column;gap:9px}
+ .heatDesk .pipeSide{gap:5px}
+ .heatDesk .hotRack{padding:6px 12px;gap:5px}
+ .heatDesk .copper{min-height:24px}
+ .heatDesk .rail{height:23px}
+ .heatDesk .rail .spot{max-width:17px}
+ .heatDesk .rackTitle,.heatDesk:not([data-stage="bars"]) .hotRack{display:none}
+ .heatDesk .heatPlot{padding:6px 8px 4px 32px}
+ .heatDesk .axisTitle{font-size:14px;padding-bottom:10px}
+ .heatDesk .heatMeter,.heatDesk .heatFoot{gap:6px}
+ .heatDesk .heatFoot{margin-top:6px;flex-wrap:wrap}
+ .heatDesk .heatNote{order:-1;flex:1 0 100%}
+ .heatDesk:not([data-stage="bars"]) .pipeSide{order:1}
+ .heatDesk .heatResult{padding:8px}
+ .heatDesk .heatResult strong{font-size:21px;margin:0}
+ .heatDesk .tick{font-size:14px}
+}

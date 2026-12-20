@@ -466,6 +466,103 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey in ('heat','heat-direct'):
+            direct=opts.journey=='heat-direct'
+            cards=e('S.cards.length')
+            go('shield');go('engine');photo('orange')
+            def data():return e('rehearsal.story.heat')
+            def fits():
+                check('document.querySelector("#closeLook").open')
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+                assert p.locator('.heatDesk').count()==1
+            def desk(label='Keep scanning'):
+                touch('species');btn(label);fits()
+            def hit(k):
+                p.locator(f'.heatDesk [data-action="{k}"]').tap()
+                fits()
+            def bar(i,n):hit('bar'+str(i*8+n-1))
+            def number(n):
+                for ch in str(n):hit('digit'+ch)
+            def same():
+                before=data()
+                p.reload(timeout=45000);reset();room('engine')
+                desk('Keep testing' if before['stage']=='double' else 'Keep scanning')
+                assert before==data()
+            def back():btn('Back to the room')
+            desk('Scan pipes');photo('scan')
+            count=p.locator('.heatDesk .rail').evaluate_all("rows=>rows.map(r=>r.querySelectorAll('.spot').length)")
+            assert len(set(count))==4 and all(2<=n<=8 for n in count)
+            assert count==data()['spots']
+            high=count.index(max(count))
+            levels=p.locator('.heatDesk .level')
+            assert levels.count()==32 and levels.first.bounding_box()['height']>=43
+            if not direct:
+                hit('check');assert not data()['tries']
+                cell=levels.first
+                cell.tap(position={'x':4,'y':5})
+                assert data()['bars'][0]==8
+                cell.tap()
+                assert data()['bars'][0]==7
+                same();photo('partial')
+            for i in [2,3,0,1]:
+                n=count[i]-(1 if not direct and i==0 else 0)
+                if data()['bars'][i]!=n:bar(i,n)
+            hit('check')
+            if not direct:
+                assert data()['stage']=='bars'
+                photo('short');bar(0,count[0]);hit('check')
+            assert data()['stage']=='first'
+            photo('choose')
+            if not direct:
+                hit('pipe'+str((high+1)%4))
+                assert data()['stage']=='first'
+                photo('wrong-pipe')
+            if direct:hit('first'+str(high))
+            elif opts.width==1024:hit('pipe'+str(high))
+            else:
+                p.locator('.heatCol').nth(high).locator('.filled').first.tap()
+                fits()
+            assert data()['stage']=='gap'
+            other=data()['other']
+            gap=count[high]-count[other]
+            assert gap>0
+            if not direct:
+                number(count[high]);photo('draft')
+                before=data()
+                back();go('mess');go('engine');desk()
+                assert data()==before
+                same()
+                assert p.locator('.heatMeter output').inner_text()==str(count[high])
+                photo('resume')
+                hit('send');assert data()['stage']=='gap'
+                hit('help');photo('guide')
+                assert p.locator('.gapOutline').count()==1
+                hit('erase')
+            number(gap);hit('send')
+            assert data()['stage']=='cool'
+            assert p.locator('.heatDesk .flow').count()==4
+            assert data()['tries'][-1]['helped']==(not direct)
+            photo('cool')
+            back();photo('cool-room')
+            assert 'Water is flowing' in p.locator('#log .new').inner_text()
+            desk('Look back')
+            if not direct:
+                hit('extra');photo('extra')
+                number(gap);hit('send')
+                assert data()['stage']=='double'
+                hit('erase')
+                same()
+                number(gap*2);hit('send')
+                assert data()['stage']=='tested' and not data()['tries'][-1]['helped']
+                photo('tested')
+            else:
+                assert not data()['help'] and len(data()['tries'])==3
+            before=data()
+            back();go('shield');go('engine');desk('Look back')
+            assert data()==before and e('S.cards.length')==cards
+            print('Heat',data())
+            back();go('shield');go('dock')
         elif opts.journey in ('plugs','plug-direct'):
             direct=opts.journey=='plug-direct'
             cards=e('S.cards.length')
@@ -861,7 +958,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)

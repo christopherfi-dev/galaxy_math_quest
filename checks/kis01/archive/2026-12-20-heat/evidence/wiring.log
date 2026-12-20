@@ -1,0 +1,12 @@
+✔ one legal wiring for every three-digit deal and the four-digit example (763.216064ms)
+✔ the same three values can be wrong, and undo keeps the third wire (5.561099ms)
+✔ a busy terminal cannot be stolen. A second tap cancels a loose end (28.517443ms)
+✔ migrate the old completed row and keep unfinished selections with no guessed endpoint (2.067167ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 869.0256
