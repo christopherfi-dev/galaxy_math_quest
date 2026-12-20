@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Share the repair energy · 1e6a1a3** · [Two ways to share](shield/repair/TWO_WAYS.md) · [Repair](archive/2026-12-20-sharing/Shuttle-3-Sharing.html) · [Station](archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](archive/2026-12-20-sharing/KIS-First-Day-Sharing.html). A child can tap out the 35 units, enter an equal share or change methods along the way.
+
 **Arrival Dock · 1fc54cd** · [Repair Shuttle 3](shield/repair/README.md) · [Separate repair](archive/2026-12-20-shuttle/Shuttle-3.html) · [Station](archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](archive/2026-12-20-shuttle/KIS-First-Day-Shield.html). The cadet moves the remaining energy, requests a top-up and tests the same ship. The five lights refer to one shield.
 
 **Launch Bay · 869d65e** · [Nia’s cannon test](weapons/lock/README.md) · [Practice](archive/2026-12-20-cannons/Nias-Cannon-Test.html) · [Walk](archive/2026-12-20-cannons/KIS-Cannons.html) · [New cadet](archive/2026-12-20-cannons/KIS-First-Day-Cannons.html). A correct code lets the child choose a test shot. The booth and Nia remember the result.

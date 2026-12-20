@@ -1108,3 +1108,11 @@ The new question asks for the same value as exactly ten ones. The learner reads 
 **Counterexample.** A child who enters 19 for the delivery may have worked out the full capacity of each section correctly. Preserve the 35 and point back to the 12 already there. On a first visual pass, “from 14” could be a label for a location. The revised second tap asks where the unit goes. Both changed values appear in equations. The learner can see that the meter stays at 60.
 
 **Evidence.** Six portable Chromium viewports, a named ship in the phone guest and a previous station save on the tablet layout. The checks cover the wrong amount, leaving mid-transfer, reloading with a partial entry, Jo's response and the earlier sharing option. No proof yet that a pupil sees why the numbers stay equal, or that a real iPad handles speech and touch well. Ask about the transfer and the difference between 7 and 19 before settling the trial. Keep the current activity count and graduation rules.
+
+## 20 December 2026 | KIS-03 · How will I share the 35?
+
+**Owner observation at 1fc54cd.** The buttons were easier to see than the next action in yellow. Only a number entry could finish this repair. Moving to a separate mat would break the child's train of thought. Marc asked for a choice of tapping all 35 or giving a number directly.
+
+**Guest change at [1e6a1a3](../kis01/shield/repair/TWO_WAYS.md).** The instruction has a pale field above the controls. Each tap adds one gold dot and a number with a plus sign. The white 12 stays visible. A child can enter a number immediately or switch mid-plan. Only the plan they send is used. Preserve partial hands-on work through leaving and returning under KIS-02.
+
+**Counterexample.** Every unit is placed in 8, 6, 7, 7, 7. The shield must remain at 60. One take-back and one new tap should allow a repair, with no extra keypad answer. The first landscape layout overflowed by 9 pixels. During tapping, the revised display shows only the new supply remaining. Six simulated sizes passed. The phone route kept three dots across a return to the dock and finished by tapping. Keep KIS-01–03 open. Check real attention to the prompt, touch accuracy, switching and the meaning of 12 and 7 in a physical playtest.

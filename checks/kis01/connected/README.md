@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Shuttle 3 at 1e6a1a3** · [Station](../archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](../archive/2026-12-20-sharing/KIS-First-Day-Sharing.html) · [Both methods and checks](../shield/repair/TWO_WAYS.md). Arrival Dock → ship → Look at the pad → Repair shield. After finding 35, the player can tap units or enter a share. The presentation, saved work and delivery logic are shared with the standalone exercise.
+
 **Arrival Dock at 1fc54cd** · [Regular walk](../archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](../archive/2026-12-20-shuttle/KIS-First-Day-Shield.html) · [Repair, screenshots and test commands](../shield/repair/README.md). Tap the ship → Look at the pad → Repair shield. The **Practise sharing** choice still opens the old mat. The station remembers the selected section, moves and partial number inside the guest save.
 
 **Launch Bay at 869d65e** · [Regular walk](../archive/2026-12-20-cannons/KIS-Cannons.html) · [First day](../archive/2026-12-20-cannons/KIS-First-Day-Cannons.html) · [Separate practice and checks](../weapons/lock/README.md). Right from Arrival, then through the back door of Navigation. The lock belongs to the practice cannons. The player can return to test them after unlocking.

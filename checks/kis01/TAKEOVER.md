@@ -1,5 +1,15 @@
 # Take over KIS Station 07
 
+## Shuttle 3 · two ways to share · 20 December 2026
+
+[Design, evidence and repeatable checks](shield/repair/TWO_WAYS.md) · [Separate repair](archive/2026-12-20-sharing/Shuttle-3-Sharing.html) · [Station](archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](archive/2026-12-20-sharing/KIS-First-Day-Sharing.html) · [History](archive/README.md)
+
+**Current guest.** [Build 1e6a1a3](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1e6a1a3aff81b9a12de1df0ab003f95554d0acbf) and its follow-up evidence on `codex/tally-build-07`. Follow AGENTS.md. Keep /station/, /arrival/ and /shield/ as separate, private saves. The standalone /shield/#share shortcut has its own save and starts at 35. Preserve the other routes. Public demos, classroom and graduation are unchanged. Earlier entries describe previous builds.
+
+**Marc’s direction.** Buttons drew more attention than the yellow next instruction. Put the action in dark text on a pale band. Once a child requests the missing 35, offer **Tap to share** and **Enter a number** on the same shuttle. Keep both drafts when switching. Each tap puts one gold dot on the ring. White shows the original 12. Children may make uneven plans and take units back. Accept five equal groups without a second typed answer. Entering the share directly never requires tapping. Send the active plan once. Retain the earlier practice mat as a separate optional exercise.
+
+**Observe next.** After the request, does a child find both methods? Can they explain which units were on the shuttle and which they added? Watch whether they can recover a misplaced dot and whether the pale instruction is read before the button. Test on a physical iPad with a learner before accepting the presentation. Keep KIS-01–03 and the earlier open release questions below.
+
 ## Arrival Dock · 20 December 2026
 
 [Shuttle 3 and evidence](shield/repair/README.md) · [Repair alone](archive/2026-12-20-shuttle/Shuttle-3.html) · [Station](archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](archive/2026-12-20-shuttle/KIS-First-Day-Shield.html) · [History](archive/README.md)

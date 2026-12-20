@@ -1,3 +1,5 @@
+**Two ways to share · 1e6a1a3** · [Owner feedback and evidence](../../kis01/shield/repair/TWO_WAYS.md) · [Handoff](../../kis01/TAKEOVER.md). Keep the pale next instruction and both ways to share 35 in the repair itself. Switching methods preserves both drafts. A correct tap plan is sufficient. Check visibility, the meaning of the gold units and correction of an uneven plan with a learner. KIS-01–03 remain open.
+
 **Shuttle 3 · 1fc54cd** · [Arrival Dock comparison and checks](../../kis01/shield/repair/README.md) · [Handoff](../../kis01/TAKEOVER.md). Five lights belong to one shield. Preserve the old mat, the cadet's identity and both separate Shield Bay activities. Observe whether equal and full mean different things to the learner. KIS-01–03 remain open.
 
 **Launch Bay · 869d65e** · [Before and after](../../kis01/weapons/lock/README.md) · [Handoff](../../kis01/TAKEOVER.md). A player can unlock and later test the practice cannons. The old partial grid carries across. The blue door, launch and model remain separate. Keep the KIS opening, the Tally interaction standard and open KIS-01–03 observations. Next compare the five shield lights and five ship parts.

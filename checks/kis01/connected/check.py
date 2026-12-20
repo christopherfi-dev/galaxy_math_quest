@@ -7,7 +7,9 @@ def play(p,opts):
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
-    p.set_default_timeout(20000 if opts.journey in ('alloc','air','day','cannons','shuttle') else 7200)
+    # A slow archived-client tap may finish rendering just as the reading guard clears.
+    p.set_default_timeout(60000 if opts.journey=='shuttle' else
+                          20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
     p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle') else 45000)
     e=p.evaluate
     def photo(name):

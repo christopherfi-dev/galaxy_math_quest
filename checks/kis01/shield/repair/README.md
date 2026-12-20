@@ -1,5 +1,7 @@
 # Shuttle 3 needs a shield repair
 
+**Current build · [Two ways to share](TWO_WAYS.md)** · [Repair](../../archive/2026-12-20-sharing/Shuttle-3-Sharing.html) · [Station](../../archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](../../archive/2026-12-20-sharing/KIS-First-Day-Sharing.html). The child now picks **Tap to share** or **Enter a number** once the 35 arrive. The earlier keypad-only build and its original checks follow. To reproduce them use the source revision linked below.
+
 20 December 2026 · [Play the repair offline](../../archive/2026-12-20-shuttle/Shuttle-3.html) · [Station](../../archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](../../archive/2026-12-20-shuttle/KIS-First-Day-Shield.html) · [Build 1fc54cd](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1fc54cda87857459d0281f544ed92f6b907d3242)
 
 In **Arrival Dock**, tap the orange ship, then **Look at the pad → Repair shield**. The pad lets the cadet work on another ship. Jo explains why a pilot needs the skill. The player can walk away, investigate the wing, use the old mat or come back later. There is no new marker in the room.

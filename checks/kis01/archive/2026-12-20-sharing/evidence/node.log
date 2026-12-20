@@ -1,0 +1,66 @@
+✔ Every orientation needs a diagnosis, four transfers, one request and a per-section amount (22.116243ms)
+✔ Moves are reversible. Selection can be cancelled and saved separately. (1.091898ms)
+✔ No incorrect two-digit answer spends a unit. Full and extra are distinct. (116.625158ms)
+✔ Keep partial entries. Reject impossible saves and preserve an untouched start for old guests. (7.396506ms)
+✔ All 35 taps can be placed before the child decides to send (154.68381ms)
+✔ An uneven plan can be corrected, even with all 35 on one section (0.653501ms)
+✔ Number and dots are separate saved plans and only one can be sent (0.600462ms)
+✔ Older keypad saves keep the digit. Bad drafts leave the original 60 and 35 intact. (0.396958ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 704.472723
+✔ same supply on the test shuttle and the pad, two weak sections (1.902234ms)
+✔ leave an incorrect idea in place with any tool, including an empty entry (3.499743ms)
+✔ a group replaces only the tapped section, with no overdraft (0.660084ms)
+✔ a child may deal first, correct one section and then change a guess (0.489682ms)
+✔ no unequal or unfinished distribution passes with a correct prediction (759.570537ms)
+✔ stale or broken drafts cannot invent tokens or complete the practice (0.969317ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 787.143579
+✔ declining keeps the gate locked, taking once opens it and survives reload (92.622529ms)
+✔ an old offer, exit or setback cannot act in another room (13.758391ms)
+✔ practice recovery survives reload, resolves once and keeps inventory (40.472281ms)
+✔ bad room definitions fail before play (34.019475ms)
+✔ reject blocked feet, missing paths and snapped endpoints (628.383393ms)
+✔ incompatible progress is refused without being rewritten (23.088881ms)
+✔ a valid endpoint cannot excuse walking through a wall (15.242674ms)
+✔ a new world uses the station profile and cannot override the gate or pause (5731.093313ms)
+✔ map follows door directions, access and discoveries, including the reverse lock (6.748925ms)
+✔ a hidden room never leaks a name or connector on the map before discovery (1.174144ms)
+✔ reject an incomplete foreground outline (5.688265ms)
+✔ an older save restores the original pass without creating the new find (1.15585ms)
+✔ no key can be lost by putting, dropping or giving it away (8.795316ms)
+✔ one room and surface own the exact item through save, return and moving it (1.006427ms)
+✔ cancel, changed location and a recipient withdrawing an offer preserve ownership (8.719603ms)
+✔ use never gives, reload never confirms, and a confirmed gift returns once (2.342548ms)
+✔ putting down and recovering invalidates an earlier offer (0.651208ms)
+✔ a conflicting or inaccessible saved location cannot silently destroy progress (7.315956ms)
+✔ a hidden find occupies its box without naming the contents (5.031988ms)
+✔ changing the chosen lantern invalidates earlier offers and pickups (0.526623ms)
+✔ a second drop needs room for an independent tap (0.738542ms)
+✔ similar items need distinct labels and a valid container picture (1.556856ms)
+✔ an old save under the new box keeps the lantern on reachable floor (1.899352ms)
+✔ a two-column map room keeps vertical links on its east square (0.569994ms)
+✔ both approaches to Navigation agree and the whole wide footprint is reserved (14.260442ms)
+✔ Bag shows the current world first without changing ownership or discovery order (1.064618ms)
+✔ a service passage needs a reciprocal sill and keeps the public map intact (1.041123ms)
+✔ two previous floors map independently and only once on upgrade (2.055426ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6744.634611

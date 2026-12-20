@@ -136,6 +136,12 @@ The owner clarified that the chooser belongs at the start of KIS. Keep the curre
 
 The original mat supplied 35 tokens. Marc wanted the child to work out why that quantity was needed. One shuttle now stays in view while the player moves the existing 60 units, orders the difference to 95, distributes it and tests the shield. The old mat is still available under **Practise sharing**.
 
+## 20 December 2026 · Two ways to share the repair energy
+
+[Build 1e6a1a3](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1e6a1a3aff81b9a12de1df0ab003f95554d0acbf) · [Repair](2026-12-20-sharing/Shuttle-3-Sharing.html) · [Station](2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](2026-12-20-sharing/KIS-First-Day-Sharing.html) · [Evidence](2026-12-20-sharing/evidence/) · [Manifest](2026-12-20-sharing/files.tsv) · [Method and review](../shield/repair/TWO_WAYS.md)
+
+Marc asked for a clearer instruction and a choice after the 35 arrive. The child can tap a section once per unit or enter how many each gets. A gold dot and a plus sign separate each new unit from the original 12. Tap work can be corrected or put aside. The earlier sharing mat remains optional.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).
