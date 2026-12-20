@@ -35,6 +35,7 @@ function goThere(id){
  host.select(exit);
 }
 function closeLook(){
+ fuelView?.stop();
  starView?.suspend();
  if(targetView&&targetHost.isConnected)targetView.suspend();
  world.cancel();
@@ -154,6 +155,7 @@ const connection={
    select(spot);return true;
  },
  interact(p){
+   if(!selected && p.id==='fuel'){present(inspectFuel);return true}
    if(!selected && p.id==='starmap'){present(inspectStars);return true}
    if(!selected && p.id==='species'){present(inspectHeat);return true}
    if(!selected && p.id==='core'){present(inspectEngine);return true}

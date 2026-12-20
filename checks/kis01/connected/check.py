@@ -72,7 +72,7 @@ def play(p,opts):
             p.touchscreen.tap(72 if u<5 else opts.width-72,point(1000,555)[1])
             wait()
             u,v=point(x,y)
-        assert 0<u<opts.width and 0<v<1792-opts.width,(u,v,x,y)
+        assert 0<u<opts.width and 0<v<p.viewport_size["height"],(u,v,x,y)
         p.touchscreen.tap(u,v)
         wait()
     def room(name):
@@ -466,6 +466,84 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey=='fuel':
+            cards=e('S.cards.length')
+            go('nav');photo('gauge')
+            def state():return e('rehearsal.story.fuelPlan')
+            def fits():
+                check('document.querySelector("#closeLook").open')
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+                assert p.locator('.fuelDesk').count()==1
+            def inspect(label):
+                touch('fuel');btn(label);fits()
+            def hit(k):
+                p.locator(f'.fuelDesk [data-fuel="{k}"]').tap()
+                fits()
+            def yes():
+                hit('decidetrue')
+                p.locator('.fuelDesk output').wait_for()
+                fits()
+            def number(n):
+                for v in str(n):hit('digit'+v)
+                hit('check')
+            def reload_plan(label):
+                saved=state()
+                check('!badFeet.length')
+                p.reload(timeout=45000);reset();room('nav')
+                inspect(label)
+                assert state()==saved
+            inspect('Test routes');photo('routes')
+            rows=state()['routes']
+            blocked=next(i for i,r in enumerate(rows) if sum(r['cost'][:2])>100)
+            landings=[]
+            for i in [blocked]+[j for j in range(5) if j!=blocked]:
+                hit('route'+str(i))
+                a,b,c=rows[i]['cost']
+                if i==blocked:
+                    hit('decidefalse');photo('retry')
+                    assert state()['flights'][i]['stage']=='ask'
+                yes()
+                if i==blocked:
+                    hit('digit2');hit('digit3');photo('draft')
+                    btn('Back to the room');go('dock');go('nav')
+                    reload_plan('Keep testing')
+                    assert p.locator('.fuelDesk output').inner_text()=='23'
+                    hit('check');hit('help');photo('resume')
+                    hit('erase');hit('erase')
+                number(100-a)
+                at_pump=100-a-b
+                if at_pump<0:
+                    photo('too-far')
+                    hit('decidefalse');number(-at_pump);photo('short')
+                    assert state()['flights'][i]['leg']==1
+                    hit('decidetrue')
+                    assert state()['flights'][i]['stage']=='mark'
+                    hit('decidefalse')
+                else:
+                    yes();number(at_pump)
+                    assert 'Add the fuel' not in p.locator('.fuelBody').inner_text()
+                    photo('pump');number(at_pump+rows[i]['add'])
+                    remaining=at_pump+rows[i]['add']-c
+                    if remaining<0:
+                        hit('decidefalse');number(-remaining);hit('decidefalse')
+                    else:
+                        yes();number(remaining);photo('arrive')
+                        assert 'run out' not in p.locator('.fuelBody').inner_text()
+                        landings.append((remaining,i))
+                        hit('decidetrue')
+                assert state()['flights'][i]['stage']=='filed'
+            assert len(landings)==2
+            photo('compare')
+            hit('route'+str(min(landings)[1]));photo('smaller')
+            assert state()['winner'] is None
+            hit('route'+str(max(landings)[1]));photo('done')
+            assert state()['winner']==max(landings)[1]
+            reload_plan('Look back')
+            btn('Back to the room');photo('gauge-full')
+            check('!rehearsal.story.loaded')
+            assert cards==e('S.cards.length')
+            go('dock')
         elif opts.journey in ('stars','stars-direct'):
             direct=opts.journey=='stars-direct'
             cards=e('S.cards.length')
@@ -1038,13 +1116,14 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
-    args.add_argument('--width',type=int,choices=[768,1024],default=1024)
+    args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)
     cfg=args.parse_args()
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=shutil.which('chromium'))
-        p=b.new_page(viewport={'width':cfg.width,'height':1792-cfg.width},has_touch=True,offline=True)
+        height=844 if cfg.width==390 else 1792-cfg.width
+        p=b.new_page(viewport={'width':cfg.width,'height':height},has_touch=True,is_mobile=cfg.width==390,offline=True)
         play(p,cfg)
         b.close()

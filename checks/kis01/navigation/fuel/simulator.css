@@ -1,0 +1,105 @@
+dialog#closeLook:has(.fuelDesk){width:min(96vw,950px);max-height:98dvh;padding:14px 18px}
+#closeLook:has(.fuelDesk) #msg{display:none}
+#closeLook:has(.fuelDesk) .return{margin-top:5px}
+#closeLook .fuelDesk{width:100%;font:600 18px/1.25 system-ui,sans-serif;color:#eef7ff;font-variant-numeric:tabular-nums}
+.fuelDesk *{box-sizing:border-box}
+.fuelDesk svg{display:block;width:100%;height:100%}
+.fuelDesk .fuelHead,.fuelDesk .fuelLocation,.fuelDesk .reading,.fuelDesk .fuelControls,.fuelDesk .fuelEntry{display:flex;align-items:center;gap:10px}
+#closeLook .fuelDesk button,#fuelDemo footer button{
+ min-height:46px;padding:8px 15px;border:1px solid #6285a3;border-radius:13px;background:linear-gradient(#244b6c,#163452);
+ color:#f3fbff;cursor:pointer;font:700 17px/1.2 system-ui,sans-serif;touch-action:manipulation}
+#closeLook .fuelDesk button:focus-visible{outline:3px solid #ffdd88;outline-offset:1px}
+#closeLook .fuelDesk button:active{background:#295a75}
+.fuelDesk .fuelName{color:#94f7e1;font-size:15px;letter-spacing:1.7px;text-transform:uppercase}
+.fuelDesk .fuelTally{color:#bed5e9;margin-left:auto;font-size:16px}
+#closeLook .fuelDesk .listen,#closeLook .fuelDesk .mapButton,#fuelDemo footer button{font-size:15px;background:#102b48;padding:6px 12px}
+.fuelDesk .fuelHeading{color:#ffe197;font:800 clamp(22px,3vw,31px)/1.15 system-ui,sans-serif;letter-spacing:-.5px;margin:8px 0}
+#closeLook .fuelDesk .fuelHeading:focus{outline:none}
+.fuelDesk .fuelSub{font-size:18px;margin:8px 0 14px}
+.fuelDesk .fuelTip{font-size:17px;color:#bcd8e8;text-align:center;margin:12px auto 3px}
+.fuelDesk .flightList{display:grid;gap:8px}
+#closeLook .fuelDesk .fuelPath{display:grid;align-items:center;grid-template-columns:90px 1.1fr 1.65fr 1fr 21px;gap:12px;
+ width:100%;padding:5px 14px 5px 7px;text-align:left;color:#edf9ff;
+ min-height:76px;border-radius:16px;border:1px solid #426184;background:radial-gradient(ellipse at 0% 0%,#1b4466,transparent 65%),#0a1d37}
+#closeLook .fuelDesk button.fuelPath:hover{border-color:var(--planet)}
+#closeLook .fuelDesk .fuelPath.winner{border:2px solid #91f7d1;background:#124552}
+.fuelDesk .miniMoon{height:65px;display:block}
+.fuelDesk .routeName{display:grid;gap:5px}
+.fuelDesk .routeName strong{font-weight:800;font-size:22px;color:var(--planet)}
+.fuelDesk .routeName span{font-size:15px;color:#c6d8ec;font-weight:550}
+.fuelDesk .pointer{font-size:28px;font-weight:700;color:#a9e8ee;text-align:center}
+.fuelDesk .openPath,.fuelDesk .arrived,.fuelDesk .halted{justify-self:end;font-size:20px}
+.fuelDesk .arrived{color:#91f3d1}
+.fuelDesk .halted{color:#ffb29f}
+.fuelDesk .tinyFlight{display:grid;grid-template-columns:1fr 54px 1fr;align-items:center}
+.fuelDesk .tinyFlight:before,.fuelDesk .tinyFlight:after{content:"";border-top:2px dashed #769cc2}
+.fuelDesk .tinyPump{height:32px}
+.fuelDesk .miniTrack{font-size:16px;color:#c1d1e3;text-align:center}
+.fuelDesk .miniTrack:has(i){height:13px;border-radius:9px;background:#31516e}
+.fuelDesk .miniTrack i{display:block;border-radius:9px;background:var(--planet);height:100%}
+.fuelDesk .fuelLocation{justify-content:space-between;margin-bottom:8px;color:#c6e1ff}
+.fuelDesk .fuelSky{position:relative;height:clamp(175px,25dvh,228px);overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);
+ border:1px solid #547996;border-radius:16px;background:radial-gradient(ellipse at 62% 22%,#2b4778,#0c1c40 65%,#091932)}
+.fuelDesk .skySpecks{position:absolute;inset:0;opacity:.67}
+.fuelDesk .flightSprite{position:absolute;top:15%;transform:translate(-50%,-50%);width:min(14%,calc(12dvh - 8px));transition:left 560ms ease-in-out;filter:drop-shadow(-4px 2px 5px #afe5ff75)}
+.fuelDesk .portStop{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+ color:#bbd3e8;font-size:17px;text-align:center;gap:3px;padding-top:0;min-width:0;top:30%;height:60%}
+.fuelDesk .portArt{display:block;height:59%;width:64%}
+.fuelDesk .portStop.here{color:#ffdc80}
+.fuelDesk .portStop.unreached{opacity:.55}
+.fuelDesk .unreached .portArt:after{position:absolute;content:"";height:4px;width:45%;top:28%;left:27%;background:#ff906d;transform:rotate(-35deg)}
+.fuelDesk .jetTrail{position:absolute;top:48%;width:12%;margin-left:6.5%;border-top:2px dashed #91c4db;text-align:center}
+.fuelDesk .jetTrail:after{position:absolute;right:0;top:-6px;width:9px;height:9px;content:"";border-right:2px solid #bcdeff;border-top:2px solid #bcdeff;transform:rotate(45deg)}
+.fuelDesk .jetTrail.flown{border-color:#79ffdf;border-top-style:solid}
+.fuelDesk .jetTrail.blocked{border-color:#ff9275}
+.fuelDesk .jetTrail.blocked:after{content:"×";color:#ff9275;background:#162d51;top:-12px;right:40%;height:auto;width:20px;transform:none;border:0;font-size:20px}
+.fuelDesk .jetCost{display:block;position:relative;bottom:36px;font-size:23px;font-weight:800;color:#ffdc8c}
+.fuelDesk .fuelLegend{position:absolute;inset:auto 0 6px;color:#bdd4e8;text-align:center;font-size:15px}
+.fuelDesk .fuelMeters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fuelDesk .fuelRead{border:1px solid #4a6884;border-radius:14px;padding:9px 16px 14px;background:#0b213b}
+.fuelDesk .reading{justify-content:space-between;gap:4px;font-size:18px;color:#c5dcec}
+.fuelDesk .reading strong{color:#fff;font-size:29px}
+.fuelDesk .fuelTube{position:relative;height:15px;margin-top:9px;border-radius:4px;
+ background:repeating-linear-gradient(to right,#051627 0 2px,transparent 2px 10%),linear-gradient(to right,var(--fill) var(--level),#294460 var(--level))}
+.fuelDesk .needle{position:absolute;left:var(--level);top:-8px;border:6px solid transparent;border-top:8px solid #ff9079;transform:translateX(-50%)}
+.fuelDesk .fuelEntry{justify-content:center;margin:9px 0}
+.fuelDesk output{display:block;color:#acfee6;font-size:24px;font-weight:750;width:100px;padding:5px;border:1px solid #5d839e;border-radius:10px;background:#071729;text-align:center}
+.fuelDesk .fuelNumbers{display:grid;grid-template-columns:repeat(10,1fr) 1.5fr;gap:5px}
+#closeLook .fuelDesk .fuelNumbers button{font-size:21px;padding:5px 2px}
+#closeLook .fuelDesk button.back{font-size:17px}
+.fuelDesk .fuelControls{margin-top:12px}
+#closeLook .fuelDesk .decision{flex:1;background:#1b405e;min-height:50px;font-size:20px}
+#closeLook .fuelDesk .fuelGold{margin-left:auto;background:#ffdb79;color:#112842;border-color:#ffeda2;min-width:142px}
+.fuelDesk .fuelMessage{margin:8px 0 2px;color:#ffe3a2;text-align:center;font-size:17px;min-height:1.25em}
+@media(max-width:700px){
+ dialog#closeLook:has(.fuelDesk){padding:9px}
+ #closeLook .fuelDesk{font-size:16px}
+ .fuelDesk .fuelName{font-size:12px;letter-spacing:1px}
+ .fuelDesk .fuelTally{font-size:13px}
+ .fuelDesk .fuelHead{gap:6px}
+ #closeLook .fuelDesk .listen,#closeLook .fuelDesk .mapButton,#fuelDemo footer button{font-size:14px;padding:7px 9px}
+ .fuelDesk .fuelHeading{font-size:21px;margin:10px 0}
+ .fuelDesk .fuelSub,.fuelDesk .fuelTip{font-size:16px}
+ #closeLook .fuelDesk .fuelPath{grid-template-columns:18% 1fr auto 18px;gap:6px;padding:7px 8px 7px 3px}
+ .fuelDesk .routeName span{font-size:14px}
+ .fuelDesk .routeName strong{font-size:19px}
+ .fuelDesk .openPath,.fuelDesk .arrived,.fuelDesk .halted{font-size:17px}
+ .fuelDesk .tinyFlight,.fuelDesk .miniTrack{display:none}
+ .fuelDesk .miniMoon{height:48px}
+ .fuelDesk .flightSprite{width:19%}
+ .fuelDesk .portStop{font-size:13px;top:28%;height:68%}
+ .fuelDesk .portArt{height:49%}
+ .fuelDesk .fuelSky{height:175px}
+ .fuelDesk .jetTrail{top:44%}
+ .fuelDesk .jetCost{font-size:18px;bottom:29px}
+ .fuelDesk .fuelLegend{font-size:13px}
+ .fuelDesk .fuelMeters{gap:7px}
+ .fuelDesk .fuelRead{padding:8px 10px 11px}
+ .fuelDesk .reading{font-size:14px}
+ .fuelDesk .reading strong{font-size:24px}
+ .fuelDesk .fuelNumbers{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #closeLook .fuelDesk button{padding:6px 10px}
+ #closeLook .fuelDesk .decision{font-size:17px;padding:5px}
+ .fuelDesk .back{grid-column:span 2}
+ .fuelDesk .fuelMessage{font-size:15px}
+}

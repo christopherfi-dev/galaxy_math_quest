@@ -1,0 +1,12 @@
+✔ 10,000 charts, every row can win, one missed pump and two failed final legs per chart (633.781316ms)
+✔ reach a pump with zero, reject an unreachable refill and keep the larger landing (4.26988ms)
+✔ two interrupted routes retain different drafts, retries and help (0.720487ms)
+✔ corrupt tank, refill, submission, early label and winner cannot earn a plan (1.097907ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 661.864987
