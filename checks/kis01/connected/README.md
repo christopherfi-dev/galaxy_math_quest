@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Launch Bay at 869d65e** · [Regular walk](../archive/2026-12-20-cannons/KIS-Cannons.html) · [First day](../archive/2026-12-20-cannons/KIS-First-Day-Cannons.html) · [Separate practice and checks](../weapons/lock/README.md). Right from Arrival, then through the back door of Navigation. The lock belongs to the practice cannons. The player can return to test them after unlocking.
+
 **First day at a0884e1** · [Two openings and the station walk](CADET_DAY.md) · [Separate first visit](../archive/2026-12-20-first-day/KIS-First-Day.html) · [Existing station slot](../archive/2026-12-20-first-day/KIS-Station-Opening.html). Pick a cadet, hear the KIS story or Skip, and choose a ship name or Later. Open More → My ship to revisit either decision. The guest keeps the name and the cadet with the walking save. All 15 activities are still available.
 
 **Pip’s tray at `b228cc8`** · [Walk](../archive/2026-12-20-tray/KIS-Pips-Tray.html) · [Emergency Power](../archive/2026-12-20-tray/Pips-Tray.html) · [Two confusing screens](../power/air/TRAY.md). Pick the fan in Power Bay. Match the value of exactly ten ones, count Pip’s tray and decide what to add.

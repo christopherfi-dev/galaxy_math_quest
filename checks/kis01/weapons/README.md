@@ -1,5 +1,7 @@
 # Which spare would you take back?
 
+**Launch Bay · 869d65e** · [Nia’s practice cannons](lock/README.md) use the existing Weapons Coding grid. The practice stand, supply racks and target wall have separate states. The model below still needs the target wall.
+
 **Later walk at `00f40ed`** · [Charge and test the model ship](targets/STATION.md). The five racks remain a separate choice.
 
 [Five-page phone review](../archive/2026-12-19-racks/KIS-Picture-Review.pdf) · [Complete offline guest](../archive/2026-12-19-racks/KIS-Racks.html) · [Source at 7420c9e](https://github.com/christopherfi-dev/galaxy_math_quest/tree/7420c9ef686b4f2d3cd0c1864b8bcf867c86e104/checks/kis01/connected) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

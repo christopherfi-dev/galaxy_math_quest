@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Launch Bay · 869d65e** · [Nia’s cannon test](weapons/lock/README.md) · [Practice](archive/2026-12-20-cannons/Nias-Cannon-Test.html) · [Walk](archive/2026-12-20-cannons/KIS-Cannons.html) · [New cadet](archive/2026-12-20-cannons/KIS-First-Day-Cannons.html). A correct code lets the child choose a test shot. The booth and Nia remember the result.
+
 **Start at KIS · a0884e1** · [Opening and walkthrough](connected/CADET_DAY.md) · [First day](archive/2026-12-20-first-day/KIS-First-Day.html) · [Continue the station](archive/2026-12-20-first-day/KIS-Station-Opening.html). Choose the cadet before the KIS story, then name the orange ship or leave that decision for later. Tally supplies the interaction standard and a later case. Both downloads use independent guest saves.
 
 **Pip’s tray at `b228cc8`** · [Practice](archive/2026-12-20-tray/Pips-Tray.html) · [Updated station](archive/2026-12-20-tray/KIS-Pips-Tray.html) · [Marc’s phone case and revised questions](power/air/TRAY.md) · [Resume](TAKEOVER.md)

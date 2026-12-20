@@ -34,7 +34,7 @@ These are proposed visible consequences for the existing task names and reasonin
 | Engine Core | Engine Plugs | Count matching sockets. Let the child see each kind filled and the engine light come on. |
 | Engine Core | Heat Scan | Build bars from the pipe readings. Use the comparison to identify where cooling is needed. |
 | Engine Core | Star Map | [Choose a path](survey/README.md) using visible water costs. Work out how much water cools the engine. No painting required. |
-| Weapons | Weapons Coding | Use odd and even numbers to uncover the V that opens the cannon lock. Check for a shortcut from the outline alone. |
+| Weapons | Weapons Coding | Use odd and even numbers to [open the practice cannon lock](weapons/lock/README.md). The V alone misses four odd numbers. The child chooses whether to test both cannons. |
 | Weapons | Ammo Count | Test paired fire, choose which racks need a spare and undo one. A lone shot turns the practice model. |
 | Weapons | Target Practice | Plan the next throw using the running score. Stop on an even total from 32 to 40 so both cannons share it. Preserve the physical activity. |
 | Navigation | Fuel Calculation | Track fuel at each stop. Compare the two possible landings and keep the chosen route. |

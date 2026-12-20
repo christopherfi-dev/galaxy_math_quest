@@ -1,5 +1,15 @@
 # Take over KIS Station 07
 
+## Launch Bay · 20 December 2026
+
+[Nia’s cannon test and checks](weapons/lock/README.md) · [Practice](archive/2026-12-20-cannons/Nias-Cannon-Test.html) · [Station](archive/2026-12-20-cannons/KIS-Cannons.html) · [First day](archive/2026-12-20-cannons/KIS-First-Day-Cannons.html) · [History](archive/README.md)
+
+**Current walk.** [869d65e](https://github.com/christopherfi-dev/galaxy_math_quest/commit/869d65e32bdcadf53e7d0ddf8e8d36e9763a6f43) and its review record on `codex/tally-build-07`. Start the game at KIS with the player's cadet and optional ship name. Tally provides the reference and a later case. Keep all private preview routes, including /station/ and /arrival/ with separate saves. The /lock/ practice copy has an independent save. Follow AGENTS.md and record all changes in GitHub. No public or classroom changes.
+
+**Guest proposal.** The lock in Launch Bay now sits on a practice stand with two cannons and two targets. A correct grid opens the lock. The child decides whether to fire the test shot. The targets and Nia's optional answer remember that choice. This does not launch the ship, open the blue door, charge the Weapons model, change cards or deliver credit. Preserve the activity ID, four odd numbers beyond the V and unfinished saves.
+
+**Next.** Ask a fresh player which thing the lock will open before giving a hint. In Arrival Dock, check whether the five lights on the shield pad look like five ship parts. Compare what Jo says, the picture and the result when a child shares 35 tokens. Protect the maths and the later part choices. KIS-01–03, physical iPad, independent learner observations, graduation integration and the editable 07 package remain open.
+
 ## Start at KIS · 20 December 2026
 
 [Cadet day and evidence](connected/CADET_DAY.md) · [New cadet](archive/2026-12-20-first-day/KIS-First-Day.html) · [Regular walk](archive/2026-12-20-first-day/KIS-Station-Opening.html) · [Rebuild](connected/README.md#rebuild-the-local-walk) · [History](archive/README.md)
