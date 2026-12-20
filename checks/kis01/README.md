@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Start at KIS · a0884e1** · [Opening and walkthrough](connected/CADET_DAY.md) · [First day](archive/2026-12-20-first-day/KIS-First-Day.html) · [Continue the station](archive/2026-12-20-first-day/KIS-Station-Opening.html). Choose the cadet before the KIS story, then name the orange ship or leave that decision for later. Tally supplies the interaction standard and a later case. Both downloads use independent guest saves.
+
 **Pip’s tray at `b228cc8`** · [Practice](archive/2026-12-20-tray/Pips-Tray.html) · [Updated station](archive/2026-12-20-tray/KIS-Pips-Tray.html) · [Marc’s phone case and revised questions](power/air/TRAY.md) · [Resume](TAKEOVER.md)
 
 **All 15 jobs have playable interactions at `a7e5e6f`** · [Walk the station](archive/2026-12-20-air/KIS-Emergency-Power.html) · [Test spare power](archive/2026-12-20-air/Emergency-Power.html) · [What changed](power/air/README.md) · [Resume](TAKEOVER.md)

@@ -1,5 +1,7 @@
 # Build a world with Tally’s mechanics
 
+**New game or arriving player?** [KIS owns the first cadet choice and ship naming](checks/kis01/connected/CADET_DAY.md). A new world should load the same identity, appearance, ship name and earned equipment. Test both a named ship and a player who chose Later. Initialising a renderer or entering the standalone Tally demo is a separate operation from starting the full game. Never reset progress to get a chooser.
+
 **Wide rooms** · An optional `mapWidth: 2` covers the anchor square and one square immediately west. The deck column identifies the eastern square. North and south connections stay on that column. All occupied squares are checked for overlap. This is map geometry only. [Navigation example and room trial](checks/kis01/discoveries/ROOMS.md).
 
 [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Shared code](mechanics/world.js) · [Two-room example](mechanics/example.json)

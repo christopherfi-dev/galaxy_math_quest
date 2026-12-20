@@ -1,6 +1,16 @@
 # Take over KIS Station 07
 
-## Current station walk · 20 December 2026
+## Start at KIS · 20 December 2026
+
+[Cadet day and evidence](connected/CADET_DAY.md) · [New cadet](archive/2026-12-20-first-day/KIS-First-Day.html) · [Regular walk](archive/2026-12-20-first-day/KIS-Station-Opening.html) · [Rebuild](connected/README.md#rebuild-the-local-walk) · [History](archive/README.md)
+
+**Owner clarification.** Start a new game with cadet choice at KIS. Tally was a standalone demo of a later case. Keep the KIS 07 flight school introduction, Skip, the orange ship, three suggested names, three more, Later and My ship. Carry the player's identity into subsequent worlds without forcing another choice. The guest demonstrates this inside KIS. Travel between released worlds remains unverified.
+
+**Current prototype.** Continue on `codex/tally-build-07` from [a0884e1](https://github.com/christopherfi-dev/galaxy_math_quest/commit/a0884e119fb3bbf9b563ed5f3903c48daf48ad76) plus the review record. The private /arrival/ preview uses its own save so the owner can see the opening. /station/ continues the previous walk. Keep both and all earlier routes. Both builds are in GitHub. New work must follow AGENTS.md. Keep the prototype ledger, classroom release and public demos separate. The shared engine's internal mode name is a technical detail.
+
+**Next.** A fresh player should point out their cadet and ship and decide what to investigate. Ask what the odd-number lock in Launch Bay will do before they tap. Can the room itself explain the purpose? Watch the effect of the five shield lights and the five ship parts on a new reader. The child should still be free to walk past Jo or leave the wrench. Keep the Grade 3 difficulty in Emergency Power for now. KIS-01–03, a physical iPad, pupil evidence, editable KIS 07 and graduation integration stay open.
+
+## Previous station walk · 20 December 2026
 
 [Pip’s tray at b228cc8](power/air/TRAY.md) · [Practice](archive/2026-12-20-tray/Pips-Tray.html) · [Station](archive/2026-12-20-tray/KIS-Pips-Tray.html) · [All 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 

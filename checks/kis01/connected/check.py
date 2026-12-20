@@ -8,7 +8,7 @@ def play(p,opts):
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=opts.html.resolve()) if r.request.resource_type=='document' else r.abort())
     p.set_default_timeout(20000 if opts.journey in ('alloc','air','day') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey=='day' else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -146,7 +146,11 @@ def play(p,opts):
             p.locator('#actions input').fill('30');btn('Weigh');photo('loaded')
             check('rehearsal.story.loaded')
             go('power');identity()
-            p.reload(timeout=65000);reset();room('power');identity()
+            from time import monotonic
+            started=monotonic()
+            p.reload(timeout=120000)
+            print('Power Bay reload seconds',round(monotonic()-started,2))
+            reset();room('power');identity()
             go('nav');go('launch');touch('drones')
             check('rehearsal.story.cannon.lit[0]===0')
             photo('remembered');btn('Back to Launch Bay')

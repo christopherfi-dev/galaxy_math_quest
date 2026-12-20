@@ -1,7 +1,7 @@
 # KIS 07 and Tally Station
 
 ## Working rule for future changes
-Treat Tally as the starting point for every student interaction. When a feature changes, play the same situation in both stations. Record what the child sees, what they can choose, what changes, how they can back out and what survives a return. Keep a difference only when it serves a stated purpose in that room. Recheck the corresponding row before a classroom release. Keep the owner’s latest decisions, the Tally register and Chat total ahead of older exemplars.
+Use Tally as the reference for controls and discovery. [A new game starts at KIS](connected/CADET_DAY.md). The standalone Tally demo has its own chooser to let a player enter that case directly. When a feature changes, play the same situation in both stations. Record what the child sees, what they can choose, what changes, how they can back out and what survives a return. Keep a difference only when it serves a stated purpose in that room. Recheck the corresponding row before a classroom release. Keep the owner’s latest decisions, the Tally register and Chat total ahead of older exemplars.
 
 The baseline for this pass was the integrated Tally client in `docs/next/index.html`. The first-time player used KIS 06 at 694b0ff. The following checks use a private KIS 07 candidate, synthetic local saves and Chromium. An AI walkthrough cannot establish whether a third grader understands a clue. No pupil trial or signed-in deployment is represented here.
 

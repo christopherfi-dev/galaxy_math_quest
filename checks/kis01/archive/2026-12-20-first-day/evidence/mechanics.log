@@ -1,0 +1,14 @@
+✔ ../../mechanics/world.test.js (1381.122132ms)
+✔ connected/circuit-model.test.js (849.422429ms)
+✔ connected/mat-model.test.js (657.111061ms)
+✔ connected/plugs-model.test.js (1133.474884ms)
+✔ connected/racks-model.test.js (568.280567ms)
+✔ power/air/model.test.js (2072.63819ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3500.700597

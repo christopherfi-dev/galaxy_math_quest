@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**First day at a0884e1** · [Two openings and the station walk](CADET_DAY.md) · [Separate first visit](../archive/2026-12-20-first-day/KIS-First-Day.html) · [Existing station slot](../archive/2026-12-20-first-day/KIS-Station-Opening.html). Pick a cadet, hear the KIS story or Skip, and choose a ship name or Later. Open More → My ship to revisit either decision. The guest keeps the name and the cadet with the walking save. All 15 activities are still available.
+
 **Pip’s tray at `b228cc8`** · [Walk](../archive/2026-12-20-tray/KIS-Pips-Tray.html) · [Emergency Power](../archive/2026-12-20-tray/Pips-Tray.html) · [Two confusing screens](../power/air/TRAY.md). Pick the fan in Power Bay. Match the value of exactly ten ones, count Pip’s tray and decide what to add.
 
 **All 15 jobs playable at `a7e5e6f`** · [Walk](../archive/2026-12-20-air/KIS-Emergency-Power.html) · [Emergency Power](../archive/2026-12-20-air/Emergency-Power.html) · [Observations and screenshots](../power/air/README.md). Clear the Navigation cargo lift. In Power Bay find the fan with the red ribbon on the right. Check what the room says before and after the air moves.
@@ -101,6 +103,8 @@ For the two older walks use the current checker with the archived wrench guest a
 
 Run the commands below for the current walk. To reproduce `732730d`, use the instructions and scripts at that revision instead. The **jo** route asks about the first ship and the taps, answers Jo and returns after reload. **past** ignores Jo, crosses all three exits both ways, inspects the ship and the moved crate and checks the dark steps. **boxes** tries a wrong code, leaves, reads the paper, inspects the shelf and returns for the magnet. **arrays** supplies six synthetic saves and counts the drawn boxes before opening the locker. It also puts a returning cadet on a formerly clear patch of floor to verify the move to safe feet. These tests exercise behaviour. Only a person can tell us what they noticed and why.
 
+The opening test uses fresh offline guests at 390 × 844, 768 × 1024 and 1024 × 768. Run it separately from the day route on a busy machine. To inspect a scene by sight, run `python3 -Bu cadet_day.py "$work/connected.html" "$work/tally.html" "$work/docs/rooms/img" "$work/observed"` after assembling the files. Enter `kis|@first` or `tally|@first-demo`. Tap with x and y in pixels, or use `go Cadet 4|@next`. Examine each saved image before choosing. Type `end` to close. The recorded taps include random ship names and observations specific to those runs.
+
 ## Rebuild the local walk
 
 Use a clone containing the pinned release, Python 3, Playwright, Chromium and Node. Run from this directory. The packer checks the Tally blob, embeds the guest sprites, mounts the picture interactions inside the shared shell and blocks external connections. The generated HTML includes the original client and is a local review file.
@@ -111,8 +115,12 @@ root=$(git rev-parse --show-toplevel)
 pin=048902c80877b107cdb98a1eea1c03495ba662db
 work=$(mktemp -d)
 git -C "$root" show "$pin:docs/tally-demo/index.html" > "$work/tally.html"
+git -C "$root" show "$pin:docs/kis-demo/index.html" > "$work/kis.html"
 git -C "$root" archive "$pin" docs/rooms/img | tar -x -C "$work"
 python3 -B pack.py --client "$work/tally.html" --images "$work/docs/rooms/img" "$work/connected.html"
+python3 -B pack.py --arrival --client "$work/tally.html" --images "$work/docs/rooms/img" "$work/arrival.html"
+python3 -B opening_check.py "$work/connected.html" "$work/arrival.html" "$work/evidence/start"
+python3 -B check.py "$work/connected.html" day --out "$work/evidence/day"
 python3 -B reference.py "$work/tally.html" "$work/docs/rooms/img" "$work/tally-find.jpg"
 node "$root/mechanics/world.test.js"
 node mat-model.test.js
@@ -163,7 +171,6 @@ mkdir -p "$work/wall"
 python3 -B ../weapons/targets/build.py "$work/wall/Quick-Targets.html"
 python3 -B ../weapons/targets/check.py "$work/wall"
 python3 -B ../weapons/targets/example.py "$work/wall"
-git -C "$root" show "$pin:docs/kis-demo/index.html" > "$work/kis.html"
 mkdir -p "$work/evidence/original"
 (cd "$work/evidence/original" && python3 -B "$root/checks/kis01/flight-checks/mat_reference.py" "$work/kis.html")
 mkdir -p "$work/evidence/original-circuit"

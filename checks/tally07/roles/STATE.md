@@ -1,3 +1,5 @@
+**First day · a0884e1** · [Owner clarification and guest walk](../../kis01/connected/CADET_DAY.md) · [Handoff](../../kis01/TAKEOVER.md). Start with the cadet choice at KIS. The direct Tally start is for its demo. Carry the player's chosen identity forward, with the ship name optional. The reference still governs walking and discovery. Keep KIS-01–03 open.
+
 **Pip’s tray · b228cc8** · [Owner phone case](../../kis01/power/air/TRAY.md) · [Handoff](../../kis01/TAKEOVER.md). Both batteries could give more ones. Use exact equality. The child now counts the tray and sees their verified value beside the target. Test the meaning of 112 and the transfer to tens before accepting the trial. All 15 interactions remain. Keep KIS-01–03 and pupil, owner and hardware review open.
 
 **Emergency Power · a7e5e6f** · [Comparison and tests](../../kis01/power/air/README.md) · [Handoff](../../kis01/TAKEOVER.md). Fifteen jobs have interactions in the connected guest. A successful walk once left “still off” under a running fan. Check the words as well as the state. Next trace an ordinary cadet’s day across rooms. Keep KIS-01–03, owner, pupil, fresh player, iPad and release checks open.

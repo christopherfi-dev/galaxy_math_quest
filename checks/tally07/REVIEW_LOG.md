@@ -1086,3 +1086,11 @@ The new question asks for the same value as exactly ten ones. The learner reads 
 **KIS-03 stays open.** One player described the [revised tray](../kis01/power/air/TRAY.md) as too easy. That is one report of perceived difficulty. We have no observation of the strategy used. The [Grade 3 entry review](../kis01/FOUNDATIONS.md) asks what children bring into the year.
 
 **Recommendation** · Keep the current difficulty. If a child finishes quickly, ask once during a playtest, “How did you know you needed five tens?” Accept counting 24, 34, 44, 54, 64, showing five tens or explaining that the extra 50 is five groups of ten. Leave that conversation outside the required game steps. Watch for guessing and repeated work that slows a fluent child down. No game or release change.
+
+## 20 December 2026 | Where does a new game begin?
+
+**Owner decision · KIS-01, KIS-02 and KIS-03 remain open.** Tally was the demo. KIS owns the first cadet choice, the flight-school introduction and ship naming. Keep Later available. Carry the same player, ship and earned equipment into subsequent worlds. The direct Tally case start served its own demo. Use its controls, physical responses and reasons to investigate as references.
+
+[Walk and screenshots](../kis01/connected/CADET_DAY.md) · [Build a0884e1](https://github.com/christopherfi-dev/galaxy_math_quest/commit/a0884e119fb3bbf9b563ed5f3903c48daf48ad76). The earlier guest silently supplied a cadet. The first revised phone menu still said Tally and pushed the ship settings off screen. The updated KIS guest uses the actual chooser, ship name list and clear choices in My ship. The three viewport checks covered the introduction, Skip, Later, a previous walk, a separate guest save and returning after a change. The shared control model and release builds are unchanged.
+
+**Next observation.** Watch what a new reader tries after naming or Skip. Can they identify their own cadet among the workers and explain what the odd-number lock controls? Watch for confusion between five shield sections and five ship parts. A completed automated route does not answer those questions. Keep current Emergency Power difficulty while collecting evidence from more players.

@@ -6,7 +6,7 @@
 
 ## Keep these decisions through any technology change
 
-A child reaches KIS because Earth needs explorers. They name a ship, learn to use its systems, decide how to equip it and choose when to leave for Voltara. This is planned training. Preserve Skip, the five systems, three activities per system, the existing classroom choices, the cargo gate, the part or draw decision, the reveal, the separate choice to add each part and the warning before the timed belt. Keep the later Tally signal and current unexplained.
+A child [chooses their cadet before the KIS story](connected/CADET_DAY.md). Earth needs explorers. The orange ship is theirs. They can name it now or later, learn to use its systems, decide how to equip it and choose when to leave for Voltara. This is planned training. Preserve Skip, the five systems, three activities per system, the existing classroom choices, the cargo gate, the part or draw decision, the reveal, the separate choice to add each part and the warning before the timed belt. Keep the later Tally signal and current unexplained.
 
 The Tally controls, feet, camera, door timing, reading, Bag, help, refusal, retries and memory are the reference. Start with the shared mechanics rehearsal. The child should be able to tap a plausible object, leave it alone and recognise it on return. Keep classmates independent. Changing technology would still require the same comparison.
 
