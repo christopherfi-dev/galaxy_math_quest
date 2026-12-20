@@ -1,0 +1,118 @@
+dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;padding:12px 16px;background:linear-gradient(145deg,#123859,#08182f 70%)}
+#closeLook:has(.sx) #msg{display:none}
+#closeLook:has(.sx) .return{margin-top:8px}
+#closeLook:has(.sxDone) .return{background:#ffda83;color:#0d2640;width:100%}
+#closeLook .sx{width:100%;color:#edf8ff;font:650 18px/1.26 system-ui,sans-serif;--pad:14px;--gap:12px;--unit:clamp(43px,5.5vw,65px);--pane:clamp(150px,24dvh,200px)}
+.sx *{box-sizing:border-box}
+#closeLook .sx button,#swapDemo #again{font:720 17px/1.15 system-ui,sans-serif;min-height:46px;border:1px solid #6189aa;border-radius:14px;color:#eefaff;background:linear-gradient(#284e71,#122d4d);padding:10px 15px;min-width:0;touch-action:manipulation;cursor:pointer}
+#closeLook .sx button:focus-visible{outline:3px solid #ffe6a4;outline-offset:1px}
+#closeLook .sx button:active{filter:brightness(1.22)}
+#closeLook .sx button.sxGold{border-color:#ffe9a3;color:#17243d;box-shadow:0 3px #a9671b;background:linear-gradient(#ffec98,#ffc355);font-size:20px}
+#closeLook .sx button:disabled{opacity:.52;cursor:default}
+.sxHead,.sxBay,.sxBar,.sxAsk,.sxBatteries,.sxLoose,.sxFive{display:flex;align-items:center;gap:8px}
+.sxHead{margin-bottom:var(--gap)}
+.sxHead strong{color:#82f7da;font-size:15px;text-transform:uppercase;letter-spacing:1.1px;margin-right:auto}
+#closeLook .sxHead button,#swapDemo #again{font-size:16px;background:#0d2843}
+.sxWrap{display:grid;grid-template-columns:1.16fr 1fr;gap:24px;align-items:center}
+.sxSide,.sxVisual,.sxPack,.sxPaper{display:grid;gap:var(--gap);min-width:0}
+.sxBay{height:var(--pane);background:radial-gradient(circle at 14% 14%,#fff 0 1px,transparent 1.7px),radial-gradient(circle at 95% 18%,#ffeab0 0 1px,transparent 2px),radial-gradient(circle at 78% 89%,#fff 0 1px,transparent 2px),radial-gradient(ellipse at 58% 105%,#377da8,#263975 67%,#12214b);position:relative;overflow:hidden;border:1px solid #668eb9;border-radius:22px;padding:5px var(--pad) 5px 0}
+.sxBay:before{content:"";position:absolute;inset:82% 0 0;background:repeating-linear-gradient(110deg,#0c2b4b,#0c2b4b 36px,#1c4164 37px,#1c4164 39px);border-top:3px solid #75bdd7}
+.sxBot{height:100%;width:46%;position:relative;flex-shrink:0}
+.sxBot svg{width:100%;height:100%;display:block}
+.sxSpeech{position:relative;border-radius:18px;background:#f6fbff;color:#0b2744;font-size:clamp(19px,2.45vw,26px);padding:var(--pad);box-shadow:0 4px #acd9ee;flex:1;line-height:1.16}
+.sxSpeech:before{content:"";position:absolute;left:-13px;top:51%;border:9px solid transparent;border-right:12px solid #f6fbff;border-left:none}
+.sxName{font-size:.74em;color:#15658e;margin-bottom:4px;font-weight:800}
+.sxPack,.sxSummary,.sxPaper{border:1px solid #426785;background:#091c33;border-radius:20px;padding:var(--pad)}
+.sxLabel{font-size:17px;color:#c8e6f8;text-align:center}
+.sxBatteries,.sxLoose,.sxFive{justify-content:center}
+.sxBatteries{padding:7px 0 2px;gap:clamp(7px,1.5vw,17px)}
+.sxCell{display:grid;place-items:center;flex-shrink:0;position:relative;width:var(--unit);height:calc(var(--unit)*1.18);border-radius:10px;color:#0d243e;box-shadow:inset 0 -6px #091c3b33,inset 0 3px #fff8,0 4px 9px #030b2088;font-size:calc(var(--unit)*.55);letter-spacing:-.7px;font-weight:900;background:linear-gradient(110deg,#8dffe0,#36c9ae);border:2px solid #a6f5e3}
+.sxCell:before{content:"";width:46%;height:10%;position:absolute;bottom:100%;background:#c0dded;border-radius:3px 3px 0 0}
+.sxV10{background:linear-gradient(110deg,#a2e6ff,#50a9ff);border-color:#ace3ff;width:calc(var(--unit)*1.09)}
+.sxV100{background:linear-gradient(110deg,#ffe992,#ffb247);border-color:#ffeca6;width:calc(var(--unit)*1.44)}
+#closeLook .sx button.sxLook{border-color:#4783a5;background:#15344e;color:#b3eaff}
+.sxQuestion{font-weight:830;color:#ffe190;font-size:clamp(25px,3vw,33px);letter-spacing:-.7px}
+.sxAmount{min-width:3.3em;padding:7px 12px;border-radius:13px;color:#aefce5;font-weight:850;text-align:center;background:#091e36;border:2px solid #58d6c5;margin-left:auto;font-size:32px}
+.sxNote{font-size:19px;color:#cce5f9;min-height:2.6em;display:grid;align-items:center}
+.sxMiss{color:#ffcf8c}
+.sxPad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#closeLook .sxPad button{font-size:25px;padding:12px 0;min-height:56px}
+.sxBar button:first-child{min-width:20%}
+.sxBar button:last-child{flex:1}
+.sxBar{padding-bottom:3px;align-items:stretch}
+.sxSummary{display:grid;gap:6px}
+.sxProof,.sxFinish{color:#92f5d1;font-size:24px;font-weight:820}
+.sxPaper{max-width:520px;margin:auto}
+@media(prefers-reduced-motion:no-preference){
+ .sxSpin{transform-origin:114px 26px;animation:sxFan 1.7s linear infinite}
+ @keyframes sxFan{to{transform:rotate(360deg)}}
+ .sxFive:last-child .sxMini{animation-delay:.35s}
+ @keyframes sxPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+@media(max-width:865px){
+ #closeLook .sx{--unit:clamp(36px,9vw,58px);--pane:min(22dvh,186px);--gap:9px;--pad:12px}
+ .sxWrap{grid-template-columns:1fr;gap:var(--gap);max-width:570px;margin:auto}
+ .sxSpeech{font-size:23px}
+ .sxNote{min-height:1.4em;text-align:center}
+ .sxQuestion,.sxFinish,.sxSummary{text-align:center}
+ .sxAsk{justify-content:space-between}
+ .sxAsk .sxQuestion{text-align:left}
+ .sxPad{gap:6px}
+}
+@media(max-width:600px){
+ dialog#closeLook:has(.sx){padding:7px}
+ #closeLook .sx{font-size:16px;--pad:9px;--unit:clamp(32px,10.25vw,45px);--pane:min(21dvh,167px);--gap:7px}
+ #closeLook .sx button,#swapDemo #again{font-size:16px;padding:6px 10px;min-height:44px}
+ #closeLook .sxHead button,#swapDemo #again{font-size:14px;padding:6px 8px}
+ .sxHead{gap:5px}
+ .sxHead strong{font-size:13px;letter-spacing:.5px}
+ .sxSpeech{font-size:19px}
+ .sxLabel{font-size:15px}
+ .sxBatteries{gap:8px}
+ .sxQuestion{font-size:23px}
+ .sxNote{font-size:16px;min-height:2.55em}
+ .sxAmount{font-size:24px}
+ #closeLook .sxPad button{font-size:22px;min-height:45px;padding:5px}
+ .sxRack{gap:5px}
+ .sxProof,.sxFinish{font-size:21px}
+}
+@media(max-height:768px) and (max-width:865px){
+ #closeLook .sx{--gap:4px;--pad:7px;--pane:min(17dvh,130px);--unit:34px}
+ .sxVoice{font-size:16px}
+ .sxName{font-size:13px}
+ .sxNote{font-size:15px}
+ .sxAmount{padding:3px 6px;font-size:22px}
+ .sxBatteries{padding:5px 0 1px}
+ .sxBay{border-radius:15px}
+ .sxPack{border-radius:14px}
+ #closeLook .sxPad button{min-height:43px}
+ .sxNote{min-height:2.52em}
+}
+
+.sxGroup{display:grid;justify-items:center;gap:6px;background:#103955;border:1px solid #69b6cf;padding:10px 8px 5px;border-radius:13px}
+.sxKey{color:#baf6f9;font-size:16px}
+.sxFive{gap:3px}
+.sxCell.sxMini{width:24px;height:27px;border-radius:5px;font-size:15px;border-width:1px;box-shadow:none}
+.sxPlus{color:#ffdf86;font-size:24px}
+.sxBands{height:36px;width:76px;border:2px solid #91dfff;border-radius:6px;background:repeating-linear-gradient(#63b8ff 0 4px,#3079ac 4px 7px)}
+.sxBatteries,.sxLoose{gap:8px}
+.sxExpanded .sxLoose{display:grid;grid-template-columns:repeat(2,auto)}
+.sxExpanded .sxLoose .sxCell{width:45px;height:50px;font-size:23px}
+.sxExpanded .sxLoose .sxCell:only-child{grid-column:1/-1}
+@media(max-width:600px){
+ .sxAsk .sxQuestion{font-size:clamp(18px,5.15vw,22px)}
+ .sxGroup{padding:7px 5px 4px;gap:4px}
+ .sxCell.sxMini{width:5.7vw;height:22px;font-size:14px}
+ .sxKey{font-size:14px}
+ .sxBands{width:54px;height:30px}
+ .sxBatteries,.sxLoose{gap:7px}
+ .sxExpanded .sxLoose .sxCell{height:35px;width:32px;font-size:17px;border-radius:7px}
+ .sxMini:before{height:6%}
+}
+@media(max-width:865px) and (max-height:690px){
+ #closeLook .sxExpanded{--pane:91px}
+ .sxExpanded .sxBatteries{padding:0}
+ .sxExpanded .sxLabel{display:none}
+ .sxExpanded .sxNote{font-size:14px}
+ .sxExpanded .sxPack{padding:5px}
+}

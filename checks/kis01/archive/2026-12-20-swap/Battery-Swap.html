@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battery swap · Galaxy Math Quest</title>
+<style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 10%,#204d66,#07142a 77%);color:#ebf7ff;font:650 16px system-ui,sans-serif}
+main{width:min(95vw,990px);padding:6px 0}
+footer{margin-top:10px;border-top:1px solid #36546c;padding-top:9px;color:#a9c7dc;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+#again{padding:9px;color:#edf9ff;background:#123351;border-radius:12px;border:1px solid #7fb0c5;min-height:44px;font:inherit}
+dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;padding:12px 16px;background:linear-gradient(145deg,#123859,#08182f 70%)}
+#closeLook:has(.sx) #msg{display:none}
+#closeLook:has(.sx) .return{margin-top:8px}
+#closeLook:has(.sxDone) .return{background:#ffda83;color:#0d2640;width:100%}
+#closeLook .sx{width:100%;color:#edf8ff;font:650 18px/1.26 system-ui,sans-serif;--pad:14px;--gap:12px;--unit:clamp(43px,5.5vw,65px);--pane:clamp(150px,24dvh,200px)}
+.sx *{box-sizing:border-box}
+#closeLook .sx button,#swapDemo #again{font:720 17px/1.15 system-ui,sans-serif;min-height:46px;border:1px solid #6189aa;border-radius:14px;color:#eefaff;background:linear-gradient(#284e71,#122d4d);padding:10px 15px;min-width:0;touch-action:manipulation;cursor:pointer}
+#closeLook .sx button:focus-visible{outline:3px solid #ffe6a4;outline-offset:1px}
+#closeLook .sx button:active{filter:brightness(1.22)}
+#closeLook .sx button.sxGold{border-color:#ffe9a3;color:#17243d;box-shadow:0 3px #a9671b;background:linear-gradient(#ffec98,#ffc355);font-size:20px}
+#closeLook .sx button:disabled{opacity:.52;cursor:default}
+.sxHead,.sxBay,.sxBar,.sxAsk,.sxBatteries,.sxLoose,.sxFive{display:flex;align-items:center;gap:8px}
+.sxHead{margin-bottom:var(--gap)}
+.sxHead strong{color:#82f7da;font-size:15px;text-transform:uppercase;letter-spacing:1.1px;margin-right:auto}
+#closeLook .sxHead button,#swapDemo #again{font-size:16px;background:#0d2843}
+.sxWrap{display:grid;grid-template-columns:1.16fr 1fr;gap:24px;align-items:center}
+.sxSide,.sxVisual,.sxPack,.sxPaper{display:grid;gap:var(--gap);min-width:0}
+.sxBay{height:var(--pane);background:radial-gradient(circle at 14% 14%,#fff 0 1px,transparent 1.7px),radial-gradient(circle at 95% 18%,#ffeab0 0 1px,transparent 2px),radial-gradient(circle at 78% 89%,#fff 0 1px,transparent 2px),radial-gradient(ellipse at 58% 105%,#377da8,#263975 67%,#12214b);position:relative;overflow:hidden;border:1px solid #668eb9;border-radius:22px;padding:5px var(--pad) 5px 0}
+.sxBay:before{content:"";position:absolute;inset:82% 0 0;background:repeating-linear-gradient(110deg,#0c2b4b,#0c2b4b 36px,#1c4164 37px,#1c4164 39px);border-top:3px solid #75bdd7}
+.sxBot{height:100%;width:46%;position:relative;flex-shrink:0}
+.sxBot svg{width:100%;height:100%;display:block}
+.sxSpeech{position:relative;border-radius:18px;background:#f6fbff;color:#0b2744;font-size:clamp(19px,2.45vw,26px);padding:var(--pad);box-shadow:0 4px #acd9ee;flex:1;line-height:1.16}
+.sxSpeech:before{content:"";position:absolute;left:-13px;top:51%;border:9px solid transparent;border-right:12px solid #f6fbff;border-left:none}
+.sxName{font-size:.74em;color:#15658e;margin-bottom:4px;font-weight:800}
+.sxPack,.sxSummary,.sxPaper{border:1px solid #426785;background:#091c33;border-radius:20px;padding:var(--pad)}
+.sxLabel{font-size:17px;color:#c8e6f8;text-align:center}
+.sxBatteries,.sxLoose,.sxFive{justify-content:center}
+.sxBatteries{padding:7px 0 2px;gap:clamp(7px,1.5vw,17px)}
+.sxCell{display:grid;place-items:center;flex-shrink:0;position:relative;width:var(--unit);height:calc(var(--unit)*1.18);border-radius:10px;color:#0d243e;box-shadow:inset 0 -6px #091c3b33,inset 0 3px #fff8,0 4px 9px #030b2088;font-size:calc(var(--unit)*.55);letter-spacing:-.7px;font-weight:900;background:linear-gradient(110deg,#8dffe0,#36c9ae);border:2px solid #a6f5e3}
+.sxCell:before{content:"";width:46%;height:10%;position:absolute;bottom:100%;background:#c0dded;border-radius:3px 3px 0 0}
+.sxV10{background:linear-gradient(110deg,#a2e6ff,#50a9ff);border-color:#ace3ff;width:calc(var(--unit)*1.09)}
+.sxV100{background:linear-gradient(110deg,#ffe992,#ffb247);border-color:#ffeca6;width:calc(var(--unit)*1.44)}
+#closeLook .sx button.sxLook{border-color:#4783a5;background:#15344e;color:#b3eaff}
+.sxQuestion{font-weight:830;color:#ffe190;font-size:clamp(25px,3vw,33px);letter-spacing:-.7px}
+.sxAmount{min-width:3.3em;padding:7px 12px;border-radius:13px;color:#aefce5;font-weight:850;text-align:center;background:#091e36;border:2px solid #58d6c5;margin-left:auto;font-size:32px}
+.sxNote{font-size:19px;color:#cce5f9;min-height:2.6em;display:grid;align-items:center}
+.sxMiss{color:#ffcf8c}
+.sxPad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#closeLook .sxPad button{font-size:25px;padding:12px 0;min-height:56px}
+.sxBar button:first-child{min-width:20%}
+.sxBar button:last-child{flex:1}
+.sxBar{padding-bottom:3px;align-items:stretch}
+.sxSummary{display:grid;gap:6px}
+.sxProof,.sxFinish{color:#92f5d1;font-size:24px;font-weight:820}
+.sxPaper{max-width:520px;margin:auto}
+@media(prefers-reduced-motion:no-preference){
+ .sxSpin{transform-origin:114px 26px;animation:sxFan 1.7s linear infinite}
+ @keyframes sxFan{to{transform:rotate(360deg)}}
+ .sxFive:last-child .sxMini{animation-delay:.35s}
+ @keyframes sxPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+@media(max-width:865px){
+ #closeLook .sx{--unit:clamp(36px,9vw,58px);--pane:min(22dvh,186px);--gap:9px;--pad:12px}
+ .sxWrap{grid-template-columns:1fr;gap:var(--gap);max-width:570px;margin:auto}
+ .sxSpeech{font-size:23px}
+ .sxNote{min-height:1.4em;text-align:center}
+ .sxQuestion,.sxFinish,.sxSummary{text-align:center}
+ .sxAsk{justify-content:space-between}
+ .sxAsk .sxQuestion{text-align:left}
+ .sxPad{gap:6px}
+}
+@media(max-width:600px){
+ dialog#closeLook:has(.sx){padding:7px}
+ #closeLook .sx{font-size:16px;--pad:9px;--unit:clamp(32px,10.25vw,45px);--pane:min(21dvh,167px);--gap:7px}
+ #closeLook .sx button,#swapDemo #again{font-size:16px;padding:6px 10px;min-height:44px}
+ #closeLook .sxHead button,#swapDemo #again{font-size:14px;padding:6px 8px}
+ .sxHead{gap:5px}
+ .sxHead strong{font-size:13px;letter-spacing:.5px}
+ .sxSpeech{font-size:19px}
+ .sxLabel{font-size:15px}
+ .sxBatteries{gap:8px}
+ .sxQuestion{font-size:23px}
+ .sxNote{font-size:16px;min-height:2.55em}
+ .sxAmount{font-size:24px}
+ #closeLook .sxPad button{font-size:22px;min-height:45px;padding:5px}
+ .sxRack{gap:5px}
+ .sxProof,.sxFinish{font-size:21px}
+}
+@media(max-height:768px) and (max-width:865px){
+ #closeLook .sx{--gap:4px;--pad:7px;--pane:min(17dvh,130px);--unit:34px}
+ .sxVoice{font-size:16px}
+ .sxName{font-size:13px}
+ .sxNote{font-size:15px}
+ .sxAmount{padding:3px 6px;font-size:22px}
+ .sxBatteries{padding:5px 0 1px}
+ .sxBay{border-radius:15px}
+ .sxPack{border-radius:14px}
+ #closeLook .sxPad button{min-height:43px}
+ .sxNote{min-height:2.52em}
+}
+
+.sxGroup{display:grid;justify-items:center;gap:6px;background:#103955;border:1px solid #69b6cf;padding:10px 8px 5px;border-radius:13px}
+.sxKey{color:#baf6f9;font-size:16px}
+.sxFive{gap:3px}
+.sxCell.sxMini{width:24px;height:27px;border-radius:5px;font-size:15px;border-width:1px;box-shadow:none}
+.sxPlus{color:#ffdf86;font-size:24px}
+.sxBands{height:36px;width:76px;border:2px solid #91dfff;border-radius:6px;background:repeating-linear-gradient(#63b8ff 0 4px,#3079ac 4px 7px)}
+.sxBatteries,.sxLoose{gap:8px}
+.sxExpanded .sxLoose{display:grid;grid-template-columns:repeat(2,auto)}
+.sxExpanded .sxLoose .sxCell{width:45px;height:50px;font-size:23px}
+.sxExpanded .sxLoose .sxCell:only-child{grid-column:1/-1}
+@media(max-width:600px){
+ .sxAsk .sxQuestion{font-size:clamp(18px,5.15vw,22px)}
+ .sxGroup{padding:7px 5px 4px;gap:4px}
+ .sxCell.sxMini{width:5.7vw;height:22px;font-size:14px}
+ .sxKey{font-size:14px}
+ .sxBands{width:54px;height:30px}
+ .sxBatteries,.sxLoose{gap:7px}
+ .sxExpanded .sxLoose .sxCell{height:35px;width:32px;font-size:17px;border-radius:7px}
+ .sxMini:before{height:6%}
+}
+@media(max-width:865px) and (max-height:690px){
+ #closeLook .sxExpanded{--pane:91px}
+ .sxExpanded .sxBatteries{padding:0}
+ .sxExpanded .sxLabel{display:none}
+ .sxExpanded .sxNote{font-size:14px}
+ .sxExpanded .sxPack{padding:5px}
+}
+</style>
+<main id="swapDemo"><div id="closeLook"></div><footer>Battery swap · Practice<button id="again" hidden>Play again</button></footer></main>
+<script>// One independent exchange at a time. No inventory is carried to the next robot.
+const GMQSwap=(()=>{
+ const robots=[
+   {name:'Pip',part:'lamp',win:'Pip’s lamp is on!',unit:1,large:1},
+   {name:'Bo',part:'fan',win:'Bo’s fan is spinning!',unit:10,large:1},
+   {name:'Dot',part:'radio',win:'Dot’s radio is on!',unit:10,large:2}
+ ];
+ const current=d=>{
+   const i=d.stage,bot=robots[i],loose=d.loose[i],size=bot.unit*10;
+   return {...bot,loose,size,answer:bot.large*10+loose,power:bot.large*size+bot.unit*loose};
+ };
+ const make=loose=>({v:1,loose,stage:0,input:'',opened:false,checked:false,won:false,done:false,
+   attempts:[[],[],[]],viewed:[false,false,false]});
+ const example=()=>make([3,2,1]);
+ function fresh(random=Math.random){
+   const choices=[1,2,3,4],pick=()=>choices.splice(Math.floor(random()*choices.length),1)[0];
+   return make([pick(),pick(),pick()]);
+ }
+ function act(d,key){
+   if(d.done)return;
+   if(d.won){
+     if(key==='next'){
+       d.stage++;d.input='';d.checked=false;d.opened=false;d.won=false;
+     }
+     return;
+   }
+   if(key==='open'){
+     d.opened=!d.opened;d.viewed[d.stage]=true;return;
+   }
+   if(key==='clear'){d.input='';d.checked=false;return}
+   if(key==='erase'){d.input=d.input.slice(0,-1);d.checked=false;return}
+   if(typeof key==='string'&&/^[0-9]$/.test(key)){
+     if(d.checked||d.input==='0')d.input='';
+     if(d.input.length<3)d.input+=key;
+     d.checked=false;return;
+   }
+   if(key!=='send'||d.input===''||d.checked)return;
+   const {answer}=current(d),n=Number(d.input);
+   d.attempts[d.stage].push({n,seen:d.viewed[d.stage]});
+   d.checked=true;d.won=n===answer;d.done=d.won&&d.stage===2;
+ }
+ function note(d){
+   const {unit,large,loose,size,power,answer}=current(d),n=Number(d.input);
+   if(d.won)return n+' × '+unit+' = '+power+' units of power.';
+   const word=unit===1?'ones':'tens';
+   if(!d.checked)return d.opened?'Each '+size+' gives you 10 '+word+'.':d.stage===0?'Swap the 10. Keep the other ones.':'Include the tens the robot already has.';
+   if(unit>1&&n===power)return 'That’s the power. How many tens make it?';
+   if(n===large+loose)return d.opened?'Each open pack gives 10 '+word+'.':'You counted batteries. Open the big one'+(large===2?'s.':'.');
+   if(n===loose)return 'You counted the small ones. Add the '+size+(large===2?'s.':'.');
+   if(large===2&&n===10+loose)return 'There are two 100s. Did you use both?';
+   if(n===10*large)return 'Now add the '+word+' beside the pack'+(large===2?'s.':'.');
+   return n+' × '+unit+' = '+(n*unit)+'. That’s '+(n<answer?'too little':'too much')+' power.';
+ }
+ function restore(s){
+   if(!s||s.v!==1||!Array.isArray(s.loose)||s.loose.length!==3||new Set(s.loose).size!==3||
+     !s.loose.every(x=>Number.isInteger(x)&&x>=1&&x<=4)||!Array.isArray(s.attempts)||s.attempts.length!==3||
+     !Array.isArray(s.viewed)||s.viewed.length!==3||typeof s.input!=='string'||!/^(0|[1-9][0-9]{0,2})?$/.test(s.input))return null;
+   const d=make(s.loose.slice());
+   for(let i=0;i<3;i++){
+     const list=s.attempts[i];
+     if(!Array.isArray(list))return null;
+     for(const a of list){
+       if(!a||!Number.isInteger(a.n)||a.n<0||a.n>999||d.stage!==i||d.won)return null;
+       if(a.seen&&!d.viewed[i])act(d,'open');
+       for(const digit of String(a.n))act(d,digit);
+       act(d,'send');
+     }
+     if(d.stage!==i)continue;
+     if(s.viewed[i]&&!d.viewed[i]&&!d.won)act(d,'open');
+     if(!d.won&&d.opened!==s.opened&&i===s.stage)act(d,'open');
+     // Once solved the window is only a record of the child's choice.
+     if(d.won&&i===s.stage&&d.viewed[i]&&typeof s.opened==='boolean')d.opened=s.opened;
+     if(i<s.stage)act(d,'next');
+   }
+   if(!s.checked&&!d.won){act(d,'clear');for(const digit of s.input)act(d,digit)}
+   return Object.keys(d).every(k=>JSON.stringify(d[k])===JSON.stringify(s[k]))?d:null;
+ }
+ return {robots,current,example,fresh,act,note,restore};
+})();
+if(typeof module==='object'&&module.exports)module.exports=GMQSwap;
+
+// Original workshop characters. The appliance and the robot react to the same state.
+function swapArt(){
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const palettes=[['#ffef9a','#ffac29','#b9582a'],['#a4fcff','#42b4ed','#3052ac'],['#ffa9bb','#eb548a','#963976']];
+ function robot(i,on){
+   const [light,mid,shade]=palettes[i],shine=on?'#9dffdb':'#9cb6ca';
+   const lamp='<path d="M114 61V30" stroke="#3a5379" stroke-width="10"/>'+
+     (on?'<circle cx="114" cy="26" r="46" fill="url(#sxGlow)"/>'+many(8,k=>'<path d="M114 4v-6" transform="rotate('+45*k+' 114 26)" stroke="#ffe986" stroke-width="3" stroke-linecap="round"/>'):'')+
+     '<circle cx="114" cy="26" r="15" fill="'+(on?'#fff896':'#506780')+'" stroke="#192f52" stroke-width="4"/><path d="M106 24q1 -6 7 -6" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>';
+   const fan='<path d="M114 57V28" stroke="#374c70" stroke-width="8"/><g class="'+(on?'sxSpin':'')+'">'+
+     many(4,k=>'<path transform="rotate('+90*k+' 114 26)" d="M114 26Q84 2 111 4Q125 4 114 26" fill="'+(on?'#8fffd2':'#c3e4ff')+'" stroke="#15314b" stroke-width="2"/>')+
+     '<circle cx="114" cy="26" r="6" fill="#ffc754" stroke="#163b65" stroke-width="3"/></g>';
+   const radio='<path d="M81 60 66 20M149 60 164 20" stroke="#a2cfff" stroke-width="6"/>'+
+     many(2,k=>'<circle cx="'+(66+98*k)+'" cy="20" r="8" fill="'+(on?'#92ffc5':'#feb585')+'" stroke="#293051" stroke-width="3"/>')+
+     (on?many(3,k=>'<path d="M'+(100-7*k)+' '+(35-8*k)+'q'+(14+7*k)+' -12 '+(28+14*k)+' 0" stroke="#a1ffd2" stroke-width="4" stroke-linecap="round" fill="none"/>'):'');
+   const eye=x=>on?'<path d="M'+(x-9)+' 87q9 -18 18 0" fill="none" stroke="'+shine+'" stroke-width="6" stroke-linecap="round"/>':
+     '<ellipse cx="'+x+'" cy="83" rx="7" ry="10" fill="#b4efff"/><circle cx="'+(x-2)+'" cy="80" r="2.5" fill="#fff"/>';
+   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5 228 199" aria-hidden="true">'+
+    '<defs><linearGradient id="sxShell" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="'+light+'"/><stop offset=".53" stop-color="'+mid+'"/><stop offset="1" stop-color="'+shade+'"/></linearGradient>'+
+    '<linearGradient id="sxScreen" x1=".4" y1="0" x2=".55" y2="1"><stop stop-color="#102943"/><stop offset="1" stop-color="#154a65"/></linearGradient>'+
+    '<radialGradient id="sxGlow"><stop stop-color="#fff698"/><stop offset="1" stop-color="#ffb100" stop-opacity="0"/></radialGradient></defs>'+
+    '<ellipse cx="113" cy="179" rx="80" ry="9" fill="#050e29" opacity=".68"/>'+
+    [lamp,fan,radio][i]+
+    many(2,k=>'<g transform="'+(k?'translate(228 0) scale(-1 1)':'')+'">'+
+       '<rect x="63" y="145" width="40" height="34" rx="14" fill="#122842" stroke="#567597" stroke-width="3"/>'+
+       '<path d="M70 123Q33 136 44 155" stroke="#1c3350" stroke-width="17" fill="none"/>'+
+       '<path d="M70 121Q33 134 44 153" stroke="#96b7d6" stroke-width="7" fill="none"/>'+
+       '<circle cx="44" cy="153" r="14" fill="url(#sxShell)" stroke="#132349" stroke-width="4"/>'+
+       '<rect x="31" y="67" width="31" height="40" rx="13" stroke="#122746" stroke-width="4" fill="url(#sxShell)"/></g>')+
+    '<rect x="64" y="101" width="100" height="62" rx="24" fill="url(#sxShell)" stroke="#142446" stroke-width="5"/>'+
+    '<rect x="79" y="128" width="70" height="23" rx="8" fill="#102845" stroke="'+light+'" stroke-width="2"/>'+
+    many(4,k=>'<rect x="'+(85+k*15)+'" y="133" width="12" height="13" rx="3" fill="'+(on?'#7ef9bb':'#496784')+'"/>')+
+    '<rect x="43" y="42" width="142" height="82" rx="'+[32,21,39][i]+'" fill="url(#sxShell)" stroke="#0f2440" stroke-width="5"/>'+
+    '<path d="M63 52Q72 47 96 49" stroke="white" fill="none" stroke-width="4" stroke-linecap="round" opacity=".72"/>'+
+    '<rect x="55" y="57" width="118" height="55" rx="24" fill="url(#sxScreen)" stroke="#162746" stroke-width="4"/>'+
+    '<path d="M59 86Q57 62 83 61H130L106 78Z" fill="#558bb5" opacity=".31"/>'+
+    eye(84)+eye(144)+'<path d="M106 93q8 '+(on?11:4)+' 16 0" stroke="#b3faff" fill="none" stroke-width="3.8" stroke-linecap="round"/>'+
+    '<path d="M66 96h7m82 0h7" stroke="#ff97a5" stroke-width="4" stroke-linecap="round" opacity=".86"/></svg>';
+ }
+ return {robot};
+}
+
+function mountSwap(parent,d,persist){
+ const M=GMQSwap,art=swapArt(),doc=window.document;
+ function add(p,t,cls,text=''){
+   const a=doc.createElement(t);a.className=cls;a.textContent=text;p.append(a);return a;
+ }
+ const root=add(parent,'section','sx');
+ const speech=window.speechSynthesis;
+ let speaking=false,manual=false;
+ function stop(){if(speaking)speech.cancel();speaking=false}
+ function read(){
+   stop();
+   const u=new SpeechSynthesisUtterance([...root.querySelectorAll('[data-say]')].map(a=>a.dataset.say||a.innerText).join('. '));
+   u.rate=.88;u.lang='en';speech.speak(u);speaking=true;
+ }
+ function line(p,cls,text,voice=''){
+   const a=add(p,'div',cls,text);a.dataset.say=voice;return a;
+ }
+ function act(key){
+   if(key==='read')return read();
+   stop();
+   if(key==='manual'||key==='back')manual=key==='manual';
+   else{
+     M.act(d,key);
+     persist();
+   }
+   render();
+ }
+ function btn(p,key,text,cls=''){
+   const b=add(p,'button',cls,text);b.type='button';b.dataset.swap=key;
+   b.onclick=()=>act(key);
+   return b;
+ }
+ function battery(p,n,mini=false){
+   return add(p,'span','sxCell sxV'+n+(mini?' sxMini':''),String(n));
+ }
+ function paper(){
+   const p=add(root,'div','sxPaper');
+   line(p,'sxQuestion','With real blocks');
+   const c=M.current(d);
+   line(p,'','Use real blocks with a partner.');
+   line(p,'sxExplain','Build '+[...Array(c.large).fill(c.size),...Array(c.loose).fill(c.unit)].join(' + ')+'.');
+   line(p,'','Can you show the same power using only the smaller blocks? Swap jobs and try another number.');
+   line(p,'','Show your teacher both ways. You can stop here.');
+   btn(p,'back','Back to the robot','sxGold');
+ }
+ function scene(p,c){
+   const bay=add(p,'div','sxBay');
+   const bot=add(bay,'div','sxBot');bot.innerHTML=art.robot(d.stage,d.won);
+   const talk=add(bay,'div','sxSpeech');
+   line(talk,'sxName',c.name);
+   const b=c.unit===1?'ones':'tens';
+   const ask=c.large===2?'Both 100s are too big. I need tens!':'My '+c.size+' won’t fit. I need '+b+'!';
+   line(talk,'sxVoice',d.won?'Thanks! My '+c.part+' works!':ask,c.large===2&&!d.won?'Both hundreds are too big. I need tens!':'');
+   const pack=add(p,'div','sxPack');
+   line(pack,'sxLabel',c.name+'’s batteries');
+   const row=add(pack,'div','sxBatteries');
+   row.dataset.say=[...Array(c.large).fill(c.size),...Array(c.loose).fill(c.unit)].join(' plus ');
+   const expanded=d.opened&&!d.won;
+   for(let j=0;j<c.large;j++){
+     if(!expanded){battery(row,c.size);continue}
+     // Transform each large pack in its place. For two hundreds use
+     // two labelled bundles rather than displaying twenty loose cells.
+     const group=add(row,'span','sxGroup');
+     if(c.large===1){
+       for(let i=0;i<2;i++){
+         const five=add(group,'span','sxFive');
+         for(let k=0;k<5;k++)battery(five,c.unit,true);
+       }
+     }else add(group,'span','sxBands');
+     add(group,'strong','sxKey','10 '+b);
+   }
+   if(expanded)add(row,'b','sxPlus','+');
+   const small=add(row,'div','sxLoose');
+   for(let j=0;j<c.loose;j++)battery(small,c.unit);
+   if(!d.won){
+     const look=btn(pack,'open',expanded?'Close the pack'+(c.large===2?'s':''):c.large===2?'Open both 100s':'Open the '+c.size,'sxLook');
+     look.setAttribute('aria-expanded',String(expanded));
+   }
+ }
+ function solve(p,c){
+   const b=c.unit===1?'ones':'tens';
+   const head=add(p,'div','sxAsk');
+   line(head,'sxQuestion','How many '+b+' in all?','How many '+b+' give the same power?');
+   const out=add(head,'output','sxAmount',d.input||'?');
+   out.setAttribute('aria-label','Number of batteries');
+   if(d.input)out.dataset.say='You chose '+d.input;
+   const note=line(p,'sxNote'+(d.checked?' sxMiss':''),M.note(d));
+   note.setAttribute('role','status');
+   const keys=add(p,'div','sxPad');
+   for(const digit of '1234567890')btn(keys,digit,digit);
+   const bar=add(p,'div','sxBar');
+   btn(bar,'erase','⌫').setAttribute('aria-label','Erase a digit');
+   btn(bar,'send','Send power','sxGold').disabled=!d.input||d.checked;
+ }
+ function win(p,c){
+   const title=line(p,'sxQuestion',c.win);
+   title.setAttribute('role','status');
+   const sum=add(p,'div','sxSummary');
+   const word=c.unit===1?'ones':'tens';
+   line(sum,'sxProof',c.answer+' '+word+' = '+c.power+' units');
+   const parts=[...Array(c.large).fill(c.unit===1?'10 ones':'10 tens'),c.loose+' more'];
+   line(sum,'sxExplain',parts.join(' + '));
+   if(d.done)line(p,'sxFinish','All three robots are ready!');
+   else btn(p,'next','Meet '+M.robots[d.stage+1].name+' →','sxGold');
+ }
+ function render(){
+   const focus=doc.activeElement?.dataset.swap;
+   root.replaceChildren();
+   root.classList.toggle('sxDone',d.done);
+   root.classList.toggle('sxExpanded',d.opened&&!d.won&&!manual);
+   const bar=add(root,'div','sxHead');
+   add(bar,'strong','',d.done?'✓ 3 of 3 ready':'Robot '+(d.stage+1)+' of 3');
+   if(!manual&&!d.won)btn(bar,'manual','Real blocks');
+   if(speech)btn(bar,'read','Read to me');
+   if(manual)paper();
+   else{
+     const c=M.current(d),wrap=add(root,'div','sxWrap');
+     scene(add(wrap,'div','sxVisual'),c);
+     const side=add(wrap,'div','sxSide');
+     if(d.won)win(side,c);else solve(side,c);
+   }
+   if(focus)root.querySelector('[data-swap="'+focus+'"]')?.focus({preventScroll:true});
+ }
+ root.addEventListener('keydown',e=>{
+   if(manual||d.won||e.metaKey||e.ctrlKey||e.altKey)return;
+   if(/^[0-9]$/.test(e.key)||e.key==='Backspace'){
+     e.preventDefault();act(e.key==='Backspace'?'erase':e.key);
+   }
+ });
+ render();return {stop};
+}
+
+const key='gmq-power-swap-01',box=document.getElementById('closeLook'),again=document.getElementById('again');
+let model,desk;
+try{model=GMQSwap.restore(JSON.parse(localStorage.getItem(key)))}catch{}
+function start(d){
+ model=d;desk?.stop();box.replaceChildren();
+ function save(){again.hidden=!model.done;try{localStorage.setItem(key,JSON.stringify(model))}catch{}}
+ desk=mountSwap(box,model,save);save();
+}
+start(model||GMQSwap.example());again.onclick=()=>start(GMQSwap.fresh());
+</script></html>

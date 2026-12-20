@@ -1,21 +1,23 @@
-// The partner bench is a guest exercise. Existing classroom and teacher routes are separate.
+// A separate trial. Legacy powerBench work is never converted into robot answers.
 let powerBenchView;
-const powerPlan=s.powerBench=GMQAllocation.restore(s.powerBench)||GMQAllocation.fresh();
+const powerPlan=s.powerSwap=GMQSwap.restore(s.powerSwap)||GMQSwap.example();
 function powerBenchFace(){
- const glow=powerPlan.done?'#80ffd4':'#468396';
- return rect(1,3,98,94,'#122544',9,glow,3)+
-   rect(7,10,86,35,'#091c31',4)+
-   many(4,i=>rect(11+21*i,17,14,21,['#ffc356','#67baff','#6de6ac','#ff869d'][i],3))+
-   many(4,i=>rect(9,50+i*10,82,7,'#29485e',2)+rect(11,51+i*10,8,5,powerPlan.trays[i].some(Boolean)?'#ffcf60':glow,2)+
-     many(4,k=>powerPlan.trays[i][k]?rect(25+16*k,51+i*10,12,5,['#ffc356','#67baff','#6de6ac','#ff869d'][k],1):''));
+ const n=powerPlan.stage+Number(powerPlan.won);
+ return rect(1,3,98,94,'#102741',10,'#749bbd',3)+
+    rect(8,11,84,56,'#215171',7)+
+    rect(25,21,50,39,'#ffbd52',11,'#ffe38e',2)+
+    rect(30,28,40,23,'#0b2641',8)+
+    circle(40,38,4,ice,'none')+circle(60,38,4,ice,'none')+
+    many(3,i=>rect(12+i*27,76,21,10,i<n?'#91ffd6':'#455e7d',4));
 }
 function inspectAllocation(){
  const d=powerPlan;
- say(d.done?'All four systems have power. The blocks are still in their rows.':
-   'This bench has 4,460 units of power. Share them across the ship. You can work with a partner.',[
-   [d.done?'Look back':d.moves.length?'Keep building':'Use the bench',()=>{
-     say('Power the ship');
-     powerBenchView=mountAllocation(panel(),d,()=>{
+ const started=d.stage||d.input||d.viewed[0]||d.attempts[0].length;
+ say(d.done?'Pip, Bo and Dot are ready to work again.':
+   'The big batteries won’t fit these robots. Can you swap them for smaller ones with the same power?',[
+   [d.done?'Look back':started?'Keep helping':'Help the robots',()=>{
+     say('Battery swap');
+     powerBenchView=mountSwap(panel(),d,()=>{
        save();drawFurniture('power',host.engine.roomEls.ks_power);
      });
    },true],leave]);

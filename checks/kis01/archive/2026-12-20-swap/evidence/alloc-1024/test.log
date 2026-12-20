@@ -1,0 +1,11 @@
+room dock
+room nav
+room nav
+room power
+room nav
+room power
+room power
+room power
+Attempts [[{'n': 4, 'seen': False}, {'n': 13, 'seen': True}], [{'n': 120, 'seen': False}, {'n': 12, 'seen': True}], [{'n': 11, 'seen': False}, {'n': 21, 'seen': False}]] room and reload, completed review
+room nav
+PASS alloc
