@@ -8,9 +8,9 @@ def play(p,opts):
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey in ('shuttle','share','waves') else
+    p.set_default_timeout(60000 if opts.journey in ('shuttle','share','waves','cargo') else
                           20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle','share','waves') else 45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle','share','waves','cargo') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -44,6 +44,11 @@ def play(p,opts):
         p.get_by_role('button',name=name,exact=True).tap()
         p.wait_for_timeout(350)
         assert not errors,errors
+    def cargo_total(value):
+        if p.locator('.cl').count():
+            for digit in str(value):p.locator(f'.cl [data-unit="{digit}"]').tap()
+        else:p.locator('#actions input').fill(str(value))
+        btn('Weigh')
     def finish_text():
         for _ in range(5):
             if not e('READ.open'):return
@@ -121,7 +126,61 @@ def play(p,opts):
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='shuttle':
+        if opts.journey=='cargo':
+            def pick(*ids):
+                for i in ids:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            def total(n):
+                cargo_total(n)
+            if opts.prior:
+                go('mess')
+                if opts.out:
+                    (opts.out/'dining-shell.svg').write_text(e("decodeURIComponent(window.stationRooms.mess.split(',')[1])"))
+                go('survey');go('mess');go('engine');go('mess');go('dock')
+                go('nav');touch('cargo');photo('empty')
+                pick(5,7,0,2,3,6,9);total(27);photo('right')
+                print('27 tons',e('document.querySelector("#msg").innerText'))
+                total(30);photo('wrong')
+                pick(2,1);photo('swap')
+                assert p.locator('#actions input').input_value()=='30'
+                btn('Weigh');check('!rehearsal.story.loaded');photo('29')
+                pick(0,4);btn('Weigh');check('rehearsal.story.loaded')
+                photo('sent')
+                print('PASS reproduced reusing the same 30 across two exchanges')
+            else:
+                go('nav');touch('cargo')
+                earlier=e('[S.cadet,S.ship,S.cards,S.parts,S.launched,rehearsal.story.shieldPractice]')
+                def snapshot(label):
+                    check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                    check('Array.from(document.querySelectorAll(".cl button")).filter(b=>b.offsetWidth).every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)')
+                    photo(label)
+                pick(5,7,0,2,3,6,9)
+                if opts.previous:
+                    p.locator('#actions input').fill('27');photo('draft')
+                    btn('Leave');opts.previous=None;p.reload(timeout=120000);reset();room('nav');touch('cargo')
+                    assert p.locator('#cl-total').inner_text()=='27'
+                    btn('Weigh')
+                else:
+                    total(30);snapshot('wrong');total(27)
+                snapshot('right')
+                assert 'Yes, 27 tons!' in p.locator('.sr-feedback').inner_text()
+                pick(2,1);snapshot('change')
+                assert p.locator('#cl-total').inner_text()=='?'
+                btn('Weigh');check('!rehearsal.story.loaded')
+                btn('Help');snapshot('help')
+                p.locator('.cl [data-unit="2"]').tap()
+                btn('Leave');go('dock');p.reload(timeout=120000);reset();go('nav');touch('cargo')
+                snapshot('resume')
+                assert p.locator('#cl-total').inner_text()=='2'
+                assert '27 − 5 + 7' in p.locator('.cl-swap').inner_text()
+                total(9);snapshot('second')
+                assert 'Yes, 29 tons!' in p.locator('.sr-feedback').inner_text()
+                pick(0,4);snapshot('ready')
+                assert '29 − 3 + 4' in p.locator('.cl-swap').inner_text()
+                total(30);check('rehearsal.story.loaded');photo('loaded')
+                assert earlier==e('[S.cadet,S.ship,S.cards,S.parts,S.launched,rehearsal.story.shieldPractice]')
+                print('PASS measured load, changes, resume, two swaps and separate progress')
+            go('power')
+        elif opts.journey=='shuttle':
             import math
             def state():return e('rehearsal.story.shuttleRepair')
             def pad():
@@ -288,10 +347,10 @@ def play(p,opts):
             photo('partly-lit');btn('Back to Launch Bay')
             go('nav');touch('nav_power');photo('locked')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
-            p.locator('#actions input').fill('29');btn('Weigh');photo('mistake')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            cargo_total(29);photo('mistake')
             check('!rehearsal.story.loaded')
-            p.locator('#actions input').fill('30');btn('Weigh');photo('loaded')
+            cargo_total(30);photo('loaded')
             check('rehearsal.story.loaded')
             go('power');identity()
             from time import monotonic
@@ -1336,8 +1395,8 @@ def play(p,opts):
             touch('nav_power');room('nav')
             check('!rehearsal.story.loaded')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
-            p.locator('#actions input').fill('30');btn('Weigh')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');photo('dark')
             prior=e('[rehearsal.story.powerSwap,rehearsal.story.radioCrew,rehearsal.story.powerWires]')
@@ -1401,8 +1460,8 @@ def play(p,opts):
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
-            p.locator('#actions input').fill('30');btn('Weigh')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');photo('dark')
             def fits():
@@ -1491,8 +1550,8 @@ def play(p,opts):
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
-            p.locator('#actions input').fill('30');btn('Weigh')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');photo('dark')
             def board(action='Keep practising'):
@@ -1578,9 +1637,8 @@ def play(p,opts):
             touch('cargo')
             photo('cargo')
             # Food, filters, science, radio, parts, cells and charts.
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
-            p.locator('#actions input').fill('30')
-            btn('Weigh')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');go('nav');go('launch')
             touch('drones');check('rehearsal.story.cannon.lit[0]===0')
@@ -1647,8 +1705,8 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
-    args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
+    args.add_argument('journey',choices=['cargo','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('--prior',action='store_true',help='Use the earlier wrench or cargo controls for comparison')
     args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)

@@ -29,6 +29,8 @@ def build(client=None,images=IMAGES,arrival=False):
     drawing+=(repair/'repair.css').read_text()
     grid=here.parent/'shield/grid'
     drawing+=(grid/'grid.css').read_text()
+    lift=here.parent/'navigation/cargo'
+    drawing+=(lift/'lift.css').read_text()
     field=here.parent/'shield/asteroids'
     drawing+=(field/'field.css').read_text()
     practice_lock=here.parent/'weapons/lock'
@@ -79,6 +81,12 @@ def build(client=None,images=IMAGES,arrival=False):
       querySelector:q=>root.querySelector(q),createElement:t=>window.document.createElement(t)};
     """
     source_js='\n'.join((story/f).read_text() for f in ('rooms.js','art.js','lock.js','story.js'))
+    # Replace the paper trolley with the shared playable scale. Leave the
+    # original picture study intact for comparisons.
+    a=source_js.index('const crates=')
+    b=source_js.index("$('reset').onclick",a)
+    source_js=source_js[:a]+(here/'cargo.js').read_text()+source_js[b:]
+    adapter+='\n'+'\n'.join((lift/f).read_text() for f in ('model.js','crates.js','desk.js'))
     for old,new in [
       ('...photos,leave]',"...photos,['Scout’s photo',askBeaAboutSignal],leave]"),
       ('spec=definition()', 'spec=withWorkshop(definition())'),
