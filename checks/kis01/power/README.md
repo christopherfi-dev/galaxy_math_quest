@@ -1,6 +1,6 @@
 # Power Bay • What can a pilot do without a hint?
 
-**New in the walk** · [Power Allocation](bench/README.md) at 4b85678. The bench supports a single player or two pilots taking turns, with a separate real-block activity. The earlier studies below are historical.
+**Current trial** · [Battery swap](swap/README.md) replaces the four digital rows. Keep the small numbers and a chance to open a group. The earlier studies below are historical.
 
 **In the walk** · [Wire the landing lights](WIRING.md) keeps two related numbers and unfinished connections from the [earlier selection trial](CIRCUIT.md). The six-wire variation with zeroes below is a separate proposal.
 
@@ -22,7 +22,7 @@ These are staging proposals. Keep a clear path back to Navigation, two standing 
 | Power Allocation | Two seats, a limited set of base-ten blocks and four system trays. Preserve the partner or digital route. | The charging rack beside the bench can check ordering before thousands and block exchanges complicate the work. |
 | Emergency Power | A reserve, a life-support bin and an air pump. Read the blocks, exchange when necessary and keep the actual remainder. | Test the gauge in both directions. The pump readings are a separate drill. Never overwrite the remaining blocks. |
 
-Retain the original 4,460-unit allocation. Engine Core needs 1,237, Navigation 1,193, Shield 1,097 and Weapons 933. Keep the two thousands, 22 hundreds, 24 tens and 20 ones. One group must make a thousand with ten hundreds. No partner should have to repeat the physical exercise after teacher confirmation. The study does not run that exercise.
+The [4,460-unit partner bench](bench/README.md) is retained for reference. Marc’s classroom observations supersede the earlier proposal to use the same supply digitally.
 
 ## Try three short decisions
 

@@ -219,7 +219,7 @@ Keep the first board solved, preserve the second board’s wires, and restore th
 | What the child sees | What they can do |
 |---|---|
 | Circuit board | Choose one wire per place. Restore round, number, wire order and selections. Later try an empty place or repeated digit. |
-| Partner bench | Build 1,237, 1,193, 1,097 and 933 with the limited blocks. Use all 4,460 units. Keep the physical partner activity. |
+| Robot panel | [Battery swap](../../power/swap/README.md). Exchange the large batteries for smaller ones of equal total value. Real blocks with a partner remain an option. |
 | Emergency cells | Read the reserve. Exchange blocks without changing value. Send exactly what life support needs. |
 | Wired battery | Listen to the hum. It is already connected. Leave the cells available beside it. |
 | Fuse box and floor plate | Use the spare fuse once. The room brightens. Lift the loose plate and let the pupil leave the chip. Keep the existing reward once. |

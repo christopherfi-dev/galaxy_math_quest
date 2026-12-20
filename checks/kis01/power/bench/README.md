@@ -1,5 +1,7 @@
 # Power the ship
 
+**Retired digital version.** See [Battery swap](../swap/README.md). The final row could be filled without calculating it. Marc also reported confusion with large piles and repeated tapping. Keep this page as a historical record.
+
 **Power Allocation · Power Bay · 20 December 2026 · Guest trial 4b85678**
 
 [Try the bench](../../archive/2026-12-20-power/Power-Bench.html) · [Walk the station](../../archive/2026-12-20-power/KIS-Power-Bench.html) · [Rebuild and test](../../connected/README.md#rebuild-the-local-walk) · [KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

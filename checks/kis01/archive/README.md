@@ -100,6 +100,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Design](../power/bench/README.md) · [Practice](2026-12-20-power/Power-Bench.html) · [Station](2026-12-20-power/KIS-Power-Bench.html) · [Earlier screens](2026-12-20-power/before/) · [Checks](2026-12-20-power/evidence/) · [Manifest](2026-12-20-power/files.tsv). At 4b85678 the bench preserves all three solutions. The original paragraph of four errors became feedback beside each system. Further phone checks caught the wrong row in the main prompt and a clipped exit. The bench leaves all four targets visible and retains the child's choice of how to make a thousand.
 
+## 20 December 2026 · Battery swap
+
+[Owner feedback and new trial](../power/swap/README.md) · [Practice](2026-12-20-swap/Battery-Swap.html) · [Station](2026-12-20-swap/KIS-Battery-Swap.html) · [Evidence](2026-12-20-swap/evidence/) · [Manifest](2026-12-20-swap/files.tsv). At 92ad50f the robot panel replaces the four-bin exercise in the guest. The old version accepted all leftovers in the last bin. The new version has a fresh supply for each robot and a pack the child can open.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).
