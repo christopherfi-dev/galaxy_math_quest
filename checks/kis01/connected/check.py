@@ -7,7 +7,7 @@ def play(p,opts):
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=opts.html.resolve()) if r.request.resource_type=='document' else r.abort())
-    p.set_default_timeout(20000 if opts.journey=='alloc' else 7200)
+    p.set_default_timeout(20000 if opts.journey in ('alloc','air') else 7200)
     p.goto('http://localhost:8964/flight/',timeout=45000)
     e=p.evaluate
     def photo(name):
@@ -1027,6 +1027,67 @@ def play(p,opts):
             assert e('S.cards.length')==cards
             btn('Back to the room');go('shield');go('dock')
             print('counts and choices',e('rehearsal.story.racks'))
+        elif opts.journey=='air':
+            cards=e('S.cards.length')
+            go('nav')
+            touch('nav_power');room('nav')
+            check('!rehearsal.story.loaded')
+            touch('cargo')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
+            p.locator('#actions input').fill('30');btn('Weigh')
+            check('rehearsal.story.loaded')
+            go('power');photo('dark')
+            prior=e('[rehearsal.story.powerSwap,rehearsal.story.radioCrew,rehearsal.story.powerWires]')
+            def state():return e('rehearsal.story.emergencyPower')
+            def fits():
+                for side in ['Width','Height']:
+                    check('document.querySelector("#closeLook").scroll'+side+'<=document.querySelector("#closeLook").client'+side+'+1')
+            def sizes(label):
+                if opts.width==390:
+                    for w,h in [(390,614),(768,1024),(1024,768),(390,844)]:
+                        p.set_viewport_size(dict(width=w,height=h));p.wait_for_timeout(270)
+                        photo(f'{label}-{w}x{h}');fits()
+            def open_air(label):
+                touch('blocks');btn(label)
+                check('document.querySelector("#closeLook").open')
+                fits()
+            def hit(*keys):
+                for k in keys:
+                    p.locator(f'[data-air="{k}"]').tap();fits()
+            open_air('Test spare power');photo('start')
+            hit(7,'send');photo('count')
+            hit(2,3,2,'send','break100');photo('wrong')
+            hit('break10',5,'send');sizes('extra')
+            hit(3);draft=state()
+            assert not draft['sent'] and draft['input']=='3'
+            btn('Back to the room');go('nav');go('power')
+            p.reload(timeout=65000);reset();room('power');open_air('Keep testing')
+            assert state()==draft
+            photo('resume');hit('send');photo('left')
+            assert state()['sent']==[dict(unit=1,load=[1,1,5])]
+            hit(1,1);draft=state()
+            btn('Back to the room');finish_text();photo('filter')
+            assert 'still off' in p.locator('#log').inner_text()
+            p.reload(timeout=65000);reset();room('power');open_air('Keep testing')
+            assert state()==draft
+            hit(7,'send','help');photo('help')
+            hit('break10','break100',5);sizes('pump')
+            hit('send');photo('done')
+            final=state()
+            assert final['stage']==6 and final['sent'][1]==dict(unit=10,load=[0,6,4])
+            assert not p.locator('[data-air=again]').count()
+            btn('Back to the room');finish_text();photo('lit')
+            assert 'ribbon is flying' in p.locator('#log').inner_text()
+            assert 'still off' not in p.locator('#log').inner_text()
+            check('!!document.querySelector("[data-prop=blocks] .airFan")')
+            p.reload(timeout=65000);reset();room('power');open_air('Look back')
+            assert state()==final
+            btn('Back to the room')
+            assert e('[rehearsal.story.powerSwap,rehearsal.story.radioCrew,rehearsal.story.powerWires]')==prior
+            assert e('S.cards.length')==cards
+            check('rehearsal.story.loaded&&!rehearsal.story.scanned')
+            go('nav')
+            print('Emergency Power',final['sent'],'gate, no early spend, two drafts, fan, full reload, other jobs and cards unchanged')
         elif opts.journey=='alloc':
             cards=e('S.cards.length')
             go('nav')
@@ -1279,7 +1340,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)

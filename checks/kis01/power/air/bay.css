@@ -1,0 +1,111 @@
+dialog#closeLook:has(.ap){width:min(1010px,98vw);max-height:99dvh;padding:13px 16px;background:linear-gradient(135deg,#123752,#07162a 76%)}
+#closeLook:has(.ap) #msg{display:none}
+#closeLook:has(.ap) .return{margin-top:8px}
+#closeLook:has(.apdone) .return{background:#ffda7b;color:#112440;width:100%}
+#closeLook .ap{font:650 19px/1.22 system-ui,sans-serif;color:#eff7ff;width:100%;--u:46px;--gap:12px;--pad:13px}
+.ap *{box-sizing:border-box}
+.apHead,.apAsk,.apStatus,.apCells,.apLot,.apBar,.apTen,.apChoice{display:flex;align-items:center;gap:8px}
+#closeLook .ap button{color:#f0f8ff;background:linear-gradient(#295677,#143252);border:1px solid #6893b2;border-radius:13px;min-height:46px;padding:9px 14px;font:750 18px/1.15 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#closeLook .ap button:focus-visible{outline:3px solid #ffdc7d;outline-offset:2px}
+#closeLook .ap button:active{filter:brightness(1.15)}
+#closeLook .ap button:disabled{opacity:.53;cursor:default}
+#closeLook .ap .apGold{background:linear-gradient(#fff2a6,#ffc352);color:#122744;box-shadow:0 3px #b46b2c;border-color:#fff0ae;font-size:21px;font-weight:820}
+.apHead{margin-bottom:var(--gap)}
+.apHead strong{margin-right:auto;color:#92ffe8;font-size:20px}
+#closeLook .apHead button{background:#0a253e;font-size:16px}
+.apBody{display:grid;grid-template-columns:1.13fr 1fr;gap:24px;align-items:center}
+.apVisual,.apSide,.apRack,.apUnpack{display:grid;gap:var(--gap);min-width:0}
+.apArt{overflow:hidden;border:1px solid #5e91af;border-radius:20px;background:#0a1b34}
+.apArt svg.airView{display:block;width:100%}
+.apStatus{justify-content:space-evenly;color:#b6cede;font-size:17px}
+.apStatus .lit,.apOK{color:#90ffcf}
+.apRack,.apUnpack{background:#091b32;border:1px solid #456d90;padding:var(--pad);border-radius:18px;gap:10px}
+.apLabel,.apCells,.apTen{justify-content:center;text-align:center}
+.apLabel{font-size:17px;color:#c1d9ec}
+.apCells{gap:14px}
+.apLot{gap:5px;justify-content:center}
+.apLot.apRows{display:grid;grid-template-columns:repeat(5,auto);gap:6px 4px}
+.apCell{display:grid;place-items:center;position:relative;flex-shrink:0;width:var(--u);height:calc(var(--u)*1.16);border-radius:9px;font-size:calc(var(--u)*.56);font-weight:900;letter-spacing:-.7px;color:#10233b;background:linear-gradient(110deg,#8dffe0,#36c9ae);border:2px solid #a6f5e3;box-shadow:inset 0 -5px #091c3b30,inset 0 3px #fff9,0 3px 5px #08102588}
+.apCell:before{content:"";width:44%;height:10%;position:absolute;bottom:100%;background:#c0dded;border-radius:3px 3px 0 0}
+.apB10{background:linear-gradient(110deg,#a2e6ff,#50a9ff);border-color:#ace3ff;width:calc(var(--u)*1.07)}
+.apB100{background:linear-gradient(110deg,#ffe992,#ffb247);border-color:#ffeca6;width:calc(var(--u)*1.4)}
+.apRows .apCell{width:calc(var(--u)*.85);height:calc(var(--u)*.9);font-size:calc(var(--u)*.48)}
+.apTen{gap:4px}
+.apTen .apCell{width:calc(var(--u)*.82);height:var(--u);font-size:calc(var(--u)*.49)}
+.apTen .apCell:nth-child(6){margin-left:8px}
+.apTen .apCell.picked{background:#ffdb73;border-color:#ffefa6;box-shadow:0 0 8px #ffd76177;transform:translateY(-3px)}
+.apTitle{font-size:clamp(24px,2.6vw,31px);line-height:1.13;font-weight:830;color:#ffe29b;letter-spacing:-.4px}
+.apText,.apNeed{font-size:clamp(19px,2.1vw,23px)}
+.apNeed{color:#a4fff0}
+.apAsk{justify-content:space-between}
+.apAmount{background:#091e37;color:#a9fff2;border:2px solid #5bdbc1;padding:6px 9px;font-weight:850;font-size:28px;text-align:center;min-width:3em;border-radius:13px}
+.apNote{display:grid;align-items:center;min-height:2.5em;font-size:18px;color:#b8e6fc}
+.apNote.apMiss{color:#ffce8c}
+.apPad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#closeLook .apPad button{font-size:26px;min-height:54px;padding:6px}
+#closeLook .ap button[aria-pressed=true]{background:#ffe08d;color:#10243d;border-color:#fff3be}
+.apBar{align-items:stretch;padding-bottom:3px}
+.apBar button:first-child{min-width:20%}
+.apBar button:last-child,.apChoice button{flex:1}
+#closeLook .apChoice button{display:grid;justify-items:center;gap:12px;padding:13px 4px}
+.apOK{font-size:23px;font-weight:850}
+@media(prefers-reduced-motion:no-preference){
+ .airFan{animation:apTurn 1.85s linear infinite}
+ @keyframes apTurn{to{transform:rotate(360deg)}}
+ .airFlag{transform-origin:0 0;animation:apWave .45s ease-in-out infinite alternate}
+ @keyframes apWave{from{transform:translate(514px,54px) rotate(-4deg)}to{transform:translate(514px,54px) rotate(6deg)}}
+ .apPop .apCell{animation:apExpand .32s ease-out}
+ @keyframes apExpand{from{opacity:.3;transform:scale(.6)}to{opacity:1;transform:none}}
+}
+@media(max-width:875px){
+ #closeLook .ap{--gap:9px;--pad:11px;--u:min(8vw,48px)}
+ .apBody{grid-template-columns:minmax(0,1fr);gap:var(--gap);max-width:585px;margin:auto}
+ .apNote{text-align:center}
+ .apdone .apSide,.apbreak .apSide{text-align:center}
+}
+@media(max-width:600px){
+ dialog#closeLook:has(.ap){padding:7px 8px}
+ #closeLook .ap{font-size:17px;--u:clamp(27px,8.4vw,39px);--gap:8px;--pad:9px}
+ .apHead{gap:5px}
+ .apHead strong{font-size:clamp(14px,4.2vw,19px)}
+ #closeLook .ap button{font-size:16px;min-height:44px;padding:6px 10px}
+ #closeLook .apHead button{font-size:14px;padding:6px 8px}
+ .apLot,.apCells{gap:4px}
+ .apCells{gap:7px}
+ .apRack,.apUnpack{border-radius:15px}
+ .apLabel,.apStatus{font-size:15px}
+ .apTen{gap:3px}
+ .apCell{border-radius:7px}
+ .apTen .apCell{font-size:15px}
+ .apStatus{gap:3px}
+ .apTitle{font-size:clamp(20px,5.6vw,25px)}
+ .apAmount{font-size:23px;padding:4px 7px}
+ .apText,.apNeed{font-size:18px}
+ .apNote{font-size:16px}
+ #closeLook .apPad button{font-size:22px;min-height:46px;padding:5px}
+ .apPad{gap:5px}
+ .apOK{font-size:20px}
+}
+@media(max-height:700px) and (max-width:875px){
+ #closeLook .ap{--gap:5px;--u:min(8vw,31px);--pad:5px}
+ .apArt{max-width:310px;justify-self:center;width:100%;border-radius:13px}
+ .apStatus,.apLabel{font-size:14px}
+ .apRack,.apUnpack{gap:6px}
+ .apText,.apNeed{font-size:16px}
+ .apTitle{font-size:19px}
+ .apNote{font-size:14px}
+ .apAmount{min-width:2.9em;font-size:21px;padding:3px}
+ #closeLook .apPad button{min-height:44px}
+ #closeLook:has(.ap) .return{margin-top:5px}
+}
+@media(min-width:876px) and (max-width:970px){
+ #closeLook .ap{--u:40px}
+}
+@media(max-height:700px) and (max-width:875px){
+ #closeLook .apload{--gap:4px;--pad:4px}
+ .apload .apRack{display:flex;justify-content:space-evenly;align-items:center}
+ .apload .apRack .apLabel{max-width:70px}
+ .apload .apArt{max-width:235px}
+ .apload .apStatus{font-size:13px}
+ #closeLook:has(.apload) .return{min-height:44px;padding:5px 10px}
+}

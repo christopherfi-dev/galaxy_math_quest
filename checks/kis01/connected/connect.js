@@ -43,6 +43,7 @@ function closeLook(){
  world.cancel();
  if(modal.open)modal.close();
  selected=null;clearPick();
+ leaveSpare();
 }
 modal.oncancel=e=>{e.preventDefault();closeLook()};
 closeButton.onclick=closeLook;
@@ -166,6 +167,7 @@ const connection={
    if(!selected && p.id==='model'){present(inspectModel);return true}
    if(!selected && p.id==='racks'){present(inspectRacks);return true}
    if(!selected && p.id==='board'){present(inspectCircuit);return true}
+   if(!selected && p.id==='blocks'){present(inspectSpare);return true}
    if(!selected && p.id==='alloc'){present(inspectAllocation);return true}
    if(!selected && (p.id==='battle'||p.id==='grid')){
      present(()=>inspectShield(p.id));return true;

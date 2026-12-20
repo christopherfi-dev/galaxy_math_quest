@@ -1,0 +1,34 @@
+power/swap/model.test.js
+PASS 4 pieces, 120 total units, missed second hundred, two kinds of evidence, resume and bad saves
+PASS 24 practice combinations, all guesses 0–250 at each robot, three independent responses required
+power/swap/crew.test.js
+PASS 120 orders, 24 finishes per robot, 406 units, retries, drafts, review, two calls, no premature credit
+PASS 24 replay variations, unaided responses, invalid saves rejected
+PASS 5 and 7 reserved in any order, no copied balance, optional last help, both splits in progress, invalid splits rejected
+power/wires.test.js
+✔ one legal wiring for every three-digit deal and the four-digit example (371.138014ms)
+✔ the same three values can be wrong, and undo keeps the third wire (15.854278ms)
+✔ a busy terminal cannot be stolen. A second tap cancels a loose end (2.852741ms)
+✔ migrate the old completed row and keep unfinished selections with no guessed endpoint (8.78597ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.917771
+connected/circuit-model.test.js
+✔ every three-digit board with distinct non-zero digits accepts exactly its own three place values (425.532103ms)
+✔ the two boards move two digits, use each label once and start unplugged (38.239977ms)
+✔ a wrong answer remains editable and later help stays separate (0.968822ms)
+✔ board two retains every intermediate selection, including an incorrect one (83.650999ms)
+✔ never derive completion from three selections or an invalid draft (8.178567ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 616.916118
