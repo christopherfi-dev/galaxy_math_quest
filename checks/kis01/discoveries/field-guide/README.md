@@ -190,7 +190,7 @@ Keep the route, fuel, trail and manifest. After loading, seven crates travel wit
 | What the child sees | What they can do |
 |---|---|
 | Fuel gauge | Fly five routes one stop at a time. Preserve the current leg, refill, landing and remaining fuel. |
-| Flight map | Trace the moves and keep each coordinate. Save the trail. An optional island print can turn without changing the route. |
+| Flight map | Plot each monthly photo from zero and keep the trail to the last photo. An optional island print can turn without changing the route. |
 | Trolley and lift | Both starred crates, seven total, exactly 30 tons. Accept all 11 loads. Ask what a swap will change before weighing. |
 | Chair and bolt | Sit, spin or push. The chair rolls to a stop. Offer the loose bolt where it fell. |
 | Drawer | The clipped key card opens the slot. A star chart remains until taken. Keep the contents independent of the lift. |

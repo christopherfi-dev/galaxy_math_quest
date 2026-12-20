@@ -38,7 +38,7 @@ These are proposed visible consequences for the existing task names and reasonin
 | Weapons | Ammo Count | Test paired fire, choose which racks need a spare and undo one. A lone shot turns the practice model. |
 | Weapons | Target Practice | Plan the next throw using the running score. Stop on an even total from 32 to 40 so both cannons share it. Preserve the physical activity. |
 | Navigation | Fuel Calculation | Track fuel at each stop. Compare the two possible landings and keep the chosen route. |
-| Navigation | Coordinate Plotting | Use the daily moves to locate a star that the ship can steer by. Save the child’s trail. |
+| Navigation | Coordinate Plotting | Trial [Scout’s monthly photos](navigation/signal/README.md). Plot each pair from zero to locate the last photo. Save the trail. Scout is still missing. |
 | Navigation | Cargo Load | Choose the supplies, weigh the lift and see the Power route clear. Keep the manifest for Voltara. |
 | Power | Circuit Connection | Pick wires by place value. Only the matching circuit powers the ship. |
 | Power | Power Allocation | With a partner, build the four exact system amounts using the limited set of blocks. Check that all 4,460 units are accounted for. |

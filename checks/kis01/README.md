@@ -1,6 +1,6 @@
 # KIS Station design notebook
 
-**Scout’s last photo at `6384244`** · [See the encounter](archive/2026-12-20-missing/Scout-Missing.html) · [Walk the station](archive/2026-12-20-missing/KIS-Scout-Missing.html) · [What do the coordinates tell us?](navigation/signal/README.md) · [Resume](TAKEOVER.md)
+**Scout’s last photo at `52df304`** · [Plot the photos](archive/2026-12-20-plot/Scout-Trail.html) · [Walk the station](archive/2026-12-20-plot/KIS-Scout-Trail.html) · [What do the coordinates tell us?](navigation/signal/README.md) · [Resume](TAKEOVER.md)
 
 **Fuel Calculation at `bf4c75e`** · [Try five routes](archive/2026-12-20-fuel/Fuel.html) · [Enter the station](archive/2026-12-20-fuel/KIS-Fuel.html) · [Comparison and pupil questions](navigation/fuel/README.md) · [Resume](TAKEOVER.md)
 
@@ -22,7 +22,7 @@ The first Engine Plugs walk at `a329bc7` added the ninth activity. The wiring wa
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At `6384244` **thirteen have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `52df304` **thirteen have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
 
 | Ship system | Working in the connected walk | Described in the walk |
 |---|---|---|

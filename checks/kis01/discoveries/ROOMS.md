@@ -26,7 +26,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 | Weapons · supply counter | Weapons · Ammo Count | “The cannons fire in pairs. Which racks need a spare?” Let the pilot undo one. |
 | Weapons · target wall | Weapons · Target Practice † | Keep the safe throwing line. “Add each hit. Stop on an even score from 32 to 40. Both ends count.” Try predicting the share before revealing it. |
 | Navigation · fuel gauge | Navigation · Fuel Calculation | “Try all five routes. Which one leaves the most fuel when you land?” Keep the choice of landing. |
-| Navigation · flight map | Navigation · Coordinate Plotting | “Follow the moves for each day. Mark where you stop. Where is the hidden star?” |
+| Navigation · flight map | Navigation · Coordinate Plotting | [Trial](../navigation/signal/README.md) · “Where did Scout see the ship? Each photo has two numbers. Use them to draw Scout’s path.” |
 | Navigation · trolley | Navigation · Cargo Load | “Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.” Retain all 11 valid loads. |
 | Power · wire board | Power · Circuit Connection | “Look at the number. Connect one wire for each place.” Keep the first board solved on return. |
 | Power · partner bench | Power · Power Allocation † | “You have 4,460 units. Work together. Can you give each system exactly what it needs?” Keep all four amounts and the limited blocks. |

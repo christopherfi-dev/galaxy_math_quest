@@ -1,6 +1,6 @@
 # Navigation Bay • Can the lift move?
 
-[Scout’s last photo](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-missing/KIS-Scout-Missing.html). Use the screen above the drawer to read Scout’s flight plan backwards from KIS. Mark the last photo location. The drone is still missing.
+[Scout’s last photo](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-plot/KIS-Scout-Trail.html). Use the screen above the drawer to plot each monthly photo from zero. Find where Scout saw the alien ship. The drone is still missing.
 
 [Fuel Calculation in this room](fuel/README.md) · [Open the fuel study](../archive/2026-12-20-fuel/KIS-Fuel.html). The lift study below describes Cargo Load.
 
@@ -21,7 +21,7 @@ The pilot, the trolley and the line are proposals. Keep the existing chair, bolt
 | A child notices | The decision belongs here | On return |
 |---|---|---|
 | A ship marker, a pump and a fuel gauge | Fly the five practice routes one leg at a time. Find the two possible landings and compare fuel left. | Resume the same flight. After success the selected route and remaining fuel stay visible. |
-| A star map with a movable marker | Follow the daily moves, record positions across then up and mark the hidden star. Undo a mark. | Keep the same chart, entries and trail. Light the marked star after confirmation. |
+| A star map and Scout’s last photo | Use each photo’s two numbers to plot a point, across then up. Join the points to find the last photo location. | Keep a lit column, retries and the plotted trail. The last star stays visible. |
 | A trolley at the Power door and a lift with seven spaces | Choose both required crates and five others. Add the weights. Change the load until the total is 30 tons. | Return to the same draft or see the exact seven on the ship and the four on the rack. The open route to Power belongs to this cadet. |
 
 **Door drawing brief.** Arrival is west. Launch is north, directly through a visible opening. Power is south on the map. Test a near-edge exit to Power with the lift to one side. The previous painted Power approach is on the right. Reconcile the map and the view before ordering art. Keep the chair and all cargo outside the approach to Launch. Walk from the chair, the scale and each entrance to the other doors and back, before and after loading. Compare Tally feet, turn, crossing and inside step at both zoom levels with a second cadet nearby. The sketch cannot settle the reported wall crossing.

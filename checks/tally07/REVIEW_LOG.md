@@ -1027,6 +1027,14 @@ Observe an unaided pupil interpreting the Day 4 clue on the first practice map. 
 
 ## 20 December 2026 | A flight plan is not evidence of arrival
 
-**KIS-03 stays open.** Marc clarified that Scout is missing and a future quest is only a possibility. The last build resolved two questions without authority by bringing the drone home and introducing a friendly pilot. [Trial 6384244](../kis01/navigation/signal/README.md) uses a planned route for the backwards calculation. Mark where the last photo was taken. Leave Scout’s fate and the ship’s intentions open. The ship silhouette is a study for a later Gemini painting.
+**KIS-03 stays open.** Marc clarified that Scout is missing and a future quest is only a possibility. The last build resolved two questions without authority by bringing the drone home and introducing a friendly pilot. [Trial 6384244](https://github.com/christopherfi-dev/galaxy_math_quest/blob/ff001b90a825c598b98ce927d3b256f9496f815c/checks/kis01/navigation/signal/README.md) uses a planned route for the backwards calculation. Mark where the last photo was taken. Leave Scout’s fate and the ship’s intentions open. The ship silhouette is a study for a later Gemini painting.
 
 [Touch evidence](../kis01/archive/2026-12-20-missing/evidence/) covers a saved partial pair, completed plans, a return to the map and a visit to Bea. Neither old ending can reappear through the activity. Ask an unaided pupil what the mark proves and what remains unknown. No classroom, physical iPad or independent verification. KIS-01 and KIS-02 remain open too.
+
+## 20 December 2026 | Why would a child tap that point?
+
+**KIS-03 stays open.** Marc could not see why a point was needed when (5, 5) already appeared on the chart. [We reproduced his (8, 3) case](../kis01/archive/2026-12-20-plot/before/matched-pair.jpg). The mark agreed with the two entries. An adult who knew the final move had to be reversed could work out (3, 4). An error about left or right gave the player no reason to perform that reversal. A scripted success had hidden this problem.
+
+[Trial 52df304](../kis01/navigation/signal/README.md) asks where Scout saw the ship. Each monthly photo supplies coordinates. The first pair of hints fades after two photos. A dot reveals a place and the trail joins them. A review of screenshots caught conflicting up and down instructions after a high tap and the plural “1 dots”. Both were corrected and [retested](../kis01/archive/2026-12-20-plot/evidence/). The private preview leaves Scout missing.
+
+A new Conductor should recover the failed action and its reason after compaction. Observe whether a child can explain the goal, choose the first tap, plot a later point from zero and describe the last photo without assuming a rescue. No pupil, physical device, independent review or owner acceptance yet. KIS-01 and KIS-02 stay open.

@@ -2,11 +2,17 @@
 
 ## Current Navigation walk · 20 December 2026
 
-[Scout’s last photo](navigation/signal/README.md) · [Practice](archive/2026-12-20-missing/Scout-Missing.html) · [Full walk](archive/2026-12-20-missing/KIS-Scout-Missing.html) · [Thirteen of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+[Scout’s last photo](navigation/signal/README.md) · [Practice](archive/2026-12-20-plot/Scout-Trail.html) · [Full walk](archive/2026-12-20-plot/KIS-Scout-Trail.html) · [Thirteen of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
 Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and role handoff at the same revision. Push and verify every deliverable. Owner-only authenticated Cloud previews are authorised. Verify the configured port and the served files. Preserve Star Map at `/`, Fuel at `/fuel/`, Scout’s last photo at `/signal/` and the current guest at `/station/`. No public or classroom change.
 
-**Story correction from Marc** · Scout is missing. The ship in the last photo must feel immense and unfamiliar. Use [the temporary silhouette and Gemini brief](navigation/signal/README.md) from 6384244. The flight plan is a proposed route to KIS. Mark the star where Scout took the photo. End there. Scout’s location, the crew, their motives and any search remain unknown. A later quest is only a possibility. The archived return, telescope and friendly pilot are superseded. Verify a pupil can distinguish the plan from what happened. Keep KIS-01–03, real hardware, independent review and editable KIS 07 recovery open.
+**After a context change, recover the reason for the work.** Marc could match a tap and entry at (8, 3) and still had no idea why he was being asked to move from (5, 5). See the [old phone case](archive/2026-12-20-plot/before/matched-pair.jpg). The build passed because the tester already knew to reverse a flight plan. Recheck the latest owner message, that counterexample and the [new screens](navigation/signal/README.md) before treating a summary as a design decision. Tally is the standard for exploration, agency and a world that reacts to the child.
+
+**Owner direction** · A monthly photo shows a huge alien ship approaching. Scout is missing. A search may happen later. Keep the [temporary ship and Gemini brief](navigation/signal/README.md#ship-image-for-gemini). Leave the ship’s occupants, intentions and Scout’s fate open.
+
+**Draft at 52df304** · Where did Scout see the ship? A pair of numbers on each photo gives a point to plot from zero. Each point adds to the visible path. The last star locates the photo. This change removes reverse movement and the keypad. The first practice pair is (3, 2), the second (8, 3). The station varies the points. This is the Conductor’s proposed repair. Marc has yet to accept it.
+
+**Current question** · Withhold the solution. What would a new player tap first and why? Can they plot photo 3 when the instructions fade? Do they know why Scout is still missing? Record the pupil’s explanation separately from the scripted results. Keep KIS-01–03, real hardware, independent review and editable KIS 07 recovery open.
 
 **Next proposed comparison** · [Power Allocation](discoveries/ROOMS.md) in Power Bay. Compare the existing limited blocks in KIS 07 with Tally before building. Keep each partner’s decisions and all four system amounts visible. The total is 4,460. Emergency Power also remains to be integrated.
 

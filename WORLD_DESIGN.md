@@ -15,6 +15,12 @@ Open `christopherfi-dev/galaxy_math_quest` on `codex/tally-build-07`. Use the cu
 
 Preserve Tally's walking, camera, doors, menus, reading time, help, Bag and recovery. Check refusal, interruption, reload, setbacks and return where applicable. Record missing shared behaviour explicitly. Keep room-specific stories, gates and clues in the world without forking the walker. The [KIS walk](checks/kis01/connected/README.md) shows how to assemble and test a study.
 
+### When a conversation is shortened
+
+Recover the last owner decision and a concrete example of what failed. Look at the actual player screen before opening the answer key. In one sentence each, describe what the child wants to discover, what they can see that suggests a first action and what changes because of their mathematics. Check a reasonable wrong action, then check what they can still do when help fades. Record any new assumptions as proposals.
+
+In [Scout’s case](checks/kis01/navigation/signal/README.md), a child could correctly plot and enter the same numbers and still be told to try again. The test already knew to reverse a flight plan. The player saw a point with no reason to move. Preserve examples like this alongside the passing tests. They explain why the next version exists.
+
 ## Repeat these five stages
 
 Work on one small interaction at a time. If a later check fails, return to the earliest decision that caused it. Keep the evidence of why it failed.

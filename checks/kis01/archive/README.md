@@ -86,7 +86,11 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 ## 20 December 2026 · Scout is missing
 
-[Story decision](../navigation/signal/README.md) · [Practice](2026-12-20-missing/Scout-Missing.html) · [Station](2026-12-20-missing/KIS-Scout-Missing.html) · [Gemini prompt](2026-12-20-missing/Gemini-Scout.txt) · [Evidence](2026-12-20-missing/evidence/) · [Checksums](2026-12-20-missing/files.tsv). Source and both builds at 6384244. Marc clarified that Scout is missing. The given moves describe a plan. The only location the child establishes is where Scout took the last photo. Keep a possible later search open. Older artwork and the pilot reveal are preserved solely as history.
+[Story decision](https://github.com/christopherfi-dev/galaxy_math_quest/blob/ff001b90a825c598b98ce927d3b256f9496f815c/checks/kis01/navigation/signal/README.md) · [Practice](2026-12-20-missing/Scout-Missing.html) · [Station](2026-12-20-missing/KIS-Scout-Missing.html) · [Gemini prompt](2026-12-20-missing/Gemini-Scout.txt) · [Evidence](2026-12-20-missing/evidence/) · [Checksums](2026-12-20-missing/files.tsv). Source and both builds at 6384244. Marc clarified that Scout is missing. The given moves describe a plan. The only location the child establishes is where Scout took the last photo. Keep a possible later search open. Older artwork and the pilot reveal are preserved solely as history.
+
+## 20 December 2026 · Where did Scout see the ship?
+
+[Reason for the change](../navigation/signal/README.md) · [Old phone case](2026-12-20-plot/before/matched-pair.jpg) · [Practice](2026-12-20-plot/Scout-Trail.html) · [Station](2026-12-20-plot/KIS-Scout-Trail.html) · [Evidence](2026-12-20-plot/evidence/) · [Checksums](2026-12-20-plot/files.tsv). At 52df304, plot the positions of monthly photos from zero and see the trail appear. Marc found the reversal from (5, 5) confusing. The old keypad could agree with the marked point while the game rejected both. Try the third photo without a demonstration. This trial is awaiting player feedback.
 
 ## Recover the files without this conversation
 
