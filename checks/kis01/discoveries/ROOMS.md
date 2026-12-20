@@ -6,7 +6,7 @@
 
 | Move | Reason to try it | What would make us move it back? |
 |---|---|---|
-| Shield Calibration to the ship cradle at Arrival | Fit the five groups around the actual hull. A child who stays with their ship can do real work immediately. | If the mat hides the locker, competes with naming or blocks two passing cadets, put it by the practice robot in Shield. |
+| Shield Calibration to the ship cradle at Arrival | The pad links to a damaged shuttle. A child can help another pilot while learning to protect their own ship. | If the mat hides the locker, competes with naming or blocks two passing cadets, put it by the practice robot in Shield. |
 | Engine Star Map to the Survey light table | A flight route past different stars determines how much cooling the engine needs. Keep Sal’s sample and the practice sky on separate surfaces. | If pupils mistake the sample for a required clue or cannot connect cooling to the engine, return the sky to Engine. |
 | Weapons Coding to a separate practice lock in Launch | Make use of the bare control area. A cannon test stand belongs beside flight checks. | If a pupil thinks pressing it launches the ship or believes the target wall requires the code, move it back to Weapons. |
 
@@ -16,7 +16,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 
 | Room and object | Part and job | Proposed line or action |
 |---|---|---|
-| Arrival · five-section mat by the cradle | Shield · Shield Calibration † | “Share all the tokens equally across the five sides. How many on each side?” |
+| Arrival · ship pad | Shield · Shield Calibration † | [Repair Shuttle 3](../shield/repair/README.md). “Shuttle 3 came through the asteroid belt. A rock hit its shield!” The sharing mat remains a separate choice. |
 | Shield · practice screen | Shield · Asteroid Field | “Each rock needs one shield cell. How many cells will stop this wave?” Try a formation with three in a row. |
 | Shield · lit sections | Shield · Energy Grid | Show the original total first. After damage, “One section broke. Share the same cells between the working sections.” Ask for each new share and the change. |
 | Engine · sockets | Engine Core · Engine Plugs | “Each socket needs a plug of the same shape. How many of each kind do we need?” |

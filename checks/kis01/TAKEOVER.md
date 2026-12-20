@@ -1,5 +1,15 @@
 # Take over KIS Station 07
 
+## Arrival Dock · 20 December 2026
+
+[Shuttle 3 and evidence](shield/repair/README.md) · [Repair alone](archive/2026-12-20-shuttle/Shuttle-3.html) · [Station](archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](archive/2026-12-20-shuttle/KIS-First-Day-Shield.html) · [History](archive/README.md)
+
+**Current guest.** [1fc54cd](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1fc54cda87857459d0281f544ed92f6b907d3242) plus its evidence on `codex/tally-build-07`. Read AGENTS.md. Keep private /station/ and /arrival/ with separate saves. The standalone /shield/ is another save. Preserve all other preview routes. The public games, classroom, shared engine and graduation rules are unchanged. Earlier entries below are historical.
+
+**Owner direction.** A pilot learns to repair a shield by helping a ship hit in the asteroid belt. The pilot taps the orange ship in Arrival, looks at the pad and chooses **Repair shield**. This is a remote repair of Shuttle 3. Keep the child's own name, ship and cadet. The five lights refer to five sections of one shield. The child redistributes the original 60, requests what is missing from 95 and sends the same amount to each section. A test, the pad and Jo give a visible result. Keep the 35-token mat as practice on the pad and retain its physical alternative. Energy Grid and Asteroid Field stay in Shield Bay.
+
+**Next observation.** Can a player explain why 12 each is even but still low, and what they are sending when they choose 7? Try an unprompted first visit and watch both a transfer and the decision to test. If the child is stuck, distinguish uncertainty about the taps from uncertainty about the quantities before changing the difficulty. The conspicuous crack can give away the first tap. The trial does not award a part. Keep KIS-01–03, physical iPad, learner evidence, graduation integration and the editable 07 package open.
+
 ## Launch Bay · 20 December 2026
 
 [Nia’s cannon test and checks](weapons/lock/README.md) · [Practice](archive/2026-12-20-cannons/Nias-Cannon-Test.html) · [Station](archive/2026-12-20-cannons/KIS-Cannons.html) · [First day](archive/2026-12-20-cannons/KIS-First-Day-Cannons.html) · [History](archive/README.md)

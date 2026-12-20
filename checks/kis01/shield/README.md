@@ -1,5 +1,7 @@
 # A practice flight in Shield Bay
 
+**20 December update** · The [Shuttle 3 repair](repair/README.md) takes place in Arrival Dock. It is a trial for Shield Calibration. The two activities in this room remain independent.
+
 [Download the whole walk](../archive/2026-12-19-shield/KIS-Shield.html) · [Source at 5b66d97](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5b66d976f24706a4d69d2fc5cace9055849808f1) · [Repeat the checks](../connected/README.md) · [Pictures and logs](../archive/2026-12-19-shield/evidence/)
 
 [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

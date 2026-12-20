@@ -1,3 +1,5 @@
+**Shuttle 3 · 1fc54cd** · [Arrival Dock comparison and checks](../../kis01/shield/repair/README.md) · [Handoff](../../kis01/TAKEOVER.md). Five lights belong to one shield. Preserve the old mat, the cadet's identity and both separate Shield Bay activities. Observe whether equal and full mean different things to the learner. KIS-01–03 remain open.
+
 **Launch Bay · 869d65e** · [Before and after](../../kis01/weapons/lock/README.md) · [Handoff](../../kis01/TAKEOVER.md). A player can unlock and later test the practice cannons. The old partial grid carries across. The blue door, launch and model remain separate. Keep the KIS opening, the Tally interaction standard and open KIS-01–03 observations. Next compare the five shield lights and five ship parts.
 
 **First day · a0884e1** · [Owner clarification and guest walk](../../kis01/connected/CADET_DAY.md) · [Handoff](../../kis01/TAKEOVER.md). Start with the cadet choice at KIS. The direct Tally start is for its demo. Carry the player's chosen identity forward, with the ship name optional. The reference still governs walking and discovery. Keep KIS-01–03 open.

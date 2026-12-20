@@ -1,5 +1,7 @@
 # What did you leave under your ship?
 
+**20 December update** · [Shuttle 3](../shield/repair/README.md) is the first choice on the pad. One shield has five sections. The earlier study below remains available from **Practise sharing** and retains its own progress. A green pad can reflect either activity. The repair status and Jo's reply distinguish the rescue.
+
 [Download the whole guest](../archive/2026-12-19-mat/KIS-Five-Lights.html) · [Source at 8540abb](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8540abb7b18ac50b9a7e310373fab2c2990f70d6) · [Repeat the checks](../connected/README.md) · [Pictures](../archive/2026-12-19-mat/evidence/)
 
 [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

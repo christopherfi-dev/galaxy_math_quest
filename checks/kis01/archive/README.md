@@ -130,6 +130,12 @@ The owner clarified that the chooser belongs at the start of KIS. Keep the curre
 
 [Build 869d65e](https://github.com/christopherfi-dev/galaxy_math_quest/commit/869d65e32bdcadf53e7d0ddf8e8d36e9763a6f43) · [Practice](2026-12-20-cannons/Nias-Cannon-Test.html) · [Walk](2026-12-20-cannons/KIS-Cannons.html) · [First day](2026-12-20-cannons/KIS-First-Day-Cannons.html) · [Review](../weapons/lock/README.md) · [Earlier layout](2026-12-20-cannons/before/) · [Checks](2026-12-20-cannons/evidence/) · [Manifest](2026-12-20-cannons/files.tsv)
 
+## 20 December 2026 · Shuttle 3
+
+[Build 1fc54cd](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1fc54cda87857459d0281f544ed92f6b907d3242) · [Repair](2026-12-20-shuttle/Shuttle-3.html) · [Station](2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](2026-12-20-shuttle/KIS-First-Day-Shield.html) · [Evidence](2026-12-20-shuttle/evidence/) · [Manifest](2026-12-20-shuttle/files.tsv) · [Design and reproduction](../shield/repair/README.md)
+
+The original mat supplied 35 tokens. Marc wanted the child to work out why that quantity was needed. One shuttle now stays in view while the player moves the existing 60 units, orders the difference to 95, distributes it and tests the shield. The old mat is still available under **Practise sharing**.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

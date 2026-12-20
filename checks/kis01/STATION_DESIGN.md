@@ -30,7 +30,7 @@ These are proposed visible consequences for the existing task names and reasonin
 |---|---|---|
 | Shield | Asteroid Field | Use rows and rocks per row to set protection for each practice wave. Show what one row covers. |
 | Shield | Energy Grid | Redistribute the same cells when a section breaks. Compare the old and new amounts per section. |
-| Shield | Shield Calibration | Share real tokens equally across five sections. Show the balanced shield after the teacher check. |
+| Shield | Shield Calibration | [Repair Shuttle 3](shield/repair/README.md) from Arrival. Balance 60 in five sections, request the amount missing from 95 and share it equally. Keep the real tokens and teacher check as an alternative. |
 | Engine Core | Engine Plugs | Count matching sockets. Let the child see each kind filled and the engine light come on. |
 | Engine Core | Heat Scan | Build bars from the pipe readings. Use the comparison to identify where cooling is needed. |
 | Engine Core | Star Map | [Choose a path](survey/README.md) using visible water costs. Work out how much water cools the engine. No painting required. |

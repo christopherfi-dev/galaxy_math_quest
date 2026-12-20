@@ -1,0 +1,7 @@
+PASS repair, test, reload and replay 390 844
+PASS repair, test, reload and replay 1024 768
+PASS repair, test, reload and replay 768 1024
+PASS repair, test, reload and replay 375 667
+PASS repair, test, reload and replay 320 568
+PASS repair, test, reload and replay 844 390
+PASS visible controls at least 44 px, no scrolling or overflow

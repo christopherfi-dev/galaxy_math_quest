@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Arrival Dock at 1fc54cd** · [Regular walk](../archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](../archive/2026-12-20-shuttle/KIS-First-Day-Shield.html) · [Repair, screenshots and test commands](../shield/repair/README.md). Tap the ship → Look at the pad → Repair shield. The **Practise sharing** choice still opens the old mat. The station remembers the selected section, moves and partial number inside the guest save.
+
 **Launch Bay at 869d65e** · [Regular walk](../archive/2026-12-20-cannons/KIS-Cannons.html) · [First day](../archive/2026-12-20-cannons/KIS-First-Day-Cannons.html) · [Separate practice and checks](../weapons/lock/README.md). Right from Arrival, then through the back door of Navigation. The lock belongs to the practice cannons. The player can return to test them after unlocking.
 
 **First day at a0884e1** · [Two openings and the station walk](CADET_DAY.md) · [Separate first visit](../archive/2026-12-20-first-day/KIS-First-Day.html) · [Existing station slot](../archive/2026-12-20-first-day/KIS-Station-Opening.html). Pick a cadet, hear the KIS story or Skip, and choose a ship name or Later. Open More → My ship to revisit either decision. The guest keeps the name and the cadet with the walking save. All 15 activities are still available.
