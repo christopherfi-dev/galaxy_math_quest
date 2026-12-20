@@ -1,5 +1,9 @@
 # A walk through KIS Station
 
+**Asteroid Field · 874bbc9** · [Design and evidence](../shield/asteroids/README.md) · [Four waves](../archive/2026-12-20-asteroids/Asteroid-Field.html) · [Station](../archive/2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](../archive/2026-12-20-asteroids/KIS-First-Day-Asteroids.html)
+
+Left screen in Shield Bay. The equipment and the nearby Energy Grid remain independent. The waves journey checks partial plans across reload and accepts the previous single-total guest with --previous. The arrays on the wall and at the desk share one model. Earlier entries follow.
+
 **Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](../shield/grid/CARGO.md) · [Both repairs](../archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](../archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](../archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)
 
 In Shield Bay, inspect the four rows. The first successful backup unlocks **Next ship** in the same simulator. Existing saves keep their first result. Test a partial cargo plan across a room exit and reload. The two repairs share one activity in both station walks. Earlier builds follow.

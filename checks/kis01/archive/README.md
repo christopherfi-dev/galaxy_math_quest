@@ -156,6 +156,12 @@ Marc wanted another opportunity to apply the idea independently. [Two ships](202
 
 [Station](2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html) · [Files and hashes](2026-12-20-cargo-grid/files.tsv) · [Screens and checks](2026-12-20-cargo-grid/evidence/) · [Design and reproduction](../shield/grid/CARGO.md)
 
+## 20 December 2026 · Asteroid Field
+
+[Build 874bbc9](https://github.com/christopherfi-dev/galaxy_math_quest/commit/874bbc9fb84c8af3c013fde188e46fd6b8583f12) preserves the original four formations. The previous screen displayed the last answer. The fourth wave now asks the pilot to change the shield shape with a fixed supply of 30 cells. Keep the earlier station for the upgrade check.
+
+[Four waves](2026-12-20-asteroids/Asteroid-Field.html) · [Station](2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](2026-12-20-asteroids/KIS-First-Day-Asteroids.html) · [Build hashes](2026-12-20-asteroids/files.tsv) · [Before and after](2026-12-20-asteroids/evidence/) · [Decisions, pupil prompt and checks](../shield/asteroids/README.md)
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

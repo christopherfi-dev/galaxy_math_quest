@@ -17,7 +17,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 | Room and object | Part and job | Proposed line or action |
 |---|---|---|
 | Arrival · ship pad | Shield · Shield Calibration † | [Repair Shuttle 3](../shield/repair/README.md). “Shuttle 3 came through the asteroid belt. A rock hit its shield!” The sharing mat remains a separate choice. |
-| Shield · practice screen | Shield · Asteroid Field | “Each rock needs one shield cell. How many cells will stop this wave?” Try a formation with three in a row. |
+| Shield · practice screen | Shield · Asteroid Field | [Asteroid Field](../shield/asteroids/README.md). “One shield cell stops one rock.” A cadet can charge the first three waves, leave and come back to reshape the shield for the last wave. |
 | Shield · lit sections | Shield · Energy Grid | [Energy Grid](../shield/grid/CARGO.md). “D needs repairs. Can we keep the shield on?” Count the original cells. Move them or enter a share, then set the backup dial. |
 | Engine · sockets | Engine Core · Engine Plugs | “Each socket needs a plug of the same shape. How many of each kind do we need?” |
 | Engine · pipes | Engine Core · Heat Scan | “Make a bar for each pipe.” Then ask for the greatest need and the difference in drops. A changed key remains an extension. |

@@ -1142,3 +1142,13 @@ The new question asks for the same value as exactly ten ones. The learner reads 
 **KIS-02 carryover.** A completed single-ship save opened the new job without a replay. A partial cargo plan and the finished result survived reloads. [Evidence](../kis01/archive/2026-12-20-cargo-grid/evidence/) covers both station walks, six simulated sizes and 52 passing rules and mechanics tests.
 
 **Still open.** Ask a learner what the dial changes. Observe whether they continue when one cell has gone to each row and three remain. Keep KIS-01–03 open for pupil and physical iPad review. Next check whether the two Asteroid Field formations of 30 invite reasoning or answer repetition.
+
+### KIS-03 | Can a cadet reuse the same shield?
+
+**20 December 2026 · [Asteroid Field at 874bbc9](../kis01/shield/asteroids/README.md).** The last two formations need the same amount of energy. In the [previous walk](../kis01/archive/2026-12-20-asteroids/evidence/before/390-row3.jpg) the result of 30 was visible above the next field. Copying the number finished practice and passed the old route. The child could also have reasoned correctly. The old result cannot distinguish these approaches.
+
+**Trial.** Keep all four arrays. On the first three, let the cadet enter the total, see the shield fit each rock and choose when to continue. The last wave needs a change in shape. Six by five protects only 15 of the new rocks. Six by ten covers them but needs 60 cells. Only three by ten both fits and uses 30. Look for a pupil pairing rows of five, counting singles or matching outlines. The displayed product helps children revise a plan. No independent recall claim.
+
+**KIS-02 carryover and evidence.** A previous fourth-wave total returns as a prediction. The two settings survive a room exit and reload. The new review preserves completed saves. [Screens, failures and checks](../kis01/archive/2026-12-20-asteroids/evidence/) include the first three-pixel overflow, the corrected phone layout, an incorrect room assumption in the upgrade script, all 84 plans, 61 passing rules and mechanics tests, six simulated sizes and both station walks. No changes to parts, cards, the grid, teacher controls or release.
+
+**Open.** Keep KIS-01–03 open for pupil and physical iPad observations. Next inspect the [27-ton Cargo Load](../kis01/navigation/README.md) to see whether the child can predict the effect of a swap before trying 30 again.

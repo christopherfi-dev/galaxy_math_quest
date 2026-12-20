@@ -1,0 +1,7 @@
+PASS 390 844 four waves, hints, same power, different shapes, partial and completed saves
+PASS 1024 768 four waves, hints, same power, different shapes, partial and completed saves
+PASS 320 568 four waves, hints, same power, different shapes, partial and completed saves
+PASS 844 390 four waves, hints, same power, different shapes, partial and completed saves
+PASS 375 667 four waves, hints, same power, different shapes, partial and completed saves
+PASS 768 1024 four waves, hints, same power, different shapes, partial and completed saves
+PASS visible controls at least 44 px, no scrolling or overflow

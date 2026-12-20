@@ -1,5 +1,15 @@
 # Take over KIS Station 07
 
+## A new shape for the same shield · 20 December 2026
+
+**Asteroid Field · 874bbc9** · [Design and evidence](shield/asteroids/README.md) · [Four waves](archive/2026-12-20-asteroids/Asteroid-Field.html) · [Station](archive/2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](archive/2026-12-20-asteroids/KIS-First-Day-Asteroids.html)
+
+Current branch codex/tally-build-07. Start at KIS. Follow AGENTS.md. The current practice runs at /asteroids/ with a separate review save at /asteroids/#last. Both private station guests, /station/ and /arrival/, include the change. Earlier routes including /grid/ and /grid/#cargo remain available. Public games, the timed belt, classroom access and graduation are unchanged. Entries below are history.
+
+**Decision to observe.** Take the left door from Arrival Dock. Inspect the orange rocks left of the back door. The old last question displayed the preceding answer of 30. Keep the four original arrays. A child who charged 30 cells now has to change a six-by-five shield to fit three rows of ten. Help marks one row. Listen for how two fives can become a ten. A correct visual match alone cannot establish multiplication fluency. See the evidence for the earlier total, partial plan and completed saves.
+
+**Proposed next review.** [Cargo Load](navigation/README.md) has a similar risk. A pilot can keep guessing the target of 30 tons. Inspect the 27-ton load with two required crates. Observe whether a pupil can decide which exchange to make next and see why one exchange is insufficient. Keep the cargo gate, optional discoveries and free order of practice. KIS-01–03, the pupil and physical iPad checks, graduation integration and editable KIS 07 package remain open.
+
 ## A second backup in Shield Bay · 20 December 2026
 
 **Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](shield/grid/CARGO.md) · [Both repairs](archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)

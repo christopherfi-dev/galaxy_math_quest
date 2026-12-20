@@ -1,0 +1,15 @@
+room dock
+room shield
+errors []
+Traceback (most recent call last):
+  File "/workspace/quest/checks/kis01/connected/check.py", line 1660, in <module>
+    play(p,cfg)
+  File "/workspace/quest/checks/kis01/connected/check.py", line 421, in play
+    p.reload(timeout=120000);reset();go('shield')
+                                     ^^^^^^^^^^^^
+  File "/workspace/quest/checks/kis01/connected/check.py", line 86, in go
+    touch(prev+'_'+name)
+  File "/workspace/quest/checks/kis01/connected/check.py", line 61, in touch
+    assert coords,(key,e('TS().room'))
+           ^^^^^^
+AssertionError: ('shield_shield', 'ks_shield')

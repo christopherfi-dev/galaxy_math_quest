@@ -1,5 +1,9 @@
 # KIS Station design notebook
 
+**Asteroid Field · 874bbc9** · [Design and evidence](shield/asteroids/README.md) · [Four waves](archive/2026-12-20-asteroids/Asteroid-Field.html) · [Station](archive/2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](archive/2026-12-20-asteroids/KIS-First-Day-Asteroids.html)
+
+The cadet charges a shield for three waves, then must make the same 30 cells fit the last formation. Keep the two thirties and the earlier Energy Grid jobs. Earlier entries follow.
+
 **Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](shield/grid/CARGO.md) · [Both repairs](archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)
 
 Choose **Next ship** after the first backup. Can the cadet keep 24 cells working on a cargo ship and set the dial independently? The comparison highlights the extra cells only on request. Earlier builds follow.

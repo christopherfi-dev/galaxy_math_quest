@@ -1,5 +1,9 @@
 # A practice flight in Shield Bay
 
+**Asteroid Field · 874bbc9** · [Design and evidence](../shield/asteroids/README.md) · [Four waves](../archive/2026-12-20-asteroids/Asteroid-Field.html) · [Station](../archive/2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](../archive/2026-12-20-asteroids/KIS-First-Day-Asteroids.html)
+
+Keep the first three totals. For wave four the child changes the shape of the shield to protect the longer rows. The older four-total design below is the comparison case.
+
 **Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](../shield/grid/CARGO.md) · [Both repairs](../archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](../archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](../archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)
 
 The second backup uses 24 cells. Keep both methods available and watch how a pupil works out the increase in each row. Earlier trials follow.

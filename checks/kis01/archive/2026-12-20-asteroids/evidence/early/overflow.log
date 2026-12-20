@@ -1,0 +1,13 @@
+PASS 390 844 four waves, hints, same power, different shapes, partial and completed saves
+PASS 1024 768 four waves, hints, same power, different shapes, partial and completed saves
+BAD FIT 320 miss [0, 3, -1.609375, -2.84375, 44, 44]
+BAD FIT 320 guide [0, 3, -1.609375, -2.84375, 44, 44]
+PASS 320 568 four waves, hints, same power, different shapes, partial and completed saves
+PASS 844 390 four waves, hints, same power, different shapes, partial and completed saves
+PASS 375 667 four waves, hints, same power, different shapes, partial and completed saves
+PASS 768 1024 four waves, hints, same power, different shapes, partial and completed saves
+Traceback (most recent call last):
+  File "/workspace/quest/checks/kis01/shield/asteroids/check.py", line 83, in <module>
+    assert not fits,fits
+           ^^^^^^^^
+AssertionError: [(320, 'miss'), (320, 'guide')]
