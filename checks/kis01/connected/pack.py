@@ -29,6 +29,8 @@ def build(client=None,images=IMAGES,arrival=False):
     drawing+=(repair/'repair.css').read_text()
     grid=here.parent/'shield/grid'
     drawing+=(grid/'grid.css').read_text()
+    field=here.parent/'shield/asteroids'
+    drawing+=(field/'field.css').read_text()
     practice_lock=here.parent/'weapons/lock'
     drawing+=(practice_lock/'stand.css').read_text()
     header='<meta charset="utf-8">'
@@ -87,14 +89,7 @@ def build(client=None,images=IMAGES,arrival=False):
       ('show();idle();\n\nfunction picture','function picture')]:
         assert source_js.count(old)==1,old
         source_js=source_js.replace(old,new)
-    # The equipment uses the same rock arrays and ship as the practice study.
-    practice=(here.parent/'flight-checks/index.html').read_text()
-    import re
-    pairs=re.findall(r'[{]rows:(\d+),width:(\d+),',practice)
-    assert len(pairs)==4 and pairs[0]==('4','3')
-    picture=practice[practice.index('function stars('):practice.index('function sectors(')]
-    arrays=[dict(rows=int(r),width=int(w)) for r,w in pairs]
-    adapter+='const formations='+json.dumps(arrays)+';'+picture
+    adapter+='\n'+'\n'.join((field/f).read_text() for f in ('model.js','sky.js','desk.js'))
     target=here.parent/'weapons/targets'
     page=(target/'wall.html').read_text()
     css=page.split('<style>',1)[1].split('</style>',1)[0].replace(':root',':host')

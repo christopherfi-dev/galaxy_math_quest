@@ -36,6 +36,7 @@ function goThere(id){
 }
 function closeLook(){
  stopGrid?.();stopGrid=null;
+ stopField?.();stopField=null;
  stopRepair?.();stopRepair=null;
  stopRange?.();stopRange=null;
  signalView?.stop();

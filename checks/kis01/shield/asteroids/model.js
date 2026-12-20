@@ -1,0 +1,69 @@
+// A wave is cleared when the shield is tested. The child decides when to
+// leave that result. The final projector inherits the previous shape.
+const AsteroidField=(()=>{
+ const waves=[{rows:4,width:3},{rows:3,width:2},{rows:6,width:5},{rows:3,width:10}];
+ const last=waves.length-1, previous=waves[last-1], limit={rows:7,width:12};
+ const cells=f=>f.rows*f.width;
+ const mode=m=>m.step===waves.length?'safe':m.review?'held':m.step===last?'fit':'count';
+ const field=m=>waves[mode(m)==='held'||mode(m)==='safe'?m.step-1:m.step];
+ function restore(raw){
+   const step=Number.isInteger(raw?.step)&&raw.step>=0&&raw.step<=waves.length?raw.step:0;
+   const m={step,review:!!(step&&step<=last&&raw?.review===true),digits:'',replace:false};
+   // An earlier guest saved a TOTAL for wave four. Keep that prediction
+   // distinct from either dimension of the shield.
+   if(!m.review&&step<waves.length&&typeof raw?.digits==='string'&&/^\d{0,3}$/.test(raw.digits)){
+     m.digits=raw.digits;m.replace=raw.replace===true;
+   }
+   if(mode(m)==='fit'){
+     for(const k of ['rows','width']){
+       m[k]=Number.isInteger(raw[k])&&raw[k]>0&&raw[k]<=limit[k]?raw[k]:previous[k];
+     }
+   }
+   return m;
+ }
+ function key(m,k){
+   if(mode(m)!=='count')return;
+   if(k==='back')m.digits=m.digits.slice(0,-1);
+   else if(k==='clear')m.digits='';
+   else if(/^\d$/.test(k)){
+     if(m.replace||m.digits==='0'||m.digits.length>=2)m.digits='';
+     m.digits+=k;
+   }
+   m.replace=false;
+ }
+ function adjust(m,k,delta){
+   if(mode(m)!=='fit'||!['rows','width'].includes(k)||Math.abs(delta)!==1||!Number.isInteger(delta))return;
+   m[k]=Math.min(limit[k],Math.max(1,m[k]+delta));
+ }
+ function test(m){
+   const f=field(m),action=mode(m);
+   if(action==='safe')return;
+   if(action==='held'){
+     m.review=false;
+     if(m.step===last)Object.assign(m,previous);
+     return;
+   }
+   if(action==='count'){
+     if(!m.digits)return 'Enter the number of cells first.';
+     const n=Number(m.digits);
+     if(n!==cells(f)){
+       m.replace=true;
+       if(n===f.width)return 'That covers one row. What about the other rows?';
+       if(n===f.rows)return 'That counts the rows. How many rocks are in each?';
+       if(n===f.width+f.rows)return 'That’s the sum. Each row needs a full set of cells.';
+       return n<cells(f)?'Some rocks have no shield. Try more cells.':'Some cells are empty. Try fewer cells.';
+     }
+   }else{
+     if(m.rows!==f.rows||m.width!==f.width){
+       if(cells(m)===cells(f))return 'Right number of cells. Some rocks are outside the shield.';
+       if(m.rows===f.rows)return m.width<f.width?'The rows fit. Make each row longer.':'The rows fit. Make each row shorter.';
+       if(m.width===f.width)return m.rows<f.rows?'Each row fits. Add more rows.':'Each row fits. Some rows are empty.';
+       return cells(m)<cells(f)?'Some rocks still need a cell.':'That needs more power than we have.';
+     }
+     delete m.rows;delete m.width;
+   }
+   m.step++;m.review=m.step<=last;m.digits='';m.replace=false;
+ }
+ return {waves,last,previous,limit,field,cells,mode,restore,key,adjust,test};
+})();
+if(typeof module==='object'&&module.exports)module.exports=AsteroidField;

@@ -1,0 +1,493 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Shield Bay · Asteroid Field</title>
+<style>
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 20% 25%,#164261,#041323 72%);color:white}
+#closeLook:has(.sr){
+  box-sizing:border-box;max-width:none;width:min(97vw,1050px);max-height:97dvh;
+  background:radial-gradient(ellipse at 92% 8%,#1a4764,transparent 65%),#0c223b;
+  border:2px solid #4e839e;border-radius:24px;color:#f2fbff;padding:clamp(11px,2.25vmin,22px);
+  font:600 clamp(17px,2.1vw,22px)/1.28 system-ui,sans-serif;overflow:auto;
+}
+#closeLook:has(.sr) #msg,#closeLook:has(.sr) .return,#closeLook .sr [hidden]{display:none}
+#closeLook .sr{
+ display:grid;width:100%;align-items:center;gap:12px clamp(16px,2.4vw,30px);min-width:0;
+ grid-template-areas:"display head" "display info" "display work" "display notice" "display actions";
+ grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+}
+#closeLook .sr:focus{outline:none}
+#closeLook .sr *{box-sizing:border-box}
+#closeLook .sr header{display:flex;align-items:center;gap:8px;grid-area:head;padding:0;margin:0;background:transparent}
+#closeLook .sr h2{font:800 clamp(21px,2.75vw,31px)/1.1 system-ui,sans-serif;letter-spacing:-.035em;color:#90efdf;margin:0 auto 0 0}
+#closeLook .sr button{
+ display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;
+ border-radius:13px;padding:9px 12px;border:1.5px solid #6993b0;cursor:pointer;touch-action:manipulation;
+ font:700 clamp(16px,1.9vw,21px)/1.15 system-ui,sans-serif;
+ background:linear-gradient(#21506f,#163752);color:#f3faff;
+}
+#closeLook .sr button.sr-voice{padding:0}
+#closeLook .sr button:focus-visible{outline:3px solid #94ffeb;outline-offset:2px}
+#closeLook .sr button:active{transform:translateY(1px)}
+#closeLook .sr .sr-display{
+ grid-area:display;width:100%;background:
+ radial-gradient(ellipse at 68% 88%,#37316caa,transparent 56%),
+ radial-gradient(ellipse at 0% 24%,#194869,transparent 60%),
+ radial-gradient(1px 1px at 22% 5%,#f9eeb2 85%,transparent 99%) 0 0/93px 77px,
+ radial-gradient(.9px .9px at 76% 52%,#98b3ea 85%,transparent 99%) 0 0/47px 59px,#081730;
+ border-radius:19px;overflow:hidden;border:1px solid #4f7197;
+}
+#closeLook .sr .sr-gauge{display:flex;align-items:center;gap:12px;background:#0b2038;padding:12px 15px;color:#c7def0;font-size:clamp(16px,1.85vw,21px)}
+#closeLook .sr-gauge b,#closeLook .sr-gauge strong{font-weight:850;font-size:1.22em;vertical-align:baseline;color:#fff}
+#closeLook .sr-gauge div{flex:1;height:15px;padding:2px;border:1px solid #64869e;background:#06152b;border-radius:12px;overflow:hidden}
+#closeLook .sr-gauge i{display:block;height:100%;border-radius:10px;background:linear-gradient(#aaf0ff,#409fe9)}
+#closeLook .sr-healthy .sr-gauge i{background:#70f5bf}
+#closeLook .sr-scene{width:100%;margin:auto}
+#closeLook .sr-dial{display:block;width:100%;max-height:70dvh;user-select:none}
+#closeLook .sr-level{font:800 35px system-ui,sans-serif;letter-spacing:-1px;pointer-events:none}
+#closeLook .sr-sector[role=button]{cursor:pointer;touch-action:manipulation}
+#closeLook .sr-sector:focus{outline:none}
+#closeLook .sr-sector:focus-visible .sr-plate{stroke:white;stroke-width:5}
+#closeLook .sr-info{grid-area:info}
+#closeLook .sr-info p{margin:0 0 .48em;color:#d5eaf9;font:inherit}
+#closeLook .sr h3{margin:0;font:800 clamp(22px,2.5vw,29px)/1.18 system-ui,sans-serif;color:#102842;letter-spacing:-.018em;background:#fff2c7;border-left:7px solid #ffc14c;padding:10px 13px;border-radius:3px 11px 11px 3px}
+#closeLook .sr-work{grid-area:work}
+#closeLook .sr-work:empty{display:none}
+#closeLook .sr .sr-equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.26em;color:#bbf6e9;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#closeLook .sr output{display:inline-block;min-width:3.15em;text-align:center;color:#abffed;background:#081a31;border:2px solid #71e9d7;border-radius:12px;padding:3px 9px;font-weight:800}
+#closeLook .sr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#closeLook .sr-grid button{font-size:clamp(20px,2.2vw,25px);min-height:clamp(46px,6.55vh,59px);padding:5px}
+#closeLook .sr-grid [data-unit=clear]{font-size:17px}
+#closeLook .sr .sr-feedback{grid-area:notice;margin:0;color:#ffcf8e;min-height:2.5em;display:flex;align-items:center;font-size:clamp(16px,1.85vw,20px)}
+#closeLook .sr-changes{display:flex;justify-content:space-evenly;width:100%;color:#94efdc;font-size:1.1em}
+#closeLook .sr-changes span:first-child{color:#ffe1a1}
+#closeLook .sr-healthy .sr-feedback{color:#8df1dc}
+#closeLook .sr .sr-actions{grid-area:actions;display:flex;gap:10px;flex-wrap:nowrap}
+#closeLook .sr .sr-actions button{flex:auto;padding:9px 7px;min-height:52px}
+#closeLook .sr button.sr-main{background:linear-gradient(#8ae3d4,#63c7bd);box-shadow:inset 0 -3px #175e7655;border-color:#bafbf4;color:#10253d}
+#closeLook .sr button:disabled{opacity:.48;cursor:default}
+#closeLook .sr[data-step=balance] .sr-main{background:#183750;color:white;border-color:#6795b3;box-shadow:none}
+#closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
+#closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
+#closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
+#closeLook .sr-impact,#closeLook .sr-bounce{opacity:0;pointer-events:none}
+#closeLook .sr-stock{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#0b2038;font-size:clamp(17px,2.1vw,22px)}
+#closeLook .sr-stock strong{color:#ffe079;font-size:1.22em;font-variant-numeric:tabular-nums}
+#closeLook .sr .sr-gauge[hidden]{display:none}
+#closeLook .sr[data-method=tap] .sr-level,#closeLook .sr-plus{font:800 28px system-ui,sans-serif;pointer-events:none}
+#closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 20px);display:flex;align-items:center}
+#closeLook .sr[data-method=choose]:not(.sr-hinting) .sr-work,
+#closeLook .sr[data-method=tap]:not(.sr-hinting) .sr-work{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#closeLook .sr[data-method=choose] .sr-work button{flex-direction:column;gap:8px;padding:17px 4px;border:2px solid #82b8d2}
+#closeLook .sr[data-method=choose] .sr-feedback{display:none}
+#closeLook .sr[data-method=tap] .sr-work button{padding:6px 4px}
+#closeLook .sr .sr-equation button{margin-left:auto;font-size:clamp(16px,1.8vw,20px)}
+#closeLook .sr .sr-actions:has(.sr-exit[hidden]):has(.sr-main[hidden]){display:none}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .sr-gauge i{transition:width .6s ease}
+ #closeLook .sr-impact{animation:srStrike .86s ease-in both}
+ #closeLook .sr-bounce{animation:srGlow .5s ease-out both}
+ #closeLook .sr-charge .sr-sector{animation:srCharge .65s ease-out both}
+ @keyframes srStrike{0%{opacity:0;transform:translateY(-65px)}28%{opacity:1;transform:translateY(1px)}55%{opacity:1;transform:translate(16px,-17px)}100%{opacity:0;transform:translate(48px,-70px)}}
+ @keyframes srGlow{0%,100%{opacity:0}35%{opacity:1}}
+ @keyframes srCharge{0%{opacity:.45}60%{filter:brightness(1.55)}100%{opacity:1}}
+}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ #closeLook:has(.sr){width:min(97vw,604px);padding:clamp(9px,2.4vw,16px)}
+ #closeLook .sr{grid-template-areas:"head" "info" "display" "work" "notice" "actions";grid-template-columns:100%;gap:clamp(7px,1.2dvh,12px)}
+ #closeLook .sr .sr-gauge{padding:6px 11px;font-size:clamp(16px,3.5vw,20px)}
+ #closeLook .sr .sr-dial{max-height:42dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 16px)}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:39dvh}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:20px;gap:6px}
+ #closeLook .sr[data-method=number] .sr-equation button{padding:4px 8px}
+ #closeLook .sr[data-method=number] output{min-width:2.5em;padding:4px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:10px 3px;font-size:16px}
+ #closeLook .sr .sr-stock{padding:6px 11px}
+ #closeLook .sr.sr-input .sr-dial{max-height:30dvh}
+ #closeLook .sr .sr-info{font-size:clamp(17px,4.65vw,22px)}
+ #closeLook .sr h3{font-size:clamp(20px,5.4vw,26px);padding:8px 10px}
+ #closeLook .sr-info p{margin-bottom:5px}
+ #closeLook .sr-grid{gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #closeLook .sr-grid [data-unit=clear]{font-size:15px;padding:0}
+ #closeLook .sr-grid button{min-height:clamp(46px,6.1dvh,56px);padding:2px}
+ #closeLook .sr .sr-equation{margin-bottom:7px}
+ #closeLook .sr .sr-actions button{min-height:48px}
+ #closeLook .sr .sr-feedback{font-size:clamp(16px,3.5vw,20px)}
+}
+@media(max-width:460px) and (max-height:760px){
+ #closeLook .sr{gap:6px}
+ #closeLook .sr.sr-input .sr-dial{max-height:25dvh}
+ #closeLook .sr .sr-dial{max-height:38dvh}
+ #closeLook .sr .sr-actions button,#closeLook .sr-grid button{min-height:44px}
+ #closeLook .sr-grid{gap:4px}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:4px}
+ #closeLook .sr h3{font-size:18px;padding:6px 8px}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:34dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 12px)}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:6px 2px;gap:4px}
+ #closeLook .sr[data-method=choose] .sr-work svg{height:32px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:18px}
+ #closeLook .sr .sr-equation{margin:0 0 5px;font-size:20px}
+}
+@media(max-width:350px){
+ #closeLook:has(.sr){width:99vw;max-height:99dvh;padding:6px}
+ #closeLook .sr{gap:4px}
+ #closeLook .sr.sr-input .sr-dial{max-height:21dvh}
+ #closeLook .sr .sr-dial{max-height:36dvh}
+ #closeLook .sr .sr-gauge{padding:4px 8px}
+ #closeLook .sr h2{font-size:19px}
+ #closeLook .sr .sr-info p{font-size:15px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr .sr-feedback{font-size:15px}
+ #closeLook .sr-grid [data-unit=clear]{font-size:14px}
+}
+@media(min-width:741px) and (max-height:600px){
+ #closeLook:has(.sr){padding:7px;width:99vw;max-height:99dvh}
+ #closeLook .sr{gap:5px 14px;grid-template-columns:minmax(0,.84fr) minmax(0,1fr)}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:3px}
+ #closeLook .sr .sr-dial{max-height:78dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 10px)}
+ #closeLook .sr .sr-stock{padding:4px 9px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:5px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #closeLook .sr-grid button,#closeLook .sr .sr-actions button{min-height:44px;padding:3px}
+ #closeLook .sr .sr-equation{margin:0 0 4px;font-size:19px}
+ #closeLook .sr .sr-gauge{padding:5px 8px}
+}
+
+@media(max-width:740px),(max-aspect-ratio:9/10),(min-width:741px) and (max-height:600px){
+ #closeLook .sr-grid [data-unit=back]{grid-column:6;grid-row:1}
+ #closeLook .sr-grid [data-unit=clear]{grid-column:6;grid-row:2}
+}
+#closeLook .af .af-window{display:block;width:100%;height:auto;margin:auto}
+#closeLook .af-line{display:flex;align-items:center;justify-content:space-between;background:#102c4a;font-size:clamp(16px,1.75vw,20px);padding:10px 14px;color:#d3e6ff}
+#closeLook .af-line span{color:#8df5da}
+#closeLook .af .sr-feedback:empty{display:none}
+#closeLook .af .sr-result{font-size:1.4em}
+#closeLook .af-controls>div{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;padding:5px 0}
+#closeLook .af-controls button{min-width:48px;min-height:48px;padding:0;font-size:26px}
+#closeLook .af-controls output{font-size:1.14em;text-align:center;min-width:2.35em;padding:4px}
+#closeLook .af-total{text-align:center;color:#94efdc;font-size:1.13em;font-weight:800;padding:7px;background:#061933;border-radius:12px;margin-top:8px}
+#closeLook .af-total.af-over{color:#ffcb86}
+#closeLook .af .sr-help[aria-pressed=true]{background:#ffda7b;color:#132438}
+#closeLook .af-history,#closeLook .af-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#c1d6ee;text-align:center}
+#closeLook .af-compare>div{color:#98f6e7;font-weight:800;background:#071933;border-radius:12px;margin-top:9px;padding:9px 3px;display:grid;justify-items:center;align-items:center;gap:9px;grid-template-rows:1fr auto}
+#closeLook .af-mini{display:grid;grid-template-columns:repeat(var(--wide),1fr);gap:2px}
+#closeLook .af-mini i{display:block;width:clamp(9px,1.28vw,14px);aspect-ratio:1;background:#7ae6dc;border-radius:22%}
+#closeLook .af-compare>div:last-child i{background:#ffcd72}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .af:is([data-wave=held],[data-wave=safe]) .af-slot{animation:af-catch .68s ease-out}
+ @keyframes af-catch{from{opacity:.1;fill-opacity:0}48%{fill-opacity:.86;stroke:white}to{opacity:1}}
+}
+@media(max-width:460px){
+ #closeLook .af .sr-actions button{padding:6px;font-size:16px}
+ #closeLook .af h2{font-size:clamp(18px,5.5vw,22px)}
+ #closeLook .af .sr-help{padding:7px}
+ #closeLook .af .af-line{padding:6px 9px}
+ #closeLook .af .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #closeLook .af .sr-grid button{min-height:44px}
+ #closeLook .af .sr-grid button[data-unit=clear]{font-size:15px}
+ #closeLook .af .sr-feedback{min-height:0}
+}
+@media(max-height:680px) and (max-width:740px){
+ #closeLook .af{gap:4px}
+ #closeLook .af .sr-feedback{font-size:15px}
+ #closeLook .af .sr-info p{margin-bottom:2px}
+ #closeLook .af .sr-info p{font-size:16px}
+ #closeLook .af .sr-info h3{font-size:18px;padding:5px 7px}
+ #closeLook .af .sr-equation{margin-bottom:4px}
+ #closeLook .af .sr-actions button{min-height:44px}
+ #closeLook .af .sr-display{width:min(100%,46dvh);margin:auto}
+ #closeLook .af .af-line{font-size:15px;padding:4px 7px}
+ #closeLook .af-controls button{min-width:44px;min-height:44px}
+ #closeLook .af-controls>div{padding:2px 0}
+ #closeLook .af-total{margin-top:3px;padding:4px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #closeLook:has(.af){width:99vw;max-height:99dvh;padding:7px 10px}
+ #closeLook .af{grid-template-columns:1fr 1fr;grid-template-areas:"head info" "display work" "notice actions";gap:5px 12px;font-size:16px}
+ #closeLook .af .sr-info p{font-size:16px;margin-bottom:3px}
+ #closeLook .af .sr-info h3{font-size:18px;padding:6px}
+ #closeLook .af .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #closeLook .af .sr-grid button,#closeLook .af .sr-actions button{min-height:44px;padding:3px}
+ #closeLook .af .sr-feedback:empty{display:block}
+ #closeLook .af .sr-equation{margin:0 0 4px;font-size:19px}
+ #closeLook .af .sr-display{width:min(100%,85dvh);margin:auto}
+ #closeLook .af .af-line{padding:4px 10px}
+ #closeLook .af-controls button{min-height:44px}
+}
+
+</style></head><body><main id="closeLook"><div id="asteroidPanel"></div></main><script>
+// A wave is cleared when the shield is tested. The child decides when to
+// leave that result. The final projector inherits the previous shape.
+const AsteroidField=(()=>{
+ const waves=[{rows:4,width:3},{rows:3,width:2},{rows:6,width:5},{rows:3,width:10}];
+ const last=waves.length-1, previous=waves[last-1], limit={rows:7,width:12};
+ const cells=f=>f.rows*f.width;
+ const mode=m=>m.step===waves.length?'safe':m.review?'held':m.step===last?'fit':'count';
+ const field=m=>waves[mode(m)==='held'||mode(m)==='safe'?m.step-1:m.step];
+ function restore(raw){
+   const step=Number.isInteger(raw?.step)&&raw.step>=0&&raw.step<=waves.length?raw.step:0;
+   const m={step,review:!!(step&&step<=last&&raw?.review===true),digits:'',replace:false};
+   // An earlier guest saved a TOTAL for wave four. Keep that prediction
+   // distinct from either dimension of the shield.
+   if(!m.review&&step<waves.length&&typeof raw?.digits==='string'&&/^\d{0,3}$/.test(raw.digits)){
+     m.digits=raw.digits;m.replace=raw.replace===true;
+   }
+   if(mode(m)==='fit'){
+     for(const k of ['rows','width']){
+       m[k]=Number.isInteger(raw[k])&&raw[k]>0&&raw[k]<=limit[k]?raw[k]:previous[k];
+     }
+   }
+   return m;
+ }
+ function key(m,k){
+   if(mode(m)!=='count')return;
+   if(k==='back')m.digits=m.digits.slice(0,-1);
+   else if(k==='clear')m.digits='';
+   else if(/^\d$/.test(k)){
+     if(m.replace||m.digits==='0'||m.digits.length>=2)m.digits='';
+     m.digits+=k;
+   }
+   m.replace=false;
+ }
+ function adjust(m,k,delta){
+   if(mode(m)!=='fit'||!['rows','width'].includes(k)||Math.abs(delta)!==1||!Number.isInteger(delta))return;
+   m[k]=Math.min(limit[k],Math.max(1,m[k]+delta));
+ }
+ function test(m){
+   const f=field(m),action=mode(m);
+   if(action==='safe')return;
+   if(action==='held'){
+     m.review=false;
+     if(m.step===last)Object.assign(m,previous);
+     return;
+   }
+   if(action==='count'){
+     if(!m.digits)return 'Enter the number of cells first.';
+     const n=Number(m.digits);
+     if(n!==cells(f)){
+       m.replace=true;
+       if(n===f.width)return 'That covers one row. What about the other rows?';
+       if(n===f.rows)return 'That counts the rows. How many rocks are in each?';
+       if(n===f.width+f.rows)return 'That’s the sum. Each row needs a full set of cells.';
+       return n<cells(f)?'Some rocks have no shield. Try more cells.':'Some cells are empty. Try fewer cells.';
+     }
+   }else{
+     if(m.rows!==f.rows||m.width!==f.width){
+       if(cells(m)===cells(f))return 'Right number of cells. Some rocks are outside the shield.';
+       if(m.rows===f.rows)return m.width<f.width?'The rows fit. Make each row longer.':'The rows fit. Make each row shorter.';
+       if(m.width===f.width)return m.rows<f.rows?'Each row fits. Add more rows.':'Each row fits. Some rows are empty.';
+       return cells(m)<cells(f)?'Some rocks still need a cell.':'That needs more power than we have.';
+     }
+     delete m.rows;delete m.width;
+   }
+   m.step++;m.review=m.step<=last;m.digits='';m.replace=false;
+ }
+ return {waves,last,previous,limit,field,cells,mode,restore,key,adjust,test};
+})();
+if(typeof module==='object'&&module.exports)module.exports=AsteroidField;
+
+// Each rock and each shield slot share an address. Keep both anchored
+// to the top left in wave four so that changing the plan never moves a rock.
+function asteroidSky(m,clue=false){
+ const A=AsteroidField,f=A.field(m),state=A.mode(m),fit=state==='fit';
+ const covered=state==='held'||state==='safe';
+ const cols=fit||state==='safe'?A.limit.width:f.width;
+ const rows=fit||state==='safe'?A.limit.rows:f.rows;
+ const pitch=Math.min(70,418/cols,256/rows);
+ const left=223-(cols-1)*pitch/2,top=151-(rows-1)*pitch/2;
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const plan=fit?m:covered?f:null;
+ const label=f.rows+' rows of '+f.width+' rocks.'+(fit?' Shield plan, '+m.rows+' rows of '+m.width+' cells.':covered?' Every rock has one shield cell.':'');
+ const defs=`<defs>
+ <radialGradient id="af-sky" cx=".13" cy=".03" r="1.07"><stop stop-color="#1f5380"/><stop offset=".68" stop-color="#0f2246"/><stop offset="1" stop-color="#070f2c"/></radialGradient>
+ <linearGradient id="af-world" x2=".2" y2="1"><stop stop-color="#78edff"/><stop offset=".13" stop-color="#4374c7"/><stop offset=".36" stop-color="#213576"/><stop offset="1" stop-color="#151644"/></linearGradient>
+ <linearGradient id="af-wing" x2=".2" y2="1"><stop stop-color="#fff8bd"/><stop offset=".45" stop-color="#ffb03f"/><stop offset="1" stop-color="#d34829"/></linearGradient>
+ <linearGradient id="af-hull" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#c0e4ff"/><stop offset="1" stop-color="#43598b"/></linearGradient>
+ <linearGradient id="af-glass" x2=".35" y2="1"><stop stop-color="#c2fcff"/><stop offset=".4" stop-color="#35d4e8"/><stop offset="1" stop-color="#155189"/></linearGradient>
+ <g id="af-stone">
+  <path d="M-14 -7L-3 -15 8 -13 15 -4 14 6 5 15 -8 13 -15 4Z" fill="#3f2736" stroke="#110e24" stroke-width="2"/>
+  <path d="M-14 -7L-3 -15 8 -13 15 -4 12 5 4 12 -7 10 -15 4Z" fill="#b76240"/>
+  <path d="M-14 -7L-3 -15 8 -13 12 -8 8 0 -3 7 -15 3Z" fill="#f19752"/>
+  <path d="M-14 -7L-3 -15 8 -13 2 -10 -7 -9 -13 1Z" fill="#ffe8ae"/>
+  <path d="M4 12L8 0 15 -4 12 5Z" fill="#914037"/>
+  <circle cx="-4" cy="-4" r="4.1" fill="#ffbf76"/><ellipse cx="-4" cy="-5" rx="4" ry="3.6" fill="#a14a35"/>
+  <circle cx="5" cy="4" r="2.6" fill="#79373b"/><circle cx="-6" cy="5" r="1.45" fill="#954432"/>
+ </g></defs>`;
+ const sky=`<rect width="570" height="302" fill="url(#af-sky)"/>
+ <path d="M-10 94Q201 20 325 -10H194Q115 21 -10 48" fill="#5378e8" opacity=".11"/>
+ ${repeat(99,i=>'<circle cx="'+((i*83+7)%569)+'" cy="'+((i*i*53+23)%302)+'" r="'+(.52+(i%4)*.42)+'" fill="#e0fcff" opacity="'+(.32+i%6*.08)+'"/>')}
+ <path d="M282 310Q460 229 590 251V314" fill="url(#af-world)" stroke="#6fcdf4" stroke-width="2"/>
+ <path d="M398 298Q491 269 574 269" fill="none" stroke="#b2ecff" opacity=".32" stroke-width="4"/>`;
+ const ship=`<g transform="translate(493 148)">
+ <path d="M24 -95Q-78 0 24 95" stroke="#3ceffe" stroke-opacity=".15" stroke-width="19" fill="none"/>
+ <path d="M24 -95Q-78 0 24 95" stroke="${covered?'#86ffcd':'#67d0f9'}" stroke-width="${covered?8:4}" stroke-linecap="round" ${covered?'':'stroke-dasharray="10 10"'} fill="none"/>
+ <path d="M41 -10L77 0 41 10" fill="#46e0fc"/><path d="M39 -6L66 0 39 6" fill="white"/>
+ <g stroke="#07162f" stroke-width="4" stroke-linejoin="round">
+ <path d="M7 0L37 -52 51 -49 44 -9 44 9 51 49 37 52Z" fill="url(#af-wing)"/>
+ <rect x="32" y="-15" width="20" height="30" rx="5" fill="#395d7f"/>
+ <path d="M-13 -5Q10 -28 42 -15V15Q10 28 -13 5Q-17 0 -13 -5Z" fill="url(#af-hull)"/>
+ <path d="M-4 0Q4 -12 18 -11L22 -2 18 10Q4 12 -4 0Z" fill="url(#af-glass)"/>
+ </g><path d="M31 -14V14" stroke="#fa8c29" stroke-width="6"/><path d="M6 -4L12 -7" stroke="white" stroke-width="3" stroke-linecap="round"/>
+ </g>`;
+ let scene='';
+ if(clue&&!covered){
+   scene+='<rect x="'+(left-pitch*.49)+'" y="'+(top-pitch*.49)+'" width="'+(f.width*pitch-.02*pitch)+'" height="'+(pitch*.98)+'" rx="9" fill="#ffbf35" fill-opacity=".21" stroke="#ffdd72" stroke-width="3"/>';
+ }
+ for(let r=0;r<f.rows;r++)for(let c=0;c<f.width;c++){
+   scene+='<use class="af-rock" href="#af-stone" transform="translate('+(left+c*pitch)+' '+(top+r*pitch)+') scale('+pitch/44+') rotate('+((r*71+c*37)%106-53)+')"/>';
+ }
+ if(plan)for(let r=0;r<plan.rows;r++)for(let c=0;c<plan.width;c++){
+   const hit=r<f.rows&&c<f.width;
+   scene+='<rect class="af-slot'+(hit?' af-hit':'')+'" x="'+(left+(c-.445)*pitch)+'" y="'+(top+(r-.445)*pitch)+'" width="'+pitch*.89+'" height="'+pitch*.89+'" rx="'+pitch*.18+'" stroke-width="'+Math.max(2.5,pitch*.062)+'" '+(hit?'stroke="#75ffdf" fill="#29e9ca" fill-opacity=".12"':'stroke="#8fceff" stroke-dasharray="5 3" fill="#5097ef" fill-opacity=".17"')+'/>';
+ }
+ return '<svg class="af-window" viewBox="0 0 570 302" role="img" aria-label="'+label+'">'+defs+sky+ship+scene+'</svg>';
+}
+
+function mountAsteroids(root,m,{write,leave,replay}){
+ const A=AsteroidField,$=q=>root.querySelector(q);
+ const audio=window.speechSynthesis,stop=()=>audio?.cancel();
+ let clue=false;
+ root.className='sr af';root.tabIndex=-1;
+ root.innerHTML=`<header><h2>Asteroid Field</h2>
+ <button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+ <button type="button" class="sr-help">Help</button></header>
+ <div class="sr-info"><p></p><h3></h3></div>
+ <div class="sr-display"><div class="af-sky"></div><div class="af-line"><strong></strong><span></span></div></div>
+ <div class="sr-work"></div><p class="sr-feedback" role="status"></p>
+ <div class="sr-actions"><button type="button" class="sr-exit">Back to Shield Bay</button><button type="button" class="sr-main"></button></div>`;
+ const hint=$('.sr-help'),voice=$('.sr-voice'),back=$('.sr-exit'),send=$('.sr-main'),
+   work=$('.sr-work'),intro=$('.sr-info p'),prompt=$('h3'),notice=$('.sr-feedback');
+ const fact=f=>f.rows+' × '+f.width+' = '+A.cells(f);
+ const countText=f=>f.rows+' rows of '+f.width+'.';
+ back.hidden=!leave;
+ back.onclick=()=>{stop();leave?.()};
+ voice.hidden=!audio||!window.SpeechSynthesisUtterance;
+ voice.onclick=()=>{
+   stop();
+   const state=A.mode(m);
+   const plan=state==='fit'?'Shield plan. '+countText(m)+' That needs '+A.cells(m)+' cells.':
+     state==='count'&&m.digits?'Your answer is '+m.digits+'.':'';
+   const saying=new SpeechSynthesisUtterance([intro.textContent,prompt.textContent,plan,notice.textContent].join(' '));
+   saying.lang='en';saying.rate=.87;audio.speak(saying);
+ };
+ function draw(){
+   $('.af-sky').innerHTML=asteroidSky(m,clue);
+   if(A.mode(m)!=='fit')return;
+   for(const k of ['rows','width']){
+     $('[data-number="'+k+'"]').textContent=m[k];
+     $('[data-minus="'+k+'"]').disabled=m[k]===1;
+     $('[data-plus="'+k+'"]').disabled=m[k]===A.limit[k];
+   }
+   $('.af-total').textContent='Plan · '+fact(m)+' cells';
+   $('.af-total').classList.toggle('af-over',A.cells(m)>A.cells(A.previous));
+ }
+ function help(){
+   stop();clue=!clue;
+   hint.setAttribute('aria-pressed',String(clue));
+   notice.textContent=!clue?'':A.mode(m)==='fit'?'Match one row first. Then check the rows below it.':
+    'The gold band shows one row. Count by rows.';
+   draw();
+ }
+ hint.onclick=help;
+ function type(k){
+   if(A.mode(m)!=='count')return;
+   stop();A.key(m,k);write(m);
+   $('#shieldAnswer').textContent=m.digits||'?';notice.textContent='';
+ }
+ function adjust(k,d){
+   stop();A.adjust(m,k,d);write(m);notice.textContent='';draw();
+ }
+ function submit(){
+   stop();
+   if(A.mode(m)==='safe'){if(replay)replay();else leave?.();return}
+   const why=A.test(m);
+   write(m,!why);
+   if(why){notice.textContent=why;return}
+   clue=false;render();
+ }
+ send.onclick=submit;
+ function keypad(){
+   work.innerHTML='<div class="sr-equation"><label for="shieldAnswer">Cells</label><output id="shieldAnswer">'+(m.digits||'?')+'</output></div><div class="sr-grid numberPad"></div>';
+   for(const k of ['1','2','3','4','5','6','7','8','9','back','0','clear']){
+     const b=window.document.createElement('button');
+     b.type='button';b.dataset.unit=k;
+     b.textContent=k==='back'?'⌫':k==='clear'?'Clear':k;
+     if(k==='back')b.setAttribute('aria-label','Erase one digit');
+     b.onclick=()=>type(k);$('.numberPad').append(b);
+   }
+ }
+ function controls(){
+   work.innerHTML='<div class="af-controls"></div><div class="af-total" role="status"></div>';
+   for(const [k,name] of [['rows','Rows'],['width','Cells in each row']]){
+     const row=window.document.createElement('div');
+     row.innerHTML='<span>'+name+'</span><button type="button" aria-label="Decrease '+name.toLowerCase()+'" data-minus="'+k+'">−</button><output aria-label="'+name+'" data-number="'+k+'"></output><button type="button" aria-label="Increase '+name.toLowerCase()+'" data-plus="'+k+'">+</button>';
+     row.querySelector('[data-minus]').onclick=()=>adjust(k,-1);
+     row.querySelector('[data-plus]').onclick=()=>adjust(k,1);
+     $('.af-controls').append(row);
+   }
+ }
+ function summary(){
+   const mini=f=>'<div><div class="af-mini" style="--wide:'+f.width+'">'+
+     '<i></i>'.repeat(A.cells(f))+'</div>'+fact(f)+'</div>';
+   work.innerHTML='<div class="af-history">'+A.waves.slice(0,2).map(f=>'<span>'+fact(f)+'</span>').join('')+
+     '</div><div class="af-compare">'+A.waves.slice(2).map(mini).join('')+'</div>';
+ }
+ function render(){
+   const f=A.field(m),state=A.mode(m),safe=state==='safe',held=state==='held',fit=state==='fit';
+   root.dataset.wave=state;
+   hint.hidden=held||safe;hint.setAttribute('aria-pressed','false');
+   $('.af-line strong').textContent='Wave '+(A.waves.indexOf(f)+1)+' of '+A.waves.length;
+   $('.af-line span').textContent=safe?'Ship safe':held?'Shield held!':fit?'30 cells ready':'Shield off';
+   notice.textContent='';work.replaceChildren();
+   send.hidden=safe&&!replay;
+   if(safe){
+     intro.textContent='You stopped all four waves!';
+     prompt.textContent='Two shapes. The same 30 cells.';
+     summary();send.textContent='Try again';
+   }else if(held){
+     intro.textContent=countText(f)+' One cell for each rock.';
+     prompt.textContent='You stopped '+A.cells(f)+' rocks!';
+     work.innerHTML='<div class="sr-result">'+fact(f)+'</div>';
+     send.textContent='Next wave';
+   }else if(fit){
+     intro.textContent='The last wave has longer rows.';
+     prompt.textContent='Use all 30 cells. Cover every rock.';
+     controls();send.textContent='Test shield';
+     if(m.digits)notice.textContent='Your earlier total was '+Number(m.digits)+'. Now make the rows fit.';
+   }else{
+     intro.textContent='One shield cell stops one rock.';
+     prompt.textContent='How many cells do you need?';
+     keypad();send.textContent='Charge';
+   }
+   draw();requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
+ }
+ root.onkeydown=e=>{
+   if(e.altKey||e.metaKey||e.ctrlKey)return;
+   if(e.key==='Enter'&&e.target===root&&A.mode(m)!=='safe'){e.preventDefault();e.stopPropagation();submit();return}
+   if(A.mode(m)==='count'&&(/^\d$/.test(e.key)||e.key==='Backspace')){
+     e.preventDefault();e.stopPropagation();type(e.key==='Backspace'?'back':e.key);
+   }
+ };
+ render();return stop;
+}
+
+const lastOnly=location.hash==='#last';
+const key=lastOnly?'kis-asteroid-fit-01':'kis-asteroid-field-01';
+function write(m){try{localStorage.setItem(key,JSON.stringify(m))}catch{}}
+function play(raw){
+ const m=AsteroidField.restore(raw);
+ if(lastOnly&&(m.step<AsteroidField.last||m.review))return play({step:AsteroidField.last});
+ write(m);
+ mountAsteroids(document.getElementById('asteroidPanel'),m,{write,replay:()=>play()});
+}
+let previous;
+try{previous=JSON.parse(localStorage.getItem(key))}catch{}
+play(previous);
+window.addEventListener('hashchange',()=>location.reload());
+</script></body></html>

@@ -381,7 +381,7 @@ def play(p,opts):
                     btn('Try it')
                     if panel=='battle':
                         p.locator('#shieldDesk .numberPad button').first.tap()
-                        btn('Back to the room')
+                        btn('Back to Shield Bay')
                     else:
                         p.locator('.eg [data-unit="1"]').tap()
                         btn('Back to Shield Bay')
@@ -397,27 +397,58 @@ def play(p,opts):
                 assert p.locator('#shieldAnswer').text_content()==value
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
             def feedback(text):
-                assert text in p.locator('#shieldDesk .checkMessage').inner_text()
+                assert text in p.locator('#shieldDesk .sr-feedback').inner_text()
             def station(which,choice='Try it'):
                 touch(which);btn(choice)
                 check('document.getElementById("closeLook").open')
             if opts.journey=='waves':
+                def screen(stage,rocks,name):
+                    check('document.querySelector("#shieldDesk").dataset.wave==="'+stage+'"')
+                    check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                    assert p.locator('.af-rock').count()==rocks
+                    check('Array.from(document.querySelectorAll("#shieldDesk button")).filter(b=>b.offsetWidth).every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)')
+                    photo(name)
+                def other():
+                    return e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice.grid,rehearsal.story.shuttleRepair]')
+                before=other()
                 station('battle')
-                photo('rocks')
-                p.keyboard.press('3');readout('3');p.keyboard.press('Enter');feedback('one row')
-                tapkey('Erase one digit');digits(7);tapkey('Charge');feedback('added')
-                tapkey('Erase one digit');digits(12);tapkey('Charge')
-                digits(6);tapkey('Help');photo('help');readout('6')
-                btn('Back to the room');go('dock')
+                if opts.previous:
+                    for n in [12,6,30]:
+                        digits(n);tapkey('Charge')
+                    digits(30);readout('30');photo('old-wave-four')
+                    btn('Back to the room')
+                    opts.previous=None
+                    p.reload(timeout=120000);reset();room('shield')
+                    station('battle','Keep practising')
+                    feedback('earlier total was 30')
+                    print('PASS earlier fourth total carried as a prediction only')
+                else:
+                    screen('count',12,'rocks')
+                    p.keyboard.press('3');readout('3');p.keyboard.press('Enter');feedback('one row')
+                    tapkey('Erase one digit');digits(7);tapkey('Charge');feedback('sum')
+                    digits(12);tapkey('Charge');screen('held',12,'first')
+                    tapkey('Next wave');digits(6);tapkey('Help');screen('count',6,'help');readout('6')
+                    btn('Back to Shield Bay');go('dock')
+                    p.reload(timeout=120000);reset();go('shield')
+                    station('battle','Keep practising');readout('6');tapkey('Charge')
+                    tapkey('Next wave');screen('count',30,'six')
+                    digits(30);tapkey('Charge');screen('held',30,'charged');tapkey('Next wave')
+                screen('fit',30,'fourth')
+                assert p.locator('.af-hit').count()==15
+                p.keyboard.type('30');tapkey('Test shield');feedback('outside');screen('fit',30,'miss')
+                tapkey('Help');screen('fit',30,'guide');tapkey('Help')
+                for _ in range(3):tapkey('Decrease rows')
+                tapkey('Increase cells in each row');screen('fit',30,'plan')
+                btn('Back to Shield Bay');go('dock')
                 p.reload(timeout=120000);reset();go('shield')
-                station('battle','Keep practising');readout('6');tapkey('Charge')
-                for rows,cols in [(6,5),(3,10)]:
-                    assert p.locator('#shieldDesk svg g[transform]').count()==rows*cols
-                    digits(rows*cols);tapkey('Charge')
-                check('!document.querySelector("#shieldDesk svg g[transform]")')
-                photo('clear')
-                check('rehearsal.story.shieldPractice.battle.step===4 && !rehearsal.story.shieldPractice.grid.step')
-                btn('Back to the room');station('battle','Look back')
+                station('battle','Keep practising');screen('fit',30,'resume')
+                assert p.locator('.af-hit').count()==p.locator('.af-slot').count()==18
+                for _ in range(4):tapkey('Increase cells in each row')
+                screen('fit',30,'ready');tapkey('Test shield');screen('safe',30,'clear')
+                check('rehearsal.story.shieldPractice.battle.step===4')
+                btn('Back to Shield Bay');station('battle','Look back');screen('safe',30,'review')
+                assert other()==before
+                print('PASS original quantities, same-total miss, changed plan, reload, history and unrelated saves')
             else:
                 def saved():return e('rehearsal.story.shieldPractice.grid')
                 def move(n):p.locator('.eg button.eg-row').nth(n).tap()
@@ -508,7 +539,7 @@ def play(p,opts):
                 print('PASS first result, cargo plan, 24 cells, extra dial, help, reload')
                 assert earlier==e('[S.cadet,S.ship,S.parts,S.launched,rehearsal.story.shuttleRepair,rehearsal.story.shieldPractice.battle]')
                 print('PASS both drafts, shield test, return, other practices, identity and parts')
-            btn('Back to the room' if opts.journey=='waves' else 'Back to Shield Bay')
+            btn('Back to Shield Bay')
             assert e('S.cards.length')==cards
             check('!rehearsal.story.armFixed && !rehearsal.story.taken.wrench')
             go('dock')
@@ -1618,7 +1649,7 @@ if __name__=='__main__':
     args.add_argument('html',type=Path)
     args.add_argument('journey',choices=['shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
-    args.add_argument('--previous',type=Path,help='Start the cannons, shuttle or grid route in this archived station guest')
+    args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)
     cfg=args.parse_args()

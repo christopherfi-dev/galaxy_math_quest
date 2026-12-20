@@ -1,0 +1,57 @@
+#closeLook .af .af-window{display:block;width:100%;height:auto;margin:auto}
+#closeLook .af-line{display:flex;align-items:center;justify-content:space-between;background:#102c4a;font-size:clamp(16px,1.75vw,20px);padding:10px 14px;color:#d3e6ff}
+#closeLook .af-line span{color:#8df5da}
+#closeLook .af .sr-feedback:empty{display:none}
+#closeLook .af .sr-result{font-size:1.4em}
+#closeLook .af-controls>div{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;padding:5px 0}
+#closeLook .af-controls button{min-width:48px;min-height:48px;padding:0;font-size:26px}
+#closeLook .af-controls output{font-size:1.14em;text-align:center;min-width:2.35em;padding:4px}
+#closeLook .af-total{text-align:center;color:#94efdc;font-size:1.13em;font-weight:800;padding:7px;background:#061933;border-radius:12px;margin-top:8px}
+#closeLook .af-total.af-over{color:#ffcb86}
+#closeLook .af .sr-help[aria-pressed=true]{background:#ffda7b;color:#132438}
+#closeLook .af-history,#closeLook .af-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#c1d6ee;text-align:center}
+#closeLook .af-compare>div{color:#98f6e7;font-weight:800;background:#071933;border-radius:12px;margin-top:9px;padding:9px 3px;display:grid;justify-items:center;align-items:center;gap:9px;grid-template-rows:1fr auto}
+#closeLook .af-mini{display:grid;grid-template-columns:repeat(var(--wide),1fr);gap:2px}
+#closeLook .af-mini i{display:block;width:clamp(9px,1.28vw,14px);aspect-ratio:1;background:#7ae6dc;border-radius:22%}
+#closeLook .af-compare>div:last-child i{background:#ffcd72}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .af:is([data-wave=held],[data-wave=safe]) .af-slot{animation:af-catch .68s ease-out}
+ @keyframes af-catch{from{opacity:.1;fill-opacity:0}48%{fill-opacity:.86;stroke:white}to{opacity:1}}
+}
+@media(max-width:460px){
+ #closeLook .af .sr-actions button{padding:6px;font-size:16px}
+ #closeLook .af h2{font-size:clamp(18px,5.5vw,22px)}
+ #closeLook .af .sr-help{padding:7px}
+ #closeLook .af .af-line{padding:6px 9px}
+ #closeLook .af .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #closeLook .af .sr-grid button{min-height:44px}
+ #closeLook .af .sr-grid button[data-unit=clear]{font-size:15px}
+ #closeLook .af .sr-feedback{min-height:0}
+}
+@media(max-height:680px) and (max-width:740px){
+ #closeLook .af{gap:4px}
+ #closeLook .af .sr-feedback{font-size:15px}
+ #closeLook .af .sr-info p{margin-bottom:2px}
+ #closeLook .af .sr-info p{font-size:16px}
+ #closeLook .af .sr-info h3{font-size:18px;padding:5px 7px}
+ #closeLook .af .sr-equation{margin-bottom:4px}
+ #closeLook .af .sr-actions button{min-height:44px}
+ #closeLook .af .sr-display{width:min(100%,46dvh);margin:auto}
+ #closeLook .af .af-line{font-size:15px;padding:4px 7px}
+ #closeLook .af-controls button{min-width:44px;min-height:44px}
+ #closeLook .af-controls>div{padding:2px 0}
+ #closeLook .af-total{margin-top:3px;padding:4px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #closeLook:has(.af){width:99vw;max-height:99dvh;padding:7px 10px}
+ #closeLook .af{grid-template-columns:1fr 1fr;grid-template-areas:"head info" "display work" "notice actions";gap:5px 12px;font-size:16px}
+ #closeLook .af .sr-info p{font-size:16px;margin-bottom:3px}
+ #closeLook .af .sr-info h3{font-size:18px;padding:6px}
+ #closeLook .af .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #closeLook .af .sr-grid button,#closeLook .af .sr-actions button{min-height:44px;padding:3px}
+ #closeLook .af .sr-feedback:empty{display:block}
+ #closeLook .af .sr-equation{margin:0 0 4px;font-size:19px}
+ #closeLook .af .sr-display{width:min(100%,85dvh);margin:auto}
+ #closeLook .af .af-line{padding:4px 10px}
+ #closeLook .af-controls button{min-height:44px}
+}
