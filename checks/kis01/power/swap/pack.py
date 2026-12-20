@@ -11,16 +11,30 @@ main{width:min(95vw,990px);padding:6px 0}
 footer{margin-top:10px;border-top:1px solid #36546c;padding-top:9px;color:#a9c7dc;font-size:14px;display:flex;justify-content:space-between;align-items:center}
 #again{padding:9px;color:#edf9ff;background:#123351;border-radius:12px;border:1px solid #7fb0c5;min-height:44px;font:inherit}
 """+(here/'swap.css').read_text()+"""</style>
-<main id="swapDemo"><div id="closeLook"></div><footer>Battery swap · Practice<button id="again" hidden>Play again</button></footer></main>
-<script>"""+'\n'.join((here/f).read_text() for f in ['model.js','illustrations.js','play.js'])+"""
+<main id="swapDemo"><div id="closeLook"></div><footer>Power Bay · KIS<button id="again" hidden>Play again</button></footer></main>
+<script>"""+'\n'.join((here/f).read_text() for f in ['model.js','crew.js','illustrations.js','play.js'])+"""
 const key='gmq-power-swap-01',box=document.getElementById('closeLook'),again=document.getElementById('again');
-let model,desk;
-try{model=GMQSwap.restore(JSON.parse(localStorage.getItem(key)))}catch{}
-function start(d){
- model=d;desk?.stop();box.replaceChildren();
- function save(){again.hidden=!model.done;try{localStorage.setItem(key,JSON.stringify(model))}catch{}}
- desk=mountSwap(box,model,save);save();
+// A direct mission review has its own save and never credits the station or practice.
+const direct=new URLSearchParams(location.search).get('crew')==='1';
+const linkKey=key+(direct?'-crew-only':'-crew');
+let model,desk,radio;
+try{
+ if(!direct)model=GMQSwap.restore(JSON.parse(localStorage.getItem(key)));
+ radio=GMQRadio.restore(JSON.parse(localStorage.getItem(linkKey)));
+}catch{}
+function start(d,r){
+ model=d;radio=r;desk?.stop();box.replaceChildren();
+ if(direct)GMQRadio.act(radio,'mission');
+ function save(){
+   again.hidden=!radio.reply;
+   try{
+     if(!direct)localStorage.setItem(key,JSON.stringify(model));
+     localStorage.setItem(linkKey,JSON.stringify(radio));
+   }catch{}
+ }
+ desk=mountSwap(box,model,save,radio);save();
 }
-start(model||GMQSwap.example());again.onclick=()=>start(GMQSwap.fresh());
+start(model||GMQSwap.example(),(direct||model?.done)&&radio||GMQRadio.make());
+again.onclick=()=>start(GMQSwap.fresh(),GMQRadio.varied());
 </script></html>"""
 Path(sys.argv[1]).write_text(html)

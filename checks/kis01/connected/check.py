@@ -1071,19 +1071,39 @@ def play(p,opts):
             hit('open');photo('tens');send(12);photo('fan')
             hit('next');send(11);photo('second')
             assert 'both' in p.locator('.sxMiss').inner_text()
-            send(21);photo('done')
+            send(21);photo('practice')
             final=state()
             assert final['done'] and final['attempts'][0]==[{'n':4,'seen':False},{'n':13,'seen':True}]
-            assert 'All three robots are ready!' in p.locator('.sxFinish').inner_text()
-            btn('Back to the room');photo('lit')
+            assert 'Practice complete!' in p.locator('.sxFinish').inner_text()
+            def radio():return e('rehearsal.story.radioCrew')
+            hit('mission');photo('map')
+            hit('bot1');send(110);hit('open');hit('1');photo('hundred')
+            hit('crew');hit('bot4');hit('open');send(30);photo('echo')
+            saved=radio()
+            assert saved['bots'][1]['input']=='1' and saved['bots'][1]['opened']
+            btn('Back to the room');photo('one-light')
             check('!badFeet.length')
+            p.reload(timeout=45000);reset();room('power');bench('Radio crew')
+            assert state()==final and radio()==saved
+            hit('bot1');photo('resume-lux');hit('1');hit('send')
+            hit('bot3');send(23);hit('bot0');send(14);photo('four')
+            assert not p.locator('[data-swap=taps]').count()
+            hit('bot2');send(22);photo('connected')
+            answer='voice' if opts.width==768 else 'taps'
+            hit(answer);photo('reply')
+            assert radio()['reply']==answer and all(b['won'] for b in radio()['bots'])
+            btn('Back to the room');photo('lit')
             p.reload(timeout=45000);reset();room('power');bench('Look back')
-            assert state()==final
+            assert state()==final and radio()['reply']==answer
             btn('Back to the room')
             check('rehearsal.story.loaded&&!rehearsal.story.powerWires&&!rehearsal.story.scanned')
             assert e('S.cards.length')==cards
-            print('Attempts',final['attempts'],'room and reload, completed review')
-            go('nav')
+            go('nav');go('dock');touch('jo');btn('Earth answered!')
+            p.get_by_role('button',name='Leave',exact=True).wait_for(timeout=15000)
+            photo('jo-radio')
+            assert ('Voltara' if answer=='voice' else 'tapped twice') in p.locator('body').inner_text()
+            btn('Leave')
+            print('Radio',answer,'5 robots, guided work, draft, groups, reload, review and Jo')
         elif opts.journey=='circuit':
             cards=e('S.cards.length')
             go('nav')

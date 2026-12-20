@@ -116,3 +116,38 @@ dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;
  .sxExpanded .sxNote{font-size:14px}
  .sxExpanded .sxPack{padding:5px}
 }
+.sxRelay{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:20px}
+.sxSky{position:relative;aspect-ratio:640/385;background:radial-gradient(ellipse at 80% 50%,#323375 0%,transparent 62%),radial-gradient(ellipse at 15% 75%,#15526a,#071637 70%);border:1px solid #5283a8;border-radius:22px;overflow:hidden}
+.sxSky>svg,.sxPortrait svg{display:block;width:100%;height:100%}
+.sxSky>svg{position:absolute;inset:0}
+#closeLook .sx .sxNode{display:grid;justify-items:center;align-content:center;gap:1px;position:absolute;width:26%;height:46%;transform:translate(-50%,-50%);border:0;background:none;padding:0;min-height:0}
+.sxPortrait{width:93%;display:block;filter:drop-shadow(0 4px 5px #050923)}
+.sxNode.on .sxPortrait{filter:drop-shadow(0 0 9px #52ffdc)}
+.sxTag{padding:3px 14px;color:#ffe7a9;background:#1b2947;border:1px solid #e5b967;border-radius:18px;font-size:clamp(14px,1.8vw,18px);line-height:1.2}
+.on .sxTag{border-color:#94ffe4;color:#a1ffe9;background:#0f4144}
+.sxRadioSide{display:grid;gap:14px;font-size:clamp(18px,2vw,21px)}
+.sxSupply{background:#0d223c;padding:13px;border-radius:14px;border:1px solid #427092;display:flex;align-items:center;gap:10px;color:#ffebac;font-size:17px}
+.sxMeter{flex:auto;display:block;background:#223753;height:15px;border-radius:4px;overflow:hidden}
+.sxMeter span{display:block;height:100%;background:linear-gradient(#fff2a3,#ffb639)}
+.sxPick{color:#9cf4d9;font-weight:800;min-height:2.5em}
+.sxReply{padding:15px;background:#deefff;color:#103756;border-radius:15px}
+.sxNote:empty{display:none}
+@media(max-width:865px){
+ .sxRelay{grid-template-columns:minmax(0,1fr);max-width:575px;margin:auto;gap:13px}
+ .sxRadioSide{gap:11px;text-align:center}
+ .sxPick{min-height:1.3em}
+ .sxSky{aspect-ratio:1.51}
+}
+@media(max-width:600px){
+ .sxRadioSide{gap:9px;font-size:17px}
+ .sxTag{padding:2px 10px}
+ .sxSupply{padding:10px}
+ .sxSky{aspect-ratio:1.42}
+}
+@media(max-height:680px) and (max-width:865px){
+ .sxRelay{gap:6px}
+ .sxSky{max-height:36dvh;max-width:100%;width:min(100%,350px);aspect-ratio:1.6;margin:auto}
+ .sxRadioSide{gap:7px;font-size:16px}
+ .sxTag{font-size:13px}
+ .sxPortrait{width:82%}
+}

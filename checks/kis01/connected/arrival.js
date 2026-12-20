@@ -28,6 +28,12 @@ function meetJo(){
  }];
  const more=['More questions',()=>say('“What would you like to know?”',[knock,lesson,['Back',meetJo],leave])];
  const choices=s.seenPhoto?[['The old photo',joPhoto],ship,more]:[ship,knock,lesson];
+ if(radioCrew.reply){
+   choices.splice(choices.length-1,0,['Earth answered!',()=>say(radioCrew.reply==='taps'?
+     '“They tapped twice too? That’s how we say ‘Come back safe.’”':
+     '“Good. Now you know how to call home when you reach Voltara.”',
+     [['Back',meetJo],leave])]);
+ }
  signalJo();
  say(s.knocked?'Jo taps her screen twice. “Ready when you are.”':'Jo taps her screen twice. “Every pilot remembers their first ship.”',[...choices,leave]);
 }

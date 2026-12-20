@@ -1,0 +1,2 @@
+PASS 120 orders, 24 finishes per robot, 406 units, retries, drafts, review, two calls, no premature credit
+PASS 24 replay variations, unaided responses, invalid saves rejected

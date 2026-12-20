@@ -87,7 +87,7 @@ def build(client=None,images=IMAGES):
     adapter+='\n'.join((here.parent/'engine'/f).read_text() for f in ('heat.js','scan.js'))
     adapter+='\n'.join((survey/f).read_text() for f in ('routes.js','sky.js','flight.js'))
     adapter+='\n'.join((fuel/f).read_text() for f in ('fuel.js','instruments.js','simulator.js'))
-    adapter+='\n'.join((power/'swap'/f).read_text() for f in ('model.js','illustrations.js','play.js'))
+    adapter+='\n'.join((power/'swap'/f).read_text() for f in ('model.js','crew.js','illustrations.js','play.js'))
     adapter+=scout_art()+'\n'.join((signal/f).read_text() for f in ('route.js','pictures.js','game.js'))
     scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','target.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
