@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Fourteen of 15 jobs at `4b85678`** · [Station walk](../archive/2026-12-20-power/KIS-Power-Bench.html) · [Bench alone](../archive/2026-12-20-power/Power-Bench.html) · [Comparison and questions](../power/bench/README.md). Load the Navigation lift. In Power Bay use the four coloured piles between the wire board and door.
+
 **Thirteen of 15 jobs at `9c7fb91`** · [Station walk](../archive/2026-12-20-finish/KIS-Scout-Map-Complete.html) · [Scout’s last photo](../archive/2026-12-20-finish/Scout-Map-Complete.html) · [Comparison and questions](../navigation/signal/README.md). Look for the flight map above the Navigation drawer. Try a visit to Bea before and after finding the star.
 
 **Twelve of 15 jobs at `bf4c75e`** · [Station walk](../archive/2026-12-20-fuel/KIS-Fuel.html) · [Practise Fuel Calculation](../archive/2026-12-20-fuel/Fuel.html) · [Before and after](../navigation/fuel/README.md). Use the gauge beside the Navigation Bay doors. The five lights track the routes the pilot marks.
@@ -110,6 +112,12 @@ node circuit-model.test.js
 node plugs-model.test.js
 node ../engine/heat.test.js
 node ../survey/routes.test.js
+node ../power/bench/model.test.js
+mkdir -p "$work/power" "$work/evidence/original-power"
+(cd "$work/evidence/original-power" && python3 -B "$root/checks/kis01/flight-checks/allocation_reference.py" "$work/kis.html" "$work/tally.html" "$work/docs/rooms/img")
+python3 -B ../power/bench/pack.py "$work/power/Power.html"
+python3 -B ../power/bench/check.py "$work/power"
+python3 -B check.py "$work/connected.html" alloc --out "$work/evidence/alloc-390" --width 390
 node ../navigation/signal/route.test.js
 mkdir -p "$work/signal"
 python3 -B ../navigation/signal/bench.py "$work/signal/Signal.html"
@@ -157,7 +165,7 @@ mkdir -p "$work/evidence/original-racks"
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
-  for task in mat deal waves share circuit racks target plugs plug-direct heat heat-direct stars stars-direct fuel signal
+  for task in mat deal waves share circuit racks target plugs plug-direct heat heat-direct stars stars-direct fuel signal alloc
   do
     python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
   done

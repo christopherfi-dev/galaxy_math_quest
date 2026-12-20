@@ -1,6 +1,18 @@
 # Take over KIS Station 07
 
-## Current Navigation walk · 20 December 2026
+## Current Power Bay walk · 20 December 2026
+
+[Power Allocation](power/bench/README.md) · [Try the bench](archive/2026-12-20-power/Power-Bench.html) · [Full walk](archive/2026-12-20-power/KIS-Power-Bench.html) · [Fourteen of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and current role handoff at the same revision. Archive, push and verify the work. Owner-authorised private previews use /power/ for the bench, /station/ for the full guest, /signal/ for Scout, /fuel/ for Fuel and / for Star Map. Verify routes before sharing. Public games and classroom access are unchanged.
+
+**What is fixed** · Keep 4,460 units, four exact system values, the limited stock, physical partner option and all three solutions. One system needs ten hundreds. Keep the decision with the children. Preserve Scout’s ending. The last photo marks where Scout saw the ship. Scout is still missing.
+
+**Trial 4b85678** · After the Navigation lift, inspect the small four-colour panel beside the wire board. The shared-screen turn switch and row feedback are proposals. The Conductor saw feedback about the wrong row and a partly hidden exit after a second miss. See [the two cases and revisions](power/bench/README.md). Check whether an unaided pair can find the bench, share a turn, explain one thousand and tell when the job ends. Keep independent review, physical iPad, pupil observation, KIS-01–03 and editable KIS 07 recovery open. No live credit in this guest.
+
+**Next comparison** · Emergency Power on the spare cells. Compare the existing KIS 07 reserve and Tally before building. Can the player tell the value of the reserve, send exactly what life support needs and explain the remaining units after an exchange? Keep the spare cells independent of the 4,460-unit bench.
+
+## Previous Navigation walk · 20 December 2026
 
 [Scout’s last photo](navigation/signal/README.md) · [Practice](archive/2026-12-20-finish/Scout-Map-Complete.html) · [Full walk](archive/2026-12-20-finish/KIS-Scout-Map-Complete.html) · [Thirteen of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
@@ -14,7 +26,7 @@ Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md
 
 **Current question** · Withhold the solution. What would a new player tap first and why? Can they plot photo 3 when the instructions fade? Do they know why Scout is still missing? Record the pupil’s explanation separately from the scripted results. Keep KIS-01–03, real hardware, independent review and editable KIS 07 recovery open.
 
-**Next proposed comparison** · [Power Allocation](discoveries/ROOMS.md) in Power Bay. Compare the existing limited blocks in KIS 07 with Tally before building. Keep each partner’s decisions and all four system amounts visible. The total is 4,460. Emergency Power also remains to be integrated.
+**Completed comparison** · [Power Allocation](discoveries/ROOMS.md) in Power Bay. Compare the existing limited blocks in KIS 07 with Tally before building. Keep each partner’s decisions and all four system amounts visible. The total is 4,460. Emergency Power also remains to be integrated.
 
 ## Previous Fuel Calculation walk · 20 December 2026
 

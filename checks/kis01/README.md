@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Power Allocation at `4b85678`** · [Practice](archive/2026-12-20-power/Power-Bench.html) · [Full walk](archive/2026-12-20-power/KIS-Power-Bench.html) · [Bench comparison](power/bench/README.md) · [Resume](TAKEOVER.md)
+
 **Scout’s last photo at `9c7fb91`** · [Plot the photos](archive/2026-12-20-finish/Scout-Map-Complete.html) · [Walk the station](archive/2026-12-20-finish/KIS-Scout-Map-Complete.html) · [What do the coordinates tell us?](navigation/signal/README.md) · [Resume](TAKEOVER.md)
 
 **Fuel Calculation at `bf4c75e`** · [Try five routes](archive/2026-12-20-fuel/Fuel.html) · [Enter the station](archive/2026-12-20-fuel/KIS-Fuel.html) · [Comparison and pupil questions](navigation/fuel/README.md) · [Resume](TAKEOVER.md)
@@ -22,7 +24,7 @@ The first Engine Plugs walk at `a329bc7` added the ninth activity. The wiring wa
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At `9c7fb91` **thirteen have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `4b85678` **fourteen have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
 
 | Ship system | Working in the connected walk | Described in the walk |
 |---|---|---|
@@ -30,7 +32,7 @@ The [room plan](discoveries/ROOMS.md) places 15 activities. At `9c7fb91` **thirt
 | Engine Core | Engine Plugs, Heat Scan, Star Map in Survey | — |
 | Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay | — |
 | Navigation | Cargo Load, Fuel Calculation, Coordinate Plotting | — |
-| Power | Circuit Connection | Power Allocation, Emergency Power |
+| Power | Circuit Connection, Power Allocation | Emergency Power |
 
 The [design process](../../WORLD_DESIGN.md) pairs working maths with watching a first player. The art is temporary. Keep secrets optional and check an ordinary walk between activities. Use the [role trials](../tally07/REVIEW_LOG.md#17-december-2026--two-fresh-role-trials-on-1b5d6cfe) to distinguish a reviewer who knows the issue from someone exploring unaided.
 

@@ -1,5 +1,7 @@
 # Power Bay • What can a pilot do without a hint?
 
+**New in the walk** · [Power Allocation](bench/README.md) at 4b85678. The bench supports a single player or two pilots taking turns, with a separate real-block activity. The earlier studies below are historical.
+
 **In the walk** · [Wire the landing lights](WIRING.md) keeps two related numbers and unfinished connections from the [earlier selection trial](CIRCUIT.md). The six-wire variation with zeroes below is a separate proposal.
 
 [Grade 3 entry review](../FOUNDATIONS.md) · [Teacher observation sheet](observation.pdf) · [Navigation Bay](../navigation/README.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

@@ -1,3 +1,5 @@
+**Power Allocation · 4b85678** · [Decision and evidence](../../kis01/power/bench/README.md) · [Handoff](../../kis01/TAKEOVER.md). Fourteen connected guest jobs. Keep all three choices of where to use ten hundreds. The partner handover is on one screen. Ask each child to explain their solution. Check the small phone rods and the exit after a second miss. KIS-01–03, independent, physical and pupil checks remain open. Emergency Power is next. Scout stays missing.
+
 **Where did Scout see the ship? · 9c7fb91** · [Before and after](../../kis01/navigation/signal/README.md) · [Resume](../../kis01/TAKEOVER.md). The old (5, 5) start and a correct mark paired with (8, 3) left Marc guessing what to do. The new trial plots monthly photos directly from zero. Marc plotted four photos but the ending repeated the opening question. Review the revised single-screen ending. Check understanding of the third photo and whether the child knows when they have finished. Scout stays missing. The ship awaits Gemini. Thirteen activities. Keep KIS-01–03, owner review, fresh player and physical iPad checks open. Power Allocation is a later proposal.
 
 
