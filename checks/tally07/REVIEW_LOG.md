@@ -1080,3 +1080,9 @@ The first automated walk passed despite [this contradiction](../kis01/archive/20
 **KIS-03 stays open.** Marc correctly observed that a 100 could also make more ones. The old question assumed a single exchange without saying so. His next screen showed ten ones and a tray with four batteries. He chose 10. [Reproduction](../kis01/archive/2026-12-20-tray/before/) · [Revised sequence b228cc8](../kis01/power/air/TRAY.md).
 
 The new question asks for the same value as exactly ten ones. The learner reads the tray separately. Their verified 112 stays beside the goal of 115. Only their own chosen batteries appear below it. The second round applies this to tens. [An old 10 selection](../kis01/archive/2026-12-20-tray/evidence/restored-ten.jpg) survived the upgrade. [The walk](../kis01/archive/2026-12-20-tray/evidence/station/test.log) retained both systems and the room message. Watch a new learner explain the difference between the size of the exchange and the amount they need to add. Owner, pupil, fresh player and physical iPad checks remain open.
+
+## 20 December 2026 | How easy should Emergency Power feel?
+
+**KIS-03 stays open.** One player described the [revised tray](../kis01/power/air/TRAY.md) as too easy. That is one report of perceived difficulty. We have no observation of the strategy used. The [Grade 3 entry review](../kis01/FOUNDATIONS.md) asks what children bring into the year.
+
+**Recommendation** · Keep the current difficulty. If a child finishes quickly, ask once during a playtest, “How did you know you needed five tens?” Accept counting 24, 34, 44, 54, 64, showing five tens or explaining that the extra 50 is five groups of ten. Leave that conversation outside the required game steps. Watch for guessing and repeated work that slows a fluent child down. No game or release change.
