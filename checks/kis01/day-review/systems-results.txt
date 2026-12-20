@@ -1,0 +1,14 @@
+15 matching IDs and systems. Moves: [
+  'calib shield dock',
+  'starmap engine survey',
+  'drones weapons launch'
+]
+Power focus before and after loading: cargo, then board (south).
+Moved mat. Goal: dock. Part: Shield Card reason: For the Shield Calibration task, in the Shield Bay.
+After adding a job to a fitted save: 4 fitted. Missing: [ 'Shield' ] Shield choice retained. Own deck eligible: true
+Deferred Shield retained but no longer listed for fitting.
+Third of four: You earned the Shield! You can protect every side of your ship. 0 of 5 parts earned. Choose your part, then tap Fit it. Eligible: false
+Fourth: 4 of 3 Shield tasks done. Eligible: true New part prompt: false
+Sixteenth job, slots passed to starterNext (including this job): 0
+Removing one job from original save: 5 fitted. Own deck eligible: false
+Changed cargo ID only. Power direction: "" Goal: launch Missing parts: 5
