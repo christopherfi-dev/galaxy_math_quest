@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Break apart at `7aad044`** · [Try the robots](archive/2026-12-20-lights/Break-Apart.html) · [Station](archive/2026-12-20-lights/KIS-Break-Apart.html) · [Why the last two have lights](power/swap/LIGHTS.md) · [Resume](TAKEOVER.md)
+
 **Call Earth at `3242032`** · [Practice and mission](archive/2026-12-20-radio/Call-Earth.html) · [Full walk](archive/2026-12-20-radio/KIS-Call-Earth.html) · [Five robots and the last amount](power/swap/RADIO.md) · [Resume](TAKEOVER.md)
 
 **Battery swap at `92ad50f`** · [Practice](archive/2026-12-20-swap/Battery-Swap.html) · [Full walk](archive/2026-12-20-swap/KIS-Battery-Swap.html) · [Why the four bins were retired](power/swap/README.md) · [Resume](TAKEOVER.md)

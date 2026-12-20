@@ -1,4 +1,4 @@
-"""Finish the archived intro, then continue into the current mission on the same origin."""
+"""Verify upgrades from the archived practice and both in-progress and completed radio saves."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import shutil,sys
@@ -26,5 +26,34 @@ with sync_playwright() as pw:
     p.reload()
     assert p.evaluate('radio.started&&radio.active===-1')
     assert previous==p.evaluate('model')
-    b.close()
     print('PASS original completed practice retained, new mission available, no answers inferred, reload at robot map')
+
+    page=old.parents[1]/'2026-12-20-radio/Call-Earth.html'
+    p.goto('http://localhost:8561/power/?crew=1')
+    def send(n):
+        for k in str(n):hit(k)
+        hit('send')
+    for i,n in [(4,30),(1,11),(3,23),(0,14)]:
+        hit('bot'+str(i))
+        send(n)
+    hit('bot2');hit('open');hit('2')
+    draft=p.evaluate('radio')
+    assert draft['v']==1
+    hit('2');hit('send');hit('voice')
+    finished=p.evaluate('radio')
+    page=new
+    p.reload()
+    assert p.evaluate("radio.v===2 && radio.carried===5 && radio.reply==='voice' && GMQRadio.live(radio)")
+    assert p.evaluate('radio.bots')==finished['bots']
+    p.evaluate('(r)=>localStorage.setItem(linkKey,JSON.stringify(r))',draft)
+    p.reload()
+    assert p.evaluate('radio.v===2 && radio.carried===4 && radio.active===2 && GMQRadio.left(radio)===22')
+    assert p.evaluate('radio.bots')==draft['bots']
+    hit('2');hit('send')
+    assert p.evaluate('radio.bots[2].split.light===7 && !radio.bots[2].split.viewed')
+    send(22)
+    assert p.evaluate('!GMQRadio.live(radio) && GMQRadio.left(radio)===22')
+    hit('open');send(15);hit('taps');p.reload()
+    assert p.evaluate("radio.reply==='taps' && GMQRadio.live(radio)")
+    b.close()
+    print('PASS earlier full call, four lit radios, draft, fifth split, retry, completed call and reload')

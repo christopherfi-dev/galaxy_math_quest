@@ -1,6 +1,6 @@
 # Battery swap
 
-**Current version** · [Call Earth](RADIO.md) keeps these three robots for practice. The five radio robots are a new mission. The rest of this page records the original three-robot build.
+**Current version** · [Break apart](LIGHTS.md) keeps these three robots for practice and adds a new challenge to the final two [radio robots](RADIO.md). This page records the original introduction.
 
 **Power Bay · Power Allocation trial · 20 December 2026 · 92ad50f**
 

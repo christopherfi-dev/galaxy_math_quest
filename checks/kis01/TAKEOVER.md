@@ -2,15 +2,17 @@
 
 ## Current Power Bay walk · 20 December 2026
 
-[Call Earth at 3242032](power/swap/RADIO.md) · [Practice and mission](archive/2026-12-20-radio/Call-Earth.html) · [Full walk](archive/2026-12-20-radio/KIS-Call-Earth.html) · [14 of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+[Break apart at 7aad044](power/swap/LIGHTS.md) · [Practice and mission](archive/2026-12-20-lights/Break-Apart.html) · [Station walk](archive/2026-12-20-lights/KIS-Break-Apart.html) · [14 of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
-Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the review register and role handoff at one revision. Save, push and verify every deliverable in GitHub. Keep owner-only Cloud previews at /power/ for the full exercise, /power/?crew=1 for a separately saved mission, /station/ for the walk, /signal/ for Scout, /fuel/ for Fuel and / for Star Map. No public or classroom changes.
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the review register and role handoff at one revision. Save, push and verify every deliverable in GitHub. Keep owner-only Cloud previews at /power/ for the full exercise, /power/?crew=1 for a separately saved mission, /power/?crew=pair for just the last two robots, /station/ for the walk, /signal/ for Scout, /fuel/ for Fuel and / for Star Map. No public or classroom changes.
 
 **Marc’s direction** · Pupils got lost in repeated taps and large piles. They could [finish the last bin automatically](archive/2026-12-20-swap/evidence/compare.log). Keep [Pip, Bo and Dot](power/swap/README.md) as the introduction. Use the pictures again with less guidance for five to ten robots in the story. An exact fit at the end is acceptable if earlier decisions involve reasoning. Keep the real-block option.
 
+**Latest owner direction** · Marc prefers Break apart to Show groups and asked for a little more challenge. [The earlier mission](power/swap/RADIO.md) let a pupil copy the final ones balance. The new proposal opens each pack into two rows of five. A lamp uses five small batteries on the fourth checked total and seven on the fifth. Open the fourth picture automatically and let the child decide about the fifth. Preserve the order the child chose and all earlier wins.
+
 **Draft** · From the robot panel in Power Bay, practise and then power five radios in any order. Once the line to Earth works, try a voice call or Jo’s two taps. Talk to Jo at the Arrival Dock after the reply. The mission is part of the existing Power Allocation job. Previous practice progress carries over. Keep the old bench save separate. No launch change, card or new credit. Scout stays missing.
 
-**Review before adoption** · Leave Lux until last. Can a learner explain why 110 units give 11 tens? When the last robot needs ones, a pupil can copy the remainder. Observe their earlier decisions without prompting. Check the story connection and whether five feels right. The touch runs cover mechanics. Physical iPad, unaided pupil, fresh player and Marc’s review remain open. Preserve KIS-01–03 and the editable KIS 07 recovery question.
+**Review before adoption** · In the pair preview choose Sol then Echo. Check that the child sees the new question after Check total. Can they explain what happened to five of the 23 tens, and split one of Echo’s tens without help? Watch whether the pictures invite counting every tiny cell. Pupil, owner, physical iPad and independent play checks remain open. Preserve KIS-01–03 and the editable KIS 07 recovery question.
 
 **Later** · Emergency Power remains the last outstanding job. Check for the same classroom risk before adapting a reserve problem.
 

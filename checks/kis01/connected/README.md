@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Fourteen of 15 jobs at `7aad044`** · [Walk](../archive/2026-12-20-lights/KIS-Break-Apart.html) · [Practice and mission](../archive/2026-12-20-lights/Break-Apart.html) · [Break apart and the last two robots](../power/swap/LIGHTS.md). At the robot panel in Power Bay, power the lights on the final pair. Try Jo after the call.
+
 **Fourteen of 15 jobs at `3242032`** · [Walk](../archive/2026-12-20-radio/KIS-Call-Earth.html) · [Practice and mission](../archive/2026-12-20-radio/Call-Earth.html) · [Teaching questions](../power/swap/RADIO.md). Clear the Navigation lift. Find the robot face beside the wires in Power Bay. After a test call, see Jo at the Arrival Dock.
 
 **Fourteen of 15 jobs at `92ad50f`** · [Walk](../archive/2026-12-20-swap/KIS-Battery-Swap.html) · [Practice](../archive/2026-12-20-swap/Battery-Swap.html) · [Teaching questions](../power/swap/README.md). Clear the Navigation lift. Find the robot face next to the wires in Power Bay.

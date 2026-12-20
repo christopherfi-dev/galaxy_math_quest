@@ -33,7 +33,7 @@ The [KIS 07 guest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/0
 
 - **Engine Plugs** can show one-to-one counting and sorting by kind. A correctly counted set alone gives little evidence about skip counting.
 - **Heat Scan** uses one square per dot. Keep interpreting a graph with a scale of two, five or ten as a separate opportunity. **Coordinate Plotting** contributes spatial reasoning beyond the twelve entries.
-- **Power Allocation** trials [Battery swap](power/swap/README.md) followed by [Call Earth](power/swap/RADIO.md). Watch a child exchange hundreds for tens on a new example. Ask how far the meter will fall when they send 11 tens. A final robot that takes ones can be solved by copying the remainder. Check the earlier reasoning. Real blocks remain an option.
+- **Power Allocation** trials [Break apart](power/swap/LIGHTS.md). Exchange hundreds for tens and share the last two totals between lights and radios. Can the child show where five tens went and explain how the parts make the original power? Watch for counting every piece or copying the balance. Keep real blocks available.
 - A child who succeeds at **Cargo Load** may have repeatedly entered 30. Ask which exchange they predict will help. [The 27-ton case](navigation/README.md) needs at least two swaps.
 
 The school scope also includes measurement, time, shapes, data and other outcomes. These 12 entries are a practical number-sense starting point. They do not constitute a complete school readiness assessment. Keep the wider curriculum in the worlds where those ideas have a purpose.

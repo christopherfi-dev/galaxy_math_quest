@@ -1,5 +1,7 @@
 # Call Earth from Power Bay
 
+**Updated trial** · [Break apart](LIGHTS.md) replaces Show groups and adds a light to the final two robots. This page records the first radio build.
+
 **Owner review build · 20 December 2026 · 3242032**
 
 [Practice and mission](../../archive/2026-12-20-radio/Call-Earth.html) · [Walk the station](../../archive/2026-12-20-radio/KIS-Call-Earth.html) · [Rebuild](../../connected/README.md#rebuild-the-local-walk) · [Earlier introduction](README.md) · [Public KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Public Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
