@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Twelve of 15 jobs at `bf4c75e`** · [Station walk](../archive/2026-12-20-fuel/KIS-Fuel.html) · [Practise Fuel Calculation](../archive/2026-12-20-fuel/Fuel.html) · [Before and after](../navigation/fuel/README.md). Use the gauge beside the Navigation Bay doors. The five lights track the routes the pilot marks.
+
 **Eleven of 15 jobs at `7846f82`** · [Station walk](../archive/2026-12-20-stars/KIS-Star-Map.html) · [Phone walkthrough](../archive/2026-12-20-stars/Star-Map.pdf) · [Star Map alone](../archive/2026-12-20-stars/Star-Map.html) · [Route choices and comparison](../survey/README.md). Look for the ship screen in Survey.
 
 **Ten of 15 jobs at `7d869de`** · [Heat Scan walk](../archive/2026-12-20-heat/KIS-Heat-Scan.html) · [Phone review](../archive/2026-12-20-heat/KIS-Heat-Scan.pdf) · [Heat Scan alone](../archive/2026-12-20-heat/Heat-Scan.html) · [Notes and pictures](../engine/HEAT.md). Look for the copper pipes in Engine Bay. Check a draft through a visit to the Dining Hall.
@@ -106,6 +108,11 @@ node circuit-model.test.js
 node plugs-model.test.js
 node ../engine/heat.test.js
 node ../survey/routes.test.js
+node ../navigation/fuel/fuel.test.js
+mkdir -p "$work/fuel"
+python3 -B ../navigation/fuel/bench.py "$work/fuel/Fuel.html"
+python3 -B ../navigation/fuel/check.py "$work/fuel"
+python3 -B check.py "$work/connected.html" fuel --out "$work/evidence/fuel-390" --width 390
 mkdir -p "$work/stars"
 python3 -B ../survey/bench.py "$work/stars/Star-Map.html"
 python3 -B ../survey/check.py "$work/stars"
@@ -127,6 +134,8 @@ mkdir -p "$work/evidence/original"
 (cd "$work/evidence/original" && python3 -B "$root/checks/kis01/flight-checks/mat_reference.py" "$work/kis.html")
 mkdir -p "$work/evidence/original-circuit"
 (cd "$work/evidence/original-circuit" && python3 -B "$root/checks/kis01/flight-checks/circuit_reference.py" "$work/kis.html")
+mkdir -p "$work/evidence/original-fuel"
+(cd "$work/evidence/original-fuel" && python3 -B "$root/checks/kis01/flight-checks/fuel_reference.py" "$work/kis.html" "$work/tally.html" "$work/docs/rooms/img")
 mkdir -p "$work/evidence/original-stars"
 (cd "$work/evidence/original-stars" && python3 -B "$root/checks/kis01/flight-checks/star_reference.py" "$work/kis.html" "$work/tally.html" "$work/docs/rooms/img")
 mkdir -p "$work/evidence/original-heat"
@@ -138,7 +147,7 @@ mkdir -p "$work/evidence/original-racks"
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
-  for task in mat deal waves share circuit racks target plugs plug-direct heat heat-direct stars stars-direct
+  for task in mat deal waves share circuit racks target plugs plug-direct heat heat-direct stars stars-direct fuel
   do
     python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
   done

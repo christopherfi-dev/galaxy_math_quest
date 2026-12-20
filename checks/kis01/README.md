@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Fuel Calculation at `bf4c75e`** · [Try five routes](archive/2026-12-20-fuel/Fuel.html) · [Enter the station](archive/2026-12-20-fuel/KIS-Fuel.html) · [Comparison and pupil questions](navigation/fuel/README.md) · [Resume](TAKEOVER.md)
+
 **Star Map at `7846f82`** · [Phone walkthrough](archive/2026-12-20-stars/Star-Map.pdf) · [Web game](archive/2026-12-20-stars/Star-Map.html) · [Full guest](archive/2026-12-20-stars/KIS-Star-Map.html) · [Why pupils see the sum first](survey/README.md) · [Resume](TAKEOVER.md)
 
 **Heat Scan at `7d869de`** · [Phone review](archive/2026-12-20-heat/KIS-Heat-Scan.pdf) · [Try the scan](archive/2026-12-20-heat/Heat-Scan.html) · [Full guest](archive/2026-12-20-heat/KIS-Heat-Scan.html) · [Comparison, decisions and checks](engine/HEAT.md) · [Resume](TAKEOVER.md)
@@ -18,14 +20,14 @@ The first Engine Plugs walk at `a329bc7` added the ninth activity. The wiring wa
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At `7846f82` **eleven have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `bf4c75e` **twelve have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
 
 | Ship system | Working in the connected walk | Described in the walk |
 |---|---|---|
 | Shield | Shield Calibration at Arrival, Asteroid Field and Energy Grid in Shield Bay | — |
 | Engine Core | Engine Plugs, Heat Scan, Star Map in Survey | — |
 | Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay | — |
-| Navigation | Cargo Load | Fuel Calculation, Coordinate Plotting |
+| Navigation | Cargo Load, Fuel Calculation | Coordinate Plotting |
 | Power | Circuit Connection | Power Allocation, Emergency Power |
 
 The [design process](../../WORLD_DESIGN.md) pairs working maths with watching a first player. The art is temporary. Keep secrets optional and check an ordinary walk between activities. Use the [role trials](../tally07/REVIEW_LOG.md#17-december-2026--two-fresh-role-trials-on-1b5d6cfe) to distinguish a reviewer who knows the issue from someone exploring unaided.

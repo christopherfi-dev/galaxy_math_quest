@@ -1,5 +1,7 @@
 # Navigation Bay • Can the lift move?
 
+[Fuel Calculation in this room](fuel/README.md) · [Open the latest walking guest](../archive/2026-12-20-fuel/KIS-Fuel.html). The lift study below describes Cargo Load.
+
 [Station design decisions](../STATION_DESIGN.md) · [Map alternatives](../maps/README.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 **Room 02, design trial.** The proposed room keeps the three Navigation activities in any order. The scale below runs on its own. The screenshots show the experiment. Both published games remain unchanged.

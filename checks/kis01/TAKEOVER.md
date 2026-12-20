@@ -1,6 +1,16 @@
 # Take over KIS Station 07
 
-## Current Star Map walk · 20 December 2026
+## Current Fuel Calculation walk · 20 December 2026
+
+[Design and comparison](navigation/fuel/README.md) · [Practice](archive/2026-12-20-fuel/Fuel.html) · [Full station](archive/2026-12-20-fuel/KIS-Fuel.html) · [Twelve of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the permanent register and the role handoff at the same revision. Preserve all work in GitHub and verify the branch. The owner authorised ongoing authenticated private previews. Keep Star Map at `/`, the latest walk at `/station/` and Fuel Calculation at `/fuel/` when possible. Check the current Cloud preview address and verify the served files before sharing links. Serve only playable files. Public Pages and classroom access remain unchanged.
+
+**Use the gauge at bf4c75e as the visual baseline.** Marc liked the improvement. Test five routes in any order. The child compares fuel before moving, calculates the balance or shortage and marks the route. A refill requires reaching the pump. Both possible routes land. Choose the one with more fuel left. See the [practice comparison](navigation/fuel/README.md#three-moments-to-watch-on-the-first-practice-map) for the difference between cost and remaining fuel. Keep the game separate from launch and rewards. No new independent, real iPad or pupil sign-off. KIS-01–03 and editable KIS 07 recovery remain open.
+
+**Next proposed comparison** · [Coordinate Plotting](discoveries/ROOMS.md) at the Navigation flight map. Compare the existing activity and Tally first. Can pupils follow each day’s moves, mark their stops and use those positions to find the hidden star on their own?
+
+## Previous Star Map walk · 20 December 2026
 
 [Playtest files and rationale](survey/README.md) · [Phone sample](archive/2026-12-20-stars/Star-Map.pdf) · [Web game](archive/2026-12-20-stars/Star-Map.html) · [Full guest](archive/2026-12-20-stars/KIS-Star-Map.html) · [Eleven of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
@@ -8,7 +18,7 @@ Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md
 
 **Owner clarification supersedes the earlier handoff.** Pupils found the mathematics hard to see. Painting and a teacher drawing a route came from the classroom activity. Make the online task work on its own. At `7846f82` the proposed first sum is 5 + 10. A three-star choice and a five-star trip with a 40-drop limit follow. Preserve the distinction between correct addition and a usable path. Test understanding with a pupil before adopting these settings. Real iPad, independent review, KIS-01–03 and recovery of editable KIS 07 remain open.
 
-**Next proposed comparison** · [Fuel Calculation](discoveries/ROOMS.md) at Navigation. Compare the five routes and Tally's graph or gauge before building. Can the pilot predict the amount left and still choose where to land?
+**Completed comparison** · [Fuel Calculation](discoveries/ROOMS.md) at Navigation. Compare the five routes and Tally's graph or gauge before building. Can the pilot predict the amount left and still choose where to land?
 
 ## Previous walk with Heat Scan · 20 December 2026
 

@@ -998,3 +998,11 @@ Conductor checked [six station routes and the standalone panel](../kis01/archive
 **KIS-02 and KIS-03 remain open.** Marc reported pupil confusion. Painting first and receiving the teacher’s route came from the physical task. The online version must stand alone. Conductor compared [the KIS 07 painting and Tally recording](../kis01/archive/2026-12-20-stars/before/). A prior AI player solved the ringed route. That did not establish that pupils saw the mathematics. The KIS answer disappeared after leaving even though the marks stayed.
 
 [Star Map at 7846f82](../kis01/survey/README.md) tries ten numbered stars in groups of two, three and five, a pause during playback and a last flight with 40 drops. Preserve correct sums even when the path needs more than the tank holds. Four station runs and three practice sizes covered separate path drafts, interruption, return and optional refill. Observe a pupil identifying the required sum without a teacher prompt and explaining the 42-drop path. No new independent, physical or classroom verification. Keep KIS-01 open too.
+
+## 20 December 2026 | Can I use fuel I cannot reach?
+
+**KIS-03 remains open.** Conductor reproduced the two contradictory outcomes seen in photos 8397–98. The [KIS 07 recording](../kis01/archive/2026-12-20-fuel/before/compare.log) gave the same warning on arrival with 16 and on stopping 3 short. The pump prescribed addition. A draft disappeared. Tally checked the reading before asking about a refill.
+
+[Fuel Calculation at bf4c75e](../kis01/navigation/fuel/README.md) keeps the five routes and two possible landings. Ask about reach before each flight, work out the new amount or the gap and let the pilot mark the result from the evidence. Compare fuel remaining. The practice map lets a pupil discover that using more fuel can still leave more at the end. Marc liked the new appearance.
+
+Three practice and three station sizes passed scripted checks including wrong choices and saved work. Observe an unaided pupil finding the gauge, explaining the pump at 57 versus 60 and comparing both landings. Check reading load across the five routes and touch on a real iPad. KIS-01 and KIS-02 remain open too. No classroom or release change.

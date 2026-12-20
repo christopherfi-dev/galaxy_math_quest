@@ -1,3 +1,5 @@
+**Fuel Calculation at `bf4c75e`** · [Pupil questions and evidence](../../kis01/navigation/fuel/README.md) · [Resume](../../kis01/TAKEOVER.md). Twelve connected activities. Keep the pilot’s route decision and drafts. Check an unreachable refill, a zero arrival and two different landing amounts with a pupil on iPad. Owner approved ongoing private previews. Coordinate Plotting proposed next. KIS-01–03 remain open.
+
 **Star Map at `7846f82`** · [Pupil feedback and trial](../../kis01/survey/README.md) · [Resume](../../kis01/TAKEOVER.md). Eleven guest activities. The owner removed the need to keep painting in the online task. Conductor tested visible sums, the last route and interrupted work. Check pupils' reasoning on an iPad. Fuel Calculation proposed next. KIS-01–03 remain open.
 
 **Heat Scan at `7d869de`** · [Review](../../kis01/engine/HEAT.md) · [Resume](../../kis01/TAKEOVER.md). Ten connected activities. Conductor checked the changed scale and recovered draft in Chromium. Check pupils’ reasoning about the extra drops on a physical iPad. Keep KIS-01–03 open. Next proposed comparison is Star Map at Survey.
