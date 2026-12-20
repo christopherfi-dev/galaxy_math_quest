@@ -1006,3 +1006,13 @@ Conductor checked [six station routes and the standalone panel](../kis01/archive
 [Fuel Calculation at bf4c75e](../kis01/navigation/fuel/README.md) keeps the five routes and two possible landings. Ask about reach before each flight, work out the new amount or the gap and let the pilot mark the result from the evidence. Compare fuel remaining. The practice map lets a pupil discover that using more fuel can still leave more at the end. Marc liked the new appearance.
 
 Three practice and three station sizes passed scripted checks including wrong choices and saved work. Observe an unaided pupil finding the gauge, explaining the pump at 57 versus 60 and comparing both landings. Check reading load across the five routes and touch on a real iPad. KIS-01 and KIS-02 remain open too. No classroom or release change.
+
+## 20 December 2026 | Where was Jo before the last move?
+
+**KIS-03 stays open.** Marc suggested tracing a lost signal backwards. In [the original activities](../kis01/archive/2026-12-20-signal/before/) the keypad pushed later KIS 07 entries out of view. KIS retained the mark and first number. Tally’s radio grid kept a missed point in sight while giving a clue for one point at a time.
+
+[One last beep at a7cbf8d](../kis01/navigation/signal/README.md) tries a camera near a hidden star and a flight log ending at KIS. Children undo one day at a time and supply both a point and an ordered pair. The dish is a separate action. Spotting a detail in the picture changes Bea’s response without gating the route. The crew photo, Tally mystery, cargo and chart remain independent.
+
+In the [first station runs](../kis01/archive/2026-12-20-signal/evidence/reading-card/) the checker waited for an invisible acknowledgement button. The screenshots showed Back and Leave in the actual dialogue. The revised checker used the visible choice with the reading guard intact. [Phone](../kis01/archive/2026-12-20-signal/evidence/signal-390/test.log) traced five days. [Portrait](../kis01/archive/2026-12-20-signal/evidence/signal-768/test.log) and [landscape](../kis01/archive/2026-12-20-signal/evidence/signal-1024/test.log) traced four and took different discovery paths. [Fuel](../kis01/archive/2026-12-20-signal/evidence/fuel-1024/test.log) still worked.
+
+Observe an unaided pupil interpreting the Day 4 clue on the first practice map. Ask them to show that their move works by following Jo home again. Check whether going backwards and writing across first are understandable together, and whether a touch near a crossing on an actual device lands as intended. No pupil, fresh player or hardware sign-off. Keep KIS-01 and KIS-02 open too.

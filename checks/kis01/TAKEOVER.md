@@ -1,6 +1,16 @@
 # Take over KIS Station 07
 
-## Current Fuel Calculation walk · 20 December 2026
+## Current Navigation walk · 20 December 2026
+
+[One last beep](navigation/signal/README.md) · [Practice](archive/2026-12-20-signal/One-Last-Beep.html) · [Full walk](archive/2026-12-20-signal/KIS-Signal.html) · [Thirteen of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and role handoff at the same revision. Push and verify every deliverable. Owner-only authenticated Cloud previews are authorised. Verify the configured port and the served files. Preserve Star Map at `/`, Fuel at `/fuel/`, One last beep at `/signal/` and the current guest at `/station/`. No public or classroom change.
+
+**Marc’s idea** · Use a lost object and trace the last signal backwards. **Proposal at a7cbf8d** · Jo’s log takes the cadet from KIS back to Bea’s space camera. Leave both the map mark and the two numbers to the pupil. Keep the hidden star, the photo and a second optional discovery distinct. Look for Bea in the Dining Hall. Observe how a fresh pupil interprets Jo’s directions, the calendar order and the prior day’s starting point. Keep KIS-01–03, real iPad and pupil checks and editable KIS 07 recovery open.
+
+**Next proposed comparison** · [Power Allocation](discoveries/ROOMS.md) in Power Bay. Compare the existing limited blocks in KIS 07 with Tally before building. Keep each partner’s decisions and all four system amounts visible. The total is 4,460. Emergency Power also remains to be integrated.
+
+## Previous Fuel Calculation walk · 20 December 2026
 
 [Design and comparison](navigation/fuel/README.md) · [Practice](archive/2026-12-20-fuel/Fuel.html) · [Full station](archive/2026-12-20-fuel/KIS-Fuel.html) · [Twelve of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
@@ -8,7 +18,7 @@ Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md
 
 **Use the gauge at bf4c75e as the visual baseline.** Marc liked the improvement. Test five routes in any order. The child compares fuel before moving, calculates the balance or shortage and marks the route. A refill requires reaching the pump. Both possible routes land. Choose the one with more fuel left. See the [practice comparison](navigation/fuel/README.md#three-moments-to-watch-on-the-first-practice-map) for the difference between cost and remaining fuel. Keep the game separate from launch and rewards. No new independent, real iPad or pupil sign-off. KIS-01–03 and editable KIS 07 recovery remain open.
 
-**Next proposed comparison** · [Coordinate Plotting](discoveries/ROOMS.md) at the Navigation flight map. Compare the existing activity and Tally first. Can pupils follow each day’s moves, mark their stops and use those positions to find the hidden star on their own?
+**Completed comparison** · [Coordinate Plotting](discoveries/ROOMS.md) at the Navigation flight map. Compare the existing activity and Tally first. Can pupils follow each day’s moves, mark their stops and use those positions to find the hidden star on their own?
 
 ## Previous Star Map walk · 20 December 2026
 

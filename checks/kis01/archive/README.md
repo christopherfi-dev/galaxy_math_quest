@@ -76,6 +76,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Fuel Calculation](../navigation/fuel/README.md) · [Phone practice](2026-12-20-fuel/Fuel.html) · [Station guest](2026-12-20-fuel/KIS-Fuel.html) · [Original games](2026-12-20-fuel/before/) · [Checks and pictures](2026-12-20-fuel/evidence/) · [Checksums](2026-12-20-fuel/files.tsv). Source and both playable files at bf4c75e. KIS 07 showed the warning even after landing. The twelfth activity leaves the route label and final comparison to the pilot. See [the standing permission](../../../AGENTS.md) for owner-only previews.
 
+## 20 December 2026 · Where did the last beep come from?
+
+[One last beep](../navigation/signal/README.md) · [Phone practice](2026-12-20-signal/One-Last-Beep.html) · [Full station](2026-12-20-signal/KIS-Signal.html) · [Original activities](2026-12-20-signal/before/) · [Tests](2026-12-20-signal/evidence/) · [Checksums](2026-12-20-signal/files.tsv). Source and both exports at a7cbf8d. Marc suggested tracing a lost signal backwards. The thirteenth activity follows Jo’s return flight in reverse to recover a picture from Bea’s camera. A discovery in it can change a later conversation.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

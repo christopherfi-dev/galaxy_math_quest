@@ -1,6 +1,8 @@
 # Navigation Bay • Can the lift move?
 
-[Fuel Calculation in this room](fuel/README.md) · [Open the latest walking guest](../archive/2026-12-20-fuel/KIS-Fuel.html). The lift study below describes Cargo Load.
+[One last beep](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-signal/KIS-Signal.html). On the screen above the drawer, retrace the pilot’s days from KIS to the source of the last signal.
+
+[Fuel Calculation in this room](fuel/README.md) · [Open the fuel study](../archive/2026-12-20-fuel/KIS-Fuel.html). The lift study below describes Cargo Load.
 
 [Station design decisions](../STATION_DESIGN.md) · [Map alternatives](../maps/README.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
