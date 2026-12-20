@@ -1,5 +1,11 @@
 # A walk through KIS Station
 
+**Cargo lift · 8f86946**
+
+[Story threads](../discoveries/STORY_THREADS.md) · [Story and art decisions](../STORY_AND_ART.md) · [Dining Hall ZIP](../archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Cargo lift](../navigation/cargo/README.md) · [Station](../archive/2026-12-20-cargo-lift/KIS-Cargo-Lift.html) · [First day](../archive/2026-12-20-cargo-lift/KIS-First-Day-Cargo-Lift.html)
+
+The cargo journey compares two exchanges. Use --prior with the previous guest to reproduce its sticky answer and export the empty Dining Hall guide. Use --previous to carry an older draft into the updated station. Earlier examples follow.
+
 **Asteroid Field · 874bbc9** · [Design and evidence](../shield/asteroids/README.md) · [Four waves](../archive/2026-12-20-asteroids/Asteroid-Field.html) · [Station](../archive/2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](../archive/2026-12-20-asteroids/KIS-First-Day-Asteroids.html)
 
 Left screen in Shield Bay. The equipment and the nearby Energy Grid remain independent. The waves journey checks partial plans across reload and accepts the previous single-total guest with --previous. The arrays on the wall and at the desk share one model. Earlier entries follow.

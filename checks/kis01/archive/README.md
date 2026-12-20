@@ -162,6 +162,12 @@ Marc wanted another opportunity to apply the idea independently. [Two ships](202
 
 [Four waves](2026-12-20-asteroids/Asteroid-Field.html) · [Station](2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](2026-12-20-asteroids/KIS-First-Day-Asteroids.html) · [Build hashes](2026-12-20-asteroids/files.tsv) · [Before and after](2026-12-20-asteroids/evidence/) · [Decisions, pupil prompt and checks](../shield/asteroids/README.md)
 
+## 20 December 2026 · One painting and the cargo lift
+
+[Dining Hall brief](2026-12-20-dining-art/KIS-Dining-Hall-Brief.html) · [Gemini kit](2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [References and hashes](2026-12-20-dining-art/files.tsv) · [Walking room and brief checks](2026-12-20-dining-art/walk/). Revision 9af661b uses the connected room from 60b476b. Keep [these stories](../discoveries/STORY_THREADS.md) visible in every handoff. [Story and art decisions](../STORY_AND_ART.md) supersede the older Crew Mess brief. The output is a request for one static background. No Gemini response has been requested.
+
+[Cargo lift](2026-12-20-cargo-lift/Cargo-Lift.html) · [Station](2026-12-20-cargo-lift/KIS-Cargo-Lift.html) · [First day](2026-12-20-cargo-lift/KIS-First-Day-Cargo-Lift.html) · [Hashes](2026-12-20-cargo-lift/files.tsv) · [Screens and checks](2026-12-20-cargo-lift/evidence/) · [Why the old 30 persisted](../navigation/cargo/README.md). Revision 8f86946 shows the amount removed and added after a verified load. The player enters a fresh prediction after each change. All eleven valid loads remain available.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

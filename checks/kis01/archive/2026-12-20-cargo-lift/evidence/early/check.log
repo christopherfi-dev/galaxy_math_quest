@@ -1,0 +1,13 @@
+PASS 390 844 27, 29, 30, change of crates, hints, reload, empty and full
+PASS 1024 768 27, 29, 30, change of crates, hints, reload, empty and full
+BAD FIT 320 wrong [0, 16, -1.609375, -2.84375, 44, 44]
+BAD FIT 320 guide [0, 16, -1.609375, -2.84375, 44, 44]
+PASS 320 568 27, 29, 30, change of crates, hints, reload, empty and full
+PASS 844 390 27, 29, 30, change of crates, hints, reload, empty and full
+PASS 375 667 27, 29, 30, change of crates, hints, reload, empty and full
+PASS 768 1024 27, 29, 30, change of crates, hints, reload, empty and full
+Traceback (most recent call last):
+  File "/workspace/quest/checks/kis01/navigation/cargo/check.py", line 68, in <module>
+    assert not fits,fits
+           ^^^^^^^^
+AssertionError: [(320, 'wrong'), (320, 'guide')]

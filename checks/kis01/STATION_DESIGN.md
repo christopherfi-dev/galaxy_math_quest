@@ -1,12 +1,14 @@
 # KIS Station • What can we settle before building?
 
+**Marc’s direction, 20 December 2026.** Fifteen describes the current guest. We can retire, replace, move or add activities, including more than fifteen, and consider new rooms. Choose by purpose, Grade 3 evidence and what the child does in that place. The current three per system is a dependency to review before changing graduation. No new total or requirement to do every job was agreed.
+
 **Room trial** · [Spread the 15 jobs over the nine-room plan](discoveries/ROOMS.md). The part names below describe credit. Physical location is a separate decision. [Optional discovery](discoveries/README.md) · [Art plan](discoveries/ART.md)
 
 [Design notebook](README.md) · [Navigation Bay study](navigation/README.md) · [Shared mechanics](../../WORLD_MECHANICS.md) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
 
 ## Keep these decisions through any technology change
 
-A child [chooses their cadet before the KIS story](connected/CADET_DAY.md). Earth needs explorers. The orange ship is theirs. They can name it now or later, learn to use its systems, decide how to equip it and choose when to leave for Voltara. This is planned training. Preserve Skip, the five systems, three activities per system, the existing classroom choices, the cargo gate, the part or draw decision, the reveal, the separate choice to add each part and the warning before the timed belt. Keep the later Tally signal and current unexplained.
+A child [chooses their cadet before the KIS story](connected/CADET_DAY.md). Earth needs explorers. The orange ship is theirs. They can name it now or later, learn to use its systems, decide how to equip it and choose when to leave for Voltara. This is planned training. Preserve Skip, the five systems, the existing classroom choices, the cargo gate, the part or draw decision, the reveal, the separate choice to add each part and the warning before the timed belt. Keep the later Tally signal and current unexplained.
 
 The Tally controls, feet, camera, door timing, reading, Bag, help, refusal, retries and memory are the reference. Start with the shared mechanics rehearsal. The child should be able to tap a plausible object, leave it alone and recognise it on return. Keep classmates independent. Changing technology would still require the same comparison.
 
@@ -39,7 +41,7 @@ These are proposed visible consequences for the existing task names and reasonin
 | Weapons | Target Practice | Plan the next throw using the running score. Stop on an even total from 32 to 40 so both cannons share it. Preserve the physical activity. |
 | Navigation | Fuel Calculation | Track fuel at each stop. Compare the two possible landings and keep the chosen route. |
 | Navigation | Coordinate Plotting | Trial [Scout’s monthly photos](navigation/signal/README.md). Plot each pair from zero to locate the last photo. Save the trail. Scout is still missing. |
-| Navigation | Cargo Load | Choose the supplies, weigh the lift and see the Power route clear. Keep the manifest for Voltara. |
+| Navigation | Cargo Load | [Pack the lift](navigation/cargo/README.md) for Voltara. Compare swaps with the last correct weight. Keep both required supplies and all 11 solutions. Open the route to Power Bay. |
 | Power | Circuit Connection | Pick wires by place value. Only the matching circuit powers the ship. |
 | Power | Power Allocation | [Break apart](power/swap/LIGHTS.md). Practise with three robots. Power five radios in any order. The final pair each need a light and a radio. Choose a signal and tell Jo about the reply. |
 | Power | Emergency Power | [Pip’s tray](power/air/TRAY.md). Match exactly ten ones or ten tens, read Pip’s contribution, then choose what to add. Keep the actual reserve and the moving ribbon. |

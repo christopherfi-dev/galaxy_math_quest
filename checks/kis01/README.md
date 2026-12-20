@@ -1,5 +1,11 @@
 # KIS Station design notebook
 
+**Start with the story · 20 December 2026**
+
+[Story threads](discoveries/STORY_THREADS.md) · [Story and art decisions](STORY_AND_ART.md) · [Dining Hall ZIP](archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Cargo lift](navigation/cargo/README.md) · [Station](archive/2026-12-20-cargo-lift/KIS-Cargo-Lift.html) · [First day](archive/2026-12-20-cargo-lift/KIS-First-Day-Cargo-Lift.html)
+
+Use the connected walk at 8f86946. Older entries follow.
+
 **Asteroid Field · 874bbc9** · [Design and evidence](shield/asteroids/README.md) · [Four waves](archive/2026-12-20-asteroids/Asteroid-Field.html) · [Station](archive/2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](archive/2026-12-20-asteroids/KIS-First-Day-Asteroids.html)
 
 The cadet charges a shield for three waves, then must make the same 30 cells fit the last formation. Keep the two thirties and the earlier Energy Grid jobs. Earlier entries follow.
@@ -124,7 +130,7 @@ The design work lives on the GitHub review branch. The playable links lead to th
 
 ## Keep these decisions visible
 
-Project Second Home starts with Earth needing help. A cadet learns to fly, explore and report back. Keep planned training, the 15 activities, the five part decisions and the freedom to leave an optional discovery alone. Use short conversations with optional questions. Keep clues away from the answer control. Preserve Tally’s walking, inspection, reading time, help, refusal and memory of what a child did.
+Project Second Home starts with Earth needing help. A cadet learns to fly, explore and report back. Keep planned training, the five part decisions and the freedom to leave an optional discovery alone. Use short conversations with optional questions. Keep clues away from the answer control. Preserve Tally’s walking, inspection, reading time, help, refusal and memory of what a child did.
 
 The nine-room layout, the exact crew, Jo’s two knocks, the new photo and any changes to rewards are still design ideas. The existing problems with walking, crates, the wall, the robot and the locker remain open. No new build is represented here.
 

@@ -1,5 +1,7 @@
 # Between flights • What will a cadet notice?
 
+**Read the [story threads](STORY_THREADS.md) before planning art or a new room.** Preserve the ordinary sandwich, the separate Trophy Room and Old Store, the shortcut and the two pictures. See the [current art decision](../STORY_AND_ART.md). The earlier picture trial follows.
+
 **Latest interaction test** · [Touch checks, screenshots and test instructions](../crew-mess/walk/RETEST.md). The Launch lock now opens a working 36-number grid. Cargo and the lock are playable here. The remaining jobs have preview instructions.
 
 [Independent playthrough and walking comparison](../crew-mess/walk/README.md) · [Current phone view](mustard-390.png). The picture trial now calls Crew Mess the Dining Hall. The fridge names the jar. Its place in the Bag changes only after hearing Kit wish for mustard. A player may leave, collect or keep it.

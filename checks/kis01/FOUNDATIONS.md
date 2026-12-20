@@ -4,7 +4,7 @@
 
 [Power Bay trial](power/README.md) · [One-page teacher sheet](power/observation.pdf) · [15 activities](STATION_DESIGN.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
-**Recommendation.** Use KIS to see which foundations a child brings into Grade 3. Keep the 15 activities, the physical options, cards and five part decisions. Embed short opportunities to show missing skills inside existing jobs. A new exercise earns a place if it tells a teacher something they could not already see. Nobody needs to clear an extra test to fly.
+**Recommendation.** Use KIS to see which foundations a child brings into Grade 3. Review the current 15 against the skills. Keep the physical options, cards and five part decisions. Replace weak tasks or add new work in rooms where a child has a reason to do it. The count is open. A new exercise earns a place if it tells a teacher something they could not already see. Nobody needs to clear an extra test to fly.
 
 ## How I chose what to check
 
@@ -36,7 +36,7 @@ The [KIS 07 guest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/0
 - **Emergency Power** asks for the [same value in smaller batteries](power/air/TRAY.md). Both 10 and 100 can give more ones. Specify exactly ten ones when that is the target. Let the child count Pip’s tray and use their own reading to decide what is missing. Watch for matching the printed digit alone.
 
 - **Power Allocation** trials [Break apart](power/swap/LIGHTS.md). Exchange hundreds for tens and share the last two totals between lights and radios. Can the child show where five tens went and explain how the parts make the original power? Watch for counting every piece or copying the balance. Keep real blocks available.
-- A child who succeeds at **Cargo Load** may have repeatedly entered 30. Ask which exchange they predict will help. [The 27-ton case](navigation/README.md) needs at least two swaps.
+- In [Cargo Load](navigation/cargo/README.md) the previous correct weight can support a new prediction. A child can still try 30 repeatedly. Ask which exchange they predict will help. [The 27-ton case](navigation/README.md) needs at least two swaps.
 
 The school scope also includes measurement, time, shapes, data and other outcomes. These 12 entries are a practical number-sense starting point. They do not constitute a complete school readiness assessment. Keep the wider curriculum in the worlds where those ideas have a purpose.
 

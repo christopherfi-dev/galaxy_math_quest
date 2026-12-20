@@ -1,6 +1,8 @@
 # KIS art plan • One room before a full station
 
-**[Download the first Gemini pack](gemini/KIS-Gemini-Crew-Mess.zip)** · [View the first prompt](gemini/01-room.txt)
+**Current trial · [One Dining Hall background](../STORY_AND_ART.md)** · [Brief](gemini/dining/01-Dining-Hall.txt) · [ZIP](../archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Story continuity](STORY_THREADS.md). Start here. Keep the photo, fridge, counter, people and everything a child can touch separate. The earlier Crew Mess package below predates the walking layout.
+
+**[Earlier Crew Mess concept](gemini/KIS-Gemini-Crew-Mess.zip)** · [View the first prompt](gemini/01-room.txt)
 
 [Object story](README.md) · [Which equipment goes where](ROOMS.md) · [Existing concept map](../maps/README.md)
 

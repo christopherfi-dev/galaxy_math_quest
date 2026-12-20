@@ -1,0 +1,117 @@
+✔ the original supplies and every valid 30-ton solution still work (208.065194ms)
+✔ a correct 27 survives an incorrect answer and two changed drafts (43.687917ms)
+✔ none of the 20 legal one-crate changes from 27 finishes the trip (0.735726ms)
+✔ the pilot can make both swaps without measuring in between (0.332016ms)
+✔ every two-stage plan compares the changed weights with the checked load (2270.5896ms)
+✔ a valid draft only clears on a real change, including removing a star (9.878929ms)
+✔ malformed selections never create a duplicate crate or a checked total (0.755523ms)
+✔ a completed shipment cannot be altered from the review (0.356812ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2611.930497
+✔ retain the four flight school formations and the two different thirties (86.675009ms)
+✔ a row, row count and sum each receive a different clue, preserving the answer (6.802127ms)
+✔ only the exact total shields each early wave (26.688349ms)
+✔ leaving on the success screen keeps the correct picture until Next wave (0.493671ms)
+✔ 30, 6 by 5 and 5 by 6 all fail without losing the plan (0.656497ms)
+✔ one of 84 supported plans matches. Covering all rocks with spare cells fails (11.339066ms)
+✔ the pilot may change either setting first, including an over-budget draft (1.667186ms)
+✔ older totals remain drafts, older completions stay complete (0.391057ms)
+✔ invalid dimensions fall back safely and controls stop at the display edges (10.153483ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.285835
+✔ First count includes D. A row and a count of rows are different attempts. (75.963509ms)
+✔ All 27 complete placements conserve 12 and exactly the six even orders work (44.187593ms)
+✔ Number alone can solve the plan, including after an uneven draft (55.813773ms)
+✔ The extra dial rejects the total, keeps the comparison and accepts only 1 (66.567523ms)
+✔ The original guest can have moves and digits at the same time (40.085832ms)
+✔ Only the visible method can pass. Undo and return retain each draft. (0.924525ms)
+✔ One-ship saves resume at their result. The child starts the next job exactly once. (0.720778ms)
+✔ All 729 cargo placements conserve 24 and only 90 equal splits pass (211.970276ms)
+✔ Cargo accepts only 8 as a share, then only 2 as the increase (16.040255ms)
+✔ After returning to cargo, a placement in all three rows can still be uneven (2.105317ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 712.981501
+✔ Every orientation needs a diagnosis, four transfers, one request and a per-section amount (6.510999ms)
+✔ Moves are reversible. Selection can be cancelled and saved separately. (0.661395ms)
+✔ No incorrect two-digit answer spends a unit. Full and extra are distinct. (42.53109ms)
+✔ Keep partial entries. Reject impossible saves and preserve an untouched start for old guests. (1.017337ms)
+✔ All 35 taps can be placed before the child decides to send (2.619566ms)
+✔ An uneven plan can be corrected, even with all 35 on one section (0.512355ms)
+✔ Number and dots are separate saved plans and only one can be sent (0.679972ms)
+✔ Older keypad saves keep the digit. Bad drafts leave the original 60 and 35 intact. (0.779789ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.93142
+✔ same supply on the test shuttle and the pad, two weak sections (6.373355ms)
+✔ leave an incorrect idea in place with any tool, including an empty entry (6.527479ms)
+✔ a group replaces only the tapped section, with no overdraft (1.396371ms)
+✔ a child may deal first, correct one section and then change a guess (1.149086ms)
+✔ no unequal or unfinished distribution passes with a correct prediction (1005.142507ms)
+✔ stale or broken drafts cannot invent tokens or complete the practice (0.765902ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1093.21955
+✔ declining keeps the gate locked, taking once opens it and survives reload (9.778765ms)
+✔ an old offer, exit or setback cannot act in another room (1.215728ms)
+✔ practice recovery survives reload, resolves once and keeps inventory (25.685475ms)
+✔ bad room definitions fail before play (20.292454ms)
+✔ reject blocked feet, missing paths and snapped endpoints (1503.778378ms)
+✔ incompatible progress is refused without being rewritten (254.628007ms)
+✔ a valid endpoint cannot excuse walking through a wall (21.809659ms)
+✔ a new world uses the station profile and cannot override the gate or pause (1069.952981ms)
+✔ map follows door directions, access and discoveries, including the reverse lock (29.334412ms)
+✔ a hidden room never leaks a name or connector on the map before discovery (12.879862ms)
+✔ reject an incomplete foreground outline (0.761544ms)
+✔ an older save restores the original pass without creating the new find (17.235943ms)
+✔ no key can be lost by putting, dropping or giving it away (36.344413ms)
+✔ one room and surface own the exact item through save, return and moving it (5.746456ms)
+✔ cancel, changed location and a recipient withdrawing an offer preserve ownership (1.589142ms)
+✔ use never gives, reload never confirms, and a confirmed gift returns once (4.048199ms)
+✔ putting down and recovering invalidates an earlier offer (6.471721ms)
+✔ a conflicting or inaccessible saved location cannot silently destroy progress (15.156479ms)
+✔ a hidden find occupies its box without naming the contents (1.727001ms)
+✔ changing the chosen lantern invalidates earlier offers and pickups (0.6588ms)
+✔ a second drop needs room for an independent tap (1.647762ms)
+✔ similar items need distinct labels and a valid container picture (2.51263ms)
+✔ an old save under the new box keeps the lantern on reachable floor (41.130165ms)
+✔ a two-column map room keeps vertical links on its east square (0.902439ms)
+✔ both approaches to Navigation agree and the whole wide footprint is reserved (8.080689ms)
+✔ Bag shows the current world first without changing ownership or discovery order (1.718715ms)
+✔ a service passage needs a reciprocal sill and keeps the public map intact (3.756069ms)
+✔ two previous floors map independently and only once on upgrade (5.760903ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3159.599338

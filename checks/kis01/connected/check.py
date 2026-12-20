@@ -8,9 +8,9 @@ def play(p,opts):
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey in ('shuttle','share','waves','cargo') else
+    p.set_default_timeout(60000 if opts.journey in ('shuttle','share','waves','cargo','photos','sandwich') else
                           20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle','share','waves','cargo') else 45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle','share','waves','cargo','photos','sandwich') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -1646,7 +1646,7 @@ def play(p,opts):
             go('survey');touch('survey_grille');room('survey')
             check('!rehearsal.story.passage')
             go('launch');go('nav');go('dock')
-        elif opts.journey=='passage':
+        elif opts.journey in ('passage','photos'):
             touch('dock_tunnel');btn('Push');btn('Go down');wait();room('dock')
             go('shield');touch('poster');btn('Look behind it');btn('Press')
             check('rehearsal.story.light')
@@ -1655,13 +1655,55 @@ def play(p,opts):
             photo('handle')
             touch('store_grille');btn('Lift the yellow handle');btn('Climb up');wait();room('survey')
             check('rehearsal.world.deck().length===11')
-            p.reload(timeout=45000);reset()
+            p.reload(timeout=120000);reset()
             check('rehearsal.story.passage&&!rehearsal.story.loaded&&!rehearsal.story.unlocked')
             touch('survey_grille');btn('Climb down');wait();room('store')
             touch('curtain');btn('Pull it back')
-            touch('print');photo('picture');btn('Take a copy')
-            check('rehearsal.story.taken.copy')
-            go('tunnel');go('dock')
+            touch('print');photo('picture')
+            if opts.journey=='photos':
+                btn('Leave');check('rehearsal.story.seenPhoto&&!rehearsal.story.taken.copy')
+                touch('store_grille');btn('Climb up');wait();room('survey');go('mess')
+                touch('bea');btn('The old photo');photo('camera')
+                btn('Can I take your picture?');btn('Maybe later')
+                check('!rehearsal.story.newPhoto')
+                go('dock');touch('jo');btn('The old photo');btn('Who took the picture?');photo('jo')
+                go('mess');touch('bea');btn('The old photo');btn('Can I take your picture?')
+                btn('Take a photo');photo('together');btn('Old photo');photo('original')
+                btn('New photo');btn('Leave')
+                p.reload(timeout=120000);reset()
+                check('rehearsal.story.newPhoto&&!rehearsal.story.taken.copy&&!rehearsal.story.unlocked')
+                touch('bea');btn('The old photo');photo('kept')
+                print('PASS both directions, no copy, Bea before Jo, delayed invitation, both photos and return')
+            else:
+                btn('Take a copy');check('rehearsal.story.taken.copy')
+                go('tunnel');go('dock')
+        elif opts.journey=='sandwich':
+            before=e('[S.cards,S.parts,S.launched]')
+            touch('note');touch('locker')
+            p.locator('#actions input').fill(e('String(rehearsal.story.stackRows*rehearsal.story.stackAcross)'));btn('Open');btn('Take')
+            go('mess');touch('fridge');photo('mustard');btn('No, leave it')
+            touch('fridge');btn('Yes, take it')
+            go('survey');touch('kit');btn('What’s for lunch?');photo('sandwich');btn('Leave')
+            use('mustard','kit');btn('Share');photo('string');btn('Take')
+            check('rehearsal.story.shared&&rehearsal.story.taken.string')
+            go('mess');go('dock');go('shield')
+            use('magnet','well');photo('too-short');btn('Leave')
+            finish_text()
+            p.tap('#packBtn');p.tap('[data-inv="kis:magnet"]');p.tap('[data-iv=use]')
+            p.wait_for_timeout(450);btn('Join with…');btn('String');btn('Use');touch('well')
+            btn('Look at the key');btn('Take')
+            go('dock');go('nav');go('launch')
+            use('key','launch_club');btn('Go in');wait();room('club')
+            touch('frame');btn('Turn it over');photo('pan')
+            touch('lost');photo('lost');btn('Take')
+            go('launch');go('nav');go('dock')
+            use('keepsake','jo');btn('Give it back');photo('honesty')
+            btn('Tell me about it');photo('gift');btn('Keep it, Jo')
+            check('!rehearsal.story.gift')
+            touch('jo');btn('Tell me about it');btn('Yes, please');photo('yours')
+            check('rehearsal.story.gift&&!rehearsal.story.seenPhoto&&!rehearsal.story.loaded')
+            assert e('[S.cards,S.parts,S.launched]')==before
+            print('PASS mustard, string, deep key, Trophy Room, return, refusal, later gift, no automatic award')
         elif opts.journey=='people':
             go('mess');touch('mine');btn('Fish');btn('Back to the room')
             touch('fridge');btn('Yes, take it')
@@ -1705,7 +1747,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['cargo','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['photos','sandwich','cargo','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Use the earlier wrench or cargo controls for comparison')
     args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')
     args.add_argument('--out',type=Path)

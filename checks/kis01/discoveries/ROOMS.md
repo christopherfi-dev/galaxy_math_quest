@@ -2,7 +2,7 @@
 
 [Pictures and optional mystery](README.md) · [Nine-room drawing](../maps/README.md) · [Full maths review](../flight-checks/REVIEW.md) · [Art list](ART.md)
 
-**Three moves to try.** Keep the 15 task IDs and the five sets of three. Change where the work is done. Describe the equipment first. “Three jobs for each ship part” replaces “three tasks in each bay.” In My ship, show the part, job and location together when requested. Walking into a room starts no conversation, quiz or reward.
+**Current trial, not a quota.** These 15 IDs in five sets of three describe the existing guest. Marc has opened the activity list and room count for redesign. New rooms, replacements, more than 15 jobs and moving the work are possible. Review credit and earlier saves separately. These three moves test a change of location. Describe the equipment first. “Three jobs for each ship part” replaces “three tasks in each bay.” In My ship, show the part, job and location together when requested. Walking into a room starts no conversation, quiz or reward.
 
 | Move | Reason to try it | What would make us move it back? |
 |---|---|---|
@@ -27,7 +27,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 | Weapons · target wall | Weapons · Target Practice † | Keep the safe throwing line. “Add each hit. Stop on an even score from 32 to 40. Both ends count.” Try predicting the share before revealing it. |
 | Navigation · fuel gauge | Navigation · Fuel Calculation | “Try all five routes. Which one leaves the most fuel when you land?” Keep the choice of landing. |
 | Navigation · flight map | Navigation · Coordinate Plotting | [Trial](../navigation/signal/README.md) · “Where did Scout see the ship? Each photo has two numbers. Use them to draw Scout’s path.” |
-| Navigation · trolley | Navigation · Cargo Load | “Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.” Retain all 11 valid loads. |
+| Navigation · trolley | Navigation · Cargo Load | [Cargo lift](../navigation/cargo/README.md). Take the two starred supplies for Voltara. Keep seven crates and exactly 30 tons. All 11 shipments are possible. |
 | Power · wire board | Power · Circuit Connection | “Look at the number. Connect one wire for each place.” Keep the first board solved on return. |
 | Power · robot panel | Power · Power Allocation † | [Call Earth](../power/swap/LIGHTS.md). Three practice exchanges lead to five robots. The last two each share batteries between a light and a radio. |
 | Power · fan and spare cells | Power · Emergency Power | [Test spare power](../power/air/TRAY.md). Help Pip run life support and the air pumps from the same supply. |

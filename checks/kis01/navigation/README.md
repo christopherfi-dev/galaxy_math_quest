@@ -1,5 +1,7 @@
 # Navigation Bay • Can the lift move?
 
+**[Cargo lift in the connected station](cargo/README.md)** · [Try the lift](../archive/2026-12-20-cargo-lift/Cargo-Lift.html) · [Station](../archive/2026-12-20-cargo-lift/KIS-Cargo-Lift.html). The player can compare a correctly weighed load with the next one. The original standalone study is preserved below.
+
 [Scout’s last photo](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-finish/KIS-Scout-Map-Complete.html). Use the screen above the drawer to plot each monthly photo from zero. Find where Scout saw the alien ship. The drone is still missing.
 
 [Fuel Calculation in this room](fuel/README.md) · [Open the fuel study](../archive/2026-12-20-fuel/KIS-Fuel.html). The lift study below describes Cargo Load.
