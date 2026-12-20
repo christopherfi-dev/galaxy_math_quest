@@ -69,7 +69,7 @@ function offer(id,what){
  say(what,[['Take',()=>{if(world.take(id)){show();say(labels[item]+' is in your bag.')}},true],leave]);
 }
 const title=k=>s.tied&&k==='magnet'?'Magnet on string':labels[k];
-const things={badge:'A dusty badge from the chest.',copy:'Three children, four mugs and a cooking pot.',magnet:'A small magnet. There’s a loop at the bottom.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
+const things={badge:'A dusty badge from the chest.',copy:'A copy of the photo marked “Our first crew”.',magnet:'A small magnet. There’s a loop at the bottom.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
  chart:'A star chart. It has a thin edge.',key:'A little steel key. There’s a cup on it.',mustard:'A yellow jar of mustard.',keepsake:'A moon on the front. Two chairs and a cooking pot on the back.'};
 function bag(){
  const rows=s.pocket.filter(k=>!s.tied||k!=='string').map(id=>({
@@ -113,6 +113,10 @@ function give(id,k){
    }
  },undefined,true);
  button('Not now',idle);
+}
+function joCard(){
+ if(world.at('jo'))return {line:'“I still have my moon card.”',choice:['Tell me about it',memory]};
+ if(s.gift)return {line:'“Where will you take our moon card first?”',choice:['Voltara',()=>say('“Then look for the river from the sky.”')]};
 }
 function memory(){
  say('“A pilot gave me this on my first flight. May I give it to you for yours?”',[
@@ -229,8 +233,8 @@ function touch(id){
  case 'lost':return say('A moon card lies on the floor.',[['Turn it over',()=>offer(id,'Someone drew two chairs and a cooking pot on the back.')],['Take',()=>{if(world.take(id)){show();say('You put the moon card in your bag.')}}],leave]);
  case 'jo':{
    const topic=s.seenPhoto?[['The old photo',joPhoto]]:[];
-   if(world.at('jo'))return say('Jo pats her pocket. “I still have my moon card.”',[['Tell me about it',memory],...topic,leave]);
-   if(s.gift)return say('“Where will you take our moon card first?”',[['Voltara',()=>say('“Then look for the river from the sky.”')],...topic,leave]);
+   const card=joCard();
+   if(card)return say(card.line,[card.choice,...topic,leave]);
    return say('“Every pilot remembers their first ship.”',[['What was yours?',()=>say('“The Flying Pan. Two chairs and a pot for a helmet!”')],['Why the star?',()=>say('“I put one on everything. Even my mug.”')],...topic,leave]);
  }
  }
@@ -315,7 +319,7 @@ function joPhoto(){
 function camera(){
  if(s.newPhoto)return newPhoto();
  say('“We built that ship from two chairs. I was holding the camera.”',[
-   ['Can I take your picture?',()=>say('“I still have the pot! Let’s get everyone in this time.”',[
+   ['Can I take your picture?',()=>say('“I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.”',[
      ['Take a photo',()=>{
        s.newPhoto=true;save();newPhoto(true);
      }],['Maybe later',idle]])],leave]);

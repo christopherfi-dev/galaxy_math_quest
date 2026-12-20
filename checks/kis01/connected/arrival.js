@@ -12,30 +12,34 @@ function inspectBoxes(){
  picture(art('stack',s));
 }
 function meetJo(){
- // A later card exchange takes priority. Jo learns about the photo only
- // when the child brings it up, even if they left the copy in the store.
- if(s.gift||world.at('jo'))return touch('jo');
  const ship=['Your first ship?',()=>say('“The Flying Pan! We made it out of two chairs.”',[
    ['Did it fly?',()=>say('“We pretended it could fly. My helmet was a pot!”',[['Back',meetJo],leave])],
-   ['Who flew with you?',()=>say('“Pip and Nia. Bea took our picture.”',[['Back',meetJo],leave])],
+   ['Who flew with you?',()=>say('“Pip and Nia. They got the two real helmets!”',[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const lesson=['How do I fly mine?',()=>say('“Your ship needs five parts. You choose what to try first.”',[
-   ['What do the lights do?',()=>say(ShuttleRepair.complete(repair)?'“Five green lights! You fixed all five sections of that shield.”':'“One light for each section of your shield. Look at the pad under your ship.”',[['Back',meetJo],leave])],
+   ['What do the lights do?',()=>say(ShuttleRepair.complete(repair)?'“Five green lights! You fixed all five sections of that shield.”':'“One light for each section of Shuttle 3’s shield. Look at the pad under your ship.”',[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const knock=['Why two taps?',()=>{
    s.knowsKnock=true;save();
    say('“My pilot did that for me. It means ‘Come back safe.’”',[['Back',meetJo],leave]);
  }];
- const more=['More questions',()=>say('“What would you like to know?”',[knock,lesson,['Back',meetJo],leave])];
- const choices=s.seenPhoto?[['The old photo',joPhoto],ship,more]:[ship,knock,lesson];
+ // The card changes Jo’s greeting. Only the cadet can bring up a photo
+ // they saw or an answer they heard, in either order.
+ const card=joCard();
+ const choices=[];
+ if(card)choices.push(card.choice);
+ if(s.seenPhoto)choices.push(['The old photo',joPhoto]);
  if(radioCrew.reply){
-   choices.splice(choices.length-1,0,['Earth answered!',()=>say(radioCrew.reply==='taps'?
+   choices.push(['Earth answered!',()=>say(radioCrew.reply==='taps'?
      '“They tapped twice too? That’s how we say ‘Come back safe.’”':
      '“Good. Now you know how to call home when you reach Voltara.”',
      [['Back',meetJo],leave])]);
  }
+ if(choices.length)choices.push(['More questions',()=>say('“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);
+ else choices.push(ship,knock,lesson);
  signalJo();
- say(s.knocked?'Jo taps her screen twice. “Ready when you are.”':'Jo taps her screen twice. “Every pilot remembers their first ship.”',[...choices,leave]);
+ const greeting=card?card.line:s.knocked?'“Ready when you are.”':'“Every pilot remembers their first ship.”';
+ say('Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
 function inspectPad(){
  const full=ShuttleRepair.complete(repair);

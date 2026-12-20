@@ -1,7 +1,7 @@
 // Local blocking study only. Reuse the station classmate renderer for people
 // at work. Their stand-ins never change a real classmate or their rewards.
 const cast={
- dock:{name:'Cadet',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
+ dock:{name:'Cadet Sam',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
    ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
  engine:{name:'Pip',look:2,x:1100,question:'“My tin rolled away again.”',answers:[
@@ -14,7 +14,7 @@ const cast={
      s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
      '“I need to test them. Can you open the lock on the practice cannons?”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']]},
- mess:{name:'Cadet',look:4,x:1280,question:'“Have you seen my other boot?”',answers:[
+ mess:{name:'Cadet Lou',look:4,x:1280,question:'“Have you seen my other boot?”',answers:[
    ['Where did you leave it?', '“On the shuttle. I think.”'],
    ['What happened?', '“I was late for breakfast. I got here in one boot and one sock!”']]}
 };
