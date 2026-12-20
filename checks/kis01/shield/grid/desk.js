@@ -1,0 +1,170 @@
+function mountGrid(root,m,{write,leave,replay}){
+ const G=BackupGrid;
+ const $=q=>root.querySelector(q);
+ const audio=window.speechSynthesis;
+ const stop=()=>audio?.cancel();
+ let help=false;
+ root.className='sr eg';
+ root.tabIndex=-1;
+ root.innerHTML=`<header><h2>Energy Grid</h2>
+ <button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+ <button type="button" class="sr-help">Help</button></header>
+ <div class="sr-display"><div class="eg-model"></div><div class="eg-rack"></div></div>
+ <div class="sr-info"><p></p><h3></h3></div>
+ <div class="sr-work"></div><p class="sr-feedback" role="status"></p>
+ <div class="sr-actions"><button type="button" class="sr-exit">Back to Shield Bay</button><button type="button" class="sr-main"></button></div>`;
+ const rack=$('.eg-rack'),work=$('.sr-work'),prompt=$('h3'),intro=$('.sr-info p'),
+   notice=$('.sr-feedback'),voice=$('.sr-voice'),hint=$('.sr-help'),back=$('.sr-exit'),send=$('.sr-main');
+ back.hidden=!leave;
+ back.onclick=()=>{stop();leave?.()};
+ voice.hidden=!audio||!window.SpeechSynthesisUtterance;
+ voice.onclick=()=>{
+   stop();
+   const labels=Array.from(rack.children,b=>b.getAttribute('aria-label')).join('. ');
+   const words=[intro.textContent,prompt.textContent,labels,notice.textContent].join(' ');
+   const say=new SpeechSynthesisUtterance(words);
+   say.lang='en';say.rate=.88;audio.speak(say);
+ };
+ hint.onclick=()=>{stop();help=true;render()};
+ function button(where,label,fn,cls=''){
+   const b=window.document.createElement('button');
+   b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;where.append(b);return b;
+ }
+ function choose(kind){
+   stop();G.method(m,kind);write(m);render();
+ }
+ function updateEntry(){
+   notice.textContent=m.notice;
+   const out=$('output');
+   if(out)out.textContent=m.digits||'?';
+   if(m.step===2&&!help){
+     for(const b of work.querySelectorAll('button[data-value]'))b.setAttribute('aria-pressed',b.dataset.value===m.digits);
+     const needle=$('.eg-needle');
+     needle.style.opacity=m.digits?'1':'0';
+     needle.setAttribute('transform','rotate('+(-80+40*Number(m.digits))+' 150 136)');
+   }
+ }
+ function type(k){stop();G.key(m,k);write(m);updateEntry()}
+ function submit(){
+   stop();
+   if(help){help=false;render();return}
+   if(m.step===3){if(replay)replay();else leave?.();return}
+   const old=m.step;
+   G.submit(m);write(m,m.step!==old);
+   if(m.step!==old)render();
+   else updateEntry();
+ }
+ send.onclick=submit;
+ function drawRows(){
+   rack.replaceChildren();
+   function line(name,blue,gold,style='',action=null){
+     const row=window.document.createElement(action?'button':'div');
+     const n=blue+gold;
+     row.className='eg-row '+style;
+     const label=name==='D off'?'D is off. '+gold+' gold cells left to move':
+       name+', '+n+' cells'+(gold?', including '+gold+' gold':'')+(action?'. Add a cell':'');
+     row.setAttribute('aria-label',label);
+     const cells=Array.from({length:n},(_,i)=>'<i class="eg-cell'+(i>=blue?' eg-new':'')+'"></i>').join('');
+     row.innerHTML='<strong>'+name+'</strong><span class="eg-cells">'+cells+'</span>'+
+       (action?'<span class="eg-add">+</span>':name==='D off'&&!n?'<span class="eg-none">Empty</span>':'');
+     if(action){row.type='button';row.onclick=action}
+     rack.append(row);
+   }
+   if(m.step===2){
+     line('Before',3,0,'eg-before');
+     line('Backup',3,1,'eg-plan');
+     return;
+   }
+   const moving=m.step===1&&m.method==='tap'&&!help;
+   const tap=moving&&G.loose(m)>0;
+   if(moving)prompt.textContent=tap?'Tap a row to move a cell from D.':'D is empty. Check your plan.';
+   for(let i=0;i<3;i++){
+     line('ABC'[i],G.base,G.count(m,i)-G.base,'',tap?()=>{
+       stop();G.move(m,i);write(m);drawRows();
+       $('.eg-undo').disabled=!m.moves.length;
+       updateEntry();(G.loose(m)?rack.children[i]:send).focus({preventScroll:true});
+     }:null);
+   }
+   if(!m.step)line('D',G.base,0,'eg-service');
+   else if(m.step===1)line('D off',0,G.loose(m),'eg-loose');
+   else line('D off',0,0,'eg-off');
+ }
+ function numberPad(){
+   work.innerHTML='<div class="sr-equation"><span>'+(m.step?'Each row':'In all')+'</span><output aria-label="Cells">?</output></div><div class="sr-grid"></div>';
+   if(m.step)button($('.sr-equation'),'Move cells',()=>choose('tap'));
+   for(const k of ['1','2','3','4','5','6','7','8','9','clear','0','back']){
+     const b=button($('.sr-grid'),k==='back'?'⌫':k==='clear'?'Clear':k,()=>type(k));
+     b.dataset.unit=k;
+     if(k==='back')b.setAttribute('aria-label','Erase one digit');
+   }
+ }
+ function dial(){
+   work.innerHTML=`<div class="eg-dial" role="group" aria-label="Extra cells per section">
+    <svg viewBox="0 0 300 150" aria-hidden="true">
+     <path d="M38 117A114 114 0 0 1 262 117" stroke="#07172c" fill="none" stroke-width="18"/>
+     <path d="M38 117A114 114 0 0 1 262 117" stroke="#68c7d8" fill="none" stroke-dasharray="3 7" stroke-width="10"/>
+     <path d="M67 136A83 83 0 0 1 233 136Z" fill="#0a1a32" stroke="#527998" stroke-width="2"/>
+     <path class="eg-needle" d="M142 136L150 55L158 136Z" fill="#ffcb69"/>
+     <circle cx="150" cy="136" r="12" fill="#5f8da4" stroke="#a0dae4" stroke-width="3"/>
+    </svg></div>`;
+   const face=$('.eg-dial');
+   for(let n=0;n<=4;n++){
+     const angle=(n-2)*40*Math.PI/180;
+     const b=button(face,String(n),()=>type(String(n)));
+     b.dataset.value=String(n);
+     b.style.left=(50+39*Math.sin(angle))+'%';
+     b.style.top=(91-72*Math.cos(angle))+'%';
+   }
+ }
+ function render(){
+   const s=m.step,mode=s===1?m.method:'';
+   root.dataset.stage=s;
+   root.dataset.plan=mode;
+   root.classList.toggle('sr-hinting',help);
+   root.classList.toggle('sr-input',!help&&(s===0||mode==='number'));
+   root.classList.toggle('sr-healthy',s===3);
+   const text=[
+     ['D needs repairs. Can we keep the shield on?','How many power cells in all?'],
+     mode==='tap'?['Share the gold cells equally.','']:
+     mode==='number'?['Share all 12 cells equally across A, B and C.','How many cells in each row?']:
+     ['D is off. Its 3 cells still work.','Share all 12 cells equally across A, B and C.'],
+     ['Each row will have 4 cells. Look at row A.','How many extra cells for A? Set the dial.'],
+     ['Each row has 1 more cell. All 12 are working.','Backup on! The shield held.']
+   ];
+   const hints=[
+     ['Each blue block is one cell.','Count one row at a time. Include D.'],
+     ['Each blue cell stays in its row.','Move the gold ones so each row has the same number of cells.'],
+     ['Look at row A.','Match the blue cells. Which cells are new?']
+   ];
+   const [why,what]=help?hints[s]:text[s];
+   intro.textContent=why;prompt.textContent=what;
+   $('.eg-model').innerHTML=gridShip(s);
+   drawRows();work.replaceChildren();
+   hint.hidden=help||s===3;
+   send.hidden=!help&&(mode==='choose'||(s===3&&!replay));
+   send.textContent=help?'Back to grid':['Check total','Check plan','Start backup','Try again'][s];
+   if(help)notice.textContent='';
+   else{
+     if(s===0||mode==='number')numberPad();
+     else if(mode==='choose'){
+       button(work,'Move cells',()=>choose('tap'));
+       button(work,'Enter a number',()=>choose('number'));
+     }else if(mode==='tap'){
+       button(work,'Undo',()=>{stop();G.undo(m);write(m);render()},'eg-undo').disabled=!m.moves.length;
+       button(work,'Enter a number',()=>choose('number'));
+     }else if(s===2)dial();
+     else work.innerHTML='<div class="sr-result"><span>3 + 1 = 4</span><span>3 × 4 = 12</span></div>';
+     updateEntry();
+   }
+   requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
+ }
+ root.onkeydown=e=>{
+   if(help||m.step===3||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='Enter'&&e.target===root){e.preventDefault();e.stopPropagation();submit();return}
+   if(m.step===1&&m.method!=='number')return;
+   if(/^\d$/.test(e.key)||e.key==='Backspace'){
+     e.preventDefault();e.stopPropagation();type(e.key==='Backspace'?'back':e.key);
+   }
+ };
+ render();return stop;
+}

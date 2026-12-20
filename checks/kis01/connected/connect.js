@@ -35,6 +35,7 @@ function goThere(id){
  host.select(exit);
 }
 function closeLook(){
+ stopGrid?.();stopGrid=null;
  stopRepair?.();stopRepair=null;
  stopRange?.();stopRange=null;
  signalView?.stop();

@@ -8,9 +8,9 @@ def play(p,opts):
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey=='shuttle' else
+    p.set_default_timeout(60000 if opts.journey in ('shuttle','share','waves') else
                           20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle') else 45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle','share','waves') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -379,8 +379,12 @@ def play(p,opts):
                     btn('Read the instructions');btn('Leave')
                 else:
                     btn('Try it')
-                    p.locator('#shieldDesk .numberPad button').first.tap()
-                    btn('Back to the room')
+                    if panel=='battle':
+                        p.locator('#shieldDesk .numberPad button').first.tap()
+                        btn('Back to the room')
+                    else:
+                        p.locator('.eg [data-unit="1"]').tap()
+                        btn('Back to Shield Bay')
             go('dock')
         elif opts.journey in ('waves','share'):
             cards=e('S.cards.length')
@@ -405,7 +409,7 @@ def play(p,opts):
                 tapkey('Erase one digit');digits(12);tapkey('Charge')
                 digits(6);tapkey('Help');photo('help');readout('6')
                 btn('Back to the room');go('dock')
-                p.reload(timeout=45000);reset();go('shield')
+                p.reload(timeout=120000);reset();go('shield')
                 station('battle','Keep practising');readout('6');tapkey('Charge')
                 for rows,cols in [(6,5),(3,10)]:
                     assert p.locator('#shieldDesk svg g[transform]').count()==rows*cols
@@ -415,29 +419,60 @@ def play(p,opts):
                 check('rehearsal.story.shieldPractice.battle.step===4 && !rehearsal.story.shieldPractice.grid.step')
                 btn('Back to the room');station('battle','Look back')
             else:
-                station('grid');photo('total')
-                digits(3);tapkey('Test');feedback('one section')
-                tapkey('Erase one digit');digits(12);tapkey('Test')
-                def move(n):p.locator('#shieldDesk button.bank').nth(n).tap()
-                move(0);tapkey('Test');feedback('loose')
-                move(0);move(1);digits(4);tapkey('Test');feedback('more')
-                photo('unequal');tapkey('Undo');tapkey('Undo');move(2)
-                tapkey('Erase one digit');digits(1)
-                tapkey('Help');readout('1');photo('pause')
-                btn('Back to the room');go('dock')
-                p.reload(timeout=45000);reset();go('shield')
-                station('grid','Keep practising');readout('1')
-                check('rehearsal.story.shieldPractice.grid.moves.join()==="0,2"')
-                assert p.locator('#shieldDesk .cell').count()==12
-                move(1);tapkey('Test');feedback('new cell');photo('one')
-                tapkey('Erase one digit');digits(4);tapkey('Test')
-                digits(4);tapkey('Test');feedback('holds now');photo('more')
-                check('new Set([...document.querySelectorAll("#shieldDesk .rowName")].map(n=>n.nextSibling.getBoundingClientRect().left)).size===1')
-                tapkey('Erase one digit');digits(1);tapkey('Test')
-                check('rehearsal.story.shieldPractice.grid.step===3 && !rehearsal.story.shieldPractice.battle.step')
-                photo('balanced');btn('Back to the room')
-                p.reload(timeout=45000);reset();station('grid','Look back')
-            btn('Back to the room')
+                def saved():return e('rehearsal.story.shieldPractice.grid')
+                def move(n):p.locator('.eg button.eg-row').nth(n).tap()
+                def number(n):
+                    for digit in str(n):p.locator(f'.eg [data-unit="{digit}"]').tap()
+                def backup(label):
+                    check('''(()=>{
+                      const d=document.querySelector('#closeLook'),b=d.getBoundingClientRect();
+                      return d.open && d.scrollHeight<=d.clientHeight+1 && d.scrollWidth<=d.clientWidth+1 &&
+                        b.bottom<=innerHeight+1 && b.right<=innerWidth+1 &&
+                        [...d.querySelectorAll('.eg button')].filter(x=>x.offsetWidth)
+                          .every(x=>x.offsetWidth>=44&&x.offsetHeight>=44)
+                    })()''')
+                    photo(label)
+                earlier=e('[S.cadet,S.ship,S.parts,S.launched,rehearsal.story.shuttleRepair,rehearsal.story.shieldPractice.battle]')
+                station('grid')
+                if opts.previous:
+                    digits(12);tapkey('Test')
+                    for i in (0,2):p.locator('#shieldDesk button.bank').nth(i).tap()
+                    digits(1);photo('previous');btn('Back to the room')
+                    opts.previous=None
+                else:
+                    backup('total');number(3);btn('Check total')
+                    assert 'one row' in saved()['notice']
+                    number(12);btn('Check total');backup('choice');btn('Move cells')
+                    move(0);move(0);move(1);btn('Check plan');backup('uneven')
+                    assert 'Undo' in saved()['notice']
+                    btn('Undo');btn('Undo');move(2);btn('Enter a number');number(1)
+                    backup('draft');btn('Back to Shield Bay')
+                go('dock');p.reload(timeout=120000);reset();go('shield')
+                station('grid','Keep practising')
+                assert saved()['moves']==[0,2] and saved()['digits']=='1',saved()
+                if saved()['method']=='number':btn('Move cells')
+                backup('resumed')
+                assert p.locator('.eg-cell').count()==12 and p.locator('.eg-loose .eg-new').count()==1
+                btn('Enter a number')
+                assert p.locator('.eg output').inner_text()=='1'
+                btn('Check plan');backup('one')
+                assert 'extra cell' in saved()['notice']
+                if opts.width==390:
+                    btn('Move cells');move(1);backup('all-moved')
+                else:
+                    btn('Move cells');btn('Enter a number');number(4);backup('four-each')
+                btn('Check plan');backup('dial')
+                assert saved()['step']==2 and sorted(saved()['moves'])==[0,1,2]
+                btn('4');btn('Start backup');backup('four')
+                assert 'new total' in saved()['notice'] and saved()['step']==2
+                btn('1');btn('Start backup');backup('balanced')
+                assert saved()['step']==3 and p.locator('.eg-cell').count()==12
+                btn('Back to Shield Bay');photo('result')
+                p.reload(timeout=120000);reset();station('grid','Look back')
+                assert saved()['step']==3
+                assert earlier==e('[S.cadet,S.ship,S.parts,S.launched,rehearsal.story.shuttleRepair,rehearsal.story.shieldPractice.battle]')
+                print('PASS both drafts, shield test, return, other practices, identity and parts')
+            btn('Back to the room' if opts.journey=='waves' else 'Back to Shield Bay')
             assert e('S.cards.length')==cards
             check('!rehearsal.story.armFixed && !rehearsal.story.taken.wrench')
             go('dock')
@@ -1547,7 +1582,7 @@ if __name__=='__main__':
     args.add_argument('html',type=Path)
     args.add_argument('journey',choices=['shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
-    args.add_argument('--previous',type=Path,help='Start the cannons or shuttle route in this archived station guest')
+    args.add_argument('--previous',type=Path,help='Start the cannons, shuttle or grid route in this archived station guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)
     cfg=args.parse_args()

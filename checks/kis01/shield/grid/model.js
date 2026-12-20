@@ -1,0 +1,93 @@
+// The three loose cells belong to D. A plan can move them, never create more.
+const BackupGrid=(()=>{
+ const base=3,active=3,total=(active+1)*base,each=total/active,gain=each-base;
+ const fresh=()=>({step:0,digits:'',moves:[],method:'choose',notice:'',replace:false});
+ const valid=i=>Number.isInteger(i)&&i>=0&&i<active;
+ function restore(raw){
+   const m=fresh();
+   if(!raw||!Number.isInteger(raw.step)||raw.step<0||raw.step>3)return m;
+   m.step=raw.step;
+   if(m.step!==3&&typeof raw.digits==='string'&&/^\d{0,3}$/.test(raw.digits))m.digits=raw.digits;
+   if(m.step===1){
+     if(Array.isArray(raw.moves))m.moves=raw.moves.filter(valid).slice(0,base);
+     // The earlier desk recorded both drafts at once.
+     m.method=['number','tap'].includes(raw.method)?raw.method:
+       m.moves.length?'tap':m.digits?'number':'choose';
+   }
+   if(m.step>=2)m.moves=[0,1,2];
+   if(m.step===2&&Number(m.digits)>4)m.digits='';
+   m.replace=raw.replace===true&&m.step<2;
+   if(m.step!==3&&typeof raw.notice==='string')m.notice=raw.notice;
+   return m;
+ }
+ const showMoves=m=>m.step>=2||m.method==='tap';
+ const count=(m,i)=>base+(showMoves(m)?m.moves.filter(n=>n===i).length:0);
+ const loose=m=>m.step===1?base-(showMoves(m)?m.moves.length:0):0;
+ function method(m,kind){
+   if(m.step!==1||!['number','tap'].includes(kind))return;
+   m.method=kind;m.notice='';
+ }
+ function move(m,i){
+   if(m.step!==1||m.method==='number'||!valid(i))return;
+   method(m,'tap');
+   if(m.moves.length===base){m.notice='All 3 have moved. Use Undo to move one back.';return}
+   m.moves.push(i);
+ }
+ function undo(m){
+   if(m.step!==1||m.method!=='tap')return;
+   m.moves.pop();m.notice='';
+ }
+ function key(m,k){
+   if(m.step===3||m.step===1&&m.method!=='number')return;
+   if(k==='back')m.digits=m.digits.slice(0,-1);
+   else if(k==='clear')m.digits='';
+   else if(typeof k==='string'&&/^\d$/.test(k)){
+     if(m.step===2&&Number(k)>4)return;
+     if(m.step===2||m.replace||m.digits.length>=2||m.digits==='0')m.digits='';
+     m.digits+=k;
+   }else return;
+   m.notice='';m.replace=false;
+ }
+ function issue(m){
+   if(m.step===1&&m.method==='choose')return 'Choose how to share the cells.';
+   if(m.step===1&&m.method==='tap'){
+     if(loose(m))return 'Move the gold cells from D first.';
+     if(new Set(m.moves).size!==active)return 'One row has more. Undo a move and try again.';
+     return '';
+   }
+   if(!m.digits)return m.step===2?'Choose a number on the dial.':'Choose a number first.';
+   const n=Number(m.digits);
+   if(m.step===0&&n!==total){
+     if(n===base)return 'That counts one row. Count all four rows.';
+     if(n===active+1)return 'Four rows. How many cells are in each?';
+     return n<total?'There are more cells. Count each row.':'Too many. Count each cell once.';
+   }
+   if(m.step===1&&n!==each){
+     if(n===gain)return 'That counts the extra cell. Count the blue ones too.';
+     if(n===total)return 'That is the whole shield. How many in one row?';
+     if(n>total)return 'That is more than the whole shield has.';
+     return n*active<total?'That uses '+n*active+' cells. Use all 12.':'That needs '+n*active+' cells. You have 12.';
+   }
+   if(m.step===2&&n!==gain){
+     if(n===each)return '4 is the new total for A. Count only the extra cells.';
+     if(n===base)return '3 is what A had before. What did A gain?';
+     return n===0?'Look for a cell that was added.':'That adds too many. Match the blue cells.';
+   }
+   return '';
+ }
+ function submit(m){
+   if(m.step===3)return;
+   m.notice=issue(m);
+   if(m.notice){
+     // Preserve a rejected attempt for inspection across method changes.
+     // The next digit starts a fresh attempt, unless the child edits it first.
+     if(m.step===0||m.method==='number')m.replace=true;
+     return;
+   }
+   m.replace=false;
+   if(m.step===1&&m.method==='number')m.moves=[0,1,2];
+   m.step++;m.digits='';m.method='choose';
+ }
+ return {fresh,restore,method,move,undo,key,submit,count,loose,total,base,active,each,gain};
+})();
+if(typeof module==='object'&&module.exports)module.exports=BackupGrid;
