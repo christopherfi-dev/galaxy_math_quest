@@ -1057,7 +1057,11 @@ def play(p,opts):
             open_air('Test spare power');photo('start')
             hit(7,'send');photo('count')
             hit(2,3,2,'send','break100');photo('wrong')
-            hit('break10',5,'send');sizes('extra')
+            hit('break10');photo('pip')
+            hit(1,1,2,'send',10,'send');sizes('extra')
+            assert '112' in p.locator('.apTargets').inner_text()
+            assert '115' in p.locator('.apTargets').inner_text()
+            assert 'Too many' in p.locator('.apMiss').inner_text()
             hit(3);draft=state()
             assert not draft['sent'] and draft['input']=='3'
             btn('Back to the room');go('nav');go('power')
@@ -1071,7 +1075,7 @@ def play(p,opts):
             p.reload(timeout=65000);reset();room('power');open_air('Keep testing')
             assert state()==draft
             hit(7,'send','help');photo('help')
-            hit('break10','break100',5);sizes('pump')
+            hit('break10','break100',1,4,'send',5);sizes('pump')
             hit('send');photo('done')
             final=state()
             assert final['stage']==6 and final['sent'][1]==dict(unit=10,load=[0,6,4])

@@ -12,10 +12,15 @@ footer{margin-top:12px;border-top:1px solid #375a77;padding:8px 0;color:#afcde2;
 """+(here/'bay.css').read_text()+"""</style>
 <main><div id="closeLook"></div><footer>Power Bay · KIS</footer></main>
 <script>"""+'\n'.join((here/f).read_text() for f in ['../swap/illustrations.js','model.js','panel.js','play.js'])+"""
-const key='gmq-emergency-air-01';
+const quick=new URLSearchParams(location.search).get('try')==='tray';
+const key='gmq-emergency-air-01'+(quick?'-tray':'');
 let drill;
 try{drill=GMQAir.restore(JSON.parse(localStorage.getItem(key)))}catch{}
-if(!drill)drill=GMQAir.fresh();
+if(!drill){
+ drill=GMQAir.fresh();
+ // A separate teacher preview, with the opening reserve already counted.
+ if(quick)for(const k of ['2','3','2','send'])GMQAir.act(drill,k);
+}
 mountAir(document.getElementById('closeLook'),drill,()=>{
  try{localStorage.setItem(key,JSON.stringify(drill))}catch{}
 },true);

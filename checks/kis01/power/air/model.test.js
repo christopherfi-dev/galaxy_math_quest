@@ -30,7 +30,23 @@ for(let run=0;run<A.runs.length;run++){
    hit(d,r?'break10':'break100');
    assert.equal(A.task(d).step,'break');assert.deepEqual(A.task(d).store,store);
    hit(d,r?'break100':'break10');
-   assert.equal(A.task(d).step,'load');
+   assert.equal(A.prompt(d).step,'tray');
+   assert.match(A.clue({...d,stage:d.stage-1,checked:true}),/10 (ones|tens)/);
+   for(let v=0;v<=999;v++){
+     const q=clone(d);for(const k of String(v))A.act(q,k);
+     A.act(q,'send');
+     assert.equal(A.prompt(q).step==='load',v===independentValue(t.tray));
+     assert.deepEqual(q.sent,d.sent);
+   }
+   read(d,t.tray.reduce((a,b)=>a+b));assert.match(A.clue(d),/counted batteries/);
+   hit(d,'help','9','erase');
+   read(d,independentValue(t.tray));
+   assert.equal(A.prompt(d).step,'load');
+   assert.equal(A.prompt(d).packed,independentValue(t.tray));
+   assert.equal(d.input,'');
+   hit(d,'10','send');
+   assert.ok(A.clue(d).includes('Start at '+independentValue(t.tray)));
+   assert.equal(A.prompt(d).step,'load');
    const opened=store.slice();
    opened[1-r]--;opened[2-r]+=10;
    assert.equal(independentValue(opened),remaining);
@@ -64,7 +80,7 @@ for(let run=0;run<A.runs.length;run++){
  assert.deepEqual(d,complete);
  for(const corrupt of [
    q=>q.sent[1].load[1]++,q=>q.sent[0].unit=10,q=>q.history[0].step=3,
-   q=>q.history.pop(),q=>q.stage=0,q=>q.run=99,q=>q.input='abc'
+   q=>q.history.pop(),q=>q.trays[1]=null,q=>q.trays[0].input="0",q=>q.stage=0,q=>q.run=99,q=>q.input='abc'
  ]){
    const bad=clone(complete);corrupt(bad);assert.equal(A.restore(bad),null);
  }
@@ -73,4 +89,4 @@ for(let run=0;run<A.runs.length;run++){
  console.log('PASS start / life support / air pumps / left',key);
 }
 assert.equal(cases.size,6);
-console.log('PASS 12,000 readings, all ten possible loads per tray, unique answers, physical stock, assistance, draft recovery and invalid saves');
+console.log('PASS 12,000 reserve readings, 12,000 tray readings, all ten possible loads per tray, unique answers, physical stock, assistance, draft recovery and invalid saves');
