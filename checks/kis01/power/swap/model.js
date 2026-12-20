@@ -45,7 +45,7 @@ const GMQSwap=(()=>{
    const word=unit===1?'ones':'tens';
    if(!d.checked)return d.opened?'Each '+size+' gives you 10 '+word+'.':d.stage===0?'Swap the 10. Keep the other ones.':'Include the tens the robot already has.';
    if(unit>1&&n===power)return 'That’s the power. How many tens make it?';
-   if(n===large+loose)return d.opened?'Each open pack gives 10 '+word+'.':'You counted batteries. Open the big one'+(large===2?'s.':'.');
+   if(n===large+loose)return d.opened?'Each pack gives 10 '+word+'.':'You counted batteries. Try “Break apart”.';
    if(n===loose)return 'You counted the small ones. Add the '+size+(large===2?'s.':'.');
    if(large===2&&n===10+loose)return 'There are two 100s. Did you use both?';
    if(n===10*large)return 'Now add the '+word+' beside the pack'+(large===2?'s.':'.');

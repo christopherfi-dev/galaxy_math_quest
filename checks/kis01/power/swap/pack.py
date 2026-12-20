@@ -15,8 +15,9 @@ footer{margin-top:10px;border-top:1px solid #36546c;padding-top:9px;color:#a9c7d
 <script>"""+'\n'.join((here/f).read_text() for f in ['model.js','crew.js','illustrations.js','play.js'])+"""
 const key='gmq-power-swap-01',box=document.getElementById('closeLook'),again=document.getElementById('again');
 // A direct mission review has its own save and never credits the station or practice.
-const direct=new URLSearchParams(location.search).get('crew')==='1';
-const linkKey=key+(direct?'-crew-only':'-crew');
+const review=new URLSearchParams(location.search).get('crew');
+const pair=review==='pair',direct=pair||review==='1';
+const linkKey=key+(pair?'-pair':direct?'-crew-only':'-crew');
 let model,desk,radio;
 try{
  if(!direct)model=GMQSwap.restore(JSON.parse(localStorage.getItem(key)));
@@ -25,6 +26,14 @@ try{
 function start(d,r){
  model=d;radio=r;desk?.stop();box.replaceChildren();
  if(direct)GMQRadio.act(radio,'mission');
+ // Separate preview of the last two, with the first three already powered.
+ if(pair&&!radio.order.length){
+   for(const i of [0,1,2]){
+     GMQRadio.act(radio,'bot'+i);
+     for(const digit of String(GMQRadio.task(radio).answer))GMQRadio.act(radio,digit);
+     GMQRadio.act(radio,'send');GMQRadio.act(radio,'crew');
+   }
+ }
  function save(){
    again.hidden=!radio.reply;
    try{

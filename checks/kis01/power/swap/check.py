@@ -8,7 +8,7 @@ def play(b,w,h):
                  reduced_motion='no-preference' if w==1024 else 'reduce')
     errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     p.route('**/*',lambda r:r.fulfill(path=out/'Swap.html',content_type='text/html') if r.request.resource_type=='document' else r.abort())
-    p.set_default_timeout(4200)
+    p.set_default_timeout(18000)
     p.goto('http://localhost:8561/power/')
     def snap(label):
         assert not errors,errors
@@ -25,6 +25,7 @@ def play(b,w,h):
     snap('first')
     send(4);snap('counted')
     assert 'counted batteries' in p.locator('.sxMiss').inner_text()
+    assert p.locator('[data-swap=open]').inner_text()=='Break apart'
     hit('open');snap('inside')
     assert p.locator('.sxMini').count()==10
     hit('1');reload();hit('manual');snap('hands');hit('back')
@@ -35,6 +36,7 @@ def play(b,w,h):
     hit('next');snap('radio');send(11);snap('forgot')
     assert 'both' in p.locator('.sxMiss').inner_text()
     hit('open');snap('both');assert p.locator('.sxGroup').count()==2
+    assert p.locator('.sxMini').count()==20
     send(21);snap('done');reload()
     assert 'Practice complete!' in p.locator('.sxFinish').inner_text()
     assert p.locator('[data-swap=next]').count()==0
@@ -45,24 +47,40 @@ def play(b,w,h):
     assert p.evaluate('GMQRadio.left(radio)===406 && radio.bots[1].input==="1"')
     hit('bot4');hit('open');snap('three')
     assert p.locator('.sxGroup').count()==3
+    assert p.locator('.sxMini').count()==30
     send(30);snap('first-on')
     hit('bot1');reload();snap('resume')
     assert p.evaluate('radio.bots[1].input==="1" && radio.bots[1].opened')
     hit('1');hit('send')
     hit('bot3');send(23)
-    hit('bot0');send(14);snap('four')
+    hit('bot0');send(14);snap('light')
+    assert p.locator('.sxReserved').count()==5
+    send(14);snap('whole');hit('9');reload();hit('send');snap('four')
     assert p.evaluate('GMQRadio.left(radio)===22')
-    hit('bot2');send(22);snap('connected')
+    hit('bot2');send(22);snap('last')
+    assert not p.locator('.sxMini').count()
+    send(22);snap('copied');hit('open');snap('seven')
+    assert p.locator('.sxReserved').count()==7
+    hit('1');hit('crew');reload();hit('bot2');hit('5');hit('send');snap('connected')
     assert p.evaluate('GMQRadio.left(radio)===0 && !radio.reply')
     hit('taps' if w==390 else 'voice');snap('reply')
     assert 'Radio test complete' in p.locator('.sxPick').inner_text()
-    hit('bot0');snap('review');hit('crew');reload()
+    hit('bot0');snap('review')
+    assert 'Light and radio ready' in p.locator('.sxFinish').inner_text()
+    hit('crew');reload()
     assert p.evaluate('radio.reply && GMQRadio.live(radio)')
     p.tap('#again')
     assert p.evaluate('!model.done && model.stage===0 && !radio.started')
     p.goto('http://localhost:8561/power/?crew=1');snap('direct')
     assert p.evaluate('radio.started&&!model.done&&GMQRadio.left(radio)===406')
-    print('PASS',w,h,'intro, five distinct robots, voluntary grouping, changed order, balance, reload, call, review and direct trial')
+    p.goto('http://localhost:8561/power/?crew=pair');snap('pair')
+    assert p.evaluate('GMQRadio.count(radio)===3&&GMQRadio.left(radio)===260')
+    hit('bot3');hit('open');snap('break-sol');send(23);snap('sol');send(18)
+    hit('bot4');send(30);snap('echo');hit('open');snap('break-echo');send(23)
+    hit('voice');snap('heard')
+    p.goto('http://localhost:8561/power/?crew=1')
+    assert p.evaluate('GMQRadio.count(radio)===0')
+    print('PASS',w,h,'breaking packs, light, radio, copied balance, drafts, review, isolated pair preview and both calls')
     p.close()
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('chromium'))

@@ -39,6 +39,23 @@ for(const order of orders([0,1,2,3,4])){
     assert.equal(d.bots[i].opened,true);
     assert.equal(R.left(d),balance);
     hit(d,'bot'+i,'open',String(t.answer)[1],'send');
+    if(n>=3){
+      const light=n===3?5:7,robot=d.bots[i];
+      assert.equal(robot.split.opened,n===3);
+      assert.equal(robot.split.light,light);
+      assert.equal(R.count(d),n);
+      assert.equal(R.left(d),balance);
+      save(d);
+      send(d,balance); // copying the meter no longer finishes the last job
+      assert.equal(robot.won,false);
+      assert.equal(R.left(d),balance);
+      hit(d,'open','crew','taps');
+      assert.equal(d.reply,'');
+      save(d);
+      hit(d,'bot'+i);
+      send(d,t.answer-light);
+      assert.deepEqual(robot.split.attempts.map(a=>a.seen),[n===3,true]);
+    }
     balance-=t.power;
     assert.equal(R.left(d),balance);
     assert.deepEqual(d.bots[i].attempts.map(a=>a.seen),[false,true]);
@@ -69,6 +86,7 @@ for(let a=0;a<4;a++)for(let b=0;b<3;b++)for(let c=0;c<2;c++){
   for(const [i,bot] of R.crew.entries()){
     hit(d,'bot'+i);
     send(d,bot.large*10+d.loose[i]);
+    if(i>=3)send(d,bot.large*10+d.loose[i]-(i===3?5:7));
     spent+=(bot.large*10+d.loose[i])*bot.unit;
     assert.equal(R.total(d)-spent,R.left(d));
     assert.deepEqual(d.bots[i].attempts.map(a=>a.seen),[false]);
@@ -81,3 +99,26 @@ for(const bad of [null,{}, {...defaults,loose:[1,2,3,4,5]}, {...defaults,reply:'
   assert.equal(R.restore(bad),null);
 }
 console.log('PASS 24 replay variations, unaided responses, invalid saves rejected');
+const crossing=R.make();
+hit(crossing,'mission');
+for(const i of [0,4,1,3,2]){
+  hit(crossing,'bot'+i);
+  send(crossing,R.task(crossing).answer);
+  if(i===3)hit(crossing,'1');
+  hit(crossing,'crew');save(crossing);
+}
+assert.equal(R.left(crossing),252);
+assert.equal(R.count(crossing),3);
+hit(crossing,'bot2');send(crossing,15);hit(crossing,'crew');
+save(crossing);
+assert.equal(R.left(crossing),230);
+hit(crossing,'bot3','8','send','crew','taps');save(crossing);
+assert.equal(crossing.reply,'taps');
+for(const mutate of [
+  r=>r.order.reverse(),r=>r.order.push(2),r=>r.bots[2].split.light=5,
+  r=>r.bots[2].split.attempts=[],r=>r.bots[3].split.attempts[0].n=17
+]){
+  const damaged=copy(crossing);
+  mutate(damaged);assert.equal(R.restore(damaged),null);
+}
+console.log('PASS 5 and 7 reserved in any order, no copied balance, optional last help, both splits in progress, invalid splits rejected');

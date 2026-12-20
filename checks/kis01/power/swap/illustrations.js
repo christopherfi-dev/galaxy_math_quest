@@ -4,7 +4,7 @@ function swapArt(){
  const palettes=[['#ffef9a','#ffac29','#b9582a'],['#a4fcff','#42b4ed','#3052ac'],['#ffa9bb','#eb548a','#963976'],
    ['#aeffe2','#3be3bc','#0c907e'],['#ffdf8d','#ff854b','#bf4041'],
    ['#d6c2ff','#ab83ff','#6044b3'],['#ffffbb','#ffd447','#cd6a25'],['#a1faff','#29bff6','#2759ac']];
- function robot(i,on){
+ function robot(i,on,signal=false){
    const [light,mid,shade]=palettes[i],shine=on?'#9dffdb':'#9cb6ca';
    const lamp='<path d="M114 61V30" stroke="#3a5379" stroke-width="10"/>'+
      (on?'<circle cx="114" cy="26" r="46" fill="url(#sxGlow)"/>'+many(8,k=>'<path d="M114 4v-6" transform="rotate('+45*k+' 114 26)" stroke="#ffe986" stroke-width="3" stroke-linecap="round"/>'):'')+
@@ -42,6 +42,10 @@ function swapArt(){
     '<rect x="79" y="128" width="70" height="23" rx="8" fill="#102845" stroke="'+light+'" stroke-width="2"/>'+
     many(4,k=>'<rect x="'+(85+k*15)+'" y="133" width="12" height="13" rx="3" fill="'+(on?'#7ef9bb':'#496784')+'"/>')+
     '<rect x="43" y="42" width="142" height="82" rx="'+[32,21,39,17,36,26,36,22][i]+'" fill="url(#sxShell)" stroke="#0f2440" stroke-width="5"/>'+
+    (signal?'<g transform="translate(174 45)">'+
+      (on?'<circle r="36" fill="url(#sxGlow)"/>'+many(6,k=>'<path d="M0 -19v-6" transform="rotate('+60*k+')" stroke="#ffe792" stroke-width="3" stroke-linecap="round"/>'):'')+
+      '<circle r="14" fill="'+(on?'#fff6a0':'#4a5162')+'" stroke="#13234d" stroke-width="4"/>'+
+      '<circle r="11" fill="none" stroke="#ffca57" stroke-width="3"/><circle cx="-4" cy="-4" r="3" fill="#fff8dd"/></g>':'')+
     '<path d="M63 52Q72 47 96 49" stroke="white" fill="none" stroke-width="4" stroke-linecap="round" opacity=".72"/>'+
     '<rect x="55" y="57" width="118" height="55" rx="24" fill="url(#sxScreen)" stroke="#162746" stroke-width="4"/>'+
     '<path d="M59 86Q57 62 83 61H130L106 78Z" fill="#558bb5" opacity=".31"/>'+

@@ -46,8 +46,6 @@ dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;
 @media(prefers-reduced-motion:no-preference){
  .sxSpin{transform-origin:114px 26px;animation:sxFan 1.7s linear infinite}
  @keyframes sxFan{to{transform:rotate(360deg)}}
- .sxFive:last-child .sxMini{animation-delay:.35s}
- @keyframes sxPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 }
 @media(max-width:865px){
  #closeLook .sx{--unit:clamp(36px,9vw,58px);--pane:min(22dvh,186px);--gap:9px;--pad:12px}
@@ -94,7 +92,6 @@ dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;
 .sxFive{gap:3px}
 .sxCell.sxMini{width:24px;height:27px;border-radius:5px;font-size:15px;border-width:1px;box-shadow:none}
 .sxPlus{color:#ffdf86;font-size:24px}
-.sxBands{height:36px;width:76px;border:2px solid #91dfff;border-radius:6px;background:repeating-linear-gradient(#63b8ff 0 4px,#3079ac 4px 7px)}
 .sxBatteries,.sxLoose{gap:8px}
 .sxExpanded .sxLoose{display:grid;grid-template-columns:repeat(2,auto)}
 .sxExpanded .sxLoose .sxCell{width:45px;height:50px;font-size:23px}
@@ -104,7 +101,6 @@ dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;
  .sxGroup{padding:7px 5px 4px;gap:4px}
  .sxCell.sxMini{width:5.7vw;height:22px;font-size:14px}
  .sxKey{font-size:14px}
- .sxBands{width:54px;height:30px}
  .sxBatteries,.sxLoose{gap:7px}
  .sxExpanded .sxLoose .sxCell{height:35px;width:32px;font-size:17px;border-radius:7px}
  .sxMini:before{height:6%}
@@ -150,4 +146,36 @@ dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;
  .sxRadioSide{gap:7px;font-size:16px}
  .sxTag{font-size:13px}
  .sxPortrait{width:82%}
+}
+.sxMany .sxGroup{padding:8px 5px 5px}
+.sxMany .sxFive{gap:2px}
+.sxMany .sxCell.sxMini{width:23px;height:26px;font-size:15px}
+.sxTriple .sxCell.sxMini{width:22px}
+.sxCell.sxReserved{background:linear-gradient(#fff4a1,#ffba39);border-color:#ffe48a;box-shadow:0 0 5px #ffc43860}
+.sxLight{color:#ffde76}
+.sxSplit .sxLabel{font-size:21px;color:#a1ffe1;font-weight:800}
+.sxSplit .sxAsk .sxQuestion{font-size:clamp(21px,2.5vw,28px)}
+.sxSplit .sxAmount{flex-shrink:0}
+@media(max-width:600px){
+ .sxMany .sxCell.sxMini{width:min(5vw,21px);height:22px;font-size:13px;letter-spacing:-.5px}
+ .sxMany .sxGroup{padding:6px 3px 3px}
+ .sxMany .sxFive{gap:1px}
+ .sxMany .sxKey{font-size:13px}
+ .sxTriple .sxCell.sxMini{width:5vw}
+ .sxMany.sxBatteries,.sxMany .sxLoose{gap:4px}
+ .sxExpanded .sxMany .sxLoose .sxCell{height:28px;width:6.55vw;font-size:16px}
+ .sxMany .sxPlus{font-size:19px}
+ .sxSplit .sxAsk .sxQuestion{font-size:20px;line-height:1.1;max-width:230px}
+ .sxSplit .sxLabel{font-size:17px}
+}
+@media(max-height:690px) and (max-width:865px){
+ .sxSplit.sxExpanded .sxLabel{display:block;font-size:16px}
+ #closeLook .sxSplit{--pane:88px}
+ .sxSplit .sxNote{min-height:1.5em;font-size:14px}
+ .sxSplit .sxQuestion{line-height:1.05}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sxUnpack .sxFive .sxMini{animation:sxUnpack .23s ease-out both}
+ .sxUnpack .sxFive+.sxFive .sxMini{animation-delay:.08s}
+ @keyframes sxUnpack{from{opacity:.35;transform:scale(.65) translateY(-5px)}to{opacity:1;transform:none}}
 }

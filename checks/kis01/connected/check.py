@@ -7,7 +7,7 @@ def play(p,opts):
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=opts.html.resolve()) if r.request.resource_type=='document' else r.abort())
-    p.set_default_timeout(7200)
+    p.set_default_timeout(20000 if opts.journey=='alloc' else 7200)
     p.goto('http://localhost:8964/flight/',timeout=45000)
     e=p.evaluate
     def photo(name):
@@ -1046,6 +1046,12 @@ def play(p,opts):
             def send(n):
                 for k in str(n):hit(k)
                 hit('send')
+            def sizes(label):
+                if opts.width!=390:return
+                for w,h in [(390,614),(768,1024),(1024,768),(390,844)]:
+                    p.set_viewport_size(dict(width=w,height=h))
+                    p.wait_for_timeout(300)
+                    photo(f'{label}-{w}x{h}');fits()
             def state():return e('rehearsal.story.powerSwap')
             def bench(label):
                 touch('alloc');btn(label)
@@ -1086,9 +1092,16 @@ def play(p,opts):
             p.reload(timeout=45000);reset();room('power');bench('Radio crew')
             assert state()==final and radio()==saved
             hit('bot1');photo('resume-lux');hit('1');hit('send')
-            hit('bot3');send(23);hit('bot0');send(14);photo('four')
+            hit('bot3');send(23);hit('bot0');send(14);photo('light');sizes('light')
+            assert p.locator('.sxReserved').count()==5
+            assert not radio()['bots'][0]['won']
+            send(14);photo('whole');send(9);photo('four')
             assert not p.locator('[data-swap=taps]').count()
-            hit('bot2');send(22);photo('connected')
+            hit('bot2');send(22);photo('last')
+            assert not p.locator('.sxReserved').count()
+            hit('open');photo('seven');sizes('seven')
+            assert p.locator('.sxReserved').count()==7
+            send(15);photo('connected')
             answer='voice' if opts.width==768 else 'taps'
             hit(answer);photo('reply')
             assert radio()['reply']==answer and all(b['won'] for b in radio()['bots'])
