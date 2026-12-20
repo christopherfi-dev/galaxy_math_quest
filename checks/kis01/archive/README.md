@@ -172,6 +172,12 @@ Marc wanted another opportunity to apply the idea independently. [Two ships](202
 
 [Conductor handoff](../CONDUCTOR.md) · [Activity review](../ACTIVITY_REVIEW.md) · [Story routes](../discoveries/STORY_THREADS.md). At 5dc3ae8 the archive gained the cargo tests, the two scripted discovery journeys and the failed driver step. Two separate reviewers then compared the Quest and Maths records at that revision. Their findings are in the handoff and job review. The guest remained at 8f86946. The role state and permanent register now point past the earlier Cargo recommendation. No classroom changes or new art.
 
+## 20 December 2026 · What can the cadet discover?
+
+[Conductor comparison](../day-review/README.md) · [Earlier guests and hashes](2026-12-20-day/files.tsv) · [Day evidence](2026-12-20-day/evidence/) · [Current guests and hashes](2026-12-20-bag/files.tsv) · [Bag and timer checks](2026-12-20-bag/evidence/)
+
+The Cargo walk led to a single Use on simple tools and names for the other cadets. 6ffad70 compared the room, skills and credit plans. 1b98c7d preserved Jo’s questions on the Connections guest. cb2500e added the [headset study](../day-review/headset/README.md). At [6381430](https://github.com/christopherfi-dev/galaxy_math_quest/commit/638143014ec3821a11ea4eefbe1e85f495f7dd23) use [Station](2026-12-20-bag/KIS-Bag.html) or [First Day](2026-12-20-bag/KIS-First-Day-Bag.html). The before-timer directory preserves the first Bag versions with the unwanted third response at Bea’s invitation. The [map](../day-review/index.html) compares two layouts. It and the headset each run from a single HTML file. No public rollout.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

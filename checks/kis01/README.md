@@ -1,12 +1,16 @@
 # KIS Station design notebook
 
+**20 December · Current private guest at [6381430](https://github.com/christopherfi-dev/galaxy_math_quest/commit/638143014ec3821a11ea4eefbe1e85f495f7dd23)** · [Conductor](CONDUCTOR.md) · [First Day](archive/2026-12-20-bag/KIS-First-Day-Bag.html) · [Station](archive/2026-12-20-bag/KIS-Bag.html) · [Team review and checks](day-review/README.md)
+
+Jo keeps the topics a cadet has discovered. Bea includes the photographer. A simple tool needs one Use. The [map comparison](day-review/index.html) and [headset](day-review/headset/README.md) are separate trials. Next check what the cadet thinks earns wings, and whether a new room earns its walk. Graduation, art, physical iPad and pupil checks stay open. The Cargo guest and earlier next steps below describe their own builds.
+
 **Start here** · [Conductor handoff and next decision](CONDUCTOR.md) · [All current activities by room](ACTIVITY_REVIEW.md) · [Stories across rooms](discoveries/STORY_THREADS.md). Older entries below preserve the history of each trial.
 
 **Start with the story · 20 December 2026**
 
 [Story threads](discoveries/STORY_THREADS.md) · [Story and art decisions](STORY_AND_ART.md) · [Dining Hall ZIP](archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Cargo lift](navigation/cargo/README.md) · [Station](archive/2026-12-20-cargo-lift/KIS-Cargo-Lift.html) · [First day](archive/2026-12-20-cargo-lift/KIS-First-Day-Cargo-Lift.html)
 
-Use the connected walk at 8f86946. Older entries follow.
+This entry used the connected walk at 8f86946. Older entries follow.
 
 **Asteroid Field · 874bbc9** · [Design and evidence](shield/asteroids/README.md) · [Four waves](archive/2026-12-20-asteroids/Asteroid-Field.html) · [Station](archive/2026-12-20-asteroids/KIS-Asteroid-Field.html) · [First day](archive/2026-12-20-asteroids/KIS-First-Day-Asteroids.html)
 

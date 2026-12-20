@@ -2,6 +2,8 @@
 
 20 December 2026 · [Resume as Conductor](CONDUCTOR.md) · [Day story](DAY_AT_KIS.md) · [Room and object plan](discoveries/field-guide/README.md) · [Grade 3 foundations](FOUNDATIONS.md)
 
+**Latest comparison.** [Proposed changes by room](day-review/MATHS.md) · [Try the headset](day-review/headset/README.md) · [Room routes](day-review/WORLD.md) · [Old save counterexamples](day-review/SYSTEMS.md). The headset tests equal steps both ways. It has no impact on the 15 jobs below or flight clearance.
+
 **Marc reopened the list.** Fifteen trial activities can change. Move, replace, retire or add work, including in new rooms. More than fifteen is possible. No new quota, minimum to fly or final room count has been chosen. Protect the five systems, player choice, previous work and classroom options as the list changes.
 
 **How to read the table.** Maths and Quest reviewed records separately at `5dc3ae8` for the walking guest `8f86946`. The Conductor reconciled their reports against the [placement plan](discoveries/ROOMS.md), [job descriptions](STATION_DESIGN.md), [current guest](connected/README.md) and [older checks](flight-checks/REVIEW.md). IDs come from the [job list](discoveries/rooms.js). The room is where a player acts. The system is the credit to preserve in integration. A working practice panel does not award a classroom qualification. The last column gives a reason to look again, not a verdict about a child.

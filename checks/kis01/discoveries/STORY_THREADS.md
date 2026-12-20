@@ -16,7 +16,7 @@ In the Old Store a chair leg peeks out under the curtain. Behind it are two chai
 
 Bea was there. She took all their photos. A cadet who has seen the picture can ask Jo who took it or approach Bea first, even without a copy. Let the invitation wait. In the original script, when a cadet offers to take the photo, Bea realises the cadet would now be left out. She sets the timer. The new picture includes Bea, the cadet, Jo, Pip and Nia. The old and new pictures can both be seen afterwards.
 
-**Protect this moment when writing the final dialogue.** The current shorter guest mentions the timer and jumps straight to a temporary group sketch. The original gives Bea the line “If you take the picture, where will you be?” That is why the timer matters. Keep the cadet's chosen appearance in mind for final art. The prototype uses a stand-in. The story requires no real camera or image of a child. This invitation is independent of the chest, badge and Jo’s card.
+**Protect this moment when writing the final dialogue.** The Cargo guest mentioned the timer and jumped straight to a temporary group sketch. The [Bag guest](../day-review/README.md) restores the reason and the choice to set the timer or come back later. Jo retains the radio and ship questions after the moon card exchange. The original gives Bea the line “If you take the picture, where will you be?” That is why the timer matters. Keep the cadet's chosen appearance in mind for final art. The prototype uses a stand-in. The story requires no real camera or image of a child. This invitation is independent of the chest, badge and Jo’s card.
 
 ## A cheese sandwich, a blue knot and a long way down
 

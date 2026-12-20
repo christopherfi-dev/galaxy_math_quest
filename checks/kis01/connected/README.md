@@ -1,5 +1,9 @@
 # A walk through KIS Station
 
+**20 December · Current private guest at [6381430](https://github.com/christopherfi-dev/galaxy_math_quest/commit/638143014ec3821a11ea4eefbe1e85f495f7dd23)** · [Conductor](../CONDUCTOR.md) · [First Day](../archive/2026-12-20-bag/KIS-First-Day-Bag.html) · [Station](../archive/2026-12-20-bag/KIS-Bag.html) · [Team review and checks](../day-review/README.md)
+
+Jo keeps the topics a cadet has discovered. Bea includes the photographer. A simple tool needs one Use. The [map comparison](../day-review/index.html) and [headset](../day-review/headset/README.md) are separate trials. Next check what the cadet thinks earns wings, and whether a new room earns its walk. Graduation, art, physical iPad and pupil checks stay open. The Cargo guest and earlier next steps below describe their own builds.
+
 [Current Conductor handoff](../CONDUCTOR.md) · [Current job locations and status](../ACTIVITY_REVIEW.md). The archived Station-guide PDF records an earlier stage with only two playable jobs.
 
 **Cargo lift · 8f86946**

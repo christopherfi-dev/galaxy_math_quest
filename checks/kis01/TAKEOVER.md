@@ -1,5 +1,9 @@
 # Take over KIS Station 07
 
+**20 December · Current private guest at [6381430](https://github.com/christopherfi-dev/galaxy_math_quest/commit/638143014ec3821a11ea4eefbe1e85f495f7dd23)** · [Conductor](CONDUCTOR.md) · [First Day](archive/2026-12-20-bag/KIS-First-Day-Bag.html) · [Station](archive/2026-12-20-bag/KIS-Bag.html) · [Team review and checks](day-review/README.md)
+
+Jo keeps the topics a cadet has discovered. Bea includes the photographer. A simple tool needs one Use. The [map comparison](day-review/index.html) and [headset](day-review/headset/README.md) are separate trials. Next check what the cadet thinks earns wings, and whether a new room earns its walk. Graduation, art, physical iPad and pupil checks stay open. The Cargo guest and earlier next steps below describe their own builds.
+
 **Start here** · [Conductor handoff and next decision](CONDUCTOR.md) · [All current activities by room](ACTIVITY_REVIEW.md) · [Stories across rooms](discoveries/STORY_THREADS.md). Older entries below preserve the history of each trial.
 
 **Current direction, 20 December 2026.** Marc wants the Conductor to coordinate. Recover decisions, route questions to their specialist owners and reconcile evidence before the next implementation. Earlier statements fixing 15 activities, three per system or nine rooms describe the trial. New tasks and rooms, moves and retirements are open. Do not infer a change to the graduation rules.
@@ -8,7 +12,7 @@
 
 [Story threads](discoveries/STORY_THREADS.md) · [Story and art decisions](STORY_AND_ART.md) · [Dining Hall ZIP](archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Cargo lift](navigation/cargo/README.md) · [Station](archive/2026-12-20-cargo-lift/KIS-Cargo-Lift.html) · [First day](archive/2026-12-20-cargo-lift/KIS-First-Day-Cargo-Lift.html)
 
-Start with AGENTS.md and the [world design process](../../WORLD_DESIGN.md) on codex/tally-build-07. Current guest 8f86946. KIS starts the game. Tally supplies the mechanics and feel. The owner-only previews /station/ and /arrival/ have separate saves. /cargo/ and /cargo/#swap review the lift. /dining-art/ contains a brief for the owner. Older entries follow.
+Start with AGENTS.md and the [world design process](../../WORLD_DESIGN.md) on codex/tally-build-07. Cargo guest 8f86946. KIS starts the game. Tally supplies the mechanics and feel. The owner-only previews /station/ and /arrival/ have separate saves. /cargo/ and /cargo/#swap review the lift. /dining-art/ contains a brief for the owner. Older entries follow.
 
 **Marc asked about the sandwich, mustard, the hidden rooms, the missing person in the pictures and the shortcut.** They were left out of the first summary. The day story and discovery work already established who took the photos. Bea took them. Keep the subtle three-children and four-mugs clue, the invitation, the timer and both pictures. The old chairs in the Old Store connect to the picture in the Trophy Room. The two routes work independently. Preserve both ways to get Kit’s string, Jo’s right to keep her card, the optional chart and the bidirectional ladder. Keep the route with no breakfast, no conversations and no secrets viable. Do not make the guide a pupil walkthrough.
 
