@@ -1,5 +1,7 @@
 # Galaxy Math Quest
 
+**New thread or returning after a break?** [Start as KIS Conductor](checks/kis01/CONDUCTOR.md) · [Review the activities by room](checks/kis01/ACTIVITY_REVIEW.md). Branch `codex/tally-build-07` holds the design and trials. Pages hosts the older playable comparisons.
+
 [Project history and recoverable KIS downloads](checks/kis01/archive/README.md) · [Current KIS handoff](checks/kis01/TAKEOVER.md)
 
 **Starting a new thread or world?** [Follow the world design process](WORLD_DESIGN.md) · [Resume KIS at the Arrival Dock](checks/kis01/TAKEOVER.md).

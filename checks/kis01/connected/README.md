@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+[Current Conductor handoff](../CONDUCTOR.md) · [Current job locations and status](../ACTIVITY_REVIEW.md). The archived Station-guide PDF records an earlier stage with only two playable jobs.
+
 **Cargo lift · 8f86946**
 
 [Story threads](../discoveries/STORY_THREADS.md) · [Story and art decisions](../STORY_AND_ART.md) · [Dining Hall ZIP](../archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Cargo lift](../navigation/cargo/README.md) · [Station](../archive/2026-12-20-cargo-lift/KIS-Cargo-Lift.html) · [First day](../archive/2026-12-20-cargo-lift/KIS-First-Day-Cargo-Lift.html)

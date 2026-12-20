@@ -2,7 +2,7 @@
 
 **Where the story starts.** Choose a cadet at KIS, meet the ship and decide when to name it. Train for the flight to Voltara. The Tally demo allows a direct start at a later mystery. Use Tally to judge the feel of play. Preserve the [KIS opening and identity decisions](checks/kis01/connected/CADET_DAY.md) across worlds.
 
-[Resume KIS](checks/kis01/TAKEOVER.md) · [Shared mechanics and tests](WORLD_MECHANICS.md) · [Permanent review register](checks/tally07/REVIEW_LOG.md) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
+[Resume KIS as Conductor](checks/kis01/CONDUCTOR.md) · [Shared mechanics and tests](WORLD_MECHANICS.md) · [Permanent review register](checks/tally07/REVIEW_LOG.md) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
 
 A child who has played Tally should already know how to walk, talk, open the Bag and go through a door. Give them something new to figure out once they get there. The best evidence is what they try on their own, what they can explain and what they remember on a second visit.
 

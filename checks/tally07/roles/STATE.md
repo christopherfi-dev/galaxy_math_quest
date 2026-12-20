@@ -1,3 +1,9 @@
+# Resume KIS · 20 December 2026
+
+[Conductor handoff](../../kis01/CONDUCTOR.md) · [Current jobs](../../kis01/ACTIVITY_REVIEW.md) · [Ordinary life and mysteries](../../kis01/discoveries/STORY_THREADS.md) · [Evidence history](../../kis01/TAKEOVER.md). Marc wants the Conductor to coordinate, preserve decisions and compare specialist findings. Use the same revision for the register and roles. The old Cargo next step is complete in the 8f86946 guest. The two reviews at 5dc3ae8 were informed Quest and Maths reviews, with no new playtest.
+
+**Next.** Conversation and Systems should compare Jo’s topics after Earth answers with no handover, Jo keeping the card and accepting the gift. Compare the story and task routes before expanding the art. The current 15 jobs and nine public rooms can change. No new graduation rule, art batch, Pages or classroom release approved. KIS-01–03, pupil, physical device, multiplayer and editable-source issues remain open. All earlier next steps below are historical for their own build.
+
 **Asteroid Field · 874bbc9** · [Same energy, new shield](../../kis01/shield/asteroids/README.md) · [Handoff](../../kis01/TAKEOVER.md). Six rows of five and three of ten both need 30. The pupil can now see the starting shield miss half the rocks. Observe how they explain their change. Next review the 27-ton load in Navigation Bay. Keep KIS-01–03 open. Earlier entries follow.
 
 **Two Energy Grid repairs · 7ec1ccc** · [Cargo ship and evidence](../../kis01/shield/grid/CARGO.md) · [Handoff](../../kis01/TAKEOVER.md). The cadet can try a second backup after a first success. Observe whether the cadet distinguishes eight per row from two extra without the gold comparison. Keep Help available. Next check the two different asteroid formations of 30. KIS-01–03 remain open. Earlier entries follow.

@@ -2,7 +2,7 @@
 
 [Practice pictures](README.md) · [Teacher sheet](observation.pdf) · [15-job design](../STATION_DESIGN.md) · [Play KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Play Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
-**Decision for design review.** Keep the three jobs per part. Protect a child's unfinished work before extending the maths. Make the cannon share a pilot decision. Give every pilot a chance to see a group of three. Offer a fuel example if their own route missed the skill. Keep a scaled chart as an extension. None of these needs another compulsory job.
+**Historical KIS 07 comparison.** The [current activity review](../ACTIVITY_REVIEW.md) supersedes the earlier recommendation to keep exactly three jobs per part. Preserve earlier credit until a new rule is agreed. Protect a child's unfinished work before extending the maths. Make the cannon share a pilot decision. Give every pilot a chance to see a group of three. Offer a fuel example if their own route missed the skill. Keep a scaled chart as an extension. None of these needs another compulsory job.
 
 ## Leaving for help
 

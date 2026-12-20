@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Start here** · [Conductor handoff and next decision](CONDUCTOR.md) · [All current activities by room](ACTIVITY_REVIEW.md) · [Stories across rooms](discoveries/STORY_THREADS.md). Older entries below preserve the history of each trial.
+
 **Start with the story · 20 December 2026**
 
 [Story threads](discoveries/STORY_THREADS.md) · [Story and art decisions](STORY_AND_ART.md) · [Dining Hall ZIP](archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Cargo lift](navigation/cargo/README.md) · [Station](archive/2026-12-20-cargo-lift/KIS-Cargo-Lift.html) · [First day](archive/2026-12-20-cargo-lift/KIS-First-Day-Cargo-Lift.html)

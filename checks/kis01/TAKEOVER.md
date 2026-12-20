@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**Start here** · [Conductor handoff and next decision](CONDUCTOR.md) · [All current activities by room](ACTIVITY_REVIEW.md) · [Stories across rooms](discoveries/STORY_THREADS.md). Older entries below preserve the history of each trial.
+
 **Current direction, 20 December 2026.** Marc wants the Conductor to coordinate. Recover decisions, route questions to their specialist owners and reconcile evidence before the next implementation. Earlier statements fixing 15 activities, three per system or nine rooms describe the trial. New tasks and rooms, moves and retirements are open. Do not infer a change to the graduation rules.
 
 ## Keep the stories between lessons · 20 December 2026
@@ -10,7 +12,7 @@ Start with AGENTS.md and the [world design process](../../WORLD_DESIGN.md) on co
 
 **Marc asked about the sandwich, mustard, the hidden rooms, the missing person in the pictures and the shortcut.** They were left out of the first summary. The day story and discovery work already established who took the photos. Bea took them. Keep the subtle three-children and four-mugs clue, the invitation, the timer and both pictures. The old chairs in the Old Store connect to the picture in the Trophy Room. The two routes work independently. Preserve both ways to get Kit’s string, Jo’s right to keep her card, the optional chart and the bidirectional ladder. Keep the route with no breakfast, no conversations and no secrets viable. Do not make the guide a pupil walkthrough.
 
-**Next decision.** Compare the playable discovery sequences with the [day script](DAY_AT_KIS.md) before expanding art. Especially check whether the short timer scene still conveys why Bea wants the child in the picture. Resolve Pip’s identity before character sheets. One empty Dining Hall concept brief is ready. No art sent to Gemini or approved for production. Keep KIS-01–03, full graduation, physical iPad and pupil evidence, multiplayer checks and the editable KIS 07 bundle open. No Pages or classroom changes.
+**Earlier proposed check.** Compare the playable discovery sequences with the [day script](DAY_AT_KIS.md) before expanding art. Especially check whether the short timer scene still conveys why Bea wants the child in the picture. Resolve Pip’s identity before character sheets. One empty Dining Hall concept brief is ready. No art sent to Gemini or approved for production. Keep KIS-01–03, full graduation, physical iPad and pupil evidence, multiplayer checks and the editable KIS 07 bundle open. No Pages or classroom changes.
 
 ## A new shape for the same shield · 20 December 2026
 
